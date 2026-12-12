@@ -80,3 +80,10 @@ must be recorded here with justification and review.
   for mechanical, verifiable tasks; terra is not a default (owner judgment; one cheap trial lane core24 finishing
   for the record). Top of that board are Claude Fable 5.2 / Gemini 4 Carbon/Neon (99.9) — not used here unless
   the owner opts in, e.g. for the 104 KB script interpreter (vm-01).
+- 2026-12-12 D13b (owner): gpt-6.3-astra is the default for matching (measured $2.26/KB matched vs sol $2.34/KB,
+  with higher completeness; prices $8/$0.40/$40 per 1M, unchanged from 6.2). Sol only for small simple TUs.
+  Escalation is by reasoning effort, not by changing model family: high -> xhigh -> max -> persistent (no
+  Fable/Gemini). artificialanalysis.ai (read 2026-12-12) Astra cost per Intelligence-Index task: high $1.95,
+  xhigh $2.74, max $6.13, persistent $18.53; Terminal-Bench 4.1: 64.1 / 66.7 / 66.2 / 63.6 — xhigh is the
+  cheap first escalation step; max/persistent only for the largest single functions (vm-01 interpreter).
+  Luna: mechanical only. Terra: not used.
