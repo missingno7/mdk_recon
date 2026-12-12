@@ -37,3 +37,14 @@ must be recorded here with justification and review.
   across main/ and share/ (abortcon, allocenm, chunks, demo, endlev, fall_3d, …, setupob, soundset, tr_alcmd),
   suggesting WLINK was given objects in alphabetical order. `traverse.c` at 0041970c and `optd3d.c`/`finish.c` at
   the end are exceptions to explain. Hypothesis H-LINKORDER; to test with the PS1 file list.
+- 2026-12-12 D9: Inventory correction APPROVED: [00404aff,00404b00) padding + [00404b00,00404b30) data-in-code
+  (object_prefix) replacing padding/unknown; evidence build/infra/inventory_changes3.md (loop at 004052d4:
+  stride 12, bound 4, three HIGHLOW float loads; four float32 triples). Implemented as a reviewed override consumed
+  by tools/funcmap.py so that regeneration reproduces it.
+- 2026-12-12 D10: Struct packing: game structures are 1-byte packed (chunk 0x1aa, player 239). `-zp1` changes no
+  code bytes in 25 pilot TUs (build/infra/packing.md), but a global -zp1 would also repack Win32/DirectX header
+  structures. Decision: base profile unchanged; game struct declarations in shared headers use
+  `#pragma pack(1)` … `#pragma pack()`. Revisit if renderer TUs show DirectX structures at packed offsets.
+- 2026-12-12 D11: Shared headers live in `src/include/`. Prefer original header names known from the PS1 build
+  (MDK.H, CHUNKS.H, TRAVERSE.H, CONTROL.H, DRAWTRI.H, 3D_SND2.H, STREAM.H → lower case) when contents correspond;
+  types only once across the codebase; per-TU static declarations stay in the TU.
