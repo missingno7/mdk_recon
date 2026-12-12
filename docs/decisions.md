@@ -9,3 +9,17 @@ must be recorded here with justification and review.
   STRICT counts as matched (AGENTS.md).
 - 2026-12-12 D3: Primary matching target provisionally MDKD3D.EXE (GOG primary executable, latest build date);
   MDK95/MDK3DFX are secondary corroboration oracles. To be confirmed after toolchain/external research.
+- 2026-12-12 D4: Reproducing toolchain = base Watcom C/C++ 11.0 (`C:\tools\watcom-11.0`, not Updates), WCC386
+  (C front end), profile `base` = `-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi`; runtime CLIB3R/MATH387R/EMU387;
+  WLINK 11.0. Evidence: research/toolchain (116 release-exclusive CLIB3R members, 10.6 loses 3 of 9 game probes,
+  only WLINK 11.0 reproduces the PE header properties). Status: reproducing configuration, historical identity
+  strongly supported. Per-module deviations expected (debug-style frames, frameless raster code, hand assembly).
+- 2026-12-12 D5: Primary matching oracle FROZEN as GOG `MDKD3D.EXE` (sha256 fabf7169…). Evidence: GOG primary
+  play task; latest build (1997-06-30); all 95 Godot and 47 SDL function addresses and 13/13 string references
+  verify on it and on neither other PE (research/external). MDK95 and MDK3DFX remain secondary oracles for
+  corroboration of shared code (the same source compiled into three images). The 1996 demo (DOS LE, debug-style
+  build) and the PS1 build are evidence sources, not oracles. Open: whether GOG's file equals the original 1.1
+  retail file (Q1); no conflicting evidence found.
+- 2026-12-12 D6: Name provenance classes: `original` (from MAIN.SYM or an embedded path/diagnostic string,
+  with crosswalk evidence), `label` (reconstructed by us or external projects), never mixed silently.
+  `config/symbols.json` records the class and evidence per symbol.
