@@ -1,0 +1,96 @@
+va,names,inventory_start,extent_end_exclusive,size_bytes,code_end_exclusive,inventory_eligible,section,path_string_referenced,tu_paths,show_disassembly_checked,show_exit_code,sources
+00401464,damp_sprite_draw,True,004014c8,100,004014c8,True,AUTO,False,,True,0,tools/ghidra/names.txt:109
+004014c8,rle_draw_hotspot,True,00401518,80,00401515,True,AUTO,False,,True,0,tools/ghidra/names.txt:111
+00401638,damp_sprite_draw_d3d,True,00401994,860,00401991,True,AUTO,False,,True,0,tools/ghidra/names.txt:110
+004040e8,arena_resolve_model,True,00404188,160,00404185,True,AUTO,False,,True,0,tools/ghidra/names.txt:137
+00404188,model_create_box,True,00404374,492,00404371,True,AUTO,True,..\mdksrc\share\allocenm.c,True,0,docs/scripts/notes_part2.md:245 | tools/ghidra/names.txt:142 | tools/python/script_opcodes.json:3982 | docs/scripts.md:133 | game/scripts/script_runtime.gd:1048
+00404374,model_instance_create,True,004044d4,352,004044d1,True,AUTO,True,..\mdksrc\share\allocenm.c,True,0,docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:246 | tools/ghidra/names.txt:141 | tools/python/script_opcodes.json:585 | tools/python/script_opcodes.json:1323
+00404578,bni_load,True,00404594,28,00404593,True,AUTO,False,,True,0,tools/ghidra/names.txt:29
+00408334,input_read_axes,True,004091fc,3784,004091f9,True,AUTO,False,,True,0,tools/ghidra/names.txt:93 | docs/gameplay.md:172 | docs/gameplay.md:684 | docs/gameplay.md:1108 | game/scripts/snowboard.gd:17 | tests/board_steer_test.gd:2
+004093e0,bsp_sweep_box,True,00409674,660,00409671,True,AUTO,False,,True,0,tools/ghidra/names.txt:119 | docs/bsp.md:81
+00409680,bsp_sweep_node,True,00409c40,1472,00409c3f,True,AUTO,False,,True,0,tools/ghidra/names.txt:120
+00409c40,bsp_leaf_tri_test,True,00409cec,172,00409ceb,True,AUTO,False,,True,0,tools/ghidra/names.txt:121
+00409cec,plane_pushout,True,00409d6c,128,00409d6a,True,AUTO,False,,True,0,tools/ghidra/names.txt:122
+00409d6c,plane_pushout_xy,True,00409de0,116,00409ddf,True,AUTO,False,,True,0,tools/ghidra/names.txt:123
+0040a2d0,debug_error,True,0040a320,80,0040a31f,True,AUTO,False,,True,0,tools/ghidra/names.txt:15
+0040a394,fatal_open_error,True,0040a3cc,56,0040a3cb,True,AUTO,False,,True,0,tools/ghidra/names.txt:16
+0040a404,fatal_read_error,True,0040a43c,56,0040a43b,True,AUTO,False,,True,0,tools/ghidra/names.txt:17
+0040dca0,model_draw_parts,True,0040e018,888,0040e016,True,AUTO,False,,True,0,tools/ghidra/names.txt:147
+0040e770,model_draw_triangle,True,0040f698,3880,0040f695,True,AUTO,False,,True,0,tools/ghidra/names.txt:148
+00413c24,updraft_query,True,00413c80,92,00413c7f,True,AUTO,False,,True,0,tools/ghidra/names.txt:125 | docs/engine.md:831 | game/scripts/fans.gd:2
+00413c80,conveyor_push,True,00413cf8,120,00413cf6,True,AUTO,False,,True,0,tools/ghidra/names.txt:124
+00416358,rle_blit,True,004166ac,852,004166ac,True,AUTO,False,,True,0,tools/ghidra/names.txt:112
+004174d0,camera_update,True,00417ee8,2584,00417ee7,True,AUTO,False,,True,0,tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108
+00417ee8,camera_clearance,True,004183f0,1288,004183ef,True,AUTO,False,,True,0,tools/ghidra/names.txt:129 | docs/gameplay.md:2810 | game/follow_camera.gd:22
+004185f0,arena_build_drawlist,True,00418ffc,2572,00418ffc,True,AUTO,False,,True,0,tools/ghidra/names.txt:130 | docs/engine.md:404 | docs/engine.md:880 | docs/gameplay.md:170 | game/objects/mdk_object.gd:470
+004194e4,arena_activate,True,0041970c,552,0041970a,True,AUTO,False,,True,0,tools/ghidra/names.txt:48
+0041970c,arena_switch,True,0041983c,304,0041983a,True,AUTO,True,..\mdksrc\main\traverse.c,True,0,tools/ghidra/names.txt:45
+0041983c,arena_load_step,True,0041997c,320,00419979,True,AUTO,False,,True,0,tools/ghidra/names.txt:46
+0041accc,level_load_sounds,True,0041afcc,768,0041afcc,True,AUTO,False,,True,0,tools/ghidra/names.txt:27
+0041b0c0,level_load,True,0041ba68,2472,0041ba67,True,AUTO,True,..\mdksrc\main\traverse.c,True,0,tools/ghidra/names.txt:25 | docs/engine.md:1144 | docs/formats.md:276 | docs/gameplay.md:420 | docs/gameplay.md:1234 | game/hud/loading_screen.gd:1 | mdk/formats/mdk_dti.gd:12
+0041d2c4,damp_platform_floor,True,0041d460,412,0041d45e,True,AUTO,False,,True,0,tools/ghidra/names.txt:104 | tools/python/script_opcodes.json:2652 | docs/engine.md:592 | game/kurt/kurt.gd:715 | game/objects/mdk_object.gd:524 | game/scripts/script_runtime.gd:1830
+0041d4d8,game_frame,True,0041e128,3152,0041e128,True,AUTO,False,,True,0,tools/ghidra/names.txt:88
+00422900,arena_parse_world,True,00422a03,259,00422a03,True,AUTO,False,,True,0,tools/ghidra/names.txt:49
+00422bbc,loading_progress,True,00422bdc,32,00422bdb,True,AUTO,False,,True,0,tools/ghidra/names.txt:30
+00422c00,texture_archive_register,True,00422e78,632,00422e77,True,AUTO,True,..\mdksrc\share\loadmats.c,True,0,tools/ghidra/names.txt:52
+00422edc,mti_load,True,00422f34,88,00422f34,True,AUTO,False,,True,0,tools/ghidra/names.txt:28
+00423284,arena_register_textures,True,004232a3,31,004232a3,True,AUTO,False,,True,0,tools/ghidra/names.txt:51
+004232bc,mto_open,True,00423380,196,00423380,True,AUTO,False,,True,0,tools/ghidra/names.txt:39
+00423380,mto_alloc_arena_buffer,True,00423420,160,0042341e,True,AUTO,False,,True,0,tools/ghidra/names.txt:40
+00423420,mto_close,True,00423448,40,00423448,True,AUTO,False,,True,0,tools/ghidra/names.txt:41
+00423448,mto_begin_arena,True,00423534,236,00423532,True,AUTO,False,,True,0,tools/ghidra/names.txt:42
+00423540,mto_load_arena_chunk,True,004235b4,116,004235b3,True,AUTO,False,,True,0,tools/ghidra/names.txt:43
+004235b4,mto_arena_buffer,True,004235c0,12,004235c0,True,AUTO,False,,True,0,tools/ghidra/names.txt:44
+00423d70,file_open,True,00423d9c,44,00423d9c,True,AUTO,False,,True,0,tools/ghidra/names.txt:20
+00424de0,mem_free,True,00424e7c,156,00424e7a,True,AUTO,False,,True,0,tools/ghidra/names.txt:14
+004251b4,mem_alloc,True,004251f4,64,004251f1,True,AUTO,False,,True,0,tools/ghidra/names.txt:13
+0042e4ec,file_load_whole,True,0042e578,140,0042e577,True,AUTO,False,,True,0,tools/ghidra/names.txt:21
+0042e578,file_load_whole_with_size,True,0042e601,137,0042e601,True,AUTO,False,,True,0,tools/ghidra/names.txt:22
+00430cf0,model_parse,True,00430fc8,728,00430fc6,True,AUTO,True,..\mdksrc\share\setupob.c,True,0,tools/ghidra/names.txt:138
+00430fc8,cmi_load_model_table,True,00431088,192,00431088,True,AUTO,False,,True,0,tools/ghidra/names.txt:139
+004310cc,arena_register_sounds,True,00431128,92,00431126,True,AUTO,False,,True,0,tools/ghidra/names.txt:151
+0043a040,str_equal_nocase,True,0043a070,48,0043a06d,True,AUTO,False,,True,0,tools/ghidra/names.txt:9 | tools/python/script_opcodes.json:217 | tools/python/script_opcodes.json:612 | tools/python/script_opcodes.json:638 | tools/python/script_opcodes.json:858 | tools/python/script_opcodes.json:1680 | tools/python/script_opcodes.json:2083 | tools/python/script_opcodes.json:3761 | tools/python/script_opcodes.json:3901 | tools/python/script_opcodes.json:4056 | tools/python/script_opcodes.json:4956 | tools/python/script_opcodes.json:6518 | tools/python/script_opcodes.json:6556
+0043a070,strn_equal_nocase,True,0043a0a4,52,0043a0a4,True,AUTO,False,,True,0,tools/ghidra/names.txt:10
+0043a120,timer_reset,True,0043a158,56,0043a155,True,AUTO,False,,True,0,tools/ghidra/names.txt:77
+0043a158,timer_frame,True,0043a2c0,360,0043a2bd,True,AUTO,False,,True,0,tools/ghidra/names.txt:78
+0043a2c0,timer_update,True,0043a3b8,248,0043a3b6,True,AUTO,False,,True,0,tools/ghidra/names.txt:79
+0043a3b8,timer_compute,True,0043a468,176,0043a466,True,AUTO,False,,True,0,tools/ghidra/names.txt:80
+0043a89c,object_anim_update,True,0043ab70,724,0043ab6d,True,AUTO,False,,True,0,tools/ghidra/names.txt:143
+0043ab70,anim_step_frames,True,0043af28,952,0043af28,True,AUTO,False,,True,0,tools/ghidra/names.txt:144 | docs/engine.md:948 | game/objects/mdk_object.gd:47 | game/objects/mdk_object.gd:372 | mdk/formats/mdk_model_animation.gd:11 | tests/root_motion_test.gd:3
+0043af28,anim_apply_matrix_track,True,0043b104,476,0043b104,True,AUTO,False,,True,0,tools/ghidra/names.txt:145
+0043d93c,cmi_model_directory,True,0043d96c,48,0043d96c,True,AUTO,False,,True,0,tools/ghidra/names.txt:140
+0043da80,cmi_find_arena_script,True,0043daf4,116,0043daf4,True,AUTO,False,,True,0,tools/ghidra/names.txt:53
+0043f284,vertices_bbox,True,0043f370,236,0043f370,True,AUTO,False,,True,0,tools/ghidra/names.txt:146
+00440288,sincos_deg,True,004402b4,44,004402b1,True,AUTO,False,,True,0,docs/scripts/notes_part1.md:179 | docs/scripts/notes_part3.md:234 | tools/ghidra/names.txt:97 | tools/python/script_opcodes.json:124 | tools/python/script_opcodes.json:791 | tools/python/script_opcodes.json:889 | tools/python/script_opcodes.json:1822 | tools/python/script_opcodes.json:1850 | tools/python/script_opcodes.json:2497 | tools/python/script_opcodes.json:2690 | tools/python/script_opcodes.json:4282 | tools/python/script_opcodes.json:4767 | tools/python/script_opcodes.json:5188 | tools/python/script_opcodes.json:5749 | tools/python/script_opcodes.json:6094 | tools/python/script_opcodes.json:6488 | docs/scripts/notes_part2.md:120
+00440adc,arena_find_animation,True,00440b88,172,00440b87,True,AUTO,False,,True,0,tools/ghidra/names.txt:136 | tools/python/script_opcodes.json:83 | tools/python/script_opcodes.json:1275 | tools/python/script_opcodes.json:3727 | game/scripts/script_runtime.gd:2125
+004646a4,damp_animate,True,00465e34,6032,00465e32,True,AUTO,False,,True,0,tools/ghidra/names.txt:91 | docs/gameplay.md:100 | docs/gameplay.md:107 | docs/gameplay.md:1220 | docs/sound.md:249 | game/kurt/kurt.gd:54
+00465e34,damp_collide_move,True,00466340,1292,00466340,True,AUTO,False,,True,0,tools/ghidra/names.txt:98 | docs/bsp.md:233 | docs/engine.md:407 | docs/engine.md:592 | game/kurt/kurt.gd:714 | game/level.gd:31 | game/objects/mdk_object.gd:523 | tests/object_flags_test.gd:2
+00466368,damp_control,True,00466fd8,3184,00466fd5,True,AUTO,False,,True,0,tools/ghidra/names.txt:89 | docs/gameplay.md:590 | docs/gameplay.md:612 | docs/gameplay.md:932 | docs/gameplay.md:1035 | game/scripts/rides.gd:1
+00466fd8,anim_step_dir,True,00467068,144,00467065,True,AUTO,False,,True,0,tools/ghidra/names.txt:108
+00467068,damp_run_anim_frame,True,004671bc,340,004671bc,True,AUTO,False,,True,0,tools/ghidra/names.txt:107
+00467a70,damp_debug_keys,True,00467f7c,1292,00467f7c,True,AUTO,False,,True,0,tools/ghidra/names.txt:106
+00467fa4,damp_move,True,004687a4,2048,004687a3,True,AUTO,False,,True,0,tools/ghidra/names.txt:90 | docs/gameplay.md:57 | game/kurt/camera_roll.gd:4
+00468800,vel_friction,True,004688d0,208,004688ce,True,AUTO,False,,True,0,tools/ghidra/names.txt:96
+004688d0,vel_accel_dt,True,00468954,132,00468952,True,AUTO,False,,True,0,tools/ghidra/names.txt:94
+00468954,vel_accel,True,004689c8,116,004689c8,True,AUTO,False,,True,0,tools/ghidra/names.txt:95
+004689c8,damp_look_updown,True,00468b64,412,00468b61,True,AUTO,False,,True,0,tools/ghidra/names.txt:103
+00468db8,damp_buttslide,True,004694bc,1796,004694bc,True,AUTO,False,,True,0,tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251
+004694bc,damp_vertical,True,00469868,940,00469866,True,AUTO,False,,True,0,tools/ghidra/names.txt:99 | docs/bsp.md:310 | docs/gameplay.md:163 | game/kurt/kurt.gd:1257
+00469868,damp_ledge_grab,True,00469e68,1536,00469e68,True,AUTO,False,,True,0,tools/ghidra/names.txt:101 | docs/gameplay.md:79 | game/kurt/kurt.gd:144
+00469efc,damp_gravity,True,0046a498,1436,0046a495,True,AUTO,False,,True,0,tools/ghidra/names.txt:100 | docs/bsp.md:289 | docs/engine.md:604 | docs/gameplay.md:75 | docs/gameplay.md:163 | docs/gameplay.md:754 | docs/gameplay.md:988 | game/kurt/kurt.gd:400 | game/objects/mdk_object.gd:21 | game/scripts/script_runtime.gd:31 | tests/fall_out_test.gd:1
+0046c448,damp_collect_pickups,True,0046c900,1208,0046c8fd,True,AUTO,False,,True,0,tools/ghidra/names.txt:105 | docs/gameplay.md:212 | docs/sound.md:287 | game/scripts/script_runtime.gd:1732
+0046da10,project_divide,True,0046da48,56,0046da46,True,AUTO,False,,True,0,tools/ghidra/names.txt:132
+0046db50,set_projection,True,0046dba0,80,0046db9f,True,AUTO,False,,True,0,tools/ghidra/names.txt:133
+0046dd38,mat3_mul_vec,True,0046dd8c,84,0046dd8b,True,AUTO,False,,True,0,tools/ghidra/names.txt:150
+0046e1e8,project_point,True,0046e2e0,248,0046e2de,True,AUTO,False,,True,0,tools/ghidra/names.txt:131
+0046f440,time_ms,True,0046f453,19,0046f453,True,AUTO,False,,True,0,tools/ghidra/names.txt:81
+004709d8,set_palette_range,True,00470a88,176,00470a88,True,AUTO,False,,True,0,tools/ghidra/names.txt:62
+00471954,d3d_submit_triangle,True,00471c20,716,00471c20,True,AUTO,False,,True,0,tools/ghidra/names.txt:149
+00474694,sky_setup,True,004746f8,100,004746f6,True,AUTO,False,,True,0,tools/ghidra/names.txt:65
+00474894,set_palette,True,004748fc,104,004748fa,True,AUTO,False,,True,0,tools/ghidra/names.txt:61
+00475b4c,sky_draw,True,00475fc1,1141,00475fc1,True,AUTO,False,,True,0,tools/ghidra/names.txt:66 | docs/formats.md:251 | docs/gameplay.md:1033 | game/level.gd:467
+004793c0,memset,True,004793d8,24,004793d8,True,AUTO,False,,True,0,tools/ghidra/names.txt:5
+00479511,sprintf,True,00479532,33,00479532,True,AUTO,False,,True,0,tools/ghidra/names.txt:4 | tools/python/script_opcodes.json:1679 | tools/python/script_opcodes.json:1730
+00479532,fclose,True,00479571,63,00479571,True,AUTO,False,,True,0,tools/ghidra/names.txt:8
+0047a2a6,fseek,True,0047a3b6,272,0047a3b6,True,AUTO,False,,True,0,tools/ghidra/names.txt:7
+0047a40f,fread,True,0047a614,517,0047a614,True,AUTO,False,,True,0,tools/ghidra/names.txt:6
