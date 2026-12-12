@@ -1,11 +1,15 @@
 """Token usage per Codex worker session (from ~/.codex/sessions rollouts).
 usage: python research/efficiency/tokens.py name=session-id-prefix ...  -> CSV on stdout
-Cost index: uncached input 1.0, cached input 0.1, output (incl. reasoning) 8.0 per token, times model weight
-(astra 4.0, sol 1.0 per the owner's price ratio); a relative index, not a price."""
+Cost: USD-like units per 1M tokens (uncached input, cached input, output incl. reasoning).
+terra: published API price (openai.com introducing-gpt-6-1-terra, 2026): 1 / 0.05 / 5.
+sol: terra page says terra is 50% cheaper than 6.1 sol -> 2 / 0.10 / 10 (6.2 sol assumed equal).
+astra: owner says 4x sol -> 8 / 0.40 / 40. luna: unknown, assumed 0.5x terra (calibrate).
+Older rows in lanes.csv used a relative index (cached 0.1, output 8, astra weight 4, sol 1): index/1e6*2 ~ USD."""
 import glob, json, os, sys
-W = {'gpt-6.3-astra': 4.0, 'gpt-6.2-sol': 1.0, 'gpt-6.1-sol': 1.0}
+P = {'gpt-6.3-astra': (8, .4, 40), 'gpt-6.2-sol': (2, .1, 10), 'gpt-6.1-sol': (2, .1, 10),
+     'gpt-6.1-terra': (1, .05, 5), 'gpt-6-luna': (.5, .025, 2.5)}
 root = os.path.expanduser('~/.codex/sessions')
-print('name,model,input,cached,output,cost_index')
+print('name,model,input,cached,output,usd')
 for arg in sys.argv[1:]:
     name, sid = arg.split('=')
     f = glob.glob(f'{root}/**/*{sid}*.jsonl', recursive=True)[0]
@@ -20,5 +24,6 @@ for arg in sys.argv[1:]:
             except Exception: pass
     u = json.loads(last)['payload']['info']['total_token_usage']
     inp, cached, out = u['input_tokens'], u['cached_input_tokens'], u['output_tokens']
-    cost = ((inp - cached) + 0.1 * cached + 8 * out) * W.get(model, 1.0)
-    print(f'{name},{model},{inp},{cached},{out},{cost:.0f}')
+    pi, pc, po = P.get(model, P['gpt-6.2-sol'])
+    cost = ((inp - cached) * pi + cached * pc + out * po) / 1e6
+    print(f'{name},{model},{inp},{cached},{out},{cost:.2f}')
