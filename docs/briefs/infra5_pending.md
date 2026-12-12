@@ -12,3 +12,6 @@
   never merged). Plus a scan of all three exes for other crack patterns (call→mov with rel-equal imm, jcc→jmp
   short/NOP runs at check sites, xrefs of check_cd/cdcheck strings), cross-checked across the three builds and
   the demos (MDKDEM3D/MDKDEM95 have their own check code).
+- Shared camera cross-product helper (inline/x87 vector code): blocks render03 (4 functions, 1,916 B RN),
+  core20 airstrike (research/stackslots), likely xform3d's three point transforms (core07) — one focused
+  astra xhigh task on the helper's source shape would unblock several lanes.
