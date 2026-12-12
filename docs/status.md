@@ -25,7 +25,12 @@ In progress
 - Infrastructure migration to Watcom 11.0 + inventory review (mdk-infra-2).
 - PS1 → PC name/type crosswalk (mdk-xwalk); external label consolidation (mdk-labels).
 
-Matching: 0 STRICT accepted (probes only: 4 STRICT, 5 RELOC_NORMALIZED in research).
+Matching: 0 STRICT accepted yet (nothing published).
+Pilot lanes (candidates/, not accepted): 6 lanes, 242 functions reconstructed in full-TU candidates
+(sound/3d_sound.c, abortcon/allocenm/chunks, gifread/loadmats, mdkfopen/memblock+mem, options cluster,
+readbin/savegame/demo/endlev). Plain verifier: 18 STRICT, ~180 RELOC_NORMALIZED; with unproven test bindings:
+194 STRICT. Base profile needed no per-TU overrides; packing is 1 byte. Blockers are infrastructural (binding
+rule, held boundaries, interior switch tables, data layout), addressed by infra-3 and research/datalayout.
 
 ## Next
 1. Install 11.0 profile and reviewed inventory; install symbol DB (original + label classes).
