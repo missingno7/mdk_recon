@@ -158,10 +158,11 @@ int conveyor_push(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *sta
 
 float wobble = 0;
 
-/* UNRESOLVED: code generation differs */
 int FAN_CheckFan(Fan *me, Point3D *pos, Point3D *vel, int checktype)
 {
-    float dist, speed;
+#pragma pack(1)
+    struct { float dist, speed; } motion;
+#pragma pack()
     static int speeddir = 1;
     if (!(STATE(me).affectflags & checktype) ||
         pos->x < STATE(me).area.min.x || pos->x > STATE(me).area.max.x ||
@@ -169,31 +170,31 @@ int FAN_CheckFan(Fan *me, Point3D *pos, Point3D *vel, int checktype)
         pos->z < STATE(me).area.min.z || pos->z > STATE(me).area.max.z + 5.0)
         return 0;
     if (!STATE(me).direction)
-        dist = (pos->z - STATE(me).area.min.z) / (STATE(me).area.max.z - STATE(me).area.min.z);
+        motion.dist = (pos->z - STATE(me).area.min.z) / (STATE(me).area.max.z - STATE(me).area.min.z);
     else
-        dist = 1;
+        motion.dist = 1;
     switch (STATE(me).fadetype) {
-    case 1: dist = 1.0 - dist * dist; break;
-    case 4: dist = 1.0 - dist * dist * dist; break;
+    case 1: motion.dist = 1.0 - motion.dist * motion.dist; break;
+    case 4: motion.dist = 1.0 - motion.dist * motion.dist * motion.dist; break;
     case 2:
-        dist = 1.0 - dist;
-        dist *= dist;
+        motion.dist = 1.0 - motion.dist;
+        motion.dist *= motion.dist;
         break;
     case 5:
-        dist = 1.0 - dist;
-        dist = dist * dist * dist;
+        motion.dist = 1.0 - motion.dist;
+        motion.dist = motion.dist * motion.dist * motion.dist;
         break;
-    case 3: dist = 1.0 - dist; break;
+    case 3: motion.dist = 1.0 - motion.dist; break;
     case 6:
         if (STATE(me).area.max.z - pos->z >= 5.0)
-            dist = 1;
+            motion.dist = 1;
         else
-            dist = 1.0 - (pos->z - (STATE(me).area.max.z - 5.0)) * 0.2;
+            motion.dist = 1.0 - (pos->z - (STATE(me).area.max.z - 5.0)) * 0.2;
         break;
     case 0:
-    default: dist = 1; break;
+    default: motion.dist = 1; break;
     }
-    speed = STATE(me).strength * dist;
+    motion.speed = STATE(me).strength * motion.dist;
     if (STATE(me).fadetype == 6) {
         if (STATE(me).area.max.z - pos->z < 2) {
             if (speeddir) {
@@ -205,16 +206,16 @@ int FAN_CheckFan(Fan *me, Point3D *pos, Point3D *vel, int checktype)
                 if (wobble < -2)
                     speeddir = !speeddir;
             }
-            speed += wobble;
+            motion.speed += wobble;
         }
-        if (vel->z > speed)
-            vel->z = vel->z * 0.5 + speed * 0.5;
-    } else if (dist < 0)
-        speed = -64;
-    if (vel->z < speed) {
-        vel->z += (speed + 64.0) * g_frame_dt;
-        if (vel->z > speed)
-            vel->z = speed;
+        if (vel->z > motion.speed)
+            vel->z = vel->z * 0.5 + motion.speed * 0.5;
+    } else if (motion.dist < 0)
+        motion.speed = -64;
+    if (vel->z < motion.speed) {
+        vel->z += (motion.speed + 64.0) * g_frame_dt;
+        if (vel->z > motion.speed)
+            vel->z = motion.speed;
     }
     return 1;
 }
@@ -331,14 +332,13 @@ void conveyor_set_speed(char *name, arena_struct *arena, float speed, float time
     fan_set_strength(name, arena, speed, time);
 }
 
-/* UNRESOLVED: code generation differs */
 void FAN_HandleFans(arena_struct *arena)
 {
     Fan *me;
     for (me = arena->fans; me; me = me->next) {
         if (STATE(me).targetstr != STATE(me).strength) {
             float newstr = STATE(me).strength + STATE(me).strchangespeed * g_frame_dt;
-            if ((STATE(me).strength - STATE(me).targetstr) * (newstr - STATE(me).targetstr) <= 0) {
+            if ((STATE(me).strength - STATE(me).targetstr) * (newstr - STATE(me).targetstr) <= 0.0) {
                 STATE(me).strchangespeed = 0;
                 STATE(me).strength = STATE(me).targetstr;
             } else

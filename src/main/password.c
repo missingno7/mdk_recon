@@ -4,7 +4,7 @@
 #include "player.h"
 #include "mdkstate.h"
 #include "archive.h"
-#include "movie.h"
+#include "flic.h"
 #include "motion.h"
 #include "traverse.h"
 #include "control.h"

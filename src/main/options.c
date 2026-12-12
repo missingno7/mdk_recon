@@ -10,7 +10,7 @@ extern int requested_level, can_skip, resume_available, slide_index;
 #include "player.h"
 extern unsigned char *first_intro, *second_intro, *movie_buffer;
 extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
-#include "movie.h"
+#include "flic.h"
 #include "archive.h"
 
 
@@ -140,7 +140,7 @@ void init_options(int intro)
 /* UNRESOLVED: unplaced CONST pool */
 void load_movie(char *path)
 {
-    if (open_movie(path, &movie, 0, 2) >= 0) {
+    if (FLIC_Open(path, &movie, 0, 2) >= 0) {
         get_resource("MDKOPT", &movie_buffer);
         memset(movie_buffer, 0, 600*360);
         movie.pixels = movie_buffer;
@@ -490,9 +490,9 @@ void draw_intro_rle(unsigned char *src)
     unlockFrame();
 }
 
-void fade_start(float, unsigned char *, int, int, int);
+void gfx_setfade(float, byte *, byte, byte, byte);
 void fade_color(float, unsigned char *, int, int, int, unsigned char *);
-void fade_mix(float, unsigned char *, unsigned char *, unsigned char *);
+void gfx_makecrossfade(float, unsigned char *, unsigned char *, unsigned char *);
 void wait_palette(void);
 
 /* UNRESOLVED: extent 780 != 784, wrong switch targets */
@@ -503,7 +503,7 @@ void intro_single(void)
     case 1:
         timer_frame();
         clearVideo();
-        fade_start(0, first_intro, 0, 0, 0);
+        gfx_setfade(0, first_intro, 0, 0, 0);
         draw_intro_rle(first_intro + 1536);
         end_frame();
         intro_time = 0;
@@ -528,7 +528,7 @@ void intro_single(void)
             intro_time = 1;
             ++playing_intro;
         }
-        fade_mix(intro_time, first_intro, first_intro + 768, palette);
+        gfx_makecrossfade(intro_time, first_intro, first_intro + 768, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
@@ -581,7 +581,7 @@ void intro_pair(void)
     case 1:
         timer_frame();
         clearVideo();
-        fade_start(0, first_intro, 0, 0, 0);
+        gfx_setfade(0, first_intro, 0, 0, 0);
         draw_intro_rle(first_intro + 1536);
         end_frame();
         intro_time = 0;
@@ -606,7 +606,7 @@ void intro_pair(void)
             intro_time = 1;
             ++playing_intro;
         }
-        fade_mix(intro_time, first_intro, first_intro + 768, palette);
+        gfx_makecrossfade(intro_time, first_intro, first_intro + 768, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
@@ -615,7 +615,7 @@ void intro_pair(void)
         break;
     case 5:
         draw_intro_rle(second_intro + 1536);
-        fade_mix(1, second_intro, second_intro + 768, palette);
+        gfx_makecrossfade(1, second_intro, second_intro + 768, palette);
         timer_frame();
         wait_palette();
         end_frame();
@@ -631,7 +631,7 @@ void intro_pair(void)
             intro_time = 1;
             ++playing_intro;
         }
-        fade_mix(intro_time, second_intro + 768, second_intro, palette);
+        gfx_makecrossfade(intro_time, second_intro + 768, second_intro, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);

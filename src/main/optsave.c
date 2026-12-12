@@ -1,0 +1,186 @@
+/* Inferred path: main/optsave.c. */
+#include <string.h>
+#include <ctype.h>
+#include "gf_text.h"
+#include "mdkfile.h"
+#include "savegame.h"
+#include "3d_snd2.h"
+#include "traverse.h"
+
+extern arena_struct *damp_arena, *damp_arenashow;
+extern int damp_mat_loading, cutscene;
+extern int hotkeys_enabled;
+
+extern Thumbnail save_preview;
+
+void captureThumbnail(Thumbnail *);
+int saveGame(char *, Thumbnail *, int);
+int find_named_enemy(char *);
+void finish_arena_load(void);
+void fade_out(int);
+#include "keys.h"
+
+extern char save_name[9];
+static int editing_name, name_pos, old_menu, selected;
+static int save_pending, ask_first, simple_save;
+
+static void draw_save_item(int item, char *key)
+{
+    char *text = resource_find(key);
+
+    draw_menu_text(item == selected ? 1 : 0, item * 36 + 175, text);
+}
+
+void optsave_init(int simple)
+{
+    if (!simple && (game_state != 3 || menu_mode || cutscene || level_over))
+        return;
+
+    if (!simple) {
+        int i, strike;
+        arena_struct *arena;
+        alien_data *alien;
+
+        finish_arena_load();
+        strike = find_named_enemy("X_STRIKE");
+        for (i = 0; i < 2; ++i) {
+            if (i == 0)
+                arena = damp_arena;
+            else {
+                if (!damp_arenashow || damp_mat_loading)
+                    break;
+                arena = damp_arenashow;
+            }
+            for (alien = arena->alive_alien; alien; alien = alien->next) {
+                /* Only the low word at alien offset 4 is the type. */
+                if ((unsigned short)alien->type == strike)
+                    return;
+            }
+        }
+    }
+
+    ask_first = simple;
+    simple_save = simple;
+    save_pending = 0;
+    if (game_state && !menu_mode)
+        SOUND_Pause();
+    old_menu = menu_mode;
+    menu_mode = 8;
+    hotkeys_enabled = 0;
+    if (simple)
+        sprintf(save_name, "%d", level_index + 1);
+    name_pos = strlen(save_name);
+    update_clock();
+    captureThumbnail(&save_preview);
+    clearVideo();
+    write_palette(0, 256, menu_palette);
+    editing_name = !simple;
+    selected = 0;
+}
+
+static void optsave_finit(void)
+{
+    if (ask_first)
+        fade_out(30);
+    clearVideo();
+    menu_mode = old_menu;
+    hotkeys_enabled = 1;
+    clear_history();
+    if (game_state && !menu_mode) {
+        SOUND_Resume();
+        if (game_state == 3)
+            resume_game();
+    }
+}
+
+static int write_save(char *name)
+{
+    char path[256];
+    SavePath(name, path);
+    strcat(path, ".SAV");
+    return saveGame(path, &save_preview, simple_save);
+}
+
+void optsave_action(void)
+{
+    int i, key, ch, x, y, width;
+    char letter[2], *p;
+
+    if (escape_key) {
+        optsave_finit();
+        return;
+    }
+    if (!editing_name) {
+        if (up_pressed() && --selected < 0)
+            selected = 1;
+        if (down_pressed() && ++selected >= 2)
+            selected = 0;
+        if (mouse_dx || mouse_dy || mouse_button) {
+            if (pointer_x > 590) pointer_x = 590;
+            if (pointer_y > 350) pointer_y = 350;
+            i = (pointer_y - 149) / 36;
+            if (i >= 0 && i < 2)
+                selected = i;
+        }
+        if (accept_pressed()) {
+            if (selected == 0) {
+                editing_name = 1;
+                return;
+            }
+            if (selected == 1) {
+                optsave_finit();
+                return;
+            }
+        }
+        start_frame();
+        draw_save_item(-1, "SV_ASK");
+        draw_save_item(0, "ABORT2");
+        draw_save_item(1, "ABORT3");
+    } else {
+        if (keys.left1 && name_pos > 0) --name_pos;
+        if (keys.right1 && name_pos < strlen(save_name)) ++name_pos;
+        key = read_key();
+        ch = key_character(key);
+        /* Backspace, Delete, Home and End use the raw key code. */
+        if (key == 14 && name_pos > 0) {
+            strcpy(save_name + name_pos - 1, save_name + name_pos);
+            --name_pos;
+        }
+        if (key == 111 && save_name[name_pos])
+            strcpy(save_name + name_pos, save_name + name_pos + 1);
+        if (key == 102) name_pos = 0;
+        if (key == 107) name_pos = strlen(save_name);
+        if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) {
+            if (name_pos < 8) {
+                if (!save_name[name_pos])
+                    save_name[name_pos + 1] = 0;
+                save_name[name_pos++] = ch;
+            }
+        }
+        if (accept_key && name_pos > 0 && write_save(save_name)) {
+            optsave_finit();
+            return;
+        }
+
+        start_frame();
+        gf_text_bigcen(0, 31, resource_find("SV_TITLE"));
+        x = 188;
+        y = 200;
+        for (i = 0, p = save_name; *p; ++i, ++p) {
+            letter[0] = *p;
+            letter[1] = 0;
+            width = large_width(letter);
+            gf_text_bigleft(0, x + i * 28 + 14 - width / 2, y, letter);
+        }
+        if (blink_counter & 8) {
+            letter[0] = '_';
+            letter[1] = 0;
+            width = large_width(letter);
+            gf_text_bigleft(0, x + name_pos * 28 + 14 - width / 2,
+                            y + 2, letter);
+        }
+    }
+    draw_pointer(pointer_x, pointer_y);
+    end_frame();
+    finish_frame();
+}

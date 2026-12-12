@@ -4,13 +4,8 @@
 
 extern int joy_row, joy_buttons, joy_axes;
 
-#pragma pack(1)
-struct Joystick {
-    int mask, buttons;
-    float axis[6];
-};
-#pragma pack()
-extern struct Joystick live_joystick, joy_sample;
+#include "joystick.h"
+extern struct Joystick joy_sample;
 extern int joy_button, saved_joyon;
 extern unsigned char joy_limit;
 void joystick_caps(int *, int *);

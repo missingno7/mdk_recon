@@ -174,17 +174,19 @@ void STREAMER_Update(STREAMER *me)
 }
 
 #define SECTION(j) me->vertices[rindex][j]
-/* UNRESOLVED: code generation differs */
 void STREAMER_Draw2(STREAMER *me, float *cammat)
 {
-    int rindex = me->readindex, i, j;
+    Point3D pt;
+    int age, j, i;
     Point3D2D pnts[32][4];
+    float z;
+    int rindex, colour, row, part;
+
+    rindex = me->readindex;
     if (me->length <= 1 || !me->nparts)
         return;
     for (i = 0; i < me->length; i++) {
-        float z;
-        int age = -(i + 1 - me->length);
-        Point3D pt;
+        age = -(i + 1 - me->length);
         if (age < 6)
             z = trail_width[age];
         else
@@ -197,16 +199,15 @@ void STREAMER_Draw2(STREAMER *me, float *cammat)
         }
         rindex = (rindex + 1) & 31;
     }
-    for (i = 1; i < me->length; i++) {
-        int colour;
-        if (i >= me->length - 8)
-            colour = -1029 - (37 + i - me->length);
+    for (row = 1; row < me->length; row++) {
+        if (row >= me->length - 8)
+            colour = -1029 - (37 + row - me->length);
         else
             colour = -1054;
-        for (j = 0; j < me->nparts; j++) {
-            model_draw_triangle(&pnts[i-1][j], &pnts[i-1][j+1], &pnts[i][j+1],
+        for (part = 0; part < me->nparts; part++) {
+            model_draw_triangle(&pnts[row-1][part], &pnts[row-1][part+1], &pnts[row][part+1],
                                 &null_uv, &null_uv, &null_uv, colour);
-            model_draw_triangle(&pnts[i-1][j], &pnts[i][j], &pnts[i][j+1],
+            model_draw_triangle(&pnts[row-1][part], &pnts[row][part], &pnts[row][part+1],
                                 &null_uv, &null_uv, &null_uv, colour);
         }
     }

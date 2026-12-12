@@ -1,4 +1,4 @@
-/* GIF sub-blocks and LZW dictionary. See REPORT.md for format limits. */
+/* GIF sub-blocks and LZW dictionary. */
 #include <stdio.h>
 #include <string.h>
 
@@ -80,31 +80,31 @@ int gif_get_code(int bits, FILE *file, byte *b)
     }
     return code;
 }
-/* UNRESOLVED: byte mismatch at +13 */
+
 int gif_read(FILE *file, int *x, int *y, int *w, int *h,
              byte **colors, byte **image)
 {
-    byte buf[260], screen_palette[768];
-    int n;
-    /* The demo decodes screen and extension fields even when the caller
-     * only needs the image coordinates, pixels and palette. */
-    int screen_width, screen_height;
-    int resolution, exponent, global_count;
-    int left, width, height, local_count, minimum;
-    int disposal, user_input, transparent;
-    int delay, transparent_color;
-    int source, index;
-    int bits, clear, next, code;
-    byte **start;
-    int top;
-    byte *palette;
-    byte *pixels, *end;
-    float aspect;
-    int background;
+    byte buf[260];
+    int n, exponent, code;
+    int global_count;
+    int left, top;
+    int local_count, minimum;
+    int source, index, bits, clear, next;
+
     int has_global, sorted;
-    int has_local, interlaced;
-    byte *out;
+    byte screen_palette[768];
+    byte **start;
     int *length;
+    byte *palette, *pixels, *end, *out;
+
+    int width, height, has_local, interlaced;
+    /* The demo also decodes screen and extension metadata. */
+    int screen_width, screen_height, resolution;
+    float aspect;
+    int background, disposal, user_input, transparent;
+    int delay, transparent_color;
+
+
 
     /* The file wrapper owns the stream. */
     pixels = NULL;

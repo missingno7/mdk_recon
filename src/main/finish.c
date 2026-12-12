@@ -8,7 +8,7 @@
 #include "mdkfile.h"
 #include "menu.h"
 
-#include "movie.h"
+#include "flic.h"
 
 /* DirectDraw surface interface used by the 8-bit movie callback. */
 typedef struct Surface Surface;
