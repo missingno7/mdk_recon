@@ -1,0 +1,242 @@
+{
+ "primary": "mdkd3d",
+ "oracles": {
+  "mdk3dfx": {
+   "path": "assets/gog/MDK3DFX.EXE",
+   "size": 646144,
+   "sha256": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d",
+   "lock": {
+    "oracle": "mdk3dfx",
+    "file_sha256": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d",
+    "file_size": 646144,
+    "timestamp": 865469977,
+    "linker": [
+     2,
+     18
+    ],
+    "image_base": 4194304,
+    "entry_va": 4673410,
+    "checksum": 0,
+    "headers_sha256": "42467856d965159251f6e25edf66f8c4d9be1a80639c77a8f7b99f0c45c44a5e",
+    "sections": [
+     {
+      "name": "AUTO",
+      "rva": 4096,
+      "extent": 561152,
+      "rawoff": 1024,
+      "rawsize": 559616,
+      "chars": 1610612768,
+      "sha256": "af094a688b4779389144d8de137a664fbcc074d15a9d0f5f3e752bd7c5deb5d1"
+     },
+     {
+      "name": ".idata",
+      "rva": 565248,
+      "extent": 4096,
+      "rawoff": 560640,
+      "rawsize": 4096,
+      "chars": 3221225536,
+      "sha256": "e93ad82d02a7a1b1ea4be401edd48e1d036f3e4e6415b882135bb6b189089ffc"
+     },
+     {
+      "name": "DGROUP",
+      "rva": 569344,
+      "extent": 45056,
+      "rawoff": 564736,
+      "rawsize": 43520,
+      "chars": 3221225536,
+      "sha256": "2d5c68ba0a298a3611f1fc42cf5e263f6cd7e8707378e55d24260fc25bf32373"
+     },
+     {
+      "name": ".bss",
+      "rva": 614400,
+      "extent": 782336,
+      "rawoff": 0,
+      "rawsize": 779776,
+      "chars": 3221225600,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "name": ".reloc",
+      "rva": 1396736,
+      "extent": 40960,
+      "rawoff": 608256,
+      "rawsize": 37888,
+      "chars": 1107296320,
+      "sha256": "28dde3c0e7c29b11174dce6e9c3762f0e81816260835b36cfe388da682d965cd"
+     }
+    ],
+    "relocs": {
+     "count": 18232,
+     "highlow": 18155,
+     "multiset_sha256": "1087cd108d034ed7a407b70bcb87c08a14398c5e7085421d7d7e7f3b0aabd54b",
+     "ordered_sha256": "339e04518f07c022d1baa8f9fb3d5cb1cbe31010fab2c166270ee482d5bcef65",
+     "set_sha256": "97fc86c1e010d594af830bf12b2833ece9cff616a9f427df34b1805c9b02e263",
+     "types": [
+      0,
+      3
+     ]
+    },
+    "imports": 138,
+    "exports": []
+   }
+  },
+  "mdk95": {
+   "path": "assets/gog/MDK95.EXE",
+   "size": 684544,
+   "sha256": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+   "lock": {
+    "oracle": "mdk95",
+    "file_sha256": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+    "file_size": 684544,
+    "timestamp": 865469058,
+    "linker": [
+     2,
+     18
+    ],
+    "image_base": 4194304,
+    "entry_va": 4707620,
+    "checksum": 0,
+    "headers_sha256": "20d9eb050d10abdfc0ef984d5862d3f58ef461ce1968110bda802058202edf40",
+    "sections": [
+     {
+      "name": "AUTO",
+      "rva": 4096,
+      "extent": 598016,
+      "rawoff": 1024,
+      "rawsize": 594432,
+      "chars": 1610612768,
+      "sha256": "03639e0f34f4d844d3b61e950a5b3da2f9319e864b33726b826d496ae65f0b68"
+     },
+     {
+      "name": ".idata",
+      "rva": 602112,
+      "extent": 4096,
+      "rawoff": 595456,
+      "rawsize": 3584,
+      "chars": 3221225536,
+      "sha256": "73a32a59bffc73e2cb27cd9bd467db654fe35548d10cce2f97dd22d85fc69f9d"
+     },
+     {
+      "name": "DGROUP",
+      "rva": 606208,
+      "extent": 45056,
+      "rawoff": 599040,
+      "rawsize": 43520,
+      "chars": 3221225536,
+      "sha256": "929c3e908773051eae188e348ccea0ee9bb56586f25d0837345256327beb59dc"
+     },
+     {
+      "name": ".bss",
+      "rva": 651264,
+      "extent": 729088,
+      "rawoff": 0,
+      "rawsize": 727040,
+      "chars": 3221225600,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "name": ".reloc",
+      "rva": 1380352,
+      "extent": 45056,
+      "rawoff": 642560,
+      "rawsize": 41984,
+      "chars": 1107296320,
+      "sha256": "c2736f94e49d4638c0cccdcd00d7f9f0ce233754e9f6bb9f16370f933626f650"
+     }
+    ],
+    "relocs": {
+     "count": 20138,
+     "highlow": 20062,
+     "multiset_sha256": "1d09b1963f89c8b4d89e3882bcc05e5a0061b4fb624ffcda53a9b7a272a7043a",
+     "ordered_sha256": "bc3d9af57db86ee40757fc07470238d112f191dddd775c8d824a54d9bcdc4ece",
+     "set_sha256": "d6a38b14519d07ca84e4fb291d794c46b9cee780f276d1de6214db07caf0753a",
+     "types": [
+      0,
+      3
+     ]
+    },
+    "imports": 109,
+    "exports": []
+   }
+  },
+  "mdkd3d": {
+   "path": "assets/gog/MDKD3D.EXE",
+   "size": 671232,
+   "sha256": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+   "lock": {
+    "oracle": "mdkd3d",
+    "file_sha256": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+    "file_size": 671232,
+    "timestamp": 867692759,
+    "linker": [
+     2,
+     18
+    ],
+    "image_base": 4194304,
+    "entry_va": 4691788,
+    "checksum": 0,
+    "headers_sha256": "b8f91ed3a5790a39129353a16ce5d497bf0e6329737ce89f7c1774d107a9e005",
+    "sections": [
+     {
+      "name": "AUTO",
+      "rva": 4096,
+      "extent": 581632,
+      "rawoff": 1024,
+      "rawsize": 578560,
+      "chars": 1610612768,
+      "sha256": "02aa102180302a0be7a915d6415dbc84df7939d851a18429fa391080954189d6"
+     },
+     {
+      "name": ".idata",
+      "rva": 585728,
+      "extent": 4096,
+      "rawoff": 579584,
+      "rawsize": 3584,
+      "chars": 3221225536,
+      "sha256": "01bc8f18ea935a476574aa0aa3467c282b5d08beda15a72e7b36d37d7c925975"
+     },
+     {
+      "name": "DGROUP",
+      "rva": 589824,
+      "extent": 49152,
+      "rawoff": 583168,
+      "rawsize": 48640,
+      "chars": 3221225536,
+      "sha256": "524b4f02e0889a87d715b335b5d5fbf4629dd7aac5334b86809e41c04f45acb5"
+     },
+     {
+      "name": ".bss",
+      "rva": 638976,
+      "extent": 1044480,
+      "rawoff": 0,
+      "rawsize": 1043968,
+      "chars": 3221225600,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "name": ".reloc",
+      "rva": 1683456,
+      "extent": 40960,
+      "rawoff": 631808,
+      "rawsize": 39424,
+      "chars": 1107296320,
+      "sha256": "d948cccc022ee5b37e53113fd870ec57c04412eea08ca20b473c1362d5f6374d"
+     }
+    ],
+    "relocs": {
+     "count": 19008,
+     "highlow": 18937,
+     "multiset_sha256": "da1bdfad15cf2c040b3cbb29fdd1d22d9a5500c692ddd385818136ea488a2e71",
+     "ordered_sha256": "9fbd3eeaff950515f15565e635358241468e3ddf63ac847ba5f7dd71a4cb0371",
+     "set_sha256": "755c46334d6db94e99cfd5cc31d810c5d41eb566adf2debb071ffc4ec8626d6b",
+     "types": [
+      0,
+      3
+     ]
+    },
+    "imports": 109,
+    "exports": []
+   }
+  }
+ }
+}

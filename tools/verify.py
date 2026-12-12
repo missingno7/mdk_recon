@@ -1,0 +1,11 @@
+"""Check all locks and rebuild every accepted translation unit from source."""
+import gate
+import symbols
+
+if __name__ == "__main__":
+    state = symbols.ledger()
+    funcs, strict, normalized = gate.verify(state)
+    print(f"Verified {len(state['tus'])} TUs, {len(strict)} STRICT functions, "
+          f"{sum(funcs[v]['size'] for v in strict)} bytes, {len(normalized)} RELOC_NORMALIZED")
+    if not state["tus"]:
+        print("Empty ledger, no accepted source to rebuild.")

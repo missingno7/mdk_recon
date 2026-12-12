@@ -1,0 +1,80 @@
+{
+ "note": "Provisional reproduction profiles only",
+ "default": "frame",
+ "installs": {
+  "wc106": {
+   "dir": "watcom-10.6",
+   "tools": {
+    "wcc386": "BINNT/WCC386.EXE"
+   },
+   "include": [
+    "H",
+    "H/NT"
+   ],
+   "libraries": [
+    "LIB386/NT/CLIB3R.LIB",
+    "LIB386/NT/CLIB3S.LIB",
+    "LIB386/MATH387R.LIB",
+    "LIB386/MATH387S.LIB",
+    "LIB386/MATH3R.LIB",
+    "LIB386/MATH3S.LIB"
+   ],
+   "key_files": {
+    "BINNT/WCC386.EXE": "b533dd0b4685cd6e1b32a4dcb2e83624a5bf36d61453af6d171527602c049d7e",
+    "BINW/WCC386.EXE": "a257b6a25a95f02b404c4571839297af0a8cd941479f4dd19149ea949fd88c42",
+    "BINNT/WLINK.EXE": "b552cbf3627c7f4228dd8769c766047cf1ecb1d290fd3708b34b0e0589753ea3",
+    "LIB386/NT/CLIB3R.LIB": "4faccb44f2e63554b166acb5c79853859ff4ab50f92d66978a89806b23305fc6",
+    "LIB386/NT/CLIB3S.LIB": "8a420e6f3503dacf381294e56a15773839f37e8b4b7a718254b273fb68edfb14",
+    "LIB386/MATH387R.LIB": "52b07a575abdd7685d05cf0924697bdf3959486240a5a879cdb05e74ee8f5e71",
+    "LIB386/MATH387S.LIB": "e891569ec780e149832a53c9a95bc4722c0b84b9bc5b831a9d2a5194d579ed67",
+    "LIB386/MATH3R.LIB": "1d3c1c61a53394ef4c3a41a36a740c154f61a51439af50c25f3dfcfa0b67ef39",
+    "LIB386/MATH3S.LIB": "a925be8ed51506ea491ae4a6b4d462f4db556422674d5bb8ff5c7566ae908af8"
+   }
+  }
+ },
+ "profiles": {
+  "reg": {
+   "install": "wc106",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-fp5",
+    "-fpi87",
+    "-s",
+    "-otexan"
+   ]
+  },
+  "stack": {
+   "install": "wc106",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5s",
+    "-fp5",
+    "-fpi87",
+    "-s",
+    "-otexan"
+   ]
+  },
+  "frame": {
+   "install": "wc106",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-fp5",
+    "-fpi87",
+    "-s",
+    "-otexan",
+    "-of+"
+   ]
+  }
+ }
+}
