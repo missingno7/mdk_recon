@@ -109,3 +109,11 @@ must be recorded here with justification and review.
   unsupported starts and unresolved symbols deferred.
   Reviewed: counterexample analysis and failing controls in build/infra/REPORT5.md; test_gate 40/40 on empty and
   populated state; verify.py unchanged at 434 STRICT.
+- 2026-12-13 D21 (supervisor, measured): the lean lane setup is the default for all matching lanes: generated TU
+  capsule (tools/capsule.py) + docs/quickstart_draft.md (no full worker_brief/verification read) + tools/loop.py
+  + Codex auto-compaction at 90K tokens; astra **medium** for completions and ordinary TUs, **high** for large
+  untouched gameplay TUs; DIFF residue of register/stack/scheduling class goes to tools/permute.py (CPU) instead
+  of hand search. Lanes are generated from current ledger coverage (build/tu_coverage.csv), never from the old map.
+  Evidence (research/efficiency/lanes.csv): lean lanes 0.25-0.85 USD per new KB (savegame 0.40, options 0.25,
+  chunks 0.80, tr_alops high 0.85; endlev 1.84) vs 2.3-3 first passes and 4-8 second passes before; median
+  context 37K vs 128K tokens.
