@@ -1,0 +1,5936 @@
+[
+ {
+  "name": "alien_data",
+  "ps1_size": 928,
+  "ps1_layout": [
+   {
+    "name": "next",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 0,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "atype",
+    "code": 13,
+    "debug_size": 0,
+    "offset": 4,
+    "type": "unsigned short",
+    "size": 2
+   },
+   {
+    "name": "alive",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 6,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "dummy",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 7,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "hitpts",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 8,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "enemy",
+    "code": 24,
+    "debug_size": 140,
+    "offset": 12,
+    "type_id": "badguy",
+    "type": "struct badguy *",
+    "size": 4
+   },
+   {
+    "name": "pos",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 16,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "interpos",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 28,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "origin",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 40,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "vel",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 52,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "speed",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 64,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "maxspeed",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 68,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "accel",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 72,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "decel",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 76,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "ainertia",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 80,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "ginertia",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 84,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpn",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 88,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "last_vpn",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 92,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "tilt",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 96,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "scale",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 100,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "flooroff",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 104,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "arena",
+    "code": 24,
+    "debug_size": 0,
+    "offset": 108,
+    "type_id": "arena_struct",
+    "type": "struct arena_struct *",
+    "size": 4
+   },
+   {
+    "name": "minsx",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 112,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "minsy",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 114,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "maxsx",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 116,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "maxsy",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 118,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "minz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 120,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "maxz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 124,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "tform",
+    "code": 56,
+    "debug_size": 48,
+    "offset": 128,
+    "dimensions": [
+     12
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [12]",
+    "size": 48
+   },
+   {
+    "name": "rmat",
+    "code": 56,
+    "debug_size": 48,
+    "offset": 176,
+    "dimensions": [
+     12
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [12]",
+    "size": 48
+   },
+   {
+    "name": "frameno",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 224,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "framespd",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 228,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "iframeno",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 232,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "pathpause",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 234,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "pathspd",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 236,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "path",
+    "code": 24,
+    "debug_size": 44,
+    "offset": 240,
+    "type_id": "anon_PathData",
+    "type": "struct anon_PathData *",
+    "size": 4
+   },
+   {
+    "name": "pathidx",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 244,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "pathoff",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 248,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "pathangle",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 260,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "pathleftoff",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 264,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "cmdptr",
+    "code": 28,
+    "debug_size": 0,
+    "offset": 268,
+    "type": "unsigned char *",
+    "size": 4
+   },
+   {
+    "name": "ordercmdptr",
+    "code": 28,
+    "debug_size": 0,
+    "offset": 272,
+    "type": "unsigned char *",
+    "size": 4
+   },
+   {
+    "name": "death_command",
+    "code": 28,
+    "debug_size": 0,
+    "offset": 276,
+    "type": "unsigned char *",
+    "size": 4
+   },
+   {
+    "name": "anim",
+    "code": 24,
+    "debug_size": 12,
+    "offset": 280,
+    "type_id": "anon_AlienAnim",
+    "type": "struct anon_AlienAnim *",
+    "size": 4
+   },
+   {
+    "name": "animpause",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 284,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "rank",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 286,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "report_rank",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 287,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "timeout",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 288,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "command",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 290,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "cmdopt",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 291,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "homein",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 292,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "homein2",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 304,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "commander",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 316,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "vpnz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 320,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "soundno",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 324,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "soundfr",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 328,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "id",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 330,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "flags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 332,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "status",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 336,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "hitsound",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 340,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "diesound",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 344,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "ambient",
+    "code": 24,
+    "debug_size": 72,
+    "offset": 348,
+    "type_id": "s3d",
+    "type": "struct s3d *",
+    "size": 4
+   },
+   {
+    "name": "ambname",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 352,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "wounds",
+    "code": 120,
+    "debug_size": 32,
+    "offset": 356,
+    "dimensions": [
+     8
+    ],
+    "type_id": "chunk",
+    "type": "struct chunk *[8]",
+    "size": 32
+   },
+   {
+    "name": "lastpos",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 388,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "moved",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 400,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "bbox",
+    "code": 8,
+    "debug_size": 24,
+    "offset": 412,
+    "type_id": "anon_BoundBox",
+    "type": "struct anon_BoundBox",
+    "size": 24
+   },
+   {
+    "name": "refs",
+    "code": 56,
+    "debug_size": 96,
+    "offset": 436,
+    "dimensions": [
+     8
+    ],
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D [8]",
+    "size": 96
+   },
+   {
+    "name": "hitloc",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 532,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "hitob",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 544,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "hittype",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 545,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "wasshot",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 546,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "hitcolor",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 547,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "hitpoly",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 548,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "hitvpn",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 552,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "hitvpnz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 556,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "pausetime",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 560,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "pauseloc",
+    "code": 28,
+    "debug_size": 0,
+    "offset": 564,
+    "type": "unsigned char *",
+    "size": 4
+   },
+   {
+    "name": "vars",
+    "code": 56,
+    "debug_size": 16,
+    "offset": 568,
+    "dimensions": [
+     4
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [4]",
+    "size": 16
+   },
+   {
+    "name": "varflags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 584,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "gosubcnt",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 588,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "gosubsr",
+    "code": 124,
+    "debug_size": 16,
+    "offset": 592,
+    "dimensions": [
+     4
+    ],
+    "type": "unsigned char *[4]",
+    "size": 16
+   },
+   {
+    "name": "gosubsl",
+    "code": 124,
+    "debug_size": 16,
+    "offset": 608,
+    "dimensions": [
+     4
+    ],
+    "type": "unsigned char *[4]",
+    "size": 16
+   },
+   {
+    "name": "timers",
+    "code": 61,
+    "debug_size": 10,
+    "offset": 624,
+    "dimensions": [
+     5
+    ],
+    "type": "unsigned short [5]",
+    "size": 10
+   },
+   {
+    "name": "gluer1",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 634,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "gluer2",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 635,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "gluealien",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 636,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "limitbox",
+    "code": 8,
+    "debug_size": 24,
+    "offset": 640,
+    "type_id": "anon_BoundBox",
+    "type": "struct anon_BoundBox",
+    "size": 24
+   },
+   {
+    "name": "push",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 664,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "stuckcnt",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 676,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "stuckdcnt",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 677,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "orighitpts",
+    "code": 13,
+    "debug_size": 0,
+    "offset": 678,
+    "type": "unsigned short",
+    "size": 2
+   },
+   {
+    "name": "stuckdiff",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 680,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "standface",
+    "code": 24,
+    "debug_size": 36,
+    "offset": 692,
+    "type_id": "anon_Triangle",
+    "type": "struct anon_Triangle *",
+    "size": 4
+   },
+   {
+    "name": "standplane",
+    "code": 24,
+    "debug_size": 16,
+    "offset": 696,
+    "type_id": "anon_Plane3D",
+    "type": "struct anon_Plane3D *",
+    "size": 4
+   },
+   {
+    "name": "buddy",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 700,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "newarena",
+    "code": 24,
+    "debug_size": 0,
+    "offset": 704,
+    "type_id": "arena_struct",
+    "type": "struct arena_struct *",
+    "size": 4
+   },
+   {
+    "name": "touchscale",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 708,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "hitrange",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 712,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "objhideflags",
+    "code": 15,
+    "debug_size": 0,
+    "offset": 716,
+    "type": "unsigned long",
+    "size": 4
+   },
+   {
+    "name": "objphideflags",
+    "code": 15,
+    "debug_size": 0,
+    "offset": 720,
+    "type": "unsigned long",
+    "size": 4
+   },
+   {
+    "name": "lines",
+    "code": 8,
+    "debug_size": 52,
+    "offset": 724,
+    "type_id": "anon_63105",
+    "type": "struct anon_63105",
+    "size": 52
+   },
+   {
+    "name": "u",
+    "code": 8,
+    "debug_size": 152,
+    "offset": 776,
+    "type_id": "anon_64073",
+    "type": "struct anon_64073",
+    "size": 152
+   }
+  ],
+  "pc_size": 814,
+  "size_evidence": "0041b5ef..0041b607 linked array step, 0045fe11 clear",
+  "secondary_label": "Object",
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "next",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "next",
+    "functions": [
+     "FALL3D_LoseAlien",
+     "animate_alien",
+     "setup_alien_defaults",
+     "arena_aliens",
+     "tpath_alien",
+     "tmove_aliens",
+     "change_alien_arena",
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "trun_ws_nuke",
+     "handle_cow_alien",
+     "tinertia_alien",
+     "put_free_alien",
+     "get_free_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "ALIEN_BlowPartOff",
+     "find_door_alien",
+     "gen_blit_alien",
+     "gen_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePickup",
+     "FALL3D_HandleRadar",
+     "FALL3D_HandlePlayer",
+     "FALL3D_HandleBones"
+    ],
+    "note": ""
+   },
+   {
+    "name": "atype",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "model_index",
+    "functions": [
+     "animate_alien",
+     "arena_aliens",
+     "tinertia_alien",
+     "get_free_alien",
+     "tcmd_alien",
+     "ALIEN_BlowPartOff",
+     "find_door_alien",
+     "gen_blit_alien",
+     "gen_alien",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "FALL3D_HandleMissile"
+    ],
+    "note": ""
+   },
+   {
+    "name": "alive",
+    "ps1_offset": 6,
+    "pc_offset": 6,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "active",
+    "functions": [
+     "arena_aliens",
+     "tmove_aliens",
+     "get_free_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "ALIEN_BlowPartOff",
+     "find_door_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "FALL3D_HandleMissile"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitpts",
+    "ps1_offset": 8,
+    "pc_offset": 8,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "health",
+    "functions": [
+     "setup_alien_defaults",
+     "arena_aliens",
+     "tmove_aliens",
+     "tinertia_alien",
+     "get_free_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "ALIEN_BlowPartOff",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet",
+     "BulletMoveHome"
+    ],
+    "note": ""
+   },
+   {
+    "name": "enemy",
+    "ps1_offset": 12,
+    "pc_offset": 12,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "model",
+    "functions": [
+     "setup_alien_draw",
+     "setup_alien_defaults",
+     "FALL3D_HandleRadar",
+     "animate_alien",
+     "arena_aliens",
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "toper_alien",
+     "ALIEN_BlowPartOff",
+     "gen_blit_alien",
+     "gen_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "FALL3D_LoseAlien",
+     "FALL3D_HandleMissile"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pos",
+    "ps1_offset": 16,
+    "pc_offset": 16,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "x",
+    "functions": [
+     "tpath_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePickup",
+     "setup_alien_draw",
+     "arena_aliens",
+     "tmove_aliens",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "handle_cow_alien",
+     "tinertia_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "ALIEN_BlowPartOff",
+     "gen_blit_alien",
+     "gen_alien",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "FALL3D_HandleRadar",
+     "FALL3D_HandlePlayer",
+     "FALL3D_HandleBones",
+     "STREAM_HandleGunter",
+     "STREAM_HandlePower150",
+     "STREAM_HandleProf"
+    ],
+    "note": ""
+   },
+   {
+    "name": "origin",
+    "ps1_offset": 40,
+    "pc_offset": 28,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "spawn_x_or_pivot",
+    "functions": [
+     "arena_aliens",
+     "tcmd_alien",
+     "ALIEN_BlowPartOff",
+     "gen_blit_alien",
+     "gen_alien",
+     "FALL3D_HandleRadar",
+     "STREAM_HandleProf"
+    ],
+    "note": ""
+   },
+   {
+    "name": "vel",
+    "ps1_offset": 52,
+    "pc_offset": 40,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "vx",
+    "functions": [
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePickup",
+     "trun_thrownpickup",
+     "tinertia_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "FALL3D_HandleRadar",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "speed",
+    "ps1_offset": 64,
+    "pc_offset": 52,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "speed",
+    "functions": [
+     "STREAM_HandleGunter",
+     "STREAM_HandlePower150",
+     "STREAM_HandleProf",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "maxspeed",
+    "ps1_offset": 68,
+    "pc_offset": 56,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "max_speed",
+    "functions": [
+     "setup_alien_defaults",
+     "toper_alien"
+    ],
+    "note": "setup_alien_defaults writes 50 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "accel",
+    "ps1_offset": 72,
+    "pc_offset": 60,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "acceleration",
+    "functions": [
+     "setup_alien_defaults",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": "setup_alien_defaults writes 10 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "decel",
+    "ps1_offset": 76,
+    "pc_offset": 64,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "deceleration",
+    "functions": [
+     "setup_alien_defaults",
+     "toper_alien"
+    ],
+    "note": "setup_alien_defaults writes 15 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "ainertia",
+    "ps1_offset": 80,
+    "pc_offset": 68,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "friction",
+    "functions": [
+     "setup_alien_defaults",
+     "trun_thrownpickup",
+     "tinertia_alien",
+     "tcmd_alien"
+    ],
+    "note": "setup_alien_defaults writes 64 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "ginertia",
+    "ps1_offset": 84,
+    "pc_offset": 72,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "gravity",
+    "functions": [
+     "setup_alien_defaults",
+     "tcmd_alien"
+    ],
+    "note": "setup_alien_defaults writes 32 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "vpn",
+    "ps1_offset": 88,
+    "pc_offset": 76,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "yaw",
+    "functions": [
+     "change_alien_arena",
+     "setup_alien_draw",
+     "tpath_alien",
+     "tmove_aliens",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "toper_alien",
+     "Alien_CheckTouchDamage",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePickup",
+     "FALL3D_HandlePlayer",
+     "FALL3D_HandleBones",
+     "STREAM_HandleProf"
+    ],
+    "note": "0043ca89 x87 angle adjustment, 360.0 at 0043ca95"
+   },
+   {
+    "name": "last_vpn",
+    "ps1_offset": 92,
+    "pc_offset": 80,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "last_yaw",
+    "functions": [
+     "setup_alien_draw",
+     "tmove_aliens",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "tilt",
+    "ps1_offset": 96,
+    "pc_offset": 84,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "roll",
+    "functions": [
+     "setup_alien_draw",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "toper_alien",
+     "FALL3D_HandlePlayer",
+     "FALL3D_HandleBones"
+    ],
+    "note": ""
+   },
+   {
+    "name": "scale",
+    "ps1_offset": 100,
+    "pc_offset": 88,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "scale",
+    "functions": [
+     "setup_alien_defaults",
+     "setup_alien_draw",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "toper_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer",
+     "FALL3D_HandleBones"
+    ],
+    "note": "setup_alien_defaults writes 1 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "flooroff",
+    "ps1_offset": 104,
+    "pc_offset": 92,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "height_offset",
+    "functions": [
+     "STREAM_HandleGunter",
+     "STREAM_HandlePower150",
+     "setup_alien_draw",
+     "trun_pickup",
+     "tinertia_alien",
+     "tcmd_alien",
+     "STREAM_HandleProf"
+    ],
+    "note": ""
+   },
+   {
+    "name": "arena",
+    "ps1_offset": 108,
+    "pc_offset": 96,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "arena",
+    "functions": [
+     "change_alien_arena",
+     "setup_alien_defaults",
+     "handle_door_alien",
+     "put_free_alien",
+     "FALL3D_LoseAlien",
+     "arena_aliens",
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "trun_ws_nuke",
+     "tinertia_alien",
+     "get_free_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "ALIEN_BlowPartOff",
+     "find_door_alien",
+     "gen_blit_alien",
+     "gen_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet",
+     "FALL3D_HandleMissile"
+    ],
+    "note": "0043ca0a reads current, 0043ca81 updates"
+   },
+   {
+    "name": "frameno",
+    "ps1_offset": 224,
+    "pc_offset": 220,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "animation_time",
+    "functions": [
+     "animate_alien",
+     "handle_door_alien",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "trun_ws_nuke",
+     "tcmd_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "framespd",
+    "ps1_offset": 228,
+    "pc_offset": 224,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "animation_fps",
+    "functions": [
+     "setup_alien_defaults",
+     "animate_alien",
+     "handle_door_alien",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien"
+    ],
+    "note": "setup_alien_defaults writes 30 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "iframeno",
+    "ps1_offset": 232,
+    "pc_offset": 228,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "frame",
+    "functions": [
+     "animate_alien",
+     "handle_door_alien",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "tmove_bullet",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pathpause",
+    "ps1_offset": 234,
+    "pc_offset": 230,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "path_stop_frame",
+    "functions": [
+     "tpath_alien",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pathspd",
+    "ps1_offset": 236,
+    "pc_offset": 232,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "path_speed",
+    "functions": [
+     "setup_alien_defaults",
+     "tpath_alien",
+     "tcmd_alien"
+    ],
+    "note": "setup_alien_defaults writes 1 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "path",
+    "ps1_offset": 240,
+    "pc_offset": 236,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "path",
+    "functions": [
+     "tpath_alien",
+     "setup_alien_draw",
+     "tmove_aliens",
+     "trun_thrownpickup",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pathidx",
+    "ps1_offset": 244,
+    "pc_offset": 240,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "path_time",
+    "functions": [
+     "tpath_alien",
+     "trun_thrownpickup",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pathoff",
+    "ps1_offset": 248,
+    "pc_offset": 244,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "path_dx",
+    "functions": [
+     "tpath_alien",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pathangle",
+    "ps1_offset": 260,
+    "pc_offset": 256,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "path_yaw_offset",
+    "functions": [
+     "tpath_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pathleftoff",
+    "ps1_offset": 264,
+    "pc_offset": 260,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "opcode199",
+    "functions": [
+     "tpath_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "cmdptr",
+    "ps1_offset": 268,
+    "pc_offset": 264,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "restart_pc",
+    "functions": [
+     "setup_alien_defaults",
+     "arena_aliens",
+     "tmove_aliens",
+     "tcmd_alien",
+     "gen_blit_alien",
+     "gen_alien",
+     "FALL3D_HandleMissile"
+    ],
+    "note": ""
+   },
+   {
+    "name": "ordercmdptr",
+    "ps1_offset": 272,
+    "pc_offset": 268,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "commanded_pc",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "death_command",
+    "ps1_offset": 276,
+    "pc_offset": 272,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "death_script",
+    "functions": [
+     "get_free_alien",
+     "tcmd_alien",
+     "FALL3D_HandleMissile"
+    ],
+    "note": ""
+   },
+   {
+    "name": "anim",
+    "ps1_offset": 280,
+    "pc_offset": 276,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "animation",
+    "functions": [
+     "trun_ws_nuke",
+     "animate_alien",
+     "handle_door_alien",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "animpause",
+    "ps1_offset": 284,
+    "pc_offset": 280,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "end_frame",
+    "functions": [
+     "animate_alien",
+     "handle_door_alien",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "rank",
+    "ps1_offset": 286,
+    "pc_offset": 282,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "priority",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "report_rank",
+    "ps1_offset": 287,
+    "pc_offset": 283,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "obey",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "timeout",
+    "ps1_offset": 288,
+    "pc_offset": 284,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "kind_or_counter",
+    "functions": [
+     "arena_aliens",
+     "tcmd_alien",
+     "toper_alien",
+     "gen_blit_alien",
+     "gen_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePickup",
+     "FALL3D_HandleRadar"
+    ],
+    "note": ""
+   },
+   {
+    "name": "command",
+    "ps1_offset": 290,
+    "pc_offset": 286,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "motion_command",
+    "functions": [
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "trun_pickup",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "cmdopt",
+    "ps1_offset": 291,
+    "pc_offset": 287,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "parameter",
+    "functions": [
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "homein",
+    "ps1_offset": 292,
+    "pc_offset": 288,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "target_x",
+    "functions": [
+     "tcmd_alien",
+     "toper_alien",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandleRadar"
+    ],
+    "note": ""
+   },
+   {
+    "name": "homein2",
+    "ps1_offset": 304,
+    "pc_offset": 300,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "waypoint_or_formation",
+    "functions": [
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "commander",
+    "ps1_offset": 316,
+    "pc_offset": 312,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "leader",
+    "functions": [
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "vpnz",
+    "ps1_offset": 320,
+    "pc_offset": 316,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "pitch_or_bank",
+    "functions": [
+     "setup_alien_draw",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "toper_alien",
+     "Alien_CheckTouchDamage",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer",
+     "FALL3D_HandleBones"
+    ],
+    "note": ""
+   },
+   {
+    "name": "soundno",
+    "ps1_offset": 324,
+    "pc_offset": 320,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "sound_name",
+    "functions": [
+     "animate_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "soundfr",
+    "ps1_offset": 328,
+    "pc_offset": 324,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "sound_frame",
+    "functions": [
+     "animate_alien",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "id",
+    "ps1_offset": 330,
+    "pc_offset": 326,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "instance_id",
+    "functions": [
+     "arena_aliens",
+     "tcmd_alien",
+     "toper_alien",
+     "gen_blit_alien",
+     "gen_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "flags",
+    "ps1_offset": 332,
+    "pc_offset": 328,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "flags",
+    "functions": [
+     "setup_alien_draw",
+     "trun_pickup",
+     "handle_cow_alien",
+     "tinertia_alien",
+     "animate_alien",
+     "arena_aliens",
+     "tmove_aliens",
+     "handle_door_alien",
+     "trun_thrownpickup",
+     "get_free_alien",
+     "tcmd_alien",
+     "toper_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet",
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "status",
+    "ps1_offset": 336,
+    "pc_offset": 332,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "contact_flags",
+    "functions": [
+     "tinertia_alien",
+     "trun_pickup",
+     "trun_thrownpickup",
+     "handle_cow_alien",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "diesound",
+    "ps1_offset": 344,
+    "pc_offset": 340,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "explosion_sound",
+    "functions": [
+     "destroy_alien0"
+    ],
+    "note": ""
+   },
+   {
+    "name": "ambient",
+    "ps1_offset": 348,
+    "pc_offset": 344,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "voice",
+    "functions": [
+     "arena_aliens",
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "trun_thrownpickup",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "ambname",
+    "ps1_offset": 352,
+    "pc_offset": 348,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "voice_name",
+    "functions": [
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "trun_thrownpickup",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "wounds",
+    "ps1_offset": 356,
+    "pc_offset": 352,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "attached_effects",
+    "functions": [
+     "destroy_alien0",
+     "destroy_alien_quiet",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "lastpos",
+    "ps1_offset": 388,
+    "pc_offset": 384,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "previous_position",
+    "functions": [
+     "FALL3D_HandleMissile",
+     "FALL3D_HandlePickup",
+     "arena_aliens",
+     "tmove_aliens",
+     "trun_thrownpickup",
+     "tcmd_alien",
+     "toper_alien",
+     "gen_blit_alien",
+     "gen_alien",
+     "FALL3D_HandleRadar"
+    ],
+    "note": ""
+   },
+   {
+    "name": "moved",
+    "ps1_offset": 400,
+    "pc_offset": 396,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "measured_velocity",
+    "functions": [
+     "tmove_aliens",
+     "destroy_alien0"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bbox",
+    "ps1_offset": 412,
+    "pc_offset": 408,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "bounds",
+    "functions": [
+     "setup_alien_draw",
+     "tinertia_alien",
+     "tcmd_alien",
+     "Alien_CheckTouchDamage",
+     "FALL3D_HandlePlayer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "refs",
+    "ps1_offset": 436,
+    "pc_offset": 432,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "attachment_points",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitloc",
+    "ps1_offset": 532,
+    "pc_offset": 528,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_position",
+    "functions": [
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitob",
+    "ps1_offset": 544,
+    "pc_offset": 540,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_part",
+    "functions": [
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hittype",
+    "ps1_offset": 545,
+    "pc_offset": 541,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_cause",
+    "functions": [
+     "Alien_CheckTouchDamage",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "wasshot",
+    "ps1_offset": 546,
+    "pc_offset": 542,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_event",
+    "functions": [
+     "tcmd_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitcolor",
+    "ps1_offset": 547,
+    "pc_offset": 543,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "invulnerable",
+    "functions": [
+     "tcmd_alien",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitpoly",
+    "ps1_offset": 548,
+    "pc_offset": 544,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_face",
+    "functions": [
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitvpn",
+    "ps1_offset": 552,
+    "pc_offset": 548,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_yaw",
+    "functions": [
+     "tcmd_alien",
+     "Alien_CheckTouchDamage",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hitvpnz",
+    "ps1_offset": 556,
+    "pc_offset": 552,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "Alien_CheckTouchDamage",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pausetime",
+    "ps1_offset": 560,
+    "pc_offset": 556,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "wait_seconds",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pauseloc",
+    "ps1_offset": 564,
+    "pc_offset": 560,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "resume_pc",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "gosubcnt",
+    "ps1_offset": 588,
+    "pc_offset": 584,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "depth",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "timers",
+    "ps1_offset": 624,
+    "pc_offset": 620,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "counters",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "gluer1",
+    "ps1_offset": 634,
+    "pc_offset": 630,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "motion74_a",
+    "functions": [
+     "trun_pickup",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "gluer2",
+    "ps1_offset": 635,
+    "pc_offset": 631,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "motion74_b",
+    "functions": [
+     "trun_pickup",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "gluealien",
+    "ps1_offset": 636,
+    "pc_offset": 632,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "followed_object",
+    "functions": [
+     "trun_pickup",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "push",
+    "ps1_offset": 664,
+    "pc_offset": 660,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "push_x",
+    "functions": [
+     "tpath_alien",
+     "trun_pickup",
+     "tinertia_alien",
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "stuckcnt",
+    "ps1_offset": 676,
+    "pc_offset": 672,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "replans",
+    "functions": [
+     "tcmd_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "stuckdcnt",
+    "ps1_offset": 677,
+    "pc_offset": 673,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "stuck_ticks",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "orighitpts",
+    "ps1_offset": 678,
+    "pc_offset": 674,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "maximum_health",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "stuckdiff",
+    "ps1_offset": 680,
+    "pc_offset": 676,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "stuck_distance",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "standface",
+    "ps1_offset": 692,
+    "pc_offset": 688,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_triangle",
+    "functions": [
+     "tinertia_alien",
+     "toper_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "standplane",
+    "ps1_offset": 696,
+    "pc_offset": 692,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "tinertia_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "buddy",
+    "ps1_offset": 700,
+    "pc_offset": 696,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "linked_object",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "newarena",
+    "ps1_offset": 704,
+    "pc_offset": 700,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "pending_arena",
+    "functions": [
+     "change_alien_arena",
+     "tmove_aliens",
+     "handle_door_alien",
+     "tinertia_alien",
+     "tcmd_alien"
+    ],
+    "note": "0043ca0d compares pending, 0043ca71 clears"
+   },
+   {
+    "name": "touchscale",
+    "ps1_offset": 708,
+    "pc_offset": 704,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "bounds_scale",
+    "functions": [
+     "setup_alien_defaults",
+     "tcmd_alien",
+     "Alien_CheckTouchDamage"
+    ],
+    "note": "setup_alien_defaults writes 1 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "hitrange",
+    "ps1_offset": 712,
+    "pc_offset": 708,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "blast_limit",
+    "functions": [
+     "setup_alien_defaults"
+    ],
+    "note": "setup_alien_defaults writes 1000 in PS 16.16 vs PC binary32"
+   },
+   {
+    "name": "objhideflags",
+    "ps1_offset": 716,
+    "pc_offset": 712,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "hidden_mask",
+    "functions": [
+     "setup_alien_draw",
+     "arena_aliens",
+     "handle_door_alien",
+     "destroy_alien0",
+     "tcmd_alien",
+     "ALIEN_BlowPartOff",
+     "Alien_CheckTouchDamage",
+     "BulletMoveHome"
+    ],
+    "note": ""
+   },
+   {
+    "name": "objphideflags",
+    "ps1_offset": 720,
+    "pc_offset": 716,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "locked_mask",
+    "functions": [
+     "tcmd_alien",
+     "ALIEN_BlowPartOff"
+    ],
+    "note": ""
+   },
+   {
+    "name": "lines",
+    "ps1_offset": 724,
+    "pc_offset": 720,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "line_colour",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "vars",
+    "ps1_offset": 568,
+    "pc_offset": 564,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "get_var_ptr"
+    ],
+    "note": "selector 2 before adding scaled index"
+   },
+   {
+    "name": "varflags",
+    "ps1_offset": 584,
+    "pc_offset": 580,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "get_flag_ptr"
+    ],
+    "note": "selector 2"
+   }
+  ]
+ },
+ {
+  "name": "arena_struct",
+  "ps1_size": 1248,
+  "ps1_layout": [
+   {
+    "name": "name",
+    "code": 50,
+    "debug_size": 10,
+    "offset": 0,
+    "dimensions": [
+     10
+    ],
+    "type": "char [10]",
+    "size": 10
+   },
+   {
+    "name": "dummy",
+    "code": 60,
+    "debug_size": 2,
+    "offset": 10,
+    "dimensions": [
+     2
+    ],
+    "type": "unsigned char [2]",
+    "size": 2
+   },
+   {
+    "name": "nverts",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 12,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "ntris",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 16,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "nnodes",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 20,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "nmats",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 24,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "matnames",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 28,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "matlkup",
+    "code": 88,
+    "debug_size": 52,
+    "offset": 32,
+    "type_id": "matdef",
+    "type": "struct matdef **",
+    "size": 4
+   },
+   {
+    "name": "verts",
+    "code": 24,
+    "debug_size": 12,
+    "offset": 36,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D *",
+    "size": 4
+   },
+   {
+    "name": "tris",
+    "code": 24,
+    "debug_size": 36,
+    "offset": 40,
+    "type_id": "anon_Triangle",
+    "type": "struct anon_Triangle *",
+    "size": 4
+   },
+   {
+    "name": "nodes",
+    "code": 24,
+    "debug_size": 44,
+    "offset": 44,
+    "type_id": "anon_BspNode",
+    "type": "struct anon_BspNode *",
+    "size": 4
+   },
+   {
+    "name": "pvs",
+    "code": 28,
+    "debug_size": 0,
+    "offset": 48,
+    "type": "unsigned char *",
+    "size": 4
+   },
+   {
+    "name": "tfvertbase",
+    "code": 24,
+    "debug_size": 24,
+    "offset": 52,
+    "type_id": "anon_Point3D2D",
+    "type": "struct anon_Point3D2D *",
+    "size": 4
+   },
+   {
+    "name": "nhot",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 56,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "hotlist",
+    "code": 24,
+    "debug_size": 36,
+    "offset": 60,
+    "type_id": "hotspot_struct",
+    "type": "struct hotspot_struct *",
+    "size": 4
+   },
+   {
+    "name": "palette",
+    "code": 28,
+    "debug_size": 0,
+    "offset": 64,
+    "type": "unsigned char *",
+    "size": 4
+   },
+   {
+    "name": "flags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 68,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "vars",
+    "code": 56,
+    "debug_size": 16,
+    "offset": 72,
+    "dimensions": [
+     4
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [4]",
+    "size": 16
+   },
+   {
+    "name": "varflags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 88,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "chunk",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 92,
+    "type_id": "anon_67966",
+    "type": "struct anon_67966",
+    "size": 12
+   },
+   {
+    "name": "alive_alien",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 104,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "bspcolflg",
+    "code": 60,
+    "debug_size": 16,
+    "offset": 108,
+    "dimensions": [
+     16
+    ],
+    "type": "unsigned char [16]",
+    "size": 16
+   },
+   {
+    "name": "bspvisflg",
+    "code": 60,
+    "debug_size": 16,
+    "offset": 124,
+    "dimensions": [
+     16
+    ],
+    "type": "unsigned char [16]",
+    "size": 16
+   },
+   {
+    "name": "bspviscmd",
+    "code": 52,
+    "debug_size": 64,
+    "offset": 140,
+    "dimensions": [
+     16
+    ],
+    "type": "int [16]",
+    "size": 64
+   },
+   {
+    "name": "bspvisdamage",
+    "code": 52,
+    "debug_size": 64,
+    "offset": 204,
+    "dimensions": [
+     16
+    ],
+    "type": "int [16]",
+    "size": 64
+   },
+   {
+    "name": "bspvisoff1",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 268,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "bspvisoff2",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 272,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "bspvisoff3",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 276,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "control",
+    "code": 8,
+    "debug_size": 928,
+    "offset": 280,
+    "type_id": "alien_data",
+    "type": "struct alien_data",
+    "size": 928
+   },
+   {
+    "name": "bbox",
+    "code": 8,
+    "debug_size": 24,
+    "offset": 1208,
+    "type_id": "anon_BoundBox",
+    "type": "struct anon_BoundBox",
+    "size": 24
+   },
+   {
+    "name": "fans",
+    "code": 24,
+    "debug_size": 64,
+    "offset": 1232,
+    "type_id": "a_fan_struct",
+    "type": "struct a_fan_struct *",
+    "size": 4
+   },
+   {
+    "name": "normalzang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 1236,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "Deactivated",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 1240,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "Activated",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 1241,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "Number",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 1242,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "MickDraw",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 1243,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "MikeArena",
+    "code": 24,
+    "debug_size": 64,
+    "offset": 1244,
+    "type_id": "anon_SMikeArena",
+    "type": "struct anon_SMikeArena *",
+    "size": 4
+   }
+  ],
+  "pc_size": 1126,
+  "size_evidence": "00419c86 traversal step and 0041b4b5 count multiplier",
+  "secondary_label": "Arena",
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "matlkup",
+    "ps1_offset": 32,
+    "pc_offset": 32,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "animated_textures",
+    "functions": [
+     "free_arena",
+     "traversal_load",
+     "CHUNK_CreateStreamer",
+     "arena_aliens",
+     "tcmd_alien",
+     "bsp_set_vis",
+     "BSP_RegisterHit",
+     "FAN_CheckConveyors",
+     "FAN_FaceIsConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "matnames",
+    "ps1_offset": 28,
+    "pc_offset": 28,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "traversal_load",
+     "check_connect",
+     "arena_aliens",
+     "tcmd_alien",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "nmats",
+    "ps1_offset": 24,
+    "pc_offset": 24,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "animated_count",
+    "functions": [
+     "traversal_load",
+     "check_connect",
+     "arena_aliens",
+     "tmove_aliens",
+     "tinertia_alien",
+     "tcmd_alien",
+     "FAN_CheckConveyors",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "verts",
+    "ps1_offset": 36,
+    "pc_offset": 36,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "bsp_0",
+    "functions": [
+     "force_teleport",
+     "CHUNK_CheckMoveAndChangeArenas",
+     "tcmd_alien",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "tris",
+    "ps1_offset": 40,
+    "pc_offset": 40,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "triangles",
+    "functions": [
+     "CHUNK_CreateStreamer",
+     "CHUNK_CheckMoveAndChangeArenas",
+     "tcmd_alien",
+     "BSP_RegisterHit",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "nodes",
+    "ps1_offset": 44,
+    "pc_offset": 44,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "bsp_2",
+    "functions": [
+     "CHUNK_CheckMoveAndChangeArenas",
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "nhot",
+    "ps1_offset": 56,
+    "pc_offset": 56,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "hotspot_count",
+    "functions": [
+     "check_connect",
+     "arena_aliens",
+     "activate_arena",
+     "traversal_load",
+     "force_teleport",
+     "tcmd_alien",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "hotlist",
+    "ps1_offset": 60,
+    "pc_offset": 60,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "hotspots",
+    "functions": [
+     "check_connect",
+     "activate_arena",
+     "traversal_load",
+     "force_teleport",
+     "CHUNK_CreateStreamer",
+     "arena_aliens",
+     "tcmd_alien",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "palette",
+    "ps1_offset": 64,
+    "pc_offset": 64,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "activate_arena",
+     "traversal_load",
+     "CHUNK_CreateStreamer",
+     "tcmd_alien",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "flags",
+    "ps1_offset": 68,
+    "pc_offset": 68,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "flags",
+    "functions": [
+     "show_arena",
+     "traversal_load",
+     "force_teleport",
+     "CHUNK_CreateStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "chunk",
+    "ps1_offset": 92,
+    "pc_offset": 92,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "effects",
+    "functions": [
+     "CHUNK_ProcessChunkList",
+     "traversal_load",
+     "create_ricochet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "alive_alien",
+    "ps1_offset": 104,
+    "pc_offset": 104,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": "objects",
+    "functions": [
+     "change_alien_arena",
+     "tmove_aliens",
+     "activate_arena",
+     "arena_aliens",
+     "clear_dead_aliens",
+     "put_free_alien",
+     "get_free_alien",
+     "tcmd_alien",
+     "find_door_alien"
+    ],
+    "note": "0043ca19 reads list head, 0043cad7 updates"
+   },
+   {
+    "name": "bspcolflg",
+    "ps1_offset": 108,
+    "pc_offset": 108,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_behavior",
+    "functions": [
+     "tcmd_alien",
+     "BSP_RegisterHit"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bspvisflg",
+    "ps1_offset": 124,
+    "pc_offset": 124,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "hit_mask",
+    "functions": [
+     "CHUNK_CreateStreamer",
+     "tcmd_alien",
+     "BSP_RegisterHit"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bspviscmd",
+    "ps1_offset": 140,
+    "pc_offset": 140,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "group_scripts",
+    "functions": [
+     "tcmd_alien",
+     "BSP_RegisterHit"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bspvisdamage",
+    "ps1_offset": 204,
+    "pc_offset": 204,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "group_counters",
+    "functions": [
+     "tcmd_alien",
+     "BSP_RegisterHit"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bspvisoff1",
+    "ps1_offset": 268,
+    "pc_offset": 268,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "group_mask20",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bspvisoff2",
+    "ps1_offset": 272,
+    "pc_offset": 272,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "group_mask10",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bspvisoff3",
+    "ps1_offset": 276,
+    "pc_offset": 276,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "destroyed_mask",
+    "functions": [
+     "tcmd_alien",
+     "BSP_RegisterHit"
+    ],
+    "note": ""
+   },
+   {
+    "name": "control",
+    "ps1_offset": 280,
+    "pc_offset": 280,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "embedded_object",
+    "functions": [
+     "tcmd_alien"
+    ],
+    "note": ""
+   },
+   {
+    "name": "fans",
+    "ps1_offset": 1232,
+    "pc_offset": 1118,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "fans",
+    "functions": [
+     "FAN_GetNewFan",
+     "FAN_Find",
+     "FAN_CheckConveyors",
+     "FAN_FaceIsConveyor",
+     "FAN_HandleFans",
+     "FAN_Check"
+    ],
+    "note": "00413a67..00413a75 links new node"
+   },
+   {
+    "name": "normalzang",
+    "ps1_offset": 1236,
+    "pc_offset": 1122,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "camera_pitch",
+    "functions": [
+     "traversal_load"
+    ],
+    "note": ""
+   },
+   {
+    "name": "vars",
+    "ps1_offset": 72,
+    "pc_offset": 72,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "get_var_ptr"
+    ],
+    "note": "selector 1 before adding scaled index"
+   },
+   {
+    "name": "varflags",
+    "ps1_offset": 88,
+    "pc_offset": 88,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "get_flag_ptr"
+    ],
+    "note": "selector 1"
+   }
+  ]
+ },
+ {
+  "name": "chunk",
+  "ps1_size": 604,
+  "ps1_layout": [
+   {
+    "name": "next",
+    "code": 24,
+    "debug_size": 604,
+    "offset": 0,
+    "type_id": "chunk",
+    "type": "struct chunk *",
+    "size": 4
+   },
+   {
+    "name": "prev",
+    "code": 24,
+    "debug_size": 604,
+    "offset": 4,
+    "type_id": "chunk",
+    "type": "struct chunk *",
+    "size": 4
+   },
+   {
+    "name": "arena",
+    "code": 24,
+    "debug_size": 0,
+    "offset": 8,
+    "type_id": "arena_struct",
+    "type": "struct arena_struct *",
+    "size": 4
+   },
+   {
+    "name": "runme",
+    "code": 148,
+    "debug_size": 0,
+    "offset": 12,
+    "type": "int (*)()",
+    "size": 4
+   },
+   {
+    "name": "drawme",
+    "code": 145,
+    "debug_size": 0,
+    "offset": 16,
+    "type": "void (*)()",
+    "size": 4
+   },
+   {
+    "name": "mat",
+    "code": 56,
+    "debug_size": 48,
+    "offset": 20,
+    "dimensions": [
+     12
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [12]",
+    "size": 48
+   },
+   {
+    "name": "dmat",
+    "code": 56,
+    "debug_size": 48,
+    "offset": 68,
+    "dimensions": [
+     12
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [12]",
+    "size": 48
+   },
+   {
+    "name": "bbox",
+    "code": 8,
+    "debug_size": 24,
+    "offset": 116,
+    "type_id": "anon_BoundBox",
+    "type": "struct anon_BoundBox",
+    "size": 24
+   },
+   {
+    "name": "chunk",
+    "code": 8,
+    "debug_size": 252,
+    "offset": 140,
+    "type_id": "anon_61290",
+    "type": "struct anon_61290",
+    "size": 252
+   },
+   {
+    "name": "object",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 392,
+    "type_id": "anon_61508",
+    "type": "struct anon_61508",
+    "size": 12
+   },
+   {
+    "name": "blit",
+    "code": 8,
+    "debug_size": 60,
+    "offset": 404,
+    "type_id": "anon_61820",
+    "type": "struct anon_61820",
+    "size": 60
+   },
+   {
+    "name": "streamer",
+    "code": 8,
+    "debug_size": 104,
+    "offset": 464,
+    "type_id": "anon_62048",
+    "type": "struct anon_62048",
+    "size": 104
+   },
+   {
+    "name": "flags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 568,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "spd",
+    "code": 56,
+    "debug_size": 12,
+    "offset": 572,
+    "dimensions": [
+     3
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [3]",
+    "size": 12
+   },
+   {
+    "name": "life",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 584,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "priority",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 588,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "smokefreq",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 592,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "defsmokefreq",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 596,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "newarena",
+    "code": 24,
+    "debug_size": 0,
+    "offset": 600,
+    "type_id": "arena_struct",
+    "type": "struct arena_struct *",
+    "size": 4
+   }
+  ],
+  "pc_size": 426,
+  "size_evidence": "00404b99..00404ba9 paired links, 0x9fc0 allocation",
+  "secondary_label": "Effect",
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "next",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_GetNewChunk",
+     "CHUNK_ReleaseChunk",
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_ProcessChunkList",
+     "CHUNK_CreateSmoke",
+     "CHUNK_Process",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateWound",
+     "CHUNK_ProcessWound",
+     "CHUNK_CreateSlime",
+     "CHUNK_DestroyDebris",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer",
+     "CHUNK_RunStreamerStart",
+     "CHUNK_RunStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "prev",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_GetNewChunk",
+     "CHUNK_ReleaseChunk",
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_ProcessChunkList",
+     "CHUNK_CreateSmoke",
+     "CHUNK_Process",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateWound",
+     "CHUNK_CreateSlime",
+     "CHUNK_CreateStreamer",
+     "CHUNK_RunStreamerStart",
+     "CHUNK_RunStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "arena",
+    "ps1_offset": 8,
+    "pc_offset": 8,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_SpawnStreamer",
+     "CHUNK_CheckMoveAndChangeArenas",
+     "CHUNK_GetNewChunk",
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_ProcessChunkList",
+     "CHUNK_CreateSmoke",
+     "CHUNK_Process",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateWound",
+     "CHUNK_CreateSlime",
+     "CHUNK_CreateStreamer",
+     "CHUNK_RunStreamerStart",
+     "CHUNK_RunStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "runme",
+    "ps1_offset": 12,
+    "pc_offset": 12,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupDebris",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_ProcessChunkList",
+     "CHUNK_CreateSmoke",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateWound",
+     "CHUNK_CreateSlime",
+     "CHUNK_DestroyDebris",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer",
+     "CHUNK_RunStreamerStart"
+    ],
+    "note": ""
+   },
+   {
+    "name": "drawme",
+    "ps1_offset": 16,
+    "pc_offset": 16,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupDebris",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_CreateSmoke",
+     "CHUNK_Process",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateWound",
+     "CHUNK_CreateSlime",
+     "CHUNK_DestroyDebris",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "mat",
+    "ps1_offset": 20,
+    "pc_offset": 20,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_SetupTempDebris",
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupDebris",
+     "CHUNK_CreateSmoke",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "dmat",
+    "ps1_offset": 68,
+    "pc_offset": 68,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "spin_matrix",
+    "functions": [
+     "CHUNK_CreateSlime",
+     "CHUNK_CreateStreamer",
+     "CHUNK_RunStreamerStart"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bbox",
+    "ps1_offset": 116,
+    "pc_offset": 116,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_SetupTempDebris",
+     "CHUNK_Setup",
+     "CHUNK_CreateTriangle",
+     "CHUNK_SetupDebris",
+     "CHUNK_CreateSmoke",
+     "CHUNK_CreateBubble",
+     "CHUNK_CreateWound",
+     "CHUNK_CreateSlime",
+     "CHUNK_DestroyDebris",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "flags",
+    "ps1_offset": 568,
+    "pc_offset": 390,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_ReleaseChunk",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_GetNewChunk",
+     "CHUNK_SetupDebris",
+     "CHUNK_Process",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer"
+    ],
+    "note": "00405258..0040526a tests bits 4 and 2, clears dword"
+   },
+   {
+    "name": "spd",
+    "ps1_offset": 572,
+    "pc_offset": 394,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "velocity",
+    "functions": [
+     "CHUNK_RunStreamer",
+     "CHUNK_Setup",
+     "CHUNK_SetupDebris",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_CreateSmoke",
+     "CHUNK_Process",
+     "CHUNK_CreateBubble",
+     "CHUNK_ProcessBubble",
+     "CHUNK_CreateSlime",
+     "CHUNK_DestroyDebris",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer",
+     "CHUNK_RunStreamerStart"
+    ],
+    "note": ""
+   },
+   {
+    "name": "life",
+    "ps1_offset": 584,
+    "pc_offset": 406,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": "life",
+    "functions": [
+     "CHUNK_ProcessWound",
+     "CHUNK_DestroyDebris",
+     "CHUNK_Setup",
+     "CHUNK_SetupDebris",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_CreateSmoke",
+     "CHUNK_Process",
+     "CHUNK_CreateBubble",
+     "CHUNK_ProcessBubble",
+     "CHUNK_CreateSlime",
+     "CHUNK_CreateStreamer",
+     "CHUNK_SpawnStreamer",
+     "CHUNK_RunStreamerStart",
+     "CHUNK_RunStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "priority",
+    "ps1_offset": 588,
+    "pc_offset": 410,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_GetNewChunk"
+    ],
+    "note": ""
+   },
+   {
+    "name": "smokefreq",
+    "ps1_offset": 592,
+    "pc_offset": 414,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_ProcessSmokeDropper",
+     "CHUNK_Setup",
+     "CHUNK_SetupDebris",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_CreateStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "defsmokefreq",
+    "ps1_offset": 596,
+    "pc_offset": 418,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_Setup",
+     "CHUNK_SetupDebris",
+     "CHUNK_SetupTempDebris",
+     "CHUNK_ProcessSmokeDropper",
+     "CHUNK_CreateStreamer"
+    ],
+    "note": ""
+   },
+   {
+    "name": "newarena",
+    "ps1_offset": 600,
+    "pc_offset": 422,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "CHUNK_ReleaseChunk",
+     "CHUNK_GetNewChunk",
+     "CHUNK_ProcessChunkList"
+    ],
+    "note": "00405274 clears pending pointer"
+   }
+  ]
+ },
+ {
+  "name": "bullet_data",
+  "ps1_size": 240,
+  "ps1_layout": [
+   {
+    "name": "state",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 0,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "vpn",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 4,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpnz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 8,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "tilt",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 12,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "timer",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 16,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "timer2",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 18,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "arena",
+    "code": 24,
+    "debug_size": 0,
+    "offset": 20,
+    "type_id": "arena_struct",
+    "type": "struct arena_struct *",
+    "size": 4
+   },
+   {
+    "name": "enemy",
+    "code": 24,
+    "debug_size": 140,
+    "offset": 24,
+    "type_id": "badguy",
+    "type": "struct badguy *",
+    "size": 4
+   },
+   {
+    "name": "pos",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 28,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "minsx",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 40,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "minsy",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 42,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "maxsx",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 44,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "maxsy",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 46,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "minz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 48,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "maxz",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 52,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "tform",
+    "code": 56,
+    "debug_size": 48,
+    "offset": 56,
+    "dimensions": [
+     12
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [12]",
+    "size": 48
+   },
+   {
+    "name": "rmat",
+    "code": 56,
+    "debug_size": 48,
+    "offset": 104,
+    "dimensions": [
+     12
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [12]",
+    "size": 48
+   },
+   {
+    "name": "bbox",
+    "code": 8,
+    "debug_size": 24,
+    "offset": 152,
+    "type_id": "anon_BoundBox",
+    "type": "struct anon_BoundBox",
+    "size": 24
+   },
+   {
+    "name": "camdist",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 176,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "campos",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 180,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "camwidth",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 192,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "type",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 196,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "moveme",
+    "code": 145,
+    "debug_size": 0,
+    "offset": 200,
+    "type": "void (*)()",
+    "size": 4
+   },
+   {
+    "name": "lockalien",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 204,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "lockpart",
+    "code": 24,
+    "debug_size": 96,
+    "offset": 208,
+    "type_id": "anon_Object",
+    "type": "struct anon_Object *",
+    "size": 4
+   },
+   {
+    "name": "lockindex",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 212,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "speed",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 216,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "angvel",
+    "code": 56,
+    "debug_size": 8,
+    "offset": 220,
+    "dimensions": [
+     2
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [2]",
+    "size": 8
+   },
+   {
+    "name": "zspeed",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 228,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "frame",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 232,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "bflags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 236,
+    "type": "int",
+    "size": 4
+   }
+  ],
+  "pc_size": 252,
+  "size_evidence": "00461f3e step, 00461f7f clear",
+  "secondary_label": "Projectile",
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "state",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet",
+     "create_bullet",
+     "BulletMoveHome",
+     "BulletMoveGrenadePath",
+     "bullet_grenade_explode"
+    ],
+    "note": ""
+   },
+   {
+    "name": "vpn",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "BulletMoveNormal",
+     "create_bullet",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "BulletMoveGrenade"
+    ],
+    "note": ""
+   },
+   {
+    "name": "vpnz",
+    "ps1_offset": 8,
+    "pc_offset": 8,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet",
+     "tmove_bullet",
+     "BulletMoveNormal",
+     "BulletMoveHome"
+    ],
+    "note": ""
+   },
+   {
+    "name": "tilt",
+    "ps1_offset": 12,
+    "pc_offset": 12,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet",
+     "tmove_bullet",
+     "BulletMoveHome"
+    ],
+    "note": ""
+   },
+   {
+    "name": "timer",
+    "ps1_offset": 16,
+    "pc_offset": 16,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet",
+     "tmove_bullet",
+     "BulletMoveHome",
+     "BulletMoveGrenadePath",
+     "bullet_grenade_explode"
+    ],
+    "note": ""
+   },
+   {
+    "name": "timer2",
+    "ps1_offset": 18,
+    "pc_offset": 20,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet",
+     "bullet_grenade_explode"
+    ],
+    "note": ""
+   },
+   {
+    "name": "arena",
+    "ps1_offset": 20,
+    "pc_offset": 24,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet",
+     "tmove_bullet",
+     "bullet_grenade_explode"
+    ],
+    "note": ""
+   },
+   {
+    "name": "enemy",
+    "ps1_offset": 24,
+    "pc_offset": 28,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "pos",
+    "ps1_offset": 28,
+    "pc_offset": 32,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": "position",
+    "functions": [
+     "BulletMoveNormal",
+     "create_bullet",
+     "tmove_bullet",
+     "BulletMoveGrenadePath",
+     "BulletMoveGrenade"
+    ],
+    "note": "x87 component updates at +20,+24,+28 hex"
+   },
+   {
+    "name": "camdist",
+    "ps1_offset": 176,
+    "pc_offset": 188,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet",
+     "BulletMoveNormal",
+     "BulletMoveGrenadePath",
+     "BulletMoveGrenade"
+    ],
+    "note": ""
+   },
+   {
+    "name": "campos",
+    "ps1_offset": 180,
+    "pc_offset": 192,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "BulletMoveNormal",
+     "BulletMoveGrenadePath",
+     "BulletMoveGrenade"
+    ],
+    "note": ""
+   },
+   {
+    "name": "camwidth",
+    "ps1_offset": 192,
+    "pc_offset": 204,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet",
+     "BulletMoveNormal",
+     "BulletMoveGrenade"
+    ],
+    "note": ""
+   },
+   {
+    "name": "type",
+    "ps1_offset": 196,
+    "pc_offset": 208,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": "kind",
+    "functions": [
+     "create_bullet",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "moveme",
+    "ps1_offset": 200,
+    "pc_offset": 212,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet",
+     "create_bullet"
+    ],
+    "note": "004627b9 indirect call, initialized at 00461ff7, 004620f3, 004621fc"
+   },
+   {
+    "name": "lockalien",
+    "ps1_offset": 204,
+    "pc_offset": 216,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "BulletMoveHome",
+     "create_bullet"
+    ],
+    "note": "target pointer checked for active byte at +6"
+   },
+   {
+    "name": "lockpart",
+    "ps1_offset": 208,
+    "pc_offset": 220,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "create_bullet",
+     "BulletMoveHome"
+    ],
+    "note": ""
+   },
+   {
+    "name": "lockindex",
+    "ps1_offset": 212,
+    "pc_offset": 224,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "BulletMoveGrenadePath",
+     "create_bullet",
+     "BulletMoveHome"
+    ],
+    "note": ""
+   },
+   {
+    "name": "speed",
+    "ps1_offset": 216,
+    "pc_offset": 228,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "BulletMoveNormal",
+     "BulletMoveGrenadePath",
+     "BulletMoveGrenade",
+     "create_bullet",
+     "tmove_bullet",
+     "BulletMoveHome"
+    ],
+    "note": "x87 multiplier for xyz deltas"
+   },
+   {
+    "name": "zspeed",
+    "ps1_offset": 228,
+    "pc_offset": 240,
+    "agreement": "shifted",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "BulletMoveGrenade",
+     "create_bullet",
+     "tmove_bullet"
+    ],
+    "note": ""
+   },
+   {
+    "name": "frame",
+    "ps1_offset": 232,
+    "pc_offset": 244,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet",
+     "bullet_grenade_explode"
+    ],
+    "note": ""
+   },
+   {
+    "name": "bflags",
+    "ps1_offset": 236,
+    "pc_offset": 248,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "streamer",
+  "ps1_size": 1588,
+  "ps1_layout": [
+   {
+    "name": "next",
+    "code": 24,
+    "debug_size": 1588,
+    "offset": 0,
+    "type_id": "streamer",
+    "type": "struct streamer *",
+    "size": 4
+   },
+   {
+    "name": "alien",
+    "code": 24,
+    "debug_size": 928,
+    "offset": 4,
+    "type_id": "alien_data",
+    "type": "struct alien_data *",
+    "size": 4
+   },
+   {
+    "name": "object",
+    "code": 24,
+    "debug_size": 96,
+    "offset": 8,
+    "type_id": "anon_Object",
+    "type": "struct anon_Object *",
+    "size": 4
+   },
+   {
+    "name": "mat",
+    "code": 24,
+    "debug_size": 4,
+    "offset": 12,
+    "type_id": "flixed",
+    "type": "struct flixed *",
+    "size": 4
+   },
+   {
+    "name": "length",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 16,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "maxlength",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 20,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "nparts",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 24,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "writeindex",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 28,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "readindex",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 32,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "p",
+    "code": 120,
+    "debug_size": 16,
+    "offset": 36,
+    "dimensions": [
+     4
+    ],
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D *[4]",
+    "size": 16
+   },
+   {
+    "name": "vertices",
+    "code": 248,
+    "debug_size": 1536,
+    "offset": 52,
+    "dimensions": [
+     32,
+     4
+    ],
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D [32][4]",
+    "size": 1536
+   }
+  ],
+  "pc_size": 1588,
+  "size_evidence": "0043902a stride",
+  "secondary_label": null,
+  "agreement": "same size, partial field check",
+  "pc_observed_offsets": [
+   {
+    "name": "alien",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_Update",
+     "STREAMER_AddSection"
+    ],
+    "note": ""
+   },
+   {
+    "name": "object",
+    "ps1_offset": 8,
+    "pc_offset": 8,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_AddSection",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   },
+   {
+    "name": "mat",
+    "ps1_offset": 12,
+    "pc_offset": 12,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_AddSection",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   },
+   {
+    "name": "length",
+    "ps1_offset": 16,
+    "pc_offset": 16,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   },
+   {
+    "name": "maxlength",
+    "ps1_offset": 20,
+    "pc_offset": 20,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_Update"
+    ],
+    "note": "fourth parameter ECX written into +14 hex"
+   },
+   {
+    "name": "nparts",
+    "ps1_offset": 24,
+    "pc_offset": 24,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_AddSection",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   },
+   {
+    "name": "writeindex",
+    "ps1_offset": 28,
+    "pc_offset": 28,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   },
+   {
+    "name": "readindex",
+    "ps1_offset": 32,
+    "pc_offset": 32,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_InitRaw",
+     "STREAMER_AddSection",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   },
+   {
+    "name": "p",
+    "ps1_offset": 36,
+    "pc_offset": 36,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "STREAMER_AddSection",
+     "STREAMER_Update"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "badguy",
+  "ps1_size": 140,
+  "ps1_layout": [
+   {
+    "name": "ename",
+    "code": 50,
+    "debug_size": 9,
+    "offset": 0,
+    "dimensions": [
+     9
+    ],
+    "type": "char [9]",
+    "size": 9
+   },
+   {
+    "name": "epad",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 9,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "overlaid",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 10,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "HoldPart",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 11,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "AttachParts",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 12,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "matlkup",
+    "code": 88,
+    "debug_size": 52,
+    "offset": 16,
+    "type_id": "matdef",
+    "type": "struct matdef **",
+    "size": 4
+   },
+   {
+    "name": "matnames",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 20,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "nmats",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 24,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "numobjs",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 28,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "objlist",
+    "code": 24,
+    "debug_size": 96,
+    "offset": 32,
+    "type_id": "anon_Object",
+    "type": "struct anon_Object *",
+    "size": 4
+   },
+   {
+    "name": "refs",
+    "code": 56,
+    "debug_size": 96,
+    "offset": 36,
+    "dimensions": [
+     8
+    ],
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D [8]",
+    "size": 96
+   },
+   {
+    "name": "debris",
+    "code": 24,
+    "debug_size": 140,
+    "offset": 132,
+    "type_id": "badguy",
+    "type": "struct badguy *",
+    "size": 4
+   },
+   {
+    "name": "Subdivide",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 136,
+    "type": "unsigned char",
+    "size": 1
+   }
+  ],
+  "pc_size": 136,
+  "size_evidence": "0040419b..004041aa first allocation, 0041b5b5 clears 80 x 136",
+  "secondary_label": "Model",
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "overlaid",
+    "ps1_offset": 10,
+    "pc_offset": 10,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "make_blit_enemy_clone"
+    ],
+    "note": ""
+   },
+   {
+    "name": "matlkup",
+    "ps1_offset": 16,
+    "pc_offset": 16,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "animated_texture",
+    "functions": [
+     "setup_one_ob",
+     "free_enemy",
+     "make_blit_enemy_clone"
+    ],
+    "note": ""
+   },
+   {
+    "name": "matnames",
+    "ps1_offset": 20,
+    "pc_offset": 20,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "setup_one_ob",
+     "make_blit_enemy_clone"
+    ],
+    "note": ""
+   },
+   {
+    "name": "nmats",
+    "ps1_offset": 24,
+    "pc_offset": 24,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "animated_count",
+    "functions": [
+     "setup_one_ob",
+     "make_blit_enemy_clone"
+    ],
+    "note": ""
+   },
+   {
+    "name": "numobjs",
+    "ps1_offset": 28,
+    "pc_offset": 28,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": "part_count",
+    "functions": [
+     "setup_one_ob",
+     "make_blit_enemy_clone",
+     "free_enemy_clone"
+    ],
+    "note": ""
+   },
+   {
+    "name": "objlist",
+    "ps1_offset": 32,
+    "pc_offset": 32,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "parts",
+    "functions": [
+     "free_enemy",
+     "free_enemy_clone",
+     "setup_one_ob",
+     "make_blit_enemy_clone"
+    ],
+    "note": ""
+   },
+   {
+    "name": "debris",
+    "ps1_offset": 132,
+    "pc_offset": 132,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "make_blit_enemy_clone"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "a_fan_struct",
+  "ps1_size": 64,
+  "ps1_layout": [
+   {
+    "name": "next",
+    "code": 24,
+    "debug_size": 64,
+    "offset": 0,
+    "type_id": "a_fan_struct",
+    "type": "struct a_fan_struct *",
+    "size": 4
+   },
+   {
+    "name": "arena",
+    "code": 24,
+    "debug_size": 0,
+    "offset": 4,
+    "type_id": "arena_struct",
+    "type": "struct arena_struct *",
+    "size": 4
+   },
+   {
+    "name": "name",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 8,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "id",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 12,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "direction",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 13,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "fadetype",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 14,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "strength",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 16,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "affectflags",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 20,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "area",
+    "code": 8,
+    "debug_size": 24,
+    "offset": 24,
+    "type_id": "anon_BoundBox",
+    "type": "struct anon_BoundBox",
+    "size": 24
+   },
+   {
+    "name": "totaldU",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 48,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "totaldV",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 52,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "targetstr",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 56,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "strchangespeed",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 60,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   }
+  ],
+  "pc_size": 72,
+  "size_evidence": "0041b63d..0041b662 links 32 entries",
+  "secondary_label": null,
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "next",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Find",
+     "FAN_GetNewFan",
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_Check",
+     "FAN_CheckConveyors",
+     "FAN_Deactivate",
+     "FAN_ActivateConveyor",
+     "FAN_FaceIsConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "arena",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_GetNewFan",
+     "FAN_Activate",
+     "FAN_CheckConveyors",
+     "FAN_ActivateConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "name",
+    "ps1_offset": 8,
+    "pc_offset": 8,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Find",
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_CheckConveyors",
+     "FAN_Deactivate",
+     "FAN_ActivateConveyor"
+    ],
+    "note": ""
+   },
+   {
+    "name": "id",
+    "ps1_offset": 12,
+    "pc_offset": 12,
+    "agreement": "same offset",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_CheckConveyors",
+     "FAN_ActivateConveyor",
+     "FAN_FaceIsConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "direction",
+    "ps1_offset": 13,
+    "pc_offset": 16,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create"
+    ],
+    "note": ""
+   },
+   {
+    "name": "fadetype",
+    "ps1_offset": 14,
+    "pc_offset": 20,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_Check",
+     "FAN_CheckConveyors"
+    ],
+    "note": ""
+   },
+   {
+    "name": "strength",
+    "ps1_offset": 16,
+    "pc_offset": 24,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "FAN_SetStrength",
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_CheckConveyors",
+     "FAN_ActivateConveyor",
+     "FAN_FaceIsConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": "x87 difference divided by time for transition"
+   },
+   {
+    "name": "affectflags",
+    "ps1_offset": 20,
+    "pc_offset": 28,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_AffectsDamp",
+     "FAN_ActivateConveyor"
+    ],
+    "note": ""
+   },
+   {
+    "name": "area",
+    "ps1_offset": 24,
+    "pc_offset": 32,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_CheckConveyors",
+     "FAN_ActivateConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "totaldU",
+    "ps1_offset": 48,
+    "pc_offset": 56,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_ActivateConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "totaldV",
+    "ps1_offset": 52,
+    "pc_offset": 60,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_ActivateConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "targetstr",
+    "ps1_offset": 56,
+    "pc_offset": 64,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_SetStrength",
+     "FAN_ActivateConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   },
+   {
+    "name": "strchangespeed",
+    "ps1_offset": 60,
+    "pc_offset": 68,
+    "agreement": "shifted",
+    "basis": "co-occurrence only",
+    "godot_label": null,
+    "functions": [
+     "FAN_Activate",
+     "FAN_Create",
+     "FAN_SetStrength",
+     "FAN_ActivateConveyor",
+     "FAN_HandleFans"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "anon_Point3D",
+  "ps1_size": 12,
+  "ps1_layout": [
+   {
+    "name": "x",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 0,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "y",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 4,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "z",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 8,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   }
+  ],
+  "pc_size": 12,
+  "size_evidence": "xyz components at 0,4,8 e.g. 00417480, 00462f24 plus bullet position",
+  "secondary_label": "Vertex",
+  "agreement": "same size, partial field check",
+  "pc_observed_offsets": [
+   {
+    "name": "x",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "x",
+    "functions": [
+     "mickDISTANCE",
+     "camera_check_walls",
+     "CHUNK_CreateBubble",
+     "intersect_bsp",
+     "intersect_floor_bsp",
+     "cyl_bsp_coll",
+     "check_part_in_area"
+    ],
+    "note": ""
+   },
+   {
+    "name": "y",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "y",
+    "functions": [
+     "mickDISTANCE",
+     "camera_check_walls",
+     "CHUNK_CreateBubble",
+     "cyl_bsp_coll",
+     "check_part_in_area"
+    ],
+    "note": ""
+   },
+   {
+    "name": "z",
+    "ps1_offset": 8,
+    "pc_offset": 8,
+    "agreement": "same offset",
+    "basis": "argument copy",
+    "godot_label": "z",
+    "functions": [
+     "mickDISTANCE",
+     "camera_check_walls",
+     "CHUNK_CreateBubble",
+     "cyl_bsp_coll",
+     "check_part_in_area"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "anon_Triangle",
+  "ps1_size": 36,
+  "ps1_layout": [
+   {
+    "name": "t1",
+    "code": 13,
+    "debug_size": 0,
+    "offset": 0,
+    "type": "unsigned short",
+    "size": 2
+   },
+   {
+    "name": "t2",
+    "code": 13,
+    "debug_size": 0,
+    "offset": 2,
+    "type": "unsigned short",
+    "size": 2
+   },
+   {
+    "name": "t3",
+    "code": 13,
+    "debug_size": 0,
+    "offset": 4,
+    "type": "unsigned short",
+    "size": 2
+   },
+   {
+    "name": "matindx",
+    "code": 3,
+    "debug_size": 0,
+    "offset": 6,
+    "type": "short",
+    "size": 2
+   },
+   {
+    "name": "tx1",
+    "code": 8,
+    "debug_size": 8,
+    "offset": 8,
+    "type_id": "anon_TexUV",
+    "type": "struct anon_TexUV",
+    "size": 8
+   },
+   {
+    "name": "tx2",
+    "code": 8,
+    "debug_size": 8,
+    "offset": 16,
+    "type_id": "anon_TexUV",
+    "type": "struct anon_TexUV",
+    "size": 8
+   },
+   {
+    "name": "tx3",
+    "code": 8,
+    "debug_size": 8,
+    "offset": 24,
+    "type_id": "anon_TexUV",
+    "type": "struct anon_TexUV",
+    "size": 8
+   },
+   {
+    "name": "flags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 32,
+    "type": "int",
+    "size": 4
+   }
+  ],
+  "pc_size": null,
+  "size_evidence": "flags observation only. Godot 36 is a secondary claim",
+  "secondary_label": "Triangle",
+  "agreement": "unknown",
+  "pc_observed_offsets": [
+   {
+    "name": "flags",
+    "ps1_offset": 32,
+    "pc_offset": 32,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": "flags",
+    "functions": [
+     "BSP_RegisterHit"
+    ],
+    "note": "second parameter, high byte read at +23 hex"
+   }
+  ]
+ },
+ {
+  "name": "cameracam",
+  "ps1_size": 200,
+  "ps1_layout": [
+   {
+    "name": "vrp",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 0,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "vpn",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 12,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "vup",
+    "code": 8,
+    "debug_size": 12,
+    "offset": 24,
+    "type_id": "anon_Point3D",
+    "type": "struct anon_Point3D",
+    "size": 12
+   },
+   {
+    "name": "vup_ang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 36,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpn_ang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 40,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpn_zang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 44,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "width",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 48,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "zoff",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 52,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vup_off",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 56,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "defwidth",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 60,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "size",
+    "code": 52,
+    "debug_size": 8,
+    "offset": 64,
+    "dimensions": [
+     2
+    ],
+    "type": "int [2]",
+    "size": 8
+   },
+   {
+    "name": "centre",
+    "code": 52,
+    "debug_size": 8,
+    "offset": 72,
+    "dimensions": [
+     2
+    ],
+    "type": "int [2]",
+    "size": 8
+   },
+   {
+    "name": "topleft",
+    "code": 52,
+    "debug_size": 8,
+    "offset": 80,
+    "dimensions": [
+     2
+    ],
+    "type": "int [2]",
+    "size": 8
+   },
+   {
+    "name": "orth_mat",
+    "code": 248,
+    "debug_size": 48,
+    "offset": 88,
+    "dimensions": [
+     3,
+     4
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [3][4]",
+    "size": 48
+   },
+   {
+    "name": "norm_mat",
+    "code": 248,
+    "debug_size": 48,
+    "offset": 136,
+    "dimensions": [
+     3,
+     4
+    ],
+    "type_id": "flixed",
+    "type": "struct flixed [3][4]",
+    "size": 48
+   },
+   {
+    "name": "vpn_final_zang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 184,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpn_final_sin_zang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 188,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpn_final_cos_zang",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 192,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "vpn_zang_changed",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 196,
+    "type": "int",
+    "size": 4
+   }
+  ],
+  "pc_size": 212,
+  "size_evidence": "004241aa..004241ed clear",
+  "secondary_label": null,
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "width",
+    "ps1_offset": 48,
+    "pc_offset": 48,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "MDK_SetupGame"
+    ],
+    "note": "2.4 float vs 0x26666 fixed"
+   }
+  ]
+ },
+ {
+  "name": "anon_PLAYER",
+  "ps1_size": 240,
+  "ps1_layout": [
+   {
+    "name": "health",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 0,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "pickupsvisible",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 4,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "pickups",
+    "code": 56,
+    "debug_size": 180,
+    "offset": 8,
+    "dimensions": [
+     5
+    ],
+    "type_id": "pickup_data",
+    "type": "struct pickup_data [5]",
+    "size": 180
+   },
+   {
+    "name": "npickups",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 188,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "activepickup",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 192,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "bullets_loaded",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 196,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "bullets_selected",
+    "code": 2,
+    "debug_size": 0,
+    "offset": 197,
+    "type": "char",
+    "size": 1
+   },
+   {
+    "name": "nbullets_loaded",
+    "code": 12,
+    "debug_size": 0,
+    "offset": 198,
+    "type": "unsigned char",
+    "size": 1
+   },
+   {
+    "name": "load_time",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 200,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "bullets",
+    "code": 52,
+    "debug_size": 24,
+    "offset": 204,
+    "dimensions": [
+     6
+    ],
+    "type": "int [6]",
+    "size": 24
+   },
+   {
+    "name": "deaths",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 228,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "usedlastbones",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 232,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "savedflags",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 236,
+    "type": "int",
+    "size": 4
+   }
+  ],
+  "pc_size": 239,
+  "size_evidence": "00424204..0042420e clear",
+  "secondary_label": null,
+  "agreement": "different size",
+  "pc_observed_offsets": [
+   {
+    "name": "health",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "MDK_SetupGame"
+    ],
+    "note": "100 after clearing player"
+   },
+   {
+    "name": "npickups",
+    "ps1_offset": 188,
+    "pc_offset": 188,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "DAMP_PickupControls"
+    ],
+    "note": "count test"
+   },
+   {
+    "name": "bullets_loaded",
+    "ps1_offset": 196,
+    "pc_offset": 196,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "create_bullet"
+    ],
+    "note": "byte near unaligned PC load_time at +199"
+   }
+  ]
+ },
+ {
+  "name": "anon_StateStruct",
+  "ps1_size": 184,
+  "ps1_layout": [
+   {
+    "name": "quit",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 0,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "mode",
+    "code": 10,
+    "debug_size": 4,
+    "offset": 4,
+    "type_id": "anon_modetype",
+    "type": "enum anon_modetype",
+    "size": 4
+   },
+   {
+    "name": "submode",
+    "code": 10,
+    "debug_size": 4,
+    "offset": 8,
+    "type_id": "anon_submodetype",
+    "type": "enum anon_submodetype",
+    "size": 4
+   },
+   {
+    "name": "help",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 12,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "levelindex",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 16,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "alert_level",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 20,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "time_left",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 24,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "total_time",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 28,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "last_time_left",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 32,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "lock_rate",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 36,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "sound",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 40,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "camera_noroll",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 44,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "tri_is_floor",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 48,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "sniper_mode",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 52,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "demo_mode_on",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 56,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "demo_list_fp",
+    "code": 24,
+    "debug_size": 540,
+    "offset": 60,
+    "type_id": "FILEtag",
+    "type": "struct FILEtag *",
+    "size": 4
+   },
+   {
+    "name": "joystick",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 64,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "test_toggle",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 68,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "illegal_demo",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 72,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "drawscreen",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 76,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "loopcounter",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 80,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "wizard_game",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 84,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "wizard_view",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 88,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "wizard_move",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 92,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "wizard_debug",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 96,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "wizard_teleport",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 100,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "wizard_look",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 104,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "optsdeb",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 108,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "autorecord",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 112,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "keyidle",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 116,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "interobject_polysort",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 120,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "bsp_split_aliens",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 124,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "double_buffer",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 128,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "blood",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 132,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "nodie",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 136,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "noquit",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 140,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "frametimer",
+    "code": 15,
+    "debug_size": 0,
+    "offset": 144,
+    "type": "unsigned long",
+    "size": 4
+   },
+   {
+    "name": "keyok",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 148,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "machinetype",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 152,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "travname",
+    "code": 18,
+    "debug_size": 0,
+    "offset": 156,
+    "type": "char *",
+    "size": 4
+   },
+   {
+    "name": "development",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 160,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "escapedisabled",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 164,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "language",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 168,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "backdraw",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 172,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "autosoundgo",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 176,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "verifycd",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 180,
+    "type": "int",
+    "size": 4
+   }
+  ],
+  "pc_size": null,
+  "size_evidence": "packed PC base inferred from quit and levelindex",
+  "secondary_label": null,
+  "agreement": "unknown",
+  "pc_observed_offsets": [
+   {
+    "name": "quit",
+    "ps1_offset": 0,
+    "pc_offset": 0,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "put_free_alien"
+    ],
+    "note": "set on chain error"
+   },
+   {
+    "name": "levelindex",
+    "ps1_offset": 16,
+    "pc_offset": 10,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "MDK_UpdateGameTimer"
+    ],
+    "note": "compare to 5"
+   },
+   {
+    "name": "time_left",
+    "ps1_offset": 24,
+    "pc_offset": 18,
+    "agreement": "shifted",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "MDK_UpdateGameTimer"
+    ],
+    "note": "countdown, PS flixed vs PC x87"
+   }
+  ]
+ },
+ {
+  "name": "anon_FRAMERATE",
+  "ps1_size": 24,
+  "ps1_layout": [
+   {
+    "name": "uframerate",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 0,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "iframerate",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 4,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "iframeratex4",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 8,
+    "type": "int",
+    "size": 4
+   },
+   {
+    "name": "framerate",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 12,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "secsframe",
+    "code": 8,
+    "debug_size": 4,
+    "offset": 16,
+    "type_id": "flixed",
+    "type": "struct flixed",
+    "size": 4
+   },
+   {
+    "name": "eframe",
+    "code": 4,
+    "debug_size": 0,
+    "offset": 20,
+    "type": "int",
+    "size": 4
+   }
+  ],
+  "pc_size": null,
+  "size_evidence": "DGROUP initialization values and three parallel members",
+  "secondary_label": null,
+  "agreement": "unknown",
+  "pc_observed_offsets": [
+   {
+    "name": "iframerate",
+    "ps1_offset": 4,
+    "pc_offset": 4,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet"
+    ],
+    "note": "integer timer delta"
+   },
+   {
+    "name": "framerate",
+    "ps1_offset": 12,
+    "pc_offset": 12,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "MDK_UpdateGameTimer"
+    ],
+    "note": "frame time for countdown"
+   },
+   {
+    "name": "secsframe",
+    "ps1_offset": 16,
+    "pc_offset": 16,
+    "agreement": "same offset",
+    "basis": "reviewed",
+    "godot_label": null,
+    "functions": [
+     "tmove_bullet"
+    ],
+    "note": "initial PC value near 1/30"
+   }
+  ]
+ }
+]

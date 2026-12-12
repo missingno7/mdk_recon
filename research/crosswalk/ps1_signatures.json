@@ -1,0 +1,7777 @@
+{
+ "00402b24": {
+  "name": "rndint",
+  "ps1_index": 8,
+  "sym": "8001062c",
+  "disc": "8001063c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "int",
+    "name": "max",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MAIN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402d04": {
+  "name": "SOUND_StopDup",
+  "ps1_index": 726,
+  "sym": "8007baf4",
+  "disc": "8007bb70",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct s3d *",
+    "name": "snd",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402d5c": {
+  "name": "SOUND_StopOne",
+  "ps1_index": 727,
+  "sym": "8007bb14",
+  "disc": "8007bb90",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402d98": {
+  "name": "SOUND_IsPlayingOne",
+  "ps1_index": 728,
+  "sym": "8007bb34",
+  "disc": "8007bbb0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402db0": {
+  "name": "SOUND_Start3DDup",
+  "ps1_index": 729,
+  "sym": "8007bb3c",
+  "disc": "8007bbb8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct s3d *",
+  "params": [
+   {
+    "type": "struct s3d **",
+    "name": "ownersptr",
+    "storage_size": 4
+   },
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "flags",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "ownerpos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "ownermat",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "volume",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "pitch",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "distfade",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402ed8": {
+  "name": "SOUND_Start3DOne",
+  "ps1_index": 730,
+  "sym": "8007bb98",
+  "disc": "8007bc14",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct s3d *",
+  "params": [
+   {
+    "type": "struct s3d **",
+    "name": "ownersptr",
+    "storage_size": 4
+   },
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "flags",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "ownerpos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "ownermat",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "volume",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "pitch",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "distfade",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402f08": {
+  "name": "SOUND_SpotEffectDup",
+  "ps1_index": 731,
+  "sym": "8007bbf4",
+  "disc": "8007bc70",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct s3d *",
+  "params": [
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00402fd8": {
+  "name": "SOUND_SpotEffectOne",
+  "ps1_index": 732,
+  "sym": "8007bc1c",
+  "disc": "8007bc98",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct s3d *",
+  "params": [
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "restart",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "004032a8": {
+  "name": "SOUND_GetPlay",
+  "ps1_index": 738,
+  "sym": "8007bc6c",
+  "disc": "8007bce8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct s3d *",
+  "params": [
+   {
+    "type": "struct ssam *",
+    "name": "samp",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "004032e8": {
+  "name": "SOUND_SetVolume",
+  "ps1_index": 739,
+  "sym": "8007bc8c",
+  "disc": "8007bd08",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct s3d *",
+    "name": "snd",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "vol",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STUB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00403c38": {
+  "name": "SOUND_Lookup",
+  "ps1_index": 697,
+  "sym": "8007a73c",
+  "disc": "8007a794",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct ssam *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "sname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\SFX.CPP",
+  "pc_tu_hint": ""
+ },
+ "00404080": {
+  "name": "free_enemy",
+  "ps1_index": 402,
+  "sym": "80060940",
+  "disc": "800609f4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct badguy *",
+    "name": "enemy",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\ALLOCENM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004040e0": {
+  "name": "alloc_enemy",
+  "ps1_index": 403,
+  "sym": "80060998",
+  "disc": "80060a4c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct badguy *",
+    "name": "enemy",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\ALLOCENM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00404188": {
+  "name": "make_blit_enemy_clone",
+  "ps1_index": 404,
+  "sym": "800609a0",
+  "disc": "80060a54",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct badguy *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "txname",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dy",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dz",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\ALLOCENM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00404374": {
+  "name": "make_enemy_clone",
+  "ps1_index": 406,
+  "sym": "80060f60",
+  "disc": "80061014",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct badguy *",
+  "params": [
+   {
+    "type": "struct badguy *",
+    "name": "enemy",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\ALLOCENM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004044d4": {
+  "name": "free_enemy_clone",
+  "ps1_index": 407,
+  "sym": "800610cc",
+  "disc": "80061180",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct badguy *",
+    "name": "enemy",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\ALLOCENM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00404b70": {
+  "name": "CHUNK_Init",
+  "ps1_index": 162,
+  "sym": "8002c340",
+  "disc": "8002c3b4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00405138": {
+  "name": "CHUNK_GetNewChunk",
+  "ps1_index": 164,
+  "sym": "8002c484",
+  "disc": "8002c4f8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "parent",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "priority",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00405250": {
+  "name": "CHUNK_ReleaseChunk",
+  "ps1_index": 165,
+  "sym": "8002c618",
+  "disc": "8002c68c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004052d4": {
+  "name": "CHUNK_Setup",
+  "ps1_index": 166,
+  "sym": "8002c6c4",
+  "disc": "8002c738",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "Origin",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "scale",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char",
+    "name": "basecol",
+    "storage_size": 1
+   },
+   {
+    "type": "int",
+    "name": "ncols",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040564c": {
+  "name": "CHUNK_CreateTriangle",
+  "ps1_index": 167,
+  "sym": "8002ccc4",
+  "disc": "8002cd38",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "parent",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p3",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "colour",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dir",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "turnspd",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_TexUV *",
+    "name": "t1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_TexUV *",
+    "name": "t2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_TexUV *",
+    "name": "t3",
+    "storage_size": 4
+   },
+   {
+    "type": "struct matdef **",
+    "name": "matlkup",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00405900": {
+  "name": "CHUNK_SetupDebris",
+  "ps1_index": 168,
+  "sym": "8002d174",
+  "disc": "8002d1e8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "src",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Object *",
+    "name": "obj",
+    "storage_size": 4
+   },
+   {
+    "type": "struct matdef **",
+    "name": "matlkup",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00405b44": {
+  "name": "CHUNK_SetupTempDebris",
+  "ps1_index": 169,
+  "sym": "8002d51c",
+  "disc": "8002d590",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "src",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Object *",
+    "name": "obj",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "off",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00405ea0": {
+  "name": "CHUNK_ProcessChunkList",
+  "ps1_index": 170,
+  "sym": "8002db54",
+  "disc": "8002dbc8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406004": {
+  "name": "CHUNK_ProcessSmokeDropper",
+  "ps1_index": 171,
+  "sym": "8002dc7c",
+  "disc": "8002dcf0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406070": {
+  "name": "CHUNK_CreateSmoke",
+  "ps1_index": 172,
+  "sym": "8002dcec",
+  "disc": "8002dd60",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "parent",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "scale",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004061d8": {
+  "name": "CHUNK_Process",
+  "ps1_index": 173,
+  "sym": "8002de64",
+  "disc": "8002ded8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406434": {
+  "name": "CHUNK_CreateBubble",
+  "ps1_index": 174,
+  "sym": "8002e4c8",
+  "disc": "8002e53c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406590": {
+  "name": "CHUNK_ProcessBubble",
+  "ps1_index": 175,
+  "sym": "8002e64c",
+  "disc": "8002e6c0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004067b8": {
+  "name": "CHUNK_CreateWound",
+  "ps1_index": 176,
+  "sym": "8002e99c",
+  "disc": "8002ea10",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "al",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "ref1",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "ref2",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040690c": {
+  "name": "CHUNK_ProcessWound",
+  "ps1_index": 177,
+  "sym": "8002eb34",
+  "disc": "8002eba8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406b3c": {
+  "name": "CHUNK_CreateSlime",
+  "ps1_index": 178,
+  "sym": "8002ee48",
+  "disc": "8002eebc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct flixed *",
+    "name": "srcmat",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dir",
+    "storage_size": 4
+   },
+   {
+    "type": "struct chunk *",
+    "name": "parent",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "size",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406ccc": {
+  "name": "CHUNK_DestroyDebris",
+  "ps1_index": 179,
+  "sym": "8002f04c",
+  "disc": "8002f0c0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00406e24": {
+  "name": "CHUNK_Draw",
+  "ps1_index": 180,
+  "sym": "8002f250",
+  "disc": "8002f2c4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bsp_object *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00407048": {
+  "name": "CHUNK_DrawBlit",
+  "ps1_index": 181,
+  "sym": "8002f258",
+  "disc": "8002f2cc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bsp_object *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00407394": {
+  "name": "CHUNK_DrawDebris",
+  "ps1_index": 182,
+  "sym": "8002f260",
+  "disc": "8002f2d4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bsp_object *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040741c": {
+  "name": "CHUNK_CreateStreamer",
+  "ps1_index": 183,
+  "sym": "8002f268",
+  "disc": "8002f2dc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004075e4": {
+  "name": "CHUNK_SpawnStreamer",
+  "ps1_index": 184,
+  "sym": "8002f408",
+  "disc": "8002f47c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "struct chunk *",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "him",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00407774": {
+  "name": "CHUNK_RunStreamerStart",
+  "ps1_index": 185,
+  "sym": "8002f5d8",
+  "disc": "8002f64c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00407974": {
+  "name": "CHUNK_RunStreamer",
+  "ps1_index": 186,
+  "sym": "8002fc1c",
+  "disc": "8002fc90",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00407e0c": {
+  "name": "CHUNK_DrawStreamer",
+  "ps1_index": 187,
+  "sym": "80030898",
+  "disc": "8003090c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bsp_object *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00407e2c": {
+  "name": "CHUNK_CheckMoveAndChangeArenas",
+  "ps1_index": 188,
+  "sym": "800308c4",
+  "disc": "80030938",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "struct anon_BspNode *",
+  "params": [
+   {
+    "type": "struct chunk *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "start",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "end",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inter",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CHUNKS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004093e0": {
+  "name": "cyl_bsp_coll",
+  "ps1_index": 349,
+  "sym": "8005731c",
+  "disc": "800573d0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_Triangle *",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "start",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "end",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "cyl",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "finalpos",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "maxslides",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BspNode *",
+    "name": "root",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "trilist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "vertlist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitvalue",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Plane3D **",
+    "name": "apln",
+    "storage_size": 4
+   },
+   {
+    "type": "void (*)()",
+    "name": "fn",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\CYL_COLL.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040a2d0": {
+  "name": "debug_error",
+  "ps1_index": 604,
+  "sym": "80073370",
+  "disc": "800733c8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "msg",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DUMMY.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040c694": {
+  "name": "bsp_set_vis",
+  "ps1_index": 417,
+  "sym": "8006156c",
+  "disc": "80061620",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "no",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "onoff",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "ntris",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "tris",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040c7e8": {
+  "name": "bsp_setcolour",
+  "ps1_index": 418,
+  "sym": "800617f4",
+  "disc": "800618a8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "no",
+    "storage_size": 4
+   },
+   {
+    "type": "short",
+    "name": "newcolour",
+    "storage_size": 2
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040c828": {
+  "name": "bsp_shatter",
+  "ps1_index": 419,
+  "sym": "800618c0",
+  "disc": "80061974",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "no",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "secs",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "area",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "speed",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040cbe0": {
+  "name": "bsp_shattertriangle",
+  "ps1_index": 420,
+  "sym": "80062000",
+  "disc": "800620b4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p3",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040d014": {
+  "name": "bsp_shattertriangle_UV",
+  "ps1_index": 421,
+  "sym": "80062af4",
+  "disc": "80062ba8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p3",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_TexUV *",
+    "name": "t1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_TexUV *",
+    "name": "t2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_TexUV *",
+    "name": "t3",
+    "storage_size": 4
+   },
+   {
+    "type": "struct matdef **",
+    "name": "matlkup",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040d560": {
+  "name": "BSP_RegisterHit",
+  "ps1_index": 423,
+  "sym": "8006378c",
+  "disc": "80063840",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "tri",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "damage",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "hitkind",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "hittype",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "hitpos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "lastpos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040dafc": {
+  "name": "DRAW_PushVertexSpaceState",
+  "ps1_index": 461,
+  "sym": "800676f8",
+  "disc": "800677ac",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\DRAWOBJ.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040db48": {
+  "name": "DRAW_PopVertexSpaceState",
+  "ps1_index": 462,
+  "sym": "80067764",
+  "disc": "80067818",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\DRAWOBJ.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040db94": {
+  "name": "DRAW_GetVertexSpace",
+  "ps1_index": 463,
+  "sym": "800677cc",
+  "disc": "80067880",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_Point3D2D *",
+  "params": [
+   {
+    "type": "int",
+    "name": "nv",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\DRAWOBJ.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040ff78": {
+  "name": "FALL3D_StartWind",
+  "ps1_index": 918,
+  "sym": "800e6da8",
+  "disc": "800e6db0",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "0040ff9c": {
+  "name": "FALL3D_CityGrindVolume",
+  "ps1_index": 919,
+  "sym": "800e6dec",
+  "disc": "800e6df4",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410018": {
+  "name": "FALL3D_Init",
+  "ps1_index": 920,
+  "sym": "800e6f40",
+  "disc": "800e6f48",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410874": {
+  "name": "FALL3D_GenerateLUTs",
+  "ps1_index": 921,
+  "sym": "800e7b80",
+  "disc": "800e7b88",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "unsigned char *",
+    "name": "pal",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410a84": {
+  "name": "FALL3D_GetAlien",
+  "ps1_index": 922,
+  "sym": "800e7c94",
+  "disc": "800e7c9c",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "parent",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410ae8": {
+  "name": "FALL3D_LoseAlien",
+  "ps1_index": 923,
+  "sym": "800e7d24",
+  "disc": "800e7d2c",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410b80": {
+  "name": "FALL3D_UnInit",
+  "ps1_index": 924,
+  "sym": "800e7e24",
+  "disc": "800e7e2c",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410c28": {
+  "name": "FALL3D_FadeToBlack",
+  "ps1_index": 925,
+  "sym": "800e7f7c",
+  "disc": "800e7f84",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "fadefrac",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "lut",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00410cc0": {
+  "name": "FALL3D_FadeToWhite",
+  "ps1_index": 926,
+  "sym": "800e81a4",
+  "disc": "800e81ac",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "fadefrac",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "lut",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "incbackgrnd",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041106c": {
+  "name": "FALL3D_Intro",
+  "ps1_index": 927,
+  "sym": "800e8450",
+  "disc": "800e8458",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "004114a4": {
+  "name": "FALL3D_Action",
+  "ps1_index": 928,
+  "sym": "800e9078",
+  "disc": "800e9080",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "int",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00411e84": {
+  "name": "FALL3D_HandleAliens",
+  "ps1_index": 931,
+  "sym": "800ea0d0",
+  "disc": "800ea0d8",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00411ee8": {
+  "name": "FALL3D_HandleMissile",
+  "ps1_index": 932,
+  "sym": "800ea1a0",
+  "disc": "800ea1a8",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00412568": {
+  "name": "FALL3D_CreateMissile",
+  "ps1_index": 934,
+  "sym": "800eaf10",
+  "disc": "800eaf18",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "004126ac": {
+  "name": "FALL3D_HandleExplosion",
+  "ps1_index": 935,
+  "sym": "800eb21c",
+  "disc": "800eb224",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041275c": {
+  "name": "FALL3D_HandlePickup",
+  "ps1_index": 936,
+  "sym": "800eb23c",
+  "disc": "800eb244",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "004128fc": {
+  "name": "FALL3D_CreatePickup",
+  "ps1_index": 937,
+  "sym": "800eb5c0",
+  "disc": "800eb5c8",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00412a38": {
+  "name": "FALL3D_GetRadarTarget",
+  "ps1_index": 938,
+  "sym": "800eb890",
+  "disc": "800eb898",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00412af8": {
+  "name": "FALL3D_HandleRadar",
+  "ps1_index": 939,
+  "sym": "800eba7c",
+  "disc": "800eba84",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00412f94": {
+  "name": "FALL3D_SetupRadarModel",
+  "ps1_index": 940,
+  "sym": "800ec864",
+  "disc": "800ec86c",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "004130ac": {
+  "name": "FALL3D_CreateRadar",
+  "ps1_index": 941,
+  "sym": "800eca70",
+  "disc": "800eca78",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413158": {
+  "name": "FALL3D_HandlePlayer",
+  "ps1_index": 942,
+  "sym": "800ecb2c",
+  "disc": "800ecb34",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "004133b8": {
+  "name": "FALL3D_HandleBones",
+  "ps1_index": 943,
+  "sym": "800ed170",
+  "disc": "800ed178",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FALL_3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413a10": {
+  "name": "FAN_Find",
+  "ps1_index": 427,
+  "sym": "800648a8",
+  "disc": "8006495c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "struct a_fan_struct *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413a48": {
+  "name": "FAN_GetNewFan",
+  "ps1_index": 428,
+  "sym": "80064904",
+  "disc": "800649b8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct a_fan_struct *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413a94": {
+  "name": "FAN_Activate",
+  "ps1_index": 429,
+  "sym": "80064968",
+  "disc": "80064a1c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct a_fan_struct *",
+  "params": [
+   {
+    "type": "int",
+    "name": "id",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "direction",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "fadetype",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "strength",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413ba0": {
+  "name": "FAN_Create",
+  "ps1_index": 430,
+  "sym": "80064b40",
+  "disc": "80064bf4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct a_fan_struct *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "area",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "direction",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "fadetype",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "strength",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413c24": {
+  "name": "FAN_Check",
+  "ps1_index": 431,
+  "sym": "80064c84",
+  "disc": "80064d38",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "vel",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "checktype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413c80": {
+  "name": "FAN_CheckConveyors",
+  "ps1_index": 432,
+  "sym": "80064d24",
+  "disc": "80064dd8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "vel",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "standface",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00413fa0": {
+  "name": "FAN_Deactivate",
+  "ps1_index": 434,
+  "sym": "80065458",
+  "disc": "8006550c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00414070": {
+  "name": "FAN_SetStrength",
+  "ps1_index": 436,
+  "sym": "8006558c",
+  "disc": "80065640",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "strength",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "time",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "004140e4": {
+  "name": "FAN_AffectsDamp",
+  "ps1_index": 437,
+  "sym": "8006564c",
+  "disc": "80065700",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "yesno",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00414110": {
+  "name": "FAN_ActivateConveyor",
+  "ps1_index": 438,
+  "sym": "800656ac",
+  "disc": "80065760",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct a_fan_struct *",
+  "params": [
+   {
+    "type": "int",
+    "name": "id",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "speed",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dir",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dU",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dV",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "004141bc": {
+  "name": "FAN_FaceIsConveyor",
+  "ps1_index": 439,
+  "sym": "800658e0",
+  "disc": "80065994",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "f",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00414210": {
+  "name": "FAN_DeactivateConveyor",
+  "ps1_index": 440,
+  "sym": "8006595c",
+  "disc": "80065a10",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041421c": {
+  "name": "FAN_SetConveyorSpeed",
+  "ps1_index": 441,
+  "sym": "8006597c",
+  "disc": "80065a30",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "speed",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "time",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00414230": {
+  "name": "FAN_HandleFans",
+  "ps1_index": 442,
+  "sym": "800659b0",
+  "disc": "80065a64",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00414668": {
+  "name": "find_hit",
+  "ps1_index": 426,
+  "sym": "80063f70",
+  "disc": "80064024",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "aobjindx",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "atriindx",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\FINDHIT.CPP",
+  "pc_tu_hint": ""
+ },
+ "00415620": {
+  "name": "gf_text_find",
+  "ps1_index": 492,
+  "sym": "80069028",
+  "disc": "800690dc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "unsigned char *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "indx",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "004159d4": {
+  "name": "gf_text_bigwidth",
+  "ps1_index": 491,
+  "sym": "80068fbc",
+  "disc": "80069070",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "s",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00415a20": {
+  "name": "gf_text_bigleft",
+  "ps1_index": 498,
+  "sym": "800696ac",
+  "disc": "80069760",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "highlight",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "x",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "text",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00415b30": {
+  "name": "gf_text_bigcen",
+  "ps1_index": 499,
+  "sym": "80069d0c",
+  "disc": "80069dc0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "highlight",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "text",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00415d8c": {
+  "name": "gf_text_bigleft_zoom",
+  "ps1_index": 500,
+  "sym": "80069d94",
+  "disc": "80069e48",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "highlight",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "left",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "text",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "zoom",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00415ff0": {
+  "name": "gf_text_bigcen_zoom",
+  "ps1_index": 502,
+  "sym": "8006a49c",
+  "disc": "8006a550",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "highlight",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "text",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "zoom",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00417480": {
+  "name": "mickDISTANCE",
+  "ps1_index": 18,
+  "sym": "80010acc",
+  "disc": "80010adc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "a",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "b",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MAIN.CPP",
+  "pc_tu_hint": ""
+ },
+ "004174d0": {
+  "name": "calc_camera",
+  "ps1_index": 45,
+  "sym": "80012bac",
+  "disc": "80012c08",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00417ee8": {
+  "name": "camera_check_walls",
+  "ps1_index": 46,
+  "sym": "80014810",
+  "disc": "8001486c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "camvrp",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "camnvec",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00419c54": {
+  "name": "get_arena",
+  "ps1_index": 60,
+  "sym": "80015cb8",
+  "disc": "80015d14",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct arena_struct *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00419d00": {
+  "name": "activate_arena",
+  "ps1_index": 64,
+  "sym": "80016004",
+  "disc": "80016060",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00419f78": {
+  "name": "clear_arenashow",
+  "ps1_index": 65,
+  "sym": "80016710",
+  "disc": "8001676c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041a11c": {
+  "name": "show_arena",
+  "ps1_index": 66,
+  "sym": "80016728",
+  "disc": "80016784",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041a1ac": {
+  "name": "show_arenaname",
+  "ps1_index": 67,
+  "sym": "8001680c",
+  "disc": "80016868",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "aname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041a244": {
+  "name": "find_arenaname",
+  "ps1_index": 68,
+  "sym": "800168d4",
+  "disc": "80016930",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct arena_struct *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "aname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041a2d0": {
+  "name": "load_arenaname",
+  "ps1_index": 69,
+  "sym": "80016994",
+  "disc": "800169f0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "aname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041a304": {
+  "name": "tfire_gun",
+  "ps1_index": 70,
+  "sym": "800169ec",
+  "disc": "80016a48",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041ab2c": {
+  "name": "tfire_score",
+  "ps1_index": 71,
+  "sym": "80017578",
+  "disc": "800175d4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "bbox",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "alpos",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "bestscore",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "hitpos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dloc",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "avpn",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041accc": {
+  "name": "trav_init_sounds",
+  "ps1_index": 72,
+  "sym": "80017898",
+  "disc": "800178f4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041afcc": {
+  "name": "traversal_setdefaults",
+  "ps1_index": 73,
+  "sym": "80017ae4",
+  "disc": "80017b40",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041b0c0": {
+  "name": "traversal_load",
+  "ps1_index": 74,
+  "sym": "80017d4c",
+  "disc": "80017da8",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041ba68": {
+  "name": "traversal_init",
+  "ps1_index": 75,
+  "sym": "80018728",
+  "disc": "80018784",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "options",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041bce4": {
+  "name": "force_teleport",
+  "ps1_index": 77,
+  "sym": "8001889c",
+  "disc": "800188f8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ty",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "vpn",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041bf1c": {
+  "name": "check_hot",
+  "ps1_index": 79,
+  "sym": "80018b80",
+  "disc": "80018bdc",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041c22c": {
+  "name": "fix_connect",
+  "ps1_index": 80,
+  "sym": "80018fdc",
+  "disc": "80019038",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041c550": {
+  "name": "check_connect",
+  "ps1_index": 81,
+  "sym": "80019454",
+  "disc": "800194b0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct arena_struct *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "start",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "end",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041d2c4": {
+  "name": "trav_damp_collide",
+  "ps1_index": 82,
+  "sym": "8001a714",
+  "disc": "8001a770",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041d4d8": {
+  "name": "traversal_action",
+  "ps1_index": 88,
+  "sym": "8001abc8",
+  "disc": "8001ac24",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041e53c": {
+  "name": "free_arena",
+  "ps1_index": 89,
+  "sym": "8001c2e8",
+  "disc": "8001c380",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041e5a0": {
+  "name": "traverse_free_all_aliens",
+  "ps1_index": 91,
+  "sym": "8001c320",
+  "disc": "8001c3b8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "clear",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041e8f4": {
+  "name": "create_ricochet",
+  "ps1_index": 95,
+  "sym": "8001c4b4",
+  "disc": "8001c54c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "csnd",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "n",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "hitcolor",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0041eb10": {
+  "name": "draw_sniper_bullets",
+  "ps1_index": 97,
+  "sym": "8001c818",
+  "disc": "8001c8b0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TRAVERSE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00420830": {
+  "name": "draw_hud",
+  "ps1_index": 453,
+  "sym": "800667b4",
+  "disc": "80066868",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "00420bd0": {
+  "name": "draw_number",
+  "ps1_index": 454,
+  "sym": "80066d98",
+  "disc": "80066e4c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "n",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "cx",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "00420cb0": {
+  "name": "draw_updatetimer",
+  "ps1_index": 455,
+  "sym": "80066ebc",
+  "disc": "80066f70",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "ang1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ang2",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "00420d88": {
+  "name": "draw_updatetimer2",
+  "ps1_index": 456,
+  "sym": "80067178",
+  "disc": "8006722c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "ang1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ang2",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "0042100c": {
+  "name": "draw_blit_m",
+  "ps1_index": 457,
+  "sym": "800676d4",
+  "disc": "80067788",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "unsigned char *",
+    "name": "src",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "size",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "destsize",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "col",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "004210ac": {
+  "name": "HUD_ReadBitmaps",
+  "ps1_index": 458,
+  "sym": "800676dc",
+  "disc": "80067790",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char **",
+    "name": "names",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "00421128": {
+  "name": "HUD_FreeBitmaps",
+  "ps1_index": 459,
+  "sym": "800676e4",
+  "disc": "80067798",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\HUD.CPP",
+  "pc_tu_hint": "hud.c (DOS demo stem only)"
+ },
+ "00421680": {
+  "name": "intersect_bsp",
+  "ps1_index": 342,
+  "sym": "800565a0",
+  "disc": "80056654",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_BspNode *",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inp1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inp2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BspNode *",
+    "name": "in_nodelist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "in_itrilist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "in_ivertlist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "outhitpt",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\INTERBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "00421708": {
+  "name": "intersect_floor_bsp",
+  "ps1_index": 343,
+  "sym": "8005663c",
+  "disc": "800566f0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_BspNode *",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inp1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inp2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BspNode *",
+    "name": "in_nodelist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "in_itrilist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "in_ivertlist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "outhitpt",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\INTERBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "0042178c": {
+  "name": "intersect_bsp_gettri",
+  "ps1_index": 344,
+  "sym": "800566d8",
+  "disc": "8005678c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_Triangle *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\INTERBSP.CPP",
+  "pc_tu_hint": ""
+ },
+ "004240a0": {
+  "name": "MDK_StartGame",
+  "ps1_index": 103,
+  "sym": "8001da40",
+  "disc": "8001dad8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "level",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MDKINIT.CPP",
+  "pc_tu_hint": ""
+ },
+ "004240c4": {
+  "name": "MDK_UpdateGameTimer",
+  "ps1_index": 104,
+  "sym": "8001da68",
+  "disc": "8001db00",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MDKINIT.CPP",
+  "pc_tu_hint": ""
+ },
+ "00424194": {
+  "name": "MDK_SetupGame",
+  "ps1_index": 105,
+  "sym": "8001db84",
+  "disc": "8001dc1c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MDKINIT.CPP",
+  "pc_tu_hint": ""
+ },
+ "00424224": {
+  "name": "MDK_SetupLevel",
+  "ps1_index": 106,
+  "sym": "8001dc10",
+  "disc": "8001dca8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "level",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MDKINIT.CPP",
+  "pc_tu_hint": ""
+ },
+ "00425400": {
+  "name": "GenerateMessage",
+  "ps1_index": 504,
+  "sym": "8006a604",
+  "disc": "8006a6b8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "messid",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "messagetype",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "time",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "00425474": {
+  "name": "HandleMessages",
+  "ps1_index": 505,
+  "sym": "8006a66c",
+  "disc": "8006a720",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "draw",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MESSAGE.CPP",
+  "pc_tu_hint": ""
+ },
+ "0042c5f0": {
+  "name": "PauseCode",
+  "ps1_index": 882,
+  "sym": "8008a2e8",
+  "disc": "8008a364",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\PASSWORD.CPP",
+  "pc_tu_hint": ""
+ },
+ "00430cf0": {
+  "name": "setup_one_ob",
+  "ps1_index": 336,
+  "sym": "80055b58",
+  "disc": "80055c0c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "unsigned char *",
+    "name": "obptr",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "isoba",
+    "storage_size": 4
+   },
+   {
+    "type": "struct badguy *",
+    "name": "enemy",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\SETUPOB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00430fc8": {
+  "name": "setup_all_ob",
+  "ps1_index": 337,
+  "sym": "80055e2c",
+  "disc": "80055ee0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "unsigned char *",
+    "name": "cmdtab",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "cmdptr",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "maxenm",
+    "storage_size": 4
+   },
+   {
+    "type": "struct badguy *",
+    "name": "enemies",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\SETUPOB.CPP",
+  "pc_tu_hint": ""
+ },
+ "00431b00": {
+  "name": "stats_init",
+  "ps1_index": 509,
+  "sym": "8006abf0",
+  "disc": "8006aca4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "newgame",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043200c": {
+  "name": "stats_action",
+  "ps1_index": 512,
+  "sym": "8006b0f8",
+  "disc": "8006b1ac",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004322a0": {
+  "name": "stats_rundebrief",
+  "ps1_index": 513,
+  "sym": "8006b60c",
+  "disc": "8006b6c0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004325b0": {
+  "name": "stats_runmap",
+  "ps1_index": 514,
+  "sym": "8006b8e4",
+  "disc": "8006b998",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004328a4": {
+  "name": "stats_runstats",
+  "ps1_index": 516,
+  "sym": "8006bc34",
+  "disc": "8006bce8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00432d40": {
+  "name": "stats_draw_bar",
+  "ps1_index": 517,
+  "sym": "8006c354",
+  "disc": "8006c408",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "x",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "height",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "maxwidth",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "n",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "maxn",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "mess",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00432de0": {
+  "name": "draw_stats_item",
+  "ps1_index": 518,
+  "sym": "8006c4ac",
+  "disc": "8006c560",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "i",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "posfrac",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "skip",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "speed",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00433268": {
+  "name": "draw_heads_item",
+  "ps1_index": 519,
+  "sym": "8006cb9c",
+  "disc": "8006cc50",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "i",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "posfrac",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "skip",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "speed",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00433538": {
+  "name": "stats_registeralien",
+  "ps1_index": 520,
+  "sym": "8006d138",
+  "disc": "8006d1ec",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043357c": {
+  "name": "stats_registeralienkill",
+  "ps1_index": 521,
+  "sym": "8006d1c0",
+  "disc": "8006d274",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004335c0": {
+  "name": "stats_print_teletype",
+  "ps1_index": 522,
+  "sym": "8006d248",
+  "disc": "8006d2fc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "string",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "nchars",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "starty",
+    "storage_size": 4
+   },
+   {
+    "type": "char",
+    "name": "cursor",
+    "storage_size": 1
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043390c": {
+  "name": "stats_teletype_print",
+  "ps1_index": 523,
+  "sym": "8006d608",
+  "disc": "8006d6bc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "line",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "lenline",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "x",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "centre",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STATS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00433b50": {
+  "name": "STREAM_init",
+  "ps1_index": 951,
+  "sym": "800ee9ec",
+  "disc": "800ee9f4",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004347b0": {
+  "name": "STREAM_GetAlien",
+  "ps1_index": 952,
+  "sym": "800ef838",
+  "disc": "800ef840",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "depth",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "sortlayer",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00434838": {
+  "name": "STREAM_AddLayer",
+  "ps1_index": 953,
+  "sym": "800ef8f8",
+  "disc": "800ef900",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00434f64": {
+  "name": "STREAM_CreateLightBlob",
+  "ps1_index": 954,
+  "sym": "800f07f4",
+  "disc": "800f07fc",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "streampos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "origin",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "basespeed",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004350dc": {
+  "name": "STREAM_CreatePlanet",
+  "ps1_index": 955,
+  "sym": "800f0bf4",
+  "disc": "800f0bfc",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "streampos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004351a0": {
+  "name": "STREAM_FreeAlien",
+  "ps1_index": 956,
+  "sym": "800f0d40",
+  "disc": "800f0d48",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00435210": {
+  "name": "STREAM_finit",
+  "ps1_index": 957,
+  "sym": "800f0df0",
+  "disc": "800f0df8",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004352ac": {
+  "name": "STREAM_action",
+  "ps1_index": 959,
+  "sym": "800f1130",
+  "disc": "800f1138",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "int",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043596c": {
+  "name": "STREAM_HandleLightBlob",
+  "ps1_index": 960,
+  "sym": "800f1dec",
+  "disc": "800f1df4",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00435a34": {
+  "name": "STREAM_HandleGunter",
+  "ps1_index": 961,
+  "sym": "800f1f34",
+  "disc": "800f1f3c",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00435b18": {
+  "name": "STREAM_HandlePower150",
+  "ps1_index": 962,
+  "sym": "800f20e0",
+  "disc": "800f20e8",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00435c4c": {
+  "name": "STREAM_HandlePlayer",
+  "ps1_index": 963,
+  "sym": "800f22dc",
+  "disc": "800f22e4",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043637c": {
+  "name": "STREAM_DetectCollisions",
+  "ps1_index": 964,
+  "sym": "800f3740",
+  "disc": "800f3748",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "struct flixed",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "end",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "streampos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00436440": {
+  "name": "STREAM_MoveAlienToLayer",
+  "ps1_index": 965,
+  "sym": "800f3a00",
+  "disc": "800f3a08",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "newlayer",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004364bc": {
+  "name": "STREAM_HandleBones",
+  "ps1_index": 966,
+  "sym": "800f3acc",
+  "disc": "800f3ad4",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043650c": {
+  "name": "STREAM_HandleProf",
+  "ps1_index": 967,
+  "sym": "800f3b68",
+  "disc": "800f3b70",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00436668": {
+  "name": "STREAM_GetPosInStream",
+  "ps1_index": 968,
+  "sym": "800f3f38",
+  "disc": "800f3f40",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "streampos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "004366f4": {
+  "name": "STREAM_GetLookMatInStream",
+  "ps1_index": 969,
+  "sym": "800f40b0",
+  "disc": "800f40b8",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed *",
+    "name": "mat",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "streampos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "lookpos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00436828": {
+  "name": "STREAM_CreateCamera",
+  "ps1_index": 970,
+  "sym": "800f4270",
+  "disc": "800f4278",
+  "overlay": 7,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "streampos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00436b00": {
+  "name": "STREAM_Draw",
+  "ps1_index": 971,
+  "sym": "800f4e8c",
+  "disc": "800f4e94",
+  "overlay": 7,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAM.CPP",
+  "pc_tu_hint": ""
+ },
+ "00439000": {
+  "name": "STREAMER_InitStreamers",
+  "ps1_index": 474,
+  "sym": "800678f4",
+  "disc": "800679a8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\STREAMER.CPP",
+  "pc_tu_hint": ""
+ },
+ "00439058": {
+  "name": "STREAMER_Free",
+  "ps1_index": 475,
+  "sym": "8006796c",
+  "disc": "80067a20",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct streamer *",
+  "params": [
+   {
+    "type": "struct streamer *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct streamer *",
+    "name": "head",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAMER.CPP",
+  "pc_tu_hint": ""
+ },
+ "00439088": {
+  "name": "STREAMER_GetStreamer",
+  "ps1_index": 476,
+  "sym": "800679c8",
+  "disc": "80067a7c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct streamer *",
+  "params": [
+   {
+    "type": "struct streamer *",
+    "name": "parent",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAMER.CPP",
+  "pc_tu_hint": ""
+ },
+ "004390ec": {
+  "name": "STREAMER_InitRaw",
+  "ps1_index": 478,
+  "sym": "80067a34",
+  "disc": "80067ae8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct streamer *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Object *",
+    "name": "obj",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "mat",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "maxlength",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAMER.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043911c": {
+  "name": "STREAMER_AddSection",
+  "ps1_index": 479,
+  "sym": "80067a58",
+  "disc": "80067b0c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct streamer *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "partname",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "index",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAMER.CPP",
+  "pc_tu_hint": ""
+ },
+ "004392a4": {
+  "name": "STREAMER_Update",
+  "ps1_index": 480,
+  "sym": "80067e2c",
+  "disc": "80067ee0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct streamer *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STREAMER.CPP",
+  "pc_tu_hint": ""
+ },
+ "004398f0": {
+  "name": "airstrike_anim",
+  "ps1_index": 447,
+  "sym": "80065ff0",
+  "disc": "800660a4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "opt",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STRIKEAN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043a040": {
+  "name": "strmatch",
+  "ps1_index": 443,
+  "sym": "80065ef8",
+  "disc": "80065fac",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "s1",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "s2",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\STRMATCH.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043a89c": {
+  "name": "animate_alien",
+  "ps1_index": 203,
+  "sym": "800326b0",
+  "disc": "80032724",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043b65c": {
+  "name": "setup_alien_draw",
+  "ps1_index": 207,
+  "sym": "80033068",
+  "disc": "800330dc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043bc20": {
+  "name": "setup_alien_defaults",
+  "ps1_index": 208,
+  "sym": "80033b68",
+  "disc": "80033bdc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043bd38": {
+  "name": "arena_aliens",
+  "ps1_index": 209,
+  "sym": "80033cb8",
+  "disc": "80033d2c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043c0f8": {
+  "name": "tpath_get_point",
+  "ps1_index": 210,
+  "sym": "8003420c",
+  "disc": "80034280",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_PathData *",
+    "name": "path",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "pathidx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043c258": {
+  "name": "tpath_alien",
+  "ps1_index": 211,
+  "sym": "80034784",
+  "disc": "800347f8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043c794": {
+  "name": "tpath_play",
+  "ps1_index": 212,
+  "sym": "800350d4",
+  "disc": "80035148",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043c7dc": {
+  "name": "tmove_aliens",
+  "ps1_index": 213,
+  "sym": "8003513c",
+  "disc": "800351b0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043ca00": {
+  "name": "change_alien_arena",
+  "ps1_index": 214,
+  "sym": "80035528",
+  "disc": "8003559c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043cb2c": {
+  "name": "make_explosion",
+  "ps1_index": 215,
+  "sym": "800356b0",
+  "disc": "80035724",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "loc",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "scale",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043cc68": {
+  "name": "handle_door_alien",
+  "ps1_index": 216,
+  "sym": "800356dc",
+  "disc": "80035750",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043cf9c": {
+  "name": "door_play_sound",
+  "ps1_index": 217,
+  "sym": "80035a74",
+  "disc": "80035b28",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "snd",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d224": {
+  "name": "destroy_alien0",
+  "ps1_index": 219,
+  "sym": "80036054",
+  "disc": "80036108",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "aloc",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "avpn",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d670": {
+  "name": "destroy_alien",
+  "ps1_index": 220,
+  "sym": "800364e4",
+  "disc": "80036598",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "aloc",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "avpn",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d6d4": {
+  "name": "destroy_alien1",
+  "ps1_index": 221,
+  "sym": "8003654c",
+  "disc": "80036600",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d734": {
+  "name": "clear_commanders",
+  "ps1_index": 222,
+  "sym": "800365f8",
+  "disc": "800366ac",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d7bc": {
+  "name": "destroy_alien_quiet",
+  "ps1_index": 223,
+  "sym": "800366bc",
+  "disc": "80036770",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d884": {
+  "name": "destroy_alien_quiet_ds",
+  "ps1_index": 224,
+  "sym": "800368a4",
+  "disc": "80036958",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d93c": {
+  "name": "cmdtab_get_obtab",
+  "ps1_index": 226,
+  "sym": "8003696c",
+  "disc": "80036a20",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "unsigned char *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d96c": {
+  "name": "cmdtab_get_setup",
+  "ps1_index": 227,
+  "sym": "800369c4",
+  "disc": "80036a78",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "unsigned char *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d99c": {
+  "name": "cmdtab_get_arena",
+  "ps1_index": 228,
+  "sym": "80036a20",
+  "disc": "80036ad4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "unsigned char *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043d9cc": {
+  "name": "cmdtab_get_arena_info",
+  "ps1_index": 229,
+  "sym": "80036a7c",
+  "disc": "80036b30",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "aname",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "music",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "ambient",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043da80": {
+  "name": "cmdtab_get_arena_control",
+  "ps1_index": 230,
+  "sym": "80036b68",
+  "disc": "80036c1c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "unsigned char *",
+  "params": [
+   {
+    "type": "char *",
+    "name": "aname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043daf4": {
+  "name": "trun_pickup",
+  "ps1_index": 231,
+  "sym": "80036c4c",
+  "disc": "80036d00",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043deac": {
+  "name": "trun_thrownpickup",
+  "ps1_index": 232,
+  "sym": "800371bc",
+  "disc": "80037270",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043e690": {
+  "name": "trun_thumper",
+  "ps1_index": 233,
+  "sym": "80037cb4",
+  "disc": "80037d68",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043e860": {
+  "name": "trun_holodamp",
+  "ps1_index": 234,
+  "sym": "80037fb8",
+  "disc": "8003806c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043e980": {
+  "name": "trun_seal",
+  "ps1_index": 235,
+  "sym": "80038100",
+  "disc": "800381b4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043ea84": {
+  "name": "trun_sbone",
+  "ps1_index": 236,
+  "sym": "80038244",
+  "disc": "800382f8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043eb48": {
+  "name": "Alien2AlienBBoxHit",
+  "ps1_index": 237,
+  "sym": "8003830c",
+  "disc": "800383c0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "reject",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "accept",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data **",
+    "name": "hitalien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043ee98": {
+  "name": "trun_twister",
+  "ps1_index": 238,
+  "sym": "800387d8",
+  "disc": "8003888c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043ef18": {
+  "name": "trun_collectedpickup",
+  "ps1_index": 239,
+  "sym": "800388a0",
+  "disc": "80038954",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043efcc": {
+  "name": "trun_ws_nuke",
+  "ps1_index": 240,
+  "sym": "80038ab0",
+  "disc": "80038b64",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043f18c": {
+  "name": "trun_WMIB",
+  "ps1_index": 241,
+  "sym": "80038d9c",
+  "disc": "80038e50",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043fa0c": {
+  "name": "GenerateBonesAirstrike",
+  "ps1_index": 244,
+  "sym": "800390a4",
+  "disc": "80039158",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "0043ffd4": {
+  "name": "HideBonesTooth",
+  "ps1_index": 245,
+  "sym": "80039b7c",
+  "disc": "80039c30",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "tooth",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00440074": {
+  "name": "handle_cow_alien",
+  "ps1_index": 246,
+  "sym": "80039d08",
+  "disc": "80039dbc",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALIEN.CPP",
+  "pc_tu_hint": ""
+ },
+ "00440300": {
+  "name": "gosub_error",
+  "ps1_index": 305,
+  "sym": "80043f74",
+  "disc": "80044028",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "00440384": {
+  "name": "give_order",
+  "ps1_index": 306,
+  "sym": "80043fd0",
+  "disc": "80044084",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "cmdalien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "cmd",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_CmdParms *",
+    "name": "p",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "whotype",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "whoname",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "whonum",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "004405d0": {
+  "name": "give_order2",
+  "ps1_index": 307,
+  "sym": "800442a4",
+  "disc": "80044358",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "cmdalien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "cmd",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_CmdParms *",
+    "name": "p",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "fol_count",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "subalien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "00440944": {
+  "name": "get_var_ptr",
+  "ps1_index": 308,
+  "sym": "8004471c",
+  "disc": "800447d0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "struct flixed *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "vtype",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "vnum",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "00440a34": {
+  "name": "get_flag_ptr",
+  "ps1_index": 309,
+  "sym": "800447e4",
+  "disc": "80044898",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "int *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "vtype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "00440bc8": {
+  "name": "tcmd_alien",
+  "ps1_index": 311,
+  "sym": "80044878",
+  "disc": "8004492c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045a184": {
+  "name": "alien_cyl_bsp_coll",
+  "ps1_index": 312,
+  "sym": "800501b0",
+  "disc": "80050264",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "start",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "end",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "cyl",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "finalpos",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "maxslides",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BspNode *",
+    "name": "root",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "trilist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "vertlist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitvalue",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045a1dc": {
+  "name": "move_home_fix",
+  "ps1_index": 313,
+  "sym": "800501ec",
+  "disc": "800502a0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045a434": {
+  "name": "move_home_stuck_fix",
+  "ps1_index": 314,
+  "sym": "80050718",
+  "disc": "800507cc",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045a7d4": {
+  "name": "homeinxy",
+  "ps1_index": 315,
+  "sym": "80050f3c",
+  "disc": "80050ff0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045ae74": {
+  "name": "homeinxyz",
+  "ps1_index": 316,
+  "sym": "80051940",
+  "disc": "800519f4",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045b6c8": {
+  "name": "toper_alien",
+  "ps1_index": 317,
+  "sym": "80052a84",
+  "disc": "80052b38",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045c498": {
+  "name": "ALIEN_BlowPartOffNoBlood",
+  "ps1_index": 318,
+  "sym": "8005432c",
+  "disc": "800543e0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "unsigned char *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "cmdptr",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "explode",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045c510": {
+  "name": "ALIEN_BlowPartOff",
+  "ps1_index": 319,
+  "sym": "8005439c",
+  "disc": "80054450",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "unsigned char *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "cmdptr",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "explode",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045c9a0": {
+  "name": "run_state",
+  "ps1_index": 320,
+  "sym": "800549a8",
+  "disc": "80054a5c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "stateoff",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "hittype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045ca88": {
+  "name": "find_named_enemy",
+  "ps1_index": 323,
+  "sym": "80054bf8",
+  "disc": "80054cac",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045cb04": {
+  "name": "find_max_id",
+  "ps1_index": 324,
+  "sym": "80054c8c",
+  "disc": "80054d40",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "whoname",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045cb88": {
+  "name": "find_door_alien",
+  "ps1_index": 325,
+  "sym": "80054d1c",
+  "disc": "80054dd0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct arena_struct *",
+    "name": "arena2",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "type",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "id",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045cca8": {
+  "name": "gen_blit_alien",
+  "ps1_index": 326,
+  "sym": "80054e2c",
+  "disc": "80054ee0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "x",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "z",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dy",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dz",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "txname",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "state_ptr",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045cdec": {
+  "name": "gen_alien",
+  "ps1_index": 327,
+  "sym": "80054ff0",
+  "disc": "800550a4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "x",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "y",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "z",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "id",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "en",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char *",
+    "name": "state_ptr",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "door",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045cf60": {
+  "name": "Alien_CheckTouchDamage",
+  "ps1_index": 328,
+  "sym": "8005520c",
+  "disc": "800552c0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "unsigned char",
+    "name": "type",
+    "storage_size": 1
+   },
+   {
+    "type": "int",
+    "name": "damage",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "flags",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045d6d4": {
+  "name": "solve_quadratic",
+  "ps1_index": 331,
+  "sym": "800556e0",
+  "disc": "80055794",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "a",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "b",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "c",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "answer1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "answer2",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045d770": {
+  "name": "GenerateBLUPos",
+  "ps1_index": 332,
+  "sym": "800558a4",
+  "disc": "80055958",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "blu",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALCMD.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045da40": {
+  "name": "dir_to_obj",
+  "ps1_index": 255,
+  "sym": "8003bc58",
+  "disc": "8003bd0c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct flixed",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "src",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "obj",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045da90": {
+  "name": "opcompare",
+  "ps1_index": 256,
+  "sym": "8003bcfc",
+  "disc": "8003bdb0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "int",
+    "name": "cmptype",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "f1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "f2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "f3",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045dbac": {
+  "name": "find_hide",
+  "ps1_index": 259,
+  "sym": "8003bf84",
+  "disc": "8003c038",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045dfac": {
+  "name": "move_hide",
+  "ps1_index": 262,
+  "sym": "8003c4f8",
+  "disc": "8003c5ac",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045e2bc": {
+  "name": "thome_turn2",
+  "ps1_index": 263,
+  "sym": "8003c8e4",
+  "disc": "8003c998",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "home",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "adifvpn",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045e430": {
+  "name": "thome_turn",
+  "ps1_index": 264,
+  "sym": "8003cb50",
+  "disc": "8003cc04",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "home",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045e448": {
+  "name": "thome_weak",
+  "ps1_index": 265,
+  "sym": "8003cb70",
+  "disc": "8003cc24",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "home",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045e74c": {
+  "name": "tgrav_alien",
+  "ps1_index": 266,
+  "sym": "8003d43c",
+  "disc": "8003d4f0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045e810": {
+  "name": "tinertia_alien",
+  "ps1_index": 267,
+  "sym": "8003d594",
+  "disc": "8003d648",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045ec18": {
+  "name": "ALIEN_Strafe",
+  "ps1_index": 268,
+  "sym": "8003df00",
+  "disc": "8003dfb4",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dir",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045edf4": {
+  "name": "ALIEN_FindPart",
+  "ps1_index": 269,
+  "sym": "8003e3cc",
+  "disc": "8003e480",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_Object *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "whoname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045ee40": {
+  "name": "ALIEN_FindPartN",
+  "ps1_index": 270,
+  "sym": "8003e43c",
+  "disc": "8003e4f0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "me",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "whoname",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045ee88": {
+  "name": "scale_bbox",
+  "ps1_index": 271,
+  "sym": "8003e4ac",
+  "disc": "8003e560",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "scale",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "bbox",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045ef80": {
+  "name": "hit_vec_bbox_2",
+  "ps1_index": 273,
+  "sym": "8003e7e4",
+  "disc": "8003e898",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "bbox",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inter",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "slide",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045f588": {
+  "name": "hit_vec_bbox_2_noz",
+  "ps1_index": 274,
+  "sym": "8003f65c",
+  "disc": "8003f710",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "bbox",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "inter",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "slide",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045f97c": {
+  "name": "hit_vec_bbox_ugly",
+  "ps1_index": 275,
+  "sym": "8003ffd0",
+  "disc": "80040084",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "bbox",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045fc38": {
+  "name": "free_all_debris",
+  "ps1_index": 277,
+  "sym": "800403ec",
+  "disc": "800404a0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045fc68": {
+  "name": "clear_dead_aliens",
+  "ps1_index": 278,
+  "sym": "80040440",
+  "disc": "800404f4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045fce0": {
+  "name": "put_free_alien",
+  "ps1_index": 279,
+  "sym": "80040514",
+  "disc": "800405c8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045fd4c": {
+  "name": "get_free_alien",
+  "ps1_index": 280,
+  "sym": "800405bc",
+  "disc": "80040670",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct alien_data *",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0045fec4": {
+  "name": "xtpush_alien",
+  "ps1_index": 281,
+  "sym": "800408e4",
+  "disc": "80040998",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_Triangle *",
+  "params": [
+   {
+    "type": "int",
+    "name": "tab",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dy",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "coll",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitvalue",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Plane3D **",
+    "name": "pl",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004603d4": {
+  "name": "alien_wall_ad",
+  "ps1_index": 283,
+  "sym": "8004136c",
+  "disc": "80041420",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ang",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dist",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "0046046c": {
+  "name": "alien_floor_blu",
+  "ps1_index": 284,
+  "sym": "800414c4",
+  "disc": "80041578",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_BspNode *",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "back",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "left",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "up",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00460518": {
+  "name": "damp_visible_loc",
+  "ps1_index": 285,
+  "sym": "800416a8",
+  "disc": "8004175c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "ppos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "maxdist",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004605d0": {
+  "name": "damp_visible",
+  "ps1_index": 286,
+  "sym": "800417cc",
+  "disc": "80041880",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "maxdist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "maxang",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00460730": {
+  "name": "alien_visible",
+  "ps1_index": 287,
+  "sym": "80041a90",
+  "disc": "80041b44",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "mindist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "maxdist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "maxang",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004608b0": {
+  "name": "alien_object_center",
+  "ps1_index": 288,
+  "sym": "80041d60",
+  "disc": "80041e14",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "oname",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "cen",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00460968": {
+  "name": "TurnToAngle",
+  "ps1_index": 289,
+  "sym": "80041efc",
+  "disc": "80041fb0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct flixed",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "newvpn",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "vpn",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "speed",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00460a6c": {
+  "name": "find_jump_set",
+  "ps1_index": 290,
+  "sym": "8004207c",
+  "disc": "80042130",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "type",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00460d24": {
+  "name": "find_jump_turngo",
+  "ps1_index": 291,
+  "sym": "80042418",
+  "disc": "800424cc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "rate",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00460f00": {
+  "name": "alien_target_place",
+  "ps1_index": 292,
+  "sym": "800428c8",
+  "disc": "8004297c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "xmin",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "xmax",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "y",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00461024": {
+  "name": "alien_target_fire",
+  "ps1_index": 293,
+  "sym": "80042cec",
+  "disc": "80042da0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "yloc",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "zloc",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004611e4": {
+  "name": "bounce_alien",
+  "ps1_index": 294,
+  "sym": "80043118",
+  "disc": "800431cc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004612e0": {
+  "name": "angle_to_me_alien",
+  "ps1_index": 295,
+  "sym": "80043364",
+  "disc": "80043418",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "opt",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hgt",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "004614d0": {
+  "name": "alien_get_buddy",
+  "ps1_index": 296,
+  "sym": "800437b0",
+  "disc": "80043864",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "option",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "whoname",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_ALOPS.CPP",
+  "pc_tu_hint": ""
+ },
+ "00461e88": {
+  "name": "create_bullet",
+  "ps1_index": 367,
+  "sym": "8005a2c4",
+  "disc": "8005a378",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00462384": {
+  "name": "partmatch",
+  "ps1_index": 368,
+  "sym": "8005a930",
+  "disc": "8005a9e4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "char *",
+    "name": "name",
+    "storage_size": 4
+   },
+   {
+    "type": "char *",
+    "name": "header",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "idindex",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00462708": {
+  "name": "tmove_bullet",
+  "ps1_index": 372,
+  "sym": "8005b014",
+  "disc": "8005b0c8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00462eb4": {
+  "name": "BulletHitWall",
+  "ps1_index": 373,
+  "sym": "8005bcd8",
+  "disc": "8005bd8c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct arena_struct *",
+    "name": "arena",
+    "storage_size": 4
+   },
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "flag",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "damage",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "hitpos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "lastpos",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00462f24": {
+  "name": "BulletMoveNormal",
+  "ps1_index": 374,
+  "sym": "8005bda8",
+  "disc": "8005be5c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00463028": {
+  "name": "BulletMoveHome",
+  "ps1_index": 375,
+  "sym": "8005c198",
+  "disc": "8005c24c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "004634ac": {
+  "name": "BulletMoveGrenadePath",
+  "ps1_index": 377,
+  "sym": "8005c990",
+  "disc": "8005ca44",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "004635b0": {
+  "name": "mortar_path",
+  "ps1_index": 378,
+  "sym": "8005cb80",
+  "disc": "8005cc34",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "unsigned char *",
+    "name": "path",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "0046360c": {
+  "name": "BulletMoveGrenade",
+  "ps1_index": 379,
+  "sym": "8005cbd8",
+  "disc": "8005cc8c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "004638cc": {
+  "name": "bullet_grenade_explode",
+  "ps1_index": 380,
+  "sym": "8005d1d8",
+  "disc": "8005d28c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bullet_data *",
+    "name": "bullet",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "strength",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitdist",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "hitalien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00463958": {
+  "name": "check_part_in_area",
+  "ps1_index": 381,
+  "sym": "8005d2c4",
+  "disc": "8005d378",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_BoundBox *",
+    "name": "bbox",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "alpos",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "centre",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "strength",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitdist",
+    "storage_size": 4
+   },
+   {
+    "type": "int *",
+    "name": "dist",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "00463a94": {
+  "name": "damage_area",
+  "ps1_index": 382,
+  "sym": "8005d628",
+  "disc": "8005d6dc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "centre",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "strength",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitdist",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "damps",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data *",
+    "name": "hitalien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "damagetype",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "hittype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "004641ac": {
+  "name": "bullet_trace_airstrike_target",
+  "ps1_index": 383,
+  "sym": "8005e204",
+  "disc": "8005e2b8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "target",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "0046428c": {
+  "name": "BULLET_TraceTarget",
+  "ps1_index": 384,
+  "sym": "8005e37c",
+  "disc": "8005e430",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "int",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "orig",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dir",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "range",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "hit",
+    "storage_size": 4
+   },
+   {
+    "type": "struct alien_data **",
+    "name": "alienhit",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_BspNode **",
+    "name": "hitwall",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "flags",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "alienrejectflags",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "alienacceptflags",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_BULL.CPP",
+  "pc_tu_hint": ""
+ },
+ "004645c8": {
+  "name": "sniper_forceout",
+  "ps1_index": 110,
+  "sym": "8001ddec",
+  "disc": "8001de84",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "004646a4": {
+  "name": "draw_damp",
+  "ps1_index": 112,
+  "sym": "8001df08",
+  "disc": "8001dfa0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct bsp_object *",
+    "name": "obj",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00465e34": {
+  "name": "push_damp",
+  "ps1_index": 113,
+  "sym": "8001f4f0",
+  "disc": "8001f588",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "struct anon_Triangle *",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "dx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dy",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "dz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "hitvalue",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "coll",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Plane3D **",
+    "name": "pln",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00466340": {
+  "name": "pushdampcallback",
+  "ps1_index": 114,
+  "sym": "800200e8",
+  "disc": "80020180",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Plane3D *",
+    "name": "pln",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Triangle *",
+    "name": "tri",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "pos",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "hit",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00466368": {
+  "name": "tmove_damp1",
+  "ps1_index": 125,
+  "sym": "80021010",
+  "disc": "800210a8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00467384": {
+  "name": "DAMP_SniperControls",
+  "ps1_index": 130,
+  "sym": "80022160",
+  "disc": "800221d4",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "004678b0": {
+  "name": "DAMP_HandleSniperLockManual",
+  "ps1_index": 131,
+  "sym": "80022be4",
+  "disc": "80022c58",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00467f7c": {
+  "name": "DAMP_ShakeScreen",
+  "ps1_index": 133,
+  "sym": "80022f5c",
+  "disc": "80022fd0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "shake",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00467fa4": {
+  "name": "DAMP_StandardControls",
+  "ps1_index": 134,
+  "sym": "80022f90",
+  "disc": "80023004",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "004687a4": {
+  "name": "DAMP_LoseInertia",
+  "ps1_index": 135,
+  "sym": "80023acc",
+  "disc": "80023b40",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed *",
+    "name": "inertia",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "decel",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00468800": {
+  "name": "DAMP_LoseInertia2",
+  "ps1_index": 136,
+  "sym": "80023bec",
+  "disc": "80023c60",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed *",
+    "name": "inertia",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "decel",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tdecel",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tspeed",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "004688d0": {
+  "name": "DAMP_AddToInertia",
+  "ps1_index": 137,
+  "sym": "80023e3c",
+  "disc": "80023eb0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed *",
+    "name": "inertia",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "accel",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "max",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00468954": {
+  "name": "DAMP_AddToInertiaFD",
+  "ps1_index": 138,
+  "sym": "8002404c",
+  "disc": "800240c0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed *",
+    "name": "inertia",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "accel",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "max",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "004689c8": {
+  "name": "DAMP_HandleLooking",
+  "ps1_index": 139,
+  "sym": "80024114",
+  "disc": "80024188",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00468b64": {
+  "name": "sliding_init",
+  "ps1_index": 140,
+  "sym": "80024370",
+  "disc": "800243e4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00468be0": {
+  "name": "update_slide_speed",
+  "ps1_index": 141,
+  "sym": "800243e0",
+  "disc": "80024454",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "xvel",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "yvel",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00468db8": {
+  "name": "DAMP_HandleSliding",
+  "ps1_index": 142,
+  "sym": "800247b0",
+  "disc": "80024824",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "004694bc": {
+  "name": "DAMP_HandleJumping",
+  "ps1_index": 143,
+  "sym": "800256e4",
+  "disc": "80025758",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "dvel",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00469868": {
+  "name": "DAMP_CheckHang",
+  "ps1_index": 144,
+  "sym": "80025bb0",
+  "disc": "80025c24",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00469e68": {
+  "name": "line_intersect",
+  "ps1_index": 145,
+  "sym": "800264f8",
+  "disc": "8002656c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "struct flixed",
+  "params": [
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p1",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p2",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p3",
+    "storage_size": 4
+   },
+   {
+    "type": "struct anon_Point3D *",
+    "name": "p4",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "00469efc": {
+  "name": "DAMP_ApplyGravity",
+  "ps1_index": 146,
+  "sym": "800266c0",
+  "disc": "80026734",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046a498": {
+  "name": "hurt_damp",
+  "ps1_index": 147,
+  "sym": "80026fc4",
+  "disc": "80027038",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "pts",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046a77c": {
+  "name": "hurt_damp2",
+  "ps1_index": 148,
+  "sym": "8002718c",
+  "disc": "80027200",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "pts",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046a840": {
+  "name": "DAMP_ControlAlertDroid",
+  "ps1_index": 149,
+  "sym": "80027288",
+  "disc": "800272fc",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046ac4c": {
+  "name": "DAMP_ControlSnowBoard",
+  "ps1_index": 150,
+  "sym": "80027a70",
+  "disc": "80027ae4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046be98": {
+  "name": "DAMP_DrawBombTarget",
+  "ps1_index": 151,
+  "sym": "8002a180",
+  "disc": "8002a1f4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046bf40": {
+  "name": "DAMP_ControlBomber",
+  "ps1_index": 152,
+  "sym": "8002a2e0",
+  "disc": "8002a354",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046c3e4": {
+  "name": "damp_chaingunsound",
+  "ps1_index": 153,
+  "sym": "8002aaf4",
+  "disc": "8002ab68",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "onoff",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_DAMP.CPP",
+  "pc_tu_hint": "tr_damp.c (DOS demo stem only)"
+ },
+ "0046c448": {
+  "name": "DAMP_HandlePickups",
+  "ps1_index": 386,
+  "sym": "8005e784",
+  "disc": "8005e838",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046c900": {
+  "name": "DAMP_SniperPickupControls",
+  "ps1_index": 387,
+  "sym": "8005ed20",
+  "disc": "8005edd4",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046ca38": {
+  "name": "DAMP_PickupControls",
+  "ps1_index": 388,
+  "sym": "8005eea8",
+  "disc": "8005ef5c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046ce78": {
+  "name": "activate_pickup",
+  "ps1_index": 393,
+  "sym": "8005f844",
+  "disc": "8005f8f8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046d0c0": {
+  "name": "DAMP_LosePickup",
+  "ps1_index": 394,
+  "sym": "8005fb68",
+  "disc": "8005fc1c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "no",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046d1e8": {
+  "name": "GiveDampPickup",
+  "ps1_index": 397,
+  "sym": "8005fcfc",
+  "disc": "8005fdb0",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "pickuptype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046d478": {
+  "name": "GiveDampPowerup",
+  "ps1_index": 398,
+  "sym": "8005ffd0",
+  "disc": "80060084",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "int",
+    "name": "poweruptype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046d6b0": {
+  "name": "GiveDampPowerupS",
+  "ps1_index": 399,
+  "sym": "800602c4",
+  "disc": "80060378",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "char *",
+    "name": "ptype",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046d718": {
+  "name": "CreateCowDrop",
+  "ps1_index": 400,
+  "sym": "80060388",
+  "disc": "8006043c",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\TR_PICK.CPP",
+  "pc_tu_hint": "tr_pick.c (DOS demo stem only)"
+ },
+ "0046de70": {
+  "name": "make_xform_deg",
+  "ps1_index": 248,
+  "sym": "8003a6cc",
+  "disc": "8003a780",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "angx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "angy",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "angz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "scl",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ty",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "mat",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\XFORM3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "0046df5c": {
+  "name": "make_xform_deg_xz",
+  "ps1_index": 249,
+  "sym": "8003ad58",
+  "disc": "8003ae0c",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "angx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "angz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ty",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "mat",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\XFORM3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "0046dfe8": {
+  "name": "make_xform_deg_xyzs",
+  "ps1_index": 250,
+  "sym": "8003af54",
+  "disc": "8003b008",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "angx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "angy",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "angz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "scale",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ty",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "mat",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\XFORM3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "0046e0d4": {
+  "name": "make_xform_deg_xzs",
+  "ps1_index": 251,
+  "sym": "8003b6f4",
+  "disc": "8003b7a8",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct flixed",
+    "name": "angx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "angz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "scale",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tx",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "ty",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed",
+    "name": "tz",
+    "storage_size": 4
+   },
+   {
+    "type": "struct flixed *",
+    "name": "mat",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\XFORM3D.CPP",
+  "pc_tu_hint": ""
+ },
+ "004779b0": {
+  "name": "cinematic_init",
+  "ps1_index": 849,
+  "sym": "800829a8",
+  "disc": "80082a24",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ },
+ "004779e0": {
+  "name": "muse5_plane",
+  "ps1_index": 850,
+  "sym": "800829f4",
+  "disc": "80082a70",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ },
+ "00477ac4": {
+  "name": "muse5_bones_free",
+  "ps1_index": 851,
+  "sym": "80082b08",
+  "disc": "80082b84",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ },
+ "00477b44": {
+  "name": "muse5_gunta_die",
+  "ps1_index": 853,
+  "sym": "80082bac",
+  "disc": "80082c28",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ },
+ "00477c34": {
+  "name": "dant10_dant_die",
+  "ps1_index": 854,
+  "sym": "80082d44",
+  "disc": "80082dc0",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ },
+ "00477c84": {
+  "name": "gunt10_gunta_leave",
+  "ps1_index": 855,
+  "sym": "80082d8c",
+  "disc": "80082e08",
+  "overlay": 0,
+  "storage": "static",
+  "return_type": "void",
+  "params": [],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ },
+ "00477cf4": {
+  "name": "muse5_command",
+  "ps1_index": 857,
+  "sym": "80082de8",
+  "disc": "80082e64",
+  "overlay": 0,
+  "storage": "external",
+  "return_type": "void",
+  "params": [
+   {
+    "type": "struct alien_data *",
+    "name": "alien",
+    "storage_size": 4
+   },
+   {
+    "type": "int",
+    "name": "option",
+    "storage_size": 4
+   }
+  ],
+  "ps1_source": "C:\\psx\\mdk\\MUSE5.CPP",
+  "pc_tu_hint": ""
+ }
+}

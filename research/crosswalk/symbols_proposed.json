@@ -1,0 +1,959 @@
+{
+ "oracle": "mdkd3d",
+ "symbols": {
+  "Alien_CheckTouchDamage_": {
+   "va": "0045cf60",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM Alien_CheckTouchDamage via research/crosswalk/ | calls hurt_damp, destroy_alien1, scale_bbox | called by handle_cow_alien, tcmd_alien | in tcmd_alien between move_home_fix and sliding_init at PS 8004efdc / PC 004577cb | shared immediates 0x820 | TU inferred by stem and order"
+  },
+  "BSP_RegisterHit_": {
+   "va": "0040d560",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM BSP_RegisterHit via research/crosswalk/ | calls bsp_set_vis | called by tfire_gun, pushdampcallback, xtpush_alien, tmove_bullet, BulletHitWall, damage_area | in tfire_gun between intersect_bsp_gettri and create_ricochet at PS 80017574 / PC 0041aae7"
+  },
+  "CHUNK_CreateSlime_": {
+   "va": "00406b3c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_CreateSlime via research/crosswalk/ | calls CHUNK_GetNewChunk | called by CHUNK_ProcessWound, destroy_alien0, tcmd_alien | takes address of CHUNK_Process, CHUNK_DrawBlit | in tcmd_alien between DAMP_ShakeScreen and opcompare at PS 800477b0 / PC 004486ee | TU inferred by stem and order"
+  },
+  "CHUNK_CreateStreamer_": {
+   "va": "0040741c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_CreateStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by trun_thrownpickup, trun_twister | takes address of CHUNK_RunStreamerStart, CHUNK_DrawStreamer | in trun_thrownpickup between trun_thumper and SOUND_SpotEffectOne at PS 80037ad4 / PC 0043e57a | TU inferred by stem and order"
+  },
+  "CHUNK_CreateTriangle_": {
+   "va": "0040564c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_CreateTriangle via research/crosswalk/ | calls CHUNK_GetNewChunk, make_xform_deg | called by bsp_shattertriangle, bsp_shattertriangle_UV | takes address of CHUNK_Process, CHUNK_Draw | shared immediates 0x19 | TU inferred by stem and order"
+  },
+  "CHUNK_GetNewChunk_": {
+   "va": "00405138",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_GetNewChunk via research/crosswalk/ | calls CHUNK_ReleaseChunk | called by create_ricochet, CHUNK_CreateTriangle, CHUNK_CreateSmoke, CHUNK_CreateBubble, CHUNK_CreateWound, CHUNK_CreateSlime et al. | in tcmd_alien between CHUNK_CreateBubble and CHUNK_Setup at PS 800468d4 / PC 00445849 | TU inferred by stem and order"
+  },
+  "CHUNK_Init_": {
+   "va": "00404b70",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_Init via research/crosswalk/ | TRAIL vs trail, 0x9fc0/0x1aa vs 0x5e60/0x25c, both circular lists with next/prev and unusedchunks sentinel | TU inferred by stem and order"
+  },
+  "CHUNK_ProcessSmokeDropper_": {
+   "va": "00406004",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_ProcessSmokeDropper via research/crosswalk/ | calls CHUNK_CreateSmoke, CHUNK_Process | address taken by CHUNK_Setup, CHUNK_SetupDebris, CHUNK_SetupTempDebris | TU inferred by stem and order"
+  },
+  "CHUNK_Process_": {
+   "va": "004061d8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_Process via research/crosswalk/ | calls CHUNK_DestroyDebris, CHUNK_CheckMoveAndChangeArenas, make_explosion, FAN_Check | called by CHUNK_ProcessSmokeDropper | takes address of CHUNK_DrawDebris | address taken by CHUNK_Setup, CHUNK_CreateTriangle, CHUNK_SetupDebris, CHUNK_SetupTempDebris, CHUNK_CreateSmoke, CHUNK_CreateSlime et al. | TU inferred by stem and order"
+  },
+  "CHUNK_ReleaseChunk_": {
+   "va": "00405250",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_ReleaseChunk via research/crosswalk/ | PC lines 359 | tests 4 then 2 at flags, clears pending arena, unlinks and inserts at sentinel | calls STREAMER_Free | called by traverse_free_all_aliens, CHUNK_GetNewChunk, CHUNK_ProcessChunkList, CHUNK_CreateStreamer, CHUNK_SpawnStreamer, destroy_alien0 et al. | in tcmd_alien between strmatch and CHUNK_CreateWound at PS 80046628 / PC 004455d2"
+  },
+  "CHUNK_SetupDebris_": {
+   "va": "00405900",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_SetupDebris via research/crosswalk/ | shared 'body' | calls make_xform_deg, make_xform_deg_xz | called by destroy_alien0 | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order"
+  },
+  "CHUNK_SetupTempDebris_": {
+   "va": "00405b44",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_SetupTempDebris via research/crosswalk/ | calls make_xform_deg, make_xform_deg_xz | called by ALIEN_BlowPartOff | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order"
+  },
+  "CHUNK_Setup_": {
+   "va": "004052d4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_Setup via research/crosswalk/ | calls make_xform_deg | called by create_ricochet, CHUNK_DestroyDebris, destroy_alien0, trun_ws_nuke, tcmd_alien, FAN_HandleFans | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_Draw | in destroy_alien0 between CHUNK_GetNewChunk and destroy_alien_quiet at PS 80036518 / PC 0043d3a4 | TU inferred by stem and order"
+  },
+  "DAMP_AddToInertia_": {
+   "va": "004688d0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DAMP_AddToInertia via research/crosswalk/ | called by DAMP_SniperControls, DAMP_HandleSniperLockManual, DAMP_StandardControls, DAMP_ControlAlertDroid, DAMP_ControlBomber, FALL3D_HandlePlayer | in DAMP_StandardControls between DAMP_AddToInertiaFD and DAMP_LoseInertia2 at PS 80023160 / PC 004680bf"
+  },
+  "DAMP_ApplyGravity_": {
+   "va": "00469efc",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DAMP_ApplyGravity via research/crosswalk/ | calls sniper_forceout, push_damp, hurt_damp2, FAN_Check, SOUND_StopOne, SOUND_SpotEffectOne | called by DAMP_SniperControls, DAMP_HandleJumping, DAMP_ControlAlertDroid, DAMP_ControlSnowBoard | in DAMP_ControlAlertDroid between push_damp and DAMP_HandleLooking at PS 800279a8 / PC 0046aaa1 | shared immediates 0x2bd, 0x320, 0x326"
+  },
+  "DAMP_ControlAlertDroid_": {
+   "va": "0046a840",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DAMP_ControlAlertDroid via research/crosswalk/ | calls push_damp, DAMP_LoseInertia2, DAMP_AddToInertia, DAMP_HandleLooking, DAMP_ApplyGravity, TurnToAngle et al. | called by tmove_damp1 | shared immediates 0x2000"
+  },
+  "DAMP_ControlSnowBoard_": {
+   "va": "0046ac4c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000"
+  },
+  "DAMP_LoseInertia_": {
+   "va": "004687a4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DAMP_LoseInertia via research/crosswalk/ | called by tmove_damp1, DAMP_HandleSniperLockManual, DAMP_ControlSnowBoard, DAMP_ControlBomber, FALL3D_HandlePlayer | in tmove_damp1 between push_damp and DAMP_HandleSliding at PS 80021598 / PC 00466915"
+  },
+  "DRAW_GetVertexSpace_": {
+   "va": "0040db94",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DRAW_GetVertexSpace via research/crosswalk/ | shared 'Too many vertices requested: %d req, %d in use', 'Guess what?' | calls debug_error"
+  },
+  "DRAW_PopVertexSpaceState_": {
+   "va": "0040db48",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DRAW_PopVertexSpaceState via research/crosswalk/ | shared 'cannot pop from vertex stack' | calls debug_error"
+  },
+  "DRAW_PushVertexSpaceState_": {
+   "va": "0040dafc",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM DRAW_PushVertexSpaceState via research/crosswalk/ | shared 'No more vertex stack space' | calls debug_error"
+  },
+  "FALL3D_Action_": {
+   "va": "004114a4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_Action via research/crosswalk/ | calls SOUND_SetVolume, FALL3D_CityGrindVolume, FALL3D_FadeToBlack, FALL3D_FadeToWhite, FALL3D_Intro, FALL3D_HandleAliens et al. | shared immediates 0x7f | TU inferred by stem and order"
+  },
+  "FALL3D_CreateMissile_": {
+   "va": "00412568",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_CreateMissile via research/crosswalk/ | calls make_enemy_clone, STREAMER_GetStreamer, STREAMER_AddSection, SOUND_SpotEffectDup, FALL3D_GetAlien | called by FALL3D_Action | TU inferred by stem and order"
+  },
+  "FALL3D_CreatePickup_": {
+   "va": "004128fc",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_CreatePickup via research/crosswalk/ | shared 'Cannot find pickup model in fall3d' | calls find_named_enemy, make_enemy_clone, debug_error, SOUND_SpotEffectDup, FALL3D_GetAlien | called by FALL3D_Action | in FALL3D_Action between FALL3D_CreateRadar and FALL3D_CreateMissile at PS 800e9558 / PC 0041194b | TU inferred by stem and order"
+  },
+  "FALL3D_CreateRadar_": {
+   "va": "004130ac",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_CreateRadar via research/crosswalk/ | calls make_enemy_clone, SOUND_SpotEffectOne, FALL3D_GetAlien, FALL3D_GetRadarTarget | called by FALL3D_Action | TU inferred by stem and order"
+  },
+  "FALL3D_GetAlien_": {
+   "va": "00410a84",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_GetAlien via research/crosswalk/ | shared 'No free aliens' | calls debug_error | called by FALL3D_Intro, FALL3D_CreateMissile, FALL3D_CreatePickup, FALL3D_CreateRadar | in FALL3D_Intro between FALL3D_FadeToWhite and make_enemy_clone at PS 800e8964 / PC 0041117a | TU inferred by stem and order"
+  },
+  "FALL3D_HandleAliens_": {
+   "va": "00411e84",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_HandleAliens via research/crosswalk/ | calls FALL3D_HandleMissile, FALL3D_HandleExplosion, FALL3D_HandlePickup, FALL3D_HandleRadar, FALL3D_HandlePlayer, FALL3D_HandleBones | called by FALL3D_Action | TU inferred by stem and order"
+  },
+  "FALL3D_HandleMissile_": {
+   "va": "00411ee8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_HandleMissile via research/crosswalk/ | calls rndint, make_xform_deg_xyzs, hit_vec_bbox_2, make_enemy_clone, free_enemy_clone, STREAMER_Update et al. | called by FALL3D_HandleAliens | in FALL3D_HandleAliens between FALL3D_HandleBones and FALL3D_HandleExplosion at PS 800ea148 / PC 00411ebe | TU inferred by stem and order"
+  },
+  "FALL3D_HandlePickup_": {
+   "va": "0041275c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_HandlePickup via research/crosswalk/ | calls rndint, make_xform_deg_xz, hit_vec_bbox_2, GiveDampPowerupS, make_enemy_clone, SOUND_SpotEffectDup et al. | called by FALL3D_HandleAliens | in FALL3D_HandleAliens between FALL3D_HandleExplosion and FALL3D_HandleRadar at PS 800ea168 / PC 00411ecc | TU inferred by stem and order"
+  },
+  "FALL3D_HandlePlayer_": {
+   "va": "00413158",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_HandlePlayer via research/crosswalk/ | calls DAMP_LoseInertia, DAMP_AddToInertia, animate_alien, make_xform_deg_xyzs, DAMP_PickupControls, SOUND_SpotEffectOne | called by FALL3D_HandleAliens | shared immediates 0xffffff00 | TU inferred by stem and order"
+  },
+  "FALL3D_Init_": {
+   "va": "00410018",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_Init via research/crosswalk/ | shared 'freefall powerup list not found', 'FALL3D\\\\FALL3D_%d.MTI', 'L%d_C000%d', 'FALLPU_%d' | calls setup_one_ob, alloc_enemy, HUD_ReadBitmaps, STREAMER_InitStreamers, GenerateMessage, debug_error et al. | shared immediates 0x7f, 0xb4, 0x12c, 0x1e0, 0x258, 0x400 | TU inferred by stem and order"
+  },
+  "FALL3D_SetupRadarModel_": {
+   "va": "00412f94",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_SetupRadarModel via research/crosswalk/ | shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e"
+  },
+  "FAN_Activate_": {
+   "va": "00413a94",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FAN_Activate via research/crosswalk/ | shared 'cannot find fan hotspot id %d for fan %s' | calls FAN_GetNewFan, debug_error | called by tcmd_alien | in tcmd_alien between strmatch and FAN_Deactivate at PS 8004d12c / PC 00452e67"
+  },
+  "FAN_Check_": {
+   "va": "00413c24",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FAN_Check via research/crosswalk/ | called by DAMP_ApplyGravity, CHUNK_Process, CHUNK_RunStreamer, tgrav_alien, BulletMoveGrenade"
+  },
+  "FAN_GetNewFan_": {
+   "va": "00413a48",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FAN_GetNewFan via research/crosswalk/ | shared 'No spare fans' | calls debug_error | called by FAN_Activate, FAN_Create, FAN_ActivateConveyor"
+  },
+  "GenerateMessage_": {
+   "va": "00425400",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM GenerateMessage via research/crosswalk/ | calls gf_text_find | called by MDK_UpdateGameTimer, tcmd_alien, DAMP_HandlePickups, GiveDampPickup, GiveDampPowerup, PauseCode et al. | in DAMP_HandlePickups between strmatch and destroy_alien_quiet at PS 8005eb0c / PC 0046c679"
+  },
+  "GiveDampPowerupS_": {
+   "va": "0046d6b0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM GiveDampPowerupS via research/crosswalk/ | calls GiveDampPickup, GiveDampPowerup, strmatch | called by PauseCode, FALL3D_HandlePickup | in FALL3D_HandlePickup between SOUND_SpotEffectOne and FALL3D_LoseAlien at PS 800eb588 / PC 004128c4"
+  },
+  "MDK_SetupGame_": {
+   "va": "00424194",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM MDK_SetupGame via research/crosswalk/ | clears camera then player, width at +30 hex near 2.4 (PS 0x26666, PC 0x4019999a), health 100 | called by MDK_StartGame"
+  },
+  "MDK_UpdateGameTimer_": {
+   "va": "004240c4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM MDK_UpdateGameTimer via research/crosswalk/ | shared 'OOT_L%dA', 'OOT_L%d' | calls DAMP_ShakeScreen, GenerateMessage | called by traversal_action"
+  },
+  "PauseCode_": {
+   "va": "0042c5f0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM PauseCode via research/crosswalk/ | shared 'SW_BONES', 'SW_HGREN', 'SW_LGREN', 'SW_SGREN' | calls GiveDampPickup, GiveDampPowerupS, GenerateMessage | shared immediates 0x74"
+  },
+  "STREAMER_AddSection_": {
+   "va": "0043911c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAMER_AddSection via research/crosswalk/ | calls ALIEN_FindPart, debug_error | called by CHUNK_CreateStreamer, CHUNK_SpawnStreamer, FALL3D_CreateMissile"
+  },
+  "STREAMER_InitStreamers_": {
+   "va": "00439000",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAMER_InitStreamers via research/crosswalk/ | 0x634 link stride on both, 32 PS records vs 64 PC | called by traversal_init, FALL3D_Init"
+  },
+  "STREAM_GetAlien_": {
+   "va": "004347b0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_GetAlien via research/crosswalk/ | shared 'No Aliens available in stream!' | calls debug_error, STREAM_GetPosInStream | called by STREAM_init, STREAM_CreateLightBlob, STREAM_CreatePlanet, STREAM_action | in STREAM_init between STREAM_AddLayer and make_enemy_clone at PS 800ef2e4 / PC 0043443d"
+  },
+  "STREAM_GetLookMatInStream_": {
+   "va": "004366f4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_GetLookMatInStream via research/crosswalk/ | calls STREAM_GetPosInStream | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | in STREAM_HandlePlayer between animate_alien and make_xform_deg_xyzs at PS 800f2594 / PC 00435d2b"
+  },
+  "STREAM_GetPosInStream_": {
+   "va": "00436668",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_GetPosInStream via research/crosswalk/ | called by STREAM_GetAlien, STREAM_action, STREAM_DetectCollisions, STREAM_GetLookMatInStream, STREAM_CreateCamera"
+  },
+  "STREAM_HandleGunter_": {
+   "va": "00435a34",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_HandleGunter via research/crosswalk/ | calls animate_alien, STREAM_FreeAlien, STREAM_MoveAlienToLayer, STREAM_GetLookMatInStream | called by STREAM_action | in STREAM_action between STREAM_HandleProf and STREAM_HandlePower150 at PS 800f1968 / PC 00435915"
+  },
+  "STREAM_MoveAlienToLayer_": {
+   "va": "00436440",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_MoveAlienToLayer via research/crosswalk/ | called by STREAM_HandleLightBlob, STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf"
+  },
+  "STREAM_action_": {
+   "va": "004352ac",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_action via research/crosswalk/ | calls make_enemy_clone, SOUND_SpotEffectOne, STREAM_GetAlien, STREAM_HandleLightBlob, STREAM_HandleGunter, STREAM_HandlePower150 et al. | shared immediates 0x300"
+  },
+  "STREAM_init_": {
+   "va": "00433b50",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000"
+  },
+  "TurnToAngle_": {
+   "va": "00460968",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM TurnToAngle via research/crosswalk/ | called by DAMP_ControlAlertDroid, DAMP_ControlSnowBoard, trun_pickup, find_jump_turngo, tcmd_alien | in tcmd_alien between alien_get_buddy and rndint at PS 80048d48 / PC 0044b52f"
+  },
+  "_aliens": {
+   "va": "00523504",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM aliens via research/crosswalk/ | 0041b5db..0041b61a clears and links 0x4f7e0/0x32e = 400, PS 30 | shared users 4 (of 6 PS and 4 PC mapped) traversal_load, stats_init, FALL3D_Init, STREAM_init"
+  },
+  "_arena_list": {
+   "va": "00574ae0",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM arena_list via research/crosswalk/ | 00419c6c base used with 0x466 steps vs PS gp+4e20 and 0x4e0 | shared users 11 (of 13 PS and 12 PC mapped) get_arena, activate_arena, show_arenaname, find_arenaname, traversal_load, force_teleport"
+  },
+  "_bullets": {
+   "va": "00573c98",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM bullets via research/crosswalk/ | 0041b60e clears 0x2f4 = 3 x 252, 00461f3e steps 252, PS 3 x 240 | shared users 3 (of 3 PS and 4 PC mapped) traversal_load, tmove_aliens, tcmd_alien"
+  },
+  "_camera": {
+   "va": "005738ec",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM camera via research/crosswalk/ | 004241b6 clears 212 bytes, width 2.4 at +30 hex, PS 200 bytes | shared users 8 (of 9 PS and 13 PC mapped) calc_camera, camera_check_walls, traversal_setdefaults, MDK_SetupGame, create_bullet, bullet_trace_airstrike_target"
+  },
+  "_command_table": {
+   "va": "00574b2c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM command_table via research/crosswalk/ | 0041b1fe address, 0041b66c loaded pointer, common cmdtab family | shared users 7 (of 7 PS and 8 PC mapped) traversal_load, setup_alien_defaults, arena_aliens, cmdtab_get_arena_info, cmdtab_get_arena_control, tcmd_alien"
+  },
+  "_damp_activepowerup": {
+   "va": "00573c18",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_activepowerup via research/crosswalk/ | reference score 0.956, next 0.520 over candidate PCs | shared users 6 (of 6 PS and 6 PC mapped) traversal_action, DAMP_StandardControls, CHUNK_RunStreamerStart, CHUNK_RunStreamer, trun_thrownpickup, bullet_trace_airstrike_target"
+  },
+  "_damp_anim": {
+   "va": "00573a70",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_anim via research/crosswalk/ | reference score 0.932, next 0.741 over candidate PCs | shared users 15 (of 16 PS and 15 PC mapped) traversal_action, sniper_forceout, draw_damp, tmove_damp1, DAMP_StandardControls, DAMP_HandleLooking"
+  },
+  "_damp_animframe": {
+   "va": "00573a78",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_animframe via research/crosswalk/ | reference score 0.971, next 0.718 over candidate PCs | shared users 6 (of 6 PS and 6 PC mapped) draw_damp, tmove_damp1, sliding_init, DAMP_HandleSliding, DAMP_ControlSnowBoard, muse5_plane"
+  },
+  "_damp_animpri": {
+   "va": "00573a80",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_animpri via research/crosswalk/ | reference score 0.994, next 0.800 over candidate PCs | shared users 11 (of 11 PS and 11 PC mapped) sniper_forceout, draw_damp, tmove_damp1, DAMP_StandardControls, DAMP_HandleLooking, DAMP_HandleSliding"
+  },
+  "_damp_arena": {
+   "va": "00573a0c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_arena via research/crosswalk/ | 0043caaa current arena in alien list transfer | shared users 57 (of 59 PS and 59 PC mapped) calc_camera, camera_check_walls, activate_arena, show_arena, tfire_gun, tfire_score"
+  },
+  "_damp_arenashow": {
+   "va": "00573a68",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_arenashow via research/crosswalk/ | 0043cab7 comparison and clear_arenashow pair | shared users 37 (of 40 PS and 38 PC mapped) calc_camera, camera_check_walls, activate_arena, clear_arenashow, show_arena, load_arenaname"
+  },
+  "_damp_arenashowon": {
+   "va": "00573a6c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_arenashowon via research/crosswalk/ | 00419f9b cleared beside damp_arenashow | shared users 13 (of 13 PS and 13 PC mapped) activate_arena, clear_arenashow, show_arena, load_arenaname, tfire_gun, force_teleport"
+  },
+  "_damp_collis": {
+   "va": "00573a18",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_collis via research/crosswalk/ | reference score 1.000, next 0.693 over candidate PCs | shared users 9 (of 9 PS and 9 PC mapped) trav_damp_collide, draw_damp, tmove_damp1, DAMP_SniperControls, DAMP_StandardControls, DAMP_HandleLooking"
+  },
+  "_damp_controlalien": {
+   "va": "00573c30",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_controlalien via research/crosswalk/ | reference score 0.958, next 0.551 over candidate PCs | shared users 13 (of 14 PS and 13 PC mapped) tfire_gun, force_teleport, push_damp, tmove_damp1, DAMP_ApplyGravity, hurt_damp"
+  },
+  "_damp_falling": {
+   "va": "00573a48",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_falling via research/crosswalk/ | reference score 0.932, next 0.669 over candidate PCs | shared users 9 (of 10 PS and 9 PC mapped) calc_camera, draw_damp, tmove_damp1, DAMP_StandardControls, DAMP_HandleSliding, DAMP_HandleJumping"
+  },
+  "_damp_firing": {
+   "va": "00573a38",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_firing via research/crosswalk/ | reference score 0.987, next 0.613 over candidate PCs | shared users 10 (of 10 PS and 10 PC mapped) tfire_gun, traversal_action, draw_damp, tmove_damp1, DAMP_SniperControls, DAMP_StandardControls"
+  },
+  "_damp_hurtmeter": {
+   "va": "00573b20",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_hurtmeter via research/crosswalk/ | reference score 0.994, next 0.536 over candidate PCs | shared users 7 (of 7 PS and 7 PC mapped) tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, trun_thumper, tcmd_alien"
+  },
+  "_damp_lastloc": {
+   "va": "005739cc",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_lastloc via research/crosswalk/ | reference score 0.987, next 0.391 over candidate PCs | shared users 12 (of 12 PS and 12 PC mapped) calc_camera, traversal_load, traversal_init, force_teleport, check_hot, traversal_action"
+  },
+  "_damp_loc": {
+   "va": "005739c0",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_loc via research/crosswalk/ | reference score 0.961, next 0.791 over candidate PCs | shared users 49 (of 50 PS and 51 PC mapped) calc_camera, camera_check_walls, tfire_gun, traversal_load, traversal_init, force_teleport"
+  },
+  "_damp_mat_loading": {
+   "va": "00573b00",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_mat_loading via research/crosswalk/ | reference score 0.960, next 0.794 over candidate PCs | shared users 27 (of 27 PS and 29 PC mapped) camera_check_walls, tfire_gun, tfire_score, force_teleport, traversal_action, push_damp"
+  },
+  "_damp_sliding": {
+   "va": "00573be8",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_sliding via research/crosswalk/ | reference score 0.932, next 0.606 over candidate PCs | shared users 6 (of 7 PS and 6 PC mapped) traversal_action, sliding_init, DAMP_HandleSliding, DAMP_HandleJumping, DAMP_ApplyGravity, tcmd_alien"
+  },
+  "_damp_varflags": {
+   "va": "00573b5c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_varflags via research/crosswalk/ | selector zero in get_flag_ptr 00440a77, PS timer also uses this word, PC timer accesses +3 | shared users 1 (of 4 PS and 1 PC mapped) get_flag_ptr"
+  },
+  "_damp_vars": {
+   "va": "00573b4c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_vars via research/crosswalk/ | selector zero in get_var_ptr 004409dc, four dwords before damp_varflags | shared users 1 (of 2 PS and 1 PC mapped) get_var_ptr"
+  },
+  "_damp_vpn": {
+   "va": "005739f0",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_vpn via research/crosswalk/ | reference score 0.962, next 0.579 over candidate PCs | shared users 24 (of 24 PS and 25 PC mapped) calc_camera, tfire_gun, tfire_score, traversal_load, force_teleport, draw_damp"
+  },
+  "_damp_zvel": {
+   "va": "00573a3c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_zvel via research/crosswalk/ | reference score 0.954, next 0.773 over candidate PCs | shared users 12 (of 13 PS and 12 PC mapped) draw_damp, tmove_damp1, DAMP_SniperControls, DAMP_StandardControls, DAMP_HandleLooking, DAMP_HandleSliding"
+  },
+  "_enemies": {
+   "va": "00520a84",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM enemies via research/crosswalk/ | 0041b5b5..0041b5d6 clears 0x2a80 = 80 x 136, PS 80 x 140 | shared users 22 (of 22 PS and 24 PC mapped) traversal_load, traverse_free_all_aliens, draw_sniper_bullets, animate_alien, setup_alien_draw, arena_aliens"
+  },
+  "_fans": {
+   "va": "00572ce4",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load"
+  },
+  "_firstfreestreamer": {
+   "va": "005738e8",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM firstfreestreamer via research/crosswalk/ | 00439043 head points to pool, 00439078 pushes a node | shared users 3 (of 3 PS and 3 PC mapped) STREAMER_InitStreamers, STREAMER_Free, STREAMER_GetStreamer"
+  },
+  "_free_alien": {
+   "va": "00573c94",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM free_alien via research/crosswalk/ | 0041b61a publishes 00523504, 0045fd3a pushes a node | shared users 11 (of 11 PS and 11 PC mapped) traversal_load, put_free_alien, get_free_alien, stats_init, draw_heads_item, FALL3D_Init"
+  },
+  "_free_fan": {
+   "va": "00573f8c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM free_fan via research/crosswalk/ | 00413a4f..00413a75 pops the head then links into arena+45e | shared users 3 (of 3 PS and 3 PC mapped) traversal_load, FAN_GetNewFan, FAN_Deactivate"
+  },
+  "_num_arenas": {
+   "va": "00574ad8",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM num_arenas via research/crosswalk/ | 00419c7f loop bound vs PS gp+4e24, 0041b4b5 times stride | shared users 8 (of 8 PS and 8 PC mapped) get_arena, show_arenaname, find_arenaname, traversal_load, force_teleport, fix_connect"
+  },
+  "_player": {
+   "va": "00574324",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM player via research/crosswalk/ | 004241f7..00424213 clears 239 bytes then sets health 100. npickups at +bc in both | shared users 16 (of 28 PS and 17 PC mapped) MDK_SetupGame, tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, DAMP_ControlSnowBoard"
+  },
+  "_streamers": {
+   "va": "00501574",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM streamers via research/crosswalk/ | 00439006..00439049 clears 0x18d00, links 64 x 0x634, PS 32 x 0x634 | shared users 1 (of 1 PS and 1 PC mapped) STREAMER_InitStreamers"
+  },
+  "activate_pickup_": {
+   "va": "0046ce78",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM activate_pickup via research/crosswalk/ | shared 'Cannot create a thrown pickup' | calls setup_alien_draw, setup_alien_defaults, get_free_alien, find_named_enemy, DAMP_LosePickup, make_enemy_clone et al. | called by draw_damp, DAMP_StandardControls | shared immediates 0x2bd, 0x2ee, 0x818a6"
+  },
+  "animate_alien_": {
+   "va": "0043a89c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM animate_alien via research/crosswalk/ | calls destroy_alien_quiet, SOUND_Lookup, SOUND_Start3DDup | called by tmove_aliens, FALL3D_Intro, FALL3D_HandlePlayer, FALL3D_HandleBones, STREAM_HandleGunter, STREAM_HandlePower150 et al. | in STREAM_HandlePlayer between STREAM_AddLayer and STREAM_GetLookMatInStream at PS 800f2534 / PC 00435d0b | shared immediates 0x1000e, 0xffffff00"
+  },
+  "arena_aliens_": {
+   "va": "0043bd38",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM arena_aliens via research/crosswalk/ | shared '%s$%s_%d', '%s$%s' | calls setup_alien_defaults, get_free_alien, make_enemy_clone, strmatch | called by show_arena | shared immediates 0x2008a0"
+  },
+  "camera_check_walls_": {
+   "va": "00417ee8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM camera_check_walls via research/crosswalk/ | calls push_damp, hit_vec_bbox_2_noz, intersect_bsp, cyl_bsp_coll | called by calc_camera | shared immediates 0x810 | TU inferred by stem and order"
+  },
+  "change_alien_arena_": {
+   "va": "0043ca00",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM change_alien_arena via research/crosswalk/ | shared 'Alien is not in linked list it should be in' | current vs pending arena and linked-list transfer | calls debug_error | called by activate_arena, tmove_aliens, tcmd_alien | in tcmd_alien between find_door_alien and gen_alien at PS 8004cd70 / PC 004527dd"
+  },
+  "create_bullet_": {
+   "va": "00461e88",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM create_bullet via research/crosswalk/ | shared 'SW_HGREN', 'SW_LGREN', 'SW_SGREN', 'SW_HOME' | writes three movement callback addresses, 0xfc PC stride | calls GenerateBonesAirstrike, hit_vec_bbox_2, find_named_enemy, partmatch, SOUND_SpotEffectDup, SOUND_SpotEffectOne | called by DAMP_SniperControls | takes address of BulletMoveNormal, BulletMoveHome, BulletMoveGrenade | in DAMP_SniperControls between SOUND_StopOne and DAMP_HandleSniperLockManual at PS 80022c1c / PC 004677d7 | shared immediates 0x4b, 0x1c2"
+  },
+  "create_ricochet_": {
+   "va": "0041e8f4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM create_ricochet via research/crosswalk/ | calls rndint, CHUNK_GetNewChunk, CHUNK_Setup, SOUND_Lookup, SOUND_Start3DDup, SOUND_Start3DOne | called by tfire_gun, ALIEN_Strafe, tmove_bullet, BulletHitWall | in ALIEN_Strafe between intersect_bsp and hurt_damp at PS 8003e420 / PC 0045edb8 | shared immediates 0x25, 0x10106 | TU inferred by stem and order"
+  },
+  "cyl_bsp_coll_": {
+   "va": "004093e0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM cyl_bsp_coll via research/crosswalk/ | called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tmove_bullet | in tmove_bullet between find_hit and BSP_RegisterHit at PS 8005b3d4 / PC 004628b4"
+  },
+  "damage_area_": {
+   "va": "00463a94",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damage_area via research/crosswalk/ | calls mickDISTANCE, hurt_damp, destroy_alien, intersect_bsp, intersect_bsp_gettri, partmatch et al. | called by trun_thrownpickup, trun_ws_nuke, trun_WMIB, tcmd_alien, bullet_grenade_explode | in tcmd_alien between make_explosion and bsp_set_vis at PS 8004d954 / PC 00453833"
+  },
+  "damp_chaingunsound_": {
+   "va": "0046c3e4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM damp_chaingunsound via research/crosswalk/ | calls SOUND_StopOne, SOUND_SpotEffectOne | called by tfire_gun, traversal_action, tmove_damp1, DAMP_StandardControls, sliding_init, DAMP_ControlSnowBoard et al. | in tcmd_alien between sniper_forceout and solve_quadratic at PS 8004b31c / PC 00451003"
+  },
+  "destroy_alien1_": {
+   "va": "0043d6d4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM destroy_alien1 via research/crosswalk/ | calls destroy_alien | called by hurt_damp, DAMP_ControlSnowBoard, DAMP_ControlBomber, trun_thrownpickup, trun_thumper, trun_holodamp et al. | in trun_thrownpickup between damage_area and trun_thumper at PS 800376e8 / PC 0043e190"
+  },
+  "destroy_alien_": {
+   "va": "0043d670",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM destroy_alien via research/crosswalk/ | calls destroy_alien0 | called by tfire_gun, CHUNK_RunStreamer, destroy_alien1, trun_thumper, damage_area | in tfire_gun between stats_registeralienkill and intersect_bsp at PS 800171c0 / PC 0041a940"
+  },
+  "destroy_alien_quiet_": {
+   "va": "0043d7bc",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM destroy_alien_quiet via research/crosswalk/ | calls CHUNK_ReleaseChunk, clear_commanders, free_enemy_clone, SOUND_StopDup | called by force_teleport, traverse_free_all_aliens, animate_alien, destroy_alien0, destroy_alien_quiet_ds, trun_pickup et al. | in DAMP_HandlePickups between GiveDampPowerup and SOUND_SpotEffectOne at PS 8005ea24 / PC 0046c5d0"
+  },
+  "draw_damp_": {
+   "va": "004646a4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM draw_damp via research/crosswalk/ | calls rndint, activate_pickup, debug_error, SOUND_StopOne, SOUND_SpotEffectDup, SOUND_SpotEffectOne et al. | shared immediates 0x65, 0xc9, 0x12c, 0x190, 0x1f4, 0x258"
+  },
+  "draw_updatetimer_": {
+   "va": "00420cb0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM draw_updatetimer via research/crosswalk/ | two angles wrapped using 6.28318530717958 at PC 0049486c, exactly PS double 411921fb54442d11 divided by 65536 | calls draw_updatetimer2 | called by draw_hud"
+  },
+  "find_arenaname_": {
+   "va": "0041a244",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM find_arenaname via research/crosswalk/ | shared 'arena %s not found', 'NONE' | calls strmatch, debug_error | called by load_arenaname, tcmd_alien | in tcmd_alien between gen_alien and find_named_enemy at PS 8004cca4 / PC 00452708 | TU inferred by stem and order"
+  },
+  "find_named_enemy_": {
+   "va": "0045ca88",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM find_named_enemy via research/crosswalk/ | shared 'ENEMY name %s not found' | calls strmatch, debug_error | called by draw_sniper_bullets, DAMP_ControlBomber, trun_pickup, trun_thrownpickup, GenerateBonesAirstrike, tcmd_alien et al. | in tcmd_alien between gen_alien and find_max_id at PS 8004c898 / PC 00452321 | TU inferred by stem and order"
+  },
+  "force_teleport_": {
+   "va": "0041bce4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM force_teleport via research/crosswalk/ | calls activate_arena, clear_arenashow, show_arena, trav_damp_collide, destroy_alien_quiet | called by traversal_action | in traversal_action between tcmd_alien and check_connect at PS 8001b754 / PC 0041d729 | TU inferred by stem and order"
+  },
+  "free_enemy_": {
+   "va": "00404080",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM free_enemy via research/crosswalk/ | PC lines 13,15 | allocenm.c 13,15 and paired release callers. PS lines shifted | called by traverse_free_all_aliens, FALL3D_UnInit, STREAM_finit"
+  },
+  "free_enemy_clone_": {
+   "va": "004044d4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM free_enemy_clone via research/crosswalk/ | PC lines 207,209,211 | allocenm.c 207,209,211 and three frees, shifted vs PS | called by destroy_alien_quiet, trun_thrownpickup, free_all_debris, clear_dead_aliens, FALL3D_LoseAlien, FALL3D_HandleMissile et al. | in FALL3D_HandleMissile between SOUND_SpotEffectOne and make_enemy_clone at PS 800ea5a8 / PC 00412162"
+  },
+  "gen_alien_": {
+   "va": "0045cdec",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM gen_alien via research/crosswalk/ | calls setup_alien_defaults, get_free_alien, make_enemy_clone | called by DAMP_ControlBomber, trun_pickup, trun_thrownpickup, GenerateBonesAirstrike, tcmd_alien, CreateCowDrop | in tcmd_alien between find_max_id and find_named_enemy at PS 8004c5b4 / PC 0045202b | TU inferred by stem and order"
+  },
+  "gen_blit_alien_": {
+   "va": "0045cca8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM gen_blit_alien via research/crosswalk/ | shared 'Cannot create enemy' | calls setup_alien_defaults, get_free_alien, make_blit_enemy_clone, debug_error | called by tcmd_alien | in tcmd_alien between GenerateBLUPos and strmatch at PS 8004c040 / PC 00451adf | TU inferred by stem and order"
+  },
+  "get_arena_": {
+   "va": "00419c54",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM get_arena via research/crosswalk/ | two globals and a string loop stepping by the respective arena stride (PS 0x4e0, PC 0x466) | calls strmatch | called by tcmd_alien | in tcmd_alien between trav_damp_collide and alien_wall_ad at PS 8004e120 / PC 004544ac | TU inferred by stem and order"
+  },
+  "get_free_alien_": {
+   "va": "0045fd4c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM get_free_alien via research/crosswalk/ | shared 'BIGBOLT', 'BOLT' | linked pool, 0x3a0 vs 0x32e clear, BOLT paths | calls destroy_alien_quiet, put_free_alien, strmatch, debug_error | called by arena_aliens, tcmd_alien, gen_blit_alien, gen_alien, activate_pickup | in arena_aliens between strmatch and make_enemy_clone at PS 80034064 / PC 0043bf6a"
+  },
+  "hurt_damp_": {
+   "va": "0046a498",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM hurt_damp via research/crosswalk/ | calls destroy_alien1 | called by DAMP_ControlSnowBoard, clear_commanders, ALIEN_Strafe, Alien_CheckTouchDamage, damage_area | in Alien_CheckTouchDamage between scale_bbox and destroy_alien1 at PS 800553dc / PC 0045d017 | shared immediates 0x4b, 0xb4, 0x326, 0x385, 0x3ea"
+  },
+  "intersect_bsp_": {
+   "va": "00421680",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM intersect_bsp via research/crosswalk/ | called by camera_check_walls, tfire_gun, tfire_score, tmove_damp1, DAMP_ControlSnowBoard, CHUNK_CheckMoveAndChangeArenas et al. | in tfire_gun between destroy_alien and intersect_bsp_gettri at PS 80017468 / PC 0041a9fc"
+  },
+  "make_blit_enemy_clone_": {
+   "va": "00404188",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM make_blit_enemy_clone via research/crosswalk/ | PC lines 92,105,118 | allocenm.c 92,105,118 within 67-154, three allocations, gen_blit_alien caller | called by gen_blit_alien | in gen_blit_alien between get_free_alien and setup_alien_defaults at PS 80054f6c / PC 0045ccf4 | shared immediates 0x60"
+  },
+  "make_xform_deg_": {
+   "va": "0046de70",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM make_xform_deg via research/crosswalk/ | called by CHUNK_Setup, CHUNK_CreateTriangle, CHUNK_SetupDebris, CHUNK_SetupTempDebris, STREAM_AddLayer, STREAM_HandleProf | in STREAM_AddLayer between STREAM_CreatePlanet and STREAM_FreeAlien at PS 800efab4 / PC 00434963"
+  },
+  "make_xform_deg_xyzs_": {
+   "va": "0046dfe8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM make_xform_deg_xyzs via research/crosswalk/ | called by draw_sniper_bullets, setup_alien_draw, FALL3D_Intro, FALL3D_HandleMissile, FALL3D_HandlePlayer, FALL3D_HandleBones et al. | in STREAM_init between make_enemy_clone and STREAM_GetAlien at PS 800ef3b8 / PC 0043448f"
+  },
+  "muse5_command_": {
+   "va": "00477cf4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM muse5_command via research/crosswalk/ | calls muse5_plane, muse5_bones_free, muse5_gunta_die, dant10_dant_die, gunt10_gunta_leave | called by tcmd_alien | in tcmd_alien between ALIEN_BlowPartOffNoBlood and CHUNK_CreateBubble at PS 80046730 / PC 004456fa | shared immediates 0x33, 0x34, 0x35, 0x36, 0x37, 0x3d"
+  },
+  "opcompare_": {
+   "va": "0045da90",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM opcompare via research/crosswalk/ | comparison cases 1 and 2 then opposite tolerances for 3 and 4, PS 0xccd fixed vs PC +/-0.05 at 00497158/60 | called by tcmd_alien"
+  },
+  "push_damp_": {
+   "va": "00465e34",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM push_damp via research/crosswalk/ | calls hit_vec_bbox_2_noz, cyl_bsp_coll | called by camera_check_walls, tmove_damp1, DAMP_SniperControls, DAMP_StandardControls, DAMP_HandleSliding, DAMP_ApplyGravity et al. | takes address of pushdampcallback | in tmove_damp1 between FAN_CheckConveyors and DAMP_LoseInertia at PS 8002157c / PC 00466906 | shared immediates 0x810"
+  },
+  "put_free_alien_": {
+   "va": "0045fce0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM put_free_alien via research/crosswalk/ | shared 'Cannot delete alien from chain because its not in it!!' | links to free_alien after clearing a record | calls debug_error | called by clear_dead_aliens, get_free_alien"
+  },
+  "rndint_": {
+   "va": "00402b24",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM rndint via research/crosswalk/ | both multiply the sole argument by a helper return, then arithmetic shift by 15 | called by create_ricochet, draw_damp, tmove_damp1, find_hide, move_hide, find_jump_set et al. | in draw_stats_item between SOUND_SpotEffectOne and SOUND_SpotEffectDup at PS 8006cacc / PC 00433160"
+  },
+  "setup_alien_defaults_": {
+   "va": "0043bc20",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM setup_alien_defaults via research/crosswalk/ | shared '%s$%s' | six defaults in order 50/10/15/30/64/32 in PS 16.16 vs PC binary32 | calls setup_alien_draw, cmdtab_get_setup, tcmd_alien, strmatch, stats_registeralien | called by arena_aliens, tcmd_alien, gen_blit_alien, gen_alien, activate_pickup | in arena_aliens between make_enemy_clone and strmatch at PS 80033efc / PC 0043be88"
+  },
+  "setup_alien_draw_": {
+   "va": "0043b65c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM setup_alien_draw via research/crosswalk/ | calls make_xform_deg_xyzs | called by DAMP_ControlBomber, setup_alien_defaults, trun_pickup, trun_thrownpickup, activate_pickup | in trun_pickup between gen_alien and destroy_alien_quiet at PS 80036e54 / PC 0043dbdf | shared immediates 0x24"
+  },
+  "setup_all_ob_": {
+   "va": "00430fc8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM setup_all_ob via research/crosswalk/ | shared 'Overflowed enemy table' | calls setup_one_ob, alloc_enemy, debug_error | called by traversal_load | in traversal_load between cmdtab_get_obtab and strmatch at PS 80018494 / PC 0041b67b | TU inferred by stem and order"
+  },
+  "setup_one_ob_": {
+   "va": "00430cf0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM setup_one_ob via research/crosswalk/ | shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60"
+  },
+  "show_arena_": {
+   "va": "0041a11c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM show_arena via research/crosswalk/ | calls activate_arena, clear_arenashow, arena_aliens | called by show_arenaname, traversal_init, force_teleport, check_hot, traversal_action, handle_door_alien | in traversal_action between check_connect and check_hot at PS 8001b858 / PC 0041d77e | TU inferred by stem and order"
+  },
+  "show_arenaname_": {
+   "va": "0041a1ac",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM show_arenaname via research/crosswalk/ | shared 'BSPShow %s not found', 'NONE' | calls show_arena, strmatch, debug_error | called by tcmd_alien | in tcmd_alien between bsp_set_vis and load_arenaname at PS 8004e030 / PC 0045435d | TU inferred by stem and order"
+  },
+  "sniper_forceout_": {
+   "va": "004645c8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM sniper_forceout via research/crosswalk/ | calls SOUND_StopOne | called by trav_damp_collide, tmove_damp1, DAMP_SniperControls, DAMP_ApplyGravity, tcmd_alien, cinematic_init | in DAMP_SniperControls between push_damp and DAMP_AddToInertiaFD at PS 8002253c / PC 004674aa | shared immediates 0xffffff9b"
+  },
+  "src/main/chunks.c::CHUNK_CheckMoveAndChangeArenas_": {
+   "va": "00407e2c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_CheckMoveAndChangeArenas via research/crosswalk/ | calls intersect_bsp | called by CHUNK_Process, CHUNK_ProcessBubble, CHUNK_RunStreamerStart, CHUNK_RunStreamer | TU inferred by stem and order"
+  },
+  "src/main/chunks.c::CHUNK_RunStreamerStart_": {
+   "va": "00407774",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_RunStreamerStart via research/crosswalk/ | calls CHUNK_SpawnStreamer, CHUNK_CheckMoveAndChangeArenas, STREAMER_Update | takes address of CHUNK_RunStreamer | address taken by CHUNK_CreateStreamer | TU inferred by stem and order"
+  },
+  "src/main/chunks.c::CHUNK_RunStreamer_": {
+   "va": "00407974",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_RunStreamer via research/crosswalk/ | calls CHUNK_CheckMoveAndChangeArenas, destroy_alien, FAN_Check, STREAMER_Update, stats_registeralienkill | address taken by CHUNK_RunStreamerStart | TU inferred by stem and order"
+  },
+  "src/main/chunks.c::CHUNK_SpawnStreamer_": {
+   "va": "004075e4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM CHUNK_SpawnStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by CHUNK_RunStreamerStart | shared immediates 0x600 | TU inferred by stem and order"
+  },
+  "src/main/chunks.c::_chunks": {
+   "va": "004d4c54",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM chunks via research/crosswalk/ | 00404b86 stores result of allocating 0x9fc0, PS 8002c3dc stores pool at gp+5354 | shared users 1 (of 1 PS and 1 PC mapped) CHUNK_Init"
+  },
+  "src/main/chunks.c::_unusedchunks": {
+   "va": "004d4c5c",
+   "kind": "data",
+   "status": "proposed",
+   "evidence": "MAIN.SYM unusedchunks via research/crosswalk/ | 00404bb0 and 0040529c sentinel, circular list of 96 x 426 vs PS 40 x 604 | shared users 3 (of 3 PS and 3 PC mapped) CHUNK_Init, CHUNK_GetNewChunk, CHUNK_ReleaseChunk"
+  },
+  "src/main/fall_3d.c::FALL3D_Intro_": {
+   "va": "0041106c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_Intro via research/crosswalk/ | calls animate_alien, make_xform_deg_xyzs, make_enemy_clone, FALL3D_GenerateLUTs, FALL3D_GetAlien, FALL3D_FadeToBlack et al. | called by FALL3D_Action | in FALL3D_Action between SOUND_SetVolume and FALL3D_CityGrindVolume at PS 800e9114 / PC 004114e5 | shared immediates 0x5a, 0xc00 | TU inferred by stem and order"
+  },
+  "src/main/fall_3d.c::FALL3D_LoseAlien_": {
+   "va": "00410ae8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM FALL3D_LoseAlien via research/crosswalk/ | calls free_enemy_clone, STREAMER_Free | called by FALL3D_UnInit, FALL3D_HandleMissile, FALL3D_HandleExplosion, FALL3D_HandlePickup, FALL3D_HandleRadar | TU inferred by stem and order"
+  },
+  "src/main/tr_alcmd.c::ALIEN_BlowPartOff_": {
+   "va": "0045c510",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM ALIEN_BlowPartOff via research/crosswalk/ | shared 'BLOWOFF' | PC lines 6033,6094 | allocation/free PS lines 6724/6786 vs PC 6033/6094, shifts -691/-692 | calls CHUNK_GetNewChunk, CHUNK_SetupTempDebris, ALIEN_FindPart, ALIEN_FindPartN | called by tcmd_alien, ALIEN_BlowPartOffNoBlood | in tcmd_alien between CHUNK_CreateWound and ALIEN_BlowPartOffNoBlood at PS 800466d8 / PC 0044567d"
+  },
+  "src/main/tr_alcmd.c::get_flag_ptr_": {
+   "va": "00440a34",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM get_flag_ptr via research/crosswalk/ | parallel selector family, flags at alien+248/244 hex and arena+58, two arguments | called by tcmd_alien | in tcmd_alien between find_jump_turngo and move_home_fix at PS 8004a88c / PC 004500be | TU inferred by stem and order"
+  },
+  "src/main/tr_alcmd.c::get_var_ptr_": {
+   "va": "00440944",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM get_var_ptr via research/crosswalk/ | selector 2 four slots at alien+238/234 hex, selector 1 arena+48, selector 0 damp_vars. Three arguments | called by tcmd_alien | TU inferred by stem and order"
+  },
+  "src/main/tr_alcmd.c::gosub_error_": {
+   "va": "00440300",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM gosub_error via research/crosswalk/ | shared 'Gosub underflow on %s ID %d', 'Gosub overflow on %s ID %d' | calls debug_error | called by give_order2 | TU inferred by stem and order"
+  },
+  "src/main/traverse.c::activate_arena_": {
+   "va": "00419d00",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM activate_arena via research/crosswalk/ | calls change_alien_arena | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | in traversal_init between show_arena and trav_damp_collide at PS 8001881c / PC 0041bc79 | TU inferred by stem and order"
+  },
+  "src/main/traverse.c::fix_connect_": {
+   "va": "0041c22c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM fix_connect via research/crosswalk/ | shared 'Mismatched connect coords %s,%s : connect_%d', 'Mismatched connect type %s,%s : connect_%d', 'Unmatched connect %s : connect_%d' | calls debug_error | called by traversal_load | shared immediates 0x3e8 | TU inferred by stem and order"
+  },
+  "src/main/traverse.c::tfire_gun_": {
+   "va": "0041a304",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tfire_gun via research/crosswalk/ | calls tfire_score, create_ricochet, damp_chaingunsound, destroy_alien, intersect_bsp, intersect_bsp_gettri et al. | called by traversal_action | TU inferred by stem and order"
+  },
+  "src/main/traverse.c::traversal_load_": {
+   "va": "0041b0c0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM traversal_load via research/crosswalk/ | shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63"
+  },
+  "stats_registeralienkill_": {
+   "va": "0043357c",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM stats_registeralienkill via research/crosswalk/ | calls strmatch | called by tfire_gun, CHUNK_RunStreamer, trun_thumper, tmove_bullet, damage_area | in damage_area between check_part_in_area and destroy_alien at PS 8005db00 / PC 00463e8b"
+  },
+  "stats_rundebrief_": {
+   "va": "004322a0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM stats_rundebrief via research/crosswalk/ | shared 'DEB%dF', 'DEB%dS', 'DEBTOP' | calls gf_text_find, stats_print_teletype, SOUND_SpotEffectOne | called by stats_action | shared immediates 0x5f, 0x7d0"
+  },
+  "stats_runstats_": {
+   "va": "004328a4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM stats_runstats via research/crosswalk/ | calls gf_text_bigcen, draw_stats_item, draw_heads_item, SOUND_SpotEffectOne | called by stats_action"
+  },
+  "strmatch_": {
+   "va": "0043a040",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM strmatch via research/crosswalk/ | case-sensitive byte equality to NUL, returns 1 for equality | called by get_arena, show_arenaname, find_arenaname, traversal_load, tmove_damp1, DAMP_ControlSnowBoard et al. | in tcmd_alien between gen_alien and FAN_Activate at PS 8004ce2c / PC 004528b9"
+  },
+  "tcmd_alien_": {
+   "va": "00440bc8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tcmd_alien via research/crosswalk/ | shared '%s %s Unknown command opcode %d %lx', 'CreateChain %s not found', 'Teleport %s not found', 'SW_EWJ' | calls rndint, get_arena, show_arenaname, find_arenaname, load_arenaname, trav_damp_collide et al. | called by traversal_action, setup_alien_defaults, tmove_aliens, run_state | in traversal_action between clear_dead_aliens and force_teleport at PS 8001b6b0 / PC 0041d6bd | shared immediates 0x2b, 0x3d, 0x4a, 0x4e, 0x58, 0xc5 | TU inferred by stem and order"
+  },
+  "tinertia_alien_": {
+   "va": "0045e810",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tinertia_alien via research/crosswalk/ | calls check_connect, destroy_alien_quiet_ds, xtpush_alien, FAN_CheckConveyors | called by tmove_aliens"
+  },
+  "tmove_aliens_": {
+   "va": "0043c7dc",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tmove_aliens via research/crosswalk/ | calls animate_alien, tpath_alien, change_alien_arena, handle_door_alien, trun_pickup, trun_thrownpickup et al. | called by traversal_action"
+  },
+  "tmove_bullet_": {
+   "va": "00462708",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tmove_bullet via research/crosswalk/ | calls create_ricochet, destroy_alien1, hit_vec_bbox_ugly, intersect_bsp, cyl_bsp_coll, BulletHitWall et al. | called by tmove_aliens"
+  },
+  "tmove_damp1_": {
+   "va": "00466368",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tmove_damp1 via research/crosswalk/ | shared 'Unrecognised controlalien', 'X_STRIKE', 'SKILAND', 'SKITURN' | calls rndint, sniper_forceout, push_damp, DAMP_SniperControls, DAMP_StandardControls, DAMP_LoseInertia et al. | shared immediates 0x65, 0xd0, 0x12c, 0x190, 0x1f4, 0x320"
+  },
+  "toper_alien_": {
+   "va": "0045b6c8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM toper_alien via research/crosswalk/ | calls destroy_alien1, make_xform_deg_xzs, thome_turn, thome_weak, hit_vec_bbox_2, move_home_stuck_fix et al. | called by tmove_aliens | in tmove_aliens between tpath_alien and tgrav_alien at PS 800352ec / PC 0043c896 | shared immediates 0x2b, 0x3d, 0x4a, 0x4e, 0x58, 0xc5 | TU inferred by stem and order"
+  },
+  "tpath_get_point_": {
+   "va": "0043c0f8",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM tpath_get_point via research/crosswalk/ | called by DAMP_ControlSnowBoard, tpath_alien, tpath_play, tcmd_alien, BulletMoveGrenadePath | in tcmd_alien between find_max_id and gen_alien at PS 8004c3a8 / PC 00451deb"
+  },
+  "trav_damp_collide_": {
+   "va": "0041d2c4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM trav_damp_collide via research/crosswalk/ | calls sniper_forceout, find_hit | called by traversal_init, force_teleport, traversal_action, tcmd_alien | in tcmd_alien between load_arenaname and get_arena at PS 8004e10c / PC 00454490 | TU inferred by stem and order"
+  },
+  "trav_init_sounds_": {
+   "va": "0041accc",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM trav_init_sounds via research/crosswalk/ | shared 'SNIPERSHOT', 'MULTIFIRE', 'SNIPEROFF', 'CHUTEOUT' | calls SOUND_Lookup | called by traversal_load | shared immediates 0x98 | TU inferred by stem and order"
+  },
+  "traversal_init_": {
+   "va": "0041ba68",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM traversal_init via research/crosswalk/ | calls activate_arena, show_arena, traversal_setdefaults, traversal_load, trav_damp_collide, STREAMER_InitStreamers | shared immediates 0x1c, 0x7c, 0xe4 | TU inferred by stem and order"
+  },
+  "traverse_free_all_aliens_": {
+   "va": "0041e5a0",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM traverse_free_all_aliens via research/crosswalk/ | calls CHUNK_ReleaseChunk, destroy_alien_quiet, free_all_debris, clear_dead_aliens, free_enemy | TU inferred by stem and order"
+  },
+  "trun_holodamp_": {
+   "va": "0043e860",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM trun_holodamp via research/crosswalk/ | shared 'DUMMY' | calls destroy_alien1, Alien2AlienBBoxHit, SOUND_StopDup, SOUND_Start3DDup | called by trun_thrownpickup | shared immediates 0x810, 0x2000e, 0x1100000, 0xffffff00"
+  },
+  "trun_pickup_": {
+   "va": "0043daf4",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM trun_pickup via research/crosswalk/ | shared 'SW_CHUTE', 'SW_SBONE', 'SW_H150', 'SW_SEAL' | calls mickDISTANCE, setup_alien_draw, destroy_alien_quiet, TurnToAngle, find_named_enemy, gen_alien et al. | called by tmove_aliens | shared immediates 0x4a, 0x820, 0x20002, 0xffffff00"
+  },
+  "trun_thrownpickup_": {
+   "va": "0043deac",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM trun_thrownpickup via research/crosswalk/ | shared 'Bones tooth not found', 'SW_NUKE', 'X_TOOTH' | calls CHUNK_CreateStreamer, setup_alien_draw, make_explosion, destroy_alien1, destroy_alien_quiet, trun_thumper et al. | called by tmove_aliens | shared immediates 0x2d, 0x4b, 0x81, 0x1c2, 0x258, 0x384"
+  },
+  "trun_thumper_": {
+   "va": "0043e690",
+   "kind": "func",
+   "status": "proposed",
+   "evidence": "MAIN.SYM trun_thumper via research/crosswalk/ | calls DAMP_ShakeScreen, destroy_alien, destroy_alien1, strmatch, stats_registeralienkill | called by trun_thrownpickup | shared immediates 0x1030, 0xffffff00"
+  }
+ }
+}

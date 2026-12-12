@@ -1,0 +1,850 @@
+struct,field,ps1_offset,pc_offset,function,pc_va,pc_site,pc_instruction,pc_arg_copy,ps1_site
+alien_data,next,0x0,0x0,FALL3D_LoseAlien,00410ae8,00410afb,"mov edi, dword ptr [eax]",True,800e7d54
+alien_data,next,0x0,0x0,animate_alien,0043a89c,0043a912,"cmp byte ptr [edx], 0",False,80032824
+alien_data,next,0x0,0x0,setup_alien_defaults,0043bc20,0043bcc8,"mov edi, dword ptr [eax]",False,80033ca4
+alien_data,next,0x0,0x0,arena_aliens,0043bd38,0043bd5a,"mov edi, dword ptr [ebx]",False,80033d78
+alien_data,next,0x0,0x0,tpath_alien,0043c258,0043c271,"movsd dword ptr es:[edi], dword ptr [esi]",False,80034ba8
+alien_data,next,0x0,0x0,tmove_aliens,0043c7dc,0043c7f1,"mov ecx, dword ptr [edx]",False,8003554c
+alien_data,next,0x0,0x0,change_alien_arena,0043ca00,0043ca24,"mov esi, dword ptr [ebx]",False,800355d0
+alien_data,next,0x0,0x0,destroy_alien0,0043d224,0043d2a4,"cmp byte ptr [edx], 0",False,800361b0
+alien_data,next,0x0,0x0,destroy_alien_quiet,0043d7bc,0043d852,"mov edi, dword ptr [ecx]",False,80036924
+alien_data,next,0x0,0x0,trun_ws_nuke,0043efcc,0043f02f,"mov ecx, dword ptr [ecx]",False,80038c3c
+alien_data,next,0x0,0x0,handle_cow_alien,00440074,00440121,"movsd dword ptr es:[edi], dword ptr [esi]",False,80039e40
+alien_data,next,0x0,0x0,tinertia_alien,0045e810,0045e9b5,fld dword ptr [eax],False,8003dc00
+alien_data,next,0x0,0x0,put_free_alien,0045fce0,0045fcf5,"cmp ecx, dword ptr [eax]",False,800405f0
+alien_data,next,0x0,0x0,get_free_alien,0045fd4c,0045fe16,"mov eax, dword ptr [ecx]",False,800408f0
+alien_data,next,0x0,0x0,tcmd_alien,00440bc8,00440be3,"movsd dword ptr es:[edi], dword ptr [esi]",False,80044b00
+alien_data,next,0x0,0x0,toper_alien,0045b6c8,0045b92f,"movsd dword ptr es:[edi], dword ptr [esi]",False,80053358
+alien_data,next,0x0,0x0,ALIEN_BlowPartOff,0045c510,0045c53f,"mov al, byte ptr [edx]",False,80054494
+alien_data,next,0x0,0x0,find_door_alien,0045cb88,0045cc14,"mov eax, dword ptr [eax]",False,80054e48
+alien_data,next,0x0,0x0,gen_blit_alien,0045cca8,0045cd57,"movsd dword ptr es:[edi], dword ptr [esi]",False,80054f3c
+alien_data,next,0x0,0x0,gen_alien,0045cdec,0045ce82,"movsd dword ptr es:[edi], dword ptr [esi]",False,80055150
+alien_data,next,0x0,0x0,Alien_CheckTouchDamage,0045cf60,0045cf8f,"rep movsd dword ptr es:[edi], dword ptr [esi]",False,80055438
+alien_data,next,0x0,0x0,tmove_bullet,00462708,00462718,"mov ecx, dword ptr [eax]",False,8005b0f8
+alien_data,next,0x0,0x0,BulletMoveHome,00463028,00463088,fld dword ptr [eax],False,8005c2cc
+alien_data,next,0x0,0x0,FALL3D_HandleMissile,00411ee8,00411f03,"movsd dword ptr es:[edi], dword ptr [esi]",False,800eac00
+alien_data,next,0x0,0x0,FALL3D_HandlePickup,0041275c,00412777,"movsd dword ptr es:[edi], dword ptr [esi]",False,800eb5a0
+alien_data,next,0x0,0x0,FALL3D_HandleRadar,00412af8,00412b7f,"movsd dword ptr es:[edi], dword ptr [esi]",False,800ec604
+alien_data,next,0x0,0x0,FALL3D_HandlePlayer,00413158,00413315,"mov eax, dword ptr [ecx]",False,800ecbd4
+alien_data,next,0x0,0x0,FALL3D_HandleBones,004133b8,00413434,"mov eax, dword ptr [ecx]",False,800ed2c4
+alien_data,atype,0x4,0x4,animate_alien,0043a89c,0043a8a9,"cmp word ptr [eax + 4], -1",True,80032738
+alien_data,atype,0x4,0x4,arena_aliens,0043bd38,0043bd75,"mov ecx, dword ptr [ebx + 4]",False,80033dac
+alien_data,atype,0x4,0x4,tinertia_alien,0045e810,0045e9b9,fld dword ptr [eax + 4],False,8003dc3c
+alien_data,atype,0x4,0x4,get_free_alien,0045fd4c,0045fda2,"mov cx, word ptr [ebx + 4]",False,800407f0
+alien_data,atype,0x4,0x4,tcmd_alien,00440bc8,004412a0,"mov eax, dword ptr [eax + 4]",False,80044b8c
+alien_data,atype,0x4,0x4,ALIEN_BlowPartOff,0045c510,0045c603,"mov eax, dword ptr [eax + 4]",False,80054540
+alien_data,atype,0x4,0x4,find_door_alien,0045cb88,0045cbbe,"mov ax, word ptr [eax + 4]",False,80054df0
+alien_data,atype,0x4,0x4,gen_blit_alien,0045cca8,0045cd2a,"mov word ptr [eax + 4], 0xffff",False,80054f80
+alien_data,atype,0x4,0x4,gen_alien,0045cdec,0045ce57,"mov word ptr [edx + 4], ax",False,8005514c
+alien_data,atype,0x4,0x4,tmove_bullet,00462708,0046295c,push dword ptr [eax + 4],False,8005b540
+alien_data,atype,0x4,0x4,BulletMoveHome,00463028,0046309a,fld dword ptr [eax + 4],False,8005c30c
+alien_data,atype,0x4,0x4,FALL3D_HandleMissile,00411ee8,00412155,"mov word ptr [eax + 4], 2",False,800ea454
+alien_data,alive,0x6,0x6,arena_aliens,0043bd38,0043bd6f,"cmp byte ptr [edx + 6], 0",False,80033d98
+alien_data,alive,0x6,0x6,tmove_aliens,0043c7dc,0043c7ee,"mov ah, byte ptr [edx + 6]",False,800351d0
+alien_data,alive,0x6,0x6,get_free_alien,0045fd4c,0045fe2c,"mov byte ptr [ecx + 6], 1",False,80040964
+alien_data,alive,0x6,0x6,tcmd_alien,00440bc8,004479bd,"cmp byte ptr [eax + 6], 0",False,80046f08
+alien_data,alive,0x6,0x6,toper_alien,0045b6c8,0045bb54,"cmp byte ptr [eax + 6], 0",False,800532e0
+alien_data,alive,0x6,0x6,ALIEN_BlowPartOff,0045c510,0045c88a,"mov dx, word ptr [esi + 6]",False,800548cc
+alien_data,alive,0x6,0x6,find_door_alien,0045cb88,0045cbb5,"cmp byte ptr [eax + 6], 0",False,80054de0
+alien_data,alive,0x6,0x6,Alien_CheckTouchDamage,0045cf60,0045d05d,"cmp byte ptr [eax + 6], 0",False,8005543c
+alien_data,alive,0x6,0x6,tmove_bullet,00462708,0046281a,"cmp byte ptr [esi + 6], 0",False,8005b29c
+alien_data,alive,0x6,0x6,BulletMoveHome,00463028,00463052,"cmp byte ptr [edx + 6], 0",False,8005c280
+alien_data,alive,0x6,0x6,FALL3D_HandleMissile,00411ee8,0041215b,"mov byte ptr [eax + 6], 1",False,800ea5ac
+alien_data,hitpts,0x8,0x8,setup_alien_defaults,0043bc20,0043bc2d,"mov dword ptr [eax + 8], 0xa",True,80033c14
+alien_data,hitpts,0x8,0x8,arena_aliens,0043bd38,0043bff8,"mov dword ptr [eax + 8], 1",False,80034148
+alien_data,hitpts,0x8,0x8,tmove_aliens,0043c7dc,0043c9b3,"cmp dword ptr [edx + 8], 0",False,80035248
+alien_data,hitpts,0x8,0x8,tinertia_alien,0045e810,0045e9bf,fld dword ptr [eax + 8],False,8003dc7c
+alien_data,hitpts,0x8,0x8,get_free_alien,0045fd4c,0045fdf0,"cmp dword ptr [ebx + 8], 0xfde8",False,8004087c
+alien_data,hitpts,0x8,0x8,tcmd_alien,00440bc8,00442270,"mov dword ptr [eax + 8], edx",False,8004590c
+alien_data,hitpts,0x8,0x8,toper_alien,0045b6c8,0045c135,"cmp dword ptr [eax + 8], 0",False,80053c38
+alien_data,hitpts,0x8,0x8,ALIEN_BlowPartOff,0045c510,0045c60f,"mov eax, dword ptr [eax + 8]",False,80054554
+alien_data,hitpts,0x8,0x8,Alien_CheckTouchDamage,0045cf60,0045d0dc,"cmp dword ptr [eax + 8], 0xfde8",False,8005549c
+alien_data,hitpts,0x8,0x8,tmove_bullet,00462708,00462824,"cmp dword ptr [esi + 8], 0",False,8005b2ac
+alien_data,hitpts,0x8,0x8,BulletMoveHome,00463028,004630a5,fld dword ptr [eax + 8],False,8005c34c
+alien_data,enemy,0xc,0xc,setup_alien_draw,0043b65c,0043b669,"mov eax, dword ptr [eax + 0xc]",True,80033118
+alien_data,enemy,0xc,0xc,setup_alien_defaults,0043bc20,0043bc90,"mov edx, dword ptr [eax + 0xc]",True,80033c0c
+alien_data,enemy,0xc,0xc,FALL3D_HandleRadar,00412af8,00412b05,"mov eax, dword ptr [eax + 0xc]",True,800ebab0
+alien_data,enemy,0xc,0xc,animate_alien,0043a89c,0043a8b4,"mov eax, dword ptr [eax + 0xc]",False,80032758
+alien_data,enemy,0xc,0xc,arena_aliens,0043bd38,0043bd9d,fcomp dword ptr [ebx + 0xc],False,80033e98
+alien_data,enemy,0xc,0xc,destroy_alien0,0043d224,0043d32e,"mov esi, dword ptr [esi + 0xc]",False,800362ac
+alien_data,enemy,0xc,0xc,destroy_alien_quiet,0043d7bc,0043d828,"mov edi, dword ptr [ecx + 0xc]",False,80036788
+alien_data,enemy,0xc,0xc,trun_pickup,0043daf4,0043dc3b,"mov eax, dword ptr [ecx + 0xc]",False,80036ee0
+alien_data,enemy,0xc,0xc,trun_thrownpickup,0043deac,0043e5be,"mov eax, dword ptr [esi + 0xc]",False,80037c44
+alien_data,enemy,0xc,0xc,tcmd_alien,00440bc8,00440cb7,"mov eax, dword ptr [eax + 0xc]",False,80044ac4
+alien_data,enemy,0xc,0xc,toper_alien,0045b6c8,0045bc46,"mov eax, dword ptr [eax + 0xc]",False,800533b8
+alien_data,enemy,0xc,0xc,ALIEN_BlowPartOff,0045c510,0045c594,"mov eax, dword ptr [eax + 0xc]",False,800544dc
+alien_data,enemy,0xc,0xc,gen_blit_alien,0045cca8,0045ccfc,"mov dword ptr [edx + 0xc], eax",False,80054f78
+alien_data,enemy,0xc,0xc,gen_alien,0045cdec,0045ce30,"mov dword ptr [edx + 0xc], eax",False,80055130
+alien_data,enemy,0xc,0xc,Alien_CheckTouchDamage,0045cf60,0045cfc5,"mov eax, dword ptr [eax + 0xc]",False,80055388
+alien_data,enemy,0xc,0xc,tmove_bullet,00462708,00462be4,fadd dword ptr [edx + 0xc],False,8005bd4c
+alien_data,enemy,0xc,0xc,BulletMoveHome,00463028,0046308a,fadd dword ptr [eax + 0xc],False,8005c2e4
+alien_data,enemy,0xc,0xc,FALL3D_LoseAlien,00410ae8,00410b31,"mov edx, dword ptr [esi + 0xc]",False,800e7d58
+alien_data,enemy,0xc,0xc,FALL3D_HandleMissile,00411ee8,0041215f,"mov eax, dword ptr [eax + 0xc]",False,800ea2d0
+alien_data,pos,0x10,0x10,tpath_alien,0043c258,0043c26e,"lea esi, [edx + 0x10]",True,80034810
+alien_data,pos,0x10,0x10,FALL3D_HandleMissile,00411ee8,00411f00,"lea esi, [esi + 0x10]",True,800ea1dc
+alien_data,pos,0x10,0x10,FALL3D_HandlePickup,0041275c,00412774,"lea esi, [esi + 0x10]",True,800eb26c
+alien_data,pos,0x10,0x10,setup_alien_draw,0043b65c,0043b72a,"mov eax, dword ptr [esi + 0x10]",False,800334f0
+alien_data,pos,0x10,0x10,arena_aliens,0043bd38,0043bdca,fcomp dword ptr [ebx + 0x10],False,80033ec0
+alien_data,pos,0x10,0x10,tmove_aliens,0043c7dc,0043c8eb,fld dword ptr [edx + 0x10],False,800353a0
+alien_data,pos,0x10,0x10,trun_pickup,0043daf4,0043db8a,push dword ptr [ecx + 0x10],False,80036dc8
+alien_data,pos,0x10,0x10,trun_thrownpickup,0043deac,0043e021,"lea ecx, [edi + 0x10]",False,800375a4
+alien_data,pos,0x10,0x10,handle_cow_alien,00440074,00440124,fld dword ptr [eax + 0x10],False,80039e64
+alien_data,pos,0x10,0x10,tinertia_alien,0045e810,0045e8ec,fsub dword ptr [esi + 0x10],False,8003d970
+alien_data,pos,0x10,0x10,tcmd_alien,00440bc8,00440c0f,"lea esi, [esi + 0x10]",False,80044a3c
+alien_data,pos,0x10,0x10,toper_alien,0045b6c8,0045b848,fsubr dword ptr [edx + 0x10],False,80052cc0
+alien_data,pos,0x10,0x10,ALIEN_BlowPartOff,0045c510,0045c68d,"mov eax, dword ptr [eax + 0x10]",False,80054564
+alien_data,pos,0x10,0x10,gen_blit_alien,0045cca8,0045cd4e,"lea edi, [edi + 0x10]",False,80054fb0
+alien_data,pos,0x10,0x10,gen_alien,0045cdec,0045ce79,"lea edi, [edi + 0x10]",False,8005517c
+alien_data,pos,0x10,0x10,tmove_bullet,00462708,00462730,"cmp dword ptr [eax + 0x10], 0",False,8005b11c
+alien_data,pos,0x10,0x10,BulletMoveHome,00463028,00463043,"cmp dword ptr [eax + 0x10], 0xe9",False,8005c26c
+alien_data,pos,0x10,0x10,FALL3D_HandleRadar,00412af8,00412be4,fst dword ptr [ebx + 0x10],False,800ebbcc
+alien_data,pos,0x10,0x10,FALL3D_HandlePlayer,00413158,00413211,fld dword ptr [ecx + 0x10],False,800ecce0
+alien_data,pos,0x10,0x10,FALL3D_HandleBones,004133b8,0041341d,push dword ptr [ecx + 0x10],False,800ed27c
+alien_data,pos,0x10,0x10,STREAM_HandleGunter,00435a34,00435ad5,"lea ebx, [ecx + 0x10]",False,800f20b0
+alien_data,pos,0x10,0x10,STREAM_HandlePower150,00435b18,00435b9f,"lea esi, [ecx + 0x10]",False,800f2264
+alien_data,pos,0x10,0x10,STREAM_HandleProf,0043650c,00436649,"mov dword ptr [ecx + 0x10], eax",False,800f3f08
+alien_data,origin,0x28,0x1c,arena_aliens,0043bd38,0043bd9a,fld dword ptr [edx + 0x1c],False,80033dcc
+alien_data,origin,0x28,0x1c,tcmd_alien,00440bc8,00444fc0,"cmp edx, dword ptr [eax + 0x1c]",False,80047140
+alien_data,origin,0x28,0x1c,ALIEN_BlowPartOff,0045c510,0045c730,"mov dword ptr [eax + 0x1c], 0",False,80054718
+alien_data,origin,0x28,0x1c,gen_blit_alien,0045cca8,0045cd36,"mov dword ptr [edx + 0x1c], eax",False,80054f8c
+alien_data,origin,0x28,0x1c,gen_alien,0045cdec,0045ce61,"mov dword ptr [edx + 0x1c], eax",False,80055158
+alien_data,origin,0x28,0x1c,FALL3D_HandleRadar,00412af8,00412b7c,"lea esi, [ebx + 0x1c]",False,800ebc18
+alien_data,origin,0x28,0x1c,STREAM_HandleProf,0043650c,00436617,push dword ptr [ecx + 0x1c],False,800f3ea4
+alien_data,vel,0x34,0x28,FALL3D_HandleMissile,00411ee8,00411f0c,fld dword ptr [eax + 0x28],True,800ea1f0
+alien_data,vel,0x34,0x28,FALL3D_HandlePickup,0041275c,00412780,fld dword ptr [eax + 0x28],True,800eb278
+alien_data,vel,0x34,0x28,trun_thrownpickup,0043deac,0043e0dd,fstp dword ptr [esi + 0x28],False,800375e0
+alien_data,vel,0x34,0x28,tinertia_alien,0045e810,0045e83b,fld dword ptr [esi + 0x28],False,8003d6a0
+alien_data,vel,0x34,0x28,tcmd_alien,00440bc8,0044a234,fld dword ptr [eax + 0x28],False,80047f98
+alien_data,vel,0x34,0x28,toper_alien,0045b6c8,0045c03c,"mov ecx, dword ptr [ecx + 0x28]",False,800543ac
+alien_data,vel,0x34,0x28,FALL3D_HandleRadar,00412af8,00412d63,fld dword ptr [ebx + 0x28],False,800ec090
+alien_data,vel,0x34,0x28,FALL3D_HandlePlayer,00413158,00413216,fsubr dword ptr [ecx + 0x28],False,800ecd24
+alien_data,speed,0x40,0x34,STREAM_HandleGunter,00435a34,00435a40,fld dword ptr [ecx + 0x34],True,800f1f5c
+alien_data,speed,0x40,0x34,STREAM_HandlePower150,00435b18,00435b25,fld dword ptr [ecx + 0x34],True,800f2108
+alien_data,speed,0x40,0x34,STREAM_HandleProf,0043650c,00436517,fld dword ptr [eax + 0x34],True,800f3bc4
+alien_data,speed,0x40,0x34,tcmd_alien,00440bc8,00443179,fstp dword ptr [eax + 0x34],False,80045e7c
+alien_data,speed,0x40,0x34,toper_alien,0045b6c8,0045be30,"mov dword ptr [eax + 0x34], 0",False,80053734
+alien_data,maxspeed,0x44,0x38,setup_alien_defaults,0043bc20,0043bc34,"mov dword ptr [eax + 0x38], 0x42480000",True,80033c1c
+alien_data,maxspeed,0x44,0x38,toper_alien,0045b6c8,0045b8e8,fld dword ptr [eax + 0x38],False,80052e3c
+alien_data,accel,0x48,0x3c,setup_alien_defaults,0043bc20,0043bc3b,"mov dword ptr [eax + 0x3c], 0x41200000",True,80033c24
+alien_data,accel,0x48,0x3c,tcmd_alien,00440bc8,00443093,fstp dword ptr [eax + 0x3c],False,8004c74c
+alien_data,accel,0x48,0x3c,toper_alien,0045b6c8,0045c215,fld dword ptr [eax + 0x3c],False,80053dc0
+alien_data,decel,0x4c,0x40,setup_alien_defaults,0043bc20,0043bc42,"mov dword ptr [eax + 0x40], 0x41700000",True,80033c2c
+alien_data,decel,0x4c,0x40,toper_alien,0045b6c8,0045c251,fld dword ptr [eax + 0x40],False,80053e48
+alien_data,ainertia,0x50,0x44,setup_alien_defaults,0043bc20,0043bc53,"mov dword ptr [eax + 0x44], 0x42800000",True,80033c3c
+alien_data,ainertia,0x50,0x44,trun_thrownpickup,0043deac,0043dfd4,"mov dword ptr [eax + 0x44], 0",False,8003747c
+alien_data,ainertia,0x50,0x44,tinertia_alien,0045e810,0045e864,fld dword ptr [esi + 0x44],False,8003d6cc
+alien_data,ainertia,0x50,0x44,tcmd_alien,00440bc8,00443332,fstp dword ptr [eax + 0x44],False,8004b4a8
+alien_data,ginertia,0x54,0x48,setup_alien_defaults,0043bc20,0043bc5a,"mov dword ptr [eax + 0x48], 0x42000000",True,80033c44
+alien_data,ginertia,0x54,0x48,tcmd_alien,00440bc8,004433a5,fstp dword ptr [eax + 0x48],False,8004b398
+alien_data,vpn,0x58,0x4c,change_alien_arena,0043ca00,0043ca89,fld dword ptr [edx + 0x4c],False,80035688
+alien_data,vpn,0x58,0x4c,setup_alien_draw,0043b65c,0043ba09,fld dword ptr [esi + 0x4c],False,800331c8
+alien_data,vpn,0x58,0x4c,tpath_alien,0043c258,0043c4f3,"mov dword ptr [edx + 0x4c], eax",False,8003503c
+alien_data,vpn,0x58,0x4c,tmove_aliens,0043c7dc,0043c983,fld dword ptr [edx + 0x4c],False,80035504
+alien_data,vpn,0x58,0x4c,trun_pickup,0043daf4,0043dc9b,push dword ptr [ecx + 0x4c],False,80036fa8
+alien_data,vpn,0x58,0x4c,trun_thrownpickup,0043deac,0043e3da,push dword ptr [esi + 0x4c],False,80037b0c
+alien_data,vpn,0x58,0x4c,tcmd_alien,00440bc8,00440c1b,fld dword ptr [esi + 0x4c],False,80044a60
+alien_data,vpn,0x58,0x4c,toper_alien,0045b6c8,0045b82b,push dword ptr [eax + 0x4c],False,80052c68
+alien_data,vpn,0x58,0x4c,Alien_CheckTouchDamage,0045cf60,0045d0bb,fld dword ptr [eax + 0x4c],False,80055484
+alien_data,vpn,0x58,0x4c,FALL3D_HandleMissile,00411ee8,004121c1,fstp dword ptr [edx + 0x4c],False,800ea5ec
+alien_data,vpn,0x58,0x4c,FALL3D_HandlePickup,0041275c,004127b5,fadd dword ptr [eax + 0x4c],False,800eb39c
+alien_data,vpn,0x58,0x4c,FALL3D_HandlePlayer,00413158,004132b4,push dword ptr [ecx + 0x4c],False,800ed044
+alien_data,vpn,0x58,0x4c,FALL3D_HandleBones,004133b8,00413423,push dword ptr [ecx + 0x4c],False,800ed264
+alien_data,vpn,0x58,0x4c,STREAM_HandleProf,0043650c,0043661f,push dword ptr [ecx + 0x4c],False,800f3e80
+alien_data,last_vpn,0x5c,0x50,setup_alien_draw,0043b65c,0043ba0c,fsub dword ptr [esi + 0x50],False,800331cc
+alien_data,last_vpn,0x5c,0x50,tmove_aliens,0043c7dc,0043c986,fsub dword ptr [ebx + 0x50],False,80035508
+alien_data,last_vpn,0x5c,0x50,toper_alien,0045b6c8,0045bcde,fstp dword ptr [eax + 0x50],False,80053488
+alien_data,tilt,0x60,0x54,setup_alien_draw,0043b65c,0043b6ce,fld dword ptr [esi + 0x54],False,8003315c
+alien_data,tilt,0x60,0x54,trun_thrownpickup,0043deac,0043df51,fild dword ptr [edi + 0x54],False,800378f8
+alien_data,tilt,0x60,0x54,tcmd_alien,00440bc8,00442f37,"mov dword ptr [eax + 0x54], 0",False,80047ed4
+alien_data,tilt,0x60,0x54,toper_alien,0045b6c8,0045bcfd,push dword ptr [eax + 0x54],False,8005348c
+alien_data,tilt,0x60,0x54,FALL3D_HandlePlayer,00413158,004132bd,push dword ptr [ecx + 0x54],False,800ed02c
+alien_data,tilt,0x60,0x54,FALL3D_HandleBones,004133b8,0041342c,push dword ptr [ecx + 0x54],False,800ed24c
+alien_data,scale,0x64,0x58,setup_alien_defaults,0043bc20,0043bc61,"mov dword ptr [eax + 0x58], 0x3f800000",True,80033c4c
+alien_data,scale,0x64,0x58,setup_alien_draw,0043b65c,0043b703,fmul dword ptr [esi + 0x58],False,80033454
+alien_data,scale,0x64,0x58,trun_pickup,0043daf4,0043dbf7,fld dword ptr [edx + 0x58],False,80036e80
+alien_data,scale,0x64,0x58,trun_thrownpickup,0043deac,0043dfdb,"mov dword ptr [eax + 0x58], 0x3f800000",False,80037480
+alien_data,scale,0x64,0x58,tcmd_alien,00440bc8,0045158b,fcomp dword ptr [eax + 0x58],False,8004bc68
+alien_data,scale,0x64,0x58,toper_alien,0045b6c8,0045bcf1,push dword ptr [eax + 0x58],False,800534a4
+alien_data,scale,0x64,0x58,FALL3D_HandleMissile,00411ee8,004121a9,"mov dword ptr [edx + 0x58], 0x3f800000",False,800ea638
+alien_data,scale,0x64,0x58,FALL3D_HandlePlayer,00413158,004132b1,push dword ptr [ecx + 0x58],False,800ed050
+alien_data,scale,0x64,0x58,FALL3D_HandleBones,004133b8,00413420,push dword ptr [ecx + 0x58],False,800ed270
+alien_data,flooroff,0x68,0x5c,STREAM_HandleGunter,00435a34,00435a49,fadd dword ptr [eax + 0x5c],True,800f1f8c
+alien_data,flooroff,0x68,0x5c,STREAM_HandlePower150,00435b18,00435b2e,fadd dword ptr [eax + 0x5c],True,800f2138
+alien_data,flooroff,0x68,0x5c,setup_alien_draw,0043b65c,0043b799,fadd dword ptr [esi + 0x5c],False,8003365c
+alien_data,flooroff,0x68,0x5c,trun_pickup,0043daf4,0043db4e,"mov dword ptr [ecx + 0x5c], 0x3fc00000",False,80036d6c
+alien_data,flooroff,0x68,0x5c,tinertia_alien,0045e810,0045ea24,fld dword ptr [esi + 0x5c],False,8003dd30
+alien_data,flooroff,0x68,0x5c,tcmd_alien,00440bc8,00441eb8,fadd dword ptr [eax + 0x5c],False,8004584c
+alien_data,flooroff,0x68,0x5c,STREAM_HandleProf,0043650c,0043652c,fadd dword ptr [ecx + 0x5c],False,800f3c08
+alien_data,arena,0x6c,0x60,change_alien_arena,0043ca00,0043ca0a,"mov eax, dword ptr [eax + 0x60]",True,800355ac
+alien_data,arena,0x6c,0x60,setup_alien_defaults,0043bc20,0043bc93,"mov ecx, dword ptr [eax + 0x60]",True,80033c08
+alien_data,arena,0x6c,0x60,handle_door_alien,0043cc68,0043cc7b,"cmp edx, dword ptr [eax + 0x60]",True,80035764
+alien_data,arena,0x6c,0x60,put_free_alien,0045fce0,0045fce8,"mov eax, dword ptr [eax + 0x60]",True,800405d8
+alien_data,arena,0x6c,0x60,FALL3D_LoseAlien,00410ae8,00410af8,"mov edx, dword ptr [eax + 0x60]",True,800e7d50
+alien_data,arena,0x6c,0x60,arena_aliens,0043bd38,0043be6c,"mov dword ptr [eax + 0x60], edx",False,80033ee4
+alien_data,arena,0x6c,0x60,destroy_alien0,0043d224,0043d331,"mov eax, dword ptr [eax + 0x60]",False,800362b8
+alien_data,arena,0x6c,0x60,destroy_alien_quiet,0043d7bc,0043d84d,"mov esi, dword ptr [ecx + 0x60]",False,80036920
+alien_data,arena,0x6c,0x60,trun_pickup,0043daf4,0043db87,"mov eax, dword ptr [ecx + 0x60]",False,80036e00
+alien_data,arena,0x6c,0x60,trun_thrownpickup,0043deac,0043dfbf,"mov eax, dword ptr [esi + 0x60]",False,80037440
+alien_data,arena,0x6c,0x60,trun_ws_nuke,0043efcc,0043f07b,"mov eax, dword ptr [edi + 0x60]",False,80038cd4
+alien_data,arena,0x6c,0x60,tinertia_alien,0045e810,0045e92b,"mov eax, dword ptr [esi + 0x60]",False,8003da00
+alien_data,arena,0x6c,0x60,get_free_alien,0045fd4c,0045fe35,"mov dword ptr [ecx + 0x60], eax",False,80040958
+alien_data,arena,0x6c,0x60,tcmd_alien,00440bc8,00440cc0,"mov eax, dword ptr [eax + 0x60]",False,80044ad0
+alien_data,arena,0x6c,0x60,toper_alien,0045b6c8,0045baf2,"cmp edx, dword ptr [eax + 0x60]",False,80053248
+alien_data,arena,0x6c,0x60,ALIEN_BlowPartOff,0045c510,0045c943,"mov eax, dword ptr [eax + 0x60]",False,800549cc
+alien_data,arena,0x6c,0x60,find_door_alien,0045cb88,0045cbd1,"mov eax, dword ptr [eax + 0x60]",False,80054e00
+alien_data,arena,0x6c,0x60,gen_blit_alien,0045cca8,0045cd72,"mov dword ptr [edx + 0x60], eax",False,80054ff0
+alien_data,arena,0x6c,0x60,gen_alien,0045cdec,0045ce9d,"mov dword ptr [edx + 0x60], eax",False,800551e0
+alien_data,arena,0x6c,0x60,Alien_CheckTouchDamage,0045cf60,0045d03f,"mov eax, dword ptr [eax + 0x60]",False,80055420
+alien_data,arena,0x6c,0x60,tmove_bullet,00462708,00462da6,"mov eax, dword ptr [eax + 0x60]",False,8005bcac
+alien_data,arena,0x6c,0x60,FALL3D_HandleMissile,00411ee8,00411fba,"mov edx, dword ptr [eax + 0x60]",False,800ea704
+alien_data,frameno,0xe0,0xdc,animate_alien,0043a89c,0043a920,fld dword ptr [esi + 0xdc],False,80032768
+alien_data,frameno,0xe0,0xdc,handle_door_alien,0043cc68,0043cd3f,"mov dword ptr [ecx + 0xdc], 0xbf800000",False,800359c0
+alien_data,frameno,0xe0,0xdc,trun_pickup,0043daf4,0043dd5e,"mov dword ptr [ecx + 0xdc], 0",False,80036f74
+alien_data,frameno,0xe0,0xdc,trun_thrownpickup,0043deac,0043e4f5,"mov dword ptr [esi + 0xdc], 0",False,80037a84
+alien_data,frameno,0xe0,0xdc,trun_ws_nuke,0043efcc,0043f10c,"cmp dword ptr [edi + 0xdc], 0x428c0000",False,80038d9c
+alien_data,frameno,0xe0,0xdc,tcmd_alien,00440bc8,00441915,"mov dword ptr [eax + 0xdc], 0xbf800000",False,80044f70
+alien_data,frameno,0xe0,0xdc,FALL3D_HandleMissile,00411ee8,0041209f,"mov dword ptr [eax + 0xdc], 0xbf800000",False,800ea440
+alien_data,frameno,0xe0,0xdc,FALL3D_HandlePlayer,00413158,00413190,"mov dword ptr [ecx + 0xdc], 0xbf800000",False,800ecbbc
+alien_data,framespd,0xe4,0xe0,setup_alien_defaults,0043bc20,0043bc49,"mov dword ptr [eax + 0xe0], 0x41f00000",True,80033c34
+alien_data,framespd,0xe4,0xe0,animate_alien,0043a89c,0043a930,fmul dword ptr [esi + 0xe0],False,80032890
+alien_data,framespd,0xe4,0xe0,handle_door_alien,0043cc68,0043cd89,"mov dword ptr [ecx + 0xe0], 0x41f00000",False,800359d4
+alien_data,framespd,0xe4,0xe0,trun_pickup,0043daf4,0043ddaa,"mov dword ptr [ecx + 0xe0], 0x41f00000",False,80036f54
+alien_data,framespd,0xe4,0xe0,trun_thrownpickup,0043deac,0043e40d,"mov dword ptr [esi + 0xe0], 0x41f00000",False,80037a7c
+alien_data,framespd,0xe4,0xe0,tcmd_alien,00440bc8,004431ec,fstp dword ptr [eax + 0xe0],False,80045ec8
+alien_data,iframeno,0xe8,0xe4,animate_alien,0043a89c,0043aa06,fild word ptr [esi + 0xe4],False,800327c8
+alien_data,iframeno,0xe8,0xe4,handle_door_alien,0043cc68,0043cd57,"mov word ptr [ecx + 0xe4], 0xffff",False,800359c8
+alien_data,iframeno,0xe8,0xe4,trun_pickup,0043daf4,0043dd6a,"mov word ptr [ecx + 0xe4], 0xffff",False,80036f60
+alien_data,iframeno,0xe8,0xe4,trun_thrownpickup,0043deac,0043e4ec,"mov word ptr [esi + 0xe4], 0xffff",False,80037a74
+alien_data,iframeno,0xe8,0xe4,tcmd_alien,00440bc8,00441494,"mov eax, dword ptr [eax + 0xe4]",False,80044f68
+alien_data,iframeno,0xe8,0xe4,tmove_bullet,00462708,00462967,fld dword ptr [eax + 0xe4],False,8005ba34
+alien_data,iframeno,0xe8,0xe4,FALL3D_HandleMissile,00411ee8,004120a9,"mov word ptr [eax + 0xe4], 0xffff",False,800ea44c
+alien_data,iframeno,0xe8,0xe4,FALL3D_HandlePlayer,00413158,004131a6,"mov word ptr [ecx + 0xe4], 0xffff",False,800ecbc8
+alien_data,pathpause,0xea,0xe6,tpath_alien,0043c258,0043c283,"mov bx, word ptr [edx + 0xe6]",True,8003484c
+alien_data,pathpause,0xea,0xe6,tcmd_alien,00440bc8,00441382,"mov word ptr [eax + 0xe6], 0xffff",False,80044d50
+alien_data,pathspd,0xec,0xe8,setup_alien_defaults,0043bc20,0043bc72,"mov dword ptr [eax + 0xe8], 0x3f800000",True,80033c5c
+alien_data,pathspd,0xec,0xe8,tpath_alien,0043c258,0043c2c5,fmul dword ptr [edx + 0xe8],False,800349ac
+alien_data,pathspd,0xec,0xe8,tcmd_alien,00440bc8,00441237,"mov dword ptr [eax + 0xe8], 0xbf800000",False,80044c34
+alien_data,path,0xf0,0xec,tpath_alien,0043c258,0043c274,"mov ecx, dword ptr [eax + 0xec]",True,80034838
+alien_data,path,0xf0,0xec,setup_alien_draw,0043b65c,0043ba69,"cmp dword ptr [esi + 0xec], 0",False,800332a4
+alien_data,path,0xf0,0xec,tmove_aliens,0043c7dc,0043c884,"cmp dword ptr [edx + 0xec], 0",False,800352d4
+alien_data,path,0xf0,0xec,trun_thrownpickup,0043deac,0043df43,"mov edi, dword ptr [esi + 0xec]",False,8003733c
+alien_data,path,0xf0,0xec,tcmd_alien,00440bc8,00441189,"mov dword ptr [eax + 0xec], ecx",False,80044b80
+alien_data,pathidx,0xf4,0xf0,tpath_alien,0043c258,0043c292,fld dword ptr [edx + 0xf0],False,80034af4
+alien_data,pathidx,0xf4,0xf0,trun_thrownpickup,0043deac,0043df54,fsubr dword ptr [esi + 0xf0],False,8003734c
+alien_data,pathidx,0xf4,0xf0,tcmd_alien,00440bc8,0044127e,fstp dword ptr [eax + 0xf0],False,80044ca4
+alien_data,pathoff,0xf8,0xf4,tpath_alien,0043c258,0043c380,fld dword ptr [edx + 0xf4],False,80034d80
+alien_data,pathoff,0xf8,0xf4,tcmd_alien,00440bc8,00441305,fstp dword ptr [eax + 0xf4],False,80044cf4
+alien_data,pathangle,0x104,0x100,tpath_alien,0043c258,0043c4a6,"mov edi, dword ptr [edx + 0x100]",False,80034fe4
+alien_data,pathleftoff,0x108,0x104,tpath_alien,0043c258,0043c3b3,"test dword ptr [edx + 0x104], 0x7fffffff",False,80034dd4
+alien_data,cmdptr,0x10c,0x108,setup_alien_defaults,0043bc20,0043bd1c,"mov dword ptr [esi + 0x108], eax",False,80033cf8
+alien_data,cmdptr,0x10c,0x108,arena_aliens,0043bd38,0043befd,"mov dword ptr [edx + 0x108], eax",False,80033fb0
+alien_data,cmdptr,0x10c,0x108,tmove_aliens,0043c7dc,0043c86a,"cmp dword ptr [edx + 0x108], 0",False,80035278
+alien_data,cmdptr,0x10c,0x108,tcmd_alien,00440bc8,00440c52,"mov eax, dword ptr [eax + 0x108]",False,800449d0
+alien_data,cmdptr,0x10c,0x108,gen_blit_alien,0045cca8,0045cd9b,"mov dword ptr [edx + 0x108], eax",False,8005501c
+alien_data,cmdptr,0x10c,0x108,gen_alien,0045cdec,0045cf44,"mov dword ptr [edx + 0x108], eax",False,80055290
+alien_data,cmdptr,0x10c,0x108,FALL3D_HandleMissile,00411ee8,00411fe1,"mov esi, dword ptr [eax + 0x108]",False,800ea76c
+alien_data,ordercmdptr,0x110,0x10c,tcmd_alien,00440bc8,00453ab9,"test dword ptr [edx + 0x10c], eax",False,8004d9d0
+alien_data,death_command,0x114,0x110,get_free_alien,0045fd4c,0045fdd6,"cmp dword ptr [ebx + 0x110], 0",False,80040858
+alien_data,death_command,0x114,0x110,tcmd_alien,00440bc8,00450940,"mov dword ptr [edx + 0x110], eax",False,8004ab50
+alien_data,death_command,0x114,0x110,FALL3D_HandleMissile,00411ee8,004121f5,"mov dword ptr [edx + 0x110], 1",False,800ea6d0
+alien_data,anim,0x118,0x114,trun_ws_nuke,0043efcc,0043efd9,"cmp dword ptr [eax + 0x114], 0",True,80038b84
+alien_data,anim,0x118,0x114,animate_alien,0043a89c,0043a8fa,"mov edi, dword ptr [esi + 0x114]",False,80032814
+alien_data,anim,0x118,0x114,handle_door_alien,0043cc68,0043cca3,"cmp dword ptr [ecx + 0x114], 0",False,800357a4
+alien_data,anim,0x118,0x114,trun_pickup,0043daf4,0043dc60,"cmp dword ptr [ecx + 0x114], 0",False,80036f08
+alien_data,anim,0x118,0x114,trun_thrownpickup,0043deac,0043e50e,"mov dword ptr [esi + 0x114], eax",False,80037a94
+alien_data,anim,0x118,0x114,tcmd_alien,00440bc8,004418d6,"mov eax, dword ptr [eax + 0x114]",False,80044f34
+alien_data,anim,0x118,0x114,FALL3D_HandleMissile,00411ee8,004120b9,"mov dword ptr [edx + 0x114], eax",False,800ea45c
+alien_data,anim,0x118,0x114,FALL3D_HandlePlayer,00413158,00413179,"cmp dword ptr [ecx + 0x114], 0",False,800ecba8
+alien_data,animpause,0x11c,0x118,animate_alien,0043a89c,0043a8c2,"cmp word ptr [esi + 0x118], 0",False,800327d8
+alien_data,animpause,0x11c,0x118,handle_door_alien,0043cc68,0043cd63,"mov word ptr [ecx + 0x118], 0xffff",False,800357b4
+alien_data,animpause,0x11c,0x118,trun_pickup,0043daf4,0043ddb4,"mov word ptr [ecx + 0x118], 0xffff",False,80036f18
+alien_data,animpause,0x11c,0x118,trun_thrownpickup,0043deac,0043e4e3,"mov word ptr [esi + 0x118], 0",False,80037a70
+alien_data,animpause,0x11c,0x118,tcmd_alien,00440bc8,00441922,"mov word ptr [eax + 0x118], 0xffff",False,80044f48
+alien_data,animpause,0x11c,0x118,FALL3D_HandleMissile,00411ee8,00412096,"mov word ptr [eax + 0x118], 0xffff",False,800ea434
+alien_data,animpause,0x11c,0x118,FALL3D_HandlePlayer,00413158,00413182,"mov word ptr [ecx + 0x118], 0xffff",False,800ecb98
+alien_data,rank,0x11e,0x11a,tcmd_alien,00440bc8,0044223b,"mov byte ptr [eax + 0x11a], dl",False,800458d8
+alien_data,report_rank,0x11f,0x11b,tcmd_alien,00440bc8,00442257,"mov byte ptr [eax + 0x11b], dl",False,800458ec
+alien_data,timeout,0x120,0x11c,arena_aliens,0043bd38,0043be90,"mov word ptr [eax + 0x11c], 7",False,80033f18
+alien_data,timeout,0x120,0x11c,tcmd_alien,00440bc8,00447ee7,"mov word ptr [eax + 0x11c], 7",False,800471bc
+alien_data,timeout,0x120,0x11c,toper_alien,0045b6c8,0045b6e8,"cmp word ptr [eax + 0x11c], 0",False,80052b8c
+alien_data,timeout,0x120,0x11c,gen_blit_alien,0045cca8,0045cd80,"mov word ptr [eax + 0x11c], 7",False,80055008
+alien_data,timeout,0x120,0x11c,gen_alien,0045cdec,0045cf35,"mov word ptr [eax + 0x11c], 7",False,80055284
+alien_data,timeout,0x120,0x11c,FALL3D_HandleMissile,00411ee8,00411fcb,"mov dx, word ptr [eax + 0x11c]",False,800ea3b4
+alien_data,timeout,0x120,0x11c,FALL3D_HandlePickup,0041275c,004127e3,"mov bx, word ptr [edx + 0x11c]",False,800eb3f4
+alien_data,timeout,0x120,0x11c,FALL3D_HandleRadar,00412af8,00412b3e,"cmp word ptr [ebx + 0x11c], 0",False,800ebc6c
+alien_data,command,0x122,0x11e,destroy_alien0,0043d224,0043d27e,"cmp byte ptr [eax + 0x11e], 0xf",False,80036188
+alien_data,command,0x122,0x11e,destroy_alien_quiet,0043d7bc,0043d815,"cmp byte ptr [ecx + 0x11e], 0xf",False,800368d4
+alien_data,command,0x122,0x11e,trun_pickup,0043daf4,0043dbd2,"mov byte ptr [eax + 0x11e], 0x4a",False,80036e4c
+alien_data,command,0x122,0x11e,tcmd_alien,00440bc8,00441ec7,"mov byte ptr [eax + 0x11e], 0x2b",False,80045888
+alien_data,command,0x122,0x11e,toper_alien,0045b6c8,0045b708,"mov al, byte ptr [eax + 0x11e]",False,80052bb4
+alien_data,cmdopt,0x123,0x11f,tcmd_alien,00440bc8,00452b24,"mov byte ptr [edx + 0x11f], al",False,8004d038
+alien_data,cmdopt,0x123,0x11f,toper_alien,0045b6c8,0045c1e9,"cmp byte ptr [eax + 0x11f], 0",False,80053d80
+alien_data,homein,0x124,0x120,tcmd_alien,00440bc8,00441e7a,fstp dword ptr [eax + 0x120],False,80045710
+alien_data,homein,0x124,0x120,toper_alien,0045b6c8,0045b85c,fstp dword ptr [eax + 0x120],False,80052d18
+alien_data,homein,0x124,0x120,FALL3D_HandleMissile,00411ee8,004122c6,fadd dword ptr [edx + 0x120],False,800ea4f0
+alien_data,homein,0x124,0x120,FALL3D_HandleRadar,00412af8,00412b76,"lea edi, [ebx + 0x120]",False,800ebdc0
+alien_data,homein2,0x130,0x12c,toper_alien,0045b6c8,0045b84e,fld dword ptr [eax + 0x12c],False,80052cd4
+alien_data,commander,0x13c,0x138,tcmd_alien,00440bc8,004479fb,"cmp dword ptr [eax + 0x138], 0",False,80046f40
+alien_data,commander,0x13c,0x138,toper_alien,0045b6c8,0045b6dc,"cmp dword ptr [eax + 0x138], 0",False,80052b7c
+alien_data,vpnz,0x140,0x13c,setup_alien_draw,0043b65c,0043baae,fsub dword ptr [esi + 0x13c],False,8003331c
+alien_data,vpnz,0x140,0x13c,trun_thrownpickup,0043deac,0043e278,fld dword ptr [esi + 0x13c],False,80037844
+alien_data,vpnz,0x140,0x13c,tcmd_alien,00440bc8,00442fe4,fstp dword ptr [eax + 0x13c],False,80048130
+alien_data,vpnz,0x140,0x13c,toper_alien,0045b6c8,0045bf89,push dword ptr [eax + 0x13c],False,80053930
+alien_data,vpnz,0x140,0x13c,Alien_CheckTouchDamage,0045cf60,0045d0ca,fld dword ptr [eax + 0x13c],False,80055490
+alien_data,vpnz,0x140,0x13c,FALL3D_HandleMissile,00411ee8,00412199,"mov dword ptr [edx + 0x13c], 0x42b40000",False,800ea630
+alien_data,vpnz,0x140,0x13c,FALL3D_HandlePlayer,00413158,004132b7,push dword ptr [ecx + 0x13c],False,800ed038
+alien_data,vpnz,0x140,0x13c,FALL3D_HandleBones,004133b8,00413426,push dword ptr [ecx + 0x13c],False,800ed258
+alien_data,soundno,0x144,0x140,animate_alien,0043a89c,0043a908,"mov edx, dword ptr [esi + 0x140]",False,80032834
+alien_data,soundfr,0x148,0x144,animate_alien,0043a89c,0043a917,fild word ptr [esi + 0x144],False,80032860
+alien_data,soundfr,0x148,0x144,tcmd_alien,00440bc8,00442322,"mov word ptr [eax + 0x144], dx",False,800459c0
+alien_data,id,0x14a,0x146,arena_aliens,0043bd38,0043be24,"mov word ptr [edx + 0x146], ax",False,80033dbc
+alien_data,id,0x14a,0x146,tcmd_alien,00440bc8,00447f1c,"mov word ptr [eax + 0x146], dx",False,800470b0
+alien_data,id,0x14a,0x146,toper_alien,0045b6c8,0045bc29,"cmp word ptr [eax + 0x146], 0",False,800532f4
+alien_data,id,0x14a,0x146,gen_blit_alien,0045cca8,0045cd8c,"mov word ptr [eax + 0x146], 0xffff",False,80055010
+alien_data,id,0x14a,0x146,gen_alien,0045cdec,0045cea6,"mov word ptr [edx + 0x146], ax",False,800551ec
+alien_data,flags,0x14c,0x148,setup_alien_draw,0043b65c,0043b68e,"mov ah, byte ptr [esi + 0x148]",True,80033138
+alien_data,flags,0x14c,0x148,trun_pickup,0043daf4,0043db00,"mov eax, dword ptr [eax + 0x148]",True,80036d20
+alien_data,flags,0x14c,0x148,handle_cow_alien,00440074,00440082,"test byte ptr [eax + 0x148], 0x20",True,80039dd0
+alien_data,flags,0x14c,0x148,tinertia_alien,0045e810,0045e826,"mov dl, byte ptr [esi + 0x148]",True,8003d67c
+alien_data,flags,0x14c,0x148,animate_alien,0043a89c,0043a9f9,"test byte ptr [esi + 0x148], 8",False,80032774
+alien_data,flags,0x14c,0x148,arena_aliens,0043bd38,0043bff1,"mov edx, dword ptr [eax + 0x148]",False,80034140
+alien_data,flags,0x14c,0x148,tmove_aliens,0043c7dc,0043c922,"mov ah, byte ptr [edx + 0x148]",False,800351f4
+alien_data,flags,0x14c,0x148,handle_door_alien,0043cc68,0043cd39,"mov al, byte ptr [ecx + 0x148]",False,800359d8
+alien_data,flags,0x14c,0x148,trun_thrownpickup,0043deac,0043dfec,"mov ebx, dword ptr [eax + 0x148]",False,80037290
+alien_data,flags,0x14c,0x148,get_free_alien,0045fd4c,0045fde3,"test byte ptr [ebx + 0x148], 0x20",False,80040868
+alien_data,flags,0x14c,0x148,tcmd_alien,00440bc8,0044192e,"and byte ptr [eax + 0x148], 0xf7",False,80044ba4
+alien_data,flags,0x14c,0x148,toper_alien,0045b6c8,0045bdbb,"test byte ptr [eax + 0x148], 2",False,80053644
+alien_data,flags,0x14c,0x148,Alien_CheckTouchDamage,0045cf60,0045d06b,"test word ptr [eax + 0x148], 0x820",False,8005544c
+alien_data,flags,0x14c,0x148,tmove_bullet,00462708,0046282a,"mov bl, byte ptr [esi + 0x148]",False,8005b2bc
+alien_data,flags,0x14c,0x148,FALL3D_HandleMissile,00411ee8,004120c1,"mov dl, byte ptr [eax + 0x148]",False,800ea468
+alien_data,flags,0x14c,0x148,FALL3D_HandlePlayer,00413158,004131a0,"mov ah, byte ptr [ecx + 0x148]",False,800ecbd0
+alien_data,status,0x150,0x14c,tinertia_alien,0045e810,0045e81d,"mov ah, byte ptr [eax + 0x14c]",True,8003d678
+alien_data,status,0x150,0x14c,trun_pickup,0043daf4,0043db14,"test byte ptr [ecx + 0x14c], 2",False,80036d38
+alien_data,status,0x150,0x14c,trun_thrownpickup,0043deac,0043e115,"test byte ptr [esi + 0x14c], 3",False,80037678
+alien_data,status,0x150,0x14c,handle_cow_alien,00440074,0044008e,"test byte ptr [eax + 0x14c], 2",False,80039e24
+alien_data,status,0x150,0x14c,tcmd_alien,00440bc8,00441f2b,"and byte ptr [eax + 0x14c], 0xf7",False,800477d8
+alien_data,status,0x150,0x14c,toper_alien,0045b6c8,0045bde5,"test byte ptr [eax + 0x14c], 8",False,80053680
+alien_data,diesound,0x158,0x154,destroy_alien0,0043d224,0043d294,"mov edx, dword ptr [eax + 0x154]",False,800361a0
+alien_data,ambient,0x15c,0x158,arena_aliens,0043bd38,0043be62,"mov dword ptr [eax + 0x158], 0",False,80033e54
+alien_data,ambient,0x15c,0x158,destroy_alien0,0043d224,0043d253,"mov edi, dword ptr [eax + 0x158]",False,80036168
+alien_data,ambient,0x15c,0x158,destroy_alien_quiet,0043d7bc,0043d7e2,"mov eax, dword ptr [ecx + 0x158]",False,80036884
+alien_data,ambient,0x15c,0x158,trun_thrownpickup,0043deac,0043e04b,"mov dword ptr [edi + 0x158], eax",False,800374e0
+alien_data,ambient,0x15c,0x158,tcmd_alien,00440bc8,004428ac,"cmp dword ptr [eax + 0x158], 0",False,80045cfc
+alien_data,ambname,0x160,0x15c,destroy_alien0,0043d224,0043d271,"mov dword ptr [eax + 0x15c], 0",False,80036184
+alien_data,ambname,0x160,0x15c,destroy_alien_quiet,0043d7bc,0043d7fb,"mov dword ptr [ecx + 0x15c], 0",False,800368a0
+alien_data,ambname,0x160,0x15c,trun_thrownpickup,0043deac,0043e011,"mov dword ptr [edi + 0x15c], eax",False,8003749c
+alien_data,ambname,0x160,0x15c,tcmd_alien,00440bc8,004425c0,"mov dword ptr [edx + 0x15c], eax",False,80045af8
+alien_data,wounds,0x164,0x160,destroy_alien0,0043d224,0043d23b,"mov esi, dword ptr [edx + 0x160]",True,8003613c
+alien_data,wounds,0x164,0x160,destroy_alien_quiet,0043d7bc,0043d7cd,"mov edi, dword ptr [edx + 0x160]",True,80036858
+alien_data,wounds,0x164,0x160,tcmd_alien,00440bc8,004455b2,"cmp dword ptr [eax + 0x160], 0",False,80046618
+alien_data,lastpos,0x184,0x180,FALL3D_HandleMissile,00411ee8,00411efa,"lea edi, [edi + 0x180]",True,800ea1f8
+alien_data,lastpos,0x184,0x180,FALL3D_HandlePickup,0041275c,0041276e,"lea edi, [edi + 0x180]",True,800eb280
+alien_data,lastpos,0x184,0x180,arena_aliens,0043bd38,0043be51,"lea edi, [edi + 0x180]",False,80033ef0
+alien_data,lastpos,0x184,0x180,tmove_aliens,0043c7dc,0043c8ee,fsub dword ptr [edx + 0x180],False,800353a4
+alien_data,lastpos,0x184,0x180,trun_thrownpickup,0043deac,0043e0c4,fsub dword ptr [esi + 0x180],False,800375a8
+alien_data,lastpos,0x184,0x180,tcmd_alien,00440bc8,00447eb8,"lea edi, [edi + 0x180]",False,80047188
+alien_data,lastpos,0x184,0x180,toper_alien,0045b6c8,0045c3b8,fsub dword ptr [eax + 0x180],False,800541f0
+alien_data,lastpos,0x184,0x180,gen_blit_alien,0045cca8,0045cd5d,"lea edi, [edi + 0x180]",False,80054fd4
+alien_data,lastpos,0x184,0x180,gen_alien,0045cdec,0045ce88,"lea edi, [edi + 0x180]",False,800551a0
+alien_data,lastpos,0x184,0x180,FALL3D_HandleRadar,00412af8,00412d82,"lea edi, [ebx + 0x180]",False,800ec1b0
+alien_data,moved,0x190,0x18c,tmove_aliens,0043c7dc,0043c900,fstp dword ptr [edx + 0x18c],False,800353dc
+alien_data,moved,0x190,0x18c,destroy_alien0,0043d224,0043d593,fadd dword ptr [eax + 0x18c],False,80036404
+alien_data,bbox,0x19c,0x198,setup_alien_draw,0043b65c,0043b69a,fstp dword ptr [esi + 0x198],True,8003370c
+alien_data,bbox,0x19c,0x198,tinertia_alien,0045e810,0045e8a2,fsub dword ptr [esi + 0x198],False,8003d87c
+alien_data,bbox,0x19c,0x198,tcmd_alien,00440bc8,0044bce8,"lea esi, [esi + 0x198]",False,800496bc
+alien_data,bbox,0x19c,0x198,Alien_CheckTouchDamage,0045cf60,0045cf89,"lea esi, [esi + 0x198]",False,80055304
+alien_data,bbox,0x19c,0x198,FALL3D_HandlePlayer,00413158,004132d0,fstp dword ptr [ecx + 0x198],False,800ecccc
+alien_data,refs,0x1b4,0x1b0,tcmd_alien,00440bc8,00445619,"lea esi, [esi + 0x1b0]",False,8004c8cc
+alien_data,hitloc,0x214,0x210,tmove_bullet,00462708,00462b2b,"lea edi, [edi + 0x210]",False,8005bb80
+alien_data,hitob,0x220,0x21c,tmove_bullet,00462708,00462d37,"mov byte ptr [ecx + 0x21c], al",False,8005bb50
+alien_data,hittype,0x221,0x21d,Alien_CheckTouchDamage,0045cf60,0045d0b1,"mov byte ptr [eax + 0x21d], 0xfc",False,80055480
+alien_data,hittype,0x221,0x21d,tmove_bullet,00462708,00462d20,"mov byte ptr [ecx + 0x21d], al",False,8005bb5c
+alien_data,wasshot,0x222,0x21e,tcmd_alien,00440bc8,00444ae2,"mov byte ptr [eax + 0x21e], 0",False,80046438
+alien_data,wasshot,0x222,0x21e,Alien_CheckTouchDamage,0045cf60,0045d0a7,"mov byte ptr [eax + 0x21e], 0xfd",False,80055478
+alien_data,wasshot,0x222,0x21e,tmove_bullet,00462708,00462b18,"cmp byte ptr [eax + 0x21e], 0",False,8005bb30
+alien_data,hitcolor,0x223,0x21f,tcmd_alien,00440bc8,0044229a,"mov byte ptr [eax + 0x21f], 1",False,80045938
+alien_data,hitcolor,0x223,0x21f,tmove_bullet,00462708,00462d8b,"mov al, byte ptr [edx + 0x21f]",False,8005bca0
+alien_data,hitpoly,0x224,0x220,tmove_bullet,00462708,00462b43,"mov dword ptr [edx + 0x220], eax",False,8005bb98
+alien_data,hitvpn,0x228,0x224,tcmd_alien,00440bc8,004514fd,push dword ptr [eax + 0x224],False,8004bb80
+alien_data,hitvpn,0x228,0x224,Alien_CheckTouchDamage,0045cf60,0045d0c1,fstp dword ptr [eax + 0x224],False,8005548c
+alien_data,hitvpn,0x228,0x224,tmove_bullet,00462708,00462b56,fstp dword ptr [edx + 0x224],False,8005bba8
+alien_data,hitvpnz,0x22c,0x228,Alien_CheckTouchDamage,0045cf60,0045d0d3,fstp dword ptr [eax + 0x228],False,80055498
+alien_data,hitvpnz,0x22c,0x228,tmove_bullet,00462708,00462b5f,"mov dword ptr [edx + 0x228], ecx",False,8005bbb4
+alien_data,pausetime,0x230,0x22c,tcmd_alien,00440bc8,00440c63,fcomp dword ptr [eax + 0x22c],False,80044a78
+alien_data,pauseloc,0x234,0x230,tcmd_alien,00440bc8,00440ca8,"mov eax, dword ptr [eax + 0x230]",False,80044ab8
+alien_data,gosubcnt,0x24c,0x248,tcmd_alien,00440bc8,00441590,"cmp dword ptr [eax + 0x248], 4",False,80046314
+alien_data,timers,0x270,0x26c,tcmd_alien,00440bc8,00441625,"mov word ptr [eax + 0x26c], 0",False,80046adc
+alien_data,gluer1,0x27a,0x276,trun_pickup,0043daf4,0043dbac,"mov byte ptr [eax + 0x276], 0",False,80036e28
+alien_data,gluer1,0x27a,0x276,tcmd_alien,00440bc8,004507c3,"mov byte ptr [eax + 0x276], dl",False,8004aa3c
+alien_data,gluer1,0x27a,0x276,toper_alien,0045b6c8,0045c14d,"mov al, byte ptr [eax + 0x276]",False,80053c48
+alien_data,gluer2,0x27b,0x277,trun_pickup,0043daf4,0043dbb9,"mov byte ptr [eax + 0x277], 0",False,80036e34
+alien_data,gluer2,0x27b,0x277,tcmd_alien,00440bc8,004507da,"mov byte ptr [eax + 0x277], dl",False,8004aa50
+alien_data,gluer2,0x27b,0x277,toper_alien,0045b6c8,0045c16d,"mov al, byte ptr [eax + 0x277]",False,80053c88
+alien_data,gluealien,0x27c,0x278,trun_pickup,0043daf4,0043dbc6,"mov dword ptr [eax + 0x278], ecx",False,80036e40
+alien_data,gluealien,0x27c,0x278,tcmd_alien,00440bc8,004508a6,"mov dword ptr [edx + 0x278], eax",False,8004aac0
+alien_data,gluealien,0x27c,0x278,toper_alien,0045b6c8,0045c118,"mov eax, dword ptr [eax + 0x278]",False,80053c18
+alien_data,push,0x298,0x294,tpath_alien,0043c258,0043c75b,fadd dword ptr [edx + 0x294],False,800350b0
+alien_data,push,0x298,0x294,trun_pickup,0043daf4,0043dcae,fadd dword ptr [ecx + 0x294],False,80036fe4
+alien_data,push,0x298,0x294,tinertia_alien,0045e810,0045e936,fadd dword ptr [esi + 0x294],False,8003da18
+alien_data,push,0x298,0x294,tcmd_alien,00440bc8,00449ec5,fadd dword ptr [eax + 0x294],False,80047ddc
+alien_data,push,0x298,0x294,toper_alien,0045b6c8,0045ba13,fadd dword ptr [eax + 0x294],False,800530ec
+alien_data,stuckcnt,0x2a4,0x2a0,tcmd_alien,00440bc8,00441ee6,"mov byte ptr [eax + 0x2a0], 0",False,80045898
+alien_data,stuckcnt,0x2a4,0x2a0,toper_alien,0045b6c8,0045be11,inc byte ptr [eax + 0x2a0],False,800536f8
+alien_data,stuckdcnt,0x2a5,0x2a1,tcmd_alien,00440bc8,00441ef0,"mov byte ptr [eax + 0x2a1], 0",False,8004abc8
+alien_data,orighitpts,0x2a6,0x2a2,tcmd_alien,00440bc8,00442284,"mov word ptr [eax + 0x2a2], dx",False,80045920
+alien_data,stuckdiff,0x2a8,0x2a4,tcmd_alien,00440bc8,00441f22,fstp dword ptr [eax + 0x2a4],False,8004abd4
+alien_data,standface,0x2b4,0x2b0,tinertia_alien,0045e810,0045e919,"mov eax, dword ptr [esi + 0x2b0]",False,8003d9f0
+alien_data,standface,0x2b4,0x2b0,toper_alien,0045b6c8,0045c457,"cmp dword ptr [eax + 0x2b0], 0",False,80054390
+alien_data,standplane,0x2b8,0x2b4,tinertia_alien,0045e810,0045ea36,"lea eax, [esi + 0x2b4]",False,8003de1c
+alien_data,buddy,0x2bc,0x2b8,tcmd_alien,00440bc8,0044b3ba,"cmp dword ptr [eax + 0x2b8], 0",False,80048c48
+alien_data,newarena,0x2c0,0x2bc,change_alien_arena,0043ca00,0043ca0d,"cmp eax, dword ptr [edx + 0x2bc]",True,800355b0
+alien_data,newarena,0x2c0,0x2bc,tmove_aliens,0043c7dc,0043c85d,"cmp dword ptr [edx + 0x2bc], 0",False,80035258
+alien_data,newarena,0x2c0,0x2bc,handle_door_alien,0043cc68,0043cc8e,"mov dword ptr [ecx + 0x2bc], eax",False,8003578c
+alien_data,newarena,0x2c0,0x2bc,tinertia_alien,0045e810,0045eb4a,"cmp dword ptr [esi + 0x2bc], 0",False,8003df7c
+alien_data,newarena,0x2c0,0x2bc,tcmd_alien,00440bc8,004527d1,"mov dword ptr [eax + 0x2bc], edx",False,8004cd6c
+alien_data,touchscale,0x2c4,0x2c0,setup_alien_defaults,0043bc20,0043bc7c,"mov dword ptr [eax + 0x2c0], 0x3f800000",True,80033c60
+alien_data,touchscale,0x2c4,0x2c0,tcmd_alien,00440bc8,0044bcfa,push dword ptr [eax + 0x2c0],False,80049704
+alien_data,touchscale,0x2c4,0x2c0,Alien_CheckTouchDamage,0045cf60,0045cf98,push dword ptr [eax + 0x2c0],False,8005534c
+alien_data,hitrange,0x2c8,0x2c4,setup_alien_defaults,0043bc20,0043bc86,"mov dword ptr [eax + 0x2c4], 0x447a0000",True,80033c6c
+alien_data,objhideflags,0x2cc,0x2c8,setup_alien_draw,0043b65c,0043b7d0,"mov ebx, dword ptr [esi + 0x2c8]",False,80033734
+alien_data,objhideflags,0x2cc,0x2c8,arena_aliens,0043bd38,0043c0ea,"or dword ptr [edx + 0x2c8], eax",False,800340b4
+alien_data,objhideflags,0x2cc,0x2c8,handle_door_alien,0043cc68,0043cdd3,"mov edi, dword ptr [ecx + 0x2c8]",False,80035a7c
+alien_data,objhideflags,0x2cc,0x2c8,destroy_alien0,0043d224,0043d539,"test dword ptr [edx + 0x2c8], eax",False,80036380
+alien_data,objhideflags,0x2cc,0x2c8,tcmd_alien,00440bc8,00447fff,"or dword ptr [eax + 0x2c8], edx",False,80047278
+alien_data,objhideflags,0x2cc,0x2c8,ALIEN_BlowPartOff,0045c510,0045c5b0,"or dword ptr [eax + 0x2c8], edx",False,800544fc
+alien_data,objhideflags,0x2cc,0x2c8,Alien_CheckTouchDamage,0045cf60,0045cff0,"test dword ptr [eax + 0x2c8], edx",False,800553b0
+alien_data,objhideflags,0x2cc,0x2c8,BulletMoveHome,00463028,00463075,"mov edi, dword ptr [eax + 0x2c8]",False,8005c2ac
+alien_data,objphideflags,0x2d0,0x2cc,tcmd_alien,00440bc8,004480ed,"test dword ptr [eax + 0x2cc], edx",False,80047354
+alien_data,objphideflags,0x2d0,0x2cc,ALIEN_BlowPartOff,0045c510,0045c5c3,"or dword ptr [eax + 0x2cc], edx",False,8005450c
+alien_data,lines,0x2d4,0x2d0,tcmd_alien,00440bc8,00459ca1,"mov byte ptr [eax + 0x2d0], 1",False,80050090
+arena_struct,matlkup,0x20,0x20,free_arena,0041e53c,0041e541,"mov edx, dword ptr [eax + 0x20]",True,8001c388
+arena_struct,matlkup,0x20,0x20,traversal_load,0041b0c0,0041b30b,"mov edx, dword ptr [eax + 0x20]",False,800186b8
+arena_struct,matlkup,0x20,0x20,CHUNK_CreateStreamer,0040741c,00407543,"mov dword ptr [esi + 0x20], edx",False,8002f3dc
+arena_struct,matlkup,0x20,0x20,arena_aliens,0043bd38,0043bdc7,fld dword ptr [edx + 0x20],False,8003420c
+arena_struct,matlkup,0x20,0x20,tcmd_alien,00440bc8,00444fdd,"mov eax, dword ptr [eax + 0x20]",False,8004650c
+arena_struct,matlkup,0x20,0x20,bsp_set_vis,0040c694,0040c6c0,"mov esi, dword ptr [edx + 0x20]",False,800616bc
+arena_struct,matlkup,0x20,0x20,BSP_RegisterHit,0040d560,0040d581,"mov eax, dword ptr [edx + 0x20]",False,80063880
+arena_struct,matlkup,0x20,0x20,FAN_CheckConveyors,00413c80,00413ca8,"mov edx, dword ptr [ecx + 0x20]",False,80064ef8
+arena_struct,matlkup,0x20,0x20,FAN_FaceIsConveyor,004141bc,004141f0,"mov eax, dword ptr [ecx + 0x20]",False,800659e4
+arena_struct,matlkup,0x20,0x20,FAN_HandleFans,00414230,004142a0,fsub dword ptr [ecx + 0x20],False,80065ca4
+arena_struct,matnames,0x1c,0x1c,traversal_load,0041b0c0,0041b2c3,"add eax, dword ptr [eax + 0x1c]",False,80017f2c
+arena_struct,matnames,0x1c,0x1c,check_connect,0041c550,0041c5bc,fcomp dword ptr [edx + 0x1c],False,8001952c
+arena_struct,matnames,0x1c,0x1c,arena_aliens,0043bd38,0043bd9a,fld dword ptr [edx + 0x1c],False,800341f8
+arena_struct,matnames,0x1c,0x1c,tcmd_alien,00440bc8,00444fc0,"cmp edx, dword ptr [eax + 0x1c]",False,800464e8
+arena_struct,matnames,0x1c,0x1c,FAN_HandleFans,00414230,00414499,fadd dword ptr [edx + 0x1c],False,80065c24
+arena_struct,nmats,0x18,0x18,traversal_load,0041b0c0,0041b2f9,"mov edx, dword ptr [eax + 0x18]",False,80018274
+arena_struct,nmats,0x18,0x18,check_connect,0041c550,0041c8ac,fcomp dword ptr [edx + 0x18],False,8001960c
+arena_struct,nmats,0x18,0x18,arena_aliens,0043bd38,0043be4e,"mov dword ptr [edx + 0x18], eax",False,80033ee8
+arena_struct,nmats,0x18,0x18,tmove_aliens,0043c7dc,0043c917,fld dword ptr [edx + 0x18],False,80035420
+arena_struct,nmats,0x18,0x18,tinertia_alien,0045e810,0045e8cc,fsub dword ptr [esi + 0x18],False,8003d8cc
+arena_struct,nmats,0x18,0x18,tcmd_alien,00440bc8,00441323,fld dword ptr [eax + 0x18],False,80044a54
+arena_struct,nmats,0x18,0x18,FAN_CheckConveyors,00413c80,00413cbe,fmul dword ptr [eax + 0x18],False,80064e10
+arena_struct,nmats,0x18,0x18,FAN_HandleFans,00414230,0041424e,fcomp dword ptr [ecx + 0x18],False,80065bb0
+arena_struct,verts,0x24,0x24,force_teleport,0041bce4,0041bd5c,"cmp dword ptr [eax + 0x24], 0",False,800189a4
+arena_struct,verts,0x24,0x24,CHUNK_CheckMoveAndChangeArenas,00407e2c,00407e45,"mov ecx, dword ptr [esi + 0x24]",False,80030964
+arena_struct,verts,0x24,0x24,tcmd_alien,00440bc8,0044ae10,push dword ptr [eax + 0x24],False,80048874
+arena_struct,verts,0x24,0x24,FAN_HandleFans,00414230,004142c3,fsub dword ptr [ecx + 0x24],False,80065bbc
+arena_struct,tris,0x28,0x28,CHUNK_CreateStreamer,0040741c,00407538,"mov dword ptr [esi + 0x28], edx",False,8002f3cc
+arena_struct,tris,0x28,0x28,CHUNK_CheckMoveAndChangeArenas,00407e2c,00407e4f,"mov ecx, dword ptr [esi + 0x28]",False,80030978
+arena_struct,tris,0x28,0x28,tcmd_alien,00440bc8,0044a234,fld dword ptr [eax + 0x28],False,80047140
+arena_struct,tris,0x28,0x28,BSP_RegisterHit,0040d560,0040d5c6,"mov ecx, dword ptr [ecx + 0x28]",False,800638dc
+arena_struct,tris,0x28,0x28,FAN_HandleFans,00414230,004142e3,fld dword ptr [ecx + 0x28],False,80065c30
+arena_struct,nodes,0x2c,0x2c,CHUNK_CheckMoveAndChangeArenas,00407e2c,00407e4c,"mov ebx, dword ptr [esi + 0x2c]",False,80030974
+arena_struct,nodes,0x2c,0x2c,tcmd_alien,00440bc8,0044a243,fld dword ptr [eax + 0x2c],False,8004714c
+arena_struct,nhot,0x38,0x38,check_connect,0041c550,0041c55e,"mov esi, dword ptr [eax + 0x38]",True,800194c0
+arena_struct,nhot,0x38,0x38,arena_aliens,0043bd38,0043bd46,"mov eax, dword ptr [eax + 0x38]",True,80033d68
+arena_struct,nhot,0x38,0x38,activate_arena,00419d00,00419e74,"mov edi, dword ptr [eax + 0x38]",False,80016648
+arena_struct,nhot,0x38,0x38,traversal_load,0041b0c0,0041b568,"mov dword ptr [ebx + 0x38], ecx",False,80018368
+arena_struct,nhot,0x38,0x38,force_teleport,0041bce4,0041be1a,"mov ebx, dword ptr [ecx + 0x38]",False,800189fc
+arena_struct,nhot,0x38,0x38,tcmd_alien,00440bc8,00443020,fstp dword ptr [eax + 0x38],False,80047fa8
+arena_struct,nhot,0x38,0x38,FAN_HandleFans,00414230,00414388,fld dword ptr [ecx + 0x38],False,80065aa0
+arena_struct,hotlist,0x3c,0x3c,check_connect,0041c550,0041c561,"mov edx, dword ptr [eax + 0x3c]",True,800194bc
+arena_struct,hotlist,0x3c,0x3c,activate_arena,00419d00,00419e88,"mov edx, dword ptr [edx + 0x3c]",False,8001665c
+arena_struct,hotlist,0x3c,0x3c,traversal_load,0041b0c0,0041b56e,"mov dword ptr [ebx + 0x3c], eax",False,8001835c
+arena_struct,hotlist,0x3c,0x3c,force_teleport,0041bce4,0041be17,"mov eax, dword ptr [eax + 0x3c]",False,80018a00
+arena_struct,hotlist,0x3c,0x3c,CHUNK_CreateStreamer,0040741c,0040752b,"mov dword ptr [esi + 0x3c], 0x3f800000",False,8002f3c8
+arena_struct,hotlist,0x3c,0x3c,arena_aliens,0043bd38,0043bd4f,"mov ebx, dword ptr [ebx + 0x3c]",False,80033d64
+arena_struct,hotlist,0x3c,0x3c,tcmd_alien,00440bc8,00443093,fstp dword ptr [eax + 0x3c],False,80047d0c
+arena_struct,hotlist,0x3c,0x3c,FAN_HandleFans,00414230,00414394,fld dword ptr [ecx + 0x3c],False,80065acc
+arena_struct,palette,0x40,0x40,activate_arena,00419d00,00419d7e,"cmp dword ptr [eax + 0x40], 0",False,8001655c
+arena_struct,palette,0x40,0x40,traversal_load,0041b0c0,0041b549,"mov dword ptr [ebx + 0x40], 0",False,8001833c
+arena_struct,palette,0x40,0x40,CHUNK_CreateStreamer,0040741c,00407596,fst dword ptr [esi + 0x40],False,8002f414
+arena_struct,palette,0x40,0x40,tcmd_alien,00440bc8,00443106,fstp dword ptr [eax + 0x40],False,80045e7c
+arena_struct,palette,0x40,0x40,FAN_HandleFans,00414230,0041424b,fld dword ptr [ecx + 0x40],False,80065cf4
+arena_struct,flags,0x44,0x44,show_arena,0041a11c,0041a18b,"mov ah, byte ptr [edx + 0x44]",False,80016820
+arena_struct,flags,0x44,0x44,traversal_load,0041b0c0,0041b590,"or byte ptr [ebx + 0x44], 3",False,80018398
+arena_struct,flags,0x44,0x44,force_teleport,0041bce4,0041bd38,"mov dl, byte ptr [eax + 0x44]",False,80018988
+arena_struct,flags,0x44,0x44,CHUNK_CreateStreamer,0040741c,00407505,"lea eax, [esi + 0x44]",False,8002f3e0
+arena_struct,chunk,0x5c,0x5c,CHUNK_ProcessChunkList,00405ea0,00405eaa,"lea edi, [eax + 0x5c]",True,8002dbe0
+arena_struct,chunk,0x5c,0x5c,traversal_load,0041b0c0,0041b51c,"lea eax, [ebx + 0x5c]",False,8001830c
+arena_struct,chunk,0x5c,0x5c,create_ricochet,0041e8f4,0041e937,"cmp edx, dword ptr [ecx + 0x5c]",False,8001c604
+arena_struct,alive_alien,0x68,0x68,change_alien_arena,0043ca00,0043ca19,"mov ebx, dword ptr [eax + 0x68]",False,800355c0
+arena_struct,alive_alien,0x68,0x68,tmove_aliens,0043c7dc,0043c7e7,"mov edx, dword ptr [eax + 0x68]",True,800351c0
+arena_struct,alive_alien,0x68,0x68,activate_arena,00419d00,00419eb5,"mov edx, dword ptr [edx + 0x68]",False,800166d0
+arena_struct,alive_alien,0x68,0x68,arena_aliens,0043bd38,0043bd68,"mov edx, dword ptr [edx + 0x68]",False,80033d88
+arena_struct,alive_alien,0x68,0x68,clear_dead_aliens,0045fc68,0045fca5,"mov eax, dword ptr [ebx + 0x68]",False,80040580
+arena_struct,alive_alien,0x68,0x68,put_free_alien,0045fce0,0045fceb,"mov edx, dword ptr [eax + 0x68]",False,800405e0
+arena_struct,alive_alien,0x68,0x68,get_free_alien,0045fd4c,0045fd95,"mov ebx, dword ptr [esi + 0x68]",False,800407e0
+arena_struct,alive_alien,0x68,0x68,tcmd_alien,00440bc8,00447993,"mov eax, dword ptr [eax + 0x68]",False,8004584c
+arena_struct,alive_alien,0x68,0x68,find_door_alien,0045cb88,0045cba2,"mov eax, dword ptr [eax + 0x68]",False,80054dd0
+arena_struct,bspcolflg,0x6c,0x6c,tcmd_alien,00440bc8,00453891,"mov byte ptr [edx + 0x6c], al",False,80044ad0
+arena_struct,bspcolflg,0x6c,0x6c,BSP_RegisterHit,0040d560,0040d59c,"mov dl, byte ptr [eax + 0x6c]",False,800638b0
+arena_struct,bspvisflg,0x7c,0x7c,CHUNK_CreateStreamer,0040741c,00407579,"mov dword ptr [esi + 0x7c], 0xbf000000",False,8002f430
+arena_struct,bspvisflg,0x7c,0x7c,tcmd_alien,00440bc8,00454304,"mov byte ptr [edx + 0x7c], al",False,8004e010
+arena_struct,bspvisflg,0x7c,0x7c,BSP_RegisterHit,0040d560,0040d616,"mov al, byte ptr [eax + 0x7c]",False,80063940
+arena_struct,bspviscmd,0x8c,0x8c,tcmd_alien,00440bc8,0045431b,"mov dword ptr [edx + 0x8c], eax",False,8004e020
+arena_struct,bspviscmd,0x8c,0x8c,BSP_RegisterHit,0040d560,0040d607,"cmp dword ptr [eax + 0x8c], 0",False,80063930
+arena_struct,bspvisdamage,0xcc,0xcc,tcmd_alien,00440bc8,004518c1,fld dword ptr [eax + 0xcc],False,80047bf0
+arena_struct,bspvisdamage,0xcc,0xcc,BSP_RegisterHit,0040d560,0040d679,"mov ebx, dword ptr [eax + 0xcc]",False,800639d8
+arena_struct,bspvisoff1,0x10c,0x10c,tcmd_alien,00440bc8,00453ab9,"test dword ptr [edx + 0x10c], eax",False,800449d0
+arena_struct,bspvisoff2,0x110,0x110,tcmd_alien,00440bc8,00450940,"mov dword ptr [edx + 0x110], eax",False,8004d9d0
+arena_struct,bspvisoff3,0x114,0x114,tcmd_alien,00440bc8,004418d6,"mov eax, dword ptr [eax + 0x114]",False,8004ab50
+arena_struct,bspvisoff3,0x114,0x114,BSP_RegisterHit,0040d560,0040d5b8,"or dword ptr [ecx + 0x114], edx",False,800638d8
+arena_struct,control,0x118,0x118,tcmd_alien,00440bc8,00441922,"mov word ptr [eax + 0x118], 0xffff",False,80044f34
+arena_struct,fans,0x4d0,0x45e,FAN_GetNewFan,00413a48,00413a67,"mov ecx, dword ptr [edx + 0x45e]",False,800649f4
+arena_struct,fans,0x4d0,0x45e,FAN_Find,00413a10,00413a17,"mov ecx, dword ptr [edx + 0x45e]",True,8006496c
+arena_struct,fans,0x4d0,0x45e,FAN_CheckConveyors,00413c80,00413c85,"mov eax, dword ptr [eax + 0x45e]",True,80064dd8
+arena_struct,fans,0x4d0,0x45e,FAN_FaceIsConveyor,004141bc,004141c3,"mov edx, dword ptr [eax + 0x45e]",True,80065994
+arena_struct,fans,0x4d0,0x45e,FAN_HandleFans,00414230,0041423d,"mov ecx, dword ptr [eax + 0x45e]",True,80065a90
+arena_struct,fans,0x4d0,0x45e,FAN_Check,00413c24,00413c3d,"mov esi, dword ptr [eax + 0x45e]",False,80064d6c
+arena_struct,normalzang,0x4d4,0x462,traversal_load,0041b0c0,0041b57b,fstp dword ptr [ebx + 0x462],False,80018360
+chunk,next,0x0,0x0,CHUNK_GetNewChunk,00405138,0040517e,"mov edx, dword ptr [edx]",False,8002c5a4
+chunk,next,0x0,0x0,CHUNK_ReleaseChunk,00405250,0040527e,"mov edx, dword ptr [ecx]",False,8002c6dc
+chunk,next,0x0,0x0,CHUNK_Setup,004052d4,004054e5,fadd dword ptr [edi],False,8002c808
+chunk,next,0x0,0x0,CHUNK_CreateTriangle,0040564c,00405689,fld dword ptr [esi],False,8002ce30
+chunk,next,0x0,0x0,CHUNK_SetupTempDebris,00405b44,00405bc6,fmul dword ptr [ecx],False,8002d668
+chunk,next,0x0,0x0,CHUNK_ProcessChunkList,00405ea0,00405ec5,"mov edx, dword ptr [ecx]",False,8002dc40
+chunk,next,0x0,0x0,CHUNK_CreateSmoke,00406070,004060d4,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002ddbc
+chunk,next,0x0,0x0,CHUNK_Process,004061d8,0040620a,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002df40
+chunk,next,0x0,0x0,CHUNK_CreateBubble,00406434,0040650e,"mov eax, dword ptr [esi]",False,8002e638
+chunk,next,0x0,0x0,CHUNK_CreateWound,004067b8,00406885,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002eae0
+chunk,next,0x0,0x0,CHUNK_ProcessWound,0040690c,00406954,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002ec28
+chunk,next,0x0,0x0,CHUNK_CreateSlime,00406b3c,00406b80,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002ef0c
+chunk,next,0x0,0x0,CHUNK_DestroyDebris,00406ccc,00406d49,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002f12c
+chunk,next,0x0,0x0,CHUNK_CreateStreamer,0040741c,00407541,"mov edx, dword ptr [eax]",False,8002f3d4
+chunk,next,0x0,0x0,CHUNK_SpawnStreamer,004075e4,00407663,"movsd dword ptr es:[edi], dword ptr [esi]",False,8002f4ec
+chunk,next,0x0,0x0,CHUNK_RunStreamerStart,00407774,0040782a,fmul dword ptr [eax],False,8002f870
+chunk,next,0x0,0x0,CHUNK_RunStreamer,00407974,00407a07,"mov ebx, dword ptr [ecx]",False,8002fe00
+chunk,prev,0x4,0x4,CHUNK_GetNewChunk,00405138,004051be,"mov eax, dword ptr [edx + 4]",False,8002c5ec
+chunk,prev,0x4,0x4,CHUNK_ReleaseChunk,00405250,00405280,"mov eax, dword ptr [ecx + 4]",False,8002c6e0
+chunk,prev,0x4,0x4,CHUNK_Setup,004052d4,00405500,fadd dword ptr [edi + 4],False,8002cafc
+chunk,prev,0x4,0x4,CHUNK_CreateTriangle,0040564c,0040569c,fld dword ptr [esi + 4],False,8002ce48
+chunk,prev,0x4,0x4,CHUNK_SetupTempDebris,00405b44,00405bc0,fmul dword ptr [ecx + 4],False,8002d6a0
+chunk,prev,0x4,0x4,CHUNK_ProcessChunkList,00405ea0,00405f24,"mov edx, dword ptr [ecx + 4]",False,8002dc44
+chunk,prev,0x4,0x4,CHUNK_CreateSmoke,00406070,004060ec,fld dword ptr [eax + 4],False,8002ddc0
+chunk,prev,0x4,0x4,CHUNK_Process,004061d8,0040629e,fld dword ptr [edx + 4],False,8002df44
+chunk,prev,0x4,0x4,CHUNK_CreateBubble,00406434,00406513,"mov eax, dword ptr [esi + 4]",False,8002e644
+chunk,prev,0x4,0x4,CHUNK_CreateWound,004067b8,004068ad,fld dword ptr [eax + 4],False,8002eae4
+chunk,prev,0x4,0x4,CHUNK_CreateSlime,00406b3c,00406c03,fld dword ptr [eax + 4],False,8002ef20
+chunk,prev,0x4,0x4,CHUNK_CreateStreamer,0040741c,0040754c,"mov edx, dword ptr [eax + 4]",False,8002f3e4
+chunk,prev,0x4,0x4,CHUNK_RunStreamerStart,00407774,00407821,fmul dword ptr [eax + 4],False,8002f8ac
+chunk,prev,0x4,0x4,CHUNK_RunStreamer,00407974,00407bcb,fld dword ptr [edx + 4],False,8002fe38
+chunk,arena,0x8,0x8,CHUNK_SpawnStreamer,004075e4,004075f1,"mov eax, dword ptr [eax + 8]",True,8002f490
+chunk,arena,0x8,0x8,CHUNK_CheckMoveAndChangeArenas,00407e2c,00407e3f,"mov esi, dword ptr [eax + 8]",True,8003095c
+chunk,arena,0x8,0x8,CHUNK_GetNewChunk,00405138,00405151,"mov esi, dword ptr [eax + 8]",False,8002c56c
+chunk,arena,0x8,0x8,CHUNK_Setup,004052d4,0040551c,fadd dword ptr [edi + 8],False,8002cb34
+chunk,arena,0x8,0x8,CHUNK_CreateTriangle,0040564c,004056aa,fld dword ptr [esi + 8],False,8002ce64
+chunk,arena,0x8,0x8,CHUNK_SetupTempDebris,00405b44,00405bcd,fmul dword ptr [ecx + 8],False,8002d6e4
+chunk,arena,0x8,0x8,CHUNK_ProcessChunkList,00405ea0,00405f6f,"mov dword ptr [ecx + 8], edx",False,8002dca8
+chunk,arena,0x8,0x8,CHUNK_CreateSmoke,00406070,004060f8,fld dword ptr [eax + 8],False,8002ddc4
+chunk,arena,0x8,0x8,CHUNK_Process,004061d8,004062b1,fld dword ptr [edx + 8],False,8002df48
+chunk,arena,0x8,0x8,CHUNK_CreateBubble,00406434,00406519,fld dword ptr [esi + 8],False,8002e650
+chunk,arena,0x8,0x8,CHUNK_CreateWound,004067b8,004068b9,fld dword ptr [eax + 8],False,8002eae8
+chunk,arena,0x8,0x8,CHUNK_CreateSlime,00406b3c,00406c12,fld dword ptr [eax + 8],False,8002ef24
+chunk,arena,0x8,0x8,CHUNK_CreateStreamer,0040741c,00407558,fld dword ptr [eax + 8],False,8002f3f4
+chunk,arena,0x8,0x8,CHUNK_RunStreamerStart,00407774,00407834,fmul dword ptr [eax + 8],False,8002f8f4
+chunk,arena,0x8,0x8,CHUNK_RunStreamer,00407974,004079f7,"mov ecx, dword ptr [esi + 8]",False,8002fe7c
+chunk,runme,0xc,0xc,CHUNK_Setup,004052d4,004055f9,"mov dword ptr [esi + 0xc], 0x4061d8",False,8002ccf8
+chunk,runme,0xc,0xc,CHUNK_CreateTriangle,0040564c,004058d8,"mov dword ptr [ecx + 0xc], 0x4061d8",False,8002d1a0
+chunk,runme,0xc,0xc,CHUNK_SetupDebris,00405900,00405a76,"mov dword ptr [esi + 0xc], 0x4061d8",False,8002d558
+chunk,runme,0xc,0xc,CHUNK_SetupTempDebris,00405b44,00405b5d,"mov eax, dword ptr [edx + 0xc]",False,8002d5c0
+chunk,runme,0xc,0xc,CHUNK_ProcessChunkList,00405ea0,00405ebc,call dword ptr [ecx + 0xc],False,8002dbf0
+chunk,runme,0xc,0xc,CHUNK_CreateSmoke,00406070,0040610f,"mov dword ptr [eax + 0xc], 0x4061d8",False,8002ddc8
+chunk,runme,0xc,0xc,CHUNK_CreateBubble,00406434,00406537,"mov dword ptr [ecx + 0xc], 0x406590",False,8002e690
+chunk,runme,0xc,0xc,CHUNK_CreateWound,004067b8,004068d0,"mov dword ptr [eax + 0xc], 0x40690c",False,8002eaec
+chunk,runme,0xc,0xc,CHUNK_CreateSlime,00406b3c,00406bc0,"mov dword ptr [eax + 0xc], 0x4061d8",False,8002ef28
+chunk,runme,0xc,0xc,CHUNK_DestroyDebris,00406ccc,00406d7b,"mov dword ptr [edx + 0xc], 0x4061d8",False,8002f138
+chunk,runme,0xc,0xc,CHUNK_CreateStreamer,0040741c,00407508,"mov dword ptr [esi + 0xc], 0x407774",False,8002f3a4
+chunk,runme,0xc,0xc,CHUNK_SpawnStreamer,004075e4,00407648,"mov eax, dword ptr [ebx + 0xc]",False,8002f4d4
+chunk,runme,0xc,0xc,CHUNK_RunStreamerStart,00407774,004078cb,"mov dword ptr [esi + 0xc], 0x407974",False,8002fb98
+chunk,drawme,0x10,0x10,CHUNK_Setup,004052d4,00405600,"mov dword ptr [esi + 0x10], 0x406e24",False,8002cd04
+chunk,drawme,0x10,0x10,CHUNK_CreateTriangle,0040564c,004058e2,"mov dword ptr [ecx + 0x10], 0x406e24",False,8002d1b0
+chunk,drawme,0x10,0x10,CHUNK_SetupDebris,00405900,00405949,push dword ptr [edx + 0x10],False,8002d27c
+chunk,drawme,0x10,0x10,CHUNK_SetupTempDebris,00405b44,00405b60,"mov eax, dword ptr [eax + 0x10]",False,8002d624
+chunk,drawme,0x10,0x10,CHUNK_CreateSmoke,00406070,00406116,"mov dword ptr [eax + 0x10], 0x407048",False,8002de44
+chunk,drawme,0x10,0x10,CHUNK_Process,004061d8,0040627d,"cmp dword ptr [eax + 0x10], 0x407394",False,8002df00
+chunk,drawme,0x10,0x10,CHUNK_CreateBubble,00406434,0040653e,"mov dword ptr [ecx + 0x10], 0x407048",False,8002e69c
+chunk,drawme,0x10,0x10,CHUNK_CreateWound,004067b8,004068d7,"mov dword ptr [eax + 0x10], 0x407048",False,8002eb78
+chunk,drawme,0x10,0x10,CHUNK_CreateSlime,00406b3c,00406bc7,"mov dword ptr [eax + 0x10], 0x407048",False,8002efa0
+chunk,drawme,0x10,0x10,CHUNK_DestroyDebris,00406ccc,00406d82,"mov dword ptr [edx + 0x10], 0x407048",False,8002f1e4
+chunk,drawme,0x10,0x10,CHUNK_CreateStreamer,0040741c,00407511,"mov dword ptr [esi + 0x10], 0x407e0c",False,8002f3b4
+chunk,drawme,0x10,0x10,CHUNK_SpawnStreamer,004075e4,00407654,"mov eax, dword ptr [ebx + 0x10]",False,8002f4e0
+chunk,mat,0x14,0x14,CHUNK_SetupTempDebris,00405b44,00405b87,"lea eax, [esi + 0x14]",True,8002d5c8
+chunk,mat,0x14,0x14,CHUNK_Setup,004052d4,004054b2,"lea eax, [esi + 0x14]",False,8002cac0
+chunk,mat,0x14,0x14,CHUNK_CreateTriangle,0040564c,00405812,"lea eax, [ecx + 0x14]",False,8002cff8
+chunk,mat,0x14,0x14,CHUNK_SetupDebris,00405900,00405946,push dword ptr [edx + 0x14],False,8002d288
+chunk,mat,0x14,0x14,CHUNK_CreateSmoke,00406070,004060a4,"lea esi, [eax + 0x14]",False,8002ddb8
+chunk,mat,0x14,0x14,CHUNK_CreateBubble,00406434,004064de,"lea eax, [ecx + 0x14]",False,8002e634
+chunk,mat,0x14,0x14,CHUNK_CreateStreamer,0040741c,004074c0,"lea edi, [esi + 0x14]",False,8002f3d0
+chunk,dmat,0x44,0x44,CHUNK_CreateSlime,00406b3c,00406b9a,"mov dword ptr [eax + 0x44], 0x3f800000",False,8002ef5c
+chunk,dmat,0x44,0x44,CHUNK_CreateStreamer,0040741c,00407505,"lea eax, [esi + 0x44]",False,8002f3e0
+chunk,dmat,0x44,0x44,CHUNK_RunStreamerStart,00407774,004077f2,fadd dword ptr [esi + 0x44],False,8002f778
+chunk,bbox,0x74,0x74,CHUNK_SetupTempDebris,00405b44,00405b8e,fstp dword ptr [esi + 0x74],True,8002d5f4
+chunk,bbox,0x74,0x74,CHUNK_Setup,004052d4,004053d4,fstp dword ptr [esi + 0x74],False,8002c9f4
+chunk,bbox,0x74,0x74,CHUNK_CreateTriangle,0040564c,00405770,"mov dword ptr [eax + 0x74], edx",False,8002cf40
+chunk,bbox,0x74,0x74,CHUNK_SetupDebris,00405900,0040591d,"mov dword ptr [eax + 0x74], 0x3f000000",False,8002d24c
+chunk,bbox,0x74,0x74,CHUNK_CreateSmoke,00406070,00406140,"mov dword ptr [eax + 0x74], edx",False,8002de28
+chunk,bbox,0x74,0x74,CHUNK_CreateBubble,00406434,00406569,"mov dword ptr [ecx + 0x74], eax",False,8002e680
+chunk,bbox,0x74,0x74,CHUNK_CreateWound,004067b8,004068ea,"mov dword ptr [eax + 0x74], edx",False,8002eb5c
+chunk,bbox,0x74,0x74,CHUNK_CreateSlime,00406b3c,00406bd7,"mov dword ptr [eax + 0x74], edx",False,8002ef84
+chunk,bbox,0x74,0x74,CHUNK_DestroyDebris,00406ccc,00406d73,"lea edi, [edx + 0x74]",False,8002f190
+chunk,bbox,0x74,0x74,CHUNK_CreateStreamer,0040741c,004075bf,"mov dword ptr [esi + 0x74], edx",False,8002f438
+chunk,bbox,0x74,0x74,CHUNK_SpawnStreamer,004075e4,004076d0,"lea esi, [ebx + 0x74]",False,8002f580
+chunk,flags,0x238,0x186,CHUNK_ReleaseChunk,00405250,00405258,"test byte ptr [eax + 0x186], 4",True,8002c69c
+chunk,flags,0x238,0x186,CHUNK_SetupTempDebris,00405b44,00405b63,"mov dword ptr [esi + 0x186], 2",True,8002d5d0
+chunk,flags,0x238,0x186,CHUNK_GetNewChunk,00405138,004051ef,"mov dword ptr [edx + 0x186], 0",False,8002c668
+chunk,flags,0x238,0x186,CHUNK_SetupDebris,00405900,0040597a,"mov dword ptr [esi + 0x186], eax",False,8002d2dc
+chunk,flags,0x238,0x186,CHUNK_Process,004061d8,00406286,"test byte ptr [eax + 0x186], 1",False,8002e084
+chunk,flags,0x238,0x186,CHUNK_CreateStreamer,0040741c,00407445,"mov dword ptr [eax + 0x186], 0",False,8002f320
+chunk,flags,0x238,0x186,CHUNK_SpawnStreamer,004075e4,00407612,"mov dword ptr [eax + 0x186], 0",False,8002f4b4
+chunk,spd,0x23c,0x18a,CHUNK_RunStreamer,00407974,00407981,fld dword ptr [esi + 0x18a],True,8002fd04
+chunk,spd,0x23c,0x18a,CHUNK_Setup,004052d4,00405538,fstp dword ptr [esi + 0x18a],False,8002cb8c
+chunk,spd,0x23c,0x18a,CHUNK_SetupDebris,00405900,0040599c,fstp dword ptr [esi + 0x18a],False,8002d2e8
+chunk,spd,0x23c,0x18a,CHUNK_SetupTempDebris,00405b44,00405c7e,fstp dword ptr [esi + 0x18a],False,8002d9ac
+chunk,spd,0x23c,0x18a,CHUNK_CreateSmoke,00406070,0040616d,"mov dword ptr [eax + 0x18a], edx",False,8002de50
+chunk,spd,0x23c,0x18a,CHUNK_Process,004061d8,00406217,fld dword ptr [eax + 0x18a],False,8002df80
+chunk,spd,0x23c,0x18a,CHUNK_CreateBubble,00406434,0040655a,"mov dword ptr [ecx + 0x18a], eax",False,8002e65c
+chunk,spd,0x23c,0x18a,CHUNK_ProcessBubble,00406590,004065a9,fld dword ptr [esi + 0x18a],False,8002e760
+chunk,spd,0x23c,0x18a,CHUNK_CreateSlime,00406b3c,00406bfa,fstp dword ptr [eax + 0x18a],False,8002efb8
+chunk,spd,0x23c,0x18a,CHUNK_DestroyDebris,00406ccc,00406deb,fstp dword ptr [edx + 0x18a],False,8002f1f4
+chunk,spd,0x23c,0x18a,CHUNK_CreateStreamer,0040741c,004075ae,"mov dword ptr [esi + 0x18a], eax",False,8002f404
+chunk,spd,0x23c,0x18a,CHUNK_SpawnStreamer,004075e4,0040768f,"lea esi, [ebx + 0x18a]",False,8002f550
+chunk,spd,0x23c,0x18a,CHUNK_RunStreamerStart,00407774,00407892,fstp dword ptr [esi + 0x18a],False,8002fb28
+chunk,life,0x248,0x196,CHUNK_ProcessWound,0040690c,0040691f,"mov edx, dword ptr [ecx + 0x196]",True,8002ebbc
+chunk,life,0x248,0x196,CHUNK_DestroyDebris,00406ccc,00406ceb,"mov edx, dword ptr [ebx + 0x196]",True,8002f100
+chunk,life,0x248,0x196,CHUNK_Setup,004052d4,004055eb,"mov dword ptr [esi + 0x196], eax",False,8002cc94
+chunk,life,0x248,0x196,CHUNK_SetupDebris,00405900,00405a56,"mov dword ptr [esi + 0x196], eax",False,8002d50c
+chunk,life,0x248,0x196,CHUNK_SetupTempDebris,00405b44,00405d53,"mov dword ptr [esi + 0x196], eax",False,8002db68
+chunk,life,0x248,0x196,CHUNK_CreateSmoke,00406070,004061b7,"mov dword ptr [esi + 0x196], 0xb",False,8002deb8
+chunk,life,0x248,0x196,CHUNK_Process,004061d8,00406297,"sub dword ptr [eax + 0x196], 0x14",False,8002e0a4
+chunk,life,0x248,0x196,CHUNK_CreateBubble,00406434,004064ce,"mov dword ptr [ecx + 0x196], 0x40",False,8002e60c
+chunk,life,0x248,0x196,CHUNK_ProcessBubble,00406590,00406616,"mov dword ptr [esi + 0x196], 0",False,8002e920
+chunk,life,0x248,0x196,CHUNK_CreateSlime,00406b3c,00406cb9,fistp dword ptr [esi + 0x196],False,8002f09c
+chunk,life,0x248,0x196,CHUNK_CreateStreamer,0040741c,00407565,"mov dword ptr [esi + 0x196], 0x96",False,8002f408
+chunk,life,0x248,0x196,CHUNK_SpawnStreamer,004075e4,004076ae,"mov eax, dword ptr [ebx + 0x196]",False,8002f568
+chunk,life,0x248,0x196,CHUNK_RunStreamerStart,00407774,004078c1,"mov dword ptr [esi + 0x196], 0x96",False,8002fb8c
+chunk,life,0x248,0x196,CHUNK_RunStreamer,00407974,00407a1c,"mov ecx, dword ptr [esi + 0x196]",False,8003041c
+chunk,priority,0x24c,0x19a,CHUNK_GetNewChunk,00405138,004051ad,"cmp eax, dword ptr [edx + 0x19a]",False,8002c5cc
+chunk,smokefreq,0x250,0x19e,CHUNK_ProcessSmokeDropper,00406004,00406013,"mov edx, dword ptr [ecx + 0x19e]",True,8002dd00
+chunk,smokefreq,0x250,0x19e,CHUNK_Setup,004052d4,00405631,"mov dword ptr [esi + 0x19e], eax",False,8002ccec
+chunk,smokefreq,0x250,0x19e,CHUNK_SetupDebris,00405900,00405b2e,"mov dword ptr [esi + 0x19e], eax",False,8002d54c
+chunk,smokefreq,0x250,0x19e,CHUNK_SetupTempDebris,00405b44,00405d9d,"mov dword ptr [esi + 0x19e], eax",False,8002db94
+chunk,smokefreq,0x250,0x19e,CHUNK_CreateStreamer,0040741c,00407590,"mov dword ptr [esi + 0x19e], eax",False,8002f410
+chunk,defsmokefreq,0x254,0x1a2,CHUNK_Setup,004052d4,0040562b,"mov dword ptr [esi + 0x1a2], eax",False,8002cce8
+chunk,defsmokefreq,0x254,0x1a2,CHUNK_SetupDebris,00405900,00405b28,"mov dword ptr [esi + 0x1a2], eax",False,8002d548
+chunk,defsmokefreq,0x254,0x1a2,CHUNK_SetupTempDebris,00405b44,00405d97,"mov dword ptr [esi + 0x1a2], eax",False,8002db90
+chunk,defsmokefreq,0x254,0x1a2,CHUNK_ProcessSmokeDropper,00406004,00406033,"mov eax, dword ptr [ecx + 0x1a2]",False,8002dd14
+chunk,defsmokefreq,0x254,0x1a2,CHUNK_CreateStreamer,0040741c,0040756f,"mov dword ptr [esi + 0x1a2], 0",False,8002f40c
+chunk,newarena,0x258,0x1a6,CHUNK_ReleaseChunk,00405250,00405274,"mov dword ptr [ecx + 0x1a6], 0",False,8002c6e8
+chunk,newarena,0x258,0x1a6,CHUNK_GetNewChunk,00405138,004051fc,"mov dword ptr [edx + 0x1a6], 0",False,8002c66c
+chunk,newarena,0x258,0x1a6,CHUNK_ProcessChunkList,00405ea0,00405f10,"mov ebx, dword ptr [ecx + 0x1a6]",False,8002dc08
+bullet_data,state,0x0,0x0,tmove_bullet,00462708,00462718,"mov ecx, dword ptr [eax]",True,8005b0f8
+bullet_data,state,0x0,0x0,create_bullet,00461e88,00461f91,"mov dword ptr [eax], 1",False,8005a458
+bullet_data,state,0x0,0x0,BulletMoveHome,00463028,00463088,fld dword ptr [eax],False,8005c2cc
+bullet_data,state,0x0,0x0,BulletMoveGrenadePath,004634ac,004634bd,"mov ebx, dword ptr [ecx]",False,8005ca60
+bullet_data,state,0x0,0x0,bullet_grenade_explode,004638cc,0046392d,"mov dword ptr [ecx], 5",False,8005d2d4
+bullet_data,vpn,0x4,0x4,BulletMoveNormal,00462f24,00462f35,push dword ptr [edx + 4],True,8005be7c
+bullet_data,vpn,0x4,0x4,create_bullet,00461e88,00461fb4,fstp dword ptr [eax + 4],False,8005a4dc
+bullet_data,vpn,0x4,0x4,tmove_bullet,00462708,0046295c,push dword ptr [eax + 4],False,8005b540
+bullet_data,vpn,0x4,0x4,BulletMoveHome,00463028,0046309a,fld dword ptr [eax + 4],False,8005c30c
+bullet_data,vpn,0x4,0x4,BulletMoveGrenade,0046360c,00463739,push dword ptr [esi + 4],False,8005cf20
+bullet_data,vpnz,0x8,0x8,create_bullet,00461e88,00461fda,fstp dword ptr [edx + 8],False,8005a4e8
+bullet_data,vpnz,0x8,0x8,tmove_bullet,00462708,00462824,"cmp dword ptr [esi + 8], 0",False,8005b2ac
+bullet_data,vpnz,0x8,0x8,BulletMoveNormal,00462f24,00462f45,push dword ptr [edx + 8],False,8005be94
+bullet_data,vpnz,0x8,0x8,BulletMoveHome,00463028,004630a5,fld dword ptr [eax + 8],False,8005c34c
+bullet_data,tilt,0xc,0xc,create_bullet,00461e88,00462075,"mov edi, dword ptr [edi + 0xc]",False,8005a7d0
+bullet_data,tilt,0xc,0xc,tmove_bullet,00462708,00462be4,fadd dword ptr [edx + 0xc],False,8005bd4c
+bullet_data,tilt,0xc,0xc,BulletMoveHome,00463028,0046308a,fadd dword ptr [eax + 0xc],False,8005c2e4
+bullet_data,timer,0x10,0x10,create_bullet,00461e88,00462001,"mov dword ptr [edx + 0x10], 0x4b",False,8005a57c
+bullet_data,timer,0x10,0x10,tmove_bullet,00462708,00462730,"cmp dword ptr [eax + 0x10], 0",False,8005b11c
+bullet_data,timer,0x10,0x10,BulletMoveHome,00463028,00463043,"cmp dword ptr [eax + 0x10], 0xe9",False,8005c26c
+bullet_data,timer,0x10,0x10,BulletMoveGrenadePath,004634ac,004634fb,"mov dword ptr [edx + 0x10], 0x63",False,8005cab4
+bullet_data,timer,0x10,0x10,bullet_grenade_explode,004638cc,00463933,"mov dword ptr [ecx + 0x10], 0x1e",False,8005d344
+bullet_data,timer2,0x12,0x14,tmove_bullet,00462708,00462726,"cmp dword ptr [eax + 0x14], 0",False,8005b10c
+bullet_data,timer2,0x12,0x14,bullet_grenade_explode,004638cc,00463947,"mov dword ptr [ecx + 0x14], eax",False,8005d348
+bullet_data,arena,0x14,0x18,create_bullet,00461e88,00461fd2,"mov dword ptr [edx + 0x18], eax",False,8005a504
+bullet_data,arena,0x14,0x18,tmove_bullet,00462708,00462a9f,"mov eax, dword ptr [eax + 0x18]",False,8005baa8
+bullet_data,arena,0x14,0x18,bullet_grenade_explode,004638cc,00463920,"mov eax, dword ptr [ecx + 0x18]",False,8005d32c
+bullet_data,enemy,0x18,0x1c,create_bullet,00461e88,00461f99,"mov dword ptr [eax + 0x1c], 0x520b0c",False,8005a4cc
+bullet_data,pos,0x1c,0x20,BulletMoveNormal,00462f24,00462f61,fadd dword ptr [edx + 0x20],False,8005bf28
+bullet_data,pos,0x1c,0x20,create_bullet,00461e88,00461fa5,"lea edi, [edi + 0x20]",False,8005a4d8
+bullet_data,pos,0x1c,0x20,tmove_bullet,00462708,004627b1,"lea esi, [esi + 0x20]",False,8005b1d4
+bullet_data,pos,0x1c,0x20,BulletMoveGrenadePath,004634ac,00463502,"lea eax, [edx + 0x20]",False,8005cae4
+bullet_data,pos,0x1c,0x20,BulletMoveGrenade,0046360c,004636e7,"lea edi, [esi + 0x20]",False,8005cf8c
+bullet_data,camdist,0xb0,0xbc,tmove_bullet,00462708,00462767,fsubr dword ptr [edx + 0xbc],False,8005b194
+bullet_data,camdist,0xb0,0xbc,BulletMoveNormal,00462f24,00462f92,fadd dword ptr [edx + 0xbc],False,8005c06c
+bullet_data,camdist,0xb0,0xbc,BulletMoveGrenadePath,004634ac,00463545,fld dword ptr [edx + 0xbc],False,8005cb40
+bullet_data,camdist,0xb0,0xbc,BulletMoveGrenade,0046360c,0046377d,fadd dword ptr [esi + 0xbc],False,8005d080
+bullet_data,campos,0xb4,0xc0,BulletMoveNormal,00462f24,00462fdd,fstp dword ptr [edx + 0xc0],False,8005c180
+bullet_data,campos,0xb4,0xc0,BulletMoveGrenadePath,004634ac,0046355a,fstp dword ptr [edx + 0xc0],False,8005cb94
+bullet_data,campos,0xb4,0xc0,BulletMoveGrenade,0046360c,0046383b,fstp dword ptr [esi + 0xc0],False,8005d1d0
+bullet_data,camwidth,0xc0,0xcc,create_bullet,00461e88,00461fc2,"mov dword ptr [edx + 0xcc], 0x40000000",False,8005a534
+bullet_data,camwidth,0xc0,0xcc,BulletMoveNormal,00462f24,00462fb6,fsubr dword ptr [edx + 0xcc],False,8005c0e8
+bullet_data,camwidth,0xc0,0xcc,BulletMoveGrenade,0046360c,004637ab,fsubr dword ptr [esi + 0xcc],False,8005d0c4
+bullet_data,type,0xc4,0xd0,create_bullet,00461e88,00461fed,"mov dword ptr [edx + 0xd0], 0",False,8005a3a0
+bullet_data,type,0xc4,0xd0,tmove_bullet,00462708,00462743,"mov ebx, dword ptr [edx + 0xd0]",False,8005b13c
+bullet_data,moveme,0xc8,0xd4,tmove_bullet,00462708,004627b9,call dword ptr [edx + 0xd4],False,8005b1f8
+bullet_data,moveme,0xc8,0xd4,create_bullet,00461e88,00461ff7,"mov dword ptr [edx + 0xd4], 0x462f24",False,8005a410
+bullet_data,lockalien,0xcc,0xd8,BulletMoveHome,00463028,00463035,"mov edx, dword ptr [eax + 0xd8]",True,8005c25c
+bullet_data,lockalien,0xcc,0xd8,create_bullet,00461e88,0046205a,"mov dword ptr [edx + 0xd8], eax",False,8005a7a8
+bullet_data,lockpart,0xd0,0xdc,create_bullet,00461e88,00462078,"mov dword ptr [eax + 0xdc], 0",False,8005a59c
+bullet_data,lockpart,0xd0,0xdc,BulletMoveHome,00463028,0046305c,"mov esi, dword ptr [ebx + 0xdc]",False,8005c298
+bullet_data,lockindex,0xd4,0xe0,BulletMoveGrenadePath,004634ac,004634b7,"mov ecx, dword ptr [eax + 0xe0]",True,8005ca58
+bullet_data,lockindex,0xd4,0xe0,create_bullet,00461e88,004620c1,"mov dword ptr [edx + 0xe0], eax",False,8005a5e0
+bullet_data,lockindex,0xd4,0xe0,BulletMoveHome,00463028,0046306f,"mov cl, byte ptr [ebx + 0xe0]",False,8005c2a8
+bullet_data,speed,0xd8,0xe4,BulletMoveNormal,00462f24,00462f53,fld dword ptr [edx + 0xe4],False,8005bea4
+bullet_data,speed,0xd8,0xe4,BulletMoveGrenadePath,004634ac,004634d4,fadd dword ptr [edx + 0xe4],True,8005ca80
+bullet_data,speed,0xd8,0xe4,BulletMoveGrenade,0046360c,00463621,fadd dword ptr [esi + 0xe4],True,8005cca4
+bullet_data,speed,0xd8,0xe4,create_bullet,00461e88,00462008,"mov dword ptr [edx + 0xe4], 0x44898000",False,8005a58c
+bullet_data,speed,0xd8,0xe4,tmove_bullet,00462708,00462967,fld dword ptr [eax + 0xe4],False,8005b550
+bullet_data,speed,0xd8,0xe4,BulletMoveHome,00463028,004630d7,fld dword ptr [ebx + 0xe4],False,8005c3b4
+bullet_data,zspeed,0xe4,0xf0,BulletMoveGrenade,0046360c,00463619,fld dword ptr [eax + 0xf0],True,8005ccb0
+bullet_data,zspeed,0xe4,0xf0,create_bullet,00461e88,00462232,fstp dword ptr [edx + 0xf0],False,8005a724
+bullet_data,zspeed,0xe4,0xf0,tmove_bullet,00462708,00462982,"mov eax, dword ptr [eax + 0xf0]",False,8005b5c0
+bullet_data,frame,0xe8,0xf4,tmove_bullet,00462708,00462acb,"mov dword ptr [eax + 0xf4], 0",False,8005ba34
+bullet_data,frame,0xe8,0xf4,bullet_grenade_explode,004638cc,0046393a,"mov dword ptr [ecx + 0xf4], 0",False,8005d34c
+bullet_data,bflags,0xec,0xf8,tmove_bullet,00462708,004627c1,"test byte ptr [eax + 0xf8], 1",False,8005b208
+streamer,alien,0x4,0x4,STREAMER_InitRaw,004390ec,004390ef,"mov dword ptr [eax + 4], 0",True,80067ae8
+streamer,alien,0x4,0x4,STREAMER_Update,004392a4,004392b1,"cmp dword ptr [eax + 4], 0",True,80067efc
+streamer,alien,0x4,0x4,STREAMER_AddSection,0043911c,00439134,"mov esi, dword ptr [eax + 4]",False,80067b3c
+streamer,object,0x8,0x8,STREAMER_InitRaw,004390ec,00439104,"mov dword ptr [eax + 8], edx",True,80067aec
+streamer,object,0x8,0x8,STREAMER_AddSection,0043911c,004391e3,"mov eax, dword ptr [eax + 8]",False,80067b8c
+streamer,object,0x8,0x8,STREAMER_Update,004392a4,004392b7,"cmp dword ptr [eax + 8], 0",False,80067f0c
+streamer,mat,0xc,0xc,STREAMER_InitRaw,004390ec,00439107,"mov dword ptr [eax + 0xc], ebx",True,80067af0
+streamer,mat,0xc,0xc,STREAMER_AddSection,0043911c,00439147,"mov eax, dword ptr [esi + 0xc]",False,80067b54
+streamer,mat,0xc,0xc,STREAMER_Update,004392a4,004392e9,"mov eax, dword ptr [ecx + 0xc]",False,80067f4c
+streamer,length,0x10,0x10,STREAMER_InitRaw,004390ec,004390f6,"mov dword ptr [eax + 0x10], 0",True,80067af4
+streamer,length,0x10,0x10,STREAMER_Update,004392a4,00439429,"mov eax, dword ptr [ecx + 0x10]",False,80067f84
+streamer,maxlength,0x14,0x14,STREAMER_InitRaw,004390ec,0043910a,"mov dword ptr [eax + 0x14], ecx",True,80067b00
+streamer,maxlength,0x14,0x14,STREAMER_Update,004392a4,00439426,"mov edx, dword ptr [ecx + 0x14]",False,80067f88
+streamer,nparts,0x18,0x18,STREAMER_InitRaw,004390ec,004390fd,"mov dword ptr [eax + 0x18], 0",True,80067b08
+streamer,nparts,0x18,0x18,STREAMER_AddSection,0043911c,0043912a,"cmp dword ptr [eax + 0x18], 2",True,80067b28
+streamer,nparts,0x18,0x18,STREAMER_Update,004392a4,004392c1,"mov esi, dword ptr [ecx + 0x18]",False,80067f1c
+streamer,writeindex,0x1c,0x1c,STREAMER_InitRaw,004390ec,00439113,"mov dword ptr [eax + 0x1c], edx",True,80067afc
+streamer,writeindex,0x1c,0x1c,STREAMER_Update,004392a4,004392dd,"imul ebx, dword ptr [ecx + 0x1c], 0x30",False,80067f48
+streamer,readindex,0x20,0x20,STREAMER_InitRaw,004390ec,00439110,"mov dword ptr [eax + 0x20], edx",True,80067af8
+streamer,readindex,0x20,0x20,STREAMER_AddSection,0043911c,0043914a,"mov eax, dword ptr [eax + 0x20]",False,80067b5c
+streamer,readindex,0x20,0x20,STREAMER_Update,004392a4,00439440,"mov eax, dword ptr [ecx + 0x20]",False,80067fa8
+streamer,p,0x24,0x24,STREAMER_AddSection,0043911c,004391b2,"mov dword ptr [eax + 0x24], edi",False,80067c88
+streamer,p,0x24,0x24,STREAMER_Update,004392a4,004392ee,"mov edx, dword ptr [esi + 0x24]",False,80067f3c
+badguy,overlaid,0xa,0xa,make_blit_enemy_clone,00404188,004041c9,"mov byte ptr [edi + 0xa], 0",False,80060ac4
+badguy,matlkup,0x10,0x10,setup_one_ob,00430cf0,00430d54,"lea ebx, [edx + 0x10]",False,80055d9c
+badguy,matlkup,0x10,0x10,free_enemy,00404080,0040408f,"mov ebx, dword ptr [ecx + 0x10]",False,80060a20
+badguy,matlkup,0x10,0x10,make_blit_enemy_clone,00404188,004041d2,"mov dword ptr [edi + 0x10], 0",False,80060ac8
+badguy,matnames,0x14,0x14,setup_one_ob,00430cf0,00430d4e,"mov dword ptr [edx + 0x14], eax",False,80055ca0
+badguy,matnames,0x14,0x14,make_blit_enemy_clone,00404188,004041ea,"mov dword ptr [edi + 0x14], eax",False,80060acc
+badguy,nmats,0x18,0x18,setup_one_ob,00430cf0,00430d57,"mov dword ptr [edx + 0x18], eax",False,80055ca8
+badguy,nmats,0x18,0x18,make_blit_enemy_clone,00404188,004041de,"mov dword ptr [edi + 0x18], 0",False,80060ad0
+badguy,numobjs,0x1c,0x1c,setup_one_ob,00430cf0,00430d83,"mov dword ptr [edx + 0x1c], eax",False,80055cd8
+badguy,numobjs,0x1c,0x1c,make_blit_enemy_clone,00404188,004041f2,"mov dword ptr [edi + 0x1c], 1",False,80060ad8
+badguy,numobjs,0x1c,0x1c,free_enemy_clone,004044d4,004044e4,"mov ebx, dword ptr [eax + 0x1c]",False,800611a8
+badguy,objlist,0x20,0x20,free_enemy,00404080,00404088,"mov edx, dword ptr [eax + 0x20]",True,80060a04
+badguy,objlist,0x20,0x20,free_enemy_clone,004044d4,004044de,"cmp dword ptr [eax + 0x20], 0",True,80061198
+badguy,objlist,0x20,0x20,setup_one_ob,00430cf0,00430db2,"mov dword ptr [edx + 0x20], eax",False,80055ce0
+badguy,objlist,0x20,0x20,make_blit_enemy_clone,00404188,00404207,"mov dword ptr [edi + 0x20], eax",False,80060ae4
+badguy,debris,0x84,0x84,make_blit_enemy_clone,00404188,00404219,"mov dword ptr [edi + 0x84], 0",False,80060b08
+a_fan_struct,next,0x0,0x0,FAN_Find,00413a10,00413a2f,"mov ecx, dword ptr [ecx]",False,80064990
+a_fan_struct,next,0x0,0x0,FAN_GetNewFan,00413a48,00413a5b,"mov ecx, dword ptr [ecx]",False,800649e0
+a_fan_struct,next,0x0,0x0,FAN_Activate,00413a94,00413ab5,"cmp dword ptr [eax], 7",False,80064a7c
+a_fan_struct,next,0x0,0x0,FAN_Create,00413ba0,00413be6,"rep movsd dword ptr es:[edi], dword ptr [esi]",False,80064c68
+a_fan_struct,next,0x0,0x0,FAN_Check,00413c24,00413c4d,"mov esi, dword ptr [esi]",False,80064da0
+a_fan_struct,next,0x0,0x0,FAN_CheckConveyors,00413c80,00413c9b,"mov eax, dword ptr [eax]",False,80064e74
+a_fan_struct,next,0x0,0x0,FAN_Deactivate,00413fa0,00413fc9,"mov edx, dword ptr [ecx]",False,8006554c
+a_fan_struct,next,0x0,0x0,FAN_ActivateConveyor,00414110,00414146,fld dword ptr [ecx],False,800657b8
+a_fan_struct,next,0x0,0x0,FAN_FaceIsConveyor,004141bc,004141d7,"mov edx, dword ptr [edx]",False,800659fc
+a_fan_struct,next,0x0,0x0,FAN_HandleFans,00414230,00414347,"mov ecx, dword ptr [ecx]",False,80065f5c
+a_fan_struct,arena,0x4,0x4,FAN_GetNewFan,00413a48,00413a75,"mov dword ptr [eax + 4], edx",False,80064a04
+a_fan_struct,arena,0x4,0x4,FAN_Activate,00413a94,00413abe,"cmp esi, dword ptr [eax + 4]",False,80064a8c
+a_fan_struct,arena,0x4,0x4,FAN_CheckConveyors,00413c80,00413cd7,fadd dword ptr [ebx + 4],False,80064ee8
+a_fan_struct,arena,0x4,0x4,FAN_ActivateConveyor,00414110,00414141,fld dword ptr [ecx + 4],False,800657c4
+a_fan_struct,arena,0x4,0x4,FAN_HandleFans,00414230,004142ef,"mov eax, dword ptr [ecx + 4]",False,80065b90
+a_fan_struct,name,0x8,0x8,FAN_Find,00413a10,00413a23,"mov eax, dword ptr [ecx + 8]",False,8006497c
+a_fan_struct,name,0x8,0x8,FAN_Activate,00413a94,00413ae4,"mov dword ptr [eax + 8], ebx",False,80064afc
+a_fan_struct,name,0x8,0x8,FAN_Create,00413ba0,00413bc1,fsub dword ptr [ebx + 8],False,80064c54
+a_fan_struct,name,0x8,0x8,FAN_CheckConveyors,00413c80,00413ce5,fadd dword ptr [ebx + 8],False,80064f5c
+a_fan_struct,name,0x8,0x8,FAN_Deactivate,00413fa0,00413fb9,"mov eax, dword ptr [ecx + 8]",False,80065534
+a_fan_struct,name,0x8,0x8,FAN_ActivateConveyor,00414110,0041413b,"mov dword ptr [eax + 8], esi",False,800657b0
+a_fan_struct,id,0xc,0xc,FAN_Activate,00413a94,00413ae1,"mov dword ptr [eax + 0xc], esi",False,80064b00
+a_fan_struct,id,0xc,0xc,FAN_Create,00413ba0,00413bdf,"mov dword ptr [eax + 0xc], 0",False,80064c94
+a_fan_struct,id,0xc,0xc,FAN_CheckConveyors,00413c80,00413cb1,"mov edi, dword ptr [eax + 0xc]",False,80064e00
+a_fan_struct,id,0xc,0xc,FAN_ActivateConveyor,00414110,0041413e,"mov dword ptr [eax + 0xc], edi",False,800657b4
+a_fan_struct,id,0xc,0xc,FAN_FaceIsConveyor,004141bc,004141f8,"mov esi, dword ptr [edx + 0xc]",False,800659e8
+a_fan_struct,id,0xc,0xc,FAN_HandleFans,00414230,004143fd,"mov edi, dword ptr [ecx + 0xc]",False,80065ee4
+a_fan_struct,direction,0xd,0x10,FAN_Activate,00413a94,00413aed,"mov ebx, dword ptr [ecx + 0x10]",False,80064bac
+a_fan_struct,direction,0xd,0x10,FAN_Create,00413ba0,00413bf9,"mov dword ptr [eax + 0x10], edx",False,80064ce8
+a_fan_struct,fadetype,0xe,0x14,FAN_Activate,00413a94,00413af3,fld dword ptr [ecx + 0x14],False,80064bb0
+a_fan_struct,fadetype,0xe,0x14,FAN_Create,00413ba0,00413bbe,fld dword ptr [ebx + 0x14],False,80064cec
+a_fan_struct,fadetype,0xe,0x14,FAN_Check,00413c24,00413c47,"cmp dword ptr [esi + 0x14], -1",False,80064d7c
+a_fan_struct,fadetype,0xe,0x14,FAN_CheckConveyors,00413c80,00413c95,"cmp dword ptr [eax + 0x14], -1",False,80064dec
+a_fan_struct,strength,0x10,0x18,FAN_SetStrength,00414070,00414093,fsub dword ptr [edx + 0x18],False,800656a0
+a_fan_struct,strength,0x10,0x18,FAN_Activate,00413a94,00413aff,"mov ebx, dword ptr [ecx + 0x18]",False,80064b10
+a_fan_struct,strength,0x10,0x18,FAN_Create,00413ba0,00413c0e,"mov dword ptr [eax + 0x18], edx",False,80064cc8
+a_fan_struct,strength,0x10,0x18,FAN_CheckConveyors,00413c80,00413cbe,fmul dword ptr [eax + 0x18],False,80064e1c
+a_fan_struct,strength,0x10,0x18,FAN_ActivateConveyor,00414110,0041419d,"mov dword ptr [edx + 0x18], eax",False,8006596c
+a_fan_struct,strength,0x10,0x18,FAN_FaceIsConveyor,004141bc,004141e4,fld dword ptr [edx + 0x18],False,800659cc
+a_fan_struct,strength,0x10,0x18,FAN_HandleFans,00414230,0041424e,fcomp dword ptr [ecx + 0x18],False,80065aac
+a_fan_struct,affectflags,0x14,0x1c,FAN_Activate,00413a94,00413b05,"mov ebx, dword ptr [ecx + 0x1c]",False,80064b1c
+a_fan_struct,affectflags,0x14,0x1c,FAN_Create,00413ba0,00413bf2,"mov dword ptr [eax + 0x1c], 0xffffffff",False,80064c50
+a_fan_struct,affectflags,0x14,0x1c,FAN_AffectsDamp,004140e4,004140fb,"or byte ptr [eax + 0x1c], 1",False,80065734
+a_fan_struct,affectflags,0x14,0x1c,FAN_ActivateConveyor,00414110,0041418a,"mov dword ptr [edx + 0x1c], 0xffffffff",False,80065968
+a_fan_struct,area,0x18,0x20,FAN_Activate,00413a94,00413aea,"mov dword ptr [eax + 0x20], ebx",False,80064b0c
+a_fan_struct,area,0x18,0x20,FAN_Create,00413ba0,00413bd7,"lea edi, [eax + 0x20]",False,80064ca0
+a_fan_struct,area,0x18,0x20,FAN_CheckConveyors,00413c80,00413ca8,"mov edx, dword ptr [ecx + 0x20]",False,80064e10
+a_fan_struct,area,0x18,0x20,FAN_ActivateConveyor,00414110,00414161,fstp dword ptr [edx + 0x20],False,8006584c
+a_fan_struct,area,0x18,0x20,FAN_HandleFans,00414230,004142a0,fsub dword ptr [ecx + 0x20],False,80065bb0
+a_fan_struct,totaldU,0x30,0x38,FAN_ActivateConveyor,00414110,004141ae,"mov dword ptr [edx + 0x38], ecx",False,80065964
+a_fan_struct,totaldU,0x30,0x38,FAN_HandleFans,00414230,00414388,fld dword ptr [ecx + 0x38],False,80065cd8
+a_fan_struct,totaldV,0x34,0x3c,FAN_ActivateConveyor,00414110,0041417a,"mov dword ptr [edx + 0x3c], 0",False,80065960
+a_fan_struct,totaldV,0x34,0x3c,FAN_HandleFans,00414230,00414394,fld dword ptr [ecx + 0x3c],False,80065de0
+a_fan_struct,targetstr,0x38,0x40,FAN_Activate,00413a94,00413b50,fstp dword ptr [edx + 0x40],False,80064a58
+a_fan_struct,targetstr,0x38,0x40,FAN_Create,00413ba0,00413c17,"mov dword ptr [eax + 0x40], edx",False,80064d10
+a_fan_struct,targetstr,0x38,0x40,FAN_SetStrength,00414070,0041409c,"mov dword ptr [edx + 0x40], eax",False,800656a8
+a_fan_struct,targetstr,0x38,0x40,FAN_ActivateConveyor,00414110,004141a8,"mov dword ptr [edx + 0x40], ecx",False,80065970
+a_fan_struct,targetstr,0x38,0x40,FAN_HandleFans,00414230,0041424b,fld dword ptr [ecx + 0x40],False,80065aa0
+a_fan_struct,strchangespeed,0x3c,0x44,FAN_Activate,00413a94,00413b2b,"mov dword ptr [edx + 0x44], 0",False,80064a70
+a_fan_struct,strchangespeed,0x3c,0x44,FAN_Create,00413ba0,00413be8,"mov dword ptr [eax + 0x44], 0",False,80064d04
+a_fan_struct,strchangespeed,0x3c,0x44,FAN_SetStrength,00414070,0041409f,fstp dword ptr [edx + 0x44],False,8006569c
+a_fan_struct,strchangespeed,0x3c,0x44,FAN_ActivateConveyor,00414110,00414170,"mov dword ptr [edx + 0x44], 0",False,8006595c
+a_fan_struct,strchangespeed,0x3c,0x44,FAN_HandleFans,00414230,00414256,fld dword ptr [ecx + 0x44],False,80065acc
+anon_Point3D,x,0x0,0x0,mickDISTANCE,00417480,00417486,fld dword ptr [eax],True,80010adc
+anon_Point3D,x,0x0,0x0,camera_check_walls,00417ee8,00417f05,"movsd dword ptr es:[edi], dword ptr [esi]",False,80014a48
+anon_Point3D,x,0x0,0x0,CHUNK_CreateBubble,00406434,0040650e,"mov eax, dword ptr [esi]",False,8002e638
+anon_Point3D,x,0x0,0x0,intersect_bsp,00421680,004216f8,"movsd dword ptr es:[edi], dword ptr [esi]",False,800566c0
+anon_Point3D,x,0x0,0x0,intersect_floor_bsp,00421708,0042177d,"movsd dword ptr es:[edi], dword ptr [esi]",False,8005675c
+anon_Point3D,x,0x0,0x0,cyl_bsp_coll,004093e0,00409423,"movsd dword ptr es:[edi], dword ptr [esi]",False,80057404
+anon_Point3D,x,0x0,0x0,check_part_in_area,00463958,00463975,fld dword ptr [edi],False,8005d3cc
+anon_Point3D,y,0x4,0x4,mickDISTANCE,00417480,0041748e,fld dword ptr [eax + 4],True,80010b00
+anon_Point3D,y,0x4,0x4,camera_check_walls,00417ee8,00417fc8,"mov edx, dword ptr [eax + 4]",False,80014a5c
+anon_Point3D,y,0x4,0x4,CHUNK_CreateBubble,00406434,00406513,"mov eax, dword ptr [esi + 4]",False,8002e644
+anon_Point3D,y,0x4,0x4,cyl_bsp_coll,004093e0,004094b7,fld dword ptr [eax + 4],False,80057438
+anon_Point3D,y,0x4,0x4,check_part_in_area,00463958,00463986,fld dword ptr [edi + 4],False,8005d40c
+anon_Point3D,z,0x8,0x8,mickDISTANCE,00417480,0041749a,fld dword ptr [eax + 8],True,80010b20
+anon_Point3D,z,0x8,0x8,camera_check_walls,00417ee8,00417ff9,fld dword ptr [eax + 8],False,80014a68
+anon_Point3D,z,0x8,0x8,CHUNK_CreateBubble,00406434,00406519,fld dword ptr [esi + 8],False,8002e650
+anon_Point3D,z,0x8,0x8,cyl_bsp_coll,004093e0,004094bd,fld dword ptr [eax + 8],False,80057444
+anon_Point3D,z,0x8,0x8,check_part_in_area,00463958,00463991,fld dword ptr [edi + 8],False,8005d44c
+anon_Triangle,flags,0x20,0x20,BSP_RegisterHit,0040d560,0040d581,"mov eax, dword ptr [edx + 0x20]",False,80063880
+alien_data,vars,0x238,0x234,get_var_ptr,00440944,0044097b,"add edx, 0x234",,8004480c
+arena_struct,vars,0x48,0x48,get_var_ptr,00440944,004409b0,"add eax, 0x48",,80044830
+alien_data,varflags,0x248,0x244,get_flag_ptr,00440a34,00440a50,"add eax, 0x244",,800448a8
+arena_struct,varflags,0x58,0x58,get_flag_ptr,00440a34,00440a69,"add eax, 0x58",,800448bc
+cameracam,width,0x30,0x30,MDK_SetupGame,00424194,004241fe,"mov dword ptr [0x57391c], ebx",,8001dc80
+anon_PLAYER,health,0x0,0x0,MDK_SetupGame,00424194,00424213,"mov dword ptr [0x574324], esi",,8001dc8c
+anon_PLAYER,npickups,0xbc,0xbc,DAMP_PickupControls,0046ca38,0046ca3c,"cmp dword ptr [0x5743e0], 0",,8005ef60
+anon_PLAYER,bullets_loaded,0xc4,0xc4,create_bullet,00461e88,00461e93,"cmp byte ptr [0x5743e8], 5",,8005a53c
+anon_StateStruct,quit,0x0,0x0,put_free_alien,0045fce0,0045fd08,"mov dword ptr [0x57425e], 1",,80040634
+anon_StateStruct,levelindex,0x10,0xa,MDK_UpdateGameTimer,004240c4,004240dc,"cmp dword ptr [0x574268], 5",,8001db24
+anon_StateStruct,time_left,0x18,0x12,MDK_UpdateGameTimer,004240c4,004240cd,fld dword ptr [0x574270],,8001db08
+anon_FRAMERATE,iframerate,0x4,0x4,tmove_bullet,00462708,00462739,"mov eax, dword ptr [0x491e18]",,8005b130
+anon_FRAMERATE,framerate,0xc,0xc,MDK_UpdateGameTimer,004240c4,004240ef,fld dword ptr [0x491e20],,8001db4c
+anon_FRAMERATE,secsframe,0x10,0x10,tmove_bullet,00462708,0046275b,fld dword ptr [0x491e24],,8005b164

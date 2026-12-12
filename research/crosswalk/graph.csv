@@ -1,0 +1,859 @@
+caller,target,kind,pc_caller,pc_target,pc_sites,ps1_caller,ps1_target,ps1_sites
+calc_camera,camera_check_walls,direct call or tail jump,004174d0,00417ee8,004179ab,80012c08,8001486c,80013dc4 80013dd4 80013de4 80013df4 80013e04 80013e14
+calc_camera,check_connect,direct call or tail jump,004174d0,0041c550,00417caf,80012c08,800194b0,80014824
+camera_check_walls,push_damp,direct call or tail jump,00417ee8,00465e34,00418066 00418142,8001486c,8001f588,80014f54 800152cc
+camera_check_walls,hit_vec_bbox_2_noz,direct call or tail jump,00417ee8,0045f588,004183b9,8001486c,8003f710,800151a4 80015220
+camera_check_walls,intersect_bsp,direct call or tail jump,00417ee8,00421680,00418200 004182a6 0041831d,8001486c,80056654,80014c34 80014d9c 80014eec
+camera_check_walls,cyl_bsp_coll,direct call or tail jump,00417ee8,004093e0,00417f49 00417f92,8001486c,800573d0,80014998 80014a04
+get_arena,strmatch,direct call or tail jump,00419c54,0043a040,00419c76,80015d14,80065fac,80015d44
+activate_arena,change_alien_arena,direct call or tail jump,00419d00,0043ca00,00419ee2,80016060,8003559c,80016728
+show_arena,activate_arena,direct call or tail jump,0041a11c,00419d00,0041a153 0041a15f,80016784,80016060,800167f0 80016818
+show_arena,clear_arenashow,direct call or tail jump,0041a11c,00419f78,0041a147,80016784,8001676c,8001679c
+show_arena,arena_aliens,direct call or tail jump,0041a11c,0043bd38,0041a19b,80016784,80033d2c,8001683c
+show_arenaname,show_arena,direct call or tail jump,0041a1ac,0041a11c,0041a218 0041a233,80016868,80016784,8001690c
+show_arenaname,strmatch,direct call or tail jump,0041a1ac,0043a040,0041a1be 0041a1e1,80016868,80065fac,80016888 800168b8
+show_arenaname,debug_error,direct call or tail jump,0041a1ac,0040a2d0,0041a207,80016868,800733c8,800168fc
+find_arenaname,strmatch,direct call or tail jump,0041a244,0043a040,0041a256 0041a279,80016930,80065fac,80016950 80016980
+find_arenaname,debug_error,direct call or tail jump,0041a244,0040a2d0,0041a2bd,80016930,800733c8,800169c8
+load_arenaname,activate_arena,direct call or tail jump,0041a2d0,00419d00,0041a2f2,800169f0,80016060,80016a28
+load_arenaname,find_arenaname,direct call or tail jump,0041a2d0,0041a244,0041a2d4,800169f0,80016930,800169f8
+tfire_gun,tfire_score,direct call or tail jump,0041a304,0041ab2c,0041a583 0041a630 0041a6d7,80016a48,800175d4,80016e58 80016f74
+tfire_gun,create_ricochet,direct call or tail jump,0041a304,0041e8f4,0041a830 0041aa9f 0041aafe 0041ab1b,80016a48,8001c54c,8001759c
+tfire_gun,damp_chaingunsound,direct call or tail jump,0041a304,0046c3e4,0041a441,80016a48,8002ab68,80016b54
+tfire_gun,destroy_alien,direct call or tail jump,0041a304,0043d670,0041a940,80016a48,80036598,800171c0
+tfire_gun,intersect_bsp,direct call or tail jump,0041a304,00421680,0041a9fc 0041aa3e,80016a48,80056654,80017468 80017520
+tfire_gun,intersect_bsp_gettri,direct call or tail jump,0041a304,0042178c,0041aa60 0041aac3,80016a48,8005678c,80017494 8001754c
+tfire_gun,partmatch,direct call or tail jump,0041a304,00462384,0041a50d,80016a48,8005a9e4,80016cf0
+tfire_gun,DAMP_LosePickup,direct call or tail jump,0041a304,0046d0c0,0041a430,80016a48,8005fc1c,80016b78
+tfire_gun,BSP_RegisterHit,direct call or tail jump,0041a304,0040d560,0041aa84 0041aae7,80016a48,80063840,800174bc 80017574
+tfire_gun,stats_registeralienkill,direct call or tail jump,0041a304,0043357c,0041a8f6,80016a48,8006d274,800170f4
+tfire_score,intersect_bsp,direct call or tail jump,0041ab2c,00421680,0041ac78 0041acbd,800175d4,80056654,80017864 800178b8
+trav_init_sounds,SOUND_Lookup,direct call or tail jump,0041accc,00403c38,0041ad7c 0041ad8b 0041ad9a 0041ada9 0041adb8 0041adc7 0041add6 0041ade5 0041adf4 0041ae03 0041ae12 0041ae21 0041ae30 0041ae3f 0041ae4e 0041ae5d 0041ae6c 0041ae7b 0041ae8a 0041ae99 0041aea8 0041aeb7 0041aec6 0041aed5 0041aee4 0041aef3 0041af02 0041af11 0041af20 0041af2f 0041af3e 0041af4d 0041af5f 0041af71 0041af9d 0041afb9,800178f4,8007a794,80017920 80017930 80017940 80017950 80017960 80017970 80017980 80017990 800179a0 800179b0 800179c0 800179d0 800179e0 800179f0 80017a00 80017a10 80017a20 80017a30 80017a40 80017a50 80017a60 80017a70 80017a80 80017a90 80017aa0 80017ab0 80017ac0 80017ad0 80017ae0 80017af0 80017b00 80017b10 80017b20
+traversal_load,trav_init_sounds,direct call or tail jump,0041b0c0,0041accc,0041b227,80017da8,800178f4,80017ec8
+traversal_load,fix_connect,direct call or tail jump,0041b0c0,0041c22c,0041b7e7,80017da8,80019038,800186a4
+traversal_load,cmdtab_get_obtab,direct call or tail jump,0041b0c0,0043d93c,0041b667,80017da8,80036a20,80018470
+traversal_load,cmdtab_get_arena_control,direct call or tail jump,0041b0c0,0043da80,0041b7c7,80017da8,80036c1c,80018688
+traversal_load,setup_all_ob,direct call or tail jump,0041b0c0,00430fc8,0041b67b,80017da8,80055ee0,80018494
+traversal_load,strmatch,direct call or tail jump,0041b0c0,0043a040,0041b6a0 0041b72e 0041b9fa,80017da8,80065fac,800184bc 80018580 800185ec
+traversal_load,debug_error,direct call or tail jump,0041b0c0,0040a2d0,0041b75f,80017da8,800733c8,8001862c
+traversal_init,activate_arena,direct call or tail jump,0041ba68,00419d00,0041bc79,80018784,80016060,8001881c
+traversal_init,show_arena,direct call or tail jump,0041ba68,0041a11c,0041bc68,80018784,80016784,80018800
+traversal_init,traversal_setdefaults,direct call or tail jump,0041ba68,0041afcc,0041bacd,80018784,80017b40,800187d8
+traversal_init,traversal_load,direct call or tail jump,0041ba68,0041b0c0,0041bad2,80018784,80017da8,800187e0
+traversal_init,trav_damp_collide,direct call or tail jump,0041ba68,0041d2c4,0041bc8b,80018784,8001a770,80018854
+traversal_init,STREAMER_InitStreamers,direct call or tail jump,0041ba68,00439000,0041bac8,80018784,800679a8,800187d0
+force_teleport,activate_arena,direct call or tail jump,0041bce4,00419d00,0041bdac,800188f8,80016060,80018ad4
+force_teleport,clear_arenashow,direct call or tail jump,0041bce4,00419f78,0041beac,800188f8,8001676c,80018ae4
+force_teleport,show_arena,direct call or tail jump,0041bce4,0041a11c,0041bebb 0041bf06,800188f8,80016784,80018b08 80018ba8
+force_teleport,trav_damp_collide,direct call or tail jump,0041bce4,0041d2c4,0041beeb 0041bf0b,800188f8,8001a770,80018bb0
+force_teleport,destroy_alien_quiet,direct call or tail jump,0041bce4,0043d7bc,0041be03,800188f8,80036770,8001892c
+check_hot,activate_arena,direct call or tail jump,0041bf1c,00419d00,0041c123,80018bdc,80016060,80018ff8
+check_hot,clear_arenashow,direct call or tail jump,0041bf1c,00419f78,0041bf8b,80018bdc,8001676c,80018f84
+check_hot,show_arena,direct call or tail jump,0041bf1c,0041a11c,0041c0a1,80018bdc,80016784,80018dc0
+fix_connect,debug_error,direct call or tail jump,0041c22c,0040a2d0,0041c32d 0041c410 0041c4b6,80019038,800733c8,80019308 80019408 8001943c
+trav_damp_collide,sniper_forceout,direct call or tail jump,0041d2c4,004645c8,0041d337 0041d449,8001a770,8001de84,8001a890 8001aa84
+trav_damp_collide,find_hit,direct call or tail jump,0041d2c4,00414668,0041d3eb,8001a770,80064024,8001a990
+traversal_action,calc_camera,direct call or tail jump,0041d4d8,004174d0,0041d788,8001ac24,80012c08,8001b9c0
+traversal_action,show_arena,direct call or tail jump,0041d4d8,0041a11c,0041d77e,8001ac24,80016784,8001b858
+traversal_action,tfire_gun,direct call or tail jump,0041d4d8,0041a304,0041d63c,8001ac24,80016a48,8001b4a8
+traversal_action,force_teleport,direct call or tail jump,0041d4d8,0041bce4,0041d729,8001ac24,800188f8,8001b754
+traversal_action,check_hot,direct call or tail jump,0041d4d8,0041bf1c,0041d783,8001ac24,80018bdc,8001b9b8
+traversal_action,check_connect,direct call or tail jump,0041d4d8,0041c550,0041d743,8001ac24,800194b0,8001b7c4
+traversal_action,trav_damp_collide,direct call or tail jump,0041d4d8,0041d2c4,0041d8cb,8001ac24,8001a770,8001bb10
+traversal_action,MDK_UpdateGameTimer,direct call or tail jump,0041d4d8,004240c4,0041d4f3,8001ac24,8001db00,8001b2f0
+traversal_action,damp_chaingunsound,direct call or tail jump,0041d4d8,0046c3e4,0041e10f,8001ac24,8002ab68,8001c338
+traversal_action,CHUNK_ProcessChunkList,direct call or tail jump,0041d4d8,00405ea0,0041d803 0041d811,8001ac24,8002dbc8,8001ba5c 8001ba6c
+traversal_action,tmove_aliens,direct call or tail jump,0041d4d8,0043c7dc,0041d66a 0041d68b,8001ac24,800351b0,8001b5b0 8001b5f0
+traversal_action,clear_dead_aliens,direct call or tail jump,0041d4d8,0045fc68,0041d674 0041d6a5,8001ac24,800404f4,8001b5c0 8001b620
+traversal_action,tcmd_alien,direct call or tail jump,0041d4d8,00440bc8,0041d6bd 0041d6e7,8001ac24,8004492c,8001b6b0 8001b6f0
+traversal_action,FAN_HandleFans,direct call or tail jump,0041d4d8,00414230,0041d80a 0041d818,8001ac24,80065a64,8001ba74
+traversal_action,SOUND_SpotEffectOne,direct call or tail jump,0041d4d8,00402fd8,0041d594,8001ac24,8007bc98,8001b378
+traverse_free_all_aliens,CHUNK_ReleaseChunk,direct call or tail jump,0041e5a0,00405250,0041e5fc,8001c3b8,8002c68c,8001c450
+traverse_free_all_aliens,destroy_alien_quiet,direct call or tail jump,0041e5a0,0043d7bc,0041e5d8,8001c3b8,80036770,8001c41c
+traverse_free_all_aliens,free_all_debris,direct call or tail jump,0041e5a0,0045fc38,0041e622,8001c3b8,800404a0,8001c480
+traverse_free_all_aliens,clear_dead_aliens,direct call or tail jump,0041e5a0,0045fc68,0041e60a,8001c3b8,800404f4,8001c43c
+traverse_free_all_aliens,free_enemy,direct call or tail jump,0041e5a0,00404080,0041e651,8001c3b8,800609f4,8001c4a0
+create_ricochet,rndint,direct call or tail jump,0041e8f4,00402b24,0041e9ef,8001c54c,8001063c,8001c6a4
+create_ricochet,CHUNK_GetNewChunk,direct call or tail jump,0041e8f4,00405138,0041ea3d,8001c54c,8002c4f8,8001c740
+create_ricochet,CHUNK_Setup,direct call or tail jump,0041e8f4,004052d4,0041ea62,8001c54c,8002c738,8001c770
+create_ricochet,SOUND_Lookup,direct call or tail jump,0041e8f4,00403c38,0041e951,8001c54c,8007a794,8001c64c
+create_ricochet,SOUND_Start3DDup,direct call or tail jump,0041e8f4,00402db0,0041ea1a,8001c54c,8007bbb8,8001c720
+create_ricochet,SOUND_Start3DOne,direct call or tail jump,0041e8f4,00402ed8,0041e974,8001c54c,8007bc14,8001c694
+draw_sniper_bullets,make_xform_deg_xyzs,direct call or tail jump,0041eb10,0046dfe8,0041ef16,8001c8b0,8003b008,8001d09c
+draw_sniper_bullets,find_named_enemy,direct call or tail jump,0041eb10,0045ca88,0041ebbd,8001c8b0,80054cac,8001cad8
+draw_sniper_bullets,SOUND_SpotEffectOne,direct call or tail jump,0041eb10,00402fd8,0041ed7f 0041edaa,8001c8b0,8007bc98,8001c9f4 8001ca28
+MDK_StartGame,MDK_SetupGame,direct call or tail jump,004240a0,00424194,004240a6,8001dad8,8001dc1c,8001dae0
+MDK_StartGame,stats_init,direct call or tail jump,004240a0,00431b00,004240b7,8001dad8,8006aca4,8001dae8
+MDK_UpdateGameTimer,DAMP_ShakeScreen,direct call or tail jump,004240c4,00467f7c,0042411d,8001db00,80022fd0,8001db88
+MDK_UpdateGameTimer,GenerateMessage,direct call or tail jump,004240c4,00425400,00424161,8001db00,8006a6b8,8001dc04
+sniper_forceout,SOUND_StopOne,direct call or tail jump,004645c8,00402d5c,00464654 00464663,8001de84,8007bb90,8001def0 8001defc
+draw_damp,rndint,direct call or tail jump,004646a4,00402b24,00464c2b 00464c5a 00464c69 00464d8a 00464db9 00464dcb 00464e9b 00464eca 00464ed9 00464f63 00464f92 00464fa1 00465122 00465151 00465163 00465210 0046523f 0046524e 004656d6 00465705 00465717,8001dfa0,8001063c,8001e398 8001e3b8 8001e3c0 8001eb10 8001eb30 8001eb38 8001eca8 8001ecc8 8001ecd0 8001f31c 8001f33c 8001f344
+draw_damp,activate_pickup,direct call or tail jump,004646a4,0046ce78,00465bc6,8001dfa0,8005f8f8,8001f198
+draw_damp,debug_error,direct call or tail jump,004646a4,0040a2d0,00464709,8001dfa0,800733c8,8001f530
+draw_damp,SOUND_StopOne,direct call or tail jump,004646a4,00402d5c,0046479c 004648cb 0046498b 00464a09 00465744,8001dfa0,8007bb90,8001e584 8001e980 8001efc8 8001f058 8001f0f0
+draw_damp,SOUND_SpotEffectDup,direct call or tail jump,004646a4,00402f08,00464cd8 00464d10 00465021 00465059 004653af 00465625 0046574e 00465841 0046590b,8001dfa0,8007bc70,8001e224 8001e2b8 8001e300 8001e42c 8001e888 8001e98c 8001eab8 8001ec50
+draw_damp,SOUND_SpotEffectOne,direct call or tail jump,004646a4,00402fd8,00464a1d 00464b73 004656b2,8001dfa0,8007bc98,8001e944 8001ef8c 8001efd4
+draw_damp,SOUND_GetPlay,direct call or tail jump,004646a4,004032a8,00465736,8001dfa0,8007bce8,8001e96c
+push_damp,hit_vec_bbox_2_noz,direct call or tail jump,00465e34,0045f588,004662c1,8001f588,8003f710,8001fdec 8001ffa8
+push_damp,cyl_bsp_coll,direct call or tail jump,00465e34,004093e0,00465ef0 00465f52 00466321,8001f588,800573d0,8001f718 8001f7c0 80020074
+pushdampcallback,BSP_RegisterHit,direct call or tail jump,00466340,0040d560,0046635c,80020180,80063840,800201b4
+tmove_damp1,rndint,direct call or tail jump,00466368,00402b24,00466c9c,800210a8,8001063c,80021ae8
+tmove_damp1,sniper_forceout,direct call or tail jump,00466368,004645c8,004666a1 00466aa9 00466f58,800210a8,8001de84,80021770 80021cd0 80021f34
+tmove_damp1,push_damp,direct call or tail jump,00466368,00465e34,00466906,800210a8,8001f588,8002157c
+tmove_damp1,DAMP_SniperControls,direct call or tail jump,00466368,00467384,00466866,800210a8,800221d4,800214a4
+tmove_damp1,DAMP_StandardControls,direct call or tail jump,00466368,00467fa4,00466956,800210a8,80023004,800215e0
+tmove_damp1,DAMP_LoseInertia,direct call or tail jump,00466368,004687a4,00466915 00466924,800210a8,80023b40,80021598 800215b0
+tmove_damp1,DAMP_HandleLooking,direct call or tail jump,00466368,004689c8,00466935,800210a8,80024188,800215c8
+tmove_damp1,DAMP_HandleSliding,direct call or tail jump,00466368,00468db8,00466929,800210a8,80024824,800215b8
+tmove_damp1,DAMP_HandleJumping,direct call or tail jump,00466368,004694bc,00466930,800210a8,80025758,800215c0
+tmove_damp1,DAMP_ControlAlertDroid,direct call or tail jump,00466368,0046a840,004667ee,800210a8,800272fc,800213f0
+tmove_damp1,DAMP_ControlSnowBoard,direct call or tail jump,00466368,0046ac4c,004667fd,800210a8,80027ae4,80021414
+tmove_damp1,DAMP_ControlBomber,direct call or tail jump,00466368,0046bf40,004667df,800210a8,8002a354,80021438
+tmove_damp1,damp_chaingunsound,direct call or tail jump,00466368,0046c3e4,00466f2a,800210a8,8002ab68,80021d5c
+tmove_damp1,intersect_bsp,direct call or tail jump,00466368,00421680,00466d69,800210a8,80056654,80021c84
+tmove_damp1,DAMP_HandlePickups,direct call or tail jump,00466368,0046c448,0046658c,800210a8,8005e838,80021ab0
+tmove_damp1,DAMP_SniperPickupControls,direct call or tail jump,00466368,0046c900,0046686b,800210a8,8005edd4,800214ac
+tmove_damp1,DAMP_PickupControls,direct call or tail jump,00466368,0046ca38,004667e4 004667f3 00466802 0046693a 0046695b,800210a8,8005ef5c,800213f8 8002141c 80021440 800215d0 800215e8
+tmove_damp1,FAN_CheckConveyors,direct call or tail jump,00466368,00413c80,004668ef,800210a8,80064dd8,8002153c
+tmove_damp1,strmatch,direct call or tail jump,00466368,0043a040,004669c4 00466a54 00466a6f 00466b0d 00466bbd,800210a8,80065fac,80021694 800216b0 80021738 800217cc 800217e8
+tmove_damp1,debug_error,direct call or tail jump,00466368,0040a2d0,00466811 00466bcf,800210a8,800733c8,8002145c
+tmove_damp1,SOUND_Lookup,direct call or tail jump,00466368,00403c38,0046649d 004664ac 004664bb,800210a8,8007a794,8002132c 80021340 80021354
+tmove_damp1,SOUND_StopOne,direct call or tail jump,00466368,00402d5c,004664a2 004664b1 004664c0,800210a8,8007bb90,80021334 80021348 8002135c
+DAMP_SniperControls,sniper_forceout,direct call or tail jump,00467384,004645c8,004674aa,800221d4,8001de84,8002253c
+DAMP_SniperControls,push_damp,direct call or tail jump,00467384,00465e34,00467460,800221d4,8001f588,800224e4
+DAMP_SniperControls,DAMP_HandleSniperLockManual,direct call or tail jump,00467384,004678b0,004677dc,800221d4,80022c58,80022c24
+DAMP_SniperControls,DAMP_LoseInertia2,direct call or tail jump,00467384,00468800,004675ed 0046760b 00467832,800221d4,80023c60,800223c8 800228d0 8002298c
+DAMP_SniperControls,DAMP_AddToInertia,direct call or tail jump,00467384,004688d0,00467401,800221d4,80023eb0,800222b8
+DAMP_SniperControls,DAMP_AddToInertiaFD,direct call or tail jump,00467384,00468954,004674ce 004674ed,800221d4,800240c0,80022578 800225b0
+DAMP_SniperControls,DAMP_ApplyGravity,direct call or tail jump,00467384,00469efc,00467397,800221d4,80026734,80022200
+DAMP_SniperControls,create_bullet,direct call or tail jump,00467384,00461e88,004677d7,800221d4,8005a378,80022c1c
+DAMP_SniperControls,FAN_FaceIsConveyor,direct call or tail jump,00467384,004141bc,0046789b,800221d4,80065994,80022b28
+DAMP_SniperControls,SOUND_StopOne,direct call or tail jump,00467384,00402d5c,00467764 004677b1,800221d4,8007bb90,80022b90 80022bdc
+DAMP_SniperControls,SOUND_SpotEffectOne,direct call or tail jump,00467384,00402fd8,00467773,800221d4,8007bc98,80022b9c
+DAMP_HandleSniperLockManual,DAMP_LoseInertia,direct call or tail jump,004678b0,004687a4,00467a0d,80022c58,80023b40,80022e20
+DAMP_HandleSniperLockManual,DAMP_AddToInertia,direct call or tail jump,004678b0,004688d0,0046791c,80022c58,80023eb0,80022dd8
+DAMP_HandleSniperLockManual,SOUND_StopOne,direct call or tail jump,004678b0,00402d5c,00467a1c,80022c58,8007bb90,80022f84
+DAMP_HandleSniperLockManual,SOUND_SpotEffectOne,direct call or tail jump,004678b0,00402fd8,0046796b 00467a3e,80022c58,8007bc98,80022ec0 80022f14
+DAMP_StandardControls,push_damp,direct call or tail jump,00467fa4,00465e34,0046836a,80023004,8001f588,80023780
+DAMP_StandardControls,DAMP_LoseInertia2,direct call or tail jump,00467fa4,00468800,0046818f 004681c1 004681e0,80023004,80023c60,80023418 80023454 8002348c
+DAMP_StandardControls,DAMP_AddToInertia,direct call or tail jump,00467fa4,004688d0,0046802b 004680bf 0046855f,80023004,80023eb0,800230ec 80023160 8002322c
+DAMP_StandardControls,DAMP_AddToInertiaFD,direct call or tail jump,00467fa4,00468954,00468063,80023004,800240c0,8002313c
+DAMP_StandardControls,DAMP_HandleLooking,direct call or tail jump,00467fa4,004689c8,0046839a,80023004,80024188,800237e8
+DAMP_StandardControls,DAMP_HandleSliding,direct call or tail jump,00467fa4,00468db8,0046838d,80023004,80024824,800237d8
+DAMP_StandardControls,DAMP_HandleJumping,direct call or tail jump,00467fa4,004694bc,00468395,80023004,80025758,800237e0
+DAMP_StandardControls,damp_chaingunsound,direct call or tail jump,00467fa4,0046c3e4,00468442 004684d0 00468794,80023004,8002ab68,80023a00 80023a90 80023b18
+DAMP_StandardControls,activate_pickup,direct call or tail jump,00467fa4,0046ce78,00468712,80023004,8005f8f8,80023968
+DAMP_StandardControls,FAN_CheckConveyors,direct call or tail jump,00467fa4,00413c80,00468207,80023004,80064dd8,800234b8
+DAMP_StandardControls,FAN_FaceIsConveyor,direct call or tail jump,00467fa4,004141bc,00468744,80023004,80065994,800239e8
+sliding_init,damp_chaingunsound,direct call or tail jump,00468b64,0046c3e4,00468bd6,800243e4,8002ab68,80024408
+DAMP_HandleSliding,push_damp,direct call or tail jump,00468db8,00465e34,00469078,80024824,8001f588,80025240
+DAMP_HandleSliding,update_slide_speed,direct call or tail jump,00468db8,00468be0,00468e7d,80024824,80024454,80024bf8
+DAMP_HandleSliding,SOUND_Lookup,direct call or tail jump,00468db8,00403c38,00468e11 00468e29,80024824,8007a794,800248ec 8002490c 8002492c
+DAMP_HandleSliding,SOUND_StopOne,direct call or tail jump,00468db8,00402d5c,00468dd5 00468de6 00468ffb 00469425,80024824,8007bb90,80024890 800248a8 800248c0 800250a4 800250b0 800250d0 800250dc 800250f4 80025100
+DAMP_HandleSliding,SOUND_SpotEffectOne,direct call or tail jump,00468db8,00402fd8,00469431,80024824,8007bc98,8002510c
+DAMP_HandleJumping,DAMP_CheckHang,direct call or tail jump,004694bc,00469868,004696a8,80025758,80025c24,80025c08
+DAMP_HandleJumping,DAMP_ApplyGravity,direct call or tail jump,004694bc,00469efc,004696a1 004696bd,80025758,80026734,80025768 80025c00
+DAMP_CheckHang,line_intersect,direct call or tail jump,00469868,00469e68,00469a72 00469a92 00469ae7 00469b07 00469b5b 00469c05,80025c24,8002656c,80025fb0 80025fe4 80026050 80026084 800260f0 80026124
+DAMP_CheckHang,intersect_floor_bsp,direct call or tail jump,00469868,00421708,0046998a 00469bb8,80025c24,800566f0,80025e10 80025e58
+DAMP_CheckHang,cyl_bsp_coll,direct call or tail jump,00469868,004093e0,00469de3,80025c24,800573d0,80026444
+DAMP_ApplyGravity,sniper_forceout,direct call or tail jump,00469efc,004645c8,0046a32b,80026734,8001de84,80026dac
+DAMP_ApplyGravity,push_damp,direct call or tail jump,00469efc,00465e34,0046a0fc,80026734,8001f588,80026d10
+DAMP_ApplyGravity,hurt_damp2,direct call or tail jump,00469efc,0046a77c,0046a39e,80026734,80027200,80026e64
+DAMP_ApplyGravity,FAN_Check,direct call or tail jump,00469efc,00413c24,00469fe5 0046a2e3,80026734,80064d38,800269f8 80026a30
+DAMP_ApplyGravity,SOUND_StopOne,direct call or tail jump,00469efc,00402d5c,0046a2ca,80026734,8007bb90,80026c28
+DAMP_ApplyGravity,SOUND_SpotEffectOne,direct call or tail jump,00469efc,00402fd8,0046a079,80026734,8007bc98,80026b10
+hurt_damp,destroy_alien1,direct call or tail jump,0046a498,0043d6d4,0046a5c8,80027038,80036600,800271b4
+DAMP_ControlAlertDroid,push_damp,direct call or tail jump,0046a840,00465e34,0046aa73,800272fc,8001f588,80027918
+DAMP_ControlAlertDroid,DAMP_LoseInertia2,direct call or tail jump,0046a840,00468800,0046a960 0046a97e,800272fc,80023c60,80027660 80027718
+DAMP_ControlAlertDroid,DAMP_AddToInertia,direct call or tail jump,0046a840,004688d0,0046a8ab 0046a8fc,800272fc,80023eb0,800273ec 800274bc
+DAMP_ControlAlertDroid,DAMP_HandleLooking,direct call or tail jump,0046a840,004689c8,0046aaa6,800272fc,80024188,800279b0
+DAMP_ControlAlertDroid,DAMP_ApplyGravity,direct call or tail jump,0046a840,00469efc,0046aaa1,800272fc,80026734,800279a8
+DAMP_ControlAlertDroid,TurnToAngle,direct call or tail jump,0046a840,00460968,0046ab10,800272fc,80041fb0,80027ab4
+DAMP_ControlAlertDroid,FAN_CheckConveyors,direct call or tail jump,0046a840,00413c80,0046a9c9,800272fc,80064dd8,80027784
+DAMP_ControlAlertDroid,SOUND_StopOne,direct call or tail jump,0046a840,00402d5c,0046ab91,800272fc,8007bb90,80027510
+DAMP_ControlAlertDroid,SOUND_SpotEffectOne,direct call or tail jump,0046a840,00402fd8,0046a91f 0046ac3a,800272fc,8007bc98,800274ec 800279f8
+DAMP_ControlAlertDroid,SOUND_GetPlay,direct call or tail jump,0046a840,004032a8,0046a90f,800272fc,8007bce8,800274d8
+DAMP_ControlAlertDroid,SOUND_SetVolume,direct call or tail jump,0046a840,004032e8,0046a929,800272fc,8007bd08,800274f8
+DAMP_ControlSnowBoard,push_damp,direct call or tail jump,0046ac4c,00465e34,0046ae96 0046aee3 0046b711,80027ae4,8001f588,80028628 80028714 80029ad4
+DAMP_ControlSnowBoard,DAMP_LoseInertia,direct call or tail jump,0046ac4c,004687a4,0046ae20,80027ae4,80023b40,8002849c
+DAMP_ControlSnowBoard,DAMP_ApplyGravity,direct call or tail jump,0046ac4c,00469efc,0046afe2,80027ae4,80026734,80028960
+DAMP_ControlSnowBoard,hurt_damp,direct call or tail jump,0046ac4c,0046a498,0046be86,80027ae4,80027038,8002a1b0
+DAMP_ControlSnowBoard,damp_chaingunsound,direct call or tail jump,0046ac4c,0046c3e4,0046b49f,80027ae4,8002ab68,80029560
+DAMP_ControlSnowBoard,tpath_get_point,direct call or tail jump,0046ac4c,0043c0f8,0046b4e0 0046b526 0046b58a 0046b5ea,80027ae4,80034280,800295bc 80029678 80029794 800298a4
+DAMP_ControlSnowBoard,destroy_alien1,direct call or tail jump,0046ac4c,0043d6d4,0046be73,80027ae4,80036600,8002a1a8
+DAMP_ControlSnowBoard,TurnToAngle,direct call or tail jump,0046ac4c,00460968,0046b777 0046b7a0,80027ae4,80041fb0,80029f88 80029fe4
+DAMP_ControlSnowBoard,intersect_bsp,direct call or tail jump,0046ac4c,00421680,0046bb98 0046bbe6,80027ae4,80056654,80028c78 80028d3c
+DAMP_ControlSnowBoard,intersect_floor_bsp,direct call or tail jump,0046ac4c,00421708,0046b0c7 0046b133,80027ae4,800566f0,80028c34 80028cf8
+DAMP_ControlSnowBoard,strmatch,direct call or tail jump,0046ac4c,0043a040,0046b397,80027ae4,80065fac,80029310
+DAMP_ControlSnowBoard,SOUND_Lookup,direct call or tail jump,0046ac4c,00403c38,0046ac8e 0046ac9b 0046acad,80027ae4,8007a794,80027b60 80027b70 80027b80
+DAMP_ControlSnowBoard,SOUND_StopOne,direct call or tail jump,0046ac4c,00402d5c,0046bd5d 0046bda2 0046bdaa,80027ae4,8007bb90,800294e0 800294ec
+DAMP_ControlSnowBoard,SOUND_IsPlayingOne,direct call or tail jump,0046ac4c,00402d98,0046bd92,80027ae4,8007bbb0,800294d0
+DAMP_ControlSnowBoard,SOUND_SpotEffectOne,direct call or tail jump,0046ac4c,00402fd8,0046b428 0046b43a 0046b460,80027ae4,8007bc98,80029408 80029418 8002949c
+DAMP_DrawBombTarget,gf_text_bigwidth,direct call or tail jump,0046be98,004159d4,0046bf29,8002a1f4,80069070,8002a22c
+DAMP_DrawBombTarget,gf_text_bigleft,direct call or tail jump,0046be98,00415a20,0046bf32,8002a1f4,80069760,8002a240
+DAMP_ControlBomber,DAMP_LoseInertia,direct call or tail jump,0046bf40,004687a4,0046c056 0046c06a,8002a354,80023b40,8002a4d4 8002a524
+DAMP_ControlBomber,DAMP_AddToInertia,direct call or tail jump,0046bf40,004688d0,0046bfbd 0046bfe0,8002a354,80023eb0,8002a450 8002a484
+DAMP_ControlBomber,hurt_damp2,direct call or tail jump,0046bf40,0046a77c,0046c3a9,8002a354,80027200,8002ab14
+DAMP_ControlBomber,setup_alien_draw,direct call or tail jump,0046bf40,0043b65c,0046c247,8002a354,800330dc,8002aa34
+DAMP_ControlBomber,destroy_alien1,direct call or tail jump,0046bf40,0043d6d4,0046c3d3,8002a354,80036600,8002ab44
+DAMP_ControlBomber,find_named_enemy,direct call or tail jump,0046bf40,0045ca88,0046c1d8,8002a354,80054cac,8002a970
+DAMP_ControlBomber,gen_alien,direct call or tail jump,0046bf40,0045cdec,0046c1f8,8002a354,800550a4,8002a9c0
+DAMP_ControlBomber,SOUND_Lookup,direct call or tail jump,0046bf40,00403c38,0046c257,8002a354,8007a794,8002aa40
+DAMP_ControlBomber,SOUND_Start3DDup,direct call or tail jump,0046bf40,00402db0,0046c286,8002a354,8007bbb8,8002aa80
+damp_chaingunsound,SOUND_StopOne,direct call or tail jump,0046c3e4,00402d5c,0046c3fa 0046c416 0046c429 0046c433,8002ab68,8007bb90,8002ab94 8002abb0 8002abd8 8002abe4
+damp_chaingunsound,SOUND_SpotEffectOne,direct call or tail jump,0046c3e4,00402fd8,0046c406,8002ab68,8007bc98,8002abbc
+CHUNK_GetNewChunk,CHUNK_ReleaseChunk,direct call or tail jump,00405138,00405250,004051b7,8002c4f8,8002c68c,8002c5e0
+CHUNK_ReleaseChunk,STREAMER_Free,direct call or tail jump,00405250,00439058,004052b3,8002c68c,80067a20,8002c6b4
+CHUNK_Setup,make_xform_deg,direct call or tail jump,004052d4,0046de70,004055d9,8002c738,8003a780,8002cc5c
+CHUNK_CreateTriangle,CHUNK_GetNewChunk,direct call or tail jump,0040564c,00405138,0040565f,8002cd38,8002c4f8,8002cd84
+CHUNK_CreateTriangle,make_xform_deg,direct call or tail jump,0040564c,0046de70,004058ce,8002cd38,8003a780,8002d158
+CHUNK_SetupDebris,make_xform_deg,direct call or tail jump,00405900,0046de70,00405a46,8002d1e8,8003a780,8002d4d0
+CHUNK_SetupDebris,make_xform_deg_xz,direct call or tail jump,00405900,0046df5c,00405952,8002d1e8,8003ae0c,8002d2ac
+CHUNK_SetupTempDebris,make_xform_deg,direct call or tail jump,00405b44,0046de70,00405d43,8002d590,8003a780,8002db2c
+CHUNK_SetupTempDebris,make_xform_deg_xz,direct call or tail jump,00405b44,0046df5c,00405bb8,8002d590,8003ae0c,8002d654
+CHUNK_ProcessChunkList,CHUNK_ReleaseChunk,direct call or tail jump,00405ea0,00405250,00405ec7,8002dbc8,8002c68c,8002dcb8
+CHUNK_ProcessSmokeDropper,CHUNK_CreateSmoke,direct call or tail jump,00406004,00406070,0040605b,8002dcf0,8002dd60,8002dd40
+CHUNK_ProcessSmokeDropper,CHUNK_Process,direct call or tail jump,00406004,004061d8,00406027 00406062,8002dcf0,8002ded8,8002dd48
+CHUNK_CreateSmoke,CHUNK_GetNewChunk,direct call or tail jump,00406070,00405138,00406082,8002dd60,8002c4f8,8002dd80
+CHUNK_Process,CHUNK_DestroyDebris,direct call or tail jump,004061d8,00406ccc,0040628f,8002ded8,8002f0c0,8002e098
+CHUNK_Process,CHUNK_CheckMoveAndChangeArenas,direct call or tail jump,004061d8,00407e2c,0040626b,8002ded8,80030938,8002e060
+CHUNK_Process,make_explosion,direct call or tail jump,004061d8,0043cb2c,0040641d,8002ded8,80035724,8002e3b8
+CHUNK_Process,FAN_Check,direct call or tail jump,004061d8,00413c24,00406361,8002ded8,80064d38,8002e464
+CHUNK_CreateBubble,CHUNK_GetNewChunk,direct call or tail jump,00406434,00405138,00406448,8002e53c,8002c4f8,8002e55c
+CHUNK_ProcessBubble,CHUNK_CheckMoveAndChangeArenas,direct call or tail jump,00406590,00407e2c,00406609,8002e6c0,80030938,8002e910
+CHUNK_CreateWound,CHUNK_GetNewChunk,direct call or tail jump,004067b8,00405138,004067d0,8002ea10,8002c4f8,8002ea4c
+CHUNK_ProcessWound,CHUNK_CreateSlime,direct call or tail jump,0040690c,00406b3c,00406b06,8002eba8,8002eebc,8002ee7c
+CHUNK_CreateSlime,CHUNK_GetNewChunk,direct call or tail jump,00406b3c,00405138,00406b51,8002eebc,8002c4f8,8002eef4
+CHUNK_DestroyDebris,CHUNK_GetNewChunk,direct call or tail jump,00406ccc,00405138,00406d04 00406d17,8002f0c0,8002c4f8,8002f10c 8002f278
+CHUNK_DestroyDebris,CHUNK_Setup,direct call or tail jump,00406ccc,004052d4,00406e09,8002f0c0,8002c738,8002f298
+CHUNK_CreateStreamer,CHUNK_GetNewChunk,direct call or tail jump,0040741c,00405138,00407431,8002f2dc,8002c4f8,8002f304
+CHUNK_CreateStreamer,CHUNK_ReleaseChunk,direct call or tail jump,0040741c,00405250,00407462,8002f2dc,8002c68c,8002f454
+CHUNK_CreateStreamer,STREAMER_GetStreamer,direct call or tail jump,0040741c,00439088,00407451,8002f2dc,80067a7c,8002f31c
+CHUNK_CreateStreamer,STREAMER_InitRaw,direct call or tail jump,0040741c,004390ec,004074e9,8002f2dc,80067ae8,8002f378
+CHUNK_CreateStreamer,STREAMER_AddSection,direct call or tail jump,0040741c,0043911c,004074fb,8002f2dc,80067b0c,8002f388
+CHUNK_SpawnStreamer,CHUNK_GetNewChunk,direct call or tail jump,004075e4,00405138,004075fc,8002f47c,8002c4f8,8002f498
+CHUNK_SpawnStreamer,CHUNK_ReleaseChunk,direct call or tail jump,004075e4,00405250,00407632,8002f47c,8002c68c,8002f4c0
+CHUNK_SpawnStreamer,STREAMER_GetStreamer,direct call or tail jump,004075e4,00439088,00407621,8002f47c,80067a7c,8002f4b0
+CHUNK_SpawnStreamer,STREAMER_InitRaw,direct call or tail jump,004075e4,004390ec,00407729,8002f47c,80067ae8,8002f5f4
+CHUNK_SpawnStreamer,STREAMER_AddSection,direct call or tail jump,004075e4,0043911c,00407741,8002f47c,80067b0c,8002f604
+CHUNK_RunStreamerStart,CHUNK_SpawnStreamer,direct call or tail jump,00407774,004075e4,0040795f,8002f64c,8002f47c,8002fc38
+CHUNK_RunStreamerStart,CHUNK_CheckMoveAndChangeArenas,direct call or tail jump,00407774,00407e2c,00407810,8002f64c,80030938,8002f854
+CHUNK_RunStreamerStart,STREAMER_Update,direct call or tail jump,00407774,004392a4,00407882,8002f64c,80067ee0,8002faf4
+CHUNK_RunStreamer,CHUNK_CheckMoveAndChangeArenas,direct call or tail jump,00407974,00407e2c,004079d9,8002fc90,80030938,8002fdec
+CHUNK_RunStreamer,destroy_alien,direct call or tail jump,00407974,0043d670,00407dd0,8002fc90,80036598,80030414
+CHUNK_RunStreamer,FAN_Check,direct call or tail jump,00407974,00413c24,00407a70,8002fc90,80064d38,80030504
+CHUNK_RunStreamer,STREAMER_Update,direct call or tail jump,00407974,004392a4,00407a38,8002fc90,80067ee0,80030464
+CHUNK_RunStreamer,stats_registeralienkill,direct call or tail jump,00407974,0043357c,00407dba,8002fc90,8006d274,800303ec
+CHUNK_CheckMoveAndChangeArenas,intersect_bsp,direct call or tail jump,00407e2c,00421680,00407e52 00407e7e 00407eb7,80030938,80056654,8003097c 800309c0 80030a24
+animate_alien,destroy_alien_quiet,direct call or tail jump,0043a89c,0043d7bc,0043aaed,80032724,80036770,8003279c
+animate_alien,SOUND_Lookup,direct call or tail jump,0043a89c,00403c38,0043a94c,80032724,8007a794,80032914
+animate_alien,SOUND_Start3DDup,direct call or tail jump,0043a89c,00402db0,0043a970,80032724,8007bbb8,8003295c
+setup_alien_draw,make_xform_deg_xyzs,direct call or tail jump,0043b65c,0046dfe8,0043bb94,800330dc,8003b008,800336ec
+setup_alien_defaults,setup_alien_draw,direct call or tail jump,0043bc20,0043b65c,0043bce6,80033bdc,800330dc,80033d00
+setup_alien_defaults,cmdtab_get_setup,direct call or tail jump,0043bc20,0043d96c,0043bcc3,80033bdc,80036a78,80033c70
+setup_alien_defaults,tcmd_alien,direct call or tail jump,0043bc20,00440bc8,0043bd24,80033bdc,8004492c,80033cf4
+setup_alien_defaults,strmatch,direct call or tail jump,0043bc20,0043a040,0043bcd7,80033bdc,80065fac,80033c94
+setup_alien_defaults,stats_registeralien,direct call or tail jump,0043bc20,00433538,0043bced,80033bdc,8006d1ec,80033d08
+arena_aliens,setup_alien_defaults,direct call or tail jump,0043bd38,0043bc20,0043be88 0043bfe2,80033d2c,80033bdc,80033efc 8003411c
+arena_aliens,get_free_alien,direct call or tail jump,0043bd38,0045fd4c,0043bde2 0043bf6a,80033d2c,80040670,80033e40 80034064
+arena_aliens,make_enemy_clone,direct call or tail jump,0043bd38,00404374,0043be01 0043bf88,80033d2c,80061014,80033e8c 80034094
+arena_aliens,strmatch,direct call or tail jump,0043bd38,0043a040,0043bed9 0043c036 0043c06b 0043c097,80033d2c,80065fac,80033f4c 80034178 800341e0 80034214
+tpath_alien,tpath_get_point,direct call or tail jump,0043c258,0043c0f8,0043c37b 0043c3f3 0043c404,800347f8,80034280,80034d74 80034e14 80034e2c
+tpath_play,tpath_get_point,direct call or tail jump,0043c794,0043c0f8,0043c7aa,80035148,80034280,80035168
+tmove_aliens,animate_alien,direct call or tail jump,0043c7dc,0043a89c,0043c8dc,800351b0,80032724,8003536c
+tmove_aliens,tpath_alien,direct call or tail jump,0043c7dc,0043c258,0043c88f,800351b0,800347f8,800352e4
+tmove_aliens,change_alien_arena,direct call or tail jump,0043c7dc,0043ca00,0043c9c4,800351b0,8003559c,80035268
+tmove_aliens,handle_door_alien,direct call or tail jump,0043c7dc,0043cc68,0043c83b,800351b0,80035750,80035224
+tmove_aliens,trun_pickup,direct call or tail jump,0043c7dc,0043daf4,0043c8d5,800351b0,80036d00,80035364
+tmove_aliens,trun_thrownpickup,direct call or tail jump,0043c7dc,0043deac,0043c9d8,800351b0,80037270,80035338
+tmove_aliens,handle_cow_alien,direct call or tail jump,0043c7dc,00440074,0043c9ae,800351b0,80039dbc,80035240
+tmove_aliens,tgrav_alien,direct call or tail jump,0043c7dc,0045e74c,0043c8a7,800351b0,8003d4f0,80035304
+tmove_aliens,tinertia_alien,direct call or tail jump,0043c7dc,0045e810,0043c8ae,800351b0,8003d648,8003530c
+tmove_aliens,tcmd_alien,direct call or tail jump,0043c7dc,00440bc8,0043c875,800351b0,8004492c,80035288
+tmove_aliens,toper_alien,direct call or tail jump,0043c7dc,0045b6c8,0043c896,800351b0,80052b38,800352ec
+tmove_aliens,tmove_bullet,direct call or tail jump,0043c7dc,00462708,0043c9f3,800351b0,8005b0c8,80035570
+change_alien_arena,debug_error,direct call or tail jump,0043ca00,0040a2d0,0043cae4 0043cb18,8003559c,800733c8,8003561c 80035708
+handle_door_alien,show_arena,direct call or tail jump,0043cc68,0041a11c,0043cdae 0043ce8d,80035750,80016784,80035818 80035924 800359a4
+handle_door_alien,door_play_sound,direct call or tail jump,0043cc68,0043cf9c,0043ccd1 0043cdbb,80035750,80035b28,80035828 80035a60
+door_play_sound,SOUND_Lookup,direct call or tail jump,0043cf9c,00403c38,0043cfd0,80035b28,8007a794,80035b58
+door_play_sound,SOUND_Start3DDup,direct call or tail jump,0043cf9c,00402db0,0043cfd9,80035b28,8007bbb8,80035b90
+destroy_alien0,CHUNK_GetNewChunk,direct call or tail jump,0043d224,00405138,0043d390 0043d632,80036108,8002c4f8,800363b4 800364f8
+destroy_alien0,CHUNK_ReleaseChunk,direct call or tail jump,0043d224,00405250,0043d4b4,80036108,8002c68c,8003614c
+destroy_alien0,CHUNK_Setup,direct call or tail jump,0043d224,004052d4,0043d3a4,80036108,8002c738,80036518
+destroy_alien0,CHUNK_SetupDebris,direct call or tail jump,0043d224,00405900,0043d64d,80036108,8002d1e8,800363d0
+destroy_alien0,CHUNK_CreateSlime,direct call or tail jump,0043d224,00406b3c,0043d604,80036108,8002eebc,800364cc
+destroy_alien0,destroy_alien_quiet,direct call or tail jump,0043d224,0043d7bc,0043d3c1,80036108,80036770,80036540
+destroy_alien0,SOUND_Lookup,direct call or tail jump,0043d224,00403c38,0043d2ad,80036108,8007a794,800361c0
+destroy_alien0,SOUND_StopDup,direct call or tail jump,0043d224,00402d04,0043d25f,80036108,8007bb70,80036178
+destroy_alien0,SOUND_Start3DDup,direct call or tail jump,0043d224,00402db0,0043d2d1,80036108,8007bbb8,80036214
+destroy_alien,destroy_alien0,direct call or tail jump,0043d670,0043d224,0043d6c8,80036598,80036108,800365b8
+destroy_alien1,destroy_alien,direct call or tail jump,0043d6d4,0043d670,0043d723,80036600,80036598,80036690
+clear_commanders,hurt_damp,direct call or tail jump,0043d734,0046a498,0043d78a,800366ac,80027038,80036730
+destroy_alien_quiet,CHUNK_ReleaseChunk,direct call or tail jump,0043d7bc,00405250,0043d871,80036770,8002c68c,80036868
+destroy_alien_quiet,clear_commanders,direct call or tail jump,0043d7bc,0043d734,0043d860,80036770,800366ac,80036938
+destroy_alien_quiet,free_enemy_clone,direct call or tail jump,0043d7bc,004044d4,0043d841,80036770,80061180,80036910
+destroy_alien_quiet,SOUND_StopDup,direct call or tail jump,0043d7bc,00402d04,0043d7ec,80036770,8007bb70,80036894
+destroy_alien_quiet_ds,destroy_alien_quiet,direct call or tail jump,0043d884,0043d7bc,0043d8f7,80036958,80036770,80036974
+cmdtab_get_setup,cmdtab_get_obtab,direct call or tail jump,0043d96c,0043d93c,0043d972,80036a78,80036a20,80036a80
+cmdtab_get_arena,cmdtab_get_setup,direct call or tail jump,0043d99c,0043d96c,0043d9a2,80036ad4,80036a78,80036adc
+cmdtab_get_arena_info,cmdtab_get_arena,direct call or tail jump,0043d9cc,0043d99c,0043d9dd,80036b30,80036ad4,80036b58
+cmdtab_get_arena_info,strmatch,direct call or tail jump,0043d9cc,0043a040,0043d9f2,80036b30,80065fac,80036b78
+cmdtab_get_arena_control,cmdtab_get_arena,direct call or tail jump,0043da80,0043d99c,0043da8a,80036c1c,80036ad4,80036c34
+cmdtab_get_arena_control,strmatch,direct call or tail jump,0043da80,0043a040,0043da9f,80036c1c,80065fac,80036c5c
+trun_pickup,mickDISTANCE,direct call or tail jump,0043daf4,00417480,0043ddfb,80036d00,80010adc,8003717c
+trun_pickup,setup_alien_draw,direct call or tail jump,0043daf4,0043b65c,0043dbdf,80036d00,800330dc,80036e54
+trun_pickup,destroy_alien_quiet,direct call or tail jump,0043daf4,0043d7bc,0043dc27,80036d00,80036770,80036ed4
+trun_pickup,TurnToAngle,direct call or tail jump,0043daf4,00460968,0043dd27,80036d00,80041fb0,80037104
+trun_pickup,find_named_enemy,direct call or tail jump,0043daf4,0045ca88,0043db71,80036d00,80054cac,80036db4
+trun_pickup,gen_alien,direct call or tail jump,0043daf4,0045cdec,0043db8d,80036d00,800550a4,80036e04
+trun_pickup,strmatch,direct call or tail jump,0043daf4,0043a040,0043dc3e 0043de6c 0043de81,80036d00,80065fac,80036ee8 800371dc 800371f4
+trun_pickup,SOUND_SpotEffectOne,direct call or tail jump,0043daf4,00402fd8,0043de56,80036d00,8007bc98,800371c4
+trun_thrownpickup,CHUNK_CreateStreamer,direct call or tail jump,0043deac,0040741c,0043e57a,80037270,8002f2dc,80037ad4
+trun_thrownpickup,setup_alien_draw,direct call or tail jump,0043deac,0043b65c,0043e007,80037270,800330dc,8003748c
+trun_thrownpickup,make_explosion,direct call or tail jump,0043deac,0043cb2c,0043e4a6,80037270,80035724,80037c18
+trun_thrownpickup,destroy_alien1,direct call or tail jump,0043deac,0043d6d4,0043e190,80037270,80036600,800376e8
+trun_thrownpickup,destroy_alien_quiet,direct call or tail jump,0043deac,0043d7bc,0043e08f 0043e4ad,80037270,80036770,80037d40
+trun_thrownpickup,trun_thumper,direct call or tail jump,0043deac,0043e690,0043e1a6 0043e565,80037270,80037d68,800376f8 80037a90
+trun_thrownpickup,trun_holodamp,direct call or tail jump,0043deac,0043e860,0043e1d9,80037270,8003806c,80037734
+trun_thrownpickup,trun_seal,direct call or tail jump,0043deac,0043e980,0043e1ea,80037270,800381b4,80037754
+trun_thrownpickup,trun_sbone,direct call or tail jump,0043deac,0043ea84,0043e1fb,80037270,800382f8,80037764
+trun_thrownpickup,Alien2AlienBBoxHit,direct call or tail jump,0043deac,0043eb48,0043e307,80037270,800383c0,80037944
+trun_thrownpickup,trun_twister,direct call or tail jump,0043deac,0043ee98,0043e1c2,80037270,8003888c,80037718
+trun_thrownpickup,trun_collectedpickup,direct call or tail jump,0043deac,0043ef18,0043def8,80037270,80038954,800372a4
+trun_thrownpickup,trun_ws_nuke,direct call or tail jump,0043deac,0043efcc,0043df11,80037270,80038b64,80037744
+trun_thrownpickup,trun_WMIB,direct call or tail jump,0043deac,0043f18c,0043e078,80037270,80038e50,80037708
+trun_thrownpickup,HideBonesTooth,direct call or tail jump,0043deac,0043ffd4,0043df93,80037270,80039c30,800373e0
+trun_thrownpickup,find_named_enemy,direct call or tail jump,0043deac,0045ca88,0043dfa5 0043e5ae,80037270,80054cac,800373f4 80037c2c
+trun_thrownpickup,gen_alien,direct call or tail jump,0043deac,0045cdec,0043dfc5,80037270,800550a4,80037444
+trun_thrownpickup,damage_area,direct call or tail jump,0043deac,00463a94,0043e170 0043e189 0043e47c 0043e497,80037270,8005d6dc,800376b8 800376e0 80037bd4 80037c00
+trun_thrownpickup,make_enemy_clone,direct call or tail jump,0043deac,00404374,0043e5d5,80037270,80061014,80037c6c
+trun_thrownpickup,free_enemy_clone,direct call or tail jump,0043deac,004044d4,0043e5c1,80037270,80061180,80037c48
+trun_thrownpickup,debug_error,direct call or tail jump,0043deac,0040a2d0,0043e0a3,80037270,800733c8,800374e8
+trun_thrownpickup,SOUND_Lookup,direct call or tail jump,0043deac,00403c38,0043e017 0043e644,80037270,8007a794,80037498 80037cd0 80037d28
+trun_thrownpickup,SOUND_Start3DDup,direct call or tail jump,0043deac,00402db0,0043e046 0043e679,80037270,8007bbb8,800374d4 80037d18
+trun_thrownpickup,SOUND_SpotEffectOne,direct call or tail jump,0043deac,00402fd8,0043e59a,80037270,8007bc98,80037af4
+trun_thumper,DAMP_ShakeScreen,direct call or tail jump,0043e690,00467f7c,0043e6fc,80037d68,80022fd0,80037e1c
+trun_thumper,destroy_alien,direct call or tail jump,0043e690,0043d670,0043e818,80037d68,80036598,8003803c
+trun_thumper,destroy_alien1,direct call or tail jump,0043e690,0043d6d4,0043e726,80037d68,80036600,80037da8
+trun_thumper,strmatch,direct call or tail jump,0043e690,0043a040,0043e838 0043e84d,80037d68,80065fac,80037e7c 80037e94
+trun_thumper,stats_registeralienkill,direct call or tail jump,0043e690,0043357c,0043e802,80037d68,8006d274,80038014
+trun_holodamp,destroy_alien1,direct call or tail jump,0043e860,0043d6d4,0043e972,8003806c,80036600,8003819c
+trun_holodamp,Alien2AlienBBoxHit,direct call or tail jump,0043e860,0043eb48,0043e93c,8003806c,800383c0,80038168
+trun_holodamp,SOUND_StopDup,direct call or tail jump,0043e860,00402d04,0043e89a,8003806c,8007bb70,800380c0
+trun_holodamp,SOUND_Start3DDup,direct call or tail jump,0043e860,00402db0,0043e8e3,8003806c,8007bbb8,80038120
+trun_seal,destroy_alien1,direct call or tail jump,0043e980,0043d6d4,0043ea10,800381b4,80036600,80038278
+Alien2AlienBBoxHit,hit_vec_bbox_2_noz,direct call or tail jump,0043eb48,0045f588,0043eddf,800383c0,8003f710,80038758
+trun_twister,CHUNK_CreateStreamer,direct call or tail jump,0043ee98,0040741c,0043eef4,8003888c,8002f2dc,8003890c
+trun_twister,destroy_alien1,direct call or tail jump,0043ee98,0043d6d4,0043ef07,8003888c,80036600,8003893c
+trun_collectedpickup,destroy_alien_quiet,direct call or tail jump,0043ef18,0043d7bc,0043efbf,80038954,80036770,80038b4c
+trun_ws_nuke,mickDISTANCE,direct call or tail jump,0043efcc,00417480,0043f005,80038b64,80010adc,80038c14
+trun_ws_nuke,CHUNK_GetNewChunk,direct call or tail jump,0043efcc,00405138,0043f086,80038b64,8002c4f8,80038cd8
+trun_ws_nuke,CHUNK_Setup,direct call or tail jump,0043efcc,004052d4,0043f099,80038b64,8002c738,80038cf8
+trun_ws_nuke,destroy_alien_quiet,direct call or tail jump,0043efcc,0043d7bc,0043f0ce,80038b64,80036770,80038d68
+trun_ws_nuke,damage_area,direct call or tail jump,0043efcc,00463a94,0043f056 0043f071,80038b64,8005d6dc,80038c8c 80038cb4
+trun_ws_nuke,SOUND_Start3DDup,direct call or tail jump,0043efcc,00402db0,0043f0c7,80038b64,8007bbb8,80038d60
+trun_WMIB,make_explosion,direct call or tail jump,0043f18c,0043cb2c,0043f239,80038e50,80035724,80038f78
+trun_WMIB,destroy_alien_quiet,direct call or tail jump,0043f18c,0043d7bc,0043f242,80038e50,80036770,80038f80
+trun_WMIB,damage_area,direct call or tail jump,0043f18c,00463a94,0043f211 0043f22a,80038e50,8005d6dc,80038f38 80038f60
+GenerateBonesAirstrike,find_named_enemy,direct call or tail jump,0043fa0c,0045ca88,0043fa82,80039158,80054cac,80039274
+GenerateBonesAirstrike,gen_alien,direct call or tail jump,0043fa0c,0045cdec,0043faa9,80039158,800550a4,800392c4
+GenerateBonesAirstrike,cyl_bsp_coll,direct call or tail jump,0043fa0c,004093e0,0043fc1d 0043fe86 0043ff17 0043ffc1,80039158,800573d0,800396c4 80039734 800398e0 80039958
+GenerateBonesAirstrike,airstrike_anim,direct call or tail jump,0043fa0c,004398f0,0043fa22,80039158,800660a4,80039184
+handle_cow_alien,destroy_alien1,direct call or tail jump,00440074,0043d6d4,0044020e,80039dbc,80036600,8003a078
+handle_cow_alien,Alien_CheckTouchDamage,direct call or tail jump,00440074,0045cf60,004400df 004400f5,80039dbc,800552c0,80039de8 80039e00
+find_hide,rndint,direct call or tail jump,0045dbac,00402b24,0045dca2,8003c038,8001063c,8003c478
+find_hide,intersect_bsp,direct call or tail jump,0045dbac,00421680,0045de04 0045de3c 0045de8e,8003c038,80056654,8003c1e0 8003c224 8003c294
+move_hide,rndint,direct call or tail jump,0045dfac,00402b24,0045e0a1,8003c5ac,8001063c,8003c8a4
+thome_turn,thome_turn2,direct call or tail jump,0045e430,0045e2bc,0045e43a,8003cc04,8003c998,8003cc0c
+thome_weak,ALIEN_Strafe,direct call or tail jump,0045e448,0045ec18,0045e50f,8003cc24,8003dfb4,8003ce14
+tgrav_alien,FAN_Check,direct call or tail jump,0045e74c,00413c24,0045e796,8003d4f0,80064d38,8003d58c
+tinertia_alien,check_connect,direct call or tail jump,0045e810,0041c550,0045ec02,8003d648,800194b0,8003df90
+tinertia_alien,destroy_alien_quiet_ds,direct call or tail jump,0045e810,0043d884,0045eb3c,8003d648,80036958,8003df60
+tinertia_alien,xtpush_alien,direct call or tail jump,0045e810,0045fec4,0045e985 0045ea61,8003d648,80040998,8003db54 8003ddc4
+tinertia_alien,FAN_CheckConveyors,direct call or tail jump,0045e810,00413c80,0045e92e,8003d648,80064dd8,8003da04
+ALIEN_Strafe,create_ricochet,direct call or tail jump,0045ec18,0041e8f4,0045edb8 0045edd7,8003dfb4,8001c54c,8003e420 8003e448
+ALIEN_Strafe,hurt_damp,direct call or tail jump,0045ec18,0046a498,0045ede4,8003dfb4,80027038,8003e450
+ALIEN_Strafe,intersect_bsp,direct call or tail jump,0045ec18,00421680,0045ed4b 0045ed9d,8003dfb4,80056654,8003e39c 8003e400
+free_all_debris,free_enemy_clone,direct call or tail jump,0045fc38,004044d4,0045fc56,800404a0,80061180,800404cc
+clear_dead_aliens,put_free_alien,direct call or tail jump,0045fc68,0045fce0,0045fccd,800404f4,800405c8,800405a0
+clear_dead_aliens,free_enemy_clone,direct call or tail jump,0045fc68,004044d4,0045fc9b,800404f4,80061180,80040554
+put_free_alien,debug_error,direct call or tail jump,0045fce0,0040a2d0,0045fd03,800405c8,800733c8,80040620
+get_free_alien,destroy_alien_quiet,direct call or tail jump,0045fd4c,0043d7bc,0045fdff,80040670,80036770,800408d8
+get_free_alien,put_free_alien,direct call or tail jump,0045fd4c,0045fce0,0045fe06,80040670,800405c8,800408e0
+get_free_alien,strmatch,direct call or tail jump,0045fd4c,0043a040,0045fdcd 0045fe4e 0045fe62 0045fe72,80040670,80065fac,80040718 80040744 80040794 80040828 8004083c 800408a8 800408bc
+get_free_alien,debug_error,direct call or tail jump,0045fd4c,0040a2d0,0045feb1,80040670,800733c8,8004090c
+xtpush_alien,BSP_RegisterHit,direct call or tail jump,0045fec4,0040d560,0046000d,80040998,80063840,80041118
+alien_wall_ad,intersect_bsp,direct call or tail jump,004603d4,00421680,0046044f,80041420,80056654,80041558
+alien_floor_blu,intersect_floor_bsp,direct call or tail jump,0046046c,00421708,004604f6,80041578,800566f0,80041738
+damp_visible_loc,intersect_bsp,direct call or tail jump,00460518,00421680,00460578 004605b8,8004175c,80056654,80041804 80041850
+damp_visible,intersect_bsp,direct call or tail jump,004605d0,00421680,004606d2 00460716,80041880,80056654,80041ac0 80041b0c
+alien_visible,intersect_bsp,direct call or tail jump,00460730,00421680,00460854 00460898,80041b44,80056654,80041d90 80041ddc
+alien_object_center,ALIEN_FindPart,direct call or tail jump,004608b0,0045edf4,004608c9,80041e14,8003e480,80041e44
+find_jump_set,rndint,direct call or tail jump,00460a6c,00402b24,00460ac4,80042130,8001063c,800423f8
+find_jump_turngo,TurnToAngle,direct call or tail jump,00460d24,00460968,00460d69,800424cc,80041fb0,8004258c
+alien_target_place,rndint,direct call or tail jump,00460f00,00402b24,00460f10 00460f33,8004297c,8001063c,800429c4 80042abc 80042b38
+alien_target_fire,rndint,direct call or tail jump,00461024,00402b24,00461075 00461113 004611a5 004611c5,80042da0,8001063c,80042ec0 80042f50 8004315c 80043184
+bounce_alien,scale_bbox,direct call or tail jump,004611e4,0045ee88,00461214 0046126a,800431cc,8003e560,8004324c 800432f8
+alien_get_buddy,rndint,direct call or tail jump,004614d0,00402b24,00461527,80043864,8001063c,800438e8
+alien_get_buddy,intersect_bsp,direct call or tail jump,004614d0,00421680,004616c2,80043864,80056654,80043b14
+alien_get_buddy,strmatch,direct call or tail jump,004614d0,0043a040,0046150e 0046154a 004615b1 0046163f,80043864,80065fac,800438bc 80043920 800439a4 80043a44
+gosub_error,debug_error,direct call or tail jump,00440300,0040a2d0,00440345 00440374,80044028,800733c8,8004406c
+give_order,give_order2,direct call or tail jump,00440384,004405d0,004403ce 004405ae,80044084,80044358,800440e4 8004430c
+give_order,intersect_bsp,direct call or tail jump,00440384,00421680,00440553,80044084,80056654,80044298
+give_order,strmatch,direct call or tail jump,00440384,0043a040,00440433,80044084,80065fac,80044154
+give_order2,gosub_error,direct call or tail jump,004405d0,00440300,004406a8,80044358,80044028,80044400
+give_order2,move_home_fix,direct call or tail jump,004405d0,0045a1dc,004408e6,80044358,800502a0,80044788
+give_order2,strmatch,direct call or tail jump,004405d0,0043a040,0044075b,80044358,80065fac,8004448c
+tcmd_alien,rndint,direct call or tail jump,00440bc8,00402b24,00443413 0044364e 00443a6b 00443d4e 004469b5 00446cb9 0044a6ba 0044a6f0 0044b7de 0044b9c6 0044ba03 00451294,8004492c,8001063c,80045f1c 80045fd8 80046104 80046248 80046c24 80048458 800484cc 80049054 800493b4 8004943c 8004b7ac
+tcmd_alien,get_arena,direct call or tail jump,00440bc8,00419c54,004544ac 00454621 004546ea,8004492c,80015d14,8004e120 8004e1bc 8004e2a0
+tcmd_alien,show_arenaname,direct call or tail jump,00440bc8,0041a1ac,0045435d,8004492c,80016868,8004e030
+tcmd_alien,find_arenaname,direct call or tail jump,00440bc8,0041a244,00452708,8004492c,80016930,8004cca4
+tcmd_alien,load_arenaname,direct call or tail jump,00440bc8,0041a2d0,0045439e,8004492c,800169f0,8004e04c
+tcmd_alien,trav_damp_collide,direct call or tail jump,00440bc8,0041d2c4,00454490,8004492c,8001a770,8004e10c
+tcmd_alien,sniper_forceout,direct call or tail jump,00440bc8,004645c8,0044c13c 00450dec 00450f79,8004492c,8001de84,800499d8 8004b138
+tcmd_alien,DAMP_ShakeScreen,direct call or tail jump,00440bc8,00467f7c,004484d9,8004492c,80022fd0,800474c8
+tcmd_alien,sliding_init,direct call or tail jump,00440bc8,00468b64,00457a82,8004492c,800243e4,8004f1c4
+tcmd_alien,update_slide_speed,direct call or tail jump,00440bc8,00468be0,00457ac3,8004492c,80024454,8004f258
+tcmd_alien,damp_chaingunsound,direct call or tail jump,00440bc8,0046c3e4,00450e97 00451003,8004492c,8002ab68,8004b31c
+tcmd_alien,CHUNK_GetNewChunk,direct call or tail jump,00440bc8,00405138,00445849,8004492c,8002c4f8,800468d4
+tcmd_alien,CHUNK_ReleaseChunk,direct call or tail jump,00440bc8,00405250,004455d2,8004492c,8002c68c,80046628
+tcmd_alien,CHUNK_Setup,direct call or tail jump,00440bc8,004052d4,0044587a,8004492c,8002c738,80046900
+tcmd_alien,CHUNK_CreateBubble,direct call or tail jump,00440bc8,00406434,004457e5,8004492c,8002e53c,80046830
+tcmd_alien,CHUNK_CreateWound,direct call or tail jump,00440bc8,004067b8,00445637,8004492c,8002ea10,8004668c
+tcmd_alien,CHUNK_CreateSlime,direct call or tail jump,00440bc8,00406b3c,004486ee,8004492c,8002eebc,800477b0
+tcmd_alien,setup_alien_defaults,direct call or tail jump,00440bc8,0043bc20,00447edc 0044a9df,8004492c,80033bdc,800471ac 80048754
+tcmd_alien,tpath_get_point,direct call or tail jump,00440bc8,0043c0f8,004412f1 00451deb,8004492c,80034280,80044cd4 8004c3a8
+tcmd_alien,tpath_play,direct call or tail jump,00440bc8,0043c794,0044138e,8004492c,80035148,80044d54
+tcmd_alien,change_alien_arena,direct call or tail jump,00440bc8,0043ca00,004527dd,8004492c,8003559c,8004cd70
+tcmd_alien,make_explosion,direct call or tail jump,00440bc8,0043cb2c,00453685 004537f8,8004492c,80035724,8004d7d0 8004d924
+tcmd_alien,destroy_alien1,direct call or tail jump,00440bc8,0043d6d4,004422af 00442300 0044c0c6,8004492c,80036600,8004993c
+tcmd_alien,destroy_alien_quiet,direct call or tail jump,00440bc8,0043d7bc,0044bfde,8004492c,80036770,800486c4 800497c4
+tcmd_alien,dir_to_obj,direct call or tail jump,00440bc8,0045da40,00441bbf 00441e33,8004492c,8003bd0c,80045164 800455c4
+tcmd_alien,opcompare,direct call or tail jump,00440bc8,0045da90,004491eb 00449599 004498d3 00449c0d 0044c262 0044c62c 0044c97c 0044da92 0044de09 0044e1c8 0044e587 0044fe55 00454067 004554ea 00455f79 004562b9 00456682 00457c3f 0045841b 004587fe,8004492c,8003bdb0,80047c28
+tcmd_alien,find_hide,direct call or tail jump,00440bc8,0045dbac,0044e85a,8004492c,8003c038,8004a288
+tcmd_alien,move_hide,direct call or tail jump,00440bc8,0045dfac,0044eb2a,8004492c,8003c5ac,8004a2c0
+tcmd_alien,ALIEN_FindPartN,direct call or tail jump,00440bc8,0045ee40,00458e12,8004492c,8003e4f0,8004f6a8
+tcmd_alien,scale_bbox,direct call or tail jump,00440bc8,0045ee88,0044bd00,8004492c,8003e560,80049714
+tcmd_alien,get_free_alien,direct call or tail jump,00440bc8,0045fd4c,00447e16 0044a928,8004492c,80040670,80047100 80048688
+tcmd_alien,alien_wall_ad,direct call or tail jump,00440bc8,004603d4,004550cd 004575ac,8004492c,80041420,8004e3e4 8004edc8
+tcmd_alien,alien_floor_blu,direct call or tail jump,00440bc8,0046046c,00456a3b 00456d69 00457597,8004492c,80041578,8004e960 8004e9e4 8004eda8
+tcmd_alien,damp_visible_loc,direct call or tail jump,00440bc8,00460518,00459ed1,8004492c,8004175c,8005017c
+tcmd_alien,damp_visible,direct call or tail jump,00440bc8,004605d0,00446fe3 00447641 00457582,8004492c,80041880,80046d54 80046ea8 8004ed80
+tcmd_alien,alien_visible,direct call or tail jump,00440bc8,00460730,00447327,8004492c,80041b44,80046e18
+tcmd_alien,alien_object_center,direct call or tail jump,00440bc8,004608b0,0044a920,8004492c,80041e14,80048680
+tcmd_alien,TurnToAngle,direct call or tail jump,00440bc8,00460968,0044b52f 0044b5d7 0044b83a 0044bad6 0044bb08 0045918a,8004492c,80041fb0,80048d48 80048e50 80049128 80049548 800495bc 8004f7a8
+tcmd_alien,find_jump_set,direct call or tail jump,00440bc8,00460a6c,0044ee16,8004492c,80042130,8004a310
+tcmd_alien,find_jump_turngo,direct call or tail jump,00440bc8,00460d24,0044f101,8004492c,800424cc,8004a360
+tcmd_alien,alien_target_place,direct call or tail jump,00440bc8,00460f00,00457ed9,8004492c,8004297c,8004f368
+tcmd_alien,alien_target_fire,direct call or tail jump,00440bc8,00461024,00457fc4,8004492c,80042da0,8004f3c0
+tcmd_alien,bounce_alien,direct call or tail jump,00440bc8,004611e4,00459464,8004492c,800431cc,8004f844
+tcmd_alien,angle_to_me_alien,direct call or tail jump,00440bc8,004612e0,004594ba,8004492c,80043418,8004f89c
+tcmd_alien,alien_get_buddy,direct call or tail jump,00440bc8,004614d0,0044b376,8004492c,80043864,80048c10
+tcmd_alien,give_order,direct call or tail jump,00440bc8,00440384,00441d36,8004492c,80044084,80045458
+tcmd_alien,get_var_ptr,direct call or tail jump,00440bc8,00440944,00443051 004430c4 00443137 004431aa 00443220 004432ed 00443363 004433d6 0044401e 004465c2 00449e99 00449fb2 0044a0a0 0044f6af 0044f711 0044f775 0044f7e3 0044fa95 0044fe30 004514cd 00451698 0045170b 00451781 004517fa 0045789f 00458295 00459be1 00459c5d,8004492c,800447d0,8004a4b8 8004a4fc 8004a548 8004a5d8 8004a708 8004a854 8004f920 8004f980 8004faa8
+tcmd_alien,get_flag_ptr,direct call or tail jump,00440bc8,00440a34,004500be 00450115 00450170 00450263 00450573,8004492c,80044898,8004a88c 8004a8dc 8004a930 8004a998 8004aa00
+tcmd_alien,move_home_fix,direct call or tail jump,00440bc8,0045a1dc,00441ede 0044b258 00450aa6 004576ad,8004492c,800502a0,8004abbc 8004ef24
+tcmd_alien,ALIEN_BlowPartOffNoBlood,direct call or tail jump,00440bc8,0045c498,004456c2,8004492c,800543e0,800466f8
+tcmd_alien,ALIEN_BlowPartOff,direct call or tail jump,00440bc8,0045c510,0044567d 004456a1,8004492c,80054450,800466d8
+tcmd_alien,find_named_enemy,direct call or tail jump,00440bc8,0045ca88,00451c58 00451d70 00451f0a 00451fda 00452321 00452463 00452598 00452759,8004492c,80054cac,8004c210 8004c324 8004c4a8 8004c548 8004c898 8004c9bc 8004cac0 8004cd08
+tcmd_alien,find_max_id,direct call or tail jump,00440bc8,0045cb04,00451b9f 00451c07 00451c77 00451d8f 00451f29 00451ff9 00452340 0045248b 004525b7,8004492c,80054d40,8004c0d8 8004c17c 8004c228 8004c33c 8004c4c0 8004c560 8004c8b0 8004c9dc 8004cad8
+tcmd_alien,find_door_alien,direct call or tail jump,00440bc8,0045cb88,00452787,8004492c,80054dd0,8004cd24
+tcmd_alien,gen_blit_alien,direct call or tail jump,00440bc8,0045cca8,00451adf 00451be0 00451c48,8004492c,80054ee0,8004c040 8004c154 8004c1fc
+tcmd_alien,gen_alien,direct call or tail jump,00440bc8,0045cdec,00451cb2 00451e2b 00451f64 0045202b 00452390 004524cc 0045262d 0045281c,8004492c,800550a4,8004c27c 8004c400 8004c5b4 8004c91c 8004ca30 8004cc48 8004cdc8
+tcmd_alien,Alien_CheckTouchDamage,direct call or tail jump,00440bc8,0045cf60,004577cb,8004492c,800552c0,8004efdc
+tcmd_alien,solve_quadratic,direct call or tail jump,00440bc8,0045d6d4,004510c1,8004492c,80055794,8004b3e8
+tcmd_alien,GenerateBLUPos,direct call or tail jump,00440bc8,0045d770,004519a4 00453656 00453789,8004492c,80055958,8004bf20 8004d7ac 8004d8d8
+tcmd_alien,intersect_bsp,direct call or tail jump,00440bc8,00421680,0044ae31 0044ae7b 00455841,8004492c,80056654,80048898 800488f0 8004e57c
+tcmd_alien,mortar_path,direct call or tail jump,00440bc8,004635b0,004417b6,8004492c,8005cc34,80044e68
+tcmd_alien,damage_area,direct call or tail jump,00440bc8,00463a94,0044c06d 00453833,8004492c,8005d6dc,80049850 8004d954
+tcmd_alien,make_enemy_clone,direct call or tail jump,00440bc8,00404374,00447e40 0044a952,8004492c,80061014,80047124 800486b4
+tcmd_alien,bsp_set_vis,direct call or tail jump,00440bc8,0040c694,004538b8 00453ae1 00453b3e 00453b9d 00453bfa 00453c74 00453d08 00453db8,8004492c,80061620,8004d9c0 8004db44 8004db9c 8004dbf8 8004dc50 8004dcc0 8004dd30 8004ddb4
+tcmd_alien,bsp_setcolour,direct call or tail jump,00440bc8,0040c7e8,00453552,8004492c,800618a8,8004d53c
+tcmd_alien,bsp_shatter,direct call or tail jump,00440bc8,0040c828,00453313 0045341e 0045350c,8004492c,80061974,8004d4f0
+tcmd_alien,FAN_Activate,direct call or tail jump,00440bc8,00413a94,00452e67,8004492c,80064a1c,8004d12c
+tcmd_alien,FAN_Create,direct call or tail jump,00440bc8,00413ba0,00452fcd,8004492c,80064bf4,8004d1e8
+tcmd_alien,FAN_Deactivate,direct call or tail jump,00440bc8,00413fa0,00452eab,8004492c,8006550c,8004d148
+tcmd_alien,FAN_SetStrength,direct call or tail jump,00440bc8,00414070,004530b3,8004492c,80065640,8004d268
+tcmd_alien,FAN_AffectsDamp,direct call or tail jump,00440bc8,004140e4,0045302d,8004492c,80065700,8004d21c
+tcmd_alien,FAN_ActivateConveyor,direct call or tail jump,00440bc8,00414110,004531bc,8004492c,80065760,8004d314
+tcmd_alien,FAN_DeactivateConveyor,direct call or tail jump,00440bc8,00414210,00453200,8004492c,80065a10,8004d330
+tcmd_alien,FAN_SetConveyorSpeed,direct call or tail jump,00440bc8,0041421c,00453286,8004492c,80065a30,8004d37c
+tcmd_alien,strmatch,direct call or tail jump,00440bc8,0043a040,00442935 00444fe2 00444ff3 0044558d 004479e7 00447d40 00447fd5 00447fe6 004480c3 004480d4 00448c01 0044a447 0044a8a4 00450894 00450b8a 00451b90 00451bf8 004528b9 00452a30 00452bd9 00452cd9 00455491 0045735f 004573a8,8004492c,80065fac,80045d30 80046514 80046528 800465f8 80046f30 80047034 80047240 80047258 8004731c 80047334 800478f4 8004816c 8004860c 8004aab0 8004ac44 8004c0c4 8004c168 8004ce2c 8004cf68 8004e4b0 8004eb0c 8004eb44
+tcmd_alien,GenerateMessage,direct call or tail jump,00440bc8,00425400,0045954b,8004492c,8006a6b8,8004fb04
+tcmd_alien,debug_error,direct call or tail jump,00440bc8,0040a2d0,00440d35 0044264e 00447d81 0044a8e3 00450a28 004544df 00454654 0045471d 0045a130,8004492c,800733c8,80047070 8004d5a8 80050218
+tcmd_alien,SOUND_Lookup,direct call or tail jump,00440bc8,00403c38,004425fd 00442cad 0044bbb6,8004492c,8007a794,80045b08 80045d80 8004961c
+tcmd_alien,SOUND_StopDup,direct call or tail jump,00440bc8,00402d04,0044bb8d,8004492c,8007bb70,800495f8
+tcmd_alien,SOUND_StopOne,direct call or tail jump,00440bc8,00402d5c,004427e4,8004492c,8007bb90,80045cb8
+tcmd_alien,SOUND_IsPlayingOne,direct call or tail jump,00440bc8,00402d98,00442cbe,8004492c,8007bbb0,80045d88
+tcmd_alien,SOUND_Start3DDup,direct call or tail jump,00440bc8,00402db0,0044273e 0044bbf2,8004492c,8007bbb8,80045c08 80049670
+tcmd_alien,SOUND_Start3DOne,direct call or tail jump,00440bc8,00402ed8,0044277f 004427d7,8004492c,8007bc14,80045ca8
+tcmd_alien,SOUND_SpotEffectDup,direct call or tail jump,00440bc8,00402f08,004426a0,8004492c,8007bc70,80045b54
+tcmd_alien,SOUND_SpotEffectOne,direct call or tail jump,00440bc8,00402fd8,004426b2 004426c1,8004492c,8007bc98,80045b68 80045b78
+tcmd_alien,SOUND_GetPlay,direct call or tail jump,00440bc8,004032a8,0044278c,8004492c,8007bce8,80045c54
+tcmd_alien,muse5_command,direct call or tail jump,00440bc8,00477cf4,004456fa,8004492c,80082e64,80046730
+alien_cyl_bsp_coll,intersect_bsp,direct call or tail jump,0045a184,00421680,0045a1af,80050264,80056654,80050284
+move_home_fix,alien_cyl_bsp_coll,direct call or tail jump,0045a1dc,0045a184,0045a2b0 0045a3a6 0045a3d1,800502a0,80050264,80050484 80050724 8005076c
+move_home_stuck_fix,alien_cyl_bsp_coll,direct call or tail jump,0045a434,0045a184,0045a744 0045a772,800507cc,80050264,80050f44 80050f8c
+homeinxy,thome_turn2,direct call or tail jump,0045a7d4,0045e2bc,0045a90d,80050ff0,8003c998,800511a0
+homeinxyz,thome_turn2,direct call or tail jump,0045ae74,0045e2bc,0045af34,800519f4,8003c998,80051b60
+toper_alien,destroy_alien1,direct call or tail jump,0045b6c8,0043d6d4,0045c019 0045c06c,80052b38,80036600,80053b1c
+toper_alien,make_xform_deg_xzs,direct call or tail jump,0045b6c8,0046e0d4,0045bd00 0045bd35,80052b38,8003b7a8,800534d4 80053534
+toper_alien,thome_turn,direct call or tail jump,0045b6c8,0045e430,0045b9ef,80052b38,8003cc04,80053090
+toper_alien,thome_weak,direct call or tail jump,0045b6c8,0045e448,0045badf,80052b38,8003cc24,80053230
+toper_alien,hit_vec_bbox_2,direct call or tail jump,0045b6c8,0045ef80,0045c0e2,80052b38,8003e898,80053bc0
+toper_alien,move_home_stuck_fix,direct call or tail jump,0045b6c8,0045a434,0045bf58,80052b38,800507cc,80053900
+toper_alien,homeinxy,direct call or tail jump,0045b6c8,0045a7d4,0045bdc7,80052b38,80050ff0,80053658
+toper_alien,homeinxyz,direct call or tail jump,0045b6c8,0045ae74,0045bdd1,80052b38,800519f4,80053668
+toper_alien,intersect_bsp,direct call or tail jump,0045b6c8,00421680,0045c051,80052b38,80056654,80053ae8
+toper_alien,SOUND_Start3DDup,direct call or tail jump,0045b6c8,00402db0,0045bb2b,80052b38,8007bbb8,800532b4
+ALIEN_BlowPartOffNoBlood,ALIEN_BlowPartOff,direct call or tail jump,0045c498,0045c510,0045c4bf,800543e0,80054450,800543fc
+ALIEN_BlowPartOff,CHUNK_GetNewChunk,direct call or tail jump,0045c510,00405138,0045c949,80054450,8002c4f8,800549d8
+ALIEN_BlowPartOff,CHUNK_SetupTempDebris,direct call or tail jump,0045c510,00405b44,0045c963,80054450,8002d590,800549f4
+ALIEN_BlowPartOff,ALIEN_FindPart,direct call or tail jump,0045c510,0045edf4,0045c772,80054450,8003e480,80054764
+ALIEN_BlowPartOff,ALIEN_FindPartN,direct call or tail jump,0045c510,0045ee40,0045c57e,80054450,8003e4f0,800544c4
+run_state,clear_commanders,direct call or tail jump,0045c9a0,0043d734,0045ca7b,80054a5c,800366ac,80054b40
+run_state,tcmd_alien,direct call or tail jump,0045c9a0,00440bc8,0045ca71,80054a5c,8004492c,80054b34
+find_named_enemy,strmatch,direct call or tail jump,0045ca88,0043a040,0045cab7,80054cac,80065fac,80054ce8
+find_named_enemy,debug_error,direct call or tail jump,0045ca88,0040a2d0,0045cae9,80054cac,800733c8,80054d1c
+find_max_id,strmatch,direct call or tail jump,0045cb04,0043a040,0045cb3f,80054d40,80065fac,80054d7c
+gen_blit_alien,setup_alien_defaults,direct call or tail jump,0045cca8,0043bc20,0045cd78,80054ee0,80033bdc,80054ff8
+gen_blit_alien,get_free_alien,direct call or tail jump,0045cca8,0045fd4c,0045ccbc,80054ee0,80040670,80054f28
+gen_blit_alien,make_blit_enemy_clone,direct call or tail jump,0045cca8,00404188,0045ccf4,80054ee0,80060a54,80054f6c
+gen_blit_alien,debug_error,direct call or tail jump,0045cca8,0040a2d0,0045cd0d,80054ee0,800733c8,8005505c
+gen_alien,setup_alien_defaults,direct call or tail jump,0045cdec,0043bc20,0045cf2d,800550a4,80033bdc,80055274
+gen_alien,get_free_alien,direct call or tail jump,0045cdec,0045fd4c,0045ce00,800550a4,80040670,800550e4
+gen_alien,make_enemy_clone,direct call or tail jump,0045cdec,00404374,0045ce28,800550a4,80061014,80055124
+Alien_CheckTouchDamage,hurt_damp,direct call or tail jump,0045cf60,0046a498,0045d017,800552c0,80027038,800553dc
+Alien_CheckTouchDamage,destroy_alien1,direct call or tail jump,0045cf60,0043d6d4,0045d0fa 0045d128,800552c0,80036600,800554c8 800554ec
+Alien_CheckTouchDamage,scale_bbox,direct call or tail jump,0045cf60,0045ee88,0045cf9e,800552c0,8003e560,8005535c
+setup_one_ob,strmatch,direct call or tail jump,00430cf0,0043a040,00430f5e 00430fa6,80055c0c,80065fac,80055e68 80055e84
+setup_all_ob,setup_one_ob,direct call or tail jump,00430fc8,00430cf0,0043107a,80055ee0,80055c0c,80055f90
+setup_all_ob,alloc_enemy,direct call or tail jump,00430fc8,004040e0,00431081,80055ee0,80060a4c,80055fac
+setup_all_ob,debug_error,direct call or tail jump,00430fc8,0040a2d0,00431061,80055ee0,800733c8,80055f2c
+create_bullet,GenerateBonesAirstrike,direct call or tail jump,00461e88,0043fa0c,00461efc,8005a378,80039158,8005a3d4
+create_bullet,hit_vec_bbox_2,direct call or tail jump,00461e88,0045ef80,00462303,8005a378,8003e898,8005a914
+create_bullet,find_named_enemy,direct call or tail jump,00461e88,0045ca88,0046210e 00462166 004621bc 00462238,8005a378,80054cac,8005a728
+create_bullet,partmatch,direct call or tail jump,00461e88,00462384,00462291,8005a378,8005a9e4,8005a834
+create_bullet,SOUND_SpotEffectDup,direct call or tail jump,00461e88,00402f08,00461f69,8005a378,8007bc70,8005a490
+create_bullet,SOUND_SpotEffectOne,direct call or tail jump,00461e88,00402fd8,00461f21,8005a378,8007bc98,8005a43c
+tmove_bullet,create_ricochet,direct call or tail jump,00462708,0041e8f4,00462da9,8005b0c8,8001c54c,8005bcb4
+tmove_bullet,destroy_alien1,direct call or tail jump,00462708,0043d6d4,00462e40,8005b0c8,80036600,8005bc64
+tmove_bullet,hit_vec_bbox_ugly,direct call or tail jump,00462708,0045f97c,00462845,8005b0c8,80040084,8005b2dc
+tmove_bullet,intersect_bsp,direct call or tail jump,00462708,00421680,00462b89 00462bbb,8005b0c8,80056654,8005b85c 8005b8ac
+tmove_bullet,cyl_bsp_coll,direct call or tail jump,00462708,004093e0,004628b4 004628f4,8005b0c8,800573d0,8005b3d4 8005b448
+tmove_bullet,BulletHitWall,direct call or tail jump,00462708,00462eb4,00462c51 00462cbe,8005b0c8,8005bd8c,8005b9cc 8005ba3c
+tmove_bullet,bullet_grenade_explode,direct call or tail jump,00462708,004638cc,00462b10 00462c6e 00462cde,8005b0c8,8005d28c,8005ba00 8005ba8c 8005bb28
+tmove_bullet,BSP_RegisterHit,direct call or tail jump,00462708,0040d560,00462938,8005b0c8,80063840,8005b4c4
+tmove_bullet,find_hit,direct call or tail jump,00462708,00414668,0046285c,8005b0c8,80064024,8005b2fc
+tmove_bullet,stats_registeralienkill,direct call or tail jump,00462708,0043357c,00462e38,8005b0c8,8006d274,8005bc5c
+BulletHitWall,create_ricochet,direct call or tail jump,00462eb4,0041e8f4,00462ef8 00462f13,8005bd8c,8001c54c,8005be30
+BulletHitWall,intersect_bsp_gettri,direct call or tail jump,00462eb4,0042178c,00462ec7,8005bd8c,8005678c,8005bdc0
+BulletHitWall,BSP_RegisterHit,direct call or tail jump,00462eb4,0040d560,00462ee2,8005bd8c,80063840,8005bdec
+BulletMoveHome,BulletMoveNormal,direct call or tail jump,00463028,00462f24,00463110,8005c24c,8005be5c,8005c49c
+BulletMoveGrenadePath,tpath_get_point,direct call or tail jump,004634ac,0043c0f8,0046350e,8005ca44,80034280,8005cad4
+BulletMoveGrenade,FAN_Check,direct call or tail jump,0046360c,00413c24,00463705 004638b0,8005cc8c,80064d38,8005cea8 8005cef8
+bullet_grenade_explode,make_explosion,direct call or tail jump,004638cc,0043cb2c,00463928,8005d28c,80035724,8005d330
+bullet_grenade_explode,damage_area,direct call or tail jump,004638cc,00463a94,004638ee 00463919,8005d28c,8005d6dc,8005d2ec 8005d318
+check_part_in_area,mickDISTANCE,direct call or tail jump,00463958,00417480,004639a0,8005d378,80010adc,8005d488
+check_part_in_area,intersect_bsp,direct call or tail jump,00463958,00421680,004639f7 00463a2a,8005d378,80056654,8005d4fc 8005d548
+damage_area,mickDISTANCE,direct call or tail jump,00463a94,00417480,00463ade 00464019 004640a8,8005d6dc,80010adc,8005db94 8005dfb4 8005e0bc
+damage_area,hurt_damp,direct call or tail jump,00463a94,0046a498,00463b72,8005d6dc,80027038,8005ddb0
+damage_area,destroy_alien,direct call or tail jump,00463a94,0043d670,00463ea8,8005d6dc,80036598,8005db28
+damage_area,intersect_bsp,direct call or tail jump,00463a94,00421680,00463b11 00463f37 0046405b 00464148,8005d6dc,80056654,8005dbcc 8005dc18 8005e000 8005e068
+damage_area,intersect_bsp_gettri,direct call or tail jump,00463a94,0042178c,00464068 00464155,8005d6dc,8005678c,8005e010 8005e078
+damage_area,partmatch,direct call or tail jump,00463a94,00462384,00463cfc,8005d6dc,8005a9e4,8005d844
+damage_area,check_part_in_area,direct call or tail jump,00463a94,00463958,00463d23 00463dbf,8005d6dc,8005d378,8005d880 8005d928
+damage_area,BSP_RegisterHit,direct call or tail jump,00463a94,0040d560,004640fe,8005d6dc,80063840,8005e24c
+damage_area,stats_registeralienkill,direct call or tail jump,00463a94,0043357c,00463e8b,8005d6dc,8006d274,8005db00
+bullet_trace_airstrike_target,intersect_bsp,direct call or tail jump,004641ac,00421680,0046423f 0046426c,8005e2b8,80056654,8005e3b4 8005e408
+bullet_trace_airstrike_target,BULLET_TraceTarget,direct call or tail jump,004641ac,0046428c,004641e4,8005e2b8,8005e430,8005e318
+BULLET_TraceTarget,hit_vec_bbox_ugly,direct call or tail jump,0046428c,0045f97c,0046438f,8005e430,80040084,8005e690
+BULLET_TraceTarget,intersect_bsp,direct call or tail jump,0046428c,00421680,004643e1 00464412,8005e430,80056654,8005e718 8005e768
+BULLET_TraceTarget,find_hit,direct call or tail jump,0046428c,00414668,004643aa,8005e430,80064024,8005e6b0
+DAMP_HandlePickups,destroy_alien_quiet,direct call or tail jump,0046c448,0043d7bc,0046c5d0 0046c6b2 0046c77a,8005e838,80036770,8005ea24 8005eb50 8005ec48
+DAMP_HandlePickups,hit_vec_bbox_ugly,direct call or tail jump,0046c448,0045f97c,0046c522,8005e838,80040084,8005e968
+DAMP_HandlePickups,GiveDampPowerup,direct call or tail jump,0046c448,0046d478,0046c58f,8005e838,80060084,8005e9e0
+DAMP_HandlePickups,strmatch,direct call or tail jump,0046c448,0043a040,0046c53f 0046c567 0046c645 0046c854,8005e838,80065fac,8005e98c 8005e9d0 8005eaac 8005ed50
+DAMP_HandlePickups,GenerateMessage,direct call or tail jump,0046c448,00425400,0046c679 0046c736,8005e838,8006a6b8,8005eb0c 8005ebfc
+DAMP_HandlePickups,SOUND_SpotEffectOne,direct call or tail jump,0046c448,00402fd8,0046c62c 0046c71e,8005e838,8007bc98,8005ea90 8005ebe4
+activate_pickup,setup_alien_draw,direct call or tail jump,0046ce78,0043b65c,0046d010,8005f8f8,800330dc,8005fbcc
+activate_pickup,setup_alien_defaults,direct call or tail jump,0046ce78,0043bc20,0046cf65,8005f8f8,80033bdc,8005fa78
+activate_pickup,get_free_alien,direct call or tail jump,0046ce78,0045fd4c,0046ceea,8005f8f8,80040670,8005f97c
+activate_pickup,find_named_enemy,direct call or tail jump,0046ce78,0045ca88,0046ced0,8005f8f8,80054cac,8005f9b4
+activate_pickup,DAMP_LosePickup,direct call or tail jump,0046ce78,0046d0c0,0046d02d,8005f8f8,8005fc1c,8005fbfc
+activate_pickup,make_enemy_clone,direct call or tail jump,0046ce78,00404374,0046cf0a,8005f8f8,80061014,8005f9dc
+activate_pickup,debug_error,direct call or tail jump,0046ce78,0040a2d0,0046d041,8005f8f8,800733c8,8005f994
+GiveDampPickup,GenerateMessage,direct call or tail jump,0046d1e8,00425400,0046d2bc 0046d34c,8005fdb0,8006a6b8,8005ff08 8005ffb4
+GiveDampPickup,SOUND_SpotEffectOne,direct call or tail jump,0046d1e8,00402fd8,0046d289 0046d321,8005fdb0,8007bc98,8005feb8 8005ff7c
+GiveDampPowerup,CreateCowDrop,direct call or tail jump,0046d478,0046d718,0046d62c,80060084,8006043c,800602b4
+GiveDampPowerup,GenerateMessage,direct call or tail jump,0046d478,00425400,0046d69f,80060084,8006a6b8,80060360
+GiveDampPowerup,SOUND_SpotEffectOne,direct call or tail jump,0046d478,00402fd8,0046d4a1 0046d50a 0046d527 0046d564 0046d5ac 0046d5f3 0046d627 0046d64d 0046d66a,80060084,8007bc98,800600d8 800600fc 8006018c 800601d0 80060214 8006026c 800602ac 800602e0 8006030c
+GiveDampPowerupS,GiveDampPickup,direct call or tail jump,0046d6b0,0046d1e8,0046d70a,80060378,8005fdb0,80060400
+GiveDampPowerupS,GiveDampPowerup,direct call or tail jump,0046d6b0,0046d478,0046d6fd,80060378,80060084,800603b4
+GiveDampPowerupS,strmatch,direct call or tail jump,0046d6b0,0043a040,0046d6c5 0046d6e1,80060378,80065fac,800603a4 800603ec
+CreateCowDrop,find_named_enemy,direct call or tail jump,0046d718,0045ca88,0046d78d,8006043c,80054cac,8006081c
+CreateCowDrop,gen_alien,direct call or tail jump,0046d718,0045cdec,0046d7ae,8006043c,800550a4,80060864
+CreateCowDrop,intersect_bsp,direct call or tail jump,0046d718,00421680,0046d90f,8006043c,80056654,80060714
+CreateCowDrop,SOUND_SpotEffectOne,direct call or tail jump,0046d718,00402fd8,0046d783,8006043c,8007bc98,80060810
+bsp_shatter,bsp_shattertriangle,direct call or tail jump,0040c828,0040cbe0,0040cbd6,80061974,800620b4,80061fb0
+bsp_shatter,bsp_shattertriangle_UV,direct call or tail jump,0040c828,0040d014,0040cada,80061974,80062ba8,80062074
+bsp_shattertriangle,CHUNK_CreateTriangle,direct call or tail jump,0040cbe0,0040564c,0040cefc,800620b4,8002cd38,80062b20
+bsp_shattertriangle_UV,CHUNK_CreateTriangle,direct call or tail jump,0040d014,0040564c,0040d390,80062ba8,8002cd38,80063640
+BSP_RegisterHit,bsp_set_vis,direct call or tail jump,0040d560,0040c694,0040d5cc,80063840,80061620,800638e4
+FAN_GetNewFan,debug_error,direct call or tail jump,00413a48,0040a2d0,00413a84,800649b8,800733c8,800649d0
+FAN_Activate,FAN_GetNewFan,direct call or tail jump,00413a94,00413a48,00413ad3,80064a1c,800649b8,80064ae0
+FAN_Activate,debug_error,direct call or tail jump,00413a94,0040a2d0,00413b8f,80064a1c,800733c8,80064ac8
+FAN_Create,FAN_GetNewFan,direct call or tail jump,00413ba0,00413a48,00413baf,80064bf4,800649b8,80064c30
+FAN_Deactivate,debug_error,direct call or tail jump,00413fa0,0040a2d0,00414023,8006550c,800733c8,800655a4
+FAN_SetStrength,FAN_Find,direct call or tail jump,00414070,00413a10,00414079,80065640,8006495c,80065658
+FAN_SetStrength,debug_error,direct call or tail jump,00414070,0040a2d0,004140c2,80065640,800733c8,80065678
+FAN_AffectsDamp,FAN_Find,direct call or tail jump,004140e4,00413a10,004140ee,80065700,8006495c,80065718
+FAN_ActivateConveyor,FAN_GetNewFan,direct call or tail jump,00414110,00413a48,0041411f,80065760,800649b8,8006578c
+FAN_DeactivateConveyor,FAN_Deactivate,direct call or tail jump,00414210,00413fa0,00414213,80065a10,8006550c,80065a18
+FAN_SetConveyorSpeed,FAN_SetStrength,direct call or tail jump,0041421c,00414070,00414225,80065a30,80065640,80065a4c
+FAN_HandleFans,CHUNK_GetNewChunk,direct call or tail jump,00414230,00405138,004142f7,80065a64,8002c4f8,80065b94
+FAN_HandleFans,CHUNK_Setup,direct call or tail jump,00414230,004052d4,0041430e,80065a64,8002c738,80065cbc
+draw_hud,draw_number,direct call or tail jump,00420830,00420bd0,00420945 004209ca 00420aae,80066868,80066e4c,80066abc 80066bf0 80066da4
+draw_hud,draw_updatetimer,direct call or tail jump,00420830,00420cb0,00420ad6,80066868,80066f70,800669d8
+draw_hud,draw_blit_m,direct call or tail jump,00420830,0042100c,004208b6 00420a4d 00420a8e 00420b73 00420bbe,80066868,80067788,80066a28 80066ce0 80066d20 80066d88 80066e1c
+draw_number,draw_blit_m,direct call or tail jump,00420bd0,0042100c,00420c64,80066e4c,80067788,80066f3c
+draw_updatetimer,draw_updatetimer2,direct call or tail jump,00420cb0,00420d88,00420d5f 00420d6c 00420d7d,80066f70,8006722c,800671c8 80067200
+DRAW_PushVertexSpaceState,debug_error,direct call or tail jump,0040dafc,0040a2d0,0040db39,800677ac,800733c8,800677c4
+DRAW_PopVertexSpaceState,debug_error,direct call or tail jump,0040db48,0040a2d0,0040db85,80067818,800733c8,8006782c
+DRAW_GetVertexSpace,debug_error,direct call or tail jump,0040db94,0040a2d0,0040dbfb 0040dc0e,80067880,800733c8,800678b0 800678d4
+STREAMER_AddSection,ALIEN_FindPart,direct call or tail jump,0043911c,0045edf4,004391ca,80067b0c,8003e480,80067b68
+STREAMER_AddSection,debug_error,direct call or tail jump,0043911c,0040a2d0,004391dc,80067b0c,800733c8,80067b7c
+gf_text_bigcen,gf_text_bigwidth,direct call or tail jump,00415b30,004159d4,00415b4a,80069dc0,80069070,80069e00
+gf_text_bigcen,gf_text_bigleft,direct call or tail jump,00415b30,00415a20,00415b7f,80069dc0,80069760,80069e24
+gf_text_bigcen_zoom,gf_text_bigwidth,direct call or tail jump,00415ff0,004159d4,0041601c,8006a550,80069070,8006a580
+gf_text_bigcen_zoom,gf_text_bigleft_zoom,direct call or tail jump,00415ff0,00415d8c,00416088,8006a550,80069e48,8006a5f8
+GenerateMessage,gf_text_find,direct call or tail jump,00425400,00415620,00425429,8006a6b8,800690dc,8006a6cc
+HandleMessages,gf_text_bigcen,direct call or tail jump,00425474,00415b30,00425676 0042568c 0042569d,8006a720,80069dc0,8006a940 8006a954
+HandleMessages,gf_text_bigcen_zoom,direct call or tail jump,00425474,00415ff0,004254ed 0042558c 004255fd 0042564d 00425718 00425784,8006a720,8006a550,8006a87c 8006a8d8 8006aa20 8006aa7c
+stats_init,setup_one_ob,direct call or tail jump,00431b00,00430cf0,00431d68,8006aca4,80055c0c,8006ae04
+stats_init,alloc_enemy,direct call or tail jump,00431b00,004040e0,00431d74,8006aca4,80060a4c,8006ae0c
+stats_init,gf_text_find,direct call or tail jump,00431b00,00415620,00431db4,8006aca4,800690dc,8006ae1c
+stats_action,stats_rundebrief,direct call or tail jump,0043200c,004322a0,0043227c,8006b1ac,8006b6c0,8006b690
+stats_action,stats_runmap,direct call or tail jump,0043200c,004325b0,0043223b,8006b1ac,8006b998,8006b630
+stats_action,stats_runstats,direct call or tail jump,0043200c,004328a4,004320e6,8006b1ac,8006bce8,8006b640
+stats_rundebrief,gf_text_find,direct call or tail jump,004322a0,00415620,00432370,8006b6c0,800690dc,8006b840 8006b898
+stats_rundebrief,stats_print_teletype,direct call or tail jump,004322a0,004335c0,00432395 0043254c,8006b6c0,8006d2fc,8006b8c8 8006b8e0
+stats_rundebrief,SOUND_SpotEffectOne,direct call or tail jump,004322a0,00402fd8,00432595,8006b6c0,8007bc98,8006b93c
+stats_runmap,gf_text_find,direct call or tail jump,004325b0,00415620,004326e2,8006b998,800690dc,8006bab8
+stats_runmap,stats_print_teletype,direct call or tail jump,004325b0,004335c0,004327a1,8006b998,8006d2fc,8006bbb0
+stats_runmap,SOUND_SpotEffectOne,direct call or tail jump,004325b0,00402fd8,00432800,8006b998,8007bc98,8006bc00
+stats_runstats,gf_text_bigcen,direct call or tail jump,004328a4,00415b30,004328d3,8006bce8,80069dc0,8006bd68
+stats_runstats,draw_stats_item,direct call or tail jump,004328a4,00432de0,00432a06,8006bce8,8006c560,8006be3c
+stats_runstats,draw_heads_item,direct call or tail jump,004328a4,00433268,00432aee,8006bce8,8006cc50,8006beec
+stats_runstats,SOUND_SpotEffectOne,direct call or tail jump,004328a4,00402fd8,00432acf,8006bce8,8007bc98,8006bfc4
+draw_stats_item,rndint,direct call or tail jump,00432de0,00402b24,00433160,8006c560,8001063c,8006cacc
+draw_stats_item,gf_text_bigwidth,direct call or tail jump,00432de0,004159d4,00432e9a,8006c560,80069070,8006c72c
+draw_stats_item,gf_text_bigleft_zoom,direct call or tail jump,00432de0,00415d8c,00432ecf,8006c560,80069e48,8006c790
+draw_stats_item,stats_draw_bar,direct call or tail jump,00432de0,00432d40,00432f9c,8006c560,8006c408,8006ca24
+draw_stats_item,SOUND_StopOne,direct call or tail jump,00432de0,00402d5c,00433219,8006c560,8007bb90,8006cb18
+draw_stats_item,SOUND_SpotEffectDup,direct call or tail jump,00432de0,00402f08,0043316c,8006c560,8007bc70,8006cae0
+draw_stats_item,SOUND_SpotEffectOne,direct call or tail jump,00432de0,00402fd8,00433144,8006c560,8007bc98,8006ca94
+draw_heads_item,gf_text_bigwidth,direct call or tail jump,00433268,004159d4,004332fc,8006cc50,80069070,8006ce1c
+draw_heads_item,gf_text_bigleft_zoom,direct call or tail jump,00433268,00415d8c,0043332f,8006cc50,80069e48,8006ce80
+draw_heads_item,SOUND_SpotEffectDup,direct call or tail jump,00433268,00402f08,004334b3,8006cc50,8007bc70,8006d0cc
+stats_registeralien,strmatch,direct call or tail jump,00433538,0043a040,00433551,8006d1ec,80065fac,8006d220
+stats_registeralienkill,strmatch,direct call or tail jump,0043357c,0043a040,00433595,8006d274,80065fac,8006d2a8
+stats_print_teletype,stats_teletype_print,direct call or tail jump,004335c0,0043390c,0043364e 00433774 004337b8 00433804 00433843 004338a7,8006d2fc,8006d6bc,8006d448 8006d484 8006d4c0 8006d510 8006d5cc 8006d680
+stats_teletype_print,gf_text_bigwidth,direct call or tail jump,0043390c,004159d4,00433923,8006d6bc,80069070,8006d6f4
+stats_teletype_print,gf_text_bigleft,direct call or tail jump,0043390c,00415a20,00433930,8006d6bc,80069760,8006d710
+cinematic_init,sniper_forceout,direct call or tail jump,004779b0,004645c8,004779b4,80082a24,8001de84,80082a2c
+cinematic_init,damp_chaingunsound,direct call or tail jump,004779b0,0046c3e4,004779d2,80082a24,8002ab68,80082a50
+muse5_plane,airstrike_anim,direct call or tail jump,004779e0,004398f0,004779ef,80082a70,800660a4,80082a80
+muse5_bones_free,strmatch,direct call or tail jump,00477ac4,0043a040,00477ae4,80082b84,80065fac,80082bc0
+muse5_bones_free,cinematic_init,direct call or tail jump,00477ac4,004779b0,00477b09,80082b84,80082a24,80082be8
+muse5_gunta_die,strmatch,direct call or tail jump,00477b44,0043a040,00477b6a,80082c28,80065fac,80082c64
+muse5_gunta_die,cinematic_init,direct call or tail jump,00477b44,004779b0,00477b95,80082c28,80082a24,80082c8c
+dant10_dant_die,cinematic_init,direct call or tail jump,00477c34,004779b0,00477c3c,80082dc0,80082a24,80082dc8
+gunt10_gunta_leave,cinematic_init,direct call or tail jump,00477c84,004779b0,00477c8c,80082e08,80082a24,80082e10
+muse5_command,muse5_plane,direct call or tail jump,00477cf4,004779e0,00477d30,80082e64,80082a70,80082e74
+muse5_command,muse5_bones_free,direct call or tail jump,00477cf4,00477ac4,00477d37,80082e64,80082b84,80082e90
+muse5_command,muse5_gunta_die,direct call or tail jump,00477cf4,00477b44,00477d54,80082e64,80082c28,80082ee0
+muse5_command,dant10_dant_die,direct call or tail jump,00477cf4,00477c34,00477d7e,80082e64,80082dc0,80082f30
+muse5_command,gunt10_gunta_leave,direct call or tail jump,00477cf4,00477c84,00477d72,80082e64,80082e08,80082f14
+PauseCode,GiveDampPickup,direct call or tail jump,0042c5f0,0046d1e8,0042c6e0 0042ca3c 0042ca82 0042cac8 0042cfa2,8008a364,8005fdb0,8008a6e4 8008a734 8008a8f8 8008a914 8008a930 8008a94c 8008a968 8008a984 8008a9c0 8008ab44 8008ab4c 8008ab54 8008ab5c
+PauseCode,GiveDampPowerupS,direct call or tail jump,0042c5f0,0046d6b0,0042cb0e 0042cb54 0042cb5e 0042cfe8 0042d001 0042d010 0042d01f 0042d02e,8008a364,80060378,8008a9a4 8008a9e0 8008aa00 8008aa20 8008aa40
+PauseCode,GenerateMessage,direct call or tail jump,0042c5f0,00425400,0042d133,8008a364,8006a6b8,8008a700 8008a750 8008a8dc
+FALL3D_StartWind,SOUND_SpotEffectOne,direct call or tail jump,0040ff78,00402fd8,0040ff83,800e6db0,8007bc98,800e6dc8
+FALL3D_StartWind,SOUND_SetVolume,direct call or tail jump,0040ff78,004032e8,0040ff8f,800e6db0,8007bd08,800e6ddc
+FALL3D_CityGrindVolume,SOUND_SpotEffectOne,direct call or tail jump,0040ff9c,00402fd8,00410002,800e6df4,8007bc98,800e6e20
+FALL3D_CityGrindVolume,SOUND_SetVolume,direct call or tail jump,0040ff9c,004032e8,0040fff2,800e6df4,8007bd08,800e6f2c
+FALL3D_Init,setup_one_ob,direct call or tail jump,00410018,00430cf0,0041038d,800e6f48,80055c0c,800e7344
+FALL3D_Init,alloc_enemy,direct call or tail jump,00410018,004040e0,004103b1,800e6f48,80060a4c,800e736c
+FALL3D_Init,HUD_ReadBitmaps,direct call or tail jump,00410018,004210ac,004103d2,800e6f48,80067790,800e7390
+FALL3D_Init,STREAMER_InitStreamers,direct call or tail jump,00410018,00439000,004100af,800e6f48,800679a8,800e7088
+FALL3D_Init,GenerateMessage,direct call or tail jump,00410018,00425400,0041073b,800e6f48,8006a6b8,800e7b54
+FALL3D_Init,debug_error,direct call or tail jump,00410018,0040a2d0,004105b4,800e6f48,800733c8,800e764c
+FALL3D_Init,SOUND_Lookup,direct call or tail jump,00410018,00403c38,004103e6 004103f5 00410404 00410413 00410422 00410431 00410440 0041044f 0041045e 0041046d 0041047c 0041048d 004104b4 004104cb 004104da 004104e9 004104f8,800e6f48,8007a794,800e739c 800e73b8 800e73cc 800e73e0 800e73f4 800e7408 800e741c 800e7430 800e7444 800e7458 800e746c 800e7480 800e74a8 800e74d4 800e74ec 800e7500 800e7514
+FALL3D_Init,FALL3D_StartWind,direct call or tail jump,00410018,0040ff78,00410686,800e6f48,800e6db0,800e7758
+FALL3D_Init,FALL3D_GenerateLUTs,direct call or tail jump,00410018,00410874,0041063b,800e6f48,800e7b88,800e76f8
+FALL3D_Init,FALL3D_SetupRadarModel,direct call or tail jump,00410018,00412f94,004103c8,800e6f48,800ec86c,800e7384
+FALL3D_GetAlien,debug_error,direct call or tail jump,00410a84,0040a2d0,00410acb,800e7c9c,800733c8,800e7cc0
+FALL3D_LoseAlien,free_enemy_clone,direct call or tail jump,00410ae8,004044d4,00410b3a 00410b78,800e7d2c,80061180,800e7dcc 800e7de4
+FALL3D_LoseAlien,STREAMER_Free,direct call or tail jump,00410ae8,00439058,00410b17,800e7d2c,80067a20,800e7d64
+FALL3D_UnInit,free_enemy,direct call or tail jump,00410b80,00404080,00410c20,800e7e2c,800609f4,800e7e5c
+FALL3D_UnInit,HUD_FreeBitmaps,direct call or tail jump,00410b80,00421128,00410b84,800e7e2c,80067798,800e7e38
+FALL3D_UnInit,FALL3D_LoseAlien,direct call or tail jump,00410b80,00410ae8,00410bd7 00410bf6,800e7e2c,800e7d2c,800e7ea8 800e7ee8
+FALL3D_Intro,animate_alien,direct call or tail jump,0041106c,0043a89c,00411226,800e8458,80032724,800e8af4
+FALL3D_Intro,make_xform_deg_xyzs,direct call or tail jump,0041106c,0046dfe8,00411218 00411494,800e8458,8003b008,800e8ae0 800e9050
+FALL3D_Intro,make_enemy_clone,direct call or tail jump,0041106c,00404374,00411189 004113fc,800e8458,80061014,800e8978 800e8ebc
+FALL3D_Intro,FALL3D_GenerateLUTs,direct call or tail jump,0041106c,00410874,00411399,800e8458,800e7b88,800e8e14
+FALL3D_Intro,FALL3D_GetAlien,direct call or tail jump,0041106c,00410a84,0041117a 004113ed,800e8458,800e7c9c,800e8964 800e8ea8
+FALL3D_Intro,FALL3D_FadeToBlack,direct call or tail jump,0041106c,00410c28,00411316,800e8458,800e7f84,800e87e4
+FALL3D_Intro,FALL3D_FadeToWhite,direct call or tail jump,0041106c,00410cc0,004110da,800e8458,800e81ac,800e888c
+FALL3D_Action,SOUND_SetVolume,direct call or tail jump,004114a4,004032e8,004114d7,800e9080,8007bd08,800e90f4
+FALL3D_Action,FALL3D_CityGrindVolume,direct call or tail jump,004114a4,0040ff9c,004114f6,800e9080,800e6df4,800e9124
+FALL3D_Action,FALL3D_FadeToBlack,direct call or tail jump,004114a4,00410c28,0041184c 00411872 004118a6,800e9080,800e7f84,800e92d0
+FALL3D_Action,FALL3D_FadeToWhite,direct call or tail jump,004114a4,00410cc0,00411570 004117a5,800e9080,800e81ac,800e91c8 800e9414
+FALL3D_Action,FALL3D_Intro,direct call or tail jump,004114a4,0041106c,004114e5,800e9080,800e8458,800e9114
+FALL3D_Action,FALL3D_HandleAliens,direct call or tail jump,004114a4,00411e84,004115f9,800e9080,800ea0d8,800e96f4
+FALL3D_Action,FALL3D_CreateMissile,direct call or tail jump,004114a4,00412568,0041197a,800e9080,800eaf18,800e95c8
+FALL3D_Action,FALL3D_CreatePickup,direct call or tail jump,004114a4,004128fc,0041194b,800e9080,800eb5c8,800e9558
+FALL3D_Action,FALL3D_CreateRadar,direct call or tail jump,004114a4,004130ac,0041191a,800e9080,800eca78,800e94f8
+FALL3D_HandleAliens,FALL3D_HandleMissile,direct call or tail jump,00411e84,00411ee8,00411ebe,800ea0d8,800ea1a8,800ea148
+FALL3D_HandleAliens,FALL3D_HandleExplosion,direct call or tail jump,00411e84,004126ac,00411ec5,800ea0d8,800eb224,800ea158
+FALL3D_HandleAliens,FALL3D_HandlePickup,direct call or tail jump,00411e84,0041275c,00411ecc,800ea0d8,800eb244,800ea168
+FALL3D_HandleAliens,FALL3D_HandleRadar,direct call or tail jump,00411e84,00412af8,00411ed3,800ea0d8,800eba84,800ea178
+FALL3D_HandleAliens,FALL3D_HandlePlayer,direct call or tail jump,00411e84,00413158,00411ea8,800ea0d8,800ecb34,800ea128
+FALL3D_HandleAliens,FALL3D_HandleBones,direct call or tail jump,00411e84,004133b8,00411eb7,800ea0d8,800ed178,800ea138
+FALL3D_HandleMissile,rndint,direct call or tail jump,00411ee8,00402b24,0041213f 00412213 0041223d,800ea1a8,8001063c,800ea4b8 800ea54c
+FALL3D_HandleMissile,make_xform_deg_xyzs,direct call or tail jump,00411ee8,0046dfe8,004121ee,800ea1a8,8003b008,800ea6b8
+FALL3D_HandleMissile,hit_vec_bbox_2,direct call or tail jump,00411ee8,0045ef80,00412078,800ea1a8,8003e898,800ea3f8
+FALL3D_HandleMissile,make_enemy_clone,direct call or tail jump,00411ee8,00404374,0041216f,800ea1a8,80061014,800ea5b4
+FALL3D_HandleMissile,free_enemy_clone,direct call or tail jump,00411ee8,004044d4,00412162,800ea1a8,80061180,800ea5a8
+FALL3D_HandleMissile,STREAMER_Update,direct call or tail jump,00411ee8,004392a4,00411fc3,800ea1a8,80067ee0,800ea714
+FALL3D_HandleMissile,SOUND_SpotEffectDup,direct call or tail jump,00411ee8,00402f08,0041201c,800ea1a8,8007bc70,800ea7bc
+FALL3D_HandleMissile,SOUND_SpotEffectOne,direct call or tail jump,00411ee8,00402fd8,00412135 0041214d,800ea1a8,8007bc98,800ea540 800ea560
+FALL3D_HandleMissile,FALL3D_LoseAlien,direct call or tail jump,00411ee8,00410ae8,0041227c,800ea1a8,800e7d2c,800ea754
+FALL3D_HandleMissile,FALL3D_HandleExplosion,direct call or tail jump,00411ee8,004126ac,004121ff,800ea1a8,800eb224,800ea6cc
+FALL3D_CreateMissile,make_enemy_clone,direct call or tail jump,00412568,00404374,00412585,800eaf18,80061014,800eaf60
+FALL3D_CreateMissile,STREAMER_GetStreamer,direct call or tail jump,00412568,00439088,00412665,800eaf18,80067a7c,800eb1a4
+FALL3D_CreateMissile,STREAMER_AddSection,direct call or tail jump,00412568,0043911c,004126a3,800eaf18,80067b0c,800eb1cc
+FALL3D_CreateMissile,SOUND_SpotEffectDup,direct call or tail jump,00412568,00402f08,00412676,800eaf18,8007bc70,800eb1e4
+FALL3D_CreateMissile,FALL3D_GetAlien,direct call or tail jump,00412568,00410a84,00412577,800eaf18,800e7c9c,800eaf50
+FALL3D_HandleExplosion,FALL3D_LoseAlien,direct call or tail jump,004126ac,00410ae8,004126f4,800eb224,800e7d2c,800eb22c
+FALL3D_HandlePickup,rndint,direct call or tail jump,0041275c,00402b24,004128aa,800eb244,8001063c,800eb564
+FALL3D_HandlePickup,make_xform_deg_xz,direct call or tail jump,0041275c,0046df5c,004127d8,800eb244,8003ae0c,800eb3ec
+FALL3D_HandlePickup,hit_vec_bbox_2,direct call or tail jump,0041275c,0045ef80,0041288c,800eb244,8003e898,800eb53c
+FALL3D_HandlePickup,GiveDampPowerupS,direct call or tail jump,0041275c,0046d6b0,004128c4,800eb244,80060378,800eb588
+FALL3D_HandlePickup,make_enemy_clone,direct call or tail jump,0041275c,00404374,004128e0,800eb244,80061014,800eb428
+FALL3D_HandlePickup,SOUND_SpotEffectDup,direct call or tail jump,0041275c,00402f08,0041289e 004128f0,800eb244,8007bc70,800eb440 800eb558
+FALL3D_HandlePickup,SOUND_SpotEffectOne,direct call or tail jump,0041275c,00402fd8,004128b6,800eb244,8007bc98,800eb57c
+FALL3D_HandlePickup,FALL3D_LoseAlien,direct call or tail jump,0041275c,00410ae8,004128cc,800eb244,800e7d2c,800eb590
+FALL3D_CreatePickup,find_named_enemy,direct call or tail jump,004128fc,0045ca88,00412916,800eb5c8,80054cac,800eb60c
+FALL3D_CreatePickup,make_enemy_clone,direct call or tail jump,004128fc,00404374,00412935,800eb5c8,80061014,800eb650
+FALL3D_CreatePickup,debug_error,direct call or tail jump,004128fc,0040a2d0,00412a2c,800eb5c8,800733c8,800eb628
+FALL3D_CreatePickup,SOUND_SpotEffectDup,direct call or tail jump,004128fc,00402f08,00412a12,800eb5c8,8007bc70,800eb860
+FALL3D_CreatePickup,FALL3D_GetAlien,direct call or tail jump,004128fc,00410a84,0041290d,800eb5c8,800e7c9c,800eb600
+FALL3D_GetRadarTarget,rndint,direct call or tail jump,00412a38,00402b24,00412adc,800eb898,8001063c,800eba2c
+FALL3D_HandleRadar,SOUND_SpotEffectOne,direct call or tail jump,00412af8,00402fd8,00412e11 00412ee1,800eba84,8007bc98,800ec3a8 800ec564
+FALL3D_HandleRadar,FALL3D_LoseAlien,direct call or tail jump,00412af8,00410ae8,00412f28,800eba84,800e7d2c,800ebd14
+FALL3D_HandleRadar,FALL3D_GetRadarTarget,direct call or tail jump,00412af8,00412a38,00412e2d,800eba84,800eb898,800ec3cc
+FALL3D_CreateRadar,make_enemy_clone,direct call or tail jump,004130ac,00404374,004130c3,800eca78,80061014,800ecaa8
+FALL3D_CreateRadar,SOUND_SpotEffectOne,direct call or tail jump,004130ac,00402fd8,00413139,800eca78,8007bc98,800ecb04
+FALL3D_CreateRadar,FALL3D_GetAlien,direct call or tail jump,004130ac,00410a84,004130b7,800eca78,800e7c9c,800eca98
+FALL3D_CreateRadar,FALL3D_GetRadarTarget,direct call or tail jump,004130ac,00412a38,00413140,800eca78,800eb898,800ecb0c
+FALL3D_HandlePlayer,DAMP_LoseInertia,direct call or tail jump,00413158,004687a4,00413376 00413382,800ecb34,80023b40,800ece08 800ece84
+FALL3D_HandlePlayer,DAMP_AddToInertia,direct call or tail jump,00413158,004688d0,0041334a 00413367,800ecb34,80023eb0,800ecdc0 800ece38
+FALL3D_HandlePlayer,animate_alien,direct call or tail jump,00413158,0043a89c,004131ba,800ecb34,80032724,800ecbe4
+FALL3D_HandlePlayer,make_xform_deg_xyzs,direct call or tail jump,00413158,0046dfe8,004132c0,800ecb34,8003b008,800ed09c
+FALL3D_HandlePlayer,DAMP_PickupControls,direct call or tail jump,00413158,0046ca38,004131d1,800ecb34,8005ef5c,800ecc64
+FALL3D_HandlePlayer,SOUND_SpotEffectOne,direct call or tail jump,00413158,00402fd8,00413206,800ecb34,8007bc98,800eccd0
+FALL3D_HandleBones,animate_alien,direct call or tail jump,004133b8,0043a89c,004133c3,800ed178,80032724,800ed188
+FALL3D_HandleBones,make_xform_deg_xyzs,direct call or tail jump,004133b8,0046dfe8,0041342f,800ed178,8003b008,800ed2bc
+FALL3D_HandleBones,SOUND_SpotEffectOne,direct call or tail jump,004133b8,00402fd8,00413405,800ed178,8007bc98,800ed238
+STREAM_init,make_xform_deg_xyzs,direct call or tail jump,00433b50,0046dfe8,0043448f 0043456f 00434746,800ee9f4,8003b008,800ef3b8 800ef5ac 800ef730
+STREAM_init,setup_one_ob,direct call or tail jump,00433b50,00430cf0,00433ecb 00433f12 00433f54 00433fab,800ee9f4,80055c0c,800eeda0 800eede8 800eee30 800eeeb4
+STREAM_init,alloc_enemy,direct call or tail jump,00433b50,004040e0,00433ed5 00433f1c 00433f5b 00433fb5,800ee9f4,80060a4c,800eeda8 800eedf0 800eee38 800eeebc
+STREAM_init,make_enemy_clone,direct call or tail jump,00433b50,00404374,0043444e 00434528 0043470b,800ee9f4,80061014,800ef2fc 800ef4fc 800ef680
+STREAM_init,HUD_ReadBitmaps,direct call or tail jump,00433b50,004210ac,00433e93,800ee9f4,80067790,800eed5c
+STREAM_init,SOUND_SpotEffectDup,direct call or tail jump,00433b50,00402f08,004345de,800ee9f4,8007bc70,800ef804
+STREAM_init,STREAM_GetAlien,direct call or tail jump,00433b50,004347b0,0043443d 00434519 004346fc,800ee9f4,800ef840,800ef2e4 800ef4e8 800ef66c
+STREAM_init,STREAM_AddLayer,direct call or tail jump,00433b50,00434838,004340dd 004340e5,800ee9f4,800ef900,800eef9c 800eefac
+STREAM_GetAlien,debug_error,direct call or tail jump,004347b0,0040a2d0,004347ca,800ef840,800733c8,800ef8d0
+STREAM_GetAlien,STREAM_GetPosInStream,direct call or tail jump,004347b0,00436668,00434825,800ef840,800f3f40,800ef8bc
+STREAM_AddLayer,make_xform_deg,direct call or tail jump,00434838,0046de70,00434963,800ef900,8003a780,800efab4
+STREAM_AddLayer,STREAM_CreateLightBlob,direct call or tail jump,00434838,00434f64,00434e61,800ef900,800f07fc,800efb90
+STREAM_AddLayer,STREAM_CreatePlanet,direct call or tail jump,00434838,004350dc,004348f1,800ef900,800f0bfc,800efa08
+STREAM_AddLayer,STREAM_FreeAlien,direct call or tail jump,00434838,004351a0,0043498d,800ef900,800f0d48,800efb10
+STREAM_CreateLightBlob,STREAM_GetAlien,direct call or tail jump,00434f64,004347b0,00434f84,800f07fc,800ef840,800f0854
+STREAM_CreatePlanet,STREAM_GetAlien,direct call or tail jump,004350dc,004347b0,004350fa,800f0bfc,800ef840,800f0c38
+STREAM_FreeAlien,free_enemy_clone,direct call or tail jump,004351a0,004044d4,004351f0,800f0d48,80061180,800f0dd0
+STREAM_FreeAlien,debug_error,direct call or tail jump,004351a0,0040a2d0,00435203,800f0d48,800733c8,800f0de0
+STREAM_finit,free_enemy,direct call or tail jump,00435210,00404080,00435272,800f0df8,800609f4,800f0e2c
+STREAM_finit,free_enemy_clone,direct call or tail jump,00435210,004044d4,0043529e,800f0df8,80061180,800f0e7c
+STREAM_finit,HUD_FreeBitmaps,direct call or tail jump,00435210,00421128,00435226,800f0df8,80067798,800f0e08
+STREAM_finit,SOUND_StopDup,direct call or tail jump,00435210,00402d04,00435289,800f0df8,8007bb70,800f0eac
+STREAM_action,make_enemy_clone,direct call or tail jump,004352ac,00404374,00435322,800f1138,80061014,800f120c
+STREAM_action,SOUND_SpotEffectOne,direct call or tail jump,004352ac,00402fd8,00435448,800f1138,8007bc98,800f1384
+STREAM_action,STREAM_GetAlien,direct call or tail jump,004352ac,004347b0,00435313,800f1138,800ef840,800f11fc
+STREAM_action,STREAM_HandleLightBlob,direct call or tail jump,004352ac,0043596c,00435901,800f1138,800f1df4,800f19a8
+STREAM_action,STREAM_HandleGunter,direct call or tail jump,004352ac,00435a34,00435915,800f1138,800f1f3c,800f1968
+STREAM_action,STREAM_HandlePower150,direct call or tail jump,004352ac,00435b18,0043591f,800f1138,800f20e8,800f1988
+STREAM_action,STREAM_HandlePlayer,direct call or tail jump,004352ac,00435c4c,0043557e,800f1138,800f22e4,800f1928
+STREAM_action,STREAM_HandleBones,direct call or tail jump,004352ac,004364bc,0043559d,800f1138,800f3ad4,800f19d8
+STREAM_action,STREAM_HandleProf,direct call or tail jump,004352ac,0043650c,0043590b,800f1138,800f3b70,800f1948
+STREAM_action,STREAM_GetPosInStream,direct call or tail jump,004352ac,00436668,004355b9 004355d5,800f1138,800f3f40,800f1a44 800f1ab0
+STREAM_action,STREAM_CreateCamera,direct call or tail jump,004352ac,00436828,0043565c,800f1138,800f4278,800f1d6c
+STREAM_HandleLightBlob,STREAM_FreeAlien,direct call or tail jump,0043596c,004351a0,004359ab,800f1df4,800f0d48,800f1e6c
+STREAM_HandleLightBlob,STREAM_MoveAlienToLayer,direct call or tail jump,0043596c,00436440,004359a0,800f1df4,800f3a08,800f1e5c
+STREAM_HandleGunter,animate_alien,direct call or tail jump,00435a34,0043a89c,00435a7d,800f1f3c,80032724,800f1fc0
+STREAM_HandleGunter,STREAM_FreeAlien,direct call or tail jump,00435a34,004351a0,00435a67,800f1f3c,800f0d48,800f1fac
+STREAM_HandleGunter,STREAM_MoveAlienToLayer,direct call or tail jump,00435a34,00436440,00435a5a,800f1f3c,800f3a08,800f1f9c
+STREAM_HandleGunter,STREAM_GetLookMatInStream,direct call or tail jump,00435a34,004366f4,00435a98,800f1f3c,800f40b8,800f2018
+STREAM_HandlePower150,animate_alien,direct call or tail jump,00435b18,0043a89c,00435b4e,800f20e8,80032724,800f216c
+STREAM_HandlePower150,SOUND_SpotEffectOne,direct call or tail jump,00435b18,00402fd8,00435c2c,800f20e8,8007bc98,800f22b4
+STREAM_HandlePower150,STREAM_FreeAlien,direct call or tail jump,00435b18,004351a0,00435c0a 00435c35,800f20e8,800f0d48,800f2158 800f22bc
+STREAM_HandlePower150,STREAM_MoveAlienToLayer,direct call or tail jump,00435b18,00436440,00435b3f,800f20e8,800f3a08,800f2148
+STREAM_HandlePower150,STREAM_GetLookMatInStream,direct call or tail jump,00435b18,004366f4,00435b69,800f20e8,800f40b8,800f21c4
+STREAM_HandlePlayer,rndint,direct call or tail jump,00435c4c,00402b24,0043628c 00436306 00436325,800f22e4,8001063c,800f35e0
+STREAM_HandlePlayer,animate_alien,direct call or tail jump,00435c4c,0043a89c,00435d0b,800f22e4,80032724,800f2534
+STREAM_HandlePlayer,make_xform_deg_xyzs,direct call or tail jump,00435c4c,0046dfe8,00435f1b,800f22e4,8003b008,800f32f8
+STREAM_HandlePlayer,SOUND_SpotEffectOne,direct call or tail jump,00435c4c,00402fd8,0043627d 00436298,800f22e4,8007bc98,800f35d8 800f35f4
+STREAM_HandlePlayer,STREAM_AddLayer,direct call or tail jump,00435c4c,00434838,00435d01,800f22e4,800ef900,800f2520
+STREAM_HandlePlayer,STREAM_DetectCollisions,direct call or tail jump,00435c4c,0043637c,004361bd,800f22e4,800f3748,800f3364
+STREAM_HandlePlayer,STREAM_MoveAlienToLayer,direct call or tail jump,00435c4c,00436440,00435cde 00435cf6,800f22e4,800f3a08,800f24f0 800f250c
+STREAM_HandlePlayer,STREAM_GetLookMatInStream,direct call or tail jump,00435c4c,004366f4,00435d2b,800f22e4,800f40b8,800f2594
+STREAM_DetectCollisions,STREAM_GetPosInStream,direct call or tail jump,0043637c,00436668,004363a8,800f3748,800f3f40,800f3790
+STREAM_HandleBones,animate_alien,direct call or tail jump,004364bc,0043a89c,004364fd,800f3ad4,80032724,800f3b58
+STREAM_HandleProf,animate_alien,direct call or tail jump,0043650c,0043a89c,00436589,800f3b70,80032724,800f3d10
+STREAM_HandleProf,make_xform_deg,direct call or tail jump,0043650c,0046de70,0043662f,800f3b70,8003a780,800f3ee0
+STREAM_HandleProf,STREAM_FreeAlien,direct call or tail jump,0043650c,004351a0,0043657a,800f3b70,800f0d48,800f3d00
+STREAM_HandleProf,STREAM_MoveAlienToLayer,direct call or tail jump,0043650c,00436440,0043656f,800f3b70,800f3a08,800f3cf0
+STREAM_HandleProf,STREAM_GetLookMatInStream,direct call or tail jump,0043650c,004366f4,004365bf,800f3b70,800f40b8,800f3dd4
+STREAM_GetLookMatInStream,STREAM_GetPosInStream,direct call or tail jump,004366f4,00436668,00436705 00436710,800f40b8,800f3f40,800f40e8 800f40fc
+STREAM_CreateCamera,STREAM_GetPosInStream,direct call or tail jump,00436828,00436668,00436884,800f4278,800f3f40,800f4350
+push_damp,pushdampcallback,code address,00465e34,00466340,00465ead 00465f27,8001f588,80020180,8001f708
+CHUNK_Setup,CHUNK_ProcessSmokeDropper,code address,004052d4,00406004,00405623,8002c738,8002dcf0,8002ccf4
+CHUNK_Setup,CHUNK_Process,code address,004052d4,004061d8,004055f9,8002c738,8002ded8,8002ccd4
+CHUNK_Setup,CHUNK_Draw,code address,004052d4,00406e24,00405600 00405637,8002c738,8002f2c4,8002cd00
+CHUNK_CreateTriangle,CHUNK_Process,code address,0040564c,004061d8,004058d8,8002cd38,8002ded8,8002d19c
+CHUNK_CreateTriangle,CHUNK_Draw,code address,0040564c,00406e24,004058e2,8002cd38,8002f2c4,8002d1a8
+CHUNK_SetupDebris,CHUNK_ProcessSmokeDropper,code address,00405900,00406004,00405b20,8002d1e8,8002dcf0,8002d554
+CHUNK_SetupDebris,CHUNK_Process,code address,00405900,004061d8,00405a76,8002d1e8,8002ded8,8002d534
+CHUNK_SetupDebris,CHUNK_DrawDebris,code address,00405900,00407394,00405a7d 00405b34,8002d1e8,8002f2d4,8002d560
+CHUNK_SetupTempDebris,CHUNK_ProcessSmokeDropper,code address,00405b44,00406004,00405d8f,8002d590,8002dcf0,8002db9c
+CHUNK_SetupTempDebris,CHUNK_Process,code address,00405b44,004061d8,00405d62,8002d590,8002ded8,8002db7c
+CHUNK_SetupTempDebris,CHUNK_DrawDebris,code address,00405b44,00407394,00405d69 00405da3,8002d590,8002f2d4,8002dba8
+CHUNK_CreateSmoke,CHUNK_Process,code address,00406070,004061d8,0040610f,8002dd60,8002ded8,8002de34
+CHUNK_CreateSmoke,CHUNK_DrawBlit,code address,00406070,00407048,00406116,8002dd60,8002f2cc,8002de40
+CHUNK_Process,CHUNK_DrawDebris,code address,004061d8,00407394,0040627d,8002ded8,8002f2d4,8002df08 8002e078
+CHUNK_CreateBubble,CHUNK_ProcessBubble,code address,00406434,00406590,00406537,8002e53c,8002e6c0,8002e68c
+CHUNK_CreateBubble,CHUNK_DrawBlit,code address,00406434,00407048,0040653e,8002e53c,8002f2cc,8002e698
+CHUNK_CreateWound,CHUNK_ProcessWound,code address,004067b8,0040690c,004068d0,8002ea10,8002eba8,8002eb68
+CHUNK_CreateWound,CHUNK_DrawBlit,code address,004067b8,00407048,004068d7,8002ea10,8002f2cc,8002eb74
+CHUNK_CreateSlime,CHUNK_Process,code address,00406b3c,004061d8,00406bc0,8002eebc,8002ded8,8002ef90
+CHUNK_CreateSlime,CHUNK_DrawBlit,code address,00406b3c,00407048,00406bc7,8002eebc,8002f2cc,8002ef9c
+CHUNK_DestroyDebris,CHUNK_Process,code address,00406ccc,004061d8,00406d7b,8002f0c0,8002ded8,8002f1d4
+CHUNK_DestroyDebris,CHUNK_DrawBlit,code address,00406ccc,00407048,00406d82,8002f0c0,8002f2cc,8002f1e0
+CHUNK_CreateStreamer,CHUNK_RunStreamerStart,code address,0040741c,00407774,00407508,8002f2dc,8002f64c,8002f3a0
+CHUNK_CreateStreamer,CHUNK_DrawStreamer,code address,0040741c,00407e0c,00407511,8002f2dc,8003090c,8002f3ac
+CHUNK_RunStreamerStart,CHUNK_RunStreamer,code address,00407774,00407974,004078cb,8002f64c,8002fc90,8002fb94
+create_bullet,BulletMoveNormal,code address,00461e88,00462f24,00461ff7 00462139,8005a378,8005be5c,8005a570 8005a5fc
+create_bullet,BulletMoveHome,code address,00461e88,00463028,004620f3 0046219e,8005a378,8005c24c,8005a5c0 8005a648
+create_bullet,BulletMoveGrenade,code address,00461e88,0046360c,004621fc,8005a378,8005cc8c,8005a6a8
+mortar_path,BulletMoveGrenadePath,code address,004635b0,004634ac,004635d9,8005cc34,8005ca44,8005cc6c
