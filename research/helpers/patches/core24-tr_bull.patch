@@ -1,0 +1,30 @@
+--- a/candidates/core24/tr_bull.c
++++ b/candidates/core24/tr_bull.c
+@@ -1,5 +1,6 @@
+ #include "tr_bull.h"
+ #include "../../src/include/plane.h"
++#include "mat_inline.h"
+ 
+ extern int bullet_view_mode, stereo_eye;
+ extern int *bullet_camera_anim;
+@@ -411,7 +412,7 @@
+                 }
+                 sincos_deg(b->vpn,&s,&c);
+                 velocity.x=b->speed*c; velocity.y=b->speed*s; velocity.z=b->zspeed;
+-                normal_speed=DOT(*plane,velocity);
++                MAT_plane_dot(plane, &velocity, &normal_speed);
+                 reflect_xy*=normal_speed;
+                 reflect_z*=normal_speed;
+                 velocity.x-=reflect_xy*plane->A;
+@@ -433,10 +434,7 @@
+             }
+             if (node) {
+                 plane=&node->pln;
+-                side=oldpos.x*plane->A;
+-                side+=oldpos.y*plane->B;
+-                side+=oldpos.z*plane->C;
+-                side+=plane->D;
++                MAT_planedist(&oldpos, plane, &side);
+                 if (side>0.0) side=1.0; else side=-1.0;
+                 hit.x+=side*plane->A; hit.y+=side*plane->B; hit.z+=side*plane->C;
+                 if (b->type==2 || b->type==3) {

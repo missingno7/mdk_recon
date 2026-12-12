@@ -1,0 +1,26 @@
+--- a/candidates/core20/strikean.c
++++ b/candidates/core20/strikean.c
+@@ -166,10 +166,7 @@
+     SOUND_Resume();
+ }
+ 
+-#define CROSS(out,a,b) \
+-    (out).x = (a).y*(b).z - (a).z*(b).y; \
+-    (out).y = (a).z*(b).x - (a).x*(b).z; \
+-    (out).z = (a).x*(b).y - (a).y*(b).x
++#include "mat_inline.h"
+ 
+ #define VIEW_ROW(i,v) \
+     VIEW.norm_mat[i][0] = (v).x; \
+@@ -200,9 +197,9 @@
+     basis[UP].x = basis[UP].y = 0;
+     basis[UP].z = -1;
+     normalize_vector(&basis[FORWARD]);
+-    CROSS(basis[RIGHT],basis[UP],basis[FORWARD]);
++    MAT_cross(&basis[UP], &basis[FORWARD], &basis[RIGHT]);
+     normalize_vector(&basis[RIGHT]);
+-    CROSS(basis[UP],basis[FORWARD],basis[RIGHT]);
++    MAT_cross(&basis[FORWARD], &basis[RIGHT], &basis[UP]);
+     camera.scale[0] = 1.0/(VIEW.width * 0.5f);
+     camera.scale[1] = 1.0/(VIEW.width * 360.0f * (1.0f/600.0f) * 0.5);
+     camera.scale[2] = 1;

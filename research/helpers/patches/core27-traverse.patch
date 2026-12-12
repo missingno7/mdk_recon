@@ -1,0 +1,20 @@
+--- a/candidates/core27/traverse.c
++++ b/candidates/core27/traverse.c
+@@ -254,7 +254,7 @@
+     pos->y += damp_loc.pos.y - eye.y; \
+     pos->z += damp_loc.pos.z - eye.z; \
+ } while (0)
+-
++#include "mat_inline.h"
+ void camera_check_walls(Point3D *pos, Point3D *vpn)
+ {
+     Point3D eye, hit, top, bottom, clipped;
+@@ -274,7 +274,7 @@
+         ny = plane->B;
+         eye = damp_loc.pos;
+         eye.z += 5.5;
+-        side = eye.x * plane->A + eye.y * plane->B + plane->D + eye.z * plane->C;
++        MAT_planedist(&eye, plane, &side);
+         if (side < 0) {
+             nx = -nx;
+             ny = -ny;

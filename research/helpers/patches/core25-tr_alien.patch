@@ -1,0 +1,66 @@
+--- a/candidates/core25/tr_alien.c
++++ b/candidates/core25/tr_alien.c
+@@ -8,6 +8,7 @@
+ #include "camera.h"
+ #include "drawtri.h"
+ #include "xform3d.h"
++#include "mat_inline.h"
+ #include "world.h"
+ #include "chunks.h"
+ 
+@@ -328,24 +329,7 @@
+ 
+     for (i = 0; i < obj->nverts; ++i) {
+         Point3D *out = &obj->verts[i];
+-        float x, y, z;
+-
+-        x = base->x * mat[0];
+-        y = base->x * mat[4];
+-        z = base->x * mat[8];
+-
+-        x += base->y * mat[1];
+-        y += base->y * mat[5];
+-        z += base->y * mat[9];
+-
+-        x += base->z * mat[2];
+-        y += base->z * mat[6];
+-        z += base->z * mat[10];
+-
+-        out->x = x + mat[3];
+-        out->y = y + mat[7];
+-        out->z = z + mat[11];
+-
++        MAT_vecmult34(mat, base, out);
+         ++base;
+     }
+ }
+@@ -2119,21 +2103,21 @@
+     corner.x = obj->bbox.min.x;
+     corner.y = obj->bbox.max.y;
+     corner.z = obj->bbox.min.z;
+-    transformPoint(matrix, &corner, &points[7]);
++    MAT_vecmult34(matrix, &corner, &points[7]);
+     corner.y = obj->bbox.min.y;
+-    transformPoint(matrix, &corner, &points[0]);
++    MAT_vecmult34(matrix, &corner, &points[0]);
+     corner.x = obj->bbox.max.x;
+-    transformPoint(matrix, &corner, &points[1]);
++    MAT_vecmult34(matrix, &corner, &points[1]);
+     corner.y = obj->bbox.max.y;
+-    transformPoint(matrix, &corner, &points[2]);
++    MAT_vecmult34(matrix, &corner, &points[2]);
+     corner.z = obj->bbox.max.z;
+-    transformPoint(matrix, &corner, &points[3]);
++    MAT_vecmult34(matrix, &corner, &points[3]);
+     corner.x = obj->bbox.min.x;
+-    transformPoint(matrix, &corner, &points[4]);
++    MAT_vecmult34(matrix, &corner, &points[4]);
+     corner.y = obj->bbox.min.y;
+-    transformPoint(matrix, &corner, &points[5]);
++    MAT_vecmult34(matrix, &corner, &points[5]);
+     corner.x = obj->bbox.max.x;
+-    transformPoint(matrix, &corner, &points[6]);
++    MAT_vecmult34(matrix, &corner, &points[6]);
+     vertices_bbox(&obj->tf_bbox, points, 8);
+ 
+     p = (float *)&obj->tf_bbox;

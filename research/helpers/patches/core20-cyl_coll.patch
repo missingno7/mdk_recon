@@ -1,0 +1,56 @@
+--- a/candidates/core20/cyl_coll.c
++++ b/candidates/core20/cyl_coll.c
+@@ -1,4 +1,5 @@
+ #include "geom.h"
++#include "mat_inline.h"
+ #include <math.h>
+ 
+ #pragma pack(push,1)
+@@ -68,7 +69,7 @@
+     hitpln = NULL;
+     callback = fn;
+     SUBTRACT(origdir,endpos,startpos);
+-    maxslidedot = origdir.x*origdir.x + origdir.y*origdir.y + origdir.z*origdir.z;
++    MAT_dot(&origdir, &origdir, &maxslidedot);
+     maxslidedot *= stopmevalue;
+     cylmag = (fabs(cylinder.x) + fabs(cylinder.y) + fabs(cylinder.z))*2.0;
+ 
+@@ -112,8 +113,7 @@
+     cyldot = fabs(cylinder.x*node->pln.A) + fabs(cylinder.y*node->pln.B)
+            + fabs(cylinder.z*node->pln.C);
+     /* The PC helper pairs x with z and adds D to the y product. */
+-    startdot = (startpos.x*node->pln.A + startpos.z*node->pln.C)
+-             + (startpos.y*node->pln.B + node->pln.D);
++    MAT_planedist(&startpos, &node->pln, &startdot);
+     sflags = 0;
+     if (startdot >= -cylmag) {
+         sflags |= 1;
+@@ -123,8 +123,7 @@
+         sflags |= 2;
+         if (node->negidx >= 0) bsp_sweep_node(&nodes[node->negidx]);
+     }
+-    enddot = (endpos.x*node->pln.A + endpos.z*node->pln.C)
+-           + (endpos.y*node->pln.B + node->pln.D);
++    MAT_planedist(&endpos, &node->pln, &enddot);
+     eflags = 0;
+     if (enddot >= -cylmag) eflags |= 1;
+     if (enddot <= cylmag) eflags |= 2;
+@@ -136,7 +135,7 @@
+         mindist = startdot > -cyldot ? startdot : -cyldot;
+     else
+         mindist = startdot < cyldot ? startdot : cyldot;
+-    PnRd = DOT(node->pln,dir);
++    MAT_normal_dot(&dir, &node->pln, &PnRd);
+     if (PnRd == 0.0) goto far_side;
+     t = -(startdot - mindist) / PnRd;
+     if (t > firstcolltime || t > 1) goto far_side;
+@@ -165,7 +164,8 @@
+     hittri = tri;
+     hitpln = &node->pln;
+     if (allow_slide) {
+-        float dot = DOT(node->pln,origdir);
++        float dot;
++        MAT_normal_dot(&origdir, &node->pln, &dot);
+         if (dot*dot > maxslidedot) {
+             slid = 0;
+             slidepos = tpos;

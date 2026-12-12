@@ -1,0 +1,38 @@
+--- a/candidates/core20/strikean.c
++++ b/candidates/core20/strikean.c
+@@ -105,7 +105,10 @@
+         blink_counter += g_timing.g_frame_ticks;
+         frame_count++;
+         if (game_paused) {
+-            if (pause_enabled && (pause_button || (pause_key | escape_key)) && menu_mode != 6) {
++            int resume_keys;
++            if (pause_enabled &&
++                (pause_button || (resume_keys = pause_key, resume_keys |= escape_key)) &&
++                menu_mode != 6) {
+                 escape_key = 0;
+                 game_paused = 0;
+                 resume_pause();
+@@ -166,10 +169,7 @@
+     SOUND_Resume();
+ }
+ 
+-#define CROSS(out,a,b) \
+-    (out).x = (a).y*(b).z - (a).z*(b).y; \
+-    (out).y = (a).z*(b).x - (a).x*(b).z; \
+-    (out).z = (a).x*(b).y - (a).y*(b).x
++#include "mat_inline.h"
+ 
+ #define VIEW_ROW(i,v) \
+     VIEW.norm_mat[i][0] = (v).x; \
+@@ -200,9 +200,9 @@
+     basis[UP].x = basis[UP].y = 0;
+     basis[UP].z = -1;
+     normalize_vector(&basis[FORWARD]);
+-    CROSS(basis[RIGHT],basis[UP],basis[FORWARD]);
++    MAT_cross(&basis[UP], &basis[FORWARD], &basis[RIGHT]);
+     normalize_vector(&basis[RIGHT]);
+-    CROSS(basis[UP],basis[FORWARD],basis[RIGHT]);
++    MAT_cross(&basis[FORWARD], &basis[RIGHT], &basis[UP]);
+     camera.scale[0] = 1.0/(VIEW.width * 0.5f);
+     camera.scale[1] = 1.0/(VIEW.width * 360.0f * (1.0f/600.0f) * 0.5);
+     camera.scale[2] = 1;

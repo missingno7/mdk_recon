@@ -1,0 +1,27 @@
+--- a/candidates/render03/optd3d.c
++++ b/candidates/render03/optd3d.c
+@@ -382,10 +382,7 @@
+     clearVideo();
+ }
+ 
+-#define CROSS(dst, a, b) \
+-    (dst)->x = (a)->y * (b)->z - (a)->z * (b)->y; \
+-    (dst)->y = (a)->z * (b)->x - (a)->x * (b)->z; \
+-    (dst)->z = (a)->x * (b)->y - (a)->y * (b)->x
++#include "mat_inline.h"
+ 
+ #define DOT(a, b) ((a)->x * (b)->x + (a)->y * (b)->y + (a)->z * (b)->z)
+ 
+@@ -406,10 +403,9 @@
+     forward.y = target->y - eye->y;
+     forward.z = target->z - eye->z;
+     normalize_vector(&forward);
+-    /* C equivalent of the two inasm_MAT_cross sequences. */
+-    CROSS(&right, &test_up, &forward);
++    MAT_cross(&test_up, &forward, &right);
+     normalize_vector(&right);
+-    CROSS(&test_up, &forward, &right);
++    MAT_cross(&forward, &right, &test_up);
+ 
+     width_scale = 1.0 / (VIEW.width * 0.5f);
+     height_scale = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);

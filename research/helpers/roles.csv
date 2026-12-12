@@ -1,0 +1,108 @@
+image,site,primary_site,owner,kernel,proposed_eax,proposed_edx,proposed_ebx
+mdkd3d,004094b3,004094b3,cyl_bsp_coll,dot,origdir,origdir,maxslidedot
+mdkd3d,004097eb,004097eb,cyl_bsp_coll_node,dot,dir,node normal,PnRd
+mdkd3d,004098d8,004098d8,cyl_bsp_coll_node,dot,origdir,node normal,dot
+mdkd3d,0045e9b5,0045e9b5,tinertia_alien,dot,collision normal via [ebp-30],motion at esi+28,float at ebp-2c
+mdkd3d,0045eaa4,0045eaa4,tinertia_alien,dot,collision normal via [esi+2b4],motion at esi+28,float at ebp-28
+mdkd3d,00462991,00462991,tmove_bullet,dot,plane normal,velocity,normal_speed
+mdkd3d,004096c9,004096c9,cyl_bsp_coll_node,planedist,startpos,node plane,startdot
+mdkd3d,0040973c,0040973c,cyl_bsp_coll_node,planedist,endpos,node plane,enddot
+mdkd3d,0040be94,0040be94,BSP_PlaceObjects,planedist,bbox.min,node plane,first distance
+mdkd3d,0040beb9,0040beb9,BSP_PlaceObjects,planedist,bbox.max,node plane,second distance
+mdkd3d,0040c0b9,0040c0b9,BSP_PlaceObjects,planedist,centre,node plane,first distance
+mdkd3d,00417fef,00417fef,camera_check_walls,planedist,eye,last plane,side
+mdkd3d,00462bd2,00462bd2,tmove_bullet,planedist,oldpos,node plane,side
+mdkd3d,00412415,00412415,los2mat,cross,r2,r3,r1
+mdkd3d,004124f8,004124f8,los2mat,cross,r1,r2,r3
+mdkd3d,00434b52,00434b52,STREAM_AddLayer,cross,edge,side,wall[0].normal
+mdkd3d,00434bfa,00434bfa,STREAM_AddLayer,cross,edge,side,wall[1].normal
+mdkd3d,00436762,00436762,STREAM_GetLookMatInStream,cross,forward,up,right
+mdkd3d,004367a5,004367a5,STREAM_GetLookMatInStream,cross,right,forward,up
+mdkd3d,004368b6,004368b6,STREAM_CreateCamera,cross,stream_camera_up,forward,right
+mdkd3d,004368fb,004368fb,STREAM_CreateCamera,cross,forward,right,stream_camera_up
+mdkd3d,00439e02,00439e02,airstrike_camera,cross,up,forward,right
+mdkd3d,00439e45,00439e45,airstrike_camera,cross,forward,right,up
+mdkd3d,00476885,00476885,set_test_camera,cross,test_up,forward,right
+mdkd3d,004768ca,004768ca,set_test_camera,cross,forward,right,test_up
+mdkd3d,0043b095,0043b095,animate_tform,vecmult34,matrix from animation keys,base vertex,obj->verts[i]
+mdkd3d,0043f39c,0043f39c,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[7]
+mdkd3d,0043f408,0043f408,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[0]
+mdkd3d,0043f474,0043f474,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[1]
+mdkd3d,0043f4dd,0043f4dd,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[2]
+mdkd3d,0043f546,0043f546,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[3]
+mdkd3d,0043f5af,0043f5af,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[4]
+mdkd3d,0043f618,0043f618,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[5]
+mdkd3d,0043f681,0043f681,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[6]
+mdkd3d,0046dcd7,0046dcd7,transformPoint,vecmult34,matrix,point,out
+mdkd3d,0046e1ee,0046e1ee,project_point,vecmult34,matrix,point,out XYZ before clipping
+mdkd3d,0046dd3b,0046dd3b,mat3_mul_vec,vecmult34_nt,matrix,point,out
+mdk95,00408093,004094b3,cyl_bsp_coll,dot,origdir,origdir,maxslidedot
+mdk95,004083cb,004097eb,cyl_bsp_coll_node,dot,dir,node normal,PnRd
+mdk95,004084b8,004098d8,cyl_bsp_coll_node,dot,origdir,node normal,dot
+mdk95,0045bc65,0045e9b5,tinertia_alien,dot,collision normal via [ebp-30],motion at esi+28,float at ebp-2c
+mdk95,0045bd54,0045eaa4,tinertia_alien,dot,collision normal via [esi+2b4],motion at esi+28,float at ebp-28
+mdk95,0045fc41,00462991,tmove_bullet,dot,plane normal,velocity,normal_speed
+mdk95,004082a9,004096c9,cyl_bsp_coll_node,planedist,startpos,node plane,startdot
+mdk95,0040831c,0040973c,cyl_bsp_coll_node,planedist,endpos,node plane,enddot
+mdk95,00409f04,0040be94,BSP_PlaceObjects,planedist,bbox.min,node plane,first distance
+mdk95,00409f29,0040beb9,BSP_PlaceObjects,planedist,bbox.max,node plane,second distance
+mdk95,0040a129,0040c0b9,BSP_PlaceObjects,planedist,centre,node plane,first distance
+mdk95,00430cff,00417fef,camera_check_walls,planedist,eye,last plane,side
+mdk95,0045fe82,00462bd2,tmove_bullet,planedist,oldpos,node plane,side
+mdk95,004113c9,00412415,los2mat,cross,r2,r3,r1
+mdk95,004114ac,004124f8,los2mat,cross,r1,r2,r3
+mdk95,0042c166,00434b52,STREAM_AddLayer,cross,edge,side,wall[0].normal
+mdk95,0042c20e,00434bfa,STREAM_AddLayer,cross,edge,side,wall[1].normal
+mdk95,0042dd62,00436762,STREAM_GetLookMatInStream,cross,forward,up,right
+mdk95,0042dda5,004367a5,STREAM_GetLookMatInStream,cross,right,forward,up
+mdk95,0042deb6,004368b6,STREAM_CreateCamera,cross,stream_camera_up,forward,right
+mdk95,0042defb,004368fb,STREAM_CreateCamera,cross,forward,right,stream_camera_up
+mdk95,0042f812,00439e02,airstrike_camera,cross,up,forward,right
+mdk95,0042f855,00439e45,airstrike_camera,cross,forward,right,up
+mdk95,00455db5,0043b095,animate_tform,vecmult34,matrix from animation keys,base vertex,obj->verts[i]
+mdk95,00459e6c,0043f39c,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[7]
+mdk95,00459ed8,0043f408,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[0]
+mdk95,00459f44,0043f474,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[1]
+mdk95,00459fad,0043f4dd,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[2]
+mdk95,0045a016,0043f546,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[3]
+mdk95,0045a07f,0043f5af,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[4]
+mdk95,0045a0e8,0043f618,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[5]
+mdk95,0045a151,0043f681,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[6]
+mdk95,0046afe7,0046dcd7,transformPoint,vecmult34,matrix,point,out
+mdk95,0046b4fe,0046e1ee,project_point,vecmult34,matrix,point,out XYZ before clipping
+mdk95,0046b04b,0046dd3b,mat3_mul_vec,vecmult34_nt,matrix,point,out
+mdk3dfx,00409413,004094b3,cyl_bsp_coll,dot,origdir,origdir,maxslidedot
+mdk3dfx,0040974b,004097eb,cyl_bsp_coll_node,dot,dir,node normal,PnRd
+mdk3dfx,00409838,004098d8,cyl_bsp_coll_node,dot,origdir,node normal,dot
+mdk3dfx,0045d9a5,0045e9b5,tinertia_alien,dot,collision normal via [ebp-30],motion at esi+28,float at ebp-2c
+mdk3dfx,0045da94,0045eaa4,tinertia_alien,dot,collision normal via [esi+2b4],motion at esi+28,float at ebp-28
+mdk3dfx,00461981,00462991,tmove_bullet,dot,plane normal,velocity,normal_speed
+mdk3dfx,00409629,004096c9,cyl_bsp_coll_node,planedist,startpos,node plane,startdot
+mdk3dfx,0040969c,0040973c,cyl_bsp_coll_node,planedist,endpos,node plane,enddot
+mdk3dfx,0040b274,0040be94,BSP_PlaceObjects,planedist,bbox.min,node plane,first distance
+mdk3dfx,0040b299,0040beb9,BSP_PlaceObjects,planedist,bbox.max,node plane,second distance
+mdk3dfx,0040b499,0040c0b9,BSP_PlaceObjects,planedist,centre,node plane,first distance
+mdk3dfx,004324ef,00417fef,camera_check_walls,planedist,eye,last plane,side
+mdk3dfx,00461bc2,00462bd2,tmove_bullet,planedist,oldpos,node plane,side
+mdk3dfx,00411811,00412415,los2mat,cross,r2,r3,r1
+mdk3dfx,004118f4,004124f8,los2mat,cross,r1,r2,r3
+mdk3dfx,0042bebe,00434b52,STREAM_AddLayer,cross,edge,side,wall[0].normal
+mdk3dfx,0042bf66,00434bfa,STREAM_AddLayer,cross,edge,side,wall[1].normal
+mdk3dfx,0042daea,00436762,STREAM_GetLookMatInStream,cross,forward,up,right
+mdk3dfx,0042db2d,004367a5,STREAM_GetLookMatInStream,cross,right,forward,up
+mdk3dfx,0042dc3e,004368b6,STREAM_CreateCamera,cross,stream_camera_up,forward,right
+mdk3dfx,0042dc83,004368fb,STREAM_CreateCamera,cross,forward,right,stream_camera_up
+mdk3dfx,00430f76,00439e02,airstrike_camera,cross,up,forward,right
+mdk3dfx,00430fb9,00439e45,airstrike_camera,cross,forward,right,up
+mdk3dfx,004578a5,0043b095,animate_tform,vecmult34,matrix from animation keys,base vertex,obj->verts[i]
+mdk3dfx,0045bbac,0043f39c,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[7]
+mdk3dfx,0045bc18,0043f408,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[0]
+mdk3dfx,0045bc84,0043f474,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[1]
+mdk3dfx,0045bced,0043f4dd,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[2]
+mdk3dfx,0045bd56,0043f546,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[3]
+mdk3dfx,0045bdbf,0043f5af,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[4]
+mdk3dfx,0045be28,0043f618,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[5]
+mdk3dfx,0045be91,0043f681,CalculateObjectTFBBOX,vecmult34,matrix,corner,points[6]
+mdk3dfx,0046ccb7,0046dcd7,transformPoint,vecmult34,matrix,point,out
+mdk3dfx,0046d1ce,0046e1ee,project_point,vecmult34,matrix,point,out XYZ before clipping
+mdk3dfx,0046cd1b,0046dd3b,mat3_mul_vec,vecmult34_nt,matrix,point,out

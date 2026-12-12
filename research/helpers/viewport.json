@@ -1,0 +1,187 @@
+{
+  "base": {
+    "oracle_fields": [
+      "0046e27b",
+      "0046e2d4"
+    ],
+    "object_fields": [
+      "0046e273",
+      "0046e2ca"
+    ],
+    "failures": {
+      "CONST": "project_point_ has no HIGHLOW at 0046e273",
+      "_DATA": "project_point_ has no HIGHLOW at 0046e2ca"
+    },
+    "const": {},
+    "verdicts": {
+      "project_divide_": "RELOC_NORMALIZED",
+      "project_center_": "RELOC_NORMALIZED",
+      "project_left_": "RELOC_NORMALIZED",
+      "project_middle_": "RELOC_NORMALIZED",
+      "project_right_": "RELOC_NORMALIZED",
+      "set_projection_": "RELOC_NORMALIZED",
+      "matmult_": "STRICT",
+      "transformPoint_": "DIFF",
+      "mat3_mul_vec_": "DIFF",
+      "matmult3x3_": "STRICT",
+      "make_xform_deg_": "STRICT",
+      "make_xform_deg_xz_": "STRICT",
+      "make_xform_deg_xyzs_": "STRICT",
+      "make_xform_deg_xzs_": "STRICT",
+      "make_rform_deg_xy_": "STRICT",
+      "project_point_": "DIFF",
+      "xform_pt3D2D_": "RELOC_NORMALIZED"
+    },
+    "peer_hashes": {
+      "project_divide_": "95d732b6f9686297d646825bc321d5696c5a0ea06a18c8e820eecd3d3a73ee31",
+      "project_center_": "5f29747f38844bda1c65394abee3d3fe0f826407c3fe4faa5e2f8af063ff7882",
+      "project_left_": "d809d359d2dc7e2426228bfb62a7a53e7542d9dfc70bc2d50a10d87b45157885",
+      "project_middle_": "abf03808ff48f93820d7f79e6baccfb9e690bc99207ff6a2bfda6227ea1dba9f",
+      "project_right_": "5ee72bcfea95845b3d8445faa84cbbb1fc5ed6d116afa160df8f4cd2bc3bebdb"
+    }
+  },
+  "after": {
+    "oracle_fields": [
+      "0046e27b",
+      "0046e2d4"
+    ],
+    "object_fields": [
+      "0046e27b",
+      "0046e2d2"
+    ],
+    "failures": {
+      "_DATA": "project_point_ has no HIGHLOW at 0046e2d2"
+    },
+    "const": {
+      "CONST": {
+        "va": "00497d18",
+        "size": 184,
+        "section": "DGROUP",
+        "sites": [
+          "0046da1d",
+          "0046da23",
+          "0046da39",
+          "0046da55",
+          "0046da5b",
+          "0046da61",
+          "0046da77",
+          "0046da7d",
+          "0046da99",
+          "0046da9f",
+          "0046daa5",
+          "0046dabb",
+          "0046dac1",
+          "0046dadd",
+          "0046dae3",
+          "0046dae9",
+          "0046daff",
+          "0046db19",
+          "0046db1f",
+          "0046db25",
+          "0046db3b",
+          "0046db41",
+          "0046e27b"
+        ],
+        "sha256": "b62387c5744055d6012b990566bb670a1eb9b95cfafd5aeeb71d4fd093a8fed3"
+      }
+    },
+    "verdicts": {
+      "project_divide_": "STRICT",
+      "project_center_": "STRICT",
+      "project_left_": "STRICT",
+      "project_middle_": "STRICT",
+      "project_right_": "STRICT",
+      "set_projection_": "RELOC_NORMALIZED",
+      "matmult_": "STRICT",
+      "transformPoint_": "DIFF",
+      "mat3_mul_vec_": "DIFF",
+      "matmult3x3_": "STRICT",
+      "make_xform_deg_": "STRICT",
+      "make_xform_deg_xz_": "STRICT",
+      "make_xform_deg_xyzs_": "STRICT",
+      "make_xform_deg_xzs_": "STRICT",
+      "make_rform_deg_xy_": "STRICT",
+      "project_point_": "DIFF",
+      "xform_pt3D2D_": "RELOC_NORMALIZED"
+    },
+    "peer_hashes": {
+      "project_divide_": "2127b062548178c5a07444ab4ce023768e79a157c64d64aef87e09f10f1690bb",
+      "project_center_": "26d04ecfc21c6b4568064d78e0b52dc6df4a1d98c7af39de24594667392a9f06",
+      "project_left_": "e38c030b4337459c16771295baad0e3c9c41b56be79cae1f2b19b796b08c5eaa",
+      "project_middle_": "552d2013730c66e09a5d9f61b84a271e6b6fb058d15ec55536d670e8cce178d8",
+      "project_right_": "a30896a743eed5bf02fcb26d6abbeaf7de6bfa0142ce6f62512514b4555b6d55"
+    }
+  },
+  "isolate": {
+    "oracle_fields": [
+      "0046e27b",
+      "0046e2d4"
+    ],
+    "object_fields": [
+      "0046e27b",
+      "0046e2d2"
+    ],
+    "failures": {
+      "_DATA": "project_point_ has no HIGHLOW at 0046e2d2"
+    },
+    "const": {
+      "CONST": {
+        "va": "00497d18",
+        "size": 184,
+        "section": "DGROUP",
+        "sites": [
+          "0046da1d",
+          "0046da23",
+          "0046da39",
+          "0046da55",
+          "0046da5b",
+          "0046da61",
+          "0046da77",
+          "0046da7d",
+          "0046da99",
+          "0046da9f",
+          "0046daa5",
+          "0046dabb",
+          "0046dac1",
+          "0046dadd",
+          "0046dae3",
+          "0046dae9",
+          "0046daff",
+          "0046db19",
+          "0046db1f",
+          "0046db25",
+          "0046db3b",
+          "0046db41",
+          "0046e27b"
+        ],
+        "sha256": "b62387c5744055d6012b990566bb670a1eb9b95cfafd5aeeb71d4fd093a8fed3"
+      }
+    },
+    "verdicts": {
+      "project_divide_": "STRICT",
+      "project_center_": "STRICT",
+      "project_left_": "STRICT",
+      "project_middle_": "STRICT",
+      "project_right_": "STRICT",
+      "set_projection_": "RELOC_NORMALIZED",
+      "matmult_": "STRICT",
+      "transformPoint_": "DIFF",
+      "mat3_mul_vec_": "DIFF",
+      "matmult3x3_": "STRICT",
+      "make_xform_deg_": "STRICT",
+      "make_xform_deg_xz_": "STRICT",
+      "make_xform_deg_xyzs_": "STRICT",
+      "make_xform_deg_xzs_": "STRICT",
+      "make_rform_deg_xy_": "STRICT",
+      "project_point_": "DIFF",
+      "xform_pt3D2D_": "RELOC_NORMALIZED"
+    },
+    "peer_hashes": {
+      "project_divide_": "2127b062548178c5a07444ab4ce023768e79a157c64d64aef87e09f10f1690bb",
+      "project_center_": "26d04ecfc21c6b4568064d78e0b52dc6df4a1d98c7af39de24594667392a9f06",
+      "project_left_": "e38c030b4337459c16771295baad0e3c9c41b56be79cae1f2b19b796b08c5eaa",
+      "project_middle_": "552d2013730c66e09a5d9f61b84a271e6b6fb058d15ec55536d670e8cce178d8",
+      "project_right_": "a30896a743eed5bf02fcb26d6abbeaf7de6bfa0142ce6f62512514b4555b6d55"
+    }
+  }
+}

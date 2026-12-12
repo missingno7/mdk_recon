@@ -1,0 +1,12 @@
+--- a/candidates/core21/muse5.c
++++ b/candidates/core21/muse5.c
+@@ -94,8 +94,7 @@
+     damp_loc.pos = alien->pos;
+     damp_vpn = alien->vpn;
+     alien->pos.y += 4;
+-    damp_animlast = 100;
+-    damp_anim = 100;
++    damp_anim = damp_animlast = 100;
+     camera_alien = alien;
+     cutscene = 71;
+     last_camdist = 10;

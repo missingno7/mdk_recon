@@ -1,0 +1,17 @@
+va,overlay,file,line,size,name,returns,params
+80014810,0,C:\psx\mdk\TRAVERSE.CPP,722,2844,camera_check_walls__FP7Point3DT0,int,"struct anon_Point3D * camvrp, struct anon_Point3D * camnvec"
+8003bc10,0,C:\psx\mdk\XFORM3D.CPP,330,36,xform_pnt__FP6flixedP7Point3DP9Point3D2D,void,"struct flixed * mat, struct anon_Point3D * pnt, struct anon_Point3D2D * trpnt"
+8003bc34,0,C:\psx\mdk\XFORM3D.CPP,394,36,xform_pt3D2D__FP9Point3D2D,void,struct anon_Point3D2D * pt
+8003d594,0,C:\psx\mdk\TR_ALOPS.CPP,545,2412,tinertia_alien__FP10alien_data,void,struct alien_data * alien
+8005731c,0,C:\psx\mdk\CYL_COLL.CPP,371,944,cyl_bsp_coll__FP7Point3DN30iP7BspNodeP8TriangleT0G6flixedPP7Plane3DPFP7Plane3DP8TriangleP7Point3Di_v,struct anon_Triangle *,"struct anon_Point3D * start, struct anon_Point3D * end, struct anon_Point3D * cyl, struct anon_Point3D * finalpos, int maxslides, struct anon_BspNode * root, struct anon_Triangle * trilist, struct anon_Point3D * vertlist, struct flixed hitvalue, struct anon_Plane3D ** apln, void (*)() fn"
+8005806c,0,C:\psx\mdk\CYL_COLL.CPP,674,332,cyl_bsp_coll_node__FP7BspNode,void,struct anon_BspNode * node
+8005b014,0,C:\psx\mdk\TR_BULL.CPP,751,3268,tmove_bullet__FP11bullet_data,void,struct bullet_data * bullet
+800614f8,0,C:\psx\mdk\DRAWBSP.CPP,348,8,BSP_PlaceObjects__FP7BspNodeiP10bsp_object,void,"struct anon_BspNode * in_dnodelist, int in_nobjs, struct bsp_object * in_objlist"
+80065ff0,0,C:\psx\mdk\STRIKEAN.CPP,33,8,airstrike_anim__Fi,void,int opt
+80065ff8,0,C:\psx\mdk\STRIKEAN.CPP,211,8,airstrike_camera__FP7Point3DT0,void,"struct anon_Point3D * campos, struct anon_Point3D * lookpos"
+800702b0,0,C:\psx\mdk\DUMMY.CPP,251,392,inasm_MAT_cross__FP7Point3DN20,void,"struct anon_Point3D * A, struct anon_Point3D * B, struct anon_Point3D * res"
+800829f4,0,C:\psx\mdk\MUSE5.CPP,107,276,muse5_plane__FP10alien_data,void,struct alien_data * alien
+800eac2c,7,C:\psx\mdk\FALL_3D.CPP,2631,740,los2mat__FP6flixedP7Point3DT1,void,"struct flixed * mat, struct anon_Point3D * los, struct anon_Point3D * vup"
+800ef8f8,7,C:\psx\mdk\STREAM.CPP,808,3836,STREAM_AddLayer__Fv,void,
+800f40b0,7,C:\psx\mdk\STREAM.CPP,1933,448,STREAM_GetLookMatInStream__FP6flixedG6flixedT1,void,"struct flixed * mat, struct flixed streampos, struct flixed lookpos"
+800f4270,7,C:\psx\mdk\STREAM.CPP,1975,3100,STREAM_CreateCamera__FP7Point3DG6flixed,void,"struct anon_Point3D * pos, struct flixed streampos"

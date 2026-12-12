@@ -1,0 +1,47 @@
+{
+  "cross": {
+    "anchor": "00476885",
+    "length": 50,
+    "shape": "fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 8] | fld dword ptr [P0 + 8] | fmul dword ptr [P1] | fld dword ptr [P0] | fmul dword ptr [P1 + 4] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 4] | fld dword ptr [P0] | fmul dword ptr [P1 + 8] | fld dword ptr [P0 + 4] | fmul dword ptr [P1] | fxch st(2) | fsubp st(5) | fsubp st(3) | fsubp st(1) | fxch st(2) | fstp dword ptr [P2] | fstp dword ptr [P2 + 4] | fstp dword ptr [P2 + 8]",
+    "instructions": "fld dword ptr [eax + 4] | fmul dword ptr [edx + 8] | fld dword ptr [eax + 8] | fmul dword ptr [edx] | fld dword ptr [eax] | fmul dword ptr [edx + 4] | fld dword ptr [eax + 8] | fmul dword ptr [edx + 4] | fld dword ptr [eax] | fmul dword ptr [edx + 8] | fld dword ptr [eax + 4] | fmul dword ptr [edx] | fxch st(2) | fsubp st(5) | fsubp st(3) | fsubp st(1) | fxch st(2) | fstp dword ptr [ebx] | fstp dword ptr [ebx + 4] | fstp dword ptr [ebx + 8]",
+    "eax_edx_ebx": "A B result",
+    "count": 20,
+    "sha256": "df1386bb46512aa14fb63994ccc993cf686df229a79691c3d56f993ab4dd979b"
+  },
+  "dot": {
+    "anchor": "004097eb",
+    "length": 24,
+    "shape": "fld dword ptr [P0] | fmul dword ptr [P1] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 4] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 8] | fxch st(1) | faddp st(2) | faddp st(1) | fstp dword ptr [P2]",
+    "instructions": "fld dword ptr [eax] | fmul dword ptr [edx] | fld dword ptr [eax + 4] | fmul dword ptr [edx + 4] | fld dword ptr [eax + 8] | fmul dword ptr [edx + 8] | fxch st(1) | faddp st(2) | faddp st(1) | fstp dword ptr [ebx]",
+    "eax_edx_ebx": "A B float_out",
+    "count": 10,
+    "sha256": "bbf7754ee824c26492029151cf87587d73b9880919a3d2195c44c57cdbe7bcdf"
+  },
+  "planedist": {
+    "anchor": "0040be94",
+    "length": 29,
+    "shape": "fld dword ptr [P0] | fmul dword ptr [P1] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 4] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 8] | fxch st(1) | fadd dword ptr [P1 + 0xc] | fxch st(1) | faddp st(2) | faddp st(1) | fstp dword ptr [P2]",
+    "instructions": "fld dword ptr [eax] | fmul dword ptr [edx] | fld dword ptr [eax + 4] | fmul dword ptr [edx + 4] | fld dword ptr [eax + 8] | fmul dword ptr [edx + 8] | fxch st(1) | fadd dword ptr [edx + 0xc] | fxch st(1) | faddp st(2) | faddp st(1) | fstp dword ptr [ebx]",
+    "eax_edx_ebx": "point plane float_out",
+    "count": 12,
+    "sha256": "d9984389382e551a64f3dfe3f4f9dcb6bffd965af6617d11ff5c73aeb0e85a19"
+  },
+  "vecmult34": {
+    "anchor": "0046dcd7",
+    "length": 91,
+    "shape": "fld dword ptr [P0] | fmul dword ptr [P1] | fld dword ptr [P0] | fmul dword ptr [P1 + 0x10] | fld dword ptr [P0] | fmul dword ptr [P1 + 0x20] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 4] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 0x14] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 0x24] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 8] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 0x18] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 0x28] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fxch st(2) | fadd dword ptr [P1 + 0xc] | fxch st(1) | fadd dword ptr [P1 + 0x1c] | fxch st(2) | fadd dword ptr [P1 + 0x2c] | fxch st(1) | fstp dword ptr [P2] | fstp dword ptr [P2 + 8] | fstp dword ptr [P2 + 4]",
+    "instructions": "fld dword ptr [edx] | fmul dword ptr [eax] | fld dword ptr [edx] | fmul dword ptr [eax + 0x10] | fld dword ptr [edx] | fmul dword ptr [eax + 0x20] | fld dword ptr [edx + 4] | fmul dword ptr [eax + 4] | fld dword ptr [edx + 4] | fmul dword ptr [eax + 0x14] | fld dword ptr [edx + 4] | fmul dword ptr [eax + 0x24] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fld dword ptr [edx + 8] | fmul dword ptr [eax + 8] | fld dword ptr [edx + 8] | fmul dword ptr [eax + 0x18] | fld dword ptr [edx + 8] | fmul dword ptr [eax + 0x28] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fxch st(2) | fadd dword ptr [eax + 0xc] | fxch st(1) | fadd dword ptr [eax + 0x1c] | fxch st(2) | fadd dword ptr [eax + 0x2c] | fxch st(1) | fstp dword ptr [ebx] | fstp dword ptr [ebx + 8] | fstp dword ptr [ebx + 4]",
+    "eax_edx_ebx": "matrix point result",
+    "count": 36,
+    "sha256": "50b3ce7d9b03de0d421f1d07617b2e8c265b2a5b912ef125d51f97d333498d9b"
+  },
+  "vecmult34_nt": {
+    "anchor": "0046dd3b",
+    "length": 76,
+    "shape": "fld dword ptr [P0] | fmul dword ptr [P1] | fld dword ptr [P0] | fmul dword ptr [P1 + 0x10] | fld dword ptr [P0] | fmul dword ptr [P1 + 0x20] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 4] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 0x14] | fld dword ptr [P0 + 4] | fmul dword ptr [P1 + 0x24] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 8] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 0x18] | fld dword ptr [P0 + 8] | fmul dword ptr [P1 + 0x28] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fxch st(2) | fstp dword ptr [P2] | fstp dword ptr [P2 + 4] | fstp dword ptr [P2 + 8]",
+    "instructions": "fld dword ptr [edx] | fmul dword ptr [eax] | fld dword ptr [edx] | fmul dword ptr [eax + 0x10] | fld dword ptr [edx] | fmul dword ptr [eax + 0x20] | fld dword ptr [edx + 4] | fmul dword ptr [eax + 4] | fld dword ptr [edx + 4] | fmul dword ptr [eax + 0x14] | fld dword ptr [edx + 4] | fmul dword ptr [eax + 0x24] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fld dword ptr [edx + 8] | fmul dword ptr [eax + 8] | fld dword ptr [edx + 8] | fmul dword ptr [eax + 0x18] | fld dword ptr [edx + 8] | fmul dword ptr [eax + 0x28] | fxch st(2) | faddp st(5) | faddp st(3) | faddp st(1) | fxch st(2) | fstp dword ptr [ebx] | fstp dword ptr [ebx + 4] | fstp dword ptr [ebx + 8]",
+    "eax_edx_ebx": "matrix point result",
+    "count": 30,
+    "sha256": "4676945073f7a3446c87cd85ccdeca2960ca656463b659f72abc40f0023a96a6"
+  }
+}

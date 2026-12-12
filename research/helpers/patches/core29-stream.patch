@@ -1,0 +1,55 @@
+--- a/candidates/core29/stream.c
++++ b/candidates/core29/stream.c
+@@ -1,5 +1,6 @@
+ #include "stream_local.h"
+ #include "plane.h"
++#include "mat_inline.h"
+ #include "control.h"
+ #include <math.h>
+ #include <stdlib.h>
+@@ -312,7 +313,7 @@
+             side.x = back[j].x - ring[j].x;
+             side.y = back[j].y - ring[j].y;
+             side.z = back[j].z - ring[j].z;
+-            CROSS(*(Point3D *)&wall[0], edge, side);
++            MAT_cross(&edge, &side, (Point3D *)&wall[0]);
+             matvec_normalise((Point3D *)&wall[0]);
+             wall[0].D = -DOT(wall[0], back[i]);
+ 
+@@ -322,7 +323,7 @@
+             side.x = ring[j].x - ring[i].x;
+             side.y = ring[j].y - ring[i].y;
+             side.z = ring[j].z - ring[i].z;
+-            CROSS(*(Point3D *)&wall[1], edge, side);
++            MAT_cross(&edge, &side, (Point3D *)&wall[1]);
+             matvec_normalise((Point3D *)&wall[1]);
+             wall[1].D = -DOT(wall[1], back[i]);
+             wall += 2;
+@@ -938,13 +939,9 @@
+     up.x = -VIEW.norm_mat[1][0];
+     up.y = -VIEW.norm_mat[1][1];
+     up.z = -VIEW.norm_mat[1][2];
+-    right.x = forward.y * up.z - forward.z * up.y;
+-    right.y = forward.z * up.x - forward.x * up.z;
+-    right.z = forward.x * up.y - forward.y * up.x;
++    MAT_cross(&forward, &up, &right);
+     matvec_normalise(&right);
+-    up.x = right.y * forward.z - right.z * forward.y;
+-    up.y = right.z * forward.x - right.x * forward.z;
+-    up.z = right.x * forward.y - right.y * forward.x;
++    MAT_cross(&right, &forward, &up);
+ 
+     mat[0] = right.x;
+     mat[4] = right.y;
+@@ -979,9 +976,9 @@
+     forward.y = at.y - position->y;
+     forward.z = at.z - position->z;
+     matvec_normalise(&forward);
+-    CROSS(right, stream_camera_up, forward);
++    MAT_cross(&stream_camera_up, &forward, &right);
+     matvec_normalise(&right);
+-    CROSS(stream_camera_up, forward, right);
++    MAT_cross(&forward, &right, &stream_camera_up);
+ 
+     camera.scale[0] = 1.0 / (VIEW.width * 0.5f);
+     camera.scale[1] = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);

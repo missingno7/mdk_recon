@@ -1,0 +1,31 @@
+--- a/candidates/core07/xform3d.c
++++ b/candidates/core07/xform3d.c
+@@ -233,25 +233,11 @@
+     *mat++ = cx * cy;
+ }
+ 
++#include "mat_inline.h"
++
+ void project_point(float *mat, Point3D *pnt, Point3D2D *out)
+ {
+-    float x, y, z;
+-
+-    x = pnt->x * mat[0];
+-    y = pnt->x * mat[4];
+-    z = pnt->x * mat[8];
+-
+-    x += pnt->y * mat[1];
+-    y += pnt->y * mat[5];
+-    z += pnt->y * mat[9];
+-
+-    x += pnt->z * mat[2];
+-    y += pnt->z * mat[6];
+-    z += pnt->z * mat[10];
+-
+-    out->x = x + mat[3];
+-    out->y = y + mat[7];
+-    out->z = z + mat[11];
++    MAT_vecmult34(mat, pnt, out);
+ 
+     if (out->y > out->z)
+         out->clipflags = 1;

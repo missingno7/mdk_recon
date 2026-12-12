@@ -1,0 +1,34 @@
+--- a/candidates/render07/drawbsp.c
++++ b/candidates/render07/drawbsp.c
+@@ -158,10 +158,7 @@
+     if ((dst).min.z > (src).min.z) (dst).min.z = (src).min.z; \
+     if ((dst).max.z < (src).max.z) (dst).max.z = (src).max.z
+ 
+-/* The PC endpoint calculation combines X with Z and Y with the plane offset. */
+-#define PLANE_DISTANCE(p, pln, result) \
+-    *(result) = ((p)->x * (pln)->A + (p)->z * (pln)->C) + \
+-                ((p)->y * (pln)->B + (pln)->D)
++#include "mat_inline.h"
+ 
+ void BSP_PlaceObjects(BspNode *in_dnodelist, int in_nobjs, BspObject *in_objlist)
+ {
+@@ -184,8 +181,8 @@
+         /* Line objects can straddle the plane. Keep the piece at the first endpoint. */
+         if (obj->flags & 6) {
+             while (node) {
+-                PLANE_DISTANCE(&obj->bbox.min, &node->pln, &distances.first);
+-                PLANE_DISTANCE(&obj->bbox.max, &node->pln, &distances.second);
++                MAT_planedist(&obj->bbox.min, &node->pln, &distances.first);
++                MAT_planedist(&obj->bbox.max, &node->pln, &distances.second);
+                 if (distances.first * distances.second < 0.0) {
+                     if ((obj->flags & 4) && in_nobjs < 191) {
+                         split = &in_objlist[in_nobjs];
+@@ -237,7 +234,7 @@
+             radius = sqrt(LENGTH_SQUARED(half_extent));
+             while (node) {
+                 Plane3D *plane = &node->pln;
+-                PLANE_DISTANCE(&centre, plane, &distances.first);
++                MAT_planedist(&centre, plane, &distances.first);
+                 if (distances.first >= radius) {
+ positive:
+                     if (node->posidx < 0) {

@@ -1,0 +1,14 @@
+--- a/candidates/render09/draw_tri.c
++++ b/candidates/render09/draw_tri.c
+@@ -91,8 +91,9 @@
+ /* Treat the closing edge separately so sequential edges can use pointer increments. */
+ #define CLIP_POLYGON(plane, ratio, depth, project) \
+     if (remaining_clip & (plane)) { \
+-        first = in = points[active]; \
+-        first_uv = uv_in = uv[active]; \
++        int input_bank = active; \
++        first = in = points[input_bank]; \
++        first_uv = uv_in = uv[input_bank]; \
+         out = points[other]; \
+         uv_out = uv[other]; \
+         edges = count; \
