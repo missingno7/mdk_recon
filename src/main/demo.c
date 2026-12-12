@@ -119,7 +119,7 @@ void nextDemo(void)
     clearVideo();
     resetPalette();
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void startDemo(void)
 {
     illegal_demo = 0;

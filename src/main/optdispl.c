@@ -52,7 +52,7 @@ void draw_color_test(void)
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void open_display(void)
 {
     int i, value;
@@ -79,7 +79,7 @@ void open_display(void)
     }
     setPalette(shaded_lut);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void close_display(void)
 {
     menu_mode = 11;
@@ -101,7 +101,7 @@ void cycle_brightness(void)
     refresh_display();
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void display_menu(void)
 {
     int row;

@@ -33,7 +33,7 @@ enum {
 
 /* A drive specifier ending in ':' is left drive-relative. */
 #define NEED_SLASH(c) (isalnum(c) || (c) == '_' || (c) == '~' || (c) == '$')
-/* UNRESOLVED: unplaced CONST pool */
+
 void SavePath(char *name, char *out)
 {
     char *p;
@@ -71,7 +71,7 @@ void SplitName(char *path, char **name, char **end)
     *name = p + 1;
     *end = dot;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void ScratchPath(char *name, char *out)
 {
     if (*hddata) {
@@ -124,7 +124,7 @@ void HardDiskPath(char *name, char *out)
 }
 /* Preserve the source timestamps so the next cache check can
  * distinguish a changed file from an existing copy. */
-/* UNRESOLVED: unplaced CONST pool */
+
 void CopyFileData(char *src, char *dst, Progress progress)
 {
     FILE *in;
@@ -212,7 +212,7 @@ FILE *OpenData(char *name, char *mode)
     }
     return fp;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void FindData(char *name, char *path)
 {
     FILE *fp;
@@ -245,7 +245,7 @@ FILE *OpenDirect(char *name, char *mode)
 {
     return fopen(name, mode);
 }
-/* UNRESOLVED: needs ScratchPath_, CopyFileData_ */
+
 FILE *OpenScratch(char *name, char *mode)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE];
@@ -264,7 +264,7 @@ FILE *OpenScratch(char *name, char *mode)
     CopyFileData(source, scratch, NULL);
     return fopen(scratch, mode);
 }
-/* UNRESOLVED: needs ScratchPath_, CopyFileData_ */
+
 FILE *OpenNamedScratch(char *name, char *alias, char *mode)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
@@ -289,14 +289,14 @@ FILE *OpenNamedScratch(char *name, char *alias, char *mode)
     CopyFileData(source, scratch, NULL);
     return fopen(scratch, mode);
 }
-/* UNRESOLVED: needs OpenNamedScratch_ */
+
 FILE *file_open(char *name, char *alias, char *mode)
 {
     if (hduse != CACHE && hduse != TEMP_CACHE)
         return OpenData(name, mode);
     return OpenNamedScratch(name, alias, mode);
 }
-/* UNRESOLVED: needs ScratchPath_, CopyFileData_ */
+
 void CacheData(char *name, Progress progress)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE];
@@ -311,7 +311,7 @@ void CacheData(char *name, Progress progress)
             return;
     CopyFileData(source, scratch, progress);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void CacheNamedData(char *name, char *alias, Progress progress)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
@@ -336,7 +336,7 @@ void CacheNamedData(char *name, char *alias, Progress progress)
     CopyFileData(source, scratch, progress);
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void ClearScratch(void)
 {
     char path[PATH_SIZE];

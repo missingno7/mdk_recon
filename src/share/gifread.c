@@ -446,7 +446,7 @@ bad_signature:
 no_memory:
     return 4;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 int gif_load(char *name, int *x, int *y, int *w, int *h,
              byte **colors, byte **image)
 {

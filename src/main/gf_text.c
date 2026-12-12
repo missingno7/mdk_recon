@@ -1,0 +1,369 @@
+/* Inferred path main/gf_text.c from the TU map. No retail source path in this range. */
+#include <string.h>
+#include <stdio.h>
+#include <ctype.h>
+#include "gf_text.h"
+#include "mdkstate.h"
+#include "archive.h"
+
+#pragma pack(1)
+/* Each variable-width font starts with a table of byte offsets. */
+typedef struct {
+    signed char above, below;
+    unsigned char width;
+    unsigned char pixels[1];
+} Glyph;
+#pragma pack()
+
+extern unsigned char *fontsml, *fontbig, *font8;
+extern int screen_offset;
+
+int fonts_ready = 0;
+int highlight_time = 0;
+
+/* UNRESOLVED: object references unproved */
+char *resource_find(const char *indx)
+{
+    int name[3], ntext, offset;
+    unsigned char *fptr;
+    if (!gameInitialized) {
+        printf("Font table not initialized!\n");
+        return NULL;
+    }
+    name[0] = name[1] = name[2] = 0;
+    strcpy((char *)name, indx);
+    fptr = gameInitialized;
+    ntext = *(int *)fptr;
+    fptr += 4;
+    while (ntext-- > 0) {
+        if (*(int *)fptr == name[0] && *(int *)(fptr + 4) == name[1]) {
+            offset = *(int *)(fptr + 8);
+            fptr = gameInitialized + offset;
+            return (char *)fptr;
+        }
+        fptr += 12;
+    }
+    fatal_find_error(indx);
+    return NULL;
+}
+
+/* UNRESOLVED: object references unproved */
+char *lookup_string(char *indx)
+{
+    int name[3], ntext, offset;
+    unsigned char *fptr;
+    if (!gameInitialized) {
+        printf("Font table not initialized!\n");
+        return NULL;
+    }
+    name[0] = name[1] = name[2] = 0;
+    strcpy((char *)name, indx);
+    fptr = gameInitialized;
+    ntext = *(int *)fptr;
+    fptr += 4;
+    while (ntext-- > 0) {
+        if (*(int *)fptr == name[0] && *(int *)(fptr + 4) == name[1]) {
+            offset = *(int *)(fptr + 8);
+            fptr = gameInitialized + offset;
+            return (char *)fptr;
+        }
+        fptr += 12;
+    }
+    return NULL;
+}
+
+char *lookup_or_default(char *indx, char *fallback)
+{
+    char *result = lookup_string(indx);
+    return result ? result : fallback;
+}
+
+/* UNRESOLVED: object references unproved */
+void gf_text_init(void)
+{
+    font8 = (unsigned char *)resource_find("F8");
+    fontsml = (unsigned char *)resource_find("FONTSML");
+    fontbig = (unsigned char *)resource_find("FONTBIG");
+    fonts_ready = 1;
+}
+
+void gf_char(unsigned char ch, int clr, int x, int y)
+{
+    int pitch, i;
+    unsigned short *dest;
+    unsigned char *src;
+    lockFrame(&dest, &pitch);
+    pitch >>= 1;
+    src = font8 + ch * 8;
+    clr = palette_remap[clr];
+    dest += y * pitch + x;
+    for (i = 0; i < 8; i++) {
+        if (*src & 0x80) *dest = clr;
+        ++dest;
+        if (*src & 0x40) *dest = clr;
+        ++dest;
+        if (*src & 0x20) *dest = clr;
+        ++dest;
+        if (*src & 0x10) *dest = clr;
+        ++dest;
+        if (*src & 0x08) *dest = clr;
+        ++dest;
+        if (*src & 0x04) *dest = clr;
+        ++dest;
+        if (*src & 0x02) *dest = clr;
+        ++dest;
+        if (*src & 0x01) *dest = clr;
+        dest += pitch - 7;
+        ++src;
+    }
+    unlockFrame();
+}
+
+void gf_text(int clr, int x, int y, char *text)
+{
+    int i, n;
+    if (!fonts_ready)
+        gf_text_init();
+    n = strlen(text);
+    for (i = 0; i < n; i++) {
+        gf_char(text[i], clr, x, y);
+        x += 8;
+    }
+}
+
+void gf_text_highlight(int left, int top, int right, int bottom)
+{
+    int inner, outer;
+    if (left < 2) left = 2;
+    if (right > 597) right = 597;
+    if (top < 0) top = 0;
+    if (bottom > 357) bottom = 357;
+    highlight_time += g_timing.g_frame_dt_ticks;
+    if (highlight_time & 8) {
+        inner = 1;
+        outer = 2;
+    } else {
+        inner = 2;
+        outer = 1;
+    }
+    outline_box(inner, left - 1, top + 1, right + 1, bottom + 1);
+    outline_box(outer, left - 2, top, right + 2, bottom + 2);
+}
+
+/* UNRESOLVED: code generation differs */
+int large_width(char *s)
+{
+    int w = 0;
+    while (*s) {
+        int offset = ((int *)fontbig)[(unsigned char)*s++];
+        if (!offset)
+            w += 6;
+        else {
+            Glyph *g = (Glyph *)(fontbig + offset);
+            w += g->width;
+        }
+    }
+    return w;
+}
+
+/* UNRESOLVED: extent 268 != 272 */
+void gf_text_bigleft(int highlight, int left, int y, char *text)
+{
+    int i, j, x, pitch, offset, h, w, above, below;
+    unsigned short *screen, *dest;
+    unsigned char *src;
+    Glyph *g;
+    if (!fonts_ready)
+        gf_text_init();
+    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+    x = left;
+    while (*text) {
+        offset = (unsigned char)*text++;
+        offset = ((int *)fontbig)[offset];
+        if (!offset)
+            x += 6;
+        else {
+            g = (Glyph *)(fontbig + offset);
+            above = g->above;
+            below = g->below;
+            h = above + below + 1;
+            w = g->width;
+            dest = screen + (y - above) * pitch + x;
+            src = g->pixels;
+            for (i = 0; i < h; i++) {
+                for (j = 0; j < w; j++) {
+                    if (*src)
+                        *dest = palette_remap[*src];
+                    ++src;
+                    ++dest;
+                }
+                dest += pitch - w;
+            }
+            x += w;
+        }
+    }
+    unlockFrame();
+    if (highlight)
+        gf_text_highlight(left, y - 26, x, y + 5);
+}
+
+void gf_text_bigcen(int highlight, int y, char *text)
+{
+    int k;
+    if (!fonts_ready)
+        gf_text_init();
+    k = large_width(text);
+    if (k >= 600)
+        draw_centered(highlight, y, text);
+    else
+        gf_text_bigleft(highlight, (600 - k) / 2, y, text);
+}
+
+/* UNRESOLVED: code generation differs */
+int text_width(char *s)
+{
+    int w = 0;
+    while (*s) {
+        int offset = ((int *)fontsml)[(unsigned char)*s++];
+        if (!offset)
+            w += 4;
+        else {
+            Glyph *g = (Glyph *)(fontsml + offset);
+            w += g->width;
+        }
+    }
+    return w;
+}
+
+/* UNRESOLVED: extent 360 != 364 */
+void draw_text(int highlight, int left, int y, char *s)
+{
+    int i, j, x, pitch, offset, h, w, above, below;
+    unsigned short *screen, *dest;
+    unsigned char *src;
+    Glyph *g;
+    char *text;
+    if (!fonts_ready)
+        gf_text_init();
+    x = left;
+    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+    text = s;
+    while (*text) {
+        offset = (unsigned char)*text++;
+        offset = ((int *)fontsml)[offset];
+        if (!offset)
+            x += 4;
+        else {
+            g = (Glyph *)(fontsml + offset);
+            above = g->above;
+            below = g->below;
+            h = above + below + 1;
+            w = g->width;
+            dest = screen + (y - above) * pitch + x;
+            src = g->pixels;
+            for (i = 0; i < h; i++) {
+                for (j = 0; j < w; j++) {
+                    if (*src)
+                        *dest = palette_remap[*src];
+                    ++src;
+                    ++dest;
+                }
+                dest += pitch - w;
+            }
+            x += w;
+        }
+    }
+    unlockFrame();
+    if (highlight) {
+        above = 14;
+        below = 2;
+        if (s[1] == 0 && !isalnum(*s)) {
+            offset = ((int *)fontsml)[(unsigned char)*s];
+            if (offset) {
+                g = (Glyph *)(fontsml + offset);
+                above = g->above;
+                below = g->below;
+                x = left + g->width;
+            }
+        }
+        gf_text_highlight(left, y - above, x, y + below);
+    }
+}
+
+void draw_centered(int highlight, int y, char *text)
+{
+    if (!fonts_ready)
+        gf_text_init();
+    draw_text(highlight, (600 - text_width(text)) / 2, y, text);
+}
+
+/* UNRESOLVED: code generation differs */
+void large_scaled(int highlight, int left, int y, char *text, float zoom)
+{
+    int x, pitch;
+    unsigned short *screen;
+    if (!fonts_ready)
+        gf_text_init();
+    if (zoom <= 0.05)
+        return;
+    if (zoom == 1.0) {
+        gf_text_bigleft(highlight, left, y, text);
+        return;
+    }
+    x = left;
+    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+    while (*text) {
+        int offset = ((int *)fontbig)[(unsigned char)*text];
+        ++text;
+        if (!offset)
+            x += 6 * zoom;
+        else {
+            Glyph *g = (Glyph *)(fontbig + offset);
+            int above = g->above, below = g->below;
+            int h = above + below + 1;
+            int top = y - g->above * zoom;
+            int w = g->width;
+            int dx, dy, u, v;
+            unsigned char *src = g->pixels;
+            unsigned short *line = screen + top * pitch + x;
+            dx = dy = 65536.0f / zoom;
+            v = (above << 16) - (y - top) * dy;
+            while (v < (h << 16)) {
+                unsigned short *dest = line;
+                unsigned char *row = v > 0 ? src + (v >> 16) * g->width : src;
+                for (u = 0; u < (w << 16); u += dx) {
+                    unsigned char pixel = row[u >> 16];
+                    if (pixel)
+                        *dest = palette_remap[pixel];
+                    ++dest;
+                }
+                line += pitch;
+                v += dy;
+            }
+            x += w * zoom;
+        }
+    }
+    unlockFrame();
+    if (highlight)
+        gf_text_highlight(left, y - 26 * zoom, x, y + 5 * zoom);
+}
+
+/* UNRESOLVED: object references unproved */
+void center_scaled(int highlight, int y, char *text, float zoom)
+{
+    int x;
+    if (!fonts_ready)
+        gf_text_init();
+    if (zoom <= 0.0)
+        return;
+    x = (600 - large_width(text) * zoom) / 2;
+    if (stereo)
+        x -= (zoom - 0.5) * screen_offset * 0.5;
+    if (zoom == 1.0)
+        gf_text_bigleft(highlight, x, y, text);
+    else
+        large_scaled(highlight, x, y, text, zoom);
+}

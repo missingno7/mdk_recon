@@ -132,7 +132,7 @@ void CHUNK_Init(void)
     CHUNK_FindBitmap("BUBB", &bubble[0], bubdim[0]);
     CHUNK_FindBitmap("BUBB_POP", &bubble[1], bubdim[1]);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 static void CHUNK_BuildBlit(matdef *mat, TexUV *uv, byte *data, int *dims)
 {
     int nx, ny;
@@ -374,7 +374,7 @@ extern void CHUNK_Draw(struct bsp_object *);
 extern void face_normal(Point3D *, Triangle *, Point3D *);
 
 /* effect_spark */
-/* UNRESOLVED: unplaced CONST pool */
+
 void CHUNK_Setup(chunk *me, Point3D *Origin, float scale, byte basecol, signed char ncols)
 {
     int i;

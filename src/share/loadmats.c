@@ -19,7 +19,7 @@
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void texture_archive_register(byte *archive, int *count, matdef **result,
                               Allocate alloc)
 {
@@ -166,7 +166,7 @@ void texture_archive_register(byte *archive, int *count, matdef **result,
     *count = n;
     *result = m;
 }
-/* UNRESOLVED: needs texture_archive_register_ */
+
 void register_materials(byte *archive, int *count, matdef **result)
 {
     texture_archive_register(archive, count, result, NULL);
@@ -189,7 +189,7 @@ matdef *fallback_material;
 
 extern void fatal_find_error(char *);
 
-/* UNRESOLVED: needs texture_archive_register_ */
+
 void load_material_file(char *name, Allocate alloc)
 {
     memset(&materials, 0, sizeof(materials));
@@ -201,7 +201,7 @@ void load_material_file(char *name, Allocate alloc)
 
     fallback_material = NULL;
 }
-/* UNRESOLVED: needs texture_archive_register_ */
+
 void mti_load(char *path, char *name, Allocate alloc)
 {
     memset(&materials, 0, sizeof(materials));
@@ -226,7 +226,7 @@ void release_materials(void)
     memset(&materials, 0, sizeof(materials));
 }
 /* The arena list has its own allocation. */
-/* UNRESOLVED: unplaced CONST pool */
+
 void release_arena_materials(void)
 {
     int i;
@@ -296,7 +296,7 @@ matdef *find_main_material(char *name)
     fatal_find_error(name);
     return NULL;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 matdef *find_material(char *name)
 {
     matdef *m;
@@ -322,7 +322,7 @@ matdef *find_material(char *name)
     debug_error(message);
     return fallback_material;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void build_material_lookup(int count, char *names, matdef ***result, int warn)
 {
     char *name;
@@ -388,17 +388,17 @@ void build_material_lookup(int count, char *names, matdef ***result, int warn)
         name += 10;
     }
 }
-/* UNRESOLVED: needs build_material_lookup_ */
+
 void lookup_materials(int count, char *names, matdef ***result)
 {
     build_material_lookup(count, names, result, 0);
 }
-/* UNRESOLVED: needs build_material_lookup_ */
+
 void require_materials(int count, char *names, matdef ***result)
 {
     build_material_lookup(count, names, result, 1);
 }
-/* UNRESOLVED: needs texture_archive_register_ */
+
 void arena_register_textures(byte *archive)
 {
     texture_archive_register(archive, &materials.arena_count,

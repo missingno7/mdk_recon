@@ -363,13 +363,13 @@ extern int scope_view, sky_mode, eventState;
 extern Point3D eventPosition;
 extern alien_data *alternate_target;
 #pragma pack(1)
-extern struct { arena_struct *g_arenas; int levelData[3]; int fileVersion; } arena_list;
+#include "world.h"
 #pragma pack()
 extern void *command_table;
 extern badguy enemies[];
 extern Bullet bullets[3];
 
-extern Damp damp_loc;
+
 
 extern byte floorFace[], floorPlane[];
 
@@ -434,7 +434,7 @@ void storeAlien(alien_data *a)
     if (a->flags & 0x2000)
         STORE_SCRIPT(a->context);
 }
-/* UNRESOLVED: needs writePacket_ */
+
 void storeWorld(void)
 {
     int i, id, n;
@@ -532,7 +532,7 @@ void storeWorld(void)
         writePacket(PK_BULL, &bullet);
     }
 }
-/* UNRESOLVED: needs writePacket_, storeWorld_ */
+
 void writeGame(void)
 {
     Game game;
@@ -756,7 +756,7 @@ int restoreWorld(void)
     resume_game();
     return 1;
 }
-/* UNRESOLVED: needs readPacket_, restoreWorld_ */
+
 int loadDemoState(void)
 {
     Game game;
@@ -777,7 +777,7 @@ int loadDemoState(void)
         return restoreWorld();
     return 1;
 }
-/* UNRESOLVED: needs findPacket_ */
+
 void writePacket(unsigned tag, const void *data)
 {
     Packet *p = findPacket(tag);
@@ -913,7 +913,7 @@ int SAVE_DemoPlayback(char *fn)
     srand(12345);
     return 1;
 }
-/* UNRESOLVED: needs finishSave_ */
+
 void SAVE_StopDemoPlayback(void)
 {
     if (demo.playing) {
@@ -1017,7 +1017,7 @@ int loadGame(char *name)
     }
     return 1;
 }
-/* UNRESOLVED: needs openSave_, readPacket_ */
+
 int previewSave(char *name, Thumbnail *thumb, int *level, int *health, int *deaths, int *state)
 {
     Game game;
@@ -1052,7 +1052,7 @@ int previewSave(char *name, Thumbnail *thumb, int *level, int *health, int *deat
     quietSave = 0;
     return 1;
 }
-/* UNRESOLVED: needs openSave_ */
+
 int probeSave(char *name)
 {
     quietSave = 1;

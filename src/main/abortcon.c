@@ -31,7 +31,7 @@ static void draw_abort_item(int item, char *key)
     else
         draw_menu_text(item == selection ? 1 : 0, y, text);
 }
-/* UNRESOLVED: unplaced _abort_palette, CONST pool */
+
 void abort_init(void)
 {
     if (suppress_abort && !game_state)
@@ -47,7 +47,7 @@ void abort_init(void)
     read_palette(abort_palette);
     write_palette(0, 64, menu_palette);
 }
-/* UNRESOLVED: unplaced _abort_palette, CONST pool */
+
 static void abort_restore(int restore)
 {
     if (abort_palette) {
@@ -59,7 +59,7 @@ static void abort_restore(int restore)
 
 extern void mode8_uninit(void);
 
-/* UNRESOLVED: needs abort_restore_ */
+
 static void abort_cancel(void)
 {
     menu_mode = 0;
@@ -72,7 +72,7 @@ static void abort_cancel(void)
         resume_game();
     }
 }
-/* UNRESOLVED: needs abort_restore_ */
+
 static void abort_confirm(void)
 {
     SOUND_Silence();
@@ -99,7 +99,7 @@ extern void set_stereo_eye(int);
 
 extern int keys[], stereo;
 enum { KEY_BACK = 8, KEY_NO = 17, KEY_YES = 23 };
-/* UNRESOLVED: unplaced CONST pool */
+
 void abort_control(void)
 {
     int i;

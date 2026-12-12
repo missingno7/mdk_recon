@@ -14,7 +14,7 @@
 
 
 
-extern int gameInitialized;
+#include "mdkstate.h"
 
 
 
@@ -191,7 +191,7 @@ extern int gameInitialized;
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void readBitmap(const char *name, int *outWidth, int *outHeight, byte **outPixels, byte *palette)
 {
     FILE *fp;
@@ -399,7 +399,7 @@ void readBitmap(const char *name, int *outWidth, int *outHeight, byte **outPixel
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void readBin(const char *name, byte **out)
 {
     FILE *fp;
@@ -425,7 +425,7 @@ void readBin(const char *name, byte **out)
         fatal_read_error(name);
     fclose(fp);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void readBinAlloc(const char *name, byte **out, Allocate alloc)
 {
     FILE *fp;
@@ -447,7 +447,7 @@ void readBinAlloc(const char *name, byte **out, Allocate alloc)
         fatal_read_error(name);
     fclose(fp);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void readBinLocal(const char *name, byte **out, Allocate alloc)
 {
     FILE *fp;
@@ -471,7 +471,7 @@ void readBinLocal(const char *name, byte **out, Allocate alloc)
         fatal_read_error(name);
     fclose(fp);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void readBinLevel(const char *name, byte **out, Allocate alloc)
 {
     FILE *fp;
@@ -488,7 +488,7 @@ void readBinLevel(const char *name, byte **out, Allocate alloc)
         fatal_read_error(name);
     fclose(fp);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void file_load_whole(const char *name, const char *base, byte **out, Allocate alloc)
 {
     FILE *fp;
@@ -505,7 +505,7 @@ void file_load_whole(const char *name, const char *base, byte **out, Allocate al
         fatal_read_error(name);
     fclose(fp);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void file_load_whole_with_size(const char *name, const char *base, byte **out, Allocate alloc, int *outSize)
 {
     FILE *fp;

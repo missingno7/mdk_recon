@@ -10,31 +10,31 @@ extern int requested_level, can_skip, resume_available, slide_index;
 #include "player.h"
 extern unsigned char *first_intro, *second_intro, *movie_buffer;
 extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
-#pragma pack(1)
-struct Movie {
-    unsigned char header[0x114];
-    int length;
-    unsigned char stream[0x24];
-    unsigned char *pixels;
-    int pitch;
-    unsigned char palette[768];
-    unsigned char state[0x14];
-};
-#pragma pack()
+#include "movie.h"
+#include "archive.h"
+
+
+
+
+
+
+
+
+
 extern struct Movie movie;
 #include "3d_snd2.h"
 extern ssam *song;
 extern int function_keys[], skip_key;
 
 
-void get_resource(char *, unsigned char **);
-void open_archive(char *);
-void close_archive(void);
-int resource_exists(char *);
-int open_movie(char *, struct Movie *, int, int);
-int open_memory_movie(unsigned char *, struct Movie *, int);
-void close_movie(struct Movie *);
-void reset_movie(void);
+
+
+
+
+
+
+
+
 void load_movie(char *);
 
 
@@ -198,7 +198,7 @@ void preload_movie(char *path)
     }
 }
 
-/* UNRESOLVED: needs free_slide_ */
+
 void end_options(void)
 {
     stop_song();
@@ -218,7 +218,7 @@ void end_options(void)
     ResetLevel();
 }
 
-/* UNRESOLVED: needs end_options_ */
+
 void start_level(int level)
 {
     int i;
@@ -258,8 +258,8 @@ void check_level_keys(void);
 void FALL3D_Init(void);
 void STREAM_init(void);
 
-int movie_done(struct Movie *);
-void advance_movie(struct Movie *);
+
+
 
 
 void fade_out(int);

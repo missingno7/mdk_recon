@@ -17,14 +17,14 @@ extern void loading_progress(int, int);
 
 extern void CopyProgress(long, long);
 
-/* UNRESOLVED: needs MDK_SetupLevel_ */
+
 void MDK_StartGame(int level)
 {
     MDK_SetupGame();
     MDK_SetupLevel(level);
     stats_init(1);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void MDK_UpdateGameTimer(void)
 {
     char message[12];
@@ -59,7 +59,7 @@ void MDK_SetupGame(void)
     memset(&player, 0, sizeof(Player));
     player.health = 100;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void MDK_SetupLevel(int level)
 {
     char path[80];

@@ -44,7 +44,7 @@
      "-fpi"
     ]
    },
-   "source_sha256": "6ead84796160eb53dc5a2fa7e9d6b73988f88e4997cf860acab11d3f32f89126",
+   "source_sha256": "c390f2f0081dd731682b3d9dc7c27b4fe7197ca7ab669e146c95ae78c97540d8",
    "preprocessed_sha256": "47bf1faffd5add521d4eda24eb8851f6d0371025972fc7c1af15fed592a8ef22",
    "functions": {
     "MemBreak_": {
@@ -52,9 +52,75 @@
      "size": 8,
      "local": false
     },
+    "MemCheckBounds_": {
+     "va": "00424558",
+     "size": 332,
+     "local": false
+    },
+    "MemVfy_": {
+     "va": "004246a4",
+     "size": 164,
+     "local": false
+    },
+    "MemCheckAll_": {
+     "va": "00424748",
+     "size": 56,
+     "local": false
+    },
+    "MemCheckAlloc_": {
+     "va": "00424780",
+     "size": 56,
+     "local": false
+    },
+    "MemInit_": {
+     "va": "004247b8",
+     "size": 140,
+     "local": false
+    },
+    "MemTerm_": {
+     "va": "00424844",
+     "size": 160,
+     "local": false
+    },
+    "MemStats_": {
+     "va": "004248e4",
+     "size": 368,
+     "local": false,
+     "held-boundary": "00424844 terminal + alignment"
+    },
     "MemBaseName_": {
      "va": "00424a54",
      "size": 156,
+     "local": false
+    },
+    "MemAlloc_": {
+     "va": "00424af0",
+     "size": 376,
+     "local": false
+    },
+    "MemAllocLevel_": {
+     "va": "00424c68",
+     "size": 376,
+     "local": false
+    },
+    "mem_free_": {
+     "va": "00424de0",
+     "size": 156,
+     "local": false
+    },
+    "FreeLevel_": {
+     "va": "00424e7c",
+     "size": 20,
+     "local": false
+    },
+    "MemAllocMsg_": {
+     "va": "00424e90",
+     "size": 108,
+     "local": false
+    },
+    "MemAllocLevelMsg_": {
+     "va": "00424efc",
+     "size": 108,
      "local": false
     },
     "MemCompare_": {
@@ -62,7 +128,184 @@
      "size": 16,
      "local": false,
      "held-boundary": "HIGHLOW to entry"
+    },
+    "MemDump_": {
+     "va": "00424f78",
+     "size": 308,
+     "local": false,
+     "held-boundary": "00424f68 terminal + alignment"
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_DATA": {
+     "va": "00491184",
+     "size": 12,
+     "section": "DGROUP",
+     "sites": [
+      "00424567",
+      "00424570",
+      "0042458d",
+      "004245f3",
+      "0042461b",
+      "0042467f",
+      "004246b1",
+      "004246cf",
+      "0042472c",
+      "0042474e",
+      "004247c1",
+      "004247d9",
+      "0042480f",
+      "00424853",
+      "00424875",
+      "004248f1",
+      "00424b00",
+      "00424b18",
+      "00424b8c",
+      "00424be6",
+      "00424bff",
+      "00424c22",
+      "00424c78",
+      "00424c90",
+      "00424d04",
+      "00424d5e",
+      "00424d77",
+      "00424d9a",
+      "00424dea",
+      "00424df7",
+      "00424e00",
+      "00424f88"
+     ],
+     "sha256": "4a07cdcc91d64a920b66c5cd525721c49b08cc69e4de3495881c9a5fc2ebef44"
+    },
+    "CONST": {
+     "va": "00494b8c",
+     "size": 650,
+     "section": "DGROUP",
+     "sites": [
+      "004245b1",
+      "004245d2",
+      "0042463d",
+      "0042465e",
+      "004246db",
+      "004246fc",
+      "00424790",
+      "0042482f",
+      "0042488a",
+      "004248a4",
+      "004248cc",
+      "00424914",
+      "00424926",
+      "0042495b",
+      "0042497b",
+      "0042499b",
+      "004249bb",
+      "004249db",
+      "004249fa",
+      "00424a1a",
+      "00424a3f",
+      "00424a49",
+      "00424ec8",
+      "00424f34",
+      "0042502c",
+      "00425055",
+      "0042506a",
+      "0042509f",
+      "004250a6",
+      "0049118c"
+     ],
+     "sha256": "937ad5d896eadcac893ae4c2da32a269a738d1567fba90be3885f0d02c297748"
+    },
+    "_BSS": {
+     "va": "0057ec48",
+     "size": 68,
+     "section": ".bss",
+     "sites": [
+      "00424757",
+      "004247d4",
+      "004247df",
+      "004247e5",
+      "004247eb",
+      "004247f1",
+      "004247f7",
+      "004247fd",
+      "00424803",
+      "00424809",
+      "00424815",
+      "0042481b",
+      "00424821",
+      "0042485c",
+      "004248fa",
+      "00424955",
+      "00424975",
+      "00424995",
+      "004249b5",
+      "004249d5",
+      "004249f4",
+      "00424a14",
+      "00424b24",
+      "00424b2a",
+      "00424b30",
+      "00424b37",
+      "00424b3d",
+      "00424b47",
+      "00424b50",
+      "00424b56",
+      "00424b5c",
+      "00424b66",
+      "00424b6c",
+      "00424b76",
+      "00424b7f",
+      "00424b86",
+      "00424bcf",
+      "00424bda",
+      "00424bec",
+      "00424c9c",
+      "00424ca2",
+      "00424ca8",
+      "00424caf",
+      "00424cb5",
+      "00424cbf",
+      "00424cc8",
+      "00424cce",
+      "00424cd4",
+      "00424cde",
+      "00424ce4",
+      "00424cee",
+      "00424cf7",
+      "00424cfe",
+      "00424d47",
+      "00424d52",
+      "00424d64",
+      "00424e38",
+      "00424e3e",
+      "00424e50",
+      "00424e5e",
+      "00424f90",
+      "00424fd8"
+     ]
+    }
+   },
+   "data_map": {
+    "MemError_": "00424540",
+    "MemBreak_": "00424550",
+    "MemCheckBounds_": "00424558",
+    "MemVfy_": "004246a4",
+    "MemCheckAll_": "00424748",
+    "MemCheckAlloc_": "00424780",
+    "MemInit_": "004247b8",
+    "MemTerm_": "00424844",
+    "MemStats_": "004248e4",
+    "MemBaseName_": "00424a54",
+    "MemAlloc_": "00424af0",
+    "MemAllocLevel_": "00424c68",
+    "mem_free_": "00424de0",
+    "FreeLevel_": "00424e7c",
+    "MemAllocMsg_": "00424e90",
+    "MemAllocLevelMsg_": "00424efc",
+    "MemCompare_": "00424f68",
+    "MemDump_": "00424f78"
    }
   },
   "src/main/memblock.c": {
@@ -81,19 +324,94 @@
      "-fpi"
     ]
    },
-   "source_sha256": "49f9aaf6605a49274aaf482063e089c580e8c8197ef3b408f6766102e7397dc2",
+   "source_sha256": "485f870d1f8a2ceb648979ad415bd993c3f03dcfe2bdb0987f672acaa1a0cf6b",
    "preprocessed_sha256": "1141befbf38573806f09185fed6c02a82009bbdd50bdd5b286c31b688af36268",
    "functions": {
+    "MemBlockInit_": {
+     "va": "004250b0",
+     "size": 104,
+     "local": false
+    },
+    "MemBlockDone_": {
+     "va": "00425118",
+     "size": 32,
+     "local": false
+    },
+    "MemBlockOverflow_": {
+     "va": "00425138",
+     "size": 32,
+     "local": false
+    },
+    "AllocGame_": {
+     "va": "00425158",
+     "size": 68,
+     "local": false
+    },
     "ResetLevel_": {
      "va": "0042519c",
      "size": 24,
+     "local": false
+    },
+    "mem_alloc_": {
+     "va": "004251b4",
+     "size": 64,
+     "local": false
+    },
+    "AllocMto_": {
+     "va": "004251f4",
+     "size": 100,
+     "local": false
+    },
+    "AllocCorridor_": {
+     "va": "00425258",
+     "size": 128,
      "local": false
     },
     "FreeCorridor_": {
      "va": "004252d8",
      "size": 44,
      "local": false
+    },
+    "MemBlockStats_": {
+     "va": "00425304",
+     "size": 244,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00494e18",
+     "size": 252,
+     "section": "DGROUP",
+     "sites": [
+      "004250c5",
+      "004250ff",
+      "00425123",
+      "0042513c",
+      "004252b9",
+      "0042531a",
+      "0042533f",
+      "00425364",
+      "00425384",
+      "004253a9",
+      "004253d8"
+     ],
+     "sha256": "2de2c6b55f1608e8cf5e32c44b58e23cfa4f0f3191c9252a06041234e0ab8632"
+    }
+   },
+   "data_map": {
+    "MemBlockInit_": "004250b0",
+    "MemBlockDone_": "00425118",
+    "MemBlockOverflow_": "00425138",
+    "AllocGame_": "00425158",
+    "ResetLevel_": "0042519c",
+    "mem_alloc_": "004251b4",
+    "AllocMto_": "004251f4",
+    "AllocCorridor_": "00425258",
+    "FreeCorridor_": "004252d8",
+    "MemBlockStats_": "00425304"
    }
   },
   "src/main/mdkfopen.c": {
@@ -112,12 +430,22 @@
      "-fpi"
     ]
    },
-   "source_sha256": "86701db2af193c38d8e0e911c5be0bb065dba0c17fe517bb3871763351932edc",
+   "source_sha256": "0f912b6ee400dc76b548cacf7c7c02f9f9bc2755550eccdbee92fd7ebfde397e",
    "preprocessed_sha256": "a689b91563af5b1d1ffddc8cc64ebc82baa7b424edbb2a0ec16207270dd617fc",
    "functions": {
+    "SavePath_": {
+     "va": "004235c0",
+     "size": 188,
+     "local": false
+    },
     "SplitName_": {
      "va": "0042367c",
      "size": 76,
+     "local": false
+    },
+    "ScratchPath_": {
+     "va": "004236c8",
+     "size": 188,
      "local": false
     },
     "DataPath_": {
@@ -130,6 +458,11 @@
      "size": 152,
      "local": false
     },
+    "CopyFileData_": {
+     "va": "004238c0",
+     "size": 360,
+     "local": false
+    },
     "SameFile_": {
      "va": "00423a28",
      "size": 76,
@@ -140,6 +473,12 @@
      "size": 128,
      "local": false
     },
+    "FindData_": {
+     "va": "00423af4",
+     "size": 116,
+     "local": false,
+     "held-boundary": "00423a74 terminal + alignment"
+    },
     "OpenHardDisk_": {
      "va": "00423b68",
      "size": 68,
@@ -149,7 +488,82 @@
      "va": "00423bac",
      "size": 12,
      "local": false
+    },
+    "OpenScratch_": {
+     "va": "00423bb8",
+     "size": 176,
+     "local": false
+    },
+    "OpenNamedScratch_": {
+     "va": "00423c68",
+     "size": 264,
+     "local": false
+    },
+    "file_open_": {
+     "va": "00423d70",
+     "size": 44,
+     "local": false
+    },
+    "CacheData_": {
+     "va": "00423d9c",
+     "size": 152,
+     "local": false
+    },
+    "CacheNamedData_": {
+     "va": "00423e34",
+     "size": 240,
+     "local": false
+    },
+    "ClearScratch_": {
+     "va": "00423f24",
+     "size": 367,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "004949c4",
+     "size": 72,
+     "section": "DGROUP",
+     "sites": [
+      "004235f3",
+      "00423720",
+      "004238d3",
+      "004238e8",
+      "0042391b",
+      "0042392c",
+      "004239c0",
+      "00423b05",
+      "00423b37",
+      "00423e88",
+      "00423f54",
+      "00423f8f",
+      "0042406e",
+      "0042408a"
+     ],
+     "sha256": "90a708adf8dae8359091c4beae21ffbff0fdb73fb2c1b073e3b3aac6c0e7e6f4"
+    }
+   },
+   "data_map": {
+    "SavePath_": "004235c0",
+    "SplitName_": "0042367c",
+    "ScratchPath_": "004236c8",
+    "DataPath_": "00423784",
+    "HardDiskPath_": "00423828",
+    "CopyFileData_": "004238c0",
+    "SameFile_": "00423a28",
+    "OpenData_": "00423a74",
+    "FindData_": "00423af4",
+    "OpenHardDisk_": "00423b68",
+    "OpenDirect_": "00423bac",
+    "OpenScratch_": "00423bb8",
+    "OpenNamedScratch_": "00423c68",
+    "file_open_": "00423d70",
+    "CacheData_": "00423d9c",
+    "CacheNamedData_": "00423e34",
+    "ClearScratch_": "00423f24"
    }
   },
   "src/share/gifread.c": {
@@ -168,14 +582,47 @@
      "-fpi"
     ]
    },
-   "source_sha256": "493c278500ec6a86b92b1b979c9a428989dd6bf9c957752df58281a98e2ca6ce",
+   "source_sha256": "c885778aa2276efbc72908e94c18b293f45cd776616fe764ddbe53f99667b30a",
    "preprocessed_sha256": "1d75f064a12cabd6927e4b7b6c498086906037d67bdfdd064b73c4f91407685e",
    "functions": {
     "gif_get_code_": {
      "va": "0041f630",
      "size": 632,
      "local": false
+    },
+    "gif_load_": {
+     "va": "0041ffe4",
+     "size": 78,
+     "local": false,
+     "held-boundary": "0041f8a8 terminal + alignment"
     }
+   },
+   "peers": {
+    "gif_read_": "0041f8a8"
+   },
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00494764",
+     "size": 35,
+     "section": "DGROUP",
+     "sites": [
+      "0041f8f4",
+      "0041f929",
+      "0041f93d",
+      "0041f956",
+      "0041fa2b",
+      "0041fa3d",
+      "0041fd4a",
+      "0041ffec"
+     ],
+     "sha256": "a3ac19da142cabd5340dab0fafeacceabfa7467eadcf4c15b2fa1b71351118fc"
+    }
+   },
+   "data_map": {
+    "gif_get_code_": "0041f630",
+    "gif_read_": "0041f8a8",
+    "gif_load_": "0041ffe4"
    }
   },
   "src/share/loadmats.c": {
@@ -194,12 +641,37 @@
      "-fpi"
     ]
    },
-   "source_sha256": "daac019dded2a07cac4b0c8bd45480a1274593a428cee0f96af91051f753d758",
+   "source_sha256": "20fbc9dbe41471d36ffb88108b8b9fafa7cdd5880abde305fe45bb1bb55a5d56",
    "preprocessed_sha256": "0ec5e264d1f52bdfad491704ac64edc8c862fcaebdb4a233ef101fc59c5d89a1",
    "functions": {
+    "texture_archive_register_": {
+     "va": "00422c00",
+     "size": 632,
+     "local": false
+    },
+    "register_materials_": {
+     "va": "00422e78",
+     "size": 20,
+     "local": false
+    },
+    "load_material_file_": {
+     "va": "00422e8c",
+     "size": 80,
+     "local": false
+    },
+    "mti_load_": {
+     "va": "00422edc",
+     "size": 88,
+     "local": false
+    },
     "release_materials_": {
      "va": "00422f34",
      "size": 76,
+     "local": false
+    },
+    "release_arena_materials_": {
+     "va": "00422f80",
+     "size": 104,
      "local": false
     },
     "get_materials_": {
@@ -211,7 +683,119 @@
      "va": "00422ff4",
      "size": 92,
      "local": false
+    },
+    "find_material_": {
+     "va": "00423050",
+     "size": 168,
+     "local": false
+    },
+    "build_material_lookup_": {
+     "va": "004230f8",
+     "size": 356,
+     "local": false
+    },
+    "lookup_materials_": {
+     "va": "0042325c",
+     "size": 20,
+     "local": false
+    },
+    "require_materials_": {
+     "va": "00423270",
+     "size": 20,
+     "local": false
+    },
+    "arena_register_textures_": {
+     "va": "00423284",
+     "size": 31,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00494954",
+     "size": 76,
+     "section": "DGROUP",
+     "sites": [
+      "00422d05",
+      "00422d0a",
+      "00422fc2",
+      "004230c3",
+      "004231a4",
+      "004231fb",
+      "00423200"
+     ],
+     "sha256": "78c8e87877d4f01ac658f70ebc566eee3c7d6e48dbfcb7d6a0da2a9078a6e83a"
+    },
+    "_BSS": {
+     "va": "0057ec10",
+     "size": 28,
+     "section": ".bss",
+     "sites": [
+      "00422e9c",
+      "00422ea8",
+      "00422eb6",
+      "00422ebb",
+      "00422ec0",
+      "00422ecd",
+      "00422ef2",
+      "00422f00",
+      "00422f0f",
+      "00422f14",
+      "00422f19",
+      "00422f28",
+      "00422f3c",
+      "00422f49",
+      "00422f57",
+      "00422f6a",
+      "00422f8a",
+      "00422f93",
+      "00422fa0",
+      "00422fae",
+      "00422fc7",
+      "00422fd4",
+      "00422fda",
+      "00422fec",
+      "00423000",
+      "00423006",
+      "00423021",
+      "0042305f",
+      "00423065",
+      "00423080",
+      "00423091",
+      "00423097",
+      "004230b2",
+      "004230dc",
+      "0042311e",
+      "00423140",
+      "00423146",
+      "00423166",
+      "00423170",
+      "00423176",
+      "00423196",
+      "004231be",
+      "00423228",
+      "00423241",
+      "0042328b",
+      "00423290"
+     ]
+    }
+   },
+   "data_map": {
+    "texture_archive_register_": "00422c00",
+    "register_materials_": "00422e78",
+    "load_material_file_": "00422e8c",
+    "mti_load_": "00422edc",
+    "release_materials_": "00422f34",
+    "release_arena_materials_": "00422f80",
+    "get_materials_": "00422fe8",
+    "find_main_material_": "00422ff4",
+    "find_material_": "00423050",
+    "build_material_lookup_": "004230f8",
+    "lookup_materials_": "0042325c",
+    "require_materials_": "00423270",
+    "arena_register_textures_": "00423284"
    }
   },
   "src/main/chunks.c": {
@@ -230,7 +814,7 @@
      "-fpi"
     ]
    },
-   "source_sha256": "61c8bc4b25713d6880d7d11b5487288bdef697d99af19a4283dce270531d4cb8",
+   "source_sha256": "dc4cd026bc3603020680dd969e61bc01b211c77b68d1b98bcc27122badafbf8b",
    "preprocessed_sha256": "7c8b0157c17c39e4fbc90304cdb3c71f197a864fa913e16b4c0f3aada8057bdc",
    "functions": {
     "CHUNK_FindBitmap_": {
@@ -241,7 +825,76 @@
       4213504,
       4213552
      ]
+    },
+    "CHUNK_BuildBlit_": {
+     "va": "00404c94",
+     "size": 500,
+     "local": true
+    },
+    "CHUNK_Setup_": {
+     "va": "004052d4",
+     "size": 888,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "0049323c",
+     "size": 176,
+     "section": "DGROUP",
+     "sites": [
+      "00404bcf",
+      "00404bf3",
+      "00404c07",
+      "00404c1b",
+      "00404c2f",
+      "00404c43",
+      "00404c57",
+      "00404c6b",
+      "00404c7f",
+      "00404d3c",
+      "00404d41",
+      "00405034",
+      "00405088",
+      "004050f2",
+      "0040511f",
+      "004052c0",
+      "004052f4",
+      "00405347",
+      "0040537b",
+      "004053a6",
+      "004053ca",
+      "004053d9",
+      "004054e1",
+      "004054fc",
+      "00405518",
+      "00405534",
+      "00405550",
+      "0040556f",
+      "00405597",
+      "004055b3",
+      "004055cf",
+      "00405691",
+      "0040587d",
+      "004058a2",
+      "004058c1"
+     ],
+     "sha256": "800414b37196ea7f154aeb7bfa1cc2828cf9124682ef049db210c14d149199d0"
+    }
+   },
+   "data_map": {
+    "CHUNK_FindBitmap_": "00404b30",
+    "CHUNK_Init_": "00404b70",
+    "CHUNK_BuildBlit_": "00404c94",
+    "CHUNK_InitBlits_": "00404e88",
+    "CHUNK_GetBlit_": "00404f54",
+    "CHUNK_UnInit_": "0040501c",
+    "CHUNK_GetNewChunk_": "00405138",
+    "CHUNK_ReleaseChunk_": "00405250",
+    "CHUNK_Setup_": "004052d4",
+    "CHUNK_CreateTriangle_": "0040564c"
    }
   },
   "src/share/allocenm.c": {
@@ -260,9 +913,14 @@
      "-fpi"
     ]
    },
-   "source_sha256": "7b38d2d052e9568854e535256ef7cd83509a6bc1668a233f2f9258b270e57510",
-   "preprocessed_sha256": "57f8d70dfa5c76852aa845e308e9f82b91f862add4ab3e5c30e21fb4d98450bd",
+   "source_sha256": "000ce39242ed7e574d240ac62278cc4fc410ebffea3a928a83475f4bf31da6a6",
+   "preprocessed_sha256": "c03a60262d5a680b80f3e8611b065d915b6aa3964c921814903426207c9eac17",
    "functions": {
+    "free_enemy_": {
+     "va": "00404080",
+     "size": 96,
+     "local": false
+    },
     "alloc_enemy_": {
      "va": "004040e0",
      "size": 8,
@@ -272,7 +930,75 @@
      "va": "004040e8",
      "size": 160,
      "local": false
+    },
+    "make_blit_enemy_clone_": {
+     "va": "00404188",
+     "size": 492,
+     "local": false
+    },
+    "model_instance_create_": {
+     "va": "00404374",
+     "size": 352,
+     "local": false
+    },
+    "free_enemy_clone_": {
+     "va": "004044d4",
+     "size": 105,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "004931dc",
+     "size": 96,
+     "section": "DGROUP",
+     "sites": [
+      "004040b4",
+      "004040c0",
+      "0040419c",
+      "004041a1",
+      "004041da",
+      "004041e6",
+      "00404231",
+      "00404268",
+      "00404274",
+      "004042a2",
+      "004042b8",
+      "004042cd",
+      "00404398",
+      "0040439d",
+      "004043ca",
+      "004043d2",
+      "00404432",
+      "0040443c",
+      "004044ad",
+      "004044f8",
+      "00404516",
+      "00404528"
+     ],
+     "sha256": "2b9dba013425bcf2d9516bed29a2014423365e1695eea80d3a90de5fb3e1a91c"
+    },
+    "_DATA": {
+     "va": "00490060",
+     "size": 144,
+     "section": "DGROUP",
+     "sites": [
+      "004042e2",
+      "004042ec",
+      "004042fa"
+     ],
+     "sha256": "a108958762700b66942098c0ee597045f5accad3b7964ac3a4b18f156c2d82fc"
+    }
+   },
+   "data_map": {
+    "free_enemy_": "00404080",
+    "alloc_enemy_": "004040e0",
+    "arena_resolve_model_": "004040e8",
+    "make_blit_enemy_clone_": "00404188",
+    "model_instance_create_": "00404374",
+    "free_enemy_clone_": "004044d4"
    }
   },
   "src/main/3d_sound.c": {
@@ -291,13 +1017,118 @@
      "-fpi"
     ]
    },
-   "source_sha256": "ecaab037033b45a775b8f14ee6d832a7f2b9eac8ca879caa33e9282b9ce59d08",
+   "source_sha256": "9105ed25094e5f80e96c3d1e5bf83c0c65a99fd886c631d3524a3a973803dfed",
    "preprocessed_sha256": "23396de88755a398fabbdbcf3ab8d1b977295bff0abc067e43f6dc1550811a8c",
    "functions": {
+    "SOUND_Init_": {
+     "va": "00402b40",
+     "size": 220,
+     "local": false
+    },
+    "SOUND_UnInit_": {
+     "va": "00402c1c",
+     "size": 48,
+     "local": false
+    },
+    "SOUND_SetConicSpace_": {
+     "va": "00402c4c",
+     "size": 24,
+     "local": false
+    },
+    "SOUND_SetSphereSpace_": {
+     "va": "00402c64",
+     "size": 24,
+     "local": false
+    },
     "get_config_vol_": {
      "va": "00402c7c",
      "size": 60,
      "local": true
+    },
+    "SOUND_ReleaseDup_": {
+     "va": "00402cb8",
+     "size": 76,
+     "local": true
+    },
+    "SOUND_StopDup_": {
+     "va": "00402d04",
+     "size": 88,
+     "local": false
+    },
+    "sound_stop_": {
+     "va": "00402d5c",
+     "size": 60,
+     "local": false
+    },
+    "sound_is_playing_": {
+     "va": "00402d98",
+     "size": 24,
+     "local": false
+    },
+    "sound_play_3d_": {
+     "va": "00402db0",
+     "size": 296,
+     "local": false
+    },
+    "sound_restart_3d_": {
+     "va": "00402ed8",
+     "size": 48,
+     "local": false
+    },
+    "sound_play_2d_": {
+     "va": "00402f08",
+     "size": 208,
+     "local": false
+    },
+    "sound_play_2d_ex_": {
+     "va": "00402fd8",
+     "size": 44,
+     "local": false
+    },
+    "sound_play_2d_freq_": {
+     "va": "00403004",
+     "size": 200,
+     "local": false
+    },
+    "sound_play_2d_freq_ex_": {
+     "va": "004030cc",
+     "size": 72,
+     "local": false
+    },
+    "SOUND_NewVolume_": {
+     "va": "00403114",
+     "size": 76,
+     "local": false
+    },
+    "SOUND_Pause_": {
+     "va": "00403160",
+     "size": 60,
+     "local": false
+    },
+    "SOUND_PauseEffects_": {
+     "va": "0040319c",
+     "size": 68,
+     "local": false
+    },
+    "SOUND_Resume_": {
+     "va": "004031e0",
+     "size": 64,
+     "local": false
+    },
+    "SOUND_Silence_": {
+     "va": "00403220",
+     "size": 52,
+     "local": false
+    },
+    "SOUND_GetSound_": {
+     "va": "00403254",
+     "size": 84,
+     "local": true
+    },
+    "sound_find_voice_": {
+     "va": "004032a8",
+     "size": 64,
+     "local": false
     },
     "SOUND_SetVolume_": {
      "va": "004032e8",
@@ -308,7 +1139,235 @@
      "va": "0040331c",
      "size": 44,
      "local": false
+    },
+    "SOUND_Process_": {
+     "va": "00403348",
+     "size": 308,
+     "local": false
+    },
+    "SOUND_ProcessSound_": {
+     "va": "0040347c",
+     "size": 724,
+     "local": true
+    },
+    "snd_load_": {
+     "va": "00403a7c",
+     "size": 324,
+     "local": false
+    },
+    "SOUND_Free_": {
+     "va": "00403bc0",
+     "size": 84,
+     "local": false
+    },
+    "SOUND_FreeAll_": {
+     "va": "00403c14",
+     "size": 36,
+     "local": false
+    },
+    "sound_find_": {
+     "va": "00403c38",
+     "size": 48,
+     "local": false
     }
+   },
+   "peers": {
+    "SOUND_ProcessConicSound_": "00403750"
+   },
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "004d1b58",
+     "size": 7888,
+     "section": ".bss",
+     "sites": [
+      "00402b50",
+      "00402b57",
+      "00402b61",
+      "00402b73",
+      "00402b7c",
+      "00402b89",
+      "00402b8e",
+      "00402b93",
+      "00402b99",
+      "00402b9f",
+      "00402ba5",
+      "00402baa",
+      "00402baf",
+      "00402bb5",
+      "00402bbb",
+      "00402bc0",
+      "00402bcb",
+      "00402bde",
+      "00402be2",
+      "00402c09",
+      "00402c0e",
+      "00402c22",
+      "00402c3d",
+      "00402c50",
+      "00402c5b",
+      "00402c68",
+      "00402c73",
+      "00402ccd",
+      "00402cd7",
+      "00402ce1",
+      "00402d0d",
+      "00402d33",
+      "00402d69",
+      "00402d6e",
+      "00402d81",
+      "0040311c",
+      "00403122",
+      "00403136",
+      "00403167",
+      "0040316d",
+      "00403181",
+      "004031a3",
+      "004031a9",
+      "004031d2",
+      "004031e7",
+      "004031ed",
+      "0040320d",
+      "00403225",
+      "0040322a",
+      "0040323b",
+      "0040325a",
+      "00403263",
+      "00403269",
+      "0040327d",
+      "00403286",
+      "0040328c",
+      "00403296",
+      "0040329d",
+      "004032be",
+      "004032c3",
+      "004032d7",
+      "0040335a",
+      "00403367",
+      "0040337f",
+      "004033b4",
+      "004033d1",
+      "004033e7",
+      "004033ed",
+      "00403404",
+      "004034b2",
+      "004034bb",
+      "004034c6",
+      "004034d1",
+      "004034da",
+      "004034e3",
+      "004034ee",
+      "004034f9",
+      "00403502",
+      "0040350b",
+      "00403516",
+      "00403521",
+      "004035e2",
+      "004035eb",
+      "00403786",
+      "0040378f",
+      "0040379a",
+      "004037a5",
+      "004037ae",
+      "004037b7",
+      "004037c2",
+      "004037cd",
+      "004037d6",
+      "004037df",
+      "004037ea",
+      "004037f5",
+      "00403a8e",
+      "00403aaf",
+      "00403b1f",
+      "00403b25",
+      "00403b45",
+      "00403bdc",
+      "00403be1",
+      "00403bf7",
+      "00403bff",
+      "00403c19",
+      "00403c42"
+     ]
+    },
+    "CONST": {
+     "va": "004930a0",
+     "size": 259,
+     "section": "DGROUP",
+     "sites": [
+      "00402eab",
+      "00402fab",
+      "004030a1",
+      "00403395",
+      "0040356e",
+      "0040357a",
+      "0040358c",
+      "004035f3",
+      "00403624",
+      "004036fa",
+      "00403718",
+      "00403732",
+      "0040373d",
+      "00403841",
+      "0040384d",
+      "0040385f",
+      "004038a9",
+      "00403990",
+      "004039b0",
+      "004039de",
+      "004039e4",
+      "004039f7",
+      "00403a03",
+      "00403a38",
+      "00403a5b",
+      "00403b57",
+      "00403b79",
+      "00403bae"
+     ],
+     "sha256": "b7fbcc13d5de2a7ca1994290cf8597bf6b12b513bec94cf88ee57faad5656a88"
+    },
+    "_DATA": {
+     "va": "00490058",
+     "size": 4,
+     "section": "DGROUP",
+     "sites": [
+      "00403385",
+      "004033c3"
+     ],
+     "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    }
+   },
+   "data_map": {
+    "SOUND_Init_": "00402b40",
+    "SOUND_UnInit_": "00402c1c",
+    "SOUND_SetConicSpace_": "00402c4c",
+    "SOUND_SetSphereSpace_": "00402c64",
+    "get_config_vol_": "00402c7c",
+    "SOUND_ReleaseDup_": "00402cb8",
+    "SOUND_StopDup_": "00402d04",
+    "sound_stop_": "00402d5c",
+    "sound_is_playing_": "00402d98",
+    "sound_play_3d_": "00402db0",
+    "sound_restart_3d_": "00402ed8",
+    "sound_play_2d_": "00402f08",
+    "sound_play_2d_ex_": "00402fd8",
+    "sound_play_2d_freq_": "00403004",
+    "sound_play_2d_freq_ex_": "004030cc",
+    "SOUND_NewVolume_": "00403114",
+    "SOUND_Pause_": "00403160",
+    "SOUND_PauseEffects_": "0040319c",
+    "SOUND_Resume_": "004031e0",
+    "SOUND_Silence_": "00403220",
+    "SOUND_GetSound_": "00403254",
+    "sound_find_voice_": "004032a8",
+    "SOUND_SetVolume_": "004032e8",
+    "SOUND_FinishedCallback_": "0040331c",
+    "SOUND_Process_": "00403348",
+    "SOUND_ProcessSound_": "0040347c",
+    "SOUND_ProcessConicSound_": "00403750",
+    "snd_load_": "00403a7c",
+    "SOUND_Free_": "00403bc0",
+    "SOUND_FreeAll_": "00403c14",
+    "sound_find_": "00403c38"
    }
   },
   "src/main/mdkinit.c": {
@@ -327,14 +1386,69 @@
      "-fpi"
     ]
    },
-   "source_sha256": "38518dadb044bc648c5497d13b4f4f8145d3e6d3f91d20eee03a3461c0fe5821",
+   "source_sha256": "dad3f4574bbb0f61c67b69bd302bfd2d6ba8106fe8a87aa7a0f9b9dc9719653b",
    "preprocessed_sha256": "49584382f9b32fa517b0c1f52ad4ae79cb62ac8ba17b46ed5a564684bbd29b2f",
    "functions": {
+    "MDK_StartGame_": {
+     "va": "004240a0",
+     "size": 36,
+     "local": false
+    },
+    "MDK_UpdateGameTimer_": {
+     "va": "004240c4",
+     "size": 208,
+     "local": false
+    },
     "MDK_SetupGame_": {
      "va": "00424194",
      "size": 144,
      "local": false
+    },
+    "MDK_SetupLevel_": {
+     "va": "00424224",
+     "size": 792,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00494a0c",
+     "size": 382,
+     "section": "DGROUP",
+     "sites": [
+      "00424135",
+      "00424170",
+      "00424278",
+      "004242b1",
+      "004242c7",
+      "004242e9",
+      "004242f7",
+      "00424332",
+      "00424340",
+      "00424368",
+      "00424371",
+      "0042439d",
+      "004243ab",
+      "004243d3",
+      "004243e1",
+      "0042440f",
+      "0042443c",
+      "00424455",
+      "00424470",
+      "0042449e",
+      "004244cb",
+      "004244e4"
+     ],
+     "sha256": "64febcfdc87d61d1caa9f41b830654a1a780e8eb6bc52f053443d15f142c1574"
+    }
+   },
+   "data_map": {
+    "MDK_StartGame_": "004240a0",
+    "MDK_UpdateGameTimer_": "004240c4",
+    "MDK_SetupGame_": "00424194",
+    "MDK_SetupLevel_": "00424224"
    }
   },
   "src/main/savegame.c": {
@@ -353,8 +1467,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "58a7b5010c1f55360d96d19d696df12c869e316b1b9caa967efddd41ea0e4a49",
-   "preprocessed_sha256": "df819a7012f18d423c0b7958e168c42d7dce4404d2701553ba34858ae330795b",
+   "source_sha256": "55f673445abf4dad7292b6121a6783d335cf56db57dd642a4af7d94d79804c6b",
+   "preprocessed_sha256": "f3115b3da42c666e2d4aa281a50ea31cde6e0376aa807c25917a8d2080b8bbd0",
    "functions": {
     "relativeOffset_": {
      "va": "0042ebb0",
@@ -408,9 +1522,34 @@
      "size": 724,
      "local": false
     },
+    "storeWorld_": {
+     "va": "0042f30c",
+     "size": 1164,
+     "local": false
+    },
+    "writeGame_": {
+     "va": "0042f798",
+     "size": 156,
+     "local": false
+    },
     "restoreAlien_": {
      "va": "0042f834",
      "size": 740,
+     "local": false
+    },
+    "loadDemoState_": {
+     "va": "004301c0",
+     "size": 176,
+     "local": false
+    },
+    "writePacket_": {
+     "va": "00430270",
+     "size": 60,
+     "local": false
+    },
+    "SAVE_StopDemoPlayback_": {
+     "va": "00430764",
+     "size": 40,
      "local": false
     },
     "captureThumbnail_": {
@@ -418,12 +1557,32 @@
      "size": 228,
      "local": false
     },
+    "previewSave_": {
+     "va": "00430adc",
+     "size": 332,
+     "local": false
+    },
+    "probeSave_": {
+     "va": "00430c28",
+     "size": 76,
+     "local": false
+    },
     "findAlien_": {
      "va": "00430c74",
      "size": 100,
      "local": false
     }
-   }
+   },
+   "peers": {
+    "readPacket_": "004303b4",
+    "restoreWorld_": "0042fb18",
+    "findPacket_": "004305c0",
+    "finishSave_": "0042ed40",
+    "openSave_": "0042ef18"
+   },
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   },
   "src/main/demo.c": {
    "profile": "base",
@@ -441,7 +1600,7 @@
      "-fpi"
     ]
    },
-   "source_sha256": "74ba114094ffc100855dfcbd3ebaa3a7dc9ddd3f4e2f4577e07ecead738618f2",
+   "source_sha256": "5aabe767b907c4aa2c9d7431cdc87b53052d7a8f7860fd251092a37056e31cc9",
    "preprocessed_sha256": "1161073d061614e12140492487d7bcd09c9d958f0426ad7b42dbac4588e9996b",
    "functions": {
     "stopDemo_": {
@@ -454,11 +1613,45 @@
      "size": 116,
      "local": false
     },
+    "startDemo_": {
+     "va": "0040a6d0",
+     "size": 80,
+     "local": false,
+     "held-boundary": "0040a51c terminal + alignment"
+    },
     "waitDemo_": {
      "va": "0040a720",
      "size": 100,
      "local": false
     }
+   },
+   "peers": {
+    "nextDemo_": "0040a51c"
+   },
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00493598",
+     "size": 145,
+     "section": "DGROUP",
+     "sites": [
+      "0040a585",
+      "0040a5c4",
+      "0040a642",
+      "0040a696",
+      "0040a6d7",
+      "0040a6e2",
+      "0040a6f5"
+     ],
+     "sha256": "49bd65882d926f1f523ef69e46ac43c24540083d76d756e83ed28de9eefbadaa"
+    }
+   },
+   "data_map": {
+    "stopDemo_": "0040a460",
+    "resetDemo_": "0040a4a8",
+    "nextDemo_": "0040a51c",
+    "startDemo_": "0040a6d0",
+    "waitDemo_": "0040a720"
    }
   },
   "src/main/endlev.c": {
@@ -477,12 +1670,17 @@
      "-fpi"
     ]
    },
-   "source_sha256": "8aec473700e4e8fefda985f83bee8a2b6eba8b118f9120217e46cea945318ab6",
+   "source_sha256": "6a5d581ec083cb79adba7798286a8539718d5eae268b40f6027dc66c11e9956b",
    "preprocessed_sha256": "33a1e97ea2d7626789fd09ed241a8a16efedfd8615c09b67d40b2ed5a9768e5b",
    "functions": {
     "ENDLEV_SortPolyIn_": {
      "va": "0040acc8",
      "size": 212,
+     "local": false
+    },
+    "ENDLEV_ActivatePolygon_": {
+     "va": "0040ae9c",
+     "size": 256,
      "local": false
     },
     "rotatePoly_": {
@@ -500,7 +1698,14 @@
      "size": 112,
      "local": false
     }
-   }
+   },
+   "peers": {
+    "centrePoly_": "0040b328",
+    "splitPoly_": "0040af9c"
+   },
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   },
   "src/main/optdispl.c": {
    "profile": "base",
@@ -518,14 +1723,60 @@
      "-fpi"
     ]
    },
-   "source_sha256": "df03b87e07962cfcef1e11354e3b60497b764958925d0cc7c928fa6e22c31796",
+   "source_sha256": "d4247fcee8931a7bda5d6998219e5fd01f3f9ab701352e39367bc95c15e6ac16",
    "preprocessed_sha256": "1f3467f4ef4aca0da5a37f644515b551ad1ffc9aa5c2d58e615b1667c039e2b4",
    "functions": {
+    "open_display_": {
+     "va": "00425940",
+     "size": 292,
+     "local": false
+    },
+    "close_display_": {
+     "va": "00425a64",
+     "size": 80,
+     "local": false
+    },
     "cycle_brightness_": {
      "va": "00425ab4",
      "size": 84,
      "local": false
+    },
+    "display_menu_": {
+     "va": "00425b08",
+     "size": 862,
+     "local": false
     }
+   },
+   "peers": {
+    "draw_color_test_": "004258a0"
+   },
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00494f2c",
+     "size": 89,
+     "section": "DGROUP",
+     "sites": [
+      "00425958",
+      "00425969",
+      "0042597d",
+      "00425982",
+      "00425a89",
+      "00425a9d",
+      "00425ca2",
+      "00425ced",
+      "00425d11",
+      "00425e4f"
+     ],
+     "sha256": "58b7c8a0d971725315b7f24911d2cc099bac77652467d480061009959b66978a"
+    }
+   },
+   "data_map": {
+    "draw_color_test_": "004258a0",
+    "open_display_": "00425940",
+    "close_display_": "00425a64",
+    "cycle_brightness_": "00425ab4",
+    "display_menu_": "00425b08"
    }
   },
   "src/main/optkey.c": {
@@ -616,9 +1867,14 @@
      "-fpi"
     ]
    },
-   "source_sha256": "ea2f7127a9ccbab21d8b8e2dd2ca035286030e788b348fda61ea22fe10f6e4c7",
-   "preprocessed_sha256": "b8db50f5e1026faf53b4d3891a5a11158e8ee3004b84c06cbc4fa01be3d30acf",
+   "source_sha256": "c2214d053c21a2453d0e1134814b1342e42c764f0c85eafbf245a8c6a5ffcaed",
+   "preprocessed_sha256": "b2007d1af731a619a0a338d5a4e696d0fa1d353d3978fa1745fff0296eaa2401",
    "functions": {
+    "test_mouse_": {
+     "va": "00429d40",
+     "size": 280,
+     "local": false
+    },
     "mouse_label_": {
      "va": "00429e58",
      "size": 96,
@@ -640,7 +1896,11 @@
      "local": false,
      "held-boundary": "0042a1e4 terminal + alignment"
     }
-   }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   },
   "src/main/opthelp.c": {
    "profile": "base",
@@ -725,15 +1985,19 @@
      "-fpi"
     ]
    },
-   "source_sha256": "1d7f94a76a7d313544c8662ffe5d1df6e8ee5bbb6da584bcc9e7aa15b59dabc1",
-   "preprocessed_sha256": "aabd460d23eba0130b0f3a62b1ff0073ae6f600695bd760b00e99121e7fa294a",
+   "source_sha256": "d28af5d59802995bdbfc84e3e3817cf9507d2a8c25283639dba2f09c32362a20",
+   "preprocessed_sha256": "2e7ffc722f8e4d8babdc71810d8d8f732ea00052e236c1a4fb6d55165793f36f",
    "functions": {
     "_primary_adapter@16": {
      "va": "0042b440",
      "size": 40,
      "local": false
     }
-   }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   },
   "src/main/optmenu.c": {
    "profile": "base",
@@ -751,14 +2015,66 @@
      "-fpi"
     ]
    },
-   "source_sha256": "2d856529c4721b01fd2ba2039751d8c477d371c790f1c536d93cc48086f9d6f4",
+   "source_sha256": "ebbacbfcd89b6220e242d173030df9fd6abb7a0843097c39b11b7f0a7ee715d9",
    "preprocessed_sha256": "14fe2f8b0d8f18a53f0d82d9ed879e5255fe6f5ba6767a6e98b3c172d7a6b84c",
    "functions": {
+    "open_options_": {
+     "va": "00429730",
+     "size": 120,
+     "local": false
+    },
+    "close_options_": {
+     "va": "004297a8",
+     "size": 144,
+     "local": false
+    },
     "option_row_": {
      "va": "00429838",
      "size": 80,
      "local": false
+    },
+    "options_menu_": {
+     "va": "004298f8",
+     "size": 1095,
+     "local": false,
+     "owned_data": [
+      4364424,
+      4364536
+     ]
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "004952b8",
+     "size": 148,
+     "section": "DGROUP",
+     "sites": [
+      "0042978c",
+      "00429791",
+      "00429816",
+      "00429c50",
+      "00429c5c",
+      "00429c74",
+      "00429c83",
+      "00429c92",
+      "00429ca1",
+      "00429cb9",
+      "00429cc8",
+      "00429cd2",
+      "00429cf6",
+      "00429d2e",
+      "00429d35"
+     ],
+     "sha256": "0f7be2d42a24088dd88ae396c1e43961e52f51ae87654168eab202418dca5791"
+    }
+   },
+   "data_map": {
+    "open_options_": "00429730",
+    "close_options_": "004297a8",
+    "option_row_": "00429838",
+    "options_menu_": "004298f8"
    }
   },
   "src/main/options.c": {
@@ -777,12 +2093,22 @@
      "-fpi"
     ]
    },
-   "source_sha256": "47ac1168c93ccdca93588e8bbc7f3286ff97ad8befe653e2250157b0a7d21659",
-   "preprocessed_sha256": "90d4cf92371e221c3b16d8ab42a6adf557b6b64a1bb94b3c7fee5cfe4185bde1",
+   "source_sha256": "7b70072bca86a3cf4de5fcea26be1799031a9c4439534def9d69e7b174a515c8",
+   "preprocessed_sha256": "d77ae7bc2730076d9c6071e7bd0728334ed5b3cae71c9251244cb1308992f77e",
    "functions": {
     "stop_song_": {
      "va": "004260a4",
      "size": 64,
+     "local": false
+    },
+    "end_options_": {
+     "va": "00426504",
+     "size": 112,
+     "local": false
+    },
+    "start_level_": {
+     "va": "00426574",
+     "size": 76,
      "local": false
     },
     "check_level_keys_": {
@@ -790,7 +2116,13 @@
      "size": 108,
      "local": false
     }
-   }
+   },
+   "peers": {
+    "free_slide_": "0042793c"
+   },
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   },
   "src/main/abortcon.c": {
    "profile": "base",
@@ -808,14 +2140,2938 @@
      "-fpi"
     ]
    },
-   "source_sha256": "c238a5a29526f4b9785becfde4fcf19b8cf7befa098f18334f72ee39fd7759a7",
+   "source_sha256": "6fd037679a0b6165208c1b0070752a1246c20e51910895220795ba575c4f7372",
    "preprocessed_sha256": "0a9faa925f77f0d8cf6a5f91fa6db4d4fe00bc328002c1eb8086a57097ce2f54",
    "functions": {
     "draw_abort_item_": {
      "va": "00403c70",
      "size": 136,
      "local": true
+    },
+    "abort_init_": {
+     "va": "00403cf8",
+     "size": 124,
+     "local": false
+    },
+    "abort_restore_": {
+     "va": "00403d74",
+     "size": 72,
+     "local": true
+    },
+    "abort_cancel_": {
+     "va": "00403dbc",
+     "size": 76,
+     "local": true
+    },
+    "abort_confirm_": {
+     "va": "00403e08",
+     "size": 172,
+     "local": true
+    },
+    "abort_control_": {
+     "va": "00403eb4",
+     "size": 454,
+     "local": false
     }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "004d3a30",
+     "size": 4,
+     "section": ".bss",
+     "sites": [
+      "00403c9c",
+      "00403cc3",
+      "00403d23",
+      "00403ec7",
+      "00403ece",
+      "00403ee5",
+      "00403eec",
+      "00403ef8",
+      "00403f57",
+      "00403f66",
+      "0040401f"
+     ]
+    },
+    "CONST": {
+     "va": "004931a4",
+     "size": 55,
+     "section": "DGROUP",
+     "sites": [
+      "00403d1d",
+      "00403d42",
+      "00403d9c",
+      "00403fd0",
+      "00403fdc",
+      "00403fe8"
+     ],
+     "sha256": "4167cada7b2ad11cf9dcfce1cf42bbb714508cac7bee80de4ab827fe66dec922"
+    },
+    "_DATA": {
+     "va": "0049005c",
+     "size": 4,
+     "section": "DGROUP",
+     "sites": [
+      "00403d5b",
+      "00403d7c",
+      "00403da1",
+      "00403dae"
+     ],
+     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    }
+   },
+   "data_map": {
+    "draw_abort_item_": "00403c70",
+    "abort_init_": "00403cf8",
+    "abort_restore_": "00403d74",
+    "abort_cancel_": "00403dbc",
+    "abort_confirm_": "00403e08",
+    "abort_control_": "00403eb4"
+   }
+  },
+  "src/share/readbin.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "75f26d4d00ccb2def1707611959a0d70ff882df0b3d638b0b17ee6e281808d50",
+   "preprocessed_sha256": "9cc2d8da8390254f1ef649de05034fffd18b31c46a23add3062ed4fe0ba629b8",
+   "functions": {
+    "readBitmap_": {
+     "va": "0042e100",
+     "size": 264,
+     "local": false
+    },
+    "readBin_": {
+     "va": "0042e208",
+     "size": 216,
+     "local": false
+    },
+    "readBinAlloc_": {
+     "va": "0042e2e0",
+     "size": 180,
+     "local": false
+    },
+    "readBinLocal_": {
+     "va": "0042e394",
+     "size": 200,
+     "local": false
+    },
+    "readBinLevel_": {
+     "va": "0042e45c",
+     "size": 144,
+     "local": false
+    },
+    "file_load_whole_": {
+     "va": "0042e4ec",
+     "size": 140,
+     "local": false
+    },
+    "file_load_whole_with_size_": {
+     "va": "0042e578",
+     "size": 137,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00495964",
+     "size": 76,
+     "section": "DGROUP",
+     "sites": [
+      "0042e114",
+      "0042e19a",
+      "0042e19f",
+      "0042e218",
+      "0042e232",
+      "0042e27a",
+      "0042e27f",
+      "0042e2f2",
+      "0042e30c",
+      "0042e3a6",
+      "0042e3c0",
+      "0042e46e",
+      "0042e4fd",
+      "0042e589"
+     ],
+     "sha256": "f175659ac19b833689b01c2376eaca2187cc5b28a76ddeb2152ffbb3fb4b2523"
+    }
+   },
+   "data_map": {
+    "readBitmap_": "0042e100",
+    "readBin_": "0042e208",
+    "readBinAlloc_": "0042e2e0",
+    "readBinLocal_": "0042e394",
+    "readBinLevel_": "0042e45c",
+    "file_load_whole_": "0042e4ec",
+    "file_load_whole_with_size_": "0042e578"
+   }
+  },
+  "src/main/bni.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "f763a79a6d7122ec40a343fe0179e1b47ae0d089ba4946bfdedb39038f6c885f",
+   "preprocessed_sha256": "c074092e7a2af3d1657dd38382458dcb35204676fb2c894c13871fe237917357",
+   "functions": {
+    "open_archive_": {
+     "va": "00404540",
+     "size": 28,
+     "local": false
+    },
+    "open_local_archive_": {
+     "va": "0040455c",
+     "size": 28,
+     "local": false
+    },
+    "bni_load_": {
+     "va": "00404578",
+     "size": 28,
+     "local": false
+    },
+    "close_archive_": {
+     "va": "00404594",
+     "size": 20,
+     "local": false
+    },
+    "resource_exists_": {
+     "va": "004045a8",
+     "size": 76,
+     "local": false
+    },
+    "require_resource_": {
+     "va": "004045f4",
+     "size": 36,
+     "local": false
+    },
+    "get_resource_": {
+     "va": "00404618",
+     "size": 16,
+     "local": false
+    },
+    "get_resource_data_": {
+     "va": "00404628",
+     "size": 20,
+     "local": false
+    },
+    "get_resource_pixels_": {
+     "va": "0040463c",
+     "size": 20,
+     "local": false
+    },
+    "get_resource_image_": {
+     "va": "00404650",
+     "size": 52,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "004d3a40",
+     "size": 4,
+     "section": ".bss",
+     "sites": [
+      "0040454b",
+      "00404567",
+      "00404583",
+      "0040459c",
+      "004045b3",
+      "004045e2"
+     ]
+    }
+   },
+   "data_map": {
+    "open_archive_": "00404540",
+    "open_local_archive_": "0040455c",
+    "bni_load_": "00404578",
+    "close_archive_": "00404594",
+    "resource_exists_": "004045a8",
+    "require_resource_": "004045f4",
+    "get_resource_": "00404618",
+    "get_resource_data_": "00404628",
+    "get_resource_pixels_": "0040463c",
+    "get_resource_image_": "00404650"
+   }
+  },
+  "src/main/debug.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "e785843ab0808fd6f26535a89caa426404dadbeaf390adf0e8cafde4dfecc599",
+   "preprocessed_sha256": "0e7447e3582602f9ff6965db5539cc886780e5fed8fb21dbb873b04986d6d2f3",
+   "functions": {
+    "debug_error_": {
+     "va": "0040a2d0",
+     "size": 80,
+     "local": false
+    },
+    "ShowError_": {
+     "va": "0040a320",
+     "size": 60,
+     "local": false
+    },
+    "clear_error_log_": {
+     "va": "0040a35c",
+     "size": 20,
+     "local": false
+    },
+    "report_debug_errors_": {
+     "va": "0040a370",
+     "size": 36,
+     "local": false
+    },
+    "fatal_open_error_": {
+     "va": "0040a394",
+     "size": 56,
+     "local": false
+    },
+    "fatal_find_error_": {
+     "va": "0040a3cc",
+     "size": 56,
+     "local": false
+    },
+    "fatal_read_error_": {
+     "va": "0040a404",
+     "size": 56,
+     "local": false
+    },
+    "FatalError_": {
+     "va": "0040a43c",
+     "size": 22,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00493518",
+     "size": 128,
+     "section": "DGROUP",
+     "sites": [
+      "0040a2e8",
+      "0040a2ed",
+      "0040a2fe",
+      "0040a360",
+      "0040a381",
+      "0040a39f",
+      "0040a3d7",
+      "0040a40f"
+     ],
+     "sha256": "ed96ab7d5f46e04e8a16883933088a908008ac48df4fb92f6a299a0e9fe0c5e2"
+    },
+    "_DATA": {
+     "va": "00490590",
+     "size": 8,
+     "section": "DGROUP",
+     "sites": [
+      "0040a314",
+      "0040a327",
+      "0040a337",
+      "0040a342",
+      "0040a375"
+     ],
+     "sha256": "01acecb507abfe1a354aa8064f4af5d3f1acd019e37db3c11c97523b71c76e9d"
+    }
+   },
+   "data_map": {
+    "debug_error_": "0040a2d0",
+    "ShowError_": "0040a320",
+    "clear_error_log_": "0040a35c",
+    "report_debug_errors_": "0040a370",
+    "fatal_open_error_": "0040a394",
+    "fatal_find_error_": "0040a3cc",
+    "fatal_read_error_": "0040a404",
+    "FatalError_": "0040a43c"
+   }
+  },
+  "src/main/intro.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "8ed44686844be90161ca5cb3c5a1085483924cfcdc39c7a549165b1d54a0831c",
+   "preprocessed_sha256": "9e2432b7f7bfcf3c6fa8975739a93a5d45c475931437ef016f4da3ef01e9813b",
+   "functions": {
+    "intro_finit_": {
+     "va": "00421804",
+     "size": 32,
+     "local": false
+    },
+    "intro_frame_": {
+     "va": "00421824",
+     "size": 212,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "004948c4",
+     "size": 31,
+     "section": "DGROUP",
+     "sites": [
+      "004217ae",
+      "004217b3",
+      "0042180f"
+     ],
+     "sha256": "0f3867ef92ed64c2b968a4e20afcf0c6b24ae87594f22d18aee43f853edc4b5d"
+    },
+    "_BSS": {
+     "va": "0057ebdc",
+     "size": 4,
+     "section": ".bss",
+     "sites": [
+      "004217cf",
+      "004217da",
+      "00421814",
+      "0042183c",
+      "004218c4"
+     ]
+    }
+   },
+   "data_map": {
+    "intro_init_": "004217a0",
+    "intro_finit_": "00421804",
+    "intro_frame_": "00421824"
+   }
+  },
+  "src/main/loadmto.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "5073f49f09db7769977ae198cfe51a776728726fda45114d7ef155e62a7b68ec",
+   "preprocessed_sha256": "ffa42fc7d9266a43d5159aaf017d497f4c9bbec24578ef3cf5363314067bbd86",
+   "functions": {
+    "mto_open_": {
+     "va": "004232bc",
+     "size": 196,
+     "local": false
+    },
+    "mto_alloc_arena_buffer_": {
+     "va": "00423380",
+     "size": 160,
+     "local": false
+    },
+    "mto_close_": {
+     "va": "00423420",
+     "size": 40,
+     "local": false
+    },
+    "mto_begin_arena_": {
+     "va": "00423448",
+     "size": 236,
+     "local": false
+    },
+    "mto_remaining_": {
+     "va": "00423534",
+     "size": 12,
+     "local": false
+    },
+    "mto_load_arena_chunk_": {
+     "va": "00423540",
+     "size": 116,
+     "local": false
+    },
+    "mto_arena_buffer_": {
+     "va": "004235b4",
+     "size": 12,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "0057ec2c",
+     "size": 28,
+     "section": ".bss",
+     "sites": [
+      "004232b4",
+      "004232cf",
+      "004232e6",
+      "004232fa",
+      "00423300",
+      "00423317",
+      "00423333",
+      "00423339",
+      "0042333e",
+      "00423349",
+      "00423353",
+      "00423359",
+      "0042335f",
+      "0042338d",
+      "0042339f",
+      "004233aa",
+      "004233be",
+      "004233c4",
+      "004233e0",
+      "004233ed",
+      "00423404",
+      "0042340a",
+      "00423410",
+      "00423425",
+      "00423432",
+      "00423438",
+      "0042343e",
+      "00423457",
+      "0042346a",
+      "0042347d",
+      "00423490",
+      "0042349d",
+      "004234b1",
+      "004234b7",
+      "004234cd",
+      "004234d2",
+      "004234d7",
+      "004234dc",
+      "004234ec",
+      "0042351e",
+      "00423524",
+      "00423538",
+      "0042354a",
+      "00423566",
+      "0042356b",
+      "00423573",
+      "0042357e",
+      "00423584",
+      "0042358e",
+      "0042359d",
+      "004235b8"
+     ]
+    },
+    "CONST": {
+     "va": "004949a0",
+     "size": 35,
+     "section": "DGROUP",
+     "sites": [
+      "004232c5",
+      "004233d3",
+      "00423503"
+     ],
+     "sha256": "985ff62279ecde58525171a2d1f84e99b2038608afaa880f045dd09387985b30"
+    }
+   },
+   "data_map": {
+    "mto_file_": "004232b0",
+    "mto_open_": "004232bc",
+    "mto_alloc_arena_buffer_": "00423380",
+    "mto_close_": "00423420",
+    "mto_begin_arena_": "00423448",
+    "mto_remaining_": "00423534",
+    "mto_load_arena_chunk_": "00423540",
+    "mto_arena_buffer_": "004235b4"
+   }
+  },
+  "src/main/optutil.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "df52eafc8311da7b501d52ebfe1e3f356820ea92f340854578ec8ebd2fc38b6a",
+   "preprocessed_sha256": "d138d327d4739819a0b395514b088827fadfea713e955f117e1ef2fc3416d48e",
+   "functions": {
+    "draw_pointer_": {
+     "va": "0042c010",
+     "size": 60,
+     "local": false
+    },
+    "load_push_sound_": {
+     "va": "0042c04c",
+     "size": 44,
+     "local": false
+    },
+    "mute_push_sound_": {
+     "va": "0042c078",
+     "size": 12,
+     "local": false
+    },
+    "play_push_sound_": {
+     "va": "0042c084",
+     "size": 48,
+     "local": false
+    },
+    "accept_pressed_": {
+     "va": "0042c0b4",
+     "size": 80,
+     "local": false
+    },
+    "up_pressed_": {
+     "va": "0042c104",
+     "size": 132,
+     "local": false
+    },
+    "down_pressed_": {
+     "va": "0042c188",
+     "size": 132,
+     "local": false
+    },
+    "left_pressed_": {
+     "va": "0042c20c",
+     "size": 132,
+     "local": false
+    },
+    "right_pressed_": {
+     "va": "0042c290",
+     "size": 132,
+     "local": false
+    },
+    "save_heading_": {
+     "va": "0042c314",
+     "size": 96,
+     "local": false
+    },
+    "menu_scale_": {
+     "va": "0042c374",
+     "size": 236,
+     "local": false
+    },
+    "menu_label_": {
+     "va": "0042c460",
+     "size": 40,
+     "local": false
+    },
+    "front_label_": {
+     "va": "0042c488",
+     "size": 80,
+     "local": false
+    },
+    "draw_menu_text_": {
+     "va": "0042c4d8",
+     "size": 48,
+     "local": false
+    },
+    "draw_scaled_menu_text_": {
+     "va": "0042c508",
+     "size": 53,
+     "local": false,
+     "held-boundary": "0042c4d8 terminal + alignment"
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_DATA": {
+     "va": "004913a0",
+     "size": 28,
+     "section": "DGROUP",
+     "sites": [
+      "0042c019",
+      "0042c021",
+      "0042c046",
+      "0042c07c",
+      "0042c08a",
+      "0042c0cb",
+      "0042c0e3",
+      "0042c0f0",
+      "0042c10b",
+      "0042c13e",
+      "0042c148",
+      "0042c179",
+      "0042c18f",
+      "0042c1c2",
+      "0042c1cc",
+      "0042c1fd",
+      "0042c213",
+      "0042c246",
+      "0042c250",
+      "0042c281",
+      "0042c297",
+      "0042c2ca",
+      "0042c2d4",
+      "0042c305"
+     ],
+     "sha256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8"
+    },
+    "CONST": {
+     "va": "00495644",
+     "size": 56,
+     "section": "DGROUP",
+     "sites": [
+      "0042c039",
+      "0042c053",
+      "0042c066",
+      "0042c098",
+      "0042c3b7",
+      "0042c400",
+      "0042c406",
+      "0042c40c",
+      "0042c42d",
+      "0042c447",
+      "0042c44d",
+      "0042c4ae"
+     ],
+     "sha256": "c464b0bd22b0fea3fa239213601c91da64dcc8323395dc9077fe977440baee35"
+    },
+    "_BSS": {
+     "va": "0057f2dc",
+     "size": 20,
+     "section": ".bss",
+     "sites": [
+      "0042c37f",
+      "0042c385",
+      "0042c39d",
+      "0042c3a3",
+      "0042c3b1",
+      "0042c3cc",
+      "0042c3d2",
+      "0042c3e0",
+      "0042c3e8",
+      "0042c3ee",
+      "0042c3fa",
+      "0042c417",
+      "0042c41f",
+      "0042c427",
+      "0042c441"
+     ]
+    }
+   },
+   "data_map": {
+    "draw_pointer_": "0042c010",
+    "load_push_sound_": "0042c04c",
+    "mute_push_sound_": "0042c078",
+    "play_push_sound_": "0042c084",
+    "accept_pressed_": "0042c0b4",
+    "up_pressed_": "0042c104",
+    "down_pressed_": "0042c188",
+    "left_pressed_": "0042c20c",
+    "right_pressed_": "0042c290",
+    "save_heading_": "0042c314",
+    "menu_scale_": "0042c374",
+    "menu_label_": "0042c460",
+    "front_label_": "0042c488",
+    "draw_menu_text_": "0042c4d8",
+    "draw_scaled_menu_text_": "0042c508"
+   }
+  },
+  "src/main/setup_stub.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "2e05e86bf833846ec1672b18613507f13dea3cbcc568c41d63133db010d66d7c",
+   "preprocessed_sha256": "edd799635d0a59ec5477c90f36120abb06b4b6c7ada1e85f99512bd8485a9444",
+   "functions": {
+    "setup_stub_": {
+     "va": "00430ce0",
+     "size": 7,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/strmatch.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "d2475d64a1f837e733c1752e1171bee8c405e0e1e2a659766075dcadfad41eb2",
+   "preprocessed_sha256": "acffd68f3d9d8227f3e79f4a9abf2dd273f0ddd6dcdb0dd14a37aa4cb32f20d0",
+   "functions": {
+    "strmatch_": {
+     "va": "0043a040",
+     "size": 48,
+     "local": false
+    },
+    "match_name_": {
+     "va": "0043a070",
+     "size": 52,
+     "local": false
+    },
+    "strmatchul_": {
+     "va": "0043a0a4",
+     "size": 52,
+     "local": false
+    },
+    "NameMatches_": {
+     "va": "0043a0d8",
+     "size": 58,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/timer.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "27e1d74fdecaec1639dc048743b28827ff70063d46dfad1584d610fd066adeeb",
+   "preprocessed_sha256": "de40dadfe74a4c98b7d3fdd2840005e30f3e461a5f82c70a4c3ae181a7a4235b",
+   "functions": {
+    "timer_init_": {
+     "va": "0043a4ac",
+     "size": 8,
+     "local": false
+    },
+    "timer_start_": {
+     "va": "0043a4b4",
+     "size": 8,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/trig.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "c5d8323508ee8ced56439302a0674253a765394cc087b8419f56a713982ea0d1",
+   "preprocessed_sha256": "b752e47a27395dc6cde1f86660a6e5046619570a5c7c0df22d12758c0800a4e4",
+   "functions": {
+    "atan2_deg_": {
+     "va": "00440220",
+     "size": 104,
+     "local": false
+    },
+    "sincos_deg_": {
+     "va": "00440288",
+     "size": 44,
+     "local": false
+    },
+    "sin_deg_": {
+     "va": "004402b4",
+     "size": 24,
+     "local": false
+    },
+    "cos_deg_": {
+     "va": "004402cc",
+     "size": 24,
+     "local": false
+    },
+    "asin_deg_": {
+     "va": "004402e4",
+     "size": 26,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00496be4",
+     "size": 48,
+     "section": "DGROUP",
+     "sites": [
+      "00440247",
+      "0044025d",
+      "00440293",
+      "004402bd",
+      "004402d5",
+      "004402f2"
+     ],
+     "sha256": "c6fd4b0cb3272f3d4f57f62f9f5eb488339540986f1284a667f595c6e3264993"
+    }
+   },
+   "data_map": {
+    "atan2_deg_": "00440220",
+    "sincos_deg_": "00440288",
+    "sin_deg_": "004402b4",
+    "cos_deg_": "004402cc",
+    "asin_deg_": "004402e4"
+   }
+  },
+  "src/share/gifwrite.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "e19900b696ec24d07479eed401a6eb7e052009b0a11a89468a90a379feb11b91",
+   "preprocessed_sha256": "863ebee716a777be2c12f60bb214f79c5168f472d465442a818afd2685ed48b9",
+   "functions": {
+    "save_screenshot_": {
+     "va": "00420730",
+     "size": 247,
+     "local": false
+    }
+   },
+   "peers": {
+    "gif_write_": "00420518"
+   },
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00494788",
+     "size": 35,
+     "section": "DGROUP",
+     "sites": [
+      "00420564",
+      "00420748",
+      "004207bd",
+      "004207e7"
+     ],
+     "sha256": "6142f2869a998e10665792a1260f558b4084bcace87a1c3d13ed725dfbd8b157"
+    }
+   },
+   "data_map": {
+    "gif_write_bytes_": "00420040",
+    "gif_write_word_": "00420064",
+    "gif_write_byte_": "00420090",
+    "gif_init_block_": "004200bc",
+    "gif_flush_block_": "004200d0",
+    "gif_buffer_byte_": "00420130",
+    "gif_output_": "00420160",
+    "gif_clear_hash_": "004202dc",
+    "gif_clear_dictionary_": "00420348",
+    "gif_compress_": "0042037c",
+    "gif_write_": "00420518",
+    "save_screenshot_": "00420730"
+   }
+  },
+  "src/main/interbsp.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "1180b202092c4eb21c442e8b20e3201db9248fecf8e3b7de4cc945d1e2cfe89a",
+   "preprocessed_sha256": "04e760f60649595fadba4b8d75bfdab009187a8ab89eee10643aa429866357ca",
+   "functions": {
+    "intersect_itrilist_": {
+     "va": "00421350",
+     "size": 152,
+     "local": false
+    },
+    "get_inter_": {
+     "va": "004213e8",
+     "size": 136,
+     "local": false
+    },
+    "intersect_bsp_node_": {
+     "va": "00421470",
+     "size": 528,
+     "local": false
+    },
+    "intersect_bsp_": {
+     "va": "00421680",
+     "size": 136,
+     "local": false
+    },
+    "bsp_segment_hit2_": {
+     "va": "00421708",
+     "size": 132,
+     "local": false
+    },
+    "intersect_bsp_gettri_": {
+     "va": "0042178c",
+     "size": 12,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "0057ebac",
+     "size": 45,
+     "section": ".bss",
+     "sites": [
+      "0042136c",
+      "004213b1",
+      "004213c0",
+      "004213d2",
+      "004213d7",
+      "00421487",
+      "004214a3",
+      "004214e6",
+      "00421510",
+      "0042152f",
+      "00421547",
+      "0042154e",
+      "00421555",
+      "00421564",
+      "004215be",
+      "00421672",
+      "004216a1",
+      "004216a7",
+      "004216ad",
+      "004216b3",
+      "004216bb",
+      "004216c1",
+      "004216c7",
+      "004216cd",
+      "004216d3",
+      "004216db",
+      "004216e1",
+      "004216f4",
+      "00421724",
+      "0042172a",
+      "00421730",
+      "00421736",
+      "0042173c",
+      "00421746",
+      "0042174c",
+      "00421752",
+      "00421758",
+      "00421760",
+      "00421766",
+      "00421779",
+      "00421790"
+     ]
+    },
+    "CONST": {
+     "va": "004948b4",
+     "size": 16,
+     "section": "DGROUP",
+     "sites": [
+      "00421524",
+      "0042153d",
+      "00421574"
+     ],
+     "sha256": "0c312b57a1108641e57afa30f747da2f113a56307d252b3cc2e850aaaf3db96f"
+    }
+   },
+   "data_map": {
+    "intersect_itrilist_": "00421350",
+    "get_inter_": "004213e8",
+    "intersect_bsp_node_": "00421470",
+    "intersect_bsp_": "00421680",
+    "bsp_segment_hit2_": "00421708",
+    "intersect_bsp_gettri_": "0042178c"
+   }
+  },
+  "src/main/soundset.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "5ec2e76e4393a2b12943e8b444f7fcbe9645e6ba7c78fa7fcaccc7118454063f",
+   "preprocessed_sha256": "bf55b3fd9a04b8420758532168986e6175578feb7431397c17edddaea9e18a37",
+   "functions": {
+    "arena_free_sounds_": {
+     "va": "00431090",
+     "size": 60,
+     "local": false
+    },
+    "arena_register_sounds_": {
+     "va": "004310cc",
+     "size": 92,
+     "local": false
+    },
+    "load_misc_sounds_": {
+     "va": "00431128",
+     "size": 116,
+     "local": false
+    },
+    "load_traverse_sounds_": {
+     "va": "0043119c",
+     "size": 128,
+     "local": false
+    },
+    "load_level_sounds_": {
+     "va": "0043121c",
+     "size": 132,
+     "local": false
+    },
+    "find_level_data_": {
+     "va": "004312a0",
+     "size": 108,
+     "local": false
+    },
+    "open_sound_stream_": {
+     "va": "0043130c",
+     "size": 236,
+     "local": false
+    },
+    "release_misc_data_": {
+     "va": "004313f8",
+     "size": 60,
+     "local": false
+    },
+    "free_misc_sounds_": {
+     "va": "00431434",
+     "size": 68,
+     "local": false
+    },
+    "reset_traverse_sounds_": {
+     "va": "00431478",
+     "size": 24,
+     "local": false
+    },
+    "reset_level_sounds_": {
+     "va": "00431490",
+     "size": 24,
+     "local": false
+    },
+    "close_sound_stream_": {
+     "va": "004314a8",
+     "size": 64,
+     "local": false
+    },
+    "register_stream_sounds_": {
+     "va": "004314e8",
+     "size": 148,
+     "local": false
+    },
+    "sound_bytes_left_": {
+     "va": "0043157c",
+     "size": 20,
+     "local": false
+    },
+    "start_sound_stream_": {
+     "va": "00431590",
+     "size": 584,
+     "local": false
+    },
+    "read_sound_stream_": {
+     "va": "004317d8",
+     "size": 316,
+     "local": false
+    },
+    "load_corridor_": {
+     "va": "00431914",
+     "size": 452,
+     "local": false
+    },
+    "free_corridor_": {
+     "va": "00431ad8",
+     "size": 30,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_DATA": {
+     "va": "00491b34",
+     "size": 36,
+     "section": "DGROUP",
+     "sites": [
+      "00431138",
+      "00431144",
+      "00431168",
+      "004311ad",
+      "004311b8",
+      "004311c2",
+      "004311e6",
+      "00431226",
+      "0043122c",
+      "00431241",
+      "00431283",
+      "004312f6",
+      "00431326",
+      "00431343",
+      "00431363",
+      "0043137d",
+      "004313b0",
+      "004313d7",
+      "00431400",
+      "0043140c",
+      "00431480",
+      "00431498",
+      "004314b0",
+      "004314d0",
+      "004314d6",
+      "004314dc",
+      "004314f0",
+      "004314fa",
+      "00431504",
+      "0043150e",
+      "00431580",
+      "00431586",
+      "0043159c",
+      "004315c0",
+      "004315ca",
+      "004315d0",
+      "004315f1",
+      "004315ff",
+      "00431627",
+      "00431632",
+      "0043164c",
+      "00431652",
+      "00431677",
+      "0043167d",
+      "00431682",
+      "004316b0",
+      "004316b5",
+      "004316bb",
+      "004316c3",
+      "004316d0",
+      "004316e1",
+      "004316ef",
+      "004316fb",
+      "0043172b",
+      "00431750",
+      "00431770",
+      "00431788",
+      "004317ab",
+      "004317be",
+      "004317c9",
+      "004317e2",
+      "00431802",
+      "0043181a",
+      "0043182a",
+      "00431847",
+      "00431850",
+      "0043186c",
+      "004318a4",
+      "004318c0",
+      "004318d7",
+      "004318e6",
+      "00431977",
+      "004319af",
+      "00431a23",
+      "00431a2c",
+      "00431a5d",
+      "00431a7d",
+      "00431a97",
+      "00431ab7"
+     ],
+     "sha256": "d02f437063a4d10c385b9d9642b36126b1d4ef3a0aed5b8b6895645022ae80b2"
+    },
+    "_BSS": {
+     "va": "0057f368",
+     "size": 44,
+     "section": ".bss",
+     "sites": [
+      "00431152",
+      "00431157",
+      "00431162",
+      "00431185",
+      "004311b3",
+      "004311d0",
+      "004311d5",
+      "004311e0",
+      "00431202",
+      "00431232",
+      "0043124f",
+      "00431254",
+      "0043125f",
+      "0043126c",
+      "004312ad",
+      "004312bb",
+      "004312c8",
+      "004312ef",
+      "0043133d",
+      "00431377",
+      "00431394",
+      "004313b6",
+      "004313bb",
+      "004313c6",
+      "00431412",
+      "0043143c",
+      "00431449",
+      "0043145f",
+      "00431486",
+      "0043149e",
+      "00431528",
+      "00431535",
+      "00431552",
+      "00431561",
+      "004315ba",
+      "004315d6",
+      "004315f7",
+      "00431609",
+      "00431618",
+      "00431640",
+      "00431657",
+      "0043166c",
+      "0043168a",
+      "004316a7",
+      "004316f6",
+      "0043170e",
+      "00431765",
+      "0043177d",
+      "00431782",
+      "0043179e",
+      "004317b8",
+      "004317c3",
+      "00431807",
+      "00431814",
+      "00431824",
+      "0043185e",
+      "00431879",
+      "0043187e",
+      "004318c5",
+      "004318d2",
+      "004318e1",
+      "00431924",
+      "00431937",
+      "0043194f",
+      "00431966",
+      "00431a3f",
+      "00431a72",
+      "00431a8a",
+      "00431a8f",
+      "00431aac",
+      "00431ac4",
+      "00431ac9"
+     ]
+    },
+    "CONST": {
+     "va": "0049617c",
+     "size": 69,
+     "section": "DGROUP",
+     "sites": [
+      "0043131a",
+      "00431426",
+      "004315a9",
+      "004315b2",
+      "00431734"
+     ],
+     "sha256": "1413c58321e4c6492b7f45403bae642f946fde5d75daf93e4bcf976f53b79f8c"
+    }
+   },
+   "data_map": {
+    "arena_free_sounds_": "00431090",
+    "arena_register_sounds_": "004310cc",
+    "load_misc_sounds_": "00431128",
+    "load_traverse_sounds_": "0043119c",
+    "load_level_sounds_": "0043121c",
+    "find_level_data_": "004312a0",
+    "open_sound_stream_": "0043130c",
+    "release_misc_data_": "004313f8",
+    "free_misc_sounds_": "00431434",
+    "reset_traverse_sounds_": "00431478",
+    "reset_level_sounds_": "00431490",
+    "close_sound_stream_": "004314a8",
+    "register_stream_sounds_": "004314e8",
+    "sound_bytes_left_": "0043157c",
+    "start_sound_stream_": "00431590",
+    "read_sound_stream_": "004317d8",
+    "load_corridor_": "00431914",
+    "free_corridor_": "00431ad8"
+   }
+  },
+  "src/main/gf_text.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "612e8b033b398450820786df753efe6e4ab9236a75f17c626845665cddc5db98",
+   "preprocessed_sha256": "d0c437edbed6195472e52fc669df047c5207cd2532cf170c396bc6c87cae7e0a",
+   "functions": {
+    "lookup_or_default_": {
+     "va": "00415754",
+     "size": 24,
+     "local": false
+    },
+    "gf_char_": {
+     "va": "004157b0",
+     "size": 252,
+     "local": false
+    },
+    "gf_text_": {
+     "va": "004158ac",
+     "size": 104,
+     "local": false
+    },
+    "gf_text_highlight_": {
+     "va": "00415914",
+     "size": 192,
+     "local": false
+    },
+    "gf_text_bigcen_": {
+     "va": "00415b30",
+     "size": 92,
+     "local": false
+    },
+    "draw_centered_": {
+     "va": "00415d44",
+     "size": 72,
+     "local": false
+    }
+   },
+   "peers": {
+    "lookup_string_": "004156c0",
+    "gf_text_init_": "0041576c",
+    "gf_text_bigleft_": "00415a20"
+   },
+   "data_version": 1,
+   "data": {
+    "_DATA": {
+     "va": "00490da4",
+     "size": 8,
+     "section": "DGROUP",
+     "sites": [
+      "004157a4",
+      "004158c0",
+      "0041595a",
+      "0041596f",
+      "00415975",
+      "00415a35",
+      "00415b3c",
+      "00415bee",
+      "00415d52",
+      "00415da2",
+      "00415fff"
+     ],
+     "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    }
+   },
+   "data_map": {
+    "resource_find_": "00415620",
+    "lookup_string_": "004156c0",
+    "lookup_or_default_": "00415754",
+    "gf_text_init_": "0041576c",
+    "gf_char_": "004157b0",
+    "gf_text_": "004158ac",
+    "gf_text_highlight_": "00415914",
+    "large_width_": "004159d4",
+    "gf_text_bigleft_": "00415a20",
+    "gf_text_bigcen_": "00415b30",
+    "text_width_": "00415b8c",
+    "draw_text_": "00415bd8",
+    "draw_centered_": "00415d44",
+    "large_scaled_": "00415d8c",
+    "center_scaled_": "00415ff0"
+   }
+  },
+  "src/main/readcfg.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "a2767c3cbc458b93d78a01e500e49cd1e8ffb03e7cd57a425e637c5cca0af1cb",
+   "preprocessed_sha256": "e70f5cb0a29ecd72899f46a294600c140be9b260de51352d07f91f4f998d0e8e",
+   "functions": {
+    "default_keys_": {
+     "va": "0042e610",
+     "size": 32,
+     "local": false
+    },
+    "write_config_": {
+     "va": "0042e9a0",
+     "size": 516,
+     "local": false,
+     "owned_data": [
+      4385164,
+      4385184
+     ]
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "004959b0",
+     "size": 1384,
+     "section": "DGROUP",
+     "sites": [
+      "0042e68a",
+      "0042e6aa",
+      "0042e6af",
+      "0042e6ca",
+      "0042e6cf",
+      "0042e721",
+      "0042e9c6",
+      "0042e9cb",
+      "0042e9db",
+      "0042e9e0",
+      "0042e9f4",
+      "0042ea4a",
+      "0042ea76",
+      "0042eaa7",
+      "0042eb06",
+      "0042eb3e",
+      "0042eb78",
+      "0042eb92",
+      "004913d0",
+      "004913d9",
+      "004913e2",
+      "004913eb",
+      "004913f4",
+      "004913fd",
+      "00491406",
+      "0049140f",
+      "00491418",
+      "00491421",
+      "0049142a",
+      "00491433",
+      "0049143c",
+      "00491445",
+      "0049144e",
+      "00491457",
+      "00491460",
+      "00491469",
+      "00491472",
+      "0049147b",
+      "00491484",
+      "0049148d",
+      "00491496",
+      "0049149f",
+      "004914a8",
+      "004914b1",
+      "004914ba",
+      "004914c3",
+      "004914cc",
+      "004914d5",
+      "004914de",
+      "004914e7",
+      "004914f0",
+      "004914f9",
+      "00491502",
+      "0049150b",
+      "00491514",
+      "0049151d",
+      "00491526",
+      "0049152f",
+      "00491538",
+      "00491541",
+      "0049154a",
+      "00491553",
+      "0049155c",
+      "00491565",
+      "0049156e",
+      "00491577",
+      "00491580",
+      "00491589",
+      "00491592",
+      "0049159b",
+      "004915a4",
+      "004915ad",
+      "004915b6",
+      "004915bf",
+      "004915c8",
+      "004915d1",
+      "004915da",
+      "004915e3",
+      "004915ec",
+      "004915f5",
+      "004915fe",
+      "00491607",
+      "00491610",
+      "00491619",
+      "00491622",
+      "0049162b",
+      "00491634",
+      "0049163d",
+      "00491646",
+      "0049164f",
+      "00491658",
+      "00491661",
+      "0049166a",
+      "00491673",
+      "0049167c",
+      "00491685",
+      "0049168e",
+      "00491697",
+      "004916a0",
+      "004916a9",
+      "004916b2",
+      "004916bb",
+      "004916c4",
+      "004916cd",
+      "004916d6",
+      "004916df",
+      "004916e8",
+      "004916f1",
+      "004916fa",
+      "00491703",
+      "0049170c",
+      "00491715",
+      "0049171e"
+     ],
+     "sha256": "c5e27e0fbed4920c830a81821740044f4e8cfecf12385dc60eb88cd27cd19a9b"
+    },
+    "_DATA": {
+     "va": "004913d0",
+     "size": 1537,
+     "section": "DGROUP",
+     "sites": [
+      "0042e621",
+      "0042e66d",
+      "0042e817",
+      "0042e826",
+      "0042e848",
+      "0042e871",
+      "0042e8af",
+      "0042ea14",
+      "0042ea2a",
+      "0042ea3b",
+      "0042ea44",
+      "0042ea88",
+      "0042ea9a",
+      "0042eaa1",
+      "0042eab1",
+      "0042eab7",
+      "0042eac8",
+      "0042ead2",
+      "0042eae3",
+      "0042eae9",
+      "0042eaf3",
+      "0042eb00",
+      "0042eb11",
+      "0042eb17",
+      "0042eb21",
+      "0042eb38",
+      "0042eb52",
+      "0042eb58",
+      "0042eb62",
+      "0042eb72",
+      "0042eb8c"
+     ],
+     "sha256": "2244bee008d6dc3e19790ae22a874fe1b67aded349ba37bca2a396f87330777f"
+    },
+    "_BSS": {
+     "va": "0057f340",
+     "size": 5,
+     "section": ".bss",
+     "sites": [
+      "0042e685",
+      "0042e697",
+      "0042e6bf",
+      "0042e6df",
+      "0042e731",
+      "0042e9aa",
+      "0042e9be"
+     ]
+    }
+   },
+   "data_map": {
+    "default_keys_": "0042e610",
+    "read_config_": "0042e654",
+    "write_config_": "0042e9a0"
+   }
+  },
+  "src/main/streamer.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "89183b14ec91d86763834adf3c06a878b1571adf1cb62243f5ea0705678a8b31",
+   "preprocessed_sha256": "5a9a33ff4f241af60e2110953cf2bd07356c5de427678faba70fc4a6a1283aa3",
+   "functions": {
+    "STREAMER_InitStreamers_": {
+     "va": "00439000",
+     "size": 88,
+     "local": false
+    },
+    "STREAMER_Free_": {
+     "va": "00439058",
+     "size": 48,
+     "local": false
+    },
+    "STREAMER_GetStreamer_": {
+     "va": "00439088",
+     "size": 52,
+     "local": false
+    },
+    "STREAMER_Init_": {
+     "va": "004390bc",
+     "size": 48,
+     "local": false
+    },
+    "STREAMER_InitRaw_": {
+     "va": "004390ec",
+     "size": 48,
+     "local": false
+    },
+    "STREAMER_AddSection_": {
+     "va": "0043911c",
+     "size": 392,
+     "local": false
+    },
+    "STREAMER_Draw3_": {
+     "va": "00439690",
+     "size": 607,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "00501574",
+     "size": 101632,
+     "section": ".bss",
+     "sites": [
+      "0043900c",
+      "00439018",
+      "00439026",
+      "0043903d",
+      "0043904b"
+     ]
+    },
+    "_DATA": {
+     "va": "00491d64",
+     "size": 120,
+     "section": "DGROUP",
+     "sites": [
+      "0043966a",
+      "004397c6",
+      "004398da",
+      "004398e6"
+     ],
+     "sha256": "da5f77fc37a03920471d2988930987bd9de22082be87680cff9b999b8699637d"
+    }
+   },
+   "data_map": {
+    "STREAMER_InitStreamers_": "00439000",
+    "STREAMER_Free_": "00439058",
+    "STREAMER_GetStreamer_": "00439088",
+    "STREAMER_Init_": "004390bc",
+    "STREAMER_InitRaw_": "004390ec",
+    "STREAMER_AddSection_": "0043911c",
+    "STREAMER_Update_": "004392a4",
+    "STREAMER_Draw2_": "00439454",
+    "STREAMER_Draw3_": "00439690"
+   }
+  },
+  "src/share/derivs.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "b2dbab10408958dcac97b293947b4ee204fbebece2380bb637ebe9331433ee3c",
+   "preprocessed_sha256": "a3a4588cf4f6c938ac603c6b3d3bd9b7c9b6450be35e67ff45c9abdd296cba75",
+   "functions": {
+    "CompElementDeriv_": {
+     "va": "0040a790",
+     "size": 60,
+     "local": false
+    },
+    "CompDeriv_": {
+     "va": "0040a7cc",
+     "size": 256,
+     "local": true
+    },
+    "CompAllDerivsClosed_": {
+     "va": "0040a8cc",
+     "size": 140,
+     "local": false,
+     "held-boundary": "0040a7cc terminal + alignment"
+    },
+    "CompAllDerivsOpen_": {
+     "va": "0040a958",
+     "size": 129,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "0049362c",
+     "size": 16,
+     "section": "DGROUP",
+     "sites": [
+      "0040a7e7",
+      "0040a83b"
+     ],
+     "sha256": "20ba818bfc78b9c3ac5f0742b1ea2ff917e873b42576657b8d76968418da4463"
+    }
+   },
+   "data_map": {
+    "CompElementDeriv_": "0040a790",
+    "CompDeriv_": "0040a7cc",
+    "CompAllDerivsClosed_": "0040a8cc",
+    "CompAllDerivsOpen_": "0040a958"
+   }
+  },
+  "src/main/loading.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "8f1f540bacead4c00086b572f7be5b2afc34056d6685d0eacd3f93cdadf82ec2",
+   "preprocessed_sha256": "029c4027b52b33a957f466ab8f48d208c18f748b4e185e62639525b046466fb4",
+   "functions": {
+    "draw_loading_": {
+     "va": "00422a10",
+     "size": 428,
+     "local": true
+    },
+    "loading_progress_": {
+     "va": "00422bbc",
+     "size": 32,
+     "local": false
+    },
+    "CopyProgress_": {
+     "va": "00422bdc",
+     "size": 23,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "00573f90",
+     "size": 36,
+     "section": ".bss",
+     "sites": [
+      "00422a1d",
+      "00422a35",
+      "00422a3e",
+      "00422a53",
+      "00422a62",
+      "00422a6e",
+      "00422a7d",
+      "00422a9b",
+      "00422aa1",
+      "00422aab",
+      "00422ab0",
+      "00422ab6",
+      "00422ac0",
+      "00422ac6",
+      "00422acc",
+      "00422ad5",
+      "00422ae2",
+      "00422ae8",
+      "00422b4a",
+      "00422b53",
+      "00422b5f",
+      "00422bc1",
+      "00422bc8",
+      "00422bce",
+      "00422be0",
+      "00422be6"
+     ]
+    },
+    "CONST": {
+     "va": "0049494c",
+     "size": 8,
+     "section": "DGROUP",
+     "sites": [
+      "00422af9",
+      "00422b11",
+      "00422b59",
+      "00422b76"
+     ],
+     "sha256": "a63872316e1fe1637a1099c1cfc11acc7e69efaa8cbb8b1078bd769a729a2eee"
+    }
+   },
+   "data_map": {
+    "draw_loading_": "00422a10",
+    "loading_progress_": "00422bbc",
+    "CopyProgress_": "00422bdc"
+   }
+  },
+  "src/share/xform3d.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "76da9927e9bfa7e0ce6d002e586b835e63acd0f5afeb114def52c98b8dbd52f9",
+   "preprocessed_sha256": "c6e71891e4f9c8671c161e4706264306d60ddbe70f7be67ff9712fc3cd77f25a",
+   "functions": {
+    "matmult_": {
+     "va": "0046dba0",
+     "size": 308,
+     "local": false
+    },
+    "matmult3x3_": {
+     "va": "0046dd8c",
+     "size": 228,
+     "local": false
+    },
+    "make_xform_deg_": {
+     "va": "0046de70",
+     "size": 236,
+     "local": false
+    },
+    "make_xform_deg_xz_": {
+     "va": "0046df5c",
+     "size": 140,
+     "local": false
+    },
+    "make_xform_deg_xyzs_": {
+     "va": "0046dfe8",
+     "size": 236,
+     "local": false
+    },
+    "make_xform_deg_xzs_": {
+     "va": "0046e0d4",
+     "size": 156,
+     "local": false
+    },
+    "make_rform_deg_xy_": {
+     "va": "0046e170",
+     "size": 120,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/cdcheck.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "2c1f7ca0a610f8fa4bdadb896d36287c6c46ebcbd00b318da8e026251a7c95cb",
+   "preprocessed_sha256": "6417b83c6e8029a3e78873a440d13a9c35919a8925cfd2b5808996cde6e3dff2",
+   "functions": {
+    "find_cd_drive_": {
+     "va": "004791e8",
+     "size": 164,
+     "local": false
+    },
+    "prompt_for_cd_": {
+     "va": "0047928c",
+     "size": 307,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "00599950",
+     "size": 36,
+     "section": ".bss",
+     "sites": [
+      "0047916b",
+      "0047917c",
+      "0047918c",
+      "004791fb",
+      "0047921d",
+      "00479259",
+      "00479272",
+      "00479354"
+     ]
+    },
+    "CONST": {
+     "va": "00499490",
+     "size": 44,
+     "section": "DGROUP",
+     "sites": [
+      "00479193",
+      "004791bc",
+      "00479331",
+      "00479349",
+      "00479376",
+      "00479395"
+     ],
+     "sha256": "d5af4d4f68ad533e8dc8aa316244b7b2e8f627be6ccf4d49083cbbae00859fd7"
+    }
+   },
+   "data_map": {
+    "check_cd_": "00479160",
+    "find_cd_drive_": "004791e8",
+    "prompt_for_cd_": "0047928c"
+   }
+  },
+  "src/main/fan.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "3745f50e864edb87ea30a2f1797fab3fd3516f1cccaa0bfa6047f2a98999389b",
+   "preprocessed_sha256": "7a52c9c573e04901ca16a81bad90238a70ce358e0340f36cdc8be1cc48964f6b",
+   "functions": {
+    "fan_find_": {
+     "va": "00413a10",
+     "size": 56,
+     "local": false
+    },
+    "FAN_GetNewFan_": {
+     "va": "00413a48",
+     "size": 76,
+     "local": false
+    },
+    "FAN_Activate_": {
+     "va": "00413a94",
+     "size": 268,
+     "local": false
+    },
+    "fan_create_box_": {
+     "va": "00413ba0",
+     "size": 132,
+     "local": false
+    },
+    "FAN_Check_": {
+     "va": "00413c24",
+     "size": 92,
+     "local": false
+    },
+    "conveyor_push_": {
+     "va": "00413c80",
+     "size": 120,
+     "local": false
+    },
+    "fan_remove_": {
+     "va": "00413fa0",
+     "size": 148,
+     "local": false
+    },
+    "FAN_Show_": {
+     "va": "00414034",
+     "size": 60,
+     "local": false
+    },
+    "fan_set_strength_": {
+     "va": "00414070",
+     "size": 116,
+     "local": false
+    },
+    "fan_set_enabled_": {
+     "va": "004140e4",
+     "size": 44,
+     "local": false
+    },
+    "conveyor_create_": {
+     "va": "00414110",
+     "size": 172,
+     "local": false
+    },
+    "FAN_FaceIsConveyor_": {
+     "va": "004141bc",
+     "size": 84,
+     "local": false
+    },
+    "conveyor_remove_": {
+     "va": "00414210",
+     "size": 12,
+     "local": false
+    },
+    "conveyor_set_speed_": {
+     "va": "0041421c",
+     "size": 20,
+     "local": false
+    }
+   },
+   "peers": {
+    "FAN_CheckFan_": "00413d14"
+   },
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00493f20",
+     "size": 208,
+     "section": "DGROUP",
+     "sites": [
+      "00413a80",
+      "00413af8",
+      "00413b22",
+      "00413b76",
+      "00413bc9",
+      "00413c0a",
+      "00413d7b",
+      "00413dd1",
+      "00413dec",
+      "00413dfa",
+      "00413e29",
+      "00413e4e",
+      "00413f19",
+      "00413f2b",
+      "00413f34",
+      "00413f53",
+      "00413f5f",
+      "0041400a",
+      "004140a9",
+      "004142b3",
+      "004142d6",
+      "004142e8",
+      "004143a5",
+      "004143b0",
+      "004143ca",
+      "004143d5",
+      "0041441d",
+      "00414428",
+      "00414444",
+      "0041444f"
+     ],
+     "sha256": "9bf92cd8eb48e804205efa3920a892e3f6b24df9d2b7855d8643d62629254dd2"
+    }
+   },
+   "data_map": {
+    "fan_find_": "00413a10",
+    "FAN_GetNewFan_": "00413a48",
+    "FAN_Activate_": "00413a94",
+    "fan_create_box_": "00413ba0",
+    "FAN_Check_": "00413c24",
+    "conveyor_push_": "00413c80",
+    "FAN_CheckFan_": "00413d14",
+    "fan_remove_": "00413fa0",
+    "FAN_Show_": "00414034",
+    "fan_set_strength_": "00414070",
+    "fan_set_enabled_": "004140e4",
+    "conveyor_create_": "00414110",
+    "FAN_FaceIsConveyor_": "004141bc",
+    "conveyor_remove_": "00414210",
+    "conveyor_set_speed_": "0041421c",
+    "FAN_HandleFans_": "00414230"
+   }
+  },
+  "src/main/finish.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "3ab989a73c7bf2286db8cd7994477ba363b062696e1648bc5673222624b5decc",
+   "preprocessed_sha256": "5451090b4fd2b12246c5dcfae8aab039ad3f3cbea02f1fd95f079d6af49ff6ba",
+   "functions": {
+    "_set_movie_palette": {
+     "va": "00476ff0",
+     "size": 152,
+     "local": false
+    },
+    "_read_movie": {
+     "va": "004771f8",
+     "size": 48,
+     "local": false
+    },
+    "_alloc_movie": {
+     "va": "00477228",
+     "size": 16,
+     "local": false
+    },
+    "_free_movie": {
+     "va": "00477238",
+     "size": 16,
+     "local": false
+    },
+    "start_finish_": {
+     "va": "00477248",
+     "size": 52,
+     "local": false
+    },
+    "update_finish_": {
+     "va": "0047727c",
+     "size": 108,
+     "local": false
+    },
+    "mode8_uninit_": {
+     "va": "004772e8",
+     "size": 36,
+     "local": false
+    },
+    "load_finish_": {
+     "va": "0047730c",
+     "size": 648,
+     "local": false
+    },
+    "flash_palette_": {
+     "va": "00477594",
+     "size": 112,
+     "local": false
+    },
+    "play_finish_": {
+     "va": "00477604",
+     "size": 484,
+     "local": false
+    },
+    "finish_movie_only_": {
+     "va": "004777e8",
+     "size": 12,
+     "local": false,
+     "held-boundary": "00477604 terminal + alignment"
+    },
+    "close_finish_": {
+     "va": "004777f4",
+     "size": 124,
+     "local": false
+    }
+   },
+   "peers": {
+    "play_end_movie_": "00477870"
+   },
+   "data_version": 1,
+   "data": {
+    "_DATA": {
+     "va": "004923d8",
+     "size": 12,
+     "section": "DGROUP",
+     "sites": [
+      "0047725a",
+      "00477282",
+      "004772be",
+      "00477519",
+      "00477543",
+      "00477552",
+      "00477585",
+      "00477610",
+      "00477640",
+      "0047767a",
+      "004776a9",
+      "00477708",
+      "004777b0",
+      "004777fd",
+      "0047782f",
+      "0047783a",
+      "00477857"
+     ],
+     "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+    },
+    "_BSS": {
+     "va": "005994a0",
+     "size": 1144,
+     "section": ".bss",
+     "sites": [
+      "00477265",
+      "00477272",
+      "0047728b",
+      "00477294",
+      "004772ab",
+      "004772c9",
+      "004772ed",
+      "0047733f",
+      "00477364",
+      "00477370",
+      "0047737b",
+      "004773b7",
+      "004773cb",
+      "00477465",
+      "0047748b",
+      "004774b1",
+      "004774d7",
+      "004774f8",
+      "004774fd",
+      "0047750a",
+      "0047755c",
+      "00477567",
+      "00477626",
+      "00477635",
+      "0047764d",
+      "00477653",
+      "0047768b",
+      "00477697",
+      "004776af",
+      "004776bf",
+      "004776c7",
+      "004776d7",
+      "004776dc",
+      "004776f5",
+      "00477719",
+      "00477721",
+      "0047772c",
+      "0047773d",
+      "00477748",
+      "00477753",
+      "0047775e",
+      "00477769",
+      "00477774",
+      "0047777f",
+      "0047778a",
+      "00477795",
+      "0047779f",
+      "004777aa",
+      "004777b6",
+      "00477818"
+     ]
+    },
+    "CONST": {
+     "va": "004992b8",
+     "size": 191,
+     "section": "DGROUP",
+     "sites": [
+      "00477318",
+      "0047731d",
+      "004773c5",
+      "004773e5",
+      "00477435",
+      "00477444",
+      "00477453",
+      "0047746a",
+      "00477479",
+      "00477490",
+      "0047749f",
+      "004774b6",
+      "004774c5",
+      "004774dc",
+      "004774ee",
+      "0047754d",
+      "00477557",
+      "004775a6",
+      "00477675",
+      "00477703",
+      "00477843",
+      "0047787b",
+      "00477880",
+      "0047794c"
+     ],
+     "sha256": "b2e8bcbd9238c7f07005e70ca4d01630c2738a03f3e943ae5dc2d58e2383e0c5"
+    }
+   },
+   "data_map": {
+    "_set_movie_palette": "00476ff0",
+    "_show_movie_frame": "00477088",
+    "_read_movie": "004771f8",
+    "_alloc_movie": "00477228",
+    "_free_movie": "00477238",
+    "start_finish_": "00477248",
+    "update_finish_": "0047727c",
+    "mode8_uninit_": "004772e8",
+    "load_finish_": "0047730c",
+    "flash_palette_": "00477594",
+    "play_finish_": "00477604",
+    "finish_movie_only_": "004777e8",
+    "close_finish_": "004777f4",
+    "play_end_movie_": "00477870"
+   }
+  },
+  "src/main/stats.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "fbec5a334c169aa7141198761645ecfdc3719108f6e6c106fda4a1b4a41655e7",
+   "preprocessed_sha256": "5731ef092927a22a19c0600f28aed1d15d57eec25066b37f4ccec06c67d887f8",
+   "functions": {
+    "stats_finit_": {
+     "va": "00431ee0",
+     "size": 60,
+     "local": false
+    },
+    "stats_print_teletype_": {
+     "va": "004335c0",
+     "size": 844,
+     "local": false
+    },
+    "stats_teletype_print_": {
+     "va": "0043390c",
+     "size": 49,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/hud.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "f8de54f0b0b61effe12304dba6f1d2c284cc99112630fd79ebb741358f636c94",
+   "preprocessed_sha256": "f758275a9490bc5324e3b60f832377ac612c6f836e1c977edf463a9033570b80",
+   "functions": {
+    "draw_blit_m_": {
+     "va": "0042100c",
+     "size": 160,
+     "local": true
+    },
+    "HUD_FreeBitmaps_": {
+     "va": "00421128",
+     "size": 7,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/password.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "48882203f02ab3325ef62590d638bed96d4a755df6e8eefd53e73dc13f562538",
+   "preprocessed_sha256": "ecc622d504f166936cea35685369e5b64d5e790ed54a2bbbe68d4727951213f2",
+   "functions": {
+    "teleport_to_marker_": {
+     "va": "0042c540",
+     "size": 176,
+     "local": true
+    },
+    "PauseCode_": {
+     "va": "0042c5f0",
+     "size": 3114,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "0049567c",
+     "size": 535,
+     "section": "DGROUP",
+     "sites": [
+      "0042c61c",
+      "0042c633",
+      "0042c6b6",
+      "0042c6c8",
+      "0042c6f4",
+      "0042c706",
+      "0042c73b",
+      "0042c74d",
+      "0042c79b",
+      "0042c7ad",
+      "0042c7ee",
+      "0042c800",
+      "0042c833",
+      "0042c845",
+      "0042c879",
+      "0042c88b",
+      "0042c8cd",
+      "0042c8df",
+      "0042c913",
+      "0042c925",
+      "0042c961",
+      "0042c973",
+      "0042c994",
+      "0042c9a6",
+      "0042c9c7",
+      "0042c9d9",
+      "0042ca0d",
+      "0042ca1f",
+      "0042ca53",
+      "0042ca65",
+      "0042ca99",
+      "0042caab",
+      "0042cadf",
+      "0042caf1",
+      "0042cb0a",
+      "0042cb25",
+      "0042cb37",
+      "0042cb50",
+      "0042cb5a",
+      "0042cb75",
+      "0042cb87",
+      "0042cbc1",
+      "0042cbd3",
+      "0042cc0d",
+      "0042cc1f",
+      "0042cc59",
+      "0042cc6b",
+      "0042cca5",
+      "0042ccb7",
+      "0042ccf1",
+      "0042cd03",
+      "0042cd3d",
+      "0042cd4f",
+      "0042cd73",
+      "0042cd85",
+      "0042cdab",
+      "0042cdbd",
+      "0042cdd1",
+      "0042cde3",
+      "0042cdf7",
+      "0042ce09",
+      "0042ce1d",
+      "0042ce2f",
+      "0042ce43",
+      "0042ce55",
+      "0042ce69",
+      "0042ce7b",
+      "0042ce8f",
+      "0042cea1",
+      "0042ceb5",
+      "0042cec7",
+      "0042cedb",
+      "0042ceed",
+      "0042cf01",
+      "0042cf13",
+      "0042cf27",
+      "0042cf39",
+      "0042cf4d",
+      "0042cf5f",
+      "0042cf73",
+      "0042cf85",
+      "0042cfe4",
+      "0042cffd",
+      "0042d00c",
+      "0042d01b",
+      "0042d02a",
+      "0042d039",
+      "0042d04b",
+      "0042d05b",
+      "0042d06d",
+      "0042d0b3",
+      "0042d0dd",
+      "0042d0e4",
+      "0042d0f6",
+      "0042d12a",
+      "0042d175",
+      "0042d187",
+      "0042d1bd",
+      "0042d1cf"
+     ],
+     "sha256": "f3d27346ac2954a83bb7165d23412b505833afc8d4792e4f68456bd509a0759e"
+    }
+   },
+   "data_map": {
+    "teleport_to_marker_": "0042c540",
+    "PauseCode_": "0042c5f0"
+   }
+  },
+  "src/main/perfchec.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "5b1414c318635652c167459b7d9f7bc8e3bcf235ae6d3b758e97895b2d6e5b08",
+   "preprocessed_sha256": "933723b2354114107e38913de6e6ea3d311e01f08e212b83554b2c6d17c4f303",
+   "functions": {
+    "speed_grid_": {
+     "va": "0042d3d0",
+     "size": 844,
+     "local": true
+    },
+    "measure_speed_": {
+     "va": "0042d71c",
+     "size": 674,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_DATA": {
+     "va": "004913cc",
+     "size": 4,
+     "section": "DGROUP",
+     "sites": [
+      "0042d3e8",
+      "0042d3fa",
+      "0042d419",
+      "0042d431",
+      "0042d441"
+     ],
+     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "CONST": {
+     "va": "0049589c",
+     "size": 152,
+     "section": "DGROUP",
+     "sites": [
+      "0042d401",
+      "0042d420",
+      "0042d439",
+      "0042d447",
+      "0042d455",
+      "0042d4bc",
+      "0042d4c7",
+      "0042d4dd",
+      "0042d4e8",
+      "0042d731",
+      "0042d736",
+      "0042d7fc",
+      "0042d817",
+      "0042d886",
+      "0042d89b",
+      "0042d8a7",
+      "0042d8b8",
+      "0042d8e9",
+      "0042d90b",
+      "0042d978",
+      "0042d9a2"
+     ],
+     "sha256": "9d4446f934800040c3ff9c65d460d05944a2a34e2215c7fe1c426999ba34bb97"
+    },
+    "_BSS": {
+     "va": "0057f2f0",
+     "size": 72,
+     "section": ".bss",
+     "sites": [
+      "0042d74c",
+      "0042d79d",
+      "0042d7a5",
+      "0042d7ab",
+      "0042d7b1",
+      "0042d7b7",
+      "0042d7bc",
+      "0042d7c2",
+      "0042d7c8",
+      "0042d7ce",
+      "0042d7d4",
+      "0042d7eb",
+      "0042d7f1",
+      "0042d7f7",
+      "0042d80c",
+      "0042d846",
+      "0042d84c",
+      "0042d852",
+      "0042d865",
+      "0042d86b",
+      "0042d871",
+      "0042d877",
+      "0042d87d",
+      "0042d8e1",
+      "0042d961",
+      "0042d98e",
+      "0042d9a7"
+     ]
+    }
+   },
+   "data_map": {
+    "speed_grid_": "0042d3d0",
+    "measure_speed_": "0042d71c"
+   }
+  },
+  "src/share/cyl_coll.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "f34e828d4e77d7e1fa189a60ae27ac93a41f0cecf6e3281502560f44bf9e1878",
+   "preprocessed_sha256": "51256dabaa1b1fe71ff804372ffca2583a84130289c093693d098248fc9f31b2",
+   "functions": {
+    "plane_pushout_": {
+     "va": "00409cec",
+     "size": 128,
+     "local": false
+    },
+    "plane_pushout_xy_": {
+     "va": "00409d6c",
+     "size": 116,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/share/findhit.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "387fb3cfc6e31cc62b3d73ea3959aebfc9b17ef88b2beb49478f1b3ff9c08f77",
+   "preprocessed_sha256": "05ae085407f1001d9eb30169eff282eeecfe421587e44915e434a2a0236029da",
+   "functions": {
+    "find_hit2_": {
+     "va": "004144c0",
+     "size": 424,
+     "local": false
+    },
+    "find_hit_": {
+     "va": "00414668",
+     "size": 576,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "_BSS": {
+     "va": "00501470",
+     "size": 4,
+     "section": ".bss",
+     "sites": [
+      "004144df",
+      "004147fe"
+     ]
+    }
+   },
+   "data_map": {
+    "find_hit2_": "004144c0",
+    "find_hit_": "00414668"
    }
   }
  },

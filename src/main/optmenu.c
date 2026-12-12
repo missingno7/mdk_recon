@@ -65,7 +65,7 @@ void open_d3d(void);
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void open_options(void)
 {
     if (game_state)
@@ -79,7 +79,7 @@ void open_options(void)
     write_palette(0, 256, menu_palette);
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void close_options(void)
 {
     menu_mode = 0;
@@ -116,7 +116,7 @@ void option_row(int row, char *key)
     draw_menu_text(row == menu_row, 31 + 36 * row, text);
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void options_menu(void)
 {
     int row;

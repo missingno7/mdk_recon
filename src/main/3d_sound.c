@@ -57,7 +57,7 @@ static s3d *SOUND_GetSound(void);
 
 static void SOUND_ProcessSound(s3d *);
 static void SOUND_ProcessConicSound(s3d *);
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_Init(int do_enable)
 {
     int i;
@@ -79,7 +79,7 @@ void SOUND_Init(int do_enable)
         sound_mode.cb_on_stop = 1;
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_UnInit(void)
 {
     if (!(sound_mode.flags & INITIALIZED))
@@ -89,12 +89,12 @@ void SOUND_UnInit(void)
     sound_mode.flags = 0;
     SndExit();
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_SetConicSpace(void)
 {
     sound_mode.flags = (sound_mode.flags & ~MODE) | CONIC;
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_SetSphereSpace(void)
 {
     sound_mode.flags = (sound_mode.flags & ~MODE) | SPHERE;
@@ -106,7 +106,7 @@ static int get_config_vol(int flags, int invol)
         return invol * soundmusic / 100;
     return invol * soundfx / 100;
 }
-/* UNRESOLVED: sound state address unbound */
+
 static void SOUND_ReleaseDup(s3d *snd)
 {
     snd->next->prev = snd->prev;
@@ -120,7 +120,7 @@ static void SOUND_ReleaseDup(s3d *snd)
         snd->ownersptr = NULL;
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_StopDup(s3d *snd)
 {
     if (!(sound_mode.flags & ENABLED) || !snd)
@@ -136,7 +136,7 @@ void SOUND_StopDup(s3d *snd)
         SOUND_ReleaseDup(snd);
     SndPoll();
 }
-/* UNRESOLVED: sound state address unbound */
+
 void sound_stop(ssam *samp)
 {
     s3d *snd, *next;
@@ -148,14 +148,14 @@ void sound_stop(ssam *samp)
             SOUND_StopDup(snd);
     }
 }
-/* UNRESOLVED: needs sound_find_voice_ */
+
 int sound_is_playing(ssam *samp)
 {
     if (sound_find_voice(samp))
         return 1;
     return 0;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 s3d *sound_play_3d(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
                    Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade)
 {
@@ -197,14 +197,14 @@ s3d *sound_play_3d(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
     }
     return snd;
 }
-/* UNRESOLVED: needs sound_stop_, sound_play_3d_ */
+
 s3d *sound_restart_3d(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
                       Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade)
 {
     sound_stop(samp);
     return sound_play_3d(ownersptr, samp, flags, pos, ownerpos, ownermat, volume, pitch, distfade);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 s3d *sound_play_2d(ssam *samp)
 {
     s3d *snd;
@@ -235,7 +235,7 @@ s3d *sound_play_2d(ssam *samp)
     }
     return snd;
 }
-/* UNRESOLVED: needs sound_find_voice_, sound_stop_ */
+
 s3d *sound_play_2d_ex(ssam *samp, int restart)
 {
     s3d *snd;
@@ -249,7 +249,7 @@ s3d *sound_play_2d_ex(ssam *samp, int restart)
     }
     return snd;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 s3d *sound_play_2d_freq(ssam *samp, int freq)
 {
     s3d *snd;
@@ -280,7 +280,7 @@ s3d *sound_play_2d_freq(ssam *samp, int freq)
     }
     return snd;
 }
-/* UNRESOLVED: needs sound_find_voice_, sound_play_2d_freq_ */
+
 s3d *sound_play_2d_freq_ex(ssam *samp, int restart, int freq)
 {
     s3d *snd;
@@ -298,7 +298,7 @@ s3d *sound_play_2d_freq_ex(ssam *samp, int restart, int freq)
     }
     return snd;
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_NewVolume(void)
 {
     s3d *snd, *next;
@@ -308,7 +308,7 @@ void SOUND_NewVolume(void)
             SndVolume(snd->instance, get_config_vol(snd->sample->sampflags, snd->currentvolume));
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_Pause(void)
 {
     s3d *snd, *next;
@@ -320,7 +320,7 @@ void SOUND_Pause(void)
         }
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_PauseEffects(void)
 {
     s3d *snd, *next;
@@ -332,7 +332,7 @@ void SOUND_PauseEffects(void)
         }
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_Resume(void)
 {
     s3d *snd, *next;
@@ -345,7 +345,7 @@ void SOUND_Resume(void)
     }
     SOUND_NewVolume();
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_Silence(void)
 {
     s3d *snd, *next;
@@ -355,7 +355,7 @@ void SOUND_Silence(void)
     }
     SOUND_Process(NULL);
 }
-/* UNRESOLVED: sound state address unbound */
+
 static s3d *SOUND_GetSound(void)
 {
     s3d *snd;
@@ -370,7 +370,7 @@ static s3d *SOUND_GetSound(void)
     sound_mode.activesounds.next = snd;
     return snd;
 }
-/* UNRESOLVED: sound state address unbound */
+
 s3d *sound_find_voice(ssam *samp)
 {
     s3d *snd;
@@ -401,7 +401,7 @@ void SOUND_FinishedCallback(s3d *snd)
         }
     }
 }
-/* UNRESOLVED: sound state address unbound, CONST pool */
+
 void SOUND_Process(float *rmat)
 {
     static int lastmode = -1;
@@ -457,7 +457,7 @@ void SOUND_Process(float *rmat)
         snd = snd->next;
     }
 }
-/* UNRESOLVED: sound state address unbound, CONST pool */
+
 static void SOUND_ProcessSound(s3d *me)
 {
     Point3D q, world;
@@ -600,7 +600,7 @@ static void SOUND_ProcessConicSound(s3d *me)
     me->lastdist = dist;
 }
 
-/* UNRESOLVED: sound state address unbound, CONST pool */
+
 ssam *snd_load(char *name, Wave *image, int volume, int flags)
 {
     char msg[80];
@@ -654,7 +654,7 @@ ssam *snd_load(char *name, Wave *image, int volume, int flags)
     samp->name = name;
     return samp;
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_Free(ssam *samp)
 {
     ssam **link;
@@ -673,7 +673,7 @@ void SOUND_Free(ssam *samp)
         sound_mode.inactivesamples = samp;
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 void SOUND_FreeAll(void)
 {
     ssam *samp, *next;
@@ -682,7 +682,7 @@ void SOUND_FreeAll(void)
         SOUND_Free(samp);
     }
 }
-/* UNRESOLVED: sound state address unbound */
+
 ssam *sound_find(char *name)
 {
     ssam *samp;

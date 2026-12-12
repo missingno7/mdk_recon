@@ -39,7 +39,7 @@ void MemError(int code, char *msg)
 void MemBreak(void)
 {
 }
-/* UNRESOLVED: unplaced _guard, _options */
+
 void MemCheckBounds(Packet *p)
 {
     char msg[80];
@@ -66,7 +66,7 @@ void MemCheckBounds(Packet *p)
         MemBreak();
     }
 }
-/* UNRESOLVED: unplaced _options, CONST pool */
+
 int MemVfy(Packet *p)
 {
     char msg[80];
@@ -88,7 +88,7 @@ int MemVfy(Packet *p)
         MemCheckBounds(p);
     return 1;
 }
-/* UNRESOLVED: unplaced _heap, _options */
+
 void MemCheckAll(void)
 {
     Packet *p;
@@ -98,7 +98,7 @@ void MemCheckAll(void)
         if (!MemVfy(p))
             break;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void MemCheckAlloc(void *p, char *what)
 {
     char msg[100];
@@ -108,7 +108,7 @@ void MemCheckAlloc(void *p, char *what)
         QuitGame(1);
     }
 }
-/* UNRESOLVED: unplaced _heap, _initialized */
+
 void MemInit(int flags)
 {
     if (initialized) {
@@ -129,7 +129,7 @@ void MemInit(int flags)
     heap.currentCount = 0;
     heap.currentBytes = 0;
 }
-/* UNRESOLVED: unplaced _heap, _options */
+
 void MemTerm(void)
 {
     Packet *p;
@@ -153,7 +153,7 @@ void MemTerm(void)
 }
 
 #define KIND(m) ((m) == LEVEL ? "Level" : (m) == LIVE ? "Mem" : "?")
-/* UNRESOLVED: unplaced _heap, _options */
+
 void MemStats(void)
 {
     Packet *p;
@@ -199,7 +199,7 @@ void MemBaseName(int len, char *out, char *path)
     memcpy(out, start, end - start + 1);
     out[end - start + 1] = 0;
 }
-/* UNRESOLVED: unplaced _guard, _heap */
+
 void *MemAlloc(unsigned long size, char *file, unsigned short line)
 {
     Packet *p;
@@ -247,7 +247,7 @@ void *MemAlloc(unsigned long size, char *file, unsigned short line)
     }
     return data;
 }
-/* UNRESOLVED: unplaced _guard, _heap */
+
 void *MemAllocLevel(unsigned long size, char *file, unsigned short line)
 {
     Packet *p;
@@ -295,7 +295,7 @@ void *MemAllocLevel(unsigned long size, char *file, unsigned short line)
     }
     return data;
 }
-/* UNRESOLVED: unplaced _heap, _initialized */
+
 void mem_free(void *data, char *file, unsigned short line)
 {
     Packet *p;
@@ -322,12 +322,12 @@ void mem_free(void *data, char *file, unsigned short line)
     p->magic = FREED;
     free(p);
 }
-/* UNRESOLVED: needs mem_free_ */
+
 void FreeLevel(void *data, char *file, unsigned short line)
 {
     mem_free(data, file, line);
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void *MemAllocMsg(unsigned long size, char *what, char *file, unsigned short line)
 {
     char msg[200];
@@ -339,7 +339,7 @@ void *MemAllocMsg(unsigned long size, char *what, char *file, unsigned short lin
     }
     return p;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void *MemAllocLevelMsg(unsigned long size, char *what, char *file, unsigned short line)
 {
     char msg[200];
@@ -365,7 +365,7 @@ int MemCompare(const void *a, const void *b)
 {
     return ((const MemRecord *)a)->address - ((const MemRecord *)b)->address;
 }
-/* UNRESOLVED: unplaced _heap, _options */
+
 void MemDump(char *filename)
 {
     MemRecord *records;

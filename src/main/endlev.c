@@ -238,7 +238,7 @@ void ENDLEV_Run(void)
         }
     }
 }
-/* UNRESOLVED: needs centrePoly_, splitPoly_ */
+
 void ENDLEV_ActivatePolygon(EndPolyRec *p)
 {
     EndPoly *poly = endlev.FreePoly;

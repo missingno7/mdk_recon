@@ -7,13 +7,13 @@ extern int mouse_row, mouse_buttons, mouse_axes;
 /* Indexed view of all three deltas, starting at mouse_dx. */
 extern int mouse_column, mouse_delta[3];
 
-/* UNRESOLVED: __CHP conflicts with DB round */
+
 void test_mouse(void)
 {
     int x, y;
     outline_box(2, 50, 110, 150, 210);
-    x = mouse_delta[0] * 50 / mousewxscale[0];
-    y = mouse_delta[1] * 50 / mousewxscale[1];
+    x = mouse_dx * 50 / mousewxscale[0];
+    y = mouse_dy * 50 / mousewxscale[1];
     if (x > 50) x = 50;
     if (x < -50) x = -50;
     if (y > 50) y = 50;
@@ -135,7 +135,7 @@ void mouse_menu(void)
     }
     if (up_pressed() && --mouse_row < 0) mouse_row = mouse_axes + 19;
     if (down_pressed() && ++mouse_row > mouse_axes + 19) mouse_row = 0;
-    if (mouse_delta[0] || mouse_delta[1] || mouse_button) {
+    if (mouse_dx || mouse_dy || mouse_button) {
         if (pointer_x > 590) pointer_x = 590;
         if (pointer_y > 350) pointer_y = 350;
         if (pointer_x < 250) {

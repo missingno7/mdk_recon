@@ -7,7 +7,7 @@
 
 
 #define FREE(p) mem_free(p, "..\\mdksrc\\" __FILE__, __LINE__)
-/* UNRESOLVED: unplaced CONST pool */
+
 void free_enemy(badguy *enemy)
 {
     if (enemy->objlist) FREE(enemy->objlist);
@@ -41,14 +41,14 @@ void alloc_enemy(badguy *enemy)
 
 
 
-#pragma pack(1)
-typedef struct {
-    char name[8];
-    int offset;
-} DirectoryEntry;
-#pragma pack()
-extern char *mto_arena_buffer(void);
-extern int match_name(char *, char *, int);
+#include "overlay.h"
+#include "namedfile.h"
+
+
+
+
+
+
 extern void setup_one_ob(char *, int, badguy *);
 
 
@@ -57,7 +57,7 @@ extern void setup_one_ob(char *, int, badguy *);
 
 void arena_resolve_model(badguy *enemy)
 {
-    char *buf = mto_arena_buffer();
+    byte *buf = mto_arena_buffer();
     int nfirst, count, i;
     int *model;
     DirectoryEntry *entry;
@@ -75,7 +75,7 @@ void arena_resolve_model(badguy *enemy)
     setup_one_ob((char *)(model + 1), *model, enemy);
 }
 /* model_create_box */
-/* UNRESOLVED: unplaced CONST pool, _DATA */
+
 badguy *make_blit_enemy_clone(char *txname, float dx, float dy, float dz)
 {
     badguy *newenemy;
@@ -151,7 +151,7 @@ badguy *make_blit_enemy_clone(char *txname, float dx, float dy, float dz)
     return newenemy;
 }
 /* model_instance_create. Closest PS1 body is make_enemy_clone_orig. */
-/* UNRESOLVED: unplaced CONST pool */
+
 badguy *model_instance_create(badguy *enemy)
 {
     Object *obj;
@@ -192,7 +192,7 @@ badguy *model_instance_create(badguy *enemy)
     }
     return newenemy;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void free_enemy_clone(badguy *enemy)
 {
     int ob;

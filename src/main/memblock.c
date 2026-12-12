@@ -10,7 +10,7 @@
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void MemBlockInit(void)
 {
     int size = memblock.memsizek << 10;
@@ -27,7 +27,7 @@ void MemBlockInit(void)
 
 
 /* Release the backing store as a single allocation. */
-/* UNRESOLVED: unplaced CONST pool */
+
 void MemBlockDone(void)
 {
     mem_free(memblock.game, SOURCE, __LINE__);
@@ -36,7 +36,7 @@ void MemBlockDone(void)
 extern void FatalError(char *);
 
 /* The callers supply the aligned size even with this generic message. */
-/* UNRESOLVED: unplaced CONST pool */
+
 void MemBlockOverflow(int size)
 {
     ShowError(resource_find("OOM"));
@@ -44,7 +44,7 @@ void MemBlockOverflow(int size)
 }
 
 #define ROUND_SIZE(n) (((n) + 7) & ~7)
-/* UNRESOLVED: needs MemBlockOverflow_ */
+
 byte *AllocGame(int size)
 {
     byte *p = memblock.gameend;
@@ -62,7 +62,7 @@ void ResetLevel(void)
     memblock.level = memblock.gameend;
     memblock.levelend = memblock.gameend;
 }
-/* UNRESOLVED: needs MemBlockOverflow_ */
+
 void *mem_alloc(int size)
 {
     byte *p = memblock.levelend;
@@ -72,7 +72,7 @@ void *mem_alloc(int size)
         MemBlockOverflow(size);
     return p;
 }
-/* UNRESOLVED: needs MemBlockOverflow_ */
+
 byte *AllocMto(int size)
 {
     memblock.mto = memblock.levelend;
@@ -86,7 +86,7 @@ byte *AllocMto(int size)
     memblock.cbsp2 = 0;
     return memblock.mto;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 byte *AllocCorridor(int size)
 {
     byte *p;
@@ -112,7 +112,7 @@ void FreeCorridor(byte *p)
     else
         memblock.cbsp2 = 0;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void MemBlockStats(void)
 {
     char msg[100];
