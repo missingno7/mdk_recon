@@ -23,3 +23,17 @@ must be recorded here with justification and review.
 - 2026-12-12 D6: Name provenance classes: `original` (from MAIN.SYM or an embedded path/diagnostic string,
   with crosswalk evidence), `label` (reconstructed by us or external projects), never mixed silently.
   `config/symbols.json` records the class and evidence per symbol.
+- 2026-12-12 D7: Installed reviewed inventory (build/infra/functions_proposed.json → config/functions.json,
+  sha256 6bf041b7…). Changes vs bootstrap: +48 starts, 7 ends changed, runtime library 7,224 → 46,612 bytes
+  (Watcom 11.0 CLIB3R/MATH387R/EMU387 member matches), 97 `asm-candidate` extents (29,077 bytes; frameless raster
+  code with 600-byte stride, carry stepping) excluded from game C pending authorship evidence, 589 unknown bytes.
+  The 103,868-byte extent at 00440BC8 is kept as ONE function: single frame, single return, 6 switch tables
+  explain 23,185/23,187 instructions (script VM interpreter). Review: supervisor, evidence in
+  build/infra/inventory_changes.md (regenerable via tools/funcmap.py). No accepted matches existed.
+- 2026-12-12 D8: `config/symbols.json` seeded with 467 working labels (status `label`, research/labels); labels do
+  not bind relocations in the verifier. Original names from the PS1 crosswalk will be added as status
+  `original-candidate` after review.
+- 2026-12-12 Observation: path-string anchors (tools/tumap.py) appear in near-alphabetical order of file stem
+  across main/ and share/ (abortcon, allocenm, chunks, demo, endlev, fall_3d, …, setupob, soundset, tr_alcmd),
+  suggesting WLINK was given objects in alphabetical order. `traverse.c` at 0041970c and `optd3d.c`/`finish.c` at
+  the end are exceptions to explain. Hypothesis H-LINKORDER; to test with the PS1 file list.

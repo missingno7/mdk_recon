@@ -13,9 +13,13 @@ import libscan
 import omf
 import pe
 import progress
+import probecheck
+import review_inventory
+import tumap
+import xref
 import promote
 import symbols
-from common import CONFIG, INFRA, dump_json, load_json
+from common import CONFIG, INFRA, ROOT, dump_json, load_json
 
 LEAF = 0x421128
 PADDED = 0x4040e0
@@ -43,7 +47,7 @@ class Proof(unittest.TestCase):
 
     def compile(self, text):
         path = self.root / "unit.obj"
-        prof = cc.profile("frame")
+        prof = cc.profile("base")
         rc, log = cc.compile_one(self.source(text),path,**dict(flags=prof["flags"], inst=prof["install"], tool=prof["tool"]))
         self.assertEqual(rc,0,log)
         return compare.object_module(path)
@@ -69,6 +73,77 @@ class Proof(unittest.TestCase):
                 lock["relocs"]["set_sha256"] = "bad"
             with patch.object(pe,"oracle_entry",return_value={"lock":lock}), self.assertRaises(ValueError):
                 pe.load()
+
+    def test_profiles_and_headers(self):
+        self.assertEqual(cc.default_profile(),"base")
+        self.assertEqual(cc.profile()["flags"],"-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi".split())
+        self.assertEqual(cc.profile()["install"],"wc110")
+        self.assertEqual(cc.profile("wc106-frame")["install"],"wc106")
+        config = load_json(CONFIG/"toolchain.json")
+        config["tu_profiles"][TU] = "debug"
+        with patch.object(cc,"load_json",return_value=config):
+            self.assertEqual(cc.default_profile(TU),"debug")
+            self.assertEqual(cc.default_profile("src/main/other.c"),"base")
+        with patch.object(cc,"include_digest",return_value="bad"), self.assertRaises(ValueError):
+            cc.install("wc110")
+
+    def test_switch_prefix_and_nine_probes(self):
+        parts = (ROOT/"research/toolchain/probes.c").read_text().strip().split("\n\n")
+        mod = self.compile(probecheck.grouped_source(parts))
+        at = {k:int(v,16) for k,v in probecheck.PROBES}
+        db = {k:int(v,16) for k,v in probecheck.FIXTURES.items()}
+
+        def results(bindings):
+            rows = compare.Comparison(mod,self.img,self.funcs,bindings,at).reports()
+            return {r["name"]:r["status"] for r in rows}
+
+        self.assertEqual(results({}),{n:"STRICT" if i<4 else "RELOC_NORMALIZED"
+                                     for i,n in enumerate(at)})
+        self.assertEqual(results(db),dict.fromkeys(at,"STRICT"))
+        self.assertEqual(results(dict(db,putByte_=db["putByte_"]+1))["putBuffer_"],"DIFF")
+        self.assertEqual(self.funcs[0x433aec]["leading_table"],16)
+        mod.segments[1].data[0] ^= 1
+        self.assertEqual(results(db)["selectScale_"],"DIFF")
+        mod.segments[1].data[0] ^= 1
+        mod.fixups.pop(0)
+        self.assertEqual(results(db)["selectScale_"],"DIFF")
+        fixture = self.root / "fixture.json"
+        dump_json(fixture,dict(test_only=True, symbols={"_scale":dict(va="00491cc4",status="unproven")}))
+        self.assertEqual(symbols.bindings(self.img,self.funcs,dict(tus={}),fixture),{})
+
+    def test_xref_and_tumap(self):
+        idx = xref.Index()
+        f = idx.describe(0x4240a0)
+        self.assertIn("0040a51c",[r["function"] for r in f["callers"]])
+        self.assertEqual([r["target"] for r in f["callees"]],["00424194","00424224","00431b00"])
+        self.assertEqual(idx.describe(0x403cf8)["paths"][0]["target"],"004931a4")
+        self.assertIn("wb",[r["text"] for r in idx.describe(0x42ebdc)["strings"]])
+        runs = tumap.group(idx)["runs"]
+        self.assertEqual(len({r["path"] for r in runs}),25)
+        self.assertEqual(len([r for r in runs if r["path"]=="src/main/savegame.c"]),2)
+        for run in runs:
+            cursor = run["start"]
+            for f in run["functions"]:
+                self.assertEqual(cursor,f["va"])
+                self.assertTrue(f["refs"])
+                cursor = f["end"]
+            self.assertEqual(cursor,run["end"])
+
+    @unittest.skipUnless(funcmap.PROPOSED.exists() and funcmap.EXPORT.exists(),
+                         "optional scratch inventory review")
+    def test_proposed_inventory(self):
+        idx = xref.Index(True)
+        self.assertEqual(idx.funcs[0x401010]["kind"],"asm-candidate")
+        self.assertFalse(idx.funcs[0x401010]["eligible"])
+        self.assertIn("emu387/386inite",idx.funcs[0x4793d8]["members"])
+        self.assertEqual(idx.funcs[0x48d902]["end"],"0048da19")
+        self.assertGreater(funcmap.validate(idx.img,idx.data)["runtime-library"],45000)
+        result = review_inventory.dispatch(idx)
+        self.assertEqual(result["remaining"],["00452136","00453d57"])
+        self.assertEqual(result["exits"],[])
+        self.assertEqual(len(result["tables"]),6)
+        self.assertEqual(result["external_pointers"],[])
+        self.assertFalse(any(x["at_start"] for x in result["raw_interior_calls"]))
 
     def test_inventory(self):
         data = load_json(funcmap.SNAPSHOT)
@@ -156,12 +231,12 @@ class Proof(unittest.TestCase):
         src = self.source("#define JOIN(x,y) x##y\nvoid idle(void){ JOIN(__as,m) { nop } }")
         self.assertFalse(gate.policy(src))
         with self.assertRaisesRegex(ValueError,"after preprocessing"):
-            gate.rebuild(src,TU,"frame",(self.img,self.funcs,{}),{})
+            gate.rebuild(src,TU,"base",(self.img,self.funcs,{}),{})
 
     def test_ledger_roundtrip_and_peer_protection(self):
         state = dict(version=1,oracle=self.img.name,tus={})
         src = self.source(IDLE)
-        proposal, _ = promote.proposal(state,src,TU,"frame",{"idle_":LEAF})
+        proposal, _ = promote.proposal(state,src,TU,"base",{"idle_":LEAF})
         path = self.root/"recovery.json"
         dump_json(path,proposal)
         with patch.object(symbols,"LEDGER",path):
@@ -175,7 +250,7 @@ class Proof(unittest.TestCase):
                 gate.verify(changed,{TU:src})
         self.source("int idle(void) {return 1;}")
         with self.assertRaises(ValueError):
-            promote.proposal(proposal,src,TU,"frame",{})
+            promote.proposal(proposal,src,TU,"base",{})
         self.assertFalse(state["tus"])
 
 

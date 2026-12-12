@@ -7,9 +7,18 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ASSETS, CONFIG, INFRA, ROOT, SRC, TOOLS_DIR, load_json, sha256_file  # noqa: E402
+from common import ASSETS, CONFIG, INFRA, ROOT, SRC, TOOLS_DIR, load_json, sha256_bytes, sha256_file  # noqa: E402
 
 SCRATCH = INFRA / "cc"
+
+
+def include_digest(directory):
+    """Cover both header search order inputs by path and contents (recursive)."""
+    entries = sorted((p.relative_to(directory).as_posix().lower(), sha256_file(p))
+                     for p in directory.rglob("*") if p.is_file())
+    if not entries:
+        raise ValueError(f"empty include directory {directory}")
+    return sha256_bytes("".join(f"{n} {h}\n" for n,h in entries).encode("utf-8"))
 
 
 def install(name):
@@ -18,11 +27,15 @@ def install(name):
     for rel, want in ent["key_files"].items():
         if sha256_file(base / rel) != want:
             raise ValueError(f"{name}: {rel} hash mismatch")
+    for subdir, digest in ent.get("include_sha256", {}).items():
+        if include_digest(base / subdir) != digest:
+            raise ValueError(f"{name}: {subdir} header tree mismatch")
     return ent, base
 
 
-def default_profile():
-    return load_json(CONFIG / "toolchain.json")["default"]
+def default_profile(tu=""):
+    cfg = load_json(CONFIG / "toolchain.json")
+    return cfg.get("tu_profiles", {}).get(tu, cfg["default"])
 
 
 def profile(name=None):
@@ -32,7 +45,8 @@ def profile(name=None):
 def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as_name=None):
     """Return (returncode, compiler text). `as_name` = relative path to present to the compiler
     (e.g. 'dir\\file.c'); directories are recreated inside the private scratch dir."""
-    prof = profile()
+    tu = "src/" + Path(as_name).as_posix() if as_name else ""
+    prof = profile(default_profile(tu))
     flags = prof["flags"] if flags is None else flags
     tool = tool or prof["tool"]
     ent, base = install(inst or prof["install"])
@@ -79,7 +93,7 @@ def main(argv):
         i = argv.index("--profile")
         name = argv.pop(i + 1)
         argv.pop(i)
-    p = profile(name)
+    p = profile(name or default_profile("src/" + Path(as_name).as_posix() if as_name else ""))
     inst, tool, flags = p["install"], p["tool"], list(p["flags"])
     out = [a for a in argv if a.startswith("-fo=")]
     srcs = [a for a in argv if not a.startswith("-")]

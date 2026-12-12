@@ -11,6 +11,41 @@ from common import BUILD, CONFIG, INFRA, dump_json, load_json, sha256_bytes
 
 SNAPSHOT = CONFIG / "functions.json"
 EXPORT = BUILD / "ghidra/export.csv"
+PROPOSED = INFRA / "functions_proposed.json"
+
+# Manual MDKD3D observations. Labels mark candidates, never permission to
+# substitute assembly for C. Selected from disassembly and xrefs alone.
+EXTRA_ENTRIES = {
+    0x40fc50: "push ebp/esi/edi after terminal jump, 600-stride line loop and shared register restore",
+    0x470cdc: "push ecx/esi/edi/ebp after ret, 360-row loop, symmetric restore and ret",
+    0x485e40: "paragraph-aligned after zeros, VGA register I/O and ret before zero fill",
+}
+RASTER = {
+    0x401010: "frameless x87 pixel remap, 600 stride, shared MDK95 and 3DFX body",
+    0x40f9c0: "frameless floating-point raster, ESP locals, repeated 600 stride",
+    0x40fbb0: "frameless line stepping, 600 stride, register swap and carry",
+    0x40fc50: "frameless remap variant, 600 stride and ADC at 0040fccc",
+    0x4160c0: "frameless clipping against 600 by 360, ESP locals, saved registers",
+    0x416260: "six-register save, fixed-point carry and conditional byte store",
+    0x45d800: "six-register save, carry into source pointer and indexed word lookup",
+    0x45d860: "parallel pixel loop, six-register save and ADC at 0045d883",
+    0x45d8c0: "frameless unrolled word stores and repeated 600 pixel bounds",
+    0x470b40: "seven-register save, unrolled carry stepping and word stores",
+    0x470cdc: "frameless 360-row loop, paired byte loads and stores after 00470b40",
+    0x485e40: "direct VGA port instructions after paragraph fill",
+}
+
+
+def asm_evidence(va):
+    if 0x487c2c <= va < 0x488609:
+        return "packed 55 8b ec copy helpers, unrolled movsd blocks at 00487cab and 00487ed0"
+    if 0x488609 <= va < 0x48d141:
+        return "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
+    if 0x48d141 <= va < 0x48de71:
+        return "segment setup and EBP-sharing helpers, computed transfers to repeated rep movsd tails"
+    if 0x48de71 <= va < 0x48e13c:
+        return "packed display helpers, direct port I/O, interrupt and string instructions"
+    return RASTER.get(va)
 
 
 # Watcom alignment forms from cyberstorm_recon.
@@ -85,6 +120,8 @@ def analyse(img):
     ranges, insns = ghidra(img)
     evidence = defaultdict(set)
     refs, calls = defaultdict(list), defaultdict(list)
+    for va, why in EXTRA_ENTRIES.items():
+        evidence[va].add(why)
     for va in ranges:
         evidence[va].add("ghidra")
     evidence[img.image_base + img.entry_rva].add("entry")
@@ -183,6 +220,18 @@ def analyse(img):
                 pc += n
                 if pc in terminal:
                     break
+    # These parallel copy helpers push an interior address and return to it.
+    # Eight relocated ECX values step through each unrolled string-copy tail.
+    for tail in (0x48d9d5, 0x48de28):
+        targets = {v for site,v in pointers.items() if tail-0xd3 <= site < tail}
+        if set(range(tail,tail+64,8)) <= targets:
+            todo.append(tail)
+    # enterdb resumes after INT3 with a jump over a WVIDEO signature.
+    if "clib3r/enterdb" in lib.get(0x482cc6, ()):
+        todo.extend([0x482cc6,0x482cce])
+    # Ghidra stops at ExitThread. thredwnt still emits two pops and a return.
+    if "clib3r/thredwnt" in lib.get(0x4848c6, ()):
+        todo.append(0x4848c6)
     todo.extend(sorted({pointers[v] for v in tables if v in pointers}))
     descend()
 
@@ -234,7 +283,10 @@ def analyse(img):
         gap_start = a
         while a < b:
             start = a
-            if a in records:
+            if a == 0x479751 and b == 0x4797c0 and a in sites and code.startswith(b"WATCOM C/C++32",a-lo+4):
+                span(a,b,"data-in-code","relocated startup pointer and Watcom runtime banner")
+                a = b
+            elif a in records:
                 while a < b and a in records:
                     a += 1
                 span(start, a, "data-in-code", "256 indexed 16-byte records")
@@ -259,6 +311,11 @@ def analyse(img):
     gap(lo, entries[0])
     for a, bound in zip(entries, entries[1:] + [hi]):
         kind = "import thunk" if a in thunks else "runtime-library" if a in lib else "function"
+        if asm_evidence(a):
+            kind = "asm-candidate"
+            evidence[a].add(asm_evidence(a))
+        if code.startswith(b"\x55\x89\xe5", a-lo) and not a % 4:
+            evidence[a].add("aligned 55 89 e5")
         # A forward edge or later Ghidra body range can bridge an inline
         # switch table. Preserve each owned dword in the function extent.
         reach = max([a] + [x for x,y in ranges.get(a, []) if a <= x < bound])
@@ -271,6 +328,11 @@ def analyse(img):
             if a in thunks:
                 break
             if end < bound and end not in insns:
+                if end == 0x482cc8 and code[end-lo:end-lo+6] == b"WVIDEO" and end+6 in branches:
+                    span(part, end, kind, sorted(evidence[a]), a)
+                    span(end, end+6, "data-in-code", "enterdb jumps over WVIDEO", a)
+                    end = part = end+6
+                    continue
                 # Dead duplicate branches can separate two case bodies.
                 if (end < reach and code[end-lo] in (0xe9,0xeb) and end not in tables):
                     x = next(md.disasm_lite(code[end-lo:end-lo+5], end, 1), None)
@@ -302,7 +364,7 @@ def analyse(img):
         gap(stop, bound)
         # Flag conflicting ranges for review instead of certifying a split.
         conflicts = [hx(x) for x,y in ranges.get(a, []) if x < a or y >= end]
-        eligible = (not conflicts and terminal.get(end) in ("ret", "retf", "jmp")
+        eligible = (kind != "asm-candidate" and not conflicts and terminal.get(end) in ("ret", "retf", "jmp")
                     and bool(evidence[a] & {"call","ghidra","entry","library-public","jmp-iat","reloc-target"}))
         funcs.append(dict(eligible=eligible, **({"range_conflicts":conflicts} if conflicts else {}),
                           va=hx(a), end=hx(stop), code_end=hx(end), size=stop-a,
@@ -325,7 +387,7 @@ def validate(img, data):
         if "owner" in s:
             owner = s["owner"]
             if owner not in owners:
-                if owner != hx(a) or s["kind"] not in ("function","runtime-library","import thunk","asm"):
+                if owner != hx(a) or s["kind"] not in ("function","runtime-library","import thunk","asm","asm-candidate"):
                     raise ValueError("invalid owner")
                 owners[owner] = [s["kind"], hx(b), hx(b)]
             else:
@@ -348,10 +410,31 @@ def validate(img, data):
     return counts
 
 
-def inventory(img):
-    data = load_json(SNAPSHOT)
+def inventory(img, path=SNAPSHOT):
+    data = load_json(path)
     validate(img, data)
-    return {int(f["va"],16): f for f in data["functions"]}
+    funcs = {int(f["va"],16): f for f in data["functions"]}
+    # An unowned preceding table is a separate proof obligation of its reader.
+    # Derive its length and dispatch from the oracle alone, never an object.
+    sites = img.reloc_sites()
+    for span in data["spans"]:
+        if span["kind"] != "data-in-code" or "owner" in span:
+            continue
+        a, b = int(span["va"],16), int(span["end"],16)
+        f = funcs.get(b)
+        if not f or (b-a) % 4:
+            continue
+        end = int(f["code_end"],16)
+        if not all(v in sites and b <= img.u32_va(v) < end for v in range(a,b,4)):
+            continue
+        for site in range(b+3,end-3):
+            if site not in sites or img.u32_va(site) != a:
+                continue
+            op = img.read_va(site-3,3)
+            if op[:2] == b"\xff\x24" and op[2] & 0xc7 == 0x85:
+                f["leading_table"] = b-a
+                break
+    return funcs
 
 
 def main():
@@ -363,6 +446,7 @@ def main():
     print(dict(validate(img, data)))
     print("Ghidra", data["ghidra_entries"], "inventory", len(data["functions"]))
     dump_json(BUILD / "funcs.json", data)
+    dump_json(PROPOSED, data)
     if args.check and data != load_json(SNAPSHOT):
         raise SystemExit("inventory differs, review required")
 

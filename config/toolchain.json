@@ -1,6 +1,6 @@
 {
- "note": "Provisional reproduction profiles only",
- "default": "frame",
+ "note": "D4 reproduction profile for framed C. tu_profiles maps src/dir/file.c to a named profile. debug is experimental.",
+ "default": "base",
  "installs": {
   "wc106": {
    "dir": "watcom-10.6",
@@ -30,10 +30,87 @@
     "LIB386/MATH3R.LIB": "1d3c1c61a53394ef4c3a41a36a740c154f61a51439af50c25f3dfcfa0b67ef39",
     "LIB386/MATH3S.LIB": "a925be8ed51506ea491ae4a6b4d462f4db556422674d5bb8ff5c7566ae908af8"
    }
+  },
+  "wc110": {
+   "dir": "watcom-11.0",
+   "tools": {
+    "wcc386": "binnt/wcc386.exe",
+    "wlink": "binnt/wlink.exe"
+   },
+   "include": [
+    "h",
+    "h/nt"
+   ],
+   "include_sha256": {
+    "h": "7eaf287e3415cfee9e1e4c7e319baf0a8d6caf129ead73ae2aad2de2d80b1938",
+    "h/nt": "f41c75c36b280b8d04fd0990868a2f1b1519dde09585d815687830ea66a7c188"
+   },
+   "runtime": [
+    "lib386/nt/clib3r.lib",
+    "lib386/math387r.lib",
+    "lib386/nt/emu387.lib"
+   ],
+   "libraries": [
+    "lib386/nt/clib3r.lib",
+    "lib386/math387r.lib",
+    "lib386/nt/emu387.lib",
+    "lib386/nt/nt.lib",
+    "lib386/nt/plib3r.lib",
+    "lib386/nt/plibmt3r.lib",
+    "lib386/nt/clib3s.lib",
+    "lib386/math387s.lib",
+    "lib386/math3r.lib"
+   ],
+   "key_files": {
+    "binnt/wcc386.exe": "506dc43c0fb7034e71a309729121ab2d89cebbdce22631a60e2e2f94b1a03e89",
+    "binnt/wccd386.dll": "81460d4c6b5eaf87540eb29225d113dc360977f580b4b3991fb8e1bed441b275",
+    "binnt/wlink.exe": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f",
+    "binnt/wlink.dll": "5b8100fed3e8cab0f673f53e393539226e6d6a021cad8cb6bbbd952432476f52",
+    "binnt/wlink.lnk": "f12e297aab5e7250d94ee5b6c84456611e080f42754e0ce532aca2df54feccec",
+    "binw/wlsystem.lnk": "ec62afd88959102ba5f43efeecdbf3cf1cdb68365b1e41193892762dfa7f1e3c",
+    "lib386/nt/clib3r.lib": "5813fba24ac4c8ca887a0cf9178f4708eaf6d625bd911c6a2da74f664b2796b8",
+    "lib386/math387r.lib": "46e8de11ed4b5deed7fec50b2a983f3ea8761dfcea11ddbbf7f2d06895a4cd1e",
+    "lib386/nt/emu387.lib": "34961dd145715a1a4bbb89d68f91c8986fd7a210e1917a598925f3e7fbbd92e4",
+    "lib386/nt/nt.lib": "5e8b8db11358620cedcd08a7fee60bf973414ddca8d356dda7f89a070abd0f65",
+    "lib386/nt/plib3r.lib": "9b48f1f52de01e4fa2e6b7006e681b5d506df7ddfa48e5f8dcbaedeae0208c56",
+    "lib386/nt/plibmt3r.lib": "1749e53d440fd3b0bb849c9a910a8caf51486bd855b5272267f035c9520c0ef4",
+    "lib386/nt/clib3s.lib": "887f6520a51e41a0a94812d313b55b293e1b857c9cd63a72091ef30150763387",
+    "lib386/math387s.lib": "f04e0bdb2d4fd42557997e7e14efb2a5c040c8035600b805172ad0a36ed478fa",
+    "lib386/math3r.lib": "72f37fb495046d62e7226afe07ea854097fb694bb8c54395f32fe8a1e1ad9fc0"
+   }
   }
  },
  "profiles": {
-  "reg": {
+  "base": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi"
+   ]
+  },
+  "debug": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-d2",
+    "-of+",
+    "-fpi",
+    "-od"
+   ]
+  },
+  "wc106-reg": {
    "install": "wc106",
    "tool": "wcc386",
    "flags": [
@@ -47,7 +124,7 @@
     "-otexan"
    ]
   },
-  "stack": {
+  "wc106-stack": {
    "install": "wc106",
    "tool": "wcc386",
    "flags": [
@@ -61,7 +138,7 @@
     "-otexan"
    ]
   },
-  "frame": {
+  "wc106-frame": {
    "install": "wc106",
    "tool": "wcc386",
    "flags": [
@@ -76,5 +153,6 @@
     "-of+"
    ]
   }
- }
+ },
+ "tu_profiles": {}
 }

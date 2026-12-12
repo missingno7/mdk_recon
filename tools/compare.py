@@ -142,6 +142,11 @@ class Comparison:
                 return self.data_bases[d]+off
             return None
         for name, si, lo, hi in self.extents:
+            if si == d and (si, lo) == origin and off < lo:
+                va = self.placed[name]
+                prefix = self.funcs.get(va, {}).get("leading_table", 0)
+                if lo == prefix:
+                    return va + off-lo
             if si == d and lo <= off < hi:
                 # Interior pointers are only established within this extent.
                 if (si, lo) != origin and off != lo:
@@ -151,7 +156,7 @@ class Comparison:
                     return va + off-lo
         return None
 
-    def evaluate(self, si, lo, hi, va):
+    def evaluate(self, si, lo, hi, va, public=None):
         seg = self.m.segments[si]
         got = bytearray(seg.data[lo:hi])
         want = self.img.read_va(va, hi-lo)
@@ -173,7 +178,7 @@ class Comparison:
             site = va+i
             if not f.self_rel:
                 absolute.add(site)
-            target = self.resolve(f, struct.unpack_from("<I",got,i)[0], (si,lo))
+            target = self.resolve(f, struct.unpack_from("<I",got,i)[0], (si,lo if public is None else public))
             label = self.m.target_name(f)
             if target is None:
                 missing.append(f"{site:08x} {label}")
@@ -204,8 +209,16 @@ class Comparison:
                     row["problems"].append(f"extent {hi-lo} != {entry['size']}")
                 if not entry["eligible"]:
                     row["problems"].append("boundary needs review")
+                prefix = entry.get("leading_table",0)
+                if prefix:
+                    # Only handle an entire leading CODE prefix of the first public.
+                    # Never trim the preceding public or infer the table from it.
+                    if lo != prefix or any(s == si and o < lo for _,s,o,_ in self.extents):
+                        row["problems"].append("missing or ambiguous leading switch table")
+                    row["leading_table"] = prefix
                 if not row["problems"]:
-                    row.update(self.evaluate(si,lo,hi,va))
+                    row.update(self.evaluate(si,lo-prefix,hi,va-prefix,public=lo))
+                    row["diff_base"] = va-prefix
                 else:
                     row.update(want=self.img.read_va(va,entry["size"]), got=bytes(self.m.segments[si].data[lo:hi]))
             yield row
@@ -242,7 +255,7 @@ def display(rows, diff=False):
         for site, label, target in r["resolved"]:
             print(f"  {site:08x} {label} -> {target:08x}")
         if diff and r["status"] != "STRICT" and "want" in r:
-            show.diff(r["want"], r["got"], r["va"])
+            show.diff(r["want"], r["got"], r.get("diff_base",r["va"]))
     return 0 if rows and all(r["status"] == "STRICT" for r in rows) else 1
 
 

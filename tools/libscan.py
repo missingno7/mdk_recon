@@ -11,9 +11,11 @@ Hits are library-identity evidence, not proof of targets.
     python tools/libscan.py [--oracle O] --symbols LIB...        write build/infra/libsyms/O.json (unique exact+sites)
 """
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import symbols
 import omf  # noqa: E402
 import pe as pemod  # noqa: E402
 from common import INFRA, dump_json
@@ -75,8 +77,10 @@ def scan(img, libs):
     sites = {v - tva for v in img.reloc_sites() if tva <= v < tva + len(code)}
     out = []
     short = []
+    modules = {}
     for lib in libs:
         for m in omf.load(lib):
+            modules[str(lib),m.name] = m
             for si, seg in enumerate(m.segments):
                 if not seg or seg.cls.upper() != "CODE" or seg.size == 0:
                     continue
@@ -89,10 +93,11 @@ def scan(img, libs):
                     continue
                 for base in hits:
                     out.append(_hit(lib, m, si, seg, fx, base, sites, tva))
-    known = {}
+    known = defaultdict(set)
     for r in out:
         if r["class"] == "exact+sites":
-            known.update(r["public_vas"])
+            for name, va in r["public_vas"].items():
+                known[name].add(va)
     changed = True
     while changed:
         changed = False
@@ -111,7 +116,8 @@ def scan(img, libs):
                     disp = 0 if f.target[0] & 4 else f.disp
                     field = int.from_bytes(code[base + f.off:base + f.off + 4], "little")
                     dest = (tva + base + f.off + 4 + field) & 0xFFFFFFFF
-                    if name not in known or known[name] + disp != dest:
+                    add = int.from_bytes(pat[f.off:f.off+4],"little")
+                    if known.get(name) != {(dest-disp-add) & 0xffffffff}:
                         ok = False
                         break
                 if ok and any(f.seg == si and f.self_rel for f in m.fixups):
@@ -121,10 +127,115 @@ def scan(img, libs):
                 r["short"] = True
                 out.append(r)
                 if r["class"] == "exact+sites":
-                    known.update(r["public_vas"])
+                    for name, va in r["public_vas"].items():
+                        known[name].add(va)
                 short.remove(item)
                 changed = True
+    supplement(img, modules, out, code, sites, tva)
     return out
+
+
+def supplement(img, modules, out, code, sites, tva):
+    """Corroborate small modules inside holes between long CODE signatures."""
+    anchors, incoming, occupied = defaultdict(set), defaultdict(set), set()
+    for hit in out:
+        if hit["class"] != "exact+sites":
+            continue
+        a = hit["va"]
+        occupied.update(range(a, a+hit["size"]))
+        if hit.get("short"):
+            continue
+        for name, va in hit["public_vas"].items():
+            anchors[name].add(va)
+        mod = modules[hit["lib"], hit["module"]]
+        for f in mod.fixups:
+            if mod.segments[f.seg].name != hit["seg"] or f.target[0] & 3 != 2 or f.size() != 4:
+                continue
+            field = int.from_bytes(mod.segments[f.seg].data[f.off:f.off+4],"little")
+            dest = img.u32_va(a+f.off) + (a+f.off+4 if f.self_rel else 0)
+            incoming[(dest-field-f.disp) & 0xffffffff].add(mod.target_name(f))
+    if not occupied:
+        return
+    max_end = max(occupied)+1
+    # Avoid scanning large stretches between unrelated anchors.
+    holes = [a for a in range(min(occupied)+1,max_end) if a not in occupied and a-1 in occupied]
+    holes = sorted({v for a in holes for v in range(a,min(max_end,a+64)) if v not in occupied})
+    reloc = img.reloc_sites()
+    data = img.section("DGROUP")
+    start = img.image_base + data.rva
+    # XI and YI records each contain two priority bytes and a relocated pointer.
+    priority_one = {img.u32_va(v):v for v in reloc
+                    if start+2 <= v < start+data.filesize-3 and img.read_va(v-2,2)==b"\x00\x01"}
+    code_refs = defaultdict(set)
+    for v in reloc:
+        if start <= v < start + data.filesize-3:
+            code_refs[img.u32_va(v)].add(v)
+    for (lib, _), mod in modules.items():
+        for si, seg in enumerate(mod.segments):
+            if not seg or seg.cls != "CODE" or not 0 < seg.size <= 64:
+                continue
+            pat, mask, fx = masked_pattern(mod,si)
+            names = [(n,o) for n,i,o,_ in mod.publics if i==si]
+            if any(r["module"]==mod.name and r["lib"]==lib for r in out):
+                continue
+            correlated = []
+            for a in holes:
+                if a+seg.size-1 in occupied or a+seg.size > max_end:
+                    continue
+                reason = None
+                if any(n in incoming.get(a+o,()) for n,o in names):
+                    reason = "incoming library fixup"
+                if mod.name == "386inite" and a in priority_one and a+1 in priority_one:
+                    reason = "XI/YI priority 1, sites %08x and %08x" % (priority_one[a],priority_one[a+1])
+                # The single RET in each of these CLIB members is far too
+                # common alone. Also require the complete companion _DATA
+                # record including every relocated pointer to that RET.
+                if mod.name in ("crwdata","save8087") and a in code_refs and seg.size == 1:
+                    ds = next((k for k,s in enumerate(mod.segments) if s and s.name=="_DATA"),None)
+                    if ds is None:
+                        continue
+                    raw, fixed, refs = masked_pattern(mod,ds)
+                    if not refs or any(rel or size!=4 for _,size,rel in refs):
+                        continue
+                    for site in sorted(code_refs[a]):
+                        base_data = site - min(o for o,_,_ in refs)
+                        if (not all(mod.segments[ds].covered)
+                                or not all(base_data+o in code_refs[a] for o,_,_ in refs)):
+                            continue
+                        if any(base_data+k in reloc or img.read_va(base_data+k,1)[0]!=raw[k]
+                               for k,keep in enumerate(fixed) if keep):
+                            continue
+                        reason = f"complete {len(raw)}-byte _DATA signature at {base_data:08x}"
+                if not reason and sum(mask)<1:
+                    continue
+                base = a-tva
+                if any(keep and pat[k]!=code[base+k] for k,keep in enumerate(mask)):
+                    continue
+                if any(x in occupied for x in range(a,a+seg.size)):
+                    continue
+                r = _hit(lib,mod,si,seg,fx,base,sites,tva)
+                if r["class"] != "exact+sites":
+                    continue
+                conflict = False
+                for f in mod.fixups:
+                    if f.seg != si or f.target[0]&3 != 2 or f.size()!=4:
+                        continue
+                    dest = img.u32_va(a+f.off) + (a+f.off+4 if f.self_rel else 0)
+                    dest -= f.disp + int.from_bytes(pat[f.off:f.off+4],"little")
+                    if mod.target_name(f).startswith("__imp_"):
+                        if symbols.import_va(img, mod.target_name(f)) != (dest & 0xffffffff):
+                            conflict = True
+                    if anchors.get(mod.target_name(f)) == {dest & 0xffffffff}:
+                        reason = "outgoing library fixup"
+                if conflict:
+                    continue
+                if not reason and sum(mask)>=7 and len(fx)>=1:
+                    reason = "short signature in runtime gap"
+                if reason:
+                    r.update(short=True, corroboration=reason)
+                    correlated.append(r)
+            if len(correlated)==1:
+                out.extend(correlated)
 
 
 def _hit(lib, m, si, seg, fx, base, sites, tva):

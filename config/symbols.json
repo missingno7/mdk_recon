@@ -1,0 +1,2807 @@
+{
+  "oracle": "mdkd3d",
+  "symbols": {
+    "damp_sprite_draw": {
+      "va": "00401464",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:109)"
+    },
+    "rle_draw_hotspot": {
+      "va": "004014c8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:111)"
+    },
+    "damp_sprite_draw_d3d": {
+      "va": "00401638",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:110)"
+    },
+    "rand_below": {
+      "va": "00402b24",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:260 | tools/python/script_opcodes.json:993 | tools/python/script_opcodes.json:1015 | tools/python/script_opcodes.json:2188 | tools/python/script_opcodes.json:2221 | tools/python/script_opcodes.json:6604); alternatives=rand_n,random"
+    },
+    "sound_stop": {
+      "va": "00402d5c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2057 | docs/sound.md:76)"
+    },
+    "sound_is_playing": {
+      "va": "00402d98",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:183 | tools/python/script_opcodes.json:6029)"
+    },
+    "sound_play_3d": {
+      "va": "00402db0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:184 | docs/scripts/notes_part2.md:255 | tools/python/script_opcodes.json:2054 | tools/python/script_opcodes.json:2539)"
+    },
+    "sound_restart_3d": {
+      "va": "00402ed8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2055)"
+    },
+    "sound_play_2d": {
+      "va": "00402f08",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2058)"
+    },
+    "sound_play_2d_ex": {
+      "va": "00402fd8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:185 | tools/python/script_opcodes.json:2059 | docs/engine.md:511 | docs/sound.md:72)"
+    },
+    "sound_find_voice": {
+      "va": "004032a8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:183 | tools/python/script_opcodes.json:2056 | docs/sound.md:77)"
+    },
+    "snd_load": {
+      "va": "00403a7c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/sound.md:14)"
+    },
+    "sound_find": {
+      "va": "00403c38",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:183 | docs/scripts/notes_part2.md:254 | tools/python/script_opcodes.json:2053 | tools/python/script_opcodes.json:2538 | tools/python/script_opcodes.json:6028); alternatives=snd_find"
+    },
+    "arena_resolve_model": {
+      "va": "004040e8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:137)"
+    },
+    "model_create_box": {
+      "va": "00404188",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (docs/scripts/notes_part2.md:245 | tools/ghidra/names.txt:142 | tools/python/script_opcodes.json:3982 | docs/scripts.md:133 | game/scripts/script_runtime.gd:1048)"
+    },
+    "model_instance_create": {
+      "va": "00404374",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:246 | tools/ghidra/names.txt:141 | tools/python/script_opcodes.json:585 | tools/python/script_opcodes.json:1323)"
+    },
+    "bni_load": {
+      "va": "00404578",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:29)"
+    },
+    "effect_alloc": {
+      "va": "00405138",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3132)"
+    },
+    "effect_free": {
+      "va": "00405250",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3044)"
+    },
+    "effect_spark": {
+      "va": "004052d4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1002 | docs/engine.md:1004); alternatives=effect_init_b"
+    },
+    "spawn_effect_a": {
+      "va": "00406434",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3131)"
+    },
+    "effect_attach": {
+      "va": "004067b8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3045)"
+    },
+    "spawn_particle": {
+      "va": "00406b3c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3258)"
+    },
+    "input_read_axes": {
+      "va": "00408334",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:93 | docs/gameplay.md:172 | docs/gameplay.md:684 | docs/gameplay.md:1108 | game/scripts/snowboard.gd:17 | tests/board_steer_test.gd:2)"
+    },
+    "bsp_sweep_box": {
+      "va": "004093e0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:119 | docs/bsp.md:81)"
+    },
+    "bsp_sweep_node": {
+      "va": "00409680",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node"
+    },
+    "bsp_leaf_tri_test": {
+      "va": "00409c40",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:121)"
+    },
+    "plane_pushout": {
+      "va": "00409cec",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:122)"
+    },
+    "plane_pushout_xy": {
+      "va": "00409d6c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:123)"
+    },
+    "debug_error": {
+      "va": "0040a2d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:15); alternatives=debug_log,fatal_error"
+    },
+    "fatal_open_error": {
+      "va": "0040a394",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:16)"
+    },
+    "fatal_read_error": {
+      "va": "0040a404",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:17)"
+    },
+    "tri_group_set_state": {
+      "va": "0040c694",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:226 | tools/python/script_opcodes.json:2305 | tools/python/script_opcodes.json:4240 | tools/python/script_opcodes.json:4992)"
+    },
+    "tri_group_set_texture": {
+      "va": "0040c7e8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:225 | tools/python/script_opcodes.json:3414)"
+    },
+    "shatter_group": {
+      "va": "0040c828",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1183 | docs/scripts.md:140 | game/scripts/debris.gd:1 | docs/engine.md:1187); alternatives=light_triangle_group"
+    },
+    "tri_group_hit": {
+      "va": "0040d560",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:257 | tools/python/script_opcodes.json:2335)"
+    },
+    "model_draw_parts": {
+      "va": "0040dca0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:147)"
+    },
+    "model_draw_triangle": {
+      "va": "0040e770",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:148)"
+    },
+    "fan_find": {
+      "va": "00413a10",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:223)"
+    },
+    "fan_alloc": {
+      "va": "00413a48",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:222)"
+    },
+    "fan_create": {
+      "va": "00413a94",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:826 | game/scripts/fans.gd:2 | game/scripts/fans.gd:54); alternatives=fan_create_at_hotspot"
+    },
+    "fan_create_box": {
+      "va": "00413ba0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:217 | tools/python/script_opcodes.json:3523)"
+    },
+    "updraft_query": {
+      "va": "00413c24",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:125 | docs/engine.md:831 | game/scripts/fans.gd:2)"
+    },
+    "conveyor_push": {
+      "va": "00413c80",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:124)"
+    },
+    "fan_remove": {
+      "va": "00413fa0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:218 | tools/python/script_opcodes.json:3468 | game/scripts/fans.gd:75)"
+    },
+    "fan_set_strength": {
+      "va": "00414070",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:220 | tools/python/script_opcodes.json:3550)"
+    },
+    "fan_set_enabled": {
+      "va": "004140e4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:219 | tools/python/script_opcodes.json:4849); alternatives=fan_enable"
+    },
+    "conveyor_create": {
+      "va": "00414110",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:221 | tools/python/script_opcodes.json:3597)"
+    },
+    "conveyor_remove": {
+      "va": "00414210",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (tools/python/script_opcodes.json:3616)"
+    },
+    "conveyor_set_speed": {
+      "va": "0041421c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (tools/python/script_opcodes.json:3643)"
+    },
+    "resource_find": {
+      "va": "00415620",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:256 | tools/python/script_opcodes.json:6467)"
+    },
+    "rle_blit": {
+      "va": "00416358",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:112)"
+    },
+    "screen_flash_white": {
+      "va": "0041738c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:254 | tools/python/script_opcodes.json:2653)"
+    },
+    "distance3d": {
+      "va": "00417450",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:179 | tools/python/script_opcodes.json:122 | tools/python/script_opcodes.json:887); alternatives=dist3d,distance"
+    },
+    "distance_sq": {
+      "va": "00417480",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:236); alternatives=dist_sq"
+    },
+    "dist2d": {
+      "va": "004174ac",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:224 | tools/python/script_opcodes.json:1160 | tools/python/script_opcodes.json:2369 | tools/python/script_opcodes.json:2458 | tools/python/script_opcodes.json:2982 | tools/python/script_opcodes.json:4799)"
+    },
+    "camera_update": {
+      "va": "004174d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108)"
+    },
+    "camera_clearance": {
+      "va": "00417ee8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:129 | docs/gameplay.md:2810 | game/follow_camera.gd:22)"
+    },
+    "arena_build_drawlist": {
+      "va": "004185f0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:130 | docs/engine.md:404 | docs/engine.md:880 | docs/gameplay.md:170 | game/objects/mdk_object.gd:470)"
+    },
+    "arena_activate": {
+      "va": "004194e4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:48)"
+    },
+    "arena_switch": {
+      "va": "0041970c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:45)"
+    },
+    "arena_load_step": {
+      "va": "0041983c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:46)"
+    },
+    "arena_find": {
+      "va": "00419c54",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:251 | tools/python/script_opcodes.json:2651 | tools/python/script_opcodes.json:4353)"
+    },
+    "arena_load": {
+      "va": "00419d00",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:343 | game/scripts/script_runtime.gd:349 | game/scripts/script_runtime.gd:371 | tests/door_arena_test.gd:5); alternatives=arena_load_begin"
+    },
+    "arena_clear": {
+      "va": "00419f78",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:350)"
+    },
+    "bspshow": {
+      "va": "0041a11c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:349 | game/scripts/script_runtime.gd:342); alternatives=arena_show"
+    },
+    "arena_show_by_name": {
+      "va": "0041a1ac",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:252 | tools/python/script_opcodes.json:2353)"
+    },
+    "arena_find_by_name": {
+      "va": "0041a244",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:250 | tools/python/script_opcodes.json:3696 | tools/python/script_opcodes.json:5729)"
+    },
+    "arena_set_neighbour": {
+      "va": "0041a2d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:253 | tools/python/script_opcodes.json:5728 | docs/engine.md:357 | docs/engine.md:371 | game/scripts/script_runtime.gd:362)"
+    },
+    "level_load_sounds": {
+      "va": "0041accc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:27)"
+    },
+    "level_load": {
+      "va": "0041b0c0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:25 | docs/engine.md:1144 | docs/formats.md:276 | docs/gameplay.md:420 | docs/gameplay.md:1234 | game/hud/loading_screen.gd:1 | mdk/formats/mdk_dti.gd:12)"
+    },
+    "arena_name": {
+      "va": "0041c550",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)"
+    },
+    "damp_platform_floor": {
+      "va": "0041d2c4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:104 | tools/python/script_opcodes.json:2652 | docs/engine.md:592 | game/kurt/kurt.gd:715 | game/objects/mdk_object.gd:524 | game/scripts/script_runtime.gd:1830)"
+    },
+    "game_frame": {
+      "va": "0041d4d8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:88)"
+    },
+    "spark_burst": {
+      "va": "0041e8f4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1059 | docs/engine.md:1061)"
+    },
+    "bsp_segment_hit": {
+      "va": "00421680",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:228 | tools/python/script_opcodes.json:970 | tools/python/script_opcodes.json:2754 | tools/python/script_opcodes.json:2891 | tools/python/script_opcodes.json:4192)"
+    },
+    "bsp_segment_hit2": {
+      "va": "00421708",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (tools/python/script_opcodes.json:6137)"
+    },
+    "arena_parse_world": {
+      "va": "00422900",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:49)"
+    },
+    "loading_progress": {
+      "va": "00422bbc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:30)"
+    },
+    "texture_archive_register": {
+      "va": "00422c00",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:52)"
+    },
+    "mti_load": {
+      "va": "00422edc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:28)"
+    },
+    "arena_register_textures": {
+      "va": "00423284",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:51)"
+    },
+    "mto_open": {
+      "va": "004232bc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:39)"
+    },
+    "mto_alloc_arena_buffer": {
+      "va": "00423380",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:40)"
+    },
+    "mto_close": {
+      "va": "00423420",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:41)"
+    },
+    "mto_begin_arena": {
+      "va": "00423448",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:42)"
+    },
+    "mto_load_arena_chunk": {
+      "va": "00423540",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:43)"
+    },
+    "mto_arena_buffer": {
+      "va": "004235b4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:44)"
+    },
+    "file_open": {
+      "va": "00423d70",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:20)"
+    },
+    "mem_free": {
+      "va": "00424de0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:14)"
+    },
+    "mem_alloc": {
+      "va": "004251b4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:13)"
+    },
+    "hud_queue_message": {
+      "va": "00425400",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:255 | tools/python/script_opcodes.json:6466)"
+    },
+    "texture_set_frame": {
+      "va": "0042d9c0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/animated_textures.md:68); alternatives=anim_texture_set_frame"
+    },
+    "file_load_whole": {
+      "va": "0042e4ec",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:21)"
+    },
+    "file_load_whole_with_size": {
+      "va": "0042e578",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:22)"
+    },
+    "model_parse": {
+      "va": "00430cf0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:138)"
+    },
+    "cmi_load_model_table": {
+      "va": "00430fc8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:139)"
+    },
+    "arena_register_sounds": {
+      "va": "004310cc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:151)"
+    },
+    "timer_reset": {
+      "va": "0043a120",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:77)"
+    },
+    "timer_frame": {
+      "va": "0043a158",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:78)"
+    },
+    "timer_update": {
+      "va": "0043a2c0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:79)"
+    },
+    "timer_compute": {
+      "va": "0043a3b8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:80)"
+    },
+    "object_anim_update": {
+      "va": "0043a89c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:143)"
+    },
+    "anim_step_frames": {
+      "va": "0043ab70",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:144 | docs/engine.md:948 | game/objects/mdk_object.gd:47 | game/objects/mdk_object.gd:372 | mdk/formats/mdk_model_animation.gd:11 | tests/root_motion_test.gd:3)"
+    },
+    "anim_apply_matrix_track": {
+      "va": "0043af28",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)"
+    },
+    "object_init": {
+      "va": "0043bc20",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:240 | tools/python/script_opcodes.json:586 | tools/python/script_opcodes.json:1324)"
+    },
+    "spline_eval": {
+      "va": "0043c0f8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:174 | tools/python/script_opcodes.json:58 | game/scripts/object_motion.gd:133); alternatives=path_eval_spline"
+    },
+    "path_apply": {
+      "va": "0043c794",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:174 | tools/python/script_opcodes.json:59)"
+    },
+    "object_change_arena": {
+      "va": "0043ca00",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:212 | tools/python/script_opcodes.json:3699)"
+    },
+    "explosion_spawn": {
+      "va": "0043cb2c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:227 | tools/python/script_opcodes.json:4334 | tools/python/script_opcodes.json:4514 | docs/engine.md:1167)"
+    },
+    "object_explode": {
+      "va": "0043d224",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1094)"
+    },
+    "object_kill": {
+      "va": "0043d670",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:657 | docs/scripts/notes_part1.md:140 | docs/scripts/notes_part1.md:175 | game/scripts/script_runtime.gd:1112); alternatives=object_die"
+    },
+    "object_free": {
+      "va": "0043d7bc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:241 | tools/python/script_opcodes.json:2601)"
+    },
+    "cmi_model_directory": {
+      "va": "0043d93c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:140)"
+    },
+    "cmi_find_arena_script": {
+      "va": "0043da80",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:53)"
+    },
+    "vertices_bbox": {
+      "va": "0043f284",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:146)"
+    },
+    "atan2_deg": {
+      "va": "00440220",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:222 | docs/scripts/notes_part3.md:233 | tools/python/script_opcodes.json:1289 | tools/python/script_opcodes.json:1356 | tools/python/script_opcodes.json:2370 | tools/python/script_opcodes.json:2459 | tools/python/script_opcodes.json:2498 | tools/python/script_opcodes.json:2983 | tools/python/script_opcodes.json:4955 | tools/python/script_opcodes.json:5501 | tools/python/script_opcodes.json:5851 | tools/python/script_opcodes.json:6061 | tools/python/script_opcodes.json:6095 | tools/python/script_opcodes.json:6440)"
+    },
+    "sincos_deg": {
+      "va": "00440288",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (docs/scripts/notes_part1.md:179 | docs/scripts/notes_part3.md:234 | tools/ghidra/names.txt:97 | tools/python/script_opcodes.json:124 | tools/python/script_opcodes.json:791 | tools/python/script_opcodes.json:889 | tools/python/script_opcodes.json:1822 | tools/python/script_opcodes.json:1850 | tools/python/script_opcodes.json:2497 | tools/python/script_opcodes.json:2690 | tools/python/script_opcodes.json:4282 | tools/python/script_opcodes.json:4767 | tools/python/script_opcodes.json:5188 | tools/python/script_opcodes.json:5749 | tools/python/script_opcodes.json:6094 | tools/python/script_opcodes.json:6488 | docs/scripts/notes_part2.md:120)"
+    },
+    "gosub_stack_error": {
+      "va": "00440300",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:169 | docs/scripts/notes_part2.md:221 | tools/python/script_opcodes.json:767 | tools/python/script_opcodes.json:942 | tools/python/script_opcodes.json:971 | tools/python/script_opcodes.json:1047 | tools/python/script_opcodes.json:1163 | tools/python/script_opcodes.json:1358 | tools/python/script_opcodes.json:1492 | tools/python/script_opcodes.json:1596 | tools/python/script_opcodes.json:1631 | tools/python/script_opcodes.json:2222 | tools/python/script_opcodes.json:2263 | tools/python/script_opcodes.json:2437 | tools/python/script_opcodes.json:2572 | tools/python/script_opcodes.json:4166 | tools/python/script_opcodes.json:4193 | tools/python/script_opcodes.json:4655 | tools/python/script_opcodes.json:4719 | tools/python/script_opcodes.json:4801 | tools/python/script_opcodes.json:4886 | tools/python/script_opcodes.json:5063 | tools/python/script_opcodes.json:5679 | tools/python/script_opcodes.json:5776 | tools/python/script_opcodes.json:5912 | tools/python/script_opcodes.json:6063 | tools/python/script_opcodes.json:6188 | tools/python/script_opcodes.json:6227 | tools/python/script_opcodes.json:6605 | tools/python/script_opcodes.json:6622); alternatives=gosub_error"
+    },
+    "command_objects": {
+      "va": "00440384",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:120 | docs/engine.md:262 | game/scripts/script_runtime.gd:2004)"
+    },
+    "command_object": {
+      "va": "004405d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:121)"
+    },
+    "script_var_ptr": {
+      "va": "00440944",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:170 | tools/python/script_opcodes.json:1067 | tools/python/script_opcodes.json:1087 | tools/python/script_opcodes.json:1107 | tools/python/script_opcodes.json:1127 | tools/python/script_opcodes.json:1183 | tools/python/script_opcodes.json:1251 | tools/python/script_opcodes.json:1870 | tools/python/script_opcodes.json:2103 | tools/python/script_opcodes.json:3841 | docs/scripts/notes_part3.md:43); alternatives=script_var_ref,var_ptr"
+    },
+    "flags_ptr": {
+      "va": "00440a34",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:220 | tools/python/script_opcodes.json:1515 | tools/python/script_opcodes.json:1538 | tools/python/script_opcodes.json:1561 | tools/python/script_opcodes.json:1595 | tools/python/script_opcodes.json:1630)"
+    },
+    "arena_find_animation": {
+      "va": "00440adc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:136 | tools/python/script_opcodes.json:83 | tools/python/script_opcodes.json:1275 | tools/python/script_opcodes.json:3727 | game/scripts/script_runtime.gd:2125)"
+    },
+    "resolve_anim_ref": {
+      "va": "00440b88",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:171); alternatives=anim_ref_resolve,resolve_anim"
+    },
+    "script_run": {
+      "va": "00440bc8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:49 | docs/scripts.md:4 | docs/scripts/notes_part1.md:3 | docs/scripts/notes_part1.md:23 | tools/ghidra/SplitScriptOpcodes.java:1 | docs/scripts/notes_part1.md:25)"
+    },
+    "plan_move": {
+      "va": "0045a1dc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:180 | tools/python/script_opcodes.json:890 | docs/engine.md:182 | game/scripts/object_motion.gd:343); alternatives=move_start,plan_path"
+    },
+    "blow_off_parts_if_detail": {
+      "va": "0045c498",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (tools/python/script_opcodes.json:3071)"
+    },
+    "blow_off_parts": {
+      "va": "0045c510",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:181 | tools/python/script_opcodes.json:3070)"
+    },
+    "run_hit_script": {
+      "va": "0045c9a0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:258 | tools/python/script_opcodes.json:2336)"
+    },
+    "enemy_type_find": {
+      "va": "0045ca88",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:207 | tools/python/script_opcodes.json:1967 | tools/python/script_opcodes.json:2691 | tools/python/script_opcodes.json:3697 | tools/python/script_opcodes.json:3869 | tools/python/script_opcodes.json:4052 | tools/python/script_opcodes.json:4540 | tools/python/script_opcodes.json:5286 | tools/python/script_opcodes.json:5956)"
+    },
+    "enemy_max_instance": {
+      "va": "0045cb04",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:208 | tools/python/script_opcodes.json:1968 | tools/python/script_opcodes.json:2692 | tools/python/script_opcodes.json:3870 | tools/python/script_opcodes.json:4053 | tools/python/script_opcodes.json:4541 | tools/python/script_opcodes.json:5287 | tools/python/script_opcodes.json:5957)"
+    },
+    "find_connector": {
+      "va": "0045cb88",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:211 | tools/python/script_opcodes.json:3698)"
+    },
+    "spawn_box_object": {
+      "va": "0045cca8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:244 | tools/python/script_opcodes.json:3981); alternatives=box_object_spawn,spawn_box"
+    },
+    "object_spawn": {
+      "va": "0045cdec",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:463 | docs/gameplay.md:1154); alternatives=enemy_spawn"
+    },
+    "touch_damage": {
+      "va": "0045cf60",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts.md:102 | game/scripts/script_runtime.gd:1869); alternatives=collide_damage"
+    },
+    "special_130": {
+      "va": "0045d140",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1237 | docs/script_opcodes.md:138 | docs/scripts.md:138 | game/scripts/script_runtime.gd:812)"
+    },
+    "solve_quadratic": {
+      "va": "0045d6d4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:234 | tools/python/script_opcodes.json:4826)"
+    },
+    "local_to_world": {
+      "va": "0045d770",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:238 | tools/python/script_opcodes.json:3980); alternatives=obj_local_to_world"
+    },
+    "angle_to": {
+      "va": "0045da40",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:179 | tools/python/script_opcodes.json:123 | tools/python/script_opcodes.json:888)"
+    },
+    "compare_values": {
+      "va": "0045da90",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:178 | tools/python/script_opcodes.json:4390 | tools/python/script_opcodes.json:4428 | docs/scripts/notes_part2.md:52 | docs/scripts/notes_part3.md:30); alternatives=cond_test,script_compare"
+    },
+    "find_cover_spot": {
+      "va": "0045dbac",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969)"
+    },
+    "find_advance_spot": {
+      "va": "0045dfac",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:231 | tools/python/script_opcodes.json:5062)"
+    },
+    "find_model_part": {
+      "va": "0045edf4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:237)"
+    },
+    "model_find_part": {
+      "va": "0045ee40",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:243 | tools/python/script_opcodes.json:5355)"
+    },
+    "bbox_scale": {
+      "va": "0045ee88",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:250 | tools/python/script_opcodes.json:2569)"
+    },
+    "parts_overlap": {
+      "va": "0045ef08",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:252 | tools/python/script_opcodes.json:2571)"
+    },
+    "bbox_overlap": {
+      "va": "0045fba8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:251 | tools/python/script_opcodes.json:2570)"
+    },
+    "object_alloc": {
+      "va": "0045fd4c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:239 | tools/python/script_opcodes.json:584 | tools/python/script_opcodes.json:1322)"
+    },
+    "probe_wall": {
+      "va": "004603d4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:237 | tools/python/script_opcodes.json:2753 | tools/python/script_opcodes.json:5854)"
+    },
+    "probe_floor": {
+      "va": "0046046c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:238 | tools/python/script_opcodes.json:4929 | tools/python/script_opcodes.json:5853 | tools/python/script_opcodes.json:6136)"
+    },
+    "point_sees_player": {
+      "va": "00460518",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:240 | tools/python/script_opcodes.json:6371)"
+    },
+    "can_see_kurt": {
+      "va": "004605d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:308 | tools/python/script_opcodes.json:1231); alternatives=can_see_player"
+    },
+    "kurt_faces_object": {
+      "va": "00460730",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:2001)"
+    },
+    "part_world_pos": {
+      "va": "004608b0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:236 | tools/python/script_opcodes.json:1321)"
+    },
+    "turn_towards": {
+      "va": "00460968",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:223 | docs/scripts/notes_part3.md:244 | tools/python/script_opcodes.json:2499 | tools/python/script_opcodes.json:5323 | tools/python/script_opcodes.json:6096 | tools/python/script_opcodes.json:6441)"
+    },
+    "pick_waypoint8": {
+      "va": "00460a6c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:232 | tools/python/script_opcodes.json:5678 | docs/scripts.md:117 | game/scripts/script_runtime.gd:1573)"
+    },
+    "jump_to_dest": {
+      "va": "00460d24",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:233 | tools/python/script_opcodes.json:5911)"
+    },
+    "place_x": {
+      "va": "00460f00",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:247 | tools/python/script_opcodes.json:5646)"
+    },
+    "avoid_objects": {
+      "va": "004611e4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:245 | tools/python/script_opcodes.json:5236)"
+    },
+    "camera_track_object": {
+      "va": "004612e0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:246 | tools/python/script_opcodes.json:5222)"
+    },
+    "find_object": {
+      "va": "004614d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:235 | tools/python/script_opcodes.json:6414)"
+    },
+    "bomb_follow_path": {
+      "va": "004634ac",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (game/scripts/sniper_rounds.gd:317)"
+    },
+    "bomb_set_path": {
+      "va": "004635b0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:176); alternatives=projectile_set_path"
+    },
+    "radius_damage": {
+      "va": "00463a94",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:247 | tools/python/script_opcodes.json:4685 | docs/script_opcodes.md:185); alternatives=blast_damage"
+    },
+    "exit_sniper_mode": {
+      "va": "004645c8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:249 | tools/python/script_opcodes.json:832 | tools/python/script_opcodes.json:6486)"
+    },
+    "damp_animate": {
+      "va": "004646a4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:91 | docs/gameplay.md:100 | docs/gameplay.md:107 | docs/gameplay.md:1220 | docs/sound.md:249 | game/kurt/kurt.gd:54)"
+    },
+    "damp_collide_move": {
+      "va": "00465e34",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:98 | docs/bsp.md:233 | docs/engine.md:407 | docs/engine.md:592 | game/kurt/kurt.gd:714 | game/level.gd:31 | game/objects/mdk_object.gd:523 | tests/object_flags_test.gd:2)"
+    },
+    "damp_control": {
+      "va": "00466368",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:89 | docs/gameplay.md:590 | docs/gameplay.md:612 | docs/gameplay.md:932 | docs/gameplay.md:1035 | game/scripts/rides.gd:1)"
+    },
+    "anim_step_dir": {
+      "va": "00466fd8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:108)"
+    },
+    "damp_run_anim_frame": {
+      "va": "00467068",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:107)"
+    },
+    "damp_debug_keys": {
+      "va": "00467a70",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)"
+    },
+    "max_573aa8": {
+      "va": "00467f7c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:188 | tools/python/script_opcodes.json:3200)"
+    },
+    "damp_move": {
+      "va": "00467fa4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:90 | docs/gameplay.md:57 | game/kurt/camera_roll.gd:4)"
+    },
+    "vel_friction": {
+      "va": "00468800",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:96)"
+    },
+    "vel_accel_dt": {
+      "va": "004688d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:94)"
+    },
+    "vel_accel": {
+      "va": "00468954",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:95)"
+    },
+    "damp_look_updown": {
+      "va": "004689c8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:103)"
+    },
+    "slide_accel": {
+      "va": "00468be0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:262 | game/kurt/kurt.gd:998); alternatives=damp_push"
+    },
+    "damp_buttslide": {
+      "va": "00468db8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251)"
+    },
+    "damp_vertical": {
+      "va": "004694bc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:99 | docs/bsp.md:310 | docs/gameplay.md:163 | game/kurt/kurt.gd:1257)"
+    },
+    "damp_ledge_grab": {
+      "va": "00469868",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:101 | docs/gameplay.md:79 | game/kurt/kurt.gd:144)"
+    },
+    "damp_gravity": {
+      "va": "00469efc",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:100 | docs/bsp.md:289 | docs/engine.md:604 | docs/gameplay.md:75 | docs/gameplay.md:163 | docs/gameplay.md:754 | docs/gameplay.md:988 | game/kurt/kurt.gd:400 | game/objects/mdk_object.gd:21 | game/scripts/script_runtime.gd:31 | tests/fall_out_test.gd:1)"
+    },
+    "damp_damage": {
+      "va": "0046a498",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (tools/python/script_opcodes.json:3938)"
+    },
+    "hurt_kurt": {
+      "va": "0046a604",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:235 | docs/script_opcodes.md:117 | game/kurt/kurt.gd:409); alternatives=damage_kurt"
+    },
+    "snowboard_update": {
+      "va": "0046ac4c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:618 | docs/gameplay.md:666 | game/scripts/snowboard.gd:1)"
+    },
+    "damp_collect_pickups": {
+      "va": "0046c448",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:105 | docs/gameplay.md:212 | docs/sound.md:287 | game/scripts/script_runtime.gd:1732)"
+    },
+    "project_divide": {
+      "va": "0046da10",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:132)"
+    },
+    "set_projection": {
+      "va": "0046db50",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:133)"
+    },
+    "mat3_mul_vec": {
+      "va": "0046dd38",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:150)"
+    },
+    "project_point": {
+      "va": "0046e1e8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:131)"
+    },
+    "time_ms": {
+      "va": "0046f440",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:81)"
+    },
+    "set_palette_range": {
+      "va": "004709d8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:62)"
+    },
+    "d3d_set_material": {
+      "va": "00471290",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/formats.md:205)"
+    },
+    "d3d_submit_triangle": {
+      "va": "00471954",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:149)"
+    },
+    "sky_setup": {
+      "va": "00474694",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:65)"
+    },
+    "set_palette": {
+      "va": "00474894",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:61)"
+    },
+    "sky_draw": {
+      "va": "00475b4c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:66 | docs/formats.md:251 | docs/gameplay.md:1033 | game/level.gd:467)"
+    },
+    "special_event": {
+      "va": "00477cf4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:188 | tools/python/script_opcodes.json:3102 | docs/script_opcodes.md:139)"
+    },
+    "memset": {
+      "va": "004793c0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:5)"
+    },
+    "rand": {
+      "va": "004794dd",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | docs/scripts/notes_part2.md:226 | docs/gameplay.md:1647 | game/stream/stream_tube.gd:29)"
+    },
+    "sprintf": {
+      "va": "00479511",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:4 | tools/python/script_opcodes.json:1679 | tools/python/script_opcodes.json:1730)"
+    },
+    "fclose": {
+      "va": "00479532",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:8)"
+    },
+    "round": {
+      "va": "004797c0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:427 | tools/python/script_opcodes.json:663); alternatives=chp"
+    },
+    "strstr": {
+      "va": "00479802",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1136)"
+    },
+    "qsort": {
+      "va": "00479e26",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/formats.md:346)"
+    },
+    "fseek": {
+      "va": "0047a2a6",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:7)"
+    },
+    "fread": {
+      "va": "0047a40f",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:6)"
+    },
+    "rmprepmovie": {
+      "va": "00485f10",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2273)"
+    },
+    "rmstepmovie": {
+      "va": "004861b0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)"
+    },
+    "rmendmovie": {
+      "va": "004875f0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2276)"
+    },
+    "level_order": {
+      "va": "00490030",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)"
+    },
+    "named_parts": {
+      "va": "00490ca4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/formats.md:519)"
+    },
+    "haze_blend": {
+      "va": "00490d1c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1515)"
+    },
+    "wobble": {
+      "va": "00490d7c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:836)"
+    },
+    "camera_arena": {
+      "va": "00490db4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:319)"
+    },
+    "climb": {
+      "va": "00490db8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/kurt/FollowCamera.h:103)"
+    },
+    "camera_keys": {
+      "va": "00490e4c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:321)"
+    },
+    "configuration_keys": {
+      "va": "004913d0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2654)"
+    },
+    "score_rows": {
+      "va": "00491b78",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:552)"
+    },
+    "score_rows_2": {
+      "va": "00491bd8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:552)"
+    },
+    "enemy_types": {
+      "va": "00491c38",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (game/game_state.gd:43)"
+    },
+    "colour_ramp": {
+      "va": "00491ccc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1816)"
+    },
+    "trail_width": {
+      "va": "00491d64",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/fall/FallView.h:98)"
+    },
+    "edge_columns": {
+      "va": "00491d7c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/scripts/Ribbon.h:70)"
+    },
+    "edge_table_end": {
+      "va": "00491dd8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/scripts/Ribbon.h:70)"
+    },
+    "plane_parts": {
+      "va": "00491ddc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:945)"
+    },
+    "g_timing": {
+      "va": "00491e14",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:82)"
+    },
+    "g_frame_ticks": {
+      "va": "00491e18",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:83)"
+    },
+    "g_frame_dt_ticks": {
+      "va": "00491e20",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:84)"
+    },
+    "g_frame_dt": {
+      "va": "00491e24",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:85)"
+    },
+    "alternate_target": {
+      "va": "00491e48",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:45)"
+    },
+    "mortar_frames": {
+      "va": "00491e4c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)"
+    },
+    "mortar_extents": {
+      "va": "00491f24",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:273)"
+    },
+    "climb_height": {
+      "va": "00491f34",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:90)"
+    },
+    "climb_offset": {
+      "va": "00491f74",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:90)"
+    },
+    "jump_speeds": {
+      "va": "00492030",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:385)"
+    },
+    "jump_speeds_2": {
+      "va": "00492074",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:385)"
+    },
+    "immediate_pickups": {
+      "va": "004920e0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:218)"
+    },
+    "item_types": {
+      "va": "004921ac",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:223)"
+    },
+    "camera_search_height": {
+      "va": "004940f0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/scripts/ScriptRuntime.h:410)"
+    },
+    "doorway_extension": {
+      "va": "004945c8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:308)"
+    },
+    "hatch_offset": {
+      "va": "004945d0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:308)"
+    },
+    "ledge_reach": {
+      "va": "0049798c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (game/kurt/kurt.gd:146)"
+    },
+    "ledge_yaw_adjust": {
+      "va": "0049799c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:695)"
+    },
+    "sound_mode": {
+      "va": "004d1b58",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/sound.md:68)"
+    },
+    "active_voices": {
+      "va": "004d1b90",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/sound.md:42)"
+    },
+    "free_voices": {
+      "va": "004d1bd8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/sound.md:42)"
+    },
+    "loaded_samples": {
+      "va": "004d2e20",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/script_opcodes.md:240)"
+    },
+    "free_samples": {
+      "va": "004d2e24",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/sound.md:16)"
+    },
+    "sweep_state_start": {
+      "va": "004d4e30",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:89)"
+    },
+    "sweep_state_end": {
+      "va": "004d4eb4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:89)"
+    },
+    "shatter_direction": {
+      "va": "004d5358",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)"
+    },
+    "shatter_position": {
+      "va": "004d5374",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)"
+    },
+    "turn_axis": {
+      "va": "005014d4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:267)"
+    },
+    "turn_input": {
+      "va": "005014ec",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:684); alternatives=i"
+    },
+    "fade_level": {
+      "va": "00520860",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1856)"
+    },
+    "wind_level": {
+      "va": "005209b8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1452)"
+    },
+    "fall_palette": {
+      "va": "005209c8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1452)"
+    },
+    "model_table": {
+      "va": "00520a84",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1145)"
+    },
+    "palette_subset": {
+      "va": "005736a4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (tests/system_colours_test.gd:2)"
+    },
+    "camera_roll": {
+      "va": "00573910",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:54)"
+    },
+    "camera_pitch": {
+      "va": "00573918",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:316)"
+    },
+    "zoom": {
+      "va": "0057391c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:300)"
+    },
+    "camera_tracking_ticks": {
+      "va": "005739b0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1222)"
+    },
+    "g_damp_position": {
+      "va": "005739c0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:114)"
+    },
+    "previous_position": {
+      "va": "005739cc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:310)"
+    },
+    "g_damp_yaw": {
+      "va": "005739f0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:115)"
+    },
+    "player_bounds": {
+      "va": "005739f4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:247)"
+    },
+    "player_arena": {
+      "va": "00573a0c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:40)"
+    },
+    "plat_z": {
+      "va": "00573a1c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/bsp.md:293); alternatives=platform_z"
+    },
+    "foot_offset": {
+      "va": "00573a20",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:668)"
+    },
+    "firing": {
+      "va": "00573a38",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:673)"
+    },
+    "g_damp_vertical_speed": {
+      "va": "00573a3c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:116)"
+    },
+    "airborne_ticks": {
+      "va": "00573a48",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:164)"
+    },
+    "sniper_mode": {
+      "va": "00573a60",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:283)"
+    },
+    "second_arena": {
+      "va": "00573a68",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:242)"
+    },
+    "second_active": {
+      "va": "00573a6c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:242)"
+    },
+    "g_damp_state": {
+      "va": "00573a70",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:113)"
+    },
+    "anim_priority": {
+      "va": "00573a80",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:146)"
+    },
+    "locked_object": {
+      "va": "00573a8c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:310)"
+    },
+    "camera_shake": {
+      "va": "00573aa8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1266)"
+    },
+    "alarm_ticks": {
+      "va": "00573aec",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:153)"
+    },
+    "g_current_arena": {
+      "va": "00573af4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:58)"
+    },
+    "disable_neighbour_test": {
+      "va": "00573b00",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:242)"
+    },
+    "movement_or_cursor": {
+      "va": "00573b0c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:430); alternatives=v"
+    },
+    "pitch_adjust": {
+      "va": "00573b1c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:432)"
+    },
+    "knockdown": {
+      "va": "00573b20",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:729)"
+    },
+    "script_variables": {
+      "va": "00573b4c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1269)"
+    },
+    "script_flags": {
+      "va": "00573b5c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1269)"
+    },
+    "level_over": {
+      "va": "00573b60",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:932)"
+    },
+    "white_flash": {
+      "va": "00573b68",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:731)"
+    },
+    "red_flash": {
+      "va": "00573b70",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1266)"
+    },
+    "pivot_height": {
+      "va": "00573b7c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:874)"
+    },
+    "platform_object": {
+      "va": "00573b84",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:257)"
+    },
+    "ledge_state": {
+      "va": "00573b8c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:604)"
+    },
+    "g_arena_palette_count": {
+      "va": "00573b90",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:34)"
+    },
+    "invulnerable_time": {
+      "va": "00573bd4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)"
+    },
+    "sliding": {
+      "va": "00573be8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:299)"
+    },
+    "wind_zone": {
+      "va": "00573bec",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:302)"
+    },
+    "slide_velocity": {
+      "va": "00573bf0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:255)"
+    },
+    "push": {
+      "va": "00573c08",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:243)"
+    },
+    "on_floor": {
+      "va": "00573c10",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2859); alternatives=floor_triangle"
+    },
+    "decoy": {
+      "va": "00573c20",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:437)"
+    },
+    "interesting_bomb": {
+      "va": "00573c24",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:437)"
+    },
+    "touched_objects": {
+      "va": "00573c2c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:260)"
+    },
+    "mount": {
+      "va": "00573c30",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:243)"
+    },
+    "fire_ticks": {
+      "va": "00573c3c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:545)"
+    },
+    "on_target_ticks": {
+      "va": "00573c40",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:546)"
+    },
+    "rounds_fired": {
+      "va": "00573c44",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:547)"
+    },
+    "hits": {
+      "va": "00573c48",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:548)"
+    },
+    "headshots": {
+      "va": "00573c4c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:550)"
+    },
+    "enemies_created": {
+      "va": "00573c50",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:549)"
+    },
+    "enemies_killed": {
+      "va": "00573c54",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:549)"
+    },
+    "cutscene": {
+      "va": "00573c60",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:60)"
+    },
+    "bombs": {
+      "va": "00573c64",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1030)"
+    },
+    "health_bar_seconds": {
+      "va": "00573c74",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1272)"
+    },
+    "health_bar_object": {
+      "va": "00573c78",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1272)"
+    },
+    "teleport": {
+      "va": "00573c80",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:930)"
+    },
+    "projectiles": {
+      "va": "00573c98",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:695)"
+    },
+    "free_fans": {
+      "va": "00573f8c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:820)"
+    },
+    "cddata": {
+      "va": "00573fb4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d0)"
+    },
+    "hddata": {
+      "va": "00574034",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d9)"
+    },
+    "hduse": {
+      "va": "005740b4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913e2)"
+    },
+    "soundidx": {
+      "va": "005740b8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913eb)"
+    },
+    "soundid": {
+      "va": "005740bc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913f4)"
+    },
+    "soundirq": {
+      "va": "005740c0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913fd)"
+    },
+    "sounddma": {
+      "va": "005740c4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491406)"
+    },
+    "soundport": {
+      "va": "005740c8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049140f)"
+    },
+    "soundfx": {
+      "va": "005740cc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491418); alternatives=snd_fx"
+    },
+    "soundmusic": {
+      "va": "005740d0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491421); alternatives=snd_musi"
+    },
+    "joyon": {
+      "va": "005740d4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049142a)"
+    },
+    "joyminx": {
+      "va": "005740d8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491433)"
+    },
+    "joycenx": {
+      "va": "005740dc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049143c)"
+    },
+    "joymaxx": {
+      "va": "005740e0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491445)"
+    },
+    "joyminy": {
+      "va": "005740e4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049144e)"
+    },
+    "joyceny": {
+      "va": "005740e8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491457)"
+    },
+    "joymaxy": {
+      "va": "005740ec",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491460)"
+    },
+    "joyminz": {
+      "va": "005740f0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491469)"
+    },
+    "joycenz": {
+      "va": "005740f4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491472)"
+    },
+    "joymaxz": {
+      "va": "005740f8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049147b)"
+    },
+    "joytype": {
+      "va": "005740fc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491484)"
+    },
+    "joywaxesmap": {
+      "va": "00574100",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049148d)"
+    },
+    "joydaxesmap": {
+      "va": "00574107",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491496)"
+    },
+    "joywbuttmap": {
+      "va": "0057410e",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049149f)"
+    },
+    "joydbuttmap": {
+      "va": "00574113",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914a8)"
+    },
+    "joywbuttmapa": {
+      "va": "00574118",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914b1)"
+    },
+    "joywbuttmapb": {
+      "va": "0057411c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914ba)"
+    },
+    "joywbuttmapc": {
+      "va": "00574120",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914c3)"
+    },
+    "joywbuttmapd": {
+      "va": "00574124",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914cc)"
+    },
+    "joywbuttmape": {
+      "va": "00574128",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914d5)"
+    },
+    "joywbuttmapf": {
+      "va": "0057412c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914de)"
+    },
+    "joywbuttmapg": {
+      "va": "00574130",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914e7)"
+    },
+    "joywbuttmaph": {
+      "va": "00574134",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914f0)"
+    },
+    "joywbuttmapi": {
+      "va": "00574138",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914f9)"
+    },
+    "joywbuttmapj": {
+      "va": "0057413c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491502)"
+    },
+    "joywbuttmapk": {
+      "va": "00574140",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049150b)"
+    },
+    "joywbuttmapl": {
+      "va": "00574144",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491514)"
+    },
+    "joydbuttmapa": {
+      "va": "00574148",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049151d)"
+    },
+    "joydbuttmapb": {
+      "va": "0057414c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491526)"
+    },
+    "joydbuttmapc": {
+      "va": "00574150",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049152f)"
+    },
+    "joydbuttmapd": {
+      "va": "00574154",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491538)"
+    },
+    "joydbuttmape": {
+      "va": "00574158",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491541)"
+    },
+    "joydbuttmapf": {
+      "va": "0057415c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049154a)"
+    },
+    "joydbuttmapg": {
+      "va": "00574160",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491553)"
+    },
+    "joydbuttmaph": {
+      "va": "00574164",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049155c)"
+    },
+    "joydbuttmapi": {
+      "va": "00574168",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491565)"
+    },
+    "joydbuttmapj": {
+      "va": "0057416c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049156e)"
+    },
+    "joydbuttmapk": {
+      "va": "00574170",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491577)"
+    },
+    "joydbuttmapl": {
+      "va": "00574174",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491580)"
+    },
+    "mousewbuttmap": {
+      "va": "00574178",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049159b)"
+    },
+    "mousedbuttmap": {
+      "va": "0057417d",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915a4)"
+    },
+    "mousewbuttmapa": {
+      "va": "00574182",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915ad)"
+    },
+    "mousewbuttmapb": {
+      "va": "00574186",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915b6)"
+    },
+    "mousewbuttmapc": {
+      "va": "0057418a",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915bf)"
+    },
+    "mousewbuttmapd": {
+      "va": "0057418e",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915c8)"
+    },
+    "mousedbuttmapa": {
+      "va": "00574192",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915d1)"
+    },
+    "mousedbuttmapb": {
+      "va": "00574196",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915da)"
+    },
+    "mousedbuttmapc": {
+      "va": "0057419a",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915e3)"
+    },
+    "mousedbuttmapd": {
+      "va": "0057419e",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915ec)"
+    },
+    "mousewaxesmap": {
+      "va": "005741a2",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491589)"
+    },
+    "mousedaxesmap": {
+      "va": "005741a6",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491592)"
+    },
+    "mousewxscale": {
+      "va": "005741aa",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915f5)"
+    },
+    "mousewyscale": {
+      "va": "005741ae",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915fe)"
+    },
+    "mousewzscale": {
+      "va": "005741b2",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491607)"
+    },
+    "mousedxscale": {
+      "va": "005741b6",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491610)"
+    },
+    "mousedyscale": {
+      "va": "005741ba",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491619)"
+    },
+    "mousedzscale": {
+      "va": "005741be",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491622)"
+    },
+    "keyleft": {
+      "va": "005741c2",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049163d)"
+    },
+    "keyright": {
+      "va": "005741c6",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491646)"
+    },
+    "keyup": {
+      "va": "005741ca",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049164f)"
+    },
+    "keydown": {
+      "va": "005741ce",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491658)"
+    },
+    "keyjump": {
+      "va": "005741d2",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491661)"
+    },
+    "keyside": {
+      "va": "005741d6",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049166a)"
+    },
+    "keyfire": {
+      "va": "005741da",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491673)"
+    },
+    "keysniper": {
+      "va": "005741de",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049167c)"
+    },
+    "keyturbo": {
+      "va": "005741e2",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491685)"
+    },
+    "keysturbo": {
+      "va": "005741e6",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049168e)"
+    },
+    "keylookup": {
+      "va": "005741ea",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491697)"
+    },
+    "keylookdown": {
+      "va": "005741ee",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916a0)"
+    },
+    "keyzoomin": {
+      "va": "005741f2",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916a9)"
+    },
+    "keyzoomout": {
+      "va": "005741f6",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916b2)"
+    },
+    "keyitemnext": {
+      "va": "00574222",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916bb)"
+    },
+    "keyitemprev": {
+      "va": "00574226",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916c4)"
+    },
+    "keyitemuse": {
+      "va": "0057422a",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916cd)"
+    },
+    "keysidel": {
+      "va": "0057422e",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916d6)"
+    },
+    "keysider": {
+      "va": "00574232",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916df)"
+    },
+    "mouseon": {
+      "va": "00574236",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049162b)"
+    },
+    "mouseyreversed": {
+      "va": "0057423a",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491634)"
+    },
+    "skill": {
+      "va": "0057423e",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916e8); alternatives=difficulty"
+    },
+    "brightness": {
+      "va": "00574242",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916f1)"
+    },
+    "forcepcorrect": {
+      "va": "00574246",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2520 | docs/gameplay.md:2668)"
+    },
+    "d3doptions": {
+      "va": "0057424e",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491703)"
+    },
+    "s3don": {
+      "va": "00574252",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049170c)"
+    },
+    "s3ddoppler": {
+      "va": "00574256",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491715)"
+    },
+    "s3dfalloff": {
+      "va": "0057425a",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049171e)"
+    },
+    "game_state": {
+      "va": "00574262",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:925)"
+    },
+    "level_index": {
+      "va": "00574268",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)"
+    },
+    "town_ticks": {
+      "va": "00574270",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1274)"
+    },
+    "town_duration": {
+      "va": "00574274",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from sdl (src/game/scripts/ScriptRuntime.h:361)"
+    },
+    "scope_view": {
+      "va": "0057428c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:289)"
+    },
+    "cheat_mode": {
+      "va": "005742b8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/script_opcodes.md:22)"
+    },
+    "level_select": {
+      "va": "005742bc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2461)"
+    },
+    "effects_detail": {
+      "va": "005742dc",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:664)"
+    },
+    "blink_counter": {
+      "va": "005742e8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (game/menu/save_prompt.gd:34)"
+    },
+    "debug_enabled": {
+      "va": "005742f8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/scripts/notes_part1.md:65)"
+    },
+    "sky_mode": {
+      "va": "00574304",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1033)"
+    },
+    "health": {
+      "va": "00574324",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)"
+    },
+    "inventory_timer": {
+      "va": "00574328",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1606)"
+    },
+    "inventory": {
+      "va": "0057432c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:223)"
+    },
+    "inventory_count": {
+      "va": "005743e0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:223)"
+    },
+    "clip_timer": {
+      "va": "005743eb",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:350)"
+    },
+    "super_chain_ticks": {
+      "va": "005743ef",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:687)"
+    },
+    "ammo": {
+      "va": "005743f3",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:219)"
+    },
+    "deaths": {
+      "va": "00574407",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2692)"
+    },
+    "air_strike": {
+      "va": "0057440b",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:944)"
+    },
+    "town_flags": {
+      "va": "0057440f",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:435)"
+    },
+    "fontsml": {
+      "va": "00574420",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2368)"
+    },
+    "fontbig": {
+      "va": "00574424",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2367)"
+    },
+    "glass_rgba_or_stream_alpha": {
+      "va": "005744d8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/formats.md:276)"
+    },
+    "g_arena_count": {
+      "va": "00574ad8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:36)"
+    },
+    "g_arenas": {
+      "va": "00574ae0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:35)"
+    },
+    "g_base_palette": {
+      "va": "00574ae8",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:33)"
+    },
+    "g_dti": {
+      "va": "00574aec",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:31)"
+    },
+    "g_sky_pixels": {
+      "va": "00574b28",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:68)"
+    },
+    "g_cmi": {
+      "va": "00574b2c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:32)"
+    },
+    "g_mto_arena_count": {
+      "va": "0057ec2c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:56)"
+    },
+    "g_arena_buffer": {
+      "va": "0057ec30",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:57)"
+    },
+    "g_mto_file": {
+      "va": "0057ec38",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:54)"
+    },
+    "g_mto_directory": {
+      "va": "0057ec3c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:55)"
+    },
+    "message_time": {
+      "va": "0057ece0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1273)"
+    },
+    "message_zoom": {
+      "va": "0057ece4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1273)"
+    },
+    "message_queue": {
+      "va": "0057ecf0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1273)"
+    },
+    "target_yaw": {
+      "va": "0057fc30",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1264)"
+    },
+    "target_position": {
+      "va": "0057fc34",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1264)"
+    },
+    "scratch_object": {
+      "va": "0057fc40",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:814)"
+    },
+    "roll_set": {
+      "va": "0057ff74",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:57)"
+    },
+    "sound_buffers": {
+      "va": "00580000",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/sound.md:25)"
+    },
+    "palette_remap": {
+      "va": "00581c28",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2234)"
+    },
+    "g_sky_wrap_width": {
+      "va": "005991e0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:69)"
+    },
+    "g_sky_height": {
+      "va": "005991e4",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:70)"
+    },
+    "g_sky_top_color": {
+      "va": "005991f0",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:73)"
+    },
+    "g_sky_bottom_color": {
+      "va": "00599200",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:74)"
+    },
+    "g_sky_horizon_row": {
+      "va": "0059920c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:71)"
+    },
+    "g_sky_offset": {
+      "va": "00599210",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:72)"
+    },
+    "cutscene_camera": {
+      "va": "00599920",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:902)"
+    },
+    "cutscene_camera_end": {
+      "va": "00599940",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:902)"
+    }
+  }
+}

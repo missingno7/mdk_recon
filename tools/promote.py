@@ -33,10 +33,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src",type=Path)
     parser.add_argument("--tu", required=True, help="src/dir/file.c")
-    parser.add_argument("--profile", default=cc.default_profile())
+    parser.add_argument("--profile")
     parser.add_argument("--at",action="append",default=[])
     parser.add_argument("--publish",action="store_true")
     args = parser.parse_args()
+    args.profile = args.profile or cc.default_profile(args.tu)
     if args.publish and args.src.resolve() != gate.tu_path(args.tu):
         parser.error("publish from the reviewed source already at --tu")
     lock = INFRA / "promote.lock"

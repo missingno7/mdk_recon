@@ -9,7 +9,7 @@ import symbols
 
 
 def metrics(funcs, strict, normalized):
-    categories = {"function":"game", "runtime-library":"library", "asm":"asm", "import thunk":"import thunk"}
+    categories = {"function":"game", "runtime-library":"library", "asm":"asm", "asm-candidate":"asm-candidate", "import thunk":"import thunk"}
     out = {k: {s:dict(functions=0,bytes=0) for s in ("STRICT","RELOC_NORMALIZED","other","total")}
            for k in categories.values()}
     for va, f in funcs.items():
@@ -24,8 +24,13 @@ def metrics(funcs, strict, normalized):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json",action="store_true")
+    parser.add_argument("--proposed",action="store_true",help="unaccepted inventory preview only")
     args = parser.parse_args()
-    funcs, strict, normalized = gate.verify(symbols.ledger())
+    if args.proposed:
+        import funcmap
+        funcs, strict, normalized = funcmap.inventory(pe.load(),funcmap.PROPOSED), set(), set()
+    else:
+        funcs, strict, normalized = gate.verify(symbols.ledger())
     normalized.update(libscan.normalized_functions(pe.load(),funcs))
     groups = metrics(funcs, strict, normalized)
     if args.json:
