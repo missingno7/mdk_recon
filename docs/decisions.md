@@ -117,3 +117,13 @@ must be recorded here with justification and review.
   Evidence (research/efficiency/lanes.csv): lean lanes 0.25-0.85 USD per new KB (savegame 0.40, options 0.25,
   chunks 0.80, tr_alops high 0.85; endlev 1.84) vs 2.3-3 first passes and 4-8 second passes before; median
   context 37K vs 128K tokens.
+- 2026-12-13 D22 (user direction: cheapest capable step first). Every unit of work climbs a cost ladder and stops
+  at the first rung that handles it:
+  0. free automation: re-proof under new rules, batch publication, scripts written by the supervisor;
+  1. free CPU: tools/permute.py on same-size register/scheduling/stack residue, run by the supervisor as a local
+     queue (no model tokens);
+  2. lean astra **low** (trial) / **medium** lane for completions and small or ordinary TUs;
+  3. lean astra **high** for large untouched TUs and integration;
+  4. astra xhigh, then max or persistent, only for a residue proven to need reasoning, after rungs 0-1 failed.
+  Mechanical text work (renames, manifest prep) goes to luna. No second pass while a known proof blocker
+  applies. Measured per rung in research/efficiency/lanes.csv; the ladder is revised from data.
