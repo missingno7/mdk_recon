@@ -1,0 +1,35 @@
+[
+ {
+  "decision": "D9",
+  "evidence": "004052d4 reads four float32 triples. See docs/decisions.md D9 and build/infra/inventory_changes3.md.",
+  "old": [
+   {
+    "va": "00404aff",
+    "end": "00404b0b",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   },
+   {
+    "va": "00404b0b",
+    "end": "00404b30",
+    "kind": "unknown",
+    "evidence": "no supported entry"
+   }
+  ],
+  "replacement": [
+   {
+    "va": "00404aff",
+    "end": "00404b00",
+    "kind": "padding",
+    "evidence": "alignment before relocated float array"
+   },
+   {
+    "va": "00404b00",
+    "end": "00404b30",
+    "kind": "data-in-code",
+    "object_prefix": true,
+    "evidence": "00405332 stride 12, 004053ba bound 4, HIGHLOW 40534d/405362/40538d"
+   }
+  ]
+ }
+]

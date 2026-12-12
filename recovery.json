@@ -1,0 +1,823 @@
+{
+ "version": 1,
+ "oracle": "mdkd3d",
+ "tus": {
+  "src/main/main.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "d380dc0364321b250b29cb75f9683e41b89f0bcb40c97ecce931a3a0075fc6e7",
+   "preprocessed_sha256": "111a0f882e0e5e013f89a85c421e0732e73febceed0e7498784d60a14b34c78f",
+   "functions": {
+    "rndint_": {
+     "va": "00402b24",
+     "size": 23,
+     "local": false
+    }
+   }
+  },
+  "src/main/mem.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "6ead84796160eb53dc5a2fa7e9d6b73988f88e4997cf860acab11d3f32f89126",
+   "preprocessed_sha256": "47bf1faffd5add521d4eda24eb8851f6d0371025972fc7c1af15fed592a8ef22",
+   "functions": {
+    "MemBreak_": {
+     "va": "00424550",
+     "size": 8,
+     "local": false
+    },
+    "MemBaseName_": {
+     "va": "00424a54",
+     "size": 156,
+     "local": false
+    },
+    "MemCompare_": {
+     "va": "00424f68",
+     "size": 16,
+     "local": false,
+     "held-boundary": "HIGHLOW to entry"
+    }
+   }
+  },
+  "src/main/memblock.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "49f9aaf6605a49274aaf482063e089c580e8c8197ef3b408f6766102e7397dc2",
+   "preprocessed_sha256": "1141befbf38573806f09185fed6c02a82009bbdd50bdd5b286c31b688af36268",
+   "functions": {
+    "ResetLevel_": {
+     "va": "0042519c",
+     "size": 24,
+     "local": false
+    },
+    "FreeCorridor_": {
+     "va": "004252d8",
+     "size": 44,
+     "local": false
+    }
+   }
+  },
+  "src/main/mdkfopen.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "86701db2af193c38d8e0e911c5be0bb065dba0c17fe517bb3871763351932edc",
+   "preprocessed_sha256": "a689b91563af5b1d1ffddc8cc64ebc82baa7b424edbb2a0ec16207270dd617fc",
+   "functions": {
+    "SplitName_": {
+     "va": "0042367c",
+     "size": 76,
+     "local": false
+    },
+    "DataPath_": {
+     "va": "00423784",
+     "size": 164,
+     "local": false
+    },
+    "HardDiskPath_": {
+     "va": "00423828",
+     "size": 152,
+     "local": false
+    },
+    "SameFile_": {
+     "va": "00423a28",
+     "size": 76,
+     "local": false
+    },
+    "OpenData_": {
+     "va": "00423a74",
+     "size": 128,
+     "local": false
+    },
+    "OpenHardDisk_": {
+     "va": "00423b68",
+     "size": 68,
+     "local": false
+    },
+    "OpenDirect_": {
+     "va": "00423bac",
+     "size": 12,
+     "local": false
+    }
+   }
+  },
+  "src/share/gifread.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "493c278500ec6a86b92b1b979c9a428989dd6bf9c957752df58281a98e2ca6ce",
+   "preprocessed_sha256": "1d75f064a12cabd6927e4b7b6c498086906037d67bdfdd064b73c4f91407685e",
+   "functions": {
+    "gif_get_code_": {
+     "va": "0041f630",
+     "size": 632,
+     "local": false
+    }
+   }
+  },
+  "src/share/loadmats.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "daac019dded2a07cac4b0c8bd45480a1274593a428cee0f96af91051f753d758",
+   "preprocessed_sha256": "0ec5e264d1f52bdfad491704ac64edc8c862fcaebdb4a233ef101fc59c5d89a1",
+   "functions": {
+    "release_materials_": {
+     "va": "00422f34",
+     "size": 76,
+     "local": false
+    },
+    "get_materials_": {
+     "va": "00422fe8",
+     "size": 12,
+     "local": false
+    },
+    "find_main_material_": {
+     "va": "00422ff4",
+     "size": 92,
+     "local": false
+    }
+   }
+  },
+  "src/main/chunks.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "61c8bc4b25713d6880d7d11b5487288bdef697d99af19a4283dce270531d4cb8",
+   "preprocessed_sha256": "7c8b0157c17c39e4fbc90304cdb3c71f197a864fa913e16b4c0f3aada8057bdc",
+   "functions": {
+    "CHUNK_FindBitmap_": {
+     "va": "00404b30",
+     "size": 64,
+     "local": false,
+     "owned_data": [
+      4213504,
+      4213552
+     ]
+    }
+   }
+  },
+  "src/share/allocenm.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "7b38d2d052e9568854e535256ef7cd83509a6bc1668a233f2f9258b270e57510",
+   "preprocessed_sha256": "57f8d70dfa5c76852aa845e308e9f82b91f862add4ab3e5c30e21fb4d98450bd",
+   "functions": {
+    "alloc_enemy_": {
+     "va": "004040e0",
+     "size": 8,
+     "local": false
+    },
+    "arena_resolve_model_": {
+     "va": "004040e8",
+     "size": 160,
+     "local": false
+    }
+   }
+  },
+  "src/main/3d_sound.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "ecaab037033b45a775b8f14ee6d832a7f2b9eac8ca879caa33e9282b9ce59d08",
+   "preprocessed_sha256": "23396de88755a398fabbdbcf3ab8d1b977295bff0abc067e43f6dc1550811a8c",
+   "functions": {
+    "get_config_vol_": {
+     "va": "00402c7c",
+     "size": 60,
+     "local": true
+    },
+    "SOUND_SetVolume_": {
+     "va": "004032e8",
+     "size": 52,
+     "local": false
+    },
+    "SOUND_FinishedCallback_": {
+     "va": "0040331c",
+     "size": 44,
+     "local": false
+    }
+   }
+  },
+  "src/main/mdkinit.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "38518dadb044bc648c5497d13b4f4f8145d3e6d3f91d20eee03a3461c0fe5821",
+   "preprocessed_sha256": "49584382f9b32fa517b0c1f52ad4ae79cb62ac8ba17b46ed5a564684bbd29b2f",
+   "functions": {
+    "MDK_SetupGame_": {
+     "va": "00424194",
+     "size": 144,
+     "local": false
+    }
+   }
+  },
+  "src/main/savegame.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "58a7b5010c1f55360d96d19d696df12c869e316b1b9caa967efddd41ea0e4a49",
+   "preprocessed_sha256": "df819a7012f18d423c0b7958e168c42d7dce4404d2701553ba34858ae330795b",
+   "functions": {
+    "relativeOffset_": {
+     "va": "0042ebb0",
+     "size": 24,
+     "local": false
+    },
+    "absoluteOffset_": {
+     "va": "0042ebc8",
+     "size": 20,
+     "local": false
+    },
+    "putByte_": {
+     "va": "0042ec80",
+     "size": 148,
+     "local": false
+    },
+    "putBuffer_": {
+     "va": "0042ed14",
+     "size": 44,
+     "local": false
+    },
+    "checkSave_": {
+     "va": "0042edf0",
+     "size": 296,
+     "local": false
+    },
+    "getByte_": {
+     "va": "0042ef68",
+     "size": 80,
+     "local": false
+    },
+    "getBuffer_": {
+     "va": "0042efb8",
+     "size": 44,
+     "local": false
+    },
+    "skipBuffer_": {
+     "va": "0042efe4",
+     "size": 40,
+     "local": true,
+     "held-boundary": "0042efb8 terminal + alignment"
+    },
+    "closeSave_": {
+     "va": "0042f00c",
+     "size": 44,
+     "local": true,
+     "held-boundary": "0042efe4 terminal + alignment"
+    },
+    "storeAlien_": {
+     "va": "0042f038",
+     "size": 724,
+     "local": false
+    },
+    "restoreAlien_": {
+     "va": "0042f834",
+     "size": 740,
+     "local": false
+    },
+    "captureThumbnail_": {
+     "va": "0043078c",
+     "size": 228,
+     "local": false
+    },
+    "findAlien_": {
+     "va": "00430c74",
+     "size": 100,
+     "local": false
+    }
+   }
+  },
+  "src/main/demo.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "74ba114094ffc100855dfcbd3ebaa3a7dc9ddd3f4e2f4577e07ecead738618f2",
+   "preprocessed_sha256": "1161073d061614e12140492487d7bcd09c9d958f0426ad7b42dbac4588e9996b",
+   "functions": {
+    "stopDemo_": {
+     "va": "0040a460",
+     "size": 72,
+     "local": false
+    },
+    "resetDemo_": {
+     "va": "0040a4a8",
+     "size": 116,
+     "local": false
+    },
+    "waitDemo_": {
+     "va": "0040a720",
+     "size": 100,
+     "local": false
+    }
+   }
+  },
+  "src/main/endlev.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "8aec473700e4e8fefda985f83bee8a2b6eba8b118f9120217e46cea945318ab6",
+   "preprocessed_sha256": "33a1e97ea2d7626789fd09ed241a8a16efedfd8615c09b67d40b2ed5a9768e5b",
+   "functions": {
+    "ENDLEV_SortPolyIn_": {
+     "va": "0040acc8",
+     "size": 212,
+     "local": false
+    },
+    "rotatePoly_": {
+     "va": "0040b364",
+     "size": 104,
+     "local": false
+    },
+    "tumblePoly_": {
+     "va": "0040b3cc",
+     "size": 108,
+     "local": false
+    },
+    "ENDLEV_DrawPoly_": {
+     "va": "0040b4e8",
+     "size": 112,
+     "local": false
+    }
+   }
+  },
+  "src/main/optdispl.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "df03b87e07962cfcef1e11354e3b60497b764958925d0cc7c928fa6e22c31796",
+   "preprocessed_sha256": "1f3467f4ef4aca0da5a37f644515b551ad1ffc9aa5c2d58e615b1667c039e2b4",
+   "functions": {
+    "cycle_brightness_": {
+     "va": "00425ab4",
+     "size": 84,
+     "local": false
+    }
+   }
+  },
+  "src/main/optkey.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "abe936138cc14652d9ef1fddaea4723ab2c5e25308d08a39ba7789b15af32a5b",
+   "preprocessed_sha256": "74eb4c1944bec77c13762c6ceaa6d08bfe7c21ffd214aab317a6059d139ca6a7",
+   "functions": {
+    "open_keyboard_": {
+     "va": "00427a60",
+     "size": 40,
+     "local": false
+    },
+    "close_keyboard_": {
+     "va": "00427a88",
+     "size": 16,
+     "local": false
+    }
+   }
+  },
+  "src/main/optjoy.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "eea13980d89d6b73cb0606b3b32f5dd49e482bffedeba537981f6c838405a06d",
+   "preprocessed_sha256": "631a71e72a6885f66955cea7c67b516b532d510339a9613bb4998fdfeed69b7f",
+   "functions": {
+    "joy_label_": {
+     "va": "004281d8",
+     "size": 96,
+     "local": false
+    },
+    "open_joystick_": {
+     "va": "00428454",
+     "size": 140,
+     "local": false
+    },
+    "close_joystick_": {
+     "va": "004284e0",
+     "size": 32,
+     "local": false
+    },
+    "toggle_joy_button_": {
+     "va": "004285d4",
+     "size": 84,
+     "local": false
+    }
+   }
+  },
+  "src/main/optmouse.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "ea2f7127a9ccbab21d8b8e2dd2ca035286030e788b348fda61ea22fe10f6e4c7",
+   "preprocessed_sha256": "b8db50f5e1026faf53b4d3891a5a11158e8ee3004b84c06cbc4fa01be3d30acf",
+   "functions": {
+    "mouse_label_": {
+     "va": "00429e58",
+     "size": 96,
+     "local": false
+    },
+    "open_mouse_": {
+     "va": "0042a0d4",
+     "size": 60,
+     "local": false
+    },
+    "toggle_mouse_button_": {
+     "va": "0042a1e4",
+     "size": 84,
+     "local": false
+    },
+    "close_mouse_": {
+     "va": "0042a238",
+     "size": 16,
+     "local": false,
+     "held-boundary": "0042a1e4 terminal + alignment"
+    }
+   }
+  },
+  "src/main/opthelp.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "2db814a8fc5ad0ee4246cc4732c2e0d5301492d5f24c29dc1c14f83e28647544",
+   "preprocessed_sha256": "ad5f5364babe3948984117212d5c30b0a0dbc05fa9e7fd7168963ef310a3b7c0",
+   "functions": {
+    "open_help_": {
+     "va": "00425e70",
+     "size": 60,
+     "local": false
+    },
+    "close_help_": {
+     "va": "00425eac",
+     "size": 56,
+     "local": false
+    },
+    "help_line_": {
+     "va": "00425ee4",
+     "size": 124,
+     "local": false
+    }
+   }
+  },
+  "src/main/optload.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "445e7ff1e61dc1c4b694c092d22d0662907b55f06456b456fee200da13f9a122",
+   "preprocessed_sha256": "a9b21378383867c724e8872f46f1e2731ed7ac2c984e70d0163a0513cd370ebc",
+   "functions": {
+    "compare_saves_": {
+     "va": "00428cf0",
+     "size": 12,
+     "local": false
+    },
+    "key_repeat_": {
+     "va": "0042908c",
+     "size": 116,
+     "local": false
+    }
+   }
+  },
+  "src/main/optperf.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "1d7f94a76a7d313544c8662ffe5d1df6e8ee5bbb6da584bcc9e7aa15b59dabc1",
+   "preprocessed_sha256": "aabd460d23eba0130b0f3a62b1ff0073ae6f600695bd760b00e99121e7fa294a",
+   "functions": {
+    "_primary_adapter@16": {
+     "va": "0042b440",
+     "size": 40,
+     "local": false
+    }
+   }
+  },
+  "src/main/optmenu.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "2d856529c4721b01fd2ba2039751d8c477d371c790f1c536d93cc48086f9d6f4",
+   "preprocessed_sha256": "14fe2f8b0d8f18a53f0d82d9ed879e5255fe6f5ba6767a6e98b3c172d7a6b84c",
+   "functions": {
+    "option_row_": {
+     "va": "00429838",
+     "size": 80,
+     "local": false
+    }
+   }
+  },
+  "src/main/options.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "47ac1168c93ccdca93588e8bbc7f3286ff97ad8befe653e2250157b0a7d21659",
+   "preprocessed_sha256": "90d4cf92371e221c3b16d8ab42a6adf557b6b64a1bb94b3c7fee5cfe4185bde1",
+   "functions": {
+    "stop_song_": {
+     "va": "004260a4",
+     "size": 64,
+     "local": false
+    },
+    "check_level_keys_": {
+     "va": "004278d0",
+     "size": 108,
+     "local": false
+    }
+   }
+  },
+  "src/main/abortcon.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "c238a5a29526f4b9785becfde4fcf19b8cf7befa098f18334f72ee39fd7759a7",
+   "preprocessed_sha256": "0a9faa925f77f0d8cf6a5f91fa6db4d4fe00bc328002c1eb8086a57097ce2f54",
+   "functions": {
+    "draw_abort_item_": {
+     "va": "00403c70",
+     "size": 136,
+     "local": true
+    }
+   }
+  }
+ },
+ "inventory_sha256": "3a5353d283d712b4579ef960b01c43a1b013cc3913be746c9fed7fdf0307dc35"
+}

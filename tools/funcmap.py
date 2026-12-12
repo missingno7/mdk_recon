@@ -1,13 +1,14 @@
 """Combine Ghidra ranges, x86 control flow and WLINK evidence. Never update the snapshot."""
 import argparse
 import csv
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import capstone
 import libscan
 import pe
-from common import BUILD, CONFIG, INFRA, dump_json, load_json, sha256_bytes
+from common import BUILD, CONFIG, INFRA, dump_json, load_json, scratch, sha256_bytes
 
 SNAPSHOT = CONFIG / "functions.json"
 EXPORT = BUILD / "ghidra/export.csv"
@@ -114,6 +115,28 @@ def ghidra(img):
     return ranges, insns
 
 
+def apply_overrides(spans, overrides):
+    """Replace reviewed unowned gaps only, failing on stale or overlapping reviews."""
+    starts = {s["va"]: i for i, s in enumerate(spans)}
+    result = []
+    cursor = 0
+    for review in overrides:
+        old, new = review["old"], review["replacement"]
+        if not review["decision"] or not review["evidence"] or not old or not new:
+            raise ValueError("incomplete inventory override")
+        start = starts.get(old[0]["va"], -1)
+        if start < cursor or spans[start:start+len(old)] != old:
+            raise ValueError(f"{review['decision']}: stale or out-of-order spans")
+        if (new[0]["va"] != old[0]["va"] or new[-1]["end"] != old[-1]["end"]
+                or any("owner" in s for s in old + new)):
+            raise ValueError(f"{review['decision']}: override changes ownership or extent")
+        result.extend(spans[cursor:start])
+        result.extend(new)
+        cursor = start + len(old)
+    result.extend(spans[cursor:])
+    return result
+
+
 def analyse(img):
     lo, hi = window(img)
     code = img.section_bytes("AUTO")
@@ -128,7 +151,7 @@ def analyse(img):
     lib = defaultdict(set)
     names = defaultdict(set)
     hits = libscan.scan(img, libscan.pinned_libraries())
-    dump_json(INFRA / "libraries.json", hits)
+    dump_json(scratch() / "libraries.json", hits)
     for h in hits:
         if h["class"] != "exact+sites":
             continue
@@ -373,7 +396,8 @@ def analyse(img):
                           **({"names":sorted(names[a])} if a in names else {}),
                           **({"members":sorted(lib[a])} if a in lib else {})))
     return dict(oracle=img.name, sha256=sha256_bytes(img.data), text=[hx(lo), hx(hi)],
-                ghidra_entries=len(ranges), functions=funcs, spans=spans)
+                ghidra_entries=len(ranges), functions=funcs,
+                spans=apply_overrides(spans, load_json(CONFIG / "inventory_overrides.json")))
 
 def validate(img, data):
     lo, hi = window(img)
@@ -481,8 +505,9 @@ def main():
     data = analyse(img)
     print(dict(validate(img, data)))
     print("Ghidra", data["ghidra_entries"], "inventory", len(data["functions"]))
-    dump_json(BUILD / "funcs.json", data)
-    dump_json(PROPOSED, data)
+    output = scratch()
+    dump_json((output if os.environ.get("MDK_SCRATCH") else BUILD) / "funcs.json", data)
+    dump_json(output / PROPOSED.name, data)
     if args.check and data != load_json(SNAPSHOT):
         raise SystemExit("inventory differs, review required")
 

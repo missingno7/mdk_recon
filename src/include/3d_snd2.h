@@ -1,0 +1,56 @@
+#ifndef MDK_3D_SND2_H
+#define MDK_3D_SND2_H
+
+#include "geometry.h"
+
+#pragma pack(1)
+typedef struct ssam {
+    struct ssam *next;
+    int sampflags, basevolume, basefreq;
+    void *data;
+    char *name;
+} ssam;
+
+typedef struct s3d {
+    struct s3d *next, *prev;
+    int flags;
+    struct s3d **ownersptr;
+    Point3D *ownerpos;
+    float *ownermat;
+    Point3D pos;
+    float lastdist;
+    ssam *sample;
+    void *instance;
+    int volume;
+    float pitch, minfadedist;   /* PC stores minfadedist but uses fixed thresholds. */
+    int currentvolume, currentpan, currentfreq;
+} s3d;
+
+/* WAV images in the sound banks have a 16- or 18-byte fmt chunk.
+ * The longer form may also include a fact chunk before data. */
+typedef struct {
+    unsigned riff, length, wave, fmt, fmtlen;
+    unsigned short format, channels;
+    unsigned rate, bytes_per_sec;
+    unsigned short align;
+    union {
+        struct { unsigned short bits; unsigned tag, size; } pcm;
+        struct { unsigned bits, tag, size; } extended;
+        struct { unsigned bits, fact, factsize, count, tag, size; } with_fact;
+    } u;
+} Wave;
+#pragma pack()
+void SOUND_Silence(void);
+void SOUND_FreeAll(void);
+void SOUND_Process(float *);
+void SOUND_Pause(void);
+void SOUND_Resume(void);
+void SOUND_Free(ssam *);
+ssam *snd_load(char *, Wave *, int, int);
+ssam *sound_find(char *);
+s3d *sound_find_voice(ssam *);
+s3d *sound_play_2d(ssam *);
+s3d *sound_play_2d_ex(ssam *, int);
+void sound_stop(ssam *);
+
+#endif

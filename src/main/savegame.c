@@ -1,0 +1,1080 @@
+/* Save stream, packet serialization and demo playback. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "mdkmem.h"
+#include "menu.h"
+#include "mdkfile.h"
+#include "savegame.h"
+#include "player.h"
+#pragma pack(1)
+extern FILE *saveFile;
+extern long saveLength;
+extern unsigned char *saveBuffer;
+extern unsigned saveSum;
+extern int saveUsed;
+typedef struct { unsigned char key, step; } SaveHeader;
+extern SaveHeader cipher;
+#pragma pack()
+enum { HEADER_SIZE = 8, FLUSH_SIZE = 128, BUFFER_SIZE = 512 };
+
+unsigned relativeOffset(unsigned address, unsigned base)
+{
+    if (address < base)
+        return (unsigned)-1;
+    return address - base;
+}
+
+unsigned absoluteOffset(unsigned offset, unsigned base)
+{
+    if (offset != (unsigned)-1)
+        return offset + base;
+    return 0;
+}
+
+/* PC memory images in packets. Opaque ranges are fields not used by this TU. */
+#include "traverse.h"
+
+#pragma pack(1)
+typedef struct { unsigned tag; int size; } Packet;
+typedef struct { int state, level, reserved, health, deaths, air_strike; } Game;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+typedef struct {
+    int version;
+    float ticks, duration, last_time_left;
+    int scope, loop, blink, sky;
+    alien_data *target;
+    int event;
+    Point3D position;
+} More;
+#pragma pack()
+/* Reserve two words for length and checksum. */
+/* UNRESOLVED: unplaced CONST pool */
+int startSave(const char *name)
+{
+    cipher.key = cipher.step = 0;
+    saveFile = fopen(name, "wb");
+    if (!saveFile)
+        return 0;
+
+    saveBuffer = MemAllocMsg(BUFFER_SIZE, "sb", SOURCE, __LINE__);
+    saveLength = saveSum = saveUsed = 0;
+    fwrite(&saveLength, 1, sizeof(saveLength), saveFile);
+    fwrite(&saveSum, 1, sizeof(saveSum), saveFile);
+    return 1;
+}
+
+void putByte(int value)
+{
+    if (cipher.key || cipher.step) {
+        value ^= cipher.key;
+        cipher.key += cipher.step;
+    }
+    saveSum += value;
+    saveBuffer[saveUsed++] = value;
+    if (saveUsed >= FLUSH_SIZE) {
+        fwrite(saveBuffer, 1, saveUsed, saveFile);
+        saveUsed = 0;
+    }
+}
+
+void putBuffer(int count, const unsigned char *p)
+{
+    while (count-- > 0)
+        putByte(*p++);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* UNRESOLVED: unplaced CONST pool */
+void finishSave(void)
+{
+    if (saveUsed)
+        fwrite(saveBuffer, 1, saveUsed, saveFile);
+
+    saveLength = ftell(saveFile);
+    fseek(saveFile, 0, SEEK_SET);
+    fwrite(&saveLength, 1, sizeof(saveLength), saveFile);
+    fwrite(&saveSum, 1, sizeof(saveSum), saveFile);
+    fclose(saveFile);
+    saveFile = NULL;
+
+    mem_free(saveBuffer, SOURCE, __LINE__);
+}
+
+int checkSave(void)
+{
+    unsigned char block[256];
+    int remaining, count, i;
+    unsigned sum;
+    cipher.key = cipher.step = 0;
+
+    fread(&saveLength, 1, sizeof(saveLength), saveFile);
+    fread(&saveSum, 1, sizeof(saveSum), saveFile);
+    fseek(saveFile, 0, SEEK_END);
+    remaining = ftell(saveFile);
+    if (remaining != saveLength) {
+        fclose(saveFile);
+        saveFile = NULL;
+        return 0;
+    }
+
+    fseek(saveFile, HEADER_SIZE, SEEK_SET);
+    remaining -= HEADER_SIZE;
+    sum = 0;
+    while (remaining > 0) {
+        count = remaining;
+        if (count > 256)
+            count = 256;
+        fread(block, 1, count, saveFile);
+        for (i = 0; i < count; ++i)
+            sum += block[i];
+        remaining -= count;
+    }
+    if (sum != saveSum) {
+        fclose(saveFile);
+        saveFile = NULL;
+        return 0;
+    }
+    fseek(saveFile, HEADER_SIZE, SEEK_SET);
+    return 1;
+}
+/* UNRESOLVED: unplaced CONST pool */
+int openSave(const char *name)
+{
+    saveFile = fopen(name, "rb");
+    if (!saveFile)
+        return 0;
+    return checkSave();
+}
+/* UNRESOLVED: unplaced CONST pool */
+int openDemoSave(char *name)
+{
+    saveFile = OpenData(name, "rb");
+    if (!saveFile)
+        return 0;
+    return checkSave();
+}
+
+int getByte(void)
+{
+    int value = fgetc(saveFile);
+    if (cipher.key || cipher.step) {
+        value ^= cipher.key;
+        cipher.key += cipher.step;
+    }
+    return value;
+}
+
+void getBuffer(int count, unsigned char *p)
+{
+    while (count-- > 0)
+        *p++ = getByte();
+}
+
+__inline void skipBuffer(int count)
+{
+    while (count-- > 0)
+        getByte();
+}
+
+__inline void closeSave(void)
+{
+    if (saveFile) {
+        fclose(saveFile);
+        saveFile = NULL;
+    }
+}
+
+/* Tags are little-endian four-character codes. */
+#define TAG(a,b,c,d) ((unsigned)(a) | ((b)<<8) | ((c)<<16) | ((d)<<24))
+#define PK_DEMO TAG('D','E','M','O')
+#define PK_DEND TAG('D','E','N','D')
+#define PK_KEYS TAG('K','E','Y','S')
+#define PK_RATE TAG('R','A','T','E')
+#define PK_SAVE TAG('S','A','V','E')
+#define PK_SEND TAG('S','E','N','D')
+#define PK_GAME TAG('G','A','M','E')
+#define PK_THMB TAG('T','H','M','B')
+#define PK_MORE TAG('M','O','R','E')
+#define PK_PLAY TAG('P','L','A','Y')
+#define PK_DAMP TAG('D','A','M','P')
+#define PK_CAME TAG('C','A','M','E')
+#define PK_AREN TAG('A','R','E','N')
+#define PK_ALIE TAG('A','L','I','E')
+#define PK_FAND TAG('F','A','N','D')
+#define PK_BULL TAG('B','U','L','L')
+
+#define CHECK_SIZE(type, bytes) typedef char check_##type[(sizeof(type) == bytes) ? 1 : -1]
+CHECK_SIZE(arena_struct, 1126);
+CHECK_SIZE(alien_data, 814);
+CHECK_SIZE(Fan, 72);
+CHECK_SIZE(Bullet, 252);
+CHECK_SIZE(Player, 239);
+CHECK_SIZE(Damp, 724);
+CHECK_SIZE(Camera, 212);
+CHECK_SIZE(More, 52);
+
+extern Packet packetTable[32];
+extern int quietSave, simpleSave, num_arenas;
+extern int scope_view, sky_mode, eventState;
+
+extern Point3D eventPosition;
+extern alien_data *alternate_target;
+#pragma pack(1)
+extern struct { arena_struct *g_arenas; int levelData[3]; int fileVersion; } arena_list;
+#pragma pack()
+extern void *command_table;
+extern badguy enemies[];
+extern Bullet bullets[3];
+
+extern Damp damp_loc;
+
+extern byte floorFace[], floorPlane[];
+
+extern alien_data *get_free_alien(arena_struct *);
+extern Fan *FAN_GetNewFan(arena_struct *);
+extern unsigned bulletIndex(unsigned), bulletKind(unsigned);
+extern void restoreBullet(Bullet *);
+extern void setArena(arena_struct *), show_arena(arena_struct *);
+extern void timer_reset(Timing *);
+
+void writePacket(unsigned, const void *);
+int readSizedPacket(unsigned, void *, int *);
+int readPacket(unsigned, void *);
+Packet *findPacket(unsigned);
+void SAVE_StopDemoPlayback(void);
+alien_data *findAlien(int);
+
+#define ENCODE_PTR(type, p, base) ((type)relativeOffset((unsigned)(p), (unsigned)(base)))
+#define DECODE_PTR(type, p, base) ((type)absoluteOffset((unsigned)(p), (unsigned)(base)))
+#define STORE_ID(p) ((p) = (alien_data *)((p) ? (p)->saveId : 0))
+#define LOAD_ID(p) ((p) = findAlien((int)(p)))
+#define STORE_ARENA(p) ((p) = ENCODE_PTR(arena_struct *, p, arena_list.g_arenas))
+#define LOAD_ARENA(p) ((p) = DECODE_PTR(arena_struct *, p, arena_list.g_arenas))
+#define STORE_SCRIPT(p) ((p) = ENCODE_PTR(void *, p, command_table))
+#define LOAD_SCRIPT(p) ((p) = DECODE_PTR(void *, p, command_table))
+
+void storeAlien(alien_data *a)
+{
+    int i;
+    a->model = NULL;
+    STORE_ARENA(a->arena);
+    STORE_SCRIPT(a->path);
+    STORE_SCRIPT(a->cmdptr);
+    STORE_SCRIPT(a->ordercmdptr);
+    STORE_SCRIPT(a->death_command);
+    STORE_SCRIPT(a->anim);
+    STORE_ID(a->commander);
+    STORE_SCRIPT(a->soundno);
+    STORE_SCRIPT(a->hitsound);
+    STORE_SCRIPT(a->diesound);
+    a->ambient = NULL;
+    STORE_SCRIPT(a->ambname);
+    STORE_SCRIPT(a->pauseloc);
+    for (i = 0; i < 4; i++)
+        STORE_SCRIPT(a->gosubsr[i]);
+    for (i = 0; i < 4; i++)
+        STORE_SCRIPT(a->gosubsl[i]);
+    STORE_ID(a->gluealien);
+    STORE_ID(a->buddy);
+    STORE_ARENA(a->newarena);
+    if (a->flags & 0x200000)
+        STORE_ID(a->target);
+    if (a->flags & 0x100000) {
+        a->context = ENCODE_PTR(void *, a->context, arena_list.g_arenas);
+        STORE_SCRIPT(a->script);
+        STORE_SCRIPT(a->command);
+        STORE_SCRIPT(a->commands[0]);
+        STORE_SCRIPT(a->commands[1]);
+        STORE_SCRIPT(a->commands[2]);
+        STORE_SCRIPT(a->commands[3]);
+    }
+    if (a->flags & 0x2000)
+        STORE_SCRIPT(a->context);
+}
+/* UNRESOLVED: needs writePacket_ */
+void storeWorld(void)
+{
+    int i, id, n;
+    arena_struct *arena;
+    alien_data *a;
+    Fan *fan;
+    arena_struct saved;
+    alien_data alien;
+    Damp copy;
+    Bullet bullet, *shot;
+    Fan f;
+    More more;
+
+    id = 1;
+    for (i = 0; i < num_arenas; i++) {
+        arena = &arena_list.g_arenas[i];
+        a = &arena->control;
+        a->saveId = id++;
+        for (a = arena->alive_alien; a; a = a->next)
+            a->saveId = id++;
+    }
+    more.version = arena_list.fileVersion;
+    more.ticks = town_ticks;
+    more.duration = town_duration;
+    more.last_time_left = last_time_left;
+    more.scope = scope_view;
+    more.loop = frame_count;
+    more.blink = blink_counter;
+    more.sky = sky_mode;
+    more.target = alternate_target;
+    more.event = eventState;
+    more.position = eventPosition;
+    STORE_ID(more.target);
+    writePacket(PK_MORE, &more);
+    writePacket(PK_PLAY, &player);
+
+    copy = damp_loc;
+    STORE_ARENA(copy.player_arena);
+    STORE_ID(copy.attachment);
+    STORE_ARENA(copy.second_arena);
+    STORE_ID(copy.focus);
+    copy.contact1 = NULL;
+    copy.contact2 = NULL;
+    copy.contact3 = NULL;
+    copy.contact4 = NULL;
+    STORE_ARENA(copy.g_current_arena);
+    STORE_ARENA(copy.from);
+    STORE_ARENA(copy.to);
+    STORE_ARENA(copy.next);
+    STORE_ID(copy.platform_object);
+    for (i = 0; i < 16; i++)
+        copy.palette[i] = NULL;
+    STORE_ID(copy.decoy);
+    STORE_ID(copy.interesting_bomb);
+    STORE_ID(copy.touched_objects);
+    STORE_ID(copy.mount);
+    copy.temporary = NULL;
+    STORE_ID(copy.health_bar_object);
+    STORE_ARENA(copy.teleport);
+    writePacket(PK_DAMP, &copy);
+    writePacket(PK_CAME, &camera);
+    for (i = 0; i < num_arenas; i++) {
+        arena = &arena_list.g_arenas[i];
+        saved = *arena;
+        /* Reuse the two geometry counts for the lists following AREN. */
+        n = 0;
+        for (a = arena->alive_alien; a; a = a->next)
+            n++;
+        saved.nverts = n;
+        n = 0;
+        for (fan = arena->fans; fan; fan = fan->next)
+            n++;
+        saved.ntris = n;
+        storeAlien(&saved.control);
+        writePacket(PK_AREN, &saved);
+        for (a = arena->alive_alien; a; a = a->next) {
+            alien = *a;
+            storeAlien(&alien);
+            writePacket(PK_ALIE, &alien);
+        }
+        for (fan = arena->fans; fan; fan = fan->next) {
+            f = *fan;
+            STORE_ARENA(f.arena);
+            STORE_SCRIPT(f.script);
+            writePacket(PK_FAND, &f);
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        shot = &bullets[i];
+        bullet = *shot;
+        STORE_ARENA(bullet.arena);
+        bullet.transient = NULL;
+        bullet.kind = bulletIndex(bullet.kind);
+        STORE_ID(bullet.owner);
+        writePacket(PK_BULL, &bullet);
+    }
+}
+/* UNRESOLVED: needs writePacket_, storeWorld_ */
+void writeGame(void)
+{
+    Game game;
+    if (!simpleSave)
+        game.state = 1003;
+    else if (game_state != 6)
+        game.state = 3;
+    else
+        game.state = 6;
+    /* The PC writer leaves the reserved word untouched. */
+    game.level = level_index;
+    game.deaths = player.deaths;
+    game.air_strike = player.air_strike;
+    if (player.health > 100 || !simpleSave)
+        game.health = player.health;
+    else
+        game.health = 100;
+    writePacket(PK_GAME, &game);
+    if (!simpleSave)
+        storeWorld();
+}
+
+void restoreAlien(alien_data *a)
+{
+    int i;
+    a->model = NULL;
+    LOAD_ARENA(a->arena);
+    LOAD_SCRIPT(a->path);
+    LOAD_SCRIPT(a->cmdptr);
+    LOAD_SCRIPT(a->ordercmdptr);
+    LOAD_SCRIPT(a->death_command);
+    LOAD_SCRIPT(a->anim);
+    LOAD_ID(a->commander);
+    LOAD_SCRIPT(a->soundno);
+    LOAD_SCRIPT(a->hitsound);
+    LOAD_SCRIPT(a->diesound);
+    a->ambient = NULL;
+    LOAD_SCRIPT(a->ambname);
+    for (i = 0; i < 8; i++)
+        a->wounds[i] = NULL;
+    LOAD_SCRIPT(a->pauseloc);
+    for (i = 0; i < 4; i++)
+        LOAD_SCRIPT(a->gosubsr[i]);
+    for (i = 0; i < 4; i++)
+        LOAD_SCRIPT(a->gosubsl[i]);
+    LOAD_ID(a->gluealien);
+    if (a->standface) a->standface = floorFace;
+    if (a->standplane) a->standplane = floorPlane;
+    LOAD_ID(a->buddy);
+    LOAD_ARENA(a->newarena);
+    if (a->flags & 0x200000)
+        LOAD_ID(a->target);
+    if (a->flags & 0x100000) {
+        a->context = DECODE_PTR(void *, a->context, arena_list.g_arenas);
+        LOAD_SCRIPT(a->script);
+        LOAD_SCRIPT(a->command);
+        LOAD_SCRIPT(a->commands[0]);
+        LOAD_SCRIPT(a->commands[1]);
+        LOAD_SCRIPT(a->commands[2]);
+        LOAD_SCRIPT(a->commands[3]);
+    }
+    if (a->flags & 0x2000)
+        LOAD_SCRIPT(a->context);
+}
+/* UNRESOLVED: HIGHLOW mismatch */
+int restoreWorld(void)
+{
+    int i, j, count, size;
+    arena_struct *arena;
+    alien_data *a, *next;
+    Fan *fan, *nextFan;
+    Bullet *bullet;
+    arena_struct saved;
+    alien_data alien;
+    Damp copy;
+    Fan f;
+    More more;
+    char message[100];
+
+    /* Packet sizes below are on-disk sizes, independent of any PS1 layout. */
+    if (!readPacket(PK_MORE, &more))
+        return 0;
+    if (!readPacket(PK_PLAY, &player))
+        return 0;
+    MDK_SetupLevel(level_index);
+    traversal_init(2);
+    if (more.version != arena_list.fileVersion) {
+        ShowError("Mismatch Version on Save File");
+        return 0;
+    }
+    town_ticks = more.ticks;
+    town_duration = more.duration;
+    last_time_left = more.duration;
+    scope_view = more.scope;
+    frame_count = more.loop;
+    blink_counter = more.blink;
+    sky_mode = more.sky;
+    alternate_target = more.target;
+    eventState = more.event;
+    eventPosition = more.position;
+    if (!readPacket(PK_DAMP, &copy))
+        return 0;
+    size = sizeof(Camera);
+    if (!readSizedPacket(PK_CAME, &camera, &size))
+        return 0;
+    if (size != sizeof(Camera)) {
+        if (size == 200)
+            camera.scale[0] = camera.scale[1] = camera.scale[2] = 1;
+        else {
+            sprintf(message, "SAVE CORRUPT: CAMERA size want %d, found d", 200, size);
+            ShowError(message);
+        }
+    }
+    damp_loc = copy;
+    for (i = 0; i < num_arenas; i++) {
+        arena = &arena_list.g_arenas[i];
+        if (!readPacket(PK_AREN, &saved))
+            return 0;
+        arena->flags = saved.flags;
+        for (j = 0; j < 4; j++)
+            arena->vars[j] = saved.vars[j];
+        arena->varflags = saved.varflags;
+        memcpy(arena->bspcolflg, saved.bspcolflg, sizeof(saved.bspcolflg));
+        memcpy(arena->bspvisflg, saved.bspvisflg, sizeof(saved.bspvisflg));
+        memcpy(arena->bspviscmd, saved.bspviscmd, sizeof(saved.bspviscmd));
+        memcpy(arena->bspvisdamage, saved.bspvisdamage, sizeof(saved.bspvisdamage));
+        arena->bspvisoff1 = saved.bspvisoff1;
+        arena->bspvisoff2 = saved.bspvisoff2;
+        arena->bspvisoff3 = saved.bspvisoff3;
+        arena->control = saved.control;
+        arena->normalzang = saved.normalzang;
+
+        count = saved.nverts;
+        for (j = 0; j < count; j++) {
+            if (!get_free_alien(&arena_list.g_arenas[i])) {
+                debug_error("Error creating aliens from save file");
+                return 0;
+            }
+        }
+        for (a = arena->alive_alien; a; a = next) {
+            if (!readPacket(PK_ALIE, &alien))
+                return 0;
+            next = a->next;
+            *a = alien;
+            a->next = next;
+        }
+        count = saved.ntris;
+        for (j = 0; j < count; j++) {
+            if (!FAN_GetNewFan(&arena_list.g_arenas[i])) {
+                debug_error("Error creating fans from save file");
+                return 0;
+            }
+        }
+        for (fan = arena->fans; fan; fan = nextFan) {
+            if (!readPacket(PK_FAND, &f))
+                return 0;
+            nextFan = fan->next;
+            *fan = f;
+            fan->next = nextFan;
+        }
+    }
+    for (i = 0; i < 3; i++)
+        if (!readPacket(PK_BULL, &bullets[i]))
+            return 0;
+    LOAD_ID(alternate_target);
+    LOAD_ARENA(damp_loc.player_arena);
+    LOAD_ID(damp_loc.attachment);
+    LOAD_ARENA(damp_loc.second_arena);
+    LOAD_ID(damp_loc.focus);
+    damp_loc.contact1 = NULL;
+    damp_loc.contact2 = NULL;
+    damp_loc.contact3 = NULL;
+    damp_loc.contact4 = NULL;
+    LOAD_ARENA(damp_loc.g_current_arena);
+    LOAD_ARENA(damp_loc.from);
+    LOAD_ARENA(damp_loc.to);
+    LOAD_ARENA(damp_loc.next);
+    LOAD_ID(damp_loc.platform_object);
+    for (i = 0; i < 16; i++)
+        damp_loc.palette[i] = NULL;
+    if (damp_loc.on_floor) damp_loc.on_floor = floorFace;
+    if (damp_loc.standplane) damp_loc.standplane = floorPlane;
+    LOAD_ID(damp_loc.decoy);
+    LOAD_ID(damp_loc.interesting_bomb);
+    LOAD_ID(damp_loc.touched_objects);
+    LOAD_ID(damp_loc.mount);
+    damp_loc.temporary = NULL;
+    LOAD_ID(damp_loc.health_bar_object);
+    LOAD_ARENA(damp_loc.teleport);
+    for (i = 0; i < num_arenas; i++) {
+        arena = &arena_list.g_arenas[i];
+        restoreAlien(&arena->control);
+        arena->control.model = enemies;
+        for (a = arena->alive_alien; a; a = a->next)
+            restoreAlien(a);
+        for (fan = arena->fans; fan; fan = fan->next) {
+            LOAD_ARENA(fan->arena);
+            LOAD_SCRIPT(fan->script);
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        bullet = &bullets[i];
+        LOAD_ARENA(bullet->arena);
+        bullet->transient = NULL;
+        bullet->kind = bulletKind(bullet->kind);
+        LOAD_ID(bullet->owner);
+        if (bullet->active && bullet->part && bullet->owner)
+            bullet->part = &bullet->owner->model->objlist[bullet->partIndex];
+        restoreBullet(bullet);
+    }
+    arena = damp_loc.g_current_arena;
+    damp_loc.g_current_arena = NULL;
+    damp_loc.next = NULL;
+    damp_loc.transition = 0;
+    damp_loc.neighbour = 0;
+    damp_loc.disable_neighbour_test = 0;
+    setArena(arena);
+    show_arena(damp_loc.player_arena);
+    if (damp_loc.second_arena)
+        show_arena(damp_loc.second_arena);
+    resume_game();
+    return 1;
+}
+/* UNRESOLVED: needs readPacket_, restoreWorld_ */
+int loadDemoState(void)
+{
+    Game game;
+    if (!readPacket(PK_GAME, &game))
+        return 0;
+    simpleSave = game.state < 1000;
+    if (simpleSave)
+        game_state = game.state;
+    else
+        game_state = game.state - 1000;
+    level_index = game.level;
+    player.health = game.health;
+    player.deaths = game.deaths;
+    player.air_strike = game.air_strike;
+    if (game.level >= 6 || game.level < 0 || game.health > 150 || game.health <= 0)
+        return 0;
+    if (!simpleSave)
+        return restoreWorld();
+    return 1;
+}
+/* UNRESOLVED: needs findPacket_ */
+void writePacket(unsigned tag, const void *data)
+{
+    Packet *p = findPacket(tag);
+    if (!p)
+        return;
+    putBuffer(sizeof(Packet), (const byte *)p);
+    if (p->size)
+        putBuffer(p->size, data);
+}
+
+#define CHARS(x) ((byte *)&(x))[0], ((byte *)&(x))[1], ((byte *)&(x))[2], ((byte *)&(x))[3]
+/* UNRESOLVED: unplaced CONST pool */
+int readSizedPacket(unsigned tag, void *data, int *size)
+{
+    char message[256];
+    Packet got;
+    Packet *p;
+    int limit;
+
+    p = findPacket(tag);
+    if (!p) {
+        if (quietSave)
+            return 0;
+        sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
+        ShowError(message);
+        return 0;
+    }
+    limit = *size;
+    getBuffer(sizeof(got), (byte *)&got);
+    *size = got.size;
+    if (got.tag != p->tag || got.size > limit) {
+        if (!quietSave && got.tag != PK_DEND) {
+            sprintf(message, "SAVE CORRUPT: want %c%c%c%c:%d, found %c%c%c%c:%d",
+                    CHARS(tag), p->size, CHARS(got.tag), got.size);
+            ShowError(message);
+        }
+        return 0;
+    }
+    if (got.size)
+        getBuffer(got.size, data);
+    return 1;
+}
+/* UNRESOLVED: unplaced CONST pool */
+int readPacket(unsigned tag, void *data)
+{
+    char message[256];
+    Packet got;
+    Packet *p;
+
+    p = findPacket(tag);
+    if (!p) {
+        if (!quietSave) {
+            sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
+            ShowError(message);
+        }
+        return 0;
+    }
+    getBuffer(sizeof(got), (byte *)&got);
+    if (got.tag != p->tag || got.size != p->size) {
+        if (!quietSave && got.tag != PK_DEND) {
+            sprintf(message, "SAVE CORRUPT: want %c%c%c%c:%d, found %c%c%c%c:%d",
+                    CHARS(tag), p->size, CHARS(got.tag), got.size);
+            ShowError(message);
+        }
+        return 0;
+    }
+    if (p->size)
+        getBuffer(p->size, data);
+    return 1;
+}
+/* UNRESOLVED: unplaced CONST pool */
+int skipPacket(unsigned tag)
+{
+    char message[256];
+    Packet got;
+    Packet *p;
+
+    p = findPacket(tag);
+    if (!p) {
+        if (quietSave)
+            return 0;
+        sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
+        ShowError(message);
+        return 0;
+    }
+    getBuffer(sizeof(got), (byte *)&got);
+    if (got.tag != p->tag || got.size != p->size) {
+        if (!quietSave && got.tag != PK_DEND) {
+            sprintf(message, "SAVE CORRUPT: want %c%c%c%c:%d, found %c%c%c%c:%d",
+                    CHARS(tag), p->size, CHARS(got.tag), got.size);
+            ShowError(message);
+        }
+        return 0;
+    }
+    if (p->size)
+        skipBuffer(p->size);
+    return 1;
+}
+/* UNRESOLVED: unplaced CONST pool */
+Packet *findPacket(unsigned tag)
+{
+    int i;
+    char message[256];
+    for (i = 0; i < 32; i++)
+        if (packetTable[i].tag == tag)
+            return &packetTable[i];
+    sprintf(message, "SAVE CORRUPT: packet %d (%c%c%c%c) does not exist", tag, CHARS(tag));
+    ShowError(message);
+    return NULL;
+}
+/* UNRESOLVED: unplaced CONST pool */
+int SAVE_DemoPlayback(char *fn)
+{
+    char path[256], message[256];
+    if (demo.playing || demo.recording)
+        return 0;
+    demo.demototalframes = demo.playbacktotalframes = 0;
+    sprintf(path, "demo/%s", fn);
+    if (!openDemoSave(path)) {
+        sprintf(message, "Cannot open demo file %s", path);
+        ShowError(message);
+        return 0;
+    }
+    demo.playing = 1;
+    timer_reset(&g_timing);
+    if (!readPacket(PK_DEMO, NULL) || !readPacket(PK_KEYS, demo.data) ||
+        !readPacket(PK_RATE, &g_timing.rate)) {
+        sprintf(message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
+        ShowError(message);
+        SAVE_StopDemoPlayback();
+        return 0;
+    }
+    srand(12345);
+    return 1;
+}
+/* UNRESOLVED: needs finishSave_ */
+void SAVE_StopDemoPlayback(void)
+{
+    if (demo.playing) {
+        finishSave();
+        demo.playing = 0;
+    }
+}
+
+void captureThumbnail(Thumbnail *thumb)
+{
+    unsigned short *pixels;
+    int pitch, x, y, i, best, colour;
+    byte *dest = &thumb->image[0][0];
+    lockFrame(&pixels, &pitch);
+    pitch >>= 1;
+    pixels += 44;
+    read_palette(thumb->palette);
+    for (y = 0; y < 45; y++) {
+        for (x = 0; x < 64; x++) {
+            colour = pixels[x * 8];
+            best = 0;
+            for (i = 0; i < 256; i++)
+                if (abs(palette_remap[i] - colour) < abs(palette_remap[best] - colour))
+                    best = i;
+            *dest++ = best;
+        }
+        pixels += pitch * 8;
+    }
+    unlockFrame();
+}
+/* UNRESOLVED: extent 188 != 192 */
+int saveGame(char *name, Thumbnail *thumb, int simple)
+{
+    char message[256];
+    SaveHeader header;
+    simpleSave = simple;
+    if (startSave(name)) {
+        /* The PC code also contains an unexplained comparison of game_state to 3. */
+        header.key = rand();
+        header.step = rand();
+        writePacket(PK_SAVE, &header);
+        cipher = header;
+        writePacket(PK_THMB, thumb);
+        writeGame();
+        writePacket(PK_SEND, NULL);
+        finishSave();
+        cipher.key = cipher.step = 0;
+        srand(12345);
+        return 1;
+    }
+    {
+        const char *format = resource_find("SV_FAIL");
+        sprintf(message, format, name);
+    }
+    showMessage(message);
+    return 0;
+}
+/* UNRESOLVED: unplaced CONST pool */
+int loadGame(char *name)
+{
+    char message[256];
+    SaveHeader header;
+    simpleSave = 1;
+    if (!openSave(name)) {
+        sprintf(message, "Cannot load game %s", name);
+        ShowError(message);
+        return 0;
+    }
+    if (!readPacket(PK_SAVE, &header)) {
+        sprintf(message, "SAVE CORRUPT: %s has incorrect header", name);
+        ShowError(message);
+        closeSave();
+        return 0;
+    }
+    cipher = header;
+    MDK_SetupGame();
+    srand(12345);
+    if (!skipPacket(PK_THMB)) {
+        closeSave();
+        return 0;
+    }
+    if (!loadDemoState()) {
+        closeSave();
+        return 0;
+    }
+    closeSave();
+    if (simpleSave) {
+        if (game_state == 3) {
+            MDK_SetupLevel(level_index);
+            traversal_init(0);
+            return 1;
+        }
+        if (game_state == 6) {
+            stats_init(1);
+            return 1;
+        }
+        if (game_state != 7) {
+            init_options(0);
+            return 0;
+        }
+    }
+    return 1;
+}
+/* UNRESOLVED: needs openSave_, readPacket_ */
+int previewSave(char *name, Thumbnail *thumb, int *level, int *health, int *deaths, int *state)
+{
+    Game game;
+    SaveHeader header;
+    quietSave = 1;
+    if (!openSave(name)) {
+        quietSave = 0;
+        return 0;
+    }
+    if (!readPacket(PK_SAVE, &header)) {
+        closeSave();
+        quietSave = 0;
+        return 0;
+    }
+    cipher = header;
+    srand(12345);
+    if (!readPacket(PK_THMB, thumb)) {
+        closeSave();
+        quietSave = 0;
+        return 0;
+    }
+    if (!readPacket(PK_GAME, &game)) {
+        closeSave();
+        quietSave = 0;
+        return 0;
+    }
+    if (level) *level = game.level;
+    if (health) *health = game.health;
+    if (deaths) *deaths = game.deaths;
+    if (state) *state = game.state;
+    closeSave();
+    quietSave = 0;
+    return 1;
+}
+/* UNRESOLVED: needs openSave_ */
+int probeSave(char *name)
+{
+    quietSave = 1;
+    if (!openSave(name))
+        return 0;
+    closeSave();
+    return 1;
+}
+
+alien_data *findAlien(int id)
+{
+    int i;
+    arena_struct *arena;
+    alien_data *a;
+    for (i = 0; i < num_arenas; i++) {
+        arena = &arena_list.g_arenas[i];
+        a = &arena->control;
+        if (id == a->saveId)
+            return a;
+        for (a = arena->alive_alien; a; a = a->next)
+            if (id == a->saveId)
+                return a;
+    }
+    return NULL;
+}

@@ -45818,15 +45818,16 @@
   },
   {
    "va": "00404aff",
-   "end": "00404b0b",
+   "end": "00404b00",
    "kind": "padding",
-   "evidence": "unowned filler"
+   "evidence": "alignment before relocated float array"
   },
   {
-   "va": "00404b0b",
+   "va": "00404b00",
    "end": "00404b30",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "data-in-code",
+   "object_prefix": true,
+   "evidence": "00405332 stride 12, 004053ba bound 4, HIGHLOW 40534d/405362/40538d"
   },
   {
    "va": "00404b30",

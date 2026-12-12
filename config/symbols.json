@@ -110,6 +110,15 @@
    "provenance": "research/crosswalk high",
    "aliases": []
   },
+  "CHUNK_FindBitmap": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00404b30",
+   "status": "matched",
+   "tu": "src/main/chunks.c",
+   "provenance": "promote / src/main/chunks.c",
+   "evidence": "src/main/chunks.c CHUNK_FindBitmap_ full extent 64"
+  },
   "CHUNK_GetNewChunk": {
    "va": "00405138",
    "kind": "func",
@@ -405,6 +414,15 @@
    "provenance": "research/crosswalk high",
    "aliases": []
   },
+  "DataPath": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00423784",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c DataPath_ full extent 164"
+  },
   "DefWindowProcA": {
    "va": "0048f2a4",
    "kind": "func",
@@ -494,6 +512,24 @@
    "external": "__imp__DosDateTimeToFileTime",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "KERNEL32.dll!DosDateTimeToFileTime"
+  },
+  "ENDLEV_DrawPoly": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040b4e8",
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ full extent 112"
+  },
+  "ENDLEV_SortPolyIn": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040acc8",
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_SortPolyIn_ full extent 212"
   },
   "EndPaint": {
    "va": "0048f2ac",
@@ -641,6 +677,20 @@
    "provenance": "research/crosswalk high",
    "aliases": []
   },
+  "FALL3D_UnInit": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00410b80",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a4be, addend 00000000",
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236478,
+    "target": 4262784
+   }
+  },
   "FAN_Activate": {
    "va": "00413a94",
    "kind": "func",
@@ -754,6 +804,15 @@
    "external": "__imp__FlushFileBuffers",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "KERNEL32.dll!FlushFileBuffers"
+  },
+  "FreeCorridor": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004252d8",
+   "status": "matched",
+   "tu": "src/main/memblock.c",
+   "provenance": "promote / src/main/memblock.c",
+   "evidence": "src/main/memblock.c FreeCorridor_ full extent 44"
   },
   "GenerateMessage": {
    "va": "00425400",
@@ -1101,6 +1160,15 @@
    "provenance": "research/crosswalk high",
    "aliases": []
   },
+  "HardDiskPath": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00423828",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c HardDiskPath_ full extent 152"
+  },
   "InitializeCriticalSection": {
    "va": "0048f39c",
    "kind": "func",
@@ -1154,10 +1222,19 @@
   "MDK_SetupGame": {
    "va": "00424194",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM MDK_SetupGame via research/crosswalk/ | clears camera then player, width at +30 hex near 2.4 (PS 0x26666, PC 0x4019999a), health 100 | called by MDK_StartGame",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ full extent 144",
+   "provenance": "promote / src/main/mdkinit.c",
+   "aliases": [],
+   "tu": "src/main/mdkinit.c",
+   "previous": {
+    "va": "00424194",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM MDK_SetupGame via research/crosswalk/ | clears camera then player, width at +30 hex near 2.4 (PS 0x26666, PC 0x4019999a), health 100 | called by MDK_StartGame",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   }
   },
   "MDK_UpdateGameTimer": {
    "va": "004240c4",
@@ -1166,6 +1243,33 @@
    "evidence": "MAIN.SYM MDK_UpdateGameTimer via research/crosswalk/ | shared 'OOT_L%dA', 'OOT_L%d' | calls DAMP_ShakeScreen, GenerateMessage | called by traversal_action",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "MemBaseName": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00424a54",
+   "status": "matched",
+   "tu": "src/main/mem.c",
+   "provenance": "promote / src/main/mem.c",
+   "evidence": "src/main/mem.c MemBaseName_ full extent 156"
+  },
+  "MemBreak": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00424550",
+   "status": "matched",
+   "tu": "src/main/mem.c",
+   "provenance": "promote / src/main/mem.c",
+   "evidence": "src/main/mem.c MemBreak_ full extent 8"
+  },
+  "MemCompare": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00424f68",
+   "status": "matched",
+   "tu": "src/main/mem.c",
+   "provenance": "promote / src/main/mem.c",
+   "evidence": "src/main/mem.c MemCompare_ full extent 16"
   },
   "MoveFileA": {
    "va": "0048f3ac",
@@ -1196,6 +1300,33 @@
    "external": "__imp__OffsetRect",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "USER32.dll!OffsetRect"
+  },
+  "OpenData": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00423a74",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c OpenData_ full extent 128"
+  },
+  "OpenDirect": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00423bac",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c OpenDirect_ full extent 12"
+  },
+  "OpenHardDisk": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00423b68",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c OpenHardDisk_ full extent 68"
   },
   "PauseCode": {
    "va": "0042c5f0",
@@ -1265,6 +1396,103 @@
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "USER32.dll!ReleaseDC"
   },
+  "ResetLevel": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042519c",
+   "status": "matched",
+   "tu": "src/main/memblock.c",
+   "provenance": "promote / src/main/memblock.c",
+   "evidence": "src/main/memblock.c ResetLevel_ full extent 24"
+  },
+  "SOUND_FinishedCallback": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040331c",
+   "status": "matched",
+   "tu": "src/main/3d_sound.c",
+   "provenance": "promote / src/main/3d_sound.c",
+   "evidence": "src/main/3d_sound.c SOUND_FinishedCallback_ full extent 44"
+  },
+  "SOUND_Free": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00403bc0",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c stop_song_ field 004260d0, addend 00000000",
+   "witness": {
+    "public": "stop_song_",
+    "site": 4350160,
+    "target": 4209600
+   }
+  },
+  "SOUND_Pause": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00403160",
+   "status": "hypothesis",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c open_help_ field 00425e87, addend 00000000",
+   "witness": {
+    "public": "open_help_",
+    "site": 4349575,
+    "target": 4206944
+   }
+  },
+  "SOUND_Process": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00403348",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c stop_song_ field 004260c4, addend 00000000",
+   "witness": {
+    "public": "stop_song_",
+    "site": 4350148,
+    "target": 4207432
+   }
+  },
+  "SOUND_Resume": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004031e0",
+   "status": "hypothesis",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c close_help_ field 00425ecb, addend 00000000",
+   "witness": {
+    "public": "close_help_",
+    "site": 4349643,
+    "target": 4207072
+   }
+  },
+  "SOUND_SetVolume": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004032e8",
+   "status": "matched",
+   "tu": "src/main/3d_sound.c",
+   "provenance": "promote / src/main/3d_sound.c",
+   "evidence": "src/main/3d_sound.c SOUND_SetVolume_ full extent 52"
+  },
+  "SOUND_Silence": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00403220",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a4f2, addend 00000000",
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236530,
+    "target": 4207136
+   }
+  },
   "STREAMER_AddSection": {
    "va": "0043911c",
    "kind": "func",
@@ -1329,6 +1557,20 @@
    "provenance": "research/crosswalk high",
    "aliases": []
   },
+  "STREAM_finit": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00435210",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a4da, addend 00000000",
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236506,
+    "target": 4411920
+   }
+  },
   "STREAM_init": {
    "va": "00433b50",
    "kind": "func",
@@ -1336,6 +1578,15 @@
    "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "SameFile": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00423a28",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c SameFile_ full extent 76"
   },
   "SetConsoleCtrlHandler": {
    "va": "0048f3bc",
@@ -1486,6 +1737,29 @@
    "external": "__imp__ShowCursor",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "USER32.dll!ShowCursor"
+  },
+  "SndVolume": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046efcc",
+   "status": "hypothesis",
+   "tu": "src/main/3d_sound.c",
+   "provenance": "promote / src/main/3d_sound.c",
+   "evidence": "src/main/3d_sound.c SOUND_SetVolume_ field 00403311, addend 00000000",
+   "witness": {
+    "public": "SOUND_SetVolume_",
+    "site": 4207377,
+    "target": 4648908
+   }
+  },
+  "SplitName": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042367c",
+   "status": "matched",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c SplitName_ full extent 76"
   },
   "SystemTimeToFileTime": {
    "va": "0048f3e8",
@@ -1680,6 +1954,20 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF _EFG_Format_"
+  },
+  "_IsTable": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004923f0",
+   "status": "hypothesis",
+   "tu": "src/main/mdkfopen.c",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "evidence": "src/main/mdkfopen.c DataPath_ field 004237d6, addend 00000000",
+   "witness": {
+    "public": "DataPath_",
+    "site": 4339670,
+    "target": 4793328
+   }
   },
   "_LDScale10x": {
    "va": "0047e315",
@@ -3153,6 +3441,15 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF abort_"
   },
+  "absoluteOffset": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ebc8",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c absoluteOffset_ full extent 20"
+  },
   "access": {
    "va": "0047ad97",
    "kind": "func",
@@ -3212,6 +3509,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "alert_level": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057426c",
+   "status": "hypothesis",
+   "tu": "src/main/mdkinit.c",
+   "provenance": "promote / src/main/mdkinit.c",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241e1, addend 00000000",
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342241,
+    "target": 5718636
+   }
+  },
   "aliens": {
    "va": "00523504",
    "kind": "data",
@@ -3219,6 +3530,15 @@
    "evidence": "MAIN.SYM aliens via research/crosswalk/ | 0041b5db..0041b61a clears and links 0x4f7e0/0x32e = 400, PS 30 | shared users 4 (of 6 PS and 4 PC mapped) traversal_load, stats_init, FALL3D_Init, STREAM_init",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "alloc_enemy": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004040e0",
+   "status": "matched",
+   "tu": "src/share/allocenm.c",
+   "provenance": "promote / src/share/allocenm.c",
+   "evidence": "src/share/allocenm.c alloc_enemy_ full extent 8"
   },
   "alternate_target": {
    "va": "00491e48",
@@ -3329,19 +3649,35 @@
   "arena_list": {
    "va": "00574ae0",
    "kind": "data",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM arena_list via research/crosswalk/ | 00419c6c base used with 0x466 steps vs PS gp+4e20 and 0x4e0 | shared users 11 (of 13 PS and 12 PC mapped) get_arena, activate_arena, show_arenaname, find_arenaname, traversal_load, force_teleport",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/main/savegame.c storeAlien_ field 0042f04b, addend 00000000",
+   "provenance": "promote / src/main/savegame.c",
    "aliases": [
     "g_arenas"
    ],
    "previous": {
     "va": "00574ae0",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:35)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM arena_list via research/crosswalk/ | 00419c6c base used with 0x466 steps vs PS gp+4e20 and 0x4e0 | shared users 11 (of 13 PS and 12 PC mapped) get_arena, activate_arena, show_arenaname, find_arenaname, traversal_load, force_teleport",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "g_arenas"
+    ],
+    "previous": {
+     "va": "00574ae0",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:35)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/savegame.c",
+   "witness": {
+    "public": "storeAlien_",
+    "site": 4386891,
+    "target": 5720800
    }
   },
   "arena_load_step": {
@@ -3387,10 +3723,19 @@
   "arena_resolve_model": {
    "va": "004040e8",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:137)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/share/allocenm.c arena_resolve_model_ full extent 160",
+   "provenance": "promote / src/share/allocenm.c",
+   "aliases": [],
+   "tu": "src/share/allocenm.c",
+   "previous": {
+    "va": "004040e8",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:137)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "arena_set_neighbour": {
    "va": "0041a2d0",
@@ -3467,10 +3812,24 @@
   "blink_counter": {
    "va": "005742e8",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (game/menu/save_prompt.gd:34)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/optload.c key_repeat_ field 004290a6, addend 00000000",
+   "provenance": "promote / src/main/optload.c",
+   "aliases": [],
+   "tu": "src/main/optload.c",
+   "previous": {
+    "va": "005742e8",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (game/menu/save_prompt.gd:34)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "key_repeat_",
+    "site": 4362406,
+    "target": 5718760
+   }
   },
   "blow_off_parts_if_detail": {
    "va": "0045c498",
@@ -3515,10 +3874,24 @@
   "brightness": {
    "va": "00574242",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916f1)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/optdispl.c cycle_brightness_ field 00425acc, addend 00000000",
+   "provenance": "promote / src/main/optdispl.c",
+   "aliases": [],
+   "tu": "src/main/optdispl.c",
+   "previous": {
+    "va": "00574242",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916f1)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "cycle_brightness_",
+    "site": 4348620,
+    "target": 5718594
+   }
   },
   "bsp_leaf_tri_test": {
    "va": "00409c40",
@@ -3573,10 +3946,24 @@
   "camera": {
    "va": "005738ec",
    "kind": "data",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM camera via research/crosswalk/ | 004241b6 clears 212 bytes, width 2.4 at +30 hex, PS 200 bytes | shared users 8 (of 9 PS and 13 PC mapped) calc_camera, camera_check_walls, traversal_setdefaults, MDK_SetupGame, create_bullet, bullet_trace_airstrike_target",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241b7, addend 00000000",
+   "provenance": "promote / src/main/mdkinit.c",
+   "aliases": [],
+   "tu": "src/main/mdkinit.c",
+   "previous": {
+    "va": "005738ec",
+    "kind": "data",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM camera via research/crosswalk/ | 004241b6 clears 212 bytes, width 2.4 at +30 hex, PS 200 bytes | shared users 8 (of 9 PS and 13 PC mapped) calc_camera, camera_check_walls, traversal_setdefaults, MDK_SetupGame, create_bullet, bullet_trace_airstrike_target",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   },
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342199,
+    "target": 5716204
+   }
   },
   "camera_arena": {
    "va": "00490db4",
@@ -3611,6 +3998,20 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:321)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "camera_noroll": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574284",
+   "status": "hypothesis",
+   "tu": "src/main/mdkinit.c",
+   "provenance": "promote / src/main/mdkinit.c",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241db, addend 00000000",
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342235,
+    "target": 5718660
+   }
   },
   "camera_pitch": {
    "va": "00573918",
@@ -3676,13 +4077,50 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "captureThumbnail": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0043078c",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c captureThumbnail_ full extent 228"
+  },
+  "capturing": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1a8",
+   "status": "hypothesis",
+   "tu": "src/main/optkey.c",
+   "provenance": "promote / src/main/optkey.c",
+   "evidence": "src/main/optkey.c open_keyboard_ field 00427a76, addend 00000000",
+   "witness": {
+    "public": "open_keyboard_",
+    "site": 4356726,
+    "target": 5763496
+   }
+  },
   "cddata": {
    "va": "00573fb4",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d0)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkfopen.c DataPath_ field 00423807, addend 00000000",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "aliases": [],
+   "tu": "src/main/mdkfopen.c",
+   "previous": {
+    "va": "00573fb4",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d0)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "DataPath_",
+    "site": 4339719,
+    "target": 5717940
+   }
   },
   "change_alien_arena": {
    "va": "0043ca00",
@@ -3710,6 +4148,24 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "checkSave": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042edf0",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c checkSave_ full extent 296"
+  },
+  "check_level_keys": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004278d0",
+   "status": "matched",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c check_level_keys_ full extent 108"
+  },
   "chunks": {
    "va": "004d4c54",
    "kind": "data",
@@ -3718,6 +4174,34 @@
    "scope": "src/main/chunks.c",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "cipher": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f364",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ field 0042ec89, addend 00000000",
+   "witness": {
+    "public": "putByte_",
+    "site": 4385929,
+    "target": 5763940
+   }
+  },
+  "clearVideo": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046f8a0",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a48e, addend 00000000",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236430,
+    "target": 4651168
+   }
   },
   "climb": {
    "va": "00490db8",
@@ -3758,6 +4242,52 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF clock_"
+  },
+  "closeSave": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042f00c",
+   "scope": "src/main/savegame.c",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c closeSave_ full extent 44"
+  },
+  "close_help": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00425eac",
+   "status": "matched",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c close_help_ full extent 56"
+  },
+  "close_joystick": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004284e0",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c close_joystick_ full extent 32"
+  },
+  "close_keyboard": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00427a88",
+   "status": "matched",
+   "tu": "src/main/optkey.c",
+   "provenance": "promote / src/main/optkey.c",
+   "evidence": "src/main/optkey.c close_keyboard_ full extent 16"
+  },
+  "close_mouse": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042a238",
+   "status": "matched",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c close_mouse_ full extent 16"
   },
   "cmi_find_arena_script": {
    "va": "0043da80",
@@ -3802,19 +4332,58 @@
   "command_table": {
    "va": "00574b2c",
    "kind": "data",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM command_table via research/crosswalk/ | 0041b1fe address, 0041b66c loaded pointer, common cmdtab family | shared users 7 (of 7 PS and 8 PC mapped) traversal_load, setup_alien_defaults, arena_aliens, cmdtab_get_arena_info, cmdtab_get_arena_control, tcmd_alien",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/main/savegame.c storeAlien_ field 0042f05c, addend 00000000",
+   "provenance": "promote / src/main/savegame.c",
    "aliases": [
     "g_cmi"
    ],
    "previous": {
     "va": "00574b2c",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:32)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM command_table via research/crosswalk/ | 0041b1fe address, 0041b66c loaded pointer, common cmdtab family | shared users 7 (of 7 PS and 8 PC mapped) traversal_load, setup_alien_defaults, arena_aliens, cmdtab_get_arena_info, cmdtab_get_arena_control, tcmd_alien",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "g_cmi"
+    ],
+    "previous": {
+     "va": "00574b2c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:32)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/savegame.c",
+   "witness": {
+    "public": "storeAlien_",
+    "site": 4386908,
+    "target": 5720876
+   }
+  },
+  "compare_saves": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428cf0",
+   "status": "matched",
+   "tu": "src/main/optload.c",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c compare_saves_ full extent 12"
+  },
+  "config_changed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057424a",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c toggle_joy_button_ field 0042860a, addend 00000000",
+   "witness": {
+    "public": "toggle_joy_button_",
+    "site": 4359690,
+    "target": 5718602
    }
   },
   "configuration_keys": {
@@ -3906,6 +4475,15 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:902)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "cycle_brightness": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00425ab4",
+   "status": "matched",
+   "tu": "src/main/optdispl.c",
+   "provenance": "promote / src/main/optdispl.c",
+   "evidence": "src/main/optdispl.c cycle_brightness_ full extent 84"
   },
   "cyl_bsp_coll": {
    "va": "004093e0",
@@ -4417,6 +4995,48 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "demo": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004919d4",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a47d, addend 00000004",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236413,
+    "target": 4790744
+   }
+  },
+  "demo_list_fp": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574294",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a465, addend 00000000",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236389,
+    "target": 5718676
+   }
+  },
+  "demo_mode_on": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574290",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a472, addend 00000000",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236402,
+    "target": 5718672
+   }
+  },
   "destroy_alien": {
    "va": "0043d670",
    "kind": "func",
@@ -4493,6 +5113,16 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "draw_abort_item": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00403c70",
+   "scope": "src/main/abortcon.c",
+   "status": "matched",
+   "tu": "src/main/abortcon.c",
+   "provenance": "promote / src/main/abortcon.c",
+   "evidence": "src/main/abortcon.c draw_abort_item_ full extent 136"
+  },
   "draw_damp": {
    "va": "004646a4",
    "kind": "func",
@@ -4511,6 +5141,34 @@
     "aliases": []
    }
   },
+  "draw_menu_text": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042c4d8",
+   "status": "hypothesis",
+   "tu": "src/main/optmenu.c",
+   "provenance": "promote / src/main/optmenu.c",
+   "evidence": "src/main/optmenu.c option_row_ field 0042986a, addend 00000000",
+   "witness": {
+    "public": "option_row_",
+    "site": 4364394,
+    "target": 4375768
+   }
+  },
+  "draw_text": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00415bd8",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c joy_label_ field 00428214, addend 00000000",
+   "witness": {
+    "public": "joy_label_",
+    "site": 4358676,
+    "target": 4283352
+   }
+  },
   "draw_updatetimer": {
    "va": "00420cb0",
    "kind": "func",
@@ -4518,6 +5176,20 @@
    "evidence": "MAIN.SYM draw_updatetimer via research/crosswalk/ | two angles wrapped using 6.28318530717958 at PC 0049486c, exactly PS double 411921fb54442d11 divided by 65536 | calls draw_updatetimer2 | called by draw_hud",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "drawscreen": {
+   "aliases": [],
+   "kind": "data",
+   "va": "005742a4",
+   "status": "hypothesis",
+   "tu": "src/main/mdkinit.c",
+   "provenance": "promote / src/main/mdkinit.c",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241cf, addend 00000000",
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342223,
+    "target": 5718692
+   }
   },
   "edge_columns": {
    "va": "00491d7c",
@@ -4550,6 +5222,20 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:664)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "endlev": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490598",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_SortPolyIn_ field 0040ad08, addend 00000004",
+   "witness": {
+    "public": "ENDLEV_SortPolyIn_",
+    "site": 4238600,
+    "target": 4785564
+   }
   },
   "enemies": {
    "va": "00520a84",
@@ -4601,6 +5287,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "exclusive_buttons": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490530",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c toggle_joy_button_ field 0042861a, addend 00000000",
+   "witness": {
+    "public": "toggle_joy_button_",
+    "site": 4359706,
+    "target": 4785456
+   }
+  },
   "exit": {
    "va": "004796fa",
    "kind": "func",
@@ -4631,6 +5331,15 @@
    "status": "label",
    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1452)",
    "provenance": "research/labels",
+   "aliases": []
+  },
+  "fallback_material": {
+   "va": "0057ec28",
+   "kind": "data",
+   "status": "confirmed",
+   "provenance": "MDKD3D HIGHLOW and consumer review, integration 1",
+   "evidence": "Clear just after both archive registrations at 422ecd/422f28, returned on failed material search at 4230dc and used by 4231be.",
+   "size": 4,
    "aliases": []
   },
   "fan_create_box": {
@@ -4680,6 +5389,20 @@
    "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "fatal_find_error": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040a3cc",
+   "status": "hypothesis",
+   "tu": "src/share/loadmats.c",
+   "provenance": "promote / src/share/loadmats.c",
+   "evidence": "src/share/loadmats.c find_main_material_ field 00423033, addend 00000000",
+   "witness": {
+    "public": "find_main_material_",
+    "site": 4337715,
+    "target": 4236236
+   }
   },
   "fatal_open_error": {
    "va": "0040a394",
@@ -4769,6 +5492,15 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "findAlien": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00430c74",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c findAlien_ full extent 100"
+  },
   "find_advance_spot": {
    "va": "0045dfac",
    "kind": "func",
@@ -4810,6 +5542,15 @@
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "find_main_material": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00422ff4",
+   "status": "matched",
+   "tu": "src/share/loadmats.c",
+   "provenance": "promote / src/share/loadmats.c",
+   "evidence": "src/share/loadmats.c find_main_material_ full extent 92"
   },
   "find_model_part": {
    "va": "0045edf4",
@@ -4869,6 +5610,34 @@
    "scope": "src/main/traverse.c",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "floorFace": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00491afc",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c restoreAlien_ field 0042faec, addend 00000000",
+   "witness": {
+    "public": "restoreAlien_",
+    "site": 4389612,
+    "target": 4791036
+   }
+  },
+  "floorPlane": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00491b20",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c restoreAlien_ field 0042f9e0, addend 00000000",
+   "witness": {
+    "public": "restoreAlien_",
+    "site": 4389344,
+    "target": 4791072
+   }
   },
   "flushall": {
    "va": "0047ed25",
@@ -5064,6 +5833,20 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF ftell_"
   },
+  "function_keys": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057eb78",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c check_level_keys_ field 004278dc, addend 00000000",
+   "witness": {
+    "public": "check_level_keys_",
+    "site": 4356316,
+    "target": 5761912
+   }
+  },
   "fwrite": {
    "va": "0047a614",
    "kind": "func",
@@ -5235,10 +6018,24 @@
   "game_state": {
    "va": "00574262",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:925)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a4ad, addend 00000000",
+   "provenance": "promote / src/main/demo.c",
+   "aliases": [],
+   "tu": "src/main/demo.c",
+   "previous": {
+    "va": "00574262",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:925)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236461,
+    "target": 5718626
+   }
   },
   "gen_alien": {
    "va": "0045cdec",
@@ -5276,6 +6073,24 @@
     "aliases": []
    }
   },
+  "getBuffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042efb8",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c getBuffer_ full extent 44"
+  },
+  "getByte": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ef68",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c getByte_ full extent 80"
+  },
   "get_arena": {
    "va": "00419c54",
    "kind": "func",
@@ -5293,6 +6108,16 @@
     "provenance": "research/labels",
     "aliases": []
    }
+  },
+  "get_config_vol": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00402c7c",
+   "scope": "src/main/3d_sound.c",
+   "status": "matched",
+   "tu": "src/main/3d_sound.c",
+   "provenance": "promote / src/main/3d_sound.c",
+   "evidence": "src/main/3d_sound.c get_config_vol_ full extent 60"
   },
   "get_flag_ptr": {
    "va": "00440a34",
@@ -5330,6 +6155,15 @@
     "provenance": "research/labels",
     "aliases": []
    }
+  },
+  "get_materials": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00422fe8",
+   "status": "matched",
+   "tu": "src/share/loadmats.c",
+   "provenance": "promote / src/share/loadmats.c",
+   "evidence": "src/share/loadmats.c get_materials_ full extent 12"
   },
   "get_var_ptr": {
    "va": "00440944",
@@ -5390,6 +6224,29 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF getpid_"
   },
+  "gf_text_bigcen": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00415b30",
+   "status": "hypothesis",
+   "tu": "src/main/abortcon.c",
+   "provenance": "promote / src/main/abortcon.c",
+   "evidence": "src/main/abortcon.c draw_abort_item_ field 00403cb0, addend 00000000",
+   "witness": {
+    "public": "draw_abort_item_",
+    "site": 4209840,
+    "target": 4283184
+   }
+  },
+  "gif_get_code": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0041f630",
+   "status": "matched",
+   "tu": "src/share/gifread.c",
+   "provenance": "promote / src/share/gifread.c",
+   "evidence": "src/share/gifread.c gif_get_code_ full extent 632"
+  },
   "glass_rgba_or_stream_alpha": {
    "va": "005744d8",
    "kind": "data",
@@ -5444,18 +6301,46 @@
   "hddata": {
    "va": "00574034",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d9)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkfopen.c DataPath_ field 00423797, addend 00000000",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "aliases": [],
+   "tu": "src/main/mdkfopen.c",
+   "previous": {
+    "va": "00574034",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d9)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "DataPath_",
+    "site": 4339607,
+    "target": 5718068
+   }
   },
   "hduse": {
    "va": "005740b4",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913e2)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkfopen.c DataPath_ field 0042378f, addend 00000000",
+   "provenance": "promote / src/main/mdkfopen.c",
+   "aliases": [],
+   "tu": "src/main/mdkfopen.c",
+   "previous": {
+    "va": "005740b4",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913e2)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "DataPath_",
+    "site": 4339599,
+    "target": 5718196
+   }
   },
   "headshots": {
    "va": "00573c4c",
@@ -5480,6 +6365,15 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1272)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "help_line": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00425ee4",
+   "status": "matched",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c help_line_ full extent 124"
   },
   "hits": {
    "va": "00573c48",
@@ -5515,6 +6409,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "illegal_demo": {
+   "aliases": [],
+   "kind": "data",
+   "va": "005742a0",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a489, addend 00000000",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236425,
+    "target": 5718688
+   }
+  },
   "immediate_pickups": {
    "va": "004920e0",
    "kind": "data",
@@ -5522,6 +6430,20 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:218)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "init_options": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042618c",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a49d, addend 00000000",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236445,
+    "target": 4350348
+   }
   },
   "input_read_axes": {
    "va": "00408334",
@@ -5555,6 +6477,20 @@
     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:228 | tools/python/script_opcodes.json:970 | tools/python/script_opcodes.json:2754 | tools/python/script_opcodes.json:2891 | tools/python/script_opcodes.json:4192)",
     "provenance": "research/labels",
     "aliases": []
+   }
+  },
+  "intro_finit": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00421804",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a4fb, addend 00000000",
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236539,
+    "target": 4331524
    }
   },
   "inventory": {
@@ -5650,6 +6586,99 @@
    "external": "__imp__joyGetPosEx",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "WINMM.dll!joyGetPosEx"
+  },
+  "joy_axes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1d4",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 00428498, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359320,
+    "target": 5763540
+   }
+  },
+  "joy_button": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1d0",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 0042847f, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359295,
+    "target": 5763536
+   }
+  },
+  "joy_buttons": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1e0",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 0042849d, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359325,
+    "target": 5763552
+   }
+  },
+  "joy_label": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004281d8",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c joy_label_ full extent 96"
+  },
+  "joy_limit": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1e4",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 0042848e, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359310,
+    "target": 5763556
+   }
+  },
+  "joy_row": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1dc",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c joy_label_ field 004281fb, addend 00000000",
+   "witness": {
+    "public": "joy_label_",
+    "site": 4358651,
+    "target": 5763548
+   }
+  },
+  "joy_sample": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1b0",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 00428464, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359268,
+    "target": 5763504
+   }
   },
   "joycenx": {
    "va": "005740dc",
@@ -5838,10 +6867,38 @@
   "joyon": {
    "va": "005740d4",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049142a)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/optjoy.c open_joystick_ field 00428488, addend 00000000",
+   "provenance": "promote / src/main/optjoy.c",
+   "aliases": [],
+   "tu": "src/main/optjoy.c",
+   "previous": {
+    "va": "005740d4",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049142a)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359304,
+    "target": 5718228
+   }
+  },
+  "joystick_caps": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046e8c8",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 004284a8, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359336,
+    "target": 4647112
+   }
   },
   "joytype": {
    "va": "005740fc",
@@ -5870,10 +6927,24 @@
   "joywbuttmapa": {
    "va": "00574118",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914b1)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/optjoy.c toggle_joy_button_ field 004285e9, addend 00000000",
+   "provenance": "promote / src/main/optjoy.c",
+   "aliases": [],
+   "tu": "src/main/optjoy.c",
+   "previous": {
+    "va": "00574118",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914b1)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "toggle_joy_button_",
+    "site": 4359657,
+    "target": 5718296
+   }
   },
   "joywbuttmapb": {
    "va": "0057411c",
@@ -5986,6 +7057,29 @@
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:233 | tools/python/script_opcodes.json:5911)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "key_repeat": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042908c",
+   "status": "matched",
+   "tu": "src/main/optload.c",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c key_repeat_ full extent 116"
+  },
+  "key_row": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1ac",
+   "status": "hypothesis",
+   "tu": "src/main/optkey.c",
+   "provenance": "promote / src/main/optkey.c",
+   "evidence": "src/main/optkey.c open_keyboard_ field 00427a7c, addend 00000000",
+   "witness": {
+    "public": "open_keyboard_",
+    "site": 4356732,
+    "target": 5763500
+   }
   },
   "keydown": {
    "va": "005741ce",
@@ -6147,6 +7241,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "last_time_left": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574278",
+   "status": "hypothesis",
+   "tu": "src/main/mdkinit.c",
+   "provenance": "promote / src/main/mdkinit.c",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241bd, addend 00000000",
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342205,
+    "target": 5718648
+   }
+  },
   "ledge_reach": {
    "va": "0049798c",
    "kind": "data",
@@ -6174,10 +7282,24 @@
   "level_index": {
    "va": "00574268",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241e9, addend 00000000",
+   "provenance": "promote / src/main/mdkinit.c",
+   "aliases": [],
+   "tu": "src/main/mdkinit.c",
+   "previous": {
+    "va": "00574268",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342249,
+    "target": 5718632
+   }
   },
   "level_order": {
    "va": "00490030",
@@ -6202,6 +7324,20 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2461)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "live_joystick": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ea10",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 00428469, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359273,
+    "target": 5761552
+   }
   },
   "loaded_samples": {
    "va": "004d2e20",
@@ -6234,6 +7370,20 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF localtime_"
+  },
+  "lockFrame": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004743ac",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c captureThumbnail_ field 004307ad, addend 00000000",
+   "witness": {
+    "public": "captureThumbnail_",
+    "site": 4392877,
+    "target": 4670380
+   }
   },
   "locked_object": {
    "va": "00573a8c",
@@ -6301,6 +7451,29 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "match_name": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0043a070",
+   "status": "hypothesis",
+   "tu": "src/share/allocenm.c",
+   "provenance": "promote / src/share/allocenm.c",
+   "evidence": "src/share/allocenm.c arena_resolve_model_ field 00404137, addend 00000000",
+   "witness": {
+    "public": "arena_resolve_model_",
+    "site": 4210999,
+    "target": 4431984
+   }
+  },
+  "materials": {
+   "va": "0057ec10",
+   "kind": "data",
+   "status": "confirmed",
+   "provenance": "MDKD3D HIGHLOW and consumer review, integration 1",
+   "evidence": "422e96..422ea2 clears 24 bytes, 422eb5..422ec4 registers +4/+8 from archive +20. Independent 422f34..422f70 walks 56-byte entries and clears same 24 bytes.",
+   "size": 24,
+   "aliases": []
+  },
   "max_573aa8": {
    "va": "00467f7c",
    "kind": "func",
@@ -6341,6 +7514,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "memblock": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00501474",
+   "status": "hypothesis",
+   "tu": "src/main/memblock.c",
+   "provenance": "promote / src/main/memblock.c",
+   "evidence": "src/main/memblock.c ResetLevel_ field 004251a0, addend 0000000c",
+   "witness": {
+    "public": "ResetLevel_",
+    "site": 4346272,
+    "target": 5248128
+   }
+  },
   "memcpy": {
    "va": "00482524",
    "kind": "func",
@@ -6371,6 +7558,34 @@
     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:5)",
     "provenance": "research/labels",
     "aliases": []
+   }
+  },
+  "menu_mode": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574263",
+   "status": "hypothesis",
+   "tu": "src/main/optkey.c",
+   "provenance": "promote / src/main/optkey.c",
+   "evidence": "src/main/optkey.c open_keyboard_ field 00427a70, addend 00000000",
+   "witness": {
+    "public": "open_keyboard_",
+    "site": 4356720,
+    "target": 5718627
+   }
+  },
+  "menu_row": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f240",
+   "status": "hypothesis",
+   "tu": "src/main/optmenu.c",
+   "provenance": "promote / src/main/optmenu.c",
+   "evidence": "src/main/optmenu.c option_row_ field 00429859, addend 00000000",
+   "witness": {
+    "public": "option_row_",
+    "site": 4364377,
+    "target": 5763648
    }
   },
   "message_queue": {
@@ -6416,10 +7631,24 @@
   "model_draw_triangle": {
    "va": "0040e770",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:148)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ field 0040b547, addend 00000000",
+   "provenance": "promote / src/main/endlev.c",
+   "aliases": [],
+   "tu": "src/main/endlev.c",
+   "previous": {
+    "va": "0040e770",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:148)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "ENDLEV_DrawPoly_",
+    "site": 4240711,
+    "target": 4253552
+   }
   },
   "model_find_part": {
    "va": "0045ee40",
@@ -6452,6 +7681,71 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "mouse_axes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f248",
+   "status": "hypothesis",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c open_mouse_ field 0042a0fc, addend 00000000",
+   "witness": {
+    "public": "open_mouse_",
+    "site": 4366588,
+    "target": 5763656
+   }
+  },
+  "mouse_buttons": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f250",
+   "status": "hypothesis",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c open_mouse_ field 0042a102, addend 00000000",
+   "witness": {
+    "public": "open_mouse_",
+    "site": 4366594,
+    "target": 5763664
+   }
+  },
+  "mouse_column": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f244",
+   "status": "hypothesis",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c open_mouse_ field 0042a0f6, addend 00000000",
+   "witness": {
+    "public": "open_mouse_",
+    "site": 4366582,
+    "target": 5763652
+   }
+  },
+  "mouse_label": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00429e58",
+   "status": "matched",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c mouse_label_ full extent 96"
+  },
+  "mouse_row": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f24c",
+   "status": "hypothesis",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c mouse_label_ field 00429e7b, addend 00000000",
+   "witness": {
+    "public": "mouse_label_",
+    "site": 4365947,
+    "target": 5763660
+   }
   },
   "mousedaxesmap": {
    "va": "005741a6",
@@ -6552,10 +7846,24 @@
   "mousewbuttmapa": {
    "va": "00574182",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915ad)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/optmouse.c toggle_mouse_button_ field 0042a1f9, addend 00000000",
+   "provenance": "promote / src/main/optmouse.c",
+   "aliases": [],
+   "tu": "src/main/optmouse.c",
+   "previous": {
+    "va": "00574182",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915ad)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "toggle_mouse_button_",
+    "site": 4366841,
+    "target": 5718402
+   }
   },
   "mousewbuttmapb": {
    "va": "00574186",
@@ -6640,10 +7948,24 @@
   "mto_arena_buffer": {
    "va": "004235b4",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:44)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/share/allocenm.c arena_resolve_model_ field 004040f6, addend 00000000",
+   "provenance": "promote / src/share/allocenm.c",
+   "aliases": [],
+   "tu": "src/share/allocenm.c",
+   "previous": {
+    "va": "004235b4",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:44)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "arena_resolve_model_",
+    "site": 4210934,
+    "target": 4339124
+   }
   },
   "mto_begin_arena": {
    "va": "00423448",
@@ -6706,19 +8028,35 @@
   "num_arenas": {
    "va": "00574ad8",
    "kind": "data",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM num_arenas via research/crosswalk/ | 00419c7f loop bound vs PS gp+4e24, 0041b4b5 times stride | shared users 8 (of 8 PS and 8 PC mapped) get_arena, show_arenaname, find_arenaname, traversal_load, force_teleport, fix_connect",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/main/savegame.c findAlien_ field 00430c7f, addend 00000000",
+   "provenance": "promote / src/main/savegame.c",
    "aliases": [
     "g_arena_count"
    ],
    "previous": {
     "va": "00574ad8",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:36)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM num_arenas via research/crosswalk/ | 00419c7f loop bound vs PS gp+4e24, 0041b4b5 times stride | shared users 8 (of 8 PS and 8 PC mapped) get_arena, show_arenaname, find_arenaname, traversal_load, force_teleport, fix_connect",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "g_arena_count"
+    ],
+    "previous": {
+     "va": "00574ad8",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:36)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/savegame.c",
+   "witness": {
+    "public": "findAlien_",
+    "site": 4394111,
+    "target": 5720792
    }
   },
   "object_explode": {
@@ -6771,13 +8109,72 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF open_"
   },
+  "open_help": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00425e70",
+   "status": "matched",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c open_help_ full extent 60"
+  },
+  "open_joystick": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428454",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ full extent 140"
+  },
+  "open_keyboard": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00427a60",
+   "status": "matched",
+   "tu": "src/main/optkey.c",
+   "provenance": "promote / src/main/optkey.c",
+   "evidence": "src/main/optkey.c open_keyboard_ full extent 40"
+  },
+  "open_mouse": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042a0d4",
+   "status": "matched",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c open_mouse_ full extent 60"
+  },
+  "option_row": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00429838",
+   "status": "matched",
+   "tu": "src/main/optmenu.c",
+   "provenance": "promote / src/main/optmenu.c",
+   "evidence": "src/main/optmenu.c option_row_ full extent 80"
+  },
   "palette_remap": {
    "va": "00581c28",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2234)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/savegame.c captureThumbnail_ field 004307eb, addend 00000000",
+   "provenance": "promote / src/main/savegame.c",
+   "aliases": [],
+   "tu": "src/main/savegame.c",
+   "previous": {
+    "va": "00581c28",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2234)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "captureThumbnail_",
+    "site": 4392939,
+    "target": 5774376
+   }
   },
   "palette_subset": {
    "va": "005736a4",
@@ -6894,19 +8291,35 @@
   "player": {
    "va": "00574324",
    "kind": "data",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM player via research/crosswalk/ | 004241f7..00424213 clears 239 bytes then sets health 100. npickups at +bc in both | shared users 16 (of 28 PS and 17 PC mapped) MDK_SetupGame, tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, DAMP_ControlSnowBoard",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241f8, addend 00000000",
+   "provenance": "promote / src/main/mdkinit.c",
    "aliases": [
     "health"
    ],
    "previous": {
     "va": "00574324",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM player via research/crosswalk/ | 004241f7..00424213 clears 239 bytes then sets health 100. npickups at +bc in both | shared users 16 (of 28 PS and 17 PC mapped) MDK_SetupGame, tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, DAMP_ControlSnowBoard",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "health"
+    ],
+    "previous": {
+     "va": "00574324",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/mdkinit.c",
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342264,
+    "target": 5718820
    }
   },
   "player_bounds": {
@@ -6924,6 +8337,31 @@
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:240 | tools/python/script_opcodes.json:6371)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "previous_mode": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ed30",
+   "status": "hypothesis",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c open_help_ field 00425e9c, addend 00000000",
+   "witness": {
+    "public": "open_help_",
+    "site": 4349596,
+    "target": 5762352
+   }
+  },
+  "primary_adapter": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042b440",
+   "external": "_primary_adapter@16",
+   "abi_evidence": "Watcom stdcall OMF decoration _primary_adapter@16 in src/main/optperf.c",
+   "status": "matched",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c _primary_adapter@16 full extent 40"
   },
   "printf": {
    "va": "00479c96",
@@ -6949,6 +8387,16 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "processing_chunk": {
+   "va": "004900f8",
+   "kind": "data",
+   "status": "confirmed",
+   "provenance": "MDKD3D HIGHLOW and consumer review, integration 1",
+   "evidence": "Current chunk saved at 405144, restored at 40515c/405188/40519e and updated during list processing at 405eb8/405ed9. PS1 chunks unit 7 processing_chunk.",
+   "scope": "src/main/chunks.c",
+   "size": 4,
+   "aliases": []
+  },
   "project_divide": {
    "va": "0046da10",
    "kind": "func",
@@ -6960,10 +8408,38 @@
   "project_point": {
    "va": "0046e1e8",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:131)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ field 0040b511, addend 00000000",
+   "provenance": "promote / src/main/endlev.c",
+   "aliases": [],
+   "tu": "src/main/endlev.c",
+   "previous": {
+    "va": "0046e1e8",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:131)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "ENDLEV_DrawPoly_",
+    "site": 4240657,
+    "target": 4645352
+   }
+  },
+  "pumpEvents": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046ff9c",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c waitDemo_ field 0040a760, addend 00000000",
+   "witness": {
+    "public": "waitDemo_",
+    "site": 4237152,
+    "target": 4652956
+   }
   },
   "push": {
    "va": "00573c08",
@@ -6990,6 +8466,24 @@
     "provenance": "research/labels",
     "aliases": []
    }
+  },
+  "putBuffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ed14",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putBuffer_ full extent 44"
+  },
+  "putByte": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ec80",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ full extent 148"
   },
   "put_free_alien": {
    "va": "0045fce0",
@@ -7055,6 +8549,20 @@
     "aliases": []
    }
   },
+  "read_palette": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00470af8",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c captureThumbnail_ field 004307c5, addend 00000000",
+   "witness": {
+    "public": "captureThumbnail_",
+    "site": 4392901,
+    "target": 4655864
+   }
+  },
   "red_flash": {
    "va": "00573b70",
    "kind": "data",
@@ -7062,6 +8570,66 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1266)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "refresh_colors": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00474b00",
+   "status": "hypothesis",
+   "tu": "src/main/optdispl.c",
+   "provenance": "promote / src/main/optdispl.c",
+   "evidence": "src/main/optdispl.c cycle_brightness_ field 00425af7, addend 00000000",
+   "witness": {
+    "public": "cycle_brightness_",
+    "site": 4348663,
+    "target": 4672256
+   }
+  },
+  "refresh_display": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00475b2c",
+   "status": "hypothesis",
+   "tu": "src/main/optdispl.c",
+   "provenance": "promote / src/main/optdispl.c",
+   "evidence": "src/main/optdispl.c cycle_brightness_ field 00425afc, addend 00000000",
+   "witness": {
+    "public": "cycle_brightness_",
+    "site": 4348668,
+    "target": 4676396
+   }
+  },
+  "relativeOffset": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ebb0",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c relativeOffset_ full extent 24"
+  },
+  "release_materials": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00422f34",
+   "status": "matched",
+   "tu": "src/share/loadmats.c",
+   "provenance": "promote / src/share/loadmats.c",
+   "evidence": "src/share/loadmats.c release_materials_ full extent 76"
+  },
+  "release_texture": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004749c4",
+   "status": "hypothesis",
+   "tu": "src/share/loadmats.c",
+   "provenance": "promote / src/share/loadmats.c",
+   "evidence": "src/share/loadmats.c release_materials_ field 00422f51, addend 00000000",
+   "witness": {
+    "public": "release_materials_",
+    "site": 4337489,
+    "target": 4671940
+   }
   },
   "remove": {
    "va": "004793da",
@@ -7079,6 +8647,71 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF rename_"
   },
+  "repeat_at": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f238",
+   "status": "hypothesis",
+   "tu": "src/main/optload.c",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c key_repeat_ field 00429092, addend 00000000",
+   "witness": {
+    "public": "key_repeat_",
+    "site": 4362386,
+    "target": 5763640
+   }
+  },
+  "repeat_key": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00491384",
+   "status": "hypothesis",
+   "tu": "src/main/optload.c",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c key_repeat_ field 0042909c, addend 00000000",
+   "witness": {
+    "public": "key_repeat_",
+    "site": 4362396,
+    "target": 4789124
+   }
+  },
+  "requested_level": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f198",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c check_level_keys_ field 004278d6, addend 00000000",
+   "witness": {
+    "public": "check_level_keys_",
+    "site": 4356310,
+    "target": 5763480
+   }
+  },
+  "resetDemo": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040a4a8",
+   "status": "matched",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ full extent 116"
+  },
+  "resetPalette": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004148b0",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ field 0040a493, addend 00000000",
+   "witness": {
+    "public": "stopDemo_",
+    "site": 4236435,
+    "target": 4278448
+   }
+  },
   "resolve_anim_ref": {
    "va": "00440b88",
    "kind": "func",
@@ -7090,10 +8723,47 @@
   "resource_find": {
    "va": "00415620",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:256 | tools/python/script_opcodes.json:6467)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/optjoy.c joy_label_ field 004281e9, addend 00000000",
+   "provenance": "promote / src/main/optjoy.c",
+   "aliases": [],
+   "tu": "src/main/optjoy.c",
+   "previous": {
+    "va": "00415620",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:256 | tools/python/script_opcodes.json:6467)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "joy_label_",
+    "site": 4358633,
+    "target": 4281888
+   }
+  },
+  "restoreAlien": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042f834",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c restoreAlien_ full extent 740"
+  },
+  "resume_game": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0041bc98",
+   "status": "hypothesis",
+   "tu": "src/main/opthelp.c",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c close_help_ field 00425ed9, addend 00000000",
+   "witness": {
+    "public": "close_help_",
+    "site": 4349657,
+    "target": 4308120
+   }
   },
   "rewind": {
    "va": "0047a8fa",
@@ -7146,20 +8816,31 @@
   "rndint": {
    "va": "00402b24",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM rndint via research/crosswalk/ | both multiply the sole argument by a helper return, then arithmetic shift by 15 | called by create_ricochet, draw_damp, tmove_damp1, find_hide, move_hide, find_jump_set et al. | in draw_stats_item between SOUND_SpotEffectOne and SOUND_SpotEffectDup at PS 8006cacc / PC 00433160",
-   "provenance": "research/crosswalk high",
+   "status": "matched",
+   "evidence": "src/main/main.c rndint_ full extent 23",
+   "provenance": "promote / src/main/main.c",
    "aliases": [
     "rand_below"
    ],
    "previous": {
     "va": "00402b24",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:260 | tools/python/script_opcodes.json:993 | tools/python/script_opcodes.json:1015 | tools/python/script_opcodes.json:2188 | tools/python/script_opcodes.json:2221 | tools/python/script_opcodes.json:6604); alternatives=rand_n,random",
-    "provenance": "research/labels",
-    "aliases": []
-   }
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM rndint via research/crosswalk/ | both multiply the sole argument by a helper return, then arithmetic shift by 15 | called by create_ricochet, draw_damp, tmove_damp1, find_hide, move_hide, find_jump_set et al. | in draw_stats_item between SOUND_SpotEffectOne and SOUND_SpotEffectDup at PS 8006cacc / PC 00433160",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "rand_below"
+    ],
+    "previous": {
+     "va": "00402b24",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:260 | tools/python/script_opcodes.json:993 | tools/python/script_opcodes.json:1015 | tools/python/script_opcodes.json:2188 | tools/python/script_opcodes.json:2221 | tools/python/script_opcodes.json:6604); alternatives=rand_n,random",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/main.c"
   },
   "roll_set": {
    "va": "0057ff74",
@@ -7168,6 +8849,15 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:57)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "rotatePoly": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040b364",
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c rotatePoly_ full extent 104"
   },
   "round": {
    "va": "004797c0",
@@ -7217,6 +8907,90 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "saveBuffer": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f354",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ field 0042ecc1, addend 00000000",
+   "witness": {
+    "public": "putByte_",
+    "site": 4385985,
+    "target": 5763924
+   }
+  },
+  "saveFile": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00491b30",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ field 0042ecf1, addend 00000000",
+   "witness": {
+    "public": "putByte_",
+    "site": 4386033,
+    "target": 4791088
+   }
+  },
+  "saveLength": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f350",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c checkSave_ field 0042ee1d, addend 00000000",
+   "witness": {
+    "public": "checkSave_",
+    "site": 4386333,
+    "target": 5763920
+   }
+  },
+  "saveSum": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f358",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ field 0042ecb5, addend 00000000",
+   "witness": {
+    "public": "putByte_",
+    "site": 4385973,
+    "target": 5763928
+   }
+  },
+  "saveUsed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f35c",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ field 0042ecbb, addend 00000000",
+   "witness": {
+    "public": "putByte_",
+    "site": 4385979,
+    "target": 5763932
+   }
+  },
+  "saved_joyon": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f1d8",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c open_joystick_ field 00428493, addend 00000000",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359315,
+    "target": 5763544
+   }
+  },
   "scope_view": {
    "va": "0057428c",
    "kind": "data",
@@ -7255,6 +9029,16 @@
    "status": "label",
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:254 | tools/python/script_opcodes.json:2653)",
    "provenance": "research/labels",
+   "aliases": []
+  },
+  "selection": {
+   "va": "004d3a30",
+   "kind": "data",
+   "status": "confirmed",
+   "provenance": "MDKD3D HIGHLOW and consumer review, integration 1",
+   "evidence": "Abort option index compared at 403c9c/403cc3, cleared at 403d23, decremented/incremented by input at 403ec7/403ee5.",
+   "scope": "src/main/abortcon.c",
+   "size": 4,
    "aliases": []
   },
   "set_palette": {
@@ -7328,19 +9112,35 @@
   "setup_one_ob": {
    "va": "00430cf0",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM setup_one_ob via research/crosswalk/ | shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/share/allocenm.c arena_resolve_model_ field 00404177, addend 00000000",
+   "provenance": "promote / src/share/allocenm.c",
    "aliases": [
     "model_parse"
    ],
    "previous": {
     "va": "00430cf0",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:138)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM setup_one_ob via research/crosswalk/ | shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "model_parse"
+    ],
+    "previous": {
+     "va": "00430cf0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:138)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/share/allocenm.c",
+   "witness": {
+    "public": "arena_resolve_model_",
+    "site": 4211063,
+    "target": 4394224
    }
   },
   "shatter_direction": {
@@ -7414,10 +9214,24 @@
   "sincos_deg": {
    "va": "00440288",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (docs/scripts/notes_part1.md:179 | docs/scripts/notes_part3.md:234 | tools/ghidra/names.txt:97 | tools/python/script_opcodes.json:124 | tools/python/script_opcodes.json:791 | tools/python/script_opcodes.json:889 | tools/python/script_opcodes.json:1822 | tools/python/script_opcodes.json:1850 | tools/python/script_opcodes.json:2497 | tools/python/script_opcodes.json:2690 | tools/python/script_opcodes.json:4282 | tools/python/script_opcodes.json:4767 | tools/python/script_opcodes.json:5188 | tools/python/script_opcodes.json:5749 | tools/python/script_opcodes.json:6094 | tools/python/script_opcodes.json:6488 | docs/scripts/notes_part2.md:120)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/endlev.c rotatePoly_ field 0040b37b, addend 00000000",
+   "provenance": "promote / src/main/endlev.c",
+   "aliases": [],
+   "tu": "src/main/endlev.c",
+   "previous": {
+    "va": "00440288",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (docs/scripts/notes_part1.md:179 | docs/scripts/notes_part3.md:234 | tools/ghidra/names.txt:97 | tools/python/script_opcodes.json:124 | tools/python/script_opcodes.json:791 | tools/python/script_opcodes.json:889 | tools/python/script_opcodes.json:1822 | tools/python/script_opcodes.json:1850 | tools/python/script_opcodes.json:2497 | tools/python/script_opcodes.json:2690 | tools/python/script_opcodes.json:4282 | tools/python/script_opcodes.json:4767 | tools/python/script_opcodes.json:5188 | tools/python/script_opcodes.json:5749 | tools/python/script_opcodes.json:6094 | tools/python/script_opcodes.json:6488 | docs/scripts/notes_part2.md:120)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "rotatePoly_",
+    "site": 4240251,
+    "target": 4457096
+   }
   },
   "skill": {
    "va": "0057423e",
@@ -7426,6 +9240,16 @@
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916e8); alternatives=difficulty",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "skipBuffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042efe4",
+   "scope": "src/main/savegame.c",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c skipBuffer_ full extent 40"
   },
   "sky_draw": {
    "va": "00475b4c",
@@ -7508,6 +9332,20 @@
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:234 | tools/python/script_opcodes.json:4826)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "song": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004911bc",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c stop_song_ field 004260ab, addend 00000000",
+   "witness": {
+    "public": "stop_song_",
+    "site": 4350123,
+    "target": 4788668
+   }
   },
   "sopen": {
    "va": "0047d2b9",
@@ -7592,10 +9430,24 @@
   "sound_stop": {
    "va": "00402d5c",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2057 | docs/sound.md:76)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/options.c stop_song_ field 004260bd, addend 00000000",
+   "provenance": "promote / src/main/options.c",
+   "aliases": [],
+   "tu": "src/main/options.c",
+   "previous": {
+    "va": "00402d5c",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2057 | docs/sound.md:76)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "stop_song_",
+    "site": 4350141,
+    "target": 4205916
+   }
   },
   "sounddma": {
    "va": "005740c4",
@@ -7608,10 +9460,24 @@
   "soundfx": {
    "va": "005740cc",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491418); alternatives=snd_fx",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/3d_sound.c get_config_vol_ field 00402ca0, addend 00000000",
+   "provenance": "promote / src/main/3d_sound.c",
+   "aliases": [],
+   "tu": "src/main/3d_sound.c",
+   "previous": {
+    "va": "005740cc",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491418); alternatives=snd_fx",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "get_config_vol_",
+    "site": 4205728,
+    "target": 5718220
+   }
   },
   "soundid": {
    "va": "005740bc",
@@ -7640,10 +9506,24 @@
   "soundmusic": {
    "va": "005740d0",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491421); alternatives=snd_musi",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/3d_sound.c get_config_vol_ field 00402c87, addend 00000000",
+   "provenance": "promote / src/main/3d_sound.c",
+   "aliases": [],
+   "tu": "src/main/3d_sound.c",
+   "previous": {
+    "va": "005740d0",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491421); alternatives=snd_musi",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "get_config_vol_",
+    "site": 4205703,
+    "target": 5718224
+   }
   },
   "soundport": {
    "va": "005740c8",
@@ -7725,6 +9605,20 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF stat_"
   },
+  "stats_finit": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00431ee0",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a502, addend 00000000",
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236546,
+    "target": 4398816
+   }
+  },
   "stats_registeralienkill": {
    "va": "0043357c",
    "kind": "func",
@@ -7748,6 +9642,33 @@
    "evidence": "MAIN.SYM stats_runstats via research/crosswalk/ | calls gf_text_bigcen, draw_stats_item, draw_heads_item, SOUND_SpotEffectOne | called by stats_action",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "stopDemo": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040a460",
+   "status": "matched",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c stopDemo_ full extent 72"
+  },
+  "stop_song": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004260a4",
+   "status": "matched",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c stop_song_ full extent 64"
+  },
+  "storeAlien": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042f038",
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c storeAlien_ full extent 724"
   },
   "strcmp": {
    "va": "0047da50",
@@ -7784,10 +9705,24 @@
   "strmatch": {
    "va": "0043a040",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM strmatch via research/crosswalk/ | case-sensitive byte equality to NUL, returns 1 for equality | called by get_arena, show_arenaname, find_arenaname, traversal_load, tmove_damp1, DAMP_ControlSnowBoard et al. | in tcmd_alien between gen_alien and FAN_Activate at PS 8004ce2c / PC 004528b9",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/share/loadmats.c find_main_material_ field 00423018, addend 00000000",
+   "provenance": "promote / src/share/loadmats.c",
+   "aliases": [],
+   "tu": "src/share/loadmats.c",
+   "previous": {
+    "va": "0043a040",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM strmatch via research/crosswalk/ | case-sensitive byte equality to NUL, returns 1 for equality | called by get_arena, show_arenaname, find_arenaname, traversal_load, tmove_damp1, DAMP_ControlSnowBoard et al. | in tcmd_alien between gen_alien and FAN_Activate at PS 8004ce2c / PC 004528b9",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   },
+   "witness": {
+    "public": "find_main_material_",
+    "site": 4337688,
+    "target": 4431936
+   }
   },
   "strncpy": {
    "va": "004797dd",
@@ -7918,6 +9853,20 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF tell_"
+  },
+  "text_width": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00415b8c",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c joy_label_ field 004281f2, addend 00000000",
+   "witness": {
+    "public": "joy_label_",
+    "site": 4358642,
+    "target": 4283276
+   }
   },
   "texture_archive_register": {
    "va": "00422c00",
@@ -8052,6 +10001,24 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF tmpfile_"
   },
+  "toggle_joy_button": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004285d4",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c toggle_joy_button_ full extent 84"
+  },
+  "toggle_mouse_button": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042a1e4",
+   "status": "matched",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c toggle_mouse_button_ full extent 84"
+  },
   "tolower": {
    "va": "0047aff7",
    "kind": "func",
@@ -8087,10 +10054,24 @@
   "town_duration": {
    "va": "00574274",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from sdl (src/game/scripts/ScriptRuntime.h:361)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241c3, addend 00000000",
+   "provenance": "promote / src/main/mdkinit.c",
+   "aliases": [],
+   "tu": "src/main/mdkinit.c",
+   "previous": {
+    "va": "00574274",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from sdl (src/game/scripts/ScriptRuntime.h:361)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342211,
+    "target": 5718644
+   }
   },
   "town_flags": {
    "va": "0057440f",
@@ -8103,10 +10084,24 @@
   "town_ticks": {
    "va": "00574270",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1274)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241c9, addend 00000000",
+   "provenance": "promote / src/main/mdkinit.c",
+   "aliases": [],
+   "tu": "src/main/mdkinit.c",
+   "previous": {
+    "va": "00574270",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1274)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342217,
+    "target": 5718640
+   }
   },
   "towupper": {
    "va": "004849fc",
@@ -8142,6 +10137,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "transformPoint": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046dcd4",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c tumblePoly_ field 0040b41f, addend 00000000",
+   "witness": {
+    "public": "tumblePoly_",
+    "site": 4240415,
+    "target": 4644052
+   }
+  },
   "trav_damp_collide": {
    "va": "0041d2c4",
    "kind": "func",
@@ -8176,6 +10185,20 @@
     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:27)",
     "provenance": "research/labels",
     "aliases": []
+   }
+  },
+  "traversal_finit": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0041e658",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c resetDemo_ field 0040a4cc, addend 00000000",
+   "witness": {
+    "public": "resetDemo_",
+    "site": 4236492,
+    "target": 4318808
    }
   },
   "traversal_init": {
@@ -8229,6 +10252,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "tri_is_floor": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574288",
+   "status": "hypothesis",
+   "tu": "src/main/mdkinit.c",
+   "provenance": "promote / src/main/mdkinit.c",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241d5, addend 00000000",
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342229,
+    "target": 5718664
+   }
+  },
   "trun_holodamp": {
    "va": "0043e860",
    "kind": "func",
@@ -8260,6 +10297,15 @@
    "evidence": "MAIN.SYM trun_thumper via research/crosswalk/ | calls DAMP_ShakeScreen, destroy_alien, destroy_alien1, strmatch, stats_registeralienkill | called by trun_thrownpickup | shared immediates 0x1030, 0xffffff00",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "tumblePoly": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040b3cc",
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c tumblePoly_ full extent 108"
   },
   "turn_axis": {
    "va": "005014d4",
@@ -8293,6 +10339,20 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF ultoa_"
   },
+  "unlockFrame": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00474450",
+   "status": "hypothesis",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c captureThumbnail_ field 0043085d, addend 00000000",
+   "witness": {
+    "public": "captureThumbnail_",
+    "site": 4393053,
+    "target": 4670544
+   }
+  },
   "unusedchunks": {
    "va": "004d4c5c",
    "kind": "data",
@@ -8301,6 +10361,34 @@
    "scope": "src/main/chunks.c",
    "provenance": "research/crosswalk high",
    "aliases": []
+  },
+  "update_clock": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00421200",
+   "status": "hypothesis",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c waitDemo_ field 0040a765, addend 00000000",
+   "witness": {
+    "public": "waitDemo_",
+    "site": 4237157,
+    "target": 4329984
+   }
+  },
+  "update_joystick": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00421130",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c close_joystick_ field 004284ee, addend 00000000",
+   "witness": {
+    "public": "close_joystick_",
+    "site": 4359406,
+    "target": 4329776
+   }
   },
   "utime": {
    "va": "0047ac45",
@@ -8342,6 +10430,20 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "viewMatrix": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00573944",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ field 0040b508, addend 00000000",
+   "witness": {
+    "public": "ENDLEV_DrawPoly_",
+    "site": 4240648,
+    "target": 5716292
+   }
+  },
   "vsprintf": {
    "va": "0047bd3d",
    "kind": "func",
@@ -8357,6 +10459,15 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF vsscanf_"
+  },
+  "waitDemo": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040a720",
+   "status": "matched",
+   "tu": "src/main/demo.c",
+   "provenance": "promote / src/main/demo.c",
+   "evidence": "src/main/demo.c waitDemo_ full extent 100"
   },
   "wcschr": {
    "va": "004848d0",
@@ -8414,6 +10525,15 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "wmibtex": {
+   "va": "004d4c58",
+   "kind": "data",
+   "status": "confirmed",
+   "provenance": "MDKD3D HIGHLOW and consumer review, integration 1",
+   "evidence": "404bce passes literal WMIBTEX at 49323c to 404b30. Returned material stored at 404bee and used outside chunks at 439785.",
+   "size": 4,
+   "aliases": []
+  },
   "wobble": {
    "va": "00490d7c",
    "kind": "data",
@@ -8422,13 +10542,41 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "write_palette": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0047070c",
+   "status": "hypothesis",
+   "tu": "src/main/optdispl.c",
+   "provenance": "promote / src/main/optdispl.c",
+   "evidence": "src/main/optdispl.c cycle_brightness_ field 00425af2, addend 00000000",
+   "witness": {
+    "public": "cycle_brightness_",
+    "site": 4348658,
+    "target": 4654860
+   }
+  },
   "zoom": {
    "va": "0057391c",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:300)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 00424200, addend 00000000",
+   "provenance": "promote / src/main/mdkinit.c",
+   "aliases": [],
+   "tu": "src/main/mdkinit.c",
+   "previous": {
+    "va": "0057391c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:300)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "MDK_SetupGame_",
+    "site": 4342272,
+    "target": 5716252
+   }
   }
  }
 }
