@@ -35,6 +35,22 @@ You own only the lane assigned to you.
 - Secondary oracles MDK95.EXE and MDK3DFX.EXE contain most of the same code at other addresses: a function that
   is STRICT in D3D is usually present there too (useful corroboration, report it if you check).
 
+## Tools added in infra round 3 (use them)
+- Set `$env:MDK_SCRATCH = 'build/<lane>'` so all tool scratch goes to your lane.
+- `--placements candidates/<lane>/<file>.placements.json` (list of public=VA) instead of long `--at` lists.
+- `python tools/symbols.py show NAME|VA`: the DB name for a VA. Use it (status original-candidate = PS1/diagnostic
+  original name; label = working name). Do not invent another name for a VA that has one.
+- `python tools/notes.py show VA` before working on a function someone tried before; record each finished
+  hypothesis family with `python tools/notes.py add ...` (lane log under your scratch).
+- `python tools/parked.py` classifies non-STRICT residue (SHAPE / SAME-SIZE / HOMES / STACK-SLOTS / RELOC ...).
+- Data order: `research/datalayout/REPORT.md`, `layout_model.py`, `solve.py` predict/solve BSS/_DATA/CONST
+  placement from declaration order (Watcom 11.0 BSS: size rank, declaration group of 25, PJW hash % 241). Use them
+  instead of trial and error; never add fake variables.
+- Shared headers: `src/include/*.h` (being created in integration round 1). Include them when present instead of
+  re-declaring shared types; put lane-local declarations in `candidates/<lane>/` headers. Game structs are 1-byte
+  packed (`#pragma pack(1)`; docs/decisions.md D10).
+- TU map: `research/tumap/tus.csv` / `functions.csv` give proposed TU boundaries and names (confidence column).
+
 ## Loop
 1. Determine your TU: functions in address order between the boundaries you were given; use path strings,
    alignment/fill between objects, data references, and the H-LINKORDER hypothesis (objects appear to be linked
