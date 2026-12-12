@@ -4,17 +4,20 @@ from collections import Counter
 import json
 import re
 
-from common import CONFIG, ROOT, INFRA, default_oracle, load_json, dump_json
+from common import CONFIG, ROOT, INFRA, default_oracle, load_json, dump_json, sha256_file
 
 LEDGER = ROOT / "recovery.json"
 DATABASE = CONFIG / "symbols.json"
 LOCK = INFRA / "promote.lock"
+JOURNAL = INFRA / "promote.journal.json"
 ACTIVE = {"confirmed", "matched", "hypothesis", "lib", "import"}
 STATUSES = ACTIVE | {"label", "original-candidate"}
 IDENT = re.compile(r"[A-Za-z_]\w*", re.ASCII)
 
 
 def ledger():
+    if JOURNAL.exists():
+        raise ValueError("publication in progress or interrupted, check promote --recover")
     if not LEDGER.exists():
         return dict(version=1, oracle=default_oracle(), tus={})
     state = load_json(LEDGER)
@@ -50,6 +53,8 @@ def import_va(img, name):
 
 
 def load(path=None):
+    if path is None and JOURNAL.exists():
+        raise ValueError("publication in progress or interrupted, check promote --recover")
     doc = load_json(path or DATABASE)
     if doc.get("version") != 2 or doc.get("oracle") != default_oracle() or doc.get("test_only"):
         raise ValueError("expected primary v2 database")
@@ -58,6 +63,62 @@ def load(path=None):
 
 def save(rows, path=None):
     dump_json(path or DATABASE, dict(version=2,oracle=default_oracle(),symbols=dict(sorted(rows.items()))))
+
+
+def hashes():
+    return {k:sha256_file(p) if p.exists() else None
+            for k,p in (("symbols",DATABASE),("ledger",LEDGER))}
+
+
+def publish_pair(state, catalog):
+    """Caller owns LOCK. Journal is also a read barrier and rollback record."""
+    import tempfile
+    from pathlib import Path
+    if JOURNAL.exists():
+        raise ValueError("recover previous publication first")
+    with tempfile.TemporaryDirectory(dir=JOURNAL.parent) as tmp:
+        db,ledger_file = Path(tmp)/"db",Path(tmp)/"ledger"
+        save(catalog,db)
+        dump_json(ledger_file,state)
+        records = []
+        for path,new in ((DATABASE,db),(LEDGER,ledger_file)):
+            records.append(dict(before=path.read_bytes().hex() if path.exists() else None,
+                                after=sha256_file(new)))
+        dump_json(JOURNAL,dict(version=1,files=records))
+        try:
+            save(catalog)
+            dump_json(LEDGER,state)
+            if list(hashes().values())!=[r["after"] for r in records]:
+                raise ValueError("publication changed")
+            JOURNAL.unlink()
+        except BaseException:
+            rollback()
+            raise
+
+
+def rollback():
+    """Idempotent even if a second interruption occurs during rollback."""
+    from common import sha256_bytes
+    doc = load_json(JOURNAL)
+    if doc["version"]!=1 or len(doc["files"])!=2:
+        raise ValueError("unknown recovery journal")
+    restore = []
+    for path,r in zip((DATABASE,LEDGER),doc["files"]):
+        old = bytes.fromhex(r["before"]) if r["before"] is not None else None
+        current = sha256_file(path) if path.exists() else None
+        if current == (sha256_bytes(old) if old is not None else None):
+            continue
+        if current!=r["after"]:
+            raise ValueError("external change during interrupted publication")
+        restore.append((path,old))
+    for path,old in restore:
+        if old is None:
+            path.unlink()
+        else:
+            tmp = path.with_suffix(".rollback.tmp")
+            tmp.write_bytes(old)
+            tmp.replace(path)
+    JOURNAL.unlink()
 
 
 def check_target(img, funcs, kind, va):
@@ -119,6 +180,7 @@ class Bindings(dict):
         self.status = {}
         self.kinds = {}
         self.data_maps = {}
+        self.claims = {}
 
 
 def bindings(img, funcs, state=None, path=None, catalog=None):
@@ -131,6 +193,7 @@ def bindings(img, funcs, state=None, path=None, catalog=None):
     owners = {}
     for tu, entry in state["tus"].items():
         db.data_maps[tu] = {k:int(v,16) for k,v in entry.get("data_map",{}).items()}
+        db.claims[tu] = set(entry["functions"])
         for name, row in entry["functions"].items():
             key = scoped(tu if row["local"] else "",name)
             bind(db,key,int(row["va"],16))

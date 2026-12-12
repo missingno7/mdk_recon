@@ -263,7 +263,7 @@ This proves the slot address only.
    An external code address must identify a start. An object-internal label may
    address the current extent. Other code interiors cannot bind external calls.
    Placed initialized data must prove the whole segment including its fixups.
-   BSS must prove zeros with no fixups. Cycles and unplaced segments stay unresolved.
+   BSS must prove zeros with no fixups. Inter-segment cycles and unplaced segments stay unresolved.
    A test fixture can place a segment for exploration only.
 5. Inventory-owned embedded data is compared with the enclosing extent. An unowned
    relocated dword run immediately before a reader is a prefix obligation when its
@@ -330,6 +330,9 @@ until `gate.verify` recompiles the complete combined state and its peers.
 
 ### Contribution proof
 
+These are the default rules. The narrowly scoped round 5 cases below are
+proposed for decision review. They change no installed start, end or size.
+
 1. Collect **all** OMF references into CONST, CONST2, _DATA and _BSS. Follow both
    segment targets and own EXTDEF to PUBDEF links. Compute the target offset
    from the public offset, displacement and original object addend modulo 2^32.
@@ -369,6 +372,113 @@ useful for falsifying candidate order. The model has no independent source of
 original declarations, completeness, linker ordering or absolute base. Multiple
 inputs reproduce the same object layout. Agreement with the candidate OMF cannot
 close a BSS dependency.
+
+### Round 5 proof cases
+
+**Unreliable field coordinates in differing peers.** A shorter or longer
+function can put its OMF operand over unrelated oracle bytes. A different
+ordinary byte or HIGHLOW set also establishes DIFF independently of the
+operand value. First run the complete constraint check. Only for failed
+contributions, retry without fields from such independently differing code
+publics at known inventory starts. Keep those publics DIFF. Report every
+excluded field in the JSON row (`excluded_sites`, computed coordinate, actual
+HIGHLOW target or null, expected target if known, offset and reason).
+Pin their sorted coordinates separately in the contribution obligation.
+Unplaced sources, unsupported fields, unresolved peers that differ only by a
+target value and conflicting retained sites still block. Never infer a new
+source coordinate by scanning nearby instructions.
+
+On retry require two non-overlapping direct code sites to **different offsets**
+from requested or previously accepted functions, or an active confirmed
+PUBDEF anchor. A review map only locates source fields. Trial placements
+are prospective claims. Final verification takes the witness set from the
+ledger and re-proves every member. A missing witness fails replay. Two uses
+of one string do not qualify. All retained equations must agree with the
+same base. Resolve the entire contribution as usual and, for initialized
+data on this path, reject a second occurrence of the complete resolved
+bytes anywhere in file-backed DGROUP, including an overlapping occurrence.
+The uniqueness test only rejects, it never selects an address.
+
+A conflicting _DATA owner cannot authorize a CONST placement. There is one
+additional check for a separately anchored, fixup-free CONST leaf. When
+_DATA has only code inputs, a unique observed offset-zero origin equal to
+its provisional base and a base conflict elsewhere, still check **all** its
+pointers into CONST at that origin. Require two distinct claimed CONST
+offsets, byte uniqueness and exact pointer agreement. Record the origin in
+`pointer_checks`. The conflicting owner remains unproved, has no reserved
+range and cannot bind any code. This handles the name-pointer array in
+fall_3d without blessing the incompatible radar offsets.
+
+**Counterexample.** Two operands can both be off by the same amount if an
+array declaration omitted its first element. With duplicate initialized
+content even perfect field agreement could select the wrong object. Whole
+content and uniqueness rule out that duplicate under the fixed contribution
+model. They cannot establish that the C author recovered the original
+declaration boundaries. A shifted all-zero BSS slice can still pass, even
+with multiple distinct offsets. Each encoded operand must independently
+resolve to the exact oracle address and the full zero interval must be
+unclaimed. Such storage remains pending-binding. No layout or TU closure
+is inferred. Global overlap is checked by `gate.verify`, including prior
+and transitive obligations. Raw comparison alone does not reserve anything.
+
+**Initialized local pointer.** For _DATA with at least one independent
+incoming code field, derive the base without using the self-edge. An edge
+from the contribution to itself cannot start propagation. Require every
+incoming equation including the self-edge to agree, with no excluded peer
+for this contribution. Only while resolving that same buffer may a recorded
+FLAT dword at the exact source offset use its already constrained in-range
+local target. Store the map of absolute site to local offset under `self`.
+No provisional success escapes the recursive call. All other references
+still undergo normal resolution and propagate dependencies. The coverage,
+HIGHLOW set, byte, hash and reservation checks include the whole buffer.
+For keys the cursor at 00491174 uses 00491010 + 324 = 00491154. Recursion
+through a second segment still fails.
+
+**Indexed operands.** Only primary LOC9 own EXTDEF references to the local
+offset-zero _BSS objects below may encode a pre-base displacement. Require
+the exact reader, site, symbol, signed stride, HIGHLOW and oracle dword,
+an independent ordinary offset-zero field and space for every access.
+Never use the exceptional site to seed the base. The signed value is used
+only at that fixup. Arbitrary pre-base pointers and wraparound fail.
+
+* At 0042013e the store uses incremented EAX and _accum minus one.
+  The ordinary base is 00574b30 at 0042010b. The counter at 00574c34
+  starts at zero (004200c4 and 004203b9), increments before the store,
+  and flushes at 254. The positive-count path resets it at 00420124.
+  The locked counter references are the two initializers, flush reads
+  004200db and 00420111, reset and the load/store at 00420137/00420143.
+  Under normal sequential execution this writes offsets 0 through 253.
+* At 00431dbb _text minus four uses EDX zeroed at 00431d99, incremented
+  by four at 00431db1, preserved across 00415620 (saved at 00415625,
+  restored on the return paths) and compared with 32 at 00431dbf.
+  Eight dword stores cover offsets 0 through 31 from 0057f3a0,
+  independently addressed at 004328cd.
+
+**Pre-scaled dispatch.** The installed unowned span 00432dcc..00432de0
+is exactly five relocated cells. ESI receives the input at 00432deb.
+00432e82 copies it, 00432e86 shifts by two, __CHP preserves EAX and
+00432e8e saves the scaled value at EBP-24h. Unsigned above four exits at
+00432ed7. The reload feeds FF A0 at 00432edc. Require the exact inventory
+span, five local targets, HIGHLOW dispatch, same-CODE OMF dispatch to the
+prefix, both placements and the predecessor's 140-byte extent. Apply the
+ordinary cell and reader proof. No prefix credit or generic FF A0 inference.
+
+**Shared epilogue.** The only reviewed range-conflict case in this proposal
+is 004153ec. Separate HIGHLOW entry pointers at 00490d90/00490d94 and the
+matching EBP, EBX, ECX, ESI, EDI saves establish two entries. The branch at
+00415417 lands at 004153d2, also reached by fall-through from 004153d0.
+The nine bytes restore ESP from EBP-16, pop the saved registers and return.
+Require adjacent same-CODE publics, claimed STRICT owner 00415368, exact
+branch and return, full reader proof and carried owner dependencies. The
+owner retains all 132 bytes including the tail. The reader adds only 240.
+No new rule admits a start after an unsupported zero gap.
+
+**ABI.** Keep explicit reviewed external overrides. A leading underscore
+alone does not establish a calling convention. For example, 004778a4 calls
+00485b80 with two pushed callbacks and an eight-byte caller adjustment.
+The callee reads ESP+4 and ESP+8 and uses a plain return. Record the
+corresponding OMF external, scope, type evidence and aliases through
+`symbols.py`. Do not infer the remaining callbacks from that one setter.
 
 ### Reviewed runtime identities
 
@@ -445,3 +555,95 @@ text only. Review remains necessary for genuine data, macros and artificial stee
 There is no assembly publication path. Library signatures do not earn STRICT credit.
 The proposed progress view uses an empty acceptance set. Whole-object layout, BSS
 ordering, section proof, re-link and image identity remain open.
+
+## Group publication and recovery
+
+For an ordered group, run `python tools/promote.py --base` after reviewing
+source and header changes. Use that JSON object as the value of `base`.
+The other top-level key is `tus`, a nonempty array. Each entry has this shape.
+
+```json
+{
+  "tu": "src/main/keys.c",
+  "profile": "base",
+  "at": {"close_keys_": "0042196c"},
+  "reviewed": {"init_keys_": "00421920"},
+  "imply": true
+}
+```
+
+Only `tu` and a nonempty `at` are required. Address maps use hex strings.
+The example illustrates syntax only. Include every necessary witness.
+Run `python tools/promote.py --batch manifest.json` for a dry run. Add
+`--publish` to install the group after review. One lock covers checking
+the ledger, DB, inventory, toolchain and complete src tree hashes, staging
+fresh objects from canonical sources, one final fresh gate over every
+proposed and prior TU and a second hash check. Each TU appears once.
+Ordering can matter for later consumers of earlier bindings. A conflict
+or a failure at the last TU leaves the group unpublished.
+
+The two canonical paths cannot be replaced in a single filesystem operation.
+Group publication uses a logical transaction. Before replacing either file,
+write `build/infra/promote.journal.json` with both prior byte strings and
+intended new SHA-256 values. Canonical readers in symbols.py fail closed
+while the journal exists. Check both replacements before removing the
+journal, which commits the group. Exceptions trigger immediate rollback.
+Raw file readers outside this protocol can observe intermediate files.
+Do not delete scratch containing an outstanding journal. After a process
+death, first establish the writer has exited, clear only its orphaned lock
+and run `python tools/promote.py --recover` if a journal exists. Recovery
+checks both files before restoring either, tolerates already restored
+files and stops on unrelated changes. Re-run verify and symbols check.
+This covers process interruption, without a power-loss durability guarantee.
+
+## Oracle restoration study
+
+The optional reviewed file `config/oracle_patches.json` is absent by default.
+The initial format deliberately admits only the Q1 opcode. A reviewer
+must supply their identity. This example is illustrative.
+
+```json
+{
+  "version": 1,
+  "oracle": "mdkd3d",
+  "reviewed_by": "reviewer",
+  "patches": [
+    {"site": "00402945", "patched": "b8", "original": "e8",
+     "evidence": "tumap:00479160"}
+  ]
+}
+```
+
+The independently mapped check function, unchanged displacement and
+following test/branch in each of the three locked images support an
+original call. Pristine retail bytes remain unavailable. Reject duplicate,
+stale or unsupported sites and evidence. After normal comparison only a
+fully resolved body with a sole byte mismatch may qualify. Require the
+exact resolved call target at the following field, an opcode outside all
+fixups and equality of the entire extent against the reviewed expectation.
+Keep the original want bytes and mismatch diagnostic. `STRICT_RESTORED`
+is a separate result, ineligible for promotion or STRICT totals. Run
+`python tools/oracle_patches.py` for unreviewed candidate sites only.
+
+## Dashboard and controls
+
+`python tools/status.py` rebuilds the ledger, groups accepted bytes by
+direct closure and ranks distinct pending dependencies by sole-blocker
+bytes. BSS uses TU and base as identity. The held list includes already
+accepted exceptions. Historical lane reports can include fixture results.
+Only explicitly described dry runs get `reported_dry`. Supply `--dry file.json`
+with a map of normalized tumap lane to reviewed dry hex VA list to compare
+deduplicated dry, unpublished and published bytes. Missing dry evidence
+is unknown. Neither dry input nor a worker report is a gate input.
+
+The cost snapshot uses research/process/sessions.csv UUIDs and the three
+usage counters to join research/efficiency/usd_by_session.csv. Alias rows
+do not multiply cost. Unmatched or ambiguous exports are listed separately,
+with no invented session assignment. The session snapshot may include open
+sessions. Figures use the research estimates, not billing records.
+
+Run `python tools/test_gate.py` without selectors for the full suite.
+The mandatory interior switch and aggregate controls compile small tracked
+fixtures in tools/fixtures derived from the two pilot C examples. The suite
+requires both their completion markers. The optional draft inventory
+test remains separate from those controls.

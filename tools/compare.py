@@ -1,5 +1,6 @@
 """Prove complete OMF function extents at independent AUTO boundaries."""
 import argparse
+from bisect import bisect_left
 from common import load_json,sha256_bytes
 import parked
 from pathlib import Path
@@ -9,6 +10,7 @@ import struct
 import funcmap
 import omf
 import object_data
+import oracle_patches
 import pe
 import show
 import symbols
@@ -29,7 +31,7 @@ def object_module(path):
 
 
 class Comparison:
-    def __init__(self, mod, img, funcs, db, at, tu="", find=False, data_map=None, legacy=False):
+    def __init__(self, mod, img, funcs, db, at, tu="", find=False, data_map=None, legacy=False, claims=None):
         self.m, self.img, self.funcs, self.db = mod, img, funcs, db
         self.obligations = {}
         self.legacy = legacy
@@ -40,7 +42,14 @@ class Comparison:
         for n,v in at.items():
             symbols.bind(exact,n if n in names else n+"_",v)
         at = exact
+        self.claims = set(at if claims is None else claims)
+        self.claims.update(getattr(db,"claims",{}).get(tu,()))
+        self.excluded = {}
+        self.self_edges = {}
+        self.indexed = {}
         self.sites = img.reloc_sites()
+        self.ordered_sites = sorted(self.sites)
+        self.patches = oracle_patches.reviewed(img)
         self.fx = defaultdict(list)
         self.publics, self.placed = {}, {}
         self.data_bases, self.proving = {}, set()
@@ -137,6 +146,18 @@ class Comparison:
             self.prefixes[si,lo] = (name,start,va-size,table)
             if table:
                 original = self.placed[name]
+                if "scaled_dispatch" in entry:
+                    pos = lo+entry["scaled_dispatch"]-va
+                    fields = [f for f in self.fx[si] if f.off==pos]
+                    prev = self.extents[j-1]
+                    if (first or original!=va or self.placed[prev[0]]!=0x432d40
+                            or start-prev[2]!=self.funcs[0x432d40]["size"]
+                            or len(fields)!=1 or fields[0].target!=(4,si)
+                            or fields[0].loc!=9 or fields[0].self_rel or pos+4>hi
+                            or struct.unpack_from("<I",self.m.segments[si].data,pos)[0]!=start):
+                        self.invalid[name] = "invalid pre-scaled dispatch"
+                        del self.prefixes[si,lo]
+                        continue
                 self.placed[name] = va
                 try:
                     errors = self.switch_errors(si,lo,va,va-size,va,hi)
@@ -228,6 +249,11 @@ class Comparison:
             if proof["status"]!="STRICT":
                 self.data_errors[seg.name] = "whole segment proof failed"
                 return False
+            if self.obligations[si].keys() & {"excluded","pointer_checks"}:
+                pool = self.img.section_bytes("DGROUP")
+                if pool.find(proof["got"]) != pool.rfind(proof["got"]):
+                    self.data_errors[seg.name] = "ambiguous initialized contribution"
+                    return False
             self.obligations[si]["sha256"] = sha256_bytes(proof["got"])
             return True
         finally:
@@ -264,6 +290,12 @@ class Comparison:
             return None
         seg = self.m.segments[d]
         if not code(seg):
+            indexed = self.indexed.get((f.seg,f.off))
+            if indexed and indexed==(d,off-2**32):
+                off = indexed[1]
+            if (d==f.seg and d in self.proving and off<seg.size and
+                    self.self_edges.get(d,{}).get(f.off)==off):
+                return self.data_bases[d]+off
             if off < seg.size and self.data_proven(d):
                 self.depend("segment:"+seg.name,self.data_bases[d],
                             "object-bss" if seg.name=="_BSS" else "object-data")
@@ -345,7 +377,9 @@ class Comparison:
             value = (target - (site+4 if f.self_rel else 0)) & MASK
             struct.pack_into("<I",got,i,value)
             resolved.append((site,label,target))
-        have = {v for v in self.sites if va-3 <= v < va+hi-lo}
+        start = bisect_left(self.ordered_sites,va-3)
+        stop = bisect_left(self.ordered_sites,va+hi-lo)
+        have = set(self.ordered_sites[start:stop])
         if have != absolute:
             problems.append(f"HIGHLOW mismatch at {sorted(hex(x) for x in absolute ^ have)}")
         fields_valid = not problems
@@ -356,12 +390,29 @@ class Comparison:
         return dict(status=status, missing=missing, problems=problems, resolved=resolved, got=bytes(got), want=want,
                     unbound=unbound, unknown=sorted(unknown),fields=sorted(fields),fields_valid=fields_valid)
 
+    def shared_tail(self, prior, si, lo, va):
+        if not prior or va!=0x4153ec or self.img.name!="mdkd3d":
+            return False
+        return (prior["va"]==0x415368 and prior["status"]=="STRICT"
+                and prior["name"] in self.claims
+                and self.publics[prior["name"]][0]==si and prior["offset"]+132==lo
+                and self.funcs[va].get("range_conflicts")==["004153d2"]
+                and all(p in self.sites and self.img.u32_va(p)==addr
+                        for p,addr in [(0x490d94,prior["va"]),(0x490d90,va)])
+                and all(self.img.read_va(v,7).hex()=="5589e553515657" for v in (prior["va"],va))
+                and self.img.read_va(0x415417,2).hex()=="74b9"
+                and self.img.read_va(0x4153d2,9).hex()=="8d65f05f5e595b5dc3")
+
     def reports(self):
+        prior = None
         for name, si, lo, hi in self.extents:
             va = self.placed[name]
             row = dict(name=name, va=va, size=hi-lo, local=self.publics[name][2],
                        status="DIFF", problems=[], missing=[], resolved=[])
             self.dependencies = []
+            if name in self.excluded:
+                row["excluded_sites"] = self.excluded[name]
+                row["problems"].append("independent DIFF in data-site peer")
             if name in self.split_after:
                 reader,anchor = self.split_after[name]
                 self.depend(reader,anchor,"inventory-table" if self.placed[reader] is None else "placement")
@@ -380,6 +431,9 @@ class Comparison:
                     row["held"] = True
                     if entry.get("held_evidence"):
                         row["held-boundary"] = entry["held_evidence"]
+                    elif self.shared_tail(prior,si,lo,va):
+                        row["held-boundary"] = "shared return 004153d2 owned by 00415368"
+                        self.dependencies.extend(prior["dependencies"])
                     else:
                         row["problems"].append("boundary needs review")
                 if name in self.invalid:
@@ -417,6 +471,10 @@ class Comparison:
                                              if d["source"]=="placement" and not self.binding(d["name"])]
             if row["status"]=="STRICT":
                 row["closure"] = "pending-binding" if any(d["source"] in ("hypothesis","object-bss") for d in self.dependencies) else "closed"
+            restored = oracle_patches.restored(row,self.patches)
+            if restored:
+                row.update(status="STRICT_RESTORED",restored_sites=restored)
+            prior = row
             yield row
 
 

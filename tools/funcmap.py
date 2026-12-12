@@ -434,6 +434,17 @@ def validate(img, data):
     return counts
 
 
+def stats_dispatch(img, a, b, sites):
+    """Audited ESI * 4 via [ebp-24h], unsigned guard and five exact cells."""
+    return (img.name=="mdkd3d" and (a,b)==(0x432dcc,0x432de0)
+            and img.read_va(0x432deb,2).hex()=="89c6"
+            and img.read_va(0x432e82,15).hex()=="89f0dec1c1e002e8326904008945dc"
+            and img.read_va(0x432ed4,14).hex()=="83fe0477448b45dcffa0cc2d4300"
+            and 0x432ede in sites
+            and [img.u32_va(p) for p in range(a,b,4)]==
+                [0x432ee2,0x433009,0x433065,0x433079,0x4330d5])
+
+
 def inventory(img, path=SNAPSHOT):
     data = load_json(path)
     validate(img, data)
@@ -453,6 +464,9 @@ def inventory(img, path=SNAPSHOT):
             continue
         end = int(f["code_end"],16)
         if not all(v in sites and b <= img.u32_va(v) < end for v in range(a,b,4)):
+            continue
+        if stats_dispatch(img,a,b,sites) and funcs[0x432d40]["end"]==hx(a):
+            f.update(leading_table=b-a,scaled_dispatch=0x432ede)
             continue
         for site in range(b+3,end-3):
             if site not in sites or img.u32_va(site) != a:

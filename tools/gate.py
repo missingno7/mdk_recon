@@ -116,6 +116,8 @@ class Claims(set):
         super().__init__()
         self.pending = set()
         self.held = set()
+        self.restored = set()
+        self.rows = {}
 
 
 def verify(state, sources=None, catalog=None):
@@ -158,8 +160,11 @@ def verify(state, sources=None, catalog=None):
             raise ValueError("empty accepted TU")
         protect(entry["functions"], accepted(rows))
         for result in rows:
+            if result["status"]=="STRICT_RESTORED":
+                seen.restored.add(result["va"])
             if result["name"] not in entry["functions"]:
                 continue
+            seen.rows[result["va"]] = (tu,result)
             if result.get("closure")=="pending-binding":
                 seen.pending.add(result["va"])
             if result.get("held-boundary"):

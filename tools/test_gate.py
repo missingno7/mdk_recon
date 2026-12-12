@@ -31,6 +31,8 @@ GETTER = "extern int count; int get(void) { return count; }"
 
 
 class Proof(unittest.TestCase):
+    pilots = set()
+
     @classmethod
     def setUpClass(cls):
         INFRA.mkdir(parents=True,exist_ok=True)
@@ -426,10 +428,234 @@ class Proof(unittest.TestCase):
         self.assertEqual(compare.receipt([r])[0]["residue"],"RELOC")
         self.assertEqual(r,before)
 
-    @unittest.skipUnless((ROOT/"candidates/popt/optmenu.c").exists(),"optional pilot")
+    def vector(self, tu, first, last):
+        mod,_ = gate.compile_checked(ROOT/tu,tu,cc.default_profile(tu))
+        starts = sorted(v for v in self.funcs if first<=v<=last)
+        names = [n for n,i,o,l in mod.publics if i==1]
+        return mod,dict(zip(names,starts,strict=True))
+
+    def test_diff_peer(self):
+        mod,at = self.vector("src/main/muse5.c",0x4779b0,0x478be8)
+        def trial(claims=None):
+            return compare.Comparison(mod,self.img,self.funcs,{},at,claims=claims)
+        c = trial()
+        self.assertTrue(c.data_proven(2))
+        self.assertEqual(len(c.obligations[2]["excluded"]),11)
+        self.assertFalse(trial(set()).data_proven(2))
+        db = symbols.Bindings()
+        db["_pool"] = c.data_bases[2]
+        db.status["_pool"] = "confirmed"
+        mod.publics.append(("_pool",2,0,False))
+        self.assertTrue(compare.Comparison(mod,self.img,self.funcs,db,at,TU,claims=set()).data_proven(2))
+        db[TU+"::_pool"] = c.data_bases[2]
+        db.status[TU+"::_pool"] = "hypothesis"
+        self.assertFalse(compare.Comparison(mod,self.img,self.funcs,db,at,TU,claims=set()).data_proven(2))
+        mod.publics.pop()
+        with patch.object(self.img,"section_bytes",return_value=self.img.section_bytes("DGROUP")*2):
+            self.assertFalse(trial().data_proven(2))
+        self.assertTrue(all(r["status"]=="DIFF" for r in c.reports() if r.get("excluded_sites")))
+        mod.segments[2].data[-1] ^= 1
+        self.assertFalse(trial().data_proven(2))
+        mod.segments[2].data[-1] ^= 1
+        # A conflicting fixup alone cannot make its owner independently DIFF.
+        f = next(f for f in c.fx[1] if f.target==(4,2) and
+                 any(lo<=f.off<hi and name not in c.excluded for name,_,lo,hi in c.extents))
+        mod.segments[1].data[f.off] ^= 1
+        self.assertFalse(trial().data_proven(2))
+
+    def test_literal_pointer_checks(self):
+        # A conflicting pointer owner cannot place the literal pool. All
+        # its pointers still have to agree at its observed array origin.
+        import object_data
+        mod,at = self.vector("src/main/stats.c",0x431b00,0x43390c)
+        def trial():
+            return compare.Comparison(mod,self.img,self.funcs,{},at)
+        c = trial()
+        f = next(f for f in c.fx[1] if (t:=object_data.target(c,f)) and t[0]==4
+                 and t[1]>0 and f.off>0x500)
+        mod.segments[1].data[f.off] ^= 1
+        c = trial()
+        self.assertFalse(c.data_proven(4))
+        self.assertTrue(c.data_proven(2))
+        self.assertIn("pointer_checks",c.obligations[2])
+        mod.segments[4].data[0] ^= 1
+        self.assertFalse(trial().data_proven(2))
+
+    def test_self_pointer(self):
+        mod,at = self.vector("src/main/keys.c",0x421900,0x421d90)
+        def trial():
+            return compare.Comparison(mod,self.img,self.funcs,{},at)
+        c = trial()
+        self.assertTrue(c.data_proven(4))
+        self.assertEqual(c.obligations[4]["self"],{"00491174":324})
+        self.assertEqual(sum(len(x["sites"]) for x in c.obligations.values()),114)
+        for pos in (356,355):
+            mod.segments[4].data[pos] ^= 1
+            self.assertFalse(trial().data_proven(4))
+            mod.segments[4].data[pos] ^= 1
+        f = next(f for f in c.fx[4] if f.off==356)
+        mod.fixups.remove(f)
+        self.assertFalse(trial().data_proven(4))
+        mod.fixups.extend([f,f])
+        self.assertFalse(trial().data_proven(4))
+        mod.fixups.pop()
+        mod.fixups = [x for x in mod.fixups if x.seg!=1]
+        self.assertFalse(trial().data_proven(4))
+
+    def test_indexed_stores(self):
+        for tu,a,b,site,stride in [("src/share/gifwrite.c",0x420040,0x420730,0x42013e,1),
+                                   ("src/main/stats.c",0x431b00,0x43390c,0x431dbb,4)]:
+            mod,at = self.vector(tu,a,b)
+            def trial():
+                return compare.Comparison(mod,self.img,self.funcs,{},at)
+            c = trial()
+            (seg,off), = c.indexed
+            self.assertEqual(c.indexed[seg,off],(5,-stride))
+            self.assertTrue(c.data_proven(5))
+            self.assertTrue(any(p==site and t==self.img.u32_va(site)
+                                for r in c.reports() for p,_,t in r["resolved"]))
+            mod.segments[seg].data[off] ^= 2
+            self.assertFalse(trial().data_proven(5))
+            mod.segments[seg].data[off] ^= 2
+            field = next(x for x in mod.fixups if x.seg==seg and x.off==off)
+            field.off += 1
+            self.assertFalse(trial().data_proven(5))
+
+    def test_scaled_switch(self):
+        mod,at = self.vector("src/main/stats.c",0x431b00,0x43390c)
+        def reader():
+            return compare.Comparison(mod,self.img,self.funcs,{},at)
+        c = reader()
+        name,si,lo,hi = next(x for x in c.extents if x[0]=="draw_stats_item_")
+        self.assertEqual(c.prefixes[si,lo][1],lo-20)
+        self.assertNotIn(name,c.table_errors)
+        self.assertEqual(next(b-a for n,_,a,b in c.extents if n=="stats_draw_bar_"),140)
+        # A wrong guard leaves the topology intact but invalidates the reader.
+        key = lo+0x432ed6-0x432de0
+        mod.segments[si].data[key] ^= 1
+        wrong = next(r for r in reader().reports() if r["name"]==name)
+        self.assertEqual(wrong["status"],"DIFF")
+        mod.segments[si].data[key] ^= 1
+        dispatch = lo+0x432ede-0x432de0
+        mod.segments[si].data[dispatch] ^= 4
+        self.assertNotIn((si,lo),reader().prefixes)
+        mod.segments[si].data[dispatch] ^= 4
+        f = next(f for f in c.fx[si] if f.off==lo-20)
+        mod.segments[si].data[f.off] ^= 1
+        self.assertIn(name,reader().table_errors)
+        mod.segments[si].data[f.off] ^= 1
+        mod.fixups.remove(f)
+        self.assertNotIn((si,lo),reader().prefixes)
+        mod.fixups.extend([f,f])
+        self.assertNotIn((si,lo),reader().prefixes)
+        mod.fixups.pop()
+        at[name] += 4
+        self.assertNotIn((si,lo),reader().prefixes)
+
+    def test_shared_tail(self):
+        mod,at = self.vector("src/share/flic.c",0x4149b0,0x4154dc)
+        def reader(claims=None):
+            c = compare.Comparison(mod,self.img,self.funcs,{},at,claims=claims)
+            return next(r for r in c.reports() if r["va"]==0x4153ec)
+        self.assertEqual(reader()["status"],"STRICT")
+        self.assertEqual(reader({"flic_delta_"})["status"],"DIFF")
+        off = next(o for n,i,o,l in mod.publics if n=="flic_byte_run_")
+        mod.segments[1].data[off+0x6a] ^= 1
+        self.assertEqual(reader()["status"],"DIFF")
+        for va in (0x4082f0,0x479160,0x420040,0x4217a0,0x4232b0):
+            self.assertNotIn("held_evidence",self.funcs[va])
+
+    def test_restoration(self):
+        import oracle_patches
+        path = self.root/"patches.json"
+        entry = dict(site="00402945",patched="b8",original="e8",evidence="tumap:00479160")
+        doc = dict(version=1,oracle="mdkd3d",reviewed_by="test",patches=[entry])
+        dump_json(path,doc)
+        patches = oracle_patches.reviewed(self.img,path)
+        site = 0x402945
+        want = self.img.read_va(site,5)
+        row = dict(status="DIFF",diff_base=site,want=want,got=b"\xe8"+want[1:],
+                   fields=[1,2,3,4],fields_valid=True,problems=["byte mismatch at +0"],
+                   missing=[],resolved=[(site+1,"check_cd_",0x479160)])
+        self.assertEqual(oracle_patches.restored(row,patches),[site])
+        self.assertFalse(gate.accepted([dict(row,status="STRICT_RESTORED")]))
+        for bad in (dict(missing=["x"]),dict(resolved=[]),dict(fields_valid=False),
+                    dict(got=row["got"][:-1]),dict(fields=[0])):
+            self.assertFalse(oracle_patches.restored(dict(row,**bad),patches))
+        for bad in (dict(patched="90"),dict(evidence="candidate"),dict(site="00402946")):
+            dump_json(path,dict(doc,patches=[dict(entry,**bad)]))
+            with self.assertRaises(ValueError):
+                oracle_patches.reviewed(self.img,path)
+
+    def test_movie_abi(self):
+        mod,at = self.vector("src/main/finish.c",0x476ff0,0x477870)
+        self.assertIn("_movie_memory",mod.externs)
+        self.assertEqual(self.img.read_va(0x4778a9,3).hex(),"83c408")
+        self.assertEqual(self.img.read_va(0x485b80,8).hex(),"8b4424048b4c2408")
+        self.assertEqual(self.img.read_va(0x485b93,1).hex(),"c3")
+        self.assertIn("_show_movie_frame",at)
+        rec = dict(kind="func",va="00485b80",aliases=[],status="label",
+                   provenance="test",evidence="caller cleanup",external="_movie_memory",
+                   abi_evidence="cdecl")
+        def bind(row):
+            return symbols.record({"movie_memory":row},self.img,self.funcs,"_movie_memory",
+                                  0x485b80,"func","hypothesis",TU,"test")
+        self.assertEqual(bind(rec),"movie_memory")
+        for bad in (dict(external="movie_memory_"),dict(scope=TU),dict(va="00485bd0")):
+            with self.assertRaises(ValueError):
+                bind(dict(rec,**bad))
+
+    def test_batch(self):
+        folder = self.root/"batch"
+        folder.mkdir()
+        a,b = folder/"a.c",folder/"b.c"
+        a.write_text(IDLE)
+        b.write_text(GETTER)
+        db,ledger = folder/"db.json",folder/"ledger.json"
+        symbols.save({},db)
+        one,two = "src/probe/a.c","src/probe/b.c"
+        with patch.multiple(symbols,DATABASE=db,LEDGER=ledger,LOCK=folder/"lock",
+                            JOURNAL=folder/"journal"),patch.object(promote,"SRC",folder), \
+                patch.object(gate,"tu_path",side_effect={one:a,two:b}.__getitem__):
+            # Keep lock and journal out of the source snapshot.
+            with patch.object(symbols,"LOCK",self.root/"batch.lock"):
+                items = [dict(tu=one,at={"idle_":"00421128"}),dict(tu=two,at={"get_":"00409674"},imply=True)]
+                doc = dict(base=promote.baseline(),tus=items)
+                before = symbols.hashes()
+                with self.assertRaisesRegex(ValueError,"stale"):
+                    promote.batch(dict(doc,base={}),True)
+                with self.assertRaisesRegex(ValueError,"conflicting"):
+                    promote.batch(dict(doc,tus=[dict(items[0],reviewed={"idle_":"00409674"})]),True)
+                with self.assertRaises(ValueError):
+                    promote.batch(dict(doc,tus=[items[0],dict(items[1],at={"get_":"00421128"})]),True)
+                self.assertEqual(before,symbols.hashes())
+                with patch.object(gate,"verify",wraps=gate.verify) as check:
+                    self.assertEqual(promote.batch(doc)["strict"],2)
+                    check.assert_called_once()
+                self.assertEqual(before,symbols.hashes())
+                real = symbols.dump_json
+                def interrupt(path,data):
+                    if path==ledger:
+                        raise KeyboardInterrupt
+                    real(path,data)
+                with patch.object(symbols,"dump_json",side_effect=interrupt),self.assertRaises(KeyboardInterrupt):
+                    promote.batch(doc,True)
+                self.assertEqual(before,symbols.hashes())
+                with patch.object(symbols,"dump_json",side_effect=interrupt), \
+                        patch.object(symbols,"rollback",side_effect=KeyboardInterrupt),self.assertRaises(KeyboardInterrupt):
+                    promote.batch(doc,True)
+                with self.assertRaisesRegex(ValueError,"interrupted"):
+                    symbols.load()
+                promote.batch(None)
+                self.assertEqual(before,symbols.hashes())
+                self.assertTrue(promote.batch(doc,True)["published"])
+                self.assertEqual(len(symbols.ledger()["tus"]),2)
+                with self.assertRaisesRegex(ValueError,"stale"):
+                    promote.batch(doc,True)
+
     def test_interior_switch(self):
-        path = ROOT/"candidates/popt/optmenu.c"
-        mod = self.compile(path.read_text(encoding="latin-1").encode("ascii","replace").decode())
+        path = ROOT/"tools/fixtures/options.c"
+        mod = self.compile(path.read_text(encoding="ascii"))
         at = {"option_row_":0x429838,"options_menu_":0x4298f8}
         def results():
             return list(compare.Comparison(mod,self.img,self.funcs,{},at).reports())
@@ -443,18 +669,18 @@ class Proof(unittest.TestCase):
         self.assertFalse(partial[-2]["provisional_placements"])
         self.assertEqual(partial[-2]["size"],80)
         self.assertIn("inventory-table",[d["source"] for d in partial[-2]["dependencies"]])
-        field = next(f for f in mod.fixups if f.seg==1 and f.off==344)
+        field = next(f for f in mod.fixups if f.seg==1 and f.off==80)
         mod.segments[1].data[field.off]^=1
         self.assertEqual(results()[-1]["status"],"DIFF")
         self.assertEqual(results()[-1]["table_errors"][0]["site"],0x429888)
         mod.segments[1].data[field.off]^=1
         mod.fixups.remove(field)
         self.assertEqual(results()[-1]["status"],"DIFF")
+        self.pilots.add("switch")
 
-    @unittest.skipUnless((ROOT/"candidates/palloc/chunks.c").exists(),"optional pilot")
     def test_text_aggregate(self):
-        src = ROOT/"candidates/palloc/chunks.c"
-        mod = self.compile(src.read_text(encoding="latin-1").encode("ascii","replace").decode())
+        src = ROOT/"tools/fixtures/aggregate.c"
+        mod = self.compile(src.read_text(encoding="ascii"))
         at = {"CHUNK_FindBitmap_":0x404b30}
         def first():
             return next(compare.Comparison(mod,self.img,self.funcs,{"find_material_":0x422ff4},at).reports())
@@ -465,6 +691,7 @@ class Proof(unittest.TestCase):
         mod.segments[1].data[0]^=1
         mod.segments[1].covered[0]=0
         self.assertEqual(first()["status"],"DIFF")
+        self.pilots.add("aggregate")
 
     def test_publication_guard(self):
         import subprocess,sys
@@ -618,4 +845,8 @@ class Proof(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    import sys
+    result = unittest.main(verbosity=2,exit=False).result
+    if len(sys.argv)==1 and Proof.pilots!={"switch","aggregate"}:
+        raise SystemExit("mandatory fixture controls did not both run")
+    raise SystemExit(not result.wasSuccessful())

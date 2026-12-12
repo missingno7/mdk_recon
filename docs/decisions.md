@@ -87,3 +87,25 @@ must be recorded here with justification and review.
   xhigh $2.74, max $6.13, persistent $18.53; Terminal-Bench 4.1: 64.1 / 66.7 / 66.2 / 63.6 — xhigh is the
   cheap first escalation step; max/persistent only for the largest single functions (vm-01 interpreter).
   Luna: mechanical only. Terra: not used.
+- 2026-12-13 D14 (supervisor, Q1): primary STRICT totals stay against the unmodified GOG oracle. A separate
+  diagnostic class STRICT_RESTORED exists in the verifier but is disabled until an independently reviewed
+  `config/oracle_patches.json` record is installed; it is never counted as STRICT and no image is modified. Scan
+  result (build/infra/patch_sites.json): only the WinMain check site (00402945 / mdk95 00401cf1 / mdk3dfx
+  004028bd) is confirmed; other windows are heuristic review sites. WinMain remains unaccepted with genuine source.
+- 2026-12-13 D15-D20 (supervisor review of infra round 5, build/infra/REPORT5.md "Suggested decision text"):
+  D15 contribution witnesses: all-site inference first; on failure only, quarantine independently DIFF code
+  sources (recorded), require two non-overlapping distinct-offset claim sites or a confirmed named origin, full
+  contribution content proof, unique initialized content and global non-overlap; BSS stays pending.
+  D16 initialized self-edge: in-range absolute self-pointers allowed only inside independently placed _DATA during
+  its whole-buffer proof, complete incoming agreement, no excluded peers; inter-segment cycles still prohibited.
+  D17 indexed forms: only the audited stores at 0042013e and 00431dbb (independent offset-zero witnesses,
+  proven stride and bounds); no generalisation to other negative pointers.
+  D18 CODE ownership: the five-cell span belongs to 00432de0 under the documented dispatch/predecessor checks;
+  held reader 004153ec only with its STRICT predecessor and exact shared return; inventory extents unchanged,
+  each byte charged once.
+  D19 publication: one ordered reviewed manifest per transaction (promote --batch), fresh whole-state replay,
+  locked base checks, journaled rollback; full gate tests require both tracked pilot controls (now hermetic).
+  D20 ABI: explicit guarded ABI amendments only; abi5.json (movie callbacks) reviewed separately; the five
+  unsupported starts and unresolved symbols deferred.
+  Reviewed: counterexample analysis and failing controls in build/infra/REPORT5.md; test_gate 40/40 on empty and
+  populated state; verify.py unchanged at 434 STRICT.

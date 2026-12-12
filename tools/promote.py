@@ -11,7 +11,7 @@ import funcmap
 import gate
 import symbols
 import object_data
-from common import dump_json, sha256_file, scratch
+from common import dump_json, sha256_file, scratch, load_json, SRC, CONFIG
 
 
 def imply(rows, catalog, ctx, tu, at):
@@ -92,7 +92,7 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     data_map = {n:int(v,16) for n,v in old.get("data_map",{}).items()}
     data_map.update(reviewed)
     def evaluate(context,placement):
-        rows = list(compare.Comparison(mod,*context,placement,tu,data_map=data_map).reports())
+        rows = list(compare.Comparison(mod,*context,placement,tu,data_map=data_map,claims=at).reports())
         if diagnostics is not None:
             diagnostics["rows"] = compare.receipt(rows)
             if "segments" in stamp:
@@ -158,10 +158,61 @@ def publish(state, catalog):
         raise
 
 
+def baseline():
+    return dict(**symbols.hashes(),inventory=sha256_file(funcmap.SNAPSHOT),
+                toolchain=sha256_file(CONFIG/"toolchain.json"),
+                sources={p.relative_to(SRC).as_posix():sha256_file(p)
+                         for p in sorted(SRC.rglob("*")) if p.is_file()})
+
+
+def batch(manifest, write=False):
+    """Single writer, including dry runs. No worker receipts or cached OBJs."""
+    lock = symbols.LOCK
+    lock.parent.mkdir(parents=True,exist_ok=True)
+    lock.touch(exist_ok=False)
+    try:
+        if manifest is None:
+            symbols.rollback()
+            return {"recovered":True}
+        if set(manifest)!={"base","tus"} or not manifest["tus"]:
+            raise ValueError("expected base and nonempty tus")
+        if baseline()!=manifest["base"]:
+            raise ValueError("stale batch base")
+        state,catalog = symbols.ledger(),symbols.load()
+        ctx = gate.context(state,catalog)
+        seen = set()
+        for item in manifest["tus"]:
+            tu = item["tu"]
+            if (tu in seen or not item.get("at") or type(item.get("imply",False))!=bool
+                    or item.keys()-{"tu","profile","at","reviewed","imply"}):
+                raise ValueError("invalid or duplicate batch TU")
+            seen.add(tu)
+            src = gate.tu_path(tu)
+            profile = item.get("profile") or cc.default_profile(tu)
+            build = gate.compile_checked(src,tu,profile)
+            at = {k:int(v,16) for k,v in item["at"].items()}
+            reviewed = {k:int(v,16) for k,v in item.get("reviewed",{}).items()}
+            state,_,catalog = prepare(state,tu,build,at,ctx,catalog,item.get("imply",False),reviewed)
+            ctx = (*ctx[:2],symbols.bindings(*ctx[:2],state,catalog=catalog))
+        funcs,strict,_ = gate.verify(state,catalog=catalog)
+        if baseline()!=manifest["base"]:
+            raise ValueError("stale batch inputs during verification")
+        if write:
+            symbols.publish_pair(state,catalog)
+        return dict(published=write,strict=len(strict),bytes=sum(funcs[v]["size"] for v in strict),
+                    entries={tu:state["tus"][tu] for tu in sorted(seen)})
+    finally:
+        lock.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("src",type=Path)
-    parser.add_argument("--tu", required=True, help="src/dir/file.c")
+    parser.add_argument("src",type=Path,nargs="?")
+    parser.add_argument("--tu",help="src/dir/file.c")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--batch",type=Path)
+    modes.add_argument("--base",action="store_true",help="print current batch input hashes")
+    modes.add_argument("--recover",action="store_true",help="roll back interrupted group")
     parser.add_argument("--profile")
     parser.add_argument("--at",action="append",default=[])
     parser.add_argument("--placements",type=Path)
@@ -174,6 +225,15 @@ def main():
     args = parser.parse_args()
     if args.scratch:
         os.environ["MDK_SCRATCH"]=args.scratch
+    if args.batch or args.base or args.recover:
+        if (args.src or args.tu or args.at or args.placements or args.reviewed_placements
+                or args.profile or args.imply or args.segments or (args.publish and not args.batch)):
+            parser.error("batch options belong in the manifest")
+        result = baseline() if args.base else batch(load_json(args.batch) if args.batch else None,args.publish)
+        print(json.dumps(result,indent=2))
+        return
+    if not args.src or not args.tu:
+        parser.error("expected source and --tu")
     args.profile = args.profile or cc.default_profile(args.tu)
     if args.publish and args.src.resolve() != gate.tu_path(args.tu):
         parser.error("publish from the reviewed source already at --tu")
