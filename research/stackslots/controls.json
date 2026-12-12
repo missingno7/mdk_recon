@@ -1,0 +1,413 @@
+{
+ "airstrike": {
+  "base": [
+   113,
+   8,
+   140,
+   70,
+   1,
+   11,
+   63,
+   9,
+   10,
+   3
+  ],
+  "target": [
+   113,
+   8,
+   140,
+   70,
+   11,
+   1,
+   63,
+   9,
+   10,
+   3
+  ],
+  "add_nonhome_dword_before": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "remove_nonhome_dword_at": [
+   25,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   41,
+   42,
+   45,
+   46,
+   47,
+   48,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65
+  ]
+ },
+ "sound": {
+  "frame": 80,
+  "unchanged_requests_no_sharing": 80,
+  "distinct": 11,
+  "requests": 11
+ },
+ "controls": [
+  {
+   "control": "single",
+   "public": "airstrike_anim_",
+   "sha256": "df1a50610a64e19866099b1537ad740053093ce3660ce04a52fc6ae101fbf249",
+   "status": "DIFF",
+   "issues": [
+    "byte mismatch at +389"
+   ],
+   "unresolved_bytes": 32,
+   "data_errors": {
+    "CONST": "airstrike_camera_ has no HIGHLOW at 00439e92",
+    "_DATA": "whole segment proof failed"
+   },
+   "residue": "SAME-SIZE",
+   "changes": [],
+   "frame": 268,
+   "homes": {
+    "111@0/4": -4,
+    "8@0/4": -8,
+    "138@0/4": -12,
+    "70@0/4": -16,
+    "11@0/4": -20,
+    "1@0/4": -24,
+    "63@0/8": -32,
+    "9@0/12": -44,
+    "10@0/12": -56,
+    "3@0/212": -268
+   },
+   "names": 87
+  },
+  {
+   "control": "volume",
+   "public": "SOUND_ProcessConicSound_",
+   "sha256": "7de04eaf20754b912cb38f3d514d53e7584fca39b902920eb58c4e963583152c",
+   "status": "DIFF",
+   "issues": [
+    "byte mismatch at +c1"
+   ],
+   "unresolved_bytes": 0,
+   "data_errors": null,
+   "residue": "STACK-SLOTS",
+   "changes": [
+    {
+     "offset": 191,
+     "expected": -20,
+     "actual": -28
+    },
+    {
+     "offset": 194,
+     "expected": -52,
+     "actual": -44
+    },
+    {
+     "offset": 199,
+     "expected": -52,
+     "actual": -44
+    },
+    {
+     "offset": 207,
+     "expected": -52,
+     "actual": -44
+    },
+    {
+     "offset": 212,
+     "expected": -20,
+     "actual": -28
+    },
+    {
+     "offset": 236,
+     "expected": -20,
+     "actual": -28
+    },
+    {
+     "offset": 263,
+     "expected": -28,
+     "actual": -24
+    },
+    {
+     "offset": 266,
+     "expected": -76,
+     "actual": -68
+    },
+    {
+     "offset": 284,
+     "expected": -28,
+     "actual": -24
+    },
+    {
+     "offset": 297,
+     "expected": -28,
+     "actual": -24
+    },
+    {
+     "offset": 340,
+     "expected": -60,
+     "actual": -52
+    },
+    {
+     "offset": 369,
+     "expected": -68,
+     "actual": -60
+    },
+    {
+     "offset": 374,
+     "expected": -68,
+     "actual": -60
+    },
+    {
+     "offset": 431,
+     "expected": -20,
+     "actual": -28
+    },
+    {
+     "offset": 571,
+     "expected": -76,
+     "actual": -68
+    },
+    {
+     "offset": 589,
+     "expected": -28,
+     "actual": -24
+    },
+    {
+     "offset": 601,
+     "expected": -60,
+     "actual": -52
+    },
+    {
+     "offset": 695,
+     "expected": -68,
+     "actual": -60
+    },
+    {
+     "offset": 702,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 714,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 748,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 751,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 765,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 771,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 774,
+     "expected": -24,
+     "actual": -32
+    },
+    {
+     "offset": 788,
+     "expected": -24,
+     "actual": -32
+    },
+    {
+     "offset": 795,
+     "expected": -24,
+     "actual": -32
+    }
+   ],
+   "frame": 84,
+   "homes": {
+    "8@0/4": -4,
+    "6@0/4": -8,
+    "3@0/4": -12,
+    "10@0/4": -16,
+    "7@0/4": -20,
+    "58@0/8": -28,
+    "80@0/8": -36,
+    "96@0/8": -44,
+    "69@0/8": -52,
+    "113@0/8": -60,
+    "9@0/12": -72,
+    "5@0/12": -84
+   },
+   "names": 147
+  },
+  {
+   "control": "split",
+   "public": "SOUND_ProcessConicSound_",
+   "sha256": "740cb7ff7c3c0e888366b637b91abb24b23944326f28f843197af9f43b04d2e2",
+   "status": "DIFF",
+   "issues": [
+    "byte mismatch at +c1"
+   ],
+   "unresolved_bytes": 0,
+   "data_errors": null,
+   "residue": "STACK-SLOTS",
+   "changes": [
+    {
+     "offset": 191,
+     "expected": -20,
+     "actual": -24
+    },
+    {
+     "offset": 212,
+     "expected": -20,
+     "actual": -24
+    },
+    {
+     "offset": 236,
+     "expected": -20,
+     "actual": -24
+    },
+    {
+     "offset": 266,
+     "expected": -76,
+     "actual": -68
+    },
+    {
+     "offset": 369,
+     "expected": -68,
+     "actual": -44
+    },
+    {
+     "offset": 374,
+     "expected": -68,
+     "actual": -44
+    },
+    {
+     "offset": 431,
+     "expected": -20,
+     "actual": -24
+    },
+    {
+     "offset": 571,
+     "expected": -76,
+     "actual": -68
+    },
+    {
+     "offset": 695,
+     "expected": -68,
+     "actual": -44
+    },
+    {
+     "offset": 702,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 714,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 748,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 751,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 765,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 771,
+     "expected": -24,
+     "actual": -20
+    },
+    {
+     "offset": 774,
+     "expected": -24,
+     "actual": -32
+    },
+    {
+     "offset": 788,
+     "expected": -24,
+     "actual": -32
+    },
+    {
+     "offset": 795,
+     "expected": -24,
+     "actual": -32
+    }
+   ],
+   "frame": 84,
+   "homes": {
+    "9@0/4": -4,
+    "4@0/4": -8,
+    "7@0/4": -12,
+    "11@0/4": -16,
+    "8@0/4": -20,
+    "97@0/8": -28,
+    "59@0/8": -36,
+    "81@0/8": -44,
+    "70@0/8": -52,
+    "114@0/8": -60,
+    "10@0/12": -72,
+    "6@0/12": -84
+   },
+   "names": 147
+  }
+ ]
+}

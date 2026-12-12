@@ -1,0 +1,9645 @@
+[
+ {
+  "source": "probes.c",
+  "index": 0,
+  "public_hint": "abc_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 0xc]",
+   "call 0xe",
+   "lea eax, [ebp - 8]",
+   "call 0x16",
+   "lea eax, [ebp - 4]",
+   "call 0x1e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 1,
+  "public_hint": "cba_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 4]",
+   "call 0xe",
+   "lea eax, [ebp - 8]",
+   "call 0x16",
+   "lea eax, [ebp - 0xc]",
+   "call 0x1e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 2,
+  "public_hint": "use_cba_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 4]",
+   "call 0xe",
+   "lea eax, [ebp - 8]",
+   "call 0x16",
+   "lea eax, [ebp - 0xc]",
+   "call 0x1e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 3,
+  "public_hint": "hot_b_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 0xc]",
+   "call 0xe",
+   "lea eax, [ebp - 8]",
+   "call 0x16",
+   "lea eax, [ebp - 4]",
+   "call 0x1e",
+   "lea eax, [ebp - 8]",
+   "call 0x26",
+   "lea eax, [ebp - 8]",
+   "call 0x2e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 24,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 23,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 22,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 21,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 20,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 4,
+  "public_hint": "loop_b_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "5@0/4": -4,
+   "4@0/4": -8,
+   "3@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   5,
+   4,
+   3
+  ],
+  "push_bytes": 4,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push edx",
+   "sub esp, 0xc",
+   "mov edx, eax",
+   "lea eax, [ebp - 0x10]",
+   "call 0x11",
+   "dec edx",
+   "cmp edx, -1",
+   "jne 0x25",
+   "lea eax, [ebp - 8]",
+   "call 0x1f",
+   "lea esp, [ebp - 4]",
+   "pop edx",
+   "pop ebp",
+   "ret",
+   "lea eax, [ebp - 0xc]",
+   "jmp 0xc",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "15": 41,
+    "1": 61
+   },
+   {
+    "1": 61,
+    "15": 41
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 18,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 17,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 4
+   },
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 4,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 4,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 4,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 5,
+  "public_hint": "blocks_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "10@0/4": -4,
+   "6@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   10,
+   6,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 0xc]",
+   "call 0xe",
+   "lea eax, [ebp - 8]",
+   "call 0x16",
+   "lea eax, [ebp - 4]",
+   "call 0x1e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 10,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 6,
+  "public_hint": "scoped_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "7@0/4": -4,
+   "3@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 0xc]",
+   "call 0xe",
+   "lea eax, [ebp - 4]",
+   "call 0x16",
+   "lea eax, [ebp - 8]",
+   "call 0x1e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 7,
+  "public_hint": "mixed_",
+  "names": 12,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 32,
+  "observed_frame": 32,
+  "homes": 6,
+  "errors": {},
+  "locations": {
+   "7@0/1": -4,
+   "6@0/2": -8,
+   "3@0/4": -12,
+   "4@0/4": -16,
+   "5@0/5": -24,
+   "2@0/8": -32
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   6,
+   3,
+   4,
+   5,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 32,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0x20",
+   "lea eax, [ebp - 0x20]",
+   "call 0xe",
+   "lea eax, [ebp - 0xc]",
+   "call 0x16",
+   "lea eax, [ebp - 0x10]",
+   "call 0x1e",
+   "lea eax, [ebp - 0x18]",
+   "call 0x26",
+   "lea eax, [ebp - 8]",
+   "call 0x2e",
+   "lea eax, [ebp - 4]",
+   "call 0x36",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 31,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 30,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 29,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 28,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 27,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 26,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 7,
+    "type": 0,
+    "size": 1,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 2,
+    "size": 2,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 13,
+    "size": 5,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 10,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 8,
+  "public_hint": "reverse_",
+  "names": 12,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 32,
+  "observed_frame": 32,
+  "homes": 6,
+  "errors": {},
+  "locations": {
+   "2@0/1": -4,
+   "3@0/2": -8,
+   "6@0/4": -12,
+   "5@0/4": -16,
+   "4@0/5": -24,
+   "7@0/8": -32
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   2,
+   3,
+   6,
+   5,
+   4,
+   7
+  ],
+  "push_bytes": 0,
+  "sub_esp": 32,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0x20",
+   "lea eax, [ebp - 0x20]",
+   "call 0xe",
+   "lea eax, [ebp - 0xc]",
+   "call 0x16",
+   "lea eax, [ebp - 0x10]",
+   "call 0x1e",
+   "lea eax, [ebp - 0x18]",
+   "call 0x26",
+   "lea eax, [ebp - 8]",
+   "call 0x2e",
+   "lea eax, [ebp - 4]",
+   "call 0x36",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 31,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 30,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 29,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 28,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 27,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 26,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 7,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 13,
+    "size": 5,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 2,
+    "size": 2,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 0,
+    "size": 1,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 9,
+  "public_hint": "with_pair_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 20,
+  "observed_frame": 20,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/8": -12,
+   "2@0/8": -20
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 20,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0x14",
+   "lea eax, [ebp - 0x14]",
+   "call 0xe",
+   "lea eax, [ebp - 0x10]",
+   "call 0x16",
+   "lea eax, [ebp - 0xc]",
+   "call 0x1e",
+   "lea eax, [ebp - 4]",
+   "call 0x26",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 20,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 19,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 18,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 17,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 13,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 10,
+  "public_hint": "dead_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0xc",
+   "lea eax, [ebp - 0xc]",
+   "call 0xe",
+   "lea eax, [ebp - 8]",
+   "call 0x16",
+   "lea eax, [ebp - 4]",
+   "call 0x1e",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 18,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 17,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 11,
+  "public_hint": "optimized_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "inc eax",
+   "call 9",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {
+    "1": 2
+   },
+   {
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 12,
+  "public_hint": "escaped_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "3@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3
+  ],
+  "push_bytes": 0,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 4",
+   "inc eax",
+   "mov dword ptr [ebp - 4], eax",
+   "lea eax, [ebp - 4]",
+   "call 0x12",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "1": 2
+   },
+   {
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 158,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 13,
+  "public_hint": "identity_",
+  "names": 1,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "nop"
+  ],
+  "rough": [
+   {
+    "1": 2
+   },
+   {
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 14,
+  "public_hint": "from_int_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "3@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {
+   "3": [
+    20,
+    30
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   3
+  ],
+  "push_bytes": 0,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 4",
+   "mov dword ptr [ebp - 4], eax",
+   "fild dword ptr [ebp - 4]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "1": 2
+   },
+   {
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 144,
+    "block": 2
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 15,
+  "public_hint": "from_mem_",
+  "names": 0,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   0,
+   0
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "fild dword ptr [0]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": []
+ },
+ {
+  "source": "probes.c",
+  "index": 16,
+  "public_hint": "from_uint_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "3@0/8": -8
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {
+   "3": [
+    30,
+    50
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   3
+  ],
+  "push_bytes": 4,
+  "sub_esp": 8,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push edx",
+   "sub esp, 8",
+   "xor edx, edx",
+   "mov dword ptr [ebp - 0xc], eax",
+   "mov dword ptr [ebp - 8], edx",
+   "fild qword ptr [ebp - 0xc]",
+   "lea esp, [ebp - 4]",
+   "pop edx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "1": 2
+   },
+   {
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 3,
+    "type": 6,
+    "size": 8,
+    "flags": 1,
+    "usage": 144,
+    "block": 2
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 17,
+  "public_hint": "to_int_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "3@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {
+   "3": [
+    40,
+    50
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   1,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 4",
+   "fld dword ptr [ebp + 8]",
+   "call 0xe",
+   "fistp dword ptr [ebp - 4]",
+   "mov eax, dword ptr [ebp - 4]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret 4",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "1": 2
+   },
+   {
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 18,
+  "public_hint": "to_int_mem_",
+  "names": 1,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "1@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {
+   "1": [
+    30,
+    40
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   1
+  ],
+  "push_bytes": 0,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 4",
+   "fld dword ptr [0]",
+   "call 0x11",
+   "fistp dword ptr [ebp - 4]",
+   "mov eax, dword ptr [ebp - 4]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "nop"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 19,
+  "public_hint": "to_mem_",
+  "names": 1,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   0,
+   0
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "fld dword ptr [0]",
+   "call 0xe",
+   "fistp dword ptr [0]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 2,
+    "type": 11,
+    "size": 8,
+    "flags": 17,
+    "usage": 0,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 20,
+  "public_hint": "to_pair_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "7@0/4": -4,
+   "6@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   7,
+   7
+  ],
+  "intervals": {
+   "7": [
+    80,
+    100
+   ],
+   "6": [
+    40,
+    60
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   1,
+   3,
+   7,
+   6,
+   4,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 4",
+   "fld dword ptr [ebp + 8]",
+   "call 0xe",
+   "fistp dword ptr [ebp - 4]",
+   "fld dword ptr [ebp + 0xc]",
+   "mov eax, dword ptr [ebp - 4]",
+   "call 0x1c",
+   "fistp dword ptr [ebp - 4]",
+   "add eax, dword ptr [ebp - 4]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret 8"
+  ],
+  "rough": [
+   {
+    "3": 2,
+    "1": 2
+   },
+   {
+    "1": 2,
+    "3": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 8,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 21,
+  "public_hint": "repeated_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "5@0/4": -4,
+   "4@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {
+   "5": [
+    60,
+    70
+   ],
+   "4": [
+    20,
+    30
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   5,
+   4
+  ],
+  "push_bytes": 0,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 4",
+   "call 0xb",
+   "mov dword ptr [ebp - 4], eax",
+   "fild dword ptr [ebp - 4]",
+   "fstp dword ptr [0]",
+   "call 0x1c",
+   "mov dword ptr [ebp - 4], eax",
+   "fild dword ptr [ebp - 4]",
+   "fstp qword ptr [0]",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 144,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 144,
+    "block": 2
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 22,
+  "public_hint": "compare_int_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   1,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "fldz",
+   "fcomp dword ptr [ebp + 8]",
+   "fnstsw ax",
+   "sahf",
+   "jae 0x18",
+   "mov eax, 1",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret 4",
+   "xor eax, eax",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret 4"
+  ],
+  "rough": [
+   {
+    "4": 3,
+    "1": 2
+   },
+   {
+    "4": 3,
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 23,
+  "public_hint": "compare_real_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   1,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "fld dword ptr [ebp + 8]",
+   "fldz",
+   "fcompp",
+   "fnstsw ax",
+   "sahf",
+   "jae 0x1a",
+   "mov eax, 1",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret 4",
+   "xor eax, eax",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret 4",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "5": 3,
+    "1": 2
+   },
+   {
+    "5": 3,
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 11,
+    "size": 8,
+    "flags": 17,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 24,
+  "public_hint": "compare_square_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   1,
+   2
+  ],
+  "push_bytes": 4,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push eax",
+   "sub esp, 4",
+   "fld dword ptr [ebp + 8]",
+   "fmul st(0), st(0)",
+   "fst dword ptr [ebp - 8]",
+   "fldz",
+   "fcompp",
+   "fnstsw ax",
+   "sahf",
+   "jb 0x23",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 4",
+   "fld dword ptr [ebp - 8]",
+   "fadd dword ptr [ebp + 8]",
+   "fstp dword ptr [ebp - 8]",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 4",
+   "nop"
+  ],
+  "rough": [
+   {
+    "4": 5,
+    "1": 4
+   },
+   {
+    "4": 5,
+    "1": 4
+   }
+  ],
+  "masters": [
+   {
+    "id": 7,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 4
+   },
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 11,
+    "size": 8,
+    "flags": 17,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 25,
+  "public_hint": "compare_single_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   1,
+   2
+  ],
+  "push_bytes": 4,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push eax",
+   "sub esp, 4",
+   "fld dword ptr [ebp + 8]",
+   "fmul st(0), st(0)",
+   "fstp dword ptr [ebp - 8]",
+   "fldz",
+   "fcomp dword ptr [ebp - 8]",
+   "fnstsw ax",
+   "sahf",
+   "jb 0x24",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 4",
+   "fld dword ptr [ebp - 8]",
+   "fadd dword ptr [ebp + 8]",
+   "fstp dword ptr [ebp - 8]",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 4"
+  ],
+  "rough": [
+   {
+    "4": 5,
+    "1": 4
+   },
+   {
+    "4": 5,
+    "1": 4
+   }
+  ],
+  "masters": [
+   {
+    "id": 5,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 4
+   },
+   {
+    "id": 4,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 26,
+  "public_hint": "plain_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ecx",
+   "push edx",
+   "lea ecx, [eax + 1]",
+   "lea edx, [eax + 2]",
+   "mov eax, ecx",
+   "call 0x12",
+   "mov eax, edx",
+   "call 0x19",
+   "lea eax, [ecx + edx]",
+   "lea esp, [ebp - 8]",
+   "pop edx",
+   "pop ecx",
+   "pop ebp",
+   "ret",
+   "nop"
+  ],
+  "rough": [
+   {
+    "1": 3
+   },
+   {
+    "1": 3
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 27,
+  "public_hint": "many_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ecx",
+   "push edx",
+   "lea ecx, [eax + 1]",
+   "lea edx, [eax + 2]",
+   "mov eax, ecx",
+   "call 0x12",
+   "mov eax, edx",
+   "call 0x19",
+   "mov eax, edx",
+   "call 0x20",
+   "mov eax, edx",
+   "call 0x27",
+   "lea eax, [ecx + edx]",
+   "lea esp, [ebp - 8]",
+   "pop edx",
+   "pop ecx",
+   "pop ebp",
+   "ret",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {
+    "1": 3
+   },
+   {
+    "1": 3
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 28,
+  "public_hint": "loop_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "mov edx, eax",
+   "lea ebx, [eax + 1]",
+   "lea ecx, [eax + 2]",
+   "mov eax, ebx",
+   "call 0x15",
+   "dec edx",
+   "cmp edx, -1",
+   "jne 0x26",
+   "lea eax, [ebx + ecx]",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "mov eax, ecx",
+   "jmp 0x10",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "9": 41,
+    "4": 22,
+    "3": 3,
+    "1": 63
+   },
+   {
+    "1": 63,
+    "4": 22,
+    "3": 3,
+    "9": 41
+   }
+  ],
+  "masters": [
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 9,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 29,
+  "public_hint": "nested_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 16,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push esi",
+   "push edi",
+   "mov esi, eax",
+   "mov ebx, edx",
+   "lea edi, [eax + 1]",
+   "lea ecx, [eax + 2]",
+   "mov eax, edi",
+   "call 0x18",
+   "dec esi",
+   "cmp esi, -1",
+   "je 0x32",
+   "xor edx, edx",
+   "test ebx, ebx",
+   "jle 0x18",
+   "mov eax, ecx",
+   "inc edx",
+   "call 0x2c",
+   "cmp edx, ebx",
+   "jl 0x24",
+   "jmp 0x18",
+   "lea eax, [edi + ecx]",
+   "lea esp, [ebp - 0x10]",
+   "pop edi",
+   "pop esi",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "13": 41,
+    "12": 41,
+    "8": 1220,
+    "5": 402,
+    "4": 3,
+    "2": 421,
+    "1": 63
+   },
+   {
+    "8": 1220,
+    "2": 421,
+    "5": 402,
+    "1": 63,
+    "4": 3,
+    "12": 41,
+    "13": 41
+   }
+  ],
+  "masters": [
+   {
+    "id": 8,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 8
+   },
+   {
+    "id": 12,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 13,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 30,
+  "public_hint": "pressure_",
+  "names": 14,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "15@0/4": -4,
+   "14@0/4": -8
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   13,
+   13
+  ],
+  "intervals": {
+   "15": [
+    140,
+    360
+   ],
+   "14": [
+    120,
+    330
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   15,
+   14
+  ],
+  "push_bytes": 20,
+  "sub_esp": 8,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "sub esp, 8",
+   "call 0x10",
+   "mov ecx, eax",
+   "call 0x17",
+   "mov edx, eax",
+   "call 0x1e",
+   "mov ebx, eax",
+   "call 0x25",
+   "mov esi, eax",
+   "call 0x2c",
+   "mov edi, eax",
+   "call 0x33",
+   "mov dword ptr [ebp - 0x1c], eax",
+   "call 0x3b",
+   "mov dword ptr [ebp - 0x18], eax",
+   "mov eax, ecx",
+   "call 0x45",
+   "mov eax, edx",
+   "call 0x4c",
+   "mov eax, ebx",
+   "call 0x53",
+   "mov eax, esi",
+   "add edx, ecx",
+   "call 0x5c",
+   "mov eax, edi",
+   "add edx, ebx",
+   "call 0x65",
+   "mov eax, dword ptr [ebp - 0x1c]",
+   "add edx, esi",
+   "call 0x6f",
+   "mov eax, dword ptr [ebp - 0x18]",
+   "add edx, edi",
+   "call 0x79",
+   "mov eax, dword ptr [ebp - 0x1c]",
+   "add eax, edx",
+   "add eax, dword ptr [ebp - 0x18]",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "nop"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 35,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 34,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 33,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 32,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 31,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 30,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 13,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 12,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 11,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 10,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 9,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 31,
+  "public_hint": "pressure_hot_",
+  "names": 14,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "14@0/4": -4,
+   "12@0/4": -8
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   13,
+   13
+  ],
+  "intervals": {
+   "14": [
+    120,
+    380
+   ],
+   "12": [
+    80,
+    300
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   14,
+   12
+  ],
+  "push_bytes": 20,
+  "sub_esp": 8,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "sub esp, 8",
+   "call 0x10",
+   "mov ecx, eax",
+   "call 0x17",
+   "mov esi, eax",
+   "call 0x1e",
+   "mov ebx, eax",
+   "call 0x25",
+   "mov dword ptr [ebp - 0x1c], eax",
+   "call 0x2d",
+   "mov edi, eax",
+   "call 0x34",
+   "mov dword ptr [ebp - 0x18], eax",
+   "call 0x3c",
+   "mov edx, eax",
+   "mov eax, ecx",
+   "call 0x45",
+   "mov eax, esi",
+   "call 0x4c",
+   "mov eax, ebx",
+   "call 0x53",
+   "mov eax, dword ptr [ebp - 0x1c]",
+   "call 0x5b",
+   "mov eax, edi",
+   "add ecx, esi",
+   "call 0x64",
+   "mov eax, dword ptr [ebp - 0x18]",
+   "add ecx, ebx",
+   "call 0x6e",
+   "mov eax, edx",
+   "mov ebx, dword ptr [ebp - 0x1c]",
+   "call 0x78",
+   "mov eax, edx",
+   "add ecx, ebx",
+   "call 0x81",
+   "mov eax, edx",
+   "add ecx, edi",
+   "call 0x8a",
+   "mov eax, dword ptr [ebp - 0x18]",
+   "add eax, ecx",
+   "add eax, edx",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "nop"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 39,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 38,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 37,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 36,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 35,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 34,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 13,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 12,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 11,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 10,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 9,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 32,
+  "public_hint": "pressure_loop_",
+  "names": 26,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 36,
+  "observed_frame": 36,
+  "homes": 9,
+  "errors": {},
+  "locations": {
+   "5@0/4": -4,
+   "8@0/4": -8,
+   "4@0/4": -12,
+   "6@0/4": -16,
+   "3@0/4": -20,
+   "7@0/4": -24,
+   "13@0/4": -28,
+   "12@0/4": -32,
+   "10@0/4": -36
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   22,
+   22
+  ],
+  "intervals": {
+   "13": [
+    130,
+    290
+   ],
+   "12": [
+    100,
+    270
+   ],
+   "10": [
+    40,
+    230
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   5,
+   8,
+   4,
+   6,
+   3,
+   7,
+   13,
+   12,
+   10
+  ],
+  "push_bytes": 20,
+  "sub_esp": 36,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "sub esp, 0x24",
+   "mov edx, eax",
+   "call 0x12",
+   "mov dword ptr [ebp - 0x38], eax",
+   "mov dword ptr [ebp - 0x28], eax",
+   "call 0x1d",
+   "mov ebx, eax",
+   "mov dword ptr [ebp - 0x20], eax",
+   "call 0x27",
+   "mov dword ptr [ebp - 0x34], eax",
+   "mov dword ptr [ebp - 0x18], eax",
+   "call 0x32",
+   "mov dword ptr [ebp - 0x30], eax",
+   "mov dword ptr [ebp - 0x24], eax",
+   "call 0x3d",
+   "mov esi, eax",
+   "mov dword ptr [ebp - 0x2c], eax",
+   "call 0x47",
+   "mov edi, eax",
+   "mov dword ptr [ebp - 0x1c], eax",
+   "call 0x51",
+   "mov ecx, eax",
+   "mov eax, dword ptr [ebp - 0x38]",
+   "call 0x5b",
+   "mov eax, ebx",
+   "call 0x62",
+   "mov eax, dword ptr [ebp - 0x34]",
+   "call 0x6a",
+   "mov eax, dword ptr [ebp - 0x30]",
+   "call 0x72",
+   "mov eax, esi",
+   "call 0x79",
+   "mov eax, edi",
+   "call 0x80",
+   "dec edx",
+   "cmp edx, -1",
+   "jne 0xae",
+   "mov eax, dword ptr [ebp - 0x28]",
+   "mov edx, dword ptr [ebp - 0x20]",
+   "mov ebx, dword ptr [ebp - 0x18]",
+   "add eax, edx",
+   "mov esi, dword ptr [ebp - 0x24]",
+   "add eax, ebx",
+   "mov edi, dword ptr [ebp - 0x2c]",
+   "add eax, esi",
+   "mov edx, dword ptr [ebp - 0x1c]",
+   "add eax, edi",
+   "add eax, edx",
+   "add eax, ecx",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "mov eax, ecx",
+   "jmp 0x7b",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "36": 41,
+    "9": 22,
+    "8": 2,
+    "7": 2,
+    "6": 2,
+    "5": 2,
+    "4": 2,
+    "3": 2,
+    "1": 61
+   },
+   {
+    "1": 61,
+    "9": 22,
+    "5": 2,
+    "8": 2,
+    "4": 2,
+    "6": 2,
+    "3": 2,
+    "7": 2,
+    "36": 41
+   }
+  ],
+  "masters": [
+   {
+    "id": 40,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 5
+   },
+   {
+    "id": 39,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 38,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 37,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 9,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 8,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 35,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 34,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 33,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 32,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 31,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 13,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 12,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 11,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 10,
+    "type": 4,
+    "size": 4,
+    "flags": 5,
+    "usage": 149,
+    "block": 2
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 5
+   },
+   {
+    "id": 36,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 33,
+  "public_hint": "cost0_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ecx",
+   "push edx",
+   "mov edx, eax",
+   "call 0xc",
+   "mov ecx, eax",
+   "test edx, edx",
+   "jg 0x1b",
+   "mov eax, ecx",
+   "lea esp, [ebp - 8]",
+   "pop edx",
+   "pop ecx",
+   "pop ebp",
+   "ret",
+   "call 0x20",
+   "mov eax, ecx",
+   "lea esp, [ebp - 8]",
+   "pop edx",
+   "pop ecx",
+   "pop ebp",
+   "ret",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {
+    "4": 3,
+    "3": 2,
+    "1": 2
+   },
+   {
+    "4": 3,
+    "3": 2,
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 129,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 34,
+  "public_hint": "cost1_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "mov ebx, eax",
+   "call 0xd",
+   "mov ecx, eax",
+   "test ebx, ebx",
+   "jle 0x28",
+   "xor edx, edx",
+   "test ebx, ebx",
+   "jle 0x28",
+   "mov eax, ecx",
+   "inc edx",
+   "call 0x21",
+   "cmp edx, ebx",
+   "jl 0x19",
+   "lea eax, [eax]",
+   "mov eax, ecx",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "4": 61,
+    "3": 22,
+    "1": 23
+   },
+   {
+    "4": 61,
+    "1": 23,
+    "3": 22
+   }
+  ],
+  "masters": [
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 35,
+  "public_hint": "cost2_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 16,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "mov ebx, eax",
+   "call 0xe",
+   "mov ecx, eax",
+   "test ebx, ebx",
+   "jle 0x31",
+   "xor esi, esi",
+   "test ebx, ebx",
+   "jle 0x31",
+   "xor edx, edx",
+   "test ebx, ebx",
+   "jle 0x2c",
+   "mov eax, ecx",
+   "inc edx",
+   "call 0x28",
+   "cmp edx, ebx",
+   "jl 0x20",
+   "inc esi",
+   "cmp esi, ebx",
+   "jl 0x1a",
+   "mov eax, ecx",
+   "lea esp, [ebp - 0x10]",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "11": 41,
+    "5": 1220,
+    "4": 61,
+    "3": 402,
+    "1": 443
+   },
+   {
+    "5": 1220,
+    "1": 443,
+    "3": 402,
+    "4": 61,
+    "11": 41
+   }
+  ],
+  "masters": [
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 11,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 36,
+  "public_hint": "cost3_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 20,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "mov ebx, eax",
+   "call 0xf",
+   "mov ecx, eax",
+   "test ebx, ebx",
+   "jle 0x3d",
+   "xor edi, edi",
+   "test ebx, ebx",
+   "jle 0x3d",
+   "xor esi, esi",
+   "test ebx, ebx",
+   "jle 0x38",
+   "xor edx, edx",
+   "test ebx, ebx",
+   "jle 0x33",
+   "mov eax, ecx",
+   "inc edx",
+   "call 0x2f",
+   "cmp edx, ebx",
+   "jl 0x27",
+   "inc esi",
+   "cmp esi, ebx",
+   "jl 0x21",
+   "inc edi",
+   "cmp edi, ebx",
+   "jl 0x1b",
+   "mov eax, ecx",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {
+    "14": 61,
+    "13": 820,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "3": 8002,
+    "1": 8843
+   },
+   {
+    "6": 24400,
+    "1": 8843,
+    "3": 8002,
+    "5": 1220,
+    "4": 61,
+    "13": 820,
+    "14": 61
+   }
+  ],
+  "masters": [
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 13,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 14,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 37,
+  "public_hint": "cost4_",
+  "names": 10,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4
+  ],
+  "push_bytes": 20,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "sub esp, 4",
+   "mov ebx, eax",
+   "call 0x12",
+   "mov ecx, eax",
+   "test ebx, ebx",
+   "jle 0x54",
+   "xor edx, edx",
+   "mov dword ptr [ebp - 0x18], edx",
+   "test ebx, ebx",
+   "jle 0x54",
+   "xor edi, edi",
+   "test ebx, ebx",
+   "jle 0x49",
+   "xor esi, esi",
+   "test ebx, ebx",
+   "jle 0x44",
+   "xor edx, edx",
+   "test ebx, ebx",
+   "jle 0x3f",
+   "mov eax, ecx",
+   "inc edx",
+   "call 0x3b",
+   "cmp edx, ebx",
+   "jl 0x33",
+   "inc esi",
+   "cmp esi, ebx",
+   "jl 0x2d",
+   "inc edi",
+   "cmp edi, ebx",
+   "jl 0x27",
+   "mov esi, dword ptr [ebp - 0x18]",
+   "inc esi",
+   "mov dword ptr [ebp - 0x18], esi",
+   "cmp ebx, esi",
+   "jg 0x21",
+   "mov eax, ecx",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "17": 61,
+    "16": 1220,
+    "15": 16400,
+    "7": 488000,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "3": 160002,
+    "1": 176843
+   },
+   {
+    "7": 488000,
+    "1": 176843,
+    "3": 160002,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "15": 16400,
+    "16": 1220,
+    "17": 61
+   }
+  ],
+  "masters": [
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 8,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 15,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 16,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 17,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 38,
+  "public_hint": "cost5_",
+  "names": 12,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "5@0/4": -4,
+   "4@0/4": -8
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   5,
+   4
+  ],
+  "push_bytes": 20,
+  "sub_esp": 8,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "sub esp, 8",
+   "mov ebx, eax",
+   "call 0x12",
+   "mov ecx, eax",
+   "test ebx, ebx",
+   "jle 0x68",
+   "xor edx, edx",
+   "mov dword ptr [ebp - 0x1c], edx",
+   "test ebx, ebx",
+   "jle 0x68",
+   "xor eax, eax",
+   "mov dword ptr [ebp - 0x18], eax",
+   "test ebx, ebx",
+   "jle 0x5d",
+   "xor edi, edi",
+   "test ebx, ebx",
+   "jle 0x52",
+   "xor esi, esi",
+   "test ebx, ebx",
+   "jle 0x4d",
+   "xor edx, edx",
+   "test ebx, ebx",
+   "jle 0x48",
+   "mov eax, ecx",
+   "inc edx",
+   "call 0x44",
+   "cmp edx, ebx",
+   "jl 0x3c",
+   "inc esi",
+   "cmp esi, ebx",
+   "jl 0x36",
+   "inc edi",
+   "cmp edi, ebx",
+   "jl 0x30",
+   "mov edx, dword ptr [ebp - 0x18]",
+   "inc edx",
+   "mov dword ptr [ebp - 0x18], edx",
+   "cmp ebx, edx",
+   "jg 0x2a",
+   "mov esi, dword ptr [ebp - 0x1c]",
+   "inc esi",
+   "mov dword ptr [ebp - 0x1c], esi",
+   "cmp ebx, esi",
+   "jg 0x21",
+   "mov eax, ecx",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "20": 61,
+    "19": 1220,
+    "18": 24400,
+    "17": 328000,
+    "8": 9760000,
+    "7": 488000,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "3": 3200002,
+    "1": 3536843
+   },
+   {
+    "8": 9760000,
+    "1": 3536843,
+    "3": 3200002,
+    "7": 488000,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "17": 328000,
+    "18": 24400,
+    "19": 1220,
+    "20": 61
+   }
+  ],
+  "masters": [
+   {
+    "id": 8,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 9,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 17,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 18,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 19,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 20,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 39,
+  "public_hint": "cost6_",
+  "names": 14,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "6@0/4": -4,
+   "5@0/4": -8,
+   "4@0/4": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   14,
+   14
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6,
+   5,
+   4
+  ],
+  "push_bytes": 20,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "push esi",
+   "push edi",
+   "sub esp, 0xc",
+   "mov ecx, eax",
+   "call 0x12",
+   "mov esi, eax",
+   "test ecx, ecx",
+   "jle 0x84",
+   "xor edx, edx",
+   "mov dword ptr [ebp - 0x20], edx",
+   "test ecx, ecx",
+   "jle 0x84",
+   "xor eax, eax",
+   "mov dword ptr [ebp - 0x1c], eax",
+   "test ecx, ecx",
+   "jle 0x79",
+   "xor edi, edi",
+   "mov dword ptr [ebp - 0x18], edi",
+   "test ecx, ecx",
+   "jle 0x6e",
+   "xor edi, edi",
+   "test ecx, ecx",
+   "jle 0x63",
+   "xor ebx, ebx",
+   "test ecx, ecx",
+   "jle 0x5e",
+   "xor edx, edx",
+   "test ecx, ecx",
+   "jle 0x59",
+   "mov eax, esi",
+   "inc edx",
+   "call 0x55",
+   "cmp edx, ecx",
+   "jl 0x4d",
+   "inc ebx",
+   "cmp ebx, ecx",
+   "jl 0x47",
+   "inc edi",
+   "cmp edi, ecx",
+   "jl 0x41",
+   "mov eax, dword ptr [ebp - 0x18]",
+   "inc eax",
+   "mov dword ptr [ebp - 0x18], eax",
+   "cmp ecx, eax",
+   "jg 0x3b",
+   "mov edx, dword ptr [ebp - 0x1c]",
+   "inc edx",
+   "mov dword ptr [ebp - 0x1c], edx",
+   "cmp ecx, edx",
+   "jg 0x32",
+   "mov ebx, dword ptr [ebp - 0x20]",
+   "inc ebx",
+   "mov dword ptr [ebp - 0x20], ebx",
+   "cmp ecx, ebx",
+   "jg 0x29",
+   "mov eax, esi",
+   "lea esp, [ebp - 0x14]",
+   "pop edi",
+   "pop esi",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "23": 61,
+    "22": 1220,
+    "21": 24400,
+    "20": 488000,
+    "19": 6560000,
+    "9": 12800000,
+    "8": 9760000,
+    "7": 488000,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "3": 3200002,
+    "1": 9936843
+   },
+   {
+    "9": 12800000,
+    "1": 9936843,
+    "8": 9760000,
+    "3": 3200002,
+    "7": 488000,
+    "6": 24400,
+    "5": 1220,
+    "4": 61,
+    "19": 6560000,
+    "20": 488000,
+    "21": 24400,
+    "22": 1220,
+    "23": 61
+   }
+  ],
+  "masters": [
+   {
+    "id": 9,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 8,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 7,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 10,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 19,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 20,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 21,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 22,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 23,
+    "type": 4,
+    "size": 4,
+    "flags": 257,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 40,
+  "public_hint": "root_real_",
+  "names": 11,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "6@0/4": -4,
+   "9@0/8": -12
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   9,
+   9
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6,
+   3,
+   1,
+   4,
+   2,
+   9
+  ],
+  "push_bytes": 4,
+  "sub_esp": 12,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push eax",
+   "sub esp, 0xc",
+   "fld dword ptr [ebp + 8]",
+   "fmul st(0), st(0)",
+   "fld dword ptr [ebp + 0xc]",
+   "fmul st(0), st(0)",
+   "faddp st(1)",
+   "fst dword ptr [ebp - 8]",
+   "fstp qword ptr [ebp - 0x10]",
+   "fldz",
+   "fcomp qword ptr [ebp - 0x10]",
+   "fnstsw ax",
+   "sahf",
+   "jb 0x2e",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 8",
+   "fld qword ptr [ebp - 0x10]",
+   "fsqrt",
+   "fstp dword ptr [ebp - 8]",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 8",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {
+    "9": 3,
+    "6": 4,
+    "3": 3,
+    "1": 3
+   },
+   {
+    "6": 4,
+    "9": 3,
+    "3": 3,
+    "1": 3
+   }
+  ],
+  "masters": [
+   {
+    "id": 13,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 4
+   },
+   {
+    "id": 12,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 9,
+    "type": 11,
+    "size": 8,
+    "flags": 129,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 11,
+    "type": 11,
+    "size": 8,
+    "flags": 17,
+    "usage": 5,
+    "block": 3
+   },
+   {
+    "id": 8,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 7,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 41,
+  "public_hint": "root_int_",
+  "names": 11,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "6@0/4": -4
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   9,
+   9
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6,
+   1,
+   3,
+   2,
+   4
+  ],
+  "push_bytes": 4,
+  "sub_esp": 4,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push eax",
+   "sub esp, 4",
+   "fld dword ptr [ebp + 8]",
+   "fmul st(0), st(0)",
+   "fld dword ptr [ebp + 0xc]",
+   "fmul st(0), st(0)",
+   "faddp st(1)",
+   "fstp dword ptr [ebp - 8]",
+   "fldz",
+   "fcomp dword ptr [ebp - 8]",
+   "fnstsw ax",
+   "sahf",
+   "jb 0x2b",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 8",
+   "fld dword ptr [ebp - 8]",
+   "fsqrt",
+   "fstp dword ptr [ebp - 8]",
+   "fld dword ptr [ebp - 8]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 8",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "6": 5,
+    "3": 3,
+    "1": 3
+   },
+   {
+    "6": 5,
+    "1": 3,
+    "3": 3
+   }
+  ],
+  "masters": [
+   {
+    "id": 12,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 4
+   },
+   {
+    "id": 11,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 3
+   },
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 10,
+    "type": 11,
+    "size": 8,
+    "flags": 17,
+    "usage": 5,
+    "block": 3
+   },
+   {
+    "id": 9,
+    "type": 11,
+    "size": 8,
+    "flags": 17,
+    "usage": 5,
+    "block": 3
+   },
+   {
+    "id": 8,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 7,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 4,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 213,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 42,
+  "public_hint": "split_pair_",
+  "names": 12,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "6@4/4": -4,
+   "6@0/4": -8
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   1,
+   6,
+   6,
+   4,
+   2,
+   6
+  ],
+  "push_bytes": 4,
+  "sub_esp": 8,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push eax",
+   "sub esp, 8",
+   "mov eax, dword ptr [ebp + 8]",
+   "mov dword ptr [ebp - 0xc], eax",
+   "mov eax, dword ptr [ebp + 0xc]",
+   "fld dword ptr [ebp + 8]",
+   "mov dword ptr [ebp - 8], eax",
+   "fcomp dword ptr [ebp + 0xc]",
+   "fnstsw ax",
+   "sahf",
+   "ja 0x2c",
+   "fld dword ptr [ebp - 8]",
+   "fsub dword ptr [ebp - 0xc]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 8",
+   "mov eax, dword ptr [ebp + 0xc]",
+   "mov dword ptr [ebp - 0xc], eax",
+   "mov eax, dword ptr [ebp + 8]",
+   "mov dword ptr [ebp - 8], eax",
+   "fld dword ptr [ebp - 8]",
+   "fsub dword ptr [ebp - 0xc]",
+   "lea esp, [ebp - 4]",
+   "pop eax",
+   "pop ebp",
+   "ret 8",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {
+    "6": 6,
+    "3": 4,
+    "1": 4
+   },
+   {
+    "6": 6,
+    "1": 4,
+    "3": 4
+   },
+   {
+    "6": 3,
+    "1": 4,
+    "3": 4
+   }
+  ],
+  "masters": [
+   {
+    "id": 10,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 3
+   },
+   {
+    "id": 9,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 3
+   },
+   {
+    "id": 8,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 7,
+    "type": 10,
+    "size": 4,
+    "flags": 1,
+    "usage": 0,
+    "block": 2
+   },
+   {
+    "id": 3,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 10,
+    "size": 4,
+    "flags": 33,
+    "usage": 214,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 10,
+    "size": 4,
+    "flags": 5,
+    "usage": 150,
+    "block": 65535
+   },
+   {
+    "id": 6,
+    "type": 13,
+    "size": 8,
+    "flags": 5,
+    "usage": 146,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 10,
+    "size": 4,
+    "flags": 17,
+    "usage": 0,
+    "block": 4
+   },
+   {
+    "id": 4,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 210,
+    "block": 1
+   },
+   {
+    "id": 2,
+    "type": 10,
+    "size": 4,
+    "flags": 32,
+    "usage": 210,
+    "block": 1
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 43,
+  "public_hint": "three_double_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 28,
+  "observed_frame": 28,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "2@0/4": -4,
+   "4@0/8": -12,
+   "3@0/8": -20,
+   "5@0/8": -28
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   2,
+   4,
+   3,
+   5
+  ],
+  "push_bytes": 0,
+  "sub_esp": 28,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0x1c",
+   "lea eax, [ebp - 4]",
+   "call 0xe",
+   "lea eax, [ebp - 0x14]",
+   "call 0x16",
+   "lea eax, [ebp - 0xc]",
+   "call 0x1e",
+   "lea eax, [ebp - 0x1c]",
+   "call 0x26",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 21,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 20,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 19,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 18,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 5,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 44,
+  "public_hint": "three_double_rev_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 28,
+  "observed_frame": 28,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "5@0/4": -4,
+   "4@0/8": -12,
+   "3@0/8": -20,
+   "2@0/8": -28
+  },
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   5,
+   4,
+   3,
+   2
+  ],
+  "push_bytes": 0,
+  "sub_esp": 28,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "sub esp, 0x1c",
+   "lea eax, [ebp - 4]",
+   "call 0xe",
+   "lea eax, [ebp - 0xc]",
+   "call 0x16",
+   "lea eax, [ebp - 0x14]",
+   "call 0x1e",
+   "lea eax, [ebp - 0x1c]",
+   "call 0x26",
+   "mov esp, ebp",
+   "pop ebp",
+   "ret",
+   "mov eax, eax"
+  ],
+  "rough": [
+   {},
+   {}
+  ],
+  "masters": [
+   {
+    "id": 21,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 20,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 19,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 18,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 4,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   },
+   {
+    "id": 2,
+    "type": 11,
+    "size": 8,
+    "flags": 0,
+    "usage": 154,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 45,
+  "public_hint": "cost_twice_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "mov ecx, eax",
+   "call 0xd",
+   "mov edx, eax",
+   "mov ebx, eax",
+   "test ecx, ecx",
+   "jg 0x1f",
+   "mov eax, ebx",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "call 0x24",
+   "mov eax, edx",
+   "call 0x2b",
+   "mov eax, ebx",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "lea eax, [eax]"
+  ],
+  "rough": [
+   {
+    "4": 4,
+    "3": 2,
+    "1": 2
+   },
+   {
+    "4": 4,
+    "3": 2,
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 129,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 46,
+  "public_hint": "cost_thrice_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "mov ecx, eax",
+   "call 0xd",
+   "mov edx, eax",
+   "mov ebx, eax",
+   "test ecx, ecx",
+   "jg 0x1f",
+   "mov eax, ebx",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret",
+   "call 0x24",
+   "mov eax, edx",
+   "call 0x2b",
+   "mov eax, edx",
+   "call 0x32",
+   "mov eax, ebx",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "4": 5,
+    "3": 2,
+    "1": 2
+   },
+   {
+    "4": 5,
+    "3": 2,
+    "1": 2
+   }
+  ],
+  "masters": [
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 129,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   }
+  ]
+ },
+ {
+  "source": "probes.c",
+  "index": 47,
+  "public_hint": "cost_loop_twice_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "31aec5330fdb8a025c0ff7ea3e6fadef511300d1574064ce3dabf72efb5eef0f",
+  "label": "probes",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0,
+  "code": [
+   "push ebp",
+   "mov ebp, esp",
+   "push ebx",
+   "push ecx",
+   "push edx",
+   "mov ebx, eax",
+   "call 0xd",
+   "mov edx, eax",
+   "test ebx, ebx",
+   "jle 0x2c",
+   "xor ecx, ecx",
+   "test ebx, ebx",
+   "jle 0x2c",
+   "mov eax, edx",
+   "call 0x20",
+   "mov eax, edx",
+   "inc ecx",
+   "call 0x28",
+   "cmp ecx, ebx",
+   "jl 0x19",
+   "mov eax, edx",
+   "lea esp, [ebp - 0xc]",
+   "pop edx",
+   "pop ecx",
+   "pop ebx",
+   "pop ebp",
+   "ret"
+  ],
+  "rough": [
+   {
+    "4": 61,
+    "3": 42,
+    "1": 23
+   },
+   {
+    "4": 61,
+    "3": 42,
+    "1": 23
+   }
+  ],
+  "masters": [
+   {
+    "id": 4,
+    "type": 4,
+    "size": 4,
+    "flags": 6145,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 3,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 1,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 6,
+    "block": 65535
+   },
+   {
+    "id": 5,
+    "type": 4,
+    "size": 4,
+    "flags": 1,
+    "usage": 5,
+    "block": 2
+   }
+  ]
+ },
+ {
+  "source": "fan.c",
+  "index": 0,
+  "public_hint": "fan_find_",
+  "names": 7,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   7,
+   7
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 1,
+  "public_hint": "FAN_GetNewFan_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 2,
+  "public_hint": "FAN_Activate_",
+  "names": 40,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 264,
+  "observed_frame": 264,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "2@0/4": -4,
+   "4@0/4": -8,
+   "13@0/256": -264
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   26,
+   26
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   2,
+   4,
+   6,
+   5,
+   8,
+   13
+  ],
+  "push_bytes": 8,
+  "sub_esp": 264
+ },
+ {
+  "source": "fan.c",
+  "index": 3,
+  "public_hint": "fan_create_box_",
+  "names": 26,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   18,
+   18
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   5,
+   7,
+   4,
+   8,
+   6
+  ],
+  "push_bytes": 8,
+  "sub_esp": 4
+ },
+ {
+  "source": "fan.c",
+  "index": 4,
+  "public_hint": "FAN_Check_",
+  "names": 10,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "7@0/4": -4,
+   "4@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   4,
+   2
+  ],
+  "push_bytes": 8,
+  "sub_esp": 12
+ },
+ {
+  "source": "fan.c",
+  "index": 5,
+  "public_hint": "conveyor_push_",
+  "names": 24,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   17,
+   17
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 6,
+  "public_hint": "FAN_CheckFan_",
+  "names": 82,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 16,
+  "observed_frame": 16,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "6@0/4": -4,
+   "7@0/4": -8,
+   "51@0/8": -16,
+   "38@0/8": -16
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   52,
+   52
+  ],
+  "intervals": {
+   "51": [
+    1750,
+    1790
+   ],
+   "38": [
+    1330,
+    1370
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   6,
+   7,
+   51,
+   38
+  ],
+  "push_bytes": 8,
+  "sub_esp": 16
+ },
+ {
+  "source": "fan.c",
+  "index": 7,
+  "public_hint": "fan_remove_",
+  "names": 16,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 256,
+  "observed_frame": 256,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "6@0/256": -256
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   13,
+   13
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6
+  ],
+  "push_bytes": 16,
+  "sub_esp": 256
+ },
+ {
+  "source": "fan.c",
+  "index": 8,
+  "public_hint": "FAN_Show_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 9,
+  "public_hint": "fan_set_strength_",
+  "names": 16,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 256,
+  "observed_frame": 256,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "9@0/256": -256
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   5,
+   4,
+   6,
+   9
+  ],
+  "push_bytes": 0,
+  "sub_esp": 256
+ },
+ {
+  "source": "fan.c",
+  "index": 10,
+  "public_hint": "fan_set_enabled_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 11,
+  "public_hint": "conveyor_create_",
+  "names": 34,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   22,
+   22
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   10,
+   7,
+   8,
+   4,
+   9,
+   11,
+   5
+  ],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 12,
+  "public_hint": "FAN_FaceIsConveyor_",
+  "names": 12,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 13,
+  "public_hint": "conveyor_remove_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 14,
+  "public_hint": "conveyor_set_speed_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   5,
+   6,
+   4
+  ],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.c",
+  "index": 15,
+  "public_hint": "FAN_HandleFans_",
+  "names": 102,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 52,
+  "observed_frame": 52,
+  "homes": 12,
+  "errors": {},
+  "locations": {
+   "118@0/4": -4,
+   "117@0/4": -4,
+   "4@0/4": -8,
+   "52@0/4": -12,
+   "53@0/4": -16,
+   "56@0/8": -24,
+   "64@0/8": -32,
+   "19@0/8": -40,
+   "27@0/8": -40,
+   "71@0/8": -40,
+   "63@0/8": -40,
+   "13@0/12": -52
+  },
+  "control": "9b9654de3d09467ee1dd2b55bfbaf2c8822a666b3169ab3f8f35bd78adc119f0",
+  "label": "fan",
+  "rough_counts": [
+   71,
+   70,
+   70
+  ],
+  "intervals": {
+   "118": [
+    1490,
+    1500
+   ],
+   "117": [
+    1380,
+    1390
+   ],
+   "19": [
+    1360,
+    1410
+   ],
+   "27": [
+    1470,
+    1520
+   ],
+   "71": [
+    1100,
+    1150
+   ],
+   "63": [
+    790,
+    840
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   118,
+   117,
+   4,
+   52,
+   53,
+   56,
+   64,
+   19,
+   27,
+   71,
+   63,
+   13
+  ],
+  "push_bytes": 20,
+  "sub_esp": 52
+ },
+ {
+  "source": "fan.final.c",
+  "index": 0,
+  "public_hint": "fan_find_",
+  "names": 7,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   7,
+   7
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 1,
+  "public_hint": "FAN_GetNewFan_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 2,
+  "public_hint": "FAN_Activate_",
+  "names": 40,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 264,
+  "observed_frame": 264,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "2@0/4": -4,
+   "4@0/4": -8,
+   "13@0/256": -264
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   26,
+   26
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   2,
+   4,
+   6,
+   5,
+   8,
+   13
+  ],
+  "push_bytes": 8,
+  "sub_esp": 264
+ },
+ {
+  "source": "fan.final.c",
+  "index": 3,
+  "public_hint": "fan_create_box_",
+  "names": 26,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   18,
+   18
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   5,
+   7,
+   4,
+   8,
+   6
+  ],
+  "push_bytes": 8,
+  "sub_esp": 4
+ },
+ {
+  "source": "fan.final.c",
+  "index": 4,
+  "public_hint": "FAN_Check_",
+  "names": 10,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 12,
+  "observed_frame": 12,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "7@0/4": -4,
+   "4@0/4": -8,
+   "2@0/4": -12
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   4,
+   2
+  ],
+  "push_bytes": 8,
+  "sub_esp": 12
+ },
+ {
+  "source": "fan.final.c",
+  "index": 5,
+  "public_hint": "conveyor_push_",
+  "names": 24,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   17,
+   17
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 6,
+  "public_hint": "FAN_CheckFan_",
+  "names": 83,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 16,
+  "observed_frame": 16,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "6@4/4": -4,
+   "6@0/4": -8,
+   "50@0/8": -16,
+   "37@0/8": -16
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   53,
+   53,
+   82
+  ],
+  "intervals": {
+   "50": [
+    1750,
+    1790
+   ],
+   "37": [
+    1330,
+    1370
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   6,
+   6,
+   50,
+   37,
+   6
+  ],
+  "push_bytes": 8,
+  "sub_esp": 16
+ },
+ {
+  "source": "fan.final.c",
+  "index": 7,
+  "public_hint": "fan_remove_",
+  "names": 16,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 256,
+  "observed_frame": 256,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "6@0/256": -256
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   13,
+   13
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6
+  ],
+  "push_bytes": 16,
+  "sub_esp": 256
+ },
+ {
+  "source": "fan.final.c",
+  "index": 8,
+  "public_hint": "FAN_Show_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 9,
+  "public_hint": "fan_set_strength_",
+  "names": 16,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 256,
+  "observed_frame": 256,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "9@0/256": -256
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   5,
+   4,
+   6,
+   9
+  ],
+  "push_bytes": 0,
+  "sub_esp": 256
+ },
+ {
+  "source": "fan.final.c",
+  "index": 10,
+  "public_hint": "fan_set_enabled_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 11,
+  "public_hint": "conveyor_create_",
+  "names": 34,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   22,
+   22
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   10,
+   7,
+   8,
+   4,
+   9,
+   11,
+   5
+  ],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 12,
+  "public_hint": "FAN_FaceIsConveyor_",
+  "names": 12,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 13,
+  "public_hint": "conveyor_remove_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 14,
+  "public_hint": "conveyor_set_speed_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   5,
+   6,
+   4
+  ],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "fan.final.c",
+  "index": 15,
+  "public_hint": "FAN_HandleFans_",
+  "names": 103,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 52,
+  "observed_frame": 52,
+  "homes": 12,
+  "errors": {},
+  "locations": {
+   "119@0/4": -4,
+   "118@0/4": -4,
+   "4@0/4": -8,
+   "53@0/4": -12,
+   "54@0/4": -16,
+   "64@0/8": -24,
+   "28@0/8": -24,
+   "65@0/8": -32,
+   "20@0/8": -24,
+   "57@0/8": -40,
+   "72@0/8": -24,
+   "14@0/12": -52
+  },
+  "control": "a7e296610010bd7cb543facceb3654a3c93dc4a550fb994df4bfb809fda1381a",
+  "label": "fan.final",
+  "rough_counts": [
+   72,
+   71,
+   71
+  ],
+  "intervals": {
+   "119": [
+    1490,
+    1500
+   ],
+   "118": [
+    1380,
+    1390
+   ],
+   "64": [
+    790,
+    840
+   ],
+   "28": [
+    1470,
+    1520
+   ],
+   "20": [
+    1360,
+    1410
+   ],
+   "72": [
+    1100,
+    1150
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   119,
+   118,
+   4,
+   53,
+   54,
+   64,
+   28,
+   65,
+   20,
+   57,
+   72,
+   14
+  ],
+  "push_bytes": 20,
+  "sub_esp": 52
+ },
+ {
+  "source": "streamer.c",
+  "index": 0,
+  "public_hint": "STREAMER_InitStreamers_",
+  "names": 6,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   5,
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.c",
+  "index": 1,
+  "public_hint": "STREAMER_Free_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.c",
+  "index": 2,
+  "public_hint": "STREAMER_GetStreamer_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.c",
+  "index": 3,
+  "public_hint": "STREAMER_Init_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.c",
+  "index": 4,
+  "public_hint": "STREAMER_InitRaw_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.c",
+  "index": 5,
+  "public_hint": "STREAMER_AddSection_",
+  "names": 84,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 44,
+  "observed_frame": 44,
+  "homes": 7,
+  "errors": {},
+  "locations": {
+   "6@0/4": -4,
+   "5@0/4": -8,
+   "10@0/4": -12,
+   "91@0/4": -16,
+   "1@0/4": -20,
+   "49@0/12": -32,
+   "48@0/12": -44
+  },
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   50,
+   50,
+   50
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6,
+   5,
+   10,
+   91,
+   1,
+   49,
+   48
+  ],
+  "push_bytes": 12,
+  "sub_esp": 44
+ },
+ {
+  "source": "streamer.c",
+  "index": 6,
+  "public_hint": "STREAMER_Update_",
+  "names": 70,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 16,
+  "observed_frame": 16,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "105@0/4": -4,
+   "69@0/4": -8,
+   "5@0/4": -12,
+   "39@0/4": -16
+  },
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   58,
+   57
+  ],
+  "intervals": {
+   "105": [
+    810,
+    820
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   105,
+   69,
+   5,
+   39
+  ],
+  "push_bytes": 20,
+  "sub_esp": 16
+ },
+ {
+  "source": "streamer.c",
+  "index": 7,
+  "public_hint": "STREAMER_Draw2_",
+  "names": 99,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 3152,
+  "observed_frame": 3152,
+  "homes": 19,
+  "errors": {},
+  "locations": {
+   "161@0/4": -4,
+   "160@0/4": -8,
+   "8@0/4": -12,
+   "159@0/4": -16,
+   "119@0/4": -20,
+   "6@0/4": -24,
+   "113@0/4": -28,
+   "1@0/4": -32,
+   "52@0/4": -36,
+   "2@0/4": -40,
+   "158@0/4": -44,
+   "5@0/4": -48,
+   "128@0/4": -52,
+   "131@0/4": -56,
+   "125@0/4": -60,
+   "110@0/4": -64,
+   "4@0/4": -68,
+   "10@0/12": -80,
+   "7@0/3072": -3152
+  },
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   66,
+   67,
+   67
+  ],
+  "intervals": {
+   "161": [
+    610,
+    630
+   ],
+   "160": [
+    600,
+    620
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   161,
+   160,
+   8,
+   159,
+   119,
+   6,
+   113,
+   1,
+   52,
+   2,
+   158,
+   5,
+   128,
+   131,
+   125,
+   110,
+   4,
+   10,
+   7
+  ],
+  "push_bytes": 16,
+  "sub_esp": 3152
+ },
+ {
+  "source": "streamer.c",
+  "index": 8,
+  "public_hint": "STREAMER_Draw3_",
+  "names": 104,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 3160,
+  "observed_frame": 3160,
+  "homes": 21,
+  "errors": {},
+  "locations": {
+   "154@0/4": -4,
+   "11@0/4": -8,
+   "153@0/4": -12,
+   "6@0/4": -16,
+   "107@0/4": -20,
+   "113@0/4": -24,
+   "1@0/4": -28,
+   "9@0/4": -32,
+   "52@0/4": -36,
+   "53@0/4": -40,
+   "76@0/4": -44,
+   "2@0/4": -48,
+   "152@0/4": -52,
+   "5@0/4": -56,
+   "122@0/4": -60,
+   "119@0/4": -64,
+   "104@0/4": -68,
+   "4@0/4": -72,
+   "10@0/4": -76,
+   "8@0/12": -88,
+   "7@0/3072": -3160
+  },
+  "control": "c426774d38e14ee25b6434395eeef2fcc4033862ba0c7a26cdf3ff5b9155783c",
+  "label": "streamer",
+  "rough_counts": [
+   68,
+   69,
+   69
+  ],
+  "intervals": {
+   "154": [
+    750,
+    760
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   154,
+   11,
+   153,
+   6,
+   107,
+   113,
+   1,
+   9,
+   52,
+   53,
+   76,
+   2,
+   152,
+   5,
+   122,
+   119,
+   104,
+   4,
+   10,
+   8,
+   7
+  ],
+  "push_bytes": 16,
+  "sub_esp": 3160
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 0,
+  "public_hint": "STREAMER_InitStreamers_",
+  "names": 6,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   5,
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 1,
+  "public_hint": "STREAMER_Free_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 2,
+  "public_hint": "STREAMER_GetStreamer_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 3,
+  "public_hint": "STREAMER_Init_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 4,
+  "public_hint": "STREAMER_InitRaw_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 5,
+  "public_hint": "STREAMER_AddSection_",
+  "names": 84,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 44,
+  "observed_frame": 44,
+  "homes": 7,
+  "errors": {},
+  "locations": {
+   "6@0/4": -4,
+   "5@0/4": -8,
+   "10@0/4": -12,
+   "91@0/4": -16,
+   "1@0/4": -20,
+   "49@0/12": -32,
+   "48@0/12": -44
+  },
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   50,
+   50,
+   50
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   6,
+   5,
+   10,
+   91,
+   1,
+   49,
+   48
+  ],
+  "push_bytes": 12,
+  "sub_esp": 44
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 6,
+  "public_hint": "STREAMER_Update_",
+  "names": 70,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 16,
+  "observed_frame": 16,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "105@0/4": -4,
+   "69@0/4": -8,
+   "5@0/4": -12,
+   "39@0/4": -16
+  },
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   58,
+   57
+  ],
+  "intervals": {
+   "105": [
+    810,
+    820
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   105,
+   69,
+   5,
+   39
+  ],
+  "push_bytes": 20,
+  "sub_esp": 16
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 7,
+  "public_hint": "STREAMER_Draw2_",
+  "names": 99,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 3152,
+  "observed_frame": 3152,
+  "homes": 19,
+  "errors": {},
+  "locations": {
+   "161@0/4": -4,
+   "160@0/4": -8,
+   "9@0/4": -12,
+   "6@0/4": -16,
+   "13@0/4": -20,
+   "115@0/4": -24,
+   "121@0/4": -28,
+   "1@0/4": -32,
+   "11@0/4": -36,
+   "2@0/4": -40,
+   "12@0/4": -44,
+   "130@0/4": -48,
+   "7@0/4": -52,
+   "133@0/4": -56,
+   "127@0/4": -60,
+   "112@0/4": -64,
+   "10@0/4": -68,
+   "4@0/12": -80,
+   "8@0/3072": -3152
+  },
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   68,
+   67,
+   67
+  ],
+  "intervals": {
+   "161": [
+    610,
+    630
+   ],
+   "160": [
+    600,
+    620
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   161,
+   160,
+   9,
+   6,
+   13,
+   115,
+   121,
+   1,
+   11,
+   2,
+   12,
+   130,
+   7,
+   133,
+   127,
+   112,
+   10,
+   4,
+   8
+  ],
+  "push_bytes": 16,
+  "sub_esp": 3152
+ },
+ {
+  "source": "streamer.final.c",
+  "index": 8,
+  "public_hint": "STREAMER_Draw3_",
+  "names": 104,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 3160,
+  "observed_frame": 3160,
+  "homes": 21,
+  "errors": {},
+  "locations": {
+   "154@0/4": -4,
+   "11@0/4": -8,
+   "153@0/4": -12,
+   "6@0/4": -16,
+   "107@0/4": -20,
+   "113@0/4": -24,
+   "1@0/4": -28,
+   "9@0/4": -32,
+   "52@0/4": -36,
+   "53@0/4": -40,
+   "76@0/4": -44,
+   "2@0/4": -48,
+   "152@0/4": -52,
+   "5@0/4": -56,
+   "122@0/4": -60,
+   "119@0/4": -64,
+   "104@0/4": -68,
+   "4@0/4": -72,
+   "10@0/4": -76,
+   "8@0/12": -88,
+   "7@0/3072": -3160
+  },
+  "control": "7cbb40d6394846bec3ee0fb2059f2f6e6918fe3e116e1ea269decc3d3b0d5fde",
+  "label": "streamer.final",
+  "rough_counts": [
+   68,
+   69,
+   69
+  ],
+  "intervals": {
+   "154": [
+    750,
+    760
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   154,
+   11,
+   153,
+   6,
+   107,
+   113,
+   1,
+   9,
+   52,
+   53,
+   76,
+   2,
+   152,
+   5,
+   122,
+   119,
+   104,
+   4,
+   10,
+   8,
+   7
+  ],
+  "push_bytes": 16,
+  "sub_esp": 3160
+ },
+ {
+  "source": "strikean.c",
+  "index": 0,
+  "public_hint": "airstrike_anim_",
+  "names": 90,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 268,
+  "observed_frame": 268,
+  "homes": 10,
+  "errors": {},
+  "locations": {
+   "113@0/4": -4,
+   "8@0/4": -8,
+   "140@0/4": -12,
+   "70@0/4": -16,
+   "11@0/4": -20,
+   "1@0/4": -24,
+   "63@0/8": -32,
+   "9@0/12": -44,
+   "10@0/12": -56,
+   "3@0/212": -268
+  },
+  "control": "a8a2721ed7f403f31a125aad4b870be5f1c50da36cdb2e15d1aa12ea61b667ad",
+  "label": "strikean",
+  "rough_counts": [
+   77,
+   74
+  ],
+  "intervals": {
+   "63": [
+    2190,
+    2240
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   113,
+   8,
+   140,
+   70,
+   11,
+   1,
+   63,
+   9,
+   10,
+   3
+  ],
+  "push_bytes": 20,
+  "sub_esp": 268
+ },
+ {
+  "source": "strikean.c",
+  "index": 1,
+  "public_hint": "airstrike_camera_",
+  "names": 84,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 36,
+  "observed_frame": 36,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/36": -36
+  },
+  "control": "a8a2721ed7f403f31a125aad4b870be5f1c50da36cdb2e15d1aa12ea61b667ad",
+  "label": "strikean",
+  "rough_counts": [
+   49,
+   49
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4
+  ],
+  "push_bytes": 16,
+  "sub_esp": 36
+ },
+ {
+  "source": "stack.c",
+  "index": 0,
+  "public_hint": "airstrike_anim_",
+  "names": 89,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 268,
+  "observed_frame": 268,
+  "homes": 10,
+  "errors": {},
+  "locations": {
+   "113@0/4": -4,
+   "8@0/4": -8,
+   "140@0/4": -12,
+   "70@0/4": -16,
+   "1@0/4": -20,
+   "11@0/4": -24,
+   "63@0/8": -32,
+   "9@0/12": -44,
+   "10@0/12": -56,
+   "3@0/212": -268
+  },
+  "control": "f54f3c031c0638a59af4aa5921a90f42cbd3752bda8fb2486cdfcac29df62f20",
+  "label": "stack",
+  "rough_counts": [
+   77,
+   74
+  ],
+  "intervals": {
+   "63": [
+    2190,
+    2240
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   113,
+   8,
+   140,
+   70,
+   1,
+   11,
+   63,
+   9,
+   10,
+   3
+  ],
+  "push_bytes": 20,
+  "sub_esp": 268
+ },
+ {
+  "source": "stack.c",
+  "index": 1,
+  "public_hint": "airstrike_camera_",
+  "names": 84,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 36,
+  "observed_frame": 36,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "4@0/36": -36
+  },
+  "control": "f54f3c031c0638a59af4aa5921a90f42cbd3752bda8fb2486cdfcac29df62f20",
+  "label": "stack",
+  "rough_counts": [
+   49,
+   49
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4
+  ],
+  "push_bytes": 16,
+  "sub_esp": 36
+ },
+ {
+  "source": "endlev.c",
+  "index": 0,
+  "public_hint": "ENDLEV_Init_",
+  "names": 69,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "106@0/4": -4,
+   "105@0/4": -4,
+   "104@0/4": -4
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   57,
+   55
+  ],
+  "intervals": {
+   "106": [
+    480,
+    490
+   ],
+   "105": [
+    410,
+    420
+   ],
+   "104": [
+    340,
+    350
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   106,
+   105,
+   104
+  ],
+  "push_bytes": 20,
+  "sub_esp": 4
+ },
+ {
+  "source": "endlev.c",
+  "index": 1,
+  "public_hint": "ENDLEV_finit_",
+  "names": 1,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 2,
+  "public_hint": "ENDLEV_SortPolyIn_",
+  "names": 36,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "1@0/4": -8
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   23,
+   22
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   1
+  ],
+  "push_bytes": 20,
+  "sub_esp": 8
+ },
+ {
+  "source": "endlev.c",
+  "index": 3,
+  "public_hint": "ENDLEV_Run_",
+  "names": 15,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 16,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 4,
+  "public_hint": "ENDLEV_ActivatePolygon_",
+  "names": 32,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   28,
+   28
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 20,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 5,
+  "public_hint": "splitPoly_",
+  "names": 128,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 72,
+  "observed_frame": 72,
+  "homes": 11,
+  "errors": {},
+  "locations": {
+   "109@0/4": -4,
+   "11@0/4": -8,
+   "13@0/4": -12,
+   "12@0/4": -16,
+   "8@0/4": -20,
+   "7@0/4": -24,
+   "9@0/4": -28,
+   "6@0/8": -36,
+   "3@0/12": -48,
+   "4@0/12": -60,
+   "5@0/12": -72
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   76,
+   76
+  ],
+  "intervals": {
+   "109": [
+    2070,
+    2080
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   109,
+   11,
+   13,
+   12,
+   8,
+   7,
+   9,
+   6,
+   3,
+   4,
+   5
+  ],
+  "push_bytes": 20,
+  "sub_esp": 72
+ },
+ {
+  "source": "endlev.c",
+  "index": 6,
+  "public_hint": "delayPoly_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 7,
+  "public_hint": "movePoly_",
+  "names": 24,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 8,
+  "public_hint": "centrePoly_",
+  "names": 20,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   13,
+   13
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 9,
+  "public_hint": "rotatePoly_",
+  "names": 21,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 16,
+  "observed_frame": 16,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "6@0/4": -8,
+   "5@0/4": -12,
+   "3@0/4": -16
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   17,
+   17
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   6,
+   5,
+   3
+  ],
+  "push_bytes": 8,
+  "sub_esp": 16
+ },
+ {
+  "source": "endlev.c",
+  "index": 10,
+  "public_hint": "tumblePoly_",
+  "names": 25,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 20,
+  "observed_frame": 20,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "30@0/4": -4,
+   "2@0/4": -8,
+   "4@0/12": -20
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   30,
+   2,
+   4
+  ],
+  "push_bytes": 16,
+  "sub_esp": 20
+ },
+ {
+  "source": "endlev.c",
+  "index": 11,
+  "public_hint": "ENDLEV_PlacePolys_",
+  "names": 29,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   23,
+   22
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 20,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.c",
+  "index": 12,
+  "public_hint": "ENDLEV_DrawPoly_",
+  "names": 25,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 76,
+  "observed_frame": 76,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "3@0/4": -4,
+   "4@0/72": -76
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   21,
+   21
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   4
+  ],
+  "push_bytes": 20,
+  "sub_esp": 76
+ },
+ {
+  "source": "endlev.c",
+  "index": 13,
+  "public_hint": "ENDLEV_HandleDamp_",
+  "names": 67,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 48,
+  "observed_frame": 48,
+  "homes": 10,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "3@0/4": -8,
+   "10@0/4": -12,
+   "9@0/4": -16,
+   "8@0/4": -20,
+   "6@0/4": -24,
+   "11@0/4": -28,
+   "7@0/4": -32,
+   "31@0/8": -40,
+   "32@0/8": -48
+  },
+  "control": "8f10007ab02644f63460c6f7d88433952e925d8ca3994cba29c75ae5b758d400",
+  "label": "endlev",
+  "rough_counts": [
+   47,
+   46,
+   46
+  ],
+  "intervals": {},
+  "dropped": [
+   29,
+   30
+  ],
+  "sequence": [
+   29,
+   4,
+   3,
+   10,
+   9,
+   8,
+   6,
+   11,
+   7,
+   31,
+   32,
+   30
+  ],
+  "push_bytes": 20,
+  "sub_esp": 48
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 0,
+  "public_hint": "ENDLEV_Init_",
+  "names": 69,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 4,
+  "observed_frame": 4,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "106@0/4": -4,
+   "105@0/4": -4,
+   "104@0/4": -4
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   57,
+   55
+  ],
+  "intervals": {
+   "106": [
+    480,
+    490
+   ],
+   "105": [
+    410,
+    420
+   ],
+   "104": [
+    340,
+    350
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   106,
+   105,
+   104
+  ],
+  "push_bytes": 20,
+  "sub_esp": 4
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 1,
+  "public_hint": "ENDLEV_finit_",
+  "names": 1,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 2,
+  "public_hint": "ENDLEV_SortPolyIn_",
+  "names": 36,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 8,
+  "observed_frame": 8,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "1@0/4": -8
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   23,
+   22
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   1
+  ],
+  "push_bytes": 20,
+  "sub_esp": 8
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 3,
+  "public_hint": "ENDLEV_Run_",
+  "names": 15,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 16,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 4,
+  "public_hint": "ENDLEV_ActivatePolygon_",
+  "names": 32,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   28,
+   28
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 20,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 5,
+  "public_hint": "splitPoly_",
+  "names": 128,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 72,
+  "observed_frame": 72,
+  "homes": 11,
+  "errors": {},
+  "locations": {
+   "109@0/4": -4,
+   "11@0/4": -8,
+   "13@0/4": -12,
+   "12@0/4": -16,
+   "8@0/4": -20,
+   "7@0/4": -24,
+   "9@0/4": -28,
+   "6@0/8": -36,
+   "3@0/12": -48,
+   "4@0/12": -60,
+   "5@0/12": -72
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   76,
+   76
+  ],
+  "intervals": {
+   "109": [
+    2070,
+    2080
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   109,
+   11,
+   13,
+   12,
+   8,
+   7,
+   9,
+   6,
+   3,
+   4,
+   5
+  ],
+  "push_bytes": 20,
+  "sub_esp": 72
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 6,
+  "public_hint": "delayPoly_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 7,
+  "public_hint": "movePoly_",
+  "names": 24,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   10,
+   10
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 8,
+  "public_hint": "centrePoly_",
+  "names": 20,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   13,
+   13
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 9,
+  "public_hint": "rotatePoly_",
+  "names": 21,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 16,
+  "observed_frame": 16,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "4@0/4": -4,
+   "6@0/4": -8,
+   "5@0/4": -12,
+   "3@0/4": -16
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   17,
+   17
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   4,
+   6,
+   5,
+   3
+  ],
+  "push_bytes": 8,
+  "sub_esp": 16
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 10,
+  "public_hint": "tumblePoly_",
+  "names": 25,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 20,
+  "observed_frame": 20,
+  "homes": 3,
+  "errors": {},
+  "locations": {
+   "30@0/4": -4,
+   "2@0/4": -8,
+   "4@0/12": -20
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   12,
+   12
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   30,
+   2,
+   4
+  ],
+  "push_bytes": 16,
+  "sub_esp": 20
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 11,
+  "public_hint": "ENDLEV_PlacePolys_",
+  "names": 29,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   23,
+   22
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 20,
+  "sub_esp": 0
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 12,
+  "public_hint": "ENDLEV_DrawPoly_",
+  "names": 25,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 76,
+  "observed_frame": 76,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "3@0/4": -4,
+   "4@0/72": -76
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   21,
+   21
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3,
+   4
+  ],
+  "push_bytes": 20,
+  "sub_esp": 76
+ },
+ {
+  "source": "endlev.final.c",
+  "index": 13,
+  "public_hint": "ENDLEV_HandleDamp_",
+  "names": 68,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 48,
+  "observed_frame": 48,
+  "homes": 9,
+  "errors": {},
+  "locations": {
+   "9@0/4": -4,
+   "5@0/4": -8,
+   "3@0/4": -12,
+   "10@0/4": -16,
+   "4@0/4": -20,
+   "2@0/4": -24,
+   "8@0/8": -32,
+   "30@0/8": -40,
+   "31@0/8": -48
+  },
+  "control": "bb26a46e8d693ed5988a317fc60ff8f10fda9c998507ddad6cf9094525c23a5c",
+  "label": "endlev.final",
+  "rough_counts": [
+   48,
+   47,
+   47
+  ],
+  "intervals": {},
+  "dropped": [
+   28,
+   29
+  ],
+  "sequence": [
+   9,
+   5,
+   28,
+   3,
+   10,
+   4,
+   2,
+   8,
+   30,
+   31,
+   29
+  ],
+  "push_bytes": 20,
+  "sub_esp": 48
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 0,
+  "public_hint": "SOUND_Init_",
+  "names": 18,
+  "rough_sorts": 3,
+  "rough_correct": 3,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   16,
+   16,
+   16
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 20,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 1,
+  "public_hint": "SOUND_UnInit_",
+  "names": 0,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   0,
+   0
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 2,
+  "public_hint": "SOUND_SetConicSpace_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 3,
+  "public_hint": "SOUND_SetSphereSpace_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   1,
+   1
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 4,
+  "public_hint": "get_config_vol_",
+  "names": 9,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 5,
+  "public_hint": "SOUND_ReleaseDup_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 6,
+  "public_hint": "SOUND_StopDup_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 7,
+  "public_hint": "sound_stop_",
+  "names": 4,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 8,
+  "public_hint": "sound_is_playing_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 0,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 9,
+  "public_hint": "sound_play_3d_",
+  "names": 62,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 92,
+  "observed_frame": 92,
+  "homes": 4,
+  "errors": {},
+  "locations": {
+   "16@0/4": -4,
+   "2@0/4": -8,
+   "1@0/4": -12,
+   "17@0/80": -92
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   30,
+   30
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   16,
+   2,
+   1,
+   11,
+   7,
+   13,
+   5,
+   6,
+   14,
+   12,
+   10,
+   8,
+   17
+  ],
+  "push_bytes": 8,
+  "sub_esp": 92
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 10,
+  "public_hint": "sound_restart_3d_",
+  "names": 15,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   15,
+   15
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   7,
+   5,
+   11,
+   13,
+   9,
+   14,
+   12,
+   10,
+   8,
+   6
+  ],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 11,
+  "public_hint": "sound_play_2d_",
+  "names": 19,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 84,
+  "observed_frame": 84,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "25@0/4": -4,
+   "4@0/80": -84
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   15,
+   15
+  ],
+  "intervals": {
+   "25": [
+    310,
+    330
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   25,
+   4
+  ],
+  "push_bytes": 20,
+  "sub_esp": 84
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 12,
+  "public_hint": "sound_play_2d_ex_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 13,
+  "public_hint": "sound_play_2d_freq_",
+  "names": 19,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 84,
+  "observed_frame": 84,
+  "homes": 2,
+  "errors": {},
+  "locations": {
+   "26@0/4": -4,
+   "5@0/80": -84
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   16,
+   16
+  ],
+  "intervals": {
+   "26": [
+    300,
+    320
+   ]
+  },
+  "dropped": [],
+  "sequence": [
+   26,
+   5
+  ],
+  "push_bytes": 16,
+  "sub_esp": 84
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 14,
+  "public_hint": "sound_play_2d_freq_ex_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 15,
+  "public_hint": "SOUND_NewVolume_",
+  "names": 9,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   9,
+   9
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 16,
+  "public_hint": "SOUND_Pause_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 17,
+  "public_hint": "SOUND_PauseEffects_",
+  "names": 7,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   7,
+   7
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 18,
+  "public_hint": "SOUND_Resume_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   6,
+   6
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 19,
+  "public_hint": "SOUND_Silence_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 20,
+  "public_hint": "SOUND_GetSound_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 21,
+  "public_hint": "sound_find_voice_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 22,
+  "public_hint": "SOUND_SetVolume_",
+  "names": 8,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   8,
+   8
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 23,
+  "public_hint": "SOUND_FinishedCallback_",
+  "names": 2,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   2,
+   2
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 24,
+  "public_hint": "SOUND_Process_",
+  "names": 24,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 256,
+  "observed_frame": 256,
+  "homes": 1,
+  "errors": {},
+  "locations": {
+   "3@0/256": -256
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   19,
+   19
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   3
+  ],
+  "push_bytes": 20,
+  "sub_esp": 256
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 25,
+  "public_hint": "SOUND_ProcessSound_",
+  "names": 112,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 60,
+  "observed_frame": 60,
+  "homes": 8,
+  "errors": {},
+  "locations": {
+   "101@0/4": -4,
+   "6@0/4": -8,
+   "102@0/4": -12,
+   "82@0/8": -20,
+   "65@0/8": -28,
+   "54@0/8": -36,
+   "4@0/12": -48,
+   "3@0/12": -60
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   83,
+   85
+  ],
+  "intervals": {
+   "102": [
+    1550,
+    1551
+   ]
+  },
+  "dropped": [
+   5
+  ],
+  "sequence": [
+   5,
+   101,
+   6,
+   102,
+   82,
+   65,
+   54,
+   4,
+   3
+  ],
+  "push_bytes": 16,
+  "sub_esp": 60
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 26,
+  "public_hint": "SOUND_ProcessConicSound_",
+  "names": 146,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 80,
+  "observed_frame": 80,
+  "homes": 11,
+  "errors": {},
+  "locations": {
+   "74@0/4": -4,
+   "6@0/4": -8,
+   "5@0/4": -12,
+   "126@0/4": -16,
+   "65@0/8": -24,
+   "78@0/8": -32,
+   "54@0/8": -40,
+   "94@0/8": -48,
+   "111@0/8": -56,
+   "3@0/12": -68,
+   "4@0/12": -80
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   110,
+   111
+  ],
+  "intervals": {
+   "126": [
+    1660,
+    1661
+   ],
+   "111": [
+    2230,
+    2270
+   ]
+  },
+  "dropped": [
+   75
+  ],
+  "sequence": [
+   74,
+   6,
+   5,
+   75,
+   126,
+   65,
+   78,
+   54,
+   94,
+   111,
+   3,
+   4
+  ],
+  "push_bytes": 16,
+  "sub_esp": 80
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 27,
+  "public_hint": "snd_load_",
+  "names": 33,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 100,
+  "observed_frame": 100,
+  "homes": 6,
+  "errors": {},
+  "locations": {
+   "13@0/4": -4,
+   "10@0/4": -8,
+   "8@0/4": -12,
+   "4@0/4": -16,
+   "3@0/4": -20,
+   "6@0/80": -100
+  },
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   18,
+   18
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [
+   13,
+   10,
+   8,
+   4,
+   3,
+   6
+  ],
+  "push_bytes": 8,
+  "sub_esp": 100
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 28,
+  "public_hint": "SOUND_Free_",
+  "names": 6,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   4,
+   4
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 8,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 29,
+  "public_hint": "SOUND_FreeAll_",
+  "names": 3,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   3,
+   3
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 4,
+  "sub_esp": 0
+ },
+ {
+  "source": "3d_sound.c",
+  "index": 30,
+  "public_hint": "sound_find_",
+  "names": 5,
+  "rough_sorts": 2,
+  "rough_correct": 2,
+  "order_ok": true,
+  "frame": 0,
+  "observed_frame": 0,
+  "homes": 0,
+  "errors": {},
+  "locations": {},
+  "control": "8d9789295cb18540269f0a3e2b0d54275b8cb9a7fe37bb44596a6cb18488f157",
+  "label": "3d_sound",
+  "rough_counts": [
+   5,
+   5
+  ],
+  "intervals": {},
+  "dropped": [],
+  "sequence": [],
+  "push_bytes": 12,
+  "sub_esp": 0
+ }
+]

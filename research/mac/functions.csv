@@ -1,0 +1,890 @@
+addr,size,mangled,name,params
+0000001c,276,.main,main,
+00000148,468,.MacInit__Fv,MacInit,void
+0000033c,4,.MoreInit__Fv,MoreInit,void
+00000360,4,.MyEndStuff__Fv,MyEndStuff,void
+00000388,724,.MDK_Main__Fv,MDK_Main,void
+0000067c,1524,.event_loop__Fv,event_loop,void
+00000c94,68,.NoCursor__Fv,NoCursor,void
+00000cf8,104,.cleanup_exit__Fi,cleanup_exit,int
+00000d84,36,.FixAlienAnim__FP9AlienAnim,FixAlienAnim,AlienAnim *
+00000dd8,88,.DISTANCE__FP7Point3DP7Point3D,DISTANCE,"Point3D *, Point3D *"
+00000e60,52,.DISTANCESQ__FP7Point3DP7Point3D,DISTANCESQ,"Point3D *, Point3D *"
+00000ec8,72,.DISTANCE2__FP7Point3DP7Point3D,DISTANCE2,"Point3D *, Point3D *"
+00000f44,2492,.calc_camera__Fv,calc_camera,void
+00001924,1284,.camera_check_walls__FP7Point3DP7Point3D,camera_check_walls,"Point3D *, Point3D *"
+00001e64,664,.BirdsEyeView__Fv,BirdsEyeView,void
+00002120,3008,.draw_arena__FP12arena_struct,draw_arena,arena_struct *
+00002d10,704,.run_timers__Fv,run_timers,void
+00002ff4,360,.play_arena_song__FP12arena_struct,play_arena_song,arena_struct *
+00003190,288,.force_song_load__FP12arena_struct,force_song_load,arena_struct *
+000032e4,96,.continue_song_load__Fv,continue_song_load,void
+00003370,320,.calc_arena_bbox__FP12arena_struct,calc_arena_bbox,arena_struct *
+000034e4,592,.finished_material_load__Fv,finished_material_load,void
+00003764,384,.force_material_load__Fv,force_material_load,void
+00003910,264,.continue_material_load__Fv,continue_material_load,void
+00003a48,376,.continue_skicorr_load__Fv,continue_skicorr_load,void
+00003bec,492,.continue_corr_load__Fv,continue_corr_load,void
+00003e04,124,.get_arena__FPc,get_arena,char *
+00003ea4,132,.deactivate_arena__FP12arena_struct,deactivate_arena,arena_struct *
+00003f60,700,.activate_arena__FP12arena_struct,activate_arena,arena_struct *
+00004250,56,.clear_arenashow__Fv,clear_arenashow,void
+000042b0,380,.force_load_arena__FP12arena_struct,force_load_arena,arena_struct *
+00004464,100,.wait_for_load__Fv,wait_for_load,void
+000044ec,216,.show_arena__FP12arena_struct,show_arena,arena_struct *
+000045f4,204,.show_arenaname__FPc,show_arenaname,char *
+000046e8,196,.find_arenaname__FPc,find_arenaname,char *
+000047d4,80,.load_arenaname__FPc,load_arenaname,char *
+0000484c,2240,.tfire_gun__Fv,tfire_gun,void
+0000512c,532,.tfire_score__FP8BoundBoxP7Point3DfP7Point3DP7Point3DPf,tfire_score,"BoundBox *, Point3D *, float, Point3D *, Point3D *, float *"
+0000538c,840,.trav_init_sounds__Fv,trav_init_sounds,void
+000056fc,244,.traversal_setdefaults__Fv,traversal_setdefaults,void
+0000581c,3032,.traversal_load__Fv,traversal_load,void
+0000641c,640,.traversal_init__Fi,traversal_init,int
+000066c4,92,.traversal_resume__Fv,traversal_resume,void
+00006748,652,.force_teleport__FP12arena_structffff,force_teleport,"arena_struct *, float, float, float, float"
+00006a0c,684,.check_hot__Fv,check_hot,void
+00006cd8,916,.fix_connect__Fv,fix_connect,void
+00007090,2732,.check_connect__FP12arena_structP7Point3DP7Point3D,check_connect,"arena_struct *, Point3D *, Point3D *"
+00007b80,564,.trav_damp_collide__Fv,trav_damp_collide,void
+00007ddc,92,.draw_target__Fv,draw_target,void
+00007e5c,3824,.traversal_action__Fv,traversal_action,void
+00008d74,48,.free_arena__FP12arena_struct,free_arena,arena_struct *
+00008dd4,96,.trav_finit_sounds__Fv,trav_finit_sounds,void
+00008e5c,252,.traverse_free_all_aliens__Fi,traverse_free_all_aliens,int
+00008f88,368,.traversal_finit__Fv,traversal_finit,void
+00009120,388,.DrawAxisBox__FP7Point3DP7Point3D,DrawAxisBox,"Point3D *, Point3D *"
+000092d8,124,.Draw3DLine__Fffffff,Draw3DLine,"float, float, float, float, float, float"
+0000937c,468,.create_ricochet__FP12arena_structP7Point3DPcii,create_ricochet,"arena_struct *, Point3D *, char *, int, int"
+00009594,176,.detecttriggerframe__Fiiii,detecttriggerframe,"int, int, int, int"
+00009670,1208,.draw_sniper_bullets__Fv,draw_sniper_bullets,void
+00009b54,856,.HandleAirstrikeTargetGFX__Fv,HandleAirstrikeTargetGFX,void
+00009edc,252,.BonesEffectAddCircle__FiiPPs,BonesEffectAddCircle,"int, int, short * *"
+0000a008,56,.BonesEffectAddPoint__FiiiPPs,BonesEffectAddPoint,"int, int, int, short * *"
+0000a070,216,.CreateBonesEffectLuts__Fv,CreateBonesEffectLuts,void
+0000a174,3712,.STREAM_init__Fv,STREAM_init,void
+0000b018,200,.STREAM_GetAlien__Ffi,STREAM_GetAlien,"float, int"
+0000b108,2112,.STREAM_AddLayer__Fv,STREAM_AddLayer,void
+0000b970,632,.STREAM_CreateLightBlob__FfP7Point3Df,STREAM_CreateLightBlob,"float, Point3D *, float"
+0000bc20,296,.STREAM_CreatePlanet__Ff,STREAM_CreatePlanet,float
+0000bd74,168,.STREAM_FreeAlien__FP10alien_data,STREAM_FreeAlien,alien_data *
+0000be50,228,.STREAM_finit__Fv,STREAM_finit,void
+0000bf58,2492,.STREAM_action__Fv,STREAM_action,void
+0000c938,272,.STREAM_HandleLightBlob__FP10alien_data,STREAM_HandleLightBlob,alien_data *
+0000ca84,312,.STREAM_HandleGunter__FP10alien_data,STREAM_HandleGunter,alien_data *
+0000cbf4,384,.STREAM_HandlePower150__FP10alien_data,STREAM_HandlePower150,alien_data *
+0000cdac,2272,.STREAM_HandlePlayer__Fv,STREAM_HandlePlayer,void
+0000d6b8,248,.STREAM_DetectCollisions__FP7Point3Df,STREAM_DetectCollisions,"Point3D *, float"
+0000d7e8,172,.STREAM_MoveAlienToLayer__FP10alien_datai,STREAM_MoveAlienToLayer,"alien_data *, int"
+0000d8d0,108,.STREAM_HandleBones__Fv,STREAM_HandleBones,void
+0000d968,440,.STREAM_HandleProf__FP10alien_data,STREAM_HandleProf,alien_data *
+0000db54,148,.STREAM_GetPosInStream__FP7Point3Df,STREAM_GetPosInStream,"Point3D *, float"
+0000dc20,320,.STREAM_GetLookMatInStream__FPfff,STREAM_GetLookMatInStream,"float *, float, float"
+0000dd94,760,.STREAM_CreateCamera__FP7Point3Df,STREAM_CreateCamera,"Point3D *, float"
+0000e0c0,1012,.STREAM_Draw__Fv,STREAM_Draw,void
+0000e4d8,276,.draw_blob__FP10bsp_object,draw_blob,bsp_object *
+0000e618,292,.draw_planet__FP10bsp_object,draw_planet,bsp_object *
+0000e76c,124,.STREAM_DrawTri__FP9Point3D2DP9Point3D2DP9Point3D2DP7Plane3Di,STREAM_DrawTri,"Point3D2D *, Point3D2D *, Point3D2D *, Plane3D *, int"
+0000e838,680,.STREAM_DrawBG__Fv,STREAM_DrawBG,void
+0000eb04,160,.mat_normalise3x4__FPf,mat_normalise3x4,float *
+0000ebcc,140,.matvec_normalise__FP7Point3D,matvec_normalise,Point3D *
+0000ec88,176,.STREAMER_InitStreamers__Fv,STREAMER_InitStreamers,void
+0000ed68,80,.STREAMER_Free__FP8streamerP8streamer,STREAMER_Free,"streamer *, streamer *"
+0000edf0,64,.STREAMER_GetStreamer__FP8streamer,STREAMER_GetStreamer,streamer *
+0000ee64,40,.STREAMER_Init__FP8streamerP10alien_datai,STREAMER_Init,"streamer *, alien_data *, int"
+0000eec8,40,.STREAMER_InitRaw__FP8streamerP6ObjectPfi,STREAMER_InitRaw,"streamer *, Object *, float *, int"
+0000ef2c,408,.STREAMER_AddSection__FP8streamerPci,STREAMER_AddSection,"streamer *, char *, int"
+0000f0fc,652,.STREAMER_Update__FP8streamer,STREAMER_Update,streamer *
+0000f3b8,604,.STREAMER_Draw2__FP8streamerPf,STREAMER_Draw2,"streamer *, float *"
+0000f644,584,.STREAMER_Draw3__FP8streamerPf,STREAMER_Draw3,"streamer *, float *"
+0000f8bc,84,.joy_set_axlist__Fv,joy_set_axlist,void
+0000f938,144,.input_init__Fv,input_init,void
+0000f9ec,252,.mouse_key_read__FUc,mouse_key_read,unsigned char
+0000fb10,848,.ENDLEV_Init__FP7Point3D,ENDLEV_Init,Point3D *
+0000fe8c,72,.ENDLEV_finit__Fv,ENDLEV_finit,void
+0000fef8,212,.ENDLEV_SortPolyIn__FP12arena_struct,ENDLEV_SortPolyIn,arena_struct *
+00010004,324,.ENDLEV_Run__Fv,ENDLEV_Run,void
+0001016c,404,.ENDLEV_ActivatePolygon__FP10endpolyrec,ENDLEV_ActivatePolygon,endpolyrec *
+0001033c,832,.ENDPOLY_Check4Split__FP7endpoly,ENDPOLY_Check4Split,endpoly *
+000106b0,76,.ENDPOLY_Jitter__FP7endpoly,ENDPOLY_Jitter,endpoly *
+0001072c,256,.ENDPOLY_Rise__FP7endpoly,ENDPOLY_Rise,endpoly *
+00010858,120,.ENDPOLY_GetAvgPnt__FP7endpoly,ENDPOLY_GetAvgPnt,endpoly *
+00010900,156,.ENDPOLY_RotateMe__FP7endpoly,ENDPOLY_RotateMe,endpoly *
+000109cc,192,.ENDPOLY_Tumble__FP7endpolyPf,ENDPOLY_Tumble,"endpoly *, float *"
+00010abc,316,.ENDLEV_PlacePolys__FP7BspNode,ENDLEV_PlacePolys,BspNode *
+00010c28,152,.ENDLEV_DrawPoly__FP10bsp_object,ENDLEV_DrawPoly,bsp_object *
+00010cf4,996,.ENDLEV_HandleDamp__Fv,ENDLEV_HandleDamp,void
+0001110c,184,.keyboard_click__Fv,keyboard_click,void
+000111ec,360,.keyboard_init__Fv,keyboard_init,void
+00011378,4,.keyboard_finit__Fv,keyboard_finit,void
+000113a4,4,.keyboard_wait_for_idle__Fv,keyboard_wait_for_idle,void
+000113d8,60,.keyboard_zap_string__Fv,keyboard_zap_string,void
+00011440,40,.keyboard_estring__Fv,keyboard_estring,void
+00011490,2340,.keyboard_read__Fv,keyboard_read,void
+00011dd8,48,.IsPressed__FPUls,IsPressed,"unsigned long *, short"
+00011e2c,64,.SetMacMouse__Fss,SetMacMouse,"short, short"
+00011e90,200,.GenerateMessage__FPcif,GenerateMessage,"char *, int, float"
+00011f84,920,.HandleMessages__Fi,HandleMessages,int
+00012344,36,.FlushMessageQueue__Fv,FlushMessageQueue,void
+00012390,72,.debug_error__FPc,debug_error,char *
+000123fc,72,.show_error__FPc,show_error,char *
+00012468,4,.debug_init__Fv,debug_init,void
+00012490,4,.debug_finit__Fv,debug_finit,void
+000124b8,60,.file_open_error__FPc,file_open_error,char *
+0001251c,60,.data_find_error__FPc,data_find_error,char *
+00012580,60,.file_io_error__FPc,file_io_error,char *
+000125e4,164,.debug_fatal__FPc,debug_fatal,char *
+000126ac,132,.memblock_init__Fv,memblock_init,void
+00012754,44,.memblock_finit__Fv,memblock_finit,void
+000127a8,52,.memblock_fatal_oom__Fi,memblock_fatal_oom,int
+00012808,108,.memblock_game__Fi,memblock_game,int
+00012898,24,.memblock_reset_level__Fv,memblock_reset_level,void
+000128dc,84,.memblock_level__Fi,memblock_level,int
+00012958,128,.memblock_overlay__Fi,memblock_overlay,int
+00012a00,168,.memblock_corridor__Fi,memblock_corridor,int
+00012ad0,40,.memblock_corridor_free__FPUc,memblock_corridor_free,unsigned char *
+00012b28,100,.MemAlloc__FUl,MemAlloc,unsigned long
+00012bac,80,.MemFree__FPv,MemFree,void *
+00012c1c,120,.MemAllocMsg__FlPc,MemAllocMsg,"long, char *"
+00012cb8,32,.LevelFree__FPv,LevelFree,void *
+00012cfc,32,.LevelAllocMsg__FlPc,LevelAllocMsg,"long, char *"
+00012d44,60,.zap_framerate__FP9FRAMERATE,zap_framerate,FRAMERATE *
+00012db0,52,.TIMER_update_framerate__Fv,TIMER_update_framerate,void
+00012e14,272,.TIMER_do_framerate__FP9FRAMERATE,TIMER_do_framerate,FRAMERATE *
+00012f58,236,.TIMER_fillout_framerate__FP9FRAMERATE,TIMER_fillout_framerate,FRAMERATE *
+0001307c,4,.TIMER_wait_frame__Fv,TIMER_wait_frame,void
+000130a8,4,.TIMER_Init__Fv,TIMER_Init,void
+000130d0,4,.TIMER_UnInit__Fv,TIMER_UnInit,void
+000130f8,40,.TIMER_GetTime__Fv,TIMER_GetTime,void
+00013144,168,.TIMER_GetTimer__FPc,TIMER_GetTimer,char *
+00013214,4,.TIMER_Draw__Fiii,TIMER_Draw,"int, int, int"
+0001323c,124,.pause_box__Fv,pause_box,void
+000132d8,220,.pause_message__Fv,pause_message,void
+000133d8,60,.pause_message_clear__Fv,pause_message_clear,void
+00013440,72,.MDK_StartGame__Fi,MDK_StartGame,int
+000134ac,252,.MDK_UpdateGameTimer__Fv,MDK_UpdateGameTimer,void
+000135d4,184,.MDK_SetupGame__Fv,MDK_SetupGame,void
+000136b0,960,.MDK_SetupLevel__Fi,MDK_SetupLevel,int
+00013a98,552,.loading_draw__Fv,loading_draw,void
+00013ce4,52,.loading_update_one__Fii,loading_update_one,"int, int"
+00013d44,44,.loading_update_two__Fii,loading_update_two,"int, int"
+00013d9c,1128,.stats_init__Fi,stats_init,int
+00014228,120,.stats_finit__Fv,stats_finit,void
+000142c4,248,.stats_runendtimer__Fv,stats_runendtimer,void
+000143e4,724,.stats_action__Fv,stats_action,void
+000146dc,1024,.stats_rundebrief__Fv,stats_rundebrief,void
+00014b04,648,.stats_runmap__Fv,stats_runmap,void
+00014db0,168,.stats_runinterior__Fv,stats_runinterior,void
+00014e80,1148,.stats_runstats__Fv,stats_runstats,void
+00015324,232,.stats_draw_bar__FiiiiiiPc,stats_draw_bar,"int, int, int, int, int, int, char *"
+00015438,1596,.draw_stats_item__Fifii,draw_stats_item,"int, float, int, int"
+00015aa0,1020,.draw_heads_item__Fifii,draw_heads_item,"int, float, int, int"
+00015ec8,132,.stats_registeralien__FP10alien_data,stats_registeralien,alien_data *
+00015f84,132,.stats_registeralienkill__FP10alien_data,stats_registeralienkill,alien_data *
+00016044,916,.stats_print_teletype__FPciic,stats_print_teletype,"char *, int, int, char"
+00016408,128,.stats_teletype_print__FPcPciii,stats_teletype_print,"char *, char *, int, int, int"
+000164bc,76,.cinematic_init__Fv,cinematic_init,void
+00016530,276,.muse5_plane__FP10alien_data,muse5_plane,alien_data *
+00016674,140,.muse5_bones_free__Fv,muse5_bones_free,void
+00016728,16,.muse5_bones_free_end__Fv,muse5_bones_free_end,void
+00016764,300,.muse5_gunta_die__Fv,muse5_gunta_die,void
+000168b8,88,.dant10_dant_die__Fv,dant10_dant_die,void
+00016938,88,.gunt10_gunta_leave__Fv,gunt10_gunta_leave,void
+000169bc,52,.muse5_do_flic__Fv,muse5_do_flic,void
+00016a14,196,.muse5_command__FP10alien_datai,muse5_command,"alien_data *, int"
+00016b0c,2088,.muse_calc_camera__Fv,muse_calc_camera,void
+0001735c,184,.muse_move_alien__FP10alien_data,muse_move_alien,alien_data *
+00017448,1320,.muse_action__Fv,muse_action,void
+00017994,1612,.muse_draw_arena__FP12arena_struct,muse_draw_arena,arena_struct *
+00018014,1324,.airstrike_anim__Fi,airstrike_anim,int
+00018568,760,.airstrike_camera__FP7Point3DP7Point3D,airstrike_camera,"Point3D *, Point3D *"
+00018898,104,.FAN_Find__FPcP12arena_struct,FAN_Find,"char *, arena_struct *"
+00018930,104,.FAN_GetNewFan__FP12arena_struct,FAN_GetNewFan,arena_struct *
+000189cc,360,.FAN_Activate__FiPcP12arena_structiif,FAN_Activate,"int, char *, arena_struct *, int, int, float"
+00018b6c,264,.FAN_Create__FPcP12arena_structP8BoundBoxiif,FAN_Create,"char *, arena_struct *, BoundBox *, int, int, float"
+00018cb4,128,.FAN_Check__FP12arena_structP7Point3DP7Point3Di,FAN_Check,"arena_struct *, Point3D *, Point3D *, int"
+00018d78,164,.FAN_CheckConveyors__FP12arena_structP7Point3DP7Point3DP8Triangle,FAN_CheckConveyors,"arena_struct *, Point3D *, Point3D *, Triangle *"
+00018e70,700,.FAN_CheckFan__FP12a_fan_structP7Point3DP7Point3Di,FAN_CheckFan,"a_fan_struct *, Point3D *, Point3D *, int"
+00019170,204,.FAN_Deactivate__FPcP12arena_struct,FAN_Deactivate,"char *, arena_struct *"
+00019274,80,.FAN_Show__FP12arena_struct,FAN_Show,arena_struct *
+000192f4,148,.FAN_SetStrength__FPcP12arena_structff,FAN_SetStrength,"char *, arena_struct *, float, float"
+000193c0,100,.FAN_AffectsDamp__FP12arena_structPci,FAN_AffectsDamp,"arena_struct *, char *, int"
+0001945c,284,.FAN_ActivateConveyor__FiPcP12arena_structfP7Point3Dff,FAN_ActivateConveyor,"int, char *, arena_struct *, float, Point3D *, float, float"
+000195c0,100,.FAN_FaceIsConveyor__FP12arena_structP8Triangle,FAN_FaceIsConveyor,"arena_struct *, Triangle *"
+00019668,32,.FAN_DeactivateConveyor__FPcP12arena_struct,FAN_DeactivateConveyor,"char *, arena_struct *"
+000196c8,32,.FAN_SetConveyorSpeed__FPcP12arena_structff,FAN_SetConveyorSpeed,"char *, arena_struct *, float, float"
+00019728,764,.FAN_HandleFans__FP12arena_struct,FAN_HandleFans,arena_struct *
+00019a90,48,.strmatch__FPcPc,strmatch,"char *, char *"
+00019ae4,56,.rndint__Fi,rndint,int
+00019b84,204,.FixAnim__FP9Animation,FixAnim,Animation *
+00019c78,116,.gosub_error__FP10alien_data,gosub_error,alien_data *
+00019d1c,568,.give_order__FP10alien_dataiP8CmdParmsiPci,give_order,"alien_data *, int, CmdParms *, int, char *, int"
+00019f90,740,.give_order2__FP10alien_dataiP8CmdParmsPiP10alien_data,give_order2,"alien_data *, int, CmdParms *, int *, alien_data *"
+0001a2bc,228,.get_var_ptr__FP10alien_dataii,get_var_ptr,"alien_data *, int, int"
+0001a3d0,148,.get_flag_ptr__FP10alien_datai,get_flag_ptr,"alien_data *, int"
+0001a494,164,.anim_find_localban__FPc,anim_find_localban,char *
+0001a564,68,.anim_resolve__FPPUc,anim_resolve,unsigned char * *
+0001a5d0,73932,.tcmd_alien__FP10alien_data,tcmd_alien,alien_data *
+0002c6cc,72,.alien_cyl_bsp_coll__FP7Point3DP7Point3DP7Point3DP7Point3DiP7BspNodeP8TriangleP7Point3Df,alien_cyl_bsp_coll,"Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *, Triangle *, Point3D *, float"
+0002c780,680,.move_home_fix__FP10alien_data,move_home_fix,alien_data *
+0002ca58,1184,.move_home_stuck_fix__FP10alien_data,move_home_stuck_fix,alien_data *
+0002cf30,1280,.homeinxy__FP10alien_data,homeinxy,alien_data *
+0002d45c,1756,.homeinxyz__FP10alien_data,homeinxyz,alien_data *
+0002db64,3304,.toper_alien__FP10alien_data,toper_alien,alien_data *
+0002e87c,96,.ALIEN_BlowPartOffNoBlood__FP10alien_dataPUci,ALIEN_BlowPartOffNoBlood,"alien_data *, unsigned char *, int"
+0002e91c,1212,.ALIEN_BlowPartOff__FP10alien_dataPUci,ALIEN_BlowPartOff,"alien_data *, unsigned char *, int"
+0002ee10,232,.run_state__FiP12arena_structi,run_state,"int, arena_struct *, int"
+0002ef28,152,.find_named_enemy__FPc,find_named_enemy,char *
+0002efe8,136,.find_max_id__FPcP12arena_struct,find_max_id,"char *, arena_struct *"
+0002f0a4,208,.find_door_alien__FP12arena_structP12arena_structii,find_door_alien,"arena_struct *, arena_struct *, int, int"
+0002f1bc,376,.gen_blit_alien__FP12arena_structffffffPcPUc,gen_blit_alien,"arena_struct *, float, float, float, float, float, float, char *, unsigned char *"
+0002f374,332,.gen_alien__FP12arena_structfffiiPUci,gen_alien,"arena_struct *, float, float, float, int, int, unsigned char *, int"
+0002f4f8,452,.Alien_CheckTouchDamage__FP10alien_dataUcii,Alien_CheckTouchDamage,"alien_data *, unsigned char, int, int"
+0002f6fc,4,.ALIEN_CreateDent__FP10alien_data,ALIEN_CreateDent,alien_data *
+0002f734,192,.solve_quadratic__FfffPfPf,solve_quadratic,"float, float, float, float *, float *"
+0002f820,180,.GenerateBLUPos__FP10alien_dataP7Point3DP7Point3D,GenerateBLUPos,"alien_data *, Point3D *, Point3D *"
+0002f918,1396,.DAMP_HandlePickups__Fv,DAMP_HandlePickups,void
+0002feb8,352,.DAMP_SniperPickupControls__Fv,DAMP_SniperPickupControls,void
+00030048,344,.DAMP_PickupControls__Fv,DAMP_PickupControls,void
+000301cc,160,.DAMP_SelectPickup__Fii,DAMP_SelectPickup,"int, int"
+00030298,460,.tmove_pickup__FP11pickup_data,tmove_pickup,pickup_data *
+00030494,524,.draw_pickups__Fv,draw_pickups,void
+000306c4,640,.activate_pickup__Fv,activate_pickup,void
+0003096c,320,.DAMP_LosePickup__Fi,DAMP_LosePickup,int
+00030ad4,56,.read_pickup_anims__Fv,read_pickup_anims,void
+00030b34,4,.free_pickup_anims__Fv,free_pickup_anims,void
+00030b60,664,.GiveDampPickup__Fi,GiveDampPickup,int
+00030e20,664,.GiveDampPowerup__Fi,GiveDampPowerup,int
+000310e0,172,.GiveDampPowerupS__FPc,GiveDampPowerupS,char *
+000311b4,944,.CreateCowDrop__Fv,CreateCowDrop,void
+00031588,300,.sniper_forceout__Fv,sniper_forceout,void
+000316dc,6228,.draw_damp__FP10bsp_object,draw_damp,bsp_object *
+00032f5c,1480,.push_damp__FffffP7Point3DPP7Plane3D,push_damp,"float, float, float, float, Point3D *, Plane3D * *"
+0003355c,64,.pushdampcallback__FP7Plane3DP8TriangleP7Point3Di,pushdampcallback,"Plane3D *, Triangle *, Point3D *, int"
+000335e0,3100,.tmove_damp__Fv,tmove_damp,void
+00034220,156,.dampanim__FP9AnimationiPi,dampanim,"Animation *, int, int *"
+000342e8,356,.dampanimf__FP9AnimationiPi,dampanimf,"Animation *, int, int *"
+0003447c,840,.read_damp_anims__Fv,read_damp_anims,void
+000347ec,4,.free_damp_anims__Fv,free_damp_anims,void
+00034818,1364,.DAMP_SniperControls__Fv,DAMP_SniperControls,void
+00034d98,512,.DAMP_HandleSniperLockManual__Fv,DAMP_HandleSniperLockManual,void
+00034fcc,1212,.DAMP_HandleSpecialKeys__Fv,DAMP_HandleSpecialKeys,void
+000354b8,24,.DAMP_ShakeScreen__Ff,DAMP_ShakeScreen,float
+000354f8,1912,.DAMP_StandardControls__Fv,DAMP_StandardControls,void
+00035c9c,104,.DAMP_LoseInertia__FPff,DAMP_LoseInertia,"float *, float"
+00035d30,208,.DAMP_LoseInertia2__FPffff,DAMP_LoseInertia2,"float *, float, float, float"
+00035e2c,136,.DAMP_AddToInertia__FPfff,DAMP_AddToInertia,"float *, float, float"
+00035ee0,108,.DAMP_AddToInertiaFD__FPfff,DAMP_AddToInertiaFD,"float *, float, float"
+00035f7c,420,.DAMP_HandleLooking__Fv,DAMP_HandleLooking,void
+0003614c,148,.sliding_init__Fv,sliding_init,void
+00036204,348,.update_slide_speed__Fff,update_slide_speed,"float, float"
+0003638c,1836,.DAMP_HandleSliding__Fv,DAMP_HandleSliding,void
+00036ae4,980,.DAMP_HandleJumping__FP7Point3D,DAMP_HandleJumping,Point3D *
+00036eec,1436,.DAMP_CheckHang__Fv,DAMP_CheckHang,void
+000374b0,124,.line_intersect__FP7Point3DP7Point3DP7Point3DP7Point3D,line_intersect,"Point3D *, Point3D *, Point3D *, Point3D *"
+00037574,1468,.DAMP_ApplyGravity__Fv,DAMP_ApplyGravity,void
+00037b58,400,.hurt_damp__Fi,hurt_damp,int
+00037d08,232,.hurt_damp2__Fi,hurt_damp2,int
+00037e14,1056,.DAMP_ControlAlertDroid__Fv,DAMP_ControlAlertDroid,void
+00038264,4656,.DAMP_ControlSnowBoard__Fv,DAMP_ControlSnowBoard,void
+000394c0,208,.DAMP_DrawBombTarget__Fv,DAMP_DrawBombTarget,void
+000395bc,1356,.DAMP_ControlBomber__Fv,DAMP_ControlBomber,void
+00039b34,152,.damp_chaingunsound__Fi,damp_chaingunsound,int
+00039bf8,224,.animate_blit_alien__FP10alien_data,animate_blit_alien,alien_data *
+00039d10,316,.SwapAlanim__FP9AlienAnim,SwapAlanim,AlienAnim *
+00039e78,1024,.animate_alien__FP10alien_data,animate_alien,alien_data *
+0003a2a8,1032,.animate_alien_model__FP10alien_dataiP9AlienAnim,animate_alien_model,"alien_data *, int, AlienAnim *"
+0003a6f4,708,.animate_tform__FiP6ObjectP9AAPieceTFi,animate_tform,"int, Object *, AAPieceTF *, int"
+0003a9f0,440,.draw_alien__FP10bsp_object,draw_alien,bsp_object *
+0003abd8,532,.draw_blit_alien__FP10bsp_object,draw_blit_alien,bsp_object *
+0003ae20,1576,.setup_alien_draw__FP10alien_data,setup_alien_draw,alien_data *
+0003b47c,364,.setup_alien_defaults__FP10alien_data,setup_alien_defaults,alien_data *
+0003b620,1204,.arena_aliens__FP12arena_struct,arena_aliens,arena_struct *
+0003bb08,392,.tpath_get_point__FP8PathDatafP7Point3D,tpath_get_point,"PathData *, float, Point3D *"
+0003bccc,1480,.tpath_alien__FP10alien_data,tpath_alien,alien_data *
+0003c2c4,104,.tpath_play__FP10alien_data,tpath_play,alien_data *
+0003c35c,652,.tmove_aliens__FP12arena_struct,tmove_aliens,arena_struct *
+0003c61c,356,.change_alien_arena__FP10alien_data,change_alien_arena,alien_data *
+0003c7b8,444,.make_explosion__FP12arena_structP7Point3Df,make_explosion,"arena_struct *, Point3D *, float"
+0003c9b4,776,.handle_door_alien__FP10alien_data,handle_door_alien,alien_data *
+0003ccf0,112,.door_play_sound__FP10alien_dataPc,door_play_sound,"alien_data *, char *"
+0003cd94,632,.handle_pendulum_alien__FP10alien_data,handle_pendulum_alien,alien_data *
+0003d044,1268,.destroy_alien0__FP10alien_dataP7Point3Df,destroy_alien0,"alien_data *, Point3D *, float"
+0003d574,96,.destroy_alien__FP10alien_dataP7Point3Df,destroy_alien,"alien_data *, Point3D *, float"
+0003d610,124,.destroy_alien1__FP10alien_data,destroy_alien1,alien_data *
+0003d6c0,188,.clear_commanders__FP10alien_data,clear_commanders,alien_data *
+0003d7b0,272,.destroy_alien_quiet__FP10alien_data,destroy_alien_quiet,alien_data *
+0003d8f8,156,.destroy_alien_quiet_ds__FP10alien_data,destroy_alien_quiet_ds,alien_data *
+0003d9d0,16,.cmdtab_get_init__Fv,cmdtab_get_init,void
+0003da08,100,.cmdtab_get_obtab__Fv,cmdtab_get_obtab,void
+0003da94,100,.cmdtab_get_setup__Fv,cmdtab_get_setup,void
+0003db20,100,.cmdtab_get_arena__Fv,cmdtab_get_arena,void
+0003dbac,228,.cmdtab_get_arena_info__FPcPcPc,cmdtab_get_arena_info,"char *, char *, char *"
+0003dcc4,268,.cmdtab_get_arena_control__FPc,cmdtab_get_arena_control,char *
+0003de00,928,.trun_pickup__FP10alien_data,trun_pickup,alien_data *
+0003e1d0,2064,.trun_thrownpickup__FP10alien_data,trun_thrownpickup,alien_data *
+0003ea14,560,.trun_thumper__FP10alien_data,trun_thumper,alien_data *
+0003ec74,288,.trun_holodamp__FP10alien_data,trun_holodamp,alien_data *
+0003edc4,284,.trun_seal__FP10alien_data,trun_seal,alien_data *
+0003ef0c,204,.trun_sbone__FP10alien_data,trun_sbone,alien_data *
+0003f008,832,.Alien2AlienBBoxHit__FP10alien_dataiiPP10alien_data,Alien2AlienBBoxHit,"alien_data *, int, int, alien_data * *"
+0003f390,160,.trun_twister__FP10alien_data,trun_twister,alien_data *
+0003f460,268,.trun_collectedpickup__FP10alien_data,trun_collectedpickup,alien_data *
+0003f5a4,548,.trun_ws_nuke__FP10alien_data,trun_ws_nuke,alien_data *
+0003f7f8,248,.trun_WMIB__FP10alien_data,trun_WMIB,alien_data *
+0003f91c,40,.activate_wmib__Fv,activate_wmib,void
+0003f968,188,.MakeBBox__FP8BoundBoxP7Point3Di,MakeBBox,"BoundBox *, Point3D *, int"
+0003fa58,528,.CalculateObjectTFBBOX__FP8BoundBoxP6ObjectPf,CalculateObjectTFBBOX,"BoundBox *, Object *, float *"
+0003fca8,268,.suspend_alien__FP10alien_data,suspend_alien,alien_data *
+0003fde4,336,.resume_alien__FP10alien_data,resume_alien,alien_data *
+0003ff64,1720,.GenerateBonesAirstrike__Fv,GenerateBonesAirstrike,void
+0004064c,288,.HideBonesTooth__FP10alien_dataiP7Point3D,HideBonesTooth,"alien_data *, int, Point3D *"
+000407a8,372,.handle_cow_alien__FP10alien_data,handle_cow_alien,alien_data *
+00040950,88,.dir_to_obj__FP7Point3DP7Point3D,dir_to_obj,"Point3D *, Point3D *"
+000409dc,292,.opcompare__Fifff,opcompare,"int, float, float, float"
+00040b24,1196,.find_hide__FP10alien_data,find_hide,alien_data *
+00040ffc,888,.move_hide__FP10alien_data,move_hide,alien_data *
+000413a0,424,.thome_turn2__FP10alien_dataP7Point3DPf,thome_turn2,"alien_data *, Point3D *, float *"
+00041584,36,.thome_turn__FP10alien_dataP7Point3D,thome_turn,"alien_data *, Point3D *"
+000415e0,884,.thome_weak__FP10alien_dataP7Point3D,thome_weak,"alien_data *, Point3D *"
+0004198c,232,.tgrav_alien__FP10alien_data,tgrav_alien,alien_data *
+00041aa4,1156,.tinertia_alien__FP10alien_data,tinertia_alien,alien_data *
+00041f5c,636,.ALIEN_Strafe__FP10alien_dataP7Point3D,ALIEN_Strafe,"alien_data *, Point3D *"
+00042210,156,.ALIEN_FindPart__FP10alien_dataPc,ALIEN_FindPart,"alien_data *, char *"
+000422e0,148,.ALIEN_FindPartN__FP10alien_dataPc,ALIEN_FindPartN,"alien_data *, char *"
+000423a8,148,.scale_bbox__FfP8BoundBox,scale_bbox,"float, BoundBox *"
+00042468,192,.hit_bbox_albox__FP8BoundBoxP8BoundBoxP10alien_data,hit_bbox_albox,"BoundBox *, BoundBox *, alien_data *"
+00042570,1712,.hit_vec_bbox_2__FP7Point3DP7Point3DP8BoundBoxP7Point3DP7Point3D,hit_vec_bbox_2,"Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *"
+00042c74,1112,.hit_vec_bbox_2_noz__FP7Point3DP7Point3DP8BoundBoxP7Point3DP7Point3D,hit_vec_bbox_2_noz,"Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *"
+00043124,276,.hit_vec_bbox_ugly__FP7Point3DP7Point3DP8BoundBox,hit_vec_bbox_ugly,"Point3D *, Point3D *, BoundBox *"
+0004327c,316,.hit_vec_bbox_bbox_ugly__FP7Point3DP7Point3DP8BoundBoxP7Point3D,hit_vec_bbox_bbox_ugly,"Point3D *, Point3D *, BoundBox *, Point3D *"
+0004340c,196,.hit_bbox_bbox__FP8BoundBoxP8BoundBox,hit_bbox_bbox,"BoundBox *, BoundBox *"
+00043508,80,.free_all_debris__Fv,free_all_debris,void
+00043580,180,.clear_dead_aliens__FP12arena_struct,clear_dead_aliens,arena_struct *
+0004366c,172,.put_free_alien__FP10alien_data,put_free_alien,alien_data *
+0004374c,452,.get_free_alien__FP12arena_struct,get_free_alien,arena_struct *
+00043944,1080,.tpush_alien__FP10alien_datafffP7Point3DfPP7Plane3D,tpush_alien,"alien_data *, float, float, float, Point3D *, float, Plane3D * *"
+00043dc4,276,.troll_alien__FP10alien_data,troll_alien,alien_data *
+00043f08,236,.alien_wall_ad__FP10alien_dataff,alien_wall_ad,"alien_data *, float, float"
+00044028,264,.alien_floor_blu__FP10alien_datafff,alien_floor_blu,"alien_data *, float, float, float"
+00044168,260,.damp_visible_loc__FP7Point3Df,damp_visible_loc,"Point3D *, float"
+0004429c,452,.damp_visible__FP10alien_dataff,damp_visible,"alien_data *, float, float"
+00044494,488,.alien_visible__FP10alien_datafff,alien_visible,"alien_data *, float, float, float"
+000446b0,364,.alien_object_center__FP10alien_dataPcP7Point3D,alien_object_center,"alien_data *, char *, Point3D *"
+00044860,160,.TurnToAngle__Ffff,TurnToAngle,"float, float, float"
+00044924,776,.find_jump_set__FiP10alien_data,find_jump_set,"int, alien_data *"
+00044c60,484,.find_jump_turngo__FP10alien_dataf,find_jump_turngo,"alien_data *, float"
+00044e78,380,.alien_target_place__FP10alien_datafff,alien_target_place,"alien_data *, float, float, float"
+0004502c,592,.alien_target_fire__FP10alien_dataff,alien_target_fire,"alien_data *, float, float"
+000452b4,348,.bounce_alien__FP10alien_data,bounce_alien,alien_data *
+00045440,544,.angle_to_me_alien__FP10alien_dataif,angle_to_me_alien,"alien_data *, int, float"
+00045698,692,.alien_get_buddy__FiPcP10alien_data,alien_get_buddy,"int, char *, alien_data *"
+00045984,976,.calc_bullet_camera__Fi,calc_bullet_camera,int
+00045d80,148,.draw_bview__Fi,draw_bview,int
+00045e38,380,.do_bullet_camera__FiPiPiiiiiii,do_bullet_camera,"int, int *, int *, int, int, int, int, int, int"
+00045fe8,232,.draw_bullet_views__Fv,draw_bullet_views,void
+000460f8,1236,.create_bullet__Fv,create_bullet,void
+000465f0,92,.partmatch__FPcPci,partmatch,"char *, char *, int"
+00046670,744,.setup_bullet_draw__FP11bullet_data,setup_bullet_draw,bullet_data *
+00046990,204,.draw_bullet__FP10bsp_object,draw_bullet,bsp_object *
+00046a8c,156,.reset_bullet_camera__FP11bullet_data,reset_bullet_camera,bullet_data *
+00046b60,2068,.tmove_bullet__FP11bullet_data,tmove_bullet,bullet_data *
+000473a4,164,.BulletHitWall__FP12arena_structP11bullet_dataiiP7Point3DP7Point3D,BulletHitWall,"arena_struct *, bullet_data *, int, int, Point3D *, Point3D *"
+0004749c,356,.BulletMoveNormal__FP11bullet_data,BulletMoveNormal,bullet_data *
+00047634,412,.BulletMoveHome__FP11bullet_data,BulletMoveHome,bullet_data *
+00047804,904,.BulletTurn__FP11bullet_dataP7Point3D,BulletTurn,"bullet_data *, Point3D *"
+00047bc4,340,.BulletMoveGrenadePath__FP11bullet_data,BulletMoveGrenadePath,bullet_data *
+00047d54,72,.mortar_path__FPUc,mortar_path,unsigned char *
+00047dc0,792,.BulletMoveGrenade__FP11bullet_data,BulletMoveGrenade,bullet_data *
+00048110,232,.bullet_grenade_explode__FP11bullet_dataifP10alien_data,bullet_grenade_explode,"bullet_data *, int, float, alien_data *"
+00048244,476,.check_part_in_area__FP8BoundBoxP7Point3DP7Point3DifPf,check_part_in_area,"BoundBox *, Point3D *, Point3D *, int, float, float *"
+00048468,2096,.damage_area__FP7Point3DifiP10alien_dataii,damage_area,"Point3D *, int, float, int, alien_data *, int, int"
+00048cd4,368,.bullet_trace_airstrike_target__FP7Point3D,bullet_trace_airstrike_target,Point3D *
+00048e80,656,.BULLET_TraceTarget__FP7Point3DP7Point3DfP7Point3DPP10alien_dataPP7BspNodeiii,BULLET_TraceTarget,"Point3D *, Point3D *, float, Point3D *, alien_data * *, BspNode * *, int, int, int"
+00049170,68,.bullet_fn_to_index__FPFP11bullet_data_v,bullet_fn_to_index,void (*)(bullet_data *)
+000491f0,56,.bullet_index_to_fn__Fi,bullet_index_to_fn,int
+00049254,212,.bullet_fix_enemy__FP11bullet_data,bullet_fix_enemy,bullet_data *
+0004935c,544,.find_hit2__FP7Point3DP7Point3DP8Triangle,find_hit2,"Point3D *, Point3D *, Triangle *"
+000495b8,696,.find_hit__FP7Point3DP7Point3DP10alien_dataPiPi,find_hit,"Point3D *, Point3D *, alien_data *, int *, int *"
+000498b4,4,.control_spacetec__Fv,control_spacetec,void
+000498e0,4,.control_any__Fv,control_any,void
+00049908,4032,.control_traversal__Fv,control_traversal,void
+0004a8f0,168,.control_endlev__Fv,control_endlev,void
+0004a9c0,272,.control_freefall__Fv,control_freefall,void
+0004aaf8,200,.control_stream__Fv,control_stream,void
+0004abe8,104,.CHUNK_FindBitmap__FPcPPUcPi,CHUNK_FindBitmap,"char *, unsigned char * *, int *"
+0004ac80,332,.CHUNK_Init__Fv,CHUNK_Init,void
+0004adf0,4,.CHUNK_UnInit__Fv,CHUNK_UnInit,void
+0004ae18,352,.CHUNK_GetNewChunk__FP5chunki,CHUNK_GetNewChunk,"chunk *, int"
+0004afa8,164,.CHUNK_ReleaseChunk__FP5chunk,CHUNK_ReleaseChunk,chunk *
+0004b07c,1196,.CHUNK_Setup__FP5chunkP7Point3DfUcSc,CHUNK_Setup,"chunk *, Point3D *, float, unsigned char, signed char"
+0004b560,816,.CHUNK_CreateTriangle__FP5chunkP7Point3DP7Point3DP7Point3DiP7Point3DfP5TexUVP5TexUVP5TexUVPP6matdef,CHUNK_CreateTriangle,"chunk *, Point3D *, Point3D *, Point3D *, int, Point3D *, float, TexUV *, TexUV *, TexUV *, matdef * *"
+0004b908,896,.CHUNK_SetupDebris__FP5chunkP10alien_dataP6ObjectPP6matdef,CHUNK_SetupDebris,"chunk *, alien_data *, Object *, matdef * *"
+0004bcd4,844,.CHUNK_SetupTempDebris__FP5chunkP10alien_dataP6ObjectP7Point3D,CHUNK_SetupTempDebris,"chunk *, alien_data *, Object *, Point3D *"
+0004c070,252,.CHUNK_CreateFaceNormal__FP7Point3DP8TriangleP7Point3D,CHUNK_CreateFaceNormal,"Point3D *, Triangle *, Point3D *"
+0004c1b4,452,.CHUNK_ProcessChunkList__FP12arena_struct,CHUNK_ProcessChunkList,arena_struct *
+0004c3b4,128,.CHUNK_ProcessSmokeDropper__FP5chunk,CHUNK_ProcessSmokeDropper,chunk *
+0004c46c,300,.CHUNK_CreateSmoke__FP5chunkP7Point3Df,CHUNK_CreateSmoke,"chunk *, Point3D *, float"
+0004c5d0,668,.CHUNK_Process__FP5chunk,CHUNK_Process,chunk *
+0004c898,388,.CHUNK_CreateBubble__FP7Point3DP12arena_struct,CHUNK_CreateBubble,"Point3D *, arena_struct *"
+0004ca5c,620,.CHUNK_ProcessBubble__FP5chunk,CHUNK_ProcessBubble,chunk *
+0004ccf8,320,.CHUNK_CreateWound__FP10alien_dataP7Point3Dii,CHUNK_CreateWound,"alien_data *, Point3D *, int, int"
+0004ce78,756,.CHUNK_ProcessWound__FP5chunk,CHUNK_ProcessWound,chunk *
+0004d19c,404,.CHUNK_CreateSlime__FPfP7Point3DP5chunkf,CHUNK_CreateSlime,"float *, Point3D *, chunk *, float"
+0004d36c,352,.CHUNK_DestroyDebris__FP5chunk,CHUNK_DestroyDebris,chunk *
+0004d4fc,556,.CHUNK_Draw__FP10bsp_object,CHUNK_Draw,bsp_object *
+0004d758,380,.CHUNK_DrawBlit__FP10bsp_object,CHUNK_DrawBlit,bsp_object *
+0004d908,172,.CHUNK_DrawDebris__FP10bsp_object,CHUNK_DrawDebris,bsp_object *
+0004d9e8,432,.CHUNK_CreateStreamer__FP12arena_structP7Point3D,CHUNK_CreateStreamer,"arena_struct *, Point3D *"
+0004dbdc,456,.CHUNK_SpawnStreamer__FP5chunk,CHUNK_SpawnStreamer,chunk *
+0004ddd4,756,.CHUNK_RunStreamerStart__FP5chunk,CHUNK_RunStreamerStart,chunk *
+0004e0fc,1368,.CHUNK_RunStreamer__FP5chunk,CHUNK_RunStreamer,chunk *
+0004e684,52,.CHUNK_DrawStreamer__FP10bsp_object,CHUNK_DrawStreamer,bsp_object *
+0004e6f0,284,.CHUNK_CheckMoveAndChangeArenas__FP5chunkP7Point3DP7Point3DP7Point3D,CHUNK_CheckMoveAndChangeArenas,"chunk *, Point3D *, Point3D *, Point3D *"
+0004e864,96,.free_enemy__FP6badguy,free_enemy,badguy *
+0004e8ec,4,.alloc_enemy__FP6badguy,alloc_enemy,badguy *
+0004e91c,316,.enemy_resolve__FP6badguy,enemy_resolve,badguy *
+0004ea84,692,.make_blit_enemy_clone__FPcfff,make_blit_enemy_clone,"char *, float, float, float"
+0004ed68,348,.make_enemy_clone__FP6badguy,make_enemy_clone,badguy *
+0004eef4,144,.free_enemy_clone__FP6badguy,free_enemy_clone,badguy *
+0004efb4,764,.setup_one_ob__FPUciP6badguy,setup_one_ob,"unsigned char *, int, badguy *"
+0004f2e0,212,.setup_all_ob__FPUcPUciP6badguy,setup_all_ob,"unsigned char *, unsigned char *, int, badguy *"
+0004f3e8,36,.CompElementDeriv__FfffPfPfffff,CompElementDeriv,"float, float, float, float *, float *, float, float, float, float"
+0004f440,396,.CompDeriv__FP6PosKeyP6PosKeyP6PosKey,CompDeriv,"PosKey *, PosKey *, PosKey *"
+0004f604,152,.CompAllDerivsOpen__FiP6PosKey,CompAllDerivsOpen,"int, PosKey *"
+0004f6cc,180,.intersect_trilist__FP7Plane3Dii,intersect_trilist,"Plane3D *, int, int"
+0004f7b4,152,.get_inter__FfP7Point3DP7Point3DP7Plane3DP7Point3D,get_inter,"float, Point3D *, Point3D *, Plane3D *, Point3D *"
+0004f890,628,.intersect_bsp_node__FP7BspNode,intersect_bsp_node,BspNode *
+0004fb38,164,.intersect_bsp__FP7Point3DP7Point3DP7BspNodeP8TriangleP7Point3DP7Point3D,intersect_bsp,"Point3D *, Point3D *, BspNode *, Triangle *, Point3D *, Point3D *"
+0004fc38,164,.intersect_floor_bsp__FP7Point3DP7Point3DP7BspNodeP8TriangleP7Point3DP7Point3D,intersect_floor_bsp,"Point3D *, Point3D *, BspNode *, Triangle *, Point3D *, Point3D *"
+0004fd3c,8,.intersect_bsp_gettri__Fv,intersect_bsp_gettri,void
+0004fd70,488,.pt_in_tri__FP7Point3DP7Plane3DP7Point3DP7Point3DP7Point3D,pt_in_tri,"Point3D *, Plane3D *, Point3D *, Point3D *, Point3D *"
+0004ffa4,768,.cyl_bsp_coll__FP7Point3DP7Point3DP7Point3DP7Point3DiP7BspNodeP8TriangleP7Point3DfPP7Plane3DPFP7Plane3DP8TriangleP7Point3Di_v,cyl_bsp_coll,"Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *, Triangle *, Point3D *, float, Plane3D * *, void (*)(Plane3D *, Triangle *, Point3D *, int)"
+00050334,8,.cyl_bsp_col_plane__Fv,cyl_bsp_col_plane,void
+00050364,1460,.cyl_bsp_coll_node__FP7BspNode,cyl_bsp_coll_node,BspNode *
+00050948,212,.cyl_bsp_coll_trilist__FP7Point3DP7Plane3DP7Point3DiiPP8Triangle,cyl_bsp_coll_trilist,"Point3D *, Plane3D *, Point3D *, int, int, Triangle * *"
+00050a70,152,.cyl_fix_to_surface__FP7Point3DP7Plane3Df,cyl_fix_to_surface,"Point3D *, Plane3D *, float"
+00050b44,136,.cyl_fix_to_surface2__FP7Point3DP7Plane3Df,cyl_fix_to_surface2,"Point3D *, Plane3D *, float"
+00050c08,1100,.cyl_pt_in_tri__FP7Point3DP7Point3DP7Plane3DP7Point3DP7Point3DP7Point3D,cyl_pt_in_tri,"Point3D *, Point3D *, Plane3D *, Point3D *, Point3D *, Point3D *"
+000510b0,96,.atand2pos__Fff,atand2pos,"float, float"
+00051134,112,.sincosd__FfPfPf,sincosd,"float, float *, float *"
+000511c8,48,.sind__Ff,sind,float
+00051214,48,.cosd__Ff,cosd,float
+00051260,48,.asind__Ff,asind,float
+000512ac,736,.load_bsp_mem__FPUcPiPiPiPiPPcPP7BspNodePP8TrianglePP7Point3DPPUc,load_bsp_mem,"unsigned char *, int *, int *, int *, int *, char * *, BspNode * *, Triangle * *, Point3D * *, unsigned char * *"
+000515e0,132,.default_keyconfig__Fv,default_keyconfig,void
+0005168c,288,.read_config__Fv,read_config,void
+000517d0,256,.write_config__Fv,write_config,void
+000518f4,224,.GetMDKPrefsFile__Fc,GetMDKPrefsFile,char
+000519fc,44,.binfile_init_hd__FPc,binfile_init_hd,char *
+00051a50,44,.binfile_init_level__FPc,binfile_init_level,char *
+00051aa8,12,.binfile_finit__Fv,binfile_finit,void
+00051ad8,172,.binfile_check__FPc,binfile_check,char *
+00051bac,76,.binfile_find__FPc,binfile_find,char *
+00051c1c,48,.binfile_get_raw__FPcPPUc,binfile_get_raw,"char *, unsigned char * *"
+00051c78,52,.binfile_get_file__FPcPPUc,binfile_get_file,"char *, unsigned char * *"
+00051cd8,52,.binfile_get_abb__FPcPPUc,binfile_get_abb,"char *, unsigned char * *"
+00051d38,116,.binfile_get_bmsz__FPcPiPiPiPPUc,binfile_get_bmsz,"char *, int *, int *, int *, unsigned char * *"
+00051de0,64,.strnmatchul__FPcPcl,strnmatchul,"char *, char *, long"
+00051e48,84,.mdk_get_save_path__FPcPc,mdk_get_save_path,"char *, char *"
+00051ec8,144,.get_fnptrs__FPcPPcPPc,get_fnptrs,"char *, char * *, char * *"
+00051f80,112,.get_scratchpath__FPcPc,get_scratchpath,"char *, char *"
+0005201c,208,.get_cdpath__FPcPc,get_cdpath,"char *, char *"
+00052110,236,.get_hdpath__FPcPc,get_hdpath,"char *, char *"
+00052220,688,.mdk_file_copy__FPcPcPFii_v,mdk_file_copy,"char *, char *, void (*)(int, int)"
+00052500,8,.mdk_date_match__FPcPc,mdk_date_match,"char *, char *"
+00052530,156,.mdk_fopen_cd__FPcPc,mdk_fopen_cd,"char *, char *"
+000525f4,104,.mdk_fopen_hd__FPcPc,mdk_fopen_hd,"char *, char *"
+00052684,228,.mdk_fopen_level__FPcPc,mdk_fopen_level,"char *, char *"
+00052794,340,.mdk_fopen_levelo__FPcPcPc,mdk_fopen_levelo,"char *, char *, char *"
+00052914,68,.mdk_fopen_levelx__FPcPcPc,mdk_fopen_levelx,"char *, char *, char *"
+00052984,268,.verify_copy_level__FPcPFii_v,verify_copy_level,"char *, void (*)(int, int)"
+00052ac0,304,.verify_copy_levelx__FPcPcPFii_v,verify_copy_levelx,"char *, char *, void (*)(int, int)"
+00052c24,268,.clean_scratch__Fv,clean_scratch,void
+00052d54,276,.SetButtonTitle__FPPcPUcR4Rect,SetButtonTitle,"char * *, unsigned char *, Rect &"
+00052e98,24,.FileFilter,FileFilter,
+00052ed0,624,.DlgHook,DlgHook,
+0005315c,256,.DoGetDir__FR17StandardFileReply,DoGetDir,StandardFileReply &
+00053290,544,.CheckHDPath__Fv,CheckHDPath,void
+000534d4,328,.read_bin_lbm_cd__FPcPiPiPPUcPUc,read_bin_lbm_cd,"char *, int *, int *, unsigned char * *, unsigned char *"
+00053650,320,.read_bin_file_cd__FPcPPUc,read_bin_file_cd,"char *, unsigned char * *"
+000537bc,272,.read_bin_file_hd_mem__FPcPPUcPFi_PUc,read_bin_file_hd_mem,"char *, unsigned char * *, unsigned char * (*)(int)"
+00053904,244,.read_bin_file_level_mem__FPcPPUcPFi_PUc,read_bin_file_level_mem,"char *, unsigned char * *, unsigned char * (*)(int)"
+00053a34,244,.read_bin_file_levelx_mem__FPcPcPPUcPFi_PUc,read_bin_file_levelx_mem,"char *, char *, unsigned char * *, unsigned char * (*)(int)"
+00053b68,232,.read_bin_file_levelx_mem_size__FPcPcPPUcPFi_PUcPUl,read_bin_file_levelx_mem_size,"char *, char *, unsigned char * *, unsigned char * (*)(int), unsigned long *"
+00053c98,244,.load_overlay_init__FPcPc,load_overlay_init,"char *, char *"
+00053db8,248,.load_overlay_alloc__Fv,load_overlay_alloc,void
+00053edc,56,.load_overlay_finit__Fv,load_overlay_finit,void
+00053f40,304,.load_overlay__FPc,load_overlay,char *
+00054094,8,.overlay_load_getleft__Fv,overlay_load_getleft,void
+000540c8,156,.load_overlay_more__Fv,load_overlay_more,void
+0005418c,8,.get_overlay_data__Fv,get_overlay_data,void
+000541bc,112,.options_start_sound__Fv,options_start_sound,void
+00054258,80,.options_stop_sound__Fv,options_stop_sound,void
+000542d4,120,.options_setup_display__Fv,options_setup_display,void
+00054378,108,.options_init_binfile__Fv,options_init_binfile,void
+00054410,232,.options_init__Fi,options_init,int
+0005451c,136,.options_openflic__FPc,options_openflic,char *
+000545cc,680,.options_openflic_nodisplay__FPc,options_openflic_nodisplay,char *
+000548a8,132,.options_finit__Fv,options_finit,void
+00054950,1944,.options_action__Fv,options_action,void
+00055110,172,.unrle_pic__FPUc,unrle_pic,unsigned char *
+000551e0,796,.options_runintro1__Fv,options_runintro1,void
+00055524,1012,.options_runintro2__Fv,options_runintro2,void
+00055940,1876,.options_runintro3__Fv,options_runintro3,void
+000560bc,80,.options_runintro__Fv,options_runintro,void
+00056134,128,.options_setquickkey__Fv,options_setquickkey,void
+000561e0,84,.free_gif_pict__Fv,free_gif_pict,void
+00056258,104,.get_gif_pict__Fv,get_gif_pict,void
+000562e4,104,.wait_key_mouse_release__Fv,wait_key_mouse_release,void
+0005637c,4,.draw_arrow__Fii,draw_arrow,"int, int"
+000563a4,76,.options_init_fx__Fv,options_init_fx,void
+00056418,64,.options_play_fx__Fv,options_play_fx,void
+00056480,160,.options_click__Fv,options_click,void
+00056544,160,.options_up__Fv,options_up,void
+00056608,160,.options_down__Fv,options_down,void
+000566cc,160,.options_left__Fv,options_left,void
+00056790,160,.options_right__Fv,options_right,void
+00056854,264,.options_get_zoom__Fiii,options_get_zoom,"int, int, int"
+00056988,100,.options_text_bigleft__FiiiPc,options_text_bigleft,"int, int, int, char *"
+00056a1c,196,.options_text_bigcenx__FiiiPc,options_text_bigcenx,"int, int, int, char *"
+00056b10,84,.options_text_bigcen__FiiPc,options_text_bigcen,"int, int, char *"
+00056b94,104,.sound_unload_set__FiPP4ssam,sound_unload_set,"int, ssam * *"
+00056c2c,208,.sound_load_set__FiPUcPUcPP4ssam,sound_load_set,"int, unsigned char *, unsigned char *, ssam * *"
+00056d30,300,.sound_load_base0_cd__FPc,sound_load_base0_cd,char *
+00056e88,304,.sound_load_base1_level__FPc,sound_load_base1_level,char *
+00056fe8,324,.sound_load_base2_levelx__FPcPc,sound_load_base2_levelx,"char *, char *"
+00057160,180,.sound_get_binfile_abb__FPcPPUc,sound_get_binfile_abb,"char *, unsigned char * *"
+00057248,492,.sound_load_ovinit__FPcPc,sound_load_ovinit,"char *, char *"
+00057460,60,.sound_free_base0__Fv,sound_free_base0,void
+000574c4,112,.sound_unload_free_base0__Fv,sound_unload_free_base0,void
+00057564,16,.sound_free_base1__Fv,sound_free_base1,void
+0005759c,16,.sound_free_base2__Fv,sound_free_base2,void
+000575d4,68,.sound_free_overlay__Fv,sound_free_overlay,void
+00057644,156,.sound_loadup_overlay__Fv,sound_loadup_overlay,void
+0005770c,16,.sound_load_getleft__Fv,sound_load_getleft,void
+00057748,580,.sound_load_ovarena__FPcPc,sound_load_ovarena,"char *, char *"
+000579b8,324,.sound_load_ovmore__Fv,sound_load_ovmore,void
+00057b24,464,.corridor_overlay_load__FP12arena_struct,corridor_overlay_load,arena_struct *
+00057d30,64,.corridor_overlay_free__FP12arena_struct,corridor_overlay_free,arena_struct *
+00057dac,44,.SndCallback,SndCallback,
+00057df8,224,.SOUND_PreInit__Fi,SOUND_PreInit,int
+00057efc,296,.SOUND_Init__Fi,SOUND_Init,int
+00058048,80,.SOUND_UnInit__Fv,SOUND_UnInit,void
+000580bc,28,.SOUND_SetConicSpace__Fv,SOUND_SetConicSpace,void
+00058104,28,.SOUND_SetSphereSpace__Fv,SOUND_SetSphereSpace,void
+0005814c,56,.get_config_vol__Fii,get_config_vol,"int, int"
+000581ac,100,.SOUND_ReleaseDup__FP3s3d,SOUND_ReleaseDup,s3d *
+0005823c,156,.SOUND_StopDup__FP3s3d,SOUND_StopDup,s3d *
+00058300,124,.SOUND_StopOne__FP4ssam,SOUND_StopOne,ssam *
+000583a8,72,.SOUND_IsPlayingOne__FP4ssam,SOUND_IsPlayingOne,ssam *
+00058420,404,.SOUND_Start3DDup__FPP3s3dP4ssamiP7Point3DP7Point3DPfiff,SOUND_Start3DDup,"s3d * *, ssam *, int, Point3D *, Point3D *, float *, int, float, float"
+00058600,128,.SOUND_Start3DOne__FPP3s3dP4ssamiP7Point3DP7Point3DPfiff,SOUND_Start3DOne,"s3d * *, ssam *, int, Point3D *, Point3D *, float *, int, float, float"
+000586cc,256,.SOUND_SpotEffectDup__FP4ssam,SOUND_SpotEffectDup,ssam *
+000587fc,128,.SOUND_SpotEffectOne__FP4ssami,SOUND_SpotEffectOne,"ssam *, int"
+000588ac,260,.SOUND_SpotEffectDupFreq__FP4ssami,SOUND_SpotEffectDupFreq,"ssam *, int"
+000589e4,172,.SOUND_SpotEffectOneFreq__FP4ssamii,SOUND_SpotEffectOneFreq,"ssam *, int, int"
+00058ac8,140,.SOUND_NewVolume__Fv,SOUND_NewVolume,void
+00058b7c,120,.SOUND_Pause__Fv,SOUND_Pause,void
+00058c18,136,.SOUND_PauseAllButMusic__Fv,SOUND_PauseAllButMusic,void
+00058cd0,124,.SOUND_Resume__Fv,SOUND_Resume,void
+00058d70,268,.SOUND_Silence__Fv,SOUND_Silence,void
+00058ea0,124,.SOUND_GetSound__Fv,SOUND_GetSound,void
+00058f44,100,.SOUND_GetPlay__FP4ssam,SOUND_GetPlay,ssam *
+00058fd4,104,.SOUND_SetVolume__FP3s3di,SOUND_SetVolume,"s3d *, int"
+00059068,444,.SOUND_Process__FPf,SOUND_Process,float *
+0005924c,800,.SOUND_ProcessSound__FP3s3d,SOUND_ProcessSound,s3d *
+0005959c,1136,.SOUND_ProcessConicSound__FP3s3d,SOUND_ProcessConicSound,s3d *
+00059a40,472,.SOUND_Load__FPcPUcii,SOUND_Load,"char *, unsigned char *, int, int"
+00059c40,148,.SOUND_UnLoad__FP4ssam,SOUND_UnLoad,ssam *
+00059cfc,80,.SOUND_UnLoadAll__Fv,SOUND_UnLoadAll,void
+00059d74,100,.SOUND_Lookup__FPc,SOUND_Lookup,char *
+00059dfc,8,.SndInitialize__Fv,SndInitialize,void
+00059e28,116,.SndUnInitialize__Fv,SndUnInitialize,void
+00059ec4,492,.SndPlay__FPviiiiP3s3d,SndPlay,"void *, int, int, int, int, s3d *"
+0005a0d8,180,.SndPause__FPv,SndPause,void *
+0005a1ac,148,.SndResume__FPv,SndResume,void *
+0005a264,240,.SndStop__FPv,SndStop,void *
+0005a374,212,.SndLoad__FPUciiiiiii,SndLoad,"unsigned char *, int, int, int, int, int, int, int"
+0005a470,44,.SndUnLoad__FPv,SndUnLoad,void *
+0005a4c0,4,.SndSetRate__FPvi,SndSetRate,"void *, int"
+0005a4e8,192,.SndSetVolume__FPvi,SndSetVolume,"void *, int"
+0005a5d0,944,.load_mat_table_mem__FPUcPiPP6matdefPFi_PUc,load_mat_table_mem,"unsigned char *, int *, matdef * *, unsigned char * (*)(int)"
+0005a9c0,36,.load_mat_table__FPUcPiPP6matdef,load_mat_table,"unsigned char *, int *, matdef * *"
+0005aa18,132,.load_mats_level_mem__FPcPFi_PUc,load_mats_level_mem,"char *, unsigned char * (*)(int)"
+0005aad0,148,.load_mats_levelx_mem__FPcPcPFi_PUc,load_mats_levelx_mem,"char *, char *, unsigned char * (*)(int)"
+0005ab9c,48,.free_mats__Fv,free_mats,void
+0005abec,72,.free_omats__Fv,free_omats,void
+0005ac58,148,.mat_find_mat__FPc,mat_find_mat,char *
+0005ad10,236,.mat_find_mat_fromall__FPc,mat_find_mat_fromall,char *
+0005ae28,324,.fix_mat_lookup_x__FiPcPPP6matdefi,fix_mat_lookup_x,"int, char *, matdef * * *, int"
+0005afa0,36,.fix_mat_lookup__FiPcPPP6matdef,fix_mat_lookup,"int, char *, matdef * * *"
+0005aff8,36,.fix_mat_lookup_err__FiPcPPP6matdef,fix_mat_lookup_err,"int, char *, matdef * * *"
+0005b054,44,.load_omats__FPUc,load_omats,unsigned char *
+0005b0a4,112,.draw_damp_anim__FiiPUcPUcii,draw_damp_anim,"int, int, unsigned char *, unsigned char *, int, int"
+0005b144,84,.draw_anim__FiiPUc,draw_anim,"int, int, unsigned char *"
+0005b1bc,8,.DRAW_SetSortType__Fi,DRAW_SetSortType,int
+0005b1ec,100,.DRAW_PushVertexSpaceState__Fv,DRAW_PushVertexSpaceState,void
+0005b280,100,.DRAW_PopVertexSpaceState__Fv,DRAW_PopVertexSpaceState,void
+0005b314,148,.DRAW_GetVertexSpace__Fi,DRAW_GetVertexSpace,int
+0005b3d4,104,.DRAW_ReleaseVertexSpace__FP9Point3D2Di,DRAW_ReleaseVertexSpace,"Point3D2D *, int"
+0005b478,24,.compare__FPCvPCv,compare,"const void *, const void *"
+0005b4b4,1052,.DRAW_objects__FP6ObjectiPfi,DRAW_objects,"Object *, int, float *, int"
+0005b900,652,.DRAW_objects_nosort__FP6ObjectiPfi,DRAW_objects_nosort,"Object *, int, float *, int"
+0005bbc4,224,.DRAW_CreateDummyPolyInList__FP10bsp_object,DRAW_CreateDummyPolyInList,bsp_object *
+0005bce4,960,.DRAW_CreatePolyList__FP6ObjectiPfPP6matdefi,DRAW_CreatePolyList,"Object *, int, float *, matdef * *, int"
+0005c0e4,12,.DRAW_ClearPolyList__Fv,DRAW_ClearPolyList,void
+0005c11c,232,.DRAW_SortAndDrawPolyList__Fv,DRAW_SortAndDrawPolyList,void
+0005c234,148,.DRAW_bsp_line__FP10bsp_object,DRAW_bsp_line,bsp_object *
+0005c2f8,292,.draw_overlay__FPUc,draw_overlay,unsigned char *
+0005c444,380,.draw_trilist__FiiiP7BspNode,draw_trilist,"int, int, int, BspNode *"
+0005c5f0,204,.DrawObjects__FP10bsp_objecti,DrawObjects,"bsp_object *, int"
+0005c6ec,904,.draw_bsp_node__FP7BspNodei,draw_bsp_node,"BspNode *, int"
+0005caa4,152,.get_inter__FfP7Point3DP7Point3DP7Plane3DP7Point3D,get_inter,"float, Point3D *, Point3D *, Plane3D *, Point3D *"
+0005cb80,2308,.BSP_PlaceObjects__FP7BspNodeiP10bsp_object,BSP_PlaceObjects,"BspNode *, int, bsp_object *"
+0005d4c4,148,.BSP_PutObjectAtNode__FP10bsp_objectPP10bsp_objecti,BSP_PutObjectAtNode,"bsp_object *, bsp_object * *, int"
+0005d5a0,140,.draw_bsp__FP7Point3DP7BspNodeP8TriangleP9Point3D2DiP10bsp_object,draw_bsp,"Point3D *, BspNode *, Triangle *, Point3D2D *, int, bsp_object *"
+0005d680,364,.bsp_set_vis__FiiiP8Triangle,bsp_set_vis,"int, int, int, Triangle *"
+0005d81c,60,.bsp_setcolour__FisP12arena_struct,bsp_setcolour,"int, short, arena_struct *"
+0005d88c,848,.bsp_shatter__FiffP12arena_structf,bsp_shatter,"int, float, float, arena_struct *, float"
+0005dc10,1256,.bsp_shattertriangle__FP7Point3DP7Point3DP7Point3DP8Triangle,bsp_shattertriangle,"Point3D *, Point3D *, Point3D *, Triangle *"
+0005e148,1284,.bsp_shattertriangle_UV__FP7Point3DP7Point3DP7Point3DP8TriangleP5TexUVP5TexUVP5TexUVPP6matdef,bsp_shattertriangle_UV,"Point3D *, Point3D *, Point3D *, Triangle *, TexUV *, TexUV *, TexUV *, matdef * *"
+0005e6bc,312,.bsp_reset_visibility__FP12arena_structi,bsp_reset_visibility,"arena_struct *, int"
+0005e830,388,.BSP_RegisterHit__FP12arena_structP8TriangleiiiP7Point3DP7Point3DP7Point3D,BSP_RegisterHit,"arena_struct *, Triangle *, int, int, int, Point3D *, Point3D *, Point3D *"
+0005ea10,680,.draw_tri_noclip__FiiP9Point3D2DP9Point3D2DP9Point3D2DP5TexUVP5TexUVP5TexUVi,draw_tri_noclip,"int, int, Point3D2D *, Point3D2D *, Point3D2D *, TexUV *, TexUV *, TexUV *, int"
+0005ed18,4748,.draw_tri__FP9Point3D2DP9Point3D2DP9Point3D2DP5TexUVP5TexUVP5TexUVi,draw_tri,"Point3D2D *, Point3D2D *, Point3D2D *, TexUV *, TexUV *, TexUV *, int"
+0005fffc,1284,.draw_line_3d__FP9Point3D2DP9Point3D2Di,draw_line_3d,"Point3D2D *, Point3D2D *, int"
+0006053c,1504,.draw_line_3d_fade__FP9Point3D2DP9Point3D2Dii,draw_line_3d_fade,"Point3D2D *, Point3D2D *, int, int"
+00060b5c,1080,.draw_hud__Fv,draw_hud,void
+00060fb4,228,.draw_number__Fiii,draw_number,"int, int, int"
+000610bc,208,.draw_updatetimer__Fff,draw_updatetimer,"float, float"
+000611b4,668,.draw_updatetimer2__Fff,draw_updatetimer2,"float, float"
+0006147c,204,.draw_blit_m__FPUcPiPiPiUc,draw_blit_m,"unsigned char *, int *, int *, int *, unsigned char"
+00061574,152,.HUD_ReadBitmaps__FPPc,HUD_ReadBitmaps,char * *
+00061634,4,.HUD_FreeBitmaps__Fv,HUD_FreeBitmaps,void
+00061660,388,.FLIC_OpenMem__FPUcP4flicUc,FLIC_OpenMem,"unsigned char *, flic *, unsigned char"
+00061814,724,.FLIC_Open__FPcP4flicUci,FLIC_Open,"char *, flic *, unsigned char, int"
+00061b14,48,.FLIC_Close__FP4flic,FLIC_Close,flic *
+00061b6c,12,.FLIC_FreeTempMemory__Fv,FLIC_FreeTempMemory,void
+00061ba4,24,.FLIC_IsDone__FP4flic,FLIC_IsDone,flic *
+00061be4,920,.FLIC_NextFrame__FP4flic,FLIC_NextFrame,flic *
+00061fa8,232,.FLIC_Colour256_SetPal__FP4flicPUc,FLIC_Colour256_SetPal,"flic *, unsigned char *"
+000620c4,196,.FLIC_Colour64_SetPal__FP4flicPUc,FLIC_Colour64_SetPal,"flic *, unsigned char *"
+000621bc,172,.FLIC_ByteRun_SB__FP4flicPUc,FLIC_ByteRun_SB,"flic *, unsigned char *"
+00062298,432,.FLIC_DeltaFLC_SB__FP4flicPUc,FLIC_DeltaFLC_SB,"flic *, unsigned char *"
+00062478,84,.FLIC_FLICopy_SB__FP4flicPUc,FLIC_FLICopy_SB,"flic *, unsigned char *"
+000624fc,252,.gf_text_find__FPc,gf_text_find,char *
+0006261c,228,.gf_text_findok__FPc,gf_text_findok,char *
+00062728,72,.gf_font_init__Fv,gf_font_init,void
+00062794,228,.gf_putchar__Fciii,gf_putchar,"char, int, int, int"
+0006289c,128,.gf_text__FiiiPc,gf_text,"int, int, int, char *"
+00062940,172,.blinkbox__Fiiii,blinkbox,"int, int, int, int"
+00062a10,148,.gf_text_bigwidth__FPc,gf_text_bigwidth,char *
+00062acc,280,.gf_text_bigleft__FiiiPc,gf_text_bigleft,"int, int, int, char *"
+00062c10,152,.gf_text_bigcen__FiiPc,gf_text_bigcen,"int, int, char *"
+00062cd0,148,.gf_text_smallwidth__FPc,gf_text_smallwidth,char *
+00062d90,340,.gf_text_smallleft__FiiiPc,gf_text_smallleft,"int, int, int, char *"
+00062f10,120,.gf_text_smallcen__FiiPc,gf_text_smallcen,"int, int, char *"
+00062fb4,612,.gf_text_bigleft_zoom__FiiiPcf,gf_text_bigleft_zoom,"int, int, int, char *, float"
+00063248,228,.gf_text_bigcen_zoom__FiiPcf,gf_text_bigcen_zoom,"int, int, char *, float"
+0006335c,76,.COL_Init__Fv,COL_Init,void
+000633c8,84,.COL_Reset__Fv,COL_Reset,void
+0006343c,20,.COL_UnInit__Fv,COL_UnInit,void
+00063474,268,.COL_GeneratePaletteTree__FP7coltreePUc,COL_GeneratePaletteTree,"coltree *, unsigned char *"
+000635bc,344,.COL_AddColour__FP6clnodePUci,COL_AddColour,"clnode *, unsigned char *, int"
+00063744,112,.COL_GetNode__Fv,COL_GetNode,void
+000637d8,188,.COL_GenerateTransparencyLUT__FP7coltreePUciPUc,COL_GenerateTransparencyLUT,"coltree *, unsigned char *, int, unsigned char *"
+000638d8,232,.COL_FindColour__FP6clnodePUc,COL_FindColour,"clnode *, unsigned char *"
+000639f0,180,.MacSetBright__Fs,MacSetBright,short
+00063ac8,376,.reset_system_lut__Fv,reset_system_lut,void
+00063c68,524,.reset_nonsystem_lut__FPUc,reset_nonsystem_lut,unsigned char *
+00063ea0,396,.MacSetLUT__FssPc,MacSetLUT,"short, short, char *"
+00064050,52,.MacGetLUT__FPUc,MacGetLUT,unsigned char *
+000640a8,464,.Mac_FlashLUT__Fii,Mac_FlashLUT,"int, int"
+0006429c,172,.MacGFMemLock__FPPcPl,MacGFMemLock,"char * *, long *"
+00064370,144,.MacGFMemCopy__FPUc,MacGFMemCopy,unsigned char *
+00064428,52,.gf_busy__Fv,gf_busy,void
+0006447c,360,.gf_init__Fv,gf_init,void
+00064604,88,.gf_exit__Fv,gf_exit,void
+0006467c,96,.gf_clear__Fv,gf_clear,void
+000646fc,56,.gf_reset_palette__Fv,gf_reset_palette,void
+0006475c,48,.gf_set_update_rect__FP4Rect,gf_set_update_rect,Rect *
+000647bc,68,.gf_standard_update_rect__Fv,gf_standard_update_rect,void
+00064830,64,.gf_full_update_rect__Fv,gf_full_update_rect,void
+0006489c,52,.gfx_realzero__Fv,gfx_realzero,void
+000648f4,104,.gf_clear_value__Fl,gf_clear_value,long
+00064984,60,.gf_copy__Fv,gf_copy,void
+000649e0,140,.gfx_realcopy__FPUc,gfx_realcopy,unsigned char *
+00064a94,52,.gf_shakecopy__Fiiii,gf_shakecopy,"int, int, int, int"
+00064af0,872,.gf_frame__FiiPiPUc,gf_frame,"int, int, int *, unsigned char *"
+00064e80,964,.draw_background__FPiPi,draw_background,"int *, int *"
+00065270,512,.gf_line__Fiiiii,gf_line,"int, int, int, int, int"
+00065494,532,.gfx_linetrans__FPUciiii,gfx_linetrans,"unsigned char *, int, int, int, int"
+000656d4,164,.gf_rect__Fiiiii,gf_rect,"int, int, int, int, int"
+0006579c,152,.gf_fillrect__Fiiiii,gf_fillrect,"int, int, int, int, int"
+0006585c,104,.gf_clearwh0x10__FPUcii,gf_clearwh0x10,"unsigned char *, int, int"
+000658f0,120,.gf_copyrect__FiiiiPUc,gf_copyrect,"int, int, int, int, unsigned char *"
+00065990,196,.gfx_setfade__FfPUcUcUcUc,gfx_setfade,"float, unsigned char *, unsigned char, unsigned char, unsigned char"
+00065a80,148,.gfx_makefade__FfPUcUcUcUcPUc,gfx_makefade,"float, unsigned char *, unsigned char, unsigned char, unsigned char, unsigned char *"
+00065b44,152,.gfx_makecrossfade__FfPUcPUcPUc,gfx_makecrossfade,"float, unsigned char *, unsigned char *, unsigned char *"
+00065c10,164,.gfx_fadeouts__FiPUc,gfx_fadeouts,"int, unsigned char *"
+00065cdc,148,.gfx_fadeins__FiPUc,gfx_fadeins,"int, unsigned char *"
+00065d98,116,.gfx_fadeout__Fi,gfx_fadeout,int
+00065e30,4,.gfx_flickerflash__Fii,gfx_flickerflash,"int, int"
+00065e5c,1028,.gfx_line_fade__Fiiiiii,gfx_line_fade,"int, int, int, int, int, int"
+0006628c,8,.InstallConsole,InstallConsole,
+000662b8,4,.RemoveConsole,RemoveConsole,
+000662dc,8,.WriteCharsToConsole,WriteCharsToConsole,
+0006630c,8,.ReadCharsFromConsole,ReadCharsFromConsole,
+0006633c,108,.FALL3D_StartWind__Fv,FALL3D_StartWind,void
+000663d0,152,.FALL3D_CityGrindVolume__Fv,FALL3D_CityGrindVolume,void
+00066498,2424,.FALL3D_Init__Fv,FALL3D_Init,void
+00066e34,616,.FALL3D_GenerateLUTs__FPUc,FALL3D_GenerateLUTs,unsigned char *
+000670c8,160,.FALL3D_GetAlien__FP10alien_data,FALL3D_GetAlien,alien_data *
+0006719c,232,.FALL3D_LoseAlien__FP10alien_data,FALL3D_LoseAlien,alien_data *
+000672b8,300,.FALL3D_UnInit__Fv,FALL3D_UnInit,void
+00067408,292,.FALL3D_FadeToBlack__FfPUc,FALL3D_FadeToBlack,"float, unsigned char *"
+00067558,472,.FALL3D_FadeToWhite__FfPUci,FALL3D_FadeToWhite,"float, unsigned char *, int"
+00067760,1560,.FALL3D_Intro__Fv,FALL3D_Intro,void
+00067d9c,1452,.FALL3D_Action__Fv,FALL3D_Action,void
+0006836c,36,.F3Dcompare__FPCvPCv,F3Dcompare,"const void *, const void *"
+000683b8,1160,.FALL3D_RenderAliens__Fv,FALL3D_RenderAliens,void
+0006886c,180,.FALL3D_HandleAliens__Fv,FALL3D_HandleAliens,void
+0006894c,1392,.FALL3D_HandleMissile__FP10alien_data,FALL3D_HandleMissile,alien_data *
+00068ef4,424,.los2mat__FPfP7Point3DP7Point3D,los2mat,"float *, Point3D *, Point3D *"
+000690d0,496,.FALL3D_CreateMissile__Fv,FALL3D_CreateMissile,void
+000692ec,276,.FALL3D_HandleExplosion__FP10alien_data,FALL3D_HandleExplosion,alien_data *
+0006943c,508,.FALL3D_HandlePickup__FP10alien_data,FALL3D_HandlePickup,alien_data *
+00069670,424,.FALL3D_CreatePickup__FPc,FALL3D_CreatePickup,char *
+00069844,380,.FALL3D_GetRadarTarget__FP10alien_data,FALL3D_GetRadarTarget,alien_data *
+000699f8,1412,.FALL3D_HandleRadar__FP10alien_data,FALL3D_HandleRadar,alien_data *
+00069fb4,360,.FALL3D_SetupRadarModel__Fv,FALL3D_SetupRadarModel,void
+0006a14c,204,.FALL3D_CreateRadar__Fv,FALL3D_CreateRadar,void
+0006a244,732,.FALL3D_HandlePlayer__FP10alien_data,FALL3D_HandlePlayer,alien_data *
+0006a558,192,.FALL3D_HandleBones__FP10alien_data,FALL3D_HandleBones,alien_data *
+0006a650,360,.FALL3D_CreateCamera__FP7Point3D,FALL3D_CreateCamera,Point3D *
+0006ab68,928,.FALL3D_RenderLandscape__Fv,FALL3D_RenderLandscape,void
+0006af38,136,.options_item__FiPc,options_item,"int, char *"
+0006afe8,184,.abortconfirm_init__Fv,abortconfirm_init,void
+0006b0c8,84,.abortconfirm_resetpalette__Fi,abortconfirm_resetpalette,int
+0006b14c,132,.abortconfirm_no__Fv,abortconfirm_no,void
+0006b1f8,236,.abortconfirm_yes__Fv,abortconfirm_yes,void
+0006b30c,444,.abortconfirm_action__Fv,abortconfirm_action,void
+0006b4f4,44,.finish_init__Fi,finish_init,int
+0006b544,144,.finish_action__Fv,finish_action,void
+0006b5f8,52,.finish_finit__Fv,finish_finit,void
+0006b650,824,.finish_start_flic__Fv,finish_start_flic,void
+0006b9b0,124,.finish_whitefadeout__FPUcf,finish_whitefadeout,"unsigned char *, float"
+0006ba5c,592,.finish_run_flic__Fv,finish_run_flic,void
+0006bcd4,160,.finish_end_flic__Fv,finish_end_flic,void
+0006bd9c,648,.finish_run_movie__Fv,finish_run_movie,void
+0006c04c,124,.optdispl_drawbar__Fv,optdispl_drawbar,void
+0006c0f0,336,.optdispl_init__Fv,optdispl_init,void
+0006c264,112,.optdispl_finit__Fv,optdispl_finit,void
+0006c2fc,88,.optdispl_nextbright__Fv,optdispl_nextbright,void
+0006c380,996,.optdispl_action__Fv,optdispl_action,void
+0006c78c,116,.opthelp_init__Fv,opthelp_init,void
+0006c824,120,.opthelp_finit__Fv,opthelp_finit,void
+0006c8c0,212,.help_item__FiPc,help_item,"int, char *"
+0006c9b8,316,.opthelp_action__Fv,opthelp_action,void
+0006cb1c,92,.optkey_init__Fv,optkey_init,void
+0006cb9c,68,.optkey_finit__Fv,optkey_finit,void
+0006cc04,232,.KeyCode2CharCode__FUc,KeyCode2CharCode,unsigned char
+0006cd14,288,.map_item__FiPci,map_item,"int, char *, int"
+0006ce58,1392,.optkey_action__Fv,optkey_action,void
+0006d3ec,164,.optmenu_init__Fv,optmenu_init,void
+0006d4b4,196,.optmenu_finit__Fv,optmenu_finit,void
+0006d59c,88,.optmenu_item__FiPc,optmenu_item,"int, char *"
+0006d61c,1048,.optmenu_action__Fv,optmenu_action,void
+0006da5c,304,.optmouse_drawcross__Fv,optmouse_drawcross,void
+0006dbb8,120,.mouse_item__FiPc,mouse_item,"int, char *"
+0006dc54,252,.mouse_a_item__FiPcPcf,mouse_a_item,"int, char *, char *, float"
+0006dd78,436,.mouse_menu_row__FiPciii,mouse_menu_row,"int, char *, int, int, int"
+0006df58,252,.click_a__Fii,click_a,"int, int"
+0006e074,84,.click_b__Fii,click_b,"int, int"
+0006e0e8,60,.optmouse_finit__Fv,optmouse_finit,void
+0006e14c,1744,.optmouse_action__Fv,optmouse_action,void
+0006e844,44,.optsound_play__Fv,optsound_play,void
+0006e894,40,.optsound_noplay__Fv,optsound_noplay,void
+0006e8e4,156,.optsound_init__Fv,optsound_init,void
+0006e9a4,92,.optsound_finit__Fv,optsound_finit,void
+0006ea28,220,.sound_bar__FiPci,sound_bar,"int, char *, int"
+0006eb28,88,.sound_item__FiPc,sound_item,"int, char *"
+0006eba4,856,.optsound_action__Fv,optsound_action,void
+0006ef24,72,.BLIT_s__FP4BLIT,BLIT_s,BLIT *
+0006ef90,496,.RobsBlit__FPUcllllllPUc,RobsBlit,"unsigned char *, long, long, long, long, long, long, unsigned char *"
+0006f1ac,76,.xform_normal_scr__FP9Point3D2D,xform_normal_scr,Point3D2D *
+0006f22c,92,.xform_sniper_scr__FP9Point3D2D,xform_sniper_scr,Point3D2D *
+0006f2bc,92,.xform_bullet1_scr__FP9Point3D2D,xform_bullet1_scr,Point3D2D *
+0006f34c,84,.xform_bullet2_scr__FP9Point3D2D,xform_bullet2_scr,Point3D2D *
+0006f3d4,92,.xform_bullet3_scr__FP9Point3D2D,xform_bullet3_scr,Point3D2D *
+0006f464,96,.xform_set_scr__Fi,xform_set_scr,int
+0006f740,364,.matmult3x3__FPfPfPf,matmult3x3,"float *, float *, float *"
+0006f8d4,452,.make_xform_deg__FfffffffPf,make_xform_deg,"float, float, float, float, float, float, float, float *"
+0006fac8,248,.make_xform_deg_xz__FfffffPf,make_xform_deg_xz,"float, float, float, float, float, float *"
+0006fbf0,448,.make_xform_deg_xyzs__FfffffffPf,make_xform_deg_xyzs,"float, float, float, float, float, float, float, float *"
+0006fde4,292,.make_xform_deg_xzs__FffffffPf,make_xform_deg_xzs,"float, float, float, float, float, float, float *"
+0006ff38,200,.make_rform_deg_xy__FffPf,make_rform_deg_xy,"float, float, float *"
+00070138,68,.xform_pt3D2D__FP9Point3D2D,xform_pt3D2D,Point3D2D *
+000701ac,44,.inasm_MAT_dot__FP7Point3DP7Point3DPf,inasm_MAT_dot,"Point3D *, Point3D *, float *"
+00070210,88,.inasm_MAT_cross__FP7Point3DP7Point3DP7Point3D,inasm_MAT_cross,"Point3D *, Point3D *, Point3D *"
+000702a8,52,.inasm_MAT_planedist__FP7Point3DP7Plane3DPf,inasm_MAT_planedist,"Point3D *, Plane3D *, float *"
+0007031c,16,.inasm_fistp__Ff,inasm_fistp,float
+00070350,368,.EncodePasswords__Fv,EncodePasswords,void
+000704e8,364,.goto_teleport__Fi,goto_teleport,int
+00070678,1192,.check_passwords__Fv,check_passwords,void
+00070b48,112,.TestPassword__FPcs,TestPassword,"char *, short"
+00070be0,80,.CalcChecksum__FPclUc,CalcChecksum,"char *, long, unsigned char"
+00070ca0,1144,.TextureMapOMatic__FP6matdefiPcP9Point3D2DP9Point3D2DP9Point3D2DP5TexUVP5TexUVP5TexUV,TextureMapOMatic,"matdef *, int, char *, Point3D2D *, Point3D2D *, Point3D2D *, TexUV *, TexUV *, TexUV *"
+00071180,1312,.RFTriangle__Fl,RFTriangle,long
+000716c4,708,.TRTriangle__FPc,TRTriangle,char *
+000719ac,216,.FBoundSetUp__FllP11BoundStruct,FBoundSetUp,"long, long, BoundStruct *"
+00071ab8,808,.FTriangle__FUc,FTriangle,unsigned char
+00071e04,444,.TMSideSetUp__FllP10SideStruct,TMSideSetUp,"long, long, SideStruct *"
+00071ff0,2608,.TMTriangle__FP6matdef,TMTriangle,matdef *
+00072a48,476,.PTMGradientSetUp__FP14GradientStruct,PTMGradientSetUp,GradientStruct *
+00072c5c,352,.PTMEdgeSetUp__FP14GradientStructllP10EdgeStruct,PTMEdgeSetUp,"GradientStruct *, long, long, EdgeStruct *"
+00072e00,5528,.PTMTriangle__FP6matdef,PTMTriangle,matdef *
+000743c4,488,.PTMGradientSetUp601__FP14GradientStruct,PTMGradientSetUp601,GradientStruct *
+000745e8,352,.PTMEdgeSetUp601__FP14GradientStructllP10EdgeStruct,PTMEdgeSetUp601,"GradientStruct *, long, long, EdgeStruct *"
+00074790,5704,.PTMTriangle601__FP6matdef,PTMTriangle601,matdef *
+00075e04,476,.optsave_init__Fi,optsave_init,int
+00076004,156,.optsave_finit__Fv,optsave_finit,void
+000760c4,212,.FSSpecToPath__FP6FSSpec,FSSpecToPath,FSSpec *
+000761c4,44,.optsave_doit__FP6FSSpec,optsave_doit,FSSpec *
+0007621c,596,.optsave_action__Fv,optsave_action,void
+00076498,160,.optload_init__Fv,optload_init,void
+0007655c,176,.optload_finit__Fi,optload_finit,int
+00076630,316,.optload_action__Fv,optload_action,void
+00076794,24,.CONVERT_PTR__FPvPv,CONVERT_PTR,"void *, void *"
+000767d4,24,.CREATE_PTR__FPvPv,CREATE_PTR,"void *, void *"
+00076810,168,.SAVE_WriteOpen__FPc,SAVE_WriteOpen,char *
+000768e0,144,.SAVE_WriteChar__Fi,SAVE_WriteChar,int
+00076998,80,.SAVE_WriteData__FiPv,SAVE_WriteData,"int, void *"
+00076a10,176,.SAVE_WriteClose__Fv,SAVE_WriteClose,void
+00076ae8,376,.SAVE_ReadOpenMore__Fv,SAVE_ReadOpenMore,void
+00076c88,68,.SAVE_ReadOpen__FPc,SAVE_ReadOpen,char *
+00076cf4,84,.SAVE_ReadChar__Fv,SAVE_ReadChar,void
+00076d6c,80,.SAVE_ReadData__FiPv,SAVE_ReadData,"int, void *"
+00076de4,56,.SAVE_ReadClose__Fv,SAVE_ReadClose,void
+00076e44,632,.do_convert_alien__FP10alien_data,do_convert_alien,alien_data *
+000770f0,1396,.SAVE_WriteTravData__Fv,SAVE_WriteTravData,void
+00077690,196,.SAVE_GameData__Fv,SAVE_GameData,void
+00077778,696,.do_create_alien__FP10alien_data,do_create_alien,alien_data *
+00077a64,1928,.SAVE_ReadTravData__Fv,SAVE_ReadTravData,void
+00078214,252,.SAVE_ReadGameData__Fv,SAVE_ReadGameData,void
+00078338,100,.SAVE_WritePacket__FiPv,SAVE_WritePacket,"int, void *"
+000783c8,360,.SAVE_ReadPacket__FiPv,SAVE_ReadPacket,"int, void *"
+00078558,136,.SAVE_GetPacket__Fi,SAVE_GetPacket,int
+00078608,156,.SAVE_MakeThumbnail__FP9thumbnail,SAVE_MakeThumbnail,thumbnail *
+000786d8,308,.SAVE_RecordGame__FP6FSSpecP9thumbnaili,SAVE_RecordGame,"FSSpec *, thumbnail *, int"
+00078848,412,.SAVE_LoadSavedGame__FPc,SAVE_LoadSavedGame,char *
+00078a10,124,.SAVE_LocateAlienID__Fi,SAVE_LocateAlienID,int
+00078ab8,136,.verify_cd__Fv,verify_cd,void
+00078b60,412,.cd_dialog__Fv,cd_dialog,void
+00078d1c,548,.optperf_init__Fv,optperf_init,void
+00078f64,116,.optperf_finit__Fv,optperf_finit,void
+00078ffc,908,.optperf_draw__Fv,optperf_draw,void
+000793ac,272,.draw_bar__Fif,draw_bar,"int, float"
+000794dc,916,.optperf_action__Fv,optperf_action,void
+00079898,860,.optperf_diagnostics__Fv,optperf_diagnostics,void

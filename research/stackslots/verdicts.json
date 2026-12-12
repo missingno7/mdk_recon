@@ -1,0 +1,1438 @@
+[
+ {
+  "lane": "core14",
+  "tu": "src/main/fan.c",
+  "stage": "before",
+  "placements": "candidates\\core14\\fan.placements.json",
+  "test_only": true,
+  "sha256": "e808c2ebebcead8c4c966915702aea361a2f4871acb5d16472185fdbec8c7ea6",
+  "strict": 14,
+  "rows": {
+   "fan_find_": {
+    "status": "STRICT",
+    "bytes": 56,
+    "va": "00413a10",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_GetNewFan_": {
+    "status": "STRICT",
+    "bytes": 76,
+    "va": "00413a48",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Activate_": {
+    "status": "STRICT",
+    "bytes": 268,
+    "va": "00413a94",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_create_box_": {
+    "status": "STRICT",
+    "bytes": 132,
+    "va": "00413ba0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Check_": {
+    "status": "STRICT",
+    "bytes": 92,
+    "va": "00413c24",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_push_": {
+    "status": "STRICT",
+    "bytes": 120,
+    "va": "00413c80",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_CheckFan_": {
+    "status": "DIFF",
+    "bytes": 652,
+    "va": "00413d14",
+    "residue": "STACK-SLOTS",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 31
+   },
+   "fan_remove_": {
+    "status": "STRICT",
+    "bytes": 148,
+    "va": "00413fa0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Show_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00414034",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_strength_": {
+    "status": "STRICT",
+    "bytes": 116,
+    "va": "00414070",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_enabled_": {
+    "status": "STRICT",
+    "bytes": 44,
+    "va": "004140e4",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_create_": {
+    "status": "STRICT",
+    "bytes": 172,
+    "va": "00414110",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_FaceIsConveyor_": {
+    "status": "STRICT",
+    "bytes": 84,
+    "va": "004141bc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_remove_": {
+    "status": "STRICT",
+    "bytes": 12,
+    "va": "00414210",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_set_speed_": {
+    "status": "STRICT",
+    "bytes": 20,
+    "va": "0041421c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_HandleFans_": {
+    "status": "DIFF",
+    "bytes": 643,
+    "va": "00414230",
+    "residue": "STACK-SLOTS",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 8
+   }
+  }
+ },
+ {
+  "lane": "core14",
+  "tu": "src/main/fan.c",
+  "stage": "patched",
+  "placements": "candidates\\core14\\fan.placements.json",
+  "test_only": true,
+  "sha256": "2cb71bed73cea0460c8f9cbbd1a345bfca67f7517d812fe01ce53efd59788300",
+  "strict": 16,
+  "rows": {
+   "fan_find_": {
+    "status": "STRICT",
+    "bytes": 56,
+    "va": "00413a10",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_GetNewFan_": {
+    "status": "STRICT",
+    "bytes": 76,
+    "va": "00413a48",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Activate_": {
+    "status": "STRICT",
+    "bytes": 268,
+    "va": "00413a94",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_create_box_": {
+    "status": "STRICT",
+    "bytes": 132,
+    "va": "00413ba0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Check_": {
+    "status": "STRICT",
+    "bytes": 92,
+    "va": "00413c24",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_push_": {
+    "status": "STRICT",
+    "bytes": 120,
+    "va": "00413c80",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_CheckFan_": {
+    "status": "STRICT",
+    "bytes": 652,
+    "va": "00413d14",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_remove_": {
+    "status": "STRICT",
+    "bytes": 148,
+    "va": "00413fa0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Show_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00414034",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_strength_": {
+    "status": "STRICT",
+    "bytes": 116,
+    "va": "00414070",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_enabled_": {
+    "status": "STRICT",
+    "bytes": 44,
+    "va": "004140e4",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_create_": {
+    "status": "STRICT",
+    "bytes": 172,
+    "va": "00414110",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_FaceIsConveyor_": {
+    "status": "STRICT",
+    "bytes": 84,
+    "va": "004141bc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_remove_": {
+    "status": "STRICT",
+    "bytes": 12,
+    "va": "00414210",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_set_speed_": {
+    "status": "STRICT",
+    "bytes": 20,
+    "va": "0041421c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_HandleFans_": {
+    "status": "STRICT",
+    "bytes": 643,
+    "va": "00414230",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "core14",
+  "tu": "src/main/fan.c",
+  "stage": "motion",
+  "placements": "candidates\\core14\\fan.placements.json",
+  "test_only": true,
+  "sha256": "d20ce64fef5e098fe9a4210eaf6d1f0d2e0b52139f8a126ddc8717552fe56295",
+  "strict": 15,
+  "rows": {
+   "fan_find_": {
+    "status": "STRICT",
+    "bytes": 56,
+    "va": "00413a10",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_GetNewFan_": {
+    "status": "STRICT",
+    "bytes": 76,
+    "va": "00413a48",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Activate_": {
+    "status": "STRICT",
+    "bytes": 268,
+    "va": "00413a94",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_create_box_": {
+    "status": "STRICT",
+    "bytes": 132,
+    "va": "00413ba0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Check_": {
+    "status": "STRICT",
+    "bytes": 92,
+    "va": "00413c24",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_push_": {
+    "status": "STRICT",
+    "bytes": 120,
+    "va": "00413c80",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_CheckFan_": {
+    "status": "STRICT",
+    "bytes": 652,
+    "va": "00413d14",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_remove_": {
+    "status": "STRICT",
+    "bytes": 148,
+    "va": "00413fa0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Show_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00414034",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_strength_": {
+    "status": "STRICT",
+    "bytes": 116,
+    "va": "00414070",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_enabled_": {
+    "status": "STRICT",
+    "bytes": 44,
+    "va": "004140e4",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_create_": {
+    "status": "STRICT",
+    "bytes": 172,
+    "va": "00414110",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_FaceIsConveyor_": {
+    "status": "STRICT",
+    "bytes": 84,
+    "va": "004141bc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_remove_": {
+    "status": "STRICT",
+    "bytes": 12,
+    "va": "00414210",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_set_speed_": {
+    "status": "STRICT",
+    "bytes": 20,
+    "va": "0041421c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_HandleFans_": {
+    "status": "DIFF",
+    "bytes": 643,
+    "va": "00414230",
+    "residue": "STACK-SLOTS",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 8
+   }
+  }
+ },
+ {
+  "lane": "core14",
+  "tu": "src/main/fan.c",
+  "stage": "real",
+  "placements": "candidates\\core14\\fan.placements.json",
+  "test_only": true,
+  "sha256": "9d5a480c1a2c8b8b7ef4334cd7927f6ce64e0c658537b1e531b101f990395633",
+  "strict": 15,
+  "rows": {
+   "fan_find_": {
+    "status": "STRICT",
+    "bytes": 56,
+    "va": "00413a10",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_GetNewFan_": {
+    "status": "STRICT",
+    "bytes": 76,
+    "va": "00413a48",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Activate_": {
+    "status": "STRICT",
+    "bytes": 268,
+    "va": "00413a94",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_create_box_": {
+    "status": "STRICT",
+    "bytes": 132,
+    "va": "00413ba0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Check_": {
+    "status": "STRICT",
+    "bytes": 92,
+    "va": "00413c24",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_push_": {
+    "status": "STRICT",
+    "bytes": 120,
+    "va": "00413c80",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_CheckFan_": {
+    "status": "DIFF",
+    "bytes": 652,
+    "va": "00413d14",
+    "residue": "STACK-SLOTS",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 31
+   },
+   "fan_remove_": {
+    "status": "STRICT",
+    "bytes": 148,
+    "va": "00413fa0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_Show_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00414034",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_strength_": {
+    "status": "STRICT",
+    "bytes": 116,
+    "va": "00414070",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "fan_set_enabled_": {
+    "status": "STRICT",
+    "bytes": 44,
+    "va": "004140e4",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_create_": {
+    "status": "STRICT",
+    "bytes": 172,
+    "va": "00414110",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_FaceIsConveyor_": {
+    "status": "STRICT",
+    "bytes": 84,
+    "va": "004141bc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_remove_": {
+    "status": "STRICT",
+    "bytes": 12,
+    "va": "00414210",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "conveyor_set_speed_": {
+    "status": "STRICT",
+    "bytes": 20,
+    "va": "0041421c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "FAN_HandleFans_": {
+    "status": "STRICT",
+    "bytes": 643,
+    "va": "00414230",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "core05",
+  "tu": "src/main/streamer.c",
+  "stage": "before",
+  "placements": "candidates\\core05\\streamer.placements.json",
+  "test_only": true,
+  "sha256": "b44212a30dae2a641442bd1168833b52768d885b5fb259c36e69192f3ba46fdd",
+  "strict": 7,
+  "rows": {
+   "STREAMER_InitStreamers_": {
+    "status": "STRICT",
+    "bytes": 88,
+    "va": "00439000",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Free_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "00439058",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_GetStreamer_": {
+    "status": "STRICT",
+    "bytes": 52,
+    "va": "00439088",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Init_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "004390bc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_InitRaw_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "004390ec",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_AddSection_": {
+    "status": "STRICT",
+    "bytes": 392,
+    "va": "0043911c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Update_": {
+    "status": "DIFF",
+    "bytes": 432,
+    "va": "004392a4",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Draw2_": {
+    "status": "DIFF",
+    "bytes": 572,
+    "va": "00439454",
+    "residue": "STACK-SLOTS",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 22
+   },
+   "STREAMER_Draw3_": {
+    "status": "STRICT",
+    "bytes": 607,
+    "va": "00439690",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "core05",
+  "tu": "src/main/streamer.c",
+  "stage": "patched",
+  "placements": "candidates\\core05\\streamer.placements.json",
+  "test_only": true,
+  "sha256": "0b49d1457bc05a9bb7fd25888a8802c75b6638b406f0619d86134f42ae5324a2",
+  "strict": 8,
+  "rows": {
+   "STREAMER_InitStreamers_": {
+    "status": "STRICT",
+    "bytes": 88,
+    "va": "00439000",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Free_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "00439058",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_GetStreamer_": {
+    "status": "STRICT",
+    "bytes": 52,
+    "va": "00439088",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Init_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "004390bc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_InitRaw_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "004390ec",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_AddSection_": {
+    "status": "STRICT",
+    "bytes": 392,
+    "va": "0043911c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Update_": {
+    "status": "DIFF",
+    "bytes": 432,
+    "va": "004392a4",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Draw2_": {
+    "status": "STRICT",
+    "bytes": 572,
+    "va": "00439454",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "STREAMER_Draw3_": {
+    "status": "STRICT",
+    "bytes": 607,
+    "va": "00439690",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "core20",
+  "tu": "src/main/strikean.c",
+  "stage": "before",
+  "placements": "candidates\\core20\\strikean.placements.json",
+  "test_only": true,
+  "sha256": "a88b211406fcd25dfdab3af17749560bfcf268a9cbbd830ee9561ab88b4351e4",
+  "strict": 0,
+  "rows": {
+   "airstrike_anim_": {
+    "status": "DIFF",
+    "bytes": 1156,
+    "va": "004398f0",
+    "residue": "SHAPE",
+    "data_errors": {
+     "CONST": "airstrike_camera_ has no HIGHLOW at 00439e92"
+    },
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "airstrike_camera_": {
+    "status": "DIFF",
+    "bytes": 653,
+    "va": "00439d70",
+    "residue": "SHAPE",
+    "data_errors": {
+     "CONST": "airstrike_camera_ has no HIGHLOW at 00439e92"
+    },
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "core20",
+  "tu": "src/main/strikean.c",
+  "stage": "stack",
+  "placements": "candidates\\core20\\strikean.placements.json",
+  "test_only": true,
+  "sha256": "12cdaa981d5aea4a391a676fc58823dbce70553f128112d9e88463ad56e3ccee",
+  "strict": 0,
+  "rows": {
+   "airstrike_anim_": {
+    "status": "DIFF",
+    "bytes": 1152,
+    "va": "004398f0",
+    "residue": "STACK-SLOTS",
+    "data_errors": {
+     "CONST": "airstrike_camera_ has no HIGHLOW at 00439e92",
+     "_DATA": "whole segment proof failed"
+    },
+    "unresolved_bytes": 32,
+    "changes": 7
+   },
+   "airstrike_camera_": {
+    "status": "DIFF",
+    "bytes": 653,
+    "va": "00439d70",
+    "residue": "SHAPE",
+    "data_errors": {
+     "CONST": "airstrike_camera_ has no HIGHLOW at 00439e92",
+     "_DATA": "whole segment proof failed"
+    },
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "prdb",
+  "tu": "src/main/endlev.c",
+  "stage": "before",
+  "placements": "D:\\Prog\\mdk_recon\\build\\ss\\endlev.json",
+  "test_only": true,
+  "sha256": "90ef205cbda50cae92ce655b667d8b9262916f88cfe7cc82d9d79c2f2ea13c19",
+  "strict": 9,
+  "rows": {
+   "ENDLEV_Init_": {
+    "status": "DIFF",
+    "bytes": 680,
+    "va": "0040a9e0",
+    "residue": "SHAPE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_finit_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "0040ac8c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_SortPolyIn_": {
+    "status": "STRICT",
+    "bytes": 212,
+    "va": "0040acc8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_Run_": {
+    "status": "STRICT",
+    "bytes": 256,
+    "va": "0040ad9c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_ActivatePolygon_": {
+    "status": "STRICT",
+    "bytes": 256,
+    "va": "0040ae9c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "splitPoly_": {
+    "status": "DIFF",
+    "bytes": 668,
+    "va": "0040af9c",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "delayPoly_": {
+    "status": "DIFF",
+    "bytes": 72,
+    "va": "0040b238",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "movePoly_": {
+    "status": "STRICT",
+    "bytes": 168,
+    "va": "0040b280",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "centrePoly_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "0040b328",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "rotatePoly_": {
+    "status": "STRICT",
+    "bytes": 104,
+    "va": "0040b364",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "tumblePoly_": {
+    "status": "STRICT",
+    "bytes": 108,
+    "va": "0040b3cc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_PlacePolys_": {
+    "status": "DIFF",
+    "bytes": 172,
+    "va": "0040b438",
+    "residue": "HELD",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_DrawPoly_": {
+    "status": "STRICT",
+    "bytes": 112,
+    "va": "0040b4e8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_HandleDamp_": {
+    "status": "DIFF",
+    "bytes": 657,
+    "va": "0040b558",
+    "residue": "STACK-SLOTS",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 14
+   }
+  }
+ },
+ {
+  "lane": "prdb",
+  "tu": "src/main/endlev.c",
+  "stage": "patched",
+  "placements": "D:\\Prog\\mdk_recon\\build\\ss\\endlev.json",
+  "test_only": true,
+  "sha256": "1e5f19017da0090fda3e3857c16be8129fb5cca4fce8e7a1c2fe73f827f931d8",
+  "strict": 10,
+  "rows": {
+   "ENDLEV_Init_": {
+    "status": "DIFF",
+    "bytes": 680,
+    "va": "0040a9e0",
+    "residue": "SHAPE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_finit_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "0040ac8c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_SortPolyIn_": {
+    "status": "STRICT",
+    "bytes": 212,
+    "va": "0040acc8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_Run_": {
+    "status": "STRICT",
+    "bytes": 256,
+    "va": "0040ad9c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_ActivatePolygon_": {
+    "status": "STRICT",
+    "bytes": 256,
+    "va": "0040ae9c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "splitPoly_": {
+    "status": "DIFF",
+    "bytes": 668,
+    "va": "0040af9c",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "delayPoly_": {
+    "status": "DIFF",
+    "bytes": 72,
+    "va": "0040b238",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "movePoly_": {
+    "status": "STRICT",
+    "bytes": 168,
+    "va": "0040b280",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "centrePoly_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "0040b328",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "rotatePoly_": {
+    "status": "STRICT",
+    "bytes": 104,
+    "va": "0040b364",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "tumblePoly_": {
+    "status": "STRICT",
+    "bytes": 108,
+    "va": "0040b3cc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_PlacePolys_": {
+    "status": "DIFF",
+    "bytes": 172,
+    "va": "0040b438",
+    "residue": "HELD",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_DrawPoly_": {
+    "status": "STRICT",
+    "bytes": 112,
+    "va": "0040b4e8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "ENDLEV_HandleDamp_": {
+    "status": "STRICT",
+    "bytes": 657,
+    "va": "0040b558",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ },
+ {
+  "lane": "psnd",
+  "tu": "src/main/3d_sound.c",
+  "stage": "before",
+  "placements": "candidates\\psnd\\placements.json",
+  "test_only": true,
+  "sha256": "22a3025fb8d0153aae1a298552b63ce55562b424fe1f0e9a63e2fe0c467136f3",
+  "strict": 30,
+  "rows": {
+   "SOUND_Init_": {
+    "status": "STRICT",
+    "bytes": 220,
+    "va": "00402b40",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_UnInit_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "00402c1c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_SetConicSpace_": {
+    "status": "STRICT",
+    "bytes": 24,
+    "va": "00402c4c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_SetSphereSpace_": {
+    "status": "STRICT",
+    "bytes": 24,
+    "va": "00402c64",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "get_config_vol_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00402c7c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_ReleaseDup_": {
+    "status": "STRICT",
+    "bytes": 76,
+    "va": "00402cb8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_StopDup_": {
+    "status": "STRICT",
+    "bytes": 88,
+    "va": "00402d04",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_stop_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00402d5c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_is_playing_": {
+    "status": "STRICT",
+    "bytes": 24,
+    "va": "00402d98",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_play_3d_": {
+    "status": "STRICT",
+    "bytes": 296,
+    "va": "00402db0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_restart_3d_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "00402ed8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_play_2d_": {
+    "status": "STRICT",
+    "bytes": 208,
+    "va": "00402f08",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_play_2d_ex_": {
+    "status": "STRICT",
+    "bytes": 44,
+    "va": "00402fd8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_play_2d_freq_": {
+    "status": "STRICT",
+    "bytes": 200,
+    "va": "00403004",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_play_2d_freq_ex_": {
+    "status": "STRICT",
+    "bytes": 72,
+    "va": "004030cc",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_NewVolume_": {
+    "status": "STRICT",
+    "bytes": 76,
+    "va": "00403114",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_Pause_": {
+    "status": "STRICT",
+    "bytes": 60,
+    "va": "00403160",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_PauseEffects_": {
+    "status": "STRICT",
+    "bytes": 68,
+    "va": "0040319c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_Resume_": {
+    "status": "STRICT",
+    "bytes": 64,
+    "va": "004031e0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_Silence_": {
+    "status": "STRICT",
+    "bytes": 52,
+    "va": "00403220",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_GetSound_": {
+    "status": "STRICT",
+    "bytes": 84,
+    "va": "00403254",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_find_voice_": {
+    "status": "STRICT",
+    "bytes": 64,
+    "va": "004032a8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_SetVolume_": {
+    "status": "STRICT",
+    "bytes": 52,
+    "va": "004032e8",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_FinishedCallback_": {
+    "status": "STRICT",
+    "bytes": 44,
+    "va": "0040331c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_Process_": {
+    "status": "STRICT",
+    "bytes": 308,
+    "va": "00403348",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_ProcessSound_": {
+    "status": "STRICT",
+    "bytes": 724,
+    "va": "0040347c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_ProcessConicSound_": {
+    "status": "DIFF",
+    "bytes": 812,
+    "va": "00403750",
+    "residue": "SAME-SIZE",
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "snd_load_": {
+    "status": "STRICT",
+    "bytes": 324,
+    "va": "00403a7c",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_Free_": {
+    "status": "STRICT",
+    "bytes": 84,
+    "va": "00403bc0",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "SOUND_FreeAll_": {
+    "status": "STRICT",
+    "bytes": 36,
+    "va": "00403c14",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   },
+   "sound_find_": {
+    "status": "STRICT",
+    "bytes": 48,
+    "va": "00403c38",
+    "residue": null,
+    "data_errors": null,
+    "unresolved_bytes": 0,
+    "changes": 0
+   }
+  }
+ }
+]

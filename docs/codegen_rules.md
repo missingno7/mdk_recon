@@ -35,3 +35,15 @@ isolated. Source: pilot lane reports `candidates/<lane>/REPORT.md` (2026-12-12).
   frame size/EBP offsets differ. Needs an allocator trace, not more declaration sweeps.
 - Register choice in loops with induction variables (prdb 0040A9E0, palloc CHUNK_GetBlit).
 - BSS/_DATA/CONST item order within a TU (research/datalayout in progress).
+
+## Stack homes and frame size (WCC386 11.0; research/stackslots, verified by compiler tracing)
+- Frame/home layout is decided by a rough sort (conflict savings, descending; ties unbroken) then a home sort
+  (ascending size only — declaration order, type, loop count and first use do NOT enter the comparator), both via
+  a gapped exchange sort; slots are reused newest-first when live intervals are disjoint; each new slot adds
+  (size+3)&~3. So displacement residue is changed by what temporaries *exist* (names, lifetimes, single-use
+  drops), not by reordering declarations alone.
+- Moves that worked naturally: grouping two related floats into a small struct (split fields share an ID: +4 field
+  placed above +0); `0` vs `0.0` in a float comparison adds/removes a temporary; distinct loop counters vs reuse.
+- Diagnose with `python -B research/stackslots/trace.py <tu.c> --as-name <dir>/<file>.c --out build/<lane>/tr1`
+  then `predict.py build/<lane>/tr1/trace.json` (compares traced homes and frame; read research/stackslots/REPORT.md).
+- Never add dummy locals to steer homes. If the needed request set is not reachable by natural C, record it.

@@ -70,3 +70,14 @@ TU(s) and extents; per function: VA, name (+ provenance: original/label/new), re
 fixture bindings / RELOC_NORMALIZED / DIFF with residue description); fixture bindings needed; new Watcom 11.0
 codegen facts with evidence (trigger → effect, a minimal example); boundary or inventory doubts; what you tried
 for each non-STRICT function; next steps.
+
+## Register/stack-slot residue (new)
+Before more permutation, trace the allocator: see docs/codegen_rules.md "Stack homes and frame size" and
+research/stackslots/REPORT.md ("How to trace a lane"). Report the trace evidence with any residue you leave.
+
+## Mac PowerPC names (new, strongest name source)
+`research/mac/pc_names.csv` maps 804 PC functions to original Mac 1.0.1 names with C++ argument types
+(643 high confidence; validated by recovering 332/339 PS1 crosswalk names blind), `research/mac/types.csv` and
+`pc_types.csv` give struct names. Prefer high-confidence Mac names (with PS1 agreement best) for functions you
+write; record the DB name you replace in your report (the integrator renames in the DB). Mac argument types
+(e.g. `alien_data *`, `bsp_object *`, `Point3D *`) are evidence for prototypes, not for PC field layouts.

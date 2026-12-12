@@ -1,0 +1,21 @@
+lane,model,effort,cost_index,lane_strict_bytes,lane_bytes,index_per_strict_byte,note
+core01,gpt-6.3-astra,high,6079140,4582,6470,1327,fixture STRICT
+core04,gpt-6.3-astra,high,5647795,5161,5781,1094,fixture STRICT
+core07,gpt-6.3-astra,high,3562444,2936,3368,1213,fixture STRICT
+core14,gpt-6.3-astra,high,8287825,3990,5789,2077,fixture STRICT
+core05,gpt-6.3-astra,high,7348060,3142,6370,2339,fixture STRICT
+core16,gpt-6.3-astra,high,9364459,4693,6000,1995,fixture STRICT
+core19,gpt-6.3-astra,high,8154325,6059,7111,1346,fixture STRICT
+core20,gpt-6.3-astra,high,8071143,2692,4500,2998,fixture STRICT (approx lane bytes)
+core09,gpt-6.3-astra,high,3739697,2650,2890,1411,placement STRICT
+core10,gpt-6.3-astra,high,4154163,2832,2832,1467,dry-run STRICT
+core13,gpt-6.3-astra,high,4345251,4271,4299,1017,dry-run STRICT
+core11,gpt-6.3-astra,high,4447118,172,4081,25855,verifier-blocked (_DATA recursive proof); 3909 RN
+core02,gpt-6.3-astra,high,5083461,2765,2845,1839,dry-run STRICT
+core08,gpt-6.3-astra,high,5507750,1222,2142,4507,dry-run STRICT
+core06,gpt-6.3-astra,high,6655914,5526,5526,1204,dry-run STRICT full TU
+movie01,gpt-6.2-sol,high,1267994,0,7584,n/a,0 STRICT: code is MSVC 4.2 /O2 /G4 (not Watcom); 49 bodies equal under MSVC with reloc fields substituted (diagnostic); needs COFF/MSVC profile in gate
+core21,gpt-6.3-astra,high,7315379,220,6060,33252,dry-run STRICT; 4216 RN blocked by 19 incoming reloc sites from 2 DIFF peers
+platform01,gpt-6.2-sol,high,2053435,666,5850,3083,dry-run STRICT; 11 try STRICT, 15 RN, 16 DIFF
+render01,gpt-6.2-sol,high,2118685,2207,4772,960,dry-run STRICT; full draw_scan and fade TUs
+core17,gpt-6.3-astra,high,12079408,3781,6277,3195,dry-run STRICT (completion of main.c, gifread.c)

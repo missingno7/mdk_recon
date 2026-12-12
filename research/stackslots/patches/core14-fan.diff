@@ -1,0 +1,93 @@
+--- a/candidates/core14/fan.c
++++ b/candidates/core14/fan.c
+@@ -161,7 +161,7 @@
+ 
+ int FAN_CheckFan(FAN *me, Point3D *pos, Point3D *vel, int checktype)
+ {
+-    float dist, speed;
++    struct { float dist, speed; } motion;
+     static int speeddir = 1;
+     if (!(me->affectflags & checktype) ||
+         pos->x < me->area.min.x || pos->x > me->area.max.x ||
+@@ -169,31 +169,31 @@
+         pos->z < me->area.min.z || pos->z > me->area.max.z + 5.0)
+         return 0;
+     if (!me->direction)
+-        dist = (pos->z - me->area.min.z) / (me->area.max.z - me->area.min.z);
++        motion.dist = (pos->z - me->area.min.z) / (me->area.max.z - me->area.min.z);
+     else
+-        dist = 1;
++        motion.dist = 1;
+     switch (me->fadetype) {
+-    case 1: dist = 1.0 - dist * dist; break;
+-    case 4: dist = 1.0 - dist * dist * dist; break;
++    case 1: motion.dist = 1.0 - motion.dist * motion.dist; break;
++    case 4: motion.dist = 1.0 - motion.dist * motion.dist * motion.dist; break;
+     case 2:
+-        dist = 1.0 - dist;
+-        dist *= dist;
++        motion.dist = 1.0 - motion.dist;
++        motion.dist *= motion.dist;
+         break;
+     case 5:
+-        dist = 1.0 - dist;
+-        dist = dist * dist * dist;
++        motion.dist = 1.0 - motion.dist;
++        motion.dist = motion.dist * motion.dist * motion.dist;
+         break;
+-    case 3: dist = 1.0 - dist; break;
++    case 3: motion.dist = 1.0 - motion.dist; break;
+     case 6:
+         if (me->area.max.z - pos->z >= 5.0)
+-            dist = 1;
++            motion.dist = 1;
+         else
+-            dist = 1.0 - (pos->z - (me->area.max.z - 5.0)) * 0.2;
++            motion.dist = 1.0 - (pos->z - (me->area.max.z - 5.0)) * 0.2;
+         break;
+     case 0:
+-    default: dist = 1; break;
+-    }
+-    speed = me->strength * dist;
++    default: motion.dist = 1; break;
++    }
++    motion.speed = me->strength * motion.dist;
+     if (me->fadetype == 6) {
+         if (me->area.max.z - pos->z < 2) {
+             if (speeddir) {
+@@ -205,16 +205,16 @@
+                 if (wobble < -2)
+                     speeddir = !speeddir;
+             }
+-            speed += wobble;
+-        }
+-        if (vel->z > speed)
+-            vel->z = vel->z * 0.5 + speed * 0.5;
+-    } else if (dist < 0)
+-        speed = -64;
+-    if (vel->z < speed) {
+-        vel->z += (speed + 64.0) * g_frame_dt;
+-        if (vel->z > speed)
+-            vel->z = speed;
++            motion.speed += wobble;
++        }
++        if (vel->z > motion.speed)
++            vel->z = vel->z * 0.5 + motion.speed * 0.5;
++    } else if (motion.dist < 0)
++        motion.speed = -64;
++    if (vel->z < motion.speed) {
++        vel->z += (motion.speed + 64.0) * g_frame_dt;
++        if (vel->z > motion.speed)
++            vel->z = motion.speed;
+     }
+     return 1;
+ }
+@@ -337,7 +337,7 @@
+     for (me = (FAN *)arena->fans; me; me = me->next) {
+         if (me->targetstr != me->strength) {
+             float newstr = me->strength + me->strchangespeed * g_frame_dt;
+-            if ((me->strength - me->targetstr) * (newstr - me->targetstr) <= 0) {
++            if ((me->strength - me->targetstr) * (newstr - me->targetstr) <= 0.0) {
+                 me->strchangespeed = 0;
+                 me->strength = me->targetstr;
+             } else

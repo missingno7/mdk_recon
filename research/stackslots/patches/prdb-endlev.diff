@@ -1,0 +1,33 @@
+--- a/candidates/prdb/endlev.c
++++ b/candidates/prdb/endlev.c
+@@ -445,19 +445,22 @@
+ 
+ void ENDLEV_HandleDamp(void)
+ {
+-    int i, tx, ty, flash;
+-    float x, y, c, rise, accel, s;
++    float x, y;
++    float rise, accel;
++    int i, flash;
++    struct { int x, y; } target;
++    float s, c;
+ 
+     readAxes();
+-    tx = inputX * 236 + 300;
+-    ty = 270;
++    target.x = inputX * 236 + 300;
++    target.y = 270;
+     if (inputY > 0)
+-        ty = inputY * 106 + 270;
++        target.y = inputY * 106 + 270;
+     else if (inputY < 0)
+-        ty = inputY * 206 + 270;
++        target.y = inputY * 206 + 270;
+     for (i = 0; i < g_timing.g_frame_ticks; i++) {
+-        cursor.cursorX = (7 * cursor.cursorX + tx) >> 3;
+-        cursor.cursorY = (7 * cursor.cursorY + ty) >> 3;
++        cursor.cursorX = (7 * cursor.cursorX + target.x) >> 3;
++        cursor.cursorY = (7 * cursor.cursorY + target.y) >> 3;
+     }
+     if (movement_or_cursor < 2.5)
+         movement_or_cursor += endlev.angvel_accel * g_timing.g_frame_dt_ticks;

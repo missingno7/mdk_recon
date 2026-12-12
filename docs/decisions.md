@@ -48,3 +48,27 @@ must be recorded here with justification and review.
 - 2026-12-12 D11: Shared headers live in `src/include/`. Prefer original header names known from the PS1 build
   (MDK.H, CHUNKS.H, TRAVERSE.H, CONTROL.H, DRAWTRI.H, 3D_SND2.H, STREAM.H → lower case) when contents correspond;
   types only once across the codebase; per-TU static declarations stay in the TU.
+- 2026-12-12 D12 (owner): Models — gpt-6.3-astra for hard reasoning, infrastructure and integration; gpt-6.2-sol
+  / gpt-6.1-sol allowed as fallback and for token-efficient matching lanes; gpt-6-luna for mechanical tasks.
+  Trial: wave-2 lanes platform01, render01, movie01 on gpt-6.2-sol high vs astra lanes; compare STRICT yield per
+  lane and token cost before choosing the default for scaling.
+- 2026-12-12 D13 (owner request): Tiered model routing with cost-per-match feedback. Supersedes the trial part
+  of D12.
+  - Metric: cost index per newly STRICT byte (`research/efficiency/tokens.py`; cached input 0.1, output 8.0,
+    model weights astra 4, sol 1, luna 0.25 (assumed, calibrate)). Measured per lane and per escalation, recorded
+    in `research/efficiency/lanes.csv`. Judge each tier by its *marginal* cost per STRICT byte against the rolling
+    median of the current phase (last ~10 lanes), not by fixed thresholds: matching gets harder over time, so the
+    baseline moves with it.
+  - Tier 0, luna: mechanical work with a checkable output: replaying dry runs and receipts, binding-witness
+    tables, header deduplication diffs, applying reviewed patches, extraction/crosswalk tables, report mining.
+  - Tier 1, sol high: first pass on each matching lane (whole TUs).
+  - Tier 2, astra high: escalation of what Tier 1 left, resuming from its candidate files and attempt log (never
+    from scratch); plus infrastructure, integration, and research on systemic blockers.
+  - Routing of residue (by `tools/parked.py` class): verifier/binding/boundary limits → central infra fix, not
+    escalation; register/stack homes → astra with allocator tracing; shape/size mismatches → astra; plain
+    RELOC_NORMALIZED with known targets → integration/luna.
+  - Escalate a lane when Tier 1 leaves ≥ ~15% of its bytes unmatched with non-infra causes. Stop or park
+    when a tier's marginal cost per STRICT byte exceeds ~3× the rolling median, or two consecutive rounds yield
+    nothing; the residue is recorded and revisited only after new evidence or tools.
+  - Promote sol to default for escalation, or astra to default for first passes, if the measured marginal cost
+    ratios say so; re-evaluate after each wave.
