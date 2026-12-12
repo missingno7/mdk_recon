@@ -32,3 +32,6 @@ patch level. Whether GOG altered the executables is open (docs/questions.md).
 - `D:\Prog\cyberstorm_recon` @ bb477ed — Watcom 10.6 Win32 PE (closest target); tools ported to `tools/`.
 - `D:\Prog\rayman_recon` — Watcom 10.6 DOS PMODE/W; `docs/watcom_playbook.md` lineage.
 - `D:\Prog\ai_decomp` — matching-decompilation skill (methodology).
+
+## Repository
+- Remote `origin` = https://github.com/missingno7/mdk_recon (private), branch `main`. The supervisor pushes verified commits; workers never commit or push. Assets, extracted/, refs/, build/ and candidates/ stay untracked (.gitignore).
