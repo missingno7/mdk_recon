@@ -1,0 +1,56 @@
+# Worker brief: matching MDK functions
+
+You reconstruct C source that Watcom C 11.0 (`wcc386`, profile `base` = `-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi`)
+compiles to the exact bytes of `MDKD3D.EXE` (primary oracle). Read `docs/verification.md` (proof rules) first.
+You own only the lane assigned to you.
+
+## Rules
+- Write only in `candidates/<lane>/` and `build/<lane>/`. Never edit `src/`, `tools/`, `config/`, `docs/`,
+  `research/`, `recovery.json`; never commit; never run `promote.py --publish`; never touch `assets/`.
+- Genuine source only: no inline asm, `_emit`, `#pragma aux` code bytes, byte arrays standing in for code, copied
+  machine code, fabricated padding. Readable C with real types, structs, control flow.
+- Only STRICT counts. RELOC_NORMALIZED (bytes equal except unbound relocation fields) is reported separately and
+  is a valid intermediate result. Never claim STRICT for anything the tools did not print as STRICT.
+- Stop a hypothesis family after ~8 tries without new evidence; record what you tried and why it failed.
+- Do not start long-running or background processes.
+
+## Evidence sources (use all of them)
+- `python tools/show.py VA` disassembly with relocations; `python tools/xref.py VA` callers/callees/data/strings/
+  `..\mdksrc\` path references; `python tools/tumap.py` path-string TU anchors.
+- `config/functions.json` canonical inventory (kinds: function, runtime-library, asm-candidate, import thunk...).
+  Function boundaries are canonical. If you believe one is wrong, report it with evidence; do not work around it.
+- `config/symbols.json` working labels (status `label`, from mdk-godot/mdk-sdl; reconstructed, not original).
+  Before naming a callee/global, check whether it already has a label; use it.
+- ORIGINAL names/types: `research/ps1/functions.json`, `globals.json`, `types.json`, `types_render.h` (PS1 port
+  debug symbols; C++ files `C:\psx\mdk\X.CPP` that correspond to PC `..\mdksrc\{main,share}\x.c`; names are
+  C++-mangled, e.g. `tcmd_alien__FP10alien_data` = `tcmd_alien(alien_data *)`; PC is C so use the base name).
+  PS1 struct layouts differ from PC in places (verify offsets against the PC code). `research/crosswalk/` (when
+  present) maps PS1 names to PC addresses — prefer its high-confidence rows.
+- Unoptimized Aug-1996 DOS demo: `research/demo/correspondence.csv` (demo VA ↔ MDKD3D VA), `MDKDEMO.asm.txt`
+  (its disassembly) — shows statement order, locals, expression grouping without optimization; `lines.csv`.
+- Assert/diagnostic calls carry `__FILE__` (`..\mdksrc\dir\file.c`) and `__LINE__`: compile with
+  `--tu src/<dir>/<file>.c` and keep such calls on their original line numbers (the line is an immediate).
+- `docs/watcom_playbook_cyberstorm.md`: symptom → what-to-try table from two Watcom projects (Rayman was C with
+  `-oaxt -5r`, very close to this target). Rows are hypotheses here.
+- Secondary oracles MDK95.EXE and MDK3DFX.EXE contain most of the same code at other addresses: a function that
+  is STRICT in D3D is usually present there too (useful corroboration, report it if you check).
+
+## Loop
+1. Determine your TU: functions in address order between the boundaries you were given; use path strings,
+   alignment/fill between objects, data references, and the H-LINKORDER hypothesis (objects appear to be linked
+   in roughly alphabetical order of file name). One original object = one file; function order = address order.
+2. Write the whole TU into `candidates/<lane>/<file>.c` (shared declarations in `candidates/<lane>/*.h`).
+3. `python tools/try.py candidates/<lane>/<file>.c --tu src/<dir>/<file>.c [--at name_=VA] --diff` — compile +
+   compare + aligned instruction diff. Watcom register-convention C names get a trailing underscore
+   (`foo` → public `foo_`). `--find` searches placement for functions you cannot place by address.
+   For calls/data whose binding is not yet accepted, you may supply an UNPROVEN fixture DB with
+   `--test-symbols candidates/<lane>/bindings.json` (schema as config/symbols.json) to show STRICT-conditional
+   results; list every such binding in your report with its evidence.
+4. `python tools/promote.py candidates/<lane>/<file>.c --tu src/<dir>/<file>.c [--at ...]` (dry run) at the end;
+   include its output in the report.
+
+## Report (`candidates/<lane>/REPORT.md` + final message)
+TU(s) and extents; per function: VA, name (+ provenance: original/label/new), result (STRICT / STRICT with
+fixture bindings / RELOC_NORMALIZED / DIFF with residue description); fixture bindings needed; new Watcom 11.0
+codegen facts with evidence (trigger → effect, a minimal example); boundary or inventory doubts; what you tried
+for each non-STRICT function; next steps.
