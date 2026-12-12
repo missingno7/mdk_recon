@@ -1,0 +1,43 @@
+# Working contract (mdk_recon)
+
+Goal: readable C source (plus genuine assembly modules where the original was assembly) for MDK (Shiny
+Entertainment, 1997) that the original Watcom toolchain compiles back to the original bytes of the primary
+oracle. Proof is strict and per function first, then per object (TU), later per section and image.
+
+## Hard rules
+- `assets/` holds the original files. Read-only: never modify, patch, move or run them. Their hashes are in
+  `config/asset_hashes.json`. Derived copies go to `extracted/` (regenerable, never committed).
+- `refs/external/` holds third-party checkouts (mdk-godot, mdk-sdl, mdk-recomp). Read-only evidence; their
+  names are reconstructed labels unless the evidence says they come from original symbols.
+- Never derive expected bytes from a candidate. No inline asm, `_emit`, byte arrays or `#pragma aux` code bytes
+  standing in for compiled C. Hand-written assembly is legitimate only for modules with evidence they were
+  assembly in the original.
+- Keep these result classes separate, always: STRICT (every byte of the extent equal, relocations resolved to
+  the right targets), RELOC_NORMALIZED (equal after masking relocation fields, targets unproven), EQUIVALENT
+  (behaviourally equivalent, bytes differ), UNRESOLVED. Only STRICT counts as matched.
+- Function boundaries, the function inventory and the verifier are canonical inputs. Changing them to improve a
+  number is forbidden; a correction needs a written justification in `docs/decisions.md` and a review.
+- Record negative results and unsuccessful experiments (`docs/` and `research/<topic>/`), not just successes.
+- Use short scratch paths for Watcom (the 10.6 NT loader crashes on long paths).
+
+## Layout
+- `config/` pins: asset hashes, oracles, toolchain, symbol database.
+- `tools/` the only project tools (Python 3, run from repo root).
+- `src/<dir>/<file>.c` one file per original TU, named after the embedded `..\mdksrc\<dir>\<file>.c` path.
+- `research/<topic>/` research outputs (reports + machine-readable data). One owner per topic directory.
+- `docs/` project knowledge base: status, findings, decisions, references, open questions.
+- `build/`, `candidates/`, `extracted/`, `refs/` scratch or derived; not committed.
+
+## Roles
+The supervisor session is the single integrator: it owns `config/`, `docs/`, accepted state, commits and
+publication. Workers get a disjoint directory (`research/<topic>/`, `build/<lane>/`, `candidates/<lane>/`, or
+explicitly named tool files), and report results; they do not edit files outside their assignment, do not
+commit, and never leave background processes running.
+
+## Toolchains available locally
+`C:\tools\watcom-{9.5a-nt,9.5b,9.5c-nt,10.0,10.0a,10.5,10.5-pck,10.6,11.0}`, `C:\tools\openwatcom-1.4`,
+`C:\tools\tasm-*`, `C:\tools\masm-*`, `C:\tools\dx5sdk` etc., Ghidra `C:\tools\ghidra_12.1_PUBLIC` (headless:
+`support\analyzeHeadless.bat`), capstone in Python. See `C:\tools\CATALOG.md`. Do not modify `C:\tools`.
+
+Sibling project with the closest target (Watcom 10.6, Win32 PE, WLINK 2.18): `D:\Prog\cyberstorm_recon`
+(read-only; its `tools/` and `docs/watcom_playbook.md`, `docs/verification.md` are the reference design).
