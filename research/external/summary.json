@@ -1,0 +1,298 @@
+{
+  "revisions": {
+    "godot": "d6ce122f263dc76b3327575a3480b5a885c93a86",
+    "sdl": "367cc6fcddf34de3195a0ece71a010deb06820fd",
+    "recomp": "bef8ed8845d2e3b925657655a7ce217707b4a9e4"
+  },
+  "images": {
+    "MDKD3D.EXE": {
+      "sha256": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+      "bytes": 671232,
+      "timestamp": "0x33b7f0d7",
+      "image_base": "0x400000",
+      "sections": {
+        "AUTO": [
+          "0x401000",
+          578560,
+          0
+        ],
+        ".idata": [
+          "0x48f000",
+          3584,
+          0
+        ],
+        "DGROUP": [
+          "0x490000",
+          48640,
+          0
+        ],
+        ".bss": [
+          "0x49c000",
+          1043968,
+          0
+        ],
+        ".reloc": [
+          "0x59b000",
+          39424,
+          0
+        ]
+      }
+    },
+    "MDK95.EXE": {
+      "sha256": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+      "bytes": 684544,
+      "timestamp": "0x33960282",
+      "image_base": "0x400000",
+      "sections": {
+        "AUTO": [
+          "0x401000",
+          594432,
+          0
+        ],
+        ".idata": [
+          "0x493000",
+          3584,
+          0
+        ],
+        "DGROUP": [
+          "0x494000",
+          43520,
+          0
+        ],
+        ".bss": [
+          "0x49f000",
+          727040,
+          0
+        ],
+        ".reloc": [
+          "0x551000",
+          41984,
+          0
+        ]
+      }
+    },
+    "MDK3DFX.EXE": {
+      "sha256": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d",
+      "bytes": 646144,
+      "timestamp": "0x33960619",
+      "image_base": "0x400000",
+      "sections": {
+        "AUTO": [
+          "0x401000",
+          559616,
+          0
+        ],
+        ".idata": [
+          "0x48a000",
+          4096,
+          0
+        ],
+        "DGROUP": [
+          "0x48b000",
+          43520,
+          0
+        ],
+        ".bss": [
+          "0x496000",
+          779776,
+          0
+        ],
+        ".reloc": [
+          "0x555000",
+          37888,
+          0
+        ]
+      }
+    }
+  },
+  "opcodes": {
+    "sdl_count": 251,
+    "sdl_same": 251,
+    "mnemonics": 251,
+    "distinct_split_targets": 250,
+    "default_slots": [
+      7,
+      30,
+      141
+    ]
+  },
+  "samples": {
+    "godot": {
+      "MDKD3D.EXE": {
+        "n": 95,
+        "plausible": 95,
+        "incoming": 92,
+        "both": 92,
+        "frame": 90
+      },
+      "MDK95.EXE": {
+        "n": 95,
+        "plausible": 0,
+        "incoming": 0,
+        "both": 0,
+        "frame": 0
+      },
+      "MDK3DFX.EXE": {
+        "n": 95,
+        "plausible": 6,
+        "incoming": 5,
+        "both": 5,
+        "frame": 6
+      }
+    },
+    "sdl": {
+      "MDKD3D.EXE": {
+        "n": 47,
+        "plausible": 47,
+        "incoming": 45,
+        "both": 45,
+        "frame": 46
+      },
+      "MDK95.EXE": {
+        "n": 47,
+        "plausible": 0,
+        "incoming": 0,
+        "both": 0,
+        "frame": 0
+      },
+      "MDK3DFX.EXE": {
+        "n": 47,
+        "plausible": 1,
+        "incoming": 1,
+        "both": 1,
+        "frame": 1
+      }
+    },
+    "recomp": {
+      "MDKD3D.EXE": {
+        "n": 1146,
+        "plausible": 0,
+        "incoming": 0,
+        "both": 0,
+        "frame": 0
+      },
+      "MDK95.EXE": {
+        "n": 1146,
+        "plausible": 0,
+        "incoming": 0,
+        "both": 0,
+        "frame": 0
+      },
+      "MDK3DFX.EXE": {
+        "n": 1146,
+        "plausible": 0,
+        "incoming": 0,
+        "both": 0,
+        "frame": 0
+      }
+    }
+  },
+  "godot": {
+    "functions": {
+      "rows": 719,
+      "distinct_va": 682,
+      "named_rows": 278,
+      "named_va": 241
+    },
+    "globals": {
+      "rows": 651,
+      "distinct_va": 626,
+      "named_rows": 263,
+      "named_va": 257
+    },
+    "layouts": 27
+  },
+  "sdl": {
+    "functions": {
+      "rows": 295,
+      "distinct_va": 295,
+      "named_rows": 52,
+      "named_va": 52
+    },
+    "globals": {
+      "rows": 112,
+      "distinct_va": 112,
+      "named_rows": 112,
+      "named_va": 112
+    },
+    "layouts": 12
+  },
+  "ps1": {
+    "track_sha256": "4e1cf30558bafd378a8460f7a957dd14a4ded149417dfb264527fcef66ce6eb1",
+    "track_bytes": 107716896,
+    "boot": "SCPS_100.52",
+    "boot_bytes": 876544,
+    "boot_sha256": "a7355b4563998c188cc2070877dbfc57869cc1d83faf942975c68a2ad543b844",
+    "entry": "0x8008ff98",
+    "load": "0x80010000",
+    "text_bytes": "0xd5800",
+    "sym_bytes": 6339501,
+    "sym_sha256": "a2285af7b11fe2ab68251a3abe9c56af5cfb48c1b79980c21af7ef176df1b935",
+    "sym_magic": "4d4e440100000000",
+    "japan_jal_targets": 1184,
+    "common_jal_or_entry": 17,
+    "eu_declared": {
+      "cue_name": "MDK (Europe) (En,Fr,De,Es,It).cue",
+      "bin_name": "MDK (Europe) (En,Fr,De,Es,It) (Track 01).bin",
+      "track_count": 30,
+      "data_track_size": 108351936,
+      "data_track_md5": "5f2019296a72b979f9c019d85c867705",
+      "data_track_sha1": "c59f5cec719fd43df0ff763b7cc2e9584be4b4fe",
+      "data_track_sha256": "29c584e75668153d48874efa2759e404374d2b48fc694b8ce4240755cb67a253",
+      "data_track_crc32": "3b9c4744",
+      "boot_exe": "SLES_005.99",
+      "serial": "SLES-00599",
+      "serial_exe": "SLES_005.99",
+      "volume_id": "",
+      "display_name": "MDK",
+      "load_address": "0x80010000",
+      "entry_pc": "0x800933D4",
+      "text_size": "0x000B4000",
+      "stack_base": "0x801FFFF0",
+      "require_cue": true,
+      "required_disc_fp": "0253f7e0a633ea2b4b6d84a741cce395c9caaad9e7c837f2844ee0e9c6178cc5",
+      "boot_exe_sha256": "d80358840ef1e5b8e2b5d7ef775af9f10c52c31fc497898fd8d9bbf94468a181",
+      "seed_count": 1146,
+      "warnings": [],
+      "notes": [
+        "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+        "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+        "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+      ]
+    },
+    "eu_unique": 1146
+  },
+  "recomp": {
+    "functions": {
+      "rows": 1146,
+      "distinct_va": 1146,
+      "named_rows": 1,
+      "named_va": 1
+    },
+    "globals": {
+      "rows": 0,
+      "distinct_va": 0,
+      "named_rows": 0,
+      "named_va": 0
+    },
+    "layouts": 0
+  },
+  "checks": {
+    "string_hits": {
+      "MDKD3D.EXE": 13,
+      "MDK95.EXE": 0,
+      "MDK3DFX.EXE": 0
+    },
+    "operand_hits": {
+      "MDKD3D.EXE": 7,
+      "MDK95.EXE": 0,
+      "MDK3DFX.EXE": 0
+    },
+    "call_sites": 12
+  },
+  "claims": {
+    "contradicted": 5,
+    "verified": 21,
+    "unverified": 9
+  }
+}

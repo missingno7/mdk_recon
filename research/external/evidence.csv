@@ -1,0 +1,981 @@
+exe,va,bytes,instruction,operands
+MDKD3D.EXE,0x004794dd,52,push,edx
+MDKD3D.EXE,0x004794de,e8f0ffffff,call,0x4794d3
+MDKD3D.EXE,0x004794e3,85c0,test,"eax, eax"
+MDKD3D.EXE,0x004794e5,7418,je,0x4794ff
+MDKD3D.EXE,0x004794e7,69106d4ec641,imul,"edx, dword ptr [eax], 0x41c64e6d"
+MDKD3D.EXE,0x004794ed,81c239300000,add,"edx, 0x3039"
+MDKD3D.EXE,0x004794f3,8910,mov,"dword ptr [eax], edx"
+MDKD3D.EXE,0x004794f5,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x004794f7,c1e810,shr,"eax, 0x10"
+MDKD3D.EXE,0x004794fa,25ff7f0000,and,"eax, 0x7fff"
+MDKD3D.EXE,0x004794ff,5a,pop,edx
+MDKD3D.EXE,0x00479500,c3,ret,
+MDKD3D.EXE,0x0040595a,baec324900,mov,"edx, 0x4932ec"
+MDKD3D.EXE,0x0040595f,89d8,mov,"eax, ebx"
+MDKD3D.EXE,0x00405961,d805f4324900,fadd,dword ptr [0x4932f4]
+MDKD3D.EXE,0x00405967,8d5e44,lea,"ebx, [esi + 0x44]"
+MDKD3D.EXE,0x0040596a,d95e40,fstp,dword ptr [esi + 0x40]
+MDKD3D.EXE,0x0040596d,e8903e0700,call,0x479802
+MDKD3D.EXE,0x00405972,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0042c960,bfd0564900,mov,"edi, 0x4956d0"
+MDKD3D.EXE,0x0042c965,29c9,sub,"ecx, ecx"
+MDKD3D.EXE,0x0042c967,49,dec,ecx
+MDKD3D.EXE,0x0042c968,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0042c96a,f2ae,repne scasb,"al, byte ptr es:[edi]"
+MDKD3D.EXE,0x0042c96c,f7d1,not,ecx
+MDKD3D.EXE,0x0042c96e,49,dec,ecx
+MDKD3D.EXE,0x0042c96f,8d45e8,lea,"eax, [ebp - 0x18]"
+MDKD3D.EXE,0x0042c972,bad0564900,mov,"edx, 0x4956d0"
+MDKD3D.EXE,0x0042c977,29c8,sub,"eax, ecx"
+MDKD3D.EXE,0x00428cf0,55,push,ebp
+MDKD3D.EXE,0x00428cf1,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00428cf3,e8c4220500,call,0x47afbc
+MDKD3D.EXE,0x00428cf8,89ec,mov,"esp, ebp"
+MDKD3D.EXE,0x00428cfa,5d,pop,ebp
+MDKD3D.EXE,0x00428cfb,c3,ret,
+MDKD3D.EXE,0x00417450,55,push,ebp
+MDKD3D.EXE,0x00417451,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00417453,83ec08,sub,"esp, 8"
+MDKD3D.EXE,0x00417456,d900,fld,dword ptr [eax]
+MDKD3D.EXE,0x00417458,d822,fsub,dword ptr [edx]
+MDKD3D.EXE,0x0041745a,d9c0,fld,st(0)
+MDKD3D.EXE,0x0041745c,d8c9,fmul,st(1)
+MDKD3D.EXE,0x0041745e,d94004,fld,dword ptr [eax + 4]
+MDKD3D.EXE,0x00417461,d86204,fsub,dword ptr [edx + 4]
+MDKD3D.EXE,0x00417464,ddd2,fst,st(2)
+MDKD3D.EXE,0x00417466,d8ca,fmul,st(2)
+MDKD3D.EXE,0x00417468,dec1,faddp,st(1)
+MDKD3D.EXE,0x0041746a,d94008,fld,dword ptr [eax + 8]
+MDKD3D.EXE,0x0041746d,d86208,fsub,dword ptr [edx + 8]
+MDKD3D.EXE,0x00417470,ddd2,fst,st(2)
+MDKD3D.EXE,0x00417472,deca,fmulp,st(2)
+MDKD3D.EXE,0x00417474,dec1,faddp,st(1)
+MDKD3D.EXE,0x00417476,d9c0,fld,st(0)
+MDKD3D.EXE,0x00417478,d9fa,fsqrt,
+MDKD3D.EXE,0x0041747a,ddd9,fstp,st(1)
+MDKD3D.EXE,0x0041747c,89ec,mov,"esp, ebp"
+MDKD3D.EXE,0x0041747e,5d,pop,ebp
+MDKD3D.EXE,0x0041747f,c3,ret,
+MDKD3D.EXE,0x0041ab2c,55,push,ebp
+MDKD3D.EXE,0x0041ab2d,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0041ab2f,53,push,ebx
+MDKD3D.EXE,0x0041ab30,51,push,ecx
+MDKD3D.EXE,0x0041ab31,56,push,esi
+MDKD3D.EXE,0x0041ab32,57,push,edi
+MDKD3D.EXE,0x0041ab33,83ec28,sub,"esp, 0x28"
+MDKD3D.EXE,0x0041ab36,8b7d10,mov,"edi, dword ptr [ebp + 0x10]"
+MDKD3D.EXE,0x0041ab39,8b4d14,mov,"ecx, dword ptr [ebp + 0x14]"
+MDKD3D.EXE,0x0041ab3c,89d6,mov,"esi, edx"
+MDKD3D.EXE,0x0041ab3e,8d500c,lea,"edx, [eax + 0xc]"
+MDKD3D.EXE,0x0041ab41,e80ac9ffff,call,0x417450
+MDKD3D.EXE,0x0041ab46,d955e4,fst,dword ptr [ebp - 0x1c]
+MDKD3D.EXE,0x0041ab49,d81d1c424900,fcomp,dword ptr [0x49421c]
+MDKD3D.EXE,0x0041ab4f,dfe0,fnstsw,ax
+MDKD3D.EXE,0x0041ab51,9e,sahf,
+MDKD3D.EXE,0x0041ab52,7307,jae,0x41ab5b
+MDKD3D.EXE,0x0041ab54,c745e400002041,mov,"dword ptr [ebp - 0x1c], 0x41200000"
+MDKD3D.EXE,0x0041ab5b,89f2,mov,"edx, esi"
+MDKD3D.EXE,0x0041ab5d,89f8,mov,"eax, edi"
+MDKD3D.EXE,0x0041ab5f,e8ecc8ffff,call,0x417450
+MDKD3D.EXE,0x0041ab64,d95dd4,fstp,dword ptr [ebp - 0x2c]
+MDKD3D.EXE,0x004491be,d945a4,fld,dword ptr [ebp - 0x5c]
+MDKD3D.EXE,0x004491c1,83ec04,sub,"esp, 4"
+MDKD3D.EXE,0x004491c4,d91c24,fstp,dword ptr [esp]
+MDKD3D.EXE,0x004491c7,d945a0,fld,dword ptr [ebp - 0x60]
+MDKD3D.EXE,0x004491ca,83ec04,sub,"esp, 4"
+MDKD3D.EXE,0x004491cd,d91c24,fstp,dword ptr [esp]
+MDKD3D.EXE,0x004491d0,8b8578ffffff,mov,"eax, dword ptr [ebp - 0x88]"
+MDKD3D.EXE,0x004491d6,c1e002,shl,"eax, 2"
+MDKD3D.EXE,0x004491d9,db80ef435700,fild,dword ptr [eax + 0x5743ef]
+MDKD3D.EXE,0x004491df,83ec04,sub,"esp, 4"
+MDKD3D.EXE,0x004491e2,d91c24,fstp,dword ptr [esp]
+MDKD3D.EXE,0x004491e5,8b857cffffff,mov,"eax, dword ptr [ebp - 0x84]"
+MDKD3D.EXE,0x004491eb,e8a0480100,call,0x45da90
+MDKD3D.EXE,0x004491f0,898578ffffff,mov,"dword ptr [ebp - 0x88], eax"
+MDKD3D.EXE,0x0045da90,55,push,ebp
+MDKD3D.EXE,0x0045da91,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0045da93,83ec04,sub,"esp, 4"
+MDKD3D.EXE,0x0045da96,83f801,cmp,"eax, 1"
+MDKD3D.EXE,0x0045da99,751a,jne,0x45dab5
+MDKD3D.EXE,0x0045da9b,d94508,fld,dword ptr [ebp + 8]
+MDKD3D.EXE,0x0045da9e,d85d0c,fcomp,dword ptr [ebp + 0xc]
+MDKD3D.EXE,0x0045daa1,dfe0,fnstsw,ax
+MDKD3D.EXE,0x0045daa3,9e,sahf,
+MDKD3D.EXE,0x0045daa4,730b,jae,0x45dab1
+MDKD3D.EXE,0x0045daa6,b801000000,mov,"eax, 1"
+MDKD3D.EXE,0x0045daab,89ec,mov,"esp, ebp"
+MDKD3D.EXE,0x0045daad,5d,pop,ebp
+MDKD3D.EXE,0x0045daae,c20c00,ret,0xc
+MDKD3D.EXE,0x0045dab1,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0045dab3,ebf6,jmp,0x45daab
+MDKD3D.EXE,0x0045dab5,83f802,cmp,"eax, 2"
+MDKD3D.EXE,0x0045dab8,7513,jne,0x45dacd
+MDKD3D.EXE,0x0045daba,d94508,fld,dword ptr [ebp + 8]
+MDKD3D.EXE,0x0045dabd,d85d0c,fcomp,dword ptr [ebp + 0xc]
+MDKD3D.EXE,0x0045dac0,dfe0,fnstsw,ax
+MDKD3D.EXE,0x0045dac2,9e,sahf,
+MDKD3D.EXE,0x0045dac3,77e1,ja,0x45daa6
+MDKD3D.EXE,0x0045dac5,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0045dac7,89ec,mov,"esp, ebp"
+MDKD3D.EXE,0x0045dac9,5d,pop,ebp
+MDKD3D.EXE,0x0045daca,c20c00,ret,0xc
+MDKD3D.EXE,0x0045dacd,83f803,cmp,"eax, 3"
+MDKD3D.EXE,0x0045dad0,751b,jne,0x45daed
+MDKD3D.EXE,0x0045dad2,d94508,fld,dword ptr [ebp + 8]
+MDKD3D.EXE,0x004310cc,55,push,ebp
+MDKD3D.EXE,0x004310cd,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x004310cf,56,push,esi
+MDKD3D.EXE,0x004310d0,57,push,edi
+MDKD3D.EXE,0x004310d1,83ec0c,sub,"esp, 0xc"
+MDKD3D.EXE,0x004310d4,8945f0,mov,"dword ptr [ebp - 0x10], eax"
+MDKD3D.EXE,0x004310d7,8955ec,mov,"dword ptr [ebp - 0x14], edx"
+MDKD3D.EXE,0x004310da,89cf,mov,"edi, ecx"
+MDKD3D.EXE,0x004310dc,31d2,xor,"edx, edx"
+MDKD3D.EXE,0x004310de,8955f4,mov,"dword ptr [ebp - 0xc], edx"
+MDKD3D.EXE,0x004310e1,85c0,test,"eax, eax"
+MDKD3D.EXE,0x004310e3,7e32,jle,0x431117
+MDKD3D.EXE,0x004310e5,89de,mov,"esi, ebx"
+MDKD3D.EXE,0x004310e7,8b55ec,mov,"edx, dword ptr [ebp - 0x14]"
+MDKD3D.EXE,0x004310ea,8b4610,mov,"eax, dword ptr [esi + 0x10]"
+MDKD3D.EXE,0x004310ed,31c9,xor,"ecx, ecx"
+MDKD3D.EXE,0x004310ef,31db,xor,"ebx, ebx"
+MDKD3D.EXE,0x004310f1,668b4e0c,mov,"cx, word ptr [esi + 0xc]"
+MDKD3D.EXE,0x004310f5,668b5e0e,mov,"bx, word ptr [esi + 0xe]"
+MDKD3D.EXE,0x004310f9,01c2,add,"edx, eax"
+MDKD3D.EXE,0x004310fb,89f0,mov,"eax, esi"
+MDKD3D.EXE,0x004310fd,e87a29fdff,call,0x403a7c
+MDKD3D.EXE,0x00431102,85ff,test,"edi, edi"
+MDKD3D.EXE,0x00431104,7518,jne,0x43111e
+MDKD3D.EXE,0x00431106,8b5df4,mov,"ebx, dword ptr [ebp - 0xc]"
+MDKD3D.EXE,0x00431109,8b55f0,mov,"edx, dword ptr [ebp - 0x10]"
+MDKD3D.EXE,0x0043110c,43,inc,ebx
+MDKD3D.EXE,0x0043110d,83c618,add,"esi, 0x18"
+MDKD3D.EXE,0x00431110,895df4,mov,"dword ptr [ebp - 0xc], ebx"
+MDKD3D.EXE,0x00431113,39d3,cmp,"ebx, edx"
+MDKD3D.EXE,0x00431115,7cd0,jl,0x4310e7
+MDKD3D.EXE,0x00403a7c,55,push,ebp
+MDKD3D.EXE,0x00403a7d,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00403a7f,56,push,esi
+MDKD3D.EXE,0x00403a80,57,push,edi
+MDKD3D.EXE,0x00403a81,83ec64,sub,"esp, 0x64"
+MDKD3D.EXE,0x00403a84,89c7,mov,"edi, eax"
+MDKD3D.EXE,0x00403a86,895de4,mov,"dword ptr [ebp - 0x1c], ebx"
+MDKD3D.EXE,0x00403a89,894de8,mov,"dword ptr [ebp - 0x18], ecx"
+MDKD3D.EXE,0x00403a8c,f605581b4d0001,test,"byte ptr [0x4d1b58], 1"
+MDKD3D.EXE,0x00403a93,7509,jne,0x403a9e
+MDKD3D.EXE,0x00403a95,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x00403a97,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x00403a9a,5f,pop,edi
+MDKD3D.EXE,0x00403a9b,5e,pop,esi
+MDKD3D.EXE,0x00403a9c,5d,pop,ebp
+MDKD3D.EXE,0x00403a9d,c3,ret,
+MDKD3D.EXE,0x00403a9e,89f8,mov,"eax, edi"
+MDKD3D.EXE,0x00403aa0,e893010000,call,0x403c38
+MDKD3D.EXE,0x00403aa5,85c0,test,"eax, eax"
+MDKD3D.EXE,0x00403aa7,0f85a8000000,jne,0x403b55
+MDKD3D.EXE,0x00403aad,8b35242e4d00,mov,"esi, dword ptr [0x4d2e24]"
+MDKD3D.EXE,0x00403ab3,85f6,test,"esi, esi"
+MDKD3D.EXE,0x00403ab5,0f84bd000000,je,0x403b78
+MDKD3D.EXE,0x00403abb,8b4a10,mov,"ecx, dword ptr [edx + 0x10]"
+MDKD3D.EXE,0x00403abe,8955f4,mov,"dword ptr [ebp - 0xc], edx"
+MDKD3D.EXE,0x00403ac1,83f912,cmp,"ecx, 0x12"
+MDKD3D.EXE,0x00403ac4,0f85cf000000,jne,0x403b99
+MDKD3D.EXE,0x00403b55,57,push,edi
+MDKD3D.EXE,0x00403b56,6868314900,push,0x493168
+MDKD3D.EXE,0x00403b5b,8d4594,lea,"eax, [ebp - 0x6c]"
+MDKD3D.EXE,0x00403b5e,50,push,eax
+MDKD3D.EXE,0x00403b5f,e8ad590700,call,0x479511
+MDKD3D.EXE,0x00403b64,83c40c,add,"esp, 0xc"
+MDKD3D.EXE,0x00403b67,8d4594,lea,"eax, [ebp - 0x6c]"
+MDKD3D.EXE,0x00403b6a,e861670000,call,0x40a2d0
+MDKD3D.EXE,0x00403b6f,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x00403b71,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x00403b74,5f,pop,edi
+MDKD3D.EXE,0x00403b75,5e,pop,esi
+MDKD3D.EXE,0x00403b76,5d,pop,ebp
+MDKD3D.EXE,0x00403b77,c3,ret,
+MDKD3D.EXE,0x00403b78,b87c314900,mov,"eax, 0x49317c"
+MDKD3D.EXE,0x00403b7d,e84e670000,call,0x40a2d0
+MDKD3D.EXE,0x00403b82,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x00403b84,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x00403b87,5f,pop,edi
+MDKD3D.EXE,0x00403b88,5e,pop,esi
+MDKD3D.EXE,0x00403b89,5d,pop,ebp
+MDKD3D.EXE,0x00403b8a,c3,ret,
+MDKD3D.EXE,0x00403c38,55,push,ebp
+MDKD3D.EXE,0x00403c39,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00403c3b,53,push,ebx
+MDKD3D.EXE,0x00403c3c,51,push,ecx
+MDKD3D.EXE,0x00403c3d,52,push,edx
+MDKD3D.EXE,0x00403c3e,89c3,mov,"ebx, eax"
+MDKD3D.EXE,0x00403c40,8b0d202e4d00,mov,"ecx, dword ptr [0x4d2e20]"
+MDKD3D.EXE,0x00403c46,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x00403c48,7414,je,0x403c5e
+MDKD3D.EXE,0x00403c4a,89da,mov,"edx, ebx"
+MDKD3D.EXE,0x00403c4c,8b4114,mov,"eax, dword ptr [ecx + 0x14]"
+MDKD3D.EXE,0x00403c4f,e8ec630300,call,0x43a040
+MDKD3D.EXE,0x00403c54,85c0,test,"eax, eax"
+MDKD3D.EXE,0x00403c56,7506,jne,0x403c5e
+MDKD3D.EXE,0x00403c58,8b09,mov,"ecx, dword ptr [ecx]"
+MDKD3D.EXE,0x00403c5a,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x00403c5c,75ec,jne,0x403c4a
+MDKD3D.EXE,0x00403c5e,89c8,mov,"eax, ecx"
+MDKD3D.EXE,0x00403c60,8d65f4,lea,"esp, [ebp - 0xc]"
+MDKD3D.EXE,0x00403c63,5a,pop,edx
+MDKD3D.EXE,0x00403c64,59,pop,ecx
+MDKD3D.EXE,0x00403c65,5b,pop,ebx
+MDKD3D.EXE,0x00403c66,5d,pop,ebp
+MDKD3D.EXE,0x00403c67,c3,ret,
+MDKD3D.EXE,0x0043a040,55,push,ebp
+MDKD3D.EXE,0x0043a041,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0043a043,53,push,ebx
+MDKD3D.EXE,0x0043a044,8a18,mov,"bl, byte ptr [eax]"
+MDKD3D.EXE,0x0043a046,40,inc,eax
+MDKD3D.EXE,0x0043a047,8a3a,mov,"bh, byte ptr [edx]"
+MDKD3D.EXE,0x0043a049,42,inc,edx
+MDKD3D.EXE,0x0043a04a,84db,test,"bl, bl"
+MDKD3D.EXE,0x0043a04c,7513,jne,0x43a061
+MDKD3D.EXE,0x0043a04e,84ff,test,"bh, bh"
+MDKD3D.EXE,0x0043a050,750b,jne,0x43a05d
+MDKD3D.EXE,0x0043a052,b801000000,mov,"eax, 1"
+MDKD3D.EXE,0x0043a057,8d65fc,lea,"esp, [ebp - 4]"
+MDKD3D.EXE,0x0043a05a,5b,pop,ebx
+MDKD3D.EXE,0x0043a05b,5d,pop,ebp
+MDKD3D.EXE,0x0043a05c,c3,ret,
+MDKD3D.EXE,0x0043a05d,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0043a05f,ebf6,jmp,0x43a057
+MDKD3D.EXE,0x0043a061,38fb,cmp,"bl, bh"
+MDKD3D.EXE,0x0043a063,74df,je,0x43a044
+MDKD3D.EXE,0x0043a065,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0043a067,8d65fc,lea,"esp, [ebp - 4]"
+MDKD3D.EXE,0x0043a06a,5b,pop,ebx
+MDKD3D.EXE,0x0043a06b,5d,pop,ebp
+MDKD3D.EXE,0x0043a06c,c3,ret,
+MDKD3D.EXE,0x0043a06d,8d4000,lea,"eax, [eax]"
+MDKD3D.EXE,0x0043a070,55,push,ebp
+MDKD3D.EXE,0x0043a071,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0043a073,51,push,ecx
+MDKD3D.EXE,0x0043a074,89d9,mov,"ecx, ebx"
+MDKD3D.EXE,0x0043a076,4b,dec,ebx
+MDKD3D.EXE,0x0043a077,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x0043a079,7e0e,jle,0x43a089
+MDKD3D.EXE,0x0043a07b,8a08,mov,"cl, byte ptr [eax]"
+MDKD3D.EXE,0x0043a07d,40,inc,eax
+MDKD3D.EXE,0x0043a07e,8a2a,mov,"ch, byte ptr [edx]"
+MDKD3D.EXE,0x0043a080,42,inc,edx
+MDKD3D.EXE,0x0043a081,84c9,test,"cl, cl"
+MDKD3D.EXE,0x0043a083,7513,jne,0x43a098
+MDKD3D.EXE,0x0043a085,84ed,test,"ch, ch"
+MDKD3D.EXE,0x0043a087,750b,jne,0x43a094
+MDKD3D.EXE,0x0043a089,b801000000,mov,"eax, 1"
+MDKD3D.EXE,0x0043a08e,8d65fc,lea,"esp, [ebp - 4]"
+MDKD3D.EXE,0x0043a091,59,pop,ecx
+MDKD3D.EXE,0x0043a092,5d,pop,ebp
+MDKD3D.EXE,0x0043a093,c3,ret,
+MDKD3D.EXE,0x0043a094,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0043a096,ebf6,jmp,0x43a08e
+MDKD3D.EXE,0x0043a098,38e9,cmp,"cl, ch"
+MDKD3D.EXE,0x0043a09a,74d8,je,0x43a074
+MDKD3D.EXE,0x0043a09c,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x0043a09e,8d65fc,lea,"esp, [ebp - 4]"
+MDKD3D.EXE,0x0043a0a1,59,pop,ecx
+MDKD3D.EXE,0x0043a0a2,5d,pop,ebp
+MDKD3D.EXE,0x0043a0a3,c3,ret,
+MDKD3D.EXE,0x0043a0a4,55,push,ebp
+MDKD3D.EXE,0x0043a0a5,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0043a0a7,53,push,ebx
+MDKD3D.EXE,0x0043a0a8,8a18,mov,"bl, byte ptr [eax]"
+MDKD3D.EXE,0x0043a0aa,80e3df,and,"bl, 0xdf"
+MDKD3D.EXE,0x0043a0ad,8a3a,mov,"bh, byte ptr [edx]"
+MDKD3D.EXE,0x0043a0af,40,inc,eax
+MDKD3D.EXE,0x0043a0b0,80e7df,and,"bh, 0xdf"
+MDKD3D.EXE,0x0043a0b3,42,inc,edx
+MDKD3D.EXE,0x0043a0b4,84db,test,"bl, bl"
+MDKD3D.EXE,0x0043a0b6,7513,jne,0x43a0cb
+MDKD3D.EXE,0x00402ed8,55,push,ebp
+MDKD3D.EXE,0x00402ed9,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00402edb,56,push,esi
+MDKD3D.EXE,0x00402edc,57,push,edi
+MDKD3D.EXE,0x00402edd,89c6,mov,"esi, eax"
+MDKD3D.EXE,0x00402edf,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x00402ee1,e876feffff,call,0x402d5c
+MDKD3D.EXE,0x00402ee6,ff7518,push,dword ptr [ebp + 0x18]
+MDKD3D.EXE,0x00402ee9,8b7d10,mov,"edi, dword ptr [ebp + 0x10]"
+MDKD3D.EXE,0x00402eec,ff7514,push,dword ptr [ebp + 0x14]
+MDKD3D.EXE,0x00402eef,57,push,edi
+MDKD3D.EXE,0x00402ef0,8b450c,mov,"eax, dword ptr [ebp + 0xc]"
+MDKD3D.EXE,0x00402ef3,50,push,eax
+MDKD3D.EXE,0x00402ef4,8b7d08,mov,"edi, dword ptr [ebp + 8]"
+MDKD3D.EXE,0x00402ef7,57,push,edi
+MDKD3D.EXE,0x00402ef8,89f0,mov,"eax, esi"
+MDKD3D.EXE,0x00402efa,e8b1feffff,call,0x402db0
+MDKD3D.EXE,0x00402eff,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x00402f02,5f,pop,edi
+MDKD3D.EXE,0x00402f03,5e,pop,esi
+MDKD3D.EXE,0x00402f04,5d,pop,ebp
+MDKD3D.EXE,0x00402f05,c21400,ret,0x14
+MDKD3D.EXE,0x00402d5c,55,push,ebp
+MDKD3D.EXE,0x00402d5d,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00402d5f,53,push,ebx
+MDKD3D.EXE,0x00402d60,51,push,ecx
+MDKD3D.EXE,0x00402d61,52,push,edx
+MDKD3D.EXE,0x00402d62,89c1,mov,"ecx, eax"
+MDKD3D.EXE,0x00402d64,85c0,test,"eax, eax"
+MDKD3D.EXE,0x00402d66,741f,je,0x402d87
+MDKD3D.EXE,0x00402d68,a1901b4d00,mov,"eax, dword ptr [0x4d1b90]"
+MDKD3D.EXE,0x00402d6d,3d901b4d00,cmp,"eax, 0x4d1b90"
+MDKD3D.EXE,0x00402d72,7413,je,0x402d87
+MDKD3D.EXE,0x00402d74,8b5828,mov,"ebx, dword ptr [eax + 0x28]"
+MDKD3D.EXE,0x00402d77,8b10,mov,"edx, dword ptr [eax]"
+MDKD3D.EXE,0x00402d79,39d9,cmp,"ecx, ebx"
+MDKD3D.EXE,0x00402d7b,7412,je,0x402d8f
+MDKD3D.EXE,0x00402d7d,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x00402d7f,81fa901b4d00,cmp,"edx, 0x4d1b90"
+MDKD3D.EXE,0x00402d85,75ed,jne,0x402d74
+MDKD3D.EXE,0x00402d87,8d65f4,lea,"esp, [ebp - 0xc]"
+MDKD3D.EXE,0x00402d8a,5a,pop,edx
+MDKD3D.EXE,0x00402d8b,59,pop,ecx
+MDKD3D.EXE,0x00402d8c,5b,pop,ebx
+MDKD3D.EXE,0x00402d8d,5d,pop,ebp
+MDKD3D.EXE,0x00402d8e,c3,ret,
+MDKD3D.EXE,0x00402d8f,e870ffffff,call,0x402d04
+MDKD3D.EXE,0x00402d94,ebe7,jmp,0x402d7d
+MDKD3D.EXE,0x00402db0,55,push,ebp
+MDKD3D.EXE,0x00402db1,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00402db3,56,push,esi
+MDKD3D.EXE,0x00402db4,57,push,edi
+MDKD3D.EXE,0x00402db5,83ec5c,sub,"esp, 0x5c"
+MDKD3D.EXE,0x00402db8,8945ec,mov,"dword ptr [ebp - 0x14], eax"
+MDKD3D.EXE,0x00402dbb,8955f0,mov,"dword ptr [ebp - 0x10], edx"
+MDKD3D.EXE,0x00402dbe,8b5510,mov,"edx, dword ptr [ebp + 0x10]"
+MDKD3D.EXE,0x00402dc1,8b75f0,mov,"esi, dword ptr [ebp - 0x10]"
+MDKD3D.EXE,0x00402dc4,85f6,test,"esi, esi"
+MDKD3D.EXE,0x00402dc6,750b,jne,0x402dd3
+MDKD3D.EXE,0x00402dc8,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x00402dca,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x00402dcd,5f,pop,edi
+MDKD3D.EXE,0x00402dce,5e,pop,esi
+MDKD3D.EXE,0x00402dcf,5d,pop,ebp
+MDKD3D.EXE,0x00402dd0,c21400,ret,0x14
+MDKD3D.EXE,0x00402dd3,e87c040000,call,0x403254
+MDKD3D.EXE,0x00402dd8,8945f4,mov,"dword ptr [ebp - 0xc], eax"
+MDKD3D.EXE,0x00402ddb,85c0,test,"eax, eax"
+MDKD3D.EXE,0x00402ddd,74eb,je,0x402dca
+MDKD3D.EXE,0x00402ddf,897028,mov,"dword ptr [eax + 0x28], esi"
+MDKD3D.EXE,0x00402de2,895808,mov,"dword ptr [eax + 8], ebx"
+MDKD3D.EXE,0x00402de5,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x00402de7,7408,je,0x402df1
+MDKD3D.EXE,0x00402de9,89ce,mov,"esi, ecx"
+MDKD3D.EXE,0x00402deb,8d7818,lea,"edi, [eax + 0x18]"
+MDKD3D.EXE,0x00402dee,a5,movsd,"dword ptr es:[edi], dword ptr [esi]"
+MDKD3D.EXE,0x00402def,a5,movsd,"dword ptr es:[edi], dword ptr [esi]"
+MDKD3D.EXE,0x00402df0,a5,movsd,"dword ptr es:[edi], dword ptr [esi]"
+MDKD3D.EXE,0x00402df1,8b45f4,mov,"eax, dword ptr [ebp - 0xc]"
+MDKD3D.EXE,0x00402df4,8b4dec,mov,"ecx, dword ptr [ebp - 0x14]"
+MDKD3D.EXE,0x00402df7,89480c,mov,"dword ptr [eax + 0xc], ecx"
+MDKD3D.EXE,0x00402dfa,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x00402dfc,7407,je,0x402e05
+MDKD3D.EXE,0x00402dfe,89c8,mov,"eax, ecx"
+MDKD3D.EXE,0x00402e00,8b4df4,mov,"ecx, dword ptr [ebp - 0xc]"
+MDKD3D.EXE,0x00402e03,8908,mov,"dword ptr [eax], ecx"
+MDKD3D.EXE,0x00402e05,8b4df4,mov,"ecx, dword ptr [ebp - 0xc]"
+MDKD3D.EXE,0x00402e08,8b4508,mov,"eax, dword ptr [ebp + 8]"
+MDKD3D.EXE,0x00402e0b,894110,mov,"dword ptr [ecx + 0x10], eax"
+MDKD3D.EXE,0x00402e0e,895130,mov,"dword ptr [ecx + 0x30], edx"
+MDKD3D.EXE,0x00402e11,8b450c,mov,"eax, dword ptr [ebp + 0xc]"
+MDKD3D.EXE,0x00402e14,894114,mov,"dword ptr [ecx + 0x14], eax"
+MDKD3D.EXE,0x00402e17,f6c301,test,"bl, 1"
+MDKD3D.EXE,0x00402e1a,0f847a000000,je,0x402e9a
+MDKD3D.EXE,0x00402e20,89513c,mov,"dword ptr [ecx + 0x3c], edx"
+MDKD3D.EXE,0x00402e23,8b55f4,mov,"edx, dword ptr [ebp - 0xc]"
+MDKD3D.EXE,0x00402e26,8b4514,mov,"eax, dword ptr [ebp + 0x14]"
+MDKD3D.EXE,0x00402e29,c74224000080bf,mov,"dword ptr [edx + 0x24], 0xbf800000"
+MDKD3D.EXE,0x00402e30,894234,mov,"dword ptr [edx + 0x34], eax"
+MDKD3D.EXE,0x00402e33,8b4518,mov,"eax, dword ptr [ebp + 0x18]"
+MDKD3D.EXE,0x00402e36,894238,mov,"dword ptr [edx + 0x38], eax"
+MDKD3D.EXE,0x00402eca,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x00402ecc,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x00402ecf,5f,pop,edi
+MDKD3D.EXE,0x00402ed0,5e,pop,esi
+MDKD3D.EXE,0x00402ed1,5d,pop,ebp
+MDKD3D.EXE,0x00402ed2,c21400,ret,0x14
+MDKD3D.EXE,0x0043c7dc,55,push,ebp
+MDKD3D.EXE,0x0043c7dd,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0043c7df,53,push,ebx
+MDKD3D.EXE,0x0043c7e0,51,push,ecx
+MDKD3D.EXE,0x0043c7e1,52,push,edx
+MDKD3D.EXE,0x0043c7e2,56,push,esi
+MDKD3D.EXE,0x0043c7e3,57,push,edi
+MDKD3D.EXE,0x0043c7e4,83ec04,sub,"esp, 4"
+MDKD3D.EXE,0x0043c7e7,8b5068,mov,"edx, dword ptr [eax + 0x68]"
+MDKD3D.EXE,0x0043c7ea,85d2,test,"edx, edx"
+MDKD3D.EXE,0x0043c7ec,740f,je,0x43c7fd
+MDKD3D.EXE,0x0043c7ee,8a6206,mov,"ah, byte ptr [edx + 6]"
+MDKD3D.EXE,0x0043c7f1,8b0a,mov,"ecx, dword ptr [edx]"
+MDKD3D.EXE,0x0043c7f3,84e4,test,"ah, ah"
+MDKD3D.EXE,0x0043c7f5,752d,jne,0x43c824
+MDKD3D.EXE,0x0043c7f7,89ca,mov,"edx, ecx"
+MDKD3D.EXE,0x0043c7f9,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x0043c7fb,75f1,jne,0x43c7ee
+MDKD3D.EXE,0x0043c7fd,31f6,xor,"esi, esi"
+MDKD3D.EXE,0x0043c7ff,83be983c570000,cmp,"dword ptr [esi + 0x573c98], 0"
+MDKD3D.EXE,0x0043c806,0f85e0010000,jne,0x43c9ec
+MDKD3D.EXE,0x0043c80c,81c6fc000000,add,"esi, 0xfc"
+MDKD3D.EXE,0x0043c812,81fef4020000,cmp,"esi, 0x2f4"
+MDKD3D.EXE,0x0043c818,75e5,jne,0x43c7ff
+MDKD3D.EXE,0x0043c81a,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x0043c81d,5f,pop,edi
+MDKD3D.EXE,0x0043c81e,5e,pop,esi
+MDKD3D.EXE,0x0043c81f,5a,pop,edx
+MDKD3D.EXE,0x0043c820,59,pop,ecx
+MDKD3D.EXE,0x0043c821,5b,pop,ebx
+MDKD3D.EXE,0x0043c822,5d,pop,ebp
+MDKD3D.EXE,0x0043c823,c3,ret,
+MDKD3D.EXE,0x0043c824,807a0701,cmp,"byte ptr [edx + 7], 1"
+MDKD3D.EXE,0x0043c828,7506,jne,0x43c830
+MDKD3D.EXE,0x0043c82a,8915481e4900,mov,"dword ptr [0x491e48], edx"
+MDKD3D.EXE,0x0043c830,f6824a01000010,test,"byte ptr [edx + 0x14a], 0x10"
+MDKD3D.EXE,0x0043c837,7407,je,0x43c840
+MDKD3D.EXE,0x0043c839,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x0043c83b,e828040000,call,0x43cc68
+MDKD3D.EXE,0x0043c840,f6824a01000040,test,"byte ptr [edx + 0x14a], 0x40"
+MDKD3D.EXE,0x0043c847,7407,je,0x43c850
+MDKD3D.EXE,0x0043c849,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x0043c84b,e898070000,call,0x43cfe8
+MDKD3D.EXE,0x0043c850,f6824b01000040,test,"byte ptr [edx + 0x14b], 0x40"
+MDKD3D.EXE,0x0043c857,0f854f010000,jne,0x43c9ac
+MDKD3D.EXE,0x0043c85d,83babc02000000,cmp,"dword ptr [edx + 0x2bc], 0"
+MDKD3D.EXE,0x0043c864,0f8558010000,jne,0x43c9c2
+MDKD3D.EXE,0x0043c86a,83ba0801000000,cmp,"dword ptr [edx + 0x108], 0"
+MDKD3D.EXE,0x0043c871,7407,je,0x43c87a
+MDKD3D.EXE,0x0043c873,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x0043c875,e84e430000,call,0x440bc8
+MDKD3D.EXE,0x0043c87a,807a0600,cmp,"byte ptr [edx + 6], 0"
+MDKD3D.EXE,0x0043c87e,0f8473ffffff,je,0x43c7f7
+MDKD3D.EXE,0x00440bc8,55,push,ebp
+MDKD3D.EXE,0x00440bc9,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00440bcb,53,push,ebx
+MDKD3D.EXE,0x00440bcc,51,push,ecx
+MDKD3D.EXE,0x00440bcd,52,push,edx
+MDKD3D.EXE,0x00440bce,56,push,esi
+MDKD3D.EXE,0x00440bcf,57,push,edi
+MDKD3D.EXE,0x00440bd0,81ecfc080000,sub,"esp, 0x8fc"
+MDKD3D.EXE,0x00440bd6,894590,mov,"dword ptr [ebp - 0x70], eax"
+MDKD3D.EXE,0x00440bd9,bf34fc5700,mov,"edi, 0x57fc34"
+MDKD3D.EXE,0x00440bde,bec0395700,mov,"esi, 0x5739c0"
+MDKD3D.EXE,0x00440be3,a5,movsd,"dword ptr es:[edi], dword ptr [esi]"
+MDKD3D.EXE,0x00440be4,a5,movsd,"dword ptr es:[edi], dword ptr [esi]"
+MDKD3D.EXE,0x00440be5,a5,movsd,"dword ptr es:[edi], dword ptr [esi]"
+MDKD3D.EXE,0x00440be6,d905f0395700,fld,dword ptr [0x5739f0]
+MDKD3D.EXE,0x00440bec,d91d30fc5700,fstp,dword ptr [0x57fc30]
+MDKD3D.EXE,0x00440bf2,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440bf5,80780702,cmp,"byte ptr [eax + 7], 2"
+MDKD3D.EXE,0x00440c4f,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440c52,8b8008010000,mov,"eax, dword ptr [eax + 0x108]"
+MDKD3D.EXE,0x00440c58,898558ffffff,mov,"dword ptr [ebp - 0xa8], eax"
+MDKD3D.EXE,0x00440c5e,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440c61,d9ee,fldz,
+MDKD3D.EXE,0x00440c63,d8982c020000,fcomp,dword ptr [eax + 0x22c]
+MDKD3D.EXE,0x00440c69,dfe0,fnstsw,ax
+MDKD3D.EXE,0x00440c6b,9e,sahf,
+MDKD3D.EXE,0x00440c6c,7346,jae,0x440cb4
+MDKD3D.EXE,0x00440c6e,d905241e4900,fld,dword ptr [0x491e24]
+MDKD3D.EXE,0x00440c74,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440c77,d8a82c020000,fsubr,dword ptr [eax + 0x22c]
+MDKD3D.EXE,0x00440c7d,d9982c020000,fstp,dword ptr [eax + 0x22c]
+MDKD3D.EXE,0x00440c83,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440c86,d9ee,fldz,
+MDKD3D.EXE,0x00440c88,d8982c020000,fcomp,dword ptr [eax + 0x22c]
+MDKD3D.EXE,0x00440c8e,dfe0,fnstsw,ax
+MDKD3D.EXE,0x00440c90,9e,sahf,
+MDKD3D.EXE,0x00440c91,7305,jae,0x440c98
+MDKD3D.EXE,0x00440c93,e9df940100,jmp,0x45a177
+MDKD3D.EXE,0x00440c98,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440c9b,c7802c02000000000000,mov,"dword ptr [eax + 0x22c], 0"
+MDKD3D.EXE,0x00440ca5,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440ca8,8b8030020000,mov,"eax, dword ptr [eax + 0x230]"
+MDKD3D.EXE,0x00440cae,898558ffffff,mov,"dword ptr [ebp - 0xa8], eax"
+MDKD3D.EXE,0x00440cb4,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440cb7,8b400c,mov,"eax, dword ptr [eax + 0xc]"
+MDKD3D.EXE,0x00440cba,8945d4,mov,"dword ptr [ebp - 0x2c], eax"
+MDKD3D.EXE,0x00440cbd,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440cc0,8b4060,mov,"eax, dword ptr [eax + 0x60]"
+MDKD3D.EXE,0x00440cc3,8945d8,mov,"dword ptr [ebp - 0x28], eax"
+MDKD3D.EXE,0x00440cc6,c7458c00000000,mov,"dword ptr [ebp - 0x74], 0"
+MDKD3D.EXE,0x00440ccd,8b9558ffffff,mov,"edx, dword ptr [ebp - 0xa8]"
+MDKD3D.EXE,0x00440cd3,ff8558ffffff,inc,dword ptr [ebp - 0xa8]
+MDKD3D.EXE,0x00440cd9,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x00440cdb,8a02,mov,"al, byte ptr [edx]"
+MDKD3D.EXE,0x00440cdd,898550ffffff,mov,"dword ptr [ebp - 0xb0], eax"
+MDKD3D.EXE,0x00440ce3,81bd50ffffffff000000,cmp,"dword ptr [ebp - 0xb0], 0xff"
+MDKD3D.EXE,0x00440ced,7505,jne,0x440cf4
+MDKD3D.EXE,0x00440cef,e979940100,jmp,0x45a16d
+MDKD3D.EXE,0x00440cf4,8b458c,mov,"eax, dword ptr [ebp - 0x74]"
+MDKD3D.EXE,0x00440cf7,ff458c,inc,dword ptr [ebp - 0x74]
+MDKD3D.EXE,0x00440cfa,817d8ce8030000,cmp,"dword ptr [ebp - 0x74], 0x3e8"
+MDKD3D.EXE,0x00440d01,0f8e39040000,jle,0x441140
+MDKD3D.EXE,0x00440d07,8b8558ffffff,mov,"eax, dword ptr [ebp - 0xa8]"
+MDKD3D.EXE,0x00440d0d,2b052c4b5700,sub,"eax, dword ptr [0x574b2c]"
+MDKD3D.EXE,0x00440d13,50,push,eax
+MDKD3D.EXE,0x00440d14,8b458c,mov,"eax, dword ptr [ebp - 0x74]"
+MDKD3D.EXE,0x00440d17,50,push,eax
+MDKD3D.EXE,0x00440d18,8b45d4,mov,"eax, dword ptr [ebp - 0x2c]"
+MDKD3D.EXE,0x00440d1b,50,push,eax
+MDKD3D.EXE,0x00440d1c,b8586c4900,mov,"eax, 0x496c58"
+MDKD3D.EXE,0x00440d21,50,push,eax
+MDKD3D.EXE,0x00440d22,b8501a4d00,mov,"eax, 0x4d1a50"
+MDKD3D.EXE,0x00440d27,50,push,eax
+MDKD3D.EXE,0x00440d28,e8e4870300,call,0x479511
+MDKD3D.EXE,0x00440d2d,83c414,add,"esp, 0x14"
+MDKD3D.EXE,0x00440d30,b8501a4d00,mov,"eax, 0x4d1a50"
+MDKD3D.EXE,0x00440d35,e89695fcff,call,0x40a2d0
+MDKD3D.EXE,0x00440d3a,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x00440d3d,c7800801000000000000,mov,"dword ptr [eax + 0x108], 0"
+MDKD3D.EXE,0x00440d47,e92b940100,jmp,0x45a177
+MDKD3D.EXE,0x00441140,8b8550ffffff,mov,"eax, dword ptr [ebp - 0xb0]"
+MDKD3D.EXE,0x00441146,48,dec,eax
+MDKD3D.EXE,0x00441147,898510ffffff,mov,"dword ptr [ebp - 0xf0], eax"
+MDKD3D.EXE,0x0044114d,81bd10fffffffc000000,cmp,"dword ptr [ebp - 0xf0], 0xfc"
+MDKD3D.EXE,0x00441157,0f879a8f0100,ja,0x45a0f7
+MDKD3D.EXE,0x0044115d,8b8510ffffff,mov,"eax, dword ptr [ebp - 0xf0]"
+MDKD3D.EXE,0x00441163,c1e002,shl,"eax, 2"
+MDKD3D.EXE,0x00441166,ffa04c0d4400,jmp,dword ptr [eax + 0x440d4c]
+MDKD3D.EXE,0x0045a0f7,8b8558ffffff,mov,"eax, dword ptr [ebp - 0xa8]"
+MDKD3D.EXE,0x0045a0fd,2b052c4b5700,sub,"eax, dword ptr [0x574b2c]"
+MDKD3D.EXE,0x0045a103,50,push,eax
+MDKD3D.EXE,0x0045a104,8b8550ffffff,mov,"eax, dword ptr [ebp - 0xb0]"
+MDKD3D.EXE,0x0045a10a,50,push,eax
+MDKD3D.EXE,0x0045a10b,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x0045a10e,ff700c,push,dword ptr [eax + 0xc]
+MDKD3D.EXE,0x0045a111,8b45d8,mov,"eax, dword ptr [ebp - 0x28]"
+MDKD3D.EXE,0x0045a114,50,push,eax
+MDKD3D.EXE,0x0045a115,b8dc6f4900,mov,"eax, 0x496fdc"
+MDKD3D.EXE,0x0045a11a,50,push,eax
+MDKD3D.EXE,0x0045a11b,8d85f0f6ffff,lea,"eax, [ebp - 0x910]"
+MDKD3D.EXE,0x0045a121,50,push,eax
+MDKD3D.EXE,0x0045a122,e8eaf30100,call,0x479511
+MDKD3D.EXE,0x0045a127,83c418,add,"esp, 0x18"
+MDKD3D.EXE,0x0045a12a,8d85f0f6ffff,lea,"eax, [ebp - 0x910]"
+MDKD3D.EXE,0x0045a130,e89b01fbff,call,0x40a2d0
+MDKD3D.EXE,0x0045a135,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x0045a138,c7800801000000000000,mov,"dword ptr [eax + 0x108], 0"
+MDKD3D.EXE,0x0045a142,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x0045a145,c7804802000000000000,mov,"dword ptr [eax + 0x248], 0"
+MDKD3D.EXE,0x0045a14f,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x0045a152,8b8048020000,mov,"eax, dword ptr [eax + 0x248]"
+MDKD3D.EXE,0x0045a158,01c0,add,"eax, eax"
+MDKD3D.EXE,0x0045a15a,034590,add,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x0045a15d,66c7806c0200000000,mov,"word ptr [eax + 0x26c], 0"
+MDKD3D.EXE,0x0045a166,eb0f,jmp,0x45a177
+MDKD3D.EXE,0x0045a168,e9606bfeff,jmp,0x440ccd
+MDKD3D.EXE,0x0045a16d,8b4590,mov,"eax, dword ptr [ebp - 0x70]"
+MDKD3D.EXE,0x0045a170,c6801e02000000,mov,"byte ptr [eax + 0x21e], 0"
+MDKD3D.EXE,0x0045a177,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x0045a17a,5f,pop,edi
+MDKD3D.EXE,0x0045a17b,5e,pop,esi
+MDKD3D.EXE,0x0045a17c,5a,pop,edx
+MDKD3D.EXE,0x0045a17d,59,pop,ecx
+MDKD3D.EXE,0x0045a17e,5b,pop,ebx
+MDKD3D.EXE,0x0045a17f,5d,pop,ebp
+MDKD3D.EXE,0x0045a180,c3,ret,
+MDKD3D.EXE,0x0043bddf,8b45e0,mov,"eax, dword ptr [ebp - 0x20]"
+MDKD3D.EXE,0x0043bde2,e8653f0200,call,0x45fd4c
+MDKD3D.EXE,0x0043bde7,89c2,mov,"edx, eax"
+MDKD3D.EXE,0x0043bde9,8945e4,mov,"dword ptr [ebp - 0x1c], eax"
+MDKD3D.EXE,0x0043bdec,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0043bdee,74bf,je,0x43bdaf
+MDKD3D.EXE,0x0045fd4c,55,push,ebp
+MDKD3D.EXE,0x0045fd4d,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0045fd4f,53,push,ebx
+MDKD3D.EXE,0x0045fd50,51,push,ecx
+MDKD3D.EXE,0x0045fd51,52,push,edx
+MDKD3D.EXE,0x0045fd52,56,push,esi
+MDKD3D.EXE,0x0045fd53,57,push,edi
+MDKD3D.EXE,0x0045fd54,83ec04,sub,"esp, 4"
+MDKD3D.EXE,0x0045fd57,8945e8,mov,"dword ptr [ebp - 0x18], eax"
+MDKD3D.EXE,0x0045fd5a,833d943c570000,cmp,"dword ptr [0x573c94], 0"
+MDKD3D.EXE,0x0045fd61,0f85a4000000,jne,0x45fe0b
+MDKD3D.EXE,0x0045fd67,8b35e04a5700,mov,"esi, dword ptr [0x574ae0]"
+MDKD3D.EXE,0x0045fd6d,8b0dd84a5700,mov,"ecx, dword ptr [0x574ad8]"
+MDKD3D.EXE,0x0045fd73,31ff,xor,"edi, edi"
+MDKD3D.EXE,0x0045fd75,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x0045fd77,0f8e1d010000,jle,0x45fe9a
+MDKD3D.EXE,0x0045fd7d,3b350c3a5700,cmp,"esi, dword ptr [0x573a0c]"
+MDKD3D.EXE,0x0045fd83,0f84fc000000,je,0x45fe85
+MDKD3D.EXE,0x0045fd89,3b35683a5700,cmp,"esi, dword ptr [0x573a68]"
+MDKD3D.EXE,0x0045fd8f,0f84f0000000,je,0x45fe85
+MDKD3D.EXE,0x0045fd95,8b5e68,mov,"ebx, dword ptr [esi + 0x68]"
+MDKD3D.EXE,0x0045fd98,85db,test,"ebx, ebx"
+MDKD3D.EXE,0x0045fd9a,0f84e5000000,je,0x45fe85
+MDKD3D.EXE,0x0045fe0b,8b0d943c5700,mov,"ecx, dword ptr [0x573c94]"
+MDKD3D.EXE,0x0045fe11,bb2e030000,mov,"ebx, 0x32e"
+MDKD3D.EXE,0x0045fe16,8b01,mov,"eax, dword ptr [ecx]"
+MDKD3D.EXE,0x0045fe18,31d2,xor,"edx, edx"
+MDKD3D.EXE,0x0045fe1a,a3943c5700,mov,"dword ptr [0x573c94], eax"
+MDKD3D.EXE,0x0045fe1f,89c8,mov,"eax, ecx"
+MDKD3D.EXE,0x0045fe21,e89a950100,call,0x4793c0
+MDKD3D.EXE,0x0045fe26,8b45e8,mov,"eax, dword ptr [ebp - 0x18]"
+MDKD3D.EXE,0x0045fe29,8b4068,mov,"eax, dword ptr [eax + 0x68]"
+MDKD3D.EXE,0x0045fe2c,c6410601,mov,"byte ptr [ecx + 6], 1"
+MDKD3D.EXE,0x0045fe30,8901,mov,"dword ptr [ecx], eax"
+MDKD3D.EXE,0x0045fe32,8b45e8,mov,"eax, dword ptr [ebp - 0x18]"
+MDKD3D.EXE,0x0045fe35,894160,mov,"dword ptr [ecx + 0x60], eax"
+MDKD3D.EXE,0x0045fe38,894868,mov,"dword ptr [eax + 0x68], ecx"
+MDKD3D.EXE,0x0045fe3b,89c8,mov,"eax, ecx"
+MDKD3D.EXE,0x0045fe3d,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x0045fe40,5f,pop,edi
+MDKD3D.EXE,0x0045fe41,5e,pop,esi
+MDKD3D.EXE,0x0045fe42,5a,pop,edx
+MDKD3D.EXE,0x0045fe43,59,pop,ecx
+MDKD3D.EXE,0x0045fe44,5b,pop,ebx
+MDKD3D.EXE,0x0045fe45,5d,pop,ebp
+MDKD3D.EXE,0x0045fe46,c3,ret,
+MDKD3D.EXE,0x0045fe85,8b1dd84a5700,mov,"ebx, dword ptr [0x574ad8]"
+MDKD3D.EXE,0x0045fe8b,47,inc,edi
+MDKD3D.EXE,0x0045fe8c,81c666040000,add,"esi, 0x466"
+MDKD3D.EXE,0x0045fe92,39df,cmp,"edi, ebx"
+MDKD3D.EXE,0x0045fe94,0f8ce3feffff,jl,0x45fd7d
+MDKD3D.EXE,0x004793c0,51,push,ecx
+MDKD3D.EXE,0x004793c1,89d9,mov,"ecx, ebx"
+MDKD3D.EXE,0x004793c3,50,push,eax
+MDKD3D.EXE,0x004793c4,88d6,mov,"dh, dl"
+MDKD3D.EXE,0x004793c6,c1e208,shl,"edx, 8"
+MDKD3D.EXE,0x004793c9,88f2,mov,"dl, dh"
+MDKD3D.EXE,0x004793cb,c1e208,shl,"edx, 8"
+MDKD3D.EXE,0x004793ce,88f2,mov,"dl, dh"
+MDKD3D.EXE,0x004793d0,e8cb220000,call,0x47b6a0
+MDKD3D.EXE,0x004793d5,58,pop,eax
+MDKD3D.EXE,0x004793d6,59,pop,ecx
+MDKD3D.EXE,0x004793d7,c3,ret,
+MDKD3D.EXE,0x00423540,55,push,ebp
+MDKD3D.EXE,0x00423541,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00423543,53,push,ebx
+MDKD3D.EXE,0x00423544,51,push,ecx
+MDKD3D.EXE,0x00423545,52,push,edx
+MDKD3D.EXE,0x00423546,56,push,esi
+MDKD3D.EXE,0x00423547,57,push,edi
+MDKD3D.EXE,0x00423548,8b3d40ec5700,mov,"edi, dword ptr [0x57ec40]"
+MDKD3D.EXE,0x0042354e,85ff,test,"edi, edi"
+MDKD3D.EXE,0x00423550,7e59,jle,0x4235ab
+MDKD3D.EXE,0x00423552,81ff00800000,cmp,"edi, 0x8000"
+MDKD3D.EXE,0x00423558,7e55,jle,0x4235af
+MDKD3D.EXE,0x0042355a,be00800000,mov,"esi, 0x8000"
+MDKD3D.EXE,0x0042355f,ba01000000,mov,"edx, 1"
+MDKD3D.EXE,0x00423564,8b0d38ec5700,mov,"ecx, dword ptr [0x57ec38]"
+MDKD3D.EXE,0x0042356a,a134ec5700,mov,"eax, dword ptr [0x57ec34]"
+MDKD3D.EXE,0x0042356f,89f3,mov,"ebx, esi"
+MDKD3D.EXE,0x00423571,893d40ec5700,mov,"dword ptr [0x57ec40], edi"
+MDKD3D.EXE,0x00423577,e8936e0500,call,0x47a40f
+MDKD3D.EXE,0x0042357c,8b1534ec5700,mov,"edx, dword ptr [0x57ec34]"
+MDKD3D.EXE,0x00423582,8b3d40ec5700,mov,"edi, dword ptr [0x57ec40]"
+MDKD3D.EXE,0x00423588,01f2,add,"edx, esi"
+MDKD3D.EXE,0x0042358a,29f7,sub,"edi, esi"
+MDKD3D.EXE,0x0042358c,891534ec5700,mov,"dword ptr [0x57ec34], edx"
+MDKD3D.EXE,0x00423592,85ff,test,"edi, edi"
+MDKD3D.EXE,0x00423594,7e15,jle,0x4235ab
+MDKD3D.EXE,0x00423596,b801000000,mov,"eax, 1"
+MDKD3D.EXE,0x0042359b,893d40ec5700,mov,"dword ptr [0x57ec40], edi"
+MDKD3D.EXE,0x004235a1,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x004235a4,5f,pop,edi
+MDKD3D.EXE,0x004235a5,5e,pop,esi
+MDKD3D.EXE,0x004235a6,5a,pop,edx
+MDKD3D.EXE,0x004235a7,59,pop,ecx
+MDKD3D.EXE,0x004235a8,5b,pop,ebx
+MDKD3D.EXE,0x004235a9,5d,pop,ebp
+MDKD3D.EXE,0x004235aa,c3,ret,
+MDKD3D.EXE,0x004235ab,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x004235ad,ebec,jmp,0x42359b
+MDKD3D.EXE,0x004235af,89fe,mov,"esi, edi"
+MDKD3D.EXE,0x004235b1,ebac,jmp,0x42355f
+MDKD3D.EXE,0x004235b3,90,nop,
+MDKD3D.EXE,0x0040a2d0,55,push,ebp
+MDKD3D.EXE,0x0040a2d1,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0040a2d3,51,push,ecx
+MDKD3D.EXE,0x0040a2d4,52,push,edx
+MDKD3D.EXE,0x0040a2d5,89c1,mov,"ecx, eax"
+MDKD3D.EXE,0x0040a2d7,833df842570000,cmp,"dword ptr [0x5742f8], 0"
+MDKD3D.EXE,0x0040a2de,7507,jne,0x40a2e7
+MDKD3D.EXE,0x0040a2e0,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x0040a2e3,5a,pop,edx
+MDKD3D.EXE,0x0040a2e4,59,pop,ecx
+MDKD3D.EXE,0x0040a2e5,5d,pop,ebp
+MDKD3D.EXE,0x0040a2e6,c3,ret,
+MDKD3D.EXE,0x0040a2e7,ba18354900,mov,"edx, 0x493518"
+MDKD3D.EXE,0x0040a2ec,b81c354900,mov,"eax, 0x49351c"
+MDKD3D.EXE,0x0040a2f1,e884f80600,call,0x479b7a
+MDKD3D.EXE,0x0040a2f6,89c2,mov,"edx, eax"
+MDKD3D.EXE,0x0040a2f8,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0040a2fa,74e4,je,0x40a2e0
+MDKD3D.EXE,0x0040a2fc,51,push,ecx
+MDKD3D.EXE,0x0040a2fd,6828354900,push,0x493528
+MDKD3D.EXE,0x0040a302,50,push,eax
+MDKD3D.EXE,0x0040a303,e86df90600,call,0x479c75
+MDKD3D.EXE,0x0040a308,83c40c,add,"esp, 0xc"
+MDKD3D.EXE,0x0040a30b,89d0,mov,"eax, edx"
+MDKD3D.EXE,0x0040a30d,e820f20600,call,0x479532
+MDKD3D.EXE,0x0040a312,ff0590054900,inc,dword ptr [0x490590]
+MDKD3D.EXE,0x0040a318,8d65f8,lea,"esp, [ebp - 8]"
+MDKD3D.EXE,0x0040a31b,5a,pop,edx
+MDKD3D.EXE,0x0040a31c,59,pop,ecx
+MDKD3D.EXE,0x0040a31d,5d,pop,ebp
+MDKD3D.EXE,0x0040a31e,c3,ret,
+MDKD3D.EXE,0x0041d659,a10c3a5700,mov,"eax, dword ptr [0x573a0c]"
+MDKD3D.EXE,0x0041d65e,891d1c3c5700,mov,"dword ptr [0x573c1c], ebx"
+MDKD3D.EXE,0x0041d664,891d183c5700,mov,"dword ptr [0x573c18], ebx"
+MDKD3D.EXE,0x0041d66a,e86df10100,call,0x43c7dc
+MDKD3D.EXE,0x0041d66f,a10c3a5700,mov,"eax, dword ptr [0x573a0c]"
+MDKD3D.EXE,0x0041d674,e8ef250400,call,0x45fc68
+MDKD3D.EXE,0x0041d679,833d6c3a570000,cmp,"dword ptr [0x573a6c], 0"
+MDKD3D.EXE,0x0041d680,740e,je,0x41d690
+MDKD3D.EXE,0x0041d682,a1683a5700,mov,"eax, dword ptr [0x573a68]"
+MDKD3D.EXE,0x0041d687,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0041d689,7405,je,0x41d690
+MDKD3D.EXE,0x0041d68b,e84cf10100,call,0x43c7dc
+MDKD3D.EXE,0x0041d690,833d6c3a570000,cmp,"dword ptr [0x573a6c], 0"
+MDKD3D.EXE,0x0041d697,7411,je,0x41d6aa
+MDKD3D.EXE,0x0041d699,8b0d683a5700,mov,"ecx, dword ptr [0x573a68]"
+MDKD3D.EXE,0x0041d69f,85c9,test,"ecx, ecx"
+MDKD3D.EXE,0x0041d6a1,7407,je,0x41d6aa
+MDKD3D.EXE,0x0041d6a3,89c8,mov,"eax, ecx"
+MDKD3D.EXE,0x0041d6a5,e8be250400,call,0x45fc68
+MDKD3D.EXE,0x0041d6aa,a10c3a5700,mov,"eax, dword ptr [0x573a0c]"
+MDKD3D.EXE,0x0041d6af,83b82002000000,cmp,"dword ptr [eax + 0x220], 0"
+MDKD3D.EXE,0x0041d6b6,740a,je,0x41d6c2
+MDKD3D.EXE,0x0041d6b8,0518010000,add,"eax, 0x118"
+MDKD3D.EXE,0x0041d6bd,e806350200,call,0x440bc8
+MDKD3D.EXE,0x0041d6c2,833d6c3a570000,cmp,"dword ptr [0x573a6c], 0"
+MDKD3D.EXE,0x0041d6c9,7421,je,0x41d6ec
+MDKD3D.EXE,0x0041d6cb,8b3d683a5700,mov,"edi, dword ptr [0x573a68]"
+MDKD3D.EXE,0x0041d6d1,85ff,test,"edi, edi"
+MDKD3D.EXE,0x0041d6d3,7417,je,0x41d6ec
+MDKD3D.EXE,0x0041d6d5,8b9720020000,mov,"edx, dword ptr [edi + 0x220]"
+MDKD3D.EXE,0x0041d6db,89f8,mov,"eax, edi"
+MDKD3D.EXE,0x0041d6dd,85d2,test,"edx, edx"
+MDKD3D.EXE,0x0041d6df,740b,je,0x41d6ec
+MDKD3D.EXE,0x0041d6e1,8d8718010000,lea,"eax, [edi + 0x118]"
+MDKD3D.EXE,0x0041d6e7,e8dc340200,call,0x440bc8
+MDKD3D.EXE,0x0045ca88,55,push,ebp
+MDKD3D.EXE,0x0045ca89,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0045ca8b,53,push,ebx
+MDKD3D.EXE,0x0045ca8c,51,push,ecx
+MDKD3D.EXE,0x0045ca8d,52,push,edx
+MDKD3D.EXE,0x0045ca8e,56,push,esi
+MDKD3D.EXE,0x0045ca8f,57,push,edi
+MDKD3D.EXE,0x0045ca90,81ec5c000000,sub,"esp, 0x5c"
+MDKD3D.EXE,0x0045ca96,8945e0,mov,"dword ptr [ebp - 0x20], eax"
+MDKD3D.EXE,0x0045ca99,c745e800000000,mov,"dword ptr [ebp - 0x18], 0"
+MDKD3D.EXE,0x0045caa0,837de850,cmp,"dword ptr [ebp - 0x18], 0x50"
+MDKD3D.EXE,0x0045caa4,7d2a,jge,0x45cad0
+MDKD3D.EXE,0x0045caa6,6945e888000000,imul,"eax, dword ptr [ebp - 0x18], 0x88"
+MDKD3D.EXE,0x0045caad,ba840a5200,mov,"edx, 0x520a84"
+MDKD3D.EXE,0x0045cab2,01c2,add,"edx, eax"
+MDKD3D.EXE,0x0045cab4,8b45e0,mov,"eax, dword ptr [ebp - 0x20]"
+MDKD3D.EXE,0x0045cab7,e884d5fdff,call,0x43a040
+MDKD3D.EXE,0x0045cabc,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0045cabe,7408,je,0x45cac8
+MDKD3D.EXE,0x0045cac0,8b45e8,mov,"eax, dword ptr [ebp - 0x18]"
+MDKD3D.EXE,0x0045cac3,8945e4,mov,"dword ptr [ebp - 0x1c], eax"
+MDKD3D.EXE,0x0045cac6,eb2d,jmp,0x45caf5
+MDKD3D.EXE,0x0045cac8,8b45e8,mov,"eax, dword ptr [ebp - 0x18]"
+MDKD3D.EXE,0x0045cacb,ff45e8,inc,dword ptr [ebp - 0x18]
+MDKD3D.EXE,0x0045cace,ebd0,jmp,0x45caa0
+MDKD3D.EXE,0x0045cad0,8b45e0,mov,"eax, dword ptr [ebp - 0x20]"
+MDKD3D.EXE,0x0045cad3,50,push,eax
+MDKD3D.EXE,0x0045cad4,b820714900,mov,"eax, 0x497120"
+MDKD3D.EXE,0x0045cad9,50,push,eax
+MDKD3D.EXE,0x0045cada,8d4590,lea,"eax, [ebp - 0x70]"
+MDKD3D.EXE,0x0045cadd,50,push,eax
+MDKD3D.EXE,0x0045cade,e82eca0100,call,0x479511
+MDKD3D.EXE,0x0045cae3,83c40c,add,"esp, 0xc"
+MDKD3D.EXE,0x0045cae6,8d4590,lea,"eax, [ebp - 0x70]"
+MDKD3D.EXE,0x0045cae9,e8e2d7faff,call,0x40a2d0
+MDKD3D.EXE,0x0045caee,c745e4ffffffff,mov,"dword ptr [ebp - 0x1c], 0xffffffff"
+MDKD3D.EXE,0x0045caf5,8b45e4,mov,"eax, dword ptr [ebp - 0x1c]"
+MDKD3D.EXE,0x0045caf8,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x0045cafb,5f,pop,edi
+MDKD3D.EXE,0x0045cafc,5e,pop,esi
+MDKD3D.EXE,0x0045cafd,5a,pop,edx
+MDKD3D.EXE,0x004797c0,50,push,eax
+MDKD3D.EXE,0x004797c1,9b,wait,
+MDKD3D.EXE,0x004797c2,d93c24,fnstcw,word ptr [esp]
+MDKD3D.EXE,0x004797c5,9b,wait,
+MDKD3D.EXE,0x004797c6,ff3424,push,dword ptr [esp]
+MDKD3D.EXE,0x004797c9,c64424011f,mov,"byte ptr [esp + 1], 0x1f"
+MDKD3D.EXE,0x004797ce,d92c24,fldcw,word ptr [esp]
+MDKD3D.EXE,0x004797d1,d9fc,frndint,
+MDKD3D.EXE,0x004797d3,d96c2404,fldcw,word ptr [esp + 4]
+MDKD3D.EXE,0x004797d7,9b,wait,
+MDKD3D.EXE,0x004797d8,8d642408,lea,"esp, [esp + 8]"
+MDKD3D.EXE,0x004797dc,c3,ret,
+MDKD3D.EXE,0x00440300,55,push,ebp
+MDKD3D.EXE,0x00440301,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x00440303,53,push,ebx
+MDKD3D.EXE,0x00440304,51,push,ecx
+MDKD3D.EXE,0x00440305,52,push,edx
+MDKD3D.EXE,0x00440306,56,push,esi
+MDKD3D.EXE,0x00440307,57,push,edi
+MDKD3D.EXE,0x00440308,81ec44000000,sub,"esp, 0x44"
+MDKD3D.EXE,0x0044030e,8945e4,mov,"dword ptr [ebp - 0x1c], eax"
+MDKD3D.EXE,0x00440311,8b45e4,mov,"eax, dword ptr [ebp - 0x1c]"
+MDKD3D.EXE,0x00440314,83b84802000000,cmp,"dword ptr [eax + 0x248], 0"
+MDKD3D.EXE,0x0044031b,752f,jne,0x44034c
+MDKD3D.EXE,0x0044031d,8b45e4,mov,"eax, dword ptr [ebp - 0x1c]"
+MDKD3D.EXE,0x00440320,8b8044010000,mov,"eax, dword ptr [eax + 0x144]"
+MDKD3D.EXE,0x00440326,c1f810,sar,"eax, 0x10"
+MDKD3D.EXE,0x00440329,50,push,eax
+MDKD3D.EXE,0x0044032a,8b45e4,mov,"eax, dword ptr [ebp - 0x1c]"
+MDKD3D.EXE,0x0044032d,ff700c,push,dword ptr [eax + 0xc]
+MDKD3D.EXE,0x00440330,b8146c4900,mov,"eax, 0x496c14"
+MDKD3D.EXE,0x00440335,50,push,eax
+MDKD3D.EXE,0x00440336,8d45a8,lea,"eax, [ebp - 0x58]"
+MDKD3D.EXE,0x00440339,50,push,eax
+MDKD3D.EXE,0x0044033a,e8d2910300,call,0x479511
+MDKD3D.EXE,0x0044033f,83c410,add,"esp, 0x10"
+MDKD3D.EXE,0x00440342,8d45a8,lea,"eax, [ebp - 0x58]"
+MDKD3D.EXE,0x00440345,e8869ffcff,call,0x40a2d0
+MDKD3D.EXE,0x0044034a,eb2d,jmp,0x440379
+MDKD3D.EXE,0x0044034c,8b45e4,mov,"eax, dword ptr [ebp - 0x1c]"
+MDKD3D.EXE,0x0044034f,8b8044010000,mov,"eax, dword ptr [eax + 0x144]"
+MDKD3D.EXE,0x00440355,c1f810,sar,"eax, 0x10"
+MDKD3D.EXE,0x00440358,50,push,eax
+MDKD3D.EXE,0x00440359,8b45e4,mov,"eax, dword ptr [ebp - 0x1c]"
+MDKD3D.EXE,0x0044035c,ff700c,push,dword ptr [eax + 0xc]
+MDKD3D.EXE,0x0044035f,b8306c4900,mov,"eax, 0x496c30"
+MDKD3D.EXE,0x00440364,50,push,eax
+MDKD3D.EXE,0x00440365,8d45a8,lea,"eax, [ebp - 0x58]"
+MDKD3D.EXE,0x00440368,50,push,eax
+MDKD3D.EXE,0x00440369,e8a3910300,call,0x479511
+MDKD3D.EXE,0x0044036e,83c410,add,"esp, 0x10"
+MDKD3D.EXE,0x00440371,8d45a8,lea,"eax, [ebp - 0x58]"
+MDKD3D.EXE,0x00440374,e8579ffcff,call,0x40a2d0
+MDKD3D.EXE,0x00440379,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x0044037c,5f,pop,edi
+MDKD3D.EXE,0x0044037d,5e,pop,esi
+MDKD3D.EXE,0x0044037e,5a,pop,edx
+MDKD3D.EXE,0x0044037f,59,pop,ecx
+MDKD3D.EXE,0x00440380,5b,pop,ebx
+MDKD3D.EXE,0x00440381,5d,pop,ebp
+MDKD3D.EXE,0x00440382,c3,ret,
+MDKD3D.EXE,0x00440383,90,nop,
+MDKD3D.EXE,0x0041a1ac,55,push,ebp
+MDKD3D.EXE,0x0041a1ad,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x0041a1af,53,push,ebx
+MDKD3D.EXE,0x0041a1b0,51,push,ecx
+MDKD3D.EXE,0x0041a1b1,52,push,edx
+MDKD3D.EXE,0x0041a1b2,56,push,esi
+MDKD3D.EXE,0x0041a1b3,57,push,edi
+MDKD3D.EXE,0x0041a1b4,83ec64,sub,"esp, 0x64"
+MDKD3D.EXE,0x0041a1b7,89c7,mov,"edi, eax"
+MDKD3D.EXE,0x0041a1b9,bacc414900,mov,"edx, 0x4941cc"
+MDKD3D.EXE,0x0041a1be,e87dfe0100,call,0x43a040
+MDKD3D.EXE,0x0041a1c3,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0041a1c5,754f,jne,0x41a216
+MDKD3D.EXE,0x0041a1c7,8b15d84a5700,mov,"edx, dword ptr [0x574ad8]"
+MDKD3D.EXE,0x0041a1cd,31c9,xor,"ecx, ecx"
+MDKD3D.EXE,0x0041a1cf,85d2,test,"edx, edx"
+MDKD3D.EXE,0x0041a1d1,7e17,jle,0x41a1ea
+MDKD3D.EXE,0x0041a1d3,31f6,xor,"esi, esi"
+MDKD3D.EXE,0x0041a1d5,8b1de04a5700,mov,"ebx, dword ptr [0x574ae0]"
+MDKD3D.EXE,0x0041a1db,01f3,add,"ebx, esi"
+MDKD3D.EXE,0x0041a1dd,89f8,mov,"eax, edi"
+MDKD3D.EXE,0x0041a1df,89da,mov,"edx, ebx"
+MDKD3D.EXE,0x0041a1e1,e85afe0100,call,0x43a040
+MDKD3D.EXE,0x0041a1e6,85c0,test,"eax, eax"
+MDKD3D.EXE,0x0041a1e8,7435,je,0x41a21f
+MDKD3D.EXE,0x0041a1ea,3b0dd84a5700,cmp,"ecx, dword ptr [0x574ad8]"
+MDKD3D.EXE,0x0041a1f0,753f,jne,0x41a231
+MDKD3D.EXE,0x0041a1f2,57,push,edi
+MDKD3D.EXE,0x0041a1f3,68d4414900,push,0x4941d4
+MDKD3D.EXE,0x0041a1f8,8d4588,lea,"eax, [ebp - 0x78]"
+MDKD3D.EXE,0x0041a1fb,50,push,eax
+MDKD3D.EXE,0x0041a1fc,e810f30500,call,0x479511
+MDKD3D.EXE,0x0041a201,83c40c,add,"esp, 0xc"
+MDKD3D.EXE,0x0041a204,8d4588,lea,"eax, [ebp - 0x78]"
+MDKD3D.EXE,0x0041a207,e8c400ffff,call,0x40a2d0
+MDKD3D.EXE,0x0041a20c,8d65ec,lea,"esp, [ebp - 0x14]"
+MDKD3D.EXE,0x0041a20f,5f,pop,edi
+MDKD3D.EXE,0x0041a210,5e,pop,esi
+MDKD3D.EXE,0x0041a211,5a,pop,edx
+MDKD3D.EXE,0x0041a212,59,pop,ecx
+MDKD3D.EXE,0x0041a213,5b,pop,ebx
+MDKD3D.EXE,0x0041a214,5d,pop,ebp
+MDKD3D.EXE,0x0041a215,c3,ret,
+MDKD3D.EXE,0x004081a4,55,push,ebp
+MDKD3D.EXE,0x004081a5,89e5,mov,"ebp, esp"
+MDKD3D.EXE,0x004081a7,56,push,esi
+MDKD3D.EXE,0x004081a8,57,push,edi
+MDKD3D.EXE,0x004081a9,83ec14,sub,"esp, 0x14"
+MDKD3D.EXE,0x004081ac,8945f4,mov,"dword ptr [ebp - 0xc], eax"
+MDKD3D.EXE,0x004081af,89d6,mov,"esi, edx"
+MDKD3D.EXE,0x004081b1,bf00010000,mov,"edi, 0x100"
+MDKD3D.EXE,0x004081b6,894df0,mov,"dword ptr [ebp - 0x10], ecx"
+MDKD3D.EXE,0x004081b9,89c1,mov,"ecx, eax"
+MDKD3D.EXE,0x004081bb,8d9000040000,lea,"edx, [eax + 0x400]"
+MDKD3D.EXE,0x004081c1,29df,sub,"edi, ebx"
+MDKD3D.EXE,0x004081c3,8955e8,mov,"dword ptr [ebp - 0x18], edx"
+MDKD3D.EXE,0x004081c6,31d2,xor,"edx, edx"
+MDKD3D.EXE,0x004081c8,8a5128,mov,"dl, byte ptr [ecx + 0x28]"
+MDKD3D.EXE,0x004081cb,0fafd7,imul,"edx, edi"
+MDKD3D.EXE,0x004081ce,31c0,xor,"eax, eax"
+MDKD3D.EXE,0x004081d0,8a06,mov,"al, byte ptr [esi]"
+MDKD3D.EXE,0x004081d2,0fafc3,imul,"eax, ebx"
+MDKD3D.EXE,0x004081d5,01c2,add,"edx, eax"
+MDKD3D.EXE,0x004081d7,c1fa08,sar,"edx, 8"
+MDKD3D.EXE,0x004081da,8855e4,mov,"byte ptr [ebp - 0x1c], dl"
+MDKD3D.EXE,0x004081dd,31d2,xor,"edx, edx"
+MDKD3D.EXE,0x004081df,8a5129,mov,"dl, byte ptr [ecx + 0x29]"
+MDKD3D.EXE,0x004081e2,0fafd7,imul,"edx, edi"
+MDKD3D.EXE,0x004081e5,8955ec,mov,"dword ptr [ebp - 0x14], edx"
+MDKD3D.EXE,0x004081e8,31d2,xor,"edx, edx"
+MDKD3D.EXE,0x004081ea,8a5601,mov,"dl, byte ptr [esi + 1]"
+MDKD3D.EXE,0x00403622,dc1df8304900,fcomp,qword ptr [0x4930f8]
+MDKD3D.EXE,0x00403716,dc1d00314900,fcomp,qword ptr [0x493100]
+MDKD3D.EXE,0x0040371c,dfe0,fnstsw,ax
+MDKD3D.EXE,0x0040371e,9e,sahf,
+MDKD3D.EXE,0x0040371f,760c,jbe,0x40372d
+MDKD3D.EXE,0x00403721,c7413c00000000,mov,"dword ptr [ecx + 0x3c], 0"
+MDKD3D.EXE,0x00403728,e90affffff,jmp,0x403637
+MDKD3D.EXE,0x0040372d,db4130,fild,dword ptr [ecx + 0x30]
+MDKD3D.EXE,0x00403730,dd0500314900,fld,qword ptr [0x493100]
+MDKD3D.EXE,0x00403736,dc65dc,fsub,qword ptr [ebp - 0x24]
+MDKD3D.EXE,0x00403739,dec9,fmulp,st(1)
+MDKD3D.EXE,0x0040373b,dc0d08314900,fmul,qword ptr [0x493108]
+MDKD3D.EXE,0x0042ba95,bab0554900,mov,"edx, 0x4955b0"
+MDKD3D.EXE,0x0041b1ae,6800444900,push,0x494400
+MDK95.EXE,0x0040c93f,81fb00ffffff,cmp,"ebx, 0xffffff00"
+MDK95.EXE,0x0040c945,7f35,jg,0x40c97c
+MDK95.EXE,0x0040c947,81fb22fcffff,cmp,"ebx, 0xfffffc22"
+MDK95.EXE,0x0040c94d,7f08,jg,0x40c957
+MDK95.EXE,0x0040c94f,81fb0efcffff,cmp,"ebx, 0xfffffc0e"
+MDK95.EXE,0x0040c955,7d2f,jge,0x40c986
+MDK95.EXE,0x0040c957,81fb00fcffff,cmp,"ebx, 0xfffffc00"
+MDK95.EXE,0x0040c95d,7f08,jg,0x40c967
+MDK95.EXE,0x0040c95f,81fbfdfbffff,cmp,"ebx, 0xfffffbfd"
+MDK95.EXE,0x0040c965,7d33,jge,0x40c99a
+MDK95.EXE,0x0040c967,81fbfcfbffff,cmp,"ebx, 0xfffffbfc"
+MDK95.EXE,0x0040c96d,7f0d,jg,0x40c97c
+MDK95.EXE,0x0040c96f,7549,jne,0x40c9ba
+MDK95.EXE,0x0040c971,89cb,mov,"ebx, ecx"
+MDK95.EXE,0x0040c973,89f0,mov,"eax, esi"
+MDK95.EXE,0x0040c975,e8c61f0600,call,0x46e940
+MDK95.EXE,0x0040c97a,eb94,jmp,0x40c910
+MDK95.EXE,0x0040c97c,89d8,mov,"eax, ebx"
+MDK95.EXE,0x0040c97e,f7d8,neg,eax
+MDK95.EXE,0x0040c980,89d3,mov,"ebx, edx"
+MDK95.EXE,0x0040c982,89f2,mov,"edx, esi"
+MDK95.EXE,0x0040c984,eb85,jmp,0x40c90b
+MDK95.EXE,0x0040c986,8d83e8030000,lea,"eax, [ebx + 0x3e8]"
+MDK95.EXE,0x0040c98c,89d3,mov,"ebx, edx"
+MDK95.EXE,0x0040c98e,89f2,mov,"edx, esi"
+MDK95.EXE,0x0040c990,e8dbdd0600,call,0x47a770
+MDK95.EXE,0x0040c995,e976ffffff,jmp,0x40c910
+MDK95.EXE,0x0040c99a,b800fcffff,mov,"eax, 0xfffffc00"
+MDK95.EXE,0x0040c99f,29d8,sub,"eax, ebx"
+MDK95.EXE,0x0040c9a1,8b1d200b5400,mov,"ebx, dword ptr [0x540b20]"
+MDK95.EXE,0x0040c9a7,c1e008,shl,"eax, 8"
+MDK95.EXE,0x0040c9aa,01d8,add,"eax, ebx"
+MDK95.EXE,0x0040c9ac,89d3,mov,"ebx, edx"
+MDK95.EXE,0x0040c9ae,89f2,mov,"edx, esi"
+MDK95.EXE,0x0040c9b0,e8bb5f0000,call,0x412970
+MDK95.EXE,0x0040c9b5,e956ffffff,jmp,0x40c910

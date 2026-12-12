@@ -1,0 +1,13 @@
+call_va,target_va,arguments_and_result,preservation_or_cleanup
+0x0041ab41,0x00417450,EAX=first vector EDX=first+12,x87 ST0 immediately stored and compared
+0x004491eb,0x0045da90,"EAX=operation and three stacked floats, EAX result stored",callee ret 0xc at 45daae
+0x004310fd,0x00403a7c,EAX=record/name EDX=base+offset EBX=zero-extended volume ECX=zero-extended flags,"no stack args, saves ESI EDI EBP"
+0x00403aa0,0x00403c38,"EAX=name, EAX tested on return","EDX still holds WAV, saves EBX ECX EDX EBP"
+0x00403c4f,0x0043a040,"EAX=stored name EDX=query, EAX boolean","ECX still list node, EBX saved, EAX and EDX advanced"
+0x00402ee1,0x00402d5c,EAX=sample,"saves EBX ECX EDX EBP, wrapper reuses three args"
+0x00402efa,0x00402db0,"EAX=handle EDX=sample EBX=flags ECX=position copy, five dwords forwarded right to left","ret 0x14 at 402dd0 and 402ed2, wrapper ret 0x14 at 402f05"
+0x0043c875,0x00440bc8,"EAX=object, caller retains EDX",EBX ECX EDX ESI EDI EBP restored at 45a177
+0x0043bde2,0x0045fd4c,"EAX=arena, EAX result tested",EBX ECX EDX ESI EDI EBP restored on success
+0x0045fe21,0x004793c0,EAX=object EDX=0 EBX=0x32e,"ECX retained, EAX restored"
+0x00423577,0x0047a40f,EAX=buffer EDX=1 EBX=chunk ECX=file,caller uses ESI chunk length after call
+0x00440d28,0x00479511,"variadic, five stack dwords","caller add esp,0x14"

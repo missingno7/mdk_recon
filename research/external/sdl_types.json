@@ -1,0 +1,870 @@
+{
+  "exe": "MDKD3D.EXE",
+  "kind": "reconstructed label",
+  "units": "bytes",
+  "partial": true,
+  "types": [
+    {
+      "name": "MdkObject",
+      "size": null,
+      "space": "runtime",
+      "source": "src/game/objects/MdkObject.h and individual mentions",
+      "members": [
+        {
+          "offset": 7,
+          "hex": "0x7",
+          "name": "target_mode",
+          "type": "u8",
+          "mentions": [
+            "src/game/objects/MdkObject.h:163"
+          ]
+        },
+        {
+          "offset": 28,
+          "hex": "0x1c",
+          "name": "spawn_x_or_pivot",
+          "mentions": [
+            "src/game/objects/MdkObject.h:231"
+          ]
+        },
+        {
+          "offset": 68,
+          "hex": "0x44",
+          "name": "friction",
+          "mentions": [
+            "src/game/objects/MdkObject.h:191"
+          ]
+        },
+        {
+          "offset": 72,
+          "hex": "0x48",
+          "name": "gravity",
+          "mentions": [
+            "src/game/objects/MdkObject.h:191"
+          ]
+        },
+        {
+          "offset": 76,
+          "hex": "0x4c",
+          "name": "yaw",
+          "mentions": [
+            "src/game/objects/MdkObject.h:99"
+          ]
+        },
+        {
+          "offset": 80,
+          "hex": "0x50",
+          "name": "last_yaw",
+          "mentions": [
+            "src/game/objects/MdkObject.h:179"
+          ]
+        },
+        {
+          "offset": 84,
+          "hex": "0x54",
+          "name": "roll",
+          "mentions": [
+            "src/game/objects/MdkObject.h:99"
+          ]
+        },
+        {
+          "offset": 88,
+          "hex": "0x58",
+          "name": "scale",
+          "mentions": [
+            "src/game/objects/MdkObject.h:104"
+          ]
+        },
+        {
+          "offset": 92,
+          "hex": "0x5c",
+          "name": "height_offset",
+          "mentions": [
+            "src/game/objects/MdkObject.h:185",
+            "src/game/objects/MdkObject.h:308",
+            "tests/game/RollingBallTests.cpp:82"
+          ]
+        },
+        {
+          "offset": 224,
+          "hex": "0xe0",
+          "name": "animation_fps",
+          "mentions": [
+            "src/game/objects/MdkObject.h:272"
+          ]
+        },
+        {
+          "offset": 230,
+          "hex": "0xe6",
+          "name": "path_stop_frame",
+          "type": "s16",
+          "mentions": [
+            "src/game/objects/MdkObject.h:204"
+          ]
+        },
+        {
+          "offset": 256,
+          "hex": "0x100",
+          "name": "path_end",
+          "mentions": [
+            "src/game/objects/MdkObject.h:204"
+          ]
+        },
+        {
+          "offset": 260,
+          "hex": "0x104",
+          "name": "opcode199",
+          "type": "f32",
+          "mentions": [
+            "src/game/objects/MdkObject.h:165"
+          ]
+        },
+        {
+          "offset": 268,
+          "hex": "0x10c",
+          "name": "commanded_pc",
+          "mentions": [
+            "src/game/objects/MdkObject.h:142"
+          ]
+        },
+        {
+          "offset": 280,
+          "hex": "0x118",
+          "name": "end_frame",
+          "mentions": [
+            "src/game/objects/MdkObject.h:274",
+            "src/game/objects/MdkObject.h:80"
+          ]
+        },
+        {
+          "offset": 282,
+          "hex": "0x11a",
+          "name": "priority",
+          "type": "u8",
+          "mentions": [
+            "src/game/objects/MdkObject.h:160"
+          ]
+        },
+        {
+          "offset": 283,
+          "hex": "0x11b",
+          "name": "obey",
+          "type": "u8",
+          "mentions": [
+            "src/game/objects/MdkObject.h:160"
+          ]
+        },
+        {
+          "offset": 286,
+          "hex": "0x11e",
+          "name": "motion_command",
+          "type": "u8",
+          "mentions": [
+            "src/game/objects/MdkObject.h:170"
+          ]
+        },
+        {
+          "offset": 287,
+          "hex": "0x11f",
+          "name": "parameter",
+          "mentions": [
+            "src/game/objects/MdkObject.h:171"
+          ]
+        },
+        {
+          "offset": 300,
+          "hex": "0x12c",
+          "name": "waypoint_or_formation",
+          "mentions": [
+            "src/game/objects/MdkObject.h:181",
+            "src/game/scripts/ObjectMotion.h:210"
+          ]
+        },
+        {
+          "offset": 312,
+          "hex": "0x138",
+          "name": "leader",
+          "mentions": [
+            "src/game/objects/MdkObject.h:122"
+          ]
+        },
+        {
+          "offset": 316,
+          "hex": "0x13c",
+          "name": "pitch",
+          "mentions": [
+            "src/game/objects/MdkObject.h:99"
+          ]
+        },
+        {
+          "offset": 320,
+          "hex": "0x140",
+          "name": "sound_name",
+          "mentions": [
+            "src/game/objects/MdkObject.h:213"
+          ]
+        },
+        {
+          "offset": 324,
+          "hex": "0x144",
+          "name": "sound_frame",
+          "mentions": [
+            "src/game/objects/MdkObject.h:213"
+          ]
+        },
+        {
+          "offset": 326,
+          "hex": "0x146",
+          "name": "instance_id",
+          "mentions": [
+            "src/game/objects/MdkObject.h:94"
+          ]
+        },
+        {
+          "offset": 328,
+          "hex": "0x148",
+          "name": "flags",
+          "mentions": [
+            "src/game/objects/MdkObject.h:31"
+          ]
+        },
+        {
+          "offset": 331,
+          "hex": "0x14b",
+          "name": "flags_3",
+          "mentions": [
+            "src/game/objects/MdkObject.h:31",
+            "src/game/objects/MdkObject.h:67",
+            "tests/game/RootMotionTests.cpp:48"
+          ]
+        },
+        {
+          "offset": 332,
+          "hex": "0x14c",
+          "name": "contact_flags",
+          "mentions": [
+            "src/game/objects/MdkObject.h:116",
+            "src/game/objects/MdkObject.h:74"
+          ]
+        },
+        {
+          "offset": 336,
+          "hex": "0x150",
+          "name": "ricochet_sound",
+          "mentions": [
+            "src/game/objects/MdkObject.h:265"
+          ]
+        },
+        {
+          "offset": 340,
+          "hex": "0x154",
+          "name": "explosion_sound",
+          "mentions": [
+            "src/game/objects/MdkObject.h:265"
+          ]
+        },
+        {
+          "offset": 384,
+          "hex": "0x180",
+          "name": "previous_position",
+          "mentions": [
+            "src/game/objects/MdkObject.h:107"
+          ]
+        },
+        {
+          "offset": 408,
+          "hex": "0x198",
+          "name": "bounds",
+          "type": "f32[6]",
+          "mentions": [
+            "src/game/scripts/ScriptRuntime.h:974"
+          ]
+        },
+        {
+          "offset": 432,
+          "hex": "0x1b0",
+          "name": "attachment_points",
+          "mentions": [
+            "src/game/objects/MdkObject.h:355"
+          ]
+        },
+        {
+          "offset": 528,
+          "hex": "0x210",
+          "name": "hit_position",
+          "mentions": [
+            "src/game/objects/MdkObject.h:224"
+          ]
+        },
+        {
+          "offset": 540,
+          "hex": "0x21c",
+          "name": "hit_part",
+          "mentions": [
+            "src/game/objects/MdkObject.h:224"
+          ]
+        },
+        {
+          "offset": 541,
+          "hex": "0x21d",
+          "name": "hit_cause",
+          "type": "s8",
+          "mentions": [
+            "src/game/objects/MdkObject.h:151",
+            "src/game/scripts/Items.h:98"
+          ]
+        },
+        {
+          "offset": 542,
+          "hex": "0x21e",
+          "name": "hit_event",
+          "type": "s8",
+          "mentions": [
+            "src/game/objects/MdkObject.h:148"
+          ]
+        },
+        {
+          "offset": 548,
+          "hex": "0x224",
+          "name": "hit_yaw",
+          "mentions": [
+            "src/game/objects/MdkObject.h:152"
+          ]
+        },
+        {
+          "offset": 564,
+          "hex": "0x234",
+          "name": "script_vars",
+          "type": "f32[4]",
+          "mentions": [
+            "src/game/objects/MdkObject.h:118"
+          ]
+        },
+        {
+          "offset": 580,
+          "hex": "0x244",
+          "name": "script_flags",
+          "mentions": [
+            "src/game/objects/MdkObject.h:114"
+          ]
+        },
+        {
+          "offset": 660,
+          "hex": "0x294",
+          "name": "push_x",
+          "mentions": [
+            "src/game/objects/MdkObject.h:195"
+          ]
+        },
+        {
+          "offset": 672,
+          "hex": "0x2a0",
+          "name": "replans",
+          "mentions": [
+            "src/game/objects/MdkObject.h:175"
+          ]
+        },
+        {
+          "offset": 673,
+          "hex": "0x2a1",
+          "name": "stuck_ticks",
+          "mentions": [
+            "src/game/objects/MdkObject.h:175"
+          ]
+        },
+        {
+          "offset": 674,
+          "hex": "0x2a2",
+          "name": "maximum_health",
+          "mentions": [
+            "src/game/objects/MdkObject.h:110"
+          ]
+        },
+        {
+          "offset": 676,
+          "hex": "0x2a4",
+          "name": "stuck_distance",
+          "mentions": [
+            "src/game/objects/MdkObject.h:175"
+          ]
+        },
+        {
+          "offset": 696,
+          "hex": "0x2b8",
+          "name": "linked_object",
+          "mentions": [
+            "src/game/objects/MdkObject.h:120",
+            "src/game/scripts/ScriptVm.cpp:1482"
+          ]
+        },
+        {
+          "offset": 704,
+          "hex": "0x2c0",
+          "name": "opcode210",
+          "mentions": [
+            "src/game/objects/MdkObject.h:165"
+          ]
+        },
+        {
+          "offset": 708,
+          "hex": "0x2c4",
+          "name": "blast_limit",
+          "mentions": [
+            "src/game/objects/MdkObject.h:222"
+          ]
+        },
+        {
+          "offset": 712,
+          "hex": "0x2c8",
+          "name": "hidden_mask",
+          "mentions": [
+            "src/game/objects/MdkObject.h:125"
+          ]
+        },
+        {
+          "offset": 716,
+          "hex": "0x2cc",
+          "name": "locked_mask",
+          "mentions": [
+            "src/game/objects/MdkObject.h:127"
+          ]
+        },
+        {
+          "offset": 720,
+          "hex": "0x2d0",
+          "name": "line_colour",
+          "mentions": [
+            "src/game/objects/MdkObject.h:238",
+            "src/game/objects/RopeView.h:24"
+          ]
+        },
+        {
+          "offset": 770,
+          "hex": "0x302",
+          "name": "variant_data",
+          "mentions": [
+            "src/game/objects/MdkObject.h:197",
+            "src/game/objects/MdkObject.h:231",
+            "src/game/scripts/ObjectMotion.h:221"
+          ]
+        },
+        {
+          "offset": 774,
+          "hex": "0x306",
+          "name": "variant_timer_or_length",
+          "mentions": [
+            "src/game/objects/MdkObject.h:197",
+            "src/game/objects/MdkObject.h:232",
+            "src/game/objects/MdkObject.h:246"
+          ]
+        },
+        {
+          "offset": 778,
+          "hex": "0x30a",
+          "name": "variant_gain_or_item",
+          "mentions": [
+            "src/game/objects/MdkObject.h:219",
+            "src/game/objects/MdkObject.h:231"
+          ]
+        },
+        {
+          "offset": 782,
+          "hex": "0x30e",
+          "name": "variant_yaw_or_ticks",
+          "mentions": [
+            "src/game/objects/MdkObject.h:219",
+            "src/game/objects/MdkObject.h:232"
+          ]
+        },
+        {
+          "offset": 786,
+          "hex": "0x312",
+          "name": "door_state",
+          "mentions": [
+            "src/game/scripts/ObjectBehaviors.h:26",
+            "src/game/scripts/ScriptVm.h:101",
+            "tests/game/ScriptVmTests.cpp:55"
+          ]
+        },
+        {
+          "offset": 806,
+          "hex": "0x326",
+          "name": "rolling_radius_or_mask",
+          "mentions": [
+            "src/game/objects/MdkObject.h:228"
+          ]
+        },
+        {
+          "offset": 810,
+          "hex": "0x32a",
+          "name": "door_mask",
+          "mentions": [
+            "src/game/objects/MdkObject.h:246"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Arena",
+      "size": null,
+      "space": "runtime",
+      "source": "src/game and individual mentions",
+      "members": [
+        {
+          "offset": 92,
+          "hex": "0x5c",
+          "name": "effects",
+          "mentions": [
+            "src/game/scripts/Effects.h:26"
+          ]
+        },
+        {
+          "offset": 204,
+          "hex": "0xcc",
+          "name": "group_counters",
+          "mentions": [
+            "src/game/scripts/ScriptRuntime.h:261"
+          ]
+        },
+        {
+          "offset": 1102,
+          "hex": "0x44e",
+          "name": "minimum_z",
+          "mentions": [
+            "src/game/collision/ArenaSpace.h:120"
+          ]
+        },
+        {
+          "offset": 1118,
+          "hex": "0x45e",
+          "name": "fans",
+          "mentions": [
+            "src/game/scripts/Fans.h:16"
+          ]
+        },
+        {
+          "offset": 1122,
+          "hex": "0x462",
+          "name": "camera_pitch",
+          "mentions": [
+            "src/game/scripts/ScriptRuntime.h:593"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommonHeader",
+      "size": 20,
+      "space": "file",
+      "source": "docs/formats.md:38-42",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "size_minus_4",
+          "type": "u32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "internal_name",
+          "type": "char[12]"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "size_minus_16",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "MTOArena",
+      "size": null,
+      "space": "file",
+      "source": "docs/formats.md:97-103",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "models"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "palette"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "world"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "archive_size"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "texture_archive"
+        }
+      ]
+    },
+    {
+      "name": "Triangle",
+      "size": 36,
+      "space": "file",
+      "source": "docs/formats.md:150-159",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "vertex_indices",
+          "type": "s16[3]"
+        },
+        {
+          "offset": 6,
+          "hex": "0x6",
+          "name": "material",
+          "type": "s16"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "texcoords",
+          "type": "f32[6]"
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "flags",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "Vertex",
+      "size": 12,
+      "space": "file",
+      "source": "docs/formats.md:152",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "x",
+          "type": "f32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "y",
+          "type": "f32"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "z",
+          "type": "f32"
+        }
+      ]
+    },
+    {
+      "name": "SNIEntry",
+      "size": 24,
+      "space": "file",
+      "source": "docs/formats.md:208",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[12]"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "flags",
+          "type": "u16"
+        },
+        {
+          "offset": 14,
+          "hex": "0xe",
+          "name": "volume",
+          "type": "u16"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "offset",
+          "type": "u32"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "length",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "DTIArenaEntry",
+      "size": 16,
+      "space": "file",
+      "source": "docs/formats.md:68",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[8]"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "offset",
+          "type": "u32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "pitch",
+          "type": "f32"
+        }
+      ]
+    },
+    {
+      "name": "DTIRecord",
+      "size": 36,
+      "space": "file",
+      "source": "docs/formats.md:77",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "type",
+          "type": "u32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "id",
+          "type": "s32"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "angle",
+          "type": "f32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "position",
+          "type": "f32[3]"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "name",
+          "type": "char[12]"
+        }
+      ]
+    },
+    {
+      "name": "TextureEntry",
+      "size": 24,
+      "space": "file",
+      "source": "docs/formats.md:166-167",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[8]"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "kind",
+          "type": "u32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "value",
+          "type": "u32"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "unknown",
+          "type": "f32"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "offset",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "BNIEntry",
+      "size": 16,
+      "space": "file",
+      "source": "docs/formats.md:188",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[12]"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "offset",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "RLEFrame",
+      "size": null,
+      "space": "file",
+      "source": "docs/formats.md:192",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "width",
+          "type": "u16"
+        },
+        {
+          "offset": 2,
+          "hex": "0x2",
+          "name": "height",
+          "type": "u16"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "x",
+          "type": "s16"
+        },
+        {
+          "offset": 6,
+          "hex": "0x6",
+          "name": "y",
+          "type": "s16"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "runs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3941 @@
+{
+  "exe": "MDKD3D.EXE",
+  "kind": "reconstructed label",
+  "units": "bytes",
+  "partial": true,
+  "types": [
+    {
+      "name": "Object",
+      "size": 814,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part1.md:106-166, notes_part2.md:125-184, notes_part3.md:77-124, docs/engine.md:34-121,1244-1246",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "next",
+          "mentions": [
+            "docs/gameplay.md:1891"
+          ]
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "model_index",
+          "type": "u16"
+        },
+        {
+          "offset": 6,
+          "hex": "0x6",
+          "name": "active",
+          "type": "u8",
+          "mentions": [
+            "docs/engine.md:43",
+            "docs/gameplay.md:1039",
+            "docs/gameplay.md:2875",
+            "docs/gameplay.md:639"
+          ]
+        },
+        {
+          "offset": 7,
+          "hex": "0x7",
+          "name": "target_mode",
+          "type": "u8",
+          "mentions": [
+            "docs/engine.md:45",
+            "docs/script_opcodes.md:258",
+            "docs/scripts/notes_part1.md:38",
+            "docs/scripts/notes_part1.md:40",
+            "docs/scripts/notes_part2.md:101",
+            "docs/scripts/notes_part2.md:265",
+            "docs/scripts/notes_part3.md:196",
+            "game/objects/mdk_object.gd:129",
+            "tools/python/script_opcodes.json:6570",
+            "tools/python/script_opcodes.json:6572"
+          ]
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "health",
+          "type": "s32",
+          "mentions": [
+            "docs/engine.md:431",
+            "docs/gameplay.md:2875",
+            "docs/script_opcodes.md:165",
+            "docs/script_opcodes.md:25",
+            "docs/script_opcodes.md:64",
+            "docs/scripts/notes_part3.md:70",
+            "tools/python/script_opcodes.json:1197",
+            "tools/python/script_opcodes.json:1199",
+            "tools/python/script_opcodes.json:2822",
+            "tools/python/script_opcodes.json:2835",
+            "tools/python/script_opcodes.json:2995",
+            "tools/python/script_opcodes.json:3007",
+            "tools/python/script_opcodes.json:334",
+            "tools/python/script_opcodes.json:336",
+            "tools/python/script_opcodes.json:3929",
+            "tools/python/script_opcodes.json:3931"
+          ]
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "model",
+          "mentions": [
+            "docs/script_opcodes.md:19",
+            "docs/script_opcodes.md:39",
+            "docs/script_opcodes.md:50",
+            "docs/script_opcodes.md:98",
+            "docs/scripts/notes_part1.md:46",
+            "docs/scripts/notes_part3.md:8",
+            "tools/python/script_opcodes.json:2077",
+            "tools/python/script_opcodes.json:2079",
+            "tools/python/script_opcodes.json:209",
+            "tools/python/script_opcodes.json:606",
+            "tools/python/script_opcodes.json:609",
+            "tools/python/script_opcodes.json:852",
+            "tools/python/script_opcodes.json:855"
+          ]
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "x",
+          "mentions": [
+            "docs/engine.md:1107",
+            "docs/engine.md:838",
+            "docs/gameplay.md:1051",
+            "docs/gameplay.md:1166",
+            "docs/gameplay.md:1759",
+            "docs/practice_room.md:37",
+            "docs/script_opcodes.md:187",
+            "docs/script_opcodes.md:244",
+            "docs/script_opcodes.md:245",
+            "docs/script_opcodes.md:53",
+            "docs/script_opcodes.md:87",
+            "docs/script_opcodes.md:97",
+            "docs/scripts/notes_part3.md:51",
+            "docs/sound.md:306",
+            "tools/python/script_opcodes.json:1228",
+            "tools/python/script_opcodes.json:1788",
+            "tools/python/script_opcodes.json:1790",
+            "tools/python/script_opcodes.json:1998",
+            "tools/python/script_opcodes.json:2044",
+            "tools/python/script_opcodes.json:2046",
+            "tools/python/script_opcodes.json:2686",
+            "tools/python/script_opcodes.json:2744",
+            "tools/python/script_opcodes.json:2883",
+            "tools/python/script_opcodes.json:305",
+            "tools/python/script_opcodes.json:4184",
+            "tools/python/script_opcodes.json:4329",
+            "tools/python/script_opcodes.json:4509",
+            "tools/python/script_opcodes.json:4536",
+            "tools/python/script_opcodes.json:4558",
+            "tools/python/script_opcodes.json:4561",
+            "tools/python/script_opcodes.json:4791",
+            "tools/python/script_opcodes.json:4877",
+            "tools/python/script_opcodes.json:4920",
+            "tools/python/script_opcodes.json:5643",
+            "tools/python/script_opcodes.json:6127",
+            "tools/python/script_opcodes.json:6178",
+            "tools/python/script_opcodes.json:6180",
+            "tools/python/script_opcodes.json:6214",
+            "tools/python/script_opcodes.json:6216",
+            "tools/python/script_opcodes.json:930",
+            "tools/python/script_opcodes.json:932"
+          ]
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "y",
+          "mentions": [
+            "docs/script_opcodes.md:14",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:1791",
+            "tools/python/script_opcodes.json:6217"
+          ]
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "z",
+          "mentions": [
+            "tools/python/script_opcodes.json:1792",
+            "tools/python/script_opcodes.json:6218"
+          ]
+        },
+        {
+          "offset": 28,
+          "hex": "0x1c",
+          "name": "spawn_x_or_pivot",
+          "mentions": [
+            "docs/engine.md:867",
+            "docs/script_opcodes.md:233",
+            "game/objects/mdk_object.gd:211",
+            "tools/python/script_opcodes.json:5806",
+            "tools/python/script_opcodes.json:5808"
+          ]
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "spawn_y",
+          "mentions": [
+            "tools/python/script_opcodes.json:5809"
+          ]
+        },
+        {
+          "offset": 36,
+          "hex": "0x24",
+          "name": "spawn_z",
+          "mentions": [
+            "tools/python/script_opcodes.json:5810"
+          ]
+        },
+        {
+          "offset": 40,
+          "hex": "0x28",
+          "name": "vx",
+          "mentions": [
+            "docs/engine.md:839",
+            "docs/gameplay.md:658",
+            "docs/script_opcodes.md:200",
+            "docs/script_opcodes.md:218",
+            "docs/script_opcodes.md:236",
+            "docs/script_opcodes.md:89",
+            "docs/script_opcodes.md:90",
+            "tools/python/script_opcodes.json:1817",
+            "tools/python/script_opcodes.json:1842",
+            "tools/python/script_opcodes.json:1844",
+            "tools/python/script_opcodes.json:1865",
+            "tools/python/script_opcodes.json:2155",
+            "tools/python/script_opcodes.json:3895",
+            "tools/python/script_opcodes.json:4277",
+            "tools/python/script_opcodes.json:4761",
+            "tools/python/script_opcodes.json:4819",
+            "tools/python/script_opcodes.json:4946",
+            "tools/python/script_opcodes.json:4950",
+            "tools/python/script_opcodes.json:5411",
+            "tools/python/script_opcodes.json:5413",
+            "tools/python/script_opcodes.json:5897",
+            "tools/python/script_opcodes.json:5902"
+          ]
+        },
+        {
+          "offset": 44,
+          "hex": "0x2c",
+          "name": "vy",
+          "mentions": [
+            "docs/script_opcodes.md:218",
+            "docs/script_opcodes.md:89",
+            "tools/python/script_opcodes.json:1818",
+            "tools/python/script_opcodes.json:1842",
+            "tools/python/script_opcodes.json:1845",
+            "tools/python/script_opcodes.json:2156",
+            "tools/python/script_opcodes.json:3896",
+            "tools/python/script_opcodes.json:4278",
+            "tools/python/script_opcodes.json:4762",
+            "tools/python/script_opcodes.json:4820",
+            "tools/python/script_opcodes.json:4951",
+            "tools/python/script_opcodes.json:5411",
+            "tools/python/script_opcodes.json:5414"
+          ]
+        },
+        {
+          "offset": 48,
+          "hex": "0x30",
+          "name": "vz",
+          "mentions": [
+            "docs/gameplay.md:659",
+            "docs/script_opcodes.md:196",
+            "docs/script_opcodes.md:218",
+            "docs/script_opcodes.md:46",
+            "docs/script_opcodes.md:63",
+            "tools/python/script_opcodes.json:1178",
+            "tools/python/script_opcodes.json:1819",
+            "tools/python/script_opcodes.json:2157",
+            "tools/python/script_opcodes.json:3897",
+            "tools/python/script_opcodes.json:4279",
+            "tools/python/script_opcodes.json:4763",
+            "tools/python/script_opcodes.json:4817",
+            "tools/python/script_opcodes.json:4821",
+            "tools/python/script_opcodes.json:4952",
+            "tools/python/script_opcodes.json:5411",
+            "tools/python/script_opcodes.json:5415",
+            "tools/python/script_opcodes.json:756",
+            "tools/python/script_opcodes.json:758"
+          ]
+        },
+        {
+          "offset": 52,
+          "hex": "0x34",
+          "name": "speed",
+          "mentions": [
+            "docs/engine.md:194",
+            "docs/script_opcodes.md:192",
+            "docs/script_opcodes.md:193",
+            "docs/script_opcodes.md:61",
+            "docs/script_opcodes.md:96",
+            "tools/python/script_opcodes.json:1122",
+            "tools/python/script_opcodes.json:1124",
+            "tools/python/script_opcodes.json:2015",
+            "tools/python/script_opcodes.json:2019",
+            "tools/python/script_opcodes.json:4708",
+            "tools/python/script_opcodes.json:4710",
+            "tools/python/script_opcodes.json:4737",
+            "tools/python/script_opcodes.json:4740"
+          ]
+        },
+        {
+          "offset": 56,
+          "hex": "0x38",
+          "name": "max_speed",
+          "mentions": [
+            "docs/engine.md:195",
+            "docs/script_opcodes.md:58",
+            "tools/python/script_opcodes.json:1062",
+            "tools/python/script_opcodes.json:1064"
+          ]
+        },
+        {
+          "offset": 60,
+          "hex": "0x3c",
+          "name": "acceleration",
+          "mentions": [
+            "docs/engine.md:194",
+            "docs/script_opcodes.md:59",
+            "tools/python/script_opcodes.json:1082",
+            "tools/python/script_opcodes.json:1084"
+          ]
+        },
+        {
+          "offset": 64,
+          "hex": "0x40",
+          "name": "deceleration",
+          "mentions": [
+            "docs/engine.md:194",
+            "docs/script_opcodes.md:60",
+            "tools/python/script_opcodes.json:1102",
+            "tools/python/script_opcodes.json:1104"
+          ]
+        },
+        {
+          "offset": 68,
+          "hex": "0x44",
+          "name": "friction",
+          "mentions": [
+            "docs/engine.md:105",
+            "docs/gameplay.md:660",
+            "docs/script_opcodes.md:196",
+            "docs/script_opcodes.md:236",
+            "docs/script_opcodes.md:90",
+            "docs/scripts/notes_part1.md:225",
+            "game/objects/mdk_object.gd:159",
+            "tools/python/script_opcodes.json:1865",
+            "tools/python/script_opcodes.json:1867",
+            "tools/python/script_opcodes.json:4817",
+            "tools/python/script_opcodes.json:4822",
+            "tools/python/script_opcodes.json:5897"
+          ]
+        },
+        {
+          "offset": 72,
+          "hex": "0x48",
+          "name": "gravity",
+          "mentions": [
+            "docs/engine.md:103",
+            "docs/engine.md:167",
+            "docs/engine.md:197",
+            "docs/engine.md:562",
+            "docs/gameplay.md:1150",
+            "docs/gameplay.md:660",
+            "docs/script_opcodes.md:196",
+            "docs/script_opcodes.md:236",
+            "docs/script_opcodes.md:63",
+            "game/objects/mdk_object.gd:159",
+            "tools/python/script_opcodes.json:1178",
+            "tools/python/script_opcodes.json:1180",
+            "tools/python/script_opcodes.json:4817",
+            "tools/python/script_opcodes.json:4823",
+            "tools/python/script_opcodes.json:5897"
+          ]
+        },
+        {
+          "offset": 76,
+          "hex": "0x4c",
+          "name": "yaw",
+          "mentions": [
+            "docs/engine.md:1127",
+            "docs/gameplay.md:1050",
+            "docs/gameplay.md:573",
+            "docs/gameplay.md:645",
+            "docs/gameplay.md:849",
+            "docs/script_opcodes.md:121",
+            "docs/script_opcodes.md:17",
+            "docs/script_opcodes.md:211",
+            "docs/script_opcodes.md:214",
+            "docs/script_opcodes.md:23",
+            "docs/script_opcodes.md:48",
+            "docs/script_opcodes.md:70",
+            "game/objects/mdk_object.gd:68",
+            "tools/python/script_opcodes.json:1227",
+            "tools/python/script_opcodes.json:1286",
+            "tools/python/script_opcodes.json:1316",
+            "tools/python/script_opcodes.json:1346",
+            "tools/python/script_opcodes.json:1348",
+            "tools/python/script_opcodes.json:169",
+            "tools/python/script_opcodes.json:171",
+            "tools/python/script_opcodes.json:2365",
+            "tools/python/script_opcodes.json:2453",
+            "tools/python/script_opcodes.json:2492",
+            "tools/python/script_opcodes.json:2684",
+            "tools/python/script_opcodes.json:2687",
+            "tools/python/script_opcodes.json:2745",
+            "tools/python/script_opcodes.json:302",
+            "tools/python/script_opcodes.json:304",
+            "tools/python/script_opcodes.json:3994",
+            "tools/python/script_opcodes.json:4006",
+            "tools/python/script_opcodes.json:4921",
+            "tools/python/script_opcodes.json:4948",
+            "tools/python/script_opcodes.json:5185",
+            "tools/python/script_opcodes.json:5231",
+            "tools/python/script_opcodes.json:5233",
+            "tools/python/script_opcodes.json:5313",
+            "tools/python/script_opcodes.json:5315",
+            "tools/python/script_opcodes.json:5493",
+            "tools/python/script_opcodes.json:5899",
+            "tools/python/script_opcodes.json:6053",
+            "tools/python/script_opcodes.json:6091",
+            "tools/python/script_opcodes.json:6128",
+            "tools/python/script_opcodes.json:6435",
+            "tools/python/script_opcodes.json:787",
+            "tools/python/script_opcodes.json:807",
+            "tools/python/script_opcodes.json:809"
+          ]
+        },
+        {
+          "offset": 80,
+          "hex": "0x50",
+          "name": "last_yaw",
+          "mentions": [
+            "docs/engine.md:57",
+            "game/objects/mdk_object.gd:147"
+          ]
+        },
+        {
+          "offset": 84,
+          "hex": "0x54",
+          "name": "roll",
+          "mentions": [
+            "docs/engine.md:1127",
+            "docs/gameplay.md:852",
+            "docs/script_opcodes.md:105",
+            "docs/script_opcodes.md:142",
+            "docs/script_opcodes.md:32",
+            "game/objects/mdk_object.gd:68",
+            "tools/python/script_opcodes.json:2277",
+            "tools/python/script_opcodes.json:2280",
+            "tools/python/script_opcodes.json:3176",
+            "tools/python/script_opcodes.json:3178",
+            "tools/python/script_opcodes.json:459",
+            "tools/python/script_opcodes.json:463"
+          ]
+        },
+        {
+          "offset": 88,
+          "hex": "0x58",
+          "name": "scale",
+          "mentions": [
+            "docs/engine.md:1246",
+            "docs/script_opcodes.md:91",
+            "game/objects/mdk_object.gd:73",
+            "tools/python/script_opcodes.json:1886",
+            "tools/python/script_opcodes.json:1888"
+          ]
+        },
+        {
+          "offset": 92,
+          "hex": "0x5c",
+          "name": "height_offset",
+          "mentions": [
+            "docs/engine.md:116",
+            "docs/engine.md:176",
+            "docs/engine.md:503",
+            "docs/gameplay.md:1644",
+            "docs/script_opcodes.md:113",
+            "docs/script_opcodes.md:174",
+            "docs/script_opcodes.md:253",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:92",
+            "game/objects/mdk_object.gd:153",
+            "game/objects/mdk_object.gd:311",
+            "tools/python/script_opcodes.json:1907",
+            "tools/python/script_opcodes.json:1909",
+            "tools/python/script_opcodes.json:2490",
+            "tools/python/script_opcodes.json:2494",
+            "tools/python/script_opcodes.json:4207",
+            "tools/python/script_opcodes.json:4212",
+            "tools/python/script_opcodes.json:6432",
+            "tools/python/script_opcodes.json:6437",
+            "tools/python/script_opcodes.json:876"
+          ]
+        },
+        {
+          "offset": 96,
+          "hex": "0x60",
+          "name": "arena",
+          "mentions": [
+            "docs/engine.md:347",
+            "docs/engine.md:364",
+            "docs/script_opcodes.md:131",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:94",
+            "docs/scripts/notes_part1.md:47",
+            "docs/scripts/notes_part1.md:98",
+            "docs/scripts/notes_part2.md:33",
+            "docs/scripts/notes_part3.md:7",
+            "tools/python/script_opcodes.json:113",
+            "tools/python/script_opcodes.json:1318",
+            "tools/python/script_opcodes.json:1838",
+            "tools/python/script_opcodes.json:1903",
+            "tools/python/script_opcodes.json:1962",
+            "tools/python/script_opcodes.json:1964",
+            "tools/python/script_opcodes.json:211",
+            "tools/python/script_opcodes.json:2929",
+            "tools/python/script_opcodes.json:2931",
+            "tools/python/script_opcodes.json:3128",
+            "tools/python/script_opcodes.json:3157",
+            "tools/python/script_opcodes.json:3172",
+            "tools/python/script_opcodes.json:3977",
+            "tools/python/script_opcodes.json:4048",
+            "tools/python/script_opcodes.json:4252",
+            "tools/python/script_opcodes.json:4466",
+            "tools/python/script_opcodes.json:581",
+            "tools/python/script_opcodes.json:6553",
+            "tools/python/script_opcodes.json:779",
+            "tools/python/script_opcodes.json:803",
+            "tools/python/script_opcodes.json:876"
+          ]
+        },
+        {
+          "offset": 172,
+          "hex": "0xac",
+          "name": "transform_or_emitter",
+          "mentions": [
+            "docs/engine.md:1113",
+            "docs/engine.md:1246",
+            "docs/gameplay.md:760",
+            "docs/script_opcodes.md:93",
+            "docs/sound.md:306",
+            "tools/python/script_opcodes.json:1926",
+            "tools/python/script_opcodes.json:1929",
+            "tools/python/script_opcodes.json:2050"
+          ]
+        },
+        {
+          "offset": 184,
+          "hex": "0xb8",
+          "name": "matrix_tx",
+          "mentions": [
+            "docs/engine.md:1245"
+          ]
+        },
+        {
+          "offset": 200,
+          "hex": "0xc8",
+          "name": "matrix_ty"
+        },
+        {
+          "offset": 216,
+          "hex": "0xd8",
+          "name": "matrix_tz"
+        },
+        {
+          "offset": 220,
+          "hex": "0xdc",
+          "name": "animation_time",
+          "mentions": [
+            "docs/engine.md:253",
+            "docs/engine.md:507",
+            "docs/script_opcodes.md:13",
+            "tools/python/script_opcodes.json:1269",
+            "tools/python/script_opcodes.json:73",
+            "tools/python/script_opcodes.json:77"
+          ]
+        },
+        {
+          "offset": 224,
+          "hex": "0xe0",
+          "name": "animation_fps",
+          "mentions": [
+            "docs/engine.md:253",
+            "docs/engine.md:506",
+            "docs/script_opcodes.md:193",
+            "docs/script_opcodes.md:66",
+            "docs/scripts.md:74",
+            "docs/scripts/notes_part1.md:129",
+            "game/objects/mdk_object.gd:187",
+            "tools/python/script_opcodes.json:1246",
+            "tools/python/script_opcodes.json:1248",
+            "tools/python/script_opcodes.json:4737",
+            "tools/python/script_opcodes.json:4739"
+          ]
+        },
+        {
+          "offset": 228,
+          "hex": "0xe4",
+          "name": "frame",
+          "type": "s16",
+          "mentions": [
+            "docs/engine.md:507",
+            "docs/script_opcodes.md:100",
+            "docs/script_opcodes.md:13",
+            "docs/script_opcodes.md:161",
+            "tools/python/script_opcodes.json:1268",
+            "tools/python/script_opcodes.json:2122",
+            "tools/python/script_opcodes.json:2126",
+            "tools/python/script_opcodes.json:3809",
+            "tools/python/script_opcodes.json:3812",
+            "tools/python/script_opcodes.json:73",
+            "tools/python/script_opcodes.json:76"
+          ]
+        },
+        {
+          "offset": 230,
+          "hex": "0xe6",
+          "name": "path_stop_frame",
+          "type": "s16",
+          "mentions": [
+            "docs/engine.md:242",
+            "docs/gameplay.md:629",
+            "docs/gameplay.md:819",
+            "docs/script_opcodes.md:12",
+            "docs/script_opcodes.md:30",
+            "game/objects/mdk_object.gd:172",
+            "tools/python/script_opcodes.json:421",
+            "tools/python/script_opcodes.json:423",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:53"
+          ]
+        },
+        {
+          "offset": 232,
+          "hex": "0xe8",
+          "name": "path_speed",
+          "mentions": [
+            "docs/engine.md:241",
+            "docs/script_opcodes.md:12",
+            "docs/script_opcodes.md:171",
+            "docs/script_opcodes.md:99",
+            "tools/python/script_opcodes.json:2098",
+            "tools/python/script_opcodes.json:2100",
+            "tools/python/script_opcodes.json:4133",
+            "tools/python/script_opcodes.json:4139",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:49"
+          ]
+        },
+        {
+          "offset": 236,
+          "hex": "0xec",
+          "name": "path",
+          "mentions": [
+            "docs/engine.md:244",
+            "docs/gameplay.md:812",
+            "docs/script_opcodes.md:110",
+            "docs/script_opcodes.md:12",
+            "docs/script_opcodes.md:164",
+            "docs/script_opcodes.md:29",
+            "docs/script_opcodes.md:41",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:86",
+            "docs/script_opcodes.md:96",
+            "docs/scripts/notes_part2.md:293",
+            "tools/python/script_opcodes.json:1753",
+            "tools/python/script_opcodes.json:1759",
+            "tools/python/script_opcodes.json:2015",
+            "tools/python/script_opcodes.json:2020",
+            "tools/python/script_opcodes.json:2385",
+            "tools/python/script_opcodes.json:2387",
+            "tools/python/script_opcodes.json:3893",
+            "tools/python/script_opcodes.json:3898",
+            "tools/python/script_opcodes.json:404",
+            "tools/python/script_opcodes.json:406",
+            "tools/python/script_opcodes.json:4211",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:47",
+            "tools/python/script_opcodes.json:5843",
+            "tools/python/script_opcodes.json:657",
+            "tools/python/script_opcodes.json:659",
+            "tools/python/script_opcodes.json:876",
+            "tools/python/script_opcodes.json:882"
+          ]
+        },
+        {
+          "offset": 240,
+          "hex": "0xf0",
+          "name": "path_time",
+          "mentions": [
+            "docs/engine.md:241",
+            "docs/gameplay.md:812",
+            "docs/gameplay.md:819",
+            "docs/script_opcodes.md:12",
+            "docs/script_opcodes.md:30",
+            "docs/script_opcodes.md:41",
+            "tools/python/script_opcodes.json:421",
+            "tools/python/script_opcodes.json:424",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:48",
+            "tools/python/script_opcodes.json:657",
+            "tools/python/script_opcodes.json:660"
+          ]
+        },
+        {
+          "offset": 244,
+          "hex": "0xf4",
+          "name": "path_dx",
+          "mentions": [
+            "docs/engine.md:246",
+            "docs/script_opcodes.md:12",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:50"
+          ]
+        },
+        {
+          "offset": 248,
+          "hex": "0xf8",
+          "name": "path_dy",
+          "mentions": [
+            "tools/python/script_opcodes.json:51"
+          ]
+        },
+        {
+          "offset": 252,
+          "hex": "0xfc",
+          "name": "path_dz",
+          "mentions": [
+            "tools/python/script_opcodes.json:52"
+          ]
+        },
+        {
+          "offset": 256,
+          "hex": "0x100",
+          "name": "path_yaw_offset",
+          "mentions": [
+            "docs/engine.md:247",
+            "docs/gameplay.md:677",
+            "docs/script_opcodes.md:132",
+            "game/objects/mdk_object.gd:172",
+            "tools/python/script_opcodes.json:2953",
+            "tools/python/script_opcodes.json:2955"
+          ]
+        },
+        {
+          "offset": 260,
+          "hex": "0x104",
+          "name": "opcode199",
+          "type": "f32",
+          "mentions": [
+            "docs/script_opcodes.md:206",
+            "game/objects/mdk_object.gd:131",
+            "tools/python/script_opcodes.json:5113",
+            "tools/python/script_opcodes.json:5115"
+          ]
+        },
+        {
+          "offset": 264,
+          "hex": "0x108",
+          "name": "restart_pc",
+          "mentions": [
+            "docs/beta96.md:180",
+            "docs/script_opcodes.md:11",
+            "docs/script_opcodes.md:120",
+            "docs/script_opcodes.md:14",
+            "docs/script_opcodes.md:161",
+            "docs/script_opcodes.md:166",
+            "docs/script_opcodes.md:18",
+            "docs/script_opcodes.md:189",
+            "docs/script_opcodes.md:203",
+            "docs/script_opcodes.md:21",
+            "docs/script_opcodes.md:25",
+            "docs/script_opcodes.md:259",
+            "docs/script_opcodes.md:260",
+            "docs/script_opcodes.md:261",
+            "docs/script_opcodes.md:38",
+            "docs/script_opcodes.md:69",
+            "docs/scripts.md:28",
+            "docs/scripts.md:52",
+            "docs/scripts/notes_part1.md:25",
+            "docs/scripts/notes_part1.md:27",
+            "docs/scripts/notes_part1.md:28",
+            "docs/scripts/notes_part1.md:32",
+            "docs/scripts/notes_part1.md:42",
+            "docs/scripts/notes_part1.md:45",
+            "docs/scripts/notes_part1.md:50",
+            "docs/scripts/notes_part1.md:53",
+            "docs/scripts/notes_part1.md:56",
+            "docs/scripts/notes_part1.md:60",
+            "docs/scripts/notes_part1.md:62",
+            "docs/scripts/notes_part1.md:63",
+            "docs/scripts/notes_part1.md:69",
+            "docs/scripts/notes_part1.md:72",
+            "docs/scripts/notes_part1.md:73",
+            "docs/scripts/notes_part1.md:74",
+            "docs/scripts/notes_part1.md:75",
+            "docs/scripts/notes_part1.md:76",
+            "docs/scripts/notes_part1.md:81",
+            "docs/scripts/notes_part1.md:82",
+            "docs/scripts/notes_part2.md:78",
+            "docs/scripts/notes_part2.md:80",
+            "docs/scripts/notes_part2.md:81",
+            "docs/scripts/notes_part2.md:82",
+            "docs/scripts/notes_part2.md:83",
+            "docs/scripts/notes_part2.md:84",
+            "docs/scripts/notes_part2.md:86",
+            "docs/scripts/notes_part3.md:18",
+            "docs/scripts/notes_part3.md:20",
+            "docs/scripts/notes_part3.md:21",
+            "docs/scripts/notes_part3.md:22",
+            "docs/scripts/notes_part3.md:69",
+            "docs/scripts/notes_part3.md:71",
+            "docs/scripts/notes_part3.md:73",
+            "tools/python/script_opcodes.json:1040",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:1153",
+            "tools/python/script_opcodes.json:1313",
+            "tools/python/script_opcodes.json:1349",
+            "tools/python/script_opcodes.json:1483",
+            "tools/python/script_opcodes.json:1588",
+            "tools/python/script_opcodes.json:1623",
+            "tools/python/script_opcodes.json:181",
+            "tools/python/script_opcodes.json:183",
+            "tools/python/script_opcodes.json:2184",
+            "tools/python/script_opcodes.json:2214",
+            "tools/python/script_opcodes.json:2256",
+            "tools/python/script_opcodes.json:2430",
+            "tools/python/script_opcodes.json:254",
+            "tools/python/script_opcodes.json:256",
+            "tools/python/script_opcodes.json:2562",
+            "tools/python/script_opcodes.json:2648",
+            "tools/python/script_opcodes.json:2705",
+            "tools/python/script_opcodes.json:2711",
+            "tools/python/script_opcodes.json:2738",
+            "tools/python/script_opcodes.json:2746",
+            "tools/python/script_opcodes.json:2828",
+            "tools/python/script_opcodes.json:2836",
+            "tools/python/script_opcodes.json:2877",
+            "tools/python/script_opcodes.json:2884",
+            "tools/python/script_opcodes.json:2925",
+            "tools/python/script_opcodes.json:2932",
+            "tools/python/script_opcodes.json:3001",
+            "tools/python/script_opcodes.json:3008",
+            "tools/python/script_opcodes.json:334",
+            "tools/python/script_opcodes.json:3809",
+            "tools/python/script_opcodes.json:3811",
+            "tools/python/script_opcodes.json:3933",
+            "tools/python/script_opcodes.json:3975",
+            "tools/python/script_opcodes.json:4000",
+            "tools/python/script_opcodes.json:4007",
+            "tools/python/script_opcodes.json:4099",
+            "tools/python/script_opcodes.json:4106",
+            "tools/python/script_opcodes.json:4159",
+            "tools/python/script_opcodes.json:4185",
+            "tools/python/script_opcodes.json:4294",
+            "tools/python/script_opcodes.json:4300",
+            "tools/python/script_opcodes.json:4440",
+            "tools/python/script_opcodes.json:4447",
+            "tools/python/script_opcodes.json:4611",
+            "tools/python/script_opcodes.json:4613",
+            "tools/python/script_opcodes.json:4647",
+            "tools/python/script_opcodes.json:4711",
+            "tools/python/script_opcodes.json:4792",
+            "tools/python/script_opcodes.json:4878",
+            "tools/python/script_opcodes.json:4914",
+            "tools/python/script_opcodes.json:4922",
+            "tools/python/script_opcodes.json:5029",
+            "tools/python/script_opcodes.json:5030",
+            "tools/python/script_opcodes.json:5055",
+            "tools/python/script_opcodes.json:5146",
+            "tools/python/script_opcodes.json:5156",
+            "tools/python/script_opcodes.json:5309",
+            "tools/python/script_opcodes.json:5316",
+            "tools/python/script_opcodes.json:5340",
+            "tools/python/script_opcodes.json:5348",
+            "tools/python/script_opcodes.json:5368",
+            "tools/python/script_opcodes.json:5374",
+            "tools/python/script_opcodes.json:5452",
+            "tools/python/script_opcodes.json:5459",
+            "tools/python/script_opcodes.json:5486",
+            "tools/python/script_opcodes.json:5494",
+            "tools/python/script_opcodes.json:5605",
+            "tools/python/script_opcodes.json:5611",
+            "tools/python/script_opcodes.json:5671",
+            "tools/python/script_opcodes.json:5697",
+            "tools/python/script_opcodes.json:5703",
+            "tools/python/script_opcodes.json:5769",
+            "tools/python/script_opcodes.json:579",
+            "tools/python/script_opcodes.json:5847",
+            "tools/python/script_opcodes.json:5904",
+            "tools/python/script_opcodes.json:5993",
+            "tools/python/script_opcodes.json:5999",
+            "tools/python/script_opcodes.json:6054",
+            "tools/python/script_opcodes.json:6121",
+            "tools/python/script_opcodes.json:6129",
+            "tools/python/script_opcodes.json:6181",
+            "tools/python/script_opcodes.json:6219",
+            "tools/python/script_opcodes.json:6302",
+            "tools/python/script_opcodes.json:6308",
+            "tools/python/script_opcodes.json:6357",
+            "tools/python/script_opcodes.json:6364",
+            "tools/python/script_opcodes.json:6595",
+            "tools/python/script_opcodes.json:6597",
+            "tools/python/script_opcodes.json:6614",
+            "tools/python/script_opcodes.json:6616",
+            "tools/python/script_opcodes.json:6631",
+            "tools/python/script_opcodes.json:7",
+            "tools/python/script_opcodes.json:759",
+            "tools/python/script_opcodes.json:9",
+            "tools/python/script_opcodes.json:933",
+            "tools/python/script_opcodes.json:962"
+          ]
+        },
+        {
+          "offset": 268,
+          "hex": "0x10c",
+          "name": "commanded_pc",
+          "mentions": [
+            "docs/engine.md:268",
+            "docs/script_opcodes.md:14",
+            "docs/scripts/notes_part1.md:81",
+            "game/objects/mdk_object.gd:108",
+            "tools/python/script_opcodes.json:111"
+          ]
+        },
+        {
+          "offset": 272,
+          "hex": "0x110",
+          "name": "death_script",
+          "mentions": [
+            "docs/engine.md:657",
+            "docs/script_opcodes.md:191",
+            "docs/script_opcodes.md:25",
+            "docs/script_opcodes.md:84",
+            "docs/scripts/notes_part1.md:175",
+            "docs/scripts/notes_part2.md:243",
+            "tools/python/script_opcodes.json:1706",
+            "tools/python/script_opcodes.json:1708",
+            "tools/python/script_opcodes.json:334",
+            "tools/python/script_opcodes.json:4677",
+            "tools/python/script_opcodes.json:4682"
+          ]
+        },
+        {
+          "offset": 276,
+          "hex": "0x114",
+          "name": "animation",
+          "mentions": [
+            "docs/engine.md:505",
+            "docs/script_opcodes.md:13",
+            "docs/script_opcodes.md:161",
+            "docs/script_opcodes.md:26",
+            "tools/python/script_opcodes.json:1267",
+            "tools/python/script_opcodes.json:2124",
+            "tools/python/script_opcodes.json:356",
+            "tools/python/script_opcodes.json:358",
+            "tools/python/script_opcodes.json:3809",
+            "tools/python/script_opcodes.json:3813",
+            "tools/python/script_opcodes.json:73",
+            "tools/python/script_opcodes.json:75"
+          ]
+        },
+        {
+          "offset": 280,
+          "hex": "0x118",
+          "name": "end_frame",
+          "type": "s16",
+          "mentions": [
+            "docs/engine.md:255",
+            "docs/engine.md:256",
+            "docs/engine.md:505",
+            "docs/engine.md:507",
+            "docs/script_opcodes.md:126",
+            "docs/script_opcodes.md:13",
+            "docs/script_opcodes.md:161",
+            "docs/script_opcodes.md:26",
+            "docs/script_opcodes.md:28",
+            "game/objects/mdk_object.gd:251",
+            "game/objects/mdk_object.gd:58",
+            "tools/python/script_opcodes.json:1270",
+            "tools/python/script_opcodes.json:2125",
+            "tools/python/script_opcodes.json:2803",
+            "tools/python/script_opcodes.json:2805",
+            "tools/python/script_opcodes.json:356",
+            "tools/python/script_opcodes.json:359",
+            "tools/python/script_opcodes.json:3809",
+            "tools/python/script_opcodes.json:3814",
+            "tools/python/script_opcodes.json:392",
+            "tools/python/script_opcodes.json:394",
+            "tools/python/script_opcodes.json:73",
+            "tools/python/script_opcodes.json:78"
+          ]
+        },
+        {
+          "offset": 282,
+          "hex": "0x11a",
+          "name": "priority",
+          "type": "u8",
+          "mentions": [
+            "docs/engine.md:266",
+            "docs/script_opcodes.md:14",
+            "docs/script_opcodes.md:19",
+            "docs/script_opcodes.md:20",
+            "docs/script_opcodes.md:81",
+            "game/objects/mdk_object.gd:127",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:114",
+            "tools/python/script_opcodes.json:1645",
+            "tools/python/script_opcodes.json:209",
+            "tools/python/script_opcodes.json:213",
+            "tools/python/script_opcodes.json:231",
+            "tools/python/script_opcodes.json:233"
+          ]
+        },
+        {
+          "offset": 283,
+          "hex": "0x11b",
+          "name": "obey",
+          "type": "u8",
+          "mentions": [
+            "docs/engine.md:266",
+            "docs/script_opcodes.md:19",
+            "docs/script_opcodes.md:81",
+            "game/objects/mdk_object.gd:127",
+            "tools/python/script_opcodes.json:115",
+            "tools/python/script_opcodes.json:1645",
+            "tools/python/script_opcodes.json:1647",
+            "tools/python/script_opcodes.json:209",
+            "tools/python/script_opcodes.json:214"
+          ]
+        },
+        {
+          "offset": 284,
+          "hex": "0x11c",
+          "name": "kind_or_counter",
+          "mentions": [
+            "docs/gameplay.md:1900",
+            "docs/script_opcodes.md:166",
+            "docs/script_opcodes.md:38",
+            "tools/python/script_opcodes.json:3975",
+            "tools/python/script_opcodes.json:579"
+          ]
+        },
+        {
+          "offset": 286,
+          "hex": "0x11e",
+          "name": "motion_command",
+          "type": "u8",
+          "mentions": [
+            "docs/engine.md:145",
+            "docs/script_opcodes.md:116",
+            "docs/script_opcodes.md:14",
+            "docs/script_opcodes.md:16",
+            "docs/script_opcodes.md:174",
+            "docs/script_opcodes.md:204",
+            "docs/script_opcodes.md:228",
+            "docs/script_opcodes.md:234",
+            "docs/script_opcodes.md:236",
+            "docs/script_opcodes.md:238",
+            "docs/script_opcodes.md:24",
+            "docs/script_opcodes.md:38",
+            "docs/script_opcodes.md:42",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:52",
+            "docs/script_opcodes.md:54",
+            "docs/script_opcodes.md:69",
+            "docs/script_opcodes.md:82",
+            "docs/script_opcodes.md:83",
+            "docs/script_opcodes.md:86",
+            "docs/script_opcodes.md:96",
+            "docs/scripts.md:71",
+            "game/objects/mdk_object.gd:137",
+            "tools/python/script_opcodes.json:1038",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:1313",
+            "tools/python/script_opcodes.json:152",
+            "tools/python/script_opcodes.json:154",
+            "tools/python/script_opcodes.json:1670",
+            "tools/python/script_opcodes.json:1676",
+            "tools/python/script_opcodes.json:1689",
+            "tools/python/script_opcodes.json:1691",
+            "tools/python/script_opcodes.json:1753",
+            "tools/python/script_opcodes.json:1758",
+            "tools/python/script_opcodes.json:2015",
+            "tools/python/script_opcodes.json:2017",
+            "tools/python/script_opcodes.json:2555",
+            "tools/python/script_opcodes.json:2557",
+            "tools/python/script_opcodes.json:317",
+            "tools/python/script_opcodes.json:319",
+            "tools/python/script_opcodes.json:4207",
+            "tools/python/script_opcodes.json:4210",
+            "tools/python/script_opcodes.json:5051",
+            "tools/python/script_opcodes.json:5053",
+            "tools/python/script_opcodes.json:5667",
+            "tools/python/script_opcodes.json:5669",
+            "tools/python/script_opcodes.json:579",
+            "tools/python/script_opcodes.json:5836",
+            "tools/python/script_opcodes.json:5842",
+            "tools/python/script_opcodes.json:5897",
+            "tools/python/script_opcodes.json:5901",
+            "tools/python/script_opcodes.json:5973",
+            "tools/python/script_opcodes.json:5975",
+            "tools/python/script_opcodes.json:678",
+            "tools/python/script_opcodes.json:681",
+            "tools/python/script_opcodes.json:876",
+            "tools/python/script_opcodes.json:881",
+            "tools/python/script_opcodes.json:905",
+            "tools/python/script_opcodes.json:907",
+            "tools/python/script_opcodes.json:958",
+            "tools/python/script_opcodes.json:960"
+          ]
+        },
+        {
+          "offset": 287,
+          "hex": "0x11f",
+          "name": "parameter",
+          "mentions": [
+            "docs/engine.md:146",
+            "docs/engine.md:159",
+            "docs/script_opcodes.md:96",
+            "game/objects/mdk_object.gd:138",
+            "tools/python/script_opcodes.json:2015",
+            "tools/python/script_opcodes.json:2018"
+          ]
+        },
+        {
+          "offset": 288,
+          "hex": "0x120",
+          "name": "target_x",
+          "mentions": [
+            "docs/engine.md:164",
+            "docs/engine.md:180",
+            "docs/script_opcodes.md:234",
+            "docs/script_opcodes.md:236",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:54",
+            "docs/script_opcodes.md:62",
+            "docs/script_opcodes.md:86",
+            "docs/scripts/notes_part1.md:180",
+            "tools/python/script_opcodes.json:1149",
+            "tools/python/script_opcodes.json:1151",
+            "tools/python/script_opcodes.json:1753",
+            "tools/python/script_opcodes.json:1755",
+            "tools/python/script_opcodes.json:4209",
+            "tools/python/script_opcodes.json:5054",
+            "tools/python/script_opcodes.json:5670",
+            "tools/python/script_opcodes.json:5836",
+            "tools/python/script_opcodes.json:5839",
+            "tools/python/script_opcodes.json:5897",
+            "tools/python/script_opcodes.json:5900",
+            "tools/python/script_opcodes.json:876",
+            "tools/python/script_opcodes.json:878",
+            "tools/python/script_opcodes.json:958",
+            "tools/python/script_opcodes.json:961"
+          ]
+        },
+        {
+          "offset": 292,
+          "hex": "0x124",
+          "name": "target_y",
+          "mentions": [
+            "tools/python/script_opcodes.json:1756",
+            "tools/python/script_opcodes.json:5840",
+            "tools/python/script_opcodes.json:879"
+          ]
+        },
+        {
+          "offset": 296,
+          "hex": "0x128",
+          "name": "target_z",
+          "mentions": [
+            "docs/script_opcodes.md:51",
+            "tools/python/script_opcodes.json:1757",
+            "tools/python/script_opcodes.json:5841",
+            "tools/python/script_opcodes.json:876",
+            "tools/python/script_opcodes.json:880"
+          ]
+        },
+        {
+          "offset": 300,
+          "hex": "0x12c",
+          "name": "waypoint_or_formation",
+          "mentions": [
+            "docs/engine.md:179",
+            "docs/script_opcodes.md:86",
+            "docs/scripts/notes_part2.md:229",
+            "game/objects/mdk_object.gd:149",
+            "game/scripts/object_motion.gd:584",
+            "tools/python/script_opcodes.json:1753",
+            "tools/python/script_opcodes.json:1760"
+          ]
+        },
+        {
+          "offset": 304,
+          "hex": "0x130",
+          "name": "formation_y"
+        },
+        {
+          "offset": 308,
+          "hex": "0x134",
+          "name": "formation_z"
+        },
+        {
+          "offset": 312,
+          "hex": "0x138",
+          "name": "leader",
+          "mentions": [
+            "docs/engine.md:151",
+            "docs/engine.md:270",
+            "docs/engine.md:854",
+            "docs/engine.md:862",
+            "docs/script_opcodes.md:14",
+            "docs/script_opcodes.md:19",
+            "docs/script_opcodes.md:38",
+            "docs/script_opcodes.md:42",
+            "docs/script_opcodes.md:82",
+            "docs/scripts/notes_part1.md:81",
+            "game/objects/mdk_object.gd:92",
+            "tools/python/script_opcodes.json:1037",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:116",
+            "tools/python/script_opcodes.json:1670",
+            "tools/python/script_opcodes.json:1675",
+            "tools/python/script_opcodes.json:209",
+            "tools/python/script_opcodes.json:212",
+            "tools/python/script_opcodes.json:579",
+            "tools/python/script_opcodes.json:678",
+            "tools/python/script_opcodes.json:680"
+          ]
+        },
+        {
+          "offset": 316,
+          "hex": "0x13c",
+          "name": "pitch_or_bank",
+          "mentions": [
+            "docs/engine.md:872",
+            "docs/gameplay.md:1173",
+            "docs/gameplay.md:678",
+            "docs/script_opcodes.md:105",
+            "docs/script_opcodes.md:109",
+            "docs/script_opcodes.md:128",
+            "docs/script_opcodes.md:130",
+            "docs/script_opcodes.md:134",
+            "docs/script_opcodes.md:200",
+            "docs/script_opcodes.md:225",
+            "docs/script_opcodes.md:253",
+            "game/objects/mdk_object.gd:68",
+            "tools/python/script_opcodes.json:1317",
+            "tools/python/script_opcodes.json:2277",
+            "tools/python/script_opcodes.json:2363",
+            "tools/python/script_opcodes.json:2366",
+            "tools/python/script_opcodes.json:2454",
+            "tools/python/script_opcodes.json:2493",
+            "tools/python/script_opcodes.json:2858",
+            "tools/python/script_opcodes.json:2860",
+            "tools/python/script_opcodes.json:2910",
+            "tools/python/script_opcodes.json:2912",
+            "tools/python/script_opcodes.json:2977",
+            "tools/python/script_opcodes.json:2979",
+            "tools/python/script_opcodes.json:4946",
+            "tools/python/script_opcodes.json:4949",
+            "tools/python/script_opcodes.json:5582",
+            "tools/python/script_opcodes.json:5584",
+            "tools/python/script_opcodes.json:6432",
+            "tools/python/script_opcodes.json:6436"
+          ]
+        },
+        {
+          "offset": 320,
+          "hex": "0x140",
+          "name": "sound_name",
+          "mentions": [
+            "docs/engine.md:260",
+            "docs/script_opcodes.md:33",
+            "game/objects/mdk_object.gd:189",
+            "tools/python/script_opcodes.json:482",
+            "tools/python/script_opcodes.json:485"
+          ]
+        },
+        {
+          "offset": 324,
+          "hex": "0x144",
+          "name": "sound_frame",
+          "mentions": [
+            "docs/engine.md:260",
+            "docs/script_opcodes.md:33",
+            "game/objects/mdk_object.gd:189",
+            "tools/python/script_opcodes.json:1039",
+            "tools/python/script_opcodes.json:482",
+            "tools/python/script_opcodes.json:484"
+          ]
+        },
+        {
+          "offset": 326,
+          "hex": "0x146",
+          "name": "instance_id",
+          "type": "u16",
+          "mentions": [
+            "docs/engine.md:855",
+            "docs/script_opcodes.md:119",
+            "docs/script_opcodes.md:14",
+            "docs/script_opcodes.md:38",
+            "game/objects/mdk_object.gd:62",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:2615",
+            "tools/python/script_opcodes.json:2617",
+            "tools/python/script_opcodes.json:579"
+          ]
+        },
+        {
+          "offset": 328,
+          "hex": "0x148",
+          "name": "flags",
+          "mentions": [
+            "docs/engine.md:600",
+            "docs/engine.md:65",
+            "docs/script_opcodes.md:105",
+            "docs/script_opcodes.md:123",
+            "docs/script_opcodes.md:124",
+            "docs/script_opcodes.md:125",
+            "docs/script_opcodes.md:13",
+            "docs/script_opcodes.md:183",
+            "docs/script_opcodes.md:191",
+            "docs/script_opcodes.md:207",
+            "docs/script_opcodes.md:32",
+            "docs/script_opcodes.md:43",
+            "docs/script_opcodes.md:44",
+            "docs/script_opcodes.md:63",
+            "docs/script_opcodes.md:67",
+            "docs/script_opcodes.md:69",
+            "docs/script_opcodes.md:71",
+            "docs/script_opcodes.md:90",
+            "docs/script_opcodes.md:93",
+            "game/objects/mdk_object.gd:9",
+            "tools/python/script_opcodes.json:1178",
+            "tools/python/script_opcodes.json:1265",
+            "tools/python/script_opcodes.json:1271",
+            "tools/python/script_opcodes.json:1313",
+            "tools/python/script_opcodes.json:1372",
+            "tools/python/script_opcodes.json:1374",
+            "tools/python/script_opcodes.json:1865",
+            "tools/python/script_opcodes.json:1926",
+            "tools/python/script_opcodes.json:1928",
+            "tools/python/script_opcodes.json:2277",
+            "tools/python/script_opcodes.json:2279",
+            "tools/python/script_opcodes.json:2742",
+            "tools/python/script_opcodes.json:2769",
+            "tools/python/script_opcodes.json:2771",
+            "tools/python/script_opcodes.json:2786",
+            "tools/python/script_opcodes.json:2788",
+            "tools/python/script_opcodes.json:4444",
+            "tools/python/script_opcodes.json:4446",
+            "tools/python/script_opcodes.json:459",
+            "tools/python/script_opcodes.json:461",
+            "tools/python/script_opcodes.json:4677",
+            "tools/python/script_opcodes.json:4679",
+            "tools/python/script_opcodes.json:5150",
+            "tools/python/script_opcodes.json:5155",
+            "tools/python/script_opcodes.json:696",
+            "tools/python/script_opcodes.json:698",
+            "tools/python/script_opcodes.json:713",
+            "tools/python/script_opcodes.json:715",
+            "tools/python/script_opcodes.json:73",
+            "tools/python/script_opcodes.json:79"
+          ]
+        },
+        {
+          "offset": 329,
+          "hex": "0x149",
+          "name": "flags_1",
+          "mentions": [
+            "docs/engine.md:601",
+            "docs/script_opcodes.md:12",
+            "docs/script_opcodes.md:205",
+            "docs/script_opcodes.md:252",
+            "docs/script_opcodes.md:49",
+            "game/scripts/items.gd:11",
+            "game/scripts/items.gd:13",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:5089",
+            "tools/python/script_opcodes.json:5091",
+            "tools/python/script_opcodes.json:54",
+            "tools/python/script_opcodes.json:6409",
+            "tools/python/script_opcodes.json:826",
+            "tools/python/script_opcodes.json:828"
+          ]
+        },
+        {
+          "offset": 330,
+          "hex": "0x14a",
+          "name": "flags_2",
+          "mentions": [
+            "docs/engine.md:321",
+            "docs/gameplay.md:633",
+            "docs/script_opcodes.md:183",
+            "docs/script_opcodes.md:49",
+            "docs/script_opcodes.md:76",
+            "docs/script_opcodes.md:79",
+            "docs/scripts/notes_part2.md:47",
+            "tools/python/script_opcodes.json:1510",
+            "tools/python/script_opcodes.json:1585",
+            "tools/python/script_opcodes.json:4444",
+            "tools/python/script_opcodes.json:5815",
+            "tools/python/script_opcodes.json:822",
+            "tools/python/script_opcodes.json:826",
+            "tools/python/script_opcodes.json:829"
+          ]
+        },
+        {
+          "offset": 331,
+          "hex": "0x14b",
+          "name": "flags_3",
+          "mentions": [
+            "docs/engine.md:258",
+            "docs/engine.md:65",
+            "docs/script_opcodes.md:114",
+            "docs/script_opcodes.md:12",
+            "docs/script_opcodes.md:171",
+            "game/objects/mdk_object.gd:47",
+            "game/objects/mdk_object.gd:9",
+            "tools/python/script_opcodes.json:2514",
+            "tools/python/script_opcodes.json:4133",
+            "tools/python/script_opcodes.json:4140",
+            "tools/python/script_opcodes.json:45",
+            "tools/python/script_opcodes.json:55"
+          ]
+        },
+        {
+          "offset": 332,
+          "hex": "0x14c",
+          "name": "contact_flags",
+          "mentions": [
+            "docs/engine.md:205",
+            "docs/engine.md:229",
+            "docs/engine.md:577",
+            "docs/engine.md:579",
+            "docs/engine.md:97",
+            "docs/script_opcodes.md:116",
+            "docs/script_opcodes.md:45",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:62",
+            "docs/script_opcodes.md:86",
+            "docs/scripts/notes_part1.md:225",
+            "game/objects/mdk_object.gd:53",
+            "game/objects/mdk_object.gd:86",
+            "tools/python/script_opcodes.json:1149",
+            "tools/python/script_opcodes.json:1152",
+            "tools/python/script_opcodes.json:1753",
+            "tools/python/script_opcodes.json:1763",
+            "tools/python/script_opcodes.json:2555",
+            "tools/python/script_opcodes.json:2558",
+            "tools/python/script_opcodes.json:4213",
+            "tools/python/script_opcodes.json:5846",
+            "tools/python/script_opcodes.json:731",
+            "tools/python/script_opcodes.json:733",
+            "tools/python/script_opcodes.json:876",
+            "tools/python/script_opcodes.json:884"
+          ]
+        },
+        {
+          "offset": 336,
+          "hex": "0x150",
+          "name": "ricochet_sound",
+          "mentions": [
+            "docs/engine.md:1065",
+            "docs/engine.md:690",
+            "docs/script_opcodes.md:35",
+            "game/objects/mdk_object.gd:249",
+            "tools/python/script_opcodes.json:517",
+            "tools/python/script_opcodes.json:519"
+          ]
+        },
+        {
+          "offset": 340,
+          "hex": "0x154",
+          "name": "explosion_sound",
+          "mentions": [
+            "docs/engine.md:1100",
+            "docs/engine.md:661",
+            "docs/script_opcodes.md:34",
+            "game/objects/mdk_object.gd:249",
+            "tools/python/script_opcodes.json:500",
+            "tools/python/script_opcodes.json:502"
+          ]
+        },
+        {
+          "offset": 344,
+          "hex": "0x158",
+          "name": "voice",
+          "mentions": [
+            "docs/engine.md:1098",
+            "docs/engine.md:429",
+            "docs/script_opcodes.md:115",
+            "docs/script_opcodes.md:256",
+            "docs/script_opcodes.md:97",
+            "docs/sound.md:177",
+            "docs/sound.md:178",
+            "docs/sound.md:292",
+            "docs/sound.md:293",
+            "docs/sound.md:50",
+            "tools/python/script_opcodes.json:2044",
+            "tools/python/script_opcodes.json:2048",
+            "tools/python/script_opcodes.json:2531",
+            "tools/python/script_opcodes.json:2533",
+            "tools/python/script_opcodes.json:6512",
+            "tools/python/script_opcodes.json:6514"
+          ]
+        },
+        {
+          "offset": 348,
+          "hex": "0x15c",
+          "name": "voice_name",
+          "mentions": [
+            "docs/engine.md:429",
+            "docs/script_opcodes.md:115",
+            "docs/script_opcodes.md:256",
+            "docs/script_opcodes.md:97",
+            "docs/sound.md:178",
+            "tools/python/script_opcodes.json:2044",
+            "tools/python/script_opcodes.json:2049",
+            "tools/python/script_opcodes.json:2531",
+            "tools/python/script_opcodes.json:2534",
+            "tools/python/script_opcodes.json:6512",
+            "tools/python/script_opcodes.json:6515"
+          ]
+        },
+        {
+          "offset": 352,
+          "hex": "0x160",
+          "name": "attached_effects",
+          "mentions": [
+            "docs/engine.md:1098",
+            "docs/engine.md:979",
+            "docs/script_opcodes.md:136",
+            "game/objects/mdk_object.gd:204",
+            "tools/python/script_opcodes.json:3038",
+            "tools/python/script_opcodes.json:3040"
+          ]
+        },
+        {
+          "offset": 384,
+          "hex": "0x180",
+          "name": "previous_position",
+          "mentions": [
+            "docs/engine.md:57",
+            "game/objects/mdk_object.gd:76"
+          ]
+        },
+        {
+          "offset": 396,
+          "hex": "0x18c",
+          "name": "measured_velocity",
+          "mentions": [
+            "docs/engine.md:1113",
+            "docs/engine.md:1129",
+            "docs/engine.md:55"
+          ]
+        },
+        {
+          "offset": 408,
+          "hex": "0x198",
+          "name": "bounds",
+          "type": "f32[6]",
+          "mentions": [
+            "docs/bsp.md:256",
+            "docs/engine.md:112",
+            "docs/engine.md:572",
+            "docs/engine.md:595",
+            "docs/engine.md:680",
+            "docs/script_opcodes.md:116",
+            "docs/script_opcodes.md:165",
+            "game/scripts/script_runtime.gd:2082",
+            "tools/python/script_opcodes.json:2555",
+            "tools/python/script_opcodes.json:2559",
+            "tools/python/script_opcodes.json:3929",
+            "tools/python/script_opcodes.json:3932"
+          ]
+        },
+        {
+          "offset": 416,
+          "hex": "0x1a0",
+          "name": "bounds_component",
+          "mentions": [
+            "docs/engine.md:1118",
+            "docs/script_opcodes.md:191",
+            "tools/python/script_opcodes.json:4677",
+            "tools/python/script_opcodes.json:4680"
+          ]
+        },
+        {
+          "offset": 428,
+          "hex": "0x1ac",
+          "name": "bounds_end_component",
+          "mentions": [
+            "docs/engine.md:1118",
+            "docs/script_opcodes.md:191",
+            "tools/python/script_opcodes.json:4677",
+            "tools/python/script_opcodes.json:4681"
+          ]
+        },
+        {
+          "offset": 432,
+          "hex": "0x1b0",
+          "name": "attachment_points",
+          "mentions": [
+            "docs/script_opcodes.md:136",
+            "docs/script_opcodes.md:140",
+            "docs/script_opcodes.md:163",
+            "docs/script_opcodes.md:250",
+            "docs/script_opcodes.md:69",
+            "docs/scripts/notes_part3.md:48",
+            "docs/sound.md:306",
+            "game/objects/mdk_object.gd:571",
+            "tools/python/script_opcodes.json:1313",
+            "tools/python/script_opcodes.json:1315",
+            "tools/python/script_opcodes.json:2036",
+            "tools/python/script_opcodes.json:2047",
+            "tools/python/script_opcodes.json:3038",
+            "tools/python/script_opcodes.json:3041",
+            "tools/python/script_opcodes.json:3121",
+            "tools/python/script_opcodes.json:3125",
+            "tools/python/script_opcodes.json:3127",
+            "tools/python/script_opcodes.json:3864",
+            "tools/python/script_opcodes.json:3866",
+            "tools/python/script_opcodes.json:4319",
+            "tools/python/script_opcodes.json:4330",
+            "tools/python/script_opcodes.json:4487",
+            "tools/python/script_opcodes.json:4510",
+            "tools/python/script_opcodes.json:6361",
+            "tools/python/script_opcodes.json:6363"
+          ]
+        },
+        {
+          "offset": 444,
+          "hex": "0x1bc",
+          "name": "attachment_point_1",
+          "mentions": [
+            "docs/engine.md:881"
+          ]
+        },
+        {
+          "offset": 528,
+          "hex": "0x210",
+          "name": "hit_position",
+          "mentions": [
+            "docs/engine.md:1077",
+            "docs/engine.md:1244",
+            "docs/gameplay.md:378",
+            "docs/script_opcodes.md:138",
+            "game/objects/mdk_object.gd:200",
+            "tools/python/script_opcodes.json:3080"
+          ]
+        },
+        {
+          "offset": 540,
+          "hex": "0x21c",
+          "name": "hit_part",
+          "mentions": [
+            "docs/engine.md:1243",
+            "docs/script_opcodes.md:138",
+            "game/objects/mdk_object.gd:200",
+            "tools/python/script_opcodes.json:3080"
+          ]
+        },
+        {
+          "offset": 541,
+          "hex": "0x21d",
+          "name": "hit_cause",
+          "type": "s8",
+          "mentions": [
+            "docs/engine.md:628",
+            "docs/engine.md:814",
+            "docs/script_opcodes.md:165",
+            "docs/script_opcodes.md:202",
+            "game/objects/mdk_object.gd:117",
+            "game/scripts/items.gd:23",
+            "tools/python/script_opcodes.json:3929",
+            "tools/python/script_opcodes.json:5011",
+            "tools/python/script_opcodes.json:5013"
+          ]
+        },
+        {
+          "offset": 542,
+          "hex": "0x21e",
+          "name": "hit_event",
+          "type": "s8",
+          "mentions": [
+            "docs/engine.md:627",
+            "docs/practice_room.md:63",
+            "docs/script_opcodes.md:215",
+            "docs/script_opcodes.md:219",
+            "docs/script_opcodes.md:261",
+            "docs/script_opcodes.md:31",
+            "docs/script_opcodes.md:50",
+            "docs/scripts/notes_part1.md:50",
+            "docs/scripts/notes_part3.md:27",
+            "game/objects/mdk_object.gd:114",
+            "tools/python/script_opcodes.json:442",
+            "tools/python/script_opcodes.json:444",
+            "tools/python/script_opcodes.json:5344",
+            "tools/python/script_opcodes.json:5347",
+            "tools/python/script_opcodes.json:5431",
+            "tools/python/script_opcodes.json:5433",
+            "tools/python/script_opcodes.json:6631",
+            "tools/python/script_opcodes.json:6633",
+            "tools/python/script_opcodes.json:852",
+            "tools/python/script_opcodes.json:854"
+          ]
+        },
+        {
+          "offset": 543,
+          "hex": "0x21f",
+          "name": "invulnerable",
+          "mentions": [
+            "docs/engine.md:1075",
+            "docs/engine.md:1077",
+            "docs/script_opcodes.md:212",
+            "docs/script_opcodes.md:25",
+            "tools/python/script_opcodes.json:334",
+            "tools/python/script_opcodes.json:338",
+            "tools/python/script_opcodes.json:5250",
+            "tools/python/script_opcodes.json:5252"
+          ]
+        },
+        {
+          "offset": 544,
+          "hex": "0x220",
+          "name": "hit_face",
+          "mentions": [
+            "docs/engine.md:1244",
+            "docs/script_opcodes.md:138",
+            "tools/python/script_opcodes.json:3080"
+          ]
+        },
+        {
+          "offset": 548,
+          "hex": "0x224",
+          "name": "hit_yaw",
+          "mentions": [
+            "docs/engine.md:629",
+            "docs/script_opcodes.md:89",
+            "game/objects/mdk_object.gd:118",
+            "tools/python/script_opcodes.json:1842",
+            "tools/python/script_opcodes.json:1846"
+          ]
+        },
+        {
+          "offset": 556,
+          "hex": "0x22c",
+          "name": "wait_seconds",
+          "mentions": [
+            "docs/script_opcodes.md:72",
+            "docs/scripts.md:32",
+            "docs/scripts/notes_part1.md:43",
+            "docs/scripts/notes_part1.md:44",
+            "tools/python/script_opcodes.json:1390",
+            "tools/python/script_opcodes.json:1392"
+          ]
+        },
+        {
+          "offset": 560,
+          "hex": "0x230",
+          "name": "resume_pc",
+          "mentions": [
+            "docs/script_opcodes.md:72",
+            "docs/scripts.md:33",
+            "docs/scripts/notes_part1.md:44",
+            "docs/scripts/notes_part1.md:61",
+            "docs/scripts/notes_part1.md:81",
+            "tools/python/script_opcodes.json:1390",
+            "tools/python/script_opcodes.json:1393"
+          ]
+        },
+        {
+          "offset": 564,
+          "hex": "0x234",
+          "name": "script_vars",
+          "type": "f32[4]",
+          "mentions": [
+            "docs/scripts/notes_part1.md:98",
+            "docs/scripts/notes_part2.md:34",
+            "docs/scripts/notes_part3.md:46",
+            "game/objects/mdk_object.gd:88",
+            "tools/python/script_opcodes.json:1058",
+            "tools/python/script_opcodes.json:1078",
+            "tools/python/script_opcodes.json:1098",
+            "tools/python/script_opcodes.json:1118",
+            "tools/python/script_opcodes.json:1174",
+            "tools/python/script_opcodes.json:1242",
+            "tools/python/script_opcodes.json:1386",
+            "tools/python/script_opcodes.json:1418",
+            "tools/python/script_opcodes.json:1446",
+            "tools/python/script_opcodes.json:1481",
+            "tools/python/script_opcodes.json:1838",
+            "tools/python/script_opcodes.json:1861",
+            "tools/python/script_opcodes.json:1903",
+            "tools/python/script_opcodes.json:2094",
+            "tools/python/script_opcodes.json:3172",
+            "tools/python/script_opcodes.json:3826",
+            "tools/python/script_opcodes.json:4252",
+            "tools/python/script_opcodes.json:4466",
+            "tools/python/script_opcodes.json:5026",
+            "tools/python/script_opcodes.json:5109",
+            "tools/python/script_opcodes.json:5393",
+            "tools/python/script_opcodes.json:5515",
+            "tools/python/script_opcodes.json:5546",
+            "tools/python/script_opcodes.json:779",
+            "tools/python/script_opcodes.json:803"
+          ]
+        },
+        {
+          "offset": 580,
+          "hex": "0x244",
+          "name": "script_flags",
+          "mentions": [
+            "docs/script_opcodes.md:76",
+            "docs/script_opcodes.md:79",
+            "docs/scripts/notes_part2.md:46",
+            "game/objects/mdk_object.gd:84",
+            "tools/python/script_opcodes.json:1510",
+            "tools/python/script_opcodes.json:1512",
+            "tools/python/script_opcodes.json:1535",
+            "tools/python/script_opcodes.json:1558",
+            "tools/python/script_opcodes.json:1585",
+            "tools/python/script_opcodes.json:1587",
+            "tools/python/script_opcodes.json:1622"
+          ]
+        },
+        {
+          "offset": 584,
+          "hex": "0x248",
+          "name": "depth",
+          "type": "s32",
+          "mentions": [
+            "docs/script_opcodes.md:133",
+            "docs/script_opcodes.md:18",
+            "docs/script_opcodes.md:259",
+            "docs/scripts/notes_part1.md:56",
+            "docs/scripts/notes_part1.md:70",
+            "docs/scripts/notes_part2.md:80",
+            "docs/scripts/notes_part3.md:19",
+            "tools/python/script_opcodes.json:1041",
+            "tools/python/script_opcodes.json:1154",
+            "tools/python/script_opcodes.json:1350",
+            "tools/python/script_opcodes.json:1484",
+            "tools/python/script_opcodes.json:1589",
+            "tools/python/script_opcodes.json:1624",
+            "tools/python/script_opcodes.json:181",
+            "tools/python/script_opcodes.json:184",
+            "tools/python/script_opcodes.json:2215",
+            "tools/python/script_opcodes.json:2257",
+            "tools/python/script_opcodes.json:2431",
+            "tools/python/script_opcodes.json:2563",
+            "tools/python/script_opcodes.json:2705",
+            "tools/python/script_opcodes.json:2712",
+            "tools/python/script_opcodes.json:2738",
+            "tools/python/script_opcodes.json:2747",
+            "tools/python/script_opcodes.json:2828",
+            "tools/python/script_opcodes.json:2837",
+            "tools/python/script_opcodes.json:2877",
+            "tools/python/script_opcodes.json:2885",
+            "tools/python/script_opcodes.json:2925",
+            "tools/python/script_opcodes.json:2933",
+            "tools/python/script_opcodes.json:2965",
+            "tools/python/script_opcodes.json:2967",
+            "tools/python/script_opcodes.json:3001",
+            "tools/python/script_opcodes.json:3009",
+            "tools/python/script_opcodes.json:382",
+            "tools/python/script_opcodes.json:3838",
+            "tools/python/script_opcodes.json:4000",
+            "tools/python/script_opcodes.json:4008",
+            "tools/python/script_opcodes.json:4099",
+            "tools/python/script_opcodes.json:4107",
+            "tools/python/script_opcodes.json:4160",
+            "tools/python/script_opcodes.json:4186",
+            "tools/python/script_opcodes.json:4294",
+            "tools/python/script_opcodes.json:4301",
+            "tools/python/script_opcodes.json:4440",
+            "tools/python/script_opcodes.json:4448",
+            "tools/python/script_opcodes.json:4648",
+            "tools/python/script_opcodes.json:4712",
+            "tools/python/script_opcodes.json:4793",
+            "tools/python/script_opcodes.json:4879",
+            "tools/python/script_opcodes.json:4914",
+            "tools/python/script_opcodes.json:4923",
+            "tools/python/script_opcodes.json:5056",
+            "tools/python/script_opcodes.json:5146",
+            "tools/python/script_opcodes.json:5157",
+            "tools/python/script_opcodes.json:5309",
+            "tools/python/script_opcodes.json:5317",
+            "tools/python/script_opcodes.json:5340",
+            "tools/python/script_opcodes.json:5349",
+            "tools/python/script_opcodes.json:5368",
+            "tools/python/script_opcodes.json:5375",
+            "tools/python/script_opcodes.json:5452",
+            "tools/python/script_opcodes.json:5460",
+            "tools/python/script_opcodes.json:5486",
+            "tools/python/script_opcodes.json:5495",
+            "tools/python/script_opcodes.json:5605",
+            "tools/python/script_opcodes.json:5612",
+            "tools/python/script_opcodes.json:5672",
+            "tools/python/script_opcodes.json:5697",
+            "tools/python/script_opcodes.json:5704",
+            "tools/python/script_opcodes.json:5770",
+            "tools/python/script_opcodes.json:5905",
+            "tools/python/script_opcodes.json:5993",
+            "tools/python/script_opcodes.json:6000",
+            "tools/python/script_opcodes.json:6055",
+            "tools/python/script_opcodes.json:6121",
+            "tools/python/script_opcodes.json:6130",
+            "tools/python/script_opcodes.json:6182",
+            "tools/python/script_opcodes.json:6220",
+            "tools/python/script_opcodes.json:6302",
+            "tools/python/script_opcodes.json:6309",
+            "tools/python/script_opcodes.json:6357",
+            "tools/python/script_opcodes.json:6365",
+            "tools/python/script_opcodes.json:6595",
+            "tools/python/script_opcodes.json:6598",
+            "tools/python/script_opcodes.json:6617",
+            "tools/python/script_opcodes.json:760",
+            "tools/python/script_opcodes.json:934",
+            "tools/python/script_opcodes.json:963"
+          ]
+        },
+        {
+          "offset": 588,
+          "hex": "0x24c",
+          "name": "returns",
+          "type": "u32[4]",
+          "mentions": [
+            "docs/script_opcodes.md:259",
+            "docs/script_opcodes.md:260",
+            "docs/scripts/notes_part1.md:70",
+            "docs/scripts/notes_part2.md:81",
+            "docs/scripts/notes_part2.md:84",
+            "docs/scripts/notes_part3.md:18",
+            "tools/python/script_opcodes.json:1042",
+            "tools/python/script_opcodes.json:1155",
+            "tools/python/script_opcodes.json:1351",
+            "tools/python/script_opcodes.json:1485",
+            "tools/python/script_opcodes.json:1590",
+            "tools/python/script_opcodes.json:1625",
+            "tools/python/script_opcodes.json:2216",
+            "tools/python/script_opcodes.json:2258",
+            "tools/python/script_opcodes.json:2432",
+            "tools/python/script_opcodes.json:2564",
+            "tools/python/script_opcodes.json:2705",
+            "tools/python/script_opcodes.json:2713",
+            "tools/python/script_opcodes.json:2738",
+            "tools/python/script_opcodes.json:2748",
+            "tools/python/script_opcodes.json:2828",
+            "tools/python/script_opcodes.json:2838",
+            "tools/python/script_opcodes.json:2877",
+            "tools/python/script_opcodes.json:2886",
+            "tools/python/script_opcodes.json:2925",
+            "tools/python/script_opcodes.json:2934",
+            "tools/python/script_opcodes.json:3001",
+            "tools/python/script_opcodes.json:3010",
+            "tools/python/script_opcodes.json:4000",
+            "tools/python/script_opcodes.json:4009",
+            "tools/python/script_opcodes.json:4099",
+            "tools/python/script_opcodes.json:4108",
+            "tools/python/script_opcodes.json:4161",
+            "tools/python/script_opcodes.json:4187",
+            "tools/python/script_opcodes.json:4294",
+            "tools/python/script_opcodes.json:4302",
+            "tools/python/script_opcodes.json:4440",
+            "tools/python/script_opcodes.json:4449",
+            "tools/python/script_opcodes.json:4649",
+            "tools/python/script_opcodes.json:4713",
+            "tools/python/script_opcodes.json:4794",
+            "tools/python/script_opcodes.json:4880",
+            "tools/python/script_opcodes.json:4914",
+            "tools/python/script_opcodes.json:4924",
+            "tools/python/script_opcodes.json:5057",
+            "tools/python/script_opcodes.json:5146",
+            "tools/python/script_opcodes.json:5158",
+            "tools/python/script_opcodes.json:5309",
+            "tools/python/script_opcodes.json:5318",
+            "tools/python/script_opcodes.json:5340",
+            "tools/python/script_opcodes.json:5350",
+            "tools/python/script_opcodes.json:5368",
+            "tools/python/script_opcodes.json:5376",
+            "tools/python/script_opcodes.json:5452",
+            "tools/python/script_opcodes.json:5461",
+            "tools/python/script_opcodes.json:5486",
+            "tools/python/script_opcodes.json:5496",
+            "tools/python/script_opcodes.json:5605",
+            "tools/python/script_opcodes.json:5613",
+            "tools/python/script_opcodes.json:5673",
+            "tools/python/script_opcodes.json:5697",
+            "tools/python/script_opcodes.json:5705",
+            "tools/python/script_opcodes.json:5771",
+            "tools/python/script_opcodes.json:5906",
+            "tools/python/script_opcodes.json:5993",
+            "tools/python/script_opcodes.json:6001",
+            "tools/python/script_opcodes.json:6056",
+            "tools/python/script_opcodes.json:6121",
+            "tools/python/script_opcodes.json:6131",
+            "tools/python/script_opcodes.json:6183",
+            "tools/python/script_opcodes.json:6221",
+            "tools/python/script_opcodes.json:6302",
+            "tools/python/script_opcodes.json:6310",
+            "tools/python/script_opcodes.json:6357",
+            "tools/python/script_opcodes.json:6366",
+            "tools/python/script_opcodes.json:6595",
+            "tools/python/script_opcodes.json:6599",
+            "tools/python/script_opcodes.json:6614",
+            "tools/python/script_opcodes.json:6618",
+            "tools/python/script_opcodes.json:761",
+            "tools/python/script_opcodes.json:935",
+            "tools/python/script_opcodes.json:964"
+          ]
+        },
+        {
+          "offset": 604,
+          "hex": "0x25c",
+          "name": "saved_pc",
+          "type": "u32[4]",
+          "mentions": [
+            "docs/script_opcodes.md:259",
+            "docs/script_opcodes.md:260",
+            "docs/scripts/notes_part1.md:71",
+            "docs/scripts/notes_part2.md:81",
+            "docs/scripts/notes_part2.md:84",
+            "docs/scripts/notes_part3.md:18",
+            "tools/python/script_opcodes.json:1043",
+            "tools/python/script_opcodes.json:1156",
+            "tools/python/script_opcodes.json:1352",
+            "tools/python/script_opcodes.json:1486",
+            "tools/python/script_opcodes.json:1591",
+            "tools/python/script_opcodes.json:1626",
+            "tools/python/script_opcodes.json:2217",
+            "tools/python/script_opcodes.json:2259",
+            "tools/python/script_opcodes.json:2433",
+            "tools/python/script_opcodes.json:2565",
+            "tools/python/script_opcodes.json:2705",
+            "tools/python/script_opcodes.json:2714",
+            "tools/python/script_opcodes.json:2738",
+            "tools/python/script_opcodes.json:2749",
+            "tools/python/script_opcodes.json:2828",
+            "tools/python/script_opcodes.json:2839",
+            "tools/python/script_opcodes.json:2877",
+            "tools/python/script_opcodes.json:2887",
+            "tools/python/script_opcodes.json:2925",
+            "tools/python/script_opcodes.json:2935",
+            "tools/python/script_opcodes.json:3001",
+            "tools/python/script_opcodes.json:3011",
+            "tools/python/script_opcodes.json:4000",
+            "tools/python/script_opcodes.json:4010",
+            "tools/python/script_opcodes.json:4099",
+            "tools/python/script_opcodes.json:4109",
+            "tools/python/script_opcodes.json:4162",
+            "tools/python/script_opcodes.json:4188",
+            "tools/python/script_opcodes.json:4294",
+            "tools/python/script_opcodes.json:4303",
+            "tools/python/script_opcodes.json:4440",
+            "tools/python/script_opcodes.json:4450",
+            "tools/python/script_opcodes.json:4650",
+            "tools/python/script_opcodes.json:4714",
+            "tools/python/script_opcodes.json:4795",
+            "tools/python/script_opcodes.json:4881",
+            "tools/python/script_opcodes.json:4914",
+            "tools/python/script_opcodes.json:4925",
+            "tools/python/script_opcodes.json:5058",
+            "tools/python/script_opcodes.json:5146",
+            "tools/python/script_opcodes.json:5159",
+            "tools/python/script_opcodes.json:5309",
+            "tools/python/script_opcodes.json:5319",
+            "tools/python/script_opcodes.json:5340",
+            "tools/python/script_opcodes.json:5351",
+            "tools/python/script_opcodes.json:5368",
+            "tools/python/script_opcodes.json:5377",
+            "tools/python/script_opcodes.json:5452",
+            "tools/python/script_opcodes.json:5462",
+            "tools/python/script_opcodes.json:5486",
+            "tools/python/script_opcodes.json:5497",
+            "tools/python/script_opcodes.json:5605",
+            "tools/python/script_opcodes.json:5614",
+            "tools/python/script_opcodes.json:5674",
+            "tools/python/script_opcodes.json:5697",
+            "tools/python/script_opcodes.json:5706",
+            "tools/python/script_opcodes.json:5772",
+            "tools/python/script_opcodes.json:5907",
+            "tools/python/script_opcodes.json:5993",
+            "tools/python/script_opcodes.json:6002",
+            "tools/python/script_opcodes.json:6057",
+            "tools/python/script_opcodes.json:6121",
+            "tools/python/script_opcodes.json:6132",
+            "tools/python/script_opcodes.json:6184",
+            "tools/python/script_opcodes.json:6222",
+            "tools/python/script_opcodes.json:6302",
+            "tools/python/script_opcodes.json:6311",
+            "tools/python/script_opcodes.json:6357",
+            "tools/python/script_opcodes.json:6367",
+            "tools/python/script_opcodes.json:6595",
+            "tools/python/script_opcodes.json:6600",
+            "tools/python/script_opcodes.json:6614",
+            "tools/python/script_opcodes.json:6619",
+            "tools/python/script_opcodes.json:762",
+            "tools/python/script_opcodes.json:936",
+            "tools/python/script_opcodes.json:965"
+          ]
+        },
+        {
+          "offset": 620,
+          "hex": "0x26c",
+          "name": "counters",
+          "type": "u16[5]",
+          "mentions": [
+            "docs/script_opcodes.md:18",
+            "docs/script_opcodes.md:21",
+            "docs/script_opcodes.md:259",
+            "docs/script_opcodes.md:27",
+            "docs/scripts.md:50",
+            "docs/scripts/notes_part1.md:56",
+            "docs/scripts/notes_part1.md:73",
+            "docs/scripts/notes_part1.md:76",
+            "docs/scripts/notes_part1.md:78",
+            "docs/scripts/notes_part2.md:78",
+            "docs/scripts/notes_part2.md:82",
+            "docs/scripts/notes_part3.md:20",
+            "docs/scripts/notes_part3.md:22",
+            "tools/python/script_opcodes.json:1044",
+            "tools/python/script_opcodes.json:1157",
+            "tools/python/script_opcodes.json:1353",
+            "tools/python/script_opcodes.json:1487",
+            "tools/python/script_opcodes.json:1592",
+            "tools/python/script_opcodes.json:1627",
+            "tools/python/script_opcodes.json:181",
+            "tools/python/script_opcodes.json:185",
+            "tools/python/script_opcodes.json:2185",
+            "tools/python/script_opcodes.json:2218",
+            "tools/python/script_opcodes.json:2260",
+            "tools/python/script_opcodes.json:2434",
+            "tools/python/script_opcodes.json:254",
+            "tools/python/script_opcodes.json:2566",
+            "tools/python/script_opcodes.json:257",
+            "tools/python/script_opcodes.json:2715",
+            "tools/python/script_opcodes.json:2750",
+            "tools/python/script_opcodes.json:2840",
+            "tools/python/script_opcodes.json:2888",
+            "tools/python/script_opcodes.json:2936",
+            "tools/python/script_opcodes.json:3012",
+            "tools/python/script_opcodes.json:379",
+            "tools/python/script_opcodes.json:381",
+            "tools/python/script_opcodes.json:3837",
+            "tools/python/script_opcodes.json:3934",
+            "tools/python/script_opcodes.json:4011",
+            "tools/python/script_opcodes.json:4110",
+            "tools/python/script_opcodes.json:4163",
+            "tools/python/script_opcodes.json:4189",
+            "tools/python/script_opcodes.json:4304",
+            "tools/python/script_opcodes.json:4451",
+            "tools/python/script_opcodes.json:4614",
+            "tools/python/script_opcodes.json:4651",
+            "tools/python/script_opcodes.json:4715",
+            "tools/python/script_opcodes.json:4796",
+            "tools/python/script_opcodes.json:4882",
+            "tools/python/script_opcodes.json:4926",
+            "tools/python/script_opcodes.json:5059",
+            "tools/python/script_opcodes.json:5160",
+            "tools/python/script_opcodes.json:5320",
+            "tools/python/script_opcodes.json:5352",
+            "tools/python/script_opcodes.json:5378",
+            "tools/python/script_opcodes.json:5463",
+            "tools/python/script_opcodes.json:5498",
+            "tools/python/script_opcodes.json:5615",
+            "tools/python/script_opcodes.json:5675",
+            "tools/python/script_opcodes.json:5707",
+            "tools/python/script_opcodes.json:5773",
+            "tools/python/script_opcodes.json:5848",
+            "tools/python/script_opcodes.json:5908",
+            "tools/python/script_opcodes.json:6003",
+            "tools/python/script_opcodes.json:6058",
+            "tools/python/script_opcodes.json:6133",
+            "tools/python/script_opcodes.json:6185",
+            "tools/python/script_opcodes.json:6223",
+            "tools/python/script_opcodes.json:6312",
+            "tools/python/script_opcodes.json:6368",
+            "tools/python/script_opcodes.json:6595",
+            "tools/python/script_opcodes.json:6601",
+            "tools/python/script_opcodes.json:763",
+            "tools/python/script_opcodes.json:937",
+            "tools/python/script_opcodes.json:966"
+          ]
+        },
+        {
+          "offset": 630,
+          "hex": "0x276",
+          "name": "motion74_a",
+          "mentions": [
+            "docs/engine.md:157",
+            "docs/script_opcodes.md:82",
+            "docs/scripts/notes_part2.md:293",
+            "tools/python/script_opcodes.json:1658",
+            "tools/python/script_opcodes.json:1672"
+          ]
+        },
+        {
+          "offset": 631,
+          "hex": "0x277",
+          "name": "motion74_b",
+          "mentions": [
+            "docs/engine.md:157",
+            "docs/script_opcodes.md:82",
+            "tools/python/script_opcodes.json:1662",
+            "tools/python/script_opcodes.json:1673"
+          ]
+        },
+        {
+          "offset": 632,
+          "hex": "0x278",
+          "name": "followed_object",
+          "mentions": [
+            "docs/script_opcodes.md:82",
+            "tools/python/script_opcodes.json:1670",
+            "tools/python/script_opcodes.json:1674"
+          ]
+        },
+        {
+          "offset": 636,
+          "hex": "0x27c",
+          "name": "opcode239",
+          "type": "f32[6]",
+          "mentions": [
+            "docs/engine.md:122",
+            "docs/script_opcodes.md:246",
+            "tools/python/script_opcodes.json:6261",
+            "tools/python/script_opcodes.json:6263"
+          ]
+        },
+        {
+          "offset": 660,
+          "hex": "0x294",
+          "name": "push_x",
+          "mentions": [
+            "docs/engine.md:107",
+            "docs/engine.md:513",
+            "docs/practice_room.md:58",
+            "docs/script_opcodes.md:207",
+            "docs/script_opcodes.md:208",
+            "docs/script_opcodes.md:47",
+            "game/objects/mdk_object.gd:163",
+            "tools/python/script_opcodes.json:5150",
+            "tools/python/script_opcodes.json:5152",
+            "tools/python/script_opcodes.json:5181",
+            "tools/python/script_opcodes.json:5183",
+            "tools/python/script_opcodes.json:783",
+            "tools/python/script_opcodes.json:785"
+          ]
+        },
+        {
+          "offset": 664,
+          "hex": "0x298",
+          "name": "push_y",
+          "mentions": [
+            "docs/script_opcodes.md:208",
+            "docs/script_opcodes.md:47",
+            "tools/python/script_opcodes.json:5153",
+            "tools/python/script_opcodes.json:5181",
+            "tools/python/script_opcodes.json:5184",
+            "tools/python/script_opcodes.json:783",
+            "tools/python/script_opcodes.json:786"
+          ]
+        },
+        {
+          "offset": 668,
+          "hex": "0x29c",
+          "name": "push_z",
+          "mentions": [
+            "docs/engine.md:108",
+            "tools/python/script_opcodes.json:5154"
+          ]
+        },
+        {
+          "offset": 672,
+          "hex": "0x2a0",
+          "name": "replans",
+          "mentions": [
+            "docs/engine.md:209",
+            "docs/engine.md:212",
+            "docs/script_opcodes.md:238",
+            "docs/script_opcodes.md:51",
+            "docs/script_opcodes.md:86",
+            "docs/scripts/notes_part1.md:225",
+            "game/objects/mdk_object.gd:142",
+            "tools/python/script_opcodes.json:1753",
+            "tools/python/script_opcodes.json:1761",
+            "tools/python/script_opcodes.json:5844",
+            "tools/python/script_opcodes.json:5973",
+            "tools/python/script_opcodes.json:5976",
+            "tools/python/script_opcodes.json:876",
+            "tools/python/script_opcodes.json:883"
+          ]
+        },
+        {
+          "offset": 673,
+          "hex": "0x2a1",
+          "name": "stuck_ticks",
+          "mentions": [
+            "docs/engine.md:207",
+            "game/objects/mdk_object.gd:144"
+          ]
+        },
+        {
+          "offset": 674,
+          "hex": "0x2a2",
+          "name": "maximum_health",
+          "type": "u16",
+          "mentions": [
+            "docs/gameplay.md:2781",
+            "docs/script_opcodes.md:25",
+            "game/objects/mdk_object.gd:80",
+            "tools/python/script_opcodes.json:334",
+            "tools/python/script_opcodes.json:337"
+          ]
+        },
+        {
+          "offset": 676,
+          "hex": "0x2a4",
+          "name": "stuck_distance",
+          "mentions": [
+            "docs/engine.md:207",
+            "game/objects/mdk_object.gd:144",
+            "tools/python/script_opcodes.json:1762",
+            "tools/python/script_opcodes.json:5845"
+          ]
+        },
+        {
+          "offset": 688,
+          "hex": "0x2b0",
+          "name": "hit_triangle",
+          "mentions": [
+            "docs/engine.md:120"
+          ]
+        },
+        {
+          "offset": 696,
+          "hex": "0x2b8",
+          "name": "linked_object",
+          "mentions": [
+            "docs/script_opcodes.md:14",
+            "docs/script_opcodes.md:186",
+            "docs/script_opcodes.md:187",
+            "docs/script_opcodes.md:235",
+            "docs/script_opcodes.md:252",
+            "docs/script_opcodes.md:253",
+            "docs/script_opcodes.md:75",
+            "docs/scripts.md:61",
+            "docs/scripts/notes_part1.md:99",
+            "docs/scripts/notes_part2.md:35",
+            "docs/scripts/notes_part2.md:48",
+            "docs/scripts/notes_part3.md:47",
+            "game/objects/mdk_object.gd:90",
+            "game/scripts/script_vm.gd:943",
+            "tools/python/script_opcodes.json:1058",
+            "tools/python/script_opcodes.json:1078",
+            "tools/python/script_opcodes.json:1098",
+            "tools/python/script_opcodes.json:111",
+            "tools/python/script_opcodes.json:1118",
+            "tools/python/script_opcodes.json:117",
+            "tools/python/script_opcodes.json:1174",
+            "tools/python/script_opcodes.json:1242",
+            "tools/python/script_opcodes.json:1386",
+            "tools/python/script_opcodes.json:1419",
+            "tools/python/script_opcodes.json:1479",
+            "tools/python/script_opcodes.json:1482",
+            "tools/python/script_opcodes.json:1838",
+            "tools/python/script_opcodes.json:1861",
+            "tools/python/script_opcodes.json:1903",
+            "tools/python/script_opcodes.json:2094",
+            "tools/python/script_opcodes.json:3172",
+            "tools/python/script_opcodes.json:3826",
+            "tools/python/script_opcodes.json:4252",
+            "tools/python/script_opcodes.json:4466",
+            "tools/python/script_opcodes.json:4534",
+            "tools/python/script_opcodes.json:4537",
+            "tools/python/script_opcodes.json:4558",
+            "tools/python/script_opcodes.json:4560",
+            "tools/python/script_opcodes.json:5026",
+            "tools/python/script_opcodes.json:5109",
+            "tools/python/script_opcodes.json:5393",
+            "tools/python/script_opcodes.json:5446",
+            "tools/python/script_opcodes.json:5458",
+            "tools/python/script_opcodes.json:5492",
+            "tools/python/script_opcodes.json:5515",
+            "tools/python/script_opcodes.json:5838",
+            "tools/python/script_opcodes.json:5867",
+            "tools/python/script_opcodes.json:5871",
+            "tools/python/script_opcodes.json:5873",
+            "tools/python/script_opcodes.json:6409",
+            "tools/python/script_opcodes.json:6411",
+            "tools/python/script_opcodes.json:6432",
+            "tools/python/script_opcodes.json:6434",
+            "tools/python/script_opcodes.json:779",
+            "tools/python/script_opcodes.json:803"
+          ]
+        },
+        {
+          "offset": 700,
+          "hex": "0x2bc",
+          "name": "pending_arena",
+          "mentions": [
+            "docs/engine.md:321",
+            "docs/engine.md:347",
+            "docs/engine.md:48",
+            "docs/scripts/notes_part3.md:212"
+          ]
+        },
+        {
+          "offset": 704,
+          "hex": "0x2c0",
+          "name": "bounds_scale",
+          "mentions": [
+            "docs/script_opcodes.md:116",
+            "docs/script_opcodes.md:217",
+            "game/objects/mdk_object.gd:131",
+            "tools/python/script_opcodes.json:2555",
+            "tools/python/script_opcodes.json:2560",
+            "tools/python/script_opcodes.json:5397",
+            "tools/python/script_opcodes.json:5399"
+          ]
+        },
+        {
+          "offset": 708,
+          "hex": "0x2c4",
+          "name": "blast_limit",
+          "mentions": [
+            "docs/engine.md:768",
+            "docs/script_opcodes.md:184",
+            "docs/scripts/notes_part2.md:293",
+            "game/objects/mdk_object.gd:198",
+            "tools/python/script_opcodes.json:4470",
+            "tools/python/script_opcodes.json:4472"
+          ]
+        },
+        {
+          "offset": 712,
+          "hex": "0x2c8",
+          "name": "hidden_mask",
+          "mentions": [
+            "docs/engine.md:1110",
+            "docs/engine.md:597",
+            "docs/engine.md:946",
+            "docs/gameplay.md:2886",
+            "docs/script_opcodes.md:116",
+            "docs/script_opcodes.md:137",
+            "docs/script_opcodes.md:215",
+            "docs/script_opcodes.md:39",
+            "docs/script_opcodes.md:40",
+            "game/objects/mdk_object.gd:97",
+            "tools/python/script_opcodes.json:2555",
+            "tools/python/script_opcodes.json:2561",
+            "tools/python/script_opcodes.json:3064",
+            "tools/python/script_opcodes.json:3066",
+            "tools/python/script_opcodes.json:5344",
+            "tools/python/script_opcodes.json:5346",
+            "tools/python/script_opcodes.json:606",
+            "tools/python/script_opcodes.json:608",
+            "tools/python/script_opcodes.json:632",
+            "tools/python/script_opcodes.json:634"
+          ]
+        },
+        {
+          "offset": 716,
+          "hex": "0x2cc",
+          "name": "locked_mask",
+          "mentions": [
+            "docs/script_opcodes.md:137",
+            "docs/script_opcodes.md:40",
+            "game/objects/mdk_object.gd:99",
+            "tools/python/script_opcodes.json:3064",
+            "tools/python/script_opcodes.json:3067",
+            "tools/python/script_opcodes.json:632",
+            "tools/python/script_opcodes.json:635"
+          ]
+        },
+        {
+          "offset": 720,
+          "hex": "0x2d0",
+          "name": "line_colour",
+          "mentions": [
+            "docs/engine.md:879",
+            "docs/script_opcodes.md:249",
+            "game/objects/mdk_object.gd:218",
+            "tools/python/script_opcodes.json:6332",
+            "tools/python/script_opcodes.json:6334"
+          ]
+        },
+        {
+          "offset": 721,
+          "hex": "0x2d1",
+          "name": "line_mask",
+          "mentions": [
+            "docs/script_opcodes.md:249",
+            "tools/python/script_opcodes.json:6332",
+            "tools/python/script_opcodes.json:6335"
+          ]
+        },
+        {
+          "offset": 722,
+          "hex": "0x2d2",
+          "name": "line_data",
+          "type": "f32[12]",
+          "mentions": [
+            "docs/script_opcodes.md:249",
+            "tools/python/script_opcodes.json:6332",
+            "tools/python/script_opcodes.json:6336"
+          ]
+        },
+        {
+          "offset": 770,
+          "hex": "0x302",
+          "name": "variant_data",
+          "mentions": [
+            "docs/engine.md:161",
+            "docs/engine.md:166",
+            "docs/engine.md:172",
+            "docs/engine.md:227",
+            "docs/engine.md:347",
+            "docs/engine.md:364",
+            "docs/engine.md:464",
+            "docs/engine.md:868",
+            "docs/script_opcodes.md:114",
+            "docs/script_opcodes.md:171",
+            "docs/script_opcodes.md:205",
+            "docs/script_opcodes.md:233",
+            "docs/script_opcodes.md:236",
+            "docs/script_opcodes.md:32",
+            "docs/script_opcodes.md:93",
+            "game/objects/mdk_object.gd:165",
+            "game/objects/mdk_object.gd:176",
+            "game/objects/mdk_object.gd:207",
+            "game/objects/mdk_object.gd:211",
+            "game/scripts/object_motion.gd:619",
+            "tools/python/script_opcodes.json:1926",
+            "tools/python/script_opcodes.json:1930",
+            "tools/python/script_opcodes.json:2514",
+            "tools/python/script_opcodes.json:2516",
+            "tools/python/script_opcodes.json:4133",
+            "tools/python/script_opcodes.json:4135",
+            "tools/python/script_opcodes.json:459",
+            "tools/python/script_opcodes.json:462",
+            "tools/python/script_opcodes.json:5089",
+            "tools/python/script_opcodes.json:5092",
+            "tools/python/script_opcodes.json:5806",
+            "tools/python/script_opcodes.json:5811",
+            "tools/python/script_opcodes.json:5897",
+            "tools/python/script_opcodes.json:5903"
+          ]
+        },
+        {
+          "offset": 774,
+          "hex": "0x306",
+          "name": "variant_timer_or_length",
+          "mentions": [
+            "docs/engine.md:868",
+            "docs/script_opcodes.md:157",
+            "docs/script_opcodes.md:205",
+            "docs/script_opcodes.md:233",
+            "game/objects/mdk_object.gd:165",
+            "game/objects/mdk_object.gd:212",
+            "game/objects/mdk_object.gd:228",
+            "tools/python/script_opcodes.json:3720",
+            "tools/python/script_opcodes.json:3722",
+            "tools/python/script_opcodes.json:4136",
+            "tools/python/script_opcodes.json:5089",
+            "tools/python/script_opcodes.json:5093",
+            "tools/python/script_opcodes.json:5806",
+            "tools/python/script_opcodes.json:5812"
+          ]
+        },
+        {
+          "offset": 778,
+          "hex": "0x30a",
+          "name": "variant_gain_or_item",
+          "mentions": [
+            "docs/engine.md:708",
+            "docs/engine.md:868",
+            "docs/script_opcodes.md:157",
+            "docs/script_opcodes.md:205",
+            "docs/script_opcodes.md:233",
+            "docs/scripts/notes_part1.md:223",
+            "game/objects/mdk_object.gd:195",
+            "game/objects/mdk_object.gd:211",
+            "tools/python/script_opcodes.json:3720",
+            "tools/python/script_opcodes.json:3723",
+            "tools/python/script_opcodes.json:4137",
+            "tools/python/script_opcodes.json:5089",
+            "tools/python/script_opcodes.json:5094",
+            "tools/python/script_opcodes.json:5806",
+            "tools/python/script_opcodes.json:5813"
+          ]
+        },
+        {
+          "offset": 782,
+          "hex": "0x30e",
+          "name": "variant_yaw_or_ticks",
+          "mentions": [
+            "docs/engine.md:364",
+            "docs/engine.md:472",
+            "docs/engine.md:635",
+            "docs/engine.md:708",
+            "docs/engine.md:869",
+            "docs/script_opcodes.md:160",
+            "docs/script_opcodes.md:205",
+            "docs/script_opcodes.md:233",
+            "game/objects/mdk_object.gd:195",
+            "game/objects/mdk_object.gd:212",
+            "tools/python/script_opcodes.json:3792",
+            "tools/python/script_opcodes.json:3794",
+            "tools/python/script_opcodes.json:4138",
+            "tools/python/script_opcodes.json:5089",
+            "tools/python/script_opcodes.json:5095",
+            "tools/python/script_opcodes.json:5806",
+            "tools/python/script_opcodes.json:5814"
+          ]
+        },
+        {
+          "offset": 786,
+          "hex": "0x312",
+          "name": "door_state",
+          "mentions": [
+            "docs/engine.md:469",
+            "docs/engine.md:504",
+            "docs/script_opcodes.md:159",
+            "docs/script_opcodes.md:76",
+            "docs/script_opcodes.md:79",
+            "docs/scripts/notes_part2.md:47",
+            "game/scripts/object_behaviors.gd:7",
+            "game/scripts/script_vm.gd:128",
+            "tests/door_flags_test.gd:2",
+            "tools/python/script_opcodes.json:1510",
+            "tools/python/script_opcodes.json:1585",
+            "tools/python/script_opcodes.json:3775",
+            "tools/python/script_opcodes.json:3777"
+          ]
+        },
+        {
+          "offset": 806,
+          "hex": "0x326",
+          "name": "rolling_radius_or_mask",
+          "mentions": [
+            "docs/engine.md:174",
+            "docs/script_opcodes.md:176",
+            "docs/script_opcodes.md:93",
+            "game/objects/mdk_object.gd:208",
+            "tools/python/script_opcodes.json:1926",
+            "tools/python/script_opcodes.json:4256",
+            "tools/python/script_opcodes.json:4258"
+          ]
+        },
+        {
+          "offset": 810,
+          "hex": "0x32a",
+          "name": "door_mask",
+          "mentions": [
+            "game/objects/mdk_object.gd:228"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Arena",
+      "size": 1126,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part2.md:203-212, notes_part3.md:148-169, notes_part1.md:27, docs/engine.md:335-336,405",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "triangle_count",
+          "mentions": [
+            "tools/python/script_opcodes.json:3286",
+            "tools/python/script_opcodes.json:3342",
+            "tools/python/script_opcodes.json:3386",
+            "tools/python/script_opcodes.json:3410"
+          ]
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "animated_count",
+          "mentions": [
+            "docs/script_opcodes.md:141",
+            "tools/python/script_opcodes.json:3155"
+          ]
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "animated_textures",
+          "mentions": [
+            "docs/script_opcodes.md:141",
+            "tools/python/script_opcodes.json:3155"
+          ]
+        },
+        {
+          "offset": 36,
+          "hex": "0x24",
+          "name": "bsp_0"
+        },
+        {
+          "offset": 40,
+          "hex": "0x28",
+          "name": "triangles",
+          "mentions": [
+            "tools/python/script_opcodes.json:3287",
+            "tools/python/script_opcodes.json:3343",
+            "tools/python/script_opcodes.json:3387",
+            "tools/python/script_opcodes.json:3411"
+          ]
+        },
+        {
+          "offset": 44,
+          "hex": "0x2c",
+          "name": "bsp_2"
+        },
+        {
+          "offset": 56,
+          "hex": "0x38",
+          "name": "hotspot_count",
+          "mentions": [
+            "docs/engine.md:293",
+            "docs/formats.md:82",
+            "docs/script_opcodes.md:54",
+            "tools/python/script_opcodes.json:958"
+          ]
+        },
+        {
+          "offset": 60,
+          "hex": "0x3c",
+          "name": "hotspots",
+          "mentions": [
+            "docs/script_opcodes.md:54",
+            "tools/python/script_opcodes.json:958"
+          ]
+        },
+        {
+          "offset": 68,
+          "hex": "0x44",
+          "name": "flags",
+          "mentions": [
+            "docs/engine.md:335",
+            "docs/engine.md:336",
+            "docs/sound.md:213"
+          ]
+        },
+        {
+          "offset": 72,
+          "hex": "0x48",
+          "name": "variables",
+          "type": "f32[4]",
+          "mentions": [
+            "docs/script_opcodes.md:188",
+            "docs/scripts.md:129",
+            "docs/scripts/notes_part3.md:45",
+            "tools/python/script_opcodes.json:1058",
+            "tools/python/script_opcodes.json:1078",
+            "tools/python/script_opcodes.json:1098",
+            "tools/python/script_opcodes.json:1118",
+            "tools/python/script_opcodes.json:1174",
+            "tools/python/script_opcodes.json:1242",
+            "tools/python/script_opcodes.json:1386",
+            "tools/python/script_opcodes.json:1861",
+            "tools/python/script_opcodes.json:2094",
+            "tools/python/script_opcodes.json:3826",
+            "tools/python/script_opcodes.json:4578",
+            "tools/python/script_opcodes.json:4581",
+            "tools/python/script_opcodes.json:5026",
+            "tools/python/script_opcodes.json:5109",
+            "tools/python/script_opcodes.json:5393",
+            "tools/python/script_opcodes.json:5515"
+          ]
+        },
+        {
+          "offset": 88,
+          "hex": "0x58",
+          "name": "script_flags",
+          "mentions": [
+            "docs/script_opcodes.md:76",
+            "docs/script_opcodes.md:79",
+            "docs/scripts/notes_part2.md:45",
+            "tools/python/script_opcodes.json:1510",
+            "tools/python/script_opcodes.json:1585"
+          ]
+        },
+        {
+          "offset": 92,
+          "hex": "0x5c",
+          "name": "effects",
+          "mentions": [
+            "docs/engine.md:405",
+            "docs/engine.md:747",
+            "docs/engine.md:843",
+            "docs/engine.md:957",
+            "game/scripts/effects.gd:1"
+          ]
+        },
+        {
+          "offset": 104,
+          "hex": "0x68",
+          "name": "objects",
+          "mentions": [
+            "docs/bsp.md:255",
+            "docs/engine.md:34",
+            "docs/engine.md:541",
+            "docs/gameplay.md:2874",
+            "docs/scripts/notes_part1.md:110",
+            "docs/scripts/notes_part2.md:129",
+            "tools/python/script_opcodes.json:2834",
+            "tools/python/script_opcodes.json:5874"
+          ]
+        },
+        {
+          "offset": 108,
+          "hex": "0x6c",
+          "name": "hit_behavior",
+          "type": "u8[16]",
+          "mentions": [
+            "docs/engine.md:807",
+            "docs/script_opcodes.md:175",
+            "docs/scripts/notes_part3.md:257",
+            "tools/python/script_opcodes.json:4234",
+            "tools/python/script_opcodes.json:4236"
+          ]
+        },
+        {
+          "offset": 124,
+          "hex": "0x7c",
+          "name": "hit_mask",
+          "type": "u8[16]",
+          "mentions": [
+            "docs/engine.md:811",
+            "docs/script_opcodes.md:107",
+            "tools/python/script_opcodes.json:2328",
+            "tools/python/script_opcodes.json:2330"
+          ]
+        },
+        {
+          "offset": 140,
+          "hex": "0x8c",
+          "name": "group_scripts",
+          "type": "u32[16]",
+          "mentions": [
+            "docs/engine.md:811",
+            "docs/script_opcodes.md:107",
+            "tools/python/script_opcodes.json:2328",
+            "tools/python/script_opcodes.json:2331"
+          ]
+        },
+        {
+          "offset": 204,
+          "hex": "0xcc",
+          "name": "group_counters",
+          "type": "s32[16]",
+          "mentions": [
+            "docs/engine.md:796",
+            "docs/engine.md:812",
+            "docs/script_opcodes.md:107",
+            "docs/script_opcodes.md:169",
+            "game/scripts/script_runtime.gd:45",
+            "tools/python/script_opcodes.json:2328",
+            "tools/python/script_opcodes.json:2332",
+            "tools/python/script_opcodes.json:4074",
+            "tools/python/script_opcodes.json:4076",
+            "tools/python/script_opcodes.json:4093",
+            "tools/python/script_opcodes.json:4105",
+            "tools/python/script_opcodes.json:4580"
+          ]
+        },
+        {
+          "offset": 268,
+          "hex": "0x10c",
+          "name": "group_mask20",
+          "mentions": [
+            "docs/script_opcodes.md:106",
+            "tools/python/script_opcodes.json:2299",
+            "tools/python/script_opcodes.json:2301",
+            "tools/python/script_opcodes.json:4988"
+          ]
+        },
+        {
+          "offset": 272,
+          "hex": "0x110",
+          "name": "group_mask10",
+          "mentions": [
+            "docs/script_opcodes.md:106",
+            "docs/script_opcodes.md:175",
+            "tools/python/script_opcodes.json:2299",
+            "tools/python/script_opcodes.json:2302",
+            "tools/python/script_opcodes.json:4234",
+            "tools/python/script_opcodes.json:4237",
+            "tools/python/script_opcodes.json:4989"
+          ]
+        },
+        {
+          "offset": 276,
+          "hex": "0x114",
+          "name": "destroyed_mask",
+          "mentions": [
+            "docs/engine.md:808",
+            "docs/script_opcodes.md:175",
+            "tools/python/script_opcodes.json:4234"
+          ]
+        },
+        {
+          "offset": 280,
+          "hex": "0x118",
+          "name": "embedded_object",
+          "mentions": [
+            "docs/engine.md:1272",
+            "docs/engine.md:392",
+            "docs/engine.md:42",
+            "docs/script_opcodes.md:188",
+            "docs/scripts/notes_part1.md:27",
+            "tools/python/script_opcodes.json:4578",
+            "tools/python/script_opcodes.json:4582"
+          ]
+        },
+        {
+          "offset": 544,
+          "hex": "0x220",
+          "name": "embedded_restart_pc",
+          "mentions": [
+            "docs/scripts/notes_part1.md:27"
+          ]
+        },
+        {
+          "offset": 1102,
+          "hex": "0x44e",
+          "name": "minimum_z",
+          "mentions": [
+            "docs/bsp.md:307",
+            "docs/engine.md:139",
+            "docs/gameplay.md:74"
+          ]
+        },
+        {
+          "offset": 1118,
+          "hex": "0x45e",
+          "name": "fans",
+          "mentions": [
+            "docs/engine.md:820",
+            "game/scripts/fans.gd:1",
+            "tools/python/script_opcodes.json:3446",
+            "tools/python/script_opcodes.json:3465",
+            "tools/python/script_opcodes.json:3520",
+            "tools/python/script_opcodes.json:3547",
+            "tools/python/script_opcodes.json:3594",
+            "tools/python/script_opcodes.json:3613",
+            "tools/python/script_opcodes.json:3640",
+            "tools/python/script_opcodes.json:4846"
+          ]
+        },
+        {
+          "offset": 1122,
+          "hex": "0x462",
+          "name": "camera_pitch",
+          "mentions": [
+            "docs/engine.md:1222",
+            "docs/engine.md:316",
+            "docs/scripts/notes_part3.md:263",
+            "tools/python/script_opcodes.json:5032"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommonHeader",
+      "size": 20,
+      "space": "file",
+      "source": "docs/formats.md:29-33",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "size_minus_4",
+          "type": "u32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "internal_name",
+          "type": "char[12]"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "size_minus_16",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "MTOArena",
+      "size": null,
+      "space": "file",
+      "source": "docs/formats.md:112-118",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "models"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "palette"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "world"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "archive_size"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "texture_archive"
+        }
+      ]
+    },
+    {
+      "name": "Triangle",
+      "size": 36,
+      "space": "file",
+      "source": "docs/formats.md:181-189",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "vertex_indices",
+          "type": "s16[3]"
+        },
+        {
+          "offset": 6,
+          "hex": "0x6",
+          "name": "material",
+          "type": "s16"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "texcoords",
+          "type": "f32[6]"
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "flags",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "Vertex",
+      "size": 12,
+      "space": "file",
+      "source": "docs/formats.md:191",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "x",
+          "type": "f32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "y",
+          "type": "f32"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "z",
+          "type": "f32"
+        }
+      ]
+    },
+    {
+      "name": "SNIEntry",
+      "size": 24,
+      "space": "file",
+      "source": "docs/formats.md:419-420",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[12]"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "flags",
+          "type": "u16"
+        },
+        {
+          "offset": 14,
+          "hex": "0xe",
+          "name": "volume",
+          "type": "u16"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "offset",
+          "type": "u32"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "length",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "DTIArenaEntry",
+      "size": 16,
+      "space": "file",
+      "source": "docs/formats.md:74",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[8]"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "offset",
+          "type": "u32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "pitch",
+          "type": "f32"
+        }
+      ]
+    },
+    {
+      "name": "DTIRecord",
+      "size": 36,
+      "space": "file",
+      "source": "docs/formats.md:79-80",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "type",
+          "type": "u32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "id",
+          "type": "s32"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "angle",
+          "type": "f32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "position",
+          "type": "f32[3]"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "name",
+          "type": "char[12]"
+        }
+      ]
+    },
+    {
+      "name": "TextureEntry",
+      "size": 24,
+      "space": "file",
+      "source": "docs/formats.md:381-382",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[8]"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "kind",
+          "type": "u32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "value",
+          "type": "u32"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "unknown",
+          "type": "f32"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "offset",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "BNIEntry",
+      "size": 16,
+      "space": "file",
+      "source": "docs/formats.md:406",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "char[12]"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "offset",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "RLEFrame",
+      "size": null,
+      "space": "file",
+      "source": "docs/formats.md:410-413",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "width",
+          "type": "u16"
+        },
+        {
+          "offset": 2,
+          "hex": "0x2",
+          "name": "height",
+          "type": "u16"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "x",
+          "type": "s16"
+        },
+        {
+          "offset": 6,
+          "hex": "0x6",
+          "name": "y",
+          "type": "s16"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "runs"
+        }
+      ]
+    },
+    {
+      "name": "ConfigKey",
+      "size": 9,
+      "space": "runtime",
+      "source": "docs/gameplay.md:2654-2655",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name",
+          "type": "ptr"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "type",
+          "type": "u8"
+        },
+        {
+          "offset": 5,
+          "hex": "0x5",
+          "name": "variable",
+          "type": "ptr"
+        }
+      ]
+    },
+    {
+      "name": "DoorOverlay",
+      "size": 814,
+      "space": "object-relative",
+      "source": "docs/scripts/notes_part3.md:126-137",
+      "members": [
+        {
+          "offset": 770,
+          "hex": "0x302",
+          "name": "other_arena"
+        },
+        {
+          "offset": 774,
+          "hex": "0x306",
+          "name": "anim_a"
+        },
+        {
+          "offset": 778,
+          "hex": "0x30a",
+          "name": "anim_b"
+        },
+        {
+          "offset": 782,
+          "hex": "0x30e",
+          "name": "threshold",
+          "type": "f32"
+        },
+        {
+          "offset": 786,
+          "hex": "0x312",
+          "name": "flags"
+        },
+        {
+          "offset": 790,
+          "hex": "0x316",
+          "name": "name0"
+        },
+        {
+          "offset": 794,
+          "hex": "0x31a",
+          "name": "name1"
+        },
+        {
+          "offset": 798,
+          "hex": "0x31e",
+          "name": "name2"
+        },
+        {
+          "offset": 802,
+          "hex": "0x322",
+          "name": "name3"
+        },
+        {
+          "offset": 806,
+          "hex": "0x326",
+          "name": "mask_a"
+        },
+        {
+          "offset": 810,
+          "hex": "0x32a",
+          "name": "mask_b"
+        }
+      ]
+    },
+    {
+      "name": "JumpOverlay",
+      "size": 814,
+      "space": "object-relative",
+      "source": "docs/scripts/notes_part3.md:139-146",
+      "members": [
+        {
+          "offset": 770,
+          "hex": "0x302",
+          "name": "p0"
+        },
+        {
+          "offset": 774,
+          "hex": "0x306",
+          "name": "dz"
+        },
+        {
+          "offset": 778,
+          "hex": "0x30a",
+          "name": "p1"
+        },
+        {
+          "offset": 782,
+          "hex": "0x30e",
+          "name": "yaw"
+        }
+      ]
+    },
+    {
+      "name": "WeakPartsOverlay",
+      "size": 814,
+      "space": "object-relative",
+      "source": "docs/scripts/notes_part1.md:166",
+      "members": [
+        {
+          "offset": 770,
+          "hex": "0x302",
+          "name": "prefix"
+        },
+        {
+          "offset": 774,
+          "hex": "0x306",
+          "name": "length"
+        },
+        {
+          "offset": 782,
+          "hex": "0x30e",
+          "name": "hp",
+          "type": "u16[8]"
+        },
+        {
+          "offset": 798,
+          "hex": "0x31e",
+          "name": "max_hp",
+          "type": "u16[8]"
+        }
+      ]
+    },
+    {
+      "name": "BSPNode",
+      "size": 44,
+      "space": "file/runtime",
+      "source": "docs/bsp.md:21-33",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "plane",
+          "type": "f32[4]"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "negative",
+          "type": "s16"
+        },
+        {
+          "offset": 18,
+          "hex": "0x12",
+          "name": "positive",
+          "type": "s16"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "front_count",
+          "type": "u16"
+        },
+        {
+          "offset": 22,
+          "hex": "0x16",
+          "name": "front_first",
+          "type": "s16"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "back_count",
+          "type": "u16"
+        },
+        {
+          "offset": 26,
+          "hex": "0x1a",
+          "name": "back_first",
+          "type": "s16"
+        },
+        {
+          "offset": 28,
+          "hex": "0x1c",
+          "name": "bitset_offset"
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "unknown"
+        },
+        {
+          "offset": 36,
+          "hex": "0x24",
+          "name": "positive_objects"
+        },
+        {
+          "offset": 40,
+          "hex": "0x28",
+          "name": "negative_objects"
+        }
+      ]
+    },
+    {
+      "name": "matdef",
+      "size": 56,
+      "space": "runtime",
+      "source": "docs/animated_textures.md:5-18",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "width_log2"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "width"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "height"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "flags"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "width_mask"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "complement"
+        },
+        {
+          "offset": 28,
+          "hex": "0x1c",
+          "name": "value"
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "scale",
+          "type": "f32"
+        },
+        {
+          "offset": 36,
+          "hex": "0x24",
+          "name": "pixels"
+        },
+        {
+          "offset": 40,
+          "hex": "0x28",
+          "name": "name",
+          "type": "char[8]"
+        },
+        {
+          "offset": 52,
+          "hex": "0x34",
+          "name": "d3d_texture"
+        }
+      ]
+    },
+    {
+      "name": "Sample",
+      "size": 24,
+      "space": "runtime",
+      "source": "docs/sound.md:14-26",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "next"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "flags"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "volume"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "rate"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "buffer"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "name"
+        }
+      ]
+    },
+    {
+      "name": "Voice",
+      "size": 72,
+      "space": "runtime",
+      "source": "docs/sound.md:42-55",
+      "members": [
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "update_flags"
+        },
+        {
+          "offset": 9,
+          "hex": "0x9",
+          "name": "fixed"
+        },
+        {
+          "offset": 10,
+          "hex": "0xa",
+          "name": "position_mode"
+        },
+        {
+          "offset": 11,
+          "hex": "0xb",
+          "name": "state"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "handle"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "position_ptr"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "matrix"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "position"
+        },
+        {
+          "offset": 36,
+          "hex": "0x24",
+          "name": "previous_distance"
+        },
+        {
+          "offset": 40,
+          "hex": "0x28",
+          "name": "sample"
+        },
+        {
+          "offset": 44,
+          "hex": "0x2c",
+          "name": "buffer"
+        },
+        {
+          "offset": 48,
+          "hex": "0x30",
+          "name": "base_volume"
+        },
+        {
+          "offset": 52,
+          "hex": "0x34",
+          "name": "pitch"
+        },
+        {
+          "offset": 56,
+          "hex": "0x38",
+          "name": "unused_parameter"
+        },
+        {
+          "offset": 60,
+          "hex": "0x3c",
+          "name": "volume"
+        },
+        {
+          "offset": 64,
+          "hex": "0x40",
+          "name": "pan"
+        },
+        {
+          "offset": 68,
+          "hex": "0x44",
+          "name": "frequency"
+        }
+      ]
+    },
+    {
+      "name": "Effect",
+      "size": 426,
+      "space": "runtime",
+      "source": "docs/engine.md:957-966",
+      "members": [
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "x"
+        },
+        {
+          "offset": 48,
+          "hex": "0x30",
+          "name": "y"
+        },
+        {
+          "offset": 64,
+          "hex": "0x40",
+          "name": "z"
+        },
+        {
+          "offset": 68,
+          "hex": "0x44",
+          "name": "spin_matrix"
+        },
+        {
+          "offset": 160,
+          "hex": "0xa0",
+          "name": "scale"
+        },
+        {
+          "offset": 164,
+          "hex": "0xa4",
+          "name": "animation_speed"
+        },
+        {
+          "offset": 394,
+          "hex": "0x18a",
+          "name": "velocity"
+        },
+        {
+          "offset": 406,
+          "hex": "0x196",
+          "name": "life"
+        }
+      ]
+    },
+    {
+      "name": "Model",
+      "size": 136,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part1.md:115,201, notes_part3.md:83",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "animated_texture"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "animated_count"
+        },
+        {
+          "offset": 28,
+          "hex": "0x1c",
+          "name": "part_count"
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "parts"
+        }
+      ]
+    },
+    {
+      "name": "ModelPart",
+      "size": 92,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part1.md:115",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "name"
+        },
+        {
+          "offset": 68,
+          "hex": "0x44",
+          "name": "bounds"
+        }
+      ]
+    },
+    {
+      "name": "Projectile",
+      "size": 252,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part1.md:197",
+      "members": [
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "position"
+        },
+        {
+          "offset": 208,
+          "hex": "0xd0",
+          "name": "kind"
+        }
+      ]
+    },
+    {
+      "name": "InventorySlot",
+      "size": 36,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part1.md:198",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "type"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "count"
+        }
+      ]
+    },
+    {
+      "name": "Hotspot",
+      "size": 36,
+      "space": "runtime",
+      "source": "docs/scripts/notes_part2.md:209",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "type",
+          "type": "u32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "id",
+          "type": "u32"
+        },
+        {
+          "offset": 8,
+          "hex": "0x8",
+          "name": "weight",
+          "type": "u32"
+        },
+        {
+          "offset": 12,
+          "hex": "0xc",
+          "name": "x",
+          "type": "f32"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "y",
+          "type": "f32"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "z",
+          "type": "f32"
+        }
+      ]
+    },
+    {
+      "name": "DTISettings",
+      "size": null,
+      "space": "file",
+      "source": "docs/formats.md:54-66",
+      "members": [
+        {
+          "offset": 0,
+          "hex": "0x0",
+          "name": "initial_arena",
+          "type": "u32"
+        },
+        {
+          "offset": 4,
+          "hex": "0x4",
+          "name": "position",
+          "type": "f32[3]"
+        },
+        {
+          "offset": 16,
+          "hex": "0x10",
+          "name": "yaw",
+          "type": "f32"
+        },
+        {
+          "offset": 20,
+          "hex": "0x14",
+          "name": "above"
+        },
+        {
+          "offset": 24,
+          "hex": "0x18",
+          "name": "below"
+        },
+        {
+          "offset": 28,
+          "hex": "0x1c",
+          "name": "horizon"
+        },
+        {
+          "offset": 32,
+          "hex": "0x20",
+          "name": "x_offset"
+        },
+        {
+          "offset": 36,
+          "hex": "0x24",
+          "name": "width"
+        },
+        {
+          "offset": 40,
+          "hex": "0x28",
+          "name": "height"
+        },
+        {
+          "offset": 44,
+          "hex": "0x2c",
+          "name": "second_colours",
+          "type": "s32[2]"
+        },
+        {
+          "offset": 52,
+          "hex": "0x34",
+          "name": "glass_rgba",
+          "type": "u32[4][4]"
+        }
+      ]
+    }
+  ]
+}

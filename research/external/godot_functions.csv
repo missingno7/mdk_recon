@@ -1,0 +1,720 @@
+address,name,exe,source,kind,signature,notes
+0x00401464,damp_sprite_draw,MDKD3D.EXE,tools/ghidra/names.txt:109,reconstructed label,,ApplyNames func
+0x004014c8,rle_draw_hotspot,MDKD3D.EXE,tools/ghidra/names.txt:111,reconstructed label,,ApplyNames func
+0x00401638,damp_sprite_draw_d3d,MDKD3D.EXE,tools/ghidra/names.txt:110,reconstructed label,,ApplyNames func
+0x00401cb8,,MDKD3D.EXE,docs/gameplay.md:398,unlabelled,,address mention only
+0x0040216e,,MDKD3D.EXE,docs/gameplay.md:2170,unlabelled,,address mention only
+0x004022c4,,MDKD3D.EXE,docs/gameplay.md:2387,unlabelled,,address mention only
+0x00402550,,MDKD3D.EXE,docs/gameplay.md:2628,unlabelled,,address mention only
+0x00402570,,MDKD3D.EXE,docs/gameplay.md:2627,unlabelled,,address mention only
+0x0040272c,,MDKD3D.EXE,docs/gameplay.md:2170,unlabelled,,address mention only
+0x004027e6,,MDKD3D.EXE,docs/gameplay.md:2622,unlabelled,,address mention only
+0x00402b24,rand_below,MDKD3D.EXE,docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:260 | tools/python/script_opcodes.json:993 | tools/python/script_opcodes.json:1015 | tools/python/script_opcodes.json:2188 | tools/python/script_opcodes.json:2221 | tools/python/script_opcodes.json:6604,reconstructed label,(n),opcode helper
+0x00402b24,rand_n,MDKD3D.EXE,docs/scripts/notes_part2.md:225 | tools/python/script_opcodes.json:2460 | tools/python/script_opcodes.json:2500 | tools/python/script_opcodes.json:4766 | tools/python/script_opcodes.json:6097,reconstructed label,(n),opcode helper
+0x00402b24,random,MDKD3D.EXE,tools/python/script_opcodes.json:5647,reconstructed label,,opcode helper
+0x00402b40,,MDKD3D.EXE,docs/sound.md:7,unlabelled,,address mention only
+0x00402c4c,,MDKD3D.EXE,docs/sound.md:83,unlabelled,,address mention only
+0x00402c64,,MDKD3D.EXE,docs/sound.md:83,unlabelled,,address mention only
+0x00402c7c,,MDKD3D.EXE,docs/sound.md:87,unlabelled,,address mention only
+0x00402d04,sound_stop,MDKD3D.EXE,docs/scripts/notes_part2.md:253 | tools/python/script_opcodes.json:2537 | docs/sound.md:76,reconstructed label,(voice),opcode helper
+0x00402d5c,sound_stop,MDKD3D.EXE,docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2057 | docs/sound.md:76,reconstructed label,(sample),opcode helper
+0x00402d98,sound_is_playing,MDKD3D.EXE,docs/scripts/notes_part1.md:183 | tools/python/script_opcodes.json:6029,reconstructed label,,opcode helper
+0x00402db0,sound_play_3d,MDKD3D.EXE,docs/scripts/notes_part1.md:184 | docs/scripts/notes_part2.md:255 | tools/python/script_opcodes.json:2054 | tools/python/script_opcodes.json:2539,reconstructed label,,opcode helper
+0x00402ed8,sound_restart_3d,MDKD3D.EXE,docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2055,reconstructed label,,opcode helper
+0x00402f08,sound_play_2d,MDKD3D.EXE,docs/scripts/notes_part1.md:184 | tools/python/script_opcodes.json:2058,reconstructed label,,opcode helper
+0x00402fd8,sound_play_2d_ex,MDKD3D.EXE,docs/scripts/notes_part1.md:185 | tools/python/script_opcodes.json:2059 | docs/engine.md:511 | docs/sound.md:72,reconstructed label,"(snd, restart) | (snd, 0) | (sample, restart)",opcode helper
+0x00403004,,MDKD3D.EXE,docs/sound.md:73,unlabelled,,address mention only
+0x004030cc,,MDKD3D.EXE,docs/sound.md:73,unlabelled,"(sample, restart, freq)",address mention only
+0x00403114,,MDKD3D.EXE,docs/gameplay.md:2514,unlabelled,,address mention only
+0x00403160,,MDKD3D.EXE,docs/sound.md:80,unlabelled,,address mention only
+0x0040319c,,MDKD3D.EXE,docs/engine.md:940,unlabelled,,address mention only
+0x004031e0,,MDKD3D.EXE,docs/sound.md:80,unlabelled,,address mention only
+0x00403220,,MDKD3D.EXE,docs/sound.md:82,unlabelled,,address mention only
+0x004032a8,sound_find_voice,MDKD3D.EXE,docs/scripts/notes_part1.md:183 | tools/python/script_opcodes.json:2056 | docs/sound.md:77,reconstructed label,(sample),opcode helper
+0x004032e8,,MDKD3D.EXE,docs/gameplay.md:981 | docs/sound.md:78,unlabelled,"(voice, vol)",address mention only
+0x00403348,,MDKD3D.EXE,docs/gameplay.md:1216 | docs/sound.md:79,unlabelled,(matrix),address mention only
+0x0040347c,,MDKD3D.EXE,docs/sound.md:105,unlabelled,,address mention only
+0x00403750,,MDKD3D.EXE,docs/sound.md:149,unlabelled,,address mention only
+0x00403a7c,snd_load,MDKD3D.EXE,docs/sound.md:14,reconstructed label,"(name EAX, wav EDX, volume EBX, flags ECX)","contextual association, check scope"
+0x00403bc0,,MDKD3D.EXE,docs/sound.md:69,unlabelled,,address mention only
+0x00403c14,,MDKD3D.EXE,docs/sound.md:69,unlabelled,,address mention only
+0x00403c38,snd_find,MDKD3D.EXE,docs/sound.md:26,reconstructed label,,"contextual association, check scope"
+0x00403c38,sound_find,MDKD3D.EXE,docs/scripts/notes_part1.md:183 | docs/scripts/notes_part2.md:254 | tools/python/script_opcodes.json:2053 | tools/python/script_opcodes.json:2538 | tools/python/script_opcodes.json:6028,reconstructed label,(name),opcode helper
+0x00403c70,,MDKD3D.EXE,docs/sound.md:7,unlabelled,,address mention only
+0x00403cf8,,MDKD3D.EXE,docs/gameplay.md:2215,unlabelled,,address mention only
+0x00403dbc,,MDKD3D.EXE,docs/gameplay.md:2169,unlabelled,,address mention only
+0x00403e08,,MDKD3D.EXE,docs/gameplay.md:2169,unlabelled,,address mention only
+0x00403eb4,,MDKD3D.EXE,docs/gameplay.md:2498,unlabelled,,address mention only
+0x004040e8,arena_resolve_model,MDKD3D.EXE,tools/ghidra/names.txt:137,reconstructed label,,ApplyNames func
+0x00404188,model_create_box,MDKD3D.EXE,docs/scripts/notes_part2.md:245 | tools/ghidra/names.txt:142 | tools/python/script_opcodes.json:3982 | docs/scripts.md:133 | game/scripts/script_runtime.gd:1048,reconstructed label,,"ApplyNames func | opcode helper | contextual association, check scope"
+0x00404374,model_instance_create,MDKD3D.EXE,docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:246 | tools/ghidra/names.txt:141 | tools/python/script_opcodes.json:585 | tools/python/script_opcodes.json:1323,reconstructed label,,ApplyNames func | opcode helper
+0x00404578,bni_load,MDKD3D.EXE,tools/ghidra/names.txt:29,reconstructed label,,ApplyNames func
+0x00404618,,MDKD3D.EXE,docs/engine.md:498,unlabelled,,address mention only
+0x00404690,,MDKD3D.EXE,docs/gameplay.md:1850,unlabelled,,address mention only
+0x004048f8,,MDKD3D.EXE,docs/engine.md:1249,unlabelled,,address mention only
+0x00404b00,,MDKD3D.EXE,docs/engine.md:1009,unlabelled,,address mention only
+0x00405138,effect_alloc,MDKD3D.EXE,docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3132,reconstructed label,,opcode helper
+0x00405250,effect_free,MDKD3D.EXE,docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3044,reconstructed label,,opcode helper
+0x004052d4,effect_init_b,MDKD3D.EXE,docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3133 | docs/engine.md:1004,reconstructed label,"(effect, point, pool, index, size, colour, range)",opcode helper
+0x004052d4,effect_spark,MDKD3D.EXE,docs/engine.md:1002 | docs/engine.md:1004,reconstructed label,"(effect, point, pool, index, size, colour, range)","contextual association, check scope"
+0x0040564c,,MDKD3D.EXE,docs/engine.md:1193,unlabelled,,address mention only
+0x00405900,,MDKD3D.EXE,docs/engine.md:1111,unlabelled,"(effect, obj, part, M+0x10 materials)",address mention only
+0x00405db0,,MDKD3D.EXE,docs/engine.md:1018,unlabelled,,address mention only
+0x00405ea0,,MDKD3D.EXE,docs/engine.md:405,unlabelled,,address mention only
+0x00406004,,MDKD3D.EXE,docs/engine.md:1029,unlabelled,,address mention only
+0x00406070,,MDKD3D.EXE,docs/engine.md:1053,unlabelled,,address mention only
+0x004061d8,,MDKD3D.EXE,docs/engine.md:971,unlabelled,,address mention only
+0x00406434,spawn_effect_a,MDKD3D.EXE,docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3131,reconstructed label,,opcode helper
+0x004067b8,effect_attach,MDKD3D.EXE,docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3045,reconstructed label,,opcode helper
+0x0040690c,,MDKD3D.EXE,docs/engine.md:979,unlabelled,,address mention only
+0x00406b3c,spawn_particle,MDKD3D.EXE,docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3258,reconstructed label,"(template, vel, list, life)",opcode helper
+0x00406ccc,,MDKD3D.EXE,docs/engine.md:1092,unlabelled,,address mention only
+0x00406e24,,MDKD3D.EXE,docs/engine.md:1032,unlabelled,,address mention only
+0x00407048,,MDKD3D.EXE,docs/animated_textures.md:36,unlabelled,,address mention only
+0x00407394,model_draw_parts,MDKD3D.EXE,docs/engine.md:1125,reconstructed label,,"contextual association, check scope"
+0x0040741c,,MDKD3D.EXE,docs/engine.md:723,unlabelled,,address mention only
+0x00407774,,MDKD3D.EXE,docs/engine.md:745,unlabelled,,address mention only
+0x00407974,,MDKD3D.EXE,docs/engine.md:745,unlabelled,,address mention only
+0x00407e2c,,MDKD3D.EXE,docs/engine.md:320,unlabelled,,address mention only
+0x004081a4,palette_lut,MDKD3D.EXE,docs/formats.md:292,guessed,,"survey shorthand for prose, verify context"
+0x00408334,input_read_axes,MDKD3D.EXE,tools/ghidra/names.txt:93 | docs/gameplay.md:172 | docs/gameplay.md:684 | docs/gameplay.md:1108 | game/scripts/snowboard.gd:17 | tests/board_steer_test.gd:2,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00409270,vel_accel_dt,MDKD3D.EXE,docs/gameplay.md:1464 | game/fall/fall.gd:529,reconstructed label,,"contextual association, check scope"
+0x0040934c,,MDKD3D.EXE,docs/gameplay.md:1901,unlabelled,,address mention only
+0x004093e0,bsp_sweep_box,MDKD3D.EXE,tools/ghidra/names.txt:119 | docs/bsp.md:81,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00409674,,MDKD3D.EXE,docs/gameplay.md:2854,unlabelled,,address mention only
+0x00409680,bsp_sweep_node,MDKD3D.EXE,tools/ghidra/names.txt:120,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00409680,sweep_node,MDKD3D.EXE,docs/bsp.md:115,reconstructed label,,"contextual association, check scope"
+0x00409c40,bsp_leaf_tri_test,MDKD3D.EXE,tools/ghidra/names.txt:121,reconstructed label,,ApplyNames func
+0x00409cec,plane_pushout,MDKD3D.EXE,tools/ghidra/names.txt:122,reconstructed label,,ApplyNames func
+0x00409d6c,plane_pushout_xy,MDKD3D.EXE,tools/ghidra/names.txt:123,reconstructed label,,ApplyNames func
+0x00409de0,,MDKD3D.EXE,docs/bsp.md:181,unlabelled,,address mention only
+0x0040a2d0,debug_error,MDKD3D.EXE,tools/ghidra/names.txt:15,reconstructed label,,ApplyNames func
+0x0040a2d0,debug_log,MDKD3D.EXE,docs/scripts/notes_part2.md:256 | tools/python/script_opcodes.json:1731,reconstructed label,,opcode helper
+0x0040a2d0,fatal_error,MDKD3D.EXE,docs/scripts/notes_part1.md:189,reconstructed label,,
+0x0040a394,fatal_open_error,MDKD3D.EXE,tools/ghidra/names.txt:16,reconstructed label,,ApplyNames func
+0x0040a404,fatal_read_error,MDKD3D.EXE,tools/ghidra/names.txt:17,reconstructed label,,ApplyNames func
+0x0040a4a8,,MDKD3D.EXE,docs/sound.md:194,unlabelled,,address mention only
+0x0040a51c,,MDKD3D.EXE,docs/gameplay.md:469,unlabelled,,address mention only
+0x0040a9e0,,MDKD3D.EXE,docs/engine.md:413,unlabelled,,address mention only
+0x0040acc8,,MDKD3D.EXE,docs/engine.md:786,unlabelled,,address mention only
+0x0040ad9c,,MDKD3D.EXE,docs/gameplay.md:424,unlabelled,,address mention only
+0x0040b280,,MDKD3D.EXE,docs/gameplay.md:426,unlabelled,,address mention only
+0x0040b438,,MDKD3D.EXE,docs/bsp.md:32,unlabelled,,address mention only
+0x0040b558,,MDKD3D.EXE,docs/gameplay.md:429,unlabelled,,address mention only
+0x0040b7f0,,MDKD3D.EXE,docs/formats.md:201,unlabelled,,address mention only
+0x0040b990,,MDKD3D.EXE,docs/gameplay.md:1810,unlabelled,,address mention only
+0x0040b9fc,,MDKD3D.EXE,docs/bsp.md:32,unlabelled,,address mention only
+0x0040bddc,,MDKD3D.EXE,docs/bsp.md:32,unlabelled,,address mention only
+0x0040c694,tri_group_set_state,MDKD3D.EXE,docs/scripts/notes_part3.md:226 | tools/python/script_opcodes.json:2305 | tools/python/script_opcodes.json:4240 | tools/python/script_opcodes.json:4992,reconstructed label,"(group, op, count, tris)",opcode helper
+0x0040c7e8,tri_group_set_texture,MDKD3D.EXE,docs/scripts/notes_part3.md:225 | tools/python/script_opcodes.json:3414,reconstructed label,"(group, value, arena)",opcode helper
+0x0040c828,light_triangle_group,MDKD3D.EXE,docs/scripts/notes_part3.md:224 | tools/python/script_opcodes.json:3290 | tools/python/script_opcodes.json:3346 | tools/python/script_opcodes.json:3390 | docs/engine.md:1187,reconstructed label,"(group; a, radius, arena, c) | (group, life, size, arena, speed)",opcode helper
+0x0040c828,shatter_group,MDKD3D.EXE,docs/engine.md:1183 | docs/scripts.md:140 | game/scripts/debris.gd:1 | docs/engine.md:1187,reconstructed label,"(group, life, size, arena, speed)","contextual association, check scope"
+0x0040c8e2,,MDK95.EXE,docs/formats.md:230,unlabelled,,address mention only
+0x0040c93f,software_dispatch_site,MDK95.EXE,docs/formats.md:207,guessed,,"survey shorthand for prose, verify context"
+0x0040cbe0,,MDKD3D.EXE,docs/engine.md:1192,unlabelled,,address mention only
+0x0040d014,,MDKD3D.EXE,docs/engine.md:1192,unlabelled,,address mention only
+0x0040d46c,,MDKD3D.EXE,docs/engine.md:394 | docs/engine.md:426 | docs/engine.md:787,unlabelled,"(a,1) | (a, 1)",address mention only
+0x0040d560,tri_group_hit,MDKD3D.EXE,docs/scripts/notes_part3.md:257 | tools/python/script_opcodes.json:2335,reconstructed label,"(arena, tri, count, hit_type, param, pos, ...)",opcode helper
+0x0040dca0,model_draw_parts,MDKD3D.EXE,tools/ghidra/names.txt:147,reconstructed label,,ApplyNames func
+0x0040e6c4,,MDKD3D.EXE,docs/engine.md:880,unlabelled,,address mention only
+0x0040e770,model_draw_triangle,MDKD3D.EXE,tools/ghidra/names.txt:148,reconstructed label,,ApplyNames func
+0x0040f698,,MDKD3D.EXE,docs/formats.md:301,unlabelled,,address mention only
+0x0040fec0,,MDKD3D.EXE,docs/formats.md:553,unlabelled,,address mention only
+0x00410018,,MDKD3D.EXE,docs/gameplay.md:403,unlabelled,,address mention only
+0x00410874,,MDKD3D.EXE,docs/gameplay.md:1456,unlabelled,,address mention only
+0x00410b80,,MDKD3D.EXE,docs/gameplay.md:1393,unlabelled,,address mention only
+0x00410c28,,MDKD3D.EXE,docs/gameplay.md:1450,unlabelled,,address mention only
+0x00410cc0,,MDKD3D.EXE,docs/gameplay.md:1451,unlabelled,,address mention only
+0x0041106c,,MDKD3D.EXE,docs/gameplay.md:1393,unlabelled,,address mention only
+0x004114a4,,MDKD3D.EXE,docs/gameplay.md:403,unlabelled,,address mention only
+0x004119ec,,MDKD3D.EXE,docs/gameplay.md:2778,unlabelled,,address mention only
+0x00411aa4,,MDKD3D.EXE,docs/gameplay.md:1486,unlabelled,,address mention only
+0x00411ee8,,MDKD3D.EXE,docs/gameplay.md:1545,unlabelled,,address mention only
+0x004123e8,,MDKD3D.EXE,docs/gameplay.md:1552,unlabelled,,address mention only
+0x00412568,,MDKD3D.EXE,docs/gameplay.md:1545,unlabelled,,address mention only
+0x004126ac,,MDKD3D.EXE,docs/animated_textures.md:37,unlabelled,,address mention only
+0x0041275c,,MDKD3D.EXE,docs/gameplay.md:1563,unlabelled,,address mention only
+0x004128fc,,MDKD3D.EXE,docs/gameplay.md:1563,unlabelled,,address mention only
+0x00412970,software_glass_fill,MDK95.EXE,docs/formats.md:215,guessed,,"survey shorthand for prose, verify context"
+0x00412a38,,MDKD3D.EXE,docs/gameplay.md:1538,unlabelled,,address mention only
+0x00412af8,,MDKD3D.EXE,docs/gameplay.md:1520,unlabelled,,address mention only
+0x00412f94,,MDKD3D.EXE,docs/formats.md:552,unlabelled,,address mention only
+0x004130ac,,MDKD3D.EXE,docs/gameplay.md:1520,unlabelled,,address mention only
+0x00413158,,MDKD3D.EXE,docs/gameplay.md:1460,unlabelled,,address mention only
+0x004133b8,,MDKD3D.EXE,docs/gameplay.md:1576,unlabelled,,address mention only
+0x00413440,,MDKD3D.EXE,docs/gameplay.md:1478,unlabelled,,address mention only
+0x0041357c,,MDKD3D.EXE,docs/gameplay.md:1491,unlabelled,,address mention only
+0x00413a10,fan_find,MDKD3D.EXE,docs/scripts/notes_part3.md:223,reconstructed label,,
+0x00413a48,fan_alloc,MDKD3D.EXE,docs/scripts/notes_part3.md:222,reconstructed label,,
+0x00413a94,fan_create,MDKD3D.EXE,docs/engine.md:826 | game/scripts/fans.gd:2 | game/scripts/fans.gd:54,reconstructed label,,"contextual association, check scope"
+0x00413a94,fan_create_at_hotspot,MDKD3D.EXE,docs/scripts/notes_part3.md:216 | tools/python/script_opcodes.json:3449,reconstructed label,,opcode helper
+0x00413ba0,fan_create_box,MDKD3D.EXE,docs/scripts/notes_part3.md:217 | tools/python/script_opcodes.json:3523,reconstructed label,,opcode helper
+0x00413c24,updraft_query,MDKD3D.EXE,tools/ghidra/names.txt:125 | docs/engine.md:831 | game/scripts/fans.gd:2,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00413c80,conveyor_push,MDKD3D.EXE,tools/ghidra/names.txt:124,reconstructed label,,ApplyNames func
+0x00413d14,,MDKD3D.EXE,docs/engine.md:831,unlabelled,,address mention only
+0x00413fa0,fan_remove,MDKD3D.EXE,docs/scripts/notes_part3.md:218 | tools/python/script_opcodes.json:3468 | game/scripts/fans.gd:75,reconstructed label,,"opcode helper | contextual association, check scope"
+0x00414070,fan_set_strength,MDKD3D.EXE,docs/scripts/notes_part3.md:220 | tools/python/script_opcodes.json:3550,reconstructed label,,opcode helper
+0x004140e4,fan_enable,MDKD3D.EXE,game/scripts/fans.gd:83,reconstructed label,,"contextual association, check scope"
+0x004140e4,fan_set_enabled,MDKD3D.EXE,docs/scripts/notes_part3.md:219 | tools/python/script_opcodes.json:4849,reconstructed label,,opcode helper
+0x00414110,conveyor_create,MDKD3D.EXE,docs/scripts/notes_part3.md:221 | tools/python/script_opcodes.json:3597,reconstructed label,,opcode helper
+0x00414210,conveyor_remove,MDKD3D.EXE,tools/python/script_opcodes.json:3616,reconstructed label,,opcode helper
+0x0041421c,conveyor_set_speed,MDKD3D.EXE,tools/python/script_opcodes.json:3643,reconstructed label,,opcode helper
+0x00414230,,MDKD3D.EXE,docs/engine.md:405,unlabelled,,address mention only
+0x004144c0,,MDKD3D.EXE,game/scripts/sniper_rounds.gd:388,unlabelled,,address mention only
+0x00414668,,MDKD3D.EXE,docs/gameplay.md:1146,unlabelled,,address mention only
+0x004148b0,,MDKD3D.EXE,docs/gameplay.md:2276,unlabelled,,address mention only
+0x004148d0,,MDKD3D.EXE,docs/gameplay.md:1857,unlabelled,,address mention only
+0x004149b0,,MDKD3D.EXE,docs/gameplay.md:2227,unlabelled,,address mention only
+0x00414b68,,MDKD3D.EXE,docs/gameplay.md:2226,unlabelled,,address mention only
+0x00414e84,,MDKD3D.EXE,docs/gameplay.md:2232,unlabelled,,address mention only
+0x00414ee8,,MDKD3D.EXE,docs/gameplay.md:2229,unlabelled,,address mention only
+0x00415620,resource_find,MDKD3D.EXE,docs/scripts/notes_part3.md:256 | tools/python/script_opcodes.json:6467,reconstructed label,(name),opcode helper
+0x0041576c,,MDKD3D.EXE,docs/gameplay.md:2363,unlabelled,,address mention only
+0x00415914,,MDKD3D.EXE,docs/gameplay.md:2377,unlabelled,,address mention only
+0x004159d4,,MDKD3D.EXE,docs/gameplay.md:2367,unlabelled,,address mention only
+0x00415a20,,MDKD3D.EXE,docs/formats.md:459,unlabelled,,address mention only
+0x00415b30,,MDKD3D.EXE,docs/gameplay.md:2375,unlabelled,,address mention only
+0x00415b8c,,MDKD3D.EXE,docs/gameplay.md:2368,unlabelled,,address mention only
+0x00415bd8,,MDKD3D.EXE,docs/gameplay.md:462,unlabelled,,address mention only
+0x00415d44,,MDKD3D.EXE,docs/gameplay.md:2376,unlabelled,,address mention only
+0x00415d8c,,MDKD3D.EXE,docs/gameplay.md:556,unlabelled,,address mention only
+0x00415ff0,,MDKD3D.EXE,docs/gameplay.md:2376,unlabelled,,address mention only
+0x00416358,rle_blit,MDKD3D.EXE,tools/ghidra/names.txt:112,reconstructed label,,ApplyNames func
+0x00416f80,,MDKD3D.EXE,docs/gameplay.md:489,unlabelled,,address mention only
+0x00417040,,MDKD3D.EXE,docs/gameplay.md:2180,unlabelled,,address mention only
+0x004170ec,,MDKD3D.EXE,docs/gameplay.md:2181,unlabelled,,address mention only
+0x0041738c,screen_flash_white,MDKD3D.EXE,docs/scripts/notes_part3.md:254 | tools/python/script_opcodes.json:2653,reconstructed label,"(n, frames)",opcode helper
+0x00417450,dist3d,MDKD3D.EXE,docs/scripts/notes_part2.md:224 | tools/python/script_opcodes.json:940 | tools/python/script_opcodes.json:1161 | tools/python/script_opcodes.json:2457,reconstructed label,,opcode helper
+0x00417450,distance,MDKD3D.EXE,docs/scripts/notes_part3.md:235 | tools/python/script_opcodes.json:5466,reconstructed label,"(a, b)",opcode helper
+0x00417450,distance3d,MDKD3D.EXE,docs/scripts/notes_part1.md:179 | tools/python/script_opcodes.json:122 | tools/python/script_opcodes.json:887,reconstructed label,,opcode helper
+0x00417480,dist_sq,MDKD3D.EXE,tools/python/script_opcodes.json:5877,reconstructed label,,opcode helper
+0x00417480,distance_sq,MDKD3D.EXE,docs/scripts/notes_part3.md:236,reconstructed label,"(a, b)",
+0x004174ac,dist2d,MDKD3D.EXE,docs/scripts/notes_part2.md:224 | tools/python/script_opcodes.json:1160 | tools/python/script_opcodes.json:2369 | tools/python/script_opcodes.json:2458 | tools/python/script_opcodes.json:2982 | tools/python/script_opcodes.json:4799,reconstructed label,,opcode helper
+0x004174d0,camera_update,MDKD3D.EXE,tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00417ee8,camera_clearance,MDKD3D.EXE,tools/ghidra/names.txt:129 | docs/gameplay.md:2810 | game/follow_camera.gd:22,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00418066,camera_clearance,MDKD3D.EXE,docs/bsp.md:269,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x00418142,,MDKD3D.EXE,docs/bsp.md:269,unlabelled,,address mention only
+0x004183f0,,MDKD3D.EXE,docs/gameplay.md:1008,unlabelled,,address mention only
+0x004185f0,arena_build_drawlist,MDKD3D.EXE,tools/ghidra/names.txt:130 | docs/engine.md:404 | docs/engine.md:880 | docs/gameplay.md:170 | game/objects/mdk_object.gd:470,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00418a5b,,MDKD3D.EXE,docs/gameplay.md:943,unlabelled,,address mention only
+0x00418ffc,,MDKD3D.EXE,docs/sound.md:226,unlabelled,,address mention only
+0x00419158,,MDKD3D.EXE,docs/engine.md:345 | docs/sound.md:219,unlabelled,(arena),address mention only
+0x004192c4,,MDKD3D.EXE,docs/engine.md:345,unlabelled,,address mention only
+0x004193a4,,MDKD3D.EXE,docs/engine.md:333,unlabelled,,address mention only
+0x004194e4,arena_activate,MDKD3D.EXE,tools/ghidra/names.txt:48,reconstructed label,,ApplyNames func
+0x0041970c,arena_switch,MDKD3D.EXE,tools/ghidra/names.txt:45,reconstructed label,,ApplyNames func
+0x0041983c,arena_load_step,MDKD3D.EXE,tools/ghidra/names.txt:46,reconstructed label,,ApplyNames func
+0x00419ac0,,MDKD3D.EXE,docs/engine.md:333,unlabelled,,address mention only
+0x00419c54,arena_find,MDKD3D.EXE,docs/scripts/notes_part3.md:251 | tools/python/script_opcodes.json:2651 | tools/python/script_opcodes.json:4353,reconstructed label,,opcode helper
+0x00419cb0,,MDKD3D.EXE,docs/engine.md:435,unlabelled,,address mention only
+0x00419d00,arena_load,MDKD3D.EXE,docs/engine.md:343 | game/scripts/script_runtime.gd:349 | game/scripts/script_runtime.gd:371 | tests/door_arena_test.gd:5,reconstructed label,(a),"contextual association, check scope"
+0x00419d00,arena_load_begin,MDKD3D.EXE,tools/python/script_opcodes.json:5730 | docs/engine.md:343,reconstructed label,(a),opcode helper
+0x00419f78,arena_clear,MDKD3D.EXE,docs/engine.md:350,reconstructed label,,"contextual association, check scope"
+0x0041a11c,BSPShow,MDKD3D.EXE,docs/engine.md:349 | game/scripts/script_runtime.gd:342,reconstructed label,(a),"contextual association, check scope"
+0x0041a11c,arena_show,MDKD3D.EXE,tools/python/script_opcodes.json:2354 | docs/engine.md:349,reconstructed label,(a),opcode helper
+0x0041a1ac,arena_show_by_name,MDKD3D.EXE,docs/scripts/notes_part3.md:252 | tools/python/script_opcodes.json:2353,reconstructed label,,opcode helper
+0x0041a244,arena_find_by_name,MDKD3D.EXE,docs/scripts/notes_part3.md:250 | tools/python/script_opcodes.json:3696 | tools/python/script_opcodes.json:5729,reconstructed label,,opcode helper
+0x0041a2d0,arena_set_neighbour,MDKD3D.EXE,docs/scripts/notes_part3.md:253 | tools/python/script_opcodes.json:5728 | docs/engine.md:357 | docs/engine.md:371 | game/scripts/script_runtime.gd:362,reconstructed label,,"opcode helper | contextual association, check scope"
+0x0041a304,,MDKD3D.EXE,docs/engine.md:410,unlabelled,,address mention only
+0x0041ab2c,,MDKD3D.EXE,docs/engine.md:410,unlabelled,,address mention only
+0x0041accc,level_load_sounds,MDKD3D.EXE,tools/ghidra/names.txt:27,reconstructed label,,ApplyNames func
+0x0041b0c0,level_load,MDKD3D.EXE,tools/ghidra/names.txt:25 | docs/engine.md:1144 | docs/formats.md:276 | docs/gameplay.md:420 | docs/gameplay.md:1234 | game/hud/loading_screen.gd:1 | mdk/formats/mdk_dti.gd:12,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x0041b90f,,MDKD3D.EXE,docs/gameplay.md:2638,unlabelled,,address mention only
+0x0041ba68,game_frame,MDKD3D.EXE,docs/gameplay.md:404,reconstructed label,,"contextual association, check scope"
+0x0041bc98,,MDKD3D.EXE,docs/sound.md:192,unlabelled,,address mention only
+0x0041bce4,,MDKD3D.EXE,docs/engine.md:311,unlabelled,,address mention only
+0x0041bf1c,,MDKD3D.EXE,docs/engine.md:317,unlabelled,,address mention only
+0x0041c22c,,MDKD3D.EXE,docs/engine.md:294,unlabelled,,address mention only
+0x0041c550,arena_name,MDKD3D.EXE,game/scripts/script_runtime.gd:466 | docs/engine.md:290,reconstructed label,"(arena, prev, cur)","contextual association, check scope"
+0x0041d2c4,damp_platform_floor,MDKD3D.EXE,tools/ghidra/names.txt:104 | tools/python/script_opcodes.json:2652 | docs/engine.md:592 | game/kurt/kurt.gd:715 | game/objects/mdk_object.gd:524 | game/scripts/script_runtime.gd:1830,reconstructed label,,"ApplyNames func | opcode helper | contextual association, check scope"
+0x0041d4d8,game_frame,MDKD3D.EXE,tools/ghidra/names.txt:88,reconstructed label,,ApplyNames func
+0x0041e128,,MDKD3D.EXE,docs/gameplay.md:322,unlabelled,,address mention only
+0x0041e344,,MDKD3D.EXE,docs/engine.md:404,unlabelled,,address mention only
+0x0041e3c8,,MDKD3D.EXE,docs/gameplay.md:1229,unlabelled,,address mention only
+0x0041e568,,MDKD3D.EXE,docs/sound.md:194,unlabelled,,address mention only
+0x0041e658,,MDKD3D.EXE,docs/gameplay.md:2209,unlabelled,,address mention only
+0x0041e784,,MDKD3D.EXE,docs/gameplay.md:1027,unlabelled,,address mention only
+0x0041e8f4,spark_burst,MDKD3D.EXE,docs/engine.md:1059 | docs/engine.md:1061,reconstructed label,"(arena, point, sound, count, kind)","contextual association, check scope"
+0x0041e919,,MDKD3D.EXE,docs/gameplay.md:2639,unlabelled,,address mention only
+0x0041eb10,,MDKD3D.EXE,docs/gameplay.md:321,unlabelled,,address mention only
+0x0041ef90,,MDKD3D.EXE,docs/gameplay.md:339,unlabelled,,address mention only
+0x00420830,,MDKD3D.EXE,docs/gameplay.md:1604,unlabelled,,address mention only
+0x00420bd0,,MDKD3D.EXE,docs/gameplay.md:2764,unlabelled,,address mention only
+0x00421350,,MDKD3D.EXE,docs/bsp.md:229,unlabelled,,address mention only
+0x004213e8,,MDKD3D.EXE,docs/bsp.md:216,unlabelled,,address mention only
+0x00421470,,MDKD3D.EXE,docs/bsp.md:209,unlabelled,,address mention only
+0x00421680,bsp_segment_hit,MDKD3D.EXE,docs/scripts/notes_part2.md:228 | tools/python/script_opcodes.json:970 | tools/python/script_opcodes.json:2754 | tools/python/script_opcodes.json:2891 | tools/python/script_opcodes.json:4192,reconstructed label,"(from, to, bsp..., out)",opcode helper
+0x00421708,bsp_segment_hit2,MDKD3D.EXE,tools/python/script_opcodes.json:6137,reconstructed label,,opcode helper
+0x0042178c,,MDKD3D.EXE,docs/bsp.md:205,unlabelled,,address mention only
+0x00422900,arena_parse_world,MDKD3D.EXE,tools/ghidra/names.txt:49,reconstructed label,,ApplyNames func
+0x00422a10,,MDKD3D.EXE,docs/gameplay.md:420,unlabelled,,address mention only
+0x00422bbc,loading_progress,MDKD3D.EXE,tools/ghidra/names.txt:30,reconstructed label,,ApplyNames func
+0x00422c00,texture_archive_register,MDKD3D.EXE,tools/ghidra/names.txt:52,reconstructed label,,ApplyNames func
+0x00422edc,mti_load,MDKD3D.EXE,tools/ghidra/names.txt:28,reconstructed label,,ApplyNames func
+0x0042325c,,MDKD3D.EXE,docs/engine.md:345,unlabelled,,address mention only
+0x00423284,arena_register_textures,MDKD3D.EXE,tools/ghidra/names.txt:51,reconstructed label,,ApplyNames func
+0x004232bc,mto_open,MDKD3D.EXE,tools/ghidra/names.txt:39,reconstructed label,,ApplyNames func
+0x00423380,mto_alloc_arena_buffer,MDKD3D.EXE,tools/ghidra/names.txt:40,reconstructed label,,ApplyNames func
+0x00423420,mto_close,MDKD3D.EXE,tools/ghidra/names.txt:41,reconstructed label,,ApplyNames func
+0x00423448,mto_begin_arena,MDKD3D.EXE,tools/ghidra/names.txt:42,reconstructed label,,ApplyNames func
+0x00423540,mto_load_arena_chunk,MDKD3D.EXE,tools/ghidra/names.txt:43,reconstructed label,,ApplyNames func
+0x004235b4,mto_arena_buffer,MDKD3D.EXE,tools/ghidra/names.txt:44,reconstructed label,,ApplyNames func
+0x00423d70,file_open,MDKD3D.EXE,tools/ghidra/names.txt:20,reconstructed label,,ApplyNames func
+0x004240a0,,MDKD3D.EXE,docs/gameplay.md:469,unlabelled,,address mention only
+0x004240c4,,MDKD3D.EXE,docs/engine.md:1269,unlabelled,,address mention only
+0x00424de0,mem_free,MDKD3D.EXE,tools/ghidra/names.txt:14,reconstructed label,,ApplyNames func
+0x004251b4,mem_alloc,MDKD3D.EXE,tools/ghidra/names.txt:13,reconstructed label,,ApplyNames func
+0x00425400,hud_queue_message,MDKD3D.EXE,docs/scripts/notes_part3.md:255 | tools/python/script_opcodes.json:6466,reconstructed label,"(name, flags; time)",opcode helper
+0x00425474,,MDKD3D.EXE,docs/gameplay.md:1604,unlabelled,,address mention only
+0x004258a0,,MDKD3D.EXE,docs/gameplay.md:2525,unlabelled,,address mention only
+0x00425940,,MDKD3D.EXE,docs/gameplay.md:2487,unlabelled,,address mention only
+0x00425ab4,,MDKD3D.EXE,docs/gameplay.md:2523,unlabelled,,address mention only
+0x00425b08,,MDKD3D.EXE,docs/gameplay.md:2498,unlabelled,,address mention only
+0x00425e70,,MDKD3D.EXE,docs/gameplay.md:2480,unlabelled,,address mention only
+0x00425f60,,MDKD3D.EXE,docs/gameplay.md:2498,unlabelled,,address mention only
+0x00426050,,MDKD3D.EXE,docs/gameplay.md:2285,unlabelled,,address mention only
+0x004260a4,,MDKD3D.EXE,docs/sound.md:238,unlabelled,,address mention only
+0x004260e4,,MDKD3D.EXE,docs/gameplay.md:2162,unlabelled,,address mention only
+0x0042618c,,MDKD3D.EXE,docs/gameplay.md:402,unlabelled,,address mention only
+0x004262a8,,MDKD3D.EXE,docs/gameplay.md:2164,unlabelled,,address mention only
+0x00426310,,MDKD3D.EXE,docs/gameplay.md:2197,unlabelled,,address mention only
+0x00426504,,MDKD3D.EXE,docs/gameplay.md:2437,unlabelled,,address mention only
+0x00426574,,MDKD3D.EXE,docs/gameplay.md:2465,unlabelled,,address mention only
+0x004265c0,,MDKD3D.EXE,docs/gameplay.md:402,unlabelled,,address mention only
+0x00426e04,,MDKD3D.EXE,docs/gameplay.md:2177,unlabelled,,address mention only
+0x00426edc,,MDKD3D.EXE,docs/gameplay.md:2170,unlabelled,,address mention only
+0x00427210,,MDKD3D.EXE,docs/gameplay.md:2171,unlabelled,,address mention only
+0x00427644,,MDKD3D.EXE,docs/gameplay.md:2172,unlabelled,,address mention only
+0x00427898,,MDKD3D.EXE,docs/gameplay.md:2172,unlabelled,,address mention only
+0x004278d0,,MDKD3D.EXE,docs/gameplay.md:2242,unlabelled,,address mention only
+0x004279a0,,MDKD3D.EXE,docs/gameplay.md:2185,unlabelled,,address mention only
+0x00427a60,,MDKD3D.EXE,docs/gameplay.md:2484,unlabelled,,address mention only
+0x00427bbc,,MDKD3D.EXE,docs/gameplay.md:2497,unlabelled,,address mention only
+0x00428454,,MDKD3D.EXE,docs/gameplay.md:2482,unlabelled,,address mention only
+0x00428638,,MDKD3D.EXE,docs/gameplay.md:2497,unlabelled,,address mention only
+0x00428cf0,qsort,MDKD3D.EXE,docs/gameplay.md:2570,reconstructed label,,"contextual association, check scope | wrapper calling 0x47afbc, identity uncertain"
+0x00428cfc,,MDKD3D.EXE,docs/gameplay.md:2439,unlabelled,,address mention only
+0x00428f9c,,MDKD3D.EXE,docs/gameplay.md:2169,unlabelled,,address mention only
+0x00429100,,MDKD3D.EXE,docs/gameplay.md:2169,unlabelled,,address mention only
+0x00429730,,MDKD3D.EXE,docs/gameplay.md:2440,unlabelled,,address mention only
+0x004297a8,,MDKD3D.EXE,docs/gameplay.md:2489,unlabelled,,address mention only
+0x00429838,,MDKD3D.EXE,docs/gameplay.md:2475,unlabelled,,address mention only
+0x004298f8,,MDKD3D.EXE,docs/gameplay.md:2472,unlabelled,,address mention only
+0x0042a0d4,,MDKD3D.EXE,docs/gameplay.md:2483,unlabelled,,address mention only
+0x0042a258,,MDKD3D.EXE,docs/gameplay.md:2497,unlabelled,,address mention only
+0x0042a8e0,,MDKD3D.EXE,docs/gameplay.md:2485,unlabelled,,address mention only
+0x0042ae18,,MDKD3D.EXE,docs/gameplay.md:2497,unlabelled,,address mention only
+0x0042b520,,MDKD3D.EXE,docs/gameplay.md:480,unlabelled,,address mention only
+0x0042b75c,,MDKD3D.EXE,docs/gameplay.md:2498,unlabelled,,address mention only
+0x0042bb6c,,MDKD3D.EXE,docs/gameplay.md:2183,unlabelled,,address mention only
+0x0042bbc0,,MDKD3D.EXE,docs/gameplay.md:2183,unlabelled,,address mention only
+0x0042bd20,,MDKD3D.EXE,docs/gameplay.md:2496,unlabelled,,address mention only
+0x0042c010,,MDKD3D.EXE,docs/gameplay.md:2239,unlabelled,,address mention only
+0x0042c04c,,MDKD3D.EXE,docs/sound.md:315,unlabelled,,address mention only
+0x0042c084,,MDKD3D.EXE,docs/gameplay.md:2420,unlabelled,,address mention only
+0x0042c0b4,,MDKD3D.EXE,docs/gameplay.md:2417,unlabelled,,address mention only
+0x0042c104,,MDKD3D.EXE,docs/gameplay.md:2413,unlabelled,,address mention only
+0x0042c188,,MDKD3D.EXE,docs/gameplay.md:2414,unlabelled,,address mention only
+0x0042c20c,,MDKD3D.EXE,docs/gameplay.md:2415,unlabelled,,address mention only
+0x0042c290,,MDKD3D.EXE,docs/gameplay.md:2416,unlabelled,,address mention only
+0x0042c314,,MDKD3D.EXE,docs/gameplay.md:2571,unlabelled,,address mention only
+0x0042c374,,MDKD3D.EXE,docs/gameplay.md:2392,unlabelled,,address mention only
+0x0042c460,,MDKD3D.EXE,docs/gameplay.md:2404,unlabelled,,address mention only
+0x0042c488,,MDKD3D.EXE,docs/gameplay.md:2239,unlabelled,,address mention only
+0x0042c4d8,,MDKD3D.EXE,docs/gameplay.md:2403,unlabelled,,address mention only
+0x0042c5f0,,MDKD3D.EXE,docs/gameplay.md:2214,unlabelled,,address mention only
+0x0042d07e,,MDKD3D.EXE,docs/gameplay.md:2629,unlabelled,,address mention only
+0x0042d220,,MDKD3D.EXE,docs/gameplay.md:2602,unlabelled,,address mention only
+0x0042d2a0,,MDKD3D.EXE,docs/gameplay.md:2598,unlabelled,,address mention only
+0x0042d9c0,anim_texture_set_frame,MDKD3D.EXE,docs/scripts/notes_part3.md:215 | tools/python/script_opcodes.json:2082 | tools/python/script_opcodes.json:3160,reconstructed label,"(tex, relative, frame)",opcode helper
+0x0042d9c0,texture_set_frame,MDKD3D.EXE,docs/animated_textures.md:68,reconstructed label,,"contextual association, check scope"
+0x0042dadc,,MDKD3D.EXE,docs/animated_textures.md:52,unlabelled,,address mention only
+0x0042de60,,MDKD3D.EXE,docs/bsp.md:229,unlabelled,"(X, n, v0, v1, v2)",address mention only
+0x0042e060,,MDKD3D.EXE,docs/gameplay.md:2214,unlabelled,,address mention only
+0x0042e4ec,file_load_whole,MDKD3D.EXE,tools/ghidra/names.txt:21,reconstructed label,,ApplyNames func
+0x0042e578,file_load_whole_with_size,MDKD3D.EXE,tools/ghidra/names.txt:22,reconstructed label,,ApplyNames func
+0x0042e654,,MDKD3D.EXE,docs/gameplay.md:2647,unlabelled,,address mention only
+0x0042e9a0,,MDKD3D.EXE,docs/gameplay.md:2647,unlabelled,,address mention only
+0x0042ebc8,,MDKD3D.EXE,docs/engine.md:376,unlabelled,,address mention only
+0x0042f30c,,MDKD3D.EXE,docs/gameplay.md:1026,unlabelled,,address mention only
+0x0042fb18,,MDKD3D.EXE,docs/engine.md:376,unlabelled,,address mention only
+0x00430930,,MDKD3D.EXE,docs/gameplay.md:469,unlabelled,,address mention only
+0x00430cf0,model_parse,MDKD3D.EXE,tools/ghidra/names.txt:138,reconstructed label,,ApplyNames func
+0x00430fc8,cmi_load_model_table,MDKD3D.EXE,tools/ghidra/names.txt:139,reconstructed label,,ApplyNames func
+0x004310cc,arena_register_sounds,MDKD3D.EXE,tools/ghidra/names.txt:151,reconstructed label,,ApplyNames func
+0x0043121c,,MDKD3D.EXE,docs/sound.md:30,unlabelled,,address mention only
+0x00431590,,MDKD3D.EXE,docs/sound.md:216,unlabelled,,address mention only
+0x004317d8,,MDKD3D.EXE,docs/sound.md:217,unlabelled,,address mention only
+0x00431914,,MDKD3D.EXE,docs/bsp.md:72,unlabelled,,address mention only
+0x00431ad8,,MDKD3D.EXE,docs/engine.md:335,unlabelled,,address mention only
+0x00431b00,,MDKD3D.EXE,docs/gameplay.md:406 | docs/gameplay.md:464,unlabelled,(new_game),address mention only
+0x00431f1c,,MDKD3D.EXE,docs/gameplay.md:495,unlabelled,,address mention only
+0x0043200c,,MDKD3D.EXE,docs/gameplay.md:406,unlabelled,,address mention only
+0x004322a0,,MDKD3D.EXE,docs/gameplay.md:479,unlabelled,,address mention only
+0x004325b0,,MDKD3D.EXE,docs/gameplay.md:481,unlabelled,,address mention only
+0x00432630,,MDKD3D.EXE,docs/gameplay.md:2773,unlabelled,,address mention only
+0x00432818,,MDKD3D.EXE,docs/gameplay.md:478,unlabelled,,address mention only
+0x004328a4,,MDKD3D.EXE,docs/gameplay.md:480,unlabelled,,address mention only
+0x0043290b,,MDKD3D.EXE,docs/gameplay.md:2640,unlabelled,,address mention only
+0x00432b74,,MDKD3D.EXE,docs/gameplay.md:573,unlabelled,,address mention only
+0x00432de0,,MDKD3D.EXE,docs/gameplay.md:554,unlabelled,,address mention only
+0x00433268,,MDKD3D.EXE,docs/gameplay.md:567,unlabelled,,address mention only
+0x0043357c,,MDKD3D.EXE,game/game_state.gd:116,unlabelled,,address mention only
+0x004335c0,,MDKD3D.EXE,docs/gameplay.md:501,unlabelled,,address mention only
+0x00433b50,,MDKD3D.EXE,docs/formats.md:296,unlabelled,,address mention only
+0x00434838,,MDKD3D.EXE,docs/gameplay.md:1695,unlabelled,,address mention only
+0x00434f64,,MDKD3D.EXE,docs/gameplay.md:1716 | docs/gameplay.md:2046,unlabelled,"(t = head − 1, pos = null, speed = −3)",address mention only
+0x004350dc,,MDKD3D.EXE,docs/gameplay.md:1702 | docs/gameplay.md:2090,unlabelled,(t = head − 3 = 184),address mention only
+0x004351a0,,MDKD3D.EXE,docs/gameplay.md:1715,unlabelled,,address mention only
+0x00435210,,MDKD3D.EXE,docs/gameplay.md:1621,unlabelled,,address mention only
+0x004352ac,,MDKD3D.EXE,docs/gameplay.md:405,unlabelled,,address mention only
+0x0043592c,,MDKD3D.EXE,docs/gameplay.md:1778,unlabelled,,address mention only
+0x0043596c,,MDKD3D.EXE,docs/gameplay.md:1837,unlabelled,,address mention only
+0x00435a34,,MDKD3D.EXE,docs/gameplay.md:1972,unlabelled,,address mention only
+0x00435b18,,MDKD3D.EXE,docs/gameplay.md:1973,unlabelled,,address mention only
+0x00435c4c,,MDKD3D.EXE,docs/gameplay.md:1697,unlabelled,,address mention only
+0x0043637c,,MDKD3D.EXE,docs/gameplay.md:1737 | docs/gameplay.md:2024,unlabelled,"(position, t)",address mention only
+0x00436440,,MDKD3D.EXE,docs/gameplay.md:1988,unlabelled,,address mention only
+0x004364bc,,MDKD3D.EXE,docs/gameplay.md:1974,unlabelled,,address mention only
+0x0043650c,,MDKD3D.EXE,docs/gameplay.md:1897,unlabelled,,address mention only
+0x00436668,,MDKD3D.EXE,docs/gameplay.md:1757,unlabelled,,address mention only
+0x004366f4,,MDKD3D.EXE,docs/gameplay.md:1984,unlabelled,,address mention only
+0x00436828,,MDKD3D.EXE,docs/gameplay.md:1768,unlabelled,,address mention only
+0x00436b00,,MDKD3D.EXE,docs/gameplay.md:1780,unlabelled,,address mention only
+0x00436f10,,MDKD3D.EXE,docs/gameplay.md:1811,unlabelled,,address mention only
+0x004371f0,,MDKD3D.EXE,docs/gameplay.md:1811,unlabelled,,address mention only
+0x004372c0,,MDKD3D.EXE,docs/gameplay.md:1807,unlabelled,,address mention only
+0x0043731c,,MDKD3D.EXE,docs/gameplay.md:1776,unlabelled,,address mention only
+0x00438a70,,MDKD3D.EXE,docs/gameplay.md:1677,unlabelled,,address mention only
+0x00438bfc,,MDKD3D.EXE,docs/gameplay.md:1780,unlabelled,,address mention only
+0x00438f50,,MDKD3D.EXE,docs/gameplay.md:1706,unlabelled,,address mention only
+0x00439088,,MDKD3D.EXE,docs/gameplay.md:1550,unlabelled,,address mention only
+0x00439454,,MDKD3D.EXE,docs/gameplay.md:1407,unlabelled,,address mention only
+0x00439690,,MDKD3D.EXE,docs/engine.md:748,unlabelled,,address mention only
+0x004398f0,,MDKD3D.EXE,docs/engine.md:919,unlabelled,,address mention only
+0x00439d70,,MDKD3D.EXE,docs/engine.md:949,unlabelled,,address mention only
+0x0043a040,str_equal_nocase,MDKD3D.EXE,tools/ghidra/names.txt:9 | tools/python/script_opcodes.json:217 | tools/python/script_opcodes.json:612 | tools/python/script_opcodes.json:638 | tools/python/script_opcodes.json:858 | tools/python/script_opcodes.json:1680 | tools/python/script_opcodes.json:2083 | tools/python/script_opcodes.json:3761 | tools/python/script_opcodes.json:3901 | tools/python/script_opcodes.json:4056 | tools/python/script_opcodes.json:4956 | tools/python/script_opcodes.json:6518 | tools/python/script_opcodes.json:6556,reconstructed label,,ApplyNames func | opcode helper | nocase contradicted by byte comparison
+0x0043a070,strn_equal_nocase,MDKD3D.EXE,tools/ghidra/names.txt:10,reconstructed label,,ApplyNames func | nocase contradicted by byte comparison
+0x0043a120,timer_reset,MDKD3D.EXE,tools/ghidra/names.txt:77,reconstructed label,,ApplyNames func
+0x0043a158,timer_frame,MDKD3D.EXE,tools/ghidra/names.txt:78,reconstructed label,,ApplyNames func
+0x0043a2c0,timer_update,MDKD3D.EXE,tools/ghidra/names.txt:79,reconstructed label,,ApplyNames func
+0x0043a3b8,timer_compute,MDKD3D.EXE,tools/ghidra/names.txt:80,reconstructed label,,ApplyNames func
+0x0043a89c,object_anim_update,MDKD3D.EXE,tools/ghidra/names.txt:143,reconstructed label,,ApplyNames func
+0x0043ab70,anim_step_frames,MDKD3D.EXE,tools/ghidra/names.txt:144 | docs/engine.md:948 | game/objects/mdk_object.gd:47 | game/objects/mdk_object.gd:372 | mdk/formats/mdk_model_animation.gd:11 | tests/root_motion_test.gd:3,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x0043af28,anim_apply_matrix_track,MDKD3D.EXE,tools/ghidra/names.txt:145,reconstructed label,,ApplyNames func
+0x0043b104,,MDKD3D.EXE,docs/gameplay.md:1811,unlabelled,,address mention only
+0x0043b65c,,MDKD3D.EXE,docs/engine.md:119,unlabelled,,address mention only
+0x0043bc20,object_init,MDKD3D.EXE,docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:240 | tools/python/script_opcodes.json:586 | tools/python/script_opcodes.json:1324,reconstructed label,,opcode helper
+0x0043bd38,,MDKD3D.EXE,docs/engine.md:336,unlabelled,,address mention only
+0x0043c0f8,path_eval_spline,MDKD3D.EXE,docs/scripts/notes_part3.md:213 | tools/python/script_opcodes.json:5288,reconstructed label,"(path, t, &out)",opcode helper
+0x0043c0f8,spline_eval,MDKD3D.EXE,docs/scripts/notes_part1.md:174 | tools/python/script_opcodes.json:58 | game/scripts/object_motion.gd:133,reconstructed label,"(path, t, out)","opcode helper | contextual association, check scope"
+0x0043c258,,MDKD3D.EXE,docs/README.md:49,unlabelled,,address mention only
+0x0043c794,path_apply,MDKD3D.EXE,docs/scripts/notes_part1.md:174 | tools/python/script_opcodes.json:59,reconstructed label,(obj),opcode helper
+0x0043c7dc,game_frame,MDKD3D.EXE,docs/engine.md:391 | game/scripts/script_runtime.gd:639 | tests/board_run2_test.gd:6,reconstructed label,,"contextual association, check scope"
+0x0043ca00,object_change_arena,MDKD3D.EXE,docs/scripts/notes_part3.md:212 | tools/python/script_opcodes.json:3699,reconstructed label,(obj),opcode helper
+0x0043cb2c,explosion_spawn,MDKD3D.EXE,docs/scripts/notes_part3.md:227 | tools/python/script_opcodes.json:4334 | tools/python/script_opcodes.json:4514 | docs/engine.md:1167,reconstructed label,"(arena, &pos; scale) | (arena, point, scale)",opcode helper
+0x0043cc68,,MDKD3D.EXE,docs/engine.md:46,unlabelled,,address mention only
+0x0043cf9c,,MDKD3D.EXE,docs/sound.md:304,unlabelled,,address mention only
+0x0043cfe8,,MDKD3D.EXE,docs/engine.md:46,unlabelled,,address mention only
+0x0043d224,object_explode,MDKD3D.EXE,docs/engine.md:1094,reconstructed label,,"contextual association, check scope"
+0x0043d55e,,MDKD3D.EXE,docs/gameplay.md:2641,unlabelled,,address mention only
+0x0043d670,object_die,MDKD3D.EXE,docs/scripts/notes_part2.md:243 | docs/script_opcodes.md:84 | docs/scripts/notes_part2.md:150 | tools/python/script_opcodes.json:1706,reconstructed label,,"contextual association, check scope"
+0x0043d670,object_kill,MDKD3D.EXE,docs/engine.md:657 | docs/scripts/notes_part1.md:140 | docs/scripts/notes_part1.md:175 | game/scripts/script_runtime.gd:1112,reconstructed label,(obj),"contextual association, check scope"
+0x0043d6d4,object_kill,MDKD3D.EXE,docs/scripts/notes_part1.md:175 | docs/scripts/notes_part2.md:242 | tools/python/script_opcodes.json:341 | tools/python/script_opcodes.json:1202 | tools/python/script_opcodes.json:3939 | tools/python/script_opcodes.json:4686,reconstructed label,(obj),opcode helper
+0x0043d734,,MDKD3D.EXE,docs/gameplay.md:664,unlabelled,,address mention only
+0x0043d7bc,object_free,MDKD3D.EXE,docs/scripts/notes_part2.md:241 | tools/python/script_opcodes.json:2601,reconstructed label,,opcode helper
+0x0043d884,,MDKD3D.EXE,docs/engine.md:139,unlabelled,,address mention only
+0x0043d93c,cmi_model_directory,MDKD3D.EXE,tools/ghidra/names.txt:140,reconstructed label,,ApplyNames func
+0x0043d9cc,,MDKD3D.EXE,docs/sound.md:208,unlabelled,,address mention only
+0x0043da80,cmi_find_arena_script,MDKD3D.EXE,tools/ghidra/names.txt:53,reconstructed label,,ApplyNames func
+0x0043daf4,,MDKD3D.EXE,docs/engine.md:53,unlabelled,,address mention only
+0x0043deac,,MDKD3D.EXE,docs/engine.md:52,unlabelled,,address mention only
+0x0043e690,,MDKD3D.EXE,docs/engine.md:724,unlabelled,,address mention only
+0x0043e860,,MDKD3D.EXE,docs/sound.md:292,unlabelled,,address mention only
+0x0043e980,,MDKD3D.EXE,docs/engine.md:736,unlabelled,,address mention only
+0x0043ea84,,MDKD3D.EXE,docs/engine.md:736,unlabelled,,address mention only
+0x0043eb48,,MDKD3D.EXE,docs/engine.md:711,unlabelled,,address mention only
+0x0043ee98,,MDKD3D.EXE,docs/engine.md:722,unlabelled,,address mention only
+0x0043efcc,,MDKD3D.EXE,docs/engine.md:730,unlabelled,,address mention only
+0x0043f18c,,MDKD3D.EXE,docs/engine.md:1170,unlabelled,,address mention only
+0x0043f258,,MDKD3D.EXE,docs/engine.md:705,unlabelled,,address mention only
+0x0043f284,vertices_bbox,MDKD3D.EXE,tools/ghidra/names.txt:146,reconstructed label,,ApplyNames func
+0x0043f370,,MDKD3D.EXE,docs/engine.md:652,unlabelled,,address mention only
+0x0043f800,,MDKD3D.EXE,docs/engine.md:435,unlabelled,,address mention only
+0x0043f8e0,arena_activate,MDKD3D.EXE,docs/sound.md:180 | game/scripts/script_runtime.gd:396,reconstructed label,,"contextual association, check scope"
+0x0043fa0c,,MDKD3D.EXE,docs/bsp.md:272,unlabelled,,address mention only
+0x00440074,,MDKD3D.EXE,docs/engine.md:47,unlabelled,,address mention only
+0x00440220,atan2_deg,MDKD3D.EXE,docs/scripts/notes_part2.md:222 | docs/scripts/notes_part3.md:233 | tools/python/script_opcodes.json:1289 | tools/python/script_opcodes.json:1356 | tools/python/script_opcodes.json:2370 | tools/python/script_opcodes.json:2459 | tools/python/script_opcodes.json:2498 | tools/python/script_opcodes.json:2983 | tools/python/script_opcodes.json:4955 | tools/python/script_opcodes.json:5501 | tools/python/script_opcodes.json:5851 | tools/python/script_opcodes.json:6061 | tools/python/script_opcodes.json:6095 | tools/python/script_opcodes.json:6440,reconstructed label,"(y, x)",opcode helper
+0x00440288,sincos_deg,MDKD3D.EXE,docs/scripts/notes_part1.md:179 | docs/scripts/notes_part3.md:234 | tools/ghidra/names.txt:97 | tools/python/script_opcodes.json:124 | tools/python/script_opcodes.json:791 | tools/python/script_opcodes.json:889 | tools/python/script_opcodes.json:1822 | tools/python/script_opcodes.json:1850 | tools/python/script_opcodes.json:2497 | tools/python/script_opcodes.json:2690 | tools/python/script_opcodes.json:4282 | tools/python/script_opcodes.json:4767 | tools/python/script_opcodes.json:5188 | tools/python/script_opcodes.json:5749 | tools/python/script_opcodes.json:6094 | tools/python/script_opcodes.json:6488 | docs/scripts/notes_part2.md:120,reconstructed label,"(angle, &sin, &cos) | (a, &sin, &cos)",ApplyNames func | opcode helper
+0x00440300,gosub_error,MDKD3D.EXE,docs/scripts/notes_part3.md:232 | tools/python/script_opcodes.json:2718 | tools/python/script_opcodes.json:2755 | tools/python/script_opcodes.json:2844 | tools/python/script_opcodes.json:2892 | tools/python/script_opcodes.json:2939 | tools/python/script_opcodes.json:3016 | tools/python/script_opcodes.json:4015 | tools/python/script_opcodes.json:4114 | tools/python/script_opcodes.json:4307 | tools/python/script_opcodes.json:4454 | tools/python/script_opcodes.json:4930 | tools/python/script_opcodes.json:5163 | tools/python/script_opcodes.json:5324 | tools/python/script_opcodes.json:5356 | tools/python/script_opcodes.json:5381 | tools/python/script_opcodes.json:5468 | tools/python/script_opcodes.json:5503 | tools/python/script_opcodes.json:5619 | tools/python/script_opcodes.json:5711 | tools/python/script_opcodes.json:6006 | tools/python/script_opcodes.json:6138 | tools/python/script_opcodes.json:6316 | tools/python/script_opcodes.json:6372,reconstructed label,(obj),opcode helper
+0x00440300,gosub_stack_error,MDKD3D.EXE,docs/scripts/notes_part1.md:169 | docs/scripts/notes_part2.md:221 | tools/python/script_opcodes.json:767 | tools/python/script_opcodes.json:942 | tools/python/script_opcodes.json:971 | tools/python/script_opcodes.json:1047 | tools/python/script_opcodes.json:1163 | tools/python/script_opcodes.json:1358 | tools/python/script_opcodes.json:1492 | tools/python/script_opcodes.json:1596 | tools/python/script_opcodes.json:1631 | tools/python/script_opcodes.json:2222 | tools/python/script_opcodes.json:2263 | tools/python/script_opcodes.json:2437 | tools/python/script_opcodes.json:2572 | tools/python/script_opcodes.json:4166 | tools/python/script_opcodes.json:4193 | tools/python/script_opcodes.json:4655 | tools/python/script_opcodes.json:4719 | tools/python/script_opcodes.json:4801 | tools/python/script_opcodes.json:4886 | tools/python/script_opcodes.json:5063 | tools/python/script_opcodes.json:5679 | tools/python/script_opcodes.json:5776 | tools/python/script_opcodes.json:5912 | tools/python/script_opcodes.json:6063 | tools/python/script_opcodes.json:6188 | tools/python/script_opcodes.json:6227 | tools/python/script_opcodes.json:6605 | tools/python/script_opcodes.json:6622,reconstructed label,,opcode helper
+0x00440384,command_objects,MDKD3D.EXE,docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:120 | docs/engine.md:262 | game/scripts/script_runtime.gd:2004,reconstructed label,"(obj, command, arg, selector, name, param)","opcode helper | contextual association, check scope"
+0x004405d0,command_object,MDKD3D.EXE,docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:121,reconstructed label,,opcode helper
+0x00440944,script_var_ptr,MDKD3D.EXE,docs/scripts/notes_part1.md:170 | tools/python/script_opcodes.json:1067 | tools/python/script_opcodes.json:1087 | tools/python/script_opcodes.json:1107 | tools/python/script_opcodes.json:1127 | tools/python/script_opcodes.json:1183 | tools/python/script_opcodes.json:1251 | tools/python/script_opcodes.json:1870 | tools/python/script_opcodes.json:2103 | tools/python/script_opcodes.json:3841 | docs/scripts/notes_part3.md:43,reconstructed label,"(obj, kind, index) | (obj, kind, i)",opcode helper
+0x00440944,script_var_ref,MDKD3D.EXE,docs/scripts/notes_part3.md:230 | tools/python/script_opcodes.json:5035 | tools/python/script_opcodes.json:5118 | tools/python/script_opcodes.json:5402 | tools/python/script_opcodes.json:5522 | docs/scripts/notes_part3.md:43,reconstructed label,"(obj, kind, index) | (obj, kind, i)",opcode helper
+0x00440944,var_ptr,MDKD3D.EXE,docs/scripts/notes_part2.md:219 | tools/python/script_opcodes.json:790 | tools/python/script_opcodes.json:812 | tools/python/script_opcodes.json:1422 | tools/python/script_opcodes.json:1449 | tools/python/script_opcodes.json:1490 | tools/python/script_opcodes.json:1849 | tools/python/script_opcodes.json:1891 | tools/python/script_opcodes.json:1912 | tools/python/script_opcodes.json:3181 | tools/python/script_opcodes.json:4261 | tools/python/script_opcodes.json:4475 | tools/python/script_opcodes.json:4617 | tools/python/script_opcodes.json:4654 | tools/python/script_opcodes.json:5549 | docs/scripts/notes_part3.md:43,reconstructed label,"(obj, src, index) | (obj, kind, i)",opcode helper
+0x00440a34,flags_ptr,MDKD3D.EXE,docs/scripts/notes_part2.md:220 | tools/python/script_opcodes.json:1515 | tools/python/script_opcodes.json:1538 | tools/python/script_opcodes.json:1561 | tools/python/script_opcodes.json:1595 | tools/python/script_opcodes.json:1630,reconstructed label,"(obj, src)",opcode helper
+0x00440adc,arena_find_animation,MDKD3D.EXE,tools/ghidra/names.txt:136 | tools/python/script_opcodes.json:83 | tools/python/script_opcodes.json:1275 | tools/python/script_opcodes.json:3727 | game/scripts/script_runtime.gd:2125,reconstructed label,,"ApplyNames func | opcode helper | contextual association, check scope"
+0x00440b88,anim_ref_resolve,MDKD3D.EXE,docs/scripts/notes_part3.md:214 | tools/python/script_opcodes.json:3726,reconstructed label,(&ptr),opcode helper
+0x00440b88,resolve_anim,MDKD3D.EXE,tools/python/script_opcodes.json:82 | tools/python/script_opcodes.json:1274,reconstructed label,,opcode helper
+0x00440b88,resolve_anim_ref,MDKD3D.EXE,docs/scripts/notes_part1.md:171,reconstructed label,(&ptr),
+0x00440bc8,script_run,MDKD3D.EXE,docs/engine.md:49 | docs/scripts.md:4 | docs/scripts/notes_part1.md:3 | docs/scripts/notes_part1.md:23 | tools/ghidra/SplitScriptOpcodes.java:1 | docs/scripts/notes_part1.md:25,reconstructed label,(obj),"contextual association, check scope"
+0x00440ccd,,MDKD3D.EXE,docs/scripts/notes_part1.md:49,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00440ce3,,MDKD3D.EXE,docs/script_opcodes.md:261,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00440d4c,opcode_table,MDKD3D.EXE,docs/scripts/notes_part1.md:54,guessed,,"survey shorthand for prose, verify context"
+0x00441140,opcode_dispatch_site,MDKD3D.EXE,docs/scripts/notes_part1.md:54,guessed,,"survey shorthand for prose, verify context"
+0x00441170,,MDKD3D.EXE,docs/scripts/notes_part1.md:3,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00442402,play_sound,MDKD3D.EXE,docs/sound.md:306 | game/scripts/script_runtime.gd:2166,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x00445579,,MDKD3D.EXE,docs/gameplay.md:2643,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x004456d2,,MDKD3D.EXE,docs/engine.md:892,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00447c9a,,MDKD3D.EXE,docs/engine.md:853,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x004484e3,,MDKD3D.EXE,docs/engine.md:987,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x004485b9,,MDKD3D.EXE,docs/gameplay.md:2643,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00452c2c,,MDKD3D.EXE,docs/animated_textures.md:70,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00452d69,,MDKD3D.EXE,docs/animated_textures.md:70,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00453a1e,,MDKD3D.EXE,docs/engine.md:798,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00454556,,MDKD3D.EXE,game/scripts/script_vm.gd:826,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x0045694b,,MDKD3D.EXE,tests/no_floor_test.gd:4,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x0045706f,,MDKD3D.EXE,docs/gameplay.md:2643,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x004578ba,,MDKD3D.EXE,docs/engine.md:867,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x004579e0,,MDKD3D.EXE,game/scripts/script_runtime.gd:1551,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x00459555,,MDKD3D.EXE,docs/practice_room.md:42,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x0045a0f7,opcode_default_site,MDKD3D.EXE,docs/scripts/notes_part1.md:4,guessed,,"survey shorthand for prose, verify context"
+0x0045a168,,MDKD3D.EXE,docs/scripts/notes_part1.md:58,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x0045a16d,opcode_end_site,MDKD3D.EXE,docs/scripts/notes_part1.md:50,guessed,,"survey shorthand for prose, verify context"
+0x0045a177,,MDKD3D.EXE,docs/scripts/notes_part1.md:58,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x0045a180,,MDKD3D.EXE,docs/scripts/notes_part1.md:4,unlabelled,,"address mention only | interior or table, exclude from entry sample"
+0x0045a1dc,move_start,MDKD3D.EXE,docs/scripts/notes_part3.md:249 | tools/python/script_opcodes.json:5855,reconstructed label,(obj),opcode helper
+0x0045a1dc,plan_move,MDKD3D.EXE,docs/scripts/notes_part1.md:180 | tools/python/script_opcodes.json:890 | docs/engine.md:182 | game/scripts/object_motion.gd:343,reconstructed label,,"opcode helper | contextual association, check scope"
+0x0045a1dc,plan_path,MDKD3D.EXE,docs/scripts/notes_part2.md:229 | tools/python/script_opcodes.json:1766 | tools/python/script_opcodes.json:4216,reconstructed label,,opcode helper
+0x0045a434,,MDKD3D.EXE,docs/engine.md:190,unlabelled,,address mention only
+0x0045a7d4,,MDKD3D.EXE,docs/engine.md:199,unlabelled,,address mention only
+0x0045ae74,,MDKD3D.EXE,docs/engine.md:201,unlabelled,,address mention only
+0x0045b6c8,,MDKD3D.EXE,docs/engine.md:50,unlabelled,,address mention only
+0x0045bb3f,,MDKD3D.EXE,docs/engine.md:857,unlabelled,,address mention only
+0x0045c498,blow_off_parts_if_detail,MDKD3D.EXE,tools/python/script_opcodes.json:3071,reconstructed label,,opcode helper
+0x0045c4af,,MDKD3D.EXE,docs/gameplay.md:2642,unlabelled,,address mention only
+0x0045c510,blow_off_parts,MDKD3D.EXE,docs/scripts/notes_part1.md:181 | tools/python/script_opcodes.json:3070,reconstructed label,"(obj, pc, flag)",opcode helper
+0x0045c9a0,run_hit_script,MDKD3D.EXE,docs/scripts/notes_part3.md:258 | tools/python/script_opcodes.json:2336,reconstructed label,"(offset, arena, param)",opcode helper
+0x0045ca88,enemy_type_find,MDKD3D.EXE,docs/scripts/notes_part3.md:207 | tools/python/script_opcodes.json:1967 | tools/python/script_opcodes.json:2691 | tools/python/script_opcodes.json:3697 | tools/python/script_opcodes.json:3869 | tools/python/script_opcodes.json:4052 | tools/python/script_opcodes.json:4540 | tools/python/script_opcodes.json:5286 | tools/python/script_opcodes.json:5956,reconstructed label,(name),opcode helper
+0x0045cb04,enemy_max_instance,MDKD3D.EXE,docs/scripts/notes_part3.md:208 | tools/python/script_opcodes.json:1968 | tools/python/script_opcodes.json:2692 | tools/python/script_opcodes.json:3870 | tools/python/script_opcodes.json:4053 | tools/python/script_opcodes.json:4541 | tools/python/script_opcodes.json:5287 | tools/python/script_opcodes.json:5957,reconstructed label,"(name, arena)",opcode helper
+0x0045cb88,find_connector,MDKD3D.EXE,docs/scripts/notes_part3.md:211 | tools/python/script_opcodes.json:3698,reconstructed label,"(arena, other_arena, type)",opcode helper
+0x0045cca8,box_object_spawn,MDKD3D.EXE,docs/scripts/notes_part3.md:210 | tools/python/script_opcodes.json:4055,reconstructed label,"(arena; x, y, z, sx, sy, sz, name, script)",opcode helper
+0x0045cca8,spawn_box_object,MDKD3D.EXE,docs/scripts/notes_part2.md:244 | tools/python/script_opcodes.json:3981,reconstructed label,,opcode helper
+0x0045cdec,enemy_spawn,MDKD3D.EXE,docs/scripts/notes_part3.md:209 | tools/python/script_opcodes.json:1969 | tools/python/script_opcodes.json:2693 | tools/python/script_opcodes.json:3700 | tools/python/script_opcodes.json:3871 | tools/python/script_opcodes.json:4054 | tools/python/script_opcodes.json:4542 | tools/python/script_opcodes.json:5289 | tools/python/script_opcodes.json:5958 | docs/gameplay.md:1154,reconstructed label,"(arena; x, y, z, instance, type, script, door_flag) | (arena `0x573a0c`, S, id 1, type, script 0, flag 0)",opcode helper
+0x0045cdec,object_spawn,MDKD3D.EXE,docs/engine.md:463 | docs/gameplay.md:1154,reconstructed label,"(arena `0x573a0c`, S, id 1, type, script 0, flag 0)","contextual association, check scope"
+0x0045cf60,collide_damage,MDKD3D.EXE,docs/scripts/notes_part3.md:242 | tools/python/script_opcodes.json:3937,reconstructed label,"(obj, targets, damage, flags)",opcode helper
+0x0045cf60,touch_damage,MDKD3D.EXE,docs/scripts.md:102 | game/scripts/script_runtime.gd:1869,reconstructed label,,"contextual association, check scope"
+0x0045d140,special_130,MDKD3D.EXE,docs/engine.md:1237 | docs/script_opcodes.md:138 | docs/scripts.md:138 | game/scripts/script_runtime.gd:812,reconstructed label,(obj),"contextual association, check scope"
+0x0045d594,,MDKD3D.EXE,docs/engine.md:1247,unlabelled,,address mention only
+0x0045d6d4,solve_quadratic,MDKD3D.EXE,docs/scripts/notes_part2.md:234 | tools/python/script_opcodes.json:4826,reconstructed label,"(a, b, c, &t1, &t2)",opcode helper
+0x0045d770,local_to_world,MDKD3D.EXE,docs/scripts/notes_part2.md:238 | tools/python/script_opcodes.json:3980,reconstructed label,,opcode helper
+0x0045d770,obj_local_to_world,MDKD3D.EXE,docs/scripts/notes_part3.md:229 | tools/python/script_opcodes.json:4333 | tools/python/script_opcodes.json:4513,reconstructed label,"(obj, &in, &out)",opcode helper
+0x0045da40,angle_to,MDKD3D.EXE,docs/scripts/notes_part1.md:179 | tools/python/script_opcodes.json:123 | tools/python/script_opcodes.json:888,reconstructed label,,opcode helper
+0x0045da90,compare_values,MDKD3D.EXE,docs/scripts/notes_part1.md:178 | tools/python/script_opcodes.json:4390 | tools/python/script_opcodes.json:4428 | docs/scripts/notes_part2.md:52 | docs/scripts/notes_part3.md:30,reconstructed label,"(op, v, a, b) | (op, x, a, b) | (op, a, b, c)",opcode helper
+0x0045da90,cond_test,MDKD3D.EXE,docs/scripts/notes_part2.md:218 | tools/python/script_opcodes.json:766 | tools/python/script_opcodes.json:941 | tools/python/script_opcodes.json:1162 | tools/python/script_opcodes.json:1357 | tools/python/script_opcodes.json:1491 | tools/python/script_opcodes.json:4718 | tools/python/script_opcodes.json:4800 | tools/python/script_opcodes.json:4885 | tools/python/script_opcodes.json:6062 | tools/python/script_opcodes.json:6226 | docs/scripts/notes_part2.md:52 | docs/scripts/notes_part3.md:30,reconstructed label,"(op in EAX; x, a, b on the stack) | (op, x, a, b) | (op, a, b, c)",opcode helper
+0x0045da90,script_compare,MDKD3D.EXE,docs/scripts/notes_part3.md:231 | tools/python/script_opcodes.json:2843 | tools/python/script_opcodes.json:3015 | tools/python/script_opcodes.json:4014 | tools/python/script_opcodes.json:4113 | tools/python/script_opcodes.json:5467 | tools/python/script_opcodes.json:5502 | tools/python/script_opcodes.json:5710 | tools/python/script_opcodes.json:6315 | docs/scripts/notes_part2.md:52 | docs/scripts/notes_part3.md:30,reconstructed label,"(op; a, b, c) | (op, x, a, b) | (op, a, b, c)",opcode helper
+0x0045dbac,find_cover_spot,MDKD3D.EXE,docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969,reconstructed label,,opcode helper
+0x0045dfac,find_advance_spot,MDKD3D.EXE,docs/scripts/notes_part2.md:231 | tools/python/script_opcodes.json:5062,reconstructed label,,opcode helper
+0x0045e2bc,,MDKD3D.EXE,docs/engine.md:1291,unlabelled,,address mention only
+0x0045e448,,MDKD3D.EXE,docs/engine.md:218,unlabelled,,address mention only
+0x0045e74c,,MDKD3D.EXE,docs/engine.md:51,unlabelled,,address mention only
+0x0045e810,,MDKD3D.EXE,docs/engine.md:51,unlabelled,,address mention only
+0x0045ec18,,MDKD3D.EXE,docs/engine.md:1079,unlabelled,,address mention only
+0x0045edf4,find_model_part,MDKD3D.EXE,docs/scripts/notes_part2.md:237,reconstructed label,,
+0x0045ee40,model_find_part,MDKD3D.EXE,docs/scripts/notes_part3.md:243 | tools/python/script_opcodes.json:5355,reconstructed label,"(obj, name)",opcode helper
+0x0045ee88,bbox_scale,MDKD3D.EXE,docs/scripts/notes_part2.md:250 | tools/python/script_opcodes.json:2569,reconstructed label,,opcode helper
+0x0045ef08,parts_overlap,MDKD3D.EXE,docs/scripts/notes_part2.md:252 | tools/python/script_opcodes.json:2571,reconstructed label,,opcode helper
+0x0045ef80,,MDKD3D.EXE,docs/gameplay.md:1474,unlabelled,,address mention only
+0x0045f588,,MDKD3D.EXE,docs/bsp.md:258 | docs/gameplay.md:2878,unlabelled,"(E, T, part box +0x44, &P)",address mention only
+0x0045f97c,,MDKD3D.EXE,docs/gameplay.md:1146,unlabelled,,address mention only
+0x0045fa88,,MDKD3D.EXE,docs/gameplay.md:2876,unlabelled,"(E, T, obj bounds +0x198, box 0x490e20)",address mention only
+0x0045fba8,bbox_overlap,MDKD3D.EXE,docs/scripts/notes_part2.md:251 | tools/python/script_opcodes.json:2570,reconstructed label,,opcode helper
+0x0045fc68,,MDKD3D.EXE,docs/engine.md:391,unlabelled,,address mention only
+0x0045fd4c,object_alloc,MDKD3D.EXE,docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:239 | tools/python/script_opcodes.json:584 | tools/python/script_opcodes.json:1322,reconstructed label,(arena),opcode helper
+0x0045fec4,,MDKD3D.EXE,docs/bsp.md:270,unlabelled,,address mention only
+0x004602c8,,MDKD3D.EXE,docs/engine.md:55,unlabelled,,address mention only
+0x004603d4,probe_wall,MDKD3D.EXE,docs/scripts/notes_part3.md:237 | tools/python/script_opcodes.json:2753 | tools/python/script_opcodes.json:5854,reconstructed label,"(obj; rel_angle, dist)",opcode helper
+0x0046046c,probe_floor,MDKD3D.EXE,docs/scripts/notes_part3.md:238 | tools/python/script_opcodes.json:4929 | tools/python/script_opcodes.json:5853 | tools/python/script_opcodes.json:6136,reconstructed label,"(obj; dx, dy, depth)",opcode helper
+0x00460518,point_sees_player,MDKD3D.EXE,docs/scripts/notes_part3.md:240 | tools/python/script_opcodes.json:6371,reconstructed label,(&point; range),opcode helper
+0x004605d0,can_see_kurt,MDKD3D.EXE,docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:308 | tools/python/script_opcodes.json:1231,reconstructed label,"(obj, range, cone)",opcode helper
+0x004605d0,can_see_player,MDKD3D.EXE,docs/scripts/notes_part3.md:239 | tools/python/script_opcodes.json:5852 | docs/script_opcodes.md:23,reconstructed label,"(obj; max_dist, k) | (obj, range, cone)",opcode helper
+0x00460730,kurt_faces_object,MDKD3D.EXE,docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:2001,reconstructed label,"(obj, min, max, cone)",opcode helper
+0x004608b0,part_world_pos,MDKD3D.EXE,docs/scripts/notes_part2.md:236 | tools/python/script_opcodes.json:1321,reconstructed label,,opcode helper
+0x00460968,turn_towards,MDKD3D.EXE,docs/scripts/notes_part2.md:223 | docs/scripts/notes_part3.md:244 | tools/python/script_opcodes.json:2499 | tools/python/script_opcodes.json:5323 | tools/python/script_opcodes.json:6096 | tools/python/script_opcodes.json:6441,reconstructed label,"(target, current, max_step) | (target, current, step)",opcode helper
+0x00460a6c,pick_waypoint8,MDKD3D.EXE,docs/scripts/notes_part2.md:232 | tools/python/script_opcodes.json:5678 | docs/scripts.md:117 | game/scripts/script_runtime.gd:1573,reconstructed label,,"opcode helper | contextual association, check scope"
+0x00460d24,jump_to_dest,MDKD3D.EXE,docs/scripts/notes_part2.md:233 | tools/python/script_opcodes.json:5911,reconstructed label,,opcode helper
+0x00460f00,place_x,MDKD3D.EXE,docs/scripts/notes_part3.md:247 | tools/python/script_opcodes.json:5646,reconstructed label,"(obj; xmin, xmax, ylimit)",opcode helper
+0x00461024,,MDKD3D.EXE,docs/engine.md:1208,unlabelled,,address mention only
+0x004611e4,avoid_objects,MDKD3D.EXE,docs/scripts/notes_part3.md:245 | tools/python/script_opcodes.json:5236,reconstructed label,(obj),opcode helper
+0x004612e0,camera_track_object,MDKD3D.EXE,docs/scripts/notes_part3.md:246 | tools/python/script_opcodes.json:5222,reconstructed label,"(obj, mode; v)",opcode helper
+0x004614d0,find_object,MDKD3D.EXE,docs/scripts/notes_part2.md:235 | tools/python/script_opcodes.json:6414,reconstructed label,"(mode, name, obj)",opcode helper
+0x00461bcc,,MDKD3D.EXE,game/scripts/sniper_rounds.gd:118,unlabelled,,address mention only
+0x00461d80,,MDKD3D.EXE,game/hud/sniper_overlay.gd:26,unlabelled,,address mention only
+0x00461e88,,MDKD3D.EXE,docs/gameplay.md:352,unlabelled,,address mention only
+0x00462384,,MDKD3D.EXE,docs/script_opcodes.md:205,unlabelled,,address mention only
+0x00462708,,MDKD3D.EXE,docs/bsp.md:273,unlabelled,,address mention only
+0x00462eb4,,MDKD3D.EXE,docs/engine.md:1078,unlabelled,,address mention only
+0x00462f24,,MDKD3D.EXE,docs/gameplay.md:361,unlabelled,,address mention only
+0x00463028,,MDKD3D.EXE,game/scripts/sniper_rounds.gd:248,unlabelled,,address mention only
+0x00463174,,MDKD3D.EXE,docs/gameplay.md:362,unlabelled,,address mention only
+0x004634ac,bomb_follow_path,MDKD3D.EXE,game/scripts/sniper_rounds.gd:317,reconstructed label,,"contextual association, check scope"
+0x004635b0,bomb_set_path,MDKD3D.EXE,docs/scripts/notes_part1.md:176,reconstructed label,,
+0x004635b0,projectile_set_path,MDKD3D.EXE,tools/python/script_opcodes.json:557,reconstructed label,,opcode helper
+0x0046360c,,MDKD3D.EXE,docs/engine.md:409,unlabelled,,address mention only
+0x004638cc,,MDKD3D.EXE,docs/engine.md:698,unlabelled,,address mention only
+0x00463958,,MDKD3D.EXE,docs/engine.md:765,unlabelled,,address mention only
+0x00463a94,blast_damage,MDKD3D.EXE,docs/scripts/notes_part3.md:228 | tools/python/script_opcodes.json:4515 | docs/script_opcodes.md:185,reconstructed label,"(&pos, damage; radius, 1, 0, flags, −5) | (pos, damage, radius, 1, 0, flags, -5)",opcode helper
+0x00463a94,radius_damage,MDKD3D.EXE,docs/scripts/notes_part2.md:247 | tools/python/script_opcodes.json:4685 | docs/script_opcodes.md:185,reconstructed label,"(pos, damage, radius, 1, 0, flags, -5)",opcode helper
+0x004641ac,,MDKD3D.EXE,docs/gameplay.md:340,unlabelled,,address mention only
+0x0046428c,,MDKD3D.EXE,docs/engine.md:411,unlabelled,,address mention only
+0x004645c8,exit_sniper_mode,MDKD3D.EXE,docs/scripts/notes_part2.md:249 | tools/python/script_opcodes.json:832 | tools/python/script_opcodes.json:6486,reconstructed label,,opcode helper
+0x004646a4,damp_animate,MDKD3D.EXE,tools/ghidra/names.txt:91 | docs/gameplay.md:100 | docs/gameplay.md:107 | docs/gameplay.md:1220 | docs/sound.md:249 | game/kurt/kurt.gd:54,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00465e34,damp_collide_move,MDKD3D.EXE,tools/ghidra/names.txt:98 | docs/bsp.md:233 | docs/engine.md:407 | docs/engine.md:592 | game/kurt/kurt.gd:714 | game/level.gd:31 | game/objects/mdk_object.gd:523 | tests/object_flags_test.gd:2,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00466340,,MDKD3D.EXE,docs/bsp.md:241,unlabelled,,address mention only
+0x0046634e,damp_collide_move,MDKD3D.EXE,game/scripts/script_runtime.gd:1327,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x00466368,damp_control,MDKD3D.EXE,tools/ghidra/names.txt:89 | docs/gameplay.md:590 | docs/gameplay.md:612 | docs/gameplay.md:932 | docs/gameplay.md:1035 | game/scripts/rides.gd:1,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00466906,damp_control,MDKD3D.EXE,docs/bsp.md:267,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x00466b40,damp_control,MDKD3D.EXE,docs/gameplay.md:2691 | game/main.gd:340,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x00466fd8,anim_step_dir,MDKD3D.EXE,tools/ghidra/names.txt:108,reconstructed label,,ApplyNames func
+0x00467068,damp_run_anim_frame,MDKD3D.EXE,tools/ghidra/names.txt:107,reconstructed label,,ApplyNames func
+0x004671bc,,MDKD3D.EXE,docs/gameplay.md:870,unlabelled,,address mention only
+0x00467384,,MDKD3D.EXE,docs/gameplay.md:294,unlabelled,,address mention only
+0x00467460,,MDKD3D.EXE,docs/bsp.md:267,unlabelled,,address mention only
+0x004678b0,,MDKD3D.EXE,docs/gameplay.md:302,unlabelled,,address mention only
+0x00467a70,damp_debug_keys,MDKD3D.EXE,tools/ghidra/names.txt:106,reconstructed label,,ApplyNames func
+0x00467f7c,max_573aa8,MDKD3D.EXE,docs/scripts/notes_part1.md:188 | tools/python/script_opcodes.json:3200,reconstructed label,,opcode helper
+0x00467fa4,damp_move,MDKD3D.EXE,tools/ghidra/names.txt:90 | docs/gameplay.md:57 | game/kurt/camera_roll.gd:4,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x0046836a,damp_move,MDKD3D.EXE,docs/bsp.md:267,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x004687a4,,MDKD3D.EXE,docs/gameplay.md:304 | docs/gameplay.md:1123,unlabelled,"(v, r)",address mention only
+0x00468800,vel_friction,MDKD3D.EXE,tools/ghidra/names.txt:96,reconstructed label,,ApplyNames func
+0x0046883c,damp_move,MDKD3D.EXE,docs/gameplay.md:285 | game/kurt/kurt.gd:754,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x004688d0,vel_accel_dt,MDKD3D.EXE,tools/ghidra/names.txt:94,reconstructed label,,ApplyNames func
+0x00468954,vel_accel,MDKD3D.EXE,tools/ghidra/names.txt:95,reconstructed label,,ApplyNames func
+0x004689c8,damp_look_updown,MDKD3D.EXE,tools/ghidra/names.txt:103,reconstructed label,,ApplyNames func
+0x00468b64,,MDKD3D.EXE,docs/gameplay.md:254,unlabelled,,address mention only
+0x00468be0,damp_push,MDKD3D.EXE,tools/python/script_opcodes.json:5751,guessed,,opcode helper?
+0x00468be0,slide_accel,MDKD3D.EXE,docs/gameplay.md:262 | game/kurt/kurt.gd:998,reconstructed label,"(ax, ay)","contextual association, check scope"
+0x00468db8,damp_buttslide,MDKD3D.EXE,tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00469078,damp_buttslide,MDKD3D.EXE,docs/bsp.md:267,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x004694bc,damp_vertical,MDKD3D.EXE,tools/ghidra/names.txt:99 | docs/bsp.md:310 | docs/gameplay.md:163 | game/kurt/kurt.gd:1257,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00469868,damp_ledge_grab,MDKD3D.EXE,tools/ghidra/names.txt:101 | docs/gameplay.md:79 | game/kurt/kurt.gd:144,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00469efc,damp_gravity,MDKD3D.EXE,tools/ghidra/names.txt:100 | docs/bsp.md:289 | docs/engine.md:604 | docs/gameplay.md:75 | docs/gameplay.md:163 | docs/gameplay.md:754 | docs/gameplay.md:988 | game/kurt/kurt.gd:400 | game/objects/mdk_object.gd:21 | game/scripts/script_runtime.gd:31 | tests/fall_out_test.gd:1,reconstructed label,(),"ApplyNames func | contextual association, check scope"
+0x0046a0fc,damp_gravity,MDKD3D.EXE,docs/bsp.md:268,reconstructed label,,"contextual association, check scope | interior or table, exclude from entry sample"
+0x0046a498,damp_damage,MDKD3D.EXE,tools/python/script_opcodes.json:3938,reconstructed label,,opcode helper
+0x0046a604,damage_kurt,MDKD3D.EXE,docs/scripts/notes_part2.md:248 | tools/python/script_opcodes.json:2589,reconstructed label,,opcode helper
+0x0046a604,hurt_kurt,MDKD3D.EXE,docs/gameplay.md:235 | docs/script_opcodes.md:117 | game/kurt/kurt.gd:409,reconstructed label,,"contextual association, check scope"
+0x0046a77c,,MDKD3D.EXE,docs/bsp.md:304 | docs/gameplay.md:1249,unlabelled,(d),address mention only
+0x0046a840,,MDKD3D.EXE,docs/gameplay.md:617,unlabelled,,address mention only
+0x0046aa73,,MDKD3D.EXE,docs/bsp.md:267,unlabelled,,address mention only
+0x0046ac4c,snowboard_update,MDKD3D.EXE,docs/gameplay.md:618 | docs/gameplay.md:666 | game/scripts/snowboard.gd:1,reconstructed label,,"contextual association, check scope"
+0x0046ae96,,MDKD3D.EXE,docs/bsp.md:267,unlabelled,,address mention only
+0x0046b711,,MDKD3D.EXE,docs/bsp.md:267,unlabelled,,address mention only
+0x0046be98,,MDKD3D.EXE,docs/gameplay.md:1008,unlabelled,,address mention only
+0x0046bf40,,MDKD3D.EXE,docs/gameplay.md:593,unlabelled,,address mention only
+0x0046c3e4,,MDKD3D.EXE,docs/engine.md:674,unlabelled,,address mention only
+0x0046c448,damp_collect_pickups,MDKD3D.EXE,tools/ghidra/names.txt:105 | docs/gameplay.md:212 | docs/sound.md:287 | game/scripts/script_runtime.gd:1732,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x0046c900,,MDKD3D.EXE,game/kurt/kurt.gd:937,unlabelled,,address mention only
+0x0046ca38,damp_move,MDKD3D.EXE,docs/gameplay.md:1067 | game/kurt/kurt.gd:1119,reconstructed label,,"contextual association, check scope"
+0x0046cb74,damp_collect_pickups,MDKD3D.EXE,docs/gameplay.md:2772,reconstructed label,,"contextual association, check scope"
+0x0046cce4,,MDKD3D.EXE,docs/gameplay.md:1605,unlabelled,,address mention only
+0x0046ccfc,,MDKD3D.EXE,docs/gameplay.md:2771,unlabelled,,address mention only
+0x0046cd85,,MDKD3D.EXE,docs/gameplay.md:2775,unlabelled,,address mention only
+0x0046ce07,,MDKD3D.EXE,docs/gameplay.md:2771,unlabelled,,address mention only
+0x0046ce78,,MDKD3D.EXE,docs/engine.md:700,unlabelled,,address mention only
+0x0046d098,,MDKD3D.EXE,game/kurt/inventory.gd:10,unlabelled,,address mention only
+0x0046d0c0,,MDKD3D.EXE,docs/gameplay.md:2776,unlabelled,,address mention only
+0x0046d1e8,,MDKD3D.EXE,docs/gameplay.md:2773,unlabelled,,address mention only
+0x0046d478,,MDKD3D.EXE,docs/engine.md:538,unlabelled,,address mention only
+0x0046d6b0,,MDKD3D.EXE,docs/gameplay.md:1574,unlabelled,,address mention only
+0x0046d718,,MDKD3D.EXE,docs/engine.md:536,unlabelled,,address mention only
+0x0046da0a,,MDK95.EXE,docs/formats.md:333,unlabelled,,address mention only
+0x0046da10,project_divide,MDKD3D.EXE,tools/ghidra/names.txt:132,reconstructed label,,ApplyNames func
+0x0046db50,set_projection,MDKD3D.EXE,tools/ghidra/names.txt:133,reconstructed label,,ApplyNames func
+0x0046dba0,,MDKD3D.EXE,docs/gameplay.md:578,unlabelled,,address mention only
+0x0046dcd4,,MDKD3D.EXE,docs/gameplay.md:1722,unlabelled,,address mention only
+0x0046dd38,mat3_mul_vec,MDKD3D.EXE,tools/ghidra/names.txt:150,reconstructed label,,ApplyNames func
+0x0046de70,,MDKD3D.EXE,docs/engine.md:1024,unlabelled,"(a, b, c, scale 1, t 0)",address mention only
+0x0046df5c,,MDKD3D.EXE,docs/engine.md:1127,unlabelled,"(bank obj+0x54, yaw obj+0x4c, obj position)",address mention only
+0x0046dfe8,,MDKD3D.EXE,docs/gameplay.md:333,unlabelled,,address mention only
+0x0046e170,,MDKD3D.EXE,docs/engine.md:175,unlabelled,,address mention only
+0x0046e1e8,project_point,MDKD3D.EXE,tools/ghidra/names.txt:131,reconstructed label,,ApplyNames func
+0x0046e940,software_ripple,MDK95.EXE,docs/formats.md:216,guessed,,"survey shorthand for prose, verify context"
+0x0046ec98,,MDKD3D.EXE,docs/sound.md:7,unlabelled,,address mention only
+0x0046ee28,,MDKD3D.EXE,docs/sound.md:173,unlabelled,,address mention only
+0x0046efcc,,MDKD3D.EXE,docs/sound.md:87,unlabelled,,address mention only
+0x0046f19c,,MDKD3D.EXE,docs/sound.md:87,unlabelled,,address mention only
+0x0046f408,,MDKD3D.EXE,docs/sound.md:7,unlabelled,,address mention only
+0x0046f440,time_ms,MDKD3D.EXE,tools/ghidra/names.txt:81,reconstructed label,,ApplyNames func
+0x0046f8a0,,MDKD3D.EXE,docs/gameplay.md:2116,unlabelled,,address mention only
+0x0046fa3c,,MDKD3D.EXE,docs/gameplay.md:458,unlabelled,,address mention only
+0x0046fae0,,MDKD3D.EXE,docs/gameplay.md:2277,unlabelled,,address mention only
+0x00470694,,MDKD3D.EXE,docs/formats.md:289,unlabelled,,address mention only
+0x0047070c,,MDKD3D.EXE,docs/gameplay.md:2234,unlabelled,,address mention only
+0x004709d8,set_palette_range,MDKD3D.EXE,tools/ghidra/names.txt:62,reconstructed label,,ApplyNames func
+0x00470a88,,MDKD3D.EXE,docs/gameplay.md:2757,unlabelled,,address mention only
+0x00470af8,,MDKD3D.EXE,docs/gameplay.md:2255,unlabelled,,address mention only
+0x00470dc0,,MDKD3D.EXE,docs/formats.md:290,unlabelled,,address mention only
+0x00471290,d3d_set_material,MDKD3D.EXE,docs/formats.md:205,reconstructed label,,"contextual association, check scope"
+0x00471908,,MDKD3D.EXE,docs/formats.md:254,unlabelled,,address mention only
+0x00471954,d3d_submit_triangle,MDKD3D.EXE,tools/ghidra/names.txt:149,reconstructed label,,ApplyNames func
+0x00471c20,,MDKD3D.EXE,docs/formats.md:206,unlabelled,,address mention only
+0x00471ea4,,MDKD3D.EXE,docs/formats.md:206,unlabelled,,address mention only
+0x004721b0,,MDKD3D.EXE,docs/formats.md:206,unlabelled,,address mention only
+0x00472420,,MDKD3D.EXE,docs/formats.md:206,unlabelled,,address mention only
+0x00474694,sky_setup,MDKD3D.EXE,tools/ghidra/names.txt:65,reconstructed label,,ApplyNames func
+0x00474894,set_palette,MDKD3D.EXE,tools/ghidra/names.txt:61,reconstructed label,,ApplyNames func
+0x00474978,,MDKD3D.EXE,docs/animated_textures.md:18,unlabelled,,address mention only
+0x004749c4,,MDKD3D.EXE,docs/engine.md:1250,unlabelled,,address mention only
+0x00474c9c,,MDKD3D.EXE,docs/animated_textures.md:29,unlabelled,,address mention only
+0x00475860,,MDKD3D.EXE,docs/formats.md:65,unlabelled,,address mention only
+0x00475b4c,sky_draw,MDKD3D.EXE,tools/ghidra/names.txt:66 | docs/formats.md:251 | docs/gameplay.md:1033 | game/level.gd:467,reconstructed label,,"ApplyNames func | contextual association, check scope"
+0x00475fe8,,MDKD3D.EXE,docs/gameplay.md:2488,unlabelled,,address mention only
+0x00476160,,MDKD3D.EXE,docs/gameplay.md:2499,unlabelled,,address mention only
+0x00476ff0,,MDKD3D.EXE,docs/gameplay.md:2269,unlabelled,,address mention only
+0x00477088,,MDKD3D.EXE,docs/gameplay.md:2267,unlabelled,,address mention only
+0x004771f8,,MDKD3D.EXE,docs/gameplay.md:2268,unlabelled,,address mention only
+0x00477228,,MDKD3D.EXE,docs/gameplay.md:2266,unlabelled,,address mention only
+0x00477238,,MDKD3D.EXE,docs/gameplay.md:2266,unlabelled,,address mention only
+0x00477248,,MDKD3D.EXE,docs/engine.md:925,unlabelled,,address mention only
+0x0047727c,,MDKD3D.EXE,docs/engine.md:925,unlabelled,,address mention only
+0x004772e8,,MDKD3D.EXE,docs/gameplay.md:2215,unlabelled,,address mention only
+0x0047730c,,MDKD3D.EXE,docs/gameplay.md:2208,unlabelled,,address mention only
+0x00477594,,MDKD3D.EXE,docs/gameplay.md:2256,unlabelled,,address mention only
+0x00477604,,MDKD3D.EXE,docs/engine.md:925,unlabelled,,address mention only
+0x004777f4,,MDKD3D.EXE,docs/gameplay.md:2213,unlabelled,,address mention only
+0x00477870,,MDKD3D.EXE,docs/engine.md:925,unlabelled,,address mention only
+0x004779b0,,MDKD3D.EXE,docs/engine.md:901,unlabelled,,address mention only
+0x004779e0,,MDKD3D.EXE,docs/engine.md:919,unlabelled,,address mention only
+0x00477ac4,,MDKD3D.EXE,docs/engine.md:920,unlabelled,,address mention only
+0x00477b44,,MDKD3D.EXE,docs/engine.md:924,unlabelled,,address mention only
+0x00477c34,,MDKD3D.EXE,docs/engine.md:927,unlabelled,,address mention only
+0x00477c84,,MDKD3D.EXE,docs/engine.md:926,unlabelled,,address mention only
+0x00477cf4,special_event,MDKD3D.EXE,docs/scripts/notes_part1.md:188 | tools/python/script_opcodes.json:3102 | docs/script_opcodes.md:139,reconstructed label,"(obj, n) | (obj, event)",opcode helper
+0x00477d94,,MDKD3D.EXE,docs/engine.md:902,unlabelled,,address mention only
+0x0047868c,,MDKD3D.EXE,docs/engine.md:59,unlabelled,,address mention only
+0x00478704,,MDKD3D.EXE,docs/engine.md:59,unlabelled,,address mention only
+0x004793c0,memset,MDKD3D.EXE,tools/ghidra/names.txt:5,reconstructed label,,ApplyNames func
+0x004794dd,rand,MDKD3D.EXE,docs/scripts/notes_part1.md:173 | docs/scripts/notes_part2.md:226 | docs/gameplay.md:1647 | game/stream/stream_tube.gd:29,reconstructed label,(),"contextual association, check scope"
+0x00479511,sprintf,MDKD3D.EXE,tools/ghidra/names.txt:4 | tools/python/script_opcodes.json:1679 | tools/python/script_opcodes.json:1730,reconstructed label,,ApplyNames func | opcode helper
+0x00479532,fclose,MDKD3D.EXE,tools/ghidra/names.txt:8,reconstructed label,,ApplyNames func
+0x004797c0,__CHP,MDKD3D.EXE,docs/scripts/notes_part2.md:227,reconstructed label,,
+0x004797c0,round,MDKD3D.EXE,docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:427 | tools/python/script_opcodes.json:663,reconstructed label,,opcode helper
+0x00479802,strstr,MDKD3D.EXE,docs/engine.md:1136,reconstructed label,,"contextual association, check scope"
+0x00479e26,qsort,MDKD3D.EXE,docs/formats.md:346,reconstructed label,,"contextual association, check scope"
+0x0047a2a6,fseek,MDKD3D.EXE,tools/ghidra/names.txt:7,reconstructed label,,ApplyNames func
+0x0047a40f,fread,MDKD3D.EXE,tools/ghidra/names.txt:6,reconstructed label,,ApplyNames func
+0x0047a770,software_mirror,MDK95.EXE,docs/formats.md:214,guessed,(m+1000),"survey shorthand for prose, verify context"
+0x00485b80,,MDKD3D.EXE,docs/gameplay.md:2265,unlabelled,,address mention only
+0x00485c60,,MDKD3D.EXE,docs/gameplay.md:2271,unlabelled,,address mention only
+0x00485c70,,MDKD3D.EXE,docs/gameplay.md:2270,unlabelled,,address mention only
+0x00485f10,rmPrepMovie,MDKD3D.EXE,docs/gameplay.md:2273,reconstructed label,"(file, x = −1, y = −1, track 0)","contextual association, check scope"
+0x00485fb0,,MDKD3D.EXE,docs/gameplay.md:2315,unlabelled,,address mention only
+0x004861b0,rmStepMovie,MDKD3D.EXE,docs/gameplay.md:2274,reconstructed label,,"contextual association, check scope"
+0x00486f50,,MDKD3D.EXE,docs/gameplay.md:2301,unlabelled,,address mention only
+0x004875f0,rmEndMovie,MDKD3D.EXE,docs/gameplay.md:2276,reconstructed label,,"contextual association, check scope"
+0x00488144,,MDKD3D.EXE,docs/gameplay.md:2302,unlabelled,,address mention only
+0x0048835e,,MDKD3D.EXE,docs/gameplay.md:2311,unlabelled,,address mention only
+0x00488609,,MDKD3D.EXE,docs/gameplay.md:2312,unlabelled,,address mention only
+0x0048a084,,MDKD3D.EXE,docs/gameplay.md:2312,unlabelled,,address mention only
+0x0048b1d8,,MDKD3D.EXE,docs/gameplay.md:2265,unlabelled,,address mention only
