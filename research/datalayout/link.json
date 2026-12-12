@@ -1,0 +1,435 @@
+{
+  "inputs": {
+    "a": {
+      "source": "char az[3]; char ap[3]={1};char *af(){return \"a\";}",
+      "segments": {
+        "_TEXT": [
+          12,
+          3
+        ],
+        "CONST": [
+          2,
+          5
+        ],
+        "CONST2": [
+          0,
+          5
+        ],
+        "_DATA": [
+          3,
+          5
+        ],
+        "_BSS": [
+          3,
+          5
+        ]
+      }
+    },
+    "b": {
+      "source": "double bd;double be=1;char bz[5]; char bp[5]={1};char *bf(){return \"bb\";}",
+      "segments": {
+        "_TEXT": [
+          12,
+          3
+        ],
+        "CONST": [
+          3,
+          5
+        ],
+        "CONST2": [
+          0,
+          5
+        ],
+        "_DATA": [
+          13,
+          3
+        ],
+        "_BSS": [
+          13,
+          3
+        ]
+      }
+    },
+    "c": {
+      "source": "char cz[7]; char cp[7]={1};char *cf(){return \"ccc\";}",
+      "segments": {
+        "_TEXT": [
+          12,
+          3
+        ],
+        "CONST": [
+          4,
+          5
+        ],
+        "CONST2": [
+          0,
+          5
+        ],
+        "_DATA": [
+          7,
+          5
+        ],
+        "_BSS": [
+          7,
+          5
+        ]
+      }
+    }
+  },
+  "links": [
+    {
+      "order": "abc",
+      "args": [
+        "format",
+        "windows",
+        "nt",
+        "option",
+        "nodefaultlibs,quiet,map=abc.map,start=af_",
+        "name",
+        "abc.exe",
+        "file",
+        "a.obj,b.obj,c.obj"
+      ],
+      "segments": {
+        "_TEXT": [
+          4198400,
+          44
+        ],
+        "CONST": [
+          4202496,
+          12
+        ],
+        "CONST2": [
+          4202508,
+          0
+        ],
+        "_DATA": [
+          4202512,
+          39
+        ],
+        "_BSS": [
+          4202560,
+          39
+        ]
+      },
+      "relative_offsets": {
+        "_TEXT": [
+          0,
+          16,
+          32
+        ],
+        "CONST": [
+          0,
+          4,
+          8
+        ],
+        "CONST2": [],
+        "_DATA": [
+          0,
+          16,
+          32
+        ],
+        "_BSS": [
+          0,
+          16,
+          32
+        ]
+      }
+    },
+    {
+      "order": "acb",
+      "args": [
+        "format",
+        "windows",
+        "nt",
+        "option",
+        "nodefaultlibs,quiet,map=acb.map,start=af_",
+        "name",
+        "acb.exe",
+        "file",
+        "a.obj,c.obj,b.obj"
+      ],
+      "segments": {
+        "_TEXT": [
+          4198400,
+          44
+        ],
+        "CONST": [
+          4202496,
+          11
+        ],
+        "CONST2": [
+          4202508,
+          0
+        ],
+        "_DATA": [
+          4202512,
+          29
+        ],
+        "_BSS": [
+          4202544,
+          29
+        ]
+      },
+      "relative_offsets": {
+        "_TEXT": [
+          0,
+          16,
+          32
+        ],
+        "CONST": [
+          0,
+          4,
+          8
+        ],
+        "CONST2": [],
+        "_DATA": [
+          0,
+          4,
+          16
+        ],
+        "_BSS": [
+          0,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "order": "bac",
+      "args": [
+        "format",
+        "windows",
+        "nt",
+        "option",
+        "nodefaultlibs,quiet,map=bac.map,start=af_",
+        "name",
+        "bac.exe",
+        "file",
+        "b.obj,a.obj,c.obj"
+      ],
+      "segments": {
+        "_TEXT": [
+          4198400,
+          44
+        ],
+        "CONST": [
+          4202496,
+          12
+        ],
+        "CONST2": [
+          4202508,
+          0
+        ],
+        "_DATA": [
+          4202512,
+          27
+        ],
+        "_BSS": [
+          4202544,
+          27
+        ]
+      },
+      "relative_offsets": {
+        "_TEXT": [
+          0,
+          16,
+          32
+        ],
+        "CONST": [
+          0,
+          4,
+          8
+        ],
+        "CONST2": [],
+        "_DATA": [
+          0,
+          16,
+          20
+        ],
+        "_BSS": [
+          0,
+          16,
+          20
+        ]
+      }
+    },
+    {
+      "order": "bca",
+      "args": [
+        "format",
+        "windows",
+        "nt",
+        "option",
+        "nodefaultlibs,quiet,map=bca.map,start=af_",
+        "name",
+        "bca.exe",
+        "file",
+        "b.obj,c.obj,a.obj"
+      ],
+      "segments": {
+        "_TEXT": [
+          4198400,
+          44
+        ],
+        "CONST": [
+          4202496,
+          10
+        ],
+        "CONST2": [
+          4202508,
+          0
+        ],
+        "_DATA": [
+          4202512,
+          27
+        ],
+        "_BSS": [
+          4202544,
+          27
+        ]
+      },
+      "relative_offsets": {
+        "_TEXT": [
+          0,
+          16,
+          32
+        ],
+        "CONST": [
+          0,
+          4,
+          8
+        ],
+        "CONST2": [],
+        "_DATA": [
+          0,
+          16,
+          24
+        ],
+        "_BSS": [
+          0,
+          16,
+          24
+        ]
+      }
+    },
+    {
+      "order": "cab",
+      "args": [
+        "format",
+        "windows",
+        "nt",
+        "option",
+        "nodefaultlibs,quiet,map=cab.map,start=af_",
+        "name",
+        "cab.exe",
+        "file",
+        "c.obj,a.obj,b.obj"
+      ],
+      "segments": {
+        "_TEXT": [
+          4198400,
+          44
+        ],
+        "CONST": [
+          4202496,
+          11
+        ],
+        "CONST2": [
+          4202508,
+          0
+        ],
+        "_DATA": [
+          4202512,
+          29
+        ],
+        "_BSS": [
+          4202544,
+          29
+        ]
+      },
+      "relative_offsets": {
+        "_TEXT": [
+          0,
+          16,
+          32
+        ],
+        "CONST": [
+          0,
+          4,
+          8
+        ],
+        "CONST2": [],
+        "_DATA": [
+          0,
+          8,
+          16
+        ],
+        "_BSS": [
+          0,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "order": "cba",
+      "args": [
+        "format",
+        "windows",
+        "nt",
+        "option",
+        "nodefaultlibs,quiet,map=cba.map,start=af_",
+        "name",
+        "cba.exe",
+        "file",
+        "c.obj,b.obj,a.obj"
+      ],
+      "segments": {
+        "_TEXT": [
+          4198400,
+          44
+        ],
+        "CONST": [
+          4202496,
+          10
+        ],
+        "CONST2": [
+          4202508,
+          0
+        ],
+        "_DATA": [
+          4202512,
+          35
+        ],
+        "_BSS": [
+          4202560,
+          35
+        ]
+      },
+      "relative_offsets": {
+        "_TEXT": [
+          0,
+          16,
+          32
+        ],
+        "CONST": [
+          0,
+          4,
+          8
+        ],
+        "CONST2": [],
+        "_DATA": [
+          0,
+          16,
+          32
+        ],
+        "_BSS": [
+          0,
+          16,
+          32
+        ]
+      }
+    }
+  ]
+}

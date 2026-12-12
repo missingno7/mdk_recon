@@ -1,0 +1,2882 @@
+{
+  "palloc/abortcon": {
+    "source_sha256": "bbddcbce33a8e07cffb8f4803f0952517bb03d411b9536102da3808988a38dc2",
+    "bases": {
+      "CONST": 4796836,
+      "_DATA": 4784220,
+      "_BSS": 5061168
+    },
+    "segments": {
+      "_BSS": {
+        "size": 4,
+        "items": [
+          {
+            "name": "selection",
+            "size": 4,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 0,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4209820,
+            4209859,
+            4209955,
+            4210375,
+            4210382,
+            4210405,
+            4210412,
+            4210424,
+            4210519,
+            4210534,
+            4210719
+          ]
+        },
+        "inverse_witness": [
+          "selection"
+        ]
+      },
+      "_DATA": {
+        "size": 4,
+        "items": [
+          {
+            "name": "saved_palette",
+            "size": 4,
+            "align": 4,
+            "kind": "data",
+            "local": false,
+            "index": 1,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4210011,
+            4210044,
+            4210081,
+            4210094
+          ]
+        },
+        "inverse_witness": [
+          "saved_palette"
+        ],
+        "bytes_equal": true
+      },
+      "CONST": {
+        "size": 55,
+        "items": [
+          {
+            "name": "..\\mdksrc\\main\\abortcon.c",
+            "kind": "string",
+            "init": false,
+            "size": 26,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "sl",
+            "kind": "string",
+            "init": false,
+            "size": 3,
+            "align": 4,
+            "offset": 28
+          },
+          {
+            "name": "ABORT1",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 32
+          },
+          {
+            "name": "ABORT2",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 40
+          },
+          {
+            "name": "ABORT3",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 48
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4209949,
+            4210076
+          ],
+          "28": [
+            4209986
+          ],
+          "32": [
+            4210640
+          ],
+          "40": [
+            4210652
+          ],
+          "48": [
+            4210664
+          ]
+        },
+        "inverse_witness": [
+          "..\\mdksrc\\main\\abortcon.c",
+          "sl",
+          "ABORT1",
+          "ABORT2",
+          "ABORT3"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "draw_abort_item_",
+      "abort_init_",
+      "abort_restore_",
+      "abort_cancel_",
+      "abort_confirm_",
+      "abort_control_"
+    ],
+    "excluded": [],
+    "fields": 21,
+    "disagreements": 0
+  },
+  "palloc/allocenm": {
+    "source_sha256": "8355cfdccbf845dbcd5bc2861a0da62f04b3eea16b1d6e2d2062557f2ada081c",
+    "bases": {
+      "CONST": 4796892,
+      "_DATA": 4784224
+    },
+    "segments": {
+      "_DATA": {
+        "size": 144,
+        "items": [
+          {
+            "name": "tripnts",
+            "size": 144,
+            "align": 4,
+            "kind": "data",
+            "local": true,
+            "index": 0,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4211426
+          ],
+          "4": [
+            4211436
+          ],
+          "8": [
+            4211450
+          ]
+        },
+        "inverse_witness": [
+          "tripnts"
+        ],
+        "bytes_equal": true
+      },
+      "CONST": {
+        "size": 96,
+        "items": [
+          {
+            "name": "..\\mdksrc\\share\\allocenm.c",
+            "kind": "string",
+            "init": false,
+            "size": 27,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "cen",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 28
+          },
+          {
+            "name": "cob",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 32
+          },
+          {
+            "name": "cpnt",
+            "kind": "string",
+            "init": false,
+            "size": 5,
+            "align": 4,
+            "offset": 36
+          },
+          {
+            "name": "fp0",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.5,
+            "align": 8,
+            "offset": 48
+          },
+          {
+            "name": "Failed to resolve overlay alien %s",
+            "kind": "string",
+            "init": false,
+            "size": 35,
+            "align": 4,
+            "offset": 56
+          },
+          {
+            "name": "cvt",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 92
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4210868,
+            4210880,
+            4211100,
+            4211162,
+            4211304,
+            4211608,
+            4211658,
+            4211762,
+            4211960,
+            4211990,
+            4212008
+          ],
+          "28": [
+            4211105,
+            4211613
+          ],
+          "32": [
+            4211174,
+            4211666
+          ],
+          "48": [
+            4211249,
+            4211362,
+            4211384,
+            4211405
+          ],
+          "36": [
+            4211316
+          ],
+          "92": [
+            4211772
+          ],
+          "56": [
+            4211885
+          ]
+        },
+        "inverse_witness": [
+          "..\\mdksrc\\share\\allocenm.c",
+          "cen",
+          "cob",
+          "cpnt",
+          "fp0",
+          "Failed to resolve overlay alien %s",
+          "cvt"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "free_enemy_",
+      "alloc_enemy_",
+      "arena_resolve_model_",
+      "make_blit_enemy_clone_",
+      "make_enemy_clone_",
+      "free_enemy_clone_"
+    ],
+    "excluded": [],
+    "fields": 25,
+    "disagreements": 0
+  },
+  "palloc/chunks": {
+    "source_sha256": "b42e5dea1756af18435e4dc6a0b6690e7fbbc58e2b4359b03a1a7e2d7bed629f",
+    "bases": {
+      "CONST": 4796988,
+      "_DATA": 4784376,
+      "_BSS": 5061200,
+      "_TEXT": 4213504
+    },
+    "segments": {
+      "_BSS": {
+        "size": 5046,
+        "items": [
+          {
+            "name": "bubuv",
+            "size": 128,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 16,
+            "offset": 0
+          },
+          {
+            "name": "blitmat",
+            "size": 448,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 21,
+            "offset": 128
+          },
+          {
+            "name": "blituv",
+            "size": 2048,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 15,
+            "offset": 576
+          },
+          {
+            "name": "slimemat",
+            "size": 280,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 18,
+            "offset": 2624
+          },
+          {
+            "name": "slimeuv",
+            "size": 1280,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 14,
+            "offset": 2904
+          },
+          {
+            "name": "trailmat",
+            "size": 56,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 20,
+            "offset": 4184
+          },
+          {
+            "name": "bubdim",
+            "size": 24,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 10,
+            "offset": 4240
+          },
+          {
+            "name": "trailuv",
+            "size": 128,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 17,
+            "offset": 4264
+          },
+          {
+            "name": "bubmat",
+            "size": 112,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 19,
+            "offset": 4392
+          },
+          {
+            "name": "bubble",
+            "size": 8,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 9,
+            "offset": 4504
+          },
+          {
+            "name": "slimedim",
+            "size": 60,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 8,
+            "offset": 4512
+          },
+          {
+            "name": "slime",
+            "size": 20,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 7,
+            "offset": 4572
+          },
+          {
+            "name": "trailanim",
+            "size": 4,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 5,
+            "offset": 4592
+          },
+          {
+            "name": "traildim",
+            "size": 12,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 6,
+            "offset": 4596
+          },
+          {
+            "name": "nblits",
+            "size": 4,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 22,
+            "offset": 4608
+          },
+          {
+            "name": "wmibtex",
+            "size": 4,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 11,
+            "offset": 4612
+          },
+          {
+            "name": "chunks",
+            "size": 4,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 4,
+            "offset": 4616
+          },
+          {
+            "name": "unusedchunks",
+            "size": 426,
+            "align": 1,
+            "kind": "bss",
+            "local": false,
+            "index": 12,
+            "offset": 4620
+          }
+        ],
+        "pe_sites_by_offset": {
+          "4612": [
+            4213639,
+            4213647
+          ],
+          "4620": [
+            4213683,
+            4213693,
+            4213704,
+            4215126,
+            4215138,
+            4215437,
+            4215448,
+            4215455
+          ],
+          "4492": [
+            4213698,
+            4213877
+          ],
+          "4624": [
+            4213717
+          ],
+          "4508": [
+            4213722,
+            4213882
+          ],
+          "4600": [
+            4213732,
+            4214420
+          ],
+          "4596": [
+            4213737,
+            4214438
+          ],
+          "4616": [
+            4213742
+          ],
+          "4516": [
+            4213757,
+            4214430
+          ],
+          "4576": [
+            4213762,
+            4214486
+          ],
+          "4528": [
+            4213777
+          ],
+          "4580": [
+            4213782
+          ],
+          "4540": [
+            4213797
+          ],
+          "4584": [
+            4213802
+          ],
+          "4552": [
+            4213817
+          ],
+          "4588": [
+            4213822
+          ],
+          "4564": [
+            4213837
+          ],
+          "4592": [
+            4213842
+          ],
+          "4480": [
+            4213857,
+            4214538
+          ],
+          "4504": [
+            4213862,
+            4214562
+          ],
+          "3720": [
+            4214425,
+            4215016
+          ],
+          "4512": [
+            4214444,
+            4214680,
+            4214686,
+            4214725,
+            4214734,
+            4214756,
+            4214790,
+            4214962,
+            4214985
+          ],
+          "3904": [
+            4214449
+          ],
+          "3328": [
+            4214461,
+            4214850
+          ],
+          "0": [
+            4214466
+          ],
+          "3608": [
+            4214528,
+            4214915
+          ],
+          "3776": [
+            4214533
+          ],
+          "1280": [
+            4214703,
+            4214750
+          ],
+          "4032": [
+            4214713,
+            4214781,
+            4215059
+          ],
+          "4052": [
+            4214762
+          ],
+          "3756": [
+            4214822,
+            4215036,
+            4215049
+          ],
+          "3364": [
+            4214842,
+            4214870
+          ],
+          "3308": [
+            4214886
+          ],
+          "3644": [
+            4214907,
+            4214935
+          ],
+          "3588": [
+            4214951
+          ],
+          "4068": [
+            4214976,
+            4215082
+          ],
+          "4012": [
+            4214997
+          ]
+        }
+      },
+      "_DATA": {
+        "size": 4,
+        "items": [
+          {
+            "name": "processing_chunk",
+            "size": 4,
+            "align": 4,
+            "kind": "data",
+            "local": false,
+            "index": 13,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4215108,
+            4215132,
+            4215176,
+            4215198,
+            4215240,
+            4215312,
+            4215327,
+            4215337
+          ]
+        },
+        "inverse_witness": [
+          "processing_chunk"
+        ],
+        "bytes_equal": true
+      },
+      "_TEXT": {
+        "size": 48,
+        "items": [
+          {
+            "name": "tetrahedron",
+            "size": 48,
+            "align": 4,
+            "kind": "const",
+            "local": true,
+            "index": 23,
+            "offset": 0
+          }
+        ],
+        "bytes_equal": true
+      },
+      "CONST": {
+        "size": 176,
+        "items": [
+          {
+            "name": "WMIBTEX",
+            "kind": "string",
+            "init": false,
+            "size": 8,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "TRAIL",
+            "kind": "string",
+            "init": false,
+            "size": 6,
+            "align": 4,
+            "offset": 8
+          },
+          {
+            "name": "SL_BIG",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 16
+          },
+          {
+            "name": "SL_MED",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 24
+          },
+          {
+            "name": "SL_SMA",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 32
+          },
+          {
+            "name": "SB_MED",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 40
+          },
+          {
+            "name": "SB_SMA",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 48
+          },
+          {
+            "name": "BUBB",
+            "kind": "string",
+            "init": false,
+            "size": 5,
+            "align": 4,
+            "offset": 56
+          },
+          {
+            "name": "BUBB_POP",
+            "kind": "string",
+            "init": false,
+            "size": 9,
+            "align": 4,
+            "offset": 64
+          },
+          {
+            "name": "..\\mdksrc\\main\\chunks.c",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 76
+          },
+          {
+            "name": "CHUNK blit",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 100
+          },
+          {
+            "name": "fp0",
+            "kind": "fp",
+            "size": 8,
+            "value": 3.0517578125e-05,
+            "align": 8,
+            "offset": 112
+          },
+          {
+            "name": "fp1",
+            "kind": "fp",
+            "size": 8,
+            "value": 2e-05,
+            "align": 8,
+            "offset": 120
+          },
+          {
+            "name": "fp2",
+            "kind": "fp",
+            "size": 8,
+            "value": -0.5,
+            "align": 8,
+            "offset": 128
+          },
+          {
+            "name": "fp3",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.5,
+            "align": 8,
+            "offset": 136
+          },
+          {
+            "name": "fp4",
+            "kind": "fp",
+            "size": 8,
+            "value": 6.103515625e-05,
+            "align": 8,
+            "offset": 144
+          },
+          {
+            "name": "fp5",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.0008544921875,
+            "align": 8,
+            "offset": 152
+          },
+          {
+            "name": "fp6",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.333333,
+            "align": 8,
+            "offset": 160
+          },
+          {
+            "name": "fp7",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.0008544921875,
+            "align": 8,
+            "offset": 168
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4213711
+          ],
+          "8": [
+            4213747
+          ],
+          "16": [
+            4213767
+          ],
+          "24": [
+            4213787
+          ],
+          "32": [
+            4213807
+          ],
+          "40": [
+            4213827
+          ],
+          "48": [
+            4213847
+          ],
+          "56": [
+            4213867
+          ],
+          "64": [
+            4213887
+          ],
+          "76": [
+            4214076,
+            4214836,
+            4214920,
+            4215026,
+            4215071,
+            4215488
+          ],
+          "100": [
+            4214081
+          ],
+          "112": [
+            4215540,
+            4216088
+          ],
+          "120": [
+            4215623,
+            4215675,
+            4215718
+          ],
+          "128": [
+            4215754
+          ],
+          "136": [
+            4215769
+          ],
+          "144": [
+            4216033,
+            4216060,
+            4216116,
+            4216144,
+            4216175
+          ],
+          "152": [
+            4216215,
+            4216243,
+            4216271
+          ],
+          "160": [
+            4216465
+          ],
+          "168": [
+            4216957,
+            4216994,
+            4217025
+          ]
+        },
+        "inverse_witness": [
+          "WMIBTEX",
+          "TRAIL",
+          "SL_BIG",
+          "SL_MED",
+          "SL_SMA",
+          "SB_MED",
+          "SB_SMA",
+          "BUBB",
+          "BUBB_POP",
+          "..\\mdksrc\\main\\chunks.c",
+          "CHUNK blit",
+          "fp0",
+          "fp1",
+          "fp2",
+          "fp3",
+          "fp4",
+          "fp5",
+          "fp6",
+          "fp7"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "CHUNK_FindBitmap_",
+      "CHUNK_Init_",
+      "CHUNK_BuildBlit_",
+      "CHUNK_InitBlits_",
+      "CHUNK_UnInit_",
+      "CHUNK_GetNewChunk_",
+      "CHUNK_ReleaseChunk_",
+      "CHUNK_Setup_"
+    ],
+    "excluded": [
+      [
+        "CHUNK_GetBlit_",
+        "extent",
+        196,
+        200
+      ],
+      [
+        "CHUNK_CreateTriangle_",
+        "extent",
+        689,
+        692
+      ]
+    ],
+    "fields": 103,
+    "disagreements": 48
+  },
+  "pmem/mdkfopen": {
+    "source_sha256": "31635a7fede28aa1ef8f10ade365b45f710bd60cb0f07c87d893ccc5a058919b",
+    "bases": {
+      "CONST": 4803012
+    },
+    "segments": {
+      "CONST": {
+        "size": 72,
+        "items": [
+          {
+            "name": "SAVES\\",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "SCRATCH\\",
+            "kind": "string",
+            "init": false,
+            "size": 9,
+            "align": 4,
+            "offset": 8
+          },
+          {
+            "name": "rb",
+            "kind": "string",
+            "init": false,
+            "size": 3,
+            "align": 4,
+            "offset": 20
+          },
+          {
+            "name": "wb",
+            "kind": "string",
+            "init": false,
+            "size": 3,
+            "align": 4,
+            "offset": 24
+          },
+          {
+            "name": "..\\mdksrc\\main\\mdkfopen.c",
+            "kind": "string",
+            "init": false,
+            "size": 26,
+            "align": 4,
+            "offset": 28
+          },
+          {
+            "name": "copybuff",
+            "kind": "string",
+            "init": false,
+            "size": 9,
+            "align": 4,
+            "offset": 56
+          },
+          {
+            "name": "*.*",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 68
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4339187
+          ],
+          "8": [
+            4339488,
+            4341588,
+            4341870,
+            4341898
+          ],
+          "20": [
+            4339923,
+            4340485,
+            4340535,
+            4341384
+          ],
+          "24": [
+            4339944
+          ],
+          "28": [
+            4339995,
+            4340160
+          ],
+          "56": [
+            4340012
+          ],
+          "68": [
+            4341647
+          ]
+        },
+        "inverse_witness": [
+          "SAVES\\",
+          "SCRATCH\\",
+          "rb",
+          "wb",
+          "..\\mdksrc\\main\\mdkfopen.c",
+          "copybuff",
+          "*.*"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "SavePath_",
+      "SplitName_",
+      "ScratchPath_",
+      "DataPath_",
+      "HardDiskPath_",
+      "CopyFileData_",
+      "SameFile_",
+      "OpenData_",
+      "FindData_",
+      "OpenHardDisk_",
+      "OpenDirect_",
+      "OpenScratch_",
+      "OpenNamedScratch_",
+      "file_open_",
+      "CacheData_",
+      "CacheNamedData_",
+      "ClearScratch_"
+    ],
+    "excluded": [],
+    "fields": 14,
+    "disagreements": 0
+  },
+  "pmem/mdkinit": {
+    "source_sha256": "771dbbb6e1ba859b588071201600965fc528e9d64509837220e63c1b909c32be",
+    "bases": {
+      "CONST": 4803084
+    },
+    "segments": {
+      "CONST": {
+        "size": 382,
+        "items": [
+          {
+            "name": "OOT_L%dA",
+            "kind": "string",
+            "init": false,
+            "size": 9,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "OOT_L%d",
+            "kind": "string",
+            "init": false,
+            "size": 8,
+            "align": 4,
+            "offset": 12
+          },
+          {
+            "name": "LOAD_CPY",
+            "kind": "string",
+            "init": false,
+            "size": 9,
+            "align": 4,
+            "offset": 20
+          },
+          {
+            "name": "%s\\LEVEL%d\\LEVEL%dO.MTO",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 32
+          },
+          {
+            "name": "TLEVEL.MTO",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 56
+          },
+          {
+            "name": "%s\\LEVEL%d\\LEVEL%dO.SNI",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 68
+          },
+          {
+            "name": "TLEVEL.SNO",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 92
+          },
+          {
+            "name": "%s\\LEVEL%d\\LEVEL%dS.MTI",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 104
+          },
+          {
+            "name": "TLEVEL.MTI",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 128
+          },
+          {
+            "name": "%s\\LEVEL%d\\LEVEL%d.CMI",
+            "kind": "string",
+            "init": false,
+            "size": 23,
+            "align": 4,
+            "offset": 140
+          },
+          {
+            "name": "TLEVEL.CMI",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 164
+          },
+          {
+            "name": "%s\\LEVEL%d\\LEVEL%d.DTI",
+            "kind": "string",
+            "init": false,
+            "size": 23,
+            "align": 4,
+            "offset": 176
+          },
+          {
+            "name": "TLEVEL.DTI",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 200
+          },
+          {
+            "name": "%s\\LEVEL%d\\LEVEL%dS.SNI",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 212
+          },
+          {
+            "name": "TLEVEL.SNI",
+            "kind": "string",
+            "init": false,
+            "size": 11,
+            "align": 4,
+            "offset": 236
+          },
+          {
+            "name": "FALL3D\\FALL3D_%d.MTI",
+            "kind": "string",
+            "init": false,
+            "size": 21,
+            "align": 4,
+            "offset": 248
+          },
+          {
+            "name": "FALL3D\\FALL3D.SNI",
+            "kind": "string",
+            "init": false,
+            "size": 18,
+            "align": 4,
+            "offset": 272
+          },
+          {
+            "name": "FALL3D\\FALL3D.BNI",
+            "kind": "string",
+            "init": false,
+            "size": 18,
+            "align": 4,
+            "offset": 292
+          },
+          {
+            "name": "%s\\TRAVERSE.SNI",
+            "kind": "string",
+            "init": false,
+            "size": 16,
+            "align": 4,
+            "offset": 312
+          },
+          {
+            "name": "%s\\TRAVSPRT.BNI",
+            "kind": "string",
+            "init": false,
+            "size": 16,
+            "align": 4,
+            "offset": 328
+          },
+          {
+            "name": "STREAM\\STREAM.BNI",
+            "kind": "string",
+            "init": false,
+            "size": 18,
+            "align": 4,
+            "offset": 344
+          },
+          {
+            "name": "STREAM\\STREAM.MTI",
+            "kind": "string",
+            "init": false,
+            "size": 18,
+            "align": 4,
+            "offset": 364
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4342069
+          ],
+          "12": [
+            4342128
+          ],
+          "20": [
+            4342392
+          ],
+          "32": [
+            4342449
+          ],
+          "56": [
+            4342471
+          ],
+          "68": [
+            4342505
+          ],
+          "92": [
+            4342519
+          ],
+          "104": [
+            4342578
+          ],
+          "128": [
+            4342592
+          ],
+          "140": [
+            4342632
+          ],
+          "164": [
+            4342641
+          ],
+          "176": [
+            4342685
+          ],
+          "200": [
+            4342699
+          ],
+          "212": [
+            4342739
+          ],
+          "236": [
+            4342753
+          ],
+          "248": [
+            4342799
+          ],
+          "272": [
+            4342844
+          ],
+          "292": [
+            4342869
+          ],
+          "312": [
+            4342896
+          ],
+          "328": [
+            4342942
+          ],
+          "344": [
+            4342987
+          ],
+          "364": [
+            4343012
+          ]
+        },
+        "inverse_witness": [
+          "OOT_L%dA",
+          "OOT_L%d",
+          "LOAD_CPY",
+          "%s\\LEVEL%d\\LEVEL%dO.MTO",
+          "TLEVEL.MTO",
+          "%s\\LEVEL%d\\LEVEL%dO.SNI",
+          "TLEVEL.SNO",
+          "%s\\LEVEL%d\\LEVEL%dS.MTI",
+          "TLEVEL.MTI",
+          "%s\\LEVEL%d\\LEVEL%d.CMI",
+          "TLEVEL.CMI",
+          "%s\\LEVEL%d\\LEVEL%d.DTI",
+          "TLEVEL.DTI",
+          "%s\\LEVEL%d\\LEVEL%dS.SNI",
+          "TLEVEL.SNI",
+          "FALL3D\\FALL3D_%d.MTI",
+          "FALL3D\\FALL3D.SNI",
+          "FALL3D\\FALL3D.BNI",
+          "%s\\TRAVERSE.SNI",
+          "%s\\TRAVSPRT.BNI",
+          "STREAM\\STREAM.BNI",
+          "STREAM\\STREAM.MTI"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "MDK_StartGame_",
+      "MDK_UpdateGameTimer_",
+      "MDK_SetupGame_",
+      "MDK_SetupLevel_"
+    ],
+    "excluded": [],
+    "fields": 22,
+    "disagreements": 0
+  },
+  "pmem/mem": {
+    "source_sha256": "8af913390b74f308e87cb4e53295e48fec988b8a16ac6f34f23e8be313de26ad",
+    "bases": {
+      "CONST": 4803468,
+      "_DATA": 4788612,
+      "_BSS": 5762120
+    },
+    "segments": {
+      "_BSS": {
+        "size": 68,
+        "items": [
+          {
+            "name": "heap",
+            "size": 68,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 3,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "36": [
+            4343639,
+            4343835,
+            4343900,
+            4344058,
+            4345744,
+            4345816
+          ],
+          "28": [
+            4343764,
+            4343829,
+            4344783,
+            4345159
+          ],
+          "32": [
+            4343775
+          ],
+          "20": [
+            4343781,
+            4344149,
+            4344612,
+            4344631,
+            4344988,
+            4345007
+          ],
+          "24": [
+            4343787,
+            4344181,
+            4344624,
+            4344647,
+            4345000,
+            4345023
+          ],
+          "4": [
+            4343793,
+            4344213,
+            4344656,
+            4344678,
+            4345032,
+            4345054
+          ],
+          "16": [
+            4343799,
+            4344245,
+            4344668,
+            4344694,
+            4345044,
+            4345070
+          ],
+          "0": [
+            4343805,
+            4344277,
+            4344703,
+            4344710,
+            4345079,
+            4345086
+          ],
+          "8": [
+            4343811,
+            4344340,
+            4344618,
+            4344637,
+            4344994,
+            4345013,
+            4345400,
+            4345424
+          ],
+          "12": [
+            4343817,
+            4344308,
+            4344662,
+            4344684,
+            4345038,
+            4345060,
+            4345406,
+            4345438
+          ],
+          "40": [
+            4343841,
+            4344794,
+            4344812,
+            4345170,
+            4345188
+          ]
+        },
+        "inverse_witness": [
+          "heap"
+        ]
+      },
+      "_DATA": {
+        "size": 12,
+        "items": [
+          {
+            "name": "initialized",
+            "size": 4,
+            "align": 4,
+            "kind": "data",
+            "local": false,
+            "index": 0,
+            "offset": 0
+          },
+          {
+            "name": "options",
+            "size": 4,
+            "align": 4,
+            "kind": "data",
+            "local": false,
+            "index": 1,
+            "offset": 4
+          },
+          {
+            "name": "guard",
+            "size": 4,
+            "align": 4,
+            "kind": "data",
+            "local": false,
+            "index": 2,
+            "offset": 8
+          }
+        ],
+        "pe_sites_by_offset": {
+          "4": [
+            4343143,
+            4343152,
+            4343473,
+            4343503,
+            4343596,
+            4343630,
+            4343769,
+            4343891,
+            4343925,
+            4344049,
+            4344600,
+            4344716,
+            4344806,
+            4344976,
+            4345092,
+            4345182,
+            4345335,
+            4345344,
+            4345736
+          ],
+          "8": [
+            4343181,
+            4343283,
+            4343323,
+            4343423,
+            4344831,
+            4344866,
+            4345207,
+            4345242
+          ],
+          "0": [
+            4343745,
+            4343823,
+            4344576,
+            4344952,
+            4345322
+          ]
+        },
+        "inverse_witness": [
+          "initialized",
+          "options",
+          "guard"
+        ],
+        "bytes_equal": true
+      },
+      "CONST": {
+        "size": 650,
+        "items": [
+          {
+            "name": "0123456789ABCDEF",
+            "kind": "string",
+            "init": true,
+            "size": 17,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "Crpt strt pkt sz/ad %lu/%lX",
+            "kind": "string",
+            "init": false,
+            "size": 28,
+            "align": 4,
+            "offset": 20
+          },
+          {
+            "name": "  from %s line %d",
+            "kind": "string",
+            "init": false,
+            "size": 18,
+            "align": 4,
+            "offset": 48
+          },
+          {
+            "name": "Crpt end pkt sz/ad %lu/%lX",
+            "kind": "string",
+            "init": false,
+            "size": 27,
+            "align": 4,
+            "offset": 68
+          },
+          {
+            "name": "MemVfy: Bad magic %lX",
+            "kind": "string",
+            "init": false,
+            "size": 22,
+            "align": 4,
+            "offset": 96
+          },
+          {
+            "name": "No memory for %s - exiting",
+            "kind": "string",
+            "init": false,
+            "size": 27,
+            "align": 4,
+            "offset": 120
+          },
+          {
+            "name": "MemInit: Multiple calls to initialization",
+            "kind": "string",
+            "init": false,
+            "size": 42,
+            "align": 4,
+            "offset": 148
+          },
+          {
+            "name": "Unfreed memory found...\n",
+            "kind": "string",
+            "init": false,
+            "size": 25,
+            "align": 4,
+            "offset": 192
+          },
+          {
+            "name": "Memory block size %lu at %lX\n",
+            "kind": "string",
+            "init": false,
+            "size": 30,
+            "align": 4,
+            "offset": 220
+          },
+          {
+            "name": "  from MemAlloc in %s at line %d\n",
+            "kind": "string",
+            "init": false,
+            "size": 34,
+            "align": 4,
+            "offset": 252
+          },
+          {
+            "name": "  Total # of allocations  : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 288
+          },
+          {
+            "name": "  Max simultaneous allocs : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 324
+          },
+          {
+            "name": "  Total allocated bytes   : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 360
+          },
+          {
+            "name": "  Max simultaneous bytes  : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 396
+          },
+          {
+            "name": "  Largest allocation      : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 432
+          },
+          {
+            "name": "  Current allocated bytes : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 468
+          },
+          {
+            "name": "  Current allocs          : %8lu",
+            "kind": "string",
+            "init": false,
+            "size": 33,
+            "align": 4,
+            "offset": 504
+          },
+          {
+            "name": "Level",
+            "kind": "string",
+            "init": false,
+            "size": 6,
+            "align": 4,
+            "offset": 540
+          },
+          {
+            "name": "Mem",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 548
+          },
+          {
+            "name": "?",
+            "kind": "string",
+            "init": false,
+            "size": 2,
+            "align": 4,
+            "offset": 552
+          },
+          {
+            "name": "%8d from %s line %d : %s",
+            "kind": "string",
+            "init": false,
+            "size": 25,
+            "align": 4,
+            "offset": 556
+          },
+          {
+            "name": "No memory for %s (%ld bytes)(%s:%d)",
+            "kind": "string",
+            "init": false,
+            "size": 36,
+            "align": 4,
+            "offset": 584
+          },
+          {
+            "name": "wt",
+            "kind": "string",
+            "init": false,
+            "size": 3,
+            "align": 4,
+            "offset": 620
+          },
+          {
+            "name": "%8.8X : %7d : %s:%d : %s\n",
+            "kind": "string",
+            "init": false,
+            "size": 26,
+            "align": 4,
+            "offset": 624
+          }
+        ],
+        "pe_sites_by_offset": {
+          "20": [
+            4343217
+          ],
+          "48": [
+            4343250,
+            4343390,
+            4343548
+          ],
+          "68": [
+            4343357
+          ],
+          "96": [
+            4343515
+          ],
+          "120": [
+            4343696
+          ],
+          "148": [
+            4343855
+          ],
+          "220": [
+            4343946
+          ],
+          "252": [
+            4343972
+          ],
+          "192": [
+            4344012
+          ],
+          "540": [
+            4344084,
+            4345941
+          ],
+          "556": [
+            4344102
+          ],
+          "288": [
+            4344155
+          ],
+          "324": [
+            4344187
+          ],
+          "360": [
+            4344219
+          ],
+          "396": [
+            4344251
+          ],
+          "432": [
+            4344283
+          ],
+          "468": [
+            4344314
+          ],
+          "504": [
+            4344346
+          ],
+          "548": [
+            4344383,
+            4346015
+          ],
+          "552": [
+            4344393,
+            4346022
+          ],
+          "584": [
+            4345544,
+            4345652
+          ],
+          "620": [
+            4345900
+          ],
+          "624": [
+            4345962
+          ]
+        },
+        "inverse_witness": [
+          "0123456789ABCDEF",
+          "Crpt strt pkt sz/ad %lu/%lX",
+          "  from %s line %d",
+          "Crpt end pkt sz/ad %lu/%lX",
+          "MemVfy: Bad magic %lX",
+          "No memory for %s - exiting",
+          "MemInit: Multiple calls to initialization",
+          "Unfreed memory found...\n",
+          "Memory block size %lu at %lX\n",
+          "  from MemAlloc in %s at line %d\n",
+          "  Total # of allocations  : %8lu",
+          "  Max simultaneous allocs : %8lu",
+          "  Total allocated bytes   : %8lu",
+          "  Max simultaneous bytes  : %8lu",
+          "  Largest allocation      : %8lu",
+          "  Current allocated bytes : %8lu",
+          "  Current allocs          : %8lu",
+          "Level",
+          "Mem",
+          "?",
+          "%8d from %s line %d : %s",
+          "No memory for %s (%ld bytes)(%s:%d)",
+          "wt",
+          "%8.8X : %7d : %s:%d : %s\n"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "MemError_",
+      "MemBreak_",
+      "MemCheckBounds_",
+      "MemVfy_",
+      "MemCheckAll_",
+      "MemCheckAlloc_",
+      "MemInit_",
+      "MemTerm_",
+      "MemStats_",
+      "MemBaseName_",
+      "MemAlloc_",
+      "MemAllocLevel_",
+      "mem_free_",
+      "FreeLevel_",
+      "MemAllocMsg_",
+      "MemAllocLevelMsg_",
+      "MemCompare_",
+      "MemDump_"
+    ],
+    "excluded": [],
+    "fields": 123,
+    "disagreements": 0
+  },
+  "pmem/memblock": {
+    "source_sha256": "56adbb6e5abe9623a0654455ad298e27e8104164022337d02d21a7ebb3600ac6",
+    "bases": {
+      "CONST": 4804120
+    },
+    "segments": {
+      "CONST": {
+        "size": 252,
+        "items": [
+          {
+            "name": "..\\mdksrc\\main\\memblock.c",
+            "kind": "string",
+            "init": false,
+            "size": 26,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "Insufficient memory available for MDK\n",
+            "kind": "string",
+            "init": false,
+            "size": 39,
+            "align": 4,
+            "offset": 28
+          },
+          {
+            "name": "OOM",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 68
+          },
+          {
+            "name": "3 Cooridors not allowed for arena",
+            "kind": "string",
+            "init": false,
+            "size": 34,
+            "align": 4,
+            "offset": 72
+          },
+          {
+            "name": "Total memblock size %8d",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 108
+          },
+          {
+            "name": "Total game memory   %8d",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 132
+          },
+          {
+            "name": "Total level memory  %8d",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 156
+          },
+          {
+            "name": "Total mto           %8d",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 180
+          },
+          {
+            "name": "Used corridor       %8d",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 204
+          },
+          {
+            "name": "Avail corridor      %8d",
+            "kind": "string",
+            "init": false,
+            "size": 24,
+            "align": 4,
+            "offset": 228
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4346053,
+            4346147
+          ],
+          "28": [
+            4346111
+          ],
+          "68": [
+            4346172
+          ],
+          "72": [
+            4346553
+          ],
+          "108": [
+            4346650
+          ],
+          "132": [
+            4346687
+          ],
+          "156": [
+            4346724
+          ],
+          "180": [
+            4346756
+          ],
+          "204": [
+            4346793
+          ],
+          "228": [
+            4346840
+          ]
+        },
+        "inverse_witness": [
+          "..\\mdksrc\\main\\memblock.c",
+          "Insufficient memory available for MDK\n",
+          "OOM",
+          "3 Cooridors not allowed for arena",
+          "Total memblock size %8d",
+          "Total game memory   %8d",
+          "Total level memory  %8d",
+          "Total mto           %8d",
+          "Used corridor       %8d",
+          "Avail corridor      %8d"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "MemBlockInit_",
+      "MemBlockDone_",
+      "MemBlockOverflow_",
+      "AllocGame_",
+      "ResetLevel_",
+      "mem_alloc_",
+      "AllocMto_",
+      "AllocCorridor_",
+      "FreeCorridor_",
+      "MemBlockStats_"
+    ],
+    "excluded": [],
+    "fields": 11,
+    "disagreements": 0
+  },
+  "pgif/gifread": {
+    "source_sha256": "3a32ced8f7e534a3332a33f4b6279c3e4608d21893d76538f17466f704f70aff",
+    "bases": {
+      "CONST": 4802404
+    },
+    "segments": {
+      "CONST": {
+        "size": 35,
+        "items": [
+          {
+            "name": "GIF",
+            "kind": "string",
+            "init": false,
+            "size": 4,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "..\\mdksrc\\share\\gifread.c",
+            "kind": "string",
+            "init": false,
+            "size": 26,
+            "align": 4,
+            "offset": 4
+          },
+          {
+            "name": "rb",
+            "kind": "string",
+            "init": false,
+            "size": 3,
+            "align": 4,
+            "offset": 32
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4323572
+          ],
+          "4": [
+            4323625,
+            4323645,
+            4323670,
+            4323883,
+            4323901,
+            4324682
+          ],
+          "32": [
+            4325356
+          ]
+        },
+        "inverse_witness": [
+          "GIF",
+          "..\\mdksrc\\share\\gifread.c",
+          "rb"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "gif_get_code_",
+      "gif_load_"
+    ],
+    "excluded": [
+      [
+        "gif_read_",
+        "body"
+      ]
+    ],
+    "fields": 1,
+    "disagreements": 0
+  },
+  "pgif/loadmats": {
+    "source_sha256": "0b1ee7bfa355bb6a5d02b152ef98bd3ca7eb4a33b8564c0c620474cbba653396",
+    "bases": {
+      "CONST": 4802900,
+      "_BSS": 5762064
+    },
+    "segments": {
+      "_BSS": {
+        "size": 28,
+        "items": [
+          {
+            "name": "materials",
+            "size": 24,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 0,
+            "offset": 0
+          },
+          {
+            "name": "fallback_material",
+            "size": 4,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 1,
+            "offset": 24
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4337308,
+            4337394,
+            4337514
+          ],
+          "20": [
+            4337320,
+            4337344,
+            4337408,
+            4337433
+          ],
+          "4": [
+            4337334,
+            4337423,
+            4337481,
+            4337644,
+            4337664,
+            4337759,
+            4337984
+          ],
+          "8": [
+            4337339,
+            4337428,
+            4337468,
+            4337495,
+            4337670,
+            4337697,
+            4337765,
+            4337792,
+            4337950,
+            4337990,
+            4338022,
+            4338216
+          ],
+          "24": [
+            4337357,
+            4337448,
+            4337884,
+            4338110
+          ],
+          "12": [
+            4337546,
+            4337568,
+            4337607,
+            4337626,
+            4337809,
+            4338032,
+            4338315
+          ],
+          "16": [
+            4337555,
+            4337582,
+            4337620,
+            4337815,
+            4337842,
+            4338038,
+            4338070,
+            4338241,
+            4338320
+          ]
+        },
+        "inverse_witness": [
+          "fallback_material",
+          "materials"
+        ]
+      },
+      "CONST": {
+        "size": 76,
+        "items": [
+          {
+            "name": "..\\mdksrc\\share\\loadmats.c",
+            "kind": "string",
+            "init": false,
+            "size": 27,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "matdef",
+            "kind": "string",
+            "init": false,
+            "size": 7,
+            "align": 4,
+            "offset": 28
+          },
+          {
+            "name": "Texture %s not in material list",
+            "kind": "string",
+            "init": false,
+            "size": 32,
+            "align": 4,
+            "offset": 36
+          },
+          {
+            "name": "matlkup",
+            "kind": "string",
+            "init": false,
+            "size": 8,
+            "align": 4,
+            "offset": 68
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4336901,
+            4337602,
+            4338171
+          ],
+          "28": [
+            4336906
+          ],
+          "36": [
+            4337859,
+            4338084
+          ],
+          "68": [
+            4338176
+          ]
+        },
+        "inverse_witness": [
+          "..\\mdksrc\\share\\loadmats.c",
+          "matdef",
+          "Texture %s not in material list",
+          "matlkup"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "texture_archive_register_",
+      "register_materials_",
+      "load_material_file_",
+      "mti_load_",
+      "release_materials_",
+      "release_arena_materials_",
+      "get_materials_",
+      "find_main_material_",
+      "find_material_",
+      "build_material_lookup_",
+      "lookup_materials_",
+      "require_materials_",
+      "arena_register_textures_"
+    ],
+    "excluded": [],
+    "fields": 53,
+    "disagreements": 0
+  },
+  "psnd/3d_sound": {
+    "source_sha256": "22a3025fb8d0153aae1a298552b63ce55562b424fe1f0e9a63e2fe0c467136f3",
+    "bases": {
+      "_BSS": 5053272,
+      "CONST": 4796576,
+      "_DATA": 4784216
+    },
+    "segments": {
+      "_BSS": {
+        "size": 7888,
+        "items": [
+          {
+            "name": "sound",
+            "size": 7888,
+            "align": 4,
+            "kind": "bss",
+            "local": false,
+            "index": 0,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4205392,
+            4205577,
+            4205602,
+            4205629,
+            4205648,
+            4205659,
+            4205672,
+            4205683,
+            4205837,
+            4207194,
+            4207450,
+            4207463,
+            4207487,
+            4207540,
+            4209294
+          ],
+          "200": [
+            4205399,
+            4205409,
+            4205436,
+            4205454
+          ],
+          "204": [
+            4205427,
+            4205465
+          ],
+          "128": [
+            4205449,
+            4205477,
+            4205773,
+            4205783,
+            4205793,
+            4207203,
+            4207209,
+            4207229,
+            4207238
+          ],
+          "4736": [
+            4205459,
+            4205471
+          ],
+          "56": [
+            4205482,
+            4205499,
+            4205929,
+            4205934,
+            4205953,
+            4206876,
+            4206882,
+            4206902,
+            4206951,
+            4206957,
+            4206977,
+            4207011,
+            4207017,
+            4207058,
+            4207079,
+            4207085,
+            4207117,
+            4207141,
+            4207146,
+            4207163,
+            4207244,
+            4207254,
+            4207261,
+            4207294,
+            4207299,
+            4207319,
+            4207591,
+            4207597,
+            4207620
+          ],
+          "132": [
+            4205487
+          ],
+          "60": [
+            4205493
+          ],
+          "4816": [
+            4205504,
+            4205515,
+            4205538
+          ],
+          "4812": [
+            4205534,
+            4209327,
+            4209439,
+            4209655,
+            4209663
+          ],
+          "52": [
+            4205582,
+            4205875
+          ],
+          "4": [
+            4207569,
+            4207803,
+            4208527
+          ],
+          "8": [
+            4207794,
+            4208518
+          ],
+          "12": [
+            4207814,
+            4208538
+          ],
+          "16": [
+            4207825,
+            4208549
+          ],
+          "24": [
+            4207834,
+            4208558
+          ],
+          "20": [
+            4207843,
+            4208567
+          ],
+          "28": [
+            4207854,
+            4208578
+          ],
+          "32": [
+            4207865,
+            4208589
+          ],
+          "40": [
+            4207874,
+            4208107,
+            4208598
+          ],
+          "36": [
+            4207883,
+            4208098,
+            4208607
+          ],
+          "44": [
+            4207894,
+            4208618
+          ],
+          "48": [
+            4207905,
+            4208629
+          ],
+          "4808": [
+            4209445,
+            4209477,
+            4209628,
+            4209633,
+            4209689,
+            4209730
+          ]
+        },
+        "inverse_witness": [
+          "sound"
+        ]
+      },
+      "_DATA": {
+        "size": 4,
+        "items": [
+          {
+            "name": "lastmode",
+            "size": 4,
+            "align": 4,
+            "kind": "data",
+            "local": true,
+            "index": 1,
+            "offset": 0
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4207493,
+            4207555
+          ]
+        },
+        "inverse_witness": [
+          "lastmode"
+        ],
+        "bytes_equal": true
+      },
+      "CONST": {
+        "size": 259,
+        "items": [
+          {
+            "name": "SndPlay failed for %s",
+            "kind": "string",
+            "init": false,
+            "size": 22,
+            "align": 4,
+            "offset": 0
+          },
+          {
+            "name": "Unknown sound mode %x",
+            "kind": "string",
+            "init": false,
+            "size": 22,
+            "align": 4,
+            "offset": 24
+          },
+          {
+            "name": "fp0",
+            "kind": "fp",
+            "size": 4,
+            "value": 30,
+            "align": 4,
+            "offset": 48
+          },
+          {
+            "name": "fp1",
+            "kind": "fp",
+            "size": 8,
+            "value": 1100,
+            "align": 8,
+            "offset": 56
+          },
+          {
+            "name": "fp2",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.25,
+            "align": 8,
+            "offset": 64
+          },
+          {
+            "name": "fp3",
+            "kind": "fp",
+            "size": 8,
+            "value": 3,
+            "align": 8,
+            "offset": 72
+          },
+          {
+            "name": "fp4",
+            "kind": "fp",
+            "size": 4,
+            "value": 32767,
+            "align": 4,
+            "offset": 80
+          },
+          {
+            "name": "fp5",
+            "kind": "fp",
+            "size": 8,
+            "value": 20,
+            "align": 8,
+            "offset": 88
+          },
+          {
+            "name": "fp6",
+            "kind": "fp",
+            "size": 8,
+            "value": 250,
+            "align": 8,
+            "offset": 96
+          },
+          {
+            "name": "fp7",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.004347826086956522,
+            "align": 8,
+            "offset": 104
+          },
+          {
+            "name": "fp8",
+            "kind": "fp",
+            "size": 4,
+            "value": 30,
+            "align": 4,
+            "offset": 112
+          },
+          {
+            "name": "fp9",
+            "kind": "fp",
+            "size": 8,
+            "value": 1100,
+            "align": 8,
+            "offset": 120
+          },
+          {
+            "name": "fp10",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.25,
+            "align": 8,
+            "offset": 128
+          },
+          {
+            "name": "fp11",
+            "kind": "fp",
+            "size": 8,
+            "value": 3,
+            "align": 8,
+            "offset": 136
+          },
+          {
+            "name": "fp12",
+            "kind": "fp",
+            "size": 8,
+            "value": 4,
+            "align": 8,
+            "offset": 144
+          },
+          {
+            "name": "fp13",
+            "kind": "fp",
+            "size": 8,
+            "value": 2,
+            "align": 8,
+            "offset": 152
+          },
+          {
+            "name": "fp14",
+            "kind": "fp",
+            "size": 4,
+            "value": 280,
+            "align": 4,
+            "offset": 160
+          },
+          {
+            "name": "fp15",
+            "kind": "fp",
+            "size": 4,
+            "value": 0.0026041666666666665,
+            "align": 4,
+            "offset": 164
+          },
+          {
+            "name": "fp16",
+            "kind": "fp",
+            "size": 4,
+            "value": 400,
+            "align": 4,
+            "offset": 168
+          },
+          {
+            "name": "fp17",
+            "kind": "fp",
+            "size": 8,
+            "value": 0.75,
+            "align": 8,
+            "offset": 176
+          },
+          {
+            "name": "fp18",
+            "kind": "fp",
+            "size": 8,
+            "value": 1.3,
+            "align": 8,
+            "offset": 184
+          },
+          {
+            "name": "fp19",
+            "kind": "fp",
+            "size": 8,
+            "value": 32767,
+            "align": 8,
+            "offset": 192
+          },
+          {
+            "name": "Duplicate sound %s",
+            "kind": "string",
+            "init": false,
+            "size": 19,
+            "align": 4,
+            "offset": 200
+          },
+          {
+            "name": "Out of sound samples",
+            "kind": "string",
+            "init": false,
+            "size": 21,
+            "align": 4,
+            "offset": 220
+          },
+          {
+            "name": "SndLoad failed",
+            "kind": "string",
+            "init": false,
+            "size": 15,
+            "align": 4,
+            "offset": 244
+          }
+        ],
+        "pe_sites_by_offset": {
+          "0": [
+            4206251,
+            4206507,
+            4206753
+          ],
+          "24": [
+            4207509
+          ],
+          "48": [
+            4207982
+          ],
+          "56": [
+            4207994
+          ],
+          "64": [
+            4208012
+          ],
+          "80": [
+            4208115
+          ],
+          "88": [
+            4208164
+          ],
+          "72": [
+            4208378
+          ],
+          "96": [
+            4208408,
+            4208434
+          ],
+          "104": [
+            4208445
+          ],
+          "112": [
+            4208705
+          ],
+          "120": [
+            4208717
+          ],
+          "128": [
+            4208735
+          ],
+          "144": [
+            4208809
+          ],
+          "136": [
+            4209040
+          ],
+          "152": [
+            4209072
+          ],
+          "160": [
+            4209118
+          ],
+          "164": [
+            4209124
+          ],
+          "168": [
+            4209143
+          ],
+          "176": [
+            4209155
+          ],
+          "184": [
+            4209208
+          ],
+          "192": [
+            4209243
+          ],
+          "200": [
+            4209495
+          ],
+          "220": [
+            4209529
+          ],
+          "244": [
+            4209582
+          ]
+        },
+        "inverse_witness": [
+          "SndPlay failed for %s",
+          "Unknown sound mode %x",
+          "fp0",
+          "fp1",
+          "fp2",
+          "fp3",
+          "fp4",
+          "fp5",
+          "fp6",
+          "fp7",
+          "fp8",
+          "fp9",
+          "fp10",
+          "fp11",
+          "fp12",
+          "fp13",
+          "fp14",
+          "fp15",
+          "fp16",
+          "fp17",
+          "fp18",
+          "fp19",
+          "Duplicate sound %s",
+          "Out of sound samples",
+          "SndLoad failed"
+        ],
+        "bytes_equal": true
+      }
+    },
+    "functions": [
+      "SOUND_Init_",
+      "SOUND_UnInit_",
+      "SOUND_SetConicSpace_",
+      "SOUND_SetSphereSpace_",
+      "get_config_vol_",
+      "SOUND_ReleaseDup_",
+      "SOUND_StopDup_",
+      "sound_stop_",
+      "sound_is_playing_",
+      "sound_play_3d_",
+      "sound_restart_3d_",
+      "sound_play_2d_",
+      "sound_play_2d_ex_",
+      "sound_play_2d_freq_",
+      "sound_play_2d_freq_ex_",
+      "SOUND_NewVolume_",
+      "SOUND_Pause_",
+      "SOUND_PauseEffects_",
+      "SOUND_Resume_",
+      "SOUND_Silence_",
+      "SOUND_GetSound_",
+      "sound_find_voice_",
+      "SOUND_SetVolume_",
+      "SOUND_FinishedCallback_",
+      "SOUND_Process_",
+      "SOUND_ProcessSound_",
+      "snd_load_",
+      "SOUND_Free_",
+      "SOUND_FreeAll_",
+      "sound_find_"
+    ],
+    "excluded": [
+      [
+        "SOUND_ProcessConicSound_",
+        "body"
+      ]
+    ],
+    "fields": 112,
+    "disagreements": 0
+  },
+  "psnd/abortcon": {
+    "source_sha256": "01eb403eb582413d336650e06d7c9e5e508d7b90508929f60a8a7df5b0343bbe",
+    "bases": {},
+    "segments": {},
+    "functions": [
+      "draw_abort_option_"
+    ],
+    "excluded": [],
+    "fields": 0,
+    "disagreements": 0
+  },
+  "psnd/main": {
+    "source_sha256": "50c48c6e25be11bd4f00c48d3d09c57ad92276c8f6307bfcfaa8f34fde3c0cbd",
+    "bases": {},
+    "segments": {},
+    "functions": [
+      "rand_below_"
+    ],
+    "excluded": [],
+    "fields": 0,
+    "disagreements": 0
+  }
+}
