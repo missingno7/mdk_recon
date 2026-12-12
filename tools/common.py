@@ -29,8 +29,15 @@ def sha256_file(path, chunk=1 << 20):
 
 
 def load_json(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    def unique(pairs):
+        obj = {}
+        for k,v in pairs:
+            if k in obj:
+                raise ValueError(f"{path}: duplicate key {k}")
+            obj[k] = v
+        return obj
+    with open(path, "r", encoding="utf-8-sig") as f:
+        return json.load(f,object_pairs_hook=unique)
 
 
 def dump_json(path, obj):
@@ -55,6 +62,14 @@ def dump_json(path, obj):
 
 
 INFRA = BUILD / "infra"
+
+
+def scratch(directory=None):
+    path = Path(directory or os.environ.get("MDK_SCRATCH") or INFRA).resolve()
+    if any(path.is_relative_to(p.resolve()) for p in (ASSETS, ROOT/"refs", ROOT/"research", CONFIG, SRC, TOOLS_DIR)):
+        raise ValueError("protected scratch path")
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def oracle_entry(name):

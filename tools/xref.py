@@ -9,7 +9,7 @@ import capstone
 import funcmap
 from funcmap import hx
 import pe
-from common import load_json
+from common import load_json, scratch, dump_json
 
 PATH = re.compile(r"\.\.[\\/]mdksrc[\\/][^:\r\n]+\.c", re.I)
 
@@ -102,11 +102,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("va",type=lambda s:int(s,16))
     parser.add_argument("--proposed",action="store_true")
+    parser.add_argument("--scratch")
     args = parser.parse_args()
     idx = Index(args.proposed)
     if args.va not in idx.funcs:
         parser.error("expected a function entry VA")
-    print(json.dumps(idx.describe(args.va),indent=2))
+    result = idx.describe(args.va)
+    dump_json(scratch(args.scratch)/f"xref_{args.va:08x}.json", result)
+    print(json.dumps(result,indent=2))
 
 
 if __name__ == "__main__":

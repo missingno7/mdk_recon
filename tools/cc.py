@@ -1,4 +1,4 @@
-"""python tools/cc.py [--profile NAME] [--as RELATIVE] SRC [-flags] -fo=OUT.obj"""
+"""python tools/cc.py [--profile NAME] [--scratch DIR] [--as RELATIVE] SRC [-flags] -fo=OUT.obj"""
 import os
 import shutil
 import subprocess
@@ -7,9 +7,9 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ASSETS, CONFIG, INFRA, ROOT, SRC, TOOLS_DIR, load_json, sha256_bytes, sha256_file  # noqa: E402
+from common import scratch, ASSETS, CONFIG, INFRA, ROOT, SRC, TOOLS_DIR, load_json, sha256_bytes, sha256_file  # noqa: E402
 
-SCRATCH = INFRA / "cc"
+
 
 
 def include_digest(directory):
@@ -52,15 +52,17 @@ def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as
     ent, base = install(inst or prof["install"])
     if ent["tools"][tool] not in ent["key_files"]:
         raise ValueError("unlocked tool")
-    SCRATCH.mkdir(parents=True, exist_ok=True)
+    work = scratch() / "cc"
+    work.mkdir(parents=True, exist_ok=True)
     src = Path(src).resolve()
     out = Path(out).resolve()
     if (out.is_relative_to(ASSETS) or out.is_relative_to(ROOT / "refs") or out.is_relative_to(TOOLS_DIR)
             or out == src):
         raise ValueError("protected output path")
     inc = [str(base / p) for p in ent.get("include", [])] + [str(Path(p).resolve()) for p in extra_include]
+    inc.insert(0,str(src.parent))
     inc.append(str(SRC / "include"))
-    with tempfile.TemporaryDirectory(prefix="c", dir=SCRATCH) as td:
+    with tempfile.TemporaryDirectory(prefix="c", dir=work) as td:
         td = Path(td)
         rel = Path(as_name.replace("\\", "/")) if as_name else Path(src.name)
         if rel.anchor or ".." in rel.parts or rel.suffix.lower() != ".c" or str(rel).startswith(("-", "@")):
@@ -83,6 +85,10 @@ def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as
 
 def main(argv):
     argv = list(argv[1:])
+    if "--scratch" in argv:
+        i = argv.index("--scratch")
+        os.environ["MDK_SCRATCH"] = argv.pop(i+1)
+        argv.pop(i)
     as_name = None
     if "--as" in argv:
         i = argv.index("--as")

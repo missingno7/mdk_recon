@@ -9,7 +9,7 @@ import compare
 import funcmap
 import pe
 import symbols
-from common import CONFIG, INFRA, ROOT, SRC, load_json, sha256_file
+from common import scratch, CONFIG, ROOT, SRC, load_json, sha256_file
 
 # Keep quoted text intact while removing comments, then hide literal bodies.
 TOKENS = re.compile(r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|/\*.*?\*/|//[^\n]*''', re.S)
@@ -54,23 +54,22 @@ def tu_path(tu):
     return path
 
 
-def context(state):
+def context(state, catalog=None):
     for name in load_json(CONFIG/"oracles.json")["oracles"]:
         pe.load(name)
     img = pe.load()
     funcs = funcmap.inventory(img)
-    db = symbols.bindings(img, funcs, state)
+    db = symbols.bindings(img, funcs, state, catalog=catalog)
     return img, funcs, db
 
 
-def rebuild(src, tu, profile, context, at, find=False):
+def rebuild(src, tu, profile, context, at, find=False, segments=False):
     prof = cc.profile(profile)
     bad = policy(src)
     if bad:
         raise ValueError(f"{src}: {bad}")
     before = sha256_file(src)
-    INFRA.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=INFRA) as d:
+    with tempfile.TemporaryDirectory(dir=scratch()) as d:
         obj = Path(d)/"unit.obj"
         expanded = Path(d)/"unit.i"
         for out, extra in [(expanded, ["-p"]), (obj, [])]:
@@ -84,14 +83,20 @@ def rebuild(src, tu, profile, context, at, find=False):
                     raise ValueError(f"{src} after preprocessing: {bad}")
         if sha256_file(src) != before:
             raise ValueError("source changed during build")
-        rows = list(compare.Comparison(compare.object_module(obj),*context,at,tu,find).reports())
+        mod = compare.object_module(obj)
+        rows = list(compare.Comparison(mod,*context,at,tu,find).reports())
         stamp = dict(profile=profile, options=prof, source_sha256=before,
                      preprocessed_sha256=sha256_file(expanded))
+        if segments:
+            stamp["segments"] = [dict(name=s.name,size=s.size,cls=s.cls,hex=bytes(s.data).hex(),
+                                      publics=[dict(name=n,offset=o,local=l) for n,i,o,l in mod.publics if i==si])
+                                 for si,s in enumerate(mod.segments) if s]
         return rows, stamp
 
 
 def accepted(rows):
-    return {r["name"]:dict(va=f"{r['va']:08x}", size=r["size"], local=r["local"])
+    return {r["name"]:dict(va=f"{r['va']:08x}", size=r["size"], local=r["local"],
+                           **{k:r[k] for k in ("held-boundary","owned_data") if k in r})
             for r in rows if r["status"] == "STRICT"}
 
 
@@ -101,11 +106,21 @@ def protect(old, new):
             raise ValueError(f"lost or changed STRICT extent {name}")
 
 
-def verify(state, sources=None):
+class Claims(set):
+    def __init__(self):
+        super().__init__()
+        self.pending = set()
+        self.held = set()
+
+
+def verify(state, sources=None, catalog=None):
     """Rebuild all TUs, including peers, against one proposed or accepted state."""
-    ctx = context(state)
+    catalog = symbols.load() if catalog is None else catalog
+    ctx = context(state,catalog)
     cc.install(cc.profile()["install"])
-    seen = set()
+    seen = Claims()
+    witnesses = set()
+    library_used = False
     normalized = set()
     if state["tus"] and state["inventory_sha256"] != sha256_file(funcmap.SNAPSHOT):
         raise ValueError("inventory changed since acceptance")
@@ -117,12 +132,32 @@ def verify(state, sources=None):
         if not entry["functions"]:
             raise ValueError("empty accepted TU")
         protect(entry["functions"], accepted(rows))
+        for result in rows:
+            if result["name"] not in entry["functions"]:
+                continue
+            if result.get("closure")=="pending-binding":
+                seen.pending.add(result["va"])
+            if result.get("held-boundary"):
+                seen.held.add(result["va"])
+            for dep in result["dependencies"]:
+                library_used |= dep["source"]=="lib"
+                if dep["source"]=="hypothesis":
+                    for site,label,target in result["resolved"]:
+                        if dep["name"]==label:
+                            witnesses.add((tu,result["name"],site,label,target))
         for row in entry["functions"].values():
             va = int(row["va"],16)
             if va in seen or ctx[1][va]["kind"] != "function":
                 raise ValueError(f"duplicate or non-C claim {va:x}")
             seen.add(va)
         normalized.update(r["va"] for r in rows if r["status"] == "RELOC_NORMALIZED")
+    if library_used:
+        symbols.check_libraries(catalog,ctx[0])
+    for n,r in catalog.items():
+        if r["status"]=="hypothesis":
+            w = r.get("witness",{})
+            if (r["tu"],w.get("public"),w.get("site"),symbols.external(n,r),w.get("target")) not in witnesses:
+                raise ValueError(f"hypothesis without accepted reference {n}")
     return ctx[1], seen, normalized-seen
 
 

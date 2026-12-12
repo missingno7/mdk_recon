@@ -7,5 +7,8 @@ if __name__ == "__main__":
     funcs, strict, normalized = gate.verify(state)
     print(f"Verified {len(state['tus'])} TUs, {len(strict)} STRICT functions, "
           f"{sum(funcs[v]['size'] for v in strict)} bytes, {len(normalized)} RELOC_NORMALIZED")
+    for label,values in (("closed",strict-strict.pending),("pending-binding",strict.pending),
+                         ("held-boundary",strict.held)):
+        print(label,len(values),"functions",sum(funcs[v]["size"] for v in values),"bytes")
     if not state["tus"]:
         print("Empty ledger, no accepted source to rebuild.")

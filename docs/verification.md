@@ -80,7 +80,7 @@ using incoming or outgoing library references, short signatures with seven fixed
 and a fixup, or companion data records. In particular, EMU387 requires two relocated
 priority-one XI/YI pointers to the consecutive returns. The supplemental search requires
 a single qualifying gap placement per member. Multiple members at a VA remain hypotheses.
-No scan result binds an external target for acceptance.
+Only the screened external PUBDEF subset in the symbol database can bind library references.
 
 The proposal separates `asm-candidate` entries from C and holds them out of promotion.
 This includes the frameless raster at 00401010 and packed copy and display routines.
@@ -154,71 +154,194 @@ STRICT results test fixup arithmetic only and confer no symbol identity or ledge
 credit. The worker's --json format gives SHA-256 for the want and got buffers.
 Promote and verify have no test-binding option.
 
+## Lane workflow and attempt memory
+
+`--scratch DIR` takes precedence over `MDK_SCRATCH`, then `build/infra`. Use a short
+private directory for each lane. cc keeps its compiler temporaries under that root
+and honors an explicit `-fo=` path. The source directory precedes the Watcom and
+project include directories. Verify uses the canonical source directory. Try and
+promote write `try.json` and `promotion.json` in scratch, overwriting their previous
+receipts. xref writes `xref_VA.json` and tumap writes its named map there. The
+canonical inventory, publication lock and ledger paths are independent of scratch.
+
+```powershell
+$env:MDK_SCRATCH = 'build/infra/example'
+python tools/try.py candidates/pgif/gifread.c --tu src/share/gifread.c --placements candidates/pgif/placements.json --json --segments
+python tools/parked.py build/infra/example/try.json --json
+python tools/xref.py 0041f630
+python tools/tumap.py
+python tools/notes.py show 0041f630
+```
+
+A placement file accepts a list of `"public_=00400000"` strings or a public-to-VA
+object. A multi-TU file maps the canonical TU path, filename or stem to either form.
+Use hex strings or integer VAs. Exact OMF spelling is preferred. An unambiguous C
+function name can omit the final underscore. Conflicting `--at` or duplicate JSON
+keys fail. All supplied placements in promotion are requested claims. Trim the
+manifest to the subset to publish. A worker-only callee placement cannot survive
+verification unless the accepted state independently resolves it.
+
+Receipts give dependencies, OMF offsets, assumed or proven targets, unresolved
+fields with addends for external references, and any held evidence. A placement
+dependency identifies a peer address used during comparison. The peer may itself
+fail. `--find` reports its whole hit set. `--segments` with `--json` includes raw
+segment hex and public offsets. The source hashes and proof use the original bytes.
+`--hide-unresolved` substitutes oracle bytes on the display copy at unresolved
+positions. On a length failure the raw column is unlinked and all unlinked fields
+are masked by offset in this view. `--stack-summary` groups pure ESP/EBP displacement
+changes. These views never change proof, even for an apparently empty diff.
+
+`parked.py` reads one or more receipts. UNPLACED and HELD flag placement and
+boundary issues. SHAPE means unequal lengths. RELOC covers unresolved or field-only
+differences. STACK-SLOTS requires differences confined to stack displacements.
+HOMES compares normalized register and stack operand text with matching mnemonics.
+SAME-SIZE covers other equal-length misses. These are investigation hints. Old
+hash-only receipts lack enough information to separate operand classes.
+
+Record one hypothesis family per attempt, including negative outcomes. Workers use
+`python tools/notes.py add --lane LANE --va HEX --hyp "idea" --result "observation" --verdict dead-end`
+with their own scratch root. Verdicts are `open`, `dead-end`, `invariant`, `fixed`.
+Optional `--label`, `--before` and `--after` preserve names and byte counts.
+`show` reads local, candidate and canonical logs plus pilot reports. The integrator
+runs `python tools/notes.py merge build/infra/example/attempts.jsonl` with reviewed
+logs. With no arguments merge reads candidate lane logs. This appends unique rows
+to `docs/attempts.jsonl` without rewriting old entries. No attempt is proof.
+
+## Symbol identity
+
+`config/symbols.json` version 2 contains `oracle` and `symbols` keyed by C identifier.
+Each record has `va` (hex), `kind` (func/data), `status`, `provenance`, `evidence`
+and `aliases`. Optional `scope` is a canonical TU path for a static. `type` and
+positive byte `size` describe known declarations. One identifier and VA identify
+one canonical record. Aliases support lookup only. The current schema rejects
+duplicate static names across TUs. Scope restricts linkage to that TU.
+`python tools/symbols.py show NAME` also accepts an alias or VA. `check` validates
+the schema, name and address uniqueness, imports, ledger identities and live
+libscan evidence. The integrator can add a new record with `symbols.py add NAME HEX
+--kind func --status label --provenance SOURCE --evidence DETAIL`. Add never replaces
+rows. Use `--scope`, `--alias`, `--size` and `--type` as appropriate.
+
+Watcom register convention gives `name_` for functions and `_name` for data. Check
+actual OMF before assuming a different convention for a variadic function, __cdecl
+or WinMain. Record exceptions via `--external` and `--abi-evidence`. A stdcall
+`_name@N` public carries its own decoration evidence. Unique `__imp_` import names
+resolve to the PE IAT slot, allowing an optional leading decoration and @N suffix.
+This proves the slot address only.
+
+* `label` and `original-candidate` reserve the VA and name without resolving fixups.
+  The high-confidence original candidate wins an overlap and retains the old
+  working label as an alias. Original PC spelling remains inferential.
+* `lib` requires an inventory runtime entry and external PUBDEF with exact+sites
+  in the pinned CLIB3R, MATH387R or EMU387 scan. Repeated or aliased signatures
+  are excluded unless the wrapper's rel32 distinguishes sprintf, fprintf or sscanf.
+  Local library names cannot bind global references. `import` requires the IAT.
+* `confirmed` records independently reviewed evidence. `matched` requires a
+  corresponding accepted public and TU. `hypothesis` records a binding implied
+  by an accepted reference. Only promotion creates the latter two statuses.
+  A matched target supersedes its hypothesis. Previous identity evidence is retained.
+
 ## Function proof
 
 1. Read one supported OMF module. Reject truncation and invalid nonzero checksums.
-   Zero checksum bytes are permitted as omitted. CODE publics including LPUBDEF statics
-   delimit candidate extents through the next public or segment end. No trimming, invented
-   filler or ignored holes. Ambiguous same-offset public aliases are unsupported.
-2. Place the extent at an eligible inventory start. Require the exact extent length and
-   complete 32-bit segment coverage. No candidate can supply the expected bytes.
-   When an unowned relocated dword run immediately before a function points into
-   its body and a relocated indexed jump reads the run, the reader must also prove
-   the complete table. The supported form has this entire table before the first
-   CODE public. Check all entries, including their HIGHLOW sites and target offsets,
-   together with the dispatch reference. Ambiguous prefixes fail. The table remains
-   outside the credited public length. An ordinary isolated function missing even
-   one owned padding byte still fails.
-3. For each contained non-overlapping FLAT offset32 FIXUPP (LOC 9 or 13), combine target
-   displacement and the original object field addend modulo 2^32. Resolve a segment target
-   by its owning public or placed data segment. For a self-relative field subtract the
-   address immediately after the field. For an absolute field require a HIGHLOW at the
-   field VA. All HIGHLOW sites intersecting the extent must equal the absolute fixup set.
-   Unsupported widths, frames, split fields or extra sites fail.
-4. Bind exact extern names via the accepted ledger, the optional supervisor-owned
-   `config/symbols.json`, or a unique oracle IAT name for `__imp_` imports. The DB format is
-   `{"oracle":"mdkd3d","symbols":{"_label":{"va":"00490000","kind":"data","status":"confirmed","evidence":"..."}}}`.
-   This is a schema example only. Kinds are `func` at a mapped start and `data` in DGROUP
-   or .bss. Only evidenced confirmed or matched rows bind. Scope locals as
-   `src/dir/file.c::name` and explicit segment bases as `src/dir/file.c::segment:CONST`.
-   No inference from the oracle operand being compared. Same-TU initialized data must
-   prove the complete placed segment including its fixups. BSS must prove zeros with no
-   fixups. Cycles, unplaced data and exterior code interiors remain unproved.
-5. Compare every byte, including owned padding and table contents. **STRICT** requires
-   complete equality and all targets resolved. **RELOC_NORMALIZED** requires the same
-   extent and site checks and equality everywhere except unresolved fixup fields.
-   A known wrong target fails even if another field remains unresolved. **DIFF** means
-   a failed comparison or placement. Unsupported or malformed inputs can fail earlier.
-   Neither DIFF nor normalization establishes behavioural equivalence. EQUIVALENT needs
-   separate behavioural evidence. Otherwise the recovery remains UNRESOLVED.
+   Zero checksums may be omitted. CODE publics including LPUBDEF delimit extents
+   through the next public or segment end, subject to the independently delimited
+   data rules below. Require full 32-bit coverage. No invented bytes or ignored holes.
+2. Require the exact inventory start and end, including owned alignment. Normally
+   the entry must be eligible. A held game entry without a Ghidra range conflict
+   and with a recorded ret, retf or jmp end may also pass when a HIGHLOW points
+   to its start, or when it has an aligned prologue immediately after the previous
+   inventory terminal and its owned fill. Permitted fill is empty, 90, 8b c0 or
+   8d 40 00. Record `held-boundary` with the evidence in the ledger. Unowned gaps,
+   a prologue alone and a matching candidate size do not establish this exception.
+3. For each non-overlapping FLAT offset32 FIXUPP (LOC 9 or 13), combine the OMF
+   displacement and original object addend modulo 2^32. For a self-relative field
+   subtract the address immediately after the field. For absolute fields require
+   exact equality of all HIGHLOW sites intersecting the extent and the fixup set.
+   Unsupported widths, frames, split fields, missing sites or extra sites fail.
+4. Bind through same-object locations, import, lib, matched, confirmed or hypothesis.
+   An external code address must identify a start. An object-internal label may
+   address the current extent. Other code interiors cannot bind external calls.
+   Placed initialized data must prove the whole segment including its fixups.
+   BSS must prove zeros with no fixups. Cycles and unplaced segments stay unresolved.
+   A test fixture can place a segment for exploration only.
+5. Inventory-owned embedded data is compared with the enclosing extent. An unowned
+   relocated dword run immediately before a reader is a prefix obligation when its
+   entries address the reader and its relocated indexed jump reads the run. This
+   applies before the first public and between adjacent publics. Each switch cell
+   needs a local same-CODE fixup, HIGHLOW and exact destination inside the reader.
+   Multiple dispatches can share a run. Every dispatch field is compared as well.
+   The structural partition requires full, nonoverlapping local table fields. If the
+   reader is unplaced, the previous exact end and adjacent inventory table can
+   establish only the partition. No reader placement or target proof follows.
+   Wrong destinations fail the reader even if its predecessor matches. A missing
+   table field prevents splitting. Embedded switch runs use the same local tests.
+6. A reviewed `data-in-code` span with `object_prefix: true` immediately before an
+   entry is a complete aggregate obligation. Pending review, the same obligation
+   applies to [00404b00,00404b30) from the locked x87 references, stride and loop
+   bound. Require all bytes, coverage, sites and fixups. Other same-object readers
+   must prove the data block before using its address. Prefix ranges are recorded
+   in `owned_data`. They receive no extra public byte credit and never move the
+   installed function start or end.
+7. STRICT requires complete equality with every field resolved. RELOC_NORMALIZED
+   requires identical extents and absolute sites and equality except for unresolved
+   fixup fields. Even one wrong resolved target is DIFF. A failed placement or byte
+   mismatch is DIFF. EQUIVALENT needs independent behavioural evidence. Otherwise
+   the recovery remains UNRESOLVED.
 
-## Acceptance and progress
+## Implication, publication and progress
+
+`promote.py --imply` starts only with explicitly requested RELOC_NORMALIZED
+functions. Every other byte must already match, including resolved fields. For
+each remaining external, recover the destination from the oracle dword, adding
+the field end for rel32. Subtract the OMF addend and displacement to obtain the
+symbol base. Calls must resolve exactly to inventory starts. Both data base and
+effective target must be inside DGROUP or .bss. No imported, unknown-segment or
+cross-function interior address can be invented. Repeated references must agree.
+Reject conflicts in either direction, including inactive names, aliases and static
+scope. Rename the candidate to the canonical DB name when necessary. Rebuild and
+require STRICT before retaining any proposal. Record the TU, referencing public,
+site, destination and addend evidence. Verify must rediscover that witness in an
+accepted function. This is a conditional identity argument. A consistent but
+semantically mistaken name can still need review.
+
+STRICT splits by **direct** dependencies. `closed` has no hypothesis field.
+`pending-binding` has at least one. A matched callee closes the caller's reference
+even if the callee itself has pending references. Verify and progress compute this
+split again on every rebuild. Only accepted STRICT functions enter the total.
+Held is a separate review flag. Never add the two subcounts to the STRICT total.
+
+The following example illustrates integrator commands after review of the source,
+name, TU, inventory and proposed bindings. The pilot itself is a fragment. First
+run a dry proposal using the candidate and inspect `promotion.json`. Publish only
+from reviewed canonical files. Preserve any existing TU when integrating a fragment.
 
 ```powershell
-python tools/promote.py build/infra/idle.c --tu src/probe/idle.c --profile base --at idle_=00421128
+$env:MDK_SCRATCH = 'build/infra/review'
+python tools/promote.py candidates/popt/optkey.c --tu src/main/optkey.c --at close_keyboard_=00427a88 --imply
+# For a new, reviewed TU only. Stop if the destination already exists.
+New-Item -ItemType Directory -Force src/main | Out-Null
+if (Test-Path src/main/optkey.c) { throw 'Integrate into existing TU first' }
+Copy-Item -LiteralPath candidates/popt/optkey.c -Destination src/main/optkey.c
+python tools/promote.py src/main/optkey.c --tu src/main/optkey.c --at close_keyboard_=00427a88 --imply --publish
+python tools/verify.py
+python tools/symbols.py check
+python tools/progress.py --json
 ```
 
-The example is a dry run. The integrator reviews actual TU ownership, source and symbol
-evidence first. Publication requires running the same command with the reviewed source
-already at its real `src/dir/file.c` path and adding `--publish`. No source copying or
-symbol DB editing occurs. Only promote writes root `recovery.json`, by exclusive writer
-lock and atomic replacement. Missing ledger means zero accepted TUs. Version 1 stores
-the oracle, inventory SHA-256 and TUs keyed by canonical source path. Each TU stores a
-profile and options, source and preprocessing hashes, and STRICT publics with VA, size
-and local scope. No accepted record may vanish, change scope, move or shrink. Duplicate
-ownership, conflicting names and non-game claims fail. No loss override exists.
+Only promote writes `recovery.json`. It never installs source or headers. Version 1
+pins the oracle, inventory digest, profile, options, source and preprocessing hashes,
+and STRICT publics with VA, size, local scope and any boundary/data obligations.
+Publication and symbol additions share an exclusive writer lock. Each file is
+atomically replaced. An ordinary ledger write error restores the prior DB. The two
+files are not one filesystem transaction. After an interrupted writer, reconcile
+both against the reviewed proposal before clearing any stale lock. No accepted
+record may vanish, change scope, move or shrink. All peers rebuild without search,
+temporary placements, fixture bindings or cached objects. Missing ledger means
+zero accepted TUs.
 
-The raw and Watcom-preprocessed policy scans reject assembly, byte emission, pragma aux
-code bodies and byte-array/blob patterns. Standalone `gate.py FILE.c` checks raw text only.
-These are conservative lexical checks. Review remains necessary for genuine data,
-macro tricks, fabricated constants and unnatural steering. There is no assembly publication
-path yet. It requires separate evidence of original assembly origin.
-
-Promotion rebuilds the proposed state including all peers, using ledger placements without
-search. Verify repeats that step from fresh objects and checks all oracle locks. Progress
-rebuilds again, counts only accepted STRICT functions and bytes, and reports normalized
-peers and complete fixup-bearing library public ranges with matching masked bytes and
-sites separately. It never credits a library signature as STRICT. Unplaced or unaccepted
-functions remain under other. The --proposed view uses an empty acceptance set and
-rescans library evidence against the proposed boundaries only. Only function proof is implemented. Contiguous object layout,
-all data and BSS ordering, sections, re-link and whole-image identity remain open.
+The raw and Watcom-preprocessed policy scans reject assembly, byte emission,
+pragma aux code bodies and byte-array/blob patterns. Standalone gate checks raw
+text only. Review remains necessary for genuine data, macros and artificial steering.
+There is no assembly publication path. Library signatures do not earn STRICT credit.
+The proposed progress view uses an empty acceptance set. Whole-object layout, BSS
+ordering, section proof, re-link and image identity remain open.

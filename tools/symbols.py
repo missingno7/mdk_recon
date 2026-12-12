@@ -1,7 +1,17 @@
-"""Exact OMF names. Hypotheses and scan hits never resolve STRICT fixups."""
-from common import CONFIG, ROOT, default_oracle, load_json
+"""C names are canonical. Only evidenced addresses participate in linking."""
+import argparse
+from collections import Counter
+import json
+import re
+
+from common import CONFIG, ROOT, INFRA, default_oracle, load_json, dump_json
 
 LEDGER = ROOT / "recovery.json"
+DATABASE = CONFIG / "symbols.json"
+LOCK = INFRA / "promote.lock"
+ACTIVE = {"confirmed", "matched", "hypothesis", "lib", "import"}
+STATUSES = ACTIVE | {"label", "original-candidate"}
+IDENT = re.compile(r"[A-Za-z_]\w*", re.ASCII)
 
 
 def ledger():
@@ -18,34 +28,218 @@ def bind(db, name, va):
         raise ValueError(f"conflicting binding for {name}")
 
 
-def bindings(img, funcs, state=None, path=CONFIG / "symbols.json"):
-    db = {}
-    if path.exists():
-        source = load_json(path)
-        if source.get("oracle", img.name) != img.name:
-            raise ValueError("wrong symbol DB oracle")
-        for name, row in source["symbols"].items():
-            if row["status"] not in ("confirmed", "matched") or not row.get("evidence"):
-                continue
-            va = int(row["va"], 16)
-            sec = img.section_at_rva(va-img.image_base)
-            if row["kind"] == "func":
-                if va not in funcs:
-                    raise ValueError(f"{name} outside function map")
-            elif row["kind"] != "data" or not sec or sec.name not in ("DGROUP", ".bss"):
-                raise ValueError(f"invalid data binding {name}")
-            bind(db, name, va)
-    for tu, entry in (state if state is not None else ledger())["tus"].items():
-        for name, row in entry["functions"].items():
-            key = tu + "::" + name if row["local"] else name
-            bind(db, key, int(row["va"],16))
-    return db
+def spelling(name, kind):
+    return name+"_" if kind == "func" else "_"+name
+
+
+def external(name, row):
+    return row.get("external", spelling(name,row["kind"]))
+
+
+def scoped(tu, name):
+    return tu+"::"+name if tu else name
 
 
 def import_va(img, name):
-    if name.startswith("__imp_"):
+    if re.fullmatch(r"__imp_\w+(?:@\d+)?",name):
         target = name[6:].removeprefix("_").split("@")[0]
         hits = [v for _, n, v in img.imports() if n == target]
         if len(hits) == 1:
             return hits[0]
     return None
+
+
+def load(path=None):
+    doc = load_json(path or DATABASE)
+    if doc.get("version") != 2 or doc.get("oracle") != default_oracle() or doc.get("test_only"):
+        raise ValueError("expected primary v2 database")
+    return doc["symbols"]
+
+
+def save(rows, path=None):
+    dump_json(path or DATABASE, dict(version=2,oracle=default_oracle(),symbols=dict(sorted(rows.items()))))
+
+
+def check_target(img, funcs, kind, va):
+    sec = img.section_at_rva(va-img.image_base)
+    if kind == "func" and va in funcs:
+        return
+    if (kind == "data" and sec and sec.name in ("DGROUP",".bss")
+            and va < img.image_base+sec.rva+sec.rawsize):
+        return
+    raise ValueError(f"invalid {kind} address {va:08x}")
+
+
+def check(rows, img, funcs):
+    names, vas, keys = set(), set(), set()
+    for name,r in rows.items():
+        va = int(r["va"],16)
+        status, kind = r["status"], r["kind"]
+        if (status not in STATUSES or kind not in ("func","data") or
+                not r.get("provenance") or not r.get("evidence") or not isinstance(r.get("aliases"),list)
+                or ("size" in r and (type(r["size"]) != int or r["size"] <= 0))):
+            raise ValueError(f"invalid record {name}")
+        scope = r.get("scope","")
+        if scope:
+            import gate
+            gate.tu_path(scope)
+        key = scoped(scope,external(name,r))
+        if va in vas or key in keys:
+            raise ValueError(f"duplicate address or external {name}")
+        vas.add(va)
+        keys.add(key)
+        for n in [name,*r["aliases"]]:
+            if not IDENT.fullmatch(n) or n in names:
+                raise ValueError(f"invalid or ambiguous identifier {n}")
+            names.add(n)
+        if "external" in r and (not r.get("abi_evidence") or not re.fullmatch(r"[\w@$]+",r["external"])):
+            raise ValueError(f"external override needs ABI evidence for {name}")
+        if status == "import":
+            if kind != "func" or scope or import_va(img,external(name,r)) != va:
+                raise ValueError("wrong IAT slot")
+        else:
+            check_target(img,funcs,kind,va)
+        if status == "lib" and (kind != "func" or funcs[va]["kind"] != "runtime-library"
+                                or external(name,r) not in funcs[va].get("names",[])):
+            raise ValueError(f"missing library public {name}")
+        if status in ("matched","hypothesis") and not r.get("tu"):
+            raise ValueError(f"missing TU witness {name}")
+
+
+class Bindings(dict):
+    def __init__(self):
+        super().__init__()
+        self.status = {}
+        self.kinds = {}
+
+
+def bindings(img, funcs, state=None, path=None, catalog=None):
+    db = Bindings()
+    if path and load_json(path).get("test_only"):
+        return db
+    rows = catalog if catalog is not None else load(path)
+    check(rows,img,funcs)
+    state = state if state is not None else ledger()
+    owners = {}
+    for tu, entry in state["tus"].items():
+        for name, row in entry["functions"].items():
+            key = scoped(tu if row["local"] else "",name)
+            bind(db,key,int(row["va"],16))
+            owners[key] = tu
+            db.status[key] = "matched"
+            db.kinds[key] = "func"
+    for name, row in rows.items():
+        status = row["status"]
+        if status not in ACTIVE:
+            continue
+        key = scoped(row.get("scope"), external(name,row))
+        if status == "matched":
+            if row["kind"]!="func" or owners.pop(key,None)!=row["tu"]:
+                raise ValueError(f"unbacked match {name}")
+        if status == "hypothesis" and row["tu"] not in state["tus"]:
+            raise ValueError(f"unbacked hypothesis {name}")
+        bind(db,key,int(row["va"],16))
+        db.status[key] = status
+        db.kinds[key] = row["kind"]
+    if owners:
+        raise ValueError(f"ledger lacks matched symbol records {sorted(owners)}")
+    return db
+
+
+def identify(rows, ext, kind, scope=""):
+    for n,r in rows.items():
+        if external(n,r)==ext and r.get("scope","")==scope:
+            if kind != r["kind"]:
+                raise ValueError(f"kind mismatch {ext}")
+            return n
+    if kind=="func" and re.fullmatch(r"_[a-zA-Z_]\w*@\d+",ext):
+        return ext[1:].split("@")[0]
+    if kind == "func" and ext.endswith("_"):
+        return ext[:-1]
+    if kind == "data" and ext.startswith("_"):
+        return ext[1:]
+    raise ValueError(f"register an ABI override first for {ext}")
+
+
+def record(rows, img, funcs, ext, va, kind, status, tu, evidence, scope=""):
+    """Reserve both directions, including inactive names and aliases."""
+    check_target(img,funcs,kind,va)
+    n = identify(rows,ext,kind,scope)
+    old = rows.get(n)
+    for k,r in rows.items():
+        if (int(r["va"],16)==va and k!=n) or n in r["aliases"]:
+            raise ValueError(f"use DB name {k} instead of {n}")
+    if old:
+        if (int(old["va"],16),old["kind"],old.get("scope",""),external(n,old)) != (va,kind,scope,ext):
+            raise ValueError(f"conflicting binding for {n}")
+        if old["status"] in ("lib","import") or (status=="hypothesis" and old["status"] in ACTIVE):
+            raise ValueError(f"cannot replace {n}")
+    row = dict(old or dict(aliases=[],kind=kind,va=f"{va:08x}"))
+    if scope:
+        row["scope"] = scope
+    if not old and spelling(n,kind)!=ext:
+        row.update(external=ext,abi_evidence="Watcom stdcall OMF decoration "+ext+" in "+tu)
+    row.update(status=status,tu=tu,provenance="promote / "+tu,evidence=evidence)
+    if status=="matched":
+        row.pop("witness",None)
+    if old and old["status"]!=status:
+        row["previous"] = old
+    rows[n] = row
+    return n
+
+
+def check_libraries(rows,img):
+    import libscan
+    found,_ = libscan.public_bindings(img)
+    for n,r in rows.items():
+        if r["status"]=="lib" and found.get(external(n,r),(None,))[0]!=int(r["va"],16):
+            raise ValueError(f"unverified library public {n}")
+
+
+def main():
+    import pe, funcmap
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="action",required=True)
+    sub.add_parser("check")
+    sub.add_parser("show").add_argument("query")
+    add = sub.add_parser("add")
+    add.add_argument("name")
+    add.add_argument("va")
+    add.add_argument("--kind",choices=["func","data"],required=True)
+    add.add_argument("--status",choices=sorted(STATUSES-{"matched","hypothesis","lib"}),default="label")
+    for option in ("provenance","evidence","scope","type","external","abi-evidence"):
+        add.add_argument("--"+option,required=option in ("evidence","provenance"))
+    add.add_argument("--size",type=int)
+    add.add_argument("--alias",action="append",default=[])
+    a = p.parse_args()
+    img = pe.load()
+    funcs = funcmap.inventory(img)
+    if a.action=="add":
+        LOCK.parent.mkdir(parents=True,exist_ok=True)
+        LOCK.touch(exist_ok=False)
+    try:
+        rows = load()
+        if a.action=="add":
+            if a.name in rows:
+                p.error("name already exists")
+            rows[a.name] = {k:v for k,v in vars(a).items() if v is not None and k not in ("name","action","alias")}
+            rows[a.name].update(va=f"{int(a.va,16):08x}",aliases=a.alias)
+        bindings(img,funcs,catalog=rows)
+        if a.action=="check":
+            check_libraries(rows,img)
+        if a.action=="show":
+            for n,r in rows.items():
+                if a.query in [n,*r["aliases"]] or r["va"]==a.query.lower().removeprefix("0x").zfill(8):
+                    print(json.dumps(dict(name=n,**dict(r,external=external(n,r))),indent=2))
+                    return
+            p.error("unknown symbol")
+        if a.action=="add":
+            save(rows)
+        print(len(rows),dict(Counter(r["status"] for r in rows.values())))
+    finally:
+        if a.action=="add":
+            LOCK.unlink()
+
+
+if __name__=="__main__":
+    main()

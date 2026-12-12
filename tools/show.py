@@ -14,11 +14,11 @@ def instructions(data, base):
             for x in md.disasm(data, base)]
 
 
-def diff(want, got, base):
+def diff(want, got, base, label="resolved fields"):
     left, right = instructions(want, base), instructions(got, base)
     sm = difflib.SequenceMatcher(None, [x[0] for x in left], [x[0] for x in right], autojunk=False)
     for group in sm.get_grouped_opcodes(3):
-        print(f"{'oracle':60} | candidate (resolved fields)")
+        print(f"{'oracle':60} | candidate ({label})")
         for tag, a, b, c, d in group:
             for i in range(max(b-a,d-c)):
                 l = left[a+i][1] if a+i < b else ""

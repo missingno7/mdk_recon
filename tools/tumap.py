@@ -1,7 +1,7 @@
 r"""Propose contiguous TU runs from relocated ..\mdksrc\*.c references."""
 import argparse
 from collections import Counter
-from common import INFRA, dump_json
+from common import scratch, dump_json
 from funcmap import hx
 from xref import Index
 
@@ -28,8 +28,10 @@ def group(idx):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--proposed",action="store_true")
-    result = group(Index(parser.parse_args().proposed))
-    dest = INFRA / ("tumap_"+result["inventory"]+".json")
+    parser.add_argument("--scratch")
+    args = parser.parse_args()
+    result = group(Index(args.proposed))
+    dest = scratch(args.scratch) / ("tumap_"+result["inventory"]+".json")
     dump_json(dest,result)
     counts = Counter()
     for r in result["runs"]:

@@ -250,6 +250,38 @@ def _hit(lib, m, si, seg, fx, base, sites, tva):
             "public_vas": {n: tva + base + o for n, s, o, _ in m.publics if s == si}}
 
 
+def public_bindings(img):
+    """External PUBDEF only. Reject equal signatures unless independently distinguished."""
+    libs = pinned_libraries()
+    exported = {(str(lib),m.name,n) for lib in libs
+                if lib.stem.lower() in ("clib3r","math387r","emu387")
+                for m in omf.load(lib) for n,i,o,local in m.publics if not local}
+    names, byva = defaultdict(set),defaultdict(set)
+    for h in scan(img,libs):
+        if h["class"]!="exact+sites":
+            continue
+        for ext,va in h["public_vas"].items():
+            if (h["lib"],h["module"],ext) in exported:
+                names[ext].add(va)
+                byva[va].add(ext)
+    wrappers = {"sprintf_":"vsprintf_","fprintf_":"__fprtf_","sscanf_":"vsscanf_"}
+    found, skipped = {},{}
+    for ext,vas in sorted(names.items()):
+        if not ext.endswith("_") or not symbols.IDENT.fullmatch(ext):
+            continue
+        reason = "unique exact+sites PUBDEF"
+        if ext in wrappers:
+            target = wrappers[ext]
+            vas = {v for v in vas if img.read_va(v+22,1)==bytes([0xe8]) and
+                   v+27+int.from_bytes(img.read_va(v+23,4),"little",signed=True) in names[target]}
+            reason = "exact+sites PUBDEF and rel32 at +23 calls "+target
+        if len(vas)!=1 or (ext not in wrappers and len(byva[next(iter(vas))])>1):
+            skipped[ext] = sorted(vas)
+            continue
+        found[ext] = next(iter(vas)),reason
+    return found,skipped
+
+
 def normalized_functions(img, funcs):
     """Only complete, fixup-bearing public extents. No identity or target proof."""
     result = set()

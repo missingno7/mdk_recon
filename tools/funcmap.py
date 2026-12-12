@@ -422,6 +422,9 @@ def inventory(img, path=SNAPSHOT):
             continue
         a, b = int(span["va"],16), int(span["end"],16)
         f = funcs.get(b)
+        if f and span.get("object_prefix") is True:
+            f["leading_aggregate"] = b-a
+            continue
         if not f or (b-a) % 4:
             continue
         end = int(f["code_end"],16)
@@ -434,6 +437,39 @@ def inventory(img, path=SNAPSHOT):
             if op[:2] == b"\xff\x24" and op[2] & 0xc7 == 0x85:
                 f["leading_table"] = b-a
                 break
+    # Additional obligations derived from installed spans. Never change an end.
+    previous = None
+    terminals = ("ret","retf","jmp")
+    for va,f in funcs.items():
+        if (f["kind"]=="function" and not f["eligible"] and not f.get("range_conflicts")
+                and f["end_evidence"].split("+")[0] in terminals):
+            if any(int(s,16) in sites and img.u32_va(int(s,16))==va for s in f["ptr_refs"]):
+                f["held_evidence"] = "HIGHLOW to entry"
+            elif (previous and previous["end_evidence"].split("+")[0] in terminals
+                  and "prologue" in f["evidence"] and va%4==0):
+                end = int(previous["code_end"],16)
+                if (int(previous["end"],16)==va and 0 <= va-end <= 3 and
+                        (va==end or img.read_va(end,va-end).hex() in ("90","8bc0","8d4000"))):
+                    f["held_evidence"] = previous["va"]+" terminal + alignment"
+        previous = f
+    for s in data["spans"]:
+        if s["kind"]=="data-in-code" and "owner" in s:
+            a,b = int(s["va"],16),int(s["end"],16)
+            owner = int(s["owner"],16)
+            funcs[owner].setdefault("embedded_data",[]).append((a,b))
+            if (b-a)%4==0 and all(p in sites and owner<=img.u32_va(p)<int(funcs[owner]["code_end"],16)
+                                  for p in range(a,b,4)):
+                funcs[owner].setdefault("switch_ranges",[]).append((a,b))
+    # A relocated array in an unowned gap, bounded by the next code entry.
+    # Require the three x87 operands and four 12-byte records independently.
+    a,b = 0x404b00,0x404b30
+    if (b in funcs and img.read_va(0x405332,3).hex()=="6bd90c"
+            and img.read_va(0x4053ba,3).hex()=="83f904"
+            and all(v in sites and img.u32_va(v)==a+i*4
+            for i,v in enumerate((0x40534d,0x405362,0x40538d)))
+            and all("owner" not in s and s["kind"] in ("unknown","padding","data-in-code")
+                    for s in data["spans"] if int(s["end"],16)>a and int(s["va"],16)<b)):
+        funcs[b]["leading_aggregate"] = b-a
     return funcs
 
 
