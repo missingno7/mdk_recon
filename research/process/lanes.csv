@@ -1,0 +1,35 @@
+lane,model,wave,tu_rows,assignment,inventory_wave1,proxy_gross,proxy_net,usd,usd_proxy_kib,accepted356,usd_accepted_kib,note
+core01,astra,wave1,13,6470,6470,4582,4582,6.973136,1.5584,3506,2.0366,fixture STRICT
+core04,astra,wave1,3,5781,5781,5161,5161,6.502691,1.2902,4005,1.6626,fixture STRICT
+core07,astra,wave1,4,3368,3368,2936,2936,4.195936,1.4634,2492,1.7242,fixture STRICT
+core14,astra,wave1,3,5789,5789,3990,3990,9.222077,2.3668,3679,2.5668,fixture STRICT
+core05,astra,wave1,3,6370,6370,3142,3142,8.252896,2.6897,2567,3.2922,fixture STRICT
+core16,astra,wave1,1,6000,7705,4693,4693,10.730627,2.3414,953,11.5301,fixture STRICT
+core19,astra,wave1,3,7111,7111,6059,6059,9.133813,1.5437,4975,1.88,fixture STRICT
+core20,astra,wave1,3,4500,6686,2692,2692,9.026923,3.4337,1244,7.4305,fixture STRICT (approx lane bytes)
+core09,astra,wave2,1,2890,,2650,2650,4.424437,1.7097,,,placement STRICT
+core10,astra,wave2,2,2832,,2832,2832,4.768483,1.7242,,,dry-run STRICT
+core13,astra,wave2,1,4299,,4271,4271,5.058427,1.2128,,,dry-run STRICT
+core11,astra,wave2,1,4081,,172,172,5.172042,30.7917,,,verifier-blocked (_DATA recursive proof); 3909 RN
+core02,astra,wave2,5,2845,,2765,2765,5.800677,2.1482,2765,2.1482,dry-run STRICT
+core08,astra,wave2,2,2142,,1222,1222,6.38431,5.3499,,,dry-run STRICT
+core06,astra,wave2,1,5526,,5526,5526,7.544038,1.398,4918,1.5708,dry-run STRICT full TU
+movie01,sol,wave2,2,7584,,0,0,1.549106,,,,0 STRICT: code is MSVC 4.2 /O2 /G4 (not Watcom); 49 bodies equal under MSVC with reloc fields substituted (diagnostic); needs COFF/MSVC profile in gate
+core21,astra,wave2,1,6060,,220,220,8.309843,38.6785,,,dry-run STRICT; 4216 RN blocked by 19 incoming reloc sites from 2 DIFF peers
+platform01,sol,wave2,5,5850,,666,666,2.363743,3.6343,,,"dry-run STRICT; 11 try STRICT, 15 RN, 16 DIFF"
+render01,sol,wave2,6,4772,,2207,2207,2.46975,1.1459,,,dry-run STRICT; full draw_scan and fade TUs
+core17,astra,wave2,2,6277,,3781,3048,13.49228,4.5328,,,"dry-run STRICT (completion of main.c, gifread.c)"
+render09,sol,wave3,1,4687,,807,807,2.056155,2.609,,,isolated dry-run STRICT (draw_line_3d); draw_tri 3880-byte DIFF -> escalate
+core28,sol,wave3,1,32374,,1738,1738,1.374714,0.81,,,dry-run STRICT 12/34; stopped after 13 min with 14 unreconstructed (USD 1.37 = 0.81/KB)
+render02,sol,wave3,3,5281,,332,332,1.611087,4.9691,,,dry-run STRICT 5/16 (USD 1.61 = 4.97/KB)
+render04,sol,wave3,4,6382,,36,36,1.962402,55.8194,,,dry-run STRICT 3/23; 9 RN (USD 1.96 = 55.8/KB)
+render03,sol,wave3,3,6606,,807,807,2.144605,2.7213,,,dry-run STRICT 7/20 (USD 2.14 = 2.72/KB)
+render07,sol,wave3,1,7850,,992,992,1.790046,1.8478,,,dry-run STRICT 6/14 (USD 1.79 = 1.85/KB)
+render05,sol,wave3,2,6941,,2220,2220,1.892169,0.8728,,,dry-run STRICT 23/36 (USD 1.89 = 0.87/KB)
+core27,sol,wave3,1,32818,,1912,1912,1.794061,0.9608,,,dry-run STRICT 18/59 (USD 1.79 = 0.96/KB)
+render08,sol,wave3,2,6655,,3343,3343,2.413352,0.7392,,,dry-run STRICT 10/16 (USD 2.41 = 0.74/KB)
+render06,sol,wave3,1,6220,,2424,2424,2.655996,1.122,,,dry-run STRICT 7/11 (USD 2.66 = 1.12/KB)
+core29,sol,wave3,1,21670,,714,714,2.384672,3.42,,,dry-run STRICT 8/30 (USD 2.38 = 3.41/KB)
+core26,sol,wave3,1,14950,,660,660,1.829343,2.8383,,,dry-run STRICT 6/32 (USD 1.83 = 2.84/KB)
+core25,sol,wave3,1,23101,,1028,1028,2.748028,2.7373,,,dry-run STRICT 11/49 (USD 2.75 = 2.74/KB)
+core24,terra,wave3,1,11940,,224,224,1.068973,4.8867,,,dry-run STRICT 3/25 after resume (USD 1.07 = 4.89/KB); terra dropped (D13b)
