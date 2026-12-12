@@ -250,6 +250,16 @@ def _hit(lib, m, si, seg, fx, base, sites, tva):
             "public_vas": {n: tva + base + o for n, s, o, _ in m.publics if s == si}}
 
 
+# WCC386 non-C entry points. Co-exports must share one archive member
+# and one offset. Other masked aliases remain ambiguous.
+HELPERS = {
+    "__CHP","__CHK","__STK","__GRO","__alloca_probe","__U8D","__I8D","__U8M","__I8M",
+    "__FDA","__FDC","__FDD","__FDM","__FDS","__FDFS","__STOSB","__STOSD",
+    "__init_387_emulator","__fini_387_emulator","IF@ATAN","IF@DATAN","IF@ATAN2",
+    "IF@DATAN2","IF@ASIN","IF@DASIN","IF@SQRT","IF@DSQRT","__@DSQRT",
+}
+
+
 def public_bindings(img):
     """External PUBDEF only. Reject equal signatures unless independently distinguished."""
     libs = pinned_libraries()
@@ -257,16 +267,27 @@ def public_bindings(img):
                 if lib.stem.lower() in ("clib3r","math387r","emu387")
                 for m in omf.load(lib) for n,i,o,local in m.publics if not local}
     names, byva = defaultdict(set),defaultdict(set)
+    members = defaultdict(set)
     for h in scan(img,libs):
         if h["class"]!="exact+sites":
             continue
         for ext,va in h["public_vas"].items():
             if (h["lib"],h["module"],ext) in exported:
+                members[ext].add((h["lib"],h["module"],va))
                 names[ext].add(va)
                 byva[va].add(ext)
     wrappers = {"sprintf_":"vsprintf_","fprintf_":"__fprtf_","sscanf_":"vsscanf_"}
     found, skipped = {},{}
     for ext,vas in sorted(names.items()):
+        if ext in HELPERS:
+            if len(vas)==1:
+                v = next(iter(vas))
+                peers = byva[v]
+                if peers <= HELPERS and all(members[p]==members[ext] for p in peers):
+                    found[ext] = v,"exact+sites helper PUBDEF "+next(iter(members[ext]))[1]
+                    continue
+            skipped[ext] = sorted(vas)
+            continue
         if not ext.endswith("_") or not symbols.IDENT.fullmatch(ext):
             continue
         reason = "unique exact+sites PUBDEF"

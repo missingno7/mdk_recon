@@ -1169,6 +1169,58 @@
    "provenance": "promote / src/main/mdkfopen.c",
    "evidence": "src/main/mdkfopen.c HardDiskPath_ full extent 152"
   },
+  "IF_DASIN": {
+   "kind": "func",
+   "va": "0047b5a8",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF asin387 IF@DASIN",
+   "external": "IF@DASIN",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix",
+   "abi_aliases": [
+    "IF@ASIN"
+   ]
+  },
+  "IF_DATAN": {
+   "kind": "func",
+   "va": "0047b562",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF atan387 IF@DATAN",
+   "external": "IF@DATAN",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix",
+   "abi_aliases": [
+    "IF@ATAN"
+   ]
+  },
+  "IF_DATAN2": {
+   "kind": "func",
+   "va": "0047b577",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF atan387 IF@DATAN2",
+   "external": "IF@DATAN2",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix",
+   "abi_aliases": [
+    "IF@ATAN2"
+   ]
+  },
+  "IF_DSQRT": {
+   "kind": "func",
+   "va": "0047b600",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF sqrt387 IF@DSQRT",
+   "external": "IF@DSQRT",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix",
+   "abi_aliases": [
+    "IF@SQRT"
+   ]
+  },
   "InitializeCriticalSection": {
    "va": "0048f39c",
    "kind": "func",
@@ -2073,6 +2125,36 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __CEndThread_"
   },
+  "__CHK": {
+   "kind": "func",
+   "va": "00481431",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF stk __CHK",
+   "external": "__CHK",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__CHP": {
+   "va": "004797c0",
+   "kind": "func",
+   "status": "lib",
+   "evidence": "exact+sites helper PUBDEF fchop __CHP with control word save, FRNDINT and restore. Compiler conversion FIXUPP confirms literal spelling.",
+   "provenance": "wc110 pinned OMF libscan",
+   "aliases": [
+    "round"
+   ],
+   "previous": {
+    "va": "004797c0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:427 | tools/python/script_opcodes.json:663); alternatives=chp",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "external": "__CHP",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
   "__CacheOSTZ": {
    "va": "0047f551",
    "kind": "func",
@@ -2137,6 +2219,66 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __ExpandDGROUP_"
   },
+  "__FDA": {
+   "kind": "func",
+   "va": "00482ee6",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF fd386mth __FDA",
+   "external": "__FDA",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__FDC": {
+   "kind": "func",
+   "va": "0048323a",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF fdc __FDC",
+   "external": "__FDC",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__FDD": {
+   "kind": "func",
+   "va": "00482cda",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF div386 __FDD",
+   "external": "__FDD",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__FDFS": {
+   "kind": "func",
+   "va": "00481684",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF fdfs __FDFS",
+   "external": "__FDFS",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__FDM": {
+   "kind": "func",
+   "va": "0048309d",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF fd386mth __FDM",
+   "external": "__FDM",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__FDS": {
+   "kind": "func",
+   "va": "00482ee0",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF fd386mth __FDS",
+   "external": "__FDS",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
   "__FPE_exception": {
    "va": "004848c9",
    "kind": "func",
@@ -2176,6 +2318,16 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __FromDOSDT_"
+  },
+  "__GRO": {
+   "kind": "func",
+   "va": "00481470",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF stk __GRO",
+   "external": "__GRO",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
   },
   "__GetNTAccessAttr": {
    "va": "00481719",
@@ -2248,6 +2400,29 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __HeapManager_expand_"
+  },
+  "__I8D": {
+   "kind": "func",
+   "va": "004840c4",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF i8d __I8D",
+   "external": "__I8D",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__I8M": {
+   "kind": "func",
+   "va": "004816d0",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF i8m __I8M",
+   "external": "__I8M",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix",
+   "abi_aliases": [
+    "__U8M"
+   ]
   },
   "__IOMode": {
    "va": "00481382",
@@ -2577,6 +2752,16 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __ResizeThreadDataList_"
   },
+  "__STK": {
+   "kind": "func",
+   "va": "00481441",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF stk __STK",
+   "external": "__STK",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
   "__STKOVERFLOW": {
    "va": "00481460",
    "kind": "func",
@@ -2584,6 +2769,26 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __STKOVERFLOW_"
+  },
+  "__STOSB": {
+   "kind": "func",
+   "va": "0047b6a0",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF __stos __STOSB",
+   "external": "__STOSB",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__STOSD": {
+   "kind": "func",
+   "va": "0047b6d7",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF __stos __STOSD",
+   "external": "__STOSD",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
   },
   "__SetIOMode": {
    "va": "004813d7",
@@ -2624,6 +2829,36 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __Strtold_"
+  },
+  "__U8D": {
+   "kind": "func",
+   "va": "00484119",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF i8d __U8D",
+   "external": "__U8D",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "___DSQRT": {
+   "kind": "func",
+   "va": "0047b602",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF sqrt387 __@DSQRT",
+   "external": "__@DSQRT",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
+  "__alloca_probe": {
+   "kind": "func",
+   "va": "00481490",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF stk __alloca_probe",
+   "external": "__alloca_probe",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
   },
   "__allocfp": {
    "va": "0047bd52",
@@ -2745,6 +2980,16 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __fill_buffer_"
   },
+  "__fini_387_emulator": {
+   "kind": "func",
+   "va": "004793d9",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF 386inite __fini_387_emulator",
+   "external": "__fini_387_emulator",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
+  },
   "__flush": {
    "va": "0047c02d",
    "kind": "func",
@@ -2816,6 +3061,16 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF __getctime_"
+  },
+  "__init_387_emulator": {
+   "kind": "func",
+   "va": "004793d8",
+   "aliases": [],
+   "status": "lib",
+   "provenance": "wc110 pinned OMF libscan",
+   "evidence": "exact+sites helper PUBDEF 386inite __init_387_emulator",
+   "external": "__init_387_emulator",
+   "abi_evidence": "literal helper PUBDEF, no register-call suffix"
   },
   "__init_8087": {
    "va": "0047b74c",
@@ -8858,14 +9113,6 @@
    "tu": "src/main/endlev.c",
    "provenance": "promote / src/main/endlev.c",
    "evidence": "src/main/endlev.c rotatePoly_ full extent 104"
-  },
-  "round": {
-   "va": "004797c0",
-   "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:173 | tools/python/script_opcodes.json:427 | tools/python/script_opcodes.json:663); alternatives=chp",
-   "provenance": "research/labels",
-   "aliases": []
   },
   "rounds_fired": {
    "va": "00573c44",

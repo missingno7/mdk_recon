@@ -39,6 +39,22 @@ class Proof(unittest.TestCase):
         cls.root = Path(cls.work.name)
         cls.img = pe.load()
         cls.funcs = funcmap.inventory(cls.img)
+        cls.dbfile = cls.root/"fixture_db.json"
+        def entry(va,status,aliases=None,**extra):
+            return dict(va=va,status=status,aliases=aliases or [],kind="func",
+                        evidence="isolated fixture",provenance="test_gate",**extra)
+        symbols.save({
+            "fan_remove":entry("00413fa0","label"),
+            "conveyor_remove":entry("00414210","label"),
+            "CHUNK_GetNewChunk":entry("00405138","original-candidate",["effect_alloc"]),
+            "fread":entry("0047a40f","lib"), "sprintf":entry("00479511","lib"),
+            "memset":entry("004793c0","lib"),
+            "CreateFontA":entry("0048f270","import",external="__imp__CreateFontA",abi_evidence="IAT"),
+        },cls.dbfile)
+        for key,path in (("LEDGER",cls.root/"empty.json"),("DATABASE",cls.dbfile)):
+            patcher = patch.object(symbols,key,path)
+            patcher.start()
+            cls.addClassCleanup(patcher.stop)
 
     def source(self, text):
         path = self.root / "idle.c"
@@ -465,6 +481,117 @@ class Proof(unittest.TestCase):
             self.assertEqual(symbols.load(),{})
             promote.publish(dict(version=1,oracle=self.img.name,tus={}),{})
             self.assertEqual(symbols.ledger()["tus"],{})
+
+    def test_inferred_bss_and_obligations(self):
+        src = self.source("int count; int get(void){return count;}")
+        db = {}
+        accepted,rows = promote.proposal(dict(version=1,oracle=self.img.name,tus={}),src,TU,
+                                          "base",{"get_":GET},catalog=db)
+        record = accepted["tus"][TU]["data"]["_BSS"]
+        self.assertEqual(record,dict(va="004d4e60",size=4,section=".bss",sites=["00409678"]))
+        self.assertEqual(rows[0]["closure"],"pending-binding")
+        self.assertEqual(gate.verify(accepted,{TU:src},db)[1].pending,{GET})
+        for key,bad in (("va","004d4e64"),("size",8),("sites",[])):
+            changed = copy.deepcopy(accepted)
+            changed["tus"][TU]["data"]["_BSS"][key] = bad
+            with self.assertRaisesRegex(ValueError,"obligations changed"):
+                gate.verify(changed,{TU:src},db)
+        m = self.compile("int count; int get(void){return count;} int get2(void){return count;}")
+        def check(at):
+            return list(compare.Comparison(m,self.img,self.funcs,{},at,TU).reports())[0]
+        self.assertNotEqual(check({"get_":GET})["status"],"STRICT")
+        mismatch = check({"get_":GET,"get2_":0x42178c})
+        self.assertNotEqual(mismatch["status"],"STRICT")
+        self.assertIn("conflicting",mismatch["data_errors"]["_BSS"])
+
+    def test_data_overlap_and_sections(self):
+        import object_data
+        m = self.compile("int count; int get(void){return count;}")
+        bss = next(s for s in m.segments if s and s.name=="_BSS")
+        self.assertTrue(object_data.inside(self.img,bss,0x4d4e60))
+        self.assertFalse(object_data.inside(self.img,bss,0x491184))
+        bss.name,bss.cls = "CONST2","DATA"
+        self.assertTrue(object_data.inside(self.img,bss,0x491184))
+        self.assertFalse(object_data.inside(self.img,bss,0x4d4e60))
+        sec = self.img.section("DGROUP")
+        self.assertFalse(object_data.inside(self.img,bss,self.img.image_base+sec.rva+sec.rawsize-1))
+        spans = []
+        object_data.reserve(spans,TU,{"CONST":dict(va="00491184",size=12)})
+        object_data.reserve(spans,"other",{"_DATA":dict(va="00491190",size=4)})
+        with self.assertRaisesRegex(ValueError,"overlap"):
+            object_data.reserve(spans,"other",{"CONST2":dict(va="0049118f",size=2)})
+
+    def test_initialized_contribution_chain(self):
+        # Live C as a test vector only. All placements and identities are isolated.
+        tu = "src/main/mem.c"
+        mod,_ = gate.compile_checked(ROOT/tu,tu,"base")
+        starts = [0x424540,0x424550,0x424558,0x4246a4,0x424748,0x424780,0x4247b8,
+                  0x424844,0x4248e4,0x424a54,0x424af0,0x424c68,0x424de0,0x424e7c,
+                  0x424e90,0x424efc,0x424f68,0x424f78]
+        at = dict(zip([n for n,i,o,l in mod.publics if i==1],starts,strict=True))
+        def placed():
+            return compare.Comparison(mod,self.img,self.funcs,{},at,tu)
+        c = placed()
+        self.assertTrue(c.data_proven(4))
+        self.assertEqual(c.data_bases[4],0x491184)
+        self.assertEqual(c.data_bases[2],0x494b8c)
+        self.assertIn("0049118c",c.obligations[2]["sites"])
+        self.assertIn("sha256",c.obligations[4])
+        # Mutation anywhere in the target pool breaks the pointer owner too.
+        mod.segments[2].data[-1]^=1
+        self.assertFalse(placed().data_proven(4))
+        mod.segments[2].data[-1]^=1
+        mod.segments[4].data[8]^=1
+        self.assertFalse(placed().data_proven(4))
+        mod.segments[4].data[8]^=1
+        mod.fixups.remove(next(f for f in mod.fixups if f.seg==4))
+        self.assertFalse(placed().data_proven(4))
+
+    def test_reviewed_same_object_peer(self):
+        consumer = ("int *lookup(int key); void consume(int key, int **dst) {*dst=lookup(key);}")
+        src = self.source(consumer+"int *lookup(int key){return 0;}")
+        state = dict(version=1,oracle=self.img.name,tus={})
+        db = {}
+        request = {"consume_":0x404618}
+        for reviewed in ({},{"lookup_":0x4045f5},{"lookup_":0x4045a8}):
+            with self.assertRaises(ValueError):
+                promote.proposal(state,src,TU,"base",request,True,db,reviewed=reviewed)
+        approved = {"lookup_":0x4045f4}
+        first,rows = promote.proposal(state,src,TU,"base",request,True,db,reviewed=approved)
+        self.assertEqual(first["tus"][TU]["peers"],{"lookup_":"004045f4"})
+        self.assertEqual(db["lookup"]["status"],"hypothesis")
+        self.assertEqual(rows[0]["closure"],"pending-binding")
+        self.assertEqual(rows[1]["status"],"DIFF")
+        bad = copy.deepcopy(first)
+        bad["tus"][TU]["peers"].clear()
+        with self.assertRaisesRegex(ValueError,"without accepted reference"):
+            gate.verify(bad,{TU:src},db)
+        self.source(consumer+"extern int *search(int key); extern void fail(int key);"
+                    "int *lookup(int key){int *p=search(key); if(p) return p; fail(key);return 0;}")
+        second,updated = promote.proposal(first,src,TU,"base",approved,True,db)
+        self.assertEqual(updated[0]["closure"],"closed")
+        self.assertFalse(second["tus"][TU]["peers"])
+        self.assertEqual(db["lookup"]["status"],"matched")
+        self.assertEqual(gate.verify(second,{TU:src},db)[1].pending,{0x4045f4})
+
+    def test_helper_amendment(self):
+        change = dict(name="round",rename="__CHP",expect="label",va="004797c0",kind="func",
+                      status="lib",external="__CHP",abi_evidence="literal PUBDEF",
+                      evidence="fchop",provenance="test")
+        prior = {"round":dict(va="004797c0",kind="func",status="label",aliases=[],
+                              evidence="prior label",provenance="test")}
+        state = dict(tus={})
+        rows = symbols.amend(prior,[change],self.img,self.funcs,state)
+        self.assertEqual(rows["__CHP"]["previous"],prior["round"])
+        self.assertEqual(rows["__CHP"]["aliases"],["round"])
+        db = symbols.bindings(self.img,self.funcs,state,catalog=rows)
+        self.assertEqual(db["__CHP"],0x4797c0)
+        self.assertNotIn("round_",db)
+        for bad in (dict(va="004797c1"),dict(external="__CHK"),dict(abi_evidence=""),
+                    dict(status="matched"),dict(abi_aliases=["__U8D"])):
+            with self.assertRaises(ValueError):
+                symbols.amend(prior,[dict(change,**bad)],self.img,self.funcs,state)
+        self.assertEqual(set(prior),{"round"})
 
     def test_ledger_roundtrip_and_peer_protection(self):
         state = dict(version=1,oracle=self.img.name,tus={})

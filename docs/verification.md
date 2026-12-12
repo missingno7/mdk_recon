@@ -177,8 +177,8 @@ A placement file accepts a list of `"public_=00400000"` strings or a public-to-V
 object. A multi-TU file maps the canonical TU path, filename or stem to either form.
 Use hex strings or integer VAs. Exact OMF spelling is preferred. An unambiguous C
 function name can omit the final underscore. Conflicting `--at` or duplicate JSON
-keys fail. All supplied placements in promotion are requested claims. Trim the
-manifest to the subset to publish. A worker-only callee placement cannot survive
+keys fail. In promotion, --at and --placements are requested claims. Supply separate
+--reviewed-placements for data sites and peer witnesses. A worker-only callee placement cannot survive
 verification unless the accepted state independently resolves it.
 
 Receipts give dependencies, OMF offsets, assumed or proven targets, unresolved
@@ -233,7 +233,8 @@ This proves the slot address only.
   working label as an alias. Original PC spelling remains inferential.
 * `lib` requires an inventory runtime entry and external PUBDEF with exact+sites
   in the pinned CLIB3R, MATH387R or EMU387 scan. Repeated or aliased signatures
-  are excluded unless the wrapper's rel32 distinguishes sprintf, fprintf or sscanf.
+  are excluded except for verified helper co-exports and the rel32 distinctions
+  for sprintf, fprintf and sscanf.
   Local library names cannot bind global references. `import` requires the IAT.
 * `confirmed` records independently reviewed evidence. `matched` requires a
   corresponding accepted public and TU. `hypothesis` records a binding implied
@@ -276,7 +277,7 @@ This proves the slot address only.
    Wrong destinations fail the reader even if its predecessor matches. A missing
    table field prevents splitting. Embedded switch runs use the same local tests.
 6. A reviewed `data-in-code` span with `object_prefix: true` immediately before an
-   entry is a complete aggregate obligation. Pending review, the same obligation
+   entry is a complete aggregate obligation. The reviewed D9 obligation
    applies to [00404b00,00404b30) from the locked x87 references, stride and loop
    bound. Require all bytes, coverage, sites and fixups. Other same-object readers
    must prove the data block before using its address. Prefix ranges are recorded
@@ -287,6 +288,105 @@ This proves the slot address only.
    fixup fields. Even one wrong resolved target is DIFF. A failed placement or byte
    mismatch is DIFF. EQUIVALENT needs independent behavioural evidence. Otherwise
    the recovery remains UNRESOLVED.
+
+## Same-object data and reviewed placements
+
+Every new or renewed TU entry carries `data_version: 1`, a `data` object keyed
+by OMF segment name, a `data_map` of public addresses for locating source
+fields, and a `peers` object. Empty maps are valid. A data map does not
+resolve any call. The inventory, external DB and accepted public placements
+remain independent inputs. The following dry run requests only the caller.
+The reviewed JSON can contain both the caller and the callee.
+
+```powershell
+python tools/promote.py src/share/gifread.c --tu src/share/gifread.c --at gif_load_=0041ffe4 --reviewed-placements build/infra/r4/gifread.reviewed.json --imply --json
+```
+
+The example manifest includes `gif_get_code_=0041f630`, `gif_read_=0041f8a8`
+and `gif_load_=0041ffe4`. Check placement evidence before using a lane manifest.
+The file format is the same as for `--placements`. Names must be publics of
+this object and VAs distinct inventory starts. A reviewed entry has two
+possible uses.
+
+* It can locate incoming data fixups, including in an unclaimed body. This
+  requires an address for each referencing public. The code need not match
+  but each field must independently land on a valid oracle relocation within
+  the corresponding extent. The source map is replayed only for data inference.
+* If an explicitly requested caller actually references a reviewed same-object
+  public at its exact entry, promotion can propose that address as a hypothesis.
+  The peer's extent can differ. The caller must pass the full proof after linking.
+  Store the peer's name and VA in the TU, its scope in the DB when static, and
+  the caller, field site and target as a same-object witness. A provisional
+  placement without a reference cannot introduce a binding. Review of a peer
+  does not imply review of arbitrary externals. Those require `--imply` or
+  existing bindings. A peer can become matched only through its own complete
+  acceptance. Then its peer entry is removed and direct callers are reclassified.
+
+The verifier checks peer presence and scope against fresh OMF and reproduces
+the recorded field and dependency in the accepted caller. It never uses the
+review file or raw trial placements. A batch dry run may stage several
+`promote.prepare` results in memory. Those proposals have no proof status
+until `gate.verify` recompiles the complete combined state and its peers.
+
+### Contribution proof
+
+1. Collect **all** OMF references into CONST, CONST2, _DATA and _BSS. Follow both
+   segment targets and own EXTDEF to PUBDEF links. Compute the target offset
+   from the public offset, displacement and original object addend modulo 2^32.
+   Require a covered absolute FLAT dword field and an in-range target offset.
+   Locate a code site by its exact offset from the source public. A source
+   inside placed data uses its segment base plus field offset.
+2. Require a HIGHLOW at every site. Subtract the target offset from the locked
+   oracle dword. Every incoming field must give the same base, including
+   references in unaccepted functions and other object contributions. Named
+   anchors must agree. Propagate bases until stable. Missing, overlapping,
+   out-of-range or conflicting fields block placement. No majority vote,
+   nearby-site substitution, scanning for matching strings or fixture base is
+   used in acceptance.
+3. For CONST, CONST2 and _DATA require a complete initialized 32-bit contribution
+   inside DGROUP. Apply all its own fixups, require the exact HIGHLOW set and
+   compare every byte, including alignment and unreferenced tails. Follow
+   nested references recursively. An unresolved field, cycle, coverage hole,
+   wrong pointer or changed byte prevents proof. A proven initialized contribution
+   closes its own address. Any pending dependencies needed by its contents still
+   propagate. A _BSS contribution must lie entirely inside .bss and have no
+   initialized bytes, outgoing fixups or overlapping oracle relocation. Verify
+   the zero range, but keep every such dependency pending-binding.
+4. Save the base, section, size and sorted incoming site VAs for each contribution
+   used by accepted code, including transitive data dependencies. Initialized
+   records also pin the SHA-256 of the fully resolved bytes. Verify derives all
+   obligations anew and requires record equality. No two claimed contributions
+   may overlap, including across TUs. Adjacent ranges are allowed. No data bytes
+   are credited toward function progress.
+5. Pre-migration entries without a data version can replay only their existing
+   named data anchors, with complete content or BSS checks and overlap accounting.
+   They cannot infer any new base. Renewing a TU installs the explicit obligations.
+   Older BSS dependencies also count as pending.
+
+The declaration model in `research/datalayout/layout_model.py` predicts relative
+offsets from supplied names, sizes, alignments and declaration events. That is
+useful for falsifying candidate order. The model has no independent source of
+original declarations, completeness, linker ordering or absolute base. Multiple
+inputs reproduce the same object layout. Agreement with the candidate OMF cannot
+close a BSS dependency.
+
+### Reviewed runtime identities
+
+`python tools/symbols.py amend FILE.json` previews a guarded JSON array. Add
+`--apply` after review to take the shared writer lock and save once. Each change
+specifies `name`, expected old `expect` status (or `absent`), `va`, new `status`,
+`provenance` and `evidence`. Supply `kind` for new entries. Optional `rename`
+preserves the former name as a lookup alias and the full old record under
+`previous`. Stale VAs, conflicting names and attempts to author matched records
+fail. Active bindings cannot be redirected.
+
+Compiler helpers can carry a literal OMF `external` with `abi_evidence`.
+For example the lib identity `__CHP` at 004797c0 uses exactly that external.
+The old label `round` is a lookup alias only. A helper's optional `abi_aliases`
+can bind multiple literal PUBDEFs when the pinned library scan independently
+finds them at one address in the same member, as with __I8M and __U8M.
+These require exact+sites and an inventory runtime entry. The checker recomputes
+the helper identities. Data-only linker markers are outside the CODE proof.
 
 ## Implication, publication and progress
 
@@ -304,8 +404,8 @@ site, destination and addend evidence. Verify must rediscover that witness in an
 accepted function. This is a conditional identity argument. A consistent but
 semantically mistaken name can still need review.
 
-STRICT splits by **direct** dependencies. `closed` has no hypothesis field.
-`pending-binding` has at least one. A matched callee closes the caller's reference
+STRICT splits by **direct** dependencies. `pending-binding` means at least one
+hypothesis or BSS dependency. The remaining STRICT functions are `closed`. A matched callee closes the caller's reference
 even if the callee itself has pending references. Verify and progress compute this
 split again on every rebuild. Only accepted STRICT functions enter the total.
 Held is a separate review flag. Never add the two subcounts to the STRICT total.

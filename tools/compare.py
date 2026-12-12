@@ -8,6 +8,7 @@ import struct
 
 import funcmap
 import omf
+import object_data
 import pe
 import show
 import symbols
@@ -28,8 +29,11 @@ def object_module(path):
 
 
 class Comparison:
-    def __init__(self, mod, img, funcs, db, at, tu="", find=False):
+    def __init__(self, mod, img, funcs, db, at, tu="", find=False, data_map=None, legacy=False):
         self.m, self.img, self.funcs, self.db = mod, img, funcs, db
+        self.obligations = {}
+        self.legacy = legacy
+        self.data_errors = {}
         # Some pilot manifests use undecorated register-call function names.
         names = {n for n,i,o,l in mod.publics if i and code(mod.segments[i])}
         exact = {}
@@ -96,6 +100,10 @@ class Comparison:
                 self.placed[name] = va
                 self.extents.append((name, si, lo, hi))
         self.partition()
+        if not legacy:
+            if data_map is None:
+                data_map = getattr(db,"data_maps",{}).get(tu,{})
+            object_data.infer(self,data_map)
         extra = at.keys() - self.placed.keys()
         if extra:
             raise ValueError(f"--at needs exact OMF code publics, unknown {sorted(extra)}")
@@ -200,9 +208,14 @@ class Comparison:
         seg = self.m.segments[si]
         if base is None or not seg.size or si in self.proving:
             return False
-        sec = self.img.section_at_rva(base-self.img.image_base)
-        if not sec or sec.name not in ("DGROUP", ".bss") or base+seg.size > self.img.image_base+sec.rva+sec.extent:
+        if not object_data.inside(self.img,seg,base):
             return False
+        if si not in self.obligations:
+            if not self.legacy or not self.data_sources.get(si):
+                return False
+            self.obligations[si] = dict(va=f"{base:08x}",size=seg.size,
+                                        section=".bss" if seg.name=="_BSS" else "DGROUP",sites=[])
+        sec = self.img.section_at_rva(base-self.img.image_base)
         if seg.cls.upper() == "BSS":
             return (not any(seg.covered) and not self.fx[si]
                     and not any(self.img.read_va(base, seg.size))
@@ -211,7 +224,12 @@ class Comparison:
             return False
         self.proving.add(si)
         try:
-            return self.evaluate(si, 0, seg.size, base)["status"] == "STRICT"
+            proof = self.evaluate(si,0,seg.size,base)
+            if proof["status"]!="STRICT":
+                self.data_errors[seg.name] = "whole segment proof failed"
+                return False
+            self.obligations[si]["sha256"] = sha256_bytes(proof["got"])
+            return True
         finally:
             self.proving.remove(si)
 
@@ -247,9 +265,8 @@ class Comparison:
         seg = self.m.segments[d]
         if not code(seg):
             if off < seg.size and self.data_proven(d):
-                for n in self.data_sources.get(d,[]):
-                    self.depend(n,self.binding(n))
-                self.depend("segment:"+seg.name,self.data_bases[d],"object-data")
+                self.depend("segment:"+seg.name,self.data_bases[d],
+                            "object-bss" if seg.name=="_BSS" else "object-data")
                 return self.data_bases[d]+off
             return None
         for (si,lo),(name,start,base,table) in self.prefixes.items():
@@ -392,10 +409,14 @@ class Comparison:
                                fields=[k-start for f in self.fx[si] if start<=f.off<hi
                                        for k in range(f.off,f.off+f.size())])
             row["dependencies"] = list({(d["source"],d["name"],d["va"]):d for d in self.dependencies}.values())
+            row["data"] = {self.m.segments[d].name:record for d,record in self.obligations.items()
+                           if any(dep["name"]=="segment:"+self.m.segments[d].name for dep in self.dependencies)}
+            if self.data_errors:
+                row["data_errors"] = dict(self.data_errors)
             row["provisional_placements"] = [d["name"] for d in row["dependencies"]
                                              if d["source"]=="placement" and not self.binding(d["name"])]
             if row["status"]=="STRICT":
-                row["closure"] = "pending-binding" if any(d["source"]=="hypothesis" for d in self.dependencies) else "closed"
+                row["closure"] = "pending-binding" if any(d["source"] in ("hypothesis","object-bss") for d in self.dependencies) else "closed"
             yield row
 
 

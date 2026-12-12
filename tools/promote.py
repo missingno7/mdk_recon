@@ -10,6 +10,7 @@ import compare
 import funcmap
 import gate
 import symbols
+import object_data
 from common import dump_json, sha256_file, scratch
 
 
@@ -37,43 +38,113 @@ def imply(rows, catalog, ctx, tu, at):
     return new
 
 
-def proposal(state, src, tu, profile, at, infer=False, catalog=None, diagnostics=None, segments=False):
-    gate.tu_path(tu)
-    old = state["tus"].get(tu, {})
-    catalog = symbols.load() if catalog is None else catalog
-    draft = deepcopy(catalog)
-    ctx = gate.context(state,draft)
-    def rebuild(context):
-        rows,stamp = gate.rebuild(src,tu,profile,context,at,segments=segments)
+def peers_for(rows, requested, reviewed, catalog, ctx, tu):
+    """Only direct references from requested functions can authorize a new peer."""
+    peers = {}
+    by_name = {r["name"]:r for r in rows}
+    for r in rows:
+        if r["name"] not in requested or r["status"]=="DIFF":
+            continue
+        for name in r["provisional_placements"]:
+            if name in requested or name in peers:
+                continue
+            peer = by_name[name]
+            va = reviewed.get(name)
+            if va!=peer["va"] or va not in ctx[1]:
+                raise ValueError(f"unreviewed callee {name}")
+            site = next((p for p,label,target in r["resolved"] if target==va
+                         and (label==name or label.startswith("seg:"))),None)
+            if site is None:
+                # A switch boundary alone is not a call. Replay will have to
+                # re-establish that boundary without the provisional address.
+                continue
+            ident = symbols.record(catalog,*ctx[:2],name,va,"func","hypothesis",tu,
+                    f"reviewed same-object placement, {tu} {r['name']} at {site:08x}",
+                    tu if peer["local"] else "")
+            catalog[ident]["witness"] = dict(public=r["name"],site=site,target=va,same_object=True)
+            peers[name] = f"{va:08x}"
+    return peers
+
+
+def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=None):
+    """Stage an in-memory dry run. Only gate.verify can validate a whole batch."""
+    mod,stamp = build
+    old = state["tus"].get(tu,{})
+    names = {n for n,i,o,l in mod.publics if i and compare.code(mod.segments[i])}
+    def canonical(mapping):
+        result = {}
+        for n,v in mapping.items():
+            n = n if n in names else n+"_"
+            if n not in names or v not in ctx[1]:
+                raise ValueError(f"{n}: expected a code public and inventory start")
+            symbols.bind(result,n,v)
+        return result
+
+    at,reviewed = canonical(at),canonical(reviewed or {})
+    merged = dict(at)
+    for name,v in reviewed.items():
+        symbols.bind(merged,name,v)
+    if len(set(merged.values()))!=len(merged):
+        raise ValueError("duplicate public placements")
+    if reviewed and not at:
+        raise ValueError("specify requested claims separately")
+    draft = dict(catalog)
+    data_map = {n:int(v,16) for n,v in old.get("data_map",{}).items()}
+    data_map.update(reviewed)
+    def evaluate(context,placement):
+        rows = list(compare.Comparison(mod,*context,placement,tu,data_map=data_map).reports())
         if diagnostics is not None:
             diagnostics["rows"] = compare.receipt(rows)
-            if segments:
-                diagnostics["segments"] = stamp.pop("segments")
-        return rows,stamp
+            if "segments" in stamp:
+                diagnostics["segments"] = stamp["segments"]
+        return rows
 
-    rows, stamp = rebuild(ctx)
-    proposed = deepcopy(state)
-    proposed.setdefault("inventory_sha256", sha256_file(funcmap.SNAPSHOT))
-    names = {r["name"] for r in rows}
-    at = {n if n in names else n+"_":v for n,v in at.items()}
-    if infer and imply(rows,draft,ctx,tu,at):
-        # Permit draft references during this replay only. The final pass
-        # requires an actual accepted witness for every remaining hypothesis.
-        proposed["tus"].setdefault(tu,dict(functions={}))
-        rows, stamp = rebuild(gate.context(proposed,draft))
+    rows = evaluate(ctx,merged)
+    if infer:
+        imply(rows,draft,ctx,tu,at)
+    peers = dict(old.get("peers",{}))
+    peers.update(peers_for(rows,at,reviewed,draft,ctx,tu))
+    proposed = dict(state,tus=dict(state["tus"]))
+    proposed.setdefault("inventory_sha256",sha256_file(funcmap.SNAPSHOT))
+    proposed["tus"].setdefault(tu,dict(functions={}))
+    db = symbols.bindings(*ctx[:2],proposed,catalog=draft)
+    rows = evaluate((*ctx[:2],db),at)
     claims = gate.accepted(rows)
-    gate.protect(old.get("functions", {}), claims)
+    gate.protect(old.get("functions",{}),claims)
     if not claims:
         raise ValueError("no STRICT claims")
-    if at.keys() - claims.keys():
+    if at.keys()-claims.keys():
         raise ValueError("requested placement did not pass STRICT: "+str(sorted(at.keys()-claims.keys())))
+    if at:
+        claims = {k:v for k,v in claims.items() if k in at or k in old.get("functions",{})}
     for name,r in claims.items():
+        peers.pop(name,None)
         symbols.record(draft,*ctx[:2],name,int(r["va"],16),"func","matched",tu,
                        f"{tu} {name} full extent {r['size']}",tu if r["local"] else "")
-    proposed["tus"][tu] = dict(**stamp, functions=claims)
-    gate.verify(proposed, {tu: src},draft)
+    data = object_data.obligations(rows,claims)
+    for n,r in old.get("data",{}).items():
+        if data.get(n)!=r:
+            raise ValueError(f"lost or changed data obligation {n}")
+    proposed["tus"][tu] = dict({k:v for k,v in stamp.items() if k!="segments"},
+                              functions=claims,peers=peers,data_version=1,data=data,
+                              data_map={n:f"{v:08x}" for n,v in data_map.items()} if data else {})
+    # Report closure after upgrades to matched. Do not retain provisional
+    # placements in the replay (only the site map may locate data fields).
+    final_db = symbols.bindings(*ctx[:2],proposed,catalog=draft)
+    rows = evaluate((*ctx[:2],final_db),{})
+    gate.protect(claims,gate.accepted(rows))
+    return proposed,rows,draft
+
+
+def proposal(state, src, tu, profile, at, infer=False, catalog=None, diagnostics=None, segments=False, reviewed=None):
+    gate.tu_path(tu)
+    catalog = symbols.load() if catalog is None else catalog
+    ctx = gate.context(state,catalog)
+    build = gate.compile_checked(src,tu,profile,segments)
+    proposed,rows,draft = prepare(state,tu,build,at,ctx,catalog,infer,reviewed,diagnostics)
+    gate.verify(proposed,{tu:src},draft)
     catalog.update(draft)
-    return proposed, rows
+    return proposed,rows
 
 
 def publish(state, catalog):
@@ -95,6 +166,7 @@ def main():
     parser.add_argument("--at",action="append",default=[])
     parser.add_argument("--placements",type=Path)
     parser.add_argument("--scratch")
+    parser.add_argument("--reviewed-placements",type=Path,help="map peer and data-site addresses without claiming their code")
     parser.add_argument("--imply",action="store_true")
     parser.add_argument("--json",action="store_true")
     parser.add_argument("--segments","--segment-bytes",action="store_true")
@@ -115,7 +187,8 @@ def main():
         at = compare.placements(args.at,args.placements,args.tu)
         report = dict(tu=args.tu)
         try:
-            proposed, rows = proposal(symbols.ledger(),args.src,args.tu,args.profile,at,args.imply,db,report,args.segments)
+            reviewed = compare.placements([],args.reviewed_placements,args.tu)
+            proposed, rows = proposal(symbols.ledger(),args.src,args.tu,args.profile,at,args.imply,db,report,args.segments,reviewed)
         except ValueError as exc:
             report.update(error=str(exc),published=False)
             dump_json(scratch()/"promotion.json",report)

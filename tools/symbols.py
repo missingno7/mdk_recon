@@ -94,6 +94,13 @@ def check(rows, img, funcs):
             names.add(n)
         if "external" in r and (not r.get("abi_evidence") or not re.fullmatch(r"[\w@$]+",r["external"])):
             raise ValueError(f"external override needs ABI evidence for {name}")
+        if r.get("abi_aliases"):
+            if status!="lib" or not r.get("abi_evidence"):
+                raise ValueError(f"unverified co-export {name}")
+            for alias in r["abi_aliases"]:
+                if alias in keys or alias not in funcs[va].get("names",[]):
+                    raise ValueError(f"conflicting co-export {alias}")
+                keys.add(alias)
         if status == "import":
             if kind != "func" or scope or import_va(img,external(name,r)) != va:
                 raise ValueError("wrong IAT slot")
@@ -111,6 +118,7 @@ class Bindings(dict):
         super().__init__()
         self.status = {}
         self.kinds = {}
+        self.data_maps = {}
 
 
 def bindings(img, funcs, state=None, path=None, catalog=None):
@@ -122,6 +130,7 @@ def bindings(img, funcs, state=None, path=None, catalog=None):
     state = state if state is not None else ledger()
     owners = {}
     for tu, entry in state["tus"].items():
+        db.data_maps[tu] = {k:int(v,16) for k,v in entry.get("data_map",{}).items()}
         for name, row in entry["functions"].items():
             key = scoped(tu if row["local"] else "",name)
             bind(db,key,int(row["va"],16))
@@ -141,6 +150,9 @@ def bindings(img, funcs, state=None, path=None, catalog=None):
         bind(db,key,int(row["va"],16))
         db.status[key] = status
         db.kinds[key] = row["kind"]
+        for alias in row.get("abi_aliases",[]):
+            bind(db,alias,int(row["va"],16))
+            db.status[alias],db.kinds[alias] = status,row["kind"]
     if owners:
         raise ValueError(f"ledger lacks matched symbol records {sorted(owners)}")
     return db
@@ -192,8 +204,47 @@ def check_libraries(rows,img):
     import libscan
     found,_ = libscan.public_bindings(img)
     for n,r in rows.items():
-        if r["status"]=="lib" and found.get(external(n,r),(None,))[0]!=int(r["va"],16):
-            raise ValueError(f"unverified library public {n}")
+        if r["status"]=="lib":
+            for ext in [external(n,r),*r.get("abi_aliases",[])]:
+                if found.get(ext,(None,))[0]!=int(r["va"],16):
+                    raise ValueError(f"unverified library public {ext}")
+
+
+def amend(rows, changes, img, funcs, state):
+    """Apply a reviewed list in memory. All preconditions precede the single save."""
+    from copy import deepcopy
+    out = deepcopy(rows)
+    for change in changes:
+        name = change["name"]
+        new = change.get("rename",name)
+        old = out.get(name)
+        expect = change["expect"]
+        status = change["status"]
+        if expect not in ("absent","label","original-candidate","hypothesis","confirmed"):
+            raise ValueError("use promotion for accepted identities")
+        if (old or {}).get("status","absent")!=expect or (old and old["va"]!=change["va"]):
+            raise ValueError(f"stale amendment {name}")
+        if (status not in ("label","original-candidate","confirmed","lib")
+            or (expect in ACTIVE and (status not in ACTIVE or new!=name))
+            or (new!=name and new in out)):
+            raise ValueError(f"invalid identity change {name}")
+        r = dict(old or dict(kind=change["kind"],va=change["va"],aliases=[]))
+        if old:
+            del out[name]
+            r["previous"] = old
+            if new!=name:
+                r["aliases"] = [*old["aliases"],name]
+        for k in ("status","provenance","evidence"):
+            r[k] = change[k]
+        for k in ("external","abi_evidence","abi_aliases"):
+            if k in change:
+                r[k] = change[k]
+        if expect in ACTIVE and external(name,old)!=external(new,r):
+            raise ValueError("cannot redirect an active external")
+        out[new] = r
+    bindings(img,funcs,state,catalog=out)
+    check_libraries(out,img)
+    return out
 
 
 def main():
@@ -201,6 +252,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action",required=True)
     sub.add_parser("check")
+    edit = sub.add_parser("amend",help="review a JSON array of guarded changes")
+    edit.add_argument("file")
+    edit.add_argument("--apply",action="store_true")
     sub.add_parser("show").add_argument("query")
     add = sub.add_parser("add")
     add.add_argument("name")
@@ -214,11 +268,15 @@ def main():
     a = p.parse_args()
     img = pe.load()
     funcs = funcmap.inventory(img)
-    if a.action=="add":
+    write = a.action=="add" or (a.action=="amend" and a.apply)
+    if write:
         LOCK.parent.mkdir(parents=True,exist_ok=True)
         LOCK.touch(exist_ok=False)
     try:
         rows = load()
+        if a.action=="amend":
+            rows = amend(rows,load_json(a.file),img,funcs,ledger())
+            print("reviewed batch" if write else "preview only")
         if a.action=="add":
             if a.name in rows:
                 p.error("name already exists")
@@ -229,15 +287,15 @@ def main():
             check_libraries(rows,img)
         if a.action=="show":
             for n,r in rows.items():
-                if a.query in [n,*r["aliases"]] or r["va"]==a.query.lower().removeprefix("0x").zfill(8):
+                if a.query in [n,external(n,r),*r.get("abi_aliases",[]),*r["aliases"]] or r["va"]==a.query.lower().removeprefix("0x").zfill(8):
                     print(json.dumps(dict(name=n,**dict(r,external=external(n,r))),indent=2))
                     return
             p.error("unknown symbol")
-        if a.action=="add":
+        if write:
             save(rows)
         print(len(rows),dict(Counter(r["status"] for r in rows.values())))
     finally:
-        if a.action=="add":
+        if write:
             LOCK.unlink()
 
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import cc
 import compare
 import funcmap
+import object_data
 import pe
 import symbols
 from common import scratch, CONFIG, ROOT, SRC, load_json, sha256_file
@@ -63,7 +64,7 @@ def context(state, catalog=None):
     return img, funcs, db
 
 
-def rebuild(src, tu, profile, context, at, find=False, segments=False):
+def compile_checked(src, tu, profile, segments=False):
     prof = cc.profile(profile)
     bad = policy(src)
     if bad:
@@ -84,14 +85,18 @@ def rebuild(src, tu, profile, context, at, find=False, segments=False):
         if sha256_file(src) != before:
             raise ValueError("source changed during build")
         mod = compare.object_module(obj)
-        rows = list(compare.Comparison(mod,*context,at,tu,find).reports())
         stamp = dict(profile=profile, options=prof, source_sha256=before,
                      preprocessed_sha256=sha256_file(expanded))
         if segments:
             stamp["segments"] = [dict(name=s.name,size=s.size,cls=s.cls,hex=bytes(s.data).hex(),
                                       publics=[dict(name=n,offset=o,local=l) for n,i,o,l in mod.publics if i==si])
                                  for si,s in enumerate(mod.segments) if s]
-        return rows, stamp
+        return mod, stamp
+
+
+def rebuild(src, tu, profile, context, at, find=False, segments=False, data_map=None, legacy=False):
+    mod,stamp = compile_checked(src,tu,profile,segments)
+    return list(compare.Comparison(mod,*context,at,tu,find,data_map,legacy).reports()),stamp
 
 
 def accepted(rows):
@@ -120,13 +125,33 @@ def verify(state, sources=None, catalog=None):
     cc.install(cc.profile()["install"])
     seen = Claims()
     witnesses = set()
+    peer_witnesses = set()
     library_used = False
+    used = []
     normalized = set()
     if state["tus"] and state["inventory_sha256"] != sha256_file(funcmap.SNAPSHOT):
         raise ValueError("inventory changed since acceptance")
     for tu, entry in state["tus"].items():
         src = (sources or {}).get(tu, tu_path(tu))
-        rows, stamp = rebuild(src,tu,entry["profile"],ctx,{})
+        legacy = "data_version" not in entry
+        if legacy and ("data" in entry or "data_map" in entry):
+            raise ValueError("unversioned data obligations")
+        if not legacy and (entry["data_version"]!=1 or "data" not in entry):
+            raise ValueError("missing data obligations")
+        data_map = {n:int(v,16) for n,v in entry.get("data_map",{}).items()}
+        rows, stamp = rebuild(src,tu,entry["profile"],ctx,{},data_map=data_map,legacy=legacy)
+        records = object_data.obligations(rows,entry["functions"])
+        publics = {r["name"]:r for r in rows}
+        if len(set(data_map.values()))!=len(data_map) or any(
+                n not in publics or va not in ctx[1] for n,va in data_map.items()):
+            raise ValueError("invalid data anchor map")
+        for name,addr in entry.get("peers",{}).items():
+            peer = publics.get(name)
+            if not peer or peer["va"]!=int(addr,16) or peer["va"] not in ctx[1]:
+                raise ValueError(f"{tu}: missing or moved peer {name}")
+        if not legacy and records!=entry["data"]:
+            raise ValueError(f"{tu}: data obligations changed")
+        object_data.reserve(used,tu,records)
         if any(entry[k] != v for k,v in stamp.items()):
             raise ValueError(f"{tu}: build inputs changed")
         if not entry["functions"]:
@@ -145,6 +170,9 @@ def verify(state, sources=None, catalog=None):
                     for site,label,target in result["resolved"]:
                         if dep["name"]==label:
                             witnesses.add((tu,result["name"],site,label,target))
+                        if (dep["name"] in entry.get("peers",{}) and target==dep["va"]
+                                and (label==dep["name"] or label.startswith("seg:"))):
+                            peer_witnesses.add((tu,result["name"],site,dep["name"],target))
         for row in entry["functions"].values():
             va = int(row["va"],16)
             if va in seen or ctx[1][va]["kind"] != "function":
@@ -156,7 +184,8 @@ def verify(state, sources=None, catalog=None):
     for n,r in catalog.items():
         if r["status"]=="hypothesis":
             w = r.get("witness",{})
-            if (r["tu"],w.get("public"),w.get("site"),symbols.external(n,r),w.get("target")) not in witnesses:
+            evidence = peer_witnesses if w.get("same_object") else witnesses
+            if (r["tu"],w.get("public"),w.get("site"),symbols.external(n,r),w.get("target")) not in evidence:
                 raise ValueError(f"hypothesis without accepted reference {n}")
     return ctx[1], seen, normalized-seen
 
