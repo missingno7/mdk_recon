@@ -17,3 +17,10 @@
 WLINK. Open: exact compiler build, original object membership and names, whether mve_decode (25 KB, asm lane)
 is assembler. Needed: a COFF + MSVC 4.2 profile in tools/cc.py and the gate (per-TU toolchain override),
 then STRICT proof is possible. Inventory class for this range (game vs third-party library) is a D-decision.
+
+## Q9: Was tr_alcmd.c compiled without optimisation?
+lean-vm01a (candidates/vm01a/REPORT.md) matched local_to_world STRICT only under the `debug` profile
+(`-d2 -od`); with the base profile the oracle's argument spills to the frame ([ebp-0x24]..) do not appear at all.
+Under `debug` the remaining 23 functions differ late (jump targets off by a few bytes, owned fill). Hypothesis: this
+TU (home of the 104 KB interpreter) was built with -od, perhaps because of the function's size. Open: -od vs -d2 vs
+-d1 discrimination, and whether other TUs share it. Tests must be one-axis probes on several functions.
