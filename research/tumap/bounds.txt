@@ -1,0 +1,120 @@
+# First canonical function RVA, name, confidence in grouping (H/M/L), queue, reason. Names without a retail path are suggestions.
+1010 pixel_remap M asm Isolated 600-stride x87 body after AUTO stub. Both siblings move it.
+1320 sprite_draw M render 1638 calls 1320 twice and 1994. RLE helpers and D3D sprite drawing before main table.
+1cb8 main H core WinMain candidate 40272c called by 47c2e6. DOS main family and psnd tail rndint. Table at 401c80.
+2b40 3d_sound H core psnd 31 relative starts and sound record. DOS diagnostic at 10dc8. PS1 crosswalk points to stub and SFX.
+3c70 abortcon H core palloc helper 403c70 used three times by 403eb4. ABORT menu.
+4080 allocenm H core palloc six functions. PS1 clone series.
+4540 bni M core Directory scan and BNI loading share 4d3a40 per palloc.
+4690 blit_scale M render Two scaled dimension routines between BNI and chunk prefix. Surface lock calls.
+4b30 chunks H core palloc prefix and public sequence. PS1 chunks and bitmap family through last aligned break.
+7f00 col_lut M core Colour tree diagnostics matched in DOS after col_lut.c frame 15090. Stem tentative.
+82f0 control M core Mode-specific input users in traversal, end level, freefall and stream follow PS1 CONTROL order. Leading formatting helper uncertain.
+93e0 cyl_coll M core BSP collision recursion and pushout helpers. No fill before unrelated diagnostics.
+a2d0 debug M core debug.err and file error cluster. DOS 15690 onward. Clean aligned transition without fill.
+a460 demo H core prdb five publics and list cleanup.
+a790 derivs M core Four interpolation routines match PS1 DERIVS count and alphabetical slot. Different sibling shift from demo.
+a9e0 endlev H core prdb callback and polygon family. Moves in both siblings.
+b7f0 drawbsp H render Seven early BSP routines precede visibility switch and PS1 shatter series. Same sibling offsets.
+d6c0 draw_effect M render One function between zero gaps. Called from drawobj and D3D options. Calls 472420.
+daf0 drawobj H render PS1 vertex stack sequence and local polygon callers. Eleven sibling hits grouped early in 3DFX.
+e720 draw_scan M render Surface lock pair and 45d8c0 pixel routine.
+e770 draw_tri M render Triangle submit family. Two bodies grouped in 3DFX.
+f9c0 raster_float M asm Frameless x87 raster called by 415540.
+fbb0 raster_line M asm Paired line loops and common restore per inventory.
+fd20 error M core ERR_M1 and ERR_M2. Caller 40a320. Both routines move together in 3DFX.
+ff78 fall_3d H core Radar data at 40fec0 and long PS1 series with internal switch tables.
+13a10 fan H core PS1 FAN sequence spans switch. Hotspot and fan diagnostics.
+144c0 findhit M core PS1 find_hit and geometry. Two functions between fills.
+148b0 fade M render Palette calls to 47070c and clock-based fade.
+149b0 flic M core Intro and finish users. File reads and callback table 490d88..490d98.
+15540 float_raster_wrap L render Unreferenced x87 wrapper calls 40f9c0. Function isolated by zero fill.
+15620 gf_text M core Font diagnostics and PS1 MESSAGE text functions. DOS gfwrite is a possible alternate stem.
+160c0 clip600 M asm Frameless clipping. Following routine has a different placement in both siblings.
+16260 masked_pixel M asm Pixel callback at 45d553. Sibling displacement break despite exact adjacency.
+162c0 gfx_rle M render Screen allocation and RLE drawing. Calls display startup and shutdown pair.
+16d00 gfx_span L render Isolated function calls 4162c0 three times. No direct caller recorded.
+16f80 gfx_fade M render Palette ramp and flash family uses 47070c and 470af8.
+17450 traverse M core Distance trio moves with calc_camera. PS1 sequence through sniper bullets. Last routine called by traversal. Start may be 4174d0.
+1f4a0 gfx_rect M render Surface lock and palette conversion family after traverse. Used for loading and menus.
+1f630 gifread H core pgif three functions including early helper and unreferenced tail.
+20040 gifwrite M core GIF87a and screenshot files. DOS 28354 and 28680. fwrite helpers.
+20830 hud H core PS1 HUD sequence. DOS hud.c and retail display labels.
+21130 input M core Poll/init family calls DirectInput wrappers and key processing. Entry 4211b8 called by main.
+21350 interbsp H core PS1 intersection series between input and intro.
+217a0 intro H core Three functions between fills with intro paths.
+21900 keys M core KEYBITS and key handlers. 421d90 called from input.
+22900 loadbsp L core World parser used during arena loading. DOS loadbsp is a possible stem only.
+22a10 loading M core Progress renderer and two callers. Pointer from mdkinit.
+22c00 loadmats H core pgif 13 publics and material diagnostics.
+232b0 loadmto M core MTO overlay loader and file state. No fill before pmem start.
+235c0 mdkfopen H core pmem 17 functions. SAVES and SCRATCH pool starts after overlay text.
+240a0 mdkinit H core pmem four PS1 names and timer literals.
+24540 mem H core pmem allocator and guard diagnostics. DOS alloc/free correspondences.
+250b0 memblock H core pmem ten functions and level allocation state.
+25400 message M core PS1 GenerateMessage and HandleMessages then queue reset at 42587c.
+258a0 optdispl H core popt five starts and CONST. Exact adjacency with message.
+25e70 opthelp H core popt HELP resources and CONST.
+26050 options H core popt intro and menu controls. Three interior switch gaps.
+27a60 optkey H core popt KM resources and CONST.
+28130 optjoy H core popt JOY resources and CONST.
+28cf0 optload H core popt save browser and CONST.
+29730 optmenu H core popt menu switch and CONST.
+29d40 optmouse H core popt mouse bindings and CONST.
+2a8e0 optperf H core popt PRF menu and diagnostics.
+2b4d0 optsave M core Helper used three times by 42b75c. SAV extension and SV prompts.
+2bb40 optsound M core SND controls and OPTSONG. Clean adjacency after save. Distinct BSS and a change of MDK95 displacement.
+2c010 optutil M core Shared ARROW and SND_PUSH menu primitives used across save and sound.
+2c540 password H core PS1 PauseCode and code alphabet strings.
+2d220 pause M core PAUSED literal and three routines between fills.
+2d3d0 perfchec H core FAILWAIT and performance strings.
+2d9c0 picture_frame L render Texture frame helper pair called by VM. 42dadc only called by 42d9c0.
+2db70 processor M core CPU vendor strings and local probe.
+2de60 ray_test L core Geometry routine called by findhit and interbsp.
+2e060 password_shift M core Reverse traversal with rotating letter and digit offsets. Used by password and main.
+2e100 readbin H core prdb seven stream readers.
+2e610 readcfg M core Key defaults plus MDK.CFG reader and writer. Two internal switches.
+2ebb0 savegame H core prdb packet family through 430c74.
+30ce0 setup_stub L core Empty seven-byte function between fills called by main and airstrike.
+30cf0 setupob H core PS1 setup pair and DOS setupob.c.
+31090 soundset H core Sound lists and overflow diagnostic. DOS 2e254.
+31b00 stats H core PS1 stats and debrief sequence across two switches. STATS resources.
+33940 state_scale L core State copy pair and float controls with shared callers in fall and stream. Switch before 433aec.
+33b50 stream H core PS1 STREAM sequence, streaming assets and drawing callees. Tail 438f50 also used by STREAM_AddLayer.
+39000 streamer H core PS1 streamer sequence and pool initialization.
+398f0 strikean H core PS1 airstrike and X_STRIK resources. Tail called by first.
+3a040 strmatch H core Four short routines in PS1 string match order.
+3a120 timer M core Frame timer calls time service. VOID and debug display tail lack aligned break.
+3a7e0 tr_alien H core 43a89c calls leading animation helper. PS1 alien series and large move in siblings.
+40220 trig M core atan2 and sine family. Contiguous floating constants.
+40300 tr_alcmd H vm PS1 command series from gosub_error through GenerateBLUPos. Huge tcmd_alien inside.
+5d800 pixel_lookup M asm Two parallel fixed-point pixel loops. Separate 3DFX placement from command interpreter.
+5d8c0 scan_words M asm Word stores called from 40e720.
+5da40 tr_alops H core PS1 alien operations, bounding boxes and hide logic.
+616f0 tr_bull H core Four camera functions as in PS1 before create_bullet. Save helpers reference bullet callbacks.
+645c8 tr_damp H core Prefix at 4645b0. PS1 sniper through chaingun and DOS tr_damp.
+6c440 tr_pick H core Empty entry plausibly ReadNPickups. PS1 pickup controls through cow drop and DOS tr_pick.
+6da10 xform3d M core Projection and matrix family around PS1 xform series.
+6e310 winkeys M platform Window procedure and keyboard callers. Key state data.
+6e4b0 wininput M platform DirectInput and mouse failure strings with polling wrappers.
+6ec70 winsound M platform SoundInit and dsb diagnostics. Most bodies differ in both siblings.
+6f440 wintime H platform timeGetTime wrapper used by frame timer.
+6f460 winvideo M render Presentation and conversion family ending in lock and palette helpers. Late 3DFX overlap.
+6fc10 window M platform Window procedure, instance init and shutdown. D3D Init failed in 470100.
+701d0 palette M render Colour packers used by DirectDraw plus palette setters and getter.
+70b40 scale_words M asm Pixel loop pair with 360-row second loop. Shared with 3DFX.
+70dc0 d3d_execute H render Execute buffer lock, material and submit functions use common helpers.
+72610 d3d_overlay L render Isolated surface lock user called from 46cce4.
+72730 d3d_device H render Device enumeration, creation and error strings with shared error helper.
+73d10 ddraw H render DirectDraw creation and surface locking. Includes first two stubs called by gfx_rle.
+74494 texture M render Prefix 474490. Texture allocation, lookup and converters. Some 3DFX overlap and sibling filename.
+75868 gfxtback M render Prefix 475860. Backdrop surfaces and sky drawing. 3DFX filename analogy.
+75fe8 optd3d H render Prefix 475fd0. 476008 calls 47678c. Two internal switch gaps.
+76ff0 finish H core FLIC and FINISH.BNI plus movie client 477870. Shared again after D3D options.
+779b0 muse5 H core PS1 cinematic family and XM5 resources.
+79160 cdcheck M core CD_NONE, CD_OK and CD_QUIT resource checks before runtime.
+8420e matherr_bridge L special Five-byte jump to 402ab8 between runtime entries. DGROUP pointer at 492e00. Canonical kind retained.
+85b80 mve_setup L movie Stack arguments and callbacks used by 477870. Movie controls before VGA routine.
+85e40 mve_vga L asm Standalone VGA I/O candidate inside movie area. May be part of adjacent library object.
+85e70 mve_player L movie Prep, step and end calls plus error strings. Includes differently aligned library code.
+87c2c mve_decode L asm Packed display and codec helpers with shared tables and state. Possible internal assembler object cuts.

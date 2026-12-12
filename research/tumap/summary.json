@@ -1,0 +1,478 @@
+{
+  "input_hashes": {
+    "mdkd3d": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+    "mdk95": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+    "mdk3dfx": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d"
+  },
+  "inventory_sha256": "6bf041b7fd3e8449a1c3968237e76f7c0198fb510febcbc9aae8814601990cd7",
+  "kinds": {
+    "asm-candidate": 97,
+    "function": 1170
+  },
+  "bytes": 524043,
+  "eligible": 1116,
+  "overlaps": {
+    "mdk95": {
+      "00401624": "00408f3c",
+      "0040a35c": "00408f3c",
+      "004746f8": "00408f3c"
+    },
+    "mdk3dfx": {}
+  },
+  "pilot_rows": 244,
+  "pilot_entries": 243,
+  "pilot_units": 24,
+  "ps_links": 339,
+  "ps_same": 321,
+  "demo_links": 86,
+  "direct_paths": 46,
+  "tu_count": 119,
+  "confidence": {
+    "medium": 53,
+    "high": 53,
+    "low": 13
+  },
+  "siblings": {
+    "mdk95": {
+      "unique": 893,
+      "zero": 252,
+      "multi": 115,
+      "weak": 4,
+      "overlap": 3,
+      "bytes": 291223
+    },
+    "mdk3dfx": {
+      "unique": 976,
+      "zero": 169,
+      "multi": 118,
+      "weak": 4,
+      "overlap": 0,
+      "bytes": 339559
+    }
+  },
+  "both": {
+    "n": 880,
+    "bytes": 282361,
+    "runs": 175,
+    "multi_runs": 122
+  },
+  "order": {
+    "mdkd3d": {
+      "all": {
+        "n": 25,
+        "pairs": 300,
+        "inversions": 46,
+        "descents": 3
+      },
+      "main_share": {
+        "n": 23,
+        "pairs": 253,
+        "inversions": 16,
+        "descents": 1
+      },
+      "upper": {
+        "n": 23,
+        "pairs": 253,
+        "inversions": 15,
+        "descents": 1
+      },
+      "no_traverse": {
+        "n": 22,
+        "pairs": 231,
+        "inversions": 0,
+        "descents": 0
+      },
+      "sites": 70
+    },
+    "mdk95": {
+      "all": {
+        "n": 24,
+        "pairs": 276,
+        "inversions": 18,
+        "descents": 2
+      },
+      "main_share": {
+        "n": 23,
+        "pairs": 253,
+        "inversions": 1,
+        "descents": 1
+      },
+      "upper": {
+        "n": 23,
+        "pairs": 253,
+        "inversions": 0,
+        "descents": 0
+      },
+      "no_traverse": {
+        "n": 22,
+        "pairs": 231,
+        "inversions": 0,
+        "descents": 0
+      },
+      "sites": 63
+    },
+    "mdk3dfx": {
+      "all": {
+        "n": 26,
+        "pairs": 325,
+        "inversions": 40,
+        "descents": 4
+      },
+      "main_share": {
+        "n": 23,
+        "pairs": 253,
+        "inversions": 1,
+        "descents": 1
+      },
+      "upper": {
+        "n": 23,
+        "pairs": 253,
+        "inversions": 0,
+        "descents": 0
+      },
+      "no_traverse": {
+        "n": 22,
+        "pairs": 231,
+        "inversions": 0,
+        "descents": 0
+      },
+      "sites": 72
+    }
+  },
+  "alignment": {
+    "all": {
+      "cut zero16": 101,
+      "inside owned_pad": 768,
+      "inside adjacent": 213,
+      "cut gap": 7,
+      "inside gap": 22,
+      "cut adjacent": 5
+    },
+    "pilot": {
+      "cut zero16": 14,
+      "inside adjacent": 53,
+      "inside owned_pad": 160,
+      "inside gap": 6
+    },
+    "pilot_zero_sizes": {
+      "5": 1,
+      "8": 1,
+      "6": 1,
+      "13": 2,
+      "4": 2,
+      "10": 2,
+      "11": 2,
+      "2": 1,
+      "7": 1,
+      "1": 1
+    },
+    "internal_fill_bytes": {
+      "8bc0": 264,
+      "8d4000": 258,
+      "90": 262
+    },
+    "pilot_fill_bytes": {
+      "90": 53,
+      "8bc0": 53,
+      "8d4000": 60
+    },
+    "mdk95": {
+      "starts": 79,
+      "aligned": 79,
+      "internal_16": 167,
+      "internal_still_aligned": 131
+    },
+    "mdk3dfx": {
+      "starts": 94,
+      "aligned": 94,
+      "internal_16": 188,
+      "internal_still_aligned": 154
+    },
+    "other_candidates": [
+      "00403160",
+      "00403bc0",
+      "00407fa0",
+      "00409680",
+      "0040cbe0",
+      "0040fc50",
+      "0040fe30",
+      "00414230",
+      "00417480",
+      "004174d0",
+      "00420090",
+      "00420130",
+      "00423380",
+      "00423540",
+      "00426310",
+      "0042bbc0",
+      "0042dc90",
+      "004301c0",
+      "004305c0",
+      "00439690",
+      "0043bc20",
+      "0043d670",
+      "0043e980",
+      "0043f370",
+      "0045da90",
+      "0045fce0",
+      "00466340"
+    ]
+  },
+  "data": {
+    "data": {
+      "n": 63,
+      "pairs": 1953,
+      "inversions": 0,
+      "descents": 0,
+      "adjacent_overlap_or_reversal": 6
+    },
+    "dg_all": {
+      "n": 92,
+      "pairs": 4186,
+      "inversions": 1157,
+      "descents": 17,
+      "adjacent_overlap_or_reversal": 72
+    },
+    "bss_all": {
+      "n": 91,
+      "pairs": 4095,
+      "inversions": 1398,
+      "descents": 40,
+      "adjacent_overlap_or_reversal": 77
+    },
+    "const": {
+      "n": 84,
+      "pairs": 3486,
+      "inversions": 0,
+      "descents": 0,
+      "adjacent_overlap_or_reversal": 0
+    },
+    "bss": {
+      "n": 72,
+      "pairs": 2556,
+      "inversions": 327,
+      "descents": 14,
+      "adjacent_overlap_or_reversal": 27
+    },
+    "literal": {
+      "n": 70,
+      "pairs": 2415,
+      "inversions": 0,
+      "descents": 0,
+      "adjacent_overlap_or_reversal": 0
+    }
+  },
+  "literals": {
+    "repeated": 58,
+    "across": 57,
+    "same_address_across": 0
+  },
+  "helpers": {
+    "local": 437,
+    "all_called": 1071
+  },
+  "main_order": {
+    "ps_same": {
+      "order": [
+        "allocenm",
+        "chunks",
+        "cyl_coll",
+        "drawbsp",
+        "drawobj",
+        "fall_3d",
+        "fan",
+        "findhit",
+        "traverse",
+        "hud",
+        "interbsp",
+        "mdkinit",
+        "message",
+        "password",
+        "setupob",
+        "stats",
+        "stream",
+        "streamer",
+        "strikean",
+        "strmatch",
+        "tr_alien",
+        "tr_alcmd",
+        "tr_alops",
+        "tr_bull",
+        "tr_damp",
+        "tr_pick",
+        "xform3d"
+      ],
+      "lower": {
+        "n": 27,
+        "pairs": 351,
+        "inversions": 18,
+        "descents": 2
+      },
+      "upper": {
+        "n": 27,
+        "pairs": 351,
+        "inversions": 12,
+        "descents": 2
+      }
+    },
+    "ps_dos_path": {
+      "order": [
+        "3d_sound",
+        "abortcon",
+        "allocenm",
+        "chunks",
+        "col_lut",
+        "cyl_coll",
+        "demo",
+        "endlev",
+        "drawbsp",
+        "drawobj",
+        "fall_3d",
+        "fan",
+        "findhit",
+        "traverse",
+        "gifread",
+        "hud",
+        "interbsp",
+        "intro",
+        "loadbsp",
+        "loadmats",
+        "mdkfopen",
+        "mdkinit",
+        "memblock",
+        "message",
+        "optdispl",
+        "options",
+        "optload",
+        "optmenu",
+        "optperf",
+        "password",
+        "perfchec",
+        "readbin",
+        "savegame",
+        "setupob",
+        "soundset",
+        "stats",
+        "stream",
+        "streamer",
+        "strikean",
+        "strmatch",
+        "tr_alien",
+        "tr_alcmd",
+        "tr_alops",
+        "tr_bull",
+        "tr_damp",
+        "tr_pick",
+        "xform3d"
+      ],
+      "lower": {
+        "n": 47,
+        "pairs": 1081,
+        "inversions": 35,
+        "descents": 3
+      },
+      "upper": {
+        "n": 47,
+        "pairs": 1081,
+        "inversions": 29,
+        "descents": 3
+      }
+    },
+    "full_stem_test": {
+      "n": 93,
+      "pairs": 4278,
+      "inversions": 243,
+      "descents": 15
+    }
+  },
+  "lanes": {
+    "count": 44,
+    "by_queue": {
+      "core": 29,
+      "platform": 1,
+      "render": 9,
+      "asm": 2,
+      "movie": 1,
+      "special": 1,
+      "vm": 1
+    },
+    "target": 31,
+    "oversize": 11
+  },
+  "call_targets": {
+    "mdk95": {
+      "agree": 575,
+      "inferred": 154
+    },
+    "mdk3dfx": {
+      "agree": 672,
+      "inferred": 129
+    }
+  },
+  "regions": {
+    "00401010-00402b40": {
+      "n": 18,
+      "bytes": 6875,
+      "both": 9,
+      "mdk95": 9,
+      "mdk3dfx": 9,
+      "neither_raw": 8
+    },
+    "00402b40-0046e310": {
+      "n": 921,
+      "bytes": 438700,
+      "both": 721,
+      "mdk95": 732,
+      "mdk3dfx": 799,
+      "neither_raw": 39
+    },
+    "0046e310-004701d0": {
+      "n": 52,
+      "bytes": 7817,
+      "both": 20,
+      "mdk95": 20,
+      "mdk3dfx": 24,
+      "neither_raw": 28
+    },
+    "004701d0-00470dc0": {
+      "n": 17,
+      "bytes": 3042,
+      "both": 1,
+      "mdk95": 1,
+      "mdk3dfx": 4,
+      "neither_raw": 12
+    },
+    "00470dc0-00474494": {
+      "n": 34,
+      "bytes": 14011,
+      "both": 0,
+      "mdk95": 0,
+      "mdk3dfx": 0,
+      "neither_raw": 32
+    },
+    "00474494-00476ff0": {
+      "n": 45,
+      "bytes": 10949,
+      "both": 0,
+      "mdk95": 0,
+      "mdk3dfx": 8,
+      "neither_raw": 35
+    },
+    "00476ff0-004793c0": {
+      "n": 30,
+      "bytes": 9154,
+      "both": 19,
+      "mdk95": 21,
+      "mdk3dfx": 22,
+      "neither_raw": 2
+    },
+    "00485b80-0048e13c": {
+      "n": 149,
+      "bytes": 33490,
+      "both": 110,
+      "mdk95": 110,
+      "mdk3dfx": 110,
+      "neither_raw": 0
+    }
+  }
+}

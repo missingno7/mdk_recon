@@ -1,0 +1,11 @@
+﻿first_va,end_va,units,question,check
+00401320,00402b3b,sprite_draw main,Are the mixed sprite implementations one object and does main start at the switch table?,Rebuild the early helpers with a table prefix at 00401c80. Keep rndint on the main side.
+00407f00,0040a452,col_lut control cyl_coll debug,Is the formatter part of control and does debug start exactly at 0040a2d0?,Test code termination after BSP recursion and separate CONST pools at 00493518. DOS frame ordering supports the debug family.
+0040d6c0,0040fd15,draw_effect drawobj draw_scan draw_tri raster_float raster_line,Which renderer variants were separate sources?,Test against 3DFX placements of drawobj and scan code. Check the no-fill shared restore at 0040fc50.
+00415540,0041f62d,float_raster_wrap clip600 masked_pixel gfx_span traverse gfx_rect,Can the distance trio or final palette code be split from traversal?,Try a second start at 004174d0. Compare 00417450 and 0041f398 users and sibling offsets. Keep 00416260 a separate candidate.
+00422900,00425e66,loadbsp loadmto mdkfopen message optdispl,World parser name and no-fill joins at 004235c0 and 004258a0,Check private overlay and message state against the two pilot starts. DOS loadbsp is only a stem hint.
+0042b4d0,0042e0f3,optsave optsound optutil picture_frame ray_test,Is the sound menu independent at 0042bb40 and what are the names of the isolated helpers?,Test separate BSS bases 0057f2b0 and 0057f2cc and reuse of menu primitives.
+00430ce0,0043a7d5,setup_stub state_scale timer,Empty setup stub and possible extra debug or display units,Check startup and state uses. Seek object proof before splitting timer tail.
+0046f460,00476fe8,winvideo palette d3d_execute d3d_overlay d3d_device ddraw texture gfxtback optd3d,Do the API-specific blocks subdivide further?,Check callbacks and texture prefix references. Only optd3d has a D3D source path in this range.
+0048420e,00484213,matherr_bridge,Runtime support member or game glue?,Review pointer 00492e00 and jump to 00402ab8 against startup members. Keep canonical kind.
+00485b80,0048e13c,mve_setup mve_vga mve_player mve_decode,How many movie library objects are represented?,Find archival library member layouts. Zero fill occurs between ordinary entries here. Inspect 0048a030 and 0048b1a0 dispatch groups before splitting.

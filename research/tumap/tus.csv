@@ -1,0 +1,120 @@
+tu_name,path,first_va,end_va,n_functions,bytes,object_start_hint,internal_gap_bytes,evidence,confidence,path_functions,ps1_stems,dos_same_stem,dos_links,local_only,leaf,fp,indirect,largest,score,queue,mdk95_deltas,mdk3dfx_deltas,both,lane
+pixel_remap,,00401010,00401314,1,772,00401010,0,Isolated 600-stride x87 body after AUTO stub. Both siblings move it.,medium,,,0,0,0,1,25,0,772,3,asm,+11960=1,+df70=1,1,asm-01
+sprite_draw,,00401320,00401c74,8,2388,00401320,0,1638 calls 1320 twice and 1994. RLE helpers and D3D sprite drawing before main table.,medium,,,0,0,3,2,15,0,860,6,render,+82c0=1 +8298=1,+9620=1 +9604=1,2,render-02
+main,,00401cb8,00402b3b,9,3715,00401c80,0,WinMain candidate 40272c called by 47c2e6. DOS main family and psnd tail rndint. Table at 401c80.,high,,main=1,0,4,5,0,4,0,1548,8,core,-c50=3 -c88=2 -c70=1,-a0=3 -58=2 -88=1,6,core-17
+3d_sound,,00402b40,00403c68,31,4392,00402b40,0,psnd 31 relative starts and sound record. DOS diagnostic at 10dc8. PS1 crosswalk points to stub and SFX.,high,,stub=9 sfx=1,1,1,4,6,312,2,812,8,core,-c50=31,-a0=31,31,core-15
+abortcon,../mdksrc/main/abortcon.c,00403c70,0040407a,6,1034,00403c70,0,palloc helper 403c70 used three times by 403eb4. ABORT menu.,high,00403cf8 00403d74,,0,0,4,0,0,0,454,6,core,-c50=6,-a0=6,6,core-03
+allocenm,../mdksrc/share/allocenm.c,00404080,0040453d,6,1213,00404080,0,palloc six functions. PS1 clone series.,high,00404080 00404188 00404374 004044d4,allocenm=5,1,1,1,1,39,0,492,6,core,-c50=2 -c54=2,-a0=5,4,core-03
+bni,,00404540,00404684,10,324,00404540,0,Directory scan and BNI loading share 4d3a40 per palloc.,medium,,,0,0,1,1,0,0,76,4,core,-c50=4,-a0=4,4,core-01
+blit_scale,,00404690,00404aff,2,1135,00404690,0,Two scaled dimension routines between BNI and chunk prefix. Surface lock calls.,medium,,,0,0,0,0,0,2,616,8,render,,-a0=2,0,render-04
+chunks,../mdksrc/main/chunks.c,00404b30,00407ef7,32,13255,00404b00,0,palloc prefix and public sequence. PS1 chunks and bitmap family through last aligned break.,high,00404c94 0040501c 00405250,chunks=26,1,4,6,1,918,1,1176,9,core,-11cc=8 -1420=7 -d30=2 -11c4=2 -11c0=1,-a0=32,20,core-22
+col_lut,,00407f00,004082e2,9,994,00407f00,0,Colour tree diagnostics matched in DOS after col_lut.c frame 15090. Stem tentative.,medium,,,1,3,5,2,0,0,248,5,core,-1420=8,-a0=8,8,core-02
+control,,004082f0,004093d3,7,4299,004082f0,24,"Mode-specific input users in traversal, end level, freefall and stream follow PS1 CONTROL order. Leading formatting helper uncertain.",medium,,,0,0,0,5,284,0,3784,7,core,-1420=5,-a0=5,5,core-13
+cyl_coll,,004093e0,0040a2d0,7,3824,004093e0,0,BSP collision recursion and pushout helpers. No fill before unrelated diagnostics.,medium,,cyl_coll=1,0,0,4,4,451,5,1472,9,core,-1420=6,-a0=6,6,core-20
+debug,,0040a2d0,0040a452,8,386,0040a2d0,0,debug.err and file error cluster. DOS 15690 onward. Clean aligned transition without fill.,medium,,dummy=1,0,5,0,0,0,0,80,5,core,-1420=4,-a0=4,4,core-01
+demo,../mdksrc/main/demo.c,0040a460,0040a784,5,804,0040a460,0,prdb five publics and list cleanup.,high,0040a51c,,1,2,2,0,0,0,436,6,core,-1420=2 -13fc=2,-a0=5,4,core-03
+derivs,,0040a790,0040a9d9,4,585,0040a790,0,Four interpolation routines match PS1 DERIVS count and alphabetical slot. Different sibling shift from demo.,medium,,,0,0,2,1,76,0,256,7,core,-1400=4,-a0=4,4,core-07
+endlev,../mdksrc/main/endlev.c,0040a9e0,0040b7e9,14,3593,0040a9e0,0,prdb callback and polygon family. Moves in both siblings.,high,0040a9e0 0040ac8c,,1,1,5,3,326,1,684,8,core,+3400=13,+24f0=14,13,core-15
+drawbsp,,0040b7f0,0040d6b2,14,7850,0040b7f0,24,Seven early BSP routines precede visibility switch and PS1 shatter series. Same sibling offsets.,high,,drawbsp=6,0,0,6,4,794,2,2008,9,render,-1f90=13,-c20=13,13,render-07
+draw_effect,,0040d6c0,0040dae4,1,1060,0040d6c0,0,One function between zero gaps. Called from drawobj and D3D options. Calls 472420.,medium,,,0,0,0,0,146,0,1060,10,render,,-c20=1,0,render-08
+drawobj,,0040daf0,0040e71f,13,3119,0040daf0,0,PS1 vertex stack sequence and local polygon callers. Eleven sibling hits grouped early in 3DFX.,high,,drawobj=3,0,0,0,3,222,1,888,8,render,-1f60=11,-cae0=11,11,render-04
+draw_scan,,0040e720,0040e765,1,69,0040e720,0,Surface lock pair and 45d8c0 pixel routine.,medium,,,0,0,0,0,0,0,69,5,render,,-a40=1,0,render-01
+draw_tri,,0040e770,0040f9bf,2,4687,0040e770,0,Triangle submit family. Two bodies grouped in 3DFX.,medium,,,0,0,0,0,527,0,3880,11,render,,-a40=2,0,render-09
+raster_float,,0040f9c0,0040fbad,1,493,0040f9c0,0,Frameless x87 raster called by 415540.,medium,,,0,0,0,1,25,0,493,3,asm,+58a0=1,+5c80=1,1,asm-01
+raster_line,,0040fbb0,0040fd15,2,357,0040fbb0,0,Paired line loops and common restore per inventory.,medium,,,0,0,0,2,0,0,197,1,asm,+58a0=2,+5c80=2,2,asm-01
+error,,0040fd20,0040febc,2,412,0040fd20,0,ERR_M1 and ERR_M2. Caller 40a320. Both routines move together in 3DFX.,medium,,,0,0,0,0,0,0,272,6,core,-10f0=2,+30f0=2,2,core-02
+fall_3d,../mdksrc/main/fall_3d.c,0040ff78,00413a0a,32,14950,0040fec0,44,Radar data at 40fec0 and long PS1 series with internal switch tables.,high,00412f94,fall_3d=23,0,0,28,2,908,0,2140,9,core,-104c=14 -1118=3 -10cc=3 -10f0=2 -1120=2 -10f4=2,-c04=19 -c30=7 -bec=2,23,core-26
+fan,,00413a10,004144b3,16,2695,00413a10,28,PS1 FAN sequence spans switch. Hotspot and fan diagnostics.,high,,fan=14,0,0,2,3,299,0,652,8,core,-d90=15,-a60=15,15,core-14
+findhit,,004144c0,004148a8,2,1000,004144c0,0,PS1 find_hit and geometry. Two functions between fills.,medium,,findhit=1,0,0,1,0,225,0,576,9,core,-d90=2,-a60=2,2,core-20
+fade,,004148b0,004149ab,3,251,004148b0,0,Palette calls to 47070c and clock-based fade.,medium,,,0,0,0,0,0,0,163,5,render,-d90=3,-a60=3,3,render-01
+flic,,004149b0,00415536,11,2890,004149b0,60,Intro and finish users. File reads and callback table 490d88..490d98.,medium,,,0,0,0,6,0,5,864,7,core,-d90=10,-a60=6 -a5c=3,9,core-09
+float_raster_wrap,,00415540,00415614,1,212,00415540,0,Unreferenced x87 wrapper calls 40f9c0. Function isolated by zero fill.,low,,,0,0,0,0,27,0,212,8,render,-d90=1,-a60=1,1,render-04
+gf_text,,00415620,004160b7,15,2711,00415620,0,Font diagnostics and PS1 MESSAGE text functions. DOS gfwrite is a possible alternate stem.,medium,,message=6,0,1,2,2,63,0,612,6,core,-dec=3 -d90=2 -e04=2 -da8=1 -e28=1 -e64=1,-a78=12 -a60=2,10,core-05
+clip600,,004160c0,00416260,1,416,004160c0,0,Frameless clipping. Following routine has a different placement in both siblings.,medium,,,0,0,0,1,0,0,416,2,asm,-d0=1,+320=1,1,asm-01
+masked_pixel,,00416260,004162b1,1,81,00416260,0,Pixel callback at 45d553. Sibling displacement break despite exact adjacency.,medium,,,0,0,0,1,0,0,81,1,asm,+57420=1,+a70=1,1,asm-01
+gfx_rle,,004162c0,00416cf5,7,2613,004162c0,0,Screen allocation and RLE drawing. Calls display startup and shutdown pair.,medium,,,0,0,0,4,0,0,852,5,render,-d00=3 -d10=2,-920=7,5,render-02
+gfx_span,,00416d00,00416f77,1,631,00416d00,0,Isolated function calls 4162c0 three times. No direct caller recorded.,low,,,0,0,0,0,28,0,631,7,render,-b70=1,-780=1,1,render-03
+gfx_fade,,00416f80,0041744c,8,1228,00416f80,0,Palette ramp and flash family uses 47070c and 470af8.,medium,,,0,0,0,2,9,0,276,5,render,-b70=3 -a2c=3,-780=6,6,render-01
+traverse,../mdksrc/main/traverse.c,00417450,0041f49a,59,32818,00417450,24,Distance trio moves with calc_camera. PS1 sequence through sniper bullets. Last routine called by traversal. Start may be 4174d0.,medium,0041970c 0041b0c0 0041e53c,traverse=25 main=1,1,7,35,9,1671,0,3444,9,core,+18c80=17 +18cf8=7 +18c28=7 +18d10=6 +18b64=5 +18b50=4 +18ae8=2,+1a4e8=24 +1a4f4=9 +1a500=6 +1a428=5 +1a420=4 +1a3dc=2,47,core-27
+gfx_rect,,0041f4a0,0041f62d,4,397,0041f4a0,0,Surface lock and palette conversion family after traverse. Used for loading and menus.,medium,,,0,0,0,1,0,0,160,4,render,,-8770=1 -8788=1,0,render-01
+gifread,../mdksrc/share/gifread.c,0041f630,00420032,3,2562,0041f630,0,pgif three functions including early helper and unreferenced tail.,high,0041f8a8,,1,1,1,0,0,0,1852,8,core,-8a10=3,-7c10=3,3,core-17
+gifwrite,,00420040,00420827,12,2023,00420040,0,GIF87a and screenshot files. DOS 28354 and 28680. fwrite helpers.,medium,,,0,3,7,2,0,0,536,6,core,-8a10=11,-7c10=11,11,core-04
+hud,,00420830,0042112f,7,2303,00420830,0,PS1 HUD sequence. DOS hud.c and retail display labels.,high,,hud=7,1,0,3,1,134,0,928,8,core,-8a10=4 -8a24=1,-7c10=6,5,core-19
+input,,00421130,00421343,3,531,00421130,0,Poll/init family calls DirectInput wrappers and key processing. Entry 4211b8 called by main.,medium,,,0,1,0,0,0,0,323,6,core,-8a20=3,-7c10=3,3,core-03
+interbsp,,00421350,00421798,6,1096,00421350,0,PS1 intersection series between input and intro.,high,,interbsp=3,0,0,3,2,77,0,528,6,core,-8a20=4,-7c10=4,4,core-04
+intro,../mdksrc/main/intro.c,004217a0,004218f8,3,344,004217a0,0,Three functions between fills with intro paths.,high,004217a0 00421804,,0,0,0,0,0,0,212,5,core,-8a20=3,-7c10=3,3,core-01
+keys,,00421900,004228f1,13,4081,00421900,0,KEYBITS and key handlers. 421d90 called from input.,medium,,,0,1,4,6,0,0,2913,7,core,-8a20=13,-7c10=13,13,core-11
+loadbsp,,00422900,00422a03,1,259,00422900,0,World parser used during arena loading. DOS loadbsp is a possible stem only.,low,,,1,0,0,1,0,0,259,2,core,-8a20=1,-7c10=1,1,core-01
+loading,,00422a10,00422bf3,3,483,00422a10,0,Progress renderer and two callers. Pointer from mdkinit.,medium,,,0,0,1,0,20,0,428,7,core,-8a20=2,-7c10=2,2,core-07
+loadmats,../mdksrc/share/loadmats.c,00422c00,004232a3,13,1699,00422c00,0,pgif 13 publics and material diagnostics.,high,00422c00 00422f80 004230f8,,1,3,2,1,4,1,632,7,core,-8a0c=2 -8a64=2,-7c10=10,4,core-08
+loadmto,,004232b0,004235c0,8,784,004232b0,0,MTO overlay loader and file state. No fill before pmem start.,medium,,,0,0,0,3,0,0,236,4,core,-8a70=5,-7c10=5,5,core-01
+mdkfopen,../mdksrc/main/mdkfopen.c,004235c0,00424093,17,2771,004235c0,0,pmem 17 functions. SAVES and SCRATCH pool starts after overlay text.,high,004238c0,,0,0,6,5,0,3,367,6,core,-8a70=15,-7c10=15,15,core-03
+mdkinit,,004240a0,0042453c,4,1180,004240a0,0,pmem four PS1 names and timer literals.,high,,mdkinit=4,0,0,0,0,10,0,792,7,core,-8a70=4,-7c10=4,4,core-08
+mem,,00424540,004250ac,18,2924,00424540,0,pmem allocator and guard diagnostics. DOS alloc/free correspondences.,high,,,0,12,6,3,0,0,376,5,core,-8a70=15,-d690=15,15,core-02
+memblock,../mdksrc/main/memblock.c,004250b0,004253f8,10,840,004250b0,0,pmem ten functions and level allocation state.,high,004250b0 00425118,,0,0,1,2,0,0,244,5,core,-8930=10,-8780=10,10,core-02
+message,,00425400,004258a0,3,1184,00425400,0,PS1 GenerateMessage and HandleMessages then queue reset at 42587c.,medium,,message=2,0,0,0,1,56,0,1032,7,core,-8930=1 -8920=1,-8780=3,2,core-10
+optdispl,../mdksrc/main/optdispl.c,004258a0,00425e66,5,1478,004258a0,0,popt five starts and CONST. Exact adjacency with message.,high,00425940 00425a64,,0,0,2,0,0,0,862,7,core,-8920=3 -8928=1,-8780=3 -8788=1,4,core-08
+opthelp,,00425e70,00426045,4,469,00425e70,0,popt HELP resources and CONST.,high,,,0,0,2,0,0,0,229,5,core,-8930=4,-8790=4,4,core-01
+options,../mdksrc/main/options.c,00426050,00427a56,18,6586,00426050,76,popt intro and menu controls. Three interior switch gaps.,high,0042793c,,0,0,12,1,83,0,2116,8,core,-8930=9 -8a2c=3,-8790=17,12,core-18
+optkey,,00427a60,0042812e,4,1742,00427a60,0,popt KM resources and CONST.,high,,,0,0,1,2,0,0,1394,6,core,-8a30=3,-8790=3,3,core-06
+optjoy,,00428130,00428ce3,9,2979,00428130,16,popt JOY resources and CONST.,high,,,0,0,7,2,12,0,1707,7,core,-8a30=5,-8790=5,5,core-11
+optload,../mdksrc/main/optload.c,00428cf0,00429729,5,2617,00428cf0,0,popt save browser and CONST.,high,00428cfc 00428f9c,,0,0,2,1,0,0,1577,7,core,-8a30=2,-8790=2,2,core-10
+optmenu,../mdksrc/main/optmenu.c,00429730,00429d3f,4,1439,00429730,112,popt menu switch and CONST.,high,00429730 004297a8,,0,0,2,0,0,0,1095,7,core,-8a40=1,-87a0=1,1,core-10
+optmouse,,00429d40,0042a8d5,9,2949,00429d40,16,popt mouse bindings and CONST.,high,,,0,0,6,4,20,0,1661,6,core,-8a70=4,-87d0=4,4,core-07
+optperf,../mdksrc/main/optperf.c,0042a8e0,0042b4cb,8,3051,0042a8e0,0,popt PRF menu and diagnostics.,high,0042a8e0 0042a9ec,,0,0,5,1,97,0,872,7,core,-895c=5,-87d0=2 -87e8=1,1,core-09
+optsave,,0042b4d0,0042bb40,5,1648,0042b4d0,0,Helper used three times by 42b75c. SAV extension and SV prompts.,medium,,,0,0,3,0,0,0,996,7,core,-8970=2 -8960=1,-8be0=5,3,core-10
+optsound,,0042bb40,0042c006,7,1222,0042bb40,0,SND controls and OPTSONG. Clean adjacency after save. Distinct BSS and a change of MDK95 displacement.,medium,,,0,0,3,0,0,0,742,7,core,-8940=5,-8be0=5,5,core-08
+optutil,,0042c010,0042c53d,15,1325,0042c010,0,Shared ARROW and SND_PUSH menu primitives used across save and sound.,medium,,,0,0,2,2,32,0,236,5,core,-8950=10,-8bf0=10,10,core-01
+password,,0042c540,0042d21a,2,3290,0042c540,0,PS1 PauseCode and code alphabet strings.,high,,password=1,0,0,1,0,0,0,3114,9,core,-8950=2,-8bf0=2,2,core-19
+pause,,0042d220,0042d3cd,3,429,0042d220,0,PAUSED literal and three routines between fills.,medium,,,0,0,1,0,0,0,244,6,core,-8950=3,-8bf0=3,3,core-02
+perfchec,../mdksrc/main/perfchec.c,0042d3d0,0042d9be,2,1518,0042d3d0,0,FAILWAIT and performance strings.,high,0042d71c,,0,0,1,0,114,0,844,8,core,-8830=1,-8bf0=2,1,core-19
+picture_frame,,0042d9c0,0042db64,2,420,0042d9c0,0,Texture frame helper pair called by VM. 42dadc only called by 42d9c0.,low,,,0,0,1,1,32,0,284,5,render,-885c=1,-8bf0=2,1,render-01
+processor,,0042db70,0042de59,2,745,0042db70,0,CPU vendor strings and local probe.,medium,,,0,0,1,1,0,0,457,4,core,-8860=2,-8bf0=2,2,core-01
+ray_test,,0042de60,0042e059,1,505,0042de60,0,Geometry routine called by findhit and interbsp.,low,,,0,0,0,1,65,0,505,5,core,-8860=1,-8bf0=1,1,core-02
+password_shift,,0042e060,0042e0f3,1,147,0042e060,0,Reverse traversal with rotating letter and digit offsets. Used by password and main.,medium,,,0,0,0,0,0,0,147,5,core,-8860=1,-8bf0=1,1,core-01
+readbin,../mdksrc/share/readbin.c,0042e100,0042e601,7,1281,0042e100,0,prdb seven stream readers.,high,0042e100 0042e208,,1,1,0,0,0,5,264,8,core,-8860=7,-8bf0=7,7,core-13
+readcfg,,0042e610,0042eba4,3,1372,0042e610,56,Key defaults plus MDK.CFG reader and writer. Two internal switches.,medium,,,0,1,0,1,6,0,824,6,core,-8860=1,-8bf0=1,1,core-05
+savegame,../mdksrc/main/savegame.c,0042ebb0,00430cd8,32,8488,0042ebb0,0,prdb packet family through 430c74.,high,0042ebdc 0042ed40,,1,6,20,3,2,0,1704,7,core,-8900=24 -8998=3 -899c=1,-8c90=15 -8c80=8 -8c50=5,27,core-12
+setup_stub,,00430ce0,00430ce7,1,7,00430ce0,0,Empty seven-byte function between fills called by main and airstrike.,low,,,0,0,0,1,0,0,7,0,core,,,0,core-01
+setupob,../mdksrc/share/setupob.c,00430cf0,00431088,2,920,00430cf0,0,PS1 setup pair and DOS setupob.c.,high,00430cf0,setupob=2,1,2,0,0,0,0,728,7,core,-8900=1,-8c60=1,1,core-08
+soundset,../mdksrc/main/soundset.c,00431090,00431af6,18,2662,00431090,0,Sound lists and overflow diagnostic. DOS 2e254.,high,004313f8,,1,1,2,3,0,0,584,6,core,-8900=16,-8c60=12 -8c64=3,15,core-04
+stats,,00431b00,0043393d,16,7705,00431b00,36,PS1 stats and debrief sequence across two switches. STATS resources.,high,,stats=12,0,0,11,1,290,0,1160,8,core,-88ec=4 -891c=3,-8c60=8 -8c9c=5,7,core-16
+state_scale,,00433940,00433b49,5,505,00433940,16,State copy pair and float controls with shared callers in fall and stream. Switch before 433aec.,low,,,0,0,0,3,68,0,316,6,core,-88e0=3,-8c90=3,3,core-02
+stream,,00433b50,00438ff6,30,21670,00433b50,0,"PS1 STREAM sequence, streaming assets and drawing callees. Tail 438f50 also used by STREAM_AddLayer.",high,,stream=20,0,0,23,3,1639,11,5972,11,core,-8a00=11 -89ec=4 -a5d8=2,-8c78=13 -8c94=5 -8c80=2 -8e68=2,17,core-29
+streamer,,00439000,004398ef,9,2287,00439000,0,PS1 streamer sequence and pool initialization.,high,,streamer=6,0,0,0,4,105,0,607,6,core,-a5e0=9,-8e70=9,9,core-05
+strikean,,004398f0,0043a036,2,1862,004398f0,0,PS1 airstrike and X_STRIK resources. Tail called by first.,high,,strikean=1,0,0,1,0,140,0,1152,9,core,-a5f0=1,-8e8c=1,1,core-20
+strmatch,,0043a040,0043a112,4,210,0043a040,0,Four short routines in PS1 string match order.,high,,strmatch=1,0,0,0,4,0,0,58,1,core,-a5f0=4,-8e90=4,4,core-01
+timer,,0043a120,0043a7d5,10,1717,0043a120,0,Frame timer calls time service. VOID and debug display tail lack aligned break.,medium,,,0,1,2,6,32,0,585,4,core,-a5f0=7,-8e90=8,7,core-01
+tr_alien,,0043a7e0,0044021d,49,23101,0043a7e0,0,43a89c calls leading animation helper. PS1 alien series and large move in siblings.,high,,tr_alien=37,0,4,22,6,1721,0,2020,9,core,+1aad0=41 +1ad20=4,+1c810=47,45,core-25
+trig,,00440220,004402fe,5,222,00440220,0,atan2 and sine family. Contiguous floating constants.,medium,,,0,1,0,3,29,0,104,5,core,-82f0=5,-6990=5,5,core-01
+tr_alcmd,../mdksrc/main/tr_alcmd.c,00440300,0045d7f7,27,120055,00440300,0,PS1 command series from gosub_error through GenerateBLUPos. Huge tcmd_alien inside.,high,0045c510,tr_alcmd=23,1,6,20,4,3477,0,103868,14,vm,-82f4=15 -82f0=7 -8304=3,-6808=19 -6990=7,25,vm-01
+pixel_lookup,,0045d800,0045d8bb,2,187,0045d800,0,Two parallel fixed-point pixel loops. Separate 3DFX placement from command interpreter.,medium,,,0,0,0,2,0,0,96,1,asm,,+11c60=2,0,asm-01
+scan_words,,0045d8c0,0045da3e,1,382,0045d8c0,0,Word stores called from 40e720.,medium,,,0,0,0,1,0,0,382,2,asm,,+11c60=1,0,asm-01
+tr_alops,,0045da40,004616e6,39,15526,0045da40,0,"PS1 alien operations, bounding boxes and hide logic.",high,,tr_alops=35,0,3,3,8,1853,0,1544,9,core,-2d50=39,-1010=39,39,core-23
+tr_bull,,004616f0,004645a8,25,11940,004616f0,20,Four camera functions as in PS1 before create_bullet. Save helpers reference bullet callbacks.,high,,tr_bull=14,0,1,8,4,859,1,1964,9,core,-2d50=25,-1010=25,25,core-24
+tr_damp,,004645c8,0046c43e,34,32374,004645b0,0,Prefix at 4645b0. PS1 sniper through chaingun and DOS tr_damp.,high,,tr_damp=28,1,2,18,11,2148,0,6032,10,core,-2d7c=22 -2d60=8 -2d50=1,-1020=31 -1010=1,31,core-28
+tr_pick,,0046c440,0046da06,15,5526,0046c440,48,Empty entry plausibly ReadNPickups. PS1 pickup controls through cow drop and DOS tr_pick.,high,,tr_pick=9,1,1,3,6,165,0,1208,6,core,-2ce8=7 -2d68=4,-1020=13,11,core-06
+xform3d,,0046da10,0046e30c,17,2300,0046da10,0,Projection and matrix family around PS1 xform series.,medium,,xform3d=4,0,2,0,10,572,2,308,7,core,-2cf0=14,-1020=14,14,core-07
+winkeys,,0046e310,0046e4a4,2,404,0046e310,0,Window procedure and keyboard callers. Key state data.,medium,,,0,0,0,1,0,2,300,6,platform,-2cf0=2,-1020=2,2,platform-01
+wininput,,0046e4b0,0046ec65,7,1973,0046e4b0,0,DirectInput and mouse failure strings with polling wrappers.,medium,,,0,0,1,0,52,21,548,9,platform,-2cf0=7,-1020=7,7,platform-01
+winsound,,0046ec70,0046f433,23,1987,0046ec70,0,SoundInit and dsb diagnostics. Most bodies differ in both siblings.,medium,,,0,0,7,1,9,18,316,8,platform,-2cf0=1 -2d50=1 -2eac=1,-1020=1 -1080=1 -11dc=1,3,platform-01
+wintime,,0046f440,0046f453,1,19,0046f440,0,timeGetTime wrapper used by frame timer.,high,,,0,0,0,0,0,1,19,6,platform,-2df0=1,-1120=1,1,platform-01
+winvideo,,0046f460,0046fc0f,10,1967,0046f460,0,Presentation and conversion family ending in lock and palette helpers. Late 3DFX overlap.,medium,,,0,3,0,2,0,22,488,7,render,,-125c=4,0,render-03
+window,,0046fc10,004701cb,9,1467,0046fc10,0,"Window procedure, instance init and shutdown. D3D Init failed in 470100.",medium,,,0,1,3,0,0,24,776,9,platform,-30f0=7,-1250=7,7,platform-01
+palette,,004701d0,00470b37,15,2407,004701d0,0,Colour packers used by DirectDraw plus palette setters and getter.,medium,,,0,0,0,10,0,12,420,5,render,-34e4=1,-1260=1 -16e0=1,1,render-01
+scale_words,,00470b40,00470dbb,2,635,00470b40,0,Pixel loop pair with 360-row second loop. Shared with 3DFX.,medium,,,0,0,0,2,0,0,412,2,asm,,-14a0=2,0,asm-01
+d3d_execute,,00470dc0,0047260c,11,6220,00470dc0,0,"Execute buffer lock, material and submit functions use common helpers.",high,,,0,0,3,0,165,4,1656,9,render,,,0,render-06
+d3d_overlay,,00472610,00472728,1,280,00472610,0,Isolated surface lock user called from 46cce4.,low,,,0,0,0,0,0,0,280,6,render,,,0,render-02
+d3d_device,,00472730,00473d0b,15,5595,00472730,0,"Device enumeration, creation and error strings with shared error helper.",high,,,0,0,5,2,0,23,2748,10,render,,,0,render-08
+ddraw,,00473d10,0047448c,7,1916,00473d10,0,DirectDraw creation and surface locking. Includes first two stubs called by gfx_rle.,high,,,0,0,0,2,0,24,1112,8,render,,,0,render-04
+texture,,00474494,00475858,32,5060,00474490,0,"Prefix 474490. Texture allocation, lookup and converters. Some 3DFX overlap and sibling filename.",medium,,,0,0,15,5,38,33,1284,9,render,,-3288=4 -3110=3 -3238=1,0,render-05
+gfxtback,,00475868,00475fc1,4,1881,00475860,0,Prefix 475860. Backdrop surfaces and sky drawing. 3DFX filename analogy.,medium,,,0,0,0,0,14,8,1141,9,render,,,0,render-05
+optd3d,../mdksrc/d3d/optd3d.c,00475fe8,00476fe8,9,4008,00475fd0,88,Prefix 475fd0. 476008 calls 47678c. Two internal switch gaps.,high,0047667c 0047678c,,0,0,6,2,172,0,1308,7,render,,,0,render-03
+finish,../mdksrc/main/finish.c,00476ff0,004779a7,14,2487,00476ff0,0,FLIC and FINISH.BNI plus movie client 477870. Shared again after D3D options.,high,0047730c 004777f4,,0,0,5,1,15,12,648,8,core,+3df0=6 +3e04=2,-4c90=8 -4c60=1,7,core-14
+muse5,,004779b0,0047915c,13,6060,004779b0,0,PS1 cinematic family and XM5 resources.,high,,muse5=7,0,0,9,1,459,0,2296,9,core,+3e00=10,-4c50=11,10,core-21
+cdcheck,,00479160,004793bf,3,607,00479160,0,"CD_NONE, CD_OK and CD_QUIT resource checks before runtime.",medium,,,0,0,2,0,0,3,307,8,core,+3de0=3,-4c60=2,2,core-14
+matherr_bridge,,0048420e,00484213,1,5,0048420e,0,Five-byte jump to 402ab8 between runtime entries. DGROUP pointer at 492e00. Canonical kind retained.,low,,,0,0,0,1,0,0,5,0,special,,,0,special-01
+mve_setup,,00485b80,00485e33,12,566,00485b80,125,Stack arguments and callbacks used by 477870. Movie controls before VGA routine.,low,,,0,0,1,7,0,1,195,5,movie,+3de0=7,-4c50=7,7,movie-01
+mve_vga,,00485e40,00485e68,1,40,00485e40,0,Standalone VGA I/O candidate inside movie area. May be part of adjacent library object.,low,,,0,0,0,1,0,0,40,0,asm,+3de0=1,-4c50=1,1,asm-01
+mve_player,,00485e70,00487c29,51,7018,00485e70,591,"Prep, step and end calls plus error strings. Includes differently aligned library code.",low,,,0,0,37,16,0,41,1508,8,movie,+3de0=38,-4c50=38,38,movie-01
+mve_decode,,00487c2c,0048e13c,85,25866,00487c2c,6,Packed display and codec helpers with shared tables and state. Possible internal assembler object cuts.,low,,,0,0,8,75,0,8,2720,5,asm,+3de0=64,-4c50=64,64,asm-02
