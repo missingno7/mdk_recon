@@ -1,0 +1,6872 @@
+{
+ "MDKD3D": {
+  "sha256": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+  "startup": {
+   "entry": "0x47974c",
+   "crt": "0x47c2e6",
+   "WinMain": "0x40272c",
+   "entry_word": "0x401003",
+   "crt_tail": [
+    "47c36a push 0xa",
+    "47c36c mov edx, dword ptr [0x4927b0]",
+    "47c372 push edx",
+    "47c373 push 0",
+    "47c375 push 0",
+    "47c377 call dword ptr cs:[0x48f380]",
+    "47c37e push eax",
+    "47c37f call 0x40272c",
+    "47c384 call 0x4796fa",
+    "47c389 mov esp, ebp",
+    "47c38b pop ebp",
+    "47c38c pop edx",
+    "47c38d pop ecx",
+    "47c38e pop ebx",
+    "47c38f ret "
+   ],
+   "calls": [
+    [
+     "__InitRtns",
+     "0x47c249",
+     true
+    ],
+    [
+     "memset_",
+     "0x4793c0",
+     true
+    ],
+    [
+     "__NTMainInit_",
+     "0x47bc96",
+     true
+    ],
+    [
+     "stackavail_",
+     "0x481420",
+     true
+    ],
+    [
+     "__GRO",
+     "0x481470",
+     true
+    ],
+    [
+     "__CommonInit_",
+     "0x4814a4",
+     null
+    ],
+    [
+     "_WinMain@16",
+     "0x40272c",
+     null
+    ],
+    [
+     "exit_",
+     "0x4796fa",
+     true
+    ]
+   ]
+  },
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "imports": [
+   {
+    "dll": "GDI32.dll",
+    "ilt": "0x48f0a0",
+    "iat": "0x48f270",
+    "imports": [
+     {
+      "name": "CreateFontA",
+      "hint": 1,
+      "iat": "0x48f270",
+      "thunk": [
+       "0x48e1f0"
+      ],
+      "cs_calls": [
+       "0x4740db"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDeviceCaps",
+      "hint": 2,
+      "iat": "0x48f274",
+      "thunk": [
+       "0x48e1fc"
+      ],
+      "cs_calls": [
+       "0x47024c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetStockObject",
+      "hint": 3,
+      "iat": "0x48f278",
+      "thunk": [
+       "0x48e20e"
+      ],
+      "cs_calls": [
+       "0x4700da"
+      ],
+      "ref_count": 2
+     }
+    ]
+   },
+   {
+    "dll": "WINMM.dll",
+    "ilt": "0x48f0b0",
+    "iat": "0x48f280",
+    "imports": [
+     {
+      "name": "joyGetDevCapsA",
+      "hint": 1,
+      "iat": "0x48f280",
+      "thunk": [
+       "0x48e27a"
+      ],
+      "cs_calls": [
+       "0x46e504"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "joyGetNumDevs",
+      "hint": 2,
+      "iat": "0x48f284",
+      "thunk": [
+       "0x48e280"
+      ],
+      "cs_calls": [
+       "0x46e4d9"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "joyGetPosEx",
+      "hint": 3,
+      "iat": "0x48f288",
+      "thunk": [
+       "0x48e274"
+      ],
+      "cs_calls": [
+       "0x46e72c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "timeGetTime",
+      "hint": 4,
+      "iat": "0x48f28c",
+      "thunk": [
+       "0x48e26e"
+      ],
+      "cs_calls": [
+       "0x46f445"
+      ],
+      "ref_count": 7
+     }
+    ]
+   },
+   {
+    "dll": "USER32.dll",
+    "ilt": "0x48f0c4",
+    "iat": "0x48f294",
+    "imports": [
+     {
+      "name": "BeginPaint",
+      "hint": 1,
+      "iat": "0x48f294",
+      "thunk": [
+       "0x48e244"
+      ],
+      "cs_calls": [
+       "0x46fee1"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "CharUpperBuffA",
+      "hint": 2,
+      "iat": "0x48f298",
+      "thunk": [
+       "0x48e2aa"
+      ],
+      "cs_calls": [
+       "0x483e04"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ClientToScreen",
+      "hint": 3,
+      "iat": "0x48f29c",
+      "thunk": [
+       "0x48e1ea"
+      ],
+      "cs_calls": [
+       "0x4770db"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "CreateWindowExA",
+      "hint": 4,
+      "iat": "0x48f2a0",
+      "thunk": [
+       "0x48e226"
+      ],
+      "cs_calls": [
+       "0x470021"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DefWindowProcA",
+      "hint": 5,
+      "iat": "0x48f2a4",
+      "thunk": [
+       "0x48e24a"
+      ],
+      "cs_calls": [
+       "0x46fe8e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DispatchMessageA",
+      "hint": 6,
+      "iat": "0x48f2a8",
+      "thunk": [
+       "0x48e22c"
+      ],
+      "cs_calls": [
+       "0x46ffdc",
+       "0x47797f"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "EndPaint",
+      "hint": 7,
+      "iat": "0x48f2ac",
+      "thunk": [
+       "0x48e23e"
+      ],
+      "cs_calls": [
+       "0x46feed"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCursor",
+      "hint": 8,
+      "iat": "0x48f2b0",
+      "thunk": [
+       "0x48e262"
+      ],
+      "cs_calls": [
+       "0x46fc30"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDC",
+      "hint": 9,
+      "iat": "0x48f2b4",
+      "thunk": [
+       "0x48e202"
+      ],
+      "cs_calls": [
+       "0x470240"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetMessageA",
+      "hint": 10,
+      "iat": "0x48f2b8",
+      "thunk": [
+       "0x48e1de"
+      ],
+      "cs_calls": [
+       "0x477965"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LoadIconA",
+      "hint": 11,
+      "iat": "0x48f2bc",
+      "thunk": [
+       "0x48e214"
+      ],
+      "cs_calls": [
+       "0x4700c8"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "OffsetRect",
+      "hint": 12,
+      "iat": "0x48f2c0",
+      "thunk": [
+       "0x48e1e4"
+      ],
+      "cs_calls": [
+       "0x4770f3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "PeekMessageA",
+      "hint": 13,
+      "iat": "0x48f2c4",
+      "thunk": [
+       "0x48e238"
+      ],
+      "cs_calls": [
+       "0x46ffb3",
+       "0x47792d"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "PostQuitMessage",
+      "hint": 14,
+      "iat": "0x48f2c8",
+      "thunk": [
+       "0x48e256"
+      ],
+      "cs_calls": [
+       "0x46fc5a",
+       "0x46fccd",
+       "0x477942"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "RegisterClassA",
+      "hint": 15,
+      "iat": "0x48f2cc",
+      "thunk": [
+       "0x48e208"
+      ],
+      "cs_calls": [
+       "0x4700e8"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ReleaseDC",
+      "hint": 16,
+      "iat": "0x48f2d0",
+      "thunk": [
+       "0x48e1f6"
+      ],
+      "cs_calls": [
+       "0x47025b"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetCursor",
+      "hint": 17,
+      "iat": "0x48f2d4",
+      "thunk": [
+       "0x48e25c"
+      ],
+      "cs_calls": [
+       "0x46fc44",
+       "0x46ff29"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetCursorPos",
+      "hint": 18,
+      "iat": "0x48f2d8",
+      "thunk": [
+       "0x48e250"
+      ],
+      "cs_calls": [
+       "0x46fc83",
+       "0x46fde1",
+       "0x46fe5b",
+       "0x47019b"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "SetFocus",
+      "hint": 19,
+      "iat": "0x48f2dc",
+      "thunk": [
+       "0x48e21a"
+      ],
+      "cs_calls": [
+       "0x47006b"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ShowCursor",
+      "hint": 20,
+      "iat": "0x48f2e0",
+      "thunk": [
+       "0x48e268"
+      ],
+      "cs_calls": [
+       "0x46fc17",
+       "0x46fc29",
+       "0x4701bd"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "TranslateMessage",
+      "hint": 21,
+      "iat": "0x48f2e4",
+      "thunk": [
+       "0x48e232"
+      ],
+      "cs_calls": [
+       "0x46ffd0",
+       "0x477974"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "UpdateWindow",
+      "hint": 22,
+      "iat": "0x48f2e8",
+      "thunk": [
+       "0x48e220"
+      ],
+      "cs_calls": [
+       "0x470063"
+      ],
+      "ref_count": 2
+     }
+    ]
+   },
+   {
+    "dll": "KERNEL32.dll",
+    "ilt": "0x48f120",
+    "iat": "0x48f2f0",
+    "imports": [
+     {
+      "name": "CloseHandle",
+      "hint": 1,
+      "iat": "0x48f2f0",
+      "thunk": [
+       "0x48e1a8"
+      ],
+      "cs_calls": [
+       "0x47a990",
+       "0x47ac8a",
+       "0x47ad86",
+       "0x47c20f",
+       "0x47d473",
+       "0x47febe",
+       "0x48477d",
+       "0x484889"
+      ],
+      "ref_count": 9
+     },
+     {
+      "name": "CreateEventA",
+      "hint": 2,
+      "iat": "0x48f2f4",
+      "thunk": [
+       "0x48e364"
+      ],
+      "cs_calls": [
+       "0x47fb9e",
+       "0x48482a"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "CreateFileA",
+      "hint": 3,
+      "iat": "0x48f2f8",
+      "thunk": [
+       "0x48e1b4"
+      ],
+      "cs_calls": [
+       "0x47a963",
+       "0x47ac5e",
+       "0x47d41e",
+       "0x47d444",
+       "0x482598",
+       "0x4825c4"
+      ],
+      "ref_count": 7
+     },
+     {
+      "name": "CreateThread",
+      "hint": 4,
+      "iat": "0x48f2fc",
+      "thunk": [
+       "0x48e298"
+      ],
+      "cs_calls": [
+       "0x48485d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DeleteCriticalSection",
+      "hint": 5,
+      "iat": "0x48f300",
+      "thunk": [
+       "0x48e35e"
+      ],
+      "cs_calls": [
+       "0x47fc20"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DeleteFileA",
+      "hint": 6,
+      "iat": "0x48f304",
+      "thunk": [
+       "0x48e178"
+      ],
+      "cs_calls": [
+       "0x47b7cf"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DosDateTimeToFileTime",
+      "hint": 7,
+      "iat": "0x48f308",
+      "thunk": [
+       "0x48e394"
+      ],
+      "cs_calls": [
+       "0x47d9be"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "EnterCriticalSection",
+      "hint": 8,
+      "iat": "0x48f30c",
+      "thunk": [
+       "0x48e34c"
+      ],
+      "cs_calls": [
+       "0x47fd16"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ExitProcess",
+      "hint": 9,
+      "iat": "0x48f310",
+      "thunk": [
+       "0x48e16c"
+      ],
+      "cs_calls": [
+       "0x47ba98",
+       "0x47bd23",
+       "0x4805ee"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "ExitThread",
+      "hint": 10,
+      "iat": "0x48f314",
+      "thunk": [
+       "0x48e28c"
+      ],
+      "cs_calls": [
+       "0x4848bf"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FileTimeToDosDateTime",
+      "hint": 11,
+      "iat": "0x48f318",
+      "thunk": [
+       "0x48e39a"
+      ],
+      "cs_calls": [
+       "0x47d99d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FileTimeToLocalFileTime",
+      "hint": 12,
+      "iat": "0x48f31c",
+      "thunk": [
+       "0x48e3a0"
+      ],
+      "cs_calls": [
+       "0x47d98f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FindClose",
+      "hint": 13,
+      "iat": "0x48f320",
+      "thunk": [
+       "0x48e1c0"
+      ],
+      "cs_calls": [
+       "0x47a861",
+       "0x47a8e2",
+       "0x47ab14"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "FindFirstFileA",
+      "hint": 14,
+      "iat": "0x48f324",
+      "thunk": [
+       "0x48e1c6"
+      ],
+      "cs_calls": [
+       "0x47a82b",
+       "0x47aafd"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "FindNextFileA",
+      "hint": 15,
+      "iat": "0x48f328",
+      "thunk": [
+       "0x48e1ba"
+      ],
+      "cs_calls": [
+       "0x47a8a0",
+       "0x47da33"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "FlushFileBuffers",
+      "hint": 16,
+      "iat": "0x48f32c",
+      "thunk": [
+       "0x48e2f2"
+      ],
+      "cs_calls": [
+       "0x48135e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetACP",
+      "hint": 17,
+      "iat": "0x48f330",
+      "thunk": [
+       "0x48e2c2"
+      ],
+      "cs_calls": [
+       "0x482b5d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCPInfo",
+      "hint": 18,
+      "iat": "0x48f334",
+      "thunk": [
+       "0x48e2b6"
+      ],
+      "cs_calls": [
+       "0x482c06"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCommandLineA",
+      "hint": 19,
+      "iat": "0x48f338",
+      "thunk": [
+       "0x48e154"
+      ],
+      "cs_calls": [
+       "0x47bb60"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCommandLineW",
+      "hint": 20,
+      "iat": "0x48f33c",
+      "thunk": [
+       "0x48e14e"
+      ],
+      "cs_calls": [
+       "0x47bbbc"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetConsoleMode",
+      "hint": 21,
+      "iat": "0x48f340",
+      "thunk": [
+       "0x48e2e0"
+      ],
+      "cs_calls": [
+       "0x481b69"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentDirectoryA",
+      "hint": 22,
+      "iat": "0x48f344",
+      "thunk": [
+       "0x48e38e"
+      ],
+      "cs_calls": [
+       "0x47db41"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentProcessId",
+      "hint": 23,
+      "iat": "0x48f348",
+      "thunk": [
+       "0x48e142"
+      ],
+      "cs_calls": [
+       "0x47be66"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentThreadId",
+      "hint": 24,
+      "iat": "0x48f34c",
+      "thunk": [
+       "0x48e358"
+      ],
+      "cs_calls": [
+       "0x47fccd",
+       "0x482325",
+       "0x4824fb",
+       "0x484811"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "GetCurrentThread",
+      "hint": 25,
+      "iat": "0x48f350",
+      "thunk": [
+       "0x48e29e"
+      ],
+      "cs_calls": [
+       "0x4847f3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDriveTypeA",
+      "hint": 26,
+      "iat": "0x48f354",
+      "thunk": [
+       "0x48e1d2"
+      ],
+      "cs_calls": [
+       "0x479247"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetEnvironmentStrings",
+      "hint": 27,
+      "iat": "0x48f358",
+      "thunk": [
+       "0x48e166"
+      ],
+      "cs_calls": [
+       "0x47baa4"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileAttributesA",
+      "hint": 28,
+      "iat": "0x48f35c",
+      "thunk": [
+       "0x48e184"
+      ],
+      "cs_calls": [
+       "0x47ad9c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileTime",
+      "hint": 29,
+      "iat": "0x48f360",
+      "thunk": [
+       "0x48e19c"
+      ],
+      "cs_calls": [
+       "0x47ac7e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileType",
+      "hint": 30,
+      "iat": "0x48f364",
+      "thunk": [
+       "0x48e1ae"
+      ],
+      "cs_calls": [
+       "0x47a972",
+       "0x4817d9"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetFullPathNameA",
+      "hint": 31,
+      "iat": "0x48f368",
+      "thunk": [
+       "0x48e388"
+      ],
+      "cs_calls": [
+       "0x47dc22"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetLastError",
+      "hint": 32,
+      "iat": "0x48f36c",
+      "thunk": [
+       "0x48e1a2"
+      ],
+      "cs_calls": [
+       "0x47a9a4",
+       "0x47d975",
+       "0x47fd58"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "GetLocalTime",
+      "hint": 33,
+      "iat": "0x48f370",
+      "thunk": [
+       "0x48e172"
+      ],
+      "cs_calls": [
+       "0x47b864"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetLogicalDrives",
+      "hint": 34,
+      "iat": "0x48f374",
+      "thunk": [
+       "0x48e1d8"
+      ],
+      "cs_calls": [
+       "0x4791ff"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetModuleFileNameA",
+      "hint": 35,
+      "iat": "0x48f378",
+      "thunk": [
+       "0x48e15a"
+      ],
+      "cs_calls": [
+       "0x47bb33",
+       "0x47bc50",
+       "0x480108"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "GetModuleFileNameW",
+      "hint": 36,
+      "iat": "0x48f37c",
+      "thunk": [
+       "0x48e322"
+      ],
+      "cs_calls": [
+       "0x4800e5"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetModuleHandleA",
+      "hint": 37,
+      "iat": "0x48f380",
+      "thunk": [
+       "0x48e148"
+      ],
+      "cs_calls": [
+       "0x47bca0",
+       "0x47c377"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetOEMCP",
+      "hint": 38,
+      "iat": "0x48f384",
+      "thunk": [
+       "0x48e2bc"
+      ],
+      "cs_calls": [
+       "0x482b70",
+       "0x482c7b"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetProcAddress",
+      "hint": 39,
+      "iat": "0x48f388",
+      "thunk": [
+       "0x48e30a"
+      ],
+      "cs_calls": [
+       "0x4801fc"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetStdHandle",
+      "hint": 40,
+      "iat": "0x48f38c",
+      "thunk": [
+       "0x48e36a"
+      ],
+      "cs_calls": [
+       "0x47fb39",
+       "0x47fb57",
+       "0x47fb75"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "GetTimeZoneInformation",
+      "hint": 41,
+      "iat": "0x48f390",
+      "thunk": [
+       "0x48e376"
+      ],
+      "cs_calls": [
+       "0x47f5a6"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetVersion",
+      "hint": 42,
+      "iat": "0x48f394",
+      "thunk": [
+       "0x48e160"
+      ],
+      "cs_calls": [
+       "0x47bab8",
+       "0x4800cd"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetVolumeInformationA",
+      "hint": 43,
+      "iat": "0x48f398",
+      "thunk": [
+       "0x48e1cc"
+      ],
+      "cs_calls": [
+       "0x47927a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "InitializeCriticalSection",
+      "hint": 44,
+      "iat": "0x48f39c",
+      "thunk": [
+       "0x48e352"
+      ],
+      "cs_calls": [
+       "0x47fcfb",
+       "0x47ffba"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "LeaveCriticalSection",
+      "hint": 45,
+      "iat": "0x48f3a0",
+      "thunk": [
+       "0x48e346"
+      ],
+      "cs_calls": [
+       "0x47fd48"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LoadLibraryA",
+      "hint": 46,
+      "iat": "0x48f3a4",
+      "thunk": [
+       "0x48e310"
+      ],
+      "cs_calls": [
+       "0x4801e9"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LocalFileTimeToFileTime",
+      "hint": 47,
+      "iat": "0x48f3a8",
+      "thunk": [
+       "0x48e190"
+      ],
+      "cs_calls": [
+       "0x47ad3b",
+       "0x47ad5d",
+       "0x47d9cb"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "MoveFileA",
+      "hint": 48,
+      "iat": "0x48f3ac",
+      "thunk": [
+       "0x48e2f8"
+      ],
+      "cs_calls": [
+       "0x48130f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "MultiByteToWideChar",
+      "hint": 49,
+      "iat": "0x48f3b0",
+      "thunk": [
+       "0x48e31c"
+      ],
+      "cs_calls": [
+       "0x48012a",
+       "0x48165e"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "ReadConsoleInputA",
+      "hint": 50,
+      "iat": "0x48f3b4",
+      "thunk": [
+       "0x48e2e6"
+      ],
+      "cs_calls": [
+       "0x481a96"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ReadFile",
+      "hint": 51,
+      "iat": "0x48f3b8",
+      "thunk": [
+       "0x48e3ac"
+      ],
+      "cs_calls": [
+       "0x47d744"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetConsoleCtrlHandler",
+      "hint": 52,
+      "iat": "0x48f3bc",
+      "thunk": [
+       "0x48e2ce"
+      ],
+      "cs_calls": [
+       "0x482737",
+       "0x482765"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetConsoleMode",
+      "hint": 53,
+      "iat": "0x48f3c0",
+      "thunk": [
+       "0x48e2da"
+      ],
+      "cs_calls": [
+       "0x481b73",
+       "0x481b88"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetCurrentDirectoryA",
+      "hint": 54,
+      "iat": "0x48f3c4",
+      "thunk": [
+       "0x48e382"
+      ],
+      "cs_calls": [
+       "0x47dc6d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetEnvironmentVariableA",
+      "hint": 55,
+      "iat": "0x48f3c8",
+      "thunk": [
+       "0x48e2b0"
+      ],
+      "cs_calls": [
+       "0x483adf",
+       "0x484986"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetEnvironmentVariableW",
+      "hint": 56,
+      "iat": "0x48f3cc",
+      "thunk": [
+       "0x48e286"
+      ],
+      "cs_calls": [
+       "0x4848fb"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetEvent",
+      "hint": 57,
+      "iat": "0x48f3d0",
+      "thunk": [
+       "0x48e2a4"
+      ],
+      "cs_calls": [
+       "0x484799"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetFilePointer",
+      "hint": 58,
+      "iat": "0x48f3d4",
+      "thunk": [
+       "0x48e13c"
+      ],
+      "cs_calls": [
+       "0x47c190",
+       "0x47d625",
+       "0x47d7bc"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "SetFileTime",
+      "hint": 59,
+      "iat": "0x48f3d8",
+      "thunk": [
+       "0x48e18a"
+      ],
+      "cs_calls": [
+       "0x47ad74"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetLastError",
+      "hint": 60,
+      "iat": "0x48f3dc",
+      "thunk": [
+       "0x48e33a"
+      ],
+      "cs_calls": [
+       "0x47fd8a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetStdHandle",
+      "hint": 61,
+      "iat": "0x48f3e0",
+      "thunk": [
+       "0x48e370"
+      ],
+      "cs_calls": [
+       "0x47fa99"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetUnhandledExceptionFilter",
+      "hint": 62,
+      "iat": "0x48f3e4",
+      "thunk": [
+       "0x48e2fe"
+      ],
+      "cs_calls": [
+       "0x480643"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SystemTimeToFileTime",
+      "hint": 63,
+      "iat": "0x48f3e8",
+      "thunk": [
+       "0x48e196"
+      ],
+      "cs_calls": [
+       "0x47ad2a",
+       "0x47ad4c"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "TlsAlloc",
+      "hint": 64,
+      "iat": "0x48f3ec",
+      "thunk": [
+       "0x48e334"
+      ],
+      "cs_calls": [
+       "0x47fdd4",
+       "0x47fe07"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "TlsFree",
+      "hint": 65,
+      "iat": "0x48f3f0",
+      "thunk": [
+       "0x48e328"
+      ],
+      "cs_calls": [
+       "0x47fee3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "TlsGetValue",
+      "hint": 66,
+      "iat": "0x48f3f4",
+      "thunk": [
+       "0x48e340"
+      ],
+      "cs_calls": [
+       "0x47fd68",
+       "0x47fe89",
+       "0x4822f7"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "TlsSetValue",
+      "hint": 67,
+      "iat": "0x48f3f8",
+      "thunk": [
+       "0x48e32e"
+      ],
+      "cs_calls": [
+       "0x47fe66",
+       "0x47feae",
+       "0x47fffc",
+       "0x4823d7"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "UnhandledExceptionFilter",
+      "hint": 68,
+      "iat": "0x48f3fc",
+      "thunk": [
+       "0x48e304"
+      ],
+      "cs_calls": [
+       "0x4805e1"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualAlloc",
+      "hint": 69,
+      "iat": "0x48f400",
+      "thunk": [
+       "0x48e37c"
+      ],
+      "cs_calls": [
+       "0x47e0dc"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualFree",
+      "hint": 70,
+      "iat": "0x48f404",
+      "thunk": [
+       "0x48e2ec"
+      ],
+      "cs_calls": [
+       "0x481927"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualProtect",
+      "hint": 71,
+      "iat": "0x48f408",
+      "thunk": [
+       "0x48e17e"
+      ],
+      "cs_calls": [],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualQuery",
+      "hint": 72,
+      "iat": "0x48f40c",
+      "thunk": [
+       "0x48e316"
+      ],
+      "cs_calls": [
+       "0x480190"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WaitForSingleObject",
+      "hint": 73,
+      "iat": "0x48f410",
+      "thunk": [
+       "0x48e292"
+      ],
+      "cs_calls": [
+       "0x48487d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WideCharToMultiByte",
+      "hint": 74,
+      "iat": "0x48f414",
+      "thunk": [
+       "0x48e2c8"
+      ],
+      "cs_calls": [
+       "0x482984"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WriteConsoleA",
+      "hint": 75,
+      "iat": "0x48f418",
+      "thunk": [
+       "0x48e2d4"
+      ],
+      "cs_calls": [
+       "0x481bea"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WriteFile",
+      "hint": 76,
+      "iat": "0x48f41c",
+      "thunk": [
+       "0x48e3a6"
+      ],
+      "cs_calls": [
+       "0x47d80c",
+       "0x480408",
+       "0x4818b5"
+      ],
+      "ref_count": 4
+     }
+    ]
+   },
+   {
+    "dll": "DSOUND.dll",
+    "ilt": "0x48f254",
+    "iat": "0x48f424",
+    "imports": [
+     {
+      "name": "DirectSoundCreate",
+      "hint": 1,
+      "iat": "0x48f424",
+      "thunk": [
+       "0x48e3b8"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   },
+   {
+    "dll": "DINPUT.dll",
+    "ilt": "0x48f25c",
+    "iat": "0x48f42c",
+    "imports": [
+     {
+      "name": "DirectInputCreateA",
+      "hint": 1,
+      "iat": "0x48f42c",
+      "thunk": [
+       "0x48e3be"
+      ],
+      "cs_calls": [],
+      "ref_count": 1,
+      "call": "0x46ea23",
+      "context": [
+       "46ea10 push 0",
+       "46ea12 push 0x49227c",
+       "46ea17 push 0x300",
+       "46ea1c push eax",
+       "46ea1d mov dword ptr [0x57fff8], edx",
+       "46ea23 call 0x48e3be"
+      ]
+     }
+    ]
+   },
+   {
+    "dll": "DDRAW.dll",
+    "ilt": "0x48f264",
+    "iat": "0x48f434",
+    "imports": [
+     {
+      "name": "DirectDrawCreate",
+      "hint": 1,
+      "iat": "0x48f434",
+      "thunk": [
+       "0x48e3b2"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "DirectDrawEnumerateA",
+      "hint": 2,
+      "iat": "0x48f438",
+      "thunk": [
+       "0x48e3c4"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   }
+  ],
+  "guids": {
+   "IID_IDirect3D": {
+    "va": "0x499c58",
+    "refs": [
+     "0x4730c4"
+    ]
+   },
+   "IID_IDirect3DTexture": {
+    "va": "0x499c78",
+    "refs": [
+     "0x474793",
+     "0x47501e",
+     "0x4751e7"
+    ]
+   },
+   "IID_IDirectDraw2": {
+    "va": "0x499c68",
+    "refs": [
+     "0x473f50"
+    ]
+   },
+   "GUID_XAxis": {
+    "va": "0x499ca8",
+    "refs": [
+     "0x484ad0"
+    ]
+   },
+   "GUID_YAxis": {
+    "va": "0x499c98",
+    "refs": [
+     "0x484ae0"
+    ]
+   },
+   "GUID_ZAxis": {
+    "va": "0x499c88",
+    "refs": [
+     "0x484af0"
+    ]
+   },
+   "GUID_Key": {
+    "va": "0x499cb8",
+    "refs": [
+     "0x484b60",
+     "0x484b70",
+     "0x484b80",
+     "0x484b90",
+     "0x484ba0",
+     "0x484bb0",
+     "0x484bc0",
+     "0x484bd0",
+     "0x484be0",
+     "0x484bf0",
+     "0x484c00",
+     "0x484c10",
+     "0x484c20",
+     "0x484c30",
+     "0x484c40",
+     "0x484c50",
+     "0x484c60",
+     "0x484c70",
+     "0x484c80",
+     "0x484c90",
+     "0x484ca0",
+     "0x484cb0",
+     "0x484cc0",
+     "0x484cd0",
+     "0x484ce0",
+     "0x484cf0",
+     "0x484d00",
+     "0x484d10",
+     "0x484d20",
+     "0x484d30",
+     "0x484d40",
+     "0x484d50",
+     "0x484d60",
+     "0x484d70",
+     "0x484d80",
+     "0x484d90",
+     "0x484da0",
+     "0x484db0",
+     "0x484dc0",
+     "0x484dd0",
+     "0x484de0",
+     "0x484df0",
+     "0x484e00",
+     "0x484e10",
+     "0x484e20",
+     "0x484e30",
+     "0x484e40",
+     "0x484e50",
+     "0x484e60",
+     "0x484e70",
+     "0x484e80",
+     "0x484e90",
+     "0x484ea0",
+     "0x484eb0",
+     "0x484ec0",
+     "0x484ed0",
+     "0x484ee0",
+     "0x484ef0",
+     "0x484f00",
+     "0x484f10",
+     "0x484f20",
+     "0x484f30",
+     "0x484f40",
+     "0x484f50",
+     "0x484f60",
+     "0x484f70",
+     "0x484f80",
+     "0x484f90",
+     "0x484fa0",
+     "0x484fb0",
+     "0x484fc0",
+     "0x484fd0",
+     "0x484fe0",
+     "0x484ff0",
+     "0x485000",
+     "0x485010",
+     "0x485020",
+     "0x485030",
+     "0x485040",
+     "0x485050",
+     "0x485060",
+     "0x485070",
+     "0x485080",
+     "0x485090",
+     "0x4850a0",
+     "0x4850b0",
+     "0x4850c0",
+     "0x4850d0",
+     "0x4850e0",
+     "0x4850f0",
+     "0x485100",
+     "0x485110",
+     "0x485120",
+     "0x485130",
+     "0x485140",
+     "0x485150",
+     "0x485160",
+     "0x485170",
+     "0x485180",
+     "0x485190",
+     "0x4851a0",
+     "0x4851b0",
+     "0x4851c0",
+     "0x4851d0",
+     "0x4851e0",
+     "0x4851f0",
+     "0x485200",
+     "0x485210",
+     "0x485220",
+     "0x485230",
+     "0x485240",
+     "0x485250",
+     "0x485260",
+     "0x485270",
+     "0x485280",
+     "0x485290",
+     "0x4852a0",
+     "0x4852b0",
+     "0x4852c0",
+     "0x4852d0",
+     "0x4852e0",
+     "0x4852f0",
+     "0x485300",
+     "0x485310",
+     "0x485320",
+     "0x485330",
+     "0x485340",
+     "0x485350",
+     "0x485360",
+     "0x485370",
+     "0x485380",
+     "0x485390",
+     "0x4853a0",
+     "0x4853b0",
+     "0x4853c0",
+     "0x4853d0",
+     "0x4853e0",
+     "0x4853f0",
+     "0x485400",
+     "0x485410",
+     "0x485420",
+     "0x485430",
+     "0x485440",
+     "0x485450",
+     "0x485460",
+     "0x485470",
+     "0x485480",
+     "0x485490",
+     "0x4854a0",
+     "0x4854b0",
+     "0x4854c0",
+     "0x4854d0",
+     "0x4854e0",
+     "0x4854f0",
+     "0x485500",
+     "0x485510",
+     "0x485520",
+     "0x485530",
+     "0x485540",
+     "0x485550",
+     "0x485560",
+     "0x485570",
+     "0x485580",
+     "0x485590",
+     "0x4855a0",
+     "0x4855b0",
+     "0x4855c0",
+     "0x4855d0",
+     "0x4855e0",
+     "0x4855f0",
+     "0x485600",
+     "0x485610",
+     "0x485620",
+     "0x485630",
+     "0x485640",
+     "0x485650",
+     "0x485660",
+     "0x485670",
+     "0x485680",
+     "0x485690",
+     "0x4856a0",
+     "0x4856b0",
+     "0x4856c0",
+     "0x4856d0",
+     "0x4856e0",
+     "0x4856f0",
+     "0x485700",
+     "0x485710",
+     "0x485720",
+     "0x485730",
+     "0x485740",
+     "0x485750",
+     "0x485760",
+     "0x485770",
+     "0x485780",
+     "0x485790",
+     "0x4857a0",
+     "0x4857b0",
+     "0x4857c0",
+     "0x4857d0",
+     "0x4857e0",
+     "0x4857f0",
+     "0x485800",
+     "0x485810",
+     "0x485820",
+     "0x485830",
+     "0x485840",
+     "0x485850",
+     "0x485860",
+     "0x485870",
+     "0x485880",
+     "0x485890",
+     "0x4858a0",
+     "0x4858b0",
+     "0x4858c0",
+     "0x4858d0",
+     "0x4858e0",
+     "0x4858f0",
+     "0x485900",
+     "0x485910",
+     "0x485920",
+     "0x485930",
+     "0x485940",
+     "0x485950",
+     "0x485960",
+     "0x485970",
+     "0x485980",
+     "0x485990",
+     "0x4859a0",
+     "0x4859b0",
+     "0x4859c0",
+     "0x4859d0",
+     "0x4859e0",
+     "0x4859f0",
+     "0x485a00",
+     "0x485a10",
+     "0x485a20",
+     "0x485a30",
+     "0x485a40",
+     "0x485a50",
+     "0x485a60",
+     "0x485a70",
+     "0x485a80",
+     "0x485a90",
+     "0x485aa0",
+     "0x485ab0",
+     "0x485ac0",
+     "0x485ad0",
+     "0x485ae0",
+     "0x485af0",
+     "0x485b00",
+     "0x485b10",
+     "0x485b20",
+     "0x485b30",
+     "0x485b40",
+     "0x485b50"
+    ]
+   },
+   "GUID_SysMouse": {
+    "va": "0x499c38",
+    "refs": [
+     "0x46ea46"
+    ]
+   },
+   "GUID_SysKeyboard": {
+    "va": "0x499c48",
+    "refs": [
+     "0x46eaa0"
+    ]
+   }
+  },
+  "symbols": 0,
+  "directories": {
+   "IMAGE_DIRECTORY_ENTRY_IMPORT": [
+    "0x8f000",
+    3103
+   ],
+   "IMAGE_DIRECTORY_ENTRY_BASERELOC": [
+    "0x19b000",
+    39192
+   ]
+  },
+  "overlay": null,
+  "paths": [
+   "..\\mdksrc\\d3d\\optd3d.c",
+   "..\\mdksrc\\main\\abortcon.c",
+   "..\\mdksrc\\main\\chunks.c",
+   "..\\mdksrc\\main\\demo.c",
+   "..\\mdksrc\\main\\endlev.c",
+   "..\\mdksrc\\main\\fall_3d.c",
+   "..\\mdksrc\\main\\finish.c",
+   "..\\mdksrc\\main\\intro.c",
+   "..\\mdksrc\\main\\mdkfopen.c",
+   "..\\mdksrc\\main\\memblock.c",
+   "..\\mdksrc\\main\\optdispl.c",
+   "..\\mdksrc\\main\\options.c",
+   "..\\mdksrc\\main\\optload.c",
+   "..\\mdksrc\\main\\optmenu.c",
+   "..\\mdksrc\\main\\optperf.c",
+   "..\\mdksrc\\main\\perfchec.c",
+   "..\\mdksrc\\main\\savegame.c",
+   "..\\mdksrc\\main\\soundset.c",
+   "..\\mdksrc\\main\\tr_alcmd.c",
+   "..\\mdksrc\\main\\traverse.c",
+   "..\\mdksrc\\share\\allocenm.c",
+   "..\\mdksrc\\share\\gifread.c",
+   "..\\mdksrc\\share\\loadmats.c",
+   "..\\mdksrc\\share\\readbin.c",
+   "..\\mdksrc\\share\\setupob.c"
+  ],
+  "mangled_like": [],
+  "other_strings": [
+   "Unknown sound mode %x",
+   "@Duplicate sound %s",
+   "Out of sound samples",
+   "Too many overlay sounds",
+   "OM_SOUND",
+   "MISC\\MDKSOUND.SNI",
+   "SoundIDX",
+   "SoundID",
+   "SoundIRQ",
+   "SoundDMA",
+   "SoundPort",
+   "SoundFX",
+   "SoundMusic",
+   "..\\mdksrc\\main\\soundset.c",
+   "Sounds %s,%s overflow buffersize",
+   "SoundInit Failed: Resources in Use",
+   "SoundInit Failed: Invalid Parameter",
+   "DirectSound Init Failed",
+   "USER32.DLL",
+   "Unable to allocate sound buffers"
+  ],
+  "game_scan_end": "0x4793c0",
+  "frame_patterns": 1104,
+  "frame_mod16": {
+   "0": 342,
+   "4": 240,
+   "8": 273,
+   "12": 249
+  },
+  "called_frames": 1000,
+  "frame_gaps": [
+   [
+    103868,
+    "0x440bc8",
+    "0x45a184"
+   ],
+   [
+    6032,
+    "0x4646a4",
+    "0x465e34"
+   ],
+   [
+    5972,
+    "0x43731c",
+    "0x438a70"
+   ],
+   [
+    4684,
+    "0x46ac4c",
+    "0x46be98"
+   ],
+   [
+    3880,
+    "0x40e770",
+    "0x40f698"
+   ]
+  ],
+  "helper_calls": {
+   "__CHK": [
+    "0x481431",
+    0
+   ],
+   "__STK": [
+    "0x481441",
+    0
+   ],
+   "__GRO": [
+    "0x481470",
+    0
+   ],
+   "__CHP": [
+    "0x4797c0",
+    267
+   ],
+   "__FDA": [
+    "0x482ee6",
+    0
+   ],
+   "__FDM": [
+    "0x48309d",
+    0
+   ],
+   "__FDD": [
+    "0x482cda",
+    0
+   ],
+   "__FDS": [
+    "0x482ee0",
+    0
+   ],
+   "sqrt_": [
+    "0x47b5d0",
+    7
+   ],
+   "memset_": [
+    "0x4793c0",
+    132
+   ]
+  },
+  "literal_probe_occurrences": {
+   "relativeOffset": [
+    "0x42ebb0"
+   ],
+   "absoluteOffset": [
+    "0x42ebc8"
+   ],
+   "distanceSquared": [
+    "0x417480"
+   ],
+   "sameString": [
+    "0x43a040"
+   ]
+  },
+  "frameless_raster": {
+   "va": "0x401010",
+   "size": 772,
+   "relocations": [
+    12,
+    131
+   ],
+   "different_from_d3d": [],
+   "callers": [],
+   "first": [
+    "401010 push esi",
+    "401011 push edi",
+    "401012 push ebp",
+    "401013 sub esp, 0x50",
+    "401016 mov dword ptr [esp + 0x10], eax",
+    "40101a fld dword ptr [0x490010]",
+    "401020 fld dword ptr [ebx + 0x10]",
+    "401023 fld dword ptr [ebx + 0xc]",
+    "401026 fld dword ptr [edx + 0xc]",
+    "401029 fld dword ptr [edx + 0x10]",
+    "40102c fld dword ptr [ecx + 0xc]",
+    "40102f fld dword ptr [ecx + 0x10]",
+    "401032 fadd st(6)",
+    "401034 fxch st(5)",
+    "401036 fadd st(6)"
+   ]
+  },
+  "import_summary": {
+   "start": "0x48e13c",
+   "end": "0x48e3ca",
+   "count": 109,
+   "cs_calls": 165
+  }
+ },
+ "MDK95": {
+  "sha256": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+  "startup": {
+   "entry": "0x47d524",
+   "crt": "0x480042",
+   "WinMain": "0x401abc",
+   "entry_word": "0x401003",
+   "crt_tail": [
+    "4800c6 push 0xa",
+    "4800c8 mov edx, dword ptr [0x49c2c4]",
+    "4800ce push edx",
+    "4800cf push 0",
+    "4800d1 push 0",
+    "4800d3 call dword ptr cs:[0x493380]",
+    "4800da push eax",
+    "4800db call 0x401abc",
+    "4800e0 call 0x47d4d2",
+    "4800e5 mov esp, ebp",
+    "4800e7 pop ebp",
+    "4800e8 pop edx",
+    "4800e9 pop ecx",
+    "4800ea pop ebx",
+    "4800eb ret "
+   ],
+   "calls": [
+    [
+     "__InitRtns",
+     "0x47ffa5",
+     true
+    ],
+    [
+     "memset_",
+     "0x47d20a",
+     true
+    ],
+    [
+     "__NTMainInit_",
+     "0x47f9f2",
+     true
+    ],
+    [
+     "stackavail_",
+     "0x4851d8",
+     true
+    ],
+    [
+     "__GRO",
+     "0x485228",
+     true
+    ],
+    [
+     "__CommonInit_",
+     "0x48525c",
+     null
+    ],
+    [
+     "_WinMain@16",
+     "0x401abc",
+     null
+    ],
+    [
+     "exit_",
+     "0x47d4d2",
+     true
+    ]
+   ]
+  },
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "imports": [
+   {
+    "dll": "GDI32.dll",
+    "ilt": "0x4930a0",
+    "iat": "0x493270",
+    "imports": [
+     {
+      "name": "CreateFontA",
+      "hint": 1,
+      "iat": "0x493270",
+      "thunk": [
+       "0x491fd0"
+      ],
+      "cs_calls": [
+       "0x47ac02"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDeviceCaps",
+      "hint": 2,
+      "iat": "0x493274",
+      "thunk": [
+       "0x491fdc"
+      ],
+      "cs_calls": [
+       "0x46d14b"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetStockObject",
+      "hint": 3,
+      "iat": "0x493278",
+      "thunk": [
+       "0x491fee"
+      ],
+      "cs_calls": [
+       "0x46cfea"
+      ],
+      "ref_count": 2
+     }
+    ]
+   },
+   {
+    "dll": "WINMM.dll",
+    "ilt": "0x4930b0",
+    "iat": "0x493280",
+    "imports": [
+     {
+      "name": "joyGetDevCapsA",
+      "hint": 1,
+      "iat": "0x493280",
+      "thunk": [
+       "0x49205a"
+      ],
+      "cs_calls": [
+       "0x46b814"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "joyGetNumDevs",
+      "hint": 2,
+      "iat": "0x493284",
+      "thunk": [
+       "0x492060"
+      ],
+      "cs_calls": [
+       "0x46b7e9"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "joyGetPosEx",
+      "hint": 3,
+      "iat": "0x493288",
+      "thunk": [
+       "0x492054"
+      ],
+      "cs_calls": [
+       "0x46ba3c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "timeGetTime",
+      "hint": 4,
+      "iat": "0x49328c",
+      "thunk": [
+       "0x49204e"
+      ],
+      "cs_calls": [
+       "0x46c655"
+      ],
+      "ref_count": 7
+     }
+    ]
+   },
+   {
+    "dll": "USER32.dll",
+    "ilt": "0x4930c4",
+    "iat": "0x493294",
+    "imports": [
+     {
+      "name": "BeginPaint",
+      "hint": 1,
+      "iat": "0x493294",
+      "thunk": [
+       "0x492024"
+      ],
+      "cs_calls": [
+       "0x46cdf1"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "CharUpperBuffA",
+      "hint": 2,
+      "iat": "0x493298",
+      "thunk": [
+       "0x49208a"
+      ],
+      "cs_calls": [
+       "0x487be4"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ClientToScreen",
+      "hint": 3,
+      "iat": "0x49329c",
+      "thunk": [
+       "0x491fca"
+      ],
+      "cs_calls": [
+       "0x47af9c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "CreateWindowExA",
+      "hint": 4,
+      "iat": "0x4932a0",
+      "thunk": [
+       "0x492006"
+      ],
+      "cs_calls": [
+       "0x46cf31"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DefWindowProcA",
+      "hint": 5,
+      "iat": "0x4932a4",
+      "thunk": [
+       "0x49202a"
+      ],
+      "cs_calls": [
+       "0x46cd9e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DispatchMessageA",
+      "hint": 6,
+      "iat": "0x4932a8",
+      "thunk": [
+       "0x49200c"
+      ],
+      "cs_calls": [
+       "0x46ceec",
+       "0x47b783"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "EndPaint",
+      "hint": 7,
+      "iat": "0x4932ac",
+      "thunk": [
+       "0x49201e"
+      ],
+      "cs_calls": [
+       "0x46cdfd"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCursor",
+      "hint": 8,
+      "iat": "0x4932b0",
+      "thunk": [
+       "0x492042"
+      ],
+      "cs_calls": [
+       "0x46cb40"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDC",
+      "hint": 9,
+      "iat": "0x4932b4",
+      "thunk": [
+       "0x491fe2"
+      ],
+      "cs_calls": [
+       "0x46d13f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetMessageA",
+      "hint": 10,
+      "iat": "0x4932b8",
+      "thunk": [
+       "0x491fbe"
+      ],
+      "cs_calls": [
+       "0x47b769"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LoadIconA",
+      "hint": 11,
+      "iat": "0x4932bc",
+      "thunk": [
+       "0x491ff4"
+      ],
+      "cs_calls": [
+       "0x46cfd8"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "OffsetRect",
+      "hint": 12,
+      "iat": "0x4932c0",
+      "thunk": [
+       "0x491fc4"
+      ],
+      "cs_calls": [
+       "0x47afb1"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "PeekMessageA",
+      "hint": 13,
+      "iat": "0x4932c4",
+      "thunk": [
+       "0x492018"
+      ],
+      "cs_calls": [
+       "0x46cec3",
+       "0x47b731"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "PostQuitMessage",
+      "hint": 14,
+      "iat": "0x4932c8",
+      "thunk": [
+       "0x492036"
+      ],
+      "cs_calls": [
+       "0x46cb6a",
+       "0x46cbdd",
+       "0x47b746"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "RegisterClassA",
+      "hint": 15,
+      "iat": "0x4932cc",
+      "thunk": [
+       "0x491fe8"
+      ],
+      "cs_calls": [
+       "0x46cff8"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ReleaseDC",
+      "hint": 16,
+      "iat": "0x4932d0",
+      "thunk": [
+       "0x491fd6"
+      ],
+      "cs_calls": [
+       "0x46d15a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetCursor",
+      "hint": 17,
+      "iat": "0x4932d4",
+      "thunk": [
+       "0x49203c"
+      ],
+      "cs_calls": [
+       "0x46cb54",
+       "0x46ce39"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetCursorPos",
+      "hint": 18,
+      "iat": "0x4932d8",
+      "thunk": [
+       "0x492030"
+      ],
+      "cs_calls": [
+       "0x46cb93",
+       "0x46ccf1",
+       "0x46cd6b",
+       "0x46d09b"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "SetFocus",
+      "hint": 19,
+      "iat": "0x4932dc",
+      "thunk": [
+       "0x491ffa"
+      ],
+      "cs_calls": [
+       "0x46cf7b"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ShowCursor",
+      "hint": 20,
+      "iat": "0x4932e0",
+      "thunk": [
+       "0x492048"
+      ],
+      "cs_calls": [
+       "0x46cb27",
+       "0x46cb39",
+       "0x46d0b8"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "TranslateMessage",
+      "hint": 21,
+      "iat": "0x4932e4",
+      "thunk": [
+       "0x492012"
+      ],
+      "cs_calls": [
+       "0x46cee0",
+       "0x47b778"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "UpdateWindow",
+      "hint": 22,
+      "iat": "0x4932e8",
+      "thunk": [
+       "0x492000"
+      ],
+      "cs_calls": [
+       "0x46cf73"
+      ],
+      "ref_count": 2
+     }
+    ]
+   },
+   {
+    "dll": "KERNEL32.dll",
+    "ilt": "0x493120",
+    "iat": "0x4932f0",
+    "imports": [
+     {
+      "name": "CloseHandle",
+      "hint": 1,
+      "iat": "0x4932f0",
+      "thunk": [
+       "0x491f88"
+      ],
+      "cs_calls": [
+       "0x47e770",
+       "0x47ea6a",
+       "0x47eb66",
+       "0x47ff6b",
+       "0x481258",
+       "0x483c76",
+       "0x48855d",
+       "0x488669"
+      ],
+      "ref_count": 9
+     },
+     {
+      "name": "CreateEventA",
+      "hint": 2,
+      "iat": "0x4932f4",
+      "thunk": [
+       "0x492144"
+      ],
+      "cs_calls": [
+       "0x483956",
+       "0x48860a"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "CreateFileA",
+      "hint": 3,
+      "iat": "0x4932f8",
+      "thunk": [
+       "0x491f94"
+      ],
+      "cs_calls": [
+       "0x47e743",
+       "0x47ea3e",
+       "0x481203",
+       "0x481229",
+       "0x486378",
+       "0x4863a4"
+      ],
+      "ref_count": 7
+     },
+     {
+      "name": "CreateThread",
+      "hint": 4,
+      "iat": "0x4932fc",
+      "thunk": [
+       "0x492078"
+      ],
+      "cs_calls": [
+       "0x48863d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DeleteCriticalSection",
+      "hint": 5,
+      "iat": "0x493300",
+      "thunk": [
+       "0x49213e"
+      ],
+      "cs_calls": [
+       "0x4839d8"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DeleteFileA",
+      "hint": 6,
+      "iat": "0x493304",
+      "thunk": [
+       "0x491f58"
+      ],
+      "cs_calls": [
+       "0x47f482"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DosDateTimeToFileTime",
+      "hint": 7,
+      "iat": "0x493308",
+      "thunk": [
+       "0x492174"
+      ],
+      "cs_calls": [
+       "0x4817a3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "EnterCriticalSection",
+      "hint": 8,
+      "iat": "0x49330c",
+      "thunk": [
+       "0x49212c"
+      ],
+      "cs_calls": [
+       "0x483ace"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ExitProcess",
+      "hint": 9,
+      "iat": "0x493310",
+      "thunk": [
+       "0x491f4c"
+      ],
+      "cs_calls": [
+       "0x47f7f4",
+       "0x47fa7f",
+       "0x4843a6"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "ExitThread",
+      "hint": 10,
+      "iat": "0x493314",
+      "thunk": [
+       "0x49206c"
+      ],
+      "cs_calls": [
+       "0x48869f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FileTimeToDosDateTime",
+      "hint": 11,
+      "iat": "0x493318",
+      "thunk": [
+       "0x49217a"
+      ],
+      "cs_calls": [
+       "0x481782"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FileTimeToLocalFileTime",
+      "hint": 12,
+      "iat": "0x49331c",
+      "thunk": [
+       "0x492180"
+      ],
+      "cs_calls": [
+       "0x481774"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FindClose",
+      "hint": 13,
+      "iat": "0x493320",
+      "thunk": [
+       "0x491fa0"
+      ],
+      "cs_calls": [
+       "0x47e641",
+       "0x47e6c2",
+       "0x47e8f4"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "FindFirstFileA",
+      "hint": 14,
+      "iat": "0x493324",
+      "thunk": [
+       "0x491fa6"
+      ],
+      "cs_calls": [
+       "0x47e60b",
+       "0x47e8dd"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "FindNextFileA",
+      "hint": 15,
+      "iat": "0x493328",
+      "thunk": [
+       "0x491f9a"
+      ],
+      "cs_calls": [
+       "0x47e680",
+       "0x481818"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "FlushFileBuffers",
+      "hint": 16,
+      "iat": "0x49332c",
+      "thunk": [
+       "0x4920d2"
+      ],
+      "cs_calls": [
+       "0x485116"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetACP",
+      "hint": 17,
+      "iat": "0x493330",
+      "thunk": [
+       "0x4920a2"
+      ],
+      "cs_calls": [
+       "0x48693d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCPInfo",
+      "hint": 18,
+      "iat": "0x493334",
+      "thunk": [
+       "0x492096"
+      ],
+      "cs_calls": [
+       "0x4869e6"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCommandLineA",
+      "hint": 19,
+      "iat": "0x493338",
+      "thunk": [
+       "0x491f34"
+      ],
+      "cs_calls": [
+       "0x47f8bc"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCommandLineW",
+      "hint": 20,
+      "iat": "0x49333c",
+      "thunk": [
+       "0x491f2e"
+      ],
+      "cs_calls": [
+       "0x47f918"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetConsoleMode",
+      "hint": 21,
+      "iat": "0x493340",
+      "thunk": [
+       "0x4920c0"
+      ],
+      "cs_calls": [
+       "0x485949"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentDirectoryA",
+      "hint": 22,
+      "iat": "0x493344",
+      "thunk": [
+       "0x49216e"
+      ],
+      "cs_calls": [
+       "0x481921"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentProcessId",
+      "hint": 23,
+      "iat": "0x493348",
+      "thunk": [
+       "0x491f22"
+      ],
+      "cs_calls": [
+       "0x47fbc2"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentThreadId",
+      "hint": 24,
+      "iat": "0x49334c",
+      "thunk": [
+       "0x492138"
+      ],
+      "cs_calls": [
+       "0x483a85",
+       "0x486105",
+       "0x4862db",
+       "0x4885f1"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "GetCurrentThread",
+      "hint": 25,
+      "iat": "0x493350",
+      "thunk": [
+       "0x49207e"
+      ],
+      "cs_calls": [
+       "0x4885d3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDriveTypeA",
+      "hint": 26,
+      "iat": "0x493354",
+      "thunk": [
+       "0x491fb2"
+      ],
+      "cs_calls": [
+       "0x47d027"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetEnvironmentStrings",
+      "hint": 27,
+      "iat": "0x493358",
+      "thunk": [
+       "0x491f46"
+      ],
+      "cs_calls": [
+       "0x47f800"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileAttributesA",
+      "hint": 28,
+      "iat": "0x49335c",
+      "thunk": [
+       "0x491f64"
+      ],
+      "cs_calls": [
+       "0x47eb7c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileTime",
+      "hint": 29,
+      "iat": "0x493360",
+      "thunk": [
+       "0x491f7c"
+      ],
+      "cs_calls": [
+       "0x47ea5e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileType",
+      "hint": 30,
+      "iat": "0x493364",
+      "thunk": [
+       "0x491f8e"
+      ],
+      "cs_calls": [
+       "0x47e752",
+       "0x4855b9"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetFullPathNameA",
+      "hint": 31,
+      "iat": "0x493368",
+      "thunk": [
+       "0x492168"
+      ],
+      "cs_calls": [
+       "0x481a02"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetLastError",
+      "hint": 32,
+      "iat": "0x49336c",
+      "thunk": [
+       "0x491f82"
+      ],
+      "cs_calls": [
+       "0x47e784",
+       "0x48175a",
+       "0x483b10"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "GetLocalTime",
+      "hint": 33,
+      "iat": "0x493370",
+      "thunk": [
+       "0x491f52"
+      ],
+      "cs_calls": [
+       "0x47f5c0"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetLogicalDrives",
+      "hint": 34,
+      "iat": "0x493374",
+      "thunk": [
+       "0x491fb8"
+      ],
+      "cs_calls": [
+       "0x47cfdf"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetModuleFileNameA",
+      "hint": 35,
+      "iat": "0x493378",
+      "thunk": [
+       "0x491f3a"
+      ],
+      "cs_calls": [
+       "0x47f88f",
+       "0x47f9ac",
+       "0x483ec0"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "GetModuleFileNameW",
+      "hint": 36,
+      "iat": "0x49337c",
+      "thunk": [
+       "0x492102"
+      ],
+      "cs_calls": [
+       "0x483e9d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetModuleHandleA",
+      "hint": 37,
+      "iat": "0x493380",
+      "thunk": [
+       "0x491f28"
+      ],
+      "cs_calls": [
+       "0x47f9fc",
+       "0x4800d3"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetOEMCP",
+      "hint": 38,
+      "iat": "0x493384",
+      "thunk": [
+       "0x49209c"
+      ],
+      "cs_calls": [
+       "0x486950",
+       "0x486a5b"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetProcAddress",
+      "hint": 39,
+      "iat": "0x493388",
+      "thunk": [
+       "0x4920ea"
+      ],
+      "cs_calls": [
+       "0x483fb4"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetStdHandle",
+      "hint": 40,
+      "iat": "0x49338c",
+      "thunk": [
+       "0x49214a"
+      ],
+      "cs_calls": [
+       "0x4838f1",
+       "0x48390f",
+       "0x48392d"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "GetTimeZoneInformation",
+      "hint": 41,
+      "iat": "0x493390",
+      "thunk": [
+       "0x492156"
+      ],
+      "cs_calls": [
+       "0x48335e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetVersion",
+      "hint": 42,
+      "iat": "0x493394",
+      "thunk": [
+       "0x491f40"
+      ],
+      "cs_calls": [
+       "0x47f814",
+       "0x483e85"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetVolumeInformationA",
+      "hint": 43,
+      "iat": "0x493398",
+      "thunk": [
+       "0x491fac"
+      ],
+      "cs_calls": [
+       "0x47d05a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "InitializeCriticalSection",
+      "hint": 44,
+      "iat": "0x49339c",
+      "thunk": [
+       "0x492132"
+      ],
+      "cs_calls": [
+       "0x483ab3",
+       "0x483d72"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "LeaveCriticalSection",
+      "hint": 45,
+      "iat": "0x4933a0",
+      "thunk": [
+       "0x492126"
+      ],
+      "cs_calls": [
+       "0x483b00"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LoadLibraryA",
+      "hint": 46,
+      "iat": "0x4933a4",
+      "thunk": [
+       "0x4920f0"
+      ],
+      "cs_calls": [
+       "0x483fa1"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LocalFileTimeToFileTime",
+      "hint": 47,
+      "iat": "0x4933a8",
+      "thunk": [
+       "0x491f70"
+      ],
+      "cs_calls": [
+       "0x47eb1b",
+       "0x47eb3d",
+       "0x4817b0"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "MoveFileA",
+      "hint": 48,
+      "iat": "0x4933ac",
+      "thunk": [
+       "0x4920d8"
+      ],
+      "cs_calls": [
+       "0x4850c7"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "MultiByteToWideChar",
+      "hint": 49,
+      "iat": "0x4933b0",
+      "thunk": [
+       "0x4920fc"
+      ],
+      "cs_calls": [
+       "0x483ee2",
+       "0x48543f"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "ReadConsoleInputA",
+      "hint": 50,
+      "iat": "0x4933b4",
+      "thunk": [
+       "0x4920c6"
+      ],
+      "cs_calls": [
+       "0x485876"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ReadFile",
+      "hint": 51,
+      "iat": "0x4933b8",
+      "thunk": [
+       "0x49218c"
+      ],
+      "cs_calls": [
+       "0x481529"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetConsoleCtrlHandler",
+      "hint": 52,
+      "iat": "0x4933bc",
+      "thunk": [
+       "0x4920ae"
+      ],
+      "cs_calls": [
+       "0x486517",
+       "0x486545"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetConsoleMode",
+      "hint": 53,
+      "iat": "0x4933c0",
+      "thunk": [
+       "0x4920ba"
+      ],
+      "cs_calls": [
+       "0x485953",
+       "0x485968"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetCurrentDirectoryA",
+      "hint": 54,
+      "iat": "0x4933c4",
+      "thunk": [
+       "0x492162"
+      ],
+      "cs_calls": [
+       "0x481a4d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetEnvironmentVariableA",
+      "hint": 55,
+      "iat": "0x4933c8",
+      "thunk": [
+       "0x492090"
+      ],
+      "cs_calls": [
+       "0x4878bf",
+       "0x488766"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetEnvironmentVariableW",
+      "hint": 56,
+      "iat": "0x4933cc",
+      "thunk": [
+       "0x492066"
+      ],
+      "cs_calls": [
+       "0x4886db"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetEvent",
+      "hint": 57,
+      "iat": "0x4933d0",
+      "thunk": [
+       "0x492084"
+      ],
+      "cs_calls": [
+       "0x488579"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetFilePointer",
+      "hint": 58,
+      "iat": "0x4933d4",
+      "thunk": [
+       "0x491f1c"
+      ],
+      "cs_calls": [
+       "0x47feec",
+       "0x48140a",
+       "0x4815a1"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "SetFileTime",
+      "hint": 59,
+      "iat": "0x4933d8",
+      "thunk": [
+       "0x491f6a"
+      ],
+      "cs_calls": [
+       "0x47eb54"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetLastError",
+      "hint": 60,
+      "iat": "0x4933dc",
+      "thunk": [
+       "0x49211a"
+      ],
+      "cs_calls": [
+       "0x483b42"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetStdHandle",
+      "hint": 61,
+      "iat": "0x4933e0",
+      "thunk": [
+       "0x492150"
+      ],
+      "cs_calls": [
+       "0x483851"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetUnhandledExceptionFilter",
+      "hint": 62,
+      "iat": "0x4933e4",
+      "thunk": [
+       "0x4920de"
+      ],
+      "cs_calls": [
+       "0x4843fb"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SystemTimeToFileTime",
+      "hint": 63,
+      "iat": "0x4933e8",
+      "thunk": [
+       "0x491f76"
+      ],
+      "cs_calls": [
+       "0x47eb0a",
+       "0x47eb2c"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "TlsAlloc",
+      "hint": 64,
+      "iat": "0x4933ec",
+      "thunk": [
+       "0x492114"
+      ],
+      "cs_calls": [
+       "0x483b8c",
+       "0x483bbf"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "TlsFree",
+      "hint": 65,
+      "iat": "0x4933f0",
+      "thunk": [
+       "0x492108"
+      ],
+      "cs_calls": [
+       "0x483c9b"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "TlsGetValue",
+      "hint": 66,
+      "iat": "0x4933f4",
+      "thunk": [
+       "0x492120"
+      ],
+      "cs_calls": [
+       "0x483b20",
+       "0x483c41",
+       "0x4860d7"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "TlsSetValue",
+      "hint": 67,
+      "iat": "0x4933f8",
+      "thunk": [
+       "0x49210e"
+      ],
+      "cs_calls": [
+       "0x483c1e",
+       "0x483c66",
+       "0x483db4",
+       "0x4861b7"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "UnhandledExceptionFilter",
+      "hint": 68,
+      "iat": "0x4933fc",
+      "thunk": [
+       "0x4920e4"
+      ],
+      "cs_calls": [
+       "0x484399"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualAlloc",
+      "hint": 69,
+      "iat": "0x493400",
+      "thunk": [
+       "0x49215c"
+      ],
+      "cs_calls": [
+       "0x481ebc"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualFree",
+      "hint": 70,
+      "iat": "0x493404",
+      "thunk": [
+       "0x4920cc"
+      ],
+      "cs_calls": [
+       "0x485707"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualProtect",
+      "hint": 71,
+      "iat": "0x493408",
+      "thunk": [
+       "0x491f5e"
+      ],
+      "cs_calls": [],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualQuery",
+      "hint": 72,
+      "iat": "0x49340c",
+      "thunk": [
+       "0x4920f6"
+      ],
+      "cs_calls": [
+       "0x483f48"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WaitForSingleObject",
+      "hint": 73,
+      "iat": "0x493410",
+      "thunk": [
+       "0x492072"
+      ],
+      "cs_calls": [
+       "0x48865d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WideCharToMultiByte",
+      "hint": 74,
+      "iat": "0x493414",
+      "thunk": [
+       "0x4920a8"
+      ],
+      "cs_calls": [
+       "0x486764"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WriteConsoleA",
+      "hint": 75,
+      "iat": "0x493418",
+      "thunk": [
+       "0x4920b4"
+      ],
+      "cs_calls": [
+       "0x4859ca"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WriteFile",
+      "hint": 76,
+      "iat": "0x49341c",
+      "thunk": [
+       "0x492186"
+      ],
+      "cs_calls": [
+       "0x4815f1",
+       "0x4841c0",
+       "0x485695"
+      ],
+      "ref_count": 4
+     }
+    ]
+   },
+   {
+    "dll": "DSOUND.dll",
+    "ilt": "0x493254",
+    "iat": "0x493424",
+    "imports": [
+     {
+      "name": "DirectSoundCreate",
+      "hint": 1,
+      "iat": "0x493424",
+      "thunk": [
+       "0x492198"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   },
+   {
+    "dll": "DINPUT.dll",
+    "ilt": "0x49325c",
+    "iat": "0x49342c",
+    "imports": [
+     {
+      "name": "DirectInputCreateA",
+      "hint": 1,
+      "iat": "0x49342c",
+      "thunk": [
+       "0x49219e"
+      ],
+      "cs_calls": [],
+      "ref_count": 1,
+      "call": "0x46bd33",
+      "context": [
+       "46bd20 push 0",
+       "46bd22 push 0x49bc70",
+       "46bd27 push 0x300",
+       "46bd2c push eax",
+       "46bd2d mov dword ptr [0x54cb88], edx",
+       "46bd33 call 0x49219e"
+      ]
+     }
+    ]
+   },
+   {
+    "dll": "DDRAW.dll",
+    "ilt": "0x493264",
+    "iat": "0x493434",
+    "imports": [
+     {
+      "name": "DirectDrawCreate",
+      "hint": 1,
+      "iat": "0x493434",
+      "thunk": [
+       "0x492192"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "DirectDrawEnumerateA",
+      "hint": 2,
+      "iat": "0x493438",
+      "thunk": [
+       "0x4921a4"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   }
+  ],
+  "guids": {
+   "GUID_XAxis": {
+    "va": "0x49c910",
+    "refs": [
+     "0x4888b0"
+    ]
+   },
+   "GUID_YAxis": {
+    "va": "0x49c900",
+    "refs": [
+     "0x4888c0"
+    ]
+   },
+   "GUID_ZAxis": {
+    "va": "0x49c8f0",
+    "refs": [
+     "0x4888d0"
+    ]
+   },
+   "GUID_Key": {
+    "va": "0x49c920",
+    "refs": [
+     "0x488940",
+     "0x488950",
+     "0x488960",
+     "0x488970",
+     "0x488980",
+     "0x488990",
+     "0x4889a0",
+     "0x4889b0",
+     "0x4889c0",
+     "0x4889d0",
+     "0x4889e0",
+     "0x4889f0",
+     "0x488a00",
+     "0x488a10",
+     "0x488a20",
+     "0x488a30",
+     "0x488a40",
+     "0x488a50",
+     "0x488a60",
+     "0x488a70",
+     "0x488a80",
+     "0x488a90",
+     "0x488aa0",
+     "0x488ab0",
+     "0x488ac0",
+     "0x488ad0",
+     "0x488ae0",
+     "0x488af0",
+     "0x488b00",
+     "0x488b10",
+     "0x488b20",
+     "0x488b30",
+     "0x488b40",
+     "0x488b50",
+     "0x488b60",
+     "0x488b70",
+     "0x488b80",
+     "0x488b90",
+     "0x488ba0",
+     "0x488bb0",
+     "0x488bc0",
+     "0x488bd0",
+     "0x488be0",
+     "0x488bf0",
+     "0x488c00",
+     "0x488c10",
+     "0x488c20",
+     "0x488c30",
+     "0x488c40",
+     "0x488c50",
+     "0x488c60",
+     "0x488c70",
+     "0x488c80",
+     "0x488c90",
+     "0x488ca0",
+     "0x488cb0",
+     "0x488cc0",
+     "0x488cd0",
+     "0x488ce0",
+     "0x488cf0",
+     "0x488d00",
+     "0x488d10",
+     "0x488d20",
+     "0x488d30",
+     "0x488d40",
+     "0x488d50",
+     "0x488d60",
+     "0x488d70",
+     "0x488d80",
+     "0x488d90",
+     "0x488da0",
+     "0x488db0",
+     "0x488dc0",
+     "0x488dd0",
+     "0x488de0",
+     "0x488df0",
+     "0x488e00",
+     "0x488e10",
+     "0x488e20",
+     "0x488e30",
+     "0x488e40",
+     "0x488e50",
+     "0x488e60",
+     "0x488e70",
+     "0x488e80",
+     "0x488e90",
+     "0x488ea0",
+     "0x488eb0",
+     "0x488ec0",
+     "0x488ed0",
+     "0x488ee0",
+     "0x488ef0",
+     "0x488f00",
+     "0x488f10",
+     "0x488f20",
+     "0x488f30",
+     "0x488f40",
+     "0x488f50",
+     "0x488f60",
+     "0x488f70",
+     "0x488f80",
+     "0x488f90",
+     "0x488fa0",
+     "0x488fb0",
+     "0x488fc0",
+     "0x488fd0",
+     "0x488fe0",
+     "0x488ff0",
+     "0x489000",
+     "0x489010",
+     "0x489020",
+     "0x489030",
+     "0x489040",
+     "0x489050",
+     "0x489060",
+     "0x489070",
+     "0x489080",
+     "0x489090",
+     "0x4890a0",
+     "0x4890b0",
+     "0x4890c0",
+     "0x4890d0",
+     "0x4890e0",
+     "0x4890f0",
+     "0x489100",
+     "0x489110",
+     "0x489120",
+     "0x489130",
+     "0x489140",
+     "0x489150",
+     "0x489160",
+     "0x489170",
+     "0x489180",
+     "0x489190",
+     "0x4891a0",
+     "0x4891b0",
+     "0x4891c0",
+     "0x4891d0",
+     "0x4891e0",
+     "0x4891f0",
+     "0x489200",
+     "0x489210",
+     "0x489220",
+     "0x489230",
+     "0x489240",
+     "0x489250",
+     "0x489260",
+     "0x489270",
+     "0x489280",
+     "0x489290",
+     "0x4892a0",
+     "0x4892b0",
+     "0x4892c0",
+     "0x4892d0",
+     "0x4892e0",
+     "0x4892f0",
+     "0x489300",
+     "0x489310",
+     "0x489320",
+     "0x489330",
+     "0x489340",
+     "0x489350",
+     "0x489360",
+     "0x489370",
+     "0x489380",
+     "0x489390",
+     "0x4893a0",
+     "0x4893b0",
+     "0x4893c0",
+     "0x4893d0",
+     "0x4893e0",
+     "0x4893f0",
+     "0x489400",
+     "0x489410",
+     "0x489420",
+     "0x489430",
+     "0x489440",
+     "0x489450",
+     "0x489460",
+     "0x489470",
+     "0x489480",
+     "0x489490",
+     "0x4894a0",
+     "0x4894b0",
+     "0x4894c0",
+     "0x4894d0",
+     "0x4894e0",
+     "0x4894f0",
+     "0x489500",
+     "0x489510",
+     "0x489520",
+     "0x489530",
+     "0x489540",
+     "0x489550",
+     "0x489560",
+     "0x489570",
+     "0x489580",
+     "0x489590",
+     "0x4895a0",
+     "0x4895b0",
+     "0x4895c0",
+     "0x4895d0",
+     "0x4895e0",
+     "0x4895f0",
+     "0x489600",
+     "0x489610",
+     "0x489620",
+     "0x489630",
+     "0x489640",
+     "0x489650",
+     "0x489660",
+     "0x489670",
+     "0x489680",
+     "0x489690",
+     "0x4896a0",
+     "0x4896b0",
+     "0x4896c0",
+     "0x4896d0",
+     "0x4896e0",
+     "0x4896f0",
+     "0x489700",
+     "0x489710",
+     "0x489720",
+     "0x489730",
+     "0x489740",
+     "0x489750",
+     "0x489760",
+     "0x489770",
+     "0x489780",
+     "0x489790",
+     "0x4897a0",
+     "0x4897b0",
+     "0x4897c0",
+     "0x4897d0",
+     "0x4897e0",
+     "0x4897f0",
+     "0x489800",
+     "0x489810",
+     "0x489820",
+     "0x489830",
+     "0x489840",
+     "0x489850",
+     "0x489860",
+     "0x489870",
+     "0x489880",
+     "0x489890",
+     "0x4898a0",
+     "0x4898b0",
+     "0x4898c0",
+     "0x4898d0",
+     "0x4898e0",
+     "0x4898f0",
+     "0x489900",
+     "0x489910",
+     "0x489920",
+     "0x489930"
+    ]
+   },
+   "GUID_SysMouse": {
+    "va": "0x49c8d0",
+    "refs": [
+     "0x46bd56"
+    ]
+   },
+   "GUID_SysKeyboard": {
+    "va": "0x49c8e0",
+    "refs": [
+     "0x46bdb0"
+    ]
+   }
+  },
+  "symbols": 0,
+  "directories": {
+   "IMAGE_DIRECTORY_ENTRY_IMPORT": [
+    "0x93000",
+    3103
+   ],
+   "IMAGE_DIRECTORY_ENTRY_BASERELOC": [
+    "0x151000",
+    41492
+   ]
+  },
+  "overlay": null,
+  "paths": [
+   "..\\mdksrc\\main\\abortcon.c",
+   "..\\mdksrc\\main\\chunks.c",
+   "..\\mdksrc\\main\\demo.c",
+   "..\\mdksrc\\main\\endlev.c",
+   "..\\mdksrc\\main\\fall_3d.c",
+   "..\\mdksrc\\main\\finish.c",
+   "..\\mdksrc\\main\\intro.c",
+   "..\\mdksrc\\main\\mdkfopen.c",
+   "..\\mdksrc\\main\\memblock.c",
+   "..\\mdksrc\\main\\optdispl.c",
+   "..\\mdksrc\\main\\options.c",
+   "..\\mdksrc\\main\\optload.c",
+   "..\\mdksrc\\main\\optmenu.c",
+   "..\\mdksrc\\main\\optperf.c",
+   "..\\mdksrc\\main\\perfchec.c",
+   "..\\mdksrc\\main\\savegame.c",
+   "..\\mdksrc\\main\\soundset.c",
+   "..\\mdksrc\\main\\tr_alcmd.c",
+   "..\\mdksrc\\main\\traverse.c",
+   "..\\mdksrc\\share\\allocenm.c",
+   "..\\mdksrc\\share\\gifread.c",
+   "..\\mdksrc\\share\\loadmats.c",
+   "..\\mdksrc\\share\\readbin.c",
+   "..\\mdksrc\\share\\setupob.c"
+  ],
+  "mangled_like": [],
+  "other_strings": [
+   "Unknown sound mode %x",
+   "@Duplicate sound %s",
+   "Out of sound samples",
+   "OM_SOUND",
+   "MISC\\MDKSOUND.SNI",
+   "SoundIDX",
+   "SoundID",
+   "SoundIRQ",
+   "SoundDMA",
+   "SoundPort",
+   "SoundFX",
+   "SoundMusic",
+   "..\\mdksrc\\main\\soundset.c",
+   "Sounds %s,%s overflow buffersize",
+   "Too many overlay sounds",
+   "SoundInit Failed: Resources in Use",
+   "SoundInit Failed: Invalid Parameter",
+   "DirectSound Init Failed",
+   "USER32.DLL",
+   "Unable to allocate sound buffers"
+  ],
+  "game_scan_end": "0x47d1a0",
+  "frame_patterns": 1013,
+  "frame_mod16": {
+   "12": 240,
+   "4": 224,
+   "0": 325,
+   "8": 224
+  },
+  "called_frames": 921,
+  "frame_gaps": [
+   [
+    103864,
+    "0x4388d8",
+    "0x451e90"
+   ],
+   [
+    47888,
+    "0x46ec60",
+    "0x47a770"
+   ],
+   [
+    6016,
+    "0x461954",
+    "0x4630d4"
+   ],
+   [
+    4684,
+    "0x467ed0",
+    "0x46911c"
+   ],
+   [
+    4180,
+    "0x40ca00",
+    "0x40da54"
+   ]
+  ],
+  "helper_calls": {
+   "__CHK": [
+    "0x4851e9",
+    0
+   ],
+   "__STK": [
+    "0x4851f9",
+    0
+   ],
+   "__GRO": [
+    "0x485228",
+    0
+   ],
+   "__CHP": [
+    "0x47d59a",
+    232
+   ],
+   "__FDA": [
+    "0x486cc6",
+    0
+   ],
+   "__FDM": [
+    "0x486e7d",
+    0
+   ],
+   "__FDD": [
+    "0x486aba",
+    0
+   ],
+   "__FDS": [
+    "0x486cc0",
+    0
+   ],
+   "sqrt_": [
+    "0x47f3b0",
+    7
+   ],
+   "memset_": [
+    "0x47d20a",
+    120
+   ]
+  },
+  "literal_probe_occurrences": {
+   "relativeOffset": [
+    "0x4262b0"
+   ],
+   "absoluteOffset": [
+    "0x4262c8"
+   ],
+   "distanceSquared": [
+    "0x430190"
+   ],
+   "sameString": [
+    "0x42fa50"
+   ]
+  },
+  "frameless_raster": {
+   "va": "0x412970",
+   "size": 772,
+   "relocations": [
+    12,
+    131
+   ],
+   "different_from_d3d": [
+    12,
+    13,
+    131,
+    132,
+    133
+   ],
+   "callers": [
+    "0x40c9b0",
+    "0x40c9d0"
+   ],
+   "first": [
+    "412970 push esi",
+    "412971 push edi",
+    "412972 push ebp",
+    "412973 sub esp, 0x50",
+    "412976 mov dword ptr [esp + 0x10], eax",
+    "41297a fld dword ptr [0x49a740]",
+    "412980 fld dword ptr [ebx + 0x10]",
+    "412983 fld dword ptr [ebx + 0xc]",
+    "412986 fld dword ptr [edx + 0xc]",
+    "412989 fld dword ptr [edx + 0x10]",
+    "41298c fld dword ptr [ecx + 0xc]",
+    "41298f fld dword ptr [ecx + 0x10]",
+    "412992 fadd st(6)",
+    "412994 fxch st(5)",
+    "412996 fadd st(6)"
+   ]
+  },
+  "import_summary": {
+   "start": "0x491f1c",
+   "end": "0x4921aa",
+   "count": 109,
+   "cs_calls": 165
+  },
+  "span_entries": [
+   {
+    "va": "0x46edc0",
+    "pointer_sites": [
+     "0x49bd04"
+    ],
+    "first": [
+     "46edc0 push esi",
+     "46edc1 push edi",
+     "46edc2 push ebp",
+     "46edc3 push eax",
+     "46edc4 push ebx",
+     "46edc5 push ecx",
+     "46edc6 push edx",
+     "46edc7 mov esi, dword ptr [0x54ebd4]",
+     "46edcd mov eax, dword ptr [0x54eba4]",
+     "46edd2 mov ebx, dword ptr [0x54ebb8]",
+     "46edd8 mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x46f3d2",
+    "pointer_sites": [
+     "0x49bd08"
+    ],
+    "first": [
+     "46f3d2 push esi",
+     "46f3d3 push edi",
+     "46f3d4 push ebp",
+     "46f3d5 push eax",
+     "46f3d6 push ebx",
+     "46f3d7 push ecx",
+     "46f3d8 push edx",
+     "46f3d9 mov esi, dword ptr [0x54ebd4]",
+     "46f3df mov eax, dword ptr [0x54eba4]",
+     "46f3e4 mov ebx, dword ptr [0x54ebb8]",
+     "46f3ea mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x46fb42",
+    "pointer_sites": [
+     "0x49bd0c"
+    ],
+    "first": [
+     "46fb42 push esi",
+     "46fb43 push edi",
+     "46fb44 push ebp",
+     "46fb45 push eax",
+     "46fb46 push ebx",
+     "46fb47 push ecx",
+     "46fb48 push edx",
+     "46fb49 mov esi, dword ptr [0x54ebd4]",
+     "46fb4f mov eax, dword ptr [0x54ebdc]",
+     "46fb54 mov ebx, dword ptr [0x54ebb8]",
+     "46fb5a sub esi, eax",
+     "46fb5c mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x470476",
+    "pointer_sites": [
+     "0x49bd10"
+    ],
+    "first": [
+     "470476 push esi",
+     "470477 push edi",
+     "470478 push ebp",
+     "470479 push eax",
+     "47047a push ebx",
+     "47047b push ecx",
+     "47047c push edx",
+     "47047d mov esi, dword ptr [0x54ebd4]",
+     "470483 mov eax, dword ptr [0x54ebdc]",
+     "470488 mov ebx, dword ptr [0x54ebb8]",
+     "47048e sub esi, eax",
+     "470490 mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x470f08",
+    "pointer_sites": [
+     "0x49bcf4"
+    ],
+    "first": [
+     "470f08 fld1 ",
+     "470f0a fdiv dword ptr [0x54ec30]",
+     "470f10 push eax",
+     "470f11 push ebx",
+     "470f12 push ecx",
+     "470f13 push edx",
+     "470f14 push esi",
+     "470f15 push edi",
+     "470f16 push ebp",
+     "470f17 add dword ptr [0x54ec2c], 2",
+     "470f1e mov edi, dword ptr [0x54ec1c]",
+     "470f24 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x47124e",
+    "pointer_sites": [
+     "0x49bcf8"
+    ],
+    "first": [
+     "47124e fld1 ",
+     "471250 fdiv dword ptr [0x54ec30]",
+     "471256 push eax",
+     "471257 push ebx",
+     "471258 push ecx",
+     "471259 push edx",
+     "47125a push esi",
+     "47125b push edi",
+     "47125c push ebp",
+     "47125d add dword ptr [0x54ec2c], 2",
+     "471264 mov edi, dword ptr [0x54ec1c]",
+     "47126a sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x471643",
+    "pointer_sites": [
+     "0x49bcfc"
+    ],
+    "first": [
+     "471643 fld1 ",
+     "471645 fdiv dword ptr [0x54ec30]",
+     "47164b push eax",
+     "47164c push ebx",
+     "47164d push ecx",
+     "47164e push edx",
+     "47164f push esi",
+     "471650 push edi",
+     "471651 push ebp",
+     "471652 add dword ptr [0x54ec2c], 2",
+     "471659 mov edi, dword ptr [0x54ec1c]",
+     "47165f sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x471a8b",
+    "pointer_sites": [
+     "0x49bd00"
+    ],
+    "first": [
+     "471a8b fld1 ",
+     "471a8d fdiv dword ptr [0x54ec30]",
+     "471a93 push eax",
+     "471a94 push ebx",
+     "471a95 push ecx",
+     "471a96 push edx",
+     "471a97 push esi",
+     "471a98 push edi",
+     "471a99 push ebp",
+     "471a9a add dword ptr [0x54ec2c], 2",
+     "471aa1 mov edi, dword ptr [0x54ec1c]",
+     "471aa7 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x471f82",
+    "pointer_sites": [
+     "0x49bce4"
+    ],
+    "first": [
+     "471f82 fld dword ptr [0x54ec30]",
+     "471f88 push ebp",
+     "471f89 push edi",
+     "471f8a fld dword ptr [0x54ec34]",
+     "471f90 push esi",
+     "471f91 push eax",
+     "471f92 fld dword ptr [0x54ec38]",
+     "471f98 push ebx",
+     "471f99 push ecx",
+     "471f9a fld1 ",
+     "471f9c push edx",
+     "471f9d fdiv st(3)",
+     "471f9f sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x47278a",
+    "pointer_sites": [
+     "0x49bce8"
+    ],
+    "first": [
+     "47278a fld dword ptr [0x54ec30]",
+     "472790 push ebp",
+     "472791 push edi",
+     "472792 fld dword ptr [0x54ec34]",
+     "472798 push esi",
+     "472799 push eax",
+     "47279a fld dword ptr [0x54ec38]",
+     "4727a0 push ebx",
+     "4727a1 push ecx",
+     "4727a2 fld1 ",
+     "4727a4 push edx",
+     "4727a5 fdiv st(3)",
+     "4727a7 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x4730f0",
+    "pointer_sites": [
+     "0x49bcec"
+    ],
+    "first": [
+     "4730f0 fld dword ptr [0x54ec30]",
+     "4730f6 push ebp",
+     "4730f7 push edi",
+     "4730f8 fld dword ptr [0x54ec34]",
+     "4730fe push esi",
+     "4730ff push eax",
+     "473100 fld dword ptr [0x54ec38]",
+     "473106 push ebx",
+     "473107 push ecx",
+     "473108 fld1 ",
+     "47310a push edx",
+     "47310b fdiv st(3)",
+     "47310d sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x473b0a",
+    "pointer_sites": [
+     "0x49bcf0"
+    ],
+    "first": [
+     "473b0a fld dword ptr [0x54ec30]",
+     "473b10 push ebp",
+     "473b11 push edi",
+     "473b12 fld dword ptr [0x54ec34]",
+     "473b18 push esi",
+     "473b19 push eax",
+     "473b1a fld dword ptr [0x54ec38]",
+     "473b20 push ebx",
+     "473b21 push ecx",
+     "473b22 fld1 ",
+     "473b24 push edx",
+     "473b25 fdiv st(3)",
+     "473b27 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x474682",
+    "pointer_sites": [
+     "0x49bcd4"
+    ],
+    "first": [
+     "474682 push esi",
+     "474683 push edi",
+     "474684 push ebp",
+     "474685 push eax",
+     "474686 push ebx",
+     "474687 push ecx",
+     "474688 push edx",
+     "474689 mov esi, dword ptr [0x54ebd4]",
+     "47468f mov eax, dword ptr [0x54eba4]",
+     "474694 mov ebx, dword ptr [0x54ebb8]",
+     "47469a mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x474dbc",
+    "pointer_sites": [
+     "0x49bcd8"
+    ],
+    "first": [
+     "474dbc push esi",
+     "474dbd push edi",
+     "474dbe push ebp",
+     "474dbf push eax",
+     "474dc0 push ebx",
+     "474dc1 push ecx",
+     "474dc2 push edx",
+     "474dc3 mov esi, dword ptr [0x54ebd4]",
+     "474dc9 mov eax, dword ptr [0x54eba4]",
+     "474dce mov ebx, dword ptr [0x54ebb8]",
+     "474dd4 mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x475654",
+    "pointer_sites": [
+     "0x49bcdc"
+    ],
+    "first": [
+     "475654 push esi",
+     "475655 push edi",
+     "475656 push ebp",
+     "475657 push eax",
+     "475658 push ebx",
+     "475659 push ecx",
+     "47565a push edx",
+     "47565b mov esi, dword ptr [0x54ebd4]",
+     "475661 mov eax, dword ptr [0x54ebdc]",
+     "475666 mov ebx, dword ptr [0x54ebb8]",
+     "47566c sub esi, eax",
+     "47566e mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x4760b0",
+    "pointer_sites": [
+     "0x49bce0"
+    ],
+    "first": [
+     "4760b0 push esi",
+     "4760b1 push edi",
+     "4760b2 push ebp",
+     "4760b3 push eax",
+     "4760b4 push ebx",
+     "4760b5 push ecx",
+     "4760b6 push edx",
+     "4760b7 mov esi, dword ptr [0x54ebd4]",
+     "4760bd mov eax, dword ptr [0x54ebdc]",
+     "4760c2 mov ebx, dword ptr [0x54ebb8]",
+     "4760c8 sub esi, eax",
+     "4760ca mov ebp, dword ptr [0x54ebbc]"
+    ]
+   },
+   {
+    "va": "0x476c6a",
+    "pointer_sites": [
+     "0x49bcc4"
+    ],
+    "first": [
+     "476c6a fld1 ",
+     "476c6c fdiv dword ptr [0x54ec30]",
+     "476c72 push eax",
+     "476c73 push ebx",
+     "476c74 push ecx",
+     "476c75 push edx",
+     "476c76 push esi",
+     "476c77 push edi",
+     "476c78 push ebp",
+     "476c79 add dword ptr [0x54ec2c], 2",
+     "476c80 mov edi, dword ptr [0x54ec1c]",
+     "476c86 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x476ff8",
+    "pointer_sites": [
+     "0x49bcc8"
+    ],
+    "first": [
+     "476ff8 fld1 ",
+     "476ffa fdiv dword ptr [0x54ec30]",
+     "477000 push eax",
+     "477001 push ebx",
+     "477002 push ecx",
+     "477003 push edx",
+     "477004 push esi",
+     "477005 push edi",
+     "477006 push ebp",
+     "477007 add dword ptr [0x54ec2c], 2",
+     "47700e mov edi, dword ptr [0x54ec1c]",
+     "477014 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x477435",
+    "pointer_sites": [
+     "0x49bccc"
+    ],
+    "first": [
+     "477435 fld1 ",
+     "477437 fdiv dword ptr [0x54ec30]",
+     "47743d push eax",
+     "47743e push ebx",
+     "47743f push ecx",
+     "477440 push edx",
+     "477441 push esi",
+     "477442 push edi",
+     "477443 push ebp",
+     "477444 add dword ptr [0x54ec2c], 2",
+     "47744b mov edi, dword ptr [0x54ec1c]",
+     "477451 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x4778c5",
+    "pointer_sites": [
+     "0x49bcd0"
+    ],
+    "first": [
+     "4778c5 fld1 ",
+     "4778c7 fdiv dword ptr [0x54ec30]",
+     "4778cd push eax",
+     "4778ce push ebx",
+     "4778cf push ecx",
+     "4778d0 push edx",
+     "4778d1 push esi",
+     "4778d2 push edi",
+     "4778d3 push ebp",
+     "4778d4 add dword ptr [0x54ec2c], 2",
+     "4778db mov edi, dword ptr [0x54ec1c]",
+     "4778e1 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x477e04",
+    "pointer_sites": [
+     "0x49bcb4"
+    ],
+    "first": [
+     "477e04 fld dword ptr [0x54ec30]",
+     "477e0a push ebp",
+     "477e0b push edi",
+     "477e0c fld dword ptr [0x54ec34]",
+     "477e12 push esi",
+     "477e13 push eax",
+     "477e14 fld dword ptr [0x54ec38]",
+     "477e1a push ebx",
+     "477e1b push ecx",
+     "477e1c fld1 ",
+     "477e1e push edx",
+     "477e1f fdiv st(3)",
+     "477e21 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x4786a4",
+    "pointer_sites": [
+     "0x49bcb8"
+    ],
+    "first": [
+     "4786a4 fld dword ptr [0x54ec30]",
+     "4786aa push ebp",
+     "4786ab push edi",
+     "4786ac fld dword ptr [0x54ec34]",
+     "4786b2 push esi",
+     "4786b3 push eax",
+     "4786b4 fld dword ptr [0x54ec38]",
+     "4786ba push ebx",
+     "4786bb push ecx",
+     "4786bc fld1 ",
+     "4786be push edx",
+     "4786bf fdiv st(3)",
+     "4786c1 sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x4790a2",
+    "pointer_sites": [
+     "0x49bcbc"
+    ],
+    "first": [
+     "4790a2 fld dword ptr [0x54ec30]",
+     "4790a8 push ebp",
+     "4790a9 push edi",
+     "4790aa fld dword ptr [0x54ec34]",
+     "4790b0 push esi",
+     "4790b1 push eax",
+     "4790b2 fld dword ptr [0x54ec38]",
+     "4790b8 push ebx",
+     "4790b9 push ecx",
+     "4790ba fld1 ",
+     "4790bc push edx",
+     "4790bd fdiv st(3)",
+     "4790bf sub esp, 0x38"
+    ]
+   },
+   {
+    "va": "0x479b54",
+    "pointer_sites": [
+     "0x49bcc0"
+    ],
+    "first": [
+     "479b54 fld dword ptr [0x54ec30]",
+     "479b5a push ebp",
+     "479b5b push edi",
+     "479b5c fld dword ptr [0x54ec34]",
+     "479b62 push esi",
+     "479b63 push eax",
+     "479b64 fld dword ptr [0x54ec38]",
+     "479b6a push ebx",
+     "479b6b push ecx",
+     "479b6c fld1 ",
+     "479b6e push edx",
+     "479b6f fdiv st(3)",
+     "479b71 sub esp, 0x38"
+    ]
+   }
+  ],
+  "span_end": "0x47a764"
+ },
+ "MDK3DFX": {
+  "sha256": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d",
+  "startup": {
+   "entry": "0x474f82",
+   "crt": "0x4776aa",
+   "WinMain": "0x4026a4",
+   "entry_word": "0x401003",
+   "crt_tail": [
+    "47772e push 0xa",
+    "477730 mov edx, dword ptr [0x493084]",
+    "477736 push edx",
+    "477737 push 0",
+    "477739 push 0",
+    "47773b call dword ptr cs:[0x48a3fc]",
+    "477742 push eax",
+    "477743 call 0x4026a4",
+    "477748 call 0x474f31",
+    "47774d mov esp, ebp",
+    "47774f pop ebp",
+    "477750 pop edx",
+    "477751 pop ecx",
+    "477752 pop ebx",
+    "477753 ret "
+   ],
+   "calls": [
+    [
+     "__InitRtns",
+     "0x47760d",
+     true
+    ],
+    [
+     "memset_",
+     "0x474c8a",
+     true
+    ],
+    [
+     "__NTMainInit_",
+     "0x477082",
+     true
+    ],
+    [
+     "stackavail_",
+     "0x47c905",
+     true
+    ],
+    [
+     "__GRO",
+     "0x47c954",
+     true
+    ],
+    [
+     "__CommonInit_",
+     "0x47c988",
+     null
+    ],
+    [
+     "_WinMain@16",
+     "0x4026a4",
+     null
+    ],
+    [
+     "exit_",
+     "0x474f31",
+     true
+    ]
+   ]
+  },
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "imports": [
+   {
+    "dll": "GDI32.dll",
+    "ilt": "0x48a0b4",
+    "iat": "0x48a2fc",
+    "imports": [
+     {
+      "name": "GetStockObject",
+      "hint": 1,
+      "iat": "0x48a2fc",
+      "thunk": [
+       "0x4895a6"
+      ],
+      "cs_calls": [
+       "0x46ee8a"
+      ],
+      "ref_count": 2
+     }
+    ]
+   },
+   {
+    "dll": "WINMM.dll",
+    "ilt": "0x48a0bc",
+    "iat": "0x48a304",
+    "imports": [
+     {
+      "name": "joyGetDevCapsA",
+      "hint": 1,
+      "iat": "0x48a304",
+      "thunk": [
+       "0x489612"
+      ],
+      "cs_calls": [
+       "0x46d4e4"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "joyGetNumDevs",
+      "hint": 2,
+      "iat": "0x48a308",
+      "thunk": [
+       "0x489618"
+      ],
+      "cs_calls": [
+       "0x46d4b9"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "joyGetPosEx",
+      "hint": 3,
+      "iat": "0x48a30c",
+      "thunk": [
+       "0x48960c"
+      ],
+      "cs_calls": [
+       "0x46d70c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "timeGetTime",
+      "hint": 4,
+      "iat": "0x48a310",
+      "thunk": [
+       "0x489606"
+      ],
+      "cs_calls": [
+       "0x46e325"
+      ],
+      "ref_count": 7
+     }
+    ]
+   },
+   {
+    "dll": "USER32.dll",
+    "ilt": "0x48a0d0",
+    "iat": "0x48a318",
+    "imports": [
+     {
+      "name": "BeginPaint",
+      "hint": 1,
+      "iat": "0x48a318",
+      "thunk": [
+       "0x4895dc"
+      ],
+      "cs_calls": [
+       "0x46ec91"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "CharUpperBuffA",
+      "hint": 2,
+      "iat": "0x48a31c",
+      "thunk": [
+       "0x489642"
+      ],
+      "cs_calls": [
+       "0x47f298"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ClientToScreen",
+      "hint": 3,
+      "iat": "0x48a320",
+      "thunk": [
+       "0x48959a"
+      ],
+      "cs_calls": [
+       "0x472478"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "CreateWindowExA",
+      "hint": 4,
+      "iat": "0x48a324",
+      "thunk": [
+       "0x4895be"
+      ],
+      "cs_calls": [
+       "0x46edd1"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DefWindowProcA",
+      "hint": 5,
+      "iat": "0x48a328",
+      "thunk": [
+       "0x4895e2"
+      ],
+      "cs_calls": [
+       "0x46ec3e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DispatchMessageA",
+      "hint": 6,
+      "iat": "0x48a32c",
+      "thunk": [
+       "0x4895c4"
+      ],
+      "cs_calls": [
+       "0x46ed8c",
+       "0x472d1f"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "EndPaint",
+      "hint": 7,
+      "iat": "0x48a330",
+      "thunk": [
+       "0x4895d6"
+      ],
+      "cs_calls": [
+       "0x46ec9d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCursor",
+      "hint": 8,
+      "iat": "0x48a334",
+      "thunk": [
+       "0x4895fa"
+      ],
+      "cs_calls": [
+       "0x46e9e0"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetMessageA",
+      "hint": 9,
+      "iat": "0x48a338",
+      "thunk": [
+       "0x48958e"
+      ],
+      "cs_calls": [
+       "0x472d05"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LoadIconA",
+      "hint": 10,
+      "iat": "0x48a33c",
+      "thunk": [
+       "0x4895ac"
+      ],
+      "cs_calls": [
+       "0x46ee78"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "OffsetRect",
+      "hint": 11,
+      "iat": "0x48a340",
+      "thunk": [
+       "0x489594"
+      ],
+      "cs_calls": [
+       "0x472490"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "PeekMessageA",
+      "hint": 12,
+      "iat": "0x48a344",
+      "thunk": [
+       "0x4895d0"
+      ],
+      "cs_calls": [
+       "0x46ed63",
+       "0x472ca8"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "PostQuitMessage",
+      "hint": 13,
+      "iat": "0x48a348",
+      "thunk": [
+       "0x4895ee"
+      ],
+      "cs_calls": [
+       "0x46ea0a",
+       "0x46ea7d",
+       "0x472cbd"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "RegisterClassA",
+      "hint": 14,
+      "iat": "0x48a34c",
+      "thunk": [
+       "0x4895a0"
+      ],
+      "cs_calls": [
+       "0x46ee98"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetCursor",
+      "hint": 15,
+      "iat": "0x48a350",
+      "thunk": [
+       "0x4895f4"
+      ],
+      "cs_calls": [
+       "0x46e9f4",
+       "0x46ecd9"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetCursorPos",
+      "hint": 16,
+      "iat": "0x48a354",
+      "thunk": [
+       "0x4895e8"
+      ],
+      "cs_calls": [
+       "0x46ea33",
+       "0x46eb91",
+       "0x46ec0b",
+       "0x46ef3b"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "SetFocus",
+      "hint": 17,
+      "iat": "0x48a358",
+      "thunk": [
+       "0x4895b2"
+      ],
+      "cs_calls": [
+       "0x46ee1b"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ShowCursor",
+      "hint": 18,
+      "iat": "0x48a35c",
+      "thunk": [
+       "0x489600"
+      ],
+      "cs_calls": [
+       "0x46e9c7",
+       "0x46e9d9",
+       "0x46ef58"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "TranslateMessage",
+      "hint": 19,
+      "iat": "0x48a360",
+      "thunk": [
+       "0x4895ca"
+      ],
+      "cs_calls": [
+       "0x46ed80",
+       "0x472d14"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "UpdateWindow",
+      "hint": 20,
+      "iat": "0x48a364",
+      "thunk": [
+       "0x4895b8"
+      ],
+      "cs_calls": [
+       "0x46ee13"
+      ],
+      "ref_count": 2
+     }
+    ]
+   },
+   {
+    "dll": "KERNEL32.dll",
+    "ilt": "0x48a124",
+    "iat": "0x48a36c",
+    "imports": [
+     {
+      "name": "CloseHandle",
+      "hint": 1,
+      "iat": "0x48a36c",
+      "thunk": [
+       "0x489558"
+      ],
+      "cs_calls": [
+       "0x475f21",
+       "0x47621b",
+       "0x476317",
+       "0x4775d3",
+       "0x47881c",
+       "0x47c02a",
+       "0x47fb2d",
+       "0x47fc39"
+      ],
+      "ref_count": 9
+     },
+     {
+      "name": "CreateEventA",
+      "hint": 2,
+      "iat": "0x48a370",
+      "thunk": [
+       "0x4896fc"
+      ],
+      "cs_calls": [
+       "0x47bd0a",
+       "0x47fbda"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "CreateFileA",
+      "hint": 3,
+      "iat": "0x48a374",
+      "thunk": [
+       "0x489564"
+      ],
+      "cs_calls": [
+       "0x475ef4",
+       "0x4761ef",
+       "0x4787c7",
+       "0x4787ed",
+       "0x47db32",
+       "0x47db5e"
+      ],
+      "ref_count": 7
+     },
+     {
+      "name": "CreateThread",
+      "hint": 4,
+      "iat": "0x48a378",
+      "thunk": [
+       "0x489630"
+      ],
+      "cs_calls": [
+       "0x47fc0d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DeleteCriticalSection",
+      "hint": 5,
+      "iat": "0x48a37c",
+      "thunk": [
+       "0x4896f6"
+      ],
+      "cs_calls": [
+       "0x47bd8c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DeleteFileA",
+      "hint": 6,
+      "iat": "0x48a380",
+      "thunk": [
+       "0x489528"
+      ],
+      "cs_calls": [
+       "0x476b0e"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "DosDateTimeToFileTime",
+      "hint": 7,
+      "iat": "0x48a384",
+      "thunk": [
+       "0x489726"
+      ],
+      "cs_calls": [
+       "0x4791b3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "EnterCriticalSection",
+      "hint": 8,
+      "iat": "0x48a388",
+      "thunk": [
+       "0x4896e4"
+      ],
+      "cs_calls": [
+       "0x47be82"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ExitProcess",
+      "hint": 9,
+      "iat": "0x48a38c",
+      "thunk": [
+       "0x48951c"
+      ],
+      "cs_calls": [
+       "0x476e84",
+       "0x47710f",
+       "0x47c75a"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "ExitThread",
+      "hint": 10,
+      "iat": "0x48a390",
+      "thunk": [
+       "0x489624"
+      ],
+      "cs_calls": [
+       "0x47fc6f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FileTimeToDosDateTime",
+      "hint": 11,
+      "iat": "0x48a394",
+      "thunk": [
+       "0x48972c"
+      ],
+      "cs_calls": [
+       "0x479192"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FileTimeToLocalFileTime",
+      "hint": 12,
+      "iat": "0x48a398",
+      "thunk": [
+       "0x489732"
+      ],
+      "cs_calls": [
+       "0x479184"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "FindClose",
+      "hint": 13,
+      "iat": "0x48a39c",
+      "thunk": [
+       "0x489570"
+      ],
+      "cs_calls": [
+       "0x475df2",
+       "0x475e73",
+       "0x4760a5"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "FindFirstFileA",
+      "hint": 14,
+      "iat": "0x48a3a0",
+      "thunk": [
+       "0x489576"
+      ],
+      "cs_calls": [
+       "0x475dbc",
+       "0x47608e"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "FindNextFileA",
+      "hint": 15,
+      "iat": "0x48a3a4",
+      "thunk": [
+       "0x48956a"
+      ],
+      "cs_calls": [
+       "0x475e31",
+       "0x479228"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "FlushFileBuffers",
+      "hint": 16,
+      "iat": "0x48a3a8",
+      "thunk": [
+       "0x48968a"
+      ],
+      "cs_calls": [
+       "0x47c843"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetACP",
+      "hint": 17,
+      "iat": "0x48a3ac",
+      "thunk": [
+       "0x48965a"
+      ],
+      "cs_calls": [
+       "0x47df0d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCPInfo",
+      "hint": 18,
+      "iat": "0x48a3b0",
+      "thunk": [
+       "0x48964e"
+      ],
+      "cs_calls": [
+       "0x47dfb6"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCommandLineA",
+      "hint": 19,
+      "iat": "0x48a3b4",
+      "thunk": [
+       "0x489504"
+      ],
+      "cs_calls": [
+       "0x476f4c"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCommandLineW",
+      "hint": 20,
+      "iat": "0x48a3b8",
+      "thunk": [
+       "0x4894fe"
+      ],
+      "cs_calls": [
+       "0x476fa8"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetConsoleMode",
+      "hint": 21,
+      "iat": "0x48a3bc",
+      "thunk": [
+       "0x489678"
+      ],
+      "cs_calls": [
+       "0x47cf19"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentDirectoryA",
+      "hint": 22,
+      "iat": "0x48a3c0",
+      "thunk": [
+       "0x489720"
+      ],
+      "cs_calls": [
+       "0x479331"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentProcessId",
+      "hint": 23,
+      "iat": "0x48a3c4",
+      "thunk": [
+       "0x4894f2"
+      ],
+      "cs_calls": [
+       "0x47722a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetCurrentThreadId",
+      "hint": 24,
+      "iat": "0x48a3c8",
+      "thunk": [
+       "0x4896f0"
+      ],
+      "cs_calls": [
+       "0x47be39",
+       "0x47d8bf",
+       "0x47da95",
+       "0x47fbc1"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "GetCurrentThread",
+      "hint": 25,
+      "iat": "0x48a3cc",
+      "thunk": [
+       "0x489636"
+      ],
+      "cs_calls": [
+       "0x47fba3"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetDriveTypeA",
+      "hint": 26,
+      "iat": "0x48a3d0",
+      "thunk": [
+       "0x489582"
+      ],
+      "cs_calls": [
+       "0x4745e7"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetEnvironmentStrings",
+      "hint": 27,
+      "iat": "0x48a3d4",
+      "thunk": [
+       "0x489516"
+      ],
+      "cs_calls": [
+       "0x476e90"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileAttributesA",
+      "hint": 28,
+      "iat": "0x48a3d8",
+      "thunk": [
+       "0x489534"
+      ],
+      "cs_calls": [
+       "0x47632d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileTime",
+      "hint": 29,
+      "iat": "0x48a3dc",
+      "thunk": [
+       "0x48954c"
+      ],
+      "cs_calls": [
+       "0x47620f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetFileType",
+      "hint": 30,
+      "iat": "0x48a3e0",
+      "thunk": [
+       "0x48955e"
+      ],
+      "cs_calls": [
+       "0x475f03",
+       "0x47cb89"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetFullPathNameA",
+      "hint": 31,
+      "iat": "0x48a3e4",
+      "thunk": [
+       "0x48971a"
+      ],
+      "cs_calls": [
+       "0x479412"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetLastError",
+      "hint": 32,
+      "iat": "0x48a3e8",
+      "thunk": [
+       "0x489552"
+      ],
+      "cs_calls": [
+       "0x475f35",
+       "0x47916a",
+       "0x47bec4"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "GetLocalTime",
+      "hint": 33,
+      "iat": "0x48a3ec",
+      "thunk": [
+       "0x489522"
+      ],
+      "cs_calls": [
+       "0x476c50"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetLogicalDrives",
+      "hint": 34,
+      "iat": "0x48a3f0",
+      "thunk": [
+       "0x489588"
+      ],
+      "cs_calls": [
+       "0x47459f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetModuleFileNameA",
+      "hint": 35,
+      "iat": "0x48a3f4",
+      "thunk": [
+       "0x48950a"
+      ],
+      "cs_calls": [
+       "0x476f1f",
+       "0x47703c",
+       "0x47c274"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "GetModuleFileNameW",
+      "hint": 36,
+      "iat": "0x48a3f8",
+      "thunk": [
+       "0x4896ba"
+      ],
+      "cs_calls": [
+       "0x47c251"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetModuleHandleA",
+      "hint": 37,
+      "iat": "0x48a3fc",
+      "thunk": [
+       "0x4894f8"
+      ],
+      "cs_calls": [
+       "0x47708c",
+       "0x47773b"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetOEMCP",
+      "hint": 38,
+      "iat": "0x48a400",
+      "thunk": [
+       "0x489654"
+      ],
+      "cs_calls": [
+       "0x47df20",
+       "0x47e02b"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetProcAddress",
+      "hint": 39,
+      "iat": "0x48a404",
+      "thunk": [
+       "0x4896a2"
+      ],
+      "cs_calls": [
+       "0x47c368"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetStdHandle",
+      "hint": 40,
+      "iat": "0x48a408",
+      "thunk": [
+       "0x489702"
+      ],
+      "cs_calls": [
+       "0x47bca5",
+       "0x47bcc3",
+       "0x47bce1"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "GetTimeZoneInformation",
+      "hint": 41,
+      "iat": "0x48a40c",
+      "thunk": [
+       "0x48970e"
+      ],
+      "cs_calls": [
+       "0x47b712"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "GetVersion",
+      "hint": 42,
+      "iat": "0x48a410",
+      "thunk": [
+       "0x489510"
+      ],
+      "cs_calls": [
+       "0x476ea4",
+       "0x47c239"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "GetVolumeInformationA",
+      "hint": 43,
+      "iat": "0x48a414",
+      "thunk": [
+       "0x48957c"
+      ],
+      "cs_calls": [
+       "0x47461a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "InitializeCriticalSection",
+      "hint": 44,
+      "iat": "0x48a418",
+      "thunk": [
+       "0x4896ea"
+      ],
+      "cs_calls": [
+       "0x47be67",
+       "0x47c126"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "LeaveCriticalSection",
+      "hint": 45,
+      "iat": "0x48a41c",
+      "thunk": [
+       "0x4896de"
+      ],
+      "cs_calls": [
+       "0x47beb4"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LoadLibraryA",
+      "hint": 46,
+      "iat": "0x48a420",
+      "thunk": [
+       "0x4896a8"
+      ],
+      "cs_calls": [
+       "0x47c355"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "LocalFileTimeToFileTime",
+      "hint": 47,
+      "iat": "0x48a424",
+      "thunk": [
+       "0x489540"
+      ],
+      "cs_calls": [
+       "0x4762cc",
+       "0x4762ee",
+       "0x4791c0"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "MoveFileA",
+      "hint": 48,
+      "iat": "0x48a428",
+      "thunk": [
+       "0x489690"
+      ],
+      "cs_calls": [
+       "0x47c7f4"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "MultiByteToWideChar",
+      "hint": 49,
+      "iat": "0x48a42c",
+      "thunk": [
+       "0x4896b4"
+      ],
+      "cs_calls": [
+       "0x47c296",
+       "0x47ca0e"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "ReadConsoleInputA",
+      "hint": 50,
+      "iat": "0x48a430",
+      "thunk": [
+       "0x48967e"
+      ],
+      "cs_calls": [
+       "0x47ce46"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "ReadFile",
+      "hint": 51,
+      "iat": "0x48a434",
+      "thunk": [
+       "0x489744"
+      ],
+      "cs_calls": [
+       "0x478aed"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetConsoleCtrlHandler",
+      "hint": 52,
+      "iat": "0x48a438",
+      "thunk": [
+       "0x489660"
+      ],
+      "cs_calls": [
+       "0x47dcd1",
+       "0x47dcff"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetConsoleMode",
+      "hint": 53,
+      "iat": "0x48a43c",
+      "thunk": [
+       "0x489672"
+      ],
+      "cs_calls": [
+       "0x47cf23",
+       "0x47cf38"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetCurrentDirectoryA",
+      "hint": 54,
+      "iat": "0x48a440",
+      "thunk": [
+       "0x489714"
+      ],
+      "cs_calls": [
+       "0x47945d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetEnvironmentVariableA",
+      "hint": 55,
+      "iat": "0x48a444",
+      "thunk": [
+       "0x489648"
+      ],
+      "cs_calls": [
+       "0x47ef73",
+       "0x47fd36"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "SetEnvironmentVariableW",
+      "hint": 56,
+      "iat": "0x48a448",
+      "thunk": [
+       "0x48961e"
+      ],
+      "cs_calls": [
+       "0x47fcab"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetEvent",
+      "hint": 57,
+      "iat": "0x48a44c",
+      "thunk": [
+       "0x48963c"
+      ],
+      "cs_calls": [
+       "0x47fb49"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetFilePointer",
+      "hint": 58,
+      "iat": "0x48a450",
+      "thunk": [
+       "0x4894ec"
+      ],
+      "cs_calls": [
+       "0x477554",
+       "0x4789ce",
+       "0x478fb1"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "SetFileTime",
+      "hint": 59,
+      "iat": "0x48a454",
+      "thunk": [
+       "0x48953a"
+      ],
+      "cs_calls": [
+       "0x476305"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetLastError",
+      "hint": 60,
+      "iat": "0x48a458",
+      "thunk": [
+       "0x4896d2"
+      ],
+      "cs_calls": [
+       "0x47bef6"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetStdHandle",
+      "hint": 61,
+      "iat": "0x48a45c",
+      "thunk": [
+       "0x489708"
+      ],
+      "cs_calls": [
+       "0x47bc05"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SetUnhandledExceptionFilter",
+      "hint": 62,
+      "iat": "0x48a460",
+      "thunk": [
+       "0x489696"
+      ],
+      "cs_calls": [
+       "0x47c7af"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "SystemTimeToFileTime",
+      "hint": 63,
+      "iat": "0x48a464",
+      "thunk": [
+       "0x489546"
+      ],
+      "cs_calls": [
+       "0x4762bb",
+       "0x4762dd"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "TlsAlloc",
+      "hint": 64,
+      "iat": "0x48a468",
+      "thunk": [
+       "0x4896cc"
+      ],
+      "cs_calls": [
+       "0x47bf40",
+       "0x47bf73"
+      ],
+      "ref_count": 3
+     },
+     {
+      "name": "TlsFree",
+      "hint": 65,
+      "iat": "0x48a46c",
+      "thunk": [
+       "0x4896c0"
+      ],
+      "cs_calls": [
+       "0x47c04f"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "TlsGetValue",
+      "hint": 66,
+      "iat": "0x48a470",
+      "thunk": [
+       "0x4896d8"
+      ],
+      "cs_calls": [
+       "0x47bed4",
+       "0x47bff5",
+       "0x47d891"
+      ],
+      "ref_count": 4
+     },
+     {
+      "name": "TlsSetValue",
+      "hint": 67,
+      "iat": "0x48a474",
+      "thunk": [
+       "0x4896c6"
+      ],
+      "cs_calls": [
+       "0x47bfd2",
+       "0x47c01a",
+       "0x47c168",
+       "0x47d971"
+      ],
+      "ref_count": 5
+     },
+     {
+      "name": "UnhandledExceptionFilter",
+      "hint": 68,
+      "iat": "0x48a478",
+      "thunk": [
+       "0x48969c"
+      ],
+      "cs_calls": [
+       "0x47c74d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualAlloc",
+      "hint": 69,
+      "iat": "0x48a47c",
+      "thunk": [
+       "0x48973e"
+      ],
+      "cs_calls": [
+       "0x478eac"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualFree",
+      "hint": 70,
+      "iat": "0x48a480",
+      "thunk": [
+       "0x489684"
+      ],
+      "cs_calls": [
+       "0x47cc40"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualProtect",
+      "hint": 71,
+      "iat": "0x48a484",
+      "thunk": [
+       "0x48952e"
+      ],
+      "cs_calls": [],
+      "ref_count": 2
+     },
+     {
+      "name": "VirtualQuery",
+      "hint": 72,
+      "iat": "0x48a488",
+      "thunk": [
+       "0x4896ae"
+      ],
+      "cs_calls": [
+       "0x47c2fc"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WaitForSingleObject",
+      "hint": 73,
+      "iat": "0x48a48c",
+      "thunk": [
+       "0x48962a"
+      ],
+      "cs_calls": [
+       "0x47fc2d"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WideCharToMultiByte",
+      "hint": 74,
+      "iat": "0x48a490",
+      "thunk": [
+       "0x489666"
+      ],
+      "cs_calls": [
+       "0x47d345"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WriteConsoleA",
+      "hint": 75,
+      "iat": "0x48a494",
+      "thunk": [
+       "0x48966c"
+      ],
+      "cs_calls": [
+       "0x47cf9a"
+      ],
+      "ref_count": 2
+     },
+     {
+      "name": "WriteFile",
+      "hint": 76,
+      "iat": "0x48a498",
+      "thunk": [
+       "0x489738"
+      ],
+      "cs_calls": [
+       "0x479001",
+       "0x47c574",
+       "0x47cbce"
+      ],
+      "ref_count": 4
+     }
+    ]
+   },
+   {
+    "dll": "DDRAW.dll",
+    "ilt": "0x48a258",
+    "iat": "0x48a4a0",
+    "imports": [
+     {
+      "name": "DirectDrawCreate",
+      "hint": 1,
+      "iat": "0x48a4a0",
+      "thunk": [
+       "0x48974a"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   },
+   {
+    "dll": "DSOUND.dll",
+    "ilt": "0x48a260",
+    "iat": "0x48a4a8",
+    "imports": [
+     {
+      "name": "DirectSoundCreate",
+      "hint": 1,
+      "iat": "0x48a4a8",
+      "thunk": [
+       "0x489810"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   },
+   {
+    "dll": "DINPUT.dll",
+    "ilt": "0x48a268",
+    "iat": "0x48a4b0",
+    "imports": [
+     {
+      "name": "DirectInputCreateA",
+      "hint": 1,
+      "iat": "0x48a4b0",
+      "thunk": [
+       "0x489816"
+      ],
+      "cs_calls": [],
+      "ref_count": 1,
+      "call": "0x46da03",
+      "context": [
+       "46d9f0 push 0",
+       "46d9f2 push 0x492bc0",
+       "46d9f7 push 0x300",
+       "46d9fc push eax",
+       "46d9fd mov dword ptr [0x545418], edx",
+       "46da03 call 0x489816"
+      ]
+     }
+    ]
+   },
+   {
+    "dll": "glide2x.dll",
+    "ilt": "0x48a270",
+    "iat": "0x48a4b8",
+    "imports": [
+     {
+      "name": "_grAlphaBlendFunction@16",
+      "hint": 1,
+      "iat": "0x48a4b8",
+      "thunk": [
+       "0x4897bc"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grAlphaCombine@20",
+      "hint": 2,
+      "iat": "0x48a4bc",
+      "thunk": [
+       "0x4897c2"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grBufferClear@12",
+      "hint": 3,
+      "iat": "0x48a4c0",
+      "thunk": [
+       "0x4897fe"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grBufferSwap@4",
+      "hint": 4,
+      "iat": "0x48a4c4",
+      "thunk": [
+       "0x48980a"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grChromakeyMode@4",
+      "hint": 5,
+      "iat": "0x48a4c8",
+      "thunk": [
+       "0x4897c8"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grChromakeyValue@4",
+      "hint": 6,
+      "iat": "0x48a4cc",
+      "thunk": [
+       "0x4897ce"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grClipWindow@16",
+      "hint": 7,
+      "iat": "0x48a4d0",
+      "thunk": [
+       "0x489804"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grColorCombine@20",
+      "hint": 8,
+      "iat": "0x48a4d4",
+      "thunk": [
+       "0x4897ec"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grColorMask@8",
+      "hint": 9,
+      "iat": "0x48a4d8",
+      "thunk": [
+       "0x48977a"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grConstantColorValue@4",
+      "hint": 10,
+      "iat": "0x48a4dc",
+      "thunk": [
+       "0x4897b6"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grDepthMask@4",
+      "hint": 11,
+      "iat": "0x48a4e0",
+      "thunk": [
+       "0x489774"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grDrawLine@8",
+      "hint": 12,
+      "iat": "0x48a4e4",
+      "thunk": [
+       "0x48979e"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grDrawPolygonVertexList@8",
+      "hint": 13,
+      "iat": "0x48a4e8",
+      "thunk": [
+       "0x4897f2"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grDrawTriangle@12",
+      "hint": 14,
+      "iat": "0x48a4ec",
+      "thunk": [
+       "0x4897a4"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grGammaCorrectionValue@4",
+      "hint": 15,
+      "iat": "0x48a4f0",
+      "thunk": [
+       "0x4897f8"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grGlideInit@0",
+      "hint": 16,
+      "iat": "0x48a4f4",
+      "thunk": [
+       "0x489798"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grGlideShutdown@0",
+      "hint": 17,
+      "iat": "0x48a4f8",
+      "thunk": [
+       "0x489768"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grLfbLock@24",
+      "hint": 18,
+      "iat": "0x48a4fc",
+      "thunk": [
+       "0x489822"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grLfbUnlock@8",
+      "hint": 19,
+      "iat": "0x48a500",
+      "thunk": [
+       "0x48981c"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grRenderBuffer@4",
+      "hint": 20,
+      "iat": "0x48a504",
+      "thunk": [
+       "0x489780"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grSstQueryHardware@4",
+      "hint": 21,
+      "iat": "0x48a508",
+      "thunk": [
+       "0x489792"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grSstSelect@4",
+      "hint": 22,
+      "iat": "0x48a50c",
+      "thunk": [
+       "0x48978c"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grSstWinClose@0",
+      "hint": 23,
+      "iat": "0x48a510",
+      "thunk": [
+       "0x48976e"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grSstWinOpen@28",
+      "hint": 24,
+      "iat": "0x48a514",
+      "thunk": [
+       "0x489786"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexClampMode@12",
+      "hint": 25,
+      "iat": "0x48a518",
+      "thunk": [
+       "0x4897e0"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexCombine@28",
+      "hint": 26,
+      "iat": "0x48a51c",
+      "thunk": [
+       "0x4897d4"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexDownloadMipMap@16",
+      "hint": 27,
+      "iat": "0x48a520",
+      "thunk": [
+       "0x489750"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexDownloadTable@12",
+      "hint": 28,
+      "iat": "0x48a524",
+      "thunk": [
+       "0x4897aa"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexFilterMode@12",
+      "hint": 29,
+      "iat": "0x48a528",
+      "thunk": [
+       "0x4897e6"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexMaxAddress@4",
+      "hint": 30,
+      "iat": "0x48a52c",
+      "thunk": [
+       "0x489762"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexMinAddress@4",
+      "hint": 31,
+      "iat": "0x48a530",
+      "thunk": [
+       "0x48975c"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexMipMapMode@12",
+      "hint": 32,
+      "iat": "0x48a534",
+      "thunk": [
+       "0x4897da"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexSource@16",
+      "hint": 33,
+      "iat": "0x48a538",
+      "thunk": [
+       "0x4897b0"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     },
+     {
+      "name": "_grTexTextureMemRequired@8",
+      "hint": 34,
+      "iat": "0x48a53c",
+      "thunk": [
+       "0x489756"
+      ],
+      "cs_calls": [],
+      "ref_count": 1
+     }
+    ]
+   }
+  ],
+  "guids": {
+   "GUID_XAxis": {
+    "va": "0x493878",
+    "refs": [
+     "0x47fe80"
+    ]
+   },
+   "GUID_YAxis": {
+    "va": "0x493868",
+    "refs": [
+     "0x47fe90"
+    ]
+   },
+   "GUID_ZAxis": {
+    "va": "0x493858",
+    "refs": [
+     "0x47fea0"
+    ]
+   },
+   "GUID_Key": {
+    "va": "0x493888",
+    "refs": [
+     "0x47ff10",
+     "0x47ff20",
+     "0x47ff30",
+     "0x47ff40",
+     "0x47ff50",
+     "0x47ff60",
+     "0x47ff70",
+     "0x47ff80",
+     "0x47ff90",
+     "0x47ffa0",
+     "0x47ffb0",
+     "0x47ffc0",
+     "0x47ffd0",
+     "0x47ffe0",
+     "0x47fff0",
+     "0x480000",
+     "0x480010",
+     "0x480020",
+     "0x480030",
+     "0x480040",
+     "0x480050",
+     "0x480060",
+     "0x480070",
+     "0x480080",
+     "0x480090",
+     "0x4800a0",
+     "0x4800b0",
+     "0x4800c0",
+     "0x4800d0",
+     "0x4800e0",
+     "0x4800f0",
+     "0x480100",
+     "0x480110",
+     "0x480120",
+     "0x480130",
+     "0x480140",
+     "0x480150",
+     "0x480160",
+     "0x480170",
+     "0x480180",
+     "0x480190",
+     "0x4801a0",
+     "0x4801b0",
+     "0x4801c0",
+     "0x4801d0",
+     "0x4801e0",
+     "0x4801f0",
+     "0x480200",
+     "0x480210",
+     "0x480220",
+     "0x480230",
+     "0x480240",
+     "0x480250",
+     "0x480260",
+     "0x480270",
+     "0x480280",
+     "0x480290",
+     "0x4802a0",
+     "0x4802b0",
+     "0x4802c0",
+     "0x4802d0",
+     "0x4802e0",
+     "0x4802f0",
+     "0x480300",
+     "0x480310",
+     "0x480320",
+     "0x480330",
+     "0x480340",
+     "0x480350",
+     "0x480360",
+     "0x480370",
+     "0x480380",
+     "0x480390",
+     "0x4803a0",
+     "0x4803b0",
+     "0x4803c0",
+     "0x4803d0",
+     "0x4803e0",
+     "0x4803f0",
+     "0x480400",
+     "0x480410",
+     "0x480420",
+     "0x480430",
+     "0x480440",
+     "0x480450",
+     "0x480460",
+     "0x480470",
+     "0x480480",
+     "0x480490",
+     "0x4804a0",
+     "0x4804b0",
+     "0x4804c0",
+     "0x4804d0",
+     "0x4804e0",
+     "0x4804f0",
+     "0x480500",
+     "0x480510",
+     "0x480520",
+     "0x480530",
+     "0x480540",
+     "0x480550",
+     "0x480560",
+     "0x480570",
+     "0x480580",
+     "0x480590",
+     "0x4805a0",
+     "0x4805b0",
+     "0x4805c0",
+     "0x4805d0",
+     "0x4805e0",
+     "0x4805f0",
+     "0x480600",
+     "0x480610",
+     "0x480620",
+     "0x480630",
+     "0x480640",
+     "0x480650",
+     "0x480660",
+     "0x480670",
+     "0x480680",
+     "0x480690",
+     "0x4806a0",
+     "0x4806b0",
+     "0x4806c0",
+     "0x4806d0",
+     "0x4806e0",
+     "0x4806f0",
+     "0x480700",
+     "0x480710",
+     "0x480720",
+     "0x480730",
+     "0x480740",
+     "0x480750",
+     "0x480760",
+     "0x480770",
+     "0x480780",
+     "0x480790",
+     "0x4807a0",
+     "0x4807b0",
+     "0x4807c0",
+     "0x4807d0",
+     "0x4807e0",
+     "0x4807f0",
+     "0x480800",
+     "0x480810",
+     "0x480820",
+     "0x480830",
+     "0x480840",
+     "0x480850",
+     "0x480860",
+     "0x480870",
+     "0x480880",
+     "0x480890",
+     "0x4808a0",
+     "0x4808b0",
+     "0x4808c0",
+     "0x4808d0",
+     "0x4808e0",
+     "0x4808f0",
+     "0x480900",
+     "0x480910",
+     "0x480920",
+     "0x480930",
+     "0x480940",
+     "0x480950",
+     "0x480960",
+     "0x480970",
+     "0x480980",
+     "0x480990",
+     "0x4809a0",
+     "0x4809b0",
+     "0x4809c0",
+     "0x4809d0",
+     "0x4809e0",
+     "0x4809f0",
+     "0x480a00",
+     "0x480a10",
+     "0x480a20",
+     "0x480a30",
+     "0x480a40",
+     "0x480a50",
+     "0x480a60",
+     "0x480a70",
+     "0x480a80",
+     "0x480a90",
+     "0x480aa0",
+     "0x480ab0",
+     "0x480ac0",
+     "0x480ad0",
+     "0x480ae0",
+     "0x480af0",
+     "0x480b00",
+     "0x480b10",
+     "0x480b20",
+     "0x480b30",
+     "0x480b40",
+     "0x480b50",
+     "0x480b60",
+     "0x480b70",
+     "0x480b80",
+     "0x480b90",
+     "0x480ba0",
+     "0x480bb0",
+     "0x480bc0",
+     "0x480bd0",
+     "0x480be0",
+     "0x480bf0",
+     "0x480c00",
+     "0x480c10",
+     "0x480c20",
+     "0x480c30",
+     "0x480c40",
+     "0x480c50",
+     "0x480c60",
+     "0x480c70",
+     "0x480c80",
+     "0x480c90",
+     "0x480ca0",
+     "0x480cb0",
+     "0x480cc0",
+     "0x480cd0",
+     "0x480ce0",
+     "0x480cf0",
+     "0x480d00",
+     "0x480d10",
+     "0x480d20",
+     "0x480d30",
+     "0x480d40",
+     "0x480d50",
+     "0x480d60",
+     "0x480d70",
+     "0x480d80",
+     "0x480d90",
+     "0x480da0",
+     "0x480db0",
+     "0x480dc0",
+     "0x480dd0",
+     "0x480de0",
+     "0x480df0",
+     "0x480e00",
+     "0x480e10",
+     "0x480e20",
+     "0x480e30",
+     "0x480e40",
+     "0x480e50",
+     "0x480e60",
+     "0x480e70",
+     "0x480e80",
+     "0x480e90",
+     "0x480ea0",
+     "0x480eb0",
+     "0x480ec0",
+     "0x480ed0",
+     "0x480ee0",
+     "0x480ef0",
+     "0x480f00"
+    ]
+   },
+   "GUID_SysMouse": {
+    "va": "0x493838",
+    "refs": [
+     "0x46da26",
+     "0x47765e",
+     "0x477670",
+     "0x47768d"
+    ]
+   },
+   "GUID_SysKeyboard": {
+    "va": "0x493848",
+    "refs": [
+     "0x46da80"
+    ]
+   }
+  },
+  "symbols": 0,
+  "directories": {
+   "IMAGE_DIRECTORY_ENTRY_IMPORT": [
+    "0x8a000",
+    4039
+   ],
+   "IMAGE_DIRECTORY_ENTRY_BASERELOC": [
+    "0x155000",
+    37608
+   ]
+  },
+  "overlay": null,
+  "paths": [
+   "..\\mdksrc\\3dfx\\gfxtback.c",
+   "..\\mdksrc\\3dfx\\texture.c",
+   "..\\mdksrc\\main\\abortcon.c",
+   "..\\mdksrc\\main\\chunks.c",
+   "..\\mdksrc\\main\\demo.c",
+   "..\\mdksrc\\main\\endlev.c",
+   "..\\mdksrc\\main\\fall_3d.c",
+   "..\\mdksrc\\main\\finish.c",
+   "..\\mdksrc\\main\\intro.c",
+   "..\\mdksrc\\main\\mdkfopen.c",
+   "..\\mdksrc\\main\\memblock.c",
+   "..\\mdksrc\\main\\optdispl.c",
+   "..\\mdksrc\\main\\options.c",
+   "..\\mdksrc\\main\\optload.c",
+   "..\\mdksrc\\main\\optmenu.c",
+   "..\\mdksrc\\main\\optperf.c",
+   "..\\mdksrc\\main\\perfchec.c",
+   "..\\mdksrc\\main\\savegame.c",
+   "..\\mdksrc\\main\\soundset.c",
+   "..\\mdksrc\\main\\tr_alcmd.c",
+   "..\\mdksrc\\main\\traverse.c",
+   "..\\mdksrc\\share\\allocenm.c",
+   "..\\mdksrc\\share\\gifread.c",
+   "..\\mdksrc\\share\\loadmats.c",
+   "..\\mdksrc\\share\\readbin.c",
+   "..\\mdksrc\\share\\setupob.c"
+  ],
+  "mangled_like": [],
+  "other_strings": [
+   "Unknown sound mode %x",
+   "@Duplicate sound %s",
+   "Out of sound samples",
+   "OM_SOUND",
+   "MISC\\MDKSOUND.SNI",
+   "SoundIDX",
+   "SoundID",
+   "SoundIRQ",
+   "SoundDMA",
+   "SoundPort",
+   "SoundFX",
+   "SoundMusic",
+   "..\\mdksrc\\main\\soundset.c",
+   "Sounds %s,%s overflow buffersize",
+   "Too many overlay sounds",
+   "SoundInit Failed: Resources in Use",
+   "SoundInit Failed: Invalid Parameter",
+   "DirectSound Init Failed",
+   "USER32.DLL",
+   "Unable to allocate sound buffers"
+  ],
+  "game_scan_end": "0x474760",
+  "frame_patterns": 1063,
+  "frame_mod16": {
+   "0": 326,
+   "12": 231,
+   "8": 263,
+   "4": 243
+  },
+  "called_frames": 962,
+  "frame_gaps": [
+   [
+    104260,
+    "0x43a238",
+    "0x45397c"
+   ],
+   [
+    6016,
+    "0x463694",
+    "0x464e14"
+   ],
+   [
+    5972,
+    "0x42e69c",
+    "0x42fdf0"
+   ],
+   [
+    4684,
+    "0x469c2c",
+    "0x46ae78"
+   ],
+   [
+    3880,
+    "0x40dd30",
+    "0x40ec58"
+   ]
+  ],
+  "helper_calls": {
+   "__CHK": [
+    "0x47c915",
+    0
+   ],
+   "__STK": [
+    "0x47c925",
+    0
+   ],
+   "__GRO": [
+    "0x47c954",
+    0
+   ],
+   "__CHP": [
+    "0x474ff6",
+    291
+   ],
+   "__FDA": [
+    "0x47e296",
+    0
+   ],
+   "__FDM": [
+    "0x47e44d",
+    0
+   ],
+   "__FDD": [
+    "0x47e08a",
+    0
+   ],
+   "__FDS": [
+    "0x47e290",
+    0
+   ],
+   "sqrt_": [
+    "0x476970",
+    7
+   ],
+   "memset_": [
+    "0x474c8a",
+    108
+   ]
+  },
+  "literal_probe_occurrences": {
+   "relativeOffset": [
+    "0x425f20"
+   ],
+   "absoluteOffset": [
+    "0x425f38"
+   ],
+   "distanceSquared": [
+    "0x431980"
+   ],
+   "sameString": [
+    "0x4311b0"
+   ]
+  },
+  "frameless_raster": {
+   "va": "0x40ef80",
+   "size": 772,
+   "relocations": [
+    12,
+    131
+   ],
+   "different_from_d3d": [
+    13,
+    131,
+    132,
+    133
+   ],
+   "callers": [],
+   "first": [
+    "40ef80 push esi",
+    "40ef81 push edi",
+    "40ef82 push ebp",
+    "40ef83 sub esp, 0x50",
+    "40ef86 mov dword ptr [esp + 0x10], eax",
+    "40ef8a fld dword ptr [0x491610]",
+    "40ef90 fld dword ptr [ebx + 0x10]",
+    "40ef93 fld dword ptr [ebx + 0xc]",
+    "40ef96 fld dword ptr [edx + 0xc]",
+    "40ef99 fld dword ptr [edx + 0x10]",
+    "40ef9c fld dword ptr [ecx + 0xc]",
+    "40ef9f fld dword ptr [ecx + 0x10]",
+    "40efa2 fadd st(6)",
+    "40efa4 fxch st(5)",
+    "40efa6 fadd st(6)"
+   ]
+  },
+  "import_summary": {
+   "start": "0x4894ec",
+   "end": "0x489828",
+   "count": 138,
+   "cs_calls": 161
+  }
+ }
+}

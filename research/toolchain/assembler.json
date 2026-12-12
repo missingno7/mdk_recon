@@ -1,0 +1,61 @@
+{
+ "image": "MDK95",
+ "start": "0x46ee4d",
+ "end": "0x46ee6d",
+ "runner": "C:\\tools\\nmlgcdos\\msdos.exe",
+ "runner_sha256": "f7f6cb0a3e816c5edb13112d327c1bddbf7463fe7bf9a005ca1eb5317751bd02",
+ "controls": [
+  {
+   "path": "C:\\tools\\watcom-10.6\\binnt\\wasm.exe",
+   "sha256": "b533dd0b4685cd6e1b32a4dcb2e83624a5bf36d61453af6d171527602c049d7e",
+   "args": "-4r -q span.asm -fo=span.obj",
+   "rc": 0,
+   "output": "",
+   "code": "8a4f2001c519c9881701d38a1613748c0401c519c988570101d38a1613748c04",
+   "equal": false
+  },
+  {
+   "path": "C:\\tools\\watcom-11.0\\binnt\\wasm.exe",
+   "sha256": "2a2cf2c99790d691e00a5a5ed8b0bdaf8327b38a5af9de22390be47dad93d2e6",
+   "args": "-4r -q span.asm -fo=span.obj",
+   "rc": 0,
+   "output": "",
+   "code": "8a4f2001c519c9881701d38a1613748c0401c519c988570101d38a1613748c04",
+   "equal": false
+  },
+  {
+   "path": "C:\\tools\\tasm-4.0\\expanded\\tasm32.exe",
+   "sha256": "0307e863a7769d944fd8621c6d9d8b859f72d6c2acea20bd970934d1c406203d",
+   "args": "-ml -m5 span.asm span.obj",
+   "rc": 0,
+   "output": "Turbo Assembler  Version 4.0  Copyright (c) 1988, 1993 Borland International\r\n\r\nAssembling file:   span.asm\r\nError messages:    None\r\nWarning messages:  None\r\nPasses:            1\r\n\r\n",
+   "code": "8a4f2003e81bc9881703da8a1613748c0403e81bc988570103da8a1613748c04",
+   "equal": true
+  },
+  {
+   "path": "C:\\tools\\tasm-5.0\\expanded\\tasm32.exe",
+   "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26",
+   "args": "-ml -m5 span.asm span.obj",
+   "rc": 0,
+   "output": "Turbo Assembler  Version 5.0  Copyright (c) 1988, 1996 Borland International\r\n\r\nAssembling file:   span.asm\r\nError messages:    None\r\nWarning messages:  None\r\nPasses:            1\r\n\r\n",
+   "code": "8a4f2003e81bc9881703da8a1613748c0403e81bc988570103da8a1613748c04",
+   "equal": true
+  },
+  {
+   "path": "C:\\tools\\masm-5.10a\\files\\masm.exe",
+   "sha256": "245b608e0ba51a815ec9501e657e534b4a39ed793824b5eff7267e6e5be20391",
+   "args": "/Mx span.asm,span.obj,nul,nul;",
+   "rc": 0,
+   "output": "Microsoft (R) Macro Assembler Version 5.10A \r\nCopyright (C) Microsoft Corp 1981, 1989.  All rights reserved.\r\n\r\n\r\n  49116 + 507615 Bytes symbol space free\r\n\r\n      0 Warning Errors\r\n      0 Severe  Errors\r\n",
+   "code": "8a4f2003e81bc9881703da8a1613748c0403e81bc988570103da8a1613748c04",
+   "equal": true
+  },
+  {
+   "path": "C:\\tools\\masm-6.00\\files\\ml.exe",
+   "sha256": "4e4af054d8265e604ad44948348469b7f507befd8fc28bc4eae7d886af5c5f5d",
+   "args": "/c span.asm",
+   "rc": 1,
+   "output": "This program cannot run in DOS mode.\r\r\r\n"
+  }
+ ]
+}

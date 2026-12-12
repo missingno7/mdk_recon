@@ -1,0 +1,117 @@
+{
+ "packing": [
+  {
+   "flag": "",
+   "size": 24
+  },
+  {
+   "flag": "-zp1",
+   "size": 13
+  },
+  {
+   "flag": "-zp2",
+   "size": 14
+  },
+  {
+   "flag": "-zp4",
+   "size": 16
+  },
+  {
+   "flag": "-zp8",
+   "size": 24
+  }
+ ],
+ "directx": [
+  {
+   "externs": [
+    "_DirectDrawCreate@12",
+    "_DirectSoundCreate@12",
+    "_DirectInputCreateA@16",
+    "_wstart_"
+   ],
+   "cmd": "system nt_win option stack=80000 name dx.exe file p.obj library ddraw,dsound,dinput",
+   "rc": 1,
+   "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\nWarning! W1008: cannot open dinput.lib : No such file or directory\r\nError! E2028: _DirectInputCreateA@16 is an undefined reference\r\ncreating a Windows NT windowed executable\r\nfile p.obj(D:\\Prog\\mdk_recon\\build\\tc\\p.c): undefined symbol _DirectInputCreateA@16"
+  },
+  {
+   "externs": [
+    "_DirectDrawCreate@12",
+    "_DirectSoundCreate@12",
+    "_DirectInputCreateA@16",
+    "_wstart_"
+   ],
+   "cmd": "system nt_win option stack=80000 name dx.exe file p.obj library ddraw,dsound,c:/tools/dx5sdk/lib/dinput.lib",
+   "rc": 0,
+   "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+   "imports": [
+    {
+     "name": "DirectInputCreateA",
+     "dll": "DINPUT.dll",
+     "hint": 1,
+     "thunk": "0x404d66",
+     "calls": [
+      "0x40103f"
+     ]
+    },
+    {
+     "name": "DirectSoundCreate",
+     "dll": "DSOUND.dll",
+     "hint": 1,
+     "thunk": "0x404d6c",
+     "calls": [
+      "0x40102b"
+     ]
+    },
+    {
+     "name": "DirectDrawCreate",
+     "dll": "DDRAW.dll",
+     "hint": 1,
+     "thunk": "0x404d72",
+     "calls": [
+      "0x40101e"
+     ]
+    }
+   ]
+  },
+  {
+   "externs": [
+    "_DirectDrawCreate@12",
+    "_DirectSoundCreate@12",
+    "_DirectInputCreateA@16",
+    "_wstart_"
+   ],
+   "cmd": "system nt_win option stack=80000 name dx.exe file p.obj library c:/tools/dx5sdk/lib/ddraw.lib,c:/tools/dx5sdk/lib/dsound.lib,c:/tools/dx5sdk/lib/dinput.lib",
+   "rc": 0,
+   "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+   "imports": [
+    {
+     "name": "DirectInputCreateA",
+     "dll": "DINPUT.dll",
+     "hint": 1,
+     "thunk": "0x404d66",
+     "calls": [
+      "0x40103f"
+     ]
+    },
+    {
+     "name": "DirectSoundCreate",
+     "dll": "DSOUND.dll",
+     "hint": 1,
+     "thunk": "0x404d6c",
+     "calls": [
+      "0x40102b"
+     ]
+    },
+    {
+     "name": "DirectDrawCreate",
+     "dll": "DDRAW.dll",
+     "hint": 1,
+     "thunk": "0x404d72",
+     "calls": [
+      "0x40101e"
+     ]
+    }
+   ]
+  }
+ ]
+}

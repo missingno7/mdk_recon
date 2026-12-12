@@ -1,0 +1,858 @@
+[
+ {
+  "image": "MDKD3D",
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "emulator": [
+   {
+    "code": "0x4793d8",
+    "xi_ptr": "0x499bea",
+    "yi_ptr": "0x499c26"
+   }
+  ]
+ },
+ {
+  "image": "MDK95",
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "emulator": [
+   {
+    "code": "0x47d598",
+    "xi_ptr": "0x49c886",
+    "yi_ptr": "0x49c8bc"
+   }
+  ]
+ },
+ {
+  "image": "MDK3DFX",
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "emulator": [
+   {
+    "code": "0x474c1e",
+    "xi_ptr": "0x4937f2",
+    "yi_ptr": "0x493828"
+   }
+  ]
+ },
+ {
+  "version": "9.5b",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 9.5\r\nCopyright by WATCOM International Corp. 1985, 1993. All rights reserved.\r\nWATCOM is a trademark of WATCOM International Corp.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    0,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    80000
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x8182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "BEGTEXT",
+     "0x60000020",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": false,
+  "emulator": [
+   {
+    "code": "0x4100dc",
+    "xi_ptr": "0x4205ec",
+    "yi_ptr": "0x4205fe"
+   }
+  ],
+  "entry": "0x1006a"
+ },
+ {
+  "version": "10.0",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 10.0\r\nCopyright by WATCOM International Corp. 1985, 1994. All rights reserved.\r\nWATCOM is a trademark of WATCOM International Corp.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    80000
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x8182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "BEGTEXT",
+     "0x60000020",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": false,
+  "emulator": [
+   {
+    "code": "0x4100de",
+    "xi_ptr": "0x420830",
+    "yi_ptr": "0x420842"
+   }
+  ],
+  "entry": "0x1006a"
+ },
+ {
+  "version": "10.0a",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 10.0\r\nCopyright by WATCOM International Corp. 1985, 1994. All rights reserved.\r\nWATCOM is a trademark of WATCOM International Corp.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    80000
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x8182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "BEGTEXT",
+     "0x60000020",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": false,
+  "emulator": [
+   {
+    "code": "0x4100de",
+    "xi_ptr": "0x420834",
+    "yi_ptr": "0x420846"
+   }
+  ],
+  "entry": "0x1006a"
+ },
+ {
+  "version": "10.5-pck",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 10.5\r\nCopyright by WATCOM International Corp. 1985, 1995. All rights reserved.\r\nWATCOM is a trademark of WATCOM International Corp.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    80000
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x8182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "BEGTEXT",
+     "0x60000020",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": false,
+  "emulator": [
+   {
+    "code": "0x4010e8",
+    "xi_ptr": "0x4069c0",
+    "yi_ptr": "0x4069d8"
+   }
+  ],
+  "entry": "0x106a"
+ },
+ {
+  "version": "10.6",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 10.6\r\nCopyright by WATCOM International Corp. 1985, 1996. All rights reserved.\r\nWATCOM is a trademark of WATCOM International Corp.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    80000
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x8182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "BEGTEXT",
+     "0x60000020",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": false,
+  "emulator": [
+   {
+    "code": "0x4010e8",
+    "xi_ptr": "0x4069d4",
+    "yi_ptr": "0x4069ec"
+   }
+  ],
+  "entry": "0x106a"
+ },
+ {
+  "version": "11.0",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": true,
+  "emulator": [
+   {
+    "code": "0x4010de",
+    "xi_ptr": "0x407b3e",
+    "yi_ptr": "0x407b62"
+   }
+  ],
+  "entry": "0x106a"
+ },
+ {
+  "version": "11.0",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj library kernel32",
+  "rc": 0,
+  "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:emu387"
+  ],
+  "externs": [
+   "__init_387_emulator",
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": true,
+  "emulator": [
+   {
+    "code": "0x4010de",
+    "xi_ptr": "0x407b3e",
+    "yi_ptr": "0x407b62"
+   }
+  ],
+  "entry": "0x106a"
+ },
+ {
+  "version": "11.0",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi87",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj",
+  "rc": 0,
+  "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:noemu387"
+  ],
+  "externs": [
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": true,
+  "emulator": [],
+  "entry": "0x106a"
+ },
+ {
+  "version": "11.0",
+  "flags": "-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi87",
+  "cmd": "system nt_win option stack=80000 name mini.exe file w.obj,d.obj library kernel32",
+  "rc": 0,
+  "message": "WATCOM Linker Version 11.0\r\nCopyright by Sybase, Inc., and its subsidiaries, 1985, 1996.\r\nAll rights reserved.  Watcom is a trademark of Sybase, Inc.\r\nloading object files\r\nsearching libraries\r\ncreating a Windows NT windowed executable",
+  "defaultlibs": [
+   "809f:math387r",
+   "809f:noemu387"
+  ],
+  "externs": [
+   "__8087"
+  ],
+  "headers": {
+   "linker": [
+    2,
+    18
+   ],
+   "os": [
+    1,
+    11
+   ],
+   "subsystem": [
+    2,
+    3,
+    10
+   ],
+   "stack": [
+    80000,
+    65536
+   ],
+   "heap": [
+    8192,
+    4096
+   ],
+   "characteristics": "0x182",
+   "stub_sha256": "5f7863917dfc9ef71fd3897fcc62d712fc4f15820eaffa32da9e07d1646732a5",
+   "sections": [
+    [
+     "AUTO",
+     "0x60000020",
+     0
+    ],
+    [
+     ".idata",
+     "0xc0000040",
+     0
+    ],
+    [
+     "DGROUP",
+     "0xc0000040",
+     0
+    ],
+    [
+     ".bss",
+     "0xc0000080",
+     0
+    ],
+    [
+     ".reloc",
+     "0x42000040",
+     0
+    ]
+   ]
+  },
+  "equal_headers": true,
+  "emulator": [],
+  "entry": "0x106a"
+ }
+]

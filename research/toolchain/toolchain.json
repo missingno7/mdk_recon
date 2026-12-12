@@ -1,0 +1,333 @@
+{
+ "status": "Research proposal only. Historical executable hashes and flags are not independently proven.",
+ "candidate": {
+  "install": "11.0",
+  "compiler": "binnt/wcc386.exe",
+  "compiler_pass": "binnt/wccd386.dll",
+  "flags": [
+   "-zq",
+   "-bt=nt",
+   "-mf",
+   "-5r",
+   "-s",
+   "-oaxt",
+   "-of+",
+   "-fpi"
+  ],
+  "abi": "register",
+  "packing": "leave unset pending layout evidence",
+  "scope": "framed game code only",
+  "linker": "binnt/wlink.exe",
+  "linker_pass": "binnt/wlink.dll",
+  "link_controls": "system nt_win option stack=80000",
+  "runtime": [
+   "lib386/nt/clib3r.lib",
+   "lib386/math387r.lib",
+   "lib386/nt/emu387.lib"
+  ],
+  "assembler": "MDK95 only, sample ties TASM32 4.0/5.0 and MASM 5.10A",
+  "unproven": [
+   "-bm",
+   "-zp",
+   "explicit -s vs implied",
+   "explicit -fp3 vs default",
+   "exact import libraries",
+   "other module profiles"
+  ],
+  "cwd": "D:\\Prog\\mdk_recon\\build\\tc",
+  "environment": {
+   "SYSTEMROOT": "C:\\WINDOWS",
+   "WATCOM": "C:\\tools\\watcom-11.0",
+   "INCLUDE": "C:\\tools\\watcom-11.0/h;C:\\tools\\watcom-11.0/h/nt",
+   "PATH": "C:\\tools\\watcom-11.0\\binnt",
+   "TMP": "D:\\Prog\\mdk_recon\\build\\tc",
+   "TEMP": "D:\\Prog\\mdk_recon\\build\\tc"
+  },
+  "runner": "native Win32, stdin closed"
+ },
+ "oracles": {
+  "MDKD3D": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+  "MDK95": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+  "MDK3DFX": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d"
+ },
+ "installs": {
+  "9.5a-nt": {
+   "root": "C:\\tools\\watcom-9.5a-nt",
+   "sha256": {
+    "binnt/wcc386.exe": "5569a3684722193e782abde83f81886b6b307cc8f9583e3be4c8ca9cfb5b7073",
+    "provenance.txt": "9ff4b93f9ce87180dd1aad54b42c74d5d51b59e84d8474b28374d5bfda25edc4"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 9.5a"
+  },
+  "9.5b": {
+   "root": "C:\\tools\\watcom-9.5b",
+   "sha256": {
+    "binnt/wcc386.exe": "8120ccd90e6cdfdcfebca3ef647e8a4489618a12d1548a43cd7fbae75e110956",
+    "binnt/wpp386.exe": "ac39b2201fa0e6d6fb0f9c9c3b68de54df819a85480a3c61bbd5f42ab881bc02",
+    "binnt/wlink.exe": "ec92090be14a1ddf8ba00f4d2cbcf48eff2b8dcf56d5d4eb90f1079034d14907",
+    "binnt/wlink.lnk": "0830cf96d95a26be0560f7d855819a6915dbb23ec33148d6b899fc11dd11b5ca",
+    "binb/wlsystem.lnk": "f242f01ebaed309ad79840955e1fd99c4cf75263f67a2898fcb7c9634606bdc4",
+    "lib386/nt/nt.lib": "c4df93a4c762cd889d0266c63c828cf38d8564ac0429b1ab55358b9ecb07514e",
+    "lib386/nt/clib3r.lib": "702fe4b94c0fc6ff2ae640ec25155d86fb63db22020f1b3cfd17e6712b37c20a",
+    "lib386/nt/clib3s.lib": "d3b7bfeb2eed5882eaeb04a1c217ae5ce18c4dc4fd03d3cd7a549fa0299b3fa1",
+    "lib386/nt/emu387.lib": "5e82fae2e001fae902b75134a38dc373f30f04e58b8b4a0e95c8005d50dc79a0",
+    "lib386/math387r.lib": "fa16070d776c454acbfa9b6d9d68bce2273e207026deb29277ddcf8d54de68fc",
+    "lib386/math387s.lib": "51aaa6cac9a403c9bd9c94647c477f418ecb9a55d98d393e946069323adf3de5",
+    "lib386/math3r.lib": "8711f2eabdb4b49998d3a02b404beb885558f1a62d02e3784bbeb4ae066d4506",
+    "lib386/math3s.lib": "4e3ddfb67b05ac3c0f91353ef8daaa860e02394355438226c9b4588e76f28f01",
+    "lib386/noemu387.lib": "5e82fae2e001fae902b75134a38dc373f30f04e58b8b4a0e95c8005d50dc79a0",
+    "lib386/plib3r.lib": "13af7560d273aa23cd40d964c232da1fb365a5d8f1f9835cf5e056685fe20246",
+    "lib386/plib3s.lib": "50d9f78d52f00d6990bb43aaa10cc027adb6310c25012ad998624cebdf3734c1",
+    "lib386/plibmt3r.lib": "1b884dd3c99acc7159eed09f1d96cb20bb2c69f491c5487fc44b34ea31cd0159",
+    "lib386/plibmt3s.lib": "33936250136b41027bbada8831040cee4548397e64ee3ceca87b9a3fee8f0f7c"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 9.5"
+  },
+  "9.5c-nt": {
+   "root": "C:\\tools\\watcom-9.5c-nt",
+   "sha256": {
+    "binnt/wcc386.exe": "41ec02dcb943f2c0a2d3575a019d572011e787924d572e052ea71b62a7167907",
+    "provenance.txt": "9006f37f0537734df1ed98796592798b38be07cee6fe5e208a4bea831ebff416"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 9.5c"
+  },
+  "10.0": {
+   "root": "C:\\tools\\watcom-10.0",
+   "sha256": {
+    "binnt/wcc386.exe": "6c35809c0fb39a44305894010c6cc0ab2010953b8221a89b8a0978b16cd4104b",
+    "binnt/wpp386.exe": "6c35809c0fb39a44305894010c6cc0ab2010953b8221a89b8a0978b16cd4104b",
+    "binnt/wlink.exe": "bed77d1c9b47db6b1ad02dcf1c70c57b4d2d125c766a1371828df1b4ead4d489",
+    "binnt/wlink.lnk": "0830cf96d95a26be0560f7d855819a6915dbb23ec33148d6b899fc11dd11b5ca",
+    "binnt/wasm.exe": "6c35809c0fb39a44305894010c6cc0ab2010953b8221a89b8a0978b16cd4104b",
+    "binb/wlsystem.lnk": "b8805ca4d5cd604cc5237d9803720e9e1fc597a8dd68e85ff82a563005b60804",
+    "binb/wcc386.exe": "a4f4da1b8b2cd4e38b2b041975fc6b1d131255ae5eb575828b02f927fbf9bf65",
+    "binb/wpp386.exe": "2afcf96387a867cd3ad5e6f5f429d3d107bd7e5a20ee131424c3b5fbf82e3a45",
+    "lib386/nt/nt.lib": "b6c2b8570ae58ddc2ee1ecaa8fa4da80c2fab74fc6486940792da86d0c5d98b2",
+    "lib386/nt/clib3r.lib": "2e0306489fe2179e06d58ef73ec3b362b071fe3cfac675bb66d2ed0bb313e7fd",
+    "lib386/nt/clib3s.lib": "70560f6328a7a1a36b91c161a85c3246bbcedc30baf53ecacc91678b855d3b35",
+    "lib386/nt/emu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/math387r.lib": "ccc96d4aa29c2c798da9c57a085e02614e88739b46cd1c47609fd39c5c8647c9",
+    "lib386/math387s.lib": "893d05db1ff73d9310448369004a93c37920cdc0fcacd2c6ce948a3c6eb5c8dd",
+    "lib386/math3r.lib": "db3afad55044d3b2ac7cf485936c4e7b86741ddda03774a34ed91c855b546814",
+    "lib386/math3s.lib": "360b820279be4d95cc495aaf0178ddbc24baa3e22140f89be292703bbec65f5e",
+    "lib386/noemu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/plib3r.lib": "47096a7f1c2b16f4eef5d35fbc6bf22d1842a337ab01c90c25772cee42a7b848",
+    "lib386/plib3s.lib": "b2fe2bf377f5dedeafebd7e014400ff309aad30c7da1dd5ca26115eed7e0c74a",
+    "lib386/plibmt3r.lib": "145abd1918858f33d48c543f9fc117462202e12f5c5c59ae797b4d2af780e753",
+    "lib386/plibmt3s.lib": "4d5b063e53b7cb4cfe9a2ca5b7154d2de55e584e4f3039d2ea2ce6d8e7b497c3"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 10.0"
+  },
+  "10.0a": {
+   "root": "C:\\tools\\watcom-10.0a",
+   "sha256": {
+    "binnt/wcc386.exe": "8fee7d6ab3f2c06a0a874135e3898386898679e7dd53993fcc508e296364767d",
+    "binnt/wpp386.exe": "8fee7d6ab3f2c06a0a874135e3898386898679e7dd53993fcc508e296364767d",
+    "binnt/wlink.exe": "ae8bb02cce0e92ed1a0c5c003a7312bb05f8bf3c252e1efa27a4835fb83b9ff1",
+    "binnt/wlink.lnk": "e6c6ae65264bc33371430fde90e3cecb6223a4877fff68a783e4a38e1120cb3a",
+    "binnt/wasm.exe": "8fee7d6ab3f2c06a0a874135e3898386898679e7dd53993fcc508e296364767d",
+    "binb/wlsystem.lnk": "7efebd9bc495b68c1edcb4674e8d6fb188cbcdf355df8cd91f193a9a752c7bb9",
+    "binb/wcc386.exe": "c3666de94f6fa6800f452dae8acf45505ecdb62f0ade2cc27cc86c2d9e8e2b6b",
+    "binb/wpp386.exe": "647f4e754cd27fc76b3c44a47227ae3baa4ff2e2f253a8ec27216414653b1e6f",
+    "lib386/nt/nt.lib": "b6c2b8570ae58ddc2ee1ecaa8fa4da80c2fab74fc6486940792da86d0c5d98b2",
+    "lib386/nt/clib3r.lib": "efb920061a686cb8b105134c6c3948621b668d30aa749b2e4abc069def9eb86d",
+    "lib386/nt/clib3s.lib": "2c60cd406059acfbe3721107368f8fc83711b624b0a136a54ca499e6813c07ba",
+    "lib386/nt/emu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/math387r.lib": "97c532ab26c54a0d15f7ae8c74a9ca82d615562eb8a63edf685b2bf3990f672c",
+    "lib386/math387s.lib": "56c06c8798691e821912eb195824c55557e2fee5f84837622f48bf6400897ddb",
+    "lib386/math3r.lib": "061c20b697fb7507ada63dcf4f4a3ae2c9a81a9233c7370836111514569ed1a2",
+    "lib386/math3s.lib": "7f828bc8295c9a9f6cd0e51c867e01d1af379a54e03b07a30c23ea46dfbc5845",
+    "lib386/noemu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/plib3r.lib": "bc42ba17249d84d6275050b4b9a413d54bac3f5f7b966b4688fe43a638e20e05",
+    "lib386/plib3s.lib": "e415983ecfff5960c2fcbce94091be434fc811e209da3af0531453e4d2800368",
+    "lib386/plibmt3r.lib": "1904fd046ea379bcf1740d38620e9c37bba7162103413309509c9209cd838e4f",
+    "lib386/plibmt3s.lib": "7f3db9d9f137040edbf2cc55222ea608b70fb03cca1da4c5906fb783efc30b78"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 10.0a"
+  },
+  "10.5": {
+   "root": "C:\\tools\\watcom-10.5",
+   "sha256": {
+    "binnt/wcc386.exe": "115de0dd01c6513f53f12632be3956b43bf7360e46a5ae100ce33134df479469",
+    "binnt/wpp386.exe": "115de0dd01c6513f53f12632be3956b43bf7360e46a5ae100ce33134df479469",
+    "binnt/wlink.exe": "545ed057ca6e7fa9b102c81cc9bba16aa0ec220b99e4328a9332f102ffe90b79",
+    "binnt/wlink.lnk": "f12e297aab5e7250d94ee5b6c84456611e080f42754e0ce532aca2df54feccec",
+    "binnt/wasm.exe": "115de0dd01c6513f53f12632be3956b43bf7360e46a5ae100ce33134df479469",
+    "binw/wlsystem.lnk": "98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2",
+    "binw/wcc386.exe": "4ba2511a192f90adae95ffbd4dfc82a836cbb7107e7da788fb555303221da2a1",
+    "binw/wpp386.exe": "362898453ab0fee4260bb8457c5498fb69043958377e18a0046ed72552f80a15",
+    "binw/wasm.exe": "06c5bb2488d3b5f936d01c1006712ba618c8c802e1cecb8372db16d5e75adad8",
+    "lib386/nt/nt.lib": "5e8b8db11358620cedcd08a7fee60bf973414ddca8d356dda7f89a070abd0f65",
+    "lib386/nt/kernel32.lib": "30d6729787d58b5aaefe0cd7e4cfbc55725e9711207dfa17325f7c99afe57c55",
+    "readme.txt": "b9be2534431ab39fce20a8a724140a4bc606cfc050487037339a2c0714c1e8e6",
+    "lib386/nt/chkstk.obj": "9052d103e79515cb86ab1cb67b5b2250cd754116bbd2121521401ac24d77f89a",
+    "lib386/nt/clib3r.lib": "f62362e6f86d6e2a3e91f30a0ba608b945a449f7430ef5a2e2591837c794ee87",
+    "lib386/nt/clib3s.lib": "9ff4708cd60501f5c3e5a9167954c15254077f77981e4fa605937814b21913a1",
+    "lib386/nt/emu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/math387r.lib": "14c1fde264b0488c4df68aa3c8ca5291857216c6ac3a08f16f505f3d746291c0",
+    "lib386/math387s.lib": "91a27ad471b8b0d2d26624f9e30367f1b5e3f7d6d2aac50cbc7e73a19be433bc",
+    "lib386/math3r.lib": "1323ee3bb92572fad707a05e946ec6a3fa269a49f4e52d56ee58324497cc87a8",
+    "lib386/math3s.lib": "58f9667223e8ef49c73be555654e1d7ba7a3663c92acdc7c8989a749d755c648",
+    "lib386/noemu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/plib3r.lib": "78e6d99b08211b5ab73b5c9a67b2450cc310d4f34bac11214b7ccd0c8cf68314",
+    "lib386/plib3s.lib": "d229944e9f578bea2d92f9712b5935cee40ca2fa4de773d5f70e6543e2f87ee9",
+    "lib386/plibmt3r.lib": "7c61f93f196e9ac67e8b2e4430cfba83a179062d563ca97a7b9791ae333e6f90",
+    "lib386/plibmt3s.lib": "e3693f3e72e0a598e080948bc8bf4f76d0b977db5f7988b9ffff05db1c369b92"
+   }
+  },
+  "10.5-pck": {
+   "root": "C:\\tools\\watcom-10.5-pck",
+   "sha256": {
+    "binnt/wcc386.exe": "115de0dd01c6513f53f12632be3956b43bf7360e46a5ae100ce33134df479469",
+    "binnt/wpp386.exe": "115de0dd01c6513f53f12632be3956b43bf7360e46a5ae100ce33134df479469",
+    "binnt/wlink.exe": "545ed057ca6e7fa9b102c81cc9bba16aa0ec220b99e4328a9332f102ffe90b79",
+    "binnt/wlink.lnk": "f12e297aab5e7250d94ee5b6c84456611e080f42754e0ce532aca2df54feccec",
+    "binnt/wasm.exe": "115de0dd01c6513f53f12632be3956b43bf7360e46a5ae100ce33134df479469",
+    "binw/wlsystem.lnk": "98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2",
+    "binw/wcc386.exe": "1b97a68f7b8a3efd89b05f64ce99836b1e533f398699305f96dc423254939d6a",
+    "binw/wpp386.exe": "362898453ab0fee4260bb8457c5498fb69043958377e18a0046ed72552f80a15",
+    "binw/wasm.exe": "06c5bb2488d3b5f936d01c1006712ba618c8c802e1cecb8372db16d5e75adad8",
+    "lib386/nt/nt.lib": "5e8b8db11358620cedcd08a7fee60bf973414ddca8d356dda7f89a070abd0f65",
+    "lib386/nt/kernel32.lib": "30d6729787d58b5aaefe0cd7e4cfbc55725e9711207dfa17325f7c99afe57c55",
+    "provenance.txt": "3887ccd3ee767f40e86503f36c4bfe25eec4b246d65e51269e719743fb7d7a42",
+    "lib386/nt/chkstk.obj": "9052d103e79515cb86ab1cb67b5b2250cd754116bbd2121521401ac24d77f89a",
+    "lib386/nt/clib3r.lib": "f62362e6f86d6e2a3e91f30a0ba608b945a449f7430ef5a2e2591837c794ee87",
+    "lib386/nt/clib3s.lib": "9ff4708cd60501f5c3e5a9167954c15254077f77981e4fa605937814b21913a1",
+    "lib386/nt/emu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/math387r.lib": "14c1fde264b0488c4df68aa3c8ca5291857216c6ac3a08f16f505f3d746291c0",
+    "lib386/math387s.lib": "91a27ad471b8b0d2d26624f9e30367f1b5e3f7d6d2aac50cbc7e73a19be433bc",
+    "lib386/math3r.lib": "1323ee3bb92572fad707a05e946ec6a3fa269a49f4e52d56ee58324497cc87a8",
+    "lib386/math3s.lib": "58f9667223e8ef49c73be555654e1d7ba7a3663c92acdc7c8989a749d755c648",
+    "lib386/noemu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/plib3r.lib": "78e6d99b08211b5ab73b5c9a67b2450cc310d4f34bac11214b7ccd0c8cf68314",
+    "lib386/plib3s.lib": "d229944e9f578bea2d92f9712b5935cee40ca2fa4de773d5f70e6543e2f87ee9",
+    "lib386/plibmt3r.lib": "7c61f93f196e9ac67e8b2e4430cfba83a179062d563ca97a7b9791ae333e6f90",
+    "lib386/plibmt3s.lib": "e3693f3e72e0a598e080948bc8bf4f76d0b977db5f7988b9ffff05db1c369b92"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 10.5"
+  },
+  "10.6": {
+   "root": "C:\\tools\\watcom-10.6",
+   "sha256": {
+    "binnt/wcc386.exe": "b533dd0b4685cd6e1b32a4dcb2e83624a5bf36d61453af6d171527602c049d7e",
+    "binnt/wpp386.exe": "b533dd0b4685cd6e1b32a4dcb2e83624a5bf36d61453af6d171527602c049d7e",
+    "binnt/wlink.exe": "b552cbf3627c7f4228dd8769c766047cf1ecb1d290fd3708b34b0e0589753ea3",
+    "binnt/wlink.lnk": "f12e297aab5e7250d94ee5b6c84456611e080f42754e0ce532aca2df54feccec",
+    "binnt/wasm.exe": "b533dd0b4685cd6e1b32a4dcb2e83624a5bf36d61453af6d171527602c049d7e",
+    "binw/wlsystem.lnk": "4a4f3fa6d70b7ca3cf30da50548c2806d78517a6bf9820a97819dbfd01e69761",
+    "binw/wcc386.exe": "a257b6a25a95f02b404c4571839297af0a8cd941479f4dd19149ea949fd88c42",
+    "binw/wpp386.exe": "cad48c88ffe8dac8fbf61622667454e280d48e30e4f53b5f2af00867171f8b74",
+    "binw/wasm.exe": "3a1dd9a2b11918ae103919a5f68e11655f961ba698277307b2abf3f995a37667",
+    "lib386/nt/nt.lib": "5e8b8db11358620cedcd08a7fee60bf973414ddca8d356dda7f89a070abd0f65",
+    "lib386/nt/kernel32.lib": "45d366d154d7bf56ab305a4930e2bd80da3ec33b5049cdcf66b983e6789ea508",
+    "readme.txt": "76be43579bbfa92996e4a1b05696217fa01193f0c6d7b0ff52a54c39566fd2b0",
+    "lib386/nt/chkstk.obj": "4913f3952e68617492a44ca2c26d393f3a27caa1e657741f7c7ba170574639d6",
+    "lib386/nt/clib3r.lib": "4faccb44f2e63554b166acb5c79853859ff4ab50f92d66978a89806b23305fc6",
+    "lib386/nt/clib3s.lib": "8a420e6f3503dacf381294e56a15773839f37e8b4b7a718254b273fb68edfb14",
+    "lib386/nt/emu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/math387r.lib": "52b07a575abdd7685d05cf0924697bdf3959486240a5a879cdb05e74ee8f5e71",
+    "lib386/math387s.lib": "e891569ec780e149832a53c9a95bc4722c0b84b9bc5b831a9d2a5194d579ed67",
+    "lib386/math3r.lib": "1d3c1c61a53394ef4c3a41a36a740c154f61a51439af50c25f3dfcfa0b67ef39",
+    "lib386/math3s.lib": "a925be8ed51506ea491ae4a6b4d462f4db556422674d5bb8ff5c7566ae908af8",
+    "lib386/noemu387.lib": "21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a",
+    "lib386/plib3r.lib": "22176a1097e2fb29f4820a2320da7fbe45dd322b1808f289a65271bb85d44c71",
+    "lib386/plib3s.lib": "7257dcd62c4d53c1edf389025bd4f9006bf076c00e3cfa11fbef97cedc2911ec",
+    "lib386/plibmt3r.lib": "b8f63d9c24434cb3cb02ca67b0dd7d7264ba3412213b4c9f8bec946154c6fc01",
+    "lib386/plibmt3s.lib": "2de982d2abbd2b1e03e898acd7f0c58ecc1df8fa56f3e4ff154ee6021977e35f"
+   },
+   "C_banner": "WATCOM C32 Optimizing Compiler  Version 10.6"
+  },
+  "11.0": {
+   "root": "C:\\tools\\watcom-11.0",
+   "sha256": {
+    "binnt/wcc386.exe": "506dc43c0fb7034e71a309729121ab2d89cebbdce22631a60e2e2f94b1a03e89",
+    "binnt/wpp386.exe": "bf951e324d182d2134482221568b2f8039f9c2c705db2e5c6232bffdf2ad10d5",
+    "binnt/wccd386.dll": "81460d4c6b5eaf87540eb29225d113dc360977f580b4b3991fb8e1bed441b275",
+    "binnt/wppd386.dll": "4fb623167a61fe8ec08e111f2b6d9ac5b0dcee7a6480d198089ae902f937323b",
+    "binnt/wlink.exe": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f",
+    "binnt/wlink.dll": "5b8100fed3e8cab0f673f53e393539226e6d6a021cad8cb6bbbd952432476f52",
+    "binnt/wlink.lnk": "f12e297aab5e7250d94ee5b6c84456611e080f42754e0ce532aca2df54feccec",
+    "binnt/wasm.exe": "2a2cf2c99790d691e00a5a5ed8b0bdaf8327b38a5af9de22390be47dad93d2e6",
+    "binw/wlsystem.lnk": "ec62afd88959102ba5f43efeecdbf3cf1cdb68365b1e41193892762dfa7f1e3c",
+    "binw/wcc386.exe": "ffb9d956b1e0832a0c1c8e0f980915797562e6e33e32b744cf1f50a48e9bdf68",
+    "binw/wpp386.exe": "45816199092a42a24e17808361a8cb2b02cb44e3086a2e8a5a88379cceef8f60",
+    "binw/wasm.exe": "899b7351f750b1ad590dce21997f4ed4dd2b24e6adc751efed2cea9d5efca3b3",
+    "lib386/nt/nt.lib": "5e8b8db11358620cedcd08a7fee60bf973414ddca8d356dda7f89a070abd0f65",
+    "lib386/nt/kernel32.lib": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf",
+    "lib386/nt/ddraw.lib": "d2150aeb8c09eed04a566751c98ccd1738d186d304f0268f22d5f6f655e80a97",
+    "lib386/nt/dsound.lib": "4d6e8e1e0af841da16eb621f52ef40cab455b9bd31d4b9407a549e827d257773",
+    "readme.txt": "b4fd4a1caf0cc4918678dabe14c0612a8820312f84f4220fbebe3cea85cb6111",
+    "lib386/nt/chkstk.obj": "89a67f27d745f99f70f4778386e477724bfab8e75541e88c2d0b95b630ec7286",
+    "lib386/nt/clib3r.lib": "5813fba24ac4c8ca887a0cf9178f4708eaf6d625bd911c6a2da74f664b2796b8",
+    "lib386/nt/clib3s.lib": "887f6520a51e41a0a94812d313b55b293e1b857c9cd63a72091ef30150763387",
+    "lib386/nt/emu387.lib": "34961dd145715a1a4bbb89d68f91c8986fd7a210e1917a598925f3e7fbbd92e4",
+    "lib386/nt/plib3r.lib": "9b48f1f52de01e4fa2e6b7006e681b5d506df7ddfa48e5f8dcbaedeae0208c56",
+    "lib386/nt/plib3s.lib": "6279b0a07efb7a4534fe8becc51954b8af037021d17d7c1e36f1a28ff78f5145",
+    "lib386/nt/plibmt3r.lib": "1749e53d440fd3b0bb849c9a910a8caf51486bd855b5272267f035c9520c0ef4",
+    "lib386/nt/plibmt3s.lib": "432b81b8b49f7e817b420d8254eaed8c05bbd5cd0eae186caf32fff63a10c70c",
+    "lib386/math387r.lib": "46e8de11ed4b5deed7fec50b2a983f3ea8761dfcea11ddbbf7f2d06895a4cd1e",
+    "lib386/math387s.lib": "f04e0bdb2d4fd42557997e7e14efb2a5c040c8035600b805172ad0a36ed478fa",
+    "lib386/math3r.lib": "72f37fb495046d62e7226afe07ea854097fb694bb8c54395f32fe8a1e1ad9fc0",
+    "lib386/math3s.lib": "ce392cd3a243941c633ea45f1e72907c4b2007ab3c058602a76d4f838db4ab30",
+    "lib386/noemu387.lib": "34961dd145715a1a4bbb89d68f91c8986fd7a210e1917a598925f3e7fbbd92e4",
+    "lib386/plib3r.lib": "53ed41bb7288481d74da1047f4a243c9481ef9383e403a73bae082f041e44414",
+    "lib386/plib3s.lib": "ac80bf8a587d8467ab81c48c4ad1a6b40a8cb2a31da43d58afa65e1eba3bc191",
+    "lib386/plibmt3r.lib": "c5233f930b7a2631bd90d478a2b66e72208b9dbd5f958feba31847bf7239043c",
+    "lib386/plibmt3s.lib": "66f29f12db0429c13f1b9d230867020f65f0fd9cebeb05f35590aaf2c40121e4"
+   },
+   "C_banner": "Watcom C32 Optimizing Compiler  Version 11.0"
+  },
+  "11.0/Updates": {
+   "root": "C:\\tools\\watcom-11.0\\Updates",
+   "sha256": {
+    "lib386/nt/clib3r.lib": "a428cb0cefa5834eee43e106d0978f29ce68f1e2f853787daf510d46974c935a",
+    "lib386/math387r.lib": "bdd57e0fdc2445bd8929217d3f66b76284c9ffb39fb1af381164d34973c4946c",
+    "lib386/math3r.lib": "fa7950840bf504a0cb32ef8d7873ae08292ff8bb9f6a082840b6a10c63c517a4",
+    "lib386/noemu387.lib": "229327392aab08928b67e9c3bf3ff768a2db4354f4aae107d8ca3e8b05aa8bf8",
+    "lib386/plib3r.lib": "5e71bf9770798a65182bbec751ac33850beb6634e3f8b0e5c28f5c3daaf1db9a",
+    "lib386/plibmt3r.lib": "f0df63e94ce2e252227970c6b9c74c2eeceee8ef90b60e26e0e70f12adecefc8"
+   }
+  },
+  "open1.4": {
+   "root": "C:\\tools\\openwatcom-1.4\\watcom",
+   "sha256": {
+    "binw/wlsystem.lnk": "22805c65472855a970253631287e6e5e998d6d337a528e650b3b4828e07e9427",
+    "binw/wcc386.exe": "d68ecdd92b49cc2fb8857f3c2c1ad4023d1f1cc2ab06ef27319709e826dde699",
+    "binw/wpp386.exe": "4018c521cfbf304776701b5084b2e2f170dcf30ce7a2fbb399009d66f068bf0d",
+    "binw/wasm.exe": "3bd443202318615356198b175cffd78566e850974dbc79c8510577b70cb41581",
+    "readme.txt": "347d058c9dc18297bb1b38980904d89714f746ae57933f64b0ffdbae9a3e050f",
+    "lib386/math387r.lib": "bf149d524ace03b76ee038cfb78aebe8f4da69d4d30a547dfbd7736205a8bc0a",
+    "lib386/math387s.lib": "6f065014a6a9223d84d70633337ab7e1d55d38f16373bb57d982e3da5870ac2a",
+    "lib386/math3r.lib": "cc6e282d412beda2c1cfa5af92df6487c9d461f4c7c8b5c3083297489466dc4e",
+    "lib386/math3s.lib": "ef5599fd32a75beadf03bba94be3977e11dffd0a52af091f17cf2dc9d24ae568",
+    "lib386/noemu387.lib": "4dacd4036e30d51de35cde84d4dd679b4761fecfd3e6df66d600b1d7c90be76a",
+    "lib386/plib3r.lib": "e2fd25efbc8e40ffcef1d2e8a36e49a8f864f6745118d7018e95299a8e86ad3c",
+    "lib386/plib3s.lib": "2a5e8448775f33c4f30714b5322dc605e1a92bc47465ecd8103e28276b59cb3d",
+    "lib386/plibmt3r.lib": "38bcd16ad254a1034ef87f717d0c4487e51d64d5477a83838e5745f6e6bc0eca",
+    "lib386/plibmt3s.lib": "e204cd7ba291acba05f5ade05bb9ecdfa8b70e624062c0a866ea14390a98006d"
+   }
+  }
+ },
+ "additional_sha256": {
+  "C:\\tools\\dx5sdk\\lib\\ddraw.lib": "ff9b53803b300dfec1e9c3403acdc4614474bbb82c256d1a9c930c6d84ab783a",
+  "C:\\tools\\dx5sdk\\lib\\dinput.lib": "4164d8a8f4f866d0826f24a2a1a80819836c08e5a5b1fa07614c286f2285d211",
+  "C:\\tools\\dx5sdk\\lib\\dsound.lib": "d3fa26193425aa6f8036803b9b3d54844de0e818d3cd5127a4e82270eb076c82",
+  "C:\\tools\\dx5sdk\\include\\ddraw.h": "623ed553f6a52584cecf9280765c1807a5753836165da4acbac249094b5f063f",
+  "C:\\tools\\dx5sdk\\include\\dinput.h": "037e4d1be1c16c5441f0730e5a190e93cb9889af1d909dd8f530a1297e0ba6f4",
+  "C:\\tools\\dx5sdk\\include\\dsound.h": "67f7c8a9f665e826bebbfae68cdace844201b0dbd33374e3c71e4e295edba098",
+  "C:\\tools\\dx5sdk\\include\\d3d.h": "5b0c6a5e06d72885c08a8b21ffca7aa53f7dd7e59009859ce3fa516ba3b33486",
+  "C:\\tools\\watcom-10.6\\binnt\\wasm.exe": "b533dd0b4685cd6e1b32a4dcb2e83624a5bf36d61453af6d171527602c049d7e",
+  "C:\\tools\\watcom-11.0\\binnt\\wasm.exe": "2a2cf2c99790d691e00a5a5ed8b0bdaf8327b38a5af9de22390be47dad93d2e6",
+  "C:\\tools\\tasm-4.0\\expanded\\tasm32.exe": "0307e863a7769d944fd8621c6d9d8b859f72d6c2acea20bd970934d1c406203d",
+  "C:\\tools\\tasm-5.0\\expanded\\tasm32.exe": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26",
+  "C:\\tools\\masm-5.10a\\files\\masm.exe": "245b608e0ba51a815ec9501e657e534b4a39ed793824b5eff7267e6e5be20391",
+  "C:\\tools\\masm-6.00\\files\\ml.exe": "4e4af054d8265e604ad44948348469b7f507befd8fc28bc4eae7d886af5c5f5d",
+  "C:\\tools\\nmlgcdos\\msdos.exe": "f7f6cb0a3e816c5edb13112d327c1bddbf7463fe7bf9a005ca1eb5317751bd02",
+  "D:\\Prog\\mdk_recon\\build\\tc\\omf.py": "36e7b74b6757a304b490e7d3f584b004d85b7ba1f72effe0d640f0bee0c4158f"
+ },
+ "analysis_versions": {
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "pefile": "2024.8.26",
+  "capstone": "5.0.7"
+ }
+}
