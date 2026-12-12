@@ -10,6 +10,7 @@ All hashes: `config/asset_hashes.json` (SHA-256 of every file under `assets/`, t
 | `assets/gog/MDK3DFX.EXE` | PE32, same toolchain; 1997-06-05 00:19:37 UTC; 646,144 bytes; sha256 920292c1… | Glide renderer; extra `..\mdksrc\3dfx\*.c` paths |
 | `assets/gog/*.dll` (ddraw, glide*, 3DfxSpl*) | GOG compatibility wrappers (nGlide, DX wrapper) | Not game code; not targets |
 | `assets/ps1_japan/` | Redump-style BIN/CUE, 30 tracks: track 01 MODE2/2352 data, 02-30 audio | Analysed by research/ps1 |
+| retrobench.ai v0.4.15 | Matching-decompilation model benchmark (N64/IDO), read 2026-12-12; used for model routing (D13a) | external, self-reported |
 | `assets/PC_GAMES.ISO` | Magazine cover CD (ISO9660); has `GAME\MAIN.EXE` 1,631,562 bytes 1996-09-04 + DOS4GW.EXE | Analysed by research/demo |
 | `assets/CDZone47.img` | PC Zone cover disc image (format TBD) | Analysed by research/demo |
 

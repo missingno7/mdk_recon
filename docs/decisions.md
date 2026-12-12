@@ -72,3 +72,11 @@ must be recorded here with justification and review.
     nothing; the residue is recorded and revisited only after new evidence or tools.
   - Promote sol to default for escalation, or astra to default for first passes, if the measured marginal cost
     ratios say so; re-evaluate after each wave.
+- 2026-12-12 D13a (owner + external evidence): refine D13 tiers. retrobench.ai v0.4.15 (N64/IDO matching, byte-match %,
+  5 targets, 25-build budget; self-reported, ±low double digits on hard targets): GPT-6.2 Sol 100/100/100/99/76,
+  GPT-6.2 Astra 100/100/100/99.6/87, GPT-6 Luna 100/82/77/35/8 (last column = ~1,600-instruction -O2 function).
+  So: sol is sufficient for leaf/mid functions (first pass stays sol); astra's advantage is concentrated in large,
+  optimized, FP-heavy functions (escalation and the biggest TUs go to astra); luna is not used for matching, only
+  for mechanical, verifiable tasks; terra is not a default (owner judgment; one cheap trial lane core24 finishing
+  for the record). Top of that board are Claude Fable 5.2 / Gemini 4 Carbon/Neon (99.9) — not used here unless
+  the owner opts in, e.g. for the 104 KB script interpreter (vm-01).
