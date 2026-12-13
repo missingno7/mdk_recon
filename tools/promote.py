@@ -1,5 +1,6 @@
 """Rebuild a proposal. Publication is explicit and never copies source."""
 import argparse
+from contextlib import contextmanager
 from copy import deepcopy
 import json
 import os
@@ -170,12 +171,36 @@ def baseline():
                          for p in sorted(SRC.rglob("*")) if p.is_file()})
 
 
-def batch(manifest, write=False):
-    """Single writer, including dry runs. No worker receipts or cached OBJs."""
+@contextmanager
+def writer():
     lock = symbols.LOCK
     lock.parent.mkdir(parents=True,exist_ok=True)
     lock.touch(exist_ok=False)
     try:
+        yield
+    finally:
+        lock.unlink()
+
+
+def repin_inventory(write=False):
+    """Replay the unchanged ledger against a reviewed replacement inventory."""
+    with writer():
+        base = baseline()
+        state = symbols.ledger()
+        old = state["inventory_sha256"]
+        proposed = dict(state, inventory_sha256=base["inventory"])
+        funcs, strict, _ = gate.verify(proposed)
+        if baseline() != base:
+            raise ValueError("stale inputs during inventory replay")
+        if write:
+            dump_json(symbols.LEDGER, proposed)
+        return dict(published=write, previous=old, inventory=base["inventory"],
+                    tus=len(state["tus"]), strict=len(strict), bytes=sum(funcs[v]["size"] for v in strict))
+
+
+def batch(manifest, write=False):
+    """Single writer, including dry runs. No worker receipts or cached OBJs."""
+    with writer():
         if manifest is None:
             symbols.rollback()
             return {"recovered":True}
@@ -206,8 +231,6 @@ def batch(manifest, write=False):
             symbols.publish_pair(state,catalog)
         return dict(published=write,strict=len(strict),bytes=sum(funcs[v]["size"] for v in strict),
                     entries={tu:state["tus"][tu] for tu in sorted(seen)})
-    finally:
-        lock.unlink()
 
 
 def main():
@@ -218,6 +241,8 @@ def main():
     modes.add_argument("--batch",type=Path)
     modes.add_argument("--base",action="store_true",help="print current batch input hashes")
     modes.add_argument("--recover",action="store_true",help="roll back interrupted group")
+    modes.add_argument("--repin-inventory",action="store_true",
+                       help="replay all accepted claims before updating the inventory pin with --publish")
     parser.add_argument("--profile")
     parser.add_argument("--at",action="append",default=[])
     parser.add_argument("--placements",type=Path)
@@ -230,11 +255,14 @@ def main():
     args = parser.parse_args()
     if args.scratch:
         os.environ["MDK_SCRATCH"]=args.scratch
-    if args.batch or args.base or args.recover:
+    if args.batch or args.base or args.recover or args.repin_inventory:
         if (args.src or args.tu or args.at or args.placements or args.reviewed_placements
-                or args.profile or args.imply or args.segments or (args.publish and not args.batch)):
+                or args.profile or args.imply or args.segments or (args.publish and not (args.batch or args.repin_inventory))):
             parser.error("batch options belong in the manifest")
-        result = baseline() if args.base else batch(load_json(args.batch) if args.batch else None,args.publish)
+        if args.repin_inventory:
+            result = repin_inventory(args.publish)
+        else:
+            result = baseline() if args.base else batch(load_json(args.batch) if args.batch else None,args.publish)
         print(json.dumps(result,indent=2))
         return
     if not args.src or not args.tu:

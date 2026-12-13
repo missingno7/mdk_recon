@@ -7924,28 +7924,46 @@
    "aliases": [],
    "kind": "func",
    "va": "0045d800",
-   "status": "hypothesis",
-   "tu": "src/main/fall_3d.c",
-   "provenance": "promote / src/main/fall_3d.c",
-   "evidence": "src/main/fall_3d.c FALL3D_DrawIntroGlobe_ field 00410f3a, addend 00000000",
-   "witness": {
-    "public": "FALL3D_DrawIntroGlobe_",
-    "site": 4263738,
-    "target": 4577280
+   "status": "matched",
+   "tu": "src/asm/pixel_lookup.asm",
+   "provenance": "promote / src/asm/pixel_lookup.asm",
+   "evidence": "src/asm/pixel_lookup.asm blit_skull_row_ full extent 96",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0045d800",
+    "status": "hypothesis",
+    "tu": "src/main/fall_3d.c",
+    "provenance": "promote / src/main/fall_3d.c",
+    "evidence": "src/main/fall_3d.c FALL3D_DrawIntroGlobe_ field 00410f3a, addend 00000000",
+    "witness": {
+     "public": "FALL3D_DrawIntroGlobe_",
+     "site": 4263738,
+     "target": 4577280
+    }
    }
   },
   "blit_transparent_pixels": {
    "aliases": [],
    "kind": "func",
    "va": "00416260",
-   "status": "hypothesis",
-   "tu": "src/main/tr_alcmd.c",
-   "provenance": "promote / src/main/tr_alcmd.c",
-   "evidence": "src/main/tr_alcmd.c special_130_ field 0045d553, addend 00000000",
-   "witness": {
-    "public": "special_130_",
-    "site": 4576595,
-    "target": 4285024
+   "status": "matched",
+   "tu": "src/asm/masked_pixel.asm",
+   "provenance": "promote / src/asm/masked_pixel.asm",
+   "evidence": "src/asm/masked_pixel.asm blit_transparent_pixels_ full extent 81",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00416260",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alcmd.c",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "evidence": "src/main/tr_alcmd.c special_130_ field 0045d553, addend 00000000",
+    "witness": {
+     "public": "special_130_",
+     "site": 4576595,
+     "target": 4285024
+    }
    }
   },
   "blow_off_parts_if_detail": {
@@ -8905,6 +8923,15 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "clip600": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004160c0",
+   "status": "matched",
+   "tu": "src/asm/clip600.asm",
+   "provenance": "promote / src/asm/clip600.asm",
+   "evidence": "src/asm/clip600.asm clip600_ full extent 416"
+  },
   "clip_time": {
    "aliases": [],
    "kind": "data",
@@ -9279,6 +9306,15 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1816)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "combine_bytes": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00470cdc",
+   "status": "matched",
+   "tu": "src/asm/scale_words.asm",
+   "provenance": "promote / src/asm/scale_words.asm",
+   "evidence": "src/asm/scale_words.asm combine_bytes_ full extent 223"
   },
   "command_object": {
    "va": "004405d0",
@@ -12040,14 +12076,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0045d8c0",
-   "status": "hypothesis",
-   "tu": "src/main/draw_scan.c",
-   "provenance": "promote / src/main/draw_scan.c",
-   "evidence": "src/main/draw_scan.c draw_scan_ field 0040e753, addend 00000000",
-   "witness": {
-    "public": "draw_scan_",
-    "site": 4253523,
-    "target": 4577472
+   "status": "matched",
+   "tu": "src/asm/scan_words.asm",
+   "provenance": "promote / src/asm/scan_words.asm",
+   "evidence": "src/asm/scan_words.asm draw_scan_pixels_ full extent 382",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0045d8c0",
+    "status": "hypothesis",
+    "tu": "src/main/draw_scan.c",
+    "provenance": "promote / src/main/draw_scan.c",
+    "evidence": "src/main/draw_scan.c draw_scan_ field 0040e753, addend 00000000",
+    "witness": {
+     "public": "draw_scan_",
+     "site": 4253523,
+     "target": 4577472
+    }
    }
   },
   "draw_sniper_overlay": {
@@ -19042,6 +19087,15 @@
    "provenance": "promote / src/main/optutil.c",
    "evidence": "src/main/optutil.c mute_push_sound_ full extent 12"
   },
+  "mve_vga": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485e40",
+   "status": "matched",
+   "tu": "src/asm/mve_vga.asm",
+   "provenance": "promote / src/asm/mve_vga.asm",
+   "evidence": "src/asm/mve_vga.asm mve_vga_ full extent 40"
+  },
   "named_parts": {
    "va": "00490ca4",
    "kind": "data",
@@ -20126,6 +20180,24 @@
     "target": 5716860
    }
   },
+  "pixel_lookup_opaque": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0045d860",
+   "status": "matched",
+   "tu": "src/asm/pixel_lookup.asm",
+   "provenance": "promote / src/asm/pixel_lookup.asm",
+   "evidence": "src/asm/pixel_lookup.asm pixel_lookup_opaque_ full extent 91"
+  },
+  "pixel_remap": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00401010",
+   "status": "matched",
+   "tu": "src/asm/pixel_remap.asm",
+   "provenance": "promote / src/asm/pixel_remap.asm",
+   "evidence": "src/asm/pixel_remap.asm pixel_remap_ full extent 772"
+  },
   "place_x": {
    "va": "00460f00",
    "kind": "func",
@@ -21007,6 +21079,47 @@
     "aliases": []
    }
   },
+  "raster_bias": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490c90",
+   "status": "hypothesis",
+   "tu": "src/asm/raster_float.asm",
+   "provenance": "promote / src/asm/raster_float.asm",
+   "evidence": "src/asm/raster_float.asm raster_float_ field 0040f9d4, addend 00000000",
+   "witness": {
+    "public": "raster_float_",
+    "site": 4258260,
+    "target": 4787344
+   }
+  },
+  "raster_float": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040f9c0",
+   "status": "matched",
+   "tu": "src/asm/raster_float.asm",
+   "provenance": "promote / src/asm/raster_float.asm",
+   "evidence": "src/asm/raster_float.asm raster_float_ full extent 493"
+  },
+  "raster_line": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040fbb0",
+   "status": "matched",
+   "tu": "src/asm/raster_line.asm",
+   "provenance": "promote / src/asm/raster_line.asm",
+   "evidence": "src/asm/raster_line.asm raster_line_ full extent 160"
+  },
+  "raster_line_lut": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040fc50",
+   "status": "matched",
+   "tu": "src/asm/raster_line.asm",
+   "provenance": "promote / src/asm/raster_line.asm",
+   "evidence": "src/asm/raster_line.asm raster_line_lut_ full extent 197"
+  },
   "reacquire_texture_handles": {
    "aliases": [],
    "kind": "func",
@@ -21350,6 +21463,20 @@
      "site": 4337489,
      "target": 4671940
     }
+   }
+  },
+  "remap_bias": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490010",
+   "status": "hypothesis",
+   "tu": "src/asm/pixel_remap.asm",
+   "provenance": "promote / src/asm/pixel_remap.asm",
+   "evidence": "src/asm/pixel_remap.asm pixel_remap_ field 0040101c, addend 00000000",
+   "witness": {
+    "public": "pixel_remap_",
+    "site": 4198428,
+    "target": 4784144
    }
   },
   "remove": {
@@ -22246,6 +22373,15 @@
    "tu": "src/d3d/texture.c",
    "provenance": "promote / src/d3d/texture.c",
    "evidence": "src/d3d/texture.c scale_mapped_ full extent 220"
+  },
+  "scale_words": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00470b40",
+   "status": "matched",
+   "tu": "src/asm/scale_words.asm",
+   "provenance": "promote / src/asm/scale_words.asm",
+   "evidence": "src/asm/scale_words.asm scale_words_ full extent 412"
   },
   "scene_count": {
    "aliases": [],

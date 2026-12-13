@@ -13959,7 +13959,265 @@
     "solve_quadratic_": "0045d6d4",
     "local_to_world_": "0045d770"
    }
+  },
+  "src/asm/clip600.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "f9af71eaa1677b6e0fe08c60d6defb176cfad46091f1cb5b3769c2930f6d1bc0",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "clip600_": {
+     "va": "004160c0",
+     "size": 416,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/masked_pixel.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "7995d02a5f515066e3b6f3b2b46942e8e2e2dd71593cfbb0a866ba687c6b862b",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "blit_transparent_pixels_": {
+     "va": "00416260",
+     "size": 81,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/mve_vga.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "bf3e6cb7494d58db6add6d29e85d6acbf495d1e742faf7cc1e50893f3122c44e",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "mve_vga_": {
+     "va": "00485e40",
+     "size": 40,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/pixel_lookup.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "e90887774d2e31d09f2da63203ac45dabac672eb780eaa3294825e39d4445752",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "blit_skull_row_": {
+     "va": "0045d800",
+     "size": 96,
+     "local": false
+    },
+    "pixel_lookup_opaque_": {
+     "va": "0045d860",
+     "size": 91,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/pixel_remap.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "288ebd0af5fdac67cf6a9c267b56207506c52479e39ac7096d480863f2c80d42",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "pixel_remap_": {
+     "va": "00401010",
+     "size": 772,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/raster_float.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "17a2168c7ae5f1a9ce33f5c0c455581ce94ab98e8774a555a1d3a3efb96976dc",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "raster_float_": {
+     "va": "0040f9c0",
+     "size": 493,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/raster_line.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "2d7c2d0a4ab33fb29a0b61978233ea3430a77613dcc60e80f555b7f6b44138ae",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "raster_line_": {
+     "va": "0040fbb0",
+     "size": 160,
+     "local": false
+    },
+    "raster_line_lut_": {
+     "va": "0040fc50",
+     "size": 197,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/scale_words.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "576a97fd3d45d397c356d69bc9cb9bcfda0c3e5d3b2ac129e804054c3ef60376",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "scale_words_": {
+     "va": "00470b40",
+     "size": 412,
+     "local": false
+    },
+    "combine_bytes_": {
+     "va": "00470cdc",
+     "size": 223,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/asm/scan_words.asm": {
+   "profile": "tasm32-50",
+   "options": {
+    "install": "tasm50",
+    "tool": "tasm32",
+    "flags": [
+     "-ml",
+     "-m5"
+    ]
+   },
+   "source_sha256": "1ede153144eaaa7b1c158177c77692774e5c05a5da31353850bbffcd5963d787",
+   "assembler": {
+    "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
+    "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   },
+   "functions": {
+    "draw_scan_pixels_": {
+     "va": "0045d8c0",
+     "size": 382,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   }
  },
- "inventory_sha256": "3a5353d283d712b4579ef960b01c43a1b013cc3913be746c9fed7fdf0307dc35"
+ "inventory_sha256": "db377ea27adaf589caa390c0836b9c7d437aa3a2bce8a18ca228befbaf4b230b"
 }

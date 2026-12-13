@@ -78,6 +78,15 @@
     "lib386/math387s.lib": "f04e0bdb2d4fd42557997e7e14efb2a5c040c8035600b805172ad0a36ed478fa",
     "lib386/math3r.lib": "72f37fb495046d62e7226afe07ea854097fb694bb8c54395f32fe8a1e1ad9fc0"
    }
+  },
+  "tasm50": {
+   "dir": "tasm-5.0",
+   "tools": {
+    "tasm32": "expanded/tasm32.exe"
+   },
+   "key_files": {
+    "expanded/tasm32.exe": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
+   }
   }
  },
  "profiles": {
@@ -167,9 +176,18 @@
     "-otexan",
     "-of+"
    ]
+  },
+  "tasm32-50": {
+   "install": "tasm50",
+   "tool": "tasm32",
+   "flags": [
+    "-ml",
+    "-m5"
+   ]
   }
  },
  "tu_profiles": {
   "src/main/tr_alcmd.c": "base-d2"
- }
+ },
+ "asm_default": "tasm32-50"
 }

@@ -137,6 +137,20 @@ def apply_overrides(spans, overrides):
     return result
 
 
+def apply_asm_reviews(funcs, spans, reviews):
+    """D28 reviews authorize one complete candidate span, never a new cut."""
+    entries = {f["va"]: f for f in funcs}
+    starts = {s["va"]: s for s in spans}
+    for va, review in reviews.items():
+        f, s = entries.get(va), starts.get(va)
+        if (not review["evidence"] or not f or not s or f["eligible"] or f.get("range_conflicts")
+                or not (s["kind"] == f["kind"] == "asm-candidate") or s.get("owner") != va
+                or not (s["end"] == f["code_end"] == f["end"] == review["end"])):
+            raise ValueError(f"stale assembly review at {va}")
+        f.update(kind="asm", eligible=True)
+        s["kind"] = "asm"
+
+
 def analyse(img):
     lo, hi = window(img)
     code = img.section_bytes("AUTO")
@@ -395,6 +409,7 @@ def analyse(img):
                           callers=sorted(calls[a]), ptr_refs=refs[a],
                           **({"names":sorted(names[a])} if a in names else {}),
                           **({"members":sorted(lib[a])} if a in lib else {})))
+    apply_asm_reviews(funcs, spans, load_json(CONFIG / "asm_reviewed.json"))
     return dict(oracle=img.name, sha256=sha256_bytes(img.data), text=[hx(lo), hx(hi)],
                 ghidra_entries=len(ranges), functions=funcs,
                 spans=apply_overrides(spans, load_json(CONFIG / "inventory_overrides.json")))

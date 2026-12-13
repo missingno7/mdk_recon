@@ -242,8 +242,9 @@ class Proof(unittest.TestCase):
                          "optional scratch inventory review")
     def test_proposed_inventory(self):
         idx = xref.Index(True)
-        self.assertEqual(idx.funcs[0x401010]["kind"],"asm-candidate")
-        self.assertFalse(idx.funcs[0x401010]["eligible"])
+        # A codec entry outside D28 stays held even after regenerating the proposal.
+        self.assertEqual(idx.funcs[0x487c2c]["kind"],"asm-candidate")
+        self.assertFalse(idx.funcs[0x487c2c]["eligible"])
         self.assertIn("emu387/386inite",idx.funcs[0x4793d8]["members"])
         self.assertEqual(idx.funcs[0x48d902]["end"],"0048da19")
         self.assertGreater(funcmap.validate(idx.img,idx.data)["runtime-library"],45000)
@@ -253,6 +254,20 @@ class Proof(unittest.TestCase):
         self.assertEqual(len(result["tables"]),6)
         self.assertEqual(result["external_pointers"],[])
         self.assertFalse(any(x["at_start"] for x in result["raw_interior_calls"]))
+
+    def test_asm_reviews(self):
+        reviews = load_json(CONFIG/"asm_reviewed.json")
+        data = load_json(funcmap.SNAPSHOT)
+        installed = {f["va"]:f["end"] for f in data["functions"] if f["kind"]=="asm" and f["eligible"]}
+        self.assertEqual(installed,{va:r["end"] for va,r in reviews.items()})
+        va = "00401010"
+        f = dict(self.funcs[int(va,16)],kind="asm-candidate",eligible=False)
+        s = dict(va=va,owner=va,end=f["end"],kind=f["kind"])
+        for bad in (dict(s,end="00401315"),dict(s,owner="00401011"),dict(s,kind="function")):
+            with self.assertRaisesRegex(ValueError,"stale assembly review"):
+                funcmap.apply_asm_reviews([f],[bad],{va:reviews[va]})
+        funcmap.apply_asm_reviews([f],[s],{va:reviews[va]})
+        self.assertEqual((f["kind"],s["kind"],f["eligible"]),("asm","asm",True))
 
     def test_inventory(self):
         data = load_json(funcmap.SNAPSHOT)
@@ -693,6 +708,42 @@ class Proof(unittest.TestCase):
         for bad in (dict(external="movie_memory_"),dict(scope=TU),dict(va="00485bd0")):
             with self.assertRaises(ValueError):
                 bind(dict(rec,**bad))
+
+    def test_repin_inventory(self):
+        folder = self.root/"repin"
+        folder.mkdir()
+        paths = {TU:folder/"idle.c", "src/probe/get.c":folder/"get.c"}
+        a,b = paths.values()
+        a.write_text(IDLE)
+        b.write_text(GETTER)
+        db,ledger = folder/"db.json",folder/"ledger.json"
+        symbols.save({},db)
+        with patch.multiple(symbols,DATABASE=db,LEDGER=ledger,LOCK=self.root/"repin.lock",
+                            JOURNAL=folder/"journal"),patch.object(promote,"SRC",folder), \
+                patch.object(gate,"tu_path",side_effect=paths.__getitem__):
+            items = [dict(tu=TU,at={"idle_":"00421128"}),
+                     dict(tu="src/probe/get.c",at={"get_":"00409674"},imply=True)]
+            promote.batch(dict(base=promote.baseline(),tus=items),True)
+            before = symbols.hashes()
+            state = symbols.ledger()
+            # A different snapshot digest with identical extents.
+            new = folder/"inventory.json"
+            new.write_bytes(funcmap.SNAPSHOT.read_bytes()+b"\n")
+            inventory = funcmap.inventory
+            with patch.object(funcmap,"SNAPSHOT",new), \
+                    patch.object(funcmap,"inventory",side_effect=lambda img:inventory(img,new)):
+                with self.assertRaisesRegex(ValueError,"inventory changed"):
+                    gate.verify(state)
+                b.write_text(GETTER+" /* changed */")
+                with self.assertRaisesRegex(ValueError,"inputs changed"):
+                    promote.repin_inventory(True)
+                self.assertEqual(symbols.hashes(),before)
+                b.write_text(GETTER)
+                self.assertEqual(promote.repin_inventory()["strict"],2)
+                self.assertEqual(symbols.hashes(),before)
+                self.assertTrue(promote.repin_inventory(True)["published"])
+                self.assertEqual(symbols.ledger(),dict(state,inventory_sha256=promote.baseline()["inventory"]))
+                self.assertEqual(symbols.hashes()["symbols"],before["symbols"])
 
     def test_batch(self):
         folder = self.root/"batch"

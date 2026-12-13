@@ -8,12 +8,12 @@
  "ghidra_entries": 1379,
  "functions": [
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00401010",
    "end": "00401314",
    "code_end": "00401314",
    "size": 772,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "aligned-after-zero-fill",
     "frameless x87 pixel remap, 600 stride, shared MDK95 and 3DFX body",
@@ -4789,12 +4789,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0040f9c0",
    "end": "0040fbad",
    "code_end": "0040fbad",
    "size": 493,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "call",
     "frameless floating-point raster, ESP locals, repeated 600 stride",
@@ -4807,12 +4807,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0040fbb0",
    "end": "0040fc50",
    "code_end": "0040fc50",
    "size": 160,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "frameless line stepping, 600 stride, register swap and carry",
@@ -4823,12 +4823,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0040fc50",
    "end": "0040fd15",
    "code_end": "0040fd15",
    "size": 197,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "frameless remap variant, 600 stride and ADC at 0040fccc",
@@ -6748,12 +6748,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004160c0",
    "end": "00416260",
    "code_end": "00416260",
    "size": 416,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "aligned-after-zero-fill",
     "frameless clipping against 600 by 360, ESP locals, saved registers",
@@ -6764,12 +6764,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00416260",
    "end": "004162b1",
    "code_end": "004162b1",
    "size": 81,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "prologue",
@@ -19135,12 +19135,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0045d800",
    "end": "0045d860",
    "code_end": "0045d860",
    "size": 96,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "prologue",
@@ -19160,12 +19160,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0045d860",
    "end": "0045d8bb",
    "code_end": "0045d8bb",
    "size": 91,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "after-return",
@@ -19177,12 +19177,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0045d8c0",
    "end": "0045da3e",
    "code_end": "0045da3e",
    "size": 382,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "call",
@@ -23697,12 +23697,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00470b40",
    "end": "00470cdc",
    "code_end": "00470cdc",
    "size": 412,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "call",
     "ghidra",
@@ -23715,12 +23715,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00470cdc",
    "end": "00470dbb",
    "code_end": "00470dbb",
    "size": 223,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "frameless 360-row loop, paired byte loads and stores after 00470b40",
@@ -39918,12 +39918,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00485e40",
    "end": "00485e68",
    "code_end": "00485e68",
    "size": 40,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "direct VGA port instructions after paragraph fill",
     "paragraph-aligned after zeros, VGA register I/O and ret before zero fill"
@@ -44493,7 +44493,7 @@
   {
    "va": "00401010",
    "end": "00401314",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "aligned-after-zero-fill",
     "frameless x87 pixel remap, 600 stride, shared MDK95 and 3DFX body",
@@ -48011,7 +48011,7 @@
   {
    "va": "0040f9c0",
    "end": "0040fbad",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "call",
     "frameless floating-point raster, ESP locals, repeated 600 stride",
@@ -48028,7 +48028,7 @@
   {
    "va": "0040fbb0",
    "end": "0040fc50",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "frameless line stepping, 600 stride, register swap and carry",
@@ -48039,7 +48039,7 @@
   {
    "va": "0040fc50",
    "end": "0040fd15",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "frameless remap variant, 600 stride and ADC at 0040fccc",
@@ -49609,7 +49609,7 @@
   {
    "va": "004160c0",
    "end": "00416260",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "aligned-after-zero-fill",
     "frameless clipping against 600 by 360, ESP locals, saved registers",
@@ -49620,7 +49620,7 @@
   {
    "va": "00416260",
    "end": "004162b1",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "prologue",
@@ -59377,7 +59377,7 @@
   {
    "va": "0045d800",
    "end": "0045d860",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "prologue",
@@ -59389,7 +59389,7 @@
   {
    "va": "0045d860",
    "end": "0045d8bb",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "after-return",
@@ -59407,7 +59407,7 @@
   {
    "va": "0045d8c0",
    "end": "0045da3e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "call",
@@ -63039,7 +63039,7 @@
   {
    "va": "00470b40",
    "end": "00470cdc",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "call",
     "ghidra",
@@ -63050,7 +63050,7 @@
   {
    "va": "00470cdc",
    "end": "00470dbb",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "frameless 360-row loop, paired byte loads and stores after 00470b40",
@@ -71243,7 +71243,7 @@
   {
    "va": "00485e40",
    "end": "00485e68",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "direct VGA port instructions after paragraph fill",
     "paragraph-aligned after zeros, VGA register I/O and ret before zero fill"
