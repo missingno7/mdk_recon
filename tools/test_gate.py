@@ -11,6 +11,7 @@ import coff
 import compare
 import funcmap
 import gate
+import idata
 import libscan
 import objcert
 import object_data
@@ -23,7 +24,8 @@ import tumap
 import xref
 import promote
 import symbols
-from common import CONFIG, ROOT, dump_json, load_json, scratch
+import verify
+from common import CONFIG, ROOT, TOOLS_DIR, dump_json, load_json, scratch
 
 LEAF = 0x421128
 PADDED = 0x4040e0
@@ -1259,6 +1261,32 @@ class Certificates(unittest.TestCase):
         self.check(self.expected,self.payload)
         run = objcert.pair(self.img,self.objects,{0x45d770,0x45da40})
         self.assertEqual(run["placed"],self.expected)
+
+    def test_section_certificate(self):
+        # Exercise the D34 gate with a real scoped link. test_idata.py covers
+        # reordered imports, hints, missing fill, IAT, thunks and relocations.
+        order = load_json(idata.RESEARCH/"order.json")
+        seq = [(row["symbol"],row["dll"]) for row in order["resolution"]]
+        libs = [TOOLS_DIR/path for path in order["libraries"]]
+        _, w = cc.install("wc110")
+        with tempfile.TemporaryDirectory(dir=scratch()) as directory:
+            work = Path(directory)
+            image = idata.clean_link(w,work,seq,libs,order["transfer"])
+            dump_json(work/"order.json",order)
+            with patch.object(idata,"derive",return_value=(work,image,order)) as derive:
+                result = verify.section_certificate()
+                self.assertEqual(result["certificates"],dict(SECTION_STRICT=1,SECTION_STRICT_file_bytes=3584))
+                self.assertEqual(result["import_thunks"],dict(count=109,auto_bytes=654))
+                dump_json(work/"order.json",dict(order,dlls=order["dlls"][::-1]))
+                with self.assertRaisesRegex(objcert.Unresolved,"D34"):
+                    verify.section_certificate()
+                dump_json(work/"order.json",order)
+                data = bytearray(image.data)
+                data[image.section(".idata").rawoff+3583] ^= 1
+                derive.return_value = work,pe.PE(bytes(data)),order
+                with self.assertRaisesRegex(objcert.Unresolved,"D34"):
+                    verify.section_certificate()
+                self.assertEqual(derive.call_count,3)
 
     def test_missing_fill(self):
         with self.assertRaisesRegex(objcert.Unresolved,"missing or extra"):
