@@ -1,0 +1,44 @@
+--- a/src/include/traverse.h
++++ b/src/include/traverse.h
+@@ -97,7 +97,8 @@
+             BoundBox bbox;
+             Point3D refs[8];
+             byte contact[12];
+-            signed char lost_part, hitType, hitPart;
++            byte lost_part;
++            signed char hitType, hitPart;
+             byte hitFlags;
+             int hitCount;
+             float hitAngle, hitPitch;
+@@ -107,7 +108,8 @@
+     byte *pauseloc;
+     byte vars[0x24c - 0x234];
+     void *gosubsr[4], *gosubsl[4];
+-    byte timers[10], gluePart, glueRef;
++    unsigned short timers[5];
++    byte gluePart, glueRef;
+     alien_data *gluealien;
+     union {
+         byte limits[52];
+--- a/src/include/chunks.h
++++ b/src/include/chunks.h
+@@ -17,8 +17,7 @@
+     union {
+         struct {
+             int ntris, nverts;
+-            byte basecol;
+-            signed char ncols;
++            signed char basecol, ncols;
+             Triangle tris[4];
+             Point3D normals[4], verts[4];
+         } chunk;
+--- a/src/include/tr_alcmd.h
++++ b/src/include/tr_alcmd.h
+@@ -32,6 +32,6 @@
+ #define SCRIPT(a) (*(ScriptVars *)(a)->vars)
+ #define STUCK(a) (*(StuckState *)(a)->limits)
+ #define ID(a) ((a)->soundFrame >> 16)
+-#define TIMERS(a) ((short *)(a)->timers)
++#define TIMERS(a) ((a)->timers)
+ 
+ #endif

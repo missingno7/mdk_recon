@@ -1,0 +1,1991 @@
+source,struct,pack,field,type,probe,offset,size
+src/include/bsp.h,Plane3D,1,@size,Plane3D,src/main/chunks.c,0,16
+src/include/bsp.h,Plane3D,1,A,float,src/main/chunks.c,0,4
+src/include/bsp.h,Plane3D,1,B,float,src/main/chunks.c,4,4
+src/include/bsp.h,Plane3D,1,C,float,src/main/chunks.c,8,4
+src/include/bsp.h,Plane3D,1,D,float,src/main/chunks.c,12,4
+src/include/bsp.h,BspNode,1,@size,BspNode,src/main/chunks.c,0,44
+src/include/bsp.h,BspNode,1,pln,Plane3D,src/main/chunks.c,0,16
+src/include/bsp.h,BspNode,1,negidx,short,src/main/chunks.c,16,2
+src/include/bsp.h,BspNode,1,posidx,short,src/main/chunks.c,18,2
+src/include/bsp.h,BspNode,1,samecnt,unsigned short,src/main/chunks.c,20,2
+src/include/bsp.h,BspNode,1,sameidx,short,src/main/chunks.c,22,2
+src/include/bsp.h,BspNode,1,oppcnt,unsigned short,src/main/chunks.c,24,2
+src/include/bsp.h,BspNode,1,oppidx,short,src/main/chunks.c,26,2
+src/include/bsp.h,BspNode,1,pospvs,unsigned char *,src/main/chunks.c,28,4
+src/include/bsp.h,BspNode,1,negpvs,unsigned char *,src/main/chunks.c,32,4
+src/include/bsp.h,BspNode,1,front,void *,src/main/chunks.c,36,4
+src/include/bsp.h,BspNode,1,rear,void *,src/main/chunks.c,40,4
+src/include/bsp_object.h,BspObject,1,@size,BspObject,src/main/chunks.c,0,48
+src/include/bsp_object.h,BspObject,1,next,struct bsp_object *,src/main/chunks.c,0,4
+src/include/bsp_object.h,BspObject,1,func,void (*)(struct bsp_object *),src/main/chunks.c,4,4
+src/include/bsp_object.h,BspObject,1,avgz,float,src/main/chunks.c,8,4
+src/include/bsp_object.h,BspObject,1,flags,int,src/main/chunks.c,12,4
+src/include/bsp_object.h,BspObject,1,bbox,BoundBox,src/main/chunks.c,16,24
+src/include/bsp_object.h,BspObject,1,owner,union ,src/main/chunks.c,40,4
+src/include/bsp_object.h,BspObject,1,owner.id,int,src/main/chunks.c,40,4
+src/include/bsp_object.h,BspObject,1,owner.ptr,void *,src/main/chunks.c,40,4
+src/include/bsp_object.h,BspObject,1,owner.alien,struct alien_data *,src/main/chunks.c,40,4
+src/include/bsp_object.h,BspObject,1,owner.debris,struct chunk *,src/main/chunks.c,40,4
+src/include/bsp_object.h,BspObject,1,partflags,unsigned,src/main/chunks.c,44,4
+src/include/camera.h,CameraView,1,@size,CameraView,src/main/chunks.c,0,200
+src/include/camera.h,CameraView,1,vrp,Point3D,src/main/chunks.c,0,12
+src/include/camera.h,CameraView,1,vpn,Point3D,src/main/chunks.c,12,12
+src/include/camera.h,CameraView,1,vup,Point3D,src/main/chunks.c,24,12
+src/include/camera.h,CameraView,1,vup_ang,float,src/main/chunks.c,36,4
+src/include/camera.h,CameraView,1,vpn_ang,float,src/main/chunks.c,40,4
+src/include/camera.h,CameraView,1,vpn_zang,float,src/main/chunks.c,44,4
+src/include/camera.h,CameraView,1,width,float,src/main/chunks.c,48,4
+src/include/camera.h,CameraView,1,zoff,float,src/main/chunks.c,52,4
+src/include/camera.h,CameraView,1,vup_off,float,src/main/chunks.c,56,4
+src/include/camera.h,CameraView,1,defwidth,float,src/main/chunks.c,60,4
+src/include/camera.h,CameraView,1,size,int [2],src/main/chunks.c,64,8
+src/include/camera.h,CameraView,1,centre,int [2],src/main/chunks.c,72,8
+src/include/camera.h,CameraView,1,topleft,int [2],src/main/chunks.c,80,8
+src/include/camera.h,CameraView,1,orth_mat,float [3][4],src/main/chunks.c,88,48
+src/include/camera.h,CameraView,1,norm_mat,float [3][4],src/main/chunks.c,136,48
+src/include/camera.h,CameraView,1,vpn_final_zang,float,src/main/chunks.c,184,4
+src/include/camera.h,CameraView,1,vpn_final_sin_zang,float,src/main/chunks.c,188,4
+src/include/camera.h,CameraView,1,vpn_final_cos_zang,float,src/main/chunks.c,192,4
+src/include/camera.h,CameraView,1,vpn_zang_changed,int,src/main/chunks.c,196,4
+src/include/chunks.h,chunk,1,@size,struct chunk,src/main/chunks.c,0,426
+src/include/chunks.h,chunk,1,next,chunk *,src/main/chunks.c,0,4
+src/include/chunks.h,chunk,1,prev,chunk *,src/main/chunks.c,4,4
+src/include/chunks.h,chunk,1,arena,arena_struct *,src/main/chunks.c,8,4
+src/include/chunks.h,chunk,1,runme,int (*)(chunk *),src/main/chunks.c,12,4
+src/include/chunks.h,chunk,1,drawme,void (*)(struct bsp_object *),src/main/chunks.c,16,4
+src/include/chunks.h,chunk,1,mat,float [12],src/main/chunks.c,20,48
+src/include/chunks.h,chunk,1,dmat,float [12],src/main/chunks.c,68,48
+src/include/chunks.h,chunk,1,bbox,BoundBox,src/main/chunks.c,116,24
+src/include/chunks.h,chunk,1,data,union ,src/main/chunks.c,140,250
+src/include/chunks.h,chunk,1,data.chunk,struct ,src/main/chunks.c,140,250
+src/include/chunks.h,chunk,1,data.chunk.ntris,int,src/main/chunks.c,140,4
+src/include/chunks.h,chunk,1,data.chunk.nverts,int,src/main/chunks.c,144,4
+src/include/chunks.h,chunk,1,data.chunk.basecol,byte,src/main/chunks.c,148,1
+src/include/chunks.h,chunk,1,data.chunk.ncols,signed char,src/main/chunks.c,149,1
+src/include/chunks.h,chunk,1,data.chunk.tris,Triangle [4],src/main/chunks.c,150,144
+src/include/chunks.h,chunk,1,data.chunk.normals,Point3D [4],src/main/chunks.c,294,48
+src/include/chunks.h,chunk,1,data.chunk.verts,Point3D [4],src/main/chunks.c,342,48
+src/include/chunks.h,chunk,1,data.object,struct ,src/main/chunks.c,140,12
+src/include/chunks.h,chunk,1,data.object.nobjs,int,src/main/chunks.c,140,4
+src/include/chunks.h,chunk,1,data.object.matlkup,matdef **,src/main/chunks.c,144,4
+src/include/chunks.h,chunk,1,data.object.objlist,struct Object *,src/main/chunks.c,148,4
+src/include/chunks.h,chunk,1,data.streamer,struct ,src/main/chunks.c,140,4
+src/include/chunks.h,chunk,1,data.streamer.streamer,struct streamer *,src/main/chunks.c,140,4
+src/include/chunks.h,chunk,1,flags,int,src/main/chunks.c,390,4
+src/include/chunks.h,chunk,1,spd,float [3],src/main/chunks.c,394,12
+src/include/chunks.h,chunk,1,life,int,src/main/chunks.c,406,4
+src/include/chunks.h,chunk,1,priority,int,src/main/chunks.c,410,4
+src/include/chunks.h,chunk,1,smokefreq,int,src/main/chunks.c,414,4
+src/include/chunks.h,chunk,1,defsmokefreq,int,src/main/chunks.c,418,4
+src/include/chunks.h,chunk,1,newarena,arena_struct *,src/main/chunks.c,422,4
+src/include/drawtri.h,Vertex,1,@size,struct Vertex,src/main/chunks.c,0,24
+src/include/drawtri.h,Vertex,1,position,float [3],src/main/chunks.c,0,12
+src/include/drawtri.h,Vertex,1,x,float,src/main/chunks.c,12,4
+src/include/drawtri.h,Vertex,1,y,float,src/main/chunks.c,16,4
+src/include/drawtri.h,Vertex,1,z,float,src/main/chunks.c,20,4
+src/include/geometry.h,Point3D,1,@size,Point3D,src/main/chunks.c,0,12
+src/include/geometry.h,Point3D,1,x,float,src/main/chunks.c,0,4
+src/include/geometry.h,Point3D,1,y,float,src/main/chunks.c,4,4
+src/include/geometry.h,Point3D,1,z,float,src/main/chunks.c,8,4
+src/include/geometry.h,TexUV,1,@size,TexUV,src/main/chunks.c,0,8
+src/include/geometry.h,TexUV,1,u,float,src/main/chunks.c,0,4
+src/include/geometry.h,TexUV,1,v,float,src/main/chunks.c,4,4
+src/include/geometry.h,BoundBox,1,@size,BoundBox,src/main/chunks.c,0,24
+src/include/geometry.h,BoundBox,1,min,Point3D,src/main/chunks.c,0,12
+src/include/geometry.h,BoundBox,1,max,Point3D,src/main/chunks.c,12,12
+src/include/geometry.h,Triangle,1,@size,Triangle,src/main/chunks.c,0,36
+src/include/geometry.h,Triangle,1,t1,unsigned short,src/main/chunks.c,0,2
+src/include/geometry.h,Triangle,1,t2,unsigned short,src/main/chunks.c,2,2
+src/include/geometry.h,Triangle,1,t3,unsigned short,src/main/chunks.c,4,2
+src/include/geometry.h,Triangle,1,matindx,short,src/main/chunks.c,6,2
+src/include/geometry.h,Triangle,1,tx1,TexUV,src/main/chunks.c,8,8
+src/include/geometry.h,Triangle,1,tx2,TexUV,src/main/chunks.c,16,8
+src/include/geometry.h,Triangle,1,tx3,TexUV,src/main/chunks.c,24,8
+src/include/geometry.h,Triangle,1,extra,union ,src/main/chunks.c,32,4
+src/include/geometry.h,Triangle,1,extra.flags,int,src/main/chunks.c,32,4
+src/include/geometry.h,Triangle,1,extra.matlkup,struct matdef **,src/main/chunks.c,32,4
+src/include/geometry.h,matdef,1,@size,matdef,src/main/chunks.c,0,56
+src/include/geometry.h,matdef,1,pow2,int,src/main/chunks.c,0,4
+src/include/geometry.h,matdef,1,xsize,int,src/main/chunks.c,4,4
+src/include/geometry.h,matdef,1,ysize,int,src/main/chunks.c,8,4
+src/include/geometry.h,matdef,1,opts,int,src/main/chunks.c,12,4
+src/include/geometry.h,matdef,1,lookup,union ,src/main/chunks.c,16,4
+src/include/geometry.h,matdef,1,lookup.blit,struct matdef *,src/main/chunks.c,16,4
+src/include/geometry.h,matdef,1,lookup.uv,TexUV *,src/main/chunks.c,16,4
+src/include/geometry.h,matdef,1,lookup.xmask,int,src/main/chunks.c,16,4
+src/include/geometry.h,matdef,1,mmask2,union ,src/main/chunks.c,20,4
+src/include/geometry.h,matdef,1,mmask2.uv,TexUV *,src/main/chunks.c,20,4
+src/include/geometry.h,matdef,1,mmask2.ymask,int,src/main/chunks.c,20,4
+src/include/geometry.h,matdef,1,ymask,int,src/main/chunks.c,24,4
+src/include/geometry.h,matdef,1,distance,union ,src/main/chunks.c,28,4
+src/include/geometry.h,matdef,1,distance.MinNonPerspDist,float,src/main/chunks.c,28,4
+src/include/geometry.h,matdef,1,distance.signature,unsigned,src/main/chunks.c,28,4
+src/include/geometry.h,matdef,1,NonPerspectiveFactor,float,src/main/chunks.c,32,4
+src/include/geometry.h,matdef,1,bitmap,byte *,src/main/chunks.c,36,4
+src/include/geometry.h,matdef,1,name,char [12],src/main/chunks.c,40,12
+src/include/geometry.h,matdef,1,texture,void *,src/main/chunks.c,52,4
+src/include/geometry.h,Object,1,@size,Object,src/main/chunks.c,0,92
+src/include/geometry.h,Object,1,oname,char [12],src/main/chunks.c,0,12
+src/include/geometry.h,Object,1,nverts,int,src/main/chunks.c,12,4
+src/include/geometry.h,Object,1,ntris,int,src/main/chunks.c,16,4
+src/include/geometry.h,Object,1,verts,Point3D *,src/main/chunks.c,20,4
+src/include/geometry.h,Object,1,tris,Triangle *,src/main/chunks.c,24,4
+src/include/geometry.h,Object,1,tfvertbase,void *,src/main/chunks.c,28,4
+src/include/geometry.h,Object,1,pivot,Point3D,src/main/chunks.c,32,12
+src/include/geometry.h,Object,1,bbox,BoundBox,src/main/chunks.c,44,24
+src/include/geometry.h,Object,1,tf_bbox,BoundBox,src/main/chunks.c,68,24
+src/include/geometry.h,badguy,1,@size,badguy,src/main/chunks.c,0,136
+src/include/geometry.h,badguy,1,ename,char [9],src/main/chunks.c,0,9
+src/include/geometry.h,badguy,1,epad,unsigned char,src/main/chunks.c,9,1
+src/include/geometry.h,badguy,1,overlaid,unsigned char,src/main/chunks.c,10,1
+src/include/geometry.h,badguy,1,HoldPart,unsigned char,src/main/chunks.c,11,1
+src/include/geometry.h,badguy,1,AttachParts,int,src/main/chunks.c,12,4
+src/include/geometry.h,badguy,1,matlkup,struct matdef **,src/main/chunks.c,16,4
+src/include/geometry.h,badguy,1,blit,struct matdef *,src/main/chunks.c,20,4
+src/include/geometry.h,badguy,1,nmats,int,src/main/chunks.c,24,4
+src/include/geometry.h,badguy,1,numobjs,int,src/main/chunks.c,28,4
+src/include/geometry.h,badguy,1,objlist,struct Object *,src/main/chunks.c,32,4
+src/include/geometry.h,badguy,1,refs,Point3D [8],src/main/chunks.c,36,96
+src/include/geometry.h,badguy,1,debris,struct badguy *,src/main/chunks.c,132,4
+src/include/materials.h,MaterialLists,1,@size,struct MaterialLists,src/main/chunks.c,0,24
+src/include/materials.h,MaterialLists,1,active_textures,matdef **,src/main/chunks.c,0,4
+src/include/materials.h,MaterialLists,1,main,matdef *,src/main/chunks.c,4,4
+src/include/materials.h,MaterialLists,1,main_count,int,src/main/chunks.c,8,4
+src/include/materials.h,MaterialLists,1,arena,matdef *,src/main/chunks.c,12,4
+src/include/materials.h,MaterialLists,1,arena_count,int,src/main/chunks.c,16,4
+src/include/materials.h,MaterialLists,1,archive,byte *,src/main/chunks.c,20,4
+src/include/mdkmem.h,MEMBLOCK,1,@size,MEMBLOCK,src/main/chunks.c,0,48
+src/include/mdkmem.h,MEMBLOCK,1,memsizek,int,src/main/chunks.c,0,4
+src/include/mdkmem.h,MEMBLOCK,1,game,byte *,src/main/chunks.c,4,4
+src/include/mdkmem.h,MEMBLOCK,1,memend,byte *,src/main/chunks.c,8,4
+src/include/mdkmem.h,MEMBLOCK,1,gameend,byte *,src/main/chunks.c,12,4
+src/include/mdkmem.h,MEMBLOCK,1,level,byte *,src/main/chunks.c,16,4
+src/include/mdkmem.h,MEMBLOCK,1,levelend,byte *,src/main/chunks.c,20,4
+src/include/mdkmem.h,MEMBLOCK,1,mto,byte *,src/main/chunks.c,24,4
+src/include/mdkmem.h,MEMBLOCK,1,sizemto,int,src/main/chunks.c,28,4
+src/include/mdkmem.h,MEMBLOCK,1,cbsp,byte *,src/main/chunks.c,32,4
+src/include/mdkmem.h,MEMBLOCK,1,sizecbsp,int,src/main/chunks.c,36,4
+src/include/mdkmem.h,MEMBLOCK,1,cbsp1,int,src/main/chunks.c,40,4
+src/include/mdkmem.h,MEMBLOCK,1,cbsp2,int,src/main/chunks.c,44,4
+src/include/mdktime.h,Demo,1,@size,Demo,src/main/chunks.c,0,36
+src/include/mdktime.h,Demo,1,playing,int,src/main/chunks.c,0,4
+src/include/mdktime.h,Demo,1,recording,int,src/main/chunks.c,4,4
+src/include/mdktime.h,Demo,1,data,unsigned long [5],src/main/chunks.c,8,20
+src/include/mdktime.h,Demo,1,demototalframes,int,src/main/chunks.c,28,4
+src/include/mdktime.h,Demo,1,playbacktotalframes,int,src/main/chunks.c,32,4
+src/include/mdktime.h,Timing,1,@size,Timing,src/main/chunks.c,0,20
+src/include/mdktime.h,Timing,1,scale,float,src/main/chunks.c,0,4
+src/include/mdktime.h,Timing,1,g_frame_ticks,int,src/main/chunks.c,4,4
+src/include/mdktime.h,Timing,1,rate,int,src/main/chunks.c,8,4
+src/include/mdktime.h,Timing,1,g_frame_dt_ticks,float,src/main/chunks.c,12,4
+src/include/mdktime.h,Timing,1,g_frame_dt,float,src/main/chunks.c,16,4
+src/include/player.h,Pickup,1,@size,Pickup,src/main/chunks.c,0,36
+src/include/player.h,Pickup,1,type,int,src/main/chunks.c,0,4
+src/include/player.h,Pickup,1,number,int,src/main/chunks.c,4,4
+src/include/player.h,Pickup,1,xpos,float,src/main/chunks.c,8,4
+src/include/player.h,Pickup,1,ypos,float,src/main/chunks.c,12,4
+src/include/player.h,Pickup,1,xvel,float,src/main/chunks.c,16,4
+src/include/player.h,Pickup,1,yvel,float,src/main/chunks.c,20,4
+src/include/player.h,Pickup,1,ixpos,int,src/main/chunks.c,24,4
+src/include/player.h,Pickup,1,iypos,int,src/main/chunks.c,28,4
+src/include/player.h,Pickup,1,altype,int,src/main/chunks.c,32,4
+src/include/player.h,Player,1,@size,Player,src/main/chunks.c,0,239
+src/include/player.h,Player,1,health,int,src/main/chunks.c,0,4
+src/include/player.h,Player,1,pickupsvisible,int,src/main/chunks.c,4,4
+src/include/player.h,Player,1,pickups,Pickup [5],src/main/chunks.c,8,180
+src/include/player.h,Player,1,npickups,int,src/main/chunks.c,188,4
+src/include/player.h,Player,1,activepickup,int,src/main/chunks.c,192,4
+src/include/player.h,Player,1,bullets_loaded,char,src/main/chunks.c,196,1
+src/include/player.h,Player,1,bullets_selected,char,src/main/chunks.c,197,1
+src/include/player.h,Player,1,nbullets_loaded,unsigned char,src/main/chunks.c,198,1
+src/include/player.h,Player,1,load_time,float,src/main/chunks.c,199,4
+src/include/player.h,Player,1,bullets,int [6],src/main/chunks.c,203,24
+src/include/player.h,Player,1,deaths,int,src/main/chunks.c,227,4
+src/include/player.h,Player,1,air_strike,int,src/main/chunks.c,231,4
+src/include/player.h,Player,1,savedflags,int,src/main/chunks.c,235,4
+src/include/player.h,Camera,1,@size,Camera,src/main/chunks.c,0,212
+src/include/player.h,Camera,1,state,byte [200],src/main/chunks.c,0,200
+src/include/player.h,Camera,1,scale,float [3],src/main/chunks.c,200,12
+src/include/projected.h,Point3D2D,1,@size,Point3D2D,src/main/chunks.c,0,24
+src/include/projected.h,Point3D2D,1,x,float,src/main/chunks.c,0,4
+src/include/projected.h,Point3D2D,1,y,float,src/main/chunks.c,4,4
+src/include/projected.h,Point3D2D,1,z,float,src/main/chunks.c,8,4
+src/include/projected.h,Point3D2D,1,sx,float,src/main/chunks.c,12,4
+src/include/projected.h,Point3D2D,1,sy,float,src/main/chunks.c,16,4
+src/include/projected.h,Point3D2D,1,clipflags,int,src/main/chunks.c,20,4
+src/include/stream.h,STREAMER,1,@size,STREAMER,src/main/chunks.c,0,1588
+src/include/stream.h,STREAMER,1,next,struct streamer *,src/main/chunks.c,0,4
+src/include/stream.h,STREAMER,1,alien,alien_data *,src/main/chunks.c,4,4
+src/include/stream.h,STREAMER,1,object,Object *,src/main/chunks.c,8,4
+src/include/stream.h,STREAMER,1,mat,float *,src/main/chunks.c,12,4
+src/include/stream.h,STREAMER,1,length,int,src/main/chunks.c,16,4
+src/include/stream.h,STREAMER,1,maxlength,int,src/main/chunks.c,20,4
+src/include/stream.h,STREAMER,1,nparts,int,src/main/chunks.c,24,4
+src/include/stream.h,STREAMER,1,writeindex,int,src/main/chunks.c,28,4
+src/include/stream.h,STREAMER,1,readindex,int,src/main/chunks.c,32,4
+src/include/stream.h,STREAMER,1,p,Point3D *[4],src/main/chunks.c,36,16
+src/include/stream.h,STREAMER,1,vertices,Point3D [32][4],src/main/chunks.c,52,1536
+src/include/traverse.h,AlienAnim,1,@size,struct AlienAnim,src/main/chunks.c,0,16
+src/include/traverse.h,AlienAnim,1,speed,float,src/main/chunks.c,0,4
+src/include/traverse.h,AlienAnim,1,npieces,int,src/main/chunks.c,4,4
+src/include/traverse.h,AlienAnim,1,nframes,int,src/main/chunks.c,8,4
+src/include/traverse.h,AlienAnim,1,offpieces,unsigned long [1],src/main/chunks.c,12,4
+src/include/traverse.h,hotspot_struct,1,@size,struct hotspot_struct,src/main/chunks.c,0,36
+src/include/traverse.h,hotspot_struct,1,type,int,src/main/chunks.c,0,4
+src/include/traverse.h,hotspot_struct,1,id,int,src/main/chunks.c,4,4
+src/include/traverse.h,hotspot_struct,1,info,int,src/main/chunks.c,4,4
+src/include/traverse.h,hotspot_struct,1,param,int,src/main/chunks.c,8,4
+src/include/traverse.h,hotspot_struct,1,info2,int,src/main/chunks.c,8,4
+src/include/traverse.h,hotspot_struct,1,area,BoundBox,src/main/chunks.c,12,24
+src/include/traverse.h,hotspot_struct,1,pos,Point3D,src/main/chunks.c,12,12
+src/include/traverse.h,hotspot_struct,1,max,Point3D,src/main/chunks.c,24,12
+src/include/traverse.h,hotspot_struct,1,params,float [3],src/main/chunks.c,24,12
+src/include/traverse.h,PathKey,1,@size,struct PathKey,src/main/chunks.c,0,40
+src/include/traverse.h,PathKey,1,time,int,src/main/chunks.c,0,4
+src/include/traverse.h,PathKey,1,pos,Point3D,src/main/chunks.c,4,12
+src/include/traverse.h,PathKey,1,incoming,Point3D,src/main/chunks.c,16,12
+src/include/traverse.h,PathKey,1,outgoing,Point3D,src/main/chunks.c,28,12
+src/include/traverse.h,PathData,1,@size,struct PathData,src/main/chunks.c,0,44
+src/include/traverse.h,PathData,1,nkeys,int,src/main/chunks.c,0,4
+src/include/traverse.h,PathData,1,keys,struct PathKey [1],src/main/chunks.c,4,40
+src/include/traverse.h,alien_data,1,@size,struct alien_data,src/main/chunks.c,0,814
+src/include/traverse.h,alien_data,1,next,alien_data *,src/main/chunks.c,0,4
+src/include/traverse.h,alien_data,1,type,int,src/main/chunks.c,4,4
+src/include/traverse.h,alien_data,1,atype,unsigned short,src/main/chunks.c,4,2
+src/include/traverse.h,alien_data,1,alive,byte,src/main/chunks.c,6,1
+src/include/traverse.h,alien_data,1,target_kind,byte,src/main/chunks.c,7,1
+src/include/traverse.h,alien_data,1,hitpts,int,src/main/chunks.c,8,4
+src/include/traverse.h,alien_data,1,model,badguy *,src/main/chunks.c,12,4
+src/include/traverse.h,alien_data,1,motion,byte [0x50],src/main/chunks.c,16,80
+src/include/traverse.h,alien_data,1,pos,Point3D,src/main/chunks.c,16,12
+src/include/traverse.h,alien_data,1,origin,Point3D,src/main/chunks.c,28,12
+src/include/traverse.h,alien_data,1,vel,Point3D,src/main/chunks.c,40,12
+src/include/traverse.h,alien_data,1,speed,float,src/main/chunks.c,52,4
+src/include/traverse.h,alien_data,1,maxspeed,float,src/main/chunks.c,56,4
+src/include/traverse.h,alien_data,1,accel,float,src/main/chunks.c,60,4
+src/include/traverse.h,alien_data,1,decel,float,src/main/chunks.c,64,4
+src/include/traverse.h,alien_data,1,ainertia,float,src/main/chunks.c,68,4
+src/include/traverse.h,alien_data,1,ginertia,float,src/main/chunks.c,72,4
+src/include/traverse.h,alien_data,1,vpn,float,src/main/chunks.c,76,4
+src/include/traverse.h,alien_data,1,last_vpn,float,src/main/chunks.c,80,4
+src/include/traverse.h,alien_data,1,tilt,float,src/main/chunks.c,84,4
+src/include/traverse.h,alien_data,1,scale,float,src/main/chunks.c,88,4
+src/include/traverse.h,alien_data,1,flooroff,float,src/main/chunks.c,92,4
+src/include/traverse.h,alien_data,1,arena,arena_struct *,src/main/chunks.c,96,4
+src/include/traverse.h,alien_data,1,bounds,byte [24],src/main/chunks.c,100,24
+src/include/traverse.h,alien_data,1,minsx,int,src/main/chunks.c,100,4
+src/include/traverse.h,alien_data,1,minsy,int,src/main/chunks.c,104,4
+src/include/traverse.h,alien_data,1,maxsx,int,src/main/chunks.c,108,4
+src/include/traverse.h,alien_data,1,maxsy,int,src/main/chunks.c,112,4
+src/include/traverse.h,alien_data,1,minz,float,src/main/chunks.c,116,4
+src/include/traverse.h,alien_data,1,maxz,float,src/main/chunks.c,120,4
+src/include/traverse.h,alien_data,1,tform,float [12],src/main/chunks.c,124,48
+src/include/traverse.h,alien_data,1,saveId,int,src/main/chunks.c,124,4
+src/include/traverse.h,alien_data,1,transform,byte [0xac - 0x80],src/main/chunks.c,128,44
+src/include/traverse.h,alien_data,1,rmat,float [12],src/main/chunks.c,172,48
+src/include/traverse.h,alien_data,1,frameno,float,src/main/chunks.c,220,4
+src/include/traverse.h,alien_data,1,framespd,float,src/main/chunks.c,224,4
+src/include/traverse.h,alien_data,1,iframeno,short,src/main/chunks.c,228,2
+src/include/traverse.h,alien_data,1,pathpause,short,src/main/chunks.c,230,2
+src/include/traverse.h,alien_data,1,pathspd,float,src/main/chunks.c,232,4
+src/include/traverse.h,alien_data,1,path,struct PathData *,src/main/chunks.c,236,4
+src/include/traverse.h,alien_data,1,pathState,byte [24],src/main/chunks.c,240,24
+src/include/traverse.h,alien_data,1,pathidx,float,src/main/chunks.c,240,4
+src/include/traverse.h,alien_data,1,pathoff,Point3D,src/main/chunks.c,244,12
+src/include/traverse.h,alien_data,1,pathangle,float,src/main/chunks.c,256,4
+src/include/traverse.h,alien_data,1,pathleftoff,float,src/main/chunks.c,260,4
+src/include/traverse.h,alien_data,1,cmdptr,byte *,src/main/chunks.c,264,4
+src/include/traverse.h,alien_data,1,ordercmdptr,byte *,src/main/chunks.c,268,4
+src/include/traverse.h,alien_data,1,death_command,byte *,src/main/chunks.c,272,4
+src/include/traverse.h,alien_data,1,anim,struct AlienAnim *,src/main/chunks.c,276,4
+src/include/traverse.h,alien_data,1,commandState,byte [32],src/main/chunks.c,280,32
+src/include/traverse.h,alien_data,1,animpause,short,src/main/chunks.c,280,2
+src/include/traverse.h,alien_data,1,rank,byte,src/main/chunks.c,282,1
+src/include/traverse.h,alien_data,1,report_rank,byte,src/main/chunks.c,283,1
+src/include/traverse.h,alien_data,1,timeout,short,src/main/chunks.c,284,2
+src/include/traverse.h,alien_data,1,stream_frame,short,src/main/chunks.c,284,2
+src/include/traverse.h,alien_data,1,action,byte,src/main/chunks.c,286,1
+src/include/traverse.h,alien_data,1,cmdopt,byte,src/main/chunks.c,287,1
+src/include/traverse.h,alien_data,1,homein,Point3D,src/main/chunks.c,288,12
+src/include/traverse.h,alien_data,1,homein2,Point3D,src/main/chunks.c,300,12
+src/include/traverse.h,alien_data,1,commander,alien_data *,src/main/chunks.c,312,4
+src/include/traverse.h,alien_data,1,vpnz,float,src/main/chunks.c,316,4
+src/include/traverse.h,alien_data,1,soundno,char *,src/main/chunks.c,320,4
+src/include/traverse.h,alien_data,1,soundFrame,int,src/main/chunks.c,324,4
+src/include/traverse.h,alien_data,1,soundfr,short,src/main/chunks.c,324,2
+src/include/traverse.h,alien_data,1,id,short,src/main/chunks.c,326,2
+src/include/traverse.h,alien_data,1,flags,unsigned,src/main/chunks.c,328,4
+src/include/traverse.h,alien_data,1,status,unsigned,src/main/chunks.c,332,4
+src/include/traverse.h,alien_data,1,hitsound,char *,src/main/chunks.c,336,4
+src/include/traverse.h,alien_data,1,diesound,char *,src/main/chunks.c,340,4
+src/include/traverse.h,alien_data,1,ambient,struct s3d *,src/main/chunks.c,344,4
+src/include/traverse.h,alien_data,1,ambname,char *,src/main/chunks.c,348,4
+src/include/traverse.h,alien_data,1,wounds,chunk *[8],src/main/chunks.c,352,32
+src/include/traverse.h,alien_data,1,collision,byte [0xb0],src/main/chunks.c,384,176
+src/include/traverse.h,alien_data,1,lastpos,Point3D,src/main/chunks.c,384,12
+src/include/traverse.h,alien_data,1,moved,Point3D,src/main/chunks.c,396,12
+src/include/traverse.h,alien_data,1,bbox,BoundBox,src/main/chunks.c,408,24
+src/include/traverse.h,alien_data,1,refs,Point3D [8],src/main/chunks.c,432,96
+src/include/traverse.h,alien_data,1,contact,byte [12],src/main/chunks.c,528,12
+src/include/traverse.h,alien_data,1,lost_part,signed char,src/main/chunks.c,540,1
+src/include/traverse.h,alien_data,1,hitType,signed char,src/main/chunks.c,541,1
+src/include/traverse.h,alien_data,1,hitPart,signed char,src/main/chunks.c,542,1
+src/include/traverse.h,alien_data,1,hitFlags,byte,src/main/chunks.c,543,1
+src/include/traverse.h,alien_data,1,hitCount,int,src/main/chunks.c,544,4
+src/include/traverse.h,alien_data,1,hitAngle,float,src/main/chunks.c,548,4
+src/include/traverse.h,alien_data,1,hitPitch,float,src/main/chunks.c,552,4
+src/include/traverse.h,alien_data,1,pausetime,float,src/main/chunks.c,556,4
+src/include/traverse.h,alien_data,1,pauseloc,byte *,src/main/chunks.c,560,4
+src/include/traverse.h,alien_data,1,vars,byte [0x24c - 0x234],src/main/chunks.c,564,24
+src/include/traverse.h,alien_data,1,gosubsr,void *[4],src/main/chunks.c,588,16
+src/include/traverse.h,alien_data,1,gosubsl,void *[4],src/main/chunks.c,604,16
+src/include/traverse.h,alien_data,1,timers,byte [10],src/main/chunks.c,620,10
+src/include/traverse.h,alien_data,1,gluePart,byte,src/main/chunks.c,630,1
+src/include/traverse.h,alien_data,1,glueRef,byte,src/main/chunks.c,631,1
+src/include/traverse.h,alien_data,1,gluealien,alien_data *,src/main/chunks.c,632,4
+src/include/traverse.h,alien_data,1,limits,byte [52],src/main/chunks.c,636,52
+src/include/traverse.h,alien_data,1,limitbox,BoundBox,src/main/chunks.c,636,24
+src/include/traverse.h,alien_data,1,push,Point3D,src/main/chunks.c,660,12
+src/include/traverse.h,alien_data,1,movement,byte [2],src/main/chunks.c,672,2
+src/include/traverse.h,alien_data,1,max_hp,unsigned short,src/main/chunks.c,674,2
+src/include/traverse.h,alien_data,1,moreLimits,byte [12],src/main/chunks.c,676,12
+src/include/traverse.h,alien_data,1,standface,void *,src/main/chunks.c,688,4
+src/include/traverse.h,alien_data,1,standplane,void *,src/main/chunks.c,692,4
+src/include/traverse.h,alien_data,1,buddy,alien_data *,src/main/chunks.c,696,4
+src/include/traverse.h,alien_data,1,newarena,arena_struct *,src/main/chunks.c,700,4
+src/include/traverse.h,alien_data,1,lines,byte [0x42],src/main/chunks.c,704,66
+src/include/traverse.h,alien_data,1,touchscale,float,src/main/chunks.c,704,4
+src/include/traverse.h,alien_data,1,hitrange,float,src/main/chunks.c,708,4
+src/include/traverse.h,alien_data,1,objhideflags,unsigned long,src/main/chunks.c,712,4
+src/include/traverse.h,alien_data,1,lineState,byte [4],src/main/chunks.c,716,4
+src/include/traverse.h,alien_data,1,linecolour,byte,src/main/chunks.c,720,1
+src/include/traverse.h,alien_data,1,lineflags,byte,src/main/chunks.c,721,1
+src/include/traverse.h,alien_data,1,line,Point3D [2][2],src/main/chunks.c,722,48
+src/include/traverse.h,alien_data,1,context,void *,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,script,void *,src/main/chunks.c,774,4
+src/include/traverse.h,alien_data,1,command,void *,src/main/chunks.c,778,4
+src/include/traverse.h,alien_data,1,param,int,src/main/chunks.c,782,4
+src/include/traverse.h,alien_data,1,target,alien_data *,src/main/chunks.c,786,4
+src/include/traverse.h,alien_data,1,commands,void *[4],src/main/chunks.c,790,16
+src/include/traverse.h,alien_data,1,extra,byte [8],src/main/chunks.c,806,8
+src/include/traverse.h,alien_data,1,reserved,byte [12],src/main/chunks.c,770,12
+src/include/traverse.h,alien_data,1,part_hp,short [8],src/main/chunks.c,782,16
+src/include/traverse.h,alien_data,1,part_max,short [8],src/main/chunks.c,798,16
+src/include/traverse.h,alien_data,1,blit,struct ,src/main/chunks.c,770,44
+src/include/traverse.h,alien_data,1,blit.reserved,byte [20],src/main/chunks.c,770,20
+src/include/traverse.h,alien_data,1,blit.width,float,src/main/chunks.c,790,4
+src/include/traverse.h,alien_data,1,blit.reserved_scale,float,src/main/chunks.c,794,4
+src/include/traverse.h,alien_data,1,blit.height,float,src/main/chunks.c,798,4
+src/include/traverse.h,alien_data,1,blit.name,char [12],src/main/chunks.c,802,12
+src/include/traverse.h,alien_data,1,pathSpeed,struct ,src/main/chunks.c,770,16
+src/include/traverse.h,alien_data,1,pathSpeed.threshold,float,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,pathSpeed.slow,float,src/main/chunks.c,774,4
+src/include/traverse.h,alien_data,1,pathSpeed.middle,float,src/main/chunks.c,778,4
+src/include/traverse.h,alien_data,1,pathSpeed.fast,float,src/main/chunks.c,782,4
+src/include/traverse.h,alien_data,1,pendulum,struct ,src/main/chunks.c,770,16
+src/include/traverse.h,alien_data,1,pendulum.speed,float,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,pendulum.length,float,src/main/chunks.c,774,4
+src/include/traverse.h,alien_data,1,pendulum.accel,float,src/main/chunks.c,778,4
+src/include/traverse.h,alien_data,1,pendulum.targetYaw,float,src/main/chunks.c,782,4
+src/include/traverse.h,alien_data,1,door,struct ,src/main/chunks.c,770,44
+src/include/traverse.h,alien_data,1,door.otherArena,arena_struct *,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,door.open,struct AlienAnim *,src/main/chunks.c,774,4
+src/include/traverse.h,alien_data,1,door.close,struct AlienAnim *,src/main/chunks.c,778,4
+src/include/traverse.h,alien_data,1,door.radius,float,src/main/chunks.c,782,4
+src/include/traverse.h,alien_data,1,door.flags,byte,src/main/chunks.c,786,1
+src/include/traverse.h,alien_data,1,door.visibility,byte,src/main/chunks.c,787,1
+src/include/traverse.h,alien_data,1,door.delay,short,src/main/chunks.c,788,2
+src/include/traverse.h,alien_data,1,door.opened,char *,src/main/chunks.c,790,4
+src/include/traverse.h,alien_data,1,door.opening,char *,src/main/chunks.c,794,4
+src/include/traverse.h,alien_data,1,door.closed,char *,src/main/chunks.c,798,4
+src/include/traverse.h,alien_data,1,door.closing,char *,src/main/chunks.c,802,4
+src/include/traverse.h,alien_data,1,door.hideClosed,unsigned long,src/main/chunks.c,806,4
+src/include/traverse.h,alien_data,1,door.hideOpen,unsigned long,src/main/chunks.c,810,4
+src/include/traverse.h,alien_data,1,pickup,struct ,src/main/chunks.c,770,20
+src/include/traverse.h,alien_data,1,pickup.stage,int,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,pickup.tooth,int,src/main/chunks.c,774,4
+src/include/traverse.h,alien_data,1,pickup.kind,unsigned,src/main/chunks.c,778,4
+src/include/traverse.h,alien_data,1,pickup.ticks,int,src/main/chunks.c,782,4
+src/include/traverse.h,alien_data,1,pickup.chute,alien_data *,src/main/chunks.c,786,4
+src/include/traverse.h,alien_data,1,cow,struct ,src/main/chunks.c,770,8
+src/include/traverse.h,alien_data,1,cow.target,Point3D *,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,cow.delay,float,src/main/chunks.c,774,4
+src/include/traverse.h,alien_data,1,wobbleRising,int,src/main/chunks.c,770,4
+src/include/traverse.h,alien_data,1,rotation,float [9],src/main/chunks.c,770,36
+src/include/traverse.h,Fan,1,@size,struct Fan,src/main/chunks.c,0,72
+src/include/traverse.h,Fan,1,next,Fan *,src/main/chunks.c,0,4
+src/include/traverse.h,Fan,1,arena,arena_struct *,src/main/chunks.c,4,4
+src/include/traverse.h,Fan,1,script,void *,src/main/chunks.c,8,4
+src/include/traverse.h,Fan,1,state,byte [60],src/main/chunks.c,12,60
+src/include/traverse.h,arena_struct,1,@size,struct arena_struct,src/main/chunks.c,0,1126
+src/include/traverse.h,arena_struct,1,name,char [10],src/main/chunks.c,0,10
+src/include/traverse.h,arena_struct,1,dummy,char [2],src/main/chunks.c,10,2
+src/include/traverse.h,arena_struct,1,nverts,int,src/main/chunks.c,12,4
+src/include/traverse.h,arena_struct,1,ntris,int,src/main/chunks.c,16,4
+src/include/traverse.h,arena_struct,1,nnodes,int,src/main/chunks.c,20,4
+src/include/traverse.h,arena_struct,1,nmats,int,src/main/chunks.c,24,4
+src/include/traverse.h,arena_struct,1,matnames,char *,src/main/chunks.c,28,4
+src/include/traverse.h,arena_struct,1,matlkup,matdef **,src/main/chunks.c,32,4
+src/include/traverse.h,arena_struct,1,verts,Point3D *,src/main/chunks.c,36,4
+src/include/traverse.h,arena_struct,1,tris,Triangle *,src/main/chunks.c,40,4
+src/include/traverse.h,arena_struct,1,nodes,struct BspNode *,src/main/chunks.c,44,4
+src/include/traverse.h,arena_struct,1,pvs,byte *,src/main/chunks.c,48,4
+src/include/traverse.h,arena_struct,1,tfvertbase,void *,src/main/chunks.c,52,4
+src/include/traverse.h,arena_struct,1,nhot,int,src/main/chunks.c,56,4
+src/include/traverse.h,arena_struct,1,hotlist,struct hotspot_struct *,src/main/chunks.c,60,4
+src/include/traverse.h,arena_struct,1,palette,byte *,src/main/chunks.c,64,4
+src/include/traverse.h,arena_struct,1,flags,int,src/main/chunks.c,68,4
+src/include/traverse.h,arena_struct,1,vars,float [4],src/main/chunks.c,72,16
+src/include/traverse.h,arena_struct,1,varflags,int,src/main/chunks.c,88,4
+src/include/traverse.h,arena_struct,1,chunk,struct ,src/main/chunks.c,92,12
+src/include/traverse.h,arena_struct,1,chunk.next,chunk *,src/main/chunks.c,92,4
+src/include/traverse.h,arena_struct,1,chunk.prev,chunk *,src/main/chunks.c,96,4
+src/include/traverse.h,arena_struct,1,chunk.arena,arena_struct *,src/main/chunks.c,100,4
+src/include/traverse.h,arena_struct,1,alive_alien,alien_data *,src/main/chunks.c,104,4
+src/include/traverse.h,arena_struct,1,bspcolflg,byte [16],src/main/chunks.c,108,16
+src/include/traverse.h,arena_struct,1,bspvisflg,byte [16],src/main/chunks.c,124,16
+src/include/traverse.h,arena_struct,1,bspviscmd,int [16],src/main/chunks.c,140,64
+src/include/traverse.h,arena_struct,1,bspvisdamage,int [16],src/main/chunks.c,204,64
+src/include/traverse.h,arena_struct,1,bspvisoff1,int,src/main/chunks.c,268,4
+src/include/traverse.h,arena_struct,1,bspvisoff2,int,src/main/chunks.c,272,4
+src/include/traverse.h,arena_struct,1,bspvisoff3,int,src/main/chunks.c,276,4
+src/include/traverse.h,arena_struct,1,control,alien_data,src/main/chunks.c,280,814
+src/include/traverse.h,arena_struct,1,bounds,Point3D [2],src/main/chunks.c,1094,24
+src/include/traverse.h,arena_struct,1,bbox,BoundBox,src/main/chunks.c,1094,24
+src/include/traverse.h,arena_struct,1,fans,Fan *,src/main/chunks.c,1118,4
+src/include/traverse.h,arena_struct,1,normalzang,float,src/main/chunks.c,1122,4
+src/include/traverse.h,Bullet,1,@size,Bullet,src/main/chunks.c,0,252
+src/include/traverse.h,Bullet,1,state,int,src/main/chunks.c,0,4
+src/include/traverse.h,Bullet,1,active,int,src/main/chunks.c,0,4
+src/include/traverse.h,Bullet,1,vpn,float,src/main/chunks.c,4,4
+src/include/traverse.h,Bullet,1,vpnz,float,src/main/chunks.c,8,4
+src/include/traverse.h,Bullet,1,tilt,float,src/main/chunks.c,12,4
+src/include/traverse.h,Bullet,1,timer,int,src/main/chunks.c,16,4
+src/include/traverse.h,Bullet,1,timer2,int,src/main/chunks.c,20,4
+src/include/traverse.h,Bullet,1,arena,arena_struct *,src/main/chunks.c,24,4
+src/include/traverse.h,Bullet,1,enemy,badguy *,src/main/chunks.c,28,4
+src/include/traverse.h,Bullet,1,transient,void *,src/main/chunks.c,28,4
+src/include/traverse.h,Bullet,1,pos,Point3D,src/main/chunks.c,32,12
+src/include/traverse.h,Bullet,1,minsx,int,src/main/chunks.c,44,4
+src/include/traverse.h,Bullet,1,minsy,int,src/main/chunks.c,48,4
+src/include/traverse.h,Bullet,1,maxsx,int,src/main/chunks.c,52,4
+src/include/traverse.h,Bullet,1,maxsy,int,src/main/chunks.c,56,4
+src/include/traverse.h,Bullet,1,minz,float,src/main/chunks.c,60,4
+src/include/traverse.h,Bullet,1,maxz,float,src/main/chunks.c,64,4
+src/include/traverse.h,Bullet,1,tform,float [12],src/main/chunks.c,68,48
+src/include/traverse.h,Bullet,1,rmat,float [12],src/main/chunks.c,116,48
+src/include/traverse.h,Bullet,1,bbox,BoundBox,src/main/chunks.c,164,24
+src/include/traverse.h,Bullet,1,camdist,float,src/main/chunks.c,188,4
+src/include/traverse.h,Bullet,1,campos,Point3D,src/main/chunks.c,192,12
+src/include/traverse.h,Bullet,1,camwidth,float,src/main/chunks.c,204,4
+src/include/traverse.h,Bullet,1,type,int,src/main/chunks.c,208,4
+src/include/traverse.h,Bullet,1,moveme,void (*)(struct bullet_data *),src/main/chunks.c,212,4
+src/include/traverse.h,Bullet,1,kind,unsigned,src/main/chunks.c,212,4
+src/include/traverse.h,Bullet,1,lockalien,alien_data *,src/main/chunks.c,216,4
+src/include/traverse.h,Bullet,1,owner,alien_data *,src/main/chunks.c,216,4
+src/include/traverse.h,Bullet,1,lockpart,Object *,src/main/chunks.c,220,4
+src/include/traverse.h,Bullet,1,part,Object *,src/main/chunks.c,220,4
+src/include/traverse.h,Bullet,1,lockindex,int,src/main/chunks.c,224,4
+src/include/traverse.h,Bullet,1,partIndex,int,src/main/chunks.c,224,4
+src/include/traverse.h,Bullet,1,extra,byte [24],src/main/chunks.c,228,24
+src/include/traverse.h,Bullet,1,speed,float,src/main/chunks.c,228,4
+src/include/traverse.h,Bullet,1,angvel,float [2],src/main/chunks.c,232,8
+src/include/traverse.h,Bullet,1,zspeed,float,src/main/chunks.c,240,4
+src/include/traverse.h,Bullet,1,frame,int,src/main/chunks.c,244,4
+src/include/traverse.h,Bullet,1,bflags,int,src/main/chunks.c,248,4
+src/include/traverse.h,Damp,1,@size,Damp,src/main/chunks.c,0,724
+src/include/traverse.h,Damp,1,pos,Point3D,src/main/chunks.c,0,12
+src/include/traverse.h,Damp,1,motion,byte [0x4c - 12],src/main/chunks.c,12,64
+src/include/traverse.h,Damp,1,player_arena,arena_struct *,src/main/chunks.c,76,4
+src/include/traverse.h,Damp,1,cursor,byte [20],src/main/chunks.c,80,20
+src/include/traverse.h,Damp,1,attachment,alien_data *,src/main/chunks.c,100,4
+src/include/traverse.h,Damp,1,view,byte [0xa8 - 0x68],src/main/chunks.c,104,64
+src/include/traverse.h,Damp,1,second_arena,arena_struct *,src/main/chunks.c,168,4
+src/include/traverse.h,Damp,1,camera,byte [0xdc - 0xac],src/main/chunks.c,172,48
+src/include/traverse.h,Damp,1,focus,alien_data *,src/main/chunks.c,220,4
+src/include/traverse.h,Damp,1,movement,byte [0x114 - 0xe0],src/main/chunks.c,224,52
+src/include/traverse.h,Damp,1,contact1,void *,src/main/chunks.c,276,4
+src/include/traverse.h,Damp,1,contact2,void *,src/main/chunks.c,280,4
+src/include/traverse.h,Damp,1,contactFlags,int,src/main/chunks.c,284,4
+src/include/traverse.h,Damp,1,contact3,void *,src/main/chunks.c,288,4
+src/include/traverse.h,Damp,1,contact4,void *,src/main/chunks.c,292,4
+src/include/traverse.h,Damp,1,surface,byte [12],src/main/chunks.c,296,12
+src/include/traverse.h,Damp,1,g_current_arena,arena_struct *,src/main/chunks.c,308,4
+src/include/traverse.h,Damp,1,active,int,src/main/chunks.c,312,4
+src/include/traverse.h,Damp,1,mode,int,src/main/chunks.c,316,4
+src/include/traverse.h,Damp,1,disable_neighbour_test,int,src/main/chunks.c,320,4
+src/include/traverse.h,Damp,1,neighbour,int,src/main/chunks.c,324,4
+src/include/traverse.h,Damp,1,angles,byte [0x164 - 0x148],src/main/chunks.c,328,28
+src/include/traverse.h,Damp,1,from,arena_struct *,src/main/chunks.c,356,4
+src/include/traverse.h,Damp,1,to,arena_struct *,src/main/chunks.c,360,4
+src/include/traverse.h,Damp,1,transition,int,src/main/chunks.c,364,4
+src/include/traverse.h,Damp,1,next,arena_struct *,src/main/chunks.c,368,4
+src/include/traverse.h,Damp,1,state,byte [0x1c4 - 0x174],src/main/chunks.c,372,80
+src/include/traverse.h,Damp,1,platform_object,alien_data *,src/main/chunks.c,452,4
+src/include/traverse.h,Damp,1,palettes,byte [12],src/main/chunks.c,456,12
+src/include/traverse.h,Damp,1,palette,void *[16],src/main/chunks.c,468,64
+src/include/traverse.h,Damp,1,collision,byte [0x250 - 0x214],src/main/chunks.c,532,60
+src/include/traverse.h,Damp,1,on_floor,void *,src/main/chunks.c,592,4
+src/include/traverse.h,Damp,1,standplane,void *,src/main/chunks.c,596,4
+src/include/traverse.h,Damp,1,floorState,int [2],src/main/chunks.c,600,8
+src/include/traverse.h,Damp,1,decoy,alien_data *,src/main/chunks.c,608,4
+src/include/traverse.h,Damp,1,interesting_bomb,alien_data *,src/main/chunks.c,612,4
+src/include/traverse.h,Damp,1,count,int,src/main/chunks.c,616,4
+src/include/traverse.h,Damp,1,touched_objects,alien_data *,src/main/chunks.c,620,4
+src/include/traverse.h,Damp,1,mount,alien_data *,src/main/chunks.c,624,4
+src/include/traverse.h,Damp,1,inventory,byte [0x2ac - 0x274],src/main/chunks.c,628,56
+src/include/traverse.h,Damp,1,temporary,void *,src/main/chunks.c,684,4
+src/include/traverse.h,Damp,1,counters,int [2],src/main/chunks.c,688,8
+src/include/traverse.h,Damp,1,health_bar_object,alien_data *,src/main/chunks.c,696,4
+src/include/traverse.h,Damp,1,delay,int,src/main/chunks.c,700,4
+src/include/traverse.h,Damp,1,teleport,arena_struct *,src/main/chunks.c,704,4
+src/include/traverse.h,Damp,1,extra,byte [16],src/main/chunks.c,708,16
+src/main/chunks.c,ChunkBlit,1,@size,ChunkBlit,src/main/chunks.c,0,60
+src/main/chunks.c,ChunkBlit,1,mat,matdef *,src/main/chunks.c,0,4
+src/main/chunks.c,ChunkBlit,1,width,int,src/main/chunks.c,4,4
+src/main/chunks.c,ChunkBlit,1,height,int,src/main/chunks.c,8,4
+src/main/chunks.c,ChunkBlit,1,area,int,src/main/chunks.c,12,4
+src/main/chunks.c,ChunkBlit,1,frames,int,src/main/chunks.c,16,4
+src/main/chunks.c,ChunkBlit,1,size,float,src/main/chunks.c,20,4
+src/main/chunks.c,ChunkBlit,1,rate,float,src/main/chunks.c,24,4
+src/main/chunks.c,ChunkBlit,1,alien,alien_data *,src/main/chunks.c,28,4
+src/main/chunks.c,ChunkBlit,1,ref1,int,src/main/chunks.c,32,4
+src/main/chunks.c,ChunkBlit,1,ref2,int,src/main/chunks.c,36,4
+src/main/chunks.c,ChunkBlit,1,state,int,src/main/chunks.c,40,4
+src/main/chunks.c,ChunkBlit,1,dir,Point3D,src/main/chunks.c,44,12
+src/main/chunks.c,ChunkBlit,1,age,int,src/main/chunks.c,56,4
+src/main/chunks.c,ChunkStreamer,1,@size,ChunkStreamer,src/main/chunks.c,0,100
+src/main/chunks.c,ChunkStreamer,1,stream,STREAMER *,src/main/chunks.c,0,4
+src/main/chunks.c,ChunkStreamer,1,target,alien_data *,src/main/chunks.c,4,4
+src/main/chunks.c,ChunkStreamer,1,obj,Object,src/main/chunks.c,8,92
+src/include/3d_snd2.h,ssam,1,@size,ssam,src/main/3d_sound.c,0,24
+src/include/3d_snd2.h,ssam,1,next,struct ssam *,src/main/3d_sound.c,0,4
+src/include/3d_snd2.h,ssam,1,sampflags,int,src/main/3d_sound.c,4,4
+src/include/3d_snd2.h,ssam,1,basevolume,int,src/main/3d_sound.c,8,4
+src/include/3d_snd2.h,ssam,1,basefreq,int,src/main/3d_sound.c,12,4
+src/include/3d_snd2.h,ssam,1,data,void *,src/main/3d_sound.c,16,4
+src/include/3d_snd2.h,ssam,1,name,char *,src/main/3d_sound.c,20,4
+src/include/3d_snd2.h,s3d,1,@size,s3d,src/main/3d_sound.c,0,72
+src/include/3d_snd2.h,s3d,1,next,struct s3d *,src/main/3d_sound.c,0,4
+src/include/3d_snd2.h,s3d,1,prev,struct s3d *,src/main/3d_sound.c,4,4
+src/include/3d_snd2.h,s3d,1,flags,int,src/main/3d_sound.c,8,4
+src/include/3d_snd2.h,s3d,1,ownersptr,struct s3d **,src/main/3d_sound.c,12,4
+src/include/3d_snd2.h,s3d,1,ownerpos,Point3D *,src/main/3d_sound.c,16,4
+src/include/3d_snd2.h,s3d,1,ownermat,float *,src/main/3d_sound.c,20,4
+src/include/3d_snd2.h,s3d,1,pos,Point3D,src/main/3d_sound.c,24,12
+src/include/3d_snd2.h,s3d,1,lastdist,float,src/main/3d_sound.c,36,4
+src/include/3d_snd2.h,s3d,1,sample,ssam *,src/main/3d_sound.c,40,4
+src/include/3d_snd2.h,s3d,1,instance,void *,src/main/3d_sound.c,44,4
+src/include/3d_snd2.h,s3d,1,volume,int,src/main/3d_sound.c,48,4
+src/include/3d_snd2.h,s3d,1,pitch,float,src/main/3d_sound.c,52,4
+src/include/3d_snd2.h,s3d,1,minfadedist,float,src/main/3d_sound.c,56,4
+src/include/3d_snd2.h,s3d,1,currentvolume,int,src/main/3d_sound.c,60,4
+src/include/3d_snd2.h,s3d,1,currentpan,int,src/main/3d_sound.c,64,4
+src/include/3d_snd2.h,s3d,1,currentfreq,int,src/main/3d_sound.c,68,4
+src/include/3d_snd2.h,Wave,1,@size,Wave,src/main/3d_sound.c,0,58
+src/include/3d_snd2.h,Wave,1,riff,unsigned,src/main/3d_sound.c,0,4
+src/include/3d_snd2.h,Wave,1,length,unsigned,src/main/3d_sound.c,4,4
+src/include/3d_snd2.h,Wave,1,wave,unsigned,src/main/3d_sound.c,8,4
+src/include/3d_snd2.h,Wave,1,fmt,unsigned,src/main/3d_sound.c,12,4
+src/include/3d_snd2.h,Wave,1,fmtlen,unsigned,src/main/3d_sound.c,16,4
+src/include/3d_snd2.h,Wave,1,format,unsigned short,src/main/3d_sound.c,20,2
+src/include/3d_snd2.h,Wave,1,channels,unsigned short,src/main/3d_sound.c,22,2
+src/include/3d_snd2.h,Wave,1,rate,unsigned,src/main/3d_sound.c,24,4
+src/include/3d_snd2.h,Wave,1,bytes_per_sec,unsigned,src/main/3d_sound.c,28,4
+src/include/3d_snd2.h,Wave,1,align,unsigned short,src/main/3d_sound.c,32,2
+src/include/3d_snd2.h,Wave,1,u,union ,src/main/3d_sound.c,34,24
+src/include/3d_snd2.h,Wave,1,u.pcm,struct ,src/main/3d_sound.c,34,10
+src/include/3d_snd2.h,Wave,1,u.pcm.bits,unsigned short,src/main/3d_sound.c,34,2
+src/include/3d_snd2.h,Wave,1,u.pcm.tag,unsigned,src/main/3d_sound.c,36,4
+src/include/3d_snd2.h,Wave,1,u.pcm.size,unsigned,src/main/3d_sound.c,40,4
+src/include/3d_snd2.h,Wave,1,u.extended,struct ,src/main/3d_sound.c,34,12
+src/include/3d_snd2.h,Wave,1,u.extended.bits,unsigned,src/main/3d_sound.c,34,4
+src/include/3d_snd2.h,Wave,1,u.extended.tag,unsigned,src/main/3d_sound.c,38,4
+src/include/3d_snd2.h,Wave,1,u.extended.size,unsigned,src/main/3d_sound.c,42,4
+src/include/3d_snd2.h,Wave,1,u.with_fact,struct ,src/main/3d_sound.c,34,24
+src/include/3d_snd2.h,Wave,1,u.with_fact.bits,unsigned,src/main/3d_sound.c,34,4
+src/include/3d_snd2.h,Wave,1,u.with_fact.fact,unsigned,src/main/3d_sound.c,38,4
+src/include/3d_snd2.h,Wave,1,u.with_fact.factsize,unsigned,src/main/3d_sound.c,42,4
+src/include/3d_snd2.h,Wave,1,u.with_fact.count,unsigned,src/main/3d_sound.c,46,4
+src/include/3d_snd2.h,Wave,1,u.with_fact.tag,unsigned,src/main/3d_sound.c,50,4
+src/include/3d_snd2.h,Wave,1,u.with_fact.size,unsigned,src/main/3d_sound.c,54,4
+src/include/mdkfile.h,find_t,1,@size,struct find_t,src/main/savegame.c,0,286
+src/include/mdkfile.h,find_t,1,reserved,char [21],src/main/savegame.c,0,21
+src/include/mdkfile.h,find_t,1,attrib,unsigned char,src/main/savegame.c,21,1
+src/include/mdkfile.h,find_t,1,wr_time,unsigned short,src/main/savegame.c,22,2
+src/include/mdkfile.h,find_t,1,wr_date,unsigned short,src/main/savegame.c,24,2
+src/include/mdkfile.h,find_t,1,size,unsigned long,src/main/savegame.c,26,4
+src/include/mdkfile.h,find_t,1,name,char [256],src/main/savegame.c,30,256
+src/include/savegame.h,Thumbnail,1,@size,Thumbnail,src/main/savegame.c,0,3648
+src/include/savegame.h,Thumbnail,1,palette,byte [768],src/main/savegame.c,0,768
+src/include/savegame.h,Thumbnail,1,image,byte [45][64],src/main/savegame.c,768,2880
+src/main/savegame.c,SaveHeader,1,@size,SaveHeader,src/main/savegame.c,0,2
+src/main/savegame.c,SaveHeader,1,key,unsigned char,src/main/savegame.c,0,1
+src/main/savegame.c,SaveHeader,1,step,unsigned char,src/main/savegame.c,1,1
+src/main/savegame.c,Packet,1,@size,Packet,src/main/savegame.c,0,8
+src/main/savegame.c,Packet,1,tag,unsigned,src/main/savegame.c,0,4
+src/main/savegame.c,Packet,1,size,int,src/main/savegame.c,4,4
+src/main/savegame.c,Game,1,@size,Game,src/main/savegame.c,0,24
+src/main/savegame.c,Game,1,state,int,src/main/savegame.c,0,4
+src/main/savegame.c,Game,1,level,int,src/main/savegame.c,4,4
+src/main/savegame.c,Game,1,reserved,int,src/main/savegame.c,8,4
+src/main/savegame.c,Game,1,health,int,src/main/savegame.c,12,4
+src/main/savegame.c,Game,1,deaths,int,src/main/savegame.c,16,4
+src/main/savegame.c,Game,1,air_strike,int,src/main/savegame.c,20,4
+src/main/savegame.c,More,1,@size,More,src/main/savegame.c,0,52
+src/main/savegame.c,More,1,version,int,src/main/savegame.c,0,4
+src/main/savegame.c,More,1,ticks,float,src/main/savegame.c,4,4
+src/main/savegame.c,More,1,duration,float,src/main/savegame.c,8,4
+src/main/savegame.c,More,1,last_time_left,float,src/main/savegame.c,12,4
+src/main/savegame.c,More,1,scope,int,src/main/savegame.c,16,4
+src/main/savegame.c,More,1,loop,int,src/main/savegame.c,20,4
+src/main/savegame.c,More,1,blink,int,src/main/savegame.c,24,4
+src/main/savegame.c,More,1,sky,int,src/main/savegame.c,28,4
+src/main/savegame.c,More,1,target,alien_data *,src/main/savegame.c,32,4
+src/main/savegame.c,More,1,event,int,src/main/savegame.c,36,4
+src/main/savegame.c,More,1,position,Point3D,src/main/savegame.c,40,12
+src/include/joystick.h,Joystick,1,@size,struct Joystick,src/main/optjoy.c,0,32
+src/include/joystick.h,Joystick,1,mask,int,src/main/optjoy.c,0,4
+src/include/joystick.h,Joystick,1,buttons,int,src/main/optjoy.c,4,4
+src/include/joystick.h,Joystick,1,axis,float [6],src/main/optjoy.c,8,24
+src/include/mouse.h,MouseStruct,1,@size,MouseStruct,src/main/optmouse.c,0,28
+src/include/mouse.h,MouseStruct,1,pointer_x,int,src/main/optmouse.c,0,4
+src/include/mouse.h,MouseStruct,1,pointer_y,int,src/main/optmouse.c,4,4
+src/include/mouse.h,MouseStruct,1,z,int,src/main/optmouse.c,8,4
+src/include/mouse.h,MouseStruct,1,keys,int,src/main/optmouse.c,12,4
+src/include/mouse.h,MouseStruct,1,mouse_dx,int,src/main/optmouse.c,16,4
+src/include/mouse.h,MouseStruct,1,mouse_dy,int,src/main/optmouse.c,20,4
+src/include/mouse.h,MouseStruct,1,rz,int,src/main/optmouse.c,24,4
+src/include/mouse.h,MouseStruct,1,delta,int [3],src/main/optmouse.c,16,12
+src/include/control_data.h,KeyInput,1,@size,KeyInput,src/main/optperf.c,0,124
+src/include/control_data.h,KeyInput,1,values,int [31],src/main/optperf.c,0,124
+src/include/control_data.h,KeyInput,1,left,int,src/main/optperf.c,0,4
+src/include/control_data.h,KeyInput,1,right,int,src/main/optperf.c,4,4
+src/include/control_data.h,KeyInput,1,up,int,src/main/optperf.c,8,4
+src/include/control_data.h,KeyInput,1,down,int,src/main/optperf.c,12,4
+src/include/control_data.h,KeyInput,1,jump,int,src/main/optperf.c,16,4
+src/include/control_data.h,KeyInput,1,side,int,src/main/optperf.c,20,4
+src/include/control_data.h,KeyInput,1,fire,int,src/main/optperf.c,24,4
+src/include/control_data.h,KeyInput,1,sniper,int,src/main/optperf.c,28,4
+src/include/control_data.h,KeyInput,1,turbo,int,src/main/optperf.c,32,4
+src/include/control_data.h,KeyInput,1,sturbo,int,src/main/optperf.c,36,4
+src/include/control_data.h,KeyInput,1,lookup,int,src/main/optperf.c,40,4
+src/include/control_data.h,KeyInput,1,lookdown,int,src/main/optperf.c,44,4
+src/include/control_data.h,KeyInput,1,zoomin,int,src/main/optperf.c,48,4
+src/include/control_data.h,KeyInput,1,zoomout,int,src/main/optperf.c,52,4
+src/include/control_data.h,KeyInput,1,zoomin1,int,src/main/optperf.c,56,4
+src/include/control_data.h,KeyInput,1,zoomout1,int,src/main/optperf.c,60,4
+src/include/control_data.h,KeyInput,1,item1,int,src/main/optperf.c,64,4
+src/include/control_data.h,KeyInput,1,item2,int,src/main/optperf.c,68,4
+src/include/control_data.h,KeyInput,1,item3,int,src/main/optperf.c,72,4
+src/include/control_data.h,KeyInput,1,item4,int,src/main/optperf.c,76,4
+src/include/control_data.h,KeyInput,1,item5,int,src/main/optperf.c,80,4
+src/include/control_data.h,KeyInput,1,item6,int,src/main/optperf.c,84,4
+src/include/control_data.h,KeyInput,1,item7,int,src/main/optperf.c,88,4
+src/include/control_data.h,KeyInput,1,item8,int,src/main/optperf.c,92,4
+src/include/control_data.h,KeyInput,1,item9,int,src/main/optperf.c,96,4
+src/include/control_data.h,KeyInput,1,item0,int,src/main/optperf.c,100,4
+src/include/control_data.h,KeyInput,1,itemnext,int,src/main/optperf.c,104,4
+src/include/control_data.h,KeyInput,1,itemprev,int,src/main/optperf.c,108,4
+src/include/control_data.h,KeyInput,1,itemuse,int,src/main/optperf.c,112,4
+src/include/control_data.h,KeyInput,1,sidestepleft,int,src/main/optperf.c,116,4
+src/include/control_data.h,KeyInput,1,sidestepright,int,src/main/optperf.c,120,4
+src/include/control_data.h,ControlData,1,@size,ControlData,src/main/optperf.c,0,208
+src/include/control_data.h,ControlData,1,sniper_turn_accel,float,src/main/optperf.c,0,4
+src/include/control_data.h,ControlData,1,sniper_turn_max,float,src/main/optperf.c,4,4
+src/include/control_data.h,ControlData,1,sniper_pitch_accel,float,src/main/optperf.c,8,4
+src/include/control_data.h,ControlData,1,sniper_pitch_max,float,src/main/optperf.c,12,4
+src/include/control_data.h,ControlData,1,sniper_zoomin_accel,float,src/main/optperf.c,16,4
+src/include/control_data.h,ControlData,1,sniper_zoomin_max,float,src/main/optperf.c,20,4
+src/include/control_data.h,ControlData,1,sidestep_accel,float,src/main/optperf.c,24,4
+src/include/control_data.h,ControlData,1,sidestep_max,float,src/main/optperf.c,28,4
+src/include/control_data.h,ControlData,1,turn_accel,float,src/main/optperf.c,32,4
+src/include/control_data.h,ControlData,1,turn_max,float,src/main/optperf.c,36,4
+src/include/control_data.h,ControlData,1,move_accel,float,src/main/optperf.c,40,4
+src/include/control_data.h,ControlData,1,move_max,float,src/main/optperf.c,44,4
+src/include/control_data.h,ControlData,1,slide_rot_speed,float,src/main/optperf.c,48,4
+src/include/control_data.h,ControlData,1,slide_go_speed,float,src/main/optperf.c,52,4
+src/include/control_data.h,ControlData,1,droid_turn_accel,float,src/main/optperf.c,56,4
+src/include/control_data.h,ControlData,1,droid_turn_max,float,src/main/optperf.c,60,4
+src/include/control_data.h,ControlData,1,droid_move_accel,float,src/main/optperf.c,64,4
+src/include/control_data.h,ControlData,1,droid_move_max,float,src/main/optperf.c,68,4
+src/include/control_data.h,ControlData,1,snow_turn_speed,float,src/main/optperf.c,72,4
+src/include/control_data.h,ControlData,1,snow_move_speed,float,src/main/optperf.c,76,4
+src/include/control_data.h,ControlData,1,bomber_x_accel,float,src/main/optperf.c,80,4
+src/include/control_data.h,ControlData,1,bomber_x_max,float,src/main/optperf.c,84,4
+src/include/control_data.h,ControlData,1,bomber_y_accel,float,src/main/optperf.c,88,4
+src/include/control_data.h,ControlData,1,bomber_y_max,float,src/main/optperf.c,92,4
+src/include/control_data.h,ControlData,1,endlev_lr,float,src/main/optperf.c,96,4
+src/include/control_data.h,ControlData,1,endlev_ud,float,src/main/optperf.c,100,4
+src/include/control_data.h,ControlData,1,fall_x_accel,float,src/main/optperf.c,104,4
+src/include/control_data.h,ControlData,1,fall_x_max,float,src/main/optperf.c,108,4
+src/include/control_data.h,ControlData,1,fall_y_accel,float,src/main/optperf.c,112,4
+src/include/control_data.h,ControlData,1,fall_y_max,float,src/main/optperf.c,116,4
+src/include/control_data.h,ControlData,1,stream_x_accel,float,src/main/optperf.c,120,4
+src/include/control_data.h,ControlData,1,stream_y_accel,float,src/main/optperf.c,124,4
+src/include/control_data.h,ControlData,1,want_zoom,int,src/main/optperf.c,128,4
+src/include/control_data.h,ControlData,1,mouse4turn,int,src/main/optperf.c,132,4
+src/include/control_data.h,ControlData,1,jump,int,src/main/optperf.c,136,4
+src/include/control_data.h,ControlData,1,sniper,int,src/main/optperf.c,140,4
+src/include/control_data.h,ControlData,1,fire,int,src/main/optperf.c,144,4
+src/include/control_data.h,ControlData,1,itemuse,int,src/main/optperf.c,148,4
+src/include/control_data.h,ControlData,1,itemnext,int,src/main/optperf.c,152,4
+src/include/control_data.h,ControlData,1,itemprev,int,src/main/optperf.c,156,4
+src/include/control_data.h,ControlData,1,lookup,int,src/main/optperf.c,160,4
+src/include/control_data.h,ControlData,1,lookdown,int,src/main/optperf.c,164,4
+src/include/control_data.h,ControlData,1,item1,int,src/main/optperf.c,168,4
+src/include/control_data.h,ControlData,1,item2,int,src/main/optperf.c,172,4
+src/include/control_data.h,ControlData,1,item3,int,src/main/optperf.c,176,4
+src/include/control_data.h,ControlData,1,item4,int,src/main/optperf.c,180,4
+src/include/control_data.h,ControlData,1,item5,int,src/main/optperf.c,184,4
+src/include/control_data.h,ControlData,1,item6,int,src/main/optperf.c,188,4
+src/include/control_data.h,ControlData,1,item7,int,src/main/optperf.c,192,4
+src/include/control_data.h,ControlData,1,item8,int,src/main/optperf.c,196,4
+src/include/control_data.h,ControlData,1,item9,int,src/main/optperf.c,200,4
+src/include/control_data.h,ControlData,1,item0,int,src/main/optperf.c,204,4
+src/include/ddraw_pc.h,DrawGUID,default,@size,DrawGUID,src/main/optperf.c,0,16
+src/include/ddraw_pc.h,DrawGUID,default,part1,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DrawGUID,default,part2,unsigned short,src/main/optperf.c,4,2
+src/include/ddraw_pc.h,DrawGUID,default,part3,unsigned short,src/main/optperf.c,6,2
+src/include/ddraw_pc.h,DrawGUID,default,part4,unsigned char [8],src/main/optperf.c,8,8
+src/include/ddraw_pc.h,DrawCaps,1,@size,DrawCaps,src/main/optperf.c,0,316
+src/include/ddraw_pc.h,DrawCaps,1,dwSize,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DrawCaps,1,dwCaps,DWORD,src/main/optperf.c,4,4
+src/include/ddraw_pc.h,DrawCaps,1,before_video_memory,DWORD [13],src/main/optperf.c,8,52
+src/include/ddraw_pc.h,DrawCaps,1,dwVidMemTotal,DWORD,src/main/optperf.c,60,4
+src/include/ddraw_pc.h,DrawCaps,1,dwVidMemFree,DWORD,src/main/optperf.c,64,4
+src/include/ddraw_pc.h,DrawCaps,1,remaining_caps,DWORD [62],src/main/optperf.c,68,248
+src/include/ddraw_pc.h,DirectDrawVtbl,default,@size,DirectDrawVtbl,src/main/optperf.c,0,88
+src/include/ddraw_pc.h,DirectDrawVtbl,default,QueryInterface,"HRESULT (WINAPI *)(DirectDraw *, const DrawGUID *, void **)",src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,AddRef,DWORD (WINAPI *)(DirectDraw *),src/main/optperf.c,4,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,Release,DWORD (WINAPI *)(DirectDraw *),src/main/optperf.c,8,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,before_create_surface,void (WINAPI *[3])(void),src/main/optperf.c,12,12
+src/include/ddraw_pc.h,DirectDrawVtbl,default,CreateSurface,"HRESULT (WINAPI *)(DirectDraw *, SurfaceDesc *, Surface **, void *)",src/main/optperf.c,24,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,before_flip_to_gdi,void (WINAPI *[3])(void),src/main/optperf.c,28,12
+src/include/ddraw_pc.h,DirectDrawVtbl,default,FlipToGDISurface,HRESULT (WINAPI *)(DirectDraw *),src/main/optperf.c,40,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,GetCaps,"HRESULT (WINAPI *)(DirectDraw *, DrawCaps *, DrawCaps *)",src/main/optperf.c,44,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,before_set_cooperative_level,void (WINAPI *[8])(void),src/main/optperf.c,48,32
+src/include/ddraw_pc.h,DirectDrawVtbl,default,SetCooperativeLevel,"HRESULT (WINAPI *)(DirectDraw *, HWND, DWORD)",src/main/optperf.c,80,4
+src/include/ddraw_pc.h,DirectDrawVtbl,default,SetDisplayMode,"HRESULT (WINAPI *)(DirectDraw *, DWORD, DWORD, DWORD)",src/main/optperf.c,84,4
+src/include/ddraw_pc.h,DirectDraw2Vtbl,default,@size,DirectDraw2Vtbl,src/main/optperf.c,0,12
+src/include/ddraw_pc.h,DirectDraw2Vtbl,default,before_release,void (WINAPI *[2])(void),src/main/optperf.c,0,8
+src/include/ddraw_pc.h,DirectDraw2Vtbl,default,Release,DWORD (WINAPI *)(DirectDraw2 *),src/main/optperf.c,8,4
+src/include/ddraw_pc.h,DrawPaletteVtbl,default,@size,DrawPaletteVtbl,src/main/optperf.c,0,12
+src/include/ddraw_pc.h,DrawPaletteVtbl,default,before_release,void (WINAPI *[2])(void),src/main/optperf.c,0,8
+src/include/ddraw_pc.h,DrawPaletteVtbl,default,Release,DWORD (WINAPI *)(DrawPalette *),src/main/optperf.c,8,4
+src/include/ddraw_pc.h,DirectDraw,default,@size,struct DirectDraw,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DirectDraw,default,lpVtbl,const DirectDrawVtbl *,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DirectDraw2,default,@size,struct DirectDraw2,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DirectDraw2,default,lpVtbl,const DirectDraw2Vtbl *,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DrawPalette,default,@size,struct DrawPalette,src/main/optperf.c,0,4
+src/include/ddraw_pc.h,DrawPalette,default,lpVtbl,const DrawPaletteVtbl *,src/main/optperf.c,0,4
+src/include/ddraw_surface.h,ColorKey,default,@size,ColorKey,src/main/optperf.c,0,8
+src/include/ddraw_surface.h,ColorKey,default,low,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_surface.h,ColorKey,default,high,DWORD,src/main/optperf.c,4,4
+src/include/ddraw_surface.h,SurfaceCaps,default,@size,SurfaceCaps,src/main/optperf.c,0,4
+src/include/ddraw_surface.h,SurfaceCaps,default,caps,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_surface.h,BltFx,default,@size,BltFx,src/main/optperf.c,0,100
+src/include/ddraw_surface.h,BltFx,default,size,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_surface.h,BltFx,default,effects,DWORD,src/main/optperf.c,4,4
+src/include/ddraw_surface.h,BltFx,default,rop,DWORD,src/main/optperf.c,8,4
+src/include/ddraw_surface.h,BltFx,default,dd_rop,DWORD,src/main/optperf.c,12,4
+src/include/ddraw_surface.h,BltFx,default,rotation,DWORD,src/main/optperf.c,16,4
+src/include/ddraw_surface.h,BltFx,default,z_op,DWORD,src/main/optperf.c,20,4
+src/include/ddraw_surface.h,BltFx,default,z_low,DWORD,src/main/optperf.c,24,4
+src/include/ddraw_surface.h,BltFx,default,z_high,DWORD,src/main/optperf.c,28,4
+src/include/ddraw_surface.h,BltFx,default,z_base,DWORD,src/main/optperf.c,32,4
+src/include/ddraw_surface.h,BltFx,default,z_dest_bits,DWORD,src/main/optperf.c,36,4
+src/include/ddraw_surface.h,BltFx,default,z_dest,DWORD,src/main/optperf.c,40,4
+src/include/ddraw_surface.h,BltFx,default,z_src_bits,DWORD,src/main/optperf.c,44,4
+src/include/ddraw_surface.h,BltFx,default,z_src,DWORD,src/main/optperf.c,48,4
+src/include/ddraw_surface.h,BltFx,default,alpha_edge_bits,DWORD,src/main/optperf.c,52,4
+src/include/ddraw_surface.h,BltFx,default,alpha_edge,DWORD,src/main/optperf.c,56,4
+src/include/ddraw_surface.h,BltFx,default,reserved,DWORD,src/main/optperf.c,60,4
+src/include/ddraw_surface.h,BltFx,default,alpha_dest_bits,DWORD,src/main/optperf.c,64,4
+src/include/ddraw_surface.h,BltFx,default,alpha_dest,DWORD,src/main/optperf.c,68,4
+src/include/ddraw_surface.h,BltFx,default,alpha_src_bits,DWORD,src/main/optperf.c,72,4
+src/include/ddraw_surface.h,BltFx,default,alpha_src,DWORD,src/main/optperf.c,76,4
+src/include/ddraw_surface.h,BltFx,default,fill_color,DWORD,src/main/optperf.c,80,4
+src/include/ddraw_surface.h,BltFx,default,dest_key,ColorKey,src/main/optperf.c,84,8
+src/include/ddraw_surface.h,BltFx,default,src_key,ColorKey,src/main/optperf.c,92,8
+src/include/ddraw_surface.h,SurfaceVtbl,default,@size,SurfaceVtbl,src/main/optperf.c,0,132
+src/include/ddraw_surface.h,SurfaceVtbl,default,before_release,void (WINAPI *[2])(void),src/main/optperf.c,0,8
+src/include/ddraw_surface.h,SurfaceVtbl,default,Release,DWORD (WINAPI *)(Surface *),src/main/optperf.c,8,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,before_blt,void (WINAPI *[2])(void),src/main/optperf.c,12,8
+src/include/ddraw_surface.h,SurfaceVtbl,default,Blt,"HRESULT (WINAPI *)(Surface *, RECT *, Surface *, RECT *, DWORD, BltFx *)",src/main/optperf.c,20,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,before_flip,void (WINAPI *[5])(void),src/main/optperf.c,24,20
+src/include/ddraw_surface.h,SurfaceVtbl,default,Flip,"HRESULT (WINAPI *)(Surface *, Surface *, DWORD)",src/main/optperf.c,44,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,GetAttachedSurface,"HRESULT (WINAPI *)(Surface *, SurfaceCaps *, Surface **)",src/main/optperf.c,48,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,before_pixel_format,void (WINAPI *[8])(void),src/main/optperf.c,52,32
+src/include/ddraw_surface.h,SurfaceVtbl,default,GetPixelFormat,"HRESULT (WINAPI *)(Surface *, PixelFormat *)",src/main/optperf.c,84,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,before_is_lost,void (WINAPI *[2])(void),src/main/optperf.c,88,8
+src/include/ddraw_surface.h,SurfaceVtbl,default,IsLost,HRESULT (WINAPI *)(Surface *),src/main/optperf.c,96,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,Lock,"HRESULT (WINAPI *)(Surface *, RECT *, SurfaceDesc *, DWORD, void *)",src/main/optperf.c,100,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,release_dc,void (WINAPI *)(void),src/main/optperf.c,104,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,Restore,HRESULT (WINAPI *)(Surface *),src/main/optperf.c,108,4
+src/include/ddraw_surface.h,SurfaceVtbl,default,before_unlock,void (WINAPI *[4])(void),src/main/optperf.c,112,16
+src/include/ddraw_surface.h,SurfaceVtbl,default,Unlock,"HRESULT (WINAPI *)(Surface *, void *)",src/main/optperf.c,128,4
+src/include/ddraw_surface.h,Surface,default,@size,struct Surface,src/main/optperf.c,0,4
+src/include/ddraw_surface.h,Surface,default,lpVtbl,const SurfaceVtbl *,src/main/optperf.c,0,4
+src/include/ddraw_types.h,PixelFormat,default,@size,PixelFormat,src/main/optperf.c,0,32
+src/include/ddraw_types.h,PixelFormat,default,size,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_types.h,PixelFormat,default,flags,DWORD,src/main/optperf.c,4,4
+src/include/ddraw_types.h,PixelFormat,default,four_cc,DWORD,src/main/optperf.c,8,4
+src/include/ddraw_types.h,PixelFormat,default,bits,DWORD,src/main/optperf.c,12,4
+src/include/ddraw_types.h,PixelFormat,default,red_mask,DWORD,src/main/optperf.c,16,4
+src/include/ddraw_types.h,PixelFormat,default,green_mask,DWORD,src/main/optperf.c,20,4
+src/include/ddraw_types.h,PixelFormat,default,blue_mask,DWORD,src/main/optperf.c,24,4
+src/include/ddraw_types.h,PixelFormat,default,alpha_mask,DWORD,src/main/optperf.c,28,4
+src/include/ddraw_types.h,SurfaceDesc,default,@size,SurfaceDesc,src/main/optperf.c,0,108
+src/include/ddraw_types.h,SurfaceDesc,default,size,DWORD,src/main/optperf.c,0,4
+src/include/ddraw_types.h,SurfaceDesc,default,flags,DWORD,src/main/optperf.c,4,4
+src/include/ddraw_types.h,SurfaceDesc,default,height,DWORD,src/main/optperf.c,8,4
+src/include/ddraw_types.h,SurfaceDesc,default,width,DWORD,src/main/optperf.c,12,4
+src/include/ddraw_types.h,SurfaceDesc,default,pitch,long,src/main/optperf.c,16,4
+src/include/ddraw_types.h,SurfaceDesc,default,back_buffers,DWORD,src/main/optperf.c,20,4
+src/include/ddraw_types.h,SurfaceDesc,default,mipmaps,DWORD,src/main/optperf.c,24,4
+src/include/ddraw_types.h,SurfaceDesc,default,alpha_bits,DWORD,src/main/optperf.c,28,4
+src/include/ddraw_types.h,SurfaceDesc,default,reserved,DWORD,src/main/optperf.c,32,4
+src/include/ddraw_types.h,SurfaceDesc,default,pixels,void *,src/main/optperf.c,36,4
+src/include/ddraw_types.h,SurfaceDesc,default,color_keys,DWORD [8],src/main/optperf.c,40,32
+src/include/ddraw_types.h,SurfaceDesc,default,pixel_format,PixelFormat,src/main/optperf.c,72,32
+src/include/ddraw_types.h,SurfaceDesc,default,caps,DWORD,src/main/optperf.c,104,4
+src/include/keys.h,KeyInfo,1,@size,KeyInfo,src/main/optperf.c,0,228
+src/include/keys.h,KeyInfo,1,values,int [KEY_COUNT],src/main/optperf.c,0,228
+src/include/keys.h,KeyInfo,1,left1,int,src/main/optperf.c,0,4
+src/include/keys.h,KeyInfo,1,right1,int,src/main/optperf.c,4,4
+src/include/keys.h,KeyInfo,1,up1,int,src/main/optperf.c,8,4
+src/include/keys.h,KeyInfo,1,down1,int,src/main/optperf.c,12,4
+src/include/keys.h,KeyInfo,1,left,int,src/main/optperf.c,16,4
+src/include/keys.h,KeyInfo,1,right,int,src/main/optperf.c,20,4
+src/include/keys.h,KeyInfo,1,up,int,src/main/optperf.c,24,4
+src/include/keys.h,KeyInfo,1,down,int,src/main/optperf.c,28,4
+src/include/keys.h,KeyInfo,1,escape_key,int,src/main/optperf.c,32,4
+src/include/keys.h,KeyInfo,1,enter1,int,src/main/optperf.c,36,4
+src/include/keys.h,KeyInfo,1,enter,int,src/main/optperf.c,40,4
+src/include/keys.h,KeyInfo,1,skip_key,int,src/main/optperf.c,44,4
+src/include/keys.h,KeyInfo,1,dkey1,int,src/main/optperf.c,48,4
+src/include/keys.h,KeyInfo,1,debug_key1,int,src/main/optperf.c,52,4
+src/include/keys.h,KeyInfo,1,gkey1,int,src/main/optperf.c,56,4
+src/include/keys.h,KeyInfo,1,jkey1,int,src/main/optperf.c,60,4
+src/include/keys.h,KeyInfo,1,aposkey1,int,src/main/optperf.c,64,4
+src/include/keys.h,KeyInfo,1,nokey1,int,src/main/optperf.c,68,4
+src/include/keys.h,KeyInfo,1,pause_key,int,src/main/optperf.c,72,4
+src/include/keys.h,KeyInfo,1,qkey,int,src/main/optperf.c,76,4
+src/include/keys.h,KeyInfo,1,skey1,int,src/main/optperf.c,80,4
+src/include/keys.h,KeyInfo,1,tkey1,int,src/main/optperf.c,84,4
+src/include/keys.h,KeyInfo,1,wkey,int,src/main/optperf.c,88,4
+src/include/keys.h,KeyInfo,1,yeskey1,int,src/main/optperf.c,92,4
+src/include/keys.h,KeyInfo,1,eqkey1,int,src/main/optperf.c,96,4
+src/include/keys.h,KeyInfo,1,pageup,int,src/main/optperf.c,100,4
+src/include/keys.h,KeyInfo,1,pagedown,int,src/main/optperf.c,104,4
+src/include/keys.h,KeyInfo,1,home,int,src/main/optperf.c,108,4
+src/include/keys.h,KeyInfo,1,end,int,src/main/optperf.c,112,4
+src/include/keys.h,KeyInfo,1,ins,int,src/main/optperf.c,116,4
+src/include/keys.h,KeyInfo,1,del,int,src/main/optperf.c,120,4
+src/include/keys.h,KeyInfo,1,tab,int,src/main/optperf.c,124,4
+src/include/keys.h,KeyInfo,1,bslash1,int,src/main/optperf.c,128,4
+src/include/keys.h,KeyInfo,1,help_key,int,src/main/optperf.c,132,4
+src/include/keys.h,KeyInfo,1,save_key,int,src/main/optperf.c,136,4
+src/include/keys.h,KeyInfo,1,load_key,int,src/main/optperf.c,140,4
+src/include/keys.h,KeyInfo,1,f4,int,src/main/optperf.c,144,4
+src/include/keys.h,KeyInfo,1,f5,int,src/main/optperf.c,148,4
+src/include/keys.h,KeyInfo,1,f6,int,src/main/optperf.c,152,4
+src/include/keys.h,KeyInfo,1,f7,int,src/main/optperf.c,156,4
+src/include/keys.h,KeyInfo,1,f8,int,src/main/optperf.c,160,4
+src/include/keys.h,KeyInfo,1,f9,int,src/main/optperf.c,164,4
+src/include/keys.h,KeyInfo,1,abort_key,int,src/main/optperf.c,168,4
+src/include/keys.h,KeyInfo,1,brightness_key,int,src/main/optperf.c,172,4
+src/include/keys.h,KeyInfo,1,options_key,int,src/main/optperf.c,176,4
+src/include/keys.h,KeyInfo,1,numlck,int,src/main/optperf.c,180,4
+src/include/keys.h,KeyInfo,1,kp7,int,src/main/optperf.c,184,4
+src/include/keys.h,KeyInfo,1,sqbl,int,src/main/optperf.c,188,4
+src/include/keys.h,KeyInfo,1,sqbr,int,src/main/optperf.c,192,4
+src/include/keys.h,KeyInfo,1,bkey1,int,src/main/optperf.c,196,4
+src/include/keys.h,KeyInfo,1,shift,int,src/main/optperf.c,200,4
+src/include/keys.h,KeyInfo,1,ctrl,int,src/main/optperf.c,204,4
+src/include/keys.h,KeyInfo,1,alt,int,src/main/optperf.c,208,4
+src/include/keys.h,KeyInfo,1,shift_click,int,src/main/optperf.c,212,4
+src/include/keys.h,KeyInfo,1,ctrl_click,int,src/main/optperf.c,216,4
+src/include/keys.h,KeyInfo,1,alt_click,int,src/main/optperf.c,220,4
+src/include/keys.h,KeyInfo,1,pause_button,int,src/main/optperf.c,224,4
+src/include/keys.h,KeyState,1,@size,KeyState,src/main/optperf.c,0,32
+src/include/keys.h,KeyState,1,pressed,unsigned long [4],src/main/optperf.c,0,16
+src/include/keys.h,KeyState,1,down,unsigned long [4],src/main/optperf.c,16,16
+src/include/win_api.h,POINT,default,@size,POINT,src/main/optperf.c,0,8
+src/include/win_api.h,POINT,default,x,long,src/main/optperf.c,0,4
+src/include/win_api.h,POINT,default,y,long,src/main/optperf.c,4,4
+src/include/win_api.h,RECT,default,@size,RECT,src/main/optperf.c,0,16
+src/include/win_api.h,RECT,default,left,long,src/main/optperf.c,0,4
+src/include/win_api.h,RECT,default,top,long,src/main/optperf.c,4,4
+src/include/win_api.h,RECT,default,right,long,src/main/optperf.c,8,4
+src/include/win_api.h,RECT,default,bottom,long,src/main/optperf.c,12,4
+src/include/win_api.h,MSG,default,@size,MSG,src/main/optperf.c,0,28
+src/include/win_api.h,MSG,default,hwnd,HWND,src/main/optperf.c,0,4
+src/include/win_api.h,MSG,default,message,unsigned,src/main/optperf.c,4,4
+src/include/win_api.h,MSG,default,wParam,unsigned,src/main/optperf.c,8,4
+src/include/win_api.h,MSG,default,lParam,long,src/main/optperf.c,12,4
+src/include/win_api.h,MSG,default,time,DWORD,src/main/optperf.c,16,4
+src/include/win_api.h,MSG,default,pt,POINT,src/main/optperf.c,20,8
+src/main/gf_text.c,Glyph,1,@size,Glyph,src/main/gf_text.c,0,4
+src/main/gf_text.c,Glyph,1,above,signed char,src/main/gf_text.c,0,1
+src/main/gf_text.c,Glyph,1,below,signed char,src/main/gf_text.c,1,1
+src/main/gf_text.c,Glyph,1,width,unsigned char,src/main/gf_text.c,2,1
+src/main/gf_text.c,Glyph,1,pixels,unsigned char [1],src/main/gf_text.c,3,1
+src/include/flic.h,Movie,1,@size,struct Movie,src/main/finish.c,0,1112
+src/include/flic.h,Movie,1,fp,FILE *,src/main/finish.c,0,4
+src/include/flic.h,Movie,1,filename,char [260],src/main/finish.c,4,260
+src/include/flic.h,Movie,1,readptr,byte *,src/main/finish.c,264,4
+src/include/flic.h,Movie,1,writeptr,byte *,src/main/finish.c,268,4
+src/include/flic.h,Movie,1,loadlengthleft,int,src/main/finish.c,272,4
+src/include/flic.h,Movie,1,length,int,src/main/finish.c,276,4
+src/include/flic.h,Movie,1,nframes,unsigned,src/main/finish.c,280,4
+src/include/flic.h,Movie,1,width,unsigned,src/main/finish.c,284,4
+src/include/flic.h,Movie,1,height,unsigned,src/main/finish.c,288,4
+src/include/flic.h,Movie,1,defspeed,unsigned,src/main/finish.c,292,4
+src/include/flic.h,Movie,1,curframe,unsigned,src/main/finish.c,296,4
+src/include/flic.h,Movie,1,speed,unsigned,src/main/finish.c,300,4
+src/include/flic.h,Movie,1,f1offset,unsigned,src/main/finish.c,304,4
+src/include/flic.h,Movie,1,f2offset,unsigned,src/main/finish.c,308,4
+src/include/flic.h,Movie,1,flags,unsigned,src/main/finish.c,312,4
+src/include/flic.h,Movie,1,pixels,byte *,src/main/finish.c,316,4
+src/include/flic.h,Movie,1,pitch,int,src/main/finish.c,320,4
+src/include/flic.h,Movie,1,palette,byte [768],src/main/finish.c,324,768
+src/include/flic.h,Movie,1,Palette256Handler,FLICFN,src/main/finish.c,1092,4
+src/include/flic.h,Movie,1,Palette64Handler,FLICFN,src/main/finish.c,1096,4
+src/include/flic.h,Movie,1,DeltaFLCHandler,FLICFN,src/main/finish.c,1100,4
+src/include/flic.h,Movie,1,ByteRunHandler,FLICFN,src/main/finish.c,1104,4
+src/include/flic.h,Movie,1,FLICopyHandler,FLICFN,src/main/finish.c,1108,4
+src/main/finish.c,SurfaceDesc,default,@size,SurfaceDesc,src/main/finish.c,0,108
+src/main/finish.c,SurfaceDesc,default,dwSize,DWORD,src/main/finish.c,0,4
+src/main/finish.c,SurfaceDesc,default,dwFlags,DWORD,src/main/finish.c,4,4
+src/main/finish.c,SurfaceDesc,default,dwHeight,DWORD,src/main/finish.c,8,4
+src/main/finish.c,SurfaceDesc,default,dwWidth,DWORD,src/main/finish.c,12,4
+src/main/finish.c,SurfaceDesc,default,lPitch,long,src/main/finish.c,16,4
+src/main/finish.c,SurfaceDesc,default,dwBackBufferCount,DWORD,src/main/finish.c,20,4
+src/main/finish.c,SurfaceDesc,default,dwMipMapCount,DWORD,src/main/finish.c,24,4
+src/main/finish.c,SurfaceDesc,default,dwAlphaBitDepth,DWORD,src/main/finish.c,28,4
+src/main/finish.c,SurfaceDesc,default,dwReserved,DWORD,src/main/finish.c,32,4
+src/main/finish.c,SurfaceDesc,default,lpSurface,void *,src/main/finish.c,36,4
+src/main/finish.c,SurfaceDesc,default,colorKeys,DWORD [8],src/main/finish.c,40,32
+src/main/finish.c,SurfaceDesc,default,pixelFormat,DWORD [8],src/main/finish.c,72,32
+src/main/finish.c,SurfaceDesc,default,caps,DWORD,src/main/finish.c,104,4
+src/main/finish.c,SurfaceOps,default,@size,SurfaceOps,src/main/finish.c,0,132
+src/main/finish.c,SurfaceOps,default,methods,void *[25],src/main/finish.c,0,100
+src/main/finish.c,SurfaceOps,default,Lock,"long (WINAPI *)(Surface *, RECT *, SurfaceDesc *, DWORD, void *)",src/main/finish.c,100,4
+src/main/finish.c,SurfaceOps,default,otherMethods,void *[6],src/main/finish.c,104,24
+src/main/finish.c,SurfaceOps,default,Unlock,"long (WINAPI *)(Surface *, void *)",src/main/finish.c,128,4
+src/main/finish.c,Surface,default,@size,struct Surface,src/main/finish.c,0,4
+src/main/finish.c,Surface,default,lpVtbl,SurfaceOps *,src/main/finish.c,0,4
+src/include/motion.h,AlienMotion,1,@size,AlienMotion,src/main/stats.c,0,80
+src/include/motion.h,AlienMotion,1,pos,Point3D,src/main/stats.c,0,12
+src/include/motion.h,AlienMotion,1,origin,Point3D,src/main/stats.c,12,12
+src/include/motion.h,AlienMotion,1,vel,Point3D,src/main/stats.c,24,12
+src/include/motion.h,AlienMotion,1,speed,float,src/main/stats.c,36,4
+src/include/motion.h,AlienMotion,1,maxspeed,float,src/main/stats.c,40,4
+src/include/motion.h,AlienMotion,1,accel,float,src/main/stats.c,44,4
+src/include/motion.h,AlienMotion,1,decel,float,src/main/stats.c,48,4
+src/include/motion.h,AlienMotion,1,ainertia,float,src/main/stats.c,52,4
+src/include/motion.h,AlienMotion,1,ginertia,float,src/main/stats.c,56,4
+src/include/motion.h,AlienMotion,1,vpn,float,src/main/stats.c,60,4
+src/include/motion.h,AlienMotion,1,last_vpn,float,src/main/stats.c,64,4
+src/include/motion.h,AlienMotion,1,tilt,float,src/main/stats.c,68,4
+src/include/motion.h,AlienMotion,1,scale,float,src/main/stats.c,72,4
+src/include/motion.h,AlienMotion,1,flooroff,float,src/main/stats.c,76,4
+src/include/motion.h,AlienTransform,1,@size,AlienTransform,src/main/stats.c,0,106
+src/include/motion.h,AlienTransform,1,tform,float [12],src/main/stats.c,0,48
+src/include/motion.h,AlienTransform,1,rmat,float [12],src/main/stats.c,48,48
+src/include/motion.h,AlienTransform,1,frameno,float,src/main/stats.c,96,4
+src/include/motion.h,AlienTransform,1,framespd,float,src/main/stats.c,100,4
+src/include/motion.h,AlienTransform,1,iframeno,short,src/main/stats.c,104,2
+src/main/col_lut.c,Colour,1,@size,Colour,src/main/col_lut.c,0,4
+src/main/col_lut.c,Colour,1,r,byte,src/main/col_lut.c,0,1
+src/main/col_lut.c,Colour,1,g,byte,src/main/col_lut.c,1,1
+src/main/col_lut.c,Colour,1,b,byte,src/main/col_lut.c,2,1
+src/main/col_lut.c,Colour,1,flags,byte,src/main/col_lut.c,3,1
+src/main/col_lut.c,ColourNode,1,@size,ColourNode,src/main/col_lut.c,0,40
+src/main/col_lut.c,ColourNode,1,r,byte,src/main/col_lut.c,0,1
+src/main/col_lut.c,ColourNode,1,g,byte,src/main/col_lut.c,1,1
+src/main/col_lut.c,ColourNode,1,b,byte,src/main/col_lut.c,2,1
+src/main/col_lut.c,ColourNode,1,depth,byte,src/main/col_lut.c,3,1
+src/main/col_lut.c,ColourNode,1,index,int,src/main/col_lut.c,4,4
+src/main/col_lut.c,ColourNode,1,child,struct ColourNode *[8],src/main/col_lut.c,8,32
+src/main/col_lut.c,ColourTree,1,@size,ColourTree,src/main/col_lut.c,0,1064
+src/main/col_lut.c,ColourTree,1,root,ColourNode,src/main/col_lut.c,0,40
+src/main/col_lut.c,ColourTree,1,palette,Colour [256],src/main/col_lut.c,40,1024
+src/include/alien_views.h,AlienKind,1,@size,AlienKind,src/main/muse5.c,0,4
+src/include/alien_views.h,AlienKind,1,atype,unsigned short,src/main/muse5.c,0,2
+src/include/alien_views.h,AlienKind,1,alive,byte,src/main/muse5.c,2,1
+src/include/alien_views.h,AlienKind,1,dummy,byte,src/main/muse5.c,3,1
+src/include/alien_views.h,ScreenBounds,1,@size,ScreenBounds,src/main/muse5.c,0,24
+src/include/alien_views.h,ScreenBounds,1,minsx,int,src/main/muse5.c,0,4
+src/include/alien_views.h,ScreenBounds,1,minsy,int,src/main/muse5.c,4,4
+src/include/alien_views.h,ScreenBounds,1,maxsx,int,src/main/muse5.c,8,4
+src/include/alien_views.h,ScreenBounds,1,maxsy,int,src/main/muse5.c,12,4
+src/include/alien_views.h,ScreenBounds,1,minz,float,src/main/muse5.c,16,4
+src/include/alien_views.h,ScreenBounds,1,maxz,float,src/main/muse5.c,20,4
+src/include/alien_views.h,AlienContact,1,@size,AlienContact,src/main/muse5.c,0,48
+src/include/alien_views.h,AlienContact,1,lastpos,Point3D,src/main/muse5.c,0,12
+src/include/alien_views.h,AlienContact,1,moved,Point3D,src/main/muse5.c,12,12
+src/include/alien_views.h,AlienContact,1,bbox,BoundBox,src/main/muse5.c,24,24
+src/include/alien_views.h,PickupState,1,@size,PickupState,src/main/muse5.c,0,12
+src/include/alien_views.h,PickupState,1,cowTarget,Point3D *,src/main/muse5.c,0,4
+src/include/alien_views.h,PickupState,1,cowTime,float,src/main/muse5.c,4,4
+src/include/alien_views.h,PickupState,1,pickupType,int,src/main/muse5.c,8,4
+src/main/muse5.c,BspObject,1,@size,BspObject,src/main/muse5.c,0,48
+src/main/muse5.c,BspObject,1,next,struct bsp_object *,src/main/muse5.c,0,4
+src/main/muse5.c,BspObject,1,func,void (*)(struct bsp_object *),src/main/muse5.c,4,4
+src/main/muse5.c,BspObject,1,avgz,float,src/main/muse5.c,8,4
+src/main/muse5.c,BspObject,1,flags,int,src/main/muse5.c,12,4
+src/main/muse5.c,BspObject,1,bbox,BoundBox,src/main/muse5.c,16,24
+src/main/muse5.c,BspObject,1,id,void *,src/main/muse5.c,40,4
+src/main/muse5.c,BspObject,1,partflags,int,src/main/muse5.c,44,4
+src/include/platform_input.h,PropertyHeader,default,@size,PropertyHeader,src/share/window.c,0,16
+src/include/platform_input.h,PropertyHeader,default,size,DWORD,src/share/window.c,0,4
+src/include/platform_input.h,PropertyHeader,default,header_size,DWORD,src/share/window.c,4,4
+src/include/platform_input.h,PropertyHeader,default,object,DWORD,src/share/window.c,8,4
+src/include/platform_input.h,PropertyHeader,default,how,DWORD,src/share/window.c,12,4
+src/include/platform_input.h,PropertyDword,default,@size,PropertyDword,src/share/window.c,0,20
+src/include/platform_input.h,PropertyDword,default,header,PropertyHeader,src/share/window.c,0,16
+src/include/platform_input.h,PropertyDword,default,value,DWORD,src/share/window.c,16,4
+src/include/platform_input.h,DeviceEvent,default,@size,DeviceEvent,src/share/window.c,0,16
+src/include/platform_input.h,DeviceEvent,default,offset,DWORD,src/share/window.c,0,4
+src/include/platform_input.h,DeviceEvent,default,data,DWORD,src/share/window.c,4,4
+src/include/platform_input.h,DeviceEvent,default,time,DWORD,src/share/window.c,8,4
+src/include/platform_input.h,DeviceEvent,default,sequence,DWORD,src/share/window.c,12,4
+src/include/platform_input.h,DirectInputMethods,default,@size,DirectInputMethods,src/share/window.c,0,16
+src/include/platform_input.h,DirectInputMethods,default,QueryInterface,"LONG (__stdcall *)(DirectInput *, const GUID *, void **)",src/share/window.c,0,4
+src/include/platform_input.h,DirectInputMethods,default,AddRef,DWORD (__stdcall *)(DirectInput *),src/share/window.c,4,4
+src/include/platform_input.h,DirectInputMethods,default,Release,DWORD (__stdcall *)(DirectInput *),src/share/window.c,8,4
+src/include/platform_input.h,DirectInputMethods,default,CreateDevice,"LONG (__stdcall *)(DirectInput *, const GUID *, DirectInputDevice **, void *)",src/share/window.c,12,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,@size,DirectInputDeviceMethods,src/share/window.c,0,56
+src/include/platform_input.h,DirectInputDeviceMethods,default,QueryInterface,"LONG (__stdcall *)(DirectInputDevice *, const GUID *, void **)",src/share/window.c,0,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,AddRef,DWORD (__stdcall *)(DirectInputDevice *),src/share/window.c,4,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,Release,DWORD (__stdcall *)(DirectInputDevice *),src/share/window.c,8,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,GetCapabilities,"LONG (__stdcall *)(DirectInputDevice *, void *)",src/share/window.c,12,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,EnumObjects,"LONG (__stdcall *)(DirectInputDevice *, void *, void *, DWORD)",src/share/window.c,16,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,GetProperty,"LONG (__stdcall *)(DirectInputDevice *, const GUID *, PropertyHeader *)",src/share/window.c,20,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,SetProperty,"LONG (__stdcall *)(DirectInputDevice *, const GUID *, const PropertyHeader *)",src/share/window.c,24,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,Acquire,LONG (__stdcall *)(DirectInputDevice *),src/share/window.c,28,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,Unacquire,LONG (__stdcall *)(DirectInputDevice *),src/share/window.c,32,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,GetDeviceState,"LONG (__stdcall *)(DirectInputDevice *, DWORD, void *)",src/share/window.c,36,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,GetDeviceData,"LONG (__stdcall *)(DirectInputDevice *, DWORD, DeviceEvent *, DWORD *, DWORD)",src/share/window.c,40,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,SetDataFormat,"LONG (__stdcall *)(DirectInputDevice *, const DataFormat *)",src/share/window.c,44,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,SetEventNotification,"LONG (__stdcall *)(DirectInputDevice *, void *)",src/share/window.c,48,4
+src/include/platform_input.h,DirectInputDeviceMethods,default,SetCooperativeLevel,"LONG (__stdcall *)(DirectInputDevice *, HWND, DWORD)",src/share/window.c,52,4
+src/include/platform_input.h,DirectInput,default,@size,struct DirectInput,src/share/window.c,0,4
+src/include/platform_input.h,DirectInput,default,vt,const DirectInputMethods *,src/share/window.c,0,4
+src/include/platform_input.h,DirectInputDevice,default,@size,struct DirectInputDevice,src/share/window.c,0,4
+src/include/platform_input.h,DirectInputDevice,default,vt,const DirectInputDeviceMethods *,src/share/window.c,0,4
+src/include/win32_abi.h,GUID,default,@size,GUID,src/share/window.c,0,16
+src/include/win32_abi.h,GUID,default,Data1,DWORD,src/share/window.c,0,4
+src/include/win32_abi.h,GUID,default,Data2,unsigned short,src/share/window.c,4,2
+src/include/win32_abi.h,GUID,default,Data3,unsigned short,src/share/window.c,6,2
+src/include/win32_abi.h,GUID,default,Data4,unsigned char [8],src/share/window.c,8,8
+src/include/win32_abi.h,PAINTSTRUCT,default,@size,PAINTSTRUCT,src/share/window.c,0,64
+src/include/win32_abi.h,PAINTSTRUCT,default,hdc,HDC,src/share/window.c,0,4
+src/include/win32_abi.h,PAINTSTRUCT,default,fErase,BOOL,src/share/window.c,4,4
+src/include/win32_abi.h,PAINTSTRUCT,default,rcPaint,RECT,src/share/window.c,8,16
+src/include/win32_abi.h,PAINTSTRUCT,default,fRestore,BOOL,src/share/window.c,24,4
+src/include/win32_abi.h,PAINTSTRUCT,default,fIncUpdate,BOOL,src/share/window.c,28,4
+src/include/win32_abi.h,PAINTSTRUCT,default,rgbReserved,unsigned char [32],src/share/window.c,32,32
+src/include/win32_abi.h,WNDCLASSA,default,@size,WNDCLASSA,src/share/window.c,0,40
+src/include/win32_abi.h,WNDCLASSA,default,style,UINT,src/share/window.c,0,4
+src/include/win32_abi.h,WNDCLASSA,default,lpfnWndProc,WNDPROC,src/share/window.c,4,4
+src/include/win32_abi.h,WNDCLASSA,default,cbClsExtra,int,src/share/window.c,8,4
+src/include/win32_abi.h,WNDCLASSA,default,cbWndExtra,int,src/share/window.c,12,4
+src/include/win32_abi.h,WNDCLASSA,default,hInstance,HINSTANCE,src/share/window.c,16,4
+src/include/win32_abi.h,WNDCLASSA,default,hIcon,HICON,src/share/window.c,20,4
+src/include/win32_abi.h,WNDCLASSA,default,hCursor,HCURSOR,src/share/window.c,24,4
+src/include/win32_abi.h,WNDCLASSA,default,hbrBackground,HBRUSH,src/share/window.c,28,4
+src/include/win32_abi.h,WNDCLASSA,default,lpszMenuName,const char *,src/share/window.c,32,4
+src/include/win32_abi.h,WNDCLASSA,default,lpszClassName,const char *,src/share/window.c,36,4
+src/share/wininput.c,JoyCaps,default,@size,JoyCaps,src/share/wininput.c,0,404
+src/share/wininput.c,JoyCaps,default,manufacturer,unsigned short,src/share/wininput.c,0,2
+src/share/wininput.c,JoyCaps,default,product,unsigned short,src/share/wininput.c,2,2
+src/share/wininput.c,JoyCaps,default,name,char [32],src/share/wininput.c,4,32
+src/share/wininput.c,JoyCaps,default,xmin,unsigned,src/share/wininput.c,36,4
+src/share/wininput.c,JoyCaps,default,xmax,unsigned,src/share/wininput.c,40,4
+src/share/wininput.c,JoyCaps,default,ymin,unsigned,src/share/wininput.c,44,4
+src/share/wininput.c,JoyCaps,default,ymax,unsigned,src/share/wininput.c,48,4
+src/share/wininput.c,JoyCaps,default,zmin,unsigned,src/share/wininput.c,52,4
+src/share/wininput.c,JoyCaps,default,zmax,unsigned,src/share/wininput.c,56,4
+src/share/wininput.c,JoyCaps,default,buttons,unsigned,src/share/wininput.c,60,4
+src/share/wininput.c,JoyCaps,default,period_min,unsigned,src/share/wininput.c,64,4
+src/share/wininput.c,JoyCaps,default,period_max,unsigned,src/share/wininput.c,68,4
+src/share/wininput.c,JoyCaps,default,rmin,unsigned,src/share/wininput.c,72,4
+src/share/wininput.c,JoyCaps,default,rmax,unsigned,src/share/wininput.c,76,4
+src/share/wininput.c,JoyCaps,default,umin,unsigned,src/share/wininput.c,80,4
+src/share/wininput.c,JoyCaps,default,umax,unsigned,src/share/wininput.c,84,4
+src/share/wininput.c,JoyCaps,default,vmin,unsigned,src/share/wininput.c,88,4
+src/share/wininput.c,JoyCaps,default,vmax,unsigned,src/share/wininput.c,92,4
+src/share/wininput.c,JoyCaps,default,caps,unsigned,src/share/wininput.c,96,4
+src/share/wininput.c,JoyCaps,default,max_axes,unsigned,src/share/wininput.c,100,4
+src/share/wininput.c,JoyCaps,default,axes,unsigned,src/share/wininput.c,104,4
+src/share/wininput.c,JoyCaps,default,max_buttons,unsigned,src/share/wininput.c,108,4
+src/share/wininput.c,JoyCaps,default,registry_key,char [32],src/share/wininput.c,112,32
+src/share/wininput.c,JoyCaps,default,oem_vxd,char [260],src/share/wininput.c,144,260
+src/share/wininput.c,JoyInfo,default,@size,JoyInfo,src/share/wininput.c,0,52
+src/share/wininput.c,JoyInfo,default,size,DWORD,src/share/wininput.c,0,4
+src/share/wininput.c,JoyInfo,default,flags,DWORD,src/share/wininput.c,4,4
+src/share/wininput.c,JoyInfo,default,x,DWORD,src/share/wininput.c,8,4
+src/share/wininput.c,JoyInfo,default,y,DWORD,src/share/wininput.c,12,4
+src/share/wininput.c,JoyInfo,default,z,DWORD,src/share/wininput.c,16,4
+src/share/wininput.c,JoyInfo,default,r,DWORD,src/share/wininput.c,20,4
+src/share/wininput.c,JoyInfo,default,u,DWORD,src/share/wininput.c,24,4
+src/share/wininput.c,JoyInfo,default,v,DWORD,src/share/wininput.c,28,4
+src/share/wininput.c,JoyInfo,default,buttons,DWORD,src/share/wininput.c,32,4
+src/share/wininput.c,JoyInfo,default,button,DWORD,src/share/wininput.c,36,4
+src/share/wininput.c,JoyInfo,default,pov,DWORD,src/share/wininput.c,40,4
+src/share/wininput.c,JoyInfo,default,reserved,DWORD [2],src/share/wininput.c,44,8
+src/share/wininput.c,MouseState,default,@size,MouseState,src/share/wininput.c,0,16
+src/share/wininput.c,MouseState,default,x,LONG,src/share/wininput.c,0,4
+src/share/wininput.c,MouseState,default,y,LONG,src/share/wininput.c,4,4
+src/share/wininput.c,MouseState,default,wheel,LONG,src/share/wininput.c,8,4
+src/share/wininput.c,MouseState,default,buttons,unsigned char [4],src/share/wininput.c,12,4
+src/include/optd3d_types.h,TestColor,1,@size,TestColor,src/d3d/optd3d.c,0,4
+src/include/optd3d_types.h,TestColor,1,blue,byte,src/d3d/optd3d.c,0,1
+src/include/optd3d_types.h,TestColor,1,green,byte,src/d3d/optd3d.c,1,1
+src/include/optd3d_types.h,TestColor,1,red,byte,src/d3d/optd3d.c,2,1
+src/include/optd3d_types.h,TestColor,1,alpha,byte,src/d3d/optd3d.c,3,1
+src/include/render_texture.h,BlitEffects,default,@size,BlitEffects,src/d3d/gfxtback.c,0,100
+src/include/render_texture.h,BlitEffects,default,size,DWORD,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,BlitEffects,default,effects,DWORD,src/d3d/gfxtback.c,4,4
+src/include/render_texture.h,BlitEffects,default,rop,DWORD,src/d3d/gfxtback.c,8,4
+src/include/render_texture.h,BlitEffects,default,dd_rop,DWORD,src/d3d/gfxtback.c,12,4
+src/include/render_texture.h,BlitEffects,default,rotation,DWORD,src/d3d/gfxtback.c,16,4
+src/include/render_texture.h,BlitEffects,default,z_op,DWORD,src/d3d/gfxtback.c,20,4
+src/include/render_texture.h,BlitEffects,default,z_low,DWORD,src/d3d/gfxtback.c,24,4
+src/include/render_texture.h,BlitEffects,default,z_high,DWORD,src/d3d/gfxtback.c,28,4
+src/include/render_texture.h,BlitEffects,default,z_base,DWORD,src/d3d/gfxtback.c,32,4
+src/include/render_texture.h,BlitEffects,default,z_dest_bits,DWORD,src/d3d/gfxtback.c,36,4
+src/include/render_texture.h,BlitEffects,default,z_dest,DWORD,src/d3d/gfxtback.c,40,4
+src/include/render_texture.h,BlitEffects,default,z_src_bits,DWORD,src/d3d/gfxtback.c,44,4
+src/include/render_texture.h,BlitEffects,default,z_src,DWORD,src/d3d/gfxtback.c,48,4
+src/include/render_texture.h,BlitEffects,default,alpha_edge_bits,DWORD,src/d3d/gfxtback.c,52,4
+src/include/render_texture.h,BlitEffects,default,alpha_edge,DWORD,src/d3d/gfxtback.c,56,4
+src/include/render_texture.h,BlitEffects,default,reserved,DWORD,src/d3d/gfxtback.c,60,4
+src/include/render_texture.h,BlitEffects,default,alpha_dest_bits,DWORD,src/d3d/gfxtback.c,64,4
+src/include/render_texture.h,BlitEffects,default,alpha_dest,DWORD,src/d3d/gfxtback.c,68,4
+src/include/render_texture.h,BlitEffects,default,alpha_src_bits,DWORD,src/d3d/gfxtback.c,72,4
+src/include/render_texture.h,BlitEffects,default,alpha_src,DWORD,src/d3d/gfxtback.c,76,4
+src/include/render_texture.h,BlitEffects,default,fill,DWORD,src/d3d/gfxtback.c,80,4
+src/include/render_texture.h,BlitEffects,default,dest_low,DWORD,src/d3d/gfxtback.c,84,4
+src/include/render_texture.h,BlitEffects,default,dest_high,DWORD,src/d3d/gfxtback.c,88,4
+src/include/render_texture.h,BlitEffects,default,src_low,DWORD,src/d3d/gfxtback.c,92,4
+src/include/render_texture.h,BlitEffects,default,src_high,DWORD,src/d3d/gfxtback.c,96,4
+src/include/render_texture.h,RenderGuid,default,@size,RenderGuid,src/d3d/gfxtback.c,0,16
+src/include/render_texture.h,RenderGuid,default,first,unsigned long,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderGuid,default,second,unsigned short,src/d3d/gfxtback.c,4,2
+src/include/render_texture.h,RenderGuid,default,third,unsigned short,src/d3d/gfxtback.c,6,2
+src/include/render_texture.h,RenderGuid,default,tail,byte [8],src/d3d/gfxtback.c,8,8
+src/include/render_texture.h,RenderSurfaceMethods,default,@size,RenderSurfaceMethods,src/d3d/gfxtback.c,0,132
+src/include/render_texture.h,RenderSurfaceMethods,default,QueryInterface,"long (WINAPI *)(RenderSurface *, const RenderGuid *, void **)",src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderSurfaceMethods,default,AddRef,UnusedMethod,src/d3d/gfxtback.c,4,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Release,unsigned long (WINAPI *)(RenderSurface *),src/d3d/gfxtback.c,8,4
+src/include/render_texture.h,RenderSurfaceMethods,default,AddAttachedSurface,UnusedMethod,src/d3d/gfxtback.c,12,4
+src/include/render_texture.h,RenderSurfaceMethods,default,AddOverlayDirtyRect,UnusedMethod,src/d3d/gfxtback.c,16,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Blt,"long (WINAPI *)(RenderSurface *, RECT *, RenderSurface *, RECT *, DWORD, BlitEffects *)",src/d3d/gfxtback.c,20,4
+src/include/render_texture.h,RenderSurfaceMethods,default,BltBatch,UnusedMethod,src/d3d/gfxtback.c,24,4
+src/include/render_texture.h,RenderSurfaceMethods,default,BltFast,UnusedMethod,src/d3d/gfxtback.c,28,4
+src/include/render_texture.h,RenderSurfaceMethods,default,DeleteAttachedSurface,UnusedMethod,src/d3d/gfxtback.c,32,4
+src/include/render_texture.h,RenderSurfaceMethods,default,EnumAttachedSurfaces,UnusedMethod,src/d3d/gfxtback.c,36,4
+src/include/render_texture.h,RenderSurfaceMethods,default,EnumOverlayZOrders,UnusedMethod,src/d3d/gfxtback.c,40,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Flip,UnusedMethod,src/d3d/gfxtback.c,44,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetAttachedSurface,UnusedMethod,src/d3d/gfxtback.c,48,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetBltStatus,UnusedMethod,src/d3d/gfxtback.c,52,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetCaps,UnusedMethod,src/d3d/gfxtback.c,56,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetClipper,UnusedMethod,src/d3d/gfxtback.c,60,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetColorKey,UnusedMethod,src/d3d/gfxtback.c,64,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetDC,UnusedMethod,src/d3d/gfxtback.c,68,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetFlipStatus,UnusedMethod,src/d3d/gfxtback.c,72,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetOverlayPosition,UnusedMethod,src/d3d/gfxtback.c,76,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetPalette,UnusedMethod,src/d3d/gfxtback.c,80,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetPixelFormat,UnusedMethod,src/d3d/gfxtback.c,84,4
+src/include/render_texture.h,RenderSurfaceMethods,default,GetSurfaceDesc,UnusedMethod,src/d3d/gfxtback.c,88,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Initialize,UnusedMethod,src/d3d/gfxtback.c,92,4
+src/include/render_texture.h,RenderSurfaceMethods,default,IsLost,UnusedMethod,src/d3d/gfxtback.c,96,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Lock,"long (WINAPI *)(RenderSurface *, RECT *, SurfaceDesc *, DWORD, void *)",src/d3d/gfxtback.c,100,4
+src/include/render_texture.h,RenderSurfaceMethods,default,ReleaseDC,UnusedMethod,src/d3d/gfxtback.c,104,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Restore,UnusedMethod,src/d3d/gfxtback.c,108,4
+src/include/render_texture.h,RenderSurfaceMethods,default,SetClipper,UnusedMethod,src/d3d/gfxtback.c,112,4
+src/include/render_texture.h,RenderSurfaceMethods,default,SetColorKey,"long (WINAPI *)(RenderSurface *, DWORD, void *)",src/d3d/gfxtback.c,116,4
+src/include/render_texture.h,RenderSurfaceMethods,default,SetOverlayPosition,UnusedMethod,src/d3d/gfxtback.c,120,4
+src/include/render_texture.h,RenderSurfaceMethods,default,SetPalette,"long (WINAPI *)(RenderSurface *, RenderPalette *)",src/d3d/gfxtback.c,124,4
+src/include/render_texture.h,RenderSurfaceMethods,default,Unlock,"long (WINAPI *)(RenderSurface *, void *)",src/d3d/gfxtback.c,128,4
+src/include/render_texture.h,RenderSurface,default,@size,struct RenderSurface,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderSurface,default,methods,const RenderSurfaceMethods *,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderDDrawMethods,default,@size,RenderDDrawMethods,src/d3d/gfxtback.c,0,96
+src/include/render_texture.h,RenderDDrawMethods,default,QueryInterface,UnusedMethod,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderDDrawMethods,default,AddRef,UnusedMethod,src/d3d/gfxtback.c,4,4
+src/include/render_texture.h,RenderDDrawMethods,default,Release,UnusedMethod,src/d3d/gfxtback.c,8,4
+src/include/render_texture.h,RenderDDrawMethods,default,Compact,UnusedMethod,src/d3d/gfxtback.c,12,4
+src/include/render_texture.h,RenderDDrawMethods,default,CreateClipper,UnusedMethod,src/d3d/gfxtback.c,16,4
+src/include/render_texture.h,RenderDDrawMethods,default,CreatePalette,"long (WINAPI *)(RenderDDraw *, DWORD, void *, RenderPalette **, void *)",src/d3d/gfxtback.c,20,4
+src/include/render_texture.h,RenderDDrawMethods,default,CreateSurface,"long (WINAPI *)(RenderDDraw *, SurfaceDesc *, RenderSurface **, void *)",src/d3d/gfxtback.c,24,4
+src/include/render_texture.h,RenderDDrawMethods,default,DuplicateSurface,UnusedMethod,src/d3d/gfxtback.c,28,4
+src/include/render_texture.h,RenderDDrawMethods,default,EnumDisplayModes,UnusedMethod,src/d3d/gfxtback.c,32,4
+src/include/render_texture.h,RenderDDrawMethods,default,EnumSurfaces,UnusedMethod,src/d3d/gfxtback.c,36,4
+src/include/render_texture.h,RenderDDrawMethods,default,FlipToGDISurface,UnusedMethod,src/d3d/gfxtback.c,40,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetCaps,UnusedMethod,src/d3d/gfxtback.c,44,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetDisplayMode,UnusedMethod,src/d3d/gfxtback.c,48,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetFourCCCodes,UnusedMethod,src/d3d/gfxtback.c,52,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetGDISurface,UnusedMethod,src/d3d/gfxtback.c,56,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetMonitorFrequency,UnusedMethod,src/d3d/gfxtback.c,60,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetScanLine,UnusedMethod,src/d3d/gfxtback.c,64,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetVerticalBlankStatus,UnusedMethod,src/d3d/gfxtback.c,68,4
+src/include/render_texture.h,RenderDDrawMethods,default,Initialize,UnusedMethod,src/d3d/gfxtback.c,72,4
+src/include/render_texture.h,RenderDDrawMethods,default,RestoreDisplayMode,UnusedMethod,src/d3d/gfxtback.c,76,4
+src/include/render_texture.h,RenderDDrawMethods,default,SetCooperativeLevel,UnusedMethod,src/d3d/gfxtback.c,80,4
+src/include/render_texture.h,RenderDDrawMethods,default,SetDisplayMode,UnusedMethod,src/d3d/gfxtback.c,84,4
+src/include/render_texture.h,RenderDDrawMethods,default,WaitForVerticalBlank,UnusedMethod,src/d3d/gfxtback.c,88,4
+src/include/render_texture.h,RenderDDrawMethods,default,GetAvailableVidMem,"long (WINAPI *)(RenderDDraw *, DWORD *, DWORD *, DWORD *)",src/d3d/gfxtback.c,92,4
+src/include/render_texture.h,RenderDDraw,default,@size,struct RenderDDraw,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderDDraw,default,methods,const RenderDDrawMethods *,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderTextureMethods,default,@size,RenderTextureMethods,src/d3d/gfxtback.c,0,32
+src/include/render_texture.h,RenderTextureMethods,default,QueryInterface,UnusedMethod,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderTextureMethods,default,AddRef,UnusedMethod,src/d3d/gfxtback.c,4,4
+src/include/render_texture.h,RenderTextureMethods,default,Release,unsigned long (WINAPI *)(RenderTexture *),src/d3d/gfxtback.c,8,4
+src/include/render_texture.h,RenderTextureMethods,default,Initialize,UnusedMethod,src/d3d/gfxtback.c,12,4
+src/include/render_texture.h,RenderTextureMethods,default,GetHandle,"long (WINAPI *)(RenderTexture *, void *, DWORD *)",src/d3d/gfxtback.c,16,4
+src/include/render_texture.h,RenderTextureMethods,default,PaletteChanged,UnusedMethod,src/d3d/gfxtback.c,20,4
+src/include/render_texture.h,RenderTextureMethods,default,Load,"long (WINAPI *)(RenderTexture *, RenderTexture *)",src/d3d/gfxtback.c,24,4
+src/include/render_texture.h,RenderTextureMethods,default,Unload,long (WINAPI *)(RenderTexture *),src/d3d/gfxtback.c,28,4
+src/include/render_texture.h,RenderTexture,default,@size,struct RenderTexture,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderTexture,default,methods,const RenderTextureMethods *,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderPaletteMethods,default,@size,RenderPaletteMethods,src/d3d/gfxtback.c,0,12
+src/include/render_texture.h,RenderPaletteMethods,default,QueryInterface,UnusedMethod,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderPaletteMethods,default,AddRef,UnusedMethod,src/d3d/gfxtback.c,4,4
+src/include/render_texture.h,RenderPaletteMethods,default,Release,unsigned long (WINAPI *)(RenderPalette *),src/d3d/gfxtback.c,8,4
+src/include/render_texture.h,RenderPalette,default,@size,struct RenderPalette,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,RenderPalette,default,methods,const RenderPaletteMethods *,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,TextureSlot,1,@size,TextureSlot,src/d3d/gfxtback.c,0,168
+src/include/render_texture.h,TextureSlot,1,next,struct TextureSlot *,src/d3d/gfxtback.c,0,4
+src/include/render_texture.h,TextureSlot,1,prev,struct TextureSlot *,src/d3d/gfxtback.c,4,4
+src/include/render_texture.h,TextureSlot,1,width,int,src/d3d/gfxtback.c,8,4
+src/include/render_texture.h,TextureSlot,1,height,int,src/d3d/gfxtback.c,12,4
+src/include/render_texture.h,TextureSlot,1,options,int,src/d3d/gfxtback.c,16,4
+src/include/render_texture.h,TextureSlot,1,stride,int,src/d3d/gfxtback.c,20,4
+src/include/render_texture.h,TextureSlot,1,pixels,const byte *,src/d3d/gfxtback.c,24,4
+src/include/render_texture.h,TextureSlot,1,palette,const byte *,src/d3d/gfxtback.c,28,4
+src/include/render_texture.h,TextureSlot,1,inv_width,float,src/d3d/gfxtback.c,32,4
+src/include/render_texture.h,TextureSlot,1,inv_height,float,src/d3d/gfxtback.c,36,4
+src/include/render_texture.h,TextureSlot,1,desc,SurfaceDesc,src/d3d/gfxtback.c,40,108
+src/include/render_texture.h,TextureSlot,1,handle,DWORD,src/d3d/gfxtback.c,148,4
+src/include/render_texture.h,TextureSlot,1,surface,RenderSurface *,src/d3d/gfxtback.c,152,4
+src/include/render_texture.h,TextureSlot,1,interface,RenderTexture *,src/d3d/gfxtback.c,156,4
+src/include/render_texture.h,TextureSlot,1,surface_palette,RenderPalette *,src/d3d/gfxtback.c,160,4
+src/include/render_texture.h,TextureSlot,1,loaded_frame,int,src/d3d/gfxtback.c,164,4
+src/include/d3d_execute.h,ExecuteData,default,@size,ExecuteData,src/d3d/d3d_execute.c,0,48
+src/include/d3d_execute.h,ExecuteData,default,size,unsigned long,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteData,default,vertex_offset,unsigned long,src/d3d/d3d_execute.c,4,4
+src/include/d3d_execute.h,ExecuteData,default,vertex_count,unsigned long,src/d3d/d3d_execute.c,8,4
+src/include/d3d_execute.h,ExecuteData,default,instruction_offset,unsigned long,src/d3d/d3d_execute.c,12,4
+src/include/d3d_execute.h,ExecuteData,default,instruction_length,unsigned long,src/d3d/d3d_execute.c,16,4
+src/include/d3d_execute.h,ExecuteData,default,hvertex_offset,unsigned long,src/d3d/d3d_execute.c,20,4
+src/include/d3d_execute.h,ExecuteData,default,status_flags,unsigned long,src/d3d/d3d_execute.c,24,4
+src/include/d3d_execute.h,ExecuteData,default,status,unsigned long,src/d3d/d3d_execute.c,28,4
+src/include/d3d_execute.h,ExecuteData,default,extent,long [4],src/d3d/d3d_execute.c,32,16
+src/include/d3d_execute.h,ExecuteBufferMethods,default,@size,ExecuteBufferMethods,src/d3d/d3d_execute.c,0,28
+src/include/d3d_execute.h,ExecuteBufferMethods,default,query_interface,void (__stdcall *)(void),src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteBufferMethods,default,add_ref,(__stdcall *)(void),src/d3d/d3d_execute.c,4,4
+src/include/d3d_execute.h,ExecuteBufferMethods,default,release,void (__stdcall *)(void),src/d3d/d3d_execute.c,8,4
+src/include/d3d_execute.h,ExecuteBufferMethods,default,initialize,(__stdcall *)(void),src/d3d/d3d_execute.c,12,4
+src/include/d3d_execute.h,ExecuteBufferMethods,default,lock,"long (__stdcall *)(ExecuteBuffer *, ExecuteBufferDesc *)",src/d3d/d3d_execute.c,16,4
+src/include/d3d_execute.h,ExecuteBufferMethods,default,unlock,long (__stdcall *)(ExecuteBuffer *),src/d3d/d3d_execute.c,20,4
+src/include/d3d_execute.h,ExecuteBufferMethods,default,set_execute_data,"long (__stdcall *)(ExecuteBuffer *, ExecuteData *)",src/d3d/d3d_execute.c,24,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,@size,ExecuteDeviceMethods,src/d3d/d3d_execute.c,0,36
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,query_interface,void (__stdcall *)(void),src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,add_ref,(__stdcall *)(void),src/d3d/d3d_execute.c,4,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,release,void (__stdcall *)(void),src/d3d/d3d_execute.c,8,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,initialize,(__stdcall *)(void),src/d3d/d3d_execute.c,12,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,get_caps,void (__stdcall *)(void),src/d3d/d3d_execute.c,16,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,swap_texture_handles,(__stdcall *)(void),src/d3d/d3d_execute.c,20,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,create_execute_buffer,void (__stdcall *)(void),src/d3d/d3d_execute.c,24,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,get_stats,(__stdcall *)(void),src/d3d/d3d_execute.c,28,4
+src/include/d3d_execute.h,ExecuteDeviceMethods,default,execute,"long (__stdcall *)(ExecuteDevice *, ExecuteBuffer *, ExecuteViewport *, unsigned long)",src/d3d/d3d_execute.c,32,4
+src/include/d3d_execute.h,ExecuteBuffer,default,@size,struct ExecuteBuffer,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteBuffer,default,methods,ExecuteBufferMethods *,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteDevice,default,@size,struct ExecuteDevice,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteDevice,default,methods,ExecuteDeviceMethods *,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteVertex,1,@size,ExecuteVertex,src/d3d/d3d_execute.c,0,32
+src/include/d3d_execute.h,ExecuteVertex,1,x,float,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteVertex,1,y,float,src/d3d/d3d_execute.c,4,4
+src/include/d3d_execute.h,ExecuteVertex,1,z,float,src/d3d/d3d_execute.c,8,4
+src/include/d3d_execute.h,ExecuteVertex,1,rhw,float,src/d3d/d3d_execute.c,12,4
+src/include/d3d_execute.h,ExecuteVertex,1,diffuse,unsigned long,src/d3d/d3d_execute.c,16,4
+src/include/d3d_execute.h,ExecuteVertex,1,specular,unsigned long,src/d3d/d3d_execute.c,20,4
+src/include/d3d_execute.h,ExecuteVertex,1,u,float,src/d3d/d3d_execute.c,24,4
+src/include/d3d_execute.h,ExecuteVertex,1,v,float,src/d3d/d3d_execute.c,28,4
+src/include/d3d_execute.h,ExecuteInstruction,1,@size,ExecuteInstruction,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteInstruction,1,opcode,byte,src/d3d/d3d_execute.c,0,1
+src/include/d3d_execute.h,ExecuteInstruction,1,size,byte,src/d3d/d3d_execute.c,1,1
+src/include/d3d_execute.h,ExecuteInstruction,1,count,unsigned short,src/d3d/d3d_execute.c,2,2
+src/include/d3d_execute.h,ExecuteProcessVertices,1,@size,ExecuteProcessVertices,src/d3d/d3d_execute.c,0,16
+src/include/d3d_execute.h,ExecuteProcessVertices,1,flags,unsigned long,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteProcessVertices,1,start,unsigned short,src/d3d/d3d_execute.c,4,2
+src/include/d3d_execute.h,ExecuteProcessVertices,1,dest,unsigned short,src/d3d/d3d_execute.c,6,2
+src/include/d3d_execute.h,ExecuteProcessVertices,1,count,unsigned long,src/d3d/d3d_execute.c,8,4
+src/include/d3d_execute.h,ExecuteProcessVertices,1,reserved,unsigned long,src/d3d/d3d_execute.c,12,4
+src/include/d3d_execute.h,ExecuteTriangle,1,@size,ExecuteTriangle,src/d3d/d3d_execute.c,0,8
+src/include/d3d_execute.h,ExecuteTriangle,1,v1,unsigned short,src/d3d/d3d_execute.c,0,2
+src/include/d3d_execute.h,ExecuteTriangle,1,v2,unsigned short,src/d3d/d3d_execute.c,2,2
+src/include/d3d_execute.h,ExecuteTriangle,1,v3,unsigned short,src/d3d/d3d_execute.c,4,2
+src/include/d3d_execute.h,ExecuteTriangle,1,flags,unsigned short,src/d3d/d3d_execute.c,6,2
+src/include/d3d_execute.h,ExecuteLine,1,@size,ExecuteLine,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,ExecuteLine,1,v1,unsigned short,src/d3d/d3d_execute.c,0,2
+src/include/d3d_execute.h,ExecuteLine,1,v2,unsigned short,src/d3d/d3d_execute.c,2,2
+src/include/d3d_execute.h,ExecuteState,1,@size,ExecuteState,src/d3d/d3d_execute.c,0,8
+src/include/d3d_execute.h,ExecuteState,1,state,byte,src/d3d/d3d_execute.c,0,1
+src/include/d3d_execute.h,ExecuteState,1,state_high,byte [3],src/d3d/d3d_execute.c,1,3
+src/include/d3d_execute.h,ExecuteState,1,value,unsigned long,src/d3d/d3d_execute.c,4,4
+src/include/d3d_execute.h,Batch,1,@size,struct Batch,src/d3d/d3d_execute.c,0,72
+src/include/d3d_execute.h,Batch,1,buffer,ExecuteBuffer *,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,Batch,1,desc,ExecuteBufferDesc,src/d3d/d3d_execute.c,4,20
+src/include/d3d_execute.h,Batch,1,next_vertex,ExecuteVertex *,src/d3d/d3d_execute.c,24,4
+src/include/d3d_execute.h,Batch,1,vertices,ExecuteVertex *,src/d3d/d3d_execute.c,28,4
+src/include/d3d_execute.h,Batch,1,instructions,byte *,src/d3d/d3d_execute.c,32,4
+src/include/d3d_execute.h,Batch,1,next_instruction,byte *,src/d3d/d3d_execute.c,36,4
+src/include/d3d_execute.h,Batch,1,triangles,ExecuteInstruction *,src/d3d/d3d_execute.c,40,4
+src/include/d3d_execute.h,Batch,1,lines,ExecuteInstruction *,src/d3d/d3d_execute.c,44,4
+src/include/d3d_execute.h,Batch,1,points,ExecuteInstruction *,src/d3d/d3d_execute.c,48,4
+src/include/d3d_execute.h,Batch,1,process_vertices,ExecuteProcessVertices *,src/d3d/d3d_execute.c,52,4
+src/include/d3d_execute.h,Batch,1,vertex_count,int,src/d3d/d3d_execute.c,56,4
+src/include/d3d_execute.h,Batch,1,line_count,int,src/d3d/d3d_execute.c,60,4
+src/include/d3d_execute.h,Batch,1,point_count,int,src/d3d/d3d_execute.c,64,4
+src/include/d3d_execute.h,Batch,1,locked,int,src/d3d/d3d_execute.c,68,4
+src/include/d3d_execute.h,TextureLink,1,@size,TextureLink,src/d3d/d3d_execute.c,0,8
+src/include/d3d_execute.h,TextureLink,1,next,Texture *,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,TextureLink,1,prev,Texture *,src/d3d/d3d_execute.c,4,4
+src/include/d3d_execute.h,Texture,1,@size,struct Texture,src/d3d/d3d_execute.c,0,168
+src/include/d3d_execute.h,Texture,1,link,TextureLink,src/d3d/d3d_execute.c,0,8
+src/include/d3d_execute.h,Texture,1,unknown_08,byte [8],src/d3d/d3d_execute.c,8,8
+src/include/d3d_execute.h,Texture,1,flags,unsigned,src/d3d/d3d_execute.c,16,4
+src/include/d3d_execute.h,Texture,1,unknown_14,byte [12],src/d3d/d3d_execute.c,20,12
+src/include/d3d_execute.h,Texture,1,scale_u,float,src/d3d/d3d_execute.c,32,4
+src/include/d3d_execute.h,Texture,1,scale_v,float,src/d3d/d3d_execute.c,36,4
+src/include/d3d_execute.h,Texture,1,unknown_28,byte [108],src/d3d/d3d_execute.c,40,108
+src/include/d3d_execute.h,Texture,1,handle,unsigned long,src/d3d/d3d_execute.c,148,4
+src/include/d3d_execute.h,Texture,1,unknown_98,byte [12],src/d3d/d3d_execute.c,152,12
+src/include/d3d_execute.h,Texture,1,last_frame,unsigned int,src/d3d/d3d_execute.c,164,4
+src/include/d3d_execute.h,RenderColor,1,@size,RenderColor,src/d3d/d3d_execute.c,0,4
+src/include/d3d_execute.h,RenderColor,1,b,byte,src/d3d/d3d_execute.c,0,1
+src/include/d3d_execute.h,RenderColor,1,g,byte,src/d3d/d3d_execute.c,1,1
+src/include/d3d_execute.h,RenderColor,1,r,byte,src/d3d/d3d_execute.c,2,1
+src/include/d3d_execute.h,RenderColor,1,a,byte,src/d3d/d3d_execute.c,3,1
+src/include/execute_types.h,ExecuteBufferDesc,default,@size,ExecuteBufferDesc,src/d3d/d3d_execute.c,0,20
+src/include/execute_types.h,ExecuteBufferDesc,default,size,unsigned long,src/d3d/d3d_execute.c,0,4
+src/include/execute_types.h,ExecuteBufferDesc,default,flags,unsigned long,src/d3d/d3d_execute.c,4,4
+src/include/execute_types.h,ExecuteBufferDesc,default,caps,unsigned long,src/d3d/d3d_execute.c,8,4
+src/include/execute_types.h,ExecuteBufferDesc,default,buffer_size,unsigned long,src/d3d/d3d_execute.c,12,4
+src/include/execute_types.h,ExecuteBufferDesc,default,data,void *,src/d3d/d3d_execute.c,16,4
+src/include/tr_sounds.h,TraverseSounds,1,@size,TraverseSounds,src/main/tr_bull.c,0,152
+src/include/tr_sounds.h,TraverseSounds,1,sniper_shot_sample,ssam *,src/main/tr_bull.c,0,4
+src/include/tr_sounds.h,TraverseSounds,1,scope_in,ssam *,src/main/tr_bull.c,4,4
+src/include/tr_sounds.h,TraverseSounds,1,scope_out,ssam *,src/main/tr_bull.c,8,4
+src/include/tr_sounds.h,TraverseSounds,1,breath_sample,ssam *,src/main/tr_bull.c,12,4
+src/include/tr_sounds.h,TraverseSounds,1,chaingun_sample,ssam *,src/main/tr_bull.c,16,4
+src/include/tr_sounds.h,TraverseSounds,1,super_chaingun_sample,ssam *,src/main/tr_bull.c,20,4
+src/include/tr_sounds.h,TraverseSounds,1,rico1_sample,ssam *,src/main/tr_bull.c,24,4
+src/include/tr_sounds.h,TraverseSounds,1,rico2_sample,ssam *,src/main/tr_bull.c,28,4
+src/include/tr_sounds.h,TraverseSounds,1,rico3_sample,ssam *,src/main/tr_bull.c,32,4
+src/include/tr_sounds.h,TraverseSounds,1,alarm_sample,ssam *,src/main/tr_bull.c,36,4
+src/include/tr_sounds.h,TraverseSounds,1,alien_die_sample,ssam *,src/main/tr_bull.c,40,4
+src/include/tr_sounds.h,TraverseSounds,1,chute_start,ssam *,src/main/tr_bull.c,44,4
+src/include/tr_sounds.h,TraverseSounds,1,chute_stop,ssam *,src/main/tr_bull.c,48,4
+src/include/tr_sounds.h,TraverseSounds,1,chute_loop,ssam *,src/main/tr_bull.c,52,4
+src/include/tr_sounds.h,TraverseSounds,1,land_sound,ssam *,src/main/tr_bull.c,56,4
+src/include/tr_sounds.h,TraverseSounds,1,footstep1,ssam *,src/main/tr_bull.c,60,4
+src/include/tr_sounds.h,TraverseSounds,1,footstep2,ssam *,src/main/tr_bull.c,64,4
+src/include/tr_sounds.h,TraverseSounds,1,footstep3,ssam *,src/main/tr_bull.c,68,4
+src/include/tr_sounds.h,TraverseSounds,1,footstep4,ssam *,src/main/tr_bull.c,72,4
+src/include/tr_sounds.h,TraverseSounds,1,explosion_sound,ssam *,src/main/tr_bull.c,76,4
+src/include/tr_sounds.h,TraverseSounds,1,overlay_song_a,ssam *,src/main/tr_bull.c,80,4
+src/include/tr_sounds.h,TraverseSounds,1,overlay_song_b,ssam *,src/main/tr_bull.c,84,4
+src/include/tr_sounds.h,TraverseSounds,1,default_song_a,ssam *,src/main/tr_bull.c,88,4
+src/include/tr_sounds.h,TraverseSounds,1,default_song_b,ssam *,src/main/tr_bull.c,92,4
+src/include/tr_sounds.h,TraverseSounds,1,grunt_fire_sample,ssam *,src/main/tr_bull.c,96,4
+src/include/tr_sounds.h,TraverseSounds,1,health_sound,ssam *,src/main/tr_bull.c,100,4
+src/include/tr_sounds.h,TraverseSounds,1,droid_sound,ssam *,src/main/tr_bull.c,104,4
+src/include/tr_sounds.h,TraverseSounds,1,cow_sound,ssam *,src/main/tr_bull.c,108,4
+src/include/tr_sounds.h,TraverseSounds,1,reload_sample,ssam *,src/main/tr_bull.c,112,4
+src/include/tr_sounds.h,TraverseSounds,1,runner_sample,ssam *,src/main/tr_bull.c,116,4
+src/include/tr_sounds.h,TraverseSounds,1,fan_sample,ssam *,src/main/tr_bull.c,120,4
+src/include/tr_sounds.h,TraverseSounds,1,twister_sound,ssam *,src/main/tr_bull.c,124,4
+src/include/tr_sounds.h,TraverseSounds,1,airstrike_error_sound,ssam *,src/main/tr_bull.c,128,4
+src/include/tr_sounds.h,TraverseSounds,1,zoom_begin_sample,ssam *,src/main/tr_bull.c,132,4
+src/include/tr_sounds.h,TraverseSounds,1,sniper_lock_sample,ssam *,src/main/tr_bull.c,136,4
+src/include/tr_sounds.h,TraverseSounds,1,wmib_sound,ssam *,src/main/tr_bull.c,140,4
+src/include/tr_sounds.h,TraverseSounds,1,bone_sound,ssam *,src/main/tr_bull.c,144,4
+src/include/tr_sounds.h,TraverseSounds,1,pickup_sound,ssam *,src/main/tr_bull.c,148,4
+src/main/tr_bull.c,MortarPathSegment,1,@size,MortarPathSegment,src/main/tr_bull.c,0,40
+src/main/tr_bull.c,MortarPathSegment,1,length,int,src/main/tr_bull.c,0,4
+src/main/tr_bull.c,MortarPathSegment,1,path_data,char [36],src/main/tr_bull.c,4,36
+src/main/tr_bull.c,MortarPath,1,@size,MortarPath,src/main/tr_bull.c,0,44
+src/main/tr_bull.c,MortarPath,1,count,int,src/main/tr_bull.c,0,4
+src/main/tr_bull.c,MortarPath,1,segment,MortarPathSegment [1],src/main/tr_bull.c,4,40
+src/main/tr_bull.c,BulletAlienHit,1,@size,BulletAlienHit,src/main/tr_bull.c,0,28
+src/main/tr_bull.c,BulletAlienHit,1,pos,Point3D,src/main/tr_bull.c,0,12
+src/main/tr_bull.c,BulletAlienHit,1,part_copy,unsigned char,src/main/tr_bull.c,12,1
+src/main/tr_bull.c,BulletAlienHit,1,weapon,unsigned char,src/main/tr_bull.c,13,1
+src/main/tr_bull.c,BulletAlienHit,1,part,unsigned char,src/main/tr_bull.c,14,1
+src/main/tr_bull.c,BulletAlienHit,1,effect,unsigned char,src/main/tr_bull.c,15,1
+src/main/tr_bull.c,BulletAlienHit,1,triangle,int,src/main/tr_bull.c,16,4
+src/main/tr_bull.c,BulletAlienHit,1,yaw,float,src/main/tr_bull.c,20,4
+src/main/tr_bull.c,BulletAlienHit,1,pitch,float,src/main/tr_bull.c,24,4
+src/include/derivs.h,PosKey,1,@size,PosKey,src/main/tr_alien.c,0,64
+src/include/derivs.h,PosKey,1,frame,int,src/main/tr_alien.c,0,4
+src/include/derivs.h,PosKey,1,flag,int,src/main/tr_alien.c,4,4
+src/include/derivs.h,PosKey,1,cont,float,src/main/tr_alien.c,8,4
+src/include/derivs.h,PosKey,1,tens,float,src/main/tr_alien.c,12,4
+src/include/derivs.h,PosKey,1,bias,float,src/main/tr_alien.c,16,4
+src/include/derivs.h,PosKey,1,easeto,float,src/main/tr_alien.c,20,4
+src/include/derivs.h,PosKey,1,easefrom,float,src/main/tr_alien.c,24,4
+src/include/derivs.h,PosKey,1,pos,float [3],src/main/tr_alien.c,28,12
+src/include/derivs.h,PosKey,1,ds,float [3],src/main/tr_alien.c,40,12
+src/include/derivs.h,PosKey,1,dd,float [3],src/main/tr_alien.c,52,12
+src/main/tr_alien.c,AAPiece,1,@size,AAPiece,src/main/tr_alien.c,0,32
+src/main/tr_alien.c,AAPiece,1,name,char [12],src/main/tr_alien.c,0,12
+src/main/tr_alien.c,AAPiece,1,nverts,int,src/main/tr_alien.c,12,4
+src/main/tr_alien.c,AAPiece,1,ascale,float,src/main/tr_alien.c,16,4
+src/main/tr_alien.c,AAPiece,1,firstframe,Point3D [1],src/main/tr_alien.c,20,12
+src/main/tr_alien.c,AAPieceTF,1,@size,AAPieceTF,src/main/tr_alien.c,0,34
+src/main/tr_alien.c,AAPieceTF,1,name,char [12],src/main/tr_alien.c,0,12
+src/main/tr_alien.c,AAPieceTF,1,nverts,int,src/main/tr_alien.c,12,4
+src/main/tr_alien.c,AAPieceTF,1,dummyzero,float,src/main/tr_alien.c,16,4
+src/main/tr_alien.c,AAPieceTF,1,rotfix,byte,src/main/tr_alien.c,20,1
+src/main/tr_alien.c,AAPieceTF,1,tlatefix,byte,src/main/tr_alien.c,21,1
+src/main/tr_alien.c,AAPieceTF,1,baseframe,Point3D [1],src/main/tr_alien.c,22,12
+src/include/blit.h,BLITPASS,1,@size,BLITPASS,src/main/fall_3d.c,0,564
+src/include/blit.h,BLITPASS,1,source,const byte *,src/main/fall_3d.c,0,4
+src/include/blit.h,BLITPASS,1,dest,void *,src/main/fall_3d.c,4,4
+src/include/blit.h,BLITPASS,1,dest_skip,int,src/main/fall_3d.c,8,4
+src/include/blit.h,BLITPASS,1,source_width,int,src/main/fall_3d.c,12,4
+src/include/blit.h,BLITPASS,1,size,int [2],src/main/fall_3d.c,16,8
+src/include/blit.h,BLITPASS,1,x_step,int,src/main/fall_3d.c,24,4
+src/include/blit.h,BLITPASS,1,x_step_frac,int,src/main/fall_3d.c,28,4
+src/include/blit.h,BLITPASS,1,x_start_frac,int,src/main/fall_3d.c,32,4
+src/include/blit.h,BLITPASS,1,y_step,int,src/main/fall_3d.c,36,4
+src/include/blit.h,BLITPASS,1,y_step_frac,int,src/main/fall_3d.c,40,4
+src/include/blit.h,BLITPASS,1,y_start_frac,int,src/main/fall_3d.c,44,4
+src/include/blit.h,BLITPASS,1,colour_map,const void *,src/main/fall_3d.c,48,4
+src/include/blit.h,BLITPASS,1,palette,unsigned short [256],src/main/fall_3d.c,52,512
+src/include/blit.h,BLIT,1,@size,BLIT,src/main/fall_3d.c,0,36
+src/include/blit.h,BLIT,1,x,int,src/main/fall_3d.c,0,4
+src/include/blit.h,BLIT,1,y,int,src/main/fall_3d.c,4,4
+src/include/blit.h,BLIT,1,width,int,src/main/fall_3d.c,8,4
+src/include/blit.h,BLIT,1,height,int,src/main/fall_3d.c,12,4
+src/include/blit.h,BLIT,1,image_width,int,src/main/fall_3d.c,16,4
+src/include/blit.h,BLIT,1,image_height,int,src/main/fall_3d.c,20,4
+src/include/blit.h,BLIT,1,image,byte *,src/main/fall_3d.c,24,4
+src/include/blit.h,BLIT,1,draw,void (*)(BLITPASS *),src/main/fall_3d.c,28,4
+src/include/blit.h,BLIT,1,colour_map,const void *,src/main/fall_3d.c,32,4
+src/include/fall_3d.h,Colour,1,@size,Colour,src/main/fall_3d.c,0,4
+src/include/fall_3d.h,Colour,1,r,byte,src/main/fall_3d.c,0,1
+src/include/fall_3d.h,Colour,1,g,byte,src/main/fall_3d.c,1,1
+src/include/fall_3d.h,Colour,1,b,byte,src/main/fall_3d.c,2,1
+src/include/fall_3d.h,Colour,1,flags,byte,src/main/fall_3d.c,3,1
+src/include/fall_radar.h,RadarFace,1,@size,RadarFace,src/main/fall_3d.c,0,4
+src/include/fall_radar.h,RadarFace,1,v1,byte,src/main/fall_3d.c,0,1
+src/include/fall_radar.h,RadarFace,1,v2,byte,src/main/fall_3d.c,1,1
+src/include/fall_radar.h,RadarFace,1,v3,byte,src/main/fall_3d.c,2,1
+src/include/fall_radar.h,RadarFace,1,band,byte,src/main/fall_3d.c,3,1
+src/include/fall_radar.h,RadarMesh,1,@size,RadarMesh,src/main/fall_3d.c,0,184
+src/include/fall_radar.h,RadarMesh,1,faces,RadarFace [46],src/main/fall_3d.c,0,184
+src/main/fall_3d.c,FALL3D,1,@size,FALL3D,src/main/fall_3d.c,0,480
+src/main/fall_3d.c,FALL3D,1,fly_anim,void *,src/main/fall_3d.c,0,4
+src/main/fall_3d.c,FALL3D,1,hit_anim,void *,src/main/fall_3d.c,4,4
+src/main/fall_3d.c,FALL3D,1,bones_anim,void *,src/main/fall_3d.c,8,4
+src/main/fall_3d.c,FALL3D,1,kurt,alien_data *,src/main/fall_3d.c,12,4
+src/main/fall_3d.c,FALL3D,1,bones,alien_data *,src/main/fall_3d.c,16,4
+src/main/fall_3d.c,FALL3D,1,lastfreefall,int,src/main/fall_3d.c,20,4
+src/main/fall_3d.c,FALL3D,1,bonessound,int,src/main/fall_3d.c,24,4
+src/main/fall_3d.c,FALL3D,1,introsize,int [3][3],src/main/fall_3d.c,28,36
+src/main/fall_3d.c,FALL3D,1,introgfx,byte *[3],src/main/fall_3d.c,64,12
+src/main/fall_3d.c,FALL3D,1,introlut,byte *,src/main/fall_3d.c,76,4
+src/main/fall_3d.c,FALL3D,1,citysize,int [3],src/main/fall_3d.c,80,12
+src/main/fall_3d.c,FALL3D,1,citygfx,byte *[8],src/main/fall_3d.c,92,32
+src/main/fall_3d.c,FALL3D,1,cityframe,float,src/main/fall_3d.c,124,4
+src/main/fall_3d.c,FALL3D,1,picksize,int [3],src/main/fall_3d.c,128,12
+src/main/fall_3d.c,FALL3D,1,pickgfx,byte *,src/main/fall_3d.c,140,4
+src/main/fall_3d.c,FALL3D,1,flaresize,int [4][3],src/main/fall_3d.c,144,48
+src/main/fall_3d.c,FALL3D,1,flaregfx,byte *[4],src/main/fall_3d.c,192,16
+src/main/fall_3d.c,FALL3D,1,clouds,byte *[16],src/main/fall_3d.c,208,64
+src/main/fall_3d.c,FALL3D,1,cloudframe,int,src/main/fall_3d.c,272,4
+src/main/fall_3d.c,FALL3D,1,cloudcolour,int,src/main/fall_3d.c,276,4
+src/main/fall_3d.c,FALL3D,1,base_bang,byte *,src/main/fall_3d.c,280,4
+src/main/fall_3d.c,FALL3D,1,camfallspeed,float,src/main/fall_3d.c,284,4
+src/main/fall_3d.c,FALL3D,1,time,float,src/main/fall_3d.c,288,4
+src/main/fall_3d.c,FALL3D,1,fade,float,src/main/fall_3d.c,292,4
+src/main/fall_3d.c,FALL3D,1,fadespeed,float,src/main/fall_3d.c,296,4
+src/main/fall_3d.c,FALL3D,1,fadetarget,float,src/main/fall_3d.c,300,4
+src/main/fall_3d.c,FALL3D,1,radarspeed,float,src/main/fall_3d.c,304,4
+src/main/fall_3d.c,FALL3D,1,missileaimoffset,float,src/main/fall_3d.c,308,4
+src/main/fall_3d.c,FALL3D,1,missilesperradar,int,src/main/fall_3d.c,312,4
+src/main/fall_3d.c,FALL3D,1,missilegap,int,src/main/fall_3d.c,316,4
+src/main/fall_3d.c,FALL3D,1,radargap,int,src/main/fall_3d.c,320,4
+src/main/fall_3d.c,FALL3D,1,bg,byte *,src/main/fall_3d.c,324,4
+src/main/fall_3d.c,FALL3D,1,lut,byte *,src/main/fall_3d.c,328,4
+src/main/fall_3d.c,FALL3D,1,pod,byte *,src/main/fall_3d.c,332,4
+src/main/fall_3d.c,FALL3D,1,lastpodline,int,src/main/fall_3d.c,336,4
+src/main/fall_3d.c,FALL3D,1,cloudLUTs,byte *,src/main/fall_3d.c,340,4
+src/main/fall_3d.c,FALL3D,1,flareLUTs,byte *,src/main/fall_3d.c,344,4
+src/main/fall_3d.c,FALL3D,1,sounds,struct ,src/main/fall_3d.c,348,96
+src/main/fall_3d.c,FALL3D,1,sounds.explode,ssam *[2],src/main/fall_3d.c,348,8
+src/main/fall_3d.c,FALL3D,1,sounds.radar,ssam *[2],src/main/fall_3d.c,356,8
+src/main/fall_3d.c,FALL3D,1,sounds.missile,ssam *[2],src/main/fall_3d.c,364,8
+src/main/fall_3d.c,FALL3D,1,sounds.pickups,ssam *[3],src/main/fall_3d.c,372,12
+src/main/fall_3d.c,FALL3D,1,sounds.kurt,ssam *[12],src/main/fall_3d.c,384,48
+src/main/fall_3d.c,FALL3D,1,sounds.windloop,ssam *,src/main/fall_3d.c,432,4
+src/main/fall_3d.c,FALL3D,1,sounds.citygrind,ssam *,src/main/fall_3d.c,436,4
+src/main/fall_3d.c,FALL3D,1,sounds.bones,ssam *,src/main/fall_3d.c,440,4
+src/main/fall_3d.c,FALL3D,1,windsound,s3d *,src/main/fall_3d.c,444,4
+src/main/fall_3d.c,FALL3D,1,citygrindsound,s3d *,src/main/fall_3d.c,448,4
+src/main/fall_3d.c,FALL3D,1,npickups,int,src/main/fall_3d.c,452,4
+src/main/fall_3d.c,FALL3D,1,timetillnextpickup,int,src/main/fall_3d.c,456,4
+src/main/fall_3d.c,FALL3D,1,timetillnextradar,int,src/main/fall_3d.c,460,4
+src/main/fall_3d.c,FALL3D,1,nmissiles,int,src/main/fall_3d.c,464,4
+src/main/fall_3d.c,FALL3D,1,timetillnextmissile,int,src/main/fall_3d.c,468,4
+src/main/fall_3d.c,FALL3D,1,introtime,int,src/main/fall_3d.c,472,4
+src/main/fall_3d.c,FALL3D,1,poweruplist,char *,src/main/fall_3d.c,476,4
+src/main/fall_3d.c,sorty,1,@size,sorty,src/main/fall_3d.c,0,16
+src/main/fall_3d.c,sorty,1,depth,float,src/main/fall_3d.c,0,4
+src/main/fall_3d.c,sorty,1,kind,int,src/main/fall_3d.c,4,4
+src/main/fall_3d.c,sorty,1,alien,alien_data *,src/main/fall_3d.c,8,4
+src/main/fall_3d.c,sorty,1,model,badguy *,src/main/fall_3d.c,12,4
+src/main/fall_3d.c,Landscape,1,@size,Landscape,src/main/fall_3d.c,0,4660
+src/main/fall_3d.c,Landscape,1,u,int,src/main/fall_3d.c,0,4
+src/main/fall_3d.c,Landscape,1,v,int,src/main/fall_3d.c,4,4
+src/main/fall_3d.c,Landscape,1,du,int,src/main/fall_3d.c,8,4
+src/main/fall_3d.c,Landscape,1,dv,int,src/main/fall_3d.c,12,4
+src/main/fall_3d.c,Landscape,1,step_x,int,src/main/fall_3d.c,16,4
+src/main/fall_3d.c,Landscape,1,step_y,int,src/main/fall_3d.c,20,4
+src/main/fall_3d.c,Landscape,1,src,byte *,src/main/fall_3d.c,24,4
+src/main/fall_3d.c,Landscape,1,end,byte *,src/main/fall_3d.c,28,4
+src/main/fall_3d.c,Landscape,1,cloud,byte *,src/main/fall_3d.c,32,4
+src/main/fall_3d.c,Landscape,1,lut,byte *,src/main/fall_3d.c,36,4
+src/main/fall_3d.c,Landscape,1,pitch,int,src/main/fall_3d.c,40,4
+src/main/fall_3d.c,Landscape,1,frame,unsigned short *,src/main/fall_3d.c,44,4
+src/main/fall_3d.c,Landscape,1,palette,unsigned short *,src/main/fall_3d.c,48,4
+src/main/fall_3d.c,Landscape,1,colors,unsigned short [9 * 256],src/main/fall_3d.c,52,4608
+src/include/loading.h,LoadingStruct,1,@size,LoadingStruct,src/main/traverse.c,0,36
+src/include/loading.h,LoadingStruct,1,active,int,src/main/traverse.c,0,4
+src/include/loading.h,LoadingStruct,1,c1_current,int,src/main/traverse.c,4,4
+src/include/loading.h,LoadingStruct,1,c1_total,int,src/main/traverse.c,8,4
+src/include/loading.h,LoadingStruct,1,c2_current,int,src/main/traverse.c,12,4
+src/include/loading.h,LoadingStruct,1,c2_total,int,src/main/traverse.c,16,4
+src/include/loading.h,LoadingStruct,1,text,char *,src/main/traverse.c,20,4
+src/include/loading.h,LoadingStruct,1,pict_width,int,src/main/traverse.c,24,4
+src/include/loading.h,LoadingStruct,1,pict_height,int,src/main/traverse.c,28,4
+src/include/loading.h,LoadingStruct,1,pict,unsigned char *,src/main/traverse.c,32,4
+src/include/tr_level.h,LevelStart,1,@size,LevelStart,src/main/traverse.c,0,116
+src/include/tr_level.h,LevelStart,1,arena,int,src/main/traverse.c,0,4
+src/include/tr_level.h,LevelStart,1,pos,Point3D,src/main/traverse.c,4,12
+src/include/tr_level.h,LevelStart,1,vpn,float,src/main/traverse.c,16,4
+src/include/tr_level.h,LevelStart,1,top,int,src/main/traverse.c,20,4
+src/include/tr_level.h,LevelStart,1,bottom,int,src/main/traverse.c,24,4
+src/include/tr_level.h,LevelStart,1,horizon,int,src/main/traverse.c,28,4
+src/include/tr_level.h,LevelStart,1,offset,int,src/main/traverse.c,32,4
+src/include/tr_level.h,LevelStart,1,width,int,src/main/traverse.c,36,4
+src/include/tr_level.h,LevelStart,1,height,int,src/main/traverse.c,40,4
+src/include/tr_level.h,LevelStart,1,top2,int,src/main/traverse.c,44,4
+src/include/tr_level.h,LevelStart,1,bottom2,int,src/main/traverse.c,48,4
+src/include/tr_level.h,LevelStart,1,colours,int [4][4],src/main/traverse.c,52,64
+src/include/tr_level.h,ArenaRecord,1,@size,ArenaRecord,src/main/traverse.c,0,16
+src/include/tr_level.h,ArenaRecord,1,name,char [8],src/main/traverse.c,0,8
+src/include/tr_level.h,ArenaRecord,1,hot_offset,int,src/main/traverse.c,8,4
+src/include/tr_level.h,ArenaRecord,1,pitch,float,src/main/traverse.c,12,4
+src/main/traverse.c,OverlayDirectory,1,@size,OverlayDirectory,src/main/traverse.c,0,17
+src/main/traverse.c,OverlayDirectory,1,sound_offset,int,src/main/traverse.c,0,4
+src/main/traverse.c,OverlayDirectory,1,palette_offset,int,src/main/traverse.c,4,4
+src/main/traverse.c,OverlayDirectory,1,world_offset,int,src/main/traverse.c,8,4
+src/main/traverse.c,OverlayDirectory,1,reserved,int,src/main/traverse.c,12,4
+src/main/traverse.c,OverlayDirectory,1,textures,byte [1],src/main/traverse.c,16,1
+src/main/traverse.c,SoundEntry,1,@size,SoundEntry,src/main/traverse.c,0,24
+src/main/traverse.c,SoundEntry,1,name,char [12],src/main/traverse.c,0,12
+src/main/traverse.c,SoundEntry,1,flags,unsigned short,src/main/traverse.c,12,2
+src/main/traverse.c,SoundEntry,1,volume,unsigned short,src/main/traverse.c,14,2
+src/main/traverse.c,SoundEntry,1,offset,int,src/main/traverse.c,16,4
+src/main/traverse.c,SoundEntry,1,size,int,src/main/traverse.c,20,4
+src/main/traverse.c,OverlaySounds,1,@size,OverlaySounds,src/main/traverse.c,0,13
+src/main/traverse.c,OverlaySounds,1,directory_count,int [2],src/main/traverse.c,0,8
+src/main/traverse.c,OverlaySounds,1,sample_count,int,src/main/traverse.c,8,4
+src/main/traverse.c,OverlaySounds,1,entries,byte [1],src/main/traverse.c,12,1
+src/main/traverse.c,CameraKey,1,@size,CameraKey,src/main/traverse.c,0,28
+src/main/traverse.c,CameraKey,1,pos,Point3D,src/main/traverse.c,0,12
+src/main/traverse.c,CameraKey,1,rotation,Point3D,src/main/traverse.c,12,12
+src/main/traverse.c,CameraKey,1,scale,float,src/main/traverse.c,24,4
+src/include/pickup.h,DampMovement,1,@size,DampMovement,src/main/tr_damp.c,0,40
+src/include/pickup.h,DampMovement,1,lastloc,Point3D,src/main/tr_damp.c,0,12
+src/include/pickup.h,DampMovement,1,movementState,byte [24],src/main/tr_damp.c,12,24
+src/include/pickup.h,DampMovement,1,vpn,float,src/main/tr_damp.c,36,4
+src/include/pickup.h,DampView,1,@size,DampView,src/main/tr_damp.c,0,64
+src/include/pickup.h,DampView,1,viewState,byte [56],src/main/tr_damp.c,0,56
+src/include/pickup.h,DampView,1,sniper_mode,int,src/main/tr_damp.c,56,4
+src/include/pickup.h,DampView,1,sniper_ready,int,src/main/tr_damp.c,60,4
+src/include/pickup.h,DampCamera,1,@size,DampCamera,src/main/tr_damp.c,0,8
+src/include/pickup.h,DampCamera,1,arenaShowOn,int,src/main/tr_damp.c,0,4
+src/include/pickup.h,DampCamera,1,anim,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,Animation,1,@size,Animation,src/main/tr_damp.c,0,8
+src/include/tr_damp.h,Animation,1,frames,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,Animation,1,offset,int [1],src/main/tr_damp.c,4,4
+src/include/tr_damp.h,PathState,1,@size,PathState,src/main/tr_damp.c,0,24
+src/include/tr_damp.h,PathState,1,pathidx,float,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,PathState,1,pathoff,Point3D,src/main/tr_damp.c,4,12
+src/include/tr_damp.h,PathState,1,pathangle,float,src/main/tr_damp.c,16,4
+src/include/tr_damp.h,PathState,1,pathleftoff,float,src/main/tr_damp.c,20,4
+src/include/tr_damp.h,DampScreen,1,@size,DampScreen,src/main/tr_damp.c,0,20
+src/include/tr_damp.h,DampScreen,1,x,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampScreen,1,y,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampScreen,1,flags,int,src/main/tr_damp.c,8,4
+src/include/tr_damp.h,DampScreen,1,platform_z,float,src/main/tr_damp.c,12,4
+src/include/tr_damp.h,DampScreen,1,foot_offset,float,src/main/tr_damp.c,16,4
+src/include/tr_damp.h,DampAir,1,@size,DampAir,src/main/tr_damp.c,0,56
+src/include/tr_damp.h,DampAir,1,contact,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampAir,1,enemies,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampAir,1,gravity,int,src/main/tr_damp.c,8,4
+src/include/tr_damp.h,DampAir,1,collision,int,src/main/tr_damp.c,12,4
+src/include/tr_damp.h,DampAir,1,firing,int,src/main/tr_damp.c,16,4
+src/include/tr_damp.h,DampAir,1,zvel,float,src/main/tr_damp.c,20,4
+src/include/tr_damp.h,DampAir,1,hang,int,src/main/tr_damp.c,24,4
+src/include/tr_damp.h,DampAir,1,chute,int,src/main/tr_damp.c,28,4
+src/include/tr_damp.h,DampAir,1,falling,float,src/main/tr_damp.c,32,4
+src/include/tr_damp.h,DampAir,1,jumping,int,src/main/tr_damp.c,36,4
+src/include/tr_damp.h,DampAir,1,hold,int,src/main/tr_damp.c,40,4
+src/include/tr_damp.h,DampAir,1,landing,int,src/main/tr_damp.c,44,4
+src/include/tr_damp.h,DampAir,1,turn_lock,int,src/main/tr_damp.c,48,4
+src/include/tr_damp.h,DampAir,1,jump_lock,int,src/main/tr_damp.c,52,4
+src/include/tr_damp.h,DampAnim,1,@size,DampAnim,src/main/tr_damp.c,0,36
+src/include/tr_damp.h,DampAnim,1,arenaShowOn,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampAnim,1,anim,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampAnim,1,last,int,src/main/tr_damp.c,8,4
+src/include/tr_damp.h,DampAnim,1,frame,int,src/main/tr_damp.c,12,4
+src/include/tr_damp.h,DampAnim,1,run_frame,float,src/main/tr_damp.c,16,4
+src/include/tr_damp.h,DampAnim,1,priority,int,src/main/tr_damp.c,20,4
+src/include/tr_damp.h,DampAnim,1,direction,int,src/main/tr_damp.c,24,4
+src/include/tr_damp.h,DampAnim,1,forward,int,src/main/tr_damp.c,28,4
+src/include/tr_damp.h,DampAnim,1,locked,int,src/main/tr_damp.c,32,4
+src/include/tr_damp.h,DampSight,1,@size,DampSight,src/main/tr_damp.c,0,80
+src/include/tr_damp.h,DampSight,1,lock_scale,float,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampSight,1,phase,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampSight,1,shake,float,src/main/tr_damp.c,8,4
+src/include/tr_damp.h,DampSight,1,state,byte [24],src/main/tr_damp.c,12,24
+src/include/tr_damp.h,DampSight,1,idle,int,src/main/tr_damp.c,36,4
+src/include/tr_damp.h,DampSight,1,tracking,int,src/main/tr_damp.c,40,4
+src/include/tr_damp.h,DampSight,1,active,int,src/main/tr_damp.c,44,4
+src/include/tr_damp.h,DampSight,1,ready,int,src/main/tr_damp.c,48,4
+src/include/tr_damp.h,DampSight,1,scope,byte [24],src/main/tr_damp.c,52,24
+src/include/tr_damp.h,DampSight,1,alarm,int,src/main/tr_damp.c,76,4
+src/include/tr_damp.h,DampAxes,1,@size,DampAxes,src/main/tr_damp.c,0,28
+src/include/tr_damp.h,DampAxes,1,speed,float,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampAxes,1,forward,float,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampAxes,1,side,float,src/main/tr_damp.c,8,4
+src/include/tr_damp.h,DampAxes,1,turn,float,src/main/tr_damp.c,12,4
+src/include/tr_damp.h,DampAxes,1,zoom_speed,float,src/main/tr_damp.c,16,4
+src/include/tr_damp.h,DampAxes,1,pitch,float,src/main/tr_damp.c,20,4
+src/include/tr_damp.h,DampAxes,1,hurt,float,src/main/tr_damp.c,24,4
+src/include/tr_damp.h,DampFlash,1,@size,DampFlash,src/main/tr_damp.c,0,32
+src/include/tr_damp.h,DampFlash,1,flight,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampFlash,1,white,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampFlash,1,channel,int,src/main/tr_damp.c,8,4
+src/include/tr_damp.h,DampFlash,1,red,int,src/main/tr_damp.c,12,4
+src/include/tr_damp.h,DampFlash,1,fade,float,src/main/tr_damp.c,16,4
+src/include/tr_damp.h,DampFlash,1,return_height,float,src/main/tr_damp.c,20,4
+src/include/tr_damp.h,DampFlash,1,pivot_height,float,src/main/tr_damp.c,24,4
+src/include/tr_damp.h,DampFlash,1,sprite_scale,int,src/main/tr_damp.c,28,4
+src/include/tr_damp.h,DampPlatform,1,@size,DampPlatform,src/main/tr_damp.c,0,8
+src/include/tr_damp.h,DampPlatform,1,index,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampPlatform,1,ledge,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampSlide,1,@size,DampSlide,src/main/tr_damp.c,0,60
+src/include/tr_damp.h,DampSlide,1,immunity,float,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampSlide,1,state,byte [16],src/main/tr_damp.c,4,16
+src/include/tr_damp.h,DampSlide,1,active,int,src/main/tr_damp.c,20,4
+src/include/tr_damp.h,DampSlide,1,wind,int,src/main/tr_damp.c,24,4
+src/include/tr_damp.h,DampSlide,1,vx,float,src/main/tr_damp.c,28,4
+src/include/tr_damp.h,DampSlide,1,vy,float,src/main/tr_damp.c,32,4
+src/include/tr_damp.h,DampSlide,1,limit,float,src/main/tr_damp.c,36,4
+src/include/tr_damp.h,DampSlide,1,normal,Point3D,src/main/tr_damp.c,40,12
+src/include/tr_damp.h,DampSlide,1,push_x,float,src/main/tr_damp.c,52,4
+src/include/tr_damp.h,DampSlide,1,push_y,float,src/main/tr_damp.c,56,4
+src/include/tr_damp.h,DampControl,1,@size,DampControl,src/main/tr_damp.c,0,56
+src/include/tr_damp.h,DampControl,1,flags,int,src/main/tr_damp.c,0,4
+src/include/tr_damp.h,DampControl,1,fadedout,int,src/main/tr_damp.c,4,4
+src/include/tr_damp.h,DampControl,1,stats,byte [40],src/main/tr_damp.c,8,40
+src/include/tr_damp.h,DampControl,1,bombs,int,src/main/tr_damp.c,48,4
+src/include/tr_damp.h,DampControl,1,bomb_delay,float,src/main/tr_damp.c,52,4
+src/include/stream_render.h,tun,1,@size,tun,src/main/stream.c,0,26160
+src/include/stream_render.h,tun,1,currentviewdepth,int,src/main/stream.c,0,4
+src/include/stream_render.h,tun,1,currentcreatedepth,int,src/main/stream.c,4,4
+src/include/stream_render.h,tun,1,points,Point3D [STREAM_LAYERS][STREAM_POINTS],src/main/stream.c,8,6144
+src/include/stream_render.h,tun,1,planes,Plane3D [STREAM_LAYERS][STREAM_PLANES],src/main/stream.c,6152,16384
+src/include/stream_render.h,tun,1,mats,float [STREAM_LAYERS][12],src/main/stream.c,22536,1536
+src/include/stream_render.h,tun,1,colours,byte [STREAM_LAYERS][STREAM_PLANES],src/main/stream.c,24072,1024
+src/include/stream_render.h,tun,1,aliens,alien_data *[STREAM_LAYERS],src/main/stream.c,25096,128
+src/include/stream_render.h,tun,1,daz,float,src/main/stream.c,25224,4
+src/include/stream_render.h,tun,1,del,float,src/main/stream.c,25228,4
+src/include/stream_render.h,tun,1,dtw,float,src/main/stream.c,25232,4
+src/include/stream_render.h,tun,1,radius,float,src/main/stream.c,25236,4
+src/include/stream_render.h,tun,1,fadeout,int,src/main/stream.c,25240,4
+src/include/stream_render.h,tun,1,currentcolour,int,src/main/stream.c,25244,4
+src/include/stream_render.h,tun,1,targetcolour,int,src/main/stream.c,25248,4
+src/include/stream_render.h,tun,1,colourfade,float,src/main/stream.c,25252,4
+src/include/stream_render.h,tun,1,lut,byte [768],src/main/stream.c,25256,768
+src/include/stream_render.h,tun,1,wind,ssam *,src/main/stream.c,26024,4
+src/include/stream_render.h,tun,1,hitside,ssam *,src/main/stream.c,26028,4
+src/include/stream_render.h,tun,1,hurt,ssam *[7],src/main/stream.c,26032,28
+src/include/stream_render.h,tun,1,rescue,ssam *,src/main/stream.c,26060,4
+src/include/stream_render.h,tun,1,apple,ssam *,src/main/stream.c,26064,4
+src/include/stream_render.h,tun,1,windsound,s3d *,src/main/stream.c,26068,4
+src/include/stream_render.h,tun,1,bg,byte *,src/main/stream.c,26072,4
+src/include/stream_render.h,tun,1,planetbmp,byte *,src/main/stream.c,26076,4
+src/include/stream_render.h,tun,1,planetdims,int [3],src/main/stream.c,26080,12
+src/include/stream_render.h,tun,1,fadepalettein,float,src/main/stream.c,26092,4
+src/include/stream_render.h,tun,1,save_anim,void *,src/main/stream.c,26096,4
+src/include/stream_render.h,tun,1,fly_anim,void *,src/main/stream.c,26100,4
+src/include/stream_render.h,tun,1,hvr_anim,void *,src/main/stream.c,26104,4
+src/include/stream_render.h,tun,1,wave_anim,void *,src/main/stream.c,26108,4
+src/include/stream_render.h,tun,1,gunt_anim,void *,src/main/stream.c,26112,4
+src/include/stream_render.h,tun,1,kurt,alien_data *,src/main/stream.c,26116,4
+src/include/stream_render.h,tun,1,gunter,alien_data *,src/main/stream.c,26120,4
+src/include/stream_render.h,tun,1,prof,alien_data *,src/main/stream.c,26124,4
+src/include/stream_render.h,tun,1,bones,alien_data *,src/main/stream.c,26128,4
+src/include/stream_render.h,tun,1,planet,alien_data *,src/main/stream.c,26132,4
+src/include/stream_render.h,tun,1,power150,alien_data *,src/main/stream.c,26136,4
+src/include/stream_render.h,tun,1,lightbmp,byte *,src/main/stream.c,26140,4
+src/include/stream_render.h,tun,1,laststream,int,src/main/stream.c,26144,4
+src/include/stream_render.h,tun,1,maxdangles,float,src/main/stream.c,26148,4
+src/include/stream_render.h,tun,1,minradius,float,src/main/stream.c,26152,4
+src/include/stream_render.h,tun,1,maxradius,float,src/main/stream.c,26156,4
+src/include/stream_render.h,StreamSurfaceVtable,default,@size,StreamSurfaceVtable,src/main/stream.c,0,132
+src/include/stream_render.h,StreamSurfaceVtable,default,query_interface,StreamComMethod,src/main/stream.c,0,4
+src/include/stream_render.h,StreamSurfaceVtable,default,add_ref,StreamComMethod,src/main/stream.c,4,4
+src/include/stream_render.h,StreamSurfaceVtable,default,release,unsigned long (WINAPI *)(StreamSurface *),src/main/stream.c,8,4
+src/include/stream_render.h,StreamSurfaceVtable,default,add_attached_surface,StreamComMethod,src/main/stream.c,12,4
+src/include/stream_render.h,StreamSurfaceVtable,default,add_overlay_dirty_rect,StreamComMethod,src/main/stream.c,16,4
+src/include/stream_render.h,StreamSurfaceVtable,default,blt,"long (WINAPI *)(StreamSurface *, RECT *, StreamSurface *, RECT *, DWORD, void *)",src/main/stream.c,20,4
+src/include/stream_render.h,StreamSurfaceVtable,default,blt_batch,StreamComMethod,src/main/stream.c,24,4
+src/include/stream_render.h,StreamSurfaceVtable,default,blt_fast,StreamComMethod,src/main/stream.c,28,4
+src/include/stream_render.h,StreamSurfaceVtable,default,delete_attached_surface,StreamComMethod,src/main/stream.c,32,4
+src/include/stream_render.h,StreamSurfaceVtable,default,enum_attached_surfaces,StreamComMethod,src/main/stream.c,36,4
+src/include/stream_render.h,StreamSurfaceVtable,default,enum_overlay_z_orders,StreamComMethod,src/main/stream.c,40,4
+src/include/stream_render.h,StreamSurfaceVtable,default,flip,StreamComMethod,src/main/stream.c,44,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_attached_surface,StreamComMethod,src/main/stream.c,48,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_blt_status,StreamComMethod,src/main/stream.c,52,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_caps,StreamComMethod,src/main/stream.c,56,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_clipper,StreamComMethod,src/main/stream.c,60,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_color_key,StreamComMethod,src/main/stream.c,64,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_dc,StreamComMethod,src/main/stream.c,68,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_flip_status,StreamComMethod,src/main/stream.c,72,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_overlay_position,StreamComMethod,src/main/stream.c,76,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_palette,StreamComMethod,src/main/stream.c,80,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_pixel_format,StreamComMethod,src/main/stream.c,84,4
+src/include/stream_render.h,StreamSurfaceVtable,default,get_surface_desc,StreamComMethod,src/main/stream.c,88,4
+src/include/stream_render.h,StreamSurfaceVtable,default,initialize,StreamComMethod,src/main/stream.c,92,4
+src/include/stream_render.h,StreamSurfaceVtable,default,is_lost,StreamComMethod,src/main/stream.c,96,4
+src/include/stream_render.h,StreamSurfaceVtable,default,lock,"long (WINAPI *)(StreamSurface *, RECT *, SurfaceDesc *, DWORD, void *)",src/main/stream.c,100,4
+src/include/stream_render.h,StreamSurfaceVtable,default,release_dc,StreamComMethod,src/main/stream.c,104,4
+src/include/stream_render.h,StreamSurfaceVtable,default,restore,StreamComMethod,src/main/stream.c,108,4
+src/include/stream_render.h,StreamSurfaceVtable,default,set_clipper,StreamComMethod,src/main/stream.c,112,4
+src/include/stream_render.h,StreamSurfaceVtable,default,set_color_key,StreamComMethod,src/main/stream.c,116,4
+src/include/stream_render.h,StreamSurfaceVtable,default,set_overlay_position,StreamComMethod,src/main/stream.c,120,4
+src/include/stream_render.h,StreamSurfaceVtable,default,set_palette,StreamComMethod,src/main/stream.c,124,4
+src/include/stream_render.h,StreamSurfaceVtable,default,unlock,"long (WINAPI *)(StreamSurface *, void *)",src/main/stream.c,128,4
+src/include/stream_render.h,StreamSurface,default,@size,struct StreamSurface,src/main/stream.c,0,4
+src/include/stream_render.h,StreamSurface,default,vtbl,StreamSurfaceVtable *,src/main/stream.c,0,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,@size,StreamDirectDrawVtable,src/main/stream.c,0,28
+src/include/stream_render.h,StreamDirectDrawVtable,default,query_interface,StreamComMethod,src/main/stream.c,0,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,add_ref,StreamComMethod,src/main/stream.c,4,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,release,StreamComMethod,src/main/stream.c,8,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,compact,StreamComMethod,src/main/stream.c,12,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,create_clipper,StreamComMethod,src/main/stream.c,16,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,create_palette,StreamComMethod,src/main/stream.c,20,4
+src/include/stream_render.h,StreamDirectDrawVtable,default,create_surface,"long (WINAPI *)(StreamDirectDraw *, SurfaceDesc *, StreamSurface **, void *)",src/main/stream.c,24,4
+src/include/stream_render.h,StreamDirectDraw,default,@size,struct StreamDirectDraw,src/main/stream.c,0,4
+src/include/stream_render.h,StreamDirectDraw,default,vtbl,StreamDirectDrawVtable *,src/main/stream.c,0,4
+src/include/stream_render.h,StreamColour,1,@size,StreamColour,src/main/stream.c,0,4
+src/include/stream_render.h,StreamColour,1,packed,unsigned,src/main/stream.c,0,4
+src/include/stream_render.h,StreamColour,1,rgba,byte [4],src/main/stream.c,0,4
+src/include/overlay.h,DirectoryEntry,1,@size,DirectoryEntry,src/share/allocenm.c,0,12
+src/include/overlay.h,DirectoryEntry,1,name,char [8],src/share/allocenm.c,0,8
+src/include/overlay.h,DirectoryEntry,1,offset,int,src/share/allocenm.c,8,4
+src/include/keybindings.h,KeyBindings,1,@size,KeyBindings,src/main/keys.c,0,116
+src/include/keybindings.h,KeyBindings,1,left,int,src/main/keys.c,0,4
+src/include/keybindings.h,KeyBindings,1,right,int,src/main/keys.c,4,4
+src/include/keybindings.h,KeyBindings,1,up,int,src/main/keys.c,8,4
+src/include/keybindings.h,KeyBindings,1,down,int,src/main/keys.c,12,4
+src/include/keybindings.h,KeyBindings,1,jump,int,src/main/keys.c,16,4
+src/include/keybindings.h,KeyBindings,1,side,int,src/main/keys.c,20,4
+src/include/keybindings.h,KeyBindings,1,fire,int,src/main/keys.c,24,4
+src/include/keybindings.h,KeyBindings,1,sniper,int,src/main/keys.c,28,4
+src/include/keybindings.h,KeyBindings,1,turbo,int,src/main/keys.c,32,4
+src/include/keybindings.h,KeyBindings,1,sturbo,int,src/main/keys.c,36,4
+src/include/keybindings.h,KeyBindings,1,lookup,int,src/main/keys.c,40,4
+src/include/keybindings.h,KeyBindings,1,lookdown,int,src/main/keys.c,44,4
+src/include/keybindings.h,KeyBindings,1,zoomin,int,src/main/keys.c,48,4
+src/include/keybindings.h,KeyBindings,1,zoomout,int,src/main/keys.c,52,4
+src/include/keybindings.h,KeyBindings,1,number,int [10],src/main/keys.c,56,40
+src/include/keybindings.h,KeyBindings,1,itemnext,int,src/main/keys.c,96,4
+src/include/keybindings.h,KeyBindings,1,itemprev,int,src/main/keys.c,100,4
+src/include/keybindings.h,KeyBindings,1,itemuse,int,src/main/keys.c,104,4
+src/include/keybindings.h,KeyBindings,1,sidel,int,src/main/keys.c,108,4
+src/include/keybindings.h,KeyBindings,1,sider,int,src/main/keys.c,112,4
+src/include/palette_win32.h,RGBQUAD,default,@size,RGBQUAD,src/d3d/palette.c,0,4
+src/include/palette_win32.h,RGBQUAD,default,rgbBlue,byte,src/d3d/palette.c,0,1
+src/include/palette_win32.h,RGBQUAD,default,rgbGreen,byte,src/d3d/palette.c,1,1
+src/include/palette_win32.h,RGBQUAD,default,rgbRed,byte,src/d3d/palette.c,2,1
+src/include/palette_win32.h,RGBQUAD,default,rgbReserved,byte,src/d3d/palette.c,3,1
+src/include/palette_win32.h,PALETTEENTRY,default,@size,PALETTEENTRY,src/d3d/palette.c,0,4
+src/include/palette_win32.h,PALETTEENTRY,default,peRed,byte,src/d3d/palette.c,0,1
+src/include/palette_win32.h,PALETTEENTRY,default,peGreen,byte,src/d3d/palette.c,1,1
+src/include/palette_win32.h,PALETTEENTRY,default,peBlue,byte,src/d3d/palette.c,2,1
+src/include/palette_win32.h,PALETTEENTRY,default,peFlags,byte,src/d3d/palette.c,3,1
+src/include/palette_win32.h,DirectDrawVtbl,default,@size,DirectDrawVtbl,src/d3d/palette.c,0,24
+src/include/palette_win32.h,DirectDrawVtbl,default,through_CreateClipper,ComMethod [5],src/d3d/palette.c,0,20
+src/include/palette_win32.h,DirectDrawVtbl,default,CreatePalette,"long (__stdcall *)(LPDIRECTDRAW, unsigned long, PALETTEENTRY *,
+                                    LPDIRECTDRAWPALETTE *, void *)",src/d3d/palette.c,20,4
+src/include/palette_win32.h,DirectDrawSurfaceVtbl,default,@size,DirectDrawSurfaceVtbl,src/d3d/palette.c,0,128
+src/include/palette_win32.h,DirectDrawSurfaceVtbl,default,through_SetOverlayPosition,ComMethod [31],src/d3d/palette.c,0,124
+src/include/palette_win32.h,DirectDrawSurfaceVtbl,default,SetPalette,"long (__stdcall *)(LPDIRECTDRAWSURFACE, LPDIRECTDRAWPALETTE)",src/d3d/palette.c,124,4
+src/include/palette_win32.h,DirectDrawPaletteVtbl,default,@size,DirectDrawPaletteVtbl,src/d3d/palette.c,0,28
+src/include/palette_win32.h,DirectDrawPaletteVtbl,default,through_Initialize,ComMethod [6],src/d3d/palette.c,0,24
+src/include/palette_win32.h,DirectDrawPaletteVtbl,default,SetEntries,"long (__stdcall *)(LPDIRECTDRAWPALETTE, unsigned long,
+                                 unsigned long, unsigned long, PALETTEENTRY *)",src/d3d/palette.c,24,4
+src/include/palette_win32.h,DirectDraw,default,@size,struct DirectDraw,src/d3d/palette.c,0,4
+src/include/palette_win32.h,DirectDraw,default,lpVtbl,const DirectDrawVtbl *,src/d3d/palette.c,0,4
+src/include/palette_win32.h,DirectDrawSurface,default,@size,struct DirectDrawSurface,src/d3d/palette.c,0,4
+src/include/palette_win32.h,DirectDrawSurface,default,lpVtbl,const DirectDrawSurfaceVtbl *,src/d3d/palette.c,0,4
+src/include/palette_win32.h,DirectDrawPalette,default,@size,struct DirectDrawPalette,src/d3d/palette.c,0,4
+src/include/palette_win32.h,DirectDrawPalette,default,lpVtbl,const DirectDrawPaletteVtbl *,src/d3d/palette.c,0,4
+src/include/gfx_rle.h,RleSprite,1,@size,RleSprite,src/d3d/d3d_overlay.c,0,9
+src/include/gfx_rle.h,RleSprite,1,width,unsigned short,src/d3d/d3d_overlay.c,0,2
+src/include/gfx_rle.h,RleSprite,1,height,unsigned short,src/d3d/d3d_overlay.c,2,2
+src/include/gfx_rle.h,RleSprite,1,hotspot_x,short,src/d3d/d3d_overlay.c,4,2
+src/include/gfx_rle.h,RleSprite,1,hotspot_y,short,src/d3d/d3d_overlay.c,6,2
+src/include/gfx_rle.h,RleSprite,1,runs,byte [1],src/d3d/d3d_overlay.c,8,1
+src/include/gfx_rle.h,RleSize,1,@size,RleSize,src/d3d/d3d_overlay.c,0,8
+src/include/gfx_rle.h,RleSize,1,width,int,src/d3d/d3d_overlay.c,0,4
+src/include/gfx_rle.h,RleSize,1,height,int,src/d3d/d3d_overlay.c,4,4
+src/include/d3d_device.h,GUID,default,@size,GUID,src/d3d/d3d_device.c,0,16
+src/include/d3d_device.h,GUID,default,data1,DWORD,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,GUID,default,data2,unsigned short,src/d3d/d3d_device.c,4,2
+src/include/d3d_device.h,GUID,default,data3,unsigned short,src/d3d/d3d_device.c,6,2
+src/include/d3d_device.h,GUID,default,data4,unsigned char [8],src/d3d/d3d_device.c,8,8
+src/include/d3d_device.h,PrimitiveCaps,default,@size,PrimitiveCaps,src/d3d/d3d_device.c,0,56
+src/include/d3d_device.h,PrimitiveCaps,default,size,DWORD,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,PrimitiveCaps,default,miscCaps,DWORD,src/d3d/d3d_device.c,4,4
+src/include/d3d_device.h,PrimitiveCaps,default,rasterCaps,DWORD,src/d3d/d3d_device.c,8,4
+src/include/d3d_device.h,PrimitiveCaps,default,zCompareCaps,DWORD,src/d3d/d3d_device.c,12,4
+src/include/d3d_device.h,PrimitiveCaps,default,srcBlendCaps,DWORD,src/d3d/d3d_device.c,16,4
+src/include/d3d_device.h,PrimitiveCaps,default,destBlendCaps,DWORD,src/d3d/d3d_device.c,20,4
+src/include/d3d_device.h,PrimitiveCaps,default,alphaCompareCaps,DWORD,src/d3d/d3d_device.c,24,4
+src/include/d3d_device.h,PrimitiveCaps,default,shadeCaps,DWORD,src/d3d/d3d_device.c,28,4
+src/include/d3d_device.h,PrimitiveCaps,default,textureCaps,DWORD,src/d3d/d3d_device.c,32,4
+src/include/d3d_device.h,PrimitiveCaps,default,textureFilterCaps,DWORD,src/d3d/d3d_device.c,36,4
+src/include/d3d_device.h,PrimitiveCaps,default,textureBlendCaps,DWORD,src/d3d/d3d_device.c,40,4
+src/include/d3d_device.h,PrimitiveCaps,default,textureAddressCaps,DWORD,src/d3d/d3d_device.c,44,4
+src/include/d3d_device.h,PrimitiveCaps,default,stippleWidth,DWORD,src/d3d/d3d_device.c,48,4
+src/include/d3d_device.h,PrimitiveCaps,default,stippleHeight,DWORD,src/d3d/d3d_device.c,52,4
+src/include/d3d_device.h,DeviceDesc,default,@size,DeviceDesc,src/d3d/d3d_device.c,0,172
+src/include/d3d_device.h,DeviceDesc,default,size,DWORD,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,DeviceDesc,default,flags,DWORD,src/d3d/d3d_device.c,4,4
+src/include/d3d_device.h,DeviceDesc,default,colorModel,DWORD,src/d3d/d3d_device.c,8,4
+src/include/d3d_device.h,DeviceDesc,default,deviceCaps,DWORD,src/d3d/d3d_device.c,12,4
+src/include/d3d_device.h,DeviceDesc,default,transformSize,DWORD,src/d3d/d3d_device.c,16,4
+src/include/d3d_device.h,DeviceDesc,default,transformCaps,DWORD,src/d3d/d3d_device.c,20,4
+src/include/d3d_device.h,DeviceDesc,default,clipping,int,src/d3d/d3d_device.c,24,4
+src/include/d3d_device.h,DeviceDesc,default,lightingSize,DWORD,src/d3d/d3d_device.c,28,4
+src/include/d3d_device.h,DeviceDesc,default,lightingCaps,DWORD,src/d3d/d3d_device.c,32,4
+src/include/d3d_device.h,DeviceDesc,default,lightingModel,DWORD,src/d3d/d3d_device.c,36,4
+src/include/d3d_device.h,DeviceDesc,default,lightCount,DWORD,src/d3d/d3d_device.c,40,4
+src/include/d3d_device.h,DeviceDesc,default,line,PrimitiveCaps,src/d3d/d3d_device.c,44,56
+src/include/d3d_device.h,DeviceDesc,default,triangle,PrimitiveCaps,src/d3d/d3d_device.c,100,56
+src/include/d3d_device.h,DeviceDesc,default,renderDepth,DWORD,src/d3d/d3d_device.c,156,4
+src/include/d3d_device.h,DeviceDesc,default,zBufferDepth,DWORD,src/d3d/d3d_device.c,160,4
+src/include/d3d_device.h,DeviceDesc,default,maxBufferSize,DWORD,src/d3d/d3d_device.c,164,4
+src/include/d3d_device.h,DeviceDesc,default,maxVertexCount,DWORD,src/d3d/d3d_device.c,168,4
+src/include/d3d_device.h,ViewportDesc,default,@size,ViewportDesc,src/d3d/d3d_device.c,0,44
+src/include/d3d_device.h,ViewportDesc,default,size,DWORD,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,ViewportDesc,default,x,DWORD,src/d3d/d3d_device.c,4,4
+src/include/d3d_device.h,ViewportDesc,default,y,DWORD,src/d3d/d3d_device.c,8,4
+src/include/d3d_device.h,ViewportDesc,default,width,DWORD,src/d3d/d3d_device.c,12,4
+src/include/d3d_device.h,ViewportDesc,default,height,DWORD,src/d3d/d3d_device.c,16,4
+src/include/d3d_device.h,ViewportDesc,default,scaleX,float,src/d3d/d3d_device.c,20,4
+src/include/d3d_device.h,ViewportDesc,default,scaleY,float,src/d3d/d3d_device.c,24,4
+src/include/d3d_device.h,ViewportDesc,default,maxX,float,src/d3d/d3d_device.c,28,4
+src/include/d3d_device.h,ViewportDesc,default,maxY,float,src/d3d/d3d_device.c,32,4
+src/include/d3d_device.h,ViewportDesc,default,minZ,float,src/d3d/d3d_device.c,36,4
+src/include/d3d_device.h,ViewportDesc,default,maxZ,float,src/d3d/d3d_device.c,40,4
+src/include/d3d_device.h,D3DColor,default,@size,D3DColor,src/d3d/d3d_device.c,0,16
+src/include/d3d_device.h,D3DColor,default,r,float,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DColor,default,g,float,src/d3d/d3d_device.c,4,4
+src/include/d3d_device.h,D3DColor,default,b,float,src/d3d/d3d_device.c,8,4
+src/include/d3d_device.h,D3DColor,default,a,float,src/d3d/d3d_device.c,12,4
+src/include/d3d_device.h,MaterialDesc,default,@size,MaterialDesc,src/d3d/d3d_device.c,0,80
+src/include/d3d_device.h,MaterialDesc,default,size,DWORD,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,MaterialDesc,default,diffuse,D3DColor,src/d3d/d3d_device.c,4,16
+src/include/d3d_device.h,MaterialDesc,default,ambient,D3DColor,src/d3d/d3d_device.c,20,16
+src/include/d3d_device.h,MaterialDesc,default,specular,D3DColor,src/d3d/d3d_device.c,36,16
+src/include/d3d_device.h,MaterialDesc,default,emissive,D3DColor,src/d3d/d3d_device.c,52,16
+src/include/d3d_device.h,MaterialDesc,default,power,float,src/d3d/d3d_device.c,68,4
+src/include/d3d_device.h,MaterialDesc,default,texture,DWORD,src/d3d/d3d_device.c,72,4
+src/include/d3d_device.h,MaterialDesc,default,rampSize,DWORD,src/d3d/d3d_device.c,76,4
+src/include/d3d_device.h,DirectDraw,default,@size,struct DirectDraw,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,DirectDraw,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,DirectDrawSurface,default,@size,struct DirectDrawSurface,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,DirectDrawSurface,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,Direct3D,default,@size,struct Direct3D,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,Direct3D,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DDevice,default,@size,struct D3DDevice,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DDevice,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DViewport,default,@size,struct D3DViewport,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DViewport,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DMaterial,default,@size,struct D3DMaterial,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DMaterial,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DExecuteBuffer,default,@size,struct D3DExecuteBuffer,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,D3DExecuteBuffer,default,lpVtbl,const struct  *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,ExecuteBatch,1,@size,ExecuteBatch,src/d3d/d3d_device.c,0,72
+src/include/d3d_device.h,ExecuteBatch,1,buffer,D3DExecuteBuffer *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,ExecuteBatch,1,lock,ExecuteBufferDesc,src/d3d/d3d_device.c,4,20
+src/include/d3d_device.h,ExecuteBatch,1,nextVertex,void *,src/d3d/d3d_device.c,24,4
+src/include/d3d_device.h,ExecuteBatch,1,vertices,void *,src/d3d/d3d_device.c,28,4
+src/include/d3d_device.h,ExecuteBatch,1,instructions,void *,src/d3d/d3d_device.c,32,4
+src/include/d3d_device.h,ExecuteBatch,1,nextInstruction,void *,src/d3d/d3d_device.c,36,4
+src/include/d3d_device.h,ExecuteBatch,1,stateHeader,void *,src/d3d/d3d_device.c,40,4
+src/include/d3d_device.h,ExecuteBatch,1,triangleHeader,void *,src/d3d/d3d_device.c,44,4
+src/include/d3d_device.h,ExecuteBatch,1,auxiliaryHeader,void *,src/d3d/d3d_device.c,48,4
+src/include/d3d_device.h,ExecuteBatch,1,lineHeader,void *,src/d3d/d3d_device.c,52,4
+src/include/d3d_device.h,ExecuteBatch,1,vertexCount,int,src/d3d/d3d_device.c,56,4
+src/include/d3d_device.h,ExecuteBatch,1,triangleCount,int,src/d3d/d3d_device.c,60,4
+src/include/d3d_device.h,ExecuteBatch,1,lineCount,int,src/d3d/d3d_device.c,64,4
+src/include/d3d_device.h,ExecuteBatch,1,locked,int,src/d3d/d3d_device.c,68,4
+src/include/d3d_device.h,EnumeratedDevice,1,@size,EnumeratedDevice,src/d3d/d3d_device.c,0,372
+src/include/d3d_device.h,EnumeratedDevice,1,guid,GUID *,src/d3d/d3d_device.c,0,4
+src/include/d3d_device.h,EnumeratedDevice,1,guidValue,GUID,src/d3d/d3d_device.c,4,16
+src/include/d3d_device.h,EnumeratedDevice,1,description,char *,src/d3d/d3d_device.c,20,4
+src/include/d3d_device.h,EnumeratedDevice,1,name,char *,src/d3d/d3d_device.c,24,4
+src/include/d3d_device.h,EnumeratedDevice,1,hardware,DeviceDesc,src/d3d/d3d_device.c,28,172
+src/include/d3d_device.h,EnumeratedDevice,1,software,DeviceDesc,src/d3d/d3d_device.c,200,172
+src/include/tr_alcmd.h,ScriptVars,1,@size,ScriptVars,src/main/tr_alcmd.c,0,24
+src/include/tr_alcmd.h,ScriptVars,1,vars,float [4],src/main/tr_alcmd.c,0,16
+src/include/tr_alcmd.h,ScriptVars,1,flags,int,src/main/tr_alcmd.c,16,4
+src/include/tr_alcmd.h,ScriptVars,1,depth,int,src/main/tr_alcmd.c,20,4
+src/include/tr_alcmd.h,StuckState,1,@size,StuckState,src/main/tr_alcmd.c,0,52
+src/include/tr_alcmd.h,StuckState,1,box,BoundBox,src/main/tr_alcmd.c,0,24
+src/include/tr_alcmd.h,StuckState,1,push,Point3D,src/main/tr_alcmd.c,24,12
+src/include/tr_alcmd.h,StuckState,1,count,byte,src/main/tr_alcmd.c,36,1
+src/include/tr_alcmd.h,StuckState,1,total,byte,src/main/tr_alcmd.c,37,1
+src/include/tr_alcmd.h,StuckState,1,max_hp,unsigned short,src/main/tr_alcmd.c,38,2
+src/include/tr_alcmd.h,StuckState,1,diff,Point3D,src/main/tr_alcmd.c,40,12
+src/include/tr_alcmd.h,CmdParms,1,@size,CmdParms,src/main/tr_alcmd.c,0,12
+src/include/tr_alcmd.h,CmdParms,1,dptr,byte *,src/main/tr_alcmd.c,0,4
+src/include/tr_alcmd.h,CmdParms,1,pos,Point3D,src/main/tr_alcmd.c,0,12
+src/include/tr_alcmd.h,LocalHit,1,@size,LocalHit,src/main/tr_alcmd.c,0,12
+src/include/tr_alcmd.h,LocalHit,1,delta,Point3D,src/main/tr_alcmd.c,0,12
+src/include/tr_alcmd.h,LocalHit,1,offset,float [3],src/main/tr_alcmd.c,0,12
+src/include/tr_alcmd.h,dampy_teleport,1,@size,dampy_teleport,src/main/tr_alcmd.c,0,20
+src/include/tr_alcmd.h,dampy_teleport,1,newarena,arena_struct *,src/main/tr_alcmd.c,0,4
+src/include/tr_alcmd.h,dampy_teleport,1,x,float,src/main/tr_alcmd.c,4,4
+src/include/tr_alcmd.h,dampy_teleport,1,y,float,src/main/tr_alcmd.c,8,4
+src/include/tr_alcmd.h,dampy_teleport,1,z,float,src/main/tr_alcmd.c,12,4
+src/include/tr_alcmd.h,dampy_teleport,1,vpn,float,src/main/tr_alcmd.c,16,4
