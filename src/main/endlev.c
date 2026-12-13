@@ -341,7 +341,7 @@ int splitPoly(EndPoly *p)
 int delayPoly(EndPoly *p)
 {
     p->angvel -= g_timing.g_frame_dt_ticks;
-    if (p->angvel < 0) {
+    if (p->angvel < 0.0) {
         p->angvel = 0;
         p->vel[2] = 0;
         p->vel[0] = 0;

@@ -2030,8 +2030,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "c73c0f4faa9208ba6d0e7b34a9587ca4b448e7fabe29e859af083cf703dfca8d",
-   "preprocessed_sha256": "06d51aa9c436824b2bc45ccf9feb1050a8a68c4bae894251ecc75e613a2ef3df",
+   "source_sha256": "7cee67b1382f7053d1db5a419c25daaa1d4d12a24ba5f27bfdca139f62b51062",
+   "preprocessed_sha256": "fb2e80392377f5afe153babe1ecd9a43c8a8cf9581962f4d5de05f3e9512fba6",
    "functions": {
     "ENDLEV_finit_": {
      "va": "0040ac8c",
@@ -2052,6 +2052,12 @@
      "va": "0040ae9c",
      "size": 256,
      "local": false
+    },
+    "delayPoly_": {
+     "va": "0040b238",
+     "size": 72,
+     "local": false,
+     "held-boundary": "HIGHLOW to entry"
     },
     "ENDPOLY_Rise_": {
      "va": "0040b280",
