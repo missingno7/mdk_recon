@@ -1,0 +1,157 @@
+symbol,va,left,right,mdk95,mdk3dfx
+collide_aliens,0049001c,stereo_eye 00490018+4,cheat_mask 00490028-12,004999d4,004909b4
+bones_palette_tree,00490100,,,00499adc,00490a98
+radar_ring,00490d4c,,,0049a70c,004916bc
+null_uv,00490d9c,,,0049a764,00491710
+climb,00490db8,detail_toggle 00490db0+8,eventState 00490de0-40,0049b718,0049268c
+fall_pitch,00490dbc,detail_toggle 00490db0+12,eventState 00490de0-36,0049b71c,00492690
+draw_time,00490dc8,detail_toggle 00490db0+24,eventState 00490de0-24,0049b728,0049269c
+clip_time,00490dcc,detail_toggle 00490db0+28,eventState 00490de0-20,0049b72c,004926a0
+eventPosition,00490de4,eventState 00490de0+4,option_a 00490e08-36,0049b744,004926b8
+scope_target_anim,00490e10,view_reset 00490e0c+4,,0049b770,004926e4
+bomb_target,00490e14,view_reset 00490e0c+8,,0049b774,004926e8
+song_bytes_left,00490e18,view_reset 00490e0c+12,,0049b778,004926ec
+material_bytes_left,00490e1c,view_reset 00490e0c+16,,0049b77c,004926f0
+display_lut,00491194,,shaded_lut 00491198-4,0049aa70,00491a08
+repeat_key,00491384,,saved_palette 00491388-4,0049ac5c,00491bf4
+packetTable,004919fc,quietSave 004919f8+4,,0049b2ac,00492244
+floorFace,00491afc,,saveFile 00491b30-52,0049b3ac,00492344
+floorPlane,00491b20,,saveFile 00491b30-16,0049b3d0,00492368
+mortar_frames,00491e4c,,,0049b884,004927d4
+strikeCylinder,00491e88,,,0049b8c0,00492810
+bullet_overlay_left,00491ef4,current_mortar 00491ef0+4,,0049b8e8,00492838
+bullet_overlay_centre,00491efc,current_mortar 00491ef0+12,,0049b8f0,00492840
+bullet_overlay_right,00491f04,current_mortar 00491ef0+20,,0049b8f8,00492848
+bullet_camera_left,00491f0c,current_mortar 00491ef0+28,,0049b900,00492850
+bullet_camera_centre,00491f14,current_mortar 00491ef0+36,,0049b908,00492858
+bullet_camera_right,00491f1c,current_mortar 00491ef0+44,,0049b910,00492860
+anim_bang,00491fb4,current_mortar 00491ef0+196,,0049b9a8,004928f8
+air_radius,004920b4,,,0049baa8,004929f8
+ground_radius,004920c0,,,0049bab4,00492a04
+extended_scan_codes,004921fc,key_bits 004921f8+4,,0049bbf0,00492b40
+di_keyboard,00492284,key_bits 004921f8+140,,0049bc78,00492bc8
+direct_sound,00492294,key_bits 004921f8+156,,0049bc88,00492bd8
+force_software,004922b0,,,0049bc94,00492bf4
+di_keyboard_acquired,004922b4,,,0049bc98,00492bf8
+window_class,004922bc,,,0049bca0,00492c00
+window_title,004922c0,,,0049bca4,00492c04
+movie_video_flags,00499cc8,,movie_dpcm_delta 00499cd0-8,0049c930,00493898
+movie_display_mode,00499ccc,,movie_dpcm_delta 00499cd0-4,0049c934,0049389c
+movie_mode_initialized,00499ef4,movie_show_callback 00499ef0+4,movie_held 00499f00-12,0049cb5c,00493ac4
+movie_decoder_unprotected,00499f08,movie_prepared 00499f04+4,,0049cb70,00493ad8
+save_preview,004d0c10,,,0049f010,004c2060
+shatter_direction,004d5358,,,004a2438,004c663c
+shatter_position,004d5374,,,004a2448,004c6648
+last_fall_time,0050146c,,memblock 00501474-8,004ce6a8,004c686c
+fall_control,0050150c,control 005014a4+104,,004ce748,004c690c
+stream_x_accel,0050151c,control 005014a4+120,,004ce758,004c691c
+stream_y_accel,00501520,control 005014a4+124,,004ce75c,004c6920
+select_next,0050153c,control 005014a4+152,,004ce778,004c693c
+select_prev,00501540,control 005014a4+156,,004ce77c,004c6940
+select_slot,0050154c,control 005014a4+168,,004ce788,004c694c
+palette_subset,005736a4,menu_palette 005735e4+192,,005408e0,00538aa4
+viewAngle,00573914,camera 005738ec+40,zoom 0057391c-8,00540b50,00538d14
+plat_z,00573a1c,damp_collis 00573a18+4,damp_enemies 00573a2c-16,00540c58,00538e1c
+foot_offset,00573a20,damp_collis 00573a18+8,damp_enemies 00573a2c-12,00540c5c,00538e20
+contact_mask,00573a28,damp_collis 00573a18+16,damp_enemies 00573a2c-4,00540c64,00538e28
+enable_motion,00573a30,damp_enemies 00573a2c+4,damp_firing 00573a38-8,00540c6c,00538e30
+enable_control,00573a34,damp_enemies 00573a2c+8,damp_firing 00573a38-4,00540c70,00538e34
+damp_jumping,00573a44,damp_firing 00573a38+12,sniper_mode 00573a60-28,00540c80,00538e44
+damp_shake_lx,00573aac,camera_shake 00573aa8+4,view_active 00573acc-32,00540ce8,00538eac
+damp_shake_ly,00573ab4,camera_shake 00573aa8+12,view_active 00573acc-24,00540cf0,00538eb4
+damp_sshakex,00573abc,camera_shake 00573aa8+20,view_active 00573acc-16,00540cf8,00538ebc
+damp_sshakey,00573ac0,camera_shake 00573aa8+24,view_active 00573acc-12,00540cfc,00538ec0
+target_ticks,00573ad0,view_active 00573acc+4,song_a 00573ad4-4,00540d0c,00538ed0
+song_volume,00573adc,song_b 00573ad8+4,g_current_arena 00573af4-24,00540d18,00538edc
+previous_song_a,00573ae0,song_b 00573ad8+8,g_current_arena 00573af4-20,00540d1c,00538ee0
+previous_song_b,00573ae4,song_b 00573ad8+12,g_current_arena 00573af4-16,00540d20,00538ee4
+previous_song_volume,00573ae8,song_b 00573ad8+16,g_current_arena 00573af4-12,00540d24,00538ee8
+alarm_ticks,00573aec,song_b 00573ad8+20,g_current_arena 00573af4-8,00540d28,00538eec
+exit_alarm_ticks,00573af0,song_b 00573ad8+24,g_current_arena 00573af4-4,00540d2c,00538ef0
+previous_anim,00573af8,g_current_arena 00573af4+4,damp_mat_loading 00573b00-8,00540d34,00538ef8
+damp_sturbo,00573afc,g_current_arena 00573af4+8,damp_mat_loading 00573b00-4,00540d38,00538efc
+bullet_view_mode,00573b08,corridor_loading 00573b04+4,damp_hurtmeter 00573b20-24,00540d44,00538f08
+movement_or_cursor,00573b0c,corridor_loading 00573b04+8,damp_hurtmeter 00573b20-20,00540d48,00538f0c
+verticalSpeed,00573b14,corridor_loading 00573b04+16,damp_hurtmeter 00573b20-12,00540d50,00538f14
+pitch_adjust,00573b1c,corridor_loading 00573b04+24,damp_hurtmeter 00573b20-4,00540d58,00538f1c
+old_arena,00573b24,damp_hurtmeter 00573b20+4,song_loading 00573b2c-8,00540d60,00538f24
+old_show,00573b28,damp_hurtmeter 00573b20+8,song_loading 00573b2c-4,00540d64,00538f28
+song_name_a,00573b34,song_arena 00573b30+4,damp_varflags 00573b5c-40,00540d70,00538f34
+song_name_b,00573b40,song_arena 00573b30+16,damp_varflags 00573b5c-28,00540d7c,00538f40
+damp_vars,00573b4c,song_arena 00573b30+28,damp_varflags 00573b5c-16,00540d88,00538f4c
+red_flash,00573b70,white_flash 00573b68+8,platform_object 00573b84-20,00540dac,00538f70
+pivot_distance,00573b78,white_flash 00573b68+16,platform_object 00573b84-12,00540db4,00538f78
+pivot_height,00573b7c,white_flash 00573b68+20,platform_object 00573b84-8,00540db8,00538f7c
+platform_mask,00573b88,platform_object 00573b84+4,ledge_state 00573b8c-4,00540dc4,00538f88
+g_arena_palette_count,00573b90,ledge_state 00573b8c+4,traverse_overlay_sounds 00573b94-4,00540dcc,00538f90
+invulnerable_time,00573bd4,traverse_overlay_sounds 00573b94+64,damp_activepowerup 00573c18-68,00540e10,00538fd4
+strikeTarget,00573bdc,traverse_overlay_sounds 00573b94+72,damp_activepowerup 00573c18-60,00540e18,00538fdc
+on_floor,00573c10,traverse_overlay_sounds 00573b94+124,damp_activepowerup 00573c18-8,00540e4c,00539010
+teethInFlight,00573c1c,damp_activepowerup 00573c18+4,decoy 00573c20-4,00540e58,0053901c
+draw_flags,00573c34,damp_controlalien 00573c30+4,fire_ticks 00573c3c-8,00540e70,00539034
+health_bar_seconds,00573c74,used_codes 00573c70+4,free_alien 00573c94-32,00540eb0,00539074
+health_bar_object,00573c78,used_codes 00573c70+8,free_alien 00573c94-28,00540eb4,00539078
+suppress_abort,005742e4,no_die 005742e0+4,blink_counter 005742e8-4,00541514,005396d8
+hotkeys_enabled,005742ec,blink_counter 005742e8+4,travname 005742f4-8,0054151c,005396e0
+cpu_type,005742f0,blink_counter 005742e8+8,travname 005742f4-4,00541520,005396e4
+stereo_enabled,00574314,sky_mode 00574304+16,stereo 00574318-4,00541544,00539708
+clip_timer,005743eb,player 00574324+199,,0054161b,005397df
+super_chain_ticks,005743ef,player 00574324+203,,0054161f,005397e3
+air_strike,0057440b,player 00574324+231,,0054163b,005397ff
+fontsml,00574420,,,00541644,00539810
+fontbig,00574424,,,00541648,00539814
+health_sound,005744a4,traverse_sounds 00574440+100,cow_sound 005744ac-8,0054c634,00544ec4
+wmib_sound,005744cc,cow_sound 005744ac+32,,0054c65c,00544eec
+bone_sound,005744d0,cow_sound 005744ac+36,,0054c660,00544ef0
+scope_main,00574ae4,,,0054c674,00544f10
+wmibAnim,00574b0c,,,0054c698,00544f28
+nukeAnim,00574b18,arena_list 00574ae0+56,command_table 00574b2c-20,0054c6a8,00544f38
+holoAnim,00574b1c,arena_list 00574ae0+60,command_table 00574b2c-16,0054c6ac,00544f3c
+thumperAnim,00574b24,arena_list 00574ae0+68,command_table 00574b2c-8,0054c6b4,00544f44
+input_active,0057ea14,live_joystick 0057ea10+4,keys 0057ea30-28,0054b534,00543764
+key_tab,0057eaac,debug_s_pressed 0057ea80+44,pointer_x 0057eb14-104,0054b5cc,005437fc
+script_trigger,0057eac0,debug_s_pressed 0057ea80+64,pointer_x 0057eb14-84,0054b5e0,00543810
+display_row,0057ed20,,,0054b834,00543a30
+capturing,0057f1a8,,joy_sample 0057f1b0-8,0054bca8,00543ebc
+key_row,0057f1ac,,joy_sample 0057f1b0-4,0054bcac,00543ec0
+joy_button,0057f1d0,joy_sample 0057f1b0+32,saved_joyon 0057f1d8-8,0054bcd0,00543ee4
+joy_axes,0057f1d4,joy_sample 0057f1b0+36,saved_joyon 0057f1d8-4,0054bcd4,00543ee8
+joy_buttons,0057f1e0,joy_row 0057f1dc+4,,0054bce0,00543ef4
+joy_limit,0057f1e4,joy_row 0057f1dc+8,,0054bce4,00543ef8
+repeat_at,0057f238,,,0054bd30,00543f48
+mouse_column,0057f244,,mouse_row 0057f24c-8,0054bd38,00543f54
+mouse_axes,0057f248,,mouse_row 0057f24c-4,0054bd3c,00543f58
+mouse_buttons,0057f250,mouse_row 0057f24c+4,,0054bd44,00543f60
+paused,0057f298,,,0054bd50,00543fa8
+frame_total,0057f29c,,,0054bd90,00543fb4
+elapsed,0057f2a4,,,0054bd54,00543fac
+time_total,0057f2a8,,,0054bd98,00543fbc
+test_done,0057f2ac,,,0054bd58,00543fb0
+strikePath,0057fb30,,,0054ca00,00545290
+roll_set,0057ff74,next_damp_animpri 0057ff70+4,next_damp_anim 0057ff78-4,0054cb04,00545394
+game_window,00581814,,,0054d7a4,00546034
+movie_audio_read_index,0059a228,,movie_input_buffer 0059a258-48,0054fcb8,00553b58
+movie_audio_caps,0059a230,,movie_input_buffer 0059a258-40,0054fcc0,00553b60
+movie_screen_width,0059a244,,movie_input_buffer 0059a258-20,0054fcd4,00553b74
+movie_bank_switch,0059a248,,movie_input_buffer 0059a258-16,0054fcd8,00553b78
+movie_frames_dropped,0059a24c,,movie_input_buffer 0059a258-12,0054fcdc,00553b7c
+movie_audio_compressed,0059a250,,movie_input_buffer 0059a258-8,0054fce0,00553b80
+movie_audio_16bit,0059a268,movie_chunk 0059a264+4,,0054fcf8,00553b98
+movie_audio_write_pos,0059a26c,movie_chunk 0059a264+8,,0054fcfc,00553b9c
+movie_frames_shown,0059a270,movie_chunk 0059a264+12,,0054fd00,00553ba0
+movie_screen_height,0059a274,movie_chunk 0059a264+16,,0054fd04,00553ba4
+movie_display_height,0059a278,movie_chunk 0059a264+20,,0054fd08,00553ba8
+movie_dst_x,0059a588,movie_alloc 0059a580+8,movie_stream 0059a594-12,00550018,00553eb8
+movie_dst_y,0059a58c,movie_alloc 0059a580+12,movie_stream 0059a594-8,0055001c,00553ebc
+movie_audio_packet_bytes,0059a590,movie_alloc 0059a580+16,movie_stream 0059a594-4,00550020,00553ec0
+movie_chunk_offset,0059a598,movie_stream 0059a594+4,movie_free 0059a59c-4,00550028,00553ec8
+movie_audio_stereo,0059a5a0,movie_free 0059a59c+4,,00550030,00553ed0
+movie_chunk_data,0059a5a4,movie_free 0059a59c+8,movie_clock_deadline 0059a6a4-256,00550034,00553ed4
+movie_audio_positions,0059a5a8,movie_free 0059a59c+12,movie_clock_deadline 0059a6a4-252,00550038,00553ed8
+movie_clock_period,0059a698,movie_free 0059a59c+252,movie_clock_deadline 0059a6a4-12,00550128,00553fc8
+movie_display_width,0059a69c,movie_free 0059a59c+256,movie_clock_deadline 0059a6a4-8,0055012c,00553fcc
+movie_track_mask,0059a6a0,,movie_clock_deadline 0059a6a4-4,00550130,00553fd0
+movie_audio_write_index,0059a6ac,movie_read 0059a6a8+4,,0055013c,00553fdc
+movie_decoder_buffer,0059a6b0,movie_read 0059a6a8+8,,00550140,00553fe0
+movie_pixel_translation,0059a6b4,movie_read 0059a6a8+12,,00550144,00553fe4
+movie_display_59a8c0,0059a8c0,movie_bank_window 0059a8bc+4,movie_width_bytes 0059a8c4-4,00550350,005541f0

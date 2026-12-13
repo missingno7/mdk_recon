@@ -445,20 +445,43 @@ def bss_agreement(img, mod, record, fields):
         f["anchor"] = f["offset"] in starts and (f["symbol"] is None or f["offset"]==f["start"])
 
 
+# Reviewed initializer VA -> exact destination HIGHLOW. D39a is an interior block.
+SOUND_CLEAR_SITES = {0x402b40:0x402b50, 0x46eeb0:0x46ef31}
+
+
 def sound_span(img, tu, record, fields, rows, runtime):
-    """Audited Watcom register ABI full-buffer clear, with the callee re-proved by D37."""
+    """Audited Watcom register ABI full-buffer clears, with the callee re-proved by D37."""
+    if tu not in ("src/main/3d_sound.c","src/share/winsound.c"):
+        return None
+    if runtime["STRICT"].get("004793c0",{}).get("member")!="clib3r/memset":
+        return None
+    if tu=="src/share/winsound.c":
+        va = 0x46eeb0
+        if va not in rows:
+            return None
+        owner,row = rows[va]
+        # D39a: mov ebx,1800h / mov eax,580000h / xor edx,edx / call memset_
+        if (owner==tu and row["status"]=="STRICT" and row["name"]=="SoundInit_"
+                and va+row["size"]>=0x46ef3c
+                and record["va"]=="00580000" and record["size"]==0x1800
+                and img.read_va(0x46ef2b,17).hex()=="bb00180000b80000580031d2e884a40000"
+                and (0x46ef38,"memset_",0x4793c0) in row["resolved"]
+                and any(f["reader"]==va and f["site"]==SOUND_CLEAR_SITES[va]
+                        and f["anchor"] and f["offset"]==0 and not f["external"]
+                        and f["symbol"]=="_sound_buffers" for f in fields)):
+            return va
+        return None
     va = 0x402b40
-    if tu!="src/main/3d_sound.c" or va not in rows:
+    if va not in rows:
         return None
     owner,row = rows[va]
     # mov ebx,size / mov eax,base / xor edx,edx / mov ecx,... / call memset_
     if (owner==tu and row["status"]=="STRICT" and row["name"]=="SOUND_Init_"
-            and runtime["STRICT"].get("004793c0",{}).get("member")=="clib3r/memset"
             and (0x402b5c,"memset_",0x4793c0) in row["resolved"]
             and img.read_va(va,11).hex()=="5589e5535152565789c7bb"
             and img.u32_va(va+11)==record["size"] and img.read_va(va+15,1)==b"\xb8"
             and img.read_va(va+20,3)==b"\x31\xd2\xb9" and img.read_va(va+27,1)==b"\xe8"
-            and any(f["reader"]==va and f["site"]==va+16 and f["anchor"] and f["offset"]==0
+            and any(f["reader"]==va and f["site"]==SOUND_CLEAR_SITES[va] and f["anchor"] and f["offset"]==0
                     for f in fields)):
         return va
 
@@ -475,7 +498,7 @@ def bss_witness(fields, span=None, omit=None, evidence=None):
             evidence.extend([starts[0],starts[min(starts.keys()-{0})]])
         return "distinct PUBDEF offsets"
     if span is not None and span!=omit:
-        clear = next((f for f in others if f["reader"]==span and f["site"]==span+16
+        clear = next((f for f in others if f["reader"]==span and f["site"]==SOUND_CLEAR_SITES.get(span)
                       and f["anchor"] and f["offset"]==0),None)
         peer = next((f for f in others if f["reader"]!=span and f["offset"]>=0),None)
         if clear and peer:

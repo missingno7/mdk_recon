@@ -1,0 +1,17 @@
+﻿A movie_audio_caps Buffer address followed by size 14h store at 00486958 in sound-buffer query.
+B movie_audio_16bit,movie_audio_compressed,movie_audio_stereo Separate options stored 0048687f..0048688c. Audio writer tests sample width at 00486e20, compression 00486e61 and channels 00486e6e.
+B movie_audio_packet_bytes Queue length reused in circular buffer subtraction and addition modulo buffer capacity at 00486a8e and 00486b99.
+B movie_audio_read_index,movie_audio_write_index,movie_audio_positions Separate queue indices compared at 00486c24 and used for indexed position array in playback and enqueue paths.
+B movie_audio_write_pos Byte cursor initialized at 0048694e and used with position queue and capacity in service and enqueue paths.
+B movie_bank_switch Final movie_mode parameter at 00485d08 gated in step. Identifies slot only, callback ABI unproven.
+A movie_chunk_data,movie_chunk_offset ESI pointer and EBX offset saved at 00486756 and 0048675d and reloaded on entry to step 004861bd..004861c4.
+A movie_clock_period Timer configuration compares and stores interval at 00486807..0048681c and tick uses same field with deadline.
+A movie_decoder_buffer Reciprocal context +2ch transfers in load and save 0048783b and 004878f8.
+B movie_display_59a8c0 Shared presentation state store 00487218 and mapped presentation load 0048d16e. Neutral address label.
+B movie_display_height,movie_display_width Single stores mirror the same incoming height ECX and width EAX as screen dimensions 00485c79..00485c8d. No claim about later use.
+A movie_screen_height,movie_screen_width First two mode parameters in order width then height. Bounds compared independently against x and y during step and read in presentation.
+A movie_dst_x,movie_dst_y Ordered prep parameters independently checked against screen width and height in step then passed to presentation.
+B movie_frames_dropped,movie_frames_shown Prep resets both, getter returns both. 00486683 counts frame commands including skips, 00486709 increments on presentation bypass. Shown denotes attempted frames.
+B movie_gradient_palette Palette callback first argument at 00487373 immediately before indirect call, identifying source buffer only.
+A movie_pixel_translation EBX table used by byte to word lookup at 0048d463 with three repeated loads in decoder.
+A movie_track_mask Prep shifts track selector with fallback one, step uses bit test at 004863cd.

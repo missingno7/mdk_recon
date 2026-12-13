@@ -1,0 +1,113 @@
+﻿A extended_scan_codes Same byte map indexed by masked codes in polling and scan message handler.
+A di_keyboard Interface used in poll, input setup, teardown and window focus handling.
+A direct_sound DirectSoundCreate output pointer 0046eed5 used for sample buffers, movies and shutdown.
+A previous_video_left,previous_video_top Matched assignments from video_left and video_top in that order at 0046f6d3 and 0046f6e2, then movement reads.
+B force_software Stored by init_window and checked by device enumeration and DirectDraw startup, distinct from HEL override.
+B di_keyboard_acquired Poll and window event paths share acquire state alongside keyboard interface.
+A window_class,window_title Identical MDK strings distinguished by class registration at first address and CreateWindowExA argument positions.
+B palette_changed Byte set in palette effect path, tested and cleared by render loop.
+B current_batch Shared pointer dereferenced across batch setup, submission and unlock.
+B scene_count Scene begin and initialization share counter with material and texture surface paths.
+A force_hel Explicit Forcing HEL usage message at 004023c0 and device enumeration guard.
+B d3d_viewport Device creation out pointer at 00472b5c, execution use and release on shutdown.
+B back_surface Distinct from primary in dual-buffer presentation, clear and release at 00474355.
+B direct_draw_palette Output in palette init plus writes and flushes before release in DD shutdown.
+B max_texture_size Shared limit used by constraining routine, setup, configuration and D3D options.
+A IID_IDirect3D 16-byte GUID matches DX5 d3d.h IID_IDirect3D and query path.
+A iid_d3d_texture 16-byte GUID matches DX5 d3d.h IID_IDirect3DTexture at both texture probes and load.
+B movie_video_flags Bit 4 test during mode setup, setter 00485ec0 and presentation and video configuration use.
+B movie_display_mode Selector set to 3 or 4 at 00485ed0 and consumed by mapped and ordinary presentation.
+B movie_mode_initialized Reset by mode setup, checked then set by step at 004863f8..0048643b.
+B movie_decoder_unprotected One-shot guard around VirtualProtect. Records attempt, no claim of success.
+B save_preview Shared buffer accessed from load menu, save menu and write_save.
+B shatter_direction,shatter_position Paired hit and script paths provide data for both UV and plain triangle shattering.
+H last_fall_time Single player handler loads and saves from 005209c4. Time unit uncertain.
+B fall_control Freefall input output at 004092f8 consumed by player at 00413334.
+B stream_x_accel,stream_y_accel Separate signed 180 limits in stream control and corresponding ordered player comparisons 00435dfa and 00435e3e.
+B select_next,select_prev Separate set-to-one input actions with corresponding selection branches in both pickup handlers.
+H select_slot Reset then tested by both handlers, no distinct nonzero direct writer identified.
+B palette_subset Destination of 240h byte range from base palette +c0h in init, reused for arena activation and load.
+B viewAngle Float result directly passed to sincosd at 0041765f, shared camera and sky angle. May be subfield.
+H cursor Smoothing integer shared by game and muse. Exact coordinate unknown.
+B plat_z,foot_offset Platform height result and additive offset separated at 0041d3aa and reciprocal offset store 0041d42d in collision path.
+B contact_mask Two collision path stores, gravity load and bit operations. Distinct from draw mask.
+H enable_motion PS damp_gravity signal is narrower than motion. Verify which controls it gates.
+H enable_control Branches at 00465e99 and 0046607b are consistent with a collision toggle. User control remains ambiguous.
+H damp_jumping Conflict. PS has separate damp_chuting and damp_jumping. Mapped PC users favor chuting.
+B damp_shake_lx,damp_shake_ly PS int[2] names, PC paired storage eight bytes apart and clamps against horizontal 20 and vertical 60 origins in render path.
+B damp_sshakex,damp_sshakey PS fixed scalar names matched by PC paired float stores after origin subtraction at 0041dd2d and 0041dd36 with corresponding camera reads.
+B target_ticks PS damp_bullet_hyst user overlap fits target counter read and adjustment 0041d481..0041d49a and bullet creation store.
+B song_volume Timer raises current song level with 7fffh cap in contrast to old channels.
+B previous_song_a,previous_song_b,previous_song_volume Paired handles in play and load paths, old level adjustment and channel use 00419070..004190be.
+B alarm_ticks PS damp_alerting user overlap. Timer update, script store of 10 and alert droid checks.
+H exit_alarm_ticks Parallel timer reset by both destruction paths. Exit meaning unverified.
+H previous_anim Possible conflict. PS damp_sproff usage and sniper reset do not establish a prior animation.
+H damp_sturbo Same PS integer name but only one PC input routine. Latch purpose uncertain.
+B bullet_view_mode Set around three camera calls in draw_bullet_views and tested by alien drawing.
+H movement_or_cursor Layout warning. PS damp_inertia is four flixed elements, verticalSpeed at PC +8 may be a component.
+B verticalSpeed Repeated float motion term in gravity, jumping and landing controls. Component only, may overlap PS inertia vector.
+B pitch_adjust PS damp_lookud overlap fits camera angle, sniper input and bullet direction consumers.
+B old_arena,old_show Paired last-value tracking in traversal at 0041de8b..0041ded4 with teardown and restore readers.
+B song_name_a,song_name_b Byte emptiness checks precede use of two addresses 12 bytes apart in song playback, independently passed during loading.
+A damp_vars Selector zero returns 00573b4c at 004409dc, four words before flags. High PS get_var_ptr mapping to flixed[4].
+A last_white_flash,last_red_flash Current values compared to and copied into these slots at 0041dc17..0041dc41 and 0041e07d. Parallel muse path.
+B red_flash PS damp_hurtlut overlap and PC damage writers plus paired current and prior value comparisons in display loop.
+H pivot_distance,pivot_height Both camera terms reset on sniper exit. Need stronger distinction between distance and elevation.
+B platform_mask Drawing and collision bitfield loaded immediately before plat_z computation, shared with gravity.
+B g_arena_palette_count Used after 300h palette copy and before set_palette at 004198a0..004198d9, repeated across material and arena transitions.
+B invulnerable_time PS damp_indestructible and PC duration comparisons in HUD and damage paths with script writer.
+A strikeTarget Explicit bullet_trace_airstrike_target destination 0041f1f9 copied by GenerateBonesAirstrike.
+H on_floor PS damp_standface is a Triangle pointer. Treat as potential pointer rather than inferred boolean.
+H teethInFlight Reset and thrown pickup count only. Need item discriminator.
+B draw_flags Bit tests 20h in draw_arena and 2 in 0041a304 with damage and movement updates.
+B health_bar_seconds,health_bar_object Paired object and 1.0 float stores 0041a87f..0041a885. Separate countdown and status drawing.
+B suppress_abort Startup flag guards abort confirmation state branch at 00403d00.
+B hotkeys_enabled Main key dispatch checks and save menu disable and restore paths.
+B cpu_type Startup check, diagnostics and family 5..15 RDTSC gate at 0043a4c0.
+H stereo_enabled Multiple render branches but distinct stereo slot at 00574318. Need mode distinction.
+B clip_timer Float increment with frame delta 0041eb4a, decremented ammunition at byte immediately before float and 3.0 reload store 00461ef2.
+H super_chain_ticks Indexed accesses across HUD and stats. Confirm array extent and chain type.
+B air_strike Save and restore pair with GenerateBonesAirstrike, thrown pickup and animation use.
+A fontsml,fontbig Direct FONTSML and FONTBIG initialization and respective small and big width and drawing users.
+A health_sound APPLE lookup result at 0041aebd played in powerup code.
+A wmib_sound WMIB lookup result at 0041af53 used by pickup handler.
+A bone_sound BONES lookup result at 0041af65 played by powerup handler.
+A pickup_sound COLLECT lookup result at 0041af77 used by pickup handlers. Indexed expressions may use biased bases.
+B bones_colours Byte tuple initialization and EDX address supplied by Bones effect LUT builder.
+A scope_main SNIPERS1 raw lookup at 0041b817 with current scope bitmap and presentation reads.
+B g_base_palette Base stored by traversal load then copied from +c0h to palette_subset at init.
+B wmibAnim SW_INTER lookup and thrown pickup +114h assignment. Identifies resource slot only.
+A nukeAnim SW_NUKE raw lookup and +114h animation store in thrown pickup.
+A holoAnim SW_DUM_M raw lookup and +114h assignment in trun_holodamp, consistent with low PS holodamp_move_anim.
+A thumperAnim SW_THUMP raw lookup and thrown pickup +114h assignment.
+B g_sky_pixels Traversal load and sky setup pointer with texture offset addition 004746b9 and backdrop use.
+B input_active Init writers with bit tests by axes and mouse/key processing.
+H key_tab Update and axis references. Exact scan bit requires confirmation.
+B script_trigger Key update result at 0042225b tested by alien command handler.
+B display_row Display menu initialization and repeated navigation updates 00425b1e..00425b3c.
+B capturing,key_row Keyboard setup and draw and action pair distinguish capture mode tests from indexed row comparisons.
+B joy_button,joy_axes,joy_buttons Joystick configuration and menu separate selected button, axes and row mappings. Only mappings also used by row renderer.
+B joy_limit Joystick setup byte then repeated menu comparisons to six and load.
+B mouse_column,mouse_axes,mouse_buttons Mouse setup and action share selection and axis state, button mapping additionally read by row helper.
+B test_texture,test_pixels Performance test pixel allocation and texture setup with separate draw and cleanup paths.
+B paused Reset and toggled in performance action. PS homonym alone gives no mapping.
+B frame_total,time_total Integer frame count and float accumulated time used in ratio at 0042af34..0042af3a.
+B elapsed Independent running float sum 0042aeb2..0042aeb8 reset on pause path.
+B test_done Initialized at 0042a90a and latched to one in performance action at 0042ae76.
+H strikePath Single pointer in airstrike generation. Need independent path consumer.
+B roll_set PS did_camera_roll overlap with PC slide and standard control updates.
+A game_window CreateWindowExA result shared with movie ClientToScreen, DD and sound setup.
+A palette_dirty_count,palette_dirty_start Flush zero guard on count, starting index at 00470946 and matching palette effect updates.
+A background_handle Output after init_background_material at 00472cb2 copied to batch +4 by reset.
+B is_software_device Device choice stored at 00472ac3 with startup branch and device initialization use.
+A execute_buffer_bytes Device setup value loaded into EBX for memset of batch +14h at 004710fc..00471107.
+A dd_hardware_caps 13ch-byte caps buffer cleared and passed to DirectDraw capabilities query at 00473e32 with initialization reuse.
+A texture_format_555,texture_format_565,texture_argb4444,texture_argb1555,texture_rgb8 Explicit format string and eight-dword destination in enumeration, copied to descriptor +70h in setup.
+B texture_slots Linked records with a8h stride in pool initialization 00474a28..00474a45.
+B g_sky_wrap_width,g_sky_height Dimensions loaded together, transferred to sky setup and used in backdrop generation and drawing.
+A sky_texture_offset,sky_texture_shifted Separate gate at 004746aa and pixel displacement added at 004746bf, both loaded from traversal.
+B backdrop_origin_x,backdrop_origin_y Paired origin terms shared across backdrop UV computation and sky drawing.
+B d3d_test_texture,d3d_test_pixels D3D options test allocation and texture setup with separate render and release paths.
+A saved_test_colors,saved_test_camera Reciprocal EDI and ESI saves and restores in D3D test init and close at 0047668a/0047679f and 004766a5/004767ab.
+B d3d_test_time Render float accumulator at 00476e65 with init and reset.
+B d3d_selected_option Open resets index repeatedly adjusted and read in D3D option updater.

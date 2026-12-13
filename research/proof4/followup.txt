@@ -1,0 +1,20 @@
+﻿A draw_time,clip_time TIMER_GetTimer 0043a4e4 takes 'CLIP' at 0041d8f3 and 'DRAW' at 0041d902. Return stores at 0041d8fd (clip) and 0041d90c (draw), then pointer loads and subtraction at 0041e371..0041e386.
+A show_raw Guard cmp 0042b01c then JE skips literal 'Raw: %.4f' at 0042b02e and sprintf at 0042b03f.
+A select_slot First of ordered flags at 0050154c. Test selects item zero via 0046ca6b..0046ca7b DAMP_SelectPickup and sniper 0046c906..0046c92b zero store. Successive +4 and +8 flags give indices 1 and 2.
+A super_chain_ticks Countdown at 0041a35d..0041a382. GATTFIRE lookup stored 0041adcc into 00574454 selected if positive at 0046c3ec..0046c406 versus MULTIFIRE from 0041adbd. First element only, array length unresolved.
+A stereo_enabled FALL3D_Init conditional at 00410749 reaches set_stereo_distance(2) at 0041085e. draw_hud 004208bb gates stereo_eye test at 00420aea. Distinct from stereo at 00574318.
+B last_fall_time FALL3D_Action adds g_frame_dt to 005209c4 at 004115e7..004115f3. Player compares current and previous against same threshold at 004131d6..004131f1 and copies current at 0041331d..00413323.
+B strikeCylinder Address in EDI at 0043fbcb then EBX 0043fc10 for cyl_bsp_coll at 0043fc1d, repeated 0043fec5..0043ff17.
+B strikePath Pointer at 0043fb01 through local -24h to CompAllDerivsOpen at 0043fd13 with count 5 and 28h stride. Assigned to +ec at 0043fdcc.
+A on_floor Standing face pointer. PS damp_standface Triangle*. PC 0041db09..0041db1a uses high byte at +20h for 'last BSP ID = %d' and 0042ff83 writes address 00491afc. Boolean interpretation contradicted.
+B floorFace,floorPlane Paired sentinel replacements 0042fae6/0042f9da alien +2b0/+2b4 and 0042ff83/0042ff96 for standing face and plane. PS damp_standface and mapped damp_standplane 00573c14 (medium Plane3D*). Raw 0,1,2,ffff short indices at 00491afc and unit z float at 00491b20+8.
+A teethInFlight X_TOOTH 0043dfa0 and Bones tooth not found 0043e09e, kind 5 stored +30a at 0043dfe2, same kind checked 0043e219 increments counter with threshold 3 at 0043e222..0043e232.
+A key_tab key_bits byte +1 bit 7 at 004221c7..004221e1 gives scan 0x0F, DX5 dinput.h:1077 DIK_TAB.
+B damp_sturbo Same PS integer name. PC toggle 00408356,004089e3 back to 00408368, tested with alternative EDI on three input axes 00408b99 00408c48 00408d0a.
+B collide_aliens Guard follows nonempty damp_enemies check 00465fb8..00465fd3 and bypasses enemy collision tests (hit_bbox_bbox, hit_vec_bbox_2_noz).
+B climb Smoothed delta of current and previous damp_loc.z at 00417549..004175a3 subtracted in camera angle 00417677..00417683.
+B fall_pitch PS high damp_falling 00573a48 scaled and stored 0041769a..004176a6, clamped to 40 and added 004176cb before sincosd.
+B pivot_height,pivot_distance Camera loads height 00573b7c at 0041773a and 00417dd7 then subtracts 00573920. Distance scales trig terms for camera x offset at 00417751..0041776c.
+B cursor Projected integer pair base after project_point 0041872b..00418750, X passed directly to draw_damp_anim 0046475d..00464768.
+B exit_alarm_ticks Parallel timer decreases by g_frame_ticks 004190e0..004190f3, both destruction paths set to 10 only for type 0xf at 0043d27e and 0043d815. Exit understood as destruction. PS damp_killalerting a possible alias only.
+B enable_motion PS damp_gravity correspondence and PC entry guard 00469f07 jumping past gravity. Support limited to gravity-driven motion.

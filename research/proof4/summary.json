@@ -1,0 +1,87 @@
+{
+  "actual_before": {
+    "strict": 1077,
+    "strict_bytes": 374673,
+    "closed": 879,
+    "closed_bytes": 190308,
+    "pending": 198,
+    "normalized": 7,
+    "D39": 121,
+    "D39_same": true,
+    "published": false
+  },
+  "dry_trial": {
+    "strict": 1077,
+    "strict_bytes": 374673,
+    "closed": 1003,
+    "closed_bytes": 248873,
+    "pending": 74,
+    "normalized": 7,
+    "D39": 121,
+    "D39_same": true,
+    "published": false
+  },
+  "delta": {
+    "functions": 124,
+    "bytes": 58565
+  },
+  "A_only_arithmetic": {
+    "functions": 51,
+    "bytes": 19868
+  },
+  "proposed": {
+    "func": 41,
+    "data": 232
+  },
+  "grades": {
+    "A": 125,
+    "B": 148,
+    "H": 8
+  },
+  "before": {
+    "BSS_only": {
+      "functions": 49,
+      "bytes": 10364
+    },
+    "both": {
+      "functions": 19,
+      "bytes": 108435
+    },
+    "identity_only": {
+      "functions": 130,
+      "bytes": 65566
+    }
+  },
+  "after": {
+    "BSS_only": {
+      "functions": 68,
+      "bytes": 118799
+    },
+    "both": {
+      "functions": 0,
+      "bytes": 0
+    },
+    "identity_only": {
+      "functions": 6,
+      "bytes": 7001
+    }
+  },
+  "D39_extra_fields": 12,
+  "D39_changed_records": 0,
+  "speculative_winsound": {
+    "functions": 4,
+    "bytes": 408
+  },
+  "conditional_lead_consumers": {
+    "functions": 8,
+    "bytes": 1932
+  },
+  "leads_without_other_deps": {
+    "functions": 6,
+    "bytes": 1728
+  },
+  "with_separate_span_review_only_if_accepted": {
+    "functions": 1007,
+    "bytes": 249281
+  }
+}

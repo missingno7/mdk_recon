@@ -1,0 +1,34 @@
+tu,base,size,claimed,publics,direct,external,starts,blocked,sole,reason,potential_readers
+src/main/3d_sound.c,004d1b58,7888,True,_sound_mode+0 local,94,0,0,1,1,no second PUBDEF or full span,
+src/main/abortcon.c,004d3a30,4,True,_selection+0 local,11,0,0,3,2,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),
+src/main/bni.c,004d3a40,4,True,_archive+0 local,6,0,0,5,5,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),
+src/main/chunks.c,004d3a50,5046,True,_slime_uvs+0 local _blituv+1280 local _slimemat+3328 local _bubmats+3608 local _trailmat+3720 local _bubuvs+3776 local _trail_texcoords+3904 local _blit_mat+4032 local _bubdim+4480 local _bubble+4504 local _blit_mat_count+4512 local _slimedim+4516 local _slime+4576 local _trailanim+4596 local _traildim+4600 local _chunks+4612 local _wmibtex+4616 global _unusedchunks+4620 local,86,1,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,1,1,missing offset-zero PUBDEF witness,
+src/main/col_lut.c,004d4e10,4,True,_free_nodes+0 local,6,0,0,4,3,no second PUBDEF or full span,
+src/share/cyl_coll.c,004d4e30,136,True,_sweep_state_start+0 global _nodes+4 local _firstcolltime+8 local _allow_slide+12 local _cylmag+16 local _tlist+20 local _endpos+24 local _stopmevalue+36 local _maxslidedot+40 local _slid+44 local _hitpln+48 local _origdir+52 local _hittri+64 local _dir+68 local _startpos+80 local _vlist+92 local _hitpos+96 local _callback+108 local _cylinder+112 local _slidepos+124 local,3,0,20 48 92,2,1,missing offset-zero PUBDEF witness,004093e0 00409680
+src/main/draw_tri.c,00501450,4,False,_draw_tri_materials+0 global,0,0,,0,0,no claiming _BSS record,
+src/main/fall_3d.c,00501460,12,False,,0,0,,0,0,no claiming _BSS record,
+src/share/findhit.c,00501470,4,True,_verts+0 local,2,0,0,2,2,no second PUBDEF or full span,
+src/main/gfx_rle.c,00574430,4,True,_screen+0 global,14,6,0,6,6,no second PUBDEF or full span,
+src/share/gifwrite.c,00574b30,40332,True,_accum+0 local _file+256 local _a_count+260 local _maxcode+264 local _cur_bits+268 local _clear_flg+272 local _free_ent+276 local _n_bits+280 local _cur_accum+284 local _out_count+288 local _maxbits+292 local _codetab+296 local _htab+20308 local _ClearCode+40320 local _EOFCode+40324 local _in_count+40328 local,78,0,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,1,1,missing offset-zero PUBDEF witness,
+src/main/hud.c,0057e8c0,336,True,_hudhudgfx+0 local _hudhudims+84 local,20,0,,2,2,missing offset-zero PUBDEF witness,004210ac
+src/main/intro.c,0057ebdc,4,True,_fire+0 local,3,0,0,2,2,no second PUBDEF or full span,
+src/main/keys.c,0057ebe0,33,True,,4,0,,1,1,missing offset-zero PUBDEF witness,
+src/main/loading.c,00573f90,36,True,_loading+0 global,29,3,0,3,3,known link-order inversion,
+src/main/mem.c,0057ec48,68,True,_heap+0 local,62,0,0,8,4,no second PUBDEF or full span,
+src/main/optutil.c,0057f2dc,20,True,_selected_x+0 local _selected_y+4 local _old_x+8 local _old_y+12 local _scale_time+16 local,15,0,0 4 8 12 16,1,1,self-witness only,
+src/main/perfchec.c,0057f2f0,72,True,_perf_texture+0 local _perf_frames+56 local _perf_pixels+60 local _perf_elapsed+64 local _perf_time+68 local,27,0,0 56 60 64 68,1,1,self-witness only,
+src/main/readcfg.c,0057f340,5,True,_config_path+0 global _config_source+4 global,2,0,0 4,1,1,self-witness only,0042e654
+src/main/stats.c,0057f3a0,1020,True,_text+0 local _stats+64 local,232,0,0 64,1,1,missing offset-zero PUBDEF witness,
+src/main/state_scale.c,0057f79c,212,True,_saved_camera+0 local,2,0,0,2,2,no second PUBDEF or full span,
+src/main/streamer.c,00501574,101632,True,_streamers+0 global,5,0,0,1,1,known link-order inversion,
+src/main/timer.c,0057f8b0,640,True,_profile_names+0 local _profile_cycles+512 local,5,0,0 512,1,1,self-witness only,0043a58c
+src/main/tr_alcmd.c,0057fc30,830,True,_target_yaw+0 global _target_position+4 global _scratch_object+16 global,67,0,0 4 16,1,0,missing offset-zero PUBDEF witness,
+src/share/winkeys.c,0057ffa0,32,True,_keyboard_state+0 global,0,0,,2,0,no direct STRICT field,
+src/share/wininput.c,0057ffc0,64,True,_joy_scale+0 local _joy_center+24 local _joy_valid+48 local _joy_axes+52 local _input_window+56 local _joy_buttons+60 local,2,0,52 60,1,0,missing offset-zero PUBDEF witness,0046e4b0 0046e6a4
+src/share/winsound.c,00580000,6144,True,_sound_buffers+0 global,8,0,0,5,4,no second PUBDEF or full span,
+src/share/window.c,00581810,8,True,_game_instance+0 global _game_window+4 global,2,0,0 4,1,0,self-witness only,
+src/d3d/d3d_execute.c,00581e30,8,True,_execute_state_count+0 global _execute_texture_count+4 global,2,0,0 4,1,0,self-witness only,
+src/d3d/d3d_device.c,00581e40,84,True,_background+0 local _background_handle+80 global,16,0,0 80,2,1,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+src/d3d/d3d_init.c,00581e98,3064,True,_devices+0 local _main_batch+2976 global _suspended_batch+3048 global _is_software_device+3052 global _max_batch_vertices+3056 global _execute_buffer_bytes+3060 global,36,22,0 2976 3048 3056,5,1,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+src/main/ddraw.c,00582a90,2960,False,_draw_drivers+0 local _frame_desc+2208 local _dd_driver_count+2316 local _dd_hardware_caps+2320 global _green_mask_16+2636 global _dd_software_caps+2640 local _red_mask_16+2956 global,0,0,,0,0,no claiming _BSS record,
+src/main/cdcheck.c,00599950,36,True,_cd_volume+0 global _cd_drive+32 global,5,0,0 32,1,1,single site,00479160

@@ -1386,6 +1386,38 @@ class BSSProof(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"full span"):
             object_data.bss_witness([f for f in fields if f["reader"]==init],init)
 
+    def test_d39a_winsound_span(self):
+        tu = "src/share/winsound.c"
+        _,rec,fields,rows = self.fixture(tu)
+        init = 0x46eeb0
+        def span(record=rec, readers=rows, runtime=self.state["runtime-library"]):
+            return object_data.sound_span(self.img,tu,record,fields,readers,runtime)
+        self.assertEqual(span(),init)
+        self.assertIsNone(span(dict(rec,size=rec["size"]-4)))
+        self.assertIsNone(span(runtime={"STRICT":{}}))
+        wrong = dict(rows)
+        wrong[init] = (tu,dict(rows[init][1],name="OtherInit_"))
+        self.assertIsNone(span(readers=wrong))
+        wrong[init] = (tu,dict(rows[init][1],resolved=[]))
+        self.assertIsNone(span(readers=wrong))
+        # Change only the EBX immediate in the observation, never the oracle.
+        bad = bytearray(self.img.read_va(0x46ef2b,17))
+        bad[1] ^= 4
+        with patch.object(self.img,"read_va",return_value=bytes(bad)):
+            self.assertIsNone(span())
+        peers = {f["reader"] for f in fields}-{init}
+        self.assertEqual(peers,{0x46ec98,0x46ed58,0x46edb8,0x46ee28})
+        for omit in peers:
+            pair = []
+            self.assertEqual(object_data.bss_witness(fields,init,omit,pair),
+                             "full-buffer clear and second reader")
+            self.assertEqual(pair[0]["site"],0x46ef31)
+            self.assertIn(pair[1]["reader"],peers-{omit})
+        with self.assertRaisesRegex(ValueError,"full span"):
+            object_data.bss_witness(fields,init,omit=init)
+        with self.assertRaisesRegex(ValueError,"single site"):
+            object_data.bss_witness([f for f in fields if f["reader"]==init],init)
+
     def test_d39_publication_guards(self):
         doc = {"rule":"D39","base":{}}
         with self.assertRaisesRegex(ValueError,"stale D39"):

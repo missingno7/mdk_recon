@@ -61046,6 +61046,90 @@
     }
    ]
   },
+  "0046ec98": {
+   "tu": "src/share/winsound.c",
+   "public": "alloc_sound_buffer_",
+   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "base": "00580000",
+   "size": 6144,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "0046eeb0",
+     "site": "0046ef31",
+     "offset": 0
+    },
+    {
+     "reader": "0046ed58",
+     "site": "0046ed63",
+     "offset": 0
+    }
+   ]
+  },
+  "0046ed58": {
+   "tu": "src/share/winsound.c",
+   "public": "dump_sound_buffers_",
+   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "base": "00580000",
+   "size": 6144,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "0046eeb0",
+     "site": "0046ef31",
+     "offset": 0
+    },
+    {
+     "reader": "0046ec98",
+     "site": "0046ec9e",
+     "offset": 8
+    }
+   ]
+  },
+  "0046edb8": {
+   "tu": "src/share/winsound.c",
+   "public": "collect_sound_duplicates_",
+   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "base": "00580000",
+   "size": 6144,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "0046eeb0",
+     "site": "0046ef31",
+     "offset": 0
+    },
+    {
+     "reader": "0046ec98",
+     "site": "0046ec9e",
+     "offset": 8
+    }
+   ]
+  },
+  "0046ee28": {
+   "tu": "src/share/winsound.c",
+   "public": "collect_finished_sounds_",
+   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "base": "00580000",
+   "size": 6144,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "0046eeb0",
+     "site": "0046ef31",
+     "offset": 0
+    },
+    {
+     "reader": "0046ec98",
+     "site": "0046ec9e",
+     "offset": 8
+    }
+   ]
+  },
   "00477248": {
    "tu": "src/main/finish.c",
    "public": "finish_init_",

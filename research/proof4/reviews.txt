@@ -1,0 +1,71 @@
+﻿# A = distinctive direct evidence, B = convergent role, H = hold
+B CHUNK_GetBlit Material lookup 00404f5f, cached field +10h and fallback builder 00404fbf in clone path.
+B CHUNK_ProcessBubble PPC chunk pointer and PS callback plus move helper 00407e2c and randomization in body.
+A CHUNK_DrawBlit Five creator references agree with the PS callback graph and PPC bsp_object argument. PC projects vertices from +20h onward and submits triangles.
+A COL_Reset PPC no-arg leaf and both PC callers agree. Relinks 28h-byte nodes at +8, publishes head and terminates chain at 00407f6b.
+B cyl_pt_in_tri PPC and PS six-argument test with plane third. PC tests absolute component through saved EBX at 00409e01 and selects axes in leaf triangle path.
+A nextDemo File read failure literal names demo_set. Formats demo path, starts game and restores playback state.
+B draw_effect Both line renderer and test call this transformed line submission path.
+B los2mat PPC and PS matrix output plus two vectors. PC copies two triples with optional EBX default 00490d40 in missile path.
+A FALL3D_RenderLandscape Same terminal module position on PPC, PS no-arg entry, PC frame caller and locked image scaling path.
+A gif_write Signature GIF87a emitted via fwrite with compressor in screenshot path.
+B arena_parse_world PPC load_bsp_mem parameter list fits PC counted aligned blocks including strides 10 and 44 from both arena loaders. Functional alias only.
+B joy_button_row Joystick menu helper combines small text measurement and placement with rectangle drawing.
+B draw_diagnostic_lines Localized centered small text helper inside performance diagnostics.
+B texture_set_frame Alien command drives texture delta application with release and recreation.
+B STREAM_DrawClippedTri PC stream and test callers, direct colored triangle and transformed fan paths distinguish clipping.
+A STREAM_DrawBG PPC and PS void entry. Frame caller and transfer from stream_background_surface to render_target at 00438f1e..00438f42.
+A timer_now CPU family check and RDTSC at 0043a4d9, PPC TIMER_GetTime role with matching leaf size.
+A hit_vec_bbox_2 Exact PPC and PS five-pointer signature including third bbox. Missile, pickup and bullet callers distinguish full version.
+A hit_vec_bbox_2_noz Exact PPC and PS sibling signature. Push, wall and alien pair callers distinguish variant.
+A DAMP_HandleLooking High PPC leaf with PS three-caller correspondence including standard controls and alert droid.
+A init_joystick Queries WINMM device count and capabilities before sampling. Function body remains outside STRICT.
+B move_video_view Primary surface methods and displacement between video_left and previous_video_left at 0046f491, with top counterpart.
+A present_indexed_frame Saves both prior origin coordinates, maps through palette_remap in two 640-wide surface paths at 0046f759 and 0046f82a.
+A expand_video_pixels Movie and intro background helper. Four byte indices expand into words through palette_remap in loop from 0046fafd.
+A window_proc USER32 default message handling, paint pair, quit posting and keyboard dispatch, address taken.
+A d3d_set_material Triangle, fan and line callers. Material lookup 004712b0 then texture access via +34h and +a4h, load 004712dc and RGB packing.
+A init_direct_draw DDRAW creation import, enumeration and DirectDraw2 failure diagnostics.
+A shutdown_dd Window teardown releases back, primary and palette via vtable +8 beginning 00474355.
+A load_texture_surface Surface creation diagnostic, texture descriptor setup, format-specific uploads and eviction.
+A backdrop_setup Background surface failure text and 555/565 conversions in display refresh and traversal paths.
+A sky_draw Backdrop blit error text and shared render path including bullet camera and muse.
+A render_d3d_test Option updater runs scene and batch brackets with stream triangle, line and color tests.
+A show_movie_frame USER32 client coordinate conversion followed by surface locks at +64h, pixel expansion and unlocks at +80h.
+B _stricmp Direct JMP to 0047afbc stricmp plus option and fan name comparisons. Functional alias only, archive spelling ambiguous.
+B atoi PC decimal accumulation at 0047942e with sign handling and digit bias. Option, screenshot and teletype consumers. 32-bit atol alias unresolved.
+A malloc D37 STRICT clib3r/nmalloc and allocator expansion path agree with MemAlloc and movie wrapper.
+A free D37 STRICT clib3r/nfree and __MemFree agree with heap and movie wrappers.
+A rmstepmovie End movie caller, opcode dispatch across audio, timing, video and surface decode in one step.
+A set_file_pointer_thunk Resolved import jump. Address use as code boundary does not imply a call.
+A DirectSoundCreate_thunk Resolved import jump in sound initialization.
+A DirectDrawEnumerateA_thunk Resolved import jump from diagnostics and startup.
+H collide_aliens Initialized to one and gates push path. No second user distinguishing condition.
+A game_version ASCII 1.1 at target pushed into %s v%s after DG_VW95 localization at 0042b146.
+B ignore_cpu Option sets override and startup bypasses check_speed store at 00402891.
+B bones_palette_tree Common table in palette generation and traversal, arena and Bones effect LUT paths.
+B named_parts Masked byte indices following raw resource fetch in FALL3D_Init, high bit set on initial part IDs.
+B fall_intro_view Pointer passed directly to FALL3D_CreateCamera after fade at 004110df. Role only, extent unknown.
+A radar_ring Six float pairs (.5,.866),(1,0),(.5,-.866),(-.5,-.866),(-1,0),(-.5,.866). Paired indexed multiplies 00412c8a and 00412c9b.
+A null_uv Zero pair repeatedly supplied for multiple vertices in shatter and streamer drawing paths.
+H climb,fall_pitch Traversal reset and adjacent float activity in 004174d0. Distinguish axes before assigning meanings.
+H draw_time,clip_time Two adjacent timing slots. Need measured boundaries separating stages.
+B eventPosition Reciprocal three-word copies beside eventState in traversal save and restore with further gameplay use.
+B sky_viewport Shared sky rendering argument in main, airstrike and muse views.
+A scope_target_anim CROSS lookup to EDX destination and target drawing read of +4.
+A bomb_target BOMBTARG lookup and DAMP_DrawBombTarget use of result +4.
+B song_bytes_left,material_bytes_left Distinct force-load producers for song and material with shared traversal monitoring.
+B hud_bitmap_names Same argument to HUD_ReadBitmaps from FALL3D_Init and STREAM_init. Table role only.
+B display_lut Display options palette setup and finalization bracket lookup storage.
+B repeat_key,repeat_at Key repeat helper compares and updates separate key and time fields.
+H show_raw Single display guard after drawing the bar. No independent setting writer.
+B save_name Save option initialization and editable buffer in action path.
+A packetTable DEMO and DEND records with 8-byte tag search bounded by 100h in SAVE_GetPacket.
+H floorFace,floorPlane Shared creation and restore sites. Need type and boundary confirmation for adjacent structures.
+B stream_planet_blit Converted draw geometry at 00437245 and descriptor passed to blit_scaled_to_frame between scene suspend and resume.
+H mortar_frames Indexed thresholds 28 and 54 in thumper processing. No independent mortar association.
+H strikeCylinder Paired use of float triples in one routine. Need argument identity.
+B bullet_overlay_left,bullet_overlay_centre,bullet_overlay_right EBX points at three 140 by 70 pairs associated with successive camera indices 0,1,2. Position in call sequence distinguishes equal values.
+A bullet_camera_left,bullet_camera_centre,bullet_camera_right EDX pair x coordinates 72,228,384 independently repeated as ECX immediates at consecutive do_bullet_camera calls.
+H traversal_timer Apparent 1/0 latch around SOUND_SpotEffectDup at 00465059/00465070/0046533a. Timer interpretation suspect.
+H air_radius,ground_radius Alternate triples .4 and .6 in push helper 00465e53..00465e63 and 004660e5. Zero third displacement need not mean grounded.

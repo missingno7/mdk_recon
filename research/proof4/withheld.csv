@@ -1,0 +1,69 @@
+tu,consumer,name,failure,retained_starts,possible_reader,also
+src/main/3d_sound.c,00402b40,SOUND_Init_,no second PUBDEF or full span,0,,
+src/main/abortcon.c,00403c70,options_item_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/abortcon.c,00403cf8,abortconfirm_init_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,suppress_abort
+src/main/abortcon.c,00403eb4,abortconfirm_action_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/bni.c,00404540,open_archive_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/bni.c,0040455c,open_local_archive_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/bni.c,00404578,binfile_init_level_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/bni.c,00404594,binfile_finit_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/bni.c,004045a8,binfile_check_,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),0,,
+src/main/chunks.c,00404e88,CHUNK_InitBlits_,missing offset-zero PUBDEF witness,3328 3608 3720 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,,
+src/main/col_lut.c,00407f00,COL_Init_,no second PUBDEF or full span,0,,COL_Reset
+src/main/col_lut.c,00407f88,free_colour_tree_,no second PUBDEF or full span,0,,
+src/main/col_lut.c,00408114,free_colour_node_,no second PUBDEF or full span,0,,
+src/main/col_lut.c,00408158,COL_GetNode_,no second PUBDEF or full span,0,,
+src/share/cyl_coll.c,00409674,cyl_bsp_col_plane_,missing offset-zero PUBDEF witness,20 92,004093e0 00409680,
+src/share/cyl_coll.c,00409c40,bsp_leaf_tri_test_,missing offset-zero PUBDEF witness,48,004093e0 00409680,cyl_pt_in_tri
+src/share/findhit.c,004144c0,find_hit2_,no second PUBDEF or full span,0,,
+src/share/findhit.c,00414668,find_hit_,no second PUBDEF or full span,0,,
+src/main/gfx_rle.c,004162c0,screen_plot_,no second PUBDEF or full span,0,,
+src/main/gfx_rle.c,004162ec,alloc_screen_,no second PUBDEF or full span,0,,
+src/main/gfx_rle.c,00416340,gfx_finit_,no second PUBDEF or full span,0,,
+src/main/gfx_rle.c,004166ac,rle_blit_indexed_,no second PUBDEF or full span,0,,
+src/main/gfx_rle.c,00416854,rle_blit_flipped_,no second PUBDEF or full span,0,,
+src/main/gfx_rle.c,00416b4c,rle_blit_indexed_flipped_,no second PUBDEF or full span,0,,
+src/share/gifwrite.c,004200d0,gif_flush_block_,missing offset-zero PUBDEF witness,256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,,
+src/main/hud.c,00420bd0,draw_number_,missing offset-zero PUBDEF witness,,004210ac,
+src/main/hud.c,00420d88,draw_updatetimer2_,missing offset-zero PUBDEF witness,,004210ac,
+src/main/intro.c,00421804,intro_finit_,no second PUBDEF or full span,0,,
+src/main/intro.c,00421824,intro_frame_,no second PUBDEF or full span,0,,
+src/main/keys.c,00421af4,key_history_,missing offset-zero PUBDEF witness,,,
+src/main/loading.c,00422a10,loading_draw_,known link-order inversion,0,,
+src/main/loading.c,00422bbc,loading_update_one_,known link-order inversion,0,,
+src/main/loading.c,00422bdc,CopyProgress_,known link-order inversion,0,,
+src/main/mem.c,00424748,MemCheckAll_,no second PUBDEF or full span,0,,
+src/main/mem.c,004247b8,MemInit_,no second PUBDEF or full span,0,,
+src/main/mem.c,00424844,MemTerm_,no second PUBDEF or full span,0,,
+src/main/mem.c,004248e4,MemStats_,no second PUBDEF or full span,0,,
+src/main/mem.c,00424af0,MemAlloc_,no second PUBDEF or full span,0,,malloc
+src/main/mem.c,00424c68,MemAllocLevel_,no second PUBDEF or full span,0,,malloc
+src/main/mem.c,00424de0,mem_free_,no second PUBDEF or full span,0,,free
+src/main/mem.c,00424f78,MemDump_,no second PUBDEF or full span,0,,free malloc
+src/main/optutil.c,0042c374,options_get_zoom_,self-witness only,,,
+src/main/perfchec.c,0042d71c,measure_speed_,self-witness only,,,
+src/main/readcfg.c,0042e9a0,write_config_,self-witness only,,0042e654,
+src/main/stats.c,004328a4,stats_runstats_,missing offset-zero PUBDEF witness,64,,
+src/main/state_scale.c,00433940,save_stereo_camera_,no second PUBDEF or full span,0,,
+src/main/state_scale.c,00433970,restore_stereo_camera_,no second PUBDEF or full span,0,,
+src/main/streamer.c,00439000,STREAMER_InitStreamers_,known link-order inversion,,,
+src/main/timer.c,0043a4e4,TIMER_GetTimer_,self-witness only,,0043a58c,
+src/main/tr_alcmd.c,00440bc8,tcmd_alien_,missing offset-zero PUBDEF witness,4 16,,health_bar_seconds script_trigger shatter_direction shatter_position texture_set_frame
+src/share/winkeys.c,0046e310,update_scan_code_,no direct STRICT field,,,extended_scan_codes
+src/share/winkeys.c,0046e378,poll_keyboard_,no direct STRICT field,,,di_keyboard di_keyboard_acquired extended_scan_codes
+src/share/wininput.c,0046e8c8,joystick_caps_,missing offset-zero PUBDEF witness,,0046e4b0 0046e6a4,init_joystick
+src/share/winsound.c,0046ec98,alloc_sound_buffer_,no second PUBDEF or full span,0,,
+src/share/winsound.c,0046ed58,dump_sound_buffers_,no second PUBDEF or full span,0,,
+src/share/winsound.c,0046edb8,collect_sound_duplicates_,no second PUBDEF or full span,0,,
+src/share/winsound.c,0046ee28,collect_finished_sounds_,no second PUBDEF or full span,0,,
+src/share/winsound.c,0046eeb0,SoundInit_,no second PUBDEF or full span,0,,DirectSoundCreate_thunk game_window
+src/share/window.c,0046ffec,init_instance_,self-witness only,,,window_class window_title
+src/d3d/d3d_execute.c,00470dc0,d3d_reset_batch_,self-witness only,,,background_handle
+src/d3d/d3d_device.c,0047291c,create_device_,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),0,,execute_buffer_bytes is_software_device
+src/d3d/d3d_device.c,00472ce4,init_background_material_,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),80,,
+src/d3d/d3d_init.c,00472df0,_enum_device@24,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),0 2976 3048 3056,,force_hel force_software
+src/d3d/d3d_init.c,00472ef0,enumerate_devices_,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),0 2976 3048 3056,,
+src/d3d/d3d_init.c,0047312c,init_d3d_,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),0 2976 3048 3056,,scene_count
+src/d3d/d3d_init.c,00473c90,suspend_scene_,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),0 2976 3048 3056,,current_batch
+src/d3d/d3d_init.c,00473ccc,resume_scene_,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),0 2976 3048 3056,,scene_count
+src/main/cdcheck.c,004791e8,find_cd_drive_,single site,32,00479160,
