@@ -170,3 +170,8 @@ must be recorded here with justification and review.
   TASM32 4.0 gives identical bytes and MASM 5.10A reproduces mve_vga, so the historical assembler is unknown;
   this is a reproducing configuration only. Source policy: no db runs standing in for instructions (gate
   test). The change goes through the inventory generator (funcmap), not a hand edit of config/functions.json.
+- 2026-12-13 D27a (supervisor review of build/integ7/REPORT.md): D27 supersession extends to `_BSS`. It requires:
+  same segment and section, complete coverage of the old interval, every proven incoming HIGHLOW kept at its VA
+  and target, excluded DIFF coordinates recomputed independently, a unique 32-bit DGROUP _BSS contribution with
+  matching SEGDEF size and alignment, no file backing, and no overlap. Controls: shrinkage, lost site, overlap,
+  misalignment, wrong section, end overflow, size disagreement, file backing, missing DGROUP (test_gate 48/48).

@@ -270,7 +270,23 @@ def obligations(rows, claims):
     return out
 
 
-def superseded(img, old, current):
+def check_bss_layout(img, mod, base, size):
+    """Check the fresh SEGDEF against WLINK's unbacked DGROUP member."""
+    segments = [s for s in mod.segments if s and s.name=="_BSS"] if mod else []
+    if len(segments)!=1 or not any(g and g[0]=="DGROUP" and "_BSS" in g[1] for g in mod.groups):
+        raise ValueError("missing or ambiguous DGROUP _BSS")
+    seg, = segments
+    # OMF ACBP alignment codes, not byte counts. The start is aligned,
+    # but a packed final object need not end on an alignment boundary.
+    alignment = {1:1, 2:2, 3:16, 4:256, 5:4}.get(seg.align)
+    sec = img.section(".bss")
+    if (not alignment or base % alignment or size!=seg.size or not inside(img,seg,base)
+            or sec.rawoff or not (sec.chars & 0x80)
+            or base+size > img.image_base+sec.rva+min(sec.extent,img.size_udata)):
+        raise ValueError(f"invalid _BSS layout at {base:08x}+{size:x}")
+
+
+def superseded(img, old, current, mod=None):
     """Only for promotion. Both records refer to the same TU and locked image.
 
     The new STRICT readers must still own the old bytes and witness every
@@ -282,12 +298,13 @@ def superseded(img, old, current):
         new = current.get(name)
         if new == prior:
             continue
-        if not new or name not in INITIALIZED:
+        if not new or name not in ALLOWED:
             raise ValueError(f"lost or changed data obligation {name} at {prior['va']}")
         start = int(prior["va"],16)
         base = int(new["va"],16)
         end = start+prior["size"]
-        if not (prior["section"]==new["section"]=="DGROUP" and
+        section = ".bss" if name=="_BSS" else "DGROUP"
+        if not (prior["section"]==new["section"]==section and
                 base<=start<end<=base+new["size"]):
             raise ValueError(f"{name} at {base:08x}+{new['size']:x} does not cover "
                              f"prior bytes [{start:08x},{end:08x})")
@@ -296,6 +313,14 @@ def superseded(img, old, current):
         missing = set(prior["sites"])-set(new["sites"])
         if missing:
             raise ValueError(f"{name} lost proven sites {sorted(missing)}")
+        if name=="_BSS":
+            # data_proven already checked zero-fill, coverage and fixups.
+            # gate.verify reserves the complete replacement across all TUs.
+            if set(new["sites"]).intersection(new.get("excluded",())):
+                raise ValueError("lost or changed data obligation _BSS: excluded proven site")
+            check_bss_layout(img,mod,base,new["size"])
+            replaced[name] = prior
+            continue
         content = img.read_va(base,new["size"])
         if new.get("sha256")!=sha256_bytes(content):
             raise ValueError(f"{name} unproven initialized bytes at {base:08x}+{new['size']:x}")

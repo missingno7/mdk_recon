@@ -901,8 +901,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "5002a953d7d78dfc1602a3d6a0bfdceae8a2702f36d04b98db2dcf1fc279c567",
-   "preprocessed_sha256": "d02a7b99e2c56fc528adef8b518e66f06c62442d1d099cb077a803fb2c892c25",
+   "source_sha256": "7b64b0bc0f91e6c3887b6247d27f6083f5ead6e3182e543f4b8f6ed966a74cd4",
+   "preprocessed_sha256": "0f733ce5e244384311451cd29f01eb26d28e89a80291e65aa0ea624ab66ca135",
    "functions": {
     "CHUNK_FindBitmap_": {
      "va": "00404b30",
@@ -948,9 +948,44 @@
      "size": 888,
      "local": false
     },
+    "CHUNK_CreateTriangle_": {
+     "va": "0040564c",
+     "size": 692,
+     "local": false
+    },
+    "CHUNK_SetupDebris_": {
+     "va": "00405900",
+     "size": 580,
+     "local": false
+    },
+    "CHUNK_SetupTempDebris_": {
+     "va": "00405b44",
+     "size": 620,
+     "local": false
+    },
+    "face_normal_": {
+     "va": "00405db0",
+     "size": 240,
+     "local": false
+    },
+    "CHUNK_ProcessChunkList_": {
+     "va": "00405ea0",
+     "size": 356,
+     "local": false
+    },
     "CHUNK_ProcessSmokeDropper_": {
      "va": "00406004",
      "size": 108,
+     "local": false
+    },
+    "CHUNK_CreateSmoke_": {
+     "va": "00406070",
+     "size": 360,
+     "local": false
+    },
+    "spawn_effect_a_": {
+     "va": "00406434",
+     "size": 348,
      "local": false
     },
     "effect_attach_": {
@@ -958,14 +993,34 @@
      "size": 340,
      "local": false
     },
+    "CHUNK_ProcessWound_": {
+     "va": "0040690c",
+     "size": 560,
+     "local": false
+    },
+    "CHUNK_CreateSlime_": {
+     "va": "00406b3c",
+     "size": 400,
+     "local": false
+    },
     "CHUNK_DestroyDebris_": {
      "va": "00406ccc",
      "size": 344,
      "local": false
     },
+    "CHUNK_Draw_": {
+     "va": "00406e24",
+     "size": 548,
+     "local": false
+    },
     "CHUNK_DrawDebris_": {
      "va": "00407394",
      "size": 136,
+     "local": false
+    },
+    "CHUNK_CreateStreamer_": {
+     "va": "0040741c",
+     "size": 456,
      "local": false
     },
     "CHUNK_DrawStreamer_": {
@@ -974,7 +1029,10 @@
      "local": false
     }
    },
-   "peers": {},
+   "peers": {
+    "CHUNK_ProcessBubble_": "00406590",
+    "CHUNK_RunStreamerStart_": "00407774"
+   },
    "data_version": 1,
    "data": {
     "_BSS": {
@@ -1043,31 +1101,54 @@
       "0040528d",
       "00405298",
       "0040529f",
+      "00406174",
+      "0040617f",
+      "0040618b",
+      "0040619b",
+      "004061b3",
+      "0040646e",
+      "00406473",
+      "0040647e",
+      "00406484",
+      "0040648f",
+      "0040649d",
       "004067ec",
       "004067f1",
       "004067fc",
       "00406807",
       "0040680e",
       "00406853",
+      "00406c4a",
+      "00406c56",
+      "00406c62",
+      "00406c69",
+      "00406c80",
+      "00406c98",
       "00406db7"
      ],
      "excluded": [
-      "00404f96",
-      "00404f9c",
-      "00404fad",
-      "00404fb7",
-      "00404fc3",
-      "00404fcc",
-      "00404fdc",
-      "00404fe2",
-      "00404fe8",
-      "00404ffb",
-      "00405004"
+      "00404f99",
+      "00404f9f",
+      "00404fb0",
+      "00404fba",
+      "00404fc6",
+      "00404fcf",
+      "00404fdf",
+      "00404fe5",
+      "00404feb",
+      "00404ffe",
+      "00405007",
+      "0040674b",
+      "00406756",
+      "0040675c",
+      "00406767",
+      "0040677f",
+      "00406791"
      ]
     },
     "CONST": {
      "va": "0049323c",
-     "size": 176,
+     "size": 452,
      "section": "DGROUP",
      "sites": [
       "00404bcf",
@@ -1104,9 +1185,69 @@
       "00405691",
       "0040587d",
       "004058a2",
-      "004058c1"
+      "004058c1",
+      "0040595b",
+      "00405963",
+      "00405992",
+      "004059b4",
+      "004059d6",
+      "00405a04",
+      "00405a20",
+      "00405a3c",
+      "00405ad7",
+      "00405af3",
+      "00405b0f",
+      "00405c77",
+      "00405ca5",
+      "00405cd3",
+      "00405d01",
+      "00405d1d",
+      "00405d39",
+      "004064b9",
+      "004064da",
+      "004069f6",
+      "00406a12",
+      "00406a2e",
+      "00406ad2",
+      "00406cb0"
      ],
-     "sha256": "800414b37196ea7f154aeb7bfa1cc2828cf9124682ef049db210c14d149199d0"
+     "excluded": [
+      "004062be",
+      "00406330",
+      "0040636c",
+      "004063ac",
+      "004063b8",
+      "00406682",
+      "004066a4",
+      "004066cc",
+      "004066ea",
+      "00407080",
+      "0040720b",
+      "00407214",
+      "00407256",
+      "00407295",
+      "0040729e",
+      "00407347",
+      "00407789",
+      "00407795",
+      "004077dc",
+      "00407846",
+      "00407887",
+      "004078b2",
+      "004078ec",
+      "00407a3f",
+      "00407a7b",
+      "00407ac7",
+      "00407b68",
+      "00407b76",
+      "00407b81",
+      "00407beb",
+      "00407c2c",
+      "00407c55",
+      "00407d18",
+      "00407dc7"
+     ],
+     "sha256": "838cf4a52d63ff5df883869c6bf52bda35c34f79ea557a8ec3723437d5bf4073"
     },
     "_DATA": {
      "va": "004900f8",
@@ -1120,7 +1261,9 @@
       "004051c8",
       "00405210",
       "0040521f",
-      "00405229"
+      "00405229",
+      "00405eb8",
+      "00405ed9"
      ],
      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
     }
@@ -1141,7 +1284,13 @@
     "CHUNK_DestroyDebris_": "00406ccc",
     "CHUNK_DrawDebris_": "00407394",
     "CHUNK_DrawStreamer_": "00407e0c",
-    "CHUNK_CheckMoveAndChangeArenas_": "00407e2c"
+    "CHUNK_CheckMoveAndChangeArenas_": "00407e2c",
+    "CHUNK_Process_": "004061d8",
+    "CHUNK_ProcessBubble_": "00406590",
+    "CHUNK_DrawBlit_": "00407048",
+    "CHUNK_SpawnStreamer_": "004075e4",
+    "CHUNK_RunStreamerStart_": "00407774",
+    "CHUNK_RunStreamer_": "00407974"
    }
   },
   "src/share/allocenm.c": {
@@ -8716,8 +8865,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "ad577b3645b74b117fc044bf6a7fb573280b262ee0f7a681aa228c6426ac0844",
-   "preprocessed_sha256": "2ff8bdeaba7606b709426696b1b872977b9f66834d24f968c47a105aa137d452",
+   "source_sha256": "30ecb61c18a2d2108248f5955663161682db93fa820958adf8124ff036b4eacf",
+   "preprocessed_sha256": "0851d309c56e0973aa4328261210b10662a82a840813a9c869ea60531940b61f",
    "functions": {
     "angle_to_": {
      "va": "0045da40",
@@ -8729,9 +8878,29 @@
      "size": 284,
      "local": false
     },
+    "find_cover_spot_": {
+     "va": "0045dbac",
+     "size": 1024,
+     "local": false
+    },
+    "find_advance_spot_": {
+     "va": "0045dfac",
+     "size": 784,
+     "local": false
+    },
+    "thome_turn2_": {
+     "va": "0045e2bc",
+     "size": 372,
+     "local": false
+    },
     "thome_turn_": {
      "va": "0045e430",
      "size": 24,
+     "local": false
+    },
+    "thome_weak_": {
+     "va": "0045e448",
+     "size": 772,
      "local": false
     },
     "tgrav_alien_": {
@@ -8789,9 +8958,24 @@
      "size": 108,
      "local": false
     },
+    "get_free_alien_": {
+     "va": "0045fd4c",
+     "size": 376,
+     "local": false
+    },
     "tpush_alien_": {
      "va": "0045fec4",
      "size": 1028,
+     "local": false
+    },
+    "troll_alien_": {
+     "va": "004602c8",
+     "size": 268,
+     "local": false
+    },
+    "probe_wall_": {
+     "va": "004603d4",
+     "size": 152,
      "local": false
     },
     "probe_floor_": {
@@ -8804,6 +8988,16 @@
      "size": 184,
      "local": false
     },
+    "can_see_kurt_": {
+     "va": "004605d0",
+     "size": 352,
+     "local": false
+    },
+    "kurt_faces_object_": {
+     "va": "00460730",
+     "size": 384,
+     "local": false
+    },
     "part_world_pos_": {
      "va": "004608b0",
      "size": 184,
@@ -8814,14 +9008,29 @@
      "size": 260,
      "local": false
     },
+    "place_x_": {
+     "va": "00460f00",
+     "size": 292,
+     "local": false
+    },
     "avoid_objects_": {
      "va": "004611e4",
      "size": 252,
      "local": false
+    },
+    "camera_track_object_": {
+     "va": "004612e0",
+     "size": 496,
+     "local": false
+    },
+    "find_object_": {
+     "va": "004614d0",
+     "size": 534,
+     "local": false
     }
    },
    "peers": {
-    "thome_turn2_": "0045e2bc"
+    "ALIEN_Strafe_": "0045ec18"
    },
    "data_version": 1,
    "data": {
@@ -8834,32 +9043,8 @@
       "0045daf7",
       "0045db22",
       "0045db43",
-      "0045e7cb",
-      "0045e7eb",
-      "0045ee98",
-      "0045fcff",
-      "0046005c",
-      "00460085",
-      "004600d0",
-      "004602b6",
-      "004604be",
-      "004604d8",
-      "0046050c",
-      "00460560",
-      "00460985",
-      "00460999",
-      "004609a7",
-      "00460a03",
-      "00460a47",
-      "0046129d",
-      "004612a6",
-      "004612b4",
-      "004612c3",
-      "004612cc"
-     ],
-     "excluded": [
-      "0045ddea",
-      "0045de6d",
+      "0045dde0",
+      "0045de63",
       "0045e303",
       "0045e315",
       "0045e31b",
@@ -8894,31 +9079,27 @@
       "0045e6f2",
       "0045e6fe",
       "0045e729",
-      "0045e8bb",
-      "0045e8e4",
-      "0045e9d7",
-      "0045ea19",
-      "0045ea37",
-      "0045eaaf",
-      "0045eb0e",
-      "0045ec75",
-      "0045ecc5",
-      "0045ecdd",
-      "0045ecf8",
-      "0045ed65",
-      "0045f00f",
-      "0045f213",
-      "0045f2e7",
-      "0045f739",
-      "0045fd93",
-      "0045fdf0",
-      "0045fe65",
-      "0045fe75",
-      "0045fe85",
-      "00460367",
+      "0045e7cb",
+      "0045e7eb",
+      "0045ee98",
+      "0045fcff",
+      "0045fdc7",
+      "0045fe48",
+      "0045fe5c",
+      "0045fe6c",
+      "0045fe9b",
+      "0046005c",
+      "00460085",
+      "004600d0",
+      "004602b6",
+      "00460361",
+      "0046036a",
       "00460370",
-      "00460376",
       "004603f8",
+      "004604be",
+      "004604d8",
+      "0046050c",
+      "00460560",
       "00460630",
       "0046063b",
       "00460657",
@@ -8933,27 +9114,20 @@
       "004607fc",
       "0046081f",
       "0046083d",
-      "00460b80",
-      "00460baa",
-      "00460bfa",
-      "00460de7",
-      "00460df3",
-      "00460e16",
-      "00460e89",
-      "00460ed7",
+      "00460985",
+      "00460999",
+      "004609a7",
+      "00460a03",
+      "00460a47",
       "00460f4c",
-      "00460ff8",
-      "0046100b",
-      "0046101d",
-      "0046104a",
-      "00461082",
-      "00461088",
-      "00461094",
-      "0046109c",
-      "00461133",
-      "00461146",
-      "00461175",
-      "0046117d",
+      "00460fe2",
+      "00461004",
+      "00461016",
+      "0046129d",
+      "004612a6",
+      "004612b4",
+      "004612c3",
+      "004612cc",
       "0046133b",
       "0046134d",
       "00461364",
@@ -8970,9 +9144,45 @@
       "00461483",
       "0046148c",
       "004614b5",
-      "0046165b",
-      "00461691",
-      "004616a9"
+      "00461656",
+      "0046168c",
+      "004616a4"
+     ],
+     "excluded": [
+      "0045e8bb",
+      "0045e8e4",
+      "0045e9d7",
+      "0045ea19",
+      "0045ea37",
+      "0045eaaf",
+      "0045eb0e",
+      "0045ec75",
+      "0045ecc5",
+      "0045ecdd",
+      "0045ecf8",
+      "0045ed65",
+      "0045f00f",
+      "0045f213",
+      "0045f2e7",
+      "0045f739",
+      "00460c1b",
+      "00460c45",
+      "00460c95",
+      "00460de2",
+      "00460dee",
+      "00460e11",
+      "00460e8d",
+      "00460ed2",
+      "00460ee1",
+      "0046104a",
+      "00461082",
+      "00461088",
+      "00461094",
+      "0046109c",
+      "00461133",
+      "00461146",
+      "00461175",
+      "0046117d"
      ],
      "sha256": "43743bc9886347f1bddca70e7ecd2b1732eca96a78fbe13f80455d1fee82e1ed"
     }
@@ -11307,8 +11517,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "c753a18e212d69c8b9bd6359a8d11c5c47caf85ca5412b93d17c589515020d40",
-   "preprocessed_sha256": "1ee1e0f268dd4c9e502a422c7a3a2a5b351c5b28198476394e0b1ae1d504d94d",
+   "source_sha256": "6a02a93aed496735ca32b8686560bb98dfe4989635f1520466d1ecd67402a2d5",
+   "preprocessed_sha256": "f1d538f007ba8d9fc168112e41433fe1ff8ec943e3b7f46a753b6a855ab4aafe",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
@@ -11318,6 +11528,11 @@
     "draw_alien_": {
      "va": "0043b104",
      "size": 428,
+     "local": false
+    },
+    "draw_blit_alien_": {
+     "va": "0043b2b0",
+     "size": 940,
      "local": false
     },
     "setup_alien_defaults_": {
@@ -11505,6 +11720,14 @@
      "size": 836,
      "section": "DGROUP",
      "sites": [
+      "0043b2d6",
+      "0043b35e",
+      "0043b494",
+      "0043b4d9",
+      "0043b4e2",
+      "0043b529",
+      "0043b567",
+      "0043b570",
       "0043bcab",
       "0043c160",
       "0043c178",
@@ -11582,14 +11805,6 @@
       "00491e44"
      ],
      "excluded": [
-      "0043b2dc",
-      "0043b374",
-      "0043b48b",
-      "0043b4c1",
-      "0043b4ca",
-      "0043b504",
-      "0043b534",
-      "0043b53d",
       "0043b6d3",
       "0043b8a3",
       "0043b9e6",
@@ -11731,8 +11946,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "dba8768baa4afacecfeaf978af75f76cc86dd8e521ddb701ecd8095deece11e5",
-   "preprocessed_sha256": "411218fd46373f01875152c9d5eba67f83f424cb4f0aed22373e240e9a01d138",
+   "source_sha256": "1c71b49f177a03cb16699ca60297856862cd06e4e72f5f218528ad7ea811fb03",
+   "preprocessed_sha256": "ff711e9d88b4a4bb8e9dc74ea4eb4ca3e175c37baa0d3e521e60cb4a8001b8bf",
    "functions": {
     "FALL3D_StartWind_": {
      "va": "0040ff78",
@@ -11742,6 +11957,11 @@
     "FALL3D_CityGrindVolume_": {
      "va": "0040ff9c",
      "size": 124,
+     "local": false
+    },
+    "FALL3D_Init_": {
+     "va": "00410018",
+     "size": 2140,
      "local": false
     },
     "FALL3D_GetAlien_": {
@@ -11828,6 +12048,11 @@
      "size": 192,
      "local": false
     },
+    "FALL3D_HandleRadar_": {
+     "va": "00412af8",
+     "size": 1180,
+     "local": false
+    },
     "FALL3D_CreateRadar_": {
      "va": "004130ac",
      "size": 172,
@@ -11855,8 +12080,8 @@
     "FALL3D_FadeToBlack_": "00410c28",
     "FALL3D_GenerateLUTs_": "00410874",
     "FALL3D_RenderLandscape_": "0041357c",
-    "FALL3D_HandleRadar_": "00412af8",
-    "los2mat_": "004123e8"
+    "los2mat_": "004123e8",
+    "FALL3D_SetupRadarModel_": "00412f94"
    },
    "data_version": 1,
    "data": {
@@ -12087,10 +12312,19 @@
       "00413906",
       "00413968"
      ],
-     "pointer_checks": [
-      "00490cbc"
-     ],
      "sha256": "30590d27ef0d9efe47acf30ee7e36b4cb54edccced88ce8beeffd15e7ea804c1"
+    },
+    "_DATA": {
+     "va": "00490cbc",
+     "size": 96,
+     "section": "DGROUP",
+     "sites": [
+      "0041030b",
+      "00410322",
+      "00410341",
+      "004103b8"
+     ],
+     "sha256": "06fe3e9027f395e0dcb4c529ebd3ec092636ab4b822225aada2e92fe80dc86c5"
     }
    },
    "data_map": {
@@ -12700,8 +12934,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "f8b50d87f71288f5ff9b567ddeb743eea336e0373392152fdfc435a851c048c5",
-   "preprocessed_sha256": "fdb2e58a897ebaa85374ae5f0fdff765b78404f10edd672c9fa9890f8f04636a",
+   "source_sha256": "a571bc267819bc8d9227a83965bf766776d512815532bb319814defad11b4431",
+   "preprocessed_sha256": "e06acc39e9493372e8a7ae0815b97bf9ba40251ab9e04fb54728077e680493fc",
    "functions": {
     "push_damp_": {
      "va": "00465e34",
@@ -12746,6 +12980,11 @@
     "max_573aa8_": {
      "va": "00467f7c",
      "size": 40,
+     "local": false
+    },
+    "damp_move_": {
+     "va": "00467fa4",
+     "size": 2048,
      "local": false
     },
     "DAMP_LoseInertia_": {
@@ -12822,7 +13061,8 @@
    "peers": {
     "DAMP_ApplyGravity_": "00469efc",
     "damp_ledge_grab_": "00469868",
-    "damp_look_updown_": "004689c8"
+    "damp_look_updown_": "004689c8",
+    "damp_buttslide_": "00468db8"
    },
    "data_version": 1,
    "data": {
@@ -12892,6 +13132,18 @@
       "004679b7",
       "004679e5",
       "004679f7",
+      "00468107",
+      "0046813d",
+      "0046814f",
+      "00468174",
+      "00468180",
+      "004681a6",
+      "004681b2",
+      "0046831f",
+      "0046833e",
+      "004683cb",
+      "004685da",
+      "00468610",
       "00468c00",
       "00468c12",
       "00468c44",
@@ -12919,9 +13171,9 @@
       "00465500",
       "0046550a",
       "004655cb",
-      "00465d2c",
-      "00465dde",
-      "00465de4",
+      "00465d37",
+      "00465de9",
+      "00465def",
       "00466418",
       "00466422",
       "00466486",
@@ -12961,18 +13213,6 @@
       "00467e56",
       "00467ea7",
       "00467f1a",
-      "00468105",
-      "0046813b",
-      "0046814d",
-      "00468172",
-      "0046817e",
-      "004681a4",
-      "004681b0",
-      "0046831d",
-      "0046833c",
-      "004683c9",
-      "004685d8",
-      "0046860e",
       "00468a2b",
       "00468a42",
       "00468aab",

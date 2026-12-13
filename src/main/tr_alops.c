@@ -1,6 +1,7 @@
 /* Inferred path main/tr_alops.c from the PC function group. */
 #include "alien_views.h"
 #include "tr_actor.h"
+#include "camera.h"
 #include <math.h>
 #include <string.h>
 #include <stdio.h>
@@ -47,7 +48,8 @@ extern Point3D damp_lastloc;
 #define MOVE_MODE(a) ((a)->commandState[6])
 #define MOVEMENT(a) (*(Point3D *)((a)->limits + 0x28))
 #define RESET_MOVE(a) do { \
-    (a)->limits[0x24] = (a)->limits[0x25] = 0; \
+    (a)->movement[0] = 0; \
+    (a)->movement[1] = 0; \
     MOVEMENT(a).x = MOVEMENT(a).y = MOVEMENT(a).z = 0; \
     (a)->status &= ~8; \
 } while (0)
@@ -75,13 +77,13 @@ typedef struct { float dist; Point3D pos; } HidePoint;
     *(Point3D *)((a)->commandState + 20) = DEST(a); \
     RESET_MOVE(a); \
 } while (0)
-/* UNRESOLVED: shape */
 void find_hide(alien_data *a)
 {
     Hotspot *h;
     Point3D pt, end, start, hit;
-    float dist, playerDist, pick, sum;
+    float dist, playerDist, pick;
     int n, count, i, j;
+    float sum;
     arena_struct *room = a->arena;
     HidePoint best[3];
 
@@ -140,7 +142,6 @@ void find_hide(alien_data *a)
     }
     SET_HIDE(a, 0x2b, best[i].pos);
 }
-/* UNRESOLVED: shape */
 void move_hide(alien_data *a)
 {
     Hotspot *h;
@@ -190,10 +191,9 @@ void move_hide(alien_data *a)
 }
 
 #define WRAP_DIFF(d) do { \
-    if ((d) > 180.f) (d) -= (int)(((d) + 180.f) * (1.f / 360.f)) * 360.; \
-    else if ((d) < (float)-180.) (d) += (int)((180.f - (d)) * (1.f / 360.f)) * 360.; \
+    if ((d) > 180.f) (d) = (d) - (int)(((d) + 180.f) * (1.f / 360.f)) * 360.; \
+    else if ((d) < (float)-180.) (d) = (d) + (int)((180.f - (d)) * (1.f / 360.f)) * 360.; \
 } while (0)
-/* UNRESOLVED: same-size */
 void thome_turn2(alien_data *a, Point3D *home, float *angle)
 {
     float newvpn, xdiff, ydiff, diff, turnspeed;
@@ -227,11 +227,9 @@ void thome_turn(alien_data *a, Point3D *home)
 
 extern float g_frame_dt_ticks;
 void ALIEN_Strafe(alien_data *, Point3D *);
-/* UNRESOLVED: stack-slots */
 void thome_weak(alien_data *a, Point3D *home)
 {
-    float newvpn, dx, dy, diff, c, s, speed, step, delta, turn;
-    Point3D dir;
+    float newvpn, turn, dy, diff, c, s, speed, step, delta, dx;
     dx = home->x - MOTION(a).pos.x;
     dy = home->y - MOTION(a).pos.y;
     if (dx == 0 && dy == 0) newvpn = MOTION(a).vpn;
@@ -240,6 +238,7 @@ void thome_weak(alien_data *a, Point3D *home)
     while (diff >= 360.f) diff -= 360.f;
     if (diff > 180.f) diff = 360.f - diff;
     if (diff < 30.f) {
+        Point3D dir;
         sincos_deg(MOTION(a).vpn, &s, &c);
         dir.x = c * 0.866;
         dir.y = s * 0.866;
@@ -402,7 +401,7 @@ void hurt_damp(int, Point3D *);
     (out).y = (p).y + (v)->y * (t); \
     (out).z = (p).z + (v)->z * (t); \
 } while (0)
-/* UNRESOLVED: same-size */
+/* UNRESOLVED: stack-slots */
 void ALIEN_Strafe(alien_data *a, Point3D *dir)
 {
     int hitdamp = 0;
@@ -410,7 +409,8 @@ void ALIEN_Strafe(alien_data *a, Point3D *dir)
     float d, d1;
     arena_struct *room;
 
-    d = -(DOT(dir, MOTION(a).pos) - DOT(dir, damp_loc));
+    d1 = DOT(dir, damp_loc);
+    d = -(DOT(dir, MOTION(a).pos) - d1);
     if (d > 0. && d < 150.f) {
         PROJECT(target, MOTION(a).pos, dir, d);
         d1 = target.x - damp_loc.x;
@@ -519,12 +519,13 @@ int hit_bbox_albox(BoundBox *box, BoundBox *hit, alien_data *a)
     if ((p1->k <= c.k && (double)v.k < 0.) || (p1->k >= c.k && (double)v.k > 0.)) \
         slide->k = p2->k; \
     else slide->k = p1->k
-/* UNRESOLVED: stack-slots */
+/* UNRESOLVED: same-size */
 int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide)
 {
-    Point3D i, v;
-    int outside;
+    Point3D v;
     float t, nt;
+    int outside;
+    Point3D i;
 
     v.x = p2->x - p1->x;
     v.y = p2->y - p1->y;
@@ -552,9 +553,9 @@ int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Poin
 /* UNRESOLVED: stack-slots */
 int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide)
 {
-    Point3D i, v;
-    int outside;
     float t, nt;
+    int outside;
+    Point3D i, v;
 
     v.x = p2->x - p1->x;
     v.y = p2->y - p1->y;
@@ -684,9 +685,8 @@ void put_free_alien(alien_data *a)
 extern int num_arenas;
 extern arena_struct *arena_list;
 extern badguy enemies[];
-extern char error_text[];
+extern char diagnostic_buffer[];
 void destroy_alien_quiet(alien_data *);
-/* UNRESOLVED: shape */
 alien_data *get_free_alien(arena_struct *arena)
 {
     alien_data *a;
@@ -695,31 +695,36 @@ alien_data *get_free_alien(arena_struct *arena)
     badguy *enemy;
     if (!free_alien) {
         for (i = 0, room = arena_list; i < num_arenas; ++i, ++room) {
-            if (room == damp_arena || room == damp_arenashow) continue;
-            for (a = room->alive_alien; a; a = a->next) {
-                en = ALIEN_KIND(a).atype;
-                if (!en || en == 0xffff) continue;
-                enemy = &enemies[en];
-                if (strmatch(enemy->ename, "XG") || strmatch(enemy->ename, "XF")) {
-                    if (a->death_command || (a->flags & 32) || a->hitpts >= 65000)
-                        continue;
-                } else if (!strmatch(enemy->ename, "BOLT") && !strmatch(enemy->ename, "BIGBOLT"))
-                    continue;
-                destroy_alien_quiet(a);
-                put_free_alien(a);
-                goto allocate;
+            if (room != damp_arena && room != damp_arenashow) {
+                for (a = room->alive_alien; a; a = a->next) {
+                    en = ALIEN_KIND(a).atype;
+                    if (en && en != 0xffff) {
+                        enemy = &enemies[en];
+                        if (strmatch(enemy->ename, "XG") || strmatch(enemy->ename, "XF")) {
+                            if (!a->death_command && !(a->flags & 32) && a->hitpts < 65000) {
+                                destroy_alien_quiet(a);
+                                put_free_alien(a);
+                                goto allocate;
+                            }
+                        } else if (strmatch(enemy->ename, "BOLT") || strmatch(enemy->ename, "BIGBOLT")) {
+                            destroy_alien_quiet(a);
+                            put_free_alien(a);
+                            goto allocate;
+                        }
+                    }
+                }
             }
         }
-        sprintf(error_text, "No Aliens available!");
-        debug_error(error_text);
+        sprintf(diagnostic_buffer, "No Aliens available!");
+        debug_error(diagnostic_buffer);
         return NULL;
     }
 allocate:
     a = free_alien;
     free_alien = a->next;
     memset(a, 0, sizeof(*a));
-    ALIEN_KIND(a).alive = 1;
     a->next = arena->alive_alien;
+    ALIEN_KIND(a).alive = 1;
     a->arena = arena;
     arena->alive_alien = a;
     return a;
@@ -793,12 +798,11 @@ Triangle *tpush_alien(alien_data *a, float dx, float dy, float dz, Point3D *coll
 float asin_deg(float);
 void matmult3x3(float *, float *, float *);
 void make_rform_deg_xy(float, float, float *);
-/* UNRESOLVED: same-size */
 void troll_alien(alien_data *a)
 {
-    float dx, dy, dist, xang, yang, radius, inv, degrees;
-    float rotation[9], result[9];
-    float *matrix = (float *)&a->context;
+    float radius, dy, dist, dx, inv, xang, yang, degrees;
+    float result[9], rotation[9];
+    float *matrix;
 
     dx = MOTION(a).pos.x - CONTACT(a).lastpos.x;
     dy = MOTION(a).pos.y - CONTACT(a).lastpos.y;
@@ -813,14 +817,14 @@ void troll_alien(alien_data *a)
     xang = xang * (1.f / 90.f) * degrees;
     yang = yang * (1.f / 90.f) * degrees;
     make_rform_deg_xy(-xang, yang, rotation);
+    matrix = (float *)&a->context;
     matmult3x3(rotation, matrix, result);
     memcpy(matrix, result, sizeof(result));
 }
-/* UNRESOLVED: stack-slots */
 int alien_wall_ad(alien_data *a, float ang, float dist)
 {
     float s, c;
-    Point3D start, end, hit;
+    Point3D end, hit, start;
     start = MOTION(a).pos;
     if (a->flags & 2) start.z += 4.f;
     end = start;
@@ -858,10 +862,9 @@ int damp_visible_loc(Point3D *pos, float maxdist)
     if (room && !damp_mat_loading && TRACE(intersect_bsp, room, &eye, pos, &hit)) return 0;
     return 1;
 }
-/* UNRESOLVED: same-size */
 int damp_visible(alien_data *a, float maxdist, float maxang)
 {
-    float dist, dx, dy, diff, limit;
+    float dist, dx, dy, avpn, dvpn, diff, limit;
     Point3D hit, target, eye;
     arena_struct *room;
 
@@ -869,7 +872,9 @@ int damp_visible(alien_data *a, float maxdist, float maxang)
     if (dist > maxdist) return 0;
     dx = damp_loc.x - MOTION(a).pos.x;
     dy = damp_loc.y - MOTION(a).pos.y;
-    diff = fabs(MOTION(a).vpn - atan2_deg(dy, dx));
+    dvpn = atan2_deg(dy, dx);
+    avpn = MOTION(a).vpn;
+    diff = fabs(avpn - dvpn);
     while (diff >= 360.f) diff -= 360.f;
     limit = (maxang - 90.f) / maxdist * dist + 90.f;
     if (diff > limit && diff < 360.f - limit) return 0;
@@ -885,10 +890,9 @@ int damp_visible(alien_data *a, float maxdist, float maxang)
 }
 
 extern float damp_vpn;
-/* UNRESOLVED: same-size */
 int alien_visible(alien_data *a, float mindist, float maxdist, float maxang)
 {
-    float dist, dx, dy, diff, limit;
+    float dist, dx, dy, avpn, dvpn, diff, limit;
     Point3D hit, target, eye;
     arena_struct *room;
 
@@ -896,7 +900,9 @@ int alien_visible(alien_data *a, float mindist, float maxdist, float maxang)
     if (dist < mindist || dist > maxdist) return 0;
     dx = MOTION(a).pos.x - damp_loc.x;
     dy = MOTION(a).pos.y - damp_loc.y;
-    diff = fabs(damp_vpn - atan2_deg(dy, dx));
+    avpn = atan2_deg(dy, dx);
+    dvpn = damp_vpn;
+    diff = fabs(dvpn - avpn);
     while (diff < 0) diff += 360.f;
     while (diff >= 360.f) diff -= 360.f;
     limit = (maxang - 90.f) / maxdist * dist + 90.f;
@@ -960,7 +966,7 @@ float TurnToAngle(float goal, float vpn, float speed)
     }
     return result;
 }
-/* UNRESOLVED: shape */
+/* UNRESOLVED: same-size */
 void find_jump_set(int type, alien_data *a)
 {
     arena_struct *room;
@@ -970,9 +976,9 @@ void find_jump_set(int type, alien_data *a)
     float best, dist, dplayer;
 
     if (type == 1) {
-        best = 999999;
         closest = 0;
         room = a->arena;
+        best = 999999;
         for (n = room->nhot, h = room->hotlist; n > 0; --n, ++h) {
             if (h->type != 8) continue;
             HOT_POS(pt, h);
@@ -1007,23 +1013,25 @@ void find_jump_set(int type, alien_data *a)
         h->info2 = weight;
         sum += weight;
     }
-    if (sum) {
-        pick = rndint(sum);
-        for (n = room->nhot, h = room->hotlist; n > 0; --n, ++h) {
-            if (h->type != 8) continue;
-            pick -= h->info2;
-            if (pick < 0) break;
-        }
-        if (n > 0) {
-            MOVE_MODE(a) = 0xdd;
-            HOT_POS(DEST(a), h);
-            RESET_MOVE(a);
-            return;
-        }
+    if (!sum) {
+        MOVE_MODE(a) = 0;
+        return;
     }
-    MOVE_MODE(a) = 0;
+    pick = rndint(sum);
+    for (n = room->nhot, h = room->hotlist; n > 0; --n, ++h) {
+        if (h->type != 8) continue;
+        pick -= h->info2;
+        if (pick < 0) break;
+    }
+    if (n <= 0) {
+        MOVE_MODE(a) = 0;
+        return;
+    }
+    MOVE_MODE(a) = 0xdd;
+    HOT_POS(DEST(a), h);
+    RESET_MOVE(a);
 }
-/* UNRESOLVED: shape */
+/* UNRESOLVED: same-size */
 void find_jump_turngo(alien_data *a, float rate)
 {
     float vpn, g, v0, height, tmp, t, dx, dy, dist, vxy;
@@ -1035,29 +1043,29 @@ void find_jump_turngo(alien_data *a, float rate)
     if (MOTION(a).pos.z > DEST(a).z) {
         height = MOTION(a).pos.z + 10.f;
         tmp = DEST(a).z + 30.f;
+        if (height < tmp) height = tmp;
     } else {
         height = DEST(a).z + 10.f;
         tmp = MOTION(a).pos.z + 30.f;
+        if (height < tmp) height = tmp;
     }
-    if (height < tmp) height = tmp;
     g = MOTION(a).ginertia;
     v0 = sqrt((height - MOTION(a).pos.z) * 2.f * g);
     tmp = (MOTION(a).pos.z - DEST(a).z) * (2.f * g) + v0 * v0;
     if (tmp < 0) tmp = 0;
     tmp = sqrt(tmp);
     t = (v0 + tmp) / g;
+    *(float *)&a->context = t;
     dx = DEST(a).x - MOTION(a).pos.x;
     dy = DEST(a).y - MOTION(a).pos.y;
     dist = sqrt(dx*dx + dy*dy);
     vxy = (dist + MOTION(a).ainertia * 0.5 * t * t) / t;
-    *(float *)&a->context = t;
     dist = 1.f / dist;
-    MOTION(a).vel.x = dx * vxy * dist;
-    MOTION(a).vel.y = dy * vxy * dist;
+    MOTION(a).vel.x = vxy * dx * dist;
+    MOTION(a).vel.y = vxy * dy * dist;
     MOTION(a).vel.z = v0;
     a->script = NULL;
 }
-/* UNRESOLVED: shape */
 void alien_target_place(alien_data *a, float xmin, float xmax, float y)
 {
     float x, width;
@@ -1073,7 +1081,8 @@ void alien_target_place(alien_data *a, float xmin, float xmax, float y)
     do {
         if (x < xmin) x += width;
         for (b = a->arena->alive_alien; b; b = b->next) {
-            if (ALIEN_KIND(b).alive && b != a && MOTION(a).pos.y == MOTION(b).pos.y &&
+            if (!ALIEN_KIND(b).alive || a == b) continue;
+            if (MOTION(a).pos.y == MOTION(b).pos.y &&
                 fabs(x - MOTION(b).pos.x) < 11.5) {
                 x = MOTION(b).pos.x - 12.f;
                 break;
@@ -1143,18 +1152,16 @@ void bounce_alien(alien_data *a)
     }
 }
 
-extern int sniper_mode, camera_tracking_ticks;
-extern float camera_pitch;
-/* UNRESOLVED: same-size */
+extern int sniper_mode;
 void angle_to_me_alien(alien_data *a, int opt, float hgt)
 {
     float xy, pitch, z;
     if (sniper_mode) return;
-    camera_tracking_ticks = 1;
+    VIEW.vpn_zang_changed = 1;
     xy = atan2_deg(MOTION(a).pos.y - damp_loc.y, MOTION(a).pos.x - damp_loc.x);
     xy = damp_vpn - xy;
-    if (xy >= 360.f) xy -= (int)(xy * (1.f / 360.f)) * 360.;
-    else if (xy < 0) xy += (int)((360.f - xy) * (1.f / 360.f)) * 360.;
+    if (xy >= 360.f) xy = xy - (int)(xy * (1.f / 360.f)) * 360.;
+    else if (xy < 0) xy = xy + (int)((360.f - xy) * (1.f / 360.f)) * 360.;
     if (xy > 180.f) xy = 360.f - xy;
     /* Only modes 0 and 1 set the tracked height in the PC code. */
     if (!opt) z = MOTION(a).pos.z * 0.3 + CONTACT(a).bbox.max.z * 0.7;
@@ -1167,17 +1174,15 @@ void angle_to_me_alien(alien_data *a, int opt, float hgt)
         if (pitch > damp_arena->normalzang) pitch = damp_arena->normalzang;
         if (pitch < (float)-30.) pitch = (float)-30.;
     }
-    camera_pitch = camera_pitch * 0.85 + pitch * 0.15;
+    VIEW.vpn_zang = VIEW.vpn_zang * 0.85 + pitch * 0.15;
 }
 
 #define BUDDY_MATCH(b,a,name) ((b) != (a) && (b)->model && strmatch((b)->model->ename, name))
-/* UNRESOLVED: shape */
 void alien_get_buddy(int option, char *name, alien_data *a)
 {
     alien_data *b;
     int count;
     float dist, best;
-    Point3D start, end, hit;
 
     a->buddy = NULL;
     if (option == 0) {
@@ -1200,9 +1205,10 @@ void alien_get_buddy(int option, char *name, alien_data *a)
             }
         }
     } else if (option == 2) {
+        Point3D start, end, hit;
         best = 200;
         for (b = a->arena->alive_alien; b; b = b->next) {
-            if (a == b || !b->model || !(b->flags & 0x1000) ||
+            if (b == a || !b->model || !(b->flags & 0x1000) ||
                 !strmatch(b->model->ename, name)) continue;
             if (MOTION(b).pos.z - MOTION(a).pos.z > 9.f) continue;
             dist = distance3d(&MOTION(a).pos, &MOTION(b).pos);

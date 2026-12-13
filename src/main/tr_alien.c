@@ -35,7 +35,7 @@ void CHUNK_ReleaseChunk(chunk *);
 chunk *CHUNK_GetNewChunk(chunk *, int);
 void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
 void CHUNK_SetupDebris(chunk *, alien_data *, Object *, matdef **);
-int CHUNK_CreateSlime(float *, Point3D *, chunk *, float);
+chunk *CHUNK_CreateSlime(float *, Point3D *, chunk *, float);
 void free_enemy_clone(badguy *);
 void hurt_damp(int, int);
 float distance3d(Point3D *, Point3D *);
@@ -373,16 +373,15 @@ void draw_alien(BspObject *object)
         draw_box(&alien->bbox.min, &alien->bbox.max);
     }
 }
-/* UNRESOLVED: shape */
+
 void draw_blit_alien(BspObject *object)
 {
     alien_data *alien = object->owner.alien;
-    Point3D2D pos, top_left, top_right, bottom_left, bottom_right;
-    TexUV uv_left_top, uv_right_top, uv_left_bottom, uv_right_bottom;
+    Point3D2D pos, points[4];
+    TexUV uv[4];
     TexUV *uv_origin;
-    matdef *mat, *frame_atlas, **saved_mats;
-    int frame_count, width, height;
-    float inverse_depth;
+    matdef *mat, **saved_mats;
+    int frame, size[2];
 
     project_point(viewMatrix, &alien->pos, &pos);
     if (pos.z < 0.05)
@@ -392,69 +391,75 @@ void draw_blit_alien(BspObject *object)
     if (!mat->bitmap || !alien->model->blit->mmask2.uv)
         return;
 
-    frame_count = mat->opts >> 16;
-    while (alien->iframeno >= frame_count) {
-        alien->iframeno -= frame_count;
-        alien->frameno -= frame_count;
+    frame = mat->opts >> 16;
+    while (alien->iframeno >= frame) {
+        alien->iframeno -= frame;
+        alien->frameno -= frame;
     }
     if (alien->iframeno < 0) {
         alien->iframeno = 0;
         alien->frameno = 0;
     }
 
-    inverse_depth = 1.0f / (pos.z * zoom);
-    width = (int)(VIEW.size[0] * alien->blit.width * 256.0f * inverse_depth);
-    height = (int)(VIEW.size[0] * alien->blit.height * 256.0f * inverse_depth);
-    top_left.sx = pos.sx - (width >> 9);
-    top_left.sy = pos.sy - (height >> 9);
-    top_right.sx = pos.sx + (width >> 9);
-    bottom_left.sy = pos.sy + (height >> 9);
-    if (top_left.sx >= 600 || top_right.sx <= 0 || top_left.sy >= 360 || bottom_left.sy <= 0)
+    size[0] = (int)(VIEW.size[0] * alien->blit.width * 256.0f * (1.0f / (pos.z * zoom)));
+    size[1] = (int)(VIEW.size[0] * alien->blit.height * 256.0f * (1.0f / (pos.z * zoom)));
+    points[0].sx = pos.sx - (size[0] >> 9);
+    points[0].sy = pos.sy - (size[1] >> 9);
+    points[1].sx = pos.sx + (size[0] >> 9);
+    points[2].sy = pos.sy + (size[1] >> 9);
+    if (points[0].sx >= 600 || points[1].sx <= 0 || points[0].sy >= 360 || points[2].sy <= 0)
         return;
 
-    uv_origin = &alien->model->blit->mmask2.uv[alien->iframeno];
-    uv_left_top = *uv_origin;
-    uv_right_top.u = uv_origin->u + mat->xsize;
-    uv_right_top.v = uv_origin->v;
-    uv_left_bottom.u = uv_origin->u;
-    uv_left_bottom.v = uv_origin->v + mat->ysize;
-    uv_right_bottom.u = uv_origin->u + mat->xsize;
-    uv_right_bottom.v = uv_origin->v + mat->ysize;
+    frame = alien->iframeno;
+    uv_origin = &alien->model->blit->mmask2.uv[frame];
+    uv[0] = *uv_origin;
+    uv[1].u = uv_origin->u + mat->xsize;
+    uv[1].v = uv_origin->v;
+    uv[2].u = uv_origin->u;
+    uv[2].v = uv_origin->v + mat->ysize;
+    uv[3].u = uv_origin->u + mat->xsize;
+    uv[3].v = uv_origin->v + mat->ysize;
 
-    top_left.z = top_right.z = bottom_right.z = bottom_left.z = pos.z;
-    if (top_left.sx < 0) {
-        uv_left_top.u -= top_left.sx * 256.0f / width * mat->xsize;
-        uv_left_bottom.u = uv_left_top.u;
-        top_left.sx = 0;
+    points[0].z = points[1].z = points[2].z = points[3].z = pos.z;
+    if (points[0].sx < 0) {
+        uv[0].u -= points[0].sx * 256.0f / size[0] * mat->xsize;
+        uv[2].u = uv[0].u;
+        points[0].sx = points[2].sx = 0;
+    } else {
+        points[2].sx = points[0].sx;
     }
-    if (top_right.sx > 600) {
-        uv_right_top.u -= (top_right.sx - 600.0f) * 256.0f / width * mat->xsize;
-        uv_right_bottom.u = uv_right_top.u;
-        top_right.sx = 600.0f;
+    if (points[1].sx > 600) {
+        uv[1].u -= (points[1].sx - 600.0f) * 256.0f / size[0] * mat->xsize;
+        uv[3].u = uv[1].u;
+        points[1].sx = points[3].sx = 600.0f;
+    } else {
+        points[3].sx = points[1].sx;
     }
-    if (top_left.sy < 0) {
-        uv_left_top.v -= top_left.sy * 256.0f / height * mat->ysize;
-        uv_right_top.v = uv_left_top.v;
-        top_left.sy = 0;
+    if (points[0].sy < 0) {
+        uv[0].v -= points[0].sy * 256.0f / size[1] * mat->ysize;
+        uv[1].v = uv[0].v;
+        points[0].sy = points[1].sy = 0;
+    } else {
+        points[1].sy = points[0].sy;
     }
-    if (bottom_left.sy > 360) {
-        uv_left_bottom.v -= (bottom_left.sy - 360.0f) * 256.0f / height * mat->ysize;
-        uv_right_bottom.v = uv_left_bottom.v;
-        bottom_left.sy = 360.0f;
+    if (points[2].sy > 360) {
+        uv[2].v -= (points[2].sy - 360.0f) * 256.0f / size[1] * mat->ysize;
+        uv[3].v = uv[2].v;
+        points[2].sy = points[3].sy = 360.0f;
+    } else {
+        points[3].sy = points[2].sy;
     }
-    bottom_right.sy = bottom_left.sy;
-    top_right.sy = top_left.sy;
-    bottom_right.sx = top_right.sx;
-    bottom_left.sx = top_left.sx;
 
-    frame_atlas = alien->model->blit;
-    saved_mats = materials.active_textures;
-    materials.active_textures = &frame_atlas;
-    d3d_submit_triangle(0, 0, &top_left, &top_right, &bottom_left,
-                        &uv_left_top, &uv_right_top, &uv_left_bottom, 0);
-    d3d_submit_triangle(0, 0, &top_right, &bottom_right, &bottom_left,
-                        &uv_right_top, &uv_right_bottom, &uv_left_bottom, 0);
-    materials.active_textures = saved_mats;
+    {
+        matdef *frame_atlas = alien->model->blit;
+        saved_mats = materials.active_textures;
+        materials.active_textures = &frame_atlas;
+        d3d_submit_triangle(0, 0, &points[0], &points[1], &points[2],
+                            &uv[0], &uv[1], &uv[2], 0);
+        d3d_submit_triangle(0, 0, &points[1], &points[3], &points[2],
+                            &uv[1], &uv[3], &uv[2], 0);
+        materials.active_textures = saved_mats;
+    }
 }
 
 /* UNRESOLVED: shape */

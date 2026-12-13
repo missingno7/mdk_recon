@@ -1,8 +1,9 @@
 /* Inferred path main/tr_damp.c from the PC function group. */
 #include "mac_names.h"
 #include "tr_damp.h"
+#include "palette.h"
 #include <stdio.h>
-/* UNRESOLVED: reloc */
+/* UNRESOLVED: CODE prefix */
 void sniper_forceout(void)
 {
     if (!DAMP_VIEW.sniper_mode)
@@ -11,7 +12,7 @@ void sniper_forceout(void)
     DAMP_VIEW.sniper_mode = 0;
     clearVideo();
     if (CONTROL_STATE.fadedout) {
-        gfx_fadeins(1, menu_palette);
+        strike_fade_in(1, menu_palette);
         CONTROL_STATE.fadedout = 0;
     }
     VIEW.vpn_zang = damp_loc.player_arena->normalzang;
@@ -319,7 +320,7 @@ void draw_damp(BspObject *object)
                 sound_stop(traverse_sounds.breath_sample);
                 sound_play_2d_ex(traverse_sounds.scope_out, 1);
             } else {
-                gfx_fadeins(8, menu_palette);
+                strike_fade_in(8, menu_palette);
                 CONTROL_STATE.fadedout = DAMP_ANIM.priority = 0;
                 DAMP_ANIM.frame += TICKS;
             }
@@ -353,12 +354,12 @@ void draw_damp(BspObject *object)
             break;
         case 805:
             if (NEW_ANIM) {
-                inventory_timer = 60;
+                player.pickupsvisible = 60;
                 RESET_FRAME();
             } else {
                 DAMP_ANIM.frame += TICKS;
                 if (detecttriggerframe(8, 1, previous, DAMP_ANIM.frame)) {
-                    inventory_timer = 60;
+                    player.pickupsvisible = 60;
                     activate_pickup();
                 }
                 if (DAMP_ANIM.frame >= COUNT(spwep) - 1) {
@@ -759,7 +760,7 @@ void tmove_damp(void)
             if (DAMP_VIEW.sniper_mode)
                 sniper_forceout();
             else if (CONTROL_STATE.fadedout) {
-                gfx_fadeins(1, menu_palette);
+                strike_fade_in(1, menu_palette);
                 CONTROL_STATE.fadedout = 0;
             }
             if (!no_die && !player.health) {
@@ -1117,7 +1118,6 @@ void DAMP_ShakeScreen(float amount)
     if (DAMP_SIGHT.shake < amount)
         DAMP_SIGHT.shake = amount;
 }
-/* UNRESOLVED: same-size */
 void DAMP_StandardControls(void)
 {
     int axes = 0, moving_forward = 0;
@@ -1215,7 +1215,7 @@ void DAMP_StandardControls(void)
     y = damp_loc.pos.y;
     push_damp(delta.x, delta.y, delta.z, .75f, NULL, NULL);
     if (next_damp_anim == 600 && damp_loc.pos.x == x && damp_loc.pos.y == y)
-        next_damp_anim = next_damp_animpri = 0;
+        next_damp_animpri = next_damp_anim = 0;
     DAMP_HandleSliding();
     DAMP_HandleJumping(&delta);
     DAMP_HandleLooking();
@@ -1237,7 +1237,7 @@ void DAMP_StandardControls(void)
                     next_damp_anim = 805;
                     next_damp_animpri = 8;
                 } else if (DAMP_CAMERA.anim == 701 || DAMP_CAMERA.anim == 702 || DAMP_CAMERA.anim == 703) {
-                    inventory_timer = 60;
+                    player.pickupsvisible = 60;
                     activate_pickup();
                 }
             }

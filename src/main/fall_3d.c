@@ -18,16 +18,15 @@ void reset_traverse_sounds(void);
 void load_push_sound(void);
 void expand_video_pixels(unsigned short *, byte *, unsigned);
 
-extern ColourTree colour_tree;
+extern ColourTree bones_palette_tree;
 extern byte *light_luts;
 /* Five glass colours, 24 haze levels, then eight steps to white. */
 extern Colour glass_rgba_or_stream_alpha[];
+/* Haze, the two view vectors and radar_ring follow oba_names in the PC image.
+ * Externs describe references while storage ownership remains open. */
 extern byte haze_blend[24];
 extern int stereo_offset;
 #include "blit.h"
-
-
-
 
 
 
@@ -81,8 +80,9 @@ typedef struct fall3d {
 extern FALL3D fall;
 typedef char FallSize[sizeof(fall) == 480 ? 1 : -1];
 
-extern int invulnerable_time, stereo_enabled;
-extern char *fall_hud_names[];
+extern float invulnerable_time;
+extern int stereo_enabled;
+extern char *hud_bitmap_names[];
 /* PC enemy slots selected by the fall model table and the clone callers. */
 #define fall_radar_model enemies[2]
 extern byte named_parts[];
@@ -133,7 +133,6 @@ void FALL3D_CityGrindVolume(void)
     volume = (int)((fr + 2.0) * 0.333333 * 32767.0);
     SOUND_SetVolume(fall.citygrindsound, volume);
 }
-/* UNRESOLVED: unproved relocation targets */
 void FALL3D_Init(void)
 {
     char name[32];
@@ -201,7 +200,7 @@ void FALL3D_Init(void)
         alloc_enemy(&enemies[named_parts[i] & 127]);
     }
     FALL3D_SetupRadarModel();
-    HUD_ReadBitmaps(fall_hud_names);
+    HUD_ReadBitmaps(hud_bitmap_names);
     load_traverse_sounds("FALL3D\\FALL3D.SNI");
     fall.sounds.windloop = sound_find("WINDLOOP");
     fall.sounds.citygrind = sound_find("C_GRIND");
@@ -298,7 +297,7 @@ void FALL3D_GenerateLUTs(byte *pal)
         templut[i].b = pal[0];
         pal += 3;
     }
-    COL_GeneratePaletteTree(&colour_tree, templut);
+    COL_GeneratePaletteTree(&bones_palette_tree, templut);
 
     glass_rgba_or_stream_alpha[0].flags = 48;
     glass_rgba_or_stream_alpha[1].flags = 64;
@@ -308,7 +307,7 @@ void FALL3D_GenerateLUTs(byte *pal)
     for (i = 0; i < 5; ++i) {
         glass_rgba_or_stream_alpha[i].r = glass_rgba_or_stream_alpha[i].b = 0;
         glass_rgba_or_stream_alpha[i].g = 255;
-        COL_GenerateTransparencyLUT(&colour_tree, &glass_rgba_or_stream_alpha[i],
+        COL_GenerateTransparencyLUT(&bones_palette_tree, &glass_rgba_or_stream_alpha[i],
                                    glass_rgba_or_stream_alpha[i].flags,
                                    light_luts + i * 256);
     }
@@ -320,7 +319,7 @@ void FALL3D_GenerateLUTs(byte *pal)
             glass_rgba_or_stream_alpha[5 + i].g =
             glass_rgba_or_stream_alpha[5 + i].b = 255;
         glass_rgba_or_stream_alpha[5 + i].flags = haze_blend[i];
-        COL_GenerateTransparencyLUT(&colour_tree, templut, haze_blend[i],
+        COL_GenerateTransparencyLUT(&bones_palette_tree, templut, haze_blend[i],
                                    fall.cloudLUTs + (i + 1) * 256);
     }
     for (i = 0; i < 8; ++i) {
@@ -328,7 +327,7 @@ void FALL3D_GenerateLUTs(byte *pal)
         glass_rgba_or_stream_alpha[29 + i].b = templut[0].b = 255;
         glass_rgba_or_stream_alpha[29 + i].g = templut[0].g = 255;
         glass_rgba_or_stream_alpha[29 + i].flags = weight = ((8 - i) * haze_blend[20] + i * 255) >> 3;
-        COL_GenerateTransparencyLUT(&colour_tree, templut, weight,
+        COL_GenerateTransparencyLUT(&bones_palette_tree, templut, weight,
                                    fall.cloudLUTs + (i + 25) * 256);
     }
 }
@@ -559,6 +558,7 @@ enum FallAlienKind {
 #define FALL_ANIM_FRAME(me) (*(short *)(me)->commandState)
 
 extern Point3D fall_intro_view;
+extern Point3D fall_world_up; /* Default up vector (0, 0, 1). */
 void save_stereo_camera(void);
 void restore_stereo_camera(void);
 void set_eye(int);
@@ -1096,38 +1096,40 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
     return me->next;
 }
 
-static __inline void cross_product(const Point3D *a, const Point3D *b, Point3D *out)
-{
-    out->x = a->y * b->z - a->z * b->y;
-    out->y = a->z * b->x - a->x * b->z;
-    out->z = a->x * b->y - a->y * b->x;
-}
-
-static __inline void normalize_direction(Point3D *v)
-{
-    float sq = v->x * v->x + v->y * v->y + v->z * v->z;
-
-    if (sq != 1.0 && sq > 0) {
-        float inv = 1.0f / sqrt(sq);
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
 /* UNRESOLVED: shape */
 void los2mat(float *mat, Point3D *los, Point3D *vup)
 {
-    static Point3D worldUp = {0, 0, 1};
-    Point3D r1, r2, r3;
+    Point3D r3, r1, r2;
+    float sq, inv;
 
     if (!vup)
-        vup = &worldUp;
+        vup = &fall_world_up;
     r2 = *los;
     r3 = *vup;
-    cross_product(&r2, &r3, &r1);
-    normalize_direction(&r1);
-    normalize_direction(&r2);
-    cross_product(&r1, &r2, &r3);
+
+    r1.x = r2.y * r3.z - r2.z * r3.y;
+    r1.y = r2.z * r3.x - r2.x * r3.z;
+    r1.z = r2.x * r3.y - r2.y * r3.x;
+
+    sq = r1.x * r1.x + r1.y * r1.y + r1.z * r1.z;
+    if (sq != 1.0 && sq > 0) {
+        inv = 1.0f / sqrt(sq);
+        r1.x *= inv;
+        r1.y *= inv;
+        r1.z *= inv;
+    }
+
+    sq = r2.x * r2.x + r2.y * r2.y + r2.z * r2.z;
+    if (sq != 1.0 && sq > 0) {
+        inv = 1.0f / sqrt(sq);
+        r2.x *= inv;
+        r2.y *= inv;
+        r2.z *= inv;
+    }
+
+    r3.x = r1.y * r2.z - r1.z * r2.y;
+    r3.y = r1.z * r2.x - r1.x * r2.z;
+    r3.z = r1.x * r2.y - r1.y * r2.x;
 
     mat[0] = r1.x;
     mat[4] = r1.y;
@@ -1288,11 +1290,9 @@ void FALL3D_GetRadarTarget(alien_data *me)
 }
 
 #define FALL_RADAR_POINT(me) (*(Point3D *)((me)->motion + 12))
-static TexUV radar_ring[6] = {
-    {0.5f, 0.866f}, {1, 0}, {0.5f, -0.866f},
-    {-0.5f, -0.866f}, {-1, 0}, {-0.5f, 0.866f}
-};
-/* UNRESOLVED: unproved relocation targets */
+/* Six unit hexagon vertices starting at (0.5, 0.866), clockwise.
+ * Data ownership pending with the adjacent haze levels and view vectors. */
+extern TexUV radar_ring[6];
 alien_data *FALL3D_HandleRadar(alien_data *me)
 {
     Point3D *vert = me->model->objlist->verts;

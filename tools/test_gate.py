@@ -898,6 +898,49 @@ class Proof(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"obligations changed CONST.*004402bd"):
             gate.verify(proposed,{TU:src},draft)
 
+    def test_bss_transition(self):
+        state = dict(version=1,oracle=self.img.name,tus={})
+        db = {}
+        def grow(count, receipt=None):
+            src = self.source("int count[%d]; int get(void){return count[0];}" % count)
+            return promote.proposal(state,src,TU,"base",{"get_":GET},
+                                    catalog=db,diagnostics=receipt)[0]
+        state = grow(1)
+        old = state["tus"][TU]
+        receipt = {}
+        state = grow(2,receipt)
+        new = state["tus"][TU]
+        self.assertEqual(receipt["superseded_data"],old["data"])
+        self.assertEqual(old["functions"],new["functions"])
+        self.assertEqual(new["data"]["_BSS"],dict(old["data"]["_BSS"],size=8))
+        with self.assertRaisesRegex(ValueError,"does not cover"):
+            grow(1)
+        with self.assertRaisesRegex(ValueError,"lost proven sites.*00409678"):
+            object_data.superseded(self.img,old["data"],{"_BSS":dict(new["data"]["_BSS"],sites=[])})
+        spans = []
+        object_data.reserve(spans,"neighbor",{"_BSS":dict(va="004d4e64",size=4)})
+        object_data.reserve(list(spans),TU,old["data"])
+        with self.assertRaisesRegex(ValueError,"data overlap"):
+            object_data.reserve(spans,TU,new["data"])
+
+    def test_bss_transition_layout(self):
+        m = self.compile("int count; int get(void){return count;}")
+        old = dict(va="004d4e60",size=4,section=".bss",sites=[])
+        new = dict(old,sites=["00409678"])
+        prior = {"_BSS":old}
+        self.assertEqual(object_data.superseded(self.img,prior,{"_BSS":new},m),prior)
+        sec = self.img.section(".bss")
+        tail = self.img.image_base+sec.rva+sec.rawsize
+        for base in (0x4d4e62,0x491184,tail):
+            with self.assertRaisesRegex(ValueError,"invalid _BSS layout"):
+                object_data.check_bss_layout(self.img,m,base,4)
+        with self.assertRaisesRegex(ValueError,"invalid _BSS layout"):
+            object_data.check_bss_layout(self.img,m,0x4d4e60,8)
+        with patch.object(sec,"rawoff",512), self.assertRaisesRegex(ValueError,"invalid _BSS layout"):
+            object_data.superseded(self.img,prior,{"_BSS":new},m)
+        with patch.object(m,"groups",[]), self.assertRaisesRegex(ValueError,"ambiguous DGROUP"):
+            object_data.superseded(self.img,prior,{"_BSS":new},m)
+
     def test_inferred_bss_and_obligations(self):
         src = self.source("int count; int get(void){return count;}")
         db = {}

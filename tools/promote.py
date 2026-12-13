@@ -136,7 +136,7 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     gate.protect(claims,gate.accepted(rows),rows)
     replay = object_data.obligations(rows,claims)
     gate.check_records(tu,data,replay,rows)
-    replaced = object_data.superseded(ctx[0],old.get("data",{}),replay)
+    replaced = object_data.superseded(ctx[0],old.get("data",{}),replay,mod)
     if replaced and diagnostics is not None:
         diagnostics["superseded_data"] = replaced
     return proposed,rows,draft

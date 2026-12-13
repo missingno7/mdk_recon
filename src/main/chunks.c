@@ -203,16 +203,16 @@ void CHUNK_InitBlits(void)
     }
 }
 /* Lazily build the sheets used by make_blit_enemy_clone. */
-/* UNRESOLVED: shape */
+/* UNRESOLVED: cache-hit reload */
 matdef *CHUNK_GetBlit(char *name)
 {
     matdef *mat = find_material(name);
     int dims[3];
 
-    matdef *blit = mat->lookup.blit;
+    matdef *blit;
 
     /* Cache the generated material on the source texture. */
-    if (!blit && mat->bitmap) {
+    if (!mat->lookup.blit && mat->bitmap) {
         dims[0] = mat->xsize;
         dims[1] = mat->ysize;
         dims[2] = mat->opts >> 16;
@@ -222,8 +222,8 @@ matdef *CHUNK_GetBlit(char *name)
 
         blit_mat[blit_mat_count].mmask2.uv = blituv[blit_mat_count];
         blit = mat->lookup.blit = &blit_mat[blit_mat_count++];
-    }
-
+    } else
+        blit = mat->lookup.blit;
     return blit;
 }
 /* Release each device texture before freeing its source bitmap. */
@@ -371,7 +371,9 @@ void CHUNK_ReleaseChunk(chunk *me)
 
 extern int CHUNK_Process(chunk *), CHUNK_ProcessSmokeDropper(chunk *);
 extern void CHUNK_Draw(struct bsp_object *);
-extern void face_normal(Point3D *, Triangle *, Point3D *);
+/* Medium-confidence Mac spelling, retaining the existing PC public. */
+#define CHUNK_CreateFaceNormal face_normal
+extern void CHUNK_CreateFaceNormal(Point3D *, Triangle *, Point3D *);
 
 /* effect_spark */
 
@@ -398,19 +400,19 @@ void CHUNK_Setup(chunk *me, Point3D *Origin, float scale, byte basecol, signed c
     me->data.chunk.tris[0].t1 = 0;
     me->data.chunk.tris[0].t2 = 2;
     me->data.chunk.tris[0].t3 = 1;
-    face_normal(me->data.chunk.verts, &me->data.chunk.tris[0], &me->data.chunk.normals[0]);
+    CHUNK_CreateFaceNormal(me->data.chunk.verts, &me->data.chunk.tris[0], &me->data.chunk.normals[0]);
     me->data.chunk.tris[1].t1 = 0;
     me->data.chunk.tris[1].t2 = 3;
     me->data.chunk.tris[1].t3 = 2;
-    face_normal(me->data.chunk.verts, &me->data.chunk.tris[1], &me->data.chunk.normals[1]);
+    CHUNK_CreateFaceNormal(me->data.chunk.verts, &me->data.chunk.tris[1], &me->data.chunk.normals[1]);
     me->data.chunk.tris[2].t1 = 0;
     me->data.chunk.tris[2].t2 = 1;
     me->data.chunk.tris[2].t3 = 3;
-    face_normal(me->data.chunk.verts, &me->data.chunk.tris[2], &me->data.chunk.normals[2]);
+    CHUNK_CreateFaceNormal(me->data.chunk.verts, &me->data.chunk.tris[2], &me->data.chunk.normals[2]);
     me->data.chunk.tris[3].t1 = 1;
     me->data.chunk.tris[3].t2 = 2;
     me->data.chunk.tris[3].t3 = 3;
-    face_normal(me->data.chunk.verts, &me->data.chunk.tris[3], &me->data.chunk.normals[3]);
+    CHUNK_CreateFaceNormal(me->data.chunk.verts, &me->data.chunk.tris[3], &me->data.chunk.normals[3]);
 
     memset(me->mat, 0, sizeof(me->mat));
     me->mat[0] = me->mat[5] = me->mat[10] = 1;
@@ -433,7 +435,7 @@ void CHUNK_Setup(chunk *me, Point3D *Origin, float scale, byte basecol, signed c
     me->drawme = CHUNK_Draw;
 }
 /* Two-sided triangle whose third triangle slot carries the material table. */
-/* UNRESOLVED: same-size */ chunk *CHUNK_CreateTriangle(chunk *parent, Point3D *p1, Point3D *p2, Point3D *p3,
+chunk *CHUNK_CreateTriangle(chunk *parent, Point3D *p1, Point3D *p2, Point3D *p3,
                             int colour, Point3D *dir, float turnspd,
                             TexUV *t1, TexUV *t2, TexUV *t3, matdef **matlkup)
 {
@@ -461,10 +463,10 @@ void CHUNK_Setup(chunk *me, Point3D *Origin, float scale, byte basecol, signed c
     me->data.chunk.tris[0].t1 = 0;
     me->data.chunk.tris[0].t2 = 1;
     me->data.chunk.tris[0].t3 = 2;
+    me->data.chunk.tris[0].matindx = colour;
     me->data.chunk.tris[1].t1 = 0;
     me->data.chunk.tris[1].t2 = 2;
     me->data.chunk.tris[1].t3 = 1;
-    me->data.chunk.tris[0].matindx = colour;
     me->data.chunk.tris[1].matindx = colour;
     me->data.chunk.tris[0].tx1 = me->data.chunk.tris[1].tx1 = *t1;
     me->data.chunk.tris[0].tx2 = me->data.chunk.tris[1].tx2 = *t2;
@@ -489,6 +491,161 @@ void CHUNK_Setup(chunk *me, Point3D *Origin, float scale, byte basecol, signed c
     return me;
 }
 
+
+extern void CHUNK_DrawDebris(struct bsp_object *);
+extern void make_xform_deg_xz(float, float, float, float, float, float *);
+
+void CHUNK_SetupDebris(chunk *me, alien_data *src, Object *obj, matdef **matlkup)
+{
+    me->data.object.nobjs = 1;
+    me->data.object.objlist = obj;
+    me->data.object.matlkup = matlkup;
+    me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+    me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+    make_xform_deg_xz(src->tilt, src->vpn,
+                      src->pos.x, src->pos.y, src->pos.z, me->mat);
+    me->mat[11] += 2;
+    if (strstr(obj->oname, "body")) {
+        me->flags = 1;
+        me->spd[0] = src->moved.x;
+        me->spd[1] = src->moved.y;
+        me->spd[2] = src->moved.z;
+        make_xform_deg((rand()-16834)*(4.0/16384),
+                       (rand()-16834)*(4.0/16384),
+                       (rand()-16834)*(4.0/16384), 1, 0, 0, 0, me->dmat);
+    } else {
+        me->flags = 0;
+        me->spd[0] = src->moved.x + (rand()-16384)/16384.0;
+        me->spd[1] = src->moved.y + (rand()-16384)/16384.0;
+        me->spd[2] = src->moved.z + (rand()-2048)/16384.0;
+        make_xform_deg((rand()-16834)*(14.0/16384),
+                       (rand()-16834)*(14.0/16384),
+                       (rand()-16834)*(14.0/16384), 1, 0, 0, 0, me->dmat);
+    }
+    me->life = (rand() >> 9) + 60;
+    if (!(rand() & 3) || (me->flags & 1)) {
+        me->smokefreq = me->defsmokefreq = (rand() & 1) + 1;
+        me->runme = CHUNK_ProcessSmokeDropper;
+    } else {
+        me->runme = CHUNK_Process;
+    }
+    me->drawme = CHUNK_DrawDebris;
+}
+
+void CHUNK_SetupTempDebris(chunk *me, alien_data *src, Object *obj, Point3D *off)
+{
+    Point3D off2;
+    float l;
+    double len;
+    me->data.object.nobjs = 1;
+    me->data.object.objlist = obj;
+    me->data.object.matlkup = src->model->matlkup;
+    me->flags = 2;
+    me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+    me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+    make_xform_deg_xz(src->tilt, src->vpn,
+                      src->pos.x, src->pos.y, src->pos.z, me->mat);
+    off2.x = me->mat[0]*off->x + me->mat[1]*off->y + me->mat[2]*off->z;
+    off2.y = me->mat[4]*off->x + me->mat[5]*off->y + me->mat[6]*off->z;
+    off2.z = me->mat[8]*off->x + me->mat[9]*off->y + me->mat[10]*off->z;
+    me->mat[3] += off2.x;
+    me->mat[7] += off2.y;
+    me->mat[11] += off2.z;
+    len = off->x*off->x + off->y*off->y + off->z*off->z;
+    if (len) l = 1.0 / sqrt(len);
+    else l = 1;
+    me->spd[0] = src->moved.x + off2.x*l + (rand()-16384)/16384.0;
+    me->spd[1] = src->moved.y + off2.y*l + (rand()-16384)/16384.0;
+    me->spd[2] = src->moved.z + off2.z*l + (rand()-16384)/16384.0;
+    make_xform_deg((rand()-16834)*(14.0/16384),
+                   (rand()-16834)*(14.0/16384),
+                   (rand()-16834)*(14.0/16384), 1, 0, 0, 0, me->dmat);
+    me->life = (rand() >> 9) + 60;
+    if (!(rand() & 3)) {
+        me->smokefreq = me->defsmokefreq = (rand() & 1) + 1;
+        me->runme = CHUNK_ProcessSmokeDropper;
+    } else {
+        me->runme = CHUNK_Process;
+    }
+    me->drawme = CHUNK_DrawDebris;
+}
+
+void CHUNK_CreateFaceNormal(Point3D *verts, Triangle *tri, Point3D *n)
+{
+    Point3D a, b;
+    Point3D *p1 = &verts[tri->t1];
+    Point3D *p2 = &verts[tri->t2];
+    Point3D *p3 = &verts[tri->t3];
+    a.x = p2->x - p1->x;
+    a.y = p2->y - p1->y;
+    a.z = p2->z - p1->z;
+    b.x = p2->x - p3->x;
+    b.y = p2->y - p3->y;
+    b.z = p2->z - p3->z;
+    n->x = a.y*b.z - b.y*a.z;
+    n->y = b.x*a.z - a.x*b.z;
+    n->z = a.x*b.y - b.x*a.y;
+    /* Reuse the first edge once the cross product is complete. */
+    a.x = 1.0 / sqrt(n->x*n->x + n->y*n->y + n->z*n->z);
+    n->x *= a.x;
+    n->y *= a.x;
+    n->z *= a.x;
+}
+
+extern arena_struct *damp_arena, *damp_arenashow;
+
+#define BEFORE(a,b) ((a)->priority < (b)->priority || \
+    ((a)->priority == (b)->priority && (a)->life < (b)->life))
+
+void CHUNK_ProcessChunkList(arena_struct *arena)
+{
+    chunk *me, *next, *prev;
+    me = arena->chunk.next;
+    while (me != (chunk *)&arena->chunk) {
+        processing_chunk = me;
+        if (me->runme(me)) {
+release:
+            next = me->next;
+            CHUNK_ReleaseChunk(me);
+            me = next;
+        } else if (me->newarena) {
+            if (me->newarena == damp_arena || me->newarena == damp_arenashow) {
+                next = me->next;
+                me->next->prev = me->prev;
+                me->prev->next = me->next;
+                me->next = me->newarena->chunk.next;
+                me->prev = me->newarena->chunk.next->prev;
+                me->newarena->chunk.next->prev = me;
+                me->newarena->chunk.next = me;
+                me->arena = me->newarena;
+                me->newarena = 0;
+                me = next;
+            } else {
+                goto release;
+            }
+        } else {
+            me = me->next;
+        }
+    }
+    processing_chunk = 0;
+    me = arena->chunk.next;
+    if (me == (chunk *)&arena->chunk) return;
+    while ((next = me->next) != (chunk *)&arena->chunk) {
+        if (BEFORE(next, me)) {
+            prev = me->prev;
+            me->next = next->next;
+            next->next->prev = next->prev;
+            while (prev != (chunk *)&arena->chunk && BEFORE(next, prev))
+                prev = prev->prev;
+            next->next = prev->next;
+            next->prev = prev;
+            next->next->prev = next;
+            prev->next = next;
+        } else {
+            me = me->next;
+        }
+    }
+}
 
 extern int g_frame_ticks;
 extern chunk *CHUNK_CreateSmoke(chunk *, Point3D *, float);
@@ -523,6 +680,163 @@ typedef struct {
 extern void CHUNK_DrawBlit(struct bsp_object *);
 extern int CHUNK_ProcessBubble(chunk *), CHUNK_ProcessWound(chunk *);
 
+chunk *CHUNK_CreateSmoke(chunk *parent, Point3D *pos, float scale)
+{
+    chunk *me = CHUNK_GetNewChunk(parent, 10);
+    if (me) {
+        /* The PC build uses a fixed size of four even with the scale argument. */
+        memset(me->mat, 0, sizeof(me->mat));
+        me->mat[0] = me->mat[5] = me->mat[10] = 1;
+        memcpy(me->dmat, me->mat, sizeof(me->mat));
+        me->mat[3] = pos->x;
+        me->mat[7] = pos->y;
+        me->mat[11] = pos->z;
+        me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+        me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+        me->runme = CHUNK_Process;
+        me->drawme = CHUNK_DrawBlit;
+        me->spd[0] = me->spd[1] = me->spd[2] = 0;
+        BLIT(me)->size = 4;
+        BLIT(me)->width = traildim[0];
+        BLIT(me)->height = traildim[1];
+        BLIT(me)->area = traildim[0]*traildim[1];
+        BLIT(me)->mat = &trailmat;
+        BLIT(me)->rate = 1;
+        BLIT(me)->frames = traildim[2];
+        me->life = 11;
+    }
+    return me;
+}
+
+#include "bsp.h"
+#include "draw_tri.h"
+#include "camera.h"
+extern float g_frame_dt_ticks, g_frame_dt;
+
+extern void CHUNK_DestroyDebris(chunk *);
+static BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *, Point3D *, Point3D *, Point3D *);
+extern int FAN_Check(arena_struct *, Point3D *, Point3D *, int);
+extern void make_explosion(arena_struct *, Point3D *, float);
+
+/* UNRESOLVED */
+int CHUNK_Process(chunk *me)
+{
+    float tmat[12], bf;
+    Point3D inter, start, pos, end;
+    BspNode *hit;
+    matmult(me->mat, me->dmat, tmat);
+    memcpy(me->mat, tmat, sizeof(tmat));
+    end.x = me->spd[0] * g_frame_dt_ticks + (start.x = me->mat[3]);
+    end.y = me->spd[1] * g_frame_dt_ticks + (start.y = me->mat[7]);
+    end.z = me->spd[2] * g_frame_dt_ticks + (start.z = me->mat[11]);
+    hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
+    if (hit) {
+        if (me->drawme == CHUNK_DrawDebris && (me->flags & 1))
+            CHUNK_DestroyDebris(me);
+        me->life -= 20;
+        bf = -1.4 * (hit->pln.A*me->spd[0] + hit->pln.B*me->spd[1] + hit->pln.C*me->spd[2]);
+        me->spd[0] += bf * hit->pln.A;
+        me->spd[1] += bf * hit->pln.B;
+        me->spd[2] += bf * hit->pln.C;
+        me->mat[3] = inter.x;
+        me->mat[7] = inter.y;
+        me->mat[11] = inter.z;
+        end = inter;
+    } else {
+        me->mat[3] = end.x;
+        me->mat[7] = end.y;
+        me->mat[11] = end.z;
+        me->spd[2] -= g_frame_dt_ticks * (256.0/900) * 0.25;
+    }
+    me->life -= g_frame_ticks;
+    if (me->life <= 0) {
+        if (me->flags & 8) {
+            pos.x = me->mat[3];
+            pos.y = me->mat[7];
+            pos.z = me->mat[11];
+            make_explosion(me->arena, &pos, me->bbox.max.z - me->bbox.min.z);
+        }
+        return 1;
+    }
+    start.x = me->spd[0] * 30;
+    start.y = me->spd[1] * 30;
+    start.z = me->spd[2] * 30;
+    if (FAN_Check(me->arena, &end, &start, 8)) {
+        me->spd[0] = start.x * (1.0f/30);
+        me->spd[1] = start.y * (1.0f/30);
+        me->spd[2] = start.z * (1.0f/30);
+    }
+    return 0;
+}
+
+chunk *CHUNK_CreateBubble(Point3D *pos, arena_struct *arena)
+{
+    chunk *me = CHUNK_GetNewChunk((chunk *)&arena->chunk, 5);
+    if (!me) return me;
+    BLIT(me)->state = 0;
+    BLIT(me)->mat = &bubmats[0];
+    BLIT(me)->width = bubdim[0][0];
+    BLIT(me)->height = bubdim[0][1];
+    BLIT(me)->area = bubdim[0][0]*bubdim[0][1];
+    BLIT(me)->frames = bubdim[0][2];
+    BLIT(me)->size = 10.0 + (rand()-16384)*0.0002;
+    BLIT(me)->rate = 0.5;
+    me->life = 64;
+    memset(me->mat, 0, sizeof(me->mat));
+    /* PC writes +0x38 here, unlike the usual +0x3c. */
+    me->mat[0] = me->mat[5] = me->mat[9] = 1;
+    memset(me->dmat, 0, sizeof(me->dmat));
+    me->mat[3] = pos->x;
+    me->mat[7] = pos->y;
+    me->mat[11] = pos->z;
+    me->spd[0] = me->spd[1] = me->spd[2] = 0;
+    me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+    me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+    me->runme = CHUNK_ProcessBubble;
+    me->drawme = CHUNK_DrawBlit;
+    return me;
+}
+
+/* UNRESOLVED */
+int CHUNK_ProcessBubble(chunk *me)
+{
+    Point3D end, inter, start;
+    if (!BLIT(me)->state) {
+        me->spd[2] += g_frame_dt * 0.5;
+        me->spd[0] += (rand()-16384) * 0.0001 * g_frame_dt;
+        me->spd[1] += (rand()-16384) * 0.0001 * g_frame_dt;
+        BLIT(me)->size += g_frame_dt * 4;
+    }
+    if (me->spd[0] != 0.0 || me->spd[1] != 0.0 || me->spd[2] != 0.0) {
+        end.x = me->spd[0] * (double)g_frame_dt_ticks + (start.x = me->mat[3]);
+        end.y = me->spd[1] * (double)g_frame_dt_ticks + (start.y = me->mat[7]);
+        end.z = me->spd[2] * (double)g_frame_dt_ticks + (start.z = me->mat[11]);
+        if (CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter)) {
+            me->life = 0;
+            me->mat[3] = inter.x;
+            me->mat[7] = inter.y;
+            me->mat[11] = inter.z;
+            me->spd[0] = me->spd[1] = me->spd[2] = 0;
+        } else {
+            me->mat[3] = end.x;
+            me->mat[7] = end.y;
+            me->mat[11] = end.z;
+        }
+    }
+    me->life -= g_frame_ticks;
+    if (me->life <= 0) {
+        if (BLIT(me)->state) return 1;
+        BLIT(me)->state = 1;
+        BLIT(me)->width = bubdim[1][0];
+        BLIT(me)->height = bubdim[1][1];
+        BLIT(me)->area = bubdim[1][0]*bubdim[1][1];
+        BLIT(me)->mat = &bubmats[1];
+        BLIT(me)->frames = bubdim[1][2];
+        me->life = 2*BLIT(me)->frames - 1;
+    }
+    return 0;
+}
+
 chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2)
 {
     chunk *me = CHUNK_GetNewChunk((chunk *)&al->arena->chunk, 50);
@@ -549,6 +863,82 @@ chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2)
     me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
     me->runme = CHUNK_ProcessWound;
     me->drawme = CHUNK_DrawBlit;
+    return me;
+}
+
+chunk *CHUNK_CreateSlime(float *, Point3D *, chunk *, float);
+
+int CHUNK_ProcessWound(chunk *me)
+{
+    alien_data *alien = BLIT(me)->alien;
+    Point3D r1, r2;
+    float l;
+    me->life -= g_frame_ticks;
+    if (me->life < 0) {
+        me->life = 2*BLIT(me)->frames - 1;
+        BLIT(me)->state -= (rand() & 127) + 128;
+        if (BLIT(me)->state < 0) BLIT(me)->state = 0;
+    }
+    r1 = alien->refs[BLIT(me)->ref1];
+    me->mat[3] = r1.x;
+    me->mat[7] = r1.y;
+    me->mat[11] = r1.z;
+    if (BLIT(me)->age <= 0 && rand() < BLIT(me)->state) {
+        BLIT(me)->age = 30;
+        BLIT(me)->dir.x = (rand()-16384)/65536.0;
+        BLIT(me)->dir.y = (rand()-16384)/65536.0;
+        BLIT(me)->dir.z = (rand()-16384)/65536.0;
+    }
+    if (BLIT(me)->age > 0) {
+        r2 = alien->refs[BLIT(me)->ref2];
+        r2.x -= r1.x;
+        r2.y -= r1.y;
+        r2.z -= r1.z;
+        l = r2.x*r2.x + r2.y*r2.y + r2.z*r2.z;
+        l = 1.0/sqrt(l);
+        r2.x *= l;
+        r2.y *= l;
+        r2.z *= l;
+        r2.x += BLIT(me)->dir.x;
+        r2.y += BLIT(me)->dir.y;
+        r2.z += BLIT(me)->dir.z;
+        r2.x *= 0.5;
+        r2.y *= 0.5;
+        r2.z *= 0.5;
+        CHUNK_CreateSlime(me->mat, &r2, me, 4);
+        BLIT(me)->age -= g_frame_ticks;
+        if (BLIT(me)->age < 0) BLIT(me)->age = 0;
+    }
+    return 0;
+}
+
+chunk *CHUNK_CreateSlime(float *srcmat, Point3D *dir, chunk *parent, float size)
+{
+    chunk *me = CHUNK_GetNewChunk(parent, 5);
+    int i;
+    if (me) {
+        memcpy(me->mat, srcmat, sizeof(me->mat));
+        memset(me->dmat, 0, sizeof(me->dmat));
+        me->dmat[0] = 1;
+        me->dmat[5] = 1;
+        me->dmat[10] = 1;
+        me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+        me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+        me->runme = CHUNK_Process;
+        me->drawme = CHUNK_DrawBlit;
+        me->spd[0] = dir->x;
+        me->spd[1] = dir->y;
+        me->spd[2] = dir->z;
+        i = (rand() & 1) + 1;
+        BLIT(me)->size = size;
+        BLIT(me)->width = slimedim[i][0];
+        BLIT(me)->height = slimedim[i][1];
+        BLIT(me)->area = slimedim[i][0]*slimedim[i][1];
+        BLIT(me)->mat = &slimemat[i];
+        BLIT(me)->rate = 0.25;
+        BLIT(me)->frames = slimedim[i][2];
+        me->life = BLIT(me)->frames / BLIT(me)->rate - 1;
+    }
     return me;
 }
 
@@ -586,17 +976,127 @@ void CHUNK_DestroyDebris(chunk *me)
 }
 
 #include "bsp_object.h"
-#include "xform3d.h"
 extern float viewMatrix[12];
 extern int option_b;
-extern void model_draw_parts(Object *, int, float *, int);
 extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
+
+
+extern Point3D2D *DRAW_GetVertexSpace(int);
+extern void DRAW_ReleaseVertexSpace(Point3D2D *, int);
+extern void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
+                                TexUV *, TexUV *, TexUV *, int);
+
+void CHUNK_Draw(struct bsp_object *obj)
+{
+    chunk *me = obj->owner.debris;
+    float mat[12], light;
+    int i, j;
+    matdef **save;
+    Point3D2D *verts, *out, *p, *q, *r;
+    Triangle *tri;
+    Point3D *normal;
+    int colour;
+    tri_is_floor = 0;
+    verts = out = DRAW_GetVertexSpace(me->data.chunk.nverts);
+    if (!verts) return;
+    matmult(viewMatrix, me->mat, mat);
+    for (i = 0; i < me->data.chunk.nverts; i++, out++)
+        project_point(mat, &me->data.chunk.verts[i], out);
+    tri = me->data.chunk.tris;
+    normal = me->data.chunk.normals;
+    for (j = 0; j < me->data.chunk.ntris; tri++, normal++, j++) {
+        p = verts + tri->t1;
+        q = verts + tri->t2;
+        r = verts + tri->t3;
+        if ((q->sx-p->sx)*(r->sy-p->sy) - (q->sy-p->sy)*(r->sx-p->sx) >= 0) {
+            if (me->data.chunk.ntris != 2) {
+                light = mat[8]*normal->x + mat[9]*normal->y + mat[10]*normal->z;
+                if (light > 0.0) light = 0;
+                colour = -((signed char)me->data.chunk.basecol - me->data.chunk.ncols * light);
+                draw_tri(p, q, r, &tri->tx1, &tri->tx2, &tri->tx3, colour);
+            } else {
+                save = materials.active_textures;
+                materials.active_textures = me->data.chunk.tris[2].extra.matlkup;
+                colour = tri->matindx;
+                draw_tri(p, q, r, &tri->tx1, &tri->tx2, &tri->tx3, colour);
+                materials.active_textures = save;
+            }
+        }
+    }
+    DRAW_ReleaseVertexSpace(verts, me->data.chunk.nverts);
+}
+
+
+/* UNRESOLVED */
+void CHUNK_DrawBlit(struct bsp_object *obj)
+{
+    chunk *me = obj->owner.debris;
+    Point3D pos;
+    Point3D2D center, p[4];
+    TexUV uv[4], *origin;
+    int scale, w, h, frame;
+    matdef **save, *mat;
+    pos.x = me->mat[3];
+    pos.y = me->mat[7];
+    pos.z = me->mat[11];
+    project_point(viewMatrix, &pos, &center);
+    if (center.z < 0.05) return;
+    scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);
+    w = (scale * BLIT(me)->width) >> 9;
+    h = (scale * BLIT(me)->height) >> 9;
+    p[0].sx = center.sx - w;
+    p[0].sy = center.sy - h;
+    p[1].sx = center.sx + w;
+    p[2].sy = center.sy + h;
+    if (p[0].sx >= 600 || p[1].sx <= 0 || p[0].sy >= 360 || p[2].sy <= 0)
+        return;
+    frame = BLIT(me)->frames - 1 - (int)(me->life * BLIT(me)->rate) % BLIT(me)->frames;
+    origin = &BLIT(me)->mat->lookup.uv[frame];
+    uv[0] = *origin;
+    uv[1].u = origin->u + BLIT(me)->width;
+    uv[1].v = origin->v;
+    uv[2].u = origin->u;
+    uv[2].v = origin->v + BLIT(me)->height;
+    uv[3].u = origin->u + BLIT(me)->width;
+    uv[3].v = origin->v + BLIT(me)->height;
+    p[0].z = p[1].z = p[2].z = p[3].z = center.z;
+    if (p[0].sx < 0) {
+        uv[2].u = uv[0].u -= p[0].sx * 256 / scale;
+        p[0].sx = p[2].sx = 0;
+    } else {
+        p[2].sx = p[0].sx;
+    }
+    if (p[1].sx > 600) {
+        uv[3].u = uv[1].u -= (p[1].sx - 600) * 256 / scale;
+        p[1].sx = p[3].sx = 600;
+    } else {
+        p[3].sx = p[1].sx;
+    }
+    if (p[0].sy < 0) {
+        uv[1].v = uv[0].v -= p[0].sy * 256 / scale;
+        p[0].sy = p[1].sy = 0;
+    } else {
+        p[1].sy = p[0].sy;
+    }
+    if (p[2].sy > 360) {
+        uv[3].v = uv[2].v -= (p[2].sy - 360) * 256 / scale;
+        p[2].sy = p[3].sy = 360;
+    } else {
+        p[3].sy = p[2].sy;
+    }
+    mat = BLIT(me)->mat;
+    save = materials.active_textures;
+    materials.active_textures = &mat;
+    d3d_submit_triangle(0, 0, p, p+1, p+2, uv, uv+1, uv+2, 0);
+    d3d_submit_triangle(0, 0, p+1, p+3, p+2, uv+1, uv+3, uv+2, 0);
+    materials.active_textures = save;
+}
 
 void CHUNK_DrawDebris(struct bsp_object *obj)
 {
+    matdef **save;
     float mat[12];
     chunk *me = obj->owner.debris;
-    matdef **save;
     matmult(viewMatrix, me->mat, mat);
     if (option_b) {
         DRAW_CreatePolyList(me->data.object.objlist, me->data.object.nobjs, mat,
@@ -604,12 +1104,251 @@ void CHUNK_DrawDebris(struct bsp_object *obj)
     } else {
         save = materials.active_textures;
         materials.active_textures = me->data.object.matlkup;
-        model_draw_parts(me->data.object.objlist, me->data.object.nobjs, mat, 0);
+        DRAW_objects(me->data.object.objlist, me->data.object.nobjs, mat, 0);
         materials.active_textures = save;
     }
 }
 
 #include "stream.h"
+#pragma pack(1)
+typedef struct {
+    STREAMER *stream;
+    alien_data *target;
+    Object obj;
+} ChunkStreamer;
+#pragma pack()
+#define STR(me) ((ChunkStreamer *)&(me)->data)
+extern STREAMER *STREAMER_GetStreamer(STREAMER *);
+extern void STREAMER_InitRaw(STREAMER *, Object *, float *, int);
+extern void STREAMER_AddSection(STREAMER *, char *, int);
+extern void STREAMER_Update(STREAMER *);
+static int CHUNK_RunStreamerStart(chunk *), CHUNK_RunStreamer(chunk *);
+extern void CHUNK_DrawStreamer(struct bsp_object *);
+
+chunk *CHUNK_CreateStreamer(arena_struct *arena, Point3D *pos)
+{
+    chunk *me = CHUNK_GetNewChunk((chunk *)&arena->chunk, 100);
+    if (!me) return 0;
+    me->flags = 0;
+    STR(me)->stream = STREAMER_GetStreamer(0);
+    if (!STR(me)->stream) {
+        CHUNK_ReleaseChunk(me);
+        return 0;
+    }
+    me->flags = 4;
+    STR(me)->target = 0;
+    STR(me)->obj.nverts = 2;
+    STR(me)->obj.verts = &STR(me)->obj.bbox.min;
+    STR(me)->obj.bbox.min.x = STR(me)->obj.bbox.min.y =
+        STR(me)->obj.bbox.max.x = STR(me)->obj.bbox.max.y = 0;
+    STR(me)->obj.bbox.min.z = -1;
+    STR(me)->obj.bbox.max.z = 1;
+    STREAMER_InitRaw(STR(me)->stream, &STR(me)->obj, me->mat, 5);
+    STREAMER_AddSection(STR(me)->stream, 0, 2);
+    me->runme = CHUNK_RunStreamerStart;
+    me->drawme = CHUNK_DrawStreamer;
+    memset(me->dmat, 0, sizeof(me->dmat));
+    memset(me->mat, 0, sizeof(me->mat));
+    me->mat[0] = me->mat[5] = me->mat[10] = 1;
+    me->dmat[0] = me->mat[3] = pos->x;
+    me->dmat[1] = me->mat[7] = pos->y;
+    me->dmat[2] = me->mat[11] = pos->z;
+    me->spd[0] = me->spd[1] = me->spd[2] = 0;
+    me->life = 150;
+    me->smokefreq = me->defsmokefreq = 0;
+    me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+    me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+    return me;
+}
+
+/* UNRESOLVED */
+static chunk *CHUNK_SpawnStreamer(chunk *him)
+{
+    chunk *me = CHUNK_GetNewChunk((chunk *)&him->arena->chunk, 100);
+    if (!me) return me;
+    me->flags = 0;
+    STR(me)->stream = STREAMER_GetStreamer(0);
+    if (!STR(me)->stream) {
+        CHUNK_ReleaseChunk(me);
+        return 0;
+    }
+    me->runme = him->runme;
+    me->drawme = him->drawme;
+    memcpy(me->dmat, him->dmat, sizeof(me->dmat));
+    memcpy(me->mat, him->mat, sizeof(me->mat));
+    memcpy(me->spd, him->spd, sizeof(me->spd));
+    me->life = him->life;
+    me->flags = him->flags;
+    me->bbox = him->bbox;
+    STR(me)->target = 0;
+    STR(me)->obj.nverts = 2;
+    STR(me)->obj.verts = &STR(me)->obj.bbox.min;
+    STR(me)->obj.bbox.min.x = STR(me)->obj.bbox.min.y =
+        STR(me)->obj.bbox.max.x = STR(me)->obj.bbox.max.y = 0;
+    STR(me)->obj.bbox.min.z = -1;
+    STR(me)->obj.bbox.max.z = 1;
+    STREAMER_InitRaw(STR(me)->stream, &STR(me)->obj, me->mat, 5);
+    STREAMER_AddSection(STR(me)->stream, 0, 2);
+    /* Unresolved tail. The PC appears to copy the new stream's vertex
+     * buffer onto itself. Do not model that as an overlapping memcpy. */
+    return me;
+}
+
+extern int damp_activepowerup, damp_mat_loading;
+extern Point3D damp_loc;
+extern void stats_registeralienkill(alien_data *);
+extern void destroy_alien(alien_data *, Point3D *, float);
+extern float atan2_deg(float, float);
+
+/* UNRESOLVED */
+static int CHUNK_RunStreamerStart(chunk *me)
+{
+    Point3D start, inter, end;
+    BspNode *hit;
+    float frac, sind, cosd, bf;
+    chunk *newstr;
+    alien_data *al;
+    int pass, ntarg;
+    damp_activepowerup = 1;
+    me->dmat[3] += g_frame_dt * 720.0;
+    frac = me->dmat[3] * (1.0/1440);
+    sincos_deg(me->dmat[3] + me->dmat[4], &sind, &cosd);
+    start.x = me->mat[3];
+    start.y = me->mat[7];
+    start.z = me->mat[11];
+    end.z = me->dmat[2] + frac * 15.0;
+    end.x = me->dmat[0] + sind * (double)frac * 15.0;
+    end.y = me->dmat[1] + cosd * (double)frac * 15.0;
+    hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
+    if (hit) {
+        bf = hit->pln.A*(end.x-start.x) + hit->pln.B*(end.y-start.y) +
+             hit->pln.C*(end.z-start.z);
+        if (bf > 0) {
+            end.x = inter.x - hit->pln.A * 0.1;
+            end.y = inter.y - hit->pln.B * 0.1;
+            end.z = inter.z - hit->pln.C * 0.1;
+        } else {
+            end.x = inter.x + hit->pln.A * 0.1;
+            end.y = inter.y + hit->pln.B * 0.1;
+            end.z = inter.z + hit->pln.C * 0.1;
+        }
+    }
+    me->mat[3] = end.x;
+    me->mat[7] = end.y;
+    me->mat[11] = end.z;
+    STREAMER_Update(STR(me)->stream);
+    me->spd[0] = cosd * 200.0;
+    me->spd[1] = -sind * 200.0;
+    me->spd[2] = 0;
+    if (me->dmat[3] > 1440.0) {
+        me->life = 150;
+        me->runme = CHUNK_RunStreamer;
+        ntarg = 0;
+        for (pass = 0; pass < 2; ++pass) {
+            if (!pass) al = me->arena->alive_alien;
+            else if (me->arena != damp_arena) al = damp_arena->alive_alien;
+            else if (damp_arenashow && !damp_mat_loading) al = damp_arenashow->alive_alien;
+            else break;
+            for (; al; al = al->next) {
+                if (!al->alive || (al->flags & 0x30)) continue;
+                newstr = ++ntarg == 1 ? me : CHUNK_SpawnStreamer(me);
+                if (!newstr) break;
+                STR(newstr)->target = al;
+            }
+        }
+    }
+    return 0;
+}
+
+/* UNRESOLVED */
+static int CHUNK_RunStreamer(chunk *me)
+{
+    Point3D inter, start, alpos, end;
+    BspNode *hit;
+    alien_data *alien, *next;
+    float bf, len, xdif, ydif, avpn;
+    damp_activepowerup = 1;
+    end.x = me->spd[0] * (double)g_frame_dt + (start.x = me->mat[3]);
+    end.y = me->spd[1] * (double)g_frame_dt + (start.y = me->mat[7]);
+    end.z = me->spd[2] * (double)g_frame_dt + (start.z = me->mat[11]);
+    hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
+    if (hit) {
+        bf = -2.0 * (hit->pln.A*me->spd[0] + hit->pln.B*me->spd[1] + hit->pln.C*me->spd[2]);
+        me->spd[0] += bf * hit->pln.A;
+        me->spd[1] += bf * hit->pln.B;
+        me->spd[2] += bf * hit->pln.C;
+        if (bf < 0) {
+            end.x = inter.x - hit->pln.A * 0.1;
+            end.y = inter.y - hit->pln.B * 0.1;
+            end.z = inter.z - hit->pln.C * 0.1;
+        } else {
+            end.x = inter.x + hit->pln.A * 0.1;
+            end.y = inter.y + hit->pln.B * 0.1;
+            end.z = inter.z + hit->pln.C * 0.1;
+        }
+    }
+    me->mat[3] = end.x;
+    me->mat[7] = end.y;
+    me->mat[11] = end.z;
+    for (alien = me->arena->alive_alien; alien; alien = next) {
+        next = alien->next;
+        if (!alien->alive || !alien->hitpts || (alien->flags & 16) ||
+            (alien->flags & 32)) continue;
+        if (end.x < alien->bbox.min.x || end.x > alien->bbox.max.x) continue;
+        if (end.y < alien->bbox.min.y || end.y > alien->bbox.max.y) continue;
+        if (end.z < alien->bbox.min.z || end.z > alien->bbox.max.z) continue;
+        alpos.x = (alien->bbox.min.x + alien->bbox.max.x) * 0.5;
+        alpos.y = (alien->bbox.min.y + alien->bbox.max.y) * 0.5;
+        alpos.z = (alien->bbox.min.z + alien->bbox.max.z) * 0.5;
+        xdif = alpos.x - damp_loc.x;
+        ydif = alpos.y - damp_loc.y;
+        avpn = atan2_deg(ydif, xdif);
+        if (alien->hitpts < 65000)
+            alien->hitpts -= g_frame_ticks * 2;
+        alien->hitPart = -1;
+        alien->hitAngle = avpn;
+        alien->hitPitch = 0;
+        if (alien->hitpts <= 0) {
+            stats_registeralienkill(alien);
+            destroy_alien(alien, &alpos, avpn + 180);
+        }
+        me->life -= g_frame_ticks;
+    }
+    me->life -= g_frame_ticks;
+    if (me->life <= 0) return 1;
+    STREAMER_Update(STR(me)->stream);
+    start.x = me->spd[0] * 30;
+    start.y = me->spd[1] * 30;
+    start.z = me->spd[2] * 30;
+    if (FAN_Check(me->arena, &end, &start, 8)) {
+        me->spd[0] = start.x * (1.0f/30);
+        me->spd[1] = start.y * (1.0f/30);
+        me->spd[2] = start.z * (1.0f/30);
+    }
+    if (STR(me)->target && STR(me)->target->hitpts > 0) {
+        alien = STR(me)->target;
+        alpos.x = (alien->bbox.min.x + alien->bbox.max.x) * 0.5;
+        alpos.y = (alien->bbox.min.y + alien->bbox.max.y) * 0.5;
+        alpos.z = (alien->bbox.min.z + alien->bbox.max.z) * 0.5;
+        start.x = alpos.x - end.x;
+        start.y = alpos.y - end.y;
+        start.z = alpos.z - end.z;
+        len = (float)(start.x*start.x + start.y*start.y + start.z*start.z);
+        if (len > 0 && len != 1.0) {
+            len = 1.0 / sqrt(len);
+            start.x *= len;
+            start.y *= len;
+            start.z *= len;
+        }
+        me->spd[0] = me->spd[0]*0.9 + start.x*200.0*0.1;
+        me->spd[1] = me->spd[1]*0.9 + start.y*200.0*0.1;
+        me->spd[2] = me->spd[2]*0.9 + start.z*200.0*0.1;
+    } else {
+        STR(me)->target = 0;
+    }
+    return 0;
+}
+
 extern void STREAMER_Draw3(struct streamer *, float *);
 
 void CHUNK_DrawStreamer(struct bsp_object *obj)
@@ -617,15 +1356,11 @@ void CHUNK_DrawStreamer(struct bsp_object *obj)
     STREAMER_Draw3(obj->owner.debris->data.streamer.streamer, viewMatrix);
 }
 
-#include "bsp.h"
-extern arena_struct *damp_arena, *damp_arenashow;
-extern int damp_mat_loading;
-
 extern struct BspNode *intersect_bsp(Point3D *, Point3D *, struct BspNode *,
                                      Triangle *, Point3D *, Point3D *);
-extern arena_struct *arena_name(arena_struct *, Point3D *, Point3D *);
+extern arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
 /* UNRESOLVED: same-size */
-struct BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start,
+static struct BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start,
                                               Point3D *end, Point3D *inter)
 {
     arena_struct *arena = me->arena;
@@ -644,6 +1379,6 @@ struct BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start,
             me->newarena = arena;
         return hit;
     }
-    me->newarena = arena_name(me->arena, start, end);
+    me->newarena = check_connect(me->arena, start, end);
     return 0;
 }

@@ -51,6 +51,21 @@
    },
    "tu": "src/main/tr_alcmd.c"
   },
+  "ALIEN_Strafe": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0045ec18",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alops.c",
+   "provenance": "promote / src/main/tr_alops.c",
+   "evidence": "reviewed same-object placement, src/main/tr_alops.c thome_weak_ at 0045e510",
+   "witness": {
+    "public": "thome_weak_",
+    "site": 4580624,
+    "target": 4582424,
+    "same_object": true
+   }
+  },
   "Alien2AlienBBoxHit": {
    "aliases": [],
    "kind": "func",
@@ -317,93 +332,131 @@
   "CHUNK_CreateSlime": {
    "va": "00406b3c",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004486ef, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/chunks.c CHUNK_CreateSlime_ full extent 400",
+   "provenance": "promote / src/main/chunks.c",
    "aliases": [
     "spawn_particle"
    ],
    "previous": {
     "va": "00406b3c",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM CHUNK_CreateSlime via research/crosswalk/ | calls CHUNK_GetNewChunk | called by CHUNK_ProcessWound, destroy_alien0, tcmd_alien | takes address of CHUNK_Process, CHUNK_DrawBlit | in tcmd_alien between DAMP_ShakeScreen and opcompare at PS 800477b0 / PC 004486ee | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004486ef, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
     "aliases": [
      "spawn_particle"
     ],
     "previous": {
      "va": "00406b3c",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3258)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM CHUNK_CreateSlime via research/crosswalk/ | calls CHUNK_GetNewChunk | called by CHUNK_ProcessWound, destroy_alien0, tcmd_alien | takes address of CHUNK_Process, CHUNK_DrawBlit | in tcmd_alien between DAMP_ShakeScreen and opcompare at PS 800477b0 / PC 004486ee | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "spawn_particle"
+     ],
+     "previous": {
+      "va": "00406b3c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3258)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/tr_alcmd.c",
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4490991,
+     "target": 4221756
     }
    },
-   "tu": "src/main/tr_alcmd.c",
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4490991,
-    "target": 4221756
-   }
+   "tu": "src/main/chunks.c"
   },
   "CHUNK_CreateSmoke": {
    "aliases": [],
    "kind": "func",
    "va": "00406070",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/chunks.c",
    "provenance": "promote / src/main/chunks.c",
-   "evidence": "src/main/chunks.c CHUNK_ProcessSmokeDropper_ field 0040605c, addend 00000000",
-   "witness": {
-    "public": "CHUNK_ProcessSmokeDropper_",
-    "site": 4218972,
-    "target": 4218992
+   "evidence": "src/main/chunks.c CHUNK_CreateSmoke_ full extent 360",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00406070",
+    "status": "hypothesis",
+    "tu": "src/main/chunks.c",
+    "provenance": "promote / src/main/chunks.c",
+    "evidence": "src/main/chunks.c CHUNK_ProcessSmokeDropper_ field 0040605c, addend 00000000",
+    "witness": {
+     "public": "CHUNK_ProcessSmokeDropper_",
+     "site": 4218972,
+     "target": 4218992
+    }
    }
   },
   "CHUNK_CreateStreamer": {
    "va": "0040741c",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alien.c trun_thrownpickup_ field 0043e57b, addend 00000000",
-   "provenance": "promote / src/main/tr_alien.c",
+   "status": "matched",
+   "evidence": "src/main/chunks.c CHUNK_CreateStreamer_ full extent 456",
+   "provenance": "promote / src/main/chunks.c",
    "aliases": [],
-   "tu": "src/main/tr_alien.c",
+   "tu": "src/main/chunks.c",
    "previous": {
     "va": "0040741c",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM CHUNK_CreateStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by trun_thrownpickup, trun_twister | takes address of CHUNK_RunStreamerStart, CHUNK_DrawStreamer | in trun_thrownpickup between trun_thumper and SOUND_SpotEffectOne at PS 80037ad4 / PC 0043e57a | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
-   },
-   "witness": {
-    "public": "trun_thrownpickup_",
-    "site": 4449659,
-    "target": 4224028
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alien.c trun_thrownpickup_ field 0043e57b, addend 00000000",
+    "provenance": "promote / src/main/tr_alien.c",
+    "aliases": [],
+    "tu": "src/main/tr_alien.c",
+    "previous": {
+     "va": "0040741c",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM CHUNK_CreateStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by trun_thrownpickup, trun_twister | takes address of CHUNK_RunStreamerStart, CHUNK_DrawStreamer | in trun_thrownpickup between trun_thumper and SOUND_SpotEffectOne at PS 80037ad4 / PC 0043e57a | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "witness": {
+     "public": "trun_thrownpickup_",
+     "site": 4449659,
+     "target": 4224028
+    }
    }
   },
   "CHUNK_CreateTriangle": {
    "va": "0040564c",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/drawbsp.c bsp_shattertriangle_ field 0040cefd, addend 00000000",
-   "provenance": "promote / src/main/drawbsp.c",
+   "status": "matched",
+   "evidence": "src/main/chunks.c CHUNK_CreateTriangle_ full extent 692",
+   "provenance": "promote / src/main/chunks.c",
    "aliases": [],
-   "tu": "src/main/drawbsp.c",
+   "tu": "src/main/chunks.c",
    "previous": {
     "va": "0040564c",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM CHUNK_CreateTriangle via research/crosswalk/ | calls CHUNK_GetNewChunk, make_xform_deg | called by bsp_shattertriangle, bsp_shattertriangle_UV | takes address of CHUNK_Process, CHUNK_Draw | shared immediates 0x19 | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
-   },
-   "witness": {
-    "public": "bsp_shattertriangle_",
-    "site": 4247293,
-    "target": 4216396
+    "status": "hypothesis",
+    "evidence": "src/main/drawbsp.c bsp_shattertriangle_ field 0040cefd, addend 00000000",
+    "provenance": "promote / src/main/drawbsp.c",
+    "aliases": [],
+    "tu": "src/main/drawbsp.c",
+    "previous": {
+     "va": "0040564c",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM CHUNK_CreateTriangle via research/crosswalk/ | calls CHUNK_GetNewChunk, make_xform_deg | called by bsp_shattertriangle, bsp_shattertriangle_UV | takes address of CHUNK_Process, CHUNK_Draw | shared immediates 0x19 | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "witness": {
+     "public": "bsp_shattertriangle_",
+     "site": 4247293,
+     "target": 4216396
+    }
    }
   },
   "CHUNK_DestroyDebris": {
@@ -419,14 +472,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00406e24",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/chunks.c",
    "provenance": "promote / src/main/chunks.c",
-   "evidence": "src/main/chunks.c CHUNK_Setup_ field 00405603, addend 00000000",
-   "witness": {
-    "public": "CHUNK_Setup_",
-    "site": 4216323,
-    "target": 4222500
+   "evidence": "src/main/chunks.c CHUNK_Draw_ full extent 548",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00406e24",
+    "status": "hypothesis",
+    "tu": "src/main/chunks.c",
+    "provenance": "promote / src/main/chunks.c",
+    "evidence": "src/main/chunks.c CHUNK_Setup_ field 00405603, addend 00000000",
+    "witness": {
+     "public": "CHUNK_Setup_",
+     "site": 4216323,
+     "target": 4222500
+    }
    }
   },
   "CHUNK_DrawBlit": {
@@ -577,18 +639,42 @@
     "target": 4219352
    }
   },
+  "CHUNK_ProcessBubble": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00406590",
+   "status": "hypothesis",
+   "tu": "src/main/chunks.c",
+   "provenance": "promote / src/main/chunks.c",
+   "evidence": "reviewed same-object placement, src/main/chunks.c spawn_effect_a_ at 0040653a",
+   "witness": {
+    "public": "spawn_effect_a_",
+    "site": 4220218,
+    "target": 4220304,
+    "same_object": true
+   }
+  },
   "CHUNK_ProcessChunkList": {
    "aliases": [],
    "kind": "func",
    "va": "00405ea0",
-   "status": "hypothesis",
-   "tu": "src/main/muse5.c",
-   "provenance": "promote / src/main/muse5.c",
-   "evidence": "src/main/muse5.c muse_action_ field 0047877d, addend 00000000",
-   "witness": {
-    "public": "muse_action_",
-    "site": 4687741,
-    "target": 4218528
+   "status": "matched",
+   "tu": "src/main/chunks.c",
+   "provenance": "promote / src/main/chunks.c",
+   "evidence": "src/main/chunks.c CHUNK_ProcessChunkList_ full extent 356",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00405ea0",
+    "status": "hypothesis",
+    "tu": "src/main/muse5.c",
+    "provenance": "promote / src/main/muse5.c",
+    "evidence": "src/main/muse5.c muse_action_ field 0047877d, addend 00000000",
+    "witness": {
+     "public": "muse_action_",
+     "site": 4687741,
+     "target": 4218528
+    }
    }
   },
   "CHUNK_ProcessSmokeDropper": {
@@ -626,14 +712,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0040690c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/chunks.c",
    "provenance": "promote / src/main/chunks.c",
-   "evidence": "src/main/chunks.c effect_attach_ field 004068d3, addend 00000000",
-   "witness": {
-    "public": "effect_attach_",
-    "site": 4221139,
-    "target": 4221196
+   "evidence": "src/main/chunks.c CHUNK_ProcessWound_ full extent 560",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0040690c",
+    "status": "hypothesis",
+    "tu": "src/main/chunks.c",
+    "provenance": "promote / src/main/chunks.c",
+    "evidence": "src/main/chunks.c effect_attach_ field 004068d3, addend 00000000",
+    "witness": {
+     "public": "effect_attach_",
+     "site": 4221139,
+     "target": 4221196
+    }
    }
   },
   "CHUNK_ReleaseChunk": {
@@ -677,11 +772,27 @@
   "CHUNK_RunStreamerStart": {
    "va": "00407774",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM CHUNK_RunStreamerStart via research/crosswalk/ | calls CHUNK_SpawnStreamer, CHUNK_CheckMoveAndChangeArenas, STREAMER_Update | takes address of CHUNK_RunStreamer | address taken by CHUNK_CreateStreamer | TU inferred by stem and order",
+   "status": "hypothesis",
+   "evidence": "reviewed same-object placement, src/main/chunks.c CHUNK_CreateStreamer_ at 0040750b",
    "scope": "src/main/chunks.c",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "provenance": "promote / src/main/chunks.c",
+   "aliases": [],
+   "tu": "src/main/chunks.c",
+   "previous": {
+    "va": "00407774",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM CHUNK_RunStreamerStart via research/crosswalk/ | calls CHUNK_SpawnStreamer, CHUNK_CheckMoveAndChangeArenas, STREAMER_Update | takes address of CHUNK_RunStreamer | address taken by CHUNK_CreateStreamer | TU inferred by stem and order",
+    "scope": "src/main/chunks.c",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   },
+   "witness": {
+    "public": "CHUNK_CreateStreamer_",
+    "site": 4224267,
+    "target": 4224884,
+    "same_object": true
+   }
   },
   "CHUNK_Setup": {
    "va": "004052d4",
@@ -715,31 +826,49 @@
   "CHUNK_SetupDebris": {
    "va": "00405900",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM CHUNK_SetupDebris via research/crosswalk/ | shared 'body' | calls make_xform_deg, make_xform_deg_xz | called by destroy_alien0 | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/chunks.c CHUNK_SetupDebris_ full extent 580",
+   "provenance": "promote / src/main/chunks.c",
+   "aliases": [],
+   "tu": "src/main/chunks.c",
+   "previous": {
+    "va": "00405900",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM CHUNK_SetupDebris via research/crosswalk/ | shared 'body' | calls make_xform_deg, make_xform_deg_xz | called by destroy_alien0 | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   }
   },
   "CHUNK_SetupTempDebris": {
    "va": "00405b44",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c ALIEN_BlowPartOff_ field 0045c964, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/chunks.c CHUNK_SetupTempDebris_ full extent 620",
+   "provenance": "promote / src/main/chunks.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/chunks.c",
    "previous": {
     "va": "00405b44",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM CHUNK_SetupTempDebris via research/crosswalk/ | calls make_xform_deg, make_xform_deg_xz | called by ALIEN_BlowPartOff | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
-   },
-   "witness": {
-    "public": "ALIEN_BlowPartOff_",
-    "site": 4573540,
-    "target": 4217668
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c ALIEN_BlowPartOff_ field 0045c964, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "00405b44",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM CHUNK_SetupTempDebris via research/crosswalk/ | calls make_xform_deg, make_xform_deg_xz | called by ALIEN_BlowPartOff | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "witness": {
+     "public": "ALIEN_BlowPartOff_",
+     "site": 4573540,
+     "target": 4217668
+    }
    }
   },
   "CHUNK_SpawnStreamer": {
@@ -1922,24 +2051,42 @@
    "aliases": [],
    "kind": "func",
    "va": "00412af8",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/fall_3d.c",
    "provenance": "promote / src/main/fall_3d.c",
-   "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_HandleAliens_ at 00411ed4",
-   "witness": {
-    "public": "FALL3D_HandleAliens_",
-    "site": 4267732,
-    "target": 4270840,
-    "same_object": true
+   "evidence": "src/main/fall_3d.c FALL3D_HandleRadar_ full extent 1180",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00412af8",
+    "status": "hypothesis",
+    "tu": "src/main/fall_3d.c",
+    "provenance": "promote / src/main/fall_3d.c",
+    "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_HandleAliens_ at 00411ed4",
+    "witness": {
+     "public": "FALL3D_HandleAliens_",
+     "site": 4267732,
+     "target": 4270840,
+     "same_object": true
+    }
    }
   },
   "FALL3D_Init": {
    "va": "00410018",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM FALL3D_Init via research/crosswalk/ | shared 'freefall powerup list not found', 'FALL3D\\\\FALL3D_%d.MTI', 'L%d_C000%d', 'FALLPU_%d' | calls setup_one_ob, alloc_enemy, HUD_ReadBitmaps, STREAMER_InitStreamers, GenerateMessage, debug_error et al. | shared immediates 0x7f, 0xb4, 0x12c, 0x1e0, 0x258, 0x400 | TU inferred by stem and order",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/fall_3d.c FALL3D_Init_ full extent 2140",
+   "provenance": "promote / src/main/fall_3d.c",
+   "aliases": [],
+   "tu": "src/main/fall_3d.c",
+   "previous": {
+    "va": "00410018",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM FALL3D_Init via research/crosswalk/ | shared 'freefall powerup list not found', 'FALL3D\\\\FALL3D_%d.MTI', 'L%d_C000%d', 'FALLPU_%d' | calls setup_one_ob, alloc_enemy, HUD_ReadBitmaps, STREAMER_InitStreamers, GenerateMessage, debug_error et al. | shared immediates 0x7f, 0xb4, 0x12c, 0x1e0, 0x258, 0x400 | TU inferred by stem and order",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   }
   },
   "FALL3D_Intro": {
    "va": "0041106c",
@@ -2021,10 +2168,25 @@
   "FALL3D_SetupRadarModel": {
    "va": "00412f94",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM FALL3D_SetupRadarModel via research/crosswalk/ | shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Init_ at 004103c9",
+   "provenance": "promote / src/main/fall_3d.c",
+   "aliases": [],
+   "tu": "src/main/fall_3d.c",
+   "previous": {
+    "va": "00412f94",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM FALL3D_SetupRadarModel via research/crosswalk/ | shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   },
+   "witness": {
+    "public": "FALL3D_Init_",
+    "site": 4260809,
+    "target": 4272020,
+    "same_object": true
+   }
   },
   "FALL3D_StartWind": {
    "aliases": [],
@@ -2774,6 +2936,20 @@
    "tu": "src/main/hud.c",
    "provenance": "promote / src/main/hud.c",
    "evidence": "src/main/hud.c HUD_FreeBitmaps_ full extent 7"
+  },
+  "HUD_ReadBitmaps": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004210ac",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_Init_ field 004103d3, addend 00000000",
+   "witness": {
+    "public": "FALL3D_Init_",
+    "site": 4260819,
+    "target": 4329644
+   }
   },
   "HandleMessages": {
    "aliases": [],
@@ -8498,23 +8674,32 @@
   "camera_track_object": {
    "va": "004612e0",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004594bb, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c camera_track_object_ full extent 496",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "004612e0",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:246 | tools/python/script_opcodes.json:5222)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4560059,
-    "target": 4592352
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004594bb, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "004612e0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:246 | tools/python/script_opcodes.json:5222)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4560059,
+     "target": 4592352
+    }
    }
   },
   "camera_tracking_ticks": {
@@ -8536,23 +8721,32 @@
   "can_see_kurt": {
    "va": "004605d0",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00446fe4, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c can_see_kurt_ full extent 352",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "004605d0",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:308 | tools/python/script_opcodes.json:1231); alternatives=can_see_player",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4485092,
-    "target": 4589008
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00446fe4, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "004605d0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:308 | tools/python/script_opcodes.json:1231); alternatives=can_see_player",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4485092,
+     "target": 4589008
+    }
    }
   },
   "can_skip": {
@@ -10343,10 +10537,25 @@
   "damp_buttslide": {
    "va": "00468db8",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "reviewed same-object placement, src/main/tr_damp.c damp_move_ at 0046838e",
+   "provenance": "promote / src/main/tr_damp.c",
+   "aliases": [],
+   "tu": "src/main/tr_damp.c",
+   "previous": {
+    "va": "00468db8",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "damp_move_",
+    "site": 4621198,
+    "target": 4623800,
+    "same_object": true
+   }
   },
   "damp_chaingunsound": {
    "va": "0046c3e4",
@@ -10739,10 +10948,19 @@
   "damp_move": {
    "va": "00467fa4",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:90 | docs/gameplay.md:57 | game/kurt/camera_roll.gd:4)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c damp_move_ full extent 2048",
+   "provenance": "promote / src/main/tr_damp.c",
+   "aliases": [],
+   "tu": "src/main/tr_damp.c",
+   "previous": {
+    "va": "00467fa4",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:90 | docs/gameplay.md:57 | game/kurt/camera_roll.gd:4)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "damp_run_anim_frame": {
    "va": "00467068",
@@ -11693,6 +11911,15 @@
    "tu": "src/main/tr_alien.c",
    "provenance": "promote / src/main/tr_alien.c",
    "evidence": "src/main/tr_alien.c draw_alien_ full extent 428"
+  },
+  "draw_blit_alien": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0043b2b0",
+   "status": "matched",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c draw_blit_alien_ full extent 940"
   },
   "draw_blit_m": {
    "aliases": [],
@@ -12758,14 +12985,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00405db0",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/chunks.c",
    "provenance": "promote / src/main/chunks.c",
-   "evidence": "src/main/chunks.c CHUNK_Setup_ field 0040541f, addend 00000000",
-   "witness": {
-    "public": "CHUNK_Setup_",
-    "site": 4215839,
-    "target": 4218288
+   "evidence": "src/main/chunks.c face_normal_ full extent 240",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00405db0",
+    "status": "hypothesis",
+    "tu": "src/main/chunks.c",
+    "provenance": "promote / src/main/chunks.c",
+    "evidence": "src/main/chunks.c CHUNK_Setup_ field 0040541f, addend 00000000",
+    "witness": {
+     "public": "CHUNK_Setup_",
+     "site": 4215839,
+     "target": 4218288
+    }
    }
   },
   "fade_color": {
@@ -13231,23 +13467,32 @@
   "find_advance_spot": {
    "va": "0045dfac",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044eb2b, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c find_advance_spot_ full extent 784",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "0045dfac",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:231 | tools/python/script_opcodes.json:5062)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4516651,
-    "target": 4579244
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044eb2b, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "0045dfac",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:231 | tools/python/script_opcodes.json:5062)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4516651,
+     "target": 4579244
+    }
    }
   },
   "find_arenaname": {
@@ -13308,23 +13553,32 @@
   "find_cover_spot": {
    "va": "0045dbac",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044e85b, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c find_cover_spot_ full extent 1024",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "0045dbac",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4515931,
-    "target": 4578220
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044e85b, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "0045dbac",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4515931,
+     "target": 4578220
+    }
    }
   },
   "find_hit": {
@@ -13451,23 +13705,32 @@
   "find_object": {
    "va": "004614d0",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044b377, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c find_object_ full extent 534",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "004614d0",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:235 | tools/python/script_opcodes.json:6414)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4502391,
-    "target": 4592848
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044b377, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "004614d0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:235 | tools/python/script_opcodes.json:6414)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4502391,
+     "target": 4592848
+    }
    }
   },
   "finishSave": {
@@ -14877,36 +15140,47 @@
   "get_free_alien": {
    "va": "0045fd4c",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_pick.c activate_pickup_ field 0046ceeb, addend 00000000",
-   "provenance": "promote / src/main/tr_pick.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c get_free_alien_ full extent 376",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [
     "object_alloc"
    ],
    "previous": {
     "va": "0045fd4c",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM get_free_alien via research/crosswalk/ | shared 'BIGBOLT', 'BOLT' | linked pool, 0x3a0 vs 0x32e clear, BOLT paths | calls destroy_alien_quiet, put_free_alien, strmatch, debug_error | called by arena_aliens, tcmd_alien, gen_blit_alien, gen_alien, activate_pickup | in arena_aliens between strmatch and make_enemy_clone at PS 80034064 / PC 0043bf6a",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/tr_pick.c activate_pickup_ field 0046ceeb, addend 00000000",
+    "provenance": "promote / src/main/tr_pick.c",
     "aliases": [
      "object_alloc"
     ],
     "previous": {
      "va": "0045fd4c",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:239 | tools/python/script_opcodes.json:584 | tools/python/script_opcodes.json:1322)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM get_free_alien via research/crosswalk/ | shared 'BIGBOLT', 'BOLT' | linked pool, 0x3a0 vs 0x32e clear, BOLT paths | calls destroy_alien_quiet, put_free_alien, strmatch, debug_error | called by arena_aliens, tcmd_alien, gen_blit_alien, gen_alien, activate_pickup | in arena_aliens between strmatch and make_enemy_clone at PS 80034064 / PC 0043bf6a",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "object_alloc"
+     ],
+     "previous": {
+      "va": "0045fd4c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:182 | docs/scripts/notes_part2.md:239 | tools/python/script_opcodes.json:584 | tools/python/script_opcodes.json:1322)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/tr_pick.c",
+    "witness": {
+     "public": "activate_pickup_",
+     "site": 4640491,
+     "target": 4586828
     }
    },
-   "tu": "src/main/tr_pick.c",
-   "witness": {
-    "public": "activate_pickup_",
-    "site": 4640491,
-    "target": 4586828
-   }
+   "tu": "src/main/tr_alops.c"
   },
   "get_inter": {
    "aliases": [],
@@ -15772,6 +16046,20 @@
     "target": 5718764
    }
   },
+  "hud_bitmap_names": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490f54",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_Init_ field 004103ce, addend 00000000",
+   "witness": {
+    "public": "FALL3D_Init_",
+    "site": 4260814,
+    "target": 4788052
+   }
+  },
   "hurt_damp": {
    "va": "0046a498",
    "kind": "func",
@@ -16229,10 +16517,24 @@
   "invulnerable_time": {
    "va": "00573bd4",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/fall_3d.c FALL3D_Init_ field 0041009c, addend 00000000",
+   "provenance": "promote / src/main/fall_3d.c",
+   "aliases": [],
+   "tu": "src/main/fall_3d.c",
+   "previous": {
+    "va": "00573bd4",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "FALL3D_Init_",
+    "site": 4259996,
+    "target": 5716948
+   }
   },
   "is_software_device": {
    "aliases": [],
@@ -17144,23 +17446,32 @@
   "kurt_faces_object": {
    "va": "00460730",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00447328, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c kurt_faces_object_ full extent 384",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "00460730",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:2001)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4485928,
-    "target": 4589360
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00447328, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "00460730",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:2001)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4485928,
+     "target": 4589360
+    }
    }
   },
   "large_scaled": {
@@ -19099,10 +19410,24 @@
   "named_parts": {
    "va": "00490ca4",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/formats.md:519)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/fall_3d.c FALL3D_Init_ field 0041032d, addend 00000000",
+   "provenance": "promote / src/main/fall_3d.c",
+   "aliases": [],
+   "tu": "src/main/fall_3d.c",
+   "previous": {
+    "va": "00490ca4",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/formats.md:519)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "FALL3D_Init_",
+    "site": 4260653,
+    "target": 4787364
+   }
   },
   "nextDemo": {
    "aliases": [],
@@ -20201,23 +20526,32 @@
   "place_x": {
    "va": "00460f00",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00457eda, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c place_x_ full extent 292",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "00460f00",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:247 | tools/python/script_opcodes.json:5646)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4554458,
-    "target": 4591360
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00457eda, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "00460f00",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:247 | tools/python/script_opcodes.json:5646)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4554458,
+     "target": 4591360
+    }
    }
   },
   "plan_move": {
@@ -20755,23 +21089,32 @@
   "probe_wall": {
    "va": "004603d4",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004550ce, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c probe_wall_ full extent 152",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "004603d4",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:237 | tools/python/script_opcodes.json:2753 | tools/python/script_opcodes.json:5854)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4542670,
-    "target": 4588500
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004550ce, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "004603d4",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:237 | tools/python/script_opcodes.json:2753 | tools/python/script_opcodes.json:5854)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4542670,
+     "target": 4588500
+    }
    }
   },
   "processing_chunk": {
@@ -21053,6 +21396,20 @@
     "public": "abort_confirm_",
     "site": 4210346,
     "target": 5718622
+   }
+  },
+  "radar_ring": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490d4c",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_HandleRadar_ field 00412c8c, addend 00000000",
+   "witness": {
+    "public": "FALL3D_HandleRadar_",
+    "site": 4271244,
+    "target": 4787532
    }
   },
   "raise": {
@@ -22061,10 +22418,24 @@
   "roll_set": {
    "va": "0057ff74",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:57)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_damp.c damp_move_ field 0046811c, addend 00000000",
+   "provenance": "promote / src/main/tr_damp.c",
+   "aliases": [],
+   "tu": "src/main/tr_damp.c",
+   "previous": {
+    "va": "0057ff74",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:57)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "damp_move_",
+    "site": 4620572,
+    "target": 5767028
+   }
   },
   "rotatePoly": {
    "aliases": [],
@@ -24040,23 +24411,32 @@
   "spawn_effect_a": {
    "va": "00406434",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004457e6, addend 00000000",
-   "provenance": "promote / src/main/tr_alcmd.c",
+   "status": "matched",
+   "evidence": "src/main/chunks.c spawn_effect_a_ full extent 348",
+   "provenance": "promote / src/main/chunks.c",
    "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
+   "tu": "src/main/chunks.c",
    "previous": {
     "va": "00406434",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3131)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4478950,
-    "target": 4219956
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004457e6, addend 00000000",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "00406434",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3131)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4478950,
+     "target": 4219956
+    }
    }
   },
   "special_130": {
@@ -24452,6 +24832,20 @@
     "public": "abort_control_",
     "site": 4210609,
     "target": 5718808
+   }
+  },
+  "stereo_enabled": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574314",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_Init_ field 00410749, addend 00000000",
+   "witness": {
+    "public": "FALL3D_Init_",
+    "site": 4261705,
+    "target": 5718804
    }
   },
   "stereo_eye": {
@@ -25351,29 +25745,47 @@
    "aliases": [],
    "kind": "func",
    "va": "0045e2bc",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/tr_alops.c",
    "provenance": "promote / src/main/tr_alops.c",
-   "evidence": "reviewed same-object placement, src/main/tr_alops.c thome_turn_ at 0045e43b",
-   "witness": {
-    "public": "thome_turn_",
-    "site": 4580411,
-    "target": 4580028,
-    "same_object": true
+   "evidence": "src/main/tr_alops.c thome_turn2_ full extent 372",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0045e2bc",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alops.c",
+    "provenance": "promote / src/main/tr_alops.c",
+    "evidence": "reviewed same-object placement, src/main/tr_alops.c thome_turn_ at 0045e43b",
+    "witness": {
+     "public": "thome_turn_",
+     "site": 4580411,
+     "target": 4580028,
+     "same_object": true
+    }
    }
   },
   "thome_weak": {
    "aliases": [],
    "kind": "func",
    "va": "0045e448",
-   "status": "hypothesis",
-   "tu": "src/main/tr_alcmd.c",
-   "provenance": "promote / src/main/tr_alcmd.c",
-   "evidence": "src/main/tr_alcmd.c toper_alien_ field 0045bae0, addend 00000000",
-   "witness": {
-    "public": "toper_alien_",
-    "site": 4569824,
-    "target": 4580424
+   "status": "matched",
+   "tu": "src/main/tr_alops.c",
+   "provenance": "promote / src/main/tr_alops.c",
+   "evidence": "src/main/tr_alops.c thome_weak_ full extent 772",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0045e448",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alcmd.c",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "evidence": "src/main/tr_alcmd.c toper_alien_ field 0045bae0, addend 00000000",
+    "witness": {
+     "public": "toper_alien_",
+     "site": 4569824,
+     "target": 4580424
+    }
    }
   },
   "thumperAnim": {
@@ -26172,14 +26584,23 @@
    "aliases": [],
    "kind": "func",
    "va": "004602c8",
-   "status": "hypothesis",
-   "tu": "src/main/tr_alien.c",
-   "provenance": "promote / src/main/tr_alien.c",
-   "evidence": "src/main/tr_alien.c tmove_aliens_ field 0043c936, addend 00000000",
-   "witness": {
-    "public": "tmove_aliens_",
-    "site": 4442422,
-    "target": 4588232
+   "status": "matched",
+   "tu": "src/main/tr_alops.c",
+   "provenance": "promote / src/main/tr_alops.c",
+   "evidence": "src/main/tr_alops.c troll_alien_ full extent 268",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "004602c8",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alien.c",
+    "provenance": "promote / src/main/tr_alien.c",
+    "evidence": "src/main/tr_alien.c tmove_aliens_ field 0043c936, addend 00000000",
+    "witness": {
+     "public": "tmove_aliens_",
+     "site": 4442422,
+     "target": 4588232
+    }
    }
   },
   "trun_WMIB": {
