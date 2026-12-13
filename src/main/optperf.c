@@ -206,7 +206,7 @@ void performance_grid(void)
     matdef *texture = &test_texture;
 
     begin_scene();
-    begin_batch(&test_batch);
+    begin_batch(&main_batch);
     materials.active_textures = &texture;
     sincos_deg(angle, &s1, &c1);
     sincos_deg(angle + 120.0, &s2, &c2);
@@ -244,7 +244,7 @@ void performance_grid(void)
             d3d_submit_triangle(0, 1, &v[0], &v[1], &v[2], &uv1, &uv2, &uv3, 0);
         }
     }
-    end_batch(&test_batch);
+    end_batch(&main_batch);
     end_scene();
     materials.active_textures = saved;
 }

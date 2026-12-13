@@ -17,7 +17,7 @@ typedef struct { unsigned char key, step; } SaveHeader;
 extern SaveHeader cipher;
 #pragma pack()
 enum { HEADER_SIZE = 8, FLUSH_SIZE = 128, BUFFER_SIZE = 512 };
-
+#include "mac_names.h"
 unsigned relativeOffset(unsigned address, unsigned base)
 {
     if (address < base)
@@ -180,8 +180,8 @@ typedef struct {
 } More;
 #pragma pack()
 /* Reserve two words for length and checksum. */
-/* UNRESOLVED: unplaced CONST pool */
-int startSave(const char *name)
+
+int SAVE_WriteOpen(const char *name)
 {
     cipher.key = cipher.step = 0;
     saveFile = fopen(name, "wb");
@@ -227,8 +227,8 @@ void putBuffer(int count, const unsigned char *p)
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
-void finishSave(void)
+
+void SAVE_WriteClose(void)
 {
     if (saveUsed)
         fwrite(saveBuffer, 1, saveUsed, saveFile);
@@ -280,7 +280,7 @@ int checkSave(void)
     fseek(saveFile, HEADER_SIZE, SEEK_SET);
     return 1;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 int openSave(const char *name)
 {
     saveFile = fopen(name, "rb");
@@ -288,7 +288,7 @@ int openSave(const char *name)
         return 0;
     return checkSave();
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 int openDemoSave(char *name)
 {
     saveFile = OpenData(name, "rb");
@@ -375,15 +375,15 @@ extern byte floorFace[], floorPlane[];
 
 extern alien_data *get_free_alien(arena_struct *);
 extern Fan *FAN_GetNewFan(arena_struct *);
-extern unsigned bulletIndex(unsigned), bulletKind(unsigned);
-extern void restoreBullet(Bullet *);
-extern void setArena(arena_struct *), show_arena(arena_struct *);
+extern unsigned bulletIndex(unsigned), bullet_index_to_fn(unsigned);
+extern void bullet_fix_enemy(Bullet *);
+extern void force_load_arena(arena_struct *), show_arena(arena_struct *);
 extern void timer_reset(Timing *);
 
 void writePacket(unsigned, const void *);
 int readSizedPacket(unsigned, void *, int *);
-int readPacket(unsigned, void *);
-Packet *findPacket(unsigned);
+int SAVE_ReadPacket(unsigned, void *);
+Packet *SAVE_GetPacket(unsigned);
 void SAVE_StopDemoPlayback(void);
 alien_data *findAlien(int);
 
@@ -597,8 +597,8 @@ void restoreAlien(alien_data *a)
     if (a->flags & 0x2000)
         LOAD_SCRIPT(a->context);
 }
-/* UNRESOLVED: HIGHLOW mismatch */
-int restoreWorld(void)
+/* UNRESOLVED: same-size */
+int SAVE_ReadTravData(void)
 {
     int i, j, count, size;
     arena_struct *arena;
@@ -613,9 +613,9 @@ int restoreWorld(void)
     char message[100];
 
     /* Packet sizes below are on-disk sizes, independent of any PS1 layout. */
-    if (!readPacket(PK_MORE, &more))
+    if (!SAVE_ReadPacket(PK_MORE, &more))
         return 0;
-    if (!readPacket(PK_PLAY, &player))
+    if (!SAVE_ReadPacket(PK_PLAY, &player))
         return 0;
     MDK_SetupLevel(level_index);
     traversal_init(2);
@@ -633,7 +633,7 @@ int restoreWorld(void)
     alternate_target = more.target;
     eventState = more.event;
     eventPosition = more.position;
-    if (!readPacket(PK_DAMP, &copy))
+    if (!SAVE_ReadPacket(PK_DAMP, &copy))
         return 0;
     size = sizeof(Camera);
     if (!readSizedPacket(PK_CAME, &camera, &size))
@@ -649,7 +649,7 @@ int restoreWorld(void)
     damp_loc = copy;
     for (i = 0; i < num_arenas; i++) {
         arena = &arena_list.g_arenas[i];
-        if (!readPacket(PK_AREN, &saved))
+        if (!SAVE_ReadPacket(PK_AREN, &saved))
             return 0;
         arena->flags = saved.flags;
         for (j = 0; j < 4; j++)
@@ -673,7 +673,7 @@ int restoreWorld(void)
             }
         }
         for (a = arena->alive_alien; a; a = next) {
-            if (!readPacket(PK_ALIE, &alien))
+            if (!SAVE_ReadPacket(PK_ALIE, &alien))
                 return 0;
             next = a->next;
             *a = alien;
@@ -687,7 +687,7 @@ int restoreWorld(void)
             }
         }
         for (fan = arena->fans; fan; fan = nextFan) {
-            if (!readPacket(PK_FAND, &f))
+            if (!SAVE_ReadPacket(PK_FAND, &f))
                 return 0;
             nextFan = fan->next;
             *fan = f;
@@ -695,7 +695,7 @@ int restoreWorld(void)
         }
     }
     for (i = 0; i < 3; i++)
-        if (!readPacket(PK_BULL, &bullets[i]))
+        if (!SAVE_ReadPacket(PK_BULL, &bullets[i]))
             return 0;
     LOAD_ID(alternate_target);
     LOAD_ARENA(damp_loc.player_arena);
@@ -737,11 +737,11 @@ int restoreWorld(void)
         bullet = &bullets[i];
         LOAD_ARENA(bullet->arena);
         bullet->transient = NULL;
-        bullet->kind = bulletKind(bullet->kind);
+        bullet->kind = bullet_index_to_fn(bullet->kind);
         LOAD_ID(bullet->owner);
         if (bullet->active && bullet->part && bullet->owner)
             bullet->part = &bullet->owner->model->objlist[bullet->partIndex];
-        restoreBullet(bullet);
+        bullet_fix_enemy(bullet);
     }
     arena = damp_loc.g_current_arena;
     damp_loc.g_current_arena = NULL;
@@ -749,7 +749,7 @@ int restoreWorld(void)
     damp_loc.transition = 0;
     damp_loc.neighbour = 0;
     damp_loc.disable_neighbour_test = 0;
-    setArena(arena);
+    force_load_arena(arena);
     show_arena(damp_loc.player_arena);
     if (damp_loc.second_arena)
         show_arena(damp_loc.second_arena);
@@ -760,7 +760,7 @@ int restoreWorld(void)
 int loadDemoState(void)
 {
     Game game;
-    if (!readPacket(PK_GAME, &game))
+    if (!SAVE_ReadPacket(PK_GAME, &game))
         return 0;
     simpleSave = game.state < 1000;
     if (simpleSave)
@@ -774,13 +774,13 @@ int loadDemoState(void)
     if (game.level >= 6 || game.level < 0 || game.health > 150 || game.health <= 0)
         return 0;
     if (!simpleSave)
-        return restoreWorld();
+        return SAVE_ReadTravData();
     return 1;
 }
 
 void writePacket(unsigned tag, const void *data)
 {
-    Packet *p = findPacket(tag);
+    Packet *p = SAVE_GetPacket(tag);
     if (!p)
         return;
     putBuffer(sizeof(Packet), (const byte *)p);
@@ -789,7 +789,7 @@ void writePacket(unsigned tag, const void *data)
 }
 
 #define CHARS(x) ((byte *)&(x))[0], ((byte *)&(x))[1], ((byte *)&(x))[2], ((byte *)&(x))[3]
-/* UNRESOLVED: unplaced CONST pool */
+
 int readSizedPacket(unsigned tag, void *data, int *size)
 {
     char message[256];
@@ -797,7 +797,7 @@ int readSizedPacket(unsigned tag, void *data, int *size)
     Packet *p;
     int limit;
 
-    p = findPacket(tag);
+    p = SAVE_GetPacket(tag);
     if (!p) {
         if (quietSave)
             return 0;
@@ -820,14 +820,14 @@ int readSizedPacket(unsigned tag, void *data, int *size)
         getBuffer(got.size, data);
     return 1;
 }
-/* UNRESOLVED: unplaced CONST pool */
-int readPacket(unsigned tag, void *data)
+
+int SAVE_ReadPacket(unsigned tag, void *data)
 {
     char message[256];
     Packet got;
     Packet *p;
 
-    p = findPacket(tag);
+    p = SAVE_GetPacket(tag);
     if (!p) {
         if (!quietSave) {
             sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
@@ -848,14 +848,14 @@ int readPacket(unsigned tag, void *data)
         getBuffer(p->size, data);
     return 1;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 int skipPacket(unsigned tag)
 {
     char message[256];
     Packet got;
     Packet *p;
 
-    p = findPacket(tag);
+    p = SAVE_GetPacket(tag);
     if (!p) {
         if (quietSave)
             return 0;
@@ -876,8 +876,8 @@ int skipPacket(unsigned tag)
         skipBuffer(p->size);
     return 1;
 }
-/* UNRESOLVED: unplaced CONST pool */
-Packet *findPacket(unsigned tag)
+
+Packet *SAVE_GetPacket(unsigned tag)
 {
     int i;
     char message[256];
@@ -888,7 +888,7 @@ Packet *findPacket(unsigned tag)
     ShowError(message);
     return NULL;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 int SAVE_DemoPlayback(char *fn)
 {
     char path[256], message[256];
@@ -903,8 +903,8 @@ int SAVE_DemoPlayback(char *fn)
     }
     demo.playing = 1;
     timer_reset(&g_timing);
-    if (!readPacket(PK_DEMO, NULL) || !readPacket(PK_KEYS, demo.data) ||
-        !readPacket(PK_RATE, &g_timing.rate)) {
+    if (!SAVE_ReadPacket(PK_DEMO, NULL) || !SAVE_ReadPacket(PK_KEYS, demo.data) ||
+        !SAVE_ReadPacket(PK_RATE, &g_timing.rate)) {
         sprintf(message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
         ShowError(message);
         SAVE_StopDemoPlayback();
@@ -917,7 +917,7 @@ int SAVE_DemoPlayback(char *fn)
 void SAVE_StopDemoPlayback(void)
 {
     if (demo.playing) {
-        finishSave();
+        SAVE_WriteClose();
         demo.playing = 0;
     }
 }
@@ -944,14 +944,13 @@ void captureThumbnail(Thumbnail *thumb)
     }
     unlockFrame();
 }
-/* UNRESOLVED: extent 188 != 192 */
-int saveGame(char *name, Thumbnail *thumb, int simple)
+extern void report_error(char *);
+/* UNRESOLVED: unexplained game state comparison */ int SAVE_RecordGame(char *name, Thumbnail *thumb, int simple)
 {
     char message[256];
     SaveHeader header;
     simpleSave = simple;
-    if (startSave(name)) {
-        /* The PC code also contains an unexplained comparison of game_state to 3. */
+    if (SAVE_WriteOpen(name)) {
         header.key = rand();
         header.step = rand();
         writePacket(PK_SAVE, &header);
@@ -959,7 +958,7 @@ int saveGame(char *name, Thumbnail *thumb, int simple)
         writePacket(PK_THMB, thumb);
         writeGame();
         writePacket(PK_SEND, NULL);
-        finishSave();
+        SAVE_WriteClose();
         cipher.key = cipher.step = 0;
         srand(12345);
         return 1;
@@ -968,11 +967,11 @@ int saveGame(char *name, Thumbnail *thumb, int simple)
         const char *format = resource_find("SV_FAIL");
         sprintf(message, format, name);
     }
-    showMessage(message);
+    report_error(message);
     return 0;
 }
-/* UNRESOLVED: unplaced CONST pool */
-int loadGame(char *name)
+
+int SAVE_LoadSavedGame(char *name)
 {
     char message[256];
     SaveHeader header;
@@ -982,7 +981,7 @@ int loadGame(char *name)
         ShowError(message);
         return 0;
     }
-    if (!readPacket(PK_SAVE, &header)) {
+    if (!SAVE_ReadPacket(PK_SAVE, &header)) {
         sprintf(message, "SAVE CORRUPT: %s has incorrect header", name);
         ShowError(message);
         closeSave();
@@ -1027,19 +1026,19 @@ int previewSave(char *name, Thumbnail *thumb, int *level, int *health, int *deat
         quietSave = 0;
         return 0;
     }
-    if (!readPacket(PK_SAVE, &header)) {
+    if (!SAVE_ReadPacket(PK_SAVE, &header)) {
         closeSave();
         quietSave = 0;
         return 0;
     }
     cipher = header;
     srand(12345);
-    if (!readPacket(PK_THMB, thumb)) {
+    if (!SAVE_ReadPacket(PK_THMB, thumb)) {
         closeSave();
         quietSave = 0;
         return 0;
     }
-    if (!readPacket(PK_GAME, &game)) {
+    if (!SAVE_ReadPacket(PK_GAME, &game)) {
         closeSave();
         quietSave = 0;
         return 0;

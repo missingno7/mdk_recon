@@ -3,7 +3,7 @@
 #include "traverse.h"
 #include "mdkmem.h"
 #include "player.h"
-
+#include "mac_names.h"
 #include "menu.h"
 #include "3d_snd2.h"
 
@@ -100,17 +100,17 @@ extern float viewMatrix[12];
 
 extern int white_flash;
 extern float movement_or_cursor, pitch_adjust, damp_vpn;
-extern float verticalSpeed, viewAngle, inputX, inputY;
+extern float verticalSpeed, viewAngle;
 extern Damp damp_loc;
-extern void readAxes(void);
+#include "control_data.h"
 void ENDLEV_SortPolyIn(arena_struct *);
 void ENDLEV_ActivatePolygon(EndPolyRec *);
 void ENDLEV_DrawPoly(BspObject *);
-int splitPoly(EndPoly *), delayPoly(EndPoly *), movePoly(EndPoly *);
-void centrePoly(EndPoly *), rotatePoly(EndPoly *), tumblePoly(EndPoly *, float *);
+int splitPoly(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *);
+void ENDPOLY_GetAvgPnt(EndPoly *), rotatePoly(EndPoly *), tumblePoly(EndPoly *, float *);
 #define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0))
 #define USE_SECOND (damp_arenashow && !damp_mat_loading && damp_arenashowon)
-/* UNRESOLVED: extent 680 != 684 */
+/* UNRESOLVED: same-size */
 void ENDLEV_Init(Point3D *cpos)
 {
     int i;
@@ -140,7 +140,7 @@ void ENDLEV_Init(Point3D *cpos)
     traverse_free_all_aliens(0);
     endlev.ReservedMem = NULL;
     while (!endlev.ReservedMem && endlev.maxendpolys > 0) {
-        endlev.ReservedMem = MemAllocMsg(endlev.ntri * sizeof(EndPolyRec) + endlev.maxendpolys * sizeof(EndPoly), "END_LEVEL", SOURCE, __LINE__);
+        endlev.ReservedMem = MemAllocMsg(endlev.maxendpolys * sizeof(EndPoly) + endlev.ntri * sizeof(EndPolyRec), "END_LEVEL", SOURCE, __LINE__);
         if (!endlev.ReservedMem)
             endlev.maxendpolys -= endlev.ntri;
     }
@@ -167,7 +167,7 @@ void ENDLEV_Init(Point3D *cpos)
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
+
 void ENDLEV_finit(void)
 {
     if (endlev.ReservedMem)
@@ -203,7 +203,7 @@ void ENDLEV_SortPolyIn(arena_struct *arena)
         prev->next = p;
     }
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void ENDLEV_Run(void)
 {
     int count;
@@ -249,7 +249,7 @@ void ENDLEV_ActivatePolygon(EndPolyRec *p)
     poly->vertices[0] = p->arena->verts[p->mytri->t1];
     poly->vertices[1] = p->arena->verts[p->mytri->t2];
     poly->vertices[2] = p->arena->verts[p->mytri->t3];
-    centrePoly(poly);
+    ENDPOLY_GetAvgPnt(poly);
     poly->BspObj.func = ENDLEV_DrawPoly;
     poly->BspObj.flags = 1;
     poly->BspObj.avgz = poly->vertices[3].z;
@@ -264,7 +264,7 @@ void ENDLEV_ActivatePolygon(EndPolyRec *p)
 }
 
 #define LENGTH_SQ(v) ((v).x*(v).x + (v).y*(v).y + (v).z*(v).z)
-/* UNRESOLVED: byte mismatch at +eb */
+/* UNRESOLVED: same-size */
 int splitPoly(EndPoly *p)
 {
     Point3D a, b, d;
@@ -332,24 +332,25 @@ int splitPoly(EndPoly *p)
         /* Same member offsets in the new polygon. */
         *(Point3D *)((char *)child + ((char *)second - (char *)p)) = d;
         *(TexUV *)((char *)child + ((char *)t2 - (char *)p)) = uv;
-        centrePoly(p);
-        centrePoly(child);
+        ENDPOLY_GetAvgPnt(p);
+        ENDPOLY_GetAvgPnt(child);
     }
     return 0;
 }
-/* UNRESOLVED: HIGHLOW mismatch ['0x40b26d', '0x40b273'], byte mismatch at +10 */
+/* UNRESOLVED: same-size */
 int delayPoly(EndPoly *p)
 {
     p->angvel -= g_timing.g_frame_dt_ticks;
     if (p->angvel < 0) {
         p->angvel = 0;
-        p->vel[2] = p->vel[0] = 0;
-        p->fn = movePoly;
+        p->vel[2] = 0;
+        p->vel[0] = 0;
+        p->fn = ENDPOLY_Rise;
     }
     return 0;
 }
-/* UNRESOLVED: unplaced CONST pool */
-int movePoly(EndPoly *p)
+
+int ENDPOLY_Rise(EndPoly *p)
 {
     p->vel[2] += endlev.z_accel * g_timing.g_frame_dt_ticks;
     p->vel[0] += p->vel[2] * g_timing.g_frame_dt_ticks;
@@ -361,13 +362,13 @@ int movePoly(EndPoly *p)
     if (p->angvel < 2.5)
         p->angvel += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
     rotatePoly(p);
-    centrePoly(p);
+    ENDPOLY_GetAvgPnt(p);
     if (p->tumble)
         tumblePoly(p, p->tumble);
     return 0;
 }
-/* UNRESOLVED: unplaced CONST pool */
-void centrePoly(EndPoly *p)
+
+void ENDPOLY_GetAvgPnt(EndPoly *p)
 {
     p->vertices[3].x = (p->vertices[0].x + p->vertices[1].x + p->vertices[2].x) * 0.3333333333;
     p->vertices[3].y = (p->vertices[0].y + p->vertices[1].y + p->vertices[2].y) * 0.3333333333;
@@ -402,7 +403,7 @@ void tumblePoly(EndPoly *p, float *mat)
         transformPoint(mat, &d, &p->vertices[i]);
     }
 }
-/* UNRESOLVED: extent 172 != 176, boundary needs review */
+/* UNRESOLVED: held */
 void ENDLEV_PlacePolys(BspNode *node)
 {
     EndPoly *p = &endlev.EndPolys;
@@ -442,22 +443,23 @@ void ENDLEV_DrawPoly(BspObject *me)
     model_draw_triangle(projected, projected+1, projected+2,
                         &p->me.tx1, &p->me.tx2, &p->me.tx3, p->me.matindx);
 }
-/* UNRESOLVED: byte mismatch at +29 */
+/* UNRESOLVED: stack-slots */
 void ENDLEV_HandleDamp(void)
 {
-    int i, tx, ty, flash;
+    int i, flash;
+    struct { int x, y; } target;
     float x, y, c, rise, accel, s;
 
-    readAxes();
-    tx = inputX * 236 + 300;
-    ty = 270;
-    if (inputY > 0)
-        ty = inputY * 106 + 270;
-    else if (inputY < 0)
-        ty = inputY * 206 + 270;
+    control_endlev();
+    target.x = control.endlev_lr * 236 + 300;
+    target.y = 270;
+    if (control.endlev_ud > 0)
+        target.y = control.endlev_ud * 106 + 270;
+    else if (control.endlev_ud < 0)
+        target.y = control.endlev_ud * 206 + 270;
     for (i = 0; i < g_timing.g_frame_ticks; i++) {
-        cursor.cursorX = (7 * cursor.cursorX + tx) >> 3;
-        cursor.cursorY = (7 * cursor.cursorY + ty) >> 3;
+        cursor.cursorX = (7 * cursor.cursorX + target.x) >> 3;
+        cursor.cursorY = (7 * cursor.cursorY + target.y) >> 3;
     }
     if (movement_or_cursor < 2.5)
         movement_or_cursor += endlev.angvel_accel * g_timing.g_frame_dt_ticks;

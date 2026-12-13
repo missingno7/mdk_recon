@@ -128,14 +128,14 @@ void airstrike_anim(int opt)
             } else if (eye == 1) break;
             sky_draw(0,sky_viewport);
             begin_scene();
-            begin_batch(&test_batch);
+            begin_batch(&main_batch);
             setup_alien_draw(plane);
             old_textures = materials.active_textures;
             materials.active_textures = plane->model->matlkup;
             model_draw_parts(plane->model->objlist,plane->model->numobjs,
                              TRANSFORM(plane).tform,HIDE_FLAGS(plane));
             materials.active_textures = old_textures;
-            end_batch(&test_batch);
+            end_batch(&main_batch);
             end_scene();
         }
         end_frame();

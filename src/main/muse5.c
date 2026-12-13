@@ -47,7 +47,7 @@ extern int stereo, double_buffered, damp_gametimer;
 extern int sky_viewport[];
 extern byte palette_changed;
 #include "palette.h"
-extern void shake_screen(int, int, int, int);
+extern void move_video_view(int, int, int, int);
 extern int damp_shake_lx[2], damp_shake_ly[2];
 extern float damp_sshakex, damp_sshakey;
 
@@ -82,7 +82,7 @@ void cinematic_init(void)
     }
 }
 
-/* UNRESOLVED: relocation sites differ */
+/* UNRESOLVED: same-size */
 void muse5_plane(alien_data *alien)
 {
     airstrike_anim(1);
@@ -106,7 +106,7 @@ void muse5_plane(alien_data *alien)
     damp_animframe = 0;
 }
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void muse5_bones_free(void)
 {
     alien_data *alien;
@@ -126,7 +126,7 @@ void muse5_bones_free_end(void)
     cutscene = 0;
 }
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void muse5_gunta_die(void)
 {
     alien_data *alien;
@@ -149,7 +149,7 @@ void muse5_gunta_die(void)
     }
 }
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void dant10_dant_die(void)
 {
     cinematic_init();
@@ -160,7 +160,7 @@ void dant10_dant_die(void)
     last_pos.z = 315;
 }
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void gunt10_gunta_leave(void)
 {
     cinematic_init();
@@ -177,7 +177,7 @@ void muse5_do_flic(void)
     start_finish(1);
 }
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void muse5_command(alien_data *alien, int command)
 {
     if (command == 51) muse5_plane(alien);
@@ -210,7 +210,7 @@ void muse5_command(alien_data *alien, int command)
     (m)[3] = -DOT(a,VIEW.vrp) * (s); \
 }
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void muse_calc_camera(void)
 {
     float costa, sinta, cosza, sinza;
@@ -347,7 +347,7 @@ void muse_move_alien(alien_data *alien)
 #define NAMED(model_name) strmatch(model_name, alien->model->ename)
 #define HIDDEN_FLAGS 0x201000
 
-/* UNRESOLVED: unplaced camera data or constant pool */
+
 void muse_action(void)
 {
     alien_data *alien, *next;
@@ -421,9 +421,9 @@ void muse_action(void)
             damp_sshakey = y - 60;
             end_frame();
         } else if (double_buffered) {
-            shake_screen(x, y, damp_shake_lx[1], damp_shake_ly[1]);
+            move_video_view(x, y, damp_shake_lx[1], damp_shake_ly[1]);
         } else {
-            shake_screen(x, y, damp_shake_lx[0], damp_shake_ly[0]);
+            move_video_view(x, y, damp_shake_lx[0], damp_shake_ly[0]);
         }
         camera_shake -= g_timing.g_frame_dt_ticks * 0.25;
         if (camera_shake < 0.25) camera_shake = 0.25;
@@ -453,7 +453,7 @@ void muse_action(void)
     else if (debug_enabled) FatalError("Overflowed MaxObjects in draw_arena"); \
 }
 
-/* UNRESOLVED: extent 1398 != 1396 */
+/* UNRESOLVED: shape */
 void muse_draw_arena(arena_struct *arena)
 {
     int i, count;
@@ -467,7 +467,7 @@ void muse_draw_arena(arena_struct *arena)
     arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts);
     if (!arena->tfvertbase) return;
     begin_scene();
-    begin_batch(&test_batch);
+    begin_batch(&main_batch);
     for (i = 0; i < arena->nverts; i++)
         project_point(viewMatrix, &arena->verts[i], &((Point3D2D *)arena->tfvertbase)[i]);
     materials.active_textures = arena->matlkup;
@@ -551,6 +551,6 @@ void muse_draw_arena(arena_struct *arena)
     drawArena = arena;
     draw_bsp(&VIEW.vrp, arena->nodes, arena->tris, arena->tfvertbase, count, objects);
     DRAW_FreeVertexSpace(arena->tfvertbase, arena->nverts);
-    end_batch(&test_batch);
+    end_batch(&main_batch);
     end_scene();
 }

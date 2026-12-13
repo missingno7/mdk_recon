@@ -3,11 +3,14 @@
 
 /* PS1 KeyInput and ControlData field order, with PC floating-point axes. */
 #pragma pack(1)
-typedef struct {
-    int left, right, up, down, jump, side, fire, sniper, turbo, sturbo;
-    int lookup, lookdown, zoomin, zoomout, zoomin1, zoomout1;
-    int item1, item2, item3, item4, item5, item6, item7, item8, item9, item0;
-    int itemnext, itemprev, itemuse, sidestepleft, sidestepright;
+typedef union {
+    int values[31];
+    struct {
+        int left, right, up, down, jump, side, fire, sniper, turbo, sturbo;
+        int lookup, lookdown, zoomin, zoomout, zoomin1, zoomout1;
+        int item1, item2, item3, item4, item5, item6, item7, item8, item9, item0;
+        int itemnext, itemprev, itemuse, sidestepleft, sidestepright;
+    };
 } KeyInput;
 
 typedef struct {

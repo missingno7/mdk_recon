@@ -1,0 +1,2380 @@
+/* Inferred path main/tr_alien.c from the PC function group. */
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "tr_actor.h"
+#include "materials.h"
+#include "motion.h"
+#include "camera.h"
+#include "drawtri.h"
+#include "xform3d.h"
+#include "world.h"
+#include "chunks.h"
+#include "mac_names.h"
+extern float g_frame_dt, g_frame_dt_ticks;
+extern badguy enemies[80];
+extern int option_b, view_reset;
+extern float viewMatrix[12];
+extern matdef *explosion_materials[];
+extern int sniper_mode, sniper_depth, locked_object, sniper_lock_disabled;
+extern alien_data *damp_lockalien;
+extern byte *command_table;
+extern float damp_vpn;
+extern arena_struct *damp_arenashow;
+extern alien_data *alternate_target, *platform_object;
+extern Bullet bullets[3];
+extern int damp_arenashowon;
+#include "tr_sounds.h"
+extern int white_flash, effects_detail, commander_death_delay;
+extern badguy *temporary_debris_models;
+extern alien_data aliens[400], *damp_controlalien, *touched_objects;
+
+void SOUND_StopDup(s3d *);
+void CHUNK_ReleaseChunk(chunk *);
+chunk *CHUNK_GetNewChunk(chunk *, int);
+void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
+void CHUNK_SetupDebris(chunk *, alien_data *, Object *, matdef **);
+int CHUNK_CreateSlime(float *, Point3D *, chunk *, float);
+void free_enemy_clone(badguy *);
+void hurt_damp(int, int);
+float distance3d(Point3D *, Point3D *);
+void destroy_alien0(alien_data *, Point3D *, float);
+void clear_commanders(alien_data *);
+
+void show_arena(arena_struct *);
+static void door_play_sound(alien_data *, char *);
+
+void toper_alien(alien_data *);
+void tgrav_alien(alien_data *);
+void tinertia_alien(alien_data *);
+void troll_alien(alien_data *);
+void tmove_bullet(Bullet *);
+void handle_door_alien(alien_data *);
+void handle_pendulum_alien(alien_data *);
+void handle_cow_alien(alien_data *);
+void trun_pickup(alien_data *);
+void trun_thrownpickup(alien_data *);
+int change_alien_arena(alien_data *);
+void suspend_alien(alien_data *);
+void resume_alien(alien_data *);
+
+void CalculateObjectTFBBOX(BoundBox *, Object *, float *);
+float dist2d(Point3D *, Point3D *);
+float atan2_deg(float, float);
+void stats_registeralien(alien_data *);
+byte *cmdtab_get_setup(void);
+void tcmd_alien(alien_data *);
+alien_data *get_free_alien(arena_struct *);
+badguy *model_instance_create(badguy *);
+
+void draw_box(Point3D *, Point3D *);
+void DRAW_objects_nosort(Object *, int, float *, int);
+void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
+void d3d_submit_triangle(int, int, Point3D2D *, Point3D2D *, Point3D2D *,
+                         TexUV *, TexUV *, TexUV *, int);
+
+s3d *sound_play_3d(s3d **, ssam *, int, Point3D *, Point3D *, float *, int, float, float);
+void animate_alien_model(alien_data *, int, AlienAnim *);
+void mat3_mul_vec(float *, Point3D *, Point3D *);
+void MakeBBox(BoundBox *, Point3D *, int);
+
+#include "bsp_object.h"
+#pragma pack(1)
+typedef struct {
+    char name[12];
+    int nverts;
+    float ascale;
+    Point3D firstframe[1];
+} AAPiece;
+
+typedef struct {
+    char name[12];
+    int nverts;
+    float dummyzero;
+    byte rotfix, tlatefix;
+    Point3D baseframe[1];
+} AAPieceTF;
+#pragma pack()
+
+static void anim_apply_matrix_track(int, Object *, AAPieceTF *);
+void destroy_alien_quiet(alien_data *);
+
+static void animate_blit_alien(alien_data *alien)
+{
+    matdef *mat;
+    int frame_count;
+
+    alien->iframeno = (int)(alien->frameno += g_frame_dt * alien->framespd);
+    mat = find_material(alien->blit.name);
+    if (mat->bitmap == 0) {
+        alien->iframeno = 0;
+        alien->frameno = 0;
+        return;
+    }
+    frame_count = mat->opts >> 16;
+    while (alien->iframeno >= frame_count) {
+        alien->iframeno -= frame_count;
+        alien->frameno -= frame_count;
+    }
+    if (alien->iframeno < 0) {
+        alien->iframeno = 0;
+        alien->frameno = 0;
+    }
+}
+/* UNRESOLVED: stack-slots */ void animate_alien(alien_data *alien)
+{
+    AlienAnim *anim;
+    badguy *model;
+    int advance;
+
+    if (alien->atype == 0xffff) {
+        animate_blit_alien(alien);
+        return;
+    }
+    model = alien->model;
+    if (model == enemies) {
+        advance = model->matlkup[0]->opts >> 16;
+        alien->frameno += g_frame_dt_ticks;
+        if (!(alien->flags & 0x4000)) {
+            if (advance <= alien->frameno) {
+                destroy_alien_quiet(alien);
+                return;
+            }
+        } else if (advance <= alien->frameno) {
+            alien->iframeno = advance - 1;
+            return;
+        }
+        alien->iframeno = (int)alien->frameno;
+        return;
+    }
+    if ((alien->animpause >= 0 && alien->iframeno == alien->animpause)
+        || alien->animpause == -256) {
+        alien->frameno = alien->iframeno;
+        return;
+    }
+    anim = alien->anim;
+    if (anim == 0)
+        return;
+
+    if (alien->soundno && *alien->soundno != 0
+        && alien->frameno < (float)alien->soundfr
+        && anim->speed * alien->framespd * g_frame_dt + alien->frameno >= (float)alien->soundfr) {
+        ssam *sample = sound_find(alien->soundno);
+        sound_play_3d(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
+        alien->soundno = 0;
+    }
+    alien->frameno += anim->speed * alien->framespd * g_frame_dt;
+    if (alien->animpause >= 0 && alien->iframeno < alien->animpause
+        && (int)alien->frameno >= alien->animpause) {
+        alien->frameno = alien->animpause;
+    }
+
+    if (alien->frameno >= (float)(anim->nframes - 1)) {
+        if (alien->flags & 8) {
+            advance = (int)(alien->frameno - alien->iframeno);
+            if (alien->frameno >= (float)anim->nframes)
+                alien->frameno -= (float)anim->nframes;
+        } else {
+            alien->frameno = anim->nframes - 1;
+            advance = (int)(alien->frameno - alien->iframeno);
+        }
+    } else {
+        advance = (int)(alien->frameno - alien->iframeno);
+    }
+
+    animate_alien_model(alien, advance, anim);
+    if (alien->iframeno == anim->nframes - 1 && !(alien->flags & 8)
+        && alien->iframeno != alien->animpause) {
+        alien->animpause = -256;
+    }
+}
+
+/* UNRESOLVED: shape */
+void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
+{
+    badguy *model;
+    Point3D *offsets, *refs;
+    int nrefs, step, frame, wrapped, i, j;
+    Point3D moved;
+    Object *obj;
+    AAPiece *piece;
+    signed char *delta;
+    short delta_frame;
+
+    if (!anim)
+        return;
+
+    model = alien->model;
+    offsets = (Point3D *)(anim->offpieces + anim->npieces);
+    nrefs = *(int *)(offsets + anim->nframes);
+    refs = (Point3D *)((int *)(offsets + anim->nframes) + 1);
+    for (step = 0; step < advance; ++step) {
+        if (alien->animpause >= 0 && alien->iframeno == alien->animpause) {
+            alien->frameno = alien->iframeno;
+            return;
+        }
+        ++alien->iframeno;
+        wrapped = alien->iframeno >= anim->nframes;
+        if (wrapped)
+            alien->iframeno = 0;
+        frame = alien->iframeno;
+        if ((frame > 0 || wrapped) && !(alien->flags & 0x80000000UL)) {
+            float rate;
+            mat3_mul_vec(alien->rmat, &offsets[frame], &moved);
+            rate = 1.0f / g_frame_dt;
+            alien->push.x += moved.x * rate;
+            alien->push.y += moved.y * rate;
+            alien->push.z += moved.z * rate;
+        }
+        if (nrefs > 8)
+            nrefs = 8;
+        for (i = 0; i < nrefs; ++i)
+            model->refs[i] = refs[i * anim->nframes + frame];
+
+        for (i = 0; i < model->numobjs; ++i) {
+            obj = &model->objlist[i];
+            for (j = 0; j < anim->npieces; ++j) {
+                piece = (AAPiece *)((byte *)&anim->npieces + anim->offpieces[j]);
+                if (strmatch(obj->oname, piece->name))
+                    break;
+            }
+            if (j == anim->npieces)
+                continue;
+
+            if (piece->ascale == 0) {
+                anim_apply_matrix_track(frame, obj, (AAPieceTF *)piece);
+                MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+            } else if (frame == 0) {
+                for (j = 0; j < obj->nverts; ++j) {
+                    obj->verts[j].x = piece->firstframe[j].x;
+                    obj->verts[j].y = piece->firstframe[j].y;
+                    obj->verts[j].z = piece->firstframe[j].z;
+                }
+                MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+            } else {
+                delta = (signed char *)(piece->firstframe + obj->nverts);
+                delta_frame = *(short *)delta;
+                delta += sizeof(short);
+                while (delta_frame >= 0 && delta_frame < frame) {
+                    delta += obj->nverts * 3;
+                    delta_frame = *(short *)delta;
+                    delta += sizeof(short);
+                }
+                if (delta_frame == frame) {
+                    for (j = 0; j < obj->nverts; ++j) {
+                        obj->verts[j].x += delta[0] * piece->ascale;
+                        obj->verts[j].y += delta[1] * piece->ascale;
+                        obj->verts[j].z += delta[2] * piece->ascale;
+                        delta += 3;
+                    }
+                    MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+                }
+            }
+        }
+        if (alien->animpause >= 0 && alien->iframeno == alien->animpause) {
+            alien->frameno = alien->iframeno;
+            return;
+        }
+    }
+}
+/* UNRESOLVED: shape */
+static void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
+{
+    Point3D *base;
+    short *key;
+    float mat[12];
+    int i;
+
+    base = piece->baseframe;
+    key = (short *)(base + obj->nverts) + 12 * frame;
+
+    mat[0] = (float)key[0] / (32768 >> piece->rotfix);
+    mat[1] = (float)key[1] / (32768 >> piece->rotfix);
+    mat[2] = (float)key[2] / (32768 >> piece->rotfix);
+    mat[3] = (float)key[3] / (32768 >> piece->tlatefix);
+    mat[4] = (float)key[4] / (32768 >> piece->rotfix);
+    mat[5] = (float)key[5] / (32768 >> piece->rotfix);
+    mat[6] = (float)key[6] / (32768 >> piece->rotfix);
+    mat[7] = (float)key[7] / (32768 >> piece->tlatefix);
+    mat[8] = (float)key[8] / (32768 >> piece->rotfix);
+    mat[9] = (float)key[9] / (32768 >> piece->rotfix);
+    mat[10] = (float)key[10] / (32768 >> piece->rotfix);
+    mat[11] = (float)key[11] / (32768 >> piece->tlatefix);
+
+    for (i = 0; i < obj->nverts; ++i) {
+        Point3D *out = &obj->verts[i];
+        float x, y, z;
+
+        x = base->x * mat[0];
+        y = base->x * mat[4];
+        z = base->x * mat[8];
+
+        x += base->y * mat[1];
+        y += base->y * mat[5];
+        z += base->y * mat[9];
+
+        x += base->z * mat[2];
+        y += base->z * mat[6];
+        z += base->z * mat[10];
+
+        out->x = x + mat[3];
+        out->y = y + mat[7];
+        out->z = z + mat[11];
+
+        ++base;
+    }
+}
+
+
+void draw_alien(BspObject *object)
+{
+    alien_data *alien = object->owner.alien;
+    badguy *model = alien->model;
+    float *matrix = TRANSFORM(alien).tform;
+    matdef **saved_mats;
+    matdef *saved_frame;
+    int i;
+
+    if (model == enemies) {
+        saved_frame = model->matlkup[0];
+        if (alien->iframeno < 0)
+            alien->iframeno = 0;
+        model->matlkup[0] = explosion_materials[alien->iframeno];
+        saved_mats = materials.active_textures;
+        materials.active_textures = model->matlkup;
+        DRAW_objects_nosort(model->objlist, model->numobjs, matrix, alien->objhideflags);
+        materials.active_textures = saved_mats;
+        model->matlkup[0] = saved_frame;
+    } else if (!option_b) {
+        saved_mats = materials.active_textures;
+        materials.active_textures = model->matlkup;
+        if (object->partflags == 0)
+            model_draw_parts(model->objlist, model->numobjs, matrix, alien->objhideflags);
+        else
+            model_draw_parts(model->objlist, model->numobjs, matrix, alien->objhideflags | ~object->partflags);
+        materials.active_textures = saved_mats;
+    } else {
+        if (object->partflags == 0) {
+            DRAW_CreatePolyList(model->objlist, model->numobjs, matrix,
+                                model->matlkup, alien->objhideflags);
+        } else {
+            DRAW_CreatePolyList(model->objlist, model->numobjs, matrix,
+                                model->matlkup, alien->objhideflags | ~object->partflags);
+        }
+    }
+
+    if (view_reset) {
+        for (i = 0; i < model->numobjs; ++i) {
+            if (object->partflags == 0 || (object->partflags & (1UL << i))) {
+                draw_box(&model->objlist[i].tf_bbox.min, &model->objlist[i].tf_bbox.max);
+            }
+        }
+        draw_box(&alien->bbox.min, &alien->bbox.max);
+    }
+}
+/* UNRESOLVED: shape */
+void draw_blit_alien(BspObject *object)
+{
+    alien_data *alien = object->owner.alien;
+    Point3D2D pos, top_left, top_right, bottom_left, bottom_right;
+    TexUV uv_left_top, uv_right_top, uv_left_bottom, uv_right_bottom;
+    TexUV *uv_origin;
+    matdef *mat, *frame_atlas, **saved_mats;
+    int frame_count, width, height;
+    float inverse_depth;
+
+    project_point(viewMatrix, &alien->pos, &pos);
+    if (pos.z < 0.05)
+        return;
+
+    mat = find_material(alien->blit.name);
+    if (!mat->bitmap || !alien->model->blit->mmask2.uv)
+        return;
+
+    frame_count = mat->opts >> 16;
+    while (alien->iframeno >= frame_count) {
+        alien->iframeno -= frame_count;
+        alien->frameno -= frame_count;
+    }
+    if (alien->iframeno < 0) {
+        alien->iframeno = 0;
+        alien->frameno = 0;
+    }
+
+    inverse_depth = 1.0f / (pos.z * zoom);
+    width = (int)(VIEW.size[0] * alien->blit.width * 256.0f * inverse_depth);
+    height = (int)(VIEW.size[0] * alien->blit.height * 256.0f * inverse_depth);
+    top_left.sx = pos.sx - (width >> 9);
+    top_left.sy = pos.sy - (height >> 9);
+    top_right.sx = pos.sx + (width >> 9);
+    bottom_left.sy = pos.sy + (height >> 9);
+    if (top_left.sx >= 600 || top_right.sx <= 0 || top_left.sy >= 360 || bottom_left.sy <= 0)
+        return;
+
+    uv_origin = &alien->model->blit->mmask2.uv[alien->iframeno];
+    uv_left_top = *uv_origin;
+    uv_right_top.u = uv_origin->u + mat->xsize;
+    uv_right_top.v = uv_origin->v;
+    uv_left_bottom.u = uv_origin->u;
+    uv_left_bottom.v = uv_origin->v + mat->ysize;
+    uv_right_bottom.u = uv_origin->u + mat->xsize;
+    uv_right_bottom.v = uv_origin->v + mat->ysize;
+
+    top_left.z = top_right.z = bottom_right.z = bottom_left.z = pos.z;
+    if (top_left.sx < 0) {
+        uv_left_top.u -= top_left.sx * 256.0f / width * mat->xsize;
+        uv_left_bottom.u = uv_left_top.u;
+        top_left.sx = 0;
+    }
+    if (top_right.sx > 600) {
+        uv_right_top.u -= (top_right.sx - 600.0f) * 256.0f / width * mat->xsize;
+        uv_right_bottom.u = uv_right_top.u;
+        top_right.sx = 600.0f;
+    }
+    if (top_left.sy < 0) {
+        uv_left_top.v -= top_left.sy * 256.0f / height * mat->ysize;
+        uv_right_top.v = uv_left_top.v;
+        top_left.sy = 0;
+    }
+    if (bottom_left.sy > 360) {
+        uv_left_bottom.v -= (bottom_left.sy - 360.0f) * 256.0f / height * mat->ysize;
+        uv_right_bottom.v = uv_left_bottom.v;
+        bottom_left.sy = 360.0f;
+    }
+    bottom_right.sy = bottom_left.sy;
+    top_right.sy = top_left.sy;
+    bottom_right.sx = top_right.sx;
+    bottom_left.sx = top_left.sx;
+
+    frame_atlas = alien->model->blit;
+    saved_mats = materials.active_textures;
+    materials.active_textures = &frame_atlas;
+    d3d_submit_triangle(0, 0, &top_left, &top_right, &bottom_left,
+                        &uv_left_top, &uv_right_top, &uv_left_bottom, 0);
+    d3d_submit_triangle(0, 0, &top_right, &bottom_right, &bottom_left,
+                        &uv_right_top, &uv_right_bottom, &uv_left_bottom, 0);
+    materials.active_textures = saved_mats;
+}
+
+/* UNRESOLVED: shape */
+int setup_alien_draw(alien_data *alien)
+{
+    badguy *model = alien->model;
+    int clips = -1;
+    int i;
+    Point3D corner;
+    Point3D2D projected;
+    float turn, slope, run, rise;
+
+    alien->bbox.min.x = alien->bbox.min.y = alien->bbox.min.z = 1.0e29f;
+    alien->bbox.max.x = alien->bbox.max.y = alien->bbox.max.z = -1.0e29f;
+
+    if (alien->flags & 1) {
+        if (alien->wobbleRising > 0) {
+            alien->tilt += 2.0f;
+            if (alien->tilt >= 10) {
+                alien->tilt = 10.0f;
+                alien->wobbleRising = -1;
+            }
+        } else {
+            alien->tilt -= 2.0f;
+            if (alien->tilt <= -10) {
+                alien->tilt = -10.0f;
+                alien->wobbleRising = 1;
+            }
+        }
+    } else if (!(alien->flags & 0x80)) {
+        turn = (alien->vpn - alien->last_vpn) / g_frame_dt_ticks;
+        if (turn > 2)
+            turn = 2.0f;
+        else if (turn < -2)
+            turn = -2.0f;
+        alien->last_vpn = alien->vpn;
+        alien->tilt = (alien->tilt - turn) * 0.95;
+        if (alien->tilt > 10)
+            alien->tilt = 10.0f;
+        else if (alien->tilt < -10)
+            alien->tilt = -10.0f;
+
+        if (alien->path && (alien->flags & 0x200)) {
+            run = dist2d(&alien->pos, &alien->lastpos);
+            rise = alien->pos.z - alien->lastpos.z;
+            slope = atan2_deg(rise, run);
+            if (slope - alien->vpnz > 180)
+                slope -= 360.0f;
+            if (slope - alien->vpnz < -180)
+                slope += 360.0f;
+            alien->vpnz = alien->vpnz * 0.8 + slope * 0.2;
+            if (alien->vpnz >= 360)
+                alien->vpn -= 360.0f;
+            if (alien->vpnz < 0)
+                alien->vpn += 360.0f;
+        }
+    }
+
+    if (alien->flags & 0x40) {
+        alien->rmat[0] = alien->rotation[0] * alien->scale;
+        alien->rmat[1] = alien->rotation[1] * alien->scale;
+        alien->rmat[2] = alien->rotation[2] * alien->scale;
+        alien->rmat[3] = alien->pos.x;
+        alien->rmat[4] = alien->rotation[3] * alien->scale;
+        alien->rmat[5] = alien->rotation[4] * alien->scale;
+        alien->rmat[6] = alien->rotation[5] * alien->scale;
+        alien->rmat[7] = alien->pos.y;
+        alien->rmat[8] = alien->rotation[6] * alien->scale;
+        alien->rmat[9] = alien->rotation[7] * alien->scale;
+        alien->rmat[10] = alien->rotation[8] * alien->scale;
+        alien->rmat[11] = alien->pos.z + alien->flooroff;
+    } else {
+        make_xform_deg_xyzs(alien->tilt, alien->vpnz, alien->vpn, alien->scale,
+                            alien->pos.x, alien->pos.y, alien->pos.z, alien->rmat);
+    }
+    for (i = 0; i < model->numobjs; ++i) {
+        if (!(alien->objhideflags & (1UL << i)))
+            CalculateObjectTFBBOX(&alien->bbox, &model->objlist[i], alien->rmat);
+    }
+    matmult(viewMatrix, alien->rmat, TRANSFORM(alien).tform);
+
+    alien->minsx = alien->minsy = 999999;
+    alien->maxsx = alien->maxsy = -999999;
+    for (i = 0; i < 8; ++i) {
+        corner.x = i & 1 ? alien->bbox.max.x : alien->bbox.min.x;
+        corner.y = i & 2 ? alien->bbox.max.y : alien->bbox.min.y;
+        corner.z = i & 4 ? alien->bbox.max.z : alien->bbox.min.z;
+        project_point(viewMatrix, &corner, &projected);
+        clips &= projected.clipflags;
+        if (i == 0) {
+            alien->maxz = alien->minz = projected.z;
+        } else if (projected.z < alien->minz) {
+            alien->minz = projected.z;
+        } else if (projected.z > alien->maxz) {
+            alien->maxz = projected.z;
+        }
+        if (projected.z > 0.05) {
+            if (alien->minsx > projected.sx)
+                alien->minsx = (int)projected.sx;
+            if (alien->maxsx < projected.sx)
+                alien->maxsx = (int)projected.sx;
+            if (alien->minsy > projected.sy)
+                alien->minsy = (int)projected.sy;
+            if (alien->maxsy < projected.sy)
+                alien->maxsy = (int)projected.sy;
+        }
+    }
+
+    for (i = 0; i < 8; ++i)
+        transformPoint(alien->rmat, &model->refs[i], &alien->refs[i]);
+
+    if (clips)
+        return 0;
+    if (!(alien->flags & 0x30) && sniper_mode && sniper_depth && model != enemies
+        && !sniper_lock_disabled && alien->minsx < 331 && alien->maxsx > 267
+        && alien->minsy < 251 && alien->maxsy > 187) {
+        if (locked_object) {
+            if (damp_lockalien->minz > alien->minz)
+                damp_lockalien = alien;
+        } else {
+            damp_lockalien = alien;
+            locked_object = 1;
+            return 1;
+        }
+    }
+    return 1;
+}
+
+void setup_alien_defaults(alien_data *alien)
+{
+    char name[32];
+    byte *entry, *table;
+    int count, i;
+
+    alien->hitpts = 10;
+    alien->maxspeed = 50;
+    alien->accel = 10;
+    alien->decel = 15;
+    alien->framespd = 30;
+    alien->ainertia = 64;
+    alien->ginertia = 32;
+    alien->scale = 1;
+    alien->rmat[0] = alien->rmat[5] = alien->rmat[10] = 1;
+    alien->pathspd = 1;
+    alien->touchscale = 1;
+    alien->hitrange = 1000;
+
+
+    sprintf(name, "%s$%s", alien->arena->name, alien->model->ename);
+    table = cmdtab_get_setup();
+    count = *(int *)table;
+    entry = table + sizeof(int);
+    for (i = 0; i < count; ++i) {
+        if (strmatch(name, (char *)entry + 1))
+            break;
+        entry += *entry + 1 + sizeof(long);
+    }
+    if (i < count) {
+        entry += *entry + 1;
+        alien->cmdptr = command_table + *(unsigned long *)entry;
+        tcmd_alien(alien);
+        alien->cmdptr = 0;
+    }
+    setup_alien_draw(alien);
+    stats_registeralien(alien);
+}
+
+/* UNRESOLVED: same-size */
+void arena_aliens(arena_struct *arena)
+{
+    int remaining;
+    Hotspot *spot;
+    alien_data *alien;
+    int count, i;
+    byte *entry;
+    char name[32];
+
+    remaining = arena->nhot;
+    for (spot = arena->hotlist; remaining > 0; --remaining, ++spot) {
+        if (spot->type == 2) {
+            for (alien = arena->alive_alien; alien; alien = alien->next) {
+                if (alien->alive && alien->atype == (spot->info >> 16) && (spot->info & 0xffff) == alien->id
+                    && alien->origin.x == spot->pos.x && alien->origin.y == spot->pos.y
+                    && alien->origin.z == spot->pos.z)
+                    break;
+            }
+            if (alien)
+                continue;
+            alien = get_free_alien(arena);
+            if (!alien)
+                continue;
+            alien->model = model_instance_create(&enemies[spot->info >> 16]);
+            if (!alien->model)
+                alien->model = enemies;
+            alien->atype = spot->info >> 16;
+            alien->id = spot->info & 0xffff;
+            alien->pos.x = alien->origin.x = spot->pos.x;
+            alien->pos.y = alien->origin.y = spot->pos.y;
+            alien->pos.z = alien->origin.z = spot->pos.z;
+            alien->lastpos = alien->pos;
+            alien->arena = arena;
+            alien->ambient = 0;
+            for (i = 0; i < 8; ++i)
+                alien->wounds[i] = 0;
+            setup_alien_defaults(alien);
+            alien->timeout = 7;
+
+            sprintf(name, "%s$%s_%d", arena->name, alien->model->ename, alien->id);
+            entry = command_table + 16;
+            count = *(int *)entry;
+            entry += sizeof(int);
+            for (i = 0; i < count; ++i) {
+                if (strmatch(name, (char *)entry + 1))
+                    break;
+                entry += *entry + 1 + sizeof(long);
+            }
+            if (i < count) {
+                entry += *entry + 1;
+                alien->cmdptr = command_table + *(unsigned long *)entry;
+            }
+        } else if (spot->type == 4) {
+            for (alien = arena->alive_alien; alien; alien = alien->next) {
+                if (alien->alive && alien->atype == spot->info
+                    && alien->origin.x == spot->pos.x && alien->origin.y == spot->pos.y
+                    && alien->origin.z == spot->pos.z)
+                    break;
+            }
+            if (alien)
+                continue;
+            alien = get_free_alien(arena);
+            if (!alien)
+                continue;
+            alien->model = model_instance_create(&enemies[spot->info]);
+            if (!alien->model)
+                alien->model = enemies;
+            alien->atype = spot->info;
+            alien->pos.x = alien->origin.x = spot->pos.x;
+            alien->pos.y = alien->origin.y = spot->pos.y;
+            alien->pos.z = alien->origin.z = spot->pos.z;
+            alien->lastpos = alien->pos;
+            alien->arena = arena;
+            setup_alien_defaults(alien);
+            alien->hitpts = 1;
+            alien->flags |= 0x2008a0;
+
+            sprintf(name, "%s$%s", arena->name, alien->model->ename);
+            entry = command_table + 16;
+            count = *(int *)entry;
+            entry += sizeof(int);
+            for (i = 0; i < count; ++i) {
+                if (strmatch(name, (char *)entry + 1))
+                    break;
+                entry += *entry + 1 + sizeof(long);
+            }
+            if (i < count) {
+                entry += *entry + 1;
+                alien->cmdptr = command_table + *(unsigned long *)entry;
+            }
+
+            if (strmatch("SW_DUMMY", alien->model->ename)) {
+                for (i = 0; i < alien->model->numobjs; ++i) {
+                    if (strmatch("SW_DUMMY", alien->model->objlist[i].oname)) {
+                        alien->objhideflags |= 1UL << i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void tpath_get_point(PathData *path, float time, Point3D *out)
+{
+    int segment;
+    float t, deltax, deltay, deltaz;
+    /* Declaration order preserves Watcom's stack offsets for these coefficients. */
+    float cx, dx, ax, ay, by, cy, dy, bz, az, bx, cz, dz;
+
+    for (segment = path->nkeys - 2; segment > 0; --segment) {
+        if (path->keys[segment].time < time)
+            break;
+    }
+    deltax = path->keys[segment + 1].pos.x - path->keys[segment].pos.x;
+    ax = path->keys[segment].outgoing.x + path->keys[segment + 1].incoming.x - 2.0f * deltax;
+    bx = 3.0f * deltax - 2.0f * path->keys[segment].outgoing.x - path->keys[segment + 1].incoming.x;
+    cx = path->keys[segment].outgoing.x;
+    dx = path->keys[segment].pos.x;
+    deltay = path->keys[segment + 1].pos.y - path->keys[segment].pos.y;
+    ay = path->keys[segment].outgoing.y + path->keys[segment + 1].incoming.y - 2.0f * deltay;
+    by = 3.0f * deltay - 2.0f * path->keys[segment].outgoing.y - path->keys[segment + 1].incoming.y;
+    cy = path->keys[segment].outgoing.y;
+    dy = path->keys[segment].pos.y;
+    deltaz = path->keys[segment + 1].pos.z - path->keys[segment].pos.z;
+    az = path->keys[segment].outgoing.z + path->keys[segment + 1].incoming.z - 2.0f * deltaz;
+    bz = 3.0f * deltaz - 2.0f * path->keys[segment].outgoing.z - path->keys[segment + 1].incoming.z;
+    cz = path->keys[segment].outgoing.z;
+    dz = path->keys[segment].pos.z;
+
+    t = (time - path->keys[segment].time) / (path->keys[segment + 1].time - path->keys[segment].time);
+    out->x = ((ax * t + bx) * t + cx) * t + dx;
+    out->y = ((ay * t + by) * t + cy) * t + dy;
+    out->z = ((az * t + bz) * t + cz) * t + dz;
+}
+/* UNRESOLVED: shape */
+void tpath_alien(alien_data *alien)
+{
+    Point3D oldpos, current, previous;
+    PathData *path = alien->path;
+    float dx, dy, step, angle, sine, cosine;
+    int last;
+    float ahead, target_speed, speed_step, inv_dt;
+
+    oldpos = alien->pos;
+    dx = alien->pos.x;
+    dy = alien->pos.y;
+    if (alien->pathpause >= 0 && (int)alien->pathidx == alien->pathpause)
+        return;
+
+    if (alien->flags & 0x10000000UL) {
+        sincos_deg(damp_vpn, &sine, &cosine);
+        ahead = (alien->pos.x - damp_loc.pos.x) * cosine + (alien->pos.y - damp_loc.pos.y) * sine;
+        if (ahead > alien->pathSpeed.threshold + 5.0)
+            target_speed = alien->pathSpeed.slow;
+        else if (ahead < alien->pathSpeed.threshold - 5.0)
+            target_speed = alien->pathSpeed.fast;
+        else
+            target_speed = alien->pathSpeed.middle;
+
+        speed_step = (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+        if (alien->pathspd > target_speed) {
+            alien->pathspd -= speed_step;
+            if (alien->pathspd < target_speed)
+                alien->pathspd = target_speed;
+        } else {
+            alien->pathspd += speed_step;
+            if (alien->pathspd > target_speed)
+                alien->pathspd = target_speed;
+        }
+    }
+
+    step = g_frame_dt_ticks * alien->pathspd;
+    if (step < 0.0) {
+        if (alien->pathpause >= 0 && alien->pathidx >= (float)alien->pathpause
+            && alien->pathidx + step <= (float)alien->pathpause)
+            alien->pathidx = alien->pathpause;
+        else
+            alien->pathidx += g_frame_dt_ticks * alien->pathspd;
+
+        last = path->keys[path->nkeys - 1].time - 1;
+        if (alien->flags & 0x400) {
+            if (alien->pathidx < 0) {
+                alien->path = 0;
+                alien->pathidx = 0;
+            }
+        } else if (alien->pathidx < 0) {
+            alien->pathidx += last;
+        }
+    } else {
+        if (alien->pathpause >= 0 && alien->pathidx <= (float)alien->pathpause
+            && alien->pathidx + step >= (float)alien->pathpause)
+            alien->pathidx = alien->pathpause;
+        else
+            alien->pathidx += g_frame_dt_ticks * alien->pathspd;
+
+        last = path->keys[path->nkeys - 1].time - 1;
+        if (alien->flags & 0x400) {
+            last -= 1;
+            if (alien->pathidx >= last) {
+                alien->path = 0;
+                alien->pathidx = last;
+            }
+        } else if (alien->pathidx >= last) {
+            alien->pathidx -= last;
+        }
+    }
+
+    tpath_get_point(path, alien->pathidx, &alien->pos);
+    alien->pos.x += alien->pathoff.x;
+    alien->pos.y += alien->pathoff.y;
+    if (alien->flags & 0x08000000UL)
+        alien->pos.z = oldpos.z;
+    else
+        alien->pos.z += alien->pathoff.z;
+
+    if (alien->pathleftoff != 0 && alien->pathidx > 0.5) {
+        tpath_get_point(path, alien->pathidx - 0.5, &previous);
+        tpath_get_point(path, alien->pathidx, &current);
+        angle = atan2_deg(current.y - previous.y, current.x - previous.x);
+        sincos_deg(angle, &sine, &cosine);
+        alien->pos.x -= alien->pathleftoff * sine;
+        alien->pos.y += alien->pathleftoff * cosine;
+    }
+
+    if (!(alien->flags & 0x10000)) {
+        dx = alien->pos.x - dx;
+        dy = alien->pos.y - dy;
+        if (g_frame_dt * 0.5 < fabs(dx) + fabs(dy)) {
+            angle = atan2_deg(dy, dx);
+            if (alien->pathangle != 0) {
+                angle += alien->pathangle;
+                if (angle >= 360)
+                    angle -= 360.0f;
+                if (angle < 0)
+                    angle += 360.0f;
+            }
+            alien->vpn = angle;
+        }
+    }
+    if (alien->flags & 0x08000000UL) {
+        inv_dt = 1.0f / g_frame_dt;
+        alien->push.x += (alien->pos.x - oldpos.x) * inv_dt;
+        alien->push.y += (alien->pos.y - oldpos.y) * inv_dt;
+        alien->pos = oldpos;
+    }
+}
+
+void tpath_play(alien_data *alien)
+{
+    tpath_get_point(alien->path, alien->pathidx, &alien->pos);
+    alien->pos.x += alien->pathoff.x;
+    alien->pos.y += alien->pathoff.y;
+    alien->pos.z += alien->pathoff.z;
+}
+
+void tmove_aliens(arena_struct *arena)
+{
+    alien_data *alien, *next;
+    int i;
+
+    for (alien = arena->alive_alien; alien; alien = next) {
+        next = alien->next;
+        if (!alien->alive)
+            continue;
+        if (alien->target_kind == 1)
+            alternate_target = alien;
+        if (alien->flags & 0x100000)
+            handle_door_alien(alien);
+        if (alien->flags & 0x400000)
+            handle_pendulum_alien(alien);
+        if (alien->flags & 0x40000000UL) {
+            handle_cow_alien(alien);
+            if (!alien->hitpts)
+                continue;
+        }
+        if (alien->newarena && change_alien_arena(alien))
+            continue;
+        if (alien->cmdptr)
+            tcmd_alien(alien);
+        if (!alien->alive)
+            continue;
+        if (alien->path)
+            tpath_alien(alien);
+        toper_alien(alien);
+        if (!alien->alive)
+            continue;
+        tgrav_alien(alien);
+        tinertia_alien(alien);
+        if (!alien->alive)
+            continue;
+        if (alien->flags & 0x1000) {
+            trun_thrownpickup(alien);
+            if (!alien->alive)
+                continue;
+        } else if (alien->flags & 0x200000) {
+            trun_pickup(alien);
+        }
+        animate_alien(alien);
+        if (!alien->alive)
+            continue;
+
+        alien->moved.x = (alien->pos.x - alien->lastpos.x) * (1.0f / g_frame_dt_ticks);
+        alien->moved.y = (alien->pos.y - alien->lastpos.y) * (1.0f / g_frame_dt_ticks);
+        alien->moved.z = (alien->pos.z - alien->lastpos.z) * (1.0f / g_frame_dt_ticks);
+        if (alien->flags & 0x40)
+            troll_alien(alien);
+        if (platform_object == alien) {
+            damp_loc.pos.x += alien->pos.x - platform_object->lastpos.x;
+            damp_loc.pos.y += alien->pos.y - platform_object->lastpos.y;
+            damp_loc.pos.z += alien->pos.z - platform_object->lastpos.z;
+            damp_vpn += alien->vpn - platform_object->last_vpn;
+        }
+        alien->lastpos = alien->pos;
+        alien->last_vpn = alien->vpn;
+    }
+
+    for (i = 0; i != 3; ++i) {
+        if (!bullets[i].active)
+            continue;
+        tmove_bullet(bullets + i);
+    }
+}
+
+int change_alien_arena(alien_data *alien)
+{
+    arena_struct *arena = alien->arena;
+    alien_data *previous;
+
+    if (arena != alien->newarena) {
+        if (alien == arena->alive_alien) {
+            arena->alive_alien = alien->next;
+        } else {
+            previous = arena->alive_alien;
+            while (previous->next && previous->next != alien)
+                previous = previous->next;
+            if (!previous->next) {
+                debug_error("Alien is not in linked list it should be in");
+                alien->newarena = 0;
+                return 0;
+            }
+            previous->next = alien->next;
+        }
+
+        alien->next = alien->newarena->alive_alien;
+        alien->newarena->alive_alien = alien;
+        if (alien->flags & 0x100000)
+            alien->door.otherArena = alien->arena;
+        alien->arena = alien->newarena;
+        alien->newarena = 0;
+        if (alien->flags & 0x100000) {
+            alien->vpn += 180.0f;
+            if (alien->vpn >= 360)
+                alien->vpn -= 360.0f;
+        }
+
+        if (alien->arena != damp_arena && alien->arena != damp_arenashow) {
+            suspend_alien(alien);
+            return 1;
+        }
+        resume_alien(alien);
+        return 1;
+    }
+    alien->newarena = 0;
+    debug_error("Alien has NOT changed arenas");
+    return 0;
+}
+
+
+void make_explosion(arena_struct *arena, Point3D *pos, float scale)
+{
+    alien_data *alien;
+    float dx, dy, dz, yaw, pitch;
+
+    dx = VIEW.vrp.x - pos->x;
+    dy = VIEW.vrp.y - pos->y;
+    dz = VIEW.vrp.z + 3.0f - pos->z;
+    yaw = atan2_deg(dy, dx);
+    dx = sqrt(dx * dx + dy * dy);
+    if (fabs(dx) > 5.0 || fabs(dz) > 8.0)
+        pitch = atan2_deg(dz, dx);
+    else
+        pitch = 0;
+
+    alien = get_free_alien(arena);
+    if (!alien)
+        return;
+
+    alien->model = enemies;
+    alien->atype = 0;
+    alien->pos = *pos;
+    alien->origin = *pos;
+    alien->arena = arena;
+    setup_alien_defaults(alien);
+    alien->iframeno = -1;
+    alien->frameno = -1;
+    alien->vpn = yaw;
+    alien->flags |= 0x20;
+    alien->hitpts = 0;
+    alien->vpnz = pitch;
+    alien->last_vpn = yaw;
+    alien->scale = scale;
+    sound_play_3d(0, traverse_sounds.explosion_sound, 0x10006, pos, 0, 0, 32767, 1.0f, 200.0f);
+}
+
+void handle_door_alien(alien_data *alien)
+{
+    Point3D d;
+    float dist;
+
+    if (alien->arena != damp_arena && alien->door.otherArena == damp_arena)
+        alien->newarena = alien->door.otherArena;
+
+    if (alien->door.flags & 2) {
+        if (!alien->anim || alien->animpause == -256) {
+            alien->door.flags &= 0x70;
+            alien->door.flags |= 1;
+            door_play_sound(alien, alien->door.opened);
+        }
+    } else if (alien->door.flags & 4) {
+        if (!alien->anim || alien->animpause == -256) {
+            alien->door.flags &= 0xf0;
+            alien->door.flags |= 8;
+            show_arena(0);
+            door_play_sound(alien, alien->door.closed);
+        }
+    }
+
+    d.x = alien->pos.x - damp_loc.pos.x;
+    d.y = alien->pos.y - damp_loc.pos.y;
+    d.z = alien->pos.z - damp_loc.pos.z;
+    dist = d.x * d.x + d.y * d.y + d.z * d.z;
+    if (dist < alien->door.radius * alien->door.radius) {
+        if (!(alien->door.flags & 0x43)) {
+            alien->anim = alien->door.open;
+            alien->frameno = -1;
+            alien->flags &= ~8UL;
+            alien->iframeno = -1;
+            alien->animpause = -1;
+            alien->door.flags &= 0xf0;
+            alien->door.flags |= 2;
+            alien->framespd = 30;
+
+            if (alien->door.otherArena != damp_arena &&
+                (!damp_arenashowon || alien->door.otherArena != damp_arenashow))
+                show_arena(alien->door.otherArena);
+            else if (alien->arena != damp_arena && (!damp_arenashowon || alien->arena != damp_arenashow))
+                show_arena(alien->arena);
+            door_play_sound(alien, alien->door.opening);
+        }
+    } else if (!(alien->door.flags & 0x2c)) {
+        alien->frameno = -1;
+        alien->iframeno = -1;
+        alien->animpause = -1;
+        alien->framespd = 30;
+        alien->flags &= ~8UL;
+        alien->anim = alien->door.close;
+        alien->door.flags &= 0xf0;
+        alien->door.flags |= 4;
+        door_play_sound(alien, alien->door.closing);
+    }
+
+    if (alien->door.flags & 8) {
+        alien->objhideflags |= alien->door.hideOpen;
+        if ((alien->door.flags & 0x40) && !(alien->door.visibility & 1))
+            alien->objhideflags &= ~alien->door.hideClosed;
+        else
+            alien->objhideflags |= alien->door.hideClosed;
+    } else {
+        alien->objhideflags |= alien->door.hideClosed;
+        alien->objhideflags &= ~alien->door.hideOpen;
+    }
+
+    if (alien->door.flags & 0x10) {
+        if (alien->door.flags & 1)
+            alien->flags |= 0x10;
+        else
+            alien->flags &= ~0x10UL;
+    }
+}
+
+static void door_play_sound(alien_data *alien, char *name)
+{
+    if (name && *name != 0)
+        sound_play_3d(0, sound_find(name), 0x10006, &alien->pos, 0, 0, 32767, 1.0f, 200.0f);
+}
+
+void handle_pendulum_alien(alien_data *alien)
+{
+    float sine, cosine, speed;
+    float yawcos, yawsin, delta, step;
+
+    sincos_deg(alien->vpnz, &sine, &cosine);
+    speed = alien->pendulum.speed;
+    alien->pendulum.speed -= sine * alien->pendulum.accel * g_frame_dt_ticks;
+    alien->vpnz += alien->pendulum.speed * alien->pendulum.accel * g_frame_dt_ticks;
+
+    sincos_deg(alien->vpn, &yawsin, &yawcos);
+    alien->pos.x = alien->origin.x + yawcos * sine * alien->pendulum.length;
+    alien->pos.y = alien->origin.y + yawsin * sine * alien->pendulum.length;
+    alien->pos.z = alien->origin.z - cosine * alien->pendulum.length;
+
+    if (alien->pendulum.speed * speed <= 0.0) {
+        if (alien->vpn >= 360)
+            alien->vpn -= 360.0f;
+        if (alien->vpn < 0)
+            alien->vpn += 360.0f;
+        delta = atan2_deg(damp_loc.pos.y - alien->origin.y, damp_loc.pos.x - alien->origin.x) - alien->vpn;
+        if (delta < -180)
+            delta += 360.0f;
+        if (delta > 180)
+            delta -= 360.0f;
+        if (delta < -90)
+            delta += 180.0f;
+        if (delta > 90)
+            delta -= 180.0f;
+        if (delta > 15)
+            delta = 15.0f;
+        else if (delta < -15)
+            delta = -15.0f;
+        alien->pendulum.targetYaw = alien->vpn + delta;
+    }
+
+    step = g_frame_dt * 10.0f;
+    if (alien->vpn < alien->pendulum.targetYaw) {
+        alien->vpn += step;
+        if (alien->vpn > alien->pendulum.targetYaw)
+            alien->vpn = alien->pendulum.targetYaw;
+    } else if (alien->vpn > alien->pendulum.targetYaw) {
+        alien->vpn -= step;
+        if (alien->vpn < alien->pendulum.targetYaw)
+            alien->vpn = alien->pendulum.targetYaw;
+    }
+    alien->line[0][0] = alien->pos;
+    alien->line[0][1] = alien->origin;
+    alien->lineflags = 1;
+    alien->linecolour = 1;
+}
+
+/* UNRESOLVED: shape */
+void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
+{
+    arena_struct *arena;
+    badguy *debris;
+    chunk *head, *piece;
+    ssam *sample;
+    float dist, height, frame_height, dz;
+    int i, j;
+    Point3D velocity;
+
+    for (i = 0; i < 8; ++i) {
+        if (!alien->wounds[i]) continue;
+        CHUNK_ReleaseChunk(alien->wounds[i]);
+        alien->wounds[i] = 0;
+    }
+    if (alien->ambient) {
+        SOUND_StopDup(alien->ambient);
+        alien->ambient = 0;
+        alien->ambname = 0;
+    }
+    if (alien->action == 15)
+        commander_death_delay = 10;
+    if (alien->diesound && *alien->diesound != 0)
+        sample = sound_find(alien->diesound);
+    else
+        sample = traverse_sounds.explosion_sound;
+    sound_play_3d(0, sample, 0x10006, pos, 0, 0, 32767, 1.0f, 200.0f);
+
+    dist = distance3d(&damp_loc.pos, pos);
+    if (dist > 0) {
+        white_flash += 1000.0f / dist;
+        if (white_flash >= 150)
+            white_flash = 150;
+        else if (white_flash < 0)
+            white_flash = 0;
+    }
+
+    arena = alien->arena;
+    debris = alien->model->debris;
+    if (debris && debris->overlaid && !debris->objlist) {
+        debris = model_instance_create(debris);
+        if (debris) {
+            debris->debris = temporary_debris_models;
+            temporary_debris_models = debris;
+            debris->epad = 255;
+        }
+    }
+    head = (chunk *)&arena->chunk;
+    if (debris) {
+        for (i = 0; i < debris->numobjs; ++i) {
+            for (j = 0; j < alien->model->numobjs; ++j) {
+                if (strmatch(alien->model->objlist[j].oname, debris->objlist[i].oname))
+                    break;
+            }
+            if (j == alien->model->numobjs || !(alien->objhideflags & (1UL << j))) {
+                piece = CHUNK_GetNewChunk(head, 30);
+                if (piece)
+                    CHUNK_SetupDebris(piece, alien, &debris->objlist[i], debris->matlkup);
+            }
+        }
+        if (effects_detail) {
+            for (i = 0; i < 32; ++i) {
+                velocity.x = (rand() - 0x4000) * (1.0 / 16384) + alien->moved.x;
+                velocity.y = (rand() - 0x4000) * (1.0 / 16384) + alien->moved.y;
+                velocity.z = (rand() - 0x800) * (1.0 / 16384) + alien->moved.z;
+                if (!CHUNK_CreateSlime(alien->rmat, &velocity, head, rand() * 0.00005 + 5.0))
+                    break;
+            }
+        }
+    } else {
+        for (i = 0; i < 16; ++i) {
+            piece = CHUNK_GetNewChunk(head, 20);
+            if (piece)
+                CHUNK_Setup(piece, &alien->pos, 1.0f, 48, 16);
+        }
+    }
+
+    height = alien->bbox.max.z - alien->bbox.min.z;
+    destroy_alien_quiet(alien);
+    alien = get_free_alien(arena);
+    if (!alien)
+        return;
+
+    frame_height = enemies[0].objlist[0].bbox.max.z - enemies[0].objlist[0].bbox.min.z;
+    alien->model = enemies;
+    alien->atype = 0;
+    alien->pos = *pos;
+    alien->origin = *pos;
+    alien->arena = arena;
+    setup_alien_defaults(alien);
+    alien->vpn = yaw;
+    dist = dist2d(&VIEW.vrp, pos);
+    dz = VIEW.vrp.z + 5.0 - pos->z;
+    if (fabs(dist) > 5.0 || fabs(dz) > 8.0)
+        alien->vpnz = atan2_deg(dz, dist);
+    else
+        alien->vpnz = 0;
+    alien->iframeno = -1;
+    alien->frameno = -1;
+    alien->hitpts = 0;
+    alien->last_vpn = yaw;
+    alien->flags |= 0x20;
+    alien->scale = height / frame_height * 1.5;
+}
+
+void destroy_alien(alien_data *alien, Point3D *pos, float yaw)
+{
+    if (alien->death_command) {
+        alien->action = 0;
+        alien->hitpts = 0;
+        alien->pausetime = 0;
+        alien->flags |= 0x20;
+        alien->pauseloc = alien->cmdptr = alien->death_command;
+        alien->death_command = 0;
+        return;
+    }
+    destroy_alien0(alien, pos, yaw);
+}
+
+void destroy_alien1(alien_data *alien)
+{
+    Point3D pos = alien->pos;
+    float dx, dy;
+
+    pos.z += 3.0f;
+    dx = damp_loc.pos.x - pos.x;
+    dy = damp_loc.pos.y - pos.y;
+    destroy_alien(alien, &pos, atan2_deg(dy, dx));
+}
+
+void clear_commanders(alien_data *alien)
+{
+    int i;
+
+    for (i = 0; i < 400; ++i) {
+        if (aliens[i].commander == alien)
+            aliens[i].commander = 0;
+        if (aliens[i].gluealien == alien)
+            aliens[i].gluealien = 0;
+        if (aliens[i].buddy == alien)
+            aliens[i].buddy = 0;
+    }
+    if (damp_controlalien == alien) {
+        damp_controlalien = 0;
+        hurt_damp(50, 0);
+    }
+    if (touched_objects == alien)
+        touched_objects = 0;
+}
+/* UNRESOLVED: homes */
+void destroy_alien_quiet(alien_data *alien)
+{
+    int i;
+    alien_data *next;
+    arena_struct *arena;
+
+    for (i = 0; i < 8; ++i) {
+        if (!alien->wounds[i]) continue;
+        CHUNK_ReleaseChunk(alien->wounds[i]);
+        alien->wounds[i] = 0;
+    }
+    if (alien->ambient) {
+        SOUND_StopDup(alien->ambient);
+        alien->ambient = 0;
+        alien->ambname = 0;
+    }
+    if (alien == alternate_target)
+        alternate_target = 0;
+    if (alien->action == 15)
+        commander_death_delay = 10;
+    if (alien->model && alien->model != &enemies[0] && alien->model != &enemies[1])
+        free_enemy_clone(alien->model);
+
+    arena = alien->arena;
+    next = alien->next;
+    memset(alien, 0, sizeof(*alien));
+    alien->next = next;
+    alien->arena = arena;
+    clear_commanders(alien);
+}
+
+void destroy_alien_quiet_ds(alien_data *alien)
+{
+    if (!alien->death_command) {
+        destroy_alien_quiet(alien);
+        return;
+    }
+    alien->action = 0;
+    alien->hitpts = 0;
+    alien->flags |= 0x20;
+    alien->pausetime = 0;
+    alien->pauseloc = alien->cmdptr = alien->death_command;
+    alien->death_command = 0;
+    if (alien->arena->bounds[0].z - 200.0f > alien->pos.z) {
+        alien->pos.z = alien->arena->bounds[0].z - 150.0f;
+        alien->vel.z = 0;
+        alien->flags &= ~2UL;
+    }
+}
+
+byte *cmdtab_get_init(void)
+{
+    return command_table + 16;
+}
+
+byte *cmdtab_get_obtab(void)
+{
+    byte *table = command_table + 16;
+    int i, count;
+
+    count = *(int *)table;
+    table += sizeof(int);
+    for (i = 0; i < count; ++i)
+        table += *table + 1 + sizeof(long);
+    return table;
+}
+
+byte *cmdtab_get_setup(void)
+{
+    int *header = (int *)cmdtab_get_obtab();
+    int i, count = *header++;
+    byte *table = (byte *)header;
+    for (i = 0; i < count; ++i)
+        table += *table + 1 + sizeof(long);
+    return table;
+}
+
+byte *cmdtab_get_arena(void)
+{
+    int *header = (int *)cmdtab_get_setup();
+    int i, count = *header++;
+    byte *table = (byte *)header;
+    for (i = 0; i < count; ++i)
+        table += *table + 1 + sizeof(long);
+    return table;
+}
+
+void cmdtab_get_arena_info(char *name, char *background, char *song)
+{
+    byte *table, *entry;
+    int i, count;
+
+    table = cmdtab_get_arena();
+    entry = table + sizeof(int);
+    count = *(int *)table;
+    for (i = 0; i < count; ++i) {
+        if (strmatch(name, (char *)entry + 1)) {
+            unsigned long offset = *(unsigned long *)(entry + *entry + 1);
+            entry = command_table + offset;
+            strcpy(background, (char *)entry + 1);
+            entry += *entry + 1;
+            strcpy(song, (char *)entry + 1);
+            return;
+        }
+        entry += *entry + 1 + sizeof(long);
+    }
+    *background = *song = 0;
+}
+
+byte *cmdtab_get_arena_control(char *name)
+{
+    byte *table, *entry;
+    unsigned long offset;
+    int i, count;
+
+    table = cmdtab_get_arena();
+    entry = table + sizeof(int);
+    count = *(int *)table;
+    for (i = 0; i < count; ++i) {
+        if (strmatch(name, (char *)entry + 1)) {
+            byte *base = command_table;
+            offset = *(unsigned long *)(entry + *entry + 1);
+            entry = base + offset;
+            entry += *entry + 1;
+            offset = *(unsigned long *)(entry + *entry + 1);
+            if (!offset)
+                return 0;
+            return base + offset;
+        }
+        entry += *entry + 1 + sizeof(long);
+    }
+    return 0;
+}
+
+static char *toothSound = "DROP";
+static char *nukeSound = "NUKE";
+extern AlienAnim *healthIdle, *healthRun, *wmibAnim, *nukeAnim, *holoAnim, *thumperAnim;
+extern ssam *healthSound;
+extern int g_frame_ticks, damp_activepowerup, air_strike, teethInFlight;
+extern alien_data *decoy;
+int find_named_enemy(char *);
+alien_data *gen_alien(arena_struct *, float, float, float, int, int, byte *, int);
+float distance_sq(Point3D *, Point3D *);
+float TurnToAngle(float, float, float);
+void damage_area(Point3D *, int, float, int, alien_data *, int, int);
+chunk *CHUNK_CreateStreamer(arena_struct *, Point3D *);
+
+void trun_thumper(alien_data *);
+void trun_holodamp(alien_data *);
+void trun_seal(alien_data *);
+void trun_sbone(alien_data *);
+int Alien2AlienBBoxHit(alien_data *, int, int, alien_data **);
+void trun_twister(alien_data *);
+void trun_collectedpickup(alien_data *);
+void trun_ws_nuke(alien_data *);
+void trun_WMIB(alien_data *);
+int HideBonesTooth(alien_data *, int, Point3D *);
+
+#define PICKUP(a) ((a)->pickup)
+/* UNRESOLVED: same-size */
+void trun_pickup(alien_data *a)
+{
+    int model;
+    float dy, angle, dx;
+
+    if ((a->flags & 0x20002) == 2) {
+        if (a->status & 2) {
+            a->pos.z += 1.5;
+            a->flags |= 0x20000;
+            a->flooroff = 1.5;
+        } else if (a->vel.z < -15.0) {
+            a->vel.z = -15;
+            if (!PICKUP(a).chute) {
+                model = find_named_enemy("SW_CHUTE");
+                if (model > 0) {
+                    PICKUP(a).chute = gen_alien(a->arena, a->pos.x, a->pos.y, a->pos.z,
+                                                1, model, NULL, 0);
+                    if (PICKUP(a).chute) {
+                        PICKUP(a).chute->flags = 0x820;
+                        PICKUP(a).chute->gluePart = 0;
+                        PICKUP(a).chute->glueRef = 0;
+                        PICKUP(a).chute->gluealien = a;
+                        PICKUP(a).chute->action = 74;
+                        setup_alien_draw(PICKUP(a).chute);
+                    }
+                }
+            }
+        }
+        return;
+    }
+    if (PICKUP(a).chute && PICKUP(a).chute->scale > .2) {
+        PICKUP(a).chute->scale -= g_frame_dt;
+        if (PICKUP(a).chute->scale <= .2) {
+            destroy_alien_quiet(PICKUP(a).chute);
+            PICKUP(a).chute = NULL;
+        }
+    }
+    if (strmatch(a->model->ename, "SW_H150")) {
+        a->flooroff = 0;
+        if (PICKUP(a).chute)
+            return;
+        if (!(a->anim && a->animpause != -256)) {
+            int limit = 72 * g_frame_ticks;
+            if (rand() < limit) {
+                a->framespd = 30;
+                a->animpause = -1;
+                a->frameno = 0;
+                a->iframeno = -1;
+                a->anim = healthIdle;
+                a->flags &= ~8;
+                return;
+            }
+        }
+        if (a->anim == healthRun) {
+            sincos_deg(a->vpn, &dy, &dx);
+            a->push.x += dx * 40.0;
+            a->push.y += dy * 40.0;
+            dx = damp_loc.pos.x - a->pos.x;
+            dy = damp_loc.pos.y - a->pos.y;
+            angle = atan2_deg(dy, dx) + 180;
+            if (angle > 360.0)
+                angle -= 360.0;
+            a->vpn = TurnToAngle(angle, a->vpn, g_frame_dt * 270.0);
+            a->flags |= 2;
+            if (dx * dx + dy * dy > 1000.0) {
+                a->flags &= ~8;
+                a->frameno = 0;
+                a->iframeno = -1;
+                a->anim = healthIdle;
+            }
+        } else if (distance_sq(&damp_loc.pos, &a->pos) < 400.0) {
+            a->framespd = 30;
+            a->animpause = -1;
+            a->frameno = 0;
+            a->flags |= 8;
+            a->anim = healthRun;
+            a->iframeno = -1;
+            sound_play_2d_ex(healthSound, 0);
+        }
+    } else if (!strmatch(a->model->ename, "SW_SEAL") && !strmatch(a->model->ename, "SW_SBONE"))
+        a->vpn += g_frame_dt * 180.0;
+}
+
+
+void trun_thrownpickup(alien_data *a)
+{
+    float s;
+    alien_data *tooth;
+    int model, n, exclude, require;
+    Point3D pos;
+    alien_data *hit;
+    float c;
+    ssam *sample;
+
+    if (a->flags & 0x40000) {
+        trun_collectedpickup(a);
+        return;
+    }
+    if (a->flags & 0x4000) {
+        switch (PICKUP(a).kind) {
+        case 0x80:
+            if (!air_strike) {
+                if (!a->path) {
+                    destroy_alien_quiet(a);
+                    return;
+                }
+                n = (int)((a->pathidx - a->path->keys[2].time) * 10 * (1.0f / 30) + 5);
+                if (n > PICKUP(a).tooth && n < 10) {
+                    if (HideBonesTooth(a, PICKUP(a).tooth, &pos)) {
+                        model = find_named_enemy("X_TOOTH");
+                        if (model >= 0) {
+                            tooth = gen_alien(a->arena, pos.x, pos.y, pos.z, 1, model, NULL, 0);
+                            PICKUP(tooth).ticks = 900;
+                            tooth->ainertia = 0;
+                            tooth->scale = 1;
+                            PICKUP(tooth).kind = 5;
+                            tooth->vel.z = -5;
+                            tooth->flags |= 0x818a6;
+                            setup_alien_draw(tooth);
+                            tooth->ambname = toothSound;
+                            sample = sound_find(toothSound);
+                            tooth->ambient = sound_play_3d(&tooth->ambient, sample,
+                                                           0x2000e, &tooth->pos, &tooth->pos, NULL, 32767, 1, 50);
+                        }
+                    } else
+                        debug_error("Bones tooth not found");
+                    ++PICKUP(a).tooth;
+                }
+                damp_activepowerup = 1;
+                return;
+            }
+            if (!a->path || a->pathidx > (a->path->keys[2].time + a->path->keys[1].time) * .5) {
+                if (a->path) {
+                    a->vel.x = (a->pos.x - a->lastpos.x) * (1.0f / g_frame_dt);
+                    a->vel.y = (a->pos.y - a->lastpos.y) * (1.0f / g_frame_dt);
+                    a->vel.z = (a->pos.z - a->lastpos.z) * (1.0f / g_frame_dt);
+                    a->ainertia = 0;
+                    a->path = NULL;
+                    a->flags |= 6;
+                }
+                if (a->status & 3) {
+                    damage_area(&a->pos, 450, 80, 1, NULL, 6, -6);
+                    damage_area(&a->pos, 67, 80, 1, NULL, 1, -6);
+                    destroy_alien1(a);
+                    return;
+                }
+            }
+            damp_activepowerup = 1;
+            return;
+        case 2:
+            trun_WMIB(a);
+            damp_activepowerup = 1;
+            return;
+        case 4:
+            trun_thumper(a);
+            damp_activepowerup = 1;
+            return;
+        case 3:
+            trun_twister(a);
+            damp_activepowerup = 1;
+            return;
+        case 1:
+            trun_holodamp(a);
+            return;
+        case 7:
+            trun_ws_nuke(a);
+            return;
+        case 8:
+            trun_seal(a);
+            return;
+        case 9:
+            trun_sbone(a);
+            return;
+        }
+        return;
+    }
+
+    if (PICKUP(a).kind == 1)
+        decoy = a;
+    if (PICKUP(a).kind == 5) {
+        if (++teethInFlight >= 3)
+            damp_activepowerup = 1;
+    } else
+        damp_activepowerup = 1;
+    if (a->scale < 1.0) {
+        a->scale += g_frame_dt * 3;
+        if (a->scale > 1.0)
+            a->scale = 1;
+    }
+    if (PICKUP(a).kind == 0x81 && a->vpnz > -90.0) {
+        a->vpnz -= g_frame_dt * 45;
+        if (a->vpnz < -90.0)
+            a->vpnz = -90;
+    }
+    if (PICKUP(a).kind == 8)
+        a->tilt += g_frame_dt * 30;
+    if (PICKUP(a).kind != 4) {
+        require = 0x1000000;
+        exclude = 0x810;
+        if (PICKUP(a).kind == 5 || PICKUP(a).kind == 0x81) {
+            require = 0;
+            if (PICKUP(a).kind == 0x81)
+                exclude |= 0x20;
+        }
+        Alien2AlienBBoxHit(a, exclude, require, &hit);
+        if (PICKUP(a).kind == 7 && (a->status & 16)) {
+            a->vel.x = a->vel.y = 0;
+            a->status &= ~16;
+        }
+    }
+    PICKUP(a).ticks -= g_frame_ticks;
+    if ((a->status & 0x13) || PICKUP(a).ticks <= 0) {
+        if (PICKUP(a).kind == 4 && !(a->status & 2))
+            return;
+
+        a->flags |= 0x4000;
+        a->flags &= ~6;
+        a->status &= ~0x13;
+        a->vel.x = a->vel.y = a->vel.z = 0;
+        switch (PICKUP(a).kind) {
+        case 1:
+            PICKUP(a).ticks = 450;
+            sincos_deg(a->vpn, &s, &c);
+            a->vel.x = c * 5.0;
+            a->vel.y = s * 5.0;
+            a->ainertia = 0;
+            a->framespd = 30;
+            a->flags |= 6;
+            break;
+        case 2:
+            a->framespd = 30;
+            a->animpause = 0;
+            a->iframeno = -1;
+            a->frameno = 0;
+            a->anim = wmibAnim;
+            PICKUP(a).ticks = 600;
+            break;
+        case 4:
+            a->animpause = -1;
+            a->iframeno = -1;
+            a->frameno = 0;
+            a->framespd = 30;
+            a->anim = thumperAnim;
+            PICKUP(a).stage = 0;
+            PICKUP(a).ticks = 30;
+            trun_thumper(a);
+            break;
+        case 3:
+            CHUNK_CreateStreamer(a->arena, &a->pos);
+            PICKUP(a).ticks = 60;
+            PICKUP(a).stage = 45;
+            sound_play_2d_ex(traverse_sounds.twister_sound, 0);
+            break;
+        case 5:
+        case 0x81:
+            damage_area(&a->pos, 150, 40, 1, hit, 6, -7);
+            damage_area(&a->pos, 75, 40, 1, hit, 1, -7);
+            make_explosion(a->arena, &a->pos, 2);
+            destroy_alien_quiet(a);
+            break;
+        case 7:
+            model = find_named_enemy("SW_NUKE");
+            if (model == -1) {
+                destroy_alien_quiet(a);
+                return;
+            }
+            free_enemy_clone(a->model);
+            a->model = model_instance_create(&enemies[model]);
+            a->framespd = 30;
+            a->animpause = -1;
+            a->iframeno = -1;
+            a->frameno = 1;
+            PICKUP(a).ticks = 900;
+            a->anim = nukeAnim;
+            a->flags &= ~6;
+            if (white_flash < 255)
+                white_flash = 255;
+            sample = sound_find(nukeSound);
+            a->ambname = nukeSound;
+            a->ambient = sound_play_3d(&a->ambient, sample, 1, &a->pos, &a->pos, NULL, 32767, 1, 50);
+            break;
+        }
+    }
+}
+
+extern int mortar_frames[], damp_mat_loading;
+extern void *on_floor;
+extern float damp_hurtmeter, camera_shake;
+extern alien_data *interesting_bomb;
+extern ssam *nukeBlast;
+void DAMP_ShakeScreen(float);
+void stats_registeralienkill(alien_data *);
+AlienAnim *arena_find_animation(char *);
+int bbox_overlap(BoundBox *, BoundBox *);
+int hit_vec_bbox_2_noz(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *);
+
+void trun_thumper(alien_data *a)
+{
+    alien_data *other, *next;
+    Point3D center;
+    float dx, dy, angle;
+
+    if (!a->anim || a->animpause == -256) {
+        destroy_alien1(a);
+        return;
+    }
+    if (a->iframeno < mortar_frames[PICKUP(a).stage])
+        return;
+    if (++PICKUP(a).stage >= 4 && on_floor)
+        damp_hurtmeter = 5;
+    DAMP_ShakeScreen(5);
+    for (other = a->arena->alive_alien; other; other = next) {
+        next = other->next;
+        if (!other->alive || other == a || (other->flags & 0x1030))
+            continue;
+        if (other->model && (strmatch(other->model->ename, "XE") || strmatch(other->model->ename, "XF")))
+            continue;
+        if (other->status & 2)
+            other->vel.z += 5.0;
+        center.x = (other->bbox.min.x + other->bbox.max.x) * .5;
+        center.y = (other->bbox.min.y + other->bbox.max.y) * .5;
+        center.z = (other->bbox.min.z + other->bbox.max.z) * .5;
+        dx = center.x - damp_loc.pos.x;
+        dy = center.y - damp_loc.pos.y;
+        angle = atan2_deg(dy, dx);
+        if (other->hitpts < 65000)
+            other->hitpts -= 4;
+        other->hitPart = -1;
+        other->hitType = -3;
+        other->hitPitch = 0;
+        other->hitAngle = angle;
+        if (other->hitpts <= 0) {
+            stats_registeralienkill(other);
+            destroy_alien(other, &center, angle + 180);
+        }
+    }
+}
+
+void trun_holodamp(alien_data *a)
+{
+    decoy = a;
+    PICKUP(a).ticks -= g_frame_ticks;
+    if (!a->anim || a->animpause == -256) {
+        if (a->ambient) {
+            SOUND_StopDup(a->ambient);
+            a->ambient = NULL;
+            a->ambname = NULL;
+        }
+        a->ambname = "DUMMY";
+        a->ambient = sound_play_3d(&a->ambient, traverse_sounds.droid_sound, 0x2000e, &a->pos, &a->pos, NULL, 32767, 1, 50);
+        a->framespd = 30;
+        a->animpause = -1;
+        a->iframeno = -1;
+        a->anim = holoAnim;
+        a->frameno = 0;
+        a->flags |= 8;
+    }
+    Alien2AlienBBoxHit(a, 0x810, 0x1100000, NULL);
+    if (PICKUP(a).ticks <= 0) {
+        decoy = NULL;
+        destroy_alien1(a);
+    }
+}
+
+void trun_seal(alien_data *a)
+{
+    if (a->vars[16] & 1) {
+        a->scale = 1;
+        a->flags &= ~0x200000;
+    } else {
+        if (PICKUP(a).ticks <= 600)
+            a->flags |= 0x200000;
+        PICKUP(a).ticks -= g_frame_ticks;
+        if (PICKUP(a).ticks <= 0) {
+            a->scale *= .9;
+            if (a->scale < .1)
+                destroy_alien1(a);
+            return;
+        }
+    }
+    if (!a->anim && !(a->vars[16] & 2)) {
+        a->tilt = 0;
+        a->flags |= 6;
+        a->vars[16] |= 2;
+        a->anim = arena_find_animation("XMT_LAND");
+        a->framespd = 30;
+        a->animpause = -1;
+        a->iframeno = -1;
+        a->frameno = 0;
+        a->flags &= ~8;
+    }
+}
+
+void trun_sbone(alien_data *a)
+{
+    if (a->vars[16] & 1) {
+        a->scale = 1;
+        a->flags &= ~0x200000;
+    } else if (PICKUP(a).ticks <= 600)
+        a->flags |= 0x200000;
+    else
+        PICKUP(a).ticks -= g_frame_ticks;
+    if (!a->anim && !(a->vars[16] & 2)) {
+        a->vars[16] |= 2;
+        a->anim = arena_find_animation("XMT_LAND");
+        a->framespd = 30;
+        a->animpause = -1;
+        a->iframeno = -1;
+        a->frameno = 0;
+        a->flags &= ~8;
+    }
+}
+/* UNRESOLVED: same-size */
+int Alien2AlienBBoxHit(alien_data *a, int exclude, int require, alien_data **hit)
+{
+    alien_data *other;
+    arena_struct *arena;
+    Object *obj;
+    int i, j, contact, found = 0, count = 0;
+    Point3D entry, delta, exit;
+    BoundBox swept, expanded;
+
+    delta.x = a->pos.x - a->lastpos.x;
+    delta.y = a->pos.y - a->lastpos.y;
+    delta.z = a->pos.z - a->lastpos.z;
+    swept = a->bbox;
+    if (delta.x < 0.0) swept.min.x += delta.x;
+    else swept.max.x += delta.x;
+    if (delta.y < 0.0) swept.min.y += delta.y;
+    else swept.max.y += delta.y;
+    if (delta.z < 0.0) swept.min.z += delta.z;
+    else swept.max.z += delta.z;
+    for (i = 0; i < 2; ++i) {
+        if (!i)
+            arena = damp_arena;
+        else if (damp_arenashow && !damp_mat_loading)
+            arena = damp_arenashow;
+        else
+            break;
+        for (other = arena->alive_alien; other; other = other->next) {
+            if (other == a || !other->alive || !other->hitpts || (other->flags & exclude))
+                continue;
+            if (require && !(other->flags & require))
+                continue;
+            if (!bbox_overlap(&swept, &other->bbox))
+                continue;
+            obj = other->model->objlist;
+            for (j = 0; j < other->model->numobjs; ++j, ++obj) {
+                if (!bbox_overlap(&swept, &obj->tf_bbox))
+                    continue;
+                expanded.min.x = obj->tf_bbox.min.x - (a->bbox.max.x - a->bbox.min.x);
+                expanded.max.x = obj->tf_bbox.max.x + (a->bbox.max.x - a->bbox.min.x);
+                expanded.min.y = obj->tf_bbox.min.y - (a->bbox.max.y - a->bbox.min.y);
+                expanded.max.y = obj->tf_bbox.max.y + (a->bbox.max.y - a->bbox.min.y);
+                expanded.min.z = obj->tf_bbox.min.z - (a->bbox.max.z - a->bbox.min.z);
+                expanded.max.z = obj->tf_bbox.max.z + (a->bbox.max.z - a->bbox.min.z);
+                contact = hit_vec_bbox_2_noz(&a->lastpos, &a->pos, &expanded, &entry, &exit);
+                if (!contact)
+                    continue;
+                found = 1;
+                a->status |= 16;
+                if (hit)
+                    *hit = other;
+                if (contact == 2 || !count) {
+                    count = 0;
+                    a->pos = exit;
+                } else
+                    a->pos = entry;
+                if (contact != 2)
+                    ++count;
+                if (a->flags & 0x80000) {
+                    if (a->arena != other->arena)
+                        a->newarena = other->arena;
+                    else if (a->newarena)
+                        a->newarena = NULL;
+                }
+            }
+        }
+    }
+    return found;
+}
+
+
+void trun_twister(alien_data *a)
+{
+    chunk *stream;
+    a->vpn += g_frame_dt * 360.0;
+    PICKUP(a).ticks -= g_frame_ticks;
+    if (PICKUP(a).ticks < PICKUP(a).stage) {
+        PICKUP(a).stage -= 15;
+        stream = CHUNK_CreateStreamer(a->arena, &a->pos);
+        if (stream)
+            stream->dmat[4] = a->vpn;
+    }
+    if (PICKUP(a).ticks <= 0)
+        destroy_alien1(a);
+}
+
+void trun_collectedpickup(alien_data *a)
+{
+    a->vpn -= g_frame_dt * 360;
+    if (PICKUP(a).ticks < 15)
+        a->scale = PICKUP(a).ticks * (1.0f / 15);
+    else
+        a->scale = 1;
+    a->pos.x = a->origin.x + (damp_loc.pos.x - a->origin.x) * (1.0 - a->scale);
+    a->pos.y = a->origin.y + (damp_loc.pos.y - a->origin.y) * (1.0 - a->scale);
+    a->pos.z = a->origin.z + (damp_loc.pos.z + 3 - a->origin.z) * (1.0 - a->scale);
+    PICKUP(a).ticks -= g_frame_ticks;
+    if (PICKUP(a).ticks <= 0)
+        destroy_alien_quiet(a);
+}
+/* UNRESOLVED: same-size */
+void trun_ws_nuke(alien_data *a)
+{
+    int i, flash;
+    alien_data *other;
+    arena_struct *arena;
+    chunk *piece;
+
+    if (!a->anim || a->animpause == -256) {
+        for (i = 0; i < 2; ++i) {
+            if (!i)
+                arena = damp_arena;
+            else if (damp_arenashow && !damp_mat_loading)
+                arena = damp_arenashow;
+            else
+                break;
+            for (other = arena->alive_alien; other; other = other->next) {
+                if ((other->flags & 0x100000) && distance_sq(&a->pos, &other->pos) < 2500) {
+                    other->door.flags &= 31;
+                    other->door.flags |= 128;
+                }
+            }
+        }
+        damage_area(&a->pos, 200, 60, 1, NULL, 6, -8);
+        damage_area(&a->pos, 19, 60, 1, NULL, 1, -8);
+        for (i = 0; i < 16; ++i) {
+            piece = CHUNK_GetNewChunk((chunk *)&a->arena->chunk, 20);
+            if (piece)
+                CHUNK_Setup(piece, &a->pos, 1, 48, 16);
+        }
+        sound_play_3d(NULL, nukeBlast, 0x10006, &a->pos, NULL, NULL, 32767, 1, 200);
+        destroy_alien_quiet(a);
+    } else {
+        if (camera_shake < 3.0)
+            camera_shake = 3;
+        if (a->frameno > 70) {
+            flash = (int)((a->frameno - 70) * 255 / (a->anim->nframes - 70));
+            if (flash > white_flash)
+                white_flash = flash;
+        }
+    }
+}
+
+void trun_WMIB(alien_data *a)
+{
+    interesting_bomb = a;
+    if (a->animpause == 0) {
+        a->vpn += g_frame_dt * 235;
+        PICKUP(a).ticks -= g_frame_ticks;
+        if (PICKUP(a).ticks <= 0)
+            a->animpause = -1;
+    } else if (!a->anim || a->animpause == -256) {
+        damage_area(&a->pos, 450, 80, 1, NULL, 6, -9);
+        damage_area(&a->pos, 67, 80, 1, NULL, 1, -9);
+        make_explosion(a->arena, &a->pos, 3);
+        destroy_alien_quiet(a);
+        interesting_bomb = NULL;
+    }
+}
+
+void activate_wmib(void)
+{
+    if (interesting_bomb && interesting_bomb->animpause >= 0)
+        interesting_bomb->animpause = -1;
+}
+
+void MakeBBox(BoundBox *box, Point3D *verts, int count)
+{
+    float *p = (float *)verts;
+    float minx, minz, miny, maxz, maxy, maxx;
+    float x, z, y;
+    if (!count)
+        return;
+    minx = maxx = *p++;
+    miny = maxy = *p++;
+    minz = maxz = *p++;
+    while (--count) {
+        x = *p++;
+        if (x > maxx) maxx = x;
+        else if (x < minx) minx = x;
+        y = *p++;
+        if (y > maxy) maxy = y;
+        else if (y < miny) miny = y;
+        z = *p++;
+        if (z > maxz) maxz = z;
+        else if (z < minz) minz = z;
+    }
+    box->min.x = minx;
+    box->min.y = miny;
+    box->min.z = minz;
+    box->max.x = maxx;
+    box->max.y = maxy;
+    box->max.z = maxz;
+}
+/* UNRESOLVED: shape */
+void CalculateObjectTFBBOX(BoundBox *box, Object *obj, float *matrix)
+{
+    Point3D corner, points[8];
+    float x, y, z, *p;
+
+    corner.x = obj->bbox.min.x;
+    corner.y = obj->bbox.max.y;
+    corner.z = obj->bbox.min.z;
+    transformPoint(matrix, &corner, &points[7]);
+    corner.y = obj->bbox.min.y;
+    transformPoint(matrix, &corner, &points[0]);
+    corner.x = obj->bbox.max.x;
+    transformPoint(matrix, &corner, &points[1]);
+    corner.y = obj->bbox.max.y;
+    transformPoint(matrix, &corner, &points[2]);
+    corner.z = obj->bbox.max.z;
+    transformPoint(matrix, &corner, &points[3]);
+    corner.x = obj->bbox.min.x;
+    transformPoint(matrix, &corner, &points[4]);
+    corner.y = obj->bbox.min.y;
+    transformPoint(matrix, &corner, &points[5]);
+    corner.x = obj->bbox.max.x;
+    transformPoint(matrix, &corner, &points[6]);
+    MakeBBox(&obj->tf_bbox, points, 8);
+
+    p = (float *)&obj->tf_bbox;
+    x = *p++;
+    if (x > box->max.x) box->max.x = x;
+    if (x < box->min.x) box->min.x = x;
+    y = *p++;
+    if (y > box->max.y) box->max.y = y;
+    if (y < box->min.y) box->min.y = y;
+    z = *p++;
+    if (z > box->max.z) box->max.z = z;
+    if (z < box->min.z) box->min.z = z;
+    x = *p++;
+    if (x > box->max.x) box->max.x = x;
+    if (x < box->min.x) box->min.x = x;
+    y = *p++;
+    if (y > box->max.y) box->max.y = y;
+    if (y < box->min.y) box->min.y = y;
+    z = *p++;
+    if (z > box->max.z) box->max.z = z;
+    if (z < box->min.z) box->min.z = z;
+}
+
+void suspend_alien(alien_data *a)
+{
+    if (a == alternate_target)
+        alternate_target = NULL;
+    if (a->flags & 0x5000) {
+        if ((a->flags & 0x1000) && PICKUP(a).kind == 1)
+            decoy = NULL;
+        if ((a->flags & 0x1000) && PICKUP(a).kind == 2)
+            interesting_bomb = NULL;
+        destroy_alien_quiet(a);
+        return;
+    }
+    if (a->ambient) {
+        SOUND_StopDup(a->ambient);
+        a->ambient = NULL;
+    }
+    if (a->model && a->model != &enemies[0] && a->model != &enemies[1]) {
+        free_enemy_clone(a->model);
+        a->model = NULL;
+        a->iframeno = -1;
+        if (a->anim && a->animpause == -256)
+            a->animpause = -1;
+    }
+}
+
+badguy *make_blit_enemy_clone(char *, float, float, float);
+
+void resume_alien(alien_data *a)
+{
+    int type, frame;
+    unsigned flags;
+    ssam *sample;
+    if (!a->model) {
+        type = a->atype;
+        if (!type)
+            a->model = &enemies[type];
+        else if (type == 0xffff)
+            a->model = make_blit_enemy_clone(a->blit.name, a->blit.width,
+                                             a->blit.reserved_scale, a->blit.height);
+        else {
+            a->model = model_instance_create(&enemies[type]);
+            if (a->anim) {
+                a->iframeno = -1;
+                flags = a->flags;
+                a->flags |= 0x80000000;
+                frame = (int)(a->frameno + 1);
+                a->frameno = -1;
+                animate_alien_model(a, frame, a->anim);
+                a->flags = flags;
+            }
+        }
+    }
+    if (!a->ambient && a->ambname && *a->ambname) {
+        sample = sound_find(a->ambname);
+        a->ambient = sound_play_3d(&a->ambient, sample, 0x2000e,
+                                   &a->pos, &a->pos, NULL, 32767, 1, 50);
+    }
+}
+
+#include "derivs.h"
+#include "bsp.h"
+
+extern Point3D strikeTarget, strikeCylinder;
+extern PathData strikePath;
+void airstrike_anim(int);
+int cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
+                 Triangle *, Point3D *, float, Plane3D **,
+                 void (*)(Plane3D *, Triangle *, Point3D *, int));
+
+#define KEY_POS(k) (*(Point3D *)(k).pos)
+
+alien_data *GenerateBonesAirstrike(void)
+{
+    arena_struct *arena = damp_arena;
+    float dx;
+    alien_data *a;
+    PathData *path;
+    Point3D delta, step;
+    /* Group the approach points to keep their adjacent frame slots. */
+    struct { Point3D start, collision; } approach;
+    float dy;
+    PosKey key[5];
+    int model, i;
+
+    /* The decimal reciprocals of 7 and 150 preserve the PC double constants. */
+    airstrike_anim(0);
+    sincos_deg(damp_vpn, &dy, &dx);
+    dx = -dx * 50.0;
+    dy = -dy * 50.0;
+    approach.start.x = damp_loc.pos.x + dx;
+    approach.start.y = damp_loc.pos.y + dy;
+    approach.start.z = arena->bounds[1].z + 30.0;
+    model = find_named_enemy("X_STRIKE");
+    if (model < 0)
+        return NULL;
+    a = gen_alien(arena, approach.start.x, approach.start.y, approach.start.z, 1, model, NULL, 0);
+    a->flags = 0x85e20;
+    a->hitpts = 65000;
+    a->vpn = damp_vpn;
+    a->homein = strikeTarget;
+    a->homein.z += 32.0;
+    path = &strikePath;
+    KEY_POS(key[0]) = KEY_POS(key[1]) = approach.start;
+    KEY_POS(key[2]) = a->homein;
+    if (air_strike) {
+        key[4].pos[0] = 2 * key[2].pos[0] - key[0].pos[0];
+        key[4].pos[1] = 2 * key[2].pos[1] - key[0].pos[1];
+        key[4].pos[2] = 2 * key[2].pos[2] - key[0].pos[2];
+        key[3].pos[0] = (key[2].pos[0] + key[4].pos[0]) * .5;
+        key[3].pos[1] = (key[2].pos[1] + key[4].pos[1]) * .5;
+        key[3].pos[2] = (key[2].pos[2] + key[4].pos[2]) * .5;
+    } else {
+        key[4].pos[0] = key[2].pos[0];
+        key[4].pos[1] = key[2].pos[1];
+        key[4].pos[2] = key[0].pos[2];
+        key[4].pos[0] = key[2].pos[0] * 2.0 - approach.start.x;
+        key[4].pos[1] = key[2].pos[1] * 2.0 - approach.start.y;
+        KEY_POS(key[3]) = KEY_POS(key[4]);
+    }
+
+    step.x = (key[2].pos[0] - key[0].pos[0]) * .09;
+    step.y = (key[2].pos[1] - key[0].pos[1]) * .09;
+    for (i = 0; i < 10; ++i) {
+        key[1].pos[0] += step.x;
+        key[1].pos[1] += step.y;
+        if (cyl_bsp_coll(&KEY_POS(key[2]), &KEY_POS(key[1]), &strikeCylinder, &approach.collision, 0,
+                         damp_arena->nodes, damp_arena->tris, damp_arena->verts, 0, NULL, NULL))
+            continue;
+        if (!damp_arenashow || damp_mat_loading)
+            break;
+        if (cyl_bsp_coll(&KEY_POS(key[2]), &KEY_POS(key[1]), &strikeCylinder, &approach.collision, 0,
+                          damp_arenashow->nodes, damp_arenashow->tris, damp_arenashow->verts, 0, NULL, NULL))
+            continue;
+        break;
+    }
+    if (!air_strike) {
+        if (i > 7)
+            key[2].pos[2] += (key[0].pos[2] - key[2].pos[2]) * (i - 4) * (0.14285714285714285);
+        step.x = (key[2].pos[0] - key[4].pos[0]) * .1;
+        step.y = (key[2].pos[1] - key[4].pos[1]) * .1;
+        for (i = 0; i < 10; ++i) {
+            key[3].pos[0] += step.x;
+            key[3].pos[1] += step.y;
+            if (cyl_bsp_coll(&KEY_POS(key[2]), &KEY_POS(key[3]), &strikeCylinder, &approach.collision, 0,
+                             damp_arena->nodes, damp_arena->tris, damp_arena->verts, 0, NULL, NULL))
+                continue;
+            if (!damp_arenashow || damp_mat_loading)
+                break;
+            if (cyl_bsp_coll(&KEY_POS(key[2]), &KEY_POS(key[3]), &strikeCylinder, &approach.collision, 0,
+                              damp_arenashow->nodes, damp_arenashow->tris, damp_arenashow->verts, 0, NULL, NULL))
+                continue;
+            break;
+        }
+        if (i > 7)
+            key[2].pos[2] += (key[0].pos[2] - key[2].pos[2]) * (i - 4) * (0.14285714285714285);
+    }
+    key[0].frame = 0;
+    key[0].tens = 1;
+    key[0].cont = .5;
+    key[0].bias = .5;
+    for (i = 0; i < 4; ++i) {
+        delta.x = key[i].pos[0] - key[i + 1].pos[0];
+        delta.y = key[i].pos[1] - key[i + 1].pos[1];
+        delta.z = key[i].pos[2] - key[i + 1].pos[2];
+        key[i + 1].frame = key[i].frame +
+            (int)(sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 30.0 * (0.006666666666666666));
+        key[i + 1].tens = 1;
+        key[i + 1].cont = .5;
+        key[i + 1].bias = .5;
+    }
+    CompAllDerivsOpen(5, key);
+    path->nkeys = 5;
+    for (i = 0; i < 5; ++i) {
+        path->keys[i].time = key[i].frame;
+        path->keys[i].pos.x = key[i].pos[0];
+        path->keys[i].pos.y = key[i].pos[1];
+        path->keys[i].pos.z = key[i].pos[2];
+        path->keys[i].incoming.x = key[i].ds[0];
+        path->keys[i].incoming.y = key[i].ds[1];
+        path->keys[i].incoming.z = key[i].ds[2];
+        path->keys[i].outgoing.x = key[i].dd[0];
+        path->keys[i].outgoing.y = key[i].dd[1];
+        path->keys[i].outgoing.z = key[i].dd[2];
+    }
+    a->pathoff.x = a->pathoff.y = a->pathoff.z = 0;
+    a->pathpause = -1;
+    a->pathidx = 1;
+    a->pathspd = 1;
+    PICKUP(a).kind = 0x80;
+    a->path = path;
+    return a;
+}
+
+int HideBonesTooth(alien_data *a, int tooth, Point3D *center)
+{
+    char name[12];
+    Object *obj;
+    int i;
+    sprintf(name, "BOMB_%d", tooth);
+    for (i = 0; i < a->model->numobjs; ++i) {
+        if (strmatch(name, a->model->objlist[i].oname)) {
+            a->objhideflags |= 1UL << i;
+            if (center) {
+                obj = &a->model->objlist[i];
+                center->x = (obj->tf_bbox.min.x + obj->tf_bbox.max.x) * .5;
+                center->y = (obj->tf_bbox.min.y + obj->tf_bbox.max.y) * .5;
+                center->z = (obj->tf_bbox.min.z + obj->tf_bbox.max.z) * .5;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int Alien_CheckTouchDamage(alien_data *, byte, int, int);
+
+void handle_cow_alien(alien_data *a)
+{
+    Point3D target;
+    int touched;
+    if (!(a->flags & 32)) {
+        touched = Alien_CheckTouchDamage(a, 2, 1000, 0);
+        touched |= Alien_CheckTouchDamage(a, 1, 10, 0);
+        if (touched)
+            a->flags |= 32;
+        if (!(a->status & 2)) {
+            target = *a->cow.target;
+            if (a->pos.x < target.x) {
+                a->pos.x += g_frame_dt * 50;
+                if (a->pos.x > target.x) a->pos.x = target.x;
+            }
+            if (a->pos.x > target.x) {
+                a->pos.x -= g_frame_dt * 50;
+                if (a->pos.x < target.x) a->pos.x = target.x;
+            }
+            if (a->pos.y < target.y) {
+                a->pos.y += g_frame_dt * 50;
+                if (a->pos.y > target.y) a->pos.y = target.y;
+            }
+            if (a->pos.y > target.y) {
+                a->pos.y -= g_frame_dt * 50;
+                if (a->pos.y < target.y) a->pos.y = target.y;
+            }
+        }
+    }
+    if (a->status & 2) {
+        a->cow.delay -= g_frame_dt;
+        a->flags |= 32;
+        if (a->cow.delay < 0)
+            destroy_alien1(a);
+    }
+}

@@ -7,7 +7,7 @@
 struct Vertex { float position[3], x, y, z; };
 #pragma pack()
 struct Batch;
-extern struct Batch test_batch;
+extern struct Batch main_batch;
 void begin_scene(void);
 void end_scene(void);
 void begin_batch(struct Batch *);

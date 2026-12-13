@@ -1,35 +1,36 @@
 /* Inferred path share/xform3d.c from the TU map. No retail source path in this range. */
 #include "xform3d.h"
+#include "mac_names.h"
 
-/* UNRESOLVED: object references unproved */
+
 void project_divide(Point3D2D *pt)
 {
     pt->sx = (pt->x + pt->z) / pt->z * 299.95 + 0.05;
     pt->sy = (pt->y + pt->z) / pt->z * 180.4 + 0.05;
 }
 
-/* UNRESOLVED: object references unproved */
+
 static void project_center(Point3D2D *pt)
 {
     pt->sx = (pt->x + pt->z) / pt->z * 191.95 + 108 + 0.05;
     pt->sy = (pt->y + pt->z) / pt->z * 139.95 + 80 + 0.05;
 }
 
-/* UNRESOLVED: object references unproved */
+
 static void project_left(Point3D2D *pt)
 {
     pt->sx = (pt->x + pt->z) / pt->z * 69.95 + 72 + 0.05;
     pt->sy = (pt->y + pt->z) / pt->z * 34.95 + 10 + 0.05;
 }
 
-/* UNRESOLVED: object references unproved */
+
 static void project_middle(Point3D2D *pt)
 {
     pt->sx = (pt->x + pt->z) / pt->z * 69.95 + 228 + 0.05;
     pt->sy = (pt->y + pt->z) / pt->z * 34.95 + 0.05;
 }
 
-/* UNRESOLVED: object references unproved */
+
 static void project_right(Point3D2D *pt)
 {
     pt->sx = (pt->x + pt->z) / pt->z * 69.95 + 384 + 0.05;
@@ -38,8 +39,8 @@ static void project_right(Point3D2D *pt)
 
 void (*projection)(Point3D2D *) = project_divide;
 
-/* UNRESOLVED: object references unproved */
-void set_projection(int mode)
+/* UNRESOLVED: unproved relocation targets */
+void xform_set_scr(int mode)
 {
     if (mode == 1)
         projection = project_center;
@@ -74,7 +75,7 @@ void matmult(float *a, float *b, float *c)
 
 /* The affine kernel here also occurs inside project_point. Both C
  * reconstructions and the rotation-only kernel still differ in x87 scheduling. */
-/* UNRESOLVED: extent 96 != 100 */
+/* UNRESOLVED: shape */
 void transformPoint(float *mat, Point3D *pnt, Point3D *out)
 {
     float x, y, z;
@@ -96,7 +97,7 @@ void transformPoint(float *mat, Point3D *pnt, Point3D *out)
     out->z = z + mat[11];
 }
 
-/* UNRESOLVED: code generation differs */
+/* UNRESOLVED: same-size */
 void mat3_mul_vec(float *mat, Point3D *pnt, Point3D *out)
 {
     float x, y, z;
@@ -242,7 +243,7 @@ void make_rform_deg_xy(float angx, float angy, float *mat)
     *mat++ = cx * cy;
 }
 
-/* UNRESOLVED: extent 236 != 248 */
+/* UNRESOLVED: shape */
 void project_point(float *mat, Point3D *pnt, Point3D2D *out)
 {
     float x, y, z;
@@ -284,7 +285,7 @@ void project_point(float *mat, Point3D *pnt, Point3D2D *out)
         projection(out);
 }
 
-/* UNRESOLVED: object references unproved */
+/* UNRESOLVED: unproved relocation targets */
 void xform_pt3D2D(Point3D2D *pt)
 {
     if (pt->z == 0)

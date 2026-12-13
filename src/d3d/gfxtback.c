@@ -1,0 +1,214 @@
+/* Inferred path d3d/gfxtback.c from the PC function group. */
+#include "render_texture.h"
+#include <string.h>
+
+extern int backdrop_surface_count;
+extern int screen_green_mask;
+extern RenderSurface *back_buffer;
+extern int screen_origin_x, screen_origin_y;
+extern int sky_mode;
+extern float sky_heading, sky_pitch;
+extern int g_sky_offset, g_sky_horizon_row;
+extern int g_sky_top_color, g_sky_bottom_color;
+extern int sky_left, sky_top, sky_pitch_pixels;
+
+extern RenderSurface *backdrop_surfaces[3];
+extern SurfaceDesc backdrop_desc[3];
+/* UNRESOLVED: same-size */
+void backdrop_setup(void)
+{
+    unsigned short colors[256];
+    SurfaceDesc locked;
+    int i = 0;
+    int width;
+    long result;
+    byte *src;
+    unsigned short *dest;
+
+    if (screen_green_mask == 0x3e0)
+        palette_555(colors, 0, 256, texture_palette);
+    else
+        palette_565(colors, 0, 256, texture_palette);
+    memset(&locked, 0, sizeof(locked));
+    locked.size = sizeof(locked);
+    backdrop_surfaces[0] = backdrop_surfaces[1] = backdrop_surfaces[2] = NULL;
+    backdrop_surface_count = 0;
+    width = g_sky_wrap_width;
+    while (width) {
+        unsigned x, y;
+        memset(&backdrop_desc[i], 0, sizeof(backdrop_desc[i]));
+        backdrop_desc[i].size = sizeof(backdrop_desc[i]);
+        backdrop_desc[i].flags = 7;
+        if (width > 640)
+            backdrop_desc[i].width = 640;
+        else
+            backdrop_desc[i].width = width;
+        width -= backdrop_desc[i].width;
+        backdrop_desc[i].caps = 0x800;
+        backdrop_desc[i].height = g_sky_height;
+        result = direct_draw->methods->CreateSurface(direct_draw, &backdrop_desc[i],
+            &backdrop_surfaces[i], NULL);
+        if (result) {
+            debug_error("Error making bg surfaces");
+            goto failed;
+        }
+        result = backdrop_surfaces[i]->methods->Lock(backdrop_surfaces[i], NULL, &locked, 1, NULL);
+        if (result)
+            goto failed;
+        dest = locked.pixels;
+        src = g_sky_pixels + i * 640;
+        for (y = 0; y < locked.height; ++y) {
+            for (x = 0; x < locked.width; ++x)
+                *dest++ = colors[*src++];
+            src += g_sky_wrap_width + 4 - locked.width;
+            dest += (locked.pitch >> 1) - locked.width;
+        }
+        backdrop_surfaces[i]->methods->Unlock(backdrop_surfaces[i], locked.pixels);
+        ++backdrop_surface_count;
+        ++i;
+    }
+    return;
+
+failed:
+    debug_error(ddraw_error(result));
+}
+
+void backdrop_release(void)
+{
+    int i;
+    for (i = 0; i < 3; ++i) {
+        if (backdrop_surfaces[i]) {
+            backdrop_surfaces[i]->methods->Release(backdrop_surfaces[i]);
+            backdrop_surfaces[i] = NULL;
+        }
+    }
+}
+
+void refresh_display(void)
+{
+    if (backdrop_surfaces[0]) {
+        backdrop_release();
+        backdrop_setup();
+    }
+}
+/* UNRESOLVED: same-size */
+void sky_draw(POINT *origin, const POINT *size)
+{
+    float heading;
+    int remaining;
+    int piece;
+    long result;
+    POINT dest_origin = { 0, 0 };
+    BlitEffects fill;
+    BlitEffects black;
+    RECT source;
+    RECT dest;
+    RECT black_rect;
+
+    heading = sky_heading;
+    if (!origin)
+        origin = &dest_origin;
+    dest_origin.x = origin->x + screen_origin_x;
+    dest_origin.y = origin->y + screen_origin_y;
+    origin = &dest_origin;
+
+    if (heading < 0.0)
+        heading += 360.0;
+    sky_left = ((int)(heading * 5.0f) + g_sky_offset) % g_sky_wrap_width;
+    sky_left -= size->x >> 1;
+    if (sky_left < 0)
+        sky_left += g_sky_wrap_width;
+    sky_pitch_pixels = (int)(g_sky_height * sky_pitch);
+    sky_top = sky_pitch_pixels + g_sky_horizon_row - (size->y >> 1);
+
+    if (sky_mode == 0) {
+        remaining = size->x;
+        memset(&fill, 0, sizeof(fill));
+        fill.size = sizeof(fill);
+        if (sky_top < 0) {
+            dest.left = origin->x;
+            dest.right = origin->x + size->x;
+            dest.top = origin->y;
+            dest.bottom = origin->y - sky_top;
+            if (origin->y + size->y <= dest.bottom) {
+                dest.bottom = origin->y + size->y;
+                remaining = 0;
+            }
+            fill.fill = palette_remap[g_sky_top_color & 255];
+            back_buffer->methods->Blt(back_buffer, &dest, NULL, NULL, 0x01000400, &fill);
+            if (!remaining)
+                return;
+        }
+        if (sky_top + size->y > g_sky_height) {
+            dest.left = origin->x;
+            dest.right = origin->x + size->x;
+            dest.top = origin->y + g_sky_height - sky_top;
+            if (dest.top <= origin->y) {
+                dest.top = origin->y;
+                remaining = 0;
+            }
+            dest.bottom = origin->y + size->y;
+            fill.fill = palette_remap[g_sky_bottom_color & 255];
+            back_buffer->methods->Blt(back_buffer, &dest, NULL, NULL, 0x01000400, &fill);
+            if (!remaining)
+                return;
+        }
+        if (!backdrop_surface_count)
+            return;
+        piece = 0;
+        dest.left = origin->x;
+        if (sky_top < 0)
+            dest.top = origin->y - sky_top;
+        else
+            dest.top = origin->y;
+        source.left = sky_left;
+        if (sky_top > 0)
+            source.top = sky_top;
+        else
+            source.top = 0;
+        source.bottom = g_sky_height;
+        dest.bottom = dest.top + source.bottom - source.top;
+        if (origin->y + size->y < dest.bottom) {
+            source.bottom -= dest.bottom - (origin->y + size->y);
+            dest.bottom = origin->y + size->y;
+        }
+        while (remaining) {
+            while ((unsigned)source.left >= backdrop_desc[piece].width) {
+                source.left -= backdrop_desc[piece].width;
+                if (++piece >= backdrop_surface_count)
+                    piece = 0;
+            }
+            source.right = backdrop_desc[piece].width;
+            remaining -= source.right - source.left;
+            if (remaining < 0) {
+                source.right += remaining;
+                remaining = 0;
+            }
+            dest.right = dest.left + source.right - source.left;
+            result = back_buffer->methods->Blt(back_buffer, &dest, backdrop_surfaces[piece],
+                &source, 0x01000000, NULL);
+            if (result) {
+                debug_error("Error blitting backdrop");
+                debug_error(ddraw_error(result));
+                return;
+            }
+            dest.left = dest.right;
+            source.left = source.right;
+        }
+    } else if (sky_mode == 1) {
+        memset(&black, 0, sizeof(black));
+        black.size = sizeof(black);
+        black.fill = 0;
+        if (origin) {
+            black_rect.left = origin->x;
+            black_rect.top = origin->y;
+            black_rect.right = origin->x + size->x;
+            black_rect.bottom = origin->y + size->y;
+        } else {
+            black_rect.left = black_rect.top = 0;
+            black_rect.right = size->x;
+            black_rect.bottom = size->y;
+        }
+        back_buffer->methods->Blt(back_buffer, &black_rect, NULL, NULL, 0x01000400, &black);
+    }
+}

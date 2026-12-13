@@ -12,7 +12,7 @@ extern unsigned char *first_intro, *second_intro, *movie_buffer;
 extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
 #include "flic.h"
 #include "archive.h"
-
+#include "mac_names.h"
 
 
 
@@ -35,7 +35,7 @@ extern int function_keys[], skip_key;
 
 
 
-void load_movie(char *);
+void options_openflic(char *);
 
 
 
@@ -50,19 +50,15 @@ void load_movie(char *);
 
 
 
-
-
-
-
-void free_slide(void);
+void free_gif_pict(void);
 void intro_playmate(void);
-void intro_pair(void);
-void intro_single(void);
+void options_runintro2(void);
+void options_runintro1(void);
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
-void start_song(void)
+/* 00426050 */
+void options_start_sound(void)
 {
     unsigned char *data;
     if (!song) {
@@ -83,10 +79,10 @@ void stop_song(void)
     }
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void options_background(void)
+/* 004260e4 */
+void options_setup_display(void)
 {
-    load_movie("MISC\\FLIC\\MDK12.FLC");
+    options_openflic("MISC\\FLIC\\MDK12.FLC");
     if (!movie_buffer && !option_image) {
         get_resource("MDKOPT", &option_image);
         option_pixels = option_image + 772;
@@ -95,8 +91,8 @@ void options_background(void)
         setPalette(option_image);
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void load_archive(void)
+/* 0042614c */
+void options_init_binfile(void)
 {
     if (!archive_open) {
         archive_open = 1;
@@ -105,8 +101,8 @@ void load_archive(void)
     }
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void init_options(int intro)
+/* 0042618c */
+void options_init(int intro)
 {
     char path[256];
     game_state = 0;
@@ -122,8 +118,8 @@ void init_options(int intro)
         front_row = 1;
     }
     if (slide_index > 0) slide_index = 0;
-    load_archive();
-    start_song();
+    options_init_binfile();
+    options_start_sound();
     if (intro) {
         playing_intro = 1;
         get_resource("INTRO1A", &first_intro);
@@ -133,12 +129,12 @@ void init_options(int intro)
             second_intro = NULL;
         intro_active = 1;
     } else {
-        options_background();
+        options_setup_display();
     }
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void load_movie(char *path)
+/* 004262a8 */
+void options_openflic(char *path)
 {
     if (FLIC_Open(path, &movie, 0, 2) >= 0) {
         get_resource("MDKOPT", &movie_buffer);
@@ -150,8 +146,8 @@ void load_movie(char *path)
     }
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void preload_movie(char *path)
+/* 00426310 */
+void options_openflic_nodisplay(char *path)
 {
     FILE *f;
     unsigned char *data, *p;
@@ -209,7 +205,7 @@ void end_options(void)
         second_intro = NULL;
         archive_open = 0;
     }
-    free_slide();
+    free_gif_pict();
     if (movie_buffer) {
         close_movie(&movie);
         reset_movie();
@@ -241,7 +237,7 @@ extern float slide_time, intro_time;
 float measure_speed(void);
 
 
-void play_intro(void);
+void options_runintro(void);
 void next_slide(void);
 void check_level_keys(void);
 
@@ -268,8 +264,8 @@ void front_label(int, int, int, char *);
 
 #define RESET_SLIDE() do { slide_time = 0; if (slide_index == 1) slide_time = 999; } while (0)
 
-/* UNRESOLVED: HIGHLOW mismatch */
-void front_menu(void)
+/* 004265c0 */
+/* UNRESOLVED: same-size */ void options_action(void)
 {
     char path[256];
     char *resume, *start, *load, *options, *quit;
@@ -283,11 +279,11 @@ void front_menu(void)
             return;
         }
         check_speed = 0;
-        start_song();
+        options_start_sound();
     }
     SOUND_Process(0);
     if (playing_intro) {
-        play_intro();
+        options_runintro();
         return;
     }
     if (sound_only) {
@@ -304,8 +300,8 @@ void front_menu(void)
     if (down_pressed()) {
         RESET_SLIDE();
         if (++front_row >= 5) {
-            if (resume_available) front_row = 0;
-            else front_row = 1;
+            if (!resume_available) front_row = 1;
+            else front_row = 0;
         }
     }
     if (mouse_dx || mouse_dy || mouse_button) {
@@ -332,7 +328,7 @@ void front_menu(void)
             end_options();
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
-            if (!loadGame(path)) init_options(0);
+            if (!loadGame(path)) options_init(0);
         } else if (front_row == 1) {
             end_options();
             MDK_StartGame(0);
@@ -416,10 +412,11 @@ void front_menu(void)
     else if (movie_buffer) {
         advance_movie(&movie);
         showBitmap(movie_buffer);
-    } else if (option_pixels) showBitmap(option_pixels);
-    else start_frame();
+    } else if (!option_pixels) start_frame();
+    else showBitmap(option_pixels);
 
-    if (slide_index != 1) {
+    if (slide_index == 1) goto pointer;
+    {
         resume = resource_find("OPT0");
         a = large_width(resume);
         start = resource_find("OPT1");
@@ -449,19 +446,20 @@ void front_menu(void)
             front_label(front_row == 4, width, 139, quit);
         }
     }
+pointer:
     draw_pointer(pointer_x, pointer_y);
     end_frame();
     if (palette) write_palette(0, 256, palette);
     timer_frame();
 }
 
-/* UNRESOLVED: extent 188 != 192 */
-void draw_intro_rle(unsigned char *src)
+/* 00426e04 */
+void unrle_pic(unsigned char *src)
 {
     int pitch, left = 600;
     unsigned short *dest;
     signed char run;
-    unsigned short color;
+    int color;
     lockFrame(&dest, &pitch);
     pitch >>= 1;
     for (;;) {
@@ -477,7 +475,9 @@ void draw_intro_rle(unsigned char *src)
                 }
             }
         } else if (run > 0) {
-            color = palette_remap[*src++];
+            color = *src;
+            color = palette_remap[color];
+            ++src;
             while (run--) {
                 *dest++ = color;
                 if (!--left) {
@@ -495,8 +495,8 @@ void fade_color(float, unsigned char *, int, int, int, unsigned char *);
 void gfx_makecrossfade(float, unsigned char *, unsigned char *, unsigned char *);
 void wait_palette(void);
 
-/* UNRESOLVED: extent 780 != 784, wrong switch targets */
-void intro_single(void)
+/* 00426edc */
+void options_runintro1(void)
 {
     unsigned char palette[768];
     switch (playing_intro) {
@@ -504,7 +504,7 @@ void intro_single(void)
         timer_frame();
         clearVideo();
         gfx_setfade(0, first_intro, 0, 0, 0);
-        draw_intro_rle(first_intro + 1536);
+        unrle_pic(first_intro + 1536);
         end_frame();
         intro_time = 0;
         ++playing_intro;
@@ -519,20 +519,7 @@ void intro_single(void)
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
-        draw_intro_rle(first_intro + 1536);
-        end_frame();
-        break;
-    case 4:
-        intro_time += g_timing.g_frame_dt * 0.5;
-        if (intro_time > 1.0) {
-            intro_time = 1;
-            ++playing_intro;
-        }
-        gfx_makecrossfade(intro_time, first_intro, first_intro + 768, palette);
-        timer_frame();
-        wait_palette();
-        write_palette(0, 256, palette);
-        draw_intro_rle(first_intro + 1536);
+        unrle_pic(first_intro + 1536);
         end_frame();
         break;
     case 3:
@@ -544,17 +531,30 @@ void intro_single(void)
         }
         timer_frame();
         break;
+    case 4:
+        intro_time += g_timing.g_frame_dt * 0.5;
+        if (intro_time > 1.0) {
+            intro_time = 1;
+            ++playing_intro;
+        }
+        gfx_makecrossfade(intro_time, first_intro, first_intro + 768, palette);
+        timer_frame();
+        wait_palette();
+        write_palette(0, 256, palette);
+        unrle_pic(first_intro + 1536);
+        end_frame();
+        break;
     case 6:
         intro_time += g_timing.g_frame_dt;
         if (intro_time > 1.0) {
             intro_time = 1;
             playing_intro = 0;
         }
-        fade_color(1.0f - intro_time, first_intro + 768, 0, 0, 0, palette);
+        fade_color(1.0 - intro_time, first_intro + 768, 0, 0, 0, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
-        draw_intro_rle(first_intro + 1536);
+        unrle_pic(first_intro + 1536);
         end_frame();
         break;
     }
@@ -563,18 +563,18 @@ void intro_single(void)
         fade_color(0, first_intro + 768, 0, 0, 0, palette);
         timer_frame();
         write_palette(0, 256, palette);
-        draw_intro_rle(first_intro + 1536);
+        unrle_pic(first_intro + 1536);
         end_frame();
         playing_intro = 0;
         clearVideo();
-        options_background();
+        options_setup_display();
         intro_active = 0;
     }
     if (!skip_key) can_skip = 1;
 }
 
-/* UNRESOLVED: extent 1056 != 1060, wrong switch targets */
-void intro_pair(void)
+/* 00427210 */
+void options_runintro2(void)
 {
     unsigned char palette[768];
     switch (playing_intro) {
@@ -582,9 +582,21 @@ void intro_pair(void)
         timer_frame();
         clearVideo();
         gfx_setfade(0, first_intro, 0, 0, 0);
-        draw_intro_rle(first_intro + 1536);
+        unrle_pic(first_intro + 1536);
         end_frame();
         intro_time = 0;
+        ++playing_intro;
+        break;
+    case 5:
+        unrle_pic(second_intro + 1536);
+        gfx_makecrossfade(1, second_intro, second_intro + 768, palette);
+        timer_frame();
+        wait_palette();
+        end_frame();
+        write_palette(0, 256, palette);
+        unrle_pic(second_intro + 1536);
+        end_frame();
+        intro_time = 1;
         ++playing_intro;
         break;
     case 2:
@@ -597,45 +609,7 @@ void intro_pair(void)
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
-        draw_intro_rle(first_intro + 1536);
-        end_frame();
-        break;
-    case 4:
-        intro_time += g_timing.g_frame_dt * 0.5;
-        if (intro_time > 1.0) {
-            intro_time = 1;
-            ++playing_intro;
-        }
-        gfx_makecrossfade(intro_time, first_intro, first_intro + 768, palette);
-        timer_frame();
-        wait_palette();
-        write_palette(0, 256, palette);
-        draw_intro_rle(first_intro + 1536);
-        end_frame();
-        break;
-    case 5:
-        draw_intro_rle(second_intro + 1536);
-        gfx_makecrossfade(1, second_intro, second_intro + 768, palette);
-        timer_frame();
-        wait_palette();
-        end_frame();
-        write_palette(0, 256, palette);
-        draw_intro_rle(second_intro + 1536);
-        end_frame();
-        intro_time = 1;
-        ++playing_intro;
-        break;
-    case 7:
-        intro_time += g_timing.g_frame_dt * 0.5;
-        if (intro_time > 1.0) {
-            intro_time = 1;
-            ++playing_intro;
-        }
-        gfx_makecrossfade(intro_time, second_intro + 768, second_intro, palette);
-        timer_frame();
-        wait_palette();
-        write_palette(0, 256, palette);
-        draw_intro_rle(second_intro + 1536);
+        unrle_pic(first_intro + 1536);
         end_frame();
         break;
     case 3:
@@ -648,17 +622,43 @@ void intro_pair(void)
         }
         timer_frame();
         break;
+    case 4:
+        intro_time += g_timing.g_frame_dt * 0.5;
+        if (intro_time > 1.0) {
+            intro_time = 1;
+            ++playing_intro;
+        }
+        gfx_makecrossfade(intro_time, first_intro, first_intro + 768, palette);
+        timer_frame();
+        wait_palette();
+        write_palette(0, 256, palette);
+        unrle_pic(first_intro + 1536);
+        end_frame();
+        break;
+    case 7:
+        intro_time += g_timing.g_frame_dt * 0.5;
+        if (intro_time > 1.0) {
+            intro_time = 1;
+            ++playing_intro;
+        }
+        gfx_makecrossfade(intro_time, second_intro + 768, second_intro, palette);
+        timer_frame();
+        wait_palette();
+        write_palette(0, 256, palette);
+        unrle_pic(second_intro + 1536);
+        end_frame();
+        break;
     case 9:
         intro_time += g_timing.g_frame_dt;
         if (intro_time > 1.0) {
             intro_time = 1;
             playing_intro = 0;
         }
-        fade_color(1.0f - intro_time, second_intro, 0, 0, 0, palette);
+        fade_color(1.0 - intro_time, second_intro, 0, 0, 0, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
-        draw_intro_rle(second_intro + 1536);
+        unrle_pic(second_intro + 1536);
         end_frame();
         break;
     }
@@ -667,18 +667,18 @@ void intro_pair(void)
         fade_color(0, second_intro + 768, 0, 0, 0, palette);
         timer_frame();
         write_palette(0, 256, palette);
-        draw_intro_rle(second_intro + 1536);
+        unrle_pic(second_intro + 1536);
         end_frame();
         playing_intro = 0;
         clearVideo();
         write_palette(0, 256, menu_palette);
-        options_background();
+        options_setup_display();
         intro_active = 0;
     }
     if (!skip_key) can_skip = 1;
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+/* 00427644 */
 void intro_playmate(void)
 {
     unsigned char *image;
@@ -692,7 +692,7 @@ void intro_playmate(void)
         end_frame();
         showBitmap(image);
         end_frame();
-        preload_movie("MISC\\FLIC\\SHINY.FLC");
+        options_openflic_nodisplay("MISC\\FLIC\\SHINY.FLC");
         timer_frame();
         intro_time = 0;
         ++playing_intro;
@@ -714,7 +714,7 @@ void intro_playmate(void)
             reset_movie();
             movie_buffer = NULL;
         }
-        preload_movie("MISC\\FLIC\\PIE.FLC");
+        options_openflic_nodisplay("MISC\\FLIC\\PIE.FLC");
         timer_frame();
         intro_time = 0;
         ++playing_intro;
@@ -740,21 +740,21 @@ void intro_playmate(void)
             movie_buffer = NULL;
         }
         clearVideo();
-        options_background();
+        options_setup_display();
         intro_active = 0;
     }
     if (!skip_key) can_skip = 1;
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void play_intro(void)
+/* 00427898 */
+void options_runintro(void)
 {
     if (resource_exists("PLAYMATE"))
         intro_playmate();
     else if (!second_intro)
-        intro_single();
+        options_runintro1();
     else
-        intro_pair();
+        options_runintro2();
 }
 
 /* 004278d0 */
@@ -1217,8 +1217,8 @@ void check_level_keys(void)
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
-void free_slide(void)
+/* 0042793c */
+void free_gif_pict(void)
 {
     if (slide_palette) {
         mem_free(slide_palette, SOURCE, __LINE__);
@@ -1231,13 +1231,13 @@ void free_slide(void)
     }
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+/* 004279a0 */
 void next_slide(void)
 {
     char path[32];
     int height, x, y, width, result;
     FILE *file;
-    free_slide();
+    free_gif_pict();
     sprintf(path, "MISC\\MDKS_%3.3d.GIF", ++slide_index);
     file = OpenData(path, "rb");
     result = -1;
@@ -1246,7 +1246,7 @@ void next_slide(void)
         fclose(file);
     }
     if (result || width != 600 || height != 360) {
-        free_slide();
+        free_gif_pict();
         if (slide_index <= 1) slide_index = -1;
         else slide_index = 0;
     }

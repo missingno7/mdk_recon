@@ -38,33 +38,33 @@ static int a_count;
 static int n_bits, maxbits, maxcode, free_ent, clear_flg;
 static int cur_accum, cur_bits, out_count;
 
-/* UNRESOLVED: boundary needs review */
+/* UNRESOLVED: held */
 __inline void gif_write_bytes(int count, void *data)
 {
     fwrite(data, 1, count, file);
 }
 
-/* UNRESOLVED: object references unproved */
+
 __inline void gif_write_word(int value)
 {
     int word = value;
     gif_write_bytes(2, &word);
 }
 
-/* UNRESOLVED: object references unproved */
+
 __inline void gif_write_byte(int value)
 {
     byte c = value;
     gif_write_bytes(1, &c);
 }
 
-/* UNRESOLVED: object references unproved */
+
 __inline void gif_init_block(void)
 {
     a_count = 0;
 }
 
-/* UNRESOLVED: object references unproved */
+
 void gif_flush_block(void)
 {
     if (a_count > 0) {
@@ -74,7 +74,7 @@ void gif_flush_block(void)
     }
 }
 
-/* UNRESOLVED: object references unproved */
+
 void gif_buffer_byte(int c)
 {
     accum[a_count++] = c;
@@ -82,7 +82,7 @@ void gif_buffer_byte(int c)
         gif_flush_block();
 }
 
-/* UNRESOLVED: object references unproved */
+
 void gif_output(code_int code)
 {
     cur_accum &= masks[cur_bits];
@@ -121,7 +121,7 @@ void gif_output(code_int code)
     }
 }
 
-/* UNRESOLVED: object references unproved */
+
 void gif_clear_hash(void)
 {
     int *p = htab + HSIZE;
@@ -151,7 +151,7 @@ void gif_clear_hash(void)
         *--p = empty;
 }
 
-/* UNRESOLVED: object references unproved */
+
 void gif_clear_dictionary(void)
 {
     gif_clear_hash();
@@ -160,7 +160,7 @@ void gif_clear_dictionary(void)
     gif_output(ClearCode);
 }
 
-/* UNRESOLVED: object references unproved */
+
 void gif_compress(byte *image, byte *end)
 {
     int fcode, i, c, ent, disp, hshift;
@@ -221,7 +221,7 @@ insert:
     gif_output(EOFCode);
 }
 
-/* UNRESOLVED: extent 528 != 536 */
+/* UNRESOLVED: shape */
 void gif_write(FILE *fp, int xsize, int ysize, byte *pal, byte *image)
 {
     in_count = 1;

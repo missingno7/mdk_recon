@@ -1,0 +1,867 @@
+/* Inferred path main/tr_bull.c from the PC function group. */
+#include "tr_bull.h"
+#include "plane.h"
+#include "mac_names.h"
+extern int bullet_view_mode, stereo_eye;
+extern int *bullet_camera_anim;
+extern int bullet_camera_left[2], bullet_camera_centre[2], bullet_camera_right[2];
+extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
+extern void set_stereo_eye(int);
+extern void sky_draw(int *, int *);
+extern void fill_box(int, int, int, int, int);
+extern void rle_draw_hotspot(int, int, void *);
+
+#include <string.h>
+#include <math.h>
+#include "3d_snd2.h"
+extern badguy enemies[];
+#include "tr_sounds.h"
+extern int airstrike_available, rounds_fired;
+extern int air_strike, target_ticks;
+extern float damp_vpn, pitch_adjust;
+
+extern void *locked_object;
+extern int find_named_enemy(char *);
+extern void GenerateBonesAirstrike(void);
+extern int partmatch(char *, char *, int);
+extern int hit_vec_bbox_2(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *);
+
+#include "drawtri.h"
+#include "materials.h"
+extern int option_b;
+extern void CalculateObjectTFBBOX(BoundBox *, Object *, float *);
+extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
+#include "bsp_object.h"
+
+#include "motion.h"
+extern float g_frame_dt, g_frame_dt_ticks;
+extern float BulletTurn(bullet_data *, Point3D *);
+extern void tpath_get_point(void *, float, Point3D *);
+extern bullet_data *current_mortar;
+#include "world.h"
+#define damp_position damp_loc.pos
+
+#pragma pack(1)
+typedef struct { int length; char path_data[36]; } MortarPathSegment;
+typedef struct { int count; MortarPathSegment segment[1]; } MortarPath;
+#pragma pack()
+
+extern int FAN_Check(arena_struct *,Point3D *,Point3D *,int);
+extern unsigned char BSP_RegisterHit(arena_struct *, Triangle *, int,int,int,Point3D *,Point3D *,Point3D *);
+extern Triangle *intersect_bsp_gettri(void);
+extern BspNode *intersect_bsp(Point3D *,Point3D *,BspNode *,Triangle *,Point3D *,Point3D *);
+extern void create_ricochet(arena_struct *,Point3D *,char *,int,int);
+extern void explosion_spawn(arena_struct *,Point3D *,float);
+void damage_area(Point3D *,int,float,int,alien_data *,int,int);
+
+extern float distance3d(Point3D *,Point3D *), distance_sq(Point3D *,Point3D *);
+
+extern int damp_activepowerup;
+extern int hit_vec_bbox_ugly(Point3D *,Point3D *,BoundBox *);
+extern void find_hit(Point3D *,Point3D *,alien_data *,int *,int *);
+extern int damp_arenashowon;
+extern Point3D bullet_cylinder;
+
+extern Triangle *cyl_bsp_coll(Point3D *,Point3D *,Point3D *,Point3D *,int,BspNode *,Triangle *,Point3D *,float,Plane3D **,void (*)(Plane3D *,Triangle *,Point3D *,int));
+extern void stats_registeralienkill(alien_data *), destroy_alien1(alien_data *);
+extern int rounds_hit;
+#pragma pack(1)
+typedef struct {
+    Point3D pos;
+    unsigned char part_copy, weapon, part, effect;
+    int triangle;
+    float yaw, pitch;
+} BulletAlienHit;
+#pragma pack()
+#define HIT_BOX(a) (*(BoundBox *)((a)->collision+0x18))
+#define PART_HP(a,i) (*(short *)((char *)(a)+(i)*2+0x30e))
+#define BULLET_HIT(a) (*(BulletAlienHit *)((char *)(a)+0x210))
+
+extern alien_data *damp_controlalien;
+extern float damp_hurtmeter;
+extern void hurt_damp(int,Point3D *), destroy_alien(alien_data *,Point3D *,float);
+
+void reset_bullet_camera(bullet_data *);
+void BulletHitWall(arena_struct *,bullet_data *,int,int,Point3D *,Point3D *);
+void bullet_grenade_explode(bullet_data *,int,float,alien_data *);
+int check_part_in_area(BoundBox *,Point3D *,Point3D *,int,float,float *);
+int BULLET_TraceTarget(Point3D *,Point3D *,float,Point3D *,alien_data **,BspNode **,int,int,int);
+void calc_bullet_camera(int index)
+{
+    bullet_data *b = &bullets[index];
+    Point3D up, right;
+    float pitch, dx, roll_s, yaw_s, yaw_c, pitch_s, roll_c;
+    Point3D forward;
+    float dy, pitch_c;
+    if (b->type == 4) {
+        dx = b->pos.x-b->campos.x;
+        dy = b->pos.y-b->campos.y;
+        VIEW.vpn_ang = 90.0f - atan2_deg(dy, dx);
+        pitch = -b->zspeed * 0.5;
+        if (pitch > 60.0f) pitch = 60.0f;
+        else if (pitch < (float)-60.0) pitch = -60.0f;
+    } else {
+        pitch = b->vpnz;
+        VIEW.vpn_ang = 90.0f - b->vpn;
+    }
+    sincos_deg(VIEW.vpn_ang, &yaw_s, &yaw_c);
+    sincos_deg(pitch, &pitch_s, &pitch_c);
+    VIEW.vpn.x = -yaw_s * pitch_c;
+    VIEW.vpn.z = pitch_s;
+    VIEW.vpn.y = -yaw_c * pitch_c;
+    VIEW.vpn_final_zang = pitch;
+    VIEW.vpn_final_sin_zang = pitch_s;
+    VIEW.vpn_final_cos_zang = pitch_c;
+    VIEW.vrp = b->campos;
+    sincos_deg(0, &roll_s, &roll_c);
+    VIEW.vup.x = yaw_c*roll_s + yaw_s*roll_c*pitch_s;
+    VIEW.vup.y = -yaw_s*roll_s + yaw_c*roll_c*pitch_s;
+    VIEW.vup.z = roll_c*pitch_c;
+    VIEW.width = VIEW.defwidth = b->camwidth;
+    if (index == 0) { VIEW.size[0]=140; VIEW.size[1]=70; VIEW.topleft[0]=72; VIEW.topleft[1]=10; VIEW.centre[0]=141; VIEW.centre[1]=44; camera.scale[0]=1; camera.scale[1]=2; }
+    else if (index == 1) { VIEW.size[0]=140; VIEW.size[1]=70; VIEW.topleft[0]=228; VIEW.topleft[1]=0; VIEW.centre[0]=297; VIEW.centre[1]=34; camera.scale[0]=1; camera.scale[1]=2; }
+    else { VIEW.size[0]=140; VIEW.size[1]=70; VIEW.topleft[0]=384; VIEW.topleft[1]=10; VIEW.centre[0]=453; VIEW.centre[1]=44; camera.scale[0]=1; camera.scale[1]=2; }
+    camera.scale[2]=-1;
+    right.x=VIEW.vup.y*VIEW.vpn.z-VIEW.vup.z*VIEW.vpn.y;
+    right.y=VIEW.vup.z*VIEW.vpn.x-VIEW.vup.x*VIEW.vpn.z;
+    right.z=VIEW.vup.x*VIEW.vpn.y-VIEW.vup.y*VIEW.vpn.x;
+    forward=VIEW.vpn;
+    up.x=forward.y*right.z-forward.z*right.y;
+    up.y=forward.z*right.x-forward.x*right.z;
+    up.z=forward.x*right.y-forward.y*right.x;
+    VIEW.orth_mat[0][0]=camera.scale[0]*right.x;
+    VIEW.orth_mat[0][1]=camera.scale[0]*right.y;
+    VIEW.orth_mat[0][2]=camera.scale[0]*right.z;
+    VIEW.orth_mat[0][3]=-(right.x*VIEW.vrp.x+right.y*VIEW.vrp.y+right.z*VIEW.vrp.z)*camera.scale[0];
+    up.x=-up.x; up.y=-up.y; up.z=-up.z;
+    VIEW.orth_mat[1][0]=camera.scale[1]*up.x;
+    VIEW.orth_mat[1][1]=camera.scale[1]*up.y;
+    VIEW.orth_mat[1][2]=camera.scale[1]*up.z;
+    VIEW.orth_mat[1][3]=-(up.x*VIEW.vrp.x+up.y*VIEW.vrp.y+up.z*VIEW.vrp.z)*camera.scale[1];
+    VIEW.orth_mat[2][0]=camera.scale[2]*forward.x;
+    VIEW.orth_mat[2][1]=camera.scale[2]*forward.y;
+    VIEW.orth_mat[2][2]=camera.scale[2]*forward.z;
+    VIEW.orth_mat[2][3]=-(forward.x*VIEW.vrp.x+forward.y*VIEW.vrp.y+forward.z*VIEW.vrp.z)*camera.scale[2];
+}
+
+void draw_bview(int index)
+{
+    bullet_data *b = &bullets[index];
+    if (!b->state || b->timer <= 0) return;
+    set_projection(index+2);
+    {
+        arena_struct *saved = damp_arena; damp_arena = 0;
+        if (damp_arenashow && !damp_mat_loading) arena_build_drawlist(damp_arenashow);
+        arena_build_drawlist(saved);
+        damp_arena = saved;
+    }
+}
+/* UNRESOLVED: same-size */
+void do_bullet_camera(int index, int *sky, int *sky2, int x1,
+                      int y1, int x2, int y2, int cx, int cy, int pass)
+{
+    int colour, ticks;
+    if (!bullets[index].state) colour = 0;
+    else if (bullets[index].timer <= 0) {
+        if (bullets[index].state == 4) colour = 3;
+        else if (bullets[index].state == 3) colour = 60;
+        else colour = 244;
+    } else {
+        colour = -1;
+        if (!pass) {
+            calc_bullet_camera(index);
+            if (stereo) {
+                if (!stereo_eye) set_stereo_eye(-1);
+                else set_stereo_eye(1);
+            }
+            if (drawscreen) sky_draw(sky, sky2);
+            draw_bview(index);
+            return;
+        }
+    }
+    if (drawscreen && pass == 1 && colour != -1) {
+        if (bullets[index].state == 4) {
+            rle_draw_hotspot(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);
+            if (!stereo || stereo_eye == 1) {
+                ticks = g_frame_ticks;
+                if (ticks > 2) ticks = 2;
+                bullets[index].frame += ticks;
+                if (bullets[index].frame >= bullet_camera_anim[0]*2) bullets[index].frame = bullet_camera_anim[0]*2-1;
+            }
+        } else fill_box(colour, x1, y1, x2, y2);
+    }
+}
+
+void draw_bullet_views(int pass)
+{
+    Camera saved;
+    memcpy(&saved,&camera,sizeof(camera));
+    bullet_view_mode = 1;
+    do_bullet_camera(0, bullet_camera_left,bullet_overlay_left,72,10,211,79,141,44,pass);
+    do_bullet_camera(1, bullet_camera_centre,bullet_overlay_centre,228,0,367,69,297,34,pass);
+    do_bullet_camera(2, bullet_camera_right,bullet_overlay_right,384,10,523,79,453,44,pass);
+    bullet_view_mode = 0;
+    memcpy(&camera,&saved,sizeof(camera));
+}
+/* UNRESOLVED: same-size */
+void create_bullet(void)
+{
+    int i;
+    bullet_data *b;
+    float c, s;
+    if (player.bullets_loaded == 5) {
+        if (airstrike_available && !air_strike) {
+            if (level_index>=4) air_strike=1;
+            --player.nbullets_loaded;
+            player.load_time += 1.0;
+            --player.bullets[5];
+            if (!player.nbullets_loaded) player.load_time = 3.0;
+            GenerateBonesAirstrike();
+        } else sound_play_2d_ex(traverse_sounds.airstrike_error_sound,1);
+        return;
+    }
+    for (i=0; i<3 && bullets[i].state; ++i) { }
+    if (i==3) return;
+    target_ticks=0;
+    sound_play_2d(traverse_sounds.sniper_shot_sample);
+    b=&bullets[i];
+    memset(b,0,sizeof(*b));
+    b->state=1; b->enemy=&enemies[1]; b->pos=VIEW.vrp;
+    b->vpn=damp_vpn;
+    b->arena=damp_arena;
+    b->camwidth=2.0;
+    b->vpnz=VIEW.vpn_zang+pitch_adjust;
+    switch (player.bullets_loaded) {
+    case 0: b->type=0; b->moveme=BulletMoveNormal; b->timer=75; b->speed=1100.0; break;
+    case 1: b->timer=240; b->type=1; b->moveme=BulletMoveHome; b->speed=400.0;
+            --player.bullets[1]; b->enemy=&enemies[find_named_enemy("SW_HOME")]; break;
+    case 2: b->type=2; b->moveme=BulletMoveNormal; b->timer=75; b->speed=1100.0;
+            --player.bullets[2]; b->enemy=&enemies[find_named_enemy("SW_SGREN")]; break;
+    case 3: b->timer=240; b->type=3; b->moveme=BulletMoveHome; b->speed=400.0;
+            --player.bullets[3]; b->enemy=&enemies[find_named_enemy("SW_HGREN")]; break;
+    case 4: b->timer=450; b->type=4; b->moveme=BulletMoveGrenade;
+            --player.bullets[4]; sincos_deg(b->vpnz,&s,&c);
+            b->speed=c*150.0f; b->zspeed=s*(float)-150.0;
+            b->enemy=&enemies[find_named_enemy("SW_LGREN")]; break;
+    }
+    player.load_time += 1.0; --player.nbullets_loaded;
+    if (!player.nbullets_loaded) player.load_time=3.0;
+    if (locked_object) {
+        b->lockalien=damp_loc.focus;
+        if (player.bullets_loaded==1 || player.bullets_loaded==3) {
+            badguy *model=b->lockalien->model;
+            Point3D ray,hit;
+            float dist,nearest;
+            int j;
+            b->lockpart=0;
+            for (j=0; j<model->numobjs; ++j) {
+                if (strstr(model->objlist[j].oname,"HEAD")) { b->lockpart=&model->objlist[j]; b->lockindex=j; break; }
+                if (damp_loc.focus->flags & 0x2000) {
+                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.focus->context,(int)damp_loc.focus->script)) continue;
+                    ray.x=b->pos.x-VIEW.norm_mat[2][0]*10000.0;
+                    ray.y=b->pos.y-VIEW.norm_mat[2][1]*10000.0;
+                    ray.z=b->pos.z-VIEW.norm_mat[2][2]*10000.0;
+                    if (hit_vec_bbox_2(&b->pos,&ray,&model->objlist[j].tf_bbox,&hit,0)) {
+                        dist=(float)sqrt(hit.x*hit.x+hit.y*hit.y+hit.z*hit.z);
+                        if (!b->lockpart || dist<nearest) { nearest=dist; b->lockpart=&model->objlist[j]; b->lockindex=j; }
+                    }
+                }
+            }
+        }
+    } else {
+        b->lockalien=0;
+        b->lockpart=0;
+    }
+    ++rounds_fired;
+}
+
+int partmatch(char *name, char *header, int idindex)
+{
+    char c, *c1, *c2;
+    c=name[idindex];
+    if (c < '0' || c > '9') return 0;
+    c1=name;
+    c2=header;
+    while ((c = *c2++) != 0) {
+        if (c != *c1++) return 0;
+    }
+    return 1;
+}
+
+void setup_bullet_draw(bullet_data *b)
+{
+    int i;
+    badguy *enemy=b->enemy;
+    Point3D corner;
+    Point3D2D projected;
+    b->bbox.min.x=b->bbox.min.y=b->bbox.min.z=1.0e29f;
+    b->bbox.max.x=b->bbox.max.y=b->bbox.max.z=-1.0e29f;
+    for (i=0;i<enemy->numobjs;i++)
+        CalculateObjectTFBBOX(&b->bbox,&enemy->objlist[i],b->rmat);
+    if (b->type)
+        make_xform_deg_xyzs(0,90.0f,b->vpn+180.0f,0.5f,b->pos.x,b->pos.y,b->pos.z,b->rmat);
+    else
+        make_xform_deg_xyzs(b->tilt,0,b->vpn+180.0f,1.0f,b->pos.x,b->pos.y,b->pos.z,b->rmat);
+    matmult(VIEW.orth_mat[0],b->rmat,b->tform);
+    b->minsx=b->minsy=999999; b->maxsx=b->maxsy=-999999;
+    for (i=0;i<8;i++) {
+        if (i&1) corner.x=b->bbox.max.x; else corner.x=b->bbox.min.x;
+        if (i&2) corner.y=b->bbox.max.y; else corner.y=b->bbox.min.y;
+        if (i&4) corner.z=b->bbox.max.z; else corner.z=b->bbox.min.z;
+        project_point(VIEW.orth_mat[0],&corner,&projected);
+        if (!i) b->maxz=b->minz=projected.z;
+        else if (projected.z<b->minz) b->minz=projected.z;
+        else if (projected.z>b->maxz) b->maxz=projected.z;
+        if (projected.z>0.05) {
+            if (projected.sx<b->minsx) b->minsx=(int)projected.sx;
+            if (projected.sx>b->maxsx) b->maxsx=(int)projected.sx;
+            if (projected.sy<b->minsy) b->minsy=(int)projected.sy;
+            if (projected.sy>b->maxsy) b->maxsy=(int)projected.sy;
+        }
+    }
+}
+
+void draw_bullet(BspObject *object)
+{
+    bullet_data *b=&bullets[object->owner.id];
+    float *transform=b->tform;
+    badguy *enemy=b->enemy;
+    matdef **saved;
+    if (b->minsx>=600 || b->minsy>=360 || b->maxsx<0 || b->maxsy<0) return;
+    if (!option_b) {
+        saved=materials.active_textures;
+        materials.active_textures=enemy->matlkup;
+        model_draw_parts(enemy->objlist,enemy->numobjs,transform,0);
+        materials.active_textures=saved;
+    } else DRAW_CreatePolyList(enemy->objlist,enemy->numobjs,transform,enemy->matlkup,0);
+}
+
+void reset_bullet_camera(bullet_data *b)
+{
+    float sv,cv,cz,sz;
+    sincos_deg(b->vpn,&sv,&cv);
+    sincos_deg(b->vpnz,&sz,&cz);
+    b->campos.x=b->pos.x-b->camdist*cv*cz;
+    b->campos.y=b->pos.y-b->camdist*sv*cz;
+    b->campos.z=b->pos.z+b->camdist*sz;
+}
+/* UNRESOLVED: same-size */
+void tmove_bullet(bullet_data *b)
+{
+    Point3D hit, oldpos, velocity;
+    alien_data *a,*hit_alien=0;
+    BspNode *node;
+    arena_struct *arena;
+    Triangle *triangle;
+    Plane3D *plane;
+    int i,part,tri,hitpart,hittri;
+    float side,normal_speed,reflect_xy,reflect_z,s,c;
+    if (b->state>1 && b->timer2>0) {
+        if (b->timer>0) {
+            int type;
+            b->timer-=g_frame_ticks;
+            type=b->type;
+            if (type!=4 && type!=2 && type!=3) {
+                b->camdist-=g_frame_dt*5.0f;
+                reset_bullet_camera(b);
+            }
+        }
+        b->timer2-=g_frame_ticks;
+        if (b->timer2<=0) b->state=0;
+        return;
+    }
+    oldpos=b->pos;
+    b->moveme(b);
+    if (!(b->bflags&1)) {
+        for (i=0;i<2;i++) {
+            if (!i) a=damp_arena->alive_alien;
+            else {
+                if (!damp_arenashowon || !damp_arenashow || damp_mat_loading) continue;
+                a=damp_arenashow->alive_alien;
+            }
+            for (;a;a=a->next) {
+                if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&0x10) || (a->flags&0x20)) continue;
+                if (hit_vec_bbox_ugly(&oldpos,&b->pos,&HIT_BOX(a))) {
+                    find_hit(&oldpos,&b->pos,a,&part,&tri);
+                    if (part>=0) { hit_alien=a; hitpart=part; hittri=tri; }
+                }
+            }
+        }
+        if (b->type==4) {
+            arena=damp_arena;
+            triangle=cyl_bsp_coll(&oldpos,&b->pos,&bullet_cylinder,&hit,0,arena->nodes,arena->tris,arena->verts,0,&plane,0);
+            if (!triangle) {
+                arena=damp_arenashow;
+                if (arena && !damp_mat_loading)
+                    triangle=cyl_bsp_coll(&oldpos,&b->pos,&bullet_cylinder,&hit,0,arena->nodes,arena->tris,arena->verts,0,&plane,0);
+            }
+            if (triangle) {
+                current_mortar=b;
+                reflect_xy=1.75f; reflect_z=1.75f;
+                if (BSP_RegisterHit(arena,triangle,0,1,b->type,&hit,&b->pos,&oldpos)&2) {
+                    reflect_xy=1.05f; reflect_z=1.25f;
+                }
+                sincos_deg(b->vpn,&s,&c);
+                velocity.x=b->speed*c; velocity.y=b->speed*s; velocity.z=b->zspeed;
+                normal_speed=DOT(*plane,velocity);
+                reflect_xy*=normal_speed;
+                reflect_z*=normal_speed;
+                velocity.x-=reflect_xy*plane->A;
+                velocity.y-=reflect_xy*plane->B;
+                velocity.z-=reflect_z*plane->C;
+                b->pos=hit; b->zspeed=velocity.z;
+                if (b->zspeed>0 && b->zspeed<4) b->zspeed=0;
+                b->speed=(float)sqrt(velocity.x*velocity.x+velocity.y*velocity.y);
+                if (b->speed>0.0) b->vpn=atan2_deg(velocity.y,velocity.x);
+                if (b->timer>15 && b->speed<0.5 && b->zspeed<1.0) b->timer=15;
+            }
+        } else {
+            arena=damp_arena;
+            node=intersect_bsp(&oldpos,&b->pos,arena->nodes,arena->tris,arena->verts,&hit);
+            if (!node) {
+                arena=damp_arenashow;
+                if (arena && !damp_mat_loading)
+                    node=intersect_bsp(&oldpos,&b->pos,arena->nodes,arena->tris,arena->verts,&hit);
+            }
+            if (node) {
+                plane=&node->pln;
+                side=oldpos.x*plane->A;
+                side+=oldpos.y*plane->B;
+                side+=oldpos.z*plane->C;
+                side+=plane->D;
+                if (side>0.0) side=1.0; else side=-1.0;
+                hit.x+=side*plane->A; hit.y+=side*plane->B; hit.z+=side*plane->C;
+                if (b->type==2 || b->type==3) {
+                    BulletHitWall(arena,b,1,0,&hit,&oldpos);
+                    b->pos=hit; bullet_grenade_explode(b,150,25.0f,0); return;
+                }
+                b->state=4; b->timer=0; b->timer2=30; b->frame=0;
+                BulletHitWall(arena,b,1,8,&hit,&oldpos);
+                return;
+            }
+        }
+    }
+    b->timer-=g_frame_ticks;
+    if (b->type==4 && b->timer<=0) { bullet_grenade_explode(b,150,50.0f,hit_alien); return; }
+    if (b->pos.z < *(float *)((char *)b->arena+0x44e) || b->timer<=0) {
+        b->state=4; b->timer=0; b->timer2=30; b->frame=0;
+    }
+    if (hit_alien) {
+        if (b->type==2 || b->type==3 || b->type==4) {
+            if (b->type==4) bullet_grenade_explode(b,150,50.0f,hit_alien);
+            else bullet_grenade_explode(b,150,25.0f,hit_alien);
+            if ((signed char)BULLET_HIT(hit_alien).part<=0) {
+                BULLET_HIT(hit_alien).part=hitpart+1;
+                BULLET_HIT(hit_alien).part_copy=hitpart+1;
+                BULLET_HIT(hit_alien).weapon=b->type;
+            }
+            BULLET_HIT(hit_alien).pos=b->pos;
+            BULLET_HIT(hit_alien).triangle=hittri;
+            BULLET_HIT(hit_alien).yaw=b->vpn;
+            BULLET_HIT(hit_alien).pitch=b->vpnz;
+            ++rounds_hit;
+            return;
+        }
+        BULLET_HIT(hit_alien).part=(unsigned char)-2;
+        BULLET_HIT(hit_alien).weapon=b->type;
+        BULLET_HIT(hit_alien).pos=b->pos;
+        BULLET_HIT(hit_alien).part_copy=hitpart+1;
+        BULLET_HIT(hit_alien).triangle=hittri;
+        BULLET_HIT(hit_alien).yaw=b->vpn;
+        BULLET_HIT(hit_alien).pitch=b->vpnz;
+        ++rounds_hit;
+        if (hit_alien->hitpts<65000) hit_alien->hitpts-=8;
+        if (hit_alien->hitpts<=0) {
+            stats_registeralienkill(hit_alien);
+            destroy_alien1(hit_alien);
+            b->state=2; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
+            reset_bullet_camera(b);
+        } else {
+            create_ricochet(hit_alien->arena,&BULLET_HIT(hit_alien).pos,hit_alien->hitsound,3,BULLET_HIT(hit_alien).effect);
+            b->state=3; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
+            reset_bullet_camera(b);
+            BULLET_HIT(hit_alien).part=hitpart+1;
+        }
+    } else if (b->type!=4) b->tilt+=g_frame_dt*720.0f;
+}
+
+void BulletHitWall(arena_struct *arena, bullet_data *b, int hitmode, int strength,
+                   Point3D *hit, Point3D *oldpos)
+{
+    Triangle *triangle=intersect_bsp_gettri();
+    if (BSP_RegisterHit(arena,triangle,strength,hitmode,b->type,hit,&b->pos,oldpos)&1)
+        create_ricochet(arena,hit,0,1,2);
+    else create_ricochet(arena,hit,0,3,1);
+}
+
+void BulletMoveNormal(bullet_data *b)
+{
+    float sv,cv,cz,sz;
+    sincos_deg(b->vpn,&sv,&cv); sincos_deg(b->vpnz,&sz,&cz);
+    b->pos.x += b->speed*g_frame_dt*cv*cz;
+    b->pos.y += b->speed*g_frame_dt*sv*cz;
+    b->pos.z -= b->speed*g_frame_dt*sz;
+    b->camdist += g_frame_dt*10.0f;
+    if (b->camdist>10.0f) b->camdist=10.0f;
+    b->camwidth -= g_frame_dt*0.5;
+    if (b->camwidth<1.0f) b->camwidth=1.0f;
+    b->campos.x=b->pos.x-b->camdist*cv*cz;
+    b->campos.y=b->pos.y-b->camdist*sv*cz;
+    b->campos.z=b->pos.z+b->camdist*sz;
+}
+
+void BulletMoveHome(bullet_data *b)
+{
+    if (b->lockalien && b->timer<=233) {
+        alien_data *a=b->lockalien;
+        if (!*((unsigned char *)a+6)) {
+            b->lockalien=0;
+            BulletMoveNormal(b);
+            return;
+        }
+        else {
+            BoundBox *box;
+            Point3D target;
+            float desired;
+            if (b->lockpart && !(HIDE_FLAGS(a)&(1<<b->lockindex))) box=&b->lockpart->tf_bbox;
+            else { b->lockpart=0; box=&HIT_BOX(b->lockalien); }
+            target.x=(box->min.x+box->max.x)*0.5;
+            target.y=(box->min.y+box->max.y)*0.5;
+            target.z=(box->min.z+box->max.z)*0.5;
+            desired=BulletTurn(b,&target)>35.0f ? 100 : 250;
+            if (b->speed>desired) { b->speed-=g_frame_dt*500.0f; if (b->speed<desired) b->speed=desired; }
+            else if (b->speed<desired) { b->speed+=g_frame_dt*200.0f; if (b->speed>desired) b->speed=desired; }
+        }
+    }
+    BulletMoveNormal(b);
+}
+/* UNRESOLVED: stack-slots */
+float BulletTurn(bullet_data *b, Point3D *target)
+{
+    float angle, dx, dy, dz, turn, delta, error;
+    dx=target->x-b->pos.x; dy=target->y-b->pos.y; dz=target->z-b->pos.z;
+    if (!dx && !dy) angle=b->vpn;
+    else angle=atan2_deg(dy,dx);
+    delta=angle-b->vpn;
+    if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
+    else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
+    turn=g_frame_dt*540.0f;
+    error=(float)fabs(delta);
+    if (delta>0.0f) { if (b->angvel[0]<0.0) b->angvel[0]=0; b->angvel[0]+=turn; if (b->angvel[0]>270) b->angvel[0]=270; }
+    else if (delta<0.0f) { if (b->angvel[0]>0.0) b->angvel[0]=0; b->angvel[0]-=turn; if (b->angvel[0]<-270) b->angvel[0]=-270; }
+    else b->angvel[0]=0;
+    turn=b->angvel[0]*g_frame_dt;
+    if (delta>0) { if (turn>delta) turn=delta; }
+    else if (delta<0 && turn<delta) turn=delta;
+    b->vpn+=turn;
+    if (b->vpn>=360.0f) b->vpn-=360.0f;
+    if (b->vpn<0) b->vpn+=360.0f;
+    dx=(float)sqrt(dx*dx+dy*dy);
+    delta=360.0f-atan2_deg(dz,dx)-b->vpnz;
+    if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
+    else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
+    error+=(float)fabs(delta);
+    turn=g_frame_dt*120.0f;
+    if (delta>0.0f) { if (turn>delta) turn=delta; b->vpnz+=turn; }
+    else if (delta<0.0f) { float down=-delta; if (turn>down) turn=down; b->vpnz-=turn; }
+    return error;
+}
+
+void BulletMoveGrenadePath(bullet_data *b)
+{
+    MortarPath *path=(MortarPath *)b->lockindex;
+    float dx,dist,dy,last;
+    int end=path->segment[path->count-1].length-1;
+    b->speed+=g_frame_dt_ticks;
+    last=(float)end;
+    if (b->speed >= last) {
+        b->timer=0; b->speed=last;
+    } else b->timer=99;
+    tpath_get_point(path,b->speed,&b->pos);
+    dx=b->pos.x-damp_position.x; dy=b->pos.y-damp_position.y;
+    dist=(float)sqrt(dx*dx+dy*dy); if (!dist) dist=1;
+    b->campos.x=b->pos.x-b->camdist*dx*(1.0f/dist);
+    b->campos.y=b->pos.y-b->camdist*dy*(1.0f/dist);
+    b->campos.z=b->pos.z+b->camdist*0.25;
+}
+
+void mortar_path(unsigned char *path)
+{
+    bullet_data *b=current_mortar;
+    if (b && b->type==4 && !(b->bflags&1)) {
+        b->moveme=BulletMoveGrenadePath; b->speed=0;
+        b->lockindex=(int)path; b->bflags|=1;
+    }
+}
+
+void BulletMoveGrenade(bullet_data *b)
+{
+    float s,ratio,dx,dist,dy,zoffset;
+    Point3D vel;
+    ratio=b->speed+(float)fabs(b->zspeed);
+    if (ratio==0.0) ratio=1;
+    else ratio=b->speed/ratio;
+    b->speed-=ratio*60.0f*g_frame_dt;
+    if (b->speed<0) b->speed=0;
+    if (b->zspeed>0.0) {
+        b->zspeed-=(1.0-ratio)*60.0*g_frame_dt;
+        if (b->zspeed<0) b->zspeed=0;
+    }
+    b->zspeed-=g_frame_dt*32.0;
+    if (b->zspeed< -220.0) b->zspeed=-220.0f;
+    vel.x=vel.y=0; vel.z=b->zspeed;
+    if (FAN_Check(damp_arena,&b->pos,&vel,4)) {
+        b->speed*=0.25; b->zspeed=vel.z;
+    } else if (damp_arenashow && !damp_mat_loading && FAN_Check(damp_arenashow,&b->pos,&vel,4)) {
+        b->zspeed=vel.z;
+    }
+    sincos_deg(b->vpn,&s,&ratio);
+    b->pos.x+=b->speed*g_frame_dt*ratio;
+    b->pos.y+=b->speed*g_frame_dt*s;
+    b->pos.z+=b->zspeed*g_frame_dt;
+    b->camdist+=g_frame_dt*10.0f; if (b->camdist>10) b->camdist=10;
+    b->camwidth-=g_frame_dt*0.5; if (b->camwidth<1) b->camwidth=1;
+    dx=b->pos.x-damp_loc.pos.x; dy=b->pos.y-damp_loc.pos.y;
+    dist=(float)sqrt(dx*dx+dy*dy); if (!dist) dist=1;
+    if (b->zspeed<0) zoffset=b->zspeed*0.005f; else zoffset=0;
+    b->campos.x=b->pos.x-b->camdist*dx*(1.0f/dist);
+    b->campos.y=b->pos.y-b->camdist*dy*(1.0f/dist);
+    b->campos.z=b->pos.z-b->camdist*zoffset;
+}
+
+void bullet_grenade_explode(bullet_data *b,int amount,float radius,alien_data *hit)
+{
+    damage_area(&b->pos,amount,radius,1,hit,6,-7);
+    damage_area(&b->pos,(int)(amount*0.5),radius,1,hit,1,-7);
+    explosion_spawn(b->arena,&b->pos,2.0f);
+    b->state=5; b->timer=30; b->frame=0; b->timer2=b->timer;
+}
+
+int check_part_in_area(BoundBox *box,Point3D *centre,Point3D *origin,int amount,float radius,float *distance)
+{
+    float diameter=distance3d(&box->min,&box->max);
+    Point3D hit;
+    arena_struct *arena;
+    centre->x=(box->min.x+box->max.x)*0.5;
+    centre->y=(box->min.y+box->max.y)*0.5;
+    centre->z=(box->min.z+box->max.z)*0.5;
+    *distance=distance_sq(origin,centre);
+    *distance-=diameter*diameter*0.25;
+    if (*distance>radius*radius) return 0;
+    if (*distance<0) *distance=0;
+    arena=damp_arena;
+    if (intersect_bsp(origin,centre,arena->nodes,arena->tris,arena->verts,&hit)) return 0;
+    arena=damp_arenashow;
+    if (arena && !damp_mat_loading &&
+        intersect_bsp(origin,centre,arena->nodes,arena->tris,arena->verts,&hit)) return 0;
+    if (*distance!=0) *distance=(float)sqrt(*distance);
+    return (int)(amount*((radius-*distance)/radius));
+}
+/* UNRESOLVED: same-size */
+void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *direct,int flags,int weapon)
+{
+    Point3D point,centre,hit,playerpos;
+    int pass,damage,i,hitpart,group;
+    unsigned mask;
+    float distance,bestdistance,radius2=radius*radius,angle;
+    int best,part;
+    arena_struct *arena,*other;
+    alien_data *a,*next;
+    Triangle *triangle,*blocking;
+    if (flags&2) {
+        for (pass=0;pass<2;pass++) {
+            if (!pass) a=damp_arena->alive_alien;
+            else if (damp_arenashowon && damp_arenashow) a=damp_arenashow->alive_alien;
+            else continue;
+            for (;a;a=next) {
+                next=a->next;
+                if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&0x10) || (a->flags&0x20) || a==damp_controlalien) continue;
+                best=0; hitpart=-2;
+                if (a->flags&0x2000) {
+                    for (part=0;part<a->model->numobjs;part++) {
+                        if ((HIDE_FLAGS(a)&(1<<part)) || !partmatch(a->model->objlist[part].oname,(char *)a->context,(int)a->script)) continue;
+                        damage=check_part_in_area(&a->model->objlist[part].tf_bbox,&centre,origin,amount,radius,&distance);
+                        if (damage>0) {
+                            if (damage>best) { best=damage; hit=centre; bestdistance=distance; }
+                            PART_HP(a,part)-=damage;
+                            if (PART_HP(a,part)<=0) { PART_HP(a,part)=0; hitpart=part+1; BULLET_HIT(a).part_copy=part+1; BULLET_HIT(a).triangle=0; }
+                        }
+                    }
+                }
+                if (a!=direct) {
+                    damage=check_part_in_area(&HIT_BOX(a),&centre,origin,amount,radius,&distance);
+                    if (damage>0 && damage>best) { best=damage; hit=centre; bestdistance=distance; }
+                } else {
+                    hit.x=(HIT_BOX(a).min.x+HIT_BOX(a).max.x)*0.5;
+                    hit.y=(HIT_BOX(a).min.y+HIT_BOX(a).max.y)*0.5;
+                    hit.z=(HIT_BOX(a).min.z+HIT_BOX(a).max.z)*0.5;
+                    bestdistance=0; best=amount;
+                }
+                if (best) {
+                    if (bestdistance>*(float *)((char *)a+0x2c4)) continue;
+                    angle=atan2_deg(hit.y-origin->y,hit.x-origin->x);
+                    if (a->hitpts<65000) a->hitpts-=best;
+                    BULLET_HIT(a).part=hitpart; BULLET_HIT(a).weapon=weapon;
+                    BULLET_HIT(a).pos=hit; BULLET_HIT(a).pitch=0; BULLET_HIT(a).yaw=angle;
+                    if (a->hitpts<=0) {
+                        if (score) stats_registeralienkill(a);
+                        destroy_alien(a,&hit,angle+180.0f);
+                    }
+                }
+            }
+        }
+    }
+    if (flags&1) {
+        playerpos=damp_loc.pos; playerpos.z+=1;
+        distance=distance_sq(origin,&playerpos); if (distance<0) distance=0;
+        arena=damp_arena;
+        if (intersect_bsp(origin,&playerpos,arena->nodes,arena->tris,arena->verts,&hit)) distance=radius2+1;
+        else {
+            arena=damp_arenashow;
+            if (arena && !damp_mat_loading && intersect_bsp(origin,&playerpos,arena->nodes,arena->tris,arena->verts,&hit))
+                distance=radius2+1;
+        }
+        distance=(float)sqrt(distance)*2.0;
+        if (distance<radius) {
+            damage=(int)(amount*((radius-distance)/radius));
+            if (damage>15) damage=15;
+            hurt_damp(damage,origin); damp_hurtmeter*=2.0f;
+        }
+    }
+    if (flags&4) {
+        for (pass=0;pass<2;pass++) {
+            if (!pass) arena=damp_arena;
+            else if (damp_arenashowon && damp_arenashow) arena=damp_arenashow;
+            else continue;
+            mask=0;
+            for (i=0;i<16;i++) if (arena->bspcolflg[i] || arena->bspviscmd[i]) mask|=1<<i;
+            if (!mask) continue;
+            triangle=arena->tris;
+            for (i=0;i<arena->ntris;i++,triangle++) {
+                Point3D *p1,*p2,*p3;
+                if (triangle->extra.flags&0x20) continue;
+                group=(triangle->extra.flags>>24)-1;
+                if (!(mask & (1u<<group))) continue;
+                p1=&arena->verts[triangle->t1];
+                p2=&arena->verts[triangle->t2];
+                p3=&arena->verts[triangle->t3];
+                point.x=(p1->x+p2->x+p3->x)*0.3333333;
+                point.y=(p1->y+p2->y+p3->y)*0.3333333;
+                point.z=(p1->z+p2->z+p3->z)*0.3333333;
+                distance=distance_sq(origin,&point);
+                if (distance>radius2) continue;
+                if (distance<0) distance=0;
+                other=damp_arena;
+                if (intersect_bsp(origin,&point,other->nodes,other->tris,other->verts,&hit) &&
+                    (blocking=intersect_bsp_gettri()) && blocking!=triangle) {
+                    if ((blocking->extra.flags>>24)-1!=group) continue;
+                    point=hit;
+                    distance=distance_sq(origin,&hit);
+                } else {
+                    other=damp_arenashow;
+                    if (other && !damp_mat_loading && intersect_bsp(origin,&point,other->nodes,other->tris,other->verts,&hit) &&
+                        (blocking=intersect_bsp_gettri()) && blocking!=triangle) {
+                        if ((blocking->extra.flags>>24)-1!=group) continue;
+                        point=hit;
+                        distance=distance_sq(origin,&hit);
+                    }
+                }
+                distance=(float)sqrt(distance);
+                damage=(int)(amount*((radius-distance)/radius));
+                if (score) BSP_RegisterHit(arena,triangle,damage,3,weapon,&point,&point,origin);
+                else BSP_RegisterHit(arena,triangle,damage,4,weapon,&point,&point,origin);
+                mask&=~(1u<<group);
+            }
+        }
+    }
+}
+/* UNRESOLVED: same-size */
+int bullet_trace_airstrike_target(Point3D *target)
+{
+    Point3D above;
+    arena_struct *arena;
+    BspNode *node;
+    if (damp_activepowerup) return 0;
+    if (!BULLET_TraceTarget(&VIEW.vrp,(Point3D *)VIEW.norm_mat[2],-5000.0f,target,0,0,3,0x30,0)) return 0;
+    target->x+=(double)VIEW.norm_mat[2][0]; target->y+=(double)VIEW.norm_mat[2][1]; target->z+=(double)VIEW.norm_mat[2][2];
+    above.x=target->x; above.y=target->y; above.z=target->z+1000.0;
+    arena=damp_arena;
+    node=intersect_bsp(&above,target,arena->nodes,arena->tris,arena->verts,target);
+    if (!node && damp_arenashow && !damp_mat_loading) {
+        arena=damp_arenashow;
+        node=intersect_bsp(&above,target,arena->nodes,arena->tris,arena->verts,target);
+    }
+    if (node) return 0;
+    return 1;
+}
+
+int BULLET_TraceTarget(Point3D *start,Point3D *direction,float length,Point3D *hit,
+                       alien_data **hit_alien,BspNode **hit_node,int flags,int exclude,int include)
+{
+    Point3D end;
+    float scale;
+    BspNode *node=0;
+    alien_data *a,*found=0;
+    int i,part,tri;
+    if (flags&0x10000) {
+        double norm=direction->x*direction->x+direction->y*direction->y+direction->z*direction->z;
+        if (norm!=1.0) scale=length/(float)sqrt(norm);
+        else scale=length;
+    } else scale=length;
+    end.x=start->x+direction->x*scale;
+    end.y=start->y+direction->y*scale;
+    end.z=start->z+direction->z*scale;
+    if (flags&1) {
+        for (i=0;i<2;i++) {
+            if (!i) a=damp_arena->alive_alien;
+            else if (damp_arenashowon && damp_arenashow) a=damp_arenashow->alive_alien;
+            else a=0;
+            for (;a;a=a->next) {
+                if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&exclude) ||
+                    (include && !(a->flags&include))) continue;
+                if (hit_vec_bbox_ugly(start,&end,&HIT_BOX(a))) {
+                    find_hit(start,&end,a,&part,&tri);
+                    if (part>=0) found=a;
+                }
+            }
+        }
+    }
+    if (flags&2) {
+        node=intersect_bsp(start,&end,damp_arena->nodes,damp_arena->tris,damp_arena->verts,hit);
+        if (!node && damp_arenashow && !damp_mat_loading)
+            node=intersect_bsp(start,&end,damp_arenashow->nodes,damp_arenashow->tris,damp_arenashow->verts,hit);
+    }
+    if (node) found=0;
+    else if (found) *hit=end;
+    else { *hit=end; return 0; }
+    if (hit_node) *hit_node=node;
+    if (hit_alien) *hit_alien=found;
+    return 1;
+}
+
+int bulletIndex(bullet_move_fn fn)
+{
+    if (fn == BulletMoveHome) return 1;
+    if (fn == BulletMoveGrenade) return 2;
+    if (fn == BulletMoveGrenadePath) return 3;
+    return 0;
+}
+
+bullet_move_fn bullet_index_to_fn(int index)
+{
+    if (index == 1) return BulletMoveHome;
+    if (index == 2) return BulletMoveGrenade;
+    if (index == 3) return BulletMoveGrenadePath;
+    return BulletMoveNormal;
+}
+
+void bullet_fix_enemy(bullet_data *b)
+{
+    if (b && b->state) {
+        b->enemy=&enemies[1];
+        if (b->type==1) b->enemy=&enemies[find_named_enemy("SW_HOME")];
+        else if (b->type==2) b->enemy=&enemies[find_named_enemy("SW_SGREN")];
+        else if (b->type==3) b->enemy=&enemies[find_named_enemy("SW_HGREN")];
+        else if (b->type==4) b->enemy=&enemies[find_named_enemy("SW_LGREN")];
+    }
+}

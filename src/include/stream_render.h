@@ -1,0 +1,234 @@
+#ifndef MDK_STREAM_RENDER_H
+#define MDK_STREAM_RENDER_H
+
+#include "traverse.h"
+#include "stats.h"
+#include "bsp.h"
+#include "win_api.h"
+#include <stddef.h>
+
+enum { STREAM_LAYERS = 32, STREAM_POINTS = 16, STREAM_PLANES = 32 };
+
+#pragma pack(1)
+typedef struct tun {
+    int currentviewdepth, currentcreatedepth;
+    Point3D points[STREAM_LAYERS][STREAM_POINTS];
+    Plane3D planes[STREAM_LAYERS][STREAM_PLANES];
+    float mats[STREAM_LAYERS][12];
+    byte colours[STREAM_LAYERS][STREAM_PLANES];
+    alien_data *aliens[STREAM_LAYERS];
+    float daz, del, dtw, radius;
+    int fadeout, currentcolour, targetcolour;
+    float colourfade;
+    byte lut[768];
+    ssam *wind, *hitside, *hurt[7], *rescue, *apple;
+    s3d *windsound;
+    byte *bg, *planetbmp;
+    int planetdims[3];
+    float fadepalettein;
+    void *save_anim, *fly_anim, *hvr_anim, *wave_anim, *gunt_anim;
+    alien_data *kurt, *gunter, *prof, *bones, *planet, *power150;
+    byte *lightbmp;
+    int laststream;
+    float maxdangles, minradius, maxradius;
+} tun;
+#pragma pack()
+
+typedef char StreamSize[sizeof(tun) == 0x6630 ? 1 : -1];
+typedef char StreamMatsOffset[offsetof(tun, mats) == 0x5808 ? 1 : -1];
+typedef char StreamAliensOffset[offsetof(tun, aliens) == 0x6208 ? 1 : -1];
+typedef char StreamKurtOffset[offsetof(tun, kurt) == 0x6604 ? 1 : -1];
+typedef char StreamAlienSize[sizeof(alien_data) == 0x32e ? 1 : -1];
+typedef char StreamAlienRmatOffset[offsetof(alien_data, rmat) == 0xac ? 1 : -1];
+typedef char StreamAlienSpeedOffset[offsetof(alien_data, speed) == 0x34 ? 1 : -1];
+
+typedef struct StreamSurface StreamSurface;
+typedef struct StreamDirectDraw StreamDirectDraw;
+typedef void (WINAPI *StreamComMethod)(void);
+
+#include "ddraw_types.h"
+typedef struct {
+    StreamComMethod query_interface, add_ref;
+    unsigned long (WINAPI *release)(StreamSurface *);
+    StreamComMethod add_attached_surface, add_overlay_dirty_rect;
+    long (WINAPI *blt)(StreamSurface *, RECT *, StreamSurface *, RECT *, DWORD, void *);
+    StreamComMethod blt_batch, blt_fast, delete_attached_surface, enum_attached_surfaces;
+    StreamComMethod enum_overlay_z_orders, flip, get_attached_surface, get_blt_status;
+    StreamComMethod get_caps, get_clipper, get_color_key, get_dc, get_flip_status;
+    StreamComMethod get_overlay_position, get_palette, get_pixel_format, get_surface_desc;
+    StreamComMethod initialize, is_lost;
+    long (WINAPI *lock)(StreamSurface *, RECT *, SurfaceDesc *, DWORD, void *);
+    StreamComMethod release_dc, restore, set_clipper, set_color_key, set_overlay_position, set_palette;
+    long (WINAPI *unlock)(StreamSurface *, void *);
+} StreamSurfaceVtable;
+struct StreamSurface {
+    StreamSurfaceVtable *vtbl;
+};
+
+typedef struct {
+    StreamComMethod query_interface, add_ref, release, compact, create_clipper, create_palette;
+    long (WINAPI *create_surface)(StreamDirectDraw *, SurfaceDesc *, StreamSurface **, void *);
+} StreamDirectDrawVtable;
+struct StreamDirectDraw {
+    StreamDirectDrawVtable *vtbl;
+};
+
+typedef char SurfaceDescSize[sizeof(SurfaceDesc) == 108 ? 1 : -1];
+extern StreamDirectDraw *direct_draw;
+extern StreamSurface *stream_background_surface, *stream_back_buffer;
+extern byte texture_palette[256][3];
+extern unsigned short (*pack_color)(int, int, int);
+extern int stream_screen_x, stream_screen_y, stream_stereo_scroll;
+extern int stream_scroll_x, stream_scroll_y, stream_frame;
+extern float stream_previous_view[3][4];
+const char *d3d_error_string(long);
+
+#define STREAM_BLT() stream_back_buffer->vtbl->blt( \
+    stream_back_buffer, &dest, stream_background_surface, &src, 0x01000000UL, NULL)
+
+#include "blit.h"
+#include "bsp_object.h"
+extern BLIT stream_planet_blit;
+void STREAM_DrawLight(BspObject *);
+void STREAM_DrawPlanet(BspObject *);
+void draw_alien(BspObject *);
+void DrawObjects(BspObject *, int);
+void suspend_scene(void), resume_scene(void);
+void d3d_submit_triangle(int, int, struct Vertex *, struct Vertex *, struct Vertex *,
+                         TexUV *, TexUV *, TexUV *, int);
+extern Point3D stream_camera_up;
+
+#define POINT_DOT(a, b) ((a).x * (b).x + (a).y * (b).y + (a).z * (b).z)
+#define CROSS(out, a, b) { \
+    (out).x = (a).y * (b).z - (a).z * (b).y; \
+    (out).y = (a).z * (b).x - (a).x * (b).z; \
+    (out).z = (a).x * (b).y - (a).y * (b).x; \
+}
+#define TEND_TO_ZERO(value) { \
+    if ((value) > 0.0) { \
+        (value) -= 1.0; \
+        if ((value) < 0.0) (value) = 0.0f; \
+    } else { \
+        (value) += 1.0; \
+        if ((value) > 0.0) (value) = 0.0f; \
+    } \
+}
+
+#pragma pack(1)
+typedef union StreamColour {
+    unsigned packed;
+    byte rgba[4];
+} StreamColour;
+#pragma pack()
+
+void stream_submit_colour_triangle(Point3D2D *, Point3D2D *, Point3D2D *, int,
+                                   byte *, byte *, byte *);
+void stream_submit_colour_polygon(Point3D2D *, StreamColour *, int, int);
+void xform_pt3D2D(Point3D2D *);
+
+void STREAM_DrawClippedTri(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);
+int STREAM_DrawTri(Point3D2D *, Point3D2D *, Point3D2D *, Plane3D *, int, int, int);
+
+extern tun stream;
+extern matdef stream_light;
+extern float g_frame_dt;
+extern int quit_game;
+void HandleMessages(int), draw_hud(void);
+
+extern int stream_stereo_view;
+extern byte menu_palette[768];
+extern StreamColour glass_rgba_or_stream_alpha[];
+extern byte *stream_blend_luts;
+extern char *hud_bitmap_names[];
+extern const byte colour_ramp[][4];
+
+typedef struct ColourTree ColourTree;
+extern ColourTree colour_tree;
+void COL_GeneratePaletteTree(ColourTree *, byte *);
+void COL_GenerateTransparencyLUT(ColourTree *, byte *, int, byte *);
+void stream_set_detail(int);
+void FlushMessageQueue(void);
+void clearVideo(void), clear_stream_view(void), end_frame(void);
+void SOUND_SetSphereSpace(void);
+void HUD_ReadBitmaps(char **);
+void STREAM_CreateBackground(void);
+void timer_reset(Timing *);
+void timer_frame(void);
+void write_palette(int, int, byte *);
+void setPalette(byte *);
+void stream_left_view(void), stream_right_view(void);
+void stream_eye_offset(int);
+badguy *model_instance_create(badguy *);
+
+#define LOAD_STREAM_SOUND(sample, name, loop) { \
+    get_resource(name, &data); \
+    (sample) = snd_load(name, (Wave *)data, 0x7fff, loop); \
+}
+#define LOAD_STREAM_MODEL(enemy, name) { \
+    get_resource(name, &data); \
+    strcpy((enemy).ename, name); \
+    setup_one_ob((char *)data, 1, &(enemy)); \
+    alloc_enemy(&(enemy)); \
+}
+#define STORE_STREAM_CHANNEL(ch) \
+    glass_rgba_or_stream_alpha[i].rgba[ch] = \
+    glass_rgba_or_stream_alpha[i + 64].rgba[ch] = \
+    glass_rgba_or_stream_alpha[i + 128].rgba[ch] = \
+    glass_rgba_or_stream_alpha[i + 192].rgba[ch] = \
+    glass_rgba_or_stream_alpha[i + 256].rgba[ch] = \
+    glass_rgba_or_stream_alpha[i + 320].rgba[ch] = lut[6 + ch]
+
+#define MAKE_STREAM_LUT(layer, alpha) \
+    COL_GenerateTransparencyLUT(&colour_tree, lut + 6, alpha, \
+                                stream_blend_luts + ((layer) * 64 + i) * 256)
+
+void STREAM_init(void);
+alien_data *STREAM_GetAlien(float, int);
+void STREAM_AddLayer(void);
+alien_data *STREAM_CreateLightBlob(float, Point3D *, float);
+alien_data *STREAM_CreatePlanet(float);
+void STREAM_FreeAlien(alien_data *);
+int STREAM_action(void);
+void STREAM_RenderFrame(void);
+void STREAM_HandleLightBlob(alien_data *);
+void STREAM_HandleGunter(alien_data *);
+void STREAM_HandlePower150(alien_data *);
+void control_stream(void);
+float cos_deg(float);
+extern float stream_x_accel, stream_y_accel;
+#define STORE_STREAM_POSITION(alien) { \
+    (alien)->pos.x = (alien)->rmat[3]; \
+    (alien)->pos.y = (alien)->rmat[7]; \
+    (alien)->pos.z = (alien)->rmat[11]; \
+}
+#define MOVE_TOWARD(value, target, step) { \
+    if ((value) > (target)) { \
+        (value) -= (step); \
+        if ((value) < (target)) (value) = (target); \
+    } else { \
+        (value) += (step); \
+        if ((value) > (target)) (value) = (target); \
+    } \
+}
+
+void STREAM_HandlePlayer(void);
+float STREAM_DetectCollisions(Point3D *, float);
+int STREAM_MoveAlienToLayer(alien_data *, int);
+void STREAM_HandleBones(void);
+void STREAM_HandleProf(alien_data *);
+void STREAM_GetPosInStream(Point3D *, float);
+void STREAM_GetLookMatInStream(float *, float, float);
+void STREAM_CreateCamera(Point3D *, float);
+void STREAM_Draw(void);
+void STREAM_DrawBG(void);
+void STREAM_ReleaseBackground(void);
+
+void free_enemy_clone(badguy *);
+void SOUND_StopDup(s3d *);
+void HUD_FreeBitmaps(void);
+void animate_alien(alien_data *);
+float distance3d(Point3D *, Point3D *);
+void mat_normalise3x4(float *);
+void matvec_normalise(Point3D *);
+
+#endif

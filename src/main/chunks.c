@@ -1,8 +1,8 @@
-/* Opening of chunks.c. PS1 names with PC field sizes and packing. */
+/* Chunk effects. PS1 names with PC field sizes and packing. */
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include "mac_names.h"
 #include "chunks.h"
 #include "materials.h"
 #include "mdkmem.h"
@@ -101,7 +101,7 @@ matdef *CHUNK_FindBitmap(char *name, byte **ptr, int *dims)
     }
     return mat;
 }
-/* UNRESOLVED: unplaced CONST pool */
+
 void CHUNK_Init(void)
 {
     int i;
@@ -183,7 +183,7 @@ static void CHUNK_BuildBlit(matdef *mat, TexUV *uv, byte *data, int *dims)
     create_texture(mat);
 }
 /* Build texture sheets for animations with fixed names. */
-/* UNRESOLVED: needs CHUNK_BuildBlit_ */
+
 void CHUNK_InitBlits(void)
 {
     int i;
@@ -203,7 +203,7 @@ void CHUNK_InitBlits(void)
     }
 }
 /* Lazily build the sheets used by make_blit_enemy_clone. */
-/* UNRESOLVED: extent 196 != 200 */
+/* UNRESOLVED: shape */
 matdef *CHUNK_GetBlit(char *name)
 {
     matdef *mat = find_material(name);
@@ -227,7 +227,7 @@ matdef *CHUNK_GetBlit(char *name)
     return blit;
 }
 /* Release each device texture before freeing its source bitmap. */
-/* UNRESOLVED: unplaced CONST pool */
+
 void CHUNK_UnInit(void)
 {
     int i;
@@ -294,7 +294,7 @@ void CHUNK_UnInit(void)
 
 void CHUNK_ReleaseChunk(chunk *me);
 /* effect_alloc */
-/* UNRESOLVED: needs CHUNK_ReleaseChunk_ */
+
 chunk *CHUNK_GetNewChunk(chunk *parent, int priority)
 {
     chunk *me;
@@ -346,7 +346,7 @@ chunk *CHUNK_GetNewChunk(chunk *parent, int priority)
     return me;
 }
 /* effect_free */
-/* UNRESOLVED: unplaced CONST pool */
+
 void CHUNK_ReleaseChunk(chunk *me)
 {
     if (me->flags & 4) {
@@ -432,9 +432,8 @@ void CHUNK_Setup(chunk *me, Point3D *Origin, float scale, byte basecol, signed c
     }
     me->drawme = CHUNK_Draw;
 }
-/* Following neighbor, included for TU context. */
-/* UNRESOLVED: extent 689 != 692 */
-chunk *CHUNK_CreateTriangle(chunk *parent, Point3D *p1, Point3D *p2, Point3D *p3,
+/* Two-sided triangle whose third triangle slot carries the material table. */
+/* UNRESOLVED: same-size */ chunk *CHUNK_CreateTriangle(chunk *parent, Point3D *p1, Point3D *p2, Point3D *p3,
                             int colour, Point3D *dir, float turnspd,
                             TexUV *t1, TexUV *t2, TexUV *t3, matdef **matlkup)
 {
@@ -488,4 +487,163 @@ chunk *CHUNK_CreateTriangle(chunk *parent, Point3D *p1, Point3D *p2, Point3D *p3
     me->runme = CHUNK_Process;
     me->drawme = CHUNK_Draw;
     return me;
+}
+
+
+extern int g_frame_ticks;
+extern chunk *CHUNK_CreateSmoke(chunk *, Point3D *, float);
+
+int CHUNK_ProcessSmokeDropper(chunk *me)
+{
+    Point3D pos;
+    me->smokefreq -= g_frame_ticks;
+    if (me->smokefreq <= 0) {
+        me->smokefreq = me->defsmokefreq;
+        pos.x = me->mat[3];
+        pos.y = me->mat[7];
+        pos.z = me->mat[11];
+        CHUNK_CreateSmoke(me, &pos, 4);
+    }
+    return CHUNK_Process(me);
+}
+
+/* Blit member of the PC chunk data union. */
+#pragma pack(1)
+typedef struct {
+    matdef *mat;
+    int width, height, area, frames;
+    float size, rate;
+    alien_data *alien;
+    int ref1, ref2, state;
+    Point3D dir;
+    int age;
+} ChunkBlit;
+#pragma pack()
+#define BLIT(me) ((ChunkBlit *)&(me)->data)
+extern void CHUNK_DrawBlit(struct bsp_object *);
+extern int CHUNK_ProcessBubble(chunk *), CHUNK_ProcessWound(chunk *);
+
+chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2)
+{
+    chunk *me = CHUNK_GetNewChunk((chunk *)&al->arena->chunk, 50);
+    if (!me) return me;
+    BLIT(me)->mat = &slimemat[0];
+    BLIT(me)->width = slimedim[0][0];
+    BLIT(me)->height = slimedim[0][1];
+    BLIT(me)->area = slimedim[0][0]*slimedim[0][1];
+    BLIT(me)->frames = slimedim[0][2];
+    BLIT(me)->size = 10;
+    BLIT(me)->rate = 0.5;
+    BLIT(me)->alien = al;
+    BLIT(me)->ref1 = ref1;
+    BLIT(me)->ref2 = ref2;
+    BLIT(me)->state = 32767;
+    BLIT(me)->age = 0;
+    me->life = 2*BLIT(me)->frames - 1;
+    memcpy(me->mat, al->transform + 0x2c, sizeof(me->mat));
+    memset(me->dmat, 0, sizeof(me->dmat));
+    me->mat[3] = pos->x;
+    me->mat[7] = pos->y;
+    me->mat[11] = pos->z;
+    me->bbox.min.x = me->bbox.min.y = me->bbox.min.z = -0.5;
+    me->bbox.max.x = me->bbox.max.y = me->bbox.max.z = 0.5;
+    me->runme = CHUNK_ProcessWound;
+    me->drawme = CHUNK_DrawBlit;
+    return me;
+}
+
+void CHUNK_DestroyDebris(chunk *me)
+{
+    chunk *child;
+    int i;
+    Point3D pos;
+    pos.x = me->mat[3];
+    pos.y = me->mat[7];
+    pos.z = me->mat[11];
+    me->life -= 300;
+    child = CHUNK_GetNewChunk(me, 10);
+    if (child) {
+        child->data.chunk.ntris = 0;
+        memcpy(child->mat, me->mat, sizeof(me->mat));
+        memcpy(child->dmat, me->dmat, sizeof(me->dmat));
+        child->bbox = me->bbox;
+        child->runme = CHUNK_Process;
+        child->drawme = CHUNK_DrawBlit;
+        child->spd[0] = child->spd[1] = child->spd[2] = 0;
+        BLIT(child)->size = 16;
+        BLIT(child)->width = BLIT(child)->height = 64;
+        BLIT(child)->area = 4096;
+        BLIT(child)->mat = &trailmat;
+        BLIT(child)->rate = 1;
+        BLIT(child)->frames = 12;
+        child->life = 11;
+    }
+    for (i = 0; i < 8; ++i) {
+        child = CHUNK_GetNewChunk(me, 0);
+        if (!child) break;
+        CHUNK_Setup(child, &pos, 1, 48, 16);
+    }
+}
+
+#include "bsp_object.h"
+#include "xform3d.h"
+extern float viewMatrix[12];
+extern int option_b;
+extern void model_draw_parts(Object *, int, float *, int);
+extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
+
+void CHUNK_DrawDebris(struct bsp_object *obj)
+{
+    float mat[12];
+    chunk *me = obj->owner.debris;
+    matdef **save;
+    matmult(viewMatrix, me->mat, mat);
+    if (option_b) {
+        DRAW_CreatePolyList(me->data.object.objlist, me->data.object.nobjs, mat,
+                            me->data.object.matlkup, 0);
+    } else {
+        save = materials.active_textures;
+        materials.active_textures = me->data.object.matlkup;
+        model_draw_parts(me->data.object.objlist, me->data.object.nobjs, mat, 0);
+        materials.active_textures = save;
+    }
+}
+
+#include "stream.h"
+extern void STREAMER_Draw3(struct streamer *, float *);
+
+void CHUNK_DrawStreamer(struct bsp_object *obj)
+{
+    STREAMER_Draw3(obj->owner.debris->data.streamer.streamer, viewMatrix);
+}
+
+#include "bsp.h"
+extern arena_struct *damp_arena, *damp_arenashow;
+extern int damp_mat_loading;
+
+extern struct BspNode *intersect_bsp(Point3D *, Point3D *, struct BspNode *,
+                                     Triangle *, Point3D *, Point3D *);
+extern arena_struct *arena_name(arena_struct *, Point3D *, Point3D *);
+/* UNRESOLVED: same-size */
+struct BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start,
+                                              Point3D *end, Point3D *inter)
+{
+    arena_struct *arena = me->arena;
+    struct BspNode *hit;
+    hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
+    if (!hit && me->arena != damp_arena) {
+        arena = damp_arena;
+        hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
+    }
+    if (!hit && damp_arenashow && !damp_mat_loading && me->arena != damp_arenashow) {
+        arena = damp_arenashow;
+        hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
+    }
+    if (hit) {
+        if (arena != me->arena)
+            me->newarena = arena;
+        return hit;
+    }
+    me->newarena = arena_name(me->arena, start, end);
+    return 0;
 }

@@ -1,14 +1,7 @@
 #ifndef MDK_XFORM3D_H
 #define MDK_XFORM3D_H
 
-#include "geometry.h"
-
-#pragma pack(1)
-typedef struct {
-    float x, y, z, sx, sy;
-    int clipflags;
-} Point3D2D;
-#pragma pack()
+#include "projected.h"
 
 
 void transformPoint(float *, Point3D *, Point3D *);

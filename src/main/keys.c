@@ -9,7 +9,7 @@
 #include "control_data.h"
 #include "keys.h"
 extern int illegal_demo;
-extern char key_message[];
+extern char diagnostic_buffer[];
 void stopDemo(void);
 void SAVE_StopDemoPlayback(void);
 void writePacket(unsigned tag, const void *data);
@@ -56,7 +56,7 @@ void clear_key_bits(void)
     memset(key_bits, 0, sizeof(*key_bits));
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 void init_keys(void)
 {
     if (!installed) {
@@ -67,7 +67,7 @@ void init_keys(void)
     }
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 void close_keys(void)
 {
     if (installed)
@@ -76,7 +76,7 @@ void close_keys(void)
 
 void reset_keys(void);
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 void wait_for_key_release(void)
 {
     int state = 0;
@@ -93,9 +93,9 @@ void wait_for_key_release(void)
                 state = 2;
         } else if (state == 2) {
             if (!(key_bits->down[0] & BIT(ESC))) {
-                sprintf(key_message, "KEYBITS %8.8X %8.8X %8.8X %8.8X",
+                sprintf(diagnostic_buffer, "KEYBITS %8.8X %8.8X %8.8X %8.8X",
                         key_bits->down[0], key_bits->down[1], key_bits->down[2], key_bits->down[3]);
-                debug_error(key_message);
+                debug_error(diagnostic_buffer);
                 break;
             }
         }
@@ -103,7 +103,7 @@ void wait_for_key_release(void)
     reset_keys();
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 void reset_keys(void)
 {
     pressed[0] = pressed[1] = pressed[2] = pressed[3] = 0;
@@ -112,7 +112,7 @@ void reset_keys(void)
     memset(&keys, 0, sizeof(keys));
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 void clear_history(void)
 {
     memset(ring.text, ' ', HISTORY);
@@ -120,7 +120,7 @@ void clear_history(void)
 }
 
 /* Return the end so callers can compare suffixes at negative offsets. */
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 char *key_history(void)
 {
     static char text[HISTORY + 1];
@@ -133,7 +133,7 @@ char *key_history(void)
     return text + HISTORY;
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 int first_key(void)
 {
     int i;
@@ -162,7 +162,7 @@ int read_key(void)
     return key;
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 int key_character(int key)
 {
     int ch;
@@ -183,7 +183,7 @@ int key_held(int key)
     return DOWN(key);
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 int key_pressed(int key)
 {
     if (key == SHIFT) return keys.values[KEY_SHIFT];
@@ -192,7 +192,7 @@ int key_pressed(int key)
     return HIT(key);
 }
 
-/* UNRESOLVED: keyboard data includes a pointer into its own segment */
+
 void update_keys(void)
 {
     int i;

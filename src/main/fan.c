@@ -9,10 +9,7 @@
 
 /* Fan.script holds the name in this module. The remaining fields start at +12. */
 #pragma pack(1)
-typedef struct hotspot_struct {
-    int type, id, param;
-    BoundBox area;
-} Hotspot;
+typedef struct hotspot_struct Hotspot;
 typedef struct {
     int id, direction, fadetype;
     float strength;

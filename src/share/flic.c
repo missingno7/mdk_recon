@@ -4,7 +4,7 @@
 #include "mdkfile.h"
 #include "mdkmem.h"
 #include "menu.h"
-
+#include "mac_names.h"
 #define FLI_MAGIC    0xaf11
 #define FLC_MAGIC    0xaf12
 #define FRAME_MAGIC  0xf1fa
@@ -48,8 +48,8 @@ static FLICFN handlers[][5] = {
     { flic_palette256, flic_palette64, flic_delta, flic_byte_run, flic_copy }
 };
 
-/* UNRESOLVED: handler table requires the held delta decoder */
-int open_memory_movie(byte *data, FLIC *f, byte mode)
+
+int FLIC_OpenMem(byte *data, FLIC *f, byte mode)
 {
     FlicHeader h;
     unsigned flags = FLIC_MEMORY;
@@ -87,7 +87,7 @@ int open_memory_movie(byte *data, FLIC *f, byte mode)
     return 0;
 }
 
-/* UNRESOLVED: handler table requires the held delta decoder */
+
 int FLIC_Open(char *filename, FLIC *f, byte mode, unsigned flags)
 {
     FlicHeader h;
@@ -163,8 +163,8 @@ void close_movie(FLIC *f)
         fclose(f->fp);
 }
 
-/* UNRESOLVED: handler table requires the held delta decoder */
-void reset_movie(void)
+
+void FLIC_FreeTempMemory(void)
 {
     flic_buffer = NULL;
 }
@@ -176,8 +176,8 @@ int movie_done(FLIC *f)
     return 0;
 }
 
-/* UNRESOLVED: handler table requires the held delta decoder */
-int advance_movie(FLIC *f)
+
+int FLIC_NextFrame(FLIC *f)
 {
     FrameHeader frame;
     ChunkHeader *chunk;
@@ -321,7 +321,7 @@ static void flic_byte_run(FLIC *f, byte *src)
     }
 }
 
-/* UNRESOLVED: boundary needs review */
+
 static void flic_delta(FLIC *f, byte *src)
 {
     byte *line = f->pixels, *dest;

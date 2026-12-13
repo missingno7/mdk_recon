@@ -1,0 +1,349 @@
+/* Inferred path share/drawobj.c from the PC function group. */
+#include <stdio.h>
+#include <stdlib.h>
+#include "drawtri.h"
+#include "materials.h"
+#include "xform3d.h"
+#include "mac_names.h"
+enum { MAX_VERTICES = 4096, VERTEX_STACK_DEPTH = 8, MAX_POLYGONS = 4096 };
+enum { CLIP_NEAR = 0x10 };
+/* The sort selector uses 0, 1, and 2 independently of the clip flags. */
+enum { DEPTH_SUM = 0, DEPTH_MAX, DEPTH_MIN };
+
+#include "bsp_object.h"
+#pragma pack(1)
+
+typedef union { float value; int key; } SortDepth;
+
+typedef struct {
+    SortDepth depth;
+    Triangle *triptr;
+    union {
+        Point3D2D *vertices;
+        BspObject *effect;
+    } subject;
+    matdef **textures;
+} sorttri;
+#pragma pack()
+
+extern int drawscreen, quit_game;
+extern float viewMatrix[12];
+void model_draw_triangle(Point3D2D *, Point3D2D *, Point3D2D *,
+                         TexUV *, TexUV *, TexUV *, int);
+void draw_effect(Point3D2D *, Point3D2D *, int, int);
+
+Point3D2D *vstackbaseptr[VERTEX_STACK_DEPTH];
+int vstacknverts[VERTEX_STACK_DEPTH];
+Point3D2D tfverts[MAX_VERTICES];
+int nsorts;
+static sorttri sort_records[MAX_POLYGONS];
+static sorttri *polysort_list[MAX_POLYGONS];
+
+int ntfverts = 0;
+int vstatestackindex = 0;
+Point3D2D *tf_base = tfverts;
+static unsigned sort_type = DEPTH_SUM;
+
+void DRAW_SetSortType(int type)
+{
+    sort_type = type;
+}
+
+void DRAW_PushVertexSpaceState(void)
+{
+    if (vstatestackindex == VERTEX_STACK_DEPTH) {
+        debug_error("No more vertex stack space");
+    } else {
+        vstackbaseptr[vstatestackindex] = tf_base;
+        vstacknverts[vstatestackindex++] = ntfverts;
+    }
+}
+
+void DRAW_PopVertexSpaceState(void)
+{
+    if (vstatestackindex == 0) {
+        debug_error("cannot pop from vertex stack");
+    } else {
+        --vstatestackindex;
+        tf_base = vstackbaseptr[vstatestackindex];
+        ntfverts = vstacknverts[vstatestackindex];
+    }
+}
+
+Point3D2D *DRAW_GetVertexSpace(int count)
+{
+    Point3D2D *base;
+
+    if (ntfverts + count > MAX_VERTICES) {
+        char message[256];
+        sprintf(message, "Too many vertices requested: %d req, %d in use", count, ntfverts);
+        debug_error(message);
+        if (!drawscreen)
+            debug_error("Guess what?");
+        base = NULL;
+        quit_game = 1;
+    } else {
+        base = tf_base;
+        tf_base += count;
+        ntfverts += count;
+    }
+    return base;
+}
+
+void DRAW_ReleaseVertexSpace(Point3D2D *base, int count)
+{
+    int used = tf_base - base;
+    if (used == count) {
+        ntfverts -= count;
+        tf_base = base;
+    } else if (used > count) {
+        debug_error("Vertices released in wrong order or not enough vertices released");
+    } else {
+        debug_error("Too many vertices released for this pointer");
+    }
+}
+
+static int compare(const void *left, const void *right)
+{
+    /* Positive floating-point depths sort in the same order as their bit patterns. */
+    return (*(sorttri * const *)right)->depth.key -
+           (*(sorttri * const *)left)->depth.key;
+}
+
+#define FACE_TRIANGLE(result, a, b, c) \
+    if (((a)->clipflags | (b)->clipflags | (c)->clipflags) & CLIP_NEAR) { \
+        struct { Point3D u, v, normal; } face; \
+        face.u.x = (b)->x - (a)->x; \
+        face.u.y = (b)->y - (a)->y; \
+        face.u.z = (b)->z - (a)->z; \
+        face.v.x = (c)->x - (b)->x; \
+        face.v.y = (c)->y - (b)->y; \
+        face.v.z = (c)->z - (b)->z; \
+        face.normal.x = face.u.y * face.v.z - face.v.y * face.u.z; \
+        face.normal.y = face.v.x * face.u.z - face.u.x * face.v.z; \
+        face.normal.z = face.u.x * face.v.y - face.v.x * face.u.y; \
+        (result) = (b)->y * face.normal.y + (b)->x * face.normal.x + (b)->z * face.normal.z; \
+    } else { \
+        (result) = ((b)->sx - (a)->sx) * ((c)->sy - (a)->sy) - \
+                   ((b)->sy - (a)->sy) * ((c)->sx - (a)->sx); \
+    }
+
+#define SET_TRIANGLE_DEPTH(depth, a, b, c) \
+    switch (sort_type) { \
+    case DEPTH_SUM: \
+        (depth) = (a)->z; \
+        (depth) += (b)->z; \
+        (depth) += (c)->z; \
+        break; \
+    case DEPTH_MAX: \
+        (depth) = (a)->z; \
+        if ((b)->z > (depth)) (depth) = (b)->z; \
+        if ((c)->z > (depth)) (depth) = (c)->z; \
+        break; \
+    case DEPTH_MIN: \
+        (depth) = (a)->z; \
+        if ((b)->z < (depth)) (depth) = (b)->z; \
+        if ((c)->z < (depth)) (depth) = (c)->z; \
+        break; \
+    }
+/* UNRESOLVED: same-size */
+void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_mask)
+{
+    int part, i, queued = 0;
+    sorttri **item;
+    Triangle *tri;
+    Point3D2D *c, *a, *b;
+    Point3D point;
+    float depth;
+
+    tri_is_floor = 0;
+    DRAW_PushVertexSpaceState();
+    for (part = 0; part < count; ++part, ++objects) {
+        if (hide_mask & (1UL << part))
+            continue;
+        objects->tfvertbase = DRAW_GetVertexSpace(objects->nverts);
+        if (!objects->tfvertbase)
+            continue;
+        for (i = 0; i < objects->nverts; ++i) {
+            point = objects->verts[i];
+            project_point(matrix, &point, (Point3D2D *)objects->tfvertbase + i);
+        }
+        tri = objects->tris;
+        for (i = 0; i < objects->ntris; ++i, ++tri) {
+            a = (Point3D2D *)objects->tfvertbase + tri->t1;
+            b = (Point3D2D *)objects->tfvertbase + tri->t2;
+            c = (Point3D2D *)objects->tfvertbase + tri->t3;
+            FACE_TRIANGLE(depth, a, b, c)
+            if (0.0f <= depth) {
+                SET_TRIANGLE_DEPTH(depth, a, b, c)
+                depth += 8000.0f;
+                if (queued >= MAX_POLYGONS) {
+                    debug_error("Too many polygons for current sort list");
+                    break;
+                }
+                polysort_list[queued] = &sort_records[queued];
+                sort_records[queued].depth.value = depth;
+                sort_records[queued].subject.vertices = objects->tfvertbase;
+                sort_records[queued].triptr = tri;
+                ++queued;
+            }
+        }
+    }
+
+    qsort(polysort_list, queued, sizeof *polysort_list, compare);
+    item = polysort_list;
+    for (i = 0; i < queued; ++i) {
+        Point3D2D *vertices = (*item)->subject.vertices;
+        tri = (*item++)->triptr;
+        model_draw_triangle(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
+                            &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
+    }
+    DRAW_PopVertexSpaceState();
+}
+/* UNRESOLVED: same-size */
+void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned long hide_mask)
+{
+    int part, i;
+    Triangle *tri;
+    Point3D point;
+    float facing;
+
+    tri_is_floor = 0;
+    for (part = 0; part < count; ++part, ++objects) {
+        if (hide_mask & (1UL << part))
+            continue;
+        objects->tfvertbase = DRAW_GetVertexSpace(objects->nverts);
+        if (!objects->tfvertbase)
+            continue;
+        for (i = 0; i < objects->nverts; ++i) {
+            point = objects->verts[i];
+            project_point(matrix, &point, (Point3D2D *)objects->tfvertbase + i);
+        }
+        tri = objects->tris;
+        for (i = 0; i < objects->ntris; ++tri, ++i) {
+            Point3D2D *c, *a, *b;
+            a = (Point3D2D *)objects->tfvertbase + tri->t1;
+            b = (Point3D2D *)objects->tfvertbase + tri->t2;
+            c = (Point3D2D *)objects->tfvertbase + tri->t3;
+            FACE_TRIANGLE(facing, a, b, c)
+            if (0.0f <= facing) {
+                model_draw_triangle(a, b, c, &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
+            }
+        }
+
+        DRAW_ReleaseVertexSpace(objects->tfvertbase, objects->nverts);
+    }
+}
+
+void DRAW_CreateDummyPolyInList(BspObject *effect)
+{
+    SortDepth depth;
+
+    if (nsorts >= MAX_POLYGONS) {
+        debug_error("Too many polygons for current sort list");
+        return;
+    }
+    polysort_list[nsorts] = &sort_records[nsorts];
+    switch (sort_type) {
+    case DEPTH_SUM:
+        depth.value = effect->avgz * 3.0f + 8000.0f;
+        sort_records[nsorts].depth.key = depth.key;
+        break;
+    case DEPTH_MAX:
+    case DEPTH_MIN:
+        depth.value = effect->avgz + 8000.0f;
+        sort_records[nsorts].depth.key = depth.key;
+        break;
+    }
+    sort_records[nsorts].subject.effect = effect;
+    sort_records[nsorts++].triptr = NULL;
+}
+
+void DRAW_CreatePolyList(Object *objects, int count, float *matrix, matdef **textures,
+                       unsigned long hide_mask)
+{
+    int part, i;
+    Point3D2D *c, *a, *b;
+    Point3D point;
+    float depth;
+
+    for (part = 0; part < count; ++part, ++objects) {
+        Triangle *tri;
+        if (hide_mask & (1UL << part))
+            continue;
+        objects->tfvertbase = DRAW_GetVertexSpace(objects->nverts);
+        if (!objects->tfvertbase)
+            continue;
+        for (i = 0; i < objects->nverts; ++i) {
+            point = objects->verts[i];
+            project_point(matrix, &point, (Point3D2D *)objects->tfvertbase + i);
+        }
+        tri = objects->tris;
+        for (i = 0; i < objects->ntris; ++i, ++tri) {
+            a = (Point3D2D *)objects->tfvertbase + tri->t1;
+            b = (Point3D2D *)objects->tfvertbase + tri->t2;
+            c = (Point3D2D *)objects->tfvertbase + tri->t3;
+            FACE_TRIANGLE(depth, a, b, c)
+            if (0.0f <= depth) {
+                SET_TRIANGLE_DEPTH(depth, a, b, c)
+                depth += 8000.0f;
+                if (nsorts >= MAX_POLYGONS) {
+                    debug_error("Too many polygons for current sort list");
+                    return;
+                }
+                polysort_list[nsorts] = &sort_records[nsorts];
+                sort_records[nsorts].textures = textures;
+                sort_records[nsorts].depth.value = depth;
+                sort_records[nsorts].subject.vertices = objects->tfvertbase;
+                sort_records[nsorts++].triptr = tri;
+            }
+        }
+    }
+}
+
+void DRAW_ClearPolyList(void)
+{
+    nsorts = 0;
+}
+/* UNRESOLVED: same-size */
+void DRAW_SortAndDrawPolyList(void)
+{
+    matdef **previous_textures;
+    sorttri **item, *record;
+    int i;
+    Triangle *tri;
+    Point3D2D *vertices;
+    BspObject *effect;
+
+    tri_is_floor = 0;
+    qsort(polysort_list, nsorts, sizeof *polysort_list, compare);
+    previous_textures = materials.active_textures;
+    item = polysort_list;
+    for (i = 0; i < nsorts; ++i, ++item) {
+        record = *item;
+        tri = record->triptr;
+        if (tri) {
+            vertices = record->subject.vertices;
+            materials.active_textures = record->textures;
+            model_draw_triangle(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
+                                &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
+            materials.active_textures = previous_textures;
+        } else {
+            effect = record->subject.effect;
+            effect->func(effect);
+        }
+    }
+    materials.active_textures = previous_textures;
+}
+
+void DRAW_bsp_line(BspObject *effect)
+{
+    Point3D2D from, to;
+    Point3D endpoint;
+
+    project_point(viewMatrix, &effect->bbox.min, &from);
+    endpoint = effect->bbox.max;
+    endpoint.z = effect->avgz;
+    project_point(viewMatrix, &endpoint, &to);
+    draw_effect(&from, &to, 0x11, 0x25);
+}

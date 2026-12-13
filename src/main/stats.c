@@ -53,15 +53,15 @@ static struct {
     get_resource(name, &temp); \
     stats.dest = snd_load(name, (Wave *)temp, 32767, loop)
 
-/* UNRESOLVED: object references unproved */
+
 void stats_init(int newgame)
 {
     int i;
     byte *temp;
 
-    texture_mode(0);
+    setup_material_textures(0);
     game_state = 6;
-    clear_messages();
+    FlushMessageQueue();
     clearVideo();
     memset(enemies, 0, sizeof(enemies));
     memset(aliens, 0, sizeof(aliens));
@@ -119,7 +119,7 @@ void stats_init(int newgame)
     stats.lastmode = 0;
     if (!newgame) stats.mode = INTERIOR;
     else stats.mode = MAP;
-    texture_mode(3);
+    setup_material_textures(3);
 }
 
 void stats_finit(void)
@@ -132,7 +132,7 @@ void stats_finit(void)
             free_enemy(&enemies[i]);
 }
 
-/* UNRESOLVED: object references unproved */
+
 int stats_runendtimer(void)
 {
     int i;
@@ -143,7 +143,7 @@ int stats_runendtimer(void)
             stats.endtimer = 0;
         else
             for (i = 0; i < 31; i++)
-                if (controls[i]) stats.endtimer = 0;
+                if (keyinput.values[i]) stats.endtimer = 0;
         if (stats.endtimer <= 0.0) {
             stats.endtimer = 0;
             if (stats.speed) stats.fadeout = stats.fadeoutspeed * g_timing.g_frame_dt * 2.0;
@@ -155,13 +155,13 @@ int stats_runendtimer(void)
     return 0;
 }
 
-/* UNRESOLVED: object references unproved */
+
 int stats_action(void)
 {
     SOUND_Process(NULL);
     if (escape_key) {
         stats.skipcurrent = 1;
-    } else if (controls[6] || controls[4]) {
+    } else if (keyinput.fire || keyinput.jump) {
         stats.skipcurrent = 0;
         stats.speed = 1;
     } else {
@@ -176,14 +176,14 @@ int stats_action(void)
             stats.fadein = 1;
             setPalette(stats.lut);
         } else if (stats.mode == INTERIOR)
-            fade_start(stats.fadein, stats.lut, 255, 255, 255);
+            gfx_setfade(stats.fadein, stats.lut, 255, 255, 255);
         else
-            fade_start(stats.fadein, stats.lut, 0, 0, 0);
+            gfx_setfade(stats.fadein, stats.lut, 0, 0, 0);
     } else if (stats.fadeout != 0.0 && stats.fadeout != 1.0) {
         if (stats.speed) stats.fadeout += stats.fadeoutspeed * g_timing.g_frame_dt * 2.0;
         else stats.fadeout += stats.fadeoutspeed * g_timing.g_frame_dt * 1.0;
         if (stats.fadeout >= 1.0) stats.fadeout = 1;
-        fade_start(1.0 - stats.fadeout, stats.lut, 0, 0, 0);
+        gfx_setfade(1.0 - stats.fadeout, stats.lut, 0, 0, 0);
     }
 
     switch (stats.mode) {
@@ -193,7 +193,7 @@ int stats_action(void)
         if (stats_runstats()) {
             level_index++;
             if (level_index == 6) return 1;
-            save_progress(1);
+            optsave_init(1);
             stats.mode = MAP;
         }
         break;
@@ -207,7 +207,7 @@ int stats_action(void)
     return 0;
 }
 
-/* UNRESOLVED: object references unproved */
+
 int stats_rundebrief(void)
 {
     int end = 0;
@@ -281,7 +281,7 @@ int stats_rundebrief(void)
     return 0;
 }
 
-/* UNRESOLVED: object references unproved */
+
 int stats_runmap(void)
 {
     int end = 0;
@@ -333,7 +333,7 @@ int stats_runmap(void)
     return 0;
 }
 
-/* UNRESOLVED: object references unproved */
+
 int stats_runinterior(void)
 {
     if (stats.lastmode != INTERIOR) {
@@ -349,7 +349,7 @@ int stats_runinterior(void)
     return stats_runendtimer();
 }
 
-/* UNRESOLVED: object references unproved */
+
 int stats_runstats(void)
 {
     int i;
@@ -402,7 +402,7 @@ int stats_runstats(void)
     return 0;
 }
 
-/* UNRESOLVED: object references unproved */
+
 void stats_draw_heads(void)
 {
     alien_data *head;
@@ -444,19 +444,19 @@ void stats_draw_heads(void)
         count++;
         if (count == 1) {
             begin_scene();
-            begin_buffer(&stats_buffer);
+            begin_batch(&main_batch);
         }
         model_draw_parts(head->model->objlist, head->model->numobjs, TRANSFORM(head).tform, 0);
         MOTION(head).vpn += g_timing.g_frame_dt * 157.0;
         materials.active_textures = old;
     }
     if (count) {
-        end_buffer(&stats_buffer);
+        end_batch(&main_batch);
         end_scene();
     }
 }
 
-/* UNRESOLVED: extent 160 != 140 */
+
 void stats_draw_bar(int y, int x, int height, int maxwidth, int n, int maxn, char *mess)
 {
     int drawlen;
@@ -474,7 +474,7 @@ void stats_draw_bar(int y, int x, int height, int maxwidth, int n, int maxn, cha
 #define ROW_VALUE(column) \
     ((score_rows_2[i][column] - score_rows[i][column]) * posfrac + score_rows[i][column])
 
-/* UNRESOLVED: object references unproved */
+
 void draw_stats_item(int i, float posfrac, int skip, int speed)
 {
     /* The caller routes HEADS to draw_heads_item. Only rows 0..4 reach here. */
@@ -560,7 +560,7 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
     }
 }
 
-/* UNRESOLVED: extent 716 != 720 */
+/* UNRESOLVED: shape */
 void draw_heads_item(int i, float posfrac, int skip, int speed)
 {
     int x;
@@ -620,7 +620,7 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
     }
 }
 
-/* UNRESOLVED: object references unproved */
+
 void stats_registeralien(alien_data *me)
 {
     char *ename;
@@ -635,7 +635,7 @@ void stats_registeralien(alien_data *me)
     }
 }
 
-/* UNRESOLVED: object references unproved */
+
 void stats_registeralienkill(alien_data *me)
 {
     int i;

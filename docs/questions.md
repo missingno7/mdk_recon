@@ -24,3 +24,9 @@ lean-vm01a (candidates/vm01a/REPORT.md) matched local_to_world STRICT only under
 Under `debug` the remaining 23 functions differ late (jump targets off by a few bytes, owned fill). Hypothesis: this
 TU (home of the 104 KB interpreter) was built with -od, perhaps because of the function's size. Open: -od vs -d2 vs
 -d1 discrimination, and whether other TUs share it. Tests must be one-axis probes on several functions.
+
+## Q10: Retire src/include/mac_names.h
+integ4 added an alias header: 49 Mac source spellings are #defined to the PC labels that config/symbols.json still
+reserves (conflicts). Bytes are unaffected, but the source carries a translation layer. Retire it in the Mac rename
+pass: amend the DB identities (symbols.py amend, with evidence from research/mac/conflicts.csv), then drop the
+header.

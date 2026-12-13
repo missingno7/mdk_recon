@@ -17,26 +17,26 @@
 #include "mdkstate.h"
 #include "archive.h"
 
-extern struct ExecuteBuffer stats_buffer;
+
 extern alien_data aliens[400], *free_alien;
 extern badguy enemies[80];
 extern int enemies_created, enemies_killed, headshots, fire_ticks, on_target_ticks;
 extern int rounds_fired, hits;
-extern int controls[31];
+#include "control_data.h"
 
-void texture_mode(int flags);
-void clear_messages(void);
+void setup_material_textures(int flags);
+void FlushMessageQueue(void);
 void load_material_file(char *, Allocate);
 void release_materials(void);
 void setup_one_ob(char *, int, badguy *);
 void alloc_enemy(badguy *);
 void free_enemy(badguy *);
 
-void fade_start(float, byte *, int, int, int);
+void gfx_setfade(float, byte *, byte, byte, byte);
 void set_palette(byte *, int);
-void save_progress(int);
-void begin_buffer(struct ExecuteBuffer *);
-void end_buffer(struct ExecuteBuffer *);
+void optsave_init(int);
+
+
 
 int stats_rundebrief(void);
 int stats_runmap(void);
