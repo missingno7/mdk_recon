@@ -1,0 +1,146 @@
+{
+  "driver": {
+    "0x55629": {
+      "instruction": "call 0x7f8e4",
+      "encoding": "e8b6a20200"
+    },
+    "0x5562e": {
+      "instruction": "call 0x73c04",
+      "encoding": "e8d1e50100"
+    },
+    "0x7f8e4": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x7f914": {
+      "instruction": "mov eax, 0x6947f894",
+      "encoding": "b894f84769"
+    },
+    "0x7f919": {
+      "instruction": "call 0x5f510",
+      "encoding": "e8f2fbfdff"
+    },
+    "0x7f8c3": {
+      "instruction": "call 0x7f5b8",
+      "encoding": "e8f0fcffff"
+    }
+  },
+  "schedule": {
+    "0x7f5b8": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x7f66d": {
+      "instruction": "mov ebp, eax",
+      "encoding": "89c5"
+    },
+    "0x7f710": {
+      "instruction": "mov edx, dword ptr [esp + 0xc]",
+      "encoding": "8b54240c"
+    }
+  },
+  "savings": {
+    "0x68994": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x68ec5": {
+      "instruction": "call 0x68974",
+      "encoding": "e8aafaffff"
+    },
+    "0x52808": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x5288b": {
+      "instruction": "mov eax, dword ptr [0x6949ec78]",
+      "encoding": "a178ec4969"
+    },
+    "0x70d60": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x70d6e": {
+      "instruction": "call 0x824b4",
+      "encoding": "e841170100"
+    },
+    "0x70d73": {
+      "instruction": "mov dword ptr [0x6949ec78], eax",
+      "encoding": "a378ec4969"
+    }
+  },
+  "allocation": {
+    "0x70868": {
+      "instruction": "push esi",
+      "encoding": "56"
+    },
+    "0x70915": {
+      "instruction": "mov ecx, 0xffffffff",
+      "encoding": "b9ffffffff"
+    },
+    "0x7095a": {
+      "instruction": "mov byte ptr [esp + 0x1c], al",
+      "encoding": "8844241c"
+    },
+    "0x70973": {
+      "instruction": "mov ecx, dword ptr [esp + 4]",
+      "encoding": "8b4c2404"
+    },
+    "0x70a42": {
+      "instruction": "mov eax, ebx",
+      "encoding": "89d8"
+    },
+    "0x70320": {
+      "instruction": "push esi",
+      "encoding": "56"
+    },
+    "0x7076c": {
+      "instruction": "push ecx",
+      "encoding": "51"
+    },
+    "0x5276c": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    }
+  },
+  "scratch": {
+    "0x7df6c": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x7dfd0": {
+      "instruction": "mov eax, dword ptr [esi]",
+      "encoding": "8b06"
+    },
+    "0x7dfdc": {
+      "instruction": "mov edi, dword ptr [eax + 4]",
+      "encoding": "8b7804"
+    },
+    "0x7dfe8": {
+      "instruction": "test dword ptr [eax], ebx",
+      "encoding": "8518"
+    },
+    "0x7e076": {
+      "instruction": "call 0x7df6c",
+      "encoding": "e8f1feffff"
+    },
+    "0x7e07b": {
+      "instruction": "test eax, eax",
+      "encoding": "85c0"
+    }
+  },
+  "symbols": {
+    "0x18580": {
+      "instruction": "push ecx",
+      "encoding": "51"
+    },
+    "0x183e8": {
+      "instruction": "push ebx",
+      "encoding": "53"
+    },
+    "0x9930": {
+      "instruction": "push edx",
+      "encoding": "52"
+    }
+  }
+}

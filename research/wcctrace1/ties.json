@@ -1,0 +1,48 @@
+[
+  {
+    "case": "camera",
+    "decision": 7,
+    "source": "ticks",
+    "savings": 4,
+    "candidates": {
+      "edx": 0,
+      "ecx": 0,
+      "ebx": 0,
+      "edi": 0
+    },
+    "observed": "edi",
+    "target": "edx",
+    "if_already_used": "edx"
+  },
+  {
+    "case": "nuke",
+    "decision": 4,
+    "source": "arena",
+    "savings": 11261,
+    "candidates": {
+      "eax": 8,
+      "edx": 4,
+      "ecx": 8,
+      "edi": 0
+    },
+    "observed": "ecx",
+    "target": "eax",
+    "if_already_used": "eax"
+  },
+  {
+    "case": "draw",
+    "decision": 45,
+    "source": "w",
+    "savings": 2,
+    "candidates": {
+      "edx": 0,
+      "ebx": 0,
+      "esi": 0,
+      "edi": 0
+    },
+    "observed": "edx",
+    "target": "eax",
+    "if_already_used": "edx",
+    "if_eax_free": "eax"
+  }
+]

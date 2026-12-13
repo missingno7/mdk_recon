@@ -1,0 +1,145 @@
+[
+  {
+    "name": "event_loop_",
+    "tu": "src/main/main.c",
+    "oracle": [
+      [
+        "0x40211d",
+        "cmp",
+        "dword ptr [0x490638], 0"
+      ],
+      [
+        "0x402181",
+        "mov",
+        "dword ptr [0x490638], ecx"
+      ]
+    ],
+    "baseline": {
+      "status": "DIFF",
+      "size": 1544,
+      "sha256": "686f445daca4d32832678d957cc01405a25442bb59f852892dd209a7194df5f4",
+      "hits": [
+        [
+          "0x40211a",
+          "cmp",
+          "dword ptr [0x573b60], 0"
+        ],
+        [
+          "0x40217e",
+          "mov",
+          "dword ptr [0x573b60], ecx"
+        ]
+      ]
+    },
+    "probe": {
+      "status": "DIFF",
+      "size": 1544,
+      "sha256": "52838ec9f0abf87700be455a1a1f12ebda81f5d7efecfcab5d8ee8ff488ab43a",
+      "hits": [
+        [
+          "0x40211a",
+          "cmp",
+          "dword ptr [0x490638], 0"
+        ],
+        [
+          "0x40217e",
+          "mov",
+          "dword ptr [0x490638], ecx"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "FALL3D_RenderAliens_",
+    "tu": "src/main/fall_3d.c",
+    "oracle": [
+      [
+        "0x411db6",
+        "mov",
+        "ecx, dword ptr [ecx + 0x2c8]"
+      ]
+    ],
+    "baseline": {
+      "status": "DIFF",
+      "size": 928,
+      "sha256": "c5f6824274c816422a63d4613dce9f6f2083f71ffb42f7a2bdfb609b0f5b9518",
+      "hits": [
+        [
+          "0x411d8c",
+          "mov",
+          "ecx, dword ptr [ecx + 0x2b0]"
+        ]
+      ]
+    },
+    "probe": {
+      "status": "DIFF",
+      "size": 928,
+      "sha256": "59c3daeca1ef461a307c6cffc26c817f404e5fbb365f82c2c993c89171db5642",
+      "hits": [
+        [
+          "0x411d8c",
+          "mov",
+          "ecx, dword ptr [ecx + 0x2c8]"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "do_bullet_camera_",
+    "tu": "src/main/tr_bull.c",
+    "oracle": [
+      [
+        "0x461ce4",
+        "call",
+        "0x4339a0"
+      ]
+    ],
+    "baseline": {
+      "status": "DIFF",
+      "size": 436,
+      "sha256": "67473a35e59c4f1e97a6630fe6c4b16a458d1cfc064ccebecd351f47e188a6cb",
+      "hits": [
+        [
+          "0x461ce5",
+          "call",
+          "0x433b28"
+        ]
+      ]
+    },
+    "probe": {
+      "status": "DIFF",
+      "size": 436,
+      "sha256": "e56f70f7433dbaf45841d928fca7c7fe91c39653aeefefdf95606c0410b4b745",
+      "hits": [
+        [
+          "0x461ce5",
+          "call",
+          "0x4339a0"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "ENDLEV_HandleDamp_",
+    "tu": "src/main/endlev.c",
+    "oracle": [
+      [
+        "0x40b7da",
+        "mov",
+        "dword ptr [0x490638], 1"
+      ]
+    ],
+    "baseline": {
+      "status": "STRICT",
+      "size": 657,
+      "sha256": "96113f7249ca19ef4e2b7174ecf900a1e56ad5e86bffa40f02285480438bc702",
+      "hits": [
+        [
+          "0x40b7da",
+          "mov",
+          "dword ptr [0x490638], 1"
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,1124 @@
+[
+  {
+    "va": "00470348",
+    "tu": "src/d3d/palette.c",
+    "name": "convert_palette_rgb32_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "00470366",
+    "candidate_va": "00470370",
+    "operand": "0",
+    "expected": "0x0",
+    "actual": "-0x3",
+    "oracle": "mov byte ptr [eax], bl",
+    "candidate": "mov byte ptr [esi - 3], dl",
+    "expected_counts": [
+      8,
+      6
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "00470348",
+    "tu": "src/d3d/palette.c",
+    "name": "convert_palette_rgb32_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0047036a",
+    "candidate_va": "00470374",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x1",
+    "oracle": "mov bl, byte ptr [ebx]",
+    "candidate": "mov dl, byte ptr [ecx + 1]",
+    "expected_counts": [
+      8,
+      6
+    ],
+    "actual_counts": [
+      2,
+      3
+    ]
+  },
+  {
+    "va": "004709d8",
+    "tu": "src/d3d/palette.c",
+    "name": "set_palette_range_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "00470a31",
+    "candidate_va": "00470a2a",
+    "operand": "1",
+    "expected": "-0x1",
+    "actual": "0x1",
+    "oracle": "mov al, byte ptr [ecx - 1]",
+    "candidate": "mov al, byte ptr [ecx + 1]",
+    "expected_counts": [
+      3,
+      0
+    ],
+    "actual_counts": [
+      1,
+      3
+    ]
+  },
+  {
+    "va": "004709d8",
+    "tu": "src/d3d/palette.c",
+    "name": "set_palette_range_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "00470a39",
+    "candidate_va": "00470a34",
+    "operand": "1",
+    "expected": "-0x1",
+    "actual": "0x1",
+    "oracle": "mov al, byte ptr [ecx - 1]",
+    "candidate": "mov al, byte ptr [ecx + 1]",
+    "expected_counts": [
+      3,
+      0
+    ],
+    "actual_counts": [
+      1,
+      3
+    ]
+  },
+  {
+    "va": "00473ebc",
+    "tu": "src/main/ddraw.c",
+    "name": "init_direct_draw_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00474064",
+    "candidate_va": "0047406a",
+    "operand": "1",
+    "expected": "0x492318",
+    "actual": "0x0",
+    "oracle": "mov eax, dword ptr [0x492318]",
+    "candidate": "mov ecx, dword ptr [eax]",
+    "expected_counts": [
+      3,
+      0
+    ],
+    "actual_counts": [
+      12,
+      37
+    ]
+  },
+  {
+    "va": "00411aa4",
+    "tu": "src/main/fall_3d.c",
+    "name": "FALL3D_RenderAliens_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "00411db6",
+    "candidate_va": "00411d8c",
+    "operand": "1",
+    "expected": "0x2c8",
+    "actual": "0x2b0",
+    "oracle": "mov ecx, dword ptr [ecx + 0x2c8]",
+    "candidate": "mov ecx, dword ptr [ecx + 0x2b0]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0041357c",
+    "tu": "src/main/fall_3d.c",
+    "name": "FALL3D_RenderLandscape_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004137aa",
+    "candidate_va": "00413788",
+    "operand": "0",
+    "expected": "0x4d3a38",
+    "actual": "-0x28",
+    "oracle": "fld dword ptr [0x4d3a38]",
+    "candidate": "fld dword ptr [ebp - 0x28]",
+    "expected_counts": [
+      9,
+      0
+    ],
+    "actual_counts": [
+      1,
+      2
+    ]
+  },
+  {
+    "va": "0041357c",
+    "tu": "src/main/fall_3d.c",
+    "name": "FALL3D_RenderLandscape_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004137d5",
+    "candidate_va": "004137a2",
+    "operand": "0",
+    "expected": "0x4d3a38",
+    "actual": "-0x34",
+    "oracle": "fld dword ptr [0x4d3a38]",
+    "candidate": "fld dword ptr [ebp - 0x34]",
+    "expected_counts": [
+      9,
+      0
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "00401cb8",
+    "tu": "src/main/main.c",
+    "name": "event_loop_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0040211d",
+    "candidate_va": "0040211a",
+    "operand": "0",
+    "expected": "0x490638",
+    "actual": "0x573b60",
+    "oracle": "cmp dword ptr [0x490638], 0",
+    "candidate": "cmp dword ptr [0x573b60], 0",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "00401cb8",
+    "tu": "src/main/main.c",
+    "name": "event_loop_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00402181",
+    "candidate_va": "0040217e",
+    "operand": "0",
+    "expected": "0x490638",
+    "actual": "0x573b60",
+    "oracle": "mov dword ptr [0x490638], ecx",
+    "candidate": "mov dword ptr [0x573b60], ecx",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "004352ac",
+    "tu": "src/main/stream.c",
+    "name": "STREAM_action_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004354ae",
+    "candidate_va": "004354a7",
+    "operand": "0",
+    "expected": "0x520860",
+    "actual": "0x491e24",
+    "oracle": "fld dword ptr [0x520860]",
+    "candidate": "fld dword ptr [0x491e24]",
+    "expected_counts": [
+      5,
+      3
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "004352ac",
+    "tu": "src/main/stream.c",
+    "name": "STREAM_action_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004356dd",
+    "candidate_va": "004356d6",
+    "operand": "0",
+    "expected": "0x520860",
+    "actual": "0x491e24",
+    "oracle": "fld dword ptr [0x520860]",
+    "candidate": "fld dword ptr [0x491e24]",
+    "expected_counts": [
+      5,
+      3
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "004352ac",
+    "tu": "src/main/stream.c",
+    "name": "STREAM_action_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004356e3",
+    "candidate_va": "004356dc",
+    "operand": "0",
+    "expected": "0x491e24",
+    "actual": "0x520860",
+    "oracle": "fadd dword ptr [0x491e24]",
+    "candidate": "fadd dword ptr [0x520860]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0043731c",
+    "tu": "src/main/stream.c",
+    "name": "STREAM_DrawClippedTri_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "00438785",
+    "candidate_va": "00438836",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x3",
+    "oracle": "mov al, byte ptr [esi]",
+    "candidate": "mov al, byte ptr [esi + 3]",
+    "expected_counts": [
+      49,
+      48
+    ],
+    "actual_counts": [
+      27,
+      31
+    ]
+  },
+  {
+    "va": "0045e810",
+    "tu": "src/main/tr_alops.c",
+    "name": "tinertia_alien_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0045e9b7",
+    "candidate_va": "0045e9c4",
+    "operand": "0",
+    "expected": "0x0",
+    "actual": "0x28",
+    "oracle": "fmul dword ptr [edx]",
+    "candidate": "fmul dword ptr [esi + 0x28]",
+    "expected_counts": [
+      2,
+      0
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "0045e810",
+    "tu": "src/main/tr_alops.c",
+    "name": "tinertia_alien_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0045eaa6",
+    "candidate_va": "0045ea9c",
+    "operand": "0",
+    "expected": "0x0",
+    "actual": "0x28",
+    "oracle": "fmul dword ptr [edx]",
+    "candidate": "fmul dword ptr [esi + 0x28]",
+    "expected_counts": [
+      2,
+      0
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "00461bcc",
+    "tu": "src/main/tr_bull.c",
+    "name": "do_bullet_camera_",
+    "status": "DIFF",
+    "kind": "call",
+    "oracle_va": "00461ce4",
+    "candidate_va": "00461ce5",
+    "operand": "0",
+    "expected": "0x4339a0",
+    "actual": "0x433b28",
+    "oracle": "call 0x4339a0",
+    "candidate": "call 0x433b28",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "004646a4",
+    "tu": "src/main/tr_damp.c",
+    "name": "draw_damp_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046492a",
+    "candidate_va": "0046492c",
+    "operand": "1",
+    "expected": "-0x2c",
+    "actual": "0x573a78",
+    "oracle": "mov edi, dword ptr [ebp - 0x2c]",
+    "candidate": "mov edi, dword ptr [0x573a78]",
+    "expected_counts": [
+      34,
+      0
+    ],
+    "actual_counts": [
+      135,
+      137
+    ]
+  },
+  {
+    "va": "004646a4",
+    "tu": "src/main/tr_damp.c",
+    "name": "draw_damp_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00464932",
+    "candidate_va": "00464937",
+    "operand": "1",
+    "expected": "0x573a78",
+    "actual": "-0x28",
+    "oracle": "cmp edi, dword ptr [0x573a78]",
+    "candidate": "cmp edi, dword ptr [ebp - 0x28]",
+    "expected_counts": [
+      4,
+      3
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "004646a4",
+    "tu": "src/main/tr_damp.c",
+    "name": "draw_damp_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "004656a0",
+    "candidate_va": "004656a5",
+    "operand": "1",
+    "expected": "-0x4",
+    "actual": "0x4",
+    "oracle": "mov edx, dword ptr [eax + edx*4 - 4]",
+    "candidate": "mov edx, dword ptr [eax + edx*4 + 4]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      43,
+      44
+    ]
+  },
+  {
+    "va": "00467a70",
+    "tu": "src/main/tr_damp.c",
+    "name": "damp_debug_keys_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00467d79",
+    "candidate_va": "00467d35",
+    "operand": "0",
+    "expected": "0x5742b8",
+    "actual": "0x490e0c",
+    "oracle": "cmp dword ptr [0x5742b8], 0",
+    "candidate": "cmp dword ptr [0x490e0c], 0",
+    "expected_counts": [
+      6,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0046ac4c",
+    "tu": "src/main/tr_damp.c",
+    "name": "DAMP_ControlSnowBoard_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046ad98",
+    "candidate_va": "0046ada3",
+    "operand": "0",
+    "expected": "-0xd8",
+    "actual": "0x573b0c",
+    "oracle": "fld qword ptr [ebp - 0xd8]",
+    "candidate": "fld dword ptr [0x573b0c]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      9,
+      10
+    ]
+  },
+  {
+    "va": "0046ac4c",
+    "tu": "src/main/tr_damp.c",
+    "name": "DAMP_ControlSnowBoard_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046b89b",
+    "candidate_va": "0046b8a5",
+    "operand": "0",
+    "expected": "0x5014ec",
+    "actual": "-0x1c",
+    "oracle": "fmul dword ptr [0x5014ec]",
+    "candidate": "fmul dword ptr [ebp - 0x1c]",
+    "expected_counts": [
+      2,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0046ac4c",
+    "tu": "src/main/tr_damp.c",
+    "name": "DAMP_ControlSnowBoard_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046b94a",
+    "candidate_va": "0046b950",
+    "operand": "0",
+    "expected": "0x5014ec",
+    "actual": "-0x68",
+    "oracle": "fmul dword ptr [0x5014ec]",
+    "candidate": "fmul dword ptr [ebp - 0x68]",
+    "expected_counts": [
+      2,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "004174d0",
+    "tu": "src/main/traverse.c",
+    "name": "calc_camera_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00417625",
+    "candidate_va": "004175f3",
+    "operand": "0",
+    "expected": "-0x24",
+    "actual": "0x573918",
+    "oracle": "fld dword ptr [ebp - 0x24]",
+    "candidate": "fld dword ptr [0x573918]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      4,
+      5
+    ]
+  },
+  {
+    "va": "004174d0",
+    "tu": "src/main/traverse.c",
+    "name": "calc_camera_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00417628",
+    "candidate_va": "004175f9",
+    "operand": "0",
+    "expected": "0x573918",
+    "actual": "-0x24",
+    "oracle": "fadd dword ptr [0x573918]",
+    "candidate": "fadd dword ptr [ebp - 0x24]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      1,
+      2
+    ]
+  },
+  {
+    "va": "004185f0",
+    "tu": "src/main/traverse.c",
+    "name": "draw_arena_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00418bbf",
+    "candidate_va": "00418bd6",
+    "operand": "1",
+    "expected": "0x573b88",
+    "actual": "-0x48",
+    "oracle": "mov esi, dword ptr [0x573b88]",
+    "candidate": "mov esi, dword ptr [ebp - 0x48]",
+    "expected_counts": [
+      4,
+      3
+    ],
+    "actual_counts": [
+      4,
+      21
+    ]
+  },
+  {
+    "va": "0041b0c0",
+    "tu": "src/main/traverse.c",
+    "name": "traversal_load_",
+    "status": "DIFF",
+    "kind": "immediate",
+    "oracle_va": "0041b356",
+    "candidate_va": "0041b436",
+    "operand": "1",
+    "expected": "0x4",
+    "actual": "0x10",
+    "oracle": "add eax, 4",
+    "candidate": "add ecx, 0x10",
+    "expected_counts": [
+      21,
+      5
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "0041d4d8",
+    "tu": "src/main/traverse.c",
+    "name": "traversal_action_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0041d6f3",
+    "candidate_va": "0041d6f8",
+    "operand": "1",
+    "expected": "0x490ddc",
+    "actual": "0x0",
+    "oracle": "mov eax, dword ptr [0x490ddc]",
+    "candidate": "mov ecx, dword ptr [edx]",
+    "expected_counts": [
+      3,
+      0
+    ],
+    "actual_counts": [
+      10,
+      29
+    ]
+  },
+  {
+    "va": "0041d4d8",
+    "tu": "src/main/traverse.c",
+    "name": "traversal_action_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0041dd9c",
+    "candidate_va": "0041dd93",
+    "operand": "0",
+    "expected": "0x573aac",
+    "actual": "-0x1c",
+    "oracle": "cmp dword ptr [0x573aac], 0x14",
+    "candidate": "cmp dword ptr [ebp - 0x1c], 0x14",
+    "expected_counts": [
+      2,
+      1
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0041d4d8",
+    "tu": "src/main/traverse.c",
+    "name": "traversal_action_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0041dda5",
+    "candidate_va": "0041dd99",
+    "operand": "0",
+    "expected": "0x573ab4",
+    "actual": "-0x20",
+    "oracle": "cmp dword ptr [0x573ab4], 0x3c",
+    "candidate": "cmp dword ptr [ebp - 0x20], 0x3c",
+    "expected_counts": [
+      2,
+      1
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0046f6b8",
+    "tu": "src/main/winvideo.c",
+    "name": "present_indexed_frame_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046f770",
+    "candidate_va": "0046f772",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov bl, byte ptr [esi + ecx]",
+    "candidate": "mov bx, word ptr [ecx*2 + 0x581c28]",
+    "expected_counts": [
+      15,
+      9
+    ],
+    "actual_counts": [
+      0,
+      4
+    ]
+  },
+  {
+    "va": "0046f6b8",
+    "tu": "src/main/winvideo.c",
+    "name": "present_indexed_frame_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0046f777",
+    "candidate_va": "0046f77c",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "-0x1",
+    "oracle": "mov bx, word ptr [eax + ebx*2]",
+    "candidate": "mov cl, byte ptr [edx - 1]",
+    "expected_counts": [
+      15,
+      9
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "0046f6b8",
+    "tu": "src/main/winvideo.c",
+    "name": "present_indexed_frame_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0046f841",
+    "candidate_va": "0046f850",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "-0x1",
+    "oracle": "mov bl, byte ptr [esi + ecx]",
+    "candidate": "mov bl, byte ptr [edx - 1]",
+    "expected_counts": [
+      15,
+      9
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "0046f6b8",
+    "tu": "src/main/winvideo.c",
+    "name": "present_indexed_frame_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046f848",
+    "candidate_va": "0046f856",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov bx, word ptr [eax + ebx*2]",
+    "candidate": "mov cx, word ptr [ecx*2 + 0x581c28]",
+    "expected_counts": [
+      15,
+      9
+    ],
+    "actual_counts": [
+      0,
+      4
+    ]
+  },
+  {
+    "va": "0046f6b8",
+    "tu": "src/main/winvideo.c",
+    "name": "present_indexed_frame_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046f84c",
+    "candidate_va": "0046f85e",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov dx, word ptr [eax + edx*2]",
+    "candidate": "mov bx, word ptr [ebx*2 + 0x581c28]",
+    "expected_counts": [
+      15,
+      9
+    ],
+    "actual_counts": [
+      0,
+      4
+    ]
+  },
+  {
+    "va": "0046fa3c",
+    "tu": "src/main/winvideo.c",
+    "name": "showBitmap_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0046fa61",
+    "candidate_va": "0046fa61",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "-0x258",
+    "oracle": "lea ebx, [edx + edx]",
+    "candidate": "lea esi, [edx - 0x258]",
+    "expected_counts": [
+      2,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "0046fa3c",
+    "tu": "src/main/winvideo.c",
+    "name": "showBitmap_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046fa84",
+    "candidate_va": "0046fa73",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov al, byte ptr [esi]",
+    "candidate": "mov si, word ptr [ebx*2 + 0x581c28]",
+    "expected_counts": [
+      7,
+      1
+    ],
+    "actual_counts": [
+      0,
+      4
+    ]
+  },
+  {
+    "va": "0046fa3c",
+    "tu": "src/main/winvideo.c",
+    "name": "showBitmap_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046fa8e",
+    "candidate_va": "0046fa80",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov dx, word ptr [ebp + ebx*2]",
+    "candidate": "mov bx, word ptr [ebx*2 + 0x581c28]",
+    "expected_counts": [
+      7,
+      1
+    ],
+    "actual_counts": [
+      0,
+      4
+    ]
+  },
+  {
+    "va": "0046fae0",
+    "tu": "src/main/winvideo.c",
+    "name": "expand_video_pixels_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046fb02",
+    "candidate_va": "0046fb0f",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov cx, word ptr [ebp + eax*2]",
+    "candidate": "mov cx, word ptr [ecx*2 + 0x581c28]",
+    "expected_counts": [
+      9,
+      2
+    ],
+    "actual_counts": [
+      0,
+      5
+    ]
+  },
+  {
+    "va": "0046fae0",
+    "tu": "src/main/winvideo.c",
+    "name": "expand_video_pixels_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046fb19",
+    "candidate_va": "0046fb25",
+    "operand": "1",
+    "expected": "0x0",
+    "actual": "0x581c28",
+    "oracle": "mov cx, word ptr [ebp + eax*2]",
+    "candidate": "mov cx, word ptr [ecx*2 + 0x581c28]",
+    "expected_counts": [
+      9,
+      2
+    ],
+    "actual_counts": [
+      0,
+      5
+    ]
+  },
+  {
+    "va": "0046fae0",
+    "tu": "src/main/winvideo.c",
+    "name": "expand_video_pixels_",
+    "status": "DIFF",
+    "kind": "field",
+    "oracle_va": "0046fb2a",
+    "candidate_va": "0046fb38",
+    "operand": "0",
+    "expected": "0x6",
+    "actual": "-0x2",
+    "oracle": "mov word ptr [edi + 6], dx",
+    "candidate": "mov word ptr [eax - 2], cx",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      0,
+      2
+    ]
+  },
+  {
+    "va": "004869d0",
+    "tu": "src/movie/mve_player.c",
+    "name": "_movie_sync_audio",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00486c23",
+    "candidate_va": "00486c44",
+    "operand": "1",
+    "expected": "0x59a6ac",
+    "actual": "0x59a228",
+    "oracle": "mov eax, dword ptr [0x59a6ac]",
+    "candidate": "mov eax, dword ptr [0x59a228]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      3,
+      4
+    ]
+  },
+  {
+    "va": "004869d0",
+    "tu": "src/movie/mve_player.c",
+    "name": "_movie_sync_audio",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00486c28",
+    "candidate_va": "00486c49",
+    "operand": "0",
+    "expected": "0x59a228",
+    "actual": "0x59a6ac",
+    "oracle": "cmp dword ptr [0x59a228], eax",
+    "candidate": "cmp dword ptr [0x59a6ac], eax",
+    "expected_counts": [
+      2,
+      0
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "00409680",
+    "tu": "src/share/cyl_coll.c",
+    "name": "cyl_bsp_coll_node_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004096c9",
+    "candidate_va": "004096be",
+    "operand": "0",
+    "expected": "0x0",
+    "actual": "0x4d4e88",
+    "oracle": "fld dword ptr [eax]",
+    "candidate": "fld dword ptr [0x4d4e88]",
+    "expected_counts": [
+      4,
+      2
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "00409680",
+    "tu": "src/share/cyl_coll.c",
+    "name": "cyl_bsp_coll_node_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004096cd",
+    "candidate_va": "004096c7",
+    "operand": "0",
+    "expected": "0x4",
+    "actual": "0x4d4e80",
+    "oracle": "fld dword ptr [eax + 4]",
+    "candidate": "fld dword ptr [0x4d4e80]",
+    "expected_counts": [
+      4,
+      2
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "00409680",
+    "tu": "src/share/cyl_coll.c",
+    "name": "cyl_bsp_coll_node_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00409740",
+    "candidate_va": "0040973e",
+    "operand": "0",
+    "expected": "0x4",
+    "actual": "0x4d4e50",
+    "oracle": "fld dword ptr [eax + 4]",
+    "candidate": "fld dword ptr [0x4d4e50]",
+    "expected_counts": [
+      4,
+      2
+    ],
+    "actual_counts": [
+      1,
+      2
+    ]
+  },
+  {
+    "va": "00409680",
+    "tu": "src/share/cyl_coll.c",
+    "name": "cyl_bsp_coll_node_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "00409746",
+    "candidate_va": "00409747",
+    "operand": "0",
+    "expected": "0x8",
+    "actual": "0x4d4e48",
+    "oracle": "fld dword ptr [eax + 8]",
+    "candidate": "fld dword ptr [0x4d4e48]",
+    "expected_counts": [
+      6,
+      4
+    ],
+    "actual_counts": [
+      0,
+      1
+    ]
+  },
+  {
+    "va": "00409680",
+    "tu": "src/share/cyl_coll.c",
+    "name": "cyl_bsp_coll_node_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004097ed",
+    "candidate_va": "00409870",
+    "operand": "0",
+    "expected": "0x0",
+    "actual": "0x4d4e74",
+    "oracle": "fmul dword ptr [edx]",
+    "candidate": "fmul dword ptr [0x4d4e74]",
+    "expected_counts": [
+      6,
+      4
+    ],
+    "actual_counts": [
+      3,
+      4
+    ]
+  },
+  {
+    "va": "00409680",
+    "tu": "src/share/cyl_coll.c",
+    "name": "cyl_bsp_coll_node_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "004097f8",
+    "candidate_va": "0040987b",
+    "operand": "0",
+    "expected": "0x8",
+    "actual": "0x4d4e7c",
+    "oracle": "fmul dword ptr [edx + 8]",
+    "candidate": "fmul dword ptr [0x4d4e7c]",
+    "expected_counts": [
+      6,
+      4
+    ],
+    "actual_counts": [
+      3,
+      4
+    ]
+  },
+  {
+    "va": "0046e908",
+    "tu": "src/share/wininput.c",
+    "name": "sample_mouse_",
+    "status": "DIFF",
+    "kind": "global",
+    "oracle_va": "0046e9cf",
+    "candidate_va": "0046e9cf",
+    "operand": "1",
+    "expected": "0x581800",
+    "actual": "-0x10",
+    "oracle": "mov eax, dword ptr [0x581800]",
+    "candidate": "mov edx, dword ptr [ebp - 0x10]",
+    "expected_counts": [
+      1,
+      0
+    ],
+    "actual_counts": [
+      2,
+      3
+    ]
+  }
+]

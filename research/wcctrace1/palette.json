@@ -1,0 +1,21 @@
+{
+  "tu": "src/d3d/palette.c",
+  "function": "convert_palette_rgb32_",
+  "va": "00470348",
+  "slots": {
+    "plain": {
+      "match": "dest->peRed = *source++;\n            dest->peGreen = *source++;\n            dest->peBlue = *source++;\n            dest++;",
+      "choices": {
+        "post": "dest->peRed = *source++;\n            dest->peGreen = *source++;\n            dest->peBlue = *source++;\n            dest++;",
+        "indexed": "dest->peRed = source[0];\n            dest->peGreen = source[1];\n            dest->peBlue = source[2];\n            source += 3;\n            dest++;"
+      }
+    },
+    "bright": {
+      "match": "level = brightness << 4;\n        for (i = 0; i < count; i++) {\n            component = *source++ + level;",
+      "choices": {
+        "for": "level = brightness << 4;\n        for (i = 0; i < count; i++) {\n            component = *source++ + level;",
+        "countdown": "level = brightness << 4;\n        for (i = count; i > 0; --i) {\n            component = *source++ + level;"
+      }
+    }
+  }
+}

@@ -1,0 +1,3612 @@
+[
+  {
+    "tag": "cameraX1",
+    "tu": "src/main/tr_bull.c",
+    "name": "do_bullet_camera_",
+    "prediction": "Move ticks behind t60 in savings order so EDX ties and wins by reuse and order.",
+    "offset": 162,
+    "goal": "mov edx, dword ptr [0x491e18]",
+    "actual": "mov edi, dword ptr [0x491e18]",
+    "flip": false,
+    "prior_strict": 21,
+    "rejected": null,
+    "extent": 436,
+    "size": 436,
+    "prefix_unchanged": true,
+    "status": "DIFF",
+    "patch": "--- a/src/main/tr_bull.c\n+++ b/src/main/tr_bull.c\n@@ -160,7 +160,7 @@\n void do_bullet_camera(int index, int *sky, int *sky2, int x1,\n                       int y1, int x2, int y2, int cx, int cy, int pass)\n {\n-    int colour, ticks;\n+    int colour;\n     if (!bullets[index].state) colour = 0;\n     else if (bullets[index].timer <= 0) {\n         if (bullets[index].state == 4) colour = 3;\n@@ -180,6 +180,7 @@\n         }\n     }\n     if (drawscreen && pass == 1 && colour != -1) {\n+            int ticks;\n         if (bullets[index].state == 4) {\n             draw_anim(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);\n             if (!stereo || stereo_eye == 1) {\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "9167ae6b64dc54729c821de31b9993556b172b2fe7ddb24db2eafaaa6e30d9ce",
+      "preprocessed_sha256": "5726b2bd12720af2ac672e23bc9cfe45762b29b99254be60660714484c67ed44"
+    },
+    "receipt": {
+      "name": "do_bullet_camera_",
+      "va": 4594636,
+      "size": 436,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "HIGHLOW mismatch at ['0x461c91', '0x461c92', '0x461c97', '0x461c98', '0x461cb2', '0x461cb3', '0x461cd2', '0x461cd3', '0x461cdb', '0x461cdc', '0x461ceb', '0x461cec', '0x461d3d', '0x461d3e', '0x461d54', '0x461d55']",
+        "byte mismatch at +27"
+      ],
+      "missing": [
+        "00461c4d _bullet_camera_anim",
+        "00461c92 _bullet_camera_anim"
+      ],
+      "resolved": [
+        [
+          4594667,
+          "_bullets",
+          5717144
+        ],
+        [
+          4594683,
+          "_drawscreen",
+          5718692
+        ],
+        [
+          4594729,
+          "_bullets",
+          5717144
+        ],
+        [
+          4594746,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594752,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594781,
+          "draw_anim_",
+          4199624
+        ],
+        [
+          4594787,
+          "_stereo",
+          5718808
+        ],
+        [
+          4594800,
+          "_g_frame_ticks",
+          4791832
+        ],
+        [
+          4594826,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594840,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594867,
+          "_bullets",
+          5717160
+        ],
+        [
+          4594893,
+          "calc_bullet_camera_",
+          4593392
+        ],
+        [
+          4594899,
+          "_stereo",
+          5718808
+        ],
+        [
+          4594908,
+          "_stereo_eye",
+          4784152
+        ],
+        [
+          4594918,
+          "set_stereo_eye_",
+          4406056
+        ],
+        [
+          4594924,
+          "_drawscreen",
+          5718692
+        ],
+        [
+          4594937,
+          "sky_draw_",
+          4676428
+        ],
+        [
+          4594944,
+          "draw_bview_",
+          4594520
+        ],
+        [
+          4595006,
+          "_stereo_eye",
+          4784152
+        ],
+        [
+          4595029,
+          "_bullets",
+          5717388
+        ],
+        [
+          4595058,
+          "gf_fillrect_",
+          4322624
+        ]
+      ],
+      "offset": 1244,
+      "diff_base": 4594636,
+      "got": "1989b9c8e5b86d8a48d76b88060e346438eace31a5f7d65c72f528dcdfd7550b",
+      "want": "a48eaefb2a36700f7ce767569f22277487fa9b1be1d6d35557a9b7c443dda7f7",
+      "unbound": [
+        {
+          "name": "_bullet_camera_anim",
+          "site": 4594765,
+          "va": 5720796,
+          "target": 5720796,
+          "relative": false,
+          "addend": 0
+        },
+        {
+          "name": "_bullet_camera_anim",
+          "site": 4594834,
+          "va": 2298500938,
+          "target": 2298500938,
+          "relative": false,
+          "addend": 0
+        }
+      ],
+      "unknown": [
+        129,
+        130,
+        131,
+        132,
+        198,
+        199,
+        200,
+        201
+      ],
+      "fields": [
+        31,
+        32,
+        33,
+        34,
+        47,
+        48,
+        49,
+        50,
+        93,
+        94,
+        95,
+        96,
+        110,
+        111,
+        112,
+        113,
+        116,
+        117,
+        118,
+        119,
+        129,
+        130,
+        131,
+        132,
+        145,
+        146,
+        147,
+        148,
+        151,
+        152,
+        153,
+        154,
+        164,
+        165,
+        166,
+        167,
+        190,
+        191,
+        192,
+        193,
+        198,
+        199,
+        200,
+        201,
+        204,
+        205,
+        206,
+        207,
+        231,
+        232,
+        233,
+        234,
+        257,
+        258,
+        259,
+        260,
+        263,
+        264,
+        265,
+        266,
+        272,
+        273,
+        274,
+        275,
+        282,
+        283,
+        284,
+        285,
+        288,
+        289,
+        290,
+        291,
+        301,
+        302,
+        303,
+        304,
+        308,
+        309,
+        310,
+        311,
+        370,
+        371,
+        372,
+        373,
+        393,
+        394,
+        395,
+        396,
+        422,
+        423,
+        424,
+        425
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_bullets",
+          "va": 5717144,
+          "source": "confirmed"
+        },
+        {
+          "name": "_drawscreen",
+          "va": 5718692,
+          "source": "confirmed"
+        },
+        {
+          "name": "draw_anim_",
+          "va": 4199624,
+          "source": "matched"
+        },
+        {
+          "name": "_stereo",
+          "va": 5718808,
+          "source": "confirmed"
+        },
+        {
+          "name": "_g_frame_ticks",
+          "va": 4791832,
+          "source": "confirmed"
+        },
+        {
+          "name": "calc_bullet_camera_",
+          "va": 4593392,
+          "source": "placement"
+        },
+        {
+          "name": "_stereo_eye",
+          "va": 4784152,
+          "source": "confirmed"
+        },
+        {
+          "name": "set_stereo_eye_",
+          "va": 4406056,
+          "source": "matched"
+        },
+        {
+          "name": "sky_draw_",
+          "va": 4676428,
+          "source": "confirmed"
+        },
+        {
+          "name": "draw_bview_",
+          "va": 4594520,
+          "source": "placement"
+        },
+        {
+          "name": "gf_fillrect_",
+          "va": 4322624,
+          "source": "matched"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "cameraX2",
+    "tu": "src/main/tr_bull.c",
+    "name": "do_bullet_camera_",
+    "prediction": "Move ticks behind t60 in savings order so EDX ties and wins by reuse and order.",
+    "offset": 162,
+    "goal": "mov edx, dword ptr [0x491e18]",
+    "actual": "mov edi, dword ptr [0x491e18]",
+    "flip": false,
+    "prior_strict": 21,
+    "rejected": null,
+    "extent": 436,
+    "size": 436,
+    "prefix_unchanged": true,
+    "status": "DIFF",
+    "patch": "--- a/src/main/tr_bull.c\n+++ b/src/main/tr_bull.c\n@@ -160,7 +160,7 @@\n void do_bullet_camera(int index, int *sky, int *sky2, int x1,\n                       int y1, int x2, int y2, int cx, int cy, int pass)\n {\n-    int colour, ticks;\n+    int colour;\n     if (!bullets[index].state) colour = 0;\n     else if (bullets[index].timer <= 0) {\n         if (bullets[index].state == 4) colour = 3;\n@@ -181,6 +181,7 @@\n     }\n     if (drawscreen && pass == 1 && colour != -1) {\n         if (bullets[index].state == 4) {\n+            int ticks;\n             draw_anim(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);\n             if (!stereo || stereo_eye == 1) {\n                 ticks = g_frame_ticks;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "afd4dd1c181eb06a04aedf2d0e76b70f10f28360fbbc336ef35160bec1636900",
+      "preprocessed_sha256": "df15cf0ed8d197a8bd7adb5fb1fe7f8b620a40048dddb1e2e2687c988c3a0afb"
+    },
+    "receipt": {
+      "name": "do_bullet_camera_",
+      "va": 4594636,
+      "size": 436,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "HIGHLOW mismatch at ['0x461c91', '0x461c92', '0x461c97', '0x461c98', '0x461cb2', '0x461cb3', '0x461cd2', '0x461cd3', '0x461cdb', '0x461cdc', '0x461ceb', '0x461cec', '0x461d3d', '0x461d3e', '0x461d54', '0x461d55']",
+        "byte mismatch at +27"
+      ],
+      "missing": [
+        "00461c4d _bullet_camera_anim",
+        "00461c92 _bullet_camera_anim"
+      ],
+      "resolved": [
+        [
+          4594667,
+          "_bullets",
+          5717144
+        ],
+        [
+          4594683,
+          "_drawscreen",
+          5718692
+        ],
+        [
+          4594729,
+          "_bullets",
+          5717144
+        ],
+        [
+          4594746,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594752,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594781,
+          "draw_anim_",
+          4199624
+        ],
+        [
+          4594787,
+          "_stereo",
+          5718808
+        ],
+        [
+          4594800,
+          "_g_frame_ticks",
+          4791832
+        ],
+        [
+          4594826,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594840,
+          "_bullets",
+          5717388
+        ],
+        [
+          4594867,
+          "_bullets",
+          5717160
+        ],
+        [
+          4594893,
+          "calc_bullet_camera_",
+          4593392
+        ],
+        [
+          4594899,
+          "_stereo",
+          5718808
+        ],
+        [
+          4594908,
+          "_stereo_eye",
+          4784152
+        ],
+        [
+          4594918,
+          "set_stereo_eye_",
+          4406056
+        ],
+        [
+          4594924,
+          "_drawscreen",
+          5718692
+        ],
+        [
+          4594937,
+          "sky_draw_",
+          4676428
+        ],
+        [
+          4594944,
+          "draw_bview_",
+          4594520
+        ],
+        [
+          4595006,
+          "_stereo_eye",
+          4784152
+        ],
+        [
+          4595029,
+          "_bullets",
+          5717388
+        ],
+        [
+          4595058,
+          "gf_fillrect_",
+          4322624
+        ]
+      ],
+      "offset": 1244,
+      "diff_base": 4594636,
+      "got": "1989b9c8e5b86d8a48d76b88060e346438eace31a5f7d65c72f528dcdfd7550b",
+      "want": "a48eaefb2a36700f7ce767569f22277487fa9b1be1d6d35557a9b7c443dda7f7",
+      "unbound": [
+        {
+          "name": "_bullet_camera_anim",
+          "site": 4594765,
+          "va": 5720796,
+          "target": 5720796,
+          "relative": false,
+          "addend": 0
+        },
+        {
+          "name": "_bullet_camera_anim",
+          "site": 4594834,
+          "va": 2298500938,
+          "target": 2298500938,
+          "relative": false,
+          "addend": 0
+        }
+      ],
+      "unknown": [
+        129,
+        130,
+        131,
+        132,
+        198,
+        199,
+        200,
+        201
+      ],
+      "fields": [
+        31,
+        32,
+        33,
+        34,
+        47,
+        48,
+        49,
+        50,
+        93,
+        94,
+        95,
+        96,
+        110,
+        111,
+        112,
+        113,
+        116,
+        117,
+        118,
+        119,
+        129,
+        130,
+        131,
+        132,
+        145,
+        146,
+        147,
+        148,
+        151,
+        152,
+        153,
+        154,
+        164,
+        165,
+        166,
+        167,
+        190,
+        191,
+        192,
+        193,
+        198,
+        199,
+        200,
+        201,
+        204,
+        205,
+        206,
+        207,
+        231,
+        232,
+        233,
+        234,
+        257,
+        258,
+        259,
+        260,
+        263,
+        264,
+        265,
+        266,
+        272,
+        273,
+        274,
+        275,
+        282,
+        283,
+        284,
+        285,
+        288,
+        289,
+        290,
+        291,
+        301,
+        302,
+        303,
+        304,
+        308,
+        309,
+        310,
+        311,
+        370,
+        371,
+        372,
+        373,
+        393,
+        394,
+        395,
+        396,
+        422,
+        423,
+        424,
+        425
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_bullets",
+          "va": 5717144,
+          "source": "confirmed"
+        },
+        {
+          "name": "_drawscreen",
+          "va": 5718692,
+          "source": "confirmed"
+        },
+        {
+          "name": "draw_anim_",
+          "va": 4199624,
+          "source": "matched"
+        },
+        {
+          "name": "_stereo",
+          "va": 5718808,
+          "source": "confirmed"
+        },
+        {
+          "name": "_g_frame_ticks",
+          "va": 4791832,
+          "source": "confirmed"
+        },
+        {
+          "name": "calc_bullet_camera_",
+          "va": 4593392,
+          "source": "placement"
+        },
+        {
+          "name": "_stereo_eye",
+          "va": 4784152,
+          "source": "confirmed"
+        },
+        {
+          "name": "set_stereo_eye_",
+          "va": 4406056,
+          "source": "matched"
+        },
+        {
+          "name": "sky_draw_",
+          "va": 4676428,
+          "source": "confirmed"
+        },
+        {
+          "name": "draw_bview_",
+          "va": 4594520,
+          "source": "placement"
+        },
+        {
+          "name": "gf_fillrect_",
+          "va": 4322624,
+          "source": "matched"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "cameraX3",
+    "tu": "src/main/tr_bull.c",
+    "name": "do_bullet_camera_",
+    "prediction": "Move ticks behind t60 in savings order so EDX ties and wins by reuse and order.",
+    "offset": 162,
+    "goal": "mov edx, dword ptr [0x491e18]",
+    "actual": null,
+    "flip": false,
+    "prior_strict": 21,
+    "rejected": null,
+    "extent": 436,
+    "size": 432,
+    "prefix_unchanged": false,
+    "status": "DIFF",
+    "patch": "--- a/src/main/tr_bull.c\n+++ b/src/main/tr_bull.c\n@@ -160,7 +160,7 @@\n void do_bullet_camera(int index, int *sky, int *sky2, int x1,\n                       int y1, int x2, int y2, int cx, int cy, int pass)\n {\n-    int colour, ticks;\n+    int colour;\n     if (!bullets[index].state) colour = 0;\n     else if (bullets[index].timer <= 0) {\n         if (bullets[index].state == 4) colour = 3;\n@@ -183,6 +183,7 @@\n         if (bullets[index].state == 4) {\n             draw_anim(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);\n             if (!stereo || stereo_eye == 1) {\n+            int ticks;\n                 ticks = g_frame_ticks;\n                 if (ticks > 2) ticks = 2;\n                 bullets[index].frame += ticks;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "42697c5e5415f33d2fa7d841d067c6f9f80cb0aba4e1a90de3a314e76c409ced",
+      "preprocessed_sha256": "47268ffe2f65ffedb6722e366083a69b0d6f16a2dd534fec5cd2edb169bf22e4"
+    },
+    "receipt": {
+      "name": "do_bullet_camera_",
+      "va": 4594636,
+      "size": 432,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "extent 432 != 436"
+      ],
+      "missing": [],
+      "resolved": [],
+      "offset": 1244,
+      "diff_base": 4594636,
+      "want": "a48eaefb2a36700f7ce767569f22277487fa9b1be1d6d35557a9b7c443dda7f7",
+      "got": "6f9eb9c2dac5ded00caf604b0d6b1da5acf62ec04ec13e18d3a9111435e2b2fb",
+      "raw": true,
+      "fields": [
+        27,
+        28,
+        29,
+        30,
+        43,
+        44,
+        45,
+        46,
+        89,
+        90,
+        91,
+        92,
+        106,
+        107,
+        108,
+        109,
+        112,
+        113,
+        114,
+        115,
+        125,
+        126,
+        127,
+        128,
+        142,
+        143,
+        144,
+        145,
+        148,
+        149,
+        150,
+        151,
+        161,
+        162,
+        163,
+        164,
+        187,
+        188,
+        189,
+        190,
+        195,
+        196,
+        197,
+        198,
+        201,
+        202,
+        203,
+        204,
+        228,
+        229,
+        230,
+        231,
+        254,
+        255,
+        256,
+        257,
+        260,
+        261,
+        262,
+        263,
+        269,
+        270,
+        271,
+        272,
+        279,
+        280,
+        281,
+        282,
+        285,
+        286,
+        287,
+        288,
+        298,
+        299,
+        300,
+        301,
+        305,
+        306,
+        307,
+        308,
+        367,
+        368,
+        369,
+        370,
+        390,
+        391,
+        392,
+        393,
+        416,
+        417,
+        418,
+        419
+      ],
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "SHAPE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "drawX1",
+    "tu": "src/main/chunks.c",
+    "name": "CHUNK_DrawBlit_",
+    "prediction": "Commute the product to fold scale as a memory operand and put width in EAX without scratch EBX.",
+    "offset": 92,
+    "goal": "mov eax, dword ptr [ecx + 0x90]",
+    "actual": "mov eax, dword ptr [ecx + 0x90]",
+    "flip": true,
+    "prior_strict": 24,
+    "rejected": null,
+    "extent": 844,
+    "size": 844,
+    "prefix_unchanged": false,
+    "status": "DIFF",
+    "patch": "--- a/src/main/chunks.c\n+++ b/src/main/chunks.c\n@@ -1042,8 +1042,9 @@\n     project_point(viewMatrix, &pos, &center);\n     if (center.z < 0.05) return;\n     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);\n-    w = (scale * BLIT(me)->width) >> 9;\n-    h = (scale * BLIT(me)->height) >> 9;\n+    w = BLIT(me)->width;\n+    w = (w * scale) >> 9;\n+    h = (BLIT(me)->height * scale) >> 9;\n     p[0].sx = center.sx - w;\n     p[0].sy = center.sy - h;\n     p[1].sx = center.sx + w;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "a3dc8adf966fea65bee1ea55a26e5f281d82f26739d7cbcc2ca17420ce8ab3e3",
+      "preprocessed_sha256": "0a543c71c03eccc26d9ded031244e6d3df92142303b21bc838b41e05e45f3eb1"
+    },
+    "receipt": {
+      "name": "CHUNK_DrawBlit_",
+      "va": 4223048,
+      "size": 844,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "HIGHLOW mismatch at ['0x407209', '0x40720b', '0x407212', '0x407214', '0x407254', '0x407256', '0x407293', '0x407295', '0x40729c', '0x40729e', '0x4072d2', '0x4072d4', '0x4072d7', '0x4072d9', '0x40732c', '0x40732e', '0x407345', '0x407347']",
+        "byte mismatch at +41"
+      ],
+      "missing": [],
+      "resolved": [
+        [
+          4223090,
+          "_viewMatrix",
+          5716292
+        ],
+        [
+          4223095,
+          "project_point_",
+          4645352
+        ],
+        [
+          4223104,
+          "seg:CONST",
+          4797316
+        ],
+        [
+          4223119,
+          "_camera",
+          5716268
+        ],
+        [
+          4223134,
+          "_zoom",
+          5716252
+        ],
+        [
+          4223147,
+          "__CHP",
+          4691904
+        ],
+        [
+          4223313,
+          "__CHP",
+          4691904
+        ],
+        [
+          4223497,
+          "seg:CONST",
+          4797328
+        ],
+        [
+          4223506,
+          "seg:CONST",
+          4797324
+        ],
+        [
+          4223572,
+          "seg:CONST",
+          4797324
+        ],
+        [
+          4223635,
+          "seg:CONST",
+          4797332
+        ],
+        [
+          4223644,
+          "seg:CONST",
+          4797324
+        ],
+        [
+          4223698,
+          "_materials",
+          5762064
+        ],
+        [
+          4223703,
+          "_materials",
+          5762064
+        ],
+        [
+          4223743,
+          "d3d_submit_triangle_",
+          4659540
+        ],
+        [
+          4223782,
+          "d3d_submit_triangle_",
+          4659540
+        ],
+        [
+          4223788,
+          "_materials",
+          5762064
+        ],
+        [
+          4223813,
+          "seg:CONST",
+          4797324
+        ]
+      ],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4223104,
+          "offset": 328,
+          "reason": "HIGHLOW",
+          "actual": 4797316,
+          "expected": 4797316
+        },
+        {
+          "segment": "CONST",
+          "site": 4223497,
+          "offset": 340,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797328
+        },
+        {
+          "segment": "CONST",
+          "site": 4223506,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223572,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223635,
+          "offset": 344,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797332
+        },
+        {
+          "segment": "CONST",
+          "site": 4223644,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223813,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        }
+      ],
+      "offset": 9544,
+      "diff_base": 4223048,
+      "got": "19147b48d8cc6ee7cedfe9df965ded243dd028d284a180957434991b62b1d89d",
+      "want": "80ffe90516c7547205eefc887632385a609c027e34d3667fc4037990f2804e84",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        56,
+        57,
+        58,
+        59,
+        71,
+        72,
+        73,
+        74,
+        86,
+        87,
+        88,
+        89,
+        99,
+        100,
+        101,
+        102,
+        265,
+        266,
+        267,
+        268,
+        449,
+        450,
+        451,
+        452,
+        458,
+        459,
+        460,
+        461,
+        524,
+        525,
+        526,
+        527,
+        587,
+        588,
+        589,
+        590,
+        596,
+        597,
+        598,
+        599,
+        650,
+        651,
+        652,
+        653,
+        655,
+        656,
+        657,
+        658,
+        695,
+        696,
+        697,
+        698,
+        734,
+        735,
+        736,
+        737,
+        740,
+        741,
+        742,
+        743,
+        765,
+        766,
+        767,
+        768
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_viewMatrix",
+          "va": 5716292,
+          "source": "confirmed"
+        },
+        {
+          "name": "project_point_",
+          "va": 4645352,
+          "source": "confirmed"
+        },
+        {
+          "name": "segment:CONST",
+          "va": 4796988,
+          "source": "object-data"
+        },
+        {
+          "name": "_camera",
+          "va": 5716204,
+          "source": "confirmed"
+        },
+        {
+          "name": "_zoom",
+          "va": 5716252,
+          "source": "confirmed"
+        },
+        {
+          "name": "__CHP",
+          "va": 4691904,
+          "source": "lib"
+        },
+        {
+          "name": "_materials",
+          "va": 5762064,
+          "source": "confirmed"
+        },
+        {
+          "name": "d3d_submit_triangle_",
+          "va": 4659540,
+          "source": "matched"
+        }
+      ],
+      "data": {
+        "CONST": {
+          "va": "0049323c",
+          "size": 452,
+          "section": "DGROUP",
+          "sites": [
+            "00404bcf",
+            "00404bf3",
+            "00404c07",
+            "00404c1b",
+            "00404c2f",
+            "00404c43",
+            "00404c57",
+            "00404c6b",
+            "00404c7f",
+            "00404d3c",
+            "00404d41",
+            "00405034",
+            "00405088",
+            "004050f2",
+            "0040511f",
+            "004052c0",
+            "004052f4",
+            "00405347",
+            "0040537b",
+            "004053a6",
+            "004053ca",
+            "004053d9",
+            "004054e1",
+            "004054fc",
+            "00405518",
+            "00405534",
+            "00405550",
+            "0040556f",
+            "00405597",
+            "004055b3",
+            "004055cf",
+            "00405691",
+            "0040587d",
+            "004058a2",
+            "004058c1",
+            "0040595b",
+            "00405963",
+            "00405992",
+            "004059b4",
+            "004059d6",
+            "00405a04",
+            "00405a20",
+            "00405a3c",
+            "00405ad7",
+            "00405af3",
+            "00405b0f",
+            "00405c77",
+            "00405ca5",
+            "00405cd3",
+            "00405d01",
+            "00405d1d",
+            "00405d39",
+            "004064b9",
+            "004064da",
+            "004069f6",
+            "00406a12",
+            "00406a2e",
+            "00406ad2",
+            "00406cb0"
+          ],
+          "excluded": [
+            "004062be",
+            "00406330",
+            "0040636c",
+            "004063ac",
+            "004063b8",
+            "00406682",
+            "004066a4",
+            "004066cc",
+            "004066ea",
+            "00407080",
+            "00407209",
+            "00407212",
+            "00407254",
+            "00407293",
+            "0040729c",
+            "00407345",
+            "00407789",
+            "00407795",
+            "004077dc",
+            "00407846",
+            "00407887",
+            "004078b2",
+            "004078ec",
+            "00407a3f",
+            "00407a7b",
+            "00407ac7",
+            "00407b68",
+            "00407b76",
+            "00407b81",
+            "00407beb",
+            "00407c2c",
+            "00407c55",
+            "00407d18",
+            "00407dc7"
+          ],
+          "sha256": "838cf4a52d63ff5df883869c6bf52bda35c34f79ea557a8ec3723437d5bf4073"
+        }
+      },
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "drawX2",
+    "tu": "src/main/chunks.c",
+    "name": "CHUNK_DrawBlit_",
+    "prediction": "Commute the product to fold scale as a memory operand and put width in EAX without scratch EBX.",
+    "offset": 92,
+    "goal": "mov eax, dword ptr [ecx + 0x90]",
+    "actual": "mov edx, dword ptr [ecx + 0x90]",
+    "flip": false,
+    "prior_strict": 24,
+    "rejected": null,
+    "extent": 844,
+    "size": 840,
+    "prefix_unchanged": false,
+    "status": "DIFF",
+    "patch": "--- a/src/main/chunks.c\n+++ b/src/main/chunks.c\n@@ -1042,8 +1042,10 @@\n     project_point(viewMatrix, &pos, &center);\n     if (center.z < 0.05) return;\n     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);\n-    w = (scale * BLIT(me)->width) >> 9;\n-    h = (scale * BLIT(me)->height) >> 9;\n+    w = BLIT(me)->width;\n+    w = (w * scale) >> 9;\n+    h = BLIT(me)->height;\n+    h = (h * scale) >> 9;\n     p[0].sx = center.sx - w;\n     p[0].sy = center.sy - h;\n     p[1].sx = center.sx + w;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "e380d3155a33b5850bc51c7a84ae5b17d0d1b4dc07960982c7ba29ada2481535",
+      "preprocessed_sha256": "e5ba4442074eff4276270068201cb68dc0f5556e48e6a4c7ed5a50534ff144dc"
+    },
+    "receipt": {
+      "name": "CHUNK_DrawBlit_",
+      "va": 4223048,
+      "size": 840,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "extent 840 != 844"
+      ],
+      "missing": [],
+      "resolved": [],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4223104,
+          "offset": 328,
+          "reason": "extent",
+          "actual": 4797316,
+          "expected": 4797316
+        },
+        {
+          "segment": "CONST",
+          "site": 4223496,
+          "offset": 340,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797328
+        },
+        {
+          "segment": "CONST",
+          "site": 4223505,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223571,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223634,
+          "offset": 344,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797332
+        },
+        {
+          "segment": "CONST",
+          "site": 4223643,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223812,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        }
+      ],
+      "offset": 9544,
+      "diff_base": 4223048,
+      "want": "80ffe90516c7547205eefc887632385a609c027e34d3667fc4037990f2804e84",
+      "got": "8c05026715544db363d9f31abd522465b7ac7e63462cd3e45fe1218c19f456d4",
+      "raw": true,
+      "fields": [
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        56,
+        57,
+        58,
+        59,
+        71,
+        72,
+        73,
+        74,
+        86,
+        87,
+        88,
+        89,
+        99,
+        100,
+        101,
+        102,
+        264,
+        265,
+        266,
+        267,
+        448,
+        449,
+        450,
+        451,
+        457,
+        458,
+        459,
+        460,
+        523,
+        524,
+        525,
+        526,
+        586,
+        587,
+        588,
+        589,
+        595,
+        596,
+        597,
+        598,
+        649,
+        650,
+        651,
+        652,
+        654,
+        655,
+        656,
+        657,
+        694,
+        695,
+        696,
+        697,
+        733,
+        734,
+        735,
+        736,
+        739,
+        740,
+        741,
+        742,
+        764,
+        765,
+        766,
+        767
+      ],
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "SHAPE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "drawX3",
+    "tu": "src/main/chunks.c",
+    "name": "CHUNK_DrawBlit_",
+    "prediction": "Commute the product to fold scale as a memory operand and put width in EAX without scratch EBX.",
+    "offset": 92,
+    "goal": "mov eax, dword ptr [ecx + 0x90]",
+    "actual": "mov edx, dword ptr [ecx + 0x90]",
+    "flip": false,
+    "prior_strict": 24,
+    "rejected": null,
+    "extent": 844,
+    "size": 840,
+    "prefix_unchanged": false,
+    "status": "DIFF",
+    "patch": "--- a/src/main/chunks.c\n+++ b/src/main/chunks.c\n@@ -1042,8 +1042,9 @@\n     project_point(viewMatrix, &pos, &center);\n     if (center.z < 0.05) return;\n     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);\n-    w = (scale * BLIT(me)->width) >> 9;\n-    h = (scale * BLIT(me)->height) >> 9;\n+    w = (BLIT(me)->width * scale) >> 9;\n+    h = BLIT(me)->height;\n+    h = (h * scale) >> 9;\n     p[0].sx = center.sx - w;\n     p[0].sy = center.sy - h;\n     p[1].sx = center.sx + w;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "7657813238cc28b66d93475a693fba02e63412f15ff0ef4bec8f4be28c42eb23",
+      "preprocessed_sha256": "6e94092a2f22bf7788d41424631df536b44c896eeb969e08e028804ca810acf3"
+    },
+    "receipt": {
+      "name": "CHUNK_DrawBlit_",
+      "va": 4223048,
+      "size": 840,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "extent 840 != 844"
+      ],
+      "missing": [],
+      "resolved": [],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4223104,
+          "offset": 328,
+          "reason": "extent",
+          "actual": 4797316,
+          "expected": 4797316
+        },
+        {
+          "segment": "CONST",
+          "site": 4223496,
+          "offset": 340,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797328
+        },
+        {
+          "segment": "CONST",
+          "site": 4223505,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223571,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223634,
+          "offset": 344,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797332
+        },
+        {
+          "segment": "CONST",
+          "site": 4223643,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223812,
+          "offset": 336,
+          "reason": "extent",
+          "actual": null,
+          "expected": 4797324
+        }
+      ],
+      "offset": 9544,
+      "diff_base": 4223048,
+      "want": "80ffe90516c7547205eefc887632385a609c027e34d3667fc4037990f2804e84",
+      "got": "8c05026715544db363d9f31abd522465b7ac7e63462cd3e45fe1218c19f456d4",
+      "raw": true,
+      "fields": [
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        56,
+        57,
+        58,
+        59,
+        71,
+        72,
+        73,
+        74,
+        86,
+        87,
+        88,
+        89,
+        99,
+        100,
+        101,
+        102,
+        264,
+        265,
+        266,
+        267,
+        448,
+        449,
+        450,
+        451,
+        457,
+        458,
+        459,
+        460,
+        523,
+        524,
+        525,
+        526,
+        586,
+        587,
+        588,
+        589,
+        595,
+        596,
+        597,
+        598,
+        649,
+        650,
+        651,
+        652,
+        654,
+        655,
+        656,
+        657,
+        694,
+        695,
+        696,
+        697,
+        733,
+        734,
+        735,
+        736,
+        739,
+        740,
+        741,
+        742,
+        764,
+        765,
+        766,
+        767
+      ],
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "SHAPE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "drawX4",
+    "tu": "src/main/chunks.c",
+    "name": "CHUNK_DrawBlit_",
+    "prediction": "Commute the product to fold scale as a memory operand and put width in EAX without scratch EBX.",
+    "offset": 92,
+    "goal": "mov eax, dword ptr [ecx + 0x90]",
+    "actual": "mov ebx, dword ptr [ecx + 0x90]",
+    "flip": false,
+    "prior_strict": 24,
+    "rejected": null,
+    "extent": 844,
+    "size": 844,
+    "prefix_unchanged": false,
+    "status": "DIFF",
+    "patch": "--- a/src/main/chunks.c\n+++ b/src/main/chunks.c\n@@ -1043,7 +1043,8 @@\n     if (center.z < 0.05) return;\n     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);\n     w = (scale * BLIT(me)->width) >> 9;\n-    h = (scale * BLIT(me)->height) >> 9;\n+    h = BLIT(me)->height;\n+    h = (h * scale) >> 9;\n     p[0].sx = center.sx - w;\n     p[0].sy = center.sy - h;\n     p[1].sx = center.sx + w;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "466226994124ee64e7ffc6a38a6188b1425b8bc98221bebf112ec4b8eecb4557",
+      "preprocessed_sha256": "23b875997b38511e99e5247103983a2d2776c2867bafa8074c11289e76ab10c3"
+    },
+    "receipt": {
+      "name": "CHUNK_DrawBlit_",
+      "va": 4223048,
+      "size": 844,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "HIGHLOW mismatch at ['0x407209', '0x40720b', '0x407212', '0x407214', '0x407254', '0x407256', '0x407293', '0x407295', '0x40729c', '0x40729e', '0x4072d2', '0x4072d4', '0x4072d7', '0x4072d9', '0x40732c', '0x40732e', '0x407345', '0x407347']",
+        "byte mismatch at +41"
+      ],
+      "missing": [],
+      "resolved": [
+        [
+          4223090,
+          "_viewMatrix",
+          5716292
+        ],
+        [
+          4223095,
+          "project_point_",
+          4645352
+        ],
+        [
+          4223104,
+          "seg:CONST",
+          4797316
+        ],
+        [
+          4223119,
+          "_camera",
+          5716268
+        ],
+        [
+          4223134,
+          "_zoom",
+          5716252
+        ],
+        [
+          4223147,
+          "__CHP",
+          4691904
+        ],
+        [
+          4223313,
+          "__CHP",
+          4691904
+        ],
+        [
+          4223497,
+          "seg:CONST",
+          4797328
+        ],
+        [
+          4223506,
+          "seg:CONST",
+          4797324
+        ],
+        [
+          4223572,
+          "seg:CONST",
+          4797324
+        ],
+        [
+          4223635,
+          "seg:CONST",
+          4797332
+        ],
+        [
+          4223644,
+          "seg:CONST",
+          4797324
+        ],
+        [
+          4223698,
+          "_materials",
+          5762064
+        ],
+        [
+          4223703,
+          "_materials",
+          5762064
+        ],
+        [
+          4223743,
+          "d3d_submit_triangle_",
+          4659540
+        ],
+        [
+          4223782,
+          "d3d_submit_triangle_",
+          4659540
+        ],
+        [
+          4223788,
+          "_materials",
+          5762064
+        ],
+        [
+          4223813,
+          "seg:CONST",
+          4797324
+        ]
+      ],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4223104,
+          "offset": 328,
+          "reason": "HIGHLOW",
+          "actual": 4797316,
+          "expected": 4797316
+        },
+        {
+          "segment": "CONST",
+          "site": 4223497,
+          "offset": 340,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797328
+        },
+        {
+          "segment": "CONST",
+          "site": 4223506,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223572,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223635,
+          "offset": 344,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797332
+        },
+        {
+          "segment": "CONST",
+          "site": 4223644,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        },
+        {
+          "segment": "CONST",
+          "site": 4223813,
+          "offset": 336,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4797324
+        }
+      ],
+      "offset": 9544,
+      "diff_base": 4223048,
+      "got": "7e9366eee3d963bac969459134c07a6c5056735c1ff2139874846e9f482ae1c6",
+      "want": "80ffe90516c7547205eefc887632385a609c027e34d3667fc4037990f2804e84",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        56,
+        57,
+        58,
+        59,
+        71,
+        72,
+        73,
+        74,
+        86,
+        87,
+        88,
+        89,
+        99,
+        100,
+        101,
+        102,
+        265,
+        266,
+        267,
+        268,
+        449,
+        450,
+        451,
+        452,
+        458,
+        459,
+        460,
+        461,
+        524,
+        525,
+        526,
+        527,
+        587,
+        588,
+        589,
+        590,
+        596,
+        597,
+        598,
+        599,
+        650,
+        651,
+        652,
+        653,
+        655,
+        656,
+        657,
+        658,
+        695,
+        696,
+        697,
+        698,
+        734,
+        735,
+        736,
+        737,
+        740,
+        741,
+        742,
+        743,
+        765,
+        766,
+        767,
+        768
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_viewMatrix",
+          "va": 5716292,
+          "source": "confirmed"
+        },
+        {
+          "name": "project_point_",
+          "va": 4645352,
+          "source": "confirmed"
+        },
+        {
+          "name": "segment:CONST",
+          "va": 4796988,
+          "source": "object-data"
+        },
+        {
+          "name": "_camera",
+          "va": 5716204,
+          "source": "confirmed"
+        },
+        {
+          "name": "_zoom",
+          "va": 5716252,
+          "source": "confirmed"
+        },
+        {
+          "name": "__CHP",
+          "va": 4691904,
+          "source": "lib"
+        },
+        {
+          "name": "_materials",
+          "va": 5762064,
+          "source": "confirmed"
+        },
+        {
+          "name": "d3d_submit_triangle_",
+          "va": 4659540,
+          "source": "matched"
+        }
+      ],
+      "data": {
+        "CONST": {
+          "va": "0049323c",
+          "size": 452,
+          "section": "DGROUP",
+          "sites": [
+            "00404bcf",
+            "00404bf3",
+            "00404c07",
+            "00404c1b",
+            "00404c2f",
+            "00404c43",
+            "00404c57",
+            "00404c6b",
+            "00404c7f",
+            "00404d3c",
+            "00404d41",
+            "00405034",
+            "00405088",
+            "004050f2",
+            "0040511f",
+            "004052c0",
+            "004052f4",
+            "00405347",
+            "0040537b",
+            "004053a6",
+            "004053ca",
+            "004053d9",
+            "004054e1",
+            "004054fc",
+            "00405518",
+            "00405534",
+            "00405550",
+            "0040556f",
+            "00405597",
+            "004055b3",
+            "004055cf",
+            "00405691",
+            "0040587d",
+            "004058a2",
+            "004058c1",
+            "0040595b",
+            "00405963",
+            "00405992",
+            "004059b4",
+            "004059d6",
+            "00405a04",
+            "00405a20",
+            "00405a3c",
+            "00405ad7",
+            "00405af3",
+            "00405b0f",
+            "00405c77",
+            "00405ca5",
+            "00405cd3",
+            "00405d01",
+            "00405d1d",
+            "00405d39",
+            "004064b9",
+            "004064da",
+            "004069f6",
+            "00406a12",
+            "00406a2e",
+            "00406ad2",
+            "00406cb0"
+          ],
+          "excluded": [
+            "004062be",
+            "00406330",
+            "0040636c",
+            "004063ac",
+            "004063b8",
+            "00406682",
+            "004066a4",
+            "004066cc",
+            "004066ea",
+            "00407080",
+            "00407209",
+            "00407212",
+            "00407254",
+            "00407293",
+            "0040729c",
+            "00407345",
+            "00407789",
+            "00407795",
+            "004077dc",
+            "00407846",
+            "00407887",
+            "004078b2",
+            "004078ec",
+            "00407a3f",
+            "00407a7b",
+            "00407ac7",
+            "00407b68",
+            "00407b76",
+            "00407b81",
+            "00407beb",
+            "00407c2c",
+            "00407c55",
+            "00407d18",
+            "00407dc7"
+          ],
+          "sha256": "838cf4a52d63ff5df883869c6bf52bda35c34f79ea557a8ec3723437d5bf4073"
+        }
+      },
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "nukeX1",
+    "tu": "src/main/tr_alien.c",
+    "name": "trun_ws_nuke_",
+    "prediction": "Split the arena definitions to remove the ECX tie and let EAX feed the list head.",
+    "offset": 31,
+    "goal": "mov eax, dword ptr [0x573a0c]",
+    "actual": "mov ecx, dword ptr [0x573a0c]",
+    "flip": false,
+    "prior_strict": 37,
+    "rejected": null,
+    "extent": 448,
+    "size": 448,
+    "prefix_unchanged": true,
+    "status": "DIFF",
+    "patch": "--- a/src/main/tr_alien.c\n+++ b/src/main/tr_alien.c\n@@ -2002,8 +2002,8 @@\n         for (i = 0; i < 2; ++i) {\n             if (!i)\n                 arena = damp_arena;\n-            else if (damp_arenashow && !damp_mat_loading)\n-                arena = damp_arenashow;\n+            else if ((arena = damp_arenashow) && !damp_mat_loading)\n+                {}\n             else\n                 break;\n             for (other = arena->alive_alien; other; other = other->next) {\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "09456b303646702161d0df6c7acc97c1e20bfc6b11f6cff2facc8d4431e8a647",
+      "preprocessed_sha256": "45f9f52a576459a364605a6dd1ef733c9d60fe792b71220161460bbe1501b1e3"
+    },
+    "receipt": {
+      "name": "trun_ws_nuke_",
+      "va": 4452300,
+      "size": 448,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "HIGHLOW mismatch at ['0x43efec', '0x43efed', '0x43f00c', '0x43f00d', '0x43f0bb', '0x43f0bc', '0x43f0f2', '0x43f0f3', '0x43f0f8', '0x43f0f9', '0x43f103', '0x43f104', '0x43f131', '0x43f132', '0x43f137', '0x43f138', '0x43f13f', '0x43f140', '0x43f153', '0x43f154']",
+        "byte mismatch at +16"
+      ],
+      "missing": [
+        "0043f0bb _nukeBlast"
+      ],
+      "resolved": [
+        [
+          4452333,
+          "_damp_arena",
+          5716492
+        ],
+        [
+          4452359,
+          "DISTANCESQ_",
+          4289664
+        ],
+        [
+          4452365,
+          "seg:CONST",
+          4811624
+        ],
+        [
+          4452440,
+          "damage_area_",
+          4602516
+        ],
+        [
+          4452467,
+          "damage_area_",
+          4602516
+        ],
+        [
+          4452485,
+          "CHUNK_GetNewChunk_",
+          4215096
+        ],
+        [
+          4452505,
+          "CHUNK_Setup_",
+          4215508
+        ],
+        [
+          4452551,
+          "SOUND_Start3DDup_",
+          4206000
+        ],
+        [
+          4452558,
+          "destroy_alien_quiet_",
+          4446140
+        ],
+        [
+          4452594,
+          "_camera_shake",
+          5716648
+        ],
+        [
+          4452600,
+          "seg:CONST",
+          4811608
+        ],
+        [
+          4452611,
+          "_camera_shake",
+          5716648
+        ],
+        [
+          4452657,
+          "seg:CONST",
+          4811616
+        ],
+        [
+          4452663,
+          "seg:CONST",
+          4811620
+        ],
+        [
+          4452671,
+          "_white_flash",
+          5716840
+        ],
+        [
+          4452676,
+          "__CHP",
+          4691904
+        ],
+        [
+          4452691,
+          "_white_flash",
+          5716840
+        ],
+        [
+          4452715,
+          "_damp_arenashow",
+          5716584
+        ],
+        [
+          4452729,
+          "_damp_mat_loading",
+          5716736
+        ]
+      ],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4452365,
+          "offset": 712,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811624
+        },
+        {
+          "segment": "CONST",
+          "site": 4452600,
+          "offset": 696,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811608
+        },
+        {
+          "segment": "CONST",
+          "site": 4452657,
+          "offset": 704,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811616
+        },
+        {
+          "segment": "CONST",
+          "site": 4452663,
+          "offset": 708,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811620
+        }
+      ],
+      "offset": 18184,
+      "diff_base": 4452300,
+      "got": "658a51df5f52b3267c213b445543448e45d895bdf67b27552a6be42e3a8c7091",
+      "want": "d32abfacc8e7b14076f7e8a4edc3559585939bb207a16e2bcf8263f9f810501e",
+      "unbound": [
+        {
+          "name": "_nukeBlast",
+          "site": 4452539,
+          "va": 1464110101,
+          "target": 1464110101,
+          "relative": false,
+          "addend": 0
+        }
+      ],
+      "unknown": [
+        239,
+        240,
+        241,
+        242
+      ],
+      "fields": [
+        33,
+        34,
+        35,
+        36,
+        59,
+        60,
+        61,
+        62,
+        65,
+        66,
+        67,
+        68,
+        140,
+        141,
+        142,
+        143,
+        167,
+        168,
+        169,
+        170,
+        185,
+        186,
+        187,
+        188,
+        205,
+        206,
+        207,
+        208,
+        239,
+        240,
+        241,
+        242,
+        251,
+        252,
+        253,
+        254,
+        258,
+        259,
+        260,
+        261,
+        294,
+        295,
+        296,
+        297,
+        300,
+        301,
+        302,
+        303,
+        311,
+        312,
+        313,
+        314,
+        357,
+        358,
+        359,
+        360,
+        363,
+        364,
+        365,
+        366,
+        371,
+        372,
+        373,
+        374,
+        376,
+        377,
+        378,
+        379,
+        391,
+        392,
+        393,
+        394,
+        415,
+        416,
+        417,
+        418,
+        429,
+        430,
+        431,
+        432
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_damp_arena",
+          "va": 5716492,
+          "source": "confirmed"
+        },
+        {
+          "name": "DISTANCESQ_",
+          "va": 4289664,
+          "source": "matched"
+        },
+        {
+          "name": "segment:CONST",
+          "va": 4810912,
+          "source": "object-data"
+        },
+        {
+          "name": "damage_area_",
+          "va": 4602516,
+          "source": "confirmed"
+        },
+        {
+          "name": "CHUNK_GetNewChunk_",
+          "va": 4215096,
+          "source": "matched"
+        },
+        {
+          "name": "CHUNK_Setup_",
+          "va": 4215508,
+          "source": "matched"
+        },
+        {
+          "name": "SOUND_Start3DDup_",
+          "va": 4206000,
+          "source": "matched"
+        },
+        {
+          "name": "destroy_alien_quiet_",
+          "va": 4446140,
+          "source": "placement"
+        },
+        {
+          "name": "_camera_shake",
+          "va": 5716648,
+          "source": "confirmed"
+        },
+        {
+          "name": "_white_flash",
+          "va": 5716840,
+          "source": "confirmed"
+        },
+        {
+          "name": "__CHP",
+          "va": 4691904,
+          "source": "lib"
+        },
+        {
+          "name": "_damp_arenashow",
+          "va": 5716584,
+          "source": "confirmed"
+        },
+        {
+          "name": "_damp_mat_loading",
+          "va": 5716736,
+          "source": "confirmed"
+        }
+      ],
+      "data": {
+        "CONST": {
+          "va": "004968a0",
+          "size": 836,
+          "section": "DGROUP",
+          "sites": [
+            "0043b2d6",
+            "0043b35e",
+            "0043b494",
+            "0043b4d9",
+            "0043b4e2",
+            "0043b529",
+            "0043b567",
+            "0043b570",
+            "0043bcab",
+            "0043c160",
+            "0043c178",
+            "0043ca8e",
+            "0043caa3",
+            "0043cae0",
+            "0043cb0a",
+            "0043cb59",
+            "0043cb86",
+            "0043cb96",
+            "0043d0a6",
+            "0043d0bc",
+            "0043d0ee",
+            "0043d0fc",
+            "0043d108",
+            "0043d116",
+            "0043d122",
+            "0043d130",
+            "0043d13c",
+            "0043d14a",
+            "0043d156",
+            "0043d17a",
+            "0043d1d6",
+            "0043d6ee",
+            "0043d8e3",
+            "0043d913",
+            "0043df5c",
+            "0043df62",
+            "0043df68",
+            "0043dfa1",
+            "0043e09f",
+            "0043e142",
+            "0043e252",
+            "0043e280",
+            "0043e291",
+            "0043e2a3",
+            "0043e2c7",
+            "0043e3ee",
+            "0043e5aa",
+            "0043e757",
+            "0043e76e",
+            "0043e80f",
+            "0043e832",
+            "0043e846",
+            "0043e8df",
+            "0043e9fa",
+            "0043ea05",
+            "0043ea32",
+            "0043eaf8",
+            "0043eeac",
+            "0043ef25",
+            "0043ef79",
+            "0043efb6",
+            "0043f1ce",
+            "0043fa41",
+            "0043fa76",
+            "0043fa7b",
+            "0043fae6",
+            "0043fb2e",
+            "0043fb74",
+            "0043fbb2",
+            "0043fc6f",
+            "0043fc75",
+            "0043fdf6",
+            "0043feaf",
+            "0043ff48",
+            "0043ff76",
+            "0043ffe3",
+            "00440041",
+            "00440149",
+            "0044017d",
+            "004401b5",
+            "004401e4",
+            "00491e40",
+            "00491e44"
+          ],
+          "excluded": [
+            "0043b6d3",
+            "0043b8a3",
+            "0043b9e6",
+            "0043b9ef",
+            "0043ba2c",
+            "0043ba3e",
+            "0043ba5c",
+            "0043bac4",
+            "0043badc",
+            "0043baea",
+            "0043baf9",
+            "0043bb02",
+            "0043bb1f",
+            "0043bb3c",
+            "0043bb59",
+            "0043bb77",
+            "0043beaf",
+            "0043c006",
+            "0043c064",
+            "0043c07d",
+            "0043c3b8",
+            "0043c3ce",
+            "0043c47a",
+            "0043c4af",
+            "0043c4bd",
+            "0043c4d3",
+            "0043c532",
+            "0043c561",
+            "0043c5a4",
+            "0043d2f2",
+            "0043d42f",
+            "0043d49f",
+            "0043d5a0",
+            "0043d5c2",
+            "0043d5e4",
+            "0043d601",
+            "0043d610",
+            "0043d657",
+            "0043db22",
+            "0043db5b",
+            "0043db6d",
+            "0043dbfc",
+            "0043dc1c",
+            "0043dc37",
+            "0043dca5",
+            "0043dcee",
+            "0043dcfa",
+            "0043dd08",
+            "0043dd17",
+            "0043dd4c",
+            "0043de02",
+            "0043de65",
+            "0043de7a",
+            "0043de96",
+            "0043f00d",
+            "0043f0f8",
+            "0043f131",
+            "0043f137"
+          ],
+          "sha256": "5c1e947d93d56a261b8dc9e9e8e02102e63bf008c5b2195e784fd38e85fbb255"
+        }
+      },
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "nukeX2",
+    "tu": "src/main/tr_alien.c",
+    "name": "trun_ws_nuke_",
+    "prediction": "Split the arena definitions to remove the ECX tie and let EAX feed the list head.",
+    "offset": 31,
+    "goal": "mov eax, dword ptr [0x573a0c]",
+    "actual": "mov ecx, dword ptr [0x573a0c]",
+    "flip": false,
+    "prior_strict": 37,
+    "rejected": null,
+    "extent": 448,
+    "size": 448,
+    "prefix_unchanged": true,
+    "status": "DIFF",
+    "patch": "--- a/src/main/tr_alien.c\n+++ b/src/main/tr_alien.c\n@@ -1995,7 +1995,7 @@\n {\n     int i, flash;\n     alien_data *other;\n-    arena_struct *arena;\n+    arena_struct *arena = NULL;\n     chunk *piece;\n \n     if (!a->anim || a->animpause == -256) {\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "252fe5d2003f0bf0c0a21d3e66ce1dfc5976e4a10103f8500cddb7ba476768de",
+      "preprocessed_sha256": "5ac10161128207a92bf59b81ed3785f52a9fb308a47afd2d3c2020f469ac0812"
+    },
+    "receipt": {
+      "name": "trun_ws_nuke_",
+      "va": 4452300,
+      "size": 448,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "HIGHLOW mismatch at ['0x43efec', '0x43efed', '0x43f00c', '0x43f00d', '0x43f0bb', '0x43f0bc', '0x43f0f2', '0x43f0f3', '0x43f0f8', '0x43f0f9', '0x43f103', '0x43f104', '0x43f131', '0x43f132', '0x43f137', '0x43f138', '0x43f13f', '0x43f140', '0x43f153', '0x43f154', '0x43f16a', '0x43f16b', '0x43f178', '0x43f179']",
+        "byte mismatch at +16"
+      ],
+      "missing": [
+        "0043f0bb _nukeBlast"
+      ],
+      "resolved": [
+        [
+          4452333,
+          "_damp_arena",
+          5716492
+        ],
+        [
+          4452359,
+          "DISTANCESQ_",
+          4289664
+        ],
+        [
+          4452365,
+          "seg:CONST",
+          4811624
+        ],
+        [
+          4452440,
+          "damage_area_",
+          4602516
+        ],
+        [
+          4452467,
+          "damage_area_",
+          4602516
+        ],
+        [
+          4452485,
+          "CHUNK_GetNewChunk_",
+          4215096
+        ],
+        [
+          4452505,
+          "CHUNK_Setup_",
+          4215508
+        ],
+        [
+          4452551,
+          "SOUND_Start3DDup_",
+          4206000
+        ],
+        [
+          4452558,
+          "destroy_alien_quiet_",
+          4446140
+        ],
+        [
+          4452594,
+          "_camera_shake",
+          5716648
+        ],
+        [
+          4452600,
+          "seg:CONST",
+          4811608
+        ],
+        [
+          4452611,
+          "_camera_shake",
+          5716648
+        ],
+        [
+          4452657,
+          "seg:CONST",
+          4811616
+        ],
+        [
+          4452663,
+          "seg:CONST",
+          4811620
+        ],
+        [
+          4452671,
+          "_white_flash",
+          5716840
+        ],
+        [
+          4452676,
+          "__CHP",
+          4691904
+        ],
+        [
+          4452691,
+          "_white_flash",
+          5716840
+        ],
+        [
+          4452714,
+          "_damp_arenashow",
+          5716584
+        ],
+        [
+          4452728,
+          "_damp_mat_loading",
+          5716736
+        ]
+      ],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4452365,
+          "offset": 712,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811624
+        },
+        {
+          "segment": "CONST",
+          "site": 4452600,
+          "offset": 696,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811608
+        },
+        {
+          "segment": "CONST",
+          "site": 4452657,
+          "offset": 704,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811616
+        },
+        {
+          "segment": "CONST",
+          "site": 4452663,
+          "offset": 708,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811620
+        }
+      ],
+      "offset": 18184,
+      "diff_base": 4452300,
+      "got": "9d9eab47c2d7a67c7bc15f55f9cc0d5eb57ef43c387545869c044b07eb6d860e",
+      "want": "d32abfacc8e7b14076f7e8a4edc3559585939bb207a16e2bcf8263f9f810501e",
+      "unbound": [
+        {
+          "name": "_nukeBlast",
+          "site": 4452539,
+          "va": 1464110101,
+          "target": 1464110101,
+          "relative": false,
+          "addend": 0
+        }
+      ],
+      "unknown": [
+        239,
+        240,
+        241,
+        242
+      ],
+      "fields": [
+        33,
+        34,
+        35,
+        36,
+        59,
+        60,
+        61,
+        62,
+        65,
+        66,
+        67,
+        68,
+        140,
+        141,
+        142,
+        143,
+        167,
+        168,
+        169,
+        170,
+        185,
+        186,
+        187,
+        188,
+        205,
+        206,
+        207,
+        208,
+        239,
+        240,
+        241,
+        242,
+        251,
+        252,
+        253,
+        254,
+        258,
+        259,
+        260,
+        261,
+        294,
+        295,
+        296,
+        297,
+        300,
+        301,
+        302,
+        303,
+        311,
+        312,
+        313,
+        314,
+        357,
+        358,
+        359,
+        360,
+        363,
+        364,
+        365,
+        366,
+        371,
+        372,
+        373,
+        374,
+        376,
+        377,
+        378,
+        379,
+        391,
+        392,
+        393,
+        394,
+        414,
+        415,
+        416,
+        417,
+        428,
+        429,
+        430,
+        431
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_damp_arena",
+          "va": 5716492,
+          "source": "confirmed"
+        },
+        {
+          "name": "DISTANCESQ_",
+          "va": 4289664,
+          "source": "matched"
+        },
+        {
+          "name": "segment:CONST",
+          "va": 4810912,
+          "source": "object-data"
+        },
+        {
+          "name": "damage_area_",
+          "va": 4602516,
+          "source": "confirmed"
+        },
+        {
+          "name": "CHUNK_GetNewChunk_",
+          "va": 4215096,
+          "source": "matched"
+        },
+        {
+          "name": "CHUNK_Setup_",
+          "va": 4215508,
+          "source": "matched"
+        },
+        {
+          "name": "SOUND_Start3DDup_",
+          "va": 4206000,
+          "source": "matched"
+        },
+        {
+          "name": "destroy_alien_quiet_",
+          "va": 4446140,
+          "source": "placement"
+        },
+        {
+          "name": "_camera_shake",
+          "va": 5716648,
+          "source": "confirmed"
+        },
+        {
+          "name": "_white_flash",
+          "va": 5716840,
+          "source": "confirmed"
+        },
+        {
+          "name": "__CHP",
+          "va": 4691904,
+          "source": "lib"
+        },
+        {
+          "name": "_damp_arenashow",
+          "va": 5716584,
+          "source": "confirmed"
+        },
+        {
+          "name": "_damp_mat_loading",
+          "va": 5716736,
+          "source": "confirmed"
+        }
+      ],
+      "data": {
+        "CONST": {
+          "va": "004968a0",
+          "size": 836,
+          "section": "DGROUP",
+          "sites": [
+            "0043b2d6",
+            "0043b35e",
+            "0043b494",
+            "0043b4d9",
+            "0043b4e2",
+            "0043b529",
+            "0043b567",
+            "0043b570",
+            "0043bcab",
+            "0043c160",
+            "0043c178",
+            "0043ca8e",
+            "0043caa3",
+            "0043cae0",
+            "0043cb0a",
+            "0043cb59",
+            "0043cb86",
+            "0043cb96",
+            "0043d0a6",
+            "0043d0bc",
+            "0043d0ee",
+            "0043d0fc",
+            "0043d108",
+            "0043d116",
+            "0043d122",
+            "0043d130",
+            "0043d13c",
+            "0043d14a",
+            "0043d156",
+            "0043d17a",
+            "0043d1d6",
+            "0043d6ee",
+            "0043d8e3",
+            "0043d913",
+            "0043df5c",
+            "0043df62",
+            "0043df68",
+            "0043dfa1",
+            "0043e09f",
+            "0043e142",
+            "0043e252",
+            "0043e280",
+            "0043e291",
+            "0043e2a3",
+            "0043e2c7",
+            "0043e3ee",
+            "0043e5aa",
+            "0043e757",
+            "0043e76e",
+            "0043e80f",
+            "0043e832",
+            "0043e846",
+            "0043e8df",
+            "0043e9fa",
+            "0043ea05",
+            "0043ea32",
+            "0043eaf8",
+            "0043eeac",
+            "0043ef25",
+            "0043ef79",
+            "0043efb6",
+            "0043f1ce",
+            "0043fa41",
+            "0043fa76",
+            "0043fa7b",
+            "0043fae6",
+            "0043fb2e",
+            "0043fb74",
+            "0043fbb2",
+            "0043fc6f",
+            "0043fc75",
+            "0043fdf6",
+            "0043feaf",
+            "0043ff48",
+            "0043ff76",
+            "0043ffe3",
+            "00440041",
+            "00440149",
+            "0044017d",
+            "004401b5",
+            "004401e4",
+            "00491e40",
+            "00491e44"
+          ],
+          "excluded": [
+            "0043b6d3",
+            "0043b8a3",
+            "0043b9e6",
+            "0043b9ef",
+            "0043ba2c",
+            "0043ba3e",
+            "0043ba5c",
+            "0043bac4",
+            "0043badc",
+            "0043baea",
+            "0043baf9",
+            "0043bb02",
+            "0043bb1f",
+            "0043bb3c",
+            "0043bb59",
+            "0043bb77",
+            "0043beaf",
+            "0043c006",
+            "0043c064",
+            "0043c07d",
+            "0043c3b8",
+            "0043c3ce",
+            "0043c47a",
+            "0043c4af",
+            "0043c4bd",
+            "0043c4d3",
+            "0043c532",
+            "0043c561",
+            "0043c5a4",
+            "0043d2f2",
+            "0043d42f",
+            "0043d49f",
+            "0043d5a0",
+            "0043d5c2",
+            "0043d5e4",
+            "0043d601",
+            "0043d610",
+            "0043d657",
+            "0043db22",
+            "0043db5b",
+            "0043db6d",
+            "0043dbfc",
+            "0043dc1c",
+            "0043dc37",
+            "0043dca5",
+            "0043dcee",
+            "0043dcfa",
+            "0043dd08",
+            "0043dd17",
+            "0043dd4c",
+            "0043de02",
+            "0043de65",
+            "0043de7a",
+            "0043de96",
+            "0043f00d",
+            "0043f0f8",
+            "0043f131",
+            "0043f137"
+          ],
+          "sha256": "5c1e947d93d56a261b8dc9e9e8e02102e63bf008c5b2195e784fd38e85fbb255"
+        }
+      },
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  },
+  {
+    "tag": "nukeX3",
+    "tu": "src/main/tr_alien.c",
+    "name": "trun_ws_nuke_",
+    "prediction": "Split the arena definitions to remove the ECX tie and let EAX feed the list head.",
+    "offset": 31,
+    "goal": "mov eax, dword ptr [0x573a0c]",
+    "actual": "mov ecx, dword ptr [0x573a0c]",
+    "flip": false,
+    "prior_strict": 37,
+    "rejected": null,
+    "extent": 448,
+    "size": 448,
+    "prefix_unchanged": true,
+    "status": "DIFF",
+    "patch": "--- a/src/main/tr_alien.c\n+++ b/src/main/tr_alien.c\n@@ -2006,7 +2006,8 @@\n                 arena = damp_arenashow;\n             else\n                 break;\n-            for (other = arena->alive_alien; other; other = other->next) {\n+            other = arena->alive_alien;\n+            for (; other; other = other->next) {\n                 if ((other->flags & 0x100000) && DISTANCESQ(&a->pos, &other->pos) < 2500) {\n                     other->door.flags &= 31;\n                     other->door.flags |= 128;\n",
+    "stamp": {
+      "profile": "base",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi"
+        ]
+      },
+      "source_sha256": "7671606e400fc597d00620044040ed7c8c1787833d772f45215c0052cf44f08b",
+      "preprocessed_sha256": "d8ab482ebcb5a671f7d5dac515f4d0eb14942314d6920be77c2b805254264032"
+    },
+    "receipt": {
+      "name": "trun_ws_nuke_",
+      "va": 4452300,
+      "size": 448,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "independent DIFF in data-site peer",
+        "HIGHLOW mismatch at ['0x43efec', '0x43efed', '0x43f00c', '0x43f00d', '0x43f0bb', '0x43f0bc', '0x43f0f2', '0x43f0f3', '0x43f0f8', '0x43f0f9', '0x43f103', '0x43f104', '0x43f131', '0x43f132', '0x43f137', '0x43f138', '0x43f13f', '0x43f140', '0x43f153', '0x43f154', '0x43f16a', '0x43f16b', '0x43f178', '0x43f179']",
+        "byte mismatch at +16"
+      ],
+      "missing": [
+        "0043f0bb _nukeBlast"
+      ],
+      "resolved": [
+        [
+          4452333,
+          "_damp_arena",
+          5716492
+        ],
+        [
+          4452359,
+          "DISTANCESQ_",
+          4289664
+        ],
+        [
+          4452365,
+          "seg:CONST",
+          4811624
+        ],
+        [
+          4452440,
+          "damage_area_",
+          4602516
+        ],
+        [
+          4452467,
+          "damage_area_",
+          4602516
+        ],
+        [
+          4452485,
+          "CHUNK_GetNewChunk_",
+          4215096
+        ],
+        [
+          4452505,
+          "CHUNK_Setup_",
+          4215508
+        ],
+        [
+          4452551,
+          "SOUND_Start3DDup_",
+          4206000
+        ],
+        [
+          4452558,
+          "destroy_alien_quiet_",
+          4446140
+        ],
+        [
+          4452594,
+          "_camera_shake",
+          5716648
+        ],
+        [
+          4452600,
+          "seg:CONST",
+          4811608
+        ],
+        [
+          4452611,
+          "_camera_shake",
+          5716648
+        ],
+        [
+          4452657,
+          "seg:CONST",
+          4811616
+        ],
+        [
+          4452663,
+          "seg:CONST",
+          4811620
+        ],
+        [
+          4452671,
+          "_white_flash",
+          5716840
+        ],
+        [
+          4452676,
+          "__CHP",
+          4691904
+        ],
+        [
+          4452691,
+          "_white_flash",
+          5716840
+        ],
+        [
+          4452714,
+          "_damp_arenashow",
+          5716584
+        ],
+        [
+          4452728,
+          "_damp_mat_loading",
+          5716736
+        ]
+      ],
+      "excluded_sites": [
+        {
+          "segment": "CONST",
+          "site": 4452365,
+          "offset": 712,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811624
+        },
+        {
+          "segment": "CONST",
+          "site": 4452600,
+          "offset": 696,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811608
+        },
+        {
+          "segment": "CONST",
+          "site": 4452657,
+          "offset": 704,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811616
+        },
+        {
+          "segment": "CONST",
+          "site": 4452663,
+          "offset": 708,
+          "reason": "HIGHLOW",
+          "actual": null,
+          "expected": 4811620
+        }
+      ],
+      "offset": 18184,
+      "diff_base": 4452300,
+      "got": "9d9eab47c2d7a67c7bc15f55f9cc0d5eb57ef43c387545869c044b07eb6d860e",
+      "want": "d32abfacc8e7b14076f7e8a4edc3559585939bb207a16e2bcf8263f9f810501e",
+      "unbound": [
+        {
+          "name": "_nukeBlast",
+          "site": 4452539,
+          "va": 1464110101,
+          "target": 1464110101,
+          "relative": false,
+          "addend": 0
+        }
+      ],
+      "unknown": [
+        239,
+        240,
+        241,
+        242
+      ],
+      "fields": [
+        33,
+        34,
+        35,
+        36,
+        59,
+        60,
+        61,
+        62,
+        65,
+        66,
+        67,
+        68,
+        140,
+        141,
+        142,
+        143,
+        167,
+        168,
+        169,
+        170,
+        185,
+        186,
+        187,
+        188,
+        205,
+        206,
+        207,
+        208,
+        239,
+        240,
+        241,
+        242,
+        251,
+        252,
+        253,
+        254,
+        258,
+        259,
+        260,
+        261,
+        294,
+        295,
+        296,
+        297,
+        300,
+        301,
+        302,
+        303,
+        311,
+        312,
+        313,
+        314,
+        357,
+        358,
+        359,
+        360,
+        363,
+        364,
+        365,
+        366,
+        371,
+        372,
+        373,
+        374,
+        376,
+        377,
+        378,
+        379,
+        391,
+        392,
+        393,
+        394,
+        414,
+        415,
+        416,
+        417,
+        428,
+        429,
+        430,
+        431
+      ],
+      "fields_valid": false,
+      "dependencies": [
+        {
+          "name": "_damp_arena",
+          "va": 5716492,
+          "source": "confirmed"
+        },
+        {
+          "name": "DISTANCESQ_",
+          "va": 4289664,
+          "source": "matched"
+        },
+        {
+          "name": "segment:CONST",
+          "va": 4810912,
+          "source": "object-data"
+        },
+        {
+          "name": "damage_area_",
+          "va": 4602516,
+          "source": "confirmed"
+        },
+        {
+          "name": "CHUNK_GetNewChunk_",
+          "va": 4215096,
+          "source": "matched"
+        },
+        {
+          "name": "CHUNK_Setup_",
+          "va": 4215508,
+          "source": "matched"
+        },
+        {
+          "name": "SOUND_Start3DDup_",
+          "va": 4206000,
+          "source": "matched"
+        },
+        {
+          "name": "destroy_alien_quiet_",
+          "va": 4446140,
+          "source": "placement"
+        },
+        {
+          "name": "_camera_shake",
+          "va": 5716648,
+          "source": "confirmed"
+        },
+        {
+          "name": "_white_flash",
+          "va": 5716840,
+          "source": "confirmed"
+        },
+        {
+          "name": "__CHP",
+          "va": 4691904,
+          "source": "lib"
+        },
+        {
+          "name": "_damp_arenashow",
+          "va": 5716584,
+          "source": "confirmed"
+        },
+        {
+          "name": "_damp_mat_loading",
+          "va": 5716736,
+          "source": "confirmed"
+        }
+      ],
+      "data": {
+        "CONST": {
+          "va": "004968a0",
+          "size": 836,
+          "section": "DGROUP",
+          "sites": [
+            "0043b2d6",
+            "0043b35e",
+            "0043b494",
+            "0043b4d9",
+            "0043b4e2",
+            "0043b529",
+            "0043b567",
+            "0043b570",
+            "0043bcab",
+            "0043c160",
+            "0043c178",
+            "0043ca8e",
+            "0043caa3",
+            "0043cae0",
+            "0043cb0a",
+            "0043cb59",
+            "0043cb86",
+            "0043cb96",
+            "0043d0a6",
+            "0043d0bc",
+            "0043d0ee",
+            "0043d0fc",
+            "0043d108",
+            "0043d116",
+            "0043d122",
+            "0043d130",
+            "0043d13c",
+            "0043d14a",
+            "0043d156",
+            "0043d17a",
+            "0043d1d6",
+            "0043d6ee",
+            "0043d8e3",
+            "0043d913",
+            "0043df5c",
+            "0043df62",
+            "0043df68",
+            "0043dfa1",
+            "0043e09f",
+            "0043e142",
+            "0043e252",
+            "0043e280",
+            "0043e291",
+            "0043e2a3",
+            "0043e2c7",
+            "0043e3ee",
+            "0043e5aa",
+            "0043e757",
+            "0043e76e",
+            "0043e80f",
+            "0043e832",
+            "0043e846",
+            "0043e8df",
+            "0043e9fa",
+            "0043ea05",
+            "0043ea32",
+            "0043eaf8",
+            "0043eeac",
+            "0043ef25",
+            "0043ef79",
+            "0043efb6",
+            "0043f1ce",
+            "0043fa41",
+            "0043fa76",
+            "0043fa7b",
+            "0043fae6",
+            "0043fb2e",
+            "0043fb74",
+            "0043fbb2",
+            "0043fc6f",
+            "0043fc75",
+            "0043fdf6",
+            "0043feaf",
+            "0043ff48",
+            "0043ff76",
+            "0043ffe3",
+            "00440041",
+            "00440149",
+            "0044017d",
+            "004401b5",
+            "004401e4",
+            "00491e40",
+            "00491e44"
+          ],
+          "excluded": [
+            "0043b6d3",
+            "0043b8a3",
+            "0043b9e6",
+            "0043b9ef",
+            "0043ba2c",
+            "0043ba3e",
+            "0043ba5c",
+            "0043bac4",
+            "0043badc",
+            "0043baea",
+            "0043baf9",
+            "0043bb02",
+            "0043bb1f",
+            "0043bb3c",
+            "0043bb59",
+            "0043bb77",
+            "0043beaf",
+            "0043c006",
+            "0043c064",
+            "0043c07d",
+            "0043c3b8",
+            "0043c3ce",
+            "0043c47a",
+            "0043c4af",
+            "0043c4bd",
+            "0043c4d3",
+            "0043c532",
+            "0043c561",
+            "0043c5a4",
+            "0043d2f2",
+            "0043d42f",
+            "0043d49f",
+            "0043d5a0",
+            "0043d5c2",
+            "0043d5e4",
+            "0043d601",
+            "0043d610",
+            "0043d657",
+            "0043db22",
+            "0043db5b",
+            "0043db6d",
+            "0043dbfc",
+            "0043dc1c",
+            "0043dc37",
+            "0043dca5",
+            "0043dcee",
+            "0043dcfa",
+            "0043dd08",
+            "0043dd17",
+            "0043dd4c",
+            "0043de02",
+            "0043de65",
+            "0043de7a",
+            "0043de96",
+            "0043f00d",
+            "0043f0f8",
+            "0043f131",
+            "0043f137"
+          ],
+          "sha256": "5c1e947d93d56a261b8dc9e9e8e02102e63bf008c5b2195e784fd38e85fbb255"
+        }
+      },
+      "provisional_placements": [],
+      "residue": "SAME-SIZE",
+      "stack_changes": []
+    }
+  }
+]

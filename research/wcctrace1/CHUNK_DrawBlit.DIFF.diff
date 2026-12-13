@@ -1,0 +1,14 @@
+--- a/src/main/chunks.c
++++ b/src/main/chunks.c
+@@ -1042,8 +1042,9 @@
+     project_point(viewMatrix, &pos, &center);
+     if (center.z < 0.05) return;
+     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);
+-    w = (scale * BLIT(me)->width) >> 9;
+-    h = (scale * BLIT(me)->height) >> 9;
++    w = BLIT(me)->width;
++    w = (w * scale) >> 9;
++    h = (BLIT(me)->height * scale) >> 9;
+     p[0].sx = center.sx - w;
+     p[0].sy = center.sy - h;
+     p[1].sx = center.sx + w;
