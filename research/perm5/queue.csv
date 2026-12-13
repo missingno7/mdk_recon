@@ -1,0 +1,59 @@
+va,name,TU,size,diff_bytes,diff_kind,priority
+004392a4,STREAMER_Update_,src/main/streamer.c,432,42,scheduling,perm4_unrun
+004258a0,draw_color_test_,src/main/optdispl.c,160,44,scheduling,perm4_unrun
+0046fc94,_window_proc@16,src/share/window.c,776,46,scheduling,perm4_unrun
+00403750,SOUND_ProcessConicSound_,src/main/3d_sound.c,812,69,stack-slot home order,stack/register
+00469efc,DAMP_ApplyGravity_,src/main/tr_damp.c,1436,70,stack-slot home order,stack/register
+0043daf4,trun_pickup_,src/main/tr_alien.c,952,72,stack-slot home order,stack/register
+0045ef80,hit_vec_bbox_2_,src/main/tr_alops.c,1544,77,stack-slot home order,stack/register
+00407974,CHUNK_RunStreamer_,src/main/chunks.c,1176,82,register allocation,stack/register
+0040a9e0,ENDLEV_Init_,src/main/endlev.c,684,103,register allocation,stack/register
+00428238,joy_axis_,src/main/optjoy.c,188,105,register allocation,stack/register
+00429eb8,mouse_axis_,src/main/optmouse.c,188,105,register allocation,stack/register
+00404f54,CHUNK_GetBlit_,src/main/chunks.c,200,119,register allocation,stack/register
+0042e060,password_shift_,src/main/password_shift.c,147,121,register allocation,stack/register
+004703ec,convert_palette_rgb565_,src/d3d/palette.c,232,122,register allocation,stack/register
+0046f460,move_video_view_,src/main/winvideo.c,468,125,register allocation,stack/register
+00436b00,STREAM_Draw_,src/main/stream.c,1040,136,stack-slot home order,stack/register
+00422900,arena_parse_world_,src/share/loadbsp.c,259,142,register allocation,stack/register
+00433268,draw_heads_item_,src/main/stats.c,720,149,register allocation,stack/register
+00428cfc,open_load_,src/main/optload.c,672,150,stack-slot home order,stack/register
+00417040,gfx_makefade_,src/main/gfx_fade.c,172,153,register allocation,stack/register
+00438bfc,STREAM_DrawBG_,src/main/stream.c,852,157,register allocation,stack/register
+00416f80,gfx_setfade_,src/main/gfx_fade.c,192,165,register allocation,stack/register
+00407048,CHUNK_DrawBlit_,src/main/chunks.c,844,175,register allocation,stack/register
+0047070c,write_palette_,src/d3d/palette.c,420,177,register allocation,stack/register
+004075e4,CHUNK_SpawnStreamer_,src/main/chunks.c,400,180,register allocation,stack/register
+004170ec,gfx_makecrossfade_,src/main/gfx_fade.c,208,181,register allocation,stack/register
+00461bcc,do_bullet_camera_,src/main/tr_bull.c,436,181,register allocation,stack/register
+0042fb18,restoreWorld_,src/main/savegame.c,1704,214,register allocation,stack/register
+00474e80,load_texture_surface_,src/d3d/texture.c,1284,236,register allocation,stack/register
+00475868,backdrop_setup_,src/d3d/gfxtback.c,640,237,register allocation,stack/register
+004689c8,damp_look_updown_,src/main/tr_damp.c,412,239,register allocation,stack/register
+00420518,gif_write_,src/share/gifwrite.c,536,285,register allocation,stack/register
+0046dd38,mat3_mul_vec_,src/share/xform3d.c,84,79,shared helper or macro,other_65_300
+00461024,alien_target_fire_,src/main/tr_alops.c,448,80,other,other_65_300
+00430870,saveGame_,src/main/savegame.c,192,81,other,other_65_300
+004709d8,set_palette_range_,src/d3d/palette.c,176,84,other,other_65_300
+0040dca0,model_draw_parts_,src/share/drawobj.c,888,90,other,other_65_300
+0046dcd4,transformPoint_,src/share/xform3d.c,100,94,shared helper or macro,other_65_300
+004779e0,muse5_plane_,src/main/muse5.c,228,94,other,other_65_300
+00410c28,FALL3D_FadeToBlack_,src/main/fall_3d.c,152,98,shared helper or macro,other_65_300
+0046fae0,expand_video_pixels_,src/main/winvideo.c,128,113,other,other_65_300
+004282f4,joy_button_row_,src/main/optjoy.c,352,126,other,other_65_300
+00429f74,mouse_button_row_,src/main/optmouse.c,352,126,other,other_65_300
+0046fa3c,showBitmap_,src/main/winvideo.c,164,142,other,other_65_300
+004704d4,convert_palette_rgb555_,src/d3d/palette.c,228,190,other,other_65_300
+00415a20,gf_text_bigleft_,src/main/gf_text.c,272,192,other,other_65_300
+00410cc0,FALL3D_FadeToWhite_,src/main/fall_3d.c,272,197,shared helper or macro,other_65_300
+004183f0,BirdsEyeView_,src/main/traverse.c,512,200,other,other_65_300
+0046e1e8,project_point_,src/share/xform3d.c,248,204,shared helper or macro,other_65_300
+00415bd8,draw_text_,src/main/gf_text.c,364,208,other,other_65_300
+0042db70,processor_type_,src/main/processor.c,288,232,other,other_65_300
+00487390,_movie_build_gradient,src/movie/mve_player.c,282,235,compiler flags or profile,other_65_300
+004366f4,STREAM_GetLookMatInStream_,src/main/stream.c,308,241,shared helper or macro,other_65_300
+0046ea04,init_direct_input_,src/share/wininput.c,484,273,other,other_65_300
+00429100,load_menu_,src/main/optload.c,1577,278,other,other_65_300
+0046ac4c,DAMP_ControlSnowBoard_,src/main/tr_damp.c,4684,3324,register allocation,over_4KB
+004646a4,draw_damp_,src/main/tr_damp.c,6032,3402,stack-slot home order,over_4KB
+0043731c,STREAM_DrawClippedTri_,src/main/stream.c,5972,5460,other,over_4KB

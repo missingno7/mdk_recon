@@ -1,0 +1,59 @@
+va,name,TU,diff_bytes,priority,baseline_diff,best_diff,seconds,compiles,exact_matches,status,notes
+004392a4,STREAMER_Update_,src/main/streamer.c,42,perm4_unrun,,,0,0,0,mutation_rejected,mutation_rejected: conditional/directive or volatile body
+004258a0,draw_color_test_,src/main/optdispl.c,44,perm4_unrun,44,29,1.144,2,0,searched,queue-4 carryover; searched despite current baseline below the normal eligibility band
+0046fc94,_window_proc@16,src/share/window.c,46,perm4_unrun,46,46,0.879,1,0,searched,queue-4 carryover; searched despite current baseline below the normal eligibility band
+00403750,SOUND_ProcessConicSound_,src/main/3d_sound.c,69,stack/register,69,189,750.861,2560,0,searched,
+00469efc,DAMP_ApplyGravity_,src/main/tr_damp.c,70,stack/register,821,649,392.315,1609,0,baseline_out_of_range,measured baseline 821 outside 65-300; search was halted/excluded
+0043daf4,trun_pickup_,src/main/tr_alien.c,72,stack/register,72,72,560.398,1807,0,searched,
+0045ef80,hit_vec_bbox_2_,src/main/tr_alops.c,77,stack/register,77,77,900.932,2680,0,searched,
+00407974,CHUNK_RunStreamer_,src/main/chunks.c,82,stack/register,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+0040a9e0,ENDLEV_Init_,src/main/endlev.c,103,stack/register,40,40,14.718,73,0,baseline_out_of_range,measured baseline 40 outside 65-300; search was halted/excluded
+00428238,joy_axis_,src/main/optjoy.c,105,stack/register,141,141,0.858,1,0,searched,
+00429eb8,mouse_axis_,src/main/optmouse.c,105,stack/register,141,141,0.818,1,0,searched,
+00404f54,CHUNK_GetBlit_,src/main/chunks.c,119,stack/register,166,166,14.722,73,0,searched,
+0042e060,password_shift_,src/main/password_shift.c,121,stack/register,121,82,9.341,45,0,searched,
+004703ec,convert_palette_rgb565_,src/d3d/palette.c,122,stack/register,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+0046f460,move_video_view_,src/main/winvideo.c,125,stack/register,125,103,901.124,4809,0,searched,
+00436b00,STREAM_Draw_,src/main/stream.c,136,stack/register,790,782,18.217,73,0,baseline_out_of_range,measured baseline 790 outside 65-300; search was halted/excluded
+00422900,arena_parse_world_,src/share/loadbsp.c,142,stack/register,143,62,900.722,4665,0,searched,
+00433268,draw_heads_item_,src/main/stats.c,149,stack/register,149,149,903.963,2689,0,searched,
+00428cfc,open_load_,src/main/optload.c,150,stack/register,150,89,901.359,4681,0,searched,
+00417040,gfx_makefade_,src/main/gfx_fade.c,153,stack/register,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+00438bfc,STREAM_DrawBG_,src/main/stream.c,157,stack/register,201,198,17.813,73,0,searched,
+00416f80,gfx_setfade_,src/main/gfx_fade.c,165,stack/register,165,165,72.345,366,0,searched,
+00407048,CHUNK_DrawBlit_,src/main/chunks.c,175,stack/register,179,179,182.446,729,0,searched,
+0047070c,write_palette_,src/d3d/palette.c,177,stack/register,177,173,181.618,953,0,searched,
+004075e4,CHUNK_SpawnStreamer_,src/main/chunks.c,180,stack/register,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+004170ec,gfx_makecrossfade_,src/main/gfx_fade.c,181,stack/register,181,180,181.713,1033,0,searched,
+00461bcc,do_bullet_camera_,src/main/tr_bull.c,181,stack/register,223,223,181.327,1001,0,searched,
+0042fb18,restoreWorld_,src/main/savegame.c,214,stack/register,,,0,0,0,mutation_rejected,mutation_rejected: need one ordinary definition of restoreWorld
+00474e80,load_texture_surface_,src/d3d/texture.c,236,stack/register,236,234,180.997,929,0,searched,
+00475868,backdrop_setup_,src/d3d/gfxtback.c,237,stack/register,268,250,181.261,993,0,searched,
+004689c8,damp_look_updown_,src/main/tr_damp.c,239,stack/register,,,0,0,0,mutation_rejected,mutation_rejected: need one ordinary definition of damp_look_updown
+00420518,gif_write_,src/share/gifwrite.c,285,stack/register,285,231,183.735,169,0,searched,
+0046dd38,mat3_mul_vec_,src/share/xform3d.c,79,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+00461024,alien_target_fire_,src/main/tr_alops.c,80,other_65_300,80,6,182.219,849,0,searched,
+00430870,saveGame_,src/main/savegame.c,81,other_65_300,,,0,0,0,mutation_rejected,mutation_rejected: need one ordinary definition of saveGame
+004709d8,set_palette_range_,src/d3d/palette.c,84,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+0040dca0,model_draw_parts_,src/share/drawobj.c,90,other_65_300,,,0,0,0,mutation_rejected,mutation_rejected: need one ordinary definition of model_draw_parts
+0046dcd4,transformPoint_,src/share/xform3d.c,94,other_65_300,94,94,181.278,761,0,searched,
+004779e0,muse5_plane_,src/main/muse5.c,94,other_65_300,177,68,181.31,585,0,searched,
+00410c28,FALL3D_FadeToBlack_,src/main/fall_3d.c,98,other_65_300,98,98,183.068,617,0,searched,
+0046fae0,expand_video_pixels_,src/main/winvideo.c,113,other_65_300,113,113,181.6,697,0,searched,
+004282f4,joy_button_row_,src/main/optjoy.c,126,other_65_300,126,116,183.2,449,0,searched,
+00429f74,mouse_button_row_,src/main/optmouse.c,126,other_65_300,126,116,159.613,649,0,searched,
+0046fa3c,showBitmap_,src/main/winvideo.c,142,other_65_300,142,142,180.997,833,0,searched,
+004704d4,convert_palette_rgb555_,src/d3d/palette.c,190,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+00415a20,gf_text_bigleft_,src/main/gf_text.c,192,other_65_300,192,24,181.358,801,0,searched,
+00410cc0,FALL3D_FadeToWhite_,src/main/fall_3d.c,197,other_65_300,197,196,182.097,681,0,searched,
+004183f0,BirdsEyeView_,src/main/traverse.c,200,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+0046e1e8,project_point_,src/share/xform3d.c,204,other_65_300,204,204,181.817,961,0,searched,
+00415bd8,draw_text_,src/main/gf_text.c,208,other_65_300,208,24,181.409,937,0,searched,
+0042db70,processor_type_,src/main/processor.c,232,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+00487390,_movie_build_gradient,src/movie/mve_player.c,235,other_65_300,,,0,0,0,mutation_rejected,mutation_rejected: need one ordinary definition of _movie_build_gradient
+004366f4,STREAM_GetLookMatInStream_,src/main/stream.c,241,other_65_300,241,242,181.482,705,0,searched,
+0046ea04,init_direct_input_,src/share/wininput.c,273,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+00429100,load_menu_,src/main/optload.c,278,other_65_300,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+0046ac4c,DAMP_ControlSnowBoard_,src/main/tr_damp.c,3324,over_4KB,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+004646a4,draw_damp_,src/main/tr_damp.c,3402,over_4KB,,,0,0,0,baseline_failed,baseline_failed: missing or unplaced target
+0043731c,STREAM_DrawClippedTri_,src/main/stream.c,5460,over_4KB,5444,5292,181.783,673,0,baseline_out_of_range,measured baseline 5444 outside 65-300; search was halted/excluded
