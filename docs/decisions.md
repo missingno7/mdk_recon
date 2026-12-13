@@ -226,3 +226,8 @@ must be recorded here with justification and review.
   function or object totals. First case: .idata (3,584 raw bytes; the 512-byte mapped tail gets no credit). The 109
   import thunks (654 AUTO bytes) are recorded separately. Caveat on record: the derivation is audited independent
   of the primary's layout, but model development was not blind (MDK95 sibling comparisons, image1 results).
+- 2026-12-13 D25a (user direction): D25 is kept, not reverted. Where the original statement behind an evidenced
+  compare cannot be recovered exactly, the source uses the most likely construct supported by the evidence,
+  provided it reproduces the bytes STRICT. research/deadroot ranks the candidates; the top-ranked byte-identical
+  one replaces the placeholder `if (...) {}` spelling, marked as a reconstruction. The same rule covers
+  SAVE_RecordGame_ (Mac-evidenced redundant test).
