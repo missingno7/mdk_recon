@@ -1,0 +1,119 @@
+id,target,va,tu,grade,baseline,missing,score,best,bytes_off,best_score_bytes_off,rounds,trials,rejected,outcome,winner,hypotheses
+0,cyl_pt_in_tri_,00409de0,src/share/cyl_coll.c,B,RELOC_NORMALIZED,1,0,0,0,0,0,0,0,RELOC_NORMALIZED,,
+1,draw_trilist_,0040b7f0,src/main/drawbsp.c,A,RELOC_NORMALIZED,3,0,0,0,0,0,0,0,RELOC_NORMALIZED,,
+2,draw_bsp_node_,0040b9fc,src/main/drawbsp.c,A,RELOC_NORMALIZED,9,0,0,0,0,0,0,0,RELOC_NORMALIZED,,
+3,FALL3D_SetupRadarModel_,00412f94,src/main/fall_3d.c,A,RELOC_NORMALIZED,1,0,0,0,0,0,0,0,RELOC_NORMALIZED,,
+4,optload_finit_,00428f9c,src/main/optload.c,A,RELOC_NORMALIZED,12,0,0,0,0,0,0,0,RELOC_NORMALIZED,,
+5,setup_all_ob_,00430fc8,src/share/setupob.c,A,RELOC_NORMALIZED,1,0,0,0,0,0,0,0,RELOC_NORMALIZED,,
+36,optdispl_drawbar_,004258a0,src/main/optdispl.c,A,STRICT,0,0,0,0,0,0,0,0,STRICT,,
+44,alien_target_fire_,00461024,src/main/tr_alops.c,A,STRICT,0,0,0,0,0,0,0,0,STRICT,,
+45,SAVE_RecordGame_,00430870,src/main/savegame.c,A,STRICT,0,0,0,0,0,0,0,0,STRICT,,
+7,_WinMain@16,0040272c,src/main/main.c,B,DIFF,10,25,25,1,1,1,1,0,no gain,,5dc..618 unsigned state compares
+11,find_jump_set_,00460a6c,src/main/tr_alops.c,A,DIFF,0,10,10,2,2,2,14,0,no gain,,"44968 single load | 44b20 positive skips clamp | 44b10 subtract product | 44958 cmpwi r22, 1 integer bound hypothesis | 44958 cmpwi r22, 1 compare order probe | 44980 cmpwi r0, 8 compare order probe"
+12,COL_Reset_,00407f38,src/main/col_lut.c,A,DIFF,0,15,15,3,3,1,5,2,no gain,,633d8 i+1 then scale | 633d0 count
+13,HandleAirstrikeTargetGFX_,0041ef90,src/main/traverse.c,A,DIFF,28,39,39,3,3,1,3,0,no gain,,9dc8 count 280 | 9d28 square first
+14,destroy_alien_quiet_,0043d7bc,src/main/tr_alien.c,A,DIFF,1,20,20,4,4,1,1,0,no gain,,3d7f4 skip release and clear together
+16,DRAW_SortAndDrawPolyList_,0040e5f4,src/share/drawobj.c,A,DIFF,0,53,53,5,5,1,3,0,no gain,,5c1d8 pointer steps before index | 5c15c..160 loop setup
+18,animate_alien_,0043a89c,src/main/tr_alien.c,A,DIFF,0,78,78,6,6,1,1,0,no gain,,repeat frame comparison in else
+8,STREAM_HandleLightBlob_,0043596c,src/main/stream.c,A,DIFF,0,35,35,7,7,1,5,0,no gain,,"single fused update, store then reload for conversion | double multiply and frsp"
+9,STREAM_HandleGunter_,00435a34,src/main/stream.c,A,DIFF,0,35,35,7,7,1,5,0,no gain,,"single fused update, store then reload for conversion | double multiply and frsp"
+15,CHUNK_ProcessBubble_,00406590,src/main/chunks.c,B,DIFF,1,56,56,8,8,1,5,0,no gain,,4cb88 single fused multiply additions | 4caa0 round before sum
+17,opthelp_action_,00425f60,src/main/opthelp.c,A,DIFF,0,130,130,10,10,1,1,0,no gain,,6ca80 i minus one
+22,find_jump_turngo_,00460d24,src/main/tr_alops.c,A,DIFF,0,106,106,10,10,1,3,0,no gain,,44e0c and 44e10 single divisions | 44dd4 dy squared first
+23,read_config_,0042e654,src/main/readcfg.c,B,DIFF,4,187,187,11,11,0,0,0,Mac settings API,,
+24,GiveDampPickup_,0046d1e8,src/main/tr_pick.c,A,DIFF,0,59,59,11,11,1,3,0,no gain,,"30ba0 cmpwi r0, 1 compare order probe | 30ba0 cmpwi r0, 1 compare order probe"
+25,FALL3D_GenerateLUTs_,00410874,src/main/fall_3d.c,A,DIFF,2,156,156,12,12,1,1,0,no gain,,66e7c indexed palette with byte stride
+21,arena_aliens_,0043bd38,src/main/tr_alien.c,A,DIFF,0,174,174,14,14,1,7,0,no gain,,"3b6d0 bne 0x3b668 counted loop bound 8 | 3b658 cmpwi r0, 2 compare order probe | 3b890 cmpwi r0, 4 compare order probe"
+27,hit_vec_bbox_2_noz_,0045f588,src/main/tr_alops.c,A,DIFF,0,247,247,19,19,1,1,0,no gain,,42c90 z computed first
+6,create_bullet_,00461e88,src/main/tr_bull.c,A,DIFF,2,217,217,25,25,2,14,4,no gain,,46404 lfs magnitude 1.0 | 4641c lfs magnitude 3.0 | 46274 lfs magnitude 2.0 | 46328 lfs magnitude 1100.0 | 46368 lfs magnitude 400.0 | 463d4 lfs magnitude 150.0
+28,HUD_ReadBitmaps_,004210ac,src/main/hud.c,A,DIFF,0,243,243,27,27,1,1,0,no gain,,615f4 blt 0x615a0 counted loop bound 21
+29,Alien2AlienBBoxHit_,0043eb48,src/main/tr_alien.c,A,DIFF,0,183,183,27,27,1,7,0,no gain,,"3f314 blt 0x3f194 counted loop bound 2 | 3f274 cmpwi r3, 2 compare order probe | 3f274 cmpwi r3, 2 compare order probe"
+30,read_cycles_,0043a4bc,src/main/timer.c,B,DIFF,0,253,253,29,29,0,0,0,Mac timer API,,
+31,gf_text_bigwidth_,004159d4,src/main/gf_text.c,A,DIFF,0,193,193,33,33,1,5,0,no gain,,62a84 or 62d44 unused zero comparison before return | increment after table lookup
+32,gf_text_smallwidth_,00415b8c,src/main/gf_text.c,A,DIFF,0,193,193,33,33,1,5,0,no gain,,62a84 or 62d44 unused zero comparison before return | increment after table lookup
+33,draw_tri_,0040e770,src/main/draw_tri.c,A,DIFF,1,252,252,36,36,1,1,0,no gain,,"5f608 cmpwi r24, 3 compare order probe"
+34,CHUNK_CheckMoveAndChangeArenas_,00407e2c,src/main/chunks.c,A,DIFF,1,214,214,38,38,1,3,0,no gain,,4e7d0 compare current arena with selected | 4e7f4 explicit null
+35,BulletTurn_,00463174,src/main/tr_bull.c,A,DIFF,0,518,518,38,38,2,2,2,peer rejection,,47ab8 lfs magnitude 180.0 | 478a8 direct division vs reciprocal
+50,ENDLEV_Init_,0040a9e0,src/main/endlev.c,A,DIFF,2,424,424,40,40,1,7,0,no gain,,fb78 lfs magnitude 0.15 | fb84 lfs magnitude 0.025 | fc40 blt 0xfb98 counted loop bound 8
+37,CHUNK_Process_,004061d8,src/main/chunks.c,A,DIFF,1,353,353,41,41,1,2,2,peer rejection,,4c824..844 fdivs by 30
+60,CHUNK_SpawnStreamer_,004075e4,src/main/chunks.c,A,DIFF,0,482,482,50,50,1,2,0,no gain,,4dc18 explicit zero
+38,map_item_,00427a98,src/main/optkey.c,A,DIFF,4,539,539,51,51,1,3,0,no gain,,6cd4c and 6cd7c
+39,bullet_trace_airstrike_target_,004641ac,src/main/tr_bull.c,A,DIFF,0,231,231,63,63,1,2,0,no gain,,48d58..8c frsp then fadds
+40,SOUND_ProcessConicSound_,00403750,src/main/3d_sound.c,A,DIFF,0,1509,1509,69,69,1,2,2,peer rejection,,single division for scope height
+42,trun_pickup_,0043daf4,src/main/tr_alien.c,A,DIFF,5,408,408,72,72,1,3,2,no gain,,"3de5c lfs magnitude 1.5 | 3df90 cmpwi r0, -0x100 compare order probe"
+43,hit_vec_bbox_2_,0045ef80,src/main/tr_alops.c,A,DIFF,0,1073,1073,77,77,1,1,0,no gain,,42598 load t before zero outside
+46,CHUNK_RunStreamer_,00407974,src/main/chunks.c,A,DIFF,1,1506,1506,86,86,2,2,2,peer rejection,,4e578 lfd magnitude 1.0 | 4e484 direct division vs reciprocal
+47,DRAW_objects_,0040dca0,src/share/drawobj.c,A,DIFF,0,802,802,94,94,1,2,0,no gain,,part then objects step at outer back edge
+49,FALL3D_FadeToBlack_,00410c28,src/main/fall_3d.c,A,DIFF,0,426,426,98,98,1,7,0,no gain,,single scale literal first and integer scale before palette byte
+19,gf_rect_,0041f4a0,src/main/gfx_rect.c,A,DIFF,0,672,672,112,112,0,0,0,Mac graphics path,,
+51,mouse_menu_row_,00429f74,src/main/optmouse.c,A,DIFF,0,862,862,126,126,1,1,0,no gain,,6ddd0 fold constant before width subtraction
+53,arena_parse_world_,00422900,src/share/loadbsp.c,B,DIFF,0,815,815,143,143,1,1,0,no gain,,51300 null path falls through
+54,draw_heads_item_,00433268,src/main/stats.c,A,DIFF,0,597,597,149,149,1,3,0,no gain,,15c98 lfs magnitude 0.8 | 15dd4 lfs magnitude 1.0
+55,open_load_,00428cfc,src/main/optload.c,B,DIFF,0,1070,1070,150,150,1,2,0,no gain,,764cc immediate allocation size
+56,gfx_makefade_,00417040,src/main/gfx_fade.c,A,DIFF,0,1965,478,153,118,2,26,0,improved,56b,"cmp zero then decrement, inverse product first, destination increment first | 65a90 and 65a94 two copies of conversion result, probe repeated conversion | cmpwi before decrement | PPC inverse term first, probe direct assignment and destination step order"
+58,gfx_setfade_,00416f80,src/main/gfx_fade.c,A,DIFF,0,1465,452,165,168,2,26,0,improved,58b,"cmp zero then decrement, inverse product first, destination increment first | 65a90 and 65a94 two copies of conversion result, probe repeated conversion | cmpwi before decrement | PPC inverse term first, probe direct assignment and destination step order"
+48,muse5_plane_,004779e0,src/main/muse5.c,A,DIFF,4,457,455,177,175,1,2,0,improved,48,16618..1c consecutive stores from same register
+59,CHUNK_DrawBlit_,00407048,src/main/chunks.c,B,DIFF,0,539,539,179,179,1,2,0,no gain,,4d824 denominator multiply before numerator then divide
+61,gfx_makecrossfade_,004170ec,src/main/gfx_fade.c,A,DIFF,0,1733,473,181,177,2,20,0,improved,61b,"65bcc compare before decrement | 65b4c constant first | 65a90 and 65a94 two copies of conversion result, probe repeated conversion | cmpwi before decrement | PPC inverse term first, probe direct assignment and destination step order"
+63,gf_text_bigleft_,00415a20,src/main/gf_text.c,A,DIFF,0,500,500,192,192,1,1,0,no gain,,byte scaled as table index before increment
+64,FALL3D_FadeToWhite_,00410cc0,src/main/fall_3d.c,A,DIFF,0,693,693,197,197,1,7,0,no gain,,single scale literal first and integer scale before palette byte
+57,STREAM_DrawBG_,00438bfc,src/main/stream.c,B,DIFF,0,2549,2549,201,201,1,3,0,no gain,,"e980 cmpwi r4, 0x258 compare order probe | e9c8 cmpwi r4, 0x168 compare order probe"
+66,gf_text_smallleft_,00415bd8,src/main/gf_text.c,A,DIFF,0,880,880,208,208,1,1,0,no gain,,byte scaled as table index before increment
+10,STREAM_HandlePower150_,00435b18,src/main/stream.c,A,DIFF,0,866,866,214,214,1,5,0,no gain,,"single fused update, store then reload for conversion | double multiply and frsp"
+65,BirdsEyeView_,004183f0,src/main/traverse.c,A,DIFF,0,2640,2640,216,216,1,3,3,peer rejection,,single height divisions before double scale
+62,do_bullet_camera_,00461bcc,src/main/tr_bull.c,A,DIFF,2,527,527,223,223,1,3,0,no gain,,"45eb8 cmpwi r3, -1 compare order probe | 45f44 cmpwi r3, 2 compare order probe"
+69,STREAM_GetLookMatInStream_,004366f4,src/main/stream.c,A,DIFF,0,2901,2901,241,241,1,2,0,no gain,,dc44 dc4c dc78 dc98 dca0 stack slots descending or ascending
+20,airstrike_anim_,004398f0,src/main/strikean.c,A,DIFF,0,1150,1150,298,298,2,14,0,no gain,,"180c0 bdnz 0x180b0 counted loop bound 2 | 180c4 cmpwi r30, 1 compare order probe | 180c4 cmpwi r30, 1 compare order probe | 180c4 cmpwi r30, 1 compare order probe | 18264 cmplwi r0, 6 compare order probe | 18264 cmplwi r0, 6 compare order probe"
+74,muse_draw_arena_,00478be8,src/main/muse5.c,A,DIFF,0,1301,1301,301,301,1,7,0,no gain,,"17a40 cmpwi r0, 0x47 compare order probe | 17a48 cmpwi r0, 0x51 compare order probe | 17bb8 cmpwi r0, 0x3d compare order probe"
+75,FALL3D_RenderAliens_,00411aa4,src/main/fall_3d.c,A,DIFF,0,1061,1061,305,305,1,1,0,no gain,,frsp after double depth subtraction
+73,DRAW_objects_nosort_,0040e018,src/share/drawobj.c,A,DIFF,0,697,697,309,309,1,2,0,no gain,,part then objects step at outer back edge
+67,SAVE_ReadTravData_,0042fb18,src/main/savegame.c,A,DIFF,0,959,173,311,29,2,21,0,improved,67,"77eb4 cmpwi r19, 3 integer bound hypothesis | 77bf4 bdnz 0x77be4 counted loop bound 3 | 77bf4 bdnz 0x77be4 counted loop bound 16 | 77c48..80 four single copies with no back edge | 77e three bullets counted"
+71,gf_text_bigleft_zoom_,00415d8c,src/main/gf_text.c,A,DIFF,0,2100,2100,328,328,1,1,0,no gain,,6307c glyph offset lookup
+77,los2mat_,004123e8,src/main/fall_3d.c,B,DIFF,0,3446,3446,338,338,1,1,0,no gain,,68ffc lfd magnitude 1.0
+78,finished_material_load_,004194e4,src/main/traverse.c,A,DIFF,0,1459,1459,339,339,1,1,0,no gain,,"36b0 cmpwi r0, 1 compare order probe"
+79,cyl_bsp_coll_,004093e0,src/share/cyl_coll.c,A,DIFF,0,3100,3100,348,348,1,2,0,no gain,,50000 and 50010 two exits
+80,setup_one_ob_,00430cf0,src/share/setupob.c,A,DIFF,0,961,961,349,349,1,3,0,no gain,,4f004..00c steps followed by comparison | 4f004..008 increments
+76,CHUNK_RunStreamerStart_,00407774,src/main/chunks.c,A,DIFF,3,942,942,350,350,2,2,1,no gain,,4e090 bne 0x4e048 counted loop bound 2 | 4de2c direct division vs reciprocal
+81,activate_arena_,00419d00,src/main/traverse.c,A,DIFF,0,1356,1356,352,352,1,3,0,no gain,,"4140 cmpwi r0, 1 compare order probe | 4164 cmpwi r0, 6 compare order probe"
+82,STREAM_CreateCamera_,00436828,src/main/stream.c,A,DIFF,0,5345,5345,361,361,1,1,1,peer rejection,,single height divisions before double scale
+68,DAMP_HandleLooking_,004689c8,src/main/tr_damp.c,A,DIFF,0,647,647,371,371,1,3,0,no gain,,"35f8c cmpwi r0, 8 compare order probe | 35fa0 cmpwi r0, 0x324 compare order probe"
+72,trun_ws_nuke_,0043efcc,src/main/tr_alien.c,A,DIFF,1,701,701,377,377,1,7,0,no gain,,"3f65c bne 0x3f61c counted loop bound 2 | 3f65c bne 0x3f61c counted loop bound 16 | 3f5dc cmpwi r0, -0x100 compare order probe"
+83,airstrike_camera_,00439d70,src/main/strikean.c,B,DIFF,0,4679,4679,417,417,2,2,0,no gain,,18580 lfs magnitude 1.2 | 18670 direct division vs reciprocal
+84,anim_apply_matrix_track_,0043af28,src/main/tr_alien.c,B,DIFF,0,4995,4995,459,459,1,1,0,no gain,,3a988 transform takes indexed output
+86,FALL3D_Action_,004114a4,src/main/fall_3d.c,A,DIFF,0,2465,2465,529,529,1,7,4,no gain,,"6810c lfs magnitude 0.2 | 67f14 cmpwi r4, 0xff compare order probe | 67f14 cmpwi r4, 0xff compare order probe"
+87,optperf_draw_,0042aa30,src/main/optperf.c,A,DIFF,0,2926,2926,530,530,1,7,4,no gain,,790c0 lfs magnitude 3.0 | 79328 blt 0x79188 counted loop bound 8 | 79328 blt 0x79188 counted loop bound 12
+89,optkey_action_,00427bbc,src/main/optkey.c,A,DIFF,0,4462,4442,548,544,2,14,0,improved,89,"6ceac cmpwi r0, -1 integer bound hypothesis | 6ceac cmpwi r0, -1 integer bound hypothesis | 6cf68 cmpwi r0, 0xb integer bound hypothesis | 6cfd8 cmpwi r0, 0x12 integer bound hypothesis | 6cec8 cmpwi r0, 1 compare order probe | 6ced8 cmpwi r0, 2 compare order probe"
+90,event_loop_,00401cb8,src/main/main.c,A,DIFF,0,2437,2437,557,557,1,7,0,no gain,,"c0c cmplwi r0, 1 compare order probe | b18 cmpwi r0, 5 compare order probe | b98 cmpwi r0, 4 compare order probe"
+91,damage_area_,00463a94,src/main/tr_bull.c,A,DIFF,0,7068,7068,616,616,1,7,0,no gain,,"487a4 cmpwi r25, 2 compare order probe | 488e4 cmpwi r5, 0xf compare order probe | 487a4 cmpwi r25, 2 compare order probe"
+93,destroy_alien0_,0043d224,src/main/tr_alien.c,A,DIFF,0,3186,3186,642,642,2,8,4,no gain,,3d4e4 lfs magnitude 1.0 | 3d0b8 blt 0x3d08c counted loop bound 8 | 3d0b8 blt 0x3d08c counted loop bound 32 | 3d314 direct division vs reciprocal
+85,draw_hud_,00420830,src/main/hud.c,A,DIFF,15,2629,2252,645,652,2,8,0,improved,85b,"60f14 blt 0x60e7c counted loop bound 6 | 60c74 cmpwi r0, 0x14 compare order probe | 60c80 cmpwi r0, 0xf compare order probe | 60bbc direct division vs reciprocal"
+88,draw_sniper_bullets_,0041eb10,src/main/traverse.c,A,DIFF,0,3362,3362,650,650,1,3,0,no gain,,"974c cmplwi r4, 3 compare order probe | 9890 cmpwi r29, -1 compare order probe"
+94,DAMP_ControlBomber_,0046bf40,src/main/tr_damp.c,A,DIFF,0,3095,3095,655,655,2,14,6,no gain,,"39a94 lfs magnitude 1.0 | 398dc lfd magnitude 2.0 | 39834 lfs magnitude 5.0 | 39800 cmpwi r0, 0x3e7 compare order probe | 39a50 cmpwi r0, 0xa compare order probe | 39ab4 cmpwi r0, 0x2710 compare order probe"
+95,animate_alien_model_,0043ab70,src/main/tr_alien.c,A,DIFF,0,4031,4031,759,759,1,1,0,no gain,,"3a3fc cmpwi r30, 8 compare order probe"
+92,damp_debug_keys_,00467a70,src/main/tr_damp.c,B,DIFF,0,6282,6282,770,770,1,3,0,no gain,,single clamp loads after double compare | upper clamp
+70,load_menu_,00429100,src/main/optload.c,B,DIFF,0,4014,4014,780,780,2,10,0,no gain,,"766a8 cmplwi r0, 1 compare order probe | 766b0 cmplwi r0, 2 compare order probe | 766c4 cmplwi r0, 3 compare order probe | 766d8 cmplwi r0, 5 compare order probe | 766ec cmplwi r0, 6 compare order probe"
+96,FALL3D_RenderLandscape_,0041357c,src/main/fall_3d.c,B,DIFF,0,3689,3689,785,785,2,6,3,no gain,,"6ac50 cmpwi r7, 0x18 compare order probe | 6ac50 cmpwi r7, 0x18 compare order probe | 6abb8 direct division vs reciprocal"
+52,STREAM_Draw_,00436b00,src/main/stream.c,A,DIFF,0,9614,9614,790,790,2,10,0,no gain,,"e1a4 cmpwi r0, 0x19 compare order probe | e1b8 cmpwi r0, 0x14 compare order probe | e1cc cmpwi r0, 0xf compare order probe | e1e0 cmpwi r0, 0xa compare order probe | e1f4 cmpwi r0, 5 compare order probe"
+41,DAMP_ApplyGravity_,00469efc,src/main/tr_damp.c,A,DIFF,0,5269,5269,821,821,2,4,1,no gain,,"377a4 cmpwi r0, 7 compare order probe | 37820 cmpwi r0, 0x320 compare order probe | 37644 direct division vs reciprocal"
+26,setup_alien_draw_,0043b65c,src/main/tr_alien.c,A,DIFF,0,4103,4103,835,835,2,14,4,no gain,,"3af3c lfs magnitude 0.95 | 3b168 blt 0x3b134 counted loop bound 8 | 3b168 blt 0x3b134 counted loop bound 8 | 3b3c8 cmpwi r0, 0x14b compare order probe | 3b3d4 cmpwi r0, 0x10b compare order probe | 3b3e0 cmpwi r0, 0xfb compare order probe"
+97,tinertia_alien_,0045e810,src/main/tr_alops.c,A,DIFF,0,2968,2967,868,867,1,3,0,improved,97,41ae8..f4 single accumulation x z y | 41af8 compare directly after single accumulation
+98,STREAM_init_,00433b50,src/main/stream.c,A,DIFF,0,2773,2773,885,885,2,10,0,no gain,,"a268 blt 0xa23c counted loop bound 399 | a268 blt 0xa23c counted loop bound 256 | a278 cmpwi r0, 4 compare order probe | a978 cmpwi r0, 0x1f compare order probe | ac1c cmpwi r0, 0x40 compare order probe"
+100,DAMP_CheckHang_,00469868,src/main/tr_damp.c,A,DIFF,0,5088,5088,920,920,2,8,0,no gain,,"37348 lfd magnitude 0.5 | 36f54 cmpwi r0, 0x320 compare order probe | 36f60 cmpwi r0, 8 compare order probe | 3708c cmpwi r27, 4 compare order probe"
+101,camera_check_walls_,00417ee8,src/main/traverse.c,A,DIFF,0,9809,9809,969,969,1,1,1,peer rejection,,1c70 lfs magnitude 5.5
+99,DAMP_HandleSliding_,00468db8,src/main/tr_damp.c,A,DIFF,0,6749,6749,1013,1013,1,7,0,no gain,,"367dc cmpwi r0, 0x327 compare order probe | 36808 cmpwi r0, 0x329 compare order probe | 36834 cmpwi r0, 0x32a compare order probe"
+102,STREAM_action_,004352ac,src/main/stream.c,A,DIFF,0,4285,4285,1025,1025,2,10,0,no gain,,"c488 bdnz 0xc450 counted loop bound 768 | c488 bdnz 0xc450 counted loop bound 768 | bfe4 cmpwi r4, 1 compare order probe | c2b4 cmpwi r0, 0x50 compare order probe | c45c cmpwi r0, 0xff compare order probe"
+104,CalculateObjectTFBBOX_,0043f370,src/main/tr_alien.c,A,DIFF,0,10579,10579,1079,1079,1,1,0,no gain,,3fa84 and 3fa90 corner at lower address
+103,tmove_bullet_,00462708,src/main/tr_bull.c,A,DIFF,5,5768,5768,1140,1140,2,14,0,no gain,,"46b84 cmpwi r0, 1 compare order probe | 46bc0 cmpwi r0, 4 compare order probe | 46bc8 cmpwi r0, 2 compare order probe | 46bd0 cmpwi r0, 3 compare order probe | 46bc8 cmpwi r0, 2 compare order probe | 46bc0 cmpwi r0, 4 compare order probe"
+105,tpath_alien_,0043c258,src/main/tr_alien.c,A,DIFF,0,13323,13323,1159,1159,1,1,0,no gain,,3c214 lfd magnitude 1.0
+106,cyl_bsp_coll_node_,00409680,src/share/cyl_coll.c,A,DIFF,0,11422,11422,1218,1218,1,7,0,no gain,,"50608 cmpwi r3, 1 compare order probe | 50608 cmpwi r3, 1 compare order probe | 50608 cmpwi r3, 1 compare order probe"
+109,STREAM_AddLayer_,00434838,src/main/stream.c,A,DIFF,0,10949,10949,1353,1353,2,8,8,peer rejection,,b2d0 lfs magnitude 22.5 | b5fc lfs magnitude 0.1 | b8a0 lfs magnitude 0.8 | b32c direct division vs reciprocal
+110,traversal_action_,0041d4d8,src/main/traverse.c,A,DIFF,0,7565,7565,1489,1489,2,14,0,no gain,,"7f38 cmpwi r0, 1 integer bound hypothesis | 7f04 cmpwi r0, 2 compare order probe | 7f38 cmpwi r0, 1 compare order probe | 800c cmplwi r0, 3 compare order probe | 8518 cmplwi r0, 0x384 compare order probe | 7f38 cmpwi r0, 1 compare order probe"
+108,traversal_load_,0041b0c0,src/main/traverse.c,A,DIFF,0,13800,13800,1528,1528,2,14,0,no gain,,"5890 cmpwi r0, 3 integer bound hypothesis | 5cc8 bdnz 0x5c58 counted loop bound 31 | 5cc8 bdnz 0x5c58 counted loop bound 80 | 5cc8 bdnz 0x5c58 counted loop bound 80 | 5cc8 bdnz 0x5c58 counted loop bound 80 | 5cc8 bdnz 0x5c58 counted loop bound 80"
+113,draw_arena_,004185f0,src/main/traverse.c,A,DIFF,0,12188,12172,1636,1728,2,14,0,improved,113b,"2550 cmpwi r20, 0xbe integer bound hypothesis | 2758 cmpwi r18, 2 integer bound hypothesis | 2990 cmpwi r0, 1 integer bound hypothesis | 2990 cmpwi r0, 1 integer bound hypothesis | 2a34 cmpwi r17, 3 integer bound hypothesis | 2428 cmplwi r0, 0xffff compare order probe"
+111,tfire_gun_,0041a304,src/main/traverse.c,A,DIFF,0,13246,13246,1638,1638,2,10,0,no gain,,"4928 blt 0x4900 counted loop bound 2 | 4c98 cmpwi r23, -1 compare order probe | 4c98 cmpwi r23, -1 compare order probe | 4c98 cmpwi r23, -1 compare order probe | 4d04 cmpwi r0, 0x384 compare order probe"
+107,calc_camera_,004174d0,src/main/traverse.c,A,DIFF,0,16209,16209,1641,1641,2,4,4,peer rejection,,single height divisions before double scale | 1358 direct division vs reciprocal
+112,tmove_damp_,00466368,src/main/tr_damp.c,A,DIFF,0,10387,10387,1755,1755,2,14,0,no gain,,"33644 cmpwi r0, 0x258 compare order probe | 3364c cmpwi r0, 0x259 compare order probe | 33654 cmpwi r0, 0x12c compare order probe | 3365c cmpwi r0, 0x190 compare order probe | 33664 cmpwi r0, 0x1f4 compare order probe | 33900 cmpwi r0, 0x320 compare order probe"
+114,BSP_PlaceObjects_,0040bddc,src/main/drawbsp.c,A,DIFF,0,13642,13642,1838,1838,1,7,0,no gain,,"5cc7c cmpwi r21, 0xbf compare order probe | 5cc7c cmpwi r21, 0xbf compare order probe | 5d168 cmplwi r5, 0x20 compare order probe"
+115,check_connect_,0041c550,src/main/traverse.c,A,DIFF,0,26358,26358,3074,3074,2,14,0,no gain,,"71f0 cmpwi r0, 1 integer bound hypothesis | 70b8 cmpwi r0, 6 compare order probe | 71f0 cmpwi r0, 1 compare order probe | 731c cmpwi r0, 2 compare order probe | 7448 cmpwi r0, 3 compare order probe | 70b8 cmpwi r0, 6 compare order probe"
+116,DAMP_ControlSnowBoard_,0046ac4c,src/main/tr_damp.c,A,DIFF,0,16260,16260,3360,3360,2,8,7,no gain,,"390c4 lfs magnitude 1.0 | 39114 lfs magnitude 0.2 | 38b58 cmpwi r21, 1 integer bound hypothesis | 385d8 direct division vs reciprocal"
+117,draw_damp_,004646a4,src/main/tr_damp.c,A,DIFF,0,18950,18950,3430,3430,2,14,0,no gain,,"32458 lfs magnitude 1.0 | 31cf8 cmpwi r0, 8 compare order probe | 31cf8 cmpwi r0, 8 compare order probe | 31db8 cmpwi r0, 1 compare order probe | 31dfc cmpwi r0, 0xf compare order probe | 3201c cmpwi r3, 4 compare order probe"
