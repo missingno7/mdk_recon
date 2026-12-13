@@ -275,6 +275,68 @@ With a time budget at most half is allocated to starting simulations.
 `summary.json` records the predicted losses for the proposed orders.
 The prediction is a heuristic even for a zero-loss proposal.
 
+## V4 decision-guided search
+
+Use `--model` for the base WCC386 11.0 profile on Win64 Python. Without
+it the v3 search remains the default. Run a direct target with the usual
+placement or pass the blocker census itself. Use a fresh output directory.
+
+```powershell
+python -B tools/permute.py build/pm4/tr_alops.c find_jump_set_ --tu src/main/tr_alops.c --at find_jump_set_=460a6c --model --jobs 1 --iterations 256 --out jump4
+python -B tools/permute.py --model --queue research/blockers1/blockers.csv --seconds 24 --minutes 45 --iterations 4096 --jobs 1 --out guided4
+```
+
+The first example expects the pre-fix TU. To extract it without changing
+line endings, create the scratch directory and run
+`python -B -c "import pathlib,subprocess; pathlib.Path('build/pm4/tr_alops.c').write_bytes(subprocess.check_output(['git','show','ed969a3^:src/main/tr_alops.c']))"`.
+The second command filters to register allocation and stack-slot home order,
+resolves historical aliases by VA and writes `queue.json`. The usual queue
+format also works. Include `va` and `alias` for renamed functions. The queue
+checks `candidates/regmatch1/results.csv` before starting or resuming a row
+and during search. It skips the MSVC movie TU. A running compiler invocation
+can finish after a skip file update or deadline.
+
+Read `baseline.decision`, `best[].decision` and `predictions` in the row
+summary. The rank prioritizes STRICT, then the latest first observable
+divergence in oracle byte order, then fewest differing bytes. Peer cost,
+edit count and trial ID break ties. The old scalar `score` and trial
+`delta` are v3 diagnostics. A masked equality still requires the regular
+gate and all protected peers. Only a fresh STRICT receipt counts.
+
+The oracle lacks IR. A small exact instruction permutation suggests
+scheduling. Aligned operand differences suggest register allocation or
+an EBP-relative home. An immediate move with a changed destination is
+a scratch hypothesis. A gap caps the rank at the first break even if
+an aligned pair later supplies a lead. Unknown rows can exhaust immediately.
+
+Each expanded parent with a lead gets a separate observed and ordinary
+compiler run. Their objects must agree byte for byte and the ordinary
+object must pass the search cache key check. Trace errors suppress proposals
+for that parent. These runs and fresh gate replays are outside
+`counts.compiles`, which includes the baseline. Budget for tracing each
+parent even if the resulting edit list is empty.
+
+The adapter calls the public functions in `research/regalloc1/model.py`.
+It tests changes to exclusions, scratch rotation, same-width home order
+and scheduler tie order. Equal-savings register pairs are possible ties.
+It maps the lead to source using a literal, scheduler line or relative
+position and nearby locals. The proposed C changes are hypotheses about
+that mapping. Optimized names, aliasing and changed live ranges can
+invalidate them. Review diffs for semantics, including volatile accesses.
+
+V4 uses bounded declaration permutations, adjacent read moves, first-use
+ordering and temporary edits. A v3 `--choices` file can supply additional
+baseline alternatives. Each selected span must touch the lead and change
+identifier order or count in a predicted direction. `--choices-only` and
+the manual `--trace` mode are separate v3 workflows. V4 has no unguided
+fallback. It keeps the first 64 parent forecasts per row, the normal
+bounded best diffs, compact trials and replayed hits.
+
+The known pre-fix example reproduced the historical source hash on trial
+one by moving the loop count read before the constant store. V3 had no
+match through 256 proposals with seed 1. This is a regression case, not
+an independent measure of generalization.
+
 ## Checks
 
 `python -B tools/test_permute.py` runs the fast controls. To also compare two

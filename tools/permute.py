@@ -296,6 +296,9 @@ class Lane:
                 self.residue = residue(row) if row else dict(kind="unplaced")
                 self.changes = parked.diagnose(row)[1] if row else []
             grade,self.control = assess(rows,self.target,self.control)
+            if getattr(self.args,'model',False):
+                from permute_model import score
+                grade['decision']=score(next(r for r in rows if r['name']==self.target))
             grade['opportunities'] = opportunities(rows,self.target,
                 self.ctx[2].claims.get(self.tu,()),self.control[1])
         except ValueError as exc:
@@ -339,6 +342,9 @@ class Entry:
 
     def rank(self):
         r = self.record
+        if 'decision' in r:
+            return (r['status']!='STRICT',-r['decision']['position'],r['bytes_off'],
+                    r['penalty'],len(self.steps),r['id'])
         return (r['status']!='STRICT',r['score'],r['status']=='DIFF',len(self.steps),r['id'])
 
 
@@ -394,7 +400,7 @@ class Search:
         tries = 0
         while len(batch)<n:
             if self.neighbours:
-                parent = self.root
+                parent = getattr(self,'model_parent',self.root)
                 edits = self.neighbours.popleft()
             elif self.phase!='random' or tries>=40*n:
                 break
@@ -439,6 +445,34 @@ class Search:
 
     def phases(self):
         lane,args = self.lane,self.args
+        if getattr(args,'model',False):
+            from permute_model import observe, proposals, listed
+            expanded = set()
+            self.meta['predictions']=[]
+            while not listed(lane.target,**getattr(args,'skip_keys',{})):
+                if args.deadline and time.perf_counter()>=args.deadline:
+                    break
+                parents = sorted(self.beam+self.reserve,key=Entry.rank)
+                parent = next((p for p in parents if p.record['id'] not in expanded
+                               and len(p.steps)<7),None)
+                if parent is None:
+                    break
+                self.model_parent=parent
+                expanded.add(parent.record['id'])
+                pred = dict(parent=parent.record['id'])
+                try:
+                    pred.update(observe(lane,parent))
+                except subprocess.TimeoutExpired:
+                    pred['error']='trace timeout'
+                edits = list(proposals(parent.text,lane.name,parent.record['decision'],pred,
+                                       self.catalogue(parent.text),self.plan if not parent.steps else None,
+                                       args.choice_cap))
+                if len(self.meta['predictions'])<64:
+                    self.meta['predictions'].append(pred)
+                if edits:
+                    yield 'model',edits
+            yield 'exhausted',[]
+            return
         if args.choices_only:
             yield 'choices',list(self.plan.products(args.choice_cap))
             return
@@ -526,7 +560,7 @@ class Search:
                delta=r['score']-parent.record['score'] if 'score' in r else None)
         if removed:
             t['removed']=True
-        for key in ('elapsed','source','object','status','score','cost','penalty','duplicate','error','opportunities'):
+        for key in ('elapsed','source','object','status','score','decision','bytes_off','cost','penalty','duplicate','error','opportunities'):
             if r.get(key) is not None and (key!='opportunities' or r[key]):
                 t[key]=r[key]
         print(json.dumps(t,separators=(',',':')),file=logs)
@@ -585,7 +619,8 @@ class Search:
         self.kind=lane.residue['kind']
         counts = Counter(e.label for e in self.catalogue(lane.src))
         print(lane.target,self.kind,'applicable edits',sum(counts.values()),flush=True)
-        self.meta = dict(permuter=3,applicable=sum(counts.values()),edits=dict(counts),argv=sys.argv[1:],
+        self.meta = dict(permuter=4 if getattr(args,'model',False) else 3,
+                         applicable=sum(counts.values()),edits=dict(counts),argv=sys.argv[1:],
                          profile=lane.profile,seed=args.seed,workers=count,load=load,
                          seconds=args.seconds,src=str(args.src),function=lane.name,
                          test_only=bool(args.test_symbols),inputs=lane.inputs,
@@ -600,7 +635,7 @@ class Search:
         self.confirm(self.root,pool)
         if 'error' in self.root.record:
             raise ValueError(self.root.record['error'])
-        if not self.confirmed:
+        if not self.confirmed and not getattr(args,'model',False):
             self.meta['preprocessing'] = pool.submit(lane.prepare,initial).result()
         self.phase=None
         last = 0
@@ -610,6 +645,11 @@ class Search:
         with (lane.folder/'trials.jsonl').open('w') as logs:
             phases = self.phases()
             while not reason:
+                if getattr(args,'model',False):
+                    from permute_model import listed
+                    if listed(lane.target,**getattr(args,'skip_keys',{})):
+                        reason='regmatch1'
+                        break
                 if args.choices_only and self.phase=='choices' and not self.neighbours:
                     reason='choices'
                     break
@@ -625,10 +665,24 @@ class Search:
                     self.phase,edits=next(phases)
                     self.meta['phase']=self.phase
                     self.neighbours=deque(edits)
+                    if self.phase=='exhausted':
+                        reason='exhausted'
+                        break
                     if args.choices_only:
                         break
                     if self.phase=='singles':
                         last=done
+                if reason:
+                    break
+                if self.phase=='model':
+                    # A trace can span a queue update or the wall deadline.
+                    if listed(lane.target,**getattr(args,'skip_keys',{})):
+                        reason='regmatch1'
+                        break
+                    if args.deadline and time.perf_counter()>=args.deadline:
+                        reason='deadline'
+                        break
+                now=time.perf_counter()
                 timed = args.seconds and now-slice_start>=args.seconds
                 stalled = self.phase in ('singles','random') and done-last>=args.patience
                 if timed or stalled:
@@ -647,6 +701,8 @@ class Search:
                     continue
                 remaining = args.iterations-done if args.iterations else 8
                 width = (1 if done<8 else 4) if self.phase=='orders' else 8
+                if self.phase=='model':
+                    width=1
                 batch = self.propose(min(width,remaining))
                 if not batch:
                     if self.phase!='random':
@@ -679,6 +735,8 @@ class Search:
                 self.meta['minimal']=winner.record['id']
                 self.beam=[winner]+[x for x in self.beam if x.record is not winner.record]
         self.save()
+        if reason=='regmatch1':
+            return self.meta
         pool.submit(lane.replay,self.beam[0]).result()
         self.meta['fresh_review'] = True
         self.save()
@@ -710,6 +768,7 @@ def main():
     parser.add_argument('--stop',action='store_true',help='compatibility flag, confirmation is now the default')
     parser.add_argument('--patience',type=int,default=64)
     parser.add_argument('--choices',type=Path)
+    parser.add_argument('--model',action='store_true',help='WCC386 decision-guided search only')
     parser.add_argument('--choices-only',action='store_true',help='restrict search to the supplied products')
     parser.add_argument('--choice-cap',type=int,default=128)
     parser.add_argument('--minutes',type=float,help='queue campaign wall budget, recycle stalled rows')
@@ -718,6 +777,13 @@ def main():
     parser.add_argument('--clean',type=Path)
     parser.add_argument('--out',help='fresh short directory name under build/perm')
     args=parser.parse_args()
+    if args.model:
+        from permute_model import listed
+        if args.trace or args.choices_only or args.profile=='msvc42' or args.tu=='src/movie/mve_player.c':
+            parser.error('--model needs base profile without --trace or --choices-only')
+        if args.target and listed(args.target):
+            print('skipped regmatch1',args.target)
+            return
     if bool(args.trace)!=bool(args.home_ids) or args.samples<=0 or args.saved_bytes<0:
         parser.error('use --trace with --home-ids, positive samples and nonnegative saved bytes')
     if args.clean:
@@ -750,7 +816,8 @@ def main():
     folder = args.root.resolve()/args.out
     folder.mkdir(exist_ok=False,parents=True)
     os.environ['MDK_SCRATCH']=str(folder)
-    dump_json(folder/'summary.json',dict(permuter=3,state='starting'))
+    version=4 if args.model else 3
+    dump_json(folder/'summary.json',dict(permuter=version,state='starting'))
     count,load = workers(args.jobs)
     compiler = Compiler(cc.profile('base'))
     ctx = gate.context(symbols.ledger())
@@ -762,6 +829,10 @@ def main():
             return
         with args.queue.open(encoding='utf-8-sig',newline='') as f:
             rows = list(csv.DictReader(f))
+        if args.model and rows and {'family','measurement','va','TU','name'}<=rows[0].keys():
+            from permute_model import blockers
+            rows=list(blockers(rows))
+            dump_json(folder/'queue.json',rows)
         if not rows or not {'TU','name'} <= rows[0].keys():
             parser.error('expected nonempty CSV with TU,name')
         start=time.perf_counter()
@@ -773,9 +844,14 @@ def main():
             row,result=rows[i],results[i]
             directory=folder/result['directory']
             try:
+                keys=dict(alias=row.get('alias',''),va=row.get('va',''))
+                if args.model and (listed(row['name'],**keys) or row['TU']=='src/movie/mve_player.c'):
+                    result['reason']='regmatch1' if listed(row['name'],**keys) else 'unsupported profile'
+                    return False
                 if i not in sessions:
                     directory.mkdir()
                     options = argparse.Namespace(**vars(args))
+                    options.skip_keys=keys
                     options.tu,options.target = row['TU'],row['name']
                     options.src = Path(row.get('src') or options.tu)
                     options.function = row.get('function')
@@ -823,7 +899,7 @@ def main():
                             ready.append(i)
                         else:
                             sessions.pop(i,None)
-                dump_json(folder/'summary.json',dict(permuter=3,workers=count,load=load,results=results,
+                dump_json(folder/'summary.json',dict(permuter=version,workers=count,load=load,results=results,
                           elapsed=round(time.perf_counter()-start,3)))
         if any('error' in r for r in results):
             raise SystemExit(1)

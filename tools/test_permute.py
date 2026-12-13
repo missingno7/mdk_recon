@@ -18,6 +18,114 @@ from permute_edits import catalogue, bounds
 from permute_trace import arrangements
 
 
+class Decisions(unittest.TestCase):
+    def setUp(self):
+        import permute_model
+        self.pm = permute_model
+
+    def test_alignment_and_order(self):
+        compare = self.pm.divergence
+        self.assertEqual(compare(b'\x90',b'\x90')['kind'],'equal')
+        # A local reorder precedes a later change to a register.
+        d = compare(bytes.fromhex('40 42 43'),bytes.fromhex('42 40 41'))
+        self.assertEqual((d['kind'],d['position']),('schedule',0))
+        d = compare(bytes.fromhex('90 8b45fc'),bytes.fromhex('90 8b45f8'))
+        self.assertEqual((d['kind'],d['position']),('home',1))
+        d = compare(bytes.fromhex('90 40 41'),bytes.fromhex('90 40 43'))
+        self.assertEqual((d['kind'],d['position']),('register',2))
+        d = compare(bytes.fromhex('90 c3 41'),bytes.fromhex('90 40 43'))
+        self.assertTrue(d['unaligned'])
+        self.assertEqual(d['position'],1)
+        d = compare(bytes.fromhex('90'),bytes.fromhex('90 41'))
+        self.assertEqual((d['kind'],d['position']),('unknown',1))
+
+    def test_rank(self):
+        def rank(position,distance):
+            return permute.Entry('',[],dict(status='DIFF',decision=dict(position=position),
+                                           bytes_off=distance,penalty=0,id=0)).rank()
+        self.assertLess(rank(10,55),rank(9,1))
+        self.assertLess(rank(10,1),rank(10,2))
+
+    def test_save_order_is_not_a_scheduler_tie(self):
+        g,w = bytes.fromhex('5589e553568b45f4'),bytes.fromhex('5589e556538b45f0')
+        d = self.pm.divergence(g,w)
+        self.assertEqual((d['kind'],d['position'],d['unaligned']),('home',3,True))
+        self.assertEqual(self.pm.frame_end(self.pm.assembly(g,0)),4)
+        self.assertFalse(self.pm.frame_end(self.pm.assembly(g,3)))
+
+    def test_subregister(self):
+        # A conflicting full register is not evidence that the leaf uses CL.
+        d = dict(kind='register',old='cl',new='bh')
+        event = dict(name='t1',choices=[32,4],given=0,actual=32,
+                     exclude=0,ir=[],width=1,savings=1)
+        self.assertEqual(self.pm.forecast(d,[event])['flips'][0]['action'],'extend')
+        self.assertFalse(self.pm.forecast(d,[dict(event,actual=self.pm.MASK['ecx'])])['flips'])
+        leaf = dict(event,exclude=4)
+        other = dict(event,name='t2',exclude=32,actual=4)
+        self.assertEqual(self.pm.forecast(d,[leaf,other])['ties'],[['t1','t2']])
+        blocked = self.pm.forecast(d,[dict(leaf,reserved=4),other])
+        self.assertFalse(blocked['ties'] or blocked['flips'])
+
+    def test_rover_and_lifetimes(self):
+        d = self.pm.divergence(bytes.fromhex('bb0000803f'),bytes.fromhex('be0000803f'))
+        self.assertEqual(d['kind'],'scratch')
+        regs = [self.pm.MASK[n] for n in ('eax','edx','ecx','ebx','esi')]
+        forecast = self.pm.forecast(d,[dict(choices=regs,exclude=regs[1]|regs[2],ins=40)])
+        self.assertIn('extend',[r['action'] for r in forecast['flips']])
+        src = ('void f(void)\n{\n    int count, i;\n    float val;\n    i = 0;\n'
+               '    val = 1;\n    for (count = obj->len, i = 1; i < count; ++i) {}\n}\n')
+        d['extent'] = 8
+        proposals = self.pm.proposals
+        e, = next(proposals(src,'f',d,forecast,[]))
+        self.assertIn('count = obj->len;\n    val = 1;\n    for (i',e.apply(src))
+        self.assertEqual(forecast['mapping'],'literal')
+        self.assertFalse(list(proposals(src,'f',d,{},[])))
+        self.assertFalse(list(proposals(src.replace('obj->','val->'),'f',d,forecast,[])))
+        lines = [(0,'','{'),(6,'    ','n = p->len;'),(22,'    ','x = 0;')]
+        self.assertEqual(next(self.pm.lifetimes(lines,{'x','n'},{'shorten'})).label,'shorten read')
+
+    def test_choices_constrained_by_trace(self):
+        src = 'void f(void)\n{\n    int a, b;\n    a = 1;\n    b = 2;\n}\n'
+        span = dict(text='a = 1;\n    b = 2;',alternatives=['b = 2;\n    a = 1;','a = 2;\n    b = 2;'])
+        plan = permute.Choices(src,'abc',{'abc':dict(spans={'swap':span})},[])
+        d = dict(kind='register',got=(1,'inc eax'),want=(1,'inc edx'),extent=2)
+        def products(pred):
+            return [p[0] for p in self.pm.proposals(src,'f',d,pred,[],plan)]
+        self.assertFalse(products({}))
+        self.assertFalse(products(dict(flips=[dict(action='remove')])))
+        edits = products(dict(ties=[['t1','t2']]))
+        self.assertEqual([e.names for e in edits if e.label.startswith('choice')],[('swap',1)])
+        self.assertTrue(any(e.label=='enumerate declarations' for e in edits))
+
+    def test_live_exclusion(self):
+        with tempfile.TemporaryDirectory(dir=os.environ.get('PERMUTE_TEST_ROOT',permute.BUILD)) as td:
+            path = Path(td)/'results.csv'
+            self.assertFalse(self.pm.listed('new_',path))
+            path.write_text('name,va\nold_,004abcd0\n')
+            self.assertTrue(self.pm.listed('new_',path,alias='old_'))
+            self.assertTrue(self.pm.listed('new_',path,va='004ABCD0'))
+            self.assertFalse(self.pm.listed('other_',path))
+
+    def test_schedule_and_first_use_product(self):
+        events = [[dict(ready=[[1,1,1,0,10,4,0,0,0],[2,1,1,0,20,5,0,0,0]])]]
+        d = dict(kind='schedule',got=(1,'inc eax'),want=(1,'inc edx'),extent=2)
+        p = self.pm.forecast(d,events)
+        src = 'void f(void)\n{\n    int x, y;\n    x = a->x;\n    y = a->y;\n}\n'
+        (edit,), = self.pm.proposals(src,'f',d,p,[])
+        self.assertIn('y = a->y;\n    x = a->x;',edit.apply(src))
+        self.assertEqual(p['mapping'],'scheduler line')
+        self.assertFalse(list(self.pm.proposals(src.replace('a->y','x'),'f',d,p,[])))
+        self.assertFalse(list(self.pm.proposals(src.replace('a->x;','a->x; \\'),'f',d,p,[])))
+
+    def test_home_counterfactual(self):
+        rows = [dict(id=i,offset=0,size=4,usage=136,flags=0) for i in [3,4]]
+        events = dict(before=rows,references=[2,2],flip=False,initial=0,bias=0,
+                      intervals={},single={})
+        d = dict(kind='home',old='ebp - 8',new='ebp - 0xc',saved=4)
+        self.assertEqual(self.pm.forecast(d,events)['swaps'],[[3,4]])
+        self.assertEqual([r['id'] for r in rows],[3,4])
+
+
 class Edits(unittest.TestCase):
     def variants(self,src):
         variants={}
