@@ -1,0 +1,53 @@
+{
+ "src/main/optperf.c": {
+  "ext_changes": [
+   [
+    "_DirectDrawEnumerateA_thunk@8",
+    "_DirectDrawEnumerateA@8"
+   ]
+  ],
+  "text_same": true,
+  "site_and_target_indices_same": true,
+  "external_fixups_by_code_contribution_same": true
+ },
+ "src/share/winsound.c": {
+  "ext_changes": [
+   [
+    "_DirectSoundCreate_thunk@12",
+    "_DirectSoundCreate@12"
+   ]
+  ],
+  "text_same": true,
+  "site_and_target_indices_same": true,
+  "external_fixups_by_code_contribution_same": true
+ },
+ "src/main/ddraw.c": {
+  "ext_changes": [
+   [
+    "_DirectDrawEnumerateA_thunk@8",
+    "_DirectDrawEnumerateA@8"
+   ]
+  ],
+  "text_same": true,
+  "site_and_target_indices_same": true,
+  "external_fixups_by_code_contribution_same": true
+ },
+ "src/movie/mve_setup.c": {
+  "ext_changes": [],
+  "text_same": true,
+  "site_and_target_indices_same": false,
+  "external_fixups_by_code_contribution_same": true
+ },
+ "src/movie/mve_player.c": {
+  "ext_changes": [],
+  "text_same": true,
+  "site_and_target_indices_same": false,
+  "external_fixups_by_code_contribution_same": true
+ },
+ "src/movie/mve_context.c": {
+  "ext_changes": [],
+  "text_same": true,
+  "site_and_target_indices_same": false,
+  "external_fixups_by_code_contribution_same": true
+ }
+}

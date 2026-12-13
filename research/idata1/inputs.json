@@ -1,0 +1,656 @@
+{
+ "ledger": "4439c61429871df3060dbe8e3b2d28e9604fe993ec3524a532aedb7c36a2e28e",
+ "headers": "db66d87ede58de53b1263ac87591ccf09abdc2f771eec794ac3695a7770dbbc0",
+ "profiles": {
+  "wcc386": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi"
+   ]
+  },
+  "wcc386_debug": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi",
+    "-d2"
+   ]
+  },
+  "tasm32": {
+   "install": "tasm50",
+   "tool": "tasm32",
+   "flags": [
+    "-ml",
+    "-m5"
+   ]
+  },
+  "ml": {
+   "install": "masm611d",
+   "tool": "ml",
+   "flags": [
+    "/c",
+    "/Cp"
+   ]
+  },
+  "cl": {
+   "install": "msvc42",
+   "tool": "cl",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/O2",
+    "/Ob0",
+    "/G4",
+    "/Gy"
+   ]
+  }
+ },
+ "sources": {
+  "src/main/main.c": {
+   "first": "004022c4",
+   "sha256": "686f445daca4d32832678d957cc01405a25442bb59f852892dd209a7194df5f4",
+   "profile": "wcc386"
+  },
+  "src/main/mem.c": {
+   "first": "00424550",
+   "sha256": "b5d56aef2a4366acf55c6487c35af51628d8ee9db1b3c74c428f9dcb4fc52274",
+   "profile": "wcc386"
+  },
+  "src/main/memblock.c": {
+   "first": "004250b0",
+   "sha256": "4ebb58cbed8cdce12153bed77fb6772a3b130d2568b345944a156a22ed84f0a0",
+   "profile": "wcc386"
+  },
+  "src/main/mdkfopen.c": {
+   "first": "004235c0",
+   "sha256": "b89fd47ee8c2ec9360a6b60a3c6e06b4d9d5d1382c76423706821b06a01bd5ba",
+   "profile": "wcc386"
+  },
+  "src/share/gifread.c": {
+   "first": "0041f630",
+   "sha256": "32b28c9971f4f6020141a69f478050cdf06a11907ef66364c0d59b5335f7f54a",
+   "profile": "wcc386"
+  },
+  "src/share/loadmats.c": {
+   "first": "00422c00",
+   "sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "profile": "wcc386"
+  },
+  "src/main/chunks.c": {
+   "first": "00404b30",
+   "sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "profile": "wcc386"
+  },
+  "src/share/allocenm.c": {
+   "first": "00404080",
+   "sha256": "0acaaf96dd804429a1cf1561abcb9fb517392e30e9142904de70820c6d551e1d",
+   "profile": "wcc386"
+  },
+  "src/main/3d_sound.c": {
+   "first": "00402b40",
+   "sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "profile": "wcc386"
+  },
+  "src/main/mdkinit.c": {
+   "first": "004240a0",
+   "sha256": "4620a67be7c8782aace8d1ee5897a711ef47392ec47f369b85832fa265a27974",
+   "profile": "wcc386"
+  },
+  "src/main/savegame.c": {
+   "first": "0042ebb0",
+   "sha256": "067fef29ef28cd55efb45d40740e6c3bd56a843f6ffee9e26e585c1bd0f72e97",
+   "profile": "wcc386"
+  },
+  "src/main/demo.c": {
+   "first": "0040a460",
+   "sha256": "02a87e2f2e3f4ef868e288b3f672f231aaacf2bbf8958119cc0bd01156499873",
+   "profile": "wcc386"
+  },
+  "src/main/endlev.c": {
+   "first": "0040ac8c",
+   "sha256": "96113f7249ca19ef4e2b7174ecf900a1e56ad5e86bffa40f02285480438bc702",
+   "profile": "wcc386"
+  },
+  "src/main/optdispl.c": {
+   "first": "004258a0",
+   "sha256": "a617c6c0464c1eb755491e9c5c2eafc0a12b69e1796c80a331c509e997cc97c9",
+   "profile": "wcc386"
+  },
+  "src/main/optkey.c": {
+   "first": "00427a60",
+   "sha256": "9b75656276e10778f63445424e8dbb9f9315b39e008783d644014bd17e2da823",
+   "profile": "wcc386"
+  },
+  "src/main/optjoy.c": {
+   "first": "00428130",
+   "sha256": "c99b6638f424664cf123e847418a0eaa77410964bae82df70e845cb0604c4f2b",
+   "profile": "wcc386"
+  },
+  "src/main/optmouse.c": {
+   "first": "00429d40",
+   "sha256": "3dbfc237671b934a7fd243d9582e24b38b27e8e3cbf01e151883ed599ca21de4",
+   "profile": "wcc386"
+  },
+  "src/main/opthelp.c": {
+   "first": "00425e70",
+   "sha256": "852eafb9697a15a9c7eb8250328c5dc5478ad34240c47a340defdc75ec1b8c99",
+   "profile": "wcc386"
+  },
+  "src/main/optload.c": {
+   "first": "00428cf0",
+   "sha256": "0f4a093ed2483d0d34067219395bf4fbaeb1e82d6b2cc0cca175d7a2e7d88d61",
+   "profile": "wcc386"
+  },
+  "src/main/optperf.c": {
+   "first": "0042a8e0",
+   "sha256": "a24582c445b0861ba802e8990d7616c3713332bcd5feb96b3db5a97a2abc0dd4",
+   "profile": "wcc386"
+  },
+  "src/main/optmenu.c": {
+   "first": "00429730",
+   "sha256": "2ed5c8bc826a918d8b9a629c28840b772f15b3e2d445fe4c849e4558afbfde09",
+   "profile": "wcc386"
+  },
+  "src/main/options.c": {
+   "first": "00426050",
+   "sha256": "9c7c9006d0858cfd51fe3a8854ba1e75565ef4c54291fa24c09354cc2f5ee718",
+   "profile": "wcc386"
+  },
+  "src/main/abortcon.c": {
+   "first": "00403c70",
+   "sha256": "599479f570fe7df92a852d8d18fe2e945649a684747577ade3754cecc2a9d054",
+   "profile": "wcc386"
+  },
+  "src/share/readbin.c": {
+   "first": "0042e100",
+   "sha256": "7b8c876fc3c642954c09b1d4f05007d99157fef4990aed90441e1d3bd7cf51e3",
+   "profile": "wcc386"
+  },
+  "src/main/bni.c": {
+   "first": "00404540",
+   "sha256": "93d055937ae978f96f639d8e14a102e6a5d2f478201ddf33b36a153dd537eea9",
+   "profile": "wcc386"
+  },
+  "src/main/debug.c": {
+   "first": "0040a2d0",
+   "sha256": "adc3faa5099045422fdc88cd38945e3cd945c2b9e3dd633ab682878554fb851b",
+   "profile": "wcc386"
+  },
+  "src/main/intro.c": {
+   "first": "00421804",
+   "sha256": "8ed44686844be90161ca5cb3c5a1085483924cfcdc39c7a549165b1d54a0831c",
+   "profile": "wcc386"
+  },
+  "src/main/loadmto.c": {
+   "first": "004232bc",
+   "sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "profile": "wcc386"
+  },
+  "src/main/optutil.c": {
+   "first": "0042c010",
+   "sha256": "e603d24bf923762b5d6b76ddf4c488273b8626c46a66eac44156428050345946",
+   "profile": "wcc386"
+  },
+  "src/main/setup_stub.c": {
+   "first": "00430ce0",
+   "sha256": "2e05e86bf833846ec1672b18613507f13dea3cbcc568c41d63133db010d66d7c",
+   "profile": "wcc386"
+  },
+  "src/main/strmatch.c": {
+   "first": "0043a040",
+   "sha256": "d2475d64a1f837e733c1752e1171bee8c405e0e1e2a659766075dcadfad41eb2",
+   "profile": "wcc386"
+  },
+  "src/main/timer.c": {
+   "first": "0043a120",
+   "sha256": "b74428cdd1b001aacc9edbf7287271db75ecb10e382eb09cfe373a95d3427dbf",
+   "profile": "wcc386"
+  },
+  "src/main/trig.c": {
+   "first": "00440220",
+   "sha256": "f7e31b017a778e3fa434cf4413078894dd16013b7bcc25df7fd3fa8ce370751e",
+   "profile": "wcc386"
+  },
+  "src/share/gifwrite.c": {
+   "first": "00420064",
+   "sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "profile": "wcc386"
+  },
+  "src/main/interbsp.c": {
+   "first": "00421350",
+   "sha256": "2d181296de2a45ef540d393ac2ed7145a0644d70266e1a9311fe3eef67352533",
+   "profile": "wcc386"
+  },
+  "src/main/soundset.c": {
+   "first": "00431090",
+   "sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "profile": "wcc386"
+  },
+  "src/main/gf_text.c": {
+   "first": "00415620",
+   "sha256": "70d207a7975cdcbf7e3651816c9fe99130a2c786cbff572d7f8d8c25535f96ab",
+   "profile": "wcc386"
+  },
+  "src/main/readcfg.c": {
+   "first": "0042e610",
+   "sha256": "a2767c3cbc458b93d78a01e500e49cd1e8ffb03e7cd57a425e637c5cca0af1cb",
+   "profile": "wcc386"
+  },
+  "src/main/streamer.c": {
+   "first": "00439000",
+   "sha256": "dd97272978bf511f02e288861efc6a653013f3a0825def5ee8141f2194ab7870",
+   "profile": "wcc386"
+  },
+  "src/share/derivs.c": {
+   "first": "0040a790",
+   "sha256": "b2dbab10408958dcac97b293947b4ee204fbebece2380bb637ebe9331433ee3c",
+   "profile": "wcc386"
+  },
+  "src/main/loading.c": {
+   "first": "00422a10",
+   "sha256": "e4700655f3640d2a57b5a068cc38208f7d7e0dcc6917d276e8a9c7df7297c6f3",
+   "profile": "wcc386"
+  },
+  "src/share/xform3d.c": {
+   "first": "0046da10",
+   "sha256": "1e98fb31b3875ecacda8e96ec850b3460e39bc2d95a4a8c9a024bea14578583c",
+   "profile": "wcc386"
+  },
+  "src/main/cdcheck.c": {
+   "first": "004791e8",
+   "sha256": "2a48650e958d42cf92ad2615cc5f63b220a98f0b03afce83e9babaf62f3573d4",
+   "profile": "wcc386"
+  },
+  "src/main/fan.c": {
+   "first": "00413a10",
+   "sha256": "64eee655a364b7bac18a7e289e3ced4e9d5cf9bbfc9221c085fa90dee4695816",
+   "profile": "wcc386"
+  },
+  "src/main/finish.c": {
+   "first": "00476ff0",
+   "sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "profile": "wcc386"
+  },
+  "src/main/stats.c": {
+   "first": "00431b00",
+   "sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "profile": "wcc386"
+  },
+  "src/main/hud.c": {
+   "first": "00420bd0",
+   "sha256": "39c5d571d5b12c4e6050173e87bb5a81a383e5e05dced1006330d8edda2eac77",
+   "profile": "wcc386"
+  },
+  "src/main/password.c": {
+   "first": "0042c540",
+   "sha256": "bfb7e6987cfb460b8c019ebe0d5f4c9f3b6f7b85fa43cc9d8e2b2b35a5e1fd43",
+   "profile": "wcc386"
+  },
+  "src/main/perfchec.c": {
+   "first": "0042d3d0",
+   "sha256": "e3ee3df3aea9921e667bfdcb11af2091dbff8c7bd2fb42cfedb7ebc21947aa75",
+   "profile": "wcc386"
+  },
+  "src/share/cyl_coll.c": {
+   "first": "00409674",
+   "sha256": "5fbd896dfa0a765c3959575d22836308fa4793a17a2599b304f9a202cda1e5d5",
+   "profile": "wcc386"
+  },
+  "src/share/findhit.c": {
+   "first": "004144c0",
+   "sha256": "387fb3cfc6e31cc62b3d73ea3959aebfc9b17ef88b2beb49478f1b3ff9c08f77",
+   "profile": "wcc386"
+  },
+  "src/main/col_lut.c": {
+   "first": "00407f00",
+   "sha256": "6ca48a783e256d6ee0b86d8f6e22e966da21cb2e2b302fe1710bfdd1e47b20e8",
+   "profile": "wcc386"
+  },
+  "src/main/error.c": {
+   "first": "0040fd20",
+   "sha256": "9420b5af6a08482d54bda91aea66c1d1c17caeaa9faa8b54a730b8a17c603ed5",
+   "profile": "wcc386"
+  },
+  "src/main/pause.c": {
+   "first": "0042d220",
+   "sha256": "93f0b04ce39d9da86976c4667518f672edcf1f55d5f9b04e04cf9c4cc28abadd",
+   "profile": "wcc386"
+  },
+  "src/share/ray_test.c": {
+   "first": "0042de60",
+   "sha256": "1d7e7ebc4045884705b3246490a90e6bc471196e5f540519c6a79afa3e30c4a3",
+   "profile": "wcc386"
+  },
+  "src/main/state_scale.c": {
+   "first": "00433940",
+   "sha256": "10d31f572ca39577d6a0bbd81a3cd0bfc5909429e01c144363fd973d84a0bb15",
+   "profile": "wcc386"
+  },
+  "src/main/tr_pick.c": {
+   "first": "0046c440",
+   "sha256": "188fa1040a17ae66e86783893568471cccfc7f9231704086c633e2ee889d5dfb",
+   "profile": "wcc386"
+  },
+  "src/main/optsound.c": {
+   "first": "0042bb40",
+   "sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "profile": "wcc386"
+  },
+  "src/share/flic.c": {
+   "first": "004149b0",
+   "sha256": "3df21a3d31584ff8f607c9365b46932d6d785cb95c7ae55275dee6c84745fbe4",
+   "profile": "wcc386"
+  },
+  "src/main/message.c": {
+   "first": "00425400",
+   "sha256": "fa5e84b56077b9b5484da00c86ba3f6028991bbbb81cc53aa3311f97015a264d",
+   "profile": "wcc386"
+  },
+  "src/main/optsave.c": {
+   "first": "0042b4d0",
+   "sha256": "9eb6f3abc3e565c289f3393a0ac56f49c00219783ef2a747264aff6ce02346f0",
+   "profile": "wcc386"
+  },
+  "src/main/keys.c": {
+   "first": "00421900",
+   "sha256": "6cd816e5b093dad709960a5780332ed9fcf617dc611646d3d71074796a07cc19",
+   "profile": "wcc386"
+  },
+  "src/main/control.c": {
+   "first": "0040830c",
+   "sha256": "86201f75c67020cb1cd338405e74af508c6d4480ec68eac520606b5e696566c7",
+   "profile": "wcc386"
+  },
+  "src/main/muse5.c": {
+   "first": "004779b0",
+   "sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "profile": "wcc386"
+  },
+  "src/share/window.c": {
+   "first": "0046fc10",
+   "sha256": "43dd7beca3d02d8e5ae3eea39d26b6ef08831383b27aac9ebd5163329900d137",
+   "profile": "wcc386"
+  },
+  "src/share/wininput.c": {
+   "first": "0046e8c8",
+   "sha256": "2be4dc834c452d8dabeb29e0ac9c5ad00e3026caaa30434a81b4c9e58b588a39",
+   "profile": "wcc386"
+  },
+  "src/share/winkeys.c": {
+   "first": "0046e310",
+   "sha256": "ff5752260d42377bd3e936f818fc31ce579d2254b0e35d18c4ab2874d13290bb",
+   "profile": "wcc386"
+  },
+  "src/share/winsound.c": {
+   "first": "0046ec98",
+   "sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "profile": "wcc386"
+  },
+  "src/share/wintime.c": {
+   "first": "0046f440",
+   "sha256": "1247218e2d809a296ec098c1f88516cf91654da1b4b25f6c675759de2caf1ee2",
+   "profile": "wcc386"
+  },
+  "src/main/draw_scan.c": {
+   "first": "0040e720",
+   "sha256": "7c0d663b88ad095cec46b1855db98e91f70e94a67a3edbb6cc263ae86d049b69",
+   "profile": "wcc386"
+  },
+  "src/main/fade.c": {
+   "first": "004148b0",
+   "sha256": "bc8fd3db28d253c36a771f78835e70e0eaea992a32b73eb51f5c60c51c665110",
+   "profile": "wcc386"
+  },
+  "src/main/gfx_fade.c": {
+   "first": "004171bc",
+   "sha256": "fa7803d0cb24a86398b2f8035238e0ca142e65f4a7f2dbfc1ae32d41aa5ac3b4",
+   "profile": "wcc386"
+  },
+  "src/main/gfx_rect.c": {
+   "first": "0041f540",
+   "sha256": "9787fb8f89241bcb8c438fa349ea61d6dbeb86db6b8854649029e2cf6c98cd22",
+   "profile": "wcc386"
+  },
+  "src/d3d/palette.c": {
+   "first": "004701d0",
+   "sha256": "4c227d1e8b3d602f014f7d9eb50d8b55528edb8cff9a7b0b50a5c0a4014bc199",
+   "profile": "wcc386"
+  },
+  "src/main/picture_frame.c": {
+   "first": "0042dadc",
+   "sha256": "ed9d6af12220f99c271d030699c3bf7635ab927db69cfbe21b1ece480facc131",
+   "profile": "wcc386"
+  },
+  "src/main/tr_alops.c": {
+   "first": "0045da40",
+   "sha256": "88c849d3aaa3f3b81a4438251d12a5fc1c2decdca07caaf7880a3085124eae99",
+   "profile": "wcc386"
+  },
+  "src/d3d/d3d_overlay.c": {
+   "first": "00472610",
+   "sha256": "994a7f012c1cc203a156a2bf2be9177c58aaa9fbf57726f9961333e1f6fdb504",
+   "profile": "wcc386"
+  },
+  "src/main/gfx_rle.c": {
+   "first": "004162c0",
+   "sha256": "b6f343faa5daef8ef9c0e3378eeba18c0c69bbcfd72d81b1fca11e6cbd468124",
+   "profile": "wcc386"
+  },
+  "src/main/sprite_draw.c": {
+   "first": "00401320",
+   "sha256": "cc583df197c23e0261224d5dc27dfc23a7decfeee6ac73a375e601adb3a5bc7d",
+   "profile": "wcc386"
+  },
+  "src/d3d/optd3d.c": {
+   "first": "00476008",
+   "sha256": "f44b45c5620d4596f76a2439c6c2f08cb9e4dbd5173fae4cc45b7236b3ea5932",
+   "profile": "wcc386"
+  },
+  "src/main/winvideo.c": {
+   "first": "0046f634",
+   "sha256": "bfc4c02105b4c7954854e9f8082a8c11ccdecb214cb9b854e7176712641cf60a",
+   "profile": "wcc386"
+  },
+  "src/share/blit_scale.c": {
+   "first": "004048f8",
+   "sha256": "6c9bafeb6c804fd0e64649d86bb188a696c94b413a9861c207c2ac9b2c818da6",
+   "profile": "wcc386"
+  },
+  "src/main/ddraw.c": {
+   "first": "00473d10",
+   "sha256": "a1f228c84f559c25dc78df2647dfff7763c33b8368e53b5c1058188ff7374e8b",
+   "profile": "wcc386"
+  },
+  "src/share/drawobj.c": {
+   "first": "0040daf0",
+   "sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "profile": "wcc386"
+  },
+  "src/d3d/gfxtback.c": {
+   "first": "00475ae8",
+   "sha256": "4c1b1de6b393fa9930244bb8d3e2378e2a607ae07da77b2f88f2662047fd0f96",
+   "profile": "wcc386"
+  },
+  "src/d3d/texture.c": {
+   "first": "00474494",
+   "sha256": "b13d7aaa6b1b842c23fde0375cf37d91ddaf3f0d2df9a3d67450e41e1792f3bc",
+   "profile": "wcc386"
+  },
+  "src/d3d/d3d_execute.c": {
+   "first": "00470dc0",
+   "sha256": "773e320b58160467a529d623aec911dca762444e016f1f5da457c5e8bc69c9e8",
+   "profile": "wcc386"
+  },
+  "src/main/drawbsp.c": {
+   "first": "0040b990",
+   "sha256": "6edea7832e2b278e8c8059c70bafb095794b64c5b32f7c8b774463f5f6285390",
+   "profile": "wcc386"
+  },
+  "src/d3d/d3d_device.c": {
+   "first": "00472730",
+   "sha256": "f64d18c2914e06da89f96cf1e618fed4f9feda59d696b7afe585206f76ab8fb3",
+   "profile": "wcc386"
+  },
+  "src/d3d/d3d_init.c": {
+   "first": "00472df0",
+   "sha256": "9860923bac72e6045416c5e77b13774bd272fdaabb4b886c598c57209d049aaf",
+   "profile": "wcc386"
+  },
+  "src/main/draw_tri.c": {
+   "first": "0040f698",
+   "sha256": "5163854b39d2326736de4cb5047f82b959a6b214445c6567e09886c8dfa3a13d",
+   "profile": "wcc386"
+  },
+  "src/main/tr_bull.c": {
+   "first": "004616f0",
+   "sha256": "20553eef31a897c90adf1912b26afbbe3144824e6eac35e8f6b891191f4ebd68",
+   "profile": "wcc386"
+  },
+  "src/main/tr_alien.c": {
+   "first": "0043a7e0",
+   "sha256": "c8126605cfc25ce295181f7820936e1ed936fa64623ec383e1ac0da9c114d6e5",
+   "profile": "wcc386"
+  },
+  "src/main/fall_3d.c": {
+   "first": "0040ff78",
+   "sha256": "c5f6824274c816422a63d4613dce9f6f2083f71ffb42f7a2bdfb609b0f5b9518",
+   "profile": "wcc386"
+  },
+  "src/main/traverse.c": {
+   "first": "00417450",
+   "sha256": "702c245f983198c657383ac99a75032a342bcea6fa250ab2d19f2ef2ca69427e",
+   "profile": "wcc386"
+  },
+  "src/main/tr_damp.c": {
+   "first": "004645c8",
+   "sha256": "584289debc9b960d4a93d599c4a85c8ba52c4e5f7fa16cdc3fe4a9e7964dea20",
+   "profile": "wcc386"
+  },
+  "src/main/stream.c": {
+   "first": "004347b0",
+   "sha256": "a2859f8239889fb63d92b5c9039975cd5d95dcf9589f2ed385da8ba49a8d8968",
+   "profile": "wcc386"
+  },
+  "src/main/tr_alcmd.c": {
+   "first": "00440300",
+   "sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "profile": "wcc386_debug"
+  },
+  "src/asm/clip600.asm": {
+   "first": "004160c0",
+   "sha256": "f9af71eaa1677b6e0fe08c60d6defb176cfad46091f1cb5b3769c2930f6d1bc0",
+   "profile": "tasm32"
+  },
+  "src/asm/masked_pixel.asm": {
+   "first": "00416260",
+   "sha256": "7995d02a5f515066e3b6f3b2b46942e8e2e2dd71593cfbb0a866ba687c6b862b",
+   "profile": "tasm32"
+  },
+  "src/asm/mve_vga.asm": {
+   "first": "00485e40",
+   "sha256": "bf3e6cb7494d58db6add6d29e85d6acbf495d1e742faf7cc1e50893f3122c44e",
+   "profile": "tasm32"
+  },
+  "src/asm/pixel_lookup.asm": {
+   "first": "0045d800",
+   "sha256": "e90887774d2e31d09f2da63203ac45dabac672eb780eaa3294825e39d4445752",
+   "profile": "tasm32"
+  },
+  "src/asm/pixel_remap.asm": {
+   "first": "00401010",
+   "sha256": "288ebd0af5fdac67cf6a9c267b56207506c52479e39ac7096d480863f2c80d42",
+   "profile": "tasm32"
+  },
+  "src/asm/raster_float.asm": {
+   "first": "0040f9c0",
+   "sha256": "17a2168c7ae5f1a9ce33f5c0c455581ce94ab98e8774a555a1d3a3efb96976dc",
+   "profile": "tasm32"
+  },
+  "src/asm/raster_line.asm": {
+   "first": "0040fbb0",
+   "sha256": "2d7c2d0a4ab33fb29a0b61978233ea3430a77613dcc60e80f555b7f6b44138ae",
+   "profile": "tasm32"
+  },
+  "src/asm/scale_words.asm": {
+   "first": "00470b40",
+   "sha256": "576a97fd3d45d397c356d69bc9cb9bcfda0c3e5d3b2ac129e804054c3ef60376",
+   "profile": "tasm32"
+  },
+  "src/asm/scan_words.asm": {
+   "first": "0045d8c0",
+   "sha256": "1ede153144eaaa7b1c158177c77692774e5c05a5da31353850bbffcd5963d787",
+   "profile": "tasm32"
+  },
+  "src/main/input.c": {
+   "first": "00421130",
+   "sha256": "b02dc0bfd12786f3710ef12c1673f58335d5161130eba4fa7073f2370980aa48",
+   "profile": "wcc386"
+  },
+  "src/asm/mve_decode.asm": {
+   "first": "00487c2c",
+   "sha256": "fde9f1c1b7cab0fd6d2776d082276f9ef308ce9044d0a02563210b9ad85ae709",
+   "profile": "ml"
+  },
+  "src/movie/mve_setup.c": {
+   "first": "00485b80",
+   "sha256": "cb6672b35b30ff8589b1eadbdb030fcfdd56190dd981a1fb400b65dea2c4d4d7",
+   "profile": "cl"
+  },
+  "src/movie/mve_player.c": {
+   "first": "00485e70",
+   "sha256": "d1569942092c0558c042441725ce0e8dd20e3782ee8f18bdbbc0dd1c88162277",
+   "profile": "cl"
+  },
+  "src/movie/mve_context.c": {
+   "first": "004877f0",
+   "sha256": "d9ebfa36c5805f1dc0e7f74bd637174c45c4f015ac545d540788bd29621a4c9c",
+   "profile": "cl"
+  }
+ },
+ "tools": {
+  "watcom-11.0/lib386/nt/ddraw.lib": "d2150aeb8c09eed04a566751c98ccd1738d186d304f0268f22d5f6f655e80a97",
+  "dx5sdk/lib/dinput.lib": "4164d8a8f4f866d0826f24a2a1a80819836c08e5a5b1fa07614c286f2285d211",
+  "watcom-11.0/lib386/nt/dsound.lib": "4d6e8e1e0af841da16eb621f52ef40cab455b9bd31d4b9407a549e827d257773",
+  "watcom-11.0/lib386/nt/advapi32.lib": "2d7da3304b3f0b21fd5a3ddcec1aa91c7d64b270087793eb8e1dfd5be21e6ae5",
+  "watcom-11.0/lib386/nt/comdlg32.lib": "cf4320d34c6fa1cfa0738973bdf3e984dddaeadf5050ddf6a5054969e7a4d827",
+  "watcom-11.0/lib386/nt/gdi32.lib": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8",
+  "watcom-11.0/lib386/nt/kernel32.lib": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf",
+  "watcom-11.0/lib386/nt/user32.lib": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809",
+  "watcom-11.0/lib386/nt/winspool.lib": "a27d801745ad55b08c4bc47fb21d2a9f374f38cb0821501858c1f41623641477",
+  "watcom-11.0/lib386/nt/shell32.lib": "2c717c106e8831b7b8dbc37ef93774f1978535b1122dbbcea2e29bd2bbe969c4",
+  "watcom-11.0/lib386/nt/version.lib": "27c5ed550c358526fdce167735e1735a764ccb5bb9be38ced7f61f1d46c7ba38",
+  "watcom-11.0/lib386/nt/netapi32.lib": "1e61381702a2ea5236fe8f23a1da7c700a48251aaf95cd662a9dc04759b6662e",
+  "watcom-11.0/lib386/nt/dlcapi.lib": "b6a2e7c655194ea9829c58662b163056905dcc227b51d41128830c5b5b409b79",
+  "watcom-11.0/lib386/nt/lz32.lib": "dcb04c54bcb87c4e94f1ae5601ed749507f13bdc98a0ff07e808d97f94015fe0",
+  "watcom-11.0/lib386/nt/mpr.lib": "d17820cf99eed68ff0021c4439356d2dfe95481deccbb5e64ea051dd050f2319",
+  "watcom-11.0/lib386/nt/ole32.lib": "6a5ed1bbacd3d09ae342d2f67f017bde26cd34c366c15833a4110916a6543c1b",
+  "watcom-11.0/lib386/nt/rpcns4.lib": "fedd7ca1fa23829fb5032452c6b68d8f4fc042e5b4c09bac12a41347a9defd26",
+  "watcom-11.0/lib386/nt/rpcrt4.lib": "533943c6ffe86c4c163dbe06e1d4ac5d26a713fe65c65630a059b3ec76d59167",
+  "watcom-11.0/lib386/nt/vdmdbg.lib": "ab988e9ba596529cb8f34d5a16c7d2758194687cc5e7dceb673f285c03365d67",
+  "watcom-11.0/lib386/nt/win32spl.lib": "937c43c0131f3b79e1b06ea58d8db16cd89ce4f54d6d8d7492c9e19be0c692be",
+  "watcom-11.0/lib386/nt/winmm.lib": "0d5a02e6148061188ceed252224830b04ec0a1e53f9a74141c38e1d8ae3f1473",
+  "watcom-11.0/lib386/nt/winstrm.lib": "4b55caae4686067b3d834336c2b9c1dc62dd265c4c00b5412db9ce13ab46739b",
+  "watcom-11.0/lib386/nt/wsock32.lib": "0f94040eb6fba0408841b9d5e12d307deca926dbbb251b4eaad4fcafeb1719c7",
+  "watcom-11.0/binnt/wlib.exe": "8bf35618b5bf1a1cf597e0890e11c277777cfc30cf9979805fbc9faa184471cf",
+  "watcom-11.0/binnt/wlibd.dll": "901bd75c34e677e2b8765e314107d27845c377083d1a48fecdf03b46ac3444d8"
+ },
+ "local_headers": {
+  "src/movie/mve_internal.h": "fdee7b3dfc962b8894b3215d8320577cbd057f35b29b9ddb4bbff54daef5816f",
+  "src/movie/mve_player.h": "4ad82a2dd3f3262215fd4af81f8ce43fd26af9066cf8c833e2da3375a7f5363c"
+ }
+}

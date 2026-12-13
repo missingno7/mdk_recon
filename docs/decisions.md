@@ -218,3 +218,11 @@ must be recorded here with justification and review.
   (refs/external); strings, asserts and embedded paths. (2) Then free automation and the permuter, including
   choice files derived from that evidence. (3) Reasoning-only matching without new evidence is the last resort.
   An evidence-coverage matrix per remaining function decides the order.
+- 2026-12-13 D34 (supervisor review of build/idata1/D34.md, accepted as written there and copied to
+  docs/integration/idata1_D34.md): SECTION_STRICT, a separate proof level for one complete file-backed PE section
+  of the locked primary. Every raw byte is equal with no masking; order, lengths, alignment and bindings are derived
+  from sources, object records, pinned libraries and verified linker behaviour, never from oracle bytes or
+  oracle-derived symbol sequences; destructive controls are required. Counted once in its own numerator, not added to
+  function or object totals. First case: .idata (3,584 raw bytes; the 512-byte mapped tail gets no credit). The 109
+  import thunks (654 AUTO bytes) are recorded separately. Caveat on record: the derivation is audited independent
+  of the primary's layout, but model development was not blind (MDK95 sibling comparisons, image1 results).
