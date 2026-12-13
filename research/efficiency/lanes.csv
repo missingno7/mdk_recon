@@ -121,3 +121,4 @@ mdk-deadroot,gpt-6.3-astra,high,,0,0,,D25 root cause: unresolved; top hypotheses
 mdk-regalloc1,gpt-6.3-astra,high,,696,0,,WCC386 11.0 allocator/scheduler model: held-out 361/361 regs, 35/35 homes, 160/160 scratch, 1203/1203 sched (IR-conditional); find_jump_set STRICT by prediction; USD 6.18
 mdk-inline1,gpt-6.3-astra,medium,,0,0,,PS1 header line census: 0 inline helpers (43 header events = standalone defs/C++ members); no overlap with 18 KB helper blockers; negative; USD 0.74
 mdk-flags1,gpt-6-luna,medium,,0,0,,stopped on mapping (resumed as flags1b); USD 0.05
+mdk-masm600b,gpt-6.3-astra,medium,,0,0,,MASM 6.00B reproduces mve_decode 85/85 (25866 B) + data 6464/6464; Q12 answered (pending integration D38); USD 1.07
