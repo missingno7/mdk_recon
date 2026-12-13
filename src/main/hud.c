@@ -231,19 +231,16 @@ static void draw_blit_m(unsigned char *src, int *size, int *pos, int *destsize, 
     unlockFrame();
 }
 
-/* UNRESOLVED: extent 120 != 124 */
 void HUD_ReadBitmaps(char **names)
 {
     int i;
     for (i = 0; i < 21; i++) {
-        if (!names[i]) {
-            hudhudims[i][2] = 0;
-            hudhudims[i][1] = 0;
-            hudhudims[i][0] = 0;
-            hudhudgfx[i] = 0;
-        } else {
+        if (names[i]) {
             binfile_get_bmsz(names[i], &hudhudims[i][0], &hudhudims[i][1],
                         &hudhudims[i][2], &hudhudgfx[i]);
+        } else {
+            hudhudims[i][0] = hudhudims[i][1] = hudhudims[i][2] = 0;
+            hudhudgfx[i] = 0;
         }
     }
 }

@@ -5,27 +5,25 @@
 /* Mac spellings with the established PC linkage names. */
 #define gf_copyrect draw_picture
 
-/* UNRESOLVED: extent 156 != 160 */
 void gf_rect(int color, int left, int top, int right, int bottom)
 {
-    int pitch;
+    int height, width, pitch;
     unsigned short *pixels, *row;
 
     lockFrame(&pixels, &pitch);
     pitch >>= 1;
     row = pixels + pitch * top + left;
-    bottom -= top;
-    right = right - left + 1;
-    draw_palette_span(row, color, right);
-    bottom++;
+    height = bottom - top + 1;
+    width = right - left + 1;
+    draw_palette_span(row, color, width);
+
     row += pitch;
-    while (bottom-- > 2) {
-        unsigned short pixel = palette_remap[color];
-        row[0] = pixel;
-        row[right - 1] = pixel;
+    while (height-- > 2) {
+        row[0] = palette_remap[color];
+        row[width - 1] = palette_remap[color];
         row += pitch;
     }
-    draw_palette_span(row, color, right);
+    draw_palette_span(row, color, width);
     unlockFrame();
 }
 

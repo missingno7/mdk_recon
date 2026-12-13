@@ -6058,8 +6058,8 @@
    "va": "00421128",
    "status": "matched",
    "tu": "src/main/hud.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00421128 HUD_FreeBitmaps high | research/crosswalk/names.csv#00421128 HUD_FreeBitmaps low | src/main/hud.c HUD_FreeBitmaps_ full extent 7",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c HUD_FreeBitmaps_ full extent 7",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6075,23 +6075,18 @@
    "aliases": [],
    "kind": "func",
    "va": "004210ac",
-   "status": "confirmed",
-   "tu": "src/main/fall_3d.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x421120 call 0x404650 binfile_get_bmsz. mac/pc_names high Mac +00061574 | hud PC 6/7 Mac 6/7 | bytes PC/Mac 124/152 | calls 1/1 | PS1 low HUD.CPP 463-477 | called by traversal_load, STREAM_init, FALL3D_Init | calls binfile_get_bmsz | same spacing to draw_blit_m, HUD_FreeBitmaps",
-   "witness": {
-    "public": "FALL3D_Init_",
-    "site": 4260819,
-    "target": 4329644
-   },
+   "status": "matched",
+   "tu": "src/main/hud.c",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c HUD_ReadBitmaps_ full extent 124",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004210ac",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#004210ac HUD_ReadBitmaps high | research/crosswalk/names.csv#004210ac HUD_ReadBitmaps low | src/main/fall_3d.c FALL3D_Init_ field 004103d3, addend 00000000",
+    "evidence": "PC callee edges 0x421120 call 0x404650 binfile_get_bmsz. mac/pc_names high Mac +00061574 | hud PC 6/7 Mac 6/7 | bytes PC/Mac 124/152 | calls 1/1 | PS1 low HUD.CPP 463-477 | called by traversal_load, STREAM_init, FALL3D_Init | calls binfile_get_bmsz | same spacing to draw_blit_m, HUD_FreeBitmaps",
     "witness": {
      "public": "FALL3D_Init_",
      "site": 4260819,
@@ -6103,13 +6098,28 @@
      "va": "004210ac",
      "status": "hypothesis",
      "tu": "src/main/fall_3d.c",
-     "provenance": "promote / src/main/fall_3d.c",
-     "evidence": "src/main/fall_3d.c FALL3D_Init_ field 004103d3, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#004210ac HUD_ReadBitmaps high | research/crosswalk/names.csv#004210ac HUD_ReadBitmaps low | src/main/fall_3d.c FALL3D_Init_ field 004103d3, addend 00000000",
      "witness": {
       "public": "FALL3D_Init_",
       "site": 4260819,
       "target": 4329644
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "004210ac",
+      "status": "hypothesis",
+      "tu": "src/main/fall_3d.c",
+      "provenance": "promote / src/main/fall_3d.c",
+      "evidence": "src/main/fall_3d.c FALL3D_Init_ field 004103d3, addend 00000000",
+      "witness": {
+       "public": "FALL3D_Init_",
+       "site": 4260819,
+       "target": 4329644
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -21234,8 +21244,8 @@
    "scope": "src/main/hud.c",
    "status": "matched",
    "tu": "src/main/hud.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042100c draw_blit_m high | research/crosswalk/names.csv#0042100c draw_blit_m low | src/main/hud.c draw_blit_m_ full extent 160",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c draw_blit_m_ full extent 160",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -21658,8 +21668,8 @@
    "va": "00420bd0",
    "status": "matched",
    "tu": "src/main/hud.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00420bd0 draw_number high | research/crosswalk/names.csv#00420bd0 draw_number medium | src/main/hud.c draw_number_ full extent 224",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c draw_number_ full extent 224",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -21733,8 +21743,8 @@
    "va": "0041f5c0",
    "status": "matched",
    "tu": "src/main/gfx_rect.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0041f5c0 gf_copyrect medium | src/main/gfx_rect.c draw_picture_ full extent 109",
+   "provenance": "promote / src/main/gfx_rect.c",
+   "evidence": "src/main/gfx_rect.c draw_picture_ full extent 109",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -22016,8 +22026,8 @@
    "va": "00420cb0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00420cb0 draw_updatetimer high | research/crosswalk/names.csv#00420cb0 draw_updatetimer high | src/main/hud.c draw_updatetimer_ full extent 216",
-   "provenance": "original",
+   "evidence": "src/main/hud.c draw_updatetimer_ full extent 216",
+   "provenance": "promote / src/main/hud.c",
    "aliases": [],
    "tu": "src/main/hud.c",
    "previous": {
@@ -22046,8 +22056,8 @@
    "scope": "src/main/hud.c",
    "status": "matched",
    "tu": "src/main/hud.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00420d88 draw_updatetimer2 high | research/crosswalk/names.csv#00420d88 draw_updatetimer2 medium | src/main/hud.c draw_updatetimer2_ full extent 644",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c draw_updatetimer2_ full extent 644",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23694,8 +23704,8 @@
    "va": "0047727c",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0047727c finish_action high | src/main/finish.c update_finish_ full extent 108",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c finish_action_ full extent 108",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23715,8 +23725,8 @@
    "va": "004777f4",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004777f4 finish_end_flic high | src/main/finish.c close_finish_ full extent 124",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c finish_end_flic_ full extent 124",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23736,8 +23746,8 @@
    "va": "004772e8",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004772e8 finish_finit high | src/main/finish.c mode8_uninit_ full extent 36",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c finish_finit_ full extent 36",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23809,8 +23819,8 @@
    "va": "00477248",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00477248 finish_init high | src/main/finish.c start_finish_ full extent 52",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c finish_init_ full extent 52",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23839,8 +23849,8 @@
    "va": "00477604",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00477604 finish_run_flic high | src/main/finish.c play_finish_ full extent 484",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c finish_run_flic_ full extent 484",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23860,8 +23870,8 @@
    "va": "0047730c",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0047730c finish_start_flic high | src/main/finish.c load_finish_ full extent 648",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c finish_start_flic_ full extent 648",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -24171,8 +24181,8 @@
    "va": "00477594",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00477594 finish_whitefadeout medium | src/main/finish.c flash_palette_ full extent 112",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c flash_palette_ full extent 112",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -26528,8 +26538,8 @@
    "va": "0041f540",
    "status": "matched",
    "tu": "src/main/gfx_rect.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041f540 gf_fillrect high | src/main/gfx_rect.c fill_box_ full extent 116",
+   "provenance": "promote / src/main/gfx_rect.c",
+   "evidence": "src/main/gfx_rect.c gf_fillrect_ full extent 116",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -26597,43 +26607,55 @@
    ],
    "kind": "func",
    "va": "0041f4a0",
-   "status": "confirmed",
-   "tu": "src/main/optmouse.c",
-   "provenance": "original",
-   "evidence": "gf_rect body 41f4a0 locks frame, draws opposite spans 41f4e9/41f52a and writes palette words between them before unlocking at 41f52f.",
-   "witness": {
-    "public": "test_mouse_",
-    "site": 4365669,
-    "target": 4322464
-   },
+   "status": "matched",
+   "tu": "src/main/gfx_rect.c",
+   "provenance": "promote / src/main/gfx_rect.c",
+   "evidence": "src/main/gfx_rect.c gf_rect_ full extent 160",
    "previous": {
     "aliases": [
      "outline_box"
     ],
     "kind": "func",
     "va": "0041f4a0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/optmouse.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0041f4a0 gf_rect high | src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
+    "evidence": "gf_rect body 41f4a0 locks frame, draws opposite spans 41f4e9/41f52a and writes palette words between them before unlocking at 41f52f.",
     "witness": {
      "public": "test_mouse_",
      "site": 4365669,
      "target": 4322464
     },
     "previous": {
-     "aliases": [],
+     "aliases": [
+      "outline_box"
+     ],
      "kind": "func",
      "va": "0041f4a0",
      "status": "hypothesis",
      "tu": "src/main/optmouse.c",
-     "provenance": "promote / src/main/optmouse.c",
-     "evidence": "src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0041f4a0 gf_rect high | src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
      "witness": {
       "public": "test_mouse_",
       "site": 4365669,
       "target": 4322464
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0041f4a0",
+      "status": "hypothesis",
+      "tu": "src/main/optmouse.c",
+      "provenance": "promote / src/main/optmouse.c",
+      "evidence": "src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
+      "witness": {
+       "public": "test_mouse_",
+       "site": 4365669,
+       "target": 4322464
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -40325,8 +40347,8 @@
    "va": "00477870",
    "status": "matched",
    "tu": "src/main/finish.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00477870 finish_run_movie medium | src/main/finish.c play_end_movie_ full extent 311",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c play_end_movie_ full extent 311",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -44459,9 +44481,9 @@
    "kind": "func",
    "va": "00477088",
    "aliases": [],
-   "status": "confirmed",
-   "provenance": "Independent PC review proof4",
-   "evidence": "USER32 client coordinate conversion followed by surface locks at +64h, pixel expansion and unlocks at +80h. / PC body 004770db call dword ptr cs:[0x48f29c] USER32.dll!ClientToScreen, 004770f3 call dword ptr cs:[0x48f2c0] USER32.dll!OffsetRect, 00477102 call 0x4793c0 memset, 00477114 call 0x4793c0 memset / PC site play_end_movie 004778ac push 0x477088 show_movie_frame",
+   "status": "matched",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c _show_movie_frame full extent 368",
    "external": "_show_movie_frame",
    "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4.",
    "tu": "src/main/finish.c",
@@ -44469,9 +44491,9 @@
     "kind": "func",
     "va": "00477088",
     "aliases": [],
-    "status": "hypothesis",
-    "provenance": "promote / src/main/finish.c",
-    "evidence": "reviewed same-object placement, src/main/finish.c play_end_movie_ at 004778ad",
+    "status": "confirmed",
+    "provenance": "Independent PC review proof4",
+    "evidence": "USER32 client coordinate conversion followed by surface locks at +64h, pixel expansion and unlocks at +80h. / PC body 004770db call dword ptr cs:[0x48f29c] USER32.dll!ClientToScreen, 004770f3 call dword ptr cs:[0x48f2c0] USER32.dll!OffsetRect, 00477102 call 0x4793c0 memset, 00477114 call 0x4793c0 memset / PC site play_end_movie 004778ac push 0x477088 show_movie_frame",
     "external": "_show_movie_frame",
     "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4.",
     "tu": "src/main/finish.c",
@@ -44479,11 +44501,28 @@
      "kind": "func",
      "va": "00477088",
      "aliases": [],
-     "status": "label",
-     "provenance": "D20 guarded ABI review, finish.c",
-     "evidence": "004778ac pushes 00477088 to movie_frame at 004778b1, caller pops argument. Callback body still DIFF.",
+     "status": "hypothesis",
+     "provenance": "promote / src/main/finish.c",
+     "evidence": "reviewed same-object placement, src/main/finish.c play_end_movie_ at 004778ad",
      "external": "_show_movie_frame",
-     "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4."
+     "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4.",
+     "tu": "src/main/finish.c",
+     "previous": {
+      "kind": "func",
+      "va": "00477088",
+      "aliases": [],
+      "status": "label",
+      "provenance": "D20 guarded ABI review, finish.c",
+      "evidence": "004778ac pushes 00477088 to movie_frame at 004778b1, caller pops argument. Callback body still DIFF.",
+      "external": "_show_movie_frame",
+      "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4."
+     },
+     "witness": {
+      "public": "play_end_movie_",
+      "site": 4683949,
+      "target": 4681864,
+      "same_object": true
+     }
     },
     "witness": {
      "public": "play_end_movie_",
@@ -44491,12 +44530,6 @@
      "target": 4681864,
      "same_object": true
     }
-   },
-   "witness": {
-    "public": "play_end_movie_",
-    "site": 4683949,
-    "target": 4681864,
-    "same_object": true
    }
   },
   "show_raw": {

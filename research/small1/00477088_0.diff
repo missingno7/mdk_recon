@@ -1,0 +1,58 @@
+--- a/src/main/finish.c
++++ b/src/main/finish.c
+@@ -27,10 +27,10 @@
+ } SurfaceOps;
+ struct Surface { SurfaceOps *lpVtbl; };
+ 
+-extern HWND main_window;
++extern HWND game_window;
+ extern Surface *primary_surface;
+ extern void *direct_sound, *direct_draw;
+-extern void convert_scanline(unsigned short *, byte *, unsigned);
++extern void expand_video_pixels(unsigned short *, byte *, unsigned);
+ 
+ extern void gfx_fadeout(int steps);
+ 
+@@ -77,27 +77,27 @@
+     write_palette(start, count, rgb);
+ }
+ 
+-/* UNRESOLVED: code generation differs */
++
+ void __cdecl show_movie_frame(Surface *source, unsigned frame_width, unsigned frame_height,
+                               int sx, int sy, unsigned w, unsigned h, int x, int y)
+ {
+     SurfaceDesc dst, src;
+-    RECT to, from;
++    unsigned short *out;
++    byte *in;
+     POINT pt;
+-    byte *in;
+-    unsigned short *out;
++    RECT from, to;
+     unsigned i;
+ 
+     from.left = sx;
+     from.top = sy;
+     from.right = sx + w;
+     from.bottom = sy + h;
+-    to.left = to.top = 0;
++    to.top = to.left = 0;
+     to.right = to.left + w;
+     to.bottom = to.top + h;
+     pt.x = x;
+     pt.y = y;
+-    ClientToScreen(main_window, &pt);
++    ClientToScreen(game_window, &pt);
+     OffsetRect(&to, pt.x, pt.y);
+ 
+     memset(&src, 0, sizeof src);
+@@ -112,7 +112,7 @@
+     out = dst.lpSurface;
+     in = src.lpSurface;
+     for (i = 0; i < h; i++) {
+-        convert_scanline(out, in, w);
++        expand_video_pixels(out, in, w);
+         out += dst.lPitch >> 1;
+         in += src.lPitch;
+     }
