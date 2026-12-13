@@ -11,16 +11,15 @@ No canonical edits, no commits.
 
 **Steps:**
 1. For every TU in recovery.json that has unclaimed eligible functions, compile the canonical source under a
-   flag matrix with tools/cc.py (Watcom 11.0 wcc386; add 10.6 only for TUs where 11.0 is far off). The base
-   profile is . Vary one axis at a time:
-   -  /  (unoptimised, as for tr_alcmd);
-   -  vs , /, , , ;
-   -  vs ;
-   - ///;
-   - /, ;
-   - /;
-   -  off;
-   - , .
+   flag matrix with tools/cc.py (Watcom 11.0 wcc386; add 10.6 only for TUs where 11.0 is far off). The base profile is `-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi`. Vary one axis at a time:
+   - `-d2` / `-d1` (unoptimised, as for tr_alcmd);
+   - `-ox` vs `-oaxt`, `-ol`/`-ol+`, `-oi`, `-or`, `-on`;
+   - `-of` vs `-of+`;
+   - `-3r`/`-4r`/`-5r`/`-5s`;
+   - `-fp3`/`-fp5`, `-fpi87`;
+   - `-zp1`/`-zp4`;
+   - `-s` off;
+   - `-ei`, `-zc`.
 2. For every unclaimed function, record the best distance per variant against the base distance, and whether
    any already-STRICT function in the TU breaks. Flag any variant that improves all unclaimed functions of a TU
    while keeping its STRICT ones.

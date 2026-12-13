@@ -17,10 +17,10 @@ Ownership:
 2. For each recovered helper: its likely name (Mac tracebacks sometimes keep non-inlined copies; check
    research/mac for same-named small functions), its signature from the PS1 types, and its body shape from the
    PS1 code (MIPS).
-3. Candidates: write or adjust the helper in a candidate header, as  or a macro (which one must follow
+3. Candidates: write or adjust the helper in a candidate header, as `__inline` or a macro (which one must follow
    the evidence), apply it to all call sites in one TU first, and compile in the full TU, peers protected.
    Measure every function in the TU, since one helper fix can flip several. Then extend to other TUs.
-4. Keep diffs and receipts for exact matches. Watch .
+4. Keep diffs and receipts for exact matches. Watch `__LINE__`.
 
 Final: `STATUS:` plus ≤10 lines: helpers recovered, call sites, functions improved or exact,
 `YIELD: <functions>, <bytes>`.
