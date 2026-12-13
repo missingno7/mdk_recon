@@ -1,0 +1,22 @@
+va,name,TU,size,family,evidence pointer,diff_bytes,scope,measurement,ps1_matrix,direct_sites
+00401cb8,event_loop_,main,1548,shared helper or macro,candidates/mixA/REPORT.md:32 (_control87 call vs inline control word),557,large,build/mixA/main/00.json,,0
+004093e0,cyl_bsp_coll_,cyl_coll,660,shared helper or macro,candidates/mixD/REPORT.md:23 (register-indirect dot and plane kernels),348,large,build/core20/cyl_coll.fixture.json,cyl_bsp_coll__FP7Point3DN30iP7BspNodeP8TriangleT0G6flixedPP7Plane3DPFP7Plane3DP8TriangleP7Point3Di_v,0
+00409680,bsp_sweep_node_,cyl_coll,1472,shared helper or macro,candidates/mixD/REPORT.md:23 (register-indirect dot and plane kernels),1218,large,build/core20/cyl_coll.fixture.json,,0
+0040bddc,BSP_PlaceObjects_,drawbsp,2008,shared helper or macro,candidates/mixC/REPORT.md:19 (indirect plane stores),1838,large,build/mixC/drawbsp/10.json,,0
+00410c28,FALL3D_FadeToBlack_,fall_3d,152,shared helper or macro,candidates/core26d/REPORT.md:41 (D189 in-place conversion),98,large,build/core26d/mapcheck/try.json,FALL3D_FadeToBlack__FG6flixedPUc,0
+00410cc0,FALL3D_FadeToWhite_,fall_3d,272,shared helper or macro,candidates/core26d/REPORT.md:41 (D189 in-place conversion),197,large,build/core26d/mapcheck/try.json,FALL3D_FadeToWhite__FG6flixedPUci,0
+004114a4,FALL3D_Action_,fall_3d,1352,shared helper or macro,candidates/core26d/REPORT.md:43 (D189 conversion sites plus loop and frame differences),529,large,build/core26d/mapcheck/try.json,FALL3D_Action__Fv,0
+00411aa4,FALL3D_RenderAliens_,fall_3d,968,shared helper or macro,candidates/core26d/REPORT.md:43 (D189 conversion sites plus loop and frame differences),305,large,build/core26d/mapcheck/try.json,,0
+004123e8,los2mat_,fall_3d,384,shared helper or macro,candidates/core26d/REPORT.md:40 (cross input addresses),338,large,build/core26d/mapcheck/try.json,,0
+0041357c,FALL3D_RenderLandscape_,fall_3d,1166,shared helper or macro,candidates/core26d/REPORT.md:43 (D189 conversion sites plus loop and frame differences),785,large,build/core26d/mapcheck/try.json,,0
+00417ee8,camera_check_walls_,traverse,1288,shared helper or macro,candidates/core27d/REPORT.md:21 (indirect plane input and x87 store),964,large,build/core27d/final.json,camera_check_walls__FP7Point3DT0,0
+00434838,STREAM_AddLayer_,stream,1836,shared helper or macro,candidates/core29d/REPORT.md:20 (cross and spill),1318,large,build/core29d/final.json,STREAM_AddLayer__Fv,0
+004366f4,STREAM_GetLookMatInStream_,stream,308,shared helper or macro,candidates/core29d/REPORT.md:11 (six-product cross),241,large,build/core29d/final.json,STREAM_GetLookMatInStream__FP6flixedG6flixedT1,0
+00436828,STREAM_CreateCamera_,stream,728,shared helper or macro,candidates/core29d/REPORT.md:11 (six-product cross),361,large,build/core29d/final.json,STREAM_CreateCamera__FP7Point3DG6flixed,0
+00439d70,airstrike_camera_,strikean,710,shared helper or macro,candidates/mixD/REPORT.md:34 (camera math),417,large,build/core20/strikean.fixture.json,,0
+0043f370,CalculateObjectTFBBOX_,tr_alien,1168,shared helper or macro,candidates/core25d/REPORT.md:25 (eight inline transforms),1079,large,build/core25d/final.json,,0
+0045e810,tinertia_alien_,tr_alops,1032,shared helper or macro,candidates/core23d/REPORT.md:15 (plane dot),799,large,build/core23d/clean.json,tinertia_alien__FP10alien_data,0
+0046dcd4,transformPoint_,xform3d,100,shared helper or macro,candidates/mixD/REPORT.md:72 (affine and rotation kernel spills),94,large,build/core07/xform3d.fixture.json,,0
+0046dd38,mat3_mul_vec_,xform3d,84,shared helper or macro,candidates/mixD/REPORT.md:72 (affine and rotation kernel spills),79,large,build/core07/xform3d.fixture.json,,0
+0046e1e8,project_point_,xform3d,248,shared helper or macro,candidates/mixD/REPORT.md:72 (affine and rotation kernel spills),204,large,build/core07/xform3d.fixture.json,,0
+00476804,set_test_camera_,optd3d,672,shared helper or macro,candidates/mixA/REPORT.md:56 (cross address registers),378,large,build/mixA/optd3d/00.json,,0

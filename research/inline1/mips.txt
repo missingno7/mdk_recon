@@ -1,0 +1,749 @@
+2 __10alien_data
+800128c4 move $v0, $a0
+800128c8 addiu $v1, $zero, 0xb
+800128cc addiu $a1, $zero, -1
+800128d0 addiu $v1, $v1, -1
+800128d4 bne $v1, $a1, 0x800128d4
+800128d8 addiu $v1, $v1, -1
+800128dc addiu $v1, $zero, 0xb
+800128e0 addiu $a1, $zero, -1
+800128e4 addiu $v1, $v1, -1
+800128e8 bne $v1, $a1, 0x800128e8
+800128ec addiu $v1, $v1, -1
+800128f0 addiu $v1, $zero, 7
+800128f4 addiu $a1, $zero, -1
+800128f8 addiu $v1, $v1, -1
+800128fc bne $v1, $a1, 0x800128fc
+80012900 addiu $v1, $v1, -1
+80012904 addiu $v1, $zero, 3
+80012908 addiu $a1, $zero, -1
+8001290c addiu $v1, $v1, -1
+80012910 bne $v1, $a1, 0x80012910
+80012914 addiu $v1, $v1, -1
+80012918 addiu $a1, $zero, 1
+8001291c addiu $a2, $zero, -1
+80012920 addiu $v1, $zero, 1
+80012924 addiu $v1, $v1, -1
+80012928 bne $v1, $a2, 0x80012928
+8001292c addiu $v1, $v1, -1
+80012930 addiu $a1, $a1, -1
+80012934 bne $a1, $a2, 0x80012924
+80012938 addiu $v1, $zero, 1
+8001293c addiu $v1, $zero, 8
+80012940 addiu $a1, $zero, -1
+80012944 addiu $v1, $v1, -1
+80012948 bne $v1, $a1, 0x80012948
+8001294c addiu $v1, $v1, -1
+80012950 jr $ra
+80012954 nop 
+2 __9cameracam
+80012958 move $v0, $a0
+8001295c addiu $a1, $zero, 2
+80012960 addiu $a2, $zero, -1
+80012964 addiu $v1, $zero, 3
+80012968 addiu $v1, $v1, -1
+8001296c bne $v1, $a2, 0x8001296c
+80012970 addiu $v1, $v1, -1
+80012974 addiu $a1, $a1, -1
+80012978 bne $a1, $a2, 0x80012968
+8001297c addiu $v1, $zero, 3
+80012980 addiu $a1, $zero, 2
+80012984 addiu $a2, $zero, -1
+80012988 addiu $v1, $v1, -1
+8001298c bne $v1, $a2, 0x8001298c
+80012990 addiu $v1, $v1, -1
+80012994 addiu $v1, $v1, 1
+80012998 addiu $a1, $a1, -1
+8001299c bne $a1, $a2, 0x80012988
+800129a0 addiu $v1, $zero, 3
+800129a4 jr $ra
+800129a8 nop 
+2 __5._176
+800129ac jr $ra
+800129b0 move $v0, $a0
+2 __11bullet_data
+800129b4 move $v0, $a0
+800129b8 addiu $v1, $zero, 0xb
+800129bc addiu $a1, $zero, -1
+800129c0 addiu $v1, $v1, -1
+800129c4 bne $v1, $a1, 0x800129c4
+800129c8 addiu $v1, $v1, -1
+800129cc addiu $v1, $zero, 0xb
+800129d0 addiu $a1, $zero, -1
+800129d4 addiu $v1, $v1, -1
+800129d8 bne $v1, $a1, 0x800129d8
+800129dc addiu $v1, $v1, -1
+800129e0 addiu $v1, $zero, 1
+800129e4 addiu $a1, $zero, -1
+800129e8 addiu $v1, $v1, -1
+800129ec bne $v1, $a1, 0x800129ec
+800129f0 addiu $v1, $v1, -1
+800129f4 jr $ra
+800129f8 nop 
+3 __9cameracam
+8001d8c8 move $v0, $a0
+8001d8cc addiu $a1, $zero, 2
+8001d8d0 addiu $a2, $zero, -1
+8001d8d4 addiu $v1, $zero, 3
+8001d8d8 addiu $v1, $v1, -1
+8001d8dc bne $v1, $a2, 0x8001d8dc
+8001d8e0 addiu $v1, $v1, -1
+8001d8e4 addiu $a1, $a1, -1
+8001d8e8 bne $a1, $a2, 0x8001d8d8
+8001d8ec addiu $v1, $zero, 3
+8001d8f0 addiu $a1, $zero, 2
+8001d8f4 addiu $a2, $zero, -1
+8001d8f8 addiu $v1, $v1, -1
+8001d8fc bne $v1, $a2, 0x8001d8fc
+8001d900 addiu $v1, $v1, -1
+8001d904 addiu $v1, $v1, 1
+8001d908 addiu $a1, $a1, -1
+8001d90c bne $a1, $a2, 0x8001d8f8
+8001d910 addiu $v1, $zero, 3
+8001d914 jr $ra
+8001d918 nop 
+3 __10alien_data
+8001d91c move $v0, $a0
+8001d920 addiu $v1, $zero, 0xb
+8001d924 addiu $a1, $zero, -1
+8001d928 addiu $v1, $v1, -1
+8001d92c bne $v1, $a1, 0x8001d92c
+8001d930 addiu $v1, $v1, -1
+8001d934 addiu $v1, $zero, 0xb
+8001d938 addiu $a1, $zero, -1
+8001d93c addiu $v1, $v1, -1
+8001d940 bne $v1, $a1, 0x8001d940
+8001d944 addiu $v1, $v1, -1
+8001d948 addiu $v1, $zero, 7
+8001d94c addiu $a1, $zero, -1
+8001d950 addiu $v1, $v1, -1
+8001d954 bne $v1, $a1, 0x8001d954
+8001d958 addiu $v1, $v1, -1
+8001d95c addiu $v1, $zero, 3
+8001d960 addiu $a1, $zero, -1
+8001d964 addiu $v1, $v1, -1
+8001d968 bne $v1, $a1, 0x8001d968
+8001d96c addiu $v1, $v1, -1
+8001d970 addiu $a1, $zero, 1
+8001d974 addiu $a2, $zero, -1
+8001d978 addiu $v1, $zero, 1
+8001d97c addiu $v1, $v1, -1
+8001d980 bne $v1, $a2, 0x8001d980
+8001d984 addiu $v1, $v1, -1
+8001d988 addiu $a1, $a1, -1
+8001d98c bne $a1, $a2, 0x8001d97c
+8001d990 addiu $v1, $zero, 1
+8001d994 addiu $v1, $zero, 8
+8001d998 addiu $a1, $zero, -1
+8001d99c addiu $v1, $v1, -1
+8001d9a0 bne $v1, $a1, 0x8001d9a0
+8001d9a4 addiu $v1, $v1, -1
+8001d9a8 jr $ra
+8001d9ac nop 
+3 __as__5._138RC5._138
+8001d9b0 addiu $t1, $a0, 8
+8001d9b4 addiu $t0, $zero, 4
+8001d9b8 addiu $a3, $a1, 8
+8001d9bc addiu $t2, $zero, -1
+8001d9c0 lw $v0, ($a1)
+8001d9c4 addiu $a2, $a1, 0x28
+8001d9c8 sw $v0, ($a0)
+8001d9cc lw $v0, 4($a1)
+8001d9d0 addiu $v1, $a0, 0x28
+8001d9d4 sw $v0, 4($a0)
+8001d9d8 lw $v0, ($a3)
+8001d9dc nop 
+8001d9e0 sw $v0, ($t1)
+8001d9e4 lw $v0, -0x1c($a2)
+8001d9e8 nop 
+8001d9ec sw $v0, -0x1c($v1)
+8001d9f0 lw $v0, -0x18($a2)
+8001d9f4 nop 
+8001d9f8 sw $v0, -0x18($v1)
+8001d9fc lw $v0, -0x14($a2)
+8001da00 nop 
+8001da04 sw $v0, -0x14($v1)
+8001da08 lw $v0, -0x10($a2)
+8001da0c nop 
+8001da10 sw $v0, -0x10($v1)
+8001da14 lw $v0, -0xc($a2)
+8001da18 addiu $a3, $a3, 0x24
+8001da1c sw $v0, -0xc($v1)
+8001da20 lw $v0, -8($a2)
+8001da24 addiu $t0, $t0, -1
+8001da28 sw $v0, -8($v1)
+8001da2c lw $v0, -4($a2)
+8001da30 addiu $t1, $t1, 0x24
+8001da34 sw $v0, -4($v1)
+8001da38 lw $v0, ($a2)
+8001da3c addiu $a2, $a2, 0x24
+8001da40 sw $v0, ($v1)
+8001da44 bne $t0, $t2, 0x8001d9d8
+8001da48 addiu $v1, $v1, 0x24
+8001da4c lw $v0, 0xbc($a1)
+8001da50 nop 
+8001da54 sw $v0, 0xbc($a0)
+8001da58 lw $v0, 0xc0($a1)
+8001da5c nop 
+8001da60 sw $v0, 0xc0($a0)
+8001da64 lbu $v0, 0xc4($a1)
+8001da68 addiu $a3, $a0, 0xcc
+8001da6c sb $v0, 0xc4($a0)
+8001da70 lbu $v0, 0xc5($a1)
+8001da74 addiu $a2, $zero, 5
+8001da78 sb $v0, 0xc5($a0)
+8001da7c lbu $v0, 0xc6($a1)
+8001da80 addiu $v1, $a1, 0xcc
+8001da84 sb $v0, 0xc6($a0)
+8001da88 lw $v0, 0xc8($a1)
+8001da8c addiu $t0, $zero, -1
+8001da90 sw $v0, 0xc8($a0)
+8001da94 lw $v0, ($v1)
+8001da98 addiu $v1, $v1, 4
+8001da9c addiu $a2, $a2, -1
+8001daa0 sw $v0, ($a3)
+8001daa4 bne $a2, $t0, 0x8001da94
+8001daa8 addiu $a3, $a3, 4
+8001daac lw $v0, 0xe4($a1)
+8001dab0 nop 
+8001dab4 sw $v0, 0xe4($a0)
+8001dab8 lw $v0, 0xe8($a1)
+8001dabc nop 
+8001dac0 sw $v0, 0xe8($a0)
+8001dac4 lw $v0, 0xec($a1)
+8001dac8 nop 
+8001dacc sw $v0, 0xec($a0)
+8001dad0 jr $ra
+8001dad4 move $v0, $a0
+7 __Q25chunk5._151
+80032514 move $v0, $a0
+80032518 addiu $v1, $zero, 3
+8003251c addiu $a1, $zero, -1
+80032520 addiu $v1, $v1, -1
+80032524 bne $v1, $a1, 0x80032524
+80032528 addiu $v1, $v1, -1
+8003252c addiu $v1, $zero, 3
+80032530 addiu $a1, $zero, -1
+80032534 addiu $v1, $v1, -1
+80032538 bne $v1, $a1, 0x80032538
+8003253c addiu $v1, $v1, -1
+80032540 addiu $v1, $zero, 3
+80032544 addiu $a1, $zero, -1
+80032548 addiu $v1, $v1, -1
+8003254c bne $v1, $a1, 0x8003254c
+80032550 addiu $v1, $v1, -1
+80032554 jr $ra
+80032558 nop 
+7 __5._131
+8003255c jr $ra
+80032560 move $v0, $a0
+7 __5chunk
+80032564 addiu $sp, $sp, -0x18
+80032568 sw $s0, 0x10($sp)
+8003256c move $s0, $a0
+80032570 addiu $v0, $zero, 0xb
+80032574 addiu $v1, $zero, -1
+80032578 sw $ra, 0x14($sp)
+8003257c addiu $v0, $v0, -1
+80032580 bne $v0, $v1, 0x80032580
+80032584 addiu $v0, $v0, -1
+80032588 addiu $v0, $zero, 0xb
+8003258c addiu $v1, $zero, -1
+80032590 addiu $v0, $v0, -1
+80032594 bne $v0, $v1, 0x80032594
+80032598 addiu $v0, $v0, -1
+8003259c jal 0x80032514
+800325a0 addiu $a0, $s0, 0x8c
+800325a4 jal 0x8003255c
+800325a8 addiu $a0, $s0, 0x1d8
+800325ac addiu $v0, $zero, 2
+800325b0 addiu $v1, $zero, -1
+800325b4 addiu $v0, $v0, -1
+800325b8 bne $v0, $v1, 0x800325b8
+800325bc addiu $v0, $v0, -1
+800325c0 move $v0, $s0
+800325c4 lw $ra, 0x14($sp)
+800325c8 lw $s0, 0x10($sp)
+800325cc jr $ra
+800325d0 addiu $sp, $sp, 0x18
+11 __10alien_data
+80055b3c move $v0, $a0
+80055b40 addiu $v1, $zero, 0xb
+80055b44 addiu $a1, $zero, -1
+80055b48 addiu $v1, $v1, -1
+80055b4c bne $v1, $a1, 0x80055b4c
+80055b50 addiu $v1, $v1, -1
+80055b54 addiu $v1, $zero, 0xb
+80055b58 addiu $a1, $zero, -1
+80055b5c addiu $v1, $v1, -1
+80055b60 bne $v1, $a1, 0x80055b60
+80055b64 addiu $v1, $v1, -1
+80055b68 addiu $v1, $zero, 7
+80055b6c addiu $a1, $zero, -1
+80055b70 addiu $v1, $v1, -1
+80055b74 bne $v1, $a1, 0x80055b74
+80055b78 addiu $v1, $v1, -1
+80055b7c addiu $v1, $zero, 3
+80055b80 addiu $a1, $zero, -1
+80055b84 addiu $v1, $v1, -1
+80055b88 bne $v1, $a1, 0x80055b88
+80055b8c addiu $v1, $v1, -1
+80055b90 addiu $a1, $zero, 1
+80055b94 addiu $a2, $zero, -1
+80055b98 addiu $v1, $zero, 1
+80055b9c addiu $v1, $v1, -1
+80055ba0 bne $v1, $a2, 0x80055ba0
+80055ba4 addiu $v1, $v1, -1
+80055ba8 addiu $a1, $a1, -1
+80055bac bne $a1, $a2, 0x80055b9c
+80055bb0 addiu $v1, $zero, 1
+80055bb4 addiu $v1, $zero, 8
+80055bb8 addiu $a1, $zero, -1
+80055bbc addiu $v1, $v1, -1
+80055bc0 bne $v1, $a1, 0x80055bc0
+80055bc4 addiu $v1, $v1, -1
+80055bc8 jr $ra
+80055bcc nop 
+20 __as__5._131RC5._131
+80061210 move $a3, $a0
+80061214 addiu $a2, $zero, 0xb
+80061218 move $v1, $a1
+8006121c addiu $t0, $zero, -1
+80061220 lbu $v0, ($v1)
+80061224 addiu $v1, $v1, 1
+80061228 addiu $a2, $a2, -1
+8006122c sb $v0, ($a3)
+80061230 bne $a2, $t0, 0x80061220
+80061234 addiu $a3, $a3, 1
+80061238 lw $v0, 0xc($a1)
+8006123c nop 
+80061240 sw $v0, 0xc($a0)
+80061244 lw $v0, 0x10($a1)
+80061248 nop 
+8006124c sw $v0, 0x10($a0)
+80061250 lw $v0, 0x14($a1)
+80061254 nop 
+80061258 sw $v0, 0x14($a0)
+8006125c lw $v0, 0x18($a1)
+80061260 nop 
+80061264 sw $v0, 0x18($a0)
+80061268 lw $v0, 0x1c($a1)
+8006126c nop 
+80061270 sw $v0, 0x1c($a0)
+80061274 lw $v0, 0x20($a1)
+80061278 nop 
+8006127c sw $v0, 0x20($a0)
+80061280 lw $v0, 0x24($a1)
+80061284 nop 
+80061288 sw $v0, 0x24($a0)
+8006128c lw $v0, 0x28($a1)
+80061290 nop 
+80061294 sw $v0, 0x28($a0)
+80061298 lw $v0, 0x2c($a1)
+8006129c nop 
+800612a0 sw $v0, 0x2c($a0)
+800612a4 lw $v0, 0x30($a1)
+800612a8 nop 
+800612ac sw $v0, 0x30($a0)
+800612b0 lw $v0, 0x34($a1)
+800612b4 nop 
+800612b8 sw $v0, 0x34($a0)
+800612bc lw $v0, 0x38($a1)
+800612c0 nop 
+800612c4 sw $v0, 0x38($a0)
+800612c8 lw $v0, 0x3c($a1)
+800612cc nop 
+800612d0 sw $v0, 0x3c($a0)
+800612d4 lw $v0, 0x40($a1)
+800612d8 nop 
+800612dc sw $v0, 0x40($a0)
+800612e0 lw $v0, 0x44($a1)
+800612e4 nop 
+800612e8 sw $v0, 0x44($a0)
+800612ec lw $v0, 0x48($a1)
+800612f0 nop 
+800612f4 sw $v0, 0x48($a0)
+800612f8 lw $v0, 0x4c($a1)
+800612fc nop 
+80061300 sw $v0, 0x4c($a0)
+80061304 lw $v0, 0x50($a1)
+80061308 nop 
+8006130c sw $v0, 0x50($a0)
+80061310 lw $v0, 0x54($a1)
+80061314 nop 
+80061318 sw $v0, 0x54($a0)
+8006131c lw $v0, 0x58($a1)
+80061320 nop 
+80061324 sw $v0, 0x58($a0)
+80061328 lw $v0, 0x5c($a1)
+8006132c nop 
+80061330 sw $v0, 0x5c($a0)
+80061334 jr $ra
+80061338 move $v0, $a0
+36 __as__9cameracamRC9cameracam
+8007359c lw $v0, ($a1)
+800735a0 nop 
+800735a4 sw $v0, ($a0)
+800735a8 lw $v0, 4($a1)
+800735ac nop 
+800735b0 sw $v0, 4($a0)
+800735b4 lw $v0, 8($a1)
+800735b8 nop 
+800735bc sw $v0, 8($a0)
+800735c0 lw $v0, 0xc($a1)
+800735c4 nop 
+800735c8 sw $v0, 0xc($a0)
+800735cc lw $v0, 0x10($a1)
+800735d0 nop 
+800735d4 sw $v0, 0x10($a0)
+800735d8 lw $v0, 0x14($a1)
+800735dc nop 
+800735e0 sw $v0, 0x14($a0)
+800735e4 lw $v0, 0x18($a1)
+800735e8 nop 
+800735ec sw $v0, 0x18($a0)
+800735f0 lw $v0, 0x1c($a1)
+800735f4 nop 
+800735f8 sw $v0, 0x1c($a0)
+800735fc lw $v0, 0x20($a1)
+80073600 nop 
+80073604 sw $v0, 0x20($a0)
+80073608 lw $v0, 0x24($a1)
+8007360c nop 
+80073610 sw $v0, 0x24($a0)
+80073614 lw $v0, 0x28($a1)
+80073618 nop 
+8007361c sw $v0, 0x28($a0)
+80073620 lw $v0, 0x2c($a1)
+80073624 nop 
+80073628 sw $v0, 0x2c($a0)
+8007362c lw $v0, 0x30($a1)
+80073630 addiu $a3, $a0, 0x40
+80073634 sw $v0, 0x30($a0)
+80073638 lw $v0, 0x34($a1)
+8007363c addiu $a2, $zero, 1
+80073640 sw $v0, 0x34($a0)
+80073644 lw $v0, 0x38($a1)
+80073648 addiu $v1, $a1, 0x40
+8007364c sw $v0, 0x38($a0)
+80073650 lw $v0, 0x3c($a1)
+80073654 addiu $t0, $zero, -1
+80073658 sw $v0, 0x3c($a0)
+8007365c lw $v0, ($v1)
+80073660 addiu $v1, $v1, 4
+80073664 addiu $a2, $a2, -1
+80073668 sw $v0, ($a3)
+8007366c bne $a2, $t0, 0x8007365c
+80073670 addiu $a3, $a3, 4
+80073674 addiu $a3, $a0, 0x48
+80073678 addiu $a2, $zero, 1
+8007367c addiu $v1, $a1, 0x48
+80073680 addiu $t0, $zero, -1
+80073684 lw $v0, ($v1)
+80073688 addiu $v1, $v1, 4
+8007368c addiu $a2, $a2, -1
+80073690 sw $v0, ($a3)
+80073694 bne $a2, $t0, 0x80073684
+80073698 addiu $a3, $a3, 4
+8007369c addiu $a3, $a0, 0x50
+800736a0 addiu $a2, $zero, 1
+800736a4 addiu $v1, $a1, 0x50
+800736a8 addiu $t0, $zero, -1
+800736ac lw $v0, ($v1)
+800736b0 addiu $v1, $v1, 4
+800736b4 addiu $a2, $a2, -1
+800736b8 sw $v0, ($a3)
+800736bc bne $a2, $t0, 0x800736ac
+800736c0 addiu $a3, $a3, 4
+800736c4 addiu $t2, $a0, 0x58
+800736c8 addiu $t1, $zero, 2
+800736cc addiu $t0, $a1, 0x58
+800736d0 addiu $t3, $zero, -1
+800736d4 move $a3, $t2
+800736d8 addiu $a2, $zero, 3
+800736dc move $v1, $t0
+800736e0 lw $v0, ($v1)
+800736e4 addiu $v1, $v1, 4
+800736e8 addiu $a2, $a2, -1
+800736ec sw $v0, ($a3)
+800736f0 bne $a2, $t3, 0x800736e0
+800736f4 addiu $a3, $a3, 4
+800736f8 addiu $t2, $t2, 0x10
+800736fc addiu $t1, $t1, -1
+80073700 bne $t1, $t3, 0x800736d4
+80073704 addiu $t0, $t0, 0x10
+80073708 addiu $t2, $a0, 0x88
+8007370c addiu $t1, $zero, 2
+80073710 addiu $t0, $a1, 0x88
+80073714 addiu $t3, $zero, -1
+80073718 move $a3, $t2
+8007371c addiu $a2, $zero, 3
+80073720 move $v1, $t0
+80073724 lw $v0, ($v1)
+80073728 addiu $v1, $v1, 4
+8007372c addiu $a2, $a2, -1
+80073730 sw $v0, ($a3)
+80073734 bne $a2, $t3, 0x80073724
+80073738 addiu $a3, $a3, 4
+8007373c addiu $t2, $t2, 0x10
+80073740 addiu $t1, $t1, -1
+80073744 bne $t1, $t3, 0x80073718
+80073748 addiu $t0, $t0, 0x10
+8007374c lw $v0, 0xb8($a1)
+80073750 nop 
+80073754 sw $v0, 0xb8($a0)
+80073758 lw $v0, 0xbc($a1)
+8007375c nop 
+80073760 sw $v0, 0xbc($a0)
+80073764 lw $v0, 0xc0($a1)
+80073768 nop 
+8007376c sw $v0, 0xc0($a0)
+80073770 lw $v0, 0xc4($a1)
+80073774 nop 
+80073778 sw $v0, 0xc4($a0)
+8007377c jr $ra
+80073780 move $v0, $a0
+36 __9cameracamRC9cameracam
+80073784 lw $v0, ($a1)
+80073788 nop 
+8007378c sw $v0, ($a0)
+80073790 lw $v0, 4($a1)
+80073794 nop 
+80073798 sw $v0, 4($a0)
+8007379c lw $v0, 8($a1)
+800737a0 nop 
+800737a4 sw $v0, 8($a0)
+800737a8 lw $v0, 0xc($a1)
+800737ac nop 
+800737b0 sw $v0, 0xc($a0)
+800737b4 lw $v0, 0x10($a1)
+800737b8 nop 
+800737bc sw $v0, 0x10($a0)
+800737c0 lw $v0, 0x14($a1)
+800737c4 nop 
+800737c8 sw $v0, 0x14($a0)
+800737cc lw $v0, 0x18($a1)
+800737d0 nop 
+800737d4 sw $v0, 0x18($a0)
+800737d8 lw $v0, 0x1c($a1)
+800737dc nop 
+800737e0 sw $v0, 0x1c($a0)
+800737e4 lw $v0, 0x20($a1)
+800737e8 nop 
+800737ec sw $v0, 0x20($a0)
+800737f0 lw $v0, 0x24($a1)
+800737f4 nop 
+800737f8 sw $v0, 0x24($a0)
+800737fc lw $v0, 0x28($a1)
+80073800 nop 
+80073804 sw $v0, 0x28($a0)
+80073808 lw $v0, 0x2c($a1)
+8007380c nop 
+80073810 sw $v0, 0x2c($a0)
+80073814 lw $v0, 0x30($a1)
+80073818 addiu $a3, $a0, 0x40
+8007381c sw $v0, 0x30($a0)
+80073820 lw $v0, 0x34($a1)
+80073824 addiu $a2, $zero, 1
+80073828 sw $v0, 0x34($a0)
+8007382c lw $v0, 0x38($a1)
+80073830 addiu $v1, $a1, 0x40
+80073834 sw $v0, 0x38($a0)
+80073838 lw $v0, 0x3c($a1)
+8007383c addiu $t0, $zero, -1
+80073840 sw $v0, 0x3c($a0)
+80073844 lw $v0, ($v1)
+80073848 addiu $v1, $v1, 4
+8007384c addiu $a2, $a2, -1
+80073850 sw $v0, ($a3)
+80073854 bne $a2, $t0, 0x80073844
+80073858 addiu $a3, $a3, 4
+8007385c addiu $a3, $a0, 0x48
+80073860 addiu $a2, $zero, 1
+80073864 addiu $v1, $a1, 0x48
+80073868 addiu $t0, $zero, -1
+8007386c lw $v0, ($v1)
+80073870 addiu $v1, $v1, 4
+80073874 addiu $a2, $a2, -1
+80073878 sw $v0, ($a3)
+8007387c bne $a2, $t0, 0x8007386c
+80073880 addiu $a3, $a3, 4
+80073884 addiu $a3, $a0, 0x50
+80073888 addiu $a2, $zero, 1
+8007388c addiu $v1, $a1, 0x50
+80073890 addiu $t0, $zero, -1
+80073894 lw $v0, ($v1)
+80073898 addiu $v1, $v1, 4
+8007389c addiu $a2, $a2, -1
+800738a0 sw $v0, ($a3)
+800738a4 bne $a2, $t0, 0x80073894
+800738a8 addiu $a3, $a3, 4
+800738ac addiu $t2, $a0, 0x58
+800738b0 addiu $t1, $zero, 2
+800738b4 addiu $t0, $a1, 0x58
+800738b8 addiu $t3, $zero, -1
+800738bc move $a3, $t2
+800738c0 addiu $a2, $zero, 3
+800738c4 move $v1, $t0
+800738c8 lw $v0, ($v1)
+800738cc addiu $v1, $v1, 4
+800738d0 addiu $a2, $a2, -1
+800738d4 sw $v0, ($a3)
+800738d8 bne $a2, $t3, 0x800738c8
+800738dc addiu $a3, $a3, 4
+800738e0 addiu $t2, $t2, 0x10
+800738e4 addiu $t1, $t1, -1
+800738e8 bne $t1, $t3, 0x800738bc
+800738ec addiu $t0, $t0, 0x10
+800738f0 addiu $t2, $a0, 0x88
+800738f4 addiu $t1, $zero, 2
+800738f8 addiu $t0, $a1, 0x88
+800738fc addiu $t3, $zero, -1
+80073900 move $a3, $t2
+80073904 addiu $a2, $zero, 3
+80073908 move $v1, $t0
+8007390c lw $v0, ($v1)
+80073910 addiu $v1, $v1, 4
+80073914 addiu $a2, $a2, -1
+80073918 sw $v0, ($a3)
+8007391c bne $a2, $t3, 0x8007390c
+80073920 addiu $a3, $a3, 4
+80073924 addiu $t2, $t2, 0x10
+80073928 addiu $t1, $t1, -1
+8007392c bne $t1, $t3, 0x80073900
+80073930 addiu $t0, $t0, 0x10
+80073934 lw $v0, 0xb8($a1)
+80073938 nop 
+8007393c sw $v0, 0xb8($a0)
+80073940 lw $v0, 0xbc($a1)
+80073944 nop 
+80073948 sw $v0, 0xbc($a0)
+8007394c lw $v0, 0xc0($a1)
+80073950 nop 
+80073954 sw $v0, 0xc0($a0)
+80073958 lw $v0, 0xc4($a1)
+8007395c nop 
+80073960 sw $v0, 0xc4($a0)
+80073964 jr $ra
+80073968 move $v0, $a0
+48 __5._147
+8007be10 move $v0, $a0
+8007be14 addiu $v1, $zero, 0xb
+8007be18 addiu $a1, $zero, -1
+8007be1c addiu $v1, $v1, -1
+8007be20 bne $v1, $a1, 0x8007be20
+8007be24 addiu $v1, $v1, -1
+8007be28 addiu $v1, $zero, 0x3f
+8007be2c addiu $a1, $zero, -1
+8007be30 addiu $v1, $v1, -1
+8007be34 bne $v1, $a1, 0x8007be34
+8007be38 addiu $v1, $v1, -1
+8007be3c jr $ra
+8007be40 nop 
+51 __as__5._138RC5._138
+800828fc addiu $t1, $a0, 8
+80082900 addiu $t0, $zero, 4
+80082904 addiu $a3, $a1, 8
+80082908 addiu $t2, $zero, -1
+8008290c lw $v0, ($a1)
+80082910 addiu $a2, $a1, 0x28
+80082914 sw $v0, ($a0)
+80082918 lw $v0, 4($a1)
+8008291c addiu $v1, $a0, 0x28
+80082920 sw $v0, 4($a0)
+80082924 lw $v0, ($a3)
+80082928 nop 
+8008292c sw $v0, ($t1)
+80082930 lw $v0, -0x1c($a2)
+80082934 nop 
+80082938 sw $v0, -0x1c($v1)
+8008293c lw $v0, -0x18($a2)
+80082940 nop 
+80082944 sw $v0, -0x18($v1)
+80082948 lw $v0, -0x14($a2)
+8008294c nop 
+80082950 sw $v0, -0x14($v1)
+80082954 lw $v0, -0x10($a2)
+80082958 nop 
+8008295c sw $v0, -0x10($v1)
+80082960 lw $v0, -0xc($a2)
+80082964 addiu $a3, $a3, 0x24
+80082968 sw $v0, -0xc($v1)
+8008296c lw $v0, -8($a2)
+80082970 addiu $t0, $t0, -1
+80082974 sw $v0, -8($v1)
+80082978 lw $v0, -4($a2)
+8008297c addiu $t1, $t1, 0x24
+80082980 sw $v0, -4($v1)
+80082984 lw $v0, ($a2)
+80082988 addiu $a2, $a2, 0x24
+8008298c sw $v0, ($v1)
+80082990 bne $t0, $t2, 0x80082924
+80082994 addiu $v1, $v1, 0x24
+80082998 lw $v0, 0xbc($a1)
+8008299c nop 
+800829a0 sw $v0, 0xbc($a0)
+800829a4 lw $v0, 0xc0($a1)
+800829a8 nop 
+800829ac sw $v0, 0xc0($a0)
+800829b0 lbu $v0, 0xc4($a1)
+800829b4 addiu $a3, $a0, 0xcc
+800829b8 sb $v0, 0xc4($a0)
+800829bc lbu $v0, 0xc5($a1)
+800829c0 addiu $a2, $zero, 5
+800829c4 sb $v0, 0xc5($a0)
+800829c8 lbu $v0, 0xc6($a1)
+800829cc addiu $v1, $a1, 0xcc
+800829d0 sb $v0, 0xc6($a0)
+800829d4 lw $v0, 0xc8($a1)
+800829d8 addiu $t0, $zero, -1
+800829dc sw $v0, 0xc8($a0)
+800829e0 lw $v0, ($v1)
+800829e4 addiu $v1, $v1, 4
+800829e8 addiu $a2, $a2, -1
+800829ec sw $v0, ($a3)
+800829f0 bne $a2, $t0, 0x800829e0
+800829f4 addiu $a3, $a3, 4
+800829f8 lw $v0, 0xe4($a1)
+800829fc nop 
+80082a00 sw $v0, 0xe4($a0)
+80082a04 lw $v0, 0xe8($a1)
+80082a08 nop 
+80082a0c sw $v0, 0xe8($a0)
+80082a10 lw $v0, 0xec($a1)
+80082a14 nop 
+80082a18 sw $v0, 0xec($a0)
+80082a1c jr $ra
+80082a20 move $v0, $a0
+71 __3tun
+800f5d30 move $v0, $a0
+800f5d34 addiu $a1, $zero, 0x1f
+800f5d38 addiu $a2, $zero, -1
+800f5d3c addiu $v1, $zero, 0xf
+800f5d40 addiu $v1, $v1, -1
+800f5d44 bne $v1, $a2, 0x800f5d44
+800f5d48 addiu $v1, $v1, -1
+800f5d4c addiu $a1, $a1, -1
+800f5d50 bne $a1, $a2, 0x800f5d40
+800f5d54 addiu $v1, $zero, 0xf
+800f5d58 addiu $a1, $zero, 0x1f
+800f5d5c addiu $a2, $zero, -1
+800f5d60 addiu $v1, $zero, 0x1f
+800f5d64 addiu $v1, $v1, -1
+800f5d68 bne $v1, $a2, 0x800f5d68
+800f5d6c addiu $v1, $v1, -1
+800f5d70 addiu $a1, $a1, -1
+800f5d74 bne $a1, $a2, 0x800f5d64
+800f5d78 addiu $v1, $zero, 0x1f
+800f5d7c addiu $a1, $zero, 0x1f
+800f5d80 addiu $a2, $zero, -1
+800f5d84 addiu $v1, $zero, 0xb
+800f5d88 addiu $v1, $v1, -1
+800f5d8c bne $v1, $a2, 0x800f5d8c
+800f5d90 addiu $v1, $v1, -1
+800f5d94 addiu $v1, $v1, 1
+800f5d98 addiu $a1, $a1, -1
+800f5d9c bne $a1, $a2, 0x800f5d88
+800f5da0 addiu $v1, $zero, 0xb
+800f5da4 jr $ra
+800f5da8 nop 
