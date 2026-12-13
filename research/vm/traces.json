@@ -1,0 +1,133 @@
+[
+  {
+    "stem": "b12x1",
+    "seconds": 0.79,
+    "bytes": 88968,
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+    ],
+    "omf": "f12d490cd153e0d26500450d391910ed4f78b931bbc4f03a0592b58c7698bbad",
+    "passes": 2,
+    "replay": [
+      {
+        "source": "b12x1.c",
+        "index": 0,
+        "public_hint": "step_",
+        "names": 112,
+        "rough_sorts": 2,
+        "rough_correct": 2,
+        "order_ok": true,
+        "frame": 56,
+        "observed_frame": 56,
+        "homes": 25,
+        "errors": 0
+      },
+      {
+        "source": "b12x1.c",
+        "index": 1,
+        "public_hint": "pending_",
+        "names": 2,
+        "rough_sorts": 2,
+        "rough_correct": 2,
+        "order_ok": true,
+        "frame": 0,
+        "observed_frame": 0,
+        "homes": 0,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "stem": "d12x1",
+    "seconds": 0.87,
+    "bytes": 600378,
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-of+",
+      "-fpi",
+      "-od"
+    ],
+    "omf": "54fb6fe3c8292f0dcfb1f0f469b3ee52eea5148a1307989092db9b1d3b31c1d2",
+    "passes": 72,
+    "predict_error": "ValueError('zip() argument 2 is longer than argument 1')"
+  },
+  {
+    "stem": "d32x1",
+    "seconds": 1.14,
+    "bytes": 3194248,
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-of+",
+      "-fpi",
+      "-od"
+    ],
+    "omf": "9e4e39e8298d42411510b5bcc6caecd3634d1073154118cd78846310856e793b",
+    "passes": 172,
+    "predict_error": "ValueError('zip() argument 2 is longer than argument 1')"
+  },
+  {
+    "stem": "b253x5",
+    "seconds": 12.85,
+    "bytes": 6878024,
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+    ],
+    "omf": "82d5f0e72664b339e2b7ac377c5fcd2f6af65d84c934a6e1a1e82c9fc84f6b8a",
+    "passes": 2,
+    "replay": [
+      {
+        "source": "b253x5.c",
+        "index": 0,
+        "public_hint": "step_",
+        "names": 8867,
+        "rough_sorts": 2,
+        "rough_correct": 2,
+        "order_ok": true,
+        "frame": 5068,
+        "observed_frame": 5068,
+        "homes": 2530,
+        "errors": 0
+      },
+      {
+        "source": "b253x5.c",
+        "index": 1,
+        "public_hint": "pending_",
+        "names": 2,
+        "rough_sorts": 2,
+        "rough_correct": 2,
+        "order_ok": true,
+        "frame": 0,
+        "observed_frame": 0,
+        "homes": 0,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "stem": "d253x5",
+    "trace_error": "TimeoutError('compiler trace')",
+    "seconds": 91.22
+  }
+]

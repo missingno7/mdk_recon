@@ -127,3 +127,9 @@ must be recorded here with justification and review.
   4. astra xhigh, then max or persistent, only for a residue proven to need reasoning, after rungs 0-1 failed.
   Mechanical text work (renames, manifest prep) goes to luna. No second pass while a known proof blocker
   applies. Measured per rung in research/efficiency/lanes.csv; the ladder is revised from data.
+- 2026-12-13 D23 (supervisor; Q9): new profile `base-d2` = base flags with trailing `-d2`
+  (`-zq -bt=nt -mf -5r -s -oaxt -of+ -fpi -d2`), mapped in tu_profiles for `src/main/tr_alcmd.c` only. Evidence
+  (research/vm/REPORT.md, profile_probe.py): on the untouched vm01a source it gives 9 STRICT / 7 RN / 10 DIFF vs
+  1 / 2 / 23 for the experimental `debug` profile and 0 STRICT for base. It reproduces 112 normalised interpreter
+  entry instructions and 12/12 modelled handler shapes. An explicit `-od` cannot be told apart (identical code); no
+  claim about historical intent or shipped debug records. Other TUs stay base until a one-axis probe shows otherwise.

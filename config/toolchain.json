@@ -1,5 +1,5 @@
 {
- "note": "D4 reproduction profile for framed C. tu_profiles maps src/dir/file.c to a named profile. debug is experimental.",
+ "note": "D4 reproduction profile for framed C. tu_profiles maps src/dir/file.c to a named profile. debug is experimental. base-d2: D23 (tr_alcmd.c).",
  "default": "base",
  "installs": {
   "wc106": {
@@ -95,6 +95,21 @@
     "-fpi"
    ]
   },
+  "base-d2": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi",
+    "-d2"
+   ]
+  },
   "debug": {
    "install": "wc110",
    "tool": "wcc386",
@@ -154,5 +169,7 @@
    ]
   }
  },
- "tu_profiles": {}
+ "tu_profiles": {
+  "src/main/tr_alcmd.c": "base-d2"
+ }
 }

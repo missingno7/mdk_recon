@@ -1,0 +1,2840 @@
+[
+  {
+    "profile": "retail",
+    "span": 103868,
+    "frame": 2300,
+    "spill": 112,
+    "inc_homes": [
+      168,
+      116
+    ],
+    "table": 388,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x8fc",
+      "mov dword ptr [ebp - 0x70], eax"
+    ],
+    "eax_stores": [
+      112,
+      168,
+      168,
+      44,
+      40,
+      176,
+      240
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xb0], 0xff",
+      "jne 0x440cf4",
+      "jmp 0x45a16d",
+      "mov eax, dword ptr [ebp - 0x74]",
+      "inc dword ptr [ebp - 0x74]",
+      "cmp dword ptr [ebp - 0x74], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5
+  },
+  {
+    "profile": "base",
+    "span": 4408,
+    "frame": 108,
+    "spill": 28,
+    "inc_homes": [],
+    "table": -1012,
+    "slots": 253,
+    "fetch": false,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x6c",
+      "mov dword ptr [ebp - 0x1c], eax"
+    ],
+    "eax_stores": [
+      28,
+      24
+    ],
+    "pre_instructions": 68,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp eax, 0xff",
+      "je 0x1bde",
+      "inc esi",
+      "cmp esi, 0x3e8",
+      "jg 0xbc1",
+      "lea edx, [eax - 1]"
+    ],
+    "case9_loads": 2,
+    "case211_loads": 1,
+    "shapes": [
+      6,
+      15,
+      75,
+      125
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 276,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "unknown-reference": 3,
+        "instructions": 6,
+        "flow": 262,
+        "ambiguous": 7,
+        "unpaired": 3189
+      },
+      "same_shape": 0,
+      "extra_or_ambiguous": 5
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+    ],
+    "text_sha256": "6b555b2ca56c5a11155864af96e2926d69f4b002d8a1ecff556769415d150761",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        88
+      ],
+      "command_objects_": [
+        "DIFF",
+        520
+      ],
+      "command_object_": [
+        "DIFF",
+        712
+      ],
+      "get_var_ptr_": [
+        "DIFF",
+        156
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        108
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        116
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        1048
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        36
+      ],
+      "plan_move_": [
+        "DIFF",
+        504
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        740
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1128
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        1720
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3136
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        60
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1008
+      ],
+      "run_hit_script_": [
+        "DIFF",
+        208
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        96
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        88
+      ],
+      "find_connector_": [
+        "DIFF",
+        124
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        252
+      ],
+      "gen_alien_": [
+        "DIFF",
+        272
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        416
+      ],
+      "special_130_": [
+        "DIFF",
+        884
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        188
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        124
+      ],
+      "local_to_world_": [
+        "DIFF",
+        85
+      ]
+    }
+  },
+  {
+    "profile": "base1",
+    "span": 4408,
+    "frame": 108,
+    "spill": 28,
+    "inc_homes": [],
+    "table": -1012,
+    "slots": 253,
+    "fetch": false,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x6c",
+      "mov dword ptr [ebp - 0x1c], eax"
+    ],
+    "eax_stores": [
+      28,
+      24
+    ],
+    "pre_instructions": 68,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp eax, 0xff",
+      "je 0x1bde",
+      "inc esi",
+      "cmp esi, 0x3e8",
+      "jg 0xbc1",
+      "lea edx, [eax - 1]"
+    ],
+    "case9_loads": 2,
+    "case211_loads": 1,
+    "shapes": [
+      6,
+      15,
+      75,
+      125
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 276,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "unknown-reference": 3,
+        "instructions": 6,
+        "flow": 262,
+        "ambiguous": 7,
+        "unpaired": 3189
+      },
+      "same_shape": 0,
+      "extra_or_ambiguous": 5
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi",
+      "-d1"
+    ],
+    "text_sha256": "5ecbb81a34323238d747e4d6ef130991cb498b415f0a7d2343d2264f1836f3b8",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        88
+      ],
+      "command_objects_": [
+        "DIFF",
+        520
+      ],
+      "command_object_": [
+        "DIFF",
+        712
+      ],
+      "get_var_ptr_": [
+        "DIFF",
+        156
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        108
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        116
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        1048
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        36
+      ],
+      "plan_move_": [
+        "DIFF",
+        504
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        740
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1128
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        1720
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3136
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        60
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1000
+      ],
+      "run_hit_script_": [
+        "DIFF",
+        208
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        96
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        88
+      ],
+      "find_connector_": [
+        "DIFF",
+        124
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        252
+      ],
+      "gen_alien_": [
+        "DIFF",
+        272
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        416
+      ],
+      "special_130_": [
+        "DIFF",
+        884
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        188
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        124
+      ],
+      "local_to_world_": [
+        "DIFF",
+        85
+      ]
+    }
+  },
+  {
+    "profile": "base2",
+    "span": 5952,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 424,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa12",
+      "jmp 0x1ff0",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      11,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi",
+      "-d2"
+    ],
+    "text_sha256": "7907edd03c7697e85e2b4575e206fd3e343e6253479a6674b47f38ad1e21b199",
+    "peers": {
+      "gosub_error_": [
+        "RELOC_NORMALIZED",
+        132
+      ],
+      "command_objects_": [
+        "RELOC_NORMALIZED",
+        588
+      ],
+      "command_object_": [
+        "DIFF",
+        884
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "RELOC_NORMALIZED",
+        168
+      ],
+      "arena_find_animation_": [
+        "STRICT",
+        172
+      ],
+      "resolve_anim_ref_": [
+        "STRICT",
+        64
+      ],
+      "alien_cyl_bsp_coll_": [
+        "STRICT",
+        88
+      ],
+      "plan_move_": [
+        "DIFF",
+        600
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        936
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1696
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2132
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3536
+      ],
+      "blow_off_parts_if_detail_": [
+        "STRICT",
+        120
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1168
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        124
+      ],
+      "enemy_max_instance_": [
+        "STRICT",
+        132
+      ],
+      "find_connector_": [
+        "STRICT",
+        288
+      ],
+      "gen_blit_alien_": [
+        "RELOC_NORMALIZED",
+        324
+      ],
+      "gen_alien_": [
+        "STRICT",
+        372
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        480
+      ],
+      "special_130_": [
+        "DIFF",
+        1132
+      ],
+      "sub_45d594_": [
+        "STRICT",
+        320
+      ],
+      "solve_quadratic_": [
+        "RELOC_NORMALIZED",
+        156
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "base2od",
+    "span": 5952,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 424,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa12",
+      "jmp 0x1ff0",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      11,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi",
+      "-d2",
+      "-od"
+    ],
+    "text_sha256": "7907edd03c7697e85e2b4575e206fd3e343e6253479a6674b47f38ad1e21b199",
+    "peers": {
+      "gosub_error_": [
+        "RELOC_NORMALIZED",
+        132
+      ],
+      "command_objects_": [
+        "RELOC_NORMALIZED",
+        588
+      ],
+      "command_object_": [
+        "DIFF",
+        884
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "RELOC_NORMALIZED",
+        168
+      ],
+      "arena_find_animation_": [
+        "STRICT",
+        172
+      ],
+      "resolve_anim_ref_": [
+        "STRICT",
+        64
+      ],
+      "alien_cyl_bsp_coll_": [
+        "STRICT",
+        88
+      ],
+      "plan_move_": [
+        "DIFF",
+        600
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        936
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1696
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2132
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3536
+      ],
+      "blow_off_parts_if_detail_": [
+        "STRICT",
+        120
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1168
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        124
+      ],
+      "enemy_max_instance_": [
+        "STRICT",
+        132
+      ],
+      "find_connector_": [
+        "STRICT",
+        288
+      ],
+      "gen_blit_alien_": [
+        "RELOC_NORMALIZED",
+        324
+      ],
+      "gen_alien_": [
+        "STRICT",
+        372
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        480
+      ],
+      "special_130_": [
+        "DIFF",
+        1132
+      ],
+      "sub_45d594_": [
+        "STRICT",
+        320
+      ],
+      "solve_quadratic_": [
+        "RELOC_NORMALIZED",
+        156
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "time2",
+    "span": 5952,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 424,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa12",
+      "jmp 0x1ff0",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      11,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-ot",
+      "-of+",
+      "-fpi",
+      "-d2"
+    ],
+    "text_sha256": "7907edd03c7697e85e2b4575e206fd3e343e6253479a6674b47f38ad1e21b199",
+    "peers": {
+      "gosub_error_": [
+        "RELOC_NORMALIZED",
+        132
+      ],
+      "command_objects_": [
+        "RELOC_NORMALIZED",
+        588
+      ],
+      "command_object_": [
+        "DIFF",
+        884
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "RELOC_NORMALIZED",
+        168
+      ],
+      "arena_find_animation_": [
+        "STRICT",
+        172
+      ],
+      "resolve_anim_ref_": [
+        "STRICT",
+        64
+      ],
+      "alien_cyl_bsp_coll_": [
+        "STRICT",
+        88
+      ],
+      "plan_move_": [
+        "DIFF",
+        600
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        936
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1696
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2132
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3536
+      ],
+      "blow_off_parts_if_detail_": [
+        "STRICT",
+        120
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1168
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        124
+      ],
+      "enemy_max_instance_": [
+        "STRICT",
+        132
+      ],
+      "find_connector_": [
+        "STRICT",
+        288
+      ],
+      "gen_blit_alien_": [
+        "RELOC_NORMALIZED",
+        324
+      ],
+      "gen_alien_": [
+        "STRICT",
+        372
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        480
+      ],
+      "special_130_": [
+        "DIFF",
+        1132
+      ],
+      "sub_45d594_": [
+        "STRICT",
+        320
+      ],
+      "solve_quadratic_": [
+        "RELOC_NORMALIZED",
+        156
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "timeod",
+    "span": 5944,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 416,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 107,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "je 0x1fce",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8",
+      "jle 0xe44",
+      "mov eax, dword ptr [ebp - 0xb0]"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      11,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 280,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "unknown-reference": 3,
+        "instructions": 17,
+        "flow": 255,
+        "ambiguous": 3,
+        "unpaired": 3189
+      },
+      "same_shape": 18,
+      "extra_or_ambiguous": 5
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-ot",
+      "-of+",
+      "-fpi",
+      "-od"
+    ],
+    "text_sha256": "d7037753639579576280640229011af39689f9420677d57bc8972127178b3978",
+    "peers": {
+      "gosub_error_": [
+        "RELOC_NORMALIZED",
+        132
+      ],
+      "command_objects_": [
+        "DIFF",
+        568
+      ],
+      "command_object_": [
+        "DIFF",
+        884
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "STRICT",
+        168
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        168
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        64
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        84
+      ],
+      "plan_move_": [
+        "DIFF",
+        580
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        916
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1696
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2132
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3524
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        116
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1148
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        120
+      ],
+      "enemy_max_instance_": [
+        "STRICT",
+        132
+      ],
+      "find_connector_": [
+        "STRICT",
+        288
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        304
+      ],
+      "gen_alien_": [
+        "STRICT",
+        372
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        460
+      ],
+      "special_130_": [
+        "DIFF",
+        1124
+      ],
+      "sub_45d594_": [
+        "STRICT",
+        320
+      ],
+      "solve_quadratic_": [
+        "RELOC_NORMALIZED",
+        156
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "time1od",
+    "span": 5944,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 416,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 107,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "je 0x1fce",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8",
+      "jle 0xe44",
+      "mov eax, dword ptr [ebp - 0xb0]"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      11,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 280,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "unknown-reference": 3,
+        "instructions": 17,
+        "flow": 255,
+        "ambiguous": 3,
+        "unpaired": 3189
+      },
+      "same_shape": 18,
+      "extra_or_ambiguous": 5
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-ot",
+      "-of+",
+      "-fpi",
+      "-d1",
+      "-od"
+    ],
+    "text_sha256": "d7037753639579576280640229011af39689f9420677d57bc8972127178b3978",
+    "peers": {
+      "gosub_error_": [
+        "RELOC_NORMALIZED",
+        132
+      ],
+      "command_objects_": [
+        "DIFF",
+        568
+      ],
+      "command_object_": [
+        "DIFF",
+        884
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "STRICT",
+        168
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        168
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        64
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        84
+      ],
+      "plan_move_": [
+        "DIFF",
+        580
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        916
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1696
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2132
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3524
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        116
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1148
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        120
+      ],
+      "enemy_max_instance_": [
+        "STRICT",
+        132
+      ],
+      "find_connector_": [
+        "STRICT",
+        288
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        304
+      ],
+      "gen_alien_": [
+        "STRICT",
+        372
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        460
+      ],
+      "special_130_": [
+        "DIFF",
+        1124
+      ],
+      "sub_45d594_": [
+        "STRICT",
+        320
+      ],
+      "solve_quadratic_": [
+        "RELOC_NORMALIZED",
+        156
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "max2",
+    "span": 5948,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 421,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa09",
+      "jmp 0x1fe4",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-ox",
+      "-of+",
+      "-fpi",
+      "-d2"
+    ],
+    "text_sha256": "0932a1d04509ae12c38a9450284178df4d99febe96f08d2df0f4b61b3806ed5c",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        131
+      ],
+      "command_objects_": [
+        "DIFF",
+        587
+      ],
+      "command_object_": [
+        "DIFF",
+        879
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        166
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        171
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        65
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        86
+      ],
+      "plan_move_": [
+        "DIFF",
+        597
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        933
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1694
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2130
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3532
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        119
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1163
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        122
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        132
+      ],
+      "find_connector_": [
+        "DIFF",
+        285
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        324
+      ],
+      "gen_alien_": [
+        "DIFF",
+        373
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        477
+      ],
+      "special_130_": [
+        "DIFF",
+        1127
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        307
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        153
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "d2",
+    "span": 5948,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 421,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa09",
+      "jmp 0x1fe4",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-d2",
+      "-of+",
+      "-fpi"
+    ],
+    "text_sha256": "0932a1d04509ae12c38a9450284178df4d99febe96f08d2df0f4b61b3806ed5c",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        131
+      ],
+      "command_objects_": [
+        "DIFF",
+        587
+      ],
+      "command_object_": [
+        "DIFF",
+        879
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        166
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        171
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        65
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        86
+      ],
+      "plan_move_": [
+        "DIFF",
+        597
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        933
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1694
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2130
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3532
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        119
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1163
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        122
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        132
+      ],
+      "find_connector_": [
+        "DIFF",
+        285
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        324
+      ],
+      "gen_alien_": [
+        "DIFF",
+        373
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        477
+      ],
+      "special_130_": [
+        "DIFF",
+        1127
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        307
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        153
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "d1",
+    "traversal_error": "edge outside public at 5e4",
+    "table": -1012,
+    "first": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x6c",
+      "push eax",
+      "mov edi, 0",
+      "mov esi, 0",
+      "movsd dword ptr es:[edi], dword ptr [esi]",
+      "movsd dword ptr es:[edi], dword ptr [esi]",
+      "movsd dword ptr es:[edi], dword ptr [esi]"
+    ],
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-d1",
+      "-of+",
+      "-fpi"
+    ],
+    "text_sha256": "6f9103e17f5c9af88c640314c32118b945027535ba35f903e4854b83f6a996cf",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        86
+      ],
+      "command_objects_": [
+        "DIFF",
+        472
+      ],
+      "command_object_": [
+        "DIFF",
+        634
+      ],
+      "get_var_ptr_": [
+        "DIFF",
+        130
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        97
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        99
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        1042
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        34
+      ],
+      "plan_move_": [
+        "DIFF",
+        499
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        772
+      ],
+      "homeinxy_": [
+        "DIFF",
+        940
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        1556
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3042
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        49
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        913
+      ],
+      "run_hit_script_": [
+        "DIFF",
+        198
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        92
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        69
+      ],
+      "find_connector_": [
+        "DIFF",
+        118
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        206
+      ],
+      "gen_alien_": [
+        "DIFF",
+        249
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        364
+      ],
+      "special_130_": [
+        "DIFF",
+        843
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        177
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        123
+      ],
+      "local_to_world_": [
+        "DIFF",
+        84
+      ]
+    }
+  },
+  {
+    "profile": "d2base",
+    "span": 4388,
+    "frame": 112,
+    "spill": 24,
+    "inc_homes": [],
+    "table": -1012,
+    "slots": 253,
+    "fetch": false,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x70",
+      "mov dword ptr [ebp - 0x18], eax"
+    ],
+    "eax_stores": [
+      24,
+      28,
+      32
+    ],
+    "pre_instructions": 90,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp eax, 0xff",
+      "je 0x1b72",
+      "inc esi",
+      "cmp esi, 0x3e8",
+      "jle 0xb7c",
+      "sub ecx, dword ptr [0]"
+    ],
+    "case9_loads": 2,
+    "case211_loads": 1,
+    "shapes": [
+      6,
+      15,
+      75,
+      125
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 278,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "flow": 262,
+        "instructions": 9,
+        "ambiguous": 6,
+        "unknown-reference": 1,
+        "unpaired": 3189
+      },
+      "same_shape": 0,
+      "extra_or_ambiguous": 6
+    },
+    "flags": [
+      "-d2",
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+    ],
+    "text_sha256": "be09facc2086554d5edc64a6873f35f22b463675d627056f047626657d8ce3bd",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        88
+      ],
+      "command_objects_": [
+        "DIFF",
+        504
+      ],
+      "command_object_": [
+        "DIFF",
+        684
+      ],
+      "get_var_ptr_": [
+        "DIFF",
+        144
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        100
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        96
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        1044
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        40
+      ],
+      "plan_move_": [
+        "DIFF",
+        524
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        776
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1244
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        1616
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3056
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        52
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        960
+      ],
+      "run_hit_script_": [
+        "DIFF",
+        208
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        92
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        72
+      ],
+      "find_connector_": [
+        "DIFF",
+        124
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        232
+      ],
+      "gen_alien_": [
+        "DIFF",
+        248
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        376
+      ],
+      "special_130_": [
+        "DIFF",
+        864
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        180
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        120
+      ],
+      "local_to_world_": [
+        "DIFF",
+        85
+      ]
+    }
+  },
+  {
+    "profile": "d2last",
+    "span": 5948,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 421,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa09",
+      "jmp 0x1fe4",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-of+",
+      "-fpi",
+      "-od",
+      "-d2"
+    ],
+    "text_sha256": "0932a1d04509ae12c38a9450284178df4d99febe96f08d2df0f4b61b3806ed5c",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        131
+      ],
+      "command_objects_": [
+        "DIFF",
+        587
+      ],
+      "command_object_": [
+        "DIFF",
+        879
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        166
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        171
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        65
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        86
+      ],
+      "plan_move_": [
+        "DIFF",
+        597
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        933
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1694
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2130
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3532
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        119
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1163
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        122
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        132
+      ],
+      "find_connector_": [
+        "DIFF",
+        285
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        324
+      ],
+      "gen_alien_": [
+        "DIFF",
+        373
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        477
+      ],
+      "special_130_": [
+        "DIFF",
+        1127
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        307
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        153
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "od",
+    "span": 5940,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 415,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 107,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "je 0x1fc2",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8",
+      "jle 0xe38",
+      "mov eax, dword ptr [ebp - 0xb0]"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 280,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "unknown-reference": 3,
+        "instructions": 17,
+        "flow": 255,
+        "ambiguous": 3,
+        "unpaired": 3189
+      },
+      "same_shape": 18,
+      "extra_or_ambiguous": 5
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-of+",
+      "-fpi",
+      "-od"
+    ],
+    "text_sha256": "e0f807a958469107c8ec6810554196fed4f6bd552d612b39e4371a7f383fca2a",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        131
+      ],
+      "command_objects_": [
+        "DIFF",
+        568
+      ],
+      "command_object_": [
+        "DIFF",
+        879
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        166
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        166
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        63
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        84
+      ],
+      "plan_move_": [
+        "DIFF",
+        578
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        915
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1694
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2130
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3519
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        113
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1143
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        118
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        132
+      ],
+      "find_connector_": [
+        "DIFF",
+        285
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        306
+      ],
+      "gen_alien_": [
+        "DIFF",
+        373
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        459
+      ],
+      "special_130_": [
+        "DIFF",
+        1121
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        307
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        153
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "od1",
+    "span": 5940,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 415,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 107,
+    "pre_shape": false,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "je 0x1fc2",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8",
+      "jle 0xe38",
+      "mov eax, dword ptr [ebp - 0xb0]"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 280,
+      "matched": 0,
+      "unmatched": 3467,
+      "reasons": {
+        "unknown-reference": 3,
+        "instructions": 17,
+        "flow": 255,
+        "ambiguous": 3,
+        "unpaired": 3189
+      },
+      "same_shape": 18,
+      "extra_or_ambiguous": 5
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-d1",
+      "-of+",
+      "-fpi",
+      "-od"
+    ],
+    "text_sha256": "e0f807a958469107c8ec6810554196fed4f6bd552d612b39e4371a7f383fca2a",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        131
+      ],
+      "command_objects_": [
+        "DIFF",
+        568
+      ],
+      "command_object_": [
+        "DIFF",
+        879
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        166
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        166
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        63
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        84
+      ],
+      "plan_move_": [
+        "DIFF",
+        578
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        915
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1694
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2130
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3519
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        113
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1143
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        118
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        132
+      ],
+      "find_connector_": [
+        "DIFF",
+        285
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        306
+      ],
+      "gen_alien_": [
+        "DIFF",
+        373
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        459
+      ],
+      "special_130_": [
+        "DIFF",
+        1121
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        307
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        153
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  },
+  {
+    "profile": "debug",
+    "span": 5948,
+    "frame": 316,
+    "spill": 188,
+    "inc_homes": [
+      176,
+      24
+    ],
+    "table": 421,
+    "slots": 253,
+    "fetch": true,
+    "prologue": [
+      "push ebp",
+      "mov ebp, esp",
+      "push ebx",
+      "push ecx",
+      "push edx",
+      "push esi",
+      "push edi",
+      "sub esp, 0x13c",
+      "mov dword ptr [ebp - 0xbc], eax"
+    ],
+    "eax_stores": [
+      188,
+      176,
+      176,
+      40,
+      36,
+      172,
+      236
+    ],
+    "pre_instructions": 112,
+    "pre_shape": true,
+    "sentinel": [
+      "cmp dword ptr [ebp - 0xac], 0xff",
+      "jne 0xa09",
+      "jmp 0x1fe4",
+      "mov eax, dword ptr [ebp - 0x18]",
+      "inc dword ptr [ebp - 0x18]",
+      "cmp dword ptr [ebp - 0x18], 0x3e8"
+    ],
+    "case9_loads": 4,
+    "case211_loads": 5,
+    "shapes": [
+      1,
+      6,
+      9,
+      15,
+      75,
+      125,
+      211,
+      50,
+      51,
+      52,
+      53
+    ],
+    "blockdiff": {
+      "diagnostic_only": true,
+      "oracle_blocks": 3467,
+      "candidate_blocks": 282,
+      "matched": 1,
+      "unmatched": 3466,
+      "reasons": {
+        "unknown-reference": 5,
+        "instructions": 20,
+        "flow": 254,
+        "matched": 1,
+        "unpaired": 3185,
+        "ambiguous": 2
+      },
+      "same_shape": 25,
+      "extra_or_ambiguous": 2
+    },
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-d2",
+      "-of+",
+      "-fpi",
+      "-od"
+    ],
+    "text_sha256": "0932a1d04509ae12c38a9450284178df4d99febe96f08d2df0f4b61b3806ed5c",
+    "peers": {
+      "gosub_error_": [
+        "DIFF",
+        131
+      ],
+      "command_objects_": [
+        "DIFF",
+        587
+      ],
+      "command_object_": [
+        "DIFF",
+        879
+      ],
+      "get_var_ptr_": [
+        "RELOC_NORMALIZED",
+        240
+      ],
+      "get_flag_ptr_": [
+        "DIFF",
+        166
+      ],
+      "arena_find_animation_": [
+        "DIFF",
+        171
+      ],
+      "resolve_anim_ref_": [
+        "DIFF",
+        65
+      ],
+      "alien_cyl_bsp_coll_": [
+        "DIFF",
+        86
+      ],
+      "plan_move_": [
+        "DIFF",
+        597
+      ],
+      "move_home_stuck_fix_": [
+        "DIFF",
+        933
+      ],
+      "homeinxy_": [
+        "DIFF",
+        1694
+      ],
+      "homeinxyz_": [
+        "DIFF",
+        2130
+      ],
+      "toper_alien_": [
+        "DIFF",
+        3532
+      ],
+      "blow_off_parts_if_detail_": [
+        "DIFF",
+        119
+      ],
+      "ALIEN_BlowPartOff_": [
+        "DIFF",
+        1163
+      ],
+      "run_hit_script_": [
+        "RELOC_NORMALIZED",
+        232
+      ],
+      "find_named_enemy_": [
+        "DIFF",
+        122
+      ],
+      "enemy_max_instance_": [
+        "DIFF",
+        132
+      ],
+      "find_connector_": [
+        "DIFF",
+        285
+      ],
+      "gen_blit_alien_": [
+        "DIFF",
+        324
+      ],
+      "gen_alien_": [
+        "DIFF",
+        373
+      ],
+      "Alien_CheckTouchDamage_": [
+        "DIFF",
+        477
+      ],
+      "special_130_": [
+        "DIFF",
+        1127
+      ],
+      "sub_45d594_": [
+        "DIFF",
+        307
+      ],
+      "solve_quadratic_": [
+        "DIFF",
+        153
+      ],
+      "local_to_world_": [
+        "STRICT",
+        135
+      ]
+    }
+  }
+]

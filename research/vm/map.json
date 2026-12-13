@@ -1,0 +1,107 @@
+{
+  "va": "00440bc8",
+  "extent": 103868,
+  "blocks": 3467,
+  "code": 102735,
+  "instructions": 23185,
+  "string_skips": 55,
+  "private": 102165,
+  "frame_offsets": 380,
+  "frame_refs": 10853,
+  "gaps": [
+    "004426cb",
+    "00452136",
+    "00452137",
+    "00452138",
+    "00452139",
+    "0045213a",
+    "004538d9",
+    "004538da",
+    "004538db",
+    "00453d57",
+    "00453d58",
+    "00453d59",
+    "00453d5a",
+    "00453d5b",
+    "0045a181",
+    "0045a182",
+    "0045a183"
+  ],
+  "dispatch": {
+    "00440d4c": 253,
+    "004426cc": 4,
+    "00448d0c": 4,
+    "004538dc": 6,
+    "00453a64": 6,
+    "00453d5c": 6
+  },
+  "classes": {
+    "bit": {
+      "slots": 9,
+      "unique_code": 579
+    },
+    "call": {
+      "slots": 27,
+      "unique_code": 3486
+    },
+    "compare-state": {
+      "slots": 20,
+      "unique_code": 17958
+    },
+    "compound": {
+      "slots": 21,
+      "unique_code": 8834
+    },
+    "default": {
+      "slots": 3,
+      "unique_code": 113
+    },
+    "field": {
+      "slots": 43,
+      "unique_code": 3822
+    },
+    "nested": {
+      "slots": 3,
+      "unique_code": 2403
+    },
+    "state": {
+      "slots": 7,
+      "unique_code": 4391
+    },
+    "string": {
+      "slots": 42,
+      "unique_code": 12610
+    },
+    "test-state": {
+      "slots": 54,
+      "unique_code": 44570
+    },
+    "var-or-float": {
+      "slots": 21,
+      "unique_code": 3208
+    },
+    "variable": {
+      "slots": 3,
+      "unique_code": 304
+    }
+  },
+  "templates": {
+    "get": {
+      "n": 75,
+      "bytes": 11700
+    },
+    "set": {
+      "n": 81,
+      "bytes": 28836
+    },
+    "else": {
+      "n": 73,
+      "bytes": 12702
+    }
+  },
+  "exits": {
+    "0045a168": 158,
+    "0045a177": 8,
+    "0045a168 0045a177": 87
+  }
+}

@@ -1,0 +1,254 @@
+case,target_va,size,idiom_class,likely_source_construct,semantic_hint,evidence,shared_default,nested_tables,exits,get_state,set_state,else_state,string_skips,cursor_inc,cursor_plus4
+1,00443fac,20,field,inline field or global operation,commit cursor to cmdptr,stores mov+108,0,,0045a168,0,0,0,0,0,0
+2,0044116c,556,compound,multiple calls and inline operations,configure and play path,0043c0f8 Mac tpath_get_point/high | 0043c794 Mac tpath_play/high | stores mov+ec or+149 and+149 or+14b and+14b mov+e8 fstp+f0 fstp+f4 fstp+f8 fstp+fc mov+e6,0,,0045a168,0,0,0,0,3,4
+3,004418ab,168,call,decode arguments and call,resolve animation and clear flags bit 3,00440b88 Mac anim_resolve/high | stores mov+114 mov+e4 mov+dc mov+118 and+148,0,,0045a168,0,0,0,0,0,1
+4,00441a84,700,string,name and state decode for give_order,give order with position and direction,00417450 Mac DISTANCE/high | 0045da40 Mac dir_to_obj/high | 00440288 Mac sincosd/high | 00440384 Mac give_order/high,0,,0045a168,1,0,0,1,3,7
+5,00441d9c,67,field,inline field or global operation,conditional float update at 57391c,"PC jb 0x441dd2, jmp 0x441dda, mov eax, dword ptr [ebp - 0x60], mov dword ptr [0x57391c], eax",0,,0045a168,0,0,0,0,0,1
+6,0044220c,15,field,inline field or global operation,set command 6,stores mov+11e,0,,0045a168,0,0,0,0,0,0
+7,0045a0f7,113,default,unknown opcode diagnostic,unknown opcode,00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | stores mov+108 mov+248 mov+26c | PC strings %s %s Unknown command opcode %d %lx,1,,0045a177,0,0,0,0,0,0
+8,00442f43,150,field,inline field or global operation,read signed angle and wrap,stores fstp+4c,0,,0045a168,0,0,0,0,0,0
+9,0044786a,54,field,inline field or global operation,"clear script, depth and timer then return",stores mov+108 mov+248 mov+26c,0,,0045a177,0,0,0,0,0,0
+10,004478a0,1018,test-state,decode state then predicate and state/else expansion,string test,0043a040 Mac strmatch/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,1,2,3
+11,0044222a,28,field,inline field or global operation,rank byte,stores mov+11a,0,,0045a168,0,0,0,0,1,0
+12,004433ee,571,state,select or force state then expand state change,random state jump,00402b24 Mac rndint/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,1,2
+13,00444064,729,test-state,decode state then predicate and state/else expansion,global test and clear 57eac0,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+14,00446ef2,794,test-state,decode state then predicate and state/else expansion,visibility test,004605d0 Mac damp_visible/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+15,0044221b,15,field,inline field or global operation,set command 15,stores mov+11e,0,,0045a168,0,0,0,0,0,0
+16,00442262,92,call,decode arguments and call,destroy alien,0043d6d4 Mac destroy_alien1/high | stores mov+8 mov+2a2 mov+21f,0,,0045a168 0045a177,0,0,0,0,0,0
+17,00445884,731,test-state,decode state then predicate and state/else expansion,animation test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+18,00446234,822,test-state,decode state then predicate and state/else expansion,per-depth timer test,00440300 Mac gosub_error/high | stores mov+26c mov+108 mov+24c mov+25c inc+248 dec+248 add+26c,0,,0045a168 0045a177,1,1,1,0,1,4
+19,00441a4a,17,field,inline field or global operation,animation pause sentinel ff00,stores mov+118,0,,0045a168,0,0,0,0,0,0
+20,00441448,18,field,inline field or global operation,clear path,stores mov+ec,0,,0045a168,0,0,0,0,0,0
+21,00441477,84,call,decode arguments and call,path pause with -2 index substitution,004797c0 capsule __CHP | stores mov+e6,0,,0045a168,0,0,0,0,0,1
+22,00444ba1,740,test-state,decode state then predicate and state/else expansion,hit test and clear,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248 mov+21e,0,,0045a168 0045a177,1,1,1,0,1,3
+23,00442ef2,81,field,inline field or global operation,flag and tilt control,stores or+148 mov+302 and+148 mov+54,0,,0045a168,0,0,0,0,1,0
+24,0044230f,105,string,length-prefixed name then operation,sound frame minus one and sound name,stores mov+144 dec+144 mov+140,0,,0045a168,0,0,0,1,1,0
+25,004423bd,69,string,length-prefixed name then operation,death sound string,stores mov+154,0,,0045a168,0,0,0,1,0,0
+26,00442378,69,string,length-prefixed name then operation,hit sound string,stores mov+150,0,,0045a168,0,0,0,1,0,0
+27,0044433d,709,test-state,decode state then predicate and state/else expansion,test global 573aec,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+28,00441793,45,call,decode arguments and call,mortar_path,004635b0 Mac mortar_path/high,0,,0045a168,0,0,0,0,0,1
+29,00447c9a,677,string,length-prefixed name then operation,spawn by name,0043a040 Mac strmatch/high | 00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | 0045fd4c Mac get_free_alien/high | 00404374 Mac make_enemy_clone/high | 0043bc20 Mac setup_alien_defaults/high | stores mov+c mov+4 mov+60 mov+11c mov+11e mov+138 mov+146 mov+108 | PC strings CreateChain %s not found,0,,0045a168,0,0,0,1,1,1
+30,0045a0f7,113,default,unknown opcode diagnostic,unknown opcode,00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | stores mov+108 mov+248 mov+26c | PC strings %s %s Unknown command opcode %d %lx,1,,0045a177,0,0,0,0,0,0
+31,00447f3f,234,string,length-prefixed name then operation,named part mask,0043a040 Mac strmatch/high | stores or+2c8 | PC strings ALL,0,,0045a168,0,0,0,1,1,0
+32,00448029,271,string,length-prefixed name then operation,named part mask,0043a040 Mac strmatch/high | stores and+2c8 | PC strings ALL,0,,0045a168,0,0,0,1,1,0
+33,00445f34,768,test-state,decode state then predicate and state/else expansion,path index test,004797c0 capsule __CHP | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,4
+34,00448172,722,test-state,decode state then predicate and state/else expansion,test commander and update command,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248 mov+11e,0,,0045a168 0045a177,1,1,1,0,1,3
+35,00448444,58,bit,mask update,toggle mask 4,stores or+148 and+148,0,,0045a168,0,0,0,0,1,0
+36,0044847e,58,bit,mask update,toggle mask 2,stores or+148 and+148,0,,0045a168,0,0,0,0,1,0
+37,004486fd,712,test-state,decode state then predicate and state/else expansion,test status mask 2,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+38,004497cd,826,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+39,00449e41,170,var-or-float,tag 3 literal or indexed variable,planar push,00440944 Mac get_var_ptr/high | 00440288 Mac sincosd/high | stores fstp+294 fstp+298,0,,0045a168,0,0,0,0,2,1
+40,00449f5a,238,var-or-float,tag 3 literal or indexed variable,change heading,00440944 Mac get_var_ptr/high | stores fstp+4c,0,,0045a168,0,0,0,0,2,1
+41,0044c0d0,118,call,decode arguments and call,sniper_forceout,004645c8 Mac sniper_forceout/high | stores or+149 and+149 or+14a and+14a,0,,0045a168,0,0,0,0,1,0
+42,00444e85,941,test-state,decode state then predicate and state/else expansion,named hit test,0043a040 Mac strmatch/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248 mov+21e | PC strings ANY,0,,0045a168 0045a177,1,1,1,2,1,3
+43,00441ddf,344,compound,multiple calls and inline operations,set movement target,00417450 Mac DISTANCE/high | 0045da40 Mac dir_to_obj/high | 00440288 Mac sincosd/high | 0045a1dc Mac move_home_fix/high | stores fstp+120 fstp+124 fstp+128 mov+11e mov+ec mov+2a0 mov+2a1 mov+2ac fstp+2a8 fstp+2a4 and+14c,0,,0045a168,0,0,0,0,0,2
+44,00444602,712,test-state,decode state then predicate and state/else expansion,test command idle,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+45,0044c146,848,compare-state,decode state then predicate and state/else expansion,3D distance test,00417450 Mac DISTANCE/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+46,0044e7bb,720,test-state,decode state then predicate and state/else expansion,find_hide / gosub_error,0045dbac Mac find_hide/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+47,004468f6,760,test-state,decode state then predicate and state/else expansion,random test,00402b24 Mac rndint/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,4
+48,00446bee,772,test-state,decode state then predicate and state/else expansion,random test,00402b24 Mac rndint/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,4
+49,0044f332,816,test-state,decode state and conditional state change in loop,commander and command change,00440300 Mac gosub_error/high | stores mov+138 mov+11e mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,0,0,2,3
+50,00442ff6,115,var-or-float,tag 3 literal or indexed variable,set max speed,00440944 Mac get_var_ptr/high | stores fstp+38,0,,0045a168,0,0,0,0,2,1
+51,00443069,115,var-or-float,tag 3 literal or indexed variable,set acceleration,00440944 Mac get_var_ptr/high | stores fstp+3c,0,,0045a168,0,0,0,0,2,1
+52,004430dc,115,var-or-float,tag 3 literal or indexed variable,set deceleration,00440944 Mac get_var_ptr/high | stores fstp+40,0,,0045a168,0,0,0,0,2,1
+53,0044314f,115,var-or-float,tag 3 literal or indexed variable,set speed,00440944 Mac get_var_ptr/high | stores fstp+34,0,,0045a168,0,0,0,0,2,1
+54,0044dcc6,887,compare-state,decode state then predicate and state/else expansion,distance comparison,004174ac Mac DISTANCE2/high | 00417450 Mac DISTANCE/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+55,0044337b,115,var-or-float,tag 3 literal or indexed variable,set ground inertia,00440944 Mac get_var_ptr/high | stores fstp+48,0,,0045a168,0,0,0,0,2,1
+56,004422be,81,call,decode arguments and call,destroy alien,0043d6d4 Mac destroy_alien1/high | stores add+8 mov+8,0,,0045a168 0045a177,0,0,0,0,0,0
+57,00447550,794,test-state,decode state then predicate and state/else expansion,visibility test,004605d0 Mac damp_visible/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+58,004431c2,121,var-or-float,tag 3 literal or indexed variable,set frame speed,00440944 Mac get_var_ptr/high | stores fstp+e0,0,,0045a168,0,0,0,0,2,1
+59,00441953,168,call,decode arguments and call,resolve animation and set flags bit 3,00440b88 Mac anim_resolve/high | stores mov+114 mov+e4 mov+dc mov+118 or+148,0,,0045a168,0,0,0,0,0,1
+60,0044a136,175,call,decode arguments and call,face XY target,00440220 Mac atand2pos/high | stores fstp+4c,0,,0045a168,0,0,0,0,0,0
+61,0044a7a3,665,string,length-prefixed name then operation,spawn at object center,0043a040 Mac strmatch/high | 00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | 004608b0 Mac alien_object_center/high | 0045fd4c Mac get_free_alien/high | 00404374 Mac make_enemy_clone/high | 0043bc20 Mac setup_alien_defaults/high | stores mov+c mov+4 mov+60 mov+11e or+148 fstp+4c fstp+13c mov+108 | PC strings Bullet %s not found,0,,0045a168,0,0,0,2,2,1
+62,0044e03d,959,compare-state,decode state then predicate and state/else expansion,angle test,00440220 Mac atand2pos/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+63,00448138,58,bit,mask update,inverse toggle mask 10h,stores and+148 or+148,0,,0045a168,0,0,0,0,1,0
+64,00443fc0,164,var-or-float,tag 3 literal or indexed variable,pause and save resume cursor,00440944 Mac get_var_ptr/high | stores fstp+22c mov+22c mov+230,0,,0045a177,0,0,0,0,2,1
+65,0044f662,98,variable,lookup lvalue then update,store script variable,00440944 Mac get_var_ptr/high,0,,0045a168,0,0,0,0,2,1
+66,0044f6c4,100,variable,lookup lvalue then update,add to script variable,00440944 Mac get_var_ptr/high,0,,0045a168,0,0,0,0,2,1
+67,0044fd0d,892,compare-state,decode state then predicate and state/else expansion,compare script variable,00440944 Mac get_var_ptr/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,4,5
+68,00450089,87,bit,indexed bit operation,set flag bit,00440a34 Mac get_flag_ptr/high,0,,0045a168,0,0,0,0,2,0
+69,004500e0,91,bit,indexed bit operation,clear flag bit,00440a34 Mac get_flag_ptr/high,0,,0045a168,0,0,0,0,2,0
+70,0045013b,87,bit,indexed bit operation,toggle flag bit,00440a34 Mac get_flag_ptr/high,0,,0045a168,0,0,0,0,2,0
+71,00450192,784,test-state,decode state then predicate and state/else expansion,flag test,00440a34 Mac get_flag_ptr/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,3
+72,004504a2,784,test-state,decode state then predicate and state/else expansion,flag test,00440a34 Mac get_flag_ptr/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,3
+73,00442246,28,field,inline field or global operation,report rank byte,stores mov+11b,0,,0045a168,0,0,0,0,1,0
+74,004507b2,297,string,length-prefixed name then operation,named attachment,00479511 capsule sprintf | 0043a040 Mac strmatch/high | stores mov+276 mov+277 mov+278 mov+11e mov+138 | PC strings %s_%d,0,,0045a168,0,0,0,1,2,0
+75,004508db,15,field,inline field or global operation,clear command,stores mov+11e,0,,0045a168,0,0,0,0,0,0
+76,004508ea,97,field,inline field or global operation,set nullable death state,stores mov+110,0,,0045a168,0,0,0,0,0,1
+77,0045094b,231,string,length-prefixed name then operation,format diagnostic with position,"004797c0 capsule __CHP | 00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | PC strings %s:%d (%d,%d,%d,%d) ""%s""",0,,0045a168,0,0,0,1,1,0
+78,00450a32,205,call,decode arguments and call,set movement target,0045a1dc Mac move_home_fix/high | stores mov+120 mov+124 mov+128 mov+11e mov+ec mov+2a0 mov+2a1 mov+2ac fstp+2a8 fstp+2a4 and+14c,0,,0045a168,0,0,0,0,0,3
+79,00450c91,86,field,inline field or global operation,set XYZ position,stores mov+10 mov+14 mov+18,0,,0045a168,0,0,0,0,0,3
+80,00450ce7,144,call,decode arguments and call,set velocity vector,00440288 Mac sincosd/high | stores fstp+28 fstp+2c fstp+30,0,,0045a168,0,0,0,0,0,3
+81,0045145f,204,var-or-float,tag 3 literal or indexed variable,planar velocity from variable,00440944 Mac get_var_ptr/high | 00440288 Mac sincosd/high | stores fstp+28 fstp+2c,0,,0045a168,0,0,0,0,3,1
+82,00443308,115,var-or-float,tag 3 literal or indexed variable,set air inertia,00440944 Mac get_var_ptr/high | stores fstp+44,0,,0045a168,0,0,0,0,2,1
+83,0045152b,389,var-or-float,tag 3 literal or indexed variable,change scale,00440944 Mac get_var_ptr/high | stores fstp+58 mov+58,0,,0045a168,0,0,0,0,3,3
+84,004516b0,115,var-or-float,tag 3 literal or indexed variable,set floor offset,00440944 Mac get_var_ptr/high | stores fstp+5c,0,,0045a168,0,0,0,0,2,1
+85,00451815,240,field,inline field or global operation,configure extension fields,stores or+148 fstp+302 fstp+306 fstp+30a fstp+30e fstp+312 fstp+316 fstp+31a fstp+31e fstp+322 and+148,0,,0045a168,0,0,0,0,1,0
+86,00451e68,262,string,length-prefixed name then operation,find_named_enemy / find_max_id / gen_alien,0045ca88 Mac find_named_enemy/high | 0045cb04 Mac find_max_id/high | 0045cdec Mac gen_alien/high,0,,0045a168,0,0,0,1,0,4
+87,0044720c,836,test-state,decode state then predicate and state/else expansion,facing test,00460730 Mac alien_visible/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+88,00452af2,96,field,inline field or global operation,command 88 or stop,stores mov+11e mov+11f mov+34 mov+ec,0,,0045a168,0,0,0,0,1,0
+89,00442402,987,nested,inner switch,sound lookup and playback mode,00403c38 Mac SOUND_Lookup/high | 00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | 00402f08 Mac SOUND_SpotEffectDup/high | 00402fd8 Mac SOUND_SpotEffectOne/high | 00402db0 Mac SOUND_Start3DDup/high | 00402ed8 Mac SOUND_Start3DOne/high | 004032a8 Mac SOUND_GetPlay/high | 00402d5c Mac SOUND_StopOne/high | stores mov+15c | PC strings %s #%d sfx not found: %s,0,004426cc,0045a168,0,0,0,1,2,6
+90,00452b52,228,string,length-prefixed name then operation,texture frame,0043a040 Mac strmatch/high | 0042d9c0 capsule texture_set_frame,0,,0045a168,0,0,0,1,0,1
+91,0044328f,121,var-or-float,tag 3 literal or indexed variable,set path speed,00440944 Mac get_var_ptr/high | stores fstp+e8,0,,0045a168,0,0,0,0,2,1
+92,00445b5f,780,test-state,decode state then predicate and state/else expansion,animation frame test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+93,0045136d,242,field,inline field or global operation,position and velocity update,stores fstp+28 fstp+2c fstp+30,0,,0045a168,0,0,0,0,0,4
+94,004439d4,739,state,select or force state then expand state change,weighted state jump,00402b24 Mac rndint/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,3,3
+95,00443cb7,739,state,select or force state then expand state change,weighted gosub,00402b24 Mac rndint/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,3,3
+96,0044cea0,857,test-state,decode state then predicate and state/else expansion,multi-float test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,7
+97,00452d73,68,bit,mask update,toggle flag and clear tilt,stores and+148 or+148 mov+54,0,,0045a168,0,0,0,0,1,0
+98,00453d74,317,nested,inner switch,BSP visibility,0040c694 Mac bsp_set_vis/high | stores or+10c and+10c or+110 and+110,0,00453d5c,0045a168,0,0,0,0,2,0
+99,0045429b,139,field,inline field or global operation,arena indexed byte and dword,stores mov+7c mov+8c,0,,0045a168,0,0,0,0,2,1
+100,00454326,65,string,length-prefixed name then operation,show_arenaname,0041a1ac Mac show_arenaname/high,0,,0045a168,0,0,0,1,0,0
+101,0044a4da,271,compound,multiple calls and inline operations,compute heading and pitch,004174ac Mac DISTANCE2/high | 00440220 Mac atand2pos/high | stores fstp+4c fstp+13c,0,,0045a168,0,0,0,0,0,0
+102,004414cb,712,test-state,decode state then predicate and state/else expansion,test null path,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+103,0044d1f9,937,test-state,decode state then predicate and state/else expansion,multi-float test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,9
+104,0044a5e9,442,compound,multiple calls and inline operations,randomized heading and pitch,004174ac Mac DISTANCE2/high | 00417450 Mac DISTANCE/high | 00440220 Mac atand2pos/high | 00402b24 Mac rndint/high | stores fstp+4c fstp+13c,0,,0045a168,0,0,0,0,0,1
+105,0044b84a,721,compound,multiple calls and inline operations,turn to target,00440288 Mac sincosd/high | 004174ac Mac DISTANCE2/high | 00440220 Mac atand2pos/high | 00402b24 Mac rndint/high | 00460968 Mac TurnToAngle/high | stores fstp+4c fstp+13c,0,,0045a168,0,0,0,0,0,5
+106,0044bb1b,29,field,inline field or global operation,extension float +302,stores fstp+302,0,,0045a168,0,0,0,0,0,1
+107,0044bb38,220,string,length-prefixed name then operation,ambient sound,00402d04 Mac SOUND_StopDup/high | 00403c38 Mac SOUND_Lookup/high | 00402db0 Mac SOUND_Start3DDup/high | stores mov+15c mov+158,0,,0045a168,0,0,0,1,0,0
+108,0044bc14,847,test-state,decode state then predicate and state/else expansion,bounding box overlap test,0045ee88 Mac scale_bbox/high | 0045fba8 Mac hit_bbox_bbox/high | 0045ef08 Mac hit_bbox_albox/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+109,0044bf63,44,call,decode arguments and call,hurt_kurt,0046a604 capsule hurt_kurt,0,,0045a168,0,0,0,0,1,0
+110,0044bfdb,13,call,decode arguments and call,destroy_alien_quiet,0043d7bc Mac destroy_alien_quiet/high,0,,0045a177,0,0,0,0,0,0
+111,004543a8,31,field,inline field or global operation,ID from low word of dword,stores mov+146,0,,0045a168,0,0,0,0,0,1
+112,004543c7,399,string,length-prefixed name then operation,arena lookup and flash,0041d2c4 Mac trav_damp_collide/high | 0041738c Mac gfx_flickerflash/low | 00419c54 Mac get_arena/high | 00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | stores mov+108 mov+248 mov+26c | PC strings Teleport %s not found,0,,0045a168 0045a177,0,0,0,1,0,4
+113,004524f6,321,string,length-prefixed name then operation,find_named_enemy / find_max_id / sincosd / gen_alien,0045ca88 Mac find_named_enemy/high | 0045cb04 Mac find_max_id/high | 00440288 Mac sincosd/high | 0045cdec Mac gen_alien/high,0,,0045a168,0,0,0,1,0,4
+114,00454798,710,test-state,decode state then predicate and state/else expansion,test self against 573b84,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+115,00454fec,778,test-state,decode state then predicate and state/else expansion,alien_wall_ad / gosub_error,004603d4 Mac alien_wall_ad/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,5
+116,004552f6,35,bit,mask update,OR flag mask,stores or+148,0,,0045a168,0,0,0,0,0,1
+117,00455319,37,bit,mask update,clear flag mask,stores and+148,0,,0045a168,0,0,0,0,0,1
+118,00441a5b,41,field,inline field or global operation,animation pause minus one,stores mov+118 dec+118,0,,0045a168,0,0,0,0,0,1
+119,0045533e,992,compare-state,decode state then predicate and state/else expansion,named comparison,0043a040 Mac strmatch/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,1,2,5
+120,0045571e,29,field,inline field or global operation,set vertical angle,stores fstp+13c,0,,0045a168,0,0,0,0,0,1
+121,0045573b,815,test-state,decode state then predicate and state/else expansion,BSP intersection test,00421680 Mac intersect_bsp/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,4
+122,00455a6a,313,field,inline field or global operation,compute vertical angle,stores fstp+13c,0,,0045a168,0,0,0,0,0,2
+123,00455ba3,714,test-state,decode state then predicate and state/else expansion,arena comparison,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+124,0044145a,29,field,inline field or global operation,set path angle,stores fstp+100,0,,0045a168,0,0,0,0,0,1
+125,00443f9a,18,field,inline field or global operation,reset gosub depth,stores mov+248,0,,0045a168,0,0,0,0,0,0
+126,0044a481,89,compound,multiple calls and inline operations,compute vertical angle,004174ac Mac DISTANCE2/high | 00440220 Mac atand2pos/high | stores fstp+13c,0,,0045a168,0,0,0,0,0,0
+127,00455e6d,832,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+128,00445517,316,string,length-prefixed name then operation,replace wound chunk,0043a040 Mac strmatch/high | 00405250 Mac CHUNK_ReleaseChunk/high | 004067b8 Mac CHUNK_CreateWound/high | stores mov+160 | PC strings OFF,0,,0045a168,0,0,0,1,2,0
+129,00445653,127,compound,multiple calls and inline operations,choose part removal helper,0045c510 Mac ALIEN_BlowPartOff/high | 0045c498 Mac ALIEN_BlowPartOffNoBlood/high,0,,0045a168,0,0,0,0,1,0
+130,00445710,13,call,decode arguments and call,special_130,0045d140 capsule special_130,0,,0045a168,0,0,0,0,0,0
+131,004456d2,62,call,decode arguments and call,muse5_command,00477cf4 Mac muse5_command/high,0,,0045a168,0,0,0,0,1,0
+132,0044571d,359,compound,multiple calls and inline operations,random chunk effect,004794dd capsule rand | 00406434 Mac CHUNK_CreateBubble/high | 00405138 Mac CHUNK_GetNewChunk/high | 004052d4 Mac CHUNK_Setup/high,0,,0045a168,0,0,0,0,2,3
+133,00452c36,317,string,length-prefixed name then operation,texture frame,0043a040 Mac strmatch/high | 0042d9c0 capsule texture_set_frame,0,,0045a168,0,0,0,1,1,1
+134,0044a048,238,var-or-float,tag 3 literal or indexed variable,change tilt,00440944 Mac get_var_ptr/high | stores fstp+54,0,,0045a168,0,0,0,0,2,1
+135,004484b8,43,call,decode arguments and call,DAMP_ShakeScreen,00467f7c Mac DAMP_ShakeScreen/high,0,,0045a168,0,0,0,0,0,1
+136,004484e3,538,compound,multiple calls and inline operations,random slime effect,004794dd capsule rand | 00406b3c Mac CHUNK_CreateSlime/high,0,,0045a168,0,0,0,0,2,8
+137,00453290,141,call,decode arguments and call,bsp_shatter,0040c828 Mac bsp_shatter/high,0,,0045a168,0,0,0,0,1,3
+138,0045331d,267,call,decode arguments and call,bsp_shatter,0040c828 Mac bsp_shatter/high,0,,0045a168,0,0,0,0,1,9
+139,00453428,238,call,decode arguments and call,bsp_shatter,0040c828 Mac bsp_shatter/high,0,,0045a168,0,0,0,0,1,6
+140,00453516,70,call,decode arguments and call,bsp_setcolour,0040c7e8 Mac bsp_setcolour/medium,0,,0045a168,0,0,0,0,1,0
+141,0045a0f7,113,default,unknown opcode diagnostic,unknown opcode,00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | stores mov+108 mov+248 mov+26c | PC strings %s %s Unknown command opcode %d %lx,1,,0045a177,0,0,0,0,0,0
+142,00452db7,186,string,length-prefixed name then operation,FAN_Activate,00413a94 Mac FAN_Activate/high,0,,0045a168,0,0,0,1,3,1
+143,00452e71,68,string,length-prefixed name then operation,FAN_Deactivate,00413fa0 Mac FAN_Deactivate/high,0,,0045a168,0,0,0,1,0,0
+144,00452eb5,290,string,length-prefixed name then operation,FAN_Create,00413ba0 Mac FAN_Create/high,0,,0045a168,0,0,0,1,2,7
+145,00453037,134,string,length-prefixed name then operation,FAN_SetStrength,00414070 Mac FAN_SetStrength/high,0,,0045a168,0,0,0,1,0,2
+146,004530bd,265,string,length-prefixed name then operation,FAN_ActivateConveyor,00414110 Mac FAN_ActivateConveyor/high,0,,0045a168,0,0,0,1,1,6
+147,004531c6,68,string,length-prefixed name then operation,FAN_DeactivateConveyor,00414210 Mac FAN_DeactivateConveyor/high,0,,0045a168,0,0,0,1,0,0
+148,0045320a,134,string,length-prefixed name then operation,FAN_SetConveyorSpeed,0041421c Mac FAN_SetConveyorSpeed/high,0,,0045a168,0,0,0,1,0,2
+149,00452637,780,string,length-prefixed name then operation,door lookup and spawn,0041a244 Mac find_arenaname/high | 0045ca88 Mac find_named_enemy/high | 0045cb88 Mac find_door_alien/medium | 0043ca00 Mac change_alien_arena/high | 0045cdec Mac gen_alien/high | 0043a040 Mac strmatch/high | stores mov+2bc mov+4c mov+302 mov+148 mov+326 mov+32a or+326 or+32a | PC strings LOCK,0,,0045a168,0,0,0,2,0,6
+150,00452943,115,compound,multiple calls and inline operations,resolve extension animation,00440b88 Mac anim_resolve/high | stores mov+306 mov+30a,0,,0045a168,0,0,0,0,0,2
+151,004529b6,233,string,length-prefixed name then operation,named extension fields,0043a040 Mac strmatch/high | stores mov+-574 mov+31a mov+322 mov+316 mov+31e | PC strings NONE,0,,0045a168,0,0,0,1,0,0
+152,00452a9f,54,field,inline field or global operation,replace upper bits at +312,stores and+312 or+312,0,,0045a168,0,0,0,0,0,1
+153,00452ad5,29,field,inline field or global operation,extension float +30e,stores fstp+30e,0,,0045a168,0,0,0,0,0,1
+154,00445e6b,201,field,inline field or global operation,wait on animation and retry,stores mov+108,0,,0045a168 0045a177,0,0,0,0,0,0
+155,0044656a,908,test-state,decode state then predicate and state/else expansion,variable timer test,00440944 Mac get_var_ptr/high | 00440300 Mac gosub_error/high | stores mov+26c mov+108 mov+24c mov+25c inc+248 dec+248 add+26c,0,,0045a168 0045a177,1,1,1,0,3,4
+156,0045229f,251,string,length-prefixed name then operation,find_named_enemy / find_max_id / gen_alien,0045ca88 Mac find_named_enemy/high | 0045cb04 Mac find_max_id/high | 0045cdec Mac gen_alien/high,0,,0045a168,0,0,0,1,1,1
+157,00450aff,402,string,length-prefixed name then operation,named position and velocity,0043a040 Mac strmatch/high | 0047b5d0 capsule sqrt | stores mov+28 mov+2c mov+30 mov+ec,0,,0045a168,0,0,0,1,0,2
+158,00457747,250,call,decode arguments and call,touch damage,0045cf60 Mac Alien_CheckTouchDamage/high | stores mov+108 mov+26c,0,,0045a168 0045a177,0,0,0,0,1,2
+159,00451905,484,string,length-prefixed name then operation,spawn blit at transformed point,0045d770 Mac GenerateBLUPos/high | 0045cca8 Mac gen_blit_alien/high,0,,0045a168,0,0,0,1,1,10
+160,004564ed,969,compare-state,decode state then predicate and state/else expansion,integer conversion and comparison,004797c0 capsule __CHP | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+161,00451ae9,489,string,length-prefixed name then operation,choose blit or alien spawn,0043a040 Mac strmatch/high | 0045cb04 Mac find_max_id/high | 0045cca8 Mac gen_blit_alien/high | 0045ca88 Mac find_named_enemy/high | 0045cdec Mac gen_alien/high | stores mov+148 | PC strings SW_EWJ | BONEFLC,0,,0045a168,0,0,0,1,0,4
+162,00453eb1,99,field,inline field or global operation,arena indexed signed word,stores mov+cc,0,,0045a168,0,0,0,0,1,0
+163,00453f14,903,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,5
+164,00441398,176,field,inline field or global operation,path and extension setup,stores fstp+302 fstp+306 fstp+30a fstp+30e fstp+e8 or+14b and+14b,0,,0045a168,0,0,0,0,1,4
+165,0044aa3c,709,test-state,decode state then predicate and state/else expansion,test global 573c24,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+166,0044ad01,976,test-state,decode state then predicate and state/else expansion,BSP intersection test,00421680 Mac intersect_bsp/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+167,0044b0d1,480,compound,multiple calls and inline operations,randomized movement target,0047b5d0 capsule sqrt | 004794dd capsule rand | 0045a1dc Mac move_home_fix/high | stores fstp+120 fstp+124 fstp+128 mov+11e mov+ec mov+2a0 mov+2a1 mov+2ac fstp+2a8 fstp+2a4 and+14c,0,,0045a168,0,0,0,0,0,1
+168,0045383d,156,call,decode arguments and call,bsp_set_vis,0040c694 Mac bsp_set_vis/high | stores mov+6c or+110,0,,0045a168,0,0,0,0,2,0
+169,0045179c,121,var-or-float,tag 3 literal or indexed variable,extension float +326,00440944 Mac get_var_ptr/high | stores fstp+326,0,,0045a168,0,0,0,0,2,1
+170,004511b1,186,call,decode arguments and call,direction to velocity,00440288 Mac sincosd/high | stores fstp+28 fstp+2c fstp+30,0,,0045a168,0,0,0,0,0,1
+171,00454d26,710,test-state,decode state then predicate and state/else expansion,test self against 573c30,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+172,0045355c,307,compound,multiple calls and inline operations,GenerateBLUPos / make_explosion,0045d770 Mac GenerateBLUPos/high | 0043cb2c Mac make_explosion/high,0,,0045a168,0,0,0,0,2,4
+173,00454556,578,string,length-prefixed name then operation,arena lookup and script reset,00419c54 Mac get_arena/high | 00479511 capsule sprintf | 0040a2d0 Mac debug_error/high | stores mov+108 mov+248 mov+26c | PC strings Teleport %s not found,0,,0045a168 0045a177,0,0,0,2,0,4
+174,004490c0,863,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,5
+175,0044941f,942,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,5
+176,00454a5e,712,test-state,decode state then predicate and state/else expansion,test mask 4 at +14a,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+177,00451723,121,var-or-float,tag 3 literal or indexed variable,set hit range,00440944 Mac get_var_ptr/high | stores fstp+2c4,0,,0045a168,0,0,0,0,2,1
+178,0045368f,430,compound,multiple calls and inline operations,GenerateBLUPos / make_explosion / __CHP / damage_area,0045d770 Mac GenerateBLUPos/high | 0043cb2c Mac make_explosion/high | 004797c0 capsule __CHP | 00463a94 Mac damage_area/high,0,,0045a168,0,0,0,0,3,6
+179,00451f6e,238,string,length-prefixed name then operation,find_named_enemy / find_max_id / gen_alien,0045ca88 Mac find_named_enemy/high | 0045cb04 Mac find_max_id/high | 0045cdec Mac gen_alien/high | stores mov+2b8,0,,0045a168,0,0,0,1,0,1
+180,0045205c,173,field,inline field or global operation,position update,stores fstp+10 fstp+14 fstp+18,0,,0045a168,0,0,0,0,1,3
+181,00452109,401,call,decode arguments and call,command and movement setup,004797c0 capsule __CHP | stores mov+11e mov+120 mov+3ba,0,,0045a168,0,0,0,0,3,4
+182,0044f792,690,state,select or force state then expand state change,variable-indexed state,00440944 Mac get_var_ptr/high | 004797c0 capsule __CHP | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,3,3
+183,0044fa44,713,state,select or force state then expand state change,variable-indexed state,00440944 Mac get_var_ptr/high | 004797c0 capsule __CHP | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,3,3
+184,0044bfe8,232,compound,multiple calls and inline operations,area damage and destroy,004797c0 capsule __CHP | 00463a94 Mac damage_area/high | 0043d6d4 Mac destroy_alien1/high | stores or+148 fstp+1ac fstp+1a0,0,,0045a177,0,0,0,0,0,3
+185,00449b07,826,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+186,0044323b,84,field,inline field or global operation,derive frame speed from speed,stores fstp+e0,0,,0045a168,0,0,0,0,1,1
+187,0045126b,258,compound,multiple calls and inline operations,randomized velocity,00402b24 Mac rndint/high | 00440288 Mac sincosd/high | 004794dd capsule rand | stores fstp+28 fstp+2c fstp+30,0,,0045a168,0,0,0,0,0,2
+188,0044c860,848,compare-state,decode state then predicate and state/else expansion,planar distance test,004174ac Mac DISTANCE2/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+189,0045100d,420,compound,multiple calls and inline operations,solve trajectory,0045d6d4 Mac solve_quadratic/medium | 0047b5d0 capsule sqrt | stores mov+28 mov+2c,0,,0045a168,0,0,0,0,1,2
+190,00452fd7,96,string,length-prefixed name then operation,FAN_AffectsDamp,004140e4 Mac FAN_AffectsDamp/high,0,,0045a168,0,0,0,1,1,0
+191,0044c496,970,compare-state,decode state then predicate and state/else expansion,position comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores fstp+-468 mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,5
+192,00456c64,849,test-state,decode state then predicate and state/else expansion,alien_floor_blu / gosub_error,0046046c Mac alien_floor_blu/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,7
+193,0044a1e5,668,string,length-prefixed name then operation,named direction to target,00440220 Mac atand2pos/high | 0047b5d0 capsule sqrt | 0043a040 Mac strmatch/high | stores fstp+4c fstp+13c,0,,0045a168,0,0,0,1,1,0
+194,004538f4,1099,nested,inner switch,BSP visibility modes,0040c694 Mac bsp_set_vis/high | stores or+10c and+10c or+110 and+110,0,004538dc 00453a64,0045a168,0,0,0,0,5,0
+195,00445232,741,test-state,decode state then predicate and state/else expansion,compare hit type,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+196,00459bfc,127,var-or-float,tag 3 literal or indexed variable,extension float +462,00440944 Mac get_var_ptr/high | stores fstp+462,0,,0045a177,0,0,0,0,2,1
+197,0044ea8b,720,test-state,decode state then predicate and state/else expansion,move_hide / gosub_error,0045dfac Mac move_hide/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+198,004417c0,235,string,length-prefixed name then operation,path extension and flags,stores or+149 mov+302 mov+306 mov+30a mov+31e mov+30e,0,,0045a168,0,0,0,1,1,2
+199,00459b83,121,var-or-float,tag 3 literal or indexed variable,set path left offset,00440944 Mac get_var_ptr/high | stores fstp+104,0,,0045a168,0,0,0,0,2,1
+200,00459555,1582,test-state,decode state then predicate and state/else expansion,position and push test,00440300 Mac gosub_error/high | stores fstp+294 mov+294 fstp+298 mov+298 fstp+29c mov+29c mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,7
+201,00449eeb,111,call,decode arguments and call,planar push,00440288 Mac sincosd/high | stores fstp+294 fstp+298,0,,0045a168,0,0,0,0,0,2
+202,004594c4,25,field,inline field or global operation,store signed byte to 574304,"PC mov eax, dword ptr [ebp - 0xa8], inc dword ptr [ebp - 0xa8], movsx eax, byte ptr [eax], mov dword ptr [0x574304], eax",0,,0045a168,0,0,0,0,1,0
+203,0045946e,86,call,decode arguments and call,angle_to_me_alien,004612e0 Mac angle_to_me_alien/high,0,,0045a168,0,0,0,0,1,1
+204,00459461,13,call,decode arguments and call,bounce_alien,004611e4 Mac bounce_alien/high,0,,0045a168,0,0,0,0,0,0
+205,00459445,28,field,inline field or global operation,hit color byte,stores mov+21f,0,,0045a168,0,0,0,0,1,0
+206,00451cd2,406,string,length-prefixed name then operation,spawn on path,0045ca88 Mac find_named_enemy/high | 0045cb04 Mac find_max_id/high | 0043c0f8 Mac tpath_get_point/high | 0045cdec Mac gen_alien/high | stores mov+148,0,,0045a168,0,0,0,1,0,3
+207,00459069,988,test-state,decode state then predicate and state/else expansion,turn and test,00460968 Mac TurnToAngle/high | 00440300 Mac gosub_error/high | stores fstp+4c mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+208,00458d3c,813,test-state,decode state then predicate and state/else expansion,named part hit test,0045ee40 Mac ALIEN_FindPartN/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248 mov+21e,0,,0045a168 0045a177,1,1,1,1,1,3
+209,00458a59,739,test-state,decode state then predicate and state/else expansion,self and global test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+210,00457841,121,var-or-float,tag 3 literal or indexed variable,set touch scale,00440944 Mac get_var_ptr/high | stores fstp+2c0,0,,0045a168,0,0,0,0,2,1
+211,00458a32,39,field,inline field or global operation,zero velocity,stores mov+30 fstp+2c fstp+28,0,,0045a168,0,0,0,0,0,0
+212,004448ca,727,test-state,decode state then predicate and state/else expansion,test hit type -3,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248 mov+21e,0,,0045a168 0045a177,1,1,1,0,1,3
+213,004582d0,895,compare-state,decode state then predicate and state/else expansion,distance comparison,00417450 Mac DISTANCE/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+214,0045864f,995,compare-state,decode state then predicate and state/else expansion,angle comparison,00440220 Mac atand2pos/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+215,0045823d,147,var-or-float,tag 3 literal or indexed variable,convert variable to integer,00440944 Mac get_var_ptr/high | 004797c0 capsule __CHP,0,,0045a168,0,0,0,0,2,1
+216,0044f728,106,variable,lookup lvalue then update,add variable delta scaled by frame time,00440944 Mac get_var_ptr/high,0,,0045a168,0,0,0,0,2,1
+217,004581f8,69,field,inline field or global operation,conditional add to 573c4c,"PC cmp dword ptr [ebp - 0x88c], 1, jne 0x458238, mov eax, dword ptr [ebp - 0x890], add dword ptr [0x573c4c], eax",0,,0045a168,0,0,0,0,1,1
+218,00442fd9,29,field,inline field or global operation,set vertical angle,stores fstp+13c,0,,0045a168,0,0,0,0,0,1
+219,00457ee3,789,test-state,decode state then predicate and state/else expansion,alien_target_fire / gosub_error,00461024 Mac alien_target_fire/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,5
+220,00457e73,112,call,decode arguments and call,alien_target_place,00460f00 Mac alien_target_place/high,0,,0045a168,0,0,0,0,0,3
+221,0044ed5b,748,test-state,decode state then predicate and state/else expansion,find_jump_set / gosub_error,00460a6c Mac find_jump_set/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+222,00457b36,829,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+223,00454367,65,string,length-prefixed name then operation,load_arenaname,0041a2d0 Mac load_arenaname/high,0,,0045a168,0,0,0,1,0,0
+224,0045795c,474,compound,multiple calls and inline operations,slide movement,00468b64 Mac sliding_init/high | 00440288 Mac sincosd/high | 00468be0 Mac update_slide_speed/high,0,,0045a168,0,0,0,0,1,2
+225,0044cbb0,752,test-state,decode state then predicate and state/else expansion,test global 573c10,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+226,004578ba,162,field,inline field or global operation,position and extension update,stores fstp+1c fstp+20 fstp+24 fstp+302 fstp+30a fstp+30e or+14a fstp+306,0,,0045a168,0,0,0,0,0,5
+227,00457438,783,compound,multiple calls and inline operations,movement and collision probes,00440220 Mac atand2pos/high | 004605d0 Mac damp_visible/high | 0046046c Mac alien_floor_blu/high | 004603d4 Mac alien_wall_ad/high | 00440288 Mac sincosd/high | 0045a1dc Mac move_home_fix/high | stores mov+108 mov+26c fstp+120 fstp+124 fstp+128 mov+11e mov+ec mov+2a0 mov+2a1 mov+2ac fstp+2a8 fstp+2a4 and+14c,0,,0045a168,0,0,0,0,0,2
+228,00457295,419,string,length-prefixed name then operation,named buddy by distance,0043a040 Mac strmatch/high | 00417480 Mac DISTANCESQ/high | stores mov+2b8,0,,0045a168,0,0,0,1,2,0
+229,0044f047,747,test-state,decode state then predicate and state/else expansion,find_jump_turngo / gosub_error,00460d24 Mac find_jump_turngo/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,4
+230,0045239a,348,string,length-prefixed name then operation,spawn with heading,0045ca88 Mac find_named_enemy/high | 0045cb04 Mac find_max_id/high | 0045cdec Mac gen_alien/high | stores mov+4c,0,,0045a168,0,0,0,1,0,6
+231,00441f37,725,test-state,decode state then predicate and state/else expansion,command and stuck test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,3
+232,00456fb5,736,test-state,decode state then predicate and state/else expansion,byte compared with 5742dc,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+233,00442bda,792,test-state,decode state then predicate and state/else expansion,sound playing test,00403c38 Mac SOUND_Lookup/high | 00402d98 Mac SOUND_IsPlayingOne/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,1,1,3
+234,0044e3fc,959,compare-state,decode state then predicate and state/else expansion,angle test,00440220 Mac atand2pos/high | 0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+235,0044b5ea,608,compound,multiple calls and inline operations,turn to target,00440288 Mac sincosd/high | 004174ac Mac DISTANCE2/high | 00440220 Mac atand2pos/high | 00402b24 Mac rndint/high | 00460968 Mac TurnToAngle/high | stores fstp+4c,0,,0045a168,0,0,0,0,0,4
+236,0045694b,793,test-state,decode state then predicate and state/else expansion,alien_floor_blu / gosub_error,0046046c Mac alien_floor_blu/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,6
+237,0044d5a2,937,test-state,decode state then predicate and state/else expansion,multi-float test,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,1,9
+238,0044d94b,891,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,3,5
+239,004568b6,149,field,inline field or global operation,six-float limit box,stores fstp+27c fstp+280 fstp+284 fstp+288 fstp+28c fstp+290,0,,0045a168,0,0,0,0,0,6
+240,0044bf8f,76,field,inline field or global operation,conditional global float from byte,"PC jae 0x44bfca, jmp 0x45a168, fild dword ptr [ebp - 0xa4], fstp dword ptr [0x573b20]",0,,0045a168,0,0,0,0,1,0
+241,004561ad,832,compare-state,decode state then predicate and state/else expansion,float comparison,0045da90 Mac opcompare/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,5
+242,00459c7b,360,field,inline field or global operation,configure line fields,stores mov+2d0 mov+2d1 fstp+2d2 fstp+2d6 fstp+2da fstp+2de fstp+2e2 fstp+2e6 fstp+2ea fstp+2ee fstp+2f2 fstp+2f6 fstp+2fa fstp+2fe,0,,0045a168,0,0,0,0,1,12
+243,00459de3,788,test-state,decode state then predicate and state/else expansion,point visibility test,00460518 Mac damp_visible_loc/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,0,2,3
+244,004419fb,79,field,inline field or global operation,set or add float at 573bd4,"PC jmp 0x441a45, fld dword ptr [0x573bd4], fadd dword ptr [ebp - 0x50], fstp dword ptr [0x573bd4]",0,,0045a168,0,0,0,0,1,1
+245,0044b2b1,207,string,length-prefixed name then operation,alien_get_buddy,004614d0 Mac alien_get_buddy/high,0,,0045a168,0,0,0,2,2,0
+246,0044b380,618,compound,multiple calls and inline operations,turn to target,00440220 Mac atand2pos/high | 00460968 Mac TurnToAngle/high | 0047b5d0 capsule sqrt | stores fstp+4c fstp+13c,0,,0045a168,0,0,0,0,1,1
+247,004594dd,120,string,length-prefixed name then operation,GenerateMessage,00425400 Mac GenerateMessage/high,0,,0045a168,0,0,0,1,1,1
+248,00450d77,662,compound,multiple calls and inline operations,player motion and sound,00440288 Mac sincosd/high | 004645c8 Mac sniper_forceout/high | 0046c3e4 Mac damp_chaingunsound/high | 0047b5d0 capsule sqrt,0,,0045a168,0,0,0,0,1,4
+249,004427ee,1004,test-state,decode state then predicate and state/else expansion,string test,0043a040 Mac strmatch/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,1,1,1,1,2,3
+250,004489c5,1771,test-state,decode state then predicate and state/else expansion with inner switch,named test with nested switch,0043a040 Mac strmatch/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,00448d0c,0045a168 0045a177,1,1,1,1,3,13
+251,00441d40,92,field,inline field or global operation,dummy and decoy control,stores mov+7,0,,0045a168,0,0,0,0,1,0
+252,00443629,571,state,select or force state then expand state change,random gosub,00402b24 Mac rndint/high | 00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,1,2
+253,00443864,368,state,select or force state then expand state change,return from gosub,00440300 Mac gosub_error/high | stores mov+108 mov+24c mov+25c inc+248 mov+26c dec+248,0,,0045a168 0045a177,0,1,0,0,0,0
