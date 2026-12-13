@@ -20,6 +20,8 @@ PAIR = ("src/asm/pixel_lookup.asm", "src/asm/scan_words.asm")
 # Publication allowlist only. These limits never enter placement or linking.
 # Each tuple is (logical segment, primary VA, payload length, incoming fill).
 REVIEWED = {
+    "src/main/mdkinit.c": [("_TEXT",0x4240a0,1180,13),("CONST",0x494a0c,382,0)],
+    "src/asm/raster_float.asm": [("_TEXT",0x40f9c0,493,1)],
     "src/main/input.c": [("_TEXT",0x421130,531,1)],
     "src/main/password.c": [("_TEXT",0x42c540,3290,3),("CONST",0x49567c,535,0)],
     "src/d3d/d3d_overlay.c": [("_TEXT",0x472610,280,4)],
