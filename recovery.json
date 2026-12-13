@@ -13458,6 +13458,89 @@
     "mat_normalise3x4_": "00438f50",
     "matvec_normalise_": "00438f9c"
    }
+  },
+  "src/main/tr_alcmd.c": {
+   "profile": "base-d2",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi",
+     "-d2"
+    ]
+   },
+   "source_sha256": "6a92e0344aa1a0f7153fb5f2b81e97d383dd58d800f1c34b5db0ad47303792f9",
+   "preprocessed_sha256": "bc0308c04043de31fbc79911e5cba3bcc733d41562059e127cbd7f0e1821e232",
+   "functions": {
+    "arena_find_animation_": {
+     "va": "00440adc",
+     "size": 172,
+     "local": false
+    },
+    "resolve_anim_ref_": {
+     "va": "00440b88",
+     "size": 64,
+     "local": false
+    },
+    "alien_cyl_bsp_coll_": {
+     "va": "0045a184",
+     "size": 88,
+     "local": false
+    },
+    "blow_off_parts_if_detail_": {
+     "va": "0045c498",
+     "size": 120,
+     "local": false
+    },
+    "enemy_max_instance_": {
+     "va": "0045cb04",
+     "size": 132,
+     "local": false
+    },
+    "find_connector_": {
+     "va": "0045cb88",
+     "size": 288,
+     "local": false
+    },
+    "gen_alien_": {
+     "va": "0045cdec",
+     "size": 372,
+     "local": false
+    },
+    "Alien_CheckTouchDamage_": {
+     "va": "0045cf60",
+     "size": 480,
+     "local": false
+    },
+    "special_130_": {
+     "va": "0045d140",
+     "size": 1108,
+     "local": false
+    },
+    "edge_intersection_parameter_": {
+     "va": "0045d594",
+     "size": 320,
+     "local": false
+    },
+    "local_to_world_": {
+     "va": "0045d770",
+     "size": 135,
+     "local": false
+    }
+   },
+   "peers": {
+    "ALIEN_BlowPartOff_": "0045c510"
+   },
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   }
  },
  "inventory_sha256": "3a5353d283d712b4579ef960b01c43a1b013cc3913be746c9fed7fdf0307dc35"
