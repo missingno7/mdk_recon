@@ -1,0 +1,93 @@
+index,public,va,tu,profile,family,csv_diff,extent,compiled,baseline_diff,strict_peers,anchor,offset,actual,oracle_offset,wanted,scorable,attempts,errors,peer_rejections,flip_trials,prefix_preserved,best_same_size_trial,best_diff,best_gate,outcome
+0,parse_command_line_,004026d0,src/main/main.c,base,register allocation,2,92,92,2,6,register,57,"mov cl, byte ptr [edx + 1]",57,"mov bh, byte ptr [edx + 1]",1,4,0,0,,0,,,,UNRESOLVED
+1,STREAM_HandleLightBlob_,0043596c,src/main/stream.c,base,register allocation,2,200,200,7,19,register,120,"mov ebx, dword ptr [ebp - 0x14]",120,"mov edx, dword ptr [ebp - 0x14]",1,4,0,0,,0,2,7,DIFF,UNRESOLVED
+2,STREAM_HandleGunter_,00435a34,src/main/stream.c,base,register allocation,2,228,228,7,19,register,148,"mov ebx, dword ptr [ebp - 0x14]",148,"mov edx, dword ptr [ebp - 0x14]",1,4,0,0,,0,2,7,DIFF,UNRESOLVED
+3,STREAM_HandlePower150_,00435b18,src/main/stream.c,base,register allocation,2,308,304,,19,home,32,fistp dword ptr [ebp - 0x14],33,fistp dword ptr [ebp - 0x18],0,4,0,0,,0,,,,UNRESOLVED
+4,_movie_wait_for_clock,00486c60,src/movie/mve_player.c,msvc42,register allocation,2,53,53,2,32,register,38,"mov edx, dword ptr [0x59a698]",38,"mov ecx, dword ptr [0x59a698]",0,4,1,2,,0,4,2,DIFF,UNRESOLVED
+5,COL_Reset_,00407f38,src/main/col_lut.c,base,register allocation,3,80,80,3,8,register,23,"lea esi, [edi + ecx]",23,"lea ebx, [edi + ecx]",1,4,0,2,,0,4,3,DIFF,UNRESOLVED
+6,draw_effect_,0040d6c0,src/main/draw_effect.c,base,stack-slot home order,3,1060,1060,3,0,home,214,fstp dword ptr [ebp - 0x1c],214,fstp dword ptr [ebp - 0x10],1,4,0,0,,0,1,3,DIFF,UNRESOLVED
+7,destroy_alien_quiet_,0043d7bc,src/main/tr_alien.c,base,register allocation,4,200,200,4,37,register,145,"mov edi, dword ptr [ecx + 0x60]",145,"mov esi, dword ptr [ecx + 0x60]",1,4,0,0,,0,2,4,DIFF,UNRESOLVED
+8,draw_view_,0041e128,src/main/traverse.c,base,register allocation,5,540,540,5,46,register,94,"mov ecx, dword ptr [0x490dd0]",94,"mov esi, dword ptr [0x490dd0]",1,4,0,4,,0,,,,UNRESOLVED
+9,opthelp_action_,00425f60,src/main/opthelp.c,base,register allocation,6,229,229,10,3,register,129,"lea eax, [ebp - 0x18]",129,"lea edx, [ebp - 0x18]",1,4,0,0,1 2 3 4,0,4,17,DIFF,UNRESOLVED
+10,texture_set_frame_,0042d9c0,src/main/picture_frame.c,base,stack-slot home order,6,284,268,,1,home,10,"mov dword ptr [ebp - 0x28], eax",10,"mov dword ptr [ebp - 0x2c], eax",0,4,0,0,,0,,,,UNRESOLVED
+11,animate_alien_,0043a89c,src/main/tr_alien.c,base,stack-slot home order,6,724,724,6,37,home,328,fstp dword ptr [ebp - 0x28],328,fstp dword ptr [ebp - 0x20],1,4,0,0,,0,3,6,DIFF,UNRESOLVED
+12,convert_palette_rgb444_,004705b8,src/d3d/palette.c,base,stack-slot home order,6,220,220,14,9,home,10,"mov dword ptr [ebp - 0xc], ebx",10,"mov dword ptr [ebp - 0x10], ebx",1,4,0,0,,0,1,14,DIFF,UNRESOLVED
+13,gf_rect_,0041f4a0,src/main/gfx_rect.c,base,stack-slot home order,7,160,156,,3,home,16,"mov dword ptr [ebp - 0xc], ecx",13,"mov dword ptr [ebp - 0x14], ecx",0,4,0,0,,0,,,,UNRESOLVED
+14,airstrike_anim_,004398f0,src/main/strikean.c,base,stack-slot home order,7,1152,1156,,0,,,,,,0,4,0,0,,0,4,25,DIFF,UNRESOLVED
+15,render_d3d_test_,00476afc,src/d3d/optd3d.c,base,register allocation,7,1260,1260,7,6,register,147,"lea edi, [ebp - 0x3080]",147,"lea esi, [ebp - 0x3080]",1,4,0,0,,0,4,7,DIFF,UNRESOLVED
+16,d3d_set_material_,00471290,src/d3d/d3d_execute.c,base,register allocation,8,1656,1656,8,9,register,1610,"mov ecx, dword ptr [0x4922d0]",1610,"mov edx, dword ptr [0x4922d0]",1,4,1,1,,0,4,8,DIFF,UNRESOLVED
+17,d3d_submit_fan_,00471ea4,src/d3d/d3d_execute.c,base,stack-slot home order,8,780,780,8,9,home,14,"mov dword ptr [ebp - 0x28], ebx",14,"mov dword ptr [ebp - 0x10], ebx",1,4,0,2,,0,2,28,DIFF,UNRESOLVED
+18,init_direct_draw_,00473ebc,src/main/ddraw.c,base,register allocation,9,1112,1112,9,2,register,418,"lea edx, [ebp - 0x38]",421,"lea ecx, [ebp - 0x38]",0,3,0,0,,0,3,9,DIFF,UNRESOLVED
+19,read_config_,0042e654,src/main/readcfg.c,base,register allocation,11,860,824,11,2,register,304,"mov dl, byte ptr [eax + 1]",304,"mov cl, byte ptr [eax + 1]",1,3,0,0,,0,2,11,DIFF,UNRESOLVED
+20,GiveDampPickup_,0046d1e8,src/main/tr_pick.c,base,register allocation,11,608,608,11,14,,,,,,0,4,0,0,,0,,,,UNRESOLVED
+21,FALL3D_GenerateLUTs_,00410874,src/main/fall_3d.c,base,stack-slot home order,12,528,528,12,24,home,125,"mov dword ptr [ebp - 0x20], edx",125,"mov dword ptr [ebp - 0x28], edx",1,4,0,0,,0,1,12,DIFF,UNRESOLVED
+22,blit_scaled_to_frame_,00404690,src/share/blit_scale.c,base,register allocation,14,616,616,20,1,register,377,"lea edx, [esi + esi]",377,"lea eax, [ebx + ebx]",1,3,0,0,,0,3,280,DIFF,UNRESOLVED
+23,setup_alien_draw_,0043b65c,src/main/tr_alien.c,base,stack-slot home order,14,1476,1488,,37,home,41,"mov dword ptr [ebp - 0x38], eax",41,"mov dword ptr [ebp - 0x1c], eax",0,3,0,0,,0,,,,UNRESOLVED
+24,sample_joystick_,0046e6a4,src/share/wininput.c,base,stack-slot home order,15,548,548,15,1,home,226,fst dword ptr [ebp - 0x2c],226,fst dword ptr [ebp - 0x24],1,4,0,0,3 4,1,4,0,RELOC_NORMALIZED,RELOC_NORMALIZED
+25,_show_movie_frame,00477088,src/main/finish.c,base,register allocation,16,368,368,16,13,register,12,"mov eax, dword ptr [ebp + 0x14]",12,"mov ecx, dword ptr [ebp + 0x14]",1,3,0,0,,0,3,16,DIFF,UNRESOLVED
+26,hit_vec_bbox_2_noz_,0045f588,src/main/tr_alops.c,base,stack-slot home order,19,1012,1012,19,35,home,11,"mov dword ptr [ebp - 0x14], ecx",11,"mov dword ptr [ebp - 0x18], ecx",1,4,0,0,4,1,2,29,DIFF,UNRESOLVED
+27,nextDemo_,0040a51c,src/main/demo.c,base,register allocation,24,436,436,24,4,register,131,"mov cl, byte ptr [eax]",131,"mov bh, byte ptr [eax]",1,3,0,0,,0,2,24,DIFF,UNRESOLVED
+28,HUD_ReadBitmaps_,004210ac,src/main/hud.c,base,register allocation,27,124,120,,5,register,58,"mov eax, dword ptr [ebp - 0x18]",58,"mov ecx, dword ptr [ebp - 0x18]",0,4,0,0,,0,,,,UNRESOLVED
+29,Alien2AlienBBoxHit_,0043eb48,src/main/tr_alien.c,base,register allocation,27,848,848,27,37,register,668,"mov edx, eax",668,"mov ecx, eax",1,4,1,0,,0,,,,UNRESOLVED
+30,gf_text_bigwidth_,004159d4,src/main/gf_text.c,base,register allocation,33,76,76,33,10,register,13,"mov bl, byte ptr [eax]",15,"mov bl, byte ptr [edx]",0,4,0,0,,0,1,33,DIFF,UNRESOLVED
+31,gf_text_smallwidth_,00415b8c,src/main/gf_text.c,base,register allocation,33,76,76,33,10,register,13,"mov bl, byte ptr [eax]",15,"mov bl, byte ptr [edx]",0,4,0,0,,0,1,33,DIFF,UNRESOLVED
+32,draw_tri_,0040e770,src/main/draw_tri.c,base,register allocation,36,3880,3880,36,1,register,2559,"lea ecx, [ebp - 0x318]",2578,"lea edx, [ebp - 0x318]",0,1,0,0,,0,1,74,DIFF,UNRESOLVED
+33,CHUNK_CheckMoveAndChangeArenas_,00407e2c,src/main/chunks.c,base,register allocation,38,203,203,38,24,register,11,"mov edi, edx",14,"mov edi, ebx",0,4,0,0,,0,4,38,DIFF,UNRESOLVED
+34,BulletTurn_,00463174,src/main/tr_bull.c,base,stack-slot home order,38,824,824,38,19,home,14,fstp dword ptr [ebp - 0x14],14,fstp dword ptr [ebp - 0x24],1,2,0,0,,0,1,38,DIFF,UNRESOLVED
+35,map_item_,00427a98,src/main/optkey.c,base,stack-slot home order,43,292,292,51,2,home,50,"mov dword ptr [ebp - 0x1c], edx",50,"mov dword ptr [ebp - 0x18], edx",1,2,0,0,,0,,,,UNRESOLVED
+36,bullet_trace_airstrike_target_,004641ac,src/main/tr_bull.c,base,register allocation,52,224,224,63,19,register,152,"mov ecx, eax",152,"mov ebx, eax",1,3,0,0,1,1,1,0,STRICT,STRICT
+37,SOUND_ProcessConicSound_,00403750,src/main/3d_sound.c,base,stack-slot home order,69,812,812,69,30,home,43,"lea edi, [ebp - 0x60]",43,"lea edi, [ebp - 0x58]",1,4,0,0,2 3 4,1,3,23,DIFF,UNRESOLVED
+38,DAMP_ApplyGravity_,00469efc,src/main/tr_damp.c,base,stack-slot home order,70,1436,1444,,25,home,46,"mov dword ptr [ebp - 0x24], ecx",46,"mov dword ptr [ebp - 0x1c], ecx",0,1,0,0,,0,,,,UNRESOLVED
+39,trun_pickup_,0043daf4,src/main/tr_alien.c,base,stack-slot home order,72,952,952,72,37,home,419,"lea eax, [ebp - 0x18]",419,"lea eax, [ebp - 0x14]",1,4,0,0,,0,4,72,DIFF,UNRESOLVED
+40,hit_vec_bbox_2_,0045ef80,src/main/tr_alops.c,base,stack-slot home order,77,1544,1544,77,35,home,8,"mov dword ptr [ebp - 0x24], eax",8,"mov dword ptr [ebp - 0x28], eax",1,2,0,0,,0,1,161,DIFF,UNRESOLVED
+41,CHUNK_RunStreamer_,00407974,src/main/chunks.c,base,register allocation,82,1176,1176,86,24,register,13,fld dword ptr [eax + 0x18a],13,fld dword ptr [esi + 0x18a],1,2,0,0,,0,2,86,DIFF,UNRESOLVED
+42,ENDLEV_Init_,0040a9e0,src/main/endlev.c,base,register allocation,103,684,684,40,12,register,510,"xor eax, eax",515,"xor edx, edx",0,1,0,0,,0,,,,UNRESOLVED
+43,CHUNK_GetBlit_,00404f54,src/main/chunks.c,base,register allocation,119,200,200,166,24,register,155,"lea eax, [ecx*8]",154,"lea eax, [ebx*8]",0,1,0,0,,0,,,,UNRESOLVED
+44,password_shift_,0042e060,src/main/password_shift.c,base,register allocation,121,147,146,,0,register,11,"mov dword ptr [ebp - 0x10], edx",9,"mov dword ptr [ebp - 0x10], eax",0,4,0,0,,0,2,52,DIFF,UNRESOLVED
+45,convert_palette_rgb565_,004703ec,src/d3d/palette.c,base,register allocation,122,232,232,122,9,register,102,"shl edx, 4",104,"shl ebx, 4",0,3,0,0,,0,1,122,DIFF,UNRESOLVED
+46,move_video_view_,0046f460,src/main/winvideo.c,base,register allocation,125,468,464,,6,home,11,"mov dword ptr [ebp - 0x10], eax",11,"mov dword ptr [ebp - 0x14], eax",0,1,0,0,,0,,,,UNRESOLVED
+47,STREAM_Draw_,00436b00,src/main/stream.c,base,stack-slot home order,136,1040,1016,,19,home,25,"mov dword ptr [ebp - 0x48], edx",25,"mov dword ptr [ebp - 0x4c], edx",0,1,0,0,,0,,,,UNRESOLVED
+48,arena_parse_world_,00422900,src/share/loadbsp.c,base,register allocation,142,259,259,143,0,home,8,"mov dword ptr [ebp - 0x2c], edx",8,"mov dword ptr [ebp - 0x24], edx",1,2,0,0,,0,1,142,DIFF,UNRESOLVED
+49,draw_heads_item_,00433268,src/main/stats.c,base,register allocation,149,720,716,,15,register,470,"mov esi, dword ptr [0x57f43c]",470,"mov ecx, dword ptr [0x57f43c]",0,1,0,0,,0,,,,UNRESOLVED
+50,open_load_,00428cfc,src/main/optload.c,base,stack-slot home order,150,672,676,,2,register,353,"add eax, 4",365,"add edi, 4",0,1,0,0,,0,,,,UNRESOLVED
+51,gfx_makefade_,00417040,src/main/gfx_fade.c,base,register allocation,153,172,152,,5,register,53,"xor eax, eax",52,"xor ebx, ebx",0,1,0,0,,0,,,,UNRESOLVED
+52,STREAM_DrawBG_,00438bfc,src/main/stream.c,base,register allocation,157,852,848,,19,register,607,"mov ebx, dword ptr [0x4922a0]",608,"mov eax, dword ptr [0x4922a0]",0,1,0,0,,0,,,,UNRESOLVED
+53,gfx_setfade_,00416f80,src/main/gfx_fade.c,base,register allocation,165,192,180,,5,register,26,"mov ebx, 0x100",23,"mov ecx, 0x100",0,1,0,0,,0,,,,UNRESOLVED
+54,CHUNK_DrawBlit_,00407048,src/main/chunks.c,base,register allocation,175,844,844,179,24,register,92,"mov ebx, dword ptr [ecx + 0x90]",92,"mov eax, dword ptr [ecx + 0x90]",1,4,0,0,,0,1,179,DIFF,UNRESOLVED
+55,write_palette_,0047070c,src/d3d/palette.c,base,register allocation,177,420,408,,9,home,12,"mov dword ptr [ebp - 0x24], eax",12,"mov dword ptr [ebp - 0x28], eax",0,1,0,0,,0,,,,UNRESOLVED
+56,CHUNK_SpawnStreamer_,004075e4,src/main/chunks.c,base,register allocation,180,400,364,,24,,,,,,0,1,0,0,,0,,,,UNRESOLVED
+57,gfx_makecrossfade_,004170ec,src/main/gfx_fade.c,base,register allocation,181,208,176,,5,register,11,"mov esi, dword ptr [ebp + 0xc]",28,"mov edx, dword ptr [ebp + 0xc]",0,1,0,0,,0,,,,UNRESOLVED
+58,do_bullet_camera_,00461bcc,src/main/tr_bull.c,base,register allocation,181,436,436,223,19,register,162,"mov edi, dword ptr [0x491e18]",162,"mov edx, dword ptr [0x491e18]",1,2,0,0,,0,1,223,DIFF,UNRESOLVED
+59,SAVE_ReadTravData_,0042fb18,src/main/savegame.c,base,register allocation,214,1704,1704,311,31,register,1253,"xor ebx, ebx",1253,"xor esi, esi",1,4,0,0,2 4,0,2,24,DIFF,UNRESOLVED
+60,load_texture_surface_,00474e80,src/d3d/texture.c,base,register allocation,236,1284,1280,,31,home,442,"mov dword ptr [ebp - 0x1c], eax",442,"mov dword ptr [ebp - 0x28], eax",0,1,0,0,,0,,,,UNRESOLVED
+61,backdrop_setup_,00475868,src/d3d/gfxtback.c,base,register allocation,237,640,640,268,2,register,332,"lea edx, [ebp - 0x94]",333,"lea ecx, [ebp - 0x94]",0,1,0,0,,0,,,,UNRESOLVED
+62,DAMP_HandleLooking_,004689c8,src/main/tr_damp.c,base,register allocation,239,412,412,371,25,,,,,,0,1,0,0,,0,,,,UNRESOLVED
+63,gif_write_,00420518,src/share/gifwrite.c,base,register allocation,285,536,528,,10,register,8,"mov esi, edx",8,"mov edi, edx",0,3,0,0,,0,,,,UNRESOLVED
+64,gf_text_bigleft_zoom_,00415d8c,src/main/gf_text.c,base,register allocation,301,612,612,328,10,home,8,"mov dword ptr [ebp - 0x44], eax",8,"mov dword ptr [ebp - 0x40], eax",1,2,0,1,,0,,,,UNRESOLVED
+65,trun_ws_nuke_,0043efcc,src/main/tr_alien.c,base,register allocation,302,448,448,377,37,register,31,"mov ecx, dword ptr [0x573a0c]",31,"mov eax, dword ptr [0x573a0c]",1,2,0,0,,0,1,352,DIFF,UNRESOLVED
+66,DRAW_objects_nosort_,0040e018,src/share/drawobj.c,base,stack-slot home order,303,556,556,309,10,home,116,"mov dword ptr [ebp - 0x20], esi",116,"mov dword ptr [ebp - 0x18], esi",1,2,0,0,,0,2,180,DIFF,UNRESOLVED
+67,muse_draw_arena_,00478be8,src/main/muse5.c,base,register allocation,303,1396,1398,,11,register,60,"mov ecx, dword ptr [edx + 0xc]",60,"mov edx, dword ptr [edx + 0xc]",0,1,0,0,,0,,,,UNRESOLVED
+68,finished_material_load_,004194e4,src/main/traverse.c,base,register allocation,339,552,544,,46,register,42,"test eax, eax",43,"test ebx, ebx",0,1,0,0,,0,,,,UNRESOLVED
+69,activate_arena_,00419d00,src/main/traverse.c,base,register allocation,352,632,628,,46,register,57,"mov eax, dword ptr [ebp - 0x18]",57,"mov esi, dword ptr [ebp - 0x18]",0,1,0,0,,0,,,,UNRESOLVED
+70,profile_display_,0043a58c,src/main/timer.c,base,register allocation,428,585,581,,8,register,9,"mov esi, edx",9,"mov edi, edx",0,1,0,0,,0,,,,UNRESOLVED
+71,draw_hud_,00420830,src/main/hud.c,base,stack-slot home order,496,928,928,645,5,home,41,fstp dword ptr [ebp - 0x20],41,fstp dword ptr [ebp - 0x24],1,2,0,0,1 2,1,2,643,DIFF,UNRESOLVED
+72,optkey_action_,00427bbc,src/main/optkey.c,base,register allocation,548,1394,1369,,2,,,,,,0,1,0,0,,0,,,,UNRESOLVED
+73,damage_area_,00463a94,src/main/tr_bull.c,base,register allocation,568,1816,1816,616,19,home,13,"mov dword ptr [ebp - 0x20], eax",13,"mov dword ptr [ebp - 0x6c], eax",1,2,0,0,,0,,,,UNRESOLVED
+74,damp_debug_keys_,00467a70,src/main/tr_damp.c,base,register allocation,639,1292,1248,,25,register,171,"mov eax, 1",172,"mov edx, 1",0,1,0,0,,0,,,,UNRESOLVED
+75,destroy_alien0_,0043d224,src/main/tr_alien.c,base,register allocation,642,1100,1104,,37,home,13,"mov dword ptr [ebp - 0x2c], edx",13,"mov dword ptr [ebp - 0x30], edx",0,1,0,0,,0,,,,UNRESOLVED
+76,DAMP_ControlBomber_,0046bf40,src/main/tr_damp.c,base,register allocation,645,1188,1180,,25,register,104,"test eax, 0x7fffffff",105,"test edi, 0x7fffffff",0,1,0,0,,0,,,,UNRESOLVED
+77,animate_alien_model_,0043ab70,src/main/tr_alien.c,base,register allocation,759,952,936,,37,home,12,"mov dword ptr [ebp - 0x44], edx",12,"mov dword ptr [ebp - 0x40], edx",0,1,0,0,,0,,,,UNRESOLVED
+78,STREAM_init_,00433b50,src/main/stream.c,base,register allocation,885,3168,3180,,19,register,1728,"xor eax, eax",1725,"xor edx, edx",0,1,0,0,,0,,,,UNRESOLVED
+79,DAMP_HandleSliding_,00468db8,src/main/tr_damp.c,base,register allocation,885,1796,1792,,25,register,26,"test edi, edi",25,"test eax, eax",0,1,0,0,,0,,,,UNRESOLVED
+80,DAMP_CheckHang_,00469868,src/main/tr_damp.c,base,register allocation,946,1536,1540,,25,home,18,"mov dword ptr [ebp - 0x34], edx",18,"mov dword ptr [ebp - 0x2c], edx",0,1,0,0,,0,,,,UNRESOLVED
+81,STREAM_action_,004352ac,src/main/stream.c,base,register allocation,1026,1664,1656,,19,register,171,"mov edi, dword ptr [0x520884]",171,"mov esi, dword ptr [0x520884]",0,1,0,0,,0,,,,UNRESOLVED
+82,tpath_alien_,0043c258,src/main/tr_alien.c,base,stack-slot home order,1159,1340,1288,,37,home,13,"lea edi, [ebp - 0x84]",16,"lea edi, [ebp - 0xa4]",0,1,0,0,,0,,,,UNRESOLVED
+83,calc_camera_,004174d0,src/main/traverse.c,base,register allocation,1270,2584,2440,,46,home,78,fst dword ptr [ebp - 0x18],143,fst dword ptr [ebp - 0x20],0,1,0,0,,0,,,,UNRESOLVED
+84,traversal_load_,0041b0c0,src/main/traverse.c,base,register allocation,1288,2472,2388,,46,register,45,"mov ebx, 0x479e3400",32,"mov edx, 0x479e3400",0,1,0,0,,0,,,,UNRESOLVED
+85,traversal_action_,0041d4d8,src/main/traverse.c,base,register allocation,1460,3152,3144,,46,register,380,"test ecx, ecx",431,"test eax, eax",0,1,0,0,,0,,,,UNRESOLVED
+86,tfire_gun_,0041a304,src/main/traverse.c,base,register allocation,1587,2088,2004,,46,home,160,"mov dword ptr [ebp - 0x4c], eax",160,"mov dword ptr [ebp - 0x48], eax",0,1,0,0,,0,,,,UNRESOLVED
+87,tmove_damp_,00466368,src/main/tr_damp.c,base,register allocation,1719,3184,3144,,25,register,194,"mov edx, 0x64",194,"mov eax, 0x64",0,1,0,0,,0,,,,UNRESOLVED
+88,draw_arena_,004185f0,src/main/traverse.c,base,register allocation,1784,2572,2584,,46,home,14,"mov dword ptr [ebp - 0x40], eax",14,"mov dword ptr [ebp - 0x44], eax",0,1,0,0,,0,,,,UNRESOLVED
+89,check_connect_,0041c550,src/main/traverse.c,base,register allocation,2975,3444,3444,3074,46,register,211,"xor eax, dword ptr [ebp - 0x44]",211,"xor edi, dword ptr [ebp - 0x28]",1,2,0,1,,0,1,3074,DIFF,UNRESOLVED
+90,DAMP_ControlSnowBoard_,0046ac4c,src/main/tr_damp.c,base,register allocation,3324,4684,4632,,25,register,14,"mov ecx, 1",14,"mov ebx, 1",0,1,0,0,,0,,,,UNRESOLVED
+91,draw_damp_,004646a4,src/main/tr_damp.c,base,stack-slot home order,3402,6032,6052,,25,home,38,"mov dword ptr [ebp - 0x28], eax",38,"mov dword ptr [ebp - 0x2c], eax",0,1,0,0,,0,,,,UNRESOLVED

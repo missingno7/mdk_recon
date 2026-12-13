@@ -131,6 +131,73 @@ def predict(data,legacy=False):
                 schedule=[[schedule(step['ready'],legacy) for step in b] for b in data.get('sched',[])],
                 homes=stack.predict(data['home'])[2] if 'home' in data else {})
 
+def trace_first(row, leaves=(), rover=(), home=None):
+    """Use a gate.rebuild public with got/want bytes. Returns None if unanchored.
+
+    Permuter: anchor = trace_first(baseline, reg_events, rover_events, home_pass)
+    Choice files: record anchor['want'] and the original source hash, then compare
+    the instruction at that offset after each full TU build. Check peers separately.
+    Trace inputs are optional. Pass the matching public's reg and rover ['events']
+    lists and the full home pass from observe() in the same TU context.
+    """
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
+    def decode(buf):
+        return [(a,(m+' '+v).strip()) for a,_,m,v in md.disasm_lite(bytes(buf),0)]
+    got,want = bytearray(row['got']),row['want']
+    if len(got)==len(want):
+        for offset in row.get('unknown',()):
+            if 0<=offset<len(got):got[offset] = want[offset]
+    return first_divergence(decode(got),decode(want),leaves,rover,home)
+
+def first_divergence(got, want, leaves=(), rover=(), home=None):
+    """Diagnostic only. Pass [(offset, Capstone text), ...] for both extents.
+
+    Join optional trace lists by public. See trace_first for gate integration.
+    Use the output as an anchor to review. Never score unaligned instructions,
+    infer a unique IR owner from a register name, or use this as a match test.
+    """
+    import difflib, re
+    names = 'eax edx ecx ebx esi edi ax dx cx bx si di al ah dl dh cl ch bl bh'.split()
+    masks = dict(zip(names,[0x1000003,0x80000c0,0x4000030,0x200000c,0x10000100,
+        0x20000200,3,192,48,12,256,512,2,1,128,64,32,16,8,4]))
+    token = re.compile(r'\b(?:'+'|'.join(names)+r')\b|ebp - (?:0x[\da-f]+|\d+)')
+    def shape(ins):
+        return token.sub(lambda m:'HOME' if ' - ' in m[0] else 'REG',ins[1])
+    def saves(seq):
+        if [x[1] for x in seq[:2]]!=['push ebp','mov ebp, esp']:return 0
+        end = 2
+        while end<len(seq) and seq[end][1] in ('push ebx','push ecx','push edx','push esi','push edi','push eax'):
+            end += 1
+        return end
+    gend,wend = saves(got),saves(want)
+    seq = difflib.SequenceMatcher(None,list(map(shape,got)),list(map(shape,want)),autojunk=False)
+    for i,j,n in seq.get_matching_blocks():
+        for p,(g,w) in enumerate(zip(got[i:i+n],want[j:j+n])):
+            if i+p<gend or j+p<wend:continue
+            if g[0]!=w[0] and g[1].startswith('pop '):continue
+            for k,(a,b) in enumerate(zip(token.findall(g[1]),token.findall(w[1]))):
+                if a==b:continue
+                d = dict(got=g,want=w,operand=k,old=a,new=b,shape=shape(w),
+                         aligned_run=n,kind='home' if a.startswith('ebp ') else 'register')
+                if d['kind']=='home':
+                    if home is not None and gend and gend==wend:
+                        homes = stack.predict(home)[2]
+                        d['owners'] = [[key for key,loc in homes.items()
+                                        if loc==4*(gend-2)-int(t[6:],0)] for t in (a,b)]
+                else:
+                    old,new = masks[a],masks[b]
+                    d['leaves'] = []
+                    for r in leaves:
+                        if r.get('actual')!=old or new not in r['choices']:continue
+                        busy = r.get('exclude',0)
+                        d['leaves'].append(dict(name=r['name'],savings=r['savings'],
+                            first=r.get('first'),last=r.get('last'),busy=bool(new&busy),
+                            affinity=[affinity(r,x) for x in (old,new)]))
+                    d['scratch'] = [i for i,x in enumerate(scratch(rover)) if x==old]
+                return d
+    return None
+
 def observer(mode):
     from stackslots import trace
     class Watch(trace.Trace):

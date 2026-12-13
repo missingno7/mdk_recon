@@ -1,0 +1,20 @@
+--- a/src/main/tr_bull.c
++++ b/src/main/tr_bull.c
+@@ -780,15 +780,14 @@
+ {
+     Point3D above;
+     arena_struct *arena;
+-    BspNode *node;
++    BspNode *node = NULL;
+     if (damp_activepowerup) return 0;
+     if (!BULLET_TraceTarget(&VIEW.vrp,(Point3D *)VIEW.norm_mat[2],-5000.0f,target,0,0,3,0x30,0)) return 0;
+     target->x+=(double)VIEW.norm_mat[2][0]; target->y+=(double)VIEW.norm_mat[2][1]; target->z+=(double)VIEW.norm_mat[2][2];
+     above.x=target->x; above.y=target->y; above.z=target->z+1000.0;
+     arena=damp_arena;
+     node=intersect_bsp(&above,target,arena->nodes,arena->tris,arena->verts,target);
+-    if (!node && damp_arenashow && !damp_mat_loading) {
+-        arena=damp_arenashow;
++    if (!node && (arena = damp_arenashow) && !damp_mat_loading) {
+         node=intersect_bsp(&above,target,arena->nodes,arena->tris,arena->verts,target);
+     }
+     if (node) return 0;

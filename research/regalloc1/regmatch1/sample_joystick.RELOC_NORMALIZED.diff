@@ -1,0 +1,24 @@
+--- a/src/share/wininput.c
++++ b/src/share/wininput.c
+@@ -86,16 +86,17 @@
+ 
+ #define SAMPLE_AXIS(bit, field, i)                         \
+     if (mask & (bit)) {                                    \
+-        float value = ((int)info.field - joy_center[i]) * joy_scale[i]; \
+-        if (fabs(value) < 0.2)                             \
+-            value = 0.0f;                                  \
+-        axes[i] = value;                                   \
++        axis_##field = ((int)info.field - joy_center[i]) * joy_scale[i]; \
++        if (fabs(axis_##field) < 0.2)                             \
++            axis_##field = 0.0f;                                  \
++        axes[i] = axis_##field;                                   \
+     }
+ 
+ /* UNRESOLVED: byte mismatch at +e4 */
+ void sample_joystick(int mask, float *axes, int *buttons)
+ {
+     JoyInfo info;
++    float axis_v, axis_x, axis_y, axis_z, axis_r, axis_u;
+     init_joystick();
+     memset(axes, 0, 6 * sizeof(*axes));
+     *buttons = 0;
