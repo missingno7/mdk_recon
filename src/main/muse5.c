@@ -36,8 +36,8 @@ extern int white_flash, red_flash, last_white_flash, last_red_flash;
 extern float damp_vpn, camera_shake;
 extern int faded;
 extern void sniper_forceout(void), damp_chaingunsound(int), airstrike_anim(int);
-extern void start_finish(int);
-extern float dist2d(Point3D *, Point3D *);
+extern void finish_init(int show_flic);
+extern float DISTANCE2(Point3D *a, Point3D *b);
 extern void tcmd_alien(alien_data *), tpath_alien(alien_data *), toper_alien(alien_data *);
 extern void tgrav_alien(alien_data *), tinertia_alien(alien_data *), animate_alien(alien_data *);
 extern void MDK_UpdateGameTimer(void);
@@ -53,7 +53,7 @@ extern float damp_sshakex, damp_sshakey;
 
 int camera_state, camera_smooth;
 
-extern Point3D2D *DRAW_GetVertexSpace(int);
+extern Point3D2D *DRAW_GetVertexSpace(int count);
 extern void DRAW_FreeVertexSpace(void *, int);
 extern void draw_damp(BspObject *), draw_alien(BspObject *), draw_sprite(BspObject *);
 extern void CHUNK_DrawDebris(BspObject *);
@@ -67,7 +67,7 @@ extern int damp_platobj, damp_controlalienflags;
 extern BoundBox player_bounds;
 extern Point3D2D projected_damp;
 extern int damp_ix, damp_iy, damp_height, split_parts;
-void muse_draw_arena(arena_struct *);
+void muse_draw_arena(arena_struct *arena);
 
 float cutscene_camera, last_zang, last_camdist;
 Point3D last_pos;
@@ -140,7 +140,7 @@ void muse5_gunta_die(void)
         cutscene = 61;
         camera_state = 11;
         last_camdist = 45;
-        sincos_deg(MOTION(camera_alien).vpn, &sinta, &costa);
+        sincosd(MOTION(camera_alien).vpn, &sinta, &costa);
         last_pos.x = MOTION(camera_alien).pos.x + costa * last_camdist;
         last_pos.y = MOTION(camera_alien).pos.y + sinta * last_camdist;
         last_pos.z = MOTION(camera_alien).pos.z + 3;
@@ -174,7 +174,7 @@ void gunt10_gunta_leave(void)
 void muse5_do_flic(void)
 {
     cutscene = 81;
-    start_finish(1);
+    finish_init(1);
 }
 
 
@@ -188,7 +188,7 @@ void muse5_command(alien_data *alien, int command)
     else if (command == 61) muse5_gunta_die();
     else if (command == 81) {
         cutscene = 81;
-        start_finish(1);
+        finish_init(1);
     } else if (command == 91) {
         camera_alien = alien;
         gunt10_gunta_leave();
@@ -226,10 +226,10 @@ void muse_calc_camera(void)
         if (pos.z < -2260) pos.z = -2260;
         xdiff = MOTION(camera_alien).pos.x - pos.x;
         ydiff = MOTION(camera_alien).pos.y - pos.y;
-        newvpn = 90 - atan2_deg(ydiff, xdiff);
+        newvpn = 90 - atand2pos(ydiff, xdiff);
         zdiff = MOTION(camera_alien).pos.z + 3 - pos.z;
-        xydiff = dist2d(&pos, &MOTION(camera_alien).pos);
-        newzang = -atan2_deg(zdiff, xydiff);
+        xydiff = DISTANCE2(&pos, &MOTION(camera_alien).pos);
+        newzang = -atand2pos(zdiff, xydiff);
         if (newzang < -180) newzang += 360;
         newcamdist = xydiff;
         if (xydiff >= 12) camera_state = 1;
@@ -237,7 +237,7 @@ void muse_calc_camera(void)
     } else if (camera_state < 11) {
         int distance = camera_state == 1 ? 12 : 25;
         newcamdist = 0.9 * last_camdist + 0.1 * distance;
-        sincos_deg(MOTION(camera_alien).vpn + 150, &sinta, &costa);
+        sincosd(MOTION(camera_alien).vpn + 150, &sinta, &costa);
         pos.x = MOTION(camera_alien).pos.x + costa * newcamdist;
         pos.y = MOTION(camera_alien).pos.y + sinta * newcamdist;
         if (camera_state == 2) {
@@ -252,9 +252,9 @@ void muse_calc_camera(void)
         {
             Point3D *target = &MOTION(camera_alien).pos;
             zdiff = target->z + 3 - pos.z;
-            xydiff = dist2d(&pos, target);
+            xydiff = DISTANCE2(&pos, target);
         }
-        newzang = -atan2_deg(zdiff, xydiff);
+        newzang = -atand2pos(zdiff, xydiff);
         if (newzang < -180) newzang += 360;
         newvpn = 90 - MOTION(camera_alien).vpn + 30;
         if (camera_smooth > 0) {
@@ -274,10 +274,10 @@ void muse_calc_camera(void)
         pos = last_pos;
         xdiff = MOTION(camera_alien).pos.x - pos.x;
         ydiff = MOTION(camera_alien).pos.y - pos.y;
-        newvpn = 90 - atan2_deg(ydiff, xdiff);
+        newvpn = 90 - atand2pos(ydiff, xdiff);
         zdiff = MOTION(camera_alien).pos.z + 3 - pos.z;
-        xydiff = dist2d(&pos, &MOTION(camera_alien).pos);
-        newzang = -atan2_deg(zdiff, xydiff);
+        xydiff = DISTANCE2(&pos, &MOTION(camera_alien).pos);
+        newzang = -atand2pos(zdiff, xydiff);
         if (newzang < -180) newzang += 360;
         newcamdist = xydiff;
         camera_smooth = 1800;
@@ -286,8 +286,8 @@ void muse_calc_camera(void)
     last_zang = newzang;
     last_vpn = newvpn;
     VIEW.vpn_ang = newvpn;
-    sincos_deg(newvpn, &sinta, &costa);
-    sincos_deg(last_zang, &sinza, &cosza);
+    sincosd(newvpn, &sinta, &costa);
+    sincosd(last_zang, &sinza, &cosza);
     VIEW.vpn.x = -sinta * cosza;
     VIEW.vpn.y = -costa * cosza;
     VIEW.vpn.z = sinza;
@@ -373,7 +373,7 @@ void muse_action(void)
 
     muse_calc_camera();
     camera_noroll = VIEW.vup_ang + VIEW.vup_off == 0;
-    set_projection(0);
+    xform_set_scr(0);
     CHUNK_ProcessChunkList(damp_arena);
     FAN_HandleFans(damp_arena);
     for (i = 0; i < 2; i++) {

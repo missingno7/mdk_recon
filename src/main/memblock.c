@@ -28,7 +28,7 @@ void MemBlockInit(void)
 
 /* Release the backing store as a single allocation. */
 
-void MemBlockDone(void)
+void memblock_finit(void)
 {
     mem_free(memblock.game, SOURCE, __LINE__);
 }
@@ -37,57 +37,57 @@ extern void FatalError(char *);
 
 /* The callers supply the aligned size even with this generic message. */
 
-void MemBlockOverflow(int size)
+void memblock_fatal_oom(int size)
 {
-    ShowError(resource_find("OOM"));
+    show_error(gf_text_find("OOM"));
     QuitGame(999);
 }
 
 #define ROUND_SIZE(n) (((n) + 7) & ~7)
 
-byte *AllocGame(int size)
+byte *memblock_game(int size)
 {
     byte *p = memblock.gameend;
     size = ROUND_SIZE(size);
     memblock.gameend += size;
     if (memblock.gameend > memblock.memend)
-        MemBlockOverflow(size);
+        memblock_fatal_oom(size);
     memblock.level = memblock.gameend;
     memblock.levelend = memblock.gameend;
     return p;
 }
 
-void ResetLevel(void)
+void memblock_reset_level(void)
 {
     memblock.level = memblock.gameend;
     memblock.levelend = memblock.gameend;
 }
 
-void *mem_alloc(int size)
+void *memblock_level(int size)
 {
     byte *p = memblock.levelend;
     size = ROUND_SIZE(size);
     memblock.levelend += size;
     if (memblock.levelend > memblock.memend)
-        MemBlockOverflow(size);
+        memblock_fatal_oom(size);
     return p;
 }
 
-byte *AllocMto(int size)
+byte *memblock_overlay(int size)
 {
     memblock.mto = memblock.levelend;
     size = ROUND_SIZE(size);
     memblock.sizemto = size;
     memblock.cbsp = memblock.mto + memblock.sizemto;
     if (memblock.cbsp > memblock.memend)
-        MemBlockOverflow(size);
+        memblock_fatal_oom(size);
     memblock.sizecbsp = memblock.memend - memblock.cbsp;
     memblock.cbsp1 = 0;
     memblock.cbsp2 = 0;
     return memblock.mto;
 }
 
-byte *AllocCorridor(int size)
+byte *memblock_corridor(int size)
 {
     byte *p;
     size = ROUND_SIZE(size);
@@ -101,7 +101,7 @@ byte *AllocCorridor(int size)
         FatalError("3 Cooridors not allowed for arena");
     }
     if (memblock.cbsp1 + memblock.cbsp2 > memblock.sizecbsp)
-        MemBlockOverflow(size);
+        memblock_fatal_oom(size);
     return p;
 }
 

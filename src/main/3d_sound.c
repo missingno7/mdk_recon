@@ -45,18 +45,18 @@ extern void SndExit(void);
 extern void SndVolume(void *, int);
 extern void SndFrequency(void *, int);
 extern void SndPan(void *, int);
-extern void *SndPlay(void *, int, int, int, int, s3d *);
+extern void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound);
 extern void SndStop(void *);
 extern void SndPoll(void);
-extern void SndPause(void *);
+extern void SndPause(void *handle);
 extern void SndResume(void *);
 extern void *SndLoad(void *, int, int, int, int, int, int);
 extern void SndFree(void *);
 
 static s3d *SOUND_GetSound(void);
 
-static void SOUND_ProcessSound(s3d *);
-static void SOUND_ProcessConicSound(s3d *);
+static void SOUND_ProcessSound(s3d *me);
+static void SOUND_ProcessConicSound(s3d *me);
 
 void SOUND_Init(int do_enable)
 {
@@ -85,7 +85,7 @@ void SOUND_UnInit(void)
     if (!(sound_mode.flags & INITIALIZED))
         return;
     SOUND_Silence();
-    SOUND_FreeAll();
+    SOUND_UnLoadAll();
     sound_mode.flags = 0;
     SndExit();
 }
@@ -137,7 +137,7 @@ void SOUND_StopDup(s3d *snd)
     SndPoll();
 }
 
-void sound_stop(ssam *samp)
+void SOUND_StopOne(ssam *samp)
 {
     s3d *snd, *next;
     if (!samp)
@@ -149,14 +149,14 @@ void sound_stop(ssam *samp)
     }
 }
 
-int sound_is_playing(ssam *samp)
+int SOUND_IsPlayingOne(ssam *samp)
 {
-    if (sound_find_voice(samp))
+    if (SOUND_GetPlay(samp))
         return 1;
     return 0;
 }
 
-s3d *sound_play_3d(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
+s3d *SOUND_Start3DDup(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
                    Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade)
 {
     s3d *snd;
@@ -198,14 +198,14 @@ s3d *sound_play_3d(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
     return snd;
 }
 
-s3d *sound_restart_3d(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
+s3d *SOUND_Start3DOne(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
                       Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade)
 {
-    sound_stop(samp);
-    return sound_play_3d(ownersptr, samp, flags, pos, ownerpos, ownermat, volume, pitch, distfade);
+    SOUND_StopOne(samp);
+    return SOUND_Start3DDup(ownersptr, samp, flags, pos, ownerpos, ownermat, volume, pitch, distfade);
 }
 
-s3d *sound_play_2d(ssam *samp)
+s3d *SOUND_SpotEffectDup(ssam *samp)
 {
     s3d *snd;
     char msg[80];
@@ -236,21 +236,21 @@ s3d *sound_play_2d(ssam *samp)
     return snd;
 }
 
-s3d *sound_play_2d_ex(ssam *samp, int restart)
+s3d *SOUND_SpotEffectOne(ssam *samp, int restart)
 {
     s3d *snd;
     if (restart) {
-        sound_stop(samp);
-        snd = sound_play_2d(samp);
+        SOUND_StopOne(samp);
+        snd = SOUND_SpotEffectDup(samp);
     } else {
-        snd = sound_find_voice(samp);
+        snd = SOUND_GetPlay(samp);
         if (!snd)
-            snd = sound_play_2d(samp);
+            snd = SOUND_SpotEffectDup(samp);
     }
     return snd;
 }
 
-s3d *sound_play_2d_freq(ssam *samp, int freq)
+s3d *SOUND_SpotEffectDupFreq(ssam *samp, int freq)
 {
     s3d *snd;
     char msg[80];
@@ -281,16 +281,16 @@ s3d *sound_play_2d_freq(ssam *samp, int freq)
     return snd;
 }
 
-s3d *sound_play_2d_freq_ex(ssam *samp, int restart, int freq)
+s3d *SOUND_SpotEffectOneFreq(ssam *samp, int restart, int freq)
 {
     s3d *snd;
     if (restart) {
-        sound_stop(samp);
-        snd = sound_play_2d_freq(samp, freq);
+        SOUND_StopOne(samp);
+        snd = SOUND_SpotEffectDupFreq(samp, freq);
     } else {
-        snd = sound_find_voice(samp);
+        snd = SOUND_GetPlay(samp);
         if (!snd)
-            snd = sound_play_2d_freq(samp, freq);
+            snd = SOUND_SpotEffectDupFreq(samp, freq);
         else {
             snd->currentfreq = freq;
             SndFrequency(snd->instance, freq);
@@ -321,7 +321,7 @@ void SOUND_Pause(void)
     }
 }
 
-void SOUND_PauseEffects(void)
+void SOUND_PauseAllButMusic(void)
 {
     s3d *snd, *next;
     for (snd = sound_mode.activesounds.next; snd != &sound_mode.activesounds; snd = next) {
@@ -371,7 +371,7 @@ static s3d *SOUND_GetSound(void)
     return snd;
 }
 
-s3d *sound_find_voice(ssam *samp)
+s3d *SOUND_GetPlay(ssam *samp)
 {
     s3d *snd;
     if (!samp)
@@ -601,7 +601,7 @@ static void SOUND_ProcessConicSound(s3d *me)
 }
 
 
-ssam *snd_load(char *name, Wave *image, int volume, int flags)
+ssam *SOUND_Load(char *name, Wave *image, int volume, int flags)
 {
     char msg[80];
     ssam *samp;
@@ -611,7 +611,7 @@ ssam *snd_load(char *name, Wave *image, int volume, int flags)
 
     if (!(sound_mode.flags & INITIALIZED))
         return NULL;
-    if (sound_find(name)) {
+    if (SOUND_Lookup(name)) {
         sprintf(msg, "Duplicate sound %s", name);
         debug_error(msg);
         return NULL;
@@ -655,7 +655,7 @@ ssam *snd_load(char *name, Wave *image, int volume, int flags)
     return samp;
 }
 
-void SOUND_Free(ssam *samp)
+void SOUND_UnLoad(ssam *samp)
 {
     ssam **link;
     if (!samp)
@@ -674,16 +674,16 @@ void SOUND_Free(ssam *samp)
     }
 }
 
-void SOUND_FreeAll(void)
+void SOUND_UnLoadAll(void)
 {
     ssam *samp, *next;
     for (samp = sound_mode.activesamples; samp; samp = next) {
         next = samp->next;
-        SOUND_Free(samp);
+        SOUND_UnLoad(samp);
     }
 }
 
-ssam *sound_find(char *name)
+ssam *SOUND_Lookup(char *name)
 {
     ssam *samp;
     for (samp = sound_mode.activesamples; samp; samp = samp->next)

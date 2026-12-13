@@ -6,8 +6,8 @@
 
 #include "stream.h"
 #include "xform3d.h"
-extern Object *find_model_part(alien_data *, char *);
-extern void model_draw_triangle(Point3D2D *, Point3D2D *, Point3D2D *, TexUV *, TexUV *, TexUV *, int);
+extern Object *ALIEN_FindPart(alien_data *me, char *name);
+extern void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c, int material);
 extern TexUV null_uv;
 extern matdef *wmibtex;
 
@@ -95,7 +95,7 @@ void STREAMER_AddSection(STREAMER *me, char *partname, int index)
         if (!partname)
             part = me->alien->model->objlist;
         else {
-            part = find_model_part(me->alien, partname);
+            part = ALIEN_FindPart(me->alien, partname);
             if (!part) {
                 debug_error(partname);
                 return;
@@ -205,9 +205,9 @@ void STREAMER_Draw2(STREAMER *me, float *cammat)
         else
             colour = -1054;
         for (part = 0; part < me->nparts; part++) {
-            model_draw_triangle(&pnts[row-1][part], &pnts[row-1][part+1], &pnts[row][part+1],
+            draw_tri(&pnts[row-1][part], &pnts[row-1][part+1], &pnts[row][part+1],
                                 &null_uv, &null_uv, &null_uv, colour);
-            model_draw_triangle(&pnts[row-1][part], &pnts[row][part], &pnts[row][part+1],
+            draw_tri(&pnts[row-1][part], &pnts[row][part], &pnts[row][part+1],
                                 &null_uv, &null_uv, &null_uv, colour);
         }
     }
@@ -246,9 +246,9 @@ void STREAMER_Draw3(STREAMER *me, float *cammat)
         else
             uv = trail_middle;
         for (j = 0; j < me->nparts; j++) {
-            model_draw_triangle(&pnts[i-1][j], &pnts[i-1][j+1], &pnts[i][j+1],
+            draw_tri(&pnts[i-1][j], &pnts[i-1][j+1], &pnts[i][j+1],
                                 &uv[0], &uv[1], &uv[2], 0);
-            model_draw_triangle(&pnts[i-1][j], &pnts[i][j], &pnts[i][j+1],
+            draw_tri(&pnts[i-1][j], &pnts[i][j], &pnts[i][j+1],
                                 &uv[0], &uv[3], &uv[2], 0);
         }
     }

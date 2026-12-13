@@ -4,7 +4,7 @@
 
 byte *screen;
 
-byte *AllocGame(int size);
+byte *memblock_game(int size);
 void start_screen_display(void);
 void stop_screen_display(void);
 
@@ -15,7 +15,7 @@ void screen_plot(int x, int y, byte colour)
 
 void alloc_screen(void)
 {
-    screen = AllocGame(SCREEN_WIDTH * (SCREEN_HEIGHT + 2));
+    screen = memblock_game(SCREEN_WIDTH * (SCREEN_HEIGHT + 2));
     memset(screen, 's', SCREEN_WIDTH);
     memset(screen + SCREEN_WIDTH * (SCREEN_HEIGHT + 1), 'e', SCREEN_WIDTH);
     screen += SCREEN_WIDTH;

@@ -25,9 +25,9 @@ static void speed_grid(void)
     float s[3], co[3];
     struct Vertex c, a, b, swap;
 
-    sincos_deg(perf_angle, &s[0], &co[0]);
-    sincos_deg(perf_angle + 120.0, &s[1], &co[1]);
-    sincos_deg(perf_angle + 240.0, &s[2], &co[2]);
+    sincosd(perf_angle, &s[0], &co[0]);
+    sincosd(perf_angle + 120.0, &s[1], &co[1]);
+    sincosd(perf_angle + 240.0, &s[2], &co[2]);
     perf_angle += 3.0;
     ax = s[0] * 80;
     ay = co[0] * 50;
@@ -161,7 +161,7 @@ float measure_speed(void)
     perf_elapsed = 0;
     interval = 0;
     previous = 100;
-    message = resource_find("FAILWAIT");
+    message = gf_text_find("FAILWAIT");
 
     while (perf_elapsed < 10) {
         start_frame();
@@ -176,10 +176,10 @@ float measure_speed(void)
         if (average <= 0.1) average = 0.1;
         speed = 125.0 / average;
         sprintf(text, "%d", (int)(speed + 0.5));
-        draw_text(0, 300, 300, text);
+        gf_text_smallleft(0, 300, 300, text);
         minutes = perf_elapsed * (1.0 / 60);
         sprintf(text, "%d:%.1f", minutes, perf_elapsed - minutes * 60);
-        draw_text(0, 300, 330, text);
+        gf_text_smallleft(0, 300, 330, text);
         end_frame();
 
         saved = timer_mode;

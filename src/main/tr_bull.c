@@ -1,15 +1,15 @@
 /* Inferred path main/tr_bull.c from the PC function group. */
 #include "tr_bull.h"
 #include "plane.h"
-#include "mac_names.h"
+
 extern int bullet_view_mode, stereo_eye;
 extern int *bullet_camera_anim;
 extern int bullet_camera_left[2], bullet_camera_centre[2], bullet_camera_right[2];
 extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
 extern void set_stereo_eye(int);
 extern void sky_draw(int *, int *);
-extern void fill_box(int, int, int, int, int);
-extern void rle_draw_hotspot(int, int, void *);
+extern void gf_fillrect(int color, int left, int top, int right, int bottom);
+extern void draw_anim(int, int, void *);
 
 #include <string.h>
 #include <math.h>
@@ -21,21 +21,21 @@ extern int air_strike, target_ticks;
 extern float damp_vpn, pitch_adjust;
 
 extern void *locked_object;
-extern int find_named_enemy(char *);
+extern int find_named_enemy(char *name);
 extern void GenerateBonesAirstrike(void);
-extern int partmatch(char *, char *, int);
-extern int hit_vec_bbox_2(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *);
+extern int partmatch(char *name, char *header, int idindex);
+extern int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide);
 
 #include "drawtri.h"
 #include "materials.h"
 extern int option_b;
-extern void CalculateObjectTFBBOX(BoundBox *, Object *, float *);
+extern void CalculateObjectTFBBOX(BoundBox *box, Object *obj, float *matrix);
 extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 #include "bsp_object.h"
 
 #include "motion.h"
 extern float g_frame_dt, g_frame_dt_ticks;
-extern float BulletTurn(bullet_data *, Point3D *);
+extern float BulletTurn(bullet_data *b, Point3D *target);
 extern void tpath_get_point(void *, float, Point3D *);
 extern bullet_data *current_mortar;
 #include "world.h"
@@ -46,19 +46,19 @@ typedef struct { int length; char path_data[36]; } MortarPathSegment;
 typedef struct { int count; MortarPathSegment segment[1]; } MortarPath;
 #pragma pack()
 
-extern int FAN_Check(arena_struct *,Point3D *,Point3D *,int);
-extern unsigned char BSP_RegisterHit(arena_struct *, Triangle *, int,int,int,Point3D *,Point3D *,Point3D *);
+extern int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
+extern unsigned char BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind, int hittype, Point3D *hitpos, Point3D *pos, Point3D *lastpos);
 extern Triangle *intersect_bsp_gettri(void);
-extern BspNode *intersect_bsp(Point3D *,Point3D *,BspNode *,Triangle *,Point3D *,Point3D *);
-extern void create_ricochet(arena_struct *,Point3D *,char *,int,int);
-extern void explosion_spawn(arena_struct *,Point3D *,float);
-void damage_area(Point3D *,int,float,int,alien_data *,int,int);
+extern BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
+extern void create_ricochet(arena_struct *arena, Point3D *pos, char *name, int count, int kind);
+extern void make_explosion(arena_struct *arena, Point3D *pos, float scale);
+void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *direct,int flags,int weapon);
 
-extern float distance3d(Point3D *,Point3D *), distance_sq(Point3D *,Point3D *);
+extern float DISTANCE(Point3D *,Point3D *), DISTANCESQ(Point3D *,Point3D *);
 
 extern int damp_activepowerup;
-extern int hit_vec_bbox_ugly(Point3D *,Point3D *,BoundBox *);
-extern void find_hit(Point3D *,Point3D *,alien_data *,int *,int *);
+extern int hit_vec_bbox_ugly(Point3D *p1, Point3D *p2, BoundBox *box);
+extern void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *atriindx);
 extern int damp_arenashowon;
 extern Point3D bullet_cylinder;
 
@@ -81,11 +81,11 @@ extern alien_data *damp_controlalien;
 extern float damp_hurtmeter;
 extern void hurt_damp(int,Point3D *), destroy_alien(alien_data *,Point3D *,float);
 
-void reset_bullet_camera(bullet_data *);
-void BulletHitWall(arena_struct *,bullet_data *,int,int,Point3D *,Point3D *);
-void bullet_grenade_explode(bullet_data *,int,float,alien_data *);
-int check_part_in_area(BoundBox *,Point3D *,Point3D *,int,float,float *);
-int BULLET_TraceTarget(Point3D *,Point3D *,float,Point3D *,alien_data **,BspNode **,int,int,int);
+void reset_bullet_camera(bullet_data *b);
+void BulletHitWall(arena_struct *arena, bullet_data *b, int hitmode, int strength, Point3D *hit, Point3D *oldpos);
+void bullet_grenade_explode(bullet_data *b,int amount,float radius,alien_data *hit);
+int check_part_in_area(BoundBox *box,Point3D *centre,Point3D *origin,int amount,float radius,float *distance);
+int BULLET_TraceTarget(Point3D *start,Point3D *direction,float length,Point3D *hit, alien_data **hit_alien,BspNode **hit_node,int flags,int exclude,int include);
 void calc_bullet_camera(int index)
 {
     bullet_data *b = &bullets[index];
@@ -96,7 +96,7 @@ void calc_bullet_camera(int index)
     if (b->type == 4) {
         dx = b->pos.x-b->campos.x;
         dy = b->pos.y-b->campos.y;
-        VIEW.vpn_ang = 90.0f - atan2_deg(dy, dx);
+        VIEW.vpn_ang = 90.0f - atand2pos(dy, dx);
         pitch = -b->zspeed * 0.5;
         if (pitch > 60.0f) pitch = 60.0f;
         else if (pitch < (float)-60.0) pitch = -60.0f;
@@ -104,8 +104,8 @@ void calc_bullet_camera(int index)
         pitch = b->vpnz;
         VIEW.vpn_ang = 90.0f - b->vpn;
     }
-    sincos_deg(VIEW.vpn_ang, &yaw_s, &yaw_c);
-    sincos_deg(pitch, &pitch_s, &pitch_c);
+    sincosd(VIEW.vpn_ang, &yaw_s, &yaw_c);
+    sincosd(pitch, &pitch_s, &pitch_c);
     VIEW.vpn.x = -yaw_s * pitch_c;
     VIEW.vpn.z = pitch_s;
     VIEW.vpn.y = -yaw_c * pitch_c;
@@ -113,7 +113,7 @@ void calc_bullet_camera(int index)
     VIEW.vpn_final_sin_zang = pitch_s;
     VIEW.vpn_final_cos_zang = pitch_c;
     VIEW.vrp = b->campos;
-    sincos_deg(0, &roll_s, &roll_c);
+    sincosd(0, &roll_s, &roll_c);
     VIEW.vup.x = yaw_c*roll_s + yaw_s*roll_c*pitch_s;
     VIEW.vup.y = -yaw_s*roll_s + yaw_c*roll_c*pitch_s;
     VIEW.vup.z = roll_c*pitch_c;
@@ -148,11 +148,11 @@ void draw_bview(int index)
 {
     bullet_data *b = &bullets[index];
     if (!b->state || b->timer <= 0) return;
-    set_projection(index+2);
+    xform_set_scr(index+2);
     {
         arena_struct *saved = damp_arena; damp_arena = 0;
-        if (damp_arenashow && !damp_mat_loading) arena_build_drawlist(damp_arenashow);
-        arena_build_drawlist(saved);
+        if (damp_arenashow && !damp_mat_loading) draw_arena(damp_arenashow);
+        draw_arena(saved);
         damp_arena = saved;
     }
 }
@@ -181,14 +181,14 @@ void do_bullet_camera(int index, int *sky, int *sky2, int x1,
     }
     if (drawscreen && pass == 1 && colour != -1) {
         if (bullets[index].state == 4) {
-            rle_draw_hotspot(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);
+            draw_anim(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);
             if (!stereo || stereo_eye == 1) {
                 ticks = g_frame_ticks;
                 if (ticks > 2) ticks = 2;
                 bullets[index].frame += ticks;
                 if (bullets[index].frame >= bullet_camera_anim[0]*2) bullets[index].frame = bullet_camera_anim[0]*2-1;
             }
-        } else fill_box(colour, x1, y1, x2, y2);
+        } else gf_fillrect(colour, x1, y1, x2, y2);
     }
 }
 
@@ -217,13 +217,13 @@ void create_bullet(void)
             --player.bullets[5];
             if (!player.nbullets_loaded) player.load_time = 3.0;
             GenerateBonesAirstrike();
-        } else sound_play_2d_ex(traverse_sounds.airstrike_error_sound,1);
+        } else SOUND_SpotEffectOne(traverse_sounds.airstrike_error_sound,1);
         return;
     }
     for (i=0; i<3 && bullets[i].state; ++i) { }
     if (i==3) return;
     target_ticks=0;
-    sound_play_2d(traverse_sounds.sniper_shot_sample);
+    SOUND_SpotEffectDup(traverse_sounds.sniper_shot_sample);
     b=&bullets[i];
     memset(b,0,sizeof(*b));
     b->state=1; b->enemy=&enemies[1]; b->pos=VIEW.vrp;
@@ -240,7 +240,7 @@ void create_bullet(void)
     case 3: b->timer=240; b->type=3; b->moveme=BulletMoveHome; b->speed=400.0;
             --player.bullets[3]; b->enemy=&enemies[find_named_enemy("SW_HGREN")]; break;
     case 4: b->timer=450; b->type=4; b->moveme=BulletMoveGrenade;
-            --player.bullets[4]; sincos_deg(b->vpnz,&s,&c);
+            --player.bullets[4]; sincosd(b->vpnz,&s,&c);
             b->speed=c*150.0f; b->zspeed=s*(float)-150.0;
             b->enemy=&enemies[find_named_enemy("SW_LGREN")]; break;
     }
@@ -331,7 +331,7 @@ void draw_bullet(BspObject *object)
     if (!option_b) {
         saved=materials.active_textures;
         materials.active_textures=enemy->matlkup;
-        model_draw_parts(enemy->objlist,enemy->numobjs,transform,0);
+        DRAW_objects(enemy->objlist,enemy->numobjs,transform,0);
         materials.active_textures=saved;
     } else DRAW_CreatePolyList(enemy->objlist,enemy->numobjs,transform,enemy->matlkup,0);
 }
@@ -339,8 +339,8 @@ void draw_bullet(BspObject *object)
 void reset_bullet_camera(bullet_data *b)
 {
     float sv,cv,cz,sz;
-    sincos_deg(b->vpn,&sv,&cv);
-    sincos_deg(b->vpnz,&sz,&cz);
+    sincosd(b->vpn,&sv,&cv);
+    sincosd(b->vpnz,&sz,&cz);
     b->campos.x=b->pos.x-b->camdist*cv*cz;
     b->campos.y=b->pos.y-b->camdist*sv*cz;
     b->campos.z=b->pos.z+b->camdist*sz;
@@ -401,7 +401,7 @@ void tmove_bullet(bullet_data *b)
                 if (BSP_RegisterHit(arena,triangle,0,1,b->type,&hit,&b->pos,&oldpos)&2) {
                     reflect_xy=1.05f; reflect_z=1.25f;
                 }
-                sincos_deg(b->vpn,&s,&c);
+                sincosd(b->vpn,&s,&c);
                 velocity.x=b->speed*c; velocity.y=b->speed*s; velocity.z=b->zspeed;
                 normal_speed=DOT(*plane,velocity);
                 reflect_xy*=normal_speed;
@@ -412,7 +412,7 @@ void tmove_bullet(bullet_data *b)
                 b->pos=hit; b->zspeed=velocity.z;
                 if (b->zspeed>0 && b->zspeed<4) b->zspeed=0;
                 b->speed=(float)sqrt(velocity.x*velocity.x+velocity.y*velocity.y);
-                if (b->speed>0.0) b->vpn=atan2_deg(velocity.y,velocity.x);
+                if (b->speed>0.0) b->vpn=atand2pos(velocity.y,velocity.x);
                 if (b->timer>15 && b->speed<0.5 && b->zspeed<1.0) b->timer=15;
             }
         } else {
@@ -497,7 +497,7 @@ void BulletHitWall(arena_struct *arena, bullet_data *b, int hitmode, int strengt
 void BulletMoveNormal(bullet_data *b)
 {
     float sv,cv,cz,sz;
-    sincos_deg(b->vpn,&sv,&cv); sincos_deg(b->vpnz,&sz,&cz);
+    sincosd(b->vpn,&sv,&cv); sincosd(b->vpnz,&sz,&cz);
     b->pos.x += b->speed*g_frame_dt*cv*cz;
     b->pos.y += b->speed*g_frame_dt*sv*cz;
     b->pos.z -= b->speed*g_frame_dt*sz;
@@ -541,7 +541,7 @@ float BulletTurn(bullet_data *b, Point3D *target)
     float angle, dx, dy, dz, turn, delta, error;
     dx=target->x-b->pos.x; dy=target->y-b->pos.y; dz=target->z-b->pos.z;
     if (!dx && !dy) angle=b->vpn;
-    else angle=atan2_deg(dy,dx);
+    else angle=atand2pos(dy,dx);
     delta=angle-b->vpn;
     if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
     else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
@@ -557,7 +557,7 @@ float BulletTurn(bullet_data *b, Point3D *target)
     if (b->vpn>=360.0f) b->vpn-=360.0f;
     if (b->vpn<0) b->vpn+=360.0f;
     dx=(float)sqrt(dx*dx+dy*dy);
-    delta=360.0f-atan2_deg(dz,dx)-b->vpnz;
+    delta=360.0f-atand2pos(dz,dx)-b->vpnz;
     if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
     else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
     error+=(float)fabs(delta);
@@ -615,7 +615,7 @@ void BulletMoveGrenade(bullet_data *b)
     } else if (damp_arenashow && !damp_mat_loading && FAN_Check(damp_arenashow,&b->pos,&vel,4)) {
         b->zspeed=vel.z;
     }
-    sincos_deg(b->vpn,&s,&ratio);
+    sincosd(b->vpn,&s,&ratio);
     b->pos.x+=b->speed*g_frame_dt*ratio;
     b->pos.y+=b->speed*g_frame_dt*s;
     b->pos.z+=b->zspeed*g_frame_dt;
@@ -633,19 +633,19 @@ void bullet_grenade_explode(bullet_data *b,int amount,float radius,alien_data *h
 {
     damage_area(&b->pos,amount,radius,1,hit,6,-7);
     damage_area(&b->pos,(int)(amount*0.5),radius,1,hit,1,-7);
-    explosion_spawn(b->arena,&b->pos,2.0f);
+    make_explosion(b->arena,&b->pos,2.0f);
     b->state=5; b->timer=30; b->frame=0; b->timer2=b->timer;
 }
 
 int check_part_in_area(BoundBox *box,Point3D *centre,Point3D *origin,int amount,float radius,float *distance)
 {
-    float diameter=distance3d(&box->min,&box->max);
+    float diameter=DISTANCE(&box->min,&box->max);
     Point3D hit;
     arena_struct *arena;
     centre->x=(box->min.x+box->max.x)*0.5;
     centre->y=(box->min.y+box->max.y)*0.5;
     centre->z=(box->min.z+box->max.z)*0.5;
-    *distance=distance_sq(origin,centre);
+    *distance=DISTANCESQ(origin,centre);
     *distance-=diameter*diameter*0.25;
     if (*distance>radius*radius) return 0;
     if (*distance<0) *distance=0;
@@ -699,7 +699,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                 }
                 if (best) {
                     if (bestdistance>*(float *)((char *)a+0x2c4)) continue;
-                    angle=atan2_deg(hit.y-origin->y,hit.x-origin->x);
+                    angle=atand2pos(hit.y-origin->y,hit.x-origin->x);
                     if (a->hitpts<65000) a->hitpts-=best;
                     BULLET_HIT(a).part=hitpart; BULLET_HIT(a).weapon=weapon;
                     BULLET_HIT(a).pos=hit; BULLET_HIT(a).pitch=0; BULLET_HIT(a).yaw=angle;
@@ -713,7 +713,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
     }
     if (flags&1) {
         playerpos=damp_loc.pos; playerpos.z+=1;
-        distance=distance_sq(origin,&playerpos); if (distance<0) distance=0;
+        distance=DISTANCESQ(origin,&playerpos); if (distance<0) distance=0;
         arena=damp_arena;
         if (intersect_bsp(origin,&playerpos,arena->nodes,arena->tris,arena->verts,&hit)) distance=radius2+1;
         else {
@@ -748,7 +748,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                 point.x=(p1->x+p2->x+p3->x)*0.3333333;
                 point.y=(p1->y+p2->y+p3->y)*0.3333333;
                 point.z=(p1->z+p2->z+p3->z)*0.3333333;
-                distance=distance_sq(origin,&point);
+                distance=DISTANCESQ(origin,&point);
                 if (distance>radius2) continue;
                 if (distance<0) distance=0;
                 other=damp_arena;
@@ -756,14 +756,14 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                     (blocking=intersect_bsp_gettri()) && blocking!=triangle) {
                     if ((blocking->extra.flags>>24)-1!=group) continue;
                     point=hit;
-                    distance=distance_sq(origin,&hit);
+                    distance=DISTANCESQ(origin,&hit);
                 } else {
                     other=damp_arenashow;
                     if (other && !damp_mat_loading && intersect_bsp(origin,&point,other->nodes,other->tris,other->verts,&hit) &&
                         (blocking=intersect_bsp_gettri()) && blocking!=triangle) {
                         if ((blocking->extra.flags>>24)-1!=group) continue;
                         point=hit;
-                        distance=distance_sq(origin,&hit);
+                        distance=DISTANCESQ(origin,&hit);
                     }
                 }
                 distance=(float)sqrt(distance);

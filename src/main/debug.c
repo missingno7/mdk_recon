@@ -21,7 +21,7 @@ void debug_error(const char *message)
     errors_logged++;
 }
 
-void ShowError(const char *message)
+void show_error(const char *message)
 {
     if (show_errors) {
         show_errors = 0;
@@ -44,35 +44,35 @@ void report_debug_errors(void)
     printf("Debug error messages in debug.err file\n");
 }
 
-void fatal_open_error(const char *name)
+void file_open_error(const char *name)
 {
     char message[512];
 
     sprintf(message, "Error opening/accessing %s", name);
-    ShowError(message);
+    show_error(message);
     QuitGame(999);
 }
 
-void fatal_find_error(const char *name)
+void data_find_error(const char *name)
 {
     char message[512];
 
     sprintf(message, "Error finding %s", name);
-    ShowError(message);
+    show_error(message);
     QuitGame(999);
 }
 
-void fatal_read_error(const char *name)
+void file_io_error(const char *name)
 {
     char message[512];
 
     sprintf(message, "Error in data in %s", name);
-    ShowError(message);
+    show_error(message);
     QuitGame(999);
 }
 
 void FatalError(const char *message)
 {
-    ShowError(message);
+    show_error(message);
     QuitGame(999);
 }

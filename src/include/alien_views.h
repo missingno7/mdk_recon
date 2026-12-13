@@ -16,8 +16,8 @@ typedef struct { Point3D *cowTarget; float cowTime; int pickupType; } PickupStat
 #define CONTACT(a) (*(AlienContact *)(a)->collision)
 #define PICKUP_STATE(a) (*(PickupState *)&(a)->context)
 
-int setup_alien_draw(alien_data *);
-float atan2_deg(float, float);
-int find_named_enemy(char *);
+int setup_alien_draw(alien_data *alien);
+float atand2pos(float y, float x);
+int find_named_enemy(char *name);
 
 #endif

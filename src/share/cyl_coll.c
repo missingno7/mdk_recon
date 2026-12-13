@@ -7,7 +7,7 @@
 #define cyl_bsp_coll_trilist bsp_leaf_tri_test
 
 typedef void (*CollisionCallback)(Plane3D *, Triangle *, Point3D *, int);
-void bsp_sweep_node(BspNode *);
+void cyl_bsp_coll_node(BspNode *node);
 int cyl_bsp_coll_trilist(Point3D *, Plane3D *, Point3D *, int, int, Triangle **);
 void plane_pushout(Point3D *, Plane3D *, float);
 void plane_pushout_xy(Point3D *, Plane3D *, float);
@@ -70,7 +70,7 @@ Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
         slid = 0;
         firstcolltime = 5000;
         SUBTRACT(dir,endpos,startpos);
-        bsp_sweep_node(root);
+        cyl_bsp_coll_node(root);
         if (slid) {
             startpos = hitpos;
             endpos = slidepos;
@@ -95,7 +95,7 @@ Plane3D *cyl_bsp_col_plane(void)
 }
 
 /* UNRESOLVED: extent 1560 != 1472 */
-void bsp_sweep_node(BspNode *node)
+void cyl_bsp_coll_node(BspNode *node)
 {
     Triangle *tri;
     float cyldot, startdot, enddot, mindist, t, t2, PnRd;
@@ -110,11 +110,11 @@ void bsp_sweep_node(BspNode *node)
     sflags = 0;
     if (startdot >= -cylmag) {
         sflags |= 1;
-        if (node->posidx >= 0) bsp_sweep_node(&nodes[node->posidx]);
+        if (node->posidx >= 0) cyl_bsp_coll_node(&nodes[node->posidx]);
     }
     if (startdot <= cylmag) {
         sflags |= 2;
-        if (node->negidx >= 0) bsp_sweep_node(&nodes[node->negidx]);
+        if (node->negidx >= 0) cyl_bsp_coll_node(&nodes[node->negidx]);
     }
     enddot = (endpos.x*node->pln.A + endpos.z*node->pln.C)
            + (endpos.y*node->pln.B + node->pln.D);
@@ -183,9 +183,9 @@ void bsp_sweep_node(BspNode *node)
 far_side:
     sflags = (sflags ^ eflags) & eflags;
     if (sflags & 1) {
-        if (node->posidx >= 0) bsp_sweep_node(&nodes[node->posidx]);
+        if (node->posidx >= 0) cyl_bsp_coll_node(&nodes[node->posidx]);
     } else if (sflags & 2) {
-        if (node->negidx >= 0) bsp_sweep_node(&nodes[node->negidx]);
+        if (node->negidx >= 0) cyl_bsp_coll_node(&nodes[node->negidx]);
     }
 }
 

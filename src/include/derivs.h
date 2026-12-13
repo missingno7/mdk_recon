@@ -10,6 +10,6 @@ typedef struct {
 #pragma pack()
 
 void CompAllDerivsClosed(int, PosKey *);
-void CompAllDerivsOpen(int, PosKey *);
+void CompAllDerivsOpen(int nkeys, PosKey *keys);
 
 #endif

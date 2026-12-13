@@ -55,7 +55,7 @@ extern void setup_one_ob(char *, int, badguy *);
 
 #define ALLOC(n, tag) MemAllocMsg(n, tag, "..\\mdksrc\\" __FILE__, __LINE__)
 
-void arena_resolve_model(badguy *enemy)
+void enemy_resolve(badguy *enemy)
 {
     byte *buf = mto_arena_buffer();
     int nfirst, count, i;
@@ -150,9 +150,9 @@ badguy *make_blit_enemy_clone(char *txname, float dx, float dy, float dz)
 
     return newenemy;
 }
-/* model_instance_create. Closest PS1 body is make_enemy_clone_orig. */
+/* make_enemy_clone. Closest PS1 body is make_enemy_clone_orig. */
 
-badguy *model_instance_create(badguy *enemy)
+badguy *make_enemy_clone(badguy *enemy)
 {
     Object *obj;
     Object *newobj;
@@ -162,7 +162,7 @@ badguy *model_instance_create(badguy *enemy)
 
     /* An overlay entry can have a name before its object list is loaded. */
     if (enemy->overlaid && !enemy->objlist) {
-        arena_resolve_model(enemy);
+        enemy_resolve(enemy);
         if (!enemy->objlist) {
             sprintf(mess, "Failed to resolve overlay alien %s",
                     enemy->ename);

@@ -13,7 +13,7 @@
     byte palette[256][4];
     int width, height, i, n, j, steps;
 
-    ResetLevel();
+    memblock_reset_level();
     if (stream_stereo_view)
         stream_set_detail(3);
     FlushMessageQueue();
@@ -34,13 +34,13 @@
     stream.fadepalettein = 0.0f;
 
     texture_mode(0);
-    load_material_file("STREAM\\STREAM.MTI", (Allocate)mem_alloc);
-    bni_load("STREAM\\STREAM.BNI");
-    get_resource("PAL", &data);
+    load_mats_level_mem("STREAM\\STREAM.MTI", (Allocate)memblock_level);
+    binfile_init_level("STREAM\\STREAM.BNI");
+    binfile_get_raw("PAL", &data);
     memcpy(stream.lut + 192, data + 192, 576);
     memcpy(stream.lut, menu_palette, 192);
-    get_resource_image("BG", &width, &height, &i, &stream.bg);
-    get_resource_image("PLANET", &stream.planetdims[0], &stream.planetdims[1],
+    binfile_get_bmsz("BG", &width, &height, &i, &stream.bg);
+    binfile_get_bmsz("PLANET", &stream.planetdims[0], &stream.planetdims[1],
                        &stream.planetdims[2], &stream.planetbmp);
     LOAD_STREAM_SOUND(stream.wind, "WIND", 1);
     LOAD_STREAM_SOUND(stream.hitside, "HITSIDE", 0);
@@ -54,29 +54,29 @@
     LOAD_STREAM_SOUND(stream.hurt[5], "HURT6", 0);
     LOAD_STREAM_SOUND(stream.hurt[6], "HURT7", 0);
     SOUND_SetSphereSpace();
-    get_resource_image("LIGHT", &width, &height, &i, &stream.lightbmp);
+    binfile_get_bmsz("LIGHT", &width, &height, &i, &stream.lightbmp);
     HUD_ReadBitmaps(hud_bitmap_names);
 
     LOAD_STREAM_MODEL(enemies[1], "KURT");
     LOAD_STREAM_MODEL(enemies[2], "BONES");
     LOAD_STREAM_MODEL(enemies[3], "PROFSHIP");
     if (stream.laststream) {
-        get_resource("GUNTA", &data);
+        binfile_get_raw("GUNTA", &data);
         strcpy(enemies[4].ename, "GUNTA");
     } else {
-        get_resource("SWH150", &data);
+        binfile_get_raw("SWH150", &data);
         strcpy(enemies[4].ename, "SWH150");
     }
     setup_one_ob((char *)data, 1, &enemies[4]);
     alloc_enemy(&enemies[4]);
     if (stream.laststream)
-        get_resource("GUNTANIM", (byte **)&stream.gunt_anim);
+        binfile_get_raw("GUNTANIM", (byte **)&stream.gunt_anim);
     else
-        get_resource("SWHANM", (byte **)&stream.gunt_anim);
-    get_resource("BONESANIM", (byte **)&stream.save_anim);
-    get_resource("KURTANIM", (byte **)&stream.fly_anim);
-    get_resource("FL_HVR", (byte **)&stream.hvr_anim);
-    get_resource("FL_WAVE", (byte **)&stream.wave_anim);
+        binfile_get_raw("SWHANM", (byte **)&stream.gunt_anim);
+    binfile_get_raw("BONESANIM", (byte **)&stream.save_anim);
+    binfile_get_raw("KURTANIM", (byte **)&stream.fly_anim);
+    binfile_get_raw("FL_HVR", (byte **)&stream.hvr_anim);
+    binfile_get_raw("FL_WAVE", (byte **)&stream.wave_anim);
 
     set_palette(stream.lut, 3);
     texture_mode(3);
@@ -114,9 +114,9 @@
     STREAM_AddLayer();
     for (i = 1; i < 31; i++)
         STREAM_AddLayer();
-    timer_reset(&g_timing);
+    zap_framerate(&g_timing);
 
-    stream_blend_luts = mem_alloc(6 * 64 * 256);
+    stream_blend_luts = memblock_level(6 * 64 * 256);
     for (i = 0; i < 256; i++) {
         palette[i][0] = stream.lut[i * 3 + 2];
         palette[i][1] = stream.lut[i * 3 + 1];
@@ -165,9 +165,9 @@
     VIEW.vrp.x = VIEW.vrp.y = VIEW.vrp.z = 0.0f;
     memset(VIEW.norm_mat, 0, sizeof(VIEW.norm_mat));
     VIEW.norm_mat[0][0] = VIEW.norm_mat[1][1] = VIEW.norm_mat[2][2] = 1.0f;
-    set_projection(0);
+    xform_set_scr(0);
     stream.kurt = STREAM_GetAlien(stream.currentviewdepth + 0.75, stream.currentviewdepth);
-    stream.kurt->model = model_instance_create(&enemies[1]);
+    stream.kurt->model = make_enemy_clone(&enemies[1]);
     stream.kurt->vpn = 90.0f;
     stream.kurt->vpnz = 0.0f;
     stream.kurt->tilt = 0.0f;
@@ -186,7 +186,7 @@
     stream.kurt->flags |= 8;
     if (stream.laststream) {
         stream.gunter = STREAM_GetAlien(stream.currentviewdepth + 5.0, stream.currentviewdepth + 5);
-        stream.gunter->model = model_instance_create(&enemies[4]);
+        stream.gunter->model = make_enemy_clone(&enemies[4]);
         stream.gunter->vpn = 90.0f;
         stream.gunter->vpnz = 0.0f;
         stream.gunter->tilt = 0.0f;
@@ -205,7 +205,7 @@
         stream.gunter->flags |= 8;
     } else {
         stream.power150 = STREAM_GetAlien(stream.currentviewdepth + 16.0f, stream.currentviewdepth + 16);
-        stream.power150->model = model_instance_create(&enemies[4]);
+        stream.power150->model = make_enemy_clone(&enemies[4]);
         stream.power150->vpn = 0.0f;
         stream.power150->vpnz = 0.0f;
         stream.power150->tilt = 0.0f;
@@ -223,7 +223,7 @@
         stream.power150->vel.z = 0.0f;
         stream.power150->flags |= 8;
     }
-    stream.windsound = sound_play_2d(stream.wind);
+    stream.windsound = SOUND_SpotEffectDup(stream.wind);
     end_frame();
 }
 
@@ -281,7 +281,7 @@ alien_data *STREAM_GetAlien(float depth, int layer)
     }
 
     for (i = 0; i < STREAM_POINTS; i++) {
-        sincos_deg(angle, &sine, &cosine);
+        sincosd(angle, &sine, &cosine);
         angle += 22.5;
         offset.x = stream.radius * sine * ((rand() - 0x4000 + 163840.0) * (1.0 / 163840.0));
         offset.z = stream.radius * cosine * ((rand() - 0x4000 + 163840.0) * (1.0 / 163840.0));
@@ -357,7 +357,7 @@ alien_data *STREAM_GetAlien(float depth, int layer)
         stream.radius = stream.minradius;
     else if (stream.radius > stream.maxradius)
         stream.radius = stream.maxradius;
-    set_projection(0);
+    xform_set_scr(0);
 }
 
 /* 00434f64 */
@@ -446,8 +446,8 @@ void STREAM_finit(void)
     release_texture(&stream_light);
     STREAM_ReleaseBackground();
     HUD_FreeBitmaps();
-    release_materials();
-    close_archive();
+    free_mats();
+    binfile_finit();
 
     for (i = 0; i < 80; i++) {
         if (enemies[i].ename[0])
@@ -466,7 +466,7 @@ void STREAM_finit(void)
         }
     }
     SOUND_StopDup(stream.windsound);
-    ResetLevel();
+    memblock_reset_level();
 }
 
 /* 004352ac */
@@ -481,7 +481,7 @@ void STREAM_finit(void)
     if (player.health > 0 && (stream.currentviewdepth > 177.0 || player.health == 1)) {
         if (!stream.bones && !stream.laststream) {
             stream.bones = STREAM_GetAlien(stream.kurt->flooroff, stream.kurt->atype);
-            stream.bones->model = model_instance_create(&enemies[2]);
+            stream.bones->model = make_enemy_clone(&enemies[2]);
             memcpy(stream.bones->rmat, stream.kurt->rmat, sizeof(stream.kurt->rmat));
             stream.bones->pos = stream.kurt->pos;
             stream.bones->vpn = stream.kurt->vpn;
@@ -494,7 +494,7 @@ void STREAM_finit(void)
             stream.kurt->frameno = stream.bones->frameno = 0.0f;
             stream.kurt->animpause = stream.bones->animpause = -2;
             stream.kurt->framespd = stream.bones->framespd = 30.0f;
-            sound_play_2d_ex(stream.rescue, 0);
+            SOUND_SpotEffectOne(stream.rescue, 0);
         }
         if (stream.bones && stream.bones->iframeno > 80)
             stream.fadeout = 1;
@@ -671,9 +671,9 @@ void STREAM_RenderFrame(void)
     alien->rmat[3] = alien->pos.x;
     alien->rmat[7] = alien->pos.y;
     alien->rmat[11] = alien->pos.z;
-    if (distance3d(&alien->pos, &stream.kurt->pos) < 5.0f) {
+    if (DISTANCE(&alien->pos, &stream.kurt->pos) < 5.0f) {
         player.health = 150;
-        sound_play_2d_ex(stream.apple, 1);
+        SOUND_SpotEffectOne(stream.apple, 1);
         STREAM_FreeAlien(alien);
         stream.power150 = NULL;
     }
@@ -763,7 +763,7 @@ void STREAM_HandlePlayer(void)
     if (stream.kurt->vpn != 90.0)
         stream.kurt->origin.x += cos_deg(stream.kurt->vpn) * 25.0 * g_frame_dt;
     if (stream.kurt->vpnz != 0.0)
-        stream.kurt->origin.z += sin_deg(stream.kurt->vpnz) * 25.0 * g_frame_dt;
+        stream.kurt->origin.z += sind(stream.kurt->vpnz) * 25.0 * g_frame_dt;
 
     stream.kurt->lastpos = stream.kurt->pos;
     make_xform_deg_xyzs(stream.kurt->tilt, stream.kurt->vpnz, stream.kurt->vpn, stream.kurt->scale,
@@ -788,8 +788,8 @@ void STREAM_HandlePlayer(void)
             local[11] = stream.kurt->origin.z;
             matmult(look, local, stream.kurt->rmat);
             STORE_STREAM_POSITION(stream.kurt);
-            sound_play_2d_ex(stream.hitside, 0);
-            sound_play_2d_ex(stream.hurt[rndint(7)], 1);
+            SOUND_SpotEffectOne(stream.hitside, 0);
+            SOUND_SpotEffectOne(stream.hurt[rndint(7)], 1);
             if (player.health > 0) {
                 switch (skill) {
                 case 0:

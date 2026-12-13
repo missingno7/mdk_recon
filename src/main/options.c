@@ -12,7 +12,7 @@ extern unsigned char *first_intro, *second_intro, *movie_buffer;
 extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
 #include "flic.h"
 #include "archive.h"
-#include "mac_names.h"
+
 
 
 
@@ -35,7 +35,7 @@ extern int function_keys[], skip_key;
 
 
 
-void options_openflic(char *);
+void options_openflic(char *path);
 
 
 
@@ -62,19 +62,19 @@ void options_start_sound(void)
 {
     unsigned char *data;
     if (!song) {
-        get_resource("MAINSONG", &data);
-        song = snd_load("MAINSONG", (Wave *)data, 32767, 3);
-        sound_play_2d_ex(song, 0);
+        binfile_get_raw("MAINSONG", &data);
+        song = SOUND_Load("MAINSONG", (Wave *)data, 32767, 3);
+        SOUND_SpotEffectOne(song, 0);
     }
 }
 
 /* 004260a4 */
-void stop_song(void)
+void options_stop_sound(void)
 {
     if (song) {
-        sound_stop(song);
+        SOUND_StopOne(song);
         SOUND_Process(0);
-        SOUND_Free(song);
+        SOUND_UnLoad(song);
         song = NULL;
     }
 }
@@ -84,7 +84,7 @@ void options_setup_display(void)
 {
     options_openflic("MISC\\FLIC\\MDK12.FLC");
     if (!movie_buffer && !option_image) {
-        get_resource("MDKOPT", &option_image);
+        binfile_get_raw("MDKOPT", &option_image);
         option_pixels = option_image + 772;
     }
     if (!movie_buffer && option_image)
@@ -97,7 +97,7 @@ void options_init_binfile(void)
     if (!archive_open) {
         archive_open = 1;
         open_archive("MISC\\OPTIONS.BNI");
-        get_resource("INTRO1A", &first_intro);
+        binfile_get_raw("INTRO1A", &first_intro);
     }
 }
 
@@ -122,9 +122,9 @@ void options_init(int intro)
     options_start_sound();
     if (intro) {
         playing_intro = 1;
-        get_resource("INTRO1A", &first_intro);
-        if (resource_exists("INTRO2"))
-            get_resource("INTRO2", &second_intro);
+        binfile_get_raw("INTRO1A", &first_intro);
+        if (binfile_check("INTRO2"))
+            binfile_get_raw("INTRO2", &second_intro);
         else
             second_intro = NULL;
         intro_active = 1;
@@ -137,7 +137,7 @@ void options_init(int intro)
 void options_openflic(char *path)
 {
     if (FLIC_Open(path, &movie, 0, 2) >= 0) {
-        get_resource("MDKOPT", &movie_buffer);
+        binfile_get_raw("MDKOPT", &movie_buffer);
         memset(movie_buffer, 0, 600*360);
         movie.pixels = movie_buffer;
         movie.pitch = 600;
@@ -153,13 +153,13 @@ void options_openflic_nodisplay(char *path)
     unsigned char *data, *p;
     int remaining, n, progress;
     movie_buffer = NULL;
-    f = OpenData(path, "rb");
+    f = mdk_fopen_cd(path, "rb");
     if (!f) return;
     memset(&movie, 0, sizeof movie);
     fseek(f, 0, SEEK_END);
     movie.length = ftell(f);
     fseek(f, 0, SEEK_SET);
-    data = AllocMto(movie.length);
+    data = memblock_overlay(movie.length);
     p = data;
     remaining = movie.length;
     while (remaining > 0) {
@@ -169,11 +169,11 @@ void options_openflic_nodisplay(char *path)
         p += n;
         remaining -= n;
         progress = (movie.length-remaining)*400.0f/movie.length + 100;
-        fill_box(3, 100, 340, progress, 350);
-        outline_box(4, 100, 340, 500, 350);
+        gf_fillrect(3, 100, 340, progress, 350);
+        gf_rect(4, 100, 340, 500, 350);
         end_frame();
         pumpEvents();
-        update_clock();
+        mouse_key_read();
         blink_counter += g_timing.g_frame_ticks;
         ++frame_count;
         if (skip_key && can_skip) {
@@ -184,8 +184,8 @@ void options_openflic_nodisplay(char *path)
     }
     fclose(f);
     clearVideo();
-    if (open_memory_movie(data, &movie, 0) >= 0) {
-        get_resource("MDKOPT", &movie_buffer);
+    if (FLIC_OpenMem(data, &movie, 0) >= 0) {
+        binfile_get_raw("MDKOPT", &movie_buffer);
         memset(movie_buffer, 0, 600*360);
         movie.pixels = movie_buffer;
         movie.pitch = 600;
@@ -195,11 +195,11 @@ void options_openflic_nodisplay(char *path)
 }
 
 
-void end_options(void)
+void options_finit(void)
 {
-    stop_song();
+    options_stop_sound();
     if (archive_open) {
-        close_archive();
+        binfile_finit();
         option_image = NULL;
         first_intro = NULL;
         second_intro = NULL;
@@ -207,11 +207,11 @@ void end_options(void)
     }
     free_gif_pict();
     if (movie_buffer) {
-        close_movie(&movie);
-        reset_movie();
+        FLIC_Close(&movie);
+        FLIC_FreeTempMemory();
         movie_buffer = NULL;
     }
-    ResetLevel();
+    memblock_reset_level();
 }
 
 
@@ -223,7 +223,7 @@ void start_level(int level)
     MDK_SetupGame();
     resetPalette();
     MDK_SetupLevel(i);
-    end_options();
+    options_finit();
     traversal_init(0);
 }
 
@@ -239,7 +239,7 @@ float measure_speed(void);
 
 void options_runintro(void);
 void next_slide(void);
-void check_level_keys(void);
+void options_setquickkey(void);
 
 
 
@@ -254,11 +254,11 @@ void check_level_keys(void);
 void FALL3D_Init(void);
 void STREAM_init(void);
 void report_error(char *);
-int SAVE_LoadSavedGame(char *);
+int SAVE_LoadSavedGame(char *name);
 
-void fade_out(int);
-int large_width(char *);
-void front_label(int, int, int, char *);
+void gfx_fadeout(int steps);
+int gf_text_bigwidth(char *s);
+void options_text_bigcenx(int active, int x, int y, char *text);
 
 #define RESET_SLIDE() do { slide_time = 0; if (slide_index == 1) slide_time = 999; } while (0)
 
@@ -272,9 +272,9 @@ void options_action(void)
     int load_width, options_width, quit_width, width, row, change;
     unsigned char *palette;
     if (check_speed) {
-        stop_song();
+        options_stop_sound();
         if (measure_speed() < 30.0) {
-            report_error(resource_find("FAIL486"));
+            report_error(gf_text_find("FAIL486"));
             quit_game = 1;
             return;
         }
@@ -288,16 +288,16 @@ void options_action(void)
     }
     if (sound_only) {
         clearVideo();
-        open_options();
+        optmenu_init();
         write_palette(0, 256, menu_palette);
         if (option_image) setPalette(option_image);
         return;
     }
-    if (up_pressed()) {
+    if (options_up()) {
         RESET_SLIDE();
         if (--front_row < 0 || (!front_row && !resume_available)) front_row = 4;
     }
-    if (down_pressed()) {
+    if (options_down()) {
         RESET_SLIDE();
         if (++front_row >= 5) {
             if (!resume_available) front_row = 1;
@@ -321,30 +321,30 @@ void options_action(void)
             }
         }
     }
-    if (accept_pressed()) {
+    if (options_click()) {
         RESET_SLIDE();
         if (!front_row && resume_available) {
             start_frame();
-            end_options();
+            options_finit();
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
             if (!SAVE_LoadSavedGame(path)) options_init(0);
         } else if (front_row == 1) {
-            end_options();
+            options_finit();
             MDK_StartGame(0);
         } else if (front_row == 2) {
-            end_options();
+            options_finit();
             open_load();
         } else if (front_row == 3) {
-            open_options();
+            optmenu_init();
         } else {
             quit_game = 1;
-            end_options();
+            options_finit();
         }
         return;
     }
     if (level_select) {
-        if (!requested_level) check_level_keys();
+        if (!requested_level) options_setquickkey();
         if (requested_level >= 3 && requested_level <= 8) {
             start_level(requested_level);
             requested_level = 0;
@@ -354,7 +354,7 @@ void options_action(void)
             MDK_SetupGame();
             MDK_SetupLevel(4);
             player.health = 100;
-            end_options();
+            options_finit();
             FALL3D_Init();
             return;
         }
@@ -362,7 +362,7 @@ void options_action(void)
             start_frame();
             MDK_SetupGame();
             MDK_SetupLevel(0);
-            end_options();
+            options_finit();
             STREAM_init();
             return;
         }
@@ -379,7 +379,7 @@ void options_action(void)
             headshots = rndint(32);
             enemies_created = rndint(256);
             enemies_killed = rndint(enemies_created);
-            end_options();
+            options_finit();
             stats_init(0);
             return;
         }
@@ -389,7 +389,7 @@ void options_action(void)
     if (!slide_index && slide_time >= 5.0) change = 1;
     if (slide_index == 1 && slide_time >= 4.0) change = 1;
     if (slide_index > 1 && slide_time >= 2.0) change = 1;
-    if (movie_buffer && !movie_done(&movie)) {
+    if (movie_buffer && !FLIC_IsDone(&movie)) {
         slide_time = 0;
         change = 0;
     }
@@ -398,7 +398,7 @@ void options_action(void)
         slide_time = 0;
         next_slide();
         if (slide_index >= 0) {
-            fade_out(4);
+            gfx_fadeout(4);
             start_frame();
             end_frame();
             if (slide_palette) palette = slide_palette;
@@ -410,23 +410,23 @@ void options_action(void)
     }
     if (slide_image) showBitmap(slide_image);
     else if (movie_buffer) {
-        advance_movie(&movie);
+        FLIC_NextFrame(&movie);
         showBitmap(movie_buffer);
     } else if (!option_pixels) start_frame();
     else showBitmap(option_pixels);
 
     if (slide_index == 1) goto pointer;
     {
-        resume = resource_find("OPT0");
-        resume_width = large_width(resume);
-        start = resource_find("OPT1");
-        start_width = large_width(start);
-        load = resource_find("OPT2");
-        load_width = large_width(load);
-        options = resource_find("OPT3");
-        options_width = large_width(options);
-        quit = resource_find("OPT4");
-        quit_width = large_width(quit);
+        resume = gf_text_find("OPT0");
+        resume_width = gf_text_bigwidth(resume);
+        start = gf_text_find("OPT1");
+        start_width = gf_text_bigwidth(start);
+        load = gf_text_find("OPT2");
+        load_width = gf_text_bigwidth(load);
+        options = gf_text_find("OPT3");
+        options_width = gf_text_bigwidth(options);
+        quit = gf_text_find("OPT4");
+        quit_width = gf_text_bigwidth(quit);
         width = start_width;
         if (options_width > width) width = options_width;
         if (quit_width > width) width = quit_width;
@@ -434,16 +434,16 @@ void options_action(void)
         if (resume_width > width) width = resume_width;
         row = width / 2;
         if (resume_available) {
-            front_label(front_row == 0, row, 31, resume);
-            front_label(front_row == 1, row, 67, start);
-            front_label(front_row == 2, row, 103, load);
-            front_label(front_row == 3, row, 139, options);
-            front_label(front_row == 4, row, 175, quit);
+            options_text_bigcenx(front_row == 0, row, 31, resume);
+            options_text_bigcenx(front_row == 1, row, 67, start);
+            options_text_bigcenx(front_row == 2, row, 103, load);
+            options_text_bigcenx(front_row == 3, row, 139, options);
+            options_text_bigcenx(front_row == 4, row, 175, quit);
         } else {
-            front_label(front_row == 1, row, 31, start);
-            front_label(front_row == 2, row, 67, load);
-            front_label(front_row == 3, row, 103, options);
-            front_label(front_row == 4, row, 139, quit);
+            options_text_bigcenx(front_row == 1, row, 31, start);
+            options_text_bigcenx(front_row == 2, row, 67, load);
+            options_text_bigcenx(front_row == 3, row, 103, options);
+            options_text_bigcenx(front_row == 4, row, 139, quit);
         }
     }
 pointer:
@@ -491,7 +491,7 @@ void unrle_pic(unsigned char *src)
 }
 
 void gfx_setfade(float, byte *, byte, byte, byte);
-void fade_color(float, unsigned char *, int, int, int, unsigned char *);
+void gfx_makefade(float, unsigned char *, int, int, int, unsigned char *);
 void gfx_makecrossfade(float, unsigned char *, unsigned char *, unsigned char *);
 void wait_palette(void);
 
@@ -515,7 +515,7 @@ void options_runintro1(void)
             intro_time = 1;
             ++playing_intro;
         }
-        fade_color(intro_time, first_intro, 0, 0, 0, palette);
+        gfx_makefade(intro_time, first_intro, 0, 0, 0, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
@@ -550,7 +550,7 @@ void options_runintro1(void)
             intro_time = 1;
             playing_intro = 0;
         }
-        fade_color(1.0 - intro_time, first_intro + 768, 0, 0, 0, palette);
+        gfx_makefade(1.0 - intro_time, first_intro + 768, 0, 0, 0, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
@@ -559,8 +559,8 @@ void options_runintro1(void)
         break;
     }
     if (!playing_intro || (can_skip && skip_key)) {
-        if (can_skip && skip_key) check_level_keys();
-        fade_color(0, first_intro + 768, 0, 0, 0, palette);
+        if (can_skip && skip_key) options_setquickkey();
+        gfx_makefade(0, first_intro + 768, 0, 0, 0, palette);
         timer_frame();
         write_palette(0, 256, palette);
         unrle_pic(first_intro + 1536);
@@ -605,7 +605,7 @@ void options_runintro2(void)
             intro_time = 1;
             ++playing_intro;
         }
-        fade_color(intro_time, first_intro, 0, 0, 0, palette);
+        gfx_makefade(intro_time, first_intro, 0, 0, 0, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
@@ -654,7 +654,7 @@ void options_runintro2(void)
             intro_time = 1;
             playing_intro = 0;
         }
-        fade_color(1.0 - intro_time, second_intro, 0, 0, 0, palette);
+        gfx_makefade(1.0 - intro_time, second_intro, 0, 0, 0, palette);
         timer_frame();
         wait_palette();
         write_palette(0, 256, palette);
@@ -663,8 +663,8 @@ void options_runintro2(void)
         break;
     }
     if (!playing_intro || (can_skip && skip_key)) {
-        if (can_skip && skip_key) check_level_keys();
-        fade_color(0, second_intro + 768, 0, 0, 0, palette);
+        if (can_skip && skip_key) options_setquickkey();
+        gfx_makefade(0, second_intro + 768, 0, 0, 0, palette);
         timer_frame();
         write_palette(0, 256, palette);
         unrle_pic(second_intro + 1536);
@@ -685,7 +685,7 @@ void intro_playmate(void)
     switch (playing_intro) {
     case 1:
         clearVideo();
-        get_resource("MDKOPT", &image);
+        binfile_get_raw("MDKOPT", &image);
         setPalette(image);
         image += 772;
         showBitmap(image);
@@ -699,19 +699,19 @@ void intro_playmate(void)
         if (!movie_buffer) playing_intro = 3;
         break;
     case 2:
-        advance_movie(&movie);
+        FLIC_NextFrame(&movie);
         showBitmap(movie_buffer);
         end_frame();
         timer_frame();
-        if (!movie_buffer || movie_done(&movie))
+        if (!movie_buffer || FLIC_IsDone(&movie))
             ++playing_intro;
         break;
     case 3:
         if (movie_buffer) {
             showBitmap(movie_buffer);
             end_frame();
-            close_movie(&movie);
-            reset_movie();
+            FLIC_Close(&movie);
+            FLIC_FreeTempMemory();
             movie_buffer = NULL;
         }
         options_openflic_nodisplay("MISC\\FLIC\\PIE.FLC");
@@ -721,22 +721,22 @@ void intro_playmate(void)
         if (!movie_buffer) playing_intro = 0;
         break;
     case 4:
-        advance_movie(&movie);
+        FLIC_NextFrame(&movie);
         showBitmap(movie_buffer);
         end_frame();
         timer_frame();
-        if (!movie_buffer || movie_done(&movie)) {
+        if (!movie_buffer || FLIC_IsDone(&movie)) {
             playing_intro = 0;
             clearVideo();
         }
         break;
     }
     if (!playing_intro || (can_skip && skip_key)) {
-        if (can_skip && skip_key) check_level_keys();
+        if (can_skip && skip_key) options_setquickkey();
         playing_intro = 0;
         if (movie_buffer) {
-            close_movie(&movie);
-            reset_movie();
+            FLIC_Close(&movie);
+            FLIC_FreeTempMemory();
             movie_buffer = NULL;
         }
         clearVideo();
@@ -749,7 +749,7 @@ void intro_playmate(void)
 /* 00427898 */
 void options_runintro(void)
 {
-    if (resource_exists("PLAYMATE"))
+    if (binfile_check("PLAYMATE"))
         intro_playmate();
     else if (!second_intro)
         options_runintro1();
@@ -758,7 +758,7 @@ void options_runintro(void)
 }
 
 /* 004278d0 */
-void check_level_keys(void)
+void options_setquickkey(void)
 {
     if (function_keys[0]) requested_level = 3;
     if (function_keys[1]) requested_level = 4;
@@ -1239,7 +1239,7 @@ void next_slide(void)
     FILE *file;
     free_gif_pict();
     sprintf(path, "MISC\\MDKS_%3.3d.GIF", ++slide_index);
-    file = OpenData(path, "rb");
+    file = mdk_fopen_cd(path, "rb");
     result = -1;
     if (file) {
         result = gif_read(file, &x, &y, &width, &height, &slide_palette, &slide_image);

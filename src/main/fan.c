@@ -23,14 +23,14 @@ extern Fan *free_fan;
 extern float g_frame_dt; /* g_frame_dt, labelled separately in the PC map. */
 typedef char FanSizeCheck[sizeof(FanState) == sizeof(((Fan *)0)->state) ? 1 : -1];
 #define STATE(f) (*(FanState *)(f)->state)
-extern void draw_box(Point3D *, Point3D *);
-extern chunk *CHUNK_GetNewChunk(chunk *, int);
+extern void DrawAxisBox(Point3D *a, Point3D *b);
+extern chunk *CHUNK_GetNewChunk(chunk *parent, int priority);
 extern void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
 int FAN_CheckFan(Fan *, Point3D *, Point3D *, int);
 
 enum { CONVEYOR = -1, FAN_HOTSPOT = 7 };
 
-Fan *fan_find(char *name, arena_struct *arena)
+Fan *FAN_Find(char *name, arena_struct *arena)
 {
     Fan *me;
     for (me = arena->fans; me; me = me->next)
@@ -101,7 +101,7 @@ Fan *FAN_Activate(int id, char *name, arena_struct *arena, int direction,
     return me;
 }
 
-Fan *fan_create_box(char *name, arena_struct *arena, BoundBox *area,
+Fan *FAN_Create(char *name, arena_struct *arena, BoundBox *area,
                     int direction, int fadetype, float strength)
 {
     Fan *me = FAN_GetNewFan(arena);
@@ -136,7 +136,7 @@ int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype)
 
 #define CONVEYOR_ID(f) (((f)->extra.flags & 0xff000000) >> 24)
 
-int conveyor_push(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *standface)
+int FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *standface)
 {
     Fan *me = arena->fans;
     int ret = 0;
@@ -217,7 +217,7 @@ int FAN_CheckFan(Fan *me, Point3D *pos, Point3D *vel, int checktype)
     return 1;
 }
 
-void fan_remove(char *name, arena_struct *arena)
+void FAN_Deactivate(char *name, arena_struct *arena)
 {
     Fan *firstfan = arena->fans;
     Fan *me = NULL;
@@ -250,12 +250,12 @@ void FAN_Show(arena_struct *arena)
     Fan *me;
     for (me = arena->fans; me; me = me->next)
         if (STATE(me).fadetype != CONVEYOR)
-            draw_box(&STATE(me).area.min, &STATE(me).area.max);
+            DrawAxisBox(&STATE(me).area.min, &STATE(me).area.max);
 }
 
-void fan_set_strength(char *name, arena_struct *arena, float strength, float time)
+void FAN_SetStrength(char *name, arena_struct *arena, float strength, float time)
 {
-    Fan *me = fan_find(name, arena);
+    Fan *me = FAN_Find(name, arena);
     char mess[256];
     if (!me) {
         sprintf(mess, "Fan %s not found");
@@ -272,9 +272,9 @@ void fan_set_strength(char *name, arena_struct *arena, float strength, float tim
     }
 }
 
-void fan_set_enabled(arena_struct *arena, char *name, int yesno)
+void FAN_AffectsDamp(arena_struct *arena, char *name, int yesno)
 {
-    Fan *me = fan_find(name, arena);
+    Fan *me = FAN_Find(name, arena);
     if (me) {
         if (yesno)
             STATE(me).affectflags |= 1;
@@ -283,7 +283,7 @@ void fan_set_enabled(arena_struct *arena, char *name, int yesno)
     }
 }
 
-Fan *conveyor_create(int id, char *name, arena_struct *arena, float speed,
+Fan *FAN_ActivateConveyor(int id, char *name, arena_struct *arena, float speed,
                      Point3D *dir, float dU, float dV)
 {
     Fan *me = FAN_GetNewFan(arena);
@@ -319,14 +319,14 @@ int FAN_FaceIsConveyor(arena_struct *arena, Triangle *f)
     return 0;
 }
 
-void conveyor_remove(char *name, arena_struct *arena)
+void FAN_DeactivateConveyor(char *name, arena_struct *arena)
 {
-    fan_remove(name, arena);
+    FAN_Deactivate(name, arena);
 }
 
-void conveyor_set_speed(char *name, arena_struct *arena, float speed, float time)
+void FAN_SetConveyorSpeed(char *name, arena_struct *arena, float speed, float time)
 {
-    fan_set_strength(name, arena, speed, time);
+    FAN_SetStrength(name, arena, speed, time);
 }
 
 void FAN_HandleFans(arena_struct *arena)

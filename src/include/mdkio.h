@@ -3,8 +3,8 @@
 
 #include "namedfile.h"
 
-void fatal_find_error(const char *);
+void data_find_error(const char *);
 void FatalError(const char *);
-void readBin(const char *, byte **);
+void read_bin_file_cd(const char *, byte **);
 
 #endif

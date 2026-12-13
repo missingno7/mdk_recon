@@ -6,9 +6,9 @@
 
 void transformPoint(float *, Point3D *, Point3D *);
 void project_point(float *, Point3D *, Point3D2D *);
-void set_projection(int);
+void xform_set_scr(int mode);
 void matmult(float *, float *, float *);
-void make_xform_deg_xyzs(float, float, float, float, float, float, float, float *);
-float sin_deg(float);
+void make_xform_deg_xyzs(float angx, float angy, float angz, float scale, float tx, float ty, float tz, float *mat);
+float sind(float angle);
 
 #endif

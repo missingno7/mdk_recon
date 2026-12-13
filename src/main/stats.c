@@ -50,8 +50,8 @@ static struct {
 #pragma pack()
 
 #define LOAD_SOUND(dest, name, loop) \
-    get_resource(name, &temp); \
-    stats.dest = snd_load(name, (Wave *)temp, 32767, loop)
+    binfile_get_raw(name, &temp); \
+    stats.dest = SOUND_Load(name, (Wave *)temp, 32767, loop)
 
 
 void stats_init(int newgame)
@@ -70,8 +70,8 @@ void stats_init(int newgame)
     free_alien = aliens;
     stats.headlist = NULL;
 
-    load_material_file("MISC\\STATS.MTI", (Allocate)mem_alloc);
-    bni_load("MISC\\STATS.BNI");
+    load_mats_level_mem("MISC\\STATS.MTI", (Allocate)memblock_level);
+    binfile_init_level("MISC\\STATS.BNI");
     LOAD_SOUND(chaingun, "CGUN", 1);
     LOAD_SOUND(sniper, "SNIPER", 0);
     LOAD_SOUND(rico[0], "RICO1", 0);
@@ -83,16 +83,16 @@ void stats_init(int newgame)
     LOAD_SOUND(ttype, "TELETYPE", 0);
 
     memcpy(stats.lut, menu_palette, LUT_SIZE);
-    get_resource("L1_INTRM", &stats.intrlut);
+    binfile_get_raw("L1_INTRM", &stats.intrlut);
     stats.intrgfx = stats.intrlut + LUT_SIZE + 4;
-    get_resource("XGHEAD", &temp);
+    binfile_get_raw("XGHEAD", &temp);
     strcpy(enemies[1].ename, "XGHEAD");
     setup_one_ob((char *)temp, 0, &enemies[1]);
     alloc_enemy(&enemies[1]);
-    get_resource("PAL", &stats.statslut);
+    binfile_get_raw("PAL", &stats.statslut);
     memcpy(stats.lut + LUT_START, stats.statslut + LUT_START, LUT_SIZE - LUT_START);
     for (i = 0; i < 8; i++)
-        text[i] = resource_find(textlut[i]);
+        text[i] = gf_text_find(textlut[i]);
 
     stats.n = 0;
     stats.stats[0] = stats.stats[1] = stats.stats[2] =
@@ -125,8 +125,8 @@ void stats_init(int newgame)
 void stats_finit(void)
 {
     int i;
-    release_materials();
-    close_archive();
+    free_mats();
+    binfile_finit();
     for (i = 0; i < 80; i++)
         if (enemies[i].ename[0])
             free_enemy(&enemies[i]);
@@ -214,7 +214,7 @@ int stats_rundebrief(void)
     char name[12], mapname[12];
     if (stats.lastmode != DEBRIEF) {
         sprintf(mapname, "L%d_MAP", level_index + 1);
-        get_resource(mapname, &stats.maplut);
+        binfile_get_raw(mapname, &stats.maplut);
         stats.lastmode = DEBRIEF;
         stats.fadein = stats.fadeinspeed * g_timing.g_frame_dt;
         stats.endtimer = 10;
@@ -244,7 +244,7 @@ int stats_rundebrief(void)
         for (i = 0; i <= stats.teletextitem; i++) {
             if (i == 0) {
                 line = 64;
-                stats.teletypestring = resource_find("DEBTOP");
+                stats.teletypestring = gf_text_find("DEBTOP");
             } else if (i == 1) {
                 switch (player.savedflags & 0xe0000000) {
                 case 0x80000000: sprintf(name, "DEB%dSS", level_index+1); break;
@@ -256,10 +256,10 @@ int stats_rundebrief(void)
                 default: sprintf(name, "DEB%dS", level_index+1); break;
                 }
                 line = 120;
-                stats.teletypestring = resource_find(name);
+                stats.teletypestring = gf_text_find(name);
             } else if (i == 2) {
                 line = 300;
-                stats.teletypestring = resource_find("DEBBOT");
+                stats.teletypestring = gf_text_find("DEBBOT");
             } else {
                 end = 1;
                 break;
@@ -271,7 +271,7 @@ int stats_rundebrief(void)
                     stats.teletextitem++;
                     stats.teletypecounter = 0;
                 } else if (stats.lasttt != (int)stats.teletypecounter)
-                    sound_play_2d_ex(stats.ttype, 1);
+                    SOUND_SpotEffectOne(stats.ttype, 1);
             }
         }
     }
@@ -288,7 +288,7 @@ int stats_runmap(void)
     if (stats.lastmode != MAP) {
         char name[12];
         sprintf(name, "L%d_MAP", level_index + 1);
-        get_resource(name, &stats.maplut);
+        binfile_get_raw(name, &stats.maplut);
         stats.mapgfx = stats.maplut + LUT_SIZE + 4;
 
         memset(player.bullets, 0, sizeof(player.bullets));
@@ -309,7 +309,7 @@ int stats_runmap(void)
         stats.teletypecounter = 1;
         stats.telecursorflash = 0;
         sprintf(name, "BRIEF%d", level_index + 1);
-        stats.teletypestring = resource_find(name);
+        stats.teletypestring = gf_text_find(name);
         return 0;
     }
     showBitmap(stats.mapgfx);
@@ -325,7 +325,7 @@ int stats_runmap(void)
         if (stats_print_teletype(stats.teletypestring, (int)stats.teletypecounter, 32, cursor))
             end = 1;
         else if (stats.lasttt != (int)stats.teletypecounter)
-            sound_play_2d_ex(stats.ttype, 1);
+            SOUND_SpotEffectOne(stats.ttype, 1);
     }
     end_frame();
     timer_frame();
@@ -364,7 +364,7 @@ int stats_runstats(void)
     start_frame();
     stats_draw_heads();
     gf_text_bigcen(0, 28, text[0]);
-    draw_centered(0, 48, text[1]);
+    gf_text_smallcen(0, 48, text[1]);
     if (stats.fadein == 1.0) {
         for (i = 0; i < ROWS && i <= stats.n; i++) {
             if (!effects_detail && i == HEADS) {
@@ -391,7 +391,7 @@ int stats_runstats(void)
                 stats.startdelay -= g_timing.g_frame_dt;
                 if (stats.startdelay <= 0.0) {
                     stats.startdelay = 0;
-                    sound_play_2d_ex(stats.sniper, 0);
+                    SOUND_SpotEffectOne(stats.sniper, 0);
                 }
             }
         }
@@ -446,7 +446,7 @@ void stats_draw_heads(void)
             begin_scene();
             begin_batch(&main_batch);
         }
-        model_draw_parts(head->model->objlist, head->model->numobjs, TRANSFORM(head).tform, 0);
+        DRAW_objects(head->model->objlist, head->model->numobjs, TRANSFORM(head).tform, 0);
         MOTION(head).vpn += g_timing.g_frame_dt * 157.0;
         materials.active_textures = old;
     }
@@ -461,13 +461,13 @@ void stats_draw_bar(int y, int x, int height, int maxwidth, int n, int maxn, cha
 {
     int drawlen;
     if (mess) {
-        drawlen = text_width(mess) + 8;
-        draw_text(0, x - drawlen, y + height/2 + 6, mess);
+        drawlen = gf_text_smallwidth(mess) + 8;
+        gf_text_smallleft(0, x - drawlen, y + height/2 + 6, mess);
     }
     if (maxn) {
         drawlen = maxwidth * n / maxn;
         if (drawlen)
-            fill_box(63, x, y, x + drawlen - 1, y + height - 1);
+            gf_fillrect(63, x, y, x + drawlen - 1, y + height - 1);
     }
 }
 
@@ -488,8 +488,8 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
     y = (int)ROW_VALUE(1);
     wid = (int)ROW_VALUE(2);
     {
-        int halfwidth = (int)(large_width(text[i+2]) * textzoom * 0.5);
-        large_scaled(0, x - halfwidth, y, text[i+2], textzoom);
+        int halfwidth = (int)(gf_text_bigwidth(text[i+2]) * textzoom * 0.5);
+        gf_text_bigleft_zoom(0, x - halfwidth, y, text[i+2], textzoom);
     }
 
     switch (i) {
@@ -534,15 +534,15 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
         if (stats.bardelay == 0.0) {
             if (max > stats.stats[i]) {
                 if (i == 0 || i == 1 || i == 2 || i == 3)
-                    sound_play_2d_ex(stats.chaingun, 0);
+                    SOUND_SpotEffectOne(stats.chaingun, 0);
                 else if (i == 4)
-                    sound_play_2d_ex(stats.aldie, 0);
+                    SOUND_SpotEffectOne(stats.aldie, 0);
                 if ((i == 1 || i == 3) && !(rand() & 7))
-                    sound_play_2d(stats.rico[rndint(3)]);
+                    SOUND_SpotEffectDup(stats.rico[rndint(3)]);
                 stats.stats[i] += rate;
             } else {
                 if (i == 0 || i == 1 || i == 2 || i == 3)
-                    sound_stop(stats.chaingun);
+                    SOUND_StopOne(stats.chaingun);
                 stats.startdelay = 0.5;
                 stats.bardelay = 0.5;
                 stats.n++;
@@ -571,8 +571,8 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
     textzoom = ROW_VALUE(3) / 256.0;
     x = (int)ROW_VALUE(0);
     y = (int)ROW_VALUE(1);
-    halfwidth = (int)(large_width(text[i+2]) * textzoom * 0.5);
-    large_scaled(0, x - halfwidth, y, text[i+2], textzoom);
+    halfwidth = (int)(gf_text_bigwidth(text[i+2]) * textzoom * 0.5);
+    gf_text_bigleft_zoom(0, x - halfwidth, y, text[i+2], textzoom);
     if (skip) stats.bardelay = 0;
     /* Skip fills the list in one pass. Otherwise reveal one head per beat. */
     if (stats.bardelay == 0.0 && i == stats.n) {
@@ -601,7 +601,7 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
                 }
                 stats.stats[i]++;
                 if (!skip) {
-                    sound_play_2d(stats.head[rand() & 1]);
+                    SOUND_SpotEffectDup(stats.head[rand() & 1]);
                     stats.bardelay += 1.0;
                     return;
                 }
@@ -762,7 +762,7 @@ int stats_print_teletype(char *string, int nchars, int starty, char cursor)
 void stats_teletype_print(char *line, char *lenline, int x, int y, int centre)
 {
     if (*lenline) {
-        if (centre) x -= large_width(lenline) >> 1;
+        if (centre) x -= gf_text_bigwidth(lenline) >> 1;
         gf_text_bigleft(0, x, y, line);
     }
 }

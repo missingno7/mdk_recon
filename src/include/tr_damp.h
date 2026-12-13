@@ -36,11 +36,11 @@ void gfx_fadeins(int, byte *);
 void SOUND_SetSphereSpace(void);
 void BSP_RegisterHit(arena_struct *, Triangle *, int, int, int, Point3D *,
                      Point3D *, Point3D *);
-void get_resource_pixels(char *, byte **);
-void find_level_data(char *, byte **);
-void destroy_alien1(alien_data *);
-void rle_draw_hotspot(int, int, char *);
-void damp_chaingunsound(int);
+void binfile_get_abb(char *, byte **);
+void sound_get_binfile_abb(char *, byte **);
+void destroy_alien1(alien_data *alien);
+void draw_anim(int, int, char *);
+void damp_chaingunsound(int playing);
 
 
 
@@ -52,14 +52,14 @@ extern float climb_height[], climb_offset[], jump_speeds[], jump_speeds_2[];
 
 extern ssam *step_left1, *step_right1, *step_left2, *step_right2;
 
-void damp_sprite_draw(int, int, byte *, byte *, int, int);
-void draw_box(Point3D *, Point3D *);
+void draw_damp_anim(int, int, byte *, byte *, int, int);
+void DrawAxisBox(Point3D *a, Point3D *b);
 void SOUND_SetConicSpace(void);
 void activate_pickup(void);
 int detecttriggerframe(int, int, int, int);
 byte *anim_step_dir(Animation *, int, int *);
 byte *damp_run_anim_frame(Animation *, int, int *);
-void pushdampcallback(Plane3D *, Triangle *, Point3D *, int);
+void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags);
 
 #define TICKS g_timing.g_frame_ticks
 #define DT g_timing.g_frame_dt_ticks
@@ -84,8 +84,8 @@ extern int collide_aliens;
 typedef void (*HitCallback)(Plane3D *, Triangle *, Point3D *, int);
 Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
                  Triangle *, Point3D *, float, Plane3D **, HitCallback);
-int bbox_overlap(BoundBox *, BoundBox *);
-int hit_vec_bbox_2_noz(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *);
+int hit_bbox_bbox(BoundBox *a, BoundBox *b);
+int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide);
 #define BSP_DATA(ar) (ar)->nodes, (ar)->tris, (ar)->verts
 #define ALIEN_BOX(a) (&CONTACT(a).bbox)
 #define DISABLED_PARTS(a) (*(unsigned *)((a)->extra))
@@ -115,16 +115,16 @@ void DAMP_ControlSnowBoard(void);
 void DAMP_ControlBomber(void);
 void DAMP_StandardControls(void);
 void DAMP_HandleSliding(void);
-void DAMP_HandleJumping(Point3D *);
+void DAMP_HandleJumping(Point3D *delta);
 void DAMP_HandleLooking(void);
-void DAMP_LoseInertia(float *, float);
+void DAMP_LoseInertia(float *velocity, float friction);
 void ENDLEV_HandleDamp(void);
-void damp_collect_pickups(void);
-void conveyor_push(arena_struct *, Point3D *, Point3D *, Triangle *);
-int intersect_bsp(Point3D *, Point3D *, BspNode *, Triangle *, Point3D *, Point3D *);
+void DAMP_HandlePickups(void);
+void FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *standface);
+int intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
 void captureThumbnail(byte *);
 void SAVE_RecordGame(char *, byte *, int);
-void fade_out(int);
+void gfx_fadeout(int steps);
 void SAVE_StopDemoPlayback(void);
 void return_from_demo(void);
 
@@ -134,13 +134,13 @@ extern float clip_timer;
 extern char diagnostic_buffer[];
 void DAMP_ApplyGravity(void);
 void DAMP_HandleSniperLockManual(void);
-void DAMP_AddToInertia(float *, float, float);
-void DAMP_AddToInertiaFD(float *, float, float);
-void DAMP_LoseInertia2(float *, float, float, float);
+void DAMP_AddToInertia(float *velocity, float acceleration, float limit);
+void DAMP_AddToInertiaFD(float *velocity, float step, float limit);
+void DAMP_LoseInertia2(float *velocity, float friction, float fast_friction, float threshold);
 void strike_fade_out(int, byte *);
-int FAN_FaceIsConveyor(arena_struct *, Triangle *);
+int FAN_FaceIsConveyor(arena_struct *arena, Triangle *f);
 void create_bullet(void);
-float distance3d(Point3D *, Point3D *);
+float DISTANCE(Point3D *a, Point3D *b);
 #define SLOW_DRAG (4.0/45)
 #define FAST_DRAG (2.0*SLOW_DRAG)
 #define SCOPE_FACTOR 0.41666666666666663  /* reciprocal of the 2.4 default VIEW.width */
@@ -158,21 +158,21 @@ void activate_wmib(void);
 extern ssam *slide_sample, *brake_sample;
 extern float slide_slope_x, slide_slope_y, slide_heading;
 void DAMP_CheckHang(void);
-s3d *sound_play_2d_freq_ex(ssam *, int, int);
+s3d *SOUND_SpotEffectOneFreq(ssam *samp, int restart, int freq);
 #define SLIDE_SPEED() sqrt(DAMP_SLIDE.vx * DAMP_SLIDE.vx + DAMP_SLIDE.vy * DAMP_SLIDE.vy)
 
-BspNode *bsp_segment_hit2(Point3D *, Point3D *, BspNode *, Triangle *, Point3D *, Point3D *);
-float line_intersect(Point3D *, Point3D *, Point3D *, Point3D *);
+BspNode *intersect_floor_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
+float line_intersect(Point3D *a, Point3D *b, Point3D *c, Point3D *d);
 
 extern ssam *wind_sample;
 extern alien_data *platform_contact;
 extern int contact_index;
-int FAN_Check(arena_struct *, Point3D *, Point3D *, int);
+int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
 void hurt_damp2(int, Point3D *);
 
 
-float TurnToAngle(float, float, float);
-void SOUND_SetVolume(s3d *, int);
+float TurnToAngle(float goal, float vpn, float speed);
+void SOUND_SetVolume(s3d *snd, int vol);
 
 #include "xform3d.h"
 #pragma pack(1)
@@ -193,14 +193,14 @@ typedef struct {
 #define DIST2_XY(pt) (((pt).x - damp_loc.pos.x) * ((pt).x - damp_loc.pos.x) + \
                       ((pt).y - damp_loc.pos.y) * ((pt).y - damp_loc.pos.y))
 extern int board_airtime;
-void tpath_get_point(PathData *, float, Point3D *);
-int sound_is_playing(ssam *);
+void tpath_get_point(PathData *path, float time, Point3D *out);
+int SOUND_IsPlayingOne(ssam *samp);
 
 extern char *bomb_sound_name;
 int BULLET_TraceTarget(Point3D *, Point3D *, float, Point3D *, alien_data **,
                        BspNode **, int, int, int);
 alien_data *gen_alien(arena_struct *, float, float, float, int, int, byte *, int);
-s3d *sound_play_3d(s3d **, ssam *, int, Point3D *, Point3D *, float *, int, float, float);
+s3d *SOUND_Start3DDup(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade);
 
 /* PC-only subviews into the opaque ranges of Damp in traverse.h.
  * The field names describe uses in this TU. All offsets are relative to damp_loc. */

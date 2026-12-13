@@ -6,7 +6,7 @@
 #define gf_copyrect draw_picture
 
 /* UNRESOLVED: extent 156 != 160 */
-void outline_box(int color, int left, int top, int right, int bottom)
+void gf_rect(int color, int left, int top, int right, int bottom)
 {
     int pitch;
     unsigned short *pixels, *row;
@@ -29,7 +29,7 @@ void outline_box(int color, int left, int top, int right, int bottom)
     unlockFrame();
 }
 
-void fill_box(int color, int left, int top, int right, int bottom)
+void gf_fillrect(int color, int left, int top, int right, int bottom)
 {
     unsigned short *pixels, *row;
     int pitch, width, height;

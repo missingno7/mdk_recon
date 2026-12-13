@@ -25,10 +25,10 @@ static int bulldots[6][2] = {
     {0,256}, {0,280}, {0,300}, {4,320}, {16,336}, {32,344}
 };
 
-void draw_number(int, int, int);
-void draw_updatetimer(float, float);
-static void draw_updatetimer2(float, float);
-static void draw_blit_m(unsigned char *, int *, int *, int *, unsigned char);
+void draw_number(int n, int cx, int y);
+void draw_updatetimer(float ang1, float ang2);
+static void draw_updatetimer2(float ang1, float ang2);
+static void draw_blit_m(unsigned char *src, int *size, int *pos, int *destsize, unsigned char col);
 
 #define BLIT(i) draw_blit_m(hudhudgfx[i], hudhudims[i], pos, hudhudims[i], 0)
 #define TIMER_X (600 - (hudhudims[TIMER][0] + 16))
@@ -242,7 +242,7 @@ void HUD_ReadBitmaps(char **names)
             hudhudims[i][0] = 0;
             hudhudgfx[i] = 0;
         } else {
-            get_resource_image(names[i], &hudhudims[i][0], &hudhudims[i][1],
+            binfile_get_bmsz(names[i], &hudhudims[i][0], &hudhudims[i][1],
                         &hudhudims[i][2], &hudhudgfx[i]);
         }
     }

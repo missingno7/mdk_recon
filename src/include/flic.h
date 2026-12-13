@@ -27,11 +27,11 @@ struct Movie {
 };
 #pragma pack()
 int FLIC_Open(char *, struct Movie *, byte, unsigned);
-int open_memory_movie(byte *, struct Movie *, byte);
-void close_movie(struct Movie *);
-void reset_movie(void);
-int advance_movie(struct Movie *);
-int movie_done(struct Movie *);
-void start_finish(int);
+int FLIC_OpenMem(byte *, struct Movie *, byte);
+void FLIC_Close(struct Movie *);
+void FLIC_FreeTempMemory(void);
+int FLIC_NextFrame(struct Movie *);
+int FLIC_IsDone(struct Movie *);
+void finish_init(int show_flic);
 
 #endif

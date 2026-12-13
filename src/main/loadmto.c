@@ -18,35 +18,35 @@ FILE *mto_file(void)
     return g_mto_file;
 }
 
-void mto_open(char *name, char *alias)
+void load_overlay_init(char *name, char *alias)
 {
-    g_mto_file = OpenNamedScratch(name, alias, "rb");
+    g_mto_file = mdk_fopen_levelo(name, alias, "rb");
     if (!g_mto_file)
-        fatal_open_error(name);
+        file_open_error(name);
     fseek(g_mto_file, 20, SEEK_CUR);
     if (fread(&g_mto_arena_count, sizeof(int), 1, g_mto_file) != 1)
-        fatal_read_error(name);
-    g_mto_directory = (DirectoryEntry *)mem_alloc(g_mto_arena_count * sizeof(DirectoryEntry));
+        file_io_error(name);
+    g_mto_directory = (DirectoryEntry *)memblock_level(g_mto_arena_count * sizeof(DirectoryEntry));
     if (fread(g_mto_directory, sizeof(DirectoryEntry), g_mto_arena_count, g_mto_file)
             != g_mto_arena_count)
-        fatal_read_error(name);
+        file_io_error(name);
     g_arena_buffer = NULL;
     mto_size = 0;
     overlay_bytes_remaining = 0;
 }
 
-void mto_alloc_arena_buffer(void)
+void load_overlay_alloc(void)
 {
     int i, largest = 0;
 
     for (i = 0; i < g_mto_arena_count; i++) {
         fseek(g_mto_file, g_mto_directory[i].offset, SEEK_SET);
         if (fread(&mto_size, sizeof(int), 1, g_mto_file) != 1)
-            fatal_read_error("overlay");
+            file_io_error("overlay");
         if (mto_size > largest)
             largest = mto_size;
     }
-    g_arena_buffer = AllocMto(largest);
+    g_arena_buffer = memblock_overlay(largest);
     mto_size = 0;
     overlay_bytes_remaining = 0;
 }
@@ -59,7 +59,7 @@ void mto_close(void)
     overlay_bytes_remaining = 0;
 }
 
-void mto_begin_arena(char *name)
+void load_overlay(char *name)
 {
     int i;
     char message[80];
@@ -77,12 +77,12 @@ void mto_begin_arena(char *name)
     }
     fseek(g_mto_file, g_mto_directory[i].offset, SEEK_SET);
     if (fread(&mto_size, sizeof(int), 1, g_mto_file) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
     g_mto_buffer_cursor = g_arena_buffer;
     overlay_bytes_remaining = mto_size;
 }
 
-int mto_remaining(void)
+int overlay_load_getleft(void)
 {
     return overlay_bytes_remaining;
 }

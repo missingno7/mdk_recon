@@ -34,7 +34,7 @@ static struct { byte flip; } neighbours[] = {
 #pragma pack()
 static ColourNode *free_nodes;
 
-extern byte *AllocGame(int);
+extern byte *memblock_game(int size);
 void COL_Reset(void);
 void insert_colour(ColourNode *, Colour *, int);
 ColourNode *COL_GetNode(void);
@@ -46,7 +46,7 @@ void COL_Init(void)
         nodes = NULL;
         free_nodes = NULL;
     }
-    nodes = (ColourNode *)AllocGame(NODE_COUNT * sizeof(ColourNode));
+    nodes = (ColourNode *)memblock_game(NODE_COUNT * sizeof(ColourNode));
     COL_Reset();
 }
 

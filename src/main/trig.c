@@ -5,7 +5,7 @@
 #define DEG_TO_RAD 0.01745329251994328
 #define RAD_TO_DEG 57.29577951308238
 
-float atan2_deg(float y, float x)
+float atand2pos(float y, float x)
 {
     float angle;
     if (x == 0 && y == 0)
@@ -16,13 +16,13 @@ float atan2_deg(float y, float x)
     return angle;
 }
 
-void sincos_deg(float angle, float *s, float *c)
+void sincosd(float angle, float *s, float *c)
 {
     *c = cos(angle * DEG_TO_RAD);
     *s = sin(angle * DEG_TO_RAD);
 }
 
-float sin_deg(float angle)
+float sind(float angle)
 {
     return sin(angle * DEG_TO_RAD);
 }

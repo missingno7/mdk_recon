@@ -41,16 +41,16 @@ typedef struct {
 } Wave;
 #pragma pack()
 void SOUND_Silence(void);
-void SOUND_FreeAll(void);
-void SOUND_Process(float *);
+void SOUND_UnLoadAll(void);
+void SOUND_Process(float *rmat);
 void SOUND_Pause(void);
 void SOUND_Resume(void);
-void SOUND_Free(ssam *);
-ssam *snd_load(char *, Wave *, int, int);
-ssam *sound_find(char *);
-s3d *sound_find_voice(ssam *);
-s3d *sound_play_2d(ssam *);
-s3d *sound_play_2d_ex(ssam *, int);
-void sound_stop(ssam *);
+void SOUND_UnLoad(ssam *samp);
+ssam *SOUND_Load(char *, Wave *, int, int);
+ssam *SOUND_Lookup(char *name);
+s3d *SOUND_GetPlay(ssam *samp);
+s3d *SOUND_SpotEffectDup(ssam *samp);
+s3d *SOUND_SpotEffectOne(ssam *samp, int restart);
+void SOUND_StopOne(ssam *samp);
 
 #endif

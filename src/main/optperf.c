@@ -24,12 +24,12 @@ void set_palette(unsigned char *, int);
 
 
 
-/* Mac spellings with the established PC linkage names. */
-#define optperf_init open_performance
-#define optperf_finit close_performance
-#define draw_bar performance_bar
-#define optperf_action performance_menu
-#define optperf_diagnostics show_diagnostics
+
+
+
+
+
+
 /* Preserve the source line number of the diagnostic below. */
 
 
@@ -102,7 +102,7 @@ void optperf_init(void)
     int x, y;
     unsigned char *p;
     menu_mode = 6;
-    stop_song();
+    options_stop_sound();
     test_done = 0;
     test_pixels = MemAllocMsg(65536, "wibble", "..\\mdksrc\\" __FILE__, __LINE__);
     p = test_pixels;
@@ -156,7 +156,7 @@ void optperf_finit(void)
     release_texture(&test_texture);
     menu_mode = 11;
     if (!game_state)
-        start_song();
+        options_start_sound();
     mem_free(test_pixels, "..\\mdksrc\\" __FILE__, __LINE__);
 }
 
@@ -178,7 +178,7 @@ extern float angle;
 void d3d_submit_triangle(int, int, struct Vertex *, struct Vertex *, struct Vertex *,
                          TexUV *, TexUV *, TexUV *, int);
 
-void gf_text(int, int, int, char *);
+void gf_text(int clr, int x, int y, char *text);
 
 void optperf_diagnostics(void);
 void draw_diagnostic_lines(char *, int *, int *);
@@ -191,7 +191,7 @@ int __stdcall primary_adapter(DrawGUID *, char *, char *, void *);
 #define CLIP(v,lo,hi) if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi)
 
 /* UNRESOLVED: extent 844 != 824 */
-void performance_grid(void)
+void optperf_draw(void)
 {
     TexUV uv2, uv1, uv3;
     struct Vertex v[3];
@@ -204,9 +204,9 @@ void performance_grid(void)
     begin_scene();
     begin_batch(&main_batch);
     materials.active_textures = &texture;
-    sincos_deg(angle, &s1, &c1);
-    sincos_deg(angle + 120.0, &s2, &c2);
-    sincos_deg(angle + 240.0, &s3, &c3);
+    sincosd(angle, &s1, &c1);
+    sincosd(angle + 120.0, &s2, &c2);
+    sincosd(angle + 240.0, &s3, &c3);
     angle += 3.0;
     ax = s1 * 80;
     ay = c1 * 50;
@@ -254,9 +254,9 @@ void draw_bar(int index, float average)
     right = speed * 360 / 125 + 140;
     y = 100 + index * 22;
     if (right > 500) right = 500;
-    fill_box(2, left, y-12, right, y);
+    gf_fillrect(2, left, y-12, right, y);
     sprintf(text, "%d", (int)(speed + 0.5));
-    draw_text(0, 10 + right, y, text);
+    gf_text_smallleft(0, 10 + right, y, text);
 }
 
 /* 0042ae18 */
@@ -274,7 +274,7 @@ void optperf_action(void)
         elapsed = 0;
         paused = 0;
     }
-    if (accept_pressed()) {
+    if (options_click()) {
         if (test_done) {
             optperf_finit();
             return;
@@ -289,8 +289,8 @@ void optperf_action(void)
         elapsed += g_timing.g_frame_dt;
     } else {
         start_frame();
-        gf_text_bigcen(0, 31, resource_find("PRF_TEST"));
-        performance_grid();
+        gf_text_bigcen(0, 31, gf_text_find("PRF_TEST"));
+        optperf_draw();
         elapsed += g_timing.g_frame_dt;
         ++frame_total;
         time_total += g_timing.scale;
@@ -300,10 +300,10 @@ void optperf_action(void)
             time_total = average;
             frame_total = 1;
         }
-        draw_text(0, 10, 100, resource_find("PRF_P90"));
-        draw_text(0, 10, 122, resource_find("PRF_P166"));
-        draw_text(0, 10, 144, resource_find("PRF_P200"));
-        draw_text(0, 10, 166, resource_find("PRF_THIS"));
+        gf_text_smallleft(0, 10, 100, gf_text_find("PRF_P90"));
+        gf_text_smallleft(0, 10, 122, gf_text_find("PRF_P166"));
+        gf_text_smallleft(0, 10, 144, gf_text_find("PRF_P200"));
+        gf_text_smallleft(0, 10, 166, gf_text_find("PRF_THIS"));
         draw_bar(0, 2.83f);
         draw_bar(1, 1.93f);
         draw_bar(2, 1.25f);
@@ -312,10 +312,10 @@ void optperf_action(void)
             sprintf(raw, "Raw: %.4f", average);
             gf_text(4, 10, 200, raw);
         }
-        format = resource_find("PRF_ELAP");
+        format = gf_text_find("PRF_ELAP");
         minutes = elapsed * (1.0 / 60);
         sprintf(text, format, minutes, elapsed - minutes * 60);
-        draw_text(0, 2, 350, text);
+        gf_text_smallleft(0, 2, 350, text);
         draw_pointer(pointer_x, pointer_y);
         end_frame();
     }
@@ -332,61 +332,61 @@ void optperf_diagnostics(void)
     int group = 0, line = 0;
     int family;
     start_frame();
-    draw_centered(0, 16, resource_find("DIAG95A"));
-    draw_centered(0, 32, resource_find("DIAG95B"));
-    draw_text(0, 80, 64, resource_find("DG_VERS"));
-    label = resource_find("DG_VW95");
+    gf_text_smallcen(0, 16, gf_text_find("DIAG95A"));
+    gf_text_smallcen(0, 32, gf_text_find("DIAG95B"));
+    gf_text_smallleft(0, 80, 64, gf_text_find("DG_VERS"));
+    label = gf_text_find("DG_VW95");
     sprintf(text, "%s v%s", label, game_version);
-    draw_text(0, 256, 64, text);
-    draw_text(0, 80, 87, resource_find("DG_PROC"));
+    gf_text_smallleft(0, 256, 64, text);
+    gf_text_smallleft(0, 80, 87, gf_text_find("DG_PROC"));
     family = cpu_type & 15;
     switch (cpu_type >> 16) {
     case 0:
-        if (family == 5) label = resource_find("DG_PIP");
-        else if (family >= 6) label = resource_find("DG_PIPP");
-        else label = resource_find("DG_P486");
+        if (family == 5) label = gf_text_find("DG_PIP");
+        else if (family >= 6) label = gf_text_find("DG_PIPP");
+        else label = gf_text_find("DG_P486");
         break;
     case 1:
-        if (family == 5) label = resource_find("DG_PC5");
-        else if (family >= 6) label = resource_find("DG_PC6");
-        else label = resource_find("DG_P486");
+        if (family == 5) label = gf_text_find("DG_PC5");
+        else if (family >= 6) label = gf_text_find("DG_PC6");
+        else label = gf_text_find("DG_P486");
         break;
     case 2:
-        if (family == 5) label = resource_find("DG_PAMD5");
-        else if (family >= 6) label = resource_find("DG_PAMD6");
-        else label = resource_find("DG_P486");
+        if (family == 5) label = gf_text_find("DG_PAMD5");
+        else if (family >= 6) label = gf_text_find("DG_PAMD6");
+        else label = gf_text_find("DG_P486");
         break;
     default:
         family = cpu_type & 15;
-        if (family == 5) label = resource_find("DG_P5");
-        else if (family >= 6) label = resource_find("DG_P6");
-        else label = resource_find("DG_P486");
+        if (family == 5) label = gf_text_find("DG_P5");
+        else if (family >= 6) label = gf_text_find("DG_P6");
+        else label = gf_text_find("DG_P486");
         break;
     }
-    draw_text(0, 256, 87, label);
-    draw_text(0, 100, 105, resource_find("DG_MMX"));
-    draw_text(0, 256, 105, resource_find(cpu_type & 256 ? "DG_MMXY" : "DG_MMXN"));
-    draw_text(0, 80, 128, resource_find("DG_VID"));
+    gf_text_smallleft(0, 256, 87, label);
+    gf_text_smallleft(0, 100, 105, gf_text_find("DG_MMX"));
+    gf_text_smallleft(0, 256, 105, gf_text_find(cpu_type & 256 ? "DG_MMXY" : "DG_MMXN"));
+    gf_text_smallleft(0, 80, 128, gf_text_find("DG_VID"));
     DirectDrawEnumerateA_thunk(primary_adapter, adapter);
-    draw_text(0, 256, 128, adapter[0]);
-    draw_text(0, 100, 146, resource_find("DG_VMEM"));
+    gf_text_smallleft(0, 256, 128, adapter[0]);
+    gf_text_smallleft(0, 100, 146, gf_text_find("DG_VMEM"));
     sprintf(text, "%d.%dMb", dd_hardware_caps.dwVidMemTotal >> 20,
             ((dd_hardware_caps.dwVidMemTotal >> 10) & 1023)*10 >> 10);
-    draw_text(0, 256, 146, text);
-    draw_text(0, 100, 164, resource_find("DG_VDRIV"));
-    draw_text(0, 256, 164, resource_find("DG_VDX"));
-    draw_text(0, 100, 182, resource_find("DG_VTYPE"));
+    gf_text_smallleft(0, 256, 146, text);
+    gf_text_smallleft(0, 100, 164, gf_text_find("DG_VDRIV"));
+    gf_text_smallleft(0, 256, 164, gf_text_find("DG_VDX"));
+    gf_text_smallleft(0, 100, 182, gf_text_find("DG_VTYPE"));
     if (!(dd_hardware_caps.dwCaps & 0x08000000))
-        label = resource_find("DG_LFB");
+        label = gf_text_find("DG_LFB");
     else {
-        label = resource_find("DG_BANK");
+        label = gf_text_find("DG_BANK");
         draw_diagnostic_lines("DGW_BANK", &group, &line);
     }
-    draw_text(0, 256, 182, label);
+    gf_text_smallleft(0, 256, 182, label);
     if (!group)
-        gf_text_bigcen(0, 240, resource_find("DG_OPT"));
+        gf_text_bigcen(0, 240, gf_text_find("DG_OPT"));
     else
-        gf_text_bigcen(0, 240, resource_find("DG_WARN"));
+        gf_text_bigcen(0, 240, gf_text_find("DG_WARN"));
     draw_pointer(pointer_x, pointer_y);
     end_frame();
     timer_frame();
@@ -406,7 +406,7 @@ int __stdcall primary_adapter(DrawGUID *guid, char *description, char *driver, v
 /* UNRESOLVED: extent 96 != 99 */
 void draw_diagnostic_lines(char *key, int *group, int *line)
 {
-    char *s = resource_find(key);
+    char *s = gf_text_find(key);
     char text[80], c, *p;
     int y;
     if (s) {
@@ -417,7 +417,7 @@ void draw_diagnostic_lines(char *key, int *group, int *line)
             } while (c && c != '\\');
             p[-1] = 0;
             y = *group * 5 + (270 + *line * 18);
-            draw_centered(0, y, text);
+            gf_text_smallcen(0, y, text);
             ++s;
             ++*line;
         } while (c);

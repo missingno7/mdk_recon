@@ -17,10 +17,10 @@ extern void *plane_anim, *saved_screen;
 extern int sky_viewport[];
 void strike_fade_out(int, byte *);
 void strike_fade_in(int, byte *);
-void SOUND_PauseEffects(void);
-int find_named_enemy(char *);
+void SOUND_PauseAllButMusic(void);
+int find_named_enemy(char *name);
 alien_data *gen_alien(arena_struct *, float, float, float, int, int, byte *, int);
-void *arena_find_animation(char *);
+void *anim_find_localban(char *name);
 void resume_pause(void);
 void draw_pause(void);
 void setup_stub(void);
@@ -29,8 +29,8 @@ void left_eye(void);
 void right_eye(void);
 void set_eye(int);
 void sky_draw(int, int *);
-int setup_alien_draw(alien_data *);
-void destroy_alien_quiet(alien_data *);
+int setup_alien_draw(alien_data *alien);
+void destroy_alien_quiet(alien_data *alien);
 void copy_saved_frame(void *);
 void normalize_vector(Point3D *);
 void airstrike_camera(Point3D *, Point3D *);
@@ -58,8 +58,8 @@ void airstrike_anim(int opt)
         faded = 1;
     }
     clearVideo();
-    SOUND_PauseEffects();
-    set_projection(0);
+    SOUND_PauseAllButMusic();
+    xform_set_scr(0);
     saved = camera;
 
     if (opt == 1) en = find_named_enemy("X_STRIKD");
@@ -79,7 +79,7 @@ void airstrike_anim(int opt)
         }
     }
 
-    if (opt == 1) plane->anim = arena_find_animation("X_STRIKD");
+    if (opt == 1) plane->anim = anim_find_localban("X_STRIKD");
     else plane->anim = plane_anim;
     TRANSFORM(plane).iframeno = -1;
     TRANSFORM(plane).frameno = -1;
@@ -87,7 +87,7 @@ void airstrike_anim(int opt)
     TRANSFORM(plane).framespd = 30;
     while (plane->anim && ANIM_PAUSE(plane) != -256) {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
         blink_counter += g_timing.g_frame_ticks;
         frame_count++;
         if (game_paused) {
@@ -115,7 +115,7 @@ void airstrike_anim(int opt)
         transformPoint(TRANSFORM(plane).rmat,&plane->model->refs[1],&campos);
         airstrike_camera(&campos,&lookpos);
         VIEW.vpn_ang = MOTION(plane).vpn;
-        VIEW.vpn_final_sin_zang = sin_deg(sin_deg(MOTION(plane).vpn*1.75)*5.0);
+        VIEW.vpn_final_sin_zang = sind(sind(MOTION(plane).vpn*1.75)*5.0);
         for (eye = 0; eye < 2; eye++) {
             if (stereo) {
                 if (eye == 0) {
@@ -132,7 +132,7 @@ void airstrike_anim(int opt)
             setup_alien_draw(plane);
             old_textures = materials.active_textures;
             materials.active_textures = plane->model->matlkup;
-            model_draw_parts(plane->model->objlist,plane->model->numobjs,
+            DRAW_objects(plane->model->objlist,plane->model->numobjs,
                              TRANSFORM(plane).tform,HIDE_FLAGS(plane));
             materials.active_textures = old_textures;
             end_batch(&main_batch);
@@ -143,7 +143,7 @@ void airstrike_anim(int opt)
     }
     destroy_alien_quiet(plane);
     camera = saved;
-    set_projection(1);
+    xform_set_scr(1);
     if (!opt) {
         write_palette(0,256,menu_palette);
         copy_saved_frame(saved_screen);

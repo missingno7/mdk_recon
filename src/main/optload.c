@@ -120,7 +120,7 @@ void open_load(void)
         qsort(save_names, save_count, sizeof(SaveName), compare_saves);
         for (i = 0; i < 6; ++i) {
             sprintf(filename, "MISC\\LOAD_%d.LBB", level_order[i]);
-            readBitmap(filename, &sizes[i].width, &sizes[i].height,
+            read_bin_lbm_cd(filename, &sizes[i].width, &sizes[i].height,
                          &previews[i], save_luts + ((i + 1) * 768));
         }
     }
@@ -151,7 +151,7 @@ void open_load(void)
 
 
 /* UNRESOLVED: unplaced CONST pool */
-void close_load(int cancel)
+void optload_finit(int cancel)
 {
     int i;
     if (save_names)
@@ -179,9 +179,9 @@ void close_load(int cancel)
         if (game_state) {
             SOUND_Resume();
             if (game_state == 3)
-                resume_game();
+                traversal_resume();
         } else {
-            init_options(0);
+            options_init(0);
         }
     }
     menu_mode = 0;
@@ -221,8 +221,8 @@ void load_menu(void)
 {
     char path[256], name[32];
     int i, ch;
-    if (up_pressed() && --save_row < 0) save_row = 0;
-    if (down_pressed() && save_count > 0 && ++save_row >= save_count)
+    if (options_up() && --save_row < 0) save_row = 0;
+    if (options_down() && save_count > 0 && ++save_row >= save_count)
         save_row = save_count - 1;
     if (home_key) save_row = 0;
     if (end_key && save_count > 0) save_row = save_count - 1;
@@ -253,10 +253,10 @@ void load_menu(void)
         if (save_row > 0 && pointer_y < 103) --save_row;
         else if (save_row < save_count-1 && pointer_y >= 311) ++save_row;
     }
-    if (accept_pressed()) {
+    if (options_click()) {
         save_timer = 0;
         if (!save_count || bad_save) {
-            close_load(1);
+            optload_finit(1);
             return;
         }
         if (game_state == 1) intro_finit();
@@ -267,13 +267,13 @@ void load_menu(void)
         start_frame();
         sprintf(name, "%s.SAV", save_names[save_row]);
         SavePath(name, path);
-        close_load(0);
-        if (!loadGame(path)) init_options(0);
+        optload_finit(0);
+        if (!loadGame(path)) options_init(0);
         else menu_mode = 0;
         return;
     }
     if (escape_key) {
-        close_load(1);
+        optload_finit(1);
         return;
     }
     if (save_top + 13 <= save_row) save_top = save_row - 12;
@@ -294,7 +294,7 @@ void load_menu(void)
     }
     start_frame();
     if (bad_save)
-        draw_text(0, 10, 354, resource_find("SVBAD"));
+        gf_text_smallleft(0, 10, 354, gf_text_find("SVBAD"));
     else if (save_version < 1000) {
         if (previews[save_level])
             draw_picture(450 - (sizes[save_level].width >> 1), 103,
@@ -303,12 +303,12 @@ void load_menu(void)
         draw_picture(418, 103, 64, 45, save_preview.image[0]);
     }
     if (!save_count) {
-        save_heading(100, resource_find("SVOPT3"));
+        save_heading(100, gf_text_find("SVOPT3"));
     } else {
-        save_heading(31, resource_find("SVOPT1"));
+        save_heading(31, gf_text_find("SVOPT1"));
         for (i = 0; i < 13; ++i) {
             if (save_top + i >= save_count) break;
-            draw_text(save_top + i == save_row, 98, 103 + i*16, save_names[save_top+i]);
+            gf_text_smallleft(save_top + i == save_row, 98, 103 + i*16, save_names[save_top+i]);
         }
     }
     draw_pointer(pointer_x, pointer_y);

@@ -2,19 +2,7 @@
 #define MDK_TR_ALCMD_H
 
 #include "tr_damp.h"
-#include "mac_names.h"
 
-/* Mac spellings for functions already referenced under PC working names. */
-#define give_order command_objects
-#define give_order2 command_object
-#define anim_find_localban arena_find_animation
-#define anim_resolve resolve_anim_ref
-#define move_home_fix plan_move
-#define ALIEN_BlowPartOffNoBlood blow_off_parts_if_detail
-#define run_state run_hit_script
-#define find_max_id enemy_max_instance
-#define find_door_alien find_connector
-#define GenerateBLUPos local_to_world
 
 /* PS1 spelling where the PC operations also identify the object. */
 #define dampyvpn target_yaw

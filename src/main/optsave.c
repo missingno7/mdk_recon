@@ -14,10 +14,10 @@ extern int hotkeys_enabled;
 extern Thumbnail save_preview;
 
 void captureThumbnail(Thumbnail *);
-int saveGame(char *, Thumbnail *, int);
-int find_named_enemy(char *);
-void finish_arena_load(void);
-void fade_out(int);
+int SAVE_RecordGame(char *, Thumbnail *, int);
+int find_named_enemy(char *name);
+void wait_for_load(void);
+void gfx_fadeout(int steps);
 #include "keys.h"
 
 extern char save_name[9];
@@ -26,9 +26,9 @@ static int save_pending, ask_first, simple_save;
 
 static void draw_save_item(int item, char *key)
 {
-    char *text = resource_find(key);
+    char *text = gf_text_find(key);
 
-    draw_menu_text(item == selected ? 1 : 0, item * 36 + 175, text);
+    options_text_bigcen(item == selected ? 1 : 0, item * 36 + 175, text);
 }
 
 void optsave_init(int simple)
@@ -41,7 +41,7 @@ void optsave_init(int simple)
         arena_struct *arena;
         alien_data *alien;
 
-        finish_arena_load();
+        wait_for_load();
         strike = find_named_enemy("X_STRIKE");
         for (i = 0; i < 2; ++i) {
             if (i == 0)
@@ -70,7 +70,7 @@ void optsave_init(int simple)
     if (simple)
         sprintf(save_name, "%d", level_index + 1);
     name_pos = strlen(save_name);
-    update_clock();
+    mouse_key_read();
     captureThumbnail(&save_preview);
     clearVideo();
     write_palette(0, 256, menu_palette);
@@ -81,7 +81,7 @@ void optsave_init(int simple)
 static void optsave_finit(void)
 {
     if (ask_first)
-        fade_out(30);
+        gfx_fadeout(30);
     clearVideo();
     menu_mode = old_menu;
     hotkeys_enabled = 1;
@@ -89,7 +89,7 @@ static void optsave_finit(void)
     if (game_state && !menu_mode) {
         SOUND_Resume();
         if (game_state == 3)
-            resume_game();
+            traversal_resume();
     }
 }
 
@@ -98,7 +98,7 @@ static int write_save(char *name)
     char path[256];
     SavePath(name, path);
     strcat(path, ".SAV");
-    return saveGame(path, &save_preview, simple_save);
+    return SAVE_RecordGame(path, &save_preview, simple_save);
 }
 
 void optsave_action(void)
@@ -111,9 +111,9 @@ void optsave_action(void)
         return;
     }
     if (!editing_name) {
-        if (up_pressed() && --selected < 0)
+        if (options_up() && --selected < 0)
             selected = 1;
-        if (down_pressed() && ++selected >= 2)
+        if (options_down() && ++selected >= 2)
             selected = 0;
         if (mouse_dx || mouse_dy || mouse_button) {
             if (pointer_x > 590) pointer_x = 590;
@@ -122,7 +122,7 @@ void optsave_action(void)
             if (i >= 0 && i < 2)
                 selected = i;
         }
-        if (accept_pressed()) {
+        if (options_click()) {
             if (selected == 0) {
                 editing_name = 1;
                 return;
@@ -163,19 +163,19 @@ void optsave_action(void)
         }
 
         start_frame();
-        gf_text_bigcen(0, 31, resource_find("SV_TITLE"));
+        gf_text_bigcen(0, 31, gf_text_find("SV_TITLE"));
         x = 188;
         y = 200;
         for (i = 0, p = save_name; *p; ++i, ++p) {
             letter[0] = *p;
             letter[1] = 0;
-            width = large_width(letter);
+            width = gf_text_bigwidth(letter);
             gf_text_bigleft(0, x + i * 28 + 14 - width / 2, y, letter);
         }
         if (blink_counter & 8) {
             letter[0] = '_';
             letter[1] = 0;
-            width = large_width(letter);
+            width = gf_text_bigwidth(letter);
             gf_text_bigleft(0, x + name_pos * 28 + 14 - width / 2,
                             y + 2, letter);
         }

@@ -7,56 +7,56 @@ static ssam *sound_song, *sound_button;
 
 void play_sound_song(void)
 {
-    sound_play_2d_ex(sound_song, 0);
+    SOUND_SpotEffectOne(sound_song, 0);
 }
 
 void stop_sound_song(void)
 {
-    sound_stop(sound_song);
+    SOUND_StopOne(sound_song);
 }
 
-void open_sound(void)
+void optsound_init(void)
 {
     menu_mode = 2;
-    stop_song();
-    load_misc_sounds("MISC\\MDKSOUND.SNI");
-    sound_song = sound_find("OPTSONG");
-    sound_button = sound_find("OPTBUTT");
-    sound_play_2d_ex(sound_song, 0);
+    options_stop_sound();
+    sound_load_base0_cd("MISC\\MDKSOUND.SNI");
+    sound_song = SOUND_Lookup("OPTSONG");
+    sound_button = SOUND_Lookup("OPTBUTT");
+    SOUND_SpotEffectOne(sound_song, 0);
     sound_rows = 3;
 }
 
 void optsound_finit(void)
 {
     menu_mode = 11;
-    sound_stop(sound_song);
-    free_misc_sounds();
+    SOUND_StopOne(sound_song);
+    sound_unload_free_base0();
     if (!game_state)
-        start_song();
+        options_start_sound();
 }
 
 void sound_bar(int row, char *key, int volume)
 {
-    char *text = resource_find(key);
+    char *text = gf_text_find(key);
     int width, top, bottom, y = 87 + row * 46;
 
-    menu_label(row == sound_selection, 4, y, text);
+    options_text_bigleft(row == sound_selection, 4, y, text);
     top = y - 12;
     bottom = y - 1;
     width = volume * 280 / 100;
-    fill_box(4, 210, top, 210 + width, bottom);
-    draw_text(0, 498, y, resource_find("SND_100"));
-    draw_text(0, 175, y, resource_find("SND_0"));
+    gf_fillrect(4, 210, top, 210 + width, bottom);
+    gf_text_smallleft(0, 498, y, gf_text_find("SND_100"));
+    gf_text_smallleft(0, 175, y, gf_text_find("SND_0"));
 }
 
 void sound_item(int row, char *key, char *fallback)
 {
     char *text;
     if (!fallback)
-        text = resource_find(key);
+        text = gf_text_find(key);
     else
         text = lookup_or_default(key, fallback);
-    draw_menu_text(row == sound_selection, 87 + row * 46, text);
+    options_text_bigcen(row == sound_selection, 87 + row * 46, text);
 }
 
 void optsound_action(void)
@@ -64,13 +64,13 @@ void optsound_action(void)
     int row;
     if (sound_only)
         sound_only = 0;
-    if (up_pressed()) {
-        sound_play_2d_ex(sound_button, 1);
+    if (options_up()) {
+        SOUND_SpotEffectOne(sound_button, 1);
         if (--sound_selection < 0)
             sound_selection = sound_rows - 1;
     }
-    if (down_pressed()) {
-        sound_play_2d_ex(sound_button, 1);
+    if (options_down()) {
+        SOUND_SpotEffectOne(sound_button, 1);
         if (++sound_selection >= sound_rows)
             sound_selection = 0;
     }
@@ -85,8 +85,8 @@ void optsound_action(void)
         optsound_finit();
         return;
     }
-    if (left_pressed()) {
-        sound_play_2d_ex(sound_button, 1);
+    if (options_left()) {
+        SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0) {
             soundfx -= 10;
             if (soundfx < 0) soundfx = 0;
@@ -99,8 +99,8 @@ void optsound_action(void)
             SOUND_NewVolume();
         }
     }
-    if (right_pressed()) {
-        sound_play_2d_ex(sound_button, 1);
+    if (options_right()) {
+        SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0) {
             soundfx += 10;
             if (soundfx > 100) soundfx = 100;
@@ -113,8 +113,8 @@ void optsound_action(void)
             SOUND_NewVolume();
         }
     }
-    if (accept_pressed()) {
-        sound_play_2d_ex(sound_button, 1);
+    if (options_click()) {
+        SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0 || sound_selection == 1) {
             /* The sliders are adjusted with left and right only. */
         } else {
@@ -124,8 +124,8 @@ void optsound_action(void)
     }
 
     start_frame();
-    gf_text_bigcen(0, 31, resource_find("SND_TITL"));
-    gf_text_bigcen(0, 350, resource_find("SND_INFO"));
+    gf_text_bigcen(0, 31, gf_text_find("SND_TITL"));
+    gf_text_bigcen(0, 350, gf_text_find("SND_INFO"));
     sound_bar(0, "SND_FX", soundfx);
     sound_bar(1, "SND_MUSI", soundmusic);
     sound_item(2, "SND_DONE", 0);

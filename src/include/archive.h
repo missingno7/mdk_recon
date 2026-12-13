@@ -4,13 +4,13 @@
 #include "mdkio.h"
 
 void open_archive(char *);
-void close_archive(void);
-void bni_load(char *);
-byte *resource_exists(char *);
-void get_resource(char *, byte **);
-void get_resource_image(char *, int *, int *, int *, byte **);
+void binfile_finit(void);
+void binfile_init_level(char *name);
+byte *binfile_check(char *name);
+void binfile_get_raw(char *, byte **);
+void binfile_get_bmsz(char *, int *, int *, int *, byte **);
 void readBinAlloc(const char *, byte **, Allocate);
-void readBinLocal(const char *, byte **, Allocate);
+void read_bin_file_hd_mem(const char *, byte **, Allocate);
 FILE *OpenDirect(char *, char *);
 int NameMatches(char *, char *, int);
 int strmatchul(char *, char *);

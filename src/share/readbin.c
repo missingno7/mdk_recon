@@ -192,20 +192,20 @@
 
 
 
-void readBitmap(const char *name, int *outWidth, int *outHeight, byte **outPixels, byte *palette)
+void read_bin_lbm_cd(const char *name, int *outWidth, int *outHeight, byte **outPixels, byte *palette)
 {
     FILE *fp;
     byte *pixels;
     int n, width, height;
     unsigned short dim;
 
-    fp = OpenData(name, "rb");
+    fp = mdk_fopen_cd(name, "rb");
     if (!fp)
-        fatal_open_error(name);
+        file_open_error(name);
 
     n = fread(palette, 1, 768, fp);
     if (n != 768)
-        fatal_read_error(name);
+        file_io_error(name);
     n = fread(&dim, 2, 1, fp);
     *outWidth = width = dim;
     n = fread(&dim, 2, 1, fp);
@@ -217,7 +217,7 @@ void readBitmap(const char *name, int *outWidth, int *outHeight, byte **outPixel
         QuitGame(1);
     n = fread(pixels, width, height, fp);
     if (n != height)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
 }
 
@@ -400,29 +400,29 @@ void readBitmap(const char *name, int *outWidth, int *outHeight, byte **outPixel
 
 
 
-void readBin(const char *name, byte **out)
+void read_bin_file_cd(const char *name, byte **out)
 {
     FILE *fp;
     byte *data;
     int size;
 
-    fp = OpenData(name, "rb");
+    fp = mdk_fopen_cd(name, "rb");
     if (!fp) {
         if (!gameInitialized) {
             fprintf(stderr, "Error opening %s - check manual\n", name);
             exit(1);
         }
-        fatal_open_error(name);
+        file_open_error(name);
     }
     if (fread(&size, sizeof(size), 1, fp) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
 
 
     *out = data = MemAllocMsg(size, "bin", SOURCE, __LINE__);
     if (!data)
         QuitGame(1);
     if (fread(data, 1, size, fp) != size)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
 }
 
@@ -432,94 +432,94 @@ void readBinAlloc(const char *name, byte **out, Allocate alloc)
     byte *data;
     int size;
 
-    fp = OpenData(name, "rb");
+    fp = mdk_fopen_cd(name, "rb");
     if (!fp) {
         if (!gameInitialized) {
             fprintf(stderr, "Error opening %s - check manual\n", name);
             exit(1);
         }
-        fatal_open_error(name);
+        file_open_error(name);
     }
     if (fread(&size, sizeof(size), 1, fp) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
     *out = data = alloc(size);
     if (fread(data, 1, size, fp) != size)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
 }
 
-void readBinLocal(const char *name, byte **out, Allocate alloc)
+void read_bin_file_hd_mem(const char *name, byte **out, Allocate alloc)
 {
     FILE *fp;
     byte *data;
     int size;
 
-    fp = OpenHardDisk(name, "rb");
+    fp = mdk_fopen_hd(name, "rb");
     if (!fp) {
         if (!gameInitialized) {
             fprintf(stderr, "Error opening %s - check manual\n", name);
             exit(1);
         }
-        fatal_open_error(name);
+        file_open_error(name);
     }
     if (fread(&size, sizeof(size), 1, fp) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
     *out = data = alloc(size);
     if (!data)
         QuitGame(1);
     if (fread(data, 1, size, fp) != size)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
 }
 
-void readBinLevel(const char *name, byte **out, Allocate alloc)
+void read_bin_file_level_mem(const char *name, byte **out, Allocate alloc)
 {
     FILE *fp;
     byte *data;
     int size;
 
-    fp = OpenScratch(name, "rb");
+    fp = mdk_fopen_level(name, "rb");
     if (!fp)
-        fatal_open_error(name);
+        file_open_error(name);
     if (fread(&size, sizeof(size), 1, fp) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
     *out = data = alloc(size);
     if (fread(data, 1, size, fp) != size)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
 }
 
-void file_load_whole(const char *name, const char *base, byte **out, Allocate alloc)
+void read_bin_file_levelx_mem(const char *name, const char *base, byte **out, Allocate alloc)
 {
     FILE *fp;
     byte *data;
     int size;
 
-    fp = file_open(name, base, "rb");
+    fp = mdk_fopen_levelx(name, base, "rb");
     if (!fp)
-        fatal_open_error(name);
+        file_open_error(name);
     if (fread(&size, sizeof(size), 1, fp) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
     *out = data = alloc(size);
     if (fread(data, 1, size, fp) != size)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
 }
 
-void file_load_whole_with_size(const char *name, const char *base, byte **out, Allocate alloc, int *outSize)
+void read_bin_file_levelx_mem_size(const char *name, const char *base, byte **out, Allocate alloc, int *outSize)
 {
     FILE *fp;
     byte *data;
     int size;
 
-    fp = file_open(name, base, "rb");
+    fp = mdk_fopen_levelx(name, base, "rb");
     if (!fp)
-        fatal_open_error(name);
+        file_open_error(name);
     if (fread(&size, sizeof(size), 1, fp) != 1)
-        fatal_read_error(name);
+        file_io_error(name);
     *out = data = alloc(size);
     if (fread(data, 1, size, fp) != size)
-        fatal_read_error(name);
+        file_io_error(name);
     fclose(fp);
     *outSize = size;
 }

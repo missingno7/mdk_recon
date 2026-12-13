@@ -2,7 +2,7 @@
 #include "gf_text.h"
 #include "3d_snd2.h"
 
-void rle_draw_hotspot(int, int, char *);
+void draw_anim(int, int, char *);
 
 static char *arrow = 0;
 static int muted = 0;
@@ -14,13 +14,13 @@ static float scale_time;
 void draw_pointer(int x, int y)
 {
     if (!arrow)
-        arrow = resource_find("ARROW") + 4;
-    rle_draw_hotspot(x, y, arrow + ((int *)arrow)[1]);
+        arrow = gf_text_find("ARROW") + 4;
+    draw_anim(x, y, arrow + ((int *)arrow)[1]);
 }
 
-void load_push_sound(void)
+void options_init_fx(void)
 {
-    snd_load("SND_PUSH", (Wave *)resource_find("SND_PUSH"), 32767, 0);
+    SOUND_Load("SND_PUSH", (Wave *)gf_text_find("SND_PUSH"), 32767, 0);
 }
 
 void mute_push_sound(int mute)
@@ -28,26 +28,26 @@ void mute_push_sound(int mute)
     muted = mute;
 }
 
-void play_push_sound(void)
+void options_play_fx(void)
 {
     if (muted)
         return;
-    sound_play_2d_ex(sound_find("SND_PUSH"), 1);
+    SOUND_SpotEffectOne(SOUND_Lookup("SND_PUSH"), 1);
 }
 
-int accept_pressed(void)
+int options_click(void)
 {
     if (!mouse_button)
         mouse_ready = 1;
     if (accept_key || (mouse_ready && mouse_button)) {
         mouse_ready = 0;
-        play_push_sound();
+        options_play_fx();
         return 1;
     }
     return 0;
 }
 
-int up_pressed(void)
+int options_up(void)
 {
     static unsigned repeat_up = 0;
     int pressed;
@@ -67,11 +67,11 @@ int up_pressed(void)
         repeat_up = 0;
     }
     if (pressed)
-        play_push_sound();
+        options_play_fx();
     return pressed;
 }
 
-int down_pressed(void)
+int options_down(void)
 {
     static unsigned repeat_down = 0;
     int pressed;
@@ -91,11 +91,11 @@ int down_pressed(void)
         repeat_down = 0;
     }
     if (pressed)
-        play_push_sound();
+        options_play_fx();
     return pressed;
 }
 
-int left_pressed(void)
+int options_left(void)
 {
     static unsigned repeat_left = 0;
     int pressed;
@@ -115,11 +115,11 @@ int left_pressed(void)
         repeat_left = 0;
     }
     if (pressed)
-        play_push_sound();
+        options_play_fx();
     return pressed;
 }
 
-int right_pressed(void)
+int options_right(void)
 {
     static unsigned repeat_right = 0;
     int pressed;
@@ -139,7 +139,7 @@ int right_pressed(void)
         repeat_right = 0;
     }
     if (pressed)
-        play_push_sound();
+        options_play_fx();
     return pressed;
 }
 
@@ -165,7 +165,7 @@ int save_heading(int y, char *text)
     return lines;
 }
 
-float menu_scale(int active, int x, int y)
+float options_get_zoom(int active, int x, int y)
 {
     if (active) {
         if (x == selected_x && y == selected_y) {
@@ -191,27 +191,27 @@ float menu_scale(int active, int x, int y)
     return 0.65;
 }
 
-void menu_label(int active, int x, int y, char *text)
+void options_text_bigleft(int active, int x, int y, char *text)
 {
-    large_scaled(0, x, y, text, menu_scale(active, x, y));
+    gf_text_bigleft_zoom(0, x, y, text, options_get_zoom(active, x, y));
 }
 
-void front_label(int active, int x, int y, char *text)
+void options_text_bigcenx(int active, int x, int y, char *text)
 {
     int left;
-    float scale = menu_scale(active, x, y);
-    left = x - large_width(text) * scale * 0.5;
-    large_scaled(0, left, y, text, scale);
+    float scale = options_get_zoom(active, x, y);
+    left = x - gf_text_bigwidth(text) * scale * 0.5;
+    gf_text_bigleft_zoom(0, left, y, text, scale);
 }
 
-void draw_menu_text(int active, int y, char *text)
+void options_text_bigcen(int active, int y, char *text)
 {
-    center_scaled(0, y, text, menu_scale(active, -1, y));
+    gf_text_bigcen_zoom(0, y, text, options_get_zoom(active, -1, y));
 }
 
 void draw_scaled_menu_text(int active, int y, char *text, float scale)
 {
-    float size = menu_scale(active, -1, y);
+    float size = options_get_zoom(active, -1, y);
     size *= scale;
-    center_scaled(0, y, text, size);
+    gf_text_bigcen_zoom(0, y, text, size);
 }

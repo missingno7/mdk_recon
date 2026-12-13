@@ -1,6 +1,6 @@
 /* Inferred path share/xform3d.c from the TU map. No retail source path in this range. */
 #include "xform3d.h"
-#include "mac_names.h"
+
 
 
 void project_divide(Point3D2D *pt)
@@ -134,9 +134,9 @@ void make_xform_deg(float angx, float angy, float angz, float scl,
                     float tx, float ty, float tz, float *mat)
 {
     float cx, cy, cz, sx, sy, sz;
-    sincos_deg(angx, &sx, &cx);
-    sincos_deg(angy, &sy, &cy);
-    sincos_deg(angz, &sz, &cz);
+    sincosd(angx, &sx, &cx);
+    sincosd(angy, &sy, &cy);
+    sincosd(angz, &sz, &cz);
 
     *mat++ = cy * cz * scl;
     *mat++ = -cy * sz * scl;
@@ -158,8 +158,8 @@ void make_xform_deg_xz(float angx, float angz,
                        float tx, float ty, float tz, float *mat)
 {
     float cx, cz, sx, sz;
-    sincos_deg(angx, &sx, &cx);
-    sincos_deg(angz, &sz, &cz);
+    sincosd(angx, &sx, &cx);
+    sincosd(angz, &sz, &cz);
 
     *mat++ = cz;
     *mat++ = -cx * sz;
@@ -181,9 +181,9 @@ void make_xform_deg_xyzs(float angx, float angy, float angz, float scale,
                          float tx, float ty, float tz, float *mat)
 {
     float cx, cy, cz, sx, sy, sz;
-    sincos_deg(angx, &sx, &cx);
-    sincos_deg(angy, &sy, &cy);
-    sincos_deg(angz, &sz, &cz);
+    sincosd(angx, &sx, &cx);
+    sincosd(angy, &sy, &cy);
+    sincosd(angz, &sz, &cz);
 
     *mat++ = cy * cz * scale;
     *mat++ = (-sx * sy * cz - cx * sz) * scale;
@@ -205,8 +205,8 @@ void make_xform_deg_xzs(float angx, float angz, float scale,
                         float tx, float ty, float tz, float *mat)
 {
     float cx, cz, sx, sz;
-    sincos_deg(angx, &sx, &cx);
-    sincos_deg(angz, &sz, &cz);
+    sincosd(angx, &sx, &cx);
+    sincosd(angz, &sz, &cz);
 
     *mat++ = cz * scale;
     *mat++ = -cx * sz * scale;
@@ -227,8 +227,8 @@ void make_xform_deg_xzs(float angx, float angz, float scale,
 void make_rform_deg_xy(float angx, float angy, float *mat)
 {
     float cx, cy, sx, sy;
-    sincos_deg(angx, &sx, &cx);
-    sincos_deg(angy, &sy, &cy);
+    sincosd(angx, &sx, &cx);
+    sincosd(angy, &sy, &cy);
 
     *mat++ = cy;
     *mat++ = 0;

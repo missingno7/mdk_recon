@@ -8,7 +8,7 @@ typedef struct { byte palette[768], image[45][64]; } Thumbnail;
 #pragma pack()
 
 int SAVE_DemoPlayback(char *);
-int loadDemoState(void);
+int SAVE_ReadGameData(void);
 int loadGame(char *);
 int probeSave(char *);
 int previewSave(char *, Thumbnail *, int *, int *, int *, int *);

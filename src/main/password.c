@@ -22,13 +22,13 @@ extern int option_a, option_b, option_c;
 extern int hole_width, hole_height, hole_pixels;
 extern unsigned char *hole_bitmap;
 
-void force_teleport(arena_struct *, float, float, float, float);
+void force_teleport(arena_struct *arena, float x, float y, float z, float vpn);
 char *key_history(void);
 void clear_history(void);
-void GiveDampPowerup(int);
-void GiveDampPickup(int);
-void GiveDampPowerupS(char *);
-void ENDLEV_Init(Point3D *);
+void GiveDampPowerup(int poweruptype);
+void GiveDampPickup(int pickuptype);
+void GiveDampPowerupS(char *ptype);
+void ENDLEV_Init(Point3D *cpos);
 
 /* DTI offset 0x14 selects a count followed by six-word marker records. */
 static void teleport_to_marker(int marker)
@@ -57,7 +57,7 @@ static void teleport_to_marker(int marker)
 
 #define CODE(s) strmatch(code + 32 - strlen(s), s)
 
-void PauseCode(void)
+void check_passwords(void)
 {
     char *keys = key_history();
     /* password_shift appends a terminator to the 32-byte history. */
@@ -97,7 +97,7 @@ void PauseCode(void)
         clear_history();
         teleport_to_marker(n);
     } else if (CODE("pxxyhccixyiisjn")) {
-        start_finish(0);
+        finish_init(0);
         clear_history();
     } else if (CODE("mrtyjprdh")) {
         cheat_mask ^= 4;
@@ -216,7 +216,7 @@ void PauseCode(void)
         } else if (CODE("cqjgjakkkmiwh")) {
             effects_detail = !effects_detail;
             clear_history();
-            get_resource_image(effects_detail ? "BHOLE" : "BHOLE2", &hole_width,
+            binfile_get_bmsz(effects_detail ? "BHOLE" : "BHOLE2", &hole_width,
                         &hole_height, &hole_pixels, &hole_bitmap);
         } else if (CODE("mtyunicabxwnjcog")) {
             no_die = !no_die;

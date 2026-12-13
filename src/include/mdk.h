@@ -6,8 +6,8 @@ typedef unsigned char byte;
 
 void debug_error(const char *);
 void QuitGame(int);
-void ShowError(const char *);
-char *resource_find(const char *);
+void show_error(const char *);
+char *gf_text_find(const char *);
 int strmatch(char *, char *);
 int rndint(int);
 

@@ -11,7 +11,7 @@
 #include "xform3d.h"
 #include "world.h"
 #include "chunks.h"
-#include "mac_names.h"
+
 extern float g_frame_dt, g_frame_dt_ticks;
 extern badguy enemies[80];
 extern int option_b, view_reset;
@@ -30,54 +30,54 @@ extern int white_flash, effects_detail, commander_death_delay;
 extern badguy *temporary_debris_models;
 extern alien_data aliens[400], *damp_controlalien, *touched_objects;
 
-void SOUND_StopDup(s3d *);
-void CHUNK_ReleaseChunk(chunk *);
-chunk *CHUNK_GetNewChunk(chunk *, int);
+void SOUND_StopDup(s3d *snd);
+void CHUNK_ReleaseChunk(chunk *me);
+chunk *CHUNK_GetNewChunk(chunk *parent, int priority);
 void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
-void CHUNK_SetupDebris(chunk *, alien_data *, Object *, matdef **);
-chunk *CHUNK_CreateSlime(float *, Point3D *, chunk *, float);
-void free_enemy_clone(badguy *);
+void CHUNK_SetupDebris(chunk *me, alien_data *src, Object *obj, matdef **matlkup);
+chunk *CHUNK_CreateSlime(float *srcmat, Point3D *dir, chunk *parent, float size);
+void free_enemy_clone(badguy *enemy);
 void hurt_damp(int, int);
-float distance3d(Point3D *, Point3D *);
-void destroy_alien0(alien_data *, Point3D *, float);
-void clear_commanders(alien_data *);
+float DISTANCE(Point3D *a, Point3D *b);
+void destroy_alien0(alien_data *alien, Point3D *pos, float yaw);
+void clear_commanders(alien_data *alien);
 
-void show_arena(arena_struct *);
-static void door_play_sound(alien_data *, char *);
+void show_arena(arena_struct *arena);
+static void door_play_sound(alien_data *alien, char *name);
 
-void toper_alien(alien_data *);
-void tgrav_alien(alien_data *);
-void tinertia_alien(alien_data *);
-void troll_alien(alien_data *);
+void toper_alien(alien_data *a);
+void tgrav_alien(alien_data *a);
+void tinertia_alien(alien_data *a);
+void troll_alien(alien_data *a);
 void tmove_bullet(Bullet *);
-void handle_door_alien(alien_data *);
-void handle_pendulum_alien(alien_data *);
-void handle_cow_alien(alien_data *);
-void trun_pickup(alien_data *);
-void trun_thrownpickup(alien_data *);
-int change_alien_arena(alien_data *);
-void suspend_alien(alien_data *);
-void resume_alien(alien_data *);
+void handle_door_alien(alien_data *alien);
+void handle_pendulum_alien(alien_data *alien);
+void handle_cow_alien(alien_data *a);
+void trun_pickup(alien_data *a);
+void trun_thrownpickup(alien_data *a);
+int change_alien_arena(alien_data *alien);
+void suspend_alien(alien_data *a);
+void resume_alien(alien_data *a);
 
-void CalculateObjectTFBBOX(BoundBox *, Object *, float *);
-float dist2d(Point3D *, Point3D *);
-float atan2_deg(float, float);
-void stats_registeralien(alien_data *);
+void CalculateObjectTFBBOX(BoundBox *box, Object *obj, float *matrix);
+float DISTANCE2(Point3D *a, Point3D *b);
+float atand2pos(float y, float x);
+void stats_registeralien(alien_data *me);
 byte *cmdtab_get_setup(void);
-void tcmd_alien(alien_data *);
-alien_data *get_free_alien(arena_struct *);
-badguy *model_instance_create(badguy *);
+void tcmd_alien(alien_data *alien);
+alien_data *get_free_alien(arena_struct *arena);
+badguy *make_enemy_clone(badguy *enemy);
 
-void draw_box(Point3D *, Point3D *);
+void DrawAxisBox(Point3D *a, Point3D *b);
 void DRAW_objects_nosort(Object *, int, float *, int);
 void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 void d3d_submit_triangle(int, int, Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
 
-s3d *sound_play_3d(s3d **, ssam *, int, Point3D *, Point3D *, float *, int, float, float);
-void animate_alien_model(alien_data *, int, AlienAnim *);
+s3d *SOUND_Start3DDup(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade);
+void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim);
 void mat3_mul_vec(float *, Point3D *, Point3D *);
-void MakeBBox(BoundBox *, Point3D *, int);
+void MakeBBox(BoundBox *box, Point3D *verts, int count);
 
 #include "bsp_object.h"
 #pragma pack(1)
@@ -98,7 +98,7 @@ typedef struct {
 #pragma pack()
 
 static void anim_apply_matrix_track(int, Object *, AAPieceTF *);
-void destroy_alien_quiet(alien_data *);
+void destroy_alien_quiet(alien_data *alien);
 
 static void animate_blit_alien(alien_data *alien)
 {
@@ -106,7 +106,7 @@ static void animate_blit_alien(alien_data *alien)
     int frame_count;
 
     alien->iframeno = (int)(alien->frameno += g_frame_dt * alien->framespd);
-    mat = find_material(alien->blit.name);
+    mat = mat_find_mat_fromall(alien->blit.name);
     if (mat->bitmap == 0) {
         alien->iframeno = 0;
         alien->frameno = 0;
@@ -160,8 +160,8 @@ static void animate_blit_alien(alien_data *alien)
     if (alien->soundno && *alien->soundno != 0
         && alien->frameno < (float)alien->soundfr
         && anim->speed * alien->framespd * g_frame_dt + alien->frameno >= (float)alien->soundfr) {
-        ssam *sample = sound_find(alien->soundno);
-        sound_play_3d(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
+        ssam *sample = SOUND_Lookup(alien->soundno);
+        SOUND_Start3DDup(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
         alien->soundno = 0;
     }
     alien->frameno += anim->speed * alien->framespd * g_frame_dt;
@@ -350,9 +350,9 @@ void draw_alien(BspObject *object)
         saved_mats = materials.active_textures;
         materials.active_textures = model->matlkup;
         if (object->partflags == 0)
-            model_draw_parts(model->objlist, model->numobjs, matrix, alien->objhideflags);
+            DRAW_objects(model->objlist, model->numobjs, matrix, alien->objhideflags);
         else
-            model_draw_parts(model->objlist, model->numobjs, matrix, alien->objhideflags | ~object->partflags);
+            DRAW_objects(model->objlist, model->numobjs, matrix, alien->objhideflags | ~object->partflags);
         materials.active_textures = saved_mats;
     } else {
         if (object->partflags == 0) {
@@ -367,10 +367,10 @@ void draw_alien(BspObject *object)
     if (view_reset) {
         for (i = 0; i < model->numobjs; ++i) {
             if (object->partflags == 0 || (object->partflags & (1UL << i))) {
-                draw_box(&model->objlist[i].tf_bbox.min, &model->objlist[i].tf_bbox.max);
+                DrawAxisBox(&model->objlist[i].tf_bbox.min, &model->objlist[i].tf_bbox.max);
             }
         }
-        draw_box(&alien->bbox.min, &alien->bbox.max);
+        DrawAxisBox(&alien->bbox.min, &alien->bbox.max);
     }
 }
 
@@ -387,7 +387,7 @@ void draw_blit_alien(BspObject *object)
     if (pos.z < 0.05)
         return;
 
-    mat = find_material(alien->blit.name);
+    mat = mat_find_mat_fromall(alien->blit.name);
     if (!mat->bitmap || !alien->model->blit->mmask2.uv)
         return;
 
@@ -503,9 +503,9 @@ int setup_alien_draw(alien_data *alien)
             alien->tilt = -10.0f;
 
         if (alien->path && (alien->flags & 0x200)) {
-            run = dist2d(&alien->pos, &alien->lastpos);
+            run = DISTANCE2(&alien->pos, &alien->lastpos);
             rise = alien->pos.z - alien->lastpos.z;
-            slope = atan2_deg(rise, run);
+            slope = atand2pos(rise, run);
             if (slope - alien->vpnz > 180)
                 slope -= 360.0f;
             if (slope - alien->vpnz < -180)
@@ -651,7 +651,7 @@ void arena_aliens(arena_struct *arena)
             alien = get_free_alien(arena);
             if (!alien)
                 continue;
-            alien->model = model_instance_create(&enemies[spot->info >> 16]);
+            alien->model = make_enemy_clone(&enemies[spot->info >> 16]);
             if (!alien->model)
                 alien->model = enemies;
             alien->atype = spot->info >> 16;
@@ -692,7 +692,7 @@ void arena_aliens(arena_struct *arena)
             alien = get_free_alien(arena);
             if (!alien)
                 continue;
-            alien->model = model_instance_create(&enemies[spot->info]);
+            alien->model = make_enemy_clone(&enemies[spot->info]);
             if (!alien->model)
                 alien->model = enemies;
             alien->atype = spot->info;
@@ -779,7 +779,7 @@ void tpath_alien(alien_data *alien)
         return;
 
     if (alien->flags & 0x10000000UL) {
-        sincos_deg(damp_vpn, &sine, &cosine);
+        sincosd(damp_vpn, &sine, &cosine);
         ahead = (alien->pos.x - damp_loc.pos.x) * cosine + (alien->pos.y - damp_loc.pos.y) * sine;
         if (ahead > alien->pathSpeed.threshold + 5.0)
             target_speed = alien->pathSpeed.slow;
@@ -847,8 +847,8 @@ void tpath_alien(alien_data *alien)
     if (alien->pathleftoff != 0 && alien->pathidx > 0.5) {
         tpath_get_point(path, alien->pathidx - 0.5, &previous);
         tpath_get_point(path, alien->pathidx, &current);
-        angle = atan2_deg(current.y - previous.y, current.x - previous.x);
-        sincos_deg(angle, &sine, &cosine);
+        angle = atand2pos(current.y - previous.y, current.x - previous.x);
+        sincosd(angle, &sine, &cosine);
         alien->pos.x -= alien->pathleftoff * sine;
         alien->pos.y += alien->pathleftoff * cosine;
     }
@@ -857,7 +857,7 @@ void tpath_alien(alien_data *alien)
         dx = alien->pos.x - dx;
         dy = alien->pos.y - dy;
         if (g_frame_dt * 0.5 < fabs(dx) + fabs(dy)) {
-            angle = atan2_deg(dy, dx);
+            angle = atand2pos(dy, dx);
             if (alien->pathangle != 0) {
                 angle += alien->pathangle;
                 if (angle >= 360)
@@ -1005,10 +1005,10 @@ void make_explosion(arena_struct *arena, Point3D *pos, float scale)
     dx = VIEW.vrp.x - pos->x;
     dy = VIEW.vrp.y - pos->y;
     dz = VIEW.vrp.z + 3.0f - pos->z;
-    yaw = atan2_deg(dy, dx);
+    yaw = atand2pos(dy, dx);
     dx = sqrt(dx * dx + dy * dy);
     if (fabs(dx) > 5.0 || fabs(dz) > 8.0)
-        pitch = atan2_deg(dz, dx);
+        pitch = atand2pos(dz, dx);
     else
         pitch = 0;
 
@@ -1030,7 +1030,7 @@ void make_explosion(arena_struct *arena, Point3D *pos, float scale)
     alien->vpnz = pitch;
     alien->last_vpn = yaw;
     alien->scale = scale;
-    sound_play_3d(0, traverse_sounds.explosion_sound, 0x10006, pos, 0, 0, 32767, 1.0f, 200.0f);
+    SOUND_Start3DDup(0, traverse_sounds.explosion_sound, 0x10006, pos, 0, 0, 32767, 1.0f, 200.0f);
 }
 
 void handle_door_alien(alien_data *alien)
@@ -1112,7 +1112,7 @@ void handle_door_alien(alien_data *alien)
 static void door_play_sound(alien_data *alien, char *name)
 {
     if (name && *name != 0)
-        sound_play_3d(0, sound_find(name), 0x10006, &alien->pos, 0, 0, 32767, 1.0f, 200.0f);
+        SOUND_Start3DDup(0, SOUND_Lookup(name), 0x10006, &alien->pos, 0, 0, 32767, 1.0f, 200.0f);
 }
 
 void handle_pendulum_alien(alien_data *alien)
@@ -1120,12 +1120,12 @@ void handle_pendulum_alien(alien_data *alien)
     float sine, cosine, speed;
     float yawcos, yawsin, delta, step;
 
-    sincos_deg(alien->vpnz, &sine, &cosine);
+    sincosd(alien->vpnz, &sine, &cosine);
     speed = alien->pendulum.speed;
     alien->pendulum.speed -= sine * alien->pendulum.accel * g_frame_dt_ticks;
     alien->vpnz += alien->pendulum.speed * alien->pendulum.accel * g_frame_dt_ticks;
 
-    sincos_deg(alien->vpn, &yawsin, &yawcos);
+    sincosd(alien->vpn, &yawsin, &yawcos);
     alien->pos.x = alien->origin.x + yawcos * sine * alien->pendulum.length;
     alien->pos.y = alien->origin.y + yawsin * sine * alien->pendulum.length;
     alien->pos.z = alien->origin.z - cosine * alien->pendulum.length;
@@ -1135,7 +1135,7 @@ void handle_pendulum_alien(alien_data *alien)
             alien->vpn -= 360.0f;
         if (alien->vpn < 0)
             alien->vpn += 360.0f;
-        delta = atan2_deg(damp_loc.pos.y - alien->origin.y, damp_loc.pos.x - alien->origin.x) - alien->vpn;
+        delta = atand2pos(damp_loc.pos.y - alien->origin.y, damp_loc.pos.x - alien->origin.x) - alien->vpn;
         if (delta < -180)
             delta += 360.0f;
         if (delta > 180)
@@ -1191,12 +1191,12 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
     if (alien->action == 15)
         commander_death_delay = 10;
     if (alien->diesound && *alien->diesound != 0)
-        sample = sound_find(alien->diesound);
+        sample = SOUND_Lookup(alien->diesound);
     else
         sample = traverse_sounds.explosion_sound;
-    sound_play_3d(0, sample, 0x10006, pos, 0, 0, 32767, 1.0f, 200.0f);
+    SOUND_Start3DDup(0, sample, 0x10006, pos, 0, 0, 32767, 1.0f, 200.0f);
 
-    dist = distance3d(&damp_loc.pos, pos);
+    dist = DISTANCE(&damp_loc.pos, pos);
     if (dist > 0) {
         white_flash += 1000.0f / dist;
         if (white_flash >= 150)
@@ -1208,7 +1208,7 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
     arena = alien->arena;
     debris = alien->model->debris;
     if (debris && debris->overlaid && !debris->objlist) {
-        debris = model_instance_create(debris);
+        debris = make_enemy_clone(debris);
         if (debris) {
             debris->debris = temporary_debris_models;
             temporary_debris_models = debris;
@@ -1259,10 +1259,10 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
     alien->arena = arena;
     setup_alien_defaults(alien);
     alien->vpn = yaw;
-    dist = dist2d(&VIEW.vrp, pos);
+    dist = DISTANCE2(&VIEW.vrp, pos);
     dz = VIEW.vrp.z + 5.0 - pos->z;
     if (fabs(dist) > 5.0 || fabs(dz) > 8.0)
-        alien->vpnz = atan2_deg(dz, dist);
+        alien->vpnz = atand2pos(dz, dist);
     else
         alien->vpnz = 0;
     alien->iframeno = -1;
@@ -1295,7 +1295,7 @@ void destroy_alien1(alien_data *alien)
     pos.z += 3.0f;
     dx = damp_loc.pos.x - pos.x;
     dy = damp_loc.pos.y - pos.y;
-    destroy_alien(alien, &pos, atan2_deg(dy, dx));
+    destroy_alien(alien, &pos, atand2pos(dy, dx));
 }
 
 void clear_commanders(alien_data *alien)
@@ -1458,23 +1458,23 @@ extern AlienAnim *healthIdle, *healthRun, *wmibAnim, *nukeAnim, *holoAnim, *thum
 extern ssam *healthSound;
 extern int g_frame_ticks, damp_activepowerup, air_strike, teethInFlight;
 extern alien_data *decoy;
-int find_named_enemy(char *);
+int find_named_enemy(char *name);
 alien_data *gen_alien(arena_struct *, float, float, float, int, int, byte *, int);
-float distance_sq(Point3D *, Point3D *);
-float TurnToAngle(float, float, float);
-void damage_area(Point3D *, int, float, int, alien_data *, int, int);
-chunk *CHUNK_CreateStreamer(arena_struct *, Point3D *);
+float DISTANCESQ(Point3D *a, Point3D *b);
+float TurnToAngle(float goal, float vpn, float speed);
+void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *direct,int flags,int weapon);
+chunk *CHUNK_CreateStreamer(arena_struct *arena, Point3D *pos);
 
-void trun_thumper(alien_data *);
-void trun_holodamp(alien_data *);
-void trun_seal(alien_data *);
-void trun_sbone(alien_data *);
-int Alien2AlienBBoxHit(alien_data *, int, int, alien_data **);
-void trun_twister(alien_data *);
-void trun_collectedpickup(alien_data *);
-void trun_ws_nuke(alien_data *);
-void trun_WMIB(alien_data *);
-int HideBonesTooth(alien_data *, int, Point3D *);
+void trun_thumper(alien_data *a);
+void trun_holodamp(alien_data *a);
+void trun_seal(alien_data *a);
+void trun_sbone(alien_data *a);
+int Alien2AlienBBoxHit(alien_data *a, int exclude, int require, alien_data **hit);
+void trun_twister(alien_data *a);
+void trun_collectedpickup(alien_data *a);
+void trun_ws_nuke(alien_data *a);
+void trun_WMIB(alien_data *a);
+int HideBonesTooth(alien_data *a, int tooth, Point3D *center);
 
 #define PICKUP(a) ((a)->pickup)
 /* UNRESOLVED: same-size */
@@ -1532,12 +1532,12 @@ void trun_pickup(alien_data *a)
             }
         }
         if (a->anim == healthRun) {
-            sincos_deg(a->vpn, &dy, &dx);
+            sincosd(a->vpn, &dy, &dx);
             a->push.x += dx * 40.0;
             a->push.y += dy * 40.0;
             dx = damp_loc.pos.x - a->pos.x;
             dy = damp_loc.pos.y - a->pos.y;
-            angle = atan2_deg(dy, dx) + 180;
+            angle = atand2pos(dy, dx) + 180;
             if (angle > 360.0)
                 angle -= 360.0;
             a->vpn = TurnToAngle(angle, a->vpn, g_frame_dt * 270.0);
@@ -1548,14 +1548,14 @@ void trun_pickup(alien_data *a)
                 a->iframeno = -1;
                 a->anim = healthIdle;
             }
-        } else if (distance_sq(&damp_loc.pos, &a->pos) < 400.0) {
+        } else if (DISTANCESQ(&damp_loc.pos, &a->pos) < 400.0) {
             a->framespd = 30;
             a->animpause = -1;
             a->frameno = 0;
             a->flags |= 8;
             a->anim = healthRun;
             a->iframeno = -1;
-            sound_play_2d_ex(healthSound, 0);
+            SOUND_SpotEffectOne(healthSound, 0);
         }
     } else if (!strmatch(a->model->ename, "SW_SEAL") && !strmatch(a->model->ename, "SW_SBONE"))
         a->vpn += g_frame_dt * 180.0;
@@ -1598,8 +1598,8 @@ void trun_thrownpickup(alien_data *a)
                             tooth->flags |= 0x818a6;
                             setup_alien_draw(tooth);
                             tooth->ambname = toothSound;
-                            sample = sound_find(toothSound);
-                            tooth->ambient = sound_play_3d(&tooth->ambient, sample,
+                            sample = SOUND_Lookup(toothSound);
+                            tooth->ambient = SOUND_Start3DDup(&tooth->ambient, sample,
                                                            0x2000e, &tooth->pos, &tooth->pos, NULL, 32767, 1, 50);
                         }
                     } else
@@ -1700,7 +1700,7 @@ void trun_thrownpickup(alien_data *a)
         switch (PICKUP(a).kind) {
         case 1:
             PICKUP(a).ticks = 450;
-            sincos_deg(a->vpn, &s, &c);
+            sincosd(a->vpn, &s, &c);
             a->vel.x = c * 5.0;
             a->vel.y = s * 5.0;
             a->ainertia = 0;
@@ -1729,7 +1729,7 @@ void trun_thrownpickup(alien_data *a)
             CHUNK_CreateStreamer(a->arena, &a->pos);
             PICKUP(a).ticks = 60;
             PICKUP(a).stage = 45;
-            sound_play_2d_ex(traverse_sounds.twister_sound, 0);
+            SOUND_SpotEffectOne(traverse_sounds.twister_sound, 0);
             break;
         case 5:
         case 0x81:
@@ -1745,7 +1745,7 @@ void trun_thrownpickup(alien_data *a)
                 return;
             }
             free_enemy_clone(a->model);
-            a->model = model_instance_create(&enemies[model]);
+            a->model = make_enemy_clone(&enemies[model]);
             a->framespd = 30;
             a->animpause = -1;
             a->iframeno = -1;
@@ -1755,9 +1755,9 @@ void trun_thrownpickup(alien_data *a)
             a->flags &= ~6;
             if (white_flash < 255)
                 white_flash = 255;
-            sample = sound_find(nukeSound);
+            sample = SOUND_Lookup(nukeSound);
             a->ambname = nukeSound;
-            a->ambient = sound_play_3d(&a->ambient, sample, 1, &a->pos, &a->pos, NULL, 32767, 1, 50);
+            a->ambient = SOUND_Start3DDup(&a->ambient, sample, 1, &a->pos, &a->pos, NULL, 32767, 1, 50);
             break;
         }
     }
@@ -1768,11 +1768,11 @@ extern void *on_floor;
 extern float damp_hurtmeter, camera_shake;
 extern alien_data *interesting_bomb;
 extern ssam *nukeBlast;
-void DAMP_ShakeScreen(float);
-void stats_registeralienkill(alien_data *);
-AlienAnim *arena_find_animation(char *);
-int bbox_overlap(BoundBox *, BoundBox *);
-int hit_vec_bbox_2_noz(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *);
+void DAMP_ShakeScreen(float amount);
+void stats_registeralienkill(alien_data *me);
+AlienAnim *anim_find_localban(char *name);
+int hit_bbox_bbox(BoundBox *a, BoundBox *b);
+int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide);
 
 void trun_thumper(alien_data *a)
 {
@@ -1802,7 +1802,7 @@ void trun_thumper(alien_data *a)
         center.z = (other->bbox.min.z + other->bbox.max.z) * .5;
         dx = center.x - damp_loc.pos.x;
         dy = center.y - damp_loc.pos.y;
-        angle = atan2_deg(dy, dx);
+        angle = atand2pos(dy, dx);
         if (other->hitpts < 65000)
             other->hitpts -= 4;
         other->hitPart = -1;
@@ -1827,7 +1827,7 @@ void trun_holodamp(alien_data *a)
             a->ambname = NULL;
         }
         a->ambname = "DUMMY";
-        a->ambient = sound_play_3d(&a->ambient, traverse_sounds.droid_sound, 0x2000e, &a->pos, &a->pos, NULL, 32767, 1, 50);
+        a->ambient = SOUND_Start3DDup(&a->ambient, traverse_sounds.droid_sound, 0x2000e, &a->pos, &a->pos, NULL, 32767, 1, 50);
         a->framespd = 30;
         a->animpause = -1;
         a->iframeno = -1;
@@ -1862,7 +1862,7 @@ void trun_seal(alien_data *a)
         a->tilt = 0;
         a->flags |= 6;
         a->vars[16] |= 2;
-        a->anim = arena_find_animation("XMT_LAND");
+        a->anim = anim_find_localban("XMT_LAND");
         a->framespd = 30;
         a->animpause = -1;
         a->iframeno = -1;
@@ -1882,7 +1882,7 @@ void trun_sbone(alien_data *a)
         PICKUP(a).ticks -= g_frame_ticks;
     if (!a->anim && !(a->vars[16] & 2)) {
         a->vars[16] |= 2;
-        a->anim = arena_find_animation("XMT_LAND");
+        a->anim = anim_find_localban("XMT_LAND");
         a->framespd = 30;
         a->animpause = -1;
         a->iframeno = -1;
@@ -1922,11 +1922,11 @@ int Alien2AlienBBoxHit(alien_data *a, int exclude, int require, alien_data **hit
                 continue;
             if (require && !(other->flags & require))
                 continue;
-            if (!bbox_overlap(&swept, &other->bbox))
+            if (!hit_bbox_bbox(&swept, &other->bbox))
                 continue;
             obj = other->model->objlist;
             for (j = 0; j < other->model->numobjs; ++j, ++obj) {
-                if (!bbox_overlap(&swept, &obj->tf_bbox))
+                if (!hit_bbox_bbox(&swept, &obj->tf_bbox))
                     continue;
                 expanded.min.x = obj->tf_bbox.min.x - (a->bbox.max.x - a->bbox.min.x);
                 expanded.max.x = obj->tf_bbox.max.x + (a->bbox.max.x - a->bbox.min.x);
@@ -2007,7 +2007,7 @@ void trun_ws_nuke(alien_data *a)
             else
                 break;
             for (other = arena->alive_alien; other; other = other->next) {
-                if ((other->flags & 0x100000) && distance_sq(&a->pos, &other->pos) < 2500) {
+                if ((other->flags & 0x100000) && DISTANCESQ(&a->pos, &other->pos) < 2500) {
                     other->door.flags &= 31;
                     other->door.flags |= 128;
                 }
@@ -2020,7 +2020,7 @@ void trun_ws_nuke(alien_data *a)
             if (piece)
                 CHUNK_Setup(piece, &a->pos, 1, 48, 16);
         }
-        sound_play_3d(NULL, nukeBlast, 0x10006, &a->pos, NULL, NULL, 32767, 1, 200);
+        SOUND_Start3DDup(NULL, nukeBlast, 0x10006, &a->pos, NULL, NULL, 32767, 1, 200);
         destroy_alien_quiet(a);
     } else {
         if (camera_shake < 3.0)
@@ -2156,7 +2156,7 @@ void suspend_alien(alien_data *a)
     }
 }
 
-badguy *make_blit_enemy_clone(char *, float, float, float);
+badguy *make_blit_enemy_clone(char *txname, float dx, float dy, float dz);
 
 void resume_alien(alien_data *a)
 {
@@ -2171,7 +2171,7 @@ void resume_alien(alien_data *a)
             a->model = make_blit_enemy_clone(a->blit.name, a->blit.width,
                                              a->blit.reserved_scale, a->blit.height);
         else {
-            a->model = model_instance_create(&enemies[type]);
+            a->model = make_enemy_clone(&enemies[type]);
             if (a->anim) {
                 a->iframeno = -1;
                 flags = a->flags;
@@ -2184,8 +2184,8 @@ void resume_alien(alien_data *a)
         }
     }
     if (!a->ambient && a->ambname && *a->ambname) {
-        sample = sound_find(a->ambname);
-        a->ambient = sound_play_3d(&a->ambient, sample, 0x2000e,
+        sample = SOUND_Lookup(a->ambname);
+        a->ambient = SOUND_Start3DDup(&a->ambient, sample, 0x2000e,
                                    &a->pos, &a->pos, NULL, 32767, 1, 50);
     }
 }
@@ -2195,7 +2195,7 @@ void resume_alien(alien_data *a)
 
 extern Point3D strikeTarget, strikeCylinder;
 extern PathData strikePath;
-void airstrike_anim(int);
+void airstrike_anim(int opt);
 int cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
                  Triangle *, Point3D *, float, Plane3D **,
                  void (*)(Plane3D *, Triangle *, Point3D *, int));
@@ -2217,7 +2217,7 @@ alien_data *GenerateBonesAirstrike(void)
 
     /* The decimal reciprocals of 7 and 150 preserve the PC double constants. */
     airstrike_anim(0);
-    sincos_deg(damp_vpn, &dy, &dx);
+    sincosd(damp_vpn, &dy, &dx);
     dx = -dx * 50.0;
     dy = -dy * 50.0;
     approach.start.x = damp_loc.pos.x + dx;

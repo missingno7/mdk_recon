@@ -70,32 +70,32 @@ void nextDemo(void);
 void pause_message_clear(void);
 void pause_message(void);
 void setup_stub(void);
-void abort_init(void);
+void abortconfirm_init(void);
 void frame_hook(void);
 void save_progress(int);
 void cycle_brightness(void);
 void copy_saved_frame(void *);
 void load_menu(void);
-void options_menu(void);
+void optmenu_action(void);
 void front_menu(void);
 void optsave_action(void);
-void abort_control(void);
+void abortconfirm_action(void);
 void optsound_action(void);
-void display_menu(void);
-void keyboard_menu(void);
+void optdispl_action(void);
+void optkey_action(void);
 void joy_menu(void);
-void mouse_menu(void);
-void performance_menu(void);
-void show_help(void);
+void optmouse_action(void);
+void optperf_action(void);
+void opthelp_action(void);
 void d3d_menu(void);
-void game_frame(void);
+void traversal_action(void);
 int FALL3D_Action(void);
 void FALL3D_Init(void);
 void STREAM_init(void);
 int STREAM_action(void);
 void intro_frame(void);
 int stats_action(void);
-void update_finish(void);
+void finish_action(void);
 
 /* UNRESOLVED: Direct x87 control-word accesses and menu dispatch differ. */
 static void event_loop(void)
@@ -115,10 +115,10 @@ static void event_loop(void)
     state.quit_game = 0;
     do {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
         while (state.illegal_demo) {
             nextDemo();
-            update_clock();
+            mouse_key_read();
         }
         state.blink_counter += g_timing.g_frame_ticks;
         state.frame_count++;
@@ -150,41 +150,41 @@ static void event_loop(void)
             state.idle_ticks += g_timing.g_frame_ticks;
 
         if (keys.escape_key && !state.menu_mode && state.game_state != ModeStats && !state.intro_active)
-            abort_init();
+            abortconfirm_init();
         if (state.cheat_mode && keys.f8)
             code_pending = !code_pending;
         frame_hook();
         if (!state.menu_mode && state.game_state) {
             if (keys.help_key)
-                open_help();
+                opthelp_init();
             else if (keys.save_key)
                 save_progress(0);
             else if (keys.load_key)
                 open_load();
             else if (keys.abort_key)
-                abort_init();
+                abortconfirm_init();
             else if (keys.brightness_key) {
                 cycle_brightness();
                 if (state.game_state == ModeTraversal && sniper_mode && restore_frames > 1)
                     copy_saved_frame(saved_screen);
             } else if (keys.options_key)
-                open_options();
+                optmenu_init();
         }
 
         menu = state.menu_mode;
         if (menu) {
             switch (menu) {
             case SubModeLoad: load_menu(); SOUND_Process(NULL); break;
-            case SubModeOptions: options_menu(); SOUND_Process(NULL); break;
+            case SubModeOptions: optmenu_action(); SOUND_Process(NULL); break;
             case SubModeSave: optsave_action(); SOUND_Process(NULL); break;
-            case SubModeAbort: abort_control(); SOUND_Process(NULL); break;
+            case SubModeAbort: abortconfirm_action(); SOUND_Process(NULL); break;
             case SubModeSound: optsound_action(); SOUND_Process(NULL); break;
             case SubModeJoy: joy_menu(); SOUND_Process(NULL); break;
-            case SubModeMouse: mouse_menu(); SOUND_Process(NULL); break;
-            case SubModeKey: keyboard_menu(); SOUND_Process(NULL); break;
-            case SubModePerf: performance_menu(); SOUND_Process(NULL); break;
-            case SubModeDisplay: display_menu(); SOUND_Process(NULL); break;
-            case SubModeHelp: show_help(); SOUND_Process(NULL); break;
+            case SubModeMouse: optmouse_action(); SOUND_Process(NULL); break;
+            case SubModeKey: optkey_action(); SOUND_Process(NULL); break;
+            case SubModePerf: optperf_action(); SOUND_Process(NULL); break;
+            case SubModeDisplay: optdispl_action(); SOUND_Process(NULL); break;
+            case SubModeHelp: opthelp_action(); SOUND_Process(NULL); break;
             case SubModeD3D: d3d_menu(); break;
             }
         } else if (state.game_state == ModeFreefall) {
@@ -194,11 +194,11 @@ static void event_loop(void)
                     state.town_ticks = state.town_duration = state.last_time_left = 1000.0f;
                     traversal_init(0);
                 } else
-                    init_options(1);
+                    options_init(1);
             }
         } else if (state.game_state == ModeTraversal) {
             if (!level_over)
-                game_frame();
+                traversal_action();
             else {
                 level_over = 0;
                 traversal_finit();
@@ -218,7 +218,7 @@ static void event_loop(void)
                     traversal_init(0);
             }
         } else if (state.game_state == ModeFinish)
-            update_finish();
+            finish_action();
         else if (state.game_state == ModeStream) {
             if (STREAM_action()) {
                 clearVideo();
@@ -232,7 +232,7 @@ static void event_loop(void)
                         state.game_state = ModeLastSave;
                     }
                 } else
-                    init_options(1);
+                    options_init(1);
             }
         } else if (state.game_state == ModeLastSave) {
             clearVideo();
@@ -253,7 +253,7 @@ static void event_loop(void)
 
 static void init_palette(void)
 {
-    byte *pal = (byte *)resource_find("SYS_PAL");
+    byte *pal = (byte *)gf_text_find("SYS_PAL");
     pal[0] = pal[1] = pal[2] = 0;
     memcpy(menu_palette, pal, 64 * 3);
     resetPalette();
@@ -358,20 +358,20 @@ unsigned processor_type(void);
 void clear_error_log(void);
 void read_config(void);
 void MemBlockInit(void);
-void MemBlockDone(void);
-byte *AllocGame(int);
-void SOUND_Init(int);
+void memblock_finit(void);
+byte *memblock_game(int size);
+void SOUND_Init(int do_enable);
 void SOUND_UnInit(void);
 void input_init(void);
 void gfx_init(void);
 void gfx_finit(void);
 void COL_Init(void);
 void free_colour_tree(void);
-void load_push_sound(void);
+void options_init_fx(void);
 void load_archive(void);
 void timer_init(void);
 void timer_start(void);
-void gf_text_init(void);
+void gf_font_init(void);
 void ReadNPickups(void);
 void report_error(char *);
 void report_debug_errors(void);
@@ -424,10 +424,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     read_config();
     MemBlockInit();
     if (!state.language)
-        readBinLocal("MISC\\MDKFONT.FTI", &gameInitialized, (Allocate)AllocGame);
+        read_bin_file_hd_mem("MISC\\MDKFONT.FTI", &gameInitialized, (Allocate)memblock_game);
     else {
         sprintf(path, "MISC\\FONT%c.FTI", state.language);
-        readBinLocal(path, &gameInitialized, (Allocate)AllocGame);
+        read_bin_file_hd_mem(path, &gameInitialized, (Allocate)memblock_game);
     }
     state.sound_only = 0;
     SOUND_Init(state.enable_sound);
@@ -436,26 +436,26 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     COL_Init();
     init_palette();
     srand(time(NULL));
-    load_push_sound();
+    options_init_fx();
     load_archive();
     timer_init();
-    gf_text_init();
+    gf_font_init();
 
     if (state.check_disc && !check_cd())
         goto done;
     if (!state.debug_enabled) {
-        file = OpenData("MISC\\FONTG.FTI", "rb");
+        file = mdk_fopen_cd("MISC\\FONTG.FTI", "rb");
         if (file)
             fclose(file);
         if (file) {
-            report_error(resource_find("BADEXE"));
+            report_error(gf_text_find("BADEXE"));
             goto done;
         }
     }
     if (hardware_missing)
         report_error("No hardware acceleration found");
     else {
-        init_options(1);
+        options_init(1);
         ReadNPickups();
         event_loop();
     }
@@ -471,7 +471,7 @@ done:
     if (state.game_state == ModeStream) STREAM_finit();
     if (state.game_state == ModeStats) stats_finit();
     if (state.game_state == ModeTraversal) traversal_finit();
-    MemBlockDone();
+    memblock_finit();
     if (state.debug_enabled)
         MemTerm();
     shutdown_direct_input();

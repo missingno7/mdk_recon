@@ -38,7 +38,7 @@ void stopDemo(void)
     illegal_demo = 0;
     clearVideo();
     resetPalette();
-    init_options(1);
+    options_init(1);
 }
 
 void resetDemo(void)
@@ -48,7 +48,7 @@ void resetDemo(void)
     if (game_state == 3) traversal_finit();
     if (game_state == 5) STREAM_finit();
     if (game_state == 6) stats_finit();
-    init_options(1);
+    options_init(1);
     SOUND_Silence();
 }
 /* UNRESOLVED: byte mismatch at +84 */
@@ -68,7 +68,7 @@ void nextDemo(void)
         return;
     }
     if (!p) { /* Second null test is in the retail code. */
-        ShowError("Read failure from demo_set file");
+        show_error("Read failure from demo_set file");
         stopDemo();
         return;
     }
@@ -83,14 +83,14 @@ void nextDemo(void)
 
     MDK_StartGame(0);
     resetDemo();
-    if (!SAVE_DemoPlayback(line) || !loadDemoState()) {
+    if (!SAVE_DemoPlayback(line) || !SAVE_ReadGameData()) {
         debug_error("Open failure on demo file");
         stopDemo();
         return;
     }
 
     SOUND_Silence();
-    readBitmap(path, &width, &height, &demoBitmap, demoPalette);
+    read_bin_lbm_cd(path, &width, &height, &demoBitmap, demoPalette);
     start_frame();
     clearVideo();
     setPalette(demoPalette);
@@ -123,9 +123,9 @@ void nextDemo(void)
 void startDemo(void)
 {
     illegal_demo = 0;
-    demo_list_fp = OpenData("DEMODEMO_SET.TXT", "rt");
+    demo_list_fp = mdk_fopen_cd("DEMODEMO_SET.TXT", "rt");
     if (!demo_list_fp) {
-        ShowError("Open failure on demo_set.txt");
+        show_error("Open failure on demo_set.txt");
         stopDemo();
         return;
     }
@@ -141,7 +141,7 @@ int waitDemo(void)
     deadline = clock() + 2000;
     while (clock() < deadline) {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
         if (!demo_mode_on || illegal_demo)
             return 0;
     }

@@ -1,6 +1,6 @@
 /* Inferred path main/draw_tri.c from the PC function group. */
 #include "draw_tri.h"
-#include "mac_names.h"
+
 matdef **draw_tri_materials;
 
 #define LERP(a, b, t) ((a) + (t) * ((b) - (a)))

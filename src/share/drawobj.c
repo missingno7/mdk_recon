@@ -4,7 +4,7 @@
 #include "drawtri.h"
 #include "materials.h"
 #include "xform3d.h"
-#include "mac_names.h"
+
 enum { MAX_VERTICES = 4096, VERTEX_STACK_DEPTH = 8, MAX_POLYGONS = 4096 };
 enum { CLIP_NEAR = 0x10 };
 /* The sort selector uses 0, 1, and 2 independently of the clip flags. */
@@ -28,7 +28,7 @@ typedef struct {
 
 extern int drawscreen, quit_game;
 extern float viewMatrix[12];
-void model_draw_triangle(Point3D2D *, Point3D2D *, Point3D2D *,
+void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
 void draw_effect(Point3D2D *, Point3D2D *, int, int);
 
@@ -195,7 +195,7 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
     for (i = 0; i < queued; ++i) {
         Point3D2D *vertices = (*item)->subject.vertices;
         tri = (*item++)->triptr;
-        model_draw_triangle(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
+        draw_tri(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
                             &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
     }
     DRAW_PopVertexSpaceState();
@@ -227,7 +227,7 @@ void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned lon
             c = (Point3D2D *)objects->tfvertbase + tri->t3;
             FACE_TRIANGLE(facing, a, b, c)
             if (0.0f <= facing) {
-                model_draw_triangle(a, b, c, &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
+                draw_tri(a, b, c, &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
             }
         }
 
@@ -325,7 +325,7 @@ void DRAW_SortAndDrawPolyList(void)
         if (tri) {
             vertices = record->subject.vertices;
             materials.active_textures = record->textures;
-            model_draw_triangle(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
+            draw_tri(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
                                 &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
             materials.active_textures = previous_textures;
         } else {

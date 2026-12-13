@@ -18,7 +18,7 @@ extern matdef *fallback_material;
 
 void create_texture(matdef *);
 void release_texture(matdef *);
-matdef *find_main_material(char *);
-matdef *find_material(char *);
+matdef *mat_find_mat(char *name);
+matdef *mat_find_mat_fromall(char *name);
 
 #endif

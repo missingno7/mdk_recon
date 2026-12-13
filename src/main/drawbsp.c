@@ -2,7 +2,7 @@
 /* DRAWBSP.CPP is the corresponding PS1 unit. The retail PC path is inferred. */
 #include <math.h>
 #include "drawbsp.h"
-#include "mac_names.h"
+
 int force_edge_color = 0;
 static BspObject **dampobjlist = 0;
 static Point3D2D *vertlist;
@@ -29,7 +29,7 @@ void draw_trilist(int front, int count, int start, BspNode *node)
         p[0] = vertlist + tri->t1;
         p[1] = vertlist + tri->t2;
         p[2] = vertlist + tri->t3;
-        model_draw_triangle(p[0], p[1], p[2], &tri->tx1, &tri->tx2, &tri->tx3, colour);
+        draw_tri(p[0], p[1], p[2], &tri->tx1, &tri->tx2, &tri->tx3, colour);
         if (force_edge_color) {
             draw_line_3d(p[0], p[1], force_edge_color);
             draw_line_3d(p[1], p[2], force_edge_color);
@@ -444,7 +444,7 @@ void bsp_set_vis(int no, int onoff, int ntris, Triangle *tris)
     }
 }
 
-void tri_group_set_texture(int no, short newcolour, arena_struct *arena)
+void bsp_setcolour(int no, short newcolour, arena_struct *arena)
 {
     Triangle *tri;
     int tn;
@@ -498,7 +498,7 @@ static int quitshatter;
         } \
     }
 
-void bsp_shattertriangle(Point3D *, Point3D *, Point3D *, Triangle *);
+void bsp_shattertriangle(Point3D *p1, Point3D *p2, Point3D *p3, Triangle *me);
 void bsp_shattertriangle_UV(Point3D *, Point3D *, Point3D *, Triangle *,
                            TexUV *, TexUV *, TexUV *, matdef **);
 
@@ -749,7 +749,7 @@ int BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind,
                 bsphitdir.z = pos->z - lastpos->z;
                 bsphitpos = *hitpos;
                 arena->bspvisdamage[thit] += damage;
-                run_hit_script(arena->bspviscmd[thit], arena, hittype);
+                run_state(arena->bspviscmd[thit], arena, hittype);
                 ret |= 1;
             }
         }

@@ -9,15 +9,15 @@ static int pause_ticks = 0;
 
 static void pause_box(void)
 {
-    fill_box(0, 300 - pause_width / 2 - 4, 120, 300 + pause_width / 2 + 4, 157);
-    outline_box(1, 300 - pause_width / 2 - 2, 122, 300 + pause_width / 2 + 2, 155);
+    gf_fillrect(0, 300 - pause_width / 2 - 4, 120, 300 + pause_width / 2 + 4, 157);
+    gf_rect(1, 300 - pause_width / 2 - 2, 122, 300 + pause_width / 2 + 2, 155);
 }
 
 void pause_message(void)
 {
     if (!pause_text) {
-        pause_text = resource_find("PAUSED");
-        pause_width = large_width(pause_text);
+        pause_text = gf_text_find("PAUSED");
+        pause_width = gf_text_bigwidth(pause_text);
     }
     if (pause_ticks < 30 && !pause_visible) {
         if (stereo) {

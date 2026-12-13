@@ -7,10 +7,10 @@
 #include "archive.h"
 
 /* Mac spellings with the established PC linkage names. */
-#define gf_text_find resource_find
+
 #define gf_text_findok lookup_string
-#define gf_font_init gf_text_init
-#define gf_text_bigcen_zoom center_scaled
+
+
 
 #pragma pack(1)
 /* Each variable-width font starts with a table of byte offsets. */
@@ -49,7 +49,7 @@ char *gf_text_find(const char *indx)
         }
         fptr += 12;
     }
-    fatal_find_error(indx);
+    data_find_error(indx);
     return NULL;
 }
 
@@ -152,12 +152,12 @@ void gf_text_highlight(int left, int top, int right, int bottom)
         inner = 2;
         outer = 1;
     }
-    outline_box(inner, left - 1, top + 1, right + 1, bottom + 1);
-    outline_box(outer, left - 2, top, right + 2, bottom + 2);
+    gf_rect(inner, left - 1, top + 1, right + 1, bottom + 1);
+    gf_rect(outer, left - 2, top, right + 2, bottom + 2);
 }
 
 /* UNRESOLVED: code generation differs */
-int large_width(char *s)
+int gf_text_bigwidth(char *s)
 {
     int w = 0;
     while (*s) {
@@ -219,15 +219,15 @@ void gf_text_bigcen(int highlight, int y, char *text)
     int k;
     if (!fonts_ready)
         gf_font_init();
-    k = large_width(text);
+    k = gf_text_bigwidth(text);
     if (k >= 600)
-        draw_centered(highlight, y, text);
+        gf_text_smallcen(highlight, y, text);
     else
         gf_text_bigleft(highlight, (600 - k) / 2, y, text);
 }
 
 /* UNRESOLVED: code generation differs */
-int text_width(char *s)
+int gf_text_smallwidth(char *s)
 {
     int w = 0;
     while (*s) {
@@ -243,7 +243,7 @@ int text_width(char *s)
 }
 
 /* UNRESOLVED: extent 360 != 364 */
-void draw_text(int highlight, int left, int y, char *s)
+void gf_text_smallleft(int highlight, int left, int y, char *s)
 {
     int i, j, x, pitch, offset, h, w, above, below;
     unsigned short *screen, *dest;
@@ -298,15 +298,15 @@ void draw_text(int highlight, int left, int y, char *s)
     }
 }
 
-void draw_centered(int highlight, int y, char *text)
+void gf_text_smallcen(int highlight, int y, char *text)
 {
     if (!fonts_ready)
         gf_font_init();
-    draw_text(highlight, (600 - text_width(text)) / 2, y, text);
+    gf_text_smallleft(highlight, (600 - gf_text_smallwidth(text)) / 2, y, text);
 }
 
 /* UNRESOLVED: code generation differs */
-void large_scaled(int highlight, int left, int y, char *text, float zoom)
+void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom)
 {
     int x, pitch;
     unsigned short *screen;
@@ -365,11 +365,11 @@ void gf_text_bigcen_zoom(int highlight, int y, char *text, float zoom)
         gf_font_init();
     if (zoom <= 0.0)
         return;
-    x = (600 - large_width(text) * zoom) / 2;
+    x = (600 - gf_text_bigwidth(text) * zoom) / 2;
     if (stereo)
         x -= (zoom - 0.5) * stereo_offset * 0.5;
     if (zoom == 1.0)
         gf_text_bigleft(highlight, x, y, text);
     else
-        large_scaled(highlight, x, y, text, zoom);
+        gf_text_bigleft_zoom(highlight, x, y, text, zoom);
 }

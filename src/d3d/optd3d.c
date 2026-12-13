@@ -68,7 +68,7 @@ void close_d3d(void)
 static void draw_d3d_option(int row, int selected, int value, int unavailable)
 {
     char *text;
-    draw_text(selected, 100, 64 + 20 * (row + 2), option_names[row]);
+    gf_text_smallleft(selected, 100, 64 + 20 * (row + 2), option_names[row]);
     if (unavailable) {
         text = not_available;
     } else {
@@ -90,7 +90,7 @@ static void draw_d3d_option(int row, int selected, int value, int unavailable)
             break;
         }
     }
-    draw_text(0, 350, 64 + 20 * (row + 2), text);
+    gf_text_smallleft(0, 350, 64 + 20 * (row + 2), text);
 }
 
 #define OPT_BILINEAR      0x00001
@@ -114,9 +114,9 @@ void update_d3d_options(void)
         return;
     }
 
-    if (up_pressed() && --d3d_selected_option < 0)
+    if (options_up() && --d3d_selected_option < 0)
         d3d_selected_option = 8;
-    if (down_pressed() && ++d3d_selected_option >= 9)
+    if (options_down() && ++d3d_selected_option >= 9)
         d3d_selected_option = 0;
     if (mouse_dx || mouse_dy || mouse_button) {
         if (pointer_x > 590)
@@ -129,7 +129,7 @@ void update_d3d_options(void)
                 d3d_selected_option = row;
         }
     }
-    if (left_pressed() || right_pressed() || accept_pressed()) {
+    if (options_left() || options_right() || options_click()) {
         switch (d3d_selected_option) {
         case 0:
             renderer_options ^= OPT_BILINEAR;
@@ -230,8 +230,8 @@ void update_d3d_options(void)
             break;
         }
     }
-    draw_centered(d3d_selected_option == 7, 244, option_names[7]);
-    draw_centered(d3d_selected_option == 8, 264, resource_find("OM_QUIT"));
+    gf_text_smallcen(d3d_selected_option == 7, 244, option_names[7]);
+    gf_text_smallcen(d3d_selected_option == 8, 264, gf_text_find("OM_QUIT"));
     draw_pointer(pointer_x, pointer_y);
     end_frame();
     finish_frame();
@@ -486,11 +486,11 @@ static void render_d3d_test(void)
     }
     set_test_camera(&eye, &scratch.target);
     for (i = 0; i < 512; ++i) {
-        sincos_deg(i * 10 + test_angle, &sine, &cosine);
+        sincosd(i * 10 + test_angle, &sine, &cosine);
         radius = i * 0.5 + 2.0;
         point.x = sine * radius;
         point.y = cosine * radius;
-        point.z = sin_deg(i * 90.0 * (1.0 / 512.0)) * 200.0;
+        point.z = sind(i * 90.0 * (1.0 / 512.0)) * 200.0;
         project_point(&VIEW.orth_mat[0][0], &point, &projected[i]);
     }
 
@@ -554,9 +554,9 @@ static void render_d3d_test(void)
         } else if (d3d_test_stage == 5) {
             draw_test_line(&projected[row], &projected[row + 1], color);
         } else {
-            model_draw_triangle(&projected[row], &projected[row + 1], &projected[row + 36],
+            draw_tri(&projected[row], &projected[row + 1], &projected[row + 36],
                                 &uv[0], &uv[1], &uv[2], color);
-            model_draw_triangle(&projected[row + 1], &projected[row + 36], &projected[row + 37],
+            draw_tri(&projected[row + 1], &projected[row + 36], &projected[row + 37],
                                 &uv[1], &uv[2], &scratch.last_uv, color);
         }
     }

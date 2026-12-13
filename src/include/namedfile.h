@@ -3,7 +3,7 @@
 
 #include "mdkfile.h"
 
-FILE *OpenNamedScratch(char *, char *, char *);
+FILE *mdk_fopen_levelo(char *name, char *alias, char *mode);
 int match_name(char *, char *, int);
 
 #endif

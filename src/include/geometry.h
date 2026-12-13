@@ -42,7 +42,7 @@ typedef struct badguy {
     struct Object *objlist; Point3D refs[8]; struct badguy *debris;
 } badguy;
 #pragma pack()
-void make_xform_deg(float, float, float, float, float, float, float, float *);
-void sincos_deg(float, float *, float *);
+void make_xform_deg(float angx, float angy, float angz, float scl, float tx, float ty, float tz, float *mat);
+void sincosd(float angle, float *s, float *c);
 
 #endif

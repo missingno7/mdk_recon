@@ -15,24 +15,24 @@ void display_error(char *message)
         return;
     showing_error = 1;
     write_palette(0, 256, menu_palette);
-    gf_text_bigcen(0, 31, resource_find("ERR_M1"));
-    heading = resource_find("ERR_M2");
+    gf_text_bigcen(0, 31, gf_text_find("ERR_M1"));
+    heading = gf_text_find("ERR_M2");
     gf_text_bigcen(0, 67, heading);
-    if (text_width(message) > 600) {
+    if (gf_text_smallwidth(message) > 600) {
         /* The original measures the heading to split the message. */
         char *split = message + strlen(heading) / 2;
         char saved = *split;
         *split = 0;
-        draw_centered(0, 100, message);
+        gf_text_smallcen(0, 100, message);
         *split = saved;
         message = split;
     }
-    draw_centered(0, 125, message);
+    gf_text_smallcen(0, 125, message);
     write_palette(0, 256, menu_palette);
     end_frame();
     do {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
     } while (!mouse_button && !accept_key && !escape_key);
     showing_error = 0;
 }
@@ -48,7 +48,7 @@ void report_error(char *message)
     end_frame();
     do {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
     } while (!mouse_button && !accept_key && !escape_key);
     showing_error = 0;
 }

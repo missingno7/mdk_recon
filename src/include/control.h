@@ -6,13 +6,13 @@
 extern signed char game_state, menu_mode;
 extern int quit_game, sound_only, escape_key;
 extern int pointer_x, pointer_y, mouse_dx, mouse_dy, mouse_button;
-int up_pressed(void);
-int down_pressed(void);
-int left_pressed(void);
-int right_pressed(void);
-int accept_pressed(void);
+int options_up(void);
+int options_down(void);
+int options_left(void);
+int options_right(void);
+int options_click(void);
 int read_key(void);
 void pumpEvents(void);
-void update_clock(void);
+void mouse_key_read(void);
 
 #endif

@@ -23,7 +23,7 @@ void normalize_vector(Point3D *);
 void draw_effect(Point3D2D *, Point3D2D *, int, int);
 void draw_test_gradient(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);
 void draw_test_line(Point3D2D *, Point3D2D *, int);
-void model_draw_triangle(Point3D2D *, Point3D2D *, Point3D2D *,
+void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
 
 #endif

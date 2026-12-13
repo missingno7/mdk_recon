@@ -17,8 +17,8 @@ typedef struct {
 } MEMBLOCK;
 #pragma pack()
 extern MEMBLOCK memblock;
-void *mem_alloc(int);
-byte *AllocMto(int);
-void ResetLevel(void);
+void *memblock_level(int size);
+byte *memblock_overlay(int size);
+void memblock_reset_level(void);
 
 #endif

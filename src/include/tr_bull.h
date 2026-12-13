@@ -10,8 +10,8 @@ typedef char bullet_size_check[sizeof(bullet_data)==252 ? 1 : -1];
 extern bullet_data bullets[3];
 extern arena_struct *damp_arena, *damp_arenashow;
 extern int damp_mat_loading, drawscreen, stereo, g_frame_ticks;
-extern float atan2_deg(float, float);
-extern void arena_build_drawlist(arena_struct *);
+extern float atand2pos(float y, float x);
+extern void draw_arena(arena_struct *arena);
 extern void BulletMoveHome(bullet_data *), BulletMoveGrenade(bullet_data *);
 extern void BulletMoveGrenadePath(bullet_data *), BulletMoveNormal(bullet_data *);
 #endif

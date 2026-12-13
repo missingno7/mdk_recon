@@ -14,25 +14,25 @@ static byte *archive;
 
 void open_archive(char *name)
 {
-    readBinAlloc(name, &archive, (Allocate)mem_alloc);
+    readBinAlloc(name, &archive, (Allocate)memblock_level);
 }
 
 void open_local_archive(char *name)
 {
-    readBinLocal(name, &archive, (Allocate)mem_alloc);
+    read_bin_file_hd_mem(name, &archive, (Allocate)memblock_level);
 }
 
-void bni_load(char *name)
+void binfile_init_level(char *name)
 {
-    readBinLevel(name, &archive, (Allocate)mem_alloc);
+    read_bin_file_level_mem(name, &archive, (Allocate)memblock_level);
 }
 
-void close_archive(void)
+void binfile_finit(void)
 {
     archive = 0;
 }
 
-byte *resource_exists(char *name)
+byte *binfile_check(char *name)
 {
     int count = *(int *)archive;
     BniEntry *entry = (BniEntry *)(archive + 4);
@@ -47,33 +47,33 @@ byte *resource_exists(char *name)
     return 0;
 }
 
-byte *require_resource(char *name)
+byte *binfile_find(char *name)
 {
-    byte *data = resource_exists(name);
+    byte *data = binfile_check(name);
     if (data)
         return data;
-    fatal_find_error(name);
+    data_find_error(name);
     return 0;
 }
 
-void get_resource(char *name, byte **data)
+void binfile_get_raw(char *name, byte **data)
 {
-    *data = require_resource(name);
+    *data = binfile_find(name);
 }
 
-void get_resource_data(char *name, byte **data)
+void binfile_get_file(char *name, byte **data)
 {
-    *data = require_resource(name) + 4;
+    *data = binfile_find(name) + 4;
 }
 
-void get_resource_pixels(char *name, byte **pixels)
+void binfile_get_abb(char *name, byte **pixels)
 {
-    *pixels = require_resource(name) + 4;
+    *pixels = binfile_find(name) + 4;
 }
 
-void get_resource_image(char *name, int *width, int *height, int *size, byte **pixels)
+void binfile_get_bmsz(char *name, int *width, int *height, int *size, byte **pixels)
 {
-    unsigned short *header = (unsigned short *)require_resource(name);
+    unsigned short *header = (unsigned short *)binfile_find(name);
 
     *width = *header++;
     *height = *header++;

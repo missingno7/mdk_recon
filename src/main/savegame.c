@@ -17,7 +17,7 @@ typedef struct { unsigned char key, step; } SaveHeader;
 extern SaveHeader cipher;
 #pragma pack()
 enum { HEADER_SIZE = 8, FLUSH_SIZE = 128, BUFFER_SIZE = 512 };
-#include "mac_names.h"
+
 unsigned relativeOffset(unsigned address, unsigned base)
 {
     if (address < base)
@@ -25,7 +25,7 @@ unsigned relativeOffset(unsigned address, unsigned base)
     return address - base;
 }
 
-unsigned absoluteOffset(unsigned offset, unsigned base)
+unsigned CREATE_PTR(unsigned offset, unsigned base)
 {
     if (offset != (unsigned)-1)
         return offset + base;
@@ -209,7 +209,7 @@ void putByte(int value)
     }
 }
 
-void putBuffer(int count, const unsigned char *p)
+void SAVE_WriteData(int count, const unsigned char *p)
 {
     while (count-- > 0)
         putByte(*p++);
@@ -291,7 +291,7 @@ int openSave(const char *name)
 
 int openDemoSave(char *name)
 {
-    saveFile = OpenData(name, "rb");
+    saveFile = mdk_fopen_cd(name, "rb");
     if (!saveFile)
         return 0;
     return checkSave();
@@ -373,14 +373,14 @@ extern Bullet bullets[3];
 
 extern byte floorFace[], floorPlane[];
 
-extern alien_data *get_free_alien(arena_struct *);
-extern Fan *FAN_GetNewFan(arena_struct *);
+extern alien_data *get_free_alien(arena_struct *arena);
+extern Fan *FAN_GetNewFan(arena_struct *arena);
 extern unsigned bulletIndex(unsigned), bullet_index_to_fn(unsigned);
 extern void bullet_fix_enemy(Bullet *);
 extern void force_load_arena(arena_struct *), show_arena(arena_struct *);
-extern void timer_reset(Timing *);
+extern void zap_framerate(Timing *);
 
-void writePacket(unsigned, const void *);
+void SAVE_WritePacket(unsigned, const void *);
 int readSizedPacket(unsigned, void *, int *);
 int SAVE_ReadPacket(unsigned, void *);
 Packet *SAVE_GetPacket(unsigned);
@@ -388,7 +388,7 @@ void SAVE_StopDemoPlayback(void);
 alien_data *findAlien(int);
 
 #define ENCODE_PTR(type, p, base) ((type)relativeOffset((unsigned)(p), (unsigned)(base)))
-#define DECODE_PTR(type, p, base) ((type)absoluteOffset((unsigned)(p), (unsigned)(base)))
+#define DECODE_PTR(type, p, base) ((type)CREATE_PTR((unsigned)(p), (unsigned)(base)))
 #define STORE_ID(p) ((p) = (alien_data *)((p) ? (p)->saveId : 0))
 #define LOAD_ID(p) ((p) = findAlien((int)(p)))
 #define STORE_ARENA(p) ((p) = ENCODE_PTR(arena_struct *, p, arena_list.g_arenas))
@@ -435,7 +435,7 @@ void storeAlien(alien_data *a)
         STORE_SCRIPT(a->context);
 }
 
-void storeWorld(void)
+void SAVE_WriteTravData(void)
 {
     int i, id, n;
     arena_struct *arena;
@@ -468,8 +468,8 @@ void storeWorld(void)
     more.event = eventState;
     more.position = eventPosition;
     STORE_ID(more.target);
-    writePacket(PK_MORE, &more);
-    writePacket(PK_PLAY, &player);
+    SAVE_WritePacket(PK_MORE, &more);
+    SAVE_WritePacket(PK_PLAY, &player);
 
     copy = damp_loc;
     STORE_ARENA(copy.player_arena);
@@ -494,8 +494,8 @@ void storeWorld(void)
     copy.temporary = NULL;
     STORE_ID(copy.health_bar_object);
     STORE_ARENA(copy.teleport);
-    writePacket(PK_DAMP, &copy);
-    writePacket(PK_CAME, &camera);
+    SAVE_WritePacket(PK_DAMP, &copy);
+    SAVE_WritePacket(PK_CAME, &camera);
     for (i = 0; i < num_arenas; i++) {
         arena = &arena_list.g_arenas[i];
         saved = *arena;
@@ -509,17 +509,17 @@ void storeWorld(void)
             n++;
         saved.ntris = n;
         storeAlien(&saved.control);
-        writePacket(PK_AREN, &saved);
+        SAVE_WritePacket(PK_AREN, &saved);
         for (a = arena->alive_alien; a; a = a->next) {
             alien = *a;
             storeAlien(&alien);
-            writePacket(PK_ALIE, &alien);
+            SAVE_WritePacket(PK_ALIE, &alien);
         }
         for (fan = arena->fans; fan; fan = fan->next) {
             f = *fan;
             STORE_ARENA(f.arena);
             STORE_SCRIPT(f.script);
-            writePacket(PK_FAND, &f);
+            SAVE_WritePacket(PK_FAND, &f);
         }
     }
     for (i = 0; i < 3; i++) {
@@ -529,11 +529,11 @@ void storeWorld(void)
         bullet.transient = NULL;
         bullet.kind = bulletIndex(bullet.kind);
         STORE_ID(bullet.owner);
-        writePacket(PK_BULL, &bullet);
+        SAVE_WritePacket(PK_BULL, &bullet);
     }
 }
 
-void writeGame(void)
+void SAVE_GameData(void)
 {
     Game game;
     if (!simpleSave)
@@ -550,12 +550,12 @@ void writeGame(void)
         game.health = player.health;
     else
         game.health = 100;
-    writePacket(PK_GAME, &game);
+    SAVE_WritePacket(PK_GAME, &game);
     if (!simpleSave)
-        storeWorld();
+        SAVE_WriteTravData();
 }
 
-void restoreAlien(alien_data *a)
+void do_create_alien(alien_data *a)
 {
     int i;
     a->model = NULL;
@@ -620,7 +620,7 @@ int SAVE_ReadTravData(void)
     MDK_SetupLevel(level_index);
     traversal_init(2);
     if (more.version != arena_list.fileVersion) {
-        ShowError("Mismatch Version on Save File");
+        show_error("Mismatch Version on Save File");
         return 0;
     }
     town_ticks = more.ticks;
@@ -643,7 +643,7 @@ int SAVE_ReadTravData(void)
             camera.scale[0] = camera.scale[1] = camera.scale[2] = 1;
         else {
             sprintf(message, "SAVE CORRUPT: CAMERA size want %d, found d", 200, size);
-            ShowError(message);
+            show_error(message);
         }
     }
     damp_loc = copy;
@@ -724,10 +724,10 @@ int SAVE_ReadTravData(void)
     LOAD_ARENA(damp_loc.teleport);
     for (i = 0; i < num_arenas; i++) {
         arena = &arena_list.g_arenas[i];
-        restoreAlien(&arena->control);
+        do_create_alien(&arena->control);
         arena->control.model = enemies;
         for (a = arena->alive_alien; a; a = a->next)
-            restoreAlien(a);
+            do_create_alien(a);
         for (fan = arena->fans; fan; fan = fan->next) {
             LOAD_ARENA(fan->arena);
             LOAD_SCRIPT(fan->script);
@@ -753,11 +753,11 @@ int SAVE_ReadTravData(void)
     show_arena(damp_loc.player_arena);
     if (damp_loc.second_arena)
         show_arena(damp_loc.second_arena);
-    resume_game();
+    traversal_resume();
     return 1;
 }
 
-int loadDemoState(void)
+int SAVE_ReadGameData(void)
 {
     Game game;
     if (!SAVE_ReadPacket(PK_GAME, &game))
@@ -778,14 +778,14 @@ int loadDemoState(void)
     return 1;
 }
 
-void writePacket(unsigned tag, const void *data)
+void SAVE_WritePacket(unsigned tag, const void *data)
 {
     Packet *p = SAVE_GetPacket(tag);
     if (!p)
         return;
-    putBuffer(sizeof(Packet), (const byte *)p);
+    SAVE_WriteData(sizeof(Packet), (const byte *)p);
     if (p->size)
-        putBuffer(p->size, data);
+        SAVE_WriteData(p->size, data);
 }
 
 #define CHARS(x) ((byte *)&(x))[0], ((byte *)&(x))[1], ((byte *)&(x))[2], ((byte *)&(x))[3]
@@ -802,7 +802,7 @@ int readSizedPacket(unsigned tag, void *data, int *size)
         if (quietSave)
             return 0;
         sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
-        ShowError(message);
+        show_error(message);
         return 0;
     }
     limit = *size;
@@ -812,7 +812,7 @@ int readSizedPacket(unsigned tag, void *data, int *size)
         if (!quietSave && got.tag != PK_DEND) {
             sprintf(message, "SAVE CORRUPT: want %c%c%c%c:%d, found %c%c%c%c:%d",
                     CHARS(tag), p->size, CHARS(got.tag), got.size);
-            ShowError(message);
+            show_error(message);
         }
         return 0;
     }
@@ -831,7 +831,7 @@ int SAVE_ReadPacket(unsigned tag, void *data)
     if (!p) {
         if (!quietSave) {
             sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
-            ShowError(message);
+            show_error(message);
         }
         return 0;
     }
@@ -840,7 +840,7 @@ int SAVE_ReadPacket(unsigned tag, void *data)
         if (!quietSave && got.tag != PK_DEND) {
             sprintf(message, "SAVE CORRUPT: want %c%c%c%c:%d, found %c%c%c%c:%d",
                     CHARS(tag), p->size, CHARS(got.tag), got.size);
-            ShowError(message);
+            show_error(message);
         }
         return 0;
     }
@@ -860,7 +860,7 @@ int skipPacket(unsigned tag)
         if (quietSave)
             return 0;
         sprintf(message, "SAVE CORRUPT: packet %d not found", tag);
-        ShowError(message);
+        show_error(message);
         return 0;
     }
     getBuffer(sizeof(got), (byte *)&got);
@@ -868,7 +868,7 @@ int skipPacket(unsigned tag)
         if (!quietSave && got.tag != PK_DEND) {
             sprintf(message, "SAVE CORRUPT: want %c%c%c%c:%d, found %c%c%c%c:%d",
                     CHARS(tag), p->size, CHARS(got.tag), got.size);
-            ShowError(message);
+            show_error(message);
         }
         return 0;
     }
@@ -885,7 +885,7 @@ Packet *SAVE_GetPacket(unsigned tag)
         if (packetTable[i].tag == tag)
             return &packetTable[i];
     sprintf(message, "SAVE CORRUPT: packet %d (%c%c%c%c) does not exist", tag, CHARS(tag));
-    ShowError(message);
+    show_error(message);
     return NULL;
 }
 
@@ -898,15 +898,15 @@ int SAVE_DemoPlayback(char *fn)
     sprintf(path, "demo/%s", fn);
     if (!openDemoSave(path)) {
         sprintf(message, "Cannot open demo file %s", path);
-        ShowError(message);
+        show_error(message);
         return 0;
     }
     demo.playing = 1;
-    timer_reset(&g_timing);
+    zap_framerate(&g_timing);
     if (!SAVE_ReadPacket(PK_DEMO, NULL) || !SAVE_ReadPacket(PK_KEYS, demo.data) ||
         !SAVE_ReadPacket(PK_RATE, &g_timing.rate)) {
         sprintf(message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
-        ShowError(message);
+        show_error(message);
         SAVE_StopDemoPlayback();
         return 0;
     }
@@ -953,18 +953,18 @@ extern void report_error(char *);
     if (SAVE_WriteOpen(name)) {
         header.key = rand();
         header.step = rand();
-        writePacket(PK_SAVE, &header);
+        SAVE_WritePacket(PK_SAVE, &header);
         cipher = header;
-        writePacket(PK_THMB, thumb);
-        writeGame();
-        writePacket(PK_SEND, NULL);
+        SAVE_WritePacket(PK_THMB, thumb);
+        SAVE_GameData();
+        SAVE_WritePacket(PK_SEND, NULL);
         SAVE_WriteClose();
         cipher.key = cipher.step = 0;
         srand(12345);
         return 1;
     }
     {
-        const char *format = resource_find("SV_FAIL");
+        const char *format = gf_text_find("SV_FAIL");
         sprintf(message, format, name);
     }
     report_error(message);
@@ -978,12 +978,12 @@ int SAVE_LoadSavedGame(char *name)
     simpleSave = 1;
     if (!openSave(name)) {
         sprintf(message, "Cannot load game %s", name);
-        ShowError(message);
+        show_error(message);
         return 0;
     }
     if (!SAVE_ReadPacket(PK_SAVE, &header)) {
         sprintf(message, "SAVE CORRUPT: %s has incorrect header", name);
-        ShowError(message);
+        show_error(message);
         closeSave();
         return 0;
     }
@@ -994,7 +994,7 @@ int SAVE_LoadSavedGame(char *name)
         closeSave();
         return 0;
     }
-    if (!loadDemoState()) {
+    if (!SAVE_ReadGameData()) {
         closeSave();
         return 0;
     }
@@ -1010,7 +1010,7 @@ int SAVE_LoadSavedGame(char *name)
             return 1;
         }
         if (game_state != 7) {
-            init_options(0);
+            options_init(0);
             return 0;
         }
     }

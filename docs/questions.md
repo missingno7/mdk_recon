@@ -25,11 +25,11 @@ Under `debug` the remaining 23 functions differ late (jump targets off by a few 
 TU (home of the 104 KB interpreter) was built with -od, perhaps because of the function's size. Open: -od vs -d2 vs
 -d1 discrimination, and whether other TUs share it. Tests must be one-axis probes on several functions.
 
-## Q10: Retire src/include/mac_names.h
-integ4 added an alias header: 49 Mac source spellings are #defined to the PC labels that config/symbols.json still
-reserves (conflicts). Bytes are unaffected, but the source carries a translation layer. Retire it in the Mac rename
-pass: amend the DB identities (symbols.py amend, with evidence from research/mac/conflicts.csv), then drop the
-header.
+## Q10 (resolved 2026-12-13) Retire src/include/mac_names.h
+The D33 pass retired all 77 mappings present at integration. Old spellings remain in symbol aliases.
+For port evidence, read name_class and evidence independently of the link status. A different,
+unadopted medium spelling is recorded in name_candidate. See research/mac/pc_names.csv and
+research/crosswalk/{names,globals}.csv by PC VA. All accepted functions and D32 scopes replayed.
 
 ## Q11: base-d2 output depends on the scratch path
 infra7 observed that nested or long scratch paths can change tr_alcmd.c output under base-d2 (consistent with

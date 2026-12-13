@@ -8,7 +8,7 @@
 
 /* Mac spellings with the established PC linkage names. */
 #define joy_set_axlist update_joystick
-#define mouse_key_read update_clock
+
 
 void joystick_caps(int *, int *);
 void init_keys(void);

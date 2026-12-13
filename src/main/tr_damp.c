@@ -1,5 +1,5 @@
 /* Inferred path main/tr_damp.c from the PC function group. */
-#include "mac_names.h"
+
 #include "tr_damp.h"
 #include "palette.h"
 #include <stdio.h>
@@ -20,8 +20,8 @@ void sniper_forceout(void)
     VIEW.width = 2.4f;
     STOP_MOTION();
     SOUND_SetSphereSpace();
-    sound_stop(traverse_sounds.sniper_lock_sample);
-    sound_stop(traverse_sounds.breath_sample);
+    SOUND_StopOne(traverse_sounds.sniper_lock_sample);
+    SOUND_StopOne(traverse_sounds.breath_sample);
     DAMP_VIEW.sniper_ready = 0;
     DAMP_FLASH.return_height = 8;
     DAMP_FLASH.pivot_height = 4.5f;
@@ -56,18 +56,18 @@ void draw_damp(BspObject *object)
         case 600:
             player_sprite = damp_run_anim_frame(ANIM(run), DAMP_ANIM.direction, &previous);
             if (detecttriggerframe(0, DAMP_ANIM.direction, previous, DAMP_ANIM.frame))
-                sound_play_2d(step_pair ? step_left1 : step_left2);
+                SOUND_SpotEffectDup(step_pair ? step_left1 : step_left2);
             if (detecttriggerframe(13, DAMP_ANIM.direction, previous, DAMP_ANIM.frame)) {
-                sound_play_2d(step_pair ? step_right1 : step_right2);
+                SOUND_SpotEffectDup(step_pair ? step_right1 : step_right2);
                 step_pair = !step_pair;
             }
             break;
         case 601:
             player_sprite = anim_step_dir(ANIM(runfir), DAMP_ANIM.direction, &previous);
             if (detecttriggerframe(4, DAMP_ANIM.direction, previous, DAMP_ANIM.frame))
-                sound_play_2d(step_pair ? step_left1 : step_left2);
+                SOUND_SpotEffectDup(step_pair ? step_left1 : step_left2);
             if (detecttriggerframe(17, DAMP_ANIM.direction, previous, DAMP_ANIM.frame)) {
-                sound_play_2d(step_pair ? step_right1 : step_right2);
+                SOUND_SpotEffectDup(step_pair ? step_right1 : step_right2);
                 step_pair = !step_pair;
             }
             break;
@@ -84,7 +84,7 @@ void draw_damp(BspObject *object)
                 RESET_FRAME();
                 player_sprite = FRAME(fall, DAMP_ANIM.frame);
             } else if (!DAMP_AIR.zvel && (DAMP_SCREEN.flags & 1)) {
-                sound_play_2d(traverse_sounds.land_sound);
+                SOUND_SpotEffectDup(traverse_sounds.land_sound);
                 DAMP_ANIM.frame = 0;
                 DAMP_CAMERA.anim = 200;
                 DAMP_ANIM.priority = 2;
@@ -125,13 +125,13 @@ void draw_damp(BspObject *object)
             break;
         case 800:
             if (NEW_ANIM) {
-                sound_stop(traverse_sounds.chute_loop);
+                SOUND_StopOne(traverse_sounds.chute_loop);
                 RESET_FRAME();
             } else {
                 if (DAMP_AIR.hang != 1) {
                     for (i = 0; i < TICKS; i++) {
                         DAMP_ANIM.frame++;
-                        sincos_deg(DAMP_MOVE.vpn, &sn, &cs);
+                        sincosd(DAMP_MOVE.vpn, &sn, &cs);
                         frame = (DAMP_ANIM.frame + 1) >> 1;
                         if (frame < 15) {
                             damp_loc.pos.z += (climb_height[frame+1] - climb_height[frame]) * (17.0/24) * .5;
@@ -163,7 +163,7 @@ void draw_damp(BspObject *object)
         case 701:
             if (NEW_ANIM) {
                 RESET_FRAME();
-                sound_play_2d(traverse_sounds.chute_start);
+                SOUND_SpotEffectDup(traverse_sounds.chute_start);
                 player_sprite = FRAME(chute, DAMP_ANIM.frame);
             } else if (DAMP_ANIM.frame < 4) {
                 DAMP_ANIM.frame += TICKS;
@@ -178,12 +178,12 @@ void draw_damp(BspObject *object)
                     player_sprite = FRAME(chutec, COUNT(chutec) * 2 + 2 - DAMP_ANIM.frame);
                 else
                     player_sprite = FRAME(chutec, DAMP_ANIM.frame - 4);
-                sound_play_2d_ex(traverse_sounds.chute_loop, 0);
+                SOUND_SpotEffectOne(traverse_sounds.chute_loop, 0);
                 MUZZLE(20, 0);
             } else {
-                if (sound_find_voice(traverse_sounds.chute_loop)) {
-                    sound_stop(traverse_sounds.chute_loop);
-                    sound_play_2d(traverse_sounds.chute_stop);
+                if (SOUND_GetPlay(traverse_sounds.chute_loop)) {
+                    SOUND_StopOne(traverse_sounds.chute_loop);
+                    SOUND_SpotEffectDup(traverse_sounds.chute_stop);
                 }
                 DAMP_ANIM.frame += TICKS;
                 if (DAMP_ANIM.frame >= COUNT(chute) - 1) {
@@ -211,7 +211,7 @@ void draw_damp(BspObject *object)
                     DAMP_AIR.falling++;
             }
             if (!DAMP_AIR.zvel && (DAMP_SCREEN.flags & 1)) {
-                sound_play_2d(traverse_sounds.land_sound);
+                SOUND_SpotEffectDup(traverse_sounds.land_sound);
                 DAMP_CAMERA.anim = 200;
                 DAMP_ANIM.priority = 2;
                 DAMP_ANIM.frame = 0;
@@ -240,7 +240,7 @@ void draw_damp(BspObject *object)
                     DAMP_AIR.falling++;
             }
             if (!DAMP_AIR.zvel && (DAMP_SCREEN.flags & 1)) {
-                sound_play_2d(traverse_sounds.land_sound);
+                SOUND_SpotEffectDup(traverse_sounds.land_sound);
                 DAMP_CAMERA.anim = 200;
                 DAMP_ANIM.priority = 2;
                 DAMP_ANIM.frame = 0;
@@ -304,7 +304,7 @@ void draw_damp(BspObject *object)
                 RESET_FRAME();
             else
                 DAMP_ANIM.frame += TICKS;
-            sound_play_2d_ex(traverse_sounds.scope_in, 1);
+            SOUND_SpotEffectOne(traverse_sounds.scope_in, 1);
             DAMP_FLASH.return_height = 0;
             damp_loc.active = DAMP_FLASH.sprite_scale * DAMP_FLASH.pivot_height + 29;
             DAMP_FLASH.pivot_height = 4;
@@ -317,8 +317,8 @@ void draw_damp(BspObject *object)
         case 900:
             if (NEW_ANIM) {
                 RESET_FRAME();
-                sound_stop(traverse_sounds.breath_sample);
-                sound_play_2d_ex(traverse_sounds.scope_out, 1);
+                SOUND_StopOne(traverse_sounds.breath_sample);
+                SOUND_SpotEffectOne(traverse_sounds.scope_out, 1);
             } else {
                 strike_fade_in(8, menu_palette);
                 CONTROL_STATE.fadedout = DAMP_ANIM.priority = 0;
@@ -332,7 +332,7 @@ void draw_damp(BspObject *object)
         case 901:
             if (NEW_ANIM) {
                 RESET_FRAME();
-                sound_stop(traverse_sounds.breath_sample);
+                SOUND_StopOne(traverse_sounds.breath_sample);
             } else if ((DAMP_ANIM.frame += TICKS) >= COUNT(bang) + COUNT(bflip) - 1) {
                 DAMP_ANIM.frame = COUNT(bang) + COUNT(bflip) - 1;
                 DAMP_ANIM.priority = 0;
@@ -347,7 +347,7 @@ void draw_damp(BspObject *object)
         case 1002:
             if (NEW_ANIM) {
                 RESET_FRAME();
-                sound_stop(traverse_sounds.breath_sample);
+                SOUND_StopOne(traverse_sounds.breath_sample);
             } else if ((DAMP_ANIM.frame += TICKS) >= COUNT(bang))
                 DAMP_ANIM.frame = COUNT(bang) - 1;
             player_sprite = FRAME(bang, DAMP_ANIM.frame);
@@ -433,10 +433,10 @@ void draw_damp(BspObject *object)
     }
     if ((!eventState || (DAMP_VIEW.sniper_mode && DAMP_VIEW.sniper_ready < 2)) && drawscreen) {
         sprite_depth = object->avgz;
-        damp_sprite_draw(DAMP_SCREEN.x, DAMP_SCREEN.y + damp_loc.active, player_sprite, muzzle_sprite, muzzle_x, muzzle_y);
+        draw_damp_anim(DAMP_SCREEN.x, DAMP_SCREEN.y + damp_loc.active, player_sprite, muzzle_sprite, muzzle_x, muzzle_y);
     }
     if (DAMP_SIGHT.active)
-        draw_box(&object->bbox.min, &object->bbox.max);
+        DrawAxisBox(&object->bbox.min, &object->bbox.max);
 }
 
 Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, Plane3D **plane)
@@ -505,7 +505,7 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
                 if (dz < 0)
                     sweep.min.z += dz;
             }
-            if (!bbox_overlap(&sweep, ALIEN_BOX(alien)))
+            if (!hit_bbox_bbox(&sweep, ALIEN_BOX(alien)))
                 continue;
             part = alien->model->objlist;
             for (i = 0; i < alien->model->numobjs; i++, part++) {
@@ -513,7 +513,7 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
                     continue;
                 if (HIDE_FLAGS(alien) & (1u << i))
                     continue;
-                if (!bbox_overlap(&sweep, &part->tf_bbox))
+                if (!hit_bbox_bbox(&sweep, &part->tf_bbox))
                     continue;
                 damp_loc.touched_objects = alien;
                 expanded.min.x = part->tf_bbox.min.x - radius->x;
@@ -574,7 +574,7 @@ void tmove_damp(void)
 
     if (damp_loc.mount) {
         if (!(damp_loc.mount->flags & CONTROLLED)) {
-            sincos_deg(DAMP_MOVE.vpn, &s, &c);
+            sincosd(DAMP_MOVE.vpn, &s, &c);
             if (CONTROL_STATE.flags & CONTROL_BOARD) {
                 DAMP_CAMERA.anim = 100;
                 DAMP_ANIM.priority = 0;
@@ -585,9 +585,9 @@ void tmove_damp(void)
                 MOTION(damp_loc.mount).vel.z = DAMP_AIR.zvel;
                 MOTION(damp_loc.mount).pos = damp_loc.pos;
                 DAMP_AIR.falling = 1;
-                sound_stop(sound_find("SKI"));
-                sound_stop(sound_find("SKILAND"));
-                sound_stop(sound_find("SKITURN"));
+                SOUND_StopOne(SOUND_Lookup("SKI"));
+                SOUND_StopOne(SOUND_Lookup("SKILAND"));
+                SOUND_StopOne(SOUND_Lookup("SKITURN"));
             } else if (CONTROL_STATE.flags & CONTROL_BOMBER) {
                 damp_loc.mount->flags &= ~16;
                 eventState = 0;
@@ -600,7 +600,7 @@ void tmove_damp(void)
                 DAMP_AIR.zvel = 40;
                 DAMP_AIR.landing = DAMP_AIR.jump_lock = 1;
                 DAMP_AXES.forward = 2.f/3;
-                sound_stop(traverse_sounds.droid_sound);
+                SOUND_StopOne(traverse_sounds.droid_sound);
             }
             damp_loc.mount = NULL;
         } else if (CONTROL_STATE.flags & CONTROL_DROID) {
@@ -631,7 +631,7 @@ void tmove_damp(void)
             delta.x = DAMP_SLIDE.push_x;
             delta.y = DAMP_SLIDE.push_y;
             if (FLOOR_FACE)
-                conveyor_push(damp_loc.player_arena, &damp_loc.pos, &delta, FLOOR_FACE);
+                FAN_CheckConveyors(damp_loc.player_arena, &damp_loc.pos, &delta, FLOOR_FACE);
             push_damp(delta.x, delta.y, delta.z, .75f, NULL, NULL);
             DAMP_LoseInertia(&DAMP_SLIDE.push_x, .1f);
             DAMP_LoseInertia(&DAMP_SLIDE.push_y, .1f);
@@ -717,7 +717,7 @@ void tmove_damp(void)
                 damp_loc.delay = 1;
         }
     }
-    damp_collect_pickups();
+    DAMP_HandlePickups();
     if (!DAMP_ANIM.priority && !next_damp_animpri) {
         if ((DAMP_SIGHT.idle || rndint(100) < 5) && !damp_loc.mount) {
             DAMP_SIGHT.idle = 0;
@@ -737,10 +737,10 @@ void tmove_damp(void)
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
             SAVE_RecordGame(path, last_thumbnail, 1);
-            fade_out(60);
+            gfx_fadeout(60);
             clearVideo();
             traversal_finit();
-            init_options(1);
+            options_init(1);
             return;
         }
     } else {
@@ -869,35 +869,35 @@ byte *damp_run_anim_frame(Animation *anim, int direction, int *draw_flags)
 
 void read_damp_anims(void)
 {
-    get_resource_pixels("K_BANG", &anim_bang);
-    get_resource_pixels("K_BFLIP", &anim_bflip);
-    get_resource_pixels("K_CHUTE", &anim_chute);
-    get_resource_pixels("K_CHUTEC", &anim_chutec);
-    get_resource_pixels("K_CRASHL", &anim_crashl);
-    get_resource_pixels("K_FALL", &anim_fall);
-    get_resource_pixels("K_FLOATC", &anim_floatc);
-    get_resource_pixels("K_HANG", &anim_hang);
-    get_resource_pixels("K_IDLE", &anim_idle);
-    get_resource_pixels("K_JUMP", &anim_jump);
-    get_resource_pixels("K_LAND", &anim_land);
-    get_resource_pixels("K_LOOKD", &anim_lookd);
-    get_resource_pixels("K_LOOKU", &anim_looku);
-    get_resource_pixels("K_MUZZF", &anim_muzzf);
-    get_resource_pixels("K_RJMP", &anim_rjmp);
-    get_resource_pixels("K_RUN", &anim_run);
-    get_resource_pixels("K_RUNFIR", &anim_runfir);
-    get_resource_pixels("K_SHOT", &anim_shot);
-    get_resource_pixels("K_SIDE", &anim_side);
-    get_resource_pixels("K_SPWEP", &anim_spwep);
-    get_resource_pixels("K_STILL", &anim_still);
-    get_resource_pixels("K_TAKEOF", &anim_takeof);
-    get_resource_pixels("K_TRN45", &anim_trn45);
-    find_level_data("K_BSLIDE", &anim_bslide);
-    find_level_data("K_FSLIDE", &anim_fslide);
-    find_level_data("K_SLIDE", &anim_slide);
-    find_level_data("K_SLIP", &anim_slip);
-    find_level_data("K_SURF", &anim_surf);
-    find_level_data("K_SURFJ", &anim_surfj);
+    binfile_get_abb("K_BANG", &anim_bang);
+    binfile_get_abb("K_BFLIP", &anim_bflip);
+    binfile_get_abb("K_CHUTE", &anim_chute);
+    binfile_get_abb("K_CHUTEC", &anim_chutec);
+    binfile_get_abb("K_CRASHL", &anim_crashl);
+    binfile_get_abb("K_FALL", &anim_fall);
+    binfile_get_abb("K_FLOATC", &anim_floatc);
+    binfile_get_abb("K_HANG", &anim_hang);
+    binfile_get_abb("K_IDLE", &anim_idle);
+    binfile_get_abb("K_JUMP", &anim_jump);
+    binfile_get_abb("K_LAND", &anim_land);
+    binfile_get_abb("K_LOOKD", &anim_lookd);
+    binfile_get_abb("K_LOOKU", &anim_looku);
+    binfile_get_abb("K_MUZZF", &anim_muzzf);
+    binfile_get_abb("K_RJMP", &anim_rjmp);
+    binfile_get_abb("K_RUN", &anim_run);
+    binfile_get_abb("K_RUNFIR", &anim_runfir);
+    binfile_get_abb("K_SHOT", &anim_shot);
+    binfile_get_abb("K_SIDE", &anim_side);
+    binfile_get_abb("K_SPWEP", &anim_spwep);
+    binfile_get_abb("K_STILL", &anim_still);
+    binfile_get_abb("K_TAKEOF", &anim_takeof);
+    binfile_get_abb("K_TRN45", &anim_trn45);
+    sound_get_binfile_abb("K_BSLIDE", &anim_bslide);
+    sound_get_binfile_abb("K_FSLIDE", &anim_fslide);
+    sound_get_binfile_abb("K_SLIDE", &anim_slide);
+    sound_get_binfile_abb("K_SLIP", &anim_slip);
+    sound_get_binfile_abb("K_SURF", &anim_surf);
+    sound_get_binfile_abb("K_SURFJ", &anim_surfj);
 }
 
 void free_damp_anims(void)
@@ -926,7 +926,7 @@ void DAMP_SniperControls(void)
     } else
         DAMP_LoseInertia2(&DAMP_AXES.turn, drag * SLOW_DRAG, drag * FAST_DRAG, 2.f/3);
     if (DAMP_AXES.turn != 0.0) {
-        sincos_deg(DAMP_MOVE.vpn, &s, &c);
+        sincosd(DAMP_MOVE.vpn, &s, &c);
         delta.x = DAMP_AXES.turn * DT * s;
         delta.y = -DAMP_AXES.turn * DT * c;
         delta.z = 0;
@@ -983,14 +983,14 @@ void DAMP_SniperControls(void)
             DAMP_AXES.pitch = 0;
             scope_view = 0;
             VIEW.width = 2.4f;
-            sound_stop(traverse_sounds.breath_sample);
-            sound_play_2d_ex(traverse_sounds.scope_out, 1);
+            SOUND_StopOne(traverse_sounds.breath_sample);
+            SOUND_SpotEffectOne(traverse_sounds.scope_out, 1);
             DAMP_FLASH.return_height = 8;
             DAMP_FLASH.pivot_height = 4.5f;
             damp_loc.active = -101;
             STOP_MOTION();
             SOUND_SetSphereSpace();
-            sound_stop(traverse_sounds.sniper_lock_sample);
+            SOUND_StopOne(traverse_sounds.sniper_lock_sample);
         }
         if (control.fire && DAMP_SIGHT.ready >= 5 && clip_timer == 0.0)
             create_bullet();
@@ -1009,7 +1009,7 @@ void DAMP_HandleSniperLockManual(void)
         height = ALIEN_BOX(damp_loc.focus)->max.z - ALIEN_BOX(damp_loc.focus)->min.z;
         if (height < 10)
             height = 10;
-        DAMP_SIGHT.lock_scale = distance3d(&damp_loc.pos, &MOTION(damp_loc.focus).pos);
+        DAMP_SIGHT.lock_scale = DISTANCE(&damp_loc.pos, &MOTION(damp_loc.focus).pos);
         DAMP_SIGHT.lock_scale = height * 1.5 / DAMP_SIGHT.lock_scale;
         limit = DAMP_SIGHT.lock_scale * .25;
     }
@@ -1024,16 +1024,16 @@ void DAMP_HandleSniperLockManual(void)
     if (DAMP_AXES.zoom_speed < 0) {
         if (VIEW.width > limit) {
             VIEW.width *= 1.0 / (1.0 - DAMP_AXES.zoom_speed);
-            sound_play_2d_ex(traverse_sounds.sniper_lock_sample, 0);
+            SOUND_SpotEffectOne(traverse_sounds.sniper_lock_sample, 0);
             if (VIEW.width <= limit)
                 VIEW.width = limit;
         } else
-            sound_stop(traverse_sounds.sniper_lock_sample);
+            SOUND_StopOne(traverse_sounds.sniper_lock_sample);
     } else if (DAMP_AXES.zoom_speed > 0 && VIEW.width < 1.0) {
-        sound_play_2d_ex(traverse_sounds.sniper_lock_sample, 0);
+        SOUND_SpotEffectOne(traverse_sounds.sniper_lock_sample, 0);
         VIEW.width *= 1.0 + DAMP_AXES.zoom_speed;
     } else
-        sound_stop(traverse_sounds.sniper_lock_sample);
+        SOUND_StopOne(traverse_sounds.sniper_lock_sample);
     if (VIEW.width >= 1.0)
         VIEW.width = 1;
 }
@@ -1134,7 +1134,7 @@ void DAMP_StandardControls(void)
             accel = drag = 1;
     } else
         drag = accel = .75f;
-    sincos_deg(DAMP_MOVE.vpn, &s, &c);
+    sincosd(DAMP_MOVE.vpn, &s, &c);
     if (control.sidestep_accel) {
         DAMP_AddToInertia(&DAMP_AXES.side, control.sidestep_accel * accel, control.sidestep_max);
         axes |= 2;
@@ -1180,7 +1180,7 @@ void DAMP_StandardControls(void)
 
     delta.x = delta.y = delta.z = 0;
     if (FLOOR_FACE)
-        conveyor_push(damp_loc.player_arena, &damp_loc.pos, &delta, FLOOR_FACE);
+        FAN_CheckConveyors(damp_loc.player_arena, &damp_loc.pos, &delta, FLOOR_FACE);
     if (DAMP_AXES.forward != 0.0) {
         if (!(axes & 4)) {
             next_damp_anim = 600;
@@ -1474,13 +1474,13 @@ void DAMP_HandleSliding(void)
     Point3D normal;
 
     if (!DAMP_SLIDE.active) {
-        if (slide_sample) sound_stop(slide_sample);
-        if (brake_sample) sound_stop(brake_sample);
+        if (slide_sample) SOUND_StopOne(slide_sample);
+        if (brake_sample) SOUND_StopOne(brake_sample);
         slide_sample = brake_sample = NULL;
         return;
     }
-    if (!slide_sample) slide_sample = sound_find("BUTSLIDE");
-    if (!brake_sample) brake_sample = sound_find("BUTBRAKE");
+    if (!slide_sample) slide_sample = SOUND_Lookup("BUTSLIDE");
+    if (!brake_sample) brake_sample = SOUND_Lookup("BUTBRAKE");
     if ((DAMP_SLIDE.active < 0 && (DAMP_SLIDE.active += TICKS) >= 0) || DAMP_AIR.falling > 20.f) {
         DAMP_SLIDE.active = DAMP_ANIM.priority = 0;
         DAMP_SLIDE.vx = DAMP_SLIDE.vy = 0;
@@ -1506,14 +1506,14 @@ void DAMP_HandleSliding(void)
         DAMP_AIR.falling += TICKS;
 
     update_slide_speed(slide_slope_x, slide_slope_y);
-    slide_heading = atan2_deg(DAMP_SLIDE.vy, DAMP_SLIDE.vx);
+    slide_heading = atand2pos(DAMP_SLIDE.vy, DAMP_SLIDE.vx);
     if (fabs(DAMP_SLIDE.vx) + fabs(DAMP_SLIDE.vy) > .5)
         DAMP_MOVE.vpn = slide_heading;
     if (control.slide_rot_speed) {
         slide_heading += control.slide_rot_speed * SECONDS;
         DAMP_MOVE.vpn += control.slide_rot_speed * SECONDS;
     }
-    sincos_deg(slide_heading, &s, &c);
+    sincosd(slide_heading, &s, &c);
     speed = SLIDE_SPEED();
     if (speed > DAMP_SLIDE.limit) speed = DAMP_SLIDE.limit;
     change = control.slide_go_speed * SECONDS;
@@ -1546,14 +1546,14 @@ void DAMP_HandleSliding(void)
     next_damp_animpri = next_damp_anim / 100;
     DAMP_ANIM.priority = 0;
     if (next_damp_anim == 809) {
-        sound_stop(brake_sample);
-        sound_play_2d_freq_ex(slide_sample, 0, 15000);
+        SOUND_StopOne(brake_sample);
+        SOUND_SpotEffectOneFreq(slide_sample, 0, 15000);
     } else if (next_damp_anim == 810) {
-        sound_stop(slide_sample);
-        sound_play_2d_ex(brake_sample, 0);
+        SOUND_StopOne(slide_sample);
+        SOUND_SpotEffectOne(brake_sample, 0);
     } else {
-        sound_stop(brake_sample);
-        sound_play_2d_freq_ex(slide_sample, 0, 11025);
+        SOUND_StopOne(brake_sample);
+        SOUND_SpotEffectOneFreq(slide_sample, 0, 11025);
     }
     if (speed > DAMP_SLIDE.limit) speed = DAMP_SLIDE.limit;
     DAMP_SLIDE.vx = speed * c;
@@ -1568,11 +1568,11 @@ void DAMP_HandleSliding(void)
     DAMP_AIR.zvel -= SECONDS * 128.0;
     if ((dx > .5 && dx * .5f > x) || (dx < -.5 && dx * .5f < x) ||
         (dy > .5 && dy * .5f > y) || (dy < -.5 && dy * .5f < y)) {
-        angle = atan2_deg(y, x);
+        angle = atand2pos(y, x);
         actual = sqrt(x*x + y*y) / SECONDS;
         angle = slide_heading * .5 + angle * .5;
         blended = speed * .5 + actual * .5;
-        sincos_deg(angle, &s, &c);
+        sincosd(angle, &s, &c);
         DAMP_SLIDE.vx = c * blended;
         DAMP_SLIDE.vy = s * blended;
     }
@@ -1586,7 +1586,7 @@ void DAMP_HandleSliding(void)
     normal.x = DAMP_SLIDE.normal.x;
     normal.y = DAMP_SLIDE.normal.y;
     {
-        double target = 90 - atan2_deg(DAMP_SLIDE.normal.z, normal.x*ny - normal.y*nx);
+        double target = 90 - atand2pos(DAMP_SLIDE.normal.z, normal.x*ny - normal.y*nx);
         VIEW.vup_ang = VIEW.vup_ang * .9 + target * .1;
     }
     roll_set = 1;
@@ -1686,7 +1686,7 @@ void DAMP_CheckHang(void)
     if (control.move_accel <= 0 || DAMP_AIR.zvel > -.25 || DAMP_AIR.hang ||
         DAMP_CAMERA.anim == 800 || DAMP_ANIM.priority > 8)
         return;
-    sincos_deg(DAMP_MOVE.vpn, &s, &c);
+    sincosd(DAMP_MOVE.vpn, &s, &c);
     offset.z = 4.6041665f;
     from.z = DAMP_MOVE.lastloc.z + offset.z;
     to.z = damp_loc.pos.z + offset.z;
@@ -1697,13 +1697,13 @@ void DAMP_CheckHang(void)
         from.y = DAMP_MOVE.lastloc.y + offset.y;
         to.x = damp_loc.pos.x + offset.x;
         to.y = damp_loc.pos.y + offset.y;
-        node = bsp_segment_hit2(&from, &to, BSP_DATA(damp_loc.player_arena), &hit);
+        node = intersect_floor_bsp(&from, &to, BSP_DATA(damp_loc.player_arena), &hit);
         if (node) {
             arena = damp_loc.player_arena;
             break;
         }
         if (damp_loc.second_arena && !damp_loc.disable_neighbour_test) {
-            node = bsp_segment_hit2(&from, &to, BSP_DATA(damp_loc.second_arena), &hit);
+            node = intersect_floor_bsp(&from, &to, BSP_DATA(damp_loc.second_arena), &hit);
             if (node) {
                 arena = damp_loc.second_arena;
                 break;
@@ -1777,7 +1777,7 @@ void DAMP_CheckHang(void)
     to.x = first->x + (second->x - first->x) * fraction;
     to.y = first->y + (second->y - first->y) * fraction;
     to.z = first->z + (second->z - first->z) * fraction;
-    yaw = atan2_deg(second->y - first->y, second->x - first->x) - 90.0;
+    yaw = atand2pos(second->y - first->y, second->x - first->x) - 90.0;
     turn = yaw - DAMP_MOVE.vpn;
     while (turn < 0) turn += 360;
     while (turn >= 360.f) turn -= 360;
@@ -1874,13 +1874,13 @@ void DAMP_ApplyGravity(void)
         DAMP_AIR.chute = 1;
         if (DAMP_AIR.falling < 1.f) DAMP_AIR.falling = 1;
         dz = DAMP_AIR.zvel * SECONDS;
-        sound_play_2d_ex(wind_sample, 0);
+        SOUND_SpotEffectOne(wind_sample, 0);
     } else {
         if (DAMP_CAMERA.anim < 800 && !damp_loc.mount && DAMP_AIR.zvel > 40.0) {
             DAMP_AIR.zvel = 40;
             dz = 40 * SECONDS;
         }
-        sound_stop(wind_sample);
+        SOUND_StopOne(wind_sample);
     }
     before = damp_loc.pos;
     if (DAMP_AIR.zvel <= 0.0 && (DAMP_SCREEN.flags & 2) && damp_loc.pos.z + dz <= DAMP_SCREEN.platform_z) {
@@ -2048,7 +2048,7 @@ void DAMP_ControlAlertDroid(void)
             accel = drag = 1;
     } else
         drag = accel = .75f;
-    sincos_deg(BOARD_HEADING, &s, &c);
+    sincosd(BOARD_HEADING, &s, &c);
     if (control.droid_turn_accel && !DAMP_AIR.turn_lock) {
         DAMP_AddToInertia(&DAMP_AXES.turn, control.droid_turn_accel, control.droid_turn_max);
         axes |= 8;
@@ -2065,10 +2065,10 @@ void DAMP_ControlAlertDroid(void)
         axes |= 1;
     }
     if (axes & 9) {
-        if (!sound_find_voice(traverse_sounds.droid_sound))
-            SOUND_SetVolume(sound_play_2d_ex(traverse_sounds.droid_sound, 0), 8192);
+        if (!SOUND_GetPlay(traverse_sounds.droid_sound))
+            SOUND_SetVolume(SOUND_SpotEffectOne(traverse_sounds.droid_sound, 0), 8192);
     } else
-        sound_stop(traverse_sounds.droid_sound);
+        SOUND_StopOne(traverse_sounds.droid_sound);
     if (!(axes & 1))
         DAMP_LoseInertia2(&DAMP_AXES.forward, drag * SLOW_DRAG * .75, drag * FAST_DRAG, 2.f/3);
     if (!(axes & 8))
@@ -2080,7 +2080,7 @@ void DAMP_ControlAlertDroid(void)
 
     delta.x = delta.y = delta.z = 0;
     if (FLOOR_FACE)
-        conveyor_push(damp_loc.player_arena, &damp_loc.pos, &delta, FLOOR_FACE);
+        FAN_CheckConveyors(damp_loc.player_arena, &damp_loc.pos, &delta, FLOOR_FACE);
     if (DAMP_AXES.forward != 0.0) {
         delta.x += DAMP_AXES.forward * DT * c;
         delta.y += DAMP_AXES.forward * DT * s;
@@ -2102,7 +2102,7 @@ void DAMP_ControlAlertDroid(void)
     DAMP_HandleLooking();
     if (control.fire) {
         damp_loc.mount->flags |= 1;
-        sound_play_2d_ex(traverse_sounds.alarm_sample, 0);
+        SOUND_SpotEffectOne(traverse_sounds.alarm_sample, 0);
         DAMP_SIGHT.alarm = 10;
     } else {
         DAMP_SIGHT.alarm = 0;
@@ -2128,15 +2128,15 @@ void DAMP_ControlSnowBoard(void)
 
     if (!player.health && !no_die)
         damp_loc.mount->flags &= ~CONTROLLED;
-    ski = sound_find("SKI");
-    land = sound_find("SKILAND");
-    carve = sound_find("SKITURN");
+    ski = SOUND_Lookup("SKI");
+    land = SOUND_Lookup("SKILAND");
+    carve = SOUND_Lookup("SKITURN");
     next_damp_anim = 201;
     next_damp_animpri = 2;
     damp_loc.mount->vpnz -= fabs(BOARD_STEER) * .25;
     if (damp_loc.mount->flags & 0x4000000) can_steer = 0;
     if (CONTROL_STATE.flags & BOARD_GROUND) ground = 1;
-    sincos_deg(BOARD_HEADING, &s, &c);
+    sincosd(BOARD_HEADING, &s, &c);
 
     if (can_steer && control.snow_turn_speed > 0) {
         DAMP_AIR.turn_lock += TICKS;
@@ -2247,14 +2247,14 @@ void DAMP_ControlSnowBoard(void)
     rear.z = MOTION(damp_loc.mount).pos.z - TRANSFORM(damp_loc.mount).rmat[8] * 4.0 - .01;
     probe = front;
     probe.z += 3.0;
-    if (bsp_segment_hit2(&probe, &front, BSP_DATA(damp_loc.player_arena), &hit) ||
+    if (intersect_floor_bsp(&probe, &front, BSP_DATA(damp_loc.player_arena), &hit) ||
         (damp_loc.second_arena && !damp_loc.disable_neighbour_test && intersect_bsp(&probe, &front, BSP_DATA(damp_loc.second_arena), &hit))) {
         front = hit;
         contacts |= 1;
     }
     probe = rear;
     probe.z += 3.0;
-    if (bsp_segment_hit2(&probe, &rear, BSP_DATA(damp_loc.player_arena), &hit) ||
+    if (intersect_floor_bsp(&probe, &rear, BSP_DATA(damp_loc.player_arena), &hit) ||
         (damp_loc.second_arena && !damp_loc.disable_neighbour_test && intersect_bsp(&probe, &rear, BSP_DATA(damp_loc.second_arena), &hit))) {
         rear = hit;
         contacts |= 2;
@@ -2274,7 +2274,7 @@ void DAMP_ControlSnowBoard(void)
     }
     if (contacts) {
         probe.x = sqrt(probe.y*probe.y + probe.x*probe.x);
-        pitch = atan2_deg(probe.z, probe.x);
+        pitch = atand2pos(probe.z, probe.x);
         if (damp_loc.mount->vpnz > 45.0 && damp_loc.mount->vpnz < 180.0)
             pitch = 45;
         else if (damp_loc.mount->vpnz < 315.0 && damp_loc.mount->vpnz >= 180.0)
@@ -2293,7 +2293,7 @@ void DAMP_ControlSnowBoard(void)
         if (damp_loc.mount->vpnz < 0.0) damp_loc.mount->vpnz += 360.0;
     }
     if (CONTROL_STATE.flags & BOARD_GROUND) {
-        slope = sin_deg(damp_loc.mount->vpnz);
+        slope = sind(damp_loc.mount->vpnz);
         if (damp_loc.mount->vpnz < 0.0 || damp_loc.mount->vpnz > 180.0) {
             if (DAMP_AXES.forward < BOARD_MAX) {
                 DAMP_AXES.forward -= slope * (2.0/30) * DT;
@@ -2319,18 +2319,18 @@ void DAMP_ControlSnowBoard(void)
     } else
         DAMP_AIR.landing = 0;
     if (ground) {
-        if (board_airtime >= 15) sound_play_2d_ex(land, 1);
+        if (board_airtime >= 15) SOUND_SpotEffectOne(land, 1);
         board_airtime = 0;
-        sound_play_2d_ex(ski, 0);
+        SOUND_SpotEffectOne(ski, 0);
         if (fabs(BOARD_STEER) > 22.5)
-            sound_play_2d_ex(carve, 0);
+            SOUND_SpotEffectOne(carve, 0);
         else
-            sound_stop(carve);
+            SOUND_StopOne(carve);
     } else {
         board_airtime += DT;
-        if (board_airtime >= 7 && sound_is_playing(ski)) {
-            sound_stop(ski);
-            sound_stop(carve);
+        if (board_airtime >= 7 && SOUND_IsPlayingOne(ski)) {
+            SOUND_StopOne(ski);
+            SOUND_StopOne(carve);
         }
     }
     if (control.fire && DAMP_ANIM.priority <= 7 && next_damp_animpri <= 7) {
@@ -2370,7 +2370,7 @@ void DAMP_ControlSnowBoard(void)
             PATH_PAUSE(damp_loc.mount) = (short)idx;
             point.x -= origin.x;
             point.y -= origin.y;
-            heading = atan2_deg(point.y, point.x);
+            heading = atand2pos(point.y, point.x);
             if (DAMP_AXES.forward >= BOARD_MIN) {
                 start_x -= damp_loc.pos.x;
                 start_y -= damp_loc.pos.y;
@@ -2423,11 +2423,11 @@ void DAMP_DrawBombTarget(void)
 
     if (damp_loc.mount->flags & 0x04000000UL)
         return;
-    rle_draw_hotspot(300, 180, (char *)bomb_target + bomb_target->offset[0]);
-    rle_draw_hotspot((int)DAMP_AXES.forward, (int)DAMP_AXES.side,
+    draw_anim(300, 180, (char *)bomb_target + bomb_target->offset[0]);
+    draw_anim((int)DAMP_AXES.forward, (int)DAMP_AXES.side,
                      (char *)scope_target_anim + scope_target_anim->offset[0]);
     sprintf(count, "%d", CONTROL_STATE.bombs);
-    gf_text_bigleft(0, 472 - large_width(count), 56, count);
+    gf_text_bigleft(0, 472 - gf_text_bigwidth(count), 56, count);
 }
 /* UNRESOLVED: shape */
 void DAMP_ControlBomber(void)
@@ -2498,9 +2498,9 @@ void DAMP_ControlBomber(void)
                     MOTION(bomb).vpn = DAMP_MOVE.vpn;
                     setup_alien_draw(bomb);
                     bomb->ambname = bomb_sound_name;
-                    sample = sound_find(bomb_sound_name);
+                    sample = SOUND_Lookup(bomb_sound_name);
                     if (sample)
-                        bomb->ambient = sound_play_3d((s3d **)&bomb->ambient, sample, 0x2000e,
+                        bomb->ambient = SOUND_Start3DDup((s3d **)&bomb->ambient, sample, 0x2000e,
                                                      &MOTION(bomb).pos, &MOTION(bomb).pos,
                                                      NULL, 32767, 1, 50);
                 }
@@ -2532,14 +2532,14 @@ void damp_chaingunsound(int playing)
 {
     if (playing) {
         if (super_chain_ticks > 0) {
-            sound_stop(traverse_sounds.chaingun_sample);
-            sound_play_2d_ex(traverse_sounds.super_chaingun_sample, 0);
+            SOUND_StopOne(traverse_sounds.chaingun_sample);
+            SOUND_SpotEffectOne(traverse_sounds.super_chaingun_sample, 0);
         } else {
-            sound_stop(traverse_sounds.super_chaingun_sample);
-            sound_play_2d_ex(traverse_sounds.chaingun_sample, 0);
+            SOUND_StopOne(traverse_sounds.super_chaingun_sample);
+            SOUND_SpotEffectOne(traverse_sounds.chaingun_sample, 0);
         }
     } else {
-        sound_stop(traverse_sounds.chaingun_sample);
-        sound_stop(traverse_sounds.super_chaingun_sample);
+        SOUND_StopOne(traverse_sounds.chaingun_sample);
+        SOUND_StopOne(traverse_sounds.super_chaingun_sample);
     }
 }

@@ -14,7 +14,7 @@ enum {
     CLIP_NEAR = 16
 };
 
-void xform_pt3D2D(Point3D2D *);
+void xform_pt3D2D(Point3D2D *pt);
 void d3d_submit_line(Point3D2D *, Point3D2D *, int, int);
 void d3d_submit_triangle(int, int, Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);

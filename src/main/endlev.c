@@ -3,7 +3,7 @@
 #include "traverse.h"
 #include "mdkmem.h"
 #include "player.h"
-#include "mac_names.h"
+
 #include "menu.h"
 #include "3d_snd2.h"
 
@@ -93,7 +93,7 @@ extern void damp_chaingunsound(int), traverse_free_all_aliens(int);
 extern void transformPoint(float *, const Point3D *, Point3D *);
 extern void queueObject(BspObject *, void **);
 extern void project_point(float *, Point3D *, Point3D2D *);
-extern void model_draw_triangle(Point3D2D *, Point3D2D *, Point3D2D *,
+extern void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                                 TexUV *, TexUV *, TexUV *, int);
 extern float viewMatrix[12];
 
@@ -107,7 +107,7 @@ void ENDLEV_SortPolyIn(arena_struct *);
 void ENDLEV_ActivatePolygon(EndPolyRec *);
 void ENDLEV_DrawPoly(BspObject *);
 int ENDPOLY_Check4Split(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *);
-void ENDPOLY_GetAvgPnt(EndPoly *), rotatePoly(EndPoly *), tumblePoly(EndPoly *, float *);
+void ENDPOLY_GetAvgPnt(EndPoly *), ENDPOLY_RotateMe(EndPoly *), tumblePoly(EndPoly *, float *);
 #define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0))
 #define USE_SECOND (damp_arenashow && !damp_mat_loading && damp_arenashowon)
 /* UNRESOLVED: same-size */
@@ -131,8 +131,8 @@ void ENDLEV_Init(Point3D *cpos)
     endlev.maxmovedht = 500;
     endlev.maxarea = 100000;
     endlev.cpos = *cpos;
-    sound_play_2d(sound_find(levelSound));
-    sound_play_2d(sound_find("TORNADO"));
+    SOUND_SpotEffectDup(SOUND_Lookup(levelSound));
+    SOUND_SpotEffectDup(SOUND_Lookup("TORNADO"));
     if (damp_firing) {
         damp_firing = 0;
         damp_chaingunsound(0);
@@ -359,7 +359,7 @@ int ENDPOLY_Rise(EndPoly *p)
         return 1;
     if (p->angvel < 2.5)
         p->angvel += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
-    rotatePoly(p);
+    ENDPOLY_RotateMe(p);
     ENDPOLY_GetAvgPnt(p);
     if (p->tumble)
         tumblePoly(p, p->tumble);
@@ -373,12 +373,12 @@ void ENDPOLY_GetAvgPnt(EndPoly *p)
     p->BspObj.avgz = p->vertices[3].z = (p->vertices[0].z + p->vertices[1].z + p->vertices[2].z) * 0.3333333333;
 }
 
-void rotatePoly(EndPoly *p)
+void ENDPOLY_RotateMe(EndPoly *p)
 {
     float s, c, x, y;
     int i;
     Point3D *v = p->vertices;
-    sincos_deg(p->angvel, &s, &c);
+    sincosd(p->angvel, &s, &c);
     for (i = 0; i < 3; i++, v++) {
         x = v->x - endlev.cpos.x;
         y = v->y - endlev.cpos.y;
@@ -438,7 +438,7 @@ void ENDLEV_DrawPoly(BspObject *me)
     tri_is_floor = 0;
     for (i = 0; i < 3; i++)
         project_point(viewMatrix, &p->vertices[i], &projected[i]);
-    model_draw_triangle(projected, projected+1, projected+2,
+    draw_tri(projected, projected+1, projected+2,
                         &p->me.tx1, &p->me.tx2, &p->me.tx3, p->me.matindx);
 }
 void ENDLEV_HandleDamp(void)
@@ -485,7 +485,7 @@ void ENDLEV_HandleDamp(void)
                 endlev.finished = 1;
         }
     }
-    sincos_deg(movement_or_cursor, &s, &c);
+    sincosd(movement_or_cursor, &s, &c);
     damp_vpn -= movement_or_cursor;
     viewAngle = 90 - damp_vpn;
     x = damp_loc.pos.x - endlev.cpos.x;

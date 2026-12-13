@@ -77,7 +77,7 @@ void strike_fade_in(int steps, byte *palette)
 {
 }
 
-void fade_out(int steps)
+void gfx_fadeout(int steps)
 {
     byte palette[256 * 3], original[256 * 3];
     byte *rgb;

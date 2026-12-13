@@ -4,9 +4,9 @@
 #include "3d_snd2.h"
 
 void SOUND_NewVolume(void);
-void load_misc_sounds(char *);
-void free_misc_sounds(void);
-void menu_label(int, int, int, char *);
+void sound_load_base0_cd(char *name);
+void sound_unload_free_base0(void);
+void options_text_bigleft(int active, int x, int y, char *text);
 char *lookup_or_default(char *, char *);
 
 #endif

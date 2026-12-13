@@ -35,7 +35,7 @@ int GenerateMessage(char *messid, int messagetype, float time)
     } else {
         m = &msg.queue[msg.mq_write_idx];
     }
-    m->msg = resource_find(messid);
+    m->msg = gf_text_find(messid);
     if (!m->msg)
         return 0;
     m->type = messagetype;
@@ -63,10 +63,10 @@ void HandleMessages(int draw)
             if (draw) {
                 float f = msg.zoomtime * 2.0;
                 if (msg.nlines == 1) {
-                    center_scaled(0, 120, msg.lines[0], f);
+                    gf_text_bigcen_zoom(0, 120, msg.lines[0], f);
                 } else {
-                    center_scaled(0, 120 - f * 15, msg.lines[0], f);
-                    center_scaled(0, 120 + f * 15, msg.lines[1], f);
+                    gf_text_bigcen_zoom(0, 120 - f * 15, msg.lines[0], f);
+                    gf_text_bigcen_zoom(0, 120 + f * 15, msg.lines[1], f);
                 }
             }
             if (!stereo_eye || !stereo) {
@@ -78,10 +78,10 @@ void HandleMessages(int draw)
             if (draw) {
                 if (stereo) {
                     if (msg.nlines == 1)
-                        center_scaled(0, 120, msg.lines[0], 1);
+                        gf_text_bigcen_zoom(0, 120, msg.lines[0], 1);
                     else {
-                        center_scaled(0, 105, msg.lines[0], 1);
-                        center_scaled(0, 135, msg.lines[1], 1);
+                        gf_text_bigcen_zoom(0, 105, msg.lines[0], 1);
+                        gf_text_bigcen_zoom(0, 135, msg.lines[1], 1);
                     }
                 } else {
                     if (msg.nlines == 1)
@@ -102,10 +102,10 @@ void HandleMessages(int draw)
         if (draw) {
             float f = msg.zoomtime * 2.0;
             if (msg.nlines == 1) {
-                center_scaled(0, 120, msg.lines[0], f);
+                gf_text_bigcen_zoom(0, 120, msg.lines[0], f);
             } else {
-                center_scaled(0, 120 - f * 15, msg.lines[0], f);
-                center_scaled(0, 120 + f * 15, msg.lines[1], f);
+                gf_text_bigcen_zoom(0, 120 - f * 15, msg.lines[0], f);
+                gf_text_bigcen_zoom(0, 120 + f * 15, msg.lines[1], f);
             }
         }
         if (!stereo_eye || !stereo) {

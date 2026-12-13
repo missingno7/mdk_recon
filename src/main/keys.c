@@ -12,8 +12,8 @@ extern int illegal_demo;
 extern char diagnostic_buffer[];
 void stopDemo(void);
 void SAVE_StopDemoPlayback(void);
-void writePacket(unsigned tag, const void *data);
-int readPacket(unsigned tag, void *data);
+void SAVE_WritePacket(unsigned tag, const void *data);
+int SAVE_ReadPacket(unsigned tag, void *data);
 
 #define PK_KEYS ('K' | ('E' << 8) | ('Y' << 16) | ('S' << 24))
 #define BIT(n) (1UL << ((n) & 31))
@@ -83,7 +83,7 @@ void wait_for_key_release(void)
     keys.values[KEY_BACK] = HIT(ESC) ? 1 : 0;
     while (key_bits->down[0] || key_bits->down[1] || key_bits->down[2] || (key_bits->down[3] & 0x7fffffff)) {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
         reset_keys();
         if (state == 0) {
             if (!(key_bits->down[0] & BIT(ESC)))
@@ -203,17 +203,17 @@ void update_keys(void)
         demo.data[3] = key_bits->pressed[2];
         demo.data[4] = key_bits->pressed[3];
         demo.data[0] = 1;
-        writePacket(PK_KEYS, demo.data);
+        SAVE_WritePacket(PK_KEYS, demo.data);
     }
     if (demo.playing) {
         if (key_bits->pressed[0] | key_bits->pressed[1] | key_bits->pressed[2] | key_bits->pressed[3]) {
             SAVE_StopDemoPlayback();
             stopDemo();
             memset(key_bits, 0, sizeof(*key_bits));
-            update_clock();
+            mouse_key_read();
             return;
         }
-        if (!readPacket(PK_KEYS, demo.data)) {
+        if (!SAVE_ReadPacket(PK_KEYS, demo.data)) {
             SAVE_StopDemoPlayback();
             memset(key_bits, 0, sizeof(*key_bits));
             illegal_demo = 1;

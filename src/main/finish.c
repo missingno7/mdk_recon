@@ -32,7 +32,7 @@ extern Surface *primary_surface;
 extern void *direct_sound, *direct_draw;
 extern void convert_scanline(unsigned short *, byte *, unsigned);
 
-extern void fade_out(int);
+extern void gfx_fadeout(int steps);
 
 typedef void (__cdecl *PaletteProc)(byte *, unsigned, unsigned);
 typedef void (__cdecl *FrameProc)(Surface *, unsigned, unsigned, int,
@@ -48,9 +48,9 @@ extern int __cdecl rmprepmovie(FILE *, int, int, int);
 extern int __cdecl rmstepmovie(void);
 extern void __cdecl rmendmovie(void);
 
-void load_finish(void);
-int play_finish(void);
-void close_finish(void);
+void finish_start_flic(void);
+int finish_run_flic(void);
+void finish_end_flic(void);
 void play_end_movie(void);
 
 static int finish_pending = 0;
@@ -137,35 +137,35 @@ void __cdecl free_movie(void *ptr)
     free(ptr);
 }
 
-void start_finish(int show_flic)
+void finish_init(int show_flic)
 {
     game_state = 8;
     finish_pending = 1;
     skip_flic = !show_flic;
 }
 
-void update_finish(void)
+void finish_action(void)
 {
     if (finish_pending) {
         finish_pending = 0;
         traversal_finit();
         if (!skip_flic)
-            load_finish();
+            finish_start_flic();
     }
-    if (skip_flic || play_finish()) {
+    if (skip_flic || finish_run_flic()) {
         if (!skip_flic)
-            close_finish();
+            finish_end_flic();
         play_end_movie();
         skip_flic = 1;
-        init_options(1);
+        options_init(1);
     }
 }
 
-void mode8_uninit(void)
+void finish_finit(void)
 {
     if (!skip_flic)
-        close_finish();
-    ResetLevel();
+        finish_end_flic();
+    memblock_reset_level();
 }
 
 /* Preserve the original source lines for the allocation diagnostics. */
@@ -262,21 +262,21 @@ void mode8_uninit(void)
 
 
 
-void load_finish(void)
+void finish_start_flic(void)
 {
     FILE *f;
     byte *data, *p;
     int remaining, n, progress;
     byte *sample;
 
-    f = OpenData("MISC\\FLIC\\MDKEND.FLC", "rb");
+    f = mdk_fopen_cd("MISC\\FLIC\\MDKEND.FLC", "rb");
     if (!f)
         return;
     memset(&finish_flic, 0, sizeof finish_flic);
     fseek(f, 0, SEEK_END);
     finish_flic.length = ftell(f);
     fseek(f, 0, SEEK_SET);
-    data = mem_alloc(finish_flic.length);
+    data = memblock_level(finish_flic.length);
     p = data;
     remaining = finish_flic.length;
     while (remaining > 0) {
@@ -287,30 +287,30 @@ void load_finish(void)
         p += n;
         remaining -= n;
         progress = (finish_flic.length - remaining) * 400.0f / finish_flic.length + 100;
-        fill_box(3, 100, 340, progress, 350);
-        outline_box(4, 100, 340, 500, 350);
+        gf_fillrect(3, 100, 340, progress, 350);
+        gf_rect(4, 100, 340, 500, 350);
         end_frame();
     }
     fclose(f);
-    bni_load("MISC\\FINISH.BNI");
-    get_resource("EXPLODE1", &sample);
-    end_sounds[EXPLODE] = snd_load("EXPLODE1", (Wave *)sample, 32767, 0);
-    get_resource("DROP", &sample);
-    end_sounds[DROP] = snd_load("DROP", (Wave *)sample, 32767, 0);
-    get_resource("FLYBY", &sample);
-    end_sounds[FLYBY] = snd_load("FLYBY", (Wave *)sample, 32767, 0);
-    get_resource("ENDEXP", &sample);
-    end_sounds[ENDEXP] = snd_load("", (Wave *)sample, 32767, 0);
-    get_resource("DOGSHIP", &sample);
-    end_sounds[DOGSHIP] = snd_load("DOGSHIP", (Wave *)sample, 32767, 1);
+    binfile_init_level("MISC\\FINISH.BNI");
+    binfile_get_raw("EXPLODE1", &sample);
+    end_sounds[EXPLODE] = SOUND_Load("EXPLODE1", (Wave *)sample, 32767, 0);
+    binfile_get_raw("DROP", &sample);
+    end_sounds[DROP] = SOUND_Load("DROP", (Wave *)sample, 32767, 0);
+    binfile_get_raw("FLYBY", &sample);
+    end_sounds[FLYBY] = SOUND_Load("FLYBY", (Wave *)sample, 32767, 0);
+    binfile_get_raw("ENDEXP", &sample);
+    end_sounds[ENDEXP] = SOUND_Load("", (Wave *)sample, 32767, 0);
+    binfile_get_raw("DOGSHIP", &sample);
+    end_sounds[DOGSHIP] = SOUND_Load("DOGSHIP", (Wave *)sample, 32767, 1);
 
     flic_frame = 0;
-    if (open_memory_movie(data, &finish_flic, 0) >= 0) {
-        finish_pixels = mem_alloc(600 * 360);
+    if (FLIC_OpenMem(data, &finish_flic, 0) >= 0) {
+        finish_pixels = memblock_level(600 * 360);
         memset(finish_pixels, 0, 600 * 360);
         finish_flic.pixels = finish_pixels;
         finish_flic.pitch = 600;
-        fade_out(4);
+        gfx_fadeout(4);
         start_frame();
         end_frame();
         fliclut = MemAllocMsg(768, "fliclut", SOURCE, __LINE__);
@@ -334,10 +334,10 @@ void flash_palette(byte *palette, float amount)
     write_palette(0, 256, rgb);
 }
 
-int play_finish(void)
+int finish_run_flic(void)
 {
     float amount;
-    if (!finish_pixels || movie_done(&finish_flic))
+    if (!finish_pixels || FLIC_IsDone(&finish_flic))
         return 1;
     if (flic_frame == 210) {
         read_palette(fliclut);
@@ -364,18 +364,18 @@ int play_finish(void)
         flash_palette(fliclut, amount);
     }
     if (flic_frame == 1)
-        sound_play_2d(end_sounds[DOGSHIP]);
+        SOUND_SpotEffectDup(end_sounds[DOGSHIP]);
     if (flic_frame == 186 || flic_frame == 196)
-        sound_play_2d(end_sounds[EXPLODE]);
+        SOUND_SpotEffectDup(end_sounds[EXPLODE]);
     if (flic_frame == 129)
-        sound_play_2d(end_sounds[DROP]);
+        SOUND_SpotEffectDup(end_sounds[DROP]);
     if (flic_frame == 133)
-        sound_play_2d(end_sounds[FLYBY]);
+        SOUND_SpotEffectDup(end_sounds[FLYBY]);
     if (flic_frame == 194)
-        sound_play_2d(end_sounds[ENDEXP]);
+        SOUND_SpotEffectDup(end_sounds[ENDEXP]);
     if (flic_frame == 188)
-        sound_stop(end_sounds[DOGSHIP]);
-    advance_movie(&finish_flic);
+        SOUND_StopOne(end_sounds[DOGSHIP]);
+    FLIC_NextFrame(&finish_flic);
     flic_frame++;
     showBitmap(finish_pixels);
     end_frame();
@@ -414,26 +414,26 @@ void finish_movie_only(void)
 
 
 
-void close_finish(void)
+void finish_end_flic(void)
 {
     if (finish_pixels) {
-        close_movie(&finish_flic);
-        reset_movie();
+        FLIC_Close(&finish_flic);
+        FLIC_FreeTempMemory();
         finish_pixels = NULL;
-        fade_out(4);
+        gfx_fadeout(4);
         if (fliclut)
             mem_free(fliclut, SOURCE, __LINE__);
         fliclut = NULL;
     }
-    close_archive();
-    ResetLevel();
+    binfile_finit();
+    memblock_reset_level();
 }
 
 /* UNRESOLVED: movie ABI bindings */
 void play_end_movie(void)
 {
     MSG msg;
-    FILE *file = OpenData("MISC\\FLIC\\MDKBZK.MVE", "rb");
+    FILE *file = mdk_fopen_cd("MISC\\FLIC\\MDKBZK.MVE", "rb");
     if (!file) {
         debug_error("Cannot open movie file");
         return;

@@ -28,7 +28,7 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
     /* This slot holds matnames on models and blit on sprites. */
     enemy->blit = (matdef *)matnames;
     enemy->nmats = nmats;
-    require_materials(nmats, matnames, &enemy->matlkup);
+    fix_mat_lookup_err(nmats, matnames, &enemy->matlkup);
 
     /* A single unnamed object has neither a count nor a pivot. */
     if (isoba) {
@@ -60,7 +60,7 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
         obptr += sizeof(int);
         obj->verts = (Point3D *)obptr;
         obptr += 3 * obj->nverts * sizeof(float);
-        vertices_bbox(&obj->bbox, obj->verts, obj->nverts);
+        MakeBBox(&obj->bbox, obj->verts, obj->nverts);
 
         obj->ntris = *(int *)obptr;
         obptr += sizeof(int);

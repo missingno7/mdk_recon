@@ -5,17 +5,17 @@
 #include "stats.h"
 #include "stream.h"
 
-void SOUND_SetVolume(s3d *, int);
+void SOUND_SetVolume(s3d *snd, int vol);
 #include "fall_3d.h"
 typedef struct ColourTree ColourTree;
 void COL_GeneratePaletteTree(ColourTree *, Colour *);
 void COL_GenerateTransparencyLUT(ColourTree *, Colour *, int, byte *);
 STREAMER *STREAMER_Free(STREAMER *, STREAMER *);
-void free_enemy_clone(badguy *);
+void free_enemy_clone(badguy *enemy);
 void HUD_FreeBitmaps(void);
 void explosion_textures_finit(void);
-void reset_traverse_sounds(void);
-void load_push_sound(void);
+void sound_free_base1(void);
+void options_init_fx(void);
 void expand_video_pixels(unsigned short *, byte *, unsigned);
 
 extern ColourTree bones_palette_tree;
@@ -38,10 +38,10 @@ extern int stereo_offset;
 void FALL3D_Init(void);
 int FALL3D_Action(void);
 void FALL3D_RenderAliens(void);
-alien_data *FALL3D_HandleMissile(alien_data *);
-alien_data *FALL3D_HandlePickup(alien_data *);
-alien_data *FALL3D_HandleRadar(alien_data *);
-alien_data *FALL3D_HandlePlayer(alien_data *);
+alien_data *FALL3D_HandleMissile(alien_data *me);
+alien_data *FALL3D_HandlePickup(alien_data *me);
+alien_data *FALL3D_HandleRadar(alien_data *me);
+alien_data *FALL3D_HandlePlayer(alien_data *me);
 void FALL3D_RenderLandscape(void);
 
 /* PS1 fall3d, with PC floating point fields confirmed by the x87 accesses. */
@@ -99,19 +99,19 @@ void setup_material_textures(int);
 void explosion_textures_init(void);
 void read_pickup_anims(void);
 matdef *CHUNK_FindBitmap(char *, byte **, int *);
-void get_resource_pixels(char *, byte **);
-void get_resource_data(char *, byte **);
+void binfile_get_abb(char *, byte **);
+void binfile_get_file(char *, byte **);
 void FALL3D_SetupRadarModel(void);
-void HUD_ReadBitmaps(char **);
-void load_traverse_sounds(char *);
-void timer_reset(Timing *);
+void HUD_ReadBitmaps(char **names);
+void sound_load_base1_level(char *name);
+void zap_framerate(Timing *);
 void FALL3D_GenerateLUTs(byte *);
-void DRAW_SetSortType(int);
+void DRAW_SetSortType(int type);
 void set_stereo_distance(int);
 
 void FALL3D_StartWind(void)
 {
-    fall.windsound = sound_play_2d_ex(fall.sounds.windloop, 0);
+    fall.windsound = SOUND_SpotEffectOne(fall.sounds.windloop, 0);
     SOUND_SetVolume(fall.windsound, 0);
 }
 
@@ -122,7 +122,7 @@ void FALL3D_CityGrindVolume(void)
     int volume;
 
     if (!fall.citygrindsound)
-        fall.citygrindsound = sound_play_2d_ex(fall.sounds.citygrind, 0);
+        fall.citygrindsound = SOUND_SpotEffectOne(fall.sounds.citygrind, 0);
 
     speed = fall.time;
     if (speed < 30.0)
@@ -139,7 +139,7 @@ void FALL3D_Init(void)
     byte *data;
     int i, flags, index;
 
-    ResetLevel();
+    memblock_reset_level();
     FlushMessageQueue();
     memset(&fall, 0, sizeof(fall));
     memset(enemies, 0, sizeof(enemies));
@@ -155,11 +155,11 @@ void FALL3D_Init(void)
     STREAMER_InitStreamers();
     setup_material_textures(0);
     sprintf(name, "FALL3D\\FALL3D_%d.MTI", level_index + 1);
-    load_material_file(name, (Allocate)mem_alloc);
-    bni_load("FALL3D\\FALL3D.BNI");
+    load_mats_level_mem(name, (Allocate)memblock_level);
+    binfile_init_level("FALL3D\\FALL3D.BNI");
     read_pickup_anims();
     sprintf(name, "FALLP%d", level_index + 1);
-    get_resource(name, &fall.lut);
+    binfile_get_raw(name, &fall.lut);
     sprintf(name, "LEVEL%d", level_index + 1);
     CHUNK_FindBitmap(name, &fall.bg, fall.introsize[2]);
     sprintf(name, "POD%d", level_index + 1);
@@ -169,30 +169,30 @@ void FALL3D_Init(void)
     set_palette(fall.lut, 3);
     setup_material_textures(3);
     explosion_textures_init();
-    get_resource("SPACEPAL", &fall.introlut);
-    get_resource_image("SPACE", &fall.introsize[2][0], &fall.introsize[2][1],
+    binfile_get_raw("SPACEPAL", &fall.introlut);
+    binfile_get_bmsz("SPACE", &fall.introsize[2][0], &fall.introsize[2][1],
                        &fall.introsize[2][2], &fall.introgfx[2]);
-    get_resource_image("MOON", &fall.introsize[1][0], &fall.introsize[1][1],
+    binfile_get_bmsz("MOON", &fall.introsize[1][0], &fall.introsize[1][1],
                        &fall.introsize[1][2], &fall.introgfx[1]);
-    get_resource_image("EARTH", &fall.introsize[0][0], &fall.introsize[0][1],
+    binfile_get_bmsz("EARTH", &fall.introsize[0][0], &fall.introsize[0][1],
                        &fall.introsize[0][2], &fall.introgfx[0]);
     fall.introlut[0] = fall.introlut[1] = fall.introlut[2] = 0;
     for (i = 0; i < 8; i++) {
         sprintf(name, "L%d_C000%d", level_index + 1, i + 1);
         CHUNK_FindBitmap(name, &fall.citygfx[i], fall.citysize);
     }
-    get_resource_image("PICK", &fall.picksize[0], &fall.picksize[1], &fall.picksize[2], &fall.pickgfx);
-    get_resource_image("FLARE1", &fall.flaresize[0][0], &fall.flaresize[0][1],
+    binfile_get_bmsz("PICK", &fall.picksize[0], &fall.picksize[1], &fall.picksize[2], &fall.pickgfx);
+    binfile_get_bmsz("FLARE1", &fall.flaresize[0][0], &fall.flaresize[0][1],
                        &fall.flaresize[0][2], &fall.flaregfx[0]);
-    get_resource_image("FLARE2", &fall.flaresize[1][0], &fall.flaresize[1][1],
+    binfile_get_bmsz("FLARE2", &fall.flaresize[1][0], &fall.flaresize[1][1],
                        &fall.flaresize[1][2], &fall.flaregfx[1]);
-    get_resource_image("FLARE3", &fall.flaresize[2][0], &fall.flaresize[2][1],
+    binfile_get_bmsz("FLARE3", &fall.flaresize[2][0], &fall.flaresize[2][1],
                        &fall.flaresize[2][2], &fall.flaregfx[2]);
-    get_resource_image("FLARE4", &fall.flaresize[3][0], &fall.flaresize[3][1],
+    binfile_get_bmsz("FLARE4", &fall.flaresize[3][0], &fall.flaresize[3][1],
                        &fall.flaresize[3][2], &fall.flaregfx[3]);
-    get_resource_pixels("BANG", &fall.base_bang);
+    binfile_get_abb("BANG", &fall.base_bang);
     for (i = 0; oba_names[i]; ++i) {
-        get_resource(oba_names[i], &data);
+        binfile_get_raw(oba_names[i], &data);
         strcpy(enemies[named_parts[i] & 127].ename, oba_names[i]);
         index = named_parts[i] & 127;
         flags = named_parts[i] >> 7;
@@ -201,34 +201,34 @@ void FALL3D_Init(void)
     }
     FALL3D_SetupRadarModel();
     HUD_ReadBitmaps(hud_bitmap_names);
-    load_traverse_sounds("FALL3D\\FALL3D.SNI");
-    fall.sounds.windloop = sound_find("WINDLOOP");
-    fall.sounds.citygrind = sound_find("C_GRIND");
-    fall.sounds.bones = sound_find("BONES");
-    fall.sounds.explode[0] = sound_find("EXPLODE1");
-    fall.sounds.explode[1] = sound_find("EXPLODE2");
-    fall.sounds.radar[0] = sound_find("R_START");
-    fall.sounds.radar[1] = sound_find("R_MOVE");
-    fall.sounds.missile[0] = sound_find("M_PASS");
-    fall.sounds.missile[1] = sound_find("M_LNCH");
-    fall.sounds.pickups[0] = sound_find("P_CHUTE");
-    fall.sounds.pickups[1] = sound_find("P_COLL");
-    fall.sounds.pickups[2] = sound_find("P_FALL");
+    sound_load_base1_level("FALL3D\\FALL3D.SNI");
+    fall.sounds.windloop = SOUND_Lookup("WINDLOOP");
+    fall.sounds.citygrind = SOUND_Lookup("C_GRIND");
+    fall.sounds.bones = SOUND_Lookup("BONES");
+    fall.sounds.explode[0] = SOUND_Lookup("EXPLODE1");
+    fall.sounds.explode[1] = SOUND_Lookup("EXPLODE2");
+    fall.sounds.radar[0] = SOUND_Lookup("R_START");
+    fall.sounds.radar[1] = SOUND_Lookup("R_MOVE");
+    fall.sounds.missile[0] = SOUND_Lookup("M_PASS");
+    fall.sounds.missile[1] = SOUND_Lookup("M_LNCH");
+    fall.sounds.pickups[0] = SOUND_Lookup("P_CHUTE");
+    fall.sounds.pickups[1] = SOUND_Lookup("P_COLL");
+    fall.sounds.pickups[2] = SOUND_Lookup("P_FALL");
     for (i = 0; i < 7; i++) {
         sprintf(name, "K_HIT%d", i + 1);
-        fall.sounds.kurt[i] = sound_find(name);
+        fall.sounds.kurt[i] = SOUND_Lookup(name);
     }
-    fall.sounds.kurt[7] = sound_find("K_FINISH");
-    fall.sounds.kurt[8] = sound_find("K_COLL1");
-    fall.sounds.kurt[9] = sound_find("K_COLL2");
-    fall.sounds.kurt[10] = sound_find("K_SEEN");
+    fall.sounds.kurt[7] = SOUND_Lookup("K_FINISH");
+    fall.sounds.kurt[8] = SOUND_Lookup("K_COLL1");
+    fall.sounds.kurt[9] = SOUND_Lookup("K_COLL2");
+    fall.sounds.kurt[10] = SOUND_Lookup("K_SEEN");
     fall.windsound = fall.citygrindsound = NULL;
-    get_resource("KURTANIM", (byte **)&fall.fly_anim);
-    get_resource("KURT_HIT", (byte **)&fall.hit_anim);
-    get_resource("BONESANM", (byte **)&fall.bones_anim);
+    binfile_get_raw("KURTANIM", (byte **)&fall.fly_anim);
+    binfile_get_raw("KURT_HIT", (byte **)&fall.hit_anim);
+    binfile_get_raw("BONESANM", (byte **)&fall.bones_anim);
     sprintf(name, "FALLPU_%d", level_index + 1);
     fall.poweruplist = NULL;
-    get_resource(name, (byte **)&fall.poweruplist);
+    binfile_get_raw(name, (byte **)&fall.poweruplist);
     if (!fall.poweruplist)
         debug_error("freefall powerup list not found");
     else
@@ -238,12 +238,12 @@ void FALL3D_Init(void)
     fall.time = 0;
     for (i = 0; i < 16; i++) {
         sprintf(name, "ZOOM%4.4d", i);
-        get_resource_data(name, &fall.clouds[i]);
+        binfile_get_file(name, &fall.clouds[i]);
     }
     fall.cloudframe = 0;
     game_state = 2;
-    timer_reset(&g_timing);
-    light_luts = mem_alloc(53 * 256);
+    zap_framerate(&g_timing);
+    light_luts = memblock_level(53 * 256);
     FALL3D_GenerateLUTs(fall.introlut);
     fall.introtime = 150;
     VIEW.width = VIEW.defwidth = 2.4f;
@@ -252,7 +252,7 @@ void FALL3D_Init(void)
     VIEW.topleft[0] = VIEW.topleft[1] = 0;
     VIEW.centre[0] = VIEW.size[0] / 2;
     VIEW.centre[1] = VIEW.size[1] / 2;
-    set_projection(0);
+    xform_set_scr(0);
     FALL3D_StartWind();
     switch (skill) {
     case 0:
@@ -391,16 +391,16 @@ void FALL3D_UnInit(void)
 
     HUD_FreeBitmaps();
     explosion_textures_finit();
-    release_materials();
-    close_archive();
+    free_mats();
+    binfile_finit();
     for (i = 0; i < 80; ++i) {
         if (enemies[i].ename[0])
             free_enemy(&enemies[i]);
     }
     SOUND_Silence();
-    SOUND_FreeAll();
-    reset_traverse_sounds();
-    load_push_sound();
+    SOUND_UnLoadAll();
+    sound_free_base1();
+    options_init_fx();
     while (fall.bones)
         fall.bones = FALL3D_LoseAlien(fall.bones);
     if (fall.kurt) {
@@ -412,7 +412,7 @@ void FALL3D_UnInit(void)
     }
     clearVideo();
     resetPalette();
-    ResetLevel();
+    memblock_reset_level();
 }
 
 static int fall_round(float);
@@ -564,7 +564,7 @@ void restore_stereo_camera(void);
 void set_eye(int);
 void FALL3D_CreateCamera(Point3D *);
 void animate_alien(alien_data *);
-badguy *model_instance_create(badguy *);
+badguy *make_enemy_clone(badguy *enemy);
 #define FALL_ANIM_RATE(me) (*(float *)((me)->transform + 0x60))
 
 static void FALL3D_Intro(void)
@@ -611,7 +611,7 @@ static void FALL3D_Intro(void)
         if (fall.introtime < 90) {
             if (!fall.kurt) {
                 fall.kurt = FALL3D_GetAlien(NULL);
-                fall.kurt->model = model_instance_create(&enemies[1]);
+                fall.kurt->model = make_enemy_clone(&enemies[1]);
                 FALL_KIND_FIELD(fall.kurt) = FALL_PLAYER;
                 FALL_ACTIVE(fall.kurt) = 1;
                 FALL_YAW(fall.kurt) = 90;
@@ -656,7 +656,7 @@ static void FALL3D_Intro(void)
         FALL_POS(fall.kurt).z = 5270;
         if (fall.lastfreefall) {
             fall.bones = FALL3D_GetAlien(fall.kurt);
-            fall.bones->model = model_instance_create(&enemies[5]);
+            fall.bones->model = make_enemy_clone(&enemies[5]);
             FALL_KIND_FIELD(fall.bones) = FALL_BONES;
             FALL_ACTIVE(fall.bones) = 1;
             FALL_YAW(fall.bones) = 90;
@@ -679,7 +679,7 @@ static void FALL3D_Intro(void)
 void FALL3D_HandleAliens(void);
 void FALL3D_RenderFrame(int);
 alien_data *FALL3D_CreateMissile(void);
-alien_data *FALL3D_CreatePickup(char *);
+alien_data *FALL3D_CreatePickup(char *name);
 alien_data *FALL3D_CreateRadar(void);
 /* UNRESOLVED: shape */
 int FALL3D_Action(void)
@@ -799,7 +799,7 @@ int FALL3D_Action(void)
     return fall.time > 33.0;
 }
 
-void HandleMessages(int);
+void HandleMessages(int draw);
 void draw_hud(void);
 void draw_pickups(void);
 
@@ -814,7 +814,7 @@ void FALL3D_RenderFrame(int skull)
     draw_hud();
     draw_pickups();
     if (skull > 0) {
-        get_resource_image("SKULL", &blit.image_width, &blit.image_height, &size, &blit.image);
+        binfile_get_bmsz("SKULL", &blit.image_width, &blit.image_height, &size, &blit.image);
         blit.width = skull;
         blit.height = skull;
         blit.x = 300;
@@ -927,7 +927,7 @@ void FALL3D_RenderAliens(void)
             matmult(viewMatrix, FALL_MAT(me), (float *)&me->saveId);
             saved_materials = materials.active_textures;
             materials.active_textures = it->model->matlkup;
-            model_draw_parts(it->model->objlist, it->model->numobjs,
+            DRAW_objects(it->model->objlist, it->model->numobjs,
                              (float *)&me->saveId, (unsigned long)me->standface);
             materials.active_textures = saved_materials;
             break;
@@ -954,8 +954,8 @@ void FALL3D_RenderAliens(void)
     end_scene();
 }
 
-alien_data *FALL3D_HandleExplosion(alien_data *);
-alien_data *FALL3D_HandleBones(alien_data *);
+alien_data *FALL3D_HandleExplosion(alien_data *me);
+alien_data *FALL3D_HandleBones(alien_data *me);
 
 void FALL3D_HandleAliens(void)
 {
@@ -1031,12 +1031,12 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
                 fall.kurt->flags |= 8;
             }
         }
-        sound_play_2d_ex(fall.sounds.explode[rand() & 1], 1);
-        sound_play_2d_ex(fall.sounds.kurt[rndint(7)], 0);
+        SOUND_SpotEffectOne(fall.sounds.explode[rand() & 1], 1);
+        SOUND_SpotEffectOne(fall.sounds.kurt[rndint(7)], 0);
         FALL_KIND_FIELD(me) = FALL_EXPLOSION;
         FALL_ACTIVE(me) = 1;
         free_enemy_clone(me->model);
-        me->model = model_instance_create(&enemies[24]);
+        me->model = make_enemy_clone(&enemies[24]);
         FALL_POS(me) = FALL_POS(fall.kurt);
         FALL_YAW(me) = rand() * 360.0 / 32768.0;
         me->vpnz = 90;
@@ -1065,7 +1065,7 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
             --FALL_TRAIL_LENGTH(me);
         v.z = FALL_POS(fall.kurt).z - FALL_POS(me).z;
         if (v.z <= -5.0) {
-            sound_play_2d(fall.sounds.missile[0]);
+            SOUND_SpotEffectDup(fall.sounds.missile[0]);
             FALL_COUNTDOWN(me) = -1;
         } else {
             v.z *= 0.0044444444444444444; /* 1 / 225 */
@@ -1151,7 +1151,7 @@ alien_data *FALL3D_CreateMissile(void)
     alien_data *me = FALL3D_GetAlien(fall.kurt);
     float ang;
 
-    me->model = model_instance_create(&enemies[3]);
+    me->model = make_enemy_clone(&enemies[3]);
     FALL_KIND_FIELD(me) = FALL_MISSILE;
     FALL_ACTIVE(me) = 1;
     FALL_SCALE(me) = 1.0f;
@@ -1171,7 +1171,7 @@ alien_data *FALL3D_CreateMissile(void)
         STREAMER_Init((STREAMER *)me->arena, me, 32);
         STREAMER_AddSection((STREAMER *)me->arena, NULL, 0);
     }
-    sound_play_2d(fall.sounds.missile[1]);
+    SOUND_SpotEffectDup(fall.sounds.missile[1]);
     me->cmdptr = NULL;
     return me;
 }
@@ -1193,8 +1193,8 @@ alien_data *FALL3D_HandleExplosion(alien_data *me)
     return me->next;
 }
 
-void make_xform_deg_xz(float, float, float, float, float, float *);
-void GiveDampPowerupS(char *);
+void make_xform_deg_xz(float angx, float angz, float tx, float ty, float tz, float *mat);
+void GiveDampPowerupS(char *ptype);
 
 alien_data *FALL3D_HandlePickup(alien_data *me)
 {
@@ -1213,8 +1213,8 @@ alien_data *FALL3D_HandlePickup(alien_data *me)
     if (FALL_COUNTDOWN(me) <= 0) {
         FALL_COUNTDOWN(me) = 0;
         if (!me->script) {
-            me->script = model_instance_create(&enemies[4]);
-            sound_play_2d(fall.sounds.pickups[0]);
+            me->script = make_enemy_clone(&enemies[4]);
+            SOUND_SpotEffectDup(fall.sounds.pickups[0]);
         }
         if (FALL_VEL(me).z < -50.0) {
             FALL_VEL(me).z += g_timing.g_frame_dt * (200.0 / 3.0);
@@ -1224,8 +1224,8 @@ alien_data *FALL3D_HandlePickup(alien_data *me)
         if (FALL_POS(me).z > VIEW.vrp.z)
             return FALL3D_LoseAlien(me);
         if (hit_vec_bbox_2(&FALL_PREVIOUS_POS(me), &FALL_POS(me), &FALL_HITBOX(fall.kurt), &tpos, 0)) {
-            sound_play_2d(fall.sounds.pickups[1]);
-            sound_play_2d_ex(fall.sounds.kurt[8 + rndint(2)], 0);
+            SOUND_SpotEffectDup(fall.sounds.pickups[1]);
+            SOUND_SpotEffectOne(fall.sounds.kurt[8 + rndint(2)], 0);
             GiveDampPowerupS(me->context);
             return FALL3D_LoseAlien(me);
         }
@@ -1233,7 +1233,7 @@ alien_data *FALL3D_HandlePickup(alien_data *me)
     return me->next;
 }
 
-int find_named_enemy(char *);
+int find_named_enemy(char *name);
 
 alien_data *FALL3D_CreatePickup(char *name)
 {
@@ -1244,7 +1244,7 @@ alien_data *FALL3D_CreatePickup(char *name)
         debug_error("Cannot find pickup model in fall3d");
         index = 1;
     }
-    me->model = model_instance_create(&enemies[index]);
+    me->model = make_enemy_clone(&enemies[index]);
     FALL_KIND_FIELD(me) = FALL_PICKUP;
     FALL_ACTIVE(me) = 1;
     FALL_SCALE(me) = 1.0f;
@@ -1258,7 +1258,7 @@ alien_data *FALL3D_CreatePickup(char *name)
     FALL_MAT(me)[0] = FALL_MAT(me)[5] = FALL_MAT(me)[10] = 1.0f;
     FALL_COUNTDOWN(me) = (rand() & 63) + 30;
     me->context = name;
-    sound_play_2d(fall.sounds.pickups[2]);
+    SOUND_SpotEffectDup(fall.sounds.pickups[2]);
     return me;
 }
 
@@ -1339,7 +1339,7 @@ alien_data *FALL3D_HandleRadar(alien_data *me)
         if ((fabs(FALL_HISTORY(me).x - FALL_RADAR_POINT(me).x) < 50.0 / 17 &&
              fabs(FALL_HISTORY(me).y - FALL_RADAR_POINT(me).y) < 50.0 / 17) ||
             FALL_COUNTDOWN(me) > 30) {
-            sound_play_2d_ex(fall.sounds.radar[1], 1);
+            SOUND_SpotEffectOne(fall.sounds.radar[1], 1);
             FALL_COUNTDOWN(me) = 0;
             FALL_HISTORY(me) = FALL_RADAR_POINT(me);
             FALL3D_GetRadarTarget(me);
@@ -1356,7 +1356,7 @@ alien_data *FALL3D_HandleRadar(alien_data *me)
             fall.fadetarget -= 0.5;
             if (fall.fadetarget < 0.75)
                 fall.fadetarget = 0.75f;
-            sound_play_2d_ex(fall.sounds.kurt[10], 0);
+            SOUND_SpotEffectOne(fall.sounds.kurt[10], 0);
         }
 
     }
@@ -2188,7 +2188,7 @@ alien_data *FALL3D_CreateRadar(void)
 {
     alien_data *me = FALL3D_GetAlien(fall.kurt);
 
-    me->model = model_instance_create(&fall_radar_model);
+    me->model = make_enemy_clone(&fall_radar_model);
     FALL_KIND_FIELD(me) = FALL_RADAR;
     FALL_ACTIVE(me) = 1;
     FALL_SCALE(me) = 1.0f;
@@ -2197,7 +2197,7 @@ alien_data *FALL3D_CreateRadar(void)
         FALL_POS(me).y = FALL_HISTORY(me).z = FALL_POS(me).z;
     memset(FALL_MAT(me), 0, 12 * sizeof(float));
     FALL_MAT(me)[0] = FALL_MAT(me)[5] = FALL_MAT(me)[10] = 1.0f;
-    sound_play_2d_ex(fall.sounds.radar[0], 0);
+    SOUND_SpotEffectOne(fall.sounds.radar[0], 0);
     FALL3D_GetRadarTarget(me);
     FALL_RADAR_DEPTH(me) = 0;
     return me;
@@ -2207,8 +2207,8 @@ extern float last_fall_time;
 extern struct FallControl { float x, max_x, y, max_y; } fall_control;
 void control_freefall(alien_data *);
 void DAMP_PickupControls(void);
-void DAMP_AddToInertia(float *, float, float);
-void DAMP_LoseInertia(float *, float);
+void DAMP_AddToInertia(float *velocity, float acceleration, float limit);
+void DAMP_LoseInertia(float *velocity, float friction);
 
 alien_data *FALL3D_HandlePlayer(alien_data *me)
 {
@@ -2226,7 +2226,7 @@ alien_data *FALL3D_HandlePlayer(alien_data *me)
     DAMP_PickupControls();
     if (fall.time > 30.0) {
         if (last_fall_time < 30.0)
-            sound_play_2d_ex(fall.sounds.kurt[7], 1);
+            SOUND_SpotEffectOne(fall.sounds.kurt[7], 1);
         FALL_VEL(me).x = (FALL_VEL(me).x - 2.0 * FALL_POS(me).x) * 0.5;
         FALL_VEL(me).y = (FALL_VEL(me).y - 2.0 * FALL_POS(me).y) * 0.5;
     } else {
@@ -2273,7 +2273,7 @@ alien_data *FALL3D_HandleBones(alien_data *me)
     animate_alien(me);
     FALL_POS(me).z += g_timing.g_frame_dt * (-2000.0 / 27.0);
     if (FALL_POS(me).z < FALL_POS(fall.kurt).z && !fall.bonessound) {
-        sound_play_2d_ex(fall.sounds.bones, 1);
+        SOUND_SpotEffectOne(fall.sounds.bones, 1);
         fall.bonessound = 1;
     }
     make_xform_deg_xyzs(FALL_BANK(me), me->vpnz, FALL_YAW(me), FALL_SCALE(me),

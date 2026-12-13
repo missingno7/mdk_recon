@@ -323,7 +323,7 @@ void mem_free(void *data, char *file, unsigned short line)
     free(p);
 }
 
-void FreeLevel(void *data, char *file, unsigned short line)
+void LevelFree(void *data, char *file, unsigned short line)
 {
     mem_free(data, file, line);
 }

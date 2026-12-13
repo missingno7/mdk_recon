@@ -3,7 +3,7 @@
 #include "gfx_rle.h"
 #include "materials.h"
 #include "drawtri.h"
-#include "mac_names.h"
+
 enum { RUN_REPEAT = 0x80, RUN_LINE_END = 0xfe, RUN_END = 0xff };
 
 #pragma pack(1)

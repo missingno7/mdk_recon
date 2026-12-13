@@ -12,7 +12,7 @@ char cd_volume[32];
 int cd_drive;
 
 void find_cd_drive(void);
-int prompt_for_cd(void);
+int cd_dialog(void);
 
 /* UNRESOLVED: boundary needs review */
 int check_cd(void)
@@ -23,14 +23,14 @@ int check_cd(void)
         memset(cd_volume, 0, sizeof cd_volume);
         find_cd_drive();
         if (!cd_drive) {
-            ShowError(resource_find("CD_NONE"));
+            show_error(gf_text_find("CD_NONE"));
             return 0;
         }
         if (strmatchul(cd_volume, "MDK"))
             return 1;
         if (quit)
             return 0;
-        if (!prompt_for_cd())
+        if (!cd_dialog())
             quit = 1;
         clearVideo();
     }
@@ -61,7 +61,7 @@ void find_cd_drive(void)
                              &serial, &max_component, &flags, NULL, 0);
 }
 
-int prompt_for_cd(void)
+int cd_dialog(void)
 {
     int quit = 0;
     char mess[80], *format;
@@ -70,23 +70,23 @@ int prompt_for_cd(void)
         return 0;
     for (;;) {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
         blink_counter += g_timing.g_frame_ticks;
         frame_count++;
         frame_hook();
-        if (up_pressed() || down_pressed())
+        if (options_up() || options_down())
             quit = !quit;
         if (accept_key)
             return !quit;
-        if (escape_key || accept_pressed())
+        if (escape_key || options_click())
             return 0;
         start_frame();
-        gf_text_bigcen(0, 31, resource_find("CD_M1"));
-        format = resource_find("CD_M2");
+        gf_text_bigcen(0, 31, gf_text_find("CD_M1"));
+        format = gf_text_find("CD_M2");
         sprintf(mess, format, cd_drive);
         gf_text_bigcen(0, 67, mess);
-        draw_menu_text(!quit, 130, resource_find("CD_OK"));
-        draw_menu_text(quit, 155, resource_find("CD_QUIT"));
+        options_text_bigcen(!quit, 130, gf_text_find("CD_OK"));
+        options_text_bigcen(quit, 155, gf_text_find("CD_QUIT"));
         end_frame();
         timer_frame();
     }

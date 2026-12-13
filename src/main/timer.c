@@ -3,20 +3,20 @@
 #include <string.h>
 
 /* Mac spellings with the established PC linkage names. */
-#define zap_framerate timer_reset
+
 #define TIMER_update_framerate timer_frame
-#define TIMER_do_framerate timer_update
+
 #define TIMER_fillout_framerate timer_compute
 #define TIMER_wait_frame finish_frame
-#define TIMER_GetTimer profile_counter
+
 
 #include "mdktime.h"
 #include "mdkstate.h"
 extern unsigned processor_flags;
 extern unsigned short palette_remap[];
 
-int readPacket(unsigned, void *);
-void writePacket(unsigned, const void *);
+int SAVE_ReadPacket(unsigned, void *);
+void SAVE_WritePacket(unsigned, const void *);
 void debug_error(const char *);
 unsigned time_ms(void);
 void lockFrame(unsigned short **, int *);
@@ -63,7 +63,7 @@ void TIMER_update_framerate(void)
     if (demo.playing) {
         TIMER_do_framerate(&playback);
         drawscreen = 1;
-        if (!readPacket(RATE, &g_timing.frame.rate)) {
+        if (!SAVE_ReadPacket(RATE, &g_timing.frame.rate)) {
             sprintf(message, "FATAL - cannot find framerate");
             debug_error(message);
             memcpy(&g_timing, &playback, sizeof(FrameTimer));
@@ -89,7 +89,7 @@ void TIMER_update_framerate(void)
         drawscreen = 1;
         TIMER_do_framerate(&g_timing);
         if (demo.recording)
-            writePacket(RATE, &g_timing.frame.rate);
+            SAVE_WritePacket(RATE, &g_timing.frame.rate);
     }
 }
 

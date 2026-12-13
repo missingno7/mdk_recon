@@ -2,8 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 
-extern void max_573aa8(float);
-extern void GenerateMessage(char *, int, float);
+extern void DAMP_ShakeScreen(float amount);
+extern void GenerateMessage(char *messid, int messagetype, float time);
 
 extern int drawscreen, camera_noroll, alert_level;
 
@@ -13,7 +13,7 @@ extern int drawscreen, camera_noroll, alert_level;
 
 extern int loading, loading_extra;
 extern char *loading_label, *travname;
-extern void loading_progress(int, int);
+extern void loading_update_one(int current, int total);
 
 extern void CopyProgress(long, long);
 
@@ -32,7 +32,7 @@ void MDK_UpdateGameTimer(void)
         town_ticks -= g_timing.g_frame_dt_ticks;
         if (town_ticks <= 0.0) {
             town_ticks = 0;
-            max_573aa8(5.0f);
+            DAMP_ShakeScreen(5.0f);
             if (damp_varflags & 0x80000000UL) {
                 sprintf(message, "OOT_L%dA", level_index + 1);
                 damp_varflags |= 0x20000000UL;
@@ -79,53 +79,53 @@ void MDK_SetupLevel(int level)
     loading = 1;
     loading_label = "LOAD_CPY";
     loading_extra = 0;
-    loading_progress(0, total);
+    loading_update_one(0, total);
     done = 0;
     if (hduse != 1 && hduse != 6) {
         sprintf(path, "%s\\LEVEL%d\\LEVEL%dO.MTO", travname, number, number);
-        CacheNamedData(path, "TLEVEL.MTO", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_levelx(path, "TLEVEL.MTO", CopyProgress);
+        loading_update_one(++done, total);
 
         sprintf(path, "%s\\LEVEL%d\\LEVEL%dO.SNI", travname, number, number);
-        CacheNamedData(path, "TLEVEL.SNO", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_levelx(path, "TLEVEL.SNO", CopyProgress);
+        loading_update_one(++done, total);
     }
     if (hduse == 4 || hduse == 5) {
         sprintf(path, "%s\\LEVEL%d\\LEVEL%dS.MTI", travname, number, number);
-        CacheNamedData(path, "TLEVEL.MTI", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_levelx(path, "TLEVEL.MTI", CopyProgress);
+        loading_update_one(++done, total);
 
         sprintf(path, "%s\\LEVEL%d\\LEVEL%d.CMI", travname, number, number);
-        CacheNamedData(path, "TLEVEL.CMI", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_levelx(path, "TLEVEL.CMI", CopyProgress);
+        loading_update_one(++done, total);
 
         sprintf(path, "%s\\LEVEL%d\\LEVEL%d.DTI", travname, number, number);
-        CacheNamedData(path, "TLEVEL.DTI", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_levelx(path, "TLEVEL.DTI", CopyProgress);
+        loading_update_one(++done, total);
 
         sprintf(path, "%s\\LEVEL%d\\LEVEL%dS.SNI", travname, number, number);
-        CacheNamedData(path, "TLEVEL.SNI", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_levelx(path, "TLEVEL.SNI", CopyProgress);
+        loading_update_one(++done, total);
 
         if (level_index < 5) {
             sprintf(path, "FALL3D\\FALL3D_%d.MTI", level_index + 1);
-            CacheData(path, CopyProgress);
-            loading_progress(++done, total);
-            CacheData("FALL3D\\FALL3D.SNI", CopyProgress);
-            loading_progress(++done, total);
-            CacheData("FALL3D\\FALL3D.BNI", CopyProgress);
-            loading_progress(++done, total);
+            verify_copy_level(path, CopyProgress);
+            loading_update_one(++done, total);
+            verify_copy_level("FALL3D\\FALL3D.SNI", CopyProgress);
+            loading_update_one(++done, total);
+            verify_copy_level("FALL3D\\FALL3D.BNI", CopyProgress);
+            loading_update_one(++done, total);
         }
         sprintf(path, "%s\\TRAVERSE.SNI", travname);
-        CacheData(path, CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_level(path, CopyProgress);
+        loading_update_one(++done, total);
         sprintf(path, "%s\\TRAVSPRT.BNI", travname);
-        CacheData(path, CopyProgress);
-        loading_progress(++done, total);
-        CacheData("STREAM\\STREAM.BNI", CopyProgress);
-        loading_progress(++done, total);
-        CacheData("STREAM\\STREAM.MTI", CopyProgress);
-        loading_progress(++done, total);
+        verify_copy_level(path, CopyProgress);
+        loading_update_one(++done, total);
+        verify_copy_level("STREAM\\STREAM.BNI", CopyProgress);
+        loading_update_one(++done, total);
+        verify_copy_level("STREAM\\STREAM.MTI", CopyProgress);
+        loading_update_one(++done, total);
     }
     loading = 0;
 }

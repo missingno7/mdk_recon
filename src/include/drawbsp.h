@@ -16,20 +16,20 @@ extern TexUV null_uv;
 void draw_damp(BspObject *);
 void draw_alien(BspObject *);
 
-void model_draw_triangle(Point3D2D *, Point3D2D *, Point3D2D *,
+void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
-void draw_line_3d(Point3D2D *, Point3D2D *, int);
-void DRAW_SetSortType(int);
+void draw_line_3d(Point3D2D *a, Point3D2D *b, int color);
+void DRAW_SetSortType(int type);
 void DRAW_ClearPolyList(void);
 void DRAW_PushVertexSpaceState(void);
 void DRAW_CreateDummyPolyInList(BspObject *);
 void DRAW_SortAndDrawPolyList(void);
 void DRAW_PopVertexSpaceState(void);
-void ENDLEV_PlacePolys(BspNode *);
+void ENDLEV_PlacePolys(BspNode *node);
 void BSP_PlaceObjects(BspNode *, int, BspObject *);
 void BSP_PutObjectAtNode(BspObject *, void **, int);
-void bsp_set_vis(int, int, int, Triangle *);
-void run_hit_script(int, arena_struct *, int);
+void bsp_set_vis(int no, int onoff, int ntris, Triangle *tris);
+void run_state(int offset, arena_struct *arena, int type);
 chunk *CHUNK_CreateTriangle(chunk *, Point3D *, Point3D *, Point3D *,
                             int, Point3D *, float, TexUV *, TexUV *, TexUV *, matdef **);
 

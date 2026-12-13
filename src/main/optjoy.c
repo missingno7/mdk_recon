@@ -15,55 +15,55 @@ void update_joystick(void);
 void test_joy(void)
 {
     int x, y;
-    outline_box(2, 50, 110, 150, 210);
+    gf_rect(2, 50, 110, 150, 210);
     x = joy_sample.axis[0] * 50 + 100;
     y = joy_sample.axis[1] * 50 + 160;
-    outline_box(3, x-3, y-3, x+3, y+3);
-    outline_box(3, x-2, y-2, x+2, y+2);
+    gf_rect(3, x-3, y-3, x+3, y+3);
+    gf_rect(3, x-2, y-2, x+2, y+2);
 }
 
 /* 004281d8 */
 void joy_label(int row, char *key)
 {
-    char *text = resource_find(key);
-    int width = text_width(text);
-    draw_text(row == joy_row, (300 - width) >> 1, 16 + row*16, text);
+    char *text = gf_text_find(key);
+    int width = gf_text_smallwidth(text);
+    gf_text_smallleft(row == joy_row, (300 - width) >> 1, 16 + row*16, text);
 }
 
 /* UNRESOLVED: HIGHLOW mismatch */
 void joy_axis(int axis, char *label, char *mapping, float value)
 {
-    char *text = resource_find(mapping);
+    char *text = gf_text_find(mapping);
     int x;
     int y = 350 - (5 - axis)*16;
-    draw_text(axis + 4 == joy_row, 90, y, text);
-    text = resource_find(label);
-    draw_text(0, 60, y, text);
-    outline_box(14, 10, y-11, 50, y-3);
+    gf_text_smallleft(axis + 4 == joy_row, 90, y, text);
+    text = gf_text_find(label);
+    gf_text_smallleft(0, 60, y, text);
+    gf_rect(14, 10, y-11, 50, y-3);
     x = value * 20 + 30;
-    fill_box(6, x-2, y-11, x+2, y-3);
+    gf_fillrect(6, x-2, y-11, x+2, y-3);
 }
 
 /* UNRESOLVED: extent 356 != 352 */
 void joy_button_row(int row, char *key, int mask, int count, int selected)
 {
-    char *text = resource_find(key);
+    char *text = gf_text_find(key);
     int y = 350 - (19 - row)*16;
     int x, i;
-    draw_text(0, 428 - joy_buttons*16/2 - text_width(text) - 8, y, text);
+    gf_text_smallleft(0, 428 - joy_buttons*16/2 - gf_text_smallwidth(text) - 8, y, text);
     for (i = 0; i < count; ++i) {
         x = 428 - joy_buttons*16/2 + i*16;
         if (mask & (1 << i)) {
-            fill_box(6, x, y-13, x+13, y-1);
+            gf_fillrect(6, x, y-13, x+13, y-1);
             if (selected == i) {
                 x = 428 - joy_buttons*16/2 + i*16;
-                outline_box(14, x, y-14, x+14, y);
+                gf_rect(14, x, y-14, x+14, y);
             }
         } else {
-            outline_box(14, x+1, y-13, x+13, y-1);
+            gf_rect(14, x+1, y-13, x+13, y-1);
             if (selected == i) {
                 x = 428 - joy_buttons*16/2 + i*16;
-                outline_box(6, x, y-14, x+14, y);
+                gf_rect(6, x, y-14, x+14, y);
             }
         }
     }
@@ -141,8 +141,8 @@ void joy_menu(void)
         return;
     }
     if (joy_limit == 6) {
-        if (up_pressed() && --joy_row < 0) joy_row = joy_axes + 19;
-        if (down_pressed() && ++joy_row > joy_axes + 19) joy_row = 0;
+        if (options_up() && --joy_row < 0) joy_row = joy_axes + 19;
+        if (options_down() && ++joy_row > joy_axes + 19) joy_row = 0;
         if (mouse_dx || mouse_dy || mouse_button) {
             if (pointer_x > 590) pointer_x = 590;
             if (pointer_y > 350) pointer_y = 350;
@@ -164,7 +164,7 @@ void joy_menu(void)
                 }
             }
         }
-        if (left_pressed()) {
+        if (options_left()) {
             switch (joy_row) {
             case 1:
                 saved_joyon = !saved_joyon;
@@ -181,7 +181,7 @@ void joy_menu(void)
                 if (--joy_button < 0) joy_button = joy_buttons - 1;
             }
         }
-        if (right_pressed()) {
+        if (options_right()) {
             switch (joy_row) {
             case 1:
                 saved_joyon = !saved_joyon;
@@ -198,7 +198,7 @@ void joy_menu(void)
                 if (++joy_button >= joy_buttons) joy_button = 0;
             }
         }
-        if (accept_pressed()) {
+        if (options_click()) {
             switch (joy_row) {
             case 0:
                 break;

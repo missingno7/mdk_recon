@@ -20,7 +20,7 @@
 
 
 
-void texture_archive_register(byte *archive, int *count, matdef **result,
+void load_mat_table_mem(byte *archive, int *count, matdef **result,
                               Allocate alloc)
 {
     int n, value, shift, width, height, flags, offset, type;
@@ -169,7 +169,7 @@ void texture_archive_register(byte *archive, int *count, matdef **result,
 
 void register_materials(byte *archive, int *count, matdef **result)
 {
-    texture_archive_register(archive, count, result, NULL);
+    load_mat_table_mem(archive, count, result, NULL);
 }
 
 struct MaterialLists materials;
@@ -187,34 +187,34 @@ matdef *fallback_material;
 
 
 
-extern void fatal_find_error(char *);
+extern void data_find_error(char *);
 
 
-void load_material_file(char *name, Allocate alloc)
+void load_mats_level_mem(char *name, Allocate alloc)
 {
     memset(&materials, 0, sizeof(materials));
 
-    readBinLevel(name, &materials.archive, alloc);
+    read_bin_file_level_mem(name, &materials.archive, alloc);
 
-    texture_archive_register(materials.archive, &materials.main_count,
+    load_mat_table_mem(materials.archive, &materials.main_count,
                              &materials.main, alloc);
 
     fallback_material = NULL;
 }
 
-void mti_load(char *path, char *name, Allocate alloc)
+void load_mats_levelx_mem(char *path, char *name, Allocate alloc)
 {
     memset(&materials, 0, sizeof(materials));
 
-    file_load_whole(path, name, &materials.archive, alloc);
+    read_bin_file_levelx_mem(path, name, &materials.archive, alloc);
 
-    texture_archive_register(materials.archive, &materials.main_count,
+    load_mat_table_mem(materials.archive, &materials.main_count,
                              &materials.main, alloc);
 
     fallback_material = NULL;
 }
 
-void release_materials(void)
+void free_mats(void)
 {
     int i;
 
@@ -227,7 +227,7 @@ void release_materials(void)
 }
 /* The arena list has its own allocation. */
 
-void release_arena_materials(void)
+void free_omats(void)
 {
     int i;
 
@@ -281,7 +281,7 @@ matdef *get_materials(void)
     return materials.main;
 }
 
-matdef *find_main_material(char *name)
+matdef *mat_find_mat(char *name)
 {
     matdef *m;
     int i;
@@ -293,11 +293,11 @@ matdef *find_main_material(char *name)
             return m;
         }
 
-    fatal_find_error(name);
+    data_find_error(name);
     return NULL;
 }
 
-matdef *find_material(char *name)
+matdef *mat_find_mat_fromall(char *name)
 {
     matdef *m;
     int i;
@@ -323,7 +323,7 @@ matdef *find_material(char *name)
     return fallback_material;
 }
 
-void build_material_lookup(int count, char *names, matdef ***result, int warn)
+void fix_mat_lookup_x(int count, char *names, matdef ***result, int warn)
 {
     char *name;
     int i, j;
@@ -389,18 +389,18 @@ void build_material_lookup(int count, char *names, matdef ***result, int warn)
     }
 }
 
-void lookup_materials(int count, char *names, matdef ***result)
+void fix_mat_lookup(int count, char *names, matdef ***result)
 {
-    build_material_lookup(count, names, result, 0);
+    fix_mat_lookup_x(count, names, result, 0);
 }
 
-void require_materials(int count, char *names, matdef ***result)
+void fix_mat_lookup_err(int count, char *names, matdef ***result)
 {
-    build_material_lookup(count, names, result, 1);
+    fix_mat_lookup_x(count, names, result, 1);
 }
 
 void arena_register_textures(byte *archive)
 {
-    texture_archive_register(archive, &materials.arena_count,
+    load_mat_table_mem(archive, &materials.arena_count,
                              &materials.arena, NULL);
 }

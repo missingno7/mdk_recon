@@ -20,9 +20,9 @@ void close_keyboard(void)
 }
 
 /* UNRESOLVED: HIGHLOW mismatch */
-void key_label(int index, char *name, int key)
+void map_item(int index, char *name, int key)
 {
-    char *text = resource_find(name);
+    char *text = gf_text_find(name);
     int column = index / 10;
     int row = index - column * 10;
     char *language;
@@ -30,7 +30,7 @@ void key_label(int index, char *name, int key)
     int selected;
 
     selected = !capturing && index == key_row;
-    draw_text(selected,
+    gf_text_smallleft(selected,
               10 + column * 310, 64 + row * 30, text);
     language = lookup_string("LANG");
     symbol[0] = english_keys[key];
@@ -40,14 +40,14 @@ void key_label(int index, char *name, int key)
     }
     symbol[1] = 0;
     selected = capturing && index == key_row;
-    draw_text(selected,
+    gf_text_smallleft(selected,
               210 + column * 310, 64 + row * 30, symbol);
 }
 
 void default_keys(void);
 
 /* UNRESOLVED: extent 1369 != 1394 */
-void keyboard_menu(void)
+void optkey_action(void)
 {
     int key, *binding, row;
     if (capturing) {
@@ -81,10 +81,10 @@ void keyboard_menu(void)
             capturing = 0;
         }
     } else {
-        if (up_pressed() || left_pressed()) {
+        if (options_up() || options_left()) {
             if (--key_row < 0) key_row = 20;
         }
-        if (down_pressed() || right_pressed()) {
+        if (options_down() || options_right()) {
             if (++key_row >= 21) key_row = 0;
         }
         if (mouse_dx || mouse_dy || mouse_button) {
@@ -105,7 +105,7 @@ void keyboard_menu(void)
             close_keyboard();
             return;
         }
-        if (accept_pressed()) {
+        if (options_click()) {
             if (key_row < 19) capturing = 1;
             else if (key_row == 19) {
                 default_keys();
@@ -117,29 +117,29 @@ void keyboard_menu(void)
         }
     }
     start_frame();
-    key_label(0, "KM_LEFT", keyleft);
-    key_label(1, "KM_RIGHT", keyright);
-    key_label(2, "KM_UP", keyup);
-    key_label(3, "KM_DOWN", keydown);
-    key_label(4, "KM_JUMP", keyjump);
-    key_label(5, "KM_SIDEL", keysidel);
-    key_label(6, "KM_SIDE", keyside);
-    key_label(7, "KM_SIDER", keysider);
-    key_label(8, "KM_SNIPE", keysniper);
-    key_label(9, "KM_FIRE", keyfire);
-    key_label(10, "KM_TURBO", keyturbo);
-    key_label(11, "KM_STURB", keysturbo);
-    key_label(12, "KM_LKUP", keylookup);
-    key_label(13, "KM_LKDWN", keylookdown);
-    key_label(14, "KM_ZOOMI", keyzoomin);
-    key_label(15, "KM_ZOOMO", keyzoomout);
-    key_label(16, "KM_INEXT", keyitemnext);
-    key_label(17, "KM_IPREV", keyitemprev);
-    key_label(18, "KM_IUSE", keyitemuse);
-    draw_centered(key_row == 19, 16, resource_find("KM_RESET"));
-    draw_centered(key_row == 20, 32, resource_find("KM_QUIT"));
+    map_item(0, "KM_LEFT", keyleft);
+    map_item(1, "KM_RIGHT", keyright);
+    map_item(2, "KM_UP", keyup);
+    map_item(3, "KM_DOWN", keydown);
+    map_item(4, "KM_JUMP", keyjump);
+    map_item(5, "KM_SIDEL", keysidel);
+    map_item(6, "KM_SIDE", keyside);
+    map_item(7, "KM_SIDER", keysider);
+    map_item(8, "KM_SNIPE", keysniper);
+    map_item(9, "KM_FIRE", keyfire);
+    map_item(10, "KM_TURBO", keyturbo);
+    map_item(11, "KM_STURB", keysturbo);
+    map_item(12, "KM_LKUP", keylookup);
+    map_item(13, "KM_LKDWN", keylookdown);
+    map_item(14, "KM_ZOOMI", keyzoomin);
+    map_item(15, "KM_ZOOMO", keyzoomout);
+    map_item(16, "KM_INEXT", keyitemnext);
+    map_item(17, "KM_IPREV", keyitemprev);
+    map_item(18, "KM_IUSE", keyitemuse);
+    gf_text_smallcen(key_row == 19, 16, gf_text_find("KM_RESET"));
+    gf_text_smallcen(key_row == 20, 32, gf_text_find("KM_QUIT"));
     if (capturing)
-        draw_centered(0, 354, resource_find("KM_DOIT"));
+        gf_text_smallcen(0, 354, gf_text_find("KM_DOIT"));
     draw_pointer(pointer_x, pointer_y);
     end_frame();
     finish_frame();

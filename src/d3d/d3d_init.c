@@ -154,11 +154,11 @@ int init_d3d(void)
 void display_d3d_error(char *message)
 {
     clearVideo();
-    draw_centered(0, 100, message);
+    gf_text_smallcen(0, 100, message);
     end_frame();
     do {
         pumpEvents();
-        update_clock();
+        mouse_key_read();
     } while (!escape_key);
 }
 

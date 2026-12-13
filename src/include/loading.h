@@ -16,7 +16,7 @@ typedef struct {
 
 extern LoadingStruct loading;
 void draw_picture(int, int, int, int, unsigned char *);
-void loading_progress(int, int);
+void loading_update_one(int current, int total);
 void CopyProgress(long, long);
 
 #endif

@@ -2,7 +2,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include "mac_names.h"
+
 #include "chunks.h"
 #include "materials.h"
 #include "mdkmem.h"
@@ -91,7 +91,7 @@ static int blit_mat_count;
 
 matdef *CHUNK_FindBitmap(char *name, byte **ptr, int *dims)
 {
-    matdef *mat = find_main_material(name);
+    matdef *mat = mat_find_mat(name);
 
     if (mat) {
         dims[2] = mat->opts >> 16;
@@ -107,7 +107,7 @@ void CHUNK_Init(void)
     int i;
 
     /* Link consecutive records, then close the list at the sentinel. */
-    chunks = mem_alloc(MAX_CHUNKS * sizeof(chunk));
+    chunks = memblock_level(MAX_CHUNKS * sizeof(chunk));
     for (i = 0; i < MAX_CHUNKS - 1; i++) {
         chunks[i].next = &chunks[i + 1];
         chunks[i + 1].prev = &chunks[i];
@@ -206,7 +206,7 @@ void CHUNK_InitBlits(void)
 /* UNRESOLVED: cache-hit reload */
 matdef *CHUNK_GetBlit(char *name)
 {
-    matdef *mat = find_material(name);
+    matdef *mat = mat_find_mat_fromall(name);
     int dims[3];
 
     matdef *blit;
@@ -493,7 +493,7 @@ chunk *CHUNK_CreateTriangle(chunk *parent, Point3D *p1, Point3D *p2, Point3D *p3
 
 
 extern void CHUNK_DrawDebris(struct bsp_object *);
-extern void make_xform_deg_xz(float, float, float, float, float, float *);
+extern void make_xform_deg_xz(float angx, float angz, float tx, float ty, float tz, float *mat);
 
 void CHUNK_SetupDebris(chunk *me, alien_data *src, Object *obj, matdef **matlkup)
 {
@@ -648,7 +648,7 @@ release:
 }
 
 extern int g_frame_ticks;
-extern chunk *CHUNK_CreateSmoke(chunk *, Point3D *, float);
+extern chunk *CHUNK_CreateSmoke(chunk *parent, Point3D *pos, float scale);
 
 int CHUNK_ProcessSmokeDropper(chunk *me)
 {
@@ -713,10 +713,10 @@ chunk *CHUNK_CreateSmoke(chunk *parent, Point3D *pos, float scale)
 #include "camera.h"
 extern float g_frame_dt_ticks, g_frame_dt;
 
-extern void CHUNK_DestroyDebris(chunk *);
-static BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *, Point3D *, Point3D *, Point3D *);
-extern int FAN_Check(arena_struct *, Point3D *, Point3D *, int);
-extern void make_explosion(arena_struct *, Point3D *, float);
+extern void CHUNK_DestroyDebris(chunk *me);
+static BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start, Point3D *end, Point3D *inter);
+extern int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
+extern void make_explosion(arena_struct *arena, Point3D *pos, float scale);
 
 /* UNRESOLVED */
 int CHUNK_Process(chunk *me)
@@ -866,7 +866,7 @@ chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2)
     return me;
 }
 
-chunk *CHUNK_CreateSlime(float *, Point3D *, chunk *, float);
+chunk *CHUNK_CreateSlime(float *srcmat, Point3D *dir, chunk *parent, float size);
 
 int CHUNK_ProcessWound(chunk *me)
 {
@@ -981,8 +981,8 @@ extern int option_b;
 extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 
 
-extern Point3D2D *DRAW_GetVertexSpace(int);
-extern void DRAW_ReleaseVertexSpace(Point3D2D *, int);
+extern Point3D2D *DRAW_GetVertexSpace(int count);
+extern void DRAW_ReleaseVertexSpace(Point3D2D *base, int count);
 extern void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                                 TexUV *, TexUV *, TexUV *, int);
 
@@ -1196,9 +1196,9 @@ static chunk *CHUNK_SpawnStreamer(chunk *him)
 
 extern int damp_activepowerup, damp_mat_loading;
 extern Point3D damp_loc;
-extern void stats_registeralienkill(alien_data *);
-extern void destroy_alien(alien_data *, Point3D *, float);
-extern float atan2_deg(float, float);
+extern void stats_registeralienkill(alien_data *me);
+extern void destroy_alien(alien_data *alien, Point3D *pos, float yaw);
+extern float atand2pos(float y, float x);
 
 /* UNRESOLVED */
 static int CHUNK_RunStreamerStart(chunk *me)
@@ -1212,7 +1212,7 @@ static int CHUNK_RunStreamerStart(chunk *me)
     damp_activepowerup = 1;
     me->dmat[3] += g_frame_dt * 720.0;
     frac = me->dmat[3] * (1.0/1440);
-    sincos_deg(me->dmat[3] + me->dmat[4], &sind, &cosd);
+    sincosd(me->dmat[3] + me->dmat[4], &sind, &cosd);
     start.x = me->mat[3];
     start.y = me->mat[7];
     start.z = me->mat[11];
@@ -1302,7 +1302,7 @@ static int CHUNK_RunStreamer(chunk *me)
         alpos.z = (alien->bbox.min.z + alien->bbox.max.z) * 0.5;
         xdif = alpos.x - damp_loc.x;
         ydif = alpos.y - damp_loc.y;
-        avpn = atan2_deg(ydif, xdif);
+        avpn = atand2pos(ydif, xdif);
         if (alien->hitpts < 65000)
             alien->hitpts -= g_frame_ticks * 2;
         alien->hitPart = -1;

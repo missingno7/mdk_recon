@@ -26,15 +26,15 @@ extern int rounds_fired, hits;
 
 void setup_material_textures(int flags);
 void FlushMessageQueue(void);
-void load_material_file(char *, Allocate);
-void release_materials(void);
+void load_mats_level_mem(char *, Allocate);
+void free_mats(void);
 void setup_one_ob(char *, int, badguy *);
-void alloc_enemy(badguy *);
-void free_enemy(badguy *);
+void alloc_enemy(badguy *enemy);
+void free_enemy(badguy *enemy);
 
 void gfx_setfade(float, byte *, byte, byte, byte);
 void set_palette(byte *, int);
-void optsave_init(int);
+void optsave_init(int simple);
 
 
 
@@ -43,9 +43,9 @@ int stats_runmap(void);
 int stats_runinterior(void);
 int stats_runstats(void);
 void stats_draw_heads(void);
-void draw_stats_item(int, float, int, int);
-void draw_heads_item(int, float, int, int);
-int stats_print_teletype(char *, int, int, char);
-void stats_teletype_print(char *, char *, int, int, int);
+void draw_stats_item(int i, float posfrac, int skip, int speed);
+void draw_heads_item(int i, float posfrac, int skip, int speed);
+int stats_print_teletype(char *string, int nchars, int starty, char cursor);
+void stats_teletype_print(char *line, char *lenline, int x, int y, int centre);
 
 #endif

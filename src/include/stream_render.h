@@ -124,7 +124,7 @@ typedef union StreamColour {
 void stream_submit_colour_triangle(Point3D2D *, Point3D2D *, Point3D2D *, int,
                                    byte *, byte *, byte *);
 void stream_submit_colour_polygon(Point3D2D *, StreamColour *, int, int);
-void xform_pt3D2D(Point3D2D *);
+void xform_pt3D2D(Point3D2D *pt);
 
 void STREAM_DrawClippedTri(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);
 int STREAM_DrawTri(Point3D2D *, Point3D2D *, Point3D2D *, Plane3D *, int, int, int);
@@ -150,22 +150,22 @@ void stream_set_detail(int);
 void FlushMessageQueue(void);
 void clearVideo(void), clear_stream_view(void), end_frame(void);
 void SOUND_SetSphereSpace(void);
-void HUD_ReadBitmaps(char **);
+void HUD_ReadBitmaps(char **names);
 void STREAM_CreateBackground(void);
-void timer_reset(Timing *);
+void zap_framerate(Timing *);
 void timer_frame(void);
 void write_palette(int, int, byte *);
 void setPalette(byte *);
 void stream_left_view(void), stream_right_view(void);
 void stream_eye_offset(int);
-badguy *model_instance_create(badguy *);
+badguy *make_enemy_clone(badguy *enemy);
 
 #define LOAD_STREAM_SOUND(sample, name, loop) { \
-    get_resource(name, &data); \
-    (sample) = snd_load(name, (Wave *)data, 0x7fff, loop); \
+    binfile_get_raw(name, &data); \
+    (sample) = SOUND_Load(name, (Wave *)data, 0x7fff, loop); \
 }
 #define LOAD_STREAM_MODEL(enemy, name) { \
-    get_resource(name, &data); \
+    binfile_get_raw(name, &data); \
     strcpy((enemy).ename, name); \
     setup_one_ob((char *)data, 1, &(enemy)); \
     alloc_enemy(&(enemy)); \
@@ -183,11 +183,11 @@ badguy *model_instance_create(badguy *);
                                 stream_blend_luts + ((layer) * 64 + i) * 256)
 
 void STREAM_init(void);
-alien_data *STREAM_GetAlien(float, int);
+alien_data *STREAM_GetAlien(float depth, int layer);
 void STREAM_AddLayer(void);
-alien_data *STREAM_CreateLightBlob(float, Point3D *, float);
-alien_data *STREAM_CreatePlanet(float);
-void STREAM_FreeAlien(alien_data *);
+alien_data *STREAM_CreateLightBlob(float depth, Point3D *offset, float speed);
+alien_data *STREAM_CreatePlanet(float depth);
+void STREAM_FreeAlien(alien_data *alien);
 int STREAM_action(void);
 void STREAM_RenderFrame(void);
 void STREAM_HandleLightBlob(alien_data *);
@@ -212,23 +212,23 @@ extern float stream_x_accel, stream_y_accel;
 }
 
 void STREAM_HandlePlayer(void);
-float STREAM_DetectCollisions(Point3D *, float);
-int STREAM_MoveAlienToLayer(alien_data *, int);
+float STREAM_DetectCollisions(Point3D *pos, float depth);
+int STREAM_MoveAlienToLayer(alien_data *alien, int layer);
 void STREAM_HandleBones(void);
-void STREAM_HandleProf(alien_data *);
-void STREAM_GetPosInStream(Point3D *, float);
+void STREAM_HandleProf(alien_data *alien);
+void STREAM_GetPosInStream(Point3D *pos, float depth);
 void STREAM_GetLookMatInStream(float *, float, float);
 void STREAM_CreateCamera(Point3D *, float);
 void STREAM_Draw(void);
 void STREAM_DrawBG(void);
 void STREAM_ReleaseBackground(void);
 
-void free_enemy_clone(badguy *);
-void SOUND_StopDup(s3d *);
+void free_enemy_clone(badguy *enemy);
+void SOUND_StopDup(s3d *snd);
 void HUD_FreeBitmaps(void);
 void animate_alien(alien_data *);
-float distance3d(Point3D *, Point3D *);
+float DISTANCE(Point3D *a, Point3D *b);
 void mat_normalise3x4(float *);
-void matvec_normalise(Point3D *);
+void matvec_normalise(Point3D *vec);
 
 #endif

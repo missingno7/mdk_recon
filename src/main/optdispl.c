@@ -27,14 +27,14 @@ void refresh_display(void);
 
 
 /* colour test bars for the display options */
-void draw_color_test(void)
+void optdispl_drawbar(void)
 {
     int i, band, first, x, y = 200;
     for (band = 0; band < 4; y += 32, ++band) {
         x = 60;
         first = 64 + band * 48;
         for (i = 0; i < 48; x += 10, ++i) {
-            fill_box(first + i, x, y, x + 9, y + 31);
+            gf_fillrect(first + i, x, y, x + 9, y + 31);
         }
     }
 }
@@ -53,7 +53,7 @@ void draw_color_test(void)
 
 
 
-void open_display(void)
+void optdispl_init(void)
 {
     int i, value;
     menu_mode = 7;
@@ -80,7 +80,7 @@ void open_display(void)
     setPalette(shaded_lut);
 }
 
-void close_display(void)
+void optdispl_finit(void)
 {
     menu_mode = 11;
     write_palette(0, 256, display_lut);
@@ -102,12 +102,12 @@ void cycle_brightness(void)
 }
 
 
-void display_menu(void)
+void optdispl_action(void)
 {
     int row;
     char text[80], *format;
-    if (up_pressed() && --display_row < 0) display_row = 2;
-    if (down_pressed() && ++display_row >= 3) display_row = 0;
+    if (options_up() && --display_row < 0) display_row = 2;
+    if (options_down() && ++display_row >= 3) display_row = 0;
     if (mouse_dx || mouse_dy || mouse_button) {
         if (pointer_x > 590) pointer_x = 590;
         if (pointer_y > 350) pointer_y = 350;
@@ -116,10 +116,10 @@ void display_menu(void)
             display_row = row;
     }
     if (escape_key) {
-        close_display();
+        optdispl_finit();
         return;
     }
-    if (left_pressed()) {
+    if (options_left()) {
         if (display_row == 0) {
             if (--brightness < 0) brightness = 7;
             config_changed = 1;
@@ -129,7 +129,7 @@ void display_menu(void)
             config_changed = 1;
         }
     }
-    if (right_pressed()) {
+    if (options_right()) {
         if (display_row == 0) {
             if (++brightness >= 8) brightness = 0;
             config_changed = 1;
@@ -139,7 +139,7 @@ void display_menu(void)
             config_changed = 1;
         }
     }
-    if (accept_pressed()) {
+    if (options_click()) {
         if (display_row == 0) {
             if (++brightness >= 8) brightness = 0;
             config_changed = 1;
@@ -148,17 +148,17 @@ void display_menu(void)
             forcepcorrect = !forcepcorrect;
             config_changed = 1;
         } else {
-            close_display();
+            optdispl_finit();
             return;
         }
     }
     start_frame();
-    format = resource_find("DSP_BRGT");
+    format = gf_text_find("DSP_BRGT");
     sprintf(text, format, brightness);
-    draw_menu_text(display_row == 0, 31, text);
-    draw_menu_text(display_row == 1, 67, resource_find(forcepcorrect ? "DSP_DETH" : "DSP_DETL"));
-    draw_menu_text(display_row == 2, 103, resource_find("DSP_QUIT"));
-    draw_color_test();
+    options_text_bigcen(display_row == 0, 31, text);
+    options_text_bigcen(display_row == 1, 67, gf_text_find(forcepcorrect ? "DSP_DETH" : "DSP_DETL"));
+    options_text_bigcen(display_row == 2, 103, gf_text_find("DSP_QUIT"));
+    optdispl_drawbar();
     draw_pointer(pointer_x, pointer_y);
     end_frame();
     finish_frame();

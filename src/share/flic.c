@@ -4,7 +4,7 @@
 #include "mdkfile.h"
 #include "mdkmem.h"
 #include "menu.h"
-#include "mac_names.h"
+
 #define FLI_MAGIC    0xaf11
 #define FLC_MAGIC    0xaf12
 #define FRAME_MAGIC  0xf1fa
@@ -93,7 +93,7 @@ int FLIC_Open(char *filename, FLIC *f, byte mode, unsigned flags)
     FlicHeader h;
     FILE *fp;
 
-    fp = OpenData(filename, "rb");
+    fp = mdk_fopen_cd(filename, "rb");
     if (!fp)
         return -1;
     fseek(fp, 0, SEEK_END);
@@ -101,9 +101,9 @@ int FLIC_Open(char *filename, FLIC *f, byte mode, unsigned flags)
     fseek(fp, 0, SEEK_SET);
 
     if (flags & FLIC_MEMORY)
-        flic_buffer = AllocMto(f->length);
+        flic_buffer = memblock_overlay(f->length);
     if (!flic_buffer) {
-        flic_buffer = mem_alloc(BUFFER_SIZE);
+        flic_buffer = memblock_level(BUFFER_SIZE);
         flags &= ~FLIC_MEMORY;
         if (!flic_buffer)
             return -4;
@@ -157,7 +157,7 @@ int FLIC_Open(char *filename, FLIC *f, byte mode, unsigned flags)
     return 0;
 }
 
-void close_movie(FLIC *f)
+void FLIC_Close(FLIC *f)
 {
     if (f->fp)
         fclose(f->fp);
@@ -169,7 +169,7 @@ void FLIC_FreeTempMemory(void)
     flic_buffer = NULL;
 }
 
-int movie_done(FLIC *f)
+int FLIC_IsDone(FLIC *f)
 {
     if (f->curframe == f->nframes)
         return 1;

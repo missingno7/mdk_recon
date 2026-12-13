@@ -53,7 +53,7 @@ void SavePath(char *name, char *out)
 
 /* The right bound includes the dot, or the final character if
  * the filename has no extension. */
-void SplitName(char *path, char **name, char **end)
+void get_fnptrs(char *path, char **name, char **end)
 {
     char *p;
     char *dot;
@@ -72,7 +72,7 @@ void SplitName(char *path, char **name, char **end)
     *end = dot;
 }
 
-void ScratchPath(char *name, char *out)
+void get_scratchpath(char *name, char *out)
 {
     if (*hddata) {
         strcpy(out, hddata);
@@ -87,7 +87,7 @@ void ScratchPath(char *name, char *out)
     }
 }
 
-void DataPath(char *name, char *out)
+void get_cdpath(char *name, char *out)
 {
     char *base, *p;
 
@@ -125,7 +125,7 @@ void HardDiskPath(char *name, char *out)
 /* Preserve the source timestamps so the next cache check can
  * distinguish a changed file from an existing copy. */
 
-void CopyFileData(char *src, char *dst, Progress progress)
+void mdk_file_copy(char *src, char *dst, Progress progress)
 {
     FILE *in;
     FILE *out;
@@ -141,11 +141,11 @@ void CopyFileData(char *src, char *dst, Progress progress)
 
     in = fopen(src, "rb");
     if (!in)
-        fatal_open_error(src);
+        file_open_error(src);
 
     out = fopen(dst, "wb");
     if (!out)
-        fatal_open_error(dst);
+        file_open_error(dst);
 
     /* Determine total bytes before reporting progress. */
     fseek(in, 0, SEEK_END);
@@ -166,9 +166,9 @@ void CopyFileData(char *src, char *dst, Progress progress)
             count = left;
 
         if (fread(buffer, count, 1, in) != 1)
-            fatal_read_error(src);
+            file_io_error(src);
         if (fwrite(buffer, count, 1, out) != 1)
-            fatal_read_error(dst);
+            file_io_error(dst);
 
         done += count;
         left -= count;
@@ -198,15 +198,15 @@ int SameFile(char *a, char *b)
     return 1;
 }
 
-FILE *OpenData(char *name, char *mode)
+FILE *mdk_fopen_cd(char *name, char *mode)
 {
     char path[PATH_SIZE];
     FILE *fp;
-    DataPath(name, path);
+    get_cdpath(name, path);
     fp = fopen(path, mode);
     if (!fp && hduse == HD_FIRST) {
         hduse = CD_ONLY;
-        DataPath(name, path);
+        get_cdpath(name, path);
         hduse = HD_FIRST;
         fp = fopen(path, mode);
     }
@@ -216,11 +216,11 @@ FILE *OpenData(char *name, char *mode)
 void FindData(char *name, char *path)
 {
     FILE *fp;
-    DataPath(name, path);
+    get_cdpath(name, path);
     fp = fopen(path, "rb");
     if (!fp && hduse == HD_FIRST) {
         hduse = CD_ONLY;
-        DataPath(name, path);
+        get_cdpath(name, path);
         hduse = HD_FIRST;
         fp = fopen(path, "rb");
     }
@@ -230,7 +230,7 @@ void FindData(char *name, char *path)
         fclose(fp);
 }
 
-FILE *OpenHardDisk(char *name, char *mode)
+FILE *mdk_fopen_hd(char *name, char *mode)
 {
     char path[PATH_SIZE];
     FILE *fp;
@@ -238,7 +238,7 @@ FILE *OpenHardDisk(char *name, char *mode)
     fp = fopen(path, mode);
     if (fp)
         return fp;
-    return OpenData(name, mode);
+    return mdk_fopen_cd(name, mode);
 }
 
 FILE *OpenDirect(char *name, char *mode)
@@ -246,35 +246,35 @@ FILE *OpenDirect(char *name, char *mode)
     return fopen(name, mode);
 }
 
-FILE *OpenScratch(char *name, char *mode)
+FILE *mdk_fopen_level(char *name, char *mode)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE];
     char *start, *end;
     FILE *fp;
     if (hduse != CACHE && hduse != TEMP_CACHE)
-        return OpenData(name, mode);
-    SplitName(name, &start, &end);
-    ScratchPath(start, scratch);
-    DataPath(name, source);
+        return mdk_fopen_cd(name, mode);
+    get_fnptrs(name, &start, &end);
+    get_scratchpath(start, scratch);
+    get_cdpath(name, source);
     if (!debug_enabled || SameFile(scratch, source)) {
         fp = fopen(scratch, mode);
         if (fp)
             return fp;
     }
-    CopyFileData(source, scratch, NULL);
+    mdk_file_copy(source, scratch, NULL);
     return fopen(scratch, mode);
 }
 
-FILE *OpenNamedScratch(char *name, char *alias, char *mode)
+FILE *mdk_fopen_levelo(char *name, char *alias, char *mode)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
     char *start, *end;
     FILE *fp;
     if (hduse == CD_ONLY || hduse == HD_FIRST)
-        return OpenData(name, mode);
-    SplitName(name, &start, &end);
-    ScratchPath(alias, scratch);
-    DataPath(name, source);
+        return mdk_fopen_cd(name, mode);
+    get_fnptrs(name, &start, &end);
+    get_scratchpath(alias, scratch);
+    get_cdpath(name, source);
     if (!debug_enabled || SameFile(scratch, source)) {
         fp = fopen(scratch, mode);
         if (fp) {
@@ -286,42 +286,42 @@ FILE *OpenNamedScratch(char *name, char *alias, char *mode)
             fclose(fp);
         }
     }
-    CopyFileData(source, scratch, NULL);
+    mdk_file_copy(source, scratch, NULL);
     return fopen(scratch, mode);
 }
 
-FILE *file_open(char *name, char *alias, char *mode)
+FILE *mdk_fopen_levelx(char *name, char *alias, char *mode)
 {
     if (hduse != CACHE && hduse != TEMP_CACHE)
-        return OpenData(name, mode);
-    return OpenNamedScratch(name, alias, mode);
+        return mdk_fopen_cd(name, mode);
+    return mdk_fopen_levelo(name, alias, mode);
 }
 
-void CacheData(char *name, Progress progress)
+void verify_copy_level(char *name, Progress progress)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE];
     char *start, *end;
     if (progress)
         progress(0, 1);
-    SplitName(name, &start, &end);
-    ScratchPath(start, scratch);
-    DataPath(name, source);
+    get_fnptrs(name, &start, &end);
+    get_scratchpath(start, scratch);
+    get_cdpath(name, source);
     if (!debug_enabled || SameFile(scratch, source))
         if (!access(scratch, 0))
             return;
-    CopyFileData(source, scratch, progress);
+    mdk_file_copy(source, scratch, progress);
 }
 
-void CacheNamedData(char *name, char *alias, Progress progress)
+void verify_copy_levelx(char *name, char *alias, Progress progress)
 {
     char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
     char *end, *start;
     FILE *fp;
     if (progress)
         progress(0, 1);
-    SplitName(name, &start, &end);
-    ScratchPath(alias, scratch);
-    DataPath(name, source);
+    get_fnptrs(name, &start, &end);
+    get_scratchpath(alias, scratch);
+    get_cdpath(name, source);
     if (!debug_enabled || SameFile(scratch, source)) {
         fp = fopen(scratch, "rb");
         if (fp) {
@@ -333,7 +333,7 @@ void CacheNamedData(char *name, char *alias, Progress progress)
             fclose(fp);
         }
     }
-    CopyFileData(source, scratch, progress);
+    mdk_file_copy(source, scratch, progress);
 }
 
 

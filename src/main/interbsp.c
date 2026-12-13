@@ -2,8 +2,8 @@
 #include <stddef.h>
 #include "bsp.h"
 
-BspNode *intersect_bsp(Point3D *, Point3D *, BspNode *, Triangle *, Point3D *, Point3D *);
-BspNode *bsp_segment_hit2(Point3D *, Point3D *, BspNode *, Triangle *, Point3D *, Point3D *);
+BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
+BspNode *intersect_floor_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
 Triangle *intersect_bsp_gettri(void);
 typedef enum { ANY_FACE, FLOOR, WALL } IntersectionType;
 
@@ -17,7 +17,7 @@ static Point3D *vertlist;
 static IntersectionType type;
 static int backface;
 
-int intersect_itrilist(Plane3D *normal, int count, int start)
+int intersect_trilist(Plane3D *normal, int count, int start)
 {
     Triangle *tri = itrilist + start;
     Point3D *p1, *p2, *p3;
@@ -78,14 +78,14 @@ BspNode *intersect_bsp_node(BspNode *node)
             (type == FLOOR && fabs(node->pln.C) >= .5)) {
             get_inter(d1, pos1, pos2, &node->pln, &ihitpos);
             if (type != FLOOR) {
-                if (intersect_itrilist(&node->pln, node->samecnt, node->sameidx))
+                if (intersect_trilist(&node->pln, node->samecnt, node->sameidx))
                     return node;
-                if (intersect_itrilist(&node->pln, node->oppcnt, node->oppidx))
+                if (intersect_trilist(&node->pln, node->oppcnt, node->oppidx))
                     return node;
             } else if (node->pln.C >= .5) {
-                if (intersect_itrilist(&node->pln, node->samecnt, node->sameidx))
+                if (intersect_trilist(&node->pln, node->samecnt, node->sameidx))
                     return node;
-            } else if (intersect_itrilist(&node->pln, node->oppcnt, node->oppidx))
+            } else if (intersect_trilist(&node->pln, node->oppcnt, node->oppidx))
                 return node;
         }
         if (d1 < 0.0) {
@@ -119,7 +119,7 @@ BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist,
     return hit;
 }
 
-BspNode *bsp_segment_hit2(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist,
+BspNode *intersect_floor_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist,
                        Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt)
 {
     BspNode *hit;
