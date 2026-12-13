@@ -3919,11 +3919,10 @@ void clear_dead_aliens(arena_struct *);
 void free_all_debris(void);
 void free_enemy(badguy *);
 extern badguy enemies[80];
-/* UNRESOLVED: homes */
 void traverse_free_all_aliens(int all)
 {
-    int i;
     alien_data *alien, *next;
+    int i;
 
     for (i = 0; i < num_arenas; i++) {
         for (alien = arena_list.g_arenas[i].alive_alien; alien; alien = next) {

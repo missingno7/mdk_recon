@@ -2030,8 +2030,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "7cee67b1382f7053d1db5a419c25daaa1d4d12a24ba5f27bfdca139f62b51062",
-   "preprocessed_sha256": "fb2e80392377f5afe153babe1ecd9a43c8a8cf9581962f4d5de05f3e9512fba6",
+   "source_sha256": "955578abe69faea4f46b2fa6614d5765539d77602b60b4a708432505fc8f4cd2",
+   "preprocessed_sha256": "2b99818b900776cc50177a5498ba24161d8dde6c71dad8f9ac073c390a8a0071",
    "functions": {
     "ENDLEV_finit_": {
      "va": "0040ac8c",
@@ -2082,6 +2082,11 @@
     "ENDLEV_DrawPoly_": {
      "va": "0040b4e8",
      "size": 112,
+     "local": false
+    },
+    "ENDLEV_HandleDamp_": {
+     "va": "0040b558",
+     "size": 657,
      "local": false
     }
    },
@@ -12139,8 +12144,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "51e83e16443a6bec2144fed19605520ba05c5f0fc3182cec9f6739e192ababba",
-   "preprocessed_sha256": "8256ffc7f2536cba47104c91338071ad839f98568448a7ecae6d37b10327b966",
+   "source_sha256": "1099f97fbfeec696f1f8e9e31b747524d92c4c8bc4a08f0137832d8e874fab8d",
+   "preprocessed_sha256": "b4b0a8e0db1e335d9041a0d82524082b6b27aca82cc3a38cdc52bc3574ea24b1",
    "functions": {
     "distance3d_": {
      "va": "00417450",
@@ -12323,6 +12328,11 @@
      "size": 56,
      "local": false
     },
+    "traverse_free_all_aliens_": {
+     "va": "0041e5a0",
+     "size": 184,
+     "local": false
+    },
     "traversal_finit_": {
      "va": "0041e658",
      "size": 300,
@@ -12367,8 +12377,7 @@
    "peers": {
     "arena_activate_": "004194e4",
     "activate_arena_": "00419d00",
-    "traversal_load_": "0041b0c0",
-    "traverse_free_all_aliens_": "0041e5a0"
+    "traversal_load_": "0041b0c0"
    },
    "data_version": 1,
    "data": {

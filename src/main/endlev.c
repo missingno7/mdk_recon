@@ -443,12 +443,11 @@ void ENDLEV_DrawPoly(BspObject *me)
     model_draw_triangle(projected, projected+1, projected+2,
                         &p->me.tx1, &p->me.tx2, &p->me.tx3, p->me.matindx);
 }
-/* UNRESOLVED: stack-slots */
 void ENDLEV_HandleDamp(void)
 {
     int i, flash;
     struct { int x, y; } target;
-    float x, y, c, rise, accel, s;
+    float x, y, rise, s, accel, c;
 
     control_endlev();
     target.x = control.endlev_lr * 236 + 300;

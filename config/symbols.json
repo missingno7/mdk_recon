@@ -1535,6 +1535,15 @@
    "provenance": "promote / src/main/endlev.c",
    "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ full extent 112"
   },
+  "ENDLEV_HandleDamp": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0040b558",
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ full extent 657"
+  },
   "ENDLEV_Init": {
    "aliases": [],
    "kind": "func",
@@ -9729,6 +9738,20 @@
    "tu": "src/main/traverse.c",
    "provenance": "promote / src/main/traverse.c",
    "evidence": "src/main/traverse.c current_scope_bitmap_ full extent 48"
+  },
+  "cursor": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00573a10",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5cb, addend 00000000",
+   "witness": {
+    "public": "ENDLEV_HandleDamp_",
+    "site": 4240843,
+    "target": 5716496
+   }
   },
   "cutscene": {
    "va": "00573c60",
@@ -18652,10 +18675,24 @@
   "movement_or_cursor": {
    "va": "00573b0c",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:430); alternatives=v",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5fe, addend 00000000",
+   "provenance": "promote / src/main/endlev.c",
+   "aliases": [],
+   "tu": "src/main/endlev.c",
+   "previous": {
+    "va": "00573b0c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:430); alternatives=v",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "ENDLEV_HandleDamp_",
+    "site": 4240894,
+    "target": 5716748
+   }
   },
   "movie": {
    "aliases": [],
@@ -20024,10 +20061,24 @@
   "pitch_adjust": {
    "va": "00573b1c",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:432)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b6a7, addend 00000000",
+   "provenance": "promote / src/main/endlev.c",
+   "aliases": [],
+   "tu": "src/main/endlev.c",
+   "previous": {
+    "va": "00573b1c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:432)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "ENDLEV_HandleDamp_",
+    "site": 4241063,
+    "target": 5716764
+   }
   },
   "pivot_distance": {
    "aliases": [],
@@ -25852,24 +25903,33 @@
   "traverse_free_all_aliens": {
    "va": "0041e5a0",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "reviewed same-object placement, src/main/traverse.c traversal_finit_ at 0041e6fc",
+   "status": "matched",
+   "evidence": "src/main/traverse.c traverse_free_all_aliens_ full extent 184",
    "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "tu": "src/main/traverse.c",
    "previous": {
     "va": "0041e5a0",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM traverse_free_all_aliens via research/crosswalk/ | calls CHUNK_ReleaseChunk, destroy_alien_quiet, free_all_debris, clear_dead_aliens, free_enemy | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
-   },
-   "witness": {
-    "public": "traversal_finit_",
-    "site": 4318972,
-    "target": 4318624,
-    "same_object": true
+    "status": "hypothesis",
+    "evidence": "reviewed same-object placement, src/main/traverse.c traversal_finit_ at 0041e6fc",
+    "provenance": "promote / src/main/traverse.c",
+    "aliases": [],
+    "tu": "src/main/traverse.c",
+    "previous": {
+     "va": "0041e5a0",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM traverse_free_all_aliens via research/crosswalk/ | calls CHUNK_ReleaseChunk, destroy_alien_quiet, free_all_debris, clear_dead_aliens, free_enemy | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "witness": {
+     "public": "traversal_finit_",
+     "site": 4318972,
+     "target": 4318624,
+     "same_object": true
+    }
    }
   },
   "traverse_overlay_sounds": {
@@ -26384,6 +26444,20 @@
     "aliases": []
    }
   },
+  "verticalSpeed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00573b14",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b638, addend 00000000",
+   "witness": {
+    "public": "ENDLEV_HandleDamp_",
+    "site": 4240952,
+    "target": 5716756
+   }
+  },
   "vertices_bbox": {
    "va": "0043f284",
    "kind": "func",
@@ -26427,6 +26501,20 @@
     "public": "end_frame_",
     "site": 4650569,
     "target": 4792992
+   }
+  },
+  "viewAngle": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00573914",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b733, addend 00000000",
+   "witness": {
+    "public": "ENDLEV_HandleDamp_",
+    "site": 4241203,
+    "target": 5716244
    }
   },
   "viewMatrix": {
