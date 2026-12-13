@@ -4,9 +4,8 @@ import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-import gate
+import objcert
 import progress
-import symbols
 from common import ROOT, load_json
 
 
@@ -104,8 +103,9 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry",type=Path,help="optional reviewed dry VAs by tumap lane, JSON")
     args = parser.parse_args()
-    db = symbols.load()
-    result = summary(*gate.verify(symbols.ledger(),catalog=db),db,
+    _, db, funcs, strict, normalized = objcert.replay()
+    result = summary(funcs,strict,normalized,db,
                      load_json(args.dry) if args.dry else {})
+    result["certificates"] = strict.certificates
     print(json.dumps(result,indent=2))
 

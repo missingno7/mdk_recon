@@ -71,7 +71,7 @@ def context(state, catalog=None):
     return img, funcs, db
 
 
-def compile_checked(src, tu, profile, segments=False):
+def compile_checked(src, tu, profile, segments=False, objects=None):
     suffix = src.suffix.lower()
     if suffix not in (".c", ".asm") or (tu and Path(tu).suffix != suffix):
         raise ValueError("source and TU language mismatch")
@@ -117,6 +117,8 @@ def compile_checked(src, tu, profile, segments=False):
             stamp["segments"] = [dict(name=s.name,size=s.size,cls=s.cls,hex=bytes(s.data).hex(),
                                       publics=[dict(name=n,offset=o,local=l) for n,i,o,l in mod.publics if i==si])
                                  for si,s in enumerate(mod.segments) if s]
+        if objects is not None:
+            objects[tu] = (mod, obj.read_bytes())
         return mod, stamp
 
 
@@ -160,8 +162,9 @@ class GateComparison(compare.Comparison):
             yield row
 
 
-def rebuild(src, tu, profile, context, at, find=False, segments=False, data_map=None, legacy=False):
-    mod,stamp = compile_checked(src,tu,profile,segments)
+def rebuild(src, tu, profile, context, at, find=False, segments=False, data_map=None, legacy=False,
+            objects=None):
+    mod,stamp = compile_checked(src,tu,profile,segments,objects)
     return list(GateComparison(mod,*context,at,tu,find,data_map,legacy).reports()),stamp
 
 
@@ -209,10 +212,14 @@ class Claims(set):
         self.held = set()
         self.restored = set()
         self.rows = {}
+        self.certificates = {}
+        self.audit = None
 
 
-def verify(state, sources=None, catalog=None):
+def verify(state, sources=None, catalog=None, *, objects=None):
     """Rebuild all TUs, including peers, against one proposed or accepted state."""
+    if "certificates" in state and objects is None:
+        objects = {}
     catalog = symbols.load() if catalog is None else catalog
     ctx = context(state,catalog)
     cc.install(cc.profile()["install"])
@@ -234,7 +241,8 @@ def verify(state, sources=None, catalog=None):
         if not legacy and (entry["data_version"]!=1 or "data" not in entry):
             raise ValueError("missing data obligations")
         data_map = {n:int(v,16) for n,v in entry.get("data_map",{}).items()}
-        rows, stamp = rebuild(src,tu,entry["profile"],ctx,{},data_map=data_map,legacy=legacy)
+        rows, stamp = rebuild(src,tu,entry["profile"],ctx,{},data_map=data_map,legacy=legacy,
+                              objects=objects)
         records = object_data.obligations(rows,entry["functions"])
         publics = {r["name"]:r for r in rows}
         if len(set(data_map.values()))!=len(data_map) or any(
@@ -286,6 +294,10 @@ def verify(state, sources=None, catalog=None):
             evidence = peer_witnesses if w.get("same_object") else witnesses
             if (r["tu"],w.get("public"),w.get("site"),symbols.external(n,r),w.get("target")) not in evidence:
                 raise ValueError(f"hypothesis without accepted reference {n}")
+    if "certificates" in state:
+        import objcert
+        seen.audit = objcert.audit(state,ctx[1],seen,objects,catalog)
+        seen.certificates = objcert.protect(state["certificates"],seen.audit)
     return ctx[1], seen, normalized-seen
 
 

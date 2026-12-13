@@ -1,10 +1,15 @@
 """Check all locks and rebuild every accepted C and assembly unit from source."""
-import gate
-import symbols
+import argparse
+
+import objcert
+from common import dump_json, scratch
 
 if __name__ == "__main__":
-    state = symbols.ledger()
-    funcs, strict, normalized = gate.verify(state)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--objcert", action="store_true", help="also save fresh certificate evidence in scratch")
+    parser.add_argument("--publish-objcert", action="store_true", help="publish the reviewed D32 scopes")
+    args = parser.parse_args()
+    state, _, funcs, strict, normalized = objcert.replay(publish=args.publish_objcert)
     print(f"Verified {len(state['tus'])} TUs, {len(strict)} STRICT functions, "
           f"{sum(funcs[v]['size'] for v in strict)} bytes, {len(normalized)} RELOC_NORMALIZED")
     assembly = {v for v in strict if funcs[v]["kind"] == "asm"}
@@ -19,3 +24,9 @@ if __name__ == "__main__":
         print(label,len(values),"functions",sum(funcs[v]["size"] for v in values),"bytes")
     if not state["tus"]:
         print("Empty ledger, no accepted source to rebuild.")
+    for label,count in strict.certificates.items():
+        print(label,count)
+    if args.objcert or args.publish_objcert:
+        path = scratch()/"certificates.json"
+        dump_json(path,strict.audit)
+        print("Evidence",path)

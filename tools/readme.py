@@ -4,10 +4,9 @@ Run from the repository root: python tools/readme.py
 Only the block between the PROGRESS markers is rewritten; everything else in README.md is kept.
 """
 import re
-import gate
+import objcert
 import progress
 import status
-import symbols
 from datetime import date
 from pathlib import Path
 
@@ -18,11 +17,13 @@ WIDTH = 30
 
 
 def rows():
-    funcs, strict, normalized = gate.verify(symbols.ledger())
+    _, _, funcs, strict, normalized = objcert.replay()
     groups = progress.metrics(funcs, strict, normalized)
     groups["third-party-mve"] = status.mve_subtotal(funcs, strict, normalized)
-    return {name: {key: (v["functions"], v["bytes"]) for key, v in group.items()}
+    result = {name: {key: (v["functions"], v["bytes"]) for key, v in group.items()}
             for name, group in groups.items()}
+    result["certificates"] = strict.certificates
+    return result
 
 
 def bar(done, total):
@@ -70,6 +71,13 @@ def section(t):
         f"pending-binding (a referenced symbol's identity is still a reviewed hypothesis). A further "
         f"{game['RELOC_NORMALIZED'][0]} functions ({game['RELOC_NORMALIZED'][1]:,} B) match only with relocation "
         "fields masked and are not counted. The Watcom runtime library and import thunks are excluded.",
+        "",
+        "**D32 certificates** are counted separately from function totals.",
+        "",
+        "| Proof level | Certified |",
+        "|---|---:|",
+        f"| OBJECT_STRICT (rebuilt objects) | {t['certificates']['OBJECT_STRICT']} |",
+        f"| SEGMENT_STRICT (logical segments) | {t['certificates']['SEGMENT_STRICT']} |",
         END,
     ]
     return "\n".join(lines)

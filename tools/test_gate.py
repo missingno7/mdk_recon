@@ -12,6 +12,7 @@ import compare
 import funcmap
 import gate
 import libscan
+import objcert
 import object_data
 import omf
 import pe
@@ -420,6 +421,24 @@ class Proof(unittest.TestCase):
         self.assertEqual(self.compare(short,PADDED)["status"],"DIFF")
         short.segments[1].size -= 1
         self.assertEqual(self.compare(short,LEAF)["status"],"DIFF")
+
+    def test_object_unresolved_target(self):
+        mod = self.compile(GETTER)
+        i = mod.fixups[0].seg
+        db = symbols.Bindings()
+        with self.assertRaisesRegex(objcert.Unresolved,"unresolved relocation target"):
+            objcert.relocate(mod,{i:GET},db,self.img,TU)
+        db["_count"] = 0x4d4e60
+        db.status["_count"] = "hypothesis"
+        with self.assertRaisesRegex(objcert.Unresolved,"unresolved relocation target"):
+            objcert.relocate(mod,{i:GET},db,self.img,TU)
+        db.status["_count"] = "confirmed"
+        data,sites = objcert.relocate(mod,{i:GET},db,self.img,TU)
+        objcert.extent(self.img,GET,GET+len(data[i]),data[i],sites[i])
+        db["_count"] += 4
+        data,sites = objcert.relocate(mod,{i:GET},db,self.img,TU)
+        with self.assertRaisesRegex(objcert.Unresolved,"byte mismatch"):
+            objcert.extent(self.img,GET,GET+len(data[i]),data[i],sites[i])
 
     def test_wrong_absolute_target_and_site(self):
         m = self.compile(GETTER)
@@ -1219,6 +1238,103 @@ class Proof(unittest.TestCase):
         with self.assertRaises(ValueError):
             promote.proposal(proposal,src,TU,"base",{},catalog=db)
         self.assertFalse(state["tus"])
+
+
+class Certificates(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.img = pe.load()
+        cls.objects = {}
+        for tu in objcert.PAIR:
+            gate.compile_checked(ROOT/tu,tu,cc.default_profile(tu),objects=cls.objects)
+        cls.expected = [(objcert.PAIR[0],0,187),(objcert.PAIR[1],192,382)]
+        a,b = (next(s.data for s in cls.objects[tu][0].segments if s and s.name=="_TEXT")
+               for tu in objcert.PAIR)
+        cls.payload = bytes(a)+bytes(5)+bytes(b)
+
+    def check(self,rows,data):
+        objcert.check_run(self.img,0x45d800,0x45da3e,self.expected,rows,data)
+
+    def test_clean_link(self):
+        self.check(self.expected,self.payload)
+        run = objcert.pair(self.img,self.objects,{0x45d770,0x45da40})
+        self.assertEqual(run["placed"],self.expected)
+
+    def test_missing_fill(self):
+        with self.assertRaisesRegex(objcert.Unresolved,"missing or extra"):
+            self.check(self.expected,self.payload[:187]+self.payload[188:])
+        with self.assertRaisesRegex(objcert.Unresolved,"byte mismatch"):
+            self.check(self.expected,self.payload[:187]+b"x"+self.payload[188:])
+
+    def test_moved_contribution(self):
+        with self.assertRaisesRegex(objcert.Unresolved,"moved"):
+            self.check([self.expected[0],(objcert.PAIR[1],193,382)],self.payload)
+
+    def test_wrong_order(self):
+        with self.assertRaisesRegex(objcert.Unresolved,"wrong contribution order"):
+            self.check(self.expected[::-1],self.payload)
+
+    def test_external_placement_required(self):
+        funcs = funcmap.inventory(self.img)
+        v = 0x45d800
+        witness = objcert.incoming_reference(self.img,funcs,[v],v,v+187)
+        self.assertEqual(witness["target"],v)
+        funcs[v].update(callers=[],ptr_refs=["0045d800","00410f3b"])
+        with self.assertRaisesRegex(objcert.Unresolved,"no external reference"):
+            objcert.incoming_reference(self.img,funcs,[v],v,v+187)
+
+    def test_incoming_alignment(self):
+        self.assertEqual(objcert.fill(self.img,0x45d7f7,0x45d800,16),9)
+        with self.assertRaisesRegex(objcert.Unresolved,"excess fill"):
+            objcert.fill(self.img,0x45d7f7,0x45d810,16)
+
+    def test_published_scopes(self):
+        tu = objcert.PAIR[0]
+        part = dict(segment="_TEXT",va=0x45d800,size=187,fill_before=9)
+        row = dict(functions=2,fixups=0,contributions=[part])
+        segment = dict(start=0x499bac,end=0x499be8,sha256="fixture",
+                       placed=[("hugeval",0,8),("timeutil",8,52)])
+        result = dict(objects={tu:row,"unreviewed":row},blocked={},
+                      segments={"CONST2":segment},segment_errors={})
+        with patch.dict(objcert.REVIEWED,{tu:objcert.REVIEWED[tu]},clear=True):
+            saved = copy.deepcopy(objcert.reviewed(result))
+            self.assertEqual(objcert.protect(saved,result),dict(OBJECT_STRICT=1,SEGMENT_STRICT=1))
+            for kind,key in (("OBJECT_STRICT",tu),("SEGMENT_STRICT","CONST2")):
+                lost = copy.deepcopy(saved)
+                del lost[kind][key]
+                with self.assertRaises(objcert.Unresolved):
+                    objcert.protect(lost,result)
+            changed = copy.deepcopy(saved)
+            changed["SEGMENT_STRICT"]["CONST2"]["members"].reverse()
+            with self.assertRaises(objcert.Unresolved):
+                objcert.protect(changed,result)
+            part["va"] += 16
+            with self.assertRaisesRegex(objcert.Unresolved,"changed D32 scope"):
+                objcert.protect(saved,result)
+            del result["objects"][tu]
+            with self.assertRaisesRegex(objcert.Unresolved,"lost object"):
+                objcert.protect(saved,result)
+
+    def test_publication_requires_fresh_inputs(self):
+        with tempfile.TemporaryDirectory(dir=scratch()) as work:
+            ledger = Path(work)/"ledger.json"
+            lock = Path(work)/"writer.lock"
+            with patch.multiple(symbols,LEDGER=ledger,LOCK=lock), \
+                    patch.object(promote,"baseline",side_effect=[{"symbols":"a"},{"symbols":"b"}]), \
+                    patch.object(gate,"verify",return_value=({},gate.Claims(),set())), \
+                    patch.object(objcert,"audit",return_value={}), \
+                    patch.object(objcert,"reviewed",return_value={}):
+                with self.assertRaisesRegex(objcert.Unresolved,"stale inputs"):
+                    objcert.replay(publish=True)
+                self.assertFalse(ledger.exists())
+                self.assertFalse(lock.exists())
+
+    def test_runtime_segment(self):
+        proof = objcert.const2(self.img,{},dict(tus={}))
+        self.assertEqual((proof["start"],proof["end"]),(0x499bac,0x499be8))
+        with patch.dict(objcert.MEMBERS,hugeval=(0,"wrong")):
+            with self.assertRaisesRegex(objcert.Unresolved,"changed pinned member"):
+                objcert.const2(self.img,{},dict(tus={}))
 
 
 if __name__ == "__main__":
