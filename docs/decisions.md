@@ -211,3 +211,10 @@ must be recorded here with justification and review.
   fill; slices of pinned library members give no function or object credit. Initial scope is flat 32-bit Intel OMF
   with public concatenation; COFF, COMDAT, communal and special segments are out of scope until reviewed. Checker:
   tools/objcert.py through `verify.py`. No change to function proof, inventory or the existing ledger rules.
+- 2026-12-13 D33 (user direction): evidence-first ordering, refining D22's cost ladder. Work is routed by evidence
+  density. (1) Exploit fact-dense sources first: Mac PPC 1.0.1 traceback names, parameter lists and types
+  (research/mac); PS1 MAIN.SYM functions, globals, types, line numbers and source files (research/ps1,
+  research/crosswalk); the unoptimised Aug-1996 DOS demo (research/demo, demo2); external RE ports
+  (refs/external); strings, asserts and embedded paths. (2) Then free automation and the permuter, including
+  choice files derived from that evidence. (3) Reasoning-only matching without new evidence is the last resort.
+  An evidence-coverage matrix per remaining function decides the order.
