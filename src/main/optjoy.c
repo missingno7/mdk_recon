@@ -11,7 +11,7 @@ extern unsigned char joy_limit;
 void joystick_caps(int *, int *);
 void update_joystick(void);
 
-/* UNRESOLVED: unplaced CONST pool */
+/* 00428130 */
 void test_joy(void)
 {
     int x, y;
@@ -92,7 +92,7 @@ void close_joystick(int cancel)
     menu_mode = 11;
 }
 
-/* UNRESOLVED: unplaced CONST pool */
+/* 00428500 */
 void cycle_joy_axis(int row, int direction)
 {
     int axis = row - 4;
@@ -130,11 +130,11 @@ void toggle_joy_button(int action, int button)
 
 void sample_joystick(int, float *, int *);
 
-/* UNRESOLVED: extent 1699 != 1707, wrong switch targets */
+/* 00428638 */
 void joy_menu(void)
 {
     int row, i, j, buttons, ch;
-    char *map, label[12], action[12], axis[12];
+    char *map, axis[12], label[12], action[12];
     sample_joystick(joy_sample.mask, joy_sample.axis, &joy_sample.buttons);
     if (escape_key) {
         close_joystick(1);
@@ -156,7 +156,7 @@ void joy_menu(void)
             } else {
                 row = (pointer_y - 33) / 16;
                 if (row >= 0 && row < 16) {
-                    joy_row = joy_axes + 4 + row;
+                    joy_row = row + (joy_axes + 4);
                     i = (pointer_x - (428 - joy_buttons*16/2))/16;
                     if (i >= joy_buttons) i = joy_buttons - 1;
                     if (i < 0) i = 0;
@@ -230,12 +230,15 @@ void joy_menu(void)
     }
     joy_button_row(-1, "JOY_B", joy_sample.buttons, joy_buttons, -1);
     for (i = 0; i < 16; ++i) {
+        int *binding = joywbuttmapa;
         buttons = 0;
         for (j = 0; j < joy_buttons; ++j)
-            if (joywbuttmapa[j] & (1 << i)) buttons |= 1 << j;
+            if (binding[j] & (1 << i)) buttons |= 1 << j;
         sprintf(action, "JOY_B%c", 'A'+i);
-        joy_button_row(i, action, buttons, joy_buttons,
-                       joy_axes + 4 + i == joy_row ? joy_button : -1);
+        if (joy_axes + 4 + i == joy_row)
+            joy_button_row(i, action, buttons, joy_buttons, joy_button);
+        else
+            joy_button_row(i, action, buttons, joy_buttons, -1);
     }
     map = joywaxesmap;
     for (i = 0; i < joy_axes; ++i) {

@@ -3,9 +3,12 @@
 #include <math.h>
 #include "plane.h"
 
+/* Mac spellings with the established PC linkage names. */
+#define cyl_bsp_coll_trilist bsp_leaf_tri_test
+
 typedef void (*CollisionCallback)(Plane3D *, Triangle *, Point3D *, int);
 void bsp_sweep_node(BspNode *);
-int bsp_leaf_tri_test(Point3D *, Plane3D *, Point3D *, int, int, Triangle **);
+int cyl_bsp_coll_trilist(Point3D *, Plane3D *, Point3D *, int, int, Triangle **);
 void plane_pushout(Point3D *, Plane3D *, float);
 void plane_pushout_xy(Point3D *, Plane3D *, float);
 int cyl_pt_in_tri(Point3D *, Point3D *, Plane3D *, Point3D *, Point3D *, Point3D *);
@@ -44,7 +47,7 @@ Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
 {
     if (apln) *apln = NULL;
     if (!vertlist || !root) return NULL;
-    sweep_state_start = bsp_leaf_tri_test;
+    sweep_state_start = cyl_bsp_coll_trilist;
     vlist = vertlist;
     tlist = trilist;
     nodes = root;
@@ -86,7 +89,6 @@ Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
     return NULL;
 }
 
-/* UNRESOLVED: object references unproved */
 Plane3D *cyl_bsp_col_plane(void)
 {
     return hitpln;
@@ -187,8 +189,7 @@ far_side:
     }
 }
 
-/* UNRESOLVED: object references unproved */
-int bsp_leaf_tri_test(Point3D *pos, Plane3D *normal, Point3D *cyl,
+int cyl_bsp_coll_trilist(Point3D *pos, Plane3D *normal, Point3D *cyl,
                       int count, int start, Triangle **trime)
 {
     Triangle *tri = &tlist[start];

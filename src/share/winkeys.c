@@ -27,7 +27,6 @@ void update_scan_code(int down, int scan, int extended)
     }
 }
 
-/* UNRESOLVED: byte mismatch at +b9 */
 void poll_keyboard(void)
 {
     DeviceEvent events[64];
@@ -58,8 +57,8 @@ void poll_keyboard(void)
                 unsigned long mask;
                 if (scan > 127)
                     scan = extended_scan_codes[scan & 127];
-                index = scan >> 5;
                 down = events[i].data & 0x80;
+                index = scan >> 5;
                 mask = 1UL << (scan & 31);
                 if (down) {
                     key_bits->pressed[index] |= mask;

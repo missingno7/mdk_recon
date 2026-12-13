@@ -227,9 +227,9 @@ void start_level(int level)
     traversal_init(0);
 }
 
-extern int check_speed, slide_request;
-
-extern int debug_key1, debug_key2, debug_key3, level_select;
+/* Scalar views of KeyInfo.right1, debug_key1, skey1 and dkey1. */
+extern int check_speed, right_pressed_once;
+extern int debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select;
 extern int fire_ticks, on_target_ticks, rounds_fired, hits, headshots;
 extern int enemies_created, enemies_killed;
 
@@ -253,10 +253,8 @@ void check_level_keys(void);
 
 void FALL3D_Init(void);
 void STREAM_init(void);
-
-
-
-
+void report_error(char *);
+int SAVE_LoadSavedGame(char *);
 
 void fade_out(int);
 int large_width(char *);
@@ -265,16 +263,18 @@ void front_label(int, int, int, char *);
 #define RESET_SLIDE() do { slide_time = 0; if (slide_index == 1) slide_time = 999; } while (0)
 
 /* 004265c0 */
-/* UNRESOLVED: same-size */ void options_action(void)
+void options_action(void)
 {
     char path[256];
-    char *resume, *start, *load, *options, *quit;
-    int a, b, c, d, e, width, row, change;
+    int resume_width, start_width;
+    char *load;
+    char *resume, *options, *quit, *start;
+    int load_width, options_width, quit_width, width, row, change;
     unsigned char *palette;
     if (check_speed) {
         stop_song();
         if (measure_speed() < 30.0) {
-            showMessage(resource_find("FAIL486"));
+            report_error(resource_find("FAIL486"));
             quit_game = 1;
             return;
         }
@@ -328,7 +328,7 @@ void front_label(int, int, int, char *);
             end_options();
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
-            if (!loadGame(path)) options_init(0);
+            if (!SAVE_LoadSavedGame(path)) options_init(0);
         } else if (front_row == 1) {
             end_options();
             MDK_StartGame(0);
@@ -350,7 +350,7 @@ void front_label(int, int, int, char *);
             requested_level = 0;
             return;
         }
-        if (debug_key1) {
+        if (debug_f_pressed) {
             MDK_SetupGame();
             MDK_SetupLevel(4);
             player.health = 100;
@@ -358,7 +358,7 @@ void front_label(int, int, int, char *);
             FALL3D_Init();
             return;
         }
-        if (debug_key2) {
+        if (debug_s_pressed) {
             start_frame();
             MDK_SetupGame();
             MDK_SetupLevel(0);
@@ -366,7 +366,7 @@ void front_label(int, int, int, char *);
             STREAM_init();
             return;
         }
-        if (debug_key3) {
+        if (debug_d_pressed) {
             start_frame();
             MDK_SetupGame();
             MDK_SetupLevel(0);
@@ -385,7 +385,7 @@ void front_label(int, int, int, char *);
         }
     }
     slide_time += g_timing.g_frame_dt;
-    change = slide_request && slide_index >= 0;
+    change = right_pressed_once && slide_index >= 0;
     if (!slide_index && slide_time >= 5.0) change = 1;
     if (slide_index == 1 && slide_time >= 4.0) change = 1;
     if (slide_index > 1 && slide_time >= 2.0) change = 1;
@@ -418,32 +418,32 @@ void front_label(int, int, int, char *);
     if (slide_index == 1) goto pointer;
     {
         resume = resource_find("OPT0");
-        a = large_width(resume);
+        resume_width = large_width(resume);
         start = resource_find("OPT1");
-        b = large_width(start);
+        start_width = large_width(start);
         load = resource_find("OPT2");
-        c = large_width(load);
+        load_width = large_width(load);
         options = resource_find("OPT3");
-        d = large_width(options);
+        options_width = large_width(options);
         quit = resource_find("OPT4");
-        e = large_width(quit);
-        width = b;
-        if (d > width) width = d;
-        if (e > width) width = e;
-        if (width < c) width = c;
-        if (a > width) width = a;
-        width /= 2;
+        quit_width = large_width(quit);
+        width = start_width;
+        if (options_width > width) width = options_width;
+        if (quit_width > width) width = quit_width;
+        if (width < load_width) width = load_width;
+        if (resume_width > width) width = resume_width;
+        row = width / 2;
         if (resume_available) {
-            front_label(front_row == 0, width, 31, resume);
-            front_label(front_row == 1, width, 67, start);
-            front_label(front_row == 2, width, 103, load);
-            front_label(front_row == 3, width, 139, options);
-            front_label(front_row == 4, width, 175, quit);
+            front_label(front_row == 0, row, 31, resume);
+            front_label(front_row == 1, row, 67, start);
+            front_label(front_row == 2, row, 103, load);
+            front_label(front_row == 3, row, 139, options);
+            front_label(front_row == 4, row, 175, quit);
         } else {
-            front_label(front_row == 1, width, 31, start);
-            front_label(front_row == 2, width, 67, load);
-            front_label(front_row == 3, width, 103, options);
-            front_label(front_row == 4, width, 139, quit);
+            front_label(front_row == 1, row, 31, start);
+            front_label(front_row == 2, row, 67, load);
+            front_label(front_row == 3, row, 103, options);
+            front_label(front_row == 4, row, 139, quit);
         }
     }
 pointer:

@@ -2,6 +2,9 @@
 #include "loading.h"
 #include "palette.h"
 
+/* Mac spellings with the established PC linkage names. */
+#define gf_copyrect draw_picture
+
 /* UNRESOLVED: extent 156 != 160 */
 void outline_box(int color, int left, int top, int right, int bottom)
 {
@@ -47,16 +50,16 @@ void draw_disabled_box(int color, int left, int top, int right, int bottom)
 {
 }
 
-/* UNRESOLVED: extent 110 != 109 */
-void draw_picture(int x, int y, int width, int height, byte *picture)
+void gf_copyrect(int x, int y, int width, int height, byte *picture)
 {
     unsigned short *pixels, *row;
+    unsigned short *base;
     int pitch, count;
 
     lockFrame(&pixels, &pitch);
     pitch >>= 1;
-    row = pixels + pitch * y;
-    row += x;
+    base = pixels + pitch * y;
+    row = base + x;
     while (height-- > 0) {
         count = width;
         while (count-- > 0)

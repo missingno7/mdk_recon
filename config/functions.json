@@ -60624,15 +60624,16 @@
   },
   {
    "va": "004645a8",
-   "end": "004645bf",
+   "end": "004645b0",
    "kind": "padding",
-   "evidence": "unowned filler"
+   "evidence": "zero fill after RET at 004645a7"
   },
   {
-   "va": "004645bf",
+   "va": "004645b0",
    "end": "004645c8",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "data-in-code",
+   "object_prefix": true,
+   "evidence": "HIGHLOW 004668bf and 00469d99 load 004645b0 and 004645bc for three MOVSD each"
   },
   {
    "va": "004645c8",

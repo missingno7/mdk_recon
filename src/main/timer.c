@@ -2,6 +2,14 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Mac spellings with the established PC linkage names. */
+#define zap_framerate timer_reset
+#define TIMER_update_framerate timer_frame
+#define TIMER_do_framerate timer_update
+#define TIMER_fillout_framerate timer_compute
+#define TIMER_wait_frame finish_frame
+#define TIMER_GetTimer profile_counter
+
 #include "mdktime.h"
 #include "mdkstate.h"
 extern unsigned processor_flags;
@@ -21,8 +29,8 @@ typedef struct {
     int remainder;
 } FrameTimer;
 #pragma pack()
-void timer_update(FrameTimer *);
-void timer_compute(FrameTimer *);
+void TIMER_do_framerate(FrameTimer *);
+void TIMER_fillout_framerate(FrameTimer *);
 
 /* Hardware operation in the original. No matching C intrinsic established. */
 unsigned timestamp_low(void);
@@ -38,8 +46,7 @@ static unsigned used = 0, start_cycles = 0;
 static char profile_names[32][16];
 static unsigned profile_cycles[32];
 
-/* UNRESOLVED: object references unproved */
-void timer_reset(FrameTimer *t)
+void zap_framerate(FrameTimer *t)
 {
     t->frame.scale = 1;
     t->frame.g_frame_dt_ticks = 1;
@@ -49,13 +56,12 @@ void timer_reset(FrameTimer *t)
     t->remainder = 0;
 }
 
-/* UNRESOLVED: object references unproved */
-void timer_frame(void)
+void TIMER_update_framerate(void)
 {
     char message[256];
 
     if (demo.playing) {
-        timer_update(&playback);
+        TIMER_do_framerate(&playback);
         drawscreen = 1;
         if (!readPacket(RATE, &g_timing.frame.rate)) {
             sprintf(message, "FATAL - cannot find framerate");
@@ -63,7 +69,7 @@ void timer_frame(void)
             memcpy(&g_timing, &playback, sizeof(FrameTimer));
             return;
         }
-        timer_compute(&g_timing);
+        TIMER_fillout_framerate(&g_timing);
         demo.demototalframes += g_timing.frame.rate;
         demo.playbacktotalframes += playback.frame.rate;
         if (demo.demototalframes > demo.playbacktotalframes) {
@@ -81,19 +87,18 @@ void timer_frame(void)
         }
     } else {
         drawscreen = 1;
-        timer_update(&g_timing);
+        TIMER_do_framerate(&g_timing);
         if (demo.recording)
             writePacket(RATE, &g_timing.frame.rate);
     }
 }
 
-/* UNRESOLVED: object references unproved */
-void timer_update(FrameTimer *t)
+void TIMER_do_framerate(FrameTimer *t)
 {
     unsigned now = time_ms();
 
     if (!last_ms) {
-        timer_reset(t);
+        zap_framerate(t);
         last_ms = now;
         next_ms = now + 34;
         return;
@@ -109,13 +114,12 @@ void timer_update(FrameTimer *t)
         }
     }
     t->frame.rate = (now - last_ms) * 120 / 1000;
-    timer_compute(t);
+    TIMER_fillout_framerate(t);
     last_ms += t->frame.rate * (1000.0 / 120.0);
     next_ms = last_ms + 34;
 }
 
-/* UNRESOLVED: object references unproved */
-void timer_compute(FrameTimer *t)
+void TIMER_fillout_framerate(FrameTimer *t)
 {
     t->frame.scale = t->frame.rate * 0.25;
     t->frame.g_frame_dt_ticks = t->frame.g_frame_dt_ticks * 0.75 + t->frame.scale * 0.25;
@@ -134,15 +138,14 @@ void timer_compute(FrameTimer *t)
     }
 }
 
-/* UNRESOLVED: object references unproved */
-void finish_frame(void)
+void TIMER_wait_frame(void)
 {
     int saved_mode = timer_mode;
     int saved_draw = drawscreen;
 
     drawscreen = 1;
     timer_mode = 1;
-    timer_update(&g_timing);
+    TIMER_do_framerate(&g_timing);
     timer_mode = saved_mode;
     drawscreen = saved_draw;
 }
@@ -164,8 +167,7 @@ unsigned read_cycles(void)
     return 0;
 }
 
-/* UNRESOLVED: object references unproved */
-unsigned *profile_counter(char *name)
+unsigned *TIMER_GetTimer(char *name)
 {
     int i;
 

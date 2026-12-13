@@ -7,6 +7,8 @@
 #include "menu.h"
 #include "3d_snd2.h"
 
+/* Mac spellings with the established PC linkage names. */
+#define ENDPOLY_Check4Split splitPoly
 #pragma pack(1)
 typedef struct BspNode {
     float a, b, c, d;
@@ -18,8 +20,6 @@ typedef struct BspNode {
     void *pospvs, *negpvs, *front, *rear;
 } BspNode;
 typedef struct { float x, y, z, sx, sy; int clipflags; } Point3D2D;
-
-
 
 
 
@@ -106,7 +106,7 @@ extern Damp damp_loc;
 void ENDLEV_SortPolyIn(arena_struct *);
 void ENDLEV_ActivatePolygon(EndPolyRec *);
 void ENDLEV_DrawPoly(BspObject *);
-int splitPoly(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *);
+int ENDPOLY_Check4Split(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *);
 void ENDPOLY_GetAvgPnt(EndPoly *), rotatePoly(EndPoly *), tumblePoly(EndPoly *, float *);
 #define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0))
 #define USE_SECOND (damp_arenashow && !damp_mat_loading && damp_arenashowon)
@@ -260,16 +260,15 @@ void ENDLEV_ActivatePolygon(EndPolyRec *p)
     poly->me.t3 = 2;
     p->mytri->extra.flags |= 0x30;
     poly->angvel = 0;
-    poly->fn = splitPoly;
+    poly->fn = ENDPOLY_Check4Split;
 }
 
 #define LENGTH_SQ(v) ((v).x*(v).x + (v).y*(v).y + (v).z*(v).z)
-/* UNRESOLVED: same-size */
-int splitPoly(EndPoly *p)
+int ENDPOLY_Check4Split(EndPoly *p)
 {
     Point3D a, b, d;
     TexUV uv;
-    float ab, bc, ac;
+    float bc, ab, ac;
     Point3D *first, *second;
     TexUV *t1, *t2;
     EndPoly *child;
@@ -330,14 +329,13 @@ int splitPoly(EndPoly *p)
         *first = d;
         *t1 = uv;
         /* Same member offsets in the new polygon. */
-        *(Point3D *)((char *)child + ((char *)second - (char *)p)) = d;
-        *(TexUV *)((char *)child + ((char *)t2 - (char *)p)) = uv;
+        *(Point3D *)((unsigned)second + (unsigned)child - (unsigned)p) = d;
+        *(TexUV *)((unsigned)t2 + (unsigned)child - (unsigned)p) = uv;
         ENDPOLY_GetAvgPnt(p);
         ENDPOLY_GetAvgPnt(child);
     }
     return 0;
 }
-/* UNRESOLVED: same-size */
 int delayPoly(EndPoly *p)
 {
     p->angvel -= g_timing.g_frame_dt_ticks;

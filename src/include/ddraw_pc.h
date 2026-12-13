@@ -12,11 +12,15 @@ typedef struct { DWORD part1; unsigned short part2, part3; unsigned char part4[8
 
 
 
-/* DirectX 3 capabilities record. This unit reads only dwCaps. */
+/* DirectX 3 capabilities record. */
+#pragma pack(1)
 typedef struct {
     DWORD dwSize, dwCaps;
-    DWORD capability_fields[77];
+    DWORD before_video_memory[13];
+    DWORD dwVidMemTotal, dwVidMemFree;
+    DWORD remaining_caps[62];
 } DrawCaps;
+#pragma pack()
 
 typedef int (WINAPI *DrawEnumerateProc)(DrawGUID *, char *, char *, void *);
 
@@ -52,7 +56,7 @@ struct DirectDraw2 { const DirectDraw2Vtbl *lpVtbl; };
 struct DrawPalette { const DrawPaletteVtbl *lpVtbl; };
 
 HRESULT WINAPI DirectDrawCreate(DrawGUID *, DirectDraw **, void *);
-HRESULT WINAPI DirectDrawEnumerateA(DrawEnumerateProc, void *);
+HRESULT WINAPI DirectDrawEnumerateA_thunk(DrawEnumerateProc, void *);
 WINIMPORT void *WINAPI CreateFontA(int, int, int, int, int, DWORD, DWORD,
     DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, const char *);
 

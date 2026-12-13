@@ -1588,6 +1588,22 @@
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "DDRAW.dll!DirectDrawEnumerateA"
   },
+  "DirectDrawEnumerateA_thunk": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048e3c4",
+   "external": "_DirectDrawEnumerateA_thunk@8",
+   "abi_evidence": "Watcom stdcall OMF decoration _DirectDrawEnumerateA_thunk@8 in src/main/optperf.c",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c show_diagnostics_ field 0042b248, addend 00000000",
+   "witness": {
+    "public": "show_diagnostics_",
+    "site": 4371016,
+    "target": 4776900
+   }
+  },
   "DirectInputCreateA": {
    "va": "0048f42c",
    "kind": "func",
@@ -1607,6 +1623,22 @@
    "external": "__imp__DirectSoundCreate",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "DSOUND.dll!DirectSoundCreate"
+  },
+  "DirectSoundCreate_thunk": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048e3b8",
+   "external": "_DirectSoundCreate_thunk@12",
+   "abi_evidence": "Watcom stdcall OMF decoration _DirectSoundCreate_thunk@12 in src/share/winsound.c",
+   "status": "hypothesis",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SoundInit_ field 0046eedb, addend 00000000",
+   "witness": {
+    "public": "SoundInit_",
+    "site": 4648667,
+    "target": 4776888
+   }
   },
   "DispatchMessageA": {
    "va": "0048f2a8",
@@ -4215,10 +4247,24 @@
   "STREAM_init": {
    "va": "00433b50",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/options.c options_action_ field 00426a5e, addend 00000000",
+   "provenance": "promote / src/main/options.c",
+   "aliases": [],
+   "tu": "src/main/options.c",
+   "previous": {
+    "va": "00433b50",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   },
+   "witness": {
+    "public": "options_action_",
+    "site": 4352606,
+    "target": 4406096
+   }
   },
   "SameFile": {
    "aliases": [],
@@ -4424,42 +4470,69 @@
    "aliases": [],
    "kind": "func",
    "va": "0046ef9c",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_UnInit_ field 00402c42, addend 00000000",
-   "witness": {
-    "public": "SOUND_UnInit_",
-    "site": 4205634,
-    "target": 4648860
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndExit_ full extent 48",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046ef9c",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_UnInit_ field 00402c42, addend 00000000",
+    "witness": {
+     "public": "SOUND_UnInit_",
+     "site": 4205634,
+     "target": 4648860
+    }
    }
   },
   "SndFree": {
    "aliases": [],
    "kind": "func",
    "va": "0046f408",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_Free_ field 00403bd6, addend 00000000",
-   "witness": {
-    "public": "SOUND_Free_",
-    "site": 4209622,
-    "target": 4649992
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndFree_ full extent 43",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f408",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_Free_ field 00403bd6, addend 00000000",
+    "witness": {
+     "public": "SOUND_Free_",
+     "site": 4209622,
+     "target": 4649992
+    }
    }
   },
   "SndFrequency": {
    "aliases": [],
    "kind": "func",
    "va": "0046f018",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c sound_play_2d_freq_ex_ field 00403108, addend 00000000",
-   "witness": {
-    "public": "sound_play_2d_freq_ex_",
-    "site": 4206856,
-    "target": 4648984
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndFrequency_ full extent 44",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f018",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c sound_play_2d_freq_ex_ field 00403108, addend 00000000",
+    "witness": {
+     "public": "sound_play_2d_freq_ex_",
+     "site": 4206856,
+     "target": 4648984
+    }
    }
   },
   "SndInit": {
@@ -4498,42 +4571,69 @@
    "aliases": [],
    "kind": "func",
    "va": "0046f3b0",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c snd_load_ field 00403b0f, addend 00000000",
-   "witness": {
-    "public": "snd_load_",
-    "site": 4209423,
-    "target": 4649904
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndLoad_ full extent 88",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f3b0",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c snd_load_ field 00403b0f, addend 00000000",
+    "witness": {
+     "public": "snd_load_",
+     "site": 4209423,
+     "target": 4649904
+    }
    }
   },
   "SndPan": {
    "aliases": [],
    "kind": "func",
    "va": "0046f044",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_ProcessSound_ field 00403612, addend 00000000",
-   "witness": {
-    "public": "SOUND_ProcessSound_",
-    "site": 4208146,
-    "target": 4649028
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndPan_ full extent 52",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f044",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_ProcessSound_ field 00403612, addend 00000000",
+    "witness": {
+     "public": "SOUND_ProcessSound_",
+     "site": 4208146,
+     "target": 4649028
+    }
    }
   },
   "SndPause": {
    "aliases": [],
    "kind": "func",
    "va": "0046f320",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_Pause_ field 00403192, addend 00000000",
-   "witness": {
-    "public": "SOUND_Pause_",
-    "site": 4206994,
-    "target": 4649760
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndPause_ full extent 72",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f320",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_Pause_ field 00403192, addend 00000000",
+    "witness": {
+     "public": "SOUND_Pause_",
+     "site": 4206994,
+     "target": 4649760
+    }
    }
   },
   "SndPlay": {
@@ -4577,42 +4677,69 @@
    "aliases": [],
    "kind": "func",
    "va": "0046f368",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_Resume_ field 00403201, addend 00000000",
-   "witness": {
-    "public": "SOUND_Resume_",
-    "site": 4207105,
-    "target": 4649832
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndResume_ full extent 72",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f368",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_Resume_ field 00403201, addend 00000000",
+    "witness": {
+     "public": "SOUND_Resume_",
+     "site": 4207105,
+     "target": 4649832
+    }
    }
   },
   "SndStop": {
    "aliases": [],
    "kind": "func",
    "va": "0046f2d8",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_StopDup_ field 00402d29, addend 00000000",
-   "witness": {
-    "public": "SOUND_StopDup_",
-    "site": 4205865,
-    "target": 4649688
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndStop_ full extent 52",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f2d8",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_StopDup_ field 00402d29, addend 00000000",
+    "witness": {
+     "public": "SOUND_StopDup_",
+     "site": 4205865,
+     "target": 4649688
+    }
    }
   },
   "SndVolume": {
    "aliases": [],
    "kind": "func",
    "va": "0046efcc",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c SOUND_SetVolume_ field 00403311, addend 00000000",
-   "witness": {
-    "public": "SOUND_SetVolume_",
-    "site": 4207377,
-    "target": 4648908
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndVolume_ full extent 76",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046efcc",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c SOUND_SetVolume_ field 00403311, addend 00000000",
+    "witness": {
+     "public": "SOUND_SetVolume_",
+     "site": 4207377,
+     "target": 4648908
+    }
    }
   },
   "SoundInit": {
@@ -4620,15 +4747,25 @@
    "kind": "func",
    "va": "0046eeb0",
    "scope": "src/share/winsound.c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/share/winsound.c",
    "provenance": "promote / src/share/winsound.c",
-   "evidence": "reviewed same-object placement, src/share/winsound.c SndInit_ at 0046ef7e",
-   "witness": {
-    "public": "SndInit_",
-    "site": 4648830,
-    "target": 4648624,
-    "same_object": true
+   "evidence": "src/share/winsound.c SoundInit_ full extent 200",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046eeb0",
+    "scope": "src/share/winsound.c",
+    "status": "hypothesis",
+    "tu": "src/share/winsound.c",
+    "provenance": "promote / src/share/winsound.c",
+    "evidence": "reviewed same-object placement, src/share/winsound.c SndInit_ at 0046ef7e",
+    "witness": {
+     "public": "SndInit_",
+     "site": 4648830,
+     "target": 4648624,
+     "same_object": true
+    }
    }
   },
   "SplitName": {
@@ -6928,6 +7065,16 @@
    "provenance": "promote / src/main/gfx_rle.c",
    "evidence": "src/main/gfx_rle.c alloc_screen_ full extent 84"
   },
+  "alloc_sound_buffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046ec98",
+   "scope": "src/share/winsound.c",
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c alloc_sound_buffer_ full extent 64"
+  },
   "alloc_texture_slot": {
    "aliases": [],
    "kind": "func",
@@ -8299,10 +8446,19 @@
   "bsp_leaf_tri_test": {
    "va": "00409c40",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:121)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/share/cyl_coll.c bsp_leaf_tri_test_ full extent 172",
+   "provenance": "promote / src/share/cyl_coll.c",
+   "aliases": [],
+   "tu": "src/share/cyl_coll.c",
+   "previous": {
+    "va": "00409c40",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:121)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "bsp_segment_hit2": {
    "va": "00421708",
@@ -8812,14 +8968,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00415ff0",
-   "status": "hypothesis",
-   "tu": "src/main/optutil.c",
-   "provenance": "promote / src/main/optutil.c",
-   "evidence": "src/main/optutil.c draw_menu_text_ field 0042c4fa, addend 00000000",
-   "witness": {
-    "public": "draw_menu_text_",
-    "site": 4375802,
-    "target": 4284400
+   "status": "matched",
+   "tu": "src/main/gf_text.c",
+   "provenance": "promote / src/main/gf_text.c",
+   "evidence": "src/main/gf_text.c center_scaled_ full extent 199",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00415ff0",
+    "status": "hypothesis",
+    "tu": "src/main/optutil.c",
+    "provenance": "promote / src/main/optutil.c",
+    "evidence": "src/main/optutil.c draw_menu_text_ field 0042c4fa, addend 00000000",
+    "witness": {
+     "public": "draw_menu_text_",
+     "site": 4375802,
+     "target": 4284400
+    }
    }
   },
   "center_window_cursor": {
@@ -8955,6 +9120,20 @@
    "tu": "src/main/tr_bull.c",
    "provenance": "promote / src/main/tr_bull.c",
    "evidence": "src/main/tr_bull.c check_part_in_area_ full extent 316"
+  },
+  "check_speed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574310",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 004265d0, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4351440,
+    "target": 5718800
+   }
   },
   "chunks": {
    "va": "004d4c54",
@@ -9331,6 +9510,15 @@
    "provenance": "promote / src/main/optmenu.c",
    "evidence": "src/main/optmenu.c close_options_ full extent 144"
   },
+  "close_performance": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042a9ec",
+   "status": "matched",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c close_performance_ full extent 68"
+  },
   "close_sound_stream": {
    "aliases": [],
    "kind": "func",
@@ -9452,15 +9640,25 @@
    "kind": "func",
    "va": "0046ee28",
    "scope": "src/share/winsound.c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/share/winsound.c",
    "provenance": "promote / src/share/winsound.c",
-   "evidence": "reviewed same-object placement, src/share/winsound.c SndPoll_ at 0046f310",
-   "witness": {
-    "public": "SndPoll_",
-    "site": 4649744,
-    "target": 4648488,
-    "same_object": true
+   "evidence": "src/share/winsound.c collect_finished_sounds_ full extent 136",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046ee28",
+    "scope": "src/share/winsound.c",
+    "status": "hypothesis",
+    "tu": "src/share/winsound.c",
+    "provenance": "promote / src/share/winsound.c",
+    "evidence": "reviewed same-object placement, src/share/winsound.c SndPoll_ at 0046f310",
+    "witness": {
+     "public": "SndPoll_",
+     "site": 4649744,
+     "target": 4648488,
+     "same_object": true
+    }
    }
   },
   "collect_sound_duplicates": {
@@ -9468,15 +9666,25 @@
    "kind": "func",
    "va": "0046edb8",
    "scope": "src/share/winsound.c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/share/winsound.c",
    "provenance": "promote / src/share/winsound.c",
-   "evidence": "reviewed same-object placement, src/share/winsound.c SndPoll_ at 0046f315",
-   "witness": {
-    "public": "SndPoll_",
-    "site": 4649749,
-    "target": 4648376,
-    "same_object": true
+   "evidence": "src/share/winsound.c collect_sound_duplicates_ full extent 112",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046edb8",
+    "scope": "src/share/winsound.c",
+    "status": "hypothesis",
+    "tu": "src/share/winsound.c",
+    "provenance": "promote / src/share/winsound.c",
+    "evidence": "reviewed same-object placement, src/share/winsound.c SndPoll_ at 0046f315",
+    "witness": {
+     "public": "SndPoll_",
+     "site": 4649749,
+     "target": 4648376,
+     "same_object": true
+    }
    }
   },
   "collide_aliens": {
@@ -9833,6 +10041,20 @@
     "target": 5719212
    }
   },
+  "cpu_type": {
+   "aliases": [],
+   "kind": "data",
+   "va": "005742f0",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c show_diagnostics_ field 0042b18f, addend 00000000",
+   "witness": {
+    "public": "show_diagnostics_",
+    "site": 4370831,
+    "target": 5718768
+   }
+  },
   "create_bullet": {
    "va": "00461e88",
    "kind": "func",
@@ -9908,6 +10130,22 @@
     }
    },
    "tu": "src/main/traverse.c"
+  },
+  "create_sample_buffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046f078",
+   "scope": "src/share/winsound.c",
+   "status": "hypothesis",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "reviewed same-object placement, src/share/winsound.c SndLoad_ at 0046f3f9",
+   "witness": {
+    "public": "SndLoad_",
+    "site": 4649977,
+    "target": 4649080,
+    "same_object": true
+   }
   },
   "create_texture": {
    "aliases": [],
@@ -10030,6 +10268,33 @@
    "provenance": "promote / src/main/optdispl.c",
    "evidence": "src/main/optdispl.c cycle_brightness_ full extent 84"
   },
+  "cycle_joy_axis": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428500",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c cycle_joy_axis_ full extent 212"
+  },
+  "cycle_mouse_axis": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042a110",
+   "status": "matched",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c cycle_mouse_axis_ full extent 212"
+  },
+  "cyl_bsp_col_plane": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00409674",
+   "status": "matched",
+   "tu": "src/share/cyl_coll.c",
+   "provenance": "promote / src/share/cyl_coll.c",
+   "evidence": "src/share/cyl_coll.c cyl_bsp_col_plane_ full extent 12"
+  },
   "cyl_bsp_coll": {
    "va": "004093e0",
    "kind": "func",
@@ -10062,6 +10327,21 @@
     "public": "tpush_alien_",
     "site": 4588039,
     "target": 4232160
+   }
+  },
+  "cyl_pt_in_tri": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00409de0",
+   "status": "hypothesis",
+   "tu": "src/share/cyl_coll.c",
+   "provenance": "promote / src/share/cyl_coll.c",
+   "evidence": "reviewed same-object placement, src/share/cyl_coll.c bsp_leaf_tri_test_ at 00409ccc",
+   "witness": {
+    "public": "bsp_leaf_tri_test_",
+    "site": 4234444,
+    "target": 4234720,
+    "same_object": true
    }
   },
   "d3d_backdrop_uv": {
@@ -11261,6 +11541,20 @@
    "provenance": "promote / src/main/muse5.c",
    "evidence": "src/main/muse5.c dant10_dant_die_ full extent 80"
   },
+  "dd_hardware_caps": {
+   "aliases": [],
+   "kind": "data",
+   "va": "005833a0",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c show_diagnostics_ field 0042b27a, addend 0000003c",
+   "witness": {
+    "public": "show_diagnostics_",
+    "site": 4371066,
+    "target": 5780444
+   }
+  },
   "deactivate_arena": {
    "aliases": [],
    "kind": "func",
@@ -11290,6 +11584,20 @@
     "public": "free_all_debris_",
     "site": 4586559,
     "target": 5717100
+   }
+  },
+  "debug_d_pressed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ea60",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 00426973, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4352371,
+    "target": 5761632
    }
   },
   "debug_enabled": {
@@ -11343,6 +11651,34 @@
      "site": 4343237,
      "target": 4235984
     }
+   }
+  },
+  "debug_f_pressed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ea64",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 00426959, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4352345,
+    "target": 5761636
+   }
+  },
+  "debug_s_pressed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ea80",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 00426966, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4352358,
+    "target": 5761664
    }
   },
   "decoy": {
@@ -11565,6 +11901,34 @@
     "public": "update_d3d_options_",
     "site": 4678343,
     "target": 4793096
+   }
+  },
+  "di_keyboard": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00492284",
+   "status": "hypothesis",
+   "tu": "src/share/winkeys.c",
+   "provenance": "promote / src/share/winkeys.c",
+   "evidence": "src/share/winkeys.c poll_keyboard_ field 0046e388, addend 00000000",
+   "witness": {
+    "public": "poll_keyboard_",
+    "site": 4645768,
+    "target": 4792964
+   }
+  },
+  "di_keyboard_acquired": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004922b4",
+   "status": "hypothesis",
+   "tu": "src/share/winkeys.c",
+   "provenance": "promote / src/share/winkeys.c",
+   "evidence": "src/share/winkeys.c poll_keyboard_ field 0046e395, addend 00000000",
+   "witness": {
+    "public": "poll_keyboard_",
+    "site": 4645781,
+    "target": 4793012
    }
   },
   "diagnostic_buffer": {
@@ -12080,6 +12444,21 @@
     "aliases": []
    }
   },
+  "draw_diagnostic_lines": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042b468",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "reviewed same-object placement, src/main/optperf.c show_diagnostics_ at 0042b42d",
+   "witness": {
+    "public": "show_diagnostics_",
+    "site": 4371501,
+    "target": 4371560,
+    "same_object": true
+   }
+  },
   "draw_disabled_box": {
    "aliases": [],
    "kind": "func",
@@ -12192,14 +12571,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00420bd0",
-   "status": "hypothesis",
-   "tu": "src/main/tr_pick.c",
-   "provenance": "promote / src/main/tr_pick.c",
-   "evidence": "src/main/tr_pick.c draw_pickups_ field 0046cdb5, addend 00000000",
-   "witness": {
-    "public": "draw_pickups_",
-    "site": 4640181,
-    "target": 4328400
+   "status": "matched",
+   "tu": "src/main/hud.c",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c draw_number_ full extent 224",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00420bd0",
+    "status": "hypothesis",
+    "tu": "src/main/tr_pick.c",
+    "provenance": "promote / src/main/tr_pick.c",
+    "evidence": "src/main/tr_pick.c draw_pickups_ field 0046cdb5, addend 00000000",
+    "witness": {
+     "public": "draw_pickups_",
+     "site": 4640181,
+     "target": 4328400
+    }
    }
   },
   "draw_palette_span": {
@@ -12238,14 +12626,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0041f5c0",
-   "status": "hypothesis",
-   "tu": "src/main/loading.c",
-   "provenance": "promote / src/main/loading.c",
-   "evidence": "src/main/loading.c draw_loading_ field 00422a77, addend 00000000",
-   "witness": {
-    "public": "draw_loading_",
-    "site": 4336247,
-    "target": 4322752
+   "status": "matched",
+   "tu": "src/main/gfx_rect.c",
+   "provenance": "promote / src/main/gfx_rect.c",
+   "evidence": "src/main/gfx_rect.c draw_picture_ full extent 109",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0041f5c0",
+    "status": "hypothesis",
+    "tu": "src/main/loading.c",
+    "provenance": "promote / src/main/loading.c",
+    "evidence": "src/main/loading.c draw_loading_ field 00422a77, addend 00000000",
+    "witness": {
+     "public": "draw_loading_",
+     "site": 4336247,
+     "target": 4322752
+    }
    }
   },
   "draw_pointer": {
@@ -12389,10 +12786,29 @@
   "draw_updatetimer": {
    "va": "00420cb0",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM draw_updatetimer via research/crosswalk/ | two angles wrapped using 6.28318530717958 at PC 0049486c, exactly PS double 411921fb54442d11 divided by 65536 | calls draw_updatetimer2 | called by draw_hud",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/hud.c draw_updatetimer_ full extent 216",
+   "provenance": "promote / src/main/hud.c",
+   "aliases": [],
+   "tu": "src/main/hud.c",
+   "previous": {
+    "va": "00420cb0",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM draw_updatetimer via research/crosswalk/ | two angles wrapped using 6.28318530717958 at PC 0049486c, exactly PS double 411921fb54442d11 divided by 65536 | calls draw_updatetimer2 | called by draw_hud",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   }
+  },
+  "draw_updatetimer2": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00420d88",
+   "scope": "src/main/hud.c",
+   "status": "matched",
+   "tu": "src/main/hud.c",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c draw_updatetimer2_ full extent 644"
   },
   "draw_video_rows": {
    "aliases": [],
@@ -12425,6 +12841,15 @@
     "site": 4342223,
     "target": 5718692
    }
+  },
+  "dump_sound_buffers": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046ed58",
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c dump_sound_buffers_ full extent 96"
   },
   "edge_columns": {
    "va": "00491d7c",
@@ -12488,6 +12913,20 @@
     "public": "PauseCode_",
     "site": 4378750,
     "target": 5718748
+   }
+  },
+  "elapsed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f2a4",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a9d7, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368855,
+    "target": 5763748
    }
   },
   "enable_control": {
@@ -13784,14 +14223,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0043a468",
-   "status": "hypothesis",
-   "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425d55, addend 00000000",
-   "witness": {
-    "public": "display_menu_",
-    "site": 4349269,
-    "target": 4433000
+   "status": "matched",
+   "tu": "src/main/timer.c",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c finish_frame_ full extent 68",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0043a468",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425d55, addend 00000000",
+    "witness": {
+     "public": "display_menu_",
+     "site": 4349269,
+     "target": 4433000
+    }
    }
   },
   "finish_movie_only": {
@@ -14034,18 +14482,46 @@
   "fontbig": {
    "va": "00574424",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2367)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/gf_text.c gf_text_init_ field 0041579e, addend 00000000",
+   "provenance": "promote / src/main/gf_text.c",
+   "aliases": [],
+   "tu": "src/main/gf_text.c",
+   "previous": {
+    "va": "00574424",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2367)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "gf_text_init_",
+    "site": 4282270,
+    "target": 5719076
+   }
   },
   "fontsml": {
    "va": "00574420",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2368)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/gf_text.c gf_text_init_ field 0041578a, addend 00000000",
+   "provenance": "promote / src/main/gf_text.c",
+   "aliases": [],
+   "tu": "src/main/gf_text.c",
+   "previous": {
+    "va": "00574420",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2368)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "gf_text_init_",
+    "site": 4282250,
+    "target": 5719072
+   }
   },
   "foot_offset": {
    "va": "00573a20",
@@ -14235,6 +14711,20 @@
      "site": 4690645,
      "target": 4227860
     }
+   }
+  },
+  "frame_total": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f29c",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a9d1, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368849,
+    "target": 5763740
    }
   },
   "fread": {
@@ -14975,6 +15465,34 @@
     "target": 5718626
    }
   },
+  "game_version": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490020",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c show_diagnostics_ field 0042b146, addend 00000000",
+   "witness": {
+    "public": "show_diagnostics_",
+    "site": 4370758,
+    "target": 4784160
+   }
+  },
+  "game_window": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00581814",
+   "status": "hypothesis",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SoundInit_ field 0046eef9, addend 00000000",
+   "witness": {
+    "public": "SoundInit_",
+    "site": 4648697,
+    "target": 5773332
+   }
+  },
   "gen_alien": {
    "va": "0045cdec",
    "kind": "func",
@@ -15376,15 +15894,24 @@
    "aliases": [],
    "kind": "func",
    "va": "0041576c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/gf_text.c",
    "provenance": "promote / src/main/gf_text.c",
-   "evidence": "reviewed same-object placement, src/main/gf_text.c gf_text_ at 004158c8",
-   "witness": {
-    "public": "gf_text_",
-    "site": 4282568,
-    "target": 4282220,
-    "same_object": true
+   "evidence": "src/main/gf_text.c gf_text_init_ full extent 68",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0041576c",
+    "status": "hypothesis",
+    "tu": "src/main/gf_text.c",
+    "provenance": "promote / src/main/gf_text.c",
+    "evidence": "reviewed same-object placement, src/main/gf_text.c gf_text_ at 004158c8",
+    "witness": {
+     "public": "gf_text_",
+     "site": 4282568,
+     "target": 4282220,
+     "same_object": true
+    }
    }
   },
   "gfx_finit": {
@@ -16219,6 +16746,20 @@
    "provenance": "promote / src/d3d/optd3d.c",
    "evidence": "src/d3d/optd3d.c init_d3d_test_ full extent 272"
   },
+  "init_direct_draw": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00473ebc",
+   "status": "hypothesis",
+   "tu": "src/share/window.c",
+   "provenance": "promote / src/share/window.c",
+   "evidence": "src/share/window.c _init_window@16 field 00470141, addend 00000000",
+   "witness": {
+    "public": "_init_window@16",
+    "site": 4653377,
+    "target": 4669116
+   }
+  },
   "init_direct_draw_palette": {
    "aliases": [],
    "kind": "func",
@@ -16227,6 +16768,15 @@
    "tu": "src/d3d/palette.c",
    "provenance": "promote / src/d3d/palette.c",
    "evidence": "src/d3d/palette.c init_direct_draw_palette_ full extent 160"
+  },
+  "init_instance": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046ffec",
+   "status": "matched",
+   "tu": "src/share/window.c",
+   "provenance": "promote / src/share/window.c",
+   "evidence": "src/share/window.c init_instance_ full extent 160"
   },
   "init_joystick": {
    "aliases": [],
@@ -16303,6 +16853,17 @@
    "provenance": "promote / src/d3d/texture.c",
    "evidence": "src/d3d/texture.c init_texture_pool_ full extent 144"
   },
+  "init_window": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00470100",
+   "external": "_init_window@16",
+   "abi_evidence": "Watcom stdcall OMF decoration _init_window@16 in src/share/window.c",
+   "status": "matched",
+   "tu": "src/share/window.c",
+   "provenance": "promote / src/share/window.c",
+   "evidence": "src/share/window.c _init_window@16 full extent 172"
+  },
   "input_active": {
    "aliases": [],
    "kind": "data",
@@ -16316,6 +16877,15 @@
     "site": 4307966,
     "target": 5761556
    }
+  },
+  "input_init": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004211b8",
+   "status": "matched",
+   "tu": "src/main/input.c",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c input_init_ full extent 72"
   },
   "input_read_axes": {
    "va": "00408334",
@@ -16626,6 +17196,21 @@
     "target": 5763540
    }
   },
+  "joy_axis": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428238",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "reviewed same-object placement, src/main/optjoy.c joy_menu_ at 004287ac",
+   "witness": {
+    "public": "joy_menu_",
+    "site": 4360108,
+    "target": 4358712,
+    "same_object": true
+   }
+  },
   "joy_button": {
    "aliases": [],
    "kind": "data",
@@ -16638,6 +17223,21 @@
     "public": "open_joystick_",
     "site": 4359295,
     "target": 5763536
+   }
+  },
+  "joy_button_row": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004282f4",
+   "status": "hypothesis",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "reviewed same-object placement, src/main/optjoy.c joy_menu_ at 0042869c",
+   "witness": {
+    "public": "joy_menu_",
+    "site": 4359836,
+    "target": 4358900,
+    "same_object": true
    }
   },
   "joy_buttons": {
@@ -16676,6 +17276,15 @@
     "site": 4359310,
     "target": 5763556
    }
+  },
+  "joy_menu": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428638",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c joy_menu_ full extent 1707"
   },
   "joy_row": {
    "aliases": [],
@@ -18008,15 +18617,24 @@
    "aliases": [],
    "kind": "func",
    "va": "004156c0",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/gf_text.c",
    "provenance": "promote / src/main/gf_text.c",
-   "evidence": "reviewed same-object placement, src/main/gf_text.c lookup_or_default_ at 00415758",
-   "witness": {
-    "public": "lookup_or_default_",
-    "site": 4282200,
-    "target": 4282048,
-    "same_object": true
+   "evidence": "src/main/gf_text.c lookup_string_ full extent 148",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "004156c0",
+    "status": "hypothesis",
+    "tu": "src/main/gf_text.c",
+    "provenance": "promote / src/main/gf_text.c",
+    "evidence": "reviewed same-object placement, src/main/gf_text.c lookup_or_default_ at 00415758",
+    "witness": {
+     "public": "lookup_or_default_",
+     "site": 4282200,
+     "target": 4282048,
+     "same_object": true
+    }
    }
   },
   "los2mat": {
@@ -18692,6 +19310,21 @@
     "target": 5763656
    }
   },
+  "mouse_axis": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00429eb8",
+   "status": "hypothesis",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "reviewed same-object placement, src/main/optmouse.c mouse_menu_ at 0042a662",
+   "witness": {
+    "public": "mouse_menu_",
+    "site": 4367970,
+    "target": 4366008,
+    "same_object": true
+   }
+  },
   "mouse_button": {
    "aliases": [],
    "kind": "data",
@@ -18704,6 +19337,21 @@
     "public": "display_menu_",
     "site": 4349313,
     "target": 5761824
+   }
+  },
+  "mouse_button_row": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00429f74",
+   "status": "hypothesis",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "reviewed same-object placement, src/main/optmouse.c mouse_menu_ at 0042a529",
+   "witness": {
+    "public": "mouse_menu_",
+    "site": 4367657,
+    "target": 4366196,
+    "same_object": true
    }
   },
   "mouse_buttons": {
@@ -18770,6 +19418,15 @@
    "tu": "src/main/optmouse.c",
    "provenance": "promote / src/main/optmouse.c",
    "evidence": "src/main/optmouse.c mouse_label_ full extent 96"
+  },
+  "mouse_menu": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042a258",
+   "status": "matched",
+   "tu": "src/main/optmouse.c",
+   "provenance": "promote / src/main/optmouse.c",
+   "evidence": "src/main/optmouse.c mouse_menu_ full extent 1661"
   },
   "mouse_row": {
    "aliases": [],
@@ -19781,6 +20438,20 @@
    "provenance": "promote / src/main/optkey.c",
    "evidence": "src/main/optkey.c open_keyboard_ full extent 40"
   },
+  "open_load": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428cfc",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 00426901, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4352257,
+    "target": 4361468
+   }
+  },
   "open_local_archive": {
    "aliases": [],
    "kind": "func",
@@ -19835,14 +20506,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0042a8e0",
-   "status": "hypothesis",
-   "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c options_menu_ field 00429ac3, addend 00000000",
-   "witness": {
-    "public": "options_menu_",
-    "site": 4364995,
-    "target": 4368608
+   "status": "matched",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ full extent 268",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0042a8e0",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c options_menu_ field 00429ac3, addend 00000000",
+    "witness": {
+     "public": "options_menu_",
+     "site": 4364995,
+     "target": 4368608
+    }
    }
   },
   "open_sound": {
@@ -19955,6 +20635,15 @@
    "tu": "src/main/optmenu.c",
    "provenance": "promote / src/main/optmenu.c",
    "evidence": "src/main/optmenu.c option_row_ full extent 80"
+  },
+  "options_action": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004265c0",
+   "status": "matched",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ full extent 2116"
   },
   "options_init_binfile": {
    "aliases": [],
@@ -20396,6 +21085,53 @@
    "tu": "src/main/pause.c",
    "provenance": "promote / src/main/pause.c",
    "evidence": "src/main/pause.c pause_message_clear_ full extent 57"
+  },
+  "paused": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f298",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a9dd, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368861,
+    "target": 5763736
+   }
+  },
+  "performance_bar": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ad68",
+   "status": "matched",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c performance_bar_ full extent 176"
+  },
+  "performance_grid": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042aa30",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "reviewed same-object placement, src/main/optperf.c performance_menu_ at 0042aefd",
+   "witness": {
+    "public": "performance_menu_",
+    "site": 4370173,
+    "target": 4368944,
+    "same_object": true
+   }
+  },
+  "performance_menu": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042ae18",
+   "status": "matched",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c performance_menu_ full extent 704"
   },
   "pick_waypoint8": {
    "va": "00460a6c",
@@ -20864,14 +21600,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0046e378",
-   "status": "hypothesis",
-   "tu": "src/main/keys.c",
-   "provenance": "promote / src/main/keys.c",
-   "evidence": "src/main/keys.c update_keys_ field 00421d9f, addend 00000000",
-   "witness": {
-    "public": "update_keys_",
-    "site": 4332959,
-    "target": 4645752
+   "status": "matched",
+   "tu": "src/share/winkeys.c",
+   "provenance": "promote / src/share/winkeys.c",
+   "evidence": "src/share/winkeys.c poll_keyboard_ full extent 300",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046e378",
+    "status": "hypothesis",
+    "tu": "src/main/keys.c",
+    "provenance": "promote / src/main/keys.c",
+    "evidence": "src/main/keys.c update_keys_ field 00421d9f, addend 00000000",
+    "witness": {
+     "public": "update_keys_",
+     "site": 4332959,
+     "target": 4645752
+    }
    }
   },
   "prepare_arena": {
@@ -21126,6 +21871,15 @@
    "scope": "src/main/chunks.c",
    "size": 4,
    "aliases": []
+  },
+  "profile_counter": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0043a4e4",
+   "status": "matched",
+   "tu": "src/main/timer.c",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c profile_counter_ full extent 168"
   },
   "project_center": {
    "aliases": [],
@@ -22094,23 +22848,32 @@
   "resource_find": {
    "va": "00415620",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/optjoy.c joy_label_ field 004281e9, addend 00000000",
-   "provenance": "promote / src/main/optjoy.c",
+   "status": "matched",
+   "evidence": "src/main/gf_text.c resource_find_ full extent 160",
+   "provenance": "promote / src/main/gf_text.c",
    "aliases": [],
-   "tu": "src/main/optjoy.c",
+   "tu": "src/main/gf_text.c",
    "previous": {
     "va": "00415620",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:256 | tools/python/script_opcodes.json:6467)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "joy_label_",
-    "site": 4358633,
-    "target": 4281888
+    "status": "hypothesis",
+    "evidence": "src/main/optjoy.c joy_label_ field 004281e9, addend 00000000",
+    "provenance": "promote / src/main/optjoy.c",
+    "aliases": [],
+    "tu": "src/main/optjoy.c",
+    "previous": {
+     "va": "00415620",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:256 | tools/python/script_opcodes.json:6467)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "joy_label_",
+     "site": 4358633,
+     "target": 4281888
+    }
    }
   },
   "restoreAlien": {
@@ -22258,6 +23021,20 @@
      "site": 4348934,
      "target": 4375184
     }
+   }
+  },
+  "right_pressed_once": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ea34",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 00426a7a, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4352634,
+    "target": 5761588
    }
   },
   "rle_blit": {
@@ -22531,6 +23308,34 @@
    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049170c)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "sample_joystick": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046e6a4",
+   "status": "hypothesis",
+   "tu": "src/main/input.c",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c update_clock_ field 00421301, addend 00000000",
+   "witness": {
+    "public": "update_clock_",
+    "site": 4330241,
+    "target": 4646564
+   }
+  },
+  "sample_mouse": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046e908",
+   "status": "hypothesis",
+   "tu": "src/main/input.c",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c update_clock_ field 0042123c, addend 00000000",
+   "witness": {
+    "public": "update_clock_",
+    "site": 4330044,
+    "target": 4647176
+   }
   },
   "saveBuffer": {
    "aliases": [],
@@ -23509,6 +24314,29 @@
    },
    "tu": "src/main/traverse.c"
   },
+  "show_diagnostics": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042b0d8",
+   "status": "matched",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c show_diagnostics_ full extent 872"
+  },
+  "show_raw": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0049138c",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c performance_menu_ field 0042b01e, addend 00000000",
+   "witness": {
+    "public": "performance_menu_",
+    "site": 4370462,
+    "target": 4789132
+   }
+  },
   "shutdown_d3d": {
    "aliases": [],
    "kind": "func",
@@ -23848,6 +24676,20 @@
     "target": 4788676
    }
   },
+  "slide_time": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004911cc",
+   "status": "hypothesis",
+   "tu": "src/main/options.c",
+   "provenance": "promote / src/main/options.c",
+   "evidence": "src/main/options.c options_action_ field 0042662f, addend 00000000",
+   "witness": {
+    "public": "options_action_",
+    "site": 4351535,
+    "target": 4788684
+   }
+  },
   "slide_velocity": {
    "va": "00573bf0",
    "kind": "data",
@@ -23885,36 +24727,47 @@
   "sniper_forceout": {
    "va": "004645c8",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/muse5.c cinematic_init_ field 004779b5, addend 00000000",
-   "provenance": "promote / src/main/muse5.c",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c sniper_forceout_ full extent 220",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "exit_sniper_mode"
    ],
    "previous": {
     "va": "004645c8",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM sniper_forceout via research/crosswalk/ | calls SOUND_StopOne | called by trav_damp_collide, tmove_damp1, DAMP_SniperControls, DAMP_ApplyGravity, tcmd_alien, cinematic_init | in DAMP_SniperControls between push_damp and DAMP_AddToInertiaFD at PS 8002253c / PC 004674aa | shared immediates 0xffffff9b",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/muse5.c cinematic_init_ field 004779b5, addend 00000000",
+    "provenance": "promote / src/main/muse5.c",
     "aliases": [
      "exit_sniper_mode"
     ],
     "previous": {
      "va": "004645c8",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:249 | tools/python/script_opcodes.json:832 | tools/python/script_opcodes.json:6486)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM sniper_forceout via research/crosswalk/ | calls SOUND_StopOne | called by trav_damp_collide, tmove_damp1, DAMP_SniperControls, DAMP_ApplyGravity, tcmd_alien, cinematic_init | in DAMP_SniperControls between push_damp and DAMP_AddToInertiaFD at PS 8002253c / PC 004674aa | shared immediates 0xffffff9b",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "exit_sniper_mode"
+     ],
+     "previous": {
+      "va": "004645c8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:249 | tools/python/script_opcodes.json:832 | tools/python/script_opcodes.json:6486)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/muse5.c",
+    "witness": {
+     "public": "cinematic_init_",
+     "site": 4684213,
+     "target": 4605384
     }
    },
-   "tu": "src/main/muse5.c",
-   "witness": {
-    "public": "cinematic_init_",
-    "site": 4684213,
-    "target": 4605384
-   }
+   "tu": "src/main/tr_damp.c"
   },
   "sniper_mode": {
    "va": "00573a60",
@@ -24470,15 +25323,24 @@
    "aliases": [],
    "kind": "func",
    "va": "0040af9c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/endlev.c",
    "provenance": "promote / src/main/endlev.c",
-   "evidence": "reviewed same-object placement, src/main/endlev.c ENDLEV_ActivatePolygon_ at 0040af8c",
-   "witness": {
-    "public": "ENDLEV_ActivatePolygon_",
-    "site": 4239244,
-    "target": 4239260,
-    "same_object": true
+   "evidence": "src/main/endlev.c splitPoly_ full extent 668",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0040af9c",
+    "status": "hypothesis",
+    "tu": "src/main/endlev.c",
+    "provenance": "promote / src/main/endlev.c",
+    "evidence": "reviewed same-object placement, src/main/endlev.c ENDLEV_ActivatePolygon_ at 0040af8c",
+    "witness": {
+     "public": "ENDLEV_ActivatePolygon_",
+     "site": 4239244,
+     "target": 4239260,
+     "same_object": true
+    }
    }
   },
   "sprintf": {
@@ -25448,6 +26310,29 @@
    "provenance": "promote / src/d3d/optd3d.c",
    "evidence": "src/d3d/optd3d.c test_color_ full extent 88"
   },
+  "test_done": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f2ac",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a90a, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368650,
+    "target": 5763756
+   }
+  },
+  "test_joy": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00428130",
+   "status": "matched",
+   "tu": "src/main/optjoy.c",
+   "provenance": "promote / src/main/optjoy.c",
+   "evidence": "src/main/optjoy.c test_joy_ full extent 168"
+  },
   "test_mouse": {
    "aliases": [],
    "kind": "func",
@@ -25456,6 +26341,34 @@
    "tu": "src/main/optmouse.c",
    "provenance": "promote / src/main/optmouse.c",
    "evidence": "src/main/optmouse.c test_mouse_ full extent 280"
+  },
+  "test_pixels": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f2a0",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a91d, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368669,
+    "target": 5763744
+   }
+  },
+  "test_texture": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f260",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a96e, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368750,
+    "target": 5763680
+   }
   },
   "text_width": {
    "aliases": [],
@@ -25837,34 +26750,66 @@
     "aliases": []
    }
   },
+  "time_total": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057f2a8",
+   "status": "hypothesis",
+   "tu": "src/main/optperf.c",
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c open_performance_ field 0042a9cb, addend 00000000",
+   "witness": {
+    "public": "open_performance_",
+    "site": 4368843,
+    "target": 5763752
+   }
+  },
   "timer_compute": {
    "va": "0043a3b8",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:80)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/timer.c timer_compute_ full extent 176",
+   "provenance": "promote / src/main/timer.c",
+   "aliases": [],
+   "tu": "src/main/timer.c",
+   "previous": {
+    "va": "0043a3b8",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:80)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "timer_frame": {
    "va": "0043a158",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/cdcheck.c prompt_for_cd_ field 004793b2, addend 00000000",
-   "provenance": "promote / src/main/cdcheck.c",
+   "status": "matched",
+   "evidence": "src/main/timer.c timer_frame_ full extent 360",
+   "provenance": "promote / src/main/timer.c",
    "aliases": [],
-   "tu": "src/main/cdcheck.c",
+   "tu": "src/main/timer.c",
    "previous": {
     "va": "0043a158",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:78)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "prompt_for_cd_",
-    "site": 4690866,
-    "target": 4432216
+    "status": "hypothesis",
+    "evidence": "src/main/cdcheck.c prompt_for_cd_ field 004793b2, addend 00000000",
+    "provenance": "promote / src/main/cdcheck.c",
+    "aliases": [],
+    "tu": "src/main/cdcheck.c",
+    "previous": {
+     "va": "0043a158",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:78)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "prompt_for_cd_",
+     "site": 4690866,
+     "target": 4432216
+    }
    }
   },
   "timer_init": {
@@ -25907,23 +26852,32 @@
   "timer_reset": {
    "va": "0043a120",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/savegame.c SAVE_DemoPlayback_ field 004306b4, addend 00000000",
-   "provenance": "promote / src/main/savegame.c",
+   "status": "matched",
+   "evidence": "src/main/timer.c timer_reset_ full extent 56",
+   "provenance": "promote / src/main/timer.c",
    "aliases": [],
-   "tu": "src/main/savegame.c",
+   "tu": "src/main/timer.c",
    "previous": {
     "va": "0043a120",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:77)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "SAVE_DemoPlayback_",
-    "site": 4392628,
-    "target": 4432160
+    "status": "hypothesis",
+    "evidence": "src/main/savegame.c SAVE_DemoPlayback_ field 004306b4, addend 00000000",
+    "provenance": "promote / src/main/savegame.c",
+    "aliases": [],
+    "tu": "src/main/savegame.c",
+    "previous": {
+     "va": "0043a120",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:77)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "SAVE_DemoPlayback_",
+     "site": 4392628,
+     "target": 4432160
+    }
    }
   },
   "timer_start": {
@@ -25938,10 +26892,19 @@
   "timer_update": {
    "va": "0043a2c0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:79)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/timer.c timer_update_ full extent 248",
+   "provenance": "promote / src/main/timer.c",
+   "aliases": [],
+   "tu": "src/main/timer.c",
+   "previous": {
+    "va": "0043a2c0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:79)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "tinertia_alien": {
    "va": "0045e810",
@@ -26737,6 +27700,20 @@
     "same_object": true
    }
   },
+  "tumbleMatrices": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004d51d0",
+   "status": "hypothesis",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c splitPoly_ field 0040b1b0, addend 00000000",
+   "witness": {
+    "public": "splitPoly_",
+    "site": 4239792,
+    "target": 5067216
+   }
+  },
   "tumblePoly": {
    "aliases": [],
    "kind": "func",
@@ -26851,14 +27828,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00421200",
-   "status": "hypothesis",
-   "tu": "src/main/demo.c",
-   "provenance": "promote / src/main/demo.c",
-   "evidence": "src/main/demo.c waitDemo_ field 0040a765, addend 00000000",
-   "witness": {
-    "public": "waitDemo_",
-    "site": 4237157,
-    "target": 4329984
+   "status": "matched",
+   "tu": "src/main/input.c",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c update_clock_ full extent 323",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00421200",
+    "status": "hypothesis",
+    "tu": "src/main/demo.c",
+    "provenance": "promote / src/main/demo.c",
+    "evidence": "src/main/demo.c waitDemo_ field 0040a765, addend 00000000",
+    "witness": {
+     "public": "waitDemo_",
+     "site": 4237157,
+     "target": 4329984
+    }
    }
   },
   "update_d3d_options": {
@@ -26883,14 +27869,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00421130",
-   "status": "hypothesis",
-   "tu": "src/main/optjoy.c",
-   "provenance": "promote / src/main/optjoy.c",
-   "evidence": "src/main/optjoy.c close_joystick_ field 004284ee, addend 00000000",
-   "witness": {
-    "public": "close_joystick_",
-    "site": 4359406,
-    "target": 4329776
+   "status": "matched",
+   "tu": "src/main/input.c",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c update_joystick_ full extent 136",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00421130",
+    "status": "hypothesis",
+    "tu": "src/main/optjoy.c",
+    "provenance": "promote / src/main/optjoy.c",
+    "evidence": "src/main/optjoy.c close_joystick_ field 004284ee, addend 00000000",
+    "witness": {
+     "public": "close_joystick_",
+     "site": 4359406,
+     "target": 4329776
+    }
    }
   },
   "update_keys": {
@@ -27296,6 +28291,20 @@
     "site": 4653219,
     "target": 4652180,
     "same_object": true
+   }
+  },
+  "window_title": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004922c0",
+   "status": "hypothesis",
+   "tu": "src/share/window.c",
+   "provenance": "promote / src/share/window.c",
+   "evidence": "src/share/window.c init_instance_ field 00470016, addend 00000000",
+   "witness": {
+    "public": "init_instance_",
+    "site": 4653078,
+    "target": 4793024
    }
   },
   "wmibAnim": {

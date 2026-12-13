@@ -26,7 +26,7 @@ static int bulldots[6][2] = {
 };
 
 void draw_number(int, int, int);
-static void draw_updatetimer(float, float);
+void draw_updatetimer(float, float);
 static void draw_updatetimer2(float, float);
 static void draw_blit_m(unsigned char *, int *, int *, int *, unsigned char);
 
@@ -112,7 +112,7 @@ void draw_hud(void)
     }
 }
 
-/* UNRESOLVED: object references unproved */
+/* 00420bd0 */
 void draw_number(int n, int cx, int y)
 {
     int x, num, pos[2], size[2];
@@ -141,8 +141,8 @@ void draw_number(int n, int cx, int y)
     }
 }
 
-/* UNRESOLVED: object references unproved */
-static void draw_updatetimer(float ang1, float ang2)
+/* 00420cb0 */
+void draw_updatetimer(float ang1, float ang2)
 {
     while (ang1 < 0.0) ang1 += TAU;
     while (ang2 < 0.0) ang2 += TAU;
@@ -167,7 +167,7 @@ static void draw_updatetimer(float ang1, float ang2)
     else dx[i] = 65536.0 / tan(angle); \
 }
 
-/* UNRESOLVED: object references unproved */
+/* 00420d88 */
 static void draw_updatetimer2(float ang1, float ang2)
 {
     int dx[2], x[2], dy;

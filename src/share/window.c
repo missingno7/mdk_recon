@@ -23,12 +23,11 @@ int window_active = 0;
 int debug_window = 0;
 int di_keyboard_acquired = 0;
 int di_mouse_acquired = 0;
-int cursor_buttons, cursor_dx, cursor_dy;
 HINSTANCE game_instance;
 HWND game_window;
 
 extern char window_class[4], window_title[4];
-extern int init_dd(void);
+extern int init_direct_draw(void);
 extern int init_direct_draw_palette(void);
 extern int init_d3d(void);
 extern void shutdown_dd(void);
@@ -59,7 +58,7 @@ void center_window_cursor(void)
     SetCursorPos(CURSOR_X, CURSOR_Y);
 }
 
-/* UNRESOLVED: extent 808 != 776 */
+/* UNRESOLVED: mouse button event block */
 LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
     PAINTSTRUCT paint;
@@ -68,15 +67,15 @@ LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM l
     case WM_DESTROY:
         PostQuitMessage(0);
         quit_game = 1;
-        return 0;
+        break;
     case WM_ACTIVATE:
-        return 0;
+        break;
     case WM_SETFOCUS:
         window_active = 1;
-        return 0;
+        break;
     case WM_KILLFOCUS:
         window_active = 0;
-        return 0;
+        break;
     case WM_PAINT:
         BeginPaint(window, &paint);
         EndPaint(window, &paint);
@@ -88,41 +87,51 @@ LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM l
         return 1;
     case WM_ACTIVATEAPP:
         window_active = wparam;
-        return 0;
+        break;
     case WM_KEYDOWN:
     case WM_SYSKEYDOWN:
-        if (!di_keyboard || !di_keyboard_acquired)
-            update_scan_code(1, (lparam >> 16) & 255, (lparam & 0x1000000) ? 1 : 0);
-        return 0;
+        if (!di_keyboard || !di_keyboard_acquired) {
+            int key = (lparam >> 16) & 255;
+            update_scan_code(1, key, (lparam & 0x1000000) ? 1 : 0);
+        }
+        break;
     case WM_KEYUP:
     case WM_SYSKEYUP:
-        if (!di_keyboard || !di_keyboard_acquired)
-            update_scan_code(0, (lparam >> 16) & 255, (lparam & 0x1000000) ? 1 : 0);
-        return 0;
+        if (!di_keyboard || !di_keyboard_acquired) {
+            int key = (lparam >> 16) & 255;
+            update_scan_code(0, key, (lparam & 0x1000000) ? 1 : 0);
+        }
+        break;
     case WM_SYSCOMMAND:
-        return 0;
+        break;
     case WM_MOUSEMOVE:
         if (!di_mouse || !di_mouse_acquired) {
-            cursor_dx += (unsigned short)lparam - CURSOR_X;
-            cursor_dy += (unsigned short)((DWORD)lparam >> 16) - CURSOR_Y;
+            unsigned short x = (unsigned short)lparam;
+            unsigned short y;
+            cursor_dx += x - CURSOR_X;
+            y = ((DWORD)lparam >> 16) & 0xffff;
+            cursor_dy += y - CURSOR_Y;
             SetCursorPos(CURSOR_X, CURSOR_Y);
             cursor_buttons = wparam;
         }
-        return 0;
+        break;
     case WM_LBUTTONDOWN:
     case WM_LBUTTONUP:
     case WM_RBUTTONDOWN:
     case WM_RBUTTONUP:
         if (!di_mouse || !di_mouse_acquired) {
-            cursor_dx += (unsigned short)lparam - CURSOR_X;
-            cursor_dy += (unsigned short)(((DWORD)lparam >> 16) & 0xffff) - CURSOR_Y;
+            int x = (unsigned short)lparam;
+            int y = (unsigned short)(((DWORD)lparam >> 16) & 0xffff);
+            cursor_dx += x - CURSOR_X;
+            cursor_dy += y - CURSOR_Y;
             SetCursorPos(CURSOR_X, CURSOR_Y);
             cursor_buttons = wparam;
         }
-        return 0;
+        break;
     default:
         return DefWindowProcA(window, message, wparam, lparam);
     }
+    return 0;
 }
 
 void pumpEvents(void)
@@ -140,7 +149,6 @@ void pumpEvents(void)
     hide_window_cursor();
 }
 
-/* UNRESOLVED: unresolved references */
 int init_instance(HINSTANCE instance, int show)
 {
     HWND window;
@@ -180,29 +188,32 @@ int init_application(HINSTANCE instance)
     return RegisterClassA(&wc);
 }
 
-/* UNRESOLVED: extent 212 != 172 */
 int __stdcall init_window(HINSTANCE instance, HINSTANCE previous, char *command, int show)
 {
-    const char *error;
-
     debug_window = strnicmp(command, "debug", 5) == 0;
-    if (!init_application(instance))
-        error = "init_application failed";
-    else if (!init_instance(instance, show))
-        error = "init_instance failed";
-    else if (!init_dd())
-        error = "init_dd failed";
-    else if (!init_direct_draw_palette())
-        error = "init_palette failed";
-    else if (!init_d3d())
-        error = "D3D Init failed";
-    else {
-        clearVideo();
-        SetCursorPos(CURSOR_X, CURSOR_Y);
-        return 1;
+    if (!init_application(instance)) {
+        debug_error("init_application failed");
+        return 0;
     }
-    debug_error(error);
-    return 0;
+    if (!init_instance(instance, show)) {
+        debug_error("init_instance failed");
+        return 0;
+    }
+    if (!init_direct_draw()) {
+        debug_error("init_dd failed");
+        return 0;
+    }
+    if (!init_direct_draw_palette()) {
+        debug_error("init_palette failed");
+        return 0;
+    }
+    if (!init_d3d()) {
+        debug_error("D3D Init failed");
+        return 0;
+    }
+    clearVideo();
+    SetCursorPos(CURSOR_X, CURSOR_Y);
+    return 1;
 }
 
 void close_window(void)

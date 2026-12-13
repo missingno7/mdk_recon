@@ -35,7 +35,7 @@ static int frame_locked = 0;
 
 static DrawDriver draw_drivers[MAX_DRAW_DRIVERS];
 unsigned red_mask_16;
-static DrawCaps dd_hardware_caps;
+DrawCaps dd_hardware_caps;
 unsigned green_mask_16;
 static DrawCaps dd_software_caps;
 static SurfaceDesc frame_desc;
@@ -88,7 +88,7 @@ int init_direct_draw(void)
     HRESULT status;
 
     dd_driver_count = 0;
-    DirectDrawEnumerateA(enumerate_draw_driver, NULL);
+    DirectDrawEnumerateA_thunk(enumerate_draw_driver, NULL);
     driver = draw_drivers;
     if (use_default_driver)
         driver->guid = NULL;

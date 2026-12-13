@@ -3,13 +3,13 @@
 #include "menu.h"
 #include "mdkmem.h"
 #include "materials.h"
+#include "mdkstate.h"
+#include "keys.h"
+#include "control_data.h"
+#include "ddraw_pc.h"
+
 extern matdef test_texture;
-
-
-
-
-
-
+extern DrawCaps dd_hardware_caps;
 
 
 
@@ -23,6 +23,13 @@ void set_palette(unsigned char *, int);
 
 
 
+
+/* Mac spellings with the established PC linkage names. */
+#define optperf_init open_performance
+#define optperf_finit close_performance
+#define draw_bar performance_bar
+#define optperf_action performance_menu
+#define optperf_diagnostics show_diagnostics
 /* Preserve the source line number of the diagnostic below. */
 
 
@@ -89,15 +96,8 @@ void set_palette(unsigned char *, int);
 
 
 
-
-
-
-
-
-
-
-/* UNRESOLVED: unplaced CONST pool */
-void open_performance(void)
+/* 0042a8e0 */
+void optperf_init(void)
 {
     int x, y;
     unsigned char *p;
@@ -150,8 +150,8 @@ void open_performance(void)
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
-void close_performance(void)
+/* 0042a9ec */
+void optperf_finit(void)
 {
     release_texture(&test_texture);
     menu_mode = 11;
@@ -178,19 +178,15 @@ extern float angle;
 void d3d_submit_triangle(int, int, struct Vertex *, struct Vertex *, struct Vertex *,
                          TexUV *, TexUV *, TexUV *, int);
 
-void draw_small(int, int, int, char *);
+void gf_text(int, int, int, char *);
 
-void show_diagnostics(void);
+void optperf_diagnostics(void);
 void draw_diagnostic_lines(char *, int *, int *);
-extern int timer_mode, show_raw;
-extern int pause_key, reset_key;
+extern int show_raw;
 
 extern int cpu_type;
-extern unsigned video_memory, video_caps;
 extern char game_version[];
-typedef int (__stdcall *AdapterCallback)(void *, char *, char *, char **);
-int __stdcall primary_adapter(void *, char *, char *, char **);
-long __stdcall DirectDrawEnumerateA(AdapterCallback, char **);
+int __stdcall primary_adapter(DrawGUID *, char *, char *, void *);
 
 #define CLIP(v,lo,hi) if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi)
 
@@ -249,44 +245,44 @@ void performance_grid(void)
     materials.active_textures = saved;
 }
 
-/* UNRESOLVED: extent 172 != 176 */
-void performance_bar(int index, float average)
+/* 0042ad68 */
+void draw_bar(int index, float average)
 {
-    int right, y;
+    int left = 140, right, y;
     char text[12];
     float speed = 125.0 / average;
     right = speed * 360 / 125 + 140;
     y = 100 + index * 22;
     if (right > 500) right = 500;
-    fill_box(2, 140, y-12, right, y);
+    fill_box(2, left, y-12, right, y);
     sprintf(text, "%d", (int)(speed + 0.5));
     draw_text(0, 10 + right, y, text);
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void performance_menu(void)
+/* 0042ae18 */
+void optperf_action(void)
 {
     char raw[80], text[100], *format;
     float average;
     int saved, minutes;
     if (escape_key) {
-        close_performance();
+        optperf_finit();
         return;
     }
-    if (pause_key) paused = !paused;
-    if (reset_key) {
+    if (keys.pause_key) paused = !paused;
+    if (keyinput.item0) {
         elapsed = 0;
         paused = 0;
     }
     if (accept_pressed()) {
         if (test_done) {
-            close_performance();
+            optperf_finit();
             return;
         }
         test_done = 1;
     }
     if (test_done == 1) {
-        show_diagnostics();
+        optperf_diagnostics();
         return;
     }
     if (paused) {
@@ -308,13 +304,13 @@ void performance_menu(void)
         draw_text(0, 10, 122, resource_find("PRF_P166"));
         draw_text(0, 10, 144, resource_find("PRF_P200"));
         draw_text(0, 10, 166, resource_find("PRF_THIS"));
-        performance_bar(0, 2.83f);
-        performance_bar(1, 1.93f);
-        performance_bar(2, 1.25f);
-        performance_bar(3, average);
+        draw_bar(0, 2.83f);
+        draw_bar(1, 1.93f);
+        draw_bar(2, 1.25f);
+        draw_bar(3, average);
         if (show_raw) {
             sprintf(raw, "Raw: %.4f", average);
-            draw_small(4, 10, 200, raw);
+            gf_text(4, 10, 200, raw);
         }
         format = resource_find("PRF_ELAP");
         minutes = elapsed * (1.0 / 60);
@@ -329,8 +325,8 @@ void performance_menu(void)
     timer_mode = saved;
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void show_diagnostics(void)
+/* 0042b0d8 */
+void optperf_diagnostics(void)
 {
     char text[80], *adapter[2], *label;
     int group = 0, line = 0;
@@ -371,15 +367,16 @@ void show_diagnostics(void)
     draw_text(0, 100, 105, resource_find("DG_MMX"));
     draw_text(0, 256, 105, resource_find(cpu_type & 256 ? "DG_MMXY" : "DG_MMXN"));
     draw_text(0, 80, 128, resource_find("DG_VID"));
-    DirectDrawEnumerateA(primary_adapter, adapter);
+    DirectDrawEnumerateA_thunk(primary_adapter, adapter);
     draw_text(0, 256, 128, adapter[0]);
     draw_text(0, 100, 146, resource_find("DG_VMEM"));
-    sprintf(text, "%d.%dMb", video_memory >> 20, ((video_memory >> 10) & 1023)*10 >> 10);
+    sprintf(text, "%d.%dMb", dd_hardware_caps.dwVidMemTotal >> 20,
+            ((dd_hardware_caps.dwVidMemTotal >> 10) & 1023)*10 >> 10);
     draw_text(0, 256, 146, text);
     draw_text(0, 100, 164, resource_find("DG_VDRIV"));
     draw_text(0, 256, 164, resource_find("DG_VDX"));
     draw_text(0, 100, 182, resource_find("DG_VTYPE"));
-    if (!(video_caps & 0x08000000))
+    if (!(dd_hardware_caps.dwCaps & 0x08000000))
         label = resource_find("DG_LFB");
     else {
         label = resource_find("DG_BANK");
@@ -396,8 +393,9 @@ void show_diagnostics(void)
 }
 
 /* 0042b440 */
-int __stdcall primary_adapter(void *guid, char *description, char *driver, char **result)
+int __stdcall primary_adapter(DrawGUID *guid, char *description, char *driver, void *context)
 {
+    char **result = context;
     if (guid)
         return 1;
     result[0] = description;

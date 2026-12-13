@@ -175,3 +175,13 @@ must be recorded here with justification and review.
   and target, excluded DIFF coordinates recomputed independently, a unique 32-bit DGROUP _BSS contribution with
   matching SEGDEF size and alignment, no file backing, and no overlap. Controls: shrinkage, lost site, overlap,
   misalignment, wrong section, end overflow, size disagreement, file backing, missing DGROUP (test_gate 48/48).
+- 2026-12-13 D29 (proposed by integ8, accepted by the supervisor; evidence
+  build/integ8/prefix.json). Correct the unowned gap after the RET at 004645a7. Keep eight
+  zero bytes as padding. HIGHLOW fields 004668bf and 00469d99 load ESI with 004645b0 and
+  004645bc respectively. Each sequence copies three dwords into a stack local via EDI.
+  The two reads cover [004645b0,004645c8) exactly, including the all-zero first triple
+  misclassified as filler. The second triple is (0.5, 0.5, 2). The tr_damp readers in
+  tmove_damp1 and damp_ledge_grab have corresponding same-CODE fixups to the two initializers.
+  Review this interval as data-in-code with object_prefix under D9. The first public must
+  prove the entire aggregate separately. No function start, end, eligibility or byte credit
+  changes. Neither differing reader gains credit. Regenerate with funcmap and replay all claims.

@@ -2,10 +2,14 @@
 #include <string.h>
 #include "menu.h"
 
+/* Mac spellings with the established PC linkage names. */
+#define click_a cycle_mouse_axis
+#define optmouse_action mouse_menu
+
 extern int mouse_row, mouse_buttons, mouse_axes;
 
-/* Indexed view of all three deltas, starting at mouse_dx. */
-extern int mouse_column, mouse_delta[3];
+#include "mouse.h"
+extern int mouse_column;
 
 
 void test_mouse(void)
@@ -81,8 +85,8 @@ void open_mouse(void)
     mouse_buttons = 4;
 }
 
-/* UNRESOLVED: unplaced CONST pool */
-void cycle_mouse_axis(int row, int direction)
+/* 0042a110 */
+void click_a(int row, int direction)
 {
     int axis = row - 4;
     char *p = mousewaxesmap;
@@ -123,14 +127,16 @@ void close_mouse(void)
 
 #include <stdio.h>
 
-/* UNRESOLVED: extent 1666 != 1661, wrong switch targets */
-void mouse_menu(void)
+/* 0042a258 */
+void optmouse_action(void)
 {
     int row, i, j, buttons, ch;
-    char *map, label[12], action[12], axis[12];
+    char action[12], label[12], axis[12];
     float value;
+    char *map;
+
     if (escape_key) {
-        close_mouse();
+        menu_mode = 11;
         return;
     }
     if (up_pressed() && --mouse_row < 0) mouse_row = mouse_axes + 19;
@@ -148,7 +154,7 @@ void mouse_menu(void)
         } else {
             row = (pointer_y - 33) / 16;
             if (row >= 0 && row < 16) {
-                mouse_row = mouse_axes + 4 + row;
+                mouse_row = row + (mouse_axes + 4);
                 i = (pointer_x - (428 - mouse_buttons*16/2))/16;
                 if (i >= mouse_buttons) i = mouse_buttons - 1;
                 if (i < 0) i = 0;
@@ -168,7 +174,7 @@ void mouse_menu(void)
             break;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
-            cycle_mouse_axis(mouse_row, -1);
+            click_a(mouse_row, -1);
         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
             if (--mouse_column < 0) mouse_column = mouse_buttons - 1;
         }
@@ -185,7 +191,7 @@ void mouse_menu(void)
             break;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
-            cycle_mouse_axis(mouse_row, 1);
+            click_a(mouse_row, 1);
         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
             if (++mouse_column >= mouse_buttons) mouse_column = 0;
         }
@@ -203,11 +209,11 @@ void mouse_menu(void)
             config_changed = 1;
             break;
         case 3:
-            close_mouse();
+            menu_mode = 11;
             return;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
-            cycle_mouse_axis(mouse_row, 1);
+            click_a(mouse_row, 1);
         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
             toggle_mouse_button(mouse_row - (mouse_axes + 4), mouse_column);
         }
@@ -219,12 +225,15 @@ void mouse_menu(void)
     mouse_label(3, "JOY_QUIT");
     mouse_button_row(-1, "JOY_B", mouse_button, mouse_buttons, -1);
     for (i = 0; i < 16; ++i) {
+        int *binding = mousewbuttmapa;
         buttons = 0;
         for (j = 0; j < mouse_buttons; ++j)
-            if (mousewbuttmapa[j] & (1 << i)) buttons |= 1 << j;
+            if (binding[j] & (1 << i)) buttons |= 1 << j;
         sprintf(action, "JOY_B%c", 'A'+i);
-        mouse_button_row(i, action, buttons, mouse_buttons,
-                       mouse_axes + 4 + i == mouse_row ? mouse_column : -1);
+        if (mouse_axes + 4 + i == mouse_row)
+            mouse_button_row(i, action, buttons, mouse_buttons, mouse_column);
+        else
+            mouse_button_row(i, action, buttons, mouse_buttons, -1);
     }
     map = mousewaxesmap;
     for (i = 0; i < mouse_axes; ++i) {
@@ -233,7 +242,7 @@ void mouse_menu(void)
         if (ch < 'A' || ch > 'H') ch = '0';
         sprintf(axis, "JOY_A%c", ch);
         sprintf(label, "JOY_AX%d", i);
-        value = mouse_delta[i] / mousewxscale[i];
+        value = mouse.delta[i] / mousewxscale[i];
         if (value > 1.0) value = 1;
         else if (value < -1.0) value = -1;
         mouse_axis(i, label, axis, value);

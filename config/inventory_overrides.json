@@ -31,5 +31,38 @@
     "evidence": "00405332 stride 12, 004053ba bound 4, HIGHLOW 40534d/405362/40538d"
    }
   ]
+ },
+ {
+  "decision": "D29",
+  "evidence": "Two three-dword copies in tr_damp. See docs/decisions.md D29.",
+  "old": [
+   {
+    "va": "004645a8",
+    "end": "004645bf",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   },
+   {
+    "va": "004645bf",
+    "end": "004645c8",
+    "kind": "unknown",
+    "evidence": "no supported entry"
+   }
+  ],
+  "replacement": [
+   {
+    "va": "004645a8",
+    "end": "004645b0",
+    "kind": "padding",
+    "evidence": "zero fill after RET at 004645a7"
+   },
+   {
+    "va": "004645b0",
+    "end": "004645c8",
+    "kind": "data-in-code",
+    "object_prefix": true,
+    "evidence": "HIGHLOW 004668bf and 00469d99 load 004645b0 and 004645bc for three MOVSD each"
+   }
+  ]
  }
 ]

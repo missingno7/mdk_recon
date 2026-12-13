@@ -5,6 +5,12 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Mac spellings with the established PC linkage names. */
+#define SndUnInitialize SndExit
+#define SndSetVolume SndVolume
+#define SndSetRate SndFrequency
+#define SndUnLoad SndFree
+
 typedef struct DirectSound DirectSound;
 typedef struct SoundBuffer SoundBuffer;
 
@@ -77,7 +83,7 @@ enum {
 #define DSB_VOLUME(volume) ((int)((volume) * (2500.0 / 32767.0)) - 2500)
 
 extern void SOUND_FinishedCallback(s3d *);
-LONG __stdcall DirectSoundCreate(const GUID *, DirectSound **, void *);
+LONG __stdcall DirectSoundCreate_thunk(const GUID *, DirectSound **, void *);
 
 DirectSound *direct_sound = 0;
 int direct_sound_ready = 0;
@@ -89,7 +95,6 @@ int dsb_volume(int volume)
     return DSB_VOLUME(volume);
 }
 
-/* UNRESOLVED: unresolved references */
 static BufferSlot *alloc_sound_buffer(void)
 {
     int i;
@@ -128,7 +133,6 @@ static DWORD sound_buffer_status(BufferSlot *slot)
     return status;
 }
 
-/* UNRESOLVED: unresolved references */
 void dump_sound_buffers(void)
 {
     int i;
@@ -144,12 +148,14 @@ void dump_sound_buffers(void)
     }
 }
 
-/* UNRESOLVED: extent 96 != 112 */
 static void collect_sound_duplicates(void)
 {
-    BufferSlot *slot;
-    for (slot = sound_buffers; slot != sound_buffers + SOUND_SLOT_COUNT; ++slot) {
-        if ((slot->flags & SLOT_USED) && (slot->flags & SLOT_DUPLICATE) &&
+    int i;
+    for (i = 0; i < SOUND_SLOT_COUNT; i++) {
+        BufferSlot *slot = &sound_buffers[i];
+        if (!(slot->flags & SLOT_USED))
+            continue;
+        if ((slot->flags & SLOT_DUPLICATE) &&
             !(slot->flags & SLOT_PAUSED) && !(sound_buffer_status(slot) & DSB_PLAYING)) {
             if (slot->flags & SLOT_ACTIVE)
                 SOUND_FinishedCallback(slot->sound);
@@ -160,12 +166,14 @@ static void collect_sound_duplicates(void)
     }
 }
 
-/* UNRESOLVED: extent 112 != 136 */
 static void collect_finished_sounds(void)
 {
-    BufferSlot *slot;
-    for (slot = sound_buffers; slot != sound_buffers + SOUND_SLOT_COUNT; ++slot) {
-        if ((slot->flags & SLOT_USED) && !(slot->flags & SLOT_PAUSED) &&
+    int i;
+    for (i = 0; i < SOUND_SLOT_COUNT; i++) {
+        BufferSlot *slot = &sound_buffers[i];
+        if (!(slot->flags & SLOT_USED))
+            continue;
+        if (!(slot->flags & SLOT_PAUSED) &&
             !(sound_buffer_status(slot) & DSB_PLAYING)) {
             if (slot->flags & SLOT_ACTIVE)
                 SOUND_FinishedCallback(slot->sound);
@@ -180,15 +188,15 @@ static void collect_finished_sounds(void)
     }
 }
 
-/* UNRESOLVED: unresolved references */
 static int SoundInit(int alternate)
 {
     LONG result;
 
+    /* The PC code branches twice on the same pointer test. */
     if (direct_sound)
         return 0;
     if (!direct_sound) {
-        direct_sound_ready = DirectSoundCreate(0, &direct_sound, 0) == 0;
+        direct_sound_ready = DirectSoundCreate_thunk(0, &direct_sound, 0) == 0;
         if (direct_sound_ready) {
             result = direct_sound->vt->SetCooperativeLevel(direct_sound, game_window, DS_NORMAL);
             direct_sound_ready = result == 0;
@@ -214,8 +222,7 @@ int SndInitAlternate(void)
     return SoundInit(1);
 }
 
-/* UNRESOLVED: unresolved references */
-void SndExit(void)
+void SndUnInitialize(void)
 {
     if (direct_sound_ready) {
         direct_sound->vt->Release(direct_sound);
@@ -223,27 +230,23 @@ void SndExit(void)
     }
 }
 
-/* UNRESOLVED: extent 72 != 76 */
-void SndVolume(void *handle, int volume)
+void SndSetVolume(void *handle, int volume)
 {
-    BufferSlot *slot = handle;
     if (direct_sound_ready) {
+        BufferSlot *slot = handle;
         int level = DSB_VOLUME(volume);
-        SoundBuffer *buffer = slot->buffer;
-        if (buffer)
-            buffer->vt->SetVolume(buffer, level);
+        if (slot->buffer)
+            slot->buffer->vt->SetVolume(slot->buffer, level);
     }
 }
 
-/* UNRESOLVED: unresolved references */
-void SndFrequency(void *handle, int rate)
+void SndSetRate(void *handle, int rate)
 {
     BufferSlot *slot = handle;
     if (direct_sound_ready && slot->buffer)
         slot->buffer->vt->SetFrequency(slot->buffer, rate);
 }
 
-/* UNRESOLVED: unresolved references */
 void SndPan(void *handle, int pan)
 {
     BufferSlot *slot = handle;
@@ -285,10 +288,10 @@ static void create_sample_buffer(BufferSlot *slot, int options)
     slot->buffer = buffer;
 }
 
-/* UNRESOLVED: extent 312 != 316 */
+/* UNRESOLVED: stack offsets and duplicate registers */
 void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
 {
-    BufferSlot *slot = handle;
+    BufferSlot *slot;
     BufferSlot *duplicate;
     SoundBuffer *buffer, *copy;
     LONG result;
@@ -297,6 +300,7 @@ void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
         return 0;
 
     collect_finished_sounds();
+    slot = handle;
     if (sound_buffer_status(slot) & DSB_PLAYING) {
         collect_sound_duplicates();
         duplicate = alloc_sound_buffer();
@@ -324,8 +328,8 @@ void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
     buffer->vt->SetVolume(buffer, DSB_VOLUME(volume));
     buffer->vt->SetFrequency(buffer, rate);
     slot->flags &= ~(SLOT_ACTIVE | SLOT_PAUSED | SLOT_LOOP);
-    slot->sound = sound;
     slot->flags |= SLOT_ACTIVE;
+    slot->sound = sound;
     buffer->vt->SetCurrentPosition(buffer, 0);
     if (loop) {
         slot->flags |= SLOT_LOOP;
@@ -338,7 +342,6 @@ void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
     return slot;
 }
 
-/* UNRESOLVED: unresolved references */
 void SndStop(void *handle)
 {
     BufferSlot *slot = handle;
@@ -355,25 +358,29 @@ void SndPoll(void)
     collect_sound_duplicates();
 }
 
-/* UNRESOLVED: extent 88 != 72 */
 void SndPause(void *handle)
 {
-    BufferSlot *slot = handle;
     if (direct_sound_ready) {
+        BufferSlot *slot;
         collect_finished_sounds();
-        if (!(slot->flags & SLOT_PAUSED) && (slot->flags & SLOT_ACTIVE)) {
-            if (slot->buffer)
-                slot->buffer->vt->Stop(slot->buffer);
-            slot->flags |= SLOT_PAUSED;
-        }
+        slot = handle;
+        if (slot->flags & SLOT_PAUSED)
+            return;
+        if (!(slot->flags & SLOT_ACTIVE))
+            return;
+        if (slot->buffer)
+            slot->buffer->vt->Stop(slot->buffer);
+        slot->flags |= SLOT_PAUSED;
     }
 }
 
-/* UNRESOLVED: byte mismatch at +6 */
 void SndResume(void *handle)
 {
-    BufferSlot *slot = handle;
-    if (direct_sound_ready && (slot->flags & SLOT_PAUSED)) {
+    BufferSlot *slot;
+    if (!direct_sound_ready)
+        return;
+    slot = handle;
+    if (slot->flags & SLOT_PAUSED) {
         DWORD flags = (slot->flags & SLOT_LOOP) ? DSB_LOOPING : 0;
         if (slot->buffer)
             slot->buffer->vt->Play(slot->buffer, 0, 0, flags);
@@ -381,28 +388,25 @@ void SndResume(void *handle)
     }
 }
 
-/* UNRESOLVED: extent 80 != 88 */
 void *SndLoad(void *samples, int bytes, int bits, int channels, int rate, int align, int volume)
 {
     BufferSlot *slot;
     if (!direct_sound_ready)
         return 0;
-
     slot = alloc_sound_buffer();
-    if (slot) {
-        slot->samples = samples;
-        slot->bytes = bytes;
-        slot->channels = channels;
-        slot->rate = rate;
-        slot->align = align;
-        slot->bits = bits;
-        create_sample_buffer(slot, 0);
-    }
+    if (!slot)
+        return 0;
+    slot->samples = samples;
+    slot->bytes = bytes;
+    slot->bits = bits;
+    slot->channels = channels;
+    slot->rate = rate;
+    slot->align = align;
+    create_sample_buffer(slot, 0);
     return slot;
 }
 
-/* UNRESOLVED: unresolved references */
-void SndFree(void *handle)
+void SndUnLoad(void *handle)
 {
     BufferSlot *slot = handle;
     if (direct_sound_ready) {

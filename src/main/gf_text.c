@@ -6,6 +6,12 @@
 #include "mdkstate.h"
 #include "archive.h"
 
+/* Mac spellings with the established PC linkage names. */
+#define gf_text_find resource_find
+#define gf_text_findok lookup_string
+#define gf_font_init gf_text_init
+#define gf_text_bigcen_zoom center_scaled
+
 #pragma pack(1)
 /* Each variable-width font starts with a table of byte offsets. */
 typedef struct {
@@ -16,13 +22,13 @@ typedef struct {
 #pragma pack()
 
 extern unsigned char *fontsml, *fontbig, *font8;
-extern int screen_offset;
+extern int stereo_offset;
 
 int fonts_ready = 0;
 int highlight_time = 0;
 
-/* UNRESOLVED: object references unproved */
-char *resource_find(const char *indx)
+/* 00415620 */
+char *gf_text_find(const char *indx)
 {
     int name[3], ntext, offset;
     unsigned char *fptr;
@@ -47,8 +53,8 @@ char *resource_find(const char *indx)
     return NULL;
 }
 
-/* UNRESOLVED: object references unproved */
-char *lookup_string(char *indx)
+/* 004156c0 */
+char *gf_text_findok(char *indx)
 {
     int name[3], ntext, offset;
     unsigned char *fptr;
@@ -74,16 +80,16 @@ char *lookup_string(char *indx)
 
 char *lookup_or_default(char *indx, char *fallback)
 {
-    char *result = lookup_string(indx);
+    char *result = gf_text_findok(indx);
     return result ? result : fallback;
 }
 
-/* UNRESOLVED: object references unproved */
-void gf_text_init(void)
+/* 0041576c */
+void gf_font_init(void)
 {
-    font8 = (unsigned char *)resource_find("F8");
-    fontsml = (unsigned char *)resource_find("FONTSML");
-    fontbig = (unsigned char *)resource_find("FONTBIG");
+    font8 = (unsigned char *)gf_text_find("F8");
+    fontsml = (unsigned char *)gf_text_find("FONTSML");
+    fontbig = (unsigned char *)gf_text_find("FONTBIG");
     fonts_ready = 1;
 }
 
@@ -123,7 +129,7 @@ void gf_text(int clr, int x, int y, char *text)
 {
     int i, n;
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     n = strlen(text);
     for (i = 0; i < n; i++) {
         gf_char(text[i], clr, x, y);
@@ -174,7 +180,7 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
     unsigned char *src;
     Glyph *g;
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     lockFrame(&screen, &pitch);
     pitch >>= 1;
     x = left;
@@ -212,7 +218,7 @@ void gf_text_bigcen(int highlight, int y, char *text)
 {
     int k;
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     k = large_width(text);
     if (k >= 600)
         draw_centered(highlight, y, text);
@@ -245,7 +251,7 @@ void draw_text(int highlight, int left, int y, char *s)
     Glyph *g;
     char *text;
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     x = left;
     lockFrame(&screen, &pitch);
     pitch >>= 1;
@@ -295,7 +301,7 @@ void draw_text(int highlight, int left, int y, char *s)
 void draw_centered(int highlight, int y, char *text)
 {
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     draw_text(highlight, (600 - text_width(text)) / 2, y, text);
 }
 
@@ -305,7 +311,7 @@ void large_scaled(int highlight, int left, int y, char *text, float zoom)
     int x, pitch;
     unsigned short *screen;
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     if (zoom <= 0.05)
         return;
     if (zoom == 1.0) {
@@ -351,17 +357,17 @@ void large_scaled(int highlight, int left, int y, char *text, float zoom)
         gf_text_highlight(left, y - 26 * zoom, x, y + 5 * zoom);
 }
 
-/* UNRESOLVED: object references unproved */
-void center_scaled(int highlight, int y, char *text, float zoom)
+/* 00415ff0 */
+void gf_text_bigcen_zoom(int highlight, int y, char *text, float zoom)
 {
     int x;
     if (!fonts_ready)
-        gf_text_init();
+        gf_font_init();
     if (zoom <= 0.0)
         return;
     x = (600 - large_width(text) * zoom) / 2;
     if (stereo)
-        x -= (zoom - 0.5) * screen_offset * 0.5;
+        x -= (zoom - 0.5) * stereo_offset * 0.5;
     if (zoom == 1.0)
         gf_text_bigleft(highlight, x, y, text);
     else

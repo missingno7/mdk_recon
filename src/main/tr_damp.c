@@ -3,7 +3,7 @@
 #include "tr_damp.h"
 #include "palette.h"
 #include <stdio.h>
-/* UNRESOLVED: CODE prefix */
+
 void sniper_forceout(void)
 {
     if (!DAMP_VIEW.sniper_mode)
