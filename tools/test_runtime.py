@@ -1,0 +1,103 @@
+"""D37 live extraction and in-memory counterexamples."""
+import copy
+import unittest
+
+import gate
+import objcert
+import runtime
+import symbols
+
+
+class Runtime(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        state = symbols.ledger()
+        img,funcs,db = gate.context(state)
+        cls.img = img
+        # Unit fixture for the closed-game input. gate.verify proves closure.
+        cls.proof = runtime.derive(state,img,funcs,db,{db["matherr_"]})
+        paths,mods,_ = runtime.extract()
+        bases,_,_ = runtime.select(img,paths,mods)
+        cls.layout = runtime.Layout(img,mods,bases,db["matherr_"])
+
+    def test_scope(self):
+        self.assertEqual(runtime.subtotal(self.proof),dict(members=153,
+            STRICT=dict(entries=306,bytes=37983),RELOC_NORMALIZED=dict(entries=3,bytes=262)))
+        self.assertEqual(set(self.proof["RELOC_NORMALIZED"]),{"004793e0","004793f3","0047c2e6"})
+
+    def test_loss(self):
+        state = symbols.ledger()
+        for key in ("runtime-library","certificates"):
+            with self.assertRaisesRegex(ValueError,"missing D32 or D37"):
+                gate.verify({k:v for k,v in state.items() if k!=key})
+        with self.assertRaises(ValueError):
+            runtime.protect(None,self.proof)
+        for key in ("pins","STRICT","RELOC_NORMALIZED","identities","placements"):
+            saved = copy.deepcopy(self.proof)
+            if key=="placements":
+                saved[key].pop()
+            else:
+                saved[key].popitem()
+            with self.assertRaises(ValueError):
+                runtime.protect(saved,self.proof)
+
+    def test_stale(self):
+        state = symbols.ledger()
+        with self.assertRaisesRegex(ValueError,"unproved matherr"):
+            runtime.derive(state,*gate.context(state),set())
+        for key in ("inventory","oracle","profile"):
+            with self.assertRaises(ValueError):
+                runtime.protect(dict(self.proof,**{key:"changed"}),self.proof)
+        for key in ("target","site","add","evidence"):
+            saved = copy.deepcopy(self.proof)
+            next(iter(saved["STRICT"].values()))["fixups"][0][key] = None
+            with self.assertRaises(ValueError):
+                runtime.protect(saved,self.proof)
+
+    def test_conflicting_witness(self):
+        key = ("clib3r/segdefns",3)
+        with self.assertRaisesRegex(ValueError,"conflicting placement"):
+            self.layout.place(key,self.layout.positions[key]+1)
+
+    def test_segments(self):
+        for name in ("BEGTEXT","_NULL","XI","YI","DATA32"):
+            parts = [p for p in self.proof["placements"] if p["segment"]==name]
+            a,b = parts[0]["va"],parts[-1]["va"]+parts[-1]["size"]
+            sites = sorted(v for v in self.img.reloc_sites() if a<=v<b)
+            data = bytearray(self.img.read_va(a,b-a))
+            objcert.extent(self.img,a,b,data,sites)
+            data[0] ^= 1
+            with self.assertRaisesRegex(ValueError,"byte mismatch"):
+                objcert.extent(self.img,a,b,data,sites)
+            if sites:
+                for wrong in (sites[:-1],sites+sites[:1]):
+                    with self.assertRaisesRegex(ValueError,"sites differ"):
+                        objcert.extent(self.img,a,b,self.img.read_va(a,b-a),wrong)
+
+    def test_wrong_callback(self):
+        k = "clib3r/chipa32"
+        p = self.layout.positions
+        key = k,runtime.code(self.layout.mods[k])
+        p[key] += 1
+        try:
+            with self.assertRaisesRegex(ValueError,"byte mismatch"):
+                self.layout.check(k,5,p[k,5])
+        finally:
+            p[key] -= 1
+
+    def test_unsupported(self):
+        k = "clib3r/strdup"
+        m = self.layout.mods[k]
+        i = runtime.code(m)
+        f = runtime.fixups(m,i)[0]
+        old = f.loc
+        try:
+            f.loc = 1
+            with self.assertRaisesRegex(ValueError,"unsupported fixup"):
+                self.layout.check(k,i,self.layout.positions[k,i])
+        finally:
+            f.loc = old
+
+
+if __name__=="__main__":
+    unittest.main(verbosity=2)

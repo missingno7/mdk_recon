@@ -9,6 +9,7 @@ import idata
 import objcert
 import pe
 import promote
+import runtime
 from common import default_oracle, dump_json, load_json, scratch
 
 
@@ -27,7 +28,7 @@ def section_certificate():
             os.environ["MDK_SCRATCH"] = previous
 
     proof = idata.verify(candidate, order)
-    if load_json(work / "order.json") != load_json(idata.RESEARCH / "order.json"):
+    if not idata.reviewed_order(work):
         proof["errors"].append("derivation differs from frozen order")
         proof["match"] = False
     evidence = work / "results.json"
@@ -51,6 +52,8 @@ def replay(*, publish=False):
     coverage = section_certificate()
     objcert.require(before == promote.baseline(), "stale inputs during D34 replay")
     state, catalog, funcs, strict, normalized = objcert.replay(publish=publish)
+    objcert.require(before == promote.baseline(), "stale inputs across D34 and D37 replay")
+    coverage["runtime-library"] = runtime.subtotal(strict.runtime)
     # Keep D34 outside the D32 ledger, audit and function progress metrics.
     coverage["certificates"] = {**strict.certificates, **coverage["certificates"]}
     return state, catalog, funcs, strict, normalized, coverage
@@ -65,6 +68,10 @@ if __name__ == "__main__":
     print(f"Verified {len(state['tus'])} TUs, {len(strict)} STRICT functions, "
           f"{sum(funcs[v]['size'] for v in strict)} bytes, {len(normalized)} RELOC_NORMALIZED")
     assembly = {v for v in strict if funcs[v]["kind"] == "asm"}
+    rt = coverage["runtime-library"]
+    print("Runtime library (separate)",rt["members"],"members",rt["STRICT"]["entries"],
+          "STRICT entries",rt["STRICT"]["bytes"],"bytes,",rt["RELOC_NORMALIZED"]["entries"],
+          "RELOC_NORMALIZED",rt["RELOC_NORMALIZED"]["bytes"],"bytes")
     if assembly:
         print("of which assembly", len(assembly), "functions", sum(funcs[v]["size"] for v in assembly), "bytes")
     coff = {v for v,(tu,_) in strict.rows.items() if state["tus"][tu]["profile"] == "msvc42"}

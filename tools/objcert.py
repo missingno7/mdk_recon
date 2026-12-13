@@ -44,6 +44,7 @@ REVIEWED = {
     "src/share/wintime.c": [("_TEXT",0x46f440,19,13)],
 }
 MEMBERS = {
+    "segdefns": (135184, "a41001d658b258e967f1bf99187c39aacdea7a5b74cde8ce39e1bf5dbb596980"),
     "hugeval": (296624, "bcb8ed6519d21c00a6372a29a3a63529690f490e233c30075034633551464180"),
     "timeutil": (26784, "d214e77f11833bfc3e96d98ba77950e0c2587826439b736257b7b617f7d6980e"),
 }
@@ -157,6 +158,12 @@ def membership(funcs, strict):
             if name=="mve_player" and v>=0x487720:
                 name = "mve_context"
             groups[name].append(v)
+    # D36 delta to the frozen partition. Keep new holds inside the
+    # surrounding source ranges without expanding any certified scope.
+    for v in (0x4877b4, 0x487980):
+        groups["mve_context"].remove(v)
+    for name, additions in (("mve_setup", [0x485ba0]), ("mve_player", [0x485ed0, 0x485ef0])):
+        groups[name] = sorted(groups[name] + additions)
     starts = [v for vs in groups.values() for v in vs]
     require(starts==sorted(v for v,f in funcs.items() if f["kind"] in ("function","asm")),
             "TU partition disagrees with inventory")
@@ -407,7 +414,36 @@ def references(img,m,names):
     return found
 
 
-def const2(img,objects,state):
+HEADS = {
+    "BEGTEXT": (3,"CODE","AUTO",0x401000,7,2,"___begtext",3),
+    "_NULL": (4,"BEGDATA","DGROUP",0x490000,4,16,"__nullarea",0),
+}
+
+
+def group_heads(img,objects,state,m):
+    # Establish both bounds before linking. The startup HIGHLOW selects
+    # segdefns, including its non-optional DGROUP head in the same member.
+    site = img.image_base+img.entry_rva+5
+    require(site==0x479751 and img.u32_va(site)==0x401003 and not m.unsupported,
+            "startup anchor")
+    extent(img,site,site+4,(0x401003).to_bytes(4,"little"),[site])
+    for name,(i,cls,group,lo,size,n,sym,off) in HEADS.items():
+        s = m.segments[i]
+        require(img.image_base+img.section(group).rva==lo and lo%n==0
+                and [j for j,t in enumerate(m.segments) if t and t.name==name]==[i]
+                and [g[0] for g in m.groups if g and name in g[1]]==([] if group=="AUTO" else [group])
+                and (s.cls,s.size,alignment(s))==(cls,size,n)
+                and [(p,o) for p,j,o,_ in m.publics if j==i]==[(sym,off)]
+                and initialized(m,i) and not any(f.seg==i for f in m.fixups), "invalid "+name)
+        for tu,(mod,_) in objects.items():
+            require(not any(t and t.name==name and t.size for t in mod.segments),"game "+name)
+            for rec in state["tus"][tu].get("data",{}).values():
+                v = int(rec["va"],16)
+                require(v>=lo+size or v+rec["size"]<=lo,"game overlap "+name)
+        extent(img,lo,lo+size,s.data)
+
+
+def const2(img,objects,state,heads=None):
     cfg,w = cc.install("wc110")
     clib,math = cfg["runtime"][:2]
     calendar = ("___diyr","___dilyr")
@@ -426,6 +462,8 @@ def const2(img,objects,state):
                     _,end = omf.parse_module(raw,off)
                     require(lib==clib and (off,sha256_bytes(raw[off:end]))==MEMBERS[m.name],
                             "changed pinned member "+m.name)
+    if heads is not None:
+        group_heads(img,objects,state,mods["segdefns"])
     refs = [r for n,names in anchors.items() for r in references(img,mods[n],names)]
     addresses = {}
     for r in refs:
@@ -463,6 +501,16 @@ def const2(img,objects,state):
         rc,msg = cc.compile_one(src,src.with_suffix(".obj"))
         require(rc==0,"probe compile "+msg)
         p,report,proof = link({"root.obj":src.with_suffix(".obj").read_bytes()},runtime=True)
+    if heads is not None:
+        for name,(i,cls,group,start,size,_,sym,off) in HEADS.items():
+            base,placed = observe(report,name,cls,group,size)
+            public(report,str(w/clib)+"(segdefns)",sym,base+off)
+            require(base==p.image_base+p.section(group).rva,"linked group head "+name)
+            extent(p,base,base+size,mods["segdefns"].segments[i].data)
+            check_run(img,start,start+size,[("segdefns",0,size)],placed,p.read_va(base,size))
+            heads[name] = dict(start=start,end=start+size,placed=placed,link_base=base,
+                               link=proof,probe=source,startup_site=0x479751,
+                               sha256=sha256_bytes(p.read_va(base,size)))
     base,placed = observe(report,"CONST2","DATA","DGROUP",60)
     for name,(va,_,pubs) in owners.items():
         for symbol,offset in pubs.items():
@@ -499,7 +547,7 @@ def audit(state,funcs,strict,objects,catalog):
                 blocked[tu] = "pair: "+str(exc)
     errors = {}
     try:
-        segments["CONST2"] = const2(img,objects,state)
+        segments["CONST2"] = const2(img,objects,state,segments)
     except Unresolved as exc:
         errors["CONST2"] = str(exc)
     return dict(inventory=state["inventory_sha256"],oracle=state["oracle"],
@@ -523,7 +571,21 @@ def reviewed(result):
                     sha256=MEMBERS[name][1]) for name,offset,size in seg["placed"]]
     segment = dict(group="DGROUP",start=seg["start"],end=seg["end"],sha256=seg["sha256"],
                    members=members)
-    return dict(OBJECT_STRICT=records,SEGMENT_STRICT={"CONST2":segment})
+    return dict(OBJECT_STRICT=records,SEGMENT_STRICT={"CONST2":segment,**reviewed_heads(result["segments"])})
+
+
+def reviewed_heads(segments):
+    records = {}
+    offset,digest = MEMBERS["segdefns"]
+    for name,(_,_,group,start,size,*_) in HEADS.items():
+        require(name in segments,"lost "+name)
+        seg = segments[name]
+        require((seg["start"],seg["end"],seg["placed"])==
+                (start,start+size,[("segdefns",0,size)]),"changed D32 scope "+name)
+        records[name] = dict(group=group,start=start,end=start+size,sha256=seg["sha256"],
+                             members=[dict(member="segdefns",offset=0,size=size,
+                                           archive_offset=offset,sha256=digest)])
+    return records
 
 
 def protect(saved,result):

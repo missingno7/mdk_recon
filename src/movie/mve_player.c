@@ -1,6 +1,20 @@
 #include "mve_internal.h"
 #include "mve_player.h"
 
+enum MovieResult {
+    MOVIE_END = -1,
+    MOVIE_IO = -2,
+    MOVIE_TIMER = -3,
+    MOVIE_AUDIO = -4,
+    MOVIE_VIDEO = -5,
+    MOVIE_RESOLUTION = -6,
+    MOVIE_MODE = -7,
+    MOVIE_FORMAT = -8,
+    MOVIE_COLOR = -9,
+    MOVIE_UNPREPARED = -10,
+    MOVIE_DIRECTDRAW = -11
+};
+
 int __cdecl movie_set_graphics_mode(short mode)
 {
     return 0;
@@ -45,7 +59,7 @@ int __cdecl rmprepmovie(void *stream, int x, int y, unsigned track)
 {
     movie_make_decoder_writable();
     if (movie_direct_draw == 0)
-        return -11;
+        return MOVIE_DIRECTDRAW;
 
     movie_dst_x = x;
     movie_dst_y = y;
@@ -54,13 +68,13 @@ int __cdecl rmprepmovie(void *stream, int x, int y, unsigned track)
         movie_track_mask = 1;
     if (!movie_read_header(stream)) {
         movie_finish_playback();
-        return -8;
+        return MOVIE_FORMAT;
     }
     movie_chunk_data = movie_next_chunk();
     movie_chunk_offset = 0;
     if (movie_chunk_data == 0) {
         movie_finish_playback();
-        return -2;
+        return MOVIE_IO;
     }
     movie_prepared = 1;
     movie_held = 0;
@@ -172,7 +186,7 @@ int __cdecl rmstepmovie(void)
     int result;
 
     if (!movie_prepared)
-        return -10;
+        return MOVIE_UNPREPARED;
     if (movie_held) {
         movie_resume_noop();
         movie_held = 0;
@@ -182,7 +196,7 @@ int __cdecl rmstepmovie(void)
         skipMap = 0;
         decodeMap = 0;
         if (data == 0) {
-            result = -2;
+            result = MOVIE_IO;
             break;
         }
         for (;;) {
@@ -196,14 +210,14 @@ int __cdecl rmstepmovie(void)
             words = (const unsigned short *)data;
             switch (op.kind) {
             case MVE_END_STREAM:
-                return -1;
+                return MOVIE_END;
             case MVE_END_CHUNK:
                 size = 0;
                 data = movie_next_chunk();
                 goto next_chunk;
             case MVE_CREATE_TIMER:
                 if (!movie_configure_timer(*(const unsigned *)data, words[2])) {
-                    result = -3;
+                    result = MOVIE_TIMER;
                     goto playback_error;
                 }
                 break;
@@ -211,7 +225,7 @@ int __cdecl rmstepmovie(void)
                 if (!movie_configure_audio(words[0], op.version ? *(const unsigned *)(data + 6) : words[3],
                         words[1] & 1, words[2], (words[1] & 2) >> 1,
                         op.version >= 1 ? (words[1] & 4) >> 2 : 0)) {
-                    result = -4;
+                    result = MOVIE_AUDIO;
                     goto playback_error;
                 }
                 break;
@@ -221,7 +235,7 @@ int __cdecl rmstepmovie(void)
             case MVE_INIT_VIDEO:
                 if (!movie_configure_video(words[0], words[1], op.version >= 1 ? words[2] : 1,
                         op.version >= 2 ? words[3] : 0)) {
-                    result = -5;
+                    result = MOVIE_VIDEO;
                     goto playback_error;
                 }
                 count = (movie_width_bytes * 4 / movie_display_mode) & ~15U;
@@ -230,7 +244,7 @@ int __cdecl rmstepmovie(void)
                 if ((movie_dst_x > 0 ? movie_dst_x : 0) + count > movie_screen_width ||
                     (movie_dst_y > 0 ? movie_dst_y : 0) + movie_height > movie_screen_height ||
                     (movie_high_color && movie_bank_switch == 0)) {
-                    result = -6;
+                    result = MOVIE_RESOLUTION;
                     goto playback_error;
                 }
                 break;
@@ -277,7 +291,7 @@ int __cdecl rmstepmovie(void)
                     if (movie_video_flags && !(movie_video_flags & 4))
                         mode |= 0x8000;
                     if (movie_current_mode != mode && !movie_set_graphics_mode(mode)) {
-                        result = -7;
+                        result = MOVIE_MODE;
                         goto playback_error;
                     }
                     movie_mode_initialized = 1;
@@ -309,14 +323,14 @@ int __cdecl rmstepmovie(void)
                 break;
             case MVE_VIDEO_PACKED:
                 if (op.version < 3) {
-                    result = -8;
+                    result = MOVIE_FORMAT;
                     goto playback_error;
                 }
                 if (words[6] & 1)
                     movie_swap_surfaces();
                 if (movie_high_color) {
                     if (movie_video_flags) {
-                        result = -8;
+                        result = MOVIE_FORMAT;
                         goto playback_error;
                     }
                     if (!movie_lock_surfaces())
@@ -576,6 +590,16 @@ void __cdecl movie_resume_noop(void)
 {
 }
 
+enum MovieSurfaceFormat {
+    MOVIE_DESC = 0x1007,
+    MOVIE_CAPS = 0x840,
+    MOVIE_RGB = 0x40,
+    MOVIE_INDEXED = 0x60,
+    MOVIE_RED = 0x7c00,
+    MOVIE_GREEN = 0x03e0,
+    MOVIE_BLUE = 0x001f
+};
+
 int __cdecl movie_configure_video(unsigned blocksWide, unsigned blocksHigh, unsigned fields, int highColor)
 {
     DDSURFACEDESC desc;
@@ -599,17 +623,17 @@ int __cdecl movie_configure_video(unsigned blocksWide, unsigned blocksHigh, unsi
     desc.width = movie_width_bytes;
     desc.height = movie_height;
     desc.dwSize = sizeof(desc);
-    desc.flags = 0x1007;
-    desc.caps = 0x840;
+    desc.flags = MOVIE_DESC;
+    desc.caps = MOVIE_CAPS;
     desc.format.size = sizeof(desc.format);
     if (highColor) {
-        desc.format.flags = 0x40;
+        desc.format.flags = MOVIE_RGB;
         desc.format.bitCount = 16;
-        desc.format.redMask = 0x7c00;
-        desc.format.greenMask = 0x03e0;
-        desc.format.blueMask = 0x001f;
+        desc.format.redMask = MOVIE_RED;
+        desc.format.greenMask = MOVIE_GREEN;
+        desc.format.blueMask = MOVIE_BLUE;
     } else {
-        desc.format.flags = 0x60;
+        desc.format.flags = MOVIE_INDEXED;
         desc.format.bitCount = 8;
     }
     if (movie_direct_draw->lpVtbl->CreateSurface(movie_direct_draw, &desc, &movie_surface, 0) != DD_OK)
@@ -664,10 +688,9 @@ void __cdecl movie_swap_surfaces(void)
 void __cdecl movie_present(int x, int y, unsigned field)
 {
     unsigned pitch = movie_width_bytes;
-    unsigned div = movie_display_mode;
-    unsigned width = ((pitch * 4 / div - 12) & ~15U) + 12;
+    unsigned width = ((pitch * 4 / movie_display_mode - 12) & ~15U) + 12;
 
-    movie_display_59a8c0 = pitch - (width >> 2) * div;
+    movie_display_59a8c0 = pitch - (width >> 2) * movie_display_mode;
     if (x < 0)
         x = movie_high_color ? (movie_screen_width - (width >> 1)) >> 1 :
             (movie_screen_width - width) >> 1;
@@ -682,7 +705,7 @@ void __cdecl movie_present(int x, int y, unsigned field)
     if (field != 0) {
         movie_present_mapped(movie_pixels, pitch, movie_height, movie_change_x_bytes,
             movie_change_y, movie_change_width_bytes, movie_change_rows, x, y, field);
-    } else if (div != 4) {
+    } else if (movie_display_mode != 4) {
         movie_show_callback(movie_surface, pitch, movie_height, 0, movie_change_y,
             width, movie_change_rows, x, y);
     } else {
@@ -762,13 +785,13 @@ int __cdecl movie_play(void *stream, int x, int y, unsigned track)
             break;
         do {
             result = movie_control();
-            if (result != -1)
+            if (result != MOVIE_END)
                 break;
             result = movie_hold();
         } while (result == 0);
     }
     movie_finish_playback();
-    return result == -1 ? 0 : result;
+    return result == MOVIE_END ? 0 : result;
 }
 
 int __cdecl movie_play_without_cleanup(void *stream, int x, int y, unsigned track)
@@ -781,12 +804,12 @@ int __cdecl movie_play_without_cleanup(void *stream, int x, int y, unsigned trac
             break;
         do {
             result = movie_control();
-            if (result != -1)
+            if (result != MOVIE_END)
                 break;
             result = movie_hold();
         } while (result == 0);
     }
-    return result == -1 ? 0 : result;
+    return result == MOVIE_END ? 0 : result;
 }
 
 void __cdecl rmendmovie(void)

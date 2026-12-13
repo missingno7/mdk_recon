@@ -42,6 +42,7 @@ def section(t):
     mve = t["third-party-mve"]
     certs = t["certificates"]
     thunks = t["import_thunks"]
+    rt = t["runtime-library"]
     own_done = game["STRICT"][1] + asm["STRICT"][1]
     own_total = game["total"][1] + asm["total"][1] + cand["total"][1]
     lines = [
@@ -73,6 +74,11 @@ def section(t):
         f"pending-binding (a referenced symbol's identity is still a reviewed hypothesis). A further "
         f"{game['RELOC_NORMALIZED'][0]} functions ({game['RELOC_NORMALIZED'][1]:,} B) match only with relocation "
         "fields masked and are not counted. The Watcom runtime library and import thunks are excluded.",
+        "",
+        f"**Watcom runtime library** covers {rt['STRICT']['entries']} STRICT entries "
+        f"({rt['STRICT']['bytes']:,} B) from {rt['members']} archive members. "
+        f"{rt['RELOC_NORMALIZED']['entries']} entries ({rt['RELOC_NORMALIZED']['bytes']:,} B) "
+        "remain RELOC_NORMALIZED.",
         "",
         "**D32 and D34 certificates** are counted separately from function totals.",
         "",

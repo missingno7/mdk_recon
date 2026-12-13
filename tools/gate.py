@@ -213,11 +213,14 @@ class Claims(set):
         self.restored = set()
         self.rows = {}
         self.certificates = {}
+        self.runtime = {}
         self.audit = None
 
 
 def verify(state, sources=None, catalog=None, *, objects=None):
     """Rebuild all TUs, including peers, against one proposed or accepted state."""
+    if ("certificates" in state) != ("runtime-library" in state):
+        raise ValueError("missing D32 or D37 publication")
     if "certificates" in state and objects is None:
         objects = {}
     catalog = symbols.load() if catalog is None else catalog
@@ -296,8 +299,12 @@ def verify(state, sources=None, catalog=None, *, objects=None):
                 raise ValueError(f"hypothesis without accepted reference {n}")
     if "certificates" in state:
         import objcert
+        import runtime
         seen.audit = objcert.audit(state,ctx[1],seen,objects,catalog)
         seen.certificates = objcert.protect(state["certificates"],seen.audit)
+        fresh = runtime.derive(state,*ctx,seen-seen.pending)
+        runtime.protect(state.get("runtime-library"),fresh)
+        seen.runtime = fresh
     return ctx[1], seen, normalized-seen
 
 

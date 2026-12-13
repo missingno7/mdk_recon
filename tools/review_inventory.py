@@ -4,7 +4,7 @@ import re
 import capstone
 import funcmap
 from funcmap import hx
-from common import INFRA, dump_json, load_json, sha256_file
+from common import scratch, dump_json, load_json, sha256_file
 from xref import Index
 
 
@@ -87,6 +87,8 @@ def reason(f):
 
 
 def review():
+    INFRA = scratch()
+    funcmap.PROPOSED = INFRA / funcmap.PROPOSED.name
     old, new = Index(), Index(True)
     block = dispatch(new)
     dump_json(INFRA/"dispatch.json",block)
@@ -108,8 +110,9 @@ def review():
                                      - summary["installed"]["spans"]["runtime-library"])
     summary["new_entries"] = len(new.funcs.keys()-old.funcs.keys())
     summary["removed_entries"] = len(old.funcs.keys()-new.funcs.keys())
-    summary["end_changes"] = sum("end" in r["changed"] and bool(r["old"]) for r in changes)
-    summary["old_hold_outcomes"] = Counter(f'{r["new"]["kind"]} / {r["new"]["eligible"]}' for r in holds)
+    summary["end_changes"] = sum("end" in r["changed"] and bool(r["old"] and r["new"]) for r in changes)
+    summary["old_hold_outcomes"] = Counter(
+        f'{f["kind"]} / {f["eligible"]}' if f else "removed" for f in (r["new"] for r in holds))
     # Include every span boundary, even unowned gaps and internal data.
     def key(s):
         return s["va"],s["end"],s["kind"],s.get("owner","")
@@ -161,7 +164,7 @@ def review():
             def cell(f):
                 return f'{f["end"]} / {f["kind"]}' if f else "absent"
             lines.append(f'| {r["va"]} | {cell(r["old"])} | {cell(r["new"])} | '
-                         f'{r["new"]["eligible"]} | {r["evidence"]} |')
+                         f'{(r["new"] or {}).get("eligible", "-")} | {r["evidence"]} |')
     lines += ["","## Span changes including gaps and tables","",
               "| Change | Start | End | Kind | Owner | Evidence |","|---|---|---|---|---|---|"]
     for label,rows in delta.items():

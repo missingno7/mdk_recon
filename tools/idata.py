@@ -302,6 +302,10 @@ def derive():
     inputs, w, work = setup()
     print(f"Working in {work}", flush=True)
     ordered = rebuild(inputs, work)
+    return link_objects(inputs, w, work, ordered)
+
+
+def link_objects(inputs, w, work, ordered):
     img, report, seq, unresolved, runtime, libraries = trace(w, work, ordered)
     defaults, evidence = first_uses(work, ordered, report, seq, runtime, libraries)
     trace_dlls, trace_layout = inspect_link(img, seq, transfer(report))
@@ -326,6 +330,20 @@ def derive():
                  dlls=dlls, transfer=start, resolution=evidence)
     dump_json(work / "order.json", order)
     return work, candidate, order
+
+
+# The diagnostic (incomplete) trace link's transfer address depends on the sizes of unrelated objects and moves
+# whenever an accepted source change alters them (D34a). The clean link's transfer, every first use, slot, hint
+# and target stay frozen.
+DIAGNOSTIC_ORDER_FIELDS = ("trace_transfer",)
+
+
+def reviewed_order(work):
+    """Compare the live derivation with the frozen D34 order, ignoring only diagnostic trace fields."""
+    frozen = load_json(RESEARCH / "order.json")
+    live = load_json(work / "order.json")
+    strip = lambda d: {k: v for k, v in d.items() if k not in DIAGNOSTIC_ORDER_FIELDS}
+    return strip(live) == strip(frozen)
 
 
 def placement(img):
@@ -406,7 +424,7 @@ def main():
     if args.derive:
         return 0
     result = verify(candidate, order)
-    if load_json(work / "order.json") != load_json(RESEARCH / "order.json"):
+    if not reviewed_order(work):
         result["errors"].append("derivation differs from frozen order")
         result["match"] = False
     dump_json(work / "results.json", result)

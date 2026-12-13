@@ -39718,6 +39718,21 @@
    "provenance": "third-party-mve"
   },
   {
+   "eligible": false,
+   "va": "00485ba0",
+   "end": "00485bb9",
+   "code_end": "00485bb9",
+   "size": 25,
+   "kind": "function",
+   "evidence": [
+    "D36 timer/deadline query, two paths to ret"
+   ],
+   "end_evidence": "ret",
+   "callers": [],
+   "ptr_refs": [],
+   "provenance": "third-party-mve"
+  },
+  {
    "eligible": true,
    "va": "00485bd0",
    "end": "00485bda",
@@ -40031,6 +40046,36 @@
    "provenance": "third-party-mve"
   },
   {
+   "eligible": false,
+   "va": "00485ed0",
+   "end": "00485eed",
+   "code_end": "00485eed",
+   "size": 29,
+   "kind": "function",
+   "evidence": [
+    "D36 argument selects divisor 3 or 4, two returns"
+   ],
+   "end_evidence": "ret",
+   "callers": [],
+   "ptr_refs": [],
+   "provenance": "third-party-mve"
+  },
+  {
+   "eligible": false,
+   "va": "00485ef0",
+   "end": "00485f09",
+   "code_end": "00485f09",
+   "size": 25,
+   "kind": "function",
+   "evidence": [
+    "D36 copies two counters through caller pointers then returns"
+   ],
+   "end_evidence": "ret",
+   "callers": [],
+   "ptr_refs": [],
+   "provenance": "third-party-mve"
+  },
+  {
    "eligible": true,
    "va": "00485f10",
    "end": "00485fb0",
@@ -40214,9 +40259,9 @@
   {
    "eligible": true,
    "va": "004861b0",
-   "end": "00486794",
+   "end": "004867dc",
    "code_end": "00486791",
-   "size": 1508,
+   "size": 1580,
    "kind": "function",
    "evidence": [
     "after-return",
@@ -40806,27 +40851,12 @@
   {
    "eligible": false,
    "va": "00487720",
-   "end": "004877b4",
-   "code_end": "004877b4",
-   "size": 148,
-   "kind": "function",
-   "evidence": [
-    "aligned-after-zero-fill",
-    "prologue"
-   ],
-   "end_evidence": "listing-end+next-entry",
-   "callers": [],
-   "ptr_refs": [],
-   "provenance": "third-party-mve"
-  },
-  {
-   "eligible": false,
-   "va": "004877b4",
    "end": "004877ef",
    "code_end": "004877ef",
-   "size": 59,
+   "size": 207,
    "kind": "function",
    "evidence": [
+    "D36 fallthrough and JNE share ESI/EDI and 54h frame",
     "aligned-after-zero-fill",
     "prologue"
    ],
@@ -40887,27 +40917,12 @@
   {
    "eligible": false,
    "va": "00487970",
-   "end": "00487980",
-   "code_end": "00487980",
-   "size": 16,
-   "kind": "function",
-   "evidence": [
-    "aligned-after-zero-fill",
-    "prologue"
-   ],
-   "end_evidence": "listing-end+next-entry",
-   "callers": [],
-   "ptr_refs": [],
-   "provenance": "third-party-mve"
-  },
-  {
-   "eligible": false,
-   "va": "00487980",
-   "end": "00487ba4",
+   "end": "00487bd2",
    "code_end": "00487ba4",
-   "size": 548,
+   "size": 610,
    "kind": "function",
    "evidence": [
+    "D36 inherited EAX and shared EBX restore and 5ch frame",
     "aligned-after-zero-fill",
     "prologue"
    ],
@@ -71116,6 +71131,21 @@
   },
   {
    "va": "00485ba0",
+   "end": "00485bb9",
+   "kind": "function",
+   "evidence": [
+    "D36 timer/deadline query, two paths to ret"
+   ],
+   "owner": "00485ba0"
+  },
+  {
+   "va": "00485bb9",
+   "end": "00485bc0",
+   "kind": "padding",
+   "evidence": "unowned filler"
+  },
+  {
+   "va": "00485bc0",
    "end": "00485bd0",
    "kind": "unknown",
    "evidence": "no supported entry"
@@ -71404,9 +71434,33 @@
   },
   {
    "va": "00485ed0",
+   "end": "00485eed",
+   "kind": "function",
+   "evidence": [
+    "D36 argument selects divisor 3 or 4, two returns"
+   ],
+   "owner": "00485ed0"
+  },
+  {
+   "va": "00485eed",
+   "end": "00485ef0",
+   "kind": "padding",
+   "evidence": "unowned filler"
+  },
+  {
+   "va": "00485ef0",
+   "end": "00485f09",
+   "kind": "function",
+   "evidence": [
+    "D36 copies two counters through caller pointers then returns"
+   ],
+   "owner": "00485ef0"
+  },
+  {
+   "va": "00485f09",
    "end": "00485f10",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "padding",
+   "evidence": "unowned filler"
   },
   {
    "va": "00485f10",
@@ -71565,13 +71619,14 @@
    "va": "00486794",
    "end": "004867dc",
    "kind": "data-in-code",
-   "evidence": "relocated code pointer run"
+   "evidence": "D36 bounded dispatch to local cases",
+   "owner": "004861b0"
   },
   {
    "va": "004867dc",
    "end": "004867e0",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "padding",
+   "evidence": "unowned filler"
   },
   {
    "va": "004867e0",
@@ -72061,23 +72116,14 @@
   },
   {
    "va": "00487720",
-   "end": "004877b4",
+   "end": "004877ef",
    "kind": "function",
    "evidence": [
+    "D36 fallthrough and JNE share ESI/EDI and 54h frame",
     "aligned-after-zero-fill",
     "prologue"
    ],
    "owner": "00487720"
-  },
-  {
-   "va": "004877b4",
-   "end": "004877ef",
-   "kind": "function",
-   "evidence": [
-    "aligned-after-zero-fill",
-    "prologue"
-   ],
-   "owner": "004877b4"
   },
   {
    "va": "004877ef",
@@ -72123,35 +72169,34 @@
   },
   {
    "va": "00487970",
-   "end": "00487980",
+   "end": "00487ba4",
    "kind": "function",
    "evidence": [
+    "D36 inherited EAX and shared EBX restore and 5ch frame",
     "aligned-after-zero-fill",
     "prologue"
    ],
    "owner": "00487970"
   },
   {
-   "va": "00487980",
-   "end": "00487ba4",
-   "kind": "function",
-   "evidence": [
-    "aligned-after-zero-fill",
-    "prologue"
-   ],
-   "owner": "00487980"
-  },
-  {
    "va": "00487ba4",
    "end": "00487bc0",
    "kind": "data-in-code",
-   "evidence": "relocated code pointer run"
+   "evidence": "D36 bounded dispatch to local cases",
+   "owner": "00487970"
   },
   {
    "va": "00487bc0",
+   "end": "00487bd2",
+   "kind": "data-in-code",
+   "evidence": "D36 byte selectors read at 004879d1",
+   "owner": "00487970"
+  },
+  {
+   "va": "00487bd2",
    "end": "00487be0",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "padding",
+   "evidence": "unowned filler"
   },
   {
    "va": "00487be0",

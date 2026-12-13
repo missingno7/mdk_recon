@@ -17,6 +17,9 @@ PROPOSED = INFRA / "functions_proposed.json"
 # Manual MDKD3D observations. Labels mark candidates, never permission to
 # substitute assembly for C. Selected from disassembly and xrefs alone.
 EXTRA_ENTRIES = {
+    0x485ba0: "D36 timer/deadline query, two paths to ret",
+    0x485ed0: "D36 argument selects divisor 3 or 4, two returns",
+    0x485ef0: "D36 copies two counters through caller pointers then returns",
     0x40fc50: "push ebp/esi/edi after terminal jump, 600-stride line loop and shared register restore",
     0x470cdc: "push ecx/esi/edi/ebp after ret, 360-row loop, symmetric restore and ret",
     0x485e40: "paragraph-aligned after zeros, VGA register I/O and ret before zero fill",
@@ -316,6 +319,13 @@ def analyse(img):
             evidence[v].add("prologue")
         if v in terminal:
             evidence[v].add("after-" + terminal[v])
+    # D36. Both apparent fills are MOV immediates inside a live frame.
+    for interior, owner, why in (
+        (0x4877b4, 0x487720, "fallthrough and JNE share ESI/EDI and 54h frame"),
+        (0x487980, 0x487970, "inherited EAX and shared EBX restore and 5ch frame"),
+    ):
+        del evidence[interior]
+        evidence[owner].add("D36 " + why)
     entries = sorted(v for v in evidence if v in insns and v not in tables)
     # Partition independently of any candidate. Gaps stay visible. A terminal
     # followed by unclaimed bytes ends an extent, keeping its nonzero filler.
@@ -416,6 +426,19 @@ def analyse(img):
         while stop < bound and stop not in tables and code[stop-lo] and (n := pad_len(code, stop-lo)) and stop+n <= bound:
             stop += n
         span(end, stop, "padding", "Watcom filler", a)
+        # D36. The bounded indirect jumps own these relocated targets.
+        if a in (0x4861b0, 0x487970):
+            base, count = (0x486794, 18) if a == 0x4861b0 else (0x487ba4, 7)
+            if stop != base or not all(v in sites and a <= pointers[v] < end
+                                       and pointers[v] in insns for v in range(base, base+4*count, 4)):
+                raise ValueError("D36 dispatch changed")
+            stop += count*4
+            span(base, stop, "data-in-code", "D36 bounded dispatch to local cases", a)
+            if a == 0x487970:
+                if max(img.read_va(stop,18)) >= count:
+                    raise ValueError("D36 selector outside table")
+                span(stop, stop+18, "data-in-code", "D36 byte selectors read at 004879d1", a)
+                stop += 18
         gap(stop, bound)
         # Flag conflicting ranges for review instead of certifying a split.
         conflicts = [hx(x) for x,y in ranges.get(a, []) if x < a or y >= end]

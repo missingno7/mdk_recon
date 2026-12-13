@@ -35,7 +35,10 @@ if __name__ == "__main__":
     else:
         funcs, strict, normalized = gate.verify(symbols.ledger())
     normalized.update(libscan.normalized_functions(pe.load(),funcs))
+    runtime = {int(v,16) for v in getattr(strict,"runtime",{}).get("STRICT",{})}
     groups = metrics(funcs, strict, normalized)
+    if runtime:
+        groups["library"] = metrics(funcs,runtime,normalized)["library"]
     if args.json:
         print(json.dumps(groups,indent=2))
     else:

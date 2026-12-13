@@ -1359,10 +1359,13 @@ class Certificates(unittest.TestCase):
                        placed=[("hugeval",0,8),("timeutil",8,52)])
         result = dict(objects={tu:row,"unreviewed":row},blocked={},
                       segments={"CONST2":segment},segment_errors={})
+        for name,(_,_,_,start,size,*_) in objcert.HEADS.items():
+            result["segments"][name] = dict(start=start,end=start+size,sha256="fixture",
+                                            placed=[("segdefns",0,size)])
         with patch.dict(objcert.REVIEWED,{tu:objcert.REVIEWED[tu]},clear=True):
             saved = copy.deepcopy(objcert.reviewed(result))
-            self.assertEqual(objcert.protect(saved,result),dict(OBJECT_STRICT=1,SEGMENT_STRICT=1))
-            for kind,key in (("OBJECT_STRICT",tu),("SEGMENT_STRICT","CONST2")):
+            self.assertEqual(objcert.protect(saved,result),dict(OBJECT_STRICT=1,SEGMENT_STRICT=3))
+            for kind,key in [("OBJECT_STRICT",tu)]+[("SEGMENT_STRICT",k) for k in result["segments"]]:
                 lost = copy.deepcopy(saved)
                 del lost[kind][key]
                 with self.assertRaises(objcert.Unresolved):

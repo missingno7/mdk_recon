@@ -47,6 +47,20 @@ class ImportSection(unittest.TestCase):
         r = self.check(self.candidate, True)
         self.assertEqual((r["idata_equal"], r["auto_equal"], r["targets_verified"]), (3584, 654, 109))
 
+    def test_trace_drift(self):
+        order = load_json(idata.RESEARCH / "order.json")
+        for delta in (-16, 1, 32):  # D34a: the diagnostic trace transfer may move
+            dump_json(self.work / "order.json", dict(order, trace_transfer=order["trace_transfer"]+delta))
+            self.assertTrue(idata.reviewed_order(self.work))
+        live = dict(order, trace_transfer=order["trace_transfer"]+16)
+        for key in ("transfer", "trace_undefined"):  # the clean transfer and the trace census may not
+            dump_json(self.work / "order.json", dict(live, **{key:live[key]+1}))
+            self.assertFalse(idata.reviewed_order(self.work))
+        dump_json(self.work / "order.json", dict(live, resolution=live["resolution"][::-1]))
+        self.assertFalse(idata.reviewed_order(self.work))
+        dump_json(self.work / "order.json", dict(live, libraries=live["libraries"][::-1]))
+        self.assertFalse(idata.reviewed_order(self.work))
+
     def test_reorder(self):
         seq = self.seq.copy()
         seq[0], seq[1] = seq[1], seq[0]

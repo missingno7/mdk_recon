@@ -31838,6 +31838,17 @@
     }
    }
   },
+  "movie_build_gradient": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487390",
+   "external": "_movie_build_gradient",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_build_gradient in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_build_gradient full extent 282"
+  },
   "movie_change_rows": {
    "aliases": [],
    "kind": "data",
@@ -32069,6 +32080,17 @@
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_configure_audio full extent 291"
+  },
+  "movie_configure_timer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004867e0",
+   "external": "_movie_configure_timer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_configure_timer in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_timer full extent 79"
   },
   "movie_configure_video": {
    "aliases": [],
@@ -33047,6 +33069,17 @@
      "target": 4824836
     }
    }
+  },
+  "movie_present": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004871e0",
+   "external": "_movie_present",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_present in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_present full extent 319"
   },
   "movie_present_mapped": {
    "kind": "func",
