@@ -1,6 +1,7 @@
 """Rebuild accepted units and replay the D32 and D34 certificates."""
 import argparse
 import os
+import shutil
 import sys
 from contextlib import redirect_stdout
 
@@ -38,6 +39,7 @@ def section_certificate():
                     and proof["thunks_equal"] == proof["thunks_total"] == proof["targets_verified"] == 109
                     and proof["auto_equal"] == proof["auto_total"] == 654,
                     f"changed D34 scope, see {evidence}")
+    shutil.rmtree(work, ignore_errors=True)  # keep the work directory only when verification fails
     return dict(certificates=dict(SECTION_STRICT=1, SECTION_STRICT_file_bytes=proof["idata_equal"]),
                 file_backed_sections=sum(s.filesize > 0 for s in primary.sections),
                 import_thunks=dict(count=proof["thunks_equal"], auto_bytes=proof["auto_equal"]))

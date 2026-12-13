@@ -1,3 +1,4 @@
+import shutil
 """Real WLINK replay and candidate-only negative controls. Run with python -B."""
 import struct
 import sys
@@ -26,6 +27,8 @@ class ImportSection(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         dump_json(cls.work / "controls.json", cls.controls)
+        if all(v.get("match") is not None for v in cls.controls.values()):
+            shutil.rmtree(cls.work, ignore_errors=True)
 
     def check(self, image, expected=False):
         result = idata.compare(image, self.primary, self.start)

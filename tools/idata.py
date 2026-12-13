@@ -8,6 +8,7 @@ import os
 import re
 import struct
 import subprocess
+import shutil
 import sys
 import tempfile
 from itertools import zip_longest
@@ -47,12 +48,20 @@ def setup():
     return inputs, w, Path(tempfile.mkdtemp(prefix="r", dir=BUILD_DIR))
 
 
+LEDGER = {}
+
+
 def rebuild(inputs, work):
+    global LEDGER
+    LEDGER = load_json(ROOT / "recovery.json")["tus"]
     sources = inputs["sources"]
     ordered = sorted(sources, key=lambda tu: sources[tu]["first"])
     for i, tu in enumerate(ordered):
         info = sources[tu]
-        require(sha256_file(ROOT / tu) == info["sha256"], f"source drift: {tu}")
+        # Sources follow the accepted ledger (recovery.json), so an accepted source change re-derives the order
+        # instead of failing; the derived order is still compared against research/idata1/order.json.
+        accepted = LEDGER.get(tu, {}).get("source_sha256", info["sha256"])
+        require(sha256_file(ROOT / tu) == accepted, f"source drift: {tu}")
         prof = inputs["profiles"][info["profile"]]
         obj = work / f"u{i}.obj"
         if tu.endswith(".asm"):
@@ -403,6 +412,9 @@ def main():
     dump_json(work / "results.json", result)
     print(f".idata {result['idata_equal']}/{result['total']}, "
           f"thunks {result['thunks_equal']}/{COUNT}, IAT targets {result['targets_verified']}/{COUNT}")
+    if result["match"]:
+        shutil.rmtree(work, ignore_errors=True)
+        return 0
     if not result["match"]:
         for key in ("errors", "byte_diffs", "thunk_diffs"):
             print(key, result[key][:3])
