@@ -195,3 +195,10 @@ must be recorded here with justification and review.
   6.11 media plus Microsoft's ML611D.EXE patch, downloaded with the user's approval) is a reproducing
   configuration for this TU only, not the historical assembler (Q12). Eight handlers with 16 `cmp al,ah`
   encodings (38 E0 vs the original 3A C4) stay DIFF.
+- 2026-12-13 D31 (supervisor review of build/movie02/D31.md): the MSVC 4.2 movie player functions in
+  [00485b80,00487c29) (63 entries, 7,584 B; excluding the D28 asm entry 00485e40) stay in the game total and get a
+  generated provenance field `third-party-mve` through tools/funcmap.py, reported as a subtotal (a subset, never
+  added). No change to extents, kind, eligibility, conflicts or ownership. Evidence: the MVE file signature at
+  00499f0c, StepMovie/PrepMovie error text, cdecl and 16-byte zero-fill MSVC contributions, and reproduction under
+  the pinned msvc42 profile (Q8). The profile is reproducing, not a claim of the exact historical build. Held
+  boundaries (004877b4, 00487980, the dispatch tails and gap bodies) need their own review.

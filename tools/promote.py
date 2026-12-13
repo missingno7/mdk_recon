@@ -15,7 +15,7 @@ import object_data
 from common import dump_json, sha256_file, scratch, load_json, SRC, CONFIG
 
 
-def imply(rows, catalog, ctx, tu, at):
+def imply(rows, catalog, ctx, tu, at, coff=False):
     img,funcs,_ = ctx
     new = {}
     for r in rows:
@@ -34,13 +34,13 @@ def imply(rows, catalog, ctx, tu, at):
                 symbols.bind(new,name,va)
                 continue
             witness = f"{tu} {r['name']} field {field['site']:08x}, addend {field['addend']:08x}"
-            identifier = symbols.record(catalog,img,funcs,name,va,kind,"hypothesis",tu,witness)
+            identifier = symbols.record(catalog,img,funcs,name,va,kind,"hypothesis",tu,witness,coff=coff)
             catalog[identifier]["witness"] = dict(public=r["name"],site=field["site"],target=target)
             new[name] = va
     return new
 
 
-def peers_for(rows, requested, reviewed, catalog, ctx, tu):
+def peers_for(rows, requested, reviewed, catalog, ctx, tu, coff=False):
     """Only direct references from requested functions can authorize a new peer."""
     peers = {}
     by_name = {r["name"]:r for r in rows}
@@ -62,7 +62,7 @@ def peers_for(rows, requested, reviewed, catalog, ctx, tu):
                 continue
             ident = symbols.record(catalog,*ctx[:2],name,va,"func","hypothesis",tu,
                     f"reviewed same-object placement, {tu} {r['name']} at {site:08x}",
-                    tu if peer["local"] else "")
+                    tu if peer["local"] else "",coff=coff)
             catalog[ident]["witness"] = dict(public=r["name"],site=site,target=va,same_object=True)
             peers[name] = f"{va:08x}"
     return peers
@@ -71,12 +71,14 @@ def peers_for(rows, requested, reviewed, catalog, ctx, tu):
 def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=None):
     """Stage an in-memory dry run. Only gate.verify can validate a whole batch."""
     mod,stamp = build
+    coff = mod.dialect == "coff"
     old = state["tus"].get(tu,{})
     names = {n for n,i,o,l in mod.publics if i and compare.code(mod.segments[i])}
     def canonical(mapping):
         result = {}
         for n,v in mapping.items():
-            n = n if n in names else n+"_"
+            if n not in names:
+                n = "_"+n if coff else n+"_"
             if n not in names or v not in ctx[1]:
                 raise ValueError(f"{n}: expected a code public and inventory start")
             symbols.bind(result,n,v)
@@ -103,9 +105,9 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
 
     rows = evaluate(ctx,merged)
     if infer:
-        imply(rows,draft,ctx,tu,at)
+        imply(rows,draft,ctx,tu,at,coff=coff)
     peers = dict(old.get("peers",{}))
-    peers.update(peers_for(rows,at,reviewed,draft,ctx,tu))
+    peers.update(peers_for(rows,at,reviewed,draft,ctx,tu,coff=coff))
     proposed = dict(state,tus=dict(state["tus"]))
     proposed.setdefault("inventory_sha256",sha256_file(funcmap.SNAPSHOT))
     proposed["tus"].setdefault(tu,dict(functions={}))
@@ -124,7 +126,7 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     for name,r in claims.items():
         peers.pop(name,None)
         symbols.record(draft,*ctx[:2],name,int(r["va"],16),"func","matched",tu,
-                       f"{tu} {name} full extent {r['size']}",tu if r["local"] else "")
+                       f"{tu} {name} full extent {r['size']}",tu if r["local"] else "",coff=coff)
     data = object_data.obligations(rows,claims)
     proposed["tus"][tu] = dict({k:v for k,v in stamp.items() if k!="segments"},
                               functions=claims,peers=peers,data_version=1,data=data,

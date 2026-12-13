@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import asm
 import cc
+import coff
 import compare
 import funcmap
 import gate
@@ -99,6 +100,80 @@ class Proof(unittest.TestCase):
     def compare(self, mod, va, db=None):
         at = {mod.publics[0][0]:va}
         return next(compare.Comparison(mod,self.img,self.funcs,db or {},at,TU).reports())
+
+    def test_coff_promotion_replay(self):
+        src = self.source("""
+        extern void *allocate_cb, *free_cb;
+        void callbacks(void *a, void *b) { allocate_cb = a; free_cb = b; }
+        void finish(void), input(void), audio(void), surfaces(void);
+        void close_player(void) { finish(); input(); audio(); surfaces(); }
+        """)
+        at = {"_callbacks":0x485b80, "_close_player":0x4875f0}
+        catalog = symbols.load()
+        proposed,rows = promote.proposal(symbols.ledger(),src,TU,"msvc42",at,True,catalog)
+        self.assertEqual(set(gate.accepted(rows)),set(at))
+        self.assertEqual(catalog["finish"]["va"],"004874e0")
+        self.assertEqual(catalog["allocate_cb"]["va"],"0059a580")
+        self.assertEqual(catalog["callbacks"]["external"],"_callbacks")
+        proposed["tus"][TU]["coff"]["key_files"].clear()
+        with self.assertRaisesRegex(ValueError,"build inputs changed"):
+            gate.verify(proposed,{TU:src},catalog)
+
+    def test_coff_wrong_target_and_malformed_relocations(self):
+        import struct
+        src = self.source("extern void a(void), b(void), c(void), d(void); "
+                          "void close_player(void) { a(); b(); c(); d(); }")
+        obj = self.root/"calls.obj"
+        prof = cc.profile("msvc42")
+        rc,log = cc.compile_one(src,obj,prof["flags"],prof["install"],prof["tool"])
+        self.assertEqual(rc,0,log)
+        data = bytearray(obj.read_bytes())
+        db = dict(_a=0x4874e0,_b=0x487610,_c=0x487620,_d=0x487630)
+        mod = coff.parse(data)
+        self.assertEqual(self.compare(mod,0x4875f0,db)["status"],"STRICT")
+        first = mod.fixups[0]
+        self.assertTrue(first.self_rel)
+        seg = mod.segments[first.seg]
+        struct.pack_into("<i",seg.data,first.off,-1)
+        self.assertEqual(self.compare(mod,0x4875f0,db)["status"],"DIFF")
+        rel = struct.unpack_from("<I",data,20+40*(first.seg-1)+24)[0]
+        for offset,fmt,value in [(rel+10,"<I",first.off+1),(rel+8,"<H",7)]:
+            broken = data.copy()
+            struct.pack_into(fmt,broken,offset,value)
+            with self.assertRaisesRegex(ValueError,"relocation"):
+                coff.parse(broken)
+        with self.assertRaises(ValueError):
+            coff.parse(data[:-1])
+
+    def test_coff_sections_and_policy(self):
+        src = self.source("static int z; int d=5; const int c=6; extern int g(int); "
+                          "int *f(void){z=g(c); return &z;} int *p=&d;")
+        mod,_ = gate.compile_checked(src,TU,"msvc42")
+        sections = {s.name:s for s in mod.segments if s}
+        self.assertEqual(set(sections),{".data",".text",".rdata",".bss"})
+        self.assertFalse(any(sections[".bss"].covered))
+        self.assertTrue(all(sections[".rdata"].covered))
+        self.assertTrue(any(mod.segments[f.seg].name==".data" and not f.self_rel
+                            for f in mod.fixups))
+        (self.root/"hidden.h").write_text("void f(void) { __asm nop }")
+        with self.assertRaisesRegex(ValueError,"after preprocessing"):
+            gate.compile_checked(self.source('#include "hidden.h"'),TU,"msvc42")
+
+    def test_coff_bss_addends(self):
+        # Isolated layout control only. Two distinct HIGHLOWs locate this contribution.
+        src = self.source("""
+        static struct { void *allocate; unsigned other[6]; void *release; } cb;
+        void callbacks(void *a, void *b) { cb.allocate = a; cb.release = b; }
+        """)
+        mod,_ = gate.compile_checked(src,TU,"msvc42")
+        def proof():
+            return next(gate.GateComparison(mod,self.img,self.funcs,{},{"callbacks":0x485b80},TU).reports())
+        row = proof()
+        self.assertEqual(row["status"],"STRICT")
+        self.assertEqual(row["data"][".bss"],dict(va="0059a580",size=32,section=".bss",
+                                                  sites=["00485b89","00485b8f"]))
+        mod.segments[mod.fixups[1].seg].data[mod.fixups[1].off] ^= 4
+        self.assertEqual(proof()["status"],"RELOC_NORMALIZED")
 
     def test_oracle_lock_and_census(self):
         for name in load_json(CONFIG/"oracles.json")["oracles"]:

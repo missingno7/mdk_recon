@@ -1,10 +1,18 @@
-"""Independent HIGHLOW witnesses for complete Watcom object contributions."""
+"""Independent HIGHLOW witnesses for complete OMF and COFF contributions."""
 from collections import defaultdict
 
 from common import sha256_bytes
 
 INITIALIZED = {"CONST","CONST2","_DATA"}
 ALLOWED = INITIALIZED | {"_BSS"}
+
+
+def initialized(seg):
+    return seg.name in INITIALIZED or getattr(seg,"coff_name",None) in (".data",".rdata")
+
+
+def bss(seg):
+    return seg.name == "_BSS" or getattr(seg,"coff_name",None) == ".bss"
 
 # Watcom -d2 SEGDEFs discarded by the non-debug image link. Require
 # both the class and an observed name. Unknown segments still contribute.
@@ -43,10 +51,11 @@ def indexed(c, f, d, offset, va, site):
 
 
 def inside(img, seg, base):
-    kind = ".bss" if seg.name=="_BSS" else "DGROUP"
+    kind = ".bss" if bss(seg) else "DGROUP"
     sec = img.section(kind)
     offset = base-img.image_base-sec.rva
-    return (seg.name in ALLOWED and seg.cls.upper()==("BSS" if kind==".bss" else "DATA")
+    return ((initialized(seg) or bss(seg)) and seg.cls.upper()==("BSS" if kind==".bss" else "DATA")
+            and (not hasattr(seg,"coff_name") or base % seg.align == 0)
             and seg.use32 and 0<=offset and 0<seg.size<=sec.rawsize-offset)
 
 
@@ -62,7 +71,7 @@ def target(c, f):
         start = 0
     else:
         return None
-    if c.m.segments[index].name not in ALLOWED:
+    if not (initialized(c.m.segments[index]) or bss(c.m.segments[index])):
         return None
     add = int.from_bytes(c.m.segments[f.seg].data[f.off:f.off+4],"little")
     return index,(start+add+(0 if method&4 else f.disp)) & 0xffffffff
@@ -104,7 +113,7 @@ def infer(c, anchors, retry=None):
     Anchors locate source fields only. They never enter the linker's symbol map.
     Propagate known data addresses first, then recheck the complete graph.
     """
-    contributions = [s.name for s in c.m.segments if s and s.size and s.name in ALLOWED]
+    contributions = [s.name for s in c.m.segments if s and s.size and (initialized(s) or bss(s))]
     if len(set(contributions))!=len(contributions):
         raise ValueError("ambiguous duplicate data segment name")
     refs = defaultdict(list)
@@ -209,7 +218,7 @@ def infer(c, anchors, retry=None):
                             (d not in named and not independent(fields,c.claims))):
             errors.setdefault(d,"insufficient independent claim sites or self-reference")
         if any(si==d for si,_,_,_ in fields):
-            if (c.m.segments[d].name!="_DATA" or
+            if (c.m.segments[d].name!="_DATA" and getattr(c.m.segments[d],"coff_name",None)!=".data" or
                     not any(si is None for si,_,_,_ in fields)):
                 errors[d] = "unanchored or unsupported self-reference"
     # A rejected pointer owner cannot supply placement. For a literal leaf
@@ -248,7 +257,7 @@ def infer(c, anchors, retry=None):
         sites = sorted(pos if si is None else bases[si]+pos for si,pos,_,_ in fields)
         c.place_data(d,bases[d])
         c.obligations[d] = dict(va=f"{bases[d]:08x}",size=seg.size,
-                                section=".bss" if seg.name=="_BSS" else "DGROUP",
+                                section=".bss" if bss(seg) else "DGROUP",
                                 sites=[f"{v:08x}" for v in sites])
         if excluded[d]:
             c.obligations[d]["excluded"] = sorted(f"{p:08x}" for _,p,_,_ in excluded[d])

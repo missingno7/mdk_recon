@@ -2,6 +2,19 @@
  "note": "D4 reproduction profile for framed C. tu_profiles maps src/dir/file.c to a named profile. debug is experimental. base-d2: D23 (tr_alcmd.c).",
  "default": "base",
  "installs": {
+  "msvc42": {
+   "dir": "msvc42",
+   "tools": {"cl": "MSDEV/BIN/CL.EXE"},
+   "include": ["MSDEV/INCLUDE"],
+   "include_sha256": {
+    "MSDEV/INCLUDE": "eeb68b6408a47f6c71d9411ec2ed02f021aece14b1a1ca27ac3c511f96b1e283"
+   },
+   "key_files": {
+    "MSDEV/BIN/CL.EXE": "c5bf7ad84482e8a54d5753fcbd3e648d8a1192f5ca8b8cf1f5d23b651750585f",
+    "MSDEV/BIN/C1.EXE": "c5a62937d806fbd8663b05f15bd02670a43bdf983a50ee4080bcfd90a7643b90",
+    "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
+   }
+  },
   "wc106": {
    "dir": "watcom-10.6",
    "tools": {
@@ -102,6 +115,11 @@
   }
  },
  "profiles": {
+  "msvc42": {
+   "install": "msvc42",
+   "tool": "cl",
+   "flags": ["/nologo", "/c", "/O2", "/Ob0", "/G4", "/Gy"]
+  },
   "base": {
    "install": "wc110",
    "tool": "wcc386",

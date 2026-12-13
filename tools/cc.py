@@ -80,6 +80,17 @@ def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as
                "INCLUDE": ";".join(inc), "PATH": str(base / "BINNT"), "TMP": str(td), "TEMP": str(td)}
         exe = base / ent["tools"][tool]
         cmd = [str(exe), *flags, str(rel).replace("/", "\\"), "-fo=unit.obj"]
+        if tool == "cl":
+            del env["WATCOM"]
+            env["PATH"] = str(exe.parent) + ";" + str(base / "MSDEV/REDIST")
+            cmd = [str(exe), *flags, str(rel), "/Founit.obj"]
+            if "/EP" in flags:
+                # CL emits preprocessed C on stdout. Preserve byte encoding.
+                r = subprocess.run(cmd, env=env, cwd=td, capture_output=True, timeout=120)
+                if not r.returncode and r.stdout:
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_bytes(r.stdout)
+                return r.returncode or int(not r.stdout), r.stderr.decode("latin-1")
         r = subprocess.run(cmd, env=env, cwd=td, capture_output=True, text=True, timeout=120)
         text = r.stdout + r.stderr
         if r.returncode == 0 and obj.is_file() and obj.stat().st_size:

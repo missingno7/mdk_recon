@@ -85,13 +85,16 @@ def compile_checked(src, tu, profile, segments=False):
             data, tables, stamp["assembler"] = asm.checked(src.read_bytes(), d, prof)
             obj.write_bytes(data)
         else:
-            if prof["tool"] != "wcc386":
+            coff = profile == "msvc42" and prof["tool"] == "cl"
+            if not coff and prof["tool"] != "wcc386":
                 raise ValueError("expected C compiler profile")
+            if coff:
+                stamp["coff"] = load_json(CONFIG/"toolchain.json")["installs"][prof["install"]]
             bad = policy(src)
             if bad:
                 raise ValueError(f"{src}: {bad}")
             expanded = Path(d)/"unit.i"
-            for out, extra in [(expanded, ["-p"]), (obj, [])]:
+            for out, extra in [(expanded, ["/EP" if coff else "-p"]), (obj, [])]:
                 rc, log = cc.compile_one(src,out,prof["flags"]+extra,prof["install"],prof["tool"],
                                          as_name=tu.removeprefix("src/") or None)
                 if rc:
@@ -104,6 +107,8 @@ def compile_checked(src, tu, profile, segments=False):
         if sha256_file(src) != before:
             raise ValueError("source changed during build")
         mod = compare.object_module(obj)
+        if (mod.dialect == "coff") != ("coff" in stamp):
+            raise ValueError("object format does not match profile")
         if suffix == ".asm":
             if [s.name for s in mod.segments if s and compare.code(s)] != ["_TEXT"]:
                 raise ValueError("expected one assembly _TEXT segment")
@@ -124,7 +129,7 @@ class GateComparison(compare.Comparison):
     def evaluate(self, si, lo, hi, va, public=None):
         proof = super().evaluate(si,lo,hi,va,public)
         seg = self.m.segments[si]
-        if seg.name in object_data.INITIALIZED and proof["status"]!="STRICT":
+        if object_data.initialized(seg) and proof["status"]!="STRICT":
             details = proof["problems"]+proof["missing"]
             if not all(seg.covered):
                 details.append(f"first uncovered byte at +{seg.covered.index(0):x}")
@@ -222,6 +227,8 @@ def verify(state, sources=None, catalog=None):
     for tu, entry in state["tus"].items():
         src = (sources or {}).get(tu, tu_path(tu))
         legacy = "data_version" not in entry
+        if legacy and entry["profile"] == "msvc42":
+            raise ValueError("COFF requires versioned data obligations")
         if legacy and ("data" in entry or "data_map" in entry):
             raise ValueError("unversioned data obligations")
         if not legacy and (entry["data_version"]!=1 or "data" not in entry):

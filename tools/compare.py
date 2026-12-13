@@ -1,4 +1,4 @@
-"""Prove complete OMF function extents at independent AUTO boundaries."""
+"""Prove complete OMF or COFF function extents at independent AUTO boundaries."""
 import argparse
 from bisect import bisect_left
 from common import load_json,sha256_bytes
@@ -8,6 +8,7 @@ from collections import defaultdict
 import struct
 
 import funcmap
+import coff
 import omf
 import object_data
 import oracle_patches
@@ -24,6 +25,8 @@ def code(seg):
 
 def object_module(path):
     data = path.read_bytes()
+    if data.startswith(coff.I386):
+        return coff.parse(data)
     mod, end = omf.parse_module(data)
     if end != len(data) or mod.unsupported or not mod.name:
         raise ValueError(f"expected one supported OMF object, unsupported={mod.unsupported}")
@@ -40,7 +43,8 @@ class Comparison:
         names = {n for n,i,o,l in mod.publics if i and code(mod.segments[i])}
         exact = {}
         for n,v in at.items():
-            symbols.bind(exact,n if n in names else n+"_",v)
+            decorated = "_"+n if mod.dialect=="coff" else n+"_"
+            symbols.bind(exact,n if n in names else decorated,v)
         at = exact
         self.claims = set(at if claims is None else claims)
         self.claims.update(getattr(db,"claims",{}).get(tu,()))
@@ -115,10 +119,11 @@ class Comparison:
             object_data.infer(self,data_map)
         extra = at.keys() - self.placed.keys()
         if extra:
-            raise ValueError(f"--at needs exact OMF code publics, unknown {sorted(extra)}")
+            fmt = "COFF" if mod.dialect=="coff" else "OMF"
+            raise ValueError(f"--at needs exact {fmt} code publics, unknown {sorted(extra)}")
 
     def partition(self):
-        """Partition by the inventory and OMF topology. Prove targets separately."""
+        """Partition by the inventory and object topology. Prove targets separately."""
         by_start = {v-f["leading_table"]:v for v,f in self.funcs.items() if f.get("leading_table")}
         for j,(name,si,lo,hi) in enumerate(self.extents):
             va = self.placed[name]
@@ -235,7 +240,7 @@ class Comparison:
             if not self.legacy or not self.data_sources.get(si):
                 return False
             self.obligations[si] = dict(va=f"{base:08x}",size=seg.size,
-                                        section=".bss" if seg.name=="_BSS" else "DGROUP",sites=[])
+                                        section=".bss" if object_data.bss(seg) else "DGROUP",sites=[])
         sec = self.img.section_at_rva(base-self.img.image_base)
         if seg.cls.upper() == "BSS":
             return (not any(seg.covered) and not self.fx[si]
@@ -298,7 +303,7 @@ class Comparison:
                 return self.data_bases[d]+off
             if off < seg.size and self.data_proven(d):
                 self.depend("segment:"+seg.name,self.data_bases[d],
-                            "object-bss" if seg.name=="_BSS" else "object-data")
+                            "object-bss" if object_data.bss(seg) else "object-data")
                 return self.data_bases[d]+off
             return None
         for (si,lo),(name,start,base,table) in self.prefixes.items():
@@ -425,6 +430,8 @@ class Comparison:
             if not entry:
                 row["problems"].append("unplaced or not an inventory start")
             else:
+                if self.m.dialect=="coff" and va % self.m.segments[si].align:
+                    row["problems"].append("misaligned COFF contribution")
                 if hi-lo != entry["size"]:
                     row["problems"].append(f"extent {hi-lo} != {entry['size']}")
                 if not entry["eligible"]:

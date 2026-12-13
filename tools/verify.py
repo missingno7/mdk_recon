@@ -10,6 +10,9 @@ if __name__ == "__main__":
     assembly = {v for v in strict if funcs[v]["kind"] == "asm"}
     if assembly:
         print("of which assembly", len(assembly), "functions", sum(funcs[v]["size"] for v in assembly), "bytes")
+    coff = {v for v,(tu,_) in strict.rows.items() if state["tus"][tu]["profile"] == "msvc42"}
+    if coff:
+        print("of which MSVC 4.2 COFF", len(coff), "functions", sum(funcs[v]["size"] for v in coff), "bytes")
     for label,values in (("closed",strict-strict.pending),("pending-binding",strict.pending),
                          ("STRICT_RESTORED (separate)",strict.restored-strict),
                          ("held-boundary",strict.held)):

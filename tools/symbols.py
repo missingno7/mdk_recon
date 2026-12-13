@@ -221,7 +221,7 @@ def bindings(img, funcs, state=None, path=None, catalog=None):
     return db
 
 
-def identify(rows, ext, kind, scope=""):
+def identify(rows, ext, kind, scope="", coff=False):
     for n,r in rows.items():
         if external(n,r)==ext and r.get("scope","")==scope:
             if kind != r["kind"]:
@@ -229,6 +229,8 @@ def identify(rows, ext, kind, scope=""):
             return n
     if kind=="func" and re.fullmatch(r"_[a-zA-Z_]\w*@\d+",ext):
         return ext[1:].split("@")[0]
+    if kind=="func" and coff and ext.startswith("_") and IDENT.fullmatch(ext[1:]):
+        return ext[1:]
     if kind == "func" and ext.endswith("_"):
         return ext[:-1]
     if kind == "data" and ext.startswith("_"):
@@ -236,10 +238,10 @@ def identify(rows, ext, kind, scope=""):
     raise ValueError(f"register an ABI override first for {ext}")
 
 
-def record(rows, img, funcs, ext, va, kind, status, tu, evidence, scope=""):
+def record(rows, img, funcs, ext, va, kind, status, tu, evidence, scope="", coff=False):
     """Reserve both directions, including inactive names and aliases."""
     check_target(img,funcs,kind,va)
-    n = identify(rows,ext,kind,scope)
+    n = identify(rows,ext,kind,scope,coff)
     old = rows.get(n)
     for k,r in rows.items():
         if (int(r["va"],16)==va and k!=n) or n in r["aliases"]:
@@ -253,7 +255,8 @@ def record(rows, img, funcs, ext, va, kind, status, tu, evidence, scope=""):
     if scope:
         row["scope"] = scope
     if not old and spelling(n,kind)!=ext:
-        row.update(external=ext,abi_evidence="Watcom stdcall OMF decoration "+ext+" in "+tu)
+        abi = "MSVC 4.2 COFF" if coff else "Watcom stdcall OMF"
+        row.update(external=ext,abi_evidence=abi+" decoration "+ext+" in "+tu)
     row.update(status=status,tu=tu,provenance="promote / "+tu,evidence=evidence)
     if status=="matched":
         row.pop("witness",None)
