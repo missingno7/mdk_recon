@@ -63,3 +63,4 @@ vm04-handlers,gpt-6.3-astra,medium,,0,0,,interpreter: 568 -> 956/3467 blocks, 64
 vm05-handlers,gpt-6.3-astra,medium,,0,0,,interpreter: 956 -> 1796/3467 blocks, 172 handlers, all families attempted; USD 3.78; resumed ctx reached 194K (no compaction on resume) -> next leg fresh
 vm06-finish,gpt-6.3-astra,medium,,0,0,,interpreter fresh session: 1796 -> 3012/3467 (placed 3303), frame 0x8fc and cursor recovered, no placeholders; stalled 3 batches on selective alignment; USD 5.19
 vm07-converge,gpt-6.3-astra,high,,0,0,,interpreter convergence: no block gain (3012/3467); alignment rule at +fc23 unresolved (compiler label-record evidence, suspected recycled memory); 32 identities for review; USD 5.00
+mdk-align,gpt-6.3-astra,xhigh,,0,0,,alignment rule solved (recycled label memory, predicted 28/28); interpreter now RELOC_NORMALIZED (270 reloc fields); USD 5.43

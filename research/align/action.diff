@@ -1,0 +1,32 @@
+--- a/candidates/vm02/tr_alcmd.c
++++ b/candidates/vm02/tr_alcmd.c
+@@ -1654,21 +1654,25 @@
+             break;
+         case 46: GET_STATE()
+             sub_45dbac(alien);
+-            TEST_STATE(alien->action == 43)
++            if (alien->action == 43) SET_STATE()
++            else ELSE_STATE()
+             break;
+         case 197: GET_STATE()
+             sub_45dfac(alien);
+-            TEST_STATE(alien->action == 197)
++            if (alien->action == 197) SET_STATE()
++            else ELSE_STATE()
+             break;
+         case 221: curmaxid = *xcmdptr++;
+             GET_STATE()
+             sub_460a6c(curmaxid, alien);
+-            TEST_STATE(alien->action == 221)
++            if (alien->action == 221) SET_STATE()
++            else ELSE_STATE()
+             break;
+         case 229: READ_SCALAR(fval)
+             GET_STATE()
+             sub_460d24(alien, fval);
+-            TEST_STATE(alien->action == 229)
++            if (alien->action == 229) SET_STATE()
++            else ELSE_STATE()
+             break;
+         case 49: count = *xcmdptr++;
+             GET_STATE()

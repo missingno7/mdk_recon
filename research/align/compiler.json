@@ -1,0 +1,78 @@
+{
+  "profile": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi",
+      "-d2"
+    ]
+  },
+  "sha256": {
+    "C:\\tools\\watcom-11.0\\binnt\\wcc386.exe": "506dc43c0fb7034e71a309729121ab2d89cebbdce22631a60e2e2f94b1a03e89",
+    "C:\\tools\\watcom-11.0\\binnt\\wccd386.dll": "81460d4c6b5eaf87540eb29225d113dc360977f580b4b3991fb8e1bed441b275",
+    "D:\\Prog\\mdk_recon\\candidates\\vm02\\tr_alcmd.c": "1687f48314dd93a0793b837c26f418552084aa5b3e3a51dec1880726425cd394",
+    "D:\\Prog\\mdk_recon\\build\\vm02\\tiny80.c": "cf52131e1c2b04e902b397dd4f4a998f85b54425a4744e724c7fc5362e5f8603"
+  },
+  "base": "0x69400000",
+  "rvas": {
+    "construct": [
+      "0x46cb0",
+      "0x46dcf"
+    ],
+    "initial line": [
+      "0x46dd0",
+      "0x46e12"
+    ],
+    "allocate": [
+      "0x45adc",
+      "0x45af9"
+    ],
+    "sizes": [
+      "0x5f0e0",
+      "0x5f132"
+    ],
+    "split": [
+      "0x5efdc",
+      "0x5f073"
+    ],
+    "grow": [
+      "0x46eb9",
+      "0x46f6a"
+    ],
+    "copy": [
+      "0x500e0",
+      "0x500f5"
+    ],
+    "write": [
+      "0x73491",
+      "0x734a3"
+    ],
+    "select": [
+      "0x764d1",
+      "0x7650c"
+    ],
+    "CPU 5": [
+      "0x65efa",
+      "0x65f2d"
+    ],
+    "alignment to mask": [
+      "0x678e8",
+      "0x6790a"
+    ],
+    "enqueue": [
+      "0x6793c",
+      "0x6795b"
+    ],
+    "fill count": [
+      "0x63484",
+      "0x63498"
+    ]
+  }
+}

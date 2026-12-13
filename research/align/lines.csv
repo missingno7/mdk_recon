@@ -1,0 +1,145 @@
+name,pc,line,source
+realfixed,0xe4bb,1655,case 46: GET_STATE()
+realfixed,0xe557,1656,sub_45dbac(alien);
+realfixed,0xe55f,1657,TEST_STATE(alien->action == 43)
+realfixed,0xe786,1658,break;
+realfixed,0xe78b,1659,case 197: GET_STATE()
+realfixed,0xe827,1660,sub_45dfac(alien);
+realfixed,0xe82f,1661,TEST_STATE(alien->action == 197)
+realfixed,0xea56,1662,break;
+realfixed,0xea5b,1663,case 221: curmaxid = *xcmdptr++;
+realfixed,0xea71,1664,GET_STATE()
+realfixed,0xeb0d,1665,"sub_460a6c(curmaxid, alien);"
+realfixed,0xeb1b,1666,TEST_STATE(alien->action == 221)
+realfixed,0xed42,1667,break;
+realfixed,0xed47,1668,case 229: READ_SCALAR(fval)
+realfixed,0xed59,1669,GET_STATE()
+realfixed,0xedf5,1670,"sub_460d24(alien, fval);"
+realfixed,0xee06,1671,TEST_STATE(alien->action == 229)
+realfixed,0xf02d,1672,break;
+realfixed,0xf032,1673,case 49: count = *xcmdptr++;
+realfixed,0xf048,1674,GET_STATE()
+realfixed,0xf0e4,1675,no = 0;
+realfixed,0xf0ee,1676,for (no = 0; no < count; no++) {
+realfixed,0xf10a,1678,int maxid = -1;
+reallf,0xe4bb,1655,case 46: GET_STATE()
+reallf,0xe4d7,1656,sub_45dbac(alien);
+reallf,0xe55f,1657,TEST_STATE(alien->action == 43)
+reallf,0xe56f,1658,break;
+reallf,0xe78b,1659,case 197: GET_STATE()
+reallf,0xe7a7,1660,sub_45dfac(alien);
+reallf,0xe82f,1661,TEST_STATE(alien->action == 197)
+reallf,0xe83f,1662,break;
+reallf,0xea5b,1663,case 221: curmaxid = *xcmdptr++;
+reallf,0xea71,1664,GET_STATE()
+reallf,0xea8d,1665,"sub_460a6c(curmaxid, alien);"
+reallf,0xeb1b,1666,TEST_STATE(alien->action == 221)
+reallf,0xeb2b,1667,break;
+reallf,0xed47,1668,case 229: READ_SCALAR(fval)
+reallf,0xed59,1669,GET_STATE()
+reallf,0xed75,1670,"sub_460d24(alien, fval);"
+reallf,0xee06,1671,TEST_STATE(alien->action == 229)
+reallf,0xee16,1672,break;
+reallf,0xf032,1673,case 49: count = *xcmdptr++;
+reallf,0xf048,1674,GET_STATE()
+reallf,0xf064,1675,no = 0;
+reallf,0xf0ee,1676,for (no = 0; no < count; no++) {
+reallf,0xf10a,1678,int maxid = -1;
+four_except_0,0xe4bb,1655,case 46: GET_STATE()
+four_except_0,0xe4d7,1656,sub_45dbac(alien);
+four_except_0,0xe55f,1657,TEST_STATE(alien->action == 43)
+four_except_0,0xe56f,1658,break;
+four_except_0,0xe78b,1659,case 197: GET_STATE()
+four_except_0,0xe7a7,1660,sub_45dfac(alien);
+four_except_0,0xe82f,1661,TEST_STATE(alien->action == 197)
+four_except_0,0xe83f,1662,break;
+four_except_0,0xea5b,1663,case 221: curmaxid = *xcmdptr++;
+four_except_0,0xea71,1664,GET_STATE()
+four_except_0,0xeb0d,1665,"sub_460a6c(curmaxid, alien);"
+four_except_0,0xeb1b,1666,TEST_STATE(alien->action == 221)
+four_except_0,0xed42,1667,break;
+four_except_0,0xed47,1668,case 229: READ_SCALAR(fval)
+four_except_0,0xed59,1669,GET_STATE()
+four_except_0,0xedf5,1670,"sub_460d24(alien, fval);"
+four_except_0,0xee06,1671,TEST_STATE(alien->action == 229)
+four_except_0,0xf02d,1672,break;
+four_except_0,0xf032,1673,case 49: count = *xcmdptr++;
+four_except_0,0xf048,1674,GET_STATE()
+four_except_0,0xf0e4,1675,no = 0;
+four_except_0,0xf0ee,1676,for (no = 0; no < count; no++) {
+four_except_0,0xf10a,1678,int maxid = -1;
+wide_explicit,0xe4bb,1655,case 46: GET_STATE()
+wide_explicit,0xe557,1656,sub_45dbac(alien);
+wide_explicit,0xe55f,1657,if (alien->action == 43) SET_STATE()
+wide_explicit,0xe6d3,1658,else ELSE_STATE()
+wide_explicit,0xe786,1659,break;
+wide_explicit,0xe78b,1660,case 197: GET_STATE()
+wide_explicit,0xe827,1661,sub_45dfac(alien);
+wide_explicit,0xe82f,1662,if (alien->action == 197) SET_STATE()
+wide_explicit,0xe9a3,1663,else ELSE_STATE()
+wide_explicit,0xea56,1664,break;
+wide_explicit,0xea5b,1665,case 221: curmaxid = *xcmdptr++;
+wide_explicit,0xea71,1666,GET_STATE()
+wide_explicit,0xeb0d,1667,"sub_460a6c(curmaxid, alien);"
+wide_explicit,0xeb1b,1668,if (alien->action == 221) SET_STATE()
+wide_explicit,0xec8f,1669,else ELSE_STATE()
+wide_explicit,0xed42,1670,break;
+wide_explicit,0xed47,1671,case 229: READ_SCALAR(fval)
+wide_explicit,0xed59,1672,GET_STATE()
+wide_explicit,0xedf5,1673,"sub_460d24(alien, fval);"
+wide_explicit,0xee06,1674,if (alien->action == 229) SET_STATE()
+wide_explicit,0xef7a,1675,else ELSE_STATE()
+wide_explicit,0xf02d,1676,break;
+wide_explicit,0xf032,1677,case 49: count = *xcmdptr++;
+wide_explicit,0xf048,1678,GET_STATE()
+wide_explicit,0xf0e4,1679,no = 0;
+wide_explicit,0xf0ee,1680,for (no = 0; no < count; no++) {
+wide_explicit,0xf10a,1682,int maxid = -1;
+form_explicit,0xe4bb,1655,case 46: GET_STATE()
+form_explicit,0xe557,1656,sub_45dbac(alien);
+form_explicit,0xe55f,1657,if (alien->action == 43) SET_STATE()
+form_explicit,0xe6d3,1658,else ELSE_STATE()
+form_explicit,0xe786,1659,break;
+form_explicit,0xe78b,1660,case 197: GET_STATE()
+form_explicit,0xe827,1661,sub_45dfac(alien);
+form_explicit,0xe82f,1662,if (alien->action == 197) SET_STATE()
+form_explicit,0xe9a3,1663,else ELSE_STATE()
+form_explicit,0xea56,1664,break;
+form_explicit,0xea5b,1665,case 221: curmaxid = *xcmdptr++;
+form_explicit,0xea71,1666,GET_STATE()
+form_explicit,0xeb0d,1667,"sub_460a6c(curmaxid, alien);"
+form_explicit,0xeb1b,1668,TEST_STATE(alien->action == 221)
+form_explicit,0xed42,1669,break;
+form_explicit,0xed47,1670,case 229: READ_SCALAR(fval)
+form_explicit,0xed59,1671,GET_STATE()
+form_explicit,0xedf5,1672,"sub_460d24(alien, fval);"
+form_explicit,0xee06,1673,TEST_STATE(alien->action == 229)
+form_explicit,0xf02d,1674,break;
+form_explicit,0xf032,1675,case 49: count = *xcmdptr++;
+form_explicit,0xf048,1676,GET_STATE()
+form_explicit,0xf0e4,1677,no = 0;
+form_explicit,0xf0ee,1678,for (no = 0; no < count; no++) {
+form_explicit,0xf10a,1680,int maxid = -1;
+wide_split,0xe4bb,1656,GET_STATE()
+wide_split,0xe557,1657,sub_45dbac(alien);
+wide_split,0xe55f,1658,TEST_STATE(alien->action == 43)
+wide_split,0xe786,1659,break;
+wide_split,0xe78b,1661,GET_STATE()
+wide_split,0xe827,1662,sub_45dfac(alien);
+wide_split,0xe82f,1663,TEST_STATE(alien->action == 197)
+wide_split,0xea56,1664,break;
+wide_split,0xea5b,1666,curmaxid = *xcmdptr++;
+wide_split,0xea71,1667,GET_STATE()
+wide_split,0xeb0d,1668,"sub_460a6c(curmaxid, alien);"
+wide_split,0xeb1b,1669,TEST_STATE(alien->action == 221)
+wide_split,0xed42,1670,break;
+wide_split,0xed47,1672,READ_SCALAR(fval)
+wide_split,0xed59,1673,GET_STATE()
+wide_split,0xedf5,1674,"sub_460d24(alien, fval);"
+wide_split,0xee06,1675,TEST_STATE(alien->action == 229)
+wide_split,0xf02d,1676,break;
+wide_split,0xf032,1677,case 49: count = *xcmdptr++;
+wide_split,0xf048,1678,GET_STATE()
+wide_split,0xf0e4,1679,no = 0;
+wide_split,0xf0ee,1680,for (no = 0; no < count; no++) {
+wide_split,0xf10a,1682,int maxid = -1;
