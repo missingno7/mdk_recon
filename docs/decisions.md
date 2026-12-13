@@ -185,3 +185,13 @@ must be recorded here with justification and review.
   Review this interval as data-in-code with object_prefix under D9. The first public must
   prove the entire aggregate separately. No function start, end, eligibility or byte credit
   changes. Neither differing reader gains credit. Regenerate with funcmap and replay all claims.
+- 2026-12-13 D30 (supervisor review of build/integ9/D30.md): the 85 mve_decode entries [00487c2c,0048e13c)
+  become eligible asm through config/asm_reviewed.json, with every boundary, conflict, ownership and gap
+  preserved. The proof unit is the disjoint inventory extent including its owned alignment; PUBLIC also marks
+  internal entries. No independent callability or object membership is asserted. Evidence (D30.md): complete
+  decode (9,436 instructions, 456 direct transfers on starts), the three nibble-dispatch drivers with pushed
+  continuations, handler tables at 0049b140/0049b180/0049ba00, identical MDK95/MDK3DFX copies with the same
+  relocation positions. Profile `masm611d` (ML 6.11d `/c /Cp`, rebuilt by tools/build_masm611d.py from the pinned
+  6.11 media plus Microsoft's ML611D.EXE patch, downloaded with the user's approval) is a reproducing
+  configuration for this TU only, not the historical assembler (Q12). Eight handlers with 16 `cmp al,ah`
+  encodings (38 E0 vs the original 3A C4) stay DIFF.

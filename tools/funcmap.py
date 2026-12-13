@@ -138,17 +138,35 @@ def apply_overrides(spans, overrides):
 
 
 def apply_asm_reviews(funcs, spans, reviews):
-    """D28 reviews authorize one complete candidate span, never a new cut."""
+    """Review existing extents only. Pin any owned alignment and Ghidra conflicts."""
     entries = {f["va"]: f for f in funcs}
-    starts = {s["va"]: s for s in spans}
+    owned = defaultdict(list)
+    for s in spans:
+        if "owner" in s:
+            owned[s["owner"]].append(s)
     for va, review in reviews.items():
-        f, s = entries.get(va), starts.get(va)
-        if (not review["evidence"] or not f or not s or f["eligible"] or f.get("range_conflicts")
-                or not (s["kind"] == f["kind"] == "asm-candidate") or s.get("owner") != va
-                or not (s["end"] == f["code_end"] == f["end"] == review["end"])):
+        f, parts = entries.get(va), owned[va]
+        cursor = va
+        code = []
+        padding = []
+        for i, s in enumerate(parts):
+            expected = "padding" if i % 2 else "asm-candidate"
+            if s["va"] != cursor or s["end"] <= cursor or s["kind"] != expected:
+                raise ValueError(f"stale assembly review at {va}")
+            cursor = s["end"]
+            if s["kind"] == "padding":
+                padding.append([s["va"], s["end"]])
+            else:
+                code.append(s)
+        if (not review["evidence"] or not f or not code or f["eligible"] or f["kind"] != "asm-candidate"
+                or code[0]["va"] != va or code[-1]["end"] != f["code_end"]
+                or padding != review.get("padding", [])
+                or f.get("range_conflicts", []) != review.get("range_conflicts", [])
+                or not (cursor == f["end"] == review["end"])):
             raise ValueError(f"stale assembly review at {va}")
         f.update(kind="asm", eligible=True)
-        s["kind"] = "asm"
+        for s in code:
+            s["kind"] = "asm"
 
 
 def analyse(img):

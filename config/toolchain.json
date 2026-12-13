@@ -79,6 +79,18 @@
     "lib386/math3r.lib": "72f37fb495046d62e7226afe07ea854097fb694bb8c54395f32fe8a1e1ad9fc0"
    }
   },
+  "masm611d": {
+   "dir": "extracted/toolchain/masm-6.11d",
+   "project_local": true,
+   "tools": {
+    "ml": "BIN/ML.EXE"
+   },
+   "key_files": {
+    "BIN/ML.EXE": "33455c7e38348ffda7b73eb66b818f0c00e5d8d52f08eae665616e3a5c9c9b8b",
+    "BIN/ML.ERR": "6d8ca8b5e41c601531639814bf8fa3b6c7db289c83bcfeee5c9fdab79905431f"
+   },
+   "note": "Q12 reproducing configuration only. Build with python -B tools/build_masm611d.py from 6.11 media and ML611D."
+  },
   "tasm50": {
    "dir": "tasm-5.0",
    "tools": {
@@ -177,6 +189,11 @@
     "-of+"
    ]
   },
+  "masm611d": {
+   "install": "masm611d",
+   "tool": "ml",
+   "flags": ["/c", "/Cp"]
+  },
   "tasm32-50": {
    "install": "tasm50",
    "tool": "tasm32",
@@ -187,7 +204,8 @@
   }
  },
  "tu_profiles": {
-  "src/main/tr_alcmd.c": "base-d2"
+  "src/main/tr_alcmd.c": "base-d2",
+  "src/asm/mve_decode.asm": "masm611d"
  },
  "asm_default": "tasm32-50"
 }

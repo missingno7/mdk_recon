@@ -1,4 +1,4 @@
-"""Standalone TASM32 diagnostics and reviewed, self-contained gate input."""
+"""Standalone TASM32 diagnostics and reviewed TASM32 / ML OMF gate input."""
 import argparse
 import os
 from pathlib import Path
@@ -12,6 +12,9 @@ from common import scratch, sha256_file
 TASM = Path(r"C:\tools\tasm-5.0\expanded\tasm32.exe")
 SHA256 = "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
 FLAGS = ("-ml", "-m5")
+ML_SHA256 = "33455c7e38348ffda7b73eb66b818f0c00e5d8d52f08eae665616e3a5c9c9b8b"
+ML_ERR_SHA256 = "6d8ca8b5e41c601531639814bf8fa3b6c7db289c83bcfeee5c9fdab79905431f"
+ML_FLAGS = ("/c", "/Cp")
 
 # Deliberately small MASM dialect. No macro expansion, text equates, includes,
 # conditionals, response files, ORG or alternate ways of emitting raw bytes.
@@ -21,7 +24,7 @@ INSTRUCTIONS = set("""
     shl shr sal sar shld shrd rol ror rcl rcr and or xor not test cmp
     lea clc stc cld std nop call jmp ret retn retf leave loop jecxz
     je jne jz jnz ja jae jb jbe jg jge jl jle jc jnc js jns jo jno jp jnp
-    in out stosb stosw stosd lodsb lodsw lodsd movsb movsw movsd
+    in out outsb int cli sti stosb stosw stosd lodsb lodsw lodsd movsb movsw movsd
     fld fild fst fstp fistp fxch fadd faddp fsub fsubp fmul fmulp fdiv fdivp
 """.split())
 IDENT = r"[a-z_][a-z_0-9]*"
@@ -57,6 +60,9 @@ def tables(text):
         if s in (".code", ".data", ".data?", ".const") or re.fullmatch(rf"{IDENT}\s+ends", s):
             segment, label = (s[1:] if s.startswith(".") else None), None
             continue
+        if segment == "code" and re.fullmatch(r"align\s+4", s):
+            label = None
+            continue
         if m := re.fullmatch(rf"public\s+({IDENT}(?:\s*,\s*{IDENT})*)", s):
             public.update(n.strip() for n in m[1].split(","))
             continue
@@ -77,7 +83,9 @@ def tables(text):
                 if not all(re.fullmatch(rf"{NUMBER}|(?:offset\s+)?{IDENT}", v.strip()) for v in items):
                     reject("expected individual CODE table elements")
                 inline[name] = WIDTH[op] * len(items)
-            elif not re.fullmatch(r"[a-z0-9_?(),.+\s-]+", values):
+            elif not re.fullmatch(r"[a-z0-9_?(),.+\s-]+", values) and not (
+                    op == "dd" and all(re.fullmatch(rf"offset\s+flat:{IDENT}", v.strip())
+                                       for v in values.split(","))):
                 reject("unsupported data expression")
         else:
             instruction = re.sub(r"^rep(?:e|ne)?\s+", "", s)
@@ -90,20 +98,34 @@ def tables(text):
     return inline
 
 
-def run(source, directory, exe, flags):
+def run(source, directory, exe, flags, ml=False):
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         work = Path(tmp)
         (work / "unit.asm").write_bytes(source)
         env = {"SYSTEMROOT": os.environ.get("SYSTEMROOT", r"C:\Windows"),
                "TMP": tmp, "TEMP": tmp, "PATH": str(exe.parent)}
-        result = subprocess.run([exe, *flags, "unit.asm", "unit.obj", "unit.lst"],
+        args = ["unit.asm"] if ml else ["unit.asm", "unit.obj", "unit.lst"]
+        result = subprocess.run([exe, *flags, *args],
                                 cwd=work, env=env, capture_output=True, timeout=30)
         if result.returncode or not (work / "unit.obj").is_file():
-            raise ValueError("TASM32 failed\n" + (result.stdout + result.stderr).decode("latin-1"))
-        return (work / "unit.obj").read_bytes(), (work / "unit.lst").read_text(encoding="latin-1")
+            raise ValueError(f"{exe.name} failed\n" + (result.stdout + result.stderr).decode("latin-1"))
+        listing = None if ml else (work / "unit.lst").read_text(encoding="latin-1")
+        return (work / "unit.obj").read_bytes(), listing
 
 
 def checked(source, directory, prof):
+    if prof["tool"] == "ml":
+        if prof["install"] != "masm611d" or tuple(prof["flags"]) != ML_FLAGS:
+            raise ValueError("expected reviewed ML 6.11d profile")
+        ent, base = cc.install(prof["install"])
+        if (ent["tools"]["ml"] != "BIN/ML.EXE" or ent["key_files"] !=
+                {"BIN/ML.EXE": ML_SHA256, "BIN/ML.ERR": ML_ERR_SHA256}):
+            raise ValueError("unlocked ML installation")
+        if tables(source.decode("latin-1")):
+            raise ValueError("ML profile forbids inline CODE data")
+        obj, _ = run(source, directory, base / ent["tools"]["ml"], ML_FLAGS, ml=True)
+        return obj, [], dict(executable=ent["dir"] + "/BIN/ML.EXE", sha256=ML_SHA256,
+                             error_sha256=ML_ERR_SHA256)
     if prof["tool"] != "tasm32" or tuple(prof["flags"]) != FLAGS:
         raise ValueError("expected reviewed TASM32 profile")
     ent, base = cc.install(prof["install"])

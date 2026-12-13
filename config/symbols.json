@@ -19731,6 +19731,118 @@
     "target": 5762368
    }
   },
+  "movie_bank_aperture": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8b8",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d29e, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772510,
+    "target": 5875896
+   }
+  },
+  "movie_bank_callback": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8d0",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d1b8, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772280,
+    "target": 5875920
+   }
+  },
+  "movie_bank_overlap": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abdc",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d1c5, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772293,
+    "target": 5876700
+   }
+  },
+  "movie_bank_size": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059ac0c",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d27d, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772477,
+    "target": 5876748
+   }
+  },
+  "movie_bank_window": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8bc",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d36f, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772719,
+    "target": 5875900
+   }
+  },
+  "movie_banks_per_window": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abe0",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d366, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772710,
+    "target": 5876704
+   }
+  },
+  "movie_block_rows_bytes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8c8",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487d01, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750593,
+    "target": 5875912
+   }
+  },
+  "movie_block_skip_bytes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8b4",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487db7, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750775,
+    "target": 5875892
+   }
+  },
   "movie_buffer": {
    "aliases": [],
    "kind": "data",
@@ -19743,6 +19855,293 @@
     "public": "end_options_",
     "site": 4351293,
     "target": 4788656
+   }
+  },
+  "movie_change_rows": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abf4",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487cfc, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750588,
+    "target": 5876724
+   }
+  },
+  "movie_change_width_bytes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abe8",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487ce2, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750562,
+    "target": 5876712
+   }
+  },
+  "movie_change_x_bytes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abec",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487cd7, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750551,
+    "target": 5876716
+   }
+  },
+  "movie_change_y": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abf0",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487cef, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750575,
+    "target": 5876720
+   }
+  },
+  "movie_decode_dpcm_mono": {
+   "kind": "func",
+   "va": "00487c2c",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_dpcm_mono full extent 49",
+   "external": "_movie_decode_dpcm_mono",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486eac), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "00487c2c",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 00486eac",
+    "external": "_movie_decode_dpcm_mono",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486eac), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_dpcm_stereo": {
+   "kind": "func",
+   "va": "00487c5d",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_dpcm_stereo full extent 78",
+   "external": "_movie_decode_dpcm_stereo",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486ef8), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "00487c5d",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 00486ef8",
+    "external": "_movie_decode_dpcm_stereo",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486ef8), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_packed": {
+   "kind": "func",
+   "va": "00488609",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_packed full extent 167",
+   "external": "_movie_decode_packed",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486634 00487ad0), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "00488609",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 00486634 00487ad0",
+    "external": "_movie_decode_packed",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486634 00487ad0), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_packed_hicolor": {
+   "kind": "func",
+   "va": "0048b1d8",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_packed_hicolor full extent 180",
+   "external": "_movie_decode_packed_hicolor",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486562), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048b1d8",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 00486562",
+    "external": "_movie_decode_packed_hicolor",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (00486562), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_packed_scaled": {
+   "kind": "func",
+   "va": "0048a084",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_packed_scaled full extent 188",
+   "external": "_movie_decode_packed_scaled",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (004865af 004865f4), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048a084",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 004865af 004865f4",
+    "external": "_movie_decode_packed_scaled",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (004865af 004865f4), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_palette": {
+   "kind": "func",
+   "va": "0048deb2",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_palette full extent 153",
+   "external": "_movie_decode_palette",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (0048649d), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048deb2",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 0048649d",
+    "external": "_movie_decode_palette",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (0048649d), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_tables": {
+   "kind": "func",
+   "va": "004885cd",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_tables full extent 60",
+   "external": "_movie_decode_tables",
+   "abi_evidence": "No-argument calls, saves ESI/EDI/EBX and returns with plain RET at movie interface (004870ed 00487a9d 00487b93), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "004885cd",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 004870ed 00487a9d 00487b93",
+    "external": "_movie_decode_tables",
+    "abi_evidence": "No-argument calls, saves ESI/EDI/EBX and returns with plain RET at movie interface (004870ed 00487a9d 00487b93), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_unmapped": {
+   "kind": "func",
+   "va": "00488144",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_unmapped full extent 538",
+   "external": "_movie_decode_unmapped",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (004863b3), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "00488144",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 004863b3",
+    "external": "_movie_decode_unmapped",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (004863b3), reconstructed cdecl spelling"
+   }
+  },
+  "movie_decode_with_skip_map": {
+   "kind": "func",
+   "va": "0048835e",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_with_skip_map full extent 623",
+   "external": "_movie_decode_with_skip_map",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (004864f8), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048835e",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 004864f8",
+    "external": "_movie_decode_with_skip_map",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (004864f8), reconstructed cdecl spelling"
+   }
+  },
+  "movie_display_59a8c0": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8c0",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d16e, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772206,
+    "target": 5875904
+   }
+  },
+  "movie_display_mode": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ccc",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d15b, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772187,
+    "target": 4824268
+   }
+  },
+  "movie_display_pitch": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8cc",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d176, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772214,
+    "target": 5875916
    }
   },
   "movie_done": {
@@ -19766,6 +20165,209 @@
      "site": 4683307,
      "target": 4279940
     }
+   }
+  },
+  "movie_dpcm_delta": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499cd0",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_dpcm_mono field 00487c4b, addend 00000000",
+   "witness": {
+    "public": "_movie_decode_dpcm_mono",
+    "site": 4750411,
+    "target": 4824272
+   }
+  },
+  "movie_field_count": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abe4",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487ccc, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750540,
+    "target": 5876708
+   }
+  },
+  "movie_high_color": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abf8",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_unmapped field 0048814f, addend 00000000",
+   "witness": {
+    "public": "_movie_decode_unmapped",
+    "site": 4751695,
+    "target": 5876728
+   }
+  },
+  "movie_last_block_offset": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abfc",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487d48, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750664,
+    "target": 5876732
+   }
+  },
+  "movie_palette_data": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8d4",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_decode_palette field 0048dec5, addend 00000000",
+   "witness": {
+    "public": "_movie_decode_palette",
+    "site": 4775621,
+    "target": 5875924
+   }
+  },
+  "movie_pixel_translation": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a6b4",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d3bd_ field 0048d458, addend 00000000",
+   "witness": {
+    "public": "mve_48d3bd_",
+    "site": 4772952,
+    "target": 5875380
+   }
+  },
+  "movie_pixels": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059ac04",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487cc1, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750529,
+    "target": 5876740
+   }
+  },
+  "movie_present_mapped": {
+   "kind": "func",
+   "va": "0048d141",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped full extent 636",
+   "external": "_movie_present_mapped",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (004872ba), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048d141",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 004872ba",
+    "external": "_movie_present_mapped",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (004872ba), reconstructed cdecl spelling"
+   }
+  },
+  "movie_previous_pixels": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059ac08",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487cbb, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750523,
+    "target": 5876744
+   }
+  },
+  "movie_screen_segment": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059ac10",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_present_mapped field 0048d290, addend 00000000",
+   "witness": {
+    "public": "_movie_present_mapped",
+    "site": 4772496,
+    "target": 5876752
+   }
+  },
+  "movie_width_bytes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a8c4",
+   "status": "hypothesis",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487d29, addend 00000000",
+   "witness": {
+    "public": "mve_487cab_",
+    "site": 4750633,
+    "target": 5875908
+   }
+  },
+  "movie_write_palette": {
+   "kind": "func",
+   "va": "0048de71",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_write_palette full extent 65",
+   "external": "_movie_write_palette",
+   "abi_evidence": "Default callback pointer, three stack arguments and plain RET at movie interface (00499efc), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048de71",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 00499efc",
+    "external": "_movie_write_palette",
+    "abi_evidence": "Default callback pointer, three stack arguments and plain RET at movie interface (00499efc), reconstructed cdecl spelling"
+   }
+  },
+  "movie_write_vga": {
+   "kind": "func",
+   "va": "0048dff6",
+   "aliases": [],
+   "status": "matched",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm _movie_write_vga full extent 209",
+   "external": "_movie_write_vga",
+   "abi_evidence": "Stack arguments and caller cleanup at movie interface (00485e26), reconstructed cdecl spelling",
+   "tu": "src/asm/mve_decode.asm",
+   "previous": {
+    "kind": "func",
+    "va": "0048dff6",
+    "aliases": [],
+    "status": "label",
+    "provenance": "Q8 movie interface, reconstructed",
+    "evidence": "Movie references 00485e26",
+    "external": "_movie_write_vga",
+    "abi_evidence": "Stack arguments and caller cleanup at movie interface (00485e26), reconstructed cdecl spelling"
    }
   },
   "msg": {
@@ -20054,6 +20656,655 @@
    "tu": "src/main/optutil.c",
    "provenance": "promote / src/main/optutil.c",
    "evidence": "src/main/optutil.c mute_push_sound_ full extent 12"
+  },
+  "mve_487cab": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487cab",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487cab_ full extent 549"
+  },
+  "mve_487ed0": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487ed0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_487ed0_ full extent 628"
+  },
+  "mve_48d3bd": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d3bd",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d3bd_ full extent 526"
+  },
+  "mve_48d72b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d72b",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d72b_ full extent 88"
+  },
+  "mve_48d783": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d783",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d783_ full extent 91"
+  },
+  "mve_48d7de": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d7de",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d7de_ full extent 161"
+  },
+  "mve_48d87f": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d87f",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d87f_ full extent 131"
+  },
+  "mve_48d902": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d902",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48d902_ full extent 279"
+  },
+  "mve_48db7e": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048db7e",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48db7e_ full extent 88"
+  },
+  "mve_48dbd6": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048dbd6",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48dbd6_ full extent 91"
+  },
+  "mve_48dc31": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048dc31",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48dc31_ full extent 161"
+  },
+  "mve_48dcd2": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048dcd2",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48dcd2_ full extent 131"
+  },
+  "mve_48dd55": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048dd55",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48dd55_ full extent 279"
+  },
+  "mve_48df5d": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048df5d",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48df5d_ full extent 111"
+  },
+  "mve_48dfcc": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048dfcc",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48dfcc_ full extent 42"
+  },
+  "mve_48e0c7": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048e0c7",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_48e0c7_ full extent 29"
+  },
+  "mve_bios_video": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048df4b",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_bios_video_ full extent 18"
+  },
+  "mve_block_a_0": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004886e8",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_0_ full extent 8"
+  },
+  "mve_block_a_1": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004886f0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_1_ full extent 4"
+  },
+  "mve_block_a_2": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004886f4",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_2_ full extent 32"
+  },
+  "mve_block_a_3": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00488714",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_3_ full extent 20"
+  },
+  "mve_block_a_4": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00488728",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_4_ full extent 16"
+  },
+  "mve_block_a_5": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00488738",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_5_ full extent 28"
+  },
+  "mve_block_a_6": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00488754",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_6_ full extent 168"
+  },
+  "mve_block_a_7": {
+   "kind": "func",
+   "va": "004887fc",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b140 index 7, unique HIGHLOW cell 0049b15c points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_a_8": {
+   "kind": "func",
+   "va": "00488ab0",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b140 index 8, unique HIGHLOW cell 0049b160 points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_a_9": {
+   "kind": "func",
+   "va": "00489044",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b140 index 9, unique HIGHLOW cell 0049b164 points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_a_a": {
+   "kind": "func",
+   "va": "004896f0",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b140 index a, unique HIGHLOW cell 0049b168 points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_a_b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00489e74",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_b_ full extent 116"
+  },
+  "mve_block_a_c": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00489ee8",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_c_ full extent 184"
+  },
+  "mve_block_a_d": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00489fa0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_d_ full extent 124"
+  },
+  "mve_block_a_e": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a01c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_e_ full extent 17"
+  },
+  "mve_block_a_f": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a030",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_a_f_ full extent 84"
+  },
+  "mve_block_b_0": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a178",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_0_ full extent 8"
+  },
+  "mve_block_b_1": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a180",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_1_ full extent 4"
+  },
+  "mve_block_b_2": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a184",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_2_ full extent 40"
+  },
+  "mve_block_b_3": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a1ac",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_3_ full extent 20"
+  },
+  "mve_block_b_4": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a1c0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_4_ full extent 16"
+  },
+  "mve_block_b_5": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a1d0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_5_ full extent 36"
+  },
+  "mve_block_b_6": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a1f4",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_6_ full extent 112"
+  },
+  "mve_block_b_7": {
+   "kind": "func",
+   "va": "0048a264",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b180 index 7, unique HIGHLOW cell 0049b19c points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_b_8": {
+   "kind": "func",
+   "va": "0048a440",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b180 index 8, unique HIGHLOW cell 0049b1a0 points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_b_9": {
+   "kind": "func",
+   "va": "0048a7bc",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b180 index 9, unique HIGHLOW cell 0049b1a4 points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_b_a": {
+   "kind": "func",
+   "va": "0048ac38",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MVE nibble dispatch, reconstructed internal label",
+   "evidence": "Table 0049b180 index a, unique HIGHLOW cell 0049b1a8 points to inventory start. MDK95 and MDK3DFX agree relative to decoder start. Address only, CMP encoding DIFF."
+  },
+  "mve_block_b_b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b058",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_b_ full extent 64"
+  },
+  "mve_block_b_c": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b098",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_c_ full extent 152"
+  },
+  "mve_block_b_d": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b130",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_d_ full extent 92"
+  },
+  "mve_block_b_e": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b18c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_e_ full extent 17"
+  },
+  "mve_block_b_f": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b1a0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_b_f_ full extent 56"
+  },
+  "mve_block_c_0": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b2c4",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_0_ full extent 8"
+  },
+  "mve_block_c_1": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b2cc",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_1_ full extent 4"
+  },
+  "mve_block_c_2": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b2d0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_2_ full extent 40"
+  },
+  "mve_block_c_3": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b2f8",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_3_ full extent 24"
+  },
+  "mve_block_c_4": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b310",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_4_ full extent 20"
+  },
+  "mve_block_c_5": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b324",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_5_ full extent 28"
+  },
+  "mve_block_c_6": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b340",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_6_ full extent 232"
+  },
+  "mve_block_c_7": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b428",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_7_ full extent 628"
+  },
+  "mve_block_c_8": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b69c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_8_ full extent 1204"
+  },
+  "mve_block_c_9": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048bb50",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_9_ full extent 2076"
+  },
+  "mve_block_c_a": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048c36c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_a_ full extent 2720"
+  },
+  "mve_block_c_b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048ce0c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_b_ full extent 216"
+  },
+  "mve_block_c_c": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048cee4",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_c_ full extent 304"
+  },
+  "mve_block_c_d": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d014",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_d_ full extent 172"
+  },
+  "mve_block_c_e": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d0c0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_e_ full extent 128"
+  },
+  "mve_block_c_f": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d140",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_block_c_f_ full extent 1"
+  },
+  "mve_copy_rows_a": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048d5cb",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_copy_rows_a_ full extent 352"
+  },
+  "mve_copy_rows_b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048da1e",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_copy_rows_b_ full extent 352"
+  },
+  "mve_next_pair_a": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004886b0",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_next_pair_a_ full extent 56"
+  },
+  "mve_next_pair_b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048a140",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_next_pair_b_ full extent 56"
+  },
+  "mve_next_pair_c": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048b28c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_next_pair_c_ full extent 56"
+  },
+  "mve_restore_a": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048da19",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_restore_a_ full extent 5"
+  },
+  "mve_restore_b": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048de6c",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_restore_b_ full extent 5"
+  },
+  "mve_set_line_compare": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048e0e4",
+   "status": "matched",
+   "tu": "src/asm/mve_decode.asm",
+   "provenance": "promote / src/asm/mve_decode.asm",
+   "evidence": "src/asm/mve_decode.asm mve_set_line_compare_ full extent 88"
   },
   "mve_vga": {
    "aliases": [],

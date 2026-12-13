@@ -40873,12 +40873,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00487c2c",
    "end": "00487c5d",
    "code_end": "00487c5d",
    "size": 49,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "call",
@@ -40897,12 +40897,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00487c5d",
    "end": "00487cab",
    "code_end": "00487cab",
    "size": 78,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -40917,12 +40917,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00487cab",
    "end": "00487ed0",
    "code_end": "00487ed0",
    "size": 549,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -40937,12 +40937,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00487ed0",
    "end": "00488144",
    "code_end": "00488144",
    "size": 628,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -40957,12 +40957,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00488144",
    "end": "0048835e",
    "code_end": "0048835e",
    "size": 538,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -40977,12 +40977,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048835e",
    "end": "004885cd",
    "code_end": "004885cd",
    "size": 623,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -40997,12 +40997,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004885cd",
    "end": "00488609",
    "code_end": "00488609",
    "size": 60,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -41019,7 +41019,7 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "range_conflicts": [
     "00488609",
     "00488728",
@@ -41056,7 +41056,7 @@
    "end": "004886b0",
    "code_end": "004886b0",
    "size": 167,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -41072,12 +41072,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004886b0",
    "end": "004886e8",
    "code_end": "004886e8",
    "size": 56,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41089,12 +41089,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004886e8",
    "end": "004886f0",
    "code_end": "004886f0",
    "size": 8,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41107,12 +41107,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004886f0",
    "end": "004886f4",
    "code_end": "004886f4",
    "size": 4,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41125,12 +41125,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004886f4",
    "end": "00488714",
    "code_end": "00488714",
    "size": 32,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41143,12 +41143,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00488714",
    "end": "00488728",
    "code_end": "00488727",
    "size": 20,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41161,12 +41161,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00488728",
    "end": "00488738",
    "code_end": "00488737",
    "size": 16,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41178,12 +41178,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00488738",
    "end": "00488754",
    "code_end": "00488754",
    "size": 28,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41195,12 +41195,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00488754",
    "end": "004887fc",
    "code_end": "004887f9",
    "size": 168,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41213,12 +41213,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004887fc",
    "end": "00488ab0",
    "code_end": "00488aad",
    "size": 692,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41230,12 +41230,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00488ab0",
    "end": "00489044",
    "code_end": "00489044",
    "size": 1428,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41247,12 +41247,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00489044",
    "end": "004896f0",
    "code_end": "004896ee",
    "size": 1708,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41265,12 +41265,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "004896f0",
    "end": "00489e74",
    "code_end": "00489e71",
    "size": 1924,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41282,12 +41282,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00489e74",
    "end": "00489ee8",
    "code_end": "00489ee6",
    "size": 116,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41299,12 +41299,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00489ee8",
    "end": "00489fa0",
    "code_end": "00489f9f",
    "size": 184,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41316,12 +41316,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "00489fa0",
    "end": "0048a01c",
    "code_end": "0048a019",
    "size": 124,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41333,12 +41333,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a01c",
    "end": "0048a02d",
    "code_end": "0048a02d",
    "size": 17,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41350,12 +41350,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a030",
    "end": "0048a084",
    "code_end": "0048a084",
    "size": 84,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41367,7 +41367,7 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "range_conflicts": [
     "0048a084",
     "0048a1c0",
@@ -41403,7 +41403,7 @@
    "end": "0048a140",
    "code_end": "0048a140",
    "size": 188,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -41419,12 +41419,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a140",
    "end": "0048a178",
    "code_end": "0048a178",
    "size": 56,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41436,12 +41436,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a178",
    "end": "0048a180",
    "code_end": "0048a180",
    "size": 8,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41454,12 +41454,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a180",
    "end": "0048a184",
    "code_end": "0048a184",
    "size": 4,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41472,12 +41472,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a184",
    "end": "0048a1ac",
    "code_end": "0048a1ac",
    "size": 40,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41490,12 +41490,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a1ac",
    "end": "0048a1c0",
    "code_end": "0048a1bf",
    "size": 20,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41508,12 +41508,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a1c0",
    "end": "0048a1d0",
    "code_end": "0048a1cf",
    "size": 16,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41525,12 +41525,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a1d0",
    "end": "0048a1f4",
    "code_end": "0048a1f4",
    "size": 36,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41542,12 +41542,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a1f4",
    "end": "0048a264",
    "code_end": "0048a261",
    "size": 112,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41560,12 +41560,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a264",
    "end": "0048a440",
    "code_end": "0048a43d",
    "size": 476,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41577,12 +41577,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a440",
    "end": "0048a7bc",
    "code_end": "0048a7bc",
    "size": 892,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41594,12 +41594,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048a7bc",
    "end": "0048ac38",
    "code_end": "0048ac35",
    "size": 1148,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41612,12 +41612,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048ac38",
    "end": "0048b058",
    "code_end": "0048b055",
    "size": 1056,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41629,12 +41629,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b058",
    "end": "0048b098",
    "code_end": "0048b096",
    "size": 64,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41646,12 +41646,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b098",
    "end": "0048b130",
    "code_end": "0048b12e",
    "size": 152,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41663,12 +41663,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b130",
    "end": "0048b18c",
    "code_end": "0048b18b",
    "size": 92,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41680,12 +41680,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b18c",
    "end": "0048b19d",
    "code_end": "0048b19d",
    "size": 17,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41697,12 +41697,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b1a0",
    "end": "0048b1d8",
    "code_end": "0048b1d8",
    "size": 56,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41714,7 +41714,7 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "range_conflicts": [
     "0048b1d8",
     "0048b2f8",
@@ -41742,7 +41742,7 @@
    "end": "0048b28c",
    "code_end": "0048b28c",
    "size": 180,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -41757,12 +41757,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b28c",
    "end": "0048b2c4",
    "code_end": "0048b2c4",
    "size": 56,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41774,12 +41774,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b2c4",
    "end": "0048b2cc",
    "code_end": "0048b2cc",
    "size": 8,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41792,12 +41792,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b2cc",
    "end": "0048b2d0",
    "code_end": "0048b2d0",
    "size": 4,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41810,12 +41810,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b2d0",
    "end": "0048b2f8",
    "code_end": "0048b2f5",
    "size": 40,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41828,12 +41828,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b2f8",
    "end": "0048b310",
    "code_end": "0048b310",
    "size": 24,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41845,12 +41845,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b310",
    "end": "0048b324",
    "code_end": "0048b324",
    "size": 20,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41863,12 +41863,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b324",
    "end": "0048b340",
    "code_end": "0048b340",
    "size": 28,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41881,12 +41881,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b340",
    "end": "0048b428",
    "code_end": "0048b425",
    "size": 232,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -41899,12 +41899,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b428",
    "end": "0048b69c",
    "code_end": "0048b69a",
    "size": 628,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41916,12 +41916,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048b69c",
    "end": "0048bb50",
    "code_end": "0048bb4e",
    "size": 1204,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41933,12 +41933,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048bb50",
    "end": "0048c36c",
    "code_end": "0048c36c",
    "size": 2076,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -41950,12 +41950,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048c36c",
    "end": "0048ce0c",
    "code_end": "0048ce0c",
    "size": 2720,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41968,12 +41968,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048ce0c",
    "end": "0048cee4",
    "code_end": "0048cee1",
    "size": 216,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -41986,12 +41986,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048cee4",
    "end": "0048d014",
    "code_end": "0048d013",
    "size": 304,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -42003,12 +42003,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d014",
    "end": "0048d0c0",
    "code_end": "0048d0bf",
    "size": 172,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -42020,12 +42020,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d0c0",
    "end": "0048d140",
    "code_end": "0048d13d",
    "size": 128,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -42037,12 +42037,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d140",
    "end": "0048d141",
    "code_end": "0048d141",
    "size": 1,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -42054,12 +42054,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d141",
    "end": "0048d3bd",
    "code_end": "0048d3bd",
    "size": 636,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -42074,12 +42074,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d3bd",
    "end": "0048d5cb",
    "code_end": "0048d5cb",
    "size": 526,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42091,12 +42091,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d5cb",
    "end": "0048d72b",
    "code_end": "0048d72b",
    "size": 352,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42108,12 +42108,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d72b",
    "end": "0048d783",
    "code_end": "0048d783",
    "size": 88,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -42129,12 +42129,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d783",
    "end": "0048d7de",
    "code_end": "0048d7de",
    "size": 91,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42146,12 +42146,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d7de",
    "end": "0048d87f",
    "code_end": "0048d87f",
    "size": 161,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -42167,12 +42167,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d87f",
    "end": "0048d902",
    "code_end": "0048d902",
    "size": 131,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42183,12 +42183,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048d902",
    "end": "0048da19",
    "code_end": "0048da19",
    "size": 279,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -42204,12 +42204,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048da19",
    "end": "0048da1e",
    "code_end": "0048da1e",
    "size": 5,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42220,12 +42220,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048da1e",
    "end": "0048db7e",
    "code_end": "0048db7e",
    "size": 352,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42237,12 +42237,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048db7e",
    "end": "0048dbd6",
    "code_end": "0048dbd6",
    "size": 88,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -42258,12 +42258,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048dbd6",
    "end": "0048dc31",
    "code_end": "0048dc31",
    "size": 91,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42275,12 +42275,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048dc31",
    "end": "0048dcd2",
    "code_end": "0048dcd2",
    "size": 161,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -42296,12 +42296,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048dcd2",
    "end": "0048dd55",
    "code_end": "0048dd55",
    "size": 131,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42312,12 +42312,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048dd55",
    "end": "0048de6c",
    "code_end": "0048de6c",
    "size": 279,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -42333,12 +42333,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048de6c",
    "end": "0048de71",
    "code_end": "0048de71",
    "size": 5,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42349,12 +42349,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048de71",
    "end": "0048deb2",
    "code_end": "0048deb2",
    "size": 65,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42369,12 +42369,12 @@
    ]
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048deb2",
    "end": "0048df4b",
    "code_end": "0048df4b",
    "size": 153,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -42389,12 +42389,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048df4b",
    "end": "0048df5d",
    "code_end": "0048df5d",
    "size": 18,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42406,12 +42406,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048df5d",
    "end": "0048dfcc",
    "code_end": "0048dfcc",
    "size": 111,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42423,12 +42423,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048dfcc",
    "end": "0048dff6",
    "code_end": "0048dff6",
    "size": 42,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42440,12 +42440,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048dff6",
    "end": "0048e0c7",
    "code_end": "0048e0c7",
    "size": 209,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -42460,12 +42460,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048e0c7",
    "end": "0048e0e4",
    "code_end": "0048e0e4",
    "size": 29,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -42477,12 +42477,12 @@
    "ptr_refs": []
   },
   {
-   "eligible": false,
+   "eligible": true,
    "va": "0048e0e4",
    "end": "0048e13c",
    "code_end": "0048e13c",
    "size": 88,
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -72110,7 +72110,7 @@
   {
    "va": "00487c2c",
    "end": "00487c5d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-return",
     "call",
@@ -72124,7 +72124,7 @@
   {
    "va": "00487c5d",
    "end": "00487cab",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72137,7 +72137,7 @@
   {
    "va": "00487cab",
    "end": "00487ed0",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72150,7 +72150,7 @@
   {
    "va": "00487ed0",
    "end": "00488144",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72163,7 +72163,7 @@
   {
    "va": "00488144",
    "end": "0048835e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72176,7 +72176,7 @@
   {
    "va": "0048835e",
    "end": "004885cd",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72189,7 +72189,7 @@
   {
    "va": "004885cd",
    "end": "00488609",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72202,7 +72202,7 @@
   {
    "va": "00488609",
    "end": "004886b0",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72215,7 +72215,7 @@
   {
    "va": "004886b0",
    "end": "004886e8",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72225,7 +72225,7 @@
   {
    "va": "004886e8",
    "end": "004886f0",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -72236,7 +72236,7 @@
   {
    "va": "004886f0",
    "end": "004886f4",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -72247,7 +72247,7 @@
   {
    "va": "004886f4",
    "end": "00488714",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -72258,7 +72258,7 @@
   {
    "va": "00488714",
    "end": "00488727",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -72276,7 +72276,7 @@
   {
    "va": "00488728",
    "end": "00488737",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72293,7 +72293,7 @@
   {
    "va": "00488738",
    "end": "00488754",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72303,7 +72303,7 @@
   {
    "va": "00488754",
    "end": "00488779",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -72321,7 +72321,7 @@
   {
    "va": "0048877c",
    "end": "004887f9",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00488754"
   },
@@ -72335,7 +72335,7 @@
   {
    "va": "004887fc",
    "end": "004888d7",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72352,7 +72352,7 @@
   {
    "va": "004888d8",
    "end": "004889a7",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004887fc"
   },
@@ -72366,7 +72366,7 @@
   {
    "va": "004889a8",
    "end": "00488a22",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004887fc"
   },
@@ -72380,7 +72380,7 @@
   {
    "va": "00488a24",
    "end": "00488aad",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004887fc"
   },
@@ -72394,7 +72394,7 @@
   {
    "va": "00488ab0",
    "end": "00488b8e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72411,7 +72411,7 @@
   {
    "va": "00488b90",
    "end": "00488cb2",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00488ab0"
   },
@@ -72425,7 +72425,7 @@
   {
    "va": "00488cb4",
    "end": "00488d93",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00488ab0"
   },
@@ -72439,7 +72439,7 @@
   {
    "va": "00488d94",
    "end": "00488f5f",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00488ab0"
   },
@@ -72453,14 +72453,14 @@
   {
    "va": "00488f60",
    "end": "00489044",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00488ab0"
   },
   {
    "va": "00489044",
    "end": "004891c5",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -72478,7 +72478,7 @@
   {
    "va": "004891c8",
    "end": "004892b5",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72492,7 +72492,7 @@
   {
    "va": "004892b8",
    "end": "00489329",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72506,7 +72506,7 @@
   {
    "va": "0048932c",
    "end": "004893c6",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72520,7 +72520,7 @@
   {
    "va": "004893c8",
    "end": "00489497",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72534,7 +72534,7 @@
   {
    "va": "00489498",
    "end": "00489585",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72548,7 +72548,7 @@
   {
    "va": "00489588",
    "end": "00489653",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72562,7 +72562,7 @@
   {
    "va": "00489654",
    "end": "004896ee",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "00489044"
   },
@@ -72576,7 +72576,7 @@
   {
    "va": "004896f0",
    "end": "0048986a",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72593,7 +72593,7 @@
   {
    "va": "0048986c",
    "end": "00489985",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004896f0"
   },
@@ -72607,7 +72607,7 @@
   {
    "va": "00489988",
    "end": "00489b03",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004896f0"
   },
@@ -72621,7 +72621,7 @@
   {
    "va": "00489b04",
    "end": "00489c0d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004896f0"
   },
@@ -72635,7 +72635,7 @@
   {
    "va": "00489c10",
    "end": "00489e71",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "004896f0"
   },
@@ -72649,7 +72649,7 @@
   {
    "va": "00489e74",
    "end": "00489ee6",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72666,7 +72666,7 @@
   {
    "va": "00489ee8",
    "end": "00489f9f",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72683,7 +72683,7 @@
   {
    "va": "00489fa0",
    "end": "0048a019",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72700,7 +72700,7 @@
   {
    "va": "0048a01c",
    "end": "0048a02d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72716,7 +72716,7 @@
   {
    "va": "0048a030",
    "end": "0048a084",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72726,7 +72726,7 @@
   {
    "va": "0048a084",
    "end": "0048a140",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -72739,7 +72739,7 @@
   {
    "va": "0048a140",
    "end": "0048a178",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72749,7 +72749,7 @@
   {
    "va": "0048a178",
    "end": "0048a180",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -72760,7 +72760,7 @@
   {
    "va": "0048a180",
    "end": "0048a184",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -72771,7 +72771,7 @@
   {
    "va": "0048a184",
    "end": "0048a1ac",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -72782,7 +72782,7 @@
   {
    "va": "0048a1ac",
    "end": "0048a1bf",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -72800,7 +72800,7 @@
   {
    "va": "0048a1c0",
    "end": "0048a1cf",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72817,7 +72817,7 @@
   {
    "va": "0048a1d0",
    "end": "0048a1f4",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72827,7 +72827,7 @@
   {
    "va": "0048a1f4",
    "end": "0048a219",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -72845,7 +72845,7 @@
   {
    "va": "0048a21c",
    "end": "0048a261",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a1f4"
   },
@@ -72859,7 +72859,7 @@
   {
    "va": "0048a264",
    "end": "0048a2eb",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72876,7 +72876,7 @@
   {
    "va": "0048a2ec",
    "end": "0048a357",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a264"
   },
@@ -72890,7 +72890,7 @@
   {
    "va": "0048a358",
    "end": "0048a3d2",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a264"
   },
@@ -72904,7 +72904,7 @@
   {
    "va": "0048a3d4",
    "end": "0048a43d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a264"
   },
@@ -72918,7 +72918,7 @@
   {
    "va": "0048a440",
    "end": "0048a4d6",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -72935,7 +72935,7 @@
   {
    "va": "0048a4d8",
    "end": "0048a592",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a440"
   },
@@ -72949,7 +72949,7 @@
   {
    "va": "0048a594",
    "end": "0048a62b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a440"
   },
@@ -72963,7 +72963,7 @@
   {
    "va": "0048a62c",
    "end": "0048a73b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a440"
   },
@@ -72977,14 +72977,14 @@
   {
    "va": "0048a73c",
    "end": "0048a7bc",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a440"
   },
   {
    "va": "0048a7bc",
    "end": "0048a895",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -73002,7 +73002,7 @@
   {
    "va": "0048a898",
    "end": "0048a911",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73016,7 +73016,7 @@
   {
    "va": "0048a914",
    "end": "0048a982",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73030,7 +73030,7 @@
   {
    "va": "0048a984",
    "end": "0048a9fd",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73044,7 +73044,7 @@
   {
    "va": "0048aa00",
    "end": "0048aa7b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73058,7 +73058,7 @@
   {
    "va": "0048aa7c",
    "end": "0048aaf5",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73072,7 +73072,7 @@
   {
    "va": "0048aaf8",
    "end": "0048abba",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73086,7 +73086,7 @@
   {
    "va": "0048abbc",
    "end": "0048ac35",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048a7bc"
   },
@@ -73100,7 +73100,7 @@
   {
    "va": "0048ac38",
    "end": "0048ad07",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73117,7 +73117,7 @@
   {
    "va": "0048ad08",
    "end": "0048ada9",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048ac38"
   },
@@ -73131,7 +73131,7 @@
   {
    "va": "0048adac",
    "end": "0048af0d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048ac38"
   },
@@ -73145,7 +73145,7 @@
   {
    "va": "0048af10",
    "end": "0048b055",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048ac38"
   },
@@ -73159,7 +73159,7 @@
   {
    "va": "0048b058",
    "end": "0048b096",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73176,7 +73176,7 @@
   {
    "va": "0048b098",
    "end": "0048b12e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73193,7 +73193,7 @@
   {
    "va": "0048b130",
    "end": "0048b18b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73210,7 +73210,7 @@
   {
    "va": "0048b18c",
    "end": "0048b19d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73226,7 +73226,7 @@
   {
    "va": "0048b1a0",
    "end": "0048b1d8",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73236,7 +73236,7 @@
   {
    "va": "0048b1d8",
    "end": "0048b28c",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -73249,7 +73249,7 @@
   {
    "va": "0048b28c",
    "end": "0048b2c4",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73259,7 +73259,7 @@
   {
    "va": "0048b2c4",
    "end": "0048b2cc",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -73270,7 +73270,7 @@
   {
    "va": "0048b2cc",
    "end": "0048b2d0",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -73281,7 +73281,7 @@
   {
    "va": "0048b2d0",
    "end": "0048b2f5",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -73299,7 +73299,7 @@
   {
    "va": "0048b2f8",
    "end": "0048b310",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73309,7 +73309,7 @@
   {
    "va": "0048b310",
    "end": "0048b324",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -73320,7 +73320,7 @@
   {
    "va": "0048b324",
    "end": "0048b340",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -73331,7 +73331,7 @@
   {
    "va": "0048b340",
    "end": "0048b425",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "reloc-target",
@@ -73349,7 +73349,7 @@
   {
    "va": "0048b428",
    "end": "0048b503",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73366,7 +73366,7 @@
   {
    "va": "0048b504",
    "end": "0048b57b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048b428"
   },
@@ -73380,7 +73380,7 @@
   {
    "va": "0048b57c",
    "end": "0048b69a",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048b428"
   },
@@ -73394,7 +73394,7 @@
   {
    "va": "0048b69c",
    "end": "0048b77a",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73411,7 +73411,7 @@
   {
    "va": "0048b77c",
    "end": "0048b84e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048b69c"
   },
@@ -73425,7 +73425,7 @@
   {
    "va": "0048b850",
    "end": "0048b935",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048b69c"
   },
@@ -73439,7 +73439,7 @@
   {
    "va": "0048b938",
    "end": "0048bab9",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048b69c"
   },
@@ -73453,7 +73453,7 @@
   {
    "va": "0048babc",
    "end": "0048bb4e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048b69c"
   },
@@ -73467,7 +73467,7 @@
   {
    "va": "0048bb50",
    "end": "0048beab",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73484,7 +73484,7 @@
   {
    "va": "0048beac",
    "end": "0048c0df",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048bb50"
   },
@@ -73498,7 +73498,7 @@
   {
    "va": "0048c0e0",
    "end": "0048c157",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048bb50"
   },
@@ -73512,14 +73512,14 @@
   {
    "va": "0048c158",
    "end": "0048c36c",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048bb50"
   },
   {
    "va": "0048c36c",
    "end": "0048c8ed",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -73537,7 +73537,7 @@
   {
    "va": "0048c8f0",
    "end": "0048caa6",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048c36c"
   },
@@ -73551,7 +73551,7 @@
   {
    "va": "0048caa8",
    "end": "0048cc63",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048c36c"
   },
@@ -73565,14 +73565,14 @@
   {
    "va": "0048cc64",
    "end": "0048ce0c",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": "continued block",
    "owner": "0048c36c"
   },
   {
    "va": "0048ce0c",
    "end": "0048cee1",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "reloc-target",
@@ -73590,7 +73590,7 @@
   {
    "va": "0048cee4",
    "end": "0048d013",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73607,7 +73607,7 @@
   {
    "va": "0048d014",
    "end": "0048d0bf",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73624,7 +73624,7 @@
   {
    "va": "0048d0c0",
    "end": "0048d13d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73641,7 +73641,7 @@
   {
    "va": "0048d140",
    "end": "0048d141",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "reloc-target",
     "shared-state pixel dispatch, relocated label tables at 0049b140 and 0049ba00"
@@ -73651,7 +73651,7 @@
   {
    "va": "0048d141",
    "end": "0048d3bd",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -73664,7 +73664,7 @@
   {
    "va": "0048d3bd",
    "end": "0048d5cb",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73676,7 +73676,7 @@
   {
    "va": "0048d5cb",
    "end": "0048d72b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73688,7 +73688,7 @@
   {
    "va": "0048d72b",
    "end": "0048d783",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -73701,7 +73701,7 @@
   {
    "va": "0048d783",
    "end": "0048d7de",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73713,7 +73713,7 @@
   {
    "va": "0048d7de",
    "end": "0048d87f",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -73726,7 +73726,7 @@
   {
    "va": "0048d87f",
    "end": "0048d902",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73737,7 +73737,7 @@
   {
    "va": "0048d902",
    "end": "0048da19",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -73750,7 +73750,7 @@
   {
    "va": "0048da19",
    "end": "0048da1e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73761,7 +73761,7 @@
   {
    "va": "0048da1e",
    "end": "0048db7e",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73773,7 +73773,7 @@
   {
    "va": "0048db7e",
    "end": "0048dbd6",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -73786,7 +73786,7 @@
   {
    "va": "0048dbd6",
    "end": "0048dc31",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73798,7 +73798,7 @@
   {
    "va": "0048dc31",
    "end": "0048dcd2",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -73811,7 +73811,7 @@
   {
    "va": "0048dcd2",
    "end": "0048dd55",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73822,7 +73822,7 @@
   {
    "va": "0048dd55",
    "end": "0048de6c",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-jmp",
     "call",
@@ -73835,7 +73835,7 @@
   {
    "va": "0048de6c",
    "end": "0048de71",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73846,7 +73846,7 @@
   {
    "va": "0048de71",
    "end": "0048deb2",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73859,7 +73859,7 @@
   {
    "va": "0048deb2",
    "end": "0048df4b",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -73872,7 +73872,7 @@
   {
    "va": "0048df4b",
    "end": "0048df5d",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73884,7 +73884,7 @@
   {
    "va": "0048df5d",
    "end": "0048dfcc",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73896,7 +73896,7 @@
   {
    "va": "0048dfcc",
    "end": "0048dff6",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73908,7 +73908,7 @@
   {
    "va": "0048dff6",
    "end": "0048e0c7",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "call",
@@ -73921,7 +73921,7 @@
   {
    "va": "0048e0c7",
    "end": "0048e0e4",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",
@@ -73933,7 +73933,7 @@
   {
    "va": "0048e0e4",
    "end": "0048e13c",
-   "kind": "asm-candidate",
+   "kind": "asm",
    "evidence": [
     "after-ret",
     "ghidra",

@@ -155,6 +155,33 @@ class Proof(unittest.TestCase):
             self.assertEqual(mod.asm_tables,[(1,3)])
             self.assertEqual(bytes(mod.segments[2].data),bytes([1,2,3]))
 
+    def test_masm611d(self):
+        tu = "src/asm/mve_decode.asm"
+        self.assertEqual(cc.default_profile(tu), "masm611d")
+        self.assertEqual(cc.default_profile("src/asm/mve_vga.asm"), "tasm32-50")
+        src = self.root / "probe.asm"
+        source = (".386\n.model flat\n.code\npublic Probe_\nProbe_:\nret\nalign 4\n"
+                  "cmp al, ah\nret\n.data\ntbl dd offset FLAT:Probe_\nend\n")
+        src.write_text(source)
+        mod, stamp = gate.compile_checked(src, tu, None)
+        self.assertEqual(stamp["assembler"]["sha256"], asm.ML_SHA256)
+        self.assertEqual(mod.publics, [("Probe_", 1, 0, False)])
+        self.assertEqual(bytes(mod.segments[1].data).hex(), "c32e8bc038e0c3")
+        self.assertEqual(len(mod.fixups), 1)
+        prof = cc.profile("masm611d")
+        with patch.object(asm, "run", side_effect=AssertionError):
+            with self.assertRaises(ValueError):
+                asm.checked(source.encode(), self.root, dict(prof, flags=["/c"]))
+            for body in ("align 8", "align 4,90h", "tbl2 db 90h", "dd offset FLAT:Probe_"):
+                with self.assertRaises(ValueError):
+                    asm.checked(source.replace("align 4", body).encode(), self.root, prof)
+            ent, base = cc.install("masm611d")
+            for key in ent["key_files"]:
+                bad = copy.deepcopy(ent)
+                bad["key_files"][key] = "0"*64
+                with patch.object(cc, "install", return_value=(bad, base)), self.assertRaises(ValueError):
+                    asm.checked(source.encode(), self.root, prof)
+
     def test_asm_proof(self):
         tu, va = "src/probe/vga.asm", 0x485e40
         self.assertEqual(gate.tu_path(tu), ROOT/tu)
@@ -242,9 +269,7 @@ class Proof(unittest.TestCase):
                          "optional scratch inventory review")
     def test_proposed_inventory(self):
         idx = xref.Index(True)
-        # A codec entry outside D28 stays held even after regenerating the proposal.
-        self.assertEqual(idx.funcs[0x487c2c]["kind"],"asm-candidate")
-        self.assertFalse(idx.funcs[0x487c2c]["eligible"])
+        self.assertEqual(idx.funcs[0x487c2c]["end"],"00487c5d")
         self.assertIn("emu387/386inite",idx.funcs[0x4793d8]["members"])
         self.assertEqual(idx.funcs[0x48d902]["end"],"0048da19")
         self.assertGreater(funcmap.validate(idx.img,idx.data)["runtime-library"],45000)
@@ -260,6 +285,15 @@ class Proof(unittest.TestCase):
         data = load_json(funcmap.SNAPSHOT)
         installed = {f["va"]:f["end"] for f in data["functions"] if f["kind"]=="asm" and f["eligible"]}
         self.assertEqual(installed,{va:r["end"] for va,r in reviews.items()})
+        self.assertEqual(installed["00487c2c"],"00487c5d")
+        for start, key in (("00488609", "range_conflicts"), ("00488754", "padding")):
+            row = dict(self.funcs[int(start,16)], kind="asm-candidate", eligible=False)
+            parts = [dict(s, kind="asm-candidate" if s["kind"]=="asm" else s["kind"])
+                     for s in data["spans"] if s.get("owner")==start]
+            with self.assertRaisesRegex(ValueError, "stale assembly review"):
+                funcmap.apply_asm_reviews([row],parts,{start:dict(reviews[start], **{key:[]})})
+            funcmap.apply_asm_reviews([row],parts,{start:reviews[start]})
+            self.assertTrue(all(s["kind"] in ("asm","padding") for s in parts))
         va = "00401010"
         f = dict(self.funcs[int(va,16)],kind="asm-candidate",eligible=False)
         s = dict(va=va,owner=va,end=f["end"],kind=f["kind"])

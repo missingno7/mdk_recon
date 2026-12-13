@@ -60,8 +60,11 @@ def section(t):
         f"{bar(game['STRICT'][1], game['total'][1])} |",
         f"| Assembly (reviewed) | {asm['STRICT'][1]:,} / {asm['total'][1]:,} | {asm['STRICT'][0]} / {asm['total'][0]} | "
         f"{bar(asm['STRICT'][1], asm['total'][1])} |",
-        f"| Assembly candidates (movie decoder) | {cand['STRICT'][1]:,} / {cand['total'][1]:,} | "
-        f"{cand['STRICT'][0]} / {cand['total'][0]} | {bar(cand['STRICT'][1], cand['total'][1])} |",
+    ]
+    if cand["total"][0]:
+        lines.append(f"| Assembly candidates | {cand['STRICT'][1]:,} / {cand['total'][1]:,} | "
+                     f"{cand['STRICT'][0]} / {cand['total'][0]} | {bar(cand['STRICT'][1], cand['total'][1])} |")
+    lines += [
         "",
         f"STRICT = every byte of the function equal to the original, relocations resolved. Of the STRICT game "
         f"functions, {game['closed'][0]} are closed (all dependencies proven) and {game['pending-binding'][0]} are "

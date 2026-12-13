@@ -23,7 +23,7 @@ def include_digest(directory):
 
 def install(name):
     ent = load_json(CONFIG / "toolchain.json")["installs"][name]
-    base = TOOLS_DIR / ent["dir"]
+    base = (ROOT if ent.get("project_local") else TOOLS_DIR) / ent["dir"]
     for rel, want in ent["key_files"].items():
         if sha256_file(base / rel) != want:
             raise ValueError(f"{name}: {rel} hash mismatch")
