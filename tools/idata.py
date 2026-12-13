@@ -335,7 +335,7 @@ def link_objects(inputs, w, work, ordered):
 # The diagnostic (incomplete) trace link's transfer address depends on the sizes of unrelated objects and moves
 # whenever an accepted source change alters them (D34a). The clean link's transfer, every first use, slot, hint
 # and target stay frozen.
-DIAGNOSTIC_ORDER_FIELDS = ("trace_transfer",)
+DIAGNOSTIC_ORDER_FIELDS = ("trace_transfer", "trace_undefined")  # D34a, D34b
 
 
 def reviewed_order(work):

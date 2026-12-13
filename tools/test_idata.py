@@ -53,9 +53,10 @@ class ImportSection(unittest.TestCase):
             dump_json(self.work / "order.json", dict(order, trace_transfer=order["trace_transfer"]+delta))
             self.assertTrue(idata.reviewed_order(self.work))
         live = dict(order, trace_transfer=order["trace_transfer"]+16)
-        for key in ("transfer", "trace_undefined"):  # the clean transfer and the trace census may not
-            dump_json(self.work / "order.json", dict(live, **{key:live[key]+1}))
-            self.assertFalse(idata.reviewed_order(self.work))
+        dump_json(self.work / "order.json", dict(live, trace_undefined=live["trace_undefined"]-1))
+        self.assertTrue(idata.reviewed_order(self.work))  # D34b: the trace census may move
+        dump_json(self.work / "order.json", dict(live, transfer=live["transfer"]+1))
+        self.assertFalse(idata.reviewed_order(self.work))  # the clean link transfer may not
         dump_json(self.work / "order.json", dict(live, resolution=live["resolution"][::-1]))
         self.assertFalse(idata.reviewed_order(self.work))
         dump_json(self.work / "order.json", dict(live, libraries=live["libraries"][::-1]))
