@@ -1,0 +1,18 @@
+--- a/src/main/optdispl.c
++++ b/src/main/optdispl.c
+@@ -29,11 +29,11 @@
+ /* UNRESOLVED: byte mismatch at +24 */
+ void draw_color_test(void)
+ {
+-    int band, i, x, first, y = 200;
+-    for (band = 0; band < 4; ++band, y += 32) {
++    int i, band, first, x, y = 200;
++    for (band = 0; band < 4; y += 32, ++band) {
++        x = 60;
+         first = 64 + band * 48;
+-        x = 60;
+-        for (i = 0; i < 48; ++i, x += 10) {
++        for (i = 0; i < 48; x += 10, ++i) {
+             fill_box(first + i, x, y, x + 9, y + 31);
+         }
+     }
