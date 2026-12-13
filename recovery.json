@@ -5474,6 +5474,11 @@
      "size": 68,
      "local": true
     },
+    "set_projection_": {
+     "va": "0046db50",
+     "size": 80,
+     "local": false
+    },
     "matmult_": {
      "va": "0046dba0",
      "size": 308,
@@ -5507,6 +5512,11 @@
     "make_rform_deg_xy_": {
      "va": "0046e170",
      "size": 120,
+     "local": false
+    },
+    "xform_pt3D2D_": {
+     "va": "0046e2e0",
+     "size": 44,
      "local": false
     }
    },
@@ -5545,6 +5555,20 @@
       "0046e273"
      ],
      "sha256": "b62387c5744055d6012b990566bb670a1eb9b95cfafd5aeeb71d4fd093a8fed3"
+    },
+    "_DATA": {
+     "va": "004921f4",
+     "size": 4,
+     "section": "DGROUP",
+     "sites": [
+      "0046db6f",
+      "0046db95",
+      "0046e302"
+     ],
+     "excluded": [
+      "0046e2ca"
+     ],
+     "sha256": "a6825e38ba0a7bf4f9fa1ed9b0e24816f1c78d3edaf5e8f3071b9168c7e4aed2"
     }
    },
    "data_map": {
@@ -5896,10 +5920,15 @@
      "va": "004777f4",
      "size": 124,
      "local": false
+    },
+    "play_end_movie_": {
+     "va": "00477870",
+     "size": 311,
+     "local": false
     }
    },
    "peers": {
-    "play_end_movie_": "00477870"
+    "_show_movie_frame": "00477088"
    },
    "data_version": 1,
    "data": {

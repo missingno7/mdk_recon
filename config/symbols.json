@@ -629,18 +629,32 @@
   "CHUNK_Process": {
    "va": "004061d8",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/chunks.c CHUNK_Setup_ field 004055fc, addend 00000000",
-   "provenance": "promote / src/main/chunks.c",
+   "status": "confirmed",
+   "evidence": "Callee 004061e6..ff multiplies chunk transforms +14h and +44h, integrates +18ah velocity by frame ticks at 00406217..30, calls chunk arena transition and debris destruction at 0040626b/28f.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/chunks.c",
    "previous": {
     "va": "004061d8",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM CHUNK_Process via research/crosswalk/ | calls CHUNK_DestroyDebris, CHUNK_CheckMoveAndChangeArenas, make_explosion, FAN_Check | called by CHUNK_ProcessSmokeDropper | takes address of CHUNK_DrawDebris | address taken by CHUNK_Setup, CHUNK_CreateTriangle, CHUNK_SetupDebris, CHUNK_SetupTempDebris, CHUNK_CreateSmoke, CHUNK_CreateSlime et al. | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/chunks.c CHUNK_Setup_ field 004055fc, addend 00000000",
+    "provenance": "promote / src/main/chunks.c",
+    "aliases": [],
+    "tu": "src/main/chunks.c",
+    "previous": {
+     "va": "004061d8",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM CHUNK_Process via research/crosswalk/ | calls CHUNK_DestroyDebris, CHUNK_CheckMoveAndChangeArenas, make_explosion, FAN_Check | called by CHUNK_ProcessSmokeDropper | takes address of CHUNK_DrawDebris | address taken by CHUNK_Setup, CHUNK_CreateTriangle, CHUNK_SetupDebris, CHUNK_SetupTempDebris, CHUNK_CreateSmoke, CHUNK_CreateSlime et al. | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "witness": {
+     "public": "CHUNK_Setup_",
+     "site": 4216316,
+     "target": 4219352
+    }
    },
    "witness": {
     "public": "CHUNK_Setup_",
@@ -8442,18 +8456,32 @@
   "brightness": {
    "va": "00574242",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optdispl.c cycle_brightness_ field 00425acc, addend 00000000",
-   "provenance": "promote / src/main/optdispl.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004916f1. HIGHLOW name points to 'Brightness', HIGHLOW value slot at 004916f6 points directly to 00574242.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optdispl.c",
    "previous": {
     "va": "00574242",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916f1)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optdispl.c cycle_brightness_ field 00425acc, addend 00000000",
+    "provenance": "promote / src/main/optdispl.c",
+    "aliases": [],
+    "tu": "src/main/optdispl.c",
+    "previous": {
+     "va": "00574242",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916f1)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "cycle_brightness_",
+     "site": 4348620,
+     "target": 5718594
+    }
    },
    "witness": {
     "public": "cycle_brightness_",
@@ -8963,18 +8991,32 @@
   "cddata": {
    "va": "00573fb4",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkfopen.c DataPath_ field 00423807, addend 00000000",
-   "provenance": "promote / src/main/mdkfopen.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004913d0. HIGHLOW name points to 'cddata', HIGHLOW value slot at 004913d5 points directly to 00573fb4.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/mdkfopen.c",
    "previous": {
     "va": "00573fb4",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d0)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkfopen.c DataPath_ field 00423807, addend 00000000",
+    "provenance": "promote / src/main/mdkfopen.c",
+    "aliases": [],
+    "tu": "src/main/mdkfopen.c",
+    "previous": {
+     "va": "00573fb4",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d0)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "DataPath_",
+     "site": 4339719,
+     "target": 5717940
+    }
    },
    "witness": {
     "public": "DataPath_",
@@ -9773,28 +9815,44 @@
   "command_table": {
    "va": "00574b2c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/savegame.c storeAlien_ field 0042f05c, addend 00000000",
-   "provenance": "promote / src/main/savegame.c",
+   "status": "confirmed",
+   "evidence": "TLEVEL.CMI 00494428 load output 0041b1fe..213, used as base for relative and absolute conversion of alien +ec at 0042f05a..66 and 0042f855..61.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [
     "g_cmi"
    ],
    "previous": {
     "va": "00574b2c",
     "kind": "data",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM command_table via research/crosswalk/ | 0041b1fe address, 0041b66c loaded pointer, common cmdtab family | shared users 7 (of 7 PS and 8 PC mapped) traversal_load, setup_alien_defaults, arena_aliens, cmdtab_get_arena_info, cmdtab_get_arena_control, tcmd_alien",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/savegame.c storeAlien_ field 0042f05c, addend 00000000",
+    "provenance": "promote / src/main/savegame.c",
     "aliases": [
      "g_cmi"
     ],
     "previous": {
      "va": "00574b2c",
      "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:32)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM command_table via research/crosswalk/ | 0041b1fe address, 0041b66c loaded pointer, common cmdtab family | shared users 7 (of 7 PS and 8 PC mapped) traversal_load, setup_alien_defaults, arena_aliens, cmdtab_get_arena_info, cmdtab_get_arena_control, tcmd_alien",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "g_cmi"
+     ],
+     "previous": {
+      "va": "00574b2c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:32)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/savegame.c",
+    "witness": {
+     "public": "storeAlien_",
+     "site": 4386908,
+     "target": 5720876
     }
    },
    "tu": "src/main/savegame.c",
@@ -11631,18 +11689,32 @@
   "debug_enabled": {
    "va": "005742f8",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkfopen.c OpenScratch_ field 00423c02, addend 00000000",
-   "provenance": "promote / src/main/mdkfopen.c",
+   "status": "confirmed",
+   "evidence": "Option uoy 00492fdc matched at 00402654 sets flag 0040265d. Independent startup write 00402842, debug_error guard 0040a2d7 and arena checks 00418dc2/de.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/mdkfopen.c",
    "previous": {
     "va": "005742f8",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/scripts/notes_part1.md:65)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkfopen.c OpenScratch_ field 00423c02, addend 00000000",
+    "provenance": "promote / src/main/mdkfopen.c",
+    "aliases": [],
+    "tu": "src/main/mdkfopen.c",
+    "previous": {
+     "va": "005742f8",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/scripts/notes_part1.md:65)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "OpenScratch_",
+     "site": 4340738,
+     "target": 5718776
+    }
    },
    "witness": {
     "public": "OpenScratch_",
@@ -11921,14 +11993,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00492308",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/d3d/optd3d.c",
-   "provenance": "promote / src/d3d/optd3d.c",
-   "evidence": "src/d3d/optd3d.c update_d3d_options_ field 004762c7, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "src/d3d/d3d_init.c full 24 byte _DATA at 004922f8 unique in locked DGROUP, replayed HIGHLOW sites and OMF public _device_caps +10h. Digest 7c9e96d7f96db7143491a320ef145620d67086aad42bd35a766d83a7b2d0c17f.",
    "witness": {
     "public": "update_d3d_options_",
     "site": 4678343,
     "target": 4793096
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00492308",
+    "status": "hypothesis",
+    "tu": "src/d3d/optd3d.c",
+    "provenance": "promote / src/d3d/optd3d.c",
+    "evidence": "src/d3d/optd3d.c update_d3d_options_ field 004762c7, addend 00000000",
+    "witness": {
+     "public": "update_d3d_options_",
+     "site": 4678343,
+     "target": 4793096
+    }
    }
   },
   "di_keyboard": {
@@ -12027,6 +12113,20 @@
     "public": "init_direct_draw_palette_",
     "site": 4653702,
     "target": 4793124
+   }
+  },
+  "direct_sound": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00492294",
+   "status": "hypothesis",
+   "tu": "src/main/finish.c",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "src/main/finish.c play_end_movie_ field 004778f8, addend 00000000",
+   "witness": {
+    "public": "play_end_movie_",
+    "site": 4684024,
+    "target": 4792980
    }
   },
   "display_d3d_error": {
@@ -12787,14 +12887,28 @@
    "aliases": [],
    "kind": "func",
    "va": "00415bd8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optjoy.c",
-   "provenance": "promote / src/main/optjoy.c",
-   "evidence": "src/main/optjoy.c joy_label_ field 00428214, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "Callee locks frame 00415c05, iterates NUL-terminated ECX argument through 00574420 glyph offsets 00415c15..37, unlocks 00415c3c and optionally highlights at 00415cb0.",
    "witness": {
     "public": "joy_label_",
     "site": 4358676,
     "target": 4283352
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00415bd8",
+    "status": "hypothesis",
+    "tu": "src/main/optjoy.c",
+    "provenance": "promote / src/main/optjoy.c",
+    "evidence": "src/main/optjoy.c joy_label_ field 00428214, addend 00000000",
+    "witness": {
+     "public": "joy_label_",
+     "site": 4358676,
+     "target": 4283352
+    }
    }
   },
   "draw_time": {
@@ -13080,28 +13194,44 @@
   "enemies": {
    "va": "00520a84",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c stats_finit_ field 00431ef2, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "Two 2a80h clears at 0041003e..4a and 00433b9a..a6, stride 88h resource destinations 00520b0c/00520b94/00520c1c, indexed base added before alloc_enemy 004103ab..b1.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [
     "model_table"
    ],
    "previous": {
     "va": "00520a84",
     "kind": "data",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM enemies via research/crosswalk/ | 0041b5b5..0041b5d6 clears 0x2a80 = 80 x 136, PS 80 x 140 | shared users 22 (of 22 PS and 24 PC mapped) traversal_load, traverse_free_all_aliens, draw_sniper_bullets, animate_alien, setup_alien_draw, arena_aliens",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c stats_finit_ field 00431ef2, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
     "aliases": [
      "model_table"
     ],
     "previous": {
      "va": "00520a84",
      "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1145)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM enemies via research/crosswalk/ | 0041b5b5..0041b5d6 clears 0x2a80 = 80 x 136, PS 80 x 140 | shared users 22 (of 22 PS and 24 PC mapped) traversal_load, traverse_free_all_aliens, draw_sniper_bullets, animate_alien, setup_alien_draw, arena_aliens",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "model_table"
+     ],
+     "previous": {
+      "va": "00520a84",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1145)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/stats.c",
+    "witness": {
+     "public": "stats_finit_",
+     "site": 4398834,
+     "target": 5376644
     }
    },
    "tu": "src/main/stats.c",
@@ -13529,14 +13659,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005208a4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/fall_3d.c",
-   "provenance": "promote / src/main/fall_3d.c",
-   "evidence": "src/main/fall_3d.c FALL3D_StartWind_ field 0040ff7d, addend 000001b0",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "Freefall init 0041002d..39 clears 1e0h bytes ending at enemies, base reused 00410504. Distinct from adjacent stream cleared at 00433b89..95.",
    "witness": {
     "public": "FALL3D_StartWind_",
     "site": 4259709,
     "target": 5376596
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005208a4",
+    "status": "hypothesis",
+    "tu": "src/main/fall_3d.c",
+    "provenance": "promote / src/main/fall_3d.c",
+    "evidence": "src/main/fall_3d.c FALL3D_StartWind_ field 0040ff7d, addend 000001b0",
+    "witness": {
+     "public": "FALL3D_StartWind_",
+     "site": 4259709,
+     "target": 5376596
+    }
    }
   },
   "fall_control": {
@@ -14661,18 +14805,32 @@
   "forcepcorrect": {
    "va": "00574246",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425ce1, addend 00000000",
-   "provenance": "promote / src/main/optdispl.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004916fa. HIGHLOW name points to 'ForcePCorrect', HIGHLOW value slot at 004916ff points directly to 00574246.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optdispl.c",
    "previous": {
     "va": "00574246",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2520 | docs/gameplay.md:2668)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425ce1, addend 00000000",
+    "provenance": "promote / src/main/optdispl.c",
+    "aliases": [],
+    "tu": "src/main/optdispl.c",
+    "previous": {
+     "va": "00574246",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2520 | docs/gameplay.md:2668)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "display_menu_",
+     "site": 4349153,
+     "target": 5718598
+    }
    },
    "witness": {
     "public": "display_menu_",
@@ -15242,18 +15400,32 @@
   "g_frame_dt": {
    "va": "00491e24",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/fan.c conveyor_push_ field 00413cc3, addend 00000000",
-   "provenance": "promote / src/main/fan.c",
+   "status": "confirmed",
+   "evidence": "Field alias +16 bytes in g_timing at 00491e14, second 24-byte FrameTimer in unique timer.c _DATA 00491dfc. mdktime.h offsets and timer_compute integer ticks, smoothed ticks and seconds stores. No distinct storage inferred.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/fan.c",
    "previous": {
     "va": "00491e24",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:85)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/fan.c conveyor_push_ field 00413cc3, addend 00000000",
+    "provenance": "promote / src/main/fan.c",
+    "aliases": [],
+    "tu": "src/main/fan.c",
+    "previous": {
+     "va": "00491e24",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:85)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "conveyor_push_",
+     "site": 4275395,
+     "target": 4791844
+    }
    },
    "witness": {
     "public": "conveyor_push_",
@@ -15264,18 +15436,32 @@
   "g_frame_dt_ticks": {
    "va": "00491e20",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_bull.c bomb_follow_path_ field 004634cf, addend 00000000",
-   "provenance": "promote / src/main/tr_bull.c",
+   "status": "confirmed",
+   "evidence": "Field alias +12 bytes in g_timing at 00491e14, second 24-byte FrameTimer in unique timer.c _DATA 00491dfc. mdktime.h offsets and timer_compute integer ticks, smoothed ticks and seconds stores. No distinct storage inferred.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/tr_bull.c",
    "previous": {
     "va": "00491e20",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:84)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/tr_bull.c bomb_follow_path_ field 004634cf, addend 00000000",
+    "provenance": "promote / src/main/tr_bull.c",
+    "aliases": [],
+    "tu": "src/main/tr_bull.c",
+    "previous": {
+     "va": "00491e20",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:84)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "bomb_follow_path_",
+     "site": 4601039,
+     "target": 4791840
+    }
    },
    "witness": {
     "public": "bomb_follow_path_",
@@ -15286,18 +15472,32 @@
   "g_frame_ticks": {
    "va": "00491e18",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/chunks.c CHUNK_ProcessSmokeDropper_ field 0040600f, addend 00000000",
-   "provenance": "promote / src/main/chunks.c",
+   "status": "confirmed",
+   "evidence": "Field alias +4 bytes in g_timing at 00491e14, second 24-byte FrameTimer in unique timer.c _DATA 00491dfc. mdktime.h offsets and timer_compute integer ticks, smoothed ticks and seconds stores. No distinct storage inferred.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/chunks.c",
    "previous": {
     "va": "00491e18",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:83)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/chunks.c CHUNK_ProcessSmokeDropper_ field 0040600f, addend 00000000",
+    "provenance": "promote / src/main/chunks.c",
+    "aliases": [],
+    "tu": "src/main/chunks.c",
+    "previous": {
+     "va": "00491e18",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:83)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "CHUNK_ProcessSmokeDropper_",
+     "site": 4218895,
+     "target": 4791832
+    }
    },
    "witness": {
     "public": "CHUNK_ProcessSmokeDropper_",
@@ -15430,18 +15630,32 @@
   "g_timing": {
    "va": "00491e14",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/3d_sound.c SOUND_ProcessSound_ field 00403574, addend 0000000c",
-   "provenance": "promote / src/main/3d_sound.c",
+   "status": "confirmed",
+   "evidence": "src/main/timer.c full 68 byte _DATA at 00491dfc unique in locked DGROUP, replayed HIGHLOW sites and OMF public _g_timing +18h. Digest 888517c752d7b8d0ebbca7d193d4df418f5dc0bf6af48f1443a3d1c524546275.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/3d_sound.c",
    "previous": {
     "va": "00491e14",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:82)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/3d_sound.c SOUND_ProcessSound_ field 00403574, addend 0000000c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "aliases": [],
+    "tu": "src/main/3d_sound.c",
+    "previous": {
+     "va": "00491e14",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:82)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "SOUND_ProcessSound_",
+     "site": 4207988,
+     "target": 4791840
+    }
    },
    "witness": {
     "public": "SOUND_ProcessSound_",
@@ -16264,18 +16478,32 @@
   "hddata": {
    "va": "00574034",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkfopen.c DataPath_ field 00423797, addend 00000000",
-   "provenance": "promote / src/main/mdkfopen.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004913d9. HIGHLOW name points to 'hddata', HIGHLOW value slot at 004913de points directly to 00574034.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/mdkfopen.c",
    "previous": {
     "va": "00574034",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d9)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkfopen.c DataPath_ field 00423797, addend 00000000",
+    "provenance": "promote / src/main/mdkfopen.c",
+    "aliases": [],
+    "tu": "src/main/mdkfopen.c",
+    "previous": {
+     "va": "00574034",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913d9)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "DataPath_",
+     "site": 4339607,
+     "target": 5718068
+    }
    },
    "witness": {
     "public": "DataPath_",
@@ -16286,18 +16514,32 @@
   "hduse": {
    "va": "005740b4",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkfopen.c DataPath_ field 0042378f, addend 00000000",
-   "provenance": "promote / src/main/mdkfopen.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004913e2. HIGHLOW name points to 'hduse', HIGHLOW value slot at 004913e7 points directly to 005740b4.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/mdkfopen.c",
    "previous": {
     "va": "005740b4",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913e2)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkfopen.c DataPath_ field 0042378f, addend 00000000",
+    "provenance": "promote / src/main/mdkfopen.c",
+    "aliases": [],
+    "tu": "src/main/mdkfopen.c",
+    "previous": {
+     "va": "005740b4",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004913e2)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "DataPath_",
+     "site": 4339599,
+     "target": 5718196
+    }
    },
    "witness": {
     "public": "DataPath_",
@@ -17538,18 +17780,32 @@
   "joyon": {
    "va": "005740d4",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optjoy.c open_joystick_ field 00428488, addend 00000000",
-   "provenance": "promote / src/main/optjoy.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 0049142a. HIGHLOW name points to 'JoyOn', HIGHLOW value slot at 0049142f points directly to 005740d4.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optjoy.c",
    "previous": {
     "va": "005740d4",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049142a)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optjoy.c open_joystick_ field 00428488, addend 00000000",
+    "provenance": "promote / src/main/optjoy.c",
+    "aliases": [],
+    "tu": "src/main/optjoy.c",
+    "previous": {
+     "va": "005740d4",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049142a)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "open_joystick_",
+     "site": 4359304,
+     "target": 5718228
+    }
    },
    "witness": {
     "public": "open_joystick_",
@@ -17583,18 +17839,32 @@
   "joytype": {
    "va": "005740fc",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/control.c input_read_axes_ field 00408c16, addend 00000000",
-   "provenance": "promote / src/main/control.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 00491484. HIGHLOW name points to 'JoyType', HIGHLOW value slot at 00491489 points directly to 005740fc.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/control.c",
    "previous": {
     "va": "005740fc",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491484)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/control.c input_read_axes_ field 00408c16, addend 00000000",
+    "provenance": "promote / src/main/control.c",
+    "aliases": [],
+    "tu": "src/main/control.c",
+    "previous": {
+     "va": "005740fc",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491484)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "input_read_axes_",
+     "site": 4230166,
+     "target": 5718268
+    }
    },
    "witness": {
     "public": "input_read_axes_",
@@ -17605,18 +17875,32 @@
   "joywaxesmap": {
    "va": "00574100",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/control.c input_read_axes_ field 00408bda, addend 00000000",
-   "provenance": "promote / src/main/control.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 0049148d. HIGHLOW name points to 'JoyWAxesMap', HIGHLOW value slot at 00491492 points directly to 00574100.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/control.c",
    "previous": {
     "va": "00574100",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049148d)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/control.c input_read_axes_ field 00408bda, addend 00000000",
+    "provenance": "promote / src/main/control.c",
+    "aliases": [],
+    "tu": "src/main/control.c",
+    "previous": {
+     "va": "00574100",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049148d)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "input_read_axes_",
+     "site": 4230106,
+     "target": 5718272
+    }
    },
    "witness": {
     "public": "input_read_axes_",
@@ -17635,18 +17919,32 @@
   "joywbuttmapa": {
    "va": "00574118",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optjoy.c toggle_joy_button_ field 004285e9, addend 00000000",
-   "provenance": "promote / src/main/optjoy.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004914b1. HIGHLOW name points to 'JoyWButtMapA', HIGHLOW value slot at 004914b6 points directly to 00574118.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optjoy.c",
    "previous": {
     "va": "00574118",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914b1)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optjoy.c toggle_joy_button_ field 004285e9, addend 00000000",
+    "provenance": "promote / src/main/optjoy.c",
+    "aliases": [],
+    "tu": "src/main/optjoy.c",
+    "previous": {
+     "va": "00574118",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004914b1)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "toggle_joy_button_",
+     "site": 4359657,
+     "target": 5718296
+    }
    },
    "witness": {
     "public": "toggle_joy_button_",
@@ -17784,14 +18082,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004921f8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/keys.c",
-   "provenance": "promote / src/main/keys.c",
-   "evidence": "src/main/keys.c clear_key_bits_ field 0042190b, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "src/share/winkeys.c full 4 byte _DATA at 004921f8 unique in locked DGROUP, replayed HIGHLOW sites and OMF public _key_bits +0h. Digest 6b256876bf4168a136aa210e61b61804eeb2ffb05d57d61bbbd0bab44558440f.",
    "witness": {
     "public": "clear_key_bits_",
     "site": 4331787,
     "target": 4792824
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004921f8",
+    "status": "hypothesis",
+    "tu": "src/main/keys.c",
+    "provenance": "promote / src/main/keys.c",
+    "evidence": "src/main/keys.c clear_key_bits_ field 0042190b, addend 00000000",
+    "witness": {
+     "public": "clear_key_bits_",
+     "site": 4331787,
+     "target": 4792824
+    }
    }
   },
   "key_character": {
@@ -17960,18 +18272,32 @@
   "keyleft": {
    "va": "005741c2",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/keys.c update_keys_ field 0042244a, addend 0000006c",
-   "provenance": "promote / src/main/keys.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 0049163d. HIGHLOW name points to 'KeyLeft', HIGHLOW value slot at 00491642 points directly to 005741c2.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/keys.c",
    "previous": {
     "va": "005741c2",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049163d)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/keys.c update_keys_ field 0042244a, addend 0000006c",
+    "provenance": "promote / src/main/keys.c",
+    "aliases": [],
+    "tu": "src/main/keys.c",
+    "previous": {
+     "va": "005741c2",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049163d)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "update_keys_",
+     "site": 4334666,
+     "target": 5718574
+    }
    },
    "witness": {
     "public": "update_keys_",
@@ -19068,14 +19394,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00501474",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/memblock.c",
-   "provenance": "promote / src/main/memblock.c",
-   "evidence": "src/main/memblock.c ResetLevel_ field 004251a0, addend 0000000c",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "Startup 0040279a..9f clears 30h bytes, option atoi 004026bb stores first field, 004250b6..ef shifts KiB by ten, allocates and writes base, end and cursors at +4..14h.",
    "witness": {
     "public": "ResetLevel_",
     "site": 4346272,
     "target": 5248128
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00501474",
+    "status": "hypothesis",
+    "tu": "src/main/memblock.c",
+    "provenance": "promote / src/main/memblock.c",
+    "evidence": "src/main/memblock.c ResetLevel_ field 004251a0, addend 0000000c",
+    "witness": {
+     "public": "ResetLevel_",
+     "site": 4346272,
+     "target": 5248128
+    }
    }
   },
   "memcpy": {
@@ -19563,18 +19903,32 @@
   "mouseon": {
    "va": "00574236",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/control.c input_read_axes_ field 0040856a, addend 00000000",
-   "provenance": "promote / src/main/control.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 0049162b. HIGHLOW name points to 'MouseOn', HIGHLOW value slot at 00491630 points directly to 00574236.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/control.c",
    "previous": {
     "va": "00574236",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049162b)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/control.c input_read_axes_ field 0040856a, addend 00000000",
+    "provenance": "promote / src/main/control.c",
+    "aliases": [],
+    "tu": "src/main/control.c",
+    "previous": {
+     "va": "00574236",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x0049162b)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "input_read_axes_",
+     "site": 4228458,
+     "target": 5718582
+    }
    },
    "witness": {
     "public": "input_read_axes_",
@@ -19585,18 +19939,32 @@
   "mousewaxesmap": {
    "va": "005741a2",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/control.c input_read_axes_ field 00408572, addend 00000000",
-   "provenance": "promote / src/main/control.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 00491589. HIGHLOW name points to 'MouseWAxesMap', HIGHLOW value slot at 0049158e points directly to 005741a2.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/control.c",
    "previous": {
     "va": "005741a2",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491589)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/control.c input_read_axes_ field 00408572, addend 00000000",
+    "provenance": "promote / src/main/control.c",
+    "aliases": [],
+    "tu": "src/main/control.c",
+    "previous": {
+     "va": "005741a2",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491589)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "input_read_axes_",
+     "site": 4228466,
+     "target": 5718434
+    }
    },
    "witness": {
     "public": "input_read_axes_",
@@ -19615,18 +19983,32 @@
   "mousewbuttmapa": {
    "va": "00574182",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optmouse.c toggle_mouse_button_ field 0042a1f9, addend 00000000",
-   "provenance": "promote / src/main/optmouse.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004915ad. HIGHLOW name points to 'MouseWButtMapA', HIGHLOW value slot at 004915b2 points directly to 00574182.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optmouse.c",
    "previous": {
     "va": "00574182",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915ad)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optmouse.c toggle_mouse_button_ field 0042a1f9, addend 00000000",
+    "provenance": "promote / src/main/optmouse.c",
+    "aliases": [],
+    "tu": "src/main/optmouse.c",
+    "previous": {
+     "va": "00574182",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915ad)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "toggle_mouse_button_",
+     "site": 4366841,
+     "target": 5718402
+    }
    },
    "witness": {
     "public": "toggle_mouse_button_",
@@ -19661,18 +20043,32 @@
   "mousewxscale": {
    "va": "005741aa",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optmouse.c test_mouse_ field 00429d87, addend 00000000",
-   "provenance": "promote / src/main/optmouse.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004915f5. HIGHLOW name points to 'MouseWXScale', HIGHLOW value slot at 004915fa points directly to 005741aa.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optmouse.c",
    "previous": {
     "va": "005741aa",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915f5)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optmouse.c test_mouse_ field 00429d87, addend 00000000",
+    "provenance": "promote / src/main/optmouse.c",
+    "aliases": [],
+    "tu": "src/main/optmouse.c",
+    "previous": {
+     "va": "005741aa",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004915f5)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "test_mouse_",
+     "site": 4365703,
+     "target": 5718442
+    }
    },
    "witness": {
     "public": "test_mouse_",
@@ -19699,18 +20095,32 @@
   "mouseyreversed": {
    "va": "0057423a",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_damp.c DAMP_SniperControls_ field 0046752d, addend 00000000",
-   "provenance": "promote / src/main/tr_damp.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 00491634. HIGHLOW name points to 'MouseYReversed', HIGHLOW value slot at 00491639 points directly to 0057423a.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/tr_damp.c",
    "previous": {
     "va": "0057423a",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491634)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/tr_damp.c DAMP_SniperControls_ field 0046752d, addend 00000000",
+    "provenance": "promote / src/main/tr_damp.c",
+    "aliases": [],
+    "tu": "src/main/tr_damp.c",
+    "previous": {
+     "va": "0057423a",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491634)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "DAMP_SniperControls_",
+     "site": 4617517,
+     "target": 5718586
+    }
    },
    "witness": {
     "public": "DAMP_SniperControls_",
@@ -21473,14 +21883,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0059a8c4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/asm/mve_decode.asm",
-   "provenance": "promote / src/asm/mve_decode.asm",
-   "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487d29, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "Video setup 00486fa9..b8 converts block width to pixels by shl 3, 004870c3 doubles for high colour, 004870d1..e8 derives eight and seven line strides. Context save/load 00487934/00487877.",
    "witness": {
     "public": "mve_487cab_",
     "site": 4750633,
     "target": 5875908
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0059a8c4",
+    "status": "hypothesis",
+    "tu": "src/asm/mve_decode.asm",
+    "provenance": "promote / src/asm/mve_decode.asm",
+    "evidence": "src/asm/mve_decode.asm mve_487cab_ field 00487d29, addend 00000000",
+    "witness": {
+     "public": "mve_487cab_",
+     "site": 4750633,
+     "target": 5875908
+    }
    }
   },
   "movie_write_audio": {
@@ -23837,15 +24261,24 @@
    "aliases": [],
    "kind": "func",
    "va": "00477870",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/finish.c",
    "provenance": "promote / src/main/finish.c",
-   "evidence": "reviewed same-object placement, src/main/finish.c update_finish_ at 004772a1",
-   "witness": {
-    "public": "update_finish_",
-    "site": 4682401,
-    "target": 4683888,
-    "same_object": true
+   "evidence": "src/main/finish.c play_end_movie_ full extent 311",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00477870",
+    "status": "hypothesis",
+    "tu": "src/main/finish.c",
+    "provenance": "promote / src/main/finish.c",
+    "evidence": "reviewed same-object placement, src/main/finish.c update_finish_ at 004772a1",
+    "witness": {
+     "public": "update_finish_",
+     "site": 4682401,
+     "target": 4683888,
+     "same_object": true
+    }
    }
   },
   "play_finish": {
@@ -24377,6 +24810,14 @@
    "provenance": "promote / src/share/xform3d.c",
    "evidence": "src/share/xform3d.c project_right_ full extent 68"
   },
+  "projection": {
+   "kind": "data",
+   "va": "004921f4",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "Only DGROUP HIGHLOW to matched project_divide 0046da10 is 004921f4. Selector 0046db54..93 writes five matched projection entries there. Indirect calls 0046e2d2 and 0046e300."
+  },
   "prompt_for_cd": {
    "aliases": [],
    "kind": "func",
@@ -24545,14 +24986,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004919f8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/savegame.c",
-   "provenance": "promote / src/main/savegame.c",
-   "evidence": "src/main/savegame.c previewSave_ field 00430ae8, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "004303d3 conditional early return bypasses SAVE CORRUPT message 00495fd8, second guard 00430420. Preview brackets load at 00430ae6..af9.",
    "witness": {
     "public": "previewSave_",
     "site": 4393704,
     "target": 4790776
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004919f8",
+    "status": "hypothesis",
+    "tu": "src/main/savegame.c",
+    "provenance": "promote / src/main/savegame.c",
+    "evidence": "src/main/savegame.c previewSave_ field 00430ae8, addend 00000000",
+    "witness": {
+     "public": "previewSave_",
+     "site": 4393704,
+     "target": 4790776
+    }
    }
   },
   "quit_game": {
@@ -25057,14 +25512,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00492304",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/readcfg.c",
-   "provenance": "promote / src/main/readcfg.c",
-   "evidence": "src/main/readcfg.c write_config_ field 0042ea01, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "src/d3d/d3d_init.c full 24 byte _DATA at 004922f8 unique in locked DGROUP, replayed HIGHLOW sites and OMF public _renderer_options +ch. Digest 7c9e96d7f96db7143491a320ef145620d67086aad42bd35a766d83a7b2d0c17f.",
    "witness": {
     "public": "write_config_",
     "site": 4385281,
     "target": 4793092
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00492304",
+    "status": "hypothesis",
+    "tu": "src/main/readcfg.c",
+    "provenance": "promote / src/main/readcfg.c",
+    "evidence": "src/main/readcfg.c write_config_ field 0042ea01, addend 00000000",
+    "witness": {
+     "public": "write_config_",
+     "site": 4385281,
+     "target": 4793092
+    }
    }
   },
   "repeat_at": {
@@ -25617,20 +26086,36 @@
   "rmstepmovie": {
    "va": "004861b0",
    "kind": "func",
-   "status": "label",
-   "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
-   "provenance": "D31 integration, retained reconstructed movie01 label",
+   "status": "hypothesis",
+   "evidence": "src/main/finish.c play_end_movie_ field 00477939, addend 00000000",
+   "provenance": "promote / src/main/finish.c",
    "aliases": [],
    "previous": {
     "va": "004861b0",
     "kind": "func",
     "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)",
-    "provenance": "research/labels",
-    "aliases": []
+    "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
+    "provenance": "D31 integration, retained reconstructed movie01 label",
+    "aliases": [],
+    "previous": {
+     "va": "004861b0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "external": "_rmstepmovie",
+    "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870"
    },
    "external": "_rmstepmovie",
-   "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870"
+   "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870",
+   "tu": "src/main/finish.c",
+   "witness": {
+    "public": "play_end_movie_",
+    "site": 4684089,
+    "target": 4743600
+   }
   },
   "rndint": {
    "va": "00402b24",
@@ -25824,14 +26309,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00491b30",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/savegame.c",
-   "provenance": "promote / src/main/savegame.c",
-   "evidence": "src/main/savegame.c putByte_ field 0042ecf1, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "0042ef21 fopen result stored at 0042ef26, loaded at 0042f011, fclose 0042f026 then zeroed at 0042f02b.",
    "witness": {
     "public": "putByte_",
     "site": 4386033,
     "target": 4791088
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491b30",
+    "status": "hypothesis",
+    "tu": "src/main/savegame.c",
+    "provenance": "promote / src/main/savegame.c",
+    "evidence": "src/main/savegame.c putByte_ field 0042ecf1, addend 00000000",
+    "witness": {
+     "public": "putByte_",
+     "site": 4386033,
+     "target": 4791088
+    }
    }
   },
   "saveGame": {
@@ -26244,14 +26743,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004922fc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/d3d/d3d_device.c",
-   "provenance": "promote / src/d3d/d3d_device.c",
-   "evidence": "src/d3d/d3d_device.c create_device_ field 00472942, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "src/d3d/d3d_init.c full 24 byte _DATA at 004922f8 unique in locked DGROUP, replayed HIGHLOW sites and OMF public _selected_device +4h. Digest 7c9e96d7f96db7143491a320ef145620d67086aad42bd35a766d83a7b2d0c17f.",
    "witness": {
     "public": "create_device_",
     "site": 4663618,
     "target": 4793084
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004922fc",
+    "status": "hypothesis",
+    "tu": "src/d3d/d3d_device.c",
+    "provenance": "promote / src/d3d/d3d_device.c",
+    "evidence": "src/d3d/d3d_device.c create_device_ field 00472942, addend 00000000",
+    "witness": {
+     "public": "create_device_",
+     "site": 4663618,
+     "target": 4793084
+    }
    }
   },
   "selection": {
@@ -26384,23 +26897,32 @@
   "set_projection": {
    "va": "0046db50",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/muse5.c muse_action_ field 00478773, addend 00000000",
-   "provenance": "promote / src/main/muse5.c",
+   "status": "matched",
+   "evidence": "src/share/xform3d.c set_projection_ full extent 80",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [],
-   "tu": "src/main/muse5.c",
+   "tu": "src/share/xform3d.c",
    "previous": {
     "va": "0046db50",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:133)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "muse_action_",
-    "site": 4687731,
-    "target": 4643664
+    "status": "hypothesis",
+    "evidence": "src/main/muse5.c muse_action_ field 00478773, addend 00000000",
+    "provenance": "promote / src/main/muse5.c",
+    "aliases": [],
+    "tu": "src/main/muse5.c",
+    "previous": {
+     "va": "0046db50",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:133)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "muse_action_",
+     "site": 4687731,
+     "target": 4643664
+    }
    }
   },
   "set_stereo_distance": {
@@ -26808,6 +27330,33 @@
    "provenance": "promote / src/main/optperf.c",
    "evidence": "src/main/optperf.c show_diagnostics_ full extent 872"
   },
+  "show_movie_frame": {
+   "kind": "func",
+   "va": "00477088",
+   "aliases": [],
+   "status": "hypothesis",
+   "provenance": "promote / src/main/finish.c",
+   "evidence": "reviewed same-object placement, src/main/finish.c play_end_movie_ at 004778ad",
+   "external": "_show_movie_frame",
+   "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4.",
+   "tu": "src/main/finish.c",
+   "previous": {
+    "kind": "func",
+    "va": "00477088",
+    "aliases": [],
+    "status": "label",
+    "provenance": "D20 guarded ABI review, finish.c",
+    "evidence": "004778ac pushes 00477088 to movie_frame at 004778b1, caller pops argument. Callback body still DIFF.",
+    "external": "_show_movie_frame",
+    "abi_evidence": "Watcom __cdecl OMF _show_movie_frame. Stack arguments [ebp+14h/18h/1ch] at 00477094..9a, plain returns 0047714f, 004771d7 and 004771f4."
+   },
+   "witness": {
+    "public": "play_end_movie_",
+    "site": 4683949,
+    "target": 4681864,
+    "same_object": true
+   }
+  },
   "show_raw": {
    "aliases": [],
    "kind": "data",
@@ -26924,18 +27473,32 @@
   "skill": {
    "va": "0057423e",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optmenu.c options_menu_ field 00429ad3, addend 00000000",
-   "provenance": "promote / src/main/optmenu.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 004916e8. HIGHLOW name points to 'Skill', HIGHLOW value slot at 004916ed points directly to 0057423e.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/optmenu.c",
    "previous": {
     "va": "0057423e",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916e8); alternatives=difficulty",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optmenu.c options_menu_ field 00429ad3, addend 00000000",
+    "provenance": "promote / src/main/optmenu.c",
+    "aliases": [],
+    "tu": "src/main/optmenu.c",
+    "previous": {
+     "va": "0057423e",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x004916e8); alternatives=difficulty",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "options_menu_",
+     "site": 4365011,
+     "target": 5718590
+    }
    },
    "witness": {
     "public": "options_menu_",
@@ -27673,18 +28236,32 @@
   "soundfx": {
    "va": "005740cc",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/3d_sound.c get_config_vol_ field 00402ca0, addend 00000000",
-   "provenance": "promote / src/main/3d_sound.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 00491418. HIGHLOW name points to 'SoundFX', HIGHLOW value slot at 0049141d points directly to 005740cc.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/3d_sound.c",
    "previous": {
     "va": "005740cc",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491418); alternatives=snd_fx",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/3d_sound.c get_config_vol_ field 00402ca0, addend 00000000",
+    "provenance": "promote / src/main/3d_sound.c",
+    "aliases": [],
+    "tu": "src/main/3d_sound.c",
+    "previous": {
+     "va": "005740cc",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491418); alternatives=snd_fx",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "get_config_vol_",
+     "site": 4205728,
+     "target": 5718220
+    }
    },
    "witness": {
     "public": "get_config_vol_",
@@ -27719,18 +28296,32 @@
   "soundmusic": {
    "va": "005740d0",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/3d_sound.c get_config_vol_ field 00402c87, addend 00000000",
-   "provenance": "promote / src/main/3d_sound.c",
+   "status": "confirmed",
+   "evidence": "Unique readcfg.c _DATA, packed config key at 00491421. HIGHLOW name points to 'SoundMusic', HIGHLOW value slot at 00491426 points directly to 005740d0.",
+   "provenance": "MDKD3D independent image review, proof1",
    "aliases": [],
    "tu": "src/main/3d_sound.c",
    "previous": {
     "va": "005740d0",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491421); alternatives=snd_musi",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/3d_sound.c get_config_vol_ field 00402c87, addend 00000000",
+    "provenance": "promote / src/main/3d_sound.c",
+    "aliases": [],
+    "tu": "src/main/3d_sound.c",
+    "previous": {
+     "va": "005740d0",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2654-2670 | MDKD3D.EXE 0x00491421); alternatives=snd_musi",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "get_config_vol_",
+     "site": 4205703,
+     "target": 5718224
+    }
    },
    "witness": {
     "public": "get_config_vol_",
@@ -28213,14 +28804,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00491cc8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/fall_3d.c",
-   "provenance": "promote / src/main/fall_3d.c",
-   "evidence": "src/main/fall_3d.c FALL3D_DrawIntroBackground_ field 00410dea, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "src/main/state_scale.c full 12 byte _DATA at 00491cc0 unique in locked DGROUP, replayed HIGHLOW sites and OMF public _stereo_offset +8h. Digest 59ca4f0fa1d1f70100c77410460111815161b170a5da5c2d85f6a25f5662b348.",
    "witness": {
     "public": "FALL3D_DrawIntroBackground_",
     "site": 4263402,
     "target": 4791496
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491cc8",
+    "status": "hypothesis",
+    "tu": "src/main/fall_3d.c",
+    "provenance": "promote / src/main/fall_3d.c",
+    "evidence": "src/main/fall_3d.c FALL3D_DrawIntroBackground_ field 00410dea, addend 00000000",
+    "witness": {
+     "public": "FALL3D_DrawIntroBackground_",
+     "site": 4263402,
+     "target": 4791496
+    }
    }
   },
   "stopDemo": {
@@ -28334,14 +28939,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0051a274",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/stream.c",
-   "provenance": "promote / src/main/stream.c",
-   "evidence": "src/main/stream.c STREAM_GetAlien_ field 00434801, addend 00006208",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "00433b89..95 clears 6630h bytes at stream startup, ending at fall. Layer comparison 00434902 and player layer advance 00435cfb access first field.",
    "witness": {
     "public": "STREAM_GetAlien_",
     "site": 4409345,
     "target": 5375100
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0051a274",
+    "status": "hypothesis",
+    "tu": "src/main/stream.c",
+    "provenance": "promote / src/main/stream.c",
+    "evidence": "src/main/stream.c STREAM_GetAlien_ field 00434801, addend 00006208",
+    "witness": {
+     "public": "STREAM_GetAlien_",
+     "site": 4409345,
+     "target": 5375100
+    }
    }
   },
   "stream_background_surface": {
@@ -28946,14 +29565,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00492300",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/d3d/texture.c",
-   "provenance": "promote / src/d3d/texture.c",
-   "evidence": "src/d3d/texture.c constrain_texture_size_ field 004744c5, addend 00000002",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "src/d3d/d3d_init.c full 24 byte _DATA at 004922f8 unique in locked DGROUP, replayed HIGHLOW sites and OMF public _texture_formats +8h. Digest 7c9e96d7f96db7143491a320ef145620d67086aad42bd35a766d83a7b2d0c17f.",
    "witness": {
     "public": "constrain_texture_size_",
     "site": 4670661,
     "target": 4793090
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00492300",
+    "status": "hypothesis",
+    "tu": "src/d3d/texture.c",
+    "provenance": "promote / src/d3d/texture.c",
+    "evidence": "src/d3d/texture.c constrain_texture_size_ field 004744c5, addend 00000002",
+    "witness": {
+     "public": "constrain_texture_size_",
+     "site": 4670661,
+     "target": 4793090
+    }
    }
   },
   "texture_free_list": {
@@ -30882,14 +31515,28 @@
    "aliases": [],
    "kind": "func",
    "va": "0047070c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c cycle_brightness_ field 00425af2, addend 00000000",
+   "provenance": "MDKD3D independent image review, proof1",
+   "evidence": "Callee 00470720..42 indexes 00581828 by start*4 and 00581c28 by start*2. RGB triplets through conversion call 00470766 to word table and BGR quads 0047076f..a9, loop bounded by count*4.",
    "witness": {
     "public": "cycle_brightness_",
     "site": 4348658,
     "target": 4654860
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0047070c",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c cycle_brightness_ field 00425af2, addend 00000000",
+    "witness": {
+     "public": "cycle_brightness_",
+     "site": 4348658,
+     "target": 4654860
+    }
    }
   },
   "write_save": {
@@ -30906,14 +31553,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0046e2e0",
-   "status": "hypothesis",
-   "tu": "src/main/draw_tri.c",
-   "provenance": "promote / src/main/draw_tri.c",
-   "evidence": "src/main/draw_tri.c draw_line_3d_ field 0040f884, addend 00000000",
-   "witness": {
-    "public": "draw_line_3d_",
-    "site": 4257924,
-    "target": 4645600
+   "status": "matched",
+   "tu": "src/share/xform3d.c",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c xform_pt3D2D_ full extent 44",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046e2e0",
+    "status": "hypothesis",
+    "tu": "src/main/draw_tri.c",
+    "provenance": "promote / src/main/draw_tri.c",
+    "evidence": "src/main/draw_tri.c draw_line_3d_ field 0040f884, addend 00000000",
+    "witness": {
+     "public": "draw_line_3d_",
+     "site": 4257924,
+     "target": 4645600
+    }
    }
   },
   "xget_inter": {
