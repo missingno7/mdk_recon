@@ -5,8 +5,8 @@
   "ALIEN_BlowPartOff": {
    "va": "0045c510",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "reviewed same-object placement, src/main/tr_alcmd.c blow_off_parts_if_detail_ at 0045c4c0",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c ALIEN_BlowPartOff_ full extent 1168",
    "scope": "src/main/tr_alcmd.c",
    "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
@@ -15,29 +15,41 @@
    "previous": {
     "va": "0045c510",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM ALIEN_BlowPartOff via research/crosswalk/ | shared 'BLOWOFF' | PC lines 6033,6094 | allocation/free PS lines 6724/6786 vs PC 6033/6094, shifts -691/-692 | calls CHUNK_GetNewChunk, CHUNK_SetupTempDebris, ALIEN_FindPart, ALIEN_FindPartN | called by tcmd_alien, ALIEN_BlowPartOffNoBlood | in tcmd_alien between CHUNK_CreateWound and ALIEN_BlowPartOffNoBlood at PS 800466d8 / PC 0044567d",
+    "status": "hypothesis",
+    "evidence": "reviewed same-object placement, src/main/tr_alcmd.c blow_off_parts_if_detail_ at 0045c4c0",
     "scope": "src/main/tr_alcmd.c",
-    "provenance": "research/crosswalk high",
+    "provenance": "promote / src/main/tr_alcmd.c",
     "aliases": [
      "blow_off_parts"
     ],
     "previous": {
      "va": "0045c510",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:181 | tools/python/script_opcodes.json:3070)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM ALIEN_BlowPartOff via research/crosswalk/ | shared 'BLOWOFF' | PC lines 6033,6094 | allocation/free PS lines 6724/6786 vs PC 6033/6094, shifts -691/-692 | calls CHUNK_GetNewChunk, CHUNK_SetupTempDebris, ALIEN_FindPart, ALIEN_FindPartN | called by tcmd_alien, ALIEN_BlowPartOffNoBlood | in tcmd_alien between CHUNK_CreateWound and ALIEN_BlowPartOffNoBlood at PS 800466d8 / PC 0044567d",
+     "scope": "src/main/tr_alcmd.c",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "blow_off_parts"
+     ],
+     "previous": {
+      "va": "0045c510",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:181 | tools/python/script_opcodes.json:3070)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/tr_alcmd.c",
+    "witness": {
+     "public": "blow_off_parts_if_detail_",
+     "site": 4572352,
+     "target": 4572432,
+     "same_object": true
     }
    },
-   "tu": "src/main/tr_alcmd.c",
-   "witness": {
-    "public": "blow_off_parts_if_detail_",
-    "site": 4572352,
-    "target": 4572432,
-    "same_object": true
-   }
+   "tu": "src/main/tr_alcmd.c"
   },
   "Alien2AlienBBoxHit": {
    "aliases": [],
@@ -305,19 +317,35 @@
   "CHUNK_CreateSlime": {
    "va": "00406b3c",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM CHUNK_CreateSlime via research/crosswalk/ | calls CHUNK_GetNewChunk | called by CHUNK_ProcessWound, destroy_alien0, tcmd_alien | takes address of CHUNK_Process, CHUNK_DrawBlit | in tcmd_alien between DAMP_ShakeScreen and opcompare at PS 800477b0 / PC 004486ee | TU inferred by stem and order",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004486ef, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "spawn_particle"
    ],
    "previous": {
     "va": "00406b3c",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3258)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM CHUNK_CreateSlime via research/crosswalk/ | calls CHUNK_GetNewChunk | called by CHUNK_ProcessWound, destroy_alien0, tcmd_alien | takes address of CHUNK_Process, CHUNK_DrawBlit | in tcmd_alien between DAMP_ShakeScreen and opcompare at PS 800477b0 / PC 004486ee | TU inferred by stem and order",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "spawn_particle"
+    ],
+    "previous": {
+     "va": "00406b3c",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:187 | tools/python/script_opcodes.json:3258)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/tr_alcmd.c",
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4490991,
+    "target": 4221756
    }
   },
   "CHUNK_CreateSmoke": {
@@ -695,10 +723,24 @@
   "CHUNK_SetupTempDebris": {
    "va": "00405b44",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM CHUNK_SetupTempDebris via research/crosswalk/ | calls make_xform_deg, make_xform_deg_xz | called by ALIEN_BlowPartOff | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c ALIEN_BlowPartOff_ field 0045c964, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00405b44",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM CHUNK_SetupTempDebris via research/crosswalk/ | calls make_xform_deg, make_xform_deg_xz | called by ALIEN_BlowPartOff | takes address of CHUNK_ProcessSmokeDropper, CHUNK_Process, CHUNK_DrawDebris | TU inferred by stem and order",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   },
+   "witness": {
+    "public": "ALIEN_BlowPartOff_",
+    "site": 4573540,
+    "target": 4217668
+   }
   },
   "CHUNK_SpawnStreamer": {
    "va": "004075e4",
@@ -6626,6 +6668,20 @@
    "provenance": "promote / src/main/tr_alcmd.c",
    "evidence": "src/main/tr_alcmd.c alien_cyl_bsp_coll_ full extent 88"
   },
+  "alien_target_fire": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00461024",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alcmd.c",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00457fc5, addend 00000000",
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4554693,
+    "target": 4591652
+   }
+  },
   "aliens": {
    "va": "00523504",
    "kind": "data",
@@ -8415,10 +8471,24 @@
   "camera_track_object": {
    "va": "004612e0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:246 | tools/python/script_opcodes.json:5222)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004594bb, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004612e0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:246 | tools/python/script_opcodes.json:5222)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4560059,
+    "target": 4592352
+   }
   },
   "camera_tracking_ticks": {
    "va": "005739b0",
@@ -8439,10 +8509,24 @@
   "can_see_kurt": {
    "va": "004605d0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:308 | tools/python/script_opcodes.json:1231); alternatives=can_see_player",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00446fe4, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004605d0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:308 | tools/python/script_opcodes.json:1231); alternatives=can_see_player",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4485092,
+    "target": 4589008
+   }
   },
   "can_skip": {
    "aliases": [],
@@ -9190,18 +9274,36 @@
   "command_object": {
    "va": "004405d0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:121)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c command_object_ full extent 884",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004405d0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:121)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "command_objects": {
    "va": "00440384",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:120 | docs/engine.md:262 | game/scripts/script_runtime.gd:2004)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c command_objects_ full extent 588",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00440384",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:172 | tools/python/script_opcodes.json:120 | docs/engine.md:262 | game/scripts/script_runtime.gd:2004)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "command_table": {
    "va": "00574b2c",
@@ -10773,19 +10875,35 @@
   "damp_vars": {
    "va": "00573b4c",
    "kind": "data",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM damp_vars via research/crosswalk/ | selector zero in get_var_ptr 004409dc, four dwords before damp_varflags | shared users 1 (of 2 PS and 1 PC mapped) get_var_ptr",
-   "provenance": "research/crosswalk high",
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c get_var_ptr_ field 004409dd, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "script_variables"
    ],
    "previous": {
     "va": "00573b4c",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1269)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM damp_vars via research/crosswalk/ | selector zero in get_var_ptr 004409dc, four dwords before damp_varflags | shared users 1 (of 2 PS and 1 PC mapped) get_var_ptr",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "script_variables"
+    ],
+    "previous": {
+     "va": "00573b4c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1269)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/tr_alcmd.c",
+   "witness": {
+    "public": "get_var_ptr_",
+    "site": 4458973,
+    "target": 5716812
    }
   },
   "damp_vertical": {
@@ -13045,10 +13163,24 @@
   "find_advance_spot": {
    "va": "0045dfac",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:231 | tools/python/script_opcodes.json:5062)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044eb2b, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "0045dfac",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:231 | tools/python/script_opcodes.json:5062)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4516651,
+    "target": 4579244
+   }
   },
   "find_arenaname": {
    "va": "0041a244",
@@ -13108,10 +13240,24 @@
   "find_cover_spot": {
    "va": "0045dbac",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044e85b, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "0045dbac",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:230 | tools/python/script_opcodes.json:969)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4515931,
+    "target": 4578220
+   }
   },
   "find_hit": {
    "aliases": [],
@@ -13192,44 +13338,69 @@
   "find_named_enemy": {
    "va": "0045ca88",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_pick.c activate_pickup_ field 0046ced1, addend 00000000",
-   "provenance": "promote / src/main/tr_pick.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c find_named_enemy_ full extent 124",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "enemy_type_find"
    ],
    "previous": {
     "va": "0045ca88",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM find_named_enemy via research/crosswalk/ | shared 'ENEMY name %s not found' | calls strmatch, debug_error | called by draw_sniper_bullets, DAMP_ControlBomber, trun_pickup, trun_thrownpickup, GenerateBonesAirstrike, tcmd_alien et al. | in tcmd_alien between gen_alien and find_max_id at PS 8004c898 / PC 00452321 | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/tr_pick.c activate_pickup_ field 0046ced1, addend 00000000",
+    "provenance": "promote / src/main/tr_pick.c",
     "aliases": [
      "enemy_type_find"
     ],
     "previous": {
      "va": "0045ca88",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:207 | tools/python/script_opcodes.json:1967 | tools/python/script_opcodes.json:2691 | tools/python/script_opcodes.json:3697 | tools/python/script_opcodes.json:3869 | tools/python/script_opcodes.json:4052 | tools/python/script_opcodes.json:4540 | tools/python/script_opcodes.json:5286 | tools/python/script_opcodes.json:5956)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM find_named_enemy via research/crosswalk/ | shared 'ENEMY name %s not found' | calls strmatch, debug_error | called by draw_sniper_bullets, DAMP_ControlBomber, trun_pickup, trun_thrownpickup, GenerateBonesAirstrike, tcmd_alien et al. | in tcmd_alien between gen_alien and find_max_id at PS 8004c898 / PC 00452321 | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "enemy_type_find"
+     ],
+     "previous": {
+      "va": "0045ca88",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:207 | tools/python/script_opcodes.json:1967 | tools/python/script_opcodes.json:2691 | tools/python/script_opcodes.json:3697 | tools/python/script_opcodes.json:3869 | tools/python/script_opcodes.json:4052 | tools/python/script_opcodes.json:4540 | tools/python/script_opcodes.json:5286 | tools/python/script_opcodes.json:5956)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/tr_pick.c",
+    "witness": {
+     "public": "activate_pickup_",
+     "site": 4640465,
+     "target": 4573832
     }
    },
-   "tu": "src/main/tr_pick.c",
-   "witness": {
-    "public": "activate_pickup_",
-    "site": 4640465,
-    "target": 4573832
-   }
+   "tu": "src/main/tr_alcmd.c"
   },
   "find_object": {
    "va": "004614d0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:235 | tools/python/script_opcodes.json:6414)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044b377, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004614d0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:235 | tools/python/script_opcodes.json:6414)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4502391,
+    "target": 4592848
+   }
   },
   "finishSave": {
    "aliases": [],
@@ -14511,20 +14682,31 @@
   "gen_blit_alien": {
    "va": "0045cca8",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM gen_blit_alien via research/crosswalk/ | shared 'Cannot create enemy' | calls setup_alien_defaults, get_free_alien, make_blit_enemy_clone, debug_error | called by tcmd_alien | in tcmd_alien between GenerateBLUPos and strmatch at PS 8004c040 / PC 00451adf | TU inferred by stem and order",
-   "provenance": "research/crosswalk high",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c gen_blit_alien_ full extent 324",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "spawn_box_object"
    ],
    "previous": {
     "va": "0045cca8",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:244 | tools/python/script_opcodes.json:3981); alternatives=box_object_spawn,spawn_box",
-    "provenance": "research/labels",
-    "aliases": []
-   }
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM gen_blit_alien via research/crosswalk/ | shared 'Cannot create enemy' | calls setup_alien_defaults, get_free_alien, make_blit_enemy_clone, debug_error | called by tcmd_alien | in tcmd_alien between GenerateBLUPos and strmatch at PS 8004c040 / PC 00451adf | TU inferred by stem and order",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "spawn_box_object"
+    ],
+    "previous": {
+     "va": "0045cca8",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:244 | tools/python/script_opcodes.json:3981); alternatives=box_object_spawn,spawn_box",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/tr_alcmd.c"
   },
   "getBuffer": {
    "aliases": [],
@@ -14586,21 +14768,33 @@
   "get_flag_ptr": {
    "va": "00440a34",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM get_flag_ptr via research/crosswalk/ | parallel selector family, flags at alien+248/244 hex and arena+58, two arguments | called by tcmd_alien | in tcmd_alien between find_jump_turngo and move_home_fix at PS 8004a88c / PC 004500be | TU inferred by stem and order",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c get_flag_ptr_ full extent 168",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "research/crosswalk high",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "flags_ptr"
    ],
    "previous": {
     "va": "00440a34",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:220 | tools/python/script_opcodes.json:1515 | tools/python/script_opcodes.json:1538 | tools/python/script_opcodes.json:1561 | tools/python/script_opcodes.json:1595 | tools/python/script_opcodes.json:1630)",
-    "provenance": "research/labels",
-    "aliases": []
-   }
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM get_flag_ptr via research/crosswalk/ | parallel selector family, flags at alien+248/244 hex and arena+58, two arguments | called by tcmd_alien | in tcmd_alien between find_jump_turngo and move_home_fix at PS 8004a88c / PC 004500be | TU inferred by stem and order",
+    "scope": "src/main/tr_alcmd.c",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "flags_ptr"
+    ],
+    "previous": {
+     "va": "00440a34",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:220 | tools/python/script_opcodes.json:1515 | tools/python/script_opcodes.json:1538 | tools/python/script_opcodes.json:1561 | tools/python/script_opcodes.json:1595 | tools/python/script_opcodes.json:1630)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/tr_alcmd.c"
   },
   "get_free_alien": {
    "va": "0045fd4c",
@@ -14693,21 +14887,33 @@
   "get_var_ptr": {
    "va": "00440944",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM get_var_ptr via research/crosswalk/ | selector 2 four slots at alien+238/234 hex, selector 1 arena+48, selector 0 damp_vars. Three arguments | called by tcmd_alien | TU inferred by stem and order",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c get_var_ptr_ full extent 240",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "research/crosswalk high",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "script_var_ptr"
    ],
    "previous": {
     "va": "00440944",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:170 | tools/python/script_opcodes.json:1067 | tools/python/script_opcodes.json:1087 | tools/python/script_opcodes.json:1107 | tools/python/script_opcodes.json:1127 | tools/python/script_opcodes.json:1183 | tools/python/script_opcodes.json:1251 | tools/python/script_opcodes.json:1870 | tools/python/script_opcodes.json:2103 | tools/python/script_opcodes.json:3841 | docs/scripts/notes_part3.md:43); alternatives=script_var_ref,var_ptr",
-    "provenance": "research/labels",
-    "aliases": []
-   }
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM get_var_ptr via research/crosswalk/ | selector 2 four slots at alien+238/234 hex, selector 1 arena+48, selector 0 damp_vars. Three arguments | called by tcmd_alien | TU inferred by stem and order",
+    "scope": "src/main/tr_alcmd.c",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "script_var_ptr"
+    ],
+    "previous": {
+     "va": "00440944",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:170 | tools/python/script_opcodes.json:1067 | tools/python/script_opcodes.json:1087 | tools/python/script_opcodes.json:1107 | tools/python/script_opcodes.json:1127 | tools/python/script_opcodes.json:1183 | tools/python/script_opcodes.json:1251 | tools/python/script_opcodes.json:1870 | tools/python/script_opcodes.json:2103 | tools/python/script_opcodes.json:3841 | docs/scripts/notes_part3.md:43); alternatives=script_var_ref,var_ptr",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/tr_alcmd.c"
   },
   "getch": {
    "va": "00481b25",
@@ -15054,21 +15260,33 @@
   "gosub_error": {
    "va": "00440300",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM gosub_error via research/crosswalk/ | shared 'Gosub underflow on %s ID %d', 'Gosub overflow on %s ID %d' | calls debug_error | called by give_order2 | TU inferred by stem and order",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c gosub_error_ full extent 132",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "research/crosswalk high",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "gosub_stack_error"
    ],
    "previous": {
     "va": "00440300",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:169 | docs/scripts/notes_part2.md:221 | tools/python/script_opcodes.json:767 | tools/python/script_opcodes.json:942 | tools/python/script_opcodes.json:971 | tools/python/script_opcodes.json:1047 | tools/python/script_opcodes.json:1163 | tools/python/script_opcodes.json:1358 | tools/python/script_opcodes.json:1492 | tools/python/script_opcodes.json:1596 | tools/python/script_opcodes.json:1631 | tools/python/script_opcodes.json:2222 | tools/python/script_opcodes.json:2263 | tools/python/script_opcodes.json:2437 | tools/python/script_opcodes.json:2572 | tools/python/script_opcodes.json:4166 | tools/python/script_opcodes.json:4193 | tools/python/script_opcodes.json:4655 | tools/python/script_opcodes.json:4719 | tools/python/script_opcodes.json:4801 | tools/python/script_opcodes.json:4886 | tools/python/script_opcodes.json:5063 | tools/python/script_opcodes.json:5679 | tools/python/script_opcodes.json:5776 | tools/python/script_opcodes.json:5912 | tools/python/script_opcodes.json:6063 | tools/python/script_opcodes.json:6188 | tools/python/script_opcodes.json:6227 | tools/python/script_opcodes.json:6605 | tools/python/script_opcodes.json:6622); alternatives=gosub_error",
-    "provenance": "research/labels",
-    "aliases": []
-   }
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM gosub_error via research/crosswalk/ | shared 'Gosub underflow on %s ID %d', 'Gosub overflow on %s ID %d' | calls debug_error | called by give_order2 | TU inferred by stem and order",
+    "scope": "src/main/tr_alcmd.c",
+    "provenance": "research/crosswalk high",
+    "aliases": [
+     "gosub_stack_error"
+    ],
+    "previous": {
+     "va": "00440300",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:169 | docs/scripts/notes_part2.md:221 | tools/python/script_opcodes.json:767 | tools/python/script_opcodes.json:942 | tools/python/script_opcodes.json:971 | tools/python/script_opcodes.json:1047 | tools/python/script_opcodes.json:1163 | tools/python/script_opcodes.json:1358 | tools/python/script_opcodes.json:1492 | tools/python/script_opcodes.json:1596 | tools/python/script_opcodes.json:1631 | tools/python/script_opcodes.json:2222 | tools/python/script_opcodes.json:2263 | tools/python/script_opcodes.json:2437 | tools/python/script_opcodes.json:2572 | tools/python/script_opcodes.json:4166 | tools/python/script_opcodes.json:4193 | tools/python/script_opcodes.json:4655 | tools/python/script_opcodes.json:4719 | tools/python/script_opcodes.json:4801 | tools/python/script_opcodes.json:4886 | tools/python/script_opcodes.json:5063 | tools/python/script_opcodes.json:5679 | tools/python/script_opcodes.json:5776 | tools/python/script_opcodes.json:5912 | tools/python/script_opcodes.json:6063 | tools/python/script_opcodes.json:6188 | tools/python/script_opcodes.json:6227 | tools/python/script_opcodes.json:6605 | tools/python/script_opcodes.json:6622); alternatives=gosub_error",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/main/tr_alcmd.c"
   },
   "ground_radius": {
    "aliases": [],
@@ -15443,6 +15661,24 @@
     "site": 4640891,
     "target": 5720840
    }
+  },
+  "homeinxy": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0045a7d4",
+   "status": "matched",
+   "tu": "src/main/tr_alcmd.c",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c homeinxy_ full extent 1696"
+  },
+  "homeinxyz": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0045ae74",
+   "status": "matched",
+   "tu": "src/main/tr_alcmd.c",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c homeinxyz_ full extent 2132"
   },
   "hotkeys_enabled": {
    "aliases": [],
@@ -16499,10 +16735,24 @@
   "jump_to_dest": {
    "va": "00460d24",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:233 | tools/python/script_opcodes.json:5911)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044f102, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00460d24",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:233 | tools/python/script_opcodes.json:5911)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4518146,
+    "target": 4590884
+   }
   },
   "key_bits": {
    "aliases": [],
@@ -16816,10 +17066,24 @@
   "kurt_faces_object": {
    "va": "00460730",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:2001)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00447328, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00460730",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:177 | tools/python/script_opcodes.json:2001)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4485928,
+    "target": 4589360
+   }
   },
   "large_scaled": {
    "aliases": [],
@@ -18362,6 +18626,15 @@
     "target": 5718586
    }
   },
+  "move_home_stuck_fix": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0045a434",
+   "status": "matched",
+   "tu": "src/main/tr_alcmd.c",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c move_home_stuck_fix_ full extent 928"
+  },
   "move_video_view": {
    "aliases": [],
    "kind": "func",
@@ -19701,10 +19974,24 @@
   "pick_waypoint8": {
    "va": "00460a6c",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:232 | tools/python/script_opcodes.json:5678 | docs/scripts.md:117 | game/scripts/script_runtime.gd:1573)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0044ee17, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00460a6c",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:232 | tools/python/script_opcodes.json:5678 | docs/scripts.md:117 | game/scripts/script_runtime.gd:1573)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4517399,
+    "target": 4590188
+   }
   },
   "pickup_codes": {
    "aliases": [],
@@ -19781,18 +20068,41 @@
   "place_x": {
    "va": "00460f00",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:247 | tools/python/script_opcodes.json:5646)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00457eda, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00460f00",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:247 | tools/python/script_opcodes.json:5646)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4554458,
+    "target": 4591360
+   }
   },
   "plan_move": {
    "va": "0045a1dc",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:180 | tools/python/script_opcodes.json:890 | docs/engine.md:182 | game/scripts/object_motion.gd:343); alternatives=move_start,plan_path",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c plan_move_ full extent 600",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "0045a1dc",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:180 | tools/python/script_opcodes.json:890 | docs/engine.md:182 | game/scripts/object_motion.gd:343); alternatives=move_start,plan_path",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "plane_parts": {
    "va": "00491ddc",
@@ -20312,10 +20622,24 @@
   "probe_wall": {
    "va": "004603d4",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:237 | tools/python/script_opcodes.json:2753 | tools/python/script_opcodes.json:5854)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004550ce, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004603d4",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:237 | tools/python/script_opcodes.json:2753 | tools/python/script_opcodes.json:5854)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4542670,
+    "target": 4588500
+   }
   },
   "processing_chunk": {
    "va": "004900f8",
@@ -21588,23 +21912,32 @@
   "run_hit_script": {
    "va": "0045c9a0",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/drawbsp.c BSP_RegisterHit_ field 0040d69f, addend 00000000",
-   "provenance": "promote / src/main/drawbsp.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c run_hit_script_ full extent 232",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [],
-   "tu": "src/main/drawbsp.c",
+   "tu": "src/main/tr_alcmd.c",
    "previous": {
     "va": "0045c9a0",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:258 | tools/python/script_opcodes.json:2336)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "BSP_RegisterHit_",
-    "site": 4249247,
-    "target": 4573600
+    "status": "hypothesis",
+    "evidence": "src/main/drawbsp.c BSP_RegisterHit_ field 0040d69f, addend 00000000",
+    "provenance": "promote / src/main/drawbsp.c",
+    "aliases": [],
+    "tu": "src/main/drawbsp.c",
+    "previous": {
+     "va": "0045c9a0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part3.md:258 | tools/python/script_opcodes.json:2336)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "BSP_RegisterHit_",
+     "site": 4249247,
+     "target": 4573600
+    }
    }
   },
   "run_timers": {
@@ -21994,6 +22327,20 @@
    "tu": "src/main/gfx_rle.c",
    "provenance": "promote / src/main/gfx_rle.c",
    "evidence": "src/main/gfx_rle.c screen_plot_ full extent 44"
+  },
+  "script_trigger": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057eac0",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alcmd.c",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00444102, addend 00000000",
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4473090,
+    "target": 5761728
+   }
   },
   "second_intro": {
    "aliases": [],
@@ -22448,10 +22795,24 @@
   "shatter_direction": {
    "va": "004d5358",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004533bb, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004d5358",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4535227,
+    "target": 5067608
+   }
   },
   "shatter_group": {
    "va": "0040c828",
@@ -22473,10 +22834,24 @@
   "shatter_position": {
    "va": "004d5374",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0045337c, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "004d5374",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4535164,
+    "target": 5067636
+   }
   },
   "showBitmap": {
    "aliases": [],
@@ -22998,10 +23373,19 @@
   "solve_quadratic": {
    "va": "0045d6d4",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:234 | tools/python/script_opcodes.json:4826)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c solve_quadratic_ full extent 156",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "0045d6d4",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:234 | tools/python/script_opcodes.json:4826)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "song": {
    "aliases": [],
@@ -23459,10 +23843,24 @@
   "spawn_effect_a": {
    "va": "00406434",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3131)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004457e6, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "00406434",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part1.md:186 | tools/python/script_opcodes.json:3131)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4478950,
+    "target": 4219956
+   }
   },
   "special_130": {
    "va": "0045d140",
@@ -24367,36 +24765,47 @@
   "tcmd_alien": {
    "va": "00440bc8",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/muse5.c muse_move_alien_ field 004786c7, addend 00000000",
-   "provenance": "promote / src/main/muse5.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ full extent 103868",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "script_run"
    ],
    "previous": {
     "va": "00440bc8",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM tcmd_alien via research/crosswalk/ | shared '%s %s Unknown command opcode %d %lx', 'CreateChain %s not found', 'Teleport %s not found', 'SW_EWJ' | calls rndint, get_arena, show_arenaname, find_arenaname, load_arenaname, trav_damp_collide et al. | called by traversal_action, setup_alien_defaults, tmove_aliens, run_state | in traversal_action between clear_dead_aliens and force_teleport at PS 8001b6b0 / PC 0041d6bd | shared immediates 0x2b, 0x3d, 0x4a, 0x4e, 0x58, 0xc5 | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
+    "status": "hypothesis",
+    "evidence": "src/main/muse5.c muse_move_alien_ field 004786c7, addend 00000000",
+    "provenance": "promote / src/main/muse5.c",
     "aliases": [
      "script_run"
     ],
     "previous": {
      "va": "00440bc8",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:49 | docs/scripts.md:4 | docs/scripts/notes_part1.md:3 | docs/scripts/notes_part1.md:23 | tools/ghidra/SplitScriptOpcodes.java:1 | docs/scripts/notes_part1.md:25)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM tcmd_alien via research/crosswalk/ | shared '%s %s Unknown command opcode %d %lx', 'CreateChain %s not found', 'Teleport %s not found', 'SW_EWJ' | calls rndint, get_arena, show_arenaname, find_arenaname, load_arenaname, trav_damp_collide et al. | called by traversal_action, setup_alien_defaults, tmove_aliens, run_state | in traversal_action between clear_dead_aliens and force_teleport at PS 8001b6b0 / PC 0041d6bd | shared immediates 0x2b, 0x3d, 0x4a, 0x4e, 0x58, 0xc5 | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "script_run"
+     ],
+     "previous": {
+      "va": "00440bc8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:49 | docs/scripts.md:4 | docs/scripts/notes_part1.md:3 | docs/scripts/notes_part1.md:23 | tools/ghidra/SplitScriptOpcodes.java:1 | docs/scripts/notes_part1.md:25)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "tu": "src/main/muse5.c",
+    "witness": {
+     "public": "muse_move_alien_",
+     "site": 4687559,
+     "target": 4459464
     }
    },
-   "tu": "src/main/muse5.c",
-   "witness": {
-    "public": "muse_move_alien_",
-    "site": 4687559,
-    "target": 4459464
-   }
+   "tu": "src/main/tr_alcmd.c"
   },
   "teethInFlight": {
    "aliases": [],
@@ -24626,10 +25035,24 @@
   "texture_set_frame": {
    "va": "0042d9c0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/animated_textures.md:68); alternatives=anim_texture_set_frame",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00452c2d, addend 00000000",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "aliases": [],
+   "tu": "src/main/tr_alcmd.c",
+   "previous": {
+    "va": "0042d9c0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/animated_textures.md:68); alternatives=anim_texture_set_frame",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4533293,
+    "target": 4381120
+   }
   },
   "texture_slots": {
    "aliases": [],
@@ -24740,6 +25163,20 @@
     "site": 4580411,
     "target": 4580028,
     "same_object": true
+   }
+  },
+  "thome_weak": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0045e448",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alcmd.c",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c toper_alien_ field 0045bae0, addend 00000000",
+   "witness": {
+    "public": "toper_alien_",
+    "site": 4569824,
+    "target": 4580424
    }
   },
   "thumperAnim": {
@@ -25023,23 +25460,32 @@
   "toper_alien": {
    "va": "0045b6c8",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/muse5.c muse_move_alien_ field 004786b5, addend 00000000",
-   "provenance": "promote / src/main/muse5.c",
+   "status": "matched",
+   "evidence": "src/main/tr_alcmd.c toper_alien_ full extent 3536",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [],
-   "tu": "src/main/muse5.c",
+   "tu": "src/main/tr_alcmd.c",
    "previous": {
     "va": "0045b6c8",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM toper_alien via research/crosswalk/ | calls destroy_alien1, make_xform_deg_xzs, thome_turn, thome_weak, hit_vec_bbox_2, move_home_stuck_fix et al. | called by tmove_aliens | in tmove_aliens between tpath_alien and tgrav_alien at PS 800352ec / PC 0043c896 | shared immediates 0x2b, 0x3d, 0x4a, 0x4e, 0x58, 0xc5 | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
-   },
-   "witness": {
-    "public": "muse_move_alien_",
-    "site": 4687541,
-    "target": 4568776
+    "status": "hypothesis",
+    "evidence": "src/main/muse5.c muse_move_alien_ field 004786b5, addend 00000000",
+    "provenance": "promote / src/main/muse5.c",
+    "aliases": [],
+    "tu": "src/main/muse5.c",
+    "previous": {
+     "va": "0045b6c8",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM toper_alien via research/crosswalk/ | calls destroy_alien1, make_xform_deg_xzs, thome_turn, thome_weak, hit_vec_bbox_2, move_home_stuck_fix et al. | called by tmove_aliens | in tmove_aliens between tpath_alien and tgrav_alien at PS 800352ec / PC 0043c896 | shared immediates 0x2b, 0x3d, 0x4a, 0x4e, 0x58, 0xc5 | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "witness": {
+     "public": "muse_move_alien_",
+     "site": 4687541,
+     "target": 4568776
+    }
    }
   },
   "touched_objects": {

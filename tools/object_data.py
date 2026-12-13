@@ -3,6 +3,13 @@ from collections import defaultdict
 
 ALLOWED = {"CONST","CONST2","_DATA","_BSS"}
 
+# Watcom -d2 SEGDEFs discarded by the non-debug image link. Require
+# both the class and an observed name. Unknown segments still contribute.
+DWARF_SEGMENTS = {
+    ".debug_info", ".debug_pubnames", ".debug_aranges", ".debug_line",
+    ".debug_loc", ".debug_abbrev", ".debug_macinfo", ".WATCOM_references",
+}
+
 # Audited primary-only indexed stores. See verification.md for induction.
 INDEXED = {
     0x42013e: (0x420130, "_accum", 0x574b30, 1, 254, 0x42010b),
@@ -89,7 +96,7 @@ def confirmed(c, name):
 
 
 def infer(c, anchors, retry=None):
-    """Check all inbound fields, including those outside the requested claims.
+    """Check all inbound image fields, including those outside the requested claims.
 
     Anchors locate source fields only. They never enter the linker's symbol map.
     Propagate known data addresses first, then recheck the complete graph.
@@ -119,6 +126,9 @@ def infer(c, anchors, retry=None):
                     different_peers[name] = reason
 
     for f in c.m.fixups:
+        src = c.m.segments[f.seg]
+        if src.cls=="DWARF" and src.name in DWARF_SEGMENTS:
+            continue
         dest = target(c,f)
         if not dest:
             continue
@@ -128,7 +138,6 @@ def infer(c, anchors, retry=None):
                 not all(c.m.segments[f.seg].covered[f.off:f.off+4])):
             errors[d] = "unsupported incoming field or out-of-range target"
             continue
-        src = c.m.segments[f.seg]
         if src.cls.upper()=="CODE":
             owner = next(((lo,v,n) for a,b,lo,v,n in sources[f.seg] if a<=f.off and f.off+4<=b),None)
             if owner is None:

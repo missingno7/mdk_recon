@@ -133,3 +133,20 @@ must be recorded here with justification and review.
   1 / 2 / 23 for the experimental `debug` profile and 0 STRICT for base. It reproduces 112 normalised interpreter
   entry instructions and 12/12 modelled handler shapes. An explicit `-od` cannot be told apart (identical code); no
   claim about historical intent or shipped debug records. Other TUs stay base until a one-axis probe shows otherwise.
+- 2026-12-13 D24 (supervisor review of build/infra6/REPORT.md): for Watcom OMF contributions to the non-debug PE
+  link, SEGDEFs of exact class `DWARF` named .debug_info/.debug_pubnames/.debug_aranges/.debug_line/.debug_loc/
+  .debug_abbrev/.debug_macinfo or `.WATCOM_references` are non-image debug metadata: they are never image
+  contributions, and their outgoing fixups are dropped from the image placement graph on both passes (neither
+  witness nor veto). Nothing else relaxes. Evidence: the WLINK 11 link probe (plain link drops them), and a
+  regression control that a DWARF fixup at a wrong address can't make a placement pass. Needed by base-d2 (D23).
+- 2026-12-13 D25 (supervisor; authenticity of two dead tests in tcmd_alien). Under the unoptimised base-d2
+  profile every CMP/TEST in the code comes from a source comparison, so the oracle's two dead compares (case 56
+  `cmp dword [ebp-18h],0` at 004422d1; case 186 `cmp dword [ebp-88h],0` at 00443263; flags overwritten
+  unused) prove that the original source tested those values with no surviving action. Case 186 is also
+  independently present in Mac PPC 1.0.1 (+1bfbc compares r24 to zero, unconsumed; research/deadtests).
+  They are reconstructed as empty conditionals `if (operand < 0) {}` and `if (ival) {}` with a D25 comment. The
+  predicate spelling is underdetermined (several produce identical bytes), and what the body originally was
+  (perhaps compiled out) is unknown; both are recorded as reconstruction, not as recovered text. This is not
+  steering: the construct is required by the code's existence, not chosen to move registers. A source with live
+  branches would refine it.
+  Published: tcmd_alien (103,868 B) + 15 peers STRICT (integ5 control views.c plus the D25 comments; dry run 840).

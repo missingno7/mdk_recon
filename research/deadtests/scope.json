@@ -1,0 +1,98 @@
+{
+  "mdk3dfx": {
+    "base": "00401000",
+    "length": 559616,
+    "sha256": "af094a688b4779389144d8de137a664fbcc074d15a9d0f5f3e752bd7c5deb5d1",
+    "unaligned": {
+      "0042e377": {
+        "container": [
+          6,
+          "jae",
+          "0x42e4f9"
+        ],
+        "ghidra": null
+      },
+      "0046ea6d": {
+        "container": [
+          6,
+          "jae",
+          "0x46ecef"
+        ],
+        "ghidra": null
+      }
+    },
+    "raw_ebp_zero": 261,
+    "raw_dead": 4,
+    "compares": 10471,
+    "candidates": 22,
+    "stack_zero": 2
+  },
+  "mdk95": {
+    "base": "00401000",
+    "length": 594432,
+    "sha256": "03639e0f34f4d844d3b61e950a5b3da2f9319e864b33726b826d496ae65f0b68",
+    "unaligned": {
+      "0046cbcd": {
+        "container": [
+          6,
+          "jae",
+          "0x46ce4f"
+        ],
+        "ghidra": null
+      }
+    },
+    "raw_ebp_zero": 271,
+    "raw_dead": 3,
+    "compares": 11166,
+    "candidates": 29,
+    "stack_zero": 2
+  },
+  "mdkd3d": {
+    "base": "00401000",
+    "length": 578560,
+    "sha256": "02aa102180302a0be7a915d6415dbc84df7939d851a18429fa391080954189d6",
+    "unaligned": {
+      "00436fef": {
+        "container": [
+          6,
+          "jae",
+          "0x437171"
+        ],
+        "ghidra": 6
+      },
+      "0046fcbd": {
+        "container": [
+          6,
+          "jae",
+          "0x46ff3f"
+        ],
+        "ghidra": 6
+      }
+    },
+    "raw_ebp_zero": 270,
+    "raw_dead": 4,
+    "compares": 11046,
+    "candidates": 28,
+    "stack_zero": 2,
+    "assert_strings": []
+  },
+  "demo": {
+    "base": "00010000",
+    "length": 344163,
+    "sha256": "67f24c231dd79ac5e572872cb1366cefaec8608c825f729cea47a0ef923660ca",
+    "unaligned": {
+      "00015938": {
+        "container": [
+          6,
+          "jae",
+          "0x159ba"
+        ],
+        "ghidra": null
+      }
+    },
+    "raw_ebp_zero": 534,
+    "raw_dead": 1,
+    "compares": 6081,
+    "candidates": 32
+  }
+}

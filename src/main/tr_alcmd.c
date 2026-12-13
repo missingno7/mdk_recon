@@ -698,6 +698,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 56: operand = *(short *)xcmdptr;
             xcmdptr += 2;
+            if (operand < 0) {} /* dead test kept by the unoptimised build (D25) */
             if (alien->hitpts < 65000) alien->hitpts += operand;
             if (alien->hitpts <= 0) {
                 alien->hitpts = 0;
@@ -825,6 +826,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 186: ival = *xcmdptr++; /* Mode byte, unused by the PC speed calculation. */
             READ_SCALAR(xdiff)
+            if (ival) {} /* dead test, also on Mac PPC (D25) */
             ydiff = alien->speed;
             alien->framespd = ydiff * 30.0 / xdiff;
             break;

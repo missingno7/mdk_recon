@@ -731,6 +731,41 @@ class Proof(unittest.TestCase):
         self.assertNotEqual(mismatch["status"],"STRICT")
         self.assertIn("conflicting",mismatch["data_errors"]["_BSS"])
 
+    def test_dwarf_is_neither_witness_nor_veto(self):
+        mod = self.compile("int count; int get(void){return count;}")
+        field, = mod.fixups
+        debug = omf.Segment(".debug_info","DWARF",1,0,4,True,
+                            data=bytearray(4),covered=bytearray([1]*4))
+        mod.segments.append(debug)
+        ref = copy.copy(field)
+        ref.seg,ref.off = len(mod.segments)-1,0
+        mod.fixups.append(ref)
+        def proof(db=None):
+            return compare.Comparison(mod,self.img,self.funcs,db or {},{"get_":GET},TU)
+        # A non-image field does not veto the one real HIGHLOW.
+        for debug.name in (".debug_info",".debug_aranges"):
+            row = next(proof().reports())
+            self.assertEqual(row["status"],"STRICT")
+            self.assertEqual(row["data"]["_BSS"]["sites"],["00409678"])
+        # Neither the name nor the class alone is sufficient.
+        for debug.name,debug.cls in ((".debug_info","DATA"),(".debug_other","DWARF")):
+            self.assertIn("unplaced contributing",proof().data_errors["_BSS"])
+        # Even with an apparent image address the field cannot override a
+        # conflicting placement, or provide the only site for a contribution.
+        debug.name,debug.cls = ".debug_info","DWARF"
+        # A different getter's HIGHLOW would imply a valid but wrong BSS.
+        self.assertEqual(self.img.u32_va(0x421790),0x57ebb4)
+        db = {TU+"::segment:.debug_info":0x421790}
+        self.assertEqual(next(proof(db).reports())["status"],"STRICT")
+        db["_count"] = 0x57ebb4
+        wrong = proof(db)
+        self.assertIn("conflicting",wrong.data_errors["_BSS"])
+        self.assertNotEqual(next(wrong.reports())["status"],"STRICT")
+        mod.fixups.remove(field)
+        self.assertFalse(proof(db).obligations)
+        del db["_count"]
+        self.assertFalse(proof(db).obligations)
+
     def test_data_overlap_and_sections(self):
         import object_data
         m = self.compile("int count; int get(void){return count;}")
