@@ -17228,15 +17228,24 @@
    "aliases": [],
    "kind": "func",
    "va": "00428238",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/optjoy.c",
    "provenance": "promote / src/main/optjoy.c",
-   "evidence": "reviewed same-object placement, src/main/optjoy.c joy_menu_ at 004287ac",
-   "witness": {
-    "public": "joy_menu_",
-    "site": 4360108,
-    "target": 4358712,
-    "same_object": true
+   "evidence": "src/main/optjoy.c joy_axis_ full extent 188",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00428238",
+    "status": "hypothesis",
+    "tu": "src/main/optjoy.c",
+    "provenance": "promote / src/main/optjoy.c",
+    "evidence": "reviewed same-object placement, src/main/optjoy.c joy_menu_ at 004287ac",
+    "witness": {
+     "public": "joy_menu_",
+     "site": 4360108,
+     "target": 4358712,
+     "same_object": true
+    }
    }
   },
   "joy_button": {
@@ -19342,15 +19351,24 @@
    "aliases": [],
    "kind": "func",
    "va": "00429eb8",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/optmouse.c",
    "provenance": "promote / src/main/optmouse.c",
-   "evidence": "reviewed same-object placement, src/main/optmouse.c mouse_menu_ at 0042a662",
-   "witness": {
-    "public": "mouse_menu_",
-    "site": 4367970,
-    "target": 4366008,
-    "same_object": true
+   "evidence": "src/main/optmouse.c mouse_axis_ full extent 188",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00429eb8",
+    "status": "hypothesis",
+    "tu": "src/main/optmouse.c",
+    "provenance": "promote / src/main/optmouse.c",
+    "evidence": "reviewed same-object placement, src/main/optmouse.c mouse_menu_ at 0042a662",
+    "witness": {
+     "public": "mouse_menu_",
+     "site": 4367970,
+     "target": 4366008,
+     "same_object": true
+    }
    }
   },
   "mouse_button": {

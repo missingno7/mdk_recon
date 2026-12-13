@@ -1,6 +1,8 @@
 """Run from root with python -B tools/test_permute.py [-v]."""
 import json
 import os
+import re
+import tempfile
 import subprocess
 import sys
 import unittest
@@ -26,6 +28,18 @@ class Edits(unittest.TestCase):
             bounds(s,'f')
             variants.setdefault(edit.label,[]).append(s)
         return variants
+
+    def test_expansion(self):
+        src = 'int f(void) {\n    int a;\n    int b;\n    return VALUE;\n}\n'
+        expanded = src.replace('VALUE','42')
+        lane = SimpleNamespace(src=src,name='f')
+        cache = permute.Expanded(lane,expanded)
+        swap = src.replace('a;','t;').replace('b;','a;').replace('t;','b;')
+        self.assertEqual(cache.apply(swap),swap.replace('VALUE','42'))
+        self.assertIsNone(cache.apply(src.replace('VALUE','43')))
+        self.assertIsNone(cache.apply(src.replace('int b','int c')))
+        with self.assertRaises(ValueError):
+            permute.Expanded(lane,expanded.replace('int b','int c'))
 
     def test_bounds_and_refusals(self):
         src='void f(void);\n/* f() { */\nvoid f(void) { puts("}"); }\n'
@@ -109,6 +123,37 @@ void f(void)
         self.assertNotIn('inline to macro',self.variants(src.replace('x + y','x + x + y')))
         self.assertIn('macro to inline',self.variants('#define sum(x,y) ((x) + (y))\n'+f))
 
+    def test_scope_and_initialized_declarations(self):
+        src = 'void f(int a)\n{\n    int x;\n    if (a) {\n        x = a;\n        use(x);\n    }\n}'
+        narrow, = self.variants(src)['narrow scope']
+        self.assertIn('if (a) {\n        int x;',narrow)
+        self.assertIn(src,self.variants(narrow)['lift scope'])
+        self.assertNotIn('narrow scope',self.variants(src.replace('x = a;','x += a;')))
+        split = 'void f(void)\n{\n    int x;\n    int y = 2;\n}'
+        merged, = self.variants(split)['merge declarations']
+        self.assertIn(split,self.variants(merged)['split declarations'])
+
+    def test_statement_forms(self):
+        src = ('void f(int x, int y)\n{\n    x += y;\n    y = y + 1;\n'
+               '    if (x + 1 < y)\n        x++;\n    else\n        --y;\n}')
+        variants = self.variants(src)
+        for k in ('expanded update','compound update','comparison order','invert arms','increment'):
+            self.assertIn(k,variants)
+        self.assertNotIn('swap updates',variants)
+        self.assertIn('swap updates',self.variants(src.replace('x += y','x += 2')))
+        self.assertNotIn('increment',self.variants('int f(int x)\n{\n    return x++;\n}'))
+
+    def test_reuse_and_copy(self):
+        src = 'void f(int x)\n{\n    use(x + 1);\n    use(x + 1);\n}'
+        variant, = self.variants(src)['reuse expression']
+        self.assertEqual(variant.count('use(offset)'),2)
+        self.assertIn('remove temporary',self.variants(variant))
+        self.assertNotIn('reuse expression',self.variants(src.replace(';',';\n    ++x;',1)))
+        src = 'int f(int x)\n{\n    int local = x;\n    return local;\n}'
+        self.assertIn('return x;',self.variants(src)['remove parameter copy'][0])
+        for change in ('x++;','local = 0;','escape(&x);'):
+            self.assertNotIn('remove parameter copy',self.variants(src.replace('return',change+'\n    return')))
+
     def test_trace_declarators(self):
         src='int f(void)\n{\n    int a, b;\n    char *p;\n    return __LINE__;\n}'
         edit,=arrangements(src,'f',dict(a=3,p=5),[(1,0,(5,3))])
@@ -166,10 +211,21 @@ class Ranking(unittest.TestCase):
         self.assertTrue(any(len(steps)==2 for _,steps in batch))
         self.assertEqual(8,len(set(s for s,_ in batch)))
 
+    def test_opportunities(self):
+        rows = [self.row(n,'STRICT') for n in ('target','old','claimed','new','held')]
+        rows[-1]['held'] = True
+        rows.append(self.row('unknown','RELOC_NORMALIZED'))
+        self.assertEqual(set(permute.opportunities(rows,'target',{'claimed'},{'old'})),{'new'})
+        self.assertEqual(permute.c_name('_window_proc@16'),'window_proc')
+
     def test_cap(self):
         with patch('permute.os.cpu_count',return_value=1):
             self.assertEqual(permute.workers(100)[0],1)
-        self.assertLessEqual(permute.workers(100)[0],4)
+        with patch('permute.os.cpu_count',return_value=32), patch('permute.cpu_load',return_value=0):
+            self.assertEqual(permute.workers()[0],24)
+            self.assertEqual(permute.workers(3)[0],3)
+        with patch('permute.os.cpu_count',return_value=32), patch('permute.cpu_load',return_value=.875):
+            self.assertEqual(permute.workers()[0],2)
 
 
 @unittest.skipUnless(os.environ.get('PERMUTE_INTEGRATION')=='1',
@@ -177,15 +233,26 @@ class Ranking(unittest.TestCase):
 class Watcom(unittest.TestCase):
     def test_seed_and_fresh_gate(self):
         fixture=Path('candidates/core14')
+        root=Path(os.environ.get('PERMUTE_TEST_ROOT',permute.BUILD/'perm'))
+        # The old core14 candidate predates the complete hotspot_struct
+        # definition in traverse.h. Remove only the redundant fixture body.
+        root.mkdir(exist_ok=True,parents=True)
+        scratch = tempfile.TemporaryDirectory(dir=root)
+        self.addCleanup(scratch.cleanup)
+        source = Path(scratch.name)/'fan.c'
+        fan = (fixture/'fan.c').read_text('latin1')
+        if 'struct hotspot_struct {' in Path('src/include/traverse.h').read_text('latin1'):
+            fan = re.sub(r'typedef struct hotspot_struct [{][^}]+[}]', 'typedef struct hotspot_struct',fan)
+        source.write_text(fan,'latin1')
         runs=[]
         for jobs in (1,4):
             name='t'+uuid.uuid4().hex[:8]
-            command=[sys.executable,'-B','tools/permute.py',str(fixture/'fan.c'),'FAN_CheckFan',
+            command=[sys.executable,'-B','tools/permute.py',str(source),'FAN_CheckFan','--root',str(root),
                      '--tu','src/main/fan.c','--placements',str(fixture/'fan.placements.json'),
                      '--test-symbols',str(fixture/'bindings.json'),'--out',name,'--seed','27',
                      '--iterations','8','--jobs',str(jobs)]
             subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
-            output=permute.BUILD/'perm'/name
+            output=root/name
             summary=permute.load_json(output/'summary.json')
             self.assertTrue(summary['fresh_review'] and summary['test_only'])
             self.assertEqual(summary['baseline']['status'],'DIFF')

@@ -40,8 +40,8 @@ void mouse_label(int row, char *key)
 void mouse_axis(int axis, char *label, char *mapping, float value)
 {
     char *text = resource_find(mapping);
-    int y = 350 - (5 - axis)*16;
     int x;
+    int y = 350 - (5 - axis)*16;
     draw_text(axis + 4 == mouse_row, 90, y, text);
     text = resource_find(label);
     draw_text(0, 60, y, text);

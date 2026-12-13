@@ -2419,8 +2419,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "254a2e39b90e71aa4da3ee429d801ab5ea0cae1265ffc8c88304c73a69354498",
-   "preprocessed_sha256": "a2e5f9d0fdbeb8752910d4ed4d521dcf76c8b3bfe03b2ff3725ab113f005f495",
+   "source_sha256": "242c3c398dcf3829d043598091a599aae8660abc3fa718a3755c3bad51963586",
+   "preprocessed_sha256": "1043bf146b9f12006a40927062a986ae934bc9f7a78ee3a8f15fcb98cdc2e01a",
    "functions": {
     "test_joy_": {
      "va": "00428130",
@@ -2430,6 +2430,11 @@
     "joy_label_": {
      "va": "004281d8",
      "size": 96,
+     "local": false
+    },
+    "joy_axis_": {
+     "va": "00428238",
+     "size": 188,
      "local": false
     },
     "open_joystick_": {
@@ -2463,8 +2468,7 @@
     }
    },
    "peers": {
-    "joy_button_row_": "004282f4",
-    "joy_axis_": "00428238"
+    "joy_button_row_": "004282f4"
    },
    "data_version": 1,
    "data": {
@@ -2476,6 +2480,8 @@
       "00428159",
       "00428167",
       "00428180",
+      "004282b9",
+      "004282c5",
       "00428559",
       "00428686",
       "004286ec",
@@ -2487,10 +2493,6 @@
       "00428caa",
       "00428cbe",
       "00428cc5"
-     ],
-     "excluded": [
-      "004282bb",
-      "004282c7"
      ],
      "sha256": "b2d8e8c855990a9fba8a0d12d4108074c1f3a4866271eac97d2cc5a2e4a2cc84"
     }
@@ -2516,8 +2518,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "2dc6c7f31cfd6fd6e812f71d3a01038b97cf5c3c7ff8c3b97e23edac16006a9f",
-   "preprocessed_sha256": "38da892da20d3c4fa3d5f0781428f91e3ab1c36c0ac1e3d3c4e55534275c2123",
+   "source_sha256": "cd6adea64a441e2d07209e1243f7c8c1b60d7de4ab05fc53f4110356389b53ce",
+   "preprocessed_sha256": "fe42d8da4ad3a62d06e84693fca2ae0d8f06f18f7463831ecd1b9512b6812b6b",
    "functions": {
     "test_mouse_": {
      "va": "00429d40",
@@ -2527,6 +2529,11 @@
     "mouse_label_": {
      "va": "00429e58",
      "size": 96,
+     "local": false
+    },
+    "mouse_axis_": {
+     "va": "00429eb8",
+     "size": 188,
      "local": false
     },
     "open_mouse_": {
@@ -2561,8 +2568,7 @@
     }
    },
    "peers": {
-    "mouse_button_row_": "00429f74",
-    "mouse_axis_": "00429eb8"
+    "mouse_button_row_": "00429f74"
    },
    "data_version": 1,
    "data": {
@@ -2571,6 +2577,8 @@
      "size": 112,
      "section": "DGROUP",
      "sites": [
+      "00429f39",
+      "00429f45",
       "0042a169",
       "0042a4be",
       "0042a4d7",
@@ -2583,10 +2591,6 @@
       "0042a88c",
       "0042a896",
       "0042a8bc"
-     ],
-     "excluded": [
-      "00429f3b",
-      "00429f47"
      ],
      "sha256": "c45138641b1593a80ae98b57ee8e4b2e96ce890c57cf14751db516166bbf4a26"
     }

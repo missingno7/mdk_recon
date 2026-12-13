@@ -316,6 +316,10 @@ def catalogue(src,name):
     a,b = bounds(src,name)
     body = src[a:b]
     lines = list(line_info(body,a))
+    yield from layout(body,a,lines)
+    yield from statement_forms(lines)
+    yield from independent_updates(lines,body,a)
+    yield from temporaries(src,body,a,lines)
     yield from declarations(body,a,lines)
     yield from loops(body,a,lines,src)
     yield from pressure(body,a,lines,src)
@@ -521,3 +525,189 @@ def loop_indices(body,base):
         for k in range(len(order)+1):
             replacement = ''.join(order[:k])+head[4]+''.join(order[k:])+tail
             yield Edit('separate loops and lift locals',base+2,base+end,replacement)
+
+# Keep the existing plain-declaration parser for trace and layout consumers.
+# This subset additionally handles initializers without embedded commas.
+INITIAL = re.compile(r'((?:unsigned |signed )?\w+) +(\**\w+(?: *= *[^,;{}]+)?(?:, *\**\w+(?: *= *[^,;{}]+)?)*)\Z')
+UPDATE = re.compile(r'('+ID+r') *([+*-])= *([^;]+);')
+ATOM = r'(?:'+ACCESS+r'|\d+[uUlL]*)'
+TERM = ATOM+r'(?: +[+-] +'+ATOM+r')?'
+COMPARE = re.compile(r'('+TERM+r') *(==|!=|<=|>=|<|>) *('+TERM+r')')
+REPEATED = re.compile(r'(?<=[(,=]) *('+ID+r' *[+*-] *(?:\d+|'+ID+r')) *(?=[,);])')
+
+
+def initialized(s):
+    if not s.endswith(';'):
+        return
+    m = INITIAL.fullmatch(s[:-1])
+    if m and m[1] not in ('return','goto','case','else','static','const','register','struct','typedef'):
+        return m[1], re.split(', *',m[2])
+
+
+def layout(body,base,lines):
+    """Preserve initialization order. Move only uninitialized constant-size locals."""
+    mask = clean(body)
+    stack,blocks = [],[]
+    for i,c in enumerate(mask):
+        if c=='{':
+            stack.append(i)
+        elif c=='}':
+            blocks.append((stack.pop(),i))
+    for i,(off,pad,s) in enumerate(lines):
+        d = initialized(s) or decl(s)
+        if not d:
+            continue
+        typ,items = d
+        pos = off-base
+        end = pos+len(s)
+        if len(items)>1 and '=' in s:
+            yield Edit('split declarations',off,base+end,('\n'+pad).join(typ+' '+v+';' for v in items))
+        if i+1<len(lines):
+            p,ind,t = lines[i+1]
+            other = initialized(t)
+            if ind==pad and other and typ==other[0] and not body[end:p-base].strip():
+                yield Edit('merge declarations',off,p+len(t),s[:-1]+', '+', '.join(other[1])+';')
+            if ind==pad and other and ('=' in s or '=' in t) and not body[end:p-base].strip():
+                # Move an uninitialized declaration past an initializer only
+                # if doing so cannot introduce a reference to a new name.
+                if (('=' in s) != ('=' in t) and not
+                    (set(map(bare,items)) & references(t) or set(map(bare,other[1])) & references(s))):
+                    yield Edit('declaration order',off,p+len(t),t+body[end:p-base]+s)
+        if (len(items)!=1 or '=' in s or not body[end:].startswith('\n')
+                or re.search(r'\[(?!\d+\])',s)):
+            continue
+        name = bare(items[0])
+        uses = [m.start() for m in re.finditer(r'\b'+name+r'\b',mask) if not pos<=m.start()<end]
+        if not uses:
+            continue
+        scopes = [(a,b) for a,b in blocks if a<pos<b]
+        a,b = scopes[0]
+        if min(uses)<end or max(uses)>=b or re.search(r'\b(?:goto|static)\b',mask[a:b]):
+            continue
+        # A nested block with a loop may depend on the previous iteration.
+        # Require a fresh write before any read when entering a narrower scope.
+        inner = next(((l,r) for l,r in blocks if end<l<min(uses)<=max(uses)<r),None)
+        if inner and re.match(name+r'(?:\[\d+\])?\s*=(?!=)',mask[min(uses):]) and not re.search(
+                r'&\s*'+name+r'\b',mask[end:]):
+            l,r = inner
+            if body[l:l+2]=='{\n' and not re.search(r'\b(?:case|default)\b',mask[l:r]):
+                indent = re.match(r'[ \t]*',body[l+2:])[0]
+                yield Edit('narrow scope',off-len(pad),base+l+2,body[end+1:l+2]+indent+s+'\n')
+        if len(scopes)>1:
+            outer = scopes[1][0]
+            if body[outer:outer+2]=='{\n':
+                indent = re.match(r'[ \t]*',body[outer+2:])[0]
+                yield Edit('lift scope',base+outer+2,base+end+1,indent+s+'\n'+body[outer+2:pos-len(pad)])
+
+
+def statement_forms(lines):
+    for i,(off,pad,s) in enumerate(lines):
+        end = off+len(s)
+        m = UPDATE.fullmatch(s)
+        if m and pure(m[3]) and not re.fullmatch(r'\w+ [*+-]= \w+;',s):
+            yield Edit('expanded update',off,end,f'{m[1]} = {m[1]} {m[2]} ({m[3]});')
+        m = re.fullmatch(r'('+ID+r') *= *\1 *([+*-]) *('+ATOM+r'|\([^;]+\));',s)
+        if m and pure(m[3]):
+            yield Edit('compound update',off,end,f'{m[1]} {m[2]}= {m[3]};')
+        if s.startswith('for') and s.count(';')==2:
+            start = s.rfind(';')+1
+            for m in re.finditer(r'(?:^|,) *(?:(\+\+|--)('+ID+r')|('+ID+r')(\+\+|--)) *(?=[,)])',s[start:]):
+                a = m.start(1) if m[1] else m.start(3)
+                new = m[2]+m[1] if m[1] else m[4]+m[3]
+                yield Edit('increment',off+start+a,off+start+a+len(new),new)
+        for m in COMPARE.finditer(s):
+            before,after = s[:m.start()].rstrip(),s[m.end():].lstrip()
+            if not (before.endswith(('(', ',', '&&', '||', ';')) or before=='return'):
+                continue
+            if not after.startswith((')', ',', '&&', '||', ';', '?')) or m[1]==m[3]:
+                continue
+            if (before.endswith('(') or before=='return') and after.startswith((')', ';')) and re.fullmatch(
+                    r'(?:'+ACCESS+r'|\d+) (?:==|!=|<=|>=|<|>) (?:'+ACCESS+r'|\d+)',m[0]):
+                continue  # already emitted by expressions()
+            op = m[2].translate(str.maketrans('<>','><'))
+            yield Edit('comparison order',off+m.start(),off+m.end(),f'{m[3]} {op} {m[1]}')
+        if i+3<len(lines) and re.fullmatch(r'if *\(.*\)',s):
+            (_,ind,t),(_,ep,other),(p,op,u) = lines[i+1:i+4]
+            if (other=='else' and ep==pad and ind==op and len(ind)>len(pad)
+                    and all(re.fullmatch(r'[^;{}]+;',x) and not x.startswith(('if','for','while')) for x in (t,u))):
+                yield Edit('invert arms',off,p+len(u),f'if (!{s[2:].strip()})\n{ind}{u}\n{pad}else\n{ind}{t}')
+
+
+def temporaries(src,body,base,lines):
+    """Limit substitution to stable plain int values in straight-line code."""
+    params = clean(src[:base]).rstrip().rsplit('(',1)[-1].rstrip(')')
+    args = set(re.findall(r'(?:^|,)\s*int +('+ID+r')\s*(?=,|$)',params))
+    ints = set(args)
+    uses = {}
+    for i,(off,pad,s) in enumerate(lines):
+        d = initialized(s)
+        if d and d[0]=='int' and len(pad)==4:
+            ints.update(bare(v) for v in d[1] if not v.startswith('*'))
+        if not d and len(pad)==4 and s.endswith(';'):
+            for m in REPEATED.finditer(s):
+                if references(m[1])<=ints:
+                    uses.setdefault(m[1],[]).append(i)
+        m = re.fullmatch(r'int +('+ID+r') *= *('+ID+r'|'+ID+r' *[+*-] *(?:\d+|'+ID+r'));',s)
+        if not m or not references(m[2])<=ints or m[1] in references(m[2]):
+            continue
+        name,expr = m.groups()
+        if expr.isidentifier() and expr not in args:
+            continue
+        tail = body[off-base+len(s):]
+        if name not in references(clean(tail)) or clean(tail)!=tail or not tail.startswith('\n'):
+            continue
+        if (not stable(tail,references(expr)|{name}) or
+                re.search(r'(?:[.>]|\w+ +)'+name+r'\b',tail.replace('return ','(')) or
+                re.search(r'\b(?:goto|case|default)\b',tail)):
+            continue
+        label = 'remove parameter copy' if expr in args else 'remove temporary'
+        value = expr if expr in args else '('+expr+')'
+        yield Edit(label,off-len(pad),base+len(body),rename(tail.removeprefix('\n'),{name:value}))
+    temp = next((n for n in ('offset','result','total') if n not in references(src)),None)
+    if not temp:
+        return
+    for expr,indices in uses.items():
+        if len(indices)<2:
+            continue
+        first,last = indices[0],indices[-1]
+        a,pad,_ = lines[first]
+        b,_,s = lines[last]
+        part = body[a-base:b-base+len(s)]
+        if (not lines[first-1][2].endswith((';','{','}')) or not stable(part,references(expr))
+                or any(re.search(r'&\s*\b'+n+r'\b',clean(body)) for n in references(expr))
+                or any(ind!=pad or not t.endswith(';') or initialized(t)
+                       or re.match(r'(if|while|for|goto)\b',t) for _,ind,t in lines[first:last+1])):
+            continue
+        changed = REPEATED.sub(lambda m:m[0].replace(expr,temp) if m[1]==expr else m[0],part)
+        nested = ('\n'+pad+'    ').join(line.lstrip() for line in changed.splitlines())
+        yield Edit('reuse expression',a,b+len(s),
+                   f'{{\n{pad}    int {temp} = {expr};\n{pad}    {nested}\n{pad}}}')
+
+
+def stable(text,names):
+    for n in names:
+        if re.search(r'(?:&|\+\+|--)\s*\b'+n+r'\b|\b'+n+r'\b\s*(?:\+\+|--|[-+*/%&|^<>]*=(?!=))',text):
+            return False
+    return True
+
+
+def independent_updates(lines,body,base):
+    """Swap adjacent scalar updates or writes to distinct constant array slots."""
+    write = re.compile(r'('+ID+r')(?:\[(\d+)\])? *([+*-]?=)(?!=) *(.+);')
+    for i in range(1,len(lines)-1):
+        a,pad,left = lines[i]
+        b,ind,right = lines[i+1]
+        if (ind!=pad or not lines[i-1][2].endswith((';','{','}'))
+                or body[a-base+len(left):b-base].strip()):
+            continue
+        x,y = write.fullmatch(left),write.fullmatch(right)
+        if not x or not y or not pure(x[4]) or not pure(y[4]):
+            continue
+        if x[2] and y[2] and x[1]==y[1]:
+            if (int(x[2])==int(y[2]) or x[1] in references(x[4]+ ' '+y[4])
+                    or not re.search(r'\b'+x[1]+r'\[\d+\];',body[:a-base])):
+                continue
+        elif (x[2] or y[2] or x[3]==y[3]=='=' or x[1] in references(right)
+              or y[1] in references(left) or not re.fullmatch(r'[\w +()-]+',x[4]+y[4])):
+            continue
+        yield Edit('swap updates',a,b+len(right),right+body[a-base+len(left):b-base]+left)

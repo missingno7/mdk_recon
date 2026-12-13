@@ -1,0 +1,446 @@
+{
+  "rates": [
+    {
+      "path": "perm/before",
+      "name": "ALIEN_Strafe_",
+      "workers": 4,
+      "seed": 4404,
+      "load": 0.1480519480519481,
+      "trials": 96,
+      "search_seconds": 27.926,
+      "wall_with_review": 28.837,
+      "trials_per_sec": 3.438,
+      "initial_diff": 5,
+      "first": {
+        "id": 38,
+        "elapsed": 12.068,
+        "steps": [
+          "declaration order",
+          "declarators"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 97,
+        "duplicates": 71
+      },
+      "preprocessing": null,
+      "applicable": null,
+      "incidental": null
+    },
+    {
+      "path": "fast",
+      "name": "ALIEN_Strafe_",
+      "workers": 23,
+      "seed": 4404,
+      "load": 0.19259259259259254,
+      "trials": 96,
+      "search_seconds": 7.052,
+      "wall_with_review": 8.243,
+      "trials_per_sec": 13.613,
+      "initial_diff": 5,
+      "first": {
+        "id": 38,
+        "elapsed": 3.186,
+        "steps": [
+          "declaration order",
+          "declarators"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 97,
+        "preprocessed": 4,
+        "duplicates": 71
+      },
+      "preprocessing": "verified",
+      "applicable": 11,
+      "incidental": {}
+    },
+    {
+      "path": "after",
+      "name": "ALIEN_Strafe_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13978494623655913,
+      "trials": 96,
+      "search_seconds": 5.819,
+      "wall_with_review": 6.818,
+      "trials_per_sec": 16.498,
+      "initial_diff": 5,
+      "first": {
+        "id": 47,
+        "elapsed": 3.135,
+        "steps": [
+          "split declarations",
+          "declaration order"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 97,
+        "preprocessed": 5,
+        "duplicates": 69
+      },
+      "preprocessing": "verified",
+      "applicable": 12,
+      "incidental": {}
+    },
+    {
+      "path": "rate",
+      "name": "ALIEN_Strafe_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.15816326530612246,
+      "trials": 96,
+      "search_seconds": 5.843,
+      "wall_with_review": 6.723,
+      "trials_per_sec": 16.43,
+      "initial_diff": 5,
+      "first": {
+        "id": 47,
+        "elapsed": 3.128,
+        "steps": [
+          "split declarations",
+          "declaration order"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 97,
+        "preprocessed": 5,
+        "duplicates": 69
+      },
+      "preprocessing": "verified",
+      "applicable": 12,
+      "incidental": {}
+    },
+    {
+      "path": "rate3",
+      "name": "ALIEN_Strafe_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.1728971962616822,
+      "trials": 96,
+      "search_seconds": 5.977,
+      "wall_with_review": 7.008,
+      "trials_per_sec": 16.062,
+      "initial_diff": 5,
+      "first": {
+        "id": 47,
+        "elapsed": 3.219,
+        "steps": [
+          "split declarations",
+          "declaration order"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 97,
+        "preprocessed": 5,
+        "duplicates": 69
+      },
+      "preprocessing": "verified",
+      "applicable": 12,
+      "incidental": {}
+    }
+  ],
+  "old_generator_identical": true,
+  "queue": [
+    {
+      "path": "q43/q000",
+      "name": "ALIEN_Strafe_",
+      "workers": 22,
+      "seed": 4404,
+      "load": 0.24822695035460995,
+      "trials": 48,
+      "search_seconds": 4.832,
+      "wall_with_review": 6.164,
+      "trials_per_sec": 9.934,
+      "initial_diff": 5,
+      "first": {
+        "id": 47,
+        "elapsed": 4.821,
+        "steps": [
+          "split declarations",
+          "declaration order"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 49,
+        "preprocessed": 3,
+        "duplicates": 32
+      },
+      "preprocessing": "verified",
+      "applicable": 12,
+      "incidental": {}
+    },
+    {
+      "path": "q43/q001",
+      "name": "SndPlay_",
+      "workers": 22,
+      "seed": 4404,
+      "load": 0.24822695035460995,
+      "trials": 16,
+      "search_seconds": 2.272,
+      "wall_with_review": 5.964,
+      "trials_per_sec": 7.042,
+      "initial_diff": 10,
+      "first": {
+        "id": 12,
+        "elapsed": 2.069,
+        "steps": [
+          "declaration order"
+        ],
+        "closure": "closed",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 17,
+        "rejected": 3,
+        "duplicates": 12,
+        "preprocessed": 6
+      },
+      "preprocessing": "verified",
+      "applicable": 16,
+      "incidental": {}
+    },
+    {
+      "path": "q43/q002",
+      "name": "create_sample_buffer_",
+      "workers": 22,
+      "seed": 4404,
+      "load": 0.24822695035460995,
+      "trials": 40,
+      "search_seconds": 3.944,
+      "wall_with_review": 6.01,
+      "trials_per_sec": 10.142,
+      "initial_diff": 17,
+      "first": {
+        "id": 39,
+        "elapsed": 3.774,
+        "steps": [
+          "if scope",
+          "declaration order",
+          "declaration order",
+          "declaration order"
+        ],
+        "closure": "closed",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 41,
+        "preprocessed": 22,
+        "duplicates": 21
+      },
+      "preprocessing": "verified",
+      "applicable": 14,
+      "incidental": {}
+    }
+  ],
+  "six": [
+    {
+      "path": "fix/q000",
+      "name": "draw_color_test_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13585746102449892,
+      "trials": 12,
+      "search_seconds": 2.143,
+      "wall_with_review": 6.404,
+      "trials_per_sec": 5.6,
+      "initial_diff": 44,
+      "first": null,
+      "best": "DIFF",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 13,
+        "duplicates": 9,
+        "rejected": 2
+      },
+      "preprocessing": "no plain declarations",
+      "applicable": 6,
+      "incidental": {}
+    },
+    {
+      "path": "fix/q001",
+      "name": "_window_proc@16",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13585746102449892,
+      "trials": 12,
+      "search_seconds": 2.181,
+      "wall_with_review": 6.452,
+      "trials_per_sec": 5.502,
+      "initial_diff": 46,
+      "first": null,
+      "best": "DIFF",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 13,
+        "rejected": 1,
+        "duplicates": 11
+      },
+      "preprocessing": "verified",
+      "applicable": 8,
+      "incidental": {}
+    },
+    {
+      "path": "fix/q002",
+      "name": "joy_axis_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13585746102449892,
+      "trials": 12,
+      "search_seconds": 3.098,
+      "wall_with_review": 6.455,
+      "trials_per_sec": 3.873,
+      "initial_diff": 141,
+      "first": {
+        "id": 4,
+        "elapsed": 2.173,
+        "steps": [
+          "declaration order"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 13,
+        "duplicates": 9
+      },
+      "preprocessing": "verified",
+      "applicable": 5,
+      "incidental": {}
+    },
+    {
+      "path": "fix/q003",
+      "name": "mouse_axis_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13585746102449892,
+      "trials": 12,
+      "search_seconds": 3.006,
+      "wall_with_review": 6.447,
+      "trials_per_sec": 3.992,
+      "initial_diff": 141,
+      "first": {
+        "id": 4,
+        "elapsed": 2.158,
+        "steps": [
+          "declaration order"
+        ],
+        "closure": "pending-binding",
+        "status": "STRICT"
+      },
+      "best": "STRICT",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 13,
+        "duplicates": 9
+      },
+      "preprocessing": "verified",
+      "applicable": 5,
+      "incidental": {}
+    },
+    {
+      "path": "fix/q004",
+      "name": "CHUNK_GetBlit_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13585746102449892,
+      "trials": 12,
+      "search_seconds": 3.858,
+      "wall_with_review": 6.793,
+      "trials_per_sec": 3.11,
+      "initial_diff": 166,
+      "first": null,
+      "best": "DIFF",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 13,
+        "duplicates": 8
+      },
+      "preprocessing": "verified",
+      "applicable": 10,
+      "incidental": {}
+    },
+    {
+      "path": "fix/q005",
+      "name": "password_shift_",
+      "workers": 24,
+      "seed": 4404,
+      "load": 0.13585746102449892,
+      "trials": 12,
+      "search_seconds": 2.18,
+      "wall_with_review": 6.438,
+      "trials_per_sec": 5.505,
+      "initial_diff": 121,
+      "first": null,
+      "best": "DIFF",
+      "fresh_review": true,
+      "counts": {
+        "compiles": 13,
+        "duplicates": 11
+      },
+      "preprocessing": "verified",
+      "applicable": 4,
+      "incidental": {}
+    }
+  ],
+  "control": {
+    "path": "peer3",
+    "name": "joy_button_row_",
+    "workers": 24,
+    "seed": 4404,
+    "load": 0.17647058823529416,
+    "trials": 5,
+    "search_seconds": 0.694,
+    "wall_with_review": 1.673,
+    "trials_per_sec": 7.205,
+    "initial_diff": 126,
+    "first": null,
+    "best": "DIFF",
+    "fresh_review": true,
+    "counts": {
+      "compiles": 6,
+      "duplicates": 3
+    },
+    "preprocessing": "verified",
+    "applicable": 5,
+    "incidental": {
+      "joy_axis_": {
+        "id": 4,
+        "elapsed": 0.691,
+        "va": "00428238",
+        "size": 188,
+        "closure": "pending-binding"
+      }
+    }
+  }
+}

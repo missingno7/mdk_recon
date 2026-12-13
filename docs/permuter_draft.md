@@ -10,7 +10,7 @@ the repository root with the usual 64-bit Windows Python 3.11 and Capstone.
 Pick a fresh short run name. Supply the entire candidate C file, the target C
 name or OMF public, the canonical TU name and the same placement arguments as
 `tools/try.py`. For a decorated public such as `_WinMain@16`, pass the public
-as the target and add `--function WinMain` for the C spelling.
+as the target. Use `--function WinMain` to override the inferred C spelling.
 
 ```powershell
 python -B tools/permute.py candidates/core02/col_lut.c reset_colour_nodes --tu src/main/col_lut.c --placements candidates/core02/col_lut.placements.json --out nodes1 --seed 27 --iterations 256
@@ -24,8 +24,14 @@ current oracle. It can supply bindings alongside placements. **Every result
 using a fixture is conditional and ineligible for acceptance.**
 
 The program copies the input and adjacent headers into scratch. Use the same
-header tree throughout a run. It uses `cc.compile_one` with the explicit
+header tree throughout a run. The control uses `cc.compile_one` with the
 `base` profile, including the TU-relative compiler filename when supplied.
+Search workers reuse the verified compiler installation and private work
+directories. Each target tries preprocessing once. Reuse requires an identical
+control object key and an unchanged declaration prefix in the expanded text.
+Only permutations of plain declaration lines within that prefix use this cache.
+Other trials compile from source. Check `preprocessing` and `counts.preprocessed`.
+The preparation probes and fresh gate replay are outside the trial count.
 Paths for nested includes can still refer to the original lane. Keep them
 short and available. There is no flag search.
 
@@ -37,8 +43,8 @@ short and available. There is no flag search.
   These two invocations are outside the search count. Check `counts.compiles`
   for actual search attempts including the baseline, and `elapsed` for
   seconds including the final replay.
-* `--jobs` defaults to four with a ceiling of four per run, reduced according
-  to a startup CPU sample. Use one per lane when running four lanes together.
+* `--jobs` defaults to 75% of logical CPUs. A startup load sample limits the
+  pool to estimated idle CPUs less two, with a minimum of one.
   A worker only builds an isolated source/object pair. Results enter the
   search in submission order. Use a fixed iteration budget and `--seed` for
   replay. Wall time, temporary paths and raw OMF hashes can vary.
@@ -49,6 +55,25 @@ short and available. There is no flag search.
   scored. A failed sampling batch can end a run early. This says nothing
   about exhaustive coverage. `--stop` drains the first batch with a target
   STRICT result, including conditional fixture hits.
+
+## Run a queue
+
+Use a CSV with columns `TU,name` for the canonical path and public. Optional
+`src`, `function` and `seconds` override the source path, C spelling and
+per-function budget. Paths are relative to the repository root.
+
+```powershell
+python -B tools/permute.py --queue research/perm5/queue.csv --seconds 120 --seed 27 --stop --out batch1
+```
+
+Active functions share one compiler pool. Each admits at most eight builds
+per batch. The timer starts when that function begins search, including
+control, preparation and worker waits. Batch draining and final review can
+extend elapsed time. Each row has its own directory, starting at `q000`.
+`queue.json` lists directories, startup load, pool size and row errors. Other
+rows continue on failure and the command exits nonzero if any failed.
+Use `--root` for a different scratch parent under `build/`. Trace guidance
+and test fixtures are single-target options.
 
 ## Review a result
 
@@ -71,6 +96,13 @@ outcome and elapsed time. `diffs.jsonl` has the corresponding unified diffs.
 The full peer-safe STRICT list includes distinct sources with identical
 objects. Each has a `hit<ID>.diff`. Only the top result gets automatic fresh
 replay. Rebuild any other choice independently with the original lane options.
+
+`applicable` and `edits` report the initial catalogue size and counts by
+kind before sampling. They do not predict the number of compilable variants.
+Each peer-safe trial reports new unclaimed, unheld STRICT peers under
+`opportunities`. The summary's `incidental` maps each such peer to its first
+trial ID and extent. Inspect its `hit<ID>.diff` and replay it separately.
+An incidental hit alone does not trigger `--stop`.
 
 `compare.Comparison.reports` is the verdict authority. It uses the project
 inventory and symbol context, resolves fixups and checks complete extents.
@@ -95,7 +127,10 @@ rounding, loop termination, call effects, macros and line-sensitive diagnostics.
 The edits use a limited text recognizer. They include adjacent declaration and
 statement permutations, local captures, scope and loop changes, struct grouping
 and copies, helper substitution, casts, numeric spellings and indexed or pointer
-access. These are hypotheses. Some will fail to compile or change semantics.
+access. Also check declaration splits and merges, moves across block boundaries,
+compound assignments, prefix and postfix updates, reversed comparisons,
+inverted branches, repeated integer expressions and parameter copies.
+These are hypotheses. Some will fail to compile or change semantics.
 The helper and macro edits can affect other functions. Reject any questionable
 change, minimize a successful one and rerun the lane's usual proof. No behavioral
 equivalence or object-wide acceptance follows from a search score.
@@ -136,4 +171,5 @@ The prediction is a heuristic even for a zero-loss proposal.
 real seeded runs with different concurrency requests, set
 `$env:PERMUTE_INTEGRATION = '1'` for that command on a checkout containing
 the core14 candidate and its fixture. This leaves two short test directories
-under `build/perm` with receipts for inspection.
+under `build/perm` with receipts for inspection. Set `PERMUTE_TEST_ROOT`
+to select another short scratch directory under `build/`.
