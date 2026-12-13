@@ -43,3 +43,9 @@ the residue is 16 `CMP AL,AH` encoded with the other direction bit (32 B). MASM 
 like the original but writes 3-byte alignment fill reversed. TASM 3.x/4.x/5.0 and WASM are further off; GNU as
 reproduces everything (control only). Hypothesis: an intermediate or later ML (6.10, 6.10a, 6.11a-d, 6.12-6.14)
 was used. Not in C:\tools; obtaining one needs the user's OK.
+Update 2026-12-13: with the user's approval, Microsoft's official ML611D/ML612/ML613/ML614 patches (from the
+ftp.microsoft.com archive, hashes in candidates/asm02/masm_versions.json) were applied to MASM 6.11 copies.
+6.11d: 77/85; 6.12-6.14: 61/85 (alignment fill changes too). All 6.11+ emit `38 E0` for `cmp al,ah`; the
+original has `3A C4` like MASM 6.00, whose 3-byte fill is reversed. Remaining candidates: a serviced 6.0x
+(6.00a/b) or 6.10/6.10a, not on the Microsoft archive. Interim plan: integrate the 77 byte-equal functions
+under a pinned MASM 6.11d reproducing profile (per function STRICT, as for D28); the 8 others stay DIFF.
