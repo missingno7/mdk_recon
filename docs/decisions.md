@@ -154,3 +154,10 @@ must be recorded here with justification and review.
   medium rung. Four medium passes (tr_damp, traverse, stream, tr_alien) gained 0 bytes for USD 5.01. Same-size
   residue goes to the free permuter; SHAPE residue (size differs) goes to high effort with a per-function build
   budget. Medium remains the default for first passes and completions of new ground.
+- 2026-12-13 D27 (supervisor review of build/infra7/REPORT.md): during promotion only, a TU may supersede its
+  own pinned CONST, CONST2 or _DATA record with the same segment name after fresh proof under D15-D20/D24. Every
+  old STRICT claim must replay with unchanged identity, extent, scope and obligations. The new record must cover
+  the entire old DGROUP interval, keep every proven incoming HIGHLOW at its VA and match the locked image digest.
+  Smaller or disjoint replacements, a lost proven site, or a segment rename still need separate review. The
+  superseded record is kept in the promotion JSON. Ordinary verification keeps exact record equality.
+  Controls: lost function, changed literal, missing witness, shrinkage and overlap all refuse (test_gate 42/42).

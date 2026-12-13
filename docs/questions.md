@@ -30,3 +30,9 @@ integ4 added an alias header: 49 Mac source spellings are #defined to the PC lab
 reserves (conflicts). Bytes are unaffected, but the source carries a translation layer. Retire it in the Mac rename
 pass: amend the DB identities (symbols.py amend, with evidence from research/mac/conflicts.csv), then drop the
 header.
+
+## Q11: base-d2 output depends on the scratch path
+infra7 observed that nested or long scratch paths can change tr_alcmd.c output under base-d2 (consistent with
+the recycled-memory alignment state, research/align). Canonical verification and promotion must use the
+default short scratch root (as verify.py does). Open: the mechanism (path length in the compiler's memory
+image?), a threshold, and whether the original build path can be inferred from the alignment state.

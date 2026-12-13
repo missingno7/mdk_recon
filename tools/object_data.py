@@ -1,7 +1,10 @@
 """Independent HIGHLOW witnesses for complete Watcom object contributions."""
 from collections import defaultdict
 
-ALLOWED = {"CONST","CONST2","_DATA","_BSS"}
+from common import sha256_bytes
+
+INITIALIZED = {"CONST","CONST2","_DATA"}
+ALLOWED = INITIALIZED | {"_BSS"}
 
 # Watcom -d2 SEGDEFs discarded by the non-debug image link. Require
 # both the class and an observed name. Unknown segments still contribute.
@@ -136,31 +139,31 @@ def infer(c, anchors, retry=None):
         if (f.self_rel or f.loc not in (9,13) or not f.frame or f.frame[0]!=1 or
                 c.m.groups[f.frame[1]][0]!="FLAT" or
                 not all(c.m.segments[f.seg].covered[f.off:f.off+4])):
-            errors[d] = "unsupported incoming field or out-of-range target"
+            errors[d] = f"unsupported incoming field at {src.name}+{f.off:x}"
             continue
         if src.cls.upper()=="CODE":
             owner = next(((lo,v,n) for a,b,lo,v,n in sources[f.seg] if a<=f.off and f.off+4<=b),None)
             if owner is None:
-                errors[d] = "unplaced incoming public"
+                errors[d] = f"unplaced incoming public at {src.name}+{f.off:x}"
                 continue
             lo,v,n = owner
             site = v+f.off-lo
             if offset>=c.m.segments[d].size:
                 offset = indexed(c,f,d,offset,v,site)
                 if offset is None or n in different_peers:
-                    errors[d] = "out-of-range target"
+                    errors[d] = f"out-of-range target at {site:08x} ({n})"
                     continue
                 c.indexed[f.seg,f.off] = (d,offset)
             if retry and d in retry and n in different_peers:
                 excluded[d].append((n,site,offset,different_peers[n]))
                 continue
             if site+4>int(c.funcs[v]["end"],16):
-                errors[d] = "incoming field beyond inventory extent"
+                errors[d] = f"incoming field beyond inventory extent at {site:08x} ({n})"
                 continue
             refs[d].append((None,site,offset,n))
         else:
             if offset>=c.m.segments[d].size:
-                errors[d] = "out-of-range target"
+                errors[d] = f"out-of-range target at {src.name}+{f.off:x}"
                 continue
             refs[d].append((f.seg,f.off,offset,src.name))
 
@@ -179,9 +182,9 @@ def infer(c, anchors, retry=None):
                     continue
                 base = c.img.u32_va(site)-off
                 if not inside(c.img,c.m.segments[d],base):
-                    errors[d] = f"{n} implies invalid range at {base:x}"
+                    errors[d] = f"{n} at {site:08x} implies invalid range at {base:x}"
                 elif d in bases and bases[d]!=base:
-                    errors[d] = f"conflicting bases at {site:08x}"
+                    errors[d] = f"conflicting bases at {site:08x} ({n} implies {base:08x}, expected {bases[d]:08x})"
                 elif d not in bases:
                     bases[d] = base
                     changed = True
@@ -191,16 +194,17 @@ def infer(c, anchors, retry=None):
     for d,fields in refs.items():
         for si,pos,off,n in fields:
             if si is not None and si not in bases:
-                errors[d] = "unplaced contributing data segment"
+                errors[d] = f"unplaced contributing data segment {n}+{pos:x}"
     for d,fields in refs.items():
         sites = sorted(pos if si is None else bases[si]+pos for si,pos,_,_ in fields
                        if si is None or si in bases)
-        if any(b-a<4 for a,b in zip(sites,sites[1:])):
-            errors[d] = "duplicate incoming sites"
+        for a,b in zip(sites,sites[1:]):
+            if b-a<4:
+                errors[d] = f"duplicate incoming sites {a:08x}, {b:08x}"
         for si,pos,off,n in fields:
             if off<0 and not any(i is None and p==INDEXED[pos][-1] and o==0
                                  for i,p,o,_ in fields):
-                errors[d] = "missing independent indexed base"
+                errors[d] = f"missing independent indexed base for {pos:08x}"
         if excluded[d] and (any(si==d for si,_,_,_ in fields) or
                             (d not in named and not independent(fields,c.claims))):
             errors.setdefault(d,"insufficient independent claim sites or self-reference")
@@ -266,11 +270,47 @@ def obligations(rows, claims):
     return out
 
 
+def superseded(img, old, current):
+    """Only for promotion. Both records refer to the same TU and locked image.
+
+    The new STRICT readers must still own the old bytes and witness every
+    retained HIGHLOW at its original VA. Excluded DIFF coordinates are not
+    witnesses. They are derived afresh and pinned again on ordinary replay.
+    """
+    replaced = {}
+    for name,prior in old.items():
+        new = current.get(name)
+        if new == prior:
+            continue
+        if not new or name not in INITIALIZED:
+            raise ValueError(f"lost or changed data obligation {name} at {prior['va']}")
+        start = int(prior["va"],16)
+        base = int(new["va"],16)
+        end = start+prior["size"]
+        if not (prior["section"]==new["section"]=="DGROUP" and
+                base<=start<end<=base+new["size"]):
+            raise ValueError(f"{name} at {base:08x}+{new['size']:x} does not cover "
+                             f"prior bytes [{start:08x},{end:08x})")
+        # A rebase may change every local offset. The pinned image target
+        # at a retained site is invariant, as is the old subrange digest.
+        missing = set(prior["sites"])-set(new["sites"])
+        if missing:
+            raise ValueError(f"{name} lost proven sites {sorted(missing)}")
+        content = img.read_va(base,new["size"])
+        if new.get("sha256")!=sha256_bytes(content):
+            raise ValueError(f"{name} unproven initialized bytes at {base:08x}+{new['size']:x}")
+        if prior.get("sha256")!=sha256_bytes(content[start-base:end-base]):
+            raise ValueError(f"{name} prior digest mismatch at {start:08x}+{prior['size']:x}")
+        replaced[name] = prior
+    return replaced
+
+
 def reserve(used,tu,records):
     for name,r in records.items():
         start = int(r["va"],16)
         end = start+r["size"]
         for a,b,owner in used:
             if start<b and a<end:
-                raise ValueError(f"data overlap {tu}/{name} with {owner}")
+                raise ValueError(f"data overlap {tu}/{name} with {owner} "
+                                 f"at [{max(a,start):08x},{min(b,end):08x})")
         used.append((start,end,tu+"/"+name))

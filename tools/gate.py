@@ -94,9 +94,33 @@ def compile_checked(src, tu, profile, segments=False):
         return mod, stamp
 
 
+class GateComparison(compare.Comparison):
+    """Keep the original whole-buffer failure details for gate diagnostics."""
+    def __init__(self, *args, **kwargs):
+        self.failures = {}
+        super().__init__(*args,**kwargs)
+
+    def evaluate(self, si, lo, hi, va, public=None):
+        proof = super().evaluate(si,lo,hi,va,public)
+        seg = self.m.segments[si]
+        if seg.name in object_data.INITIALIZED and proof["status"]!="STRICT":
+            details = proof["problems"]+proof["missing"]
+            if not all(seg.covered):
+                details.append(f"first uncovered byte at +{seg.covered.index(0):x}")
+            self.failures[seg.name] = f"{va:08x} " + ", ".join(details)
+        return proof
+
+    def reports(self):
+        for row in super().reports():
+            for name,reason in row.get("data_errors",{}).items():
+                if reason=="whole segment proof failed" and name in self.failures:
+                    row["data_errors"][name] = reason+" at "+self.failures[name]
+            yield row
+
+
 def rebuild(src, tu, profile, context, at, find=False, segments=False, data_map=None, legacy=False):
     mod,stamp = compile_checked(src,tu,profile,segments)
-    return list(compare.Comparison(mod,*context,at,tu,find,data_map,legacy).reports()),stamp
+    return list(GateComparison(mod,*context,at,tu,find,data_map,legacy).reports()),stamp
 
 
 def accepted(rows):
@@ -105,10 +129,35 @@ def accepted(rows):
             for r in rows if r["status"] == "STRICT"}
 
 
-def protect(old, new):
+def failure_details(rows, names):
+    errors = {}
+    details = []
+    for r in rows:
+        errors.update(r.get("data_errors",{}))
+        if r["name"] in names:
+            details.extend(r.get("problems",[])+r.get("missing",[]))
+    details = [f"{n} {reason}" for n,reason in errors.items()]+details[:6]
+    return " ("+", ".join(details)+")" if details else ""
+
+
+def protect(old, new, rows=()):
     for name, row in old.items():
         if new.get(name) != row:
-            raise ValueError(f"lost or changed STRICT extent {name}")
+            raise ValueError(f"lost or changed STRICT extent {name}"+failure_details(rows,{name}))
+
+
+def check_records(tu, expected, records, rows):
+    if records==expected:
+        return
+    changes = []
+    for name in sorted(records.keys() | expected.keys()):
+        old,new = expected.get(name,{}),records.get(name,{})
+        if old==new:
+            continue
+        fields = sorted(k for k in old.keys() | new.keys() if old.get(k)!=new.get(k))
+        sites = sorted(set(old.get("sites",[])) ^ set(new.get("sites",[])))
+        changes.append(f"{name} {fields}"+(f" at {sites[:4]}" if sites else ""))
+    raise ValueError(f"{tu}: data obligations changed "+", ".join(changes)+failure_details(rows,()))
 
 
 class Claims(set):
@@ -151,14 +200,14 @@ def verify(state, sources=None, catalog=None):
             peer = publics.get(name)
             if not peer or peer["va"]!=int(addr,16) or peer["va"] not in ctx[1]:
                 raise ValueError(f"{tu}: missing or moved peer {name}")
-        if not legacy and records!=entry["data"]:
-            raise ValueError(f"{tu}: data obligations changed")
+        if not legacy:
+            check_records(tu,entry["data"],records,rows)
         object_data.reserve(used,tu,records)
         if any(entry[k] != v for k,v in stamp.items()):
             raise ValueError(f"{tu}: build inputs changed")
         if not entry["functions"]:
             raise ValueError("empty accepted TU")
-        protect(entry["functions"], accepted(rows))
+        protect(entry["functions"], accepted(rows),rows)
         for result in rows:
             if result["status"]=="STRICT_RESTORED":
                 seen.restored.add(result["va"])

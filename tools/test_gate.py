@@ -10,6 +10,7 @@ import compare
 import funcmap
 import gate
 import libscan
+import object_data
 import omf
 import pe
 import progress
@@ -19,7 +20,7 @@ import tumap
 import xref
 import promote
 import symbols
-from common import CONFIG, INFRA, ROOT, dump_json, load_json
+from common import CONFIG, ROOT, dump_json, load_json, scratch
 
 LEAF = 0x421128
 PADDED = 0x4040e0
@@ -35,8 +36,7 @@ class Proof(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        INFRA.mkdir(parents=True,exist_ok=True)
-        cls.work = tempfile.TemporaryDirectory(dir=INFRA)
+        cls.work = tempfile.TemporaryDirectory(dir=scratch())
         cls.addClassCleanup(cls.work.cleanup)
         cls.root = Path(cls.work.name)
         cls.img = pe.load()
@@ -377,7 +377,6 @@ class Proof(unittest.TestCase):
 
     def test_lane_receipts_and_manifest(self):
         import os
-        from common import scratch
         lane = self.root/"lane"
         manifest = self.root/"places.json"
         dump_json(manifest,{TU:["idle_=00421128"]})
@@ -466,7 +465,6 @@ class Proof(unittest.TestCase):
     def test_literal_pointer_checks(self):
         # A conflicting pointer owner cannot place the literal pool. All
         # its pointers still have to agree at its observed array origin.
-        import object_data
         mod,at = self.vector("src/main/stats.c",0x431b00,0x43390c)
         def trial():
             return compare.Comparison(mod,self.img,self.funcs,{},at)
@@ -709,12 +707,63 @@ class Proof(unittest.TestCase):
             promote.publish(dict(version=1,oracle=self.img.name,tus={}),{})
             self.assertEqual(symbols.ledger()["tus"],{})
 
+    def test_initialized_transition(self):
+        # Two adjacent trig literals. Add the earlier one so the contribution
+        # grows backwards and the old reader's local addend must change.
+        header = "#include <math.h>\n"
+        sine = "float sine(float a){return sin(a * 0.01745329251994328);}\n"
+        cosine = "float cosine(float a){return cos(a * 0.01745329251994328);}\n"
+        state = dict(version=1,oracle=self.img.name,tus={})
+        db = {}
+        src = self.source(header+cosine+IDLE)
+        state,_ = promote.proposal(state,src,TU,"base",{"cosine_":0x4402cc,"idle_":LEAF},catalog=db)
+        old = state["tus"][TU]
+        self.assertEqual(old["data"]["CONST"]["sites"],["004402d5"])
+        draft = dict(db)
+        def grow(body, infer=False, diagnostics=None):
+            return promote.proposal(state,self.source(header+body),TU,"base",{"sine_":0x4402b4},
+                                    infer,catalog=draft,diagnostics=diagnostics)
+
+        with self.assertRaisesRegex(ValueError,"lost or changed STRICT extent idle_"):
+            grow(sine+cosine+"int idle(void){return 1;}")
+        for infer in (False,True):
+            with self.assertRaisesRegex(ValueError,r"CONST .*00496bfc byte mismatch at \+"):
+                grow(sine.replace("0.017","0.018")+cosine+IDLE,infer)
+        with self.assertRaisesRegex(ValueError,"conflicting bases at 004402bd"):
+            grow(cosine+sine+IDLE)
+
+        self.assertEqual(draft,db)
+        receipt = {}
+        proposed,_ = grow(sine+cosine+IDLE,diagnostics=receipt)
+        entry = proposed["tus"][TU]
+        self.assertEqual(receipt["superseded_data"],old["data"])
+        self.assertEqual(set(entry["functions"]),{"sine_","cosine_","idle_"})
+        gate.protect(old["functions"],entry["functions"])
+        record = entry["data"]["CONST"]
+        self.assertEqual((record["va"],record["size"]),("00496bfc",16))
+        self.assertEqual(record["sites"],["004402bd","004402d5"])
+        self.assertEqual(old["data"]["CONST"]["size"],8)
+        with self.assertRaisesRegex(ValueError,"lost proven sites.*004402d5"):
+            object_data.superseded(self.img,old["data"],{"CONST":dict(record,sites=["004402bd"])})
+        with self.assertRaisesRegex(ValueError,"does not cover"):
+            object_data.superseded(self.img,entry["data"],old["data"])
+        with self.assertRaisesRegex(ValueError,"lost or changed data obligation CONST"):
+            object_data.superseded(self.img,old["data"],{})
+        with self.assertRaisesRegex(ValueError,"prior digest mismatch"):
+            object_data.superseded(self.img,{"CONST":dict(record,sha256="wrong")},entry["data"])
+        # A stale pin still fails ordinary replay, even when supersedable.
+        entry["data"] = old["data"]
+        with self.assertRaisesRegex(ValueError,"obligations changed CONST.*004402bd"):
+            gate.verify(proposed,{TU:src},draft)
+
     def test_inferred_bss_and_obligations(self):
         src = self.source("int count; int get(void){return count;}")
         db = {}
         accepted,rows = promote.proposal(dict(version=1,oracle=self.img.name,tus={}),src,TU,
                                           "base",{"get_":GET},catalog=db)
         record = accepted["tus"][TU]["data"]["_BSS"]
+        with self.assertRaisesRegex(ValueError,"lost or changed data obligation _BSS"):
+            object_data.superseded(self.img,{"_BSS":record},{"_BSS":dict(record,excluded=["00409678"])})
         self.assertEqual(record,dict(va="004d4e60",size=4,section=".bss",sites=["00409678"]))
         self.assertEqual(rows[0]["closure"],"pending-binding")
         self.assertEqual(gate.verify(accepted,{TU:src},db)[1].pending,{GET})
@@ -767,7 +816,6 @@ class Proof(unittest.TestCase):
         self.assertFalse(proof(db).obligations)
 
     def test_data_overlap_and_sections(self):
-        import object_data
         m = self.compile("int count; int get(void){return count;}")
         bss = next(s for s in m.segments if s and s.name=="_BSS")
         self.assertTrue(object_data.inside(self.img,bss,0x4d4e60))

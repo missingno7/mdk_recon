@@ -21,7 +21,8 @@ def imply(rows, catalog, ctx, tu, at):
         if r["name"] not in at or r["status"]!="RELOC_NORMALIZED":
             continue
         if not r["unbound"] or len(r["unbound"])!=len(r["missing"]):
-            raise ValueError(f"{r['name']} has unproven object or import references")
+            raise ValueError(f"{r['name']} has unproven object or import references"+
+                             gate.failure_details(rows,{r["name"]}))
         for field in r["unbound"]:
             name,va,target = field["name"],field["va"],field["target"]
             kind = "func" if field["relative"] or va in funcs else "data"
@@ -92,7 +93,7 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     data_map = {n:int(v,16) for n,v in old.get("data_map",{}).items()}
     data_map.update(reviewed)
     def evaluate(context,placement):
-        rows = list(compare.Comparison(mod,*context,placement,tu,data_map=data_map,claims=at).reports())
+        rows = list(gate.GateComparison(mod,*context,placement,tu,data_map=data_map,claims=at).reports())
         if diagnostics is not None:
             diagnostics["rows"] = compare.receipt(rows)
             if "segments" in stamp:
@@ -110,11 +111,13 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     db = symbols.bindings(*ctx[:2],proposed,catalog=draft)
     rows = evaluate((*ctx[:2],db),at)
     claims = gate.accepted(rows)
-    gate.protect(old.get("functions",{}),claims)
+    gate.protect(old.get("functions",{}),claims,rows)
     if not claims:
-        raise ValueError("no STRICT claims")
-    if at.keys()-claims.keys():
-        raise ValueError("requested placement did not pass STRICT: "+str(sorted(at.keys()-claims.keys())))
+        raise ValueError("no STRICT claims"+gate.failure_details(rows,at))
+    failed = at.keys()-claims.keys()
+    if failed:
+        raise ValueError(f"requested placement did not pass STRICT: {sorted(failed)}"+
+                         gate.failure_details(rows,failed))
     if at:
         claims = {k:v for k,v in claims.items() if k in at or k in old.get("functions",{})}
     for name,r in claims.items():
@@ -122,9 +125,6 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
         symbols.record(draft,*ctx[:2],name,int(r["va"],16),"func","matched",tu,
                        f"{tu} {name} full extent {r['size']}",tu if r["local"] else "")
     data = object_data.obligations(rows,claims)
-    for n,r in old.get("data",{}).items():
-        if data.get(n)!=r:
-            raise ValueError(f"lost or changed data obligation {n}")
     proposed["tus"][tu] = dict({k:v for k,v in stamp.items() if k!="segments"},
                               functions=claims,peers=peers,data_version=1,data=data,
                               data_map={n:f"{v:08x}" for n,v in data_map.items()} if data else {})
@@ -132,7 +132,12 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     # placements in the replay (only the site map may locate data fields).
     final_db = symbols.bindings(*ctx[:2],proposed,catalog=draft)
     rows = evaluate((*ctx[:2],final_db),{})
-    gate.protect(claims,gate.accepted(rows))
+    gate.protect(claims,gate.accepted(rows),rows)
+    replay = object_data.obligations(rows,claims)
+    gate.check_records(tu,data,replay,rows)
+    replaced = object_data.superseded(ctx[0],old.get("data",{}),replay)
+    if replaced and diagnostics is not None:
+        diagnostics["superseded_data"] = replaced
     return proposed,rows,draft
 
 
