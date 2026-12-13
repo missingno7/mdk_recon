@@ -1,0 +1,12 @@
+--- a/D:/Prog/mdk_recon/src/share/winsound.c
++++ b/D:/Prog/mdk_recon/src/share/winsound.c
+@@ -292,8 +292,8 @@
+ void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
+ {
+     BufferSlot *slot;
++    SoundBuffer *copy, *buffer;
+     BufferSlot *duplicate;
+-    SoundBuffer *buffer, *copy;
+     LONG result;
+ 
+     if (!direct_sound_ready)

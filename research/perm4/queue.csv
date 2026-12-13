@@ -1,0 +1,35 @@
+va,name,TU,size,diff_bytes,diff_kind
+00460a6c,pick_waypoint8_,src/main/tr_alops.c,696,2,register
+00407f38,COL_Reset_,src/main/col_lut.c,80,3,register
+0043d7bc,destroy_alien_quiet_,src/main/tr_alien.c,200,4,register
+0040e5f4,DRAW_SortAndDrawPolyList_,src/share/drawobj.c,208,5,scheduling
+0045ec18,ALIEN_Strafe_,src/main/tr_alops.c,476,5,stack slot
+0043a89c,animate_alien_,src/main/tr_alien.c,724,6,stack slot
+00476afc,render_d3d_test_,src/d3d/optd3d.c,1260,7,register
+00406590,CHUNK_ProcessBubble_,src/main/chunks.c,552,8,scheduling
+00471290,d3d_set_material_,src/d3d/d3d_execute.c,1656,8,register
+00473ebc,init_direct_draw_,src/main/ddraw.c,1112,9,scheduling
+00460d24,jump_to_dest_,src/main/tr_alops.c,476,10,scheduling
+0046f19c,SndPlay_,src/share/winsound.c,316,10,register
+0046d1e8,GiveDampPickup_,src/main/tr_pick.c,608,11,scheduling
+00410874,FALL3D_GenerateLUTs_,src/main/fall_3d.c,528,12,stack slot
+0043bd38,arena_aliens_,src/main/tr_alien.c,960,14,scheduling
+0046e6a4,sample_joystick_,src/share/wininput.c,548,15,stack slot
+0046f078,create_sample_buffer_,src/share/winsound.c,292,17,stack slot
+0045f588,hit_vec_bbox_2_noz_,src/main/tr_alops.c,1012,19,stack slot
+00404690,blit_scaled_to_frame_,src/share/blit_scale.c,616,20,scheduling
+0042b468,draw_diagnostic_lines_,src/main/optperf.c,96,23,scheduling
+0040a51c,nextDemo_,src/main/demo.c,436,24,scheduling
+00461e88,create_bullet_,src/main/tr_bull.c,1276,25,scheduling
+004210ac,HUD_ReadBitmaps_,src/main/hud.c,120,27,scheduling
+0043eb48,Alien2AlienBBoxHit_,src/main/tr_alien.c,848,27,scheduling
+004159d4,large_width_,src/main/gf_text.c,76,33,scheduling
+00415b8c,text_width_,src/main/gf_text.c,76,33,scheduling
+00475b4c,sky_draw_,src/d3d/gfxtback.c,1141,35,scheduling
+0040e770,model_draw_triangle_,src/main/draw_tri.c,3880,36,scheduling
+00463174,BulletTurn_,src/main/tr_bull.c,824,38,stack slot
+0040a9e0,ENDLEV_Init_,src/main/endlev.c,684,40,scheduling
+004061d8,CHUNK_Process_,src/main/chunks.c,604,41,scheduling
+004392a4,STREAMER_Update_,src/main/streamer.c,432,42,scheduling
+004258a0,draw_color_test_,src/main/optdispl.c,160,44,scheduling
+0046fc94,_window_proc@16,src/share/window.c,776,46,scheduling

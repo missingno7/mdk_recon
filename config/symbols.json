@@ -55,15 +55,24 @@
    "aliases": [],
    "kind": "func",
    "va": "0045ec18",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/tr_alops.c",
    "provenance": "promote / src/main/tr_alops.c",
-   "evidence": "reviewed same-object placement, src/main/tr_alops.c thome_weak_ at 0045e510",
-   "witness": {
-    "public": "thome_weak_",
-    "site": 4580624,
-    "target": 4582424,
-    "same_object": true
+   "evidence": "src/main/tr_alops.c ALIEN_Strafe_ full extent 476",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0045ec18",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alops.c",
+    "provenance": "promote / src/main/tr_alops.c",
+    "evidence": "reviewed same-object placement, src/main/tr_alops.c thome_weak_ at 0045e510",
+    "witness": {
+     "public": "thome_weak_",
+     "site": 4580624,
+     "target": 4582424,
+     "same_object": true
+    }
    }
   },
   "Alien2AlienBBoxHit": {
@@ -4640,14 +4649,23 @@
    "aliases": [],
    "kind": "func",
    "va": "0046f19c",
-   "status": "hypothesis",
-   "tu": "src/main/3d_sound.c",
-   "provenance": "promote / src/main/3d_sound.c",
-   "evidence": "src/main/3d_sound.c sound_play_3d_ field 00402e81, addend 00000000",
-   "witness": {
-    "public": "sound_play_3d_",
-    "site": 4206209,
-    "target": 4649372
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndPlay_ full extent 316",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f19c",
+    "status": "hypothesis",
+    "tu": "src/main/3d_sound.c",
+    "provenance": "promote / src/main/3d_sound.c",
+    "evidence": "src/main/3d_sound.c sound_play_3d_ field 00402e81, addend 00000000",
+    "witness": {
+     "public": "sound_play_3d_",
+     "site": 4206209,
+     "target": 4649372
+    }
    }
   },
   "SndPoll": {
@@ -10136,15 +10154,25 @@
    "kind": "func",
    "va": "0046f078",
    "scope": "src/share/winsound.c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/share/winsound.c",
    "provenance": "promote / src/share/winsound.c",
-   "evidence": "reviewed same-object placement, src/share/winsound.c SndLoad_ at 0046f3f9",
-   "witness": {
-    "public": "SndLoad_",
-    "site": 4649977,
-    "target": 4649080,
-    "same_object": true
+   "evidence": "src/share/winsound.c create_sample_buffer_ full extent 292",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046f078",
+    "scope": "src/share/winsound.c",
+    "status": "hypothesis",
+    "tu": "src/share/winsound.c",
+    "provenance": "promote / src/share/winsound.c",
+    "evidence": "reviewed same-object placement, src/share/winsound.c SndLoad_ at 0046f3f9",
+    "witness": {
+     "public": "SndLoad_",
+     "site": 4649977,
+     "target": 4649080,
+     "same_object": true
+    }
    }
   },
   "create_texture": {

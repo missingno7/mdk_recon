@@ -405,8 +405,8 @@ void hurt_damp(int, Point3D *);
 void ALIEN_Strafe(alien_data *a, Point3D *dir)
 {
     int hitdamp = 0;
+    float d1, d;
     Point3D target, hit;
-    float d, d1;
     arena_struct *room;
 
     d1 = DOT(dir, damp_loc);

@@ -9176,8 +9176,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "2e439fc73d11bbf8d81f1fc468d41091981e5856ed5a7dd05b1869a696325b5d",
-   "preprocessed_sha256": "385ea8083dba3da74836439aa66dd5c27ba67958b7938762c02bba3a8b921a49",
+   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "preprocessed_sha256": "45f204683d0e22b5f5e355387586c7df5a2b66bbd1774ad78d2a98623cf26dcc",
    "functions": {
     "alloc_sound_buffer_": {
      "va": "0046ec98",
@@ -9251,6 +9251,16 @@
      "size": 52,
      "local": false
     },
+    "create_sample_buffer_": {
+     "va": "0046f078",
+     "size": 292,
+     "local": true
+    },
+    "SndPlay_": {
+     "va": "0046f19c",
+     "size": 316,
+     "local": false
+    },
     "SndStop_": {
      "va": "0046f2d8",
      "size": 52,
@@ -9282,9 +9292,7 @@
      "local": false
     }
    },
-   "peers": {
-    "create_sample_buffer_": "0046f078"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "_BSS": {
@@ -9695,8 +9703,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "30ecb61c18a2d2108248f5955663161682db93fa820958adf8124ff036b4eacf",
-   "preprocessed_sha256": "0851d309c56e0973aa4328261210b10662a82a840813a9c869ea60531940b61f",
+   "source_sha256": "99e00fbdc399475d3ac61dbcaf500263e65b07f71aa2899b2025458b27f79957",
+   "preprocessed_sha256": "51cb84cae34d8518ae98fffdf8f566aa3879d17a76d4224a47593b121a93fa97",
    "functions": {
     "angle_to_": {
      "va": "0045da40",
@@ -9736,6 +9744,11 @@
     "tgrav_alien_": {
      "va": "0045e74c",
      "size": 196,
+     "local": false
+    },
+    "ALIEN_Strafe_": {
+     "va": "0045ec18",
+     "size": 476,
      "local": false
     },
     "find_model_part_": {
@@ -9859,9 +9872,7 @@
      "local": false
     }
    },
-   "peers": {
-    "ALIEN_Strafe_": "0045ec18"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "CONST": {
@@ -9911,6 +9922,11 @@
       "0045e729",
       "0045e7cb",
       "0045e7eb",
+      "0045ec75",
+      "0045ecc5",
+      "0045ecdd",
+      "0045ecf8",
+      "0045ed65",
       "0045ee98",
       "0045fcff",
       "0045fdc7",
@@ -9986,11 +10002,6 @@
       "0045ea37",
       "0045eaaf",
       "0045eb0e",
-      "0045ec75",
-      "0045ecc5",
-      "0045ecdd",
-      "0045ecf8",
-      "0045ed65",
       "0045f00f",
       "0045f213",
       "0045f2e7",

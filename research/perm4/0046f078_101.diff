@@ -1,0 +1,16 @@
+--- a/D:/Prog/mdk_recon/src/share/winsound.c
++++ b/D:/Prog/mdk_recon/src/share/winsound.c
+@@ -258,10 +258,10 @@
+ static void create_sample_buffer(BufferSlot *slot, int options)
+ {
+     PcmFormat wave;
++    SoundBuffer *buffer;
++    DWORD locked_bytes;
++    void *samples;
+     SoundBufferDesc desc;
+-    SoundBuffer *buffer;
+-    void *samples;
+-    DWORD locked_bytes;
+ 
+     memset(&wave, 0, sizeof(wave));
+     wave.channels = slot->channels;

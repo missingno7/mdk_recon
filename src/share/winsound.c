@@ -258,10 +258,10 @@ void SndPan(void *handle, int pan)
 static void create_sample_buffer(BufferSlot *slot, int options)
 {
     PcmFormat wave;
-    SoundBufferDesc desc;
     SoundBuffer *buffer;
-    void *samples;
     DWORD locked_bytes;
+    void *samples;
+    SoundBufferDesc desc;
 
     memset(&wave, 0, sizeof(wave));
     wave.channels = slot->channels;
@@ -292,8 +292,8 @@ static void create_sample_buffer(BufferSlot *slot, int options)
 void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
 {
     BufferSlot *slot;
+    SoundBuffer *copy, *buffer;
     BufferSlot *duplicate;
-    SoundBuffer *buffer, *copy;
     LONG result;
 
     if (!direct_sound_ready)
