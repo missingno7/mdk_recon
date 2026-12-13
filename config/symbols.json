@@ -3335,10 +3335,10 @@
    "aliases": [],
    "kind": "func",
    "va": "0040a9e0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040a9e0 ENDLEV_Init high | src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
+   "evidence": "Mac high pc_names 0040a9e0. Body writes ending state 40aa10, frees aliens 40ab47 and invokes ENDLEV_SortPolyIn twice 40ac4d/7a.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378831,
@@ -3350,13 +3350,28 @@
     "va": "0040a9e0",
     "status": "hypothesis",
     "tu": "src/main/password.c",
-    "provenance": "promote / src/main/password.c",
-    "evidence": "src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0040a9e0 ENDLEV_Init high | src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
     "witness": {
-     "public": "PauseCode_",
+     "public": "check_passwords_",
      "site": 4378831,
      "target": 4237792
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0040a9e0",
+     "status": "hypothesis",
+     "tu": "src/main/password.c",
+     "provenance": "promote / src/main/password.c",
+     "evidence": "src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
+     "witness": {
+      "public": "PauseCode_",
+      "site": 4378831,
+      "target": 4237792
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -5550,10 +5565,10 @@
    "aliases": [],
    "kind": "func",
    "va": "0046d1e8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046d1e8 GiveDampPickup high | research/crosswalk/names.csv#0046d1e8 GiveDampPickup medium | src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
+   "evidence": "Mac and PS1 high 0046d1e8. Body checks player+bc 46d245, updates indexed counts 46d2a3 then calls GenerateMessage 46d2bc.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376289,
@@ -5565,13 +5580,28 @@
     "va": "0046d1e8",
     "status": "hypothesis",
     "tu": "src/main/password.c",
-    "provenance": "promote / src/main/password.c",
-    "evidence": "src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0046d1e8 GiveDampPickup high | research/crosswalk/names.csv#0046d1e8 GiveDampPickup medium | src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
     "witness": {
-     "public": "PauseCode_",
+     "public": "check_passwords_",
      "site": 4376289,
      "target": 4641256
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046d1e8",
+     "status": "hypothesis",
+     "tu": "src/main/password.c",
+     "provenance": "promote / src/main/password.c",
+     "evidence": "src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
+     "witness": {
+      "public": "PauseCode_",
+      "site": 4376289,
+      "target": 4641256
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -8223,8 +8253,8 @@
   "STREAM_init": {
    "va": "00433b50",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "research/mac/pc_names.csv#00433b50 STREAM_init high | research/crosswalk/names.csv#00433b50 STREAM_init high | src/main/options.c options_action_ field 00426a5e, addend 00000000",
+   "status": "confirmed",
+   "evidence": "Mac and PS1 high 00433b50. Body clears level memory, messages and frames then sets up textures 433c21, loads sounds and HUD bitmaps 433e93.",
    "provenance": "original",
    "aliases": [],
    "tu": "src/main/options.c",
@@ -8232,23 +8262,38 @@
     "va": "00433b50",
     "kind": "func",
     "status": "hypothesis",
-    "evidence": "src/main/options.c options_action_ field 00426a5e, addend 00000000",
-    "provenance": "promote / src/main/options.c",
+    "evidence": "research/mac/pc_names.csv#00433b50 STREAM_init high | research/crosswalk/names.csv#00433b50 STREAM_init high | src/main/options.c options_action_ field 00426a5e, addend 00000000",
+    "provenance": "original",
     "aliases": [],
     "tu": "src/main/options.c",
     "previous": {
      "va": "00433b50",
      "kind": "func",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
-     "provenance": "research/crosswalk high",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/options.c options_action_ field 00426a5e, addend 00000000",
+     "provenance": "promote / src/main/options.c",
+     "aliases": [],
+     "tu": "src/main/options.c",
+     "previous": {
+      "va": "00433b50",
+      "kind": "func",
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
+      "provenance": "research/crosswalk high",
+      "aliases": []
+     },
+     "witness": {
+      "public": "options_action_",
+      "site": 4352606,
+      "target": 4406096
+     }
     },
     "witness": {
      "public": "options_action_",
      "site": 4352606,
      "target": 4406096
-    }
+    },
+    "name_class": "original"
    },
    "witness": {
     "public": "options_action_",
@@ -9147,14 +9192,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004923f0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkfopen.c",
-   "provenance": "promote / src/main/mdkfopen.c",
-   "evidence": "src/main/mdkfopen.c DataPath_ field 004237d6, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Hash-pinned wc110 clib istable member at archive offset 504784, __IsTable +0. Entire 257-byte _DATA unique in DGROUP. Independent +1 class table tests in nextDemo 40a56b and gf_text_smallleft 415c62.",
    "witness": {
     "public": "get_cdpath_",
     "site": 4339670,
     "target": 4793328
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004923f0",
+    "status": "hypothesis",
+    "tu": "src/main/mdkfopen.c",
+    "provenance": "promote / src/main/mdkfopen.c",
+    "evidence": "src/main/mdkfopen.c DataPath_ field 004237d6, addend 00000000",
+    "witness": {
+     "public": "get_cdpath_",
+     "site": 4339670,
+     "target": 4793328
+    }
    }
   },
   "_LDScale10x": {
@@ -10244,14 +10303,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00492500",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mem.c",
-   "provenance": "promote / src/main/mem.c",
-   "evidence": "src/main/mem.c MemTerm_ field 0042488f, addend 00000034",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Hash-pinned wc110 clib iob member offset 108560, ___iob +0, all 525 initialized bytes unique in DGROUP. Third packed FILE at +52 has write flag and handle 2 as required by stderr.",
    "witness": {
     "public": "MemTerm_",
     "site": 4343951,
     "target": 4793652
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00492500",
+    "status": "hypothesis",
+    "tu": "src/main/mem.c",
+    "provenance": "promote / src/main/mem.c",
+    "evidence": "src/main/mem.c MemTerm_ field 0042488f, addend 00000034",
+    "witness": {
+     "public": "MemTerm_",
+     "site": 4343951,
+     "target": 4793652
+    }
    }
   },
   "__isindst": {
@@ -12372,14 +12445,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911a4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c end_options_ field 00426510, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init_binfile 426151 tests guard then sets it at 426170 before open_archive 426176. Lifetime ends in options_finit 426530.",
    "witness": {
     "public": "options_finit_",
     "site": 4351248,
     "target": 4788644
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911a4",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c end_options_ field 00426510, addend 00000000",
+    "witness": {
+     "public": "options_finit_",
+     "site": 4351248,
+     "target": 4788644
+    }
    }
   },
   "arena_aliens": {
@@ -12422,8 +12509,8 @@
   "arena_list": {
    "va": "00574ae0",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00574ae0 arena_list high | src/main/savegame.c storeAlien_ field 0042f04b, addend 00000000",
+   "status": "confirmed",
+   "evidence": "MAIN.SYM high research/crosswalk/globals.csv#00574ae0 00419c6c base used with 0x466 steps vs PS gp+4e20 and 0x4e0 | shared users 11 (of 13 PS and 12 PC mapped) get_arena, activate_arena, show_arenaname, find_arenaname, traversal_load, force_teleport.",
    "provenance": "original",
    "aliases": [
     "g_arenas"
@@ -12432,27 +12519,43 @@
     "va": "00574ae0",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/savegame.c storeAlien_ field 0042f04b, addend 00000000",
-    "provenance": "promote / src/main/savegame.c",
+    "evidence": "research/crosswalk/globals.csv#00574ae0 arena_list high | src/main/savegame.c storeAlien_ field 0042f04b, addend 00000000",
+    "provenance": "original",
     "aliases": [
      "g_arenas"
     ],
     "previous": {
      "va": "00574ae0",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM arena_list via research/crosswalk/ | 00419c6c base used with 0x466 steps vs PS gp+4e20 and 0x4e0 | shared users 11 (of 13 PS and 12 PC mapped) get_arena, activate_arena, show_arenaname, find_arenaname, traversal_load, force_teleport",
-     "provenance": "research/crosswalk high",
+     "status": "hypothesis",
+     "evidence": "src/main/savegame.c storeAlien_ field 0042f04b, addend 00000000",
+     "provenance": "promote / src/main/savegame.c",
      "aliases": [
       "g_arenas"
      ],
      "previous": {
       "va": "00574ae0",
       "kind": "data",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:35)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM arena_list via research/crosswalk/ | 00419c6c base used with 0x466 steps vs PS gp+4e20 and 0x4e0 | shared users 11 (of 13 PS and 12 PC mapped) get_arena, activate_arena, show_arenaname, find_arenaname, traversal_load, force_teleport",
+      "provenance": "research/crosswalk high",
+      "aliases": [
+       "g_arenas"
+      ],
+      "previous": {
+       "va": "00574ae0",
+       "kind": "data",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:35)",
+       "provenance": "research/labels",
+       "aliases": []
+      }
+     },
+     "tu": "src/main/savegame.c",
+     "witness": {
+      "public": "storeAlien_",
+      "site": 4386891,
+      "target": 5720800
      }
     },
     "tu": "src/main/savegame.c",
@@ -12460,7 +12563,8 @@
      "public": "storeAlien_",
      "site": 4386891,
      "target": 5720800
-    }
+    },
+    "name_class": "original"
    },
    "tu": "src/main/savegame.c",
    "witness": {
@@ -12968,18 +13072,32 @@
   "blink_counter": {
    "va": "005742e8",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/optload.c key_repeat_ field 004290a6, addend 00000000",
-   "provenance": "promote / src/main/optload.c",
+   "status": "confirmed",
+   "evidence": "event_loop 401d4a/5f advances first of two counters. Same paired update at 426438/4d during movie playback, separate from 5742a8.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/optload.c",
    "previous": {
     "va": "005742e8",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (game/menu/save_prompt.gd:34)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/optload.c key_repeat_ field 004290a6, addend 00000000",
+    "provenance": "promote / src/main/optload.c",
+    "aliases": [],
+    "tu": "src/main/optload.c",
+    "previous": {
+     "va": "005742e8",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (game/menu/save_prompt.gd:34)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "key_repeat_",
+     "site": 4362406,
+     "target": 5718760
+    }
    },
    "witness": {
     "public": "key_repeat_",
@@ -13728,8 +13846,8 @@
   "camera": {
    "va": "005738ec",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#005738ec camera high | src/main/mdkinit.c MDK_SetupGame_ field 004241b7, addend 00000000",
+   "status": "confirmed",
+   "evidence": "MAIN.SYM high research/crosswalk/globals.csv#005738ec 004241b6 clears 212 bytes, width 2.4 at +30 hex, PS 200 bytes | shared users 8 (of 9 PS and 13 PC mapped) calc_camera, camera_check_walls, traversal_setdefaults, MDK_SetupGame, create_bullet, bullet_trace_airstrike_target.",
    "provenance": "original",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
@@ -13737,23 +13855,38 @@
     "va": "005738ec",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241b7, addend 00000000",
-    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "research/crosswalk/globals.csv#005738ec camera high | src/main/mdkinit.c MDK_SetupGame_ field 004241b7, addend 00000000",
+    "provenance": "original",
     "aliases": [],
     "tu": "src/main/mdkinit.c",
     "previous": {
      "va": "005738ec",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM camera via research/crosswalk/ | 004241b6 clears 212 bytes, width 2.4 at +30 hex, PS 200 bytes | shared users 8 (of 9 PS and 13 PC mapped) calc_camera, camera_check_walls, traversal_setdefaults, MDK_SetupGame, create_bullet, bullet_trace_airstrike_target",
-     "provenance": "research/crosswalk high",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241b7, addend 00000000",
+     "provenance": "promote / src/main/mdkinit.c",
+     "aliases": [],
+     "tu": "src/main/mdkinit.c",
+     "previous": {
+      "va": "005738ec",
+      "kind": "data",
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM camera via research/crosswalk/ | 004241b6 clears 212 bytes, width 2.4 at +30 hex, PS 200 bytes | shared users 8 (of 9 PS and 13 PC mapped) calc_camera, camera_check_walls, traversal_setdefaults, MDK_SetupGame, create_bullet, bullet_trace_airstrike_target",
+      "provenance": "research/crosswalk high",
+      "aliases": []
+     },
+     "witness": {
+      "public": "MDK_SetupGame_",
+      "site": 4342199,
+      "target": 5716204
+     }
     },
     "witness": {
      "public": "MDK_SetupGame_",
      "site": 4342199,
      "target": 5716204
-    }
+    },
+    "name_class": "original"
    },
    "witness": {
     "public": "MDK_SetupGame_",
@@ -13811,14 +13944,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574284",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241db, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "draw_trilist 40b879 gates flagged triangle path before 40b893. traversal_setdefaults 41affb and traversal_action 41d7ae set the gate. Label retained without inferring camera geometry.",
    "witness": {
     "public": "MDK_SetupGame_",
     "site": 4342235,
     "target": 5718660
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574284",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241db, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342235,
+     "target": 5718660
+    }
    }
   },
   "camera_pitch": {
@@ -13908,14 +14055,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057f19c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c init_options_ field 004261b3, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_openflic_nodisplay 42645d..6f gates on skip key release and arms this latch, checked by options_runintro1 426f53.",
    "witness": {
     "public": "options_init_",
     "site": 4350387,
     "target": 5763484
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f19c",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c init_options_ field 004261b3, addend 00000000",
+    "witness": {
+     "public": "options_init_",
+     "site": 4350387,
+     "target": 5763484
+    }
    }
   },
   "captureThumbnail": {
@@ -14067,31 +14228,59 @@
    "aliases": [],
    "kind": "data",
    "va": "00490028",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c8bf, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option D writes all bits at 4024d9/e4 together with enable at 4024de, independently toggled in check_passwords 42c9b5.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376767,
     "target": 4784168
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490028",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c8bf, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376767,
+     "target": 4784168
+    }
    }
   },
   "cheat_mode": {
    "va": "005742b8",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/password.c PauseCode_ field 0042c78f, addend 00000000",
-   "provenance": "promote / src/main/password.c",
+   "status": "confirmed",
+   "evidence": "parse_option D writes one here at 4024de, distinct from all-bits mask. Checked by event_loop 401f0c and damp_debug_keys 467dbe.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/password.c",
    "previous": {
     "va": "005742b8",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/script_opcodes.md:22)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/password.c PauseCode_ field 0042c78f, addend 00000000",
+    "provenance": "promote / src/main/password.c",
+    "aliases": [],
+    "tu": "src/main/password.c",
+    "previous": {
+     "va": "005742b8",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/script_opcodes.md:22)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376463,
+     "target": 5718712
+    }
    },
    "witness": {
     "public": "check_passwords_",
@@ -14213,14 +14402,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574310",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_action_ field 004265d0, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main sets 402898. options_action tests 4265ce before measure_speed 4265dc and clears 4265f2.",
    "witness": {
     "public": "options_action_",
     "site": 4351440,
     "target": 5718800
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574310",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_action_ field 004265d0, addend 00000000",
+    "witness": {
+     "public": "options_action_",
+     "site": 4351440,
+     "target": 5718800
+    }
    }
   },
   "chunks": {
@@ -14791,14 +14994,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0049002c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c661, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "event_loop 401f1e/2d controls separate code latch reset in check_passwords 42c903 alongside level-select toggle.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376161,
     "target": 4784172
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0049002c",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c661, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376161,
+     "target": 4784172
+    }
    }
   },
   "collect_finished_sounds": {
@@ -14985,14 +15202,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057424a",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optjoy.c",
-   "provenance": "promote / src/main/optjoy.c",
-   "evidence": "src/main/optjoy.c toggle_joy_button_ field 0042860a, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "optdispl_action 425dc8 and update_d3d_options 476292 set same dirty flag on edits. optmenu_finit consumes it before write_config 4297f7.",
    "witness": {
     "public": "toggle_joy_button_",
     "site": 4359690,
     "target": 5718602
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057424a",
+    "status": "hypothesis",
+    "tu": "src/main/optjoy.c",
+    "provenance": "promote / src/main/optjoy.c",
+    "evidence": "src/main/optjoy.c toggle_joy_button_ field 0042860a, addend 00000000",
+    "witness": {
+     "public": "toggle_joy_button_",
+     "site": 4359690,
+     "target": 5718602
+    }
    }
   },
   "configuration_keys": {
@@ -16211,8 +16442,8 @@
   "damp_arena": {
    "va": "00573a0c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00573a0c damp_arena high | src/main/password.c PauseCode_ field 0042cba0, addend 00000000",
+   "status": "confirmed",
+   "evidence": "MAIN.SYM high research/crosswalk/globals.csv#00573a0c 0043caaa current arena in alien list transfer | shared users 57 (of 59 PS and 59 PC mapped) calc_camera, camera_check_walls, activate_arena, show_arena, tfire_gun, tfire_score.",
    "provenance": "original",
    "aliases": [
     "player_arena"
@@ -16221,35 +16452,52 @@
     "va": "00573a0c",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/password.c PauseCode_ field 0042cba0, addend 00000000",
-    "provenance": "promote / src/main/password.c",
+    "evidence": "research/crosswalk/globals.csv#00573a0c damp_arena high | src/main/password.c PauseCode_ field 0042cba0, addend 00000000",
+    "provenance": "original",
     "aliases": [
      "player_arena"
     ],
     "previous": {
      "va": "00573a0c",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM damp_arena via research/crosswalk/ | 0043caaa current arena in alien list transfer | shared users 57 (of 59 PS and 59 PC mapped) calc_camera, camera_check_walls, activate_arena, show_arena, tfire_gun, tfire_score",
-     "provenance": "research/crosswalk high",
+     "status": "hypothesis",
+     "evidence": "src/main/password.c PauseCode_ field 0042cba0, addend 00000000",
+     "provenance": "promote / src/main/password.c",
      "aliases": [
       "player_arena"
      ],
      "previous": {
       "va": "00573a0c",
       "kind": "data",
-      "status": "label",
-      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:40)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM damp_arena via research/crosswalk/ | 0043caaa current arena in alien list transfer | shared users 57 (of 59 PS and 59 PC mapped) calc_camera, camera_check_walls, activate_arena, show_arena, tfire_gun, tfire_score",
+      "provenance": "research/crosswalk high",
+      "aliases": [
+       "player_arena"
+      ],
+      "previous": {
+       "va": "00573a0c",
+       "kind": "data",
+       "status": "label",
+       "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:40)",
+       "provenance": "research/labels",
+       "aliases": []
+      }
+     },
+     "tu": "src/main/password.c",
+     "witness": {
+      "public": "PauseCode_",
+      "site": 4377504,
+      "target": 5716492
      }
     },
     "tu": "src/main/password.c",
     "witness": {
-     "public": "PauseCode_",
+     "public": "check_passwords_",
      "site": 4377504,
      "target": 5716492
-    }
+    },
+    "name_class": "original"
    },
    "tu": "src/main/password.c",
    "witness": {
@@ -16525,10 +16773,10 @@
    "aliases": [],
    "kind": "data",
    "va": "00573a2c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "original-candidate",
-   "evidence": "research/crosswalk/globals.csv#00573a2c damp_enemies medium | src/main/password.c PauseCode_ field 0042d0ca, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_setdefaults 41b041 initializes this gate, traversal_action 41d64e/41e103 tests and updates it. Also camera_check_walls 4180a2. Medium PS1 corroboration only.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378826,
@@ -16540,13 +16788,28 @@
     "va": "00573a2c",
     "status": "hypothesis",
     "tu": "src/main/password.c",
-    "provenance": "promote / src/main/password.c",
-    "evidence": "src/main/password.c PauseCode_ field 0042d0ca, addend 00000000",
+    "provenance": "original-candidate",
+    "evidence": "research/crosswalk/globals.csv#00573a2c damp_enemies medium | src/main/password.c PauseCode_ field 0042d0ca, addend 00000000",
     "witness": {
-     "public": "PauseCode_",
+     "public": "check_passwords_",
      "site": 4378826,
      "target": 5716524
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "00573a2c",
+     "status": "hypothesis",
+     "tu": "src/main/password.c",
+     "provenance": "promote / src/main/password.c",
+     "evidence": "src/main/password.c PauseCode_ field 0042d0ca, addend 00000000",
+     "witness": {
+      "public": "PauseCode_",
+      "site": 4378826,
+      "target": 5716524
+     }
+    },
+    "name_class": "original-candidate"
    },
    "name_class": "original-candidate"
   },
@@ -16825,8 +17088,8 @@
   "damp_loc": {
    "va": "005739c0",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#005739c0 damp_loc high | src/main/savegame.c storeWorld_ field 0042f3f0, addend 00000000",
+   "status": "confirmed",
+   "evidence": "MAIN.SYM high research/crosswalk/globals.csv#005739c0 reference score 0.961, next 0.791 over candidate PCs | shared users 49 (of 50 PS and 51 PC mapped) calc_camera, camera_check_walls, tfire_gun, traversal_load, traversal_init, force_teleport. PC traversal_load writes consecutive float coordinates at 41b359, 41b365 and 41b371.",
    "provenance": "original",
    "aliases": [
     "g_damp_position"
@@ -16835,35 +17098,52 @@
     "va": "005739c0",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/savegame.c storeWorld_ field 0042f3f0, addend 00000000",
-    "provenance": "promote / src/main/savegame.c",
+    "evidence": "research/crosswalk/globals.csv#005739c0 damp_loc high | src/main/savegame.c storeWorld_ field 0042f3f0, addend 00000000",
+    "provenance": "original",
     "aliases": [
      "g_damp_position"
     ],
     "previous": {
      "va": "005739c0",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM damp_loc via research/crosswalk/ | reference score 0.961, next 0.791 over candidate PCs | shared users 49 (of 50 PS and 51 PC mapped) calc_camera, camera_check_walls, tfire_gun, traversal_load, traversal_init, force_teleport",
-     "provenance": "research/crosswalk high",
+     "status": "hypothesis",
+     "evidence": "src/main/savegame.c storeWorld_ field 0042f3f0, addend 00000000",
+     "provenance": "promote / src/main/savegame.c",
      "aliases": [
       "g_damp_position"
      ],
      "previous": {
       "va": "005739c0",
       "kind": "data",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:114)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM damp_loc via research/crosswalk/ | reference score 0.961, next 0.791 over candidate PCs | shared users 49 (of 50 PS and 51 PC mapped) calc_camera, camera_check_walls, tfire_gun, traversal_load, traversal_init, force_teleport",
+      "provenance": "research/crosswalk high",
+      "aliases": [
+       "g_damp_position"
+      ],
+      "previous": {
+       "va": "005739c0",
+       "kind": "data",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:114)",
+       "provenance": "research/labels",
+       "aliases": []
+      }
+     },
+     "tu": "src/main/savegame.c",
+     "witness": {
+      "public": "storeWorld_",
+      "site": 4387824,
+      "target": 5716416
      }
     },
     "tu": "src/main/savegame.c",
     "witness": {
-     "public": "storeWorld_",
+     "public": "SAVE_WriteTravData_",
      "site": 4387824,
      "target": 5716416
-    }
+    },
+    "name_class": "original"
    },
    "tu": "src/main/savegame.c",
    "witness": {
@@ -17125,8 +17405,8 @@
   "damp_varflags": {
    "va": "00573b5c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00573b5c damp_varflags high | src/main/mdkinit.c MDK_UpdateGameTimer_ field 00424129, addend 00000003",
+   "status": "confirmed",
+   "evidence": "MAIN.SYM high research/crosswalk/globals.csv#00573b5c selector zero in get_flag_ptr 00440a77, PS timer also uses this word, PC timer accesses +3 | shared users 1 (of 4 PS and 1 PC mapped) get_flag_ptr.",
    "provenance": "original",
    "aliases": [
     "script_flags"
@@ -17135,27 +17415,43 @@
     "va": "00573b5c",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/mdkinit.c MDK_UpdateGameTimer_ field 00424129, addend 00000003",
-    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "research/crosswalk/globals.csv#00573b5c damp_varflags high | src/main/mdkinit.c MDK_UpdateGameTimer_ field 00424129, addend 00000003",
+    "provenance": "original",
     "aliases": [
      "script_flags"
     ],
     "previous": {
      "va": "00573b5c",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM damp_varflags via research/crosswalk/ | selector zero in get_flag_ptr 00440a77, PS timer also uses this word, PC timer accesses +3 | shared users 1 (of 4 PS and 1 PC mapped) get_flag_ptr",
-     "provenance": "research/crosswalk high",
+     "status": "hypothesis",
+     "evidence": "src/main/mdkinit.c MDK_UpdateGameTimer_ field 00424129, addend 00000003",
+     "provenance": "promote / src/main/mdkinit.c",
      "aliases": [
       "script_flags"
      ],
      "previous": {
       "va": "00573b5c",
       "kind": "data",
-      "status": "label",
-      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1269)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM damp_varflags via research/crosswalk/ | selector zero in get_flag_ptr 00440a77, PS timer also uses this word, PC timer accesses +3 | shared users 1 (of 4 PS and 1 PC mapped) get_flag_ptr",
+      "provenance": "research/crosswalk high",
+      "aliases": [
+       "script_flags"
+      ],
+      "previous": {
+       "va": "00573b5c",
+       "kind": "data",
+       "status": "label",
+       "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1269)",
+       "provenance": "research/labels",
+       "aliases": []
+      }
+     },
+     "tu": "src/main/mdkinit.c",
+     "witness": {
+      "public": "MDK_UpdateGameTimer_",
+      "site": 4342057,
+      "target": 5716831
      }
     },
     "tu": "src/main/mdkinit.c",
@@ -17163,7 +17459,8 @@
      "public": "MDK_UpdateGameTimer_",
      "site": 4342057,
      "target": 5716831
-    }
+    },
+    "name_class": "original"
    },
    "tu": "src/main/mdkinit.c",
    "witness": {
@@ -17503,14 +17800,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea60",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_action_ field 00426973, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 421fbe writes keys+30h consumed at options_action 426971 in debug chord.",
    "witness": {
     "public": "options_action_",
     "site": 4352371,
     "target": 5761632
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea60",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_action_ field 00426973, addend 00000000",
+    "witness": {
+     "public": "options_action_",
+     "site": 4352371,
+     "target": 5761632
+    }
    }
   },
   "debug_enabled": {
@@ -17594,28 +17905,56 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea64",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_action_ field 00426959, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 421fd7 writes keys+34h checked at event_loop 401dc3 and options_action 426957.",
    "witness": {
     "public": "options_action_",
     "site": 4352345,
     "target": 5761636
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea64",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_action_ field 00426959, addend 00000000",
+    "witness": {
+     "public": "options_action_",
+     "site": 4352345,
+     "target": 5761636
+    }
    }
   },
   "debug_s_pressed": {
    "aliases": [],
    "kind": "data",
    "va": "0057ea80",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_action_ field 00426966, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 42207c writes keys+50h checked at options_action 426964 in same chord.",
    "witness": {
     "public": "options_action_",
     "site": 4352358,
     "target": 5761664
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea80",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_action_ field 00426966, addend 00000000",
+    "witness": {
+     "public": "options_action_",
+     "site": 4352358,
+     "target": 5761664
+    }
    }
   },
   "decoy": {
@@ -17692,14 +18031,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004919d4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/demo.c",
-   "provenance": "promote / src/main/demo.c",
-   "evidence": "src/main/demo.c stopDemo_ field 0040a47d, addend 00000004",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "stopDemo 40a481 and waitDemo 40a727..52 control this state checked in timer_frame 43a166 and tmove_damp 466edd.",
    "witness": {
     "public": "stopDemo_",
     "site": 4236413,
     "target": 4790744
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004919d4",
+    "status": "hypothesis",
+    "tu": "src/main/demo.c",
+    "provenance": "promote / src/main/demo.c",
+    "evidence": "src/main/demo.c stopDemo_ field 0040a47d, addend 00000004",
+    "witness": {
+     "public": "stopDemo_",
+     "site": 4236413,
+     "target": 4790744
+    }
    }
   },
   "demo_list_fp": {
@@ -17913,28 +18266,56 @@
    "aliases": [],
    "kind": "data",
    "va": "005742b4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c6ec, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option M sets at 4024bf. Independently gates input_read_axes 40875d and damp_debug_keys 467df8.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376300,
     "target": 5718708
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742b4",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c6ec, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376300,
+     "target": 5718708
+    }
    }
   },
   "detail_toggle": {
    "aliases": [],
    "kind": "data",
    "va": "00490db0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c717, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "calc_camera loads and tests the camera switch 417955..90. Independent check_passwords strmatch at 42c70c checks the same word then sets one at 42c727. Legacy label only.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376343,
     "target": 4787632
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490db0",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c717, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376343,
+     "target": 4787632
+    }
    }
   },
   "detecttriggerframe": {
@@ -18016,14 +18397,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004d1a50",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/keys.c",
-   "provenance": "promote / src/main/keys.c",
-   "evidence": "src/main/keys.c wait_for_key_release_ field 00421a45, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "wait_for_key_release 421a44..56 passes this sprintf output to debug_error. Independent formatting pair in texture_surface_changes_memory 4747ce/db.",
    "witness": {
     "public": "wait_for_key_release_",
     "site": 4332101,
     "target": 5053008
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004d1a50",
+    "status": "hypothesis",
+    "tu": "src/main/keys.c",
+    "provenance": "promote / src/main/keys.c",
+    "evidence": "src/main/keys.c wait_for_key_release_ field 00421a45, addend 00000000",
+    "witness": {
+     "public": "wait_for_key_release_",
+     "site": 4332101,
+     "target": 5053008
+    }
    }
   },
   "dir_to_obj": {
@@ -19194,14 +19589,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742a4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241cf, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "draw_trilist 40b91c, DRAW_GetVertexSpace 40dc00 and draw_tri 40e787 check rendering gate temporarily suppressed across TIMER_do_framerate 43a47e..9b.",
    "witness": {
     "public": "MDK_SetupGame_",
     "site": 4342223,
     "target": 5718692
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742a4",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241cf, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342223,
+     "target": 5718692
+    }
    }
   },
   "dump_sound_buffers": {
@@ -19241,18 +19650,32 @@
   "effects_detail": {
    "va": "005742dc",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/password.c PauseCode_ field 0042d07e, addend 00000000",
-   "provenance": "promote / src/main/password.c",
+   "status": "confirmed",
+   "evidence": "parse_option paired settings 40254e and 40256e, used by ALIEN_BlowPartOffNoBlood 45c4ad.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/password.c",
    "previous": {
     "va": "005742dc",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:664)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/password.c PauseCode_ field 0042d07e, addend 00000000",
+    "provenance": "promote / src/main/password.c",
+    "aliases": [],
+    "tu": "src/main/password.c",
+    "previous": {
+     "va": "005742dc",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:664)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4378750,
+     "target": 5718748
+    }
    },
    "witness": {
     "public": "check_passwords_",
@@ -19475,18 +19898,32 @@
   "enemies_created": {
    "va": "00573c50",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c draw_stats_item_ field 004330dc, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "stats_registeralien 43356d increments denominator read by draw_stats_item 4330db.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c50",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:549)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c draw_stats_item_ field 004330dc, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c50",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:549)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_stats_item_",
+     "site": 4403420,
+     "target": 5717072
+    }
    },
    "witness": {
     "public": "draw_stats_item_",
@@ -19497,18 +19934,32 @@
   "enemies_killed": {
    "va": "00573c54",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c draw_stats_item_ field 004330d7, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "stats_registeralienkill 4335b1 increments numerator read by draw_stats_item 4330d5.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c54",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:549)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c draw_stats_item_ field 004330d7, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c54",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:549)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_stats_item_",
+     "site": 4403415,
+     "target": 5717076
+    }
    },
    "witness": {
     "public": "draw_stats_item_",
@@ -19591,14 +20042,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea50",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425bb1, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 421f56..6f maps scan bit 1 of key_bits to keys+32. Abort confirmation tests this slot 403f96, event loop clears at 401d94.",
    "witness": {
     "public": "optdispl_action_",
     "site": 4348849,
     "target": 5761616
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea50",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425bb1, addend 00000000",
+    "witness": {
+     "public": "optdispl_action_",
+     "site": 4348849,
+     "target": 5761616
+    }
    }
   },
   "eventPosition": {
@@ -19619,10 +20084,10 @@
    "aliases": [],
    "kind": "data",
    "va": "00490de0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/crosswalk/globals.csv#00490de0 birdseye medium | src/main/savegame.c storeWorld_ field 0042f3ad, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Camera mode checked by calc_camera 4174e7, cleared in traversal_init/finit 41ba81/41e681, serialized 42f3ac and restored 42fbc1. Label retained.",
    "witness": {
     "public": "SAVE_WriteTravData_",
     "site": 4387757,
@@ -19634,12 +20099,32 @@
     "va": "00490de0",
     "status": "hypothesis",
     "tu": "src/main/savegame.c",
-    "provenance": "promote / src/main/savegame.c",
-    "evidence": "src/main/savegame.c storeWorld_ field 0042f3ad, addend 00000000",
+    "provenance": "label",
+    "evidence": "research/crosswalk/globals.csv#00490de0 birdseye medium | src/main/savegame.c storeWorld_ field 0042f3ad, addend 00000000",
     "witness": {
-     "public": "storeWorld_",
+     "public": "SAVE_WriteTravData_",
      "site": 4387757,
      "target": 4787680
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "00490de0",
+     "status": "hypothesis",
+     "tu": "src/main/savegame.c",
+     "provenance": "promote / src/main/savegame.c",
+     "evidence": "src/main/savegame.c storeWorld_ field 0042f3ad, addend 00000000",
+     "witness": {
+      "public": "storeWorld_",
+      "site": 4387757,
+      "target": 4787680
+     }
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "birdseye",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00490de0 birdseye medium"
     }
    },
    "name_class": "label",
@@ -19809,14 +20294,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742c0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c856, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option L sets 40252d, gated event_loop 401dba and airstrike_anim 439bc9.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376662,
     "target": 5718720
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742c0",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c856, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376662,
+     "target": 5718720
+    }
    }
   },
   "face_normal": {
@@ -20691,18 +21190,32 @@
   "fire_ticks": {
    "va": "00573c3c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c draw_stats_item_ field 00432ee4, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "tfire_gun 41a3b4/c7 updates firing counter used by draw_stats_item 432ee2 and 433009.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c3c",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:545)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c draw_stats_item_ field 00432ee4, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c3c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:545)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_stats_item_",
+     "site": 4402916,
+     "target": 5717052
+    }
    },
    "witness": {
     "public": "draw_stats_item_",
@@ -20714,14 +21227,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911a8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c end_options_ field 00426526, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init_binfile 42616b and options_init 426236 supply output to binfile_get_raw for INTRO1A at 494fe8.",
    "witness": {
     "public": "options_finit_",
     "site": 4351270,
     "target": 4788648
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911a8",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c end_options_ field 00426526, addend 00000000",
+    "witness": {
+     "public": "options_finit_",
+     "site": 4351270,
+     "target": 4788648
+    }
    }
   },
   "first_key": {
@@ -21342,14 +21869,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742a8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/savegame.c",
-   "provenance": "promote / src/main/savegame.c",
-   "evidence": "src/main/savegame.c storeWorld_ field 0042f38a, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "event_loop 401d50/65 advances second counter. Same paired update in options_openflic_nodisplay 42643e/53 and cd_dialog 4792ce.",
    "witness": {
     "public": "SAVE_WriteTravData_",
     "site": 4387722,
     "target": 5718696
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742a8",
+    "status": "hypothesis",
+    "tu": "src/main/savegame.c",
+    "provenance": "promote / src/main/savegame.c",
+    "evidence": "src/main/savegame.c storeWorld_ field 0042f38a, addend 00000000",
+    "witness": {
+     "public": "SAVE_WriteTravData_",
+     "site": 4387722,
+     "target": 5718696
+    }
    }
   },
   "frame_hook": {
@@ -21847,14 +22388,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0049119c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c init_options_ field 0042620a, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init 426283 selects zero with resume enabled. options_action decrements menu selection at 426642..49 before testing resume availability.",
    "witness": {
     "public": "options_init_",
     "site": 4350474,
     "target": 4788636
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0049119c",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c init_options_ field 0042620a, addend 00000000",
+    "witness": {
+     "public": "options_init_",
+     "site": 4350474,
+     "target": 4788636
+    }
    }
   },
   "fseek": {
@@ -21893,14 +22448,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057eb78",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c check_level_keys_ field 004278dc, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 42257b..85 stores key_pressed result for binding at 574202, read by input_read_axes 4083bd and quickkey selector 4278da.",
    "witness": {
     "public": "options_setquickkey_",
     "site": 4356316,
     "target": 5761912
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb78",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c check_level_keys_ field 004278dc, addend 00000000",
+    "witness": {
+     "public": "options_setquickkey_",
+     "site": 4356316,
+     "target": 5761912
+    }
    }
   },
   "fwrite": {
@@ -21988,18 +22557,32 @@
   "g_dti": {
    "va": "00574aec",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/password.c teleport_to_marker_ field 0042c54e, addend 00000000",
-   "provenance": "promote / src/main/password.c",
+   "status": "confirmed",
+   "evidence": "traversal_load 41b254..26c supplies this output to read_bin_file_levelx_mem with TLEVEL.DTI at 49444c, then reads it at 41b2be/e3.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/password.c",
    "previous": {
     "va": "00574aec",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:31)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/password.c teleport_to_marker_ field 0042c54e, addend 00000000",
+    "provenance": "promote / src/main/password.c",
+    "aliases": [],
+    "tu": "src/main/password.c",
+    "previous": {
+     "va": "00574aec",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:31)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "teleport_to_marker_",
+     "site": 4375886,
+     "target": 5720812
+    }
    },
    "witness": {
     "public": "teleport_to_marker_",
@@ -22297,31 +22880,59 @@
    "aliases": [],
    "kind": "data",
    "va": "004d1b50",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/share/readbin.c",
-   "provenance": "promote / src/share/readbin.c",
-   "evidence": "src/share/readbin.c readBin_ field 0042e229, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main supplies this output slot twice at 4028e3 and 4029fd. gf_text_find 41562d/60/a0 tests then dereferences the text resource pointer, gated also in display_error 40fd2f. Legacy label means resource available.",
    "witness": {
     "public": "read_bin_file_cd_",
     "site": 4383273,
     "target": 5053264
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004d1b50",
+    "status": "hypothesis",
+    "tu": "src/share/readbin.c",
+    "provenance": "promote / src/share/readbin.c",
+    "evidence": "src/share/readbin.c readBin_ field 0042e229, addend 00000000",
+    "witness": {
+     "public": "read_bin_file_cd_",
+     "site": 4383273,
+     "target": 5053264
+    }
    }
   },
   "game_state": {
    "va": "00574262",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/demo.c resetDemo_ field 0040a4ad, addend 00000000",
-   "provenance": "promote / src/main/demo.c",
+   "status": "confirmed",
+   "evidence": "event_loop 401da8/401e6e/401ef5 dispatches on this byte with state 6 distinct from adjacent menu byte. finish_init sets 8 at 47724c.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/demo.c",
    "previous": {
     "va": "00574262",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:925)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/demo.c resetDemo_ field 0040a4ad, addend 00000000",
+    "provenance": "promote / src/main/demo.c",
+    "aliases": [],
+    "tu": "src/main/demo.c",
+    "previous": {
+     "va": "00574262",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:925)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "resetDemo_",
+     "site": 4236461,
+     "target": 5718626
+    }
    },
    "witness": {
     "public": "resetDemo_",
@@ -22942,28 +23553,45 @@
    ],
    "kind": "func",
    "va": "0041f4a0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmouse.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041f4a0 gf_rect high | src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
+   "evidence": "gf_rect body 41f4a0 locks frame, draws opposite spans 41f4e9/41f52a and writes palette words between them before unlocking at 41f52f.",
    "witness": {
     "public": "test_mouse_",
     "site": 4365669,
     "target": 4322464
    },
    "previous": {
-    "aliases": [],
+    "aliases": [
+     "outline_box"
+    ],
     "kind": "func",
     "va": "0041f4a0",
     "status": "hypothesis",
     "tu": "src/main/optmouse.c",
-    "provenance": "promote / src/main/optmouse.c",
-    "evidence": "src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0041f4a0 gf_rect high | src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
     "witness": {
      "public": "test_mouse_",
      "site": 4365669,
      "target": 4322464
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0041f4a0",
+     "status": "hypothesis",
+     "tu": "src/main/optmouse.c",
+     "provenance": "promote / src/main/optmouse.c",
+     "evidence": "src/main/optmouse.c test_mouse_ field 00429d65, addend 00000000",
+     "witness": {
+      "public": "test_mouse_",
+      "site": 4365669,
+      "target": 4322464
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -23122,28 +23750,45 @@
    ],
    "kind": "func",
    "va": "004159d4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optutil.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004159d4 gf_text_bigwidth high | research/crosswalk/names.csv#004159d4 gf_text_bigwidth medium | src/main/optutil.c front_label_ field 0042c49f, addend 00000000",
+   "evidence": "Body 4159d4 scans NUL-terminated glyph indices accumulating widths from 574424. Adopted gf_text_bigwidth identity corroborated by original body.",
    "witness": {
     "public": "options_text_bigcenx_",
     "site": 4375711,
     "target": 4282836
    },
    "previous": {
-    "aliases": [],
+    "aliases": [
+     "large_width"
+    ],
     "kind": "func",
     "va": "004159d4",
     "status": "hypothesis",
     "tu": "src/main/optutil.c",
-    "provenance": "promote / src/main/optutil.c",
-    "evidence": "src/main/optutil.c front_label_ field 0042c49f, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#004159d4 gf_text_bigwidth high | research/crosswalk/names.csv#004159d4 gf_text_bigwidth medium | src/main/optutil.c front_label_ field 0042c49f, addend 00000000",
     "witness": {
-     "public": "front_label_",
+     "public": "options_text_bigcenx_",
      "site": 4375711,
      "target": 4282836
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004159d4",
+     "status": "hypothesis",
+     "tu": "src/main/optutil.c",
+     "provenance": "promote / src/main/optutil.c",
+     "evidence": "src/main/optutil.c front_label_ field 0042c49f, addend 00000000",
+     "witness": {
+      "public": "front_label_",
+      "site": 4375711,
+      "target": 4282836
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -23373,10 +24018,10 @@
    "aliases": [],
    "kind": "func",
    "va": "004170ec",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004170ec gfx_makecrossfade high | src/main/options.c options_runintro1_ field 004270f8, addend 00000000",
+   "evidence": "Mac high 004170ec, distinct interpolation body with float conversion 41710d between makefade and fadeout.",
    "witness": {
     "public": "options_runintro1_",
     "site": 4354296,
@@ -23388,13 +24033,28 @@
     "va": "004170ec",
     "status": "hypothesis",
     "tu": "src/main/options.c",
-    "provenance": "promote / src/main/options.c",
-    "evidence": "src/main/options.c options_runintro1_ field 004270f8, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#004170ec gfx_makecrossfade high | src/main/options.c options_runintro1_ field 004270f8, addend 00000000",
     "witness": {
      "public": "options_runintro1_",
      "site": 4354296,
      "target": 4288748
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004170ec",
+     "status": "hypothesis",
+     "tu": "src/main/options.c",
+     "provenance": "promote / src/main/options.c",
+     "evidence": "src/main/options.c options_runintro1_ field 004270f8, addend 00000000",
+     "witness": {
+      "public": "options_runintro1_",
+      "site": 4354296,
+      "target": 4288748
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -23404,28 +24064,45 @@
    ],
    "kind": "func",
    "va": "00417040",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00417040 gfx_makefade high | src/main/options.c options_runintro1_ field 00426f90, addend 00000000",
+   "evidence": "Mac high gfx_makefade 00417040. Palette arithmetic loop with float conversion at 41705e, distinct from two-input crossfade and immediate palette writer.",
    "witness": {
     "public": "options_runintro1_",
     "site": 4353936,
     "target": 4288576
    },
    "previous": {
-    "aliases": [],
+    "aliases": [
+     "fade_color"
+    ],
     "kind": "func",
     "va": "00417040",
     "status": "hypothesis",
     "tu": "src/main/options.c",
-    "provenance": "promote / src/main/options.c",
-    "evidence": "src/main/options.c options_runintro1_ field 00426f90, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00417040 gfx_makefade high | src/main/options.c options_runintro1_ field 00426f90, addend 00000000",
     "witness": {
      "public": "options_runintro1_",
      "site": 4353936,
      "target": 4288576
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00417040",
+     "status": "hypothesis",
+     "tu": "src/main/options.c",
+     "provenance": "promote / src/main/options.c",
+     "evidence": "src/main/options.c options_runintro1_ field 00426f90, addend 00000000",
+     "witness": {
+      "public": "options_runintro1_",
+      "site": 4353936,
+      "target": 4288576
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -23433,10 +24110,10 @@
    "aliases": [],
    "kind": "func",
    "va": "00416f80",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/stats.c",
    "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00416f80 gfx_setfade high | src/main/stats.c stats_action_ field 00432177, addend 00000000",
+   "evidence": "Mac high 00416f80, float conversion at 416fa4 and direct write_palette at 41702e.",
    "witness": {
     "public": "stats_action_",
     "site": 4399479,
@@ -23448,13 +24125,28 @@
     "va": "00416f80",
     "status": "hypothesis",
     "tu": "src/main/stats.c",
-    "provenance": "promote / src/main/stats.c",
-    "evidence": "src/main/stats.c stats_action_ field 00432177, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00416f80 gfx_setfade high | src/main/stats.c stats_action_ field 00432177, addend 00000000",
     "witness": {
      "public": "stats_action_",
      "site": 4399479,
      "target": 4288384
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00416f80",
+     "status": "hypothesis",
+     "tu": "src/main/stats.c",
+     "provenance": "promote / src/main/stats.c",
+     "evidence": "src/main/stats.c stats_action_ field 00432177, addend 00000000",
+     "witness": {
+      "public": "stats_action_",
+      "site": 4399479,
+      "target": 4288384
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -23660,18 +24352,32 @@
   "glass_rgba_or_stream_alpha": {
    "va": "005744d8",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/d3d/d3d_overlay.c draw_box_shadow_ field 00472621, addend 00000000",
-   "provenance": "promote / src/d3d/d3d_overlay.c",
+   "status": "confirmed",
+   "evidence": "FALL3D_GenerateLUTs 4108e6/410900 populates byte lane at stride four. STREAM_init 434253 writes bytes and STREAM_DrawClippedTri 43735b..75 reads three indexed dwords from this same inline table.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/d3d/d3d_overlay.c",
    "previous": {
     "va": "005744d8",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/formats.md:276)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/d3d/d3d_overlay.c draw_box_shadow_ field 00472621, addend 00000000",
+    "provenance": "promote / src/d3d/d3d_overlay.c",
+    "aliases": [],
+    "tu": "src/d3d/d3d_overlay.c",
+    "previous": {
+     "va": "005744d8",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/formats.md:276)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_box_shadow_",
+     "site": 4662817,
+     "target": 5719256
+    }
    },
    "witness": {
     "public": "draw_box_shadow_",
@@ -23912,18 +24618,32 @@
   "headshots": {
    "va": "00573c4c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c stats_init_ field 00431dd2, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "stats_init reads 431dd0 and draw_heads_item consumes 4333c2, fifth stats field reset 4269cd.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c4c",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:550)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c stats_init_ field 00431dd2, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c4c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:550)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "stats_init_",
+     "site": 4398546,
+     "target": 5717068
+    }
    },
    "witness": {
     "public": "stats_init_",
@@ -24190,18 +24910,32 @@
   "hits": {
    "va": "00573c48",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c draw_stats_item_ field 00433085, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "tmove_bullet updates 462b3d/50 and 462d6b/78. draw_stats_item 433083 pairs with rounds fired.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c48",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:548)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c draw_stats_item_ field 00433085, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c48",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:548)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_stats_item_",
+     "site": 4403333,
+     "target": 5717064
+    }
    },
    "witness": {
     "public": "draw_stats_item_",
@@ -24213,56 +24947,112 @@
    "aliases": [],
    "kind": "data",
    "va": "00574b04",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d0aa, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_load 41b91e passes final stack output to binfile_get_bmsz 41b937, repeated 41ba49, independently read by special_130 45d545.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378794,
     "target": 5720836
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574b04",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d0aa, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4378794,
+     "target": 5720836
+    }
    }
   },
   "hole_height": {
    "aliases": [],
    "kind": "data",
    "va": "00574afc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d090, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_load 41b928 supplies EBX dimension output to binfile_get_bmsz 41b937 and again at 41ba53. Consumed at special_130 45d53a.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378768,
     "target": 5720828
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574afc",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d090, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4378768,
+     "target": 5720828
+    }
    }
   },
   "hole_pixels": {
    "aliases": [],
    "kind": "data",
    "va": "00574b00",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d08b, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_load 41b923/41ba4e supplies ECX output of the same bitmap load, distinct from the pointer and dimensions. Password consumer 42d08a.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378763,
     "target": 5720832
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574b00",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d08b, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4378763,
+     "target": 5720832
+    }
    }
   },
   "hole_width": {
    "aliases": [],
    "kind": "data",
    "va": "00574af8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d095, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_load 41b92d/41ba58 supplies EDX dimension output of binfile_get_bmsz, consumed at special_130 45d52f.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378773,
     "target": 5720824
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574af8",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d095, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4378773,
+     "target": 5720824
+    }
    }
   },
   "holoAnim": {
@@ -24502,14 +25292,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742a0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/demo.c",
-   "provenance": "promote / src/main/demo.c",
-   "evidence": "src/main/demo.c stopDemo_ field 0040a489, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "stopDemo resets this separate latch at 40a487 alongside demo, nextDemo writes 40a530 and event_loop checks it twice 401d29/3c. Label describes demo interruption.",
    "witness": {
     "public": "stopDemo_",
     "site": 4236425,
     "target": 5718688
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742a0",
+    "status": "hypothesis",
+    "tu": "src/main/demo.c",
+    "provenance": "promote / src/main/demo.c",
+    "evidence": "src/main/demo.c stopDemo_ field 0040a489, addend 00000000",
+    "witness": {
+     "public": "stopDemo_",
+     "site": 4236425,
+     "target": 5718688
+    }
    }
   },
   "immediate_pickups": {
@@ -24926,14 +25730,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742fc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c init_options_ field 0042626a, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init 426268 sets after loading intro resources, event_loop 401efe and intro_playmate 42773b consume.",
    "witness": {
     "public": "options_init_",
     "site": 4350570,
     "target": 5718780
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742fc",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c init_options_ field 0042626a, addend 00000000",
+    "witness": {
+     "public": "options_init_",
+     "site": 4350570,
+     "target": 5718780
+    }
    }
   },
   "intro_finit": {
@@ -24996,14 +25814,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057f1a4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_runintro1_ field 00426f3c, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_runintro1 resets 426f3a then accumulates float time 426fe9/ef, intro_playmate resets 427800.",
    "witness": {
     "public": "options_runintro1_",
     "site": 4353852,
     "target": 5763492
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f1a4",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_runintro1_ field 00426f3c, addend 00000000",
+    "witness": {
+     "public": "options_runintro1_",
+     "site": 4353852,
+     "target": 5763492
+    }
    }
   },
   "inventory": {
@@ -25901,14 +26733,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057eb30",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/control.c",
-   "provenance": "promote / src/main/control.c",
-   "evidence": "src/main/control.c input_read_axes_ field 00408341, addend 00000024",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 422472/77 stores key_held result here followed by further bindings. input_read_axes 4084cb/531 and stats_runendtimer 431f5c consume direct and indexed entries.",
    "witness": {
     "public": "input_read_axes_",
     "site": 4227905,
     "target": 5761876
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb30",
+    "status": "hypothesis",
+    "tu": "src/main/control.c",
+    "provenance": "promote / src/main/control.c",
+    "evidence": "src/main/control.c input_read_axes_ field 00408341, addend 00000024",
+    "witness": {
+     "public": "input_read_axes_",
+     "site": 4227905,
+     "target": 5761876
+    }
    }
   },
   "keyitemnext": {
@@ -26007,14 +26853,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea30",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/abortcon.c",
-   "provenance": "promote / src/main/abortcon.c",
-   "evidence": "src/main/abortcon.c abort_control_ field 00403f7d, addend 0000005c",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main 402756..62 clears 228 bytes at this base, ending exactly at pointer_x. Independently cleared by reset_keys 421ab2 and written by update_keys 421ead.",
    "witness": {
     "public": "abortconfirm_action_",
     "site": 4210557,
     "target": 5761676
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea30",
+    "status": "hypothesis",
+    "tu": "src/main/abortcon.c",
+    "provenance": "promote / src/main/abortcon.c",
+    "evidence": "src/main/abortcon.c abort_control_ field 00403f7d, addend 0000005c",
+    "witness": {
+     "public": "abortconfirm_action_",
+     "site": 4210557,
+     "target": 5761676
+    }
    }
   },
   "keyside": {
@@ -26121,14 +26981,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574278",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241bd, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Third float in timer triplet, reset 41b0e5 and 41b97a, serialized at 42f379 and restored 42fb83. Label describes slot, precise time semantics unproven.",
    "witness": {
     "public": "MDK_SetupGame_",
     "site": 4342205,
     "target": 5718648
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574278",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241bd, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342205,
+     "target": 5718648
+    }
    }
   },
   "last_white_flash": {
@@ -26156,31 +27030,51 @@
   "ledge_state": {
    "va": "00573b8c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00573b8c damp_platlocked medium | src/main/password.c teleport_to_marker_ field 0042c5d4, addend 00000000",
-   "provenance": "label",
+   "status": "confirmed",
+   "evidence": "trav_damp_collide 41d32c..4b checks and changes lock separately from object at 573b84. Paired checks in tmove_damp 46663a/44. Medium crosswalk corroboration only.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/password.c",
    "previous": {
     "va": "00573b8c",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/password.c teleport_to_marker_ field 0042c5d4, addend 00000000",
-    "provenance": "promote / src/main/password.c",
+    "evidence": "research/crosswalk/globals.csv#00573b8c damp_platlocked medium | src/main/password.c teleport_to_marker_ field 0042c5d4, addend 00000000",
+    "provenance": "label",
     "aliases": [],
     "tu": "src/main/password.c",
     "previous": {
      "va": "00573b8c",
      "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:604)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/password.c teleport_to_marker_ field 0042c5d4, addend 00000000",
+     "provenance": "promote / src/main/password.c",
+     "aliases": [],
+     "tu": "src/main/password.c",
+     "previous": {
+      "va": "00573b8c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:604)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "teleport_to_marker_",
+      "site": 4376020,
+      "target": 5716876
+     }
     },
     "witness": {
      "public": "teleport_to_marker_",
      "site": 4376020,
      "target": 5716876
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_platlocked",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573b8c damp_platlocked medium"
     }
    },
    "witness": {
@@ -26220,18 +27114,32 @@
   "level_index": {
    "va": "00574268",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241e9, addend 00000000",
-   "provenance": "promote / src/main/mdkinit.c",
+   "status": "confirmed",
+   "evidence": "event_loop 4021f7..2275 compares to four and five and sets five. Used for six-entry level table in traversal_load 41b0fd.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
    "previous": {
     "va": "00574268",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241e9, addend 00000000",
+    "provenance": "promote / src/main/mdkinit.c",
+    "aliases": [],
+    "tu": "src/main/mdkinit.c",
+    "previous": {
+     "va": "00574268",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342249,
+     "target": 5718632
+    }
    },
    "witness": {
     "public": "MDK_SetupGame_",
@@ -26242,18 +27150,32 @@
   "level_order": {
    "va": "00490030",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 00424244, addend 00000000",
-   "provenance": "promote / src/main/mdkinit.c",
+   "status": "confirmed",
+   "evidence": "Initialized 7,6,3,4,8,5 mapping read by trav_init_sounds 41aceb and traversal_load 41b0fd and searched inversely by start_level 42657c..93.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
    "previous": {
     "va": "00490030",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 00424244, addend 00000000",
+    "provenance": "promote / src/main/mdkinit.c",
+    "aliases": [],
+    "tu": "src/main/mdkinit.c",
+    "previous": {
+     "va": "00490030",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1275)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "MDK_SetupLevel_",
+     "site": 4342340,
+     "target": 4784176
+    }
    },
    "witness": {
     "public": "MDK_SetupLevel_",
@@ -26264,31 +27186,51 @@
   "level_over": {
    "va": "00573b60",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00573b60 damp_level_ending medium | src/main/mdkinit.c MDK_UpdateGameTimer_ field 004240e7, addend 00000000",
-   "provenance": "label",
+   "status": "confirmed",
+   "evidence": "ENDLEV_Init writes at 40aa10, ENDLEV_Run checks 40adb0 and ENDLEV_PlacePolys reads 40b442. Timer gate at 4240e5. No name upgrade.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
    "previous": {
     "va": "00573b60",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/mdkinit.c MDK_UpdateGameTimer_ field 004240e7, addend 00000000",
-    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "research/crosswalk/globals.csv#00573b60 damp_level_ending medium | src/main/mdkinit.c MDK_UpdateGameTimer_ field 004240e7, addend 00000000",
+    "provenance": "label",
     "aliases": [],
     "tu": "src/main/mdkinit.c",
     "previous": {
      "va": "00573b60",
      "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:932)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/mdkinit.c MDK_UpdateGameTimer_ field 004240e7, addend 00000000",
+     "provenance": "promote / src/main/mdkinit.c",
+     "aliases": [],
+     "tu": "src/main/mdkinit.c",
+     "previous": {
+      "va": "00573b60",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:932)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "MDK_UpdateGameTimer_",
+      "site": 4341991,
+      "target": 5716832
+     }
     },
     "witness": {
      "public": "MDK_UpdateGameTimer_",
      "site": 4341991,
      "target": 5716832
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_level_ending",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573b60 damp_level_ending medium"
     }
    },
    "witness": {
@@ -26306,18 +27248,32 @@
   "level_select": {
    "va": "005742bc",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/password.c PauseCode_ field 0042c66c, addend 00000000",
-   "provenance": "promote / src/main/password.c",
+   "status": "confirmed",
+   "evidence": "parse_option T sets 4024f9, options_action 426928 checks before requested level, check_passwords toggles at 42c8fe.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/password.c",
    "previous": {
     "va": "005742bc",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2461)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/password.c PauseCode_ field 0042c66c, addend 00000000",
+    "provenance": "promote / src/main/password.c",
+    "aliases": [],
+    "tu": "src/main/password.c",
+    "previous": {
+     "va": "005742bc",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2461)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376172,
+     "target": 5718716
+    }
    },
    "witness": {
     "public": "check_passwords_",
@@ -26329,14 +27285,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005738e4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/traverse.c",
-   "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_init_ field 0041bac4, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "FALL3D_Init stores allocation at 41062f, FALL3D_GenerateLUTs reads this pointer at 410913 and 41094d, separate from inline RGBA storage. Also populated by traversal_init 41bac3.",
    "witness": {
     "public": "traversal_init_",
     "site": 4307652,
     "target": 5716196
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005738e4",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_init_ field 0041bac4, addend 00000000",
+    "witness": {
+     "public": "traversal_init_",
+     "site": 4307652,
+     "target": 5716196
+    }
    }
   },
   "line_intersect": {
@@ -26362,14 +27332,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea10",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optjoy.c",
-   "provenance": "promote / src/main/optjoy.c",
-   "evidence": "src/main/optjoy.c open_joystick_ field 00428469, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main 402778..84 clears 32 bytes ending at keys. open_joystick 428468 takes base and update_joystick 421158..a2 forms axis mask read at 4212fb.",
    "witness": {
     "public": "open_joystick_",
     "site": 4359273,
     "target": 5761552
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea10",
+    "status": "hypothesis",
+    "tu": "src/main/optjoy.c",
+    "provenance": "promote / src/main/optjoy.c",
+    "evidence": "src/main/optjoy.c open_joystick_ field 00428469, addend 00000000",
+    "witness": {
+     "public": "open_joystick_",
+     "site": 4359273,
+     "target": 5761552
+    }
    }
   },
   "load_arenaname": {
@@ -26593,14 +27577,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00573f90",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 00424282, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main clears 36 bytes at 402789..95. traversal_load brackets work with 41b125/41b95e, loading_draw tests base 422a1b before start_frame.",
    "witness": {
     "public": "MDK_SetupLevel_",
     "site": 4342402,
     "target": 5717904
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573f90",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 00424282, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupLevel_",
+     "site": 4342402,
+     "target": 5717904
+    }
    }
   },
   "loading_draw": {
@@ -26630,28 +27628,56 @@
    "aliases": [],
    "kind": "data",
    "va": "00573fb0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 0042428d, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Final word of 36-byte loading record, output slot at 41b120 read back 41b959, consumed by loading_draw 422a33 before draw_picture.",
    "witness": {
     "public": "MDK_SetupLevel_",
     "site": 4342413,
     "target": 5717936
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573fb0",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 0042428d, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupLevel_",
+     "site": 4342413,
+     "target": 5717936
+    }
    }
   },
   "loading_label": {
    "aliases": [],
    "kind": "data",
    "va": "00573fa4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 00424288, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_load 41b10a sets label consumed by loading_draw 422a7b..95 via gf_text_find and gf_text_bigcen.",
    "witness": {
     "public": "MDK_SetupLevel_",
     "site": 4342408,
     "target": 5717924
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573fa4",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 00424288, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupLevel_",
+     "site": 4342408,
+     "target": 5717924
+    }
    }
   },
   "loading_update_one": {
@@ -26709,28 +27735,56 @@
    "aliases": [],
    "kind": "func",
    "va": "004743ac",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/savegame.c",
-   "provenance": "promote / src/main/savegame.c",
-   "evidence": "src/main/savegame.c captureThumbnail_ field 004307ad, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body 4743ac..47444f calls surface slot +64h with 108-byte descriptor, returns offset pixel address and pitch via EAX/EDX arguments and sets 492328.",
    "witness": {
     "public": "captureThumbnail_",
     "site": 4392877,
     "target": 4670380
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "004743ac",
+    "status": "hypothesis",
+    "tu": "src/main/savegame.c",
+    "provenance": "promote / src/main/savegame.c",
+    "evidence": "src/main/savegame.c captureThumbnail_ field 004307ad, addend 00000000",
+    "witness": {
+     "public": "captureThumbnail_",
+     "site": 4392877,
+     "target": 4670380
+    }
    }
   },
   "lock_controls": {
    "aliases": [],
    "kind": "data",
    "va": "005742c4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c options_menu_ field 0042992d, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option 4023e9..f7 checks then sets this menu restriction, optmenu_action tests it at 42992b/96a and 429c0a/c6a.",
    "witness": {
     "public": "optmenu_action_",
     "site": 4364589,
     "target": 5718724
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742c4",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c options_menu_ field 0042992d, addend 00000000",
+    "witness": {
+     "public": "optmenu_action_",
+     "site": 4364589,
+     "target": 5718724
+    }
    }
   },
   "locked_object": {
@@ -27754,42 +28808,84 @@
    "aliases": [],
    "kind": "data",
    "va": "00574263",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optkey.c",
-   "provenance": "promote / src/main/optkey.c",
-   "evidence": "src/main/optkey.c open_keyboard_ field 00427a70, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "event_loop 401d89/401e85 checks menu selector independently of 574262. D3D entry writes 14 at 475ff0 and update_d3d_options writes 11 at 476422.",
    "witness": {
     "public": "open_keyboard_",
     "site": 4356720,
     "target": 5718627
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574263",
+    "status": "hypothesis",
+    "tu": "src/main/optkey.c",
+    "provenance": "promote / src/main/optkey.c",
+    "evidence": "src/main/optkey.c open_keyboard_ field 00427a70, addend 00000000",
+    "witness": {
+     "public": "open_keyboard_",
+     "site": 4356720,
+     "target": 5718627
+    }
    }
   },
   "menu_palette": {
    "aliases": [],
    "kind": "data",
    "va": "005735e4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c open_options_ field 00429764, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "init_palette 4022d0..fd takes text resource, zeros first RGB triple and copies to this base before resetPalette. Both resetPalette 4148b5 and setPalette 4148d8 supply the same buffer.",
    "witness": {
     "public": "optmenu_init_",
     "site": 4364132,
     "target": 5715428
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005735e4",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c open_options_ field 00429764, addend 00000000",
+    "witness": {
+     "public": "optmenu_init_",
+     "site": 4364132,
+     "target": 5715428
+    }
    }
   },
   "menu_row": {
    "aliases": [],
    "kind": "data",
    "va": "0057f240",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c option_row_ field 00429859, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "optmenu_init sets selection 9 at 42974b, optmenu_item reads 429857, optmenu_action updates 429916..1d and uses selection at 429bbd.",
    "witness": {
     "public": "optmenu_item_",
     "site": 4364377,
     "target": 5763648
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f240",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c option_row_ field 00429859, addend 00000000",
+    "witness": {
+     "public": "optmenu_item_",
+     "site": 4364377,
+     "target": 5763648
+    }
    }
   },
   "message_queue": {
@@ -27937,14 +29033,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057eb20",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425d81, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "mouse_key_read 421236 passes button output as first argument to 46e908, input_read_axes tests bitmask at 40847d and options_click checks at 42c0d2.",
    "witness": {
     "public": "optdispl_action_",
     "site": 4349313,
     "target": 5761824
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb20",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425d81, addend 00000000",
+    "witness": {
+     "public": "optdispl_action_",
+     "site": 4349313,
+     "target": 5761824
+    }
    }
   },
   "mouse_buttons": {
@@ -27979,28 +29089,56 @@
    "aliases": [],
    "kind": "data",
    "va": "0057eb24",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425b55, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "sample_mouse second output at 421231, added to x at 421240..52 and independently read by input_read_axes 408e0a.",
    "witness": {
     "public": "optdispl_action_",
     "site": 4348757,
     "target": 5761828
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb24",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425b55, addend 00000000",
+    "witness": {
+     "public": "optdispl_action_",
+     "site": 4348757,
+     "target": 5761828
+    }
    }
   },
   "mouse_dy": {
    "aliases": [],
    "kind": "data",
    "va": "0057eb28",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425d74, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "sample_mouse third output at 42122c, added to y at 42126e..80 and independently read by DAMP_ControlBomber 46c31b.",
    "witness": {
     "public": "optdispl_action_",
     "site": 4349300,
     "target": 5761832
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb28",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425d74, addend 00000000",
+    "witness": {
+     "public": "optdispl_action_",
+     "site": 4349300,
+     "target": 5761832
+    }
    }
   },
   "mouse_item": {
@@ -28557,14 +29695,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ed40",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c end_options_ field 00426551, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_openflic 4262b3..ba supplies structure address to FLIC_Open, reused for playback at 426c04 and intro_playmate 427864.",
    "witness": {
     "public": "options_finit_",
     "site": 4351313,
     "target": 5762368
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ed40",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c end_options_ field 00426551, addend 00000000",
+    "witness": {
+     "public": "options_finit_",
+     "site": 4351313,
+     "target": 5762368
+    }
    }
   },
   "movie_alloc": {
@@ -28887,14 +30039,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911b0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c end_options_ field 0042653d, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "FLIC_Open failure clears at 4262c5. options_action 426c0e..13 routes this pointer to showBitmap 426b6d following movie handling.",
    "witness": {
     "public": "options_finit_",
     "site": 4351293,
     "target": 4788656
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911b0",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c end_options_ field 0042653d, addend 00000000",
+    "witness": {
+     "public": "options_finit_",
+     "site": 4351293,
+     "target": 4788656
+    }
    }
   },
   "movie_change_rows": {
@@ -30321,14 +31487,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ec90",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/message.c",
-   "provenance": "promote / src/main/message.c",
-   "evidence": "src/main/message.c GenerateMessage_ field 00425410, addend 0000005c",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "HandleMessages 425481/86 compares indices at +88/+92, uses queue at +96 (425538), supplies base as string to gf_text_bigcen_zoom 4254dc..ed and writes characters at 425840/57. Independent consumer of GenerateMessage.",
    "witness": {
     "public": "GenerateMessage_",
     "site": 4346896,
     "target": 5762284
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ec90",
+    "status": "hypothesis",
+    "tu": "src/main/message.c",
+    "provenance": "promote / src/main/message.c",
+    "evidence": "src/main/message.c GenerateMessage_ field 00425410, addend 0000005c",
+    "witness": {
+     "public": "GenerateMessage_",
+     "site": 4346896,
+     "target": 5762284
+    }
    }
   },
   "mto_arena_buffer": {
@@ -31437,14 +32617,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742e0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d10b, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Damage gate checked by hurt_damp 46a4ad, hurt_kurt 46a61a and hurt_damp2 46a78e. MDK_Main initializes 4027f0/40282e.",
    "witness": {
     "public": "check_passwords_",
     "site": 4378891,
     "target": 5718752
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742e0",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d10b, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4378891,
+     "target": 5718752
+    }
    }
   },
   "nukeAnim": {
@@ -31599,18 +32793,32 @@
   "on_target_ticks": {
    "va": "00573c40",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c draw_stats_item_ field 00433015, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "tfire_gun 41a74c/57 updates second firing counter used with 573c3c at draw_stats_item 433009/13.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c40",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:546)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c draw_stats_item_ field 00433015, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c40",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:546)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_stats_item_",
+     "site": 4403221,
+     "target": 5717056
+    }
    },
    "witness": {
     "public": "draw_stats_item_",
@@ -31728,14 +32936,28 @@
    "aliases": [],
    "kind": "func",
    "va": "00475fe8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c options_menu_ field 00429b2a, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body 475fe8..6007 selects menu 14 then clears both D3D menu state words 599498/599494. Paired with adjacent update_d3d_options.",
    "witness": {
     "public": "optmenu_action_",
     "site": 4365098,
     "target": 4677608
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00475fe8",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c options_menu_ field 00429b2a, addend 00000000",
+    "witness": {
+     "public": "optmenu_action_",
+     "site": 4365098,
+     "target": 4677608
+    }
    }
   },
   "open_joystick": {
@@ -31775,10 +32997,10 @@
    "aliases": [],
    "kind": "func",
    "va": "00428cfc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00428cfc optload_init medium | src/main/options.c options_action_ field 00426901, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body enumerates SavePath via _dos_findfirst/next/close at 428d30..6e, sorts at 428e53 and loads menu image 428eb2. Medium Mac correspondence, retained label.",
    "witness": {
     "public": "options_action_",
     "site": 4352257,
@@ -31790,12 +33012,32 @@
     "va": "00428cfc",
     "status": "hypothesis",
     "tu": "src/main/options.c",
-    "provenance": "promote / src/main/options.c",
-    "evidence": "src/main/options.c options_action_ field 00426901, addend 00000000",
+    "provenance": "label",
+    "evidence": "research/mac/pc_names.csv#00428cfc optload_init medium | src/main/options.c options_action_ field 00426901, addend 00000000",
     "witness": {
      "public": "options_action_",
      "site": 4352257,
      "target": 4361468
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00428cfc",
+     "status": "hypothesis",
+     "tu": "src/main/options.c",
+     "provenance": "promote / src/main/options.c",
+     "evidence": "src/main/options.c options_action_ field 00426901, addend 00000000",
+     "witness": {
+      "public": "options_action_",
+      "site": 4352257,
+      "target": 4361468
+     }
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "optload_init",
+     "name_class": "original-candidate",
+     "evidence": "research/mac/pc_names.csv#00428cfc optload_init medium"
     }
    },
    "name_class": "label",
@@ -32002,70 +33244,140 @@
    "aliases": [],
    "kind": "data",
    "va": "00490e08",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c7c2, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "draw_arena 4189be branches on this initialized gate, distinct from BSP gate at 418aee. Toggled at 42c7c0/d2 and reset 42d160.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376514,
     "target": 4787720
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490e08",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c7c2, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376514,
+     "target": 4787720
+    }
    }
   },
   "option_b": {
    "aliases": [],
    "kind": "data",
    "va": "005742d0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d198, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "event_loop 401d09 initializes this object visibility gate checked by CHUNK_DrawDebris 4073b1, DrawObjects 40b998 and draw_alien 43b12a.",
    "witness": {
     "public": "check_passwords_",
     "site": 4379032,
     "target": 5718736
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742d0",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d198, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4379032,
+     "target": 5718736
+    }
    }
   },
   "option_c": {
    "aliases": [],
    "kind": "data",
    "va": "005742d4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042d1e4, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "event_loop 401d11 initializes separate BSP_PlaceObjects gate 40c235 read by draw_arena 418aee and muse_draw_arena 478f53.",
    "witness": {
     "public": "check_passwords_",
     "site": 4379108,
     "target": 5718740
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742d4",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042d1e4, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4379108,
+     "target": 5718740
+    }
    }
   },
   "option_image": {
    "aliases": [],
    "kind": "data",
    "va": "004911b4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c end_options_ field 00426520, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_setup_display 426105..14 retrieves raw resource, base plus 304h supplies pixels, independent menu use 426bcc.",
    "witness": {
     "public": "options_finit_",
     "site": 4351264,
     "target": 4788660
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911b4",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c end_options_ field 00426520, addend 00000000",
+    "witness": {
+     "public": "options_finit_",
+     "site": 4351264,
+     "target": 4788660
+    }
    }
   },
   "option_pixels": {
    "aliases": [],
    "kind": "data",
    "va": "004911b8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_setup_display_ field 0042611f, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_setup_display 426114..1e derives pointer past four-byte header and 768-byte palette. options_action 426bf0 and 426c18 route it to showBitmap.",
    "witness": {
     "public": "options_setup_display_",
     "site": 4350239,
     "target": 4788664
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911b8",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_setup_display_ field 0042611f, addend 00000000",
+    "witness": {
+     "public": "options_setup_display_",
+     "site": 4350239,
+     "target": 4788664
+    }
    }
   },
   "options_action": {
@@ -33269,18 +34581,32 @@
   "palette_remap": {
    "va": "00581c28",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/savegame.c captureThumbnail_ field 004307eb, addend 00000000",
-   "provenance": "promote / src/main/savegame.c",
+   "status": "confirmed",
+   "evidence": "draw_palette_span 46fb64 converts indexed colour to word via scale two, independently used in terrain 41385b and glyphs 4157de.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/savegame.c",
    "previous": {
     "va": "00581c28",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2234)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/savegame.c captureThumbnail_ field 004307eb, addend 00000000",
+    "provenance": "promote / src/main/savegame.c",
+    "aliases": [],
+    "tu": "src/main/savegame.c",
+    "previous": {
+     "va": "00581c28",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:2234)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "captureThumbnail_",
+     "site": 4392939,
+     "target": 5774376
+    }
    },
    "witness": {
     "public": "captureThumbnail_",
@@ -33357,14 +34683,28 @@
    "aliases": [],
    "kind": "func",
    "va": "0042e060",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c621, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body 42e060 traverses fixed count backwards, checks ctype 42e09e, calls tolower 42e0b9 and computes shifted letter modulo 26 at 42e0be..cb.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376097,
     "target": 4382816
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0042e060",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c621, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376097,
+     "target": 4382816
+    }
    }
   },
   "pause_box": {
@@ -33444,14 +34784,28 @@
    "aliases": [],
    "kind": "data",
    "va": "005742ac",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c6ae, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option G sets 40250f, check_passwords toggles at 42c948/56 and checks at 42c6ac.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376238,
     "target": 5718700
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742ac",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c6ae, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376238,
+     "target": 5718700
+    }
    }
   },
   "pickup_sound": {
@@ -33675,31 +35029,51 @@
   "platform_object": {
    "va": "00573b84",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00573b84 damp_alienplat medium | src/main/password.c teleport_to_marker_ field 0042c5dc, addend 00000000",
-   "provenance": "label",
+   "status": "confirmed",
+   "evidence": "trav_damp_collide manipulates object pointer 41d2df/41d37d, SAVE_ReadTravData rebases it 42ff59/63 and push_damp compares identity 466161.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/password.c",
    "previous": {
     "va": "00573b84",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/password.c teleport_to_marker_ field 0042c5dc, addend 00000000",
-    "provenance": "promote / src/main/password.c",
+    "evidence": "research/crosswalk/globals.csv#00573b84 damp_alienplat medium | src/main/password.c teleport_to_marker_ field 0042c5dc, addend 00000000",
+    "provenance": "label",
     "aliases": [],
     "tu": "src/main/password.c",
     "previous": {
      "va": "00573b84",
      "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:257)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/password.c teleport_to_marker_ field 0042c5dc, addend 00000000",
+     "provenance": "promote / src/main/password.c",
+     "aliases": [],
+     "tu": "src/main/password.c",
+     "previous": {
+      "va": "00573b84",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:257)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "teleport_to_marker_",
+      "site": 4376028,
+      "target": 5716868
+     }
     },
     "witness": {
      "public": "teleport_to_marker_",
      "site": 4376028,
      "target": 5716868
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_alienplat",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573b84 damp_alienplat medium"
     }
    },
    "witness": {
@@ -33799,8 +35173,8 @@
   "player": {
    "va": "00574324",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00574324 player high | src/main/mdkinit.c MDK_SetupGame_ field 004241f8, addend 00000000",
+   "status": "confirmed",
+   "evidence": "MAIN.SYM high research/crosswalk/globals.csv#00574324 004241f7..00424213 clears 239 bytes then sets health 100. npickups at +bc in both | shared users 16 (of 28 PS and 17 PC mapped) MDK_SetupGame, tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, DAMP_ControlSnowBoard.",
    "provenance": "original",
    "aliases": [
     "health"
@@ -33809,27 +35183,43 @@
     "va": "00574324",
     "kind": "data",
     "status": "hypothesis",
-    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241f8, addend 00000000",
-    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "research/crosswalk/globals.csv#00574324 player high | src/main/mdkinit.c MDK_SetupGame_ field 004241f8, addend 00000000",
+    "provenance": "original",
     "aliases": [
      "health"
     ],
     "previous": {
      "va": "00574324",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM player via research/crosswalk/ | 004241f7..00424213 clears 239 bytes then sets health 100. npickups at +bc in both | shared users 16 (of 28 PS and 17 PC mapped) MDK_SetupGame, tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, DAMP_ControlSnowBoard",
-     "provenance": "research/crosswalk high",
+     "status": "hypothesis",
+     "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241f8, addend 00000000",
+     "provenance": "promote / src/main/mdkinit.c",
      "aliases": [
       "health"
      ],
      "previous": {
       "va": "00574324",
       "kind": "data",
-      "status": "label",
-      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM player via research/crosswalk/ | 004241f7..00424213 clears 239 bytes then sets health 100. npickups at +bc in both | shared users 16 (of 28 PS and 17 PC mapped) MDK_SetupGame, tmove_damp1, DAMP_ApplyGravity, hurt_damp, hurt_damp2, DAMP_ControlSnowBoard",
+      "provenance": "research/crosswalk high",
+      "aliases": [
+       "health"
+      ],
+      "previous": {
+       "va": "00574324",
+       "kind": "data",
+       "status": "label",
+       "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1265)",
+       "provenance": "research/labels",
+       "aliases": []
+      }
+     },
+     "tu": "src/main/mdkinit.c",
+     "witness": {
+      "public": "MDK_SetupGame_",
+      "site": 4342264,
+      "target": 5718820
      }
     },
     "tu": "src/main/mdkinit.c",
@@ -33837,7 +35227,8 @@
      "public": "MDK_SetupGame_",
      "site": 4342264,
      "target": 5718820
-    }
+    },
+    "name_class": "original"
    },
    "tu": "src/main/mdkinit.c",
    "witness": {
@@ -33893,14 +35284,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911a0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c init_options_ field 00426242, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init sets one at 426240 during INTRO1A load. options_action reads 426604 and intro_playmate updates 427872.",
    "witness": {
     "public": "options_init_",
     "site": 4350530,
     "target": 4788640
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911a0",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c init_options_ field 00426242, addend 00000000",
+    "witness": {
+     "public": "options_init_",
+     "site": 4350530,
+     "target": 4788640
+    }
    }
   },
   "point_in_triangle": {
@@ -33945,28 +35350,56 @@
    "aliases": [],
    "kind": "data",
    "va": "0057eb14",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425b62, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main 402767..73 clears 28-byte record. mouse_key_read 42124a..64 adds horizontal delta then clips to 599. Independent UI margin clamp 403f09..15.",
    "witness": {
     "public": "optdispl_action_",
     "site": 4348770,
     "target": 5761812
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb14",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425b62, addend 00000000",
+    "witness": {
+     "public": "optdispl_action_",
+     "site": 4348770,
+     "target": 5761812
+    }
    }
   },
   "pointer_y": {
    "aliases": [],
    "kind": "data",
    "va": "0057eb18",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optdispl.c",
-   "provenance": "promote / src/main/optdispl.c",
-   "evidence": "src/main/optdispl.c display_menu_ field 00425b78, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "mouse_key_read 42126e..80 adds second delta to adjacent coordinate. Independent abortconfirm_action 403f1f..2b clips vertical coordinate to 350.",
    "witness": {
     "public": "optdispl_action_",
     "site": 4348792,
     "target": 5761816
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057eb18",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "src/main/optdispl.c display_menu_ field 00425b78, addend 00000000",
+    "witness": {
+     "public": "optdispl_action_",
+     "site": 4348792,
+     "target": 5761816
+    }
    }
   },
   "poll_keyboard": {
@@ -34585,10 +36018,10 @@
    "aliases": [],
    "kind": "data",
    "va": "0057425e",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/abortcon.c",
-   "provenance": "label",
-   "evidence": "research/crosswalk/globals.csv#0057425e state medium | src/main/abortcon.c abort_confirm_ field 00403eaa, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "window_proc sets one 46fcd4, abortconfirm_yes writes 403ea8, event_loop checks 401de3. Identifies first field only.",
    "witness": {
     "public": "abortconfirm_yes_",
     "site": 4210346,
@@ -34600,12 +36033,32 @@
     "va": "0057425e",
     "status": "hypothesis",
     "tu": "src/main/abortcon.c",
-    "provenance": "promote / src/main/abortcon.c",
-    "evidence": "src/main/abortcon.c abort_confirm_ field 00403eaa, addend 00000000",
+    "provenance": "label",
+    "evidence": "research/crosswalk/globals.csv#0057425e state medium | src/main/abortcon.c abort_confirm_ field 00403eaa, addend 00000000",
     "witness": {
-     "public": "abort_confirm_",
+     "public": "abortconfirm_yes_",
      "site": 4210346,
      "target": 5718622
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "0057425e",
+     "status": "hypothesis",
+     "tu": "src/main/abortcon.c",
+     "provenance": "promote / src/main/abortcon.c",
+     "evidence": "src/main/abortcon.c abort_confirm_ field 00403eaa, addend 00000000",
+     "witness": {
+      "public": "abort_confirm_",
+      "site": 4210346,
+      "target": 5718622
+     }
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "state",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#0057425e state medium"
     }
    },
    "name_class": "label",
@@ -35308,14 +36761,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057f198",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c check_level_keys_ field 004278d6, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_setquickkey writes 42792e. options_action 426935..51 requests selector if zero then range-checks 3..8.",
    "witness": {
     "public": "options_setquickkey_",
     "site": 4356310,
     "target": 5763480
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f198",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c check_level_keys_ field 004278d6, addend 00000000",
+    "witness": {
+     "public": "options_setquickkey_",
+     "site": 4356310,
+     "target": 5763480
+    }
    }
   },
   "resetDemo": {
@@ -35434,14 +36901,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057f1a0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c init_options_ field 004261b9, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init sets one 426288 with row zero after saved-game check. options_action tests 426655/6a0 during navigation.",
    "witness": {
     "public": "options_init_",
     "site": 4350393,
     "target": 5763488
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f1a0",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c init_options_ field 004261b9, addend 00000000",
+    "witness": {
+     "public": "options_init_",
+     "site": 4350393,
+     "target": 5763488
+    }
    }
   },
   "resume_scene": {
@@ -35493,14 +36974,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea34",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_action_ field 00426a7a, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys writes keys+4 at 421ec6. Independent menu consumers options_action 426a78 and optsave_action 42b79d.",
    "witness": {
     "public": "options_action_",
     "site": 4352634,
     "target": 5761588
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea34",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_action_ field 00426a7a, addend 00000000",
+    "witness": {
+     "public": "options_action_",
+     "site": 4352634,
+     "target": 5761588
+    }
    }
   },
   "rle_blit": {
@@ -35752,18 +37247,32 @@
   "rounds_fired": {
    "va": "00573c44",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/stats.c draw_stats_item_ field 00433067, addend 00000000",
-   "provenance": "promote / src/main/stats.c",
+   "status": "confirmed",
+   "evidence": "create_bullet increments at 4620c7/462262/4622af/462372. draw_stats_item reads 433065/79 before hits.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/stats.c",
    "previous": {
     "va": "00573c44",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:547)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/stats.c draw_stats_item_ field 00433067, addend 00000000",
+    "provenance": "promote / src/main/stats.c",
+    "aliases": [],
+    "tu": "src/main/stats.c",
+    "previous": {
+     "va": "00573c44",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:547)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "draw_stats_item_",
+     "site": 4403303,
+     "target": 5717060
+    }
    },
    "witness": {
     "public": "draw_stats_item_",
@@ -35861,28 +37370,56 @@
    "aliases": [],
    "kind": "func",
    "va": "0046e6a4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/input.c",
-   "provenance": "promote / src/main/input.c",
-   "evidence": "src/main/input.c update_clock_ field 00421301, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body calls init_joystick at 46e6b4, builds six axis request bits at 46e6f8..720 and polls device zero at 46e72c.",
    "witness": {
     "public": "mouse_key_read_",
     "site": 4330241,
     "target": 4646564
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046e6a4",
+    "status": "hypothesis",
+    "tu": "src/main/input.c",
+    "provenance": "promote / src/main/input.c",
+    "evidence": "src/main/input.c update_clock_ field 00421301, addend 00000000",
+    "witness": {
+     "public": "mouse_key_read_",
+     "site": 4330241,
+     "target": 4646564
+    }
    }
   },
   "sample_mouse": {
    "aliases": [],
    "kind": "func",
    "va": "0046e908",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/input.c",
-   "provenance": "promote / src/main/input.c",
-   "evidence": "src/main/input.c update_clock_ field 0042123c, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body 46e908 takes four output pointers, queries 16-byte DirectInput state at 46e93f and reacquires on input loss at 46e95a.",
    "witness": {
     "public": "mouse_key_read_",
     "site": 4330044,
     "target": 4647176
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046e908",
+    "status": "hypothesis",
+    "tu": "src/main/input.c",
+    "provenance": "promote / src/main/input.c",
+    "evidence": "src/main/input.c update_clock_ field 0042123c, addend 00000000",
+    "witness": {
+     "public": "mouse_key_read_",
+     "site": 4330044,
+     "target": 4647176
+    }
    }
   },
   "saveBuffer": {
@@ -36051,14 +37588,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00491388",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c open_options_ field 0042975c, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "optmenu_init 429768 passes pointer to read_palette, allocation at 42979a/9f. optmenu_finit restores via write_palette 42980b then frees and clears 42981a..26.",
    "witness": {
     "public": "optmenu_init_",
     "site": 4364124,
     "target": 4789128
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491388",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c open_options_ field 0042975c, addend 00000000",
+    "witness": {
+     "public": "optmenu_init_",
+     "site": 4364124,
+     "target": 4789128
+    }
    }
   },
   "saved_test_camera": {
@@ -36251,14 +37802,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574430",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/intro.c",
-   "provenance": "promote / src/main/intro.c",
-   "evidence": "src/main/intro.c intro_frame_ field 00421847, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "alloc_screen 416305 stores allocation here, advances by one 600-byte guard row at 416328. screen_plot reads it at 4162d9. Identifies pointer only, no BSS waiver.",
    "witness": {
     "public": "intro_frame_",
     "site": 4331591,
     "target": 5719088
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574430",
+    "status": "hypothesis",
+    "tu": "src/main/intro.c",
+    "provenance": "promote / src/main/intro.c",
+    "evidence": "src/main/intro.c intro_frame_ field 00421847, addend 00000000",
+    "witness": {
+     "public": "intro_frame_",
+     "site": 4331591,
+     "target": 5719088
+    }
    }
   },
   "screen_flash_white": {
@@ -36305,14 +37870,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911ac",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c end_options_ field 0042652c, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_init checks INTRO2 at 495004, supplies output at 426259..63 and clears on absence at 426290.",
    "witness": {
     "public": "options_finit_",
     "site": 4351276,
     "target": 4788652
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911ac",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c end_options_ field 0042652c, addend 00000000",
+    "witness": {
+     "public": "options_finit_",
+     "site": 4351276,
+     "target": 4788652
+    }
    }
   },
   "select_next": {
@@ -36849,14 +38428,28 @@
    "aliases": [],
    "kind": "func",
    "va": "0046fa3c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/finish.c",
-   "provenance": "promote / src/main/finish.c",
-   "evidence": "src/main/finish.c play_finish_ field 004777bb, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Body 46fa3c locks frame 46fa4f, halves pitch and uses palette_remap 46fa59 across 360 rows 46fa70 before unlock 46face.",
    "witness": {
     "public": "finish_run_flic_",
     "site": 4683707,
     "target": 4651580
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0046fa3c",
+    "status": "hypothesis",
+    "tu": "src/main/finish.c",
+    "provenance": "promote / src/main/finish.c",
+    "evidence": "src/main/finish.c play_finish_ field 004777bb, addend 00000000",
+    "witness": {
+     "public": "finish_run_flic_",
+     "site": 4683707,
+     "target": 4651580
+    }
    }
   },
   "show_arena": {
@@ -37215,14 +38808,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ea5c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_openflic_nodisplay_ field 00426446, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "update_keys 4223a8 writes keys+2ch, sampled by event_loop 401eb0 and intro skip release test 426466.",
    "witness": {
     "public": "options_openflic_nodisplay_",
     "site": 4351046,
     "target": 5761628
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ea5c",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_openflic_nodisplay_ field 00426446, addend 00000000",
+    "witness": {
+     "public": "options_openflic_nodisplay_",
+     "site": 4351046,
+     "target": 5761628
+    }
    }
   },
   "sky_draw": {
@@ -37355,56 +38962,112 @@
    "aliases": [],
    "kind": "data",
    "va": "004911c8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c free_slide_ field 0042794f, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "next_slide passes output at 427a1d, options_action 426b60..6d feeds it to showBitmap, released at 42794d.",
    "witness": {
     "public": "free_gif_pict_",
     "site": 4356431,
     "target": 4788680
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911c8",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c free_slide_ field 0042794f, addend 00000000",
+    "witness": {
+     "public": "free_gif_pict_",
+     "site": 4356431,
+     "target": 4788680
+    }
    }
   },
   "slide_index": {
    "aliases": [],
    "kind": "data",
    "va": "004911c0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c init_options_ field 00426214, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "next_slide updates 427a48, options_init tests 426212 and options_action distinguishes zero and one 426a8c/426adb.",
    "witness": {
     "public": "options_init_",
     "site": 4350484,
     "target": 4788672
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911c0",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c init_options_ field 00426214, addend 00000000",
+    "witness": {
+     "public": "options_init_",
+     "site": 4350484,
+     "target": 4788672
+    }
    }
   },
   "slide_palette": {
    "aliases": [],
    "kind": "data",
    "va": "004911c4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c free_slide_ field 00427945, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "next_slide passes output at 427a25, options_action 426b46..5b passes it to write_palette, released at 427943.",
    "witness": {
     "public": "free_gif_pict_",
     "site": 4356421,
     "target": 4788676
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911c4",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c free_slide_ field 00427945, addend 00000000",
+    "witness": {
+     "public": "free_gif_pict_",
+     "site": 4356421,
+     "target": 4788676
+    }
    }
   },
   "slide_time": {
    "aliases": [],
    "kind": "data",
    "va": "004911cc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c options_action_ field 0042662f, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_action initializes float timer at 426638 for slide one, resets on playback path 426b11/1e.",
    "witness": {
     "public": "options_action_",
     "site": 4351535,
     "target": 4788684
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911cc",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c options_action_ field 0042662f, addend 00000000",
+    "witness": {
+     "public": "options_action_",
+     "site": 4351535,
+     "target": 4788684
+    }
    }
   },
   "slide_velocity": {
@@ -37564,14 +39227,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911bc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/options.c",
-   "provenance": "promote / src/main/options.c",
-   "evidence": "src/main/options.c stop_song_ field 004260ab, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "options_start_sound 426089..95 stores SOUND_Load result before playback, options_stop_sound 4260d4 ends lifetime.",
    "witness": {
     "public": "options_stop_sound_",
     "site": 4350123,
     "target": 4788668
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911bc",
+    "status": "hypothesis",
+    "tu": "src/main/options.c",
+    "provenance": "promote / src/main/options.c",
+    "evidence": "src/main/options.c stop_song_ field 004260ab, addend 00000000",
+    "witness": {
+     "public": "options_stop_sound_",
+     "site": 4350123,
+     "target": 4788668
+    }
    }
   },
   "song_a": {
@@ -38043,14 +39720,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574308",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optmenu.c",
-   "provenance": "promote / src/main/optmenu.c",
-   "evidence": "src/main/optmenu.c options_menu_ field 00429902, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "MDK_Main writes this immediately before SOUND_Init at 4028f9, optsound_action 42bd28..33 tests and clears this entry flag also checked in optmenu_action 429900.",
    "witness": {
     "public": "optmenu_action_",
     "site": 4364546,
     "target": 5718792
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574308",
+    "status": "hypothesis",
+    "tu": "src/main/optmenu.c",
+    "provenance": "promote / src/main/optmenu.c",
+    "evidence": "src/main/optmenu.c options_menu_ field 00429902, addend 00000000",
+    "witness": {
+     "public": "optmenu_action_",
+     "site": 4364546,
+     "target": 5718792
+    }
    }
   },
   "sound_unload_free_base0": {
@@ -38705,14 +40396,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574318",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/abortcon.c",
-   "provenance": "promote / src/main/abortcon.c",
-   "evidence": "src/main/abortcon.c abort_control_ field 00403fb1, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "do_bullet_camera 461cd0 gates the per-eye dispatch to set_eye, separate from eye selector. Also gates second-pass handling at 461c61.",
    "witness": {
     "public": "abortconfirm_action_",
     "site": 4210609,
     "target": 5718808
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574318",
+    "status": "hypothesis",
+    "tu": "src/main/abortcon.c",
+    "provenance": "promote / src/main/abortcon.c",
+    "evidence": "src/main/abortcon.c abort_control_ field 00403fb1, addend 00000000",
+    "witness": {
+     "public": "abortconfirm_action_",
+     "site": 4210609,
+     "target": 5718808
+    }
    }
   },
   "stereo_enabled": {
@@ -38733,14 +40438,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00490018",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/message.c",
-   "provenance": "promote / src/main/message.c",
-   "evidence": "src/main/message.c HandleMessages_ field 004254f4, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "do_bullet_camera 461cd9 selects set_eye path on zero versus nonzero, 461d3b tests eye one under stereo. Separate from enable at 574318.",
    "witness": {
     "public": "HandleMessages_",
     "site": 4347124,
     "target": 4784152
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490018",
+    "status": "hypothesis",
+    "tu": "src/main/message.c",
+    "provenance": "promote / src/main/message.c",
+    "evidence": "src/main/message.c HandleMessages_ field 004254f4, addend 00000000",
+    "witness": {
+     "public": "HandleMessages_",
+     "site": 4347124,
+     "target": 4784152
+    }
    }
   },
   "stereo_offset": {
@@ -40094,14 +41813,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057427c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/perfchec.c",
-   "provenance": "promote / src/main/perfchec.c",
-   "evidence": "src/main/perfchec.c measure_speed_ field 0042d93e, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "finish_frame 43a478..95 saves, overrides and restores this timing selector. Same temporary switch by optperf_action 42aebe/c4, initialized in MDK_Main 4027c0.",
    "witness": {
     "public": "measure_speed_",
     "site": 4380990,
     "target": 5718652
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057427c",
+    "status": "hypothesis",
+    "tu": "src/main/perfchec.c",
+    "provenance": "promote / src/main/perfchec.c",
+    "evidence": "src/main/perfchec.c measure_speed_ field 0042d93e, addend 00000000",
+    "witness": {
+     "public": "measure_speed_",
+     "site": 4380990,
+     "target": 5718652
+    }
    }
   },
   "timer_now": {
@@ -40457,18 +42190,32 @@
   "town_duration": {
    "va": "00574274",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241c3, addend 00000000",
-   "provenance": "promote / src/main/mdkinit.c",
+   "status": "confirmed",
+   "evidence": "Second timer triplet float reset 41b0eb/41b980, serialized and restored between countdown and last slot 42f371/42fb7e.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
    "previous": {
     "va": "00574274",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from sdl (src/game/scripts/ScriptRuntime.h:361)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241c3, addend 00000000",
+    "provenance": "promote / src/main/mdkinit.c",
+    "aliases": [],
+    "tu": "src/main/mdkinit.c",
+    "previous": {
+     "va": "00574274",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from sdl (src/game/scripts/ScriptRuntime.h:361)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342211,
+     "target": 5718644
+    }
    },
    "witness": {
     "public": "MDK_SetupGame_",
@@ -40487,18 +42234,32 @@
   "town_ticks": {
    "va": "00574270",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241c9, addend 00000000",
-   "provenance": "promote / src/main/mdkinit.c",
+   "status": "confirmed",
+   "evidence": "First timer float reset 41b0f1/41b986 and decremented at 4240f5..fb. Save/load pair 42f369/42fb76.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
    "previous": {
     "va": "00574270",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1274)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241c9, addend 00000000",
+    "provenance": "promote / src/main/mdkinit.c",
+    "aliases": [],
+    "tu": "src/main/mdkinit.c",
+    "previous": {
+     "va": "00574270",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:1274)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342217,
+     "target": 5718640
+    }
    },
    "witness": {
     "public": "MDK_SetupGame_",
@@ -41062,28 +42823,56 @@
    "aliases": [],
    "kind": "data",
    "va": "005742f4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 004242ab, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option 40260c installs pointer to TRAVSMAL at 492fd0, used by trav_init_sounds 41acf7/41ad1f and MDK_SetupLevel 424468.",
    "witness": {
     "public": "MDK_SetupLevel_",
     "site": 4342443,
     "target": 5718772
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742f4",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupLevel_ field 004242ab, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupLevel_",
+     "site": 4342443,
+     "target": 5718772
+    }
    }
   },
   "tri_is_floor": {
    "aliases": [],
    "kind": "data",
    "va": "00574288",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/mdkinit.c",
-   "provenance": "promote / src/main/mdkinit.c",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241d5, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "draw_trilist 40b870..93 sets this flag to one on the flagged triangle path gated by 574284. Alternate writers CHUNK_Draw 406e3a and ENDLEV_DrawPoly 40b4fb. Identity is the triangle-path flag, floor interpretation provisional.",
    "witness": {
     "public": "MDK_SetupGame_",
     "site": 4342229,
     "target": 5718664
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574288",
+    "status": "hypothesis",
+    "tu": "src/main/mdkinit.c",
+    "provenance": "promote / src/main/mdkinit.c",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 004241d5, addend 00000000",
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342229,
+     "target": 5718664
+    }
    }
   },
   "troll_alien": {
@@ -41439,14 +43228,28 @@
    "aliases": [],
    "kind": "func",
    "va": "00474450",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/savegame.c",
-   "provenance": "promote / src/main/savegame.c",
-   "evidence": "src/main/savegame.c captureThumbnail_ field 0043085d, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "Complementary 474450..8b tests 492328, calls slot +80h on same surface 492320 then clears lock at 47447e.",
    "witness": {
     "public": "captureThumbnail_",
     "site": 4393053,
     "target": 4670544
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00474450",
+    "status": "hypothesis",
+    "tu": "src/main/savegame.c",
+    "provenance": "promote / src/main/savegame.c",
+    "evidence": "src/main/savegame.c captureThumbnail_ field 0043085d, addend 00000000",
+    "witness": {
+     "public": "captureThumbnail_",
+     "site": 4393053,
+     "target": 4670544
+    }
    }
   },
   "unrle_pic": {
@@ -41650,14 +43453,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00573c70",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c9ea, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "traversal_setdefaults initializes 41b096. Six independent test and OR pairs at 42c9e8..42cb63 use masks 1 through 32 for one-time awards.",
    "witness": {
     "public": "check_passwords_",
     "site": 4377066,
     "target": 5717104
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573c70",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c9ea, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4377066,
+     "target": 5717104
+    }
    }
   },
   "utime": {
@@ -41801,42 +43618,84 @@
    "aliases": [],
    "kind": "data",
    "va": "00573acc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c783, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "damp_debug_keys 467d48..60 toggles this draw_damp gate (46476d), independently updated at tmove_damp 466b7f.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376451,
     "target": 5716684
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573acc",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c783, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376451,
+     "target": 5716684
+    }
    }
   },
   "view_codes": {
    "aliases": [],
    "kind": "data",
    "va": "005742b0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c648, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "parse_option V sets 402495, tested at 42c646 and in damp_debug_keys 467f0d.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376136,
     "target": 5718704
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005742b0",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c648, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376136,
+     "target": 5718704
+    }
    }
   },
   "view_reset": {
    "aliases": [],
    "kind": "data",
    "va": "00490e0c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/password.c",
-   "provenance": "promote / src/main/password.c",
-   "evidence": "src/main/password.c PauseCode_ field 0042c789, addend 00000000",
+   "provenance": "MDKD3D independent review, proof2",
+   "evidence": "damp_debug_keys 467d5a/73 pairs this second state with 573acc. Tested by draw_alien 43b16d and written at tmove_damp 466b55.",
    "witness": {
     "public": "check_passwords_",
     "site": 4376457,
     "target": 4787724
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490e0c",
+    "status": "hypothesis",
+    "tu": "src/main/password.c",
+    "provenance": "promote / src/main/password.c",
+    "evidence": "src/main/password.c PauseCode_ field 0042c789, addend 00000000",
+    "witness": {
+     "public": "check_passwords_",
+     "site": 4376457,
+     "target": 4787724
+    }
    }
   },
   "vsprintf": {
@@ -42358,18 +44217,32 @@
   "zoom": {
    "va": "0057391c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 00424200, addend 00000000",
-   "provenance": "promote / src/main/mdkinit.c",
+   "status": "confirmed",
+   "evidence": "camera +30h from PS1 crosswalk camera initialization (2.4), independent fmul in CHUNK_DrawBlit 40709c and fdiv in SOUND_ProcessConicSound 4039fb.",
+   "provenance": "MDKD3D independent review, proof2",
    "aliases": [],
    "tu": "src/main/mdkinit.c",
    "previous": {
     "va": "0057391c",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:300)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/mdkinit.c MDK_SetupGame_ field 00424200, addend 00000000",
+    "provenance": "promote / src/main/mdkinit.c",
+    "aliases": [],
+    "tu": "src/main/mdkinit.c",
+    "previous": {
+     "va": "0057391c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:300)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "MDK_SetupGame_",
+     "site": 4342272,
+     "target": 5716252
+    }
    },
    "witness": {
     "public": "MDK_SetupGame_",
