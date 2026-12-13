@@ -150,3 +150,7 @@ must be recorded here with justification and review.
   steering: the construct is required by the code's existence, not chosen to move registers. A source with live
   branches would refine it.
   Published: tcmd_alien (103,868 B) + 15 peers STRICT (integ5 control views.c plus the D25 comments; dry run 840).
+- 2026-12-13 D26 (supervisor, measured): leftovers (DIFF functions in TUs that already had a full lane) skip the
+  medium rung. Four medium passes (tr_damp, traverse, stream, tr_alien) gained 0 bytes for USD 5.01. Same-size
+  residue goes to the free permuter; SHAPE residue (size differs) goes to high effort with a per-function build
+  budget. Medium remains the default for first passes and completions of new ground.
