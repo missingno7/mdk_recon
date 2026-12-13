@@ -1,0 +1,579 @@
+demo_address,retail_MDKD3D_address,evidence,confidence,function,retail_TU,prior_retail,demo_bytes,object_bytes,watcom,byte_dice,body_comparison,search_top_two
+0x10290,,insufficient evidence,unresolved,,,,,,,,,_alloc_movie 0.727 / compare_saves_ 0.571
+0x102bc,0x402b40,"instruction Dice 0.48077 over 47/57 tokens | constants 0x3f | calls memset_ | from 0x40272c | near 0x103a4/SOUND_UnInit_, 0x10408/SOUND_StopDup_",low,SOUND_Init_,3d_sound,,231,267,10.6,0.698795,,SOUND_Init_ 0.481 / init_texture_pool_ 0.462
+0x103a4,0x402c1c,"instruction Dice 0.83333 over 5/7 tokens | from 0x40272c, QuitGame_ | near 0x10408/SOUND_StopDup_, 0x10454/sound_play_3d_",medium,SOUND_UnInit_,3d_sound,,48,58,10.6,0.886792,,SOUND_UnInit_ 0.833 / SAVE_StopDemoPlayback_ 0.800
+0x103d4,,insufficient evidence,unresolved,,,,,,,,,time_ms_ 0.500 / mute_push_sound_ 0.500
+0x10408,0x402d04,"per voice stop used by destruction and silence, calls low level stop | instruction Dice 0.45455 over 16/28 tokens | constants 0x80, 0xc0 | from object_explode_, destroy_alien_quiet_ | near 0x10454/sound_play_3d_, 0x103a4/SOUND_UnInit_",medium,SOUND_StopDup_,3d_sound,,76,124,10.6,0.56,,lookup_or_default_ 0.581 / draw_save_item_ 0.556
+0x10454,0x402db0,"instruction Dice 0.46215 over 140/111 tokens | constants 0xbf800000 | calls __CHP_, SOUND_GetSound_ | from object_explode_, create_ricochet_ | near 0x10408/SOUND_StopDup_, 0x103a4/SOUND_UnInit_",medium,sound_play_3d_,3d_sound,,490,385,10.6,0.534857,,sound_play_3d_ 0.462 / effect_attach_ 0.397
+0x10640,0x402f08,"second GetSound caller, simpler playback with no 3D math | instruction Dice 0.44295 over 68/81 tokens | calls SOUND_GetSound_ | from draw_damp_, tcmd_alien_ | near 0x10804/SOUND_GetSound_, 0x10454/sound_play_3d_",low,sound_play_2d_,3d_sound,,257,309,10.6,0.537102,,SOUND_ReleaseDup_ 0.551 / CHUNK_ReleaseChunk_ 0.514
+0x10744,,insufficient evidence,unresolved,,,,,,,,,release_texture_ 0.636 / release_sound_buffer_ 0.560
+0x10784,0x402cb8,"instruction Dice 0.9 over 30/30 tokens | near 0x10804/SOUND_GetSound_, 0x108cc/SOUND_Silence_",high,SOUND_ReleaseDup_,3d_sound,,126,126,10.6,0.849206,,SOUND_ReleaseDup_ 0.900 / CHUNK_ReleaseChunk_ 0.592
+0x10804,0x403254,"instruction Dice 0.73684 over 47/29 tokens | from sound_play_3d_, sound_play_2d_ | near 0x10784/SOUND_ReleaseDup_, 0x10640/sound_play_2d_",medium,SOUND_GetSound_,3d_sound,,200,135,10.6,0.78209,,SOUND_GetSound_ 0.737 / alloc_texture_slot_ 0.537
+0x108cc,0x403220,"sentinel walk stops voices from resetDemo and nextDemo | instruction Dice 0.61538 over 21/18 tokens | from nextDemo_, resetDemo_ | near 0x10784/SOUND_ReleaseDup_, 0x10640/sound_play_2d_",medium,SOUND_Silence_,3d_sound,,91,77,10.6,0.690476,,SOUND_Pause_ 0.651 / SOUND_Resume_ 0.636
+0x10928,,insufficient evidence,unresolved,,,,,,,,,get_free_alien_ 0.461 / readBinAlloc_ 0.417
+0x10abc,,insufficient evidence,unresolved,,,,,,,,,free_sound_buffer_ 0.833 / time_ms_ 0.800
+0x10ae8,,insufficient evidence,unresolved,,,,,,,,,SOUND_Silence_ 0.647 / SOUND_Pause_ 0.632
+0x10b38,,insufficient evidence,unresolved,,,,,,,,,
+0x10b58,,insufficient evidence,unresolved,,,,,,,,,SOUND_Silence_ 0.667 / sound_stop_ 0.638
+0x10bb8,0x402d5c,"shared per-sample stop via 10744 under timers, music and movement | instruction Dice 0.5625 over 41/23 tokens | from draw_damp_, force_song_load_, run_timers_, play_arena_song_ | near 0x10dc8/SOUND_Process_, 0x10fcc/SOUND_ProcessSound_",medium,sound_stop_,3d_sound,,151,90,10.6,0.53112,,clear_dead_aliens_ 0.568 / SOUND_Resume_ 0.562
+0x10c50,,insufficient evidence,unresolved,,,,,,,,,SOUND_Resume_ 0.515 / sound_stop_ 0.515
+0x10cf0,,insufficient evidence,unresolved,,,,,,,,,conveyor_remove_ 0.714 / thome_turn_ 0.667
+0x10d2c,,insufficient evidence,unresolved,,,,,,,,,release_sound_buffer_ 0.667 / close_movie_ 0.640
+0x10d8c,0x403c14,"3d_sound release loop at shutdown via 10d2c | instruction Dice 0.53846 over 11/15 tokens | near 0x108cc/SOUND_Silence_, 0x10804/SOUND_GetSound_",low,SOUND_FreeAll_,3d_sound,,60,66,10.6,0.714286,,free_misc_sounds_ 0.645 / release_materials_ 0.621
+0x10dc8,0x403348,"'Unknown sound mode %x' @ 0x10e42/0x403395 | immediates 0x200 0x300 0x40 0x100 0x80 0x30 | instruction Dice 0.81982 over 124/98 tokens | refs Unknown sound mode %x | constants 0x100, 0x200, 0x30, 0x300, 0x40 | calls debug_error_, sprintf_ | from game_frame_ | near 0x10fcc/SOUND_ProcessSound_, 0x10bb8/sound_stop_",high,SOUND_Process_,3d_sound,0x403348,514,388,10.6,0.764967,,SOUND_Process_ 0.820 / CHUNK_GetNewChunk_ 0.392
+0x10fcc,0x40347c,"Process dispatcher family immediately before conic calculation | instruction Dice 0.73114 over 249/268 tokens | constants 0x3e800000, 0x3f800000, 0x40400000 | calls __CHP_ | near 0x10dc8/SOUND_Process_, 0x11304/SOUND_ProcessConicSound_",medium,SOUND_ProcessSound_,3d_sound,,822,892,10.6,0.781797,,SOUND_ProcessSound_ 0.731 / SOUND_ProcessConicSound_ 0.696
+0x11304,0x403750,"instruction Dice 0.76844 over 280/303 tokens | constants 0x3e800000, 0x3f800000, 0x40400000, 0x46fffe00 | calls __CHP_ | near 0x10fcc/SOUND_ProcessSound_, 0x1182c/abort_control_",medium,SOUND_ProcessConicSound_,3d_sound,,948,1026,10.6,0.799392,,SOUND_ProcessConicSound_ 0.768 / SOUND_ProcessSound_ 0.668
+0x116c0,,insufficient evidence,unresolved,,,,,,,,,draw_centered_ 0.500 / SOUND_Silence_ 0.462
+0x11728,,insufficient evidence,unresolved,,,,,,,,,SndPoll_ 0.750 / pause_message_clear_ 0.615
+0x11760,,insufficient evidence,unresolved,,,,,,,,,mode8_uninit_ 0.571 / abort_cancel_ 0.522
+0x117a4,,insufficient evidence,unresolved,,,,,,,,,resetDemo_ 0.762 / abort_confirm_ 0.714
+0x1182c,0x403eb4,"instruction Dice 0.55758 over 67/98 tokens | calls end_frame_ | from 0x401cb8 | near 0x11a1c/alloc_enemy_, 0x11a98/model_instance_create_",medium,abort_control_,abortcon,,356,454,10.6,0.701235,,abort_control_ 0.558 / abort_confirm_ 0.420
+0x11990,,insufficient evidence,unresolved,,,,,,,,,free_enemy_clone_ 0.597 / arena_free_sounds_ 0.500
+0x11a1c,0x4040e0,"est in allocenm.c, last allocation after setup_one_ob | instruction Dice 0.12903 over 29/2 tokens | from setup_all_ob_ | near 0x11a98/model_instance_create_, 0x1182c/abort_control_",medium,alloc_enemy_,allocenm,,121,27,10.6,0.351351,,free_enemy_clone_ 0.540 / free_misc_sounds_ 0.531
+0x11a98,0x404374,"'allocenm.c' @ 0x11aaf/0x404398 | 'cen' @ 0x11ab4/0x40439d | 'cob' @ 0x11add/0x4043d2 | 'cvt' @ 0x11b45/0x40443c | caller 0x47f6c/0x440bc8 | instruction Dice 0.58667 over 62/88 tokens | refs allocenm.c, cen, cob, cvt | calls MemAllocMsg_ | from tcmd_alien_, arena_aliens_ | near 0x11a1c/alloc_enemy_, 0x1182c/abort_control_",medium,model_instance_create_,allocenm,0x404374,240,323,10.6,0.68206,,model_instance_create_ 0.587 / free_enemy_clone_ 0.438
+0x11b88,,insufficient evidence,unresolved,,,,,,,,,GiveDampPowerupS_ 0.212 / model_instance_create_ 0.201
+0x11cb0,,insufficient evidence,unresolved,,,,,,,,,
+0x11cd0,,insufficient evidence,unresolved,,,,,,,,,close_window_ 0.615 / SndPoll_ 0.545
+0x11d0c,,insufficient evidence,unresolved,,,,,,,,,intro_playmate_ 0.110 / GiveDampPowerup_ 0.106
+0x12010,,insufficient evidence,unresolved,,,,,,,,,blit_scaled_to_buffer_ 0.877 / blit_scaled_to_frame_ 0.836
+0x12210,,insufficient evidence,unresolved,,,,,,,,,
+0x12230,,insufficient evidence,unresolved,,,,,,,,,close_window_ 0.615 / SndPoll_ 0.545
+0x1226c,,insufficient evidence,unresolved,,,,,,,,,set_stereo_distance_ 0.308 / FALL3D_HandleAliens_ 0.279
+0x122c0,0x404b70,"instruction Dice 0.725 over 84/76 tokens | from traversal_load_ | near 0x124ec/CHUNK_GetNewChunk_, 0x12630/CHUNK_ReleaseChunk_",medium,CHUNK_Init_,chunks,,390,374,10.6,0.871728,,CHUNK_Init_ 0.725 / read_damp_anims_ 0.314
+0x12448,,insufficient evidence,unresolved,,,,,,,,,damp_chaingunsound_ 0.510 / close_display_ 0.465
+0x124ec,0x405138,"instruction Dice 0.62136 over 90/116 tokens | from CHUNK_DestroyDebris_, object_explode_, create_ricochet_, ALIEN_BlowPartOff_, effect_attach_ | near 0x12630/CHUNK_ReleaseChunk_, 0x126c0/CHUNK_Setup_",medium,CHUNK_GetNewChunk_,chunks,,324,398,10.6,0.576177,,CHUNK_GetNewChunk_ 0.621 / STREAM_MoveAlienToLayer_ 0.430
+0x12630,0x405250,"instruction Dice 0.76712 over 32/41 tokens | refs chunks.c | calls mem_free_ | from object_explode_, destroy_alien_quiet_ | near 0x126c0/CHUNK_Setup_, 0x124ec/CHUNK_GetNewChunk_",medium,CHUNK_ReleaseChunk_,chunks,,144,185,10.6,0.838906,,CHUNK_ReleaseChunk_ 0.767 / SOUND_ReleaseDup_ 0.677
+0x126c0,0x4052d4,"immediates 0x800 0x41c2 0x4000 0x3c 0x30 0x3f800000 | caller 0x33348/0x43d224 | callee 0x3b514/0x46de70 | instruction Dice 0.81509 over 255/275 tokens | constants 0x30, 0x3c, 0x3f800000, 0x4000, 0x41c2 | calls make_xform_deg_, memset_, face_normal_ | from CHUNK_DestroyDebris_, object_explode_, create_ricochet_ | near 0x12630/CHUNK_ReleaseChunk_, 0x124ec/CHUNK_GetNewChunk_",medium,CHUNK_Setup_,chunks,0x4052d4,1081,1151,10.6,0.915771,near,CHUNK_Setup_ 0.815 / CHUNK_SetupDebris_ 0.537
+0x12afc,0x405900,"'body' @ 0x12ba9/0x40595b | immediates 0x800 0x41c2 0xbf000000 0x4000 0x3f000000 0x3c | instruction Dice 0.84097 over 183/188 tokens | refs body | constants 0x14, 0x3c, 0x3f000000, 0x3f800000, 0x4000 | calls make_xform_deg_, make_xform_deg_xz_ | from object_explode_ | near 0x12de0/CHUNK_SetupTempDebris_, 0x126c0/CHUNK_Setup_",medium,CHUNK_SetupDebris_,chunks,0x405900,740,766,10.6,0.916335,near,CHUNK_SetupDebris_ 0.841 / CHUNK_SetupTempDebris_ 0.564
+0x12de0,0x405b44,"immediates 0x41c2 0xbf000000 0x4000 0x3f000000 0x3c 0x7fffffff | caller 0x4ebb4/0x45c510 | instruction Dice 0.8809 over 220/225 tokens | constants 0x3c, 0x3f000000, 0x3f800000, 0x4000, 0x41c2 | calls make_xform_deg_, make_xform_deg_xz_ | from ALIEN_BlowPartOff_ | near 0x12afc/CHUNK_SetupDebris_, 0x130fc/face_normal_",medium,CHUNK_SetupTempDebris_,chunks,0x405b44,793,814,10.6,0.863721,,CHUNK_SetupTempDebris_ 0.881 / CHUNK_SetupDebris_ 0.564
+0x130fc,0x405db0,"instruction Dice 1.0 over 104/104 tokens | constants 0xffff | from CHUNK_Setup_ | near 0x13408/CHUNK_Process_, 0x12de0/CHUNK_SetupTempDebris_",high,face_normal_,chunks,,323,323,10.6,0.910217,near,face_normal_ 1.000 / find_hit2_ 0.474
+0x13240,,insufficient evidence,unresolved,,,,,,,,,deactivate_arena_ 0.545 / SndPause_ 0.520
+0x132a0,,insufficient evidence,unresolved,,,,,,,,,CHUNK_DestroyDebris_ 0.703 / CHUNK_SpawnStreamer_ 0.440
+0x13408,0x4061d8,"instruction Dice 0.64242 over 140/190 tokens | constants 0x14, 0x30 | calls CHUNK_DestroyDebris_, matmult_ | near 0x1362c/effect_attach_, 0x130fc/face_normal_",medium,CHUNK_Process_,chunks,,546,747,10.6,0.62181,,CHUNK_Process_ 0.642 / CHUNK_ProcessBubble_ 0.375
+0x1362c,0x4067b8,"instruction Dice 0.83333 over 102/102 tokens | constants 0x14, 0x30, 0x32, 0x3f000000, 0x41200000 | calls memset_, CHUNK_GetNewChunk_ | from tcmd_alien_ | near 0x137ec/CHUNK_ProcessWound_, 0x13408/CHUNK_Process_",medium,effect_attach_,chunks,,448,447,10.6,0.927374,near,effect_attach_ 0.833 / spawn_effect_a_ 0.660
+0x137ec,0x40690c,"between chunk processing and draw, calls allocation code | instruction Dice 0.50794 over 208/170 tokens | constants 0x4000, 0x40800000, 0x7f | near 0x1362c/effect_attach_, 0x13b18/CHUNK_DestroyDebris_",low,CHUNK_ProcessWound_,chunks,,810,655,10.6,0.496928,,CHUNK_ProcessWound_ 0.508 / CHUNK_CreateSlime_ 0.345
+0x13b18,0x406ccc,"immediates 0x41800000 0x1000 0x12c 0x40 0x30 0x3f800000 | callee 0x126c0/0x4052d4 | instruction Dice 0.86957 over 92/92 tokens | constants 0x1000, 0x12c, 0x30, 0x3f800000, 0x40 | calls CHUNK_Setup_, CHUNK_GetNewChunk_ | from CHUNK_Process_ | near 0x13cb8/CHUNK_Draw_, 0x137ec/CHUNK_ProcessWound_",medium,CHUNK_DestroyDebris_,chunks,0x406ccc,413,416,10.6,0.916767,near,CHUNK_DestroyDebris_ 0.870 / CHUNK_SpawnStreamer_ 0.438
+0x13cb8,0x406e24,"instruction Dice 0.61146 over 133/181 tokens | constants 0x10, 0x18, 0x24 | calls __CHP_, model_draw_triangle_, matmult_, project_point_ | near 0x13b18/CHUNK_DestroyDebris_, 0x137ec/CHUNK_ProcessWound_",medium,CHUNK_Draw_,chunks,,454,625,10.6,0.583874,,CHUNK_Draw_ 0.611 / DRAW_objects_nosort_ 0.374
+0x13e80,,insufficient evidence,unresolved,,,,,,,,,STREAM_DrawPlanet_ 0.527 / CHUNK_ProcessSmokeDropper_ 0.409
+0x13f84,,insufficient evidence,unresolved,,,,,,,,,require_resource_ 0.500 / QuitGame_ 0.500
+0x13ff0,,insufficient evidence,unresolved,,,,,,,,,intersect_itrilist_ 0.458 / bsp_leaf_tri_test_ 0.433
+0x141b0,,insufficient evidence,unresolved,,,,,,,,,intersect_itrilist_ 0.458 / bsp_leaf_tri_test_ 0.433
+0x14368,,insufficient evidence,unresolved,,,,,,,,,intersect_itrilist_ 0.458 / find_hit2_ 0.433
+0x14520,,insufficient evidence,unresolved,,,,,,,,,plane_pushout_ 0.535 / get_inter_ 0.518
+0x14618,,insufficient evidence,unresolved,,,,,,,,,intersect_bsp_node_ 0.299 / draw_bsp_node_ 0.298
+0x14de4,,insufficient evidence,unresolved,,,,,,,,,cyl_bsp_coll_ 0.329 / DAMP_ApplyGravity_ 0.216
+0x15090,0x407f00,"direct Reset call before Reset in col_lut family | instruction Dice 0.6087 over 14/9 tokens | constants 0xd340 | calls COL_Reset_ | from 0x40272c | near 0x150e8/COL_Reset_, 0x15154/free_colour_tree_",medium,COL_Init_,col_lut,,88,73,10.6,0.857143,,COL_Init_ 0.609 / stop_song_ 0.583
+0x150e8,0x407f38,"instruction Dice 0.77273 over 22/22 tokens | constants 0x28 | from COL_GeneratePaletteTree_, COL_Init_ | near 0x15090/COL_Init_, 0x15154/free_colour_tree_",medium,COL_Reset_,col_lut,,108,106,10.6,0.915888,near,COL_Reset_ 0.773 / release_arena_materials_ 0.500
+0x15154,0x407f88,"col_lut.c free between Reset and Generate, clears global after release | instruction Dice 0.36364 over 8/3 tokens | from 0x40272c | near 0x15194/COL_GeneratePaletteTree_, 0x150e8/COL_Reset_",high,free_colour_tree_,col_lut,0x42e654,63,44,10.6,0.785047,,closeSave_ 0.857 / release_misc_data_ 0.824
+0x15194,0x407fa0,"instruction Dice 1.0 over 40/40 tokens | constants 0x100, 0x28, 0x400, 0x80 | calls memset_, COL_Reset_, insert_colour_ | from activate_arena_, traversal_init_ | near 0x15154/free_colour_tree_, 0x15238/insert_colour_",high,COL_GeneratePaletteTree_,col_lut,,162,162,10.6,1.0,normalized equal,COL_GeneratePaletteTree_ 1.000 / SavePath_ 0.456
+0x15238,0x40801c,"instruction Dice 0.96035 over 114/113 tokens | calls COL_GetNode_ | from COL_GeneratePaletteTree_ | near 0x15194/COL_GeneratePaletteTree_, 0x15154/free_colour_tree_",high,insert_colour_,col_lut,,381,379,10.6,0.826316,,insert_colour_ 0.960 / COL_FindColour_ 0.476
+0x153b8,0x408114,"instruction Dice 1.0 over 31/31 tokens | near 0x15438/COL_GetNode_, 0x154a0/COL_GenerateTransparencyLUT_",high,free_colour_node_,col_lut,,126,126,10.6,1.0,normalized equal,free_colour_node_ 1.000 / find_main_material_ 0.508
+0x15438,0x408158,"'No more colour nodes' @ 0x15481/0x408190 | immediates 0x28 | instruction Dice 1.0 over 21/21 tokens | refs No more colour nodes | constants 0x28 | calls debug_error_, memset_ | from insert_colour_ | near 0x154a0/COL_GenerateTransparencyLUT_, 0x153b8/free_colour_node_",high,COL_GetNode_,col_lut,0x408158,102,102,10.6,1.0,normalized equal,COL_GetNode_ 1.000 / require_resource_ 0.571
+0x154a0,0x4081a4,"Between colour nodes and Illegal tree. RGB interpolation +28/+29/+2a, 256 weights, >>8 | immediates 0x100 | instruction Dice 0.752 over 62/63 tokens | constants 0x100 | calls COL_FindColour_ | from activate_arena_, traversal_init_ | near 0x15438/COL_GetNode_, 0x1557c/COL_FindColour_",high,COL_GenerateTransparencyLUT_,col_lut,0x4081a4,217,225,10.6,0.895928,,COL_GenerateTransparencyLUT_ 0.752 / free_colour_node_ 0.344
+0x1557c,0x408244,"'Illegal tree' @ 0x15659/0x4082c9 | instruction Dice 1.0 over 71/71 tokens | refs Illegal tree | calls debug_error_ | from COL_GenerateTransparencyLUT_ | near 0x154a0/COL_GenerateTransparencyLUT_, 0x15438/COL_GetNode_",high,COL_FindColour_,col_lut,0x408244,265,265,10.6,1.0,normalized equal,COL_FindColour_ 1.000 / insert_colour_ 0.478
+0x15690,0x40a2d0,"Error receiver from colour node exhaustion, illegal tree and MemInit | 'debug.err' @ 0x156a7/0x40a2ed | instruction Dice 0.95 over 19/21 tokens | refs debug.err | from SOUND_Process_, COL_GetNode_, COL_FindColour_, build_material_lookup_, MemCheckBounds_ | near 0x156e8/clear_error_log_, 0x1570c/report_debug_errors_",high,debug_error_,debug,0x40a2d0,87,96,10.6,0.95082,near,debug_error_ 0.950 / fatal_read_error_ 0.606
+0x156e8,0x40a35c,"'debug.err' @ 0x156f7/0x40a360 | caller 0x2d160/0x40272c | instruction Dice 1.0 over 3/3 tokens | refs debug.err | from 0x40272c | near 0x1570c/report_debug_errors_, 0x1573c/fatal_open_error_",low,clear_error_log_,debug,0x40a35c,34,34,10.6,1.0,normalized equal,
+0x1570c,0x40a370,"'Debug error messages in debug.err file\n' @ 0x15724/0x40a381 | instruction Dice 1.0 over 7/7 tokens | refs Debug error messages in debug.err file
+ | from 0x40272c, QuitGame_ | near 0x156e8/clear_error_log_, 0x1573c/fatal_open_error_",high,report_debug_errors_,debug,0x40a370,47,47,10.6,1.0,normalized equal,report_debug_errors_ 1.000 / _movie_end_input 0.727
+0x1573c,0x40a394,"'Error opening/accessing %s' @ 0x15752/0x40a39f | immediates 0x3e7 | instruction Dice 1.0 over 14/14 tokens | refs Error opening/accessing %s | constants 0x3e7 | calls QuitGame_, sprintf_ | from readBitmap_, mto_open_, open_sound_stream_, readBinLevel_ | near 0x1570c/report_debug_errors_, 0x15788/fatal_read_error_",high,fatal_open_error_,debug,0x40a394,73,73,10.6,1.0,normalized equal,fatal_read_error_ 1.000 / fatal_find_error_ 1.000
+0x15788,0x40a404,"'Error in data in %s' @ 0x1579e/0x40a40f | immediates 0x3e7 | instruction Dice 1.0 over 14/14 tokens | refs Error in data in %s | constants 0x3e7 | calls QuitGame_, sprintf_ | from readBitmap_, mto_open_, mto_begin_arena_, open_sound_stream_, readBinLevel_ | near 0x1573c/fatal_open_error_, 0x1570c/report_debug_errors_",high,fatal_read_error_,debug,0x40a404,73,73,10.6,1.0,normalized equal,fatal_read_error_ 1.000 / fatal_find_error_ 1.000
+0x157e0,,insufficient evidence,unresolved,,,,,,,,,intersect_itrilist_ 0.677 / bsp_leaf_tri_test_ 0.642
+0x158e4,,insufficient evidence,unresolved,,,,,,,,,intersect_bsp_node_ 0.378 / ENDLEV_PlacePolys_ 0.376
+0x15a3c,,insufficient evidence,unresolved,,,,,,,,,draw_bsp_ 0.542 / loading_progress_ 0.400
+0x15ab0,,insufficient evidence,unresolved,,,,,,,,,
+0x15ac8,,insufficient evidence,unresolved,,,,,,,,,
+0x15ae0,0x4014c8,instruction Dice 0.93333 over 31/29 tokens | from draw_pickups_ | near 0x15b54/rle_draw_mirrored_,high,rle_draw_hotspot_,sprite_draw,,114,108,10.6,0.774775,,rle_draw_hotspot_ 0.933 / lookup_or_default_ 0.478
+0x15b54,0x401518,"instruction Dice 1.0 over 73/73 tokens | calls rle_blit_indexed_, rle_blit_flipped_, rle_blit_indexed_flipped_, rle_blit_ | near 0x15ae0/rle_draw_hotspot_",high,rle_draw_mirrored_,sprite_draw,,242,242,10.6,1.0,normalized equal,rle_draw_mirrored_ 1.000 / rle_draw_hotspot_ 0.431
+0x15c50,,insufficient evidence,unresolved,,,,,,,,,store_palette_ 0.431 / build_material_lookup_ 0.429
+0x15d90,,insufficient evidence,unresolved,,,,,,,,,intersect_itrilist_ 0.688 / bsp_leaf_tri_test_ 0.667
+0x15e94,,insufficient evidence,unresolved,,,,,,,,,SOUND_FreeAll_ 0.615 / free_sound_buffer_ 0.588
+0x15ec8,0x40b9fc,eight self calls in BSP family | instruction Dice 0.6311 over 336/320 tokens | constants 0x2c | from draw_bsp_ | near 0x16338/BSP_PlaceObjects_,medium,draw_bsp_node_,drawbsp,,1134,1130,10.6,0.704947,,draw_bsp_node_ 0.631 / intersect_bsp_node_ 0.363
+0x16338,0x40bddc,"six PutObjectAtNode sites before that routine | instruction Dice 0.37386 over 440/769 tokens | constants 0x24, 0x28, 0x2c | calls BSP_PutObjectAtNode_ | from draw_bsp_ | near 0x15ec8/draw_bsp_node_, 0x1686c/BSP_PutObjectAtNode_",medium,BSP_PlaceObjects_,drawbsp,,1329,2433,10.6,0.362573,,BSP_PlaceObjects_ 0.374 / matmult_ 0.360
+0x1686c,0x40c5b4,"instruction Dice 0.83333 over 67/65 tokens | from ENDLEV_PlacePolys_, BSP_PlaceObjects_ | near 0x169f4/draw_bsp_, 0x16338/BSP_PlaceObjects_",medium,BSP_PutObjectAtNode_,drawbsp,,202,196,10.6,0.844221,,BSP_PutObjectAtNode_ 0.833 / SOUND_Free_ 0.449
+0x16938,,insufficient evidence,unresolved,,,,,,,,,ENDLEV_PlacePolys_ 0.642 / plane_pushout_xy_ 0.500
+0x169f4,0x40c618,"instruction Dice 0.81481 over 28/26 tokens | calls draw_bsp_node_, ENDLEV_PlacePolys_, BSP_PlaceObjects_ | from arena_build_drawlist_ | near 0x1686c/BSP_PutObjectAtNode_, 0x16338/BSP_PlaceObjects_",medium,draw_bsp_,drawbsp,,130,120,10.6,0.896,,draw_bsp_ 0.815 / file_load_whole_ 0.424
+0x16a80,0x40dc8c,"instruction Dice 1.0 over 10/10 tokens | near 0x16ab0/model_draw_parts_, 0x16fa4/model_draw_triangle_",medium,compare_,drawobj,,48,48,10.6,1.0,raw equal,compare_ 1.000 / compare_saves_ 0.588
+0x16ab0,0x40dca0,"project then sort then triangle draw in drawobj family | instruction Dice 0.57627 over 198/333 tokens | constants 0x10, 0x18, 0x24, 0xffff | calls model_draw_triangle_, project_point_ | from draw_alien_ | near 0x16a80/compare_, 0x16fa4/model_draw_triangle_",medium,model_draw_parts_,drawobj,,663,1067,10.6,0.563006,,model_draw_parts_ 0.576 / DRAW_objects_nosort_ 0.547
+0x16d50,,insufficient evidence,unresolved,,,,,,,,,flic_copy_ 0.416 / flic_byte_run_ 0.391
+0x16e30,,insufficient evidence,unresolved,,,,,,,,,CHUNK_CheckMoveAndChangeArenas_ 0.310 / snd_load_ 0.299
+0x16fa4,0x40e770,"instruction Dice 0.91083 over 1644/1496 tokens | constants 0x10, 0x18, 0x50, 0xf0 | calls xform_pt3D2D_ | from CHUNK_Draw_, model_draw_parts_, ENDLEV_DrawPoly_ | near 0x16ab0/model_draw_parts_, 0x16a80/compare_",high,model_draw_triangle_,draw_tri,,5097,4681,10.6,0.764778,,model_draw_triangle_ 0.911 / STREAM_DrawClippedTri_ 0.485
+0x18390,,insufficient evidence,unresolved,,,,,,,,,find_hit2_ 0.400 / DRAW_CreatePolyList_ 0.336
+0x18848,0x409c40,paired triangle and intersection routines parallel 29360/2943c | instruction Dice 0.78049 over 57/66 tokens | constants 0x24,low,bsp_leaf_tri_test_,cyl_coll,,217,250,10.6,0.792291,,intersect_itrilist_ 0.879 / bsp_leaf_tri_test_ 0.780
+0x18924,0x40bd54,"intersection kernel after triangle test parallel to 2943c, TU uncertain | instruction Dice 0.93333 over 60/60 tokens | constants 0x7fffffff",low,xget_inter_,drawbsp,,196,196,10.6,0.959184,near,get_inter_ 0.933 / xget_inter_ 0.933
+0x189e8,,insufficient evidence,unresolved,,,,,,,,,intersect_bsp_node_ 0.608 / ENDLEV_PlacePolys_ 0.352
+0x18be8,,insufficient evidence,unresolved,,,,,,,,,bsp_segment_hit2_ 0.364 / intersect_bsp_ 0.364
+0x18cf0,,insufficient evidence,unresolved,,,,,,,,,trav_init_sounds_ 0.414 / MemStats_ 0.414
+0x18f9c,,insufficient evidence,unresolved,,,,,,,,,activate_wmib_ 0.706 / ResetLevel_ 0.615
+0x18fd4,,insufficient evidence,unresolved,,,,,,,,,storeWorld_ 0.179 / draw_damp_ 0.165
+0x19d50,,insufficient evidence,unresolved,,,,,,,,,
+0x19d7c,,insufficient evidence,unresolved,,,,,,,,,mto_open_ 0.337 / SAVE_WriteOpen_ 0.326
+0x19e88,,insufficient evidence,unresolved,,,,,,,,,sky_release_texture_ 0.444 / SndPoll_ 0.444
+0x19eb8,,insufficient evidence,unresolved,,,,,,,,,close_display_ 0.516 / stopDemo_ 0.467
+0x19f20,0x4144c0,"instruction Dice 0.99005 over 202/200 tokens | constants 0x7fffffff, 0xffff | calls point_in_triangle_ | from find_hit_ | near 0x1a184/find_hit_, 0x1a470/flash_palette_color_",high,find_hit2_,findhit,,611,604,10.6,0.860905,,find_hit2_ 0.990 / face_normal_ 0.477
+0x1a184,0x414668,"instruction Dice 0.95258 over 244/241 tokens | constants 0x24 | calls find_hit2_ | from tmove_bullet_ | near 0x19f20/find_hit2_, 0x1a470/flash_palette_color_",high,find_hit_,findhit,,736,732,10.6,0.953678,near,find_hit_ 0.953 / matmult_ 0.433
+0x1a470,0x414908,"instruction Dice 0.94382 over 45/44 tokens | constants 0x100, 0x1e | calls read_palette_ | near 0x1a184/find_hit_, 0x19f20/find_hit2_",high,flash_palette_color_,fade,,176,175,10.6,0.894587,,flash_palette_color_ 0.944 / fade_out_ 0.358
+0x1a520,,insufficient evidence,unresolved,,,,,,,,,require_resource_ 0.485 / OpenHardDisk_ 0.474
+0x1a574,,insufficient evidence,unresolved,,,,,,,,,FALL3D_CityGrindVolume_ 0.296 / project_middle_ 0.245
+0x1a608,,insufficient evidence,unresolved,,,,,,,,,slide_accel_ 0.629 / damp_look_updown_ 0.512
+0x1a700,,insufficient evidence,unresolved,,,,,,,,,storeWorld_ 0.223 / object_explode_ 0.211
+0x1af28,,insufficient evidence,unresolved,,,,,,,,,release_materials_ 0.351 / arena_free_sounds_ 0.345
+0x1afe4,,insufficient evidence,unresolved,,,,,,,,,first_key_ 0.263 / CHUNK_UnInit_ 0.259
+0x1b2d0,,insufficient evidence,unresolved,,,,,,,,,show_arenaname_ 0.310 / trun_twister_ 0.304
+0x1b400,,insufficient evidence,unresolved,,,,,,,,,matherr_ 0.400 / init_palette_ 0.385
+0x1b48c,,insufficient evidence,unresolved,,,,,,,,,gif_write_word_ 0.583 / SndFree_ 0.522
+0x1b4c8,,insufficient evidence,unresolved,,,,,,,,,damp_chaingunsound_ 0.737 / stopDemo_ 0.552
+0x1b524,,insufficient evidence,unresolved,,,,,,,,,mto_close_ 0.706 / stopDemo_ 0.667
+0x1b57c,,insufficient evidence,unresolved,,,,,,,,,play_arena_song_ 0.282 / run_timers_ 0.261
+0x1b840,,insufficient evidence,unresolved,,,,,,,,,trav_finit_sounds_ 0.400 / resume_game_ 0.400
+0x1b89c,,insufficient evidence,unresolved,,,,,,,,,startDemo_ 0.562 / hide_window_cursor_ 0.545
+0x1b8f4,,insufficient evidence,unresolved,,,,,,,,,STREAM_HandlePlayer_ 0.274 / damp_debug_keys_ 0.262
+0x1c71c,,insufficient evidence,unresolved,,,,,,,,,register_stream_sounds_ 0.282 / shutdown_dd_ 0.277
+0x1c7f4,,insufficient evidence,unresolved,,,,,,,,,nextDemo_ 0.351 / parse_option_ 0.328
+0x1cb18,,insufficient evidence,unresolved,,,,,,,,,nextDemo_ 0.362 / draw_text_ 0.348
+0x1cd8c,,insufficient evidence,unresolved,,,,,,,,,build_material_lookup_ 0.295 / intro_frame_ 0.281
+0x1d130,,insufficient evidence,unresolved,,,,,,,,,open_sound_ 0.377 / finishSave_ 0.343
+0x1d210,,insufficient evidence,unresolved,,,,,,,,,trav_init_sounds_ 0.333 / show_diagnostics_ 0.290
+0x1d86c,,insufficient evidence,unresolved,,,,,,,,,free_enemy_clone_ 0.484 / GiveDampPowerupS_ 0.433
+0x1d950,,insufficient evidence,unresolved,,,,,,,,,read_damp_anims_ 0.391 / traversal_finit_ 0.344
+0x1dc40,,insufficient evidence,unresolved,,,,,,,,,damp_chaingunsound_ 0.583 / stopDemo_ 0.410
+0x1dcb4,,insufficient evidence,unresolved,,,,,,,,,
+0x1dcd0,,insufficient evidence,unresolved,,,,,,,,,
+0x1dce8,,insufficient evidence,unresolved,,,,,,,,,stop_sound_song_ 0.667 / close_joystick_ 0.667
+0x1dd1c,,insufficient evidence,unresolved,,,,,,,,,gif_write_word_ 0.485 / SndStop_ 0.474
+0x1dd74,,insufficient evidence,unresolved,,,,,,,,,STREAMER_Free_ 0.618 / SndFrequency_ 0.522
+0x1ddd4,,insufficient evidence,unresolved,,,,,,,,,CHUNK_ProcessChunkList_ 0.410 / handle_door_alien_ 0.351
+0x1e1a8,,insufficient evidence,unresolved,,,,,,,,,performance_menu_ 0.342 / intro_playmate_ 0.308
+0x1e4b0,,insufficient evidence,unresolved,,,,,,,,,CHUNK_CheckMoveAndChangeArenas_ 0.386 / blit_scaled_to_buffer_ 0.377
+0x1e5e0,,insufficient evidence,unresolved,,,,,,,,,snd_load_ 0.407 / blit_scaled_to_buffer_ 0.396
+0x1e7f0,,insufficient evidence,unresolved,,,,,,,,,GiveDampPowerupS_ 0.388 / free_colour_node_ 0.379
+0x1e884,,insufficient evidence,unresolved,,,,,,,,,CHUNK_RunStreamer_ 0.280 / draw_line_3d_ 0.279
+0x1f4b4,,insufficient evidence,unresolved,,,,,,,,,blit_scaled_to_buffer_ 0.242 / DRAW_CreatePolyList_ 0.241
+0x1f890,,insufficient evidence,unresolved,,,,,,,,,gf_char_ 0.568 / set_palette_ 0.403
+0x1f9c8,,insufficient evidence,unresolved,,,,,,,,,gf_char_ 0.547 / set_palette_ 0.403
+0x1fb0c,,insufficient evidence,unresolved,,,,,,,,,gf_char_ 0.547 / set_palette_ 0.403
+0x1fc50,0x4158ac,"instruction Dice 0.86275 over 25/26 tokens | from game_frame_ | near 0x201a0/screen_plot_, 0x2024c/alloc_screen_",medium,gf_text_,gf_text,,102,113,10.6,0.883721,,gf_text_ 0.863 / arena_free_sounds_ 0.545
+0x1fcb8,,insufficient evidence,unresolved,,,,,,,,,gf_text_ 0.824 / arena_free_sounds_ 0.545
+0x1fd20,,insufficient evidence,unresolved,,,,,,,,,tri_group_set_state_ 0.138 / parse_option_ 0.131
+0x20100,,insufficient evidence,unresolved,,,,,,,,,flic_copy_ 0.400 / STREAMER_InitRaw_ 0.373
+0x201a0,0x4162c0,"instruction Dice 0.66667 over 12/9 tokens | near 0x2024c/alloc_screen_, 0x1fc50/gf_text_",low,screen_plot_,gfx_rle,,59,51,10.6,0.781818,,screen_plot_ 0.667 / FreeLevel_ 0.400
+0x201dc,,insufficient evidence,unresolved,,,,,,,,,gf_text_ 0.566 / fill_box_ 0.500
+0x2024c,0x4162ec,"instruction Dice 0.52632 over 23/15 tokens | constants 0x65, 0x73 | calls memset_ | from 0x40272c | near 0x201a0/screen_plot_, 0x206f4/rle_blit_",medium,alloc_screen_,gfx_rle,,137,99,10.6,0.754237,,alloc_screen_ 0.526 / suspend_scene_ 0.471
+0x202d8,,insufficient evidence,unresolved,,,,,,,,,find_material_ 0.533 / MemVfy_ 0.482
+0x203c8,,insufficient evidence,unresolved,,,,,,,,,play_sound_song_ 0.889 / clear_key_bits_ 0.800
+0x203f4,,insufficient evidence,unresolved,,,,,,,,,stop_sound_song_ 0.667 / close_joystick_ 0.667
+0x20424,,insufficient evidence,unresolved,,,,,,,,,tri_group_set_state_ 0.456 / CHUNK_BuildBlit_ 0.379
+0x20674,,insufficient evidence,unresolved,,,,,,,,,sound_restart_3d_ 0.649 / gif_load_ 0.585
+0x206b4,,insufficient evidence,unresolved,,,,,,,,,sound_restart_3d_ 0.649 / gif_load_ 0.585
+0x206f4,0x416358,"first blitter of ordered RLE family | instruction Dice 0.78409 over 331/373 tokens | constants 0x168, 0x258, 0x7c, 0x80, 0xfe | from rle_draw_mirrored_ | near 0x20b44/rle_blit_indexed_, 0x2024c/alloc_screen_",low,rle_blit_,gfx_rle,,1101,1216,10.6,0.617177,,rle_blit_to_texture_ 0.898 / rle_blit_flipped_ 0.880
+0x20b44,0x4166ac,"instruction Dice 0.91536 over 161/158 tokens | constants 0x168, 0x258, 0x80, 0xfe, 0xff | from rle_draw_mirrored_ | near 0x20d5c/rle_blit_flipped_, 0x206f4/rle_blit_",high,rle_blit_indexed_,gfx_rle,,536,525,10.6,0.720075,,rle_blit_indexed_ 0.915 / rle_blit_indexed_flipped_ 0.848
+0x20d5c,0x416854,"instruction Dice 0.92308 over 335/328 tokens | constants 0x168, 0x258, 0x7c, 0x80, 0xfe | from rle_draw_mirrored_ | near 0x20b44/rle_blit_indexed_, 0x211b0/rle_blit_indexed_flipped_",high,rle_blit_flipped_,gfx_rle,,1108,1083,10.6,0.728435,,rle_blit_flipped_ 0.923 / rle_blit_to_texture_ 0.871
+0x211b0,0x416b4c,"instruction Dice 0.89908 over 165/162 tokens | constants 0x168, 0x258, 0x80, 0xfe, 0xff | from rle_draw_mirrored_ | near 0x20d5c/rle_blit_flipped_, 0x20b44/rle_blit_indexed_",high,rle_blit_indexed_flipped_,gfx_rle,,549,540,10.6,0.719927,,rle_blit_indexed_flipped_ 0.899 / rle_blit_indexed_ 0.848
+0x213e0,,insufficient evidence,unresolved,,,,,,,,,STREAM_DrawClippedTri_ 0.023
+0x246f0,,insufficient evidence,unresolved,,,,,,,,,draw_damp_ 0.021 / model_draw_triangle_ 0.021
+0x26d90,0x41f630,instruction Dice 0.78295 over 260/256 tokens | constants 0xff | from gif_read_ | near 0x27118/gif_read_,medium,gif_get_code_,gifread,,901,849,10.6,0.872,,gif_get_code_ 0.783 / tri_group_set_state_ 0.292
+0x27118,0x41f8a8,"gifread.c calls at 128/129/130/299 vs 124/125/126/295 | 'GIF' @ 0x271a8/0x41f8f4 | 'gifread.c' @ 0x271c5/0x41f929 | immediates 0xf9 0x3b 0x21 0xfe 0x4000 0x2c | instruction Dice 0.94837 over 639/620 tokens | refs GIF, gifread.c | constants 0x21, 0x2c, 0x300, 0x3b, 0x4000 | calls MemAlloc_, mem_free_, memset_, gif_get_code_ | near 0x26d90/gif_get_code_",high,gif_read_,gifread,0x41f8a8,2894,2843,10.6,0.816455,,gif_read_ 0.948 / options_action_ 0.270
+0x27c70,,insufficient evidence,unresolved,,,,,,,,,require_materials_ 0.667 / lookup_materials_ 0.667
+0x27ca4,0x420064,"instruction Dice 0.85714 over 16/12 tokens | near 0x27cf4/gif_write_byte_, 0x27d68/gif_flush_block_",medium,gif_write_word_,gifwrite,,80,68,11.0,0.837838,,gif_write_word_ 0.857 / gif_write_byte_ 0.643
+0x27cf4,0x420090,"instruction Dice 0.85714 over 16/12 tokens | near 0x27ca4/gif_write_word_, 0x27d68/gif_flush_block_",medium,gif_write_byte_,gifwrite,,80,68,11.0,0.851351,,gif_write_byte_ 0.857 / gif_flush_block_ 0.732
+0x27d44,,insufficient evidence,unresolved,,,,,,,,,
+0x27d68,0x4200d0,"instruction Dice 0.68 over 25/25 tokens | from gif_output_ | near 0x27cf4/gif_write_byte_, 0x27de8/gif_buffer_byte_",medium,gif_flush_block_,gifwrite,,125,130,11.0,0.768627,,gif_flush_block_ 0.680 / gif_write_byte_ 0.541
+0x27de8,0x420130,"instruction Dice 0.72 over 16/9 tokens | near 0x27e50/gif_output_, 0x27d68/gif_flush_block_",medium,gif_buffer_byte_,gifwrite,,104,65,11.0,0.721893,,gif_buffer_byte_ 0.720 / stop_song_ 0.538
+0x27e50,0x420160,"instruction Dice 0.78912 over 84/63 tokens | constants 0xff | calls gif_flush_block_ | from gif_compress_, gif_clear_dictionary_ | near 0x27de8/gif_buffer_byte_, 0x27d68/gif_flush_block_",medium,gif_output_,gifwrite,,430,312,11.0,0.773585,,gif_output_ 0.789 / run_timers_ 0.325
+0x28000,0x4202dc,"instruction Dice 0.94737 over 67/66 tokens | constants 0x10, 0x137b | from gif_compress_, gif_clear_dictionary_ | near 0x280f0/gif_clear_dictionary_, 0x28130/gif_compress_",high,gif_clear_hash_,gifwrite,,239,238,11.0,0.855346,,gif_clear_hash_ 0.947 / BSP_PutObjectAtNode_ 0.348
+0x280f0,0x420348,"instruction Dice 1.0 over 8/8 tokens | calls gif_output_, gif_clear_hash_ | near 0x28130/gif_compress_, 0x28000/gif_clear_hash_",medium,gif_clear_dictionary_,gifwrite,,62,62,11.0,0.983871,near,gif_clear_dictionary_ 1.000 / FALL3D_StartWind_ 0.625
+0x28130,0x42037c,"immediates 0x138b 0x10000 | caller 0x28354/0x420518 | instruction Dice 0.87097 over 125/123 tokens | constants 0x10000, 0x138b | calls gif_output_, gif_clear_hash_ | from gif_write_ | near 0x280f0/gif_clear_dictionary_, 0x28000/gif_clear_hash_",low,gif_compress_,gifwrite,0x42037c,548,522,11.0,0.813084,,gif_compress_ 0.871 / STREAM_MoveAlienToLayer_ 0.332
+0x28354,0x420518,"'GIF87a' @ 0x283c3/0x420564 | immediates 0xe7 0x3b 0x2c 0x300 | instruction Dice 0.56484 over 156/191 tokens | refs GIF87a | constants 0x2c, 0x300, 0x3b, 0xe7 | calls gif_compress_ | from save_screenshot_ | near 0x28130/gif_compress_, 0x280f0/gif_clear_dictionary_",medium,gif_write_,gifwrite,0x420518,811,1138,11.0,0.5059,,gif_write_ 0.565 / CopyFileData_ 0.386
+0x28680,0x420730,"'%%s%%%d.%dd.gif' @ 0x28724/0x4207bd | '%s*.gif' @ 0x2869c/0x420748 | instruction Dice 0.97368 over 75/77 tokens | refs %%s%%%d.%dd.gif, %s*.gif | calls gif_write_, sprintf_ | near 0x28354/gif_write_, 0x28a78/draw_updatetimer_",high,save_screenshot_,gifwrite,0x420730,272,278,11.0,0.854545,,save_screenshot_ 0.974 / readSizedPacket_ 0.473
+0x28790,,insufficient evidence,unresolved,,,,,,,,,draw_hud_ 0.279 / alien_target_fire_ 0.232
+0x28a78,0x420cb0,"instruction Dice 0.98734 over 79/79 tokens | constants 0x40490fdb | calls draw_updatetimer2_ | near 0x28b7c/draw_updatetimer2_, 0x28680/save_screenshot_",high,draw_updatetimer_,hud,,258,258,10.6,0.996124,near,draw_updatetimer_ 0.987 / opcompare_ 0.329
+0x28b7c,0x420d88,"instruction Dice 0.96175 over 178/188 tokens | calls __CHP_ | from draw_updatetimer_ | near 0x28a78/draw_updatetimer_, 0x28680/save_screenshot_",high,draw_updatetimer2_,hud,,605,635,10.6,0.88871,,draw_updatetimer2_ 0.962 / opcompare_ 0.327
+0x28ddc,,insufficient evidence,unresolved,,,,,,,,,flic_copy_ 0.658 / draw_blit_m_ 0.574
+0x28e74,,insufficient evidence,unresolved,,,,,,,,,draw_blit_m_ 0.626 / flic_copy_ 0.605
+0x28f20,,insufficient evidence,unresolved,,,,,,,,,draw_blit_m_ 0.735 / flic_copy_ 0.568
+0x28fd4,,insufficient evidence,unresolved,,,,,,,,,MemBlockInit_ 0.382 / CHUNK_Init_ 0.359
+0x290c0,,insufficient evidence,unresolved,,,,,,,,,damp_chaingunsound_ 0.512 / stopDemo_ 0.471
+0x29140,0x421200,"caller 0x3eba0/0x421d90 | callee 0x3eba0/0x421d90 | instruction Dice 0.2807 over 109/62 tokens | calls update_keys_ | from 0x401cb8, update_keys_, waitDemo_ | near 0x29360/intersect_itrilist_, 0x2943c/get_inter_",low,update_clock_,input,0x421200,537,336,10.6,0.57732,,play_arena_song_ 0.353 / force_load_arena_ 0.333
+0x29360,0x421350,"instruction Dice 0.92982 over 55/59 tokens | constants 0x24 | calls point_in_triangle_ | from intersect_bsp_node_ | near 0x2943c/get_inter_, 0x29500/intersect_bsp_node_",high,intersect_itrilist_,interbsp,,217,232,10.6,0.944321,near,intersect_itrilist_ 0.930 / bsp_leaf_tri_test_ 0.826
+0x2943c,0x4213e8,"instruction Dice 0.93333 over 60/60 tokens | constants 0x7fffffff | from intersect_bsp_node_ | near 0x29500/intersect_bsp_node_, 0x29360/intersect_itrilist_",medium,get_inter_,interbsp,,196,196,10.6,0.959184,near,get_inter_ 0.933 / xget_inter_ 0.933
+0x29500,0x421470,"instruction Dice 0.77273 over 148/204 tokens | constants 0x2c | calls intersect_itrilist_, get_inter_ | from bsp_segment_hit2_ | near 0x2943c/get_inter_, 0x29360/intersect_itrilist_",medium,intersect_bsp_node_,interbsp,,506,677,10.6,0.789518,,intersect_bsp_node_ 0.773 / ENDLEV_PlacePolys_ 0.345
+0x296fc,0x421708,"instruction Dice 0.89855 over 31/38 tokens | calls intersect_bsp_node_ | near 0x29500/intersect_bsp_node_, 0x2943c/get_inter_",medium,bsp_segment_hit2_,interbsp,,145,190,10.6,0.865672,,bsp_segment_hit2_ 0.899 / intersect_bsp_ 0.899
+0x29790,,insufficient evidence,unresolved,,,,,,,,,
+0x297b0,,insufficient evidence,unresolved,,,,,,,,,close_window_ 0.615 / SndPoll_ 0.545
+0x297ec,,insufficient evidence,unresolved,,,,,,,,,
+0x29810,,insufficient evidence,unresolved,,,,,,,,,FAN_Check_ 0.444 / SOUND_Resume_ 0.438
+0x298c4,,insufficient evidence,unresolved,,,,,,,,,SndPoll_ 0.667 / pause_message_clear_ 0.571
+0x29904,,insufficient evidence,unresolved,,,,,,,,,mode8_uninit_ 0.571 / abort_cancel_ 0.522
+0x29948,,insufficient evidence,unresolved,,,,,,,,,options_menu_ 0.286 / options_action_ 0.256
+0x2a010,0x422900,"loadbsp.c sections matnms,nodes,tris,verts,pvs in order, DOS file loader analogue | instruction Dice 0.42941 over 243/97 tokens | constants 0x2c | near 0x2a3c0/texture_archive_register_, 0x2a770/load_material_file_",low,arena_parse_world_,loadbsp,,934,317,10.6,0.36291,,arena_parse_world_ 0.429 / snd_load_ 0.351
+0x2a3c0,0x422c00,"'loadmats.c' @ 0x2a40a/0x422d05 | 'matdef' @ 0x2a40f/0x422d0a | immediates 0x3ff 0x1ff 0x7f 0x3f 0x200 0x1f | instruction Dice 0.79078 over 279/285 tokens | refs loadmats.c, matdef | constants 0x10, 0x100, 0x1f, 0x1ff, 0x20 | calls MemAllocMsg_, memset_ | from load_material_file_ | near 0x2a770/load_material_file_, 0x2a010/arena_parse_world_",medium,texture_archive_register_,loadmats,0x422c00,942,983,10.6,0.754286,,texture_archive_register_ 0.791 / vertices_bbox_ 0.245
+0x2a770,0x422e8c,"memset then 2d994 bin loader then texture_archive_register | instruction Dice 0.8 over 14/16 tokens | calls texture_archive_register_, memset_, readBinLevel_ | near 0x2a7c8/release_materials_, 0x2a81c/release_arena_materials_",medium,load_material_file_,loadmats,0x422edc,87,94,10.6,0.906077,near,load_material_file_ 0.800 / mti_load_ 0.688
+0x2a7c8,0x422f34,"first loadmats.c free during traversal_finit | instruction Dice 0.32258 over 13/18 tokens | calls memset_ | from traversal_finit_ | near 0x2a81c/release_arena_materials_, 0x2a770/load_material_file_",medium,release_materials_,loadmats,,81,88,10.6,0.674556,,close_display_ 0.519 / free_slide_ 0.500
+0x2a81c,0x422f80,"second loadmats.c free shared by arena_switch and traversal_finit | instruction Dice 0.51429 over 13/22 tokens | refs loadmats.c | calls mem_free_ | from arena_switch_, traversal_finit_ | near 0x2a7c8/release_materials_, 0x2a770/load_material_file_",medium,release_arena_materials_,loadmats,,93,120,10.6,0.798122,,release_misc_data_ 0.727 / ENDLEV_finit_ 0.727
+0x2a87c,,insufficient evidence,unresolved,,,,,,,,,
+0x2a8a0,,insufficient evidence,unresolved,,,,,,,,,
+0x2a8c4,,insufficient evidence,unresolved,,,,,,,,,
+0x2a8e8,0x42325c,"activate_arena material lookup role, demo allocates matlkup directly vs retail wrapper | instruction Dice 0.13861 over 93/8 tokens | from activate_arena_ | near 0x2a81c/release_arena_materials_, 0x2a7c8/release_materials_",low,lookup_materials_,loadmats,,341,45,10.6,0.202073,,build_material_lookup_ 0.853 / find_material_ 0.500
+0x2aa40,0x4230f8,"'Texture %s not in material list' @ 0x2ab75/0x4231a4 | 'loadmats.c' @ 0x2aa7d/0x4231fb | 'matlkup' @ 0x2aa82/0x423200 | instruction Dice 0.90821 over 103/104 tokens | refs Texture %s not in material list, loadmats.c, matlkup | calls debug_error_, MemAllocMsg_, memset_, sprintf_ | near 0x2abc0/mto_open_, 0x2a81c/release_arena_materials_",medium,build_material_lookup_,loadmats,0x4230f8,381,386,10.6,0.915254,near,build_material_lookup_ 0.908 / find_material_ 0.593
+0x2abc0,0x4232bc,"instruction Dice 0.73684 over 37/39 tokens | calls fatal_open_error_, fatal_read_error_ | from traversal_load_ | near 0x2ac7c/mto_close_, 0x2acb4/mto_begin_arena_",medium,mto_open_,loadmto,,186,215,10.6,0.753117,,mto_open_ 0.737 / open_sound_stream_ 0.605
+0x2ac7c,0x423420,"loadmats.c cleanup under traversal_finit between mto_open and mto_begin_arena | instruction Dice 0.46154 over 7/6 tokens | from traversal_finit_ | near 0x2acb4/mto_begin_arena_, 0x2abc0/mto_open_",medium,mto_close_,loadmto,,54,64,10.6,0.813559,,MemBlockDone_ 0.667 / intro_finit_ 0.667
+0x2acb4,0x423448,"instruction Dice 0.78333 over 66/54 tokens | calls debug_error_, fatal_read_error_, sprintf_ | from arena_switch_ | near 0x2ac7c/mto_close_, 0x2abc0/mto_open_",medium,mto_begin_arena_,loadmto,,296,232,10.6,0.776515,,mto_begin_arena_ 0.783 / find_named_enemy_ 0.469
+0x2addc,0x423540,"instruction Dice 0.85246 over 33/28 tokens | near 0x2acb4/mto_begin_arena_, 0x2ac7c/mto_close_",medium,mto_load_arena_chunk_,loadmto,,173,147,10.6,0.825,,mto_load_arena_chunk_ 0.852 / read_sound_stream_ 0.549
+0x2ae90,,insufficient evidence,unresolved,,,,,,,,,CopyFileData_ 0.362 / snd_load_ 0.355
+0x2b1c0,,insufficient evidence,unresolved,,,,,,,,,match_option_ 0.538 / MemCheckAlloc_ 0.533
+0x2b24c,,insufficient evidence,unresolved,,,,,,,,,find_arenaname_ 0.548 / show_arenaname_ 0.500
+0x2b320,,insufficient evidence,unresolved,,,,,,,,,
+0x2b344,0x424550,"caller 0x2b364/0x424558 0x2b558/0x4246a4 | instruction Dice 0.66667 over 2/1 tokens | from MemCheckBounds_, MemVfy_ | near 0x2b364/MemCheckBounds_, 0x2b558/MemVfy_",low,MemBreak_,mem,0x424550,31,24,10.6,0.872727,,
+0x2b364,0x424558,"'  from %s line %d' @ 0x2b407/0x4245d2 | 'Crpt end pkt sz/ad %lu/%lX' @ 0x2b498/0x42463d | 'Crpt strt pkt sz/ad %lu/%lX' @ 0x2b3c7/0x4245b1 | immediates 0x10 | instruction Dice 0.84878 over 116/89 tokens | refs   from %s line %d, Crpt end pkt sz/ad %lu/%lX, Crpt strt pkt sz/ad %lu/%lX | constants 0x10 | calls debug_error_, MemBreak_, sprintf_ | from MemVfy_ | near 0x2b344/MemBreak_, 0x2b558/MemVfy_",high,MemCheckBounds_,mem,0x424558,498,324,10.6,0.737226,,MemCheckBounds_ 0.849 / save_screenshot_ 0.446
+0x2b558,0x4246a4,"'  from %s line %d' @ 0x2b5e8/0x4246fc | 'MemVfy: Bad magic %lX' @ 0x2b5a8/0x4246db | immediates 0x12345678 0x28 0x10 | instruction Dice 0.83929 over 61/51 tokens | refs   from %s line %d, MemVfy: Bad magic %lX | constants 0x10, 0x12345678, 0x28 | calls debug_error_, MemBreak_, MemCheckBounds_, sprintf_ | from MemCheckAll_, mem_free_ | near 0x2b664/MemCheckAll_, 0x2b6b0/MemCheckAlloc_",high,MemVfy_,mem,0x4246a4,266,204,10.6,0.757447,,MemVfy_ 0.839 / MemCheckBounds_ 0.520
+0x2b664,0x424748,"immediates 0x71625344 | callee 0x2b558/0x4246a4 | instruction Dice 0.66667 over 16/17 tokens | constants 0x71625344 | calls MemVfy_ | near 0x2b6b0/MemCheckAlloc_, 0x2b71c/MemInit_",low,MemCheckAll_,mem,0x424748,75,77,10.6,0.789474,,MemCheckAll_ 0.667 / sound_find_ 0.556
+0x2b6b0,0x424780,"'No memory for %s - exiting' @ 0x2b6ce/0x424790 | instruction Dice 0.82051 over 23/16 tokens | refs No memory for %s - exiting | calls debug_error_, QuitGame_, sprintf_ | near 0x2b664/MemCheckAll_, 0x2b71c/MemInit_",high,MemCheckAlloc_,mem,0x424780,105,74,10.6,0.77095,,MemCheckAlloc_ 0.821 / fatal_read_error_ 0.649
+0x2b71c,0x4247b8,"'MemInit: Multiple calls to initialization' @ 0x2b740/0x42482f | instruction Dice 0.83333 over 27/21 tokens | refs MemInit: Multiple calls to initialization | calls debug_error_ | from MemAlloc_, mem_free_, 0x40272c | near 0x2b6b0/MemCheckAlloc_, 0x2b664/MemCheckAll_",high,MemInit_,mem,0x4247b8,203,179,10.6,0.921466,near,MemInit_ 0.833 / sliding_init_ 0.455
+0x2b7e8,0x424844,"'  from MemAlloc in %s at line %d\n' @ 0x2b8b7/0x4248a4 | 'Memory block size %lu at %lX\n' @ 0x2b896/0x42488a | 'Unfreed memory found...\n' @ 0x2b85b/0x4248cc | immediates 0x71625344 0x10 | instruction Dice 0.81034 over 64/52 tokens | refs   from MemAlloc in %s at line %d
+, Memory block size %lu at %lX
+, Unfreed memory found...
+ | constants 0x10, 0x71625344 | from 0x40272c | near 0x2b71c/MemInit_, 0x2b8e4/MemStats_",high,MemTerm_,mem,0x424844,250,207,10.6,0.774617,,MemTerm_ 0.810 / MemCheckBounds_ 0.497
+0x2b8e4,0x4248e4,"'  Current allocated bytes : %8lu' @ 0x2ba83/0x4249fa | '  Current allocs          : %8lu' @ 0x2bad1/0x424a1a | '  Largest allocation      : %8lu' @ 0x2ba35/0x4249db | '  Max simultaneous allocs : %8lu' @ 0x2b94b/0x42497b | '  Max simultaneous bytes  : %8lu' @ 0x2b9e7/0x4249bb | '  Total # of allocations  : %8lu' @ 0x2b906/0x42495b | '  Total allocated bytes   : %8lu' @ 0x2b999/0x42499b | instruction Dice 0.64286 over 115/109 tokens | refs   Current allocated bytes : %8lu,   Current allocs          : %8lu,   Largest allocation      : %8lu,   Max simultaneous allocs : %8lu,   Max simultaneous bytes  : %8lu | calls debug_error_, sprintf_ | near 0x2b7e8/MemTerm_, 0x2b71c/MemInit_",high,MemStats_,mem,0x4248e4,574,424,10.6,0.551102,,MemStats_ 0.643 / MemBlockStats_ 0.564
+0x2bb24,0x424a54,"immediates 0x3a 0x2e 0x5c | caller 0x2bbe8/0x424af0 | instruction Dice 0.95161 over 62/62 tokens | constants 0x2e, 0x3a, 0x5c | from MemAlloc_ | near 0x2bbe8/MemAlloc_, 0x2b8e4/MemStats_",medium,MemBaseName_,mem,0x424a54,194,192,10.6,0.849741,,MemBaseName_ 0.952 / SplitName_ 0.566
+0x2bbe8,0x424af0,"four line-tagged calls from gifread.c; memory initialization guard | immediates 0x12345678 0x28 0x14 0x20 0x10 | instruction Dice 1.0 over 94/94 tokens | constants 0x10, 0x12345678, 0x14, 0x20, 0x28 | calls MemInit_, MemBaseName_ | from gif_read_, MemAllocMsg_ | near 0x2bb24/MemBaseName_, 0x2bd7c/mem_free_",high,MemAlloc_,mem,0x424af0,401,401,10.6,0.962594,near,MemAlloc_ 1.000 / MemAllocLevel_ 0.989
+0x2bd7c,0x424de0,"File/line release helper from allocenm and chunks, EDX filename and EBX line | immediates 0x33abcdef | instruction Dice 1.0 over 44/44 tokens | constants 0x33abcdef | calls MemVfy_, MemInit_ | from gif_read_, nextDemo_, CHUNK_ReleaseChunk_, release_arena_materials_ | near 0x2be30/MemAllocMsg_, 0x2bedc/MemCompare_",high,mem_free_,mem,0x424de0,180,180,10.6,1.0,normalized equal,mem_free_ 1.000 / sound_play_2d_freq_ex_ 0.447
+0x2be30,0x424e90,"BLOWOFF allocation target and no-memory format | 'No memory for %s (%ld bytes)(%s:%d)' @ 0x2be75/0x424ec8 | immediates 0x3e7 | instruction Dice 0.90411 over 40/33 tokens | refs No memory for %s (%ld bytes)(%s:%d) | constants 0x3e7 | calls debug_error_, MemAlloc_, QuitGame_, sprintf_ | from model_instance_create_, texture_archive_register_, build_material_lookup_, readBitmap_, setup_one_ob_ | near 0x2bedc/MemCompare_, 0x2bd7c/mem_free_",high,MemAllocMsg_,mem,0x424e90,172,126,10.6,0.785235,,MemAllocLevelMsg_ 0.904 / MemAllocMsg_ 0.904
+0x2bedc,0x424f68,"instruction Dice 1.0 over 8/8 tokens | near 0x2bf0c/MemDump_, 0x2be30/MemAllocMsg_",medium,MemCompare_,mem,,46,46,10.6,1.0,raw equal,MemCompare_ 1.000 / compare_saves_ 0.667
+0x2bf0c,0x424f78,"instruction Dice 0.66383 over 110/125 tokens | constants 0x71625344 | near 0x2bedc/MemCompare_, 0x2be30/MemAllocMsg_",low,MemDump_,mem,,390,470,10.6,0.644186,,MemDump_ 0.664 / find_material_ 0.391
+0x2c0a0,,insufficient evidence,unresolved,,,,,,,,,vertices_bbox_ 0.509 / hit_vec_bbox_ugly_ 0.463
+0x2c218,,insufficient evidence,unresolved,,,,,,,,,vertices_bbox_ 0.424 / hit_vec_bbox_ugly_ 0.387
+0x2c434,,insufficient evidence,unresolved,,,,,,,,,arena_free_sounds_ 0.595 / gf_text_ 0.455
+0x2c484,,insufficient evidence,unresolved,,,,,,,,,arena_free_sounds_ 0.431 / tumblePoly_ 0.405
+0x2c4fc,,insufficient evidence,unresolved,,,,,,,,,arena_free_sounds_ 0.591 / tri_group_set_texture_ 0.577
+0x2c560,,insufficient evidence,unresolved,,,,,,,,,texture_set_frame_ 0.539 / arena_find_animation_ 0.453
+0x2c628,,insufficient evidence,unresolved,,,,,,,,,apply_texture_delta_ 0.705 / flic_palette64_ 0.417
+0x2c6d0,0x42de60,"instruction Dice 0.85222 over 206/200 tokens | from find_hit2_, intersect_itrilist_",medium,point_in_triangle_,ray_test,,653,641,10.6,0.85626,,point_in_triangle_ 0.852 / hit_vec_bbox_bbox_ugly_ 0.384
+0x2c960,,insufficient evidence,unresolved,,,,,,,,,CopyFileData_ 0.417 / readBitmap_ 0.378
+0x2cb10,,insufficient evidence,unresolved,,,,,,,,,CopyFileData_ 0.424 / readBitmap_ 0.395
+0x2cca4,,insufficient evidence,unresolved,,,,,,,,,CopyFileData_ 0.422 / readBitmap_ 0.393
+0x2ce60,0x401cb8,"caller 0x2d160/0x40272c | callee 0x3c12c/0x40a51c 0x4499c/0x41d4d8 | calls update_clock_, nextDemo_, game_frame_, abort_control_, traversal_finit_ | from 0x40272c | near 0x2d160/0x40272c",medium,event_loop,main,0x401cb8,448,,,,,abort_control_ 0.436 / SAVE_LoadSavedGame_ 0.398
+0x2d020,,insufficient evidence,unresolved,,,,,,,,,start_song_ 0.438 / gf_text_init_ 0.429
+0x2d090,,insufficient evidence,unresolved,,,,,,,,,GiveDampPowerupS_ 0.489 / arena_free_sounds_ 0.435
+0x2d160,0x40272c,"immediates 0x64 0x20 | callee 0x1570c/0x40a370 0x2b71c/0x4247b8 0x2b7e8/0x424844 | constants 0x20, 0x64 | calls free_colour_tree_, clear_error_log_, report_debug_errors_, MemInit_, MemTerm_ | near 0x2ce60/0x401cb8, 0x2d4b4/QuitGame_",medium,WinMain,main,0x40272c,851,,,,,trav_init_sounds_ 0.400 / read_damp_anims_ 0.385
+0x2d4b4,0x402a84,"caller 0x1573c/0x40a394 0x15788/0x40a404 0x2b6b0/0x424780 0x2be30/0x424e90 | callee 0x1570c/0x40a370 | instruction Dice 0.88889 over 8/10 tokens | calls report_debug_errors_, SOUND_UnInit_ | from fatal_open_error_, fatal_read_error_, MemCheckAlloc_, MemAllocMsg_, readBitmap_ | near 0x2d4ec/matherr_, 0x2d160/0x40272c",medium,QuitGame_,main,0x402a84,55,65,11.0,0.883333,,QuitGame_ 0.889 / display_d3d_error_ 0.700
+0x2d4ec,0x402ab8,"'matherr: %d %s(%g,%g)->%g' @ 0x2d52d/0x402afb | instruction Dice 0.93333 over 28/32 tokens | refs matherr: %d %s(%g,%g)->%g | calls debug_error_, sprintf_ | near 0x2d4b4/QuitGame_, 0x2d160/0x40272c",high,matherr_,main,0x402ab8,110,128,11.0,0.92437,near,matherr_ 0.933 / dump_sound_buffers_ 0.484
+0x2d560,,insufficient evidence,unresolved,,,,,,,,,readBinLevel_ 0.693 / file_load_whole_ 0.684
+0x2d600,,insufficient evidence,unresolved,,,,,,,,,readBitmap_ 0.910 / readBin_ 0.650
+0x2d6f0,,insufficient evidence,unresolved,,,,,,,,,readBitmap_ 0.883 / readBinLevel_ 0.600
+0x2d80c,0x42e100,"'readbin.c' @ 0x2d8c2/0x42e19a | immediates 0x300 | caller 0x3c12c/0x40a51c | callee 0x1573c/0x40a394 0x15788/0x40a404 | instruction Dice 0.98611 over 72/72 tokens | refs readbin.c | constants 0x300 | calls fatal_open_error_, fatal_read_error_, MemAllocMsg_, QuitGame_ | from nextDemo_ | near 0x2d994/readBinLevel_",medium,readBitmap_,readbin,0x42e100,283,283,10.6,0.996466,near,readBitmap_ 0.986 / readBin_ 0.630
+0x2d928,,insufficient evidence,unresolved,,,,,,,,,readBinLevel_ 0.644 / FindData_ 0.615
+0x2d994,0x42e45c,"bin extension from material loader, allocates unlike newer scratch reader | instruction Dice 0.84337 over 46/37 tokens | calls fatal_open_error_, fatal_read_error_ | from load_material_file_ | near 0x2d80c/readBitmap_",medium,readBinLevel_,readbin,,192,150,10.6,0.719298,,readBinLevel_ 0.843 / readBin_ 0.812
+0x2da54,,insufficient evidence,unresolved,,,,,,,,,readBitmap_ 0.821 / readBin_ 0.517
+0x2dbd0,,insufficient evidence,unresolved,,,,,,,,,find_named_enemy_ 0.447 / release_materials_ 0.387
+0x2dcb0,0x430cf0,"'setupob.c' @ 0x2dd69/0x430d9a | immediates 0x60 0x18 0x24 0x30 0x10 | caller 0x2def4/0x430fc8 | refs setupob.c | constants 0x10, 0x18, 0x24, 0x30, 0x60 | calls debug_error_, MemAllocMsg_, memset_ | from setup_all_ob_ | near 0x2def4/setup_all_ob_, 0x2e040/open_sound_stream_",low,setup_one_ob_,setupob,0x430cf0,579,,,,,CHUNK_GetNewChunk_ 0.355 / spawn_effect_a_ 0.348
+0x2def4,0x430fc8,"'Overflowed enemy table' @ 0x2df22/0x43105d | refs Overflowed enemy table | calls debug_error_, setup_one_ob_, alloc_enemy_ | from traversal_load_ | near 0x2e040/open_sound_stream_, 0x2dcb0/setup_one_ob_",high,setup_all_ob_,setupob,0x430fc8,175,,,,,cmdtab_get_arena_ 0.556 / cmdtab_get_setup_ 0.556
+0x2dfb0,,insufficient evidence,unresolved,,,,,,,,,ResetLevel_ 0.588 / bni_load_ 0.556
+0x2dff8,,insufficient evidence,unresolved,,,,,,,,,ResetLevel_ 0.588 / bni_load_ 0.556
+0x2e040,0x43130c,"instruction Dice 0.75728 over 54/49 tokens | constants 0x18 | calls fatal_open_error_, fatal_read_error_ | from trav_init_sounds_ | near 0x2def4/setup_all_ob_, 0x2e254/start_sound_stream_",medium,open_sound_stream_,soundset,,264,244,10.6,0.811024,,open_sound_stream_ 0.757 / mto_open_ 0.602
+0x2e148,,insufficient evidence,unresolved,,,,,,,,,release_misc_data_ 0.889 / ENDLEV_finit_ 0.889
+0x2e194,,insufficient evidence,unresolved,,,,,,,,,release_misc_data_ 0.889 / ENDLEV_finit_ 0.889
+0x2e1e0,,insufficient evidence,unresolved,,,,,,,,,stop_song_ 0.692 / close_sound_stream_ 0.667
+0x2e254,0x431590,"'Sounds %s,%s overflow buffersize' @ 0x2e3c1/0x431734 | instruction Dice 0.93966 over 116/116 tokens | refs Sounds %s,%s overflow buffersize | calls sprintf_ | from force_song_load_ | near 0x2e460/read_sound_stream_, 0x2e040/open_sound_stream_",high,start_sound_stream_,soundset,0x431590,522,520,10.6,0.959693,near,start_sound_stream_ 0.940 / load_corridor_ 0.502
+0x2e460,0x4317d8,"instruction Dice 0.92754 over 69/69 tokens | constants 0xf768 | from continue_song_load_ | near 0x2e254/start_sound_stream_, 0x2e040/open_sound_stream_",high,read_sound_stream_,soundset,,337,341,10.6,0.876106,,read_sound_stream_ 0.928 / mto_load_arena_chunk_ 0.536
+0x2e5b4,,insufficient evidence,unresolved,,,,,,,,,find_material_ 0.317 / build_material_lookup_ 0.316
+0x2e810,,insufficient evidence,unresolved,,,,,,,,,STREAM_DrawClippedTri_ 0.234 / model_draw_triangle_ 0.230
+0x30b60,,insufficient evidence,unresolved,,,,,,,,,
+0x30b84,,insufficient evidence,unresolved,,,,,,,,,pause_message_ 0.306 / update_clock_ 0.300
+0x30d2c,,insufficient evidence,unresolved,,,,,,,,,arena_find_animation_ 0.444 / flic_palette256_ 0.444
+0x30e20,0x43a158,"'FATAL - cannot find framerate' @ 0x30e69/0x43a20c | immediates 0x32 | instruction Dice 0.78689 over 61/61 tokens | refs FATAL - cannot find framerate | constants 0x32 | calls debug_error_, writePacket_, readPacket_, sprintf_, timer_compute_ | from game_frame_ | near 0x30f64/timer_compute_, 0x311e0/timer_now_",high,timer_frame_,timer,0x43a158,324,324,10.6,0.901235,near,timer_frame_ 0.787 / force_song_load_ 0.343
+0x30f64,0x43a3b8,"instruction Dice 0.59355 over 98/57 tokens | constants 0x40800000 | from timer_frame_ | near 0x30e20/timer_frame_, 0x311e0/timer_now_",medium,timer_compute_,timer,,418,227,10.6,0.570543,,timer_compute_ 0.594 / timer_update_ 0.354
+0x31108,,insufficient evidence,unresolved,,,,,,,,,sky_setup_ 0.462 / finish_frame_ 0.457
+0x31174,,insufficient evidence,unresolved,,,,,,,,,
+0x31198,,insufficient evidence,unresolved,,,,,,,,,
+0x311c0,,insufficient evidence,unresolved,,,,,,,,,
+0x311e0,0x43a4bc,"RDTSC low word of EDX:EAX used repeatedly in game_frame profiling | from game_frame_ | near 0x31200/profile_counter_, 0x30f64/timer_compute_",high,timer_now_,timer,0x415620,32,,,,,
+0x31200,0x43a4e4,"instruction Dice 0.84615 over 39/39 tokens | refs VOID | constants 0x20 | from game_frame_ | near 0x311e0/timer_now_, 0x30f64/timer_compute_",medium,profile_counter_,timer,,166,166,10.6,0.963855,near,profile_counter_ 0.846 / find_main_material_ 0.507
+0x312a8,,insufficient evidence,unresolved,,,,,,,,,spawn_effect_a_ 0.354 / CHUNK_GetNewChunk_ 0.353
+0x31520,,insufficient evidence,unresolved,,,,,,,,,
+0x31540,,insufficient evidence,unresolved,,,,,,,,,draw_centered_ 0.500 / SOUND_Silence_ 0.462
+0x315a4,,insufficient evidence,unresolved,,,,,,,,,MemStats_ 0.404 / MDK_SetupLevel_ 0.398
+0x31a10,0x440220,"instruction Dice 1.0 over 29/29 tokens | constants 0x7fffffff | from thome_weak_, tcmd_alien_, destroy_alien1_, angle_to_, can_see_kurt_ | near 0x31a88/sincos_deg_, 0x31ad4/asin_deg_",high,atan2_deg_,trig,,120,120,10.6,1.0,normalized equal,atan2_deg_ 1.000 / angle_to_ 0.339
+0x31a88,0x440288,"caller 0x34314/0x45e448 0x36cf4/0x4646a4 0x47f6c/0x440bc8 | instruction Dice 1.0 over 15/15 tokens | from thome_weak_, draw_damp_, make_xform_deg_, make_xform_deg_xz_, command_object_ | near 0x31ad4/asin_deg_, 0x31a10/atan2_deg_",medium,sincos_deg_,trig,0x440288,76,76,10.6,1.0,normalized equal,sincos_deg_ 1.000 / asin_deg_ 0.500
+0x31ad4,0x4402e4,"instruction Dice 1.0 over 9/9 tokens | from troll_alien_ | near 0x31a88/sincos_deg_, 0x31a10/atan2_deg_",medium,asin_deg_,trig,,54,54,10.6,1.0,normalized equal,asin_deg_ 1.000 / cos_deg_ 0.889
+0x31b10,,insufficient evidence,unresolved,,,,,,,,,build_material_lookup_ 0.293 / save_screenshot_ 0.285
+0x31d80,,insufficient evidence,unresolved,,,,,,,,,anim_step_frames_ 0.459 / animate_alien_ 0.334
+0x32324,0x43b104,"model_draw_parts and draw_box in alien TU just before setup_alien_draw | instruction Dice 0.35122 over 56/149 tokens | calls model_draw_parts_, draw_box_ | near 0x323f4/setup_alien_draw_, 0x32a5c/setup_alien_defaults_",medium,draw_alien_,tr_alien,,208,536,10.6,0.435484,,arena_find_animation_ 0.427 / arena_resolve_model_ 0.415
+0x323f4,0x43b65c,"immediates 0x10b 0x14b 0xbb 0xc1200000 0xc0000000 0xf423f | instruction Dice 0.57442 over 456/498 tokens | constants 0x10b, 0x14b, 0x40, 0x40000000, 0x41200000 | calls matmult_, project_point_, transformPoint_ | from arena_build_drawlist_ | near 0x32324/draw_alien_, 0x32a5c/setup_alien_defaults_",medium,setup_alien_draw_,tr_alien,0x43b65c,1638,1845,10.6,0.570772,,setup_alien_draw_ 0.574 / setup_bullet_draw_ 0.366
+0x32a5c,0x43bc20,"immediates 0x42800000 0x41700000 0x42480000 0x41f00000 0x41200000 0x3f800000 | caller 0x47f6c/0x440bc8 | callee 0x47f6c/0x440bc8 | instruction Dice 0.77551 over 103/93 tokens | constants 0x3f800000, 0x41200000, 0x41700000, 0x41f00000, 0x42480000 | calls tcmd_alien_, sprintf_ | from object_explode_, tcmd_alien_, arena_aliens_ | near 0x32bec/arena_aliens_, 0x323f4/setup_alien_draw_",medium,setup_alien_defaults_,tr_alien,0x43bc20,400,390,10.6,0.726582,,setup_alien_defaults_ 0.776 / cmi_find_arena_script_ 0.415
+0x32bec,0x43bd38,"instruction Dice 0.62413 over 315/406 tokens | constants 0x10, 0x20, 0x24, 0xffff | calls model_instance_create_, setup_alien_defaults_, get_free_alien_, sprintf_ | near 0x32a5c/setup_alien_defaults_, 0x33184/tmove_aliens_",medium,arena_aliens_,tr_alien,,1033,1309,10.6,0.621691,,arena_aliens_ 0.624 / fix_connect_ 0.377
+0x32ff8,,insufficient evidence,unresolved,,,,,,,,,change_alien_arena_ 0.381 / CHUNK_DestroyDebris_ 0.376
+0x33184,0x43c7dc,"immediates 0x40 | caller 0x4499c/0x41d4d8 | callee 0x47f6c/0x440bc8 | instruction Dice 0.46309 over 120/178 tokens | constants 0x40 | calls tcmd_alien_, toper_alien_, troll_alien_, tmove_bullet_ | from game_frame_ | near 0x33348/object_explode_, 0x32bec/arena_aliens_",low,tmove_aliens_,tr_alien,0x43c7dc,452,709,10.6,0.544358,,tmove_aliens_ 0.463 / CHUNK_DestroyDebris_ 0.387
+0x33348,0x43d224,"immediates 0x10006 0xbf800000 0x1e 0x7fff 0x14 0x30 | callee 0x12afc/0x405900 0x34eac/0x45fd4c | instruction Dice 0.5271 over 194/341 tokens | constants 0x10, 0x10006, 0x14, 0x1e, 0x20 | calls CHUNK_Setup_, CHUNK_SetupDebris_, setup_alien_defaults_, get_free_alien_, CHUNK_GetNewChunk_ | near 0x33184/tmove_aliens_, 0x33684/destroy_alien1_",medium,object_explode_,tr_alien,0x43d224,711,1289,10.6,0.51,,object_explode_ 0.527 / get_free_alien_ 0.367
+0x33610,,insufficient evidence,unresolved,,,,,,,,,conveyor_set_speed_ 0.514 / create_texture_ 0.458
+0x33684,0x43d6d4,"instruction Dice 0.61905 over 55/29 tokens | calls atan2_deg_ | from tcmd_alien_, tmove_bullet_ | near 0x3375c/destroy_alien_quiet_, 0x33888/cmdtab_get_init_",medium,destroy_alien1_,tr_alien,,216,115,10.6,0.58006,,destroy_alien1_ 0.619 / probe_wall_ 0.393
+0x3375c,0x43d7bc,"instruction Dice 0.69677 over 80/75 tokens | calls memset_, CHUNK_ReleaseChunk_, SOUND_StopDup_ | from object_explode_, damp_collect_pickups_ | near 0x33684/destroy_alien1_, 0x33888/cmdtab_get_init_",medium,destroy_alien_quiet_,tr_alien,,298,308,10.6,0.69637,,destroy_alien_quiet_ 0.697 / suspend_alien_ 0.476
+0x33888,0x43d92c,"command table base e23d8 used by 33914 before model directory helper, retail adds 16 | instruction Dice 0.88889 over 4/5 tokens | near 0x338ac/cmi_model_directory_, 0x33914/cmdtab_get_arena_",low,cmdtab_get_init_,tr_alien,,35,38,10.6,0.958904,near,
+0x338ac,0x43d93c,"instruction Dice 0.92 over 26/24 tokens | from traversal_load_ | near 0x33888/cmdtab_get_init_, 0x33914/cmdtab_get_arena_",high,cmi_model_directory_,tr_alien,,102,96,10.6,0.838384,,cmi_model_directory_ 0.920 / cmdtab_get_arena_ 0.863
+0x33914,0x43d99c,"two length+5 steps under cmdtab_get_arena_info distinguish from 339b4 twin | instruction Dice 0.68571 over 45/25 tokens | from cmdtab_get_arena_info_ | near 0x338ac/cmi_model_directory_, 0x33888/cmdtab_get_init_",medium,cmdtab_get_arena_,tr_alien,,160,99,10.6,0.640927,,cmdtab_get_arena_ 0.686 / cmdtab_get_setup_ 0.686
+0x339b4,,insufficient evidence,unresolved,,,,,,,,,cmdtab_get_arena_ 0.686 / cmdtab_get_setup_ 0.686
+0x33a54,0x43d9cc,"instruction Dice 0.78873 over 82/60 tokens | calls cmdtab_get_arena_ | from force_song_load_, trav_init_sounds_ | near 0x33914/cmdtab_get_arena_, 0x338ac/cmi_model_directory_",medium,cmdtab_get_arena_info_,tr_alien,,266,198,10.6,0.728448,,cmdtab_get_arena_info_ 0.789 / cmi_find_arena_script_ 0.545
+0x33b60,0x45da40,"instruction Dice 1.0 over 30/30 tokens | constants 0x7fffffff | calls atan2_deg_ | from tcmd_alien_ | near 0x33bd8/opcompare_, 0x33d98/find_cover_spot_",high,angle_to_,tr_alops,,120,120,10.6,1.0,normalized equal,angle_to_ 1.000 / dist2d_ 0.667
+0x33bd8,0x45da90,"instruction Dice 0.9572 over 129/128 tokens | from tcmd_alien_ | near 0x33b60/angle_to_, 0x33d98/find_cover_spot_",high,opcompare_,tr_alops,,447,444,10.6,0.936027,near,opcompare_ 0.957 / hit_vec_bbox_ugly_ 0.438
+0x33d98,0x45dbac,"immediates 0x43c80000 0x2b 0x41200000 0x24 0x10 | caller 0x47f6c/0x440bc8 | instruction Dice 0.79233 over 293/333 tokens | constants 0x10, 0x24, 0x2b, 0x41200000, 0x43c80000 | calls __CHP_, distance3d_ | from tcmd_alien_ | near 0x33bd8/opcompare_, 0x33b60/angle_to_",medium,find_cover_spot_,tr_alops,0x45dbac,985,1158,10.6,0.683154,,find_cover_spot_ 0.792 / find_advance_spot_ 0.680
+0x34174,,insufficient evidence,unresolved,,,,,,,,,thome_turn2_ 0.508 / handle_cow_alien_ 0.480
+0x34314,0x45e448,"immediates 0x3eaaaaab 0x40155555 0xbf000000 0x43b40000 0x7fffffff | instruction Dice 0.83993 over 294/287 tokens | constants 0x3eaaaaab, 0x40155555, 0x43b40000, 0x7fffffff, 0xbf000000 | calls sincos_deg_, atan2_deg_, ALIEN_Strafe_ | from toper_alien_ | near 0x33d98/find_cover_spot_, 0x34a24/ALIEN_Strafe_",medium,thome_weak_,tr_alops,0x45e448,969,925,10.6,0.755016,,thome_weak_ 0.840 / BulletTurn_ 0.425
+0x346e0,,insufficient evidence,unresolved,,,,,,,,,FALL3D_HandleBones_ 0.411 / SndStop_ 0.400
+0x34748,,insufficient evidence,unresolved,,,,,,,,,tmove_pickup_ 0.423 / prepare_arena_ 0.414
+0x3497c,,insufficient evidence,unresolved,,,,,,,,,distance3d_ 0.554 / dist2d_ 0.514
+0x34a24,0x45ec18,"instruction Dice 0.8435 over 192/185 tokens | calls create_ricochet_ | from thome_weak_ | near 0x34ca8/find_model_part_, 0x34314/thome_weak_",medium,ALIEN_Strafe_,tr_alops,,643,611,10.6,0.763955,,ALIEN_Strafe_ 0.844 / find_hit2_ 0.357
+0x34ca8,0x45edf4,"instruction Dice 0.78689 over 31/30 tokens | from ALIEN_BlowPartOff_, part_world_pos_ | near 0x34d20/hit_vec_bbox_ugly_, 0x34a24/ALIEN_Strafe_",medium,find_model_part_,tr_alops,,118,115,10.6,0.901288,near,find_model_part_ 0.787 / model_find_part_ 0.737
+0x34d20,0x45f97c,"instruction Dice 0.9771 over 131/131 tokens | from damp_collect_pickups_, tmove_bullet_ | near 0x34ca8/find_model_part_, 0x34eac/get_free_alien_",high,hit_vec_bbox_ugly_,tr_alops,,393,390,10.6,0.99106,near,hit_vec_bbox_ugly_ 0.977 / hit_vec_bbox_bbox_ugly_ 0.796
+0x34eac,0x45fd4c,"'No Aliens available!' @ 0x34ec7/0x45fe9b | instruction Dice 0.2973 over 26/122 tokens | refs No Aliens available! | calls debug_error_ | from object_explode_, restoreWorld_, tcmd_alien_, arena_aliens_ | near 0x34d20/hit_vec_bbox_ugly_, 0x35298/troll_alien_",high,get_free_alien_,tr_alops,0x45fd4c,113,462,10.6,0.333913,,FAN_GetNewFan_ 0.852 / FALL3D_GetAlien_ 0.610
+0x34f20,,insufficient evidence,unresolved,,,,,,,,,check_hot_ 0.366 / hit_vec_bbox_2_noz_ 0.336
+0x35298,0x4602c8,"instruction Dice 0.89157 over 81/85 tokens | constants 0x24, 0x3f800000 | calls asin_deg_, matmult3x3_, make_rform_deg_xy_ | from tmove_aliens_ | near 0x353c0/can_see_kurt_, 0x35558/kurt_faces_object_",high,troll_alien_,tr_alops,,294,311,10.6,0.770248,,troll_alien_ 0.892 / explosion_spawn_ 0.333
+0x353c0,0x4605d0,"instruction Dice 0.8595 over 118/124 tokens | constants 0x43b40000 | calls atan2_deg_, distance3d_ | from tcmd_alien_ | near 0x35298/troll_alien_, 0x35558/kurt_faces_object_",medium,can_see_kurt_,tr_alops,,407,426,10.6,0.921969,near,can_see_kurt_ 0.860 / kurt_faces_object_ 0.783
+0x35558,0x460730,"instruction Dice 0.8839 over 132/135 tokens | constants 0x43b40000 | calls atan2_deg_, distance3d_ | from tcmd_alien_ | near 0x353c0/can_see_kurt_, 0x35718/part_world_pos_",medium,kurt_faces_object_,tr_alops,,448,454,10.6,0.929047,near,kurt_faces_object_ 0.884 / can_see_kurt_ 0.750
+0x35718,0x4608b0,"instruction Dice 0.99329 over 75/74 tokens | constants 0xac | calls find_model_part_, transformPoint_ | from tcmd_alien_ | near 0x35558/kurt_faces_object_, 0x353c0/can_see_kurt_",high,part_world_pos_,tr_alops,,247,244,10.6,0.977597,near,part_world_pos_ 0.993 / arena_resolve_model_ 0.400
+0x35810,0x4616f0,"instruction Dice 0.68323 over 223/260 tokens | constants 0x3f800000, 0x40000000, 0xbf800000, 0xe4 | calls sincos_deg_ | near 0x35bd0/draw_bview_, 0x35c50/draw_bullet_views_",medium,calc_bullet_camera_,tr_bull,,958,1157,10.6,0.719622,,calc_bullet_camera_ 0.683 / muse_calc_camera_ 0.385
+0x35bd0,0x461b58,"instruction Dice 0.82143 over 26/30 tokens | calls set_projection_, arena_build_drawlist_ | near 0x35c50/draw_bullet_views_, 0x35ea8/setup_bullet_draw_",medium,draw_bview_,tr_bull,,125,138,10.6,0.851711,,draw_bview_ 0.821 / SndFree_ 0.541
+0x35c50,0x461d80,"immediates 0x20b 0x45 0x180 0x4f | instruction Dice 0.20571 over 127/48 tokens | constants 0x180, 0x20b, 0x45, 0x4f | near 0x35bd0/draw_bview_, 0x35ea8/setup_bullet_draw_",medium,draw_bullet_views_,tr_bull,0x461d80,600,221,10.6,0.409257,,abort_control_ 0.311 / do_bullet_camera_ 0.306
+0x35ea8,0x4623c0,"xz transform, matrix multiply and projection in bullet TU called by arena drawing | instruction Dice 0.46897 over 219/216 tokens | constants 0x3f800000, 0xf423f, 0xfff0bdc1 | calls matmult_, project_point_ | from arena_build_drawlist_ | near 0x35c50/draw_bullet_views_, 0x35bd0/draw_bview_",medium,setup_bullet_draw_,tr_bull,,734,755,10.6,0.420416,,CalculateObjectTFBBOX_ 0.486 / setup_bullet_draw_ 0.469
+0x36188,,insufficient evidence,unresolved,,,,,,,,,draw_bullet_ 0.577 / match_option_ 0.455
+0x36230,0x46269c,"instruction Dice 0.7381 over 42/42 tokens | calls sincos_deg_ | from tmove_bullet_ | near 0x362d0/tmove_bullet_, 0x35ea8/setup_bullet_draw_",medium,reset_bullet_camera_,tr_bull,,158,158,10.6,0.93038,near,reset_bullet_camera_ 0.738 / BulletMoveNormal_ 0.530
+0x362d0,0x462708,"instruction Dice 0.39185 over 248/635 tokens | constants 0x10, 0x1e, 0x20, 0x41700000 | calls create_ricochet_, find_hit_, destroy_alien1_, hit_vec_bbox_ugly_, reset_bullet_camera_ | from tmove_aliens_ | near 0x36230/reset_bullet_camera_, 0x36670/BulletMoveNormal_",high,tmove_bullet_,tr_bull,,926,2275,10.6,0.429241,,tmove_bullet_ 0.392 / BULLET_TraceTarget_ 0.361
+0x36670,0x462f24,"instruction Dice 0.68889 over 90/90 tokens | constants 0x3f800000, 0x41200000 | calls sincos_deg_ | near 0x362d0/tmove_bullet_, 0x36230/reset_bullet_camera_",medium,BulletMoveNormal_,tr_bull,,370,370,10.6,0.918919,near,BulletMoveNormal_ 0.689 / reset_bullet_camera_ 0.470
+0x367e4,,insufficient evidence,unresolved,,,,,,,,,destroy_alien_ 0.444 / SOUND_StopDup_ 0.435
+0x368b0,,insufficient evidence,unresolved,,,,,,,,,BulletTurn_ 0.446 / thome_turn2_ 0.393
+0x36b08,0x460968,instruction Dice 0.60759 over 80/78 tokens,low,TurnToAngle_,tr_alops,,242,241,10.6,0.803313,,TurnToAngle_ 0.608 / draw_updatetimer_ 0.365
+0x36bfc,,insufficient evidence,unresolved,,,,,,,,,DAMP_LoseInertia_ 0.394 / FALL3D_FadeToBlack_ 0.382
+0x36c70,,insufficient evidence,unresolved,,,,,,,,,distance3d_ 1.000 / distance_sq_ 0.892
+0x36cf4,0x4646a4,"'Unknown Damp Animation' @ 0x37d07/0x464703 | immediates 0x2bc 0x2bf 0x384 0x1f4 0x11 0x190 | instruction Dice 0.43956 over 945/1512 tokens | refs Unknown Damp Animation | constants 0x10, 0x11, 0x12c, 0x190, 0x1f4 | calls debug_error_, sincos_deg_, __CHP_, anim_step_dir_, draw_box_",high,draw_damp_,tr_damp,0x4646a4,4241,6531,10.6,0.579651,,draw_damp_ 0.440 / game_frame_ 0.247
+0x37d88,,insufficient evidence,unresolved,,,,,,,,,check_hot_ 0.336 / slide_accel_ 0.319
+0x3813c,0x466368,"immediates 0x3d4ccccd 0x40200000 0x64 | caller 0x4499c/0x41d4d8 | instruction Dice 0.33099 over 197/655 tokens | constants 0x3d4ccccd, 0x40200000, 0x64 | calls damp_collect_pickups_, memset_, damp_debug_keys_, damp_move_, damp_look_updown_ | from game_frame_",medium,tmove_damp1_,tr_damp,0x466368,1047,3342,10.6,0.410116,,damp_look_updown_ 0.321 / damp_debug_keys_ 0.309
+0x38554,0x466fd8,"instruction Dice 0.86111 over 37/35 tokens | from draw_damp_ | near 0x385f8/read_damp_anims_, 0x3887c/DAMP_SniperControls_",medium,anim_step_dir_,tr_damp,,163,160,10.6,0.934985,near,anim_step_dir_ 0.861 / sound_play_2d_freq_ex_ 0.406
+0x385f8,0x4671bc,"instruction Dice 0.74286 over 52/88 tokens | from traversal_load_ | near 0x38554/anim_step_dir_, 0x3887c/DAMP_SniperControls_",medium,read_damp_anims_,tr_damp,,279,459,10.6,0.756098,,read_damp_anims_ 0.743 / CHUNK_Init_ 0.453
+0x38710,,insufficient evidence,unresolved,,,,,,,,,read_damp_anims_ 0.446 / play_finish_ 0.361
+0x3887c,0x467384,"instruction Dice 0.48421 over 276/294 tokens | calls vel_friction_, DAMP_AddToInertia_, clearVideo_ | from tmove_damp1_ | near 0x385f8/read_damp_anims_, 0x38554/anim_step_dir_",medium,DAMP_SniperControls_,tr_damp,,1333,1410,10.6,0.619759,,DAMP_SniperControls_ 0.484 / damp_debug_keys_ 0.322
+0x38db4,,insufficient evidence,unresolved,,,,,,,,,BulletMoveHome_ 0.318 / damp_look_updown_ 0.306
+0x39114,,insufficient evidence,unresolved,,,,,,,,,DAMP_HandleSniperLockManual_ 0.400 / BulletMoveHome_ 0.315
+0x392c8,0x467a70,instruction Dice 0.61905 over 244/302 tokens | from tmove_damp1_ | near 0x397c8/damp_move_,medium,damp_debug_keys_,tr_damp,,1277,1578,10.6,0.647285,,damp_debug_keys_ 0.619 / DAMP_SniperControls_ 0.331
+0x397c8,0x467fa4,"repeated acceleration and friction calls from player movement | instruction Dice 0.44104 over 396/452 tokens | constants 0x3f2aaaab, 0x40800000 | calls sincos_deg_, vel_friction_, damp_look_updown_, damp_vertical_, DAMP_AddToInertia_ | from tmove_damp1_ | near 0x392c8/damp_debug_keys_, 0x39f68/vel_friction_",medium,damp_move_,tr_damp,,1952,2142,10.6,0.602345,,damp_move_ 0.441 / damp_debug_keys_ 0.372
+0x39f68,0x468800,"instruction Dice 0.8024 over 82/85 tokens | from damp_move_, DAMP_SniperControls_ | near 0x3a058/DAMP_AddToInertia_, 0x3a104/damp_look_updown_",medium,vel_friction_,tr_damp,,238,242,10.6,0.725,,vel_friction_ 0.802 / DAMP_LoseInertia_ 0.544
+0x3a058,0x4688d0,"acceleration multiplied by time in both signs before limit, FD variant lacks multiply | instruction Dice 0.8 over 58/57 tokens | from damp_move_, DAMP_SniperControls_ | near 0x3a104/damp_look_updown_, 0x39f68/vel_friction_",medium,DAMP_AddToInertia_,tr_damp,,171,159,10.6,0.70303,,DAMP_AddToInertia_ 0.800 / vel_accel_ 0.786
+0x3a104,0x4689c8,"instruction Dice 0.65946 over 83/102 tokens | from tmove_damp1_, damp_move_ | near 0x3a058/DAMP_AddToInertia_, 0x39f68/vel_friction_",medium,damp_look_updown_,tr_damp,,435,437,10.6,0.738532,,damp_look_updown_ 0.659 / slide_accel_ 0.398
+0x3a2b8,0x4694bc,"player movement sibling called alongside pitch and movement | instruction Dice 0.38445 over 273/190 tokens | from tmove_damp1_, damp_move_ | near 0x3a104/damp_look_updown_",low,damp_vertical_,tr_damp,,1337,897,10.6,0.56222,,damp_vertical_ 0.384 / damp_debug_keys_ 0.310
+0x3a7f4,,insufficient evidence,unresolved,,,,,,,,,time_ms_ 0.545 / mute_push_sound_ 0.545
+0x3a830,0x46c448,"immediates 0x148 0x30 0x20 | caller 0x3813c/0x466368 | instruction Dice 0.46809 over 152/318 tokens | constants 0x148, 0x20, 0x30 | calls destroy_alien_quiet_, hit_vec_bbox_ugly_ | from tmove_damp1_ | near 0x3aa5c/tmove_pickup_, 0x3ab88/draw_pickups_",low,damp_collect_pickups_,tr_pick,0x46c448,553,1234,10.6,0.453274,,damp_collect_pickups_ 0.468 / get_free_alien_ 0.328
+0x3aa5c,0x46cbfc,"instruction Dice 0.71429 over 105/105 tokens | from draw_pickups_ | near 0x3ab88/draw_pickups_, 0x3a830/damp_collect_pickups_",medium,tmove_pickup_,tr_pick,,298,298,10.6,0.899329,,tmove_pickup_ 0.714 / bbox_overlap_ 0.453
+0x3ab88,0x46cce4,"instruction Dice 0.49143 over 81/94 tokens | calls __CHP_, rle_draw_hotspot_, tmove_pickup_ | near 0x3aa5c/tmove_pickup_, 0x3ad28/read_pickup_anims_",medium,draw_pickups_,tr_pick,,350,438,10.6,0.614213,,draw_pickups_ 0.491 / find_material_ 0.400
+0x3ace8,,insufficient evidence,unresolved,,,,,,,,,release_materials_ 0.562 / explosion_textures_finit_ 0.533
+0x3ad28,0x46d1c4,"traverse/sprites/pickups.abb in traversal_load | instruction Dice 1.0 over 4/4 tokens | from traversal_load_ | near 0x3ad50/free_pickup_anims_, 0x3ad80/project_divide_",high,read_pickup_anims_,tr_pick,,39,39,10.6,1.0,normalized equal,
+0x3ad50,0x46d1e0,"tr_pick.c free on traversal teardown following pickup loader | instruction Dice 0.33333 over 5/1 tokens | from traversal_finit_ | near 0x3ad28/read_pickup_anims_, 0x3ad80/project_divide_",medium,free_pickup_anims_,tr_pick,,44,24,10.6,0.705882,,MemBlockDone_ 0.800 / intro_finit_ 0.800
+0x3ad80,0x46da10,"projection constants 599.9/360.9 in ordered five before set_projection | instruction Dice 0.66667 over 26/22 tokens | near 0x3ad50/free_pickup_anims_, 0x3ad28/read_pickup_anims_",high,project_divide_,xform3d,,112,98,10.6,0.857143,,project_divide_ 0.667 / project_middle_ 0.653
+0x3adf0,0x46da48,"projection constants 380/280+110/80 in ordered five before set_projection | instruction Dice 0.69231 over 28/24 tokens | near 0x3ad80/project_divide_, 0x3ae6c/project_left_",high,project_center_,xform3d,,124,110,10.6,0.871795,,project_divide_ 0.720 / project_middle_ 0.706
+0x3ae6c,0x46da8c,"projection constants 140/70+73/10 in ordered five before set_projection | instruction Dice 0.69231 over 28/24 tokens | near 0x3adf0/project_center_, 0x3aee8/project_middle_",high,project_left_,xform3d,,124,110,10.6,0.871795,,project_divide_ 0.720 / project_middle_ 0.706
+0x3aee8,0x46dad0,"projection constants 140/70+229/0 in ordered five before set_projection | instruction Dice 0.68 over 27/23 tokens | near 0x3af60/project_right_, 0x3ae6c/project_left_",high,project_middle_,xform3d,,118,104,10.6,0.864865,,project_divide_ 0.694 / project_middle_ 0.680
+0x3af60,0x46db0c,"projection constants 140/70+384/10 in ordered five before set_projection | instruction Dice 0.48 over 26/24 tokens | near 0x3aee8/project_middle_, 0x3afdc/set_projection_",high,project_right_,xform3d,,124,110,10.6,0.74359,,project_divide_ 0.500 / project_middle_ 0.490
+0x3afdc,0x46db50,"instruction Dice 1.0 over 19/19 tokens | from game_frame_, draw_bview_ | near 0x3b04c/matmult_, 0x3af60/project_right_",high,set_projection_,xform3d,,109,109,10.6,1.0,normalized equal,set_projection_ 1.000 / bullet_index_to_fn_ 0.629
+0x3b04c,0x46dba0,"instruction Dice 1.0 over 204/204 tokens | from setup_alien_draw_, CHUNK_Process_, CHUNK_Draw_, setup_bullet_draw_ | near 0x3afdc/set_projection_, 0x3af60/project_right_",high,matmult_,xform3d,,597,597,10.6,1.0,raw equal,matmult_ 1.000 / matmult3x3_ 0.632
+0x3b2a4,0x46dcd4,"three affine rows before matmult3x3 repeated inside project_point | instruction Dice 0.48062 over 60/69 tokens | from setup_alien_draw_, toper_alien_, part_world_pos_, tumblePoly_ | near 0x3b360/matmult3x3_, 0x3b04c/matmult_",high,transformPoint_,xform3d,,186,222,10.6,0.568627,,matmult3x3_ 0.483 / transformPoint_ 0.481
+0x3b360,0x46dd8c,"instruction Dice 1.0 over 147/147 tokens | from troll_alien_ | near 0x3b2a4/transformPoint_, 0x3b514/make_xform_deg_",high,matmult3x3_,xform3d,,436,436,10.6,1.0,raw equal,matmult3x3_ 1.000 / matmult_ 0.632
+0x3b514,0x46de70,"caller 0x12afc/0x405900 0x12de0/0x405b44 0x46900/0x40a9e0 | instruction Dice 0.98643 over 110/111 tokens | calls sincos_deg_ | from CHUNK_Setup_, CHUNK_SetupDebris_, CHUNK_SetupTempDebris_, ENDLEV_Init_ | near 0x3b668/make_xform_deg_xz_, 0x3b360/matmult3x3_",medium,make_xform_deg_,xform3d,0x46de70,340,344,10.6,0.98538,near,make_xform_deg_ 0.986 / make_xform_deg_xyzs_ 0.764
+0x3b668,0x46df5c,"caller 0x12afc/0x405900 0x12de0/0x405b44 | instruction Dice 0.97842 over 69/70 tokens | calls sincos_deg_ | from CHUNK_SetupDebris_, CHUNK_SetupTempDebris_ | near 0x3b74c/make_xform_deg_xzs_, 0x3b514/make_xform_deg_",low,make_xform_deg_xz_,xform3d,0x46df5c,227,231,10.6,0.978166,near,make_xform_deg_xz_ 0.978 / make_rform_deg_xy_ 0.520
+0x3b74c,0x46e0d4,"instruction Dice 0.98065 over 77/78 tokens | calls sincos_deg_ | from toper_alien_ | near 0x3b668/make_xform_deg_xz_, 0x3b848/make_rform_deg_xy_",high,make_xform_deg_xzs_,xform3d,,251,255,10.6,0.980237,near,make_xform_deg_xzs_ 0.981 / make_xform_deg_xz_ 0.476
+0x3b848,0x46e170,"instruction Dice 1.0 over 58/58 tokens | calls sincos_deg_ | from troll_alien_ | near 0x3b90c/project_point_, 0x3b74c/make_xform_deg_xzs_",high,make_rform_deg_xy_,xform3d,,195,195,10.6,1.0,normalized equal,make_rform_deg_xy_ 1.000 / make_xform_deg_xz_ 0.516
+0x3b90c,0x46e1e8,"instruction Dice 0.672 over 119/131 tokens | constants 0x10 | from setup_alien_draw_, CHUNK_Draw_, model_draw_parts_, ENDLEV_DrawPoly_, Draw3DLine_ | near 0x3b848/make_rform_deg_xy_, 0x3ba7c/xform_pt3D2D_",medium,project_point_,xform3d,,368,409,10.6,0.676963,,project_point_ 0.672 / matmult3x3_ 0.474
+0x3ba7c,0x46e2e0,"nonzero z indirect projection else clears sy then sx | instruction Dice 0.57143 over 14/14 tokens | constants 0x7fffffff | from model_draw_triangle_ | near 0x3b90c/project_point_, 0x3b848/make_rform_deg_xy_",high,xform_pt3D2D_,xform3d,,72,72,10.6,0.763889,,release_texture_ 0.583 / xform_pt3D2D_ 0.571
+0x3bad0,,insufficient evidence,unresolved,,,,,,,,,play_arena_song_ 0.240 / command_objects_ 0.208
+0x3be38,,insufficient evidence,unresolved,,,,,,,,,pushdampcallback_ 0.581 / menu_label_ 0.467
+0x3be7c,,insufficient evidence,unresolved,,,,,,,,,pushdampcallback_ 0.581 / menu_label_ 0.467
+0x3bec0,,insufficient evidence,unresolved,,,,,,,,,pushdampcallback_ 0.516 / menu_label_ 0.467
+0x3bf04,,insufficient evidence,unresolved,,,,,,,,,pushdampcallback_ 0.516 / menu_label_ 0.467
+0x3bf48,,insufficient evidence,unresolved,,,,,,,,,pushdampcallback_ 0.516 / menu_label_ 0.467
+0x3bf8c,,insufficient evidence,unresolved,,,,,,,,,pushdampcallback_ 0.516 / menu_label_ 0.467
+0x3bfd0,,insufficient evidence,unresolved,,,,,,,,,lookup_materials_ 0.476 / register_materials_ 0.476
+0x3c010,,insufficient evidence,unresolved,,,,,,,,,resetDemo_ 0.653 / abort_confirm_ 0.571
+0x3c0c0,0x40a4a8,"instruction Dice 0.81081 over 18/19 tokens | calls traversal_finit_, SOUND_Silence_ | from nextDemo_ | near 0x3c12c/nextDemo_, 0x3c410/startDemo_",medium,resetDemo_,demo,,106,109,10.6,0.948837,near,resetDemo_ 0.811 / abort_confirm_ 0.588
+0x3c12c,0x40a51c,"'Open failure on demo file' @ 0x3c2f2/0x40a696 | 'Read failure from demo_set file' @ 0x3c1a1/0x40a585 | 'demo.c' @ 0x3c3ae/0x40a642 | 'demo\\%s' @ 0x3c265/0x40a5c4 | immediates 0x50 0xff | instruction Dice 0.70073 over 165/109 tokens | refs Open failure on demo file, Read failure from demo_set file, demo.c, demo\%s | constants 0x50, 0xff | calls debug_error_, mem_free_, readBitmap_, SAVE_DemoPlayback_, traversal_init_ | from 0x401cb8, startDemo_ | near 0x3c0c0/resetDemo_, 0x3c410/startDemo_",high,nextDemo_,demo,0x40a51c,738,442,10.6,0.661017,,nextDemo_ 0.701 / SAVE_LoadSavedGame_ 0.322
+0x3c410,0x40a6d0,"'Open failure on demo_set.txt' @ 0x3c43c/0x40a6f5 | instruction Dice 0.61905 over 28/14 tokens | refs Open failure on demo_set.txt | calls nextDemo_ | near 0x3c5b0/waitDemo_, 0x3c12c/nextDemo_",high,startDemo_,demo,0x40a6d0,165,95,10.6,0.653846,,startDemo_ 0.619 / close_d3d_test_ 0.511
+0x3c4b8,,insufficient evidence,unresolved,,,,,,,,,SAVE_LoadSavedGame_ 0.378 / abort_confirm_ 0.375
+0x3c5b0,0x40a720,"clock plus 200 and input loop after end_frame before traversal_init | instruction Dice 0.2931 over 91/25 tokens | calls update_clock_ | from nextDemo_ | near 0x3c410/startDemo_, 0x3c12c/nextDemo_",medium,waitDemo_,demo,,272,132,10.6,0.569307,,stats_draw_bar_ 0.234 / SplitName_ 0.188
+0x3c6c0,0x46f6b8,"immediates 0x280 0x3c 0x14 | caller 0x4499c/0x41d4d8 | instruction Dice 0.24841 over 156/158 tokens | constants 0x14, 0x280, 0x3c | from game_frame_",low,present_indexed_frame_,winvideo,0x46f6b8,613,643,10.6,0.382166,,tri_group_set_state_ 0.365 / CopyFileData_ 0.361
+0x3c930,,insufficient evidence,unresolved,,,,,,,,,absoluteOffset_ 0.700 / lookup_or_default_ 0.640
+0x3c968,0x42ebc8,instruction Dice 1.0 over 10/10 tokens | from restoreWorld_,medium,absoluteOffset_,savegame,,55,55,11.0,1.0,normalized equal,absoluteOffset_ 1.000 / compare_saves_ 0.588
+0x3c9a0,,insufficient evidence,unresolved,,,,,,,,,mem_alloc_ 0.485 / SOUND_FreeAll_ 0.467
+0x3c9f0,0x4301c0,reads game tag 67616d65 via readPacket after SAVE_DemoPlayback | instruction Dice 0.42857 over 20/50 tokens | calls readPacket_ | from nextDemo_,high,loadDemoState_,savegame,,99,216,11.0,0.514286,,probeSave_ 0.500 / arena_set_neighbour_ 0.500
+0x3ca54,,insufficient evidence,unresolved,,,,,,,,,storeWorld_ 0.452 / arena_aliens_ 0.347
+0x3d258,0x42fb18,"callee 0x34eac/0x45fd4c 0x3db38/0x4303b4 | instruction Dice 0.32506 over 421/465 tokens | calls debug_error_, get_free_alien_, readPacket_, absoluteOffset_ | near 0x3dad4/writePacket_, 0x3db38/readPacket_",low,restoreWorld_,savegame,0x42fb18,2046,2045,11.0,0.329015,,storeWorld_ 0.368 / restoreWorld_ 0.325
+0x3da58,,insufficient evidence,unresolved,,,,,,,,,fan_find_ 0.632 / sound_find_voice_ 0.594
+0x3dad4,0x430270,"caller 0x30e20/0x43a158 0x3eba0/0x421d90 | instruction Dice 0.65 over 22/18 tokens | calls findPacket_ | from timer_frame_, update_keys_ | near 0x3db38/readPacket_, 0x3dc70/findPacket_",low,writePacket_,savegame,0x430270,98,83,11.0,0.674033,,writePacket_ 0.650 / lookup_or_default_ 0.541
+0x3db38,0x4303b4,"caller 0x30e20/0x43a158 0x3df44/0x430648 0x3e324/0x430930 | instruction Dice 0.84884 over 88/84 tokens | calls sprintf_, findPacket_ | from timer_frame_, restoreWorld_, SAVE_DemoPlayback_, SAVE_LoadSavedGame_, update_keys_ | near 0x3dad4/writePacket_, 0x3dc70/findPacket_",medium,readPacket_,savegame,0x4303b4,312,292,11.0,0.748344,,readPacket_ 0.849 / skipPacket_ 0.804
+0x3dc70,0x4305c0,"instruction Dice 0.90909 over 45/43 tokens | calls sprintf_ | from writePacket_, readPacket_ | near 0x3db38/readPacket_, 0x3dad4/writePacket_",high,findPacket_,savegame,,157,153,11.0,0.929032,near,findPacket_ 0.909 / find_named_enemy_ 0.571
+0x3dd10,,insufficient evidence,unresolved,,,,,,,,,SAVE_DemoPlayback_ 0.420 / mto_begin_arena_ 0.413
+0x3de8c,,insufficient evidence,unresolved,,,,,,,,,end_frame_ 0.400 / resume_game_ 0.400
+0x3df44,0x430648,"'Cannot open demo file %s' @ 0x3dfc8/0x430728 | 'demo/%s' @ 0x3df8e/0x430671 | immediates 0x3039 | instruction Dice 0.68235 over 99/71 tokens | refs Cannot open demo file %s, demo/%s | constants 0x3039 | calls readPacket_, SAVE_StopDemoPlayback_, sprintf_ | from nextDemo_ | near 0x3e114/SAVE_StopDemoPlayback_, 0x3dc70/findPacket_",high,SAVE_DemoPlayback_,savegame,0x430648,464,317,11.0,0.727273,,SAVE_DemoPlayback_ 0.682 / SAVE_LoadSavedGame_ 0.482
+0x3e114,0x430764,"caller 0x3df44/0x430648 0x3eba0/0x421d90 | instruction Dice 0.46154 over 8/5 tokens | from SAVE_DemoPlayback_, update_keys_ | near 0x3df44/SAVE_DemoPlayback_, 0x3e324/SAVE_LoadSavedGame_",low,SAVE_StopDemoPlayback_,savegame,0x430764,63,48,11.0,0.792793,,MemBlockDone_ 0.615 / intro_finit_ 0.615
+0x3e154,,insufficient evidence,unresolved,,,,,,,,,find_main_material_ 0.576 / flic_copy_ 0.537
+0x3e1d4,,insufficient evidence,unresolved,,,,,,,,,SAVE_LoadSavedGame_ 0.429 / SAVE_DemoPlayback_ 0.406
+0x3e324,0x430930,"'Cannot load game %s' @ 0x3e355/0x4309ab | immediates 0x3039 | instruction Dice 0.61538 over 99/96 tokens | refs Cannot load game %s | constants 0x3039 | calls readPacket_, traversal_init_, sprintf_ | near 0x3e114/SAVE_StopDemoPlayback_, 0x3df44/SAVE_DemoPlayback_",high,SAVE_LoadSavedGame_,savegame,0x430930,483,456,11.0,0.658147,,SAVE_LoadSavedGame_ 0.615 / SAVE_DemoPlayback_ 0.459
+0x3e510,,insufficient evidence,unresolved,,,,,,,,,require_resource_ 0.529 / lookup_or_default_ 0.514
+0x3e570,,insufficient evidence,unresolved,,,,,,,,,free_misc_sounds_ 0.571 / release_materials_ 0.550
+0x3e5d8,,insufficient evidence,unresolved,,,,,,,,,check_level_keys_ 0.298 / open_sound_ 0.093
+0x3e700,,insufficient evidence,unresolved,,,,,,,,,DRAW_PushVertexSpaceState_ 0.273 / getByte_ 0.261
+0x3e734,0x421920,"DOS keyboard interrupt init before key table routines, platform analogue | instruction Dice 0.21622 over 62/12 tokens | constants 0x20 | calls memset_ | near 0x3e8c0/clear_history_, 0x3e8f8/key_history_",low,init_keys_,keys,0x470100,286,77,10.6,0.391185,,readBinAlloc_ 0.360 / readBinLocal_ 0.348
+0x3e854,,insufficient evidence,unresolved,,,,,,,,,stop_song_ 0.333 / _movie_next_chunk 0.308
+0x3e8c0,0x421acc,"instruction Dice 1.0 over 6/6 tokens | constants 0x20 | calls memset_ | near 0x3e8f8/key_history_, 0x3e984/first_key_",medium,clear_history_,keys,,54,54,10.6,1.0,normalized equal,clear_history_ 1.000 / sky_release_texture_ 0.667
+0x3e8f8,0x421af4,"instruction Dice 0.91667 over 24/24 tokens | near 0x3e8c0/clear_history_, 0x3e984/first_key_",high,key_history_,keys,,138,138,10.6,0.978261,near,key_history_ 0.917 / options_init_binfile_ 0.424
+0x3e984,0x421b88,"instruction Dice 1.0 over 81/81 tokens | constants 0x20, 0x40, 0x60 | near 0x3e8f8/key_history_, 0x3e8c0/clear_history_",high,first_key_,keys,,301,301,10.6,1.0,normalized equal,first_key_ 1.000 / setup_arena_bsp_ 0.477
+0x3eab4,0x421cec,"key table query immediately before key_pressed | instruction Dice 0.65574 over 30/31 tokens | constants 0x1d, 0x1f, 0x2a, 0x38 | from update_keys_ | near 0x3eb28/key_pressed_, 0x3eba0/update_keys_",medium,key_held_,keys,,115,117,10.6,0.862069,,key_pressed_ 0.678 / key_held_ 0.656
+0x3eb28,0x421d40,"instruction Dice 0.89655 over 29/29 tokens | constants 0x1d, 0x1f, 0x2a, 0x38 | from update_keys_ | near 0x3eab4/key_held_, 0x3eba0/update_keys_",medium,key_pressed_,keys,,117,113,10.6,0.913043,near,key_pressed_ 0.897 / key_held_ 0.867
+0x3eba0,0x421d90,"immediates 0x20000000 0x400000 0x7f07f 0xc3ff0ffc 0x61 0x1000000 | instruction Dice 0.76823 over 696/689 tokens | constants 0x10, 0x1000000, 0x16, 0x1a, 0x20 | calls update_clock_, writePacket_, readPacket_, SAVE_StopDemoPlayback_, key_pressed_ | from update_clock_ | near 0x3eb28/key_pressed_, 0x3eab4/key_held_",medium,update_keys_,keys,0x421d90,3219,3360,10.6,0.69281,,update_keys_ 0.768 / restoreWorld_ 0.260
+0x3f840,,insufficient evidence,unresolved,,,,,,,,,get_resource_image_ 0.361 / readBitmap_ 0.340
+0x3f8c4,,insufficient evidence,unresolved,,,,,,,,,STREAM_CreatePlanet_ 0.373 / CHUNK_ProcessSmokeDropper_ 0.364
+0x3f994,,insufficient evidence,unresolved,,,,,,,,,snd_load_ 0.303 / gif_write_ 0.301
+0x3fca0,,insufficient evidence,unresolved,,,,,,,,,arena_parse_world_ 0.398 / BSP_PutObjectAtNode_ 0.388
+0x3fd94,,insufficient evidence,unresolved,,,,,,,,,arena_parse_world_ 0.346 / vertices_bbox_ 0.343
+0x3fe80,,insufficient evidence,unresolved,,,,,,,,,BSP_PutObjectAtNode_ 0.355 / SplitName_ 0.354
+0x3ff5c,,insufficient evidence,unresolved,,,,,,,,,arena_parse_world_ 0.426 / BSP_PutObjectAtNode_ 0.365
+0x4005c,,insufficient evidence,unresolved,,,,,,,,,arena_parse_world_ 0.426 / BSP_PutObjectAtNode_ 0.365
+0x40160,,insufficient evidence,unresolved,,,,,,,,,stopDemo_ 0.519 / resume_scene_ 0.500
+0x401b8,,insufficient evidence,unresolved,,,,,,,,,show_arena_ 0.378 / require_resource_ 0.367
+0x4026c,,insufficient evidence,unresolved,,,,,,,,,bni_load_ 0.750 / open_local_archive_ 0.750
+0x402a8,,insufficient evidence,unresolved,,,,,,,,,CHUNK_CreateSmoke_ 0.394 / snd_load_ 0.391
+0x40414,,insufficient evidence,unresolved,,,,,,,,,sound_play_2d_freq_ex_ 0.512 / readBinLevel_ 0.506
+0x404e0,,insufficient evidence,unresolved,,,,,,,,,CopyFileData_ 0.462 / STREAM_HandleGunter_ 0.377
+0x40654,,insufficient evidence,unresolved,,,,,,,,,d3d_unlock_batch_ 0.500 / sound_play_2d_ex_ 0.481
+0x406e8,,insufficient evidence,unresolved,,,,,,,,,flic_copy_ 0.418 / BSP_PutObjectAtNode_ 0.417
+0x407f8,,insufficient evidence,unresolved,,,,,,,,,CHUNK_GetNewChunk_ 0.413 / tri_group_set_state_ 0.412
+0x40944,,insufficient evidence,unresolved,,,,,,,,,find_named_enemy_ 0.464 / find_main_material_ 0.462
+0x409a4,,insufficient evidence,unresolved,,,,,,,,,cmi_model_directory_ 0.542 / cmdtab_get_arena_ 0.531
+0x40a14,,insufficient evidence,unresolved,,,,,,,,,STREAM_MoveAlienToLayer_ 0.437 / BSP_PutObjectAtNode_ 0.419
+0x40b40,,insufficient evidence,unresolved,,,,,,,,,SameFile_ 0.596 / file_open_ 0.579
+0x40b98,,insufficient evidence,unresolved,,,,,,,,,snd_load_ 0.444 / find_object_ 0.408
+0x40eb0,,insufficient evidence,unresolved,,,,,,,,,_init_window@16 0.500 / find_arenaname_ 0.484
+0x40f70,,insufficient evidence,unresolved,,,,,,,,,
+0x40f90,,insufficient evidence,unresolved,,,,,,,,,free_sound_buffer_ 0.667 / release_texture_ 0.625
+0x40fb8,,insufficient evidence,unresolved,,,,,,,,,free_sound_buffer_ 0.615 / compare_saves_ 0.571
+0x40fe4,,insufficient evidence,unresolved,,,,,,,,,free_corridor_ 0.714 / free_sound_buffer_ 0.667
+0x4100c,,insufficient evidence,unresolved,,,,,,,,,conveyor_remove_ 0.615 / thome_turn_ 0.571
+0x4103c,,insufficient evidence,unresolved,,,,,,,,,MemCompare_ 0.615 / conveyor_remove_ 0.600
+0x41064,,insufficient evidence,unresolved,,,,,,,,,MemCompare_ 0.615 / conveyor_remove_ 0.600
+0x4108c,,insufficient evidence,unresolved,,,,,,,,,writePacket_ 0.500 / absoluteOffset_ 0.500
+0x410c4,,insufficient evidence,unresolved,,,,,,,,,MemCompare_ 0.615 / conveyor_remove_ 0.600
+0x410ec,,insufficient evidence,unresolved,,,,,,,,,require_materials_ 0.588 / lookup_materials_ 0.588
+0x41124,,insufficient evidence,unresolved,,,,,,,,,conveyor_remove_ 0.727 / require_materials_ 0.714
+0x41150,,insufficient evidence,unresolved,,,,,,,,,
+0x4116c,,insufficient evidence,unresolved,,,,,,,,,relativeOffset_ 0.571 / lookup_or_default_ 0.562
+0x411c0,,insufficient evidence,unresolved,,,,,,,,,stop_sound_song_ 0.750 / close_joystick_ 0.727
+0x411e8,,insufficient evidence,unresolved,,,,,,,,,require_resource_ 0.727 / free_sound_buffer_ 0.714
+0x41218,,insufficient evidence,unresolved,,,,,,,,,MemCompare_ 0.588 / FreeLevel_ 0.588
+0x41248,,insufficient evidence,unresolved,,,,,,,,,conveyor_remove_ 0.909 / thome_turn_ 0.833
+0x41274,,insufficient evidence,unresolved,,,,,,,,,
+0x412a0,,insufficient evidence,unresolved,,,,,,,,,debug_error_ 0.488 / fatal_read_error_ 0.471
+0x412ec,0x417450,"instruction Dice 1.0 over 36/36 tokens | from find_cover_spot_, tcmd_alien_, can_see_kurt_, kurt_faces_object_ | near 0x41370/dist2d_, 0x413d8/camera_update_",high,distance3d_,traverse,,130,130,11.0,0.861538,,distance3d_ 1.000 / distance_sq_ 0.892
+0x41370,0x4174ac,"instruction Dice 1.0 over 27/27 tokens | from tcmd_alien_, homeinxyz_ | near 0x413d8/camera_update_, 0x412ec/distance3d_",high,dist2d_,traverse,,103,103,11.0,0.864078,,dist2d_ 1.000 / distance3d_ 0.857
+0x413d8,0x4174d0,"BirdsEyeView then three sincos calls under game_frame | instruction Dice 0.64585 over 433/592 tokens | constants 0x3f000000, 0xbf000000, 0xbf800000 | calls sincos_deg_, BirdsEyeView_ | from game_frame_ | near 0x41370/dist2d_, 0x412ec/distance3d_",high,camera_update_,traverse,,1715,2601,11.0,0.596849,,camera_update_ 0.646 / muse_calc_camera_ 0.558
+0x41a8c,0x4183f0,per-arm viewport rescale called from camera | instruction Dice 0.54808 over 78/130 tokens | constants 0x3f800000 | from camera_update_ | near 0x41c64/arena_build_drawlist_,medium,BirdsEyeView_,traverse,,470,624,11.0,0.745887,,BirdsEyeView_ 0.548 / FALL3D_CreateCamera_ 0.483
+0x41c64,0x4185f0,"between BirdsEyeView and run_timers, projection then bullet setup then draw_bsp | instruction Dice 0.33781 over 236/658 tokens | constants 0x10, 0x18 | calls setup_alien_draw_, memset_, draw_bsp_, project_point_, setup_bullet_draw_ | from draw_bview_ | near 0x41a8c/BirdsEyeView_, 0x420a8/run_timers_",medium,arena_build_drawlist_,traverse,,1090,2798,11.0,0.375,,muse_draw_arena_ 0.451 / arena_build_drawlist_ 0.338
+0x420a8,0x418ffc,"instruction Dice 0.58741 over 73/70 tokens | calls sound_stop_ | from game_frame_ | near 0x42248/play_arena_song_, 0x42414/force_song_load_",medium,run_timers_,traverse,,415,361,11.0,0.752577,,run_timers_ 0.587 / shutdown_dd_ 0.403
+0x42248,0x419158,"instruction Dice 0.79602 over 106/95 tokens | calls sound_stop_ | from activate_arena_, continue_song_load_ | near 0x420a8/run_timers_, 0x42414/force_song_load_",medium,play_arena_song_,traverse,,459,418,11.0,0.873432,,play_arena_song_ 0.796 / force_load_arena_ 0.441
+0x42414,0x4192c4,"immediates 0xfd | callee 0x2e254/0x431590 | instruction Dice 0.73684 over 32/44 tokens | constants 0xfd | calls start_sound_stream_, cmdtab_get_arena_info_, sound_stop_ | from activate_arena_ | near 0x424b8/continue_song_load_, 0x42508/arena_switch_",low,force_song_load_,traverse,0x4192c4,164,244,11.0,0.735294,,force_song_load_ 0.737 / damp_chaingunsound_ 0.519
+0x424b8,0x4193a4,"instruction Dice 0.61538 over 12/14 tokens | calls read_sound_stream_, play_arena_song_ | near 0x42508/arena_switch_, 0x42414/force_song_load_",medium,continue_song_load_,traverse,,78,79,11.0,0.840764,,continue_song_load_ 0.615 / draw_sniper_overlay_ 0.556
+0x42508,0x41970c,"instruction Dice 0.5 over 53/91 tokens | calls mto_begin_arena_, release_arena_materials_ | from activate_arena_ | near 0x424b8/continue_song_load_, 0x42414/force_song_load_",medium,arena_switch_,traverse,,230,389,11.0,0.613893,,arena_switch_ 0.500 / shutdown_dd_ 0.465
+0x425f0,,insufficient evidence,unresolved,,,,,,,,,finish_arena_load_ 0.474 / free_slide_ 0.450
+0x42678,,insufficient evidence,unresolved,,,,,,,,,close_movie_ 0.571 / release_texture_ 0.522
+0x426b4,0x419d00,"immediates 0x40 | caller 0x43e44/0x41ba68 | callee 0x154a0/0x4081a4 | instruction Dice 0.424 over 81/169 tokens | constants 0x40 | calls COL_GenerateTransparencyLUT_, force_song_load_, COL_GeneratePaletteTree_, play_arena_song_, arena_switch_ | from traversal_init_ | near 0x42508/arena_switch_, 0x424b8/continue_song_load_",low,activate_arena_,traverse,0x419d00,353,674,11.0,0.572541,,activate_arena_ 0.424 / arena_activate_ 0.402
+0x42818,,insufficient evidence,unresolved,,,,,,,,,tfire_gun_ 0.386 / CreateCowDrop_ 0.351
+0x42e1c,0x41accc,"instruction Dice 0.77818 over 113/162 tokens | calls memset_, sprintf_, open_sound_stream_, cmdtab_get_arena_info_ | from traversal_load_ | near 0x43104/traversal_load_",medium,trav_init_sounds_,traverse,,545,762,11.0,0.789594,,trav_init_sounds_ 0.778 / read_damp_anims_ 0.567
+0x43040,,insufficient evidence,unresolved,,,,,,,,,MDK_SetupGame_ 0.511 / traversal_setdefaults_ 0.400
+0x43104,0x41b0c0,"'traverse.c' @ 0x43139/0x41b955 | immediates 0x63 0x43 0x24 0x10 | callee 0x2def4/0x430fc8 | instruction Dice 0.34253 over 899/660 tokens | refs traverse.c | constants 0x10, 0x24, 0x43, 0x63 | calls debug_error_, setup_all_ob_, memset_, sprintf_, CHUNK_Init_ | from traversal_init_ | near 0x42e1c/trav_init_sounds_",medium,traversal_load_,traverse,0x41b0c0,3391,2677,11.0,0.487146,,traversal_load_ 0.343 / FALL3D_Init_ 0.267
+0x43e44,0x41ba68,"caller 0x3c12c/0x40a51c 0x3e324/0x430930 | callee 0x154a0/0x4081a4 | instruction Dice 0.41494 over 134/107 tokens | calls COL_GenerateTransparencyLUT_, activate_arena_, traversal_load_, set_palette_, COL_GeneratePaletteTree_ | from nextDemo_, SAVE_LoadSavedGame_",medium,traversal_init_,traverse,0x41ba68,637,564,11.0,0.734388,,traversal_init_ 0.415 / activate_arena_ 0.317
+0x440c4,,insufficient evidence,unresolved,,,,,,,,,MemStats_ 0.359 / build_material_lookup_ 0.350
+0x442e8,,insufficient evidence,unresolved,,,,,,,,,check_hot_ 0.394 / tmove_pickup_ 0.379
+0x444d0,,insufficient evidence,unresolved,,,,,,,,,check_hot_ 0.433 / tmove_pickup_ 0.377
+0x447a0,,insufficient evidence,unresolved,,,,,,,,,DRAW_bsp_line_ 0.360 / destroy_alien1_ 0.333
+0x44804,,HUD hotspot calls contradict camera assignment,unresolved,,,0x4174d0,,,,,,force_song_load_ 0.278 / timer_frame_ 0.272
+0x44948,0x41d4a8,"immediately before game_frame, scope bitmap candidate | instruction Dice 0.75862 over 15/14 tokens | near 0x4499c/game_frame_",low,current_scope_bitmap_,traverse,,82,75,11.0,0.904459,near,current_scope_bitmap_ 0.759 / _movie_timer_tick 0.519
+0x4499c,0x41d4d8,"'CLIP' @ 0x44dc7/0x41d8f4 | 'COPY' @ 0x44de5/0x41d912 | 'DRAW' @ 0x44dd6/0x41d903 | 'SYNC' @ 0x44df4/0x41d921 | immediates 0x140 0x2c 0x10 | callee 0x10dc8/0x403348 | instruction Dice 0.39033 over 389/728 tokens | refs CLIP, COPY, DRAW, SYNC | constants 0x10, 0x140, 0x2c | calls SOUND_Process_, timer_frame_, timer_now_, tmove_aliens_, tmove_damp1_ | from 0x401cb8 | near 0x44948/current_scope_bitmap_",medium,game_frame_,traverse,0x41d4d8,1815,3353,11.0,0.479876,,game_frame_ 0.390 / muse_action_ 0.267
+0x450b4,,insufficient evidence,unresolved,,,,,,,,,ScratchPath_ 0.423 / muse_move_alien_ 0.404
+0x451bc,,insufficient evidence,unresolved,,,,,,,,,release_device_ 0.604 / close_finish_ 0.600
+0x4523c,0x41e658,"instruction Dice 0.42798 over 172/71 tokens | calls free_pickup_anims_, release_materials_, release_arena_materials_, mto_close_ | from 0x401cb8, 0x40272c, resetDemo_ | near 0x454f0/draw_box_, 0x456e0/Draw3DLine_",medium,traversal_finit_,traverse,,690,331,11.0,0.497551,,traversal_finit_ 0.428 / force_teleport_ 0.355
+0x454f0,0x41e784,"instruction Dice 1.0 over 158/158 tokens | calls Draw3DLine_ | from draw_damp_, draw_alien_ | near 0x456e0/Draw3DLine_, 0x4523c/traversal_finit_",high,draw_box_,traverse,,496,496,11.0,0.84879,,draw_box_ 1.000 / CHUNK_CreateStreamer_ 0.428
+0x456e0,0x41e88c,"instruction Dice 0.53659 over 57/25 tokens | calls project_point_ | from draw_box_ | near 0x457e0/create_ricochet_, 0x454f0/draw_box_",medium,Draw3DLine_,traverse,,253,110,11.0,0.517906,,Draw3DLine_ 0.537 / mouse_label_ 0.279
+0x457e0,0x41e8f4,"immediates 0x10106 0x3f000000 0x7fff 0x3f800000 | callee 0x126c0/0x4052d4 | instruction Dice 0.62147 over 68/109 tokens | constants 0x10106, 0x3f000000, 0x3f800000, 0x7fff | calls CHUNK_Setup_, CHUNK_GetNewChunk_, sound_play_3d_ | from ALIEN_Strafe_, tmove_bullet_ | near 0x458dc/detecttriggerframe_, 0x456e0/Draw3DLine_",low,create_ricochet_,traverse,0x41e8f4,251,430,11.0,0.60793,,create_ricochet_ 0.621 / file_load_whole_ 0.396
+0x458dc,0x41eaa4,"instruction Dice 0.91379 over 53/63 tokens | from draw_damp_ | near 0x457e0/create_ricochet_, 0x456e0/Draw3DLine_",high,detecttriggerframe_,traverse,,199,246,11.0,0.849438,,detecttriggerframe_ 0.914 / find_connector_ 0.423
+0x459b0,,insufficient evidence,unresolved,,,,,,,,,gosub_error_ 0.471 / MemTerm_ 0.395
+0x45a38,,insufficient evidence,unresolved,,,,,,,,,sound_play_2d_freq_ex_ 0.412 / partmatch_ 0.406
+0x45ab4,,insufficient evidence,unresolved,,,,,,,,,gosub_error_ 0.424 / MemCheckAlloc_ 0.417
+0x45b2c,,insufficient evidence,unresolved,,,,,,,,,CopyFileData_ 0.415 / SndPlay_ 0.360
+0x45ca4,,insufficient evidence,unresolved,,,,,,,,,change_alien_arena_ 0.368 / CHUNK_GetNewChunk_ 0.367
+0x45e80,,insufficient evidence,unresolved,,,,,,,,,findAlien_ 0.452 / lookup_or_default_ 0.448
+0x45f2c,,insufficient evidence,unresolved,,,,,,,,,MemVfy_ 0.400 / find_named_enemy_ 0.394
+0x45fb8,,insufficient evidence,unresolved,,,,,,,,,write_save_ 0.387 / fatal_read_error_ 0.387
+0x46004,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.512 / OpenHardDisk_ 0.429
+0x4606c,,insufficient evidence,unresolved,,,,,,,,,gif_write_byte_ 0.424 / write_save_ 0.400
+0x460c8,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.481 / readBitmap_ 0.377
+0x4614c,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.481 / readBitmap_ 0.377
+0x461d0,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.423 / readBitmap_ 0.346
+0x4624c,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.426 / _movie_read_bytes 0.370
+0x462bc,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.500 / file_open_ 0.468
+0x46334,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.426 / _movie_read_bytes 0.370
+0x463a4,,insufficient evidence,unresolved,,,,,,,,,sound_is_playing_ 0.452 / alien_cyl_bsp_coll_ 0.439
+0x46404,,insufficient evidence,unresolved,,,,,,,,,write_save_ 0.375 / fatal_read_error_ 0.375
+0x46454,,insufficient evidence,unresolved,,,,,,,,,alien_cyl_bsp_coll_ 0.500 / FAN_Check_ 0.475
+0x464d4,,insufficient evidence,unresolved,,,,,,,,,compare_saves_ 0.480 / OpenDirect_ 0.480
+0x46528,,insufficient evidence,unresolved,,,,,,,,,openDemoSave_ 0.538 / openSave_ 0.538
+0x46570,,insufficient evidence,unresolved,,,,,,,,,MemStats_ 0.369 / MemCheckBounds_ 0.331
+0x466ac,,insufficient evidence,unresolved,,,,,,,,,sound_is_playing_ 0.500 / get_arena_ 0.486
+0x46700,,insufficient evidence,unresolved,,,,,,,,,sound_is_playing_ 0.480 / get_arena_ 0.474
+0x46754,,insufficient evidence,unresolved,,,,,,,,,sound_is_playing_ 0.480 / get_arena_ 0.474
+0x467a8,,insufficient evidence,unresolved,,,,,,,,,closeSave_ 1.000 / SAVE_StopDemoPlayback_ 0.909
+0x467e0,,insufficient evidence,unresolved,,,,,,,,,FAN_Check_ 0.367 / draw_abort_item_ 0.358
+0x46900,0x40a9e0,"'END_LEVEL' @ 0x46a1e/0x40ab7d | 'endlev.c' @ 0x46a19/0x40ab76 | immediates 0x41c2 0x30 0x3f800000 | instruction Dice 0.67399 over 116/157 tokens | refs END_LEVEL, endlev.c | constants 0x30, 0x3f800000, 0x41c2 | calls MemAllocMsg_, make_xform_deg_, ENDLEV_SortPolyIn_ | near 0x46b4c/ENDLEV_SortPolyIn_, 0x46ca0/ENDLEV_Run_",medium,ENDLEV_Init_,endlev,0x40a9e0,522,725,10.6,0.763432,,ENDLEV_Init_ 0.674 / play_arena_song_ 0.275
+0x46b0c,,insufficient evidence,unresolved,,,,,,,,,closeSave_ 0.857 / release_misc_data_ 0.824
+0x46b4c,0x40acc8,"instruction Dice 0.96078 over 102/102 tokens | constants 0x24 | from ENDLEV_Init_ | near 0x46ca0/ENDLEV_Run_, 0x46d84/ENDLEV_ActivatePolygon_",high,ENDLEV_SortPolyIn_,endlev,,338,338,10.6,0.893491,,ENDLEV_SortPolyIn_ 0.961 / BSP_PutObjectAtNode_ 0.395
+0x46ca0,0x40ad9c,"instruction Dice 0.81667 over 56/64 tokens | calls ENDLEV_ActivatePolygon_ | from game_frame_ | near 0x46d84/ENDLEV_ActivatePolygon_, 0x46b4c/ENDLEV_SortPolyIn_",medium,ENDLEV_Run_,endlev,,228,275,10.6,0.819085,,ENDLEV_Run_ 0.817 / mem_free_ 0.440
+0x46d84,0x40ae9c,"instruction Dice 0.64368 over 86/88 tokens | calls centrePoly_ | from ENDLEV_Run_ | near 0x46ca0/ENDLEV_Run_, 0x46eb0/splitPoly_",medium,ENDLEV_ActivatePolygon_,endlev,,300,310,10.6,0.852459,,ENDLEV_ActivatePolygon_ 0.644 / alloc_texture_slot_ 0.298
+0x46eb0,0x40af9c,"instruction Dice 0.86528 over 264/263 tokens | calls centrePoly_ | near 0x46d84/ENDLEV_ActivatePolygon_, 0x46ca0/ENDLEV_Run_",medium,splitPoly_,endlev,,821,822,10.6,0.746196,,splitPoly_ 0.865 / find_hit_ 0.360
+0x471e8,0x40b238,"instruction Dice 0.68182 over 22/22 tokens | near 0x47254/ENDPOLY_Rise_, 0x47344/centrePoly_",low,delayPoly_,endlev,,105,105,10.6,0.933333,near,delayPoly_ 0.682 / timer_reset_ 0.462
+0x47254,0x40b280,"instruction Dice 0.65 over 60/60 tokens | calls centrePoly_, rotatePoly_, tumblePoly_ | near 0x471e8/delayPoly_, 0x47344/centrePoly_",medium,ENDPOLY_Rise_,endlev,,240,246,10.6,0.884774,,ENDPOLY_Rise_ 0.650 / centrePoly_ 0.387
+0x47344,0x40b328,"instruction Dice 0.69697 over 33/33 tokens | from ENDLEV_ActivatePolygon_, splitPoly_, ENDPOLY_Rise_ | near 0x473c8/rotatePoly_, 0x47254/ENDPOLY_Rise_",medium,centrePoly_,endlev,,129,129,10.6,0.899225,,centrePoly_ 0.697 / project_divide_ 0.436
+0x473c8,0x40b364,"instruction Dice 0.91304 over 46/46 tokens | calls sincos_deg_ | from ENDPOLY_Rise_ | near 0x47344/centrePoly_, 0x47470/tumblePoly_",high,rotatePoly_,endlev,,167,167,10.6,0.790419,,rotatePoly_ 0.913 / local_to_world_ 0.455
+0x47470,0x40b3cc,"instruction Dice 0.76596 over 47/47 tokens | calls transformPoint_ | from ENDPOLY_Rise_ | near 0x473c8/rotatePoly_, 0x4751c/ENDLEV_PlacePolys_",medium,tumblePoly_,endlev,,169,169,10.6,0.781065,,tumblePoly_ 0.766 / COL_GeneratePaletteTree_ 0.391
+0x4751c,0x40b438,"instruction Dice 0.66258 over 85/78 tokens | constants 0x24, 0x28, 0x2c | calls BSP_PutObjectAtNode_ | from draw_bsp_ | near 0x47470/tumblePoly_, 0x4764c/ENDLEV_DrawPoly_",medium,ENDLEV_PlacePolys_,endlev,,302,276,10.6,0.640138,,ENDLEV_PlacePolys_ 0.663 / BSP_PutObjectAtNode_ 0.387
+0x4764c,0x40b4e8,"instruction Dice 0.85333 over 37/38 tokens | constants 0x18 | calls model_draw_triangle_, project_point_ | near 0x476d4/ENDLEV_HandleDamp_, 0x4751c/ENDLEV_PlacePolys_",medium,ENDLEV_DrawPoly_,endlev,,133,143,10.6,0.927536,near,ENDLEV_DrawPoly_ 0.853 / find_named_enemy_ 0.493
+0x476d4,0x40b558,"instruction Dice 0.57037 over 114/156 tokens | constants 0xff | calls sincos_deg_, read_palette_ | from tmove_damp1_ | near 0x4764c/ENDLEV_DrawPoly_, 0x4751c/ENDLEV_PlacePolys_",medium,ENDLEV_HandleDamp_,endlev,,558,735,10.6,0.654292,,ENDLEV_HandleDamp_ 0.570 / rotatePoly_ 0.325
+0x47910,,insufficient evidence,unresolved,,,,,,,,,STREAM_RenderFrame_ 0.486 / options_runintro_ 0.486
+0x4798c,,insufficient evidence,unresolved,,,,,,,,,SOUND_UnInit_ 0.476 / pause_message_clear_ 0.455
+0x479e4,0x46f634,"caller 0x3c12c/0x40a51c 0x4499c/0x41d4d8 | instruction Dice 0.21429 over 3/25 tokens | from nextDemo_, game_frame_, abort_control_ | near 0x47a08/clearVideo_",low,end_frame_,winvideo,0x46f634,35,132,10.6,0.407186,,
+0x47a08,0x46f8a0,"indirect screen operation repeatedly before DAC write in nextDemo | instruction Dice 0.08889 over 2/43 tokens | from tmove_damp1_, nextDemo_, traversal_init_, DAMP_SniperControls_ | near 0x479e4/end_frame_",low,clearVideo_,winvideo,,30,182,10.6,0.273585,,
+0x47a28,,insufficient evidence,unresolved,,,,,,,,,
+0x47a4c,0x4171cc,"instruction Dice 0.67391 over 42/50 tokens | constants 0x100, 0x300 | calls read_palette_ | from traversal_init_",medium,fade_out_,gfx_fade,,197,215,10.6,0.699029,,fade_out_ 0.674 / flash_palette_ 0.525
+0x47b20,0x440300,"'Gosub overflow on %s ID %d' @ 0x47b78/0x440360 | 'Gosub underflow on %s ID %d' @ 0x47b4d/0x440331 | instruction Dice 0.84375 over 30/34 tokens | refs Gosub overflow on %s ID %d, Gosub underflow on %s ID %d | calls debug_error_, sprintf_ | from command_object_, tcmd_alien_ | near 0x47b9c/command_object_, 0x47e78/get_var_ptr_",high,gosub_error_,tr_alcmd,0x440300,123,131,10.6,0.897638,,gosub_error_ 0.844 / MemVfy_ 0.543
+0x47b9c,0x4405d0,"immediates 0x2b | callee 0x47b20/0x440300 | instruction Dice 0.29703 over 196/208 tokens | constants 0x2b | calls sincos_deg_, gosub_error_ | near 0x47b20/gosub_error_, 0x47e78/get_var_ptr_",low,command_object_,tr_alcmd,0x4405d0,732,879,10.6,0.446927,,command_objects_ 0.361 / find_object_ 0.350
+0x47e78,0x440944,"instruction Dice 0.75472 over 43/63 tokens | from tcmd_alien_ | near 0x47f6c/tcmd_alien_, 0x47b9c/command_object_",medium,get_var_ptr_,tr_alcmd,,161,240,10.6,0.758105,,get_var_ptr_ 0.755 / get_flag_ptr_ 0.386
+0x47f1c,,insufficient evidence,unresolved,,,,,,,,,fan_find_ 0.585 / absoluteOffset_ 0.519
+0x47f6c,0x440bc8,"immediates 0x2710 0x4e 0xbf 0xef 0x45 0x4a | callee 0x34eac/0x45fd4c 0x47b20/0x440300 0x4ebb4/0x45c510 | instruction Dice 0.26447 over 5455/23327 tokens | constants 0x10, 0x14, 0x1e, 0x1f, 0x20 | calls model_instance_create_, debug_error_, sincos_deg_, setup_alien_defaults_, find_cover_spot_ | from setup_alien_defaults_, tmove_aliens_ | near 0x47e78/get_var_ptr_, 0x47b9c/command_object_",medium,tcmd_alien_,tr_alcmd,0x440bc8,24529,114979,10.6,0.251555,,STREAM_DrawClippedTri_ 0.255
+0x4df40,,insufficient evidence,unresolved,,,,,,,,,tmove_pickup_ 0.395 / prepare_arena_ 0.387
+0x4e0d4,0x45ae74,"immediates 0x40400000 0x40800000 0x10 | caller 0x4e2ec/0x45b6c8 | instruction Dice 0.33638 over 162/605 tokens | constants 0x10, 0x40400000, 0x40800000 | calls sincos_deg_, dist2d_ | from toper_alien_ | near 0x4e2ec/toper_alien_",low,homeinxyz_,tr_alcmd,0x45ae74,534,2134,10.6,0.302849,,tmove_pickup_ 0.367 / jump_to_dest_ 0.351
+0x4e2ec,0x45b6c8,"immediates 0x4a 0x58 0x5a 0x3d 0x2b 0x1e | callee 0x34314/0x45e448 | instruction Dice 0.50657 over 613/986 tokens | constants 0x10, 0x1e, 0x2b, 0x3d, 0x3f800000 | calls sincos_deg_, thome_weak_, homeinxyz_, make_xform_deg_xzs_, transformPoint_ | from tmove_aliens_ | near 0x4e0d4/homeinxyz_",medium,toper_alien_,tr_alcmd,0x45b6c8,2247,3537,10.6,0.516252,,toper_alien_ 0.507 / homeinxyz_ 0.319
+0x4ebb4,0x45c510,"BLOWOFF allocation, both counts scaled by 0x24, base 0x30 vs 0x5c, lines 1748 vs 6033 | 'BLOWOFF' @ 0x4ed25/0x45c6af | 'tr_alcmd.c' @ 0x4ed20/0x45c6aa | immediates 0x1e 0x24 0xff | instruction Dice 0.73882 over 335/358 tokens | refs BLOWOFF, tr_alcmd.c | constants 0x1e, 0x24, 0xff | calls CHUNK_SetupTempDebris_, MemAllocMsg_, CHUNK_GetNewChunk_, find_model_part_ | from tcmd_alien_",high,ALIEN_BlowPartOff_,tr_alcmd,0x45c510,1086,1173,10.6,0.734838,,ALIEN_BlowPartOff_ 0.739 / anim_step_frames_ 0.307
+0x4eff4,0x45d140,"instruction Dice 0.64748 over 370/325 tokens | constants 0x24, 0xffff | calls __CHP_ | from tcmd_alien_",medium,special_130_,tr_alcmd,,1261,1096,10.6,0.595672,,special_130_ 0.647 / CHUNK_RunStreamer_ 0.316
+0x4f4f0,,insufficient evidence,unresolved,,,,,,,,,_movie_make_decoder_writable 0.545 / _movie_apply_gradient 0.519
+0x4f548,,insufficient evidence,unresolved,,,,,,,,,force_load_arena_ 0.330 / continue_corr_load_ 0.324
+0x4f80c,,insufficient evidence,unresolved,,,,,,,,,find_main_material_ 0.459 / alloc_sound_buffer_ 0.453
+0x4f898,,insufficient evidence,unresolved,,,,,,,,,lookup_or_default_ 0.606 / OpenHardDisk_ 0.541
+0x4f8ec,,insufficient evidence,unresolved,,,,,,,,,DrawObjects_ 0.321 / play_arena_song_ 0.301
+0x4faa8,,insufficient evidence,unresolved,,,,,,,,,free_all_texture_slots_ 0.640 / sky_setup_ 0.600
+0x4faf4,,insufficient evidence,unresolved,,,,,,,,,unlockFrame_ 0.778 / shutdown_d3d_ 0.737
+0x4fb38,,insufficient evidence,unresolved,,,,,,,,,SndInit_ 0.600 / resetPalette_ 0.600
+0x4fb60,,insufficient evidence,unresolved,,,,,,,,,CopyProgress_ 0.556 / loading_progress_ 0.526
+0x4fba0,,insufficient evidence,unresolved,,,,,,,,,CopyProgress_ 0.526 / loading_progress_ 0.500
+0x4fbe8,,insufficient evidence,unresolved,,,,,,,,,conveyor_remove_ 0.667 / thome_turn_ 0.615
+0x4fc18,,insufficient evidence,unresolved,,,,,,,,,conveyor_remove_ 0.571 / thome_turn_ 0.533
+0x4fc4c,0x470af8,"instruction Dice 0.88889 over 27/27 tokens | constants 0x100 | from flash_palette_color_, ENDLEV_HandleDamp_, fade_out_",medium,read_palette_,palette,,107,108,10.6,0.902326,near,read_palette_ 0.889 / set_palette_ 0.602
+0x4fcb8,,insufficient evidence,unresolved,,,,,,,,,store_palette_ 0.565 / read_palette_ 0.533
+0x4fd30,0x474894,three parameter VGA DAC writer to 3c8/3c9 following palette read | instruction Dice 0.46053 over 96/56 tokens | from traversal_init_,high,set_palette_,texture,0x46f8a0,325,193,10.6,0.486486,,set_palette_ 0.461 / store_palette_ 0.405
+0x4fe78,,insufficient evidence,unresolved,,,,,,,,,read_palette_ 0.371 / GiveDampPowerupS_ 0.361
+0x4ff38,,insufficient evidence,unresolved,,,,,,,,,fatal_read_error_ 0.438 / fatal_find_error_ 0.438
+0x4ff98,,insufficient evidence,unresolved,,,,,,,,,readBinLevel_ 0.500 / damp_sprite_draw_ 0.471
+0x50038,,insufficient evidence,unresolved,,,,,,,,,SndPoll_ 0.750 / pause_message_clear_ 0.615
+0x5006c,,insufficient evidence,unresolved,,,,,,,,,options_menu_ 0.314 / display_menu_ 0.310
+0x504a0,,insufficient evidence,unresolved,,,,,,,,,FALL3D_UnInit_ 0.389 / traversal_finit_ 0.357
+0x50600,0x4793c0,"memset-like target, node call 0x15469/0x408179, EDX=0 EBX=40",high,memset_,,0x4793c0,0,,,,,
+0x50618,0x4797c0,x87 truncation helper; fnstcw/fldcw/frndint/restore before fistp,high,__CHP_,,0x4797c0,0,,,,,
+0x5068f,0x479511,"formatting call in sound mode and Gosub errors, stack arguments",high,sprintf_,,0x479511,0,,,,,
