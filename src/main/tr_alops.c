@@ -978,8 +978,9 @@ void find_jump_set(int type, alien_data *a)
     if (type == 1) {
         closest = 0;
         room = a->arena;
+        n = room->nhot;
         best = 999999;
-        for (n = room->nhot, h = room->hotlist; n > 0; --n, ++h) {
+        for (h = room->hotlist; n > 0; --n, ++h) {
             if (h->type != 8) continue;
             HOT_POS(pt, h);
             dist = DISTANCE(&pt, &MOTION(a).pos);
