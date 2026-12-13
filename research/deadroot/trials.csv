@@ -1,0 +1,63 @@
+dataset,trial,window56,after56,window186,after186,bytes,interpreter,peer_strict,peer_ledger,data,all_pass
+controls,canonical,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,removed,different,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103860,UNRESOLVED,24,False,False,False
+controls,braces,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,null,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,body,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,multiline,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,26,True,False,False
+controls,void,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,assert_all,different,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103860,UNRESOLVED,24,False,False,False
+controls,assert_body,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103872,UNRESOLVED,24,False,False,False
+controls,print_all,different,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103860,UNRESOLVED,24,False,False,False
+controls,do_all,different,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103860,UNRESOLVED,24,False,False,False
+controls,do_body,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,do_break,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103872,UNRESOLVED,23,False,False,False
+controls,cond,cmp only,jge 0x171b,cmp only,je 0x26c8,103912,UNRESOLVED,24,False,False,False
+controls,while_break,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,26,True,False,False
+controls,while_empty,cmp only,jge 0x1711,cmp only,je 0x26b0,103880,UNRESOLVED,24,False,False,False
+controls,opposite,cmp only,jl 0x171b,same,"mov eax, dword ptr [ebp - 0x70]",103896,UNRESOLVED,24,False,False,False
+controls,equal,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,discard,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,bare,same,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,24,False,False,False
+controls,samearms,same,"mov eax, dword ptr [ebp - 0x70]",cmp only,je 0x26af,103880,UNRESOLVED,23,False,False,False
+controls,skip_assign,same,"mov eax, dword ptr [ebp - 0x70]",cmp only,je 0x26a6,103872,UNRESOLVED,24,False,False,False
+controls,outer,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,jump,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+controls,do_test,different,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103860,UNRESOLVED,24,False,False,False
+controls,switch,cmp only,jge 0x171b,different,"mov eax, dword ptr [ebp - 0x70]",103888,UNRESOLVED,24,False,False,False
+controls,one56,same,"mov eax, dword ptr [ebp - 0x70]",different,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,24,False,False,False
+controls,one186,different,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,24,False,False,False
+shape,shape_brace,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_print,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_assert,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,26,True,False,False
+shape,shape_loop,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,25,False,False,False
+shape,shape_empty,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_discard,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_scope,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_guard,same,"mov eax, dword ptr [ebp - 0x70]",cmp only,je 0x26ad,103872,UNRESOLVED,24,False,False,False
+shape,shape_inline,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_do,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,25,False,False,False
+shape,shape_break,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,26,True,False,False
+shape,shape_goto,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,25,False,False,False
+shape,shape_null,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,shape_cond,same,"mov eax, dword ptr [ebp - 0x70]",cmp only,je 0x26b0,103888,UNRESOLVED,24,False,False,False
+shape,shape_arms,same,"mov eax, dword ptr [ebp - 0x70]",cmp only,je 0x26af,103880,UNRESOLVED,23,False,False,False
+shape,shape_opp,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,repeat,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,multi_repeat,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,26,True,False,False
+shape,assert_noheader,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,assert_control,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103872,UNRESOLVED,24,False,False,False
+shape,inverse,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,do_value,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+shape,single_multiline,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_macro,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_both,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_scopes,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_printscope,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_assert,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103864,UNRESOLVED,26,True,False,False
+span,span_empty,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_discard,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_test,same,"mov eax, dword ptr [ebp - 0x70]",cmp only,je 0x26ad,103872,UNRESOLVED,24,False,False,False
+span,span_bodyonly,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_loop,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True
+span,span_inv,same,"mov eax, dword ptr [ebp - 0x70]",same,"mov eax, dword ptr [ebp - 0x70]",103868,STRICT,26,True,True,True

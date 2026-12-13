@@ -1,0 +1,6705 @@
+{
+  "shape_brace": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n{\n    (void)0;\n}"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "7f9646d98b08508641563fdaabe5a0beff152e66e91fbaf24efc52abb4db4338",
+      "preprocessed_sha256": "1d29cdb389e9e6d1f1baf2037dec80920aafa21d7581eb9210cfb5f1f4b06749"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_print": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n{\n    DPRINTF(ival);\n}"
+    ],
+    "prefix": "#define NDEBUG\n#ifdef NDEBUG\n#define DPRINTF(x)\n#endif\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "92ca1f47fdb3c4d6742b152f5123ffa1e04256925091d772c31ee7b74f3e2059",
+      "preprocessed_sha256": "61025ee943f10ee88b1376918ae3276b1dc6574b909f17e21e49c7a24798d1d9"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_assert": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n{\n    assert(0);\n}"
+    ],
+    "prefix": "#define NDEBUG\n#include <assert.h>\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "0fec5919212e8a544869922e4706d2779bd92759a8df3c5c700e049ab420901f",
+      "preprocessed_sha256": "bd15d8e9d592d2cb3fd80e226a3597fad5e19aaa0f5f6f09b28ad3c99f331f4e"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103864,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103864,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103864 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_loop": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n{\n    DPRINTF(ival);\n}"
+    ],
+    "prefix": "#define DPRINTF(x) do { } while (0)\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "15ef83b491d2f7361e295a5ad18cc4636e6d12935a7e5538113f943516129b72",
+      "preprocessed_sha256": "fe4b5a1586e8b8f955c260ab96ab4e97cbfb625eb014c4cfe83a861fd80fdb92"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103864,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103864,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103864 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 932,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 932 != 928"
+        ]
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_empty": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival) {}\n\n\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "a17317b92f22e9ecbba98a86c92bf5f7a24e4aa8f7a0be56225916103b00e730",
+      "preprocessed_sha256": "1958aab34ea2155a20ff4385486abae53b0db1911fe5604fb6d53227f67d76a9"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_discard": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "ival != 0;\n\n\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "72bc33468948e6c41e92aa52f2ed0b7cc2b7ff8a53747f69a4999fb9d6ede0ca",
+      "preprocessed_sha256": "65d299758d38a91c78affbfc5083fdbf72def247635ba3b3907b6a987e417f3a"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_scope": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival) {}\n{\n    {\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "e6dc5117d311be55cfb614c601a79e28392dc56ecf3220095cb732eef12f04ee",
+      "preprocessed_sha256": "46b95881d1b4dc1a569f465ea3687c49d91873beaeb8aa02e6a4d53f0e6a9a8f"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_guard": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n{\n    {\n        (void)0;"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "75d86026baf70c829b78cea6df5cbcc30cc866f8ddb2d13681c403bb10c05f7e",
+      "preprocessed_sha256": "95effe40eba67d65c9069980628e4a5e2fea654b963e1a64361663cffb61986e"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "7409",
+            "je 0x26ad"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ]
+        ]
+      }
+    },
+    "size": 103872,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103872,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103872 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_inline": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival) DPRINTF(ival);\n\n\n"
+    ],
+    "prefix": "#define NDEBUG\n#ifdef NDEBUG\n#define DPRINTF(x)\n#endif\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "c2bea5c718b3a85d11e79dd2189ceb396845bb3347a16957417d7256c565a5c2",
+      "preprocessed_sha256": "db4fe142882eb77f81afbfa1252a1e6da75e2b2ea4f50b6866ce0016e252d43d"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_do": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "while (ival) break;\n\n\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "5d52c4d66ea3dd2e6016119e6e3acedde2ebfb7f669fc675a7b296136a8e0de1",
+      "preprocessed_sha256": "ec3633b5905ba020326688c2b5c2de7cf84813fdd7e00b13e4079c440cfe4be2"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 932,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 932 != 928"
+        ]
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_break": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "do {\n    if (ival)\n        break;\n} while (0);"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "133fd6ef81ba1eb287c74a170b54f7e630de9a0a56a81a678efdbe60578a1741",
+      "preprocessed_sha256": "de3c3497a887c14f9fecb85055a1f9cbc27ad20c03ae35c3cb7a37dc379ca440"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103864,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103864,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103864 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_goto": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n    goto resume_speed;\n\nresume_speed:"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "b0ff6ddcebea659c015a398b8efda7e7ad7b5f6631007b6a4a8057b3b27d724d",
+      "preprocessed_sha256": "57e31c242ff8ae36d0b03754c4ad55fb82eb5d3c093a506756dbefcd5aa60412"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103864,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103864,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103864 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 932,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 932 != 928"
+        ]
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_null": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival);\n\n\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "0d91afe36467554fe4a7d96f0db7ecf938392363683501b97e323a88eef2c6d7",
+      "preprocessed_sha256": "a561f2db1f4647ca297291b00aa8ed3dc0717817b9d4c0f0c7b22689bdc2d110"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_cond": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "ival ? (void)0 : (void)0;\n\n\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "ae552f0cbd0ffa197f1f3d8cd025def9b7d23a3d1f54f1e968df786f2dcce877",
+      "preprocessed_sha256": "6751eb22d337e5970dfb3045970031f99cecce562129a27642859abd6610248a"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "740c",
+            "je 0x26b0"
+          ],
+          [
+            "c785c0fdffff00000000",
+            "mov dword ptr [ebp - 0x240], 0"
+          ],
+          [
+            "eb0a",
+            "jmp 0x26ba"
+          ],
+          [
+            "c785c0fdffff00000000",
+            "mov dword ptr [ebp - 0x240], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      }
+    },
+    "size": 103888,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103888,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103888 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_arms": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival) {\n    ydiff = alien->speed;\n} else {\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "30751c4e8c26d00a048001c9c9ee12841e07dc8540486a9ecd06b2239eb62149",
+      "preprocessed_sha256": "d9e1f5c1550eae7ea4635e8addfe95ecbbcaa3c4d1cc1c18d28f3ae62621edbd"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "740b",
+            "je 0x26af"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "eb09",
+            "jmp 0x26b8"
+          ]
+        ]
+      }
+    },
+    "size": 103880,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103880,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103880 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 932,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 932 != 928"
+        ]
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "shape_opp": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (!ival) {}\n\n\n"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "c85790a6334edcc350d307009b8591e2fc43f43dcfbaa80096854abd7a01f68e",
+      "preprocessed_sha256": "b0e7d6aae4f1a1f8fc8177624350ad277e41b89a3c65dc7fdca4cc708a87f539"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "repeat": {
+    "replacements": [
+      "if (operand < 0) {} /* dead test kept by the unoptimised build (D25) */",
+      "if (ival) {} /* dead test, also on Mac PPC (D25) */"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+      "preprocessed_sha256": "3f50438b57a4b3ee9ae9f8f3315c1fada7030977eb84698a43893213144c3f9e"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "multi_repeat": {
+    "replacements": [
+      "if (operand < 0)\n{\n    DPRINTF(operand < 0);\n}",
+      "if (ival)\n{\n    DPRINTF(ival);\n}"
+    ],
+    "prefix": "#define NDEBUG\n#ifdef NDEBUG\n#define DPRINTF(x)\n#endif\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "cf4988e9bd4180893493c018bf57a560f690297d17b67967d4c71baf80945af7",
+      "preprocessed_sha256": "5367d1997f36694478209a40630685df12901f8494b3147264e13715b60d2b71"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103864,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103864,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103864 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "assert_noheader": {
+    "replacements": [
+      "if (operand < 0) assert(0);",
+      "if (ival) assert(0);"
+    ],
+    "prefix": "#define NDEBUG\n#ifdef NDEBUG\n#define assert(c) ((void)0)\n#endif\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "79178c0262a7195f7910992dc27f7a90b29548007c7910ddd9d59f1b20a557cb",
+      "preprocessed_sha256": "ec299740ecd45a4d42a53001b5c13824468fa1286997fbefd9793e7ca749c0b3"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "assert_control": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival) {}"
+    ],
+    "prefix": "#define NDEBUG\n#include <assert.h>\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "1c45512b8afd1d88479d20b35fe6d53b0fa17b48b58aedc1cf4a08e470db83c7",
+      "preprocessed_sha256": "3bceb11e471da2d67de4d090bb32c5be4a66ae4cbb4535ccc8c26ca1b564cd20"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103872,
+    "status": "DIFF",
+    "missing": 0,
+    "resolved": 0,
+    "data_ok": false,
+    "peer_ok": false,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "RELOC_NORMALIZED",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103872,
+        "status": "DIFF",
+        "problems": [
+          "independent DIFF in data-site peer",
+          "extent 103872 != 103868",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch",
+          "invalid embedded switch"
+        ]
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "inverse": {
+    "replacements": [
+      "if (operand >= 0) {}",
+      "if (!ival) {}"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "0c096b45041b069652aede83ec6ee07a79cf2fc70dc34906cd54674a339a9cdb",
+      "preprocessed_sha256": "6894f2c0a0f2c3f4a6b287405fcdf73561700aac4fd24e3ceb3c031c28db97d2"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "do_value": {
+    "replacements": [
+      "if (operand < 0) { ((void)0); }",
+      "if (ival) { ((void)0); }"
+    ],
+    "prefix": "",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "3c312117584fc4b68de5952ce7308a65e7a18755edbe6819e1bf8eee48608add",
+      "preprocessed_sha256": "2f503a4b16ff5085fb0a931bc4e90a26222d11b502d7244b7fbaa2c766bcc8a0"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  },
+  "single_multiline": {
+    "replacements": [
+      "if (operand < 0) {}",
+      "if (ival)\n{\n    DPRINTF(ival);\n}"
+    ],
+    "prefix": "#define NDEBUG\n#ifdef NDEBUG\n#define DPRINTF(x)\n#endif\n",
+    "stamp": {
+      "profile": "base-d2",
+      "options": {
+        "install": "wc110",
+        "tool": "wcc386",
+        "flags": [
+          "-zq",
+          "-bt=nt",
+          "-mf",
+          "-5r",
+          "-s",
+          "-oaxt",
+          "-of+",
+          "-fpi",
+          "-d2"
+        ]
+      },
+      "source_sha256": "d25444f49352c425505a90cb7ea8a32bf8a6841b8a841980875a201838c9e576",
+      "preprocessed_sha256": "ac181b1720143fa5c3b7084b97f4cd671d469f51f4a6b57c90346f1ef4299ef4"
+    },
+    "sites": {
+      "56": {
+        "offset": "0x1709",
+        "oracle_cmp": "837de800",
+        "same_cmp": true,
+        "next": [
+          [
+            "837de800",
+            "cmp dword ptr [ebp - 0x18], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "817808e8fd0000",
+            "cmp dword ptr [eax + 8], 0xfde8"
+          ],
+          [
+            "7d09",
+            "jge 0x1722"
+          ],
+          [
+            "8b45e8",
+            "mov eax, dword ptr [ebp - 0x18]"
+          ],
+          [
+            "8b5590",
+            "mov edx, dword ptr [ebp - 0x70]"
+          ]
+        ]
+      },
+      "186": {
+        "offset": "0x269b",
+        "oracle_cmp": "83bd78ffffff00",
+        "same_cmp": true,
+        "next": [
+          [
+            "83bd78ffffff00",
+            "cmp dword ptr [ebp - 0x88], 0"
+          ],
+          [
+            "8b4590",
+            "mov eax, dword ptr [ebp - 0x70]"
+          ],
+          [
+            "8b4034",
+            "mov eax, dword ptr [eax + 0x34]"
+          ],
+          [
+            "8945b4",
+            "mov dword ptr [ebp - 0x4c], eax"
+          ],
+          [
+            "d945b4",
+            "fld dword ptr [ebp - 0x4c]"
+          ],
+          [
+            "dc0da8000000",
+            "fmul qword ptr [0xa8]"
+          ]
+        ]
+      }
+    },
+    "size": 103868,
+    "status": "STRICT",
+    "missing": 0,
+    "resolved": 1678,
+    "data_ok": true,
+    "peer_ok": true,
+    "rows": [
+      {
+        "name": "gosub_error_",
+        "va": 4457216,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order_",
+        "va": 4457348,
+        "size": 588,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "give_order2_",
+        "va": 4457936,
+        "size": 884,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_var_ptr_",
+        "va": 4458820,
+        "size": 240,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "get_flag_ptr_",
+        "va": 4459060,
+        "size": 168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_find_localban_",
+        "va": 4459228,
+        "size": 172,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "anim_resolve_",
+        "va": 4459400,
+        "size": 64,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "tcmd_alien_",
+        "va": 4459464,
+        "size": 103868,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "alien_cyl_bsp_coll_",
+        "va": 4563332,
+        "size": 88,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_fix_",
+        "va": 4563420,
+        "size": 600,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "move_home_stuck_fix_",
+        "va": 4564020,
+        "size": 928,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxy_",
+        "va": 4564948,
+        "size": 1696,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "homeinxyz_",
+        "va": 4566644,
+        "size": 2132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "toper_alien_",
+        "va": 4568776,
+        "size": 3536,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOffNoBlood_",
+        "va": 4572312,
+        "size": 120,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "ALIEN_BlowPartOff_",
+        "va": 4572432,
+        "size": 1168,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "run_state_",
+        "va": 4573600,
+        "size": 232,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_named_enemy_",
+        "va": 4573832,
+        "size": 124,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_max_id_",
+        "va": 4573956,
+        "size": 132,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "find_door_alien_",
+        "va": 4574088,
+        "size": 288,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_blit_alien_",
+        "va": 4574376,
+        "size": 324,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "gen_alien_",
+        "va": 4574700,
+        "size": 372,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "Alien_CheckTouchDamage_",
+        "va": 4575072,
+        "size": 480,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "special_130_",
+        "va": 4575552,
+        "size": 1108,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "edge_intersection_parameter_",
+        "va": 4576660,
+        "size": 320,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "solve_quadratic_",
+        "va": 4576980,
+        "size": 156,
+        "status": "STRICT",
+        "problems": []
+      },
+      {
+        "name": "GenerateBLUPos_",
+        "va": 4577136,
+        "size": 135,
+        "status": "STRICT",
+        "problems": []
+      }
+    ]
+  }
+}

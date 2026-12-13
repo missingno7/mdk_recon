@@ -1,0 +1,5062 @@
+{
+ "src": {
+  "files": 76,
+  "counts": {
+   "other": 9
+  },
+  "third_party_counts": {},
+  "third_party_macros": [],
+  "hits": [
+   {
+    "path": "src/include/config.h",
+    "line": 5,
+    "kind": "other",
+    "text": "extern int hduse, debug_enabled;",
+    "macro": null
+   },
+   {
+    "path": "src/include/keys.h",
+    "line": 28,
+    "kind": "other",
+    "text": "int dkey1, debug_key1, gkey1, jkey1, aposkey1, nokey1, pause_key, qkey;",
+    "macro": null
+   },
+   {
+    "path": "src/include/mdk.h",
+    "line": 7,
+    "kind": "other",
+    "text": "void debug_error(const char *);",
+    "macro": null
+   },
+   {
+    "path": "src/include/menu.h",
+    "line": 28,
+    "kind": "other",
+    "text": "void showMessage(const char *);",
+    "macro": null
+   },
+   {
+    "path": "src/include/platform_input.h",
+    "line": 53,
+    "kind": "other",
+    "text": "extern int debug_window;",
+    "macro": null
+   },
+   {
+    "path": "src/include/tr_damp.h",
+    "line": 109,
+    "kind": "other",
+    "text": "void damp_debug_keys(void);",
+    "macro": null
+   },
+   {
+    "path": "src/include/tr_damp.h",
+    "line": 149,
+    "kind": "other",
+    "text": "extern int sky_mode, forcepcorrect, debug_display;",
+    "macro": null
+   },
+   {
+    "path": "src/include/tr_damp.h",
+    "line": 200,
+    "kind": "other",
+    "text": "int BULLET_TraceTarget(Point3D *, Point3D *, float, Point3D *, alien_data **,",
+    "macro": null
+   },
+   {
+    "path": "src/movie/mve_internal.h",
+    "line": 54,
+    "kind": "other",
+    "text": "unsigned vRetrace, unsigned doubleScan, unsigned scanLines, unsigned vBlank,",
+    "macro": null
+   }
+  ],
+  "op_examples": []
+ },
+ "mdk-godot": {
+  "files": 129,
+  "counts": {
+   "other": 37
+  },
+  "third_party_counts": {},
+  "third_party_macros": [],
+  "hits": [
+   {
+    "path": "refs/external/mdk-godot/docs/script_opcodes.md",
+    "line": 22,
+    "kind": "other",
+    "text": "| 13 | `if_cheat_key` | action: *complex* | branch | Condition: global 0x57eac0 != 0 (a key/input flag, bit 0x40000000 of 0x491018) and 0x5742b8 != 0 (cheat/debug mode, toggled by typing \"ityflvbg\"). When true, 0x57eac0 ",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/docs/script_opcodes.md",
+    "line": 38,
+    "kind": "other",
+    "text": "| 29 | `spawn_chain` | u8 count, pstr model, off32 script | next | Finds model in the model table 0x520a84 (80 x 0x88 bytes; not found: debug log \"CreateChain %s not found\"), then creates count objects in the arena at th",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/docs/script_opcodes.md",
+    "line": 85,
+    "kind": "other",
+    "text": "| 77 | `debug_msg` | u8 nonfatal, pstr text | next | Debug print: sprintf \"%s:%d (%d,%d,%d,%d) \\\"%s\\\"\" (name, id, x, y, z, yaw, text) into 0x4d1a50 (the debug text line drawn on screen in debug mode); when nonfatal == 0 ",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/docs/script_opcodes.md",
+    "line": 97,
+    "kind": "other",
+    "text": "| 89 | `play_sound` | u8 flags, position: *complex*, pstr sound | next | Plays a sound found by name (debug log \"%s #%d sfx not found: %s\"). flags&0x80 (2D): flags&3 = 0 play, 1 restart, 2 play if not playing, 3 nothing.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/docs/script_opcodes.md",
+    "line": 259,
+    "kind": "other",
+    "text": "| 252 | `gosub` | repeat(u8 \u00c3\u0097 [off32 target]) | gosub | Gosub to one of N targets chosen at random: pushes (pc after the operands, obj+0x108) on the 4-deep stack obj+0x24c/obj+0x25c, depth obj+0x248++, then obj+0x108 = ",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/docs/script_opcodes.md",
+    "line": 260,
+    "kind": "other",
+    "text": "| 253 | `return` | \u00e2\u0080\u0094 | return | Return from gosub: depth--, pc = obj+0x24c[depth], obj+0x108 = obj+0x25c[depth]. Underflow (depth 0): debug log, obj+0x108 = 0, return. |",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/free_camera.gd",
+    "line": 1,
+    "kind": "other",
+    "text": "## A free-flying debug camera: WASD to move, Q/E down/up, mouse to look (click to capture), Shift to go faster.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/game_state.gd",
+    "line": 35,
+    "kind": "other",
+    "text": "var debug_keys := false",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/main.gd",
+    "line": 61,
+    "kind": "other",
+    "text": "## Cheats typed in a level (0x42c5f0): gore on or off, and the main menu's debug keys.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/main.gd",
+    "line": 63,
+    "kind": "other",
+    "text": "const DEBUG_CHEAT := \"SEETHEWHOLEGAME\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/main.gd",
+    "line": 386,
+    "kind": "other",
+    "text": "## the main menu's debug keys (`0x5742bc`).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/main.gd",
+    "line": 390,
+    "kind": "other",
+    "text": "_typed = (_typed + OS.get_keycode_string(keycode)).right(DEBUG_CHEAT.length())",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/main.gd",
+    "line": 396,
+    "kind": "other",
+    "text": "elif _typed.ends_with(DEBUG_CHEAT):",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/main.gd",
+    "line": 398,
+    "kind": "other",
+    "text": "GameState.debug_keys = not GameState.debug_keys",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 23,
+    "kind": "other",
+    "text": "const DEBUG_FIRST_LEVEL := KEY_3",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 24,
+    "kind": "other",
+    "text": "const DEBUG_LAST_LEVEL := KEY_8",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 25,
+    "kind": "other",
+    "text": "const DEBUG_FALL_INDEX := 4",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 26,
+    "kind": "other",
+    "text": "const DEBUG_STREAM_INDEX := 0",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 27,
+    "kind": "other",
+    "text": "const DEBUG_STATS_MAX := 100",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 158,
+    "kind": "other",
+    "text": "if _page == Page.MAIN and GameState.debug_keys and _debug_key(event.keycode):",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 171,
+    "kind": "other",
+    "text": "## The debug keys of `SEETHEWHOLEGAME` (0x426574, 0x410018, 0x433b50, 0x431b00). Returns whether",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 173,
+    "kind": "other",
+    "text": "func _debug_key(keycode: Key) -> bool:",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 174,
+    "kind": "other",
+    "text": "if keycode >= DEBUG_FIRST_LEVEL and keycode <= DEBUG_LAST_LEVEL:",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 180,
+    "kind": "other",
+    "text": "GameState.level = GameState.ORDER[DEBUG_FALL_INDEX]",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 183,
+    "kind": "other",
+    "text": "GameState.level = GameState.ORDER[DEBUG_STREAM_INDEX]",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/menu/main_menu.gd",
+    "line": 187,
+    "kind": "other",
+    "text": "GameState.stats[key] = randi() % DEBUG_STATS_MAX",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/scripts/script_vm.gd",
+    "line": 18,
+    "kind": "other",
+    "text": "## Opcodes seen that aren't implemented (opcode to count), for debugging.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/scripts/script_vm.gd",
+    "line": 48,
+    "kind": "other",
+    "text": "# Unknown opcode: the script stops (the original only writes to its debug log).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/game/scripts/script_vm.gd",
+    "line": 1102,
+    "kind": "other",
+    "text": "77:  # debug_msg",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/mdk/script/script_opcodes.gd",
+    "line": 82,
+    "kind": "other",
+    "text": "77: \"debug_msg\",",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/platform_carry_test.gd",
+    "line": 14,
+    "kind": "other",
+    "text": "const TRACE_SECONDS := 4",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/platform_carry_test.gd",
+    "line": 46,
+    "kind": "other",
+    "text": "for i in TRACE_SECONDS * SECOND:",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/ride_sync_test.gd",
+    "line": 23,
+    "kind": "other",
+    "text": "const TRACE_SECONDS := 4",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/ride_sync_test.gd",
+    "line": 53,
+    "kind": "other",
+    "text": "await _trace(walker)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/ride_sync_test.gd",
+    "line": 77,
+    "kind": "other",
+    "text": "await _trace(xe)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/ride_sync_test.gd",
+    "line": 84,
+    "kind": "other",
+    "text": "func _trace(ride: Node) -> void:",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-godot/tests/ride_sync_test.gd",
+    "line": 87,
+    "kind": "other",
+    "text": "for i in TRACE_SECONDS * SECOND:",
+    "macro": null
+   }
+  ],
+  "op_examples": [
+   [
+    "refs/external/mdk-godot/docs/script_opcodes.md",
+    64,
+    "| 56 | `add_health` | s16 delta | next, or yield when health drops to 0 | If health obj+8 < 65000: obj+8 += delta. If obj+8 <= 0: obj+8 = 0, 0x43d6d4 kills the object, return. |"
+   ],
+   [
+    "refs/external/mdk-godot/docs/script_opcodes.md",
+    193,
+    "| 186 | `anim_fps_from_speed` | u8 unused, f32 stride | next | obj+0xe0 = obj+0x34 (current speed) * 30 / stride (the u8 is read and ignored). |"
+   ],
+   [
+    "refs/external/mdk-godot/game/scripts/script_vm.gd",
+    290,
+    "56:  # add_health"
+   ],
+   [
+    "refs/external/mdk-godot/game/scripts/script_vm.gd",
+    880,
+    "186:  # anim_fps_from_speed: the animation keeps up with the walking speed"
+   ],
+   [
+    "refs/external/mdk-godot/mdk/script/script_opcodes.gd",
+    61,
+    "56: \"add_health\","
+   ],
+   [
+    "refs/external/mdk-godot/mdk/script/script_opcodes.gd",
+    190,
+    "186: \"anim_fps_from_speed\","
+   ]
+  ]
+ },
+ "mdk-recomp": {
+  "files": 3,
+  "counts": {},
+  "third_party_counts": {},
+  "third_party_macros": [],
+  "hits": [],
+  "op_examples": []
+ },
+ "mdk-sdl": {
+  "files": 1979,
+  "counts": {
+   "other": 5707,
+   "guard": 538,
+   "macro": 642
+  },
+  "third_party_counts": {
+   "other": 5504,
+   "guard": 537,
+   "macro": 642
+  },
+  "third_party_macros": [
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    303,
+    "DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    460,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    463,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    467,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    470,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    472,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    475,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    480,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    482,
+    "DOCTEST_BREAK_INTO_DEBUGGER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    1736,
+    "DOCTEST_ASSERT_OUT_OF_TESTS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    1753,
+    "DOCTEST_ASSERT_IN_TESTS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2136,
+    "DOCTEST_ASSERT_LOG_REACT_RETURN"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2383,
+    "DOCTEST_ASSERT_IMPLEMENT_2"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2394,
+    "DOCTEST_ASSERT_IMPLEMENT_1"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2399,
+    "DOCTEST_BINARY_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2409,
+    "DOCTEST_UNARY_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2420,
+    "DOCTEST_ASSERT_IMPLEMENT_2"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2422,
+    "DOCTEST_ASSERT_IMPLEMENT_1"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2429,
+    "DOCTEST_BINARY_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2433,
+    "DOCTEST_UNARY_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2483,
+    "DOCTEST_ASSERT_THROWS_AS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2501,
+    "DOCTEST_ASSERT_THROWS_WITH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2515,
+    "DOCTEST_ASSERT_NOTHROW"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    2962,
+    "WARN"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    3833,
+    "DOCTEST_GENERATE_ASSERT_TYPE_CASE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    3834,
+    "DOCTEST_GENERATE_ASSERT_TYPE_CASES"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    4866,
+    "DOCTEST_OUTPUT_DEBUG_STRING"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    4869,
+    "DOCTEST_OUTPUT_DEBUG_STRING"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/doctest/doctest.h",
+    6421,
+    "DOCTEST_DEBUG_OUTPUT_REPORTER_OVERRIDE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/libdeflate/common_defs.h",
+    311,
+    "STATIC_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/libdeflate/lib/lib_common.h",
+    85,
+    "LIBDEFLATE_ENABLE_ASSERTIONS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/libdeflate/lib/lib_common.h",
+    96,
+    "ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/libdeflate/lib/lib_common.h",
+    99,
+    "ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/miniz/miniz.h",
+    582,
+    "MZ_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/nlohmann/json.hpp",
+    2184,
+    "JSON_HEDLEY_STATIC_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/nlohmann/json.hpp",
+    2189,
+    "JSON_HEDLEY_STATIC_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/nlohmann/json.hpp",
+    2191,
+    "JSON_HEDLEY_STATIC_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/nlohmann/json.hpp",
+    2552,
+    "JSON_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    65,
+    "SDL_assert_h_"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    94,
+    "SDL_ASSERT_LEVEL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    98,
+    "SDL_ASSERT_LEVEL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    101,
+    "SDL_ASSERT_LEVEL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    103,
+    "SDL_ASSERT_LEVEL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    220,
+    "SDL_ASSERT_FILE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    223,
+    "SDL_ASSERT_FILE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    298,
+    "SDL_disabled_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    373,
+    "SDL_AssertBreakpoint"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    378,
+    "SDL_AssertBreakpoint"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    380,
+    "SDL_AssertBreakpoint"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    405,
+    "SDL_enabled_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    451,
+    "SDL_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    484,
+    "SDL_assert_release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    513,
+    "SDL_assert_paranoid"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    517,
+    "SDL_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    518,
+    "SDL_assert_release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    519,
+    "SDL_assert_paranoid"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    521,
+    "SDL_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    522,
+    "SDL_assert_release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    523,
+    "SDL_assert_paranoid"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    525,
+    "SDL_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    526,
+    "SDL_assert_release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    527,
+    "SDL_assert_paranoid"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    529,
+    "SDL_assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    530,
+    "SDL_assert_release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    531,
+    "SDL_assert_paranoid"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_assert.h",
+    557,
+    "SDL_assert_always"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    813,
+    "EGL_CONTEXT_OPENGL_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    955,
+    "EGL_CONTEXT_OPENGL_DEBUG_BIT_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    969,
+    "EGL_KHR_debug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    980,
+    "EGL_DEBUG_MSG_CRITICAL_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    981,
+    "EGL_DEBUG_MSG_ERROR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    982,
+    "EGL_DEBUG_MSG_WARN_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    983,
+    "EGL_DEBUG_MSG_INFO_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_egl.h",
+    984,
+    "EGL_DEBUG_CALLBACK_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_gpu.h",
+    2364,
+    "SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_hints.h",
+    3342,
+    "SDL_HINT_RENDER_DIRECT3D11_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_hints.h",
+    3374,
+    "SDL_HINT_RENDER_VULKAN_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_hints.h",
+    3388,
+    "SDL_HINT_RENDER_GPU_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_hints.h",
+    4946,
+    "SDL_HINT_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_mutex.h",
+    237,
+    "SDL_ASSERT_CAPABILITY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_mutex.h",
+    247,
+    "SDL_ASSERT_SHARED_CAPABILITY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2499,
+    "GL_DEBUG_OUTPUT_SYNCHRONOUS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2500,
+    "GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2501,
+    "GL_DEBUG_CALLBACK_FUNCTION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2502,
+    "GL_DEBUG_CALLBACK_USER_PARAM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2503,
+    "GL_DEBUG_SOURCE_API"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2504,
+    "GL_DEBUG_SOURCE_WINDOW_SYSTEM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2505,
+    "GL_DEBUG_SOURCE_SHADER_COMPILER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2506,
+    "GL_DEBUG_SOURCE_THIRD_PARTY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2507,
+    "GL_DEBUG_SOURCE_APPLICATION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2508,
+    "GL_DEBUG_SOURCE_OTHER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2509,
+    "GL_DEBUG_TYPE_ERROR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2510,
+    "GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2511,
+    "GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2512,
+    "GL_DEBUG_TYPE_PORTABILITY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2513,
+    "GL_DEBUG_TYPE_PERFORMANCE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2514,
+    "GL_DEBUG_TYPE_OTHER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2515,
+    "GL_MAX_DEBUG_MESSAGE_LENGTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2516,
+    "GL_MAX_DEBUG_LOGGED_MESSAGES"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2517,
+    "GL_DEBUG_LOGGED_MESSAGES"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2518,
+    "GL_DEBUG_SEVERITY_HIGH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2519,
+    "GL_DEBUG_SEVERITY_MEDIUM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2520,
+    "GL_DEBUG_SEVERITY_LOW"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2521,
+    "GL_DEBUG_TYPE_MARKER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2522,
+    "GL_DEBUG_TYPE_PUSH_GROUP"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2523,
+    "GL_DEBUG_TYPE_POP_GROUP"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2524,
+    "GL_DEBUG_SEVERITY_NOTIFICATION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2525,
+    "GL_MAX_DEBUG_GROUP_STACK_DEPTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2526,
+    "GL_DEBUG_GROUP_STACK_DEPTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2534,
+    "GL_DEBUG_OUTPUT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    2535,
+    "GL_CONTEXT_FLAG_DEBUG_BIT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3339,
+    "GL_ARB_debug_output"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3341,
+    "GL_DEBUG_OUTPUT_SYNCHRONOUS_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3342,
+    "GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3343,
+    "GL_DEBUG_CALLBACK_FUNCTION_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3344,
+    "GL_DEBUG_CALLBACK_USER_PARAM_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3345,
+    "GL_DEBUG_SOURCE_API_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3346,
+    "GL_DEBUG_SOURCE_WINDOW_SYSTEM_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3347,
+    "GL_DEBUG_SOURCE_SHADER_COMPILER_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3348,
+    "GL_DEBUG_SOURCE_THIRD_PARTY_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3349,
+    "GL_DEBUG_SOURCE_APPLICATION_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3350,
+    "GL_DEBUG_SOURCE_OTHER_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3351,
+    "GL_DEBUG_TYPE_ERROR_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3352,
+    "GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3353,
+    "GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3354,
+    "GL_DEBUG_TYPE_PORTABILITY_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3355,
+    "GL_DEBUG_TYPE_PERFORMANCE_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3356,
+    "GL_DEBUG_TYPE_OTHER_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3357,
+    "GL_MAX_DEBUG_MESSAGE_LENGTH_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3358,
+    "GL_MAX_DEBUG_LOGGED_MESSAGES_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3359,
+    "GL_DEBUG_LOGGED_MESSAGES_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3360,
+    "GL_DEBUG_SEVERITY_HIGH_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3361,
+    "GL_DEBUG_SEVERITY_MEDIUM_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    3362,
+    "GL_DEBUG_SEVERITY_LOW_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5270,
+    "GL_KHR_debug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5696,
+    "GL_AMD_debug_output"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5698,
+    "GL_MAX_DEBUG_MESSAGE_LENGTH_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5699,
+    "GL_MAX_DEBUG_LOGGED_MESSAGES_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5700,
+    "GL_DEBUG_LOGGED_MESSAGES_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5701,
+    "GL_DEBUG_SEVERITY_HIGH_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5702,
+    "GL_DEBUG_SEVERITY_MEDIUM_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5703,
+    "GL_DEBUG_SEVERITY_LOW_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5704,
+    "GL_DEBUG_CATEGORY_API_ERROR_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5705,
+    "GL_DEBUG_CATEGORY_WINDOW_SYSTEM_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5706,
+    "GL_DEBUG_CATEGORY_DEPRECATION_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5707,
+    "GL_DEBUG_CATEGORY_UNDEFINED_BEHAVIOR_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5708,
+    "GL_DEBUG_CATEGORY_PERFORMANCE_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5709,
+    "GL_DEBUG_CATEGORY_SHADER_COMPILER_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5710,
+    "GL_DEBUG_CATEGORY_APPLICATION_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    5711,
+    "GL_DEBUG_CATEGORY_OTHER_AMD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    7057,
+    "GL_EXT_debug_label"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengl_glext.h",
+    7073,
+    "GL_EXT_debug_marker"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    69,
+    "GL_KHR_debug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    72,
+    "GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    73,
+    "GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    74,
+    "GL_DEBUG_CALLBACK_FUNCTION_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    75,
+    "GL_DEBUG_CALLBACK_USER_PARAM_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    76,
+    "GL_DEBUG_SOURCE_API_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    77,
+    "GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    78,
+    "GL_DEBUG_SOURCE_SHADER_COMPILER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    79,
+    "GL_DEBUG_SOURCE_THIRD_PARTY_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    80,
+    "GL_DEBUG_SOURCE_APPLICATION_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    81,
+    "GL_DEBUG_SOURCE_OTHER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    82,
+    "GL_DEBUG_TYPE_ERROR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    83,
+    "GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    84,
+    "GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    85,
+    "GL_DEBUG_TYPE_PORTABILITY_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    86,
+    "GL_DEBUG_TYPE_PERFORMANCE_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    87,
+    "GL_DEBUG_TYPE_OTHER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    88,
+    "GL_DEBUG_TYPE_MARKER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    89,
+    "GL_DEBUG_TYPE_PUSH_GROUP_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    90,
+    "GL_DEBUG_TYPE_POP_GROUP_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    91,
+    "GL_DEBUG_SEVERITY_NOTIFICATION_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    92,
+    "GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    93,
+    "GL_DEBUG_GROUP_STACK_DEPTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    102,
+    "GL_MAX_DEBUG_MESSAGE_LENGTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    103,
+    "GL_MAX_DEBUG_LOGGED_MESSAGES_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    104,
+    "GL_DEBUG_LOGGED_MESSAGES_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    105,
+    "GL_DEBUG_SEVERITY_HIGH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    106,
+    "GL_DEBUG_SEVERITY_MEDIUM_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    107,
+    "GL_DEBUG_SEVERITY_LOW_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    108,
+    "GL_DEBUG_OUTPUT_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    109,
+    "GL_CONTEXT_FLAG_DEBUG_BIT_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    1245,
+    "GL_EXT_debug_label"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_opengles2_gl2ext.h",
+    1262,
+    "GL_EXT_debug_marker"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_render.h",
+    2814,
+    "SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_stdinc.h",
+    223,
+    "SDL_COMPILE_TIME_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_stdinc.h",
+    227,
+    "SDL_COMPILE_TIME_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_stdinc.h",
+    230,
+    "SDL_COMPILE_TIME_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_stdinc.h",
+    232,
+    "SDL_COMPILE_TIME_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_stdinc.h",
+    238,
+    "SDL_COMPILE_TIME_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_test.h",
+    55,
+    "SDLTEST_MAX_LOGMESSAGE_LENGTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_test_assert.h",
+    35,
+    "SDL_test_assert_h_"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_test_assert.h",
+    46,
+    "ASSERT_FAIL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_test_assert.h",
+    49,
+    "ASSERT_PASS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_test_harness.h",
+    59,
+    "TEST_RESULT_NO_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/include/SDL3/SDL_video.h",
+    556,
+    "SDL_GL_CONTEXT_DEBUG_FLAG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/alsa/SDL_alsa_audio.c",
+    36,
+    "SDL_ALSA_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/alsa/SDL_alsa_audio.c",
+    44,
+    "LOGDEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/alsa/SDL_alsa_audio.c",
+    46,
+    "LOGDEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/coreaudio/SDL_coreaudio.m",
+    29,
+    "DEBUG_COREAUDIO"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/SDL_sysaudio.h",
+    27,
+    "DEBUG_AUDIOSTREAM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/SDL_sysaudio.h",
+    28,
+    "DEBUG_AUDIO_CONVERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/SDL_sysaudio.h",
+    31,
+    "LOG_DEBUG_AUDIO_CONVERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/SDL_sysaudio.h",
+    33,
+    "LOG_DEBUG_AUDIO_CONVERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/SDL_wave.c",
+    139,
+    "SDL_WAVE_DEBUG_CHANNELCFG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/audio/SDL_wave.c",
+    143,
+    "SDL_WAVE_DEBUG_CHANNELSTR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/camera/SDL_syscamera.h",
+    28,
+    "DEBUG_CAMERA"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    240,
+    "SDL_GetAssertionHandler"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    241,
+    "SDL_GetAssertionReport"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    293,
+    "SDL_GetDefaultAssertionHandler"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    621,
+    "SDL_InsertGPUDebugLabel"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    653,
+    "SDL_LogDebug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    654,
+    "SDL_LogError"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    656,
+    "SDL_LogMessage"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    657,
+    "SDL_LogMessageV"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    658,
+    "SDL_LogTrace"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    703,
+    "SDL_PopGPUDebugGroup"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    709,
+    "SDL_PushGPUDebugGroup"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    778,
+    "SDL_ReportAssertion"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    780,
+    "SDL_ResetAssertionReport"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    808,
+    "SDL_SetAssertionHandler"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    929,
+    "SDL_ShowMessageBox"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    1209,
+    "SDL_RenderDebugText"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/dynapi/SDL_dynapi_overrides.h",
+    1235,
+    "SDL_RenderDebugTextFormat"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/events/SDL_keyboard.c",
+    30,
+    "DEBUG_KEYBOARD"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/gpu/d3d12/SDL_gpu_d3d12.c",
+    106,
+    "DXGIDEBUG_DLL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/gpu/d3d12/SDL_gpu_d3d12.c",
+    110,
+    "DXGIDEBUG_DLL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/gpu/d3d12/SDL_gpu_d3d12.c",
+    114,
+    "DXGIDEBUG_DLL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/gpu/d3d12/SDL_gpu_d3d12.c",
+    120,
+    "DXGI_GET_DEBUG_INTERFACE_FUNC"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/gpu/d3d12/SDL_gpu_d3d12.c",
+    121,
+    "D3D12_GET_DEBUG_INTERFACE_FUNC"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/gpu/xr/SDL_openxrdyn.c",
+    56,
+    "DEBUG_DYNAMIC_OPENXR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/hidapi/libusb/hid.c",
+    65,
+    "LOG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/hidapi/libusb/hid.c",
+    67,
+    "LOG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_8bitdo.c",
+    33,
+    "DEBUG_8BITDO_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_flydigi.c",
+    34,
+    "DEBUG_FLYDIGI_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_gamecube.c",
+    36,
+    "DEBUG_GAMECUBE_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_gamesir.c",
+    33,
+    "DEBUG_GAMESIR_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_gip.c",
+    38,
+    "DEBUG_XBOX_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_gip.c",
+    65,
+    "GIP_CMD_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_gip.c",
+    164,
+    "GIP_FAULT_ASSERTION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_ps4.c",
+    37,
+    "DEBUG_PS4_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_ps4.c",
+    42,
+    "DEBUG_PS4_CALIBRATION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_ps5.c",
+    34,
+    "DEBUG_PS5_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_ps5.c",
+    39,
+    "DEBUG_PS5_CALIBRATION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_shield.c",
+    33,
+    "DEBUG_SHIELD_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_sinput.c",
+    41,
+    "DEBUG_SINPUT_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_sinput.c",
+    45,
+    "DEBUG_SINPUT_INIT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_steam.c",
+    33,
+    "DEBUG_STEAM_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_steam.c",
+    170,
+    "DPRINTF"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_steam.c",
+    173,
+    "DPRINTF"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_steam_triton.c",
+    32,
+    "DEBUG_STEAM_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_switch.c",
+    38,
+    "DEBUG_SWITCH_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_switch2.c",
+    41,
+    "DEBUG_SWITCH2_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_xboxone.c",
+    38,
+    "DEBUG_XBOX_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/hidapi/SDL_hidapi_zuiki.c",
+    39,
+    "DEBUG_ZUIKI_PROTOCOL"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/linux/SDL_sysjoystick.c",
+    140,
+    "DEBUG_INPUT_EVENTS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/linux/SDL_sysjoystick.c",
+    144,
+    "DEBUG_GAMEPAD_MAPPING"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/joystick/windows/SDL_rawinputjoystick.c",
+    79,
+    "DEBUG_RAWINPUT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/render/direct3d/SDL_render_d3d.c",
+    32,
+    "D3D_DEBUG_INFO"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/render/SDL_render.c",
+    4931,
+    "DEBUG_SW_RENDER_GEOMETRY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/render/SDL_render.c",
+    5945,
+    "SDL_DEBUG_FONT_GLYPHS_PER_ROW"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/render/SDL_render_debug_font.h",
+    23,
+    "SDL_render_debug_font_h_"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/render/SDL_render_debug_font.h",
+    40,
+    "SDL_DEBUG_FONT_NUM_GLYPHS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/SDL_assert.c",
+    41,
+    "SDL_MAX_ASSERT_MESSAGE_STACK"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/SDL_assert_c.h",
+    24,
+    "SDL_assert_c_h_"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/SDL_log.c",
+    46,
+    "SDL_MAX_LOG_MESSAGE_STACK"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/stdlib/SDL_malloc.c",
+    662,
+    "ABORT_ON_ASSERT_FAILURE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/stdlib/SDL_malloc.c",
+    1492,
+    "assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/stdlib/SDL_malloc.c",
+    1498,
+    "assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/stdlib/SDL_malloc.c",
+    1500,
+    "DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/stdlib/SDL_qsort.c",
+    31,
+    "assert"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/test/SDL_test_memory.c",
+    45,
+    "CaptureStackBackTrace"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/thread/windows/SDL_systhread.c",
+    35,
+    "SDL_DEBUGGER_NAME_EXCEPTION_CODE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/cocoa/SDL_cocoakeyboard.m",
+    34,
+    "DEBUG_IME"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/cocoa/SDL_cocoakeyboard.m",
+    36,
+    "DEBUG_IME"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/cocoa/SDL_cocoamouse.m",
+    33,
+    "DEBUG_COCOAMOUSE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/cocoa/SDL_cocoawindow.m",
+    40,
+    "DEBUG_COCOAWINDOW"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12.h",
+    1172,
+    "D3D12_RAYTRACING_MAX_DECLARABLE_TRACE_RECURSION_DEPTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    56,
+    "__ID3D12Debug_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    63,
+    "__ID3D12Debug1_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    70,
+    "__ID3D12Debug2_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    77,
+    "__ID3D12Debug3_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    84,
+    "__ID3D12Debug4_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    91,
+    "__ID3D12Debug5_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    98,
+    "__ID3D12Debug6_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    105,
+    "__ID3D12DebugDevice1_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    112,
+    "__ID3D12DebugDevice_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    119,
+    "__ID3D12DebugDevice2_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    126,
+    "__ID3D12DebugCommandQueue_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    133,
+    "__ID3D12DebugCommandQueue1_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    140,
+    "__ID3D12DebugCommandList1_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    147,
+    "__ID3D12DebugCommandList_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    154,
+    "__ID3D12DebugCommandList2_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    161,
+    "__ID3D12DebugCommandList3_FWD_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    219,
+    "__ID3D12Debug_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    275,
+    "ID3D12Debug_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    278,
+    "ID3D12Debug_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    281,
+    "ID3D12Debug_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    285,
+    "ID3D12Debug_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    316,
+    "__ID3D12Debug1_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    388,
+    "ID3D12Debug1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    391,
+    "ID3D12Debug1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    394,
+    "ID3D12Debug1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    398,
+    "ID3D12Debug1_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    401,
+    "ID3D12Debug1_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    404,
+    "ID3D12Debug1_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    419,
+    "__ID3D12Debug2_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    477,
+    "ID3D12Debug2_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    480,
+    "ID3D12Debug2_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    483,
+    "ID3D12Debug2_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    487,
+    "ID3D12Debug2_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    502,
+    "__ID3D12Debug3_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    580,
+    "ID3D12Debug3_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    583,
+    "ID3D12Debug3_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    586,
+    "ID3D12Debug3_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    590,
+    "ID3D12Debug3_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    594,
+    "ID3D12Debug3_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    597,
+    "ID3D12Debug3_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    600,
+    "ID3D12Debug3_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    615,
+    "__ID3D12Debug4_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    690,
+    "ID3D12Debug4_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    693,
+    "ID3D12Debug4_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    696,
+    "ID3D12Debug4_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    700,
+    "ID3D12Debug4_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    704,
+    "ID3D12Debug4_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    707,
+    "ID3D12Debug4_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    710,
+    "ID3D12Debug4_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    714,
+    "ID3D12Debug4_DisableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    729,
+    "__ID3D12Debug5_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    810,
+    "ID3D12Debug5_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    813,
+    "ID3D12Debug5_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    816,
+    "ID3D12Debug5_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    820,
+    "ID3D12Debug5_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    824,
+    "ID3D12Debug5_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    827,
+    "ID3D12Debug5_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    830,
+    "ID3D12Debug5_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    834,
+    "ID3D12Debug5_DisableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    838,
+    "ID3D12Debug5_SetEnableAutoName"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    853,
+    "__ID3D12Debug6_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    939,
+    "ID3D12Debug6_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    942,
+    "ID3D12Debug6_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    945,
+    "ID3D12Debug6_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    949,
+    "ID3D12Debug6_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    953,
+    "ID3D12Debug6_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    956,
+    "ID3D12Debug6_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    959,
+    "ID3D12Debug6_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    963,
+    "ID3D12Debug6_DisableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    967,
+    "ID3D12Debug6_SetEnableAutoName"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    971,
+    "ID3D12Debug6_SetForceLegacyBarrierValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1057,
+    "__ID3D12DebugDevice1_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1139,
+    "ID3D12DebugDevice1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1142,
+    "ID3D12DebugDevice1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1145,
+    "ID3D12DebugDevice1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1149,
+    "ID3D12DebugDevice1_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1152,
+    "ID3D12DebugDevice1_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1155,
+    "ID3D12DebugDevice1_ReportLiveDeviceObjects"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1170,
+    "__ID3D12DebugDevice_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1242,
+    "ID3D12DebugDevice_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1245,
+    "ID3D12DebugDevice_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1248,
+    "ID3D12DebugDevice_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1252,
+    "ID3D12DebugDevice_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1255,
+    "ID3D12DebugDevice_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1258,
+    "ID3D12DebugDevice_ReportLiveDeviceObjects"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1273,
+    "__ID3D12DebugDevice2_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1361,
+    "ID3D12DebugDevice2_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1364,
+    "ID3D12DebugDevice2_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1367,
+    "ID3D12DebugDevice2_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1371,
+    "ID3D12DebugDevice2_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1374,
+    "ID3D12DebugDevice2_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1377,
+    "ID3D12DebugDevice2_ReportLiveDeviceObjects"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1381,
+    "ID3D12DebugDevice2_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1384,
+    "ID3D12DebugDevice2_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1408,
+    "__ID3D12DebugCommandQueue_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1470,
+    "ID3D12DebugCommandQueue_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1473,
+    "ID3D12DebugCommandQueue_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1476,
+    "ID3D12DebugCommandQueue_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1480,
+    "ID3D12DebugCommandQueue_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1495,
+    "__ID3D12DebugCommandQueue1_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1576,
+    "ID3D12DebugCommandQueue1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1579,
+    "ID3D12DebugCommandQueue1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1582,
+    "ID3D12DebugCommandQueue1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1586,
+    "ID3D12DebugCommandQueue1_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1590,
+    "ID3D12DebugCommandQueue1_AssertResourceAccess"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1593,
+    "ID3D12DebugCommandQueue1_AssertTextureLayout"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1627,
+    "__ID3D12DebugCommandList1_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1713,
+    "ID3D12DebugCommandList1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1716,
+    "ID3D12DebugCommandList1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1719,
+    "ID3D12DebugCommandList1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1723,
+    "ID3D12DebugCommandList1_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1726,
+    "ID3D12DebugCommandList1_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1729,
+    "ID3D12DebugCommandList1_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1744,
+    "__ID3D12DebugCommandList_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1820,
+    "ID3D12DebugCommandList_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1823,
+    "ID3D12DebugCommandList_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1826,
+    "ID3D12DebugCommandList_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1830,
+    "ID3D12DebugCommandList_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1833,
+    "ID3D12DebugCommandList_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1836,
+    "ID3D12DebugCommandList_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1851,
+    "__ID3D12DebugCommandList2_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1941,
+    "ID3D12DebugCommandList2_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1944,
+    "ID3D12DebugCommandList2_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1947,
+    "ID3D12DebugCommandList2_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1951,
+    "ID3D12DebugCommandList2_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1954,
+    "ID3D12DebugCommandList2_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1957,
+    "ID3D12DebugCommandList2_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1961,
+    "ID3D12DebugCommandList2_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1964,
+    "ID3D12DebugCommandList2_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    1979,
+    "__ID3D12DebugCommandList3_INTERFACE_DEFINED__"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2083,
+    "ID3D12DebugCommandList3_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2086,
+    "ID3D12DebugCommandList3_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2089,
+    "ID3D12DebugCommandList3_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2093,
+    "ID3D12DebugCommandList3_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2096,
+    "ID3D12DebugCommandList3_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2099,
+    "ID3D12DebugCommandList3_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2103,
+    "ID3D12DebugCommandList3_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2106,
+    "ID3D12DebugCommandList3_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2110,
+    "ID3D12DebugCommandList3_AssertResourceAccess"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    2113,
+    "ID3D12DebugCommandList3_AssertTextureLayout"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    3811,
+    "ID3D12InfoQueue_SetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    3814,
+    "ID3D12InfoQueue_GetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    4201,
+    "ID3D12InfoQueue1_SetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/d3d12sdklayers.h",
+    4204,
+    "ID3D12InfoQueue1_GetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4368,
+    "ID3D12Debug_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4370,
+    "ID3D12Debug_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4372,
+    "ID3D12Debug_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4374,
+    "ID3D12Debug_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4376,
+    "ID3D12Debug1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4378,
+    "ID3D12Debug1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4380,
+    "ID3D12Debug1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4382,
+    "ID3D12Debug1_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4384,
+    "ID3D12Debug1_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4386,
+    "ID3D12Debug1_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4388,
+    "ID3D12Debug2_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4390,
+    "ID3D12Debug2_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4392,
+    "ID3D12Debug2_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4394,
+    "ID3D12Debug2_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4396,
+    "ID3D12Debug3_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4398,
+    "ID3D12Debug3_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4400,
+    "ID3D12Debug3_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4402,
+    "ID3D12Debug3_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4404,
+    "ID3D12Debug3_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4406,
+    "ID3D12Debug3_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4408,
+    "ID3D12Debug3_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4410,
+    "ID3D12Debug4_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4412,
+    "ID3D12Debug4_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4414,
+    "ID3D12Debug4_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4416,
+    "ID3D12Debug4_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4418,
+    "ID3D12Debug4_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4420,
+    "ID3D12Debug4_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4422,
+    "ID3D12Debug4_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4424,
+    "ID3D12Debug4_DisableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4426,
+    "ID3D12Debug5_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4428,
+    "ID3D12Debug5_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4430,
+    "ID3D12Debug5_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4432,
+    "ID3D12Debug5_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4434,
+    "ID3D12Debug5_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4436,
+    "ID3D12Debug5_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4438,
+    "ID3D12Debug5_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4440,
+    "ID3D12Debug5_DisableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4442,
+    "ID3D12Debug5_SetEnableAutoName"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4444,
+    "ID3D12Debug6_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4446,
+    "ID3D12Debug6_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4448,
+    "ID3D12Debug6_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4450,
+    "ID3D12Debug6_EnableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4452,
+    "ID3D12Debug6_SetEnableGPUBasedValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4454,
+    "ID3D12Debug6_SetEnableSynchronizedCommandQueueValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4456,
+    "ID3D12Debug6_SetGPUBasedValidationFlags"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4458,
+    "ID3D12Debug6_DisableDebugLayer"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4460,
+    "ID3D12Debug6_SetEnableAutoName"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4462,
+    "ID3D12Debug6_SetForceLegacyBarrierValidation"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4464,
+    "ID3D12DebugDevice1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4466,
+    "ID3D12DebugDevice1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4468,
+    "ID3D12DebugDevice1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4470,
+    "ID3D12DebugDevice1_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4472,
+    "ID3D12DebugDevice1_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4474,
+    "ID3D12DebugDevice1_ReportLiveDeviceObjects"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4476,
+    "ID3D12DebugDevice_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4478,
+    "ID3D12DebugDevice_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4480,
+    "ID3D12DebugDevice_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4482,
+    "ID3D12DebugDevice_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4484,
+    "ID3D12DebugDevice_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4486,
+    "ID3D12DebugDevice_ReportLiveDeviceObjects"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4488,
+    "ID3D12DebugDevice2_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4490,
+    "ID3D12DebugDevice2_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4492,
+    "ID3D12DebugDevice2_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4494,
+    "ID3D12DebugDevice2_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4496,
+    "ID3D12DebugDevice2_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4498,
+    "ID3D12DebugDevice2_ReportLiveDeviceObjects"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4500,
+    "ID3D12DebugDevice2_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4502,
+    "ID3D12DebugDevice2_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4504,
+    "ID3D12DebugCommandQueue_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4506,
+    "ID3D12DebugCommandQueue_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4508,
+    "ID3D12DebugCommandQueue_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4510,
+    "ID3D12DebugCommandQueue_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4512,
+    "ID3D12DebugCommandQueue1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4514,
+    "ID3D12DebugCommandQueue1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4516,
+    "ID3D12DebugCommandQueue1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4518,
+    "ID3D12DebugCommandQueue1_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4520,
+    "ID3D12DebugCommandQueue1_AssertResourceAccess"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4522,
+    "ID3D12DebugCommandQueue1_AssertTextureLayout"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4524,
+    "ID3D12DebugCommandList1_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4526,
+    "ID3D12DebugCommandList1_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4528,
+    "ID3D12DebugCommandList1_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4530,
+    "ID3D12DebugCommandList1_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4532,
+    "ID3D12DebugCommandList1_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4534,
+    "ID3D12DebugCommandList1_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4536,
+    "ID3D12DebugCommandList_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4538,
+    "ID3D12DebugCommandList_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4540,
+    "ID3D12DebugCommandList_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4542,
+    "ID3D12DebugCommandList_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4544,
+    "ID3D12DebugCommandList_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4546,
+    "ID3D12DebugCommandList_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4548,
+    "ID3D12DebugCommandList2_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4550,
+    "ID3D12DebugCommandList2_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4552,
+    "ID3D12DebugCommandList2_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4554,
+    "ID3D12DebugCommandList2_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4556,
+    "ID3D12DebugCommandList2_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4558,
+    "ID3D12DebugCommandList2_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4560,
+    "ID3D12DebugCommandList2_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4562,
+    "ID3D12DebugCommandList2_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4564,
+    "ID3D12DebugCommandList3_QueryInterface"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4566,
+    "ID3D12DebugCommandList3_AddRef"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4568,
+    "ID3D12DebugCommandList3_Release"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4570,
+    "ID3D12DebugCommandList3_AssertResourceState"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4572,
+    "ID3D12DebugCommandList3_SetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4574,
+    "ID3D12DebugCommandList3_GetFeatureMask"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4576,
+    "ID3D12DebugCommandList3_SetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4578,
+    "ID3D12DebugCommandList3_GetDebugParameter"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4580,
+    "ID3D12DebugCommandList3_AssertResourceAccess"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4582,
+    "ID3D12DebugCommandList3_AssertTextureLayout"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4678,
+    "ID3D12InfoQueue_SetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4680,
+    "ID3D12InfoQueue_GetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4754,
+    "ID3D12InfoQueue1_SetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/directx/SDL_d3d12_xbox_cmacros.h",
+    4756,
+    "ID3D12InfoQueue1_GetMuteDebugOutput"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/egl.h",
+    279,
+    "EGL_CONTEXT_OPENGL_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    77,
+    "EGL_CONTEXT_OPENGL_DEBUG_BIT_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    91,
+    "EGL_KHR_debug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    102,
+    "EGL_DEBUG_MSG_CRITICAL_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    103,
+    "EGL_DEBUG_MSG_ERROR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    104,
+    "EGL_DEBUG_MSG_WARN_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    105,
+    "EGL_DEBUG_MSG_INFO_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/EGL/eglext.h",
+    106,
+    "EGL_DEBUG_CALLBACK_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES/glext.h",
+    35,
+    "GL_KHR_debug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES/glext.h",
+    599,
+    "GL_EXT_debug_marker"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    69,
+    "GL_KHR_debug"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    72,
+    "GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    73,
+    "GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    74,
+    "GL_DEBUG_CALLBACK_FUNCTION_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    75,
+    "GL_DEBUG_CALLBACK_USER_PARAM_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    76,
+    "GL_DEBUG_SOURCE_API_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    77,
+    "GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    78,
+    "GL_DEBUG_SOURCE_SHADER_COMPILER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    79,
+    "GL_DEBUG_SOURCE_THIRD_PARTY_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    80,
+    "GL_DEBUG_SOURCE_APPLICATION_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    81,
+    "GL_DEBUG_SOURCE_OTHER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    82,
+    "GL_DEBUG_TYPE_ERROR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    83,
+    "GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    84,
+    "GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    85,
+    "GL_DEBUG_TYPE_PORTABILITY_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    86,
+    "GL_DEBUG_TYPE_PERFORMANCE_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    87,
+    "GL_DEBUG_TYPE_OTHER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    88,
+    "GL_DEBUG_TYPE_MARKER_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    89,
+    "GL_DEBUG_TYPE_PUSH_GROUP_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    90,
+    "GL_DEBUG_TYPE_POP_GROUP_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    91,
+    "GL_DEBUG_SEVERITY_NOTIFICATION_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    92,
+    "GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    93,
+    "GL_DEBUG_GROUP_STACK_DEPTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    102,
+    "GL_MAX_DEBUG_MESSAGE_LENGTH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    103,
+    "GL_MAX_DEBUG_LOGGED_MESSAGES_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    104,
+    "GL_DEBUG_LOGGED_MESSAGES_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    105,
+    "GL_DEBUG_SEVERITY_HIGH_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    106,
+    "GL_DEBUG_SEVERITY_MEDIUM_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    107,
+    "GL_DEBUG_SEVERITY_LOW_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    108,
+    "GL_DEBUG_OUTPUT_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    109,
+    "GL_CONTEXT_FLAG_DEBUG_BIT_KHR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    1245,
+    "GL_EXT_debug_label"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES2/gl2ext.h",
+    1262,
+    "GL_EXT_debug_marker"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1523,
+    "GL_DEBUG_OUTPUT_SYNCHRONOUS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1524,
+    "GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1525,
+    "GL_DEBUG_CALLBACK_FUNCTION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1526,
+    "GL_DEBUG_CALLBACK_USER_PARAM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1527,
+    "GL_DEBUG_SOURCE_API"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1528,
+    "GL_DEBUG_SOURCE_WINDOW_SYSTEM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1529,
+    "GL_DEBUG_SOURCE_SHADER_COMPILER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1530,
+    "GL_DEBUG_SOURCE_THIRD_PARTY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1531,
+    "GL_DEBUG_SOURCE_APPLICATION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1532,
+    "GL_DEBUG_SOURCE_OTHER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1533,
+    "GL_DEBUG_TYPE_ERROR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1534,
+    "GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1535,
+    "GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1536,
+    "GL_DEBUG_TYPE_PORTABILITY"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1537,
+    "GL_DEBUG_TYPE_PERFORMANCE"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1538,
+    "GL_DEBUG_TYPE_OTHER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1539,
+    "GL_DEBUG_TYPE_MARKER"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1540,
+    "GL_DEBUG_TYPE_PUSH_GROUP"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1541,
+    "GL_DEBUG_TYPE_POP_GROUP"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1542,
+    "GL_DEBUG_SEVERITY_NOTIFICATION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1543,
+    "GL_MAX_DEBUG_GROUP_STACK_DEPTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1544,
+    "GL_DEBUG_GROUP_STACK_DEPTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1553,
+    "GL_MAX_DEBUG_MESSAGE_LENGTH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1554,
+    "GL_MAX_DEBUG_LOGGED_MESSAGES"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1555,
+    "GL_DEBUG_LOGGED_MESSAGES"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1556,
+    "GL_DEBUG_SEVERITY_HIGH"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1557,
+    "GL_DEBUG_SEVERITY_MEDIUM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1558,
+    "GL_DEBUG_SEVERITY_LOW"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1559,
+    "GL_DEBUG_OUTPUT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/GLES3/gl32.h",
+    1560,
+    "GL_CONTEXT_FLAG_DEBUG_BIT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr.h",
+    2477,
+    "XR_EXT_debug_utils"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr.h",
+    2479,
+    "XR_EXT_debug_utils_SPEC_VERSION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr.h",
+    2480,
+    "XR_EXT_DEBUG_UTILS_EXTENSION_NAME"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    2876,
+    "XR_LIST_BITS_XrDebugUtilsMessageSeverityFlagsEXT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    2882,
+    "XR_LIST_BITS_XrDebugUtilsMessageTypeFlagsEXT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    4032,
+    "XR_LIST_STRUCT_XrDebugUtilsObjectNameInfoEXT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    4040,
+    "XR_LIST_STRUCT_XrDebugUtilsLabelEXT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    4046,
+    "XR_LIST_STRUCT_XrDebugUtilsMessengerCallbackDataEXT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    4058,
+    "XR_LIST_STRUCT_XrDebugUtilsMessengerCreateInfoEXT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/openxr/openxr_reflection.h",
+    10162,
+    "XR_LIST_FUNCTIONS_XR_EXT_debug_utils"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    14955,
+    "VK_EXT_debug_report"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    14957,
+    "VK_EXT_DEBUG_REPORT_SPEC_VERSION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    14958,
+    "VK_EXT_DEBUG_REPORT_EXTENSION_NAME"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    15121,
+    "VK_EXT_debug_marker"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    15122,
+    "VK_EXT_DEBUG_MARKER_SPEC_VERSION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    15123,
+    "VK_EXT_DEBUG_MARKER_EXTENSION_NAME"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    16237,
+    "VK_EXT_debug_utils"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    16239,
+    "VK_EXT_DEBUG_UTILS_SPEC_VERSION"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/khronos/vulkan/vulkan_core.h",
+    16240,
+    "VK_EXT_DEBUG_UTILS_EXTENSION_NAME"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/kmsdrm/SDL_kmsdrmdyn.c",
+    26,
+    "DEBUG_DYNAMIC_KMSDRM"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/miniz.h",
+    1007,
+    "MZ_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/openvr/SDL_openvrvideo.c",
+    26,
+    "DEBUG_OPENVR"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/SDL_stb.c",
+    63,
+    "STBI_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/SDL_stb.c",
+    68,
+    "MZ_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/stb_image.h",
+    659,
+    "STBI_ASSERT"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/wayland/SDL_waylanddyn.c",
+    25,
+    "DEBUG_DYNAMIC_WAYLAND"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/windows/SDL_windowsevents.c",
+    47,
+    "WMMSG_DEBUG"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/windows/SDL_windowskeyboard.c",
+    35,
+    "SDL_DebugIMELog"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/windows/SDL_windowskeyboard.c",
+    37,
+    "SDL_DebugIMELog"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/windows/SDL_windowsopengl.c",
+    42,
+    "WGL_CONTEXT_DEBUG_BIT_ARB"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/windows/SDL_windowsvideo.c",
+    709,
+    "D3D_DEBUG_INFO"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/x11/SDL_x11dyn.c",
+    25,
+    "DEBUG_DYNAMIC_X11"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/x11/SDL_x11events.c",
+    49,
+    "DEBUG_XEVENTS"
+   ],
+   [
+    "refs/external/mdk-sdl/third_party/SDL/src/video/x11/SDL_x11opengl.c",
+    77,
+    "GLX_CONTEXT_DEBUG_BIT_ARB"
+   ]
+  ],
+  "hits": [
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 37,
+    "kind": "other",
+    "text": "using Mdk::Engine::Diagnostics::Log;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 58,
+    "kind": "other",
+    "text": "// The game's files and the user folder (settings, saves, mods, mdk.log).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 115,
+    "kind": "other",
+    "text": "// The game until it quits; an exception is logged (mdk.log still open) before the game is",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 155,
+    "kind": "other",
+    "text": "// The log keeps what's printed from here: mdk.log gets it once the user folder is known.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 156,
+    "kind": "other",
+    "text": "Log::Capture(Log::Lines);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 185,
+    "kind": "other",
+    "text": "Mdk::Android::SetupActivity::Stopped(std::format(\"{}\\n\\nThe details are in mdk.log.\", Describe(stopped)));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/GameActivity.cpp",
+    "line": 193,
+    "kind": "other",
+    "text": "// An exception here aborts the process without a log: a missing argument quits instead.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/Jni.cpp",
+    "line": 9,
+    "kind": "other",
+    "text": "//   Log           capture, error                                \u00e2\u0094\u0080\u00e2\u0096\u00ba Diagnostics::Log, Console",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/Jni.cpp",
+    "line": 250,
+    "kind": "other",
+    "text": "// ---- Log ----",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/Jni.cpp",
+    "line": 254,
+    "kind": "other",
+    "text": "Guard(env, [] { Mdk::Engine::Diagnostics::Log::Capture(Mdk::Engine::Diagnostics::Log::Lines); });",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/Jni.cpp",
+    "line": 257,
+    "kind": "other",
+    "text": "JNIEXPORT void JNICALL Java_io_github_nemo22_mdk_game_Log_error(JNIEnv* env, jclass, jstring line)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/Logcat.cpp",
+    "line": 3,
+    "kind": "other",
+    "text": "#include <android/log.h>",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/android/Logcat.h",
+    "line": 5,
+    "kind": "other",
+    "text": "//   Console::WriteLine \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba Logcat \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba inner writer (the log)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/app/Program.cpp",
+    "line": 6,
+    "kind": "other",
+    "text": "// F2 quick save (names the save), F9 quick load, F3 the debug overlay, the key left of 1 the console.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/app/Program.cpp",
+    "line": 47,
+    "kind": "other",
+    "text": "//   --trace                 print Kurt, the camera and what carries him every frame (tests)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/Console.h",
+    "line": 3,
+    "kind": "other",
+    "text": "// System.Console's Out / Error writers, replaceable (Console.SetOut) so the log can copy them.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/Console.h",
+    "line": 26,
+    "kind": "other",
+    "text": "// The writer stays owned by the caller and must outlive its use (the log's live forever).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/DotNet.h",
+    "line": 44,
+    "kind": "other",
+    "text": "static_assert(std::is_floating_point_v<TFloat>);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/DotNet.h",
+    "line": 85,
+    "kind": "other",
+    "text": "static float Log(float x) { return std::log(x); }",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/DotNet.h",
+    "line": 86,
+    "kind": "other",
+    "text": "static float Log(float x, float b) { return std::log(x) / std::log(b); }",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/DotNet.h",
+    "line": 181,
+    "kind": "other",
+    "text": "static double Log(double x) { return std::log(x); }",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/DotNet.h",
+    "line": 182,
+    "kind": "other",
+    "text": "static double Log(double x, double b) { return std::log(x) / std::log(b); }",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/Numerics.cpp",
+    "line": 165,
+    "kind": "other",
+    "text": "float trace = m.M11 + m.M22 + m.M33;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/Numerics.cpp",
+    "line": 167,
+    "kind": "other",
+    "text": "if (trace > 0.0f)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/core/Numerics.cpp",
+    "line": 169,
+    "kind": "other",
+    "text": "float s = std::sqrt(trace + 1.0f);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogRing.h",
+    "line": 29,
+    "kind": "other",
+    "text": "// Also writes the lines to `path` (mdk.log, made anew), those kept so far first; each line",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogWriter.cpp",
+    "line": 36,
+    "kind": "other",
+    "text": "LogRing& Log::Capture(int capacity)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogWriter.cpp",
+    "line": 50,
+    "kind": "other",
+    "text": "void Log::WatchCrashes()",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogWriter.h",
+    "line": 14,
+    "kind": "other",
+    "text": "//                                  \u00e2\u0094\u0094\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba LogRing (the console's log)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogWriter.h",
+    "line": 34,
+    "kind": "other",
+    "text": "struct Log",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogWriter.h",
+    "line": 43,
+    "kind": "other",
+    "text": "// Exceptions no one catches (any thread) are logged: a phone's only trace of a crash is",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/LogWriter.h",
+    "line": 44,
+    "kind": "other",
+    "text": "// mdk.log.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/diagnostics/Profiler.h",
+    "line": 15,
+    "kind": "other",
+    "text": "// (the debug overlay shows them).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/platform/Input.h",
+    "line": 42,
+    "kind": "other",
+    "text": "// debug overlay); the keyboard's repeat presses them again. Grave is the key left of 1.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/render/Renderer.cpp",
+    "line": 331,
+    "kind": "other",
+    "text": "SDL_SetBooleanProperty(properties, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, GpuValidation);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/render/Renderer.h",
+    "line": 438,
+    "kind": "other",
+    "text": "// The last presented frame's draws (the debug overlay).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/render/Renderer.h",
+    "line": 744,
+    "kind": "other",
+    "text": "// SDL's GPU validation (the D3D12 debug layer, Vulkan's validation layers, where",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/render/Renderer.h",
+    "line": 745,
+    "kind": "other",
+    "text": "// installed): on by default in SDL, kept to Debug builds (its cost, its debug breaks).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/render/Renderer.h",
+    "line": 746,
+    "kind": "guard",
+    "text": "#if defined(NDEBUG)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/engine/render/Renderer.SamplerHeap.cpp",
+    "line": 7,
+    "kind": "other",
+    "text": "// run past the heap's end (D3D12 error #646, the debug layer's exception 0x87D; without the layer,",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/formats/scripts/ScriptOpcodes.g.cpp",
+    "line": 81,
+    "kind": "other",
+    "text": "{77, \"debug_msg\"},",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.cpp",
+    "line": 41,
+    "kind": "other",
+    "text": "return point.Y >= bottom - LineArea ? ConsoleSpot::Line : ConsoleSpot::Log;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.cpp",
+    "line": 50,
+    "kind": "other",
+    "text": "void ConsoleView::Draw(const DevConsole& console, Engine::Diagnostics::LogRing& log)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.cpp",
+    "line": 63,
+    "kind": "other",
+    "text": "// The line typed, then the log upwards from the newest line not scrolled away.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.cpp",
+    "line": 75,
+    "kind": "other",
+    "text": "log.CopyLast(rows + console.Scroll(), _lines);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.h",
+    "line": 24,
+    "kind": "other",
+    "text": "// Where a touch lands on the open console: its log, its typed line, its close button,",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.h",
+    "line": 26,
+    "kind": "other",
+    "text": "enum class ConsoleSpot { Log, Line, Close, Below };",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.h",
+    "line": 29,
+    "kind": "other",
+    "text": "// typed at the bottom, the log above it, newest last.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.h",
+    "line": 52,
+    "kind": "other",
+    "text": "//   \u00e2\u0094\u0082 log                 \u00e2\u0094\u0082  Log: hides the keyboard",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.h",
+    "line": 61,
+    "kind": "other",
+    "text": "void Draw(const DevConsole& console, Engine::Diagnostics::LogRing& log);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/ConsoleView.h",
+    "line": 84,
+    "kind": "other",
+    "text": "// The log's lines shown (kept), the line typed and its prompt (made when it changes).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevConsole.cpp",
+    "line": 18,
+    "kind": "other",
+    "text": "Engine::Diagnostics::LogRing& log, std::function<void(const std::string&)> print)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevConsole.cpp",
+    "line": 19,
+    "kind": "other",
+    "text": ": _registry(std::move(registry)), _history(std::move(history)), _log(log), _print(std::move(print))",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevConsole.h",
+    "line": 26,
+    "kind": "other",
+    "text": "// The Quake-style console: a line typed, run by the registry, its output and the log",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevConsole.h",
+    "line": 28,
+    "kind": "other",
+    "text": "//   typed text \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba line \u00e2\u0094\u0080\u00e2\u0094\u0080Enter\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba \"] line\" printed \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba registry \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba output printed \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0096\u00ba log",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevConsole.h",
+    "line": 37,
+    "kind": "other",
+    "text": "Engine::Diagnostics::LogRing& log, std::function<void(const std::string&)> print);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevConsole.h",
+    "line": 48,
+    "kind": "other",
+    "text": "// Log lines scrolled back from the newest.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevSession.h",
+    "line": 13,
+    "kind": "other",
+    "text": "// What the developer tools keep for the whole session: the log the console shows (the",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevSession.h",
+    "line": 19,
+    "kind": "other",
+    "text": "Engine::Diagnostics::LogRing& Log = Engine::Diagnostics::Log::Capture(Engine::Diagnostics::Log::Lines);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevUi.cpp",
+    "line": 72,
+    "kind": "other",
+    "text": "_console->Draw(dev.Console(), session.Log);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/DevUi.h",
+    "line": 33,
+    "kind": "other",
+    "text": "// The developer tools of every screen: the console (Grave) and the debug overlay (F3).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/OverlayText.h",
+    "line": 25,
+    "kind": "other",
+    "text": "// What the debug overlay shows of a frame: timings, draws, memory, the GPU and display",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/OverlayText.h",
+    "line": 37,
+    "kind": "other",
+    "text": "// The debug overlay's lines; the last are the screen's (a level's here).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/dev_tools/OverlayView.h",
+    "line": 12,
+    "kind": "other",
+    "text": "// Draws the debug overlay's lines (OverlayText) at the top left (under the console when it's",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.cpp",
+    "line": 15,
+    "kind": "other",
+    "text": "auto keep = std::max<int>(0, static_cast<int>(_typed.size()) + 1 - static_cast<int>(std::strlen(DebugCheat)));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.cpp",
+    "line": 24,
+    "kind": "other",
+    "text": "if (Str::EndsWith(_typed, DebugCheat))",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.cpp",
+    "line": 27,
+    "kind": "other",
+    "text": "_state.DebugKeys = !_state.DebugKeys;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.cpp",
+    "line": 28,
+    "kind": "other",
+    "text": "return Cheat::DebugKeys;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.h",
+    "line": 11,
+    "kind": "other",
+    "text": "// rest of the game (the settings, not saved), SEETHEWHOLEGAME the main menu's debug keys.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.h",
+    "line": 15,
+    "kind": "other",
+    "text": "enum class Cheat { None, Gore, DebugKeys };",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Cheats.h",
+    "line": 24,
+    "kind": "other",
+    "text": "static constexpr const char* DebugCheat = \"SEETHEWHOLEGAME\";",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/CommandLine.cpp",
+    "line": 149,
+    "kind": "other",
+    "text": "viewer.Trace = has(\"trace\");",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.cpp",
+    "line": 232,
+    "kind": "other",
+    "text": "std::make_shared<DevTools::DevConsole>(registry, _ui->Dev->History, _ui->Dev->Log, [](const std::string& line) { Console::WriteLine(line); }),",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.cpp",
+    "line": 768,
+    "kind": "other",
+    "text": "case DevTools::ConsoleSpot::Log:",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.cpp",
+    "line": 779,
+    "kind": "other",
+    "text": "Engine::Diagnostics::Log::Capture(Engine::Diagnostics::Log::Lines).WriteTo(Path::Combine(folder, LogFile));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.cpp",
+    "line": 783,
+    "kind": "other",
+    "text": "Console::Error().WriteLine(std::format(\"No log file in {}: {}\", folder, e.what()));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.cpp",
+    "line": 789,
+    "kind": "other",
+    "text": "Engine::Diagnostics::Log::Capture(Engine::Diagnostics::Log::Lines).Close();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.h",
+    "line": 162,
+    "kind": "other",
+    "text": "static constexpr const char* LogFile = \"mdk.log\";",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.h",
+    "line": 211,
+    "kind": "other",
+    "text": "// The program, the GPU and the look, in the log (and the console); the display's line",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.h",
+    "line": 269,
+    "kind": "other",
+    "text": "// it (the tap goes no further), its line shows the keyboard, its log hides it.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Game.h",
+    "line": 272,
+    "kind": "other",
+    "text": "// The output also goes to mdk.log in the user folder (phones have no console to read):",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/GameState.h",
+    "line": 28,
+    "kind": "other",
+    "text": "// the air strike, the last level's counts, the splash and the debug keys.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/GameState.h",
+    "line": 49,
+    "kind": "other",
+    "text": "bool DebugKeys = false;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/Screen.h",
+    "line": 50,
+    "kind": "other",
+    "text": "// The debug overlay's lines about the screen: its name, its state.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/flow/StorageChoice.h",
+    "line": 74,
+    "kind": "other",
+    "text": "// Writes and deletes a probe file: settings, saves and the log go there.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/FrameBlend.h",
+    "line": 76,
+    "kind": "other",
+    "text": "// An object's place as drawn (tests' traces).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 213,
+    "kind": "other",
+    "text": "if (_page == Page::Main && _state.DebugKeys && DebugKey(typed))",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 232,
+    "kind": "other",
+    "text": "bool MainMenu::DebugKey(const std::string& typed)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 236,
+    "kind": "other",
+    "text": "if (c >= DebugFirstLevel && c <= DebugLastLevel)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 243,
+    "kind": "other",
+    "text": "if (c == DebugFall)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 245,
+    "kind": "other",
+    "text": "_state.Level = GameState::Order[DebugFallIndex];",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 250,
+    "kind": "other",
+    "text": "if (c == DebugStream)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 252,
+    "kind": "other",
+    "text": "_state.Level = GameState::Order[DebugStreamIndex];",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 257,
+    "kind": "other",
+    "text": "if (c != DebugStatistics)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 265,
+    "kind": "other",
+    "text": "stats.Shots = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 266,
+    "kind": "other",
+    "text": "stats.ShotHits = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 267,
+    "kind": "other",
+    "text": "stats.SniperShots = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 268,
+    "kind": "other",
+    "text": "stats.SniperHits = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 269,
+    "kind": "other",
+    "text": "stats.HeadShots = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 270,
+    "kind": "other",
+    "text": "stats.Enemies = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.cpp",
+    "line": 271,
+    "kind": "other",
+    "text": "stats.Kills = random.Next(DebugCountLimit);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 76,
+    "kind": "other",
+    "text": "static constexpr char DebugFirstLevel = '3';",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 77,
+    "kind": "other",
+    "text": "static constexpr char DebugLastLevel = '8';",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 78,
+    "kind": "other",
+    "text": "static constexpr char DebugStatistics = 'D';",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 79,
+    "kind": "other",
+    "text": "static constexpr char DebugFall = 'F';",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 80,
+    "kind": "other",
+    "text": "// The debug key F plays the fall before the fifth level of the order (LEVEL8).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 81,
+    "kind": "other",
+    "text": "static constexpr int DebugFallIndex = 4;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 82,
+    "kind": "other",
+    "text": "// The debug key S plays the stream after the first level of the order (LEVEL7).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 83,
+    "kind": "other",
+    "text": "static constexpr char DebugStream = 'S';",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 84,
+    "kind": "other",
+    "text": "static constexpr int DebugStreamIndex = 0;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 85,
+    "kind": "other",
+    "text": "static constexpr int DebugCountLimit = 100;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 113,
+    "kind": "other",
+    "text": "// Esc on the main page asks \"Really Quit?\", and there means no; the debug keys.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 116,
+    "kind": "other",
+    "text": "// The debug keys of SEETHEWHOLEGAME (0x426574, 0x433b50, 0x431b00).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/MainMenu.h",
+    "line": 117,
+    "kind": "other",
+    "text": "bool DebugKey(const std::string& typed);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/TouchLayoutPage.cpp",
+    "line": 22,
+    "kind": "other",
+    "text": "// C#'s TouchPart.ToString() (the saved log line names the parts).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/menu/Ui.h",
+    "line": 83,
+    "kind": "other",
+    "text": "// The console's and the debug overlay's session: the log, timings, history.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/scripts/ScriptVm.cpp",
+    "line": 87,
+    "kind": "other",
+    "text": "// Unknown opcode: the script stops (the original only writes to its debug log).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/scripts/ScriptVm.cpp",
+    "line": 1768,
+    "kind": "other",
+    "text": "case 77: // debug_msg",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/scripts/ScriptVm.h",
+    "line": 65,
+    "kind": "other",
+    "text": "// Opcodes seen that aren't implemented (opcode to count), for debugging.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 529,
+    "kind": "other",
+    "text": "if (_options.Trace)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 531,
+    "kind": "other",
+    "text": "Trace(camera.Position);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 990,
+    "kind": "other",
+    "text": "else if (cheat == Flow::Cheats::Cheat::DebugKeys)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 992,
+    "kind": "other",
+    "text": "Console::WriteLine(std::format(\"Debug keys {}\", _state.DebugKeys ? \"on\" : \"off\"));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1178,
+    "kind": "other",
+    "text": "void Viewer::Trace(Vector3 camera)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1189,
+    "kind": "other",
+    "text": "Console::WriteLine(std::format(\"trace {:.3f} kurt {:.2f} {:.2f} {:.2f} camera {:.2f} {:.2f} {:.2f}{}\", _time, f.X, f.Y, f.Z, camera.X, camera.Y,",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1191,
+    "kind": "other",
+    "text": "TracePoses();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1192,
+    "kind": "other",
+    "text": "TraceEffects();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1193,
+    "kind": "other",
+    "text": "TraceScope();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1196,
+    "kind": "other",
+    "text": "void Viewer::TraceScope()",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1217,
+    "kind": "other",
+    "text": "void Viewer::TraceEffects()",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.cpp",
+    "line": 1234,
+    "kind": "other",
+    "text": "void Viewer::TracePoses()",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 140,
+    "kind": "other",
+    "text": "bool Trace = false;",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 195,
+    "kind": "other",
+    "text": "// The debug overlay's lines: the pause menu or F2's prompt, Kurt and the level.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 414,
+    "kind": "other",
+    "text": "// SEETHEWHOLEGAME the main menu's debug keys (0x5742bc).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 448,
+    "kind": "other",
+    "text": "void Trace(Vector3 camera);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 452,
+    "kind": "other",
+    "text": "void TraceScope();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 456,
+    "kind": "other",
+    "text": "void TraceEffects();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/src/game/Viewer.h",
+    "line": 460,
+    "kind": "other",
+    "text": "void TracePoses();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/AspectTests.cpp",
+    "line": 6,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/Asserts.h",
+    "line": 3,
+    "kind": "other",
+    "text": "// xUnit's float asserts: Assert.Equal(expected, actual, precision) rounds both to that many",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/Asserts.h",
+    "line": 4,
+    "kind": "other",
+    "text": "// decimals (to even); Assert.Equal(expected, actual, tolerance) allows that difference.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/BulletHoleTests.cpp",
+    "line": 9,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/CameraTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/CheatsTests.cpp",
+    "line": 41,
+    "kind": "other",
+    "text": "TEST_CASE(\"CheatsTests.DebugCheatTogglesTheDebugKeys\")",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/CheatsTests.cpp",
+    "line": 45,
+    "kind": "other",
+    "text": "CHECK(Cheats::Cheat::DebugKeys == TypeAll(Cheats(settings, state), \"SEETHEWHOLEGAME\"));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/CheatsTests.cpp",
+    "line": 46,
+    "kind": "other",
+    "text": "CHECK(state.DebugKeys);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/ConsoleCheatsTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/CutsceneCameraTests.cpp",
+    "line": 7,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DepthBandTests.cpp",
+    "line": 49,
+    "kind": "other",
+    "text": "// The follow camera behind Kurt there (--trace).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 35,
+    "kind": "other",
+    "text": "// A console with a \"health\" command that records its lines; its output goes to log.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 36,
+    "kind": "other",
+    "text": "std::shared_ptr<DevConsole> NewConsole(LogRing& log, std::shared_ptr<Strings>& ran)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 42,
+    "kind": "other",
+    "text": "return std::make_shared<DevConsole>(registry, std::make_shared<CommandHistory>(), log, [&log](const std::string& line) { log.Add(line); });",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 45,
+    "kind": "other",
+    "text": "std::shared_ptr<DevConsole> NewConsole(LogRing& log)",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 48,
+    "kind": "other",
+    "text": "return NewConsole(log, ran);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 64,
+    "kind": "other",
+    "text": "CHECK(ConsoleSpot::Log == ConsoleView::Spot(Vector2(300.f, 100.f), 180.f, close));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 124,
+    "kind": "other",
+    "text": "LogRing log(10);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 126,
+    "kind": "other",
+    "text": "auto console = NewConsole(log, ran);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 140,
+    "kind": "other",
+    "text": "CHECK(Contains(log.Lines(), \"] health 50\"));",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 148,
+    "kind": "other",
+    "text": "LogRing log(10);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 149,
+    "kind": "other",
+    "text": "auto console = NewConsole(log);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 151,
+    "kind": "other",
+    "text": "auto lines = log.Lines();",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 155,
+    "kind": "other",
+    "text": "CHECK(log.Lines().empty());",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 179,
+    "kind": "other",
+    "text": "LogRing log(10);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 180,
+    "kind": "other",
+    "text": "auto console = NewConsole(log);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 195,
+    "kind": "other",
+    "text": "LogRing log(10);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 196,
+    "kind": "other",
+    "text": "auto console = NewConsole(log);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 234,
+    "kind": "other",
+    "text": "LogRing log(10);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 235,
+    "kind": "other",
+    "text": "auto console = NewConsole(log);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 256,
+    "kind": "other",
+    "text": "LogRing log(10);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DevConsoleTests.cpp",
+    "line": 258,
+    "kind": "other",
+    "text": "auto console = NewConsole(log, ran);",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/DoorArenaTests.cpp",
+    "line": 9,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/EffectsTests.cpp",
+    "line": 9,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/EnhancedLookTests.cpp",
+    "line": 3,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/FallPaletteTests.cpp",
+    "line": 5,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/FallTests.cpp",
+    "line": 9,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/FlowTests.cpp",
+    "line": 10,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/FrameBlendTests.cpp",
+    "line": 17,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/FrameBlendTests.cpp",
+    "line": 184,
+    "kind": "other",
+    "text": "// starts where the last frame drew him, not 25 further (--fps=240 --trace: a jitter).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/FrameBlendTests.cpp",
+    "line": 210,
+    "kind": "other",
+    "text": "// not moved with it (--fps=240 --trace: 0.3 back and forth as he boards).",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/GamepadMapTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"game/Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/GunPlatformTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/HeadLookTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"game/Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/InputTests.cpp",
+    "line": 10,
+    "kind": "other",
+    "text": "#include \"game/Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/KurtMovesTests.cpp",
+    "line": 3,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/KurtTests.cpp",
+    "line": 3,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/LevelLightTests.cpp",
+    "line": 13,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/LightSourcesTests.cpp",
+    "line": 4,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/LimiterTests.cpp",
+    "line": 6,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/LogTests.cpp",
+    "line": 15,
+    "kind": "other",
+    "text": "// The log the console shows: the last lines printed, still written to the output.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/LogTests.cpp",
+    "line": 62,
+    "kind": "other",
+    "text": "auto path = Path::Combine(Path::GetTempPath(), \"mdk_log_\" + std::to_string(random()) + std::to_string(random()) + \".log\");",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/MdkObjectTests.cpp",
+    "line": 25,
+    "kind": "other",
+    "text": "// doctest asserts aren't thread-safe: count the misses, check once.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/MusicTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/ObjectMotionTests.cpp",
+    "line": 15,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/OverlayTests.cpp",
+    "line": 15,
+    "kind": "other",
+    "text": "// The debug overlay's text.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/ProfilerTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"game/Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/ProfilerTests.cpp",
+    "line": 13,
+    "kind": "other",
+    "text": "// The debug overlay's timings: sections of a frame, averaged over frames.",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/RideTests.cpp",
+    "line": 15,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/SniperTests.cpp",
+    "line": 3,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/SolidsTests.cpp",
+    "line": 7,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/SoundTests.cpp",
+    "line": 9,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/StereoTests.cpp",
+    "line": 8,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/StreamTests.cpp",
+    "line": 14,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/TouchControlsTests.cpp",
+    "line": 13,
+    "kind": "other",
+    "text": "#include \"game/Asserts.h\"",
+    "macro": null
+   },
+   {
+    "path": "refs/external/mdk-sdl/tests/game/TouchLayoutTests.cpp",
+    "line": 3,
+    "kind": "other",
+    "text": "#include \"Asserts.h\"",
+    "macro": null
+   }
+  ],
+  "op_examples": [
+   [
+    "refs/external/mdk-sdl/src/formats/scripts/ScriptOpcodes.g.cpp",
+    60,
+    "{56, \"add_health\"},"
+   ],
+   [
+    "refs/external/mdk-sdl/src/formats/scripts/ScriptOpcodes.g.cpp",
+    189,
+    "{186, \"anim_fps_from_speed\"},"
+   ],
+   [
+    "refs/external/mdk-sdl/src/game/scripts/ScriptVm.cpp",
+    533,
+    "case 56: // add_health"
+   ],
+   [
+    "refs/external/mdk-sdl/src/game/scripts/ScriptVm.cpp",
+    1413,
+    "case 186: // anim_fps_from_speed: the animation keeps up with the walking speed"
+   ]
+  ]
+ }
+}

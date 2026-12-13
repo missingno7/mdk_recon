@@ -229,5 +229,5 @@ must be recorded here with justification and review.
 - 2026-12-13 D25a (user direction): D25 is kept, not reverted. Where the original statement behind an evidenced
   compare cannot be recovered exactly, the source uses the most likely construct supported by the evidence,
   provided it reproduces the bytes STRICT. research/deadroot ranks the candidates; the top-ranked byte-identical
-  one replaces the placeholder `if (...) {}` spelling, marked as a reconstruction. The same rule covers
+  one replaces the placeholder `if (...) {}` spelling, marked as a reconstruction. Outcome (research/deadroot): root cause not recoverable; 32 of 62 constructs pass STRICT; the top-ranked hypotheses (a vestigial mode test in case 186, a vestigial sign test in case 56) are exactly a null conditional, so the existing spelling stays. The same rule covers
   SAVE_RecordGame_ (Mac-evidenced redundant test).
