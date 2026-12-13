@@ -86,3 +86,4 @@ hi-core22d,gpt-6.3-astra,high,,5160,9651,,chunks leftovers at high: 13 -> 24/32 
 mdk-integ7,gpt-6.3-astra,high,,17274,0,,published 5 high lanes (+27 fns), BSS supersession; USD 4.22
 lean-asm02,gpt-6.3-astra,medium,,0,25866,,mve_decode asm: 55/85 byte-equal with TASM32, 30 differ by 78 B (prefix/width encodings); GNU as control reproduces all -> assembler identity question; USD 2.72
 hi-mixC,gpt-6.3-astra,high,,0,14315,,render small TUs at high: 0 new; USD 4.51
+lean-asm02b,gpt-6.3-astra,medium,,0,25866,,mve_decode assembler probe: MASM 6.11 77/85 (16x cmp al,ah direction), MASM 6.00 fixes cmp but alignment fill reversed -> a MASM 6.1x between them likely; USD 1.45

@@ -36,3 +36,10 @@ infra7 observed that nested or long scratch paths can change tr_alcmd.c output u
 the recycled-memory alignment state, research/align). Canonical verification and promotion must use the
 default short scratch root (as verify.py does). Open: the mechanism (path length in the compiler's memory
 image?), a threshold, and whether the original build path can be inferred from the alignment state.
+
+## Q12: Which MASM built mve_decode?
+candidates/asm02: MASM 6.11 reproduces 77/85 functions, all 84 alignment sites and the whole data contribution;
+the residue is 16 `CMP AL,AH` encoded with the other direction bit (32 B). MASM 6.00 encodes those comparisons
+like the original but writes 3-byte alignment fill reversed. TASM 3.x/4.x/5.0 and WASM are further off; GNU as
+reproduces everything (control only). Hypothesis: an intermediate or later ML (6.10, 6.10a, 6.11a-d, 6.12-6.14)
+was used. Not in C:\tools; obtaining one needs the user's OK.
