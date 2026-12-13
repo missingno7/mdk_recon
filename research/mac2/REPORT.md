@@ -35,3 +35,22 @@ I prioritized by fresh bytes off within batches, not globally across batches. fi
 To replay a sidecar, use python -B tools/permute.py followed by its runs.json argv with a fresh --out under build/mac2. Set MDK_SCRATCH to the absolute build/mac2 directory. python -IB build/mac2/finish.py checked all 140 summaries against baseline costs and distances and checked rejection reasons. python -B tools/permute.py --clean build/mac2 returned 0.
 
 Next, inspect the remaining 29 bytes in 67 against the PC disassembly and align the four separate stores. In 85 test single subtraction together with direct division in a future lane. For the fade functions compare the three loops together for register and stack allocation differences before adopting any changes.
+
+## Supervisor follow-up on the closest six
+
+Selected SAVE_ReadTravData_ first, then the five smallest positive best_score_bytes_off distances among DIFF rows. The six zero-distance RELOC_NORMALIZED controls have no residual instruction diff. The other five selected functions had no prior improvement, so their starting sources were canonical. The 29-byte save seed is save67.c. All sidecar replacements preserve line counts. Both affected TUs place their last __LINE__ use before the target body. No random-walk source was adopted.
+
+The f-prefixed choices cover only the residual regions and related locals. Permuter v3 also explores general edits in the named function. f67 reached the iteration cap in singles. w67 restarted from its 26-byte winner and reached random. tf67 and tw67 exhaust the last 27 combinations outside the 512 product cap in each save enumeration. e67 and g67 cover alternate cursor lifetimes and grouped local orders. e12 covers adjacent index variants. followup.json contains argv, phase counts, protected peer counts, costs, and object hashes. Reproduce with python -B tools/permute.py and each argv using a fresh --out under build/mac2.
+
+|Target|Remaining bytes|Observation and result|
+|---|---:|---|
+|SAVE_ReadTravData_|29 to 26|f67 trial 797 reordered the four integer locals. Score 173 to 158. All 31 STRICT peers retained. save26.diff is relative to canonical. The PC wants cmp 4 and jl at +191, then ECX/EDX changes at +267 and different registers for fan and bullet loops from +4ff. PPC 77c48..80 unrolls the four stores. Restoring the PC bound by itself upsets allocation. The declaration order is empirical.|
+|_WinMain@16|1|PPC 584..598 supports a guarded call and zero test. The PC +219 opcode is the documented GOG change in docs/questions.md Q1. All probes retain check_cd.|
+|find_jump_set_|2|+f4 and +fe use EBX instead of ESI for the same 999999.f bits. PPC 44964..74 initialization order did not fix register choice.|
+|COL_Reset_|3|+18, +1b and +25 encode swapped addressing registers. PPC 633d8..f0 computes the next index first. Temporary and index variants did not help.|
+|HandleAirstrikeTargetGFX_|3|+e1, +106 and +2ff use the other x87 self-multiply encoding. PPC 9d28, 9d48 and 9d80 square in single before scaling. Cast and product variants did not fix encoding.|
+|destroy_alien_quiet_|4|+92 through +a2 exchange ESI and EDI. PPC 3d884..a4 loads arena then next and restores in reverse. Temporary and store orders did not help.|
+
+python -IB build/mac2/audit.py rebuilt the six full TUs, using save26.c for the improved case. residue.json includes the oracle-minus-candidate instruction diffs, full data records, missing bindings, and mismatch offsets after masking unknown fields. No residual differing byte intersects a relocation field. COL_Reset_ already has _DATA and _BSS evidence. WinMain, HandleAirstrikeTargetGFX_ and destroy_alien_quiet_ have 10, 28 and 1 missing bindings respectively, including external data. D27/D27a supersession during promotion cannot resolve these opcode and register differences. No segment or binding changes were made.
+
+Next lead is isolating the save routine fan cursor allocation independently of the bullet end pointer. All six remain DIFF. No STRICT receipts.

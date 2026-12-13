@@ -1,0 +1,20 @@
+--- a/src/main/savegame.c
++++ b/src/main/savegame.c
+@@ -600,7 +600,7 @@
+ /* UNRESOLVED: same-size */
+ int SAVE_ReadTravData(void)
+ {
+-    int i, j, count, size;
++    int count, i, size, j;
+     arena_struct *arena;
+     alien_data *a, *next;
+     Fan *fan, *nextFan;
+@@ -652,7 +652,7 @@
+         if (!SAVE_ReadPacket(PK_AREN, &saved))
+             return 0;
+         arena->flags = saved.flags;
+-        for (j = 0; j < 4; j++)
++        for (j = 0; j <= 3; j++)
+             arena->vars[j] = saved.vars[j];
+         arena->varflags = saved.varflags;
+         memcpy(arena->bspcolflg, saved.bspcolflg, sizeof(saved.bspcolflg));
