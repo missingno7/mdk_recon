@@ -1,0 +1,53 @@
+{
+  "elapsed": 3623.062,
+  "workers": 17,
+  "load": 0.3903614457831325,
+  "functions": 58,
+  "reasons": {
+    "deadline": 47,
+    "exhausted": 9,
+    "baseline": 2
+  },
+  "classes": {
+    "insert/delete": 48,
+    "reorder": 6,
+    "operand": 1,
+    "stack-home": 1,
+    "strict": 2
+  },
+  "phases": {
+    "singles": 1885,
+    "random": 48429,
+    "orders": 13331,
+    "scope": 13
+  },
+  "counts": {
+    "compiles": 63716,
+    "duplicates": 53865,
+    "rejected": 718,
+    "preprocessed": 322,
+    "confirmations": 2,
+    "compile_errors": 35
+  },
+  "trial_count": 63658,
+  "improvements": 35,
+  "skips": [],
+  "hits": {},
+  "yield_bytes": 0,
+  "files": 276,
+  "bytes": 27084848,
+  "max_files": 5,
+  "slice_yields": {
+    "stagnation": 735,
+    "seconds": 31
+  },
+  "compile_errors_by_phase": {
+    "singles": 2,
+    "random": 33
+  },
+  "disk_test": {
+    "trials": 200,
+    "files": 3,
+    "bytes": 83306
+  }
+}

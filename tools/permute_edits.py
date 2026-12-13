@@ -37,7 +37,7 @@ def bounds(src, name):
         raise ValueError('need one ordinary definition of ' + name)
     a = matches[0].end() - 1
     b = finish(masked, a)
-    if re.search(r'(?m)^\s*#|\bvolatile\b', masked[a:b]):
+    if re.search(r'(?m)^\s*#(?!\s*(?:define|undef)\b)|\bvolatile\b', masked[a:b]):
         raise ValueError('conditional/directive or volatile body')
     return a, b
 

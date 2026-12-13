@@ -10,7 +10,7 @@ from permute_edits import bounds, decl
 
 
 class Compiler:
-    """Verify once per run and reuse one private working directory per slot."""
+    """Verify once per run and use a private temporary directory per proposal."""
     def __init__(self, profile):
         self.flags = profile['flags']
         ent, root = cc.install(profile['install'])

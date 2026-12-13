@@ -1,9 +1,9 @@
 """Seeded full-TU Watcom search. Search results are review material only."""
 import argparse
 import csv
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from collections import Counter, deque
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from dataclasses import dataclass, replace
 import difflib
 from functools import lru_cache
 import json
@@ -11,12 +11,14 @@ import os
 from pathlib import Path
 import random
 import re
-import shutil
+import tempfile
 import subprocess
 import sys
 import time
 
 sys.dont_write_bytecode = True
+from permute_residue import residue
+from permute_plan import Choices, orders, plausible, weight
 from permute_build import Compiler, Expanded
 import capstone
 import cc
@@ -131,13 +133,35 @@ def object_key(data):
 
 def c_name(target):
     match = re.fullmatch(r'_(\w+)@\d+', target)
-    return match[1] if match else target.removesuffix('_')
+    if match:
+        return match[1]
+    return target[:-1] if target.endswith('_') else target.removeprefix('_')
+
+
+def source_name(src,target):
+    name = c_name(target)
+    if re.search(r'\b'+re.escape(name)+r'\s*\(',src):
+        return name
+    header = cc.SRC/'include'/'mac_names.h'
+    if '#include "mac_names.h"' in src and header.exists():
+        aliases = re.findall(r'^#define\s+(\w+)\s+'+re.escape(name)+r'\s*$',header.read_text('latin1'),re.M)
+        if len(aliases)==1:
+            return aliases[0]
+    return name
 
 
 def opportunities(rows, target, claimed, baseline):
     return {r['name']:dict(va=f"{r['va']:08x}", size=r['size'], closure=r.get('closure'))
             for r in rows if r['status']=='STRICT' and not r.get('held')
             and r['name']!=target and r['name'] not in claimed and r['name'] not in baseline}
+
+
+@dataclass(frozen=True)
+class ObjectBytes:
+    data: bytes
+
+    def read_bytes(self):
+        return self.data
 
 
 class Lane:
@@ -161,35 +185,47 @@ class Lane:
                 symbols.bind(self.ctx[2],name,int(rec['va'],16))
                 self.ctx[2].status.setdefault(name,'test-only')
         self.folder = folder
-        self.profile = cc.profile('base')
+        self.profile_name = args.profile or ('msvc42' if self.tu=='src/movie/mve_player.c' else 'base')
+        self.profile = cc.profile(self.profile_name)
         self.path = args.src.resolve()
         raw = self.path.read_bytes()
         self.crlf = b'\r\n' in raw
         self.src = raw.decode('latin1').replace('\r\n','\n')
         self.target = args.target
-        self.name = args.function or c_name(self.target)
+        self.name = args.function or source_name(self.src,self.target)
         self.cache = {}
         self.raw_cache = {}
         self.control = None
         self.counts = Counter()
-        self.input = folder/'base'
-        self.input.mkdir()
-        (self.input/self.path.name).write_bytes(raw)
-        for header in self.path.parent.glob('*.h'):
-            shutil.copyfile(header,self.input/header.name)
-        self.inputs = {p.name:sha256_file(p) for p in self.input.iterdir()}
+        self.input=self.path.parent
+        self.headers={p.name:p.read_bytes() for p in self.input.glob('*.h')}
+        self.inputs={name:sha256_bytes(data) for name,data in self.headers.items()}
+        self.inputs[self.path.name]=sha256_bytes(raw)
 
     def encode(self,s):
         return (s.replace('\n','\r\n') if self.crlf else s).encode('latin1')
 
-    def workspace(self,slot):
-        # Watcom can change register allocation with cwd length. Match
-        # cc.compile_one's cc/cXXXXXXXX relative to the run scratch root.
-        depth = len(str(self.folder))-len(os.environ['MDK_SCRATCH'])
-        return self.folder/str(slot).rjust(len('cc/cXXXXXXXX')-depth,'w')
+    def temporary(self):
+        # Same cwd length as cc.compile_one's cc/cXXXXXXXX. Independent
+        # contexts also clean up failed workers whose results are never read.
+        parent=Path(os.environ['MDK_SCRATCH'])/'cc'
+        parent.mkdir(exist_ok=True)
+        return tempfile.TemporaryDirectory(dir=parent,prefix='p')
+
+    def source(self,work,text):
+        for name,data in self.headers.items():
+            (work/name).write_bytes(data)
+        path=work/self.path.name
+        path.write_bytes(self.encode(text))
+        return path
 
     def prepare(self,initial):
-        work = self.workspace('pp')
+        if self.profile_name!='base':
+            return 'canonical driver'
+        with self.temporary() as td:
+            return self.expand(initial,Path(td))
+
+    def expand(self,initial,work):
         try:
             path,err = self.compiler.compile(self,work,self.encode(self.src),True)
             if err:
@@ -205,25 +241,28 @@ class Lane:
             return str(exc)
 
     def build(self,item):
-        index,s = item
-        work = self.workspace(index)
+        _,s = item
         cached = self.expanded.apply(s) if self.expanded else None
-        try:
-            if self.control is None:
-                obj = work/'unit.obj'
-                p = self.profile
-                rc,log = cc.compile_one(self.input/self.path.name,obj,p['flags'],p['install'],p['tool'],
-                                        extra_include=(self.path.parent,),
-                                        as_name=self.tu.removeprefix('src/') or None)
-                if rc:
-                    return None,log[:500],False
-            else:
-                obj,err = self.compiler.compile(self,work,self.encode(cached or s))
-                if err:
-                    return None,err,bool(cached)
-        except subprocess.TimeoutExpired:
-            return None,'timeout',bool(cached)
-        return obj,sha256_file(obj),bool(cached)
+        with self.temporary() as td:
+            work=Path(td)
+            try:
+                if self.control is None or self.profile_name!='base':
+                    obj = work/'unit.obj'
+                    p = self.profile
+                    rc,log = cc.compile_one(self.source(work,s),obj,p['flags'],p['install'],p['tool'],
+                                            extra_include=(self.path.parent,),
+                                            as_name=self.tu.removeprefix('src/') or None)
+                    if rc:
+                        return None,log[:500],False
+                else:
+                    obj,err = self.compiler.compile(self,work,self.encode(cached or s))
+                    if err:
+                        return None,err,bool(cached)
+                data=obj.read_bytes()
+                return ObjectBytes(data),sha256_bytes(data),bool(cached)
+            except subprocess.TimeoutExpired:
+                return None,'timeout',bool(cached)
+
 
     def evaluate(self,result):
         obj,raw,cached = result
@@ -243,7 +282,7 @@ class Lane:
                 raise
             self.counts['rejected']+=1
             return dict(error=str(exc),raw_sha256=raw)
-        digest = object_key(obj.read_bytes())
+        digest = object_key(obj.read_bytes()) if self.profile_name=="base" else sha256_bytes(obj.data[:4]+obj.data[8:])
         if digest in self.cache:
             self.counts['duplicates']+=1
             return dict(self.cache[digest],duplicate=True,raw_sha256=raw)
@@ -254,6 +293,7 @@ class Lane:
                 self.target+='_'
             if not self.control:
                 row = next((r for r in rows if r['name']==self.target),None)
+                self.residue = residue(row) if row else dict(kind="unplaced")
                 self.changes = parked.diagnose(row)[1] if row else []
             grade,self.control = assess(rows,self.target,self.control)
             grade['opportunities'] = opportunities(rows,self.target,
@@ -274,19 +314,19 @@ class Lane:
                                              'a/'+path,'b/'+path))
 
     def replay(self,item):
-        """Recheck the winner through the ordinary source/preprocessor gate."""
-        folder = self.folder/'review'
-        folder.mkdir()
-        for header in self.input.glob('*.h'):
-            shutil.copyfile(header,folder/header.name)
-        path = folder/self.path.name
-        path.write_bytes(self.encode(item.text))
-        rows,stamp = gate.rebuild(path,self.tu,'base',self.ctx,self.at,self.args.find or not self.at)
+        """Recheck the winner and incidental claims through the source gate."""
+        with self.temporary() as td:
+            path=self.source(Path(td),item.text)
+            rows,stamp=gate.rebuild(path,self.tu,self.profile_name,self.ctx,self.at,self.args.find or not self.at)
         result,_ = assess(rows,self.target,self.control)
         if any(item.record[k]!=v for k,v in result.items()):
             raise ValueError('fresh replay disagrees with search')
-        dump_json(folder/'receipt.json',dict(**stamp,tu=self.tu,test_only=bool(self.args.test_symbols),
-                                            rows=compare.receipt(rows)))
+        peers=opportunities(rows,self.target,self.ctx[2].claims.get(self.tu,()),self.control[1])
+        if peers!=item.record.get('opportunities',{}):
+            raise ValueError('fresh replay disagrees on incidental hits')
+        if (result['status']=='STRICT' and item.record['id']) or peers:
+            dump_json(self.folder/f"hit{item.record['id']}.receipt.json",
+                      dict(**stamp,tu=self.tu,test_only=bool(self.args.test_symbols),rows=compare.receipt(rows)))
 
 
 @dataclass
@@ -295,9 +335,41 @@ class Entry:
     steps: list
     record: dict
 
+    history: tuple = ()
+
     def rank(self):
         r = self.record
         return (r['status']!='STRICT',r['score'],r['status']=='DIFF',len(self.steps),r['id'])
+
+
+def drop_factor(src,history,index):
+    """Replay disjoint edits after dropping a variable-width edit.
+
+    Positions in history refer to successive source versions. A later edit
+    before the dropped range moves the range itself. A later edit after the
+    range moves by the dropped length delta. Never guess inside the range.
+    """
+    kept=[]
+    for j,(e,old) in enumerate(history):
+        if j==index:
+            start=e.start
+            end=start+len(e.replacement)
+            shift=len(old)-len(e.replacement)
+            continue
+        if j>index:
+            if e.end<=start:
+                start+=len(e.replacement)-len(old)
+                end+=len(e.replacement)-len(old)
+            elif e.start>=end:
+                e=replace(e,start=e.start+shift,end=e.end+shift)
+            else:
+                return None
+        if src[e.start:e.end]!=old:
+            return None
+        src=e.apply(src)
+        kept.append((e,old))
+    return src,tuple(kept)
+
 
 
 class Search:
@@ -310,15 +382,24 @@ class Search:
         self.exact = []
         self.incidental = {}
         self.neighbours = []
+        self.pending = {}
+        self.kind = 'operand'
+        self.plan = None
+        self.phase = 'random'
+        self.confirmed = None
         self.catalogue = lru_cache(maxsize=24)(lambda s:list(catalogue(s,lane.name)))
 
     def propose(self,n):
         batch = []
-        for _ in range(n*40):
+        tries = 0
+        while len(batch)<n:
             if self.neighbours:
-                e = self.neighbours.pop()
-                s,steps = e.apply(self.lane.src),[e.label]
+                parent = self.root
+                edits = self.neighbours.popleft()
+            elif self.phase!='random' or tries>=40*n:
+                break
             else:
+                tries+=1
                 start = self.rand.random()
                 if start<.25:
                     parent = self.root
@@ -328,27 +409,127 @@ class Search:
                     parent = self.rand.choice(self.beam)
                 if len(parent.steps)>=7:
                     parent = self.root
-                s,steps = parent.text,parent.steps.copy()
-                for step in range(2 if self.rand.random()<.54 else 1):
+                edits = []
+                current = parent.text
+                for _ in range(2 if self.rand.random()<.54 else 1):
                     try:
-                        opts = self.catalogue(s)
+                        opts = self.catalogue(current)
                     except ValueError:
-                        opts = []
+                        break
                     if not opts:
                         break
-                    e = self.rand.choice(opts)
-                    s = e.apply(s)
-                    steps.append(e.label)
+                    e = self.rand.choices(opts,[weight(self.kind,o.label) for o in opts])[0]
+                    edits.append(e)
+                    current = e.apply(current)
+            s = parent.text
+            history = []
+            for e in edits:
+                history.append((e,s[e.start:e.end]))
+                s = e.apply(s)
             digest = sha256_bytes(s.encode('latin1'))
             if digest in self.seen:
                 continue
             self.seen.add(digest)
-            if gate.violations(s):
+            if gate.violations(s) or not plausible(parent.text,s):
+                self.lane.counts['filtered']+=1
                 continue
-            batch.append((s,steps))
-            if len(batch)==n:
-                break
+            self.pending[s]=(parent,tuple(history))
+            batch.append((s,parent.steps+[e.label for e in edits]))
         return batch
+
+    def phases(self):
+        lane,args = self.lane,self.args
+        if args.choices_only:
+            yield 'choices',list(self.plan.products(args.choice_cap))
+            return
+        if args.trace:
+            from permute_trace import guided
+            edits,info = guided(lane,args,self.start)
+            self.meta['prediction'] = info
+            yield 'trace',[(e,) for e in edits]
+        ranked = orders(lane.src,lane.name,lane.residue)
+        self.meta['orders']=len(ranked)
+        self.meta['implicated']={e.start:h for e,h in ranked}
+        yield 'orders',[(e,) for e,h in ranked]
+        opts = self.catalogue(lane.src)
+        moves = ('narrow scope','lift scope')
+        yield 'scope',[(e,) for e in opts if e.label in moves]
+        if self.plan:
+            yield 'choices',list(self.plan.products(args.choice_cap))
+        singles = [e for e in opts if e.label not in moves]
+        self.rand.shuffle(singles)
+        singles.sort(key=lambda e:-weight(self.kind,e.label))
+        yield 'singles',[(e,) for e in singles]
+        yield 'random',[]
+
+    def confirm(self,entry,pool):
+        if entry.record.get('status')!='STRICT' and not entry.record.get('opportunities'):
+            return
+        self.lane.counts['confirmations']+=1
+        try:
+            pool.submit(self.lane.replay,entry).result()
+        except (ValueError,RuntimeError,subprocess.TimeoutExpired) as exc:
+            entry.record['error']='confirmation failed: '+str(exc)
+            self.meta.setdefault('failed_confirmation',[]).append(entry.record['id'])
+            return
+        if entry.record['status']=='STRICT' and not self.confirmed:
+            self.confirmed=entry
+            self.meta['confirmed']=entry.record['id']
+
+    def reduce(self,pool,logs):
+        """Remove one replayable factor at a time until no deletion wins."""
+        winner = self.confirmed
+        lane = self.lane
+        self.phase='minimise'
+        while len(winner.history)>1:
+            for i in range(len(winner.history)):
+                trial=drop_factor(lane.src,winner.history,i)
+                if trial is None:
+                    continue
+                text,hist=trial
+                factors=dict(e.names for e,_ in hist if e.label.startswith('choice '))
+                if self.plan and not self.plan.allowed(factors):
+                    continue
+                if gate.violations(text) or not plausible(lane.src,text):
+                    continue
+                digest=sha256_bytes(text.encode('latin1'))
+                source=sha256_bytes(lane.encode(text))
+                steps=[e.label for e,_ in hist]
+                if digest in self.seen:
+                    # A simpler hit may have drained in the winning batch.
+                    prior=next((r for r in self.exact if r.get('source')==source),None)
+                    if prior:
+                        winner=Entry(text,steps,prior,hist)
+                        break
+                    continue
+                self.seen.add(digest)
+                grade=lane.evaluate(pool.submit(lane.build,(0,text)).result())
+                lane.counts['minimisation']+=1
+                record=dict(id=lane.counts['compiles']-1,steps=steps,source=source,
+                            phase=self.phase,elapsed=round(time.perf_counter()-self.start,3),**grade)
+                candidate=Entry(text,steps,record,hist)
+                self.confirm(candidate,pool)
+                self.log(logs,candidate,winner,[winner.history[i]],removed=True)
+                self.accept(candidate)
+                if grade.get('status')=='STRICT' and 'error' not in record:
+                    winner=candidate
+                    break
+            else:
+                break
+        return winner
+
+
+    def log(self,logs,entry,parent,history,removed=False):
+        r=entry.record
+        t=dict(id=r['id'],parent=parent.record['id'],phase=self.phase,
+               edits=[dict(family=e.label,start=e.start,end=e.end,names=e.names) for e,_ in history],
+               delta=r['score']-parent.record['score'] if 'score' in r else None)
+        if removed:
+            t['removed']=True
+        for key in ('elapsed','source','object','status','score','cost','penalty','duplicate','error','opportunities'):
+            if r.get(key) is not None and (key!='opportunities' or r[key]):
+                t[key]=r[key]
+        print(json.dumps(t,separators=(',',':')),file=logs)
 
     def accept(self,entry):
         r = entry.record
@@ -357,7 +538,7 @@ class Search:
         for name,extent in r.get('opportunities',{}).items():
             if name not in self.incidental:
                 self.incidental[name] = dict(id=r['id'],elapsed=r['elapsed'],**extent)
-        if r['status']=='STRICT' or r.get('opportunities'):
+        if (r['status']=='STRICT' and r['id']) or r.get('opportunities'):
             (self.lane.folder/f"hit{r['id']}.diff").write_bytes(self.lane.encode(self.lane.diff(entry.text)))
         if r['status']=='STRICT':
             self.exact.append(r)
@@ -381,14 +562,15 @@ class Search:
             self.reserve[self.rand.randrange(48)] = entry
 
     def save(self):
-        for i,item in enumerate(self.beam[:5]):
+        for i,item in enumerate(self.beam[:self.args.keep]):
             (self.lane.folder/f'best{i}.diff').write_bytes(self.lane.encode(self.lane.diff(item.text)))
         dump_json(self.lane.folder/'summary.json',dict(
             **self.meta,elapsed=round(time.perf_counter()-self.start,3),counts=dict(self.lane.counts),
             unique_objects=len(self.lane.cache),baseline=self.root.record,
-            best=[item.record for item in self.beam[:5]],exact=self.exact,incidental=self.incidental))
+            best=[item.record for item in self.beam[:self.args.keep]],exact=self.exact,incidental=self.incidental))
 
     def run(self,pool,count,load):
+        """Yield stalled slices to the queue. Retain beam and dedup state."""
         lane,args = self.lane,self.args
         self.start = time.perf_counter()
         bounds(lane.src,lane.name)
@@ -400,62 +582,115 @@ class Search:
         self.root = Entry(lane.src,[],dict(id=0,steps=[],**initial))
         self.seen.add(sha256_bytes(lane.src.encode('latin1')))
         self.accept(self.root)
-        self.neighbours = self.catalogue(lane.src).copy()
-        self.rand.shuffle(self.neighbours)
-        self.neighbours.sort(key=lambda e: e.label.startswith(('real zero','group ','separate loops','coordinate pair')))
-        counts = Counter(e.label for e in self.neighbours)
-        print(lane.target,'applicable edits',len(self.neighbours),dict(counts),flush=True)
-        self.meta = dict(applicable=len(self.neighbours),edits=dict(counts),argv=sys.argv[1:],
+        self.kind=lane.residue['kind']
+        counts = Counter(e.label for e in self.catalogue(lane.src))
+        print(lane.target,self.kind,'applicable edits',sum(counts.values()),flush=True)
+        self.meta = dict(permuter=3,applicable=sum(counts.values()),edits=dict(counts),argv=sys.argv[1:],
                          profile=lane.profile,seed=args.seed,workers=count,load=load,
                          seconds=args.seconds,src=str(args.src),function=lane.name,
                          test_only=bool(args.test_symbols),inputs=lane.inputs,
-                         target=lane.target,tu=lane.tu,placements=lane.at)
-        dump_json(lane.folder/'peers.json',lane.control)
+                         target=lane.target,tu=lane.tu,placements=lane.at,residue=lane.residue,
+                         slices=[],fresh_review=False,source_hash=lane.inputs[lane.path.name])
+        if args.choices_only and not args.choices:
+            raise ValueError('--choices-only requires a sidecar')
+        if args.choices:
+            self.plan=Choices(lane.src,self.meta['source_hash'],load_json(args.choices),lane.control[1])
+        self.meta['protected']=lane.control[1]
         self.save()
-        print('baseline',self.root.record,flush=True)
-        self.meta['preprocessing'] = pool.submit(lane.prepare,initial).result()
-        if args.trace:
-            from permute_trace import guided
-            edits,info = guided(lane,args,self.start)
-            self.meta['prediction'] = info
-            self.neighbours.extend(reversed(edits))
-        with ((lane.folder/'trials.jsonl').open('w') as log,
-              (lane.folder/'diffs.jsonl').open('w') as diffs):
-            while not (self.exact and args.stop):
-                done = lane.counts['compiles']-1
-                remaining = args.iterations-done if args.iterations else 8
-                if remaining<=0 or (args.seconds and time.perf_counter()-self.start>=args.seconds):
+        self.confirm(self.root,pool)
+        if 'error' in self.root.record:
+            raise ValueError(self.root.record['error'])
+        if not self.confirmed:
+            self.meta['preprocessing'] = pool.submit(lane.prepare,initial).result()
+        self.phase=None
+        last = 0
+        best = self.root.record['score']
+        reason = 'baseline' if self.confirmed else None
+        slice_start = self.start
+        with (lane.folder/'trials.jsonl').open('w') as logs:
+            phases = self.phases()
+            while not reason:
+                if args.choices_only and self.phase=='choices' and not self.neighbours:
+                    reason='choices'
                     break
-                batch = self.propose(min(8,remaining))
+                done = lane.counts['compiles']-1
+                now=time.perf_counter()
+                if args.deadline and now>=args.deadline:
+                    reason='deadline'
+                    break
+                if args.iterations and done>=args.iterations:
+                    reason='iterations'
+                    break
+                while not self.neighbours and self.phase!='random':
+                    self.phase,edits=next(phases)
+                    self.meta['phase']=self.phase
+                    self.neighbours=deque(edits)
+                    if args.choices_only:
+                        break
+                    if self.phase=='singles':
+                        last=done
+                timed = args.seconds and now-slice_start>=args.seconds
+                stalled = self.phase in ('singles','random') and done-last>=args.patience
+                if timed or stalled:
+                    reason='stagnation' if stalled else 'seconds'
+                    self.meta['slices'].append(dict(reason=reason,trial=done))
+                    if not args.deadline:
+                        break
+                    self.meta['stop_reason']=reason
+                    self.save()
+                    self.catalogue.cache_clear()
+                    yield self.meta
+                    slice_start=time.perf_counter()
+                    self.start+=slice_start-now
+                    last=done
+                    reason=None
+                    continue
+                remaining = args.iterations-done if args.iterations else 8
+                width = (1 if done<8 else 4) if self.phase=='orders' else 8
+                batch = self.propose(min(width,remaining))
                 if not batch:
+                    if self.phase!='random':
+                        continue
+                    reason='exhausted'
                     self.meta['exhausted']=True
                     break
                 for j,result in enumerate(pool.map(lane.build,enumerate(s for s,_ in batch))):
                     s,steps=batch[j]
+                    parent,history=self.pending.pop(s)
                     grade = lane.evaluate(result)
-                    record = dict(id=done+j+1,steps=steps,elapsed=round(time.perf_counter()-self.start,3),
+                    record = dict(id=done+j+1,steps=steps,phase=self.phase,
+                                  elapsed=round(time.perf_counter()-self.start,3),
                                   source=sha256_bytes(lane.encode(s)),**grade)
-                    print(json.dumps(record),file=log)
-                    print(json.dumps(dict(id=record['id'],diff=lane.diff(s))),file=diffs)
-                    self.accept(Entry(s,steps,record))
-                log.flush()
-                diffs.flush()
-                if done%64==0 or (self.exact and self.exact[-1]['id']>done):
+                    entry=Entry(s,steps,record,parent.history+history)
+                    self.confirm(entry,pool)
+                    self.log(logs,entry,parent,history)
+                    self.accept(entry)
+                    if record.get('score',best)<best and 'error' not in record:
+                        best,last=record['score'],record['id']
+                logs.flush()
+                if self.confirmed:
+                    reason='confirmed'
+                elif done%64==0:
                     self.save()
-        self.meta['search_seconds'] = round(time.perf_counter()-self.start,3)
-        self.meta['fresh_review'] = False
+            self.meta['stop_reason']=reason
+            self.meta['search_seconds'] = round(time.perf_counter()-self.start,3)
+            if self.confirmed:
+                winner=self.reduce(pool,logs)
+                self.meta['minimal']=winner.record['id']
+                self.beam=[winner]+[x for x in self.beam if x.record is not winner.record]
         self.save()
         pool.submit(lane.replay,self.beam[0]).result()
         self.meta['fresh_review'] = True
         self.save()
-        print('best',self.beam[0].record,'counts',lane.counts,'hits',len(self.exact),flush=True)
+        print(lane.target,reason,lane.counts['compiles'],self.beam[0].record['status'],flush=True)
+        return self.meta
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('src',type=Path,nargs='?')
     parser.add_argument('target',nargs='?')
-    parser.add_argument('--queue',type=Path,help='CSV with TU,name and optional src,function,seconds')
+    parser.add_argument('--queue',type=Path,help='CSV with TU,name and optional va,src,function,seconds,choices')
     parser.add_argument('--root',type=Path,default=BUILD/'perm',help='scratch parent under build/')
     parser.add_argument('--function',help='C identifier if target is a decorated OMF public')
     parser.add_argument('--tu',default='')
@@ -472,11 +707,31 @@ def main():
     parser.add_argument('--saved-bytes',type=int,default=0,help='saved bytes below EBP before locals')
     parser.add_argument('--iterations',type=int)
     parser.add_argument('--seconds',type=int)
-    parser.add_argument('--stop',action='store_true',help='stop after first batch with a STRICT result')
-    parser.add_argument('--out',required=True,help='fresh short directory name under build/perm')
+    parser.add_argument('--stop',action='store_true',help='compatibility flag, confirmation is now the default')
+    parser.add_argument('--patience',type=int,default=64)
+    parser.add_argument('--choices',type=Path)
+    parser.add_argument('--choices-only',action='store_true',help='restrict search to the supplied products')
+    parser.add_argument('--choice-cap',type=int,default=128)
+    parser.add_argument('--minutes',type=float,help='queue campaign wall budget, recycle stalled rows')
+    parser.add_argument('--profile',choices=('msvc42','base'))
+    parser.add_argument('--keep',type=int,default=3)
+    parser.add_argument('--clean',type=Path)
+    parser.add_argument('--out',help='fresh short directory name under build/perm')
     args=parser.parse_args()
     if bool(args.trace)!=bool(args.home_ids) or args.samples<=0 or args.saved_bytes<0:
         parser.error('use --trace with --home-ids, positive samples and nonnegative saved bytes')
+    if args.clean:
+        from permute_clean import clean_runs
+        print(clean_runs(args.clean))
+        return
+    if not args.out or args.keep<1:
+        parser.error('expected --out and positive --keep')
+    if args.choices_only and args.trace:
+        parser.error('choice-only search cannot use trace proposals')
+    args.deadline=None
+    if args.patience<1 or args.choice_cap<1 or (args.minutes is not None and
+            (not args.queue or not 0<args.minutes<float('inf'))):
+        parser.error('positive patience, choice cap and queue-only minutes required')
     if args.queue:
         if args.src or args.target or args.trace or args.test_symbols or args.function or args.tu or args.at:
             parser.error('queue uses per-row sources, TUs and functions, no trace or fixture')
@@ -495,45 +750,81 @@ def main():
     folder = args.root.resolve()/args.out
     folder.mkdir(exist_ok=False,parents=True)
     os.environ['MDK_SCRATCH']=str(folder)
+    dump_json(folder/'summary.json',dict(permuter=3,state='starting'))
     count,load = workers(args.jobs)
     compiler = Compiler(cc.profile('base'))
     ctx = gate.context(symbols.ledger())
     with ThreadPoolExecutor(count) as pool:
-        def run(options,directory):
-            search = Search(Lane(options,directory,compiler,ctx),options)
-            search.run(pool,count,load)
+        def search(options,directory):
+            return Search(Lane(options,directory,compiler,ctx),options).run(pool,count,load)
         if not args.queue:
-            run(args,folder)
+            next(search(args,folder),None)
             return
         with args.queue.open(encoding='utf-8-sig',newline='') as f:
             rows = list(csv.DictReader(f))
         if not rows or not {'TU','name'} <= rows[0].keys():
             parser.error('expected nonempty CSV with TU,name')
-
-        def process(item):
-            i,row = item
-            directory = folder/f'q{i:03}'
-            directory.mkdir()
-            result = dict(directory=directory.name,target=row['name'],tu=row['TU'])
+        start=time.perf_counter()
+        if args.minutes:
+            args.deadline=start+args.minutes*60
+        results=[dict(directory=f'q{i:03}',target=r['name'],tu=r['TU'],reason='pending') for i,r in enumerate(rows)]
+        sessions={}
+        def process(i):
+            row,result=rows[i],results[i]
+            directory=folder/result['directory']
             try:
-                options = argparse.Namespace(**vars(args))
-                options.tu,options.target = row['TU'],row['name']
-                options.src = Path(row.get('src') or options.tu)
-                options.function = row.get('function')
-                options.seconds = int(row.get('seconds') or args.seconds)
-                if options.seconds<1 or options.src.suffix.lower()!='.c':
-                    raise ValueError('expected positive seconds and C source')
-                run(options,directory)
+                if i not in sessions:
+                    directory.mkdir()
+                    options = argparse.Namespace(**vars(args))
+                    options.tu,options.target = row['TU'],row['name']
+                    options.src = Path(row.get('src') or options.tu)
+                    options.function = row.get('function')
+                    if row.get('va'):
+                        options.at=[options.target+'='+row['va']]
+                        options.find=True
+                    if row.get('choices'):
+                        options.choices=Path(row['choices'])
+                    options.seconds = int(row.get('seconds') or args.seconds)
+                    if options.seconds<1 or options.src.suffix.lower()!='.c':
+                        raise ValueError('expected positive seconds and C source')
+                    sessions[i]=search(options,directory)
+                try:
+                    meta=next(sessions[i])
+                    again=True
+                except StopIteration as exc:
+                    meta=exc.value
+                    again=False
+                result.update(residue=meta['residue'],reason=meta['stop_reason'],
+                              slices=len(meta['slices']),confirmed=meta.get('confirmed'),
+                              fresh_review=meta['fresh_review'])
+                return again
             except Exception as exc:
-                result['error'] = str(exc)
+                result.update(error=str(exc),reason='error')
                 print(directory,repr(exc),file=sys.stderr,flush=True)
-            return result
+                return False
 
-        # Controllers never compile on their own threads. Bound active lanes
-        # so a long queue does not spend every budget waiting for a worker.
-        with ThreadPoolExecutor(min(len(rows),count,max(2,(count+3)//4))) as controllers:
-            results = list(controllers.map(process,enumerate(rows)))
-        dump_json(folder/'queue.json',dict(workers=count,load=load,results=results))
+        # A stalled row goes to the back only in a timed campaign. A resumed
+        # row keeps its source hashes, object cache, random state and beam.
+        ready = deque(range(len(rows)))
+        active = {}
+        capacity = min(len(rows),count,max(2,(count+3)//4))
+        with ThreadPoolExecutor(capacity) as controllers:
+            while ready or active:
+                while ready and len(active)<capacity:
+                    i=ready.popleft()
+                    if args.deadline and time.perf_counter()>=args.deadline and i not in sessions:
+                        results[i]['reason']='unstarted'
+                        continue
+                    active[controllers.submit(process,i)]=i
+                if active:
+                    for future in wait(active,return_when=FIRST_COMPLETED).done:
+                        i=active.pop(future)
+                        if future.result():
+                            ready.append(i)
+                        else:
+                            sessions.pop(i,None)
+                dump_json(folder/'summary.json',dict(permuter=3,workers=count,load=load,results=results,
+                          elapsed=round(time.perf_counter()-start,3)))
         if any('error' in r for r in results):
             raise SystemExit(1)
 

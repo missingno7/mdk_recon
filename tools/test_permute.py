@@ -228,9 +228,160 @@ class Ranking(unittest.TestCase):
             self.assertEqual(permute.workers()[0],2)
 
 
+class Planning(unittest.TestCase):
+    def test_orders(self):
+        from permute_plan import orders
+        src='void f(void)\n{\n    int a, *b, c[4];\n    char *d, e;\n}'
+        edits=orders(src,'f',{})
+        self.assertEqual(len(edits),119)
+        self.assertEqual(len({e.apply(src) for e,_ in edits}),119)
+        for e,_ in edits:
+            self.assertIn('*b',e.replacement)
+            self.assertIn('c[4]',e.replacement)
+            self.assertIn('*d',e.replacement)
+        src='void f(void)\n{\n    int a = next(1, 2), b;\n    int c = a + b;\n}'
+        (edit,_),=orders(src,'f',{})
+        self.assertEqual(edit.names,('b','a','c'))
+        self.assertIn('next(1, 2)',edit.replacement)
+        self.assertFalse(orders(src.replace('b;','b = a;'),'f',{}))
+        self.assertFalse(orders('void f(void)\n{\n    int a;\n    /* bind */\n    int b;\n}','f',{}))
+
+    def test_residue(self):
+        def classify(left,right,**kwargs):
+            return permute.residue(Ranking.row(want=bytes.fromhex(left),got=bytes.fromhex(right),**kwargs))
+        self.assertEqual(classify('89c1 41','89c2 42')['kind'],'effective match')
+        self.assertNotEqual(classify('89c1 41','89c2 41')['kind'],'effective match')
+        self.assertNotEqual(classify('89c1 48','89c2 4a')['kind'],'effective match')
+        self.assertEqual(classify('8b45fc 8945f8','8b45f8 8945fc')['permutation'],True)
+        self.assertEqual(classify('40 4b','4b 40')['kind'],'reorder')
+        self.assertEqual(classify('40 4b','4b')['kind'],'insert/delete')
+        self.assertEqual(classify('e800000000','e811112222',fields=list(range(1,5)))['kind'],'relocation')
+        self.assertEqual(classify('e800000000','e811112222',status='RELOC_NORMALIZED',
+                                  unknown=list(range(1,5)))['kind'],'relocation')
+
+    def test_choices(self):
+        from permute_plan import Choices
+        plan={'spans':{'left':dict(text='aa',alternatives=['a','aaa']),
+                       'right':dict(text='bb',alternatives=['b'])},
+              'protected':['peer_'],'forbid':[{'left':2,'right':1}]}
+        def choices():
+            return Choices('aa bb','hash',{'hash':plan},['peer_'])
+        c=choices()
+        self.assertEqual(len(list(c.products(2))),2)
+        results=[]
+        for product in c.products(10):
+            text=c.src
+            for edit in product:
+                text=edit.apply(text)
+            results.append(text)
+        self.assertEqual(results,['a bb','aaa bb','aa b','a b'])
+        with self.assertRaises(ValueError):
+            Choices('aa bb','stale',{'hash':plan},['peer_'])
+        with self.assertRaises(ValueError):
+            Choices('aa bb','hash',{'hash':plan},[])
+        plan['spans']['right']['text']='aa b'
+        with self.assertRaises(ValueError):
+            choices()
+
+    def test_filter_and_weight(self):
+        from permute_plan import plausible,weight
+        for bad in ['x = x;', 'y ^ 0', '(0,x)', 'if (1) x++;']:
+            self.assertFalse(plausible('',bad))
+        self.assertTrue(plausible('if (1) x++;','if (1) y++;'))
+        self.assertTrue(plausible('','if (i) x++;'))
+        self.assertGreater(weight('reorder','statement order'),weight('reorder','counter type'))
+        self.assertGreater(weight('register','counter type'),weight('register','statement order'))
+
+    def test_minimise_offsets(self):
+        from permute_edits import Edit
+        hist=((Edit('change',2,3,'FOO'),'c'),
+              (Edit('earlier',0,1,'AB'),'a'),
+              (Edit('later',7,8,'E'),'e'))
+        result,kept=permute.drop_factor('abcde',hist,0)
+        self.assertEqual(result,'ABbcdE')
+        self.assertEqual(kept[1][0].start,5)
+        self.assertIsNone(permute.drop_factor('abcde',hist[:1]+((Edit('inside',3,4,'U'),'O'),),0))
+
+    def test_drain_smaller_hit(self):
+        from permute_edits import Edit
+        from collections import Counter
+        search=permute.Search(SimpleNamespace(src='abc',encode=str.encode,counts=Counter()),
+                              SimpleNamespace(seed=1))
+        hist=((Edit('left',0,1,'AA'),'a'),(Edit('right',3,4,'C'),'c'))
+        search.confirmed=permute.Entry('AAbC',['left','right'],dict(id=1),hist)
+        digest=permute.sha256_bytes(b'abC')
+        search.seen.add(digest)
+        search.exact=[dict(id=2,source=digest)]
+        result=search.reduce(None,None)
+        self.assertEqual(result.record['id'],2)
+        self.assertEqual(result.steps,['right'])
+
+    def test_confirm_disagreement_is_rejected(self):
+        from collections import Counter
+        def disagree(entry):
+            raise ValueError('replay changed')
+        lane=SimpleNamespace(counts=Counter(),replay=disagree)
+        search=permute.Search(lane,SimpleNamespace(seed=1))
+        search.meta={}
+        item=permute.Entry('candidate',[],dict(id=1,status='STRICT'))
+        with permute.ThreadPoolExecutor(1) as pool:
+            search.confirm(item,pool)
+        search.accept(item)
+        self.assertIsNone(search.confirmed)
+        self.assertEqual(search.exact,[])
+        self.assertEqual(search.meta['failed_confirmation'],[1])
+
+
+    def test_cleanup(self):
+        from permute_clean import clean_runs
+        with tempfile.TemporaryDirectory(dir=os.environ.get('PERMUTE_TEST_ROOT',permute.BUILD)) as td:
+            d=Path(td)
+            (d/'summary.json').write_text('{"permuter":3}')
+            for n in ('0','base','pp','wwwww3','review','unknown'):
+                (d/n).mkdir()
+                (d/n/'file.c').write_text('stale')
+            for n in ('hit7.diff','hit7.receipt.json','review/receipt.json','best0.diff','trials.jsonl'):
+                (d/n).write_text('keep')
+            clean_runs(d)
+            self.assertEqual(clean_runs(d),0)
+            self.assertEqual({f.relative_to(d).as_posix() for f in d.rglob('*') if f.is_file()},
+                             {'summary.json','unknown/file.c','hit7.diff','hit7.receipt.json',
+                              'review/receipt.json','best0.diff','trials.jsonl'})
+        with self.assertRaises(ValueError):
+            clean_runs(permute.BUILD)
+
+    def test_temporary_interrupt(self):
+        with tempfile.TemporaryDirectory(dir=os.environ.get('PERMUTE_TEST_ROOT',permute.BUILD)) as td, patch.dict(os.environ,MDK_SCRATCH=td):
+            lane=object.__new__(permute.Lane)
+            with self.assertRaises(KeyboardInterrupt):
+                with lane.temporary() as path:
+                    (Path(path)/'unit.obj').write_bytes(b'temporary')
+                    raise KeyboardInterrupt
+            self.assertFalse(Path(path).exists())
+
+
+
+
 @unittest.skipUnless(os.environ.get('PERMUTE_INTEGRATION')=='1',
                      'set PERMUTE_INTEGRATION=1 with the core14 fixture installed')
 class Watcom(unittest.TestCase):
+    def test_disk_bound_200(self):
+        root=Path(os.environ.get('PERMUTE_TEST_ROOT',permute.BUILD/'perm'))
+        root.mkdir(exist_ok=True,parents=True)
+        with tempfile.TemporaryDirectory(dir=root) as td:
+            command=[sys.executable,'-B','tools/permute.py','src/share/window.c','_window_proc@16',
+                     '--tu','src/share/window.c','--root',td,'--out','bounded','--seed','5505',
+                     '--iterations','200','--patience','256','--jobs','4']
+            subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
+            d=Path(td)/'bounded'
+            files=[p for p in d.rglob('*') if p.is_file()]
+            self.assertEqual(len((d/'trials.jsonl').read_text().splitlines()),200)
+            self.assertLessEqual(len(files),50)
+            self.assertLessEqual(len(list(d.glob('best*.diff'))),3)
+            self.assertFalse(any(p.suffix in ('.c','.i','.h','.obj') for p in files))
+            print('200 trials',len(files),'files',sum(p.stat().st_size for p in files),'bytes',flush=True)
+
+
     def test_seed_and_fresh_gate(self):
         fixture=Path('candidates/core14')
         root=Path(os.environ.get('PERMUTE_TEST_ROOT',permute.BUILD/'perm'))
@@ -256,11 +407,11 @@ class Watcom(unittest.TestCase):
             summary=permute.load_json(output/'summary.json')
             self.assertTrue(summary['fresh_review'] and summary['test_only'])
             self.assertEqual(summary['baseline']['status'],'DIFF')
-            self.assertEqual(summary['counts']['compiles'],9)
-            self.assertGreater(summary['counts']['duplicates'],0)
+            self.assertLessEqual(summary['counts']['compiles'],9)
+            self.assertEqual(summary['stop_reason'],'confirmed')
             self.assertEqual(summary['best'][0]['status'],'STRICT')
-            review=permute.load_json(output/'review/receipt.json')
-            permute.gate.protect(permute.load_json(output/'peers.json')[1],
+            review=permute.load_json(output/f"hit{summary['minimal']}.receipt.json")
+            permute.gate.protect(summary['protected'],
                                  permute.gate.accepted(review['rows']))
             self.assertTrue(review['test_only'])
             print(name,summary['workers'],'worker(s)',flush=True)

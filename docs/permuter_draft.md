@@ -23,93 +23,203 @@ an existing binding. A fixture is a test-only unproven symbol database for the
 current oracle. It can supply bindings alongside placements. **Every result
 using a fixture is conditional and ineligible for acceptance.**
 
-The program copies the input and adjacent headers into scratch. Use the same
-header tree throughout a run. The control uses `cc.compile_one` with the
-`base` profile, including the TU-relative compiler filename when supplied.
-Search workers reuse the verified compiler installation and private work
-directories. Each target tries preprocessing once. Reuse requires an identical
-control object key and an unchanged declaration prefix in the expanded text.
-Only permutations of plain declaration lines within that prefix use this cache.
-Other trials compile from source. Check `preprocessing` and `counts.preprocessed`.
-The preparation probes and fresh gate replay are outside the trial count.
-Paths for nested includes can still refer to the original lane. Keep them
-short and available. There is no flag search.
+The driver reads the baseline once. Keep adjacent and nested headers stable
+throughout the run. The control uses `cc.compile_one` with the `base` profile
+and TU-relative filename. The movie TU `src/movie/mve_player.c` uses
+`msvc42`. Use `--profile` only for an explicitly reviewed override.
+Watcom workers reuse the verified installation. Each target tries preprocessing
+once. Reuse requires an identical control object key and an unchanged declaration
+prefix in the expanded text. Only permutations of plain declaration lines
+within that prefix use this cache. Check `preprocessing` and
+`counts.preprocessed`. Other trials compile from source.
 
 * `--iterations` budgets proposed TU builds after the control, including
   compiler failures. The default is 128 if neither budget is supplied.
-  `--seconds` bounds admission of batches after loading the lane context.
-  If both are given, the first limit wins. The current batch of up to eight
-  builds drains. The winner also gets a fresh gate preprocessing and build.
-  These two invocations are outside the search count. Check `counts.compiles`
-  for actual search attempts including the baseline, and `elapsed` for
-  seconds including the final replay.
+  `--seconds` bounds admission of batches. With both, the first limit wins.
+  The current batch drains. `counts.compiles` includes the control and any
+  minimisation trials. Preparation, confirmation and final replay use extra
+  invocations. `confirmed` identifies the first successful trial, zero for
+  an already STRICT baseline.
 * `--jobs` defaults to 75% of logical CPUs. A startup load sample limits the
-  pool to estimated idle CPUs less two, with a minimum of one.
-  A worker only builds an isolated source/object pair. Results enter the
-  search in submission order. Use a fixed iteration budget and `--seed` for
-  replay. Wall time, temporary paths and raw OMF hashes can vary.
-* `--beam` defaults to ten distinct objects. The search first tries individual
-  proposals, including grouped edits. Then it restarts from the baseline,
-  samples the beam and retains a separate pool of peer-safe sources including
-  neutral and worse parents. Two edits can be composed before either is
-  scored. A failed sampling batch can end a run early. This says nothing
-  about exhaustive coverage. `--stop` drains the first batch with a target
-  STRICT result, including conditional fixture hits.
+  pool to estimated idle CPUs less two, with a minimum of one. Results enter
+  the search in submission order. Use a fixed iteration budget and `--seed`
+  for replay. Wall time, temporary paths and raw object hashes can vary.
+
+## Search order
+
+1. Read `residue` in the summary. The diagnostic compares mnemonic sequences
+   and operand shapes. An `effective match` requires consistent, one-to-one
+   register renaming including subregister aliases and implicit uses. It is
+   **diagnostic only**. `stack-home` reports the displacement map, whether
+   it permutes the same slots, and whether register changes accompany it.
+   `stack/register` flags a first storage change with reordered mnemonics.
+   `reorder` with `pure=true` preserves the instruction multiset. Other
+   labels include `register`, `insert/delete`, `operand` and `relocation`.
+   Always check the independent verifier status, especially for unknown fixups.
+2. After any requested trace proposals, enumerate declaration orders. Contiguous
+   simple declaration lines form a group. Commas within calls stay in the
+   initializer. Each pointer or array retains its declarator. Initialization
+   order and name dependencies constrain the permutations. The tool enumerates
+   all legal orders in each recognized group of up to five names, with sliding
+   five-name windows in larger groups. Comments, blank lines, nested scopes and
+   unsupported syntax separate groups. `orders` excludes the baseline.
+   `implicated` ranks hypotheses using the first differing operands, widths,
+   address exposure and first source use. It does not prove a variable mapping.
+   Scope moves follow. Source and object hashes suppress repeated work.
+3. Try scoped choices, then individual catalogue edits. Finish with weighted
+   random walks. Register changes favor temporaries, copies and types,
+   stack changes favor declarations and scope, and reorders favor swaps.
+   The beam defaults to ten objects. Neutral and regressing peer-safe sources
+   remain available as parents. The plausibility filter rejects newly introduced
+   self-assignment, XOR with zero, comma-zero expressions and constant-true
+   if wrappers. Review source semantics independently.
+4. Stop admitting batches after the first freshly confirmed target STRICT.
+   `--stop` is retained for compatibility. Failed confirmations are excluded.
+   Minimise by dropping replayable edit factors while respecting constraints
+   and protection. A declaration order is one factor. `minimal` identifies
+   the final choice. This greedy step gives no global minimum guarantee.
+   The winner is rebuilt again from plain source through the gate.
 
 ## Run a queue
 
 Use a CSV with columns `TU,name` for the canonical path and public. Optional
-`src`, `function` and `seconds` override the source path, C spelling and
-per-function budget. Paths are relative to the repository root.
+`va` gives a hexadecimal placement hint and enables masked search for peers.
+`src`, `function`, `choices` and `seconds` override the source path, C spelling,
+choice file and per-function budget. Paths are relative to the repository root.
 
-```powershell
-python -B tools/permute.py --queue research/perm5/queue.csv --seconds 120 --seed 27 --stop --out batch1
-```
+~~~powershell
+python -B tools/permute.py --queue research/perm5/queue.csv --seconds 120 --minutes 60 --seed 5505 --out batch1
+~~~
 
 Active functions share one compiler pool. Each admits at most eight builds
-per batch. The timer starts when that function begins search, including
-control, preparation and worker waits. Batch draining and final review can
-extend elapsed time. Each row has its own directory, starting at `q000`.
-`queue.json` lists directories, startup load, pool size and row errors. Other
-rows continue on failure and the command exits nonzero if any failed.
-Use `--root` for a different scratch parent under `build/`. Trace guidance
-and test fixtures are single-target options.
+per batch. The timer includes control, preparation and worker waits. Batch
+draining and review can extend elapsed time. Each row has its own directory,
+starting at `q000`. The top-level `summary.json` lists directories, residue,
+startup load, pool size and errors. Other rows continue on failure and the
+command exits nonzero if any failed. Use `--root` for a different scratch
+parent under `build/`. Trace guidance and test fixtures are single-target options.
 
-## Review a result
+By default, stop after a pass or `--patience 64` trials without score
+improvement in the singles and random phases, checked at batch boundaries.
+This preserves the deterministic combinations within the time and iteration
+budgets. The next waiting row takes the free controller. With `--minutes`,
+the queue revisits stalled or timed-out rows at the back, preserving the beam,
+random state and deduplication caches. `--seconds` then limits each active
+slice. A completed, matched or exhausted row retires. The global wall deadline
+ends admission, followed by final replays. The run can finish early if every
+row retires.
 
-```powershell
+## Scoped choices for reasoning lanes
+
+Start from the exact baseline bytes. Use its lower-case SHA-256 as a top-level
+JSON key. The summary records `source_hash`. Give each site a unique name,
+an exact, nonempty `text` occurring once, and a list of replacement strings.
+Write line breaks as JSON `\n` even for CRLF files. Spans cannot overlap.
+They may cover a helper and its caller in the same TU. Option zero keeps the
+original. Positive options are one-based indices. Each object in `forbid`
+excludes products satisfying all its entries. For example, `{"a":1,"b":0}`
+requires a change at b when choosing a's first alternative. `protected`
+requires the specified public names to be STRICT at baseline. The entire
+baseline STRICT set remains protected on every build.
+
+The tool enumerates singles, then pairs and larger products in JSON order,
+up to `--choice-cap` (default 128 allowed nonbaseline products). A losing
+or rejected single never prunes a pair. The constraints govern the choice
+products. Use `--choices-only` to skip automatic edits entirely, including the
+declaration pass. Otherwise automatic edits still run if the choices miss. Keep each idea
+small, ideally one to three alternatives. Use `--choices FILE` for a single
+lane or set the CSV column. A stale digest, ambiguous text or missing protected
+peer fails that row.
+
+### Worked historical example
+
+The parent of `f69dde1` has 44 differing bytes in `delayPoly_`. Save this
+as `build/dp/choices.json` after creating the short scratch directory.
+
+~~~json
+{
+  "c73c0f4faa9208ba6d0e7b34a9587ca4b448e7fabe29e859af083cf703dfca8d": {
+    "spans": {
+      "threshold": {
+        "text": "if (p->angvel < 0) {",
+        "alternatives": [
+          "if (p->angvel < 0.0) {",
+          "if (0 > p->angvel) {"
+        ]
+      },
+      "countdown": {
+        "text": "p->angvel -= g_timing.g_frame_dt_ticks;",
+        "alternatives": [
+          "p->angvel = p->angvel - g_timing.g_frame_dt_ticks;"
+        ]
+      }
+    },
+    "protected": [
+      "ENDLEV_Run_"
+    ],
+    "forbid": [
+      {
+        "threshold": 2,
+        "countdown": 1
+      }
+    ]
+  }
+}
+~~~
+
+~~~powershell
+python -B -c "import subprocess,pathlib; pathlib.Path('build/dp/endlev.c').write_bytes(subprocess.check_output(['git','show','f69dde1^:src/main/endlev.c']))"
+python -B tools/permute.py build/dp/endlev.c delayPoly_ --tu src/main/endlev.c --choices build/dp/choices.json --iterations 8 --out delay
+~~~
+
+The first threshold alternative alone recovered a 72-byte STRICT result
+with pending binding. Reversing the comparison or expanding the assignment
+alone produced the control object. The first threshold alternative paired
+with the assignment also matched. Keep the smaller change.
+
+## Review and storage
+
+~~~powershell
 $r = 'build/perm/nodes1'
 $s = Get-Content -Raw "$r/summary.json" | ConvertFrom-Json
 $s.baseline
 $s.best
 $s.exact
 Get-Content "$r/best0.diff"
-python -B tools/try.py "$r/review/col_lut.c" --scratch "$r/check" --tu src/main/col_lut.c --placements candidates/core02/col_lut.placements.json --diff --hide-unresolved
-```
+~~~
 
-The baseline can win. Its diff is empty. Up to five ranked diffs are relative
-to the unchanged input. `review/` contains the first source and its fresh
-`gate.rebuild` receipt. Require a successful exit and `fresh_review=true`.
-`peers.json` holds the baseline metrics and protected public records.
-`trials.jsonl` gives every proposed build's ordinal, source digest, edits,
-outcome and elapsed time. `diffs.jsonl` has the corresponding unified diffs.
-The full peer-safe STRICT list includes distinct sources with identical
-objects. Each has a `hit<ID>.diff`. Only the top result gets automatic fresh
-replay. Rebuild any other choice independently with the original lane options.
+The unchanged baseline can win with an empty diff. Require a successful exit
+and `fresh_review=true`. `--keep` defaults to three ranked diffs. Every
+confirmed target or incidental trial has a `hit<ID>.diff` and
+`hit<ID>.receipt.json`. Inspect the patch against the original input and
+rebuild it independently before acceptance. The summary contains `protected`
+and maps each new, unclaimed, unheld STRICT peer to its first trial under
+`incidental`. A peer alone does not stop target search.
 
-`applicable` and `edits` report the initial catalogue size and counts by
-kind before sampling. They do not predict the number of compilable variants.
-Each peer-safe trial reports new unclaimed, unheld STRICT peers under
-`opportunities`. The summary's `incidental` maps each such peer to its first
-trial ID and extent. Inspect its `hit<ID>.diff` and replay it separately.
-An incidental hit alone does not trigger `--stop`.
+`applicable` and `edits` count initial catalogue edits. Some fail to compile
+and composed edits can reach more sources. `trials.jsonl` combines the trial
+and effect logs. Each line records the trial and parent IDs, phase, edit
+families, names, character offsets in the current LF-normalized input, source
+and object hashes when available, score change, target cost, peer penalty,
+opportunities and errors. Negative delta improves the score. Multiple edits
+share a joint effect. Join to the summary for the baseline residue. An edit
+marked `removed` describes a minimisation attempt.
+
+Builds and replay use temporary directories. The tool retains no per-trial
+sources or objects. To prune legacy scratch in an **inactive** run, use
+`python -B tools/permute.py --clean build/perm/oldrun`. This recognizes
+permuter summaries, removes known work slots and redundant logs, and preserves
+summaries, diffs, receipts and the trial log. Select a directory below
+`build/`. Never clean a live run.
+
+
 
 `compare.Comparison.reports` is the verdict authority. It uses the project
 inventory and symbol context, resolves fixups and checks complete extents.
 The tool rejects public set changes or losses of any baseline STRICT record
 via `gate.protect`. A cache key omits OMF THEADR and Watcom dependency records
 containing temporary paths and timestamps. It retains all code, data and
-fixups. The raw SHA-256 is logged separately.
+fixups. Ranked records include the raw SHA-256.
 
 The smaller diagnostic score wins within a verdict tier. It adds differing
 bytes, four times a weighted instruction edit cost and twice the absolute
@@ -170,6 +280,7 @@ The prediction is a heuristic even for a zero-loss proposal.
 `python -B tools/test_permute.py` runs the fast controls. To also compare two
 real seeded runs with different concurrency requests, set
 `$env:PERMUTE_INTEGRATION = '1'` for that command on a checkout containing
-the core14 candidate and its fixture. This leaves two short test directories
+the core14 candidate and its fixture. This also runs a temporary 200-trial
+disk check with a 50-file ceiling. The seeded comparison leaves two short test directories
 under `build/perm` with receipts for inspection. Set `PERMUTE_TEST_ROOT`
 to select another short scratch directory under `build/`.
