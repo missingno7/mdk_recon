@@ -35,7 +35,13 @@ def install(name):
 
 def default_profile(tu=""):
     cfg = load_json(CONFIG / "toolchain.json")
-    return cfg.get("tu_profiles", {}).get(tu, cfg["default"])
+    if tu in cfg.get("tu_profiles", {}):
+        return cfg["tu_profiles"][tu]
+    if Path(tu).suffix.lower() == ".asm":
+        if not cfg.get("asm_default"):
+            raise ValueError("no reviewed default assembly profile")
+        return cfg["asm_default"]
+    return cfg["default"]
 
 
 def profile(name=None):

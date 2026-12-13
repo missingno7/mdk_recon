@@ -1,9 +1,10 @@
-"""Fresh Watcom compilation, authenticity checks and acceptance invariants."""
+"""Fresh C and assembly builds, authenticity checks and acceptance invariants."""
 import argparse
 import re
 import tempfile
 from pathlib import Path
 
+import asm
 import cc
 import compare
 import funcmap
@@ -42,16 +43,22 @@ def violations(text):
 
 
 def policy(path):
+    if path.suffix.lower() == ".asm":
+        try:
+            asm.tables(path.read_bytes().decode("latin-1"))
+        except ValueError as exc:
+            return [str(exc)]
+        return []
     if path.suffix.lower() not in (".c", ".h"):
-        return ["only C translation units and headers supported"]
+        return ["expected C, header or assembly source"]
     return violations(path.read_text(encoding="latin-1"))
 
 
 def tu_path(tu):
     path = (ROOT / tu).resolve()
     if (not path.is_relative_to(SRC.resolve()) or path.relative_to(ROOT).as_posix() != tu
-            or path.suffix != ".c" or len(path.relative_to(SRC).parts) < 2):
-        raise ValueError(f"expected src/dir/file.c, got {tu}")
+            or path.suffix not in (".c", ".asm") or len(path.relative_to(SRC).parts) < 2):
+        raise ValueError(f"expected src/dir/file.c or src/dir/file.asm, got {tu}")
     return path
 
 
@@ -65,28 +72,42 @@ def context(state, catalog=None):
 
 
 def compile_checked(src, tu, profile, segments=False):
+    suffix = src.suffix.lower()
+    if suffix not in (".c", ".asm") or (tu and Path(tu).suffix != suffix):
+        raise ValueError("source and TU language mismatch")
+    profile = profile or cc.default_profile(tu or src.name)
     prof = cc.profile(profile)
-    bad = policy(src)
-    if bad:
-        raise ValueError(f"{src}: {bad}")
     before = sha256_file(src)
+    stamp = dict(profile=profile, options=prof, source_sha256=before)
     with tempfile.TemporaryDirectory(dir=scratch()) as d:
         obj = Path(d)/"unit.obj"
-        expanded = Path(d)/"unit.i"
-        for out, extra in [(expanded, ["-p"]), (obj, [])]:
-            rc, log = cc.compile_one(src,out,prof["flags"]+extra,prof["install"],prof["tool"],
-                                     as_name=tu.removeprefix("src/") or None)
-            if rc:
-                raise ValueError(f"{src} compile failed\n{log}")
-            if out == expanded:
-                bad = violations(out.read_text(encoding="latin-1"))
-                if bad:
-                    raise ValueError(f"{src} after preprocessing: {bad}")
+        if suffix == ".asm":
+            data, tables, stamp["assembler"] = asm.checked(src.read_bytes(), d, prof)
+            obj.write_bytes(data)
+        else:
+            if prof["tool"] != "wcc386":
+                raise ValueError("expected C compiler profile")
+            bad = policy(src)
+            if bad:
+                raise ValueError(f"{src}: {bad}")
+            expanded = Path(d)/"unit.i"
+            for out, extra in [(expanded, ["-p"]), (obj, [])]:
+                rc, log = cc.compile_one(src,out,prof["flags"]+extra,prof["install"],prof["tool"],
+                                         as_name=tu.removeprefix("src/") or None)
+                if rc:
+                    raise ValueError(f"{src} compile failed\n{log}")
+                if out == expanded:
+                    bad = violations(out.read_text(encoding="latin-1"))
+                    if bad:
+                        raise ValueError(f"{src} after preprocessing: {bad}")
+            stamp["preprocessed_sha256"] = sha256_file(expanded)
         if sha256_file(src) != before:
             raise ValueError("source changed during build")
         mod = compare.object_module(obj)
-        stamp = dict(profile=profile, options=prof, source_sha256=before,
-                     preprocessed_sha256=sha256_file(expanded))
+        if suffix == ".asm":
+            if [s.name for s in mod.segments if s and compare.code(s)] != ["_TEXT"]:
+                raise ValueError("expected one assembly _TEXT segment")
+            mod.asm_tables = tables
         if segments:
             stamp["segments"] = [dict(name=s.name,size=s.size,cls=s.cls,hex=bytes(s.data).hex(),
                                       publics=[dict(name=n,offset=o,local=l) for n,i,o,l in mod.publics if i==si])
@@ -112,6 +133,22 @@ class GateComparison(compare.Comparison):
 
     def reports(self):
         for row in super().reports():
+            entry = self.funcs.get(row["va"])
+            if entry and hasattr(self.m, "asm_tables"):
+                if entry["kind"] != "asm" or not entry["eligible"]:
+                    row["problems"].append("requires an eligible reviewed assembly entry")
+                lo, va = row["offset"], row["va"]
+                allowed = list(entry.get("embedded_data", []))
+                if "owned_data" in row:
+                    allowed.append(row["owned_data"])
+                for a,b in self.m.asm_tables:
+                    if b <= lo + row.get("diff_base",va) - va or a >= lo + row["size"]:
+                        continue
+                    if not any(x <= va+a-lo and va+b-lo <= y for x,y in allowed):
+                        row["problems"].append("assembly data overlaps instructions")
+                if row["problems"]:
+                    row["status"] = "DIFF"
+                    row.pop("closure",None)
             for name,reason in row.get("data_errors",{}).items():
                 if reason=="whole segment proof failed" and name in self.failures:
                     row["data_errors"][name] = reason+" at "+self.failures[name]
@@ -203,7 +240,7 @@ def verify(state, sources=None, catalog=None):
         if not legacy:
             check_records(tu,entry["data"],records,rows)
         object_data.reserve(used,tu,records)
-        if any(entry[k] != v for k,v in stamp.items()):
+        if any(entry.get(k) != v for k,v in stamp.items()):
             raise ValueError(f"{tu}: build inputs changed")
         if not entry["functions"]:
             raise ValueError("empty accepted TU")
@@ -229,8 +266,9 @@ def verify(state, sources=None, catalog=None):
                             peer_witnesses.add((tu,result["name"],site,dep["name"],target))
         for row in entry["functions"].values():
             va = int(row["va"],16)
-            if va in seen or ctx[1][va]["kind"] != "function":
-                raise ValueError(f"duplicate or non-C claim {va:x}")
+            kind = "asm" if tu.endswith(".asm") else "function"
+            if va in seen or ctx[1][va]["kind"] != kind:
+                raise ValueError(f"duplicate or wrong inventory kind for {tu} at {va:x}")
             seen.add(va)
         normalized.update(r["va"] for r in rows if r["status"] == "RELOC_NORMALIZED")
     if library_used:

@@ -161,3 +161,12 @@ must be recorded here with justification and review.
   Smaller or disjoint replacements, a lost proven site, or a segment rename still need separate review. The
   superseded record is kept in the promotion JSON. Ordinary verification keeps exact record equality.
   Controls: lost function, changed literal, missing witness, shrinkage and overlap all refuse (test_gate 42/42).
+- 2026-12-13 D28 (supervisor review of build/infra8/decisions.md, boundaries.csv): the 12 asm01 entries
+  (pixel_remap, raster_float, raster_line, raster_line_lut, clip600, masked_pixel, pixel_lookup,
+  pixel_lookup_opaque, scan_words, scale_words, combine_bytes, mve_vga) become kind `asm`, eligible, extents
+  unchanged. Evidence per entry: complete decode from the start, single RET, in-range branches, reference sites,
+  zero fill, an identical MDK3DFX counterpart with the same relocation positions; the table is in
+  build/infra8/decisions.md. Reproducing assembler: TASM32 5.0 profile `tasm32-50` (`-ml -m5`, pinned hash).
+  TASM32 4.0 gives identical bytes and MASM 5.10A reproduces mve_vga, so the historical assembler is unknown;
+  this is a reproducing configuration only. Source policy: no db runs standing in for instructions (gate
+  test). The change goes through the inventory generator (funcmap), not a hand edit of config/functions.json.

@@ -213,7 +213,7 @@ def batch(manifest, write=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src",type=Path,nargs="?")
-    parser.add_argument("--tu",help="src/dir/file.c")
+    parser.add_argument("--tu",help="src/dir/file.c or src/dir/file.asm")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--batch",type=Path)
     modes.add_argument("--base",action="store_true",help="print current batch input hashes")

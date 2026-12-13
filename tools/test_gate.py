@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import asm
 import cc
 import compare
 import funcmap
@@ -29,6 +30,31 @@ CALL = 0x414210
 TU = "src/probe/idle.c"
 IDLE = "void idle(void) {}"
 GETTER = "extern int count; int get(void) { return count; }"
+VGA = """.386
+_TEXT segment para public use32 'CODE'
+assume cs:_TEXT
+public vga_
+vga_:
+    mov edx, 03d4h
+    mov al, 9
+    out dx, al
+    mov edx, 03d5h
+    in al, dx
+    test al, 80h
+    mov cl, al
+    jnz short done
+    mov edx, 03d4h
+    mov al, 9
+    out dx, al
+    or cl, 80h
+    mov edx, 03d5h
+    mov al, cl
+    out dx, al
+done:
+    ret
+_TEXT ends
+end
+"""
 
 
 class Proof(unittest.TestCase):
@@ -104,6 +130,71 @@ class Proof(unittest.TestCase):
             self.assertEqual(cc.default_profile("src/main/other.c"),"base")
         with patch.object(cc,"include_digest",return_value="bad"), self.assertRaises(ValueError):
             cc.install("wc110")
+
+    def asm_config(self):
+        cfg = load_json(CONFIG/"toolchain.json")
+        cfg["asm_default"] = "probe-asm"
+        cfg["profiles"]["probe-asm"] = dict(install="probe",tool="tasm32",flags=["-ml","-m5"])
+        rel = "expanded/tasm32.exe"
+        cfg["installs"]["probe"] = dict(dir="tasm-5.0",tools=dict(tasm32=rel),key_files={rel:asm.SHA256})
+        return patch.object(cc,"load_json",return_value=cfg)
+
+    def test_asm_policy(self):
+        src = self.root/"blob.asm"
+        tu = "src/probe/blob.asm"
+        with self.asm_config():
+            for body in ("DB 90h, 90h, 0c3h","vga_: db 90h,0c3h","dw 9090h",
+                         "incbin 'copy.bin'", "include x.inc", "x equ <db>", "foo macro"):
+                src.write_text(".386\n.model flat\n.code\npublic vga_\n"+body+"\nend\n")
+                self.assertTrue(gate.policy(src),body)
+                with self.assertRaises(ValueError), patch.object(asm,"run",side_effect=AssertionError):
+                    gate.compile_checked(src,tu,None)
+            src.write_text(".386\n.model flat\n.data\ndb 1,2,3\n.code\npublic f_\nf_: ret\ntbl db 1,2\nend\n")
+            self.assertFalse(gate.policy(src))
+            mod,_ = gate.compile_checked(src,tu,None)
+            self.assertEqual(mod.asm_tables,[(1,3)])
+            self.assertEqual(bytes(mod.segments[2].data),bytes([1,2,3]))
+
+    def test_asm_proof(self):
+        tu, va = "src/probe/vga.asm", 0x485e40
+        self.assertEqual(gate.tu_path(tu), ROOT/tu)
+        src = self.root/"vga.asm"
+        src.write_text(VGA)
+        at = {"vga_":va}
+        funcs = dict(self.funcs)
+        funcs[va] = dict(funcs[va],kind="asm-candidate",eligible=False)
+        state = dict(version=1,oracle=self.img.name,tus={})
+        with self.asm_config(), patch.object(funcmap,"inventory",return_value=funcs):
+            self.assertEqual(cc.default_profile(tu),"probe-asm")
+            for target,profile in ((TU,"probe-asm"),(tu,"base")):
+                with self.assertRaises(ValueError):
+                    gate.compile_checked(src,target,profile)
+            with patch.object(cc,"sha256_file",return_value="wrong"), self.assertRaisesRegex(ValueError,"hash"):
+                gate.compile_checked(src,tu,None)
+            def propose():
+                return promote.proposal(state,src,tu,None,at,catalog=db)
+            db = {}
+            with self.assertRaisesRegex(ValueError,"boundary needs review"):
+                propose()
+            funcs[va].update(kind="function",eligible=True)
+            with self.assertRaisesRegex(ValueError,"reviewed assembly"):
+                propose()
+            funcs[va]["kind"] = "asm"
+            for change,why in (("nop\n    ret","extent"), ("decoy db 0c3h","overlaps instructions"),
+                               ("inc eax","byte mismatch")):
+                src.write_text(VGA.replace("    ret","    "+change))
+                with self.assertRaisesRegex(ValueError,why):
+                    propose()
+            src.write_text(VGA)
+            proposed,rows = propose()
+            self.assertEqual(rows[0]["status"],"STRICT")
+            entry = proposed["tus"][tu]
+            self.assertEqual(entry["assembler"]["sha256"],asm.SHA256)
+            self.assertEqual(entry["options"]["flags"],["-ml","-m5"])
+            self.assertEqual(entry["functions"]["vga_"]["size"],40)
+            entry["assembler"]["sha256"] = "stale"
+            with self.assertRaisesRegex(ValueError,"inputs changed"):
+                gate.verify(proposed,{tu:src},db)
 
     def test_switch_prefix_and_nine_probes(self):
         parts = (ROOT/"research/toolchain/probes.c").read_text().strip().split("\n\n")
