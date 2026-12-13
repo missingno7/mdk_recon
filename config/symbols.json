@@ -432,8 +432,8 @@
    "va": "0046428c",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046428c BULLET_TraceTarget high | research/crosswalk/names.csv#0046428c BULLET_TraceTarget medium | src/main/tr_bull.c BULLET_TraceTarget_ full extent 488",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c BULLET_TraceTarget_ full extent 488",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -508,8 +508,8 @@
    "va": "00462eb4",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00462eb4 BulletHitWall high | research/crosswalk/names.csv#00462eb4 BulletHitWall medium | src/main/tr_bull.c BulletHitWall_ full extent 112",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c BulletHitWall_ full extent 112",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -527,8 +527,8 @@
    "va": "0046360c",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046360c BulletMoveGrenade high | research/crosswalk/names.csv#0046360c BulletMoveGrenade medium | src/main/tr_bull.c BulletMoveGrenade_ full extent 704",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c BulletMoveGrenade_ full extent 704",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -544,8 +544,8 @@
    "va": "004634ac",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004634ac BulletMoveGrenadePath high | research/crosswalk/names.csv#004634ac BulletMoveGrenadePath medium | src/main/tr_bull.c bomb_follow_path_ full extent 260",
-   "provenance": "original",
+   "evidence": "src/main/tr_bull.c BulletMoveGrenadePath_ full extent 260",
+   "provenance": "promote / src/main/tr_bull.c",
    "aliases": [
     "bomb_follow_path"
    ],
@@ -575,8 +575,8 @@
    "va": "00463028",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00463028 BulletMoveHome high | research/crosswalk/names.csv#00463028 BulletMoveHome medium | src/main/tr_bull.c BulletMoveHome_ full extent 332",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c BulletMoveHome_ full extent 332",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -594,8 +594,8 @@
    "va": "00462f24",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00462f24 BulletMoveNormal high | research/crosswalk/names.csv#00462f24 BulletMoveNormal medium | src/main/tr_bull.c BulletMoveNormal_ full extent 260",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c BulletMoveNormal_ full extent 260",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14086,8 +14086,8 @@
    "va": "00464474",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00464474 bullet_fn_to_index medium | src/main/tr_bull.c bulletIndex_ full extent 60",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c bulletIndex_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14166,8 +14166,8 @@
    "va": "004644e8",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004644e8 bullet_fix_enemy high | src/main/tr_bull.c bullet_fix_enemy_ full extent 192",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c bullet_fix_enemy_ full extent 192",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14185,8 +14185,8 @@
    "va": "004638cc",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004638cc bullet_grenade_explode high | research/crosswalk/names.csv#004638cc bullet_grenade_explode medium | src/main/tr_bull.c bullet_grenade_explode_ full extent 140",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c bullet_grenade_explode_ full extent 140",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14204,8 +14204,8 @@
    "va": "004644b0",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#004644b0 bullet_index_to_fn medium | src/main/tr_bull.c bullet_index_to_fn_ full extent 56",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c bullet_index_to_fn_ full extent 56",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14263,10 +14263,20 @@
    "kind": "func",
    "va": "004641ac",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004641ac bullet_trace_airstrike_target high | research/crosswalk/names.csv#004641ac bullet_trace_airstrike_target low",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c bullet_trace_airstrike_target_ full extent 224",
+   "name_class": "original",
+   "tu": "src/main/tr_bull.c",
+   "previous": {
+    "kind": "func",
+    "va": "004641ac",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#004641ac bullet_trace_airstrike_target high | research/crosswalk/names.csv#004641ac bullet_trace_airstrike_target low",
+    "name_class": "original"
+   }
   },
   "bullet_view_mode": {
    "aliases": [],
@@ -14391,8 +14401,8 @@
    "va": "004616f0",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004616f0 calc_bullet_camera high | src/main/tr_bull.c calc_bullet_camera_ full extent 1128",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c calc_bullet_camera_ full extent 1128",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14964,8 +14974,8 @@
    "va": "00463958",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00463958 check_part_in_area high | research/crosswalk/names.csv#00463958 check_part_in_area medium | src/main/tr_bull.c check_part_in_area_ full extent 316",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c check_part_in_area_ full extent 316",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -20138,8 +20148,8 @@
    "va": "00462608",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00462608 draw_bullet high | src/main/tr_bull.c draw_bullet_ full extent 148",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c draw_bullet_ full extent 148",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -20157,8 +20167,8 @@
    "va": "00461d80",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00461d80 draw_bullet_views medium | src/main/tr_bull.c draw_bullet_views_ full extent 244",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c draw_bullet_views_ full extent 244",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -20176,8 +20186,8 @@
    "va": "00461b58",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00461b58 draw_bview high | src/main/tr_bull.c draw_bview_ full extent 116",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c draw_bview_ full extent 116",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -30543,8 +30553,8 @@
    "va": "004635b0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004635b0 mortar_path high | research/crosswalk/names.csv#004635b0 mortar_path medium | src/main/tr_bull.c bomb_set_path_ full extent 92",
-   "provenance": "original",
+   "evidence": "src/main/tr_bull.c mortar_path_ full extent 92",
+   "provenance": "promote / src/main/tr_bull.c",
    "aliases": [
     "bomb_set_path"
    ],
@@ -37131,8 +37141,8 @@
    "va": "00462384",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00462384 partmatch high | research/crosswalk/names.csv#00462384 partmatch medium | src/main/tr_bull.c partmatch_ full extent 60",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c partmatch_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -39392,8 +39402,8 @@
    "va": "0046269c",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046269c reset_bullet_camera high | src/main/tr_bull.c reset_bullet_camera_ full extent 108",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c reset_bullet_camera_ full extent 108",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -40948,8 +40958,8 @@
    "va": "004623c0",
    "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004623c0 setup_bullet_draw high | src/main/tr_bull.c setup_bullet_draw_ full extent 584",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c setup_bullet_draw_ full extent 584",
    "previous": {
     "aliases": [],
     "kind": "func",
