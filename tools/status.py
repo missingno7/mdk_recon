@@ -83,6 +83,8 @@ def summary(funcs, strict, normalized, catalog, dry):
         counts.setdefault("published",0)
         if lane in dry:
             counts.setdefault("dry_unpublished",0)
+    if groups["closed"] != sum(funcs[v]["size"] for v in strict-strict.pending):
+        raise ValueError("dashboard dependency totals disagree with fresh closure")
     targets = [dict(kind=k,name=n,va=f"{v:08x}",users=len(users),
                     exposed=sum(b for b,_ in users),sole_users=sum(s for _,s in users),
                     sole_bytes=sum(b for b,s in users if s))

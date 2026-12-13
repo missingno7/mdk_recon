@@ -43,6 +43,7 @@ def section(t):
     certs = t["certificates"]
     thunks = t["import_thunks"]
     rt = t["runtime-library"]
+    bss = t["D39"]
     own_done = game["STRICT"][1] + asm["STRICT"][1]
     own_total = game["total"][1] + asm["total"][1] + cand["total"][1]
     lines = [
@@ -71,9 +72,13 @@ def section(t):
         "",
         f"STRICT = every byte of the function equal to the original, relocations resolved. Of the STRICT game "
         f"functions, {game['closed'][0]} are closed (all dependencies proven) and {game['pending-binding'][0]} are "
-        f"pending-binding (a referenced symbol's identity is still a reviewed hypothesis). A further "
+        f"pending-binding (a symbol identity or BSS placement remains unproven). A further "
         f"{game['RELOC_NORMALIZED'][0]} functions ({game['RELOC_NORMALIZED'][1]:,} B) match only with relocation "
         "fields masked and are not counted. The Watcom runtime library and import thunks are excluded.",
+        "",
+        f"**D39** discharges object BSS bindings for {bss['discharged']} functions across "
+        f"{bss['placements']} placements. Of these, {bss['closed']} are closed and "
+        f"{bss['pending']} still depend on other bindings.",
         "",
         f"**Watcom runtime library** covers {rt['STRICT']['entries']} STRICT entries "
         f"({rt['STRICT']['bytes']:,} B) from {rt['members']} archive members. "

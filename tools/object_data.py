@@ -1,7 +1,8 @@
 """Independent HIGHLOW witnesses for complete OMF and COFF contributions."""
-from collections import defaultdict
+from collections import Counter, defaultdict
+from pathlib import Path
 
-from common import sha256_bytes
+from common import ROOT, load_json, sha256_bytes, sha256_file
 
 INITIALIZED = {"CONST","CONST2","_DATA"}
 ALLOWED = INITIALIZED | {"_BSS"}
@@ -279,6 +280,9 @@ def obligations(rows, claims):
     return out
 
 
+OMF_ALIGNMENT = {1:1, 2:2, 3:16, 4:256, 5:4}
+
+
 def check_bss_layout(img, mod, base, size):
     """Check the fresh SEGDEF against WLINK's unbacked DGROUP member."""
     segments = [s for s in mod.segments if s and s.name=="_BSS"] if mod else []
@@ -287,12 +291,13 @@ def check_bss_layout(img, mod, base, size):
     seg, = segments
     # OMF ACBP alignment codes, not byte counts. The start is aligned,
     # but a packed final object need not end on an alignment boundary.
-    alignment = {1:1, 2:2, 3:16, 4:256, 5:4}.get(seg.align)
+    alignment = OMF_ALIGNMENT.get(seg.align)
     sec = img.section(".bss")
     if (not alignment or base % alignment or size!=seg.size or not inside(img,seg,base)
             or sec.rawoff or not (sec.chars & 0x80)
             or base+size > img.image_base+sec.rva+min(sec.extent,img.size_udata)):
         raise ValueError(f"invalid _BSS layout at {base:08x}+{size:x}")
+    return alignment
 
 
 def superseded(img, old, current, mod=None):
@@ -348,3 +353,279 @@ def reserve(used,tu,records):
                 raise ValueError(f"data overlap {tu}/{name} with {owner} "
                                  f"at [{max(a,start):08x},{min(b,end):08x})")
         used.append((start,end,tu+"/"+name))
+
+
+# D39. Apply only after D15/D32/D37 replay, before changing any binding status.
+def bss_shape(img, mod, record, used):
+    """No payload, competing owner, initialized bytes or relocation across the span."""
+    base, size = int(record["va"],16), record["size"]
+    if (img.name!="mdkd3d" or record["section"]!=".bss" or mod.dialect!="intel"
+            or mod.unsupported or mod.comdefs or mod.weak or mod.comdat_index):
+        raise ValueError("unsupported image, section or object")
+    alignment = check_bss_layout(img,mod,base,size)
+    i = next(i for i,s in enumerate(mod.segments) if s and s.name=="_BSS")
+    seg = mod.segments[i]
+    if (seg.combine!=2 or [g[0] for g in mod.groups if g for n in g[1] if n=="_BSS"]!=["DGROUP"]
+            or len(seg.covered)!=size or any(seg.covered) or any(f.seg==i for f in mod.fixups)
+            or any(t and base-3<=v<base+size for v,t in img.relocs())):
+        raise ValueError("invalid BSS group, payload or relocation")
+    reserve(list(used),"D39",{"_BSS":record})
+    return alignment
+
+
+def bss_fields(objects, rows, db):
+    """Direct code fields only. Never infer an offset or owner by subtracting an image VA."""
+    exports = defaultdict(list)
+    publics = {}
+    for tu,(m,_) in objects.items():
+        publics[tu] = {n:(i,x) for n,i,x,_ in m.publics}
+        for n,i,x,local in m.publics:
+            if not local:
+                exports[n].append((tu,i,x))
+    fields = defaultdict(list)
+    for va,(tu,row) in rows.items():
+        if row["status"]!="STRICT":
+            continue
+        m = objects[tu][0]
+        si,lo = publics[tu][row["name"]]
+        for f in m.fixups:
+            if f.seg!=si or not lo<=f.off<lo+row["size"]:
+                continue
+            method,i = f.target
+            owner,start = tu,0
+            name = None
+            if method&3==2:
+                name = m.externs[i]
+                if name in publics[tu]:
+                    i,start = publics[tu][name]
+                else:
+                    # An address hit or a same-spelled scoped symbol proves no cross-TU identity.
+                    if (len(exports[name])!=1 or tu+"::"+name in db
+                            or db.status.get(name)!="confirmed" or db.kinds.get(name)!="data"):
+                        continue
+                    owner,i,start = exports[name][0]
+            elif method&3!=0:
+                continue
+            dest = objects[owner][0].segments[i]
+            if dest.name!="_BSS":
+                continue
+            site = va+f.off-lo
+            add = int.from_bytes(m.segments[si].data[f.off:f.off+4],"little")
+            off = (start+add+(0 if method&4 else f.disp)) & 0xffffffff
+            if site in INDEXED and off==2**32-INDEXED[site][3]:
+                # D15 already checked the induction. This is a constraint only.
+                off -= 2**32
+            supported = (not f.self_rel and f.loc in (9,13) and f.off+4<=lo+row["size"]
+                         and f.frame and f.frame[0]==1 and m.groups[f.frame[1]][0]=="FLAT")
+            fields[owner].append(dict(reader=va,site=site,offset=off,external=tu!=owner,
+                                      supported=bool(supported),symbol=name,start=start))
+    return fields
+
+
+def bss_agreement(img, mod, record, fields):
+    """Every field constrains the base, even a reader we will later withhold."""
+    base = int(record["va"],16)
+    sites = {int(p,16) for p in record["sites"]}
+    relocs = Counter(v for v,t in img.relocs() if t==3)
+    last = -4
+    for f in sorted(fields,key=lambda r:r["site"]):
+        p,x = f["site"],f["offset"]
+        if (not f["supported"] or relocs[p]!=1 or p-last<4 or
+                not f["external"] and p not in sites):
+            raise ValueError(f"unproven HIGHLOW at {p:08x}")
+        last = p
+        if not (0<=x<record["size"] or
+                (p in INDEXED and not f["external"] and x==-INDEXED[p][3])):
+            raise ValueError(f"out-of-range offset at {p:08x}")
+        if img.u32_va(p)!=base+x:
+            raise ValueError(f"conflicting offset at {p:08x}")
+    starts = {x for _,i,x,_ in mod.publics if mod.segments[i].name=="_BSS"}
+    for f in fields:
+        # A nonzero EXTDEF addend into one array isn't a second symbol.
+        f["anchor"] = f["offset"] in starts and (f["symbol"] is None or f["offset"]==f["start"])
+
+
+def sound_span(img, tu, record, fields, rows, runtime):
+    """Audited Watcom register ABI full-buffer clear, with the callee re-proved by D37."""
+    va = 0x402b40
+    if tu!="src/main/3d_sound.c" or va not in rows:
+        return None
+    owner,row = rows[va]
+    # mov ebx,size / mov eax,base / xor edx,edx / mov ecx,... / call memset_
+    if (owner==tu and row["status"]=="STRICT" and row["name"]=="SOUND_Init_"
+            and runtime["STRICT"].get("004793c0",{}).get("member")=="clib3r/memset"
+            and (0x402b5c,"memset_",0x4793c0) in row["resolved"]
+            and img.read_va(va,11).hex()=="5589e5535152565789c7bb"
+            and img.u32_va(va+11)==record["size"] and img.read_va(va+15,1)==b"\xb8"
+            and img.read_va(va+20,3)==b"\x31\xd2\xb9" and img.read_va(va+27,1)==b"\xe8"
+            and any(f["reader"]==va and f["site"]==va+16 and f["anchor"] and f["offset"]==0
+                    for f in fields)):
+        return va
+
+
+def bss_witness(fields, span=None, omit=None, evidence=None):
+    """Keep a deterministic sufficient pair for inspection. All fields still constrain."""
+    others = sorted((f for f in fields if f["reader"]!=omit),key=lambda f:f["site"])
+    starts = {}
+    for f in others:
+        if f["anchor"]:
+            starts.setdefault(f["offset"],f)
+    if 0 in starts and len(starts)>=2:
+        if evidence is not None:
+            evidence.extend([starts[0],starts[min(starts.keys()-{0})]])
+        return "distinct PUBDEF offsets"
+    if span is not None and span!=omit:
+        clear = next((f for f in others if f["reader"]==span and f["site"]==span+16
+                      and f["anchor"] and f["offset"]==0),None)
+        peer = next((f for f in others if f["reader"]!=span and f["offset"]>=0),None)
+        if clear and peer:
+            if evidence is not None:
+                evidence.extend([clear,peer])
+            return "full-buffer clear and second reader"
+    if not others:
+        raise ValueError("self-witness only" if fields else "no direct STRICT field")
+    if len(others)==1:
+        raise ValueError("single site")
+    if 0 not in starts:
+        raise ValueError("missing offset-zero PUBDEF witness")
+    raise ValueError("no second PUBDEF or full span")
+
+
+def bss_order(objects, groups, strict, parts):
+    """D34 order, cross-checked against the D32 partition. Never sort by proposed bases."""
+    path = ROOT/"research/idata1/inputs.json"
+    if sha256_file(path)!="c804d8bffe38fcd572c328f9e82463e1692681fd2542e540507f42ae21dab902":
+        raise ValueError("review changed D34 order inputs")
+    sources = load_json(path)["sources"]
+    order = [t for t in sorted(sources,key=lambda t:sources[t]["first"]) if t in parts]
+    paths = {Path(t).stem:t for t in objects}
+    if set(order)!=parts.keys() or order!=[paths[n] for n in groups if paths.get(n) in parts]:
+        raise ValueError("D34 and TU partition disagree on BSS order")
+    # Frozen counterexamples from research/image1. Reserve both, grant neither.
+    quarantine = {"src/main/loading.c","src/main/streamer.c"}
+    prior = cursor = None
+    gap_open = False
+    for name,vs in groups.items():
+        tu = paths.get(name)
+        complete = tu is not None and all(v in strict for v in vs)
+        gap_open |= not complete
+        if tu not in parts:
+            continue
+        r = parts[tu]
+        if tu in quarantine:
+            r["errors"].append("known link-order inversion")
+            gap_open = True
+            continue
+        if r["errors"]:
+            # Even an unplaced SEGDEF needs room between its bounding records.
+            if cursor is not None:
+                a = r["alignment"]
+                cursor = (cursor+a-1)//a*a+r["size"]
+            gap_open = True
+            continue
+        if prior:
+            prev = parts[prior]
+            a = r["alignment"]
+            minimum = (cursor+a-1)//a*a
+            excess = r["base"]-minimum
+            r.update(previous=prior,excess=excess,open_interval=gap_open)
+            if excess<0 or (excess and not gap_open):
+                error = f"inconsistent link order or fill {prior} -> {tu} ({excess:+d})"
+                prev["errors"].append(error)
+                r["errors"].append(error)
+        prior = tu
+        cursor = r["base"]+r["size"]
+        gap_open = not complete
+    return order
+
+
+def d39(img, db, state, objects, strict, groups):
+    """Derive every discharge from this replay, without reading saved D39 evidence."""
+    fields = bss_fields(objects,strict.rows,db)
+    parts = {}
+    used = [(p["va"],p["va"]+p["size"],p["member"]) for p in strict.runtime["placements"]
+            if p["segment"]=="_BSS"]
+    for tu,entry in state["tus"].items():
+        reserve(used,tu,entry.get("data",{}))
+    for tu,(m,_) in objects.items():
+        segments = [s for s in m.segments if s and s.name=="_BSS" and s.size]
+        if not segments:
+            continue
+        if len(segments)!=1 or segments[0].align not in OMF_ALIGNMENT:
+            raise ValueError(f"{tu}: ambiguous D39 contribution or alignment")
+        seg, = segments
+        rec = state["tus"][tu].get("data",{}).get("_BSS")
+        part = parts[tu] = dict(size=seg.size,alignment=OMF_ALIGNMENT[seg.align],
+                                fields=fields[tu],errors=[],users={},span=None)
+        if not rec:
+            part["errors"].append("no claiming _BSS record")
+            continue
+        part["base"] = int(rec["va"],16)
+        try:
+            others = [r for r in used if r[2]!=tu+"/_BSS"]
+            bss_shape(img,m,rec,others)
+            bss_agreement(img,m,rec,fields[tu])
+            part["span"] = sound_span(img,tu,rec,fields[tu],strict.rows,strict.runtime)
+        except ValueError as exc:
+            part["errors"].append(str(exc))
+    order = bss_order(objects,groups,strict,parts)
+    for tu in order:
+        r = parts[tu]
+        if not r["errors"]:
+            try:
+                r["proof"] = bss_witness(r["fields"],r["span"])
+            except ValueError as exc:
+                r["errors"].append(str(exc))
+
+    newly, records = [], {}
+    for va in sorted(strict.pending):
+        tu,row = strict.rows[va]
+        deps = row["dependencies"]
+        bss_deps = [d for d in deps if d["source"]=="object-bss"]
+        if not bss_deps or tu not in parts:
+            continue
+        r = parts[tu]
+        other = [d["name"] for d in deps if d["source"]=="hypothesis"]
+        user = r["users"][f"{va:08x}"] = dict(name=row["name"],size=row["size"],other=other)
+        if r["errors"]:
+            user["failure"] = r["errors"][0]
+        elif any(d["name"]!="segment:_BSS" or d["va"]!=r["base"] for d in bss_deps):
+            user["failure"] = "different BSS dependency"
+        else:
+            try:
+                pair = []
+                user["proof"] = bss_witness(r["fields"],r["span"],va,pair)
+            except ValueError as exc:
+                user["failure"] = str(exc)
+                continue
+            records[f"{va:08x}"] = dict(tu=tu,public=row["name"],
+                source_sha256=state["tus"][tu]["source_sha256"],
+                base=f"{r['base']:08x}",size=r["size"],alignment=r["alignment"],
+                proof=user["proof"],witnesses=[
+                    dict(reader=f"{f['reader']:08x}",site=f"{f['site']:08x}",offset=f["offset"])
+                    for f in pair])
+            if not other:
+                newly.append(va)
+    usable = [r for r in parts.values() if any("proof" in u for u in r["users"].values())]
+    return dict(placements={tu:parts[tu] for tu in order},newly_closed=newly,records=records,
+                placed=sum("base" in r for r in parts.values()),
+                before_omission=sum("proof" in r for r in parts.values()),
+                passed=len(usable),
+                discharged=sum("proof" in u for r in usable for u in r["users"].values()),
+                users=sum(len(r["users"]) for r in parts.values()),
+                sole=sum(not u["other"] for r in parts.values() for u in r["users"].values()))
+
+
+def protect_d39(saved, fresh, *, refresh=False):
+    """Ordinary replay requires exact evidence. Promotion may re-prove, never withdraw."""
+    if not isinstance(saved,dict):
+        raise ValueError("missing D39 publication")
+    lost = sorted(saved.keys()-fresh.keys())
+    if lost:
+        raise ValueError(f"lost D39 consumer {lost[0]} (withdrawal requires a decision)")
+    for va,old in saved.items():
+        if any(old.get(k)!=fresh[va][k] for k in ("tu","public")):
+            raise ValueError(f"changed D39 consumer {va}")
+    if not refresh and saved!=fresh:
+        va = next(v for v,r in fresh.items() if saved.get(v)!=r)
+        raise ValueError(f"stale or missing D39 evidence at {va}")

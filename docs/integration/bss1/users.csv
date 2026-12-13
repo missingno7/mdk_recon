@@ -1,0 +1,190 @@
+tu,va,name,size,retained_starts,proof,failure,hypotheses,newly_closed
+src/main/sprite_draw.c,004015c0,init_sprite_texture_,100,0 56 216056,distinct PUBDEF offsets,,,True
+src/main/sprite_draw.c,00401624,free_sprite_texture_,20,0 56 216056,distinct PUBDEF offsets,,,True
+src/main/sprite_draw.c,00401638,damp_sprite_draw_d3d_,860,0 56,distinct PUBDEF offsets,,load_texture_surface_,False
+src/main/3d_sound.c,00402b40,SOUND_Init_,220,0,,no second PUBDEF or full span,,False
+src/main/3d_sound.c,00402c1c,SOUND_UnInit_,48,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00402c4c,SOUND_SetConicSpace_,24,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00402c64,SOUND_SetSphereSpace_,24,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00402cb8,SOUND_ReleaseDup_,76,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00402d04,SOUND_StopDup_,88,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00402d5c,SOUND_StopOne_,60,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403114,SOUND_NewVolume_,76,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403160,SOUND_Pause_,60,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,0040319c,SOUND_PauseAllButMusic_,68,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,004031e0,SOUND_Resume_,64,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403220,SOUND_Silence_,52,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403254,SOUND_GetSound_,84,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,004032a8,SOUND_GetPlay_,64,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403348,SOUND_Process_,308,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,0040347c,SOUND_ProcessSound_,724,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403a7c,SOUND_Load_,324,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403bc0,SOUND_UnLoad_,84,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403c14,SOUND_UnLoadAll_,36,0,full-buffer clear and second reader,,,True
+src/main/3d_sound.c,00403c38,SOUND_Lookup_,48,0,full-buffer clear and second reader,,,True
+src/main/abortcon.c,00403c70,options_item_,136,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/abortcon.c,00403cf8,abortconfirm_init_,124,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),_suppress_abort,False
+src/main/abortcon.c,00403eb4,abortconfirm_action_,454,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/bni.c,00404540,open_archive_,28,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/bni.c,0040455c,open_local_archive_,28,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/bni.c,00404578,binfile_init_level_,28,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/bni.c,00404594,binfile_finit_,20,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/bni.c,004045a8,binfile_check_,76,0,,inconsistent link order or fill src/main/abortcon.c -> src/main/bni.c (+12),,False
+src/main/chunks.c,00404b70,CHUNK_Init_,292,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4616 4620,distinct PUBDEF offsets,,,True
+src/main/chunks.c,00404e88,CHUNK_InitBlits_,204,3328 3608 3720 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,,missing offset-zero PUBDEF witness,,False
+src/main/chunks.c,0040501c,CHUNK_UnInit_,284,0 3328 3608 3720 3776 3904 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,,True
+src/main/chunks.c,00405138,CHUNK_GetNewChunk_,280,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,,True
+src/main/chunks.c,00405250,CHUNK_ReleaseChunk_,132,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,,True
+src/main/chunks.c,00406070,CHUNK_CreateSmoke_,360,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,CHUNK_DrawBlit_,False
+src/main/chunks.c,00406434,CHUNK_CreateBubble_,348,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,CHUNK_ProcessBubble_ CHUNK_DrawBlit_,False
+src/main/chunks.c,004067b8,CHUNK_CreateWound_,340,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,CHUNK_DrawBlit_,False
+src/main/chunks.c,00406b3c,CHUNK_CreateSlime_,400,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,CHUNK_DrawBlit_,False
+src/main/chunks.c,00406ccc,CHUNK_DestroyDebris_,344,0 3328 3608 3720 3776 3904 4032 4480 4504 4512 4516 4576 4596 4600 4612 4616 4620,distinct PUBDEF offsets,,CHUNK_DrawBlit_,False
+src/main/col_lut.c,00407f00,COL_Init_,56,0,,no second PUBDEF or full span,COL_Reset_,False
+src/main/col_lut.c,00407f88,free_colour_tree_,24,0,,no second PUBDEF or full span,,False
+src/main/col_lut.c,00408114,free_colour_node_,68,0,,no second PUBDEF or full span,,False
+src/main/col_lut.c,00408158,COL_GetNode_,76,0,,no second PUBDEF or full span,,False
+src/share/cyl_coll.c,00409674,cyl_bsp_col_plane_,12,20 92,,missing offset-zero PUBDEF witness,,False
+src/share/cyl_coll.c,00409c40,bsp_leaf_tri_test_,172,48,,missing offset-zero PUBDEF witness,cyl_pt_in_tri_,False
+src/main/drawbsp.c,0040c618,draw_bsp_,100,0 4 8 20 24 28 32 36 48,distinct PUBDEF offsets,,,True
+src/main/drawbsp.c,0040c828,bsp_shatter_,952,0 4 8 20 24 28 32 36 48 52 56 60 64 68 72,distinct PUBDEF offsets,,,True
+src/main/drawbsp.c,0040cbe0,bsp_shattertriangle_,1076,0 4 8 20 24 28 32 36 48 52 56 60 64 68 72,distinct PUBDEF offsets,,_null_uv,False
+src/main/drawbsp.c,0040d014,bsp_shattertriangle_UV_,1112,0 4 8 20 24 28 32 36 48 52 56 60 64 68 72,distinct PUBDEF offsets,,,True
+src/main/drawbsp.c,0040d560,BSP_RegisterHit_,338,0 4 8 20 24 28 32 36 48 52 56 60 64 68 72,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040daf0,DRAW_SetSortType_,12,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040dafc,DRAW_PushVertexSpaceState_,76,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040db48,DRAW_PopVertexSpaceState_,76,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040db94,DRAW_GetVertexSpace_,152,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040dc2c,DRAW_ReleaseVertexSpace_,96,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040e244,DRAW_CreateDummyPolyInList_,188,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040e300,DRAW_CreatePolyList_,736,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/drawobj.c,0040e5e0,DRAW_ClearPolyList_,20,0 65536 81920 81952 180288,distinct PUBDEF offsets,,,True
+src/share/findhit.c,004144c0,find_hit2_,424,0,,no second PUBDEF or full span,,False
+src/share/findhit.c,00414668,find_hit_,576,0,,no second PUBDEF or full span,,False
+src/main/gfx_rle.c,004162c0,screen_plot_,44,0,,no second PUBDEF or full span,,False
+src/main/gfx_rle.c,004162ec,alloc_screen_,84,0,,no second PUBDEF or full span,,False
+src/main/gfx_rle.c,00416340,gfx_finit_,24,0,,no second PUBDEF or full span,,False
+src/main/gfx_rle.c,004166ac,rle_blit_indexed_,424,0,,no second PUBDEF or full span,,False
+src/main/gfx_rle.c,00416854,rle_blit_flipped_,760,0,,no second PUBDEF or full span,,False
+src/main/gfx_rle.c,00416b4c,rle_blit_indexed_flipped_,425,0,,no second PUBDEF or full span,,False
+src/share/gifwrite.c,00420064,gif_write_word_,44,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,00420090,gif_write_byte_,44,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,004200bc,gif_init_block_,20,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,004200d0,gif_flush_block_,96,256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,,missing offset-zero PUBDEF witness,,False
+src/share/gifwrite.c,00420130,gif_buffer_byte_,48,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,00420160,gif_output_,380,0 256 260 264 272 276 280 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,004202dc,gif_clear_hash_,108,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,00420348,gif_clear_dictionary_,52,0 256 260 264 268 272 276 280 284 288 292 296 20308 40320 40324 40328,distinct PUBDEF offsets,,,True
+src/share/gifwrite.c,0042037c,gif_compress_,412,0 256 260 264 268 272 276 280 284 292 40320 40324,distinct PUBDEF offsets,,,True
+src/main/hud.c,00420bd0,draw_number_,224,,,missing offset-zero PUBDEF witness,,False
+src/main/hud.c,00420d88,draw_updatetimer2_,644,,,missing offset-zero PUBDEF witness,,False
+src/main/interbsp.c,00421350,intersect_trilist_,152,0 4 8 12 16 20 32 36 44,distinct PUBDEF offsets,,,True
+src/main/interbsp.c,00421470,intersect_bsp_node_,528,0 4 8 12 16 20 32 36 40 44,distinct PUBDEF offsets,,,True
+src/main/interbsp.c,00421680,intersect_bsp_,136,0 4 8 12 16 20 32 36 40 44,distinct PUBDEF offsets,,,True
+src/main/interbsp.c,00421708,intersect_floor_bsp_,132,0 4 8 12 16 20 32 36 40 44,distinct PUBDEF offsets,,,True
+src/main/interbsp.c,0042178c,intersect_bsp_gettri_,12,0 4 8 12 16 20 32 36 40 44,distinct PUBDEF offsets,,,True
+src/main/intro.c,00421804,intro_finit_,32,0,,no second PUBDEF or full span,,False
+src/main/intro.c,00421824,intro_frame_,212,0,,no second PUBDEF or full span,,False
+src/main/keys.c,00421af4,key_history_,148,,,missing offset-zero PUBDEF witness,,False
+src/main/loading.c,00422a10,loading_draw_,428,0,,known link-order inversion,,False
+src/main/loading.c,00422bbc,loading_update_one_,32,0,,known link-order inversion,,False
+src/main/loading.c,00422bdc,CopyProgress_,23,0,,known link-order inversion,,False
+src/share/loadmats.c,00422e8c,load_mats_level_mem_,80,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00422edc,load_mats_levelx_mem_,88,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00422f34,free_mats_,76,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00422f80,free_omats_,104,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00422fe8,get_materials_,12,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00422ff4,mat_find_mat_,92,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00423050,mat_find_mat_fromall_,168,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,004230f8,fix_mat_lookup_x_,356,0 24,distinct PUBDEF offsets,,,True
+src/share/loadmats.c,00423284,arena_register_textures_,31,0 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,004232bc,load_overlay_init_,196,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,00423380,load_overlay_alloc_,160,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,00423420,mto_close_,40,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,00423448,load_overlay_,236,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,00423534,overlay_load_getleft_,12,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,00423540,mto_load_arena_chunk_,116,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/loadmto.c,004235b4,mto_arena_buffer_,12,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/mem.c,00424748,MemCheckAll_,56,0,,no second PUBDEF or full span,,False
+src/main/mem.c,004247b8,MemInit_,140,0,,no second PUBDEF or full span,,False
+src/main/mem.c,00424844,MemTerm_,160,0,,no second PUBDEF or full span,,False
+src/main/mem.c,004248e4,MemStats_,368,0,,no second PUBDEF or full span,,False
+src/main/mem.c,00424af0,MemAlloc_,376,0,,no second PUBDEF or full span,malloc_,False
+src/main/mem.c,00424c68,MemAllocLevel_,376,0,,no second PUBDEF or full span,malloc_,False
+src/main/mem.c,00424de0,mem_free_,156,0,,no second PUBDEF or full span,free_,False
+src/main/mem.c,00424f78,MemDump_,308,0,,no second PUBDEF or full span,malloc_ free_,False
+src/main/optsave.c,0042b4d0,draw_save_item_,80,0 4 8 12 16 20 24,distinct PUBDEF offsets,,,True
+src/main/optsave.c,0042b520,optsave_init_,364,0 4 8 12 20 24,distinct PUBDEF offsets,,_hotkeys_enabled _save_name _save_preview,False
+src/main/optsave.c,0042b68c,optsave_finit_,104,0 4 8 12 16 20 24,distinct PUBDEF offsets,,_hotkeys_enabled,False
+src/main/optsave.c,0042b6f4,write_save_,104,0 4 8 12 16 20 24,distinct PUBDEF offsets,,_save_preview,False
+src/main/optsave.c,0042b75c,optsave_action_,996,0 4 8 12 16 20 24,distinct PUBDEF offsets,,_save_name,False
+src/main/optsound.c,0042bb40,play_sound_song_,24,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optsound.c,0042bb58,stop_sound_song_,20,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optsound.c,0042bb6c,optsound_init_,84,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optsound.c,0042bbc0,optsound_finit_,48,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optsound.c,0042bbf0,sound_bar_,212,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optsound.c,0042bcc4,sound_item_,92,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optsound.c,0042bd20,optsound_action_,742,0 4 8 12,distinct PUBDEF offsets,,,True
+src/main/optutil.c,0042c374,options_get_zoom_,236,,,self-witness only,,False
+src/main/perfchec.c,0042d71c,measure_speed_,674,,,self-witness only,,False
+src/main/readcfg.c,0042e9a0,write_config_,516,,,self-witness only,,False
+src/main/soundset.c,00431128,sound_load_base0_cd_,116,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,0043119c,sound_load_base1_level_,128,0 4 8 12 16 20 24 28 32 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,0043121c,sound_load_base2_levelx_,132,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,004312a0,sound_get_binfile_abb_,108,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,0043130c,sound_load_ovinit_,236,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,004313f8,sound_free_base0_,60,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,00431434,sound_unload_free_base0_,68,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,00431478,sound_free_base1_,24,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,00431490,reset_level_sounds_,24,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,004314e8,sound_loadup_overlay_,148,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,00431590,sound_load_ovarena_,584,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,004317d8,sound_load_ovmore_,316,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,,True
+src/main/soundset.c,00431914,corridor_overlay_load_,452,0 4 8 12 16 20 24 28 32 36 40,distinct PUBDEF offsets,,arena_parse_world_,False
+src/main/stats.c,00431b00,stats_init_,992,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,00431f1c,stats_runendtimer_,224,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,0043200c,stats_action_,660,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,004322a0,stats_rundebrief_,784,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,004325b0,stats_runmap_,616,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,00432818,stats_runinterior_,140,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,004328a4,stats_runstats_,720,64,,missing offset-zero PUBDEF witness,,False
+src/main/stats.c,00432b74,stats_draw_heads_,460,0 64,distinct PUBDEF offsets,,,True
+src/main/stats.c,00432de0,draw_stats_item_,1160,0 64,distinct PUBDEF offsets,,,True
+src/main/state_scale.c,00433940,save_stereo_camera_,48,0,,no second PUBDEF or full span,,False
+src/main/state_scale.c,00433970,restore_stereo_camera_,48,0,,no second PUBDEF or full span,,False
+src/main/streamer.c,00439000,STREAMER_InitStreamers_,88,,,known link-order inversion,,False
+src/main/timer.c,0043a4e4,TIMER_GetTimer_,168,,,self-witness only,,False
+src/main/tr_alcmd.c,00440bc8,tcmd_alien_,103868,4 16,,missing offset-zero PUBDEF witness,_script_trigger _health_bar_seconds texture_set_frame_ _shatter_position _shatter_direction,False
+src/main/tr_alcmd.c,0045b6c8,toper_alien_,3536,0 4 16,distinct PUBDEF offsets,,hit_vec_bbox_2_,False
+src/main/tr_alcmd.c,0045c9a0,run_state_,232,0 4,distinct PUBDEF offsets,,,True
+src/share/winkeys.c,0046e310,update_scan_code_,104,,,no direct STRICT field,_extended_scan_codes,False
+src/share/winkeys.c,0046e378,poll_keyboard_,300,,,no direct STRICT field,_di_keyboard _di_keyboard_acquired _extended_scan_codes,False
+src/share/wininput.c,0046e8c8,joystick_caps_,32,,,missing offset-zero PUBDEF witness,init_joystick_,False
+src/share/winsound.c,0046ec98,alloc_sound_buffer_,64,0,,no second PUBDEF or full span,,False
+src/share/winsound.c,0046ed58,dump_sound_buffers_,96,0,,no second PUBDEF or full span,,False
+src/share/winsound.c,0046edb8,collect_sound_duplicates_,112,0,,no second PUBDEF or full span,,False
+src/share/winsound.c,0046ee28,collect_finished_sounds_,136,0,,no second PUBDEF or full span,,False
+src/share/winsound.c,0046eeb0,SoundInit_,200,0,,no second PUBDEF or full span,_DirectSoundCreate_thunk@12 _game_window,False
+src/share/window.c,0046ffec,init_instance_,160,,,self-witness only,_window_title _window_class,False
+src/d3d/d3d_execute.c,00470dc0,d3d_reset_batch_,744,,,self-witness only,_background_handle,False
+src/d3d/d3d_device.c,0047291c,create_device_,968,0,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),_execute_buffer_bytes _is_software_device,False
+src/d3d/d3d_device.c,00472ce4,init_background_material_,144,80,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),,False
+src/d3d/d3d_init.c,00472df0,_enum_device@24,256,0 2976 3048 3056,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),_force_software _force_hel,False
+src/d3d/d3d_init.c,00472ef0,enumerate_devices_,452,0 2976 3048 3056,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),,False
+src/d3d/d3d_init.c,0047312c,init_d3d_,112,0 2976 3048 3056,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),_scene_count,False
+src/d3d/d3d_init.c,00473c90,suspend_scene_,60,0 2976 3048 3056,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),_current_batch,False
+src/d3d/d3d_init.c,00473ccc,resume_scene_,63,0 2976 3048 3056,,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),_scene_count,False
+src/main/finish.c,00477248,finish_init_,52,0 1112 1132 1136 1140,distinct PUBDEF offsets,,,True
+src/main/finish.c,0047727c,finish_action_,108,0 1112 1132 1136 1140,distinct PUBDEF offsets,,,True
+src/main/finish.c,004772e8,finish_finit_,36,0 1112 1132 1136 1140,distinct PUBDEF offsets,,,True
+src/main/finish.c,0047730c,finish_start_flic_,648,0 1112 1132 1136 1140,distinct PUBDEF offsets,,,True
+src/main/finish.c,00477604,finish_run_flic_,484,0 1112 1132 1140,distinct PUBDEF offsets,,,True
+src/main/finish.c,004777f4,finish_end_flic_,124,0 1112 1132 1136 1140,distinct PUBDEF offsets,,,True
+src/main/muse5.c,00477ac4,muse5_bones_free_,108,0 4 8 12 24 28 32,distinct PUBDEF offsets,,,True
+src/main/muse5.c,00477b44,muse5_gunta_die_,240,0 4 8 12 24 28 32,distinct PUBDEF offsets,,,True
+src/main/muse5.c,00477c34,dant10_dant_die_,80,0 4 8 12 24 28 32,distinct PUBDEF offsets,,,True
+src/main/muse5.c,00477c84,gunt10_gunta_leave_,80,0 4 8 12 24 28 32,distinct PUBDEF offsets,,,True
+src/main/muse5.c,00477cf4,muse5_command_,160,0 4 8 12 24 28 32,distinct PUBDEF offsets,,,True
+src/main/muse5.c,00477d94,muse_calc_camera_,2296,0 4 8 12 24 32,distinct PUBDEF offsets,,,True
+src/main/cdcheck.c,004791e8,find_cd_drive_,164,32,,single site,,False
+src/main/cdcheck.c,0047928c,cd_dialog_,307,0 32,distinct PUBDEF offsets,,,True

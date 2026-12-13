@@ -1106,6 +1106,28 @@ class Proof(unittest.TestCase):
         with patch.object(m,"groups",[]), self.assertRaisesRegex(ValueError,"ambiguous DGROUP"):
             object_data.superseded(self.img,prior,{"_BSS":new},m)
 
+    def test_d39_external_identity(self):
+        source = self.compile(GETTER)
+        owner = self.compile("int count; int local_get(void) { return count; }")
+        objects = {"reader":(source,None),"owner":(owner,None)}
+        db = symbols.Bindings()
+        db["_count"] = 0x4d4e60
+        db.status["_count"],db.kinds["_count"] = "confirmed","data"
+        row = self.compare(source,GET,db)
+        self.assertEqual(row["status"],"STRICT")
+        def fields():
+            return object_data.bss_fields(objects,{GET:("reader",row)},db)["owner"]
+        refs = fields()
+        self.assertEqual(len(refs),1)
+        self.assertTrue(refs[0]["external"])
+        object_data.bss_agreement(self.img,owner,dict(va="004d4e60",sites=[],size=4),refs)
+        with patch.dict(db.status,_count="hypothesis"):
+            self.assertFalse(fields())
+        with patch.dict(db,{"reader::_count":db["_count"]}):
+            self.assertFalse(fields())
+        with patch.dict(objects,duplicate=(owner,None)):
+            self.assertFalse(fields())
+
     def test_inferred_bss_and_obligations(self):
         src = self.source("int count; int get(void){return count;}")
         db = {}
@@ -1275,6 +1297,155 @@ class Proof(unittest.TestCase):
         with self.assertRaises(ValueError):
             promote.proposal(proposal,src,TU,"base",{},catalog=db)
         self.assertFalse(state["tus"])
+
+
+class BSSProof(unittest.TestCase):
+    """D39 controls use actual fresh object offsets and locked HIGHLOW fields."""
+    @classmethod
+    def setUpClass(cls):
+        cls.state = symbols.ledger()
+        cls.ctx = gate.context(cls.state)
+        cls.img = cls.ctx[0]
+        cls.tu = "src/main/soundset.c"
+        cls.mod,cls.record,cls.fields,cls.rows = cls.fixture(cls.tu)
+
+    @classmethod
+    def fixture(cls,tu):
+        entry = cls.state["tus"][tu]
+        objects = {}
+        rows,_ = gate.rebuild(gate.tu_path(tu),tu,entry["profile"],cls.ctx,{},objects=objects)
+        gate.protect(entry["functions"],gate.accepted(rows),rows)
+        records = object_data.obligations(rows,entry["functions"])
+        gate.check_records(tu,entry["data"],records,rows)
+        strict = {r["va"]:(tu,r) for r in rows if r["name"] in entry["functions"]}
+        mod = objects[tu][0]
+        fields = object_data.bss_fields(objects,strict,cls.ctx[2])[tu]
+        object_data.bss_agreement(cls.img,mod,records["_BSS"],fields)
+        return mod,records["_BSS"],fields,strict
+
+    def test_d39_layout(self):
+        rec = self.record
+        base = int(rec["va"],16)
+        def check(record=rec,used=()):
+            return object_data.bss_shape(self.img,self.mod,record,used)
+        self.assertEqual(check(),4)
+        with self.assertRaisesRegex(ValueError,"invalid _BSS layout"):
+            check(dict(rec,va=f"{base+2:08x}"))
+        with self.assertRaisesRegex(ValueError,"invalid _BSS layout"):
+            check(dict(rec,size=rec["size"]+4))
+        with self.assertRaisesRegex(ValueError,"overlap"):
+            check(used=[(base-4,base+1,"library")])
+        check(used=[(base-4,base,"adjacent")])
+        with patch.object(self.img.section(".bss"),"rawoff",512), self.assertRaisesRegex(
+                ValueError,"invalid _BSS layout"):
+            check()
+        seg = next(s for s in self.mod.segments if s and s.name=="_BSS")
+        for key,bad in [("name","_DATA"),("cls","DATA"),("use32",False),("combine",0),
+                        ("align",3),("covered",bytes([1])*seg.size)]:
+            with self.subTest(key=key), patch.object(seg,key,bad), self.assertRaises(ValueError):
+                check()
+
+    def test_d39_agreement(self):
+        base = int(self.record["va"],16)
+        shifted = dict(self.record,va=f"{base+4:08x}")
+        # Still aligned, still unbacked. Falsify it solely by the incoming fields.
+        object_data.bss_shape(self.img,self.mod,shifted,[])
+        with self.assertRaisesRegex(ValueError,"conflicting offset"):
+            object_data.bss_agreement(self.img,self.mod,shifted,self.fields)
+        bad = copy.deepcopy(self.fields)
+        bad[-1]["offset"] ^= 4
+        with self.assertRaisesRegex(ValueError,"conflicting offset"):
+            object_data.bss_agreement(self.img,self.mod,self.record,bad)
+        with self.assertRaisesRegex(ValueError,"unproven HIGHLOW"):
+            object_data.bss_agreement(self.img,self.mod,self.record,self.fields+self.fields[:1])
+
+    def test_d39_independence(self):
+        zeros = [f for f in self.fields if f["offset"]==0]
+        first = zeros[0]["reader"]
+        same = [f for f in self.fields if f["reader"]==first]
+        self.assertEqual(object_data.bss_witness(same),"distinct PUBDEF offsets")
+        with self.assertRaisesRegex(ValueError,"self-witness"):
+            object_data.bss_witness(same,omit=first)
+        with self.assertRaisesRegex(ValueError,"single site"):
+            object_data.bss_witness(zeros[:1])
+        with self.assertRaisesRegex(ValueError,"second PUBDEF"):
+            object_data.bss_witness(zeros)
+        self.assertTrue(object_data.bss_witness(self.fields,omit=first))
+
+    def test_d39_span(self):
+        tu = "src/main/3d_sound.c"
+        _,rec,fields,rows = self.fixture(tu)
+        def span(record):
+            return object_data.sound_span(self.img,tu,record,fields,rows,self.state["runtime-library"])
+        init = span(rec)
+        self.assertEqual(init,0x402b40)
+        self.assertIsNone(span(dict(rec,size=rec["size"]+4)))
+        self.assertTrue(object_data.bss_witness(fields,init))
+        with self.assertRaisesRegex(ValueError,"full span"):
+            object_data.bss_witness(fields,init,omit=init)
+        with self.assertRaisesRegex(ValueError,"full span"):
+            object_data.bss_witness([f for f in fields if f["reader"]==init],init)
+
+    def test_d39_publication_guards(self):
+        doc = {"rule":"D39","base":{}}
+        with self.assertRaisesRegex(ValueError,"stale D39"):
+            promote.batch(doc,True)
+        with self.assertRaisesRegex(ValueError,"whole-ledger"):
+            promote.batch(dict(doc,tus=[]))
+        with self.assertRaisesRegex(ValueError,"missing D39"):
+            gate.verify({k:v for k,v in self.state.items() if k!="D39"})
+
+    def test_d39_stale_source_and_loss(self):
+        # A comment changes the source stamp while all STRICT fields still match.
+        tu = self.tu
+        entry = self.state["tus"][tu]
+        def replay(src):
+            objects = {}
+            rows,stamp = gate.rebuild(src,tu,entry["profile"],self.ctx,{},objects=objects)
+            gate.protect(entry["functions"],gate.accepted(rows),rows)
+            gate.check_records(tu,entry["data"],object_data.obligations(rows,entry["functions"]),rows)
+            strict = gate.Claims()
+            strict.rows = {r["va"]:(tu,r) for r in rows if r["name"] in entry["functions"]}
+            strict.update(strict.rows)
+            strict.pending = {v for v,(_,r) in strict.rows.items() if r["closure"]=="pending-binding"}
+            strict.runtime = self.state["runtime-library"]
+            state = {"tus":{tu:dict(entry,**stamp)}}
+            result = object_data.d39(self.img,self.ctx[2],state,objects,strict,{"soundset":sorted(strict)})
+            return result["records"]
+        src = gate.tu_path(tu)
+        saved = replay(src)
+        self.assertTrue(saved)
+        object_data.protect_d39(saved,replay(src))
+        with tempfile.TemporaryDirectory(dir=scratch()) as work:
+            changed = Path(work)/src.name
+            changed.write_bytes(src.read_bytes()+b"\n/* D39 source control */\n")
+            fresh = replay(changed)
+        self.assertEqual(saved.keys(),fresh.keys())
+        for va,r in saved.items():
+            self.assertNotEqual(r["source_sha256"],fresh[va]["source_sha256"])
+            self.assertEqual(r["witnesses"],fresh[va]["witnesses"])
+            self.assertNotIn(va,{f["reader"] for f in r["witnesses"]})
+        with self.assertRaisesRegex(ValueError,"stale"):
+            object_data.protect_d39(saved,fresh)
+        object_data.protect_d39(saved,fresh,refresh=True)
+        fresh.popitem()
+        with self.assertRaisesRegex(ValueError,"lost D39 consumer"):
+            object_data.protect_d39(saved,fresh,refresh=True)
+        with self.assertRaisesRegex(ValueError,"missing D39 evidence"):
+            object_data.protect_d39(fresh,saved)
+
+    def test_d39_order(self):
+        a,b = "src/main/optsave.c","src/main/optsound.c"
+        def check(base,claims):
+            parts = {a:dict(base=0x1000,size=5,alignment=4,errors=[]),
+                     b:dict(base=base,size=4,alignment=4,errors=[])}
+            object_data.bss_order(parts,{"optsave":[1],"optsound":[2]},claims,parts)
+            self.assertEqual(parts[a]["errors"],parts[b]["errors"])
+            return parts[b]["errors"]
+        self.assertFalse(check(0x1008,{1,2}))
+        self.assertTrue(check(0x100c,{1,2}))
+        self.assertFalse(check(0x100c,{1}))
+        self.assertTrue(check(0xffc,{1}))
 
 
 class Certificates(unittest.TestCase):

@@ -1,4 +1,4 @@
-"""Rebuild accepted units and replay the D32 and D34 certificates."""
+"""Rebuild accepted units and replay D32, D34, D37 and D39."""
 import argparse
 import os
 import shutil
@@ -52,8 +52,11 @@ def replay(*, publish=False):
     coverage = section_certificate()
     objcert.require(before == promote.baseline(), "stale inputs during D34 replay")
     state, catalog, funcs, strict, normalized = objcert.replay(publish=publish)
-    objcert.require(before == promote.baseline(), "stale inputs across D34 and D37 replay")
+    objcert.require(before == promote.baseline(), "stale inputs across D34, D37 and D39 replay")
     coverage["runtime-library"] = runtime.subtotal(strict.runtime)
+    coverage["D39"] = dict(placements=strict.d39["passed"],discharged=strict.d39["discharged"],
+                           closed=len(strict.d39["newly_closed"]),
+                           pending=strict.d39["discharged"]-len(strict.d39["newly_closed"]))
     # Keep D34 outside the D32 ledger, audit and function progress metrics.
     coverage["certificates"] = {**strict.certificates, **coverage["certificates"]}
     return state, catalog, funcs, strict, normalized, coverage
@@ -81,6 +84,9 @@ if __name__ == "__main__":
                          ("STRICT_RESTORED (separate)",strict.restored-strict),
                          ("held-boundary",strict.held)):
         print(label,len(values),"functions",sum(funcs[v]["size"] for v in values),"bytes")
+    bss = coverage["D39"]
+    print(f"D39 discharged {bss['discharged']} object BSS bindings across {bss['placements']} placements, "
+          f"{bss['closed']} closed, {bss['pending']} still pending")
     if not state["tus"]:
         print("Empty ledger, no accepted source to rebuild.")
     for label,count in strict.certificates.items():

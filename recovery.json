@@ -58776,5 +58776,2548 @@
     "unresolved": "_WinMain@16"
    }
   }
+ },
+ "D39": {
+  "004015c0": {
+   "tu": "src/main/sprite_draw.c",
+   "public": "init_sprite_texture_",
+   "source_sha256": "cc583df197c23e0261224d5dc27dfc23a7decfeee6ac73a375e601adb3a5bc7d",
+   "base": "0049c010",
+   "size": 216060,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401624",
+     "site": "00401628",
+     "offset": 0
+    },
+    {
+     "reader": "00401638",
+     "site": "004016ce",
+     "offset": 56
+    }
+   ]
+  },
+  "00401624": {
+   "tu": "src/main/sprite_draw.c",
+   "public": "free_sprite_texture_",
+   "source_sha256": "cc583df197c23e0261224d5dc27dfc23a7decfeee6ac73a375e601adb3a5bc7d",
+   "base": "0049c010",
+   "size": 216060,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004015c0",
+     "site": "004015ce",
+     "offset": 0
+    },
+    {
+     "reader": "004015c0",
+     "site": "004015df",
+     "offset": 56
+    }
+   ]
+  },
+  "00401638": {
+   "tu": "src/main/sprite_draw.c",
+   "public": "damp_sprite_draw_d3d_",
+   "source_sha256": "cc583df197c23e0261224d5dc27dfc23a7decfeee6ac73a375e601adb3a5bc7d",
+   "base": "0049c010",
+   "size": 216060,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004015c0",
+     "site": "004015ce",
+     "offset": 0
+    },
+    {
+     "reader": "004015c0",
+     "site": "004015df",
+     "offset": 56
+    }
+   ]
+  },
+  "00402c1c": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_UnInit_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c4c",
+     "site": "00402c50",
+     "offset": 0
+    }
+   ]
+  },
+  "00402c4c": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_SetConicSpace_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00402c64": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_SetSphereSpace_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00402cb8": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_ReleaseDup_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00402d04": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_StopDup_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00402d5c": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_StopOne_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403114": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_NewVolume_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403160": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_Pause_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "0040319c": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_PauseAllButMusic_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "004031e0": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_Resume_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403220": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_Silence_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403254": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_GetSound_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "004032a8": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_GetPlay_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403348": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_Process_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "0040347c": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_ProcessSound_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403a7c": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_Load_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403bc0": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_UnLoad_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403c14": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_UnLoadAll_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00403c38": {
+   "tu": "src/main/3d_sound.c",
+   "public": "SOUND_Lookup_",
+   "source_sha256": "47e8c4b50e2dfb9178a2a23b7595585663e36dbf49b14ee66c0f8a724134c9e5",
+   "base": "004d1b58",
+   "size": 7888,
+   "alignment": 4,
+   "proof": "full-buffer clear and second reader",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00402c1c",
+     "site": "00402c22",
+     "offset": 0
+    }
+   ]
+  },
+  "00404b70": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_Init_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "0040501c": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_UnInit_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00405138": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_GetNewChunk_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00405250": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_ReleaseChunk_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00406070": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_CreateSmoke_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00406434": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_CreateBubble_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "004067b8": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_CreateWound_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00406b3c": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_CreateSlime_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00406ccc": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_DestroyDebris_",
+   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "0040c618": {
+   "tu": "src/main/drawbsp.c",
+   "public": "draw_bsp_",
+   "source_sha256": "6edea7832e2b278e8c8059c70bafb095794b64c5b32f7c8b774463f5f6285390",
+   "base": "004d5350",
+   "size": 176,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c861",
+     "offset": 4
+    }
+   ]
+  },
+  "0040c828": {
+   "tu": "src/main/drawbsp.c",
+   "public": "bsp_shatter_",
+   "source_sha256": "6edea7832e2b278e8c8059c70bafb095794b64c5b32f7c8b774463f5f6285390",
+   "base": "004d5350",
+   "size": 176,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040cbe0",
+     "site": "0040ce69",
+     "offset": 0
+    },
+    {
+     "reader": "0040cbe0",
+     "site": "0040cca1",
+     "offset": 4
+    }
+   ]
+  },
+  "0040cbe0": {
+   "tu": "src/main/drawbsp.c",
+   "public": "bsp_shattertriangle_",
+   "source_sha256": "6edea7832e2b278e8c8059c70bafb095794b64c5b32f7c8b774463f5f6285390",
+   "base": "004d5350",
+   "size": 176,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c861",
+     "offset": 4
+    }
+   ]
+  },
+  "0040d014": {
+   "tu": "src/main/drawbsp.c",
+   "public": "bsp_shattertriangle_UV_",
+   "source_sha256": "6edea7832e2b278e8c8059c70bafb095794b64c5b32f7c8b774463f5f6285390",
+   "base": "004d5350",
+   "size": 176,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c861",
+     "offset": 4
+    }
+   ]
+  },
+  "0040d560": {
+   "tu": "src/main/drawbsp.c",
+   "public": "BSP_RegisterHit_",
+   "source_sha256": "6edea7832e2b278e8c8059c70bafb095794b64c5b32f7c8b774463f5f6285390",
+   "base": "004d5350",
+   "size": 176,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c861",
+     "offset": 4
+    }
+   ]
+  },
+  "0040daf0": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_SetSortType_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040dafc": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_PushVertexSpaceState_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040db48": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_PopVertexSpaceState_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040db94": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_GetVertexSpace_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040dc2c": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_ReleaseVertexSpace_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040e244": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_CreateDummyPolyInList_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e300",
+     "site": "0040e47d",
+     "offset": 0
+    },
+    {
+     "reader": "0040e300",
+     "site": "0040e489",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040e300": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_CreatePolyList_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040e5e0": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_ClearPolyList_",
+   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "00420064": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_write_word_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420090",
+     "site": "004200a0",
+     "offset": 256
+    }
+   ]
+  },
+  "00420090": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_write_byte_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "004200bc": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_init_block_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "00420130": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_buffer_byte_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "00420160": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_output_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "004202dc": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_clear_hash_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "00420348": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_clear_dictionary_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "0042037c": {
+   "tu": "src/share/gifwrite.c",
+   "public": "gif_compress_",
+   "source_sha256": "6a37a6ebf8e52b20ebca62d07fa330949f4eb9b6b61218b1ded6db51a4f4a34c",
+   "base": "00574b30",
+   "size": 40332,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004200d0",
+     "site": "0042010b",
+     "offset": 0
+    },
+    {
+     "reader": "00420064",
+     "site": "00420079",
+     "offset": 256
+    }
+   ]
+  },
+  "00421350": {
+   "tu": "src/main/interbsp.c",
+   "public": "intersect_trilist_",
+   "source_sha256": "2d181296de2a45ef540d393ac2ed7145a0644d70266e1a9311fe3eef67352533",
+   "base": "0057ebac",
+   "size": 45,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00421680",
+     "site": "004216ad",
+     "offset": 0
+    },
+    {
+     "reader": "00421680",
+     "site": "004216db",
+     "offset": 4
+    }
+   ]
+  },
+  "00421470": {
+   "tu": "src/main/interbsp.c",
+   "public": "intersect_bsp_node_",
+   "source_sha256": "2d181296de2a45ef540d393ac2ed7145a0644d70266e1a9311fe3eef67352533",
+   "base": "0057ebac",
+   "size": 45,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00421350",
+     "site": "004213b1",
+     "offset": 0
+    },
+    {
+     "reader": "00421680",
+     "site": "004216db",
+     "offset": 4
+    }
+   ]
+  },
+  "00421680": {
+   "tu": "src/main/interbsp.c",
+   "public": "intersect_bsp_",
+   "source_sha256": "2d181296de2a45ef540d393ac2ed7145a0644d70266e1a9311fe3eef67352533",
+   "base": "0057ebac",
+   "size": 45,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00421350",
+     "site": "004213b1",
+     "offset": 0
+    },
+    {
+     "reader": "00421708",
+     "site": "00421760",
+     "offset": 4
+    }
+   ]
+  },
+  "00421708": {
+   "tu": "src/main/interbsp.c",
+   "public": "intersect_floor_bsp_",
+   "source_sha256": "2d181296de2a45ef540d393ac2ed7145a0644d70266e1a9311fe3eef67352533",
+   "base": "0057ebac",
+   "size": 45,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00421350",
+     "site": "004213b1",
+     "offset": 0
+    },
+    {
+     "reader": "00421680",
+     "site": "004216db",
+     "offset": 4
+    }
+   ]
+  },
+  "0042178c": {
+   "tu": "src/main/interbsp.c",
+   "public": "intersect_bsp_gettri_",
+   "source_sha256": "2d181296de2a45ef540d393ac2ed7145a0644d70266e1a9311fe3eef67352533",
+   "base": "0057ebac",
+   "size": 45,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00421350",
+     "site": "004213b1",
+     "offset": 0
+    },
+    {
+     "reader": "00421680",
+     "site": "004216db",
+     "offset": 4
+    }
+   ]
+  },
+  "00422e8c": {
+   "tu": "src/share/loadmats.c",
+   "public": "load_mats_level_mem_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422edc",
+     "site": "00422f28",
+     "offset": 24
+    }
+   ]
+  },
+  "00422edc": {
+   "tu": "src/share/loadmats.c",
+   "public": "load_mats_levelx_mem_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "00422f34": {
+   "tu": "src/share/loadmats.c",
+   "public": "free_mats_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "00422f80": {
+   "tu": "src/share/loadmats.c",
+   "public": "free_omats_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "00422fe8": {
+   "tu": "src/share/loadmats.c",
+   "public": "get_materials_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "00422ff4": {
+   "tu": "src/share/loadmats.c",
+   "public": "mat_find_mat_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "00423050": {
+   "tu": "src/share/loadmats.c",
+   "public": "mat_find_mat_fromall_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "004230f8": {
+   "tu": "src/share/loadmats.c",
+   "public": "fix_mat_lookup_x_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "00423284": {
+   "tu": "src/share/loadmats.c",
+   "public": "arena_register_textures_",
+   "source_sha256": "d198450a3bb0b20ecd9a3a2e5772dadfb3c0c6380970709085ea09c410c14543",
+   "base": "0057ec10",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00401638",
+     "site": "004018fc",
+     "offset": 0
+    },
+    {
+     "reader": "00422e8c",
+     "site": "00422ecd",
+     "offset": 24
+    }
+   ]
+  },
+  "004232bc": {
+   "tu": "src/main/loadmto.c",
+   "public": "load_overlay_init_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00423380",
+     "site": "0042338d",
+     "offset": 0
+    },
+    {
+     "reader": "00423380",
+     "site": "00423404",
+     "offset": 4
+    }
+   ]
+  },
+  "00423380": {
+   "tu": "src/main/loadmto.c",
+   "public": "load_overlay_alloc_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004232bc",
+     "site": "00423353",
+     "offset": 4
+    }
+   ]
+  },
+  "00423420": {
+   "tu": "src/main/loadmto.c",
+   "public": "mto_close_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004232bc",
+     "site": "00423353",
+     "offset": 4
+    }
+   ]
+  },
+  "00423448": {
+   "tu": "src/main/loadmto.c",
+   "public": "load_overlay_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004232bc",
+     "site": "00423353",
+     "offset": 4
+    }
+   ]
+  },
+  "00423534": {
+   "tu": "src/main/loadmto.c",
+   "public": "overlay_load_getleft_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004232bc",
+     "site": "00423353",
+     "offset": 4
+    }
+   ]
+  },
+  "00423540": {
+   "tu": "src/main/loadmto.c",
+   "public": "mto_load_arena_chunk_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004232bc",
+     "site": "00423353",
+     "offset": 4
+    }
+   ]
+  },
+  "004235b4": {
+   "tu": "src/main/loadmto.c",
+   "public": "mto_arena_buffer_",
+   "source_sha256": "f7a612d802e0cd66aac1c01d55c5c40fa44b515bea9d87eeb6309fe68ae642d5",
+   "base": "0057ec2c",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004232bc",
+     "site": "00423353",
+     "offset": 4
+    }
+   ]
+  },
+  "0042b4d0": {
+   "tu": "src/main/optsave.c",
+   "public": "draw_save_item_",
+   "source_sha256": "9eb6f3abc3e565c289f3393a0ac56f49c00219783ef2a747264aff6ce02346f0",
+   "base": "0057f2b0",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042b520",
+     "site": "0042b61a",
+     "offset": 0
+    },
+    {
+     "reader": "0042b520",
+     "site": "0042b5e6",
+     "offset": 4
+    }
+   ]
+  },
+  "0042b520": {
+   "tu": "src/main/optsave.c",
+   "public": "optsave_init_",
+   "source_sha256": "9eb6f3abc3e565c289f3393a0ac56f49c00219783ef2a747264aff6ce02346f0",
+   "base": "0057f2b0",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042b75c",
+     "site": "0042b776",
+     "offset": 0
+    },
+    {
+     "reader": "0042b75c",
+     "site": "0042b78c",
+     "offset": 4
+    }
+   ]
+  },
+  "0042b68c": {
+   "tu": "src/main/optsave.c",
+   "public": "optsave_finit_",
+   "source_sha256": "9eb6f3abc3e565c289f3393a0ac56f49c00219783ef2a747264aff6ce02346f0",
+   "base": "0057f2b0",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042b520",
+     "site": "0042b61a",
+     "offset": 0
+    },
+    {
+     "reader": "0042b520",
+     "site": "0042b5e6",
+     "offset": 4
+    }
+   ]
+  },
+  "0042b6f4": {
+   "tu": "src/main/optsave.c",
+   "public": "write_save_",
+   "source_sha256": "9eb6f3abc3e565c289f3393a0ac56f49c00219783ef2a747264aff6ce02346f0",
+   "base": "0057f2b0",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042b520",
+     "site": "0042b61a",
+     "offset": 0
+    },
+    {
+     "reader": "0042b520",
+     "site": "0042b5e6",
+     "offset": 4
+    }
+   ]
+  },
+  "0042b75c": {
+   "tu": "src/main/optsave.c",
+   "public": "optsave_action_",
+   "source_sha256": "9eb6f3abc3e565c289f3393a0ac56f49c00219783ef2a747264aff6ce02346f0",
+   "base": "0057f2b0",
+   "size": 28,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042b520",
+     "site": "0042b61a",
+     "offset": 0
+    },
+    {
+     "reader": "0042b520",
+     "site": "0042b5e6",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bb40": {
+   "tu": "src/main/optsound.c",
+   "public": "play_sound_song_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bb6c",
+     "site": "0042bbb2",
+     "offset": 0
+    },
+    {
+     "reader": "0042bbf0",
+     "site": "0042bc24",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bb58": {
+   "tu": "src/main/optsound.c",
+   "public": "stop_sound_song_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bb6c",
+     "site": "0042bbb2",
+     "offset": 0
+    },
+    {
+     "reader": "0042bbf0",
+     "site": "0042bc24",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bb6c": {
+   "tu": "src/main/optsound.c",
+   "public": "optsound_init_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bd20",
+     "site": "0042bd87",
+     "offset": 0
+    },
+    {
+     "reader": "0042bbf0",
+     "site": "0042bc24",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bbc0": {
+   "tu": "src/main/optsound.c",
+   "public": "optsound_finit_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bb6c",
+     "site": "0042bbb2",
+     "offset": 0
+    },
+    {
+     "reader": "0042bbf0",
+     "site": "0042bc24",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bbf0": {
+   "tu": "src/main/optsound.c",
+   "public": "sound_bar_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bb6c",
+     "site": "0042bbb2",
+     "offset": 0
+    },
+    {
+     "reader": "0042bcc4",
+     "site": "0042bcec",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bcc4": {
+   "tu": "src/main/optsound.c",
+   "public": "sound_item_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bb6c",
+     "site": "0042bbb2",
+     "offset": 0
+    },
+    {
+     "reader": "0042bbf0",
+     "site": "0042bc24",
+     "offset": 4
+    }
+   ]
+  },
+  "0042bd20": {
+   "tu": "src/main/optsound.c",
+   "public": "optsound_action_",
+   "source_sha256": "bbebba514dbd6c98f49065caa01c4a1e06bb2b9afd3b571d2fc5ebecbe7e350a",
+   "base": "0057f2cc",
+   "size": 16,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0042bb6c",
+     "site": "0042bbb2",
+     "offset": 0
+    },
+    {
+     "reader": "0042bbf0",
+     "site": "0042bc24",
+     "offset": 4
+    }
+   ]
+  },
+  "00431128": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_load_base0_cd_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "0043119c": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_load_base1_level_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "0043121c": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_load_base2_levelx_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "004312a0": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_get_binfile_abb_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "0043130c": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_load_ovinit_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "004313f8": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_free_base0_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "00431434": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_unload_free_base0_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "00431478": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_free_base1_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "00431490": {
+   "tu": "src/main/soundset.c",
+   "public": "reset_level_sounds_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "004314e8": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_loadup_overlay_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "00431590",
+     "site": "00431657",
+     "offset": 4
+    }
+   ]
+  },
+  "00431590": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_load_ovarena_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004317d8",
+     "site": "00431807",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "004317d8": {
+   "tu": "src/main/soundset.c",
+   "public": "sound_load_ovmore_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "00431914": {
+   "tu": "src/main/soundset.c",
+   "public": "corridor_overlay_load_",
+   "source_sha256": "b5c2108cf26f5bd67a57b48e39353210719d8573427784dc82cc75c88cfead1e",
+   "base": "0057f368",
+   "size": 44,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00431590",
+     "site": "00431782",
+     "offset": 0
+    },
+    {
+     "reader": "004314e8",
+     "site": "00431535",
+     "offset": 4
+    }
+   ]
+  },
+  "00431b00": {
+   "tu": "src/main/stats.c",
+   "public": "stats_init_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00432de0",
+     "site": "00432eed",
+     "offset": 64
+    }
+   ]
+  },
+  "00431f1c": {
+   "tu": "src/main/stats.c",
+   "public": "stats_runendtimer_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "0043200c": {
+   "tu": "src/main/stats.c",
+   "public": "stats_action_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "004322a0": {
+   "tu": "src/main/stats.c",
+   "public": "stats_rundebrief_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "004325b0": {
+   "tu": "src/main/stats.c",
+   "public": "stats_runmap_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "00432818": {
+   "tu": "src/main/stats.c",
+   "public": "stats_runinterior_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "00432b74": {
+   "tu": "src/main/stats.c",
+   "public": "stats_draw_heads_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "00432de0": {
+   "tu": "src/main/stats.c",
+   "public": "draw_stats_item_",
+   "source_sha256": "cf1b864fb3b7662e6be2980267244ffa2339168b125ea24257390ebbe361499b",
+   "base": "0057f3a0",
+   "size": 1020,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004328a4",
+     "site": "004328cd",
+     "offset": 0
+    },
+    {
+     "reader": "00431b00",
+     "site": "00431dfc",
+     "offset": 64
+    }
+   ]
+  },
+  "0045b6c8": {
+   "tu": "src/main/tr_alcmd.c",
+   "public": "toper_alien_",
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "base": "0057fc30",
+   "size": 830,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00440bc8",
+     "site": "00440bee",
+     "offset": 0
+    },
+    {
+     "reader": "00440bc8",
+     "site": "00440bda",
+     "offset": 4
+    }
+   ]
+  },
+  "0045c9a0": {
+   "tu": "src/main/tr_alcmd.c",
+   "public": "run_state_",
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "base": "0057fc30",
+   "size": 830,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00440bc8",
+     "site": "00440bee",
+     "offset": 0
+    },
+    {
+     "reader": "00440bc8",
+     "site": "00440bda",
+     "offset": 4
+    }
+   ]
+  },
+  "00477248": {
+   "tu": "src/main/finish.c",
+   "public": "finish_init_",
+   "source_sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "base": "005994a0",
+   "size": 1144,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0047730c",
+     "site": "0047733f",
+     "offset": 0
+    },
+    {
+     "reader": "0047730c",
+     "site": "00477465",
+     "offset": 1112
+    }
+   ]
+  },
+  "0047727c": {
+   "tu": "src/main/finish.c",
+   "public": "finish_action_",
+   "source_sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "base": "005994a0",
+   "size": 1144,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0047730c",
+     "site": "0047733f",
+     "offset": 0
+    },
+    {
+     "reader": "0047730c",
+     "site": "00477465",
+     "offset": 1112
+    }
+   ]
+  },
+  "004772e8": {
+   "tu": "src/main/finish.c",
+   "public": "finish_finit_",
+   "source_sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "base": "005994a0",
+   "size": 1144,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0047730c",
+     "site": "0047733f",
+     "offset": 0
+    },
+    {
+     "reader": "0047730c",
+     "site": "00477465",
+     "offset": 1112
+    }
+   ]
+  },
+  "0047730c": {
+   "tu": "src/main/finish.c",
+   "public": "finish_start_flic_",
+   "source_sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "base": "005994a0",
+   "size": 1144,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477604",
+     "site": "00477626",
+     "offset": 0
+    },
+    {
+     "reader": "00477604",
+     "site": "0047773d",
+     "offset": 1112
+    }
+   ]
+  },
+  "00477604": {
+   "tu": "src/main/finish.c",
+   "public": "finish_run_flic_",
+   "source_sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "base": "005994a0",
+   "size": 1144,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0047730c",
+     "site": "0047733f",
+     "offset": 0
+    },
+    {
+     "reader": "0047730c",
+     "site": "00477465",
+     "offset": 1112
+    }
+   ]
+  },
+  "004777f4": {
+   "tu": "src/main/finish.c",
+   "public": "finish_end_flic_",
+   "source_sha256": "acec2bf712a87b830c7cb51c2e6069cc3d568f70e2a3e8958c2b7409d6acff47",
+   "base": "005994a0",
+   "size": 1144,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0047730c",
+     "site": "0047733f",
+     "offset": 0
+    },
+    {
+     "reader": "0047730c",
+     "site": "00477465",
+     "offset": 1112
+    }
+   ]
+  },
+  "00477ac4": {
+   "tu": "src/main/muse5.c",
+   "public": "muse5_bones_free_",
+   "source_sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "base": "00599920",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477b44",
+     "site": "00477c25",
+     "offset": 0
+    },
+    {
+     "reader": "00477b44",
+     "site": "00477c1f",
+     "offset": 4
+    }
+   ]
+  },
+  "00477b44": {
+   "tu": "src/main/muse5.c",
+   "public": "muse5_gunta_die_",
+   "source_sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "base": "00599920",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477d94",
+     "site": "00477f5e",
+     "offset": 0
+    },
+    {
+     "reader": "00477d94",
+     "site": "00477f44",
+     "offset": 4
+    }
+   ]
+  },
+  "00477c34": {
+   "tu": "src/main/muse5.c",
+   "public": "dant10_dant_die_",
+   "source_sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "base": "00599920",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477b44",
+     "site": "00477c25",
+     "offset": 0
+    },
+    {
+     "reader": "00477b44",
+     "site": "00477c1f",
+     "offset": 4
+    }
+   ]
+  },
+  "00477c84": {
+   "tu": "src/main/muse5.c",
+   "public": "gunt10_gunta_leave_",
+   "source_sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "base": "00599920",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477b44",
+     "site": "00477c25",
+     "offset": 0
+    },
+    {
+     "reader": "00477b44",
+     "site": "00477c1f",
+     "offset": 4
+    }
+   ]
+  },
+  "00477cf4": {
+   "tu": "src/main/muse5.c",
+   "public": "muse5_command_",
+   "source_sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "base": "00599920",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477b44",
+     "site": "00477c25",
+     "offset": 0
+    },
+    {
+     "reader": "00477b44",
+     "site": "00477c1f",
+     "offset": 4
+    }
+   ]
+  },
+  "00477d94": {
+   "tu": "src/main/muse5.c",
+   "public": "muse_calc_camera_",
+   "source_sha256": "6b411cc608d3cef72ceb92f6a2b48690ce70f8e7c912b181aaace338a1234c56",
+   "base": "00599920",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00477b44",
+     "site": "00477c25",
+     "offset": 0
+    },
+    {
+     "reader": "00477b44",
+     "site": "00477c1f",
+     "offset": 4
+    }
+   ]
+  },
+  "0047928c": {
+   "tu": "src/main/cdcheck.c",
+   "public": "cd_dialog_",
+   "source_sha256": "2a48650e958d42cf92ad2615cc5f63b220a98f0b03afce83e9babaf62f3573d4",
+   "base": "00599950",
+   "size": 36,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "004791e8",
+     "site": "00479272",
+     "offset": 0
+    },
+    {
+     "reader": "004791e8",
+     "site": "004791fb",
+     "offset": 32
+    }
+   ]
+  }
  }
 }

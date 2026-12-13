@@ -214,13 +214,16 @@ class Claims(set):
         self.rows = {}
         self.certificates = {}
         self.runtime = {}
+        self.d39 = {}
         self.audit = None
 
 
-def verify(state, sources=None, catalog=None, *, objects=None):
+def verify(state, sources=None, catalog=None, *, objects=None, refresh_d39=False):
     """Rebuild all TUs, including peers, against one proposed or accepted state."""
     if ("certificates" in state) != ("runtime-library" in state):
         raise ValueError("missing D32 or D37 publication")
+    if ("certificates" in state) != ("D39" in state):
+        raise ValueError("missing D39 publication or prerequisites")
     if "certificates" in state and objects is None:
         objects = {}
     catalog = symbols.load() if catalog is None else catalog
@@ -305,6 +308,18 @@ def verify(state, sources=None, catalog=None, *, objects=None):
         fresh = runtime.derive(state,*ctx,seen-seen.pending)
         runtime.protect(state.get("runtime-library"),fresh)
         seen.runtime = fresh
+        # D32 and D37 must never depend on closure earned below. Only the
+        # newly derived records authorize discharge, including on promotion.
+        seen.d39 = object_data.d39(ctx[0],ctx[2],state,objects,seen,objcert.membership(ctx[1],seen))
+        object_data.protect_d39(state["D39"],seen.d39["records"],refresh=refresh_d39)
+        for key in seen.d39["records"]:
+            va = int(key,16)
+            row = seen.rows[va][1]
+            row["dependencies"] = [dict(d,source="D39") if d["source"]=="object-bss" else d
+                                   for d in row["dependencies"]]
+            if not any(d["source"]=="hypothesis" for d in row["dependencies"]):
+                row["closure"] = "closed"
+                seen.pending.remove(va)
     return ctx[1], seen, normalized-seen
 
 

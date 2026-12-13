@@ -144,13 +144,21 @@ def prepare(state,tu,build,at,ctx,catalog,infer=False,reviewed=None,diagnostics=
     return proposed,rows,draft
 
 
+def verify_proposal(state, sources=None, catalog=None):
+    """Reissue evidence only in the staged ledger, after checking every prior consumer."""
+    funcs,strict,normalized = gate.verify(state,sources,catalog,refresh_d39=True)
+    if strict.d39:
+        state["D39"] = strict.d39["records"]
+    return funcs,strict,normalized
+
+
 def proposal(state, src, tu, profile, at, infer=False, catalog=None, diagnostics=None, segments=False, reviewed=None):
     gate.tu_path(tu)
     catalog = symbols.load() if catalog is None else catalog
     ctx = gate.context(state,catalog)
     build = gate.compile_checked(src,tu,profile,segments)
     proposed,rows,draft = prepare(state,tu,build,at,ctx,catalog,infer,reviewed,diagnostics)
-    gate.verify(proposed,{tu:src},draft)
+    verify_proposal(proposed,{tu:src},draft)
     catalog.update(draft)
     return proposed,rows
 
@@ -200,12 +208,39 @@ def repin_inventory(write=False):
                     tus=len(state["tus"]), strict=len(strict), bytes=sum(funcs[v]["size"] for v in strict))
 
 
+def publish_d39(manifest, write):
+    """Under the writer lock, adopt D39 only on the reviewed pre-D39 ledger."""
+    if set(manifest)!={"base","rule"}:
+        raise ValueError("D39 requires a whole-ledger batch")
+    if baseline()!=manifest["base"]:
+        raise ValueError("stale D39 batch base")
+    state = symbols.ledger()
+    if "D39" not in state:
+        if manifest["base"]["ledger"]!="e27f49f86e9d831ba1263c16bde29852de34e29cbe442b47a05c99ae836dc409":
+            raise ValueError("missing D39 publication outside reviewed initial ledger")
+        state["D39"] = {}
+    funcs,strict,normalized = verify_proposal(state)
+    if baseline()!=manifest["base"]:
+        raise ValueError("stale D39 batch inputs during verification")
+    if write:
+        dump_json(symbols.LEDGER,state)
+        if symbols.ledger()!=state:
+            raise ValueError("D39 readback differs")
+    return dict(published=write,rule="D39",**strict.d39,strict=len(strict),
+                bytes=sum(funcs[v]["size"] for v in strict),normalized=len(normalized),
+                pending=len(strict.pending),closed=len(strict-strict.pending),
+                newly_closed_bytes=sum(funcs[v]["size"] for v in strict.d39["newly_closed"]),
+                certificates=strict.certificates)
+
+
 def batch(manifest, write=False):
     """Single writer, including dry runs. No worker receipts or cached OBJs."""
     with writer():
         if manifest is None:
             symbols.rollback()
             return {"recovered":True}
+        if manifest.get("rule")=="D39":
+            return publish_d39(manifest,write)
         if set(manifest)!={"base","tus"} or not manifest["tus"]:
             raise ValueError("expected base and nonempty tus")
         if baseline()!=manifest["base"]:
@@ -226,7 +261,7 @@ def batch(manifest, write=False):
             reviewed = {k:int(v,16) for k,v in item.get("reviewed",{}).items()}
             state,_,catalog = prepare(state,tu,build,at,ctx,catalog,item.get("imply",False),reviewed)
             ctx = (*ctx[:2],symbols.bindings(*ctx[:2],state,catalog=catalog))
-        funcs,strict,_ = gate.verify(state,catalog=catalog)
+        funcs,strict,_ = verify_proposal(state,catalog=catalog)
         if baseline()!=manifest["base"]:
             raise ValueError("stale batch inputs during verification")
         if write:
