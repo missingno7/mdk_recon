@@ -26,14 +26,14 @@ void refresh_colors(void);
 void refresh_display(void);
 
 
-/* UNRESOLVED: byte mismatch at +24 */
+/* colour test bars for the display options */
 void draw_color_test(void)
 {
-    int band, i, x, first, y = 200;
-    for (band = 0; band < 4; ++band, y += 32) {
-        first = 64 + band * 48;
+    int i, band, first, x, y = 200;
+    for (band = 0; band < 4; y += 32, ++band) {
         x = 60;
-        for (i = 0; i < 48; ++i, x += 10) {
+        first = 64 + band * 48;
+        for (i = 0; i < 48; x += 10, ++i) {
             fill_box(first + i, x, y, x + 9, y + 31);
         }
     }

@@ -7026,14 +7026,23 @@
    "aliases": [],
    "kind": "func",
    "va": "00461024",
-   "status": "hypothesis",
-   "tu": "src/main/tr_alcmd.c",
-   "provenance": "promote / src/main/tr_alcmd.c",
-   "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00457fc5, addend 00000000",
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4554693,
-    "target": 4591652
+   "status": "matched",
+   "tu": "src/main/tr_alops.c",
+   "provenance": "promote / src/main/tr_alops.c",
+   "evidence": "src/main/tr_alops.c alien_target_fire_ full extent 448",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00461024",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alcmd.c",
+    "provenance": "promote / src/main/tr_alcmd.c",
+    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 00457fc5, addend 00000000",
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4554693,
+     "target": 4591652
+    }
    }
   },
   "aliens": {
@@ -12533,15 +12542,24 @@
    "aliases": [],
    "kind": "func",
    "va": "004258a0",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/optdispl.c",
    "provenance": "promote / src/main/optdispl.c",
-   "evidence": "reviewed same-object placement, src/main/optdispl.c display_menu_ at 00425d3b",
-   "witness": {
-    "public": "display_menu_",
-    "site": 4349243,
-    "target": 4348064,
-    "same_object": true
+   "evidence": "src/main/optdispl.c draw_color_test_ full extent 160",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "004258a0",
+    "status": "hypothesis",
+    "tu": "src/main/optdispl.c",
+    "provenance": "promote / src/main/optdispl.c",
+    "evidence": "reviewed same-object placement, src/main/optdispl.c display_menu_ at 00425d3b",
+    "witness": {
+     "public": "display_menu_",
+     "site": 4349243,
+     "target": 4348064,
+     "same_object": true
+    }
    }
   },
   "draw_d3d_option": {

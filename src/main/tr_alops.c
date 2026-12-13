@@ -1095,7 +1095,7 @@ void alien_target_place(alien_data *a, float xmin, float xmax, float y)
 int alien_target_fire(alien_data *a, float y, float z)
 {
     alien_data *b;
-    float vpn, dvpn, rate, vpns[4];
+    float vpn, dvpn, vpns[4], rate;
     int count, index, ok;
     rate = (damp_loc.x - damp_lastloc.x) / g_frame_dt;
     dvpn = atan2_deg(damp_loc.y - MOTION(a).pos.y,
@@ -1119,7 +1119,8 @@ int alien_target_fire(alien_data *a, float y, float z)
     }
     if (count > 0) {
         index = count == 1 ? 0 : rndint(count);
-        MOTION(a).vpn = vpns[index];
+        dvpn = vpns[index];
+        MOTION(a).vpn = dvpn;
         return 1;
     }
     if (ok) {
