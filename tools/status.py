@@ -42,6 +42,11 @@ def costs():
                 estimated_usd=round(sum(r["usd"] for r in by_id.values()),6))
 
 
+def mve_subtotal(funcs, strict, normalized):
+    subset = {v:f for v,f in funcs.items() if f.get("provenance") == "third-party-mve"}
+    return progress.metrics(subset,strict,normalized)["game"]
+
+
 def summary(funcs, strict, normalized, catalog, dry):
     units = {int(r["va"],16):r["lane"].replace("-","") for r in records("tumap/functions.csv")}
     lanes = defaultdict(Counter)
@@ -88,6 +93,7 @@ def summary(funcs, strict, normalized, catalog, dry):
                  conflicts=f.get("range_conflicts",[]))
             for v,f in funcs.items() if f["kind"]=="function" and not f["eligible"]]
     return dict(accepted=progress.metrics(funcs,strict,normalized)["game"],
+                subtotals={"third-party-mve":mve_subtotal(funcs,strict,normalized)},
                 restored_separate=sorted(f"{v:08x}" for v in strict.restored-strict),
                 lanes=dict(sorted(lanes.items())),closure_bytes=groups,
                 targets=sorted(targets,key=lambda r:(-r["sole_bytes"],-r["users"],r["va"])),

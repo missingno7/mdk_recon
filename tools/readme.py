@@ -1,11 +1,13 @@
-"""Regenerate the progress section of README.md from tools/progress.py output.
+"""Regenerate the progress section of README.md from tools/progress.py metrics.
 
 Run from the repository root: python tools/readme.py
 Only the block between the PROGRESS markers is rewritten; everything else in README.md is kept.
 """
 import re
-import subprocess
-import sys
+import gate
+import progress
+import status
+import symbols
 from datetime import date
 from pathlib import Path
 
@@ -16,17 +18,11 @@ WIDTH = 30
 
 
 def rows():
-    out = subprocess.run([sys.executable, "-B", str(ROOT / "tools" / "progress.py")], cwd=ROOT,
-                         capture_output=True, text=True, check=True).stdout
-    lines = out.splitlines()
-    head = re.split(r"\s{2,}", lines[0].strip())[1:]
-    table = {}
-    for line in lines[1:]:
-        parts = re.split(r"\s{2,}", line.strip())
-        if len(parts) != len(head) + 1:
-            continue
-        table[parts[0]] = {k: tuple(int(x) for x in v.split("/")) for k, v in zip(head, parts[1:])}
-    return table
+    funcs, strict, normalized = gate.verify(symbols.ledger())
+    groups = progress.metrics(funcs, strict, normalized)
+    groups["third-party-mve"] = status.mve_subtotal(funcs, strict, normalized)
+    return {name: {key: (v["functions"], v["bytes"]) for key, v in group.items()}
+            for name, group in groups.items()}
 
 
 def bar(done, total):
@@ -42,6 +38,7 @@ def badge(pct):
 
 def section(t):
     game, asm, cand = t["game"], t["asm"], t["asm-candidate"]
+    mve = t["third-party-mve"]
     own_done = game["STRICT"][1] + asm["STRICT"][1]
     own_total = game["total"][1] + asm["total"][1] + cand["total"][1]
     lines = [
@@ -58,6 +55,8 @@ def section(t):
         f"{bar(own_done, own_total)} |",
         f"| Game C code | {game['STRICT'][1]:,} / {game['total'][1]:,} | {game['STRICT'][0]} / {game['total'][0]} | "
         f"{bar(game['STRICT'][1], game['total'][1])} |",
+        f"| Of which third-party MVE | {mve['STRICT'][1]:,} / {mve['total'][1]:,} | "
+        f"{mve['STRICT'][0]} / {mve['total'][0]} | {bar(mve['STRICT'][1], mve['total'][1])} |",
         f"| Assembly (reviewed) | {asm['STRICT'][1]:,} / {asm['total'][1]:,} | {asm['STRICT'][0]} / {asm['total'][0]} | "
         f"{bar(asm['STRICT'][1], asm['total'][1])} |",
     ]

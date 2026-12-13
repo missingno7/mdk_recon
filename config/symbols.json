@@ -19731,6 +19731,168 @@
     "target": 5762368
    }
   },
+  "movie_alloc": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a580",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_memory field 00485b89, addend 00000000",
+   "witness": {
+    "public": "_movie_memory",
+    "site": 4742025,
+    "target": 5875072
+   }
+  },
+  "movie_apply_gradient": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487360",
+   "external": "_movie_apply_gradient",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_apply_gradient in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_apply_gradient full extent 34"
+  },
+  "movie_apply_palette": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487330",
+   "external": "_movie_apply_palette",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_apply_palette in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_apply_palette full extent 34"
+  },
+  "movie_audio_16bit": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a268",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 00486887, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745351,
+    "target": 5874280
+   }
+  },
+  "movie_audio_caps": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a230",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 00486943, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745539,
+    "target": 5874224
+   }
+  },
+  "movie_audio_compressed": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a250",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 0048688c, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745356,
+    "target": 5874256
+   }
+  },
+  "movie_audio_packet_bytes": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a590",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_queue_audio field 00486cb3, addend 00000000",
+   "witness": {
+    "public": "_movie_queue_audio",
+    "site": 4746419,
+    "target": 5875088
+   }
+  },
+  "movie_audio_positions": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a5a8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_queue_audio field 00486ddd, addend 00000000",
+   "witness": {
+    "public": "_movie_queue_audio",
+    "site": 4746717,
+    "target": 5875112
+   }
+  },
+  "movie_audio_read_index": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a228",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 0048692c, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745516,
+    "target": 5874216
+   }
+  },
+  "movie_audio_stereo": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a5a0",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 00486881, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745345,
+    "target": 5875104
+   }
+  },
+  "movie_audio_write_index": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a6ac",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 00486908, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745480,
+    "target": 5875372
+   }
+  },
+  "movie_audio_write_pos": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a26c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio field 0048694e, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_audio",
+    "site": 4745550,
+    "target": 5874284
+   }
+  },
   "movie_bank_aperture": {
    "aliases": [],
    "kind": "data",
@@ -19787,6 +19949,20 @@
     "target": 5876748
    }
   },
+  "movie_bank_switch": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a248",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485d0a, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742410,
+    "target": 5874248
+   }
+  },
   "movie_bank_window": {
    "aliases": [],
    "kind": "data",
@@ -19841,6 +20017,34 @@
     "public": "mve_487cab_",
     "site": 4750775,
     "target": 5875892
+   }
+  },
+  "movie_blocks_high": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abd4",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_video field 00486fae, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_video",
+    "site": 4747182,
+    "target": 5876692
+   }
+  },
+  "movie_blocks_wide": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059abd8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_video field 00486fa5, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_video",
+    "site": 4747173,
+    "target": 5876696
    }
   },
   "movie_buffer": {
@@ -19912,6 +20116,109 @@
     "site": 4750575,
     "target": 5876720
    }
+  },
+  "movie_chunk": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a264",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_read_header field 00486006, addend 00000000",
+   "witness": {
+    "public": "_movie_read_header",
+    "site": 4743174,
+    "target": 5874276
+   }
+  },
+  "movie_chunk_data": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a5a4",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485f77, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4743031,
+    "target": 5875108
+   }
+  },
+  "movie_chunk_offset": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a598",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485f7f, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4743039,
+    "target": 5875096
+   }
+  },
+  "movie_clock_deadline": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a6a4",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_timer_tick field 00486180, addend 00000000",
+   "witness": {
+    "public": "_movie_timer_tick",
+    "site": 4743552,
+    "target": 5875364
+   }
+  },
+  "movie_clock_period": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a698",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_timer_tick field 0048617a, addend 00000000",
+   "witness": {
+    "public": "_movie_timer_tick",
+    "site": 4743546,
+    "target": 5875352
+   }
+  },
+  "movie_close_context": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487be0",
+   "external": "_movie_close_context",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_close_context in src/movie/mve_context.c",
+   "status": "matched",
+   "tu": "src/movie/mve_context.c",
+   "provenance": "promote / src/movie/mve_context.c",
+   "evidence": "src/movie/mve_context.c _movie_close_context full extent 73"
+  },
+  "movie_configure_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486850",
+   "external": "_movie_configure_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_configure_audio in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_audio full extent 291"
+  },
+  "movie_configure_video": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486f50",
+   "external": "_movie_configure_video",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_configure_video in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_video full extent 430"
   },
   "movie_decode_dpcm_mono": {
    "kind": "func",
@@ -20102,6 +20409,62 @@
     "abi_evidence": "Stack arguments and caller cleanup at movie interface (004864f8), reconstructed cdecl spelling"
    }
   },
+  "movie_decoder_buffer": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a6b0",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_context.c",
+   "provenance": "promote / src/movie/mve_context.c",
+   "evidence": "src/movie/mve_context.c _movie_load_context field 0048783c, addend 00000000",
+   "witness": {
+    "public": "_movie_load_context",
+    "site": 4749372,
+    "target": 5875376
+   }
+  },
+  "movie_decoder_unprotected": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499f08",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_make_decoder_writable field 004860f5, addend 00000000",
+   "witness": {
+    "public": "_movie_make_decoder_writable",
+    "site": 4743413,
+    "target": 4824840
+   }
+  },
+  "movie_direct_draw": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ed0",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_video field 00485ea5, addend 00000000",
+   "witness": {
+    "public": "_movie_video",
+    "site": 4742821,
+    "target": 4824784
+   }
+  },
+  "movie_direct_sound": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ee0",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_sound field 00485c65, addend 00000000",
+   "witness": {
+    "public": "_movie_sound",
+    "site": 4742245,
+    "target": 4824800
+   }
+  },
   "movie_display_59a8c0": {
    "aliases": [],
    "kind": "data",
@@ -20114,6 +20477,20 @@
     "public": "_movie_present_mapped",
     "site": 4772206,
     "target": 5875904
+   }
+  },
+  "movie_display_height": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a278",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c8f, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742287,
+    "target": 5874296
    }
   },
   "movie_display_mode": {
@@ -20142,6 +20519,20 @@
     "public": "_movie_present_mapped",
     "site": 4772214,
     "target": 5875916
+   }
+  },
+  "movie_display_width": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a69c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c85, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742277,
+    "target": 5875356
    }
   },
   "movie_done": {
@@ -20181,6 +20572,67 @@
     "target": 4824272
    }
   },
+  "movie_dst_x": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a588",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485f2d, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4742957,
+    "target": 5875080
+   }
+  },
+  "movie_dst_y": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a58c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485f33, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4742963,
+    "target": 5875084
+   }
+  },
+  "movie_end_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487620",
+   "external": "_movie_end_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_end_audio in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_end_audio full extent 1"
+  },
+  "movie_end_input": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487610",
+   "external": "_movie_end_input",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_end_input in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_end_input full extent 14"
+  },
+  "movie_end_timer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487510",
+   "external": "_movie_end_timer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_end_timer in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_end_timer full extent 11"
+  },
   "movie_field_count": {
    "aliases": [],
    "kind": "data",
@@ -20193,6 +20645,123 @@
     "public": "mve_487cab_",
     "site": 4750540,
     "target": 5876708
+   }
+  },
+  "movie_finish_playback": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004874e0",
+   "external": "_movie_finish_playback",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_finish_playback in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_finish_playback full extent 35"
+  },
+  "movie_frame": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485d10",
+   "external": "_movie_frame",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_frame in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_frame full extent 10"
+  },
+  "movie_frames_dropped": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a24c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485fab, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4743083,
+    "target": 5874252
+   }
+  },
+  "movie_frames_shown": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a270",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485fa6, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4743078,
+    "target": 5874288
+   }
+  },
+  "movie_free": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a59c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_memory field 00485b8f, addend 00000000",
+   "witness": {
+    "public": "_movie_memory",
+    "site": 4742031,
+    "target": 5875100
+   }
+  },
+  "movie_free_buffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485c30",
+   "external": "_movie_free_buffer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_free_buffer in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_free_buffer full extent 48"
+  },
+  "movie_gradient_palette": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a280",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_apply_gradient field 00487374, addend 00000000",
+   "witness": {
+    "public": "_movie_apply_gradient",
+    "site": 4748148,
+    "target": 5874304
+   }
+  },
+  "movie_height": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059ac00",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_video field 00486fcd, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_video",
+    "site": 4747213,
+    "target": 5876736
+   }
+  },
+  "movie_held": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499f00",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485fa1, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4743073,
+    "target": 4824832
    }
   },
   "movie_high_color": {
@@ -20209,6 +20778,42 @@
     "target": 5876728
    }
   },
+  "movie_hold": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486140",
+   "external": "_movie_hold",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_hold in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_hold full extent 32"
+  },
+  "movie_input_buffer": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a258",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_read_bytes field 00486028, addend 00000000",
+   "witness": {
+    "public": "_movie_read_bytes",
+    "site": 4743208,
+    "target": 5874264
+   }
+  },
+  "movie_io": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485bd0",
+   "external": "_movie_io",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_io in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_io full extent 10"
+  },
   "movie_last_block_offset": {
    "aliases": [],
    "kind": "data",
@@ -20221,6 +20826,122 @@
     "public": "mve_487cab_",
     "site": 4750664,
     "target": 5876732
+   }
+  },
+  "movie_load_context": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004877f0",
+   "external": "_movie_load_context",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_load_context in src/movie/mve_context.c",
+   "status": "matched",
+   "tu": "src/movie/mve_context.c",
+   "provenance": "promote / src/movie/mve_context.c",
+   "evidence": "src/movie/mve_context.c _movie_load_context full extent 177"
+  },
+  "movie_load_palette": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004874b0",
+   "external": "_movie_load_palette",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_load_palette in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_load_palette full extent 41"
+  },
+  "movie_lock_surfaces": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487100",
+   "external": "_movie_lock_surfaces",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_lock_surfaces in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_lock_surfaces full extent 144"
+  },
+  "movie_make_decoder_writable": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004860f0",
+   "external": "_movie_make_decoder_writable",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_make_decoder_writable in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_make_decoder_writable full extent 65"
+  },
+  "movie_memory": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485b80",
+   "external": "_movie_memory",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_memory in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_memory full extent 20"
+  },
+  "movie_mode": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485c70",
+   "external": "_movie_mode",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_mode in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode full extent 159"
+  },
+  "movie_mode_initialized": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ef4",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485cfb, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742395,
+    "target": 4824820
+   }
+  },
+  "movie_next_chunk": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004860c0",
+   "external": "_movie_next_chunk",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_next_chunk in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_next_chunk full extent 46"
+  },
+  "movie_palette": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485d30",
+   "external": "_movie_palette",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_palette in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_palette full extent 10"
+  },
+  "movie_palette_callback": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499efc",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_palette field 00485d35, addend 00000000",
+   "witness": {
+    "public": "_movie_palette",
+    "site": 4742453,
+    "target": 4824828
    }
   },
   "movie_palette_data": {
@@ -20265,6 +20986,20 @@
     "target": 5876740
    }
   },
+  "movie_prepared": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499f04",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485f96, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4743062,
+    "target": 4824836
+   }
+  },
   "movie_present_mapped": {
    "kind": "func",
    "va": "0048d141",
@@ -20286,6 +21021,17 @@
     "abi_evidence": "Stack arguments and caller cleanup at movie interface (004872ba), reconstructed cdecl spelling"
    }
   },
+  "movie_present_noop": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487320",
+   "external": "_movie_present_noop",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_present_noop in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_present_noop full extent 1"
+  },
   "movie_previous_pixels": {
    "aliases": [],
    "kind": "data",
@@ -20298,6 +21044,147 @@
     "public": "mve_487cab_",
     "site": 4750523,
     "target": 5876744
+   }
+  },
+  "movie_previous_surface": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499eec",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_video field 00486f76, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_video",
+    "site": 4747126,
+    "target": 4824812
+   }
+  },
+  "movie_queue_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486ca0",
+   "external": "_movie_queue_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_queue_audio in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_queue_audio full extent 353"
+  },
+  "movie_read": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a6a8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_io field 00485bd5, addend 00000000",
+   "witness": {
+    "public": "_movie_io",
+    "site": 4742101,
+    "target": 5875368
+   }
+  },
+  "movie_read_bytes": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486020",
+   "external": "_movie_read_bytes",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_read_bytes in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_read_bytes full extent 64"
+  },
+  "movie_read_header": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485fb0",
+   "external": "_movie_read_header",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_read_header in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_read_header full extent 101"
+  },
+  "movie_release_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004869a0",
+   "external": "_movie_release_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_release_audio in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_release_audio full extent 43"
+  },
+  "movie_release_surfaces": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487630",
+   "external": "_movie_release_surfaces",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_release_surfaces in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_release_surfaces full extent 61"
+  },
+  "movie_reserve_buffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486060",
+   "external": "_movie_reserve_buffer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_reserve_buffer in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_reserve_buffer full extent 88"
+  },
+  "movie_resume_noop": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486f40",
+   "external": "_movie_resume_noop",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_resume_noop in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_resume_noop full extent 1"
+  },
+  "movie_sample_clock": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486980",
+   "external": "_movie_sample_clock",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_sample_clock in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_sample_clock full extent 20"
+  },
+  "movie_save_context": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004878b0",
+   "external": "_movie_save_context",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_save_context in src/movie/mve_context.c",
+   "status": "matched",
+   "tu": "src/movie/mve_context.c",
+   "provenance": "promote / src/movie/mve_context.c",
+   "evidence": "src/movie/mve_context.c _movie_save_context full extent 177"
+  },
+  "movie_screen_height": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a274",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c80, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742272,
+    "target": 5874292
    }
   },
   "movie_screen_segment": {
@@ -20314,6 +21201,228 @@
     "target": 5876752
    }
   },
+  "movie_screen_width": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a244",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c7a, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742266,
+    "target": 5874244
+   }
+  },
+  "movie_set_buffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485c00",
+   "external": "_movie_set_buffer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_set_buffer in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_set_buffer full extent 42"
+  },
+  "movie_set_graphics_mode": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485e70",
+   "external": "_movie_set_graphics_mode",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_set_graphics_mode in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_set_graphics_mode full extent 3"
+  },
+  "movie_setup_noop": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485d20",
+   "external": "_movie_setup_noop",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_setup_noop in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_setup_noop full extent 1"
+  },
+  "movie_show_callback": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ef0",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_frame field 00485d15, addend 00000000",
+   "witness": {
+    "public": "_movie_frame",
+    "site": 4742421,
+    "target": 4824816
+   }
+  },
+  "movie_sound": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485c60",
+   "external": "_movie_sound",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_sound in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_sound full extent 10"
+  },
+  "movie_sound_buffer": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ee4",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_stop_audio field 00486192, addend 00000000",
+   "witness": {
+    "public": "_movie_stop_audio",
+    "site": 4743570,
+    "target": 4824804
+   }
+  },
+  "movie_start_timer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486830",
+   "external": "_movie_start_timer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_start_timer in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_start_timer full extent 31"
+  },
+  "movie_stop_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486190",
+   "external": "_movie_stop_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_stop_audio in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_stop_audio full extent 21"
+  },
+  "movie_stream": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a594",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_read_header field 00485fb7, addend 00000000",
+   "witness": {
+    "public": "_movie_read_header",
+    "site": 4743095,
+    "target": 5875092
+   }
+  },
+  "movie_surface": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ee8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_configure_video field 00486f55, addend 00000000",
+   "witness": {
+    "public": "_movie_configure_video",
+    "site": 4747093,
+    "target": 4824808
+   }
+  },
+  "movie_swap_surfaces": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004871c0",
+   "external": "_movie_swap_surfaces",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_swap_surfaces in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_swap_surfaces full extent 23"
+  },
+  "movie_timer_started": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ed4",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_timer_tick field 00486166, addend 00000000",
+   "witness": {
+    "public": "_movie_timer_tick",
+    "site": 4743526,
+    "target": 4824788
+   }
+  },
+  "movie_timer_tick": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486160",
+   "external": "_movie_timer_tick",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_timer_tick in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_timer_tick full extent 41"
+  },
+  "movie_track_mask": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a6a0",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmprepmovie field 00485f43, addend 00000000",
+   "witness": {
+    "public": "_rmprepmovie",
+    "site": 4742979,
+    "target": 5875360
+   }
+  },
+  "movie_unlock_surfaces": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487190",
+   "external": "_movie_unlock_surfaces",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_unlock_surfaces in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_unlock_surfaces full extent 34"
+  },
+  "movie_video": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485ea0",
+   "external": "_movie_video",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_video in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_video full extent 10"
+  },
+  "movie_video_flags": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499cc8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c95, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742293,
+    "target": 4824264
+   }
+  },
   "movie_width_bytes": {
    "aliases": [],
    "kind": "data",
@@ -20327,6 +21436,17 @@
     "site": 4750633,
     "target": 5875908
    }
+  },
+  "movie_write_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486e10",
+   "external": "_movie_write_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_write_audio in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_write_audio full extent 292"
   },
   "movie_write_palette": {
    "kind": "func",
@@ -24393,26 +25513,78 @@
   "rmendmovie": {
    "va": "004875f0",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2276)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/movie/mve_player.c _rmendmovie full extent 20",
+   "provenance": "promote / src/movie/mve_player.c",
+   "aliases": [],
+   "previous": {
+    "va": "004875f0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
+    "provenance": "D31 integration, retained reconstructed movie01 label",
+    "aliases": [],
+    "previous": {
+     "va": "004875f0",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2276)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "external": "_rmendmovie",
+    "abi_evidence": "MSVC 4.2 cdecl COFF public _rmendmovie, movie callers in 00477870"
+   },
+   "external": "_rmendmovie",
+   "abi_evidence": "MSVC 4.2 cdecl COFF public _rmendmovie, movie callers in 00477870",
+   "tu": "src/movie/mve_player.c"
   },
   "rmprepmovie": {
    "va": "00485f10",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2273)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "matched",
+   "evidence": "src/movie/mve_player.c _rmprepmovie full extent 160",
+   "provenance": "promote / src/movie/mve_player.c",
+   "aliases": [],
+   "previous": {
+    "va": "00485f10",
+    "kind": "func",
+    "status": "label",
+    "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
+    "provenance": "D31 integration, retained reconstructed movie01 label",
+    "aliases": [],
+    "previous": {
+     "va": "00485f10",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2273)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "external": "_rmprepmovie",
+    "abi_evidence": "MSVC 4.2 cdecl COFF public _rmprepmovie, movie callers in 00477870"
+   },
+   "external": "_rmprepmovie",
+   "abi_evidence": "MSVC 4.2 cdecl COFF public _rmprepmovie, movie callers in 00477870",
+   "tu": "src/movie/mve_player.c"
   },
   "rmstepmovie": {
    "va": "004861b0",
    "kind": "func",
    "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)",
-   "provenance": "research/labels",
-   "aliases": []
+   "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
+   "provenance": "D31 integration, retained reconstructed movie01 label",
+   "aliases": [],
+   "previous": {
+    "va": "004861b0",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "external": "_rmstepmovie",
+   "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870"
   },
   "rndint": {
    "va": "00402b24",
@@ -25077,6 +26249,22 @@
    "tu": "src/main/state_scale.c",
    "provenance": "promote / src/main/state_scale.c",
    "evidence": "src/main/state_scale.c set_eye_ full extent 316"
+  },
+  "set_file_pointer_thunk": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0048e13c",
+   "external": "_set_file_pointer_thunk",
+   "abi_evidence": "MSVC 4.2 COFF decoration _set_file_pointer_thunk in src/movie/mve_player.c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_make_decoder_writable field 00486104, addend 00000000",
+   "witness": {
+    "public": "_movie_make_decoder_writable",
+    "site": 4743428,
+    "target": 4776252
+   }
   },
   "set_movie_palette": {
    "va": "00476ff0",

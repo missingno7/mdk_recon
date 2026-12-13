@@ -428,6 +428,10 @@ def analyse(img):
                           **({"names":sorted(names[a])} if a in names else {}),
                           **({"members":sorted(lib[a])} if a in lib else {})))
     apply_asm_reviews(funcs, spans, load_json(CONFIG / "asm_reviewed.json"))
+    # D31 counts the C library within game code, excluding the intervening D28 assembly.
+    for f in funcs:
+        if f["kind"] == "function" and 0x485b80 <= int(f["va"],16) < 0x487c29:
+            f["provenance"] = "third-party-mve"
     return dict(oracle=img.name, sha256=sha256_bytes(img.data), text=[hx(lo), hx(hi)],
                 ghidra_entries=len(ranges), functions=funcs,
                 spans=apply_overrides(spans, load_json(CONFIG / "inventory_overrides.json")))

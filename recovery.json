@@ -15811,7 +15811,359 @@
     }
    },
    "data_map": {}
+  },
+  "src/movie/mve_setup.c": {
+   "profile": "msvc42",
+   "options": {
+    "install": "msvc42",
+    "tool": "cl",
+    "flags": [
+     "/nologo",
+     "/c",
+     "/O2",
+     "/Ob0",
+     "/G4",
+     "/Gy"
+    ]
+   },
+   "source_sha256": "cb6672b35b30ff8589b1eadbdb030fcfdd56190dd981a1fb400b65dea2c4d4d7",
+   "coff": {
+    "dir": "msvc42",
+    "tools": {
+     "cl": "MSDEV/BIN/CL.EXE"
+    },
+    "include": [
+     "MSDEV/INCLUDE"
+    ],
+    "include_sha256": {
+     "MSDEV/INCLUDE": "eeb68b6408a47f6c71d9411ec2ed02f021aece14b1a1ca27ac3c511f96b1e283"
+    },
+    "key_files": {
+     "MSDEV/BIN/CL.EXE": "c5bf7ad84482e8a54d5753fcbd3e648d8a1192f5ca8b8cf1f5d23b651750585f",
+     "MSDEV/BIN/C1.EXE": "c5a62937d806fbd8663b05f15bd02670a43bdf983a50ee4080bcfd90a7643b90",
+     "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
+    }
+   },
+   "preprocessed_sha256": "afdee2fac41c5ba3eb97e11746eff77f77dade395fa0532ca2204140539afa5d",
+   "functions": {
+    "_movie_memory": {
+     "va": "00485b80",
+     "size": 20,
+     "local": false
+    },
+    "_movie_io": {
+     "va": "00485bd0",
+     "size": 10,
+     "local": false
+    },
+    "_movie_set_buffer": {
+     "va": "00485c00",
+     "size": 42,
+     "local": false
+    },
+    "_movie_free_buffer": {
+     "va": "00485c30",
+     "size": 48,
+     "local": false
+    },
+    "_movie_sound": {
+     "va": "00485c60",
+     "size": 10,
+     "local": false
+    },
+    "_movie_mode": {
+     "va": "00485c70",
+     "size": 159,
+     "local": false
+    },
+    "_movie_frame": {
+     "va": "00485d10",
+     "size": 10,
+     "local": false
+    },
+    "_movie_setup_noop": {
+     "va": "00485d20",
+     "size": 1,
+     "local": false
+    },
+    "_movie_palette": {
+     "va": "00485d30",
+     "size": 10,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/movie/mve_player.c": {
+   "profile": "msvc42",
+   "options": {
+    "install": "msvc42",
+    "tool": "cl",
+    "flags": [
+     "/nologo",
+     "/c",
+     "/O2",
+     "/Ob0",
+     "/G4",
+     "/Gy"
+    ]
+   },
+   "source_sha256": "d1569942092c0558c042441725ce0e8dd20e3782ee8f18bdbbc0dd1c88162277",
+   "coff": {
+    "dir": "msvc42",
+    "tools": {
+     "cl": "MSDEV/BIN/CL.EXE"
+    },
+    "include": [
+     "MSDEV/INCLUDE"
+    ],
+    "include_sha256": {
+     "MSDEV/INCLUDE": "eeb68b6408a47f6c71d9411ec2ed02f021aece14b1a1ca27ac3c511f96b1e283"
+    },
+    "key_files": {
+     "MSDEV/BIN/CL.EXE": "c5bf7ad84482e8a54d5753fcbd3e648d8a1192f5ca8b8cf1f5d23b651750585f",
+     "MSDEV/BIN/C1.EXE": "c5a62937d806fbd8663b05f15bd02670a43bdf983a50ee4080bcfd90a7643b90",
+     "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
+    }
+   },
+   "preprocessed_sha256": "132d90cf5414cefa7337261ab997060ec7127ec0666d3e3c5bc66ebbae01f6f7",
+   "functions": {
+    "_movie_set_graphics_mode": {
+     "va": "00485e70",
+     "size": 3,
+     "local": false
+    },
+    "_movie_video": {
+     "va": "00485ea0",
+     "size": 10,
+     "local": false
+    },
+    "_rmprepmovie": {
+     "va": "00485f10",
+     "size": 160,
+     "local": false
+    },
+    "_movie_read_header": {
+     "va": "00485fb0",
+     "size": 101,
+     "local": false
+    },
+    "_movie_read_bytes": {
+     "va": "00486020",
+     "size": 64,
+     "local": false
+    },
+    "_movie_reserve_buffer": {
+     "va": "00486060",
+     "size": 88,
+     "local": false
+    },
+    "_movie_next_chunk": {
+     "va": "004860c0",
+     "size": 46,
+     "local": false
+    },
+    "_movie_make_decoder_writable": {
+     "va": "004860f0",
+     "size": 65,
+     "local": false
+    },
+    "_movie_hold": {
+     "va": "00486140",
+     "size": 32,
+     "local": false
+    },
+    "_movie_timer_tick": {
+     "va": "00486160",
+     "size": 41,
+     "local": false
+    },
+    "_movie_stop_audio": {
+     "va": "00486190",
+     "size": 21,
+     "local": false
+    },
+    "_movie_start_timer": {
+     "va": "00486830",
+     "size": 31,
+     "local": false
+    },
+    "_movie_configure_audio": {
+     "va": "00486850",
+     "size": 291,
+     "local": false
+    },
+    "_movie_sample_clock": {
+     "va": "00486980",
+     "size": 20,
+     "local": false
+    },
+    "_movie_release_audio": {
+     "va": "004869a0",
+     "size": 43,
+     "local": false
+    },
+    "_movie_queue_audio": {
+     "va": "00486ca0",
+     "size": 353,
+     "local": false
+    },
+    "_movie_write_audio": {
+     "va": "00486e10",
+     "size": 292,
+     "local": false
+    },
+    "_movie_resume_noop": {
+     "va": "00486f40",
+     "size": 1,
+     "local": false
+    },
+    "_movie_configure_video": {
+     "va": "00486f50",
+     "size": 430,
+     "local": false
+    },
+    "_movie_lock_surfaces": {
+     "va": "00487100",
+     "size": 144,
+     "local": false
+    },
+    "_movie_unlock_surfaces": {
+     "va": "00487190",
+     "size": 34,
+     "local": false
+    },
+    "_movie_swap_surfaces": {
+     "va": "004871c0",
+     "size": 23,
+     "local": false
+    },
+    "_movie_present_noop": {
+     "va": "00487320",
+     "size": 1,
+     "local": false
+    },
+    "_movie_apply_palette": {
+     "va": "00487330",
+     "size": 34,
+     "local": false
+    },
+    "_movie_apply_gradient": {
+     "va": "00487360",
+     "size": 34,
+     "local": false
+    },
+    "_movie_load_palette": {
+     "va": "004874b0",
+     "size": 41,
+     "local": false
+    },
+    "_movie_finish_playback": {
+     "va": "004874e0",
+     "size": 35,
+     "local": false
+    },
+    "_movie_end_timer": {
+     "va": "00487510",
+     "size": 11,
+     "local": false
+    },
+    "_rmendmovie": {
+     "va": "004875f0",
+     "size": 20,
+     "local": false
+    },
+    "_movie_end_input": {
+     "va": "00487610",
+     "size": 14,
+     "local": false
+    },
+    "_movie_end_audio": {
+     "va": "00487620",
+     "size": 1,
+     "local": false
+    },
+    "_movie_release_surfaces": {
+     "va": "00487630",
+     "size": 61,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    ".data#19": {
+     "va": "00499f0c",
+     "size": 20,
+     "section": "DGROUP",
+     "sites": [
+      "00485fca"
+     ],
+     "sha256": "9caecbde0142463fca63c5fdd7b9abf077e85570b59962b9edbd362bcf002768"
+    }
+   },
+   "data_map": {
+    "_movie_error_string": "00487670"
+   }
+  },
+  "src/movie/mve_context.c": {
+   "profile": "msvc42",
+   "options": {
+    "install": "msvc42",
+    "tool": "cl",
+    "flags": [
+     "/nologo",
+     "/c",
+     "/O2",
+     "/Ob0",
+     "/G4",
+     "/Gy"
+    ]
+   },
+   "source_sha256": "d9ebfa36c5805f1dc0e7f74bd637174c45c4f015ac545d540788bd29621a4c9c",
+   "coff": {
+    "dir": "msvc42",
+    "tools": {
+     "cl": "MSDEV/BIN/CL.EXE"
+    },
+    "include": [
+     "MSDEV/INCLUDE"
+    ],
+    "include_sha256": {
+     "MSDEV/INCLUDE": "eeb68b6408a47f6c71d9411ec2ed02f021aece14b1a1ca27ac3c511f96b1e283"
+    },
+    "key_files": {
+     "MSDEV/BIN/CL.EXE": "c5bf7ad84482e8a54d5753fcbd3e648d8a1192f5ca8b8cf1f5d23b651750585f",
+     "MSDEV/BIN/C1.EXE": "c5a62937d806fbd8663b05f15bd02670a43bdf983a50ee4080bcfd90a7643b90",
+     "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
+    }
+   },
+   "preprocessed_sha256": "a2e098600bf2364d268a13e3059433ce5c352447f88c0ab6d122ee7ab9665059",
+   "functions": {
+    "_movie_load_context": {
+     "va": "004877f0",
+     "size": 177,
+     "local": false
+    },
+    "_movie_save_context": {
+     "va": "004878b0",
+     "size": 177,
+     "local": false
+    },
+    "_movie_close_context": {
+     "va": "00487be0",
+     "size": 73,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   }
  },
- "inventory_sha256": "c248e96aa586e717ef83b0a88f3da1d1b1a6d72112d5ad8d3ef1d8a988b7ee06"
+ "inventory_sha256": "9b58eb379655224f9e507d5e427e53484e5f5e2f3dbc8f1b986275669d9c34e2"
 }
