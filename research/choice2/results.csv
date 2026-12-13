@@ -1,0 +1,49 @@
+id,target,va,bytes,evidence,residue,tu,before,after,status,rounds,best_run,best_trial,compiles,compile_errors,rejected,demo_before,demo_best,demo_mode
+0,trun_pickup_,0043daf4,952,14,reorder,src/main/tr_alien.c,408,408,UNRESOLVED,2,0,0,28,8,0,,,
+1,CHUNK_RunStreamer_,00407974,1176,12,reorder,src/main/chunks.c,1506,1146,UNRESOLVED,1,1,1,6,0,0,,,
+2,DAMP_HandleLooking_,004689c8,412,12,insert/delete,src/main/tr_damp.c,647,647,UNRESOLVED,2,2,0,9,0,0,0.738532,0.782037,direct
+3,ENDLEV_Init_,0040a9e0,684,11,reorder,src/main/endlev.c,424,424,UNRESOLVED,1,3,0,3,0,0,0.763432,0.763432,direct
+4,draw_heads_item_,00433268,720,11,insert/delete,src/main/stats.c,597,597,UNRESOLVED,2,4,0,7,0,0,,,
+5,STREAM_Draw_,00436b00,1040,11,insert/delete,src/main/stream.c,9614,9614,UNRESOLVED,1,5,0,2,0,0,,,
+6,alien_target_fire_,00461024,448,11,insert/delete,src/main/tr_alops.c,0,0,prior STRICT,0,,,,,,,,
+7,CHUNK_DrawBlit_,00407048,844,9,reorder,src/main/chunks.c,539,539,UNRESOLVED,1,7,0,4,0,0,,,
+8,DRAW_objects_,0040dca0,888,9,insert/delete,src/share/drawobj.c,802,802,UNRESOLVED,2,8,0,5,0,0,0.563006,0.563006,direct
+9,STREAM_GetLookMatInStream_,004366f4,308,9,insert/delete,src/main/stream.c,2901,2901,UNRESOLVED,1,9,0,4,0,0,,,
+10,do_bullet_camera_,00461bcc,436,9,insert/delete,src/main/tr_bull.c,527,527,UNRESOLVED,1,10,0,2,0,0,,,
+11,CHUNK_SpawnStreamer_,004075e4,400,8,insert/delete,src/main/chunks.c,482,482,UNRESOLVED,1,11,0,2,0,0,,,
+12,gf_text_bigleft_,00415a20,272,8,insert/delete,src/main/gf_text.c,500,500,UNRESOLVED,1,12,0,3,0,0,,,
+13,open_load_,00428cfc,672,8,insert/delete,src/main/optload.c,1070,383,UNRESOLVED,2,13b,1,6,0,0,,,
+14,STREAM_DrawBG_,00438bfc,852,8,insert/delete,src/main/stream.c,2549,2549,UNRESOLVED,1,14,0,3,0,0,,,
+15,STREAMER_Update_,004392a4,432,8,insert/delete,src/main/streamer.c,398,0,STRICT pending-binding,1,15,3,6,0,0,,,
+16,muse5_plane_,004779e0,228,8,insert/delete,src/main/muse5.c,457,266,UNRESOLVED,2,16,1,7,0,0,,,
+17,FALL3D_FadeToBlack_,00410c28,152,7,insert/delete,src/main/fall_3d.c,426,426,UNRESOLVED,1,17,0,3,0,0,,,
+18,FALL3D_FadeToWhite_,00410cc0,272,7,insert/delete,src/main/fall_3d.c,693,512,UNRESOLVED,1,18,1,3,0,0,,,
+19,SAVE_RecordGame_,00430870,192,7,insert/delete,src/main/savegame.c,429,0,STRICT pending-binding,1,19,1,4,0,0,,,
+20,load_texture_surface_,00474e80,1284,7,insert/delete,src/d3d/texture.c,992,992,UNRESOLVED,1,20,0,2,0,0,,,
+21,gf_text_smallleft_,00415bd8,364,6,insert/delete,src/main/gf_text.c,880,880,UNRESOLVED,1,21,0,2,0,1,,,
+22,gfx_setfade_,00416f80,192,6,insert/delete,src/main/gfx_fade.c,1465,1296,UNRESOLVED,1,22,1,3,0,0,,,
+23,gfx_makefade_,00417040,172,6,insert/delete,src/main/gfx_fade.c,1965,1072,UNRESOLVED,1,23,1,3,0,0,,,
+24,gfx_makecrossfade_,004170ec,208,6,insert/delete,src/main/gfx_fade.c,1733,1604,UNRESOLVED,1,24,1,3,0,0,,,
+25,BirdsEyeView_,004183f0,512,6,insert/delete,src/main/traverse.c,2640,1822,UNRESOLVED,1,25,1,3,0,1,0.745887,0.763401,compat
+26,gif_write_,00420518,536,6,insert/delete,src/share/gifwrite.c,4173,3330,UNRESOLVED,1,26,3,4,0,0,0.460685,0.491921,compat
+27,arena_parse_world_,00422900,259,6,insert/delete,src/share/loadbsp.c,815,815,UNRESOLVED,1,27,0,2,0,0,0.36291,0.36291,direct
+28,optdispl_drawbar_,004258a0,160,6,reorder,src/main/optdispl.c,0,0,prior STRICT,0,,,,,,,,
+29,write_palette_,0047070c,420,6,insert/delete,src/d3d/palette.c,1373,1373,UNRESOLVED,1,29,0,3,0,0,,,
+30,mouse_menu_row_,00429f74,352,5,insert/delete,src/main/optmouse.c,862,862,UNRESOLVED,1,30,0,3,0,0,,,
+31,convert_palette_rgb565_,004703ec,232,5,insert/delete,src/d3d/palette.c,350,350,UNRESOLVED,1,31,0,3,0,0,,,
+32,convert_palette_rgb555_,004704d4,228,5,insert/delete,src/d3d/palette.c,718,718,UNRESOLVED,1,32,0,4,0,0,,,
+33,project_point_,0046e1e8,248,4,insert/delete,src/share/xform3d.c,1108,1064,UNRESOLVED,1,33,2,4,0,0,0.676963,0.731017,direct
+34,init_direct_input_,0046ea04,484,4,insert/delete,src/share/wininput.c,3305,3305,UNRESOLVED,1,34,0,2,0,0,,,
+35,backdrop_setup_,00475868,640,4,insert/delete,src/d3d/gfxtback.c,512,512,UNRESOLVED,1,35,0,3,0,0,,,
+36,password_shift_,0042e060,147,3,insert/delete,src/main/password_shift.c,1079,341,UNRESOLVED,2,36,2,7,0,0,,,
+37,transformPoint_,0046dcd4,100,3,insert/delete,src/share/xform3d.c,630,571,UNRESOLVED,1,37,2,4,0,0,0.568627,0.58216,direct
+38,showBitmap_,0046fa3c,164,3,insert/delete,src/main/winvideo.c,1218,1007,UNRESOLVED,1,38,1,2,0,0,,,
+39,expand_video_pixels_,0046fae0,128,3,insert/delete,src/main/winvideo.c,945,945,UNRESOLVED,1,39,0,2,0,0,,,
+40,CHUNK_GetBlit_,00404f54,200,2,insert/delete,src/main/chunks.c,298,298,UNRESOLVED,2,40,0,4,0,1,,,
+41,joy_button_row_,004282f4,352,2,insert/delete,src/main/optjoy.c,862,862,UNRESOLVED,1,41,0,3,0,0,,,
+42,processor_type_,0042db70,288,2,insert/delete,src/main/processor.c,2264,2264,UNRESOLVED,1,42,0,2,0,0,,,
+43,mat3_mul_vec_,0046dd38,84,2,insert/delete,src/share/xform3d.c,511,474,UNRESOLVED,1,43,2,4,0,0,,,
+44,move_video_view_,0046f460,468,2,insert/delete,src/main/winvideo.c,985,985,UNRESOLVED,1,44,0,3,0,0,,,
+45,_window_proc@16,0046fc94,776,2,insert/delete,src/share/window.c,490,490,UNRESOLVED,2,45,0,4,0,2,,,
+46,set_palette_range_,004709d8,176,2,insert/delete,src/d3d/palette.c,672,446,UNRESOLVED,1,46,2,3,0,0,,,
+47,_movie_build_gradient,00487390,282,0,insert/delete,src/movie/mve_player.c,819,819,UNRESOLVED,1,47,0,9,0,0,,,

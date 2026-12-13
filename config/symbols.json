@@ -1686,8 +1686,8 @@
    "va": "0042ebc8",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042ebc8 CREATE_PTR high | src/main/savegame.c absoluteOffset_ full extent 20",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c CREATE_PTR_ full extent 20",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6454,8 +6454,8 @@
    "va": "0042f798",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042f798 SAVE_GameData high | src/main/savegame.c writeGame_ full extent 156",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_GameData_ full extent 156",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6475,8 +6475,8 @@
    "va": "004305c0",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004305c0 SAVE_GetPacket high | src/main/savegame.c findPacket_ full extent 136",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_GetPacket_ full extent 136",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6509,8 +6509,8 @@
    "va": "00430930",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00430930 SAVE_LoadSavedGame high | src/main/savegame.c SAVE_LoadSavedGame_ full extent 428",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_LoadSavedGame_ full extent 428",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6530,8 +6530,8 @@
    "va": "004301c0",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004301c0 SAVE_ReadGameData high | src/main/savegame.c loadDemoState_ full extent 176",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_ReadGameData_ full extent 176",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6551,8 +6551,8 @@
    "va": "004303b4",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004303b4 SAVE_ReadPacket high | src/main/savegame.c readPacket_ full extent 260",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_ReadPacket_ full extent 260",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6618,28 +6618,40 @@
    ],
    "kind": "func",
    "va": "00430870",
-   "status": "hypothesis",
-   "tu": "src/main/optsave.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00430870 SAVE_RecordGame high | src/main/optsave.c write_save_ field 0042b74c, addend 00000000",
-   "witness": {
-    "public": "write_save_",
-    "site": 4372300,
-    "target": 4393072
-   },
+   "status": "matched",
+   "tu": "src/main/savegame.c",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_RecordGame_ full extent 192",
    "previous": {
-    "aliases": [],
+    "aliases": [
+     "saveGame"
+    ],
     "kind": "func",
     "va": "00430870",
     "status": "hypothesis",
     "tu": "src/main/optsave.c",
-    "provenance": "promote / src/main/optsave.c",
-    "evidence": "src/main/optsave.c write_save_ field 0042b74c, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00430870 SAVE_RecordGame high | src/main/optsave.c write_save_ field 0042b74c, addend 00000000",
     "witness": {
      "public": "write_save_",
      "site": 4372300,
      "target": 4393072
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00430870",
+     "status": "hypothesis",
+     "tu": "src/main/optsave.c",
+     "provenance": "promote / src/main/optsave.c",
+     "evidence": "src/main/optsave.c write_save_ field 0042b74c, addend 00000000",
+     "witness": {
+      "public": "write_save_",
+      "site": 4372300,
+      "target": 4393072
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -6660,8 +6672,8 @@
    "va": "0042ed40",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042ed40 SAVE_WriteClose high | src/main/savegame.c finishSave_ full extent 176",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_WriteClose_ full extent 176",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6696,8 +6708,8 @@
    "va": "0042ed14",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042ed14 SAVE_WriteData high | src/main/savegame.c putBuffer_ full extent 44",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_WriteData_ full extent 44",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6715,8 +6727,8 @@
    "va": "0042ebdc",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042ebdc SAVE_WriteOpen high | src/main/savegame.c SAVE_WriteOpen_ full extent 164",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_WriteOpen_ full extent 164",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6736,8 +6748,8 @@
    "va": "00430270",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00430270 SAVE_WritePacket high | src/main/savegame.c writePacket_ full extent 60",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_WritePacket_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6757,8 +6769,8 @@
    "va": "0042f30c",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042f30c SAVE_WriteTravData high | src/main/savegame.c storeWorld_ full extent 1164",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_WriteTravData_ full extent 1164",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7538,8 +7550,8 @@
    "va": "0043911c",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0043911c STREAMER_AddSection high | research/crosswalk/names.csv#0043911c STREAMER_AddSection high | src/main/streamer.c STREAMER_AddSection_ full extent 392",
-   "provenance": "original",
+   "evidence": "src/main/streamer.c STREAMER_AddSection_ full extent 392",
+   "provenance": "promote / src/main/streamer.c",
    "aliases": [],
    "tu": "src/main/streamer.c",
    "previous": {
@@ -7567,8 +7579,8 @@
    "va": "00439454",
    "status": "matched",
    "tu": "src/main/streamer.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00439454 STREAMER_Draw2 high | src/main/streamer.c STREAMER_Draw2_ full extent 572",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_Draw2_ full extent 572",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7586,8 +7598,8 @@
    "va": "00439690",
    "status": "matched",
    "tu": "src/main/streamer.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00439690 STREAMER_Draw3 high | src/main/streamer.c STREAMER_Draw3_ full extent 607",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_Draw3_ full extent 607",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7605,8 +7617,8 @@
    "va": "00439058",
    "status": "matched",
    "tu": "src/main/streamer.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00439058 STREAMER_Free high | research/crosswalk/names.csv#00439058 STREAMER_Free low | src/main/streamer.c STREAMER_Free_ full extent 48",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_Free_ full extent 48",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7624,8 +7636,8 @@
    "va": "00439088",
    "status": "matched",
    "tu": "src/main/streamer.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00439088 STREAMER_GetStreamer high | research/crosswalk/names.csv#00439088 STREAMER_GetStreamer medium | src/main/streamer.c STREAMER_GetStreamer_ full extent 52",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_GetStreamer_ full extent 52",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7643,8 +7655,8 @@
    "va": "004390bc",
    "status": "matched",
    "tu": "src/main/streamer.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#004390bc STREAMER_Init medium | src/main/streamer.c STREAMER_Init_ full extent 48",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_Init_ full extent 48",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7662,8 +7674,8 @@
    "va": "004390ec",
    "status": "matched",
    "tu": "src/main/streamer.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004390ec STREAMER_InitRaw high | research/crosswalk/names.csv#004390ec STREAMER_InitRaw medium | src/main/streamer.c STREAMER_InitRaw_ full extent 48",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_InitRaw_ full extent 48",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -7679,8 +7691,8 @@
    "va": "00439000",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00439000 STREAMER_InitStreamers high | research/crosswalk/names.csv#00439000 STREAMER_InitStreamers high | src/main/streamer.c STREAMER_InitStreamers_ full extent 88",
-   "provenance": "original",
+   "evidence": "src/main/streamer.c STREAMER_InitStreamers_ full extent 88",
+   "provenance": "promote / src/main/streamer.c",
    "aliases": [],
    "tu": "src/main/streamer.c",
    "previous": {
@@ -7706,28 +7718,38 @@
    "aliases": [],
    "kind": "func",
    "va": "004392a4",
-   "status": "hypothesis",
-   "tu": "src/main/fall_3d.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004392a4 STREAMER_Update high | research/crosswalk/names.csv#004392a4 STREAMER_Update medium | src/main/fall_3d.c FALL3D_HandleMissile_ field 00411fc4, addend 00000000",
-   "witness": {
-    "public": "FALL3D_HandleMissile_",
-    "site": 4267972,
-    "target": 4428452
-   },
+   "status": "matched",
+   "tu": "src/main/streamer.c",
+   "provenance": "promote / src/main/streamer.c",
+   "evidence": "src/main/streamer.c STREAMER_Update_ full extent 432",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004392a4",
     "status": "hypothesis",
     "tu": "src/main/fall_3d.c",
-    "provenance": "promote / src/main/fall_3d.c",
-    "evidence": "src/main/fall_3d.c FALL3D_HandleMissile_ field 00411fc4, addend 00000000",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#004392a4 STREAMER_Update high | research/crosswalk/names.csv#004392a4 STREAMER_Update medium | src/main/fall_3d.c FALL3D_HandleMissile_ field 00411fc4, addend 00000000",
     "witness": {
      "public": "FALL3D_HandleMissile_",
      "site": 4267972,
      "target": 4428452
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004392a4",
+     "status": "hypothesis",
+     "tu": "src/main/fall_3d.c",
+     "provenance": "promote / src/main/fall_3d.c",
+     "evidence": "src/main/fall_3d.c FALL3D_HandleMissile_ field 00411fc4, addend 00000000",
+     "witness": {
+      "public": "FALL3D_HandleMissile_",
+      "site": 4267972,
+      "target": 4428452
+     }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -14085,8 +14107,8 @@
    "va": "0043078c",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0043078c SAVE_MakeThumbnail medium | src/main/savegame.c captureThumbnail_ full extent 228",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c captureThumbnail_ full extent 228",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14294,8 +14316,8 @@
    "va": "0042edf0",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042edf0 SAVE_ReadOpenMore medium | src/main/savegame.c checkSave_ full extent 296",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c checkSave_ full extent 296",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -18619,8 +18641,8 @@
    "va": "0042f834",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0042f834 do_create_alien high | src/main/savegame.c restoreAlien_ full extent 740",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c do_create_alien_ full extent 740",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -20617,8 +20639,8 @@
    "va": "00430c74",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00430c74 SAVE_LocateAlienID medium | src/main/savegame.c findAlien_ full extent 100",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c findAlien_ full extent 100",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23072,8 +23094,8 @@
    "va": "0042efb8",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042efb8 SAVE_ReadData medium | src/main/savegame.c getBuffer_ full extent 44",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c getBuffer_ full extent 44",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23096,8 +23118,8 @@
    "va": "0042ef68",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042ef68 SAVE_ReadChar medium | src/main/savegame.c getByte_ full extent 80",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c getByte_ full extent 80",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -32890,8 +32912,8 @@
    "va": "0042ef18",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042ef18 SAVE_ReadOpen medium | src/main/savegame.c openSave_ full extent 40",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c openSave_ full extent 40",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -35890,8 +35912,8 @@
    "va": "0042ec80",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042ec80 SAVE_WriteChar medium | src/main/savegame.c putByte_ full extent 148",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c putByte_ full extent 148",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -36548,8 +36570,8 @@
    "va": "0042ebb0",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042ebb0 CONVERT_PTR medium | src/main/savegame.c relativeOffset_ full extent 24",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c relativeOffset_ full extent 24",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -40552,8 +40574,8 @@
    "va": "0042f038",
    "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042f038 do_convert_alien medium | src/main/savegame.c storeAlien_ full extent 724",
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c storeAlien_ full extent 724",
    "previous": {
     "aliases": [],
     "kind": "func",

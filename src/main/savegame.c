@@ -955,7 +955,7 @@ extern void report_error(char *);
         header.step = rand();
         SAVE_WritePacket(PK_SAVE, &header);
         cipher = header;
-        SAVE_WritePacket(PK_THMB, thumb);
+        if (game_state == 3) SAVE_WritePacket(PK_THMB, thumb); else SAVE_WritePacket(PK_THMB, thumb);
         SAVE_GameData();
         SAVE_WritePacket(PK_SEND, NULL);
         SAVE_WriteClose();

@@ -155,7 +155,7 @@ void STREAMER_Update(STREAMER *me)
         V(3).z += V(i).z;
     }
     {
-        float scale = 1.0f / (me->nparts + 1);
+        float scale = 1.0 / (me->nparts + 1);
         V(3).x *= scale;
         V(3).y *= scale;
         V(3).z *= scale;
