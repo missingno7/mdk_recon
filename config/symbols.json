@@ -13580,11 +13580,21 @@
   "fix_connect": {
    "va": "0041c22c",
    "kind": "func",
-   "status": "original-candidate",
-   "evidence": "MAIN.SYM fix_connect via research/crosswalk/ | shared 'Mismatched connect coords %s,%s : connect_%d', 'Mismatched connect type %s,%s : connect_%d', 'Unmatched connect %s : connect_%d' | calls debug_error | called by traversal_load | shared immediates 0x3e8 | TU inferred by stem and order",
+   "status": "matched",
+   "evidence": "src/main/traverse.c fix_connect_ full extent 804",
    "scope": "src/main/traverse.c",
-   "provenance": "research/crosswalk high",
-   "aliases": []
+   "provenance": "promote / src/main/traverse.c",
+   "aliases": [],
+   "tu": "src/main/traverse.c",
+   "previous": {
+    "va": "0041c22c",
+    "kind": "func",
+    "status": "original-candidate",
+    "evidence": "MAIN.SYM fix_connect via research/crosswalk/ | shared 'Mismatched connect coords %s,%s : connect_%d', 'Mismatched connect type %s,%s : connect_%d', 'Unmatched connect %s : connect_%d' | calls debug_error | called by traversal_load | shared immediates 0x3e8 | TU inferred by stem and order",
+    "scope": "src/main/traverse.c",
+    "provenance": "research/crosswalk high",
+    "aliases": []
+   }
   },
   "flash_palette": {
    "aliases": [],

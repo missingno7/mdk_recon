@@ -2772,7 +2772,6 @@ void check_hot(void)
         }
     }
 }
-/* UNRESOLVED: shape */
 static void fix_connect(void)
 {
     int i, j, k, l, found;
@@ -2787,7 +2786,8 @@ static void fix_connect(void)
             for (k = 0; k < num_arenas; ++k) {
                 if (i == k) continue;
                 b = &arena_list.g_arenas[k];
-                for (l = 0, other = b->hotlist; l < b->nhot; ++l, ++other) {
+                for (l = 0; l < b->nhot; ++l) {
+                    other = &b->hotlist[l];
                     if (other->type != 6 || other->id < 1000 || h->id != other->id) continue;
                     if (h->area.min.x != other->area.min.x || h->area.min.y != other->area.min.y ||
                         h->area.min.z != other->area.min.z || h->area.max.x != other->area.max.x ||
@@ -2796,30 +2796,30 @@ static void fix_connect(void)
                         sprintf(msg, "Mismatched connect coords %s,%s : connect_%d", a->name, b->name, h->id-1000);
                         debug_error(msg);
                         h->type = other->type = 0;
-                    } else {
-                        if ((h->param == 0 && other->param != 1) ||
-                            (h->param == 1 && other->param != 0) ||
-                            (h->param == 2 && other->param != 3) ||
-                            (h->param == 3 && other->param != 2) ||
-                            (h->param == 6 && other->param != 7) ||
-                            (h->param == 7 && other->param != 6) ||
-                            (h->param == 4 && other->param != 5) ||
-                            (h->param == 5 && other->param != 4)) {
-                            char msg[100];
-                            sprintf(msg, "Mismatched connect type %s,%s : connect_%d", a->name, b->name, h->id-1000);
-                            debug_error(msg);
-                            if (h->param == 0) other->param = 1;
-                            if (h->param == 1) other->param = 0;
-                            if (h->param == 2) other->param = 3;
-                            if (h->param == 3) other->param = 2;
-                            if (h->param == 6) other->param = 7;
-                            if (h->param == 7) other->param = 6;
-                            if (h->param == 4) other->param = 5;
-                            if (h->param == 5) other->param = 4;
-                        }
-                        h->id = k;
-                        other->id = i;
+                        break;
                     }
+                    if ((h->param == 0 && other->param != 1) ||
+                        (h->param == 1 && other->param != 0) ||
+                        (h->param == 2 && other->param != 3) ||
+                        (h->param == 3 && other->param != 2) ||
+                        (h->param == 6 && other->param != 7) ||
+                        (h->param == 7 && other->param != 6) ||
+                        (h->param == 4 && other->param != 5) ||
+                        (h->param == 5 && other->param != 4)) {
+                        char msg[100];
+                        sprintf(msg, "Mismatched connect type %s,%s : connect_%d", a->name, b->name, h->id-1000);
+                        debug_error(msg);
+                        if (h->param == 0) other->param = 1;
+                        if (h->param == 1) other->param = 0;
+                        if (h->param == 2) other->param = 3;
+                        if (h->param == 3) other->param = 2;
+                        if (h->param == 6) other->param = 7;
+                        if (h->param == 7) other->param = 6;
+                        if (h->param == 4) other->param = 5;
+                        if (h->param == 5) other->param = 4;
+                    }
+                    h->id = k;
+                    other->id = i;
                     found = 1;
                     break;
                 }
