@@ -202,3 +202,12 @@ must be recorded here with justification and review.
   00499f0c, StepMovie/PrepMovie error text, cdecl and 16-byte zero-fill MSVC contributions, and reproduction under
   the pinned msvc42 profile (Q8). The profile is reproducing, not a claim of the exact historical build. Held
   boundaries (004877b4, 00487980, the dispatch tails and gap bodies) need their own review.
+- 2026-12-13 D32 (supervisor review of build/objcert1/D32.md, accepted as written there and copied to
+  docs/integration/objcert1_D32.md): two proof levels above function STRICT, counted separately and never
+  added to function bytes. OBJECT_STRICT: one per rebuilt TU whose every loadable contribution (code, private data,
+  tables, internal and incoming alignment fill, all fixup fields) is byte-equal at a placement established by
+  evidence independent of any link output, all fixups resolved, no hypothesis or pending binding. SEGMENT_STRICT:
+  one per complete logical segment, every byte owned exactly once by certified contributions including linker
+  fill; slices of pinned library members give no function or object credit. Initial scope is flat 32-bit Intel OMF
+  with public concatenation; COFF, COMDAT, communal and special segments are out of scope until reviewed. Checker:
+  tools/objcert.py through `verify.py`. No change to function proof, inventory or the existing ledger rules.
