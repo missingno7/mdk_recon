@@ -3,9 +3,11 @@ import argparse
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
+import build_masm600b as dos_ml
 import cc
 from common import scratch, sha256_file
 
@@ -113,16 +115,41 @@ def run(source, directory, exe, flags, ml=False):
         return (work / "unit.obj").read_bytes(), listing
 
 
+def run_dos_ml(source, directory, base, invocation):
+    if sha256_file(dos_ml.DOSBOX) != dos_ml.INPUTS[dos_ml.DOSBOX]:
+        raise ValueError("DOSBox-X hash mismatch")
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        work = Path(tmp)
+        for rel, digest in dos_ml.PAIR.items():
+            dest = work / Path(rel).name
+            shutil.copyfile(base / rel, dest)
+            if sha256_file(dest) != digest:
+                raise ValueError(f"{rel} hash mismatch")
+        (work / "unit.asm").write_bytes(source)
+        dos_ml.dos(work, invocation + " > log.txt\nif errorlevel 1 goto failed\necho ok > ok.txt\n:failed")
+        if not (work / "ok.txt").is_file() or not (work / "unit.obj").is_file():
+            raise ValueError("DOS ML failed\n" + (work / "log.txt").read_text(encoding="latin-1"))
+        return (work / "unit.obj").read_bytes()
+
+
 def checked(source, directory, prof):
     if prof["tool"] == "ml":
-        if prof["install"] != "masm611d" or tuple(prof["flags"]) != ML_FLAGS:
-            raise ValueError("expected reviewed ML 6.11d profile")
+        if prof["install"] not in ("masm611d", "masm600b") or tuple(prof["flags"]) != ML_FLAGS:
+            raise ValueError("expected reviewed ML profile")
+        if tables(source.decode("latin-1")):
+            raise ValueError("ML profile forbids inline CODE data")
         ent, base = cc.install(prof["install"])
+        if prof["install"] == "masm600b":
+            dos_ml.validate(ent)
+            invocation = " ".join(("ml", *ML_FLAGS, "unit.asm"))
+            obj = run_dos_ml(source, directory, base, invocation)
+            return obj, [], dict(executable=ent["dir"] + "/BIN/ML.EXE",
+                                 sha256=dos_ml.PAIR["BIN/ML.EXE"],
+                                 error_sha256=dos_ml.PAIR["BIN/ML.ERR"],
+                                 dosbox_sha256=dos_ml.INPUTS[dos_ml.DOSBOX], invocation=invocation)
         if (ent["tools"]["ml"] != "BIN/ML.EXE" or ent["key_files"] !=
                 {"BIN/ML.EXE": ML_SHA256, "BIN/ML.ERR": ML_ERR_SHA256}):
             raise ValueError("unlocked ML installation")
-        if tables(source.decode("latin-1")):
-            raise ValueError("ML profile forbids inline CODE data")
         obj, _ = run(source, directory, base / ent["tools"]["ml"], ML_FLAGS, ml=True)
         return obj, [], dict(executable=ent["dir"] + "/BIN/ML.EXE", sha256=ML_SHA256,
                              error_sha256=ML_ERR_SHA256)

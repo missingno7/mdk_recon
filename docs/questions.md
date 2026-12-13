@@ -37,15 +37,18 @@ the recycled-memory alignment state, research/align). Canonical verification and
 default short scratch root (as verify.py does). Open: the mechanism (path length in the compiler's memory
 image?), a threshold, and whether the original build path can be inferred from the alignment state.
 
-## Q12: Which MASM built mve_decode?
-candidates/asm02: MASM 6.11 reproduces 77/85 functions, all 84 alignment sites and the whole data contribution;
-the residue is 16 `CMP AL,AH` encoded with the other direction bit (32 B). MASM 6.00 encodes those comparisons
-like the original but writes 3-byte alignment fill reversed. TASM 3.x/4.x/5.0 and WASM are further off; GNU as
-reproduces everything (control only). Hypothesis: an intermediate or later ML (6.10, 6.10a, 6.11a-d, 6.12-6.14)
-was used. Not in C:\tools; obtaining one needs the user's OK.
-Update 2026-12-13: with the user's approval, Microsoft's official ML611D/ML612/ML613/ML614 patches (from the
-ftp.microsoft.com archive, hashes in candidates/asm02/masm_versions.json) were applied to MASM 6.11 copies.
-6.11d: 77/85; 6.12-6.14: 61/85 (alignment fill changes too). All 6.11+ emit `38 E0` for `cmp al,ah`; the
-original has `3A C4` like MASM 6.00, whose 3-byte fill is reversed. Remaining candidates: a serviced 6.0x
-(6.00a/b) or 6.10/6.10a, not on the Microsoft archive. Interim plan: integrate the 77 byte-equal functions
-under a pinned MASM 6.11d reproducing profile (per function STRICT, as for D28); the 8 others stay DIFF.
+## Q12 | Which MASM built mve_decode?
+
+**Answered for reproduction on 2026-12-13 (D38). Historical attribution remains open.**
+DOS MASM 6.00B from disk 057 under DOSBox-X with `/c /Cp` reproduces 85/85
+entries and the complete 6,464-byte data contribution. Use
+`python -B tools/build_masm600b.py` to install the pinned pair.
+
+The two discriminating features are the direction bit of `CMP AL,AH` and
+the order of the three-byte alignment fill. Earlier probes found reversed
+fill with 6.00 and 61/85 entries with 6.12 through 6.14. A fresh 6.11d
+control matches all 84 fills but emits `38 E0` at 16 sites, limiting it to
+77/85. Version 6.00B emits the required `3A C4` and preserves every fill.
+See `research/masm600b/REPORT.md` and `build/integ11/results.json`.
+Independent evidence such as original build records would help identify
+the historical assembler. Matching bytes alone cannot identify it uniquely.

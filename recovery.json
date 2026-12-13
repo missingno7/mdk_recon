@@ -15405,9 +15405,9 @@
    "data_map": {}
   },
   "src/asm/mve_decode.asm": {
-   "profile": "masm611d",
+   "profile": "masm600b",
    "options": {
-    "install": "masm611d",
+    "install": "masm600b",
     "tool": "ml",
     "flags": [
      "/c",
@@ -15416,9 +15416,11 @@
    },
    "source_sha256": "fde9f1c1b7cab0fd6d2776d082276f9ef308ce9044d0a02563210b9ad85ae709",
    "assembler": {
-    "executable": "extracted/toolchain/masm-6.11d/BIN/ML.EXE",
-    "sha256": "33455c7e38348ffda7b73eb66b818f0c00e5d8d52f08eae665616e3a5c9c9b8b",
-    "error_sha256": "6d8ca8b5e41c601531639814bf8fa3b6c7db289c83bcfeee5c9fdab79905431f"
+    "executable": "extracted/toolchain/masm-6.00b/BIN/ML.EXE",
+    "sha256": "048648e507679ff490bf5c7b699407ac22ef0c9b5657eed9fea7c9f8e8327a75",
+    "error_sha256": "911328396f01249a05851fc7e298d4cc7b40ee3a6576251e287cae65edef1263",
+    "dosbox_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+    "invocation": "ml /c /Cp unit.asm"
    },
    "functions": {
     "_movie_decode_dpcm_mono": {
@@ -15501,6 +15503,26 @@
      "size": 168,
      "local": false
     },
+    "mve_block_a_7_": {
+     "va": "004887fc",
+     "size": 692,
+     "local": false
+    },
+    "mve_block_a_8_": {
+     "va": "00488ab0",
+     "size": 1428,
+     "local": false
+    },
+    "mve_block_a_9_": {
+     "va": "00489044",
+     "size": 1708,
+     "local": false
+    },
+    "mve_block_a_a_": {
+     "va": "004896f0",
+     "size": 1924,
+     "local": false
+    },
     "mve_block_a_b_": {
      "va": "00489e74",
      "size": 116,
@@ -15569,6 +15591,26 @@
     "mve_block_b_6_": {
      "va": "0048a1f4",
      "size": 112,
+     "local": false
+    },
+    "mve_block_b_7_": {
+     "va": "0048a264",
+     "size": 476,
+     "local": false
+    },
+    "mve_block_b_8_": {
+     "va": "0048a440",
+     "size": 892,
+     "local": false
+    },
+    "mve_block_b_9_": {
+     "va": "0048a7bc",
+     "size": 1148,
+     "local": false
+    },
+    "mve_block_b_a_": {
+     "va": "0048ac38",
+     "size": 1056,
      "local": false
     },
     "mve_block_b_b_": {

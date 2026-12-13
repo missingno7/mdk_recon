@@ -235,13 +235,12 @@ class Proof(unittest.TestCase):
 
     def test_masm611d(self):
         tu = "src/asm/mve_decode.asm"
-        self.assertEqual(cc.default_profile(tu), "masm611d")
         self.assertEqual(cc.default_profile("src/asm/mve_vga.asm"), "tasm32-50")
         src = self.root / "probe.asm"
         source = (".386\n.model flat\n.code\npublic Probe_\nProbe_:\nret\nalign 4\n"
                   "cmp al, ah\nret\n.data\ntbl dd offset FLAT:Probe_\nend\n")
         src.write_text(source)
-        mod, stamp = gate.compile_checked(src, tu, None)
+        mod, stamp = gate.compile_checked(src, tu, "masm611d")
         self.assertEqual(stamp["assembler"]["sha256"], asm.ML_SHA256)
         self.assertEqual(mod.publics, [("Probe_", 1, 0, False)])
         self.assertEqual(bytes(mod.segments[1].data).hex(), "c32e8bc038e0c3")
@@ -259,6 +258,42 @@ class Proof(unittest.TestCase):
                 bad["key_files"][key] = "0"*64
                 with patch.object(cc, "install", return_value=(bad, base)), self.assertRaises(ValueError):
                     asm.checked(source.encode(), self.root, prof)
+
+    def test_masm600b(self):
+        tu = "src/asm/mve_decode.asm"
+        self.assertEqual(cc.default_profile(tu), "masm600b")
+        src = self.root / "probe.asm"
+        source = (b".386\r\n.model flat\r\n.code\r\npublic Probe_\r\nProbe_:\r\nret\r\nalign 4\r\n"
+                  b"cmp al, ah\r\nret\r\n.data\r\ntbl dd offset FLAT:Probe_\r\nend\r\n")
+        src.write_bytes(source)
+        with patch.object(asm, "run", side_effect=AssertionError):
+            mod, stamp = gate.compile_checked(src, tu, None)
+        self.assertEqual(mod.publics, [("Probe_", 1, 0, False)])
+        self.assertEqual(bytes(mod.segments[1].data).hex(), "c32e8bc03ac4c3")
+        self.assertEqual(len(mod.fixups), 1)
+        self.assertEqual(mod.asm_tables, [])
+        ent, base = cc.install("masm600b")
+        lock = stamp["assembler"]
+        self.assertEqual(lock["sha256"], ent["key_files"]["BIN/ML.EXE"])
+        self.assertEqual(lock["error_sha256"], ent["key_files"]["BIN/ML.ERR"])
+        self.assertEqual(lock["dosbox_sha256"], asm.dos_ml.INPUTS[asm.dos_ml.DOSBOX])
+        self.assertEqual(lock["invocation"], "ml /c /Cp unit.asm")
+        prof = cc.profile("masm600b")
+        with patch.object(asm.dos_ml, "dos", side_effect=AssertionError):
+            with self.assertRaises(ValueError):
+                asm.checked(source, self.root, dict(prof, flags=["/c"]))
+            for body in (b"align 8", b"align 4,90h", b"tbl2 db 90h", b"dd offset FLAT:Probe_"):
+                with self.assertRaises(ValueError):
+                    asm.checked(source.replace(b"align 4", body), self.root, prof)
+            for key in ("BIN/ML.EXE", "BIN/ML.ERR"):
+                bad = copy.deepcopy(ent)
+                bad["key_files"][key] = "0"*64
+                with patch.object(cc, "install", return_value=(bad, base)), self.assertRaisesRegex(
+                        ValueError, "unlocked DOS ML"):
+                    asm.checked(source, self.root, prof)
+            with patch.object(asm, "sha256_file", return_value="0"*64), self.assertRaisesRegex(
+                    ValueError, "DOSBox-X hash mismatch"):
+                asm.checked(source, self.root, prof)
 
     def test_asm_proof(self):
         tu, va = "src/probe/vga.asm", 0x485e40

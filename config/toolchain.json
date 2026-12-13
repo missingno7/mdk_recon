@@ -92,6 +92,18 @@
     "lib386/math3r.lib": "72f37fb495046d62e7226afe07ea854097fb694bb8c54395f32fe8a1e1ad9fc0"
    }
   },
+  "masm600b": {
+   "dir": "extracted/toolchain/masm-6.00b",
+   "project_local": true,
+   "tools": {
+    "ml": "BIN/ML.EXE"
+   },
+   "key_files": {
+    "BIN/ML.EXE": "048648e507679ff490bf5c7b699407ac22ef0c9b5657eed9fea7c9f8e8327a75",
+    "BIN/ML.ERR": "911328396f01249a05851fc7e298d4cc7b40ee3a6576251e287cae65edef1263"
+   },
+   "note": "D38 reproducing configuration. Build with python -B tools/build_masm600b.py from DOS disk 057."
+  },
   "masm611d": {
    "dir": "extracted/toolchain/masm-6.11d",
    "project_local": true,
@@ -102,7 +114,7 @@
     "BIN/ML.EXE": "33455c7e38348ffda7b73eb66b818f0c00e5d8d52f08eae665616e3a5c9c9b8b",
     "BIN/ML.ERR": "6d8ca8b5e41c601531639814bf8fa3b6c7db289c83bcfeee5c9fdab79905431f"
    },
-   "note": "Q12 reproducing configuration only. Build with python -B tools/build_masm611d.py from 6.11 media and ML611D."
+   "note": "Q12 control. Build with python -B tools/build_masm611d.py from 6.11 media and ML611D."
   },
   "tasm50": {
    "dir": "tasm-5.0",
@@ -207,6 +219,11 @@
     "-of+"
    ]
   },
+  "masm600b": {
+   "install": "masm600b",
+   "tool": "ml",
+   "flags": ["/c", "/Cp"]
+  },
   "masm611d": {
    "install": "masm611d",
    "tool": "ml",
@@ -223,7 +240,7 @@
  },
  "tu_profiles": {
   "src/main/tr_alcmd.c": "base-d2",
-  "src/asm/mve_decode.asm": "masm611d"
+  "src/asm/mve_decode.asm": "masm600b"
  },
  "asm_default": "tasm32-50"
 }
