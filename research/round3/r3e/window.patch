@@ -1,0 +1,23 @@
+--- a/src/share/window.c
++++ b/src/share/window.c
+@@ -46,8 +46,8 @@
+         SetCursor(0);
+ }
+ 
+-/* UNRESOLVED: relocation sites differ */
+-void quit_window(void)
++/* Reconstructed WM_DESTROY handler. The register saves suggest a message parameter pair. */
++__inline void quit_window(WPARAM wparam, LPARAM lparam)
+ {
+     PostQuitMessage(0);
+     quit_game = 1;
+@@ -65,8 +65,7 @@
+ 
+     switch (message) {
+     case WM_DESTROY:
+-        PostQuitMessage(0);
+-        quit_game = 1;
++        quit_window(wparam, lparam);
+         break;
+     case WM_ACTIVATE:
+         break;

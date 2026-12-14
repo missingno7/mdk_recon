@@ -202,17 +202,18 @@ void CHUNK_InitBlits(void)
                         bubble[i], bubdim[i]);
     }
 }
+
 /* Lazily build the sheets used by make_blit_enemy_clone. */
-/* UNRESOLVED: cache-hit reload */
 matdef *CHUNK_GetBlit(char *name)
 {
     matdef *mat = mat_find_mat_fromall(name);
     int dims[3];
 
-    matdef *blit;
-
     /* Cache the generated material on the source texture. */
-    if (!mat->lookup.blit && mat->bitmap) {
+    if (!mat->lookup.blit) {
+        if (!mat->bitmap)
+            return mat->lookup.blit;
+
         dims[0] = mat->xsize;
         dims[1] = mat->ysize;
         dims[2] = mat->opts >> 16;
@@ -221,10 +222,9 @@ matdef *CHUNK_GetBlit(char *name)
                         mat->bitmap, dims);
 
         blit_mat[blit_mat_count].mmask2.uv = blituv[blit_mat_count];
-        blit = mat->lookup.blit = &blit_mat[blit_mat_count++];
-    } else
-        blit = mat->lookup.blit;
-    return blit;
+        return mat->lookup.blit = &blit_mat[blit_mat_count++];
+    }
+    return mat->lookup.blit;
 }
 /* Release each device texture before freeing its source bitmap. */
 
@@ -718,17 +718,16 @@ static BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start, Point3
 extern int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
 extern void make_explosion(arena_struct *arena, Point3D *pos, float scale);
 
-/* UNRESOLVED */
 int CHUNK_Process(chunk *me)
 {
     float tmat[12], bf;
-    Point3D inter, start, pos, end;
+    Point3D start, inter, pos, end;
     BspNode *hit;
     matmult(me->mat, me->dmat, tmat);
     memcpy(me->mat, tmat, sizeof(tmat));
-    end.x = me->spd[0] * g_frame_dt_ticks + (start.x = me->mat[3]);
-    end.y = me->spd[1] * g_frame_dt_ticks + (start.y = me->mat[7]);
-    end.z = me->spd[2] * g_frame_dt_ticks + (start.z = me->mat[11]);
+    end.x = (double)(me->spd[0] * g_frame_dt_ticks) + (start.x = me->mat[3]);
+    end.y = me->spd[1] * (double)g_frame_dt_ticks + (start.y = me->mat[7]);
+    end.z = me->spd[2] * (double)g_frame_dt_ticks + (start.z = me->mat[11]);
     hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
     if (hit) {
         if (me->drawme == CHUNK_DrawDebris && (me->flags & 1))
@@ -1200,12 +1199,11 @@ extern void stats_registeralienkill(alien_data *me);
 extern void destroy_alien(alien_data *alien, Point3D *pos, float yaw);
 extern float atand2pos(float y, float x);
 
-/* UNRESOLVED */
 static int CHUNK_RunStreamerStart(chunk *me)
 {
-    Point3D start, inter, end;
+    Point3D inter, start, end;
     BspNode *hit;
-    float frac, sind, cosd, bf;
+    float bf, frac, sind, cosd;
     chunk *newstr;
     alien_data *al;
     int pass, ntarg;
@@ -1217,8 +1215,8 @@ static int CHUNK_RunStreamerStart(chunk *me)
     start.y = me->mat[7];
     start.z = me->mat[11];
     end.z = me->dmat[2] + frac * 15.0;
-    end.x = me->dmat[0] + sind * (double)frac * 15.0;
-    end.y = me->dmat[1] + cosd * (double)frac * 15.0;
+    end.x = me->dmat[0] + sind * 15.0 * frac;
+    end.y = me->dmat[1] + cosd * 15.0 * frac;
     hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
     if (hit) {
         bf = hit->pln.A*(end.x-start.x) + hit->pln.B*(end.y-start.y) +
@@ -1256,6 +1254,7 @@ static int CHUNK_RunStreamerStart(chunk *me)
                 STR(newstr)->target = al;
             }
         }
+        return 0;
     }
     return 0;
 }

@@ -1,0 +1,71 @@
+# Round 3 / r3e
+
+All 39 listed functions were classified. Six reach STRICT for 1,424 bytes in five TUs. One further function reaches RELOC_NORMALIZED for 292 bytes. The other 32 remain UNRESOLVED. Only the six in patches/ count. No publication or changes to accepted inputs were made by this lane.
+
+## Integrating the candidates
+
+Apply the five patches in patches/ to the corresponding src files. The five .c files here are the same results, including LF endings. verification.json records both sets of SHA-256 hashes, successful git apply checks and a scratch application that reproduced every candidate byte for byte. All 43 accepted functions in these five TUs were preserved. normalized/optkey.patch is separate and excluded from publication. It also retains both accepted keyboard functions.
+
+The manifest pins the staged sources, including the patches. Compare the ledger and sources with the intended base before publishing. To regenerate after staging the five files and to dry-run from the project root, use
+
+```
+python -B tools/pubmk.py candidates/r3e/publish_manifest.json src/main/gf_text.c=gf_text_bigwidth_@004159d4 src/main/gf_text.c=gf_text_smallwidth_@00415b8c src/main/optjoy.c=joy_button_row_@004282f4 src/main/optmouse.c=mouse_menu_row_@00429f74 src/share/window.c=quit_window_@0046fc54 src/share/gifwrite.c=gif_write_@00420518
+python -B tools/promote.py --batch candidates/r3e/publish_manifest.json --scratch build/r3e/s --json
+```
+
+I ran pubmk.py and promote.py in an isolated mirror under build/r3e/m using the same scripts, configuration, recovery ledger, research inputs, extracted toolchain and a read-only use of the asset directory. Only the five staged sources differed. The mirror used publish_manifest.json at its root and the absolute path to build/r3e/s. With the initial scratch path build/r3e, an unrelated tr_alcmd.c obligation built four bytes short. The shorter compiler working filenames under s gave the required output. A separate mirror setup error required copying the extracted MASM toolchain. Neither failure required a change to the verifier or obligations. base1090/ retains the first successful run, 1,096 STRICT / 381,649 bytes. The shared movie sources changed during this work. movie_recheck/ contains the new full-TU measurements and the top-level batch files use the refreshed snapshot. On that base the dry run raises 1,092 STRICT / 382,000 bytes to 1,098 STRICT / 383,424 bytes. Both receipts have published set to false.
+
+## Six STRICT additions
+
+| VA | Function | Bytes | Evidence and source choice |
+|---|---|---:|---|
+| 004159d4 | gf_text_bigwidth_ | 76 | Declare offset before w and name the font table in the loop. |
+| 00415b8c | gf_text_smallwidth_ | 76 | The same allocation change works for the small font. |
+| 004282f4 | joy_button_row_ | 352 | Express the horizontal coordinate at the draw calls with a local BUTTON_X macro. |
+| 00429f74 | mouse_menu_row_ | 352 | The corresponding mouse expression produces the same hoists and homes. |
+| 0046fc54 | quit_window_ | 32 | Factor the duplicated WM_DESTROY body into an inline handler taking the message parameter pair. |
+| 00420518 | gif_write_ | 536 | Use an unsigned short temporary for the two-byte GIF word. |
+
+The width traces show a save score of 124 for both the string cursor and accumulator. In the baseline the cursor wins EAX first, leaving w in EDX, offset in ECX and table in EBX. Changing declaration order alone cuts the 33 differing bytes to six. Naming the table in the loop produces w in EAX, cursor in EDX, offset in EBX and table in ECX. See tests004159d4.csv trials 61 and 79 and final/traces/. The PS1 evidence supports the parameter and accumulator types. Exact declaration order is inferred.
+
+Both button functions originally compiled to 356 bytes. The first spill held y-14 at -14h, the second y-1 at -18h and EDI held y-13. The oracle spills y-13 at -18h and y-1 at -14h and keeps y-14 in EDI. Removing the intermediate x lets Watcom share the repeated expression itself (joystick trial 57). The Mac mouse routine also shows scaling by 16 and signed division by two. The macro, undefined immediately after use, is a readability choice.
+
+quit_window_ has no incoming call or pointer in the inventory. Its boundary already has independent terminal and alignment evidence from 0046fc10. PostQuitMessage(0) and the assignment to quit_game occur together in WM_DESTROY. The out-of-line function saves ECX only, where the original candidate saves ECX and EDX. A second incoming Watcom register parameter explains the difference. Zero, one and four argument forms failed. Two and three matched. I chose the smaller standard WPARAM/LPARAM pair passed through by the dispatcher. The handler ignores both parameters. The exact prototype and historical name remain inferred. Inlining preserves the dispatcher residue and both initialization peers, which regressed in non-inline experiments. See tests0046fc54i.csv and tests0046fc94i.csv.
+
+For gif_write_, xsize and ysize tie with save score 5. The original put xsize in ESI. Narrowing the local in gif_write_word to the width actually written produces the four expected EAX copies and puts ysize in ESI and xsize in EDI. The extent rises from 528 to 536. Both signed and unsigned short matched in tests00420518r.csv. I chose unsigned for the GIF field. Passing the argument address directly broke the helper peer.
+
+## Keyboard and binding proposals
+
+* 00427a98 map_item_ builds to 292 bytes with zero known differences. Staging y after the symbol terminator reproduced mixA trial 14. Declaring row before y and computing it after column selection corrected the last six differences (tests00427a98b.csv trial 6). The row spills while y stays in EBX. Four fields lack accepted identities. 00427b1a points to LANG at 004950f0, 00427b2a to the proposed English table at 004911d0, 00427b41 to French at 00491250 and 00427bb1 to German at 004912d0. The QW/AZ/QW prefixes and punctuation support the mapping. Each has a single HIGHLOW reference in data_sites.json. Seek independent table placement and string identity evidence or accepted peer CONST bindings before crediting this function.
+* 00427bbc optkey_action_ has a more promising structural probe than its positional score suggests. See probes/00427bbck.c, its listing, probes/optkey.json and tests00427bbck.csv trial 26. The probe keeps the normalized map routine, uses a sentinel, mutually exclusive top rows and a null default binding, and assigns menu_mode = 11 at both exits (00427ffb and 004280eb) in place of calls. Inlining close_keyboard broke that peer. The BINDING definition in src/include/keybindings.h links 36 fields to the established _keyleft base 005741c2. This cuts 232 unbound bytes to 88, leaving 22 KM strings starting at 00427bec -> 004950f8. The 1,398-byte result still differs from 1,394. At 00427e36 the oracle stores immediate 1 to config_changed before writing the key. Watcom first materializes 1 in EDI, writes the key and then stores EDI. One extra byte forces a longer backward jump at 00427eac. Swapping stores, inline factoring and declaration order did not fix it.
+* 0046fc94 _window_proc@16 retains 46 known differences and twelve missing fields. See baseline/summary.json and references.json. Independent wininput.c sites 0046e91c, 0046e936 and 0046e953 reference proposed _di_mouse at 00492280. 0046e9d0 references buttons at 00581800, 0046e9da and 0046e9f7 reference dx at 00581804, and 0046e9e1 and 0046e9f1 reference dy at 00581808. Check the second block against the oracle dx store at 0046fe30 and dy load at 0046fe40 before binding shifted candidate sites. Width casts and sequencing y after x did not improve this with peers protected.
+* 0040e770 draw_tri_ retains 36 known differences in top clipping at 0040f169..0040f193, involving EDX vs ECX in the multiply. Reordering CLIP_POLYGON and changing point-array expressions failed across 72 variants. The unresolved call field at 0040f65d targets 00471ea4 from 0040f65c, its sole caller. Verify the proposed d3d_submit_polygon_ callee independently before accepting the draw_tri.h name.
+
+
+## Other C work and negative results
+
+* gf_text_bigleft_ dropped from 211 to ten differences in probes/00415a20b.c. Fetching the unsigned character separately and using a scaled byte offset recovers the standalone LEA and the frame. The screen, x and row sum still schedules differently. Splitting dest += x and using a row temporary recovered that order but exchanged ten stack displacements for height and left (00415a20d.txt). No further gain in 157 row variants. In gf_text_smallleft_, 144 variants including the highlight lookup and cursor restored neither the separate LEA nor the -0ch loop home. The apparent semdiff discrepancy for 00574420 is a displaced lookup at 00415c79 vs 00415c72. In gf_text_bigleft_zoom_, varying dx/dy, u/v, the glyph top alias and loop forms left screen at the wrong home (-50h vs -44h).
+* password_shift_ loses src to a spill. c, shift and dest hold ECX, EBX and ESI. Length and src tie at 125 and length takes EDI. A staged end pointer using src + length - 1 recovered the previous 52-difference best at the right extent. Explicit counts, reverse addressing and step motion did not reverse the tie.
+* move_video_view_ has a save score of three each for previous_top and previous_left. Top wins EDI with IR 80..1130 against left at 60..1160. Naming the render surface for Blt cut 141 to 132 differences. RECT aliases, declaration order and staging the right edge failed to reverse the homes. The four globals are present in different order.
+* gfx_setfade_, gfx_makefade_ and gfx_makecrossfade_ used asmshapes variants for byte extraction through addresses, unions, inline conversion, cursor and count order. makefade reached 172 bytes with 48 differences, including a -24h vs -1ch home. setfade and makecrossfade reached 136 and 167 differences, both still short. Fields 00416f93, 00417050 and 004170fc point to three copies of 256.0f at 0049405c, 00494060 and 00494064 respectively. Each has one reader. Independent CONST placement is needed to distinguish them.
+* draw_shaded_line_ remains held. Shade variables, iteration and twice-height error forms did not reverse the two shade homes or reproduce the branch pattern. Its 625-byte extent is six bytes short.
+
+## Origin and boundary findings
+
+No target itself is listed as accepted assembly in config/asm_reviewed.json. The following origin assessments do not change the inventory.
+
+* 0048420e is the five-byte __matherr jump from math387r/__mtherr. tools/runtime.py extraction and the independently bound matherr_ at 00402ab8 resolve field 0048420f. runtime.json records the pinned member, placement, PUBLIC and byte equality. The pointer at 00492e00 supports identification. This site is classified as a function outside the D37 runtime-library interval list. Request a reviewed scope decision before crediting it.
+* The three D36 MSVC 4.2 movie functions at 00485ba0, 00485ed0 and 00485ef0 and seven Watcom functions (mto_file_, MemError_, parse_ctl_init_, gif_write_bytes_, dsb_volume_, intro_init_, check_cd_) are byte-equal but lack accepted boundary proof. No callers or entry pointers were found. For raster_triangle_clipped_ the accepted D28 name raster_float_ resolves 0041560a -> 0040f9c0 and leaves only the hold. See held_alias/ and held.json. Seek independent entry or terminal and alignment evidence for review.
+* The paired video loops in showBitmap_ and expand_video_pixels_ repurpose EBP for the palette and use manual stack counters at 0046fa6e and 0046faf1. present_indexed_frame_ has carry-controlled two-pixel loops (SUB ECX,2 and JAE around 0046f788 and 0046f85c). These suggest inline assembly, most strongly for the EBP pair.
+* processor_type_ (caller 004027cc) changes flags at 0042db7b and executes CPUID at 0042dbe2. cyrix_type_ (calls at 0042dbca and 0042dc11) uses port instructions at 0042dc9f. The C helper placeholders cannot generate these inline sequences as written. Intrinsics and assembly remain possibilities.
+* For mat3_mul_vec_, transformPoint_ and project_point_, core07 found a repeated x87 six-product FXCH/FADD kernel across images, with 12 hits for 68 bytes and 11 for 91 bytes. Testing paired or three-term float and double inline helpers with factor reversals reduced the first two positional scores to 74 and 86 and left project_point_ at 212. Shared assembly is possible. The repetition alone does not establish provenance.
+
+## Reading the receipts
+
+history.json indexes the prior VA searches. inventory.json lists callers and pointer evidence. references.json and data_sites.json record oracle references and data. baseline/ contains fresh tools/try.py full-TU measurements for the 22 source files, using --profile msvc42 for movie. The runtime entry instead uses the original library member. summary.json and semdiff.csv in the measurement directories record the resolved comparisons and register-blind operand checks. traces/ and final/traces/ contain WCC allocator and scheduler evidence. Trace-local DIFF labels for held entries do not override the full-TU and promotion checks.
+
+results.csv uses known positional mismatches plus absolute extent difference, with unbound bytes separate. After columns refer to the supplied final files, including the separately labeled normalized keyboard candidate, and to unchanged sources elsewhere. A zero score cannot clear a hold or prove a relocation. Probe minima are individual experiments that retained accepted peers, ranked by positional differences then unknown count. Their log references identify the test CSV stem and trial. Probes can alter arithmetic or sequencing and can predate other fixes. Do not apply probes/ as a batch.
+
+tests/ records individual variants including controls, failed compiles and rejected peer changes. The single-worker v4 model queue used --seconds 40 --jobs 1 --iterations 90 --patience 45 --keep 3. It skipped twelve prior regmatch1 cases. Eight searches exhausted and three hit the iteration limit without a win. See permuter/ for the queue, log and summary. The six additions came from directed changes.
+
+

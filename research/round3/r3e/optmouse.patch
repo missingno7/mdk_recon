@@ -1,0 +1,47 @@
+--- a/src/main/optmouse.c
++++ b/src/main/optmouse.c
+@@ -50,30 +50,28 @@
+     gf_fillrect(6, x-2, y-11, x+2, y-3);
+ }
+ 
+-/* UNRESOLVED: extent 356 != 352 */
++#define BUTTON_X(i) (428 - mouse_buttons * 16 / 2 + (i) * 16)
++
+ void mouse_menu_row(int row, char *key, int mask, int count, int selected)
+ {
+     char *text = gf_text_find(key);
+     int y = 350 - (19 - row)*16;
+-    int x, i;
++    int i;
+     gf_text_smallleft(0, 428 - mouse_buttons*16/2 - gf_text_smallwidth(text) - 8, y, text);
+     for (i = 0; i < count; ++i) {
+-        x = 428 - mouse_buttons*16/2 + i*16;
+         if (mask & (1 << i)) {
+-            gf_fillrect(6, x, y-13, x+13, y-1);
+-            if (selected == i) {
+-                x = 428 - mouse_buttons*16/2 + i*16;
+-                gf_rect(14, x, y-14, x+14, y);
+-            }
++            gf_fillrect(6, BUTTON_X(i), y-13, BUTTON_X(i) + 13, y-1);
++            if (selected == i)
++                gf_rect(14, BUTTON_X(i), y-14, BUTTON_X(i) + 14, y);
+         } else {
+-            gf_rect(14, x+1, y-13, x+13, y-1);
+-            if (selected == i) {
+-                x = 428 - mouse_buttons*16/2 + i*16;
+-                gf_rect(6, x, y-14, x+14, y);
+-            }
+-        }
+-    }
+-}
++            gf_rect(14, BUTTON_X(i) + 1, y-13, BUTTON_X(i) + 13, y-1);
++            if (selected == i)
++                gf_rect(6, BUTTON_X(i), y-14, BUTTON_X(i) + 14, y);
++        }
++    }
++}
++
++#undef BUTTON_X
+ 
+ /* 0042a0d4 */
+ void open_mouse(void)

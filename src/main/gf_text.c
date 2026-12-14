@@ -156,12 +156,14 @@ void gf_text_highlight(int left, int top, int right, int bottom)
     gf_rect(outer, left - 2, top, right + 2, bottom + 2);
 }
 
-/* UNRESOLVED: code generation differs */
 int gf_text_bigwidth(char *s)
 {
+    int offset;
     int w = 0;
+    int *table;
     while (*s) {
-        int offset = ((int *)fontbig)[(unsigned char)*s++];
+        table = (int *)fontbig;
+        offset = table[(unsigned char)*s++];
         if (!offset)
             w += 6;
         else {
@@ -226,12 +228,14 @@ void gf_text_bigcen(int highlight, int y, char *text)
         gf_text_bigleft(highlight, (600 - k) / 2, y, text);
 }
 
-/* UNRESOLVED: code generation differs */
 int gf_text_smallwidth(char *s)
 {
+    int offset;
     int w = 0;
+    int *table;
     while (*s) {
-        int offset = ((int *)fontsml)[(unsigned char)*s++];
+        table = (int *)fontsml;
+        offset = table[(unsigned char)*s++];
         if (!offset)
             w += 4;
         else {

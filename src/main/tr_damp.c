@@ -1360,48 +1360,45 @@ void DAMP_AddToInertiaFD(float *velocity, float step, float limit)
             *velocity = limit;
     }
 }
-/* UNRESOLVED: same-size */
+
 void DAMP_HandleLooking(void)
 {
-    int priority, anim;
-    int can_look;
-    float step, up, down;
+    int lookok;
+    float up, step, down;
 
-    anim = next_damp_anim;
-    priority = next_damp_animpri;
-    can_look = (DAMP_ANIM.priority < 8 || DAMP_CAMERA.anim == 804) &&
+    lookok = (DAMP_ANIM.priority < 8 || DAMP_CAMERA.anim == 804) &&
         DAMP_AIR.zvel == 0 && (DAMP_SCREEN.flags & 1);
 
-    if (can_look && control.lookup) {
+    if (lookok && control.lookup) {
         DAMP_AXES.pitch -= g_timing.g_frame_dt * 90.0f;
         up = -60.0f - damp_loc.player_arena->normalzang;
         if (DAMP_AXES.pitch < up)
             DAMP_AXES.pitch = up;
-    } else if (can_look && control.lookdown) {
+        next_damp_anim = 804;
+        next_damp_animpri = 8;
+    } else if (lookok && control.lookdown) {
         DAMP_AXES.pitch += g_timing.g_frame_dt * 90.0f;
         down = 90.0f - damp_loc.player_arena->normalzang;
         if (DAMP_AXES.pitch > down)
             DAMP_AXES.pitch = down;
+        next_damp_anim = 804;
+        next_damp_animpri = 8;
     } else {
         step = g_timing.g_frame_dt * 200.0f;
         if (DAMP_AXES.pitch < 0) {
             DAMP_AXES.pitch += step;
             if (DAMP_AXES.pitch > 0)
                 DAMP_AXES.pitch = 0;
+            next_damp_anim = 804;
+            next_damp_animpri = 8;
         } else if (DAMP_AXES.pitch > 0) {
             DAMP_AXES.pitch -= step;
             if (DAMP_AXES.pitch < 0)
                 DAMP_AXES.pitch = 0;
-        } else {
-            goto done;
+            next_damp_anim = 804;
+            next_damp_animpri = 8;
         }
     }
-
-    anim = 804;
-    priority = 8;
-done:
-    next_damp_animpri = priority;
-    next_damp_anim = anim;
 }
 
 void sliding_init(void)

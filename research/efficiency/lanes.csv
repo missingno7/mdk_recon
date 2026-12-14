@@ -137,4 +137,8 @@ mdk-zero1,gpt-6.3-astra,high,,3176,6,,byte-equal-blocked targets: create_bullet 
 mdk-bugfix1,gpt-6.3-astra,medium,,0,0,,3 semdiff source-bug fixes applied (event_loop endlev.finished, FALL3D_RenderAliens objhideflags, do_bullet_camera set_eye); functions still DIFF; ledger repinned by supervisor; USD 1.21
 mdk-round2a,gpt-6.3-astra,high,,448,2,,near-miss round 2a: texture_set_frame, convert_palette_rgb32 STRICT; 16 unresolved; USD 5.77
 mdk-round2b,gpt-6.3-astra,high,,1276,2,,near-miss round 2b: animate_alien (model-predicted home swap), CHUNK_ProcessBubble STRICT; USD 7.93
-mdk-r3m,gpt-6.3-astra,xhigh,,1775,2,,round3 movie: movie_program_vga, rmstepmovie STRICT; 10 boundary-held, clock 2 B, audio structural; USD 9.35
+mdk-r3m,gpt-6.3-astra,xhigh,,1775,2,,round3 movie: movie_program_vga, rmstepmovie STRICT; 10 boundary-held, clock 2 B, audio structural; USD 6.95
+mdk-r3c,gpt-6.3-astra,xhigh,,412,1,,round3 tr_damp: DAMP_HandleLooking STRICT; ApplyGravity 1320->13 B; USD 9.06
+mdk-r3d,gpt-6.3-astra,xhigh,,1316,3,,round3 game logic: CHUNK_GetBlit, CHUNK_Process, CHUNK_RunStreamerStart STRICT; USD 11.85
+mdk-r3e,gpt-6.3-astra,xhigh,,1392,5,,round3 utilities: gf_text widths, joy/mouse button rows, gif_write STRICT; quit_window held for D34d; map_item RELOC_NORMALIZED; USD 9.35
+mdk-r3b,gpt-6.3-astra,xhigh,,0,0,,round3 near misses b: 0 STRICT, 8 improved (3 stream handlers at 2 B); USD 10.59

@@ -47,7 +47,7 @@ __inline void gif_write_bytes(int count, void *data)
 
 __inline void gif_write_word(int value)
 {
-    int word = value;
+    unsigned short word = value;
     gif_write_bytes(2, &word);
 }
 
@@ -221,7 +221,7 @@ insert:
     gif_output(EOFCode);
 }
 
-/* UNRESOLVED: shape */
+/* 00420518 */
 void gif_write(FILE *fp, int xsize, int ysize, byte *pal, byte *image)
 {
     in_count = 1;
