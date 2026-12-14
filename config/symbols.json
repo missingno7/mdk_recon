@@ -3349,6 +3349,16 @@
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "DDRAW.dll!DirectDrawCreate"
   },
+  "DirectDrawCreate_thunk": {
+   "kind": "func",
+   "va": "0048e3b2",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. Direct calls at 473df0 and 473f38 reach ff2534f44800, the jump via the DDRAW.dll DirectDrawCreate IAT slot 48f434.",
+   "external": "_DirectDrawCreate@12",
+   "abi_evidence": "Fresh ddraw.c OMF EXTDEF _DirectDrawCreate@12 and three-argument stdcall import thunk. Separate from IAT data."
+  },
   "DirectDrawEnumerateA": {
    "va": "0048f438",
    "kind": "func",
@@ -6275,6 +6285,14 @@
      "target": 4824152
     }
    }
+  },
+  "IID_IDirectDraw2": {
+   "kind": "data",
+   "va": "00499c68",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 primary PC code and SDK identities, reconstructed spelling",
+   "evidence": "D40 A. Field 00473f50 passes the exact DirectX IID B3A6F3E0-2B43-11CF-A2DE-00AA00B93356 (dx5sdk INCLUDE/ddraw.h) to QueryInterface at 00473f57 for the DirectDraw2 output."
   },
   "InitializeCriticalSection": {
    "va": "0048f39c",
@@ -11865,6 +11883,14 @@
    },
    "name_class": "original"
   },
+  "airstrike_available": {
+   "kind": "data",
+   "va": "00573bd8",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 B. Call 41f1fd passes confirmed strikeTarget as output, stores success at 41f203 and retests at 41f23d. Creation branch tests at 461ea2."
+  },
   "airstrike_camera": {
    "kind": "func",
    "va": "00439d70",
@@ -17124,16 +17150,16 @@
   "create_bullet": {
    "va": "00461e88",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x461efc call 0x43fa0c GenerateBonesAirstrike, 0x461f21 call 0x402fd8 SOUND_SpotEffectOne, 0x461f69 call 0x402f08 SOUND_SpotEffectDup, 0x461f89 call 0x4793c0 memset, 0x4620a3 call 0x479802 strstr. mac/pc_names high Mac +000460f8 | tr_bull PC 5/25 Mac 5/25 | bytes PC/Mac 1276/1236 | calls 10/10 | PS1 high TR_BULL.CPP 327-483 | same DB name | strings ['HEAD', 'SW_HOME', 'SW_HGREN', 'SW_LGREN'] | FP -150, 10000, 150 | called by DAMP_SniperControls | calls find_named_enemy, GenerateBonesAirstrike, hit_vec_bbox_2, partmatch, sincosd | same spacing to draw_bullet_views, partmatch / crosswalk/names high shared 'SW_HGREN', 'SW_LGREN', 'SW_SGREN', 'SW_HOME' | writes three movement callback addresses, 0xfc PC stride | calls GenerateBonesAirstrike, hit_vec_bbox_2, find_named_enemy, partmatch, SOUND_SpotEffectDup, SOUND_SpotEffectOne | called by DAMP_SniperControls | takes address of BulletMoveNormal, BulletMoveHome, BulletMoveGrenade | in DAMP_SniperControls between SOUND_StopOne and DAMP_HandleSniperLockManual at PS 80022c1c / PC 004677d7 | shared immediates 0x4b, 0x1c2",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_bull.c create_bullet_ full extent 1276",
+   "provenance": "promote / src/main/tr_bull.c",
    "aliases": [],
-   "tu": "src/main/tr_damp.c",
+   "tu": "src/main/tr_bull.c",
    "previous": {
     "va": "00461e88",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00461e88 create_bullet high | research/crosswalk/names.csv#00461e88 create_bullet high | src/main/tr_damp.c DAMP_SniperControls_ field 004677d8, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x461efc call 0x43fa0c GenerateBonesAirstrike, 0x461f21 call 0x402fd8 SOUND_SpotEffectOne, 0x461f69 call 0x402f08 SOUND_SpotEffectDup, 0x461f89 call 0x4793c0 memset, 0x4620a3 call 0x479802 strstr. mac/pc_names high Mac +000460f8 | tr_bull PC 5/25 Mac 5/25 | bytes PC/Mac 1276/1236 | calls 10/10 | PS1 high TR_BULL.CPP 327-483 | same DB name | strings ['HEAD', 'SW_HOME', 'SW_HGREN', 'SW_LGREN'] | FP -150, 10000, 150 | called by DAMP_SniperControls | calls find_named_enemy, GenerateBonesAirstrike, hit_vec_bbox_2, partmatch, sincosd | same spacing to draw_bullet_views, partmatch / crosswalk/names high shared 'SW_HGREN', 'SW_LGREN', 'SW_SGREN', 'SW_HOME' | writes three movement callback addresses, 0xfc PC stride | calls GenerateBonesAirstrike, hit_vec_bbox_2, find_named_enemy, partmatch, SOUND_SpotEffectDup, SOUND_SpotEffectOne | called by DAMP_SniperControls | takes address of BulletMoveNormal, BulletMoveHome, BulletMoveGrenade | in DAMP_SniperControls between SOUND_StopOne and DAMP_HandleSniperLockManual at PS 80022c1c / PC 004677d7 | shared immediates 0x4b, 0x1c2",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/tr_damp.c",
@@ -17141,23 +17167,38 @@
      "va": "00461e88",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/tr_damp.c DAMP_SniperControls_ field 004677d8, addend 00000000",
-     "provenance": "promote / src/main/tr_damp.c",
+     "evidence": "research/mac/pc_names.csv#00461e88 create_bullet high | research/crosswalk/names.csv#00461e88 create_bullet high | src/main/tr_damp.c DAMP_SniperControls_ field 004677d8, addend 00000000",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/tr_damp.c",
      "previous": {
       "va": "00461e88",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM create_bullet via research/crosswalk/ | shared 'SW_HGREN', 'SW_LGREN', 'SW_SGREN', 'SW_HOME' | writes three movement callback addresses, 0xfc PC stride | calls GenerateBonesAirstrike, hit_vec_bbox_2, find_named_enemy, partmatch, SOUND_SpotEffectDup, SOUND_SpotEffectOne | called by DAMP_SniperControls | takes address of BulletMoveNormal, BulletMoveHome, BulletMoveGrenade | in DAMP_SniperControls between SOUND_StopOne and DAMP_HandleSniperLockManual at PS 80022c1c / PC 004677d7 | shared immediates 0x4b, 0x1c2",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/tr_damp.c DAMP_SniperControls_ field 004677d8, addend 00000000",
+      "provenance": "promote / src/main/tr_damp.c",
+      "aliases": [],
+      "tu": "src/main/tr_damp.c",
+      "previous": {
+       "va": "00461e88",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM create_bullet via research/crosswalk/ | shared 'SW_HGREN', 'SW_LGREN', 'SW_SGREN', 'SW_HOME' | writes three movement callback addresses, 0xfc PC stride | calls GenerateBonesAirstrike, hit_vec_bbox_2, find_named_enemy, partmatch, SOUND_SpotEffectDup, SOUND_SpotEffectOne | called by DAMP_SniperControls | takes address of BulletMoveNormal, BulletMoveHome, BulletMoveGrenade | in DAMP_SniperControls between SOUND_StopOne and DAMP_HandleSniperLockManual at PS 80022c1c / PC 004677d7 | shared immediates 0x4b, 0x1c2",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "DAMP_SniperControls_",
+       "site": 4618200,
+       "target": 4595336
+      }
      },
      "witness": {
       "public": "DAMP_SniperControls_",
       "site": 4618200,
       "target": 4595336
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "DAMP_SniperControls_",
@@ -17165,11 +17206,6 @@
      "target": 4595336
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "DAMP_SniperControls_",
-    "site": 4618200,
-    "target": 4595336
    },
    "name_class": "original"
   },
@@ -22588,6 +22624,18 @@
    "tu": "src/d3d/d3d_init.c",
    "provenance": "promote / src/d3d/d3d_init.c",
    "evidence": "src/d3d/d3d_init.c enumerate_devices_ full extent 452"
+  },
+  "enumerate_draw_driver": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00473d20",
+   "scope": "src/main/ddraw.c",
+   "external": "_enumerate_draw_driver@16",
+   "abi_evidence": "Watcom stdcall OMF decoration _enumerate_draw_driver@16 in src/main/ddraw.c",
+   "status": "matched",
+   "tu": "src/main/ddraw.c",
+   "provenance": "promote / src/main/ddraw.c",
+   "evidence": "src/main/ddraw.c _enumerate_draw_driver@16 full extent 412"
   },
   "escape_key": {
    "aliases": [],
@@ -28667,27 +28715,36 @@
    "aliases": [],
    "kind": "func",
    "va": "00473ebc",
-   "status": "confirmed",
-   "tu": "src/share/window.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "DDRAW creation import, enumeration and DirectDraw2 failure diagnostics. / PC body 00473ed8 call 0x48e3c4 DirectDrawEnumerateA_thunk, 00473f38 call 0x48e3b2 DDRAW.dll!DirectDrawCreate, 00473f8e call 0x40a2d0 debug_error, 00473ff1 call 0x4793c0 memset / PC site init_window 00470140 call 0x473ebc init_direct_draw",
-   "witness": {
-    "public": "_init_window@16",
-    "site": 4653377,
-    "target": 4669116
-   },
+   "status": "matched",
+   "tu": "src/main/ddraw.c",
+   "provenance": "promote / src/main/ddraw.c",
+   "evidence": "src/main/ddraw.c init_direct_draw_ full extent 1112",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00473ebc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/share/window.c",
-    "provenance": "promote / src/share/window.c",
-    "evidence": "src/share/window.c _init_window@16 field 00470141, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "DDRAW creation import, enumeration and DirectDraw2 failure diagnostics. / PC body 00473ed8 call 0x48e3c4 DirectDrawEnumerateA_thunk, 00473f38 call 0x48e3b2 DDRAW.dll!DirectDrawCreate, 00473f8e call 0x40a2d0 debug_error, 00473ff1 call 0x4793c0 memset / PC site init_window 00470140 call 0x473ebc init_direct_draw",
     "witness": {
      "public": "_init_window@16",
      "site": 4653377,
      "target": 4669116
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00473ebc",
+     "status": "hypothesis",
+     "tu": "src/share/window.c",
+     "provenance": "promote / src/share/window.c",
+     "evidence": "src/share/window.c _init_window@16 field 00470141, addend 00000000",
+     "witness": {
+      "public": "_init_window@16",
+      "site": 4653377,
+      "target": 4669116
+     }
     }
    }
   },
@@ -31310,27 +31367,36 @@
    "aliases": [],
    "kind": "func",
    "va": "004743ac",
-   "status": "confirmed",
-   "tu": "src/main/savegame.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Body 4743ac..47444f calls surface slot +64h with 108-byte descriptor, returns offset pixel address and pitch via EAX/EDX arguments and sets 492328.",
-   "witness": {
-    "public": "captureThumbnail_",
-    "site": 4392877,
-    "target": 4670380
-   },
+   "status": "matched",
+   "tu": "src/main/ddraw.c",
+   "provenance": "promote / src/main/ddraw.c",
+   "evidence": "src/main/ddraw.c lockFrame_ full extent 164",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004743ac",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/savegame.c",
-    "provenance": "promote / src/main/savegame.c",
-    "evidence": "src/main/savegame.c captureThumbnail_ field 004307ad, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Body 4743ac..47444f calls surface slot +64h with 108-byte descriptor, returns offset pixel address and pitch via EAX/EDX arguments and sets 492328.",
     "witness": {
      "public": "captureThumbnail_",
      "site": 4392877,
      "target": 4670380
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004743ac",
+     "status": "hypothesis",
+     "tu": "src/main/savegame.c",
+     "provenance": "promote / src/main/savegame.c",
+     "evidence": "src/main/savegame.c captureThumbnail_ field 004307ad, addend 00000000",
+     "witness": {
+      "public": "captureThumbnail_",
+      "site": 4392877,
+      "target": 4670380
+     }
     }
    }
   },
@@ -31365,17 +31431,31 @@
   "locked_object": {
    "va": "00573a8c",
    "kind": "data",
-   "status": "label",
-   "evidence": "research/crosswalk/globals.csv#00573a8c damp_enemylock medium | working label proposal; guessed from godot_notes (docs/gameplay.md:310)",
-   "provenance": "label",
+   "status": "confirmed",
+   "evidence": "D40 B. Set to one at 43bc01..43bc0d beside focus assignment at 43bc06. Tests at 43b99f and 4678da converge with lockalien gate at 462040. Flag role only.",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
    "aliases": [],
    "previous": {
     "va": "00573a8c",
     "kind": "data",
     "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:310)",
-    "provenance": "research/labels",
-    "aliases": []
+    "evidence": "research/crosswalk/globals.csv#00573a8c damp_enemylock medium | working label proposal; guessed from godot_notes (docs/gameplay.md:310)",
+    "provenance": "label",
+    "aliases": [],
+    "previous": {
+     "va": "00573a8c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:310)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_enemylock",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573a8c damp_enemylock medium"
+    }
    },
    "name_class": "label",
    "name_candidate": {
@@ -44587,27 +44667,36 @@
    "aliases": [],
    "kind": "func",
    "va": "00474314",
-   "status": "confirmed",
-   "tu": "src/share/window.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Window teardown releases back, primary and palette via vtable +8 beginning 00474355. / PC site close_window 004701b6 call 0x474314 shutdown_dd",
-   "witness": {
-    "public": "close_window_",
-    "site": 4653495,
-    "target": 4670228
-   },
+   "status": "matched",
+   "tu": "src/main/ddraw.c",
+   "provenance": "promote / src/main/ddraw.c",
+   "evidence": "src/main/ddraw.c shutdown_dd_ full extent 152",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00474314",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/share/window.c",
-    "provenance": "promote / src/share/window.c",
-    "evidence": "src/share/window.c close_window_ field 004701b7, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Window teardown releases back, primary and palette via vtable +8 beginning 00474355. / PC site close_window 004701b6 call 0x474314 shutdown_dd",
     "witness": {
      "public": "close_window_",
      "site": 4653495,
      "target": 4670228
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00474314",
+     "status": "hypothesis",
+     "tu": "src/share/window.c",
+     "provenance": "promote / src/share/window.c",
+     "evidence": "src/share/window.c close_window_ field 004701b7, addend 00000000",
+     "witness": {
+      "public": "close_window_",
+      "site": 4653495,
+      "target": 4670228
+     }
     }
    }
   },
@@ -47664,6 +47753,14 @@
     }
    }
   },
+  "text_font": {
+   "kind": "data",
+   "va": "00581818",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 primary PC code and SDK identities, reconstructed spelling",
+   "evidence": "D40 A. Field 004740e9 stores the CreateFontA return handle from 004740db, Comic Sans MS at height 24. EAX survives the window flag load. Functional label for the handle slot only."
+  },
   "texture_argb1555": {
    "aliases": [],
    "kind": "data",
@@ -49996,27 +50093,36 @@
    "aliases": [],
    "kind": "func",
    "va": "00474450",
-   "status": "confirmed",
-   "tu": "src/main/savegame.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Complementary 474450..8b tests 492328, calls slot +80h on same surface 492320 then clears lock at 47447e.",
-   "witness": {
-    "public": "captureThumbnail_",
-    "site": 4393053,
-    "target": 4670544
-   },
+   "status": "matched",
+   "tu": "src/main/ddraw.c",
+   "provenance": "promote / src/main/ddraw.c",
+   "evidence": "src/main/ddraw.c unlockFrame_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00474450",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/savegame.c",
-    "provenance": "promote / src/main/savegame.c",
-    "evidence": "src/main/savegame.c captureThumbnail_ field 0043085d, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Complementary 474450..8b tests 492328, calls slot +80h on same surface 492320 then clears lock at 47447e.",
     "witness": {
      "public": "captureThumbnail_",
      "site": 4393053,
      "target": 4670544
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00474450",
+     "status": "hypothesis",
+     "tu": "src/main/savegame.c",
+     "provenance": "promote / src/main/savegame.c",
+     "evidence": "src/main/savegame.c captureThumbnail_ field 0043085d, addend 00000000",
+     "witness": {
+      "public": "captureThumbnail_",
+      "site": 4393053,
+      "target": 4670544
+     }
     }
    }
   },

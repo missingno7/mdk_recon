@@ -10671,8 +10671,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "a1f228c84f559c25dc78df2647dfff7763c33b8368e53b5c1058188ff7374e8b",
-   "preprocessed_sha256": "07b277fdf8fe90663593fe7f29b5b0d76c26fb8fc5015a7d4a20b5a4bceebe05",
+   "source_sha256": "900d928747e54d05c7419b85c464891ff8e44598b38d0c57d4f24fdc867292a2",
+   "preprocessed_sha256": "9858ed0a1acf8904a85496ad8ade767424e83117e859d1a4e298357def8cfb25",
    "functions": {
     "start_screen_display_": {
      "va": "00473d10",
@@ -10683,11 +10683,151 @@
      "va": "00473d18",
      "size": 8,
      "local": false
+    },
+    "_enumerate_draw_driver@16": {
+     "va": "00473d20",
+     "size": 412,
+     "local": true
+    },
+    "init_direct_draw_": {
+     "va": "00473ebc",
+     "size": 1112,
+     "local": false
+    },
+    "shutdown_dd_": {
+     "va": "00474314",
+     "size": 152,
+     "local": false
+    },
+    "lockFrame_": {
+     "va": "004743ac",
+     "size": 164,
+     "local": false
+    },
+    "unlockFrame_": {
+     "va": "00474450",
+     "size": 60,
+     "local": false
     }
    },
    "peers": {},
    "data_version": 1,
-   "data": {},
+   "data": {
+    "_BSS": {
+     "va": "00582a90",
+     "size": 2960,
+     "section": ".bss",
+     "sites": [
+      "00473d2b",
+      "00473d4f",
+      "00473d55",
+      "00473d69",
+      "00473d8f",
+      "00473da3",
+      "00473dd1",
+      "00473e0b",
+      "00473e1c",
+      "00473e28",
+      "00473e32",
+      "00473e40",
+      "00473e46",
+      "00473e67",
+      "00473e7c",
+      "00473e8d",
+      "00473ea2",
+      "00473ed4",
+      "00473ee4",
+      "00473ef2",
+      "00473f17",
+      "00473f1f",
+      "00473f62",
+      "00473f6c",
+      "00473f71",
+      "00473f76",
+      "0047408b",
+      "00474097",
+      "00474120",
+      "00474131",
+      "004742a4",
+      "004742a9",
+      "004743c7",
+      "004743cf",
+      "0047441a",
+      "0047442a",
+      "0047443f",
+      "00474469"
+     ]
+    },
+    "_DATA": {
+     "va": "00492310",
+     "size": 28,
+     "section": "DGROUP",
+     "sites": [
+      "00473deb",
+      "00473e2d",
+      "00473e50",
+      "00473e5d",
+      "00473f31",
+      "00473f46",
+      "00473f4b",
+      "00473f7b",
+      "00473fa9",
+      "00473fcd",
+      "00474026",
+      "00474031",
+      "00474065",
+      "004740aa",
+      "004740b0",
+      "004740b5",
+      "004740fe",
+      "0047415f",
+      "004741cf",
+      "004741d4",
+      "0047420d",
+      "00474229",
+      "00474249",
+      "0047424e",
+      "004742c2",
+      "004742d3",
+      "004742e2",
+      "0047430a",
+      "0047431d",
+      "00474327",
+      "00474330",
+      "0047434a",
+      "00474359",
+      "00474369",
+      "0047437b",
+      "0047438b",
+      "004743b9",
+      "004743e8",
+      "004743f8",
+      "0047440a",
+      "0047442f",
+      "00474458",
+      "0047446e",
+      "00474480"
+     ],
+     "sha256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8"
+    },
+    "CONST": {
+     "va": "00498e30",
+     "size": 194,
+     "section": "DGROUP",
+     "sites": [
+      "00473f8a",
+      "004740ba",
+      "0047413b",
+      "00474149",
+      "0047416a",
+      "00474180",
+      "00474197",
+      "00474266",
+      "004742ec"
+     ],
+     "sha256": "70aa9b8adcb23ee21c2d2d6ba68364ed7b44351cfe91fb5450f07945c6973afc"
+    }
+   },
    "data_map": {}
   },
   "src/share/drawobj.c": {
@@ -12196,8 +12336,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "6739983cc51e23476071973c53dc55aff0cbb9acccab2edb856410bc90e60380",
-   "preprocessed_sha256": "17f182ac341c68086f2599259f97d6b86d573e05cd1ee92542ccb98d565355fa",
+   "source_sha256": "67473a35e59c4f1e97a6630fe6c4b16a458d1cfc064ccebecd351f47e188a6cb",
+   "preprocessed_sha256": "bea2c83d13c6f1135092356d634d5471a0cda99fe2a4615c4ceca13878e2e558",
    "functions": {
     "calc_bullet_camera_": {
      "va": "004616f0",
@@ -12213,6 +12353,15 @@
      "va": "00461d80",
      "size": 244,
      "local": false
+    },
+    "create_bullet_": {
+     "va": "00461e88",
+     "size": 1276,
+     "local": false,
+     "owned_data": [
+      4595316,
+      4595336
+     ]
     },
     "partmatch_": {
      "va": "00462384",
@@ -12318,6 +12467,14 @@
       "00461a63",
       "00461a6c",
       "00461a86",
+      "0046209d",
+      "004620df",
+      "0046215c",
+      "004621ae",
+      "0046221a",
+      "00462229",
+      "0046222e",
+      "004622c1",
       "00462478",
       "00462514",
       "004625ac",
@@ -12346,14 +12503,6 @@
       "00464583"
      ],
      "excluded": [
-      "0046209d",
-      "004620df",
-      "0046215c",
-      "004621ae",
-      "0046221a",
-      "00462229",
-      "0046222e",
-      "004622c1",
       "00462763",
       "00462a51",
       "00462e9e",
@@ -61182,6 +61331,90 @@
      "reader": "0046ec98",
      "site": "0046ec9e",
      "offset": 8
+    }
+   ]
+  },
+  "00473d20": {
+   "tu": "src/main/ddraw.c",
+   "public": "_enumerate_draw_driver@16",
+   "source_sha256": "900d928747e54d05c7419b85c464891ff8e44598b38d0c57d4f24fdc867292a2",
+   "base": "00582a90",
+   "size": 2960,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00473ebc",
+     "site": "00473ee4",
+     "offset": 0
+    },
+    {
+     "reader": "004743ac",
+     "site": "0047441a",
+     "offset": 2208
+    }
+   ]
+  },
+  "00473ebc": {
+   "tu": "src/main/ddraw.c",
+   "public": "init_direct_draw_",
+   "source_sha256": "900d928747e54d05c7419b85c464891ff8e44598b38d0c57d4f24fdc867292a2",
+   "base": "00582a90",
+   "size": 2960,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00473d20",
+     "site": "00473d4f",
+     "offset": 0
+    },
+    {
+     "reader": "004743ac",
+     "site": "0047441a",
+     "offset": 2208
+    }
+   ]
+  },
+  "004743ac": {
+   "tu": "src/main/ddraw.c",
+   "public": "lockFrame_",
+   "source_sha256": "900d928747e54d05c7419b85c464891ff8e44598b38d0c57d4f24fdc867292a2",
+   "base": "00582a90",
+   "size": 2960,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00473d20",
+     "site": "00473d4f",
+     "offset": 0
+    },
+    {
+     "reader": "00473d20",
+     "site": "00473d2b",
+     "offset": 2316
+    }
+   ]
+  },
+  "00474450": {
+   "tu": "src/main/ddraw.c",
+   "public": "unlockFrame_",
+   "source_sha256": "900d928747e54d05c7419b85c464891ff8e44598b38d0c57d4f24fdc867292a2",
+   "base": "00582a90",
+   "size": 2960,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00473d20",
+     "site": "00473d4f",
+     "offset": 0
+    },
+    {
+     "reader": "004743ac",
+     "site": "0047441a",
+     "offset": 2208
     }
    ]
   },

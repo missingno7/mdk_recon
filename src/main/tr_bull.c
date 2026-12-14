@@ -20,7 +20,7 @@ extern int airstrike_available, rounds_fired;
 extern int air_strike, target_ticks;
 extern float damp_vpn, pitch_adjust;
 
-extern void *locked_object;
+extern int locked_object;
 extern int find_named_enemy(char *name);
 extern void GenerateBonesAirstrike(void);
 extern int partmatch(char *name, char *header, int idindex);
@@ -207,6 +207,7 @@ void draw_bullet_views(int pass)
 void create_bullet(void)
 {
     int i;
+    alien_data *focus;
     bullet_data *b;
     float c, s;
     if (player.bullets_loaded == 5) {
@@ -247,7 +248,8 @@ void create_bullet(void)
     player.load_time += 1.0; --player.nbullets_loaded;
     if (!player.nbullets_loaded) player.load_time=3.0;
     if (locked_object) {
-        b->lockalien=damp_loc.focus;
+        focus = damp_loc.focus;
+        b->lockalien = focus;
         if (player.bullets_loaded==1 || player.bullets_loaded==3) {
             badguy *model=b->lockalien->model;
             Point3D ray,hit;

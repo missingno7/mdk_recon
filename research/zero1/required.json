@@ -1,0 +1,31 @@
+[
+ {
+  "name": "airstrike_available",
+  "kind": "data",
+  "va": "00573bd8",
+  "status": "confirmed",
+  "expect": "absent",
+  "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+  "evidence": "D40 B. Call 41f1fd passes confirmed strikeTarget as output, stores success at 41f203 and retests at 41f23d. Creation branch tests at 461ea2."
+ },
+ {
+  "name": "locked_object",
+  "kind": "data",
+  "va": "00573a8c",
+  "status": "confirmed",
+  "expect": "label",
+  "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+  "evidence": "D40 B. Set to one at 43bc01..43bc0d beside focus assignment at 43bc06. Tests at 43b99f and 4678da converge with lockalien gate at 462040. Flag role only."
+ },
+ {
+  "name": "DirectDrawCreate_thunk",
+  "kind": "func",
+  "va": "0048e3b2",
+  "status": "confirmed",
+  "expect": "absent",
+  "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+  "evidence": "D40 A. Direct calls at 473df0 and 473f38 reach ff2534f44800, the jump via the DDRAW.dll DirectDrawCreate IAT slot 48f434.",
+  "external": "_DirectDrawCreate@12",
+  "abi_evidence": "Fresh ddraw.c OMF EXTDEF _DirectDrawCreate@12 and three-argument stdcall import thunk. Separate from IAT data."
+ }
+]

@@ -16,11 +16,11 @@ typedef struct {
 #pragma pack()
 
 extern const DrawGUID IID_IDirectDraw2;
-extern HWND main_window;
-extern int windowed_mode, use_default_driver, double_buffered;
+extern HWND game_window;
+extern int force_software, force_hel, double_buffered;
 extern int video_left, video_top;
 extern void *text_font;
-extern char video_error_message[];
+extern char diagnostic_buffer[];
 extern unsigned pack_rgb565(byte, byte, byte);
 extern unsigned pack_rgb555(byte, byte, byte);
 extern unsigned (*pack_color)(byte, byte, byte);
@@ -48,7 +48,7 @@ void start_screen_display(void)
 void stop_screen_display(void)
 {
 }
-/* UNRESOLVED: unproved relocation targets */
+
 static int WINAPI enumerate_draw_driver(DrawGUID *guid, char *description,
                                        char *name, void *context)
 {
@@ -77,12 +77,13 @@ static int WINAPI enumerate_draw_driver(DrawGUID *guid, char *description,
     ++dd_driver_count;
     return 1;
 }
-/* UNRESOLVED: same-size */
+
 int init_direct_draw(void)
 {
     SurfaceDesc desc;
     PixelFormat pixel_format;
     SurfaceCaps caps;
+    Surface **surface_out;
     DrawDriver *driver;
     int i;
     HRESULT status;
@@ -90,7 +91,7 @@ int init_direct_draw(void)
     dd_driver_count = 0;
     DirectDrawEnumerateA_thunk(enumerate_draw_driver, NULL);
     driver = draw_drivers;
-    if (use_default_driver)
+    if (force_hel)
         driver->guid = NULL;
     else if (dd_driver_count > 1) {
         for (i = 1; i < dd_driver_count; ++i)
@@ -112,29 +113,30 @@ int init_direct_draw(void)
     if (direct_draw->lpVtbl->GetCaps(direct_draw, &dd_hardware_caps, &dd_software_caps))
         debug_error("Could not get video device caps");
 
-    if (windowed_mode)
-        status = direct_draw->lpVtbl->SetCooperativeLevel(direct_draw, main_window, DDSCL_NORMAL);
+    if (force_software)
+        status = direct_draw->lpVtbl->SetCooperativeLevel(direct_draw, game_window, DDSCL_NORMAL);
     else
         status = direct_draw->lpVtbl->SetCooperativeLevel(
-            direct_draw, main_window, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_NOWINDOWCHANGES);
+            direct_draw, game_window, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_NOWINDOWCHANGES);
     if (status) {
         debug_error("SetCoop1 failed");
         return 0;
     }
-    if (!windowed_mode && direct_draw->lpVtbl->SetDisplayMode(direct_draw, 640, 480, 16)) {
+    if (!force_software && direct_draw->lpVtbl->SetDisplayMode(direct_draw, 640, 480, 16)) {
         debug_error("SetDisplayMode failed");
         return 0;
     }
     memset(&desc, 0, sizeof desc);
     desc.size = sizeof desc;
-    if (windowed_mode) {
+    surface_out = &primary_surface;
+    if (force_software) {
         double_buffered = 0;
         desc.flags = DDSD_CAPS;
         desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE;
-        status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, &primary_surface, NULL);
+        status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, surface_out, NULL);
         if (status) {
-            sprintf(video_error_message, "CreateSurface failed: %X", status);
-            debug_error(video_error_message);
+            sprintf(diagnostic_buffer, "CreateSurface failed: %X", status);
+            debug_error(diagnostic_buffer);
             return 0;
         }
     } else {
@@ -143,21 +145,21 @@ int init_direct_draw(void)
         desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE |
                                  DDSCAPS_VIDEOMEMORY | DDSCAPS_COMPLEX | DDSCAPS_FLIP;
         desc.back_buffers = 1;
-        status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, &primary_surface, NULL);
+        status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, surface_out, NULL);
         if (status) {
             double_buffered = 0;
             desc.flags = DDSD_CAPS;
             desc.back_buffers = 0;
             desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE | DDSCAPS_VIDEOMEMORY;
-            status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, &primary_surface, NULL);
+            status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, surface_out, NULL);
             if (status) {
                 desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE;
-                status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, &primary_surface, NULL);
+                status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, surface_out, NULL);
             }
         }
         if (status) {
-            sprintf(video_error_message, "CreateSurface failed: %X", status);
-            debug_error(video_error_message);
+            sprintf(diagnostic_buffer, "CreateSurface failed: %X", status);
+            debug_error(diagnostic_buffer);
             return 0;
         }
     }
@@ -175,6 +177,7 @@ int init_direct_draw(void)
         green_mask_16 = 0x3e0;
     }
 
+    surface_out = &render_target;
     if (double_buffered) {
         memset(&caps, 0, sizeof caps);
         caps.caps = DDSCAPS_BACKBUFFER | DDSCAPS_3DDEVICE;
@@ -183,25 +186,25 @@ int init_direct_draw(void)
             debug_error("GetAttached failed");
             return 0;
         }
-        render_target = back_surface;
+        *surface_out = back_surface;
     } else {
         back_surface = NULL;
-        render_target = primary_surface;
+        *surface_out = primary_surface;
     }
 
     text_font = CreateFontA(24, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 2, "Comic Sans MS");
-    if (windowed_mode)
-        status = direct_draw->lpVtbl->SetCooperativeLevel(direct_draw, main_window, DDSCL_NORMAL);
+    if (force_software)
+        status = direct_draw->lpVtbl->SetCooperativeLevel(direct_draw, game_window, DDSCL_NORMAL);
     else
         status = direct_draw->lpVtbl->SetCooperativeLevel(
-            direct_draw, main_window, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_ALLOWMODEX);
+            direct_draw, game_window, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_ALLOWMODEX);
     if (status) {
         debug_error("SetCoop1 failed");
         return 0;
     }
     return 1;
 }
-/* UNRESOLVED: unproved relocation targets */
+
 void shutdown_dd(void)
 {
     if (direct_draw && primary_surface && back_surface && double_buffered)
@@ -217,7 +220,7 @@ void shutdown_dd(void)
     if (direct_draw)
         direct_draw->lpVtbl->Release(direct_draw);
 }
-/* UNRESOLVED: unproved relocation targets */
+
 void lockFrame(unsigned short **pixels, int *pitch)
 {
     if (frame_locked) {
@@ -239,7 +242,7 @@ void lockFrame(unsigned short **pixels, int *pitch)
                                  video_top * frame_desc.pitch);
     *pitch = frame_desc.pitch;
 }
-/* UNRESOLVED: unproved relocation targets */
+
 void unlockFrame(void)
 {
     if (frame_locked) {

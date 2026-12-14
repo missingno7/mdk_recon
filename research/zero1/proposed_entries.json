@@ -1,0 +1,402 @@
+{
+ "src/main/tr_bull.c": {
+  "profile": "base",
+  "options": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi"
+   ]
+  },
+  "source_sha256": "67473a35e59c4f1e97a6630fe6c4b16a458d1cfc064ccebecd351f47e188a6cb",
+  "preprocessed_sha256": "bea2c83d13c6f1135092356d634d5471a0cda99fe2a4615c4ceca13878e2e558",
+  "functions": {
+   "calc_bullet_camera_": {
+    "va": "004616f0",
+    "size": 1128,
+    "local": false
+   },
+   "draw_bview_": {
+    "va": "00461b58",
+    "size": 116,
+    "local": false
+   },
+   "draw_bullet_views_": {
+    "va": "00461d80",
+    "size": 244,
+    "local": false
+   },
+   "create_bullet_": {
+    "va": "00461e88",
+    "size": 1276,
+    "local": false,
+    "owned_data": [
+     4595316,
+     4595336
+    ]
+   },
+   "partmatch_": {
+    "va": "00462384",
+    "size": 60,
+    "local": false
+   },
+   "setup_bullet_draw_": {
+    "va": "004623c0",
+    "size": 584,
+    "local": false
+   },
+   "draw_bullet_": {
+    "va": "00462608",
+    "size": 148,
+    "local": false
+   },
+   "reset_bullet_camera_": {
+    "va": "0046269c",
+    "size": 108,
+    "local": false
+   },
+   "BulletHitWall_": {
+    "va": "00462eb4",
+    "size": 112,
+    "local": false
+   },
+   "BulletMoveNormal_": {
+    "va": "00462f24",
+    "size": 260,
+    "local": false
+   },
+   "BulletMoveHome_": {
+    "va": "00463028",
+    "size": 332,
+    "local": false
+   },
+   "BulletMoveGrenadePath_": {
+    "va": "004634ac",
+    "size": 260,
+    "local": false
+   },
+   "mortar_path_": {
+    "va": "004635b0",
+    "size": 92,
+    "local": false
+   },
+   "BulletMoveGrenade_": {
+    "va": "0046360c",
+    "size": 704,
+    "local": false
+   },
+   "bullet_grenade_explode_": {
+    "va": "004638cc",
+    "size": 140,
+    "local": false
+   },
+   "check_part_in_area_": {
+    "va": "00463958",
+    "size": 316,
+    "local": false
+   },
+   "bullet_trace_airstrike_target_": {
+    "va": "004641ac",
+    "size": 224,
+    "local": false
+   },
+   "BULLET_TraceTarget_": {
+    "va": "0046428c",
+    "size": 488,
+    "local": false
+   },
+   "bulletIndex_": {
+    "va": "00464474",
+    "size": 60,
+    "local": false
+   },
+   "bullet_index_to_fn_": {
+    "va": "004644b0",
+    "size": 56,
+    "local": false
+   },
+   "bullet_fix_enemy_": {
+    "va": "004644e8",
+    "size": 192,
+    "local": false
+   }
+  },
+  "peers": {
+   "do_bullet_camera_": "00461bcc",
+   "BulletTurn_": "00463174",
+   "damage_area_": "00463a94"
+  },
+  "data_version": 1,
+  "data": {
+   "CONST": {
+    "va": "0049742c",
+    "size": 352,
+    "section": "DGROUP",
+    "sites": [
+     "00461723",
+     "004619d2",
+     "00461a4f",
+     "00461a63",
+     "00461a6c",
+     "00461a86",
+     "0046209d",
+     "004620df",
+     "0046215c",
+     "004621ae",
+     "0046221a",
+     "00462229",
+     "0046222e",
+     "004622c1",
+     "00462478",
+     "00462514",
+     "004625ac",
+     "00462f8e",
+     "00462fb2",
+     "0046308f",
+     "004630bc",
+     "004630ed",
+     "00463158",
+     "0046357c",
+     "00463648",
+     "0046368b",
+     "004636bd",
+     "004636cf",
+     "0046371c",
+     "00463779",
+     "004637a7",
+     "0046381f",
+     "00463908",
+     "0046397c",
+     "004639b1",
+     "00464226",
+     "00464523",
+     "00464543",
+     "00464563",
+     "00464583"
+    ],
+    "excluded": [
+     "00462763",
+     "00462a51",
+     "00462e9e",
+     "004631c4",
+     "004631d6",
+     "004631dc",
+     "004631f3",
+     "00463205",
+     "004632a6",
+     "004632bc",
+     "004632e1",
+     "004632ed",
+     "004632ff",
+     "00463305",
+     "0046331c",
+     "0046333b",
+     "0046338a",
+     "00463399",
+     "004633a2",
+     "004633b9",
+     "004633e7",
+     "0046343d",
+     "0046344c",
+     "00463455",
+     "0046346c",
+     "00463b33",
+     "00463b7f",
+     "00463e9e",
+     "00463ec6",
+     "00463fdc"
+    ],
+    "sha256": "513cb9c816de1be0bf34bc05b811431f079fe602f8fa65965ab18a8ec41b5fb6"
+   }
+  },
+  "data_map": {
+   "calc_bullet_camera_": "004616f0",
+   "draw_bview_": "00461b58",
+   "do_bullet_camera_": "00461bcc",
+   "draw_bullet_views_": "00461d80",
+   "create_bullet_": "00461e88",
+   "partmatch_": "00462384",
+   "setup_bullet_draw_": "004623c0",
+   "draw_bullet_": "00462608",
+   "reset_bullet_camera_": "0046269c",
+   "tmove_bullet_": "00462708",
+   "BulletHitWall_": "00462eb4",
+   "BulletMoveNormal_": "00462f24",
+   "BulletMoveHome_": "00463028",
+   "BulletTurn_": "00463174",
+   "BulletMoveGrenadePath_": "004634ac",
+   "mortar_path_": "004635b0",
+   "BulletMoveGrenade_": "0046360c",
+   "bullet_grenade_explode_": "004638cc",
+   "check_part_in_area_": "00463958",
+   "damage_area_": "00463a94",
+   "bullet_trace_airstrike_target_": "004641ac",
+   "BULLET_TraceTarget_": "0046428c",
+   "bulletIndex_": "00464474",
+   "bullet_index_to_fn_": "004644b0",
+   "bullet_fix_enemy_": "004644e8"
+  }
+ },
+ "src/main/ddraw.c": {
+  "profile": "base",
+  "options": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi"
+   ]
+  },
+  "source_sha256": "7aefefc679ca535ee20dbf95c40cb7db303446348c86b8e07526745c8a45730a",
+  "preprocessed_sha256": "ae52f93939fe3b1151427601f0f4178e338a065638a70a1b8e2bf8165080ee21",
+  "functions": {
+   "start_screen_display_": {
+    "va": "00473d10",
+    "size": 8,
+    "local": false
+   },
+   "stop_screen_display_": {
+    "va": "00473d18",
+    "size": 8,
+    "local": false
+   },
+   "_enumerate_draw_driver@16": {
+    "va": "00473d20",
+    "size": 412,
+    "local": true
+   },
+   "shutdown_dd_": {
+    "va": "00474314",
+    "size": 152,
+    "local": false
+   },
+   "lockFrame_": {
+    "va": "004743ac",
+    "size": 164,
+    "local": false
+   },
+   "unlockFrame_": {
+    "va": "00474450",
+    "size": 60,
+    "local": false
+   }
+  },
+  "peers": {},
+  "data_version": 1,
+  "data": {
+   "_BSS": {
+    "va": "00582a90",
+    "size": 2960,
+    "section": ".bss",
+    "sites": [
+     "00473d2b",
+     "00473d4f",
+     "00473d55",
+     "00473d69",
+     "00473d8f",
+     "00473da3",
+     "00473dd1",
+     "00473e0b",
+     "00473e1c",
+     "00473e28",
+     "00473e32",
+     "00473e40",
+     "00473e46",
+     "00473e67",
+     "00473e7c",
+     "00473e8d",
+     "00473ea2",
+     "00473ed4",
+     "00473ee4",
+     "00473ef2",
+     "00473f17",
+     "00473f1f",
+     "00473f62",
+     "00473f6c",
+     "00473f71",
+     "00473f76",
+     "0047408b",
+     "00474097",
+     "00474120",
+     "00474131",
+     "004742a4",
+     "004742a9",
+     "004743c7",
+     "004743cf",
+     "0047441a",
+     "0047442a",
+     "0047443f",
+     "00474469"
+    ]
+   },
+   "_DATA": {
+    "va": "00492310",
+    "size": 28,
+    "section": "DGROUP",
+    "sites": [
+     "00473deb",
+     "00473e2d",
+     "00473e50",
+     "00473e5d",
+     "00473f31",
+     "00473f46",
+     "00473f4b",
+     "00473f7b",
+     "00473fa9",
+     "00473fcd",
+     "00474026",
+     "00474031",
+     "00474065",
+     "004740aa",
+     "004740b0",
+     "004740b5",
+     "004740fe",
+     "0047415f",
+     "004741cf",
+     "004741d4",
+     "0047420d",
+     "00474229",
+     "00474249",
+     "0047424e",
+     "004742c2",
+     "004742d3",
+     "004742e2",
+     "0047430a",
+     "0047431d",
+     "00474327",
+     "00474330",
+     "0047434a",
+     "00474359",
+     "00474369",
+     "0047437b",
+     "0047438b",
+     "004743b9",
+     "004743e8",
+     "004743f8",
+     "0047440a",
+     "0047442f",
+     "00474458",
+     "0047446e",
+     "00474480"
+    ],
+    "sha256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8"
+   }
+  },
+  "data_map": {
+   "init_direct_draw_": "00473ebc"
+  }
+ }
+}

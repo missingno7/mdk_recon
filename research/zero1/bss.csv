@@ -1,0 +1,6 @@
+tu,base,size,errors,strict_starts,fields,publics
+src/share/cyl_coll.c,004d4e30,136,missing offset-zero PUBDEF witness,20 48 92,3,0=_sweep_state_start 4=_nodes 8=_firstcolltime 12=_allow_slide 16=_cylmag 20=_tlist 24=_endpos 36=_stopmevalue 40=_maxslidedot 44=_slid 48=_hitpln 52=_origdir 64=_hittri 68=_dir 80=_startpos 92=_vlist 96=_hitpos 108=_callback 112=_cylinder 124=_slidepos
+src/main/drawbsp.c,004d5350,176,,0 4 8 20 24 28 32 36 48 52 56 60 64 68 72,207,0=_bspexplode 4=_bspqmaxareasqd 8=_bsphitdir 20=_bsphitmovespeed 24=_quitshatter 28=_bspmaxdist2hit2 32=_bsphitlife 36=_bsphitpos 48=_bsphitarena 52=_vertlist 56=_nobjs 60=_nodelist 64=_trilist 68=_vrp 72=_objlist
+src/main/fall_3d.c,,12,no claiming _BSS record,,0,
+src/share/wininput.c,0057ffc0,64,missing offset-zero PUBDEF witness,52 60,2,0=_joy_scale 24=_joy_center 48=_joy_valid 52=_joy_axes 56=_input_window 60=_joy_buttons
+src/main/ddraw.c,00582a90,2960,no claiming _BSS record,,3,0=_draw_drivers 2208=_frame_desc 2316=_dd_driver_count 2320=_dd_hardware_caps 2636=_green_mask_16 2640=_dd_software_caps 2956=_red_mask_16

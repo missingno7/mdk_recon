@@ -1,0 +1,11 @@
+--- a/src/main/ddraw.c
++++ b/src/main/ddraw.c
+@@ -163,7 +163,7 @@
+     }
+ 
+     memset(&pixel_format, 0, sizeof pixel_format);
+-    pixel_format.size = sizeof pixel_format;
++    ((volatile PixelFormat *)&pixel_format)->size = sizeof pixel_format;
+     primary_surface->lpVtbl->GetPixelFormat(primary_surface, &pixel_format);
+     if (pixel_format.green_mask == 0x7e0) {
+         pack_color = pack_rgb565;

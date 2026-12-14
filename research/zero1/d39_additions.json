@@ -1,0 +1,44 @@
+{
+ "004743ac": {
+  "tu": "src/main/ddraw.c",
+  "public": "lockFrame_",
+  "source_sha256": "7aefefc679ca535ee20dbf95c40cb7db303446348c86b8e07526745c8a45730a",
+  "base": "00582a90",
+  "size": 2960,
+  "alignment": 4,
+  "proof": "distinct PUBDEF offsets",
+  "witnesses": [
+   {
+    "reader": "00473d20",
+    "site": "00473d4f",
+    "offset": 0
+   },
+   {
+    "reader": "00473d20",
+    "site": "00473d2b",
+    "offset": 2316
+   }
+  ]
+ },
+ "00474450": {
+  "tu": "src/main/ddraw.c",
+  "public": "unlockFrame_",
+  "source_sha256": "7aefefc679ca535ee20dbf95c40cb7db303446348c86b8e07526745c8a45730a",
+  "base": "00582a90",
+  "size": 2960,
+  "alignment": 4,
+  "proof": "distinct PUBDEF offsets",
+  "witnesses": [
+   {
+    "reader": "00473d20",
+    "site": "00473d4f",
+    "offset": 0
+   },
+   {
+    "reader": "004743ac",
+    "site": "0047441a",
+    "offset": 2208
+   }
+  ]
+ }
+}

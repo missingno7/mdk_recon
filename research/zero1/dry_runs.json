@@ -1,0 +1,1203 @@
+[
+ {
+  "tu": "src/share/cyl_coll.c",
+  "catalog": "current",
+  "at": {
+   "cyl_pt_in_tri_": "00409de0"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['cyl_pt_in_tri_'] (CONST insufficient independent claim sites or self-reference, 00409e07 seg:CONST)",
+  "rows": [
+   {
+    "name": "cyl_pt_in_tri_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00409e07 seg:CONST"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/cyl_coll.c",
+  "catalog": "amended",
+  "at": {
+   "cyl_pt_in_tri_": "00409de0"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['cyl_pt_in_tri_'] (CONST insufficient independent claim sites or self-reference, 00409e07 seg:CONST)",
+  "rows": [
+   {
+    "name": "cyl_pt_in_tri_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00409e07 seg:CONST"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/drawbsp.c",
+  "catalog": "current",
+  "at": {
+   "draw_trilist_": "0040b7f0"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['draw_trilist_'] (_DATA insufficient independent claim sites or self-reference, 0040b8dd _force_edge_color, 0040b8f8 _force_edge_color, 0040b909 _force_edge_color)",
+  "rows": [
+   {
+    "name": "draw_trilist_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040b8dd _force_edge_color",
+     "0040b8f8 _force_edge_color",
+     "0040b909 _force_edge_color"
+    ],
+    "data_errors": {
+     "_DATA": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/drawbsp.c",
+  "catalog": "current",
+  "at": {
+   "draw_bsp_node_": "0040b9fc"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['draw_bsp_node_'] (_DATA insufficient independent claim sites or self-reference, 0040ba2f _reverse_bsp_order, 0040ba71 _dampobjlist, 0040baa7 draw_trilist_, 0040bab4 _dampobjlist, 0040bb2d _dampobjlist, 0040bb63 draw_trilist_)",
+  "rows": [
+   {
+    "name": "draw_bsp_node_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040ba2f _reverse_bsp_order",
+     "0040ba71 _dampobjlist",
+     "0040baa7 draw_trilist_",
+     "0040bab4 _dampobjlist",
+     "0040bb2d _dampobjlist",
+     "0040bb63 draw_trilist_",
+     "0040bb70 _dampobjlist",
+     "0040bbfa _dampobjlist",
+     "0040bc30 draw_trilist_",
+     "0040bc3d _dampobjlist",
+     "0040bcba _dampobjlist",
+     "0040bcf0 draw_trilist_",
+     "0040bcfd _dampobjlist"
+    ],
+    "data_errors": {
+     "_DATA": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/drawbsp.c",
+  "catalog": "current",
+  "at": {
+   "draw_trilist_": "0040b7f0",
+   "draw_bsp_node_": "0040b9fc"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['draw_bsp_node_', 'draw_trilist_'] (_DATA ambiguous initialized contribution, 0040b8dd _force_edge_color, 0040b8f8 _force_edge_color, 0040b909 _force_edge_color, 0040ba2f _reverse_bsp_order, 0040ba71 _dampobjlist, 0040bab4 _dampobjlist)",
+  "rows": [
+   {
+    "name": "draw_trilist_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040b8dd _force_edge_color",
+     "0040b8f8 _force_edge_color",
+     "0040b909 _force_edge_color"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "draw_bsp_node_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040ba2f _reverse_bsp_order",
+     "0040ba71 _dampobjlist",
+     "0040bab4 _dampobjlist",
+     "0040bb2d _dampobjlist",
+     "0040bb70 _dampobjlist",
+     "0040bbfa _dampobjlist",
+     "0040bc3d _dampobjlist",
+     "0040bcba _dampobjlist",
+     "0040bcfd _dampobjlist"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/drawbsp.c",
+  "catalog": "amended",
+  "at": {
+   "draw_trilist_": "0040b7f0"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['draw_trilist_'] (_DATA ambiguous initialized contribution, 0040b8dd _force_edge_color, 0040b8f8 _force_edge_color, 0040b909 _force_edge_color)",
+  "rows": [
+   {
+    "name": "draw_trilist_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040b8dd _force_edge_color",
+     "0040b8f8 _force_edge_color",
+     "0040b909 _force_edge_color"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/drawbsp.c",
+  "catalog": "amended",
+  "at": {
+   "draw_bsp_node_": "0040b9fc"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['draw_bsp_node_'] (_DATA ambiguous initialized contribution, 0040ba71 _dampobjlist, 0040baa7 draw_trilist_, 0040bab4 _dampobjlist, 0040bb2d _dampobjlist, 0040bb63 draw_trilist_, 0040bb70 _dampobjlist)",
+  "rows": [
+   {
+    "name": "draw_bsp_node_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040ba71 _dampobjlist",
+     "0040baa7 draw_trilist_",
+     "0040bab4 _dampobjlist",
+     "0040bb2d _dampobjlist",
+     "0040bb63 draw_trilist_",
+     "0040bb70 _dampobjlist",
+     "0040bbfa _dampobjlist",
+     "0040bc30 draw_trilist_",
+     "0040bc3d _dampobjlist",
+     "0040bcba _dampobjlist",
+     "0040bcf0 draw_trilist_",
+     "0040bcfd _dampobjlist"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/drawbsp.c",
+  "catalog": "amended",
+  "at": {
+   "draw_trilist_": "0040b7f0",
+   "draw_bsp_node_": "0040b9fc"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['draw_bsp_node_', 'draw_trilist_'] (_DATA ambiguous initialized contribution, 0040b8dd _force_edge_color, 0040b8f8 _force_edge_color, 0040b909 _force_edge_color, 0040ba71 _dampobjlist, 0040bab4 _dampobjlist, 0040bb2d _dampobjlist)",
+  "rows": [
+   {
+    "name": "draw_trilist_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040b8dd _force_edge_color",
+     "0040b8f8 _force_edge_color",
+     "0040b909 _force_edge_color"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "draw_bsp_node_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0040ba71 _dampobjlist",
+     "0040bab4 _dampobjlist",
+     "0040bb2d _dampobjlist",
+     "0040bb70 _dampobjlist",
+     "0040bbfa _dampobjlist",
+     "0040bc3d _dampobjlist",
+     "0040bcba _dampobjlist",
+     "0040bcfd _dampobjlist"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/fall_3d.c",
+  "catalog": "current",
+  "at": {
+   "FALL3D_SetupRadarModel_": "00412f94"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['FALL3D_SetupRadarModel_'] (00412fb3 _radarLUT)",
+  "rows": [
+   {
+    "name": "FALL3D_SetupRadarModel_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00412fb3 _radarLUT"
+    ],
+    "data_errors": null
+   }
+  ]
+ },
+ {
+  "tu": "src/main/fall_3d.c",
+  "catalog": "amended",
+  "at": {
+   "FALL3D_SetupRadarModel_": "00412f94"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['FALL3D_SetupRadarModel_'] (00412fb3 _radarLUT)",
+  "rows": [
+   {
+    "name": "FALL3D_SetupRadarModel_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00412fb3 _radarLUT"
+    ],
+    "data_errors": null
+   }
+  ]
+ },
+ {
+  "tu": "src/main/optload.c",
+  "catalog": "current",
+  "at": {
+   "optload_finit_": "00428f9c"
+  },
+  "reviewed": {
+   "load_menu_": "00429100"
+  },
+  "result": "requested placement did not pass STRICT: ['optload_finit_'] (CONST insufficient independent claim sites or self-reference, 00428fa8 _save_names, 00428fb8 _save_names, 00428fbe _save_count, 00428fc9 _previews, 00428fd7 seg:CONST, 00428fe6 _previews)",
+  "rows": [
+   {
+    "name": "optload_finit_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00428fa8 _save_names",
+     "00428fb8 _save_names",
+     "00428fbe _save_count",
+     "00428fc9 _previews",
+     "00428fd7 seg:CONST",
+     "00428fe6 _previews",
+     "00428ff4 _save_luts",
+     "00429009 seg:CONST",
+     "0042900e _save_luts",
+     "0042901b _save_luts",
+     "00429023 _save_status",
+     "0042905c seg:CONST"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/optload.c",
+  "catalog": "amended",
+  "at": {
+   "optload_finit_": "00428f9c"
+  },
+  "reviewed": {
+   "load_menu_": "00429100"
+  },
+  "result": "requested placement did not pass STRICT: ['optload_finit_'] (CONST insufficient independent claim sites or self-reference, 00428fd7 seg:CONST, 00429009 seg:CONST, 0042905c seg:CONST)",
+  "rows": [
+   {
+    "name": "optload_finit_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00428fd7 seg:CONST",
+     "00429009 seg:CONST",
+     "0042905c seg:CONST"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/setupob.c",
+  "catalog": "current",
+  "at": {
+   "setup_all_ob_": "00430fc8"
+  },
+  "reviewed": {
+   "setup_one_ob_": "00430cf0"
+  },
+  "result": "no STRICT claims (CONST insufficient independent claim sites or self-reference, 0043105d seg:CONST)",
+  "rows": [
+   {
+    "name": "setup_all_ob_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0043105d seg:CONST"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/setupob.c",
+  "catalog": "amended",
+  "at": {
+   "setup_all_ob_": "00430fc8"
+  },
+  "reviewed": {
+   "setup_one_ob_": "00430cf0"
+  },
+  "result": "no STRICT claims (CONST insufficient independent claim sites or self-reference, 0043105d seg:CONST)",
+  "rows": [
+   {
+    "name": "setup_all_ob_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0043105d seg:CONST"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/tr_bull.c",
+  "catalog": "current",
+  "at": {
+   "create_bullet_": "00461e88"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['create_bullet_'] (independent DIFF in data-site peer, byte mismatch at +476, 00461ea2 _airstrike_available, 00462040 _locked_object)",
+  "rows": [
+   {
+    "name": "create_bullet_",
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "byte mismatch at +476"
+    ],
+    "missing": [
+     "00461ea2 _airstrike_available",
+     "00462040 _locked_object"
+    ],
+    "data_errors": null
+   }
+  ]
+ },
+ {
+  "tu": "src/main/tr_bull.c",
+  "catalog": "amended",
+  "at": {
+   "create_bullet_": "00461e88"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['create_bullet_'] (independent DIFF in data-site peer, byte mismatch at +476)",
+  "rows": [
+   {
+    "name": "create_bullet_",
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "byte mismatch at +476"
+    ],
+    "missing": [],
+    "data_errors": null
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "current",
+  "at": {
+   "init_joystick_": "0046e4b0"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['init_joystick_'] (_DATA ambiguous initialized contribution, 0046e4c0 _joy_first_poll, 0046e4d5 _joy_first_poll)",
+  "rows": [
+   {
+    "name": "init_joystick_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e4c0 _joy_first_poll",
+     "0046e4d5 _joy_first_poll"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "current",
+  "at": {
+   "joystick_available_": "0046e8e8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['joystick_available_'] (_DATA ambiguous initialized contribution, 0046e8f2 _joy_available)",
+  "rows": [
+   {
+    "name": "joystick_available_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e8f2 _joy_available"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "current",
+  "at": {
+   "sample_mouse_": "0046e908"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['sample_mouse_'] (_DATA ambiguous initialized contribution, independent DIFF in data-site peer, HIGHLOW mismatch at ['0x46e9d0', '0x46e9d3'], byte mismatch at +9, 0046e91c _di_mouse, 0046e929 _di_mouse_acquired, 0046e936 _di_mouse)",
+  "rows": [
+   {
+    "name": "sample_mouse_",
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "HIGHLOW mismatch at ['0x46e9d0', '0x46e9d3']",
+     "byte mismatch at +9"
+    ],
+    "missing": [
+     "0046e91c _di_mouse",
+     "0046e929 _di_mouse_acquired",
+     "0046e936 _di_mouse",
+     "0046e953 _di_mouse",
+     "0046e965 _di_mouse_acquired",
+     "0046e9d3 _cursor_buttons",
+     "0046e9da _cursor_dx",
+     "0046e9e1 _cursor_dy",
+     "0046e9f1 _cursor_dy",
+     "0046e9f7 _cursor_dx"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "current",
+  "at": {
+   "shutdown_direct_input_": "0046ebe8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['shutdown_direct_input_'] (_DATA ambiguous initialized contribution, 0046ebf2 _di_mouse, 0046ebfc _di_keyboard, 0046ec0b _di_keyboard, 0046ec19 _di_keyboard, 0046ec1f _direct_input, 0046ec3a _di_mouse)",
+  "rows": [
+   {
+    "name": "shutdown_direct_input_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046ebf2 _di_mouse",
+     "0046ebfc _di_keyboard",
+     "0046ec0b _di_keyboard",
+     "0046ec19 _di_keyboard",
+     "0046ec1f _direct_input",
+     "0046ec3a _di_mouse",
+     "0046ec48 _di_mouse",
+     "0046ec57 _direct_input"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "current",
+  "at": {
+   "init_joystick_": "0046e4b0",
+   "joystick_available_": "0046e8e8",
+   "shutdown_direct_input_": "0046ebe8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['init_joystick_', 'joystick_available_', 'shutdown_direct_input_'] (_DATA ambiguous initialized contribution, 0046e4c0 _joy_first_poll, 0046e4d5 _joy_first_poll, 0046e8f2 _joy_available, 0046ebf2 _di_mouse, 0046ebfc _di_keyboard, 0046ec0b _di_keyboard)",
+  "rows": [
+   {
+    "name": "init_joystick_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e4c0 _joy_first_poll",
+     "0046e4d5 _joy_first_poll"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "joystick_available_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e8f2 _joy_available"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "shutdown_direct_input_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046ebf2 _di_mouse",
+     "0046ebfc _di_keyboard",
+     "0046ec0b _di_keyboard",
+     "0046ec19 _di_keyboard",
+     "0046ec1f _direct_input",
+     "0046ec3a _di_mouse",
+     "0046ec48 _di_mouse",
+     "0046ec57 _direct_input"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "amended",
+  "at": {
+   "init_joystick_": "0046e4b0"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['init_joystick_'] (_DATA ambiguous initialized contribution, 0046e4c0 _joy_first_poll, 0046e4d5 _joy_first_poll)",
+  "rows": [
+   {
+    "name": "init_joystick_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e4c0 _joy_first_poll",
+     "0046e4d5 _joy_first_poll"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "amended",
+  "at": {
+   "joystick_available_": "0046e8e8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['joystick_available_'] (_DATA ambiguous initialized contribution, 0046e8f2 _joy_available)",
+  "rows": [
+   {
+    "name": "joystick_available_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e8f2 _joy_available"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "amended",
+  "at": {
+   "sample_mouse_": "0046e908"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['sample_mouse_'] (_DATA ambiguous initialized contribution, independent DIFF in data-site peer, HIGHLOW mismatch at ['0x46e9d0', '0x46e9d3'], byte mismatch at +9, 0046e91c _di_mouse, 0046e936 _di_mouse, 0046e953 _di_mouse)",
+  "rows": [
+   {
+    "name": "sample_mouse_",
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "HIGHLOW mismatch at ['0x46e9d0', '0x46e9d3']",
+     "byte mismatch at +9"
+    ],
+    "missing": [
+     "0046e91c _di_mouse",
+     "0046e936 _di_mouse",
+     "0046e953 _di_mouse"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "amended",
+  "at": {
+   "shutdown_direct_input_": "0046ebe8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['shutdown_direct_input_'] (_DATA ambiguous initialized contribution, 0046ebf2 _di_mouse, 0046ebfc _di_keyboard, 0046ec0b _di_keyboard, 0046ec19 _di_keyboard, 0046ec1f _direct_input, 0046ec3a _di_mouse)",
+  "rows": [
+   {
+    "name": "shutdown_direct_input_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046ebf2 _di_mouse",
+     "0046ebfc _di_keyboard",
+     "0046ec0b _di_keyboard",
+     "0046ec19 _di_keyboard",
+     "0046ec1f _direct_input",
+     "0046ec3a _di_mouse",
+     "0046ec48 _di_mouse",
+     "0046ec57 _direct_input"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/share/wininput.c",
+  "catalog": "amended",
+  "at": {
+   "init_joystick_": "0046e4b0",
+   "joystick_available_": "0046e8e8",
+   "shutdown_direct_input_": "0046ebe8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['init_joystick_', 'joystick_available_', 'shutdown_direct_input_'] (_DATA ambiguous initialized contribution, 0046e4c0 _joy_first_poll, 0046e4d5 _joy_first_poll, 0046e8f2 _joy_available, 0046ebf2 _di_mouse, 0046ebfc _di_keyboard, 0046ec0b _di_keyboard)",
+  "rows": [
+   {
+    "name": "init_joystick_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e4c0 _joy_first_poll",
+     "0046e4d5 _joy_first_poll"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "joystick_available_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046e8f2 _joy_available"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "shutdown_direct_input_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0046ebf2 _di_mouse",
+     "0046ebfc _di_keyboard",
+     "0046ec0b _di_keyboard",
+     "0046ec19 _di_keyboard",
+     "0046ec1f _direct_input",
+     "0046ec3a _di_mouse",
+     "0046ec48 _di_mouse",
+     "0046ec57 _direct_input"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "current",
+  "at": {
+   "_enumerate_draw_driver@16": "00473d20"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "shutdown_dd_": "00474314",
+   "lockFrame_": "004743ac",
+   "unlockFrame_": "00474450"
+  },
+  "result": "requested placement did not pass STRICT: ['_enumerate_draw_driver@16'] (_DATA ambiguous initialized contribution, 00473deb _direct_draw, 00473df1 _DirectDrawCreate@12, 00473e2d _direct_draw, 00473e50 _direct_draw, 00473e5d _direct_draw)",
+  "rows": [
+   {
+    "name": "_enumerate_draw_driver@16",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00473deb _direct_draw",
+     "00473df1 _DirectDrawCreate@12",
+     "00473e2d _direct_draw",
+     "00473e50 _direct_draw",
+     "00473e5d _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "current",
+  "at": {
+   "shutdown_dd_": "00474314"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "_enumerate_draw_driver@16": "00473d20",
+   "lockFrame_": "004743ac",
+   "unlockFrame_": "00474450"
+  },
+  "result": "requested placement did not pass STRICT: ['shutdown_dd_'] (_DATA ambiguous initialized contribution, 0047431d _direct_draw, 00474327 _primary_surface, 00474330 _back_surface, 0047434a _back_surface, 00474359 _primary_surface, 00474369 _direct_draw_palette)",
+  "rows": [
+   {
+    "name": "shutdown_dd_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0047431d _direct_draw",
+     "00474327 _primary_surface",
+     "00474330 _back_surface",
+     "0047434a _back_surface",
+     "00474359 _primary_surface",
+     "00474369 _direct_draw_palette",
+     "0047437b _direct_draw2",
+     "0047438b _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "current",
+  "at": {
+   "lockFrame_": "004743ac"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "_enumerate_draw_driver@16": "00473d20",
+   "shutdown_dd_": "00474314",
+   "unlockFrame_": "00474450"
+  },
+  "result": "requested placement did not pass STRICT: ['lockFrame_'] (_DATA ambiguous initialized contribution, 004743b9 _frame_locked, 004743e8 _frame_locked, 004743f8 _primary_surface, 0047440a _primary_surface, 0047442f _render_target)",
+  "rows": [
+   {
+    "name": "lockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "004743b9 _frame_locked",
+     "004743e8 _frame_locked",
+     "004743f8 _primary_surface",
+     "0047440a _primary_surface",
+     "0047442f _render_target"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "current",
+  "at": {
+   "unlockFrame_": "00474450"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "_enumerate_draw_driver@16": "00473d20",
+   "shutdown_dd_": "00474314",
+   "lockFrame_": "004743ac"
+  },
+  "result": "requested placement did not pass STRICT: ['unlockFrame_'] (_DATA ambiguous initialized contribution, 00474458 _frame_locked, 0047446e _render_target, 00474480 _frame_locked)",
+  "rows": [
+   {
+    "name": "unlockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00474458 _frame_locked",
+     "0047446e _render_target",
+     "00474480 _frame_locked"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "current",
+  "at": {
+   "_enumerate_draw_driver@16": "00473d20",
+   "shutdown_dd_": "00474314",
+   "lockFrame_": "004743ac",
+   "unlockFrame_": "00474450"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc"
+  },
+  "result": "requested placement did not pass STRICT: ['_enumerate_draw_driver@16', 'lockFrame_', 'shutdown_dd_', 'unlockFrame_'] (_DATA ambiguous initialized contribution, 00473deb _direct_draw, 00473df1 _DirectDrawCreate@12, 00473e2d _direct_draw, 00473e50 _direct_draw, 00473e5d _direct_draw, 0047431d _direct_draw)",
+  "rows": [
+   {
+    "name": "_enumerate_draw_driver@16",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00473deb _direct_draw",
+     "00473df1 _DirectDrawCreate@12",
+     "00473e2d _direct_draw",
+     "00473e50 _direct_draw",
+     "00473e5d _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "shutdown_dd_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0047431d _direct_draw",
+     "00474327 _primary_surface",
+     "00474330 _back_surface",
+     "0047434a _back_surface",
+     "00474359 _primary_surface",
+     "00474369 _direct_draw_palette",
+     "0047437b _direct_draw2",
+     "0047438b _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "lockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "004743b9 _frame_locked",
+     "004743e8 _frame_locked",
+     "004743f8 _primary_surface",
+     "0047440a _primary_surface",
+     "0047442f _render_target"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "unlockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00474458 _frame_locked",
+     "0047446e _render_target",
+     "00474480 _frame_locked"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "amended",
+  "at": {
+   "_enumerate_draw_driver@16": "00473d20"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "shutdown_dd_": "00474314",
+   "lockFrame_": "004743ac",
+   "unlockFrame_": "00474450"
+  },
+  "result": "requested placement did not pass STRICT: ['_enumerate_draw_driver@16'] (_DATA ambiguous initialized contribution, 00473deb _direct_draw, 00473e2d _direct_draw, 00473e50 _direct_draw, 00473e5d _direct_draw)",
+  "rows": [
+   {
+    "name": "_enumerate_draw_driver@16",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00473deb _direct_draw",
+     "00473e2d _direct_draw",
+     "00473e50 _direct_draw",
+     "00473e5d _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "amended",
+  "at": {
+   "shutdown_dd_": "00474314"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "_enumerate_draw_driver@16": "00473d20",
+   "lockFrame_": "004743ac",
+   "unlockFrame_": "00474450"
+  },
+  "result": "requested placement did not pass STRICT: ['shutdown_dd_'] (_DATA ambiguous initialized contribution, 0047431d _direct_draw, 00474327 _primary_surface, 00474330 _back_surface, 0047434a _back_surface, 00474359 _primary_surface, 00474369 _direct_draw_palette)",
+  "rows": [
+   {
+    "name": "shutdown_dd_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0047431d _direct_draw",
+     "00474327 _primary_surface",
+     "00474330 _back_surface",
+     "0047434a _back_surface",
+     "00474359 _primary_surface",
+     "00474369 _direct_draw_palette",
+     "0047437b _direct_draw2",
+     "0047438b _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "amended",
+  "at": {
+   "lockFrame_": "004743ac"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "_enumerate_draw_driver@16": "00473d20",
+   "shutdown_dd_": "00474314",
+   "unlockFrame_": "00474450"
+  },
+  "result": "requested placement did not pass STRICT: ['lockFrame_'] (_DATA ambiguous initialized contribution, 004743b9 _frame_locked, 004743e8 _frame_locked, 004743f8 _primary_surface, 0047440a _primary_surface, 0047442f _render_target)",
+  "rows": [
+   {
+    "name": "lockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "004743b9 _frame_locked",
+     "004743e8 _frame_locked",
+     "004743f8 _primary_surface",
+     "0047440a _primary_surface",
+     "0047442f _render_target"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "amended",
+  "at": {
+   "unlockFrame_": "00474450"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc",
+   "_enumerate_draw_driver@16": "00473d20",
+   "shutdown_dd_": "00474314",
+   "lockFrame_": "004743ac"
+  },
+  "result": "requested placement did not pass STRICT: ['unlockFrame_'] (_DATA ambiguous initialized contribution, 00474458 _frame_locked, 0047446e _render_target, 00474480 _frame_locked)",
+  "rows": [
+   {
+    "name": "unlockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00474458 _frame_locked",
+     "0047446e _render_target",
+     "00474480 _frame_locked"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/main/ddraw.c",
+  "catalog": "amended",
+  "at": {
+   "_enumerate_draw_driver@16": "00473d20",
+   "shutdown_dd_": "00474314",
+   "lockFrame_": "004743ac",
+   "unlockFrame_": "00474450"
+  },
+  "reviewed": {
+   "init_direct_draw_": "00473ebc"
+  },
+  "result": "requested placement did not pass STRICT: ['_enumerate_draw_driver@16', 'lockFrame_', 'shutdown_dd_', 'unlockFrame_'] (_DATA ambiguous initialized contribution, 00473deb _direct_draw, 00473e2d _direct_draw, 00473e50 _direct_draw, 00473e5d _direct_draw, 0047431d _direct_draw, 00474327 _primary_surface)",
+  "rows": [
+   {
+    "name": "_enumerate_draw_driver@16",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00473deb _direct_draw",
+     "00473e2d _direct_draw",
+     "00473e50 _direct_draw",
+     "00473e5d _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "shutdown_dd_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "0047431d _direct_draw",
+     "00474327 _primary_surface",
+     "00474330 _back_surface",
+     "0047434a _back_surface",
+     "00474359 _primary_surface",
+     "00474369 _direct_draw_palette",
+     "0047437b _direct_draw2",
+     "0047438b _direct_draw"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "lockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "004743b9 _frame_locked",
+     "004743e8 _frame_locked",
+     "004743f8 _primary_surface",
+     "0047440a _primary_surface",
+     "0047442f _render_target"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   },
+   {
+    "name": "unlockFrame_",
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "missing": [
+     "00474458 _frame_locked",
+     "0047446e _render_target",
+     "00474480 _frame_locked"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    }
+   }
+  ]
+ },
+ {
+  "tu": "src/d3d/optd3d.c",
+  "catalog": "current",
+  "at": {
+   "open_d3d_": "00475fe8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['open_d3d_'] (unowned CODE prefix)",
+  "rows": [
+   {
+    "name": "open_d3d_",
+    "status": "DIFF",
+    "problems": [
+     "unowned CODE prefix"
+    ],
+    "missing": [],
+    "data_errors": null
+   }
+  ]
+ },
+ {
+  "tu": "src/d3d/optd3d.c",
+  "catalog": "amended",
+  "at": {
+   "open_d3d_": "00475fe8"
+  },
+  "reviewed": {},
+  "result": "requested placement did not pass STRICT: ['open_d3d_'] (unowned CODE prefix)",
+  "rows": [
+   {
+    "name": "open_d3d_",
+    "status": "DIFF",
+    "problems": [
+     "unowned CODE prefix"
+    ],
+    "missing": [],
+    "data_errors": null
+   }
+  ]
+ }
+]

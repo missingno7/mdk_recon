@@ -1,0 +1,111 @@
+{
+ "optd3d": {
+  "start": "00475fd0",
+  "end": "00475fe8",
+  "sha256": "f27c7252f0ab9b422b559029d4c91ce0d15726862b7468bdad9b54b4c2c943d5",
+  "code_hits": [
+   "00475fd0"
+  ],
+  "inbound": {
+   "00476b0e": "00475fd0",
+   "00476b19": "00475fdc"
+  },
+  "spans": [
+   {
+    "va": "00475fc1",
+    "end": "00475fda",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   },
+   {
+    "va": "00475fda",
+    "end": "00475fe8",
+    "kind": "unknown",
+    "evidence": "no supported entry"
+   }
+  ],
+  "reader": "render_d3d_test_",
+  "reader_size": 1260,
+  "fixups": [
+   {
+    "site": "00476b0e",
+    "target": "seg:_TEXT",
+    "addend": 0,
+    "disp": 0,
+    "method": [
+     4,
+     1
+    ]
+   },
+   {
+    "site": "00476b19",
+    "target": "seg:_TEXT",
+    "addend": 12,
+    "disp": 0,
+    "method": [
+     4,
+     1
+    ]
+   }
+  ],
+  "triples": [
+   [
+    0.0,
+    0.0,
+    80.0
+   ],
+   [
+    160.0,
+    160.0,
+    210.0
+   ]
+  ]
+ },
+ "fall_3d": {
+  "start": "0040fec0",
+  "end": "0040ff78",
+  "sha256": "77579f6bb7f02e33f5fa5e448e80e75cc7a1f381aff4bc24763f72a21369b41f",
+  "code_hits": [
+   "0040fec0"
+  ],
+  "inbound": {
+   "00412fb3": "0040fec0"
+  },
+  "spans": [
+   {
+    "va": "0040febc",
+    "end": "0040fec1",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   },
+   {
+    "va": "0040fec1",
+    "end": "0040ff78",
+    "kind": "unknown",
+    "evidence": "no supported entry"
+   }
+  ],
+  "reader": "FALL3D_SetupRadarModel_",
+  "reader_size": 280,
+  "fixups": [
+   {
+    "site": "00412fb3",
+    "target": "_radarLUT",
+    "addend": 0,
+    "disp": 0,
+    "method": [
+     6,
+     148
+    ]
+   }
+  ],
+  "vertices": 25,
+  "bands": {
+   "0": 6,
+   "1": 12,
+   "2": 12,
+   "3": 12,
+   "4": 4
+  }
+ }
+}

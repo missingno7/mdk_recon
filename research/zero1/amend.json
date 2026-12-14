@@ -1,0 +1,139 @@
+[
+  {
+    "name": "save_count",
+    "kind": "data",
+    "va": "00491358",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Search loop 428d4e/428d5b increments count between 428d43 and 428d5f. Loaded into EDI at 428e36 and passed as count to qsort at 428e53."
+  },
+  {
+    "name": "save_names",
+    "kind": "data",
+    "va": "0049135c",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Allocation stored at 428db0. Base at 428e4d of qsort at 428e53 with nine-byte elements and comparator 428cf0. Character access at 429228."
+  },
+  {
+    "name": "save_status",
+    "kind": "data",
+    "va": "00491360",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 B. Preview call 429559 result stored at 42955f, tested and reloaded at 42957c. Clear at 429023 on teardown."
+  },
+  {
+    "name": "save_luts",
+    "kind": "data",
+    "va": "00491364",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. 0x1500 allocation at 428e15..428e2b before palette read at 428e2f. Load at 428ff4 precedes palette restoration at 429003 and free at 429014."
+  },
+  {
+    "name": "previews",
+    "kind": "data",
+    "va": "0049136c",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Six pointer slots initialized around 428e60 with palette stride 0x300. Indexed use at 4296a7. Teardown at 428fc9/428fe6 advances by four through 0x18 bytes."
+  },
+  {
+    "name": "airstrike_available",
+    "kind": "data",
+    "va": "00573bd8",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 B. Call 41f1fd passes confirmed strikeTarget as output, stores success at 41f203 and retests at 41f23d. Creation branch tests at 461ea2."
+  },
+  {
+    "name": "locked_object",
+    "kind": "data",
+    "va": "00573a8c",
+    "status": "confirmed",
+    "expect": "label",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 B. Set to one at 43bc01..43bc0d beside focus assignment at 43bc06. Tests at 43b99f and 4678da converge with lockalien gate at 462040. Flag role only."
+  },
+  {
+    "name": "di_mouse_acquired",
+    "kind": "data",
+    "va": "004922b8",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. window.c _DATA+12. Acquire at 46eb47 followed by set at 46eb54. Reset 46ea8f and window guards 46fd93/46fe0c."
+  },
+  {
+    "name": "cursor_buttons",
+    "kind": "data",
+    "va": "00581800",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 B. Window button state from wParam at 46fdea and 46fe64. Real mouse sample field is 46e9d0."
+  },
+  {
+    "name": "cursor_dx",
+    "kind": "data",
+    "va": "00581804",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Window movement subtracts 320 at 46fe22 and accumulates at 46fe30. Read at 46e9da then cleared at 46e9f7."
+  },
+  {
+    "name": "cursor_dy",
+    "kind": "data",
+    "va": "00581808",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Window movement subtracts 200 at 46fe44 and accumulates at 46fe57. Read at 46e9e1 then cleared at 46e9f1."
+  },
+  {
+    "name": "di_mouse",
+    "kind": "data",
+    "va": "00492280",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. CreateDevice output 46ea3c for system mouse GUID at 499c38, call 46ea4d. Sixteen-byte state read 46e936..46e93f. Release 46ec3a/46ec48 and window guard 46fd8a."
+  },
+  {
+    "name": "force_edge_color",
+    "kind": "data",
+    "va": "00490c68",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Triangle edge color for three line draws at 40b8dd, 40b8f8 and 40b909. Toggle pair at 467da9/467dba."
+  },
+  {
+    "name": "reverse_bsp_order",
+    "kind": "data",
+    "va": "00490c80",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Field 40ba2f switches at 40ba38 between opposite plane comparisons at 40ba46 and 40bbcf. Opposite recursive child order on the same side of the plane distinguishes this traversal flag."
+  },
+  {
+    "name": "DirectDrawCreate_thunk",
+    "kind": "func",
+    "va": "0048e3b2",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Direct calls at 473df0 and 473f38 reach ff2534f44800, the jump via the DDRAW.dll DirectDrawCreate IAT slot 48f434.",
+    "external": "_DirectDrawCreate@12",
+    "abi_evidence": "Fresh ddraw.c OMF EXTDEF _DirectDrawCreate@12 and three-argument stdcall import thunk. Separate from IAT data."
+  }
+]
