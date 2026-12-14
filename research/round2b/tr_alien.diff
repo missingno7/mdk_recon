@@ -1,0 +1,45 @@
+--- a/src/main/tr_alien.c
++++ b/src/main/tr_alien.c
+@@ -122,11 +122,12 @@
+         alien->frameno = 0;
+     }
+ }
+-/* UNRESOLVED: stack-slots */ void animate_alien(alien_data *alien)
++void animate_alien(alien_data *alien)
+ {
+     AlienAnim *anim;
+     badguy *model;
+-    int advance;
++    int advance, last_frame;
++    float sound_frame;
+ 
+     if (alien->atype == 0xffff) {
+         animate_blit_alien(alien);
+@@ -158,8 +159,8 @@
+         return;
+ 
+     if (alien->soundno && *alien->soundno != 0
+-        && alien->frameno < (float)alien->soundfr
+-        && anim->speed * alien->framespd * g_frame_dt + alien->frameno >= (float)alien->soundfr) {
++        && alien->frameno < (sound_frame = (float)alien->soundfr)
++        && anim->speed * alien->framespd * g_frame_dt + alien->frameno >= sound_frame) {
+         ssam *sample = SOUND_Lookup(alien->soundno);
+         SOUND_Start3DDup(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
+         alien->soundno = 0;
+@@ -170,13 +171,14 @@
+         alien->frameno = alien->animpause;
+     }
+ 
+-    if (alien->frameno >= (float)(anim->nframes - 1)) {
++    last_frame = anim->nframes - 1;
++    if (alien->frameno >= (float)last_frame) {
+         if (alien->flags & 8) {
+             advance = (int)(alien->frameno - alien->iframeno);
+             if (alien->frameno >= (float)anim->nframes)
+                 alien->frameno -= (float)anim->nframes;
+         } else {
+-            alien->frameno = anim->nframes - 1;
++            alien->frameno = last_frame;
+             advance = (int)(alien->frameno - alien->iframeno);
+         }
+     } else {

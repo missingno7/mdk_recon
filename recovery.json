@@ -901,8 +901,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
-   "preprocessed_sha256": "eafb930a8869e130184a3af663fa259a29a8ae5047108df673a90f9620261f08",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
+   "preprocessed_sha256": "32d5d136f300e0112dd663210c21b984ea6b18aa7f6faebdc0c4fd11ee11e2c8",
    "functions": {
     "CHUNK_FindBitmap_": {
      "va": "00404b30",
@@ -988,6 +988,11 @@
      "size": 348,
      "local": false
     },
+    "CHUNK_ProcessBubble_": {
+     "va": "00406590",
+     "size": 552,
+     "local": false
+    },
     "CHUNK_CreateWound_": {
      "va": "004067b8",
      "size": 340,
@@ -1030,8 +1035,8 @@
     }
    },
    "peers": {
-    "CHUNK_ProcessBubble_": "00406590",
-    "CHUNK_RunStreamerStart_": "00407774"
+    "CHUNK_RunStreamerStart_": "00407774",
+    "CHUNK_CheckMoveAndChangeArenas_": "00407e2c"
    },
    "data_version": 1,
    "data": {
@@ -1112,6 +1117,12 @@
       "00406484",
       "0040648f",
       "0040649d",
+      "0040674b",
+      "00406756",
+      "0040675c",
+      "00406767",
+      "0040677f",
+      "00406791",
       "004067ec",
       "004067f1",
       "004067fc",
@@ -1137,13 +1148,7 @@
       "00404fe5",
       "00404feb",
       "00404ffe",
-      "00405007",
-      "0040674b",
-      "00406756",
-      "0040675c",
-      "00406767",
-      "0040677f",
-      "00406791"
+      "00405007"
      ]
     },
     "CONST": {
@@ -1205,6 +1210,10 @@
       "00405d39",
       "004064b9",
       "004064da",
+      "00406682",
+      "004066a4",
+      "004066cc",
+      "004066ea",
       "004069f6",
       "00406a12",
       "00406a2e",
@@ -1217,10 +1226,6 @@
       "0040636c",
       "004063ac",
       "004063b8",
-      "00406682",
-      "004066a4",
-      "004066cc",
-      "004066ea",
       "00407080",
       "0040720b",
       "00407214",
@@ -12591,13 +12596,18 @@
      "-fpi"
     ]
    },
-   "source_sha256": "c8126605cfc25ce295181f7820936e1ed936fa64623ec383e1ac0da9c114d6e5",
-   "preprocessed_sha256": "8cc191b6a5fba8e924c89e85959e3600ccad47dd2c17627136b2fb70a093c2ac",
+   "source_sha256": "11326b4d7cef0f0dc338c8eaa3913d1c8118a0426ed072e9b0000e1041b8f353",
+   "preprocessed_sha256": "b80945740a6994c1dc1e226502421836588f6e0016c57abbd5d1cb6ea9a11eb5",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
      "size": 188,
      "local": true
+    },
+    "animate_alien_": {
+     "va": "0043a89c",
+     "size": 724,
+     "local": false
     },
     "draw_alien_": {
      "va": "0043b104",
@@ -59415,7 +59425,7 @@
   "00404b70": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_Init_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59436,7 +59446,7 @@
   "0040501c": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_UnInit_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59457,7 +59467,7 @@
   "00405138": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_GetNewChunk_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59478,7 +59488,7 @@
   "00405250": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_ReleaseChunk_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59499,7 +59509,7 @@
   "00406070": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateSmoke_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59520,7 +59530,28 @@
   "00406434": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateBubble_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
+   "base": "004d3a50",
+   "size": 5046,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ebd",
+     "offset": 3328
+    }
+   ]
+  },
+  "00406590": {
+   "tu": "src/main/chunks.c",
+   "public": "CHUNK_ProcessBubble_",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59541,7 +59572,7 @@
   "004067b8": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateWound_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59562,7 +59593,7 @@
   "00406b3c": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateSlime_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59583,7 +59614,7 @@
   "00406ccc": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_DestroyDebris_",
-   "source_sha256": "da52d7d3fecb8a9427de4ece353ece326861552223778ba746d4aadbf6574e65",
+   "source_sha256": "8a49a010eebaccc300ea4287c3375462c1176958ad5cca00fc420c53a65f9fc1",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,

@@ -797,10 +797,10 @@ chunk *CHUNK_CreateBubble(Point3D *pos, arena_struct *arena)
     return me;
 }
 
-/* UNRESOLVED */
+
 int CHUNK_ProcessBubble(chunk *me)
 {
-    Point3D end, inter, start;
+    Point3D end, start, inter;
     if (!BLIT(me)->state) {
         me->spd[2] += g_frame_dt * 0.5;
         me->spd[0] += (rand()-16384) * 0.0001 * g_frame_dt;
@@ -808,7 +808,7 @@ int CHUNK_ProcessBubble(chunk *me)
         BLIT(me)->size += g_frame_dt * 4;
     }
     if (me->spd[0] != 0.0 || me->spd[1] != 0.0 || me->spd[2] != 0.0) {
-        end.x = me->spd[0] * (double)g_frame_dt_ticks + (start.x = me->mat[3]);
+        end.x = (double)(me->spd[0] * g_frame_dt_ticks) + (start.x = me->mat[3]);
         end.y = me->spd[1] * (double)g_frame_dt_ticks + (start.y = me->mat[7]);
         end.z = me->spd[2] * (double)g_frame_dt_ticks + (start.z = me->mat[11]);
         if (CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter)) {
