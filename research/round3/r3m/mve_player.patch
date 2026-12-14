@@ -1,0 +1,189 @@
+--- a/src/movie/mve_player.c
++++ b/src/movie/mve_player.c
+@@ -1,5 +1,8 @@
+ #include "mve_internal.h"
+ #include "mve_player.h"
++
++extern int movie_current_mode;
++extern MovieControl movie_control;
+ 
+ enum MovieResult {
+     MOVIE_END = -1,
+@@ -14,6 +17,7 @@
+     MOVIE_UNPREPARED = -10,
+     MOVIE_DIRECTDRAW = -11
+ };
++#define MOVIE_SURFACE_LOST (-12)
+ 
+ int __cdecl movie_set_graphics_mode(short mode)
+ {
+@@ -202,7 +206,7 @@
+         for (;;) {
+             MovieOpcode op = *(const MovieOpcode *)(data + size);
+             const unsigned short *words;
+-            unsigned field, count, first;
++            unsigned field, width;
+             short mode;
+ 
+             data += size + sizeof(op);
+@@ -210,7 +214,8 @@
+             words = (const unsigned short *)data;
+             switch (op.kind) {
+             case MVE_END_STREAM:
+-                return MOVIE_END;
++                result = MOVIE_END;
++                goto done;
+             case MVE_END_CHUNK:
+                 size = 0;
+                 data = movie_next_chunk();
+@@ -222,7 +227,9 @@
+                 }
+                 break;
+             case MVE_INIT_AUDIO:
+-                if (!movie_configure_audio(words[0], op.version ? *(const unsigned *)(data + 6) : words[3],
++                if (!movie_configure_audio(words[0],
++                        op.version ? *(const unsigned *)(data + 6) :
++                            *(const unsigned *)(data + 6) & 0xffff,
+                         words[1] & 1, words[2], (words[1] & 2) >> 1,
+                         op.version >= 1 ? (words[1] & 4) >> 2 : 0)) {
+                     result = MOVIE_AUDIO;
+@@ -238,12 +245,15 @@
+                     result = MOVIE_VIDEO;
+                     goto playback_error;
+                 }
+-                count = (movie_width_bytes * 4 / movie_display_mode) & ~15U;
++                width = (movie_width_bytes * 4 / movie_display_mode) & ~15U;
+                 if (movie_high_color)
+-                    count >>= 1;
+-                if ((movie_dst_x > 0 ? movie_dst_x : 0) + count > movie_screen_width ||
+-                    (movie_dst_y > 0 ? movie_dst_y : 0) + movie_height > movie_screen_height ||
+-                    (movie_high_color && movie_bank_switch == 0)) {
++                    width >>= 1;
++                if ((movie_dst_x > 0 ? movie_dst_x : 0) + width > movie_screen_width ||
++                    (movie_dst_y > 0 ? movie_dst_y : 0) + movie_height > movie_screen_height) {
++                    result = MOVIE_RESOLUTION;
++                    goto playback_error;
++                }
++                if (movie_high_color && movie_bank_switch == 0) {
+                     result = MOVIE_RESOLUTION;
+                     goto playback_error;
+                 }
+@@ -251,8 +261,10 @@
+             case MVE_VIDEO_UNMAPPED:
+                 if (words[6] & 1)
+                     movie_swap_surfaces();
+-                if (!movie_lock_surfaces())
+-                    goto surface_lost;
++                if (!movie_lock_surfaces()) {
++                    result = MOVIE_SURFACE_LOST;
++                    goto playback_error;
++                }
+                 movie_decode_unmapped(data + 14, words[2], words[3], words[4], words[5]);
+                 movie_unlock_surfaces();
+                 break;
+@@ -261,22 +273,20 @@
+                 field = 0;
+                 if (op.version >= 1)
+                     field = words[2];
+-                first = words[0];
+-                count = words[1];
+-                if (count && skipMap == 0 && movie_bank_switch == 0)
+-                    movie_apply_gradient(first, count);
++                if (words[1] && skipMap == 0 && movie_bank_switch == 0)
++                    movie_apply_gradient(words[0], words[1]);
+                 else
+-                    movie_apply_palette(first, count);
++                    movie_apply_palette(words[0], words[1]);
+                 if (skipMap != 0) {
+                     movie_present_noop(movie_dst_x, movie_dst_y, skipMap);
+-                } else if (movie_drop_frame && !count) {
++                } else if (movie_drop_frame && !words[1]) {
+                     movie_previous_frame_dropped = 1;
+                     ++movie_frames_dropped;
+                 } else {
+                     movie_present(movie_dst_x, movie_dst_y, field);
+                 }
+-                if (count && skipMap == 0 && movie_bank_switch == 0)
+-                    movie_apply_palette(first, count);
++                if (words[1] && skipMap == 0 && movie_bank_switch == 0)
++                    movie_apply_palette(words[0], words[1]);
+                 movie_chunk_data = (byte *)data;
+                 movie_chunk_offset = size;
+                 return 0;
+@@ -316,8 +326,10 @@
+             case MVE_VIDEO_WITH_SKIP_MAP:
+                 if (words[6] & 1)
+                     movie_swap_surfaces();
+-                if (!movie_lock_surfaces())
+-                    goto surface_lost;
++                if (!movie_lock_surfaces()) {
++                    result = MOVIE_SURFACE_LOST;
++                    goto playback_error;
++                }
+                 movie_decode_with_skip_map(skipMap, decodeMap, data + 14, words[2], words[3], words[4], words[5]);
+                 movie_unlock_surfaces();
+                 break;
+@@ -333,23 +345,31 @@
+                         result = MOVIE_FORMAT;
+                         goto playback_error;
+                     }
+-                    if (!movie_lock_surfaces())
+-                        goto surface_lost;
++                    if (!movie_lock_surfaces()) {
++                        result = MOVIE_SURFACE_LOST;
++                        goto playback_error;
++                    }
+                     movie_decode_packed_hicolor(decodeMap, data + 14, words[2], words[3], words[4], words[5]);
+                     movie_unlock_surfaces();
+                 } else if ((movie_video_flags & 3) == 1) {
+-                    if (!movie_lock_surfaces())
+-                        goto surface_lost;
++                    if (!movie_lock_surfaces()) {
++                        result = MOVIE_SURFACE_LOST;
++                        goto playback_error;
++                    }
+                     movie_decode_packed_scaled(decodeMap, data + 14, words[2], words[3], words[4], words[5]);
+                     movie_unlock_surfaces();
+                 } else if ((movie_video_flags & 3) == 2) {
+-                    if (!movie_lock_surfaces())
+-                        goto surface_lost;
++                    if (!movie_lock_surfaces()) {
++                        result = MOVIE_SURFACE_LOST;
++                        goto playback_error;
++                    }
+                     movie_decode_packed_scaled(decodeMap, data + 14, words[2], words[3], words[4], words[5]);
+                     movie_unlock_surfaces();
+                 } else {
+-                    if (!movie_lock_surfaces())
+-                        goto surface_lost;
++                    if (!movie_lock_surfaces()) {
++                        result = MOVIE_SURFACE_LOST;
++                        goto playback_error;
++                    }
+                     movie_decode_packed(decodeMap, data + 14, words[2], words[3], words[4], words[5]);
+                     movie_unlock_surfaces();
+                 }
+@@ -361,11 +381,8 @@
+ 
+ playback_error:
+     movie_finish_playback();
++done:
+     return result;
+-
+-surface_lost:
+-    result = -12;
+-    goto playback_error;
+ }
+ 
+ int __cdecl movie_configure_timer(unsigned rate, unsigned subdivision)
+--- a/src/movie/mve_player.h
++++ b/src/movie/mve_player.h
+@@ -152,8 +152,6 @@
+ 
+ enum { MOVIE_AUDIO_QUEUE_LENGTH = 60 };
+ 
+-extern int movie_current_mode;
+-extern MovieControl movie_control;
+ extern int movie_prepared, movie_held, movie_decoder_unprotected;
+ extern int movie_dst_x, movie_dst_y;
+ extern unsigned movie_track_mask;

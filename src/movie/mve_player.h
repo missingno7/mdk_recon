@@ -152,8 +152,6 @@ enum MovieOpcodeKind {
 
 enum { MOVIE_AUDIO_QUEUE_LENGTH = 60 };
 
-extern int movie_current_mode;
-extern MovieControl movie_control;
 extern int movie_prepared, movie_held, movie_decoder_unprotected;
 extern int movie_dst_x, movie_dst_y;
 extern unsigned movie_track_mask;

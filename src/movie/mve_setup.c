@@ -112,14 +112,15 @@ void __cdecl movie_program_vga(byte sync, unsigned vTotal, unsigned vDisplay,
     unsigned vRetrace, unsigned doubleScan, unsigned scanLines, unsigned vBlank,
     unsigned vBlankLength)
 {
-    byte crtc[28];
+    enum { CRTC_REGISTER_COUNT = 28 };
+    byte crtc[CRTC_REGISTER_COUNT];
     unsigned displayEnd = vDisplay - 1;
     unsigned blankStart = vBlank + displayEnd;
 
     crtc[6] = (byte)(vTotal - 2);
-    crtc[7] = (byte)(((blankStart >> 5) & 8) | ((vRetrace >> 2) & 0x80) |
-        ((displayEnd >> 7) & 2) | (((vTotal - 2) >> 4) & 0x20) |
-        ((displayEnd >> 3) & 0x40) | ((vRetrace >> 6) & 4) | (((vTotal - 2) >> 8) & 1));
+    crtc[7] = (byte)((((vTotal - 2) >> 8) & 1) | ((displayEnd >> 7) & 2) |
+        ((vRetrace >> 6) & 4) | ((blankStart >> 5) & 8) |
+        (((vTotal - 2) >> 4) & 0x20) | ((displayEnd >> 3) & 0x40) | ((vRetrace >> 2) & 0x80));
     crtc[9] = (byte)(((blankStart >> 4) & 0x20) | (doubleScan << 7) | scanLines);
     crtc[0x10] = (byte)vRetrace;
     crtc[0x11] = (byte)((vRetrace + 2) & 0xf);

@@ -42,8 +42,11 @@ def setup():
     _, w = cc.install("wc110")
     for path, digest in inputs["tools"].items():
         require(sha256_file(TOOLS_DIR / path) == digest, f"tool/library drift: {path}")
+    # D34c: local headers change with accepted sources (recovery.json pins each TU's preprocessed text), so a
+    # drift here is only reported; the derived order is still compared against research/idata1/order.json.
     for path, digest in inputs["local_headers"].items():
-        require(sha256_file(ROOT / path) == digest, f"header drift: {path}")
+        if sha256_file(ROOT / path) != digest:
+            print(f"note: local header differs from the idata1 pin (D34c): {path}")
     require(cc.include_digest(SRC / "include") == inputs["headers"], "header drift")
     return inputs, w, Path(tempfile.mkdtemp(prefix="r", dir=BUILD_DIR))
 

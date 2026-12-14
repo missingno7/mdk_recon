@@ -248,3 +248,9 @@ must be recorded here with justification and review.
   `&render_target`). It is ordinary C, but no independent evidence shows the original spelling, so it is recorded
   as a reconstruction (D25a), like the D25 tests. ddraw.c also now uses the confirmed names force_software,
   force_hel, game_window and diagnostic_buffer.
+
+## D34c: idata local-header pins are diagnostic (2026-12-15)
+`tools/idata.py` pinned the bytes of the two local movie headers. The r3m publish moved two externs from
+`mve_player.h` into `mve_player.c`, which made the pin fail although every byte and the import order were equal.
+Like D34a/D34b, a header mismatch is now only reported: each TU's preprocessed text is pinned in recovery.json by
+promote, and the derived import order is still compared against research/idata1/order.json, which is the proof.

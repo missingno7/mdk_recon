@@ -34525,6 +34525,20 @@
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_configure_video full extent 430"
   },
+  "movie_current_mode": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ef8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmstepmovie field 00486422, addend 00000000",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4744226,
+    "target": 4824824
+   }
+  },
   "movie_decode_dpcm_mono": {
    "kind": "func",
    "va": "00487c2c",
@@ -34964,6 +34978,20 @@
      "site": 4750411,
      "target": 4824272
     }
+   }
+  },
+  "movie_drop_frame": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ed8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmstepmovie field 004866f1, addend 00000000",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4744945,
+    "target": 4824792
    }
   },
   "movie_dst_x": {
@@ -35675,6 +35703,20 @@
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_present_noop full extent 1"
   },
+  "movie_previous_frame_dropped": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00499edc",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmstepmovie field 00486701, addend 00000000",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4744961,
+    "target": 4824796
+   }
+  },
   "movie_previous_pixels": {
    "aliases": [],
    "kind": "data",
@@ -35730,6 +35772,17 @@
      "target": 4824812
     }
    }
+  },
+  "movie_program_vga": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485d70",
+   "external": "_movie_program_vga",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_program_vga in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_program_vga full extent 195"
   },
   "movie_queue_audio": {
    "aliases": [],
@@ -36130,6 +36183,23 @@
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_swap_surfaces full extent 23"
+  },
+  "movie_sync_audio": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004869d0",
+   "external": "_movie_sync_audio",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_sync_audio in src/movie/mve_player.c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "reviewed same-object placement, src/movie/mve_player.c _rmstepmovie at 004862b9",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4743865,
+    "target": 4745680,
+    "same_object": true
+   }
   },
   "movie_timer_started": {
    "aliases": [],
@@ -42772,34 +42842,50 @@
   "rmstepmovie": {
    "va": "004861b0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "End movie caller, opcode dispatch across audio, timing, video and surface decode in one step. / PC body 004861e2 call 0x486f40 movie_resume_noop, 00486238 call 0x4867e0 movie_configure_timer, 0048629e call 0x486850 movie_configure_audio, 004862b8 call 0x4869d0 004869d0 / PC use beyond seed 00487520 00487543 call 0x4861b0 rmstepmovie, 00487590 004875b0 call 0x4861b0 rmstepmovie",
-   "provenance": "Independent PC review proof4",
+   "status": "matched",
+   "evidence": "src/movie/mve_player.c _rmstepmovie full extent 1580",
+   "provenance": "promote / src/movie/mve_player.c",
    "aliases": [],
    "previous": {
     "va": "004861b0",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "src/main/finish.c play_end_movie_ field 00477939, addend 00000000",
-    "provenance": "promote / src/main/finish.c",
+    "status": "confirmed",
+    "evidence": "End movie caller, opcode dispatch across audio, timing, video and surface decode in one step. / PC body 004861e2 call 0x486f40 movie_resume_noop, 00486238 call 0x4867e0 movie_configure_timer, 0048629e call 0x486850 movie_configure_audio, 004862b8 call 0x4869d0 004869d0 / PC use beyond seed 00487520 00487543 call 0x4861b0 rmstepmovie, 00487590 004875b0 call 0x4861b0 rmstepmovie",
+    "provenance": "Independent PC review proof4",
     "aliases": [],
     "previous": {
      "va": "004861b0",
      "kind": "func",
-     "status": "label",
-     "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
-     "provenance": "D31 integration, retained reconstructed movie01 label",
+     "status": "hypothesis",
+     "evidence": "src/main/finish.c play_end_movie_ field 00477939, addend 00000000",
+     "provenance": "promote / src/main/finish.c",
      "aliases": [],
      "previous": {
       "va": "004861b0",
       "kind": "func",
       "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)",
-      "provenance": "research/labels",
-      "aliases": []
+      "evidence": "MVE errors name StepMovie and PrepMovie, game caller establishes role",
+      "provenance": "D31 integration, retained reconstructed movie01 label",
+      "aliases": [],
+      "previous": {
+       "va": "004861b0",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:2274)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "external": "_rmstepmovie",
+      "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870"
      },
      "external": "_rmstepmovie",
-     "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870"
+     "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870",
+     "tu": "src/main/finish.c",
+     "witness": {
+      "public": "play_end_movie_",
+      "site": 4684089,
+      "target": 4743600
+     }
     },
     "external": "_rmstepmovie",
     "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870",
@@ -42812,12 +42898,7 @@
    },
    "external": "_rmstepmovie",
    "abi_evidence": "MSVC 4.2 cdecl COFF public _rmstepmovie, movie callers in 00477870",
-   "tu": "src/main/finish.c",
-   "witness": {
-    "public": "play_end_movie_",
-    "site": 4684089,
-    "target": 4743600
-   }
+   "tu": "src/movie/mve_player.c"
   },
   "rndint": {
    "va": "00402b24",
