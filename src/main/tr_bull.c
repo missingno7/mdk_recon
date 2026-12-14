@@ -6,7 +6,7 @@ extern int bullet_view_mode, stereo_eye;
 extern int *bullet_camera_anim;
 extern int bullet_camera_left[2], bullet_camera_centre[2], bullet_camera_right[2];
 extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
-extern void set_stereo_eye(int);
+extern void set_eye(int);
 extern void sky_draw(int *, int *);
 extern void gf_fillrect(int color, int left, int top, int right, int bottom);
 extern void draw_anim(int, int, void *);
@@ -171,8 +171,8 @@ void do_bullet_camera(int index, int *sky, int *sky2, int x1,
         if (!pass) {
             calc_bullet_camera(index);
             if (stereo) {
-                if (!stereo_eye) set_stereo_eye(-1);
-                else set_stereo_eye(1);
+                if (!stereo_eye) set_eye(-1);
+                else set_eye(1);
             }
             if (drawscreen) sky_draw(sky, sky2);
             draw_bview(index);

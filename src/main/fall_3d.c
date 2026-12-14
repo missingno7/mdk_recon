@@ -928,7 +928,7 @@ void FALL3D_RenderAliens(void)
             saved_materials = materials.active_textures;
             materials.active_textures = it->model->matlkup;
             DRAW_objects(it->model->objlist, it->model->numobjs,
-                             (float *)&me->saveId, (unsigned long)me->standface);
+                             (float *)&me->saveId, me->objhideflags);
             materials.active_textures = saved_materials;
             break;
         case 3:
