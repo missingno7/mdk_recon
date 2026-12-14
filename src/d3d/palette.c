@@ -61,31 +61,31 @@ void store_palette(int start, int count, byte *source)
     }
 }
 
-/* UNRESOLVED: extent 160 != 164 */
+/* 00470348 */
 void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *source)
 {
-    int i, level, component;
+    int i, component;
+    int level;
 
     if (brightness == 0) {
         for (i = 0; i < count; i++) {
-            dest->peRed = *source++;
-            dest->peGreen = *source++;
-            dest->peBlue = *source++;
-            dest++;
+            dest[i].peRed = *source++;
+            dest[i].peGreen = *source++;
+            dest[i].peBlue = *source++;
         }
     } else {
+        int j;
         level = brightness << 4;
-        for (i = 0; i < count; i++) {
+        for (j = 0; j < count; j++) {
             component = *source++ + level;
             if (component > 255) component = 255;
-            dest->peRed = component;
+            dest[j].peRed = component;
             component = *source++ + level;
             if (component > 255) component = 255;
-            dest->peGreen = component;
+            dest[j].peGreen = component;
             component = *source++ + level;
             if (component > 255) component = 255;
-            dest->peBlue = component;
-            dest++;
+            dest[j].peBlue = component;
         }
     }
 }

@@ -4,15 +4,17 @@
 
 static void apply_texture_delta(byte *pixels, byte *control, byte *data);
 
-/* UNRESOLVED: extent 268 != 284 */
+/* 0042d9c0 */
 void texture_set_frame(matdef *material, int relative, float frame)
 {
     int frames = material->opts >> 16;
     byte *bitmap = material->bitmap;
-    byte *offsets = bitmap + material->xsize * material->ysize + sizeof(float);
-    float current = ((float *)offsets)[-1];
     int changed = 0;
-    int target, index;
+    int pixels = material->xsize * material->ysize;
+    byte *offsets = bitmap + pixels + sizeof(float);
+    long *table = (long *)offsets;
+    float current = ((float *)offsets)[-1];
+    int index, data_index;
 
     if (relative)
         frame += current;
@@ -21,11 +23,13 @@ void texture_set_frame(matdef *material, int relative, float frame)
     while (frame >= frames)
         frame -= frames;
 
-    while ((target = (int)frame) != (index = (int)current)) {
+    while ((int)frame != (int)current) {
         byte *control, *data;
 
-        control = offsets + *(long *)(offsets + index * 4);
-        data = offsets + *(long *)(offsets + (index + frames) * 4);
+        index = (int)current;
+        control = offsets + table[index];
+        data_index = index + frames;
+        data = offsets + table[data_index];
         apply_texture_delta(bitmap, control, data);
         current += 1.0f;
         if (current >= frames)

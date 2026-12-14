@@ -135,3 +135,4 @@ mdk-small1,gpt-6.3-astra,medium,,652,3,,near-miss sweep 40 targets (permuter v4 
 mdk-wcctrace1,gpt-6.3-astra,high,,0,0,,WCC386 allocator traced (WCCD386.DLL RVA 70868, sched 7f8e4), validated 75/75 + 213 sched vs model; semdiff (3 probable source bugs), asmshapes; application 0/3; USD 8.52
 mdk-zero1,gpt-6.3-astra,high,,3176,6,,byte-equal-blocked targets: create_bullet + init_direct_draw (natural, no volatile) + 4 DirectDraw dependents STRICT; 1086 STRICT, closed 1008; USD 15.74
 mdk-bugfix1,gpt-6.3-astra,medium,,0,0,,3 semdiff source-bug fixes applied (event_loop endlev.finished, FALL3D_RenderAliens objhideflags, do_bullet_camera set_eye); functions still DIFF; ledger repinned by supervisor; USD 1.21
+mdk-round2a,gpt-6.3-astra,high,,448,2,,near-miss round 2a: texture_set_frame, convert_palette_rgb32 STRICT; 16 unresolved; USD 5.77

@@ -9629,8 +9629,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "4c227d1e8b3d602f014f7d9eb50d8b55528edb8cff9a7b0b50a5c0a4014bc199",
-   "preprocessed_sha256": "447de6fe352215653e1e219ddc97ecf6d153ffb964573cff4fda3d1056661992",
+   "source_sha256": "892af72cbc4a8011835c127f70328184780c49ffa2f8ffd8f0e185e9d49297f9",
+   "preprocessed_sha256": "290b45d4b5adf66e232498c0ecd7faee810e97c327b6426d327f577829e8e14c",
    "functions": {
     "pack_rgb565_": {
      "va": "004701d0",
@@ -9650,6 +9650,11 @@
     "store_palette_": {
      "va": "004702d0",
      "size": 120,
+     "local": false
+    },
+    "convert_palette_rgb32_": {
+     "va": "00470348",
+     "size": 164,
      "local": false
     },
     "pack_rgb888_": {
@@ -9732,9 +9737,14 @@
      "-fpi"
     ]
    },
-   "source_sha256": "ed9d6af12220f99c271d030699c3bf7635ab927db69cfbe21b1ece480facc131",
-   "preprocessed_sha256": "11b363af343001c1cc11ebaf05b615fcebcaed7fb327bb4a6cfdf4dd92df1e2f",
+   "source_sha256": "5679552e4518a11022ca0e9720e33a1aae2e060264f55a4f663d5ed97fbb44d5",
+   "preprocessed_sha256": "23ff570abf8a41b4508a8749af205563e25f7bd2ca223c29ef93c1c44a5d880e",
    "functions": {
+    "texture_set_frame_": {
+     "va": "0042d9c0",
+     "size": 284,
+     "local": false
+    },
     "apply_texture_delta_": {
      "va": "0042dadc",
      "size": 136,

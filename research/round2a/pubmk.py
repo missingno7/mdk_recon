@@ -1,0 +1,22 @@
+"""Build a promote batch manifest: pubmk.py OUT tu=name@va ... (existing claims kept)."""
+import json,glob,subprocess,sys
+out=sys.argv[1]; adds={}
+for a in sys.argv[2:]:
+    tu,rest=a.split('=',1); n,va=rest.split('@'); adds.setdefault(tu,{})[n]=va
+r=json.load(open('recovery.json'))
+s2=json.load(open('config/symbols.json')); s2=s2.get('symbols',s2)
+alias={a:n for n,v in s2.items() if isinstance(v,dict) for a in v.get('aliases',[])}
+revs={}
+for f in sorted(glob.glob('build/integ*/manifest*.json'))+sorted(glob.glob('build/integ*/batch*.json'))+sorted(glob.glob('research/*/publish_manifest.json'))+sorted(glob.glob('research/*/*/publish_manifest.json'))+sorted(glob.glob('research/*/repin_manifest.json')):
+    try: d=json.load(open(f))
+    except: continue
+    for t in d.get('tus',[]): revs[t['tu']]=(t.get('reviewed',{}),t.get('imply',True))
+tus=[]
+for tu,new in adds.items():
+    at={k:f['va'] for k,f in r['tus'].get(tu,{'functions':{}})['functions'].items()}; at.update(new)
+    rv,imp=revs.get(tu,({},True)); nr={}
+    for k,v in rv.items():
+        b=k.rstrip('_'); nr[(alias[b]+k[len(b):]) if b in alias else k]=v
+    tus.append({'tu':tu,'at':at,'reviewed':nr,'imply':imp})
+b=json.loads(subprocess.check_output(['python','tools/promote.py','--base']))
+json.dump({'base':b.get('base',b),'tus':tus},open(out,'w'),indent=1)
