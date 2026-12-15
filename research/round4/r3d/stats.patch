@@ -1,0 +1,31 @@
+--- a/src/main/stats.c
++++ b/src/main/stats.c
+@@ -563,8 +563,8 @@
+ /* UNRESOLVED: shape */
+ void draw_heads_item(int i, float posfrac, int skip, int speed)
+ {
++    float textzoom;
+     int x;
+-    float textzoom;
+     int y, halfwidth;
+     int line, n, non;
+ 
+@@ -586,13 +586,13 @@
+                     newhead->model = &enemies[1];
+                     MOTION(newhead).vpn = newhead->vpnz = MOTION(newhead).tilt = 0;
+                     MOTION(newhead).scale = 0.8;
+-                    n = stats.stats[i];
+-                    non = stats.headsperline;
+-                    if (n >= non) {
+-                        non = stats.maxheads - non;
+-                        n -= stats.headsperline;
++                    if (stats.stats[i] >= stats.headsperline) {
+                         line = 1;
++                        non = stats.maxheads - stats.headsperline;
++                        n = stats.stats[i] - stats.headsperline;
+                     } else {
++                        n = stats.stats[i];
++                        non = stats.headsperline;
+                         line = 0;
+                     }
+                     MOTION(newhead).pos.x = 20.0 * (n + 1) / (non + 1) - 10.0;

@@ -1,0 +1,45 @@
+--- a/src/movie/mve_player.c
++++ b/src/movie/mve_player.c
+@@ -518,15 +518,16 @@
+ 
+ int __cdecl movie_wait_for_clock(unsigned adjustment)
+ {
++    unsigned *deadline = &movie_clock_deadline;
+     int lateness;
+ 
+     if (!movie_timer_started)
+         return 0;
+-    adjustment += movie_clock_deadline;
++    adjustment += *deadline;
+     do {
+         lateness = (int)(timeGetTime() + adjustment);
+     } while (lateness < 0);
+-    movie_clock_deadline += movie_clock_period;
++    *deadline += movie_clock_period;
+     return lateness;
+ }
+ 
+--- a/src/movie/mve_player.h
++++ b/src/movie/mve_player.h
+@@ -8,6 +8,10 @@
+ typedef struct IDirectDrawSurface IDirectDrawSurface;
+ typedef struct IDirectSoundBuffer IDirectSoundBuffer;
+ typedef void (__stdcall *MovieComSlot)(void);
++
++__declspec(dllimport) DWORD __stdcall timeGetTime(void);
++__declspec(dllimport) DWORD __stdcall GetLastError(void);
++__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);
+ 
+ typedef struct MovieColorKey {
+     DWORD low, high;
+@@ -99,10 +103,6 @@
+ struct IDirectSoundBuffer {
+     const MovieSoundBufferVtable *lpVtbl;
+ };
+-
+-__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+-__declspec(dllimport) DWORD __stdcall GetLastError(void);
+-__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);
+ 
+ #define PAGE_EXECUTE_READWRITE 0x40
+ #define DD_OK 0

@@ -1,0 +1,105 @@
+--- a/src/main/tr_bull.c
++++ b/src/main/tr_bull.c
+@@ -3,7 +3,7 @@
+ #include "plane.h"
+ 
+ extern int bullet_view_mode, stereo_eye;
+-extern int *bullet_camera_anim;
++extern byte *scope_glass;
+ extern int bullet_camera_left[2], bullet_camera_centre[2], bullet_camera_right[2];
+ extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
+ extern void set_eye(int);
+@@ -64,7 +64,7 @@
+ 
+ extern Triangle *cyl_bsp_coll(Point3D *,Point3D *,Point3D *,Point3D *,int,BspNode *,Triangle *,Point3D *,float,Plane3D **,void (*)(Plane3D *,Triangle *,Point3D *,int));
+ extern void stats_registeralienkill(alien_data *), destroy_alien1(alien_data *);
+-extern int rounds_hit;
++extern int hits;
+ #pragma pack(1)
+ typedef struct {
+     Point3D pos;
+@@ -181,12 +181,12 @@
+     }
+     if (drawscreen && pass == 1 && colour != -1) {
+         if (bullets[index].state == 4) {
+-            draw_anim(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);
++            draw_anim(cx, cy, scope_glass + ((int *)scope_glass)[bullets[index].frame/2+1]);
+             if (!stereo || stereo_eye == 1) {
+                 ticks = g_frame_ticks;
+                 if (ticks > 2) ticks = 2;
+                 bullets[index].frame += ticks;
+-                if (bullets[index].frame >= bullet_camera_anim[0]*2) bullets[index].frame = bullet_camera_anim[0]*2-1;
++                if (bullets[index].frame >= ((int *)scope_glass)[0]*2) bullets[index].frame = ((int *)scope_glass)[0]*2-1;
+             }
+         } else gf_fillrect(colour, x1, y1, x2, y2);
+     }
+@@ -350,7 +350,7 @@
+ /* UNRESOLVED: same-size */
+ void tmove_bullet(bullet_data *b)
+ {
+-    Point3D hit, oldpos, velocity;
++    Point3D velocity, hit, oldpos;
+     alien_data *a,*hit_alien=0;
+     BspNode *node;
+     arena_struct *arena;
+@@ -461,7 +461,7 @@
+             BULLET_HIT(hit_alien).triangle=hittri;
+             BULLET_HIT(hit_alien).yaw=b->vpn;
+             BULLET_HIT(hit_alien).pitch=b->vpnz;
+-            ++rounds_hit;
++            ++hits;
+             return;
+         }
+         BULLET_HIT(hit_alien).part=(unsigned char)-2;
+@@ -471,7 +471,7 @@
+         BULLET_HIT(hit_alien).triangle=hittri;
+         BULLET_HIT(hit_alien).yaw=b->vpn;
+         BULLET_HIT(hit_alien).pitch=b->vpnz;
+-        ++rounds_hit;
++        ++hits;
+         if (hit_alien->hitpts<65000) hit_alien->hitpts-=8;
+         if (hit_alien->hitpts<=0) {
+             stats_registeralienkill(hit_alien);
+@@ -540,17 +540,17 @@
+ /* UNRESOLVED: stack-slots */
+ float BulletTurn(bullet_data *b, Point3D *target)
+ {
+-    float angle, dx, dy, dz, turn, delta, error;
++    float accel, pitch, vertical, angle, dx, dy, dz, turn, delta, error;
+     dx=target->x-b->pos.x; dy=target->y-b->pos.y; dz=target->z-b->pos.z;
+     if (!dx && !dy) angle=b->vpn;
+     else angle=atand2pos(dy,dx);
+     delta=angle-b->vpn;
+     if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
+     else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
+-    turn=g_frame_dt*540.0f;
++    accel=g_frame_dt*540.0f;
+     error=(float)fabs(delta);
+-    if (delta>0.0f) { if (b->angvel[0]<0.0) b->angvel[0]=0; b->angvel[0]+=turn; if (b->angvel[0]>270) b->angvel[0]=270; }
+-    else if (delta<0.0f) { if (b->angvel[0]>0.0) b->angvel[0]=0; b->angvel[0]-=turn; if (b->angvel[0]<-270) b->angvel[0]=-270; }
++    if (delta>0.0f) { if (b->angvel[0]<0.0) b->angvel[0]=0; b->angvel[0]+=accel; if (b->angvel[0]>270) b->angvel[0]=270; }
++    else if (delta<0.0f) { if (b->angvel[0]>0.0) b->angvel[0]=0; b->angvel[0]-=accel; if (b->angvel[0]<-270) b->angvel[0]=-270; }
+     else b->angvel[0]=0;
+     turn=b->angvel[0]*g_frame_dt;
+     if (delta>0) { if (turn>delta) turn=delta; }
+@@ -559,13 +559,13 @@
+     if (b->vpn>=360.0f) b->vpn-=360.0f;
+     if (b->vpn<0) b->vpn+=360.0f;
+     dx=(float)sqrt(dx*dx+dy*dy);
+-    delta=360.0f-atand2pos(dz,dx)-b->vpnz;
+-    if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
+-    else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
+-    error+=(float)fabs(delta);
+-    turn=g_frame_dt*120.0f;
+-    if (delta>0.0f) { if (turn>delta) turn=delta; b->vpnz+=turn; }
+-    else if (delta<0.0f) { float down=-delta; if (turn>down) turn=down; b->vpnz-=turn; }
++    vertical=360.0f-atand2pos(dz,dx)-b->vpnz;
++    if (vertical>180.0f) vertical-=(int)((vertical+180.0f)*(1.0f/360.0f))*360.0;
++    else if (vertical<(float)-180.0) vertical+=(int)((180.0f-vertical)*(1.0f/360.0f))*360.0;
++    error+=(float)fabs(vertical);
++    pitch=g_frame_dt*120.0f;
++    if (vertical>0.0f) { if (pitch>vertical) pitch=vertical; b->vpnz+=pitch; }
++    else if (vertical<0.0f) { float down=-vertical; if (pitch>down) pitch=down; b->vpnz-=pitch; }
+     return error;
+ }
+ 

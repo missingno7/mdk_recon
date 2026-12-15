@@ -271,3 +271,10 @@ object from offset 78 to 77. The frozen D34 order records those intra-object sit
 module. They come from the candidate object, not the oracle, and cannot change the import order; all 3,584 .idata
 bytes and 109 thunks stayed equal. `reviewed_order` now ignores `resolution[*].first.sites`; the first module,
 its rank, the external and its index are still compared (test_idata covers both directions). Approved by the user.
+
+## Round 4 integration note (2026-12-15)
+Resumed round-3 lanes added 13 STRICT functions: 1,111 -> 1,124 / 393,937 B (research/round4/).
+- r4b's `STREAM_LAYER_MATRIX` macro (layer*3 rows of 16 bytes) and r4e's parameter-cursor copies in gfx_fade are
+  D25a reconstructions: the arithmetic is evidenced by the binary, the exact spelling is not.
+- r4m's `_movie_wait_for_clock` (53 B) is held: its patch passed in the lane's isolated copy but in the real tree
+  changes the accepted `_movie_set_graphics_mode` extent (4 != 3). Cause not yet diagnosed.

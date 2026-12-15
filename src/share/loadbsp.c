@@ -2,45 +2,49 @@
 #include "bsp.h"
 #include "level.h"
 
-/* UNRESOLVED: code generation differs */
 void arena_parse_world(byte *data, int *out_nodes, int *out_tris,
                        int *out_verts, int *out_mats, char **out_names,
                        BspNode **out_tree, Triangle **out_faces,
                        Point3D **out_points, byte **out_pvs)
 {
-    int nnodes, ntris, nverts, nmats, i;
+    byte *cursor = data;
+    int nmats;
+    Point3D *verts;
+    int nverts;
     BspNode *nodes;
+    int i, nnodes;
     char *names;
     Triangle *tris;
-    Point3D *verts;
+    int ntris;
 
-    nmats = *(int *)data;
-    data += 4;
-    if (nmats)
-        names = (char *)data;
-    else
+    nmats = *(int *)cursor;
+    cursor += 4;
+    if (!nmats)
         names = 0;
-    data += nmats * 10;
-    if (nmats & 1)
-        data += 2;
+    else
+        names = (char *)cursor;
+    /* Ten-byte material names are padded to a four-byte boundary. */
+    cursor += nmats * 10;
+    if ((byte)nmats & 1)
+        cursor += 2;
 
-    nnodes = *(int *)data;
-    data += 4;
-    nodes = (BspNode *)data;
-    data += nnodes * sizeof(BspNode);
+    nnodes = *(int *)cursor;
+    cursor += 4;
+    nodes = (BspNode *)cursor;
+    cursor += nnodes * sizeof(BspNode);
 
-    ntris = *(int *)data;
-    data += 4;
-    tris = (Triangle *)data;
-    data += ntris * sizeof(Triangle);
+    ntris = *(int *)cursor;
+    cursor += 4;
+    tris = (Triangle *)cursor;
+    cursor += ntris * sizeof(Triangle);
 
-    nverts = *(int *)data;
-    data += 4;
-    verts = (Point3D *)data;
-    data += nverts * sizeof(Point3D);
+    nverts = *(int *)cursor;
+    cursor += 4;
+    verts = (Point3D *)cursor;
+    cursor += nverts * sizeof(Point3D);
 
-    data += 4;  /* Skip the visibility block length. */
-    *out_pvs = data;
+    cursor += 4;  /* Skip the visibility block length. */
+    *out_pvs = cursor;
     for (i = 0; i < nnodes; i++) {
         nodes[i].pospvs = *out_pvs + (unsigned)nodes[i].pospvs;
         nodes[i].negpvs = *out_pvs + (unsigned)nodes[i].negpvs;

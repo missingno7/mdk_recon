@@ -1,0 +1,34 @@
+--- a/src/main/muse5.c
++++ b/src/main/muse5.c
+@@ -93,11 +93,10 @@
+     damp_loc.pos = MOTION(alien).pos;
+     damp_vpn = MOTION(alien).vpn;
+     MOTION(alien).pos.y += 4;
+-    damp_animlast = 100;
+-    damp_anim = 100;
+     camera_alien = alien;
+     cutscene = 71;
+     last_camdist = 10;
++    damp_anim = damp_animlast = 100;
+     last_pos = damp_loc.pos;
+     last_pos.x -= 10;
+     last_pos.z += 8;
+@@ -456,7 +455,7 @@
+ /* UNRESOLVED: shape */
+ void muse_draw_arena(arena_struct *arena)
+ {
+-    int i, count;
++    int count, i;
+     alien_data *alien;
+     badguy *enemy;
+     chunk *c;
+@@ -464,8 +463,7 @@
+     Point3D pos;
+     Point3D2D projected;
+ 
+-    arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts);
+-    if (!arena->tfvertbase) return;
++    if (!(arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts))) return;
+     begin_scene();
+     begin_batch(&main_batch);
+     for (i = 0; i < arena->nverts; i++)

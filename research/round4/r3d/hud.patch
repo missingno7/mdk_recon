@@ -1,0 +1,57 @@
+--- a/src/main/hud.c
++++ b/src/main/hud.c
+@@ -12,9 +12,9 @@
+ #define DIGITS 7
+ 
+ #include "mdkstate.h"
+-extern int pause_flash;
++extern int stereo_enabled, stereo_eye;
+ extern float invulnerable_time;
+-extern int sniper_mode, sniper_depth;
++extern int sniper_mode, damp_snipergo;
+ 
+ static int hudhudims[21][3];
+ static unsigned char *hudhudgfx[21];
+@@ -53,7 +53,7 @@
+     pos[0] = TIMER_X;
+     pos[1] = TIMER_Y;
+     BLIT(TIMER);
+-    if (!game_paused || !pause_flash)
++    if (!stereo_enabled || !stereo_eye)
+         flash = (flash + g_timing.g_frame_ticks) & 31;
+     if ((invulnerable_time <= 0 || (frame_count & 1)) &&
+         (player.health > 20 || flash <= 15)) {
+@@ -62,13 +62,13 @@
+         draw_number(player.health, pos[0], pos[1]);
+     }
+ 
+-    if (sniper_mode && sniper_depth > 1 && game_state == 3) {
+-        float sniper_range;
+-        int range, r2;
++    if (sniper_mode && damp_snipergo > 1 && game_state == 3) {
++        float unzoomed, sniper_range;
++        int selected, range, r2;
+         static int lastrange = 0;
+ 
+-        sniper_range = 1.0f - zoom;
+-        sniper_range = sniper_range * sniper_range * 1.051939513477975;
++        unzoomed = 1.0 - zoom;
++        sniper_range = unzoomed * unzoomed * 1.051939513477975;
+         if (sniper_range < 0.0) sniper_range = 0;
+         else if (sniper_range > 1.0) sniper_range = 1;
+         draw_number((int)(sniper_range * 100), 564, 155);
+@@ -105,10 +105,10 @@
+             if (i == (signed char)player.bullets_selected)
+                 draw_number(n, 64, 315);
+         }
+-        i = (signed char)player.bullets_selected;
+-        pos[0] = bulllines[i][0];
+-        pos[1] = bulllines[i][1];
+-        BLIT(i + 8);
++        selected = (signed char)player.bullets_selected;
++        pos[0] = bulllines[selected][0];
++        pos[1] = bulllines[selected][1];
++        BLIT(selected + 8);
+     }
+ }
+ 

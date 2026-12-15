@@ -1,0 +1,52 @@
+--- a/src/main/stream.c
++++ b/src/main/stream.c
+@@ -617,8 +617,12 @@
+     draw_hud();
+ }
+ 
++/* Each tunnel layer has three rows of four floats. */
++#define STREAM_LAYER_MATRIX(layer) \
++    ((float *)((byte *)&stream.mats + ((layer) & (STREAM_LAYERS - 1)) * 3 * sizeof(float[4])))
++
+ /* 0043596c */
+-/* UNRESOLVED: homes */ void STREAM_HandleLightBlob(alien_data *alien)
++void STREAM_HandleLightBlob(alien_data *alien)
+ {
+     if (alien->speed != 0.0) {
+         if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+@@ -628,7 +632,7 @@
+     }
+ 
+     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
+-    transformPoint(stream.mats[(int)alien->flooroff & 31], &alien->origin, &alien->pos);
++    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
+     alien->origin.y = 0.0f;
+     alien->rmat[3] = alien->pos.x;
+     alien->rmat[7] = alien->pos.y;
+@@ -636,7 +640,7 @@
+ }
+ 
+ /* 00435a34 */
+-/* UNRESOLVED: homes */ void STREAM_HandleGunter(alien_data *alien)
++void STREAM_HandleGunter(alien_data *alien)
+ {
+     if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+         STREAM_FreeAlien(alien);
+@@ -647,7 +651,7 @@
+     animate_alien(alien);
+     STREAM_GetLookMatInStream(alien->rmat, alien->flooroff, alien->flooroff + 1.0);
+     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
+-    transformPoint(stream.mats[(int)alien->flooroff & 31], &alien->origin, &alien->pos);
++    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
+     alien->origin.y = 0.0f;
+     alien->rmat[3] = alien->pos.x;
+     alien->rmat[7] = alien->pos.y;
+@@ -678,6 +682,8 @@
+         stream.power150 = NULL;
+     }
+ }
++
++#undef STREAM_LAYER_MATRIX
+ 
+ /* 00435c4c */
+ void STREAM_HandlePlayer(void)

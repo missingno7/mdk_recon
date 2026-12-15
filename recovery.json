@@ -2413,8 +2413,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "9b75656276e10778f63445424e8dbb9f9315b39e008783d644014bd17e2da823",
-   "preprocessed_sha256": "3e565e29d0b3962f937adfb76e781e9383b1d533c7db105a35a059b022abcd59",
+   "source_sha256": "d2f14e4bd6947a8b0c2a1c45b56c55855ac0810793a9ef29a62165118b33e66a",
+   "preprocessed_sha256": "f36c687dfbe982d0864663e8b5725612fbae81403de1869ef2d3af5af7657d74",
    "functions": {
     "open_keyboard_": {
      "va": "00427a60",
@@ -2425,8 +2425,54 @@
      "va": "00427a88",
      "size": 16,
      "local": false
+    },
+    "map_item_": {
+     "va": "00427a98",
+     "size": 292,
+     "local": false
+    },
+    "optkey_action_": {
+     "va": "00427bbc",
+     "size": 1394,
+     "local": false
     }
-   }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "004950f0",
+     "size": 232,
+     "section": "DGROUP",
+     "sites": [
+      "00427b1a",
+      "00427bec",
+      "00427bfe",
+      "00427c13",
+      "00427c28",
+      "00427c3d",
+      "00427c52",
+      "00427c67",
+      "00427c7c",
+      "00427c91",
+      "00427ca6",
+      "00427cbb",
+      "00427cd0",
+      "00427ce5",
+      "00427cfa",
+      "00427d0f",
+      "00427d24",
+      "00427d39",
+      "00427d4e",
+      "00427d63",
+      "00427d78",
+      "00427da2",
+      "00427dd5"
+     ],
+     "sha256": "b958db9a4743e3865c5b4900287eeb27e7a47578be3fcc175e7cf0f14f351993"
+    }
+   },
+   "data_map": {}
   },
   "src/main/optjoy.c": {
    "profile": "base",
@@ -4871,8 +4917,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "59454ad7cb483a284e74cc7cb2019b83ce14293583ddcb611ce0e8284bfa9c05",
-   "preprocessed_sha256": "1c7050d8868fcecd783ddb99a2db3b92934e59206179043d57951b8c5d15d422",
+   "source_sha256": "73aa996fc5fe1cf85395859c0d4edda7005ebbe55d3fd5679a96021d585aee62",
+   "preprocessed_sha256": "9b313a76e5b22e8042c1c2dbc8e86edf9b0a2122a703558f2af8ee48b90ca777",
    "functions": {
     "gf_text_find_": {
      "va": "00415620",
@@ -4914,6 +4960,11 @@
      "size": 76,
      "local": false
     },
+    "gf_text_bigleft_": {
+     "va": "00415a20",
+     "size": 272,
+     "local": false
+    },
     "gf_text_bigcen_": {
      "va": "00415b30",
      "size": 92,
@@ -4935,9 +4986,7 @@
      "local": false
     }
    },
-   "peers": {
-    "gf_text_bigleft_": "00415a20"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "CONST": {
@@ -9015,8 +9064,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "494aacab6e0f9bedc6a138ed9cd79b7928d1bb9fe65cfa210d859aa83adefcfa",
-   "preprocessed_sha256": "f0123a487d3154e1ffb3abc16558b76e878ec0998ff63e7b65592509cc30f4c0",
+   "source_sha256": "2e79eb2736196601778b97912b551451d4735fa11b0646c41d2022f5f32b7ec5",
+   "preprocessed_sha256": "5f16b34607bec67576e6fa0c4b229d3cec62374e03f15c33ea9a5a5f279547f0",
    "functions": {
     "hide_window_cursor_": {
      "va": "0046fc10",
@@ -9034,6 +9083,11 @@
      "size": 32,
      "local": false,
      "held-boundary": "0046fc54 terminal + alignment"
+    },
+    "_window_proc@16": {
+     "va": "0046fc94",
+     "size": 776,
+     "local": false
     },
     "pumpEvents_": {
      "va": "0046ff9c",
@@ -9061,9 +9115,7 @@
      "local": false
     }
    },
-   "peers": {
-    "_window_proc@16": "0046fc94"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "_DATA": {
@@ -9654,9 +9706,24 @@
      "-fpi"
     ]
    },
-   "source_sha256": "fa7803d0cb24a86398b2f8035238e0ca142e65f4a7f2dbfc1ae32d41aa5ac3b4",
-   "preprocessed_sha256": "f149799af829a2ef5838dd2ec08a8f699ea0223338a3c60c5e30b1635861badd",
+   "source_sha256": "45212e332b8aa709ee794997224fae1599094c7f9be01a867b8b519b90125b71",
+   "preprocessed_sha256": "42893eccdc8e2416ea7de924db63e006c1828c27719292518793b5ca8640b426",
    "functions": {
+    "gfx_setfade_": {
+     "va": "00416f80",
+     "size": 192,
+     "local": false
+    },
+    "gfx_makefade_": {
+     "va": "00417040",
+     "size": 172,
+     "local": false
+    },
+    "gfx_makecrossfade_": {
+     "va": "004170ec",
+     "size": 208,
+     "local": false
+    },
     "strike_fade_out_": {
      "va": "004171bc",
      "size": 8,
@@ -9686,7 +9753,19 @@
    },
    "peers": {},
    "data_version": 1,
-   "data": {},
+   "data": {
+    "CONST": {
+     "va": "0049405c",
+     "size": 12,
+     "section": "DGROUP",
+     "sites": [
+      "00416f93",
+      "00417050",
+      "004170fc"
+     ],
+     "sha256": "0f7f49a10f3f1529def22fc7038623de62a7288d533da022460bed9a5903f3e5"
+    }
+   },
    "data_map": {}
   },
   "src/main/gfx_rect.c": {
@@ -9903,8 +9982,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "939c729affe29889c31de73a949c5d01aed8fa157448e1d000846ede646690c4",
-   "preprocessed_sha256": "6f817a102cae18575b7a2259c572b65867ffd036f0c5bcfebbcbeb5cbd1ab5eb",
+   "source_sha256": "dd4661db9590af0468e1e2592de5b153504b6d5858146242a08c1b270173c6b5",
+   "preprocessed_sha256": "8c91ff7f411ab3162136369a894b68e3a3a042d6ae6df5b59ca151b981737666",
    "functions": {
     "dir_to_obj_": {
      "va": "0045da40",
@@ -10056,6 +10135,11 @@
      "size": 696,
      "local": false
     },
+    "find_jump_turngo_": {
+     "va": "00460d24",
+     "size": 476,
+     "local": false
+    },
     "alien_target_place_": {
      "va": "00460f00",
      "size": 292,
@@ -10178,6 +10262,12 @@
       "00460c1b",
       "00460c45",
       "00460c95",
+      "00460de2",
+      "00460dee",
+      "00460e11",
+      "00460e8d",
+      "00460ed2",
+      "00460ee1",
       "00460f4c",
       "00460fe2",
       "00461004",
@@ -10227,13 +10317,7 @@
       "0045f00f",
       "0045f213",
       "0045f2e7",
-      "0045f739",
-      "00460de2",
-      "00460dee",
-      "00460e11",
-      "00460e8d",
-      "00460ed2",
-      "00460ee1"
+      "0045f739"
      ],
      "sha256": "43743bc9886347f1bddca70e7ecd2b1732eca96a78fbe13f80455d1fee82e1ed"
     }
@@ -14148,8 +14232,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "03dfc733b8bc63ad8d2ec9dbf30c1d337e4c21dadabbbabfdab82a77fe67d983",
-   "preprocessed_sha256": "ee8d786567cc4f753f8c73050047a05e90468f113727a5aecfc8ce2de0871003",
+   "source_sha256": "f67827e32d16d47ba365f673a0c26602213a6af3ffbe0263f6b183f315df64f4",
+   "preprocessed_sha256": "cf72fb1d070040f5838071ea6682e25d9a3d3abe6ac4354968c68899a4ba06bc",
    "functions": {
     "sniper_forceout_": {
      "va": "004645c8",
@@ -14255,6 +14339,11 @@
      "size": 148,
      "local": false
     },
+    "DAMP_ApplyGravity_": {
+     "va": "00469efc",
+     "size": 1436,
+     "local": false
+    },
     "hurt_damp_": {
      "va": "0046a498",
      "size": 364,
@@ -14287,7 +14376,6 @@
     }
    },
    "peers": {
-    "DAMP_ApplyGravity_": "00469efc",
     "DAMP_CheckHang_": "00469868",
     "DAMP_HandleSliding_": "00468db8"
    },
@@ -14385,6 +14473,26 @@
       "00469704",
       "00469742",
       "00469748",
+      "00469f74",
+      "00469f83",
+      "00469f91",
+      "00469f9d",
+      "00469fb4",
+      "0046a015",
+      "0046a0bd",
+      "0046a177",
+      "0046a19c",
+      "0046a1a8",
+      "0046a1d8",
+      "0046a1ed",
+      "0046a1fb",
+      "0046a20a",
+      "0046a239",
+      "0046a24b",
+      "0046a2a2",
+      "0046a2b8",
+      "0046a357",
+      "0046a3f6",
       "0046a93f",
       "0046a94b",
       "0046a951",
@@ -14482,26 +14590,6 @@
       "00469d34",
       "00469d67",
       "00469d73",
-      "00469f55",
-      "00469f6a",
-      "00469f78",
-      "00469f87",
-      "00469ffb",
-      "0046a0a3",
-      "0046a15d",
-      "0046a1b9",
-      "0046a1c5",
-      "0046a1e0",
-      "0046a1fd",
-      "0046a20f",
-      "0046a233",
-      "0046a242",
-      "0046a250",
-      "0046a25c",
-      "0046a2a4",
-      "0046a2ba",
-      "0046a359",
-      "0046a3fc",
       "0046ac92",
       "0046ac9f",
       "0046acac",
@@ -14635,8 +14723,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "a2859f8239889fb63d92b5c9039975cd5d95dcf9589f2ed385da8ba49a8d8968",
-   "preprocessed_sha256": "e2b8b4abd3f547bf5e2a33a95a371f5df8f564575ae2e940218c9ca9f816a6dc",
+   "source_sha256": "3653b05b58a25390204fbebddb435c39fd12fceb2e3629762d5471b0227e8452",
+   "preprocessed_sha256": "853e0e5549e7b6594739db43edd236817a8737344990ab5c53b21b1aeaaa126a",
    "functions": {
     "STREAM_GetAlien_": {
      "va": "004347b0",
@@ -14666,6 +14754,16 @@
     "STREAM_RenderFrame_": {
      "va": "0043592c",
      "size": 64,
+     "local": false
+    },
+    "STREAM_HandleLightBlob_": {
+     "va": "0043596c",
+     "size": 200,
+     "local": false
+    },
+    "STREAM_HandleGunter_": {
+     "va": "00435a34",
+     "size": 228,
      "local": false
     },
     "STREAM_HandlePlayer_": {
@@ -14758,6 +14856,8 @@
       "004350c1",
       "00435107",
       "004351ff",
+      "004359d2",
+      "00435ab6",
       "00435c82",
       "00435c99",
       "00435cc9",
@@ -14889,8 +14989,6 @@
       "0043578a",
       "00435805",
       "0043587d",
-      "004359d2",
-      "00435ab6",
       "00435b86",
       "00435bf0",
       "0043693c",
@@ -16668,6 +16766,66 @@
    "data_map": {
     "setup_one_ob_": "00430cf0"
    }
+  },
+  "src/share/loadbsp.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "62c9d91c20b86b1b293715b9dd806f7eb3b3bdc2f772c5084a05e3351e131785",
+   "preprocessed_sha256": "8701a9fc7c0e1d156fa713813d8371a6e6561962c1812663748d4fc543bc642c",
+   "functions": {
+    "arena_parse_world_": {
+     "va": "00422900",
+     "size": 259,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/password_shift.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "7a1ddaaa743299040778d2badf8f44a41dca8e480b1e47f71839d7ba2da34e65",
+   "preprocessed_sha256": "cf1a85a46b13abb8653da13548523312feaf20144bcb46afb67c6273c2af51c4",
+   "functions": {
+    "password_shift_": {
+     "va": "0042e060",
+     "size": 147,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   }
  },
  "inventory_sha256": "7254b9420373f60300d13d3c141627fd0876f36aa03178d96ee638b64531008c",

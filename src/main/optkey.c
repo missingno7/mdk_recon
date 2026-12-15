@@ -1,5 +1,6 @@
 /* Provisional filename. Key assignment helpers. */
 #include "menu.h"
+#include "keybindings.h"
 extern int capturing, key_row;
 extern char english_keys[], french_keys[], german_keys[];
 
@@ -19,16 +20,18 @@ void close_keyboard(void)
     menu_mode = 11;
 }
 
-/* UNRESOLVED: HIGHLOW mismatch */
+/* 00427a98. The three keyboard layout names are inferred. */
 void map_item(int index, char *name, int key)
 {
+    int row;
+    int y;
     char *text = gf_text_find(name);
     int column = index / 10;
-    int row = index - column * 10;
     char *language;
     char symbol[2];
     int selected;
 
+    row = index - column * 10;
     selected = !capturing && index == key_row;
     gf_text_smallleft(selected,
               10 + column * 310, 64 + row * 30, text);
@@ -39,14 +42,15 @@ void map_item(int index, char *name, int key)
         else if (*language == 'G') symbol[0] = german_keys[key];
     }
     symbol[1] = 0;
+    y = 64 + row * 30;
     selected = capturing && index == key_row;
     gf_text_smallleft(selected,
-              210 + column * 310, 64 + row * 30, symbol);
+              210 + column * 310, y, symbol);
 }
 
 void default_keys(void);
 
-/* UNRESOLVED: extent 1369 != 1394 */
+/* 00427bbc */
 void optkey_action(void)
 {
     int key, *binding, row;
@@ -54,28 +58,29 @@ void optkey_action(void)
         if (escape_key) {
             capturing = 0;
         } else if ((key = read_key()) != 0) {
-            binding = 0;
-            if (key_row == 0) binding = &keyleft;
-            else if (key_row == 1) binding = &keyright;
-            else if (key_row == 2) binding = &keyup;
-            else if (key_row == 3) binding = &keydown;
-            else if (key_row == 4) binding = &keyjump;
-            else if (key_row == 5) binding = &keysidel;
-            else if (key_row == 6) binding = &keyside;
-            else if (key_row == 7) binding = &keysider;
-            else if (key_row == 8) binding = &keysniper;
-            else if (key_row == 9) binding = &keyfire;
-            else if (key_row == 10) binding = &keyturbo;
-            else if (key_row == 11) binding = &keysturbo;
-            else if (key_row == 12) binding = &keylookup;
-            else if (key_row == 13) binding = &keylookdown;
-            else if (key_row == 14) binding = &keyzoomin;
-            else if (key_row == 15) binding = &keyzoomout;
-            else if (key_row == 16) binding = &keyitemnext;
-            else if (key_row == 17) binding = &keyitemprev;
-            else if (key_row == 18) binding = &keyitemuse;
+            if (key_row == 0) binding = &BINDING(left);
+            else if (key_row == 1) binding = &BINDING(right);
+            else if (key_row == 2) binding = &BINDING(up);
+            else if (key_row == 3) binding = &BINDING(down);
+            else if (key_row == 4) binding = &BINDING(jump);
+            else if (key_row == 5) binding = &BINDING(sidel);
+            else if (key_row == 6) binding = &BINDING(side);
+            else if (key_row == 7) binding = &BINDING(sider);
+            else if (key_row == 8) binding = &BINDING(sniper);
+            else if (key_row == 9) binding = &BINDING(fire);
+            else if (key_row == 10) binding = &BINDING(turbo);
+            else if (key_row == 11) binding = &BINDING(sturbo);
+            else if (key_row == 12) binding = &BINDING(lookup);
+            else if (key_row == 13) binding = &BINDING(lookdown);
+            else if (key_row == 14) binding = &BINDING(zoomin);
+            else if (key_row == 15) binding = &BINDING(zoomout);
+            else if (key_row == 16) binding = &BINDING(itemnext);
+            else if (key_row == 17) binding = &BINDING(itemprev);
+            else if (key_row == 18) binding = &BINDING(itemuse);
+            else binding = 0;
             if (binding && key != *binding) {
-                config_changed = 1;
+                int *changed = &config_changed;
+                *changed = 1;
                 *binding = key;
             }
             capturing = 0;
@@ -92,17 +97,16 @@ void optkey_action(void)
             if (pointer_y > 350) pointer_y = 350;
             if (pointer_y < 64) {
                 if (pointer_y >= 2 && pointer_y < 18) key_row = 19;
-                if (pointer_y >= 18 && pointer_y < 34) key_row = 20;
+                else if (pointer_y >= 18 && pointer_y < 34) key_row = 20;
             } else {
                 row = (pointer_y - 50) / 30;
-                if (row <= 10) {
-                    if (row >= 0 && pointer_x >= 320) row += 10;
-                    if (row >= 0 && row < 19) key_row = row;
-                }
+                if (row > 10) row = -1;
+                if (row >= 0 && pointer_x >= 320) row += 10;
+                if (row >= 0 && row < 19) key_row = row;
             }
         }
         if (escape_key) {
-            close_keyboard();
+            menu_mode = 11;
             return;
         }
         if (options_click()) {
@@ -111,31 +115,31 @@ void optkey_action(void)
                 default_keys();
                 config_changed = 1;
             } else {
-                close_keyboard();
+                menu_mode = 11;
                 return;
             }
         }
     }
     start_frame();
-    map_item(0, "KM_LEFT", keyleft);
-    map_item(1, "KM_RIGHT", keyright);
-    map_item(2, "KM_UP", keyup);
-    map_item(3, "KM_DOWN", keydown);
-    map_item(4, "KM_JUMP", keyjump);
-    map_item(5, "KM_SIDEL", keysidel);
-    map_item(6, "KM_SIDE", keyside);
-    map_item(7, "KM_SIDER", keysider);
-    map_item(8, "KM_SNIPE", keysniper);
-    map_item(9, "KM_FIRE", keyfire);
-    map_item(10, "KM_TURBO", keyturbo);
-    map_item(11, "KM_STURB", keysturbo);
-    map_item(12, "KM_LKUP", keylookup);
-    map_item(13, "KM_LKDWN", keylookdown);
-    map_item(14, "KM_ZOOMI", keyzoomin);
-    map_item(15, "KM_ZOOMO", keyzoomout);
-    map_item(16, "KM_INEXT", keyitemnext);
-    map_item(17, "KM_IPREV", keyitemprev);
-    map_item(18, "KM_IUSE", keyitemuse);
+    map_item(0, "KM_LEFT", BINDING(left));
+    map_item(1, "KM_RIGHT", BINDING(right));
+    map_item(2, "KM_UP", BINDING(up));
+    map_item(3, "KM_DOWN", BINDING(down));
+    map_item(4, "KM_JUMP", BINDING(jump));
+    map_item(5, "KM_SIDEL", BINDING(sidel));
+    map_item(6, "KM_SIDE", BINDING(side));
+    map_item(7, "KM_SIDER", BINDING(sider));
+    map_item(8, "KM_SNIPE", BINDING(sniper));
+    map_item(9, "KM_FIRE", BINDING(fire));
+    map_item(10, "KM_TURBO", BINDING(turbo));
+    map_item(11, "KM_STURB", BINDING(sturbo));
+    map_item(12, "KM_LKUP", BINDING(lookup));
+    map_item(13, "KM_LKDWN", BINDING(lookdown));
+    map_item(14, "KM_ZOOMI", BINDING(zoomin));
+    map_item(15, "KM_ZOOMO", BINDING(zoomout));
+    map_item(16, "KM_INEXT", BINDING(itemnext));
+    map_item(17, "KM_IPREV", BINDING(itemprev));
+    map_item(18, "KM_IUSE", BINDING(itemuse));
     gf_text_smallcen(key_row == 19, 16, gf_text_find("KM_RESET"));
     gf_text_smallcen(key_row == 20, 32, gf_text_find("KM_QUIT"));
     if (capturing)

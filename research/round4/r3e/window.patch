@@ -1,0 +1,45 @@
+--- a/src/share/window.c
++++ b/src/share/window.c
+@@ -58,10 +58,11 @@
+     SetCursorPos(CURSOR_X, CURSOR_Y);
+ }
+ 
+-/* UNRESOLVED: mouse button event block */
++/* 0046fc94 */
+ LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+ {
+     PAINTSTRUCT paint;
++    int key;
+ 
+     switch (message) {
+     case WM_DESTROY:
+@@ -90,14 +91,14 @@
+     case WM_KEYDOWN:
+     case WM_SYSKEYDOWN:
+         if (!di_keyboard || !di_keyboard_acquired) {
+-            int key = (lparam >> 16) & 255;
++            key = (lparam >> 16) & 255;
+             update_scan_code(1, key, (lparam & 0x1000000) ? 1 : 0);
+         }
+         break;
+     case WM_KEYUP:
+     case WM_SYSKEYUP:
+         if (!di_keyboard || !di_keyboard_acquired) {
+-            int key = (lparam >> 16) & 255;
++            key = (lparam >> 16) & 255;
+             update_scan_code(0, key, (lparam & 0x1000000) ? 1 : 0);
+         }
+         break;
+@@ -119,10 +120,8 @@
+     case WM_RBUTTONDOWN:
+     case WM_RBUTTONUP:
+         if (!di_mouse || !di_mouse_acquired) {
+-            int x = (unsigned short)lparam;
+-            int y = (unsigned short)(((DWORD)lparam >> 16) & 0xffff);
+-            cursor_dx += x - CURSOR_X;
+-            cursor_dy += y - CURSOR_Y;
++            cursor_dx += (unsigned short)lparam - CURSOR_X;
++            cursor_dy += (unsigned short)(((DWORD)lparam >> 16) & 0xffff) - CURSOR_Y;
+             SetCursorPos(CURSOR_X, CURSOR_Y);
+             cursor_buttons = wparam;
+         }

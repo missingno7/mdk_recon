@@ -1820,30 +1820,20 @@ float line_intersect(Point3D *a, Point3D *b, Point3D *c, Point3D *d)
         return -1;
     return t;
 }
-/* UNRESOLVED: shape */
+
 void DAMP_ApplyGravity(void)
 {
-    Point3D air, before, diff;
-    float dz, old_z;
-    int i, landed;
+    Point3D before;
+    float dz;
+    float old_z;
+    int landed;
+    Point3D air;
+    int i;
 
     if (!DAMP_AIR.gravity || DAMP_AIR.hang)
         return;
     landed = 0;
-    if (DAMP_AIR.zvel <= 0.0 || DAMP_SLIDE.active) {
-        if (DAMP_AIR.chute) {
-            float time = SECONDS;
-            DAMP_AIR.zvel -= time * (64.0 / 3);
-            if (DAMP_AIR.zvel < -8.0) {
-                DAMP_AIR.zvel += time * 256.0;
-                if (DAMP_AIR.zvel > -8.0) DAMP_AIR.zvel = -8;
-            }
-        } else {
-            DAMP_AIR.zvel -= SECONDS * 64.0;
-            if (DAMP_AIR.zvel < -250.0) DAMP_AIR.zvel = -250;
-        }
-        dz = DAMP_AIR.zvel * SECONDS;
-    } else {
+    if (DAMP_AIR.zvel > 0.0 && !DAMP_SLIDE.active) {
         dz = 0;
         for (i = 0; i < TICKS; i++) {
             if (DAMP_AIR.chute) {
@@ -1852,14 +1842,27 @@ void DAMP_ApplyGravity(void)
                     DAMP_AIR.zvel += 256.0 / 30;
                     if (DAMP_AIR.zvel > -8.0) DAMP_AIR.zvel = -8;
                 }
+                dz += DAMP_AIR.zvel * (1.f/30);
             } else {
                 DAMP_AIR.zvel -= 64.0 / 30;
                 if (DAMP_AIR.zvel < -250.0) DAMP_AIR.zvel = -250;
+                dz += DAMP_AIR.zvel * (1.f/30);
             }
-            dz += DAMP_AIR.zvel * (1.f/30);
         }
+    } else {
+        if (DAMP_AIR.chute) {
+            DAMP_AIR.zvel -= SECONDS * (64.0 / 3);
+            if (DAMP_AIR.zvel < -8.0) {
+                DAMP_AIR.zvel += SECONDS * 256.0;
+                if (DAMP_AIR.zvel > -8.0) DAMP_AIR.zvel = -8;
+            }
+        } else {
+            DAMP_AIR.zvel -= SECONDS * 64.0;
+            if (DAMP_AIR.zvel < -250.0) DAMP_AIR.zvel = -250;
+        }
+        dz = DAMP_AIR.zvel * SECONDS;
     }
-    air.x = air.y = 0;
+    air.y = air.x = 0;
     air.z = DAMP_AIR.zvel;
     if (FAN_Check(damp_loc.player_arena, &damp_loc.pos, &air, 1) ||
         (damp_loc.second_arena && !damp_loc.disable_neighbour_test && FAN_Check(damp_loc.second_arena, &damp_loc.pos, &air, 1))) {
@@ -1871,13 +1874,13 @@ void DAMP_ApplyGravity(void)
         DAMP_AIR.chute = 1;
         if (DAMP_AIR.falling < 1.f) DAMP_AIR.falling = 1;
         dz = DAMP_AIR.zvel * SECONDS;
-        SOUND_SpotEffectOne(wind_sample, 0);
+        SOUND_SpotEffectOne(traverse_sounds.fan_sample, 0);
     } else {
         if (DAMP_CAMERA.anim < 800 && !damp_loc.mount && DAMP_AIR.zvel > 40.0) {
             DAMP_AIR.zvel = 40;
             dz = 40 * SECONDS;
         }
-        SOUND_StopOne(wind_sample);
+        SOUND_StopOne(traverse_sounds.fan_sample);
     }
     before = damp_loc.pos;
     if (DAMP_AIR.zvel <= 0.0 && (DAMP_SCREEN.flags & 2) && damp_loc.pos.z + dz <= DAMP_SCREEN.platform_z) {
@@ -1889,8 +1892,8 @@ void DAMP_ApplyGravity(void)
     FLOOR_FACE = push_damp(0, 0, dz, .5f, NULL, &STAND_PLANE);
     if (FLOOR_FACE || landed) {
         if (!FLOOR_FACE) {
-            damp_loc.platform_object = platform_contact;
-            DAMP_PLATFORM.index = contact_index;
+            damp_loc.platform_object = damp_loc.attachment;
+            DAMP_PLATFORM.index = DAMP_AIR.contact;
             if (damp_loc.platform_object->flags & 0x800000)
                 DAMP_PLATFORM.ledge = 1;
             else if (DAMP_PLATFORM.ledge) {
@@ -1909,16 +1912,18 @@ void DAMP_ApplyGravity(void)
                     hurt_damp2(10, NULL);
                     DAMP_AXES.hurt = 0;
                 }
-                DAMP_AIR.falling = 0;
+                DAMP_AIR.zvel = DAMP_AIR.falling = 0;
             } else {
-                double tolerance = SECONDS * .35;
+                Point3D diff;
+                float tolerance;
+                tolerance = SECONDS * .35;
                 diff.x = before.x - damp_loc.pos.x;
                 diff.y = before.y - damp_loc.pos.y;
                 diff.z = before.z - damp_loc.pos.z;
                 if (diff.y*diff.y + diff.x*diff.x + diff.z*diff.z < tolerance*tolerance)
                     damp_loc.pos = before;
+                DAMP_AIR.zvel = 0;
             }
-            DAMP_AIR.zvel = 0;
             DAMP_SCREEN.flags |= 1;
             if (!FLOOR_FACE) damp_loc.pos.z = DAMP_SCREEN.platform_z;
         } else {

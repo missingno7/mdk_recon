@@ -3,7 +3,7 @@
 
 #include <ctype.h>
 
-/* UNRESOLVED: extent 146 != 147 */
+/* 0042e060 */
 void password_shift(int length, char *src, char *dest)
 {
     int shift;
@@ -14,10 +14,12 @@ void password_shift(int length, char *src, char *dest)
     *dest-- = 0;
     while (length-- > 0) {
         int c = *src--;
-        if (isalpha(c))
-            c = (tolower(c) - 'a' + shift) % 26 + 'a';
-        else if (isdigit(c))
+        if (isalpha(c)) {
+            c = tolower(c);
+            c = (c - 'a' + shift) % 26 + 'a';
+        } else if (isdigit(c)) {
             c = (c - '0' + shift) % 10 + '0';
+        }
         *dest-- = c;
         shift += 7;
     }

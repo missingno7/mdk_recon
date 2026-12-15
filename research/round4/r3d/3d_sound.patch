@@ -1,0 +1,35 @@
+--- a/src/main/3d_sound.c
++++ b/src/main/3d_sound.c
+@@ -528,7 +528,7 @@
+ static void SOUND_ProcessConicSound(s3d *me)
+ {
+     Point3D q, world;
+-    float dist, factor;
++    float dist, factor, gain;
+ 
+     if (!(me->flags & SPATIAL))
+         return;
+@@ -566,7 +566,7 @@
+         SndFrequency(me->instance, me->currentfreq);
+     }
+     if (me->flags & ATTENUATE) {
+-        float gain;
++        float volume;
+         float radial = q.x*q.x + q.y*q.y;
+         if (radial <= 4.0) {
+             q.x = q.y = 0;
+@@ -587,10 +587,10 @@
+             gain *= 1.3 - sqrt(q.x*q.x + q.y*q.y) / fabs(q.z);
+             if (gain < 0.0)
+                 gain = 0;
+-            gain *= me->volume;
+-            if (gain > 32767.0)
+-                gain = 32767;
+-            me->currentvolume = gain;
++            volume = gain * me->volume;
++            if (volume > 32767.0)
++                volume = 32767;
++            me->currentvolume = volume;
+         }
+         if (me->lastdist >= 0.0) {
+             int vol = get_config_vol(me->sample->sampflags, me->currentvolume);

@@ -1,0 +1,30 @@
+--- a/src/main/tr_alops.c
++++ b/src/main/tr_alops.c
+@@ -1032,10 +1032,11 @@
+     HOT_POS(DEST(a), h);
+     RESET_MOVE(a);
+ }
+-/* UNRESOLVED: same-size */
++/* 00460d24 */
+ void find_jump_turngo(alien_data *a, float rate)
+ {
+-    float vpn, g, v0, height, tmp, t, dx, dy, dist, vxy;
++    float dx, vpn, g, v0, height, tmp, t, dy, dist, vxy, inv_dist;
++
+     vpn = atand2pos(DEST(a).y - MOTION(a).pos.y, DEST(a).x - MOTION(a).pos.x);
+     MOTION(a).vpn = TurnToAngle(vpn, MOTION(a).vpn, rate * g_frame_dt);
+     if (MOTION(a).vpn != vpn) return;
+@@ -1061,9 +1062,10 @@
+     dy = DEST(a).y - MOTION(a).pos.y;
+     dist = sqrt(dx*dx + dy*dy);
+     vxy = (dist + MOTION(a).ainertia * 0.5 * t * t) / t;
+-    dist = 1.f / dist;
+-    MOTION(a).vel.x = vxy * dx * dist;
+-    MOTION(a).vel.y = vxy * dy * dist;
++    dx = vxy * dx;
++    inv_dist = 1.f / dist;
++    MOTION(a).vel.x = dx * inv_dist;
++    MOTION(a).vel.y = vxy * dy * inv_dist;
+     MOTION(a).vel.z = v0;
+     a->script = NULL;
+ }
