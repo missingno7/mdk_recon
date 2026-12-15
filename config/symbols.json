@@ -2352,9 +2352,9 @@
   "DAMP_CheckHang": {
    "va": "00469868",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x4698d4 call 0x440288 sincosd, 0x46998a call 0x421708 intersect_floor_bsp, 0x469a72 call 0x469e68 line_intersect, 0x469a92 call 0x469e68 line_intersect, 0x469ae7 call 0x469e68 line_intersect. mac/pc_names high Mac +00036eec | tr_damp PC 24/34 Mac 24/33 | bytes PC/Mac 1536/1436 | calls 11/11 | PS1 medium TR_DAMP.CPP 4590-4809 | FP 4.60417, -0.25, 0.85, 2.5 | called by DAMP_HandleJumping | calls line_intersect, intersect_floor_bsp, cyl_bsp_coll, atand2pos, sincosd | same spacing to DAMP_HandleJumping, line_intersect",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c DAMP_CheckHang_ full extent 1536",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "damp_ledge_grab"
    ],
@@ -2362,8 +2362,8 @@
    "previous": {
     "va": "00469868",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00469868 DAMP_CheckHang high | research/crosswalk/names.csv#00469868 DAMP_CheckHang medium | reviewed same-object placement, src/main/tr_damp.c damp_vertical_ at 004696a9",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x4698d4 call 0x440288 sincosd, 0x46998a call 0x421708 intersect_floor_bsp, 0x469a72 call 0x469e68 line_intersect, 0x469a92 call 0x469e68 line_intersect, 0x469ae7 call 0x469e68 line_intersect. mac/pc_names high Mac +00036eec | tr_damp PC 24/34 Mac 24/33 | bytes PC/Mac 1536/1436 | calls 11/11 | PS1 medium TR_DAMP.CPP 4590-4809 | FP 4.60417, -0.25, 0.85, 2.5 | called by DAMP_HandleJumping | calls line_intersect, intersect_floor_bsp, cyl_bsp_coll, atand2pos, sincosd | same spacing to DAMP_HandleJumping, line_intersect",
     "provenance": "original",
     "aliases": [
      "damp_ledge_grab"
@@ -2373,24 +2373,42 @@
      "va": "00469868",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/tr_damp.c damp_vertical_ at 004696a9",
-     "provenance": "promote / src/main/tr_damp.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#00469868 DAMP_CheckHang high | research/crosswalk/names.csv#00469868 DAMP_CheckHang medium | reviewed same-object placement, src/main/tr_damp.c damp_vertical_ at 004696a9",
+     "provenance": "original",
+     "aliases": [
+      "damp_ledge_grab"
+     ],
      "tu": "src/main/tr_damp.c",
      "previous": {
       "va": "00469868",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:101 | docs/gameplay.md:79 | game/kurt/kurt.gd:144)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/tr_damp.c damp_vertical_ at 004696a9",
+      "provenance": "promote / src/main/tr_damp.c",
+      "aliases": [],
+      "tu": "src/main/tr_damp.c",
+      "previous": {
+       "va": "00469868",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:101 | docs/gameplay.md:79 | game/kurt/kurt.gd:144)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "damp_vertical_",
+       "site": 4626089,
+       "target": 4626536,
+       "same_object": true
+      }
      },
      "witness": {
-      "public": "damp_vertical_",
+      "public": "DAMP_HandleJumping_",
       "site": 4626089,
       "target": 4626536,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "DAMP_HandleJumping_",
@@ -2399,12 +2417,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "DAMP_HandleJumping_",
-    "site": 4626089,
-    "target": 4626536,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -8868,10 +8880,20 @@
    "kind": "func",
    "va": "00435b18",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00435b18 STREAM_HandlePower150 high | research/crosswalk/names.csv#00435b18 STREAM_HandlePower150 medium",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/stream.c",
+   "evidence": "src/main/stream.c STREAM_HandlePower150_ full extent 308",
+   "name_class": "original",
+   "tu": "src/main/stream.c",
+   "previous": {
+    "kind": "func",
+    "va": "00435b18",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00435b18 STREAM_HandlePower150 high | research/crosswalk/names.csv#00435b18 STREAM_HandlePower150 medium",
+    "name_class": "original"
+   }
   },
   "STREAM_HandleProf": {
    "aliases": [],

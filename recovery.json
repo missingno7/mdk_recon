@@ -14341,8 +14341,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "f67827e32d16d47ba365f673a0c26602213a6af3ffbe0263f6b183f315df64f4",
-   "preprocessed_sha256": "cf72fb1d070040f5838071ea6682e25d9a3d3abe6ac4354968c68899a4ba06bc",
+   "source_sha256": "c9132b64572f8fcc3f9aac0569e61014cbfc74c789b798273945abc99bb5fb66",
+   "preprocessed_sha256": "678ff650bf7372b56c75647bb79cf6a883df309d160708c82777bd0fff2784c0",
    "functions": {
     "sniper_forceout_": {
      "va": "004645c8",
@@ -14443,6 +14443,11 @@
      "size": 940,
      "local": false
     },
+    "DAMP_CheckHang_": {
+     "va": "00469868",
+     "size": 1536,
+     "local": false
+    },
     "line_intersect_": {
      "va": "00469e68",
      "size": 148,
@@ -14485,7 +14490,6 @@
     }
    },
    "peers": {
-    "DAMP_CheckHang_": "00469868",
     "DAMP_HandleSliding_": "00468db8"
    },
    "data_version": 1,
@@ -14582,6 +14586,17 @@
       "00469704",
       "00469742",
       "00469748",
+      "00469890",
+      "004698db",
+      "004699e8",
+      "00469cc7",
+      "00469ce6",
+      "00469d0c",
+      "00469d17",
+      "00469d22",
+      "00469d31",
+      "00469d6c",
+      "00469d7a",
       "00469f74",
       "00469f83",
       "00469f91",
@@ -14688,17 +14703,6 @@
       "00469479",
       "0046948e",
       "004694a0",
-      "00469890",
-      "004698db",
-      "004699e8",
-      "00469cca",
-      "00469ce9",
-      "00469d0f",
-      "00469d1a",
-      "00469d25",
-      "00469d34",
-      "00469d67",
-      "00469d73",
       "0046ac92",
       "0046ac9f",
       "0046acac",
@@ -14832,8 +14836,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "3653b05b58a25390204fbebddb435c39fd12fceb2e3629762d5471b0227e8452",
-   "preprocessed_sha256": "853e0e5549e7b6594739db43edd236817a8737344990ab5c53b21b1aeaaa126a",
+   "source_sha256": "94aafbcf058352c430b717948cc3a41a43bb6b3fb5c85526c7e2be42443f3e96",
+   "preprocessed_sha256": "9960d7f4aa825d19120cfda8d68700728e5b936a702e89d9891469075bc6e5da",
    "functions": {
     "STREAM_GetAlien_": {
      "va": "004347b0",
@@ -14873,6 +14877,11 @@
     "STREAM_HandleGunter_": {
      "va": "00435a34",
      "size": 228,
+     "local": false
+    },
+    "STREAM_HandlePower150_": {
+     "va": "00435b18",
+     "size": 308,
      "local": false
     },
     "STREAM_HandlePlayer_": {
@@ -14967,6 +14976,8 @@
       "004351ff",
       "004359d2",
       "00435ab6",
+      "00435b87",
+      "00435bf3",
       "00435c82",
       "00435c99",
       "00435cc9",
@@ -15098,8 +15109,6 @@
       "0043578a",
       "00435805",
       "0043587d",
-      "00435b86",
-      "00435bf0",
       "0043693c",
       "00436952",
       "00436958",

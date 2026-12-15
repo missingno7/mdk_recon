@@ -316,3 +316,12 @@ body; needs a reviewed exception for the nonadjacent shared return at 0040b18d i
 (SDK data in AUTO needs a reviewed library-data validator; r6bind/sdk.proposed.json), the r4 sound member
 corrections (accepted but the functions still differ). Leads: STREAM_HandlePower150_ 1 B, DAMP_CheckHang_ 2 B,
 SOUND_ProcessConicSound_ 5 B (stack slots), CHUNK_RunStreamer_ 14 B, SAVE_ReadTravData_ 24 B, load_menu_ 51 B.
+
+## Round 7 integration note (2026-12-15)
+
+Single-target lanes on the round 6 near misses (research/round7/). Published: DAMP_CheckHang_ (1,536 B; declaration
+order, `high` at function scope, double Z subtraction like the existing X and Y) and STREAM_HandlePower150_ (308 B;
+shared STREAM_LAYER_MATRIX macro and 32-bit integer copies of the coordinates, as in tr_alcmd.c). Both spellings are
+D25a choices. Total 1,135 STRICT / 401,111 B. Held: SOUND_ProcessConicSound_ (812 B exact, 30 peers kept) because the
+D39 order check finds 8 unexplained bytes between 3d_sound's _BSS end 004d3a28 and abortcon's `selection` 004d3a30.
+D39 is unchanged; lane r7align tests whether abortcon's original _BSS had 16-byte alignment.

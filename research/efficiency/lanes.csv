@@ -162,3 +162,6 @@ mdk-r6stack,gpt-6.3-astra,xhigh,,0,0,,round6 focused: 0 STRICT; CheckHang 39->2 
 mdk-r6near,gpt-6.3-astra,xhigh,,0,0,,round6 focused: 0 STRICT; Power150 2->1 B; load_menu/ReadTravData/RunStreamer unchanged; USD 7.87
 mdk-r6q11,gpt-6.3-astra,xhigh,,0,0,,round6 focused: Q11 mechanism found (compiler heap path allocations); D42 pin; USD 7.08
 mdk-r6bind,gpt-6.3-astra,high,,0,0,,round6 review: 5 identities accepted (arena, fan, 3 keyboard tables); SDK data needs validator; USD 4.91
+mdk-r7hang,gpt-6.3-astra,xhigh,,1536,1,,round7 single target: DAMP_CheckHang STRICT; USD 5.13
+mdk-r7p150,gpt-6.3-astra,xhigh,,308,1,,round7 single target: STREAM_HandlePower150 STRICT; USD 7.20
+mdk-r7conic,gpt-6.3-astra,xhigh,,0,0,,round7 single target: ConicSound 812 B exact but held by D39 order veto; USD 8.07

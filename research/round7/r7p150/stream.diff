@@ -1,0 +1,37 @@
+--- a/src/main/stream.c
++++ b/src/main/stream.c
+@@ -659,8 +659,10 @@
+ }
+ 
+ /* 00435b18 */
+-/* UNRESOLVED: shape */ void STREAM_HandlePower150(alien_data *alien)
+-{
++void STREAM_HandlePower150(alien_data *alien)
++{
++    unsigned coord_bits;
++
+     if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+         STREAM_FreeAlien(alien);
+         stream.power150 = NULL;
+@@ -670,11 +672,17 @@
+     animate_alien(alien);
+     STREAM_GetLookMatInStream(alien->rmat, alien->flooroff, alien->flooroff + 1.0);
+     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
+-    transformPoint(stream.mats[(int)alien->flooroff & 31], &alien->origin, &alien->pos);
++    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
+     alien->origin.y = 0.0f;
+-    alien->rmat[3] = alien->pos.x;
+-    alien->rmat[7] = alien->pos.y;
+-    alien->rmat[11] = alien->pos.z;
++
++    /* Preserve all 32 bits of each translation coordinate. */
++    coord_bits = *(const unsigned *)&alien->pos.x;
++    *(unsigned *)&alien->rmat[3] = coord_bits;
++    coord_bits = *(const unsigned *)&alien->pos.y;
++    *(unsigned *)&alien->rmat[7] = coord_bits;
++    coord_bits = *(const unsigned *)&alien->pos.z;
++    *(unsigned *)&alien->rmat[11] = coord_bits;
++
+     if (DISTANCE(&alien->pos, &stream.kurt->pos) < 5.0f) {
+         player.health = 150;
+         SOUND_SpotEffectOne(stream.apple, 1);
