@@ -2076,51 +2076,64 @@ void MakeBBox(BoundBox *box, Point3D *verts, int count)
     box->max.y = maxy;
     box->max.z = maxz;
 }
-/* UNRESOLVED: shape */
 void CalculateObjectTFBBOX(BoundBox *box, Object *obj, float *matrix)
 {
-    Point3D corner, points[8];
-    float x, y, z, *p;
+    Point3D corner;
+    Point3D points[8];
+    float *p;
+    float max_z, max_y, min_z, min_x, max_x, min_y;
 
     corner.x = obj->bbox.min.x;
     corner.y = obj->bbox.max.y;
     corner.z = obj->bbox.min.z;
-    transformPoint(matrix, &corner, &points[7]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[7]);
     corner.y = obj->bbox.min.y;
-    transformPoint(matrix, &corner, &points[0]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[0]);
     corner.x = obj->bbox.max.x;
-    transformPoint(matrix, &corner, &points[1]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[1]);
     corner.y = obj->bbox.max.y;
-    transformPoint(matrix, &corner, &points[2]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[2]);
     corner.z = obj->bbox.max.z;
-    transformPoint(matrix, &corner, &points[3]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[3]);
     corner.x = obj->bbox.min.x;
-    transformPoint(matrix, &corner, &points[4]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[4]);
     corner.y = obj->bbox.min.y;
-    transformPoint(matrix, &corner, &points[5]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[5]);
     corner.x = obj->bbox.max.x;
-    transformPoint(matrix, &corner, &points[6]);
+    inasm_MAT_vecmult34(matrix, &corner, &points[6]);
     MakeBBox(&obj->tf_bbox, points, 8);
 
     p = (float *)&obj->tf_bbox;
-    x = *p++;
-    if (x > box->max.x) box->max.x = x;
-    if (x < box->min.x) box->min.x = x;
-    y = *p++;
-    if (y > box->max.y) box->max.y = y;
-    if (y < box->min.y) box->min.y = y;
-    z = *p++;
-    if (z > box->max.z) box->max.z = z;
-    if (z < box->min.z) box->min.z = z;
-    x = *p++;
-    if (x > box->max.x) box->max.x = x;
-    if (x < box->min.x) box->min.x = x;
-    y = *p++;
-    if (y > box->max.y) box->max.y = y;
-    if (y < box->min.y) box->min.y = y;
-    z = *p++;
-    if (z > box->max.z) box->max.z = z;
-    if (z < box->min.z) box->min.z = z;
+    min_x = *p++;
+    if (min_x > box->max.x)
+        box->max.x = min_x;
+    if (min_x < box->min.x)
+        box->min.x = min_x;
+    min_y = *p++;
+    if (min_y > box->max.y)
+        box->max.y = min_y;
+    if (min_y < box->min.y)
+        box->min.y = min_y;
+    min_z = *p++;
+    if (min_z > box->max.z)
+        box->max.z = min_z;
+    if (min_z < box->min.z)
+        box->min.z = min_z;
+    max_x = *p++;
+    if (max_x > box->max.x)
+        box->max.x = max_x;
+    if (max_x < box->min.x)
+        box->min.x = max_x;
+    max_y = *p++;
+    if (max_y > box->max.y)
+        box->max.y = max_y;
+    if (max_y < box->min.y)
+        box->min.y = max_y;
+    max_z = *p++;
+    if (max_z > box->max.z)
+        box->max.z = max_z;
+    if (max_z < box->min.z)
+        box->min.z = max_z;
 }
 
 void suspend_alien(alien_data *a)

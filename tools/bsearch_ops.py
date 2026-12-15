@@ -379,7 +379,7 @@ def edits(text, name, body):
             for it in n.c:
                 decls[it.op[0]] = (n.op, it.op[1], it.op[2], n, it)
     lead = len(tree.c) and next((i for i, s in enumerate(tree.c) if s.k != 'decl'), len(tree.c))
-    uses = {v: [m.start() for m in re.finditer(r'\b'+v+r'\b', strip_comments(t))] for v in decls}
+    uses = {v: [m.start() for m in re.finditer(r'(?<!\.)(?<!->)\b'+v+r'\b', strip_comments(t))] for v in decls}
     floaty = {v for v, d in decls.items() if re.search(r'\b(float|double)\b', d[0]) and not d[1]}
 
     # ---- declarations
@@ -630,6 +630,23 @@ def edits(text, name, body):
                 for ty in (('int', 'float') if not re.search(r'\d\.\d|sizeof', key) else ('float',)):
                     yield f'cache {ty}', rep((top, top, f'\n    {ty} {fresh};'), (at.a, at.a, f'{fresh} = {key};\n{ind}'),
                                              *[(q.a, q.b, fresh) for _, q in use])
+        for v, d in decls.items():                                     # a reused variable gets one name per value
+            if d[2] or d[4].c:
+                continue
+            at = [s for s in ss if s.k == 'expr' and s.c[0].k == 'assign' and s.c[0].op == '=' and S(s.c[0].c[0]) == v
+                  and not re.search(r'(?<!\.)(?<!->)\b'+v+r'\b', masked[s.c[0].c[1].a:s.c[0].c[1].b])]
+            rest = [x for x in uses[v] if x >= d[3].b]
+            if len(at) < 2 or len(at) > 12 or rest[0] < at[0].a or rest[-1] >= B.b:
+                continue
+            names = [n for n in (f'{v}{k}' for k in range(1, 40)) if n not in masked][:len(at)-1]
+            parts = []
+            for k, n in enumerate(names):
+                end = at[k+2].a if k+2 < len(at) else B.b
+                parts.append((f'\n{indent(d[3].a)}{d[0]} {d[1]}{n};', [(x, x+len(v), n) for x in rest if at[k+1].a <= x < end]))
+            yield 'separate values', rep((d[3].b, d[3].b, ''.join(q[0] for q in parts)), *[x for q in parts for x in q[1]])
+            if len(parts) > 1:
+                for q in parts:
+                    yield 'separate values', rep((d[3].b, d[3].b, q[0]), *q[1])
         for i, s in enumerate(ss):                                     # remove a local that only names a value
             if s.k == 'expr' and s.c[0].k == 'assign' and s.c[0].op == '=' and s.c[0].c[0].k == 'id' \
                     and S(s.c[0].c[0]) in decls and s.c[0].c[1].k != 'assign':
@@ -678,7 +695,7 @@ def edits(text, name, body):
                 if a.k == 'assign' and a.c[0].k == 'id' and S(a.c[1]) == '0' and c.k == 'bin' and c.op == '<' \
                         and S(c.c[0]) == S(a.c[0]) and st.k == 'post' and st.op == '++':
                     v = S(a.c[0])
-                    if not re.search(r'\b'+v+r'\b', masked[n.c[3].a:n.c[3].b]):
+                    if not re.search(r'(?<!\.)(?<!->)\b'+v+r'\b', masked[n.c[3].a:n.c[3].b]):
                         e = par(c.c[1])
                         yield 'count down', rep((a.a, st.b, f'{v} = {S(c.c[1])}; {v} > 0; {v}--'))
                         yield 'count down', rep((a.a, st.b, f'{v} = {S(c.c[1])}; {v}; {v}--'))

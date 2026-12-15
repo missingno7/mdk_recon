@@ -1027,20 +1027,29 @@ void STREAM_CreateCamera(Point3D *position, float depth)
 }
 
 /* 00436b00 */
-/* UNRESOLVED: shape */ void STREAM_Draw(void)
+void STREAM_Draw(void)
 {
-    alien_data *alien;
-    int ring, near_ring, depth;
-    Point3D2D projected[2][STREAM_POINTS];
-    Point3D2D *current, *previous, *swap;
-    int colours[2][STREAM_POINTS];
-    int *current_colour, *previous_colour, *colour_swap;
     Plane3D *wall;
-    byte *colour;
-    BspObject objects[64];
-    int i, shade, n, start;
+    Point3D2D *current;
+    int near_ring;
+    int shade;
+    int start;
+    int ring;
     Point3D origin;
+    int colours[2][STREAM_POINTS];
+    Point3D2D *previous;
+    byte *colour;
+    int depth;
+    int n;
+    Point3D2D *swap;
+    alien_data *alien;
+    int i;
+    int *colour_swap;
+    Point3D2D projected[2][STREAM_POINTS];
     Point3D2D clip;
+    int *previous_colour;
+    int *current_colour;
+    BspObject objects[64];
 
     ring = (stream.currentcreatedepth - 1) & 31;
     near_ring = stream.currentviewdepth & 31;
@@ -1072,8 +1081,8 @@ void STREAM_CreateCamera(Point3D *position, float depth)
             shade = -1029;
 
         ring = (ring - 1) & 31;
-        wall = stream.planes[ring];
         colour = stream.colours[ring];
+        wall = stream.planes[ring];
         for (i = 0; i < STREAM_POINTS; i++) {
             project_point(VIEW.orth_mat[0], &stream.points[ring][i], &current[i]);
             current_colour[i] = shade - *colour++;
@@ -1084,10 +1093,10 @@ void STREAM_CreateCamera(Point3D *position, float depth)
             STREAM_DrawTri(&current[i], &previous[i], &previous[i + 1], wall++,
                            current_colour[i], previous_colour[i], previous_colour[i + 1]);
         }
-        STREAM_DrawTri(&current[i], &previous[0], &current[0], wall++,
-                       current_colour[i], previous_colour[0], current_colour[0]);
-        STREAM_DrawTri(&current[i], &previous[i], &previous[0], wall++,
-                       current_colour[i], previous_colour[i], previous_colour[0]);
+        STREAM_DrawTri(&current[STREAM_POINTS - 1], &previous[0], &current[0], wall++,
+                       current_colour[STREAM_POINTS - 1], previous_colour[0], current_colour[0]);
+        STREAM_DrawTri(&current[STREAM_POINTS - 1], &previous[STREAM_POINTS - 1], &previous[0], wall++,
+                       current_colour[STREAM_POINTS - 1], previous_colour[STREAM_POINTS - 1], previous_colour[0]);
 
         for (alien = stream.aliens[ring]; alien; alien = alien->next) {
             if (alien->model) {
@@ -1097,6 +1106,7 @@ void STREAM_CreateCamera(Point3D *position, float depth)
                 objects[n].flags = 0;
                 objects[n].partflags = 0;
                 matmult(VIEW.orth_mat[0], alien->rmat, alien->tform);
+                n++;
             } else {
                 objects[n].next = &objects[n + 1];
                 objects[n].owner.alien = alien;
@@ -1111,19 +1121,19 @@ void STREAM_CreateCamera(Point3D *position, float depth)
                 origin.z = alien->rmat[11];
                 project_point(VIEW.orth_mat[0], &origin, &clip);
                 objects[n].avgz = clip.z;
+                n++;
             }
-            n++;
         }
         if (n != start) {
             objects[n - 1].next = NULL;
             DrawObjects(&objects[start], 0);
         }
-        swap = previous;
-        previous = current;
-        current = swap;
-        colour_swap = previous_colour;
-        previous_colour = current_colour;
-        current_colour = colour_swap;
+        swap = current;
+        current = previous;
+        previous = swap;
+        colour_swap = current_colour;
+        current_colour = previous_colour;
+        previous_colour = colour_swap;
     }
 }
 

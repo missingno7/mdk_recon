@@ -12972,8 +12972,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "0dba8ee81f8253370ce82cc71802d5635c00823f092109750a5a9e012984227e",
-   "preprocessed_sha256": "5bd69c6a15d311d10e945e4781809ae828df47dc88a70464e85c7276bbe69afa",
+   "source_sha256": "f04525188d7b645c8c7b2764e8041c2ad3d47947a33f1109db1b65fe549d9528",
+   "preprocessed_sha256": "b4aec692b1b2c391c58a54967d14f9004077a78a39addf3514330c105b5ceaf2",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
@@ -13153,6 +13153,11 @@
     "MakeBBox_": {
      "va": "0043f284",
      "size": 236,
+     "local": false
+    },
+    "CalculateObjectTFBBOX_": {
+     "va": "0043f370",
+     "size": 1168,
      "local": false
     },
     "suspend_alien_": {
@@ -13420,8 +13425,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "69635f183d49bdc9dfa3950873b73a41f2b1d364b31de502dfaa3f73e77001b2",
-   "preprocessed_sha256": "eedff5afd3d17278ccf21820993808362b2fad64eb208040974e44f2e5fa95c7",
+   "source_sha256": "118e6be3b287c1cbb0f225ef4667e73ccb3fccdd904dcf47bcecdc3dccd2aa99",
+   "preprocessed_sha256": "6fafc1c1e42054c40f1cdb964a9824837d6106ff35ecc9466c7e676416a64754",
    "functions": {
     "FALL3D_StartWind_": {
      "va": "0040ff78",
@@ -13436,6 +13441,11 @@
     "FALL3D_Init_": {
      "va": "00410018",
      "size": 2140,
+     "local": false
+    },
+    "FALL3D_GenerateLUTs_": {
+     "va": "00410874",
+     "size": 528,
      "local": false
     },
     "FALL3D_GetAlien_": {
@@ -13578,7 +13588,6 @@
     }
    },
    "peers": {
-    "FALL3D_GenerateLUTs_": "00410874",
     "FALL3D_RenderLandscape_": "0041357c",
     "FALL3D_SetupRadarModel_": "00412f94"
    },
@@ -14948,8 +14957,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "832fb99362ce15a43d8999cc2fb1af49e7a145322e2ebf9f77022b4ebcd75d6d",
-   "preprocessed_sha256": "f49e5c62452e6ae2b9ff1a6449fe26c37d36b3448a6d6a4dea09aba675eae89c",
+   "source_sha256": "b94ce70c8dfadb3b00c4a8e5f1ca475a5266c5ba3af88e9c079352ba556fbcc7",
+   "preprocessed_sha256": "8d682568ca9a33e098e51deb0442b7a2d5f2c0afe269d6252089862e3b37ff5e",
    "functions": {
     "STREAM_GetAlien_": {
      "va": "004347b0",
@@ -15041,6 +15050,11 @@
      "size": 728,
      "local": false
     },
+    "STREAM_Draw_": {
+     "va": "00436b00",
+     "size": 1040,
+     "local": false
+    },
     "STREAM_DrawLight_": {
      "va": "00436f10",
      "size": 736,
@@ -15079,7 +15093,6 @@
    },
    "peers": {
     "STREAM_DrawBG_": "00438bfc",
-    "STREAM_Draw_": "00436b00",
     "STREAM_DrawClippedTri_": "0043731c"
    },
    "data_version": 1,

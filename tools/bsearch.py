@@ -35,6 +35,7 @@ from permute_build import Compiler
 from permute_edits import bounds, catalogue, clean
 
 BATCH = 120
+WIDTH = re.compile(r'[a-z]+ ptr')                                     # float and double constants differ only here
 SLOT = re.compile(r'R - 0x[0-9a-f]+')                                 # a moved stack home is one cheap difference
 
 
@@ -54,7 +55,7 @@ def decode(data):
         o += len(raw)
         if m[0] == 'j' or m == 'call' and raw[:1] == b'\xe8' or m.startswith('loop'):
             raw, op = m, ''
-        out.append((raw, m, SLOT.sub('slot', op)))
+        out.append((raw, m, SLOT.sub('slot', op), ''.join(SLOT.findall(op))))
     return out, offs+[o]
 
 
@@ -124,7 +125,7 @@ class Unit:
         while hi < min(len(a), len(b))-lo and a[-1-hi] == b[-1-hi]:
             hi += 1
         mask = (1 << lo)-1 | ((1 << hi)-1) << len(a)-hi
-        d = 0
+        d, homes = 0, set()
         bad = wrong(0, 0, lo)
         bad += [k+len(a)-hi for k in wrong(len(a)-hi, len(b)-hi, hi)]
         for op, l, r, u, v in difflib.SequenceMatcher(None, a[lo:len(a)-hi], b[lo:len(b)-hi], autojunk=False).get_opcodes():
@@ -134,7 +135,11 @@ class Unit:
                 continue
             d += abs((r-l)-(v-u))*6
             for p, q in zip(a[lo+l:lo+r], b[lo+u:lo+v]):
-                d += 1 if p[1:] == q[1:] else 3 if p[1] == q[1] else 6
+                if p[1:3] == q[1:3] and p[3] != q[3]:                  # count a moved home once, not once per use
+                    homes.add((p[3], q[3]))
+                else:
+                    d += 1 if p[1:3] == q[1:3] else 6 if p[1] != q[1] else 3 if WIDTH.findall(p[2]) == WIDTH.findall(q[2]) else 8
+        d += len(homes)
         for k in bad:
             mask &= ~(1 << k)
         d += 2*len(bad)
@@ -168,10 +173,43 @@ def start(args):
     CC = Compiler(cc.profile(cc.default_profile(UNIT.tu)))
 
 
+DECLARATION = re.compile(r'(?m)^[ \t]*(?!return\b|goto\b|else\b|case\b|extern\b|static\b|typedef\b)'
+                         r'(?:(?:const|unsigned|signed|struct|union|enum|register)\s+)*[A-Za-z_]\w*[ \t*]+([^;(){}]+);')
+
+
+def unset(body, known=None):
+    """Scalar locals whose first use in the text is a read. Such a variant gains its bytes by being wrong.
+
+    A macro may assign its argument, but only to a name of the starting source (known), not to an invented one."""
+    text = re.sub(r'(?s)/\*.*?\*/|"(?:\\.|[^"\\])*"', ' ', body)
+    out = set()
+    for m in DECLARATION.finditer(text):
+        for part in m[1].split(','):
+            n = re.fullmatch(r'[\s*]*([A-Za-z_]\w*)\s*', part)      # no array, no initialiser
+            if not n:
+                continue
+            use = re.compile(r'(?<![\w.])(?<!->)'+n[1]+r'\b').search(text, m.end())
+            if not use:
+                continue
+            before, after = text[:use.start()].rstrip(), text[use.end():].lstrip()
+            if re.match(r'=(?!=)|\.|\[', after) or before.endswith('sizeof(') or re.search(r'(?<!&)&$', before):
+                continue
+            if re.search(r'\bfor\s*\([^;{}]*;[^;{}]*;[^;{}]*$', before):      # for (...; p = next)
+                continue
+            if (known is None or n[1] in known) and re.search(r'\b[A-Z][A-Z0-9_]{2,}\([^;]*$', text[m.end():use.start()]):
+                continue
+            out.add(n[1])
+    return out
+
+
 def compile_batch(bodies, code=False):
     """Return {index: (key, size, score, n, d)} for the bodies that compile."""
     u = UNIT
-    live = list(range(len(bodies)))
+    if not hasattr(u, 'unset'):
+        start_body = u.src[u.h+len(u.head):u.b]
+        u.known = set(re.findall(r'\w+', start_body))
+        u.unset = unset(start_body, u.known)                           # tolerated if the start already has it
+    live = [i for i, b in enumerate(bodies) if unset(b, u.known) <= u.unset]
     head = re.sub(r'\b(static|__inline|inline)\b', '', u.head)
     out = {}
     if 'static' in u.head.split():
@@ -375,6 +413,8 @@ def baseline(body):
 
 def confirm(u, text, work):
     """Independent full-TU check with peers protected."""
+    if any(Path(d).resolve() in (work.resolve(), *work.resolve().parents) for d in ('src', 'assets', 'config', 'tools')):
+        raise SystemExit(f'{work}: the check copy would overwrite a project file')
     state = symbols.ledger()
     claims = {n: int(f['va'], 16) for n, f in state['tus'].get(u.tu, {'functions': {}})['functions'].items()}
     at = dict(claims, **{u.target: u.va})

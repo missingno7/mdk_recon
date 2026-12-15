@@ -286,11 +286,10 @@ void FALL3D_Init(void)
     if (stereo_enabled)
         set_stereo_distance(2);
 }
-/* UNRESOLVED: stack-slots */
 void FALL3D_GenerateLUTs(byte *pal)
 {
-    Colour templut[256];
     int i, weight;
+    Colour templut[256];
 
     for (i = 0; i < 256; ++i) {
         templut[i].r = pal[2];
@@ -324,10 +323,14 @@ void FALL3D_GenerateLUTs(byte *pal)
                                    fall.cloudLUTs + (i + 1) * 256);
     }
     for (i = 0; i < 8; ++i) {
-        glass_rgba_or_stream_alpha[29 + i].r = templut[0].r = (255 * (8 - i)) >> 3;
+        int red;
+
+        weight = 8 - i;
+        red = (255 * weight) >> 3;
+        glass_rgba_or_stream_alpha[29 + i].r = templut[0].r = red;
         glass_rgba_or_stream_alpha[29 + i].b = templut[0].b = 255;
         glass_rgba_or_stream_alpha[29 + i].g = templut[0].g = 255;
-        glass_rgba_or_stream_alpha[29 + i].flags = weight = ((8 - i) * haze_blend[20] + i * 255) >> 3;
+        glass_rgba_or_stream_alpha[29 + i].flags = weight = (weight * haze_blend[20] + i * 255) >> 3;
         COL_GenerateTransparencyLUT(&bones_palette_tree, templut, weight,
                                    fall.cloudLUTs + (i + 25) * 256);
     }

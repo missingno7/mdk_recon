@@ -372,16 +372,18 @@ levers (KKND, vibesynd), assembly stand-ins (Theme Hospital). See research/revie
 GiveDampPickup_ itself (608 B): `char *item = item_types[i]; name = item;` and an if/else for the number. An earlier
 lane had excluded the copy as redundant; about 60 other spellings failed, and the search now confirms it.
 
-## D44 (proposed, not applied): three initialisers stored before their object's first function
+## D44 (proposed, not applied): four initialisers stored before their object's first function
 
 Same class and same mechanism as D9 and D29. Each is loaded by address by one reader, which copies the exact length:
 - [0040fec0,0040ff78), 184 B: HIGHLOW 00412fb3, ECX = 46 at 00412fa2, REP MOVSD at 00412fbe. Byte table in fall_3d.
 - [00475860,00475868), 8 B: HIGHLOW 00475b63, two MOVSD at 00475b72 (sky_draw_).
 - [00475fd0,00475fe8), 24 B: HIGHLOW 00476b0e and 00476b19 load 00475fd0 and 00475fdc, three MOVSD each.
+- [00474490,00474494), 4 B, added in round 9: HIGHLOW 00475323, MOV EAX then MOV [EBP-30],EAX in load_texture_surface_, passed
+  to palette_565/555 as a four-byte colour. The template of `byte black[4] = { 0, 0, 0, 0 };`. 0047448c..00474490 stays filler.
 
 Recorded today as padding or unknown. Proposed: data-in-code with `object_prefix`, as in D9. No function start, end,
 eligibility or byte credit changes. It would let the gate consider backdrop_setup_ and render_d3d_test_, whose bytes
-already agree, and then open_d3d_.
+already agree, and then open_d3d_. Since round 9 also load_texture_surface_ (build/p4/tx3.c, exact in natural C).
 
 ## D45 (approved by the user 2026-12-15): the original inasm_ routines
 
@@ -428,3 +430,41 @@ blit_scaled_to_frame_, ENDLEV_Init_, animate_alien_model_, arena_aliens_, DRAW_o
   times at different positions, gave the same object in 99% of copies, and no unresolved function was exact in some
   states only.
 - A mode that shuffles function-scope declarations runs when every instruction lines up and only stack homes differ.
+
+## D46 (proposed 2026-12-15, not approved): held MVE entries with a public counterpart
+
+Ten held entries of the third-party movie library have no caller in MDK, so the inventory marks them not eligible. A
+public, independent reconstruction of the same library has a separate function for each, with the same parameters,
+effects and file order (research/mve_public/REPORT.md). Proposal: treat that correspondence as the boundary review
+for exactly 00485e80, 00485eb0, 00485ec0, 00485ed0, 00485ef0, 00487520, 00487590, 00487670, 00487720 and 00487970
+(1,260 B). Starts, ends and the denominator stay unchanged, and every other STRICT check still applies. 00485ba0,
+00485be0 and 00485d40 stay held: the first has no counterpart, the other two do but are not written yet.
+
+## Round 9 integration notes (2026-12-15)
+
+**Matched after D45:** CalculateObjectTFBBOX_, STREAM_Draw_, FALL3D_GenerateLUTs_. 1,161 / 418,697 B to 1,164 / 421,433 B.
+
+**Search corrections.**
+- A variant whose scalar local is read before it is written is now rejected. Such variants had scored well by leaving
+  a register undefined, and 10 to 11 earlier results were contaminated.
+- A pair of swapped stack homes counts once, and a float constant in place of a double constant costs more.
+- New operation `separate values`: one name per reassignment of a reused variable.
+- `bsearch_min.py` pointed at a file in `src/` overwrote it with search output. The file was restored from Git, and
+  the tools now refuse work directories inside `src`, `assets`, `config` and `tools`.
+
+**Going from an exact artificial hit to natural source.** Searching again from the old source with artificial edits
+forbidden found nothing in five of five functions (12 minutes each). Removing only the artificial edits from the exact
+hit and searching from there solved FALL3D_GenerateLUTs_ in 8 minutes and brought FALL3D_RenderLandscape_ from 148
+to 11. do_bullet_camera_ (136) and BulletTurn_ (22) were not solved that way.
+
+**Byte-exact but waiting for natural source:** do_bullet_camera_, FALL3D_RenderLandscape_, BulletTurn_.
+
+**Cost of worker lanes** (Codex token counts times the prices in research/efficiency/tokens.py, where the model price is
+the owner's estimate; the supervisor is excluded):
+
+| Period | Lanes | Cost | New STRICT | Per function | Per KB |
+|---|---:|---:|---:|---:|---:|
+| Rounds 5 to 7 | 15 | USD 129 | 7 (4,334 B) | USD 18 | USD 30 |
+| Rounds 8 and 9 | 18 | USD 91 | 28 (19,714 B) | USD 3.3 | USD 4.6 |
+
+Of the 28, 16 use the inline routines of D45, so the search is not the only reason for the drop.

@@ -1910,23 +1910,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0043f370",
-   "status": "confirmed",
-   "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x43f6ec call 0x43f284 MakeBBox. mac/pc_names high Mac +0003fa58 | tr_alien PC 44/49 Mac 45/50 | bytes PC/Mac 1168/528 | calls 1/1 | called by setup_alien_draw, setup_bullet_draw | calls MakeBBox | same spacing to MakeBBox, suspend_alien",
-   "witness": {
-    "public": "setup_bullet_draw_",
-    "site": 4596800,
-    "target": 4453232
-   },
+   "status": "matched",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c CalculateObjectTFBBOX_ full extent 1168",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0043f370",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/tr_bull.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0043f370 CalculateObjectTFBBOX high | src/main/tr_bull.c setup_bullet_draw_ field 00462440, addend 00000000",
+    "evidence": "PC callee edges 0x43f6ec call 0x43f284 MakeBBox. mac/pc_names high Mac +0003fa58 | tr_alien PC 44/49 Mac 45/50 | bytes PC/Mac 1168/528 | calls 1/1 | called by setup_alien_draw, setup_bullet_draw | calls MakeBBox | same spacing to MakeBBox, suspend_alien",
     "witness": {
      "public": "setup_bullet_draw_",
      "site": 4596800,
@@ -1938,13 +1933,28 @@
      "va": "0043f370",
      "status": "hypothesis",
      "tu": "src/main/tr_bull.c",
-     "provenance": "promote / src/main/tr_bull.c",
-     "evidence": "src/main/tr_bull.c setup_bullet_draw_ field 00462440, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0043f370 CalculateObjectTFBBOX high | src/main/tr_bull.c setup_bullet_draw_ field 00462440, addend 00000000",
      "witness": {
       "public": "setup_bullet_draw_",
       "site": 4596800,
       "target": 4453232
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0043f370",
+      "status": "hypothesis",
+      "tu": "src/main/tr_bull.c",
+      "provenance": "promote / src/main/tr_bull.c",
+      "evidence": "src/main/tr_bull.c setup_bullet_draw_ field 00462440, addend 00000000",
+      "witness": {
+       "public": "setup_bullet_draw_",
+       "site": 4596800,
+       "target": 4453232
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -4353,24 +4363,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00410874",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/fall_3d.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x4108bc call 0x407fa0 COL_GeneratePaletteTree, 0x41092d call 0x4081a4 COL_GenerateTransparencyLUT, 0x4109b1 call 0x4081a4 COL_GenerateTransparencyLUT, 0x410a46 call 0x4081a4 COL_GenerateTransparencyLUT. mac/pc_names high Mac +00066e34 | fall_3d PC 4/32 Mac 4/28 | bytes PC/Mac 528/616 | calls 4/4 | PS1 medium FALL_3D.CPP 1237-1335 | called by FALL3D_Init, FALL3D_Intro | calls COL_GeneratePaletteTree, COL_GenerateTransparencyLUT | same spacing to FALL3D_Init, FALL3D_GetAlien",
-   "witness": {
-    "public": "FALL3D_Intro_",
-    "site": 4264858,
-    "target": 4262004,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_GenerateLUTs_ full extent 528",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00410874",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00410874 FALL3D_GenerateLUTs high | research/crosswalk/names.csv#00410874 FALL3D_GenerateLUTs medium | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 0041139a",
+    "evidence": "PC callee edges 0x4108bc call 0x407fa0 COL_GeneratePaletteTree, 0x41092d call 0x4081a4 COL_GenerateTransparencyLUT, 0x4109b1 call 0x4081a4 COL_GenerateTransparencyLUT, 0x410a46 call 0x4081a4 COL_GenerateTransparencyLUT. mac/pc_names high Mac +00066e34 | fall_3d PC 4/32 Mac 4/28 | bytes PC/Mac 528/616 | calls 4/4 | PS1 medium FALL_3D.CPP 1237-1335 | called by FALL3D_Init, FALL3D_Intro | calls COL_GeneratePaletteTree, COL_GenerateTransparencyLUT | same spacing to FALL3D_Init, FALL3D_GetAlien",
     "witness": {
      "public": "FALL3D_Intro_",
      "site": 4264858,
@@ -4383,14 +4387,30 @@
      "va": "00410874",
      "status": "hypothesis",
      "tu": "src/main/fall_3d.c",
-     "provenance": "promote / src/main/fall_3d.c",
-     "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 0041139a",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00410874 FALL3D_GenerateLUTs high | research/crosswalk/names.csv#00410874 FALL3D_GenerateLUTs medium | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 0041139a",
      "witness": {
       "public": "FALL3D_Intro_",
       "site": 4264858,
       "target": 4262004,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00410874",
+      "status": "hypothesis",
+      "tu": "src/main/fall_3d.c",
+      "provenance": "promote / src/main/fall_3d.c",
+      "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 0041139a",
+      "witness": {
+       "public": "FALL3D_Intro_",
+       "site": 4264858,
+       "target": 4262004,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -8629,24 +8649,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00436b00",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/stream.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x436b3e call 0x4793c0 memset, 0x436b9c call 0x46e1e8 project_point, 0x436c38 call 0x46e1e8 project_point, 0x436cbd call 0x4372c0 STREAM_DrawTri, 0x436ce3 call 0x4372c0 STREAM_DrawTri. mac/pc_names high Mac +0000e0c0 | stream PC 21/30 Mac 20/26 | bytes PC/Mac 1040/1012 | calls 9/5 | PS1 medium STREAM.CPP 2101-2264 | calls STREAM_DrawTri, DrawObjects | same spacing to STREAM_CreateCamera, STREAM_GetLookMatInStream",
-   "witness": {
-    "public": "STREAM_RenderFrame_",
-    "site": 4413764,
-    "target": 4418304,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/stream.c",
+   "evidence": "src/main/stream.c STREAM_Draw_ full extent 1040",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00436b00",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/stream.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00436b00 STREAM_Draw high | research/crosswalk/names.csv#00436b00 STREAM_Draw medium | reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435944",
+    "evidence": "PC callee edges 0x436b3e call 0x4793c0 memset, 0x436b9c call 0x46e1e8 project_point, 0x436c38 call 0x46e1e8 project_point, 0x436cbd call 0x4372c0 STREAM_DrawTri, 0x436ce3 call 0x4372c0 STREAM_DrawTri. mac/pc_names high Mac +0000e0c0 | stream PC 21/30 Mac 20/26 | bytes PC/Mac 1040/1012 | calls 9/5 | PS1 medium STREAM.CPP 2101-2264 | calls STREAM_DrawTri, DrawObjects | same spacing to STREAM_CreateCamera, STREAM_GetLookMatInStream",
     "witness": {
      "public": "STREAM_RenderFrame_",
      "site": 4413764,
@@ -8659,14 +8673,30 @@
      "va": "00436b00",
      "status": "hypothesis",
      "tu": "src/main/stream.c",
-     "provenance": "promote / src/main/stream.c",
-     "evidence": "reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435944",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00436b00 STREAM_Draw high | research/crosswalk/names.csv#00436b00 STREAM_Draw medium | reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435944",
      "witness": {
       "public": "STREAM_RenderFrame_",
       "site": 4413764,
       "target": 4418304,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00436b00",
+      "status": "hypothesis",
+      "tu": "src/main/stream.c",
+      "provenance": "promote / src/main/stream.c",
+      "evidence": "reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435944",
+      "witness": {
+       "public": "STREAM_RenderFrame_",
+       "site": 4413764,
+       "target": 4418304,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -28541,10 +28571,18 @@
   "haze_blend": {
    "va": "00490d1c",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1515)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "Initialised 24-byte rising table (0 x8, 3, 6, 12 ... 230, 245, 255). FALL3D_GenerateLUTs reads byte [490d1c+i] for i = 0..23 at 0041098e, stores it as the alpha of glass colour 5+i and passes it as the blend weight to COL_GenerateTransparencyLUT at 004109b1. 004109fc reads element 20 (192) as the blend for the last eight tables. Functional name.",
+   "provenance": "Supervisor review round 9, functional role",
+   "aliases": [],
+   "previous": {
+    "va": "00490d1c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:1515)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "hddata": {
    "va": "00574034",
