@@ -5,6 +5,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "inasm.h"
 
 /* 00433b50 */
 /* UNRESOLVED: shape */ void STREAM_init(void)
@@ -250,7 +251,7 @@ alien_data *STREAM_GetAlien(float depth, int layer)
 }
 
 /* 00434838 */
-/* UNRESOLVED: shape */ void STREAM_AddLayer(void)
+void STREAM_AddLayer(void)
 {
     Plane3D *wall = NULL;
     float *matrix = stream.mats[stream.currentcreatedepth & 31];
@@ -293,7 +294,7 @@ alien_data *STREAM_GetAlien(float depth, int layer)
         Point3D edge, side;
         int j, shade, start, c;
 
-        shade = (int)((1.0f - stream.colourfade) * stream.currentcolour +
+        shade = (int)((1.0 - stream.colourfade) * stream.currentcolour +
                       stream.targetcolour * stream.colourfade);
         start = stream.currentcreatedepth;
         for (i = 0; i < STREAM_POINTS; i++) {
@@ -313,9 +314,9 @@ alien_data *STREAM_GetAlien(float depth, int layer)
             side.x = back[j].x - ring[j].x;
             side.y = back[j].y - ring[j].y;
             side.z = back[j].z - ring[j].z;
-            CROSS(*(Point3D *)&wall[0], edge, side);
-            matvec_normalise((Point3D *)&wall[0]);
-            wall[0].D = -DOT(wall[0], back[i]);
+            inasm_MAT_cross(&edge, &side, (Point3D *)&wall[2 * i]);
+            matvec_normalise((Point3D *)&wall[2 * i]);
+            wall[2 * i].D = -DOT(wall[2 * i], back[i]);
 
             edge.x = ring[i].x - back[i].x;
             edge.y = ring[i].y - back[i].y;
@@ -323,10 +324,9 @@ alien_data *STREAM_GetAlien(float depth, int layer)
             side.x = ring[j].x - ring[i].x;
             side.y = ring[j].y - ring[i].y;
             side.z = ring[j].z - ring[i].z;
-            CROSS(*(Point3D *)&wall[1], edge, side);
-            matvec_normalise((Point3D *)&wall[1]);
-            wall[1].D = -DOT(wall[1], back[i]);
-            wall += 2;
+            inasm_MAT_cross(&edge, &side, (Point3D *)&wall[2 * i + 1]);
+            matvec_normalise((Point3D *)&wall[2 * i + 1]);
+            wall[2 * i + 1].D = -DOT(wall[2 * i + 1], back[i]);
         }
         stream.colourfade += 0.1;
         if (stream.colourfade > 1.0) {
@@ -940,9 +940,9 @@ void STREAM_GetPosInStream(Point3D *pos, float depth)
 }
 
 /* 004366f4 */
-/* UNRESOLVED: shape */ void STREAM_GetLookMatInStream(float *mat, float depth, float target_depth)
+void STREAM_GetLookMatInStream(float *mat, float depth, float target_depth)
 {
-    Point3D from, at, forward, up, right;
+    Point3D from, at, right, up, forward;
 
     STREAM_GetPosInStream(&from, depth);
     STREAM_GetPosInStream(&at, target_depth);
@@ -953,13 +953,9 @@ void STREAM_GetPosInStream(Point3D *pos, float depth)
     up.x = -VIEW.norm_mat[1][0];
     up.y = -VIEW.norm_mat[1][1];
     up.z = -VIEW.norm_mat[1][2];
-    right.x = forward.y * up.z - forward.z * up.y;
-    right.y = forward.z * up.x - forward.x * up.z;
-    right.z = forward.x * up.y - forward.y * up.x;
+    inasm_MAT_cross(&forward, &up, &right);
     matvec_normalise(&right);
-    up.x = right.y * forward.z - right.z * forward.y;
-    up.y = right.z * forward.x - right.x * forward.z;
-    up.z = right.x * forward.y - right.y * forward.x;
+    inasm_MAT_cross(&right, &forward, &up);
 
     mat[0] = right.x;
     mat[4] = right.y;
@@ -976,16 +972,15 @@ void STREAM_GetPosInStream(Point3D *pos, float depth)
 }
 
 /* 00436828 */
-/* UNRESOLVED: shape */ void STREAM_CreateCamera(Point3D *position, float depth)
+void STREAM_CreateCamera(Point3D *position, float depth)
 {
     Point3D at, forward, right;
-    float (*norm)[4] = VIEW.norm_mat;
-    float (*ortho)[4] = VIEW.orth_mat;
+    double vertical_offset;
 
     VIEW.width = VIEW.defwidth = 2.4f;
     VIEW.size[0] = 600;
     VIEW.size[1] = 360;
-    VIEW.topleft[1] = VIEW.topleft[0] = 0;
+    VIEW.topleft[0] = VIEW.topleft[1] = 0;
     VIEW.centre[0] = 300;
     VIEW.centre[1] = 180;
 
@@ -994,40 +989,41 @@ void STREAM_GetPosInStream(Point3D *pos, float depth)
     forward.y = at.y - position->y;
     forward.z = at.z - position->z;
     matvec_normalise(&forward);
-    CROSS(right, stream_camera_up, forward);
+    inasm_MAT_cross(&stream_camera_up, &forward, &right);
     matvec_normalise(&right);
-    CROSS(stream_camera_up, forward, right);
+    inasm_MAT_cross(&forward, &right, &stream_camera_up);
 
     camera.scale[0] = 1.0 / (VIEW.width * 0.5f);
     camera.scale[1] = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);
     camera.scale[2] = 1.0f;
     VIEW.vrp = *position;
 
-    norm[0][0] = right.x;
-    norm[0][1] = right.y;
-    norm[0][2] = right.z;
-    norm[0][3] = -POINT_DOT(right, *position);
-    norm[1][0] = stream_camera_up.x;
-    norm[1][1] = stream_camera_up.y;
-    norm[1][2] = stream_camera_up.z;
-    norm[1][3] = -POINT_DOT(stream_camera_up, *position);
-    norm[2][0] = forward.x;
-    norm[2][1] = forward.y;
-    norm[2][2] = forward.z;
-    norm[2][3] = -POINT_DOT(forward, *position);
+    VIEW.norm_mat[0][0] = right.x;
+    VIEW.norm_mat[0][1] = right.y;
+    VIEW.norm_mat[0][2] = right.z;
+    VIEW.norm_mat[0][3] = -POINT_DOT(right, *position);
+    VIEW.norm_mat[1][0] = stream_camera_up.x;
+    VIEW.norm_mat[1][1] = stream_camera_up.y;
+    VIEW.norm_mat[1][2] = stream_camera_up.z;
+    VIEW.norm_mat[1][3] = -POINT_DOT(stream_camera_up, *position);
+    VIEW.norm_mat[2][0] = forward.x;
+    VIEW.norm_mat[2][1] = forward.y;
+    VIEW.norm_mat[2][2] = forward.z;
+    VIEW.norm_mat[2][3] = -POINT_DOT(forward, *position);
 
-    ortho[0][0] = camera.scale[0] * right.x;
-    ortho[0][1] = camera.scale[0] * right.y;
-    ortho[0][2] = camera.scale[0] * right.z;
-    ortho[0][3] = norm[0][3] * camera.scale[0];
-    ortho[1][0] = stream_camera_up.x * camera.scale[1];
-    ortho[1][1] = stream_camera_up.y * camera.scale[1];
-    ortho[1][2] = stream_camera_up.z * camera.scale[1];
-    ortho[1][3] = norm[1][3] * camera.scale[1];
-    ortho[2][0] = forward.x;
-    ortho[2][1] = forward.y;
-    ortho[2][2] = forward.z;
-    ortho[2][3] = norm[2][3];
+    VIEW.orth_mat[0][0] = right.x * camera.scale[0];
+    VIEW.orth_mat[0][1] = right.y * camera.scale[0];
+    VIEW.orth_mat[0][2] = right.z * camera.scale[0];
+    VIEW.orth_mat[0][3] = -POINT_DOT(right, *position) * camera.scale[0];
+    VIEW.orth_mat[1][0] = stream_camera_up.x * camera.scale[1];
+    VIEW.orth_mat[1][1] = stream_camera_up.y * camera.scale[1];
+    VIEW.orth_mat[1][2] = stream_camera_up.z * camera.scale[1];
+    vertical_offset = -POINT_DOT(stream_camera_up, *position) * camera.scale[1];
+    VIEW.orth_mat[1][3] = vertical_offset;
+    VIEW.orth_mat[2][0] = forward.x;
+    VIEW.orth_mat[2][1] = forward.y;
+    VIEW.orth_mat[2][2] = forward.z;
+    VIEW.orth_mat[2][3] = -POINT_DOT(forward, *position);
 }
 
 /* 00436b00 */

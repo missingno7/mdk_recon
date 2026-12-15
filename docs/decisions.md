@@ -383,18 +383,32 @@ Recorded today as padding or unknown. Proposed: data-in-code with `object_prefix
 eligibility or byte credit changes. It would let the gate consider backdrop_setup_ and render_d3d_test_, whose bytes
 already agree, and then open_d3d_.
 
-## D45 (proposed, not applied): the original inasm_ routines
+## D45 (approved by the user 2026-12-15): the original inasm_ routines
 
 research/inasm/REPORT.md shows that 22 unmatched functions contain six fixed inline assembly routines, four of them
 named `inasm_...` by the Mac build's own symbols, and that seven of the functions become byte-exact when the routine
 is declared inline. AGENTS.md forbids inline assembly standing in for compiled C. Here it would be the original
 construct, but the rule and the verifier need an explicit exception.
 
-Proposed form: one header, `src/include/inasm.h`, holding exactly these six routines in mnemonics, no byte codes. The
+Form: one header, `src/include/inasm.h`, holding exactly these six routines in mnemonics, no byte codes. The
 verifier allows a `#pragma aux` body only in that file and only at a pinned SHA-256. No other file may define one.
 Functions that use it stay subject to every other check and are counted as STRICT, and the README states how many
 functions and bytes contain an inline routine. Not a precedent for any other function without the same class of
 evidence.
+
+Applied 2026-12-15:
+- `config/inline_routines.json` holds the pin, the six names and the 22 functions known from the original bytes.
+  `tools/gate.py` accepts the six bodies only in that header, and preprocessed text may contain only those exact
+  statements. `tools/test_gate.py::test_d45_inline_routines` covers altered, added and misplaced bodies.
+- The bodies declare only their parameters (`parm [eax] [edx] [ebx]`), no `modify` list. A list with an empty register
+  set, the first draft, is contradicted by `project_point_`, where the original saves the pointer it passed in EBX.
+  The plain form fits every function tested.
+- The new header changes the digest of `src/include` recorded for D34. `headers` in research/idata1/inputs.json, the
+  fingerprint of that file in order.json, and the same fingerprint in `tools/object_data.py` were refreshed after
+  review: `sources` and every field of the import order are unchanged, the 3,584 `.idata` bytes and 109 thunks stay
+  equal. Adding or editing any shared header needs this step.
+- RDTSC in `timer_now` (0043a4bc) and the x87 control word pairs in `event_loop` may be inline assembly too. They are
+  not covered.
 
 ## Round 8 integration notes (2026-12-15)
 

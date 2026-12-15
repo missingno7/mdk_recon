@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include <stdio.h>
+#include "inasm.h"
 
 
 
@@ -322,40 +323,44 @@ void destroy_alien_quiet_ds(alien_data *alien);
 } while (0)
 
 #define REFLECT(v,p,dot) do { \
-    dot = (p)->A * (v).x + (p)->B * (v).y + (p)->C * (v).z; \
+    inasm_MAT_dot((Point3D *)(p), &(v), &(dot)); \
     dot *= -1.8; \
     (v).x += (p)->A * dot; (v).y += (p)->B * dot; (v).z += (p)->C * dot; \
 } while (0)
 
 #define SQ(x) ((x)*(x))
-/* UNRESOLVED: shape */
 void tinertia_alien(alien_data *a)
 {
+    float dot;
     Point3D cyl[2], step;
     Plane3D *plane;
-    float speed, newspeed;
+    float newspeed;
     double square;
     a->status &= ~0x13;
-    if (a->flags & 2) {
-        square = SQ(MOTION(a).vel.x) + SQ(MOTION(a).vel.y);
-        if (square != 0) {
-            speed = sqrt(square);
-            newspeed = speed - MOTION(a).ainertia * g_frame_dt;
-            if (newspeed < 0) newspeed = 0;
-            newspeed /= speed;
-            MOTION(a).vel.x *= newspeed;
-            MOTION(a).vel.y *= newspeed;
-        }
-    } else {
+    if (!(a->flags & 2)) {
         square = SQ(MOTION(a).vel.z) + SQ(MOTION(a).vel.x) + SQ(MOTION(a).vel.y);
         if (square != 0) {
-            speed = sqrt(square);
-            newspeed = speed - MOTION(a).ainertia * g_frame_dt;
-            if (newspeed < 0) newspeed = 0;
+            float speed = sqrt(square);
+
+            newspeed = speed;
+            newspeed -= MOTION(a).ainertia * g_frame_dt;
+            if (newspeed < 0.0) newspeed = 0;
             newspeed /= speed;
             MOTION(a).vel.x *= newspeed;
             MOTION(a).vel.y *= newspeed;
             MOTION(a).vel.z *= newspeed;
+        }
+    } else {
+        square = SQ(MOTION(a).vel.x) + SQ(MOTION(a).vel.y);
+        if (square != 0) {
+            float speed = sqrt(square);
+
+            newspeed = speed;
+            newspeed -= MOTION(a).ainertia * g_frame_dt;
+            if (newspeed < 0.0) newspeed = 0;
+            newspeed /= speed;
+            MOTION(a).vel.x *= newspeed;
+            MOTION(a).vel.y *= newspeed;
         }
     }
 
@@ -369,7 +374,6 @@ void tinertia_alien(alien_data *a)
     if (tpush_alien(a, step.x, step.y, 0, cyl, 0.75f, &plane)) {
         a->status |= 1;
         if (a->flags & 0x20000000) {
-            float dot;
             REFLECT(MOTION(a).vel, plane, dot);
             step.z += plane->C * dot * g_frame_dt;
         }
@@ -378,8 +382,8 @@ void tinertia_alien(alien_data *a)
     cyl[1].z += -MOTION(a).flooroff * 0.5 - 0.5;
     a->standface = tpush_alien(a, 0, 0, step.z, cyl, 0.5f, (Plane3D **)&a->standplane);
     if (a->standface) {
-        if (step.z > 0) a->standface = NULL;
-        else a->status |= 2;
+        if (step.z <= 0.0) a->status |= 2;
+        else a->standface = NULL;
         if (a->flags & 0x20000000) {
             float dot;
             REFLECT(MOTION(a).vel, (Plane3D *)a->standplane, dot);

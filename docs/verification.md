@@ -550,7 +550,8 @@ temporary placements, fixture bindings or cached objects. Missing ledger means
 zero accepted TUs.
 
 The raw and Watcom-preprocessed policy scans reject assembly, byte emission,
-pragma aux code bodies and byte-array/blob patterns. Standalone gate checks raw
+pragma aux code bodies and byte-array/blob patterns. The only exception is D45: the six routines of
+`src/include/inasm.h` at the SHA-256 in `config/inline_routines.json`, matched as exact statements. Standalone gate checks raw
 text only. Review remains necessary for genuine data, macros and artificial steering.
 There is no assembly publication path. Library signatures do not earn STRICT credit.
 The proposed progress view uses an empty acceptance set. Whole-object layout, BSS

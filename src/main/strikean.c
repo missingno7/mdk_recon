@@ -32,7 +32,7 @@ void sky_draw(int, int *);
 int setup_alien_draw(alien_data *alien);
 void destroy_alien_quiet(alien_data *alien);
 void copy_saved_frame(void *);
-void normalize_vector(Point3D *);
+void matvec_normalise(Point3D *);
 void airstrike_camera(Point3D *, Point3D *);
 
 #pragma pack(1)
@@ -152,55 +152,62 @@ void airstrike_anim(int opt)
     SOUND_Resume();
 }
 
-#define CROSS(out,a,b) \
-    (out).x = (a).y*(b).z - (a).z*(b).y; \
-    (out).y = (a).z*(b).x - (a).x*(b).z; \
-    (out).z = (a).x*(b).y - (a).y*(b).x
+#include "inasm.h"
 
-#define VIEW_ROW(i,v) \
-    VIEW.norm_mat[i][0] = (v).x; \
-    VIEW.norm_mat[i][1] = (v).y; \
-    VIEW.norm_mat[i][2] = (v).z; \
-    VIEW.norm_mat[i][3] = -((v).x*campos->x + (v).y*campos->y + (v).z*campos->z)
-
-#define SCALE_ROW(i,v) \
-    VIEW.orth_mat[i][0] = camera.scale[i]*(v).x; \
-    VIEW.orth_mat[i][1] = camera.scale[i]*(v).y; \
-    VIEW.orth_mat[i][2] = camera.scale[i]*(v).z; \
-    VIEW.orth_mat[i][3] = VIEW.norm_mat[i][3]*camera.scale[i]
-
-/* UNRESOLVED: extent 653 != 710 */
+/* 00439d70 */
 void airstrike_camera(Point3D *campos, Point3D *lookpos)
 {
-    Point3D basis[3];
-    enum { RIGHT, UP, FORWARD };
+    Point3D right, up, forward;
+    double vertical_offset;
+
     VIEW.defwidth = 1.2;
     VIEW.width = 0.35265395f;
     VIEW.size[0] = 600;
     VIEW.size[1] = 360;
+    VIEW.topleft[0] = VIEW.topleft[1] = 0;
     VIEW.centre[0] = 300;
     VIEW.centre[1] = 180;
-    VIEW.topleft[1] = VIEW.topleft[0] = 0;
-    basis[FORWARD].x = lookpos->x - campos->x;
-    basis[FORWARD].y = lookpos->y - campos->y;
-    basis[FORWARD].z = lookpos->z - campos->z;
-    basis[UP].x = basis[UP].y = 0;
-    basis[UP].z = -1;
-    normalize_vector(&basis[FORWARD]);
-    CROSS(basis[RIGHT],basis[UP],basis[FORWARD]);
-    normalize_vector(&basis[RIGHT]);
-    CROSS(basis[UP],basis[FORWARD],basis[RIGHT]);
-    camera.scale[0] = 1.0/(VIEW.width * 0.5f);
-    camera.scale[1] = 1.0/(VIEW.width * 360.0f * (1.0f/600.0f) * 0.5);
+
+    forward.x = lookpos->x - campos->x;
+    forward.y = lookpos->y - campos->y;
+    forward.z = lookpos->z - campos->z;
+    matvec_normalise(&forward);
+    up.x = 0;
+    up.y = 0;
+    up.z = -1;
+    inasm_MAT_cross(&up, &forward, &right);
+    matvec_normalise(&right);
+    inasm_MAT_cross(&forward, &right, &up);
+
+    camera.scale[0] = 1.0 / (VIEW.width * 0.5f);
+    camera.scale[1] = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);
     camera.scale[2] = 1;
     VIEW.vrp = *campos;
-    VIEW_ROW(0,basis[RIGHT]);
-    VIEW_ROW(1,basis[UP]);
-    VIEW_ROW(2,basis[FORWARD]);
-    SCALE_ROW(0,basis[RIGHT]);
-    SCALE_ROW(1,basis[UP]);
-    VIEW.orth_mat[2][0] = basis[FORWARD].x;
-    VIEW.orth_mat[2][1] = basis[FORWARD].y;
-    VIEW.orth_mat[2][2] = basis[FORWARD].z;
-    VIEW.orth_mat[2][3] = VIEW.norm_mat[2][3];
+
+    VIEW.norm_mat[0][0] = right.x;
+    VIEW.norm_mat[0][1] = right.y;
+    VIEW.norm_mat[0][2] = right.z;
+    VIEW.norm_mat[0][3] = -(right.x * campos->x + right.y * campos->y + right.z * campos->z);
+    VIEW.norm_mat[1][0] = up.x;
+    VIEW.norm_mat[1][1] = up.y;
+    VIEW.norm_mat[1][2] = up.z;
+    VIEW.norm_mat[1][3] = -(up.x * campos->x + up.y * campos->y + up.z * campos->z);
+    VIEW.norm_mat[2][0] = forward.x;
+    VIEW.norm_mat[2][1] = forward.y;
+    VIEW.norm_mat[2][2] = forward.z;
+    VIEW.norm_mat[2][3] = -(forward.x * campos->x + forward.y * campos->y + forward.z * campos->z);
+
+    VIEW.orth_mat[0][0] = right.x * camera.scale[0];
+    VIEW.orth_mat[0][1] = right.y * camera.scale[0];
+    VIEW.orth_mat[0][2] = right.z * camera.scale[0];
+    VIEW.orth_mat[0][3] = -(right.x * campos->x + right.y * campos->y + right.z * campos->z) * camera.scale[0];
+    VIEW.orth_mat[1][0] = up.x * camera.scale[1];
+    VIEW.orth_mat[1][1] = up.y * camera.scale[1];
+    VIEW.orth_mat[1][2] = up.z * camera.scale[1];
+    vertical_offset = -(up.x * campos->x + up.y * campos->y + up.z * campos->z) * camera.scale[1];
+    VIEW.orth_mat[1][3] = vertical_offset;
+    VIEW.orth_mat[2][0] = forward.x;
+    VIEW.orth_mat[2][1] = forward.y;
+    VIEW.orth_mat[2][2] = forward.z;
+    VIEW.orth_mat[2][3] = -(forward.x * campos->x + forward.y * campos->y + forward.z * campos->z);
 }

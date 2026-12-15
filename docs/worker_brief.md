@@ -8,7 +8,9 @@ You own only the lane assigned to you.
 - Write only in `candidates/<lane>/` and `build/<lane>/`. Never edit `src/`, `tools/`, `config/`, `docs/`,
   `research/`, `recovery.json`; never commit; never run `promote.py --publish`; never touch `assets/`.
 - Genuine source only: no inline asm, `_emit`, `#pragma aux` code bytes, byte arrays standing in for code, copied
-  machine code, fabricated padding. Readable C with real types, structs, control flow.
+  machine code, fabricated padding. Readable C with real types, structs, control flow. Only exception (D45): you may
+  include `inasm.h` and call its six routines in the functions listed in `config/inline_routines.json`. Put the include
+  after the file's variable definitions, since its declarations can move them. Never edit it.
 - Only STRICT counts. RELOC_NORMALIZED (bytes equal except unbound relocation fields) is reported separately and
   is a valid intermediate result. Never claim STRICT for anything the tools did not print as STRICT.
 - Stop a hypothesis family after ~8 tries without new evidence; record what you tried and why it failed.

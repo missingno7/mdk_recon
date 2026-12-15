@@ -4065,19 +4065,29 @@
   "FALL3D_Action": {
    "va": "004114a4",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#004114a4 FALL3D_Action high | research/crosswalk/names.csv#004114a4 FALL3D_Action high | MAIN.SYM FALL3D_Action via research/crosswalk/ | calls SOUND_SetVolume, FALL3D_CityGrindVolume, FALL3D_FadeToBlack, FALL3D_FadeToWhite, FALL3D_Intro, FALL3D_HandleAliens et al. | shared immediates 0x7f | TU inferred by stem and order",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/fall_3d.c FALL3D_Action_ full extent 1352",
+   "provenance": "promote / src/main/fall_3d.c",
    "aliases": [],
    "previous": {
     "va": "004114a4",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM FALL3D_Action via research/crosswalk/ | calls SOUND_SetVolume, FALL3D_CityGrindVolume, FALL3D_FadeToBlack, FALL3D_FadeToWhite, FALL3D_Intro, FALL3D_HandleAliens et al. | shared immediates 0x7f | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
-    "aliases": []
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#004114a4 FALL3D_Action high | research/crosswalk/names.csv#004114a4 FALL3D_Action high | MAIN.SYM FALL3D_Action via research/crosswalk/ | calls SOUND_SetVolume, FALL3D_CityGrindVolume, FALL3D_FadeToBlack, FALL3D_FadeToWhite, FALL3D_Intro, FALL3D_HandleAliens et al. | shared immediates 0x7f | TU inferred by stem and order",
+    "provenance": "original",
+    "aliases": [],
+    "previous": {
+     "va": "004114a4",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM FALL3D_Action via research/crosswalk/ | calls SOUND_SetVolume, FALL3D_CityGrindVolume, FALL3D_FadeToBlack, FALL3D_FadeToWhite, FALL3D_Intro, FALL3D_HandleAliens et al. | shared immediates 0x7f | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/fall_3d.c"
   },
   "FALL3D_CityGrindVolume": {
    "aliases": [],
@@ -4229,24 +4239,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00410c28",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/fall_3d.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x410ca1 call 0x47070c write_palette. mac/pc_names high Mac +00067408 | fall_3d PC 8/32 Mac 8/28 | bytes PC/Mac 152/292 | calls 1/2 | PS1 low FALL_3D.CPP 1495-1532 | FP 256 | called by FALL3D_Intro, FALL3D_Action | same spacing to FALL3D_UnInit, FALL3D_FadeToWhite",
-   "witness": {
-    "public": "FALL3D_Intro_",
-    "site": 4264727,
-    "target": 4262952,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_FadeToBlack_ full extent 152",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00410c28",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00410c28 FALL3D_FadeToBlack high | research/crosswalk/names.csv#00410c28 FALL3D_FadeToBlack low | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 00411317",
+    "evidence": "PC callee edges 0x410ca1 call 0x47070c write_palette. mac/pc_names high Mac +00067408 | fall_3d PC 8/32 Mac 8/28 | bytes PC/Mac 152/292 | calls 1/2 | PS1 low FALL_3D.CPP 1495-1532 | FP 256 | called by FALL3D_Intro, FALL3D_Action | same spacing to FALL3D_UnInit, FALL3D_FadeToWhite",
     "witness": {
      "public": "FALL3D_Intro_",
      "site": 4264727,
@@ -4259,14 +4263,30 @@
      "va": "00410c28",
      "status": "hypothesis",
      "tu": "src/main/fall_3d.c",
-     "provenance": "promote / src/main/fall_3d.c",
-     "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 00411317",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00410c28 FALL3D_FadeToBlack high | research/crosswalk/names.csv#00410c28 FALL3D_FadeToBlack low | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 00411317",
      "witness": {
       "public": "FALL3D_Intro_",
       "site": 4264727,
       "target": 4262952,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00410c28",
+      "status": "hypothesis",
+      "tu": "src/main/fall_3d.c",
+      "provenance": "promote / src/main/fall_3d.c",
+      "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 00411317",
+      "witness": {
+       "public": "FALL3D_Intro_",
+       "site": 4264727,
+       "target": 4262952,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -4276,24 +4296,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00410cc0",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/fall_3d.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x410d6d call 0x47070c write_palette. mac/pc_names high Mac +00067558 | fall_3d PC 9/32 Mac 9/28 | bytes PC/Mac 272/472 | calls 1/2 | PS1 low FALL_3D.CPP 1540-1591 | FP 256 | called by FALL3D_Intro, FALL3D_Action | same spacing to FALL3D_FadeToBlack, FALL3D_UnInit",
-   "witness": {
-    "public": "FALL3D_Intro_",
-    "site": 4264155,
-    "target": 4263104,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_FadeToWhite_ full extent 272",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00410cc0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00410cc0 FALL3D_FadeToWhite high | research/crosswalk/names.csv#00410cc0 FALL3D_FadeToWhite low | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004110db",
+    "evidence": "PC callee edges 0x410d6d call 0x47070c write_palette. mac/pc_names high Mac +00067558 | fall_3d PC 9/32 Mac 9/28 | bytes PC/Mac 272/472 | calls 1/2 | PS1 low FALL_3D.CPP 1540-1591 | FP 256 | called by FALL3D_Intro, FALL3D_Action | same spacing to FALL3D_FadeToBlack, FALL3D_UnInit",
     "witness": {
      "public": "FALL3D_Intro_",
      "site": 4264155,
@@ -4306,14 +4320,30 @@
      "va": "00410cc0",
      "status": "hypothesis",
      "tu": "src/main/fall_3d.c",
-     "provenance": "promote / src/main/fall_3d.c",
-     "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004110db",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00410cc0 FALL3D_FadeToWhite high | research/crosswalk/names.csv#00410cc0 FALL3D_FadeToWhite low | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004110db",
      "witness": {
       "public": "FALL3D_Intro_",
       "site": 4264155,
       "target": 4263104,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00410cc0",
+      "status": "hypothesis",
+      "tu": "src/main/fall_3d.c",
+      "provenance": "promote / src/main/fall_3d.c",
+      "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004110db",
+      "witness": {
+       "public": "FALL3D_Intro_",
+       "site": 4264155,
+       "target": 4263104,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -4683,24 +4713,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00411aa4",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/fall_3d.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x411ab8 call 0x472730 begin_scene, 0x411ac4 call 0x4710a8 begin_batch, 0x411c85 call 0x479e26 qsort, 0x411cb5 call 0x46e1e8 project_point, 0x411d2d call 0x4797c0 __CHP. mac/pc_names high Mac +000683b8 | fall_3d PC 17/32 Mac 13/28 | bytes PC/Mac 968/1160 | calls 11/7 | FP 32 | called by FALL3D_Intro | calls STREAMER_Draw2, DRAW_objects, DRAW_objects_nosort | same spacing to FALL3D_HandleAliens, FALL3D_HandleMissile",
-   "witness": {
-    "public": "FALL3D_Intro_",
-    "site": 4264631,
-    "target": 4266660,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_RenderAliens_ full extent 968",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00411aa4",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00411aa4 FALL3D_RenderAliens high | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004112b7",
+    "evidence": "PC callee edges 0x411ab8 call 0x472730 begin_scene, 0x411ac4 call 0x4710a8 begin_batch, 0x411c85 call 0x479e26 qsort, 0x411cb5 call 0x46e1e8 project_point, 0x411d2d call 0x4797c0 __CHP. mac/pc_names high Mac +000683b8 | fall_3d PC 17/32 Mac 13/28 | bytes PC/Mac 968/1160 | calls 11/7 | FP 32 | called by FALL3D_Intro | calls STREAMER_Draw2, DRAW_objects, DRAW_objects_nosort | same spacing to FALL3D_HandleAliens, FALL3D_HandleMissile",
     "witness": {
      "public": "FALL3D_Intro_",
      "site": 4264631,
@@ -4713,14 +4737,30 @@
      "va": "00411aa4",
      "status": "hypothesis",
      "tu": "src/main/fall_3d.c",
-     "provenance": "promote / src/main/fall_3d.c",
-     "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004112b7",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00411aa4 FALL3D_RenderAliens high | reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004112b7",
      "witness": {
       "public": "FALL3D_Intro_",
       "site": 4264631,
       "target": 4266660,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00411aa4",
+      "status": "hypothesis",
+      "tu": "src/main/fall_3d.c",
+      "provenance": "promote / src/main/fall_3d.c",
+      "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Intro_ at 004112b7",
+      "witness": {
+       "public": "FALL3D_Intro_",
+       "site": 4264631,
+       "target": 4266660,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -8447,24 +8487,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00434838",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/stream.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x4348f1 call 0x4350dc STREAM_CreatePlanet, 0x434963 call 0x46de70 make_xform_deg, 0x43496a call 0x46dba0 matmult, 0x434971 call 0x438f50 mat_normalise3x4, 0x43498d call 0x4351a0 STREAM_FreeAlien. mac/pc_names high Mac +0000b108 | stream PC 3/30 Mac 3/26 | bytes PC/Mac 1836/2112 | calls 11/11 | PS1 medium STREAM.CPP 808-982 | FP 163840, 168, 186, 22.5, 0.8 | called by STREAM_init, STREAM_HandlePlayer | calls STREAM_CreateLightBlob, STREAM_CreatePlanet, STREAM_FreeAlien, mat_normalise3x4, matvec_normalise | same spacing to STREAM_GetAlien, STREAM_CreateLightBlob",
-   "witness": {
-    "public": "STREAM_HandlePlayer_",
-    "site": 4414722,
-    "target": 4409400,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/stream.c",
+   "evidence": "src/main/stream.c STREAM_AddLayer_ full extent 1836",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00434838",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/stream.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00434838 STREAM_AddLayer high | research/crosswalk/names.csv#00434838 STREAM_AddLayer medium | reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d02",
+    "evidence": "PC callee edges 0x4348f1 call 0x4350dc STREAM_CreatePlanet, 0x434963 call 0x46de70 make_xform_deg, 0x43496a call 0x46dba0 matmult, 0x434971 call 0x438f50 mat_normalise3x4, 0x43498d call 0x4351a0 STREAM_FreeAlien. mac/pc_names high Mac +0000b108 | stream PC 3/30 Mac 3/26 | bytes PC/Mac 1836/2112 | calls 11/11 | PS1 medium STREAM.CPP 808-982 | FP 163840, 168, 186, 22.5, 0.8 | called by STREAM_init, STREAM_HandlePlayer | calls STREAM_CreateLightBlob, STREAM_CreatePlanet, STREAM_FreeAlien, mat_normalise3x4, matvec_normalise | same spacing to STREAM_GetAlien, STREAM_CreateLightBlob",
     "witness": {
      "public": "STREAM_HandlePlayer_",
      "site": 4414722,
@@ -8477,14 +8511,30 @@
      "va": "00434838",
      "status": "hypothesis",
      "tu": "src/main/stream.c",
-     "provenance": "promote / src/main/stream.c",
-     "evidence": "reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d02",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00434838 STREAM_AddLayer high | research/crosswalk/names.csv#00434838 STREAM_AddLayer medium | reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d02",
      "witness": {
       "public": "STREAM_HandlePlayer_",
       "site": 4414722,
       "target": 4409400,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00434838",
+      "status": "hypothesis",
+      "tu": "src/main/stream.c",
+      "provenance": "promote / src/main/stream.c",
+      "evidence": "reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d02",
+      "witness": {
+       "public": "STREAM_HandlePlayer_",
+       "site": 4414722,
+       "target": 4409400,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -8503,10 +8553,20 @@
    "kind": "func",
    "va": "00436828",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00436828 STREAM_CreateCamera high | research/crosswalk/names.csv#00436828 STREAM_CreateCamera low",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/stream.c",
+   "evidence": "src/main/stream.c STREAM_CreateCamera_ full extent 728",
+   "name_class": "original",
+   "tu": "src/main/stream.c",
+   "previous": {
+    "kind": "func",
+    "va": "00436828",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00436828 STREAM_CreateCamera high | research/crosswalk/names.csv#00436828 STREAM_CreateCamera low",
+    "name_class": "original"
+   }
   },
   "STREAM_CreateLightBlob": {
    "aliases": [],
@@ -8775,16 +8835,16 @@
   "STREAM_GetLookMatInStream": {
    "va": "004366f4",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x436705 call 0x436668 STREAM_GetPosInStream, 0x436710 call 0x436668 STREAM_GetPosInStream, 0x436739 call 0x438f9c matvec_normalise, 0x43679d call 0x438f9c matvec_normalise. mac/pc_names high Mac +0000dc20 | stream PC 19/30 Mac 18/26 | bytes PC/Mac 308/320 | calls 4/6 | PS1 high STREAM.CPP 1933-1965 | same DB name | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | calls STREAM_GetPosInStream, matvec_normalise | same spacing to STREAM_GetPosInStream, STREAM_CreateCamera / crosswalk/names high calls STREAM_GetPosInStream | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | in STREAM_HandlePlayer between animate_alien and make_xform_deg_xyzs at PS 800f2594 / PC 00435d2b",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/stream.c STREAM_GetLookMatInStream_ full extent 308",
+   "provenance": "promote / src/main/stream.c",
    "aliases": [],
    "tu": "src/main/stream.c",
    "previous": {
     "va": "004366f4",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#004366f4 STREAM_GetLookMatInStream high | research/crosswalk/names.csv#004366f4 STREAM_GetLookMatInStream high | reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d2c",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x436705 call 0x436668 STREAM_GetPosInStream, 0x436710 call 0x436668 STREAM_GetPosInStream, 0x436739 call 0x438f9c matvec_normalise, 0x43679d call 0x438f9c matvec_normalise. mac/pc_names high Mac +0000dc20 | stream PC 19/30 Mac 18/26 | bytes PC/Mac 308/320 | calls 4/6 | PS1 high STREAM.CPP 1933-1965 | same DB name | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | calls STREAM_GetPosInStream, matvec_normalise | same spacing to STREAM_GetPosInStream, STREAM_CreateCamera / crosswalk/names high calls STREAM_GetPosInStream | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | in STREAM_HandlePlayer between animate_alien and make_xform_deg_xyzs at PS 800f2594 / PC 00435d2b",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/stream.c",
@@ -8792,24 +8852,40 @@
      "va": "004366f4",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d2c",
-     "provenance": "promote / src/main/stream.c",
+     "evidence": "research/mac/pc_names.csv#004366f4 STREAM_GetLookMatInStream high | research/crosswalk/names.csv#004366f4 STREAM_GetLookMatInStream high | reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d2c",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/stream.c",
      "previous": {
       "va": "004366f4",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM STREAM_GetLookMatInStream via research/crosswalk/ | calls STREAM_GetPosInStream | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | in STREAM_HandlePlayer between animate_alien and make_xform_deg_xyzs at PS 800f2594 / PC 00435d2b",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/stream.c STREAM_HandlePlayer_ at 00435d2c",
+      "provenance": "promote / src/main/stream.c",
+      "aliases": [],
+      "tu": "src/main/stream.c",
+      "previous": {
+       "va": "004366f4",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM STREAM_GetLookMatInStream via research/crosswalk/ | calls STREAM_GetPosInStream | called by STREAM_HandleGunter, STREAM_HandlePower150, STREAM_HandlePlayer, STREAM_HandleProf | in STREAM_HandlePlayer between animate_alien and make_xform_deg_xyzs at PS 800f2594 / PC 00435d2b",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "STREAM_HandlePlayer_",
+       "site": 4414764,
+       "target": 4417268,
+       "same_object": true
+      }
      },
      "witness": {
       "public": "STREAM_HandlePlayer_",
       "site": 4414764,
       "target": 4417268,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "STREAM_HandlePlayer_",
@@ -8818,12 +8894,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "STREAM_HandlePlayer_",
-    "site": 4414764,
-    "target": 4417268,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -12163,10 +12233,20 @@
    "kind": "func",
    "va": "00439d70",
    "aliases": [],
-   "status": "original-candidate",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00439d70 airstrike_camera medium",
-   "name_class": "original-candidate"
+   "status": "matched",
+   "provenance": "promote / src/main/strikean.c",
+   "evidence": "src/main/strikean.c airstrike_camera_ full extent 710",
+   "name_class": "original-candidate",
+   "tu": "src/main/strikean.c",
+   "previous": {
+    "kind": "func",
+    "va": "00439d70",
+    "aliases": [],
+    "status": "original-candidate",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#00439d70 airstrike_camera medium",
+    "name_class": "original-candidate"
+   }
   },
   "alarm_ticks": {
    "va": "00573aec",
@@ -12784,24 +12864,38 @@
   "anim_apply_matrix_track": {
    "va": "0043af28",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "Only caller is the CALL at 0043adfd in animate_alien_model_, taken when the track ascale (+10h) is zero, with EAX frame, EDX object, EBX track. Body 0043af28..0043b104 decodes a fixed point matrix per frame after the base vertices and writes the object vertices. Immediately follows its caller in tr_alien. Reconstructed name; the Mac symbol animate_tform is the candidate original name.",
-   "provenance": "Supervisor review round 8, reconstructed role",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c anim_apply_matrix_track_ full extent 476",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [],
    "previous": {
     "va": "0043af28",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
-    "provenance": "label",
+    "status": "confirmed",
+    "evidence": "Only caller is the CALL at 0043adfd in animate_alien_model_, taken when the track ascale (+10h) is zero, with EAX frame, EDX object, EBX track. Body 0043af28..0043b104 decodes a fixed point matrix per frame after the base vertices and writes the object vertices. Immediately follows its caller in tr_alien. Reconstructed name; the Mac symbol animate_tform is the candidate original name.",
+    "provenance": "Supervisor review round 8, reconstructed role",
     "aliases": [],
     "previous": {
      "va": "0043af28",
      "kind": "func",
      "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
-     "provenance": "research/labels",
-     "aliases": []
+     "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
+     "provenance": "label",
+     "aliases": [],
+     "previous": {
+      "va": "0043af28",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "name_class": "label",
+     "name_candidate": {
+      "name": "animate_tform",
+      "name_class": "original-candidate",
+      "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium"
+     }
     },
     "name_class": "label",
     "name_candidate": {
@@ -12815,7 +12909,8 @@
     "name": "animate_tform",
     "name_class": "original-candidate",
     "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium"
-   }
+   },
+   "tu": "src/main/tr_alien.c"
   },
   "anim_bang": {
    "aliases": [],
@@ -16168,9 +16263,9 @@
   "check_connect": {
    "va": "0041c550",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#0041c550 check_connect high | research/crosswalk/names.csv#0041c550 check_connect medium | working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
-   "provenance": "original",
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alops.c tinertia_alien_ field 0045ec03, addend 00000000",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [
     "arena_name"
    ],
@@ -16178,11 +16273,28 @@
     "va": "0041c550",
     "kind": "func",
     "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
-    "provenance": "research/labels",
-    "aliases": []
+    "evidence": "research/mac/pc_names.csv#0041c550 check_connect high | research/crosswalk/names.csv#0041c550 check_connect medium | working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
+    "provenance": "original",
+    "aliases": [
+     "arena_name"
+    ],
+    "previous": {
+     "va": "0041c550",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/tr_alops.c",
+   "witness": {
+    "public": "tinertia_alien_",
+    "site": 4582403,
+    "target": 4310352
+   }
   },
   "check_hot": {
    "aliases": [],
@@ -17993,17 +18105,17 @@
   "cyl_bsp_coll": {
    "va": "004093e0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x409586 call 0x409680 cyl_bsp_coll_node. mac/pc_names high Mac +0004ffa4 | cyl_coll PC 1/7 Mac 1/7 | bytes PC/Mac 660/768 | calls 1/2 | PS1 high CYL_COLL.CPP 371-451 | same DB name | called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tpush_alien | calls cyl_bsp_coll_node | same spacing to cyl_bsp_col_plane, cyl_bsp_coll_node / crosswalk/names high called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tmove_bullet | in tmove_bullet between find_hit and BSP_RegisterHit at PS 8005b3d4 / PC 004628b4",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/share/cyl_coll.c cyl_bsp_coll_ full extent 660",
+   "provenance": "promote / src/share/cyl_coll.c",
    "aliases": [
     "bsp_sweep_box"
    ],
    "previous": {
     "va": "004093e0",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#004093e0 cyl_bsp_coll high | research/crosswalk/names.csv#004093e0 cyl_bsp_coll high | src/main/tr_alops.c tpush_alien_ field 00460207, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x409586 call 0x409680 cyl_bsp_coll_node. mac/pc_names high Mac +0004ffa4 | cyl_coll PC 1/7 Mac 1/7 | bytes PC/Mac 660/768 | calls 1/2 | PS1 high CYL_COLL.CPP 371-451 | same DB name | called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tpush_alien | calls cyl_bsp_coll_node | same spacing to cyl_bsp_col_plane, cyl_bsp_coll_node / crosswalk/names high called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tmove_bullet | in tmove_bullet between find_hit and BSP_RegisterHit at PS 8005b3d4 / PC 004628b4",
     "provenance": "original",
     "aliases": [
      "bsp_sweep_box"
@@ -18012,27 +18124,43 @@
      "va": "004093e0",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/tr_alops.c tpush_alien_ field 00460207, addend 00000000",
-     "provenance": "promote / src/main/tr_alops.c",
+     "evidence": "research/mac/pc_names.csv#004093e0 cyl_bsp_coll high | research/crosswalk/names.csv#004093e0 cyl_bsp_coll high | src/main/tr_alops.c tpush_alien_ field 00460207, addend 00000000",
+     "provenance": "original",
      "aliases": [
       "bsp_sweep_box"
      ],
      "previous": {
       "va": "004093e0",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM cyl_bsp_coll via research/crosswalk/ | called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tmove_bullet | in tmove_bullet between find_hit and BSP_RegisterHit at PS 8005b3d4 / PC 004628b4",
-      "provenance": "research/crosswalk high",
+      "status": "hypothesis",
+      "evidence": "src/main/tr_alops.c tpush_alien_ field 00460207, addend 00000000",
+      "provenance": "promote / src/main/tr_alops.c",
       "aliases": [
        "bsp_sweep_box"
       ],
       "previous": {
        "va": "004093e0",
        "kind": "func",
-       "status": "label",
-       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:119 | docs/bsp.md:81)",
-       "provenance": "research/labels",
-       "aliases": []
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM cyl_bsp_coll via research/crosswalk/ | called by camera_check_walls, push_damp, DAMP_CheckHang, GenerateBonesAirstrike, tmove_bullet | in tmove_bullet between find_hit and BSP_RegisterHit at PS 8005b3d4 / PC 004628b4",
+       "provenance": "research/crosswalk high",
+       "aliases": [
+        "bsp_sweep_box"
+       ],
+       "previous": {
+        "va": "004093e0",
+        "kind": "func",
+        "status": "label",
+        "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:119 | docs/bsp.md:81)",
+        "provenance": "research/labels",
+        "aliases": []
+       }
+      },
+      "tu": "src/main/tr_alops.c",
+      "witness": {
+       "public": "tpush_alien_",
+       "site": 4588039,
+       "target": 4232160
       }
      },
      "tu": "src/main/tr_alops.c",
@@ -18040,7 +18168,8 @@
       "public": "tpush_alien_",
       "site": 4588039,
       "target": 4232160
-     }
+     },
+     "name_class": "original"
     },
     "tu": "src/main/tr_alops.c",
     "witness": {
@@ -18050,20 +18179,15 @@
     },
     "name_class": "original"
    },
-   "tu": "src/main/tr_alops.c",
-   "witness": {
-    "public": "tpush_alien_",
-    "site": 4588039,
-    "target": 4232160
-   },
+   "tu": "src/share/cyl_coll.c",
    "name_class": "original"
   },
   "cyl_bsp_coll_node": {
    "va": "00409680",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#00409680 cyl_bsp_coll_node high | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
-   "provenance": "original",
+   "status": "hypothesis",
+   "evidence": "reviewed same-object placement, src/share/cyl_coll.c cyl_bsp_coll_ at 00409587",
+   "provenance": "promote / src/share/cyl_coll.c",
    "aliases": [
     "bsp_sweep_node"
    ],
@@ -18071,11 +18195,29 @@
     "va": "00409680",
     "kind": "func",
     "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
-    "provenance": "research/labels",
-    "aliases": []
+    "evidence": "research/mac/pc_names.csv#00409680 cyl_bsp_coll_node high | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
+    "provenance": "original",
+    "aliases": [
+     "bsp_sweep_node"
+    ],
+    "previous": {
+     "va": "00409680",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/share/cyl_coll.c",
+   "witness": {
+    "public": "cyl_bsp_coll_",
+    "site": 4232583,
+    "target": 4232832,
+    "same_object": true
+   }
   },
   "cyl_pt_in_tri": {
    "aliases": [],
@@ -23701,6 +23843,20 @@
      "site": 4307642,
      "target": 4787644
     }
+   }
+  },
+  "fall_world_up": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490d40",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c los2mat_ field 004123f8, addend 00000000",
+   "witness": {
+    "public": "los2mat_",
+    "site": 4269048,
+    "target": 4787520
    }
   },
   "fallback_material": {
@@ -29341,6 +29497,14 @@
     "evidence": "research/crosswalk/globals.csv#004920e0 powerupnames medium"
    }
   },
+  "inasm_fistp_temp": {
+   "kind": "data",
+   "va": "004d3a38",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Supervisor review round 8 (D45), functional role",
+   "evidence": "Only use is the fixed sequence MOV [004d3a38],EAX; FLD [004d3a38]; FISTP [004d3a38]; MOV EAX,[004d3a38], 14 times in five FALL3D functions (56 HIGHLOW fields, no other reference). Mac and cd symbols name that operation inasm_fistp(float). Uninitialised dword in .bss outside the fall_3d contribution, between abortcon and bni. Functional name."
+  },
   "init_application": {
    "aliases": [],
    "kind": "func",
@@ -32227,30 +32391,40 @@
    "aliases": [],
    "kind": "func",
    "va": "004123e8",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/fall_3d.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#004123e8 los2mat medium | reviewed same-object placement, src/main/fall_3d.c FALL3D_HandleMissile_ at 00411fb3",
-   "witness": {
-    "public": "FALL3D_HandleMissile_",
-    "site": 4267955,
-    "target": 4269032,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c los2mat_ full extent 384",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004123e8",
     "status": "hypothesis",
     "tu": "src/main/fall_3d.c",
-    "provenance": "promote / src/main/fall_3d.c",
-    "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_HandleMissile_ at 00411fb3",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#004123e8 los2mat medium | reviewed same-object placement, src/main/fall_3d.c FALL3D_HandleMissile_ at 00411fb3",
     "witness": {
      "public": "FALL3D_HandleMissile_",
      "site": 4267955,
      "target": 4269032,
      "same_object": true
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004123e8",
+     "status": "hypothesis",
+     "tu": "src/main/fall_3d.c",
+     "provenance": "promote / src/main/fall_3d.c",
+     "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_HandleMissile_ at 00411fb3",
+     "witness": {
+      "public": "FALL3D_HandleMissile_",
+      "site": 4267955,
+      "target": 4269032,
+      "same_object": true
+     }
+    },
+    "name_class": "original-candidate"
    },
    "name_class": "original-candidate"
   },
@@ -32417,8 +32591,8 @@
    "va": "0046e170",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046e170 make_rform_deg_xy high | src/share/xform3d.c make_rform_deg_xy_ full extent 120",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c make_rform_deg_xy_ full extent 120",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -32434,8 +32608,8 @@
    "va": "0046de70",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046de70 make_xform_deg high | research/crosswalk/names.csv#0046de70 make_xform_deg high | src/share/xform3d.c make_xform_deg_ full extent 236",
-   "provenance": "original",
+   "evidence": "src/share/xform3d.c make_xform_deg_ full extent 236",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [],
    "tu": "src/share/xform3d.c",
    "previous": {
@@ -32475,8 +32649,8 @@
    "va": "0046dfe8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046dfe8 make_xform_deg_xyzs high | research/crosswalk/names.csv#0046dfe8 make_xform_deg_xyzs high | src/share/xform3d.c make_xform_deg_xyzs_ full extent 236",
-   "provenance": "original",
+   "evidence": "src/share/xform3d.c make_xform_deg_xyzs_ full extent 236",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [],
    "tu": "src/share/xform3d.c",
    "previous": {
@@ -32504,8 +32678,8 @@
    "va": "0046df5c",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046df5c make_xform_deg_xz high | research/crosswalk/names.csv#0046df5c make_xform_deg_xz medium | src/share/xform3d.c make_xform_deg_xz_ full extent 140",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c make_xform_deg_xz_ full extent 140",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -32523,8 +32697,8 @@
    "va": "0046e0d4",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046e0d4 make_xform_deg_xzs high | research/crosswalk/names.csv#0046e0d4 make_xform_deg_xzs low | src/share/xform3d.c make_xform_deg_xzs_ full extent 156",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c make_xform_deg_xzs_ full extent 156",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -32598,18 +32772,27 @@
   "mat3_mul_vec": {
    "va": "0046dd38",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "Only caller is the CALL at 0043ac75 in animate_alien_model_. Body is 84 bytes of x87: EAX matrix rows at +0,+10h,+20h (columns +0,+4,+8 only, no translation), EDX input Point3D, EBX output Point3D stored at 0046dd7f..0046dd84. A 3x3 rotation of a vector; the caller passes alien rmat, offsets[frame] and a local whose x,y,z are then scaled into push. Reconstructed name.",
-   "provenance": "Supervisor review round 8, reconstructed role",
+   "status": "matched",
+   "evidence": "src/share/xform3d.c mat3_mul_vec_ full extent 84",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [],
    "previous": {
     "va": "0046dd38",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:150)",
-    "provenance": "research/labels",
-    "aliases": []
-   }
+    "status": "confirmed",
+    "evidence": "Only caller is the CALL at 0043ac75 in animate_alien_model_. Body is 84 bytes of x87: EAX matrix rows at +0,+10h,+20h (columns +0,+4,+8 only, no translation), EDX input Point3D, EBX output Point3D stored at 0046dd7f..0046dd84. A 3x3 rotation of a vector; the caller passes alien rmat, offsets[frame] and a local whose x,y,z are then scaled into push. Reconstructed name.",
+    "provenance": "Supervisor review round 8, reconstructed role",
+    "aliases": [],
+    "previous": {
+     "va": "0046dd38",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:150)",
+     "provenance": "research/labels",
+     "aliases": []
+    }
+   },
+   "tu": "src/share/xform3d.c"
   },
   "mat_find_mat": {
    "aliases": [
@@ -32766,8 +32949,8 @@
    "va": "0046dd8c",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046dd8c matmult3x3 medium | src/share/xform3d.c matmult3x3_ full extent 228",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c matmult3x3_ full extent 228",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -41997,8 +42180,8 @@
    "scope": "src/share/xform3d.c",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046da48 xform_sniper_scr medium | src/share/xform3d.c project_center_ full extent 68",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c project_center_ full extent 68",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -42020,8 +42203,8 @@
    "va": "0046da10",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046da10 xform_normal_scr medium | src/share/xform3d.c project_divide_ full extent 56",
-   "provenance": "label",
+   "evidence": "src/share/xform3d.c project_divide_ full extent 56",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [],
    "tu": "src/share/xform3d.c",
    "previous": {
@@ -42055,8 +42238,8 @@
    "scope": "src/share/xform3d.c",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046da8c xform_bullet1_scr medium | src/share/xform3d.c project_left_ full extent 68",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c project_left_ full extent 68",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -42081,8 +42264,8 @@
    "scope": "src/share/xform3d.c",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046dad0 xform_bullet2_scr medium | src/share/xform3d.c project_middle_ full extent 60",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c project_middle_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -42103,37 +42286,46 @@
   "project_point": {
    "va": "0046e1e8",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "Independent callee 46e1ee..46e246 applies 3x4 matrix and stores XYZ, tests against +/-Z at 46e249..46e2ca, clip bits at +14h, indirect projection call 46e2d2. Distinct from transformPoint.",
-   "provenance": "Independent PC review proof3",
+   "status": "matched",
+   "evidence": "src/share/xform3d.c project_point_ full extent 248",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [],
-   "tu": "src/main/endlev.c",
+   "tu": "src/share/xform3d.c",
    "previous": {
     "va": "0046e1e8",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ field 0040b511, addend 00000000",
-    "provenance": "promote / src/main/endlev.c",
+    "status": "confirmed",
+    "evidence": "Independent callee 46e1ee..46e246 applies 3x4 matrix and stores XYZ, tests against +/-Z at 46e249..46e2ca, clip bits at +14h, indirect projection call 46e2d2. Distinct from transformPoint.",
+    "provenance": "Independent PC review proof3",
     "aliases": [],
     "tu": "src/main/endlev.c",
     "previous": {
      "va": "0046e1e8",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:131)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ field 0040b511, addend 00000000",
+     "provenance": "promote / src/main/endlev.c",
+     "aliases": [],
+     "tu": "src/main/endlev.c",
+     "previous": {
+      "va": "0046e1e8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:131)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "ENDLEV_DrawPoly_",
+      "site": 4240657,
+      "target": 4645352
+     }
     },
     "witness": {
      "public": "ENDLEV_DrawPoly_",
      "site": 4240657,
      "target": 4645352
     }
-   },
-   "witness": {
-    "public": "ENDLEV_DrawPoly_",
-    "site": 4240657,
-    "target": 4645352
    }
   },
   "project_right": {
@@ -42143,8 +42335,8 @@
    "scope": "src/share/xform3d.c",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046db0c xform_bullet3_scr medium | src/share/xform3d.c project_right_ full extent 68",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c project_right_ full extent 68",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -48061,6 +48253,14 @@
     }
    }
   },
+  "stream_camera_up": {
+   "kind": "data",
+   "va": "00491cf8",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r9ina lane, supervisor review round 9",
+   "evidence": "Initialised float triple (0,0,-1) at 00491cf8. STREAM_CreateCamera passes it as the first operand of inasm_MAT_cross at 004368b1 and as the result at 004368eb, then copies it to the second row of VIEW.norm_mat: the up vector of the stream camera. Functional name."
+  },
   "stream_light": {
    "aliases": [],
    "kind": "data",
@@ -49715,16 +49915,16 @@
   "tinertia_alien": {
    "va": "0045e810",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x45e92e call 0x413c80 FAN_CheckConveyors, 0x45e985 call 0x45fec4 tpush_alien, 0x45ea61 call 0x45fec4 tpush_alien, 0x45eb3c call 0x43d884 destroy_alien_quiet_ds, 0x45ec02 call 0x41c550 check_connect. mac/pc_names high Mac +00041aa4 | tr_alops PC 9/39 Mac 9/39 | bytes PC/Mac 1032/1156 | calls 5/7 | PS1 high TR_ALOPS.CPP 545-714 | same DB name | FP -1.8, -200 | called by muse_move_alien, tmove_aliens | calls check_connect, FAN_CheckConveyors, destroy_alien_quiet_ds, tpush_alien | same spacing to tgrav_alien, ALIEN_Strafe / crosswalk/names high calls check_connect, destroy_alien_quiet_ds, xtpush_alien, FAN_CheckConveyors | called by tmove_aliens",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alops.c tinertia_alien_ full extent 1032",
+   "provenance": "promote / src/main/tr_alops.c",
    "aliases": [],
-   "tu": "src/main/muse5.c",
+   "tu": "src/main/tr_alops.c",
    "previous": {
     "va": "0045e810",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0045e810 tinertia_alien high | research/crosswalk/names.csv#0045e810 tinertia_alien high | src/main/muse5.c muse_move_alien_ field 004786d7, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x45e92e call 0x413c80 FAN_CheckConveyors, 0x45e985 call 0x45fec4 tpush_alien, 0x45ea61 call 0x45fec4 tpush_alien, 0x45eb3c call 0x43d884 destroy_alien_quiet_ds, 0x45ec02 call 0x41c550 check_connect. mac/pc_names high Mac +00041aa4 | tr_alops PC 9/39 Mac 9/39 | bytes PC/Mac 1032/1156 | calls 5/7 | PS1 high TR_ALOPS.CPP 545-714 | same DB name | FP -1.8, -200 | called by muse_move_alien, tmove_aliens | calls check_connect, FAN_CheckConveyors, destroy_alien_quiet_ds, tpush_alien | same spacing to tgrav_alien, ALIEN_Strafe / crosswalk/names high calls check_connect, destroy_alien_quiet_ds, xtpush_alien, FAN_CheckConveyors | called by tmove_aliens",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/muse5.c",
@@ -49732,23 +49932,38 @@
      "va": "0045e810",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/muse5.c muse_move_alien_ field 004786d7, addend 00000000",
-     "provenance": "promote / src/main/muse5.c",
+     "evidence": "research/mac/pc_names.csv#0045e810 tinertia_alien high | research/crosswalk/names.csv#0045e810 tinertia_alien high | src/main/muse5.c muse_move_alien_ field 004786d7, addend 00000000",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/muse5.c",
      "previous": {
       "va": "0045e810",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM tinertia_alien via research/crosswalk/ | calls check_connect, destroy_alien_quiet_ds, xtpush_alien, FAN_CheckConveyors | called by tmove_aliens",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/muse5.c muse_move_alien_ field 004786d7, addend 00000000",
+      "provenance": "promote / src/main/muse5.c",
+      "aliases": [],
+      "tu": "src/main/muse5.c",
+      "previous": {
+       "va": "0045e810",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM tinertia_alien via research/crosswalk/ | calls check_connect, destroy_alien_quiet_ds, xtpush_alien, FAN_CheckConveyors | called by tmove_aliens",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "muse_move_alien_",
+       "site": 4687575,
+       "target": 4581392
+      }
      },
      "witness": {
       "public": "muse_move_alien_",
       "site": 4687575,
       "target": 4581392
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "muse_move_alien_",
@@ -49756,11 +49971,6 @@
      "target": 4581392
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "muse_move_alien_",
-    "site": 4687575,
-    "target": 4581392
    },
    "name_class": "original"
   },
@@ -50311,27 +50521,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0046dcd4",
-   "status": "confirmed",
-   "tu": "src/main/endlev.c",
-   "provenance": "Independent PC review proof3",
-   "evidence": "Callee multiplies XYZ by 3 rows at 46dcd7..dd19 then adds translations +c/1c/2c, emits XYZ at 46dd2a..2f.",
-   "witness": {
-    "public": "tumblePoly_",
-    "site": 4240415,
-    "target": 4644052
-   },
+   "status": "matched",
+   "tu": "src/share/xform3d.c",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c transformPoint_ full extent 100",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046dcd4",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/endlev.c",
-    "provenance": "promote / src/main/endlev.c",
-    "evidence": "src/main/endlev.c tumblePoly_ field 0040b41f, addend 00000000",
+    "provenance": "Independent PC review proof3",
+    "evidence": "Callee multiplies XYZ by 3 rows at 46dcd7..dd19 then adds translations +c/1c/2c, emits XYZ at 46dd2a..2f.",
     "witness": {
      "public": "tumblePoly_",
      "site": 4240415,
      "target": 4644052
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046dcd4",
+     "status": "hypothesis",
+     "tu": "src/main/endlev.c",
+     "provenance": "promote / src/main/endlev.c",
+     "evidence": "src/main/endlev.c tumblePoly_ field 0040b41f, addend 00000000",
+     "witness": {
+      "public": "tumblePoly_",
+      "site": 4240415,
+      "target": 4644052
+     }
     }
    }
   },
@@ -52271,8 +52490,8 @@
    "va": "0046e2e0",
    "status": "matched",
    "tu": "src/share/xform3d.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046e2e0 xform_pt3D2D high | src/share/xform3d.c xform_pt3D2D_ full extent 44",
+   "provenance": "promote / src/share/xform3d.c",
+   "evidence": "src/share/xform3d.c xform_pt3D2D_ full extent 44",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -52302,8 +52521,8 @@
    "va": "0046db50",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046db50 xform_set_scr high | src/share/xform3d.c set_projection_ full extent 80",
-   "provenance": "original",
+   "evidence": "src/share/xform3d.c xform_set_scr_ full extent 80",
+   "provenance": "promote / src/share/xform3d.c",
    "aliases": [
     "set_projection"
    ],

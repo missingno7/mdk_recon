@@ -7,6 +7,7 @@
 
 void SOUND_SetVolume(s3d *snd, int vol);
 #include "fall_3d.h"
+#include "inasm.h"
 typedef struct ColourTree ColourTree;
 void COL_GeneratePaletteTree(ColourTree *, Colour *);
 void COL_GenerateTransparencyLUT(ColourTree *, Colour *, int, byte *);
@@ -415,8 +416,6 @@ void FALL3D_UnInit(void)
     memblock_reset_level();
 }
 
-static int fall_round(float);
-/* UNRESOLVED: shape */
 void FALL3D_FadeToBlack(float fadefrac, byte *lut)
 {
     byte newlut[768];
@@ -427,23 +426,22 @@ void FALL3D_FadeToBlack(float fadefrac, byte *lut)
     else if (fadefrac > 1.0)
         fadefrac = 1.0f;
 
-    scale = fall_round(fadefrac * 256.0f);
+    scale = inasm_fistp(fadefrac * 256.0f);
     for (i = 0; i < 768; ++i)
         newlut[i] = (lut[i] * scale) >> 8;
     write_palette(0, 256, newlut);
 }
-/* UNRESOLVED: shape */
 void FALL3D_FadeToWhite(float fadefrac, byte *lut, int incbackgrnd)
 {
-    byte newlut[768];
     int i, scale, shade;
+    byte newlut[768];
 
     if (fadefrac < 0.0)
         fadefrac = 0;
     else if (fadefrac > 1.0)
         fadefrac = 1.0f;
 
-    scale = fall_round(fadefrac * 256.0f);
+    scale = inasm_fistp(fadefrac * 256.0f);
     shade = (256 - scale) * 255;
     if (incbackgrnd) {
         for (i = 0; i < 768; ++i)
@@ -681,7 +679,6 @@ void FALL3D_RenderFrame(int);
 alien_data *FALL3D_CreateMissile(void);
 alien_data *FALL3D_CreatePickup(char *name);
 alien_data *FALL3D_CreateRadar(void);
-/* UNRESOLVED: shape */
 int FALL3D_Action(void)
 {
     static Point3D campos;
@@ -781,7 +778,7 @@ int FALL3D_Action(void)
         fall.camfallspeed -= g_timing.g_frame_dt * (-100.0 / 3);
         if (fall.camfallspeed > 0.0)
             fall.camfallspeed = 0;
-        fall.cloudcolour = fall_round(fall.camfallspeed * -0.015 * 3072.0);
+        fall.cloudcolour = inasm_fistp(fall.camfallspeed * -0.015 * 3072.0);
     } else
         campos.z = FALL_POS(fall.kurt).z + 10.0;
     FALL3D_CreateCamera(&campos);
@@ -838,11 +835,10 @@ int F3Dcompare(const sorty **s1, const sorty **s2)
 }
 
 extern float viewMatrix[12];
-extern struct Batch fall_batch;
-extern matdef *fall_explosion_frames[];
+extern struct Batch main_batch;
+extern matdef *explosion_materials[];
 void STREAMER_Draw2(STREAMER *, float *);
 void DRAW_objects_nosort(Object *, int, float *, unsigned long);
-/* UNRESOLVED: shape */
 void FALL3D_RenderAliens(void)
 {
     alien_data *me = fall.kurt;
@@ -855,7 +851,7 @@ void FALL3D_RenderAliens(void)
     matdef *saved_frame;
 
     begin_scene();
-    begin_batch(&fall_batch);
+    begin_batch(&main_batch);
     for (; me; me = me->next) {
         if (me->ordercmdptr) {
             sorts[nsorts].depth = FALL_POS(me).z - 0.00001;
@@ -913,8 +909,8 @@ void FALL3D_RenderAliens(void)
         switch (it->kind) {
         case 1:
             if (projected.z > 0.0) {
-                blit.x = fall_round(projected.sy);
-                blit.y = fall_round(projected.sx);
+                blit.x = inasm_fistp(projected.sx);
+                blit.y = inasm_fistp(projected.sy);
                 blit.width = blit.height = (int)((VIEW.size[0] * 32.0) / (projected.z * VIEW.width));
                 blit.image_width = fall.picksize[0];
                 blit.image_height = fall.picksize[1];
@@ -936,7 +932,7 @@ void FALL3D_RenderAliens(void)
             saved_frame = it->model->matlkup[0];
             if (FALL_IMAGE_FRAME(me) < 0)
                 FALL_IMAGE_FRAME(me) = 0;
-            it->model->matlkup[0] = fall_explosion_frames[FALL_IMAGE_FRAME(me)];
+            it->model->matlkup[0] = explosion_materials[FALL_IMAGE_FRAME(me)];
             saved_materials = materials.active_textures;
             materials.active_textures = it->model->matlkup;
             DRAW_objects_nosort(it->model->objlist, it->model->numobjs, (float *)&me->saveId, 0);
@@ -950,7 +946,7 @@ void FALL3D_RenderAliens(void)
             break;
         }
     }
-    end_batch(&fall_batch);
+    end_batch(&main_batch);
     end_scene();
 }
 
@@ -1096,7 +1092,6 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
     return me->next;
 }
 
-/* UNRESOLVED: shape */
 void los2mat(float *mat, Point3D *los, Point3D *vup)
 {
     Point3D r3, r1, r2;
@@ -1107,9 +1102,7 @@ void los2mat(float *mat, Point3D *los, Point3D *vup)
     r2 = *los;
     r3 = *vup;
 
-    r1.x = r2.y * r3.z - r2.z * r3.y;
-    r1.y = r2.z * r3.x - r2.x * r3.z;
-    r1.z = r2.x * r3.y - r2.y * r3.x;
+    inasm_MAT_cross(&r2, &r3, &r1);
 
     sq = r1.x * r1.x + r1.y * r1.y + r1.z * r1.z;
     if (sq != 1.0 && sq > 0) {
@@ -1127,9 +1120,7 @@ void los2mat(float *mat, Point3D *los, Point3D *vup)
         r2.z *= inv;
     }
 
-    r3.x = r1.y * r2.z - r1.z * r2.y;
-    r3.y = r1.z * r2.x - r1.x * r2.z;
-    r3.z = r1.x * r2.y - r1.y * r2.x;
+    inasm_MAT_cross(&r1, &r2, &r3);
 
     mat[0] = r1.x;
     mat[4] = r1.y;
@@ -2344,7 +2335,7 @@ void FALL3D_RenderLandscape(void)
     sy = sx = VIEW.vrp.z * (1.0 / 5280.0);
     cx = -(VIEW.vrp.x * 0.36);
     cy = VIEW.vrp.y * 0.36;
-    row = fall_round(y + cy - ((fall.citysize[1] * 80) >> 8));
+    row = inasm_fistp(y + cy - ((fall.citysize[1] * 80) >> 8));
     nrows = fall.lastpodline - row;
     if (nrows < 24)
         nrows = 24;
@@ -2370,13 +2361,13 @@ void FALL3D_RenderLandscape(void)
     if (stereo) {
         shift = (int)((1.0 - fall.time * 0.015151515151515152 /* 1/66 */) * stereo_offset);
         cx += shift;
-        land.u = fall_round((x - (300 + shift) * sx) * 65536.0);
+        land.u = inasm_fistp((x - (300 + shift) * sx) * 65536.0);
     } else {
-        land.u = fall_round((x - 300.0f * sx) * 65536.0);
+        land.u = inasm_fistp((x - 300.0f * sx) * 65536.0);
     }
-    land.v = fall_round((y - 180.0f * sy) * 65536.0);
-    land.du = fall_round(sx * 65536.0);
-    land.dv = fall_round(sy * 65536.0);
+    land.v = inasm_fistp((y - 180.0f * sy) * 65536.0);
+    land.du = inasm_fistp(sx * 65536.0);
+    land.dv = inasm_fistp(sy * 65536.0);
     lockFrame(&land.frame, &land.pitch);
     land.palette = palette_remap;
     land.pitch -= 1200;
@@ -2395,10 +2386,10 @@ void FALL3D_RenderLandscape(void)
     draw_fall_landscape(&land);
     unlockFrame();
 
-    city.x = fall_round(cx);
-    city.y = fall_round(cy);
-    city.width = fall_round(192.0f / sx);
-    city.height = fall_round(192.0f / sy);
+    city.x = inasm_fistp(cx);
+    city.y = inasm_fistp(cy);
+    city.width = inasm_fistp(192.0f / sx);
+    city.height = inasm_fistp(192.0f / sy);
     city.image_width = fall.citysize[0];
     city.image_height = fall.citysize[1];
     city.image = fall.citygfx[(int)fall.cityframe];
@@ -2408,13 +2399,3 @@ void FALL3D_RenderLandscape(void)
 
 /* C approximation for the original shared x87 conversion slot.
  * Assumes nearest-even rounding and a result in the signed int range. */
-static int fall_round(float x)
-{
-    int i = (int)x;
-    float twice = (x - i) + (x - i);
-    if (twice > 1 || (twice == 1 && (i & 1)))
-        ++i;
-    if (-twice > 1 || (-twice == 1 && (i & 1)))
-        --i;
-    return i;
-}

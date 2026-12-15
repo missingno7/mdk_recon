@@ -25,8 +25,37 @@ BANNED = [
 ]
 
 
-def violations(text):
-    text = re.sub(r"\\\r?\n", "", text)
+INLINE = CONFIG/"inline_routines.json"
+ROUTINE = re.compile(r'#[ \t]*pragma[ \t]+aux[ \t]+(\w+)[ \t]*=[ \t]*((?:"[^"\n]*"[ \t]*)+)(parm[^"\n;]*);')
+MNEMONICS = {"fld", "fmul", "fadd", "faddp", "fsubp", "fxch", "fstp", "fistp", "mov"}
+
+
+def splice(text):
+    return re.sub(r"\\\r?\n", "", text)
+
+
+def inline_routines():
+    """D45: the reviewed original inline routines, as exact statements. Any change to the header needs a new pin."""
+    pin = load_json(INLINE)
+    path = ROOT/pin["header"]
+    if sha256_file(path) != pin["sha256"]:
+        raise ValueError(f"{pin['header']} differs from its D45 pin")
+    found = {}
+    for m in ROUTINE.finditer(splice(path.read_text(encoding="latin-1"))):
+        ops = [line.split()[0] for line in re.findall(r'"([^"]*)"', m[2])]
+        if not MNEMONICS.issuperset(ops):
+            raise ValueError(f"unreviewed instruction in {m[1]}")
+        found[m[1]] = " ".join(m[0].split())
+    if list(found) != pin["routines"]:
+        raise ValueError("inline routines differ from the D45 list")
+    return found
+
+
+def violations(text, inline=()):
+    """inline holds the exact statements that the reviewed header may contribute to preprocessed text."""
+    text = splice(text)
+    if inline:
+        text = ROUTINE.sub(lambda m: " " if " ".join(m[0].split()) in inline else m[0], text)
     clean = TOKENS.sub(lambda m: " " if m[0].startswith("/") else m[0][0]*2, text)
     bad = [reason for rx,reason in BANNED if re.search(rx,clean,re.I|re.M)]
     aliases = {"char", "uint8_t", "int8_t", "byte", "uchar", "u_char", "int8", "uint8", "__int8"}
@@ -51,6 +80,8 @@ def policy(path):
         return []
     if path.suffix.lower() not in (".c", ".h"):
         return ["expected C, header or assembly source"]
+    if path.resolve() == (ROOT/load_json(INLINE)["header"]).resolve():
+        return violations(path.read_text(encoding="latin-1"), inline_routines().values())
     return violations(path.read_text(encoding="latin-1"))
 
 
@@ -100,7 +131,7 @@ def compile_checked(src, tu, profile, segments=False, objects=None):
                 if rc:
                     raise ValueError(f"{src} compile failed\n{log}")
                 if out == expanded:
-                    bad = violations(out.read_text(encoding="latin-1"))
+                    bad = violations(out.read_text(encoding="latin-1"), inline_routines().values())
                     if bad:
                         raise ValueError(f"{src} after preprocessing: {bad}")
             stamp["preprocessed_sha256"] = sha256_file(expanded)

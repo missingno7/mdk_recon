@@ -1,5 +1,6 @@
 /* Inferred path share/xform3d.c from the TU map. No retail source path in this range. */
 #include "xform3d.h"
+#include "inasm.h"
 
 
 
@@ -75,44 +76,14 @@ void matmult(float *a, float *b, float *c)
 
 /* The affine kernel here also occurs inside project_point. Both C
  * reconstructions and the rotation-only kernel still differ in x87 scheduling. */
-/* UNRESOLVED: shape */
 void transformPoint(float *mat, Point3D *pnt, Point3D *out)
 {
-    float x, y, z;
-
-    x = pnt->x * mat[0];
-    y = pnt->x * mat[4];
-    z = pnt->x * mat[8];
-
-    x += pnt->y * mat[1];
-    y += pnt->y * mat[5];
-    z += pnt->y * mat[9];
-
-    x += pnt->z * mat[2];
-    y += pnt->z * mat[6];
-    z += pnt->z * mat[10];
-
-    out->x = x + mat[3];
-    out->y = y + mat[7];
-    out->z = z + mat[11];
+    inasm_MAT_vecmult34(mat, pnt, out);
 }
 
-/* UNRESOLVED: same-size */
 void mat3_mul_vec(float *mat, Point3D *pnt, Point3D *out)
 {
-    float x, y, z;
-
-    x = pnt->x * mat[0];
-    y = pnt->x * mat[4];
-    z = pnt->x * mat[8];
-
-    x += pnt->y * mat[1];
-    y += pnt->y * mat[5];
-    z += pnt->y * mat[9];
-
-    out->x = x + pnt->z * mat[2];
-    out->y = y + pnt->z * mat[6];
-    out->z = z + pnt->z * mat[10];
+    inasm_MAT_vecmult34_nt(mat, pnt, out);
 }
 
 void matmult3x3(float *a, float *b, float *c)
@@ -243,26 +214,9 @@ void make_rform_deg_xy(float angx, float angy, float *mat)
     *mat++ = cx * cy;
 }
 
-/* UNRESOLVED: shape */
 void project_point(float *mat, Point3D *pnt, Point3D2D *out)
 {
-    float x, y, z;
-
-    x = pnt->x * mat[0];
-    y = pnt->x * mat[4];
-    z = pnt->x * mat[8];
-
-    x += pnt->y * mat[1];
-    y += pnt->y * mat[5];
-    z += pnt->y * mat[9];
-
-    x += pnt->z * mat[2];
-    y += pnt->z * mat[6];
-    z += pnt->z * mat[10];
-
-    out->x = x + mat[3];
-    out->y = y + mat[7];
-    out->z = z + mat[11];
+    inasm_MAT_vecmult34(mat, pnt, (Point3D *)out);
 
     if (out->y > out->z)
         out->clipflags = 1;

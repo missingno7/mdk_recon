@@ -1,7 +1,7 @@
 # The inasm_ routines: evidence that the original used Watcom inline assembly
 
 2026-12-15, round 8. Experiment by the supervisor in `build/inasm/`, site census by lane r8dot ([r8dot.md](r8dot.md)).
-**Nothing here is accepted.** The gate rejects inline bodies and was not changed. Proposed decision: D45.
+**Approved as D45 on 2026-12-15.** The text below is the evidence as proposed; see the addendum for the result.
 
 ## Finding
 
@@ -59,3 +59,25 @@ tmove_bullet_ was only compiled once, without structural work.
 - The original header text is lost. The pragma form is inferred from the registers, names and surrounding code.
 - The two matrix routines have no surviving name. Their wrapper functions do.
 - tinertia_alien_ and FadeToWhite_ hits still need natural spelling (D43).
+
+## Addendum: result after approval (2026-12-15)
+
+The PS1 symbol table also names `vecmult34` and `vecmult34_nt`, so all six names are original. Within a few hours
+15 of the 22 functions became STRICT, all resistant in every earlier round:
+
+transformPoint_, mat3_mul_vec_, project_point_, cyl_bsp_coll_, FALL3D_FadeToBlack_, FALL3D_FadeToWhite_,
+FALL3D_Action_, FALL3D_RenderAliens_, los2mat_, tinertia_alien_, STREAM_AddLayer_, STREAM_CreateCamera_,
+STREAM_GetLookMatInStream_, airstrike_camera_, anim_apply_matrix_track_.
+
+What the rest of the C needed was ordinary: one swapped coordinate pair (RenderAliens), declaration orders, and
+removal of temporaries that earlier drafts had added to imitate the routine. The cameras, the two normal builders and
+the animation function came from lane r9ina ([r9ina.md](r9ina.md)).
+
+Two side results:
+- `project_point_` fixes the register declaration. The original saves ECX and uses it for the output pointer passed in
+  EBX. That happens without a `modify` list and not with an empty one.
+- `cyl_bsp_coll_` pins all 20 file variables of cyl_coll.c. Their order follows the documented rule (declaration
+  count, then name hash) exactly, with the current names, if `inasm.h` is included after them.
+
+Open: cyl_bsp_coll_node_ (best 128), FALL3D_RenderLandscape_ (30, six instructions), CalculateObjectTFBBOX_ (50),
+set_test_camera_ (100, also blocked by the D44 boundary proposal), tmove_bullet_, camera_check_walls_, BSP_PlaceObjects_.

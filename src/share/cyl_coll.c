@@ -30,6 +30,7 @@ int (*sweep_state_start)(Point3D *, Plane3D *, Point3D *, int, int, Triangle **)
 
 #include <stddef.h>
 #include <string.h>
+#include "inasm.h"
 
 #define SUBTRACT(out,a,b) \
     (out).x = (a).x - (b).x; \
@@ -41,7 +42,6 @@ int (*sweep_state_start)(Point3D *, Plane3D *, Point3D *, int, int, Triangle **)
     (pos).y = startpos.y + (time)*dir.y; \
     (pos).z = startpos.z + (time)*dir.z
 
-/* UNRESOLVED: extent 652 != 660 */
 Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *finalpos,
                        int maxslides, BspNode *root, Triangle *trilist, Point3D *vertlist,
                        float hitvalue, Plane3D **apln, CollisionCallback fn)
@@ -50,25 +50,24 @@ Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
     if (!vertlist || !root) return NULL;
     sweep_state_start = cyl_bsp_coll_trilist;
     vlist = vertlist;
-    nodes = root;
     startpos = *start;
-    endpos = *end;
     tlist = trilist;
+    endpos = *end;
+    cylinder = *cyl;
+    nodes = root;
+    stopmevalue = hitvalue;
     slid = 1;
-    memcpy(&cylinder, cyl, sizeof(cylinder));
+    SUBTRACT(origdir,endpos,startpos);
     hittri = NULL;
     hitpln = NULL;
-    SUBTRACT(origdir,endpos,startpos);
-    stopmevalue = hitvalue;
-    maxslidedot = origdir.x*origdir.x + origdir.y*origdir.y + origdir.z*origdir.z;
-    maxslidedot *= stopmevalue;
     callback = fn;
+    inasm_MAT_dot(&origdir, &origdir, &maxslidedot);
+    maxslidedot *= stopmevalue;
     cylmag = (fabs(cylinder.x) + fabs(cylinder.y) + fabs(cylinder.z))*2.0;
 
     while (maxslides >= 0 && slid) {
         hittri = NULL;
-        allow_slide = 0;
-        if (maxslides) allow_slide = 1;
+        allow_slide = maxslides ? 1 : 0;
         slid = 0;
         firstcolltime = 5000;
         SUBTRACT(dir,endpos,startpos);

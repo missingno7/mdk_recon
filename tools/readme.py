@@ -7,6 +7,7 @@ import re
 import progress
 import status
 import verify
+from common import CONFIG, load_json
 from datetime import date
 from pathlib import Path
 
@@ -23,6 +24,7 @@ def rows():
     result = {name: {key: (v["functions"], v["bytes"]) for key, v in group.items()}
             for name, group in groups.items()}
     result.update(coverage)
+    result["inline"] = inline(funcs, strict)
     return result
 
 
@@ -35,6 +37,12 @@ def bar(done, total):
 def badge(pct):
     colour = "red" if pct < 25 else "orange" if pct < 50 else "yellow" if pct < 75 else "green"
     return f"![STRICT](https://img.shields.io/badge/STRICT-{pct:.1f}%25-{colour})"
+
+
+def inline(funcs, strict):
+    """D45: accepted functions whose original bytes contain an inline assembly routine."""
+    used = {int(v, 16) for v in load_json(CONFIG / "inline_routines.json")["functions"]} & set(strict)
+    return len(used), sum(funcs[v]["size"] for v in used)
 
 
 def section(t):
@@ -75,6 +83,9 @@ def section(t):
         f"pending-binding (a symbol identity or BSS placement remains unproven). A further "
         f"{game['RELOC_NORMALIZED'][0]} functions ({game['RELOC_NORMALIZED'][1]:,} B) match only with relocation "
         "fields masked and are not counted. The Watcom runtime library and import thunks are excluded.",
+        "",
+        f"**D45:** {t['inline'][0]} of the STRICT game functions ({t['inline'][1]:,} B) contain one of the original's six "
+        "inline assembly routines, declared in `src/include/inasm.h`. The rest of each function is compiled C.",
         "",
         f"**D39** discharges object BSS bindings for {bss['discharged']} functions across "
         f"{bss['placements']} placements. Of these, {bss['closed']} are closed and "

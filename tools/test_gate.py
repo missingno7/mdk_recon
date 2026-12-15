@@ -516,6 +516,41 @@ class Proof(unittest.TestCase):
         self.assertTrue(gate.violations("typedef unsigned char u8; u8 b[]={0,1};"))
         self.assertFalse(gate.violations("/* __asm */ "+IDLE))
 
+    def test_d45_inline_routines(self):
+        """Only the pinned header's exact statements pass, and only after preprocessing."""
+        pin = gate.load_json(gate.INLINE)
+        header = gate.ROOT/pin["header"]
+        text = header.read_text(encoding="latin-1")
+        allowed = gate.inline_routines()
+        self.assertEqual(list(allowed),pin["routines"])
+        self.assertEqual(len(allowed),6)
+        self.assertFalse(gate.policy(header))
+        # a source file may not define one, not even with the reviewed text
+        self.assertTrue(gate.violations(text))
+        self.assertTrue(gate.policy(self.source(text)))
+        src = self.source('#include "inasm.h"\nint f(float a) { return inasm_fistp(a); }')
+        self.assertFalse(gate.policy(src))
+        gate.rebuild(src,TU,"base",(self.img,self.funcs,{}),{})
+        # changed instructions, registers, names, extra routines and every other construct stay forbidden
+        for old,new in [('"faddp st(1),st"','"faddp st(2),st"'),("parm [eax] [edx]","parm [edx] [eax]"),
+                        ("aux inasm_MAT_dot","aux inasm_MAT_dot2"),('"fxch st(1)"','0xd9 0xc9')]:
+            self.assertIn(old,text)
+            self.assertTrue(gate.violations(text.replace(old,new,1),allowed.values()),new)
+        for more in ['#pragma aux g = "nop" parm [eax];',"__asm { nop }","#pragma aux g = 0x90 parm [eax];"]:
+            self.assertTrue(gate.violations(text+"\n"+more,allowed.values()),more)
+        # hidden in another header: caught after preprocessing
+        (src.parent/"hidden.h").write_text('void g(int);\n#pragma aux g = "nop" parm [eax] modify exact [];\n')
+        src = self.source('#include "hidden.h"\nvoid f(void) { g(1); }')
+        with self.assertRaisesRegex(ValueError,"after preprocessing"):
+            gate.rebuild(src,TU,"base",(self.img,self.funcs,{}),{})
+        with patch.object(gate,"sha256_file",return_value="0"*64):
+            with self.assertRaisesRegex(ValueError,"D45 pin"):
+                gate.inline_routines()
+        # no other file in the tree defines an inline routine
+        for path in gate.SRC.rglob("*.[ch]"):
+            if path != header:
+                self.assertNotIn("pragma aux body",gate.violations(path.read_text(encoding="latin-1")),path)
+
     def test_preprocessor_policy(self):
         src = self.source("#define JOIN(x,y) x##y\nvoid idle(void){ JOIN(__as,m) { nop } }")
         self.assertFalse(gate.policy(src))

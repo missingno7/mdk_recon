@@ -290,16 +290,16 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
         }
     }
 }
-/* UNRESOLVED: shape */
+#include "inasm.h"
+
 void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
 {
-    Point3D *base;
     short *key;
     float mat[12];
     int i;
 
-    base = piece->baseframe;
-    key = (short *)(base + obj->nverts) + 12 * frame;
+    key = (short *)(piece->baseframe + obj->nverts);
+    key += 12 * frame;
 
     mat[0] = (float)key[0] / (32768 >> piece->rotfix);
     mat[1] = (float)key[1] / (32768 >> piece->rotfix);
@@ -314,28 +314,8 @@ void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
     mat[10] = (float)key[10] / (32768 >> piece->rotfix);
     mat[11] = (float)key[11] / (32768 >> piece->tlatefix);
 
-    for (i = 0; i < obj->nverts; ++i) {
-        Point3D *out = &obj->verts[i];
-        float x, y, z;
-
-        x = base->x * mat[0];
-        y = base->x * mat[4];
-        z = base->x * mat[8];
-
-        x += base->y * mat[1];
-        y += base->y * mat[5];
-        z += base->y * mat[9];
-
-        x += base->z * mat[2];
-        y += base->z * mat[6];
-        z += base->z * mat[10];
-
-        out->x = x + mat[3];
-        out->y = y + mat[7];
-        out->z = z + mat[11];
-
-        ++base;
-    }
+    for (i = 0; i < obj->nverts; ++i)
+        inasm_MAT_vecmult34(mat, &piece->baseframe[i], &obj->verts[i]);
 }
 
 
