@@ -2,7 +2,7 @@
 import json,glob,subprocess,sys
 out=sys.argv[1]; adds={}
 for a in sys.argv[2:]:
-    tu,rest=a.split('=',1); n,va=rest.split('@'); adds.setdefault(tu,{})[n]=va
+    tu,rest=a.split('=',1); n,va=rest.rsplit('@',1); adds.setdefault(tu,{})[n]=va
 r=json.load(open('recovery.json'))
 s2=json.load(open('config/symbols.json')); s2=s2.get('symbols',s2)
 alias={a:n for n,v in s2.items() if isinstance(v,dict) for a in v.get('aliases',[])}

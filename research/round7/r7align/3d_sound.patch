@@ -1,0 +1,73 @@
+--- a/src/main/3d_sound.c
++++ b/src/main/3d_sound.c
+@@ -524,10 +524,12 @@
+     }
+     me->lastdist = dist;
+ }
+-/* UNRESOLVED: byte mismatch at +9 */
++
+ static void SOUND_ProcessConicSound(s3d *me)
+ {
+-    Point3D q, world;
++    Point3D world;
++    float gain, radius_squared;
++    Point3D q;
+     float dist, factor;
+ 
+     if (!(me->flags & SPATIAL))
+@@ -537,11 +539,11 @@
+     else if (me->flags & FOLLOW)
+         world = *me->ownerpos;
+     else if (me->flags & OFFSET_POS) {
+-        world.x = me->ownerpos->x + me->ownermat[0]*me->pos.x
++        world.x = (double)(me->ownerpos->x + me->ownermat[0]*me->pos.x)
+                 + me->ownermat[1]*me->pos.y + me->ownermat[2]*me->pos.z;
+-        world.y = me->ownerpos->y + me->ownermat[4]*me->pos.x
++        world.y = (double)(me->ownerpos->y + me->ownermat[4]*me->pos.x)
+                 + me->ownermat[5]*me->pos.y + me->ownermat[6]*me->pos.z;
+-        world.z = me->ownerpos->z + me->ownermat[8]*me->pos.x
++        world.z = (double)(me->ownerpos->z + me->ownermat[8]*me->pos.x)
+                 + me->ownermat[9]*me->pos.y + me->ownermat[10]*me->pos.z;
+     } else {
+         world.x = world.y = world.z = 0;
+@@ -557,7 +559,10 @@
+         dist = sqrt(dist);
+ 
+     if (me->lastdist >= 0.0 && (me->flags & DOPPLER)) {
+-        factor = 1.0 + (me->lastdist - dist) * 30 / (g_timing.g_frame_dt_ticks * 1100.0);
++        float shift;
++
++        shift = (me->lastdist - dist) * 30 / (g_timing.g_frame_dt_ticks * 1100.0);
++        factor = 1.0 + shift;
+         if (factor < 0.25)
+             factor = 0.25;
+         else if (factor > 3.0)
+@@ -566,17 +571,20 @@
+         SndFrequency(me->instance, me->currentfreq);
+     }
+     if (me->flags & ATTENUATE) {
+-        float gain;
+-        float radial = q.x*q.x + q.y*q.y;
+-        if (radial <= 4.0) {
++        radius_squared = q.x*q.x + q.y*q.y;
++        if (radius_squared <= 4.0) {
+             q.x = q.y = 0;
+         } else {
+             /* Subtract a two-unit radius before projecting into the scope. */
+-            radial = 2.0 / sqrt(radial);
+-            q.x -= q.x * radial;
+-            q.y -= q.y * radial;
+-            q.x = q.x * (2.0 / zoom);
+-            q.y = q.y * (2.0 / (zoom * 280 * (1.0f / 384)));
++            const double reduction = 2.0 / sqrt(radius_squared);
++            float xscale, yscale;
++
++            q.x -= (float)(q.x * reduction);
++            q.y -= (float)(q.y * reduction);
++            xscale = 2.0 / zoom;
++            q.x *= xscale;
++            yscale = 2.0 / (zoom * 280 * (1.0f / 384));
++            q.y *= yscale;
+         }
+         if (q.z > 0.0)
+             me->currentvolume = 0;

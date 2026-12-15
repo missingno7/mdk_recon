@@ -325,3 +325,24 @@ shared STREAM_LAYER_MATRIX macro and 32-bit integer copies of the coordinates, a
 D25a choices. Total 1,135 STRICT / 401,111 B. Held: SOUND_ProcessConicSound_ (812 B exact, 30 peers kept) because the
 D39 order check finds 8 unexplained bytes between 3d_sound's _BSS end 004d3a28 and abortcon's `selection` 004d3a30.
 D39 is unchanged; lane r7align tests whether abortcon's original _BSS had 16-byte alignment.
+
+### r7align: ConicSound stays held (2026-12-15)
+
+**Verified rule (research/round7/r7align/REPORT.md).** WCC386 11.0 keeps a maximum alignment per segment. A
+file-scope typedef of an 8-byte-aligned type (double, __int64, or a struct containing one) or a mutable automatic
+double raises _BSS from 4 to 16, even though neither is stored there. 48/48 repeat builds were stable.
+
+**Rejected: abortcon.patch.** It adds `typedef double MenuRow` and folding macros to abortcon.c. The batch passes
+(1,136 / 401,923 B, all D39 consumers kept), but the typedef has no source evidence and exists to raise alignment.
+MDK95 also argues against it: there `selection` is at 004a1e28, not 16-aligned, so an unconditional typedef in this
+file would need the 95 source to differ.
+
+**Tested and refuted in this form: a shared Win32 typedef.** WINNT.H declares `typedef __int64 LONGLONG`, and
+windows.h does give alignment 16. Most placements start on 16-byte addresses. Adding LONGLONG to
+src/include/win_api.h and including that in abortcon.c kept every function claim in the 19 rebuilt TUs, but the gate
+lost D39 consumer 00473d20 (ddraw.c). Likely cause: the preceding d3d_init.c base 00581e98 is not 16-aligned although
+that file uses Win32. The trial was reverted.
+
+SOUND_ProcessConicSound_ remains byte-exact and held; D39 is unchanged. Evidence that would settle it: which original
+headers each TU included. The placement bases (aligned or not) now constrain that per TU.
+tools/pubmk.py now splits name@va at the last '@', so stdcall names such as `_window_proc@16` work.

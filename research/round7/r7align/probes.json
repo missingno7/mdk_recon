@@ -1,0 +1,932 @@
+{
+ "plain": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "typedef double Real;": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "extern double z;": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "typedef __int64 Large;": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "typedef struct {int x,y;} POINT;": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "typedef struct {double x;} POINT;": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "typedef double *ptr;": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "typedef double matrix[3];": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "double foo(double);": {
+  "segments": {
+   "_TEXT": [
+    25,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "auto": {
+  "segments": {
+   "_TEXT": [
+    35,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "register": {
+  "segments": {
+   "_TEXT": [
+    35,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "const": {
+  "segments": {
+   "_TEXT": [
+    35,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "uninit": {
+  "segments": {
+   "_TEXT": [
+    35,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "float": {
+  "segments": {
+   "_TEXT": [
+    35,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "cast": {
+  "segments": {
+   "_TEXT": [
+    13,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "param": {
+  "segments": {
+   "_TEXT": [
+    32,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "init": {
+  "segments": {
+   "_TEXT": [
+    33,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    8,
+    3
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "plain global": {
+  "segments": {
+   "_TEXT": [
+    33,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    12,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "windef": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": "",
+  "violations": [
+   "pragma aux body"
+  ]
+ },
+ "windows": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": "",
+  "violations": [
+   "pragma aux body"
+  ]
+ },
+ "ntdef": {
+  "error": "main\\abortcon.c(5): Error! E1055: Unable to open 'ntdef.h'\n\n(no object produced)"
+ },
+ "stdio": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "stdlib": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "stddef": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "math": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "io": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "malloc": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": [
+   "pragma aux body"
+  ]
+ },
+ "string": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "wtypes": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": "",
+  "violations": [
+   "pragma aux body"
+  ]
+ },
+ "basetsd": {
+  "error": "main\\abortcon.c(5): Error! E1055: Unable to open 'basetsd.h'\n\n(no object produced)"
+ },
+ "winnt": {
+  "error": "C:\\tools\\watcom-11.0\\h\\nt\\winnt.h(87): Error! E1022: Missing or misspelled data type near 'CONST'\nC:\\tools\\watcom-11.0\\h\\nt\\winnt.h(87): Error! E1022: Missing or misspelled data type near 'WCHAR'\nC:\\tools\\watcom-11.0\\h\\nt\\winnt.h(91): Error! E1022: Missing or misspelled data type near 'CONST'\nC:\\too"
+ },
+ "time": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "sys/types": {
+  "segments": {
+   "_TEXT": [
+    1034,
+    3
+   ],
+   "CONST": [
+    55,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    4,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": "",
+  "violations": []
+ },
+ "scalar -os": {
+  "segments": {
+   "_TEXT": [
+    24,
+    1
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "record -os": {
+  "segments": {
+   "_TEXT": [
+    24,
+    1
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "scalar -zp1": {
+  "segments": {
+   "_TEXT": [
+    24,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "record -zp1": {
+  "segments": {
+   "_TEXT": [
+    24,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ },
+ "scalar -zp4": {
+  "segments": {
+   "_TEXT": [
+    24,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    3
+   ]
+  },
+  "log": ""
+ },
+ "record -zp4": {
+  "segments": {
+   "_TEXT": [
+    24,
+    3
+   ],
+   "CONST": [
+    0,
+    5
+   ],
+   "CONST2": [
+    0,
+    5
+   ],
+   "_DATA": [
+    0,
+    5
+   ],
+   "_BSS": [
+    4,
+    5
+   ]
+  },
+  "log": ""
+ }
+}

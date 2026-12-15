@@ -1,0 +1,49 @@
+--- a/src/main/abortcon.c
++++ b/src/main/abortcon.c
+@@ -3,11 +3,11 @@
+ #include "mdkmem.h"
+ #include "3d_snd2.h"
+ 
+-
+-
+-
+-
+-
++/* Reconstructed from optmenu's text and mouse offsets. Allow half rows. */
++enum { MENU_ROWS = 10, ROW_HEIGHT = 36, CHOICES = 2 };
++typedef double MenuRow;
++#define FIRST_ROW ((MenuRow)(MENU_ROWS - CHOICES) / 2)
++#define MENU_TOP ((int)(FIRST_ROW * ROW_HEIGHT))
+ 
+ extern int suppress_abort;
+ 
+@@ -24,7 +24,7 @@
+ static void options_item(int item, char *key)
+ {
+     char *text = gf_text_find(key);
+-    int y = item * 36 + 175;
++    int y = item * ROW_HEIGHT + MENU_TOP + 31;
+ 
+     if (item == -1)
+         gf_text_bigcen(item == selection ? 1 : 0, y, text);
+@@ -105,16 +105,16 @@
+     int i;
+ 
+     if (options_up()) {
+-        if (--selection < 0) selection = 1;
++        if (--selection < 0) selection = CHOICES - 1;
+     }
+     if (options_down()) {
+-        if (++selection >= 2) selection = 0;
++        if (++selection >= CHOICES) selection = 0;
+     }
+     if (mouse_dx || mouse_dy || mouse_button) {
+         if (pointer_x > 590) pointer_x = 590;
+         if (pointer_y > 350) pointer_y = 350;
+-        i = (pointer_y - 149) / 36;
+-        if (i >= 0 && i < 2) selection = i;
++        i = (pointer_y - (MENU_TOP + 5)) / ROW_HEIGHT;
++        if (i >= 0 && i < CHOICES) selection = i;
+     }
+     if (options_click()) {
+         if (selection == 0) { abortconfirm_yes(); return; }
