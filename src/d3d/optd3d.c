@@ -1,10 +1,10 @@
 #include <string.h>
 
 #include "menu.h"
+#include "video.h"
 #include "camera.h"
 #include "mdkmem.h"
 #include "optd3d_types.h"
-
 typedef char *MenuText;
 
 static char *display_title = "Direct3D Configuration";

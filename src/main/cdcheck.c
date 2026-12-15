@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "gf_text.h"
+#include "video.h"
 #include "archive.h"
 #include "mdkstate.h"
 extern void frame_hook(void);

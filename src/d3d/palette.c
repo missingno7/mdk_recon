@@ -1,8 +1,8 @@
 /* Inferred path: d3d/palette.c. */
 #include <string.h>
 #include "palette.h"
+#include "video.h"
 #include "palette_win32.h"
-
 extern LPDIRECTDRAW direct_draw;
 extern LPDIRECTDRAWSURFACE primary_surface, back_surface;
 extern LPDIRECTDRAWPALETTE direct_draw_palette;

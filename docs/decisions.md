@@ -542,3 +542,44 @@ the search. Reports: research/round10/.
   object, so they are probably state fields too. Open: their use in the other files.
 - `tools/members.py` over all open functions and all pairs of globals for the near-exact versions: no further near miss is explained by
   this. What remains there is mostly the placement of a few stack slots.
+
+## D47: files that use the renderer see a Windows type (2026-12-15)
+
+Applied as a source change. The verifier, the D39 order check and the function inventory are unchanged.
+
+**Question.** DRAW_objects_nosort_ and SOUND_ProcessConicSound_ were byte-exact but held: with them drawobj.c and 3d_sound.c are
+complete, and D39 then found unexplained bytes before the _BSS of draw_tri.c and abortcon.c. Those gaps are alignment fill if the two
+files have a 16-byte aligned _BSS. WCC386 gives a file that alignment when it declares an 8-byte type (research/round7/r7align).
+
+**Evidence.**
+- The three builds differ. The 8 fill bytes before `selection` (abortcon.c) are in MDKD3D and MDK3DFX and not in MDK95. The same holds
+  for display_row, previous_mode, movie, loadmats.c, bni.c, chunks.c, col_lut.c, drawobj.c and draw_tri.c: 16-byte steps in the 3D
+  builds, 4-byte steps in MDK95. So the cause came with the 3D renderers and is not in the game's own code.
+- In MDKD3D the files whose _BSS provably starts off a 16-byte address are 3d_sound, streamer, interbsp, intro, loadmto, mem, optsound,
+  optutil, soundset, state_scale and d3d_init. Except for d3d_init.c none of them uses the renderer beyond start_frame_ and
+  end_frame_. The files that call clearVideo_, lockFrame_, read_palette_ or the d3d_submit_ functions all fit 16.
+- `windows.h` has such a type (`typedef __int64 LONGLONG;` in winnt.h). For MDK3DFX the Glide header does the same with a double.
+
+**Change.** `src/include/win_types.h` holds that one typedef. `src/include/video.h` is new, holds the screen and palette functions that
+were declared in menu.h, stats.h and several .c files, and includes it. draw_tri.h includes it too. `last_fall_time` is now a static of
+FALL3D_HandlePlayer_, its only user, which explains the 4 bytes before findhit.c.
+
+**What is inferred.** The header names and the split are ours; the original may have had one renderer header that included windows.h.
+A type that only has an effect on alignment was refused in round 7 because a single file was the only reason for it. Now one rule covers
+the files that use the renderer and a second build agrees.
+
+**Open.**
+- d3d_init.c uses the renderer and Direct3D and still starts at 00581e98, 8 mod 16. It declares clearVideo_ itself here and does not
+  see the type. Four bytes before it (00581e94) are not referenced by any code.
+- bni.c, col_lut.c, muse5.c, readcfg.c and loadmats.c also have a 16-byte start and do not see the type in our source. D39 does not test them yet, because a
+  neighbour is incomplete or the gap fits. Expect the same question when they are finished.
+
+Data and scripts: research/round12/.
+
+## Round 12 integration notes (2026-12-15)
+
+- 1,192 to 1,194: DRAW_objects_nosort_ (556 B) and SOUND_ProcessConicSound_ (812 B).
+- **Moving a declaration between headers can reorder a file's _BSS.** The order depends on a counter over all declarations (period 25).
+  optutil.c, perfchec.c and optsave.c each broke once during this split. `research/round12/bssord.py` prints the order for every file;
+  run it in a worktree of the last commit and in the changed tree and compare before publishing. The allowed range is wide (about 20 of 25 positions), so
+  it says little about where a declaration really was.

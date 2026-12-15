@@ -2,8 +2,8 @@
 
 #include "tr_damp.h"
 #include "palette.h"
+#include "video.h"
 #include <stdio.h>
-
 void sniper_forceout(void)
 {
     if (!DAMP_VIEW.sniper_mode)

@@ -1,10 +1,10 @@
 #include "traverse.h"
 #include "menu.h"
+#include "video.h"
 #include "level.h"
 #include "mdkmem.h"
 #include "xform3d.h"
 #include <math.h>
-
 /* DISTANCE, DISTANCESQ and DISTANCE2 in the Mac symbols. */
 
 float DISTANCE(Point3D *a, Point3D *b)
@@ -759,7 +759,7 @@ int overlay_load_getleft(void);
 int mto_load_arena_chunk(void);
 byte *mto_arena_buffer(void);
 void arena_register_textures(byte *);
-void set_palette(byte *, int);
+
 
 #pragma pack(1)
 typedef struct {
@@ -2981,7 +2981,7 @@ void gf_text(int clr, int x, int y, char *text);
 void palette_flash(int,int);
 void shade_box(byte *, int, int, int, int);
 void present_overlay(void);
-void move_video_view(int, int, int, int);
+
 void check_passwords(void);
 /* UNRESOLVED: shape */
 void traversal_action(void)

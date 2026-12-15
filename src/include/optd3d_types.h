@@ -17,8 +17,6 @@ extern TestColor glass_rgba_or_stream_alpha[4];
 extern float g_frame_dt;
 
 void d3d_reset_batch(struct Batch *);
-void refresh_colors(void);
-void set_palette(byte *, int);
 void normalize_vector(Point3D *);
 void draw_effect(Point3D2D *, Point3D2D *, int, int);
 void draw_test_gradient(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);

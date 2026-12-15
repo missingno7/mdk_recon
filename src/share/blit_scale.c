@@ -1,7 +1,7 @@
 /* Inferred path share/blit_scale.c from the PC function group. */
 #include "mdk.h"
 #include "menu.h"
-
+#include "video.h"
 #include "blit.h"
 
 extern int scale_clip_width, scale_clip_height;

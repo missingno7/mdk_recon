@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "stats.h"
+#include "video.h"
 #include "stream.h"
-
 void SOUND_SetVolume(s3d *snd, int vol);
 #include "fall_3d.h"
 #include "inasm.h"
@@ -17,7 +17,7 @@ void HUD_FreeBitmaps(void);
 void explosion_textures_finit(void);
 void sound_free_base1(void);
 void options_init_fx(void);
-void expand_video_pixels(unsigned short *, byte *, unsigned);
+
 
 extern ColourTree bones_palette_tree;
 extern byte *light_luts;
@@ -2203,7 +2203,6 @@ alien_data *FALL3D_CreateRadar(void)
     return me;
 }
 
-extern float last_fall_time;
 extern struct FallControl { float x, max_x, y, max_y; } fall_control;
 void control_freefall(alien_data *);
 void DAMP_PickupControls(void);
@@ -2212,6 +2211,7 @@ void DAMP_LoseInertia(float *velocity, float friction);
 
 alien_data *FALL3D_HandlePlayer(alien_data *me)
 {
+    static float last_fall_time;
     control_freefall(me);
     if (FALL_ANIM_FRAME(me) == -256 || !me->anim) {
         FALL_ANIM_FRAME(me) = -1;

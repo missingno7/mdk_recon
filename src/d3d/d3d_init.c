@@ -21,6 +21,7 @@ extern int force_software;
 extern DirectDraw *direct_draw;
 extern ExecuteBatch *current_batch;
 
+void clearVideo(void);
 void init_texture_pool(void);
 void free_all_texture_slots(void);
 void d3d_reset_batch(ExecuteBatch *);

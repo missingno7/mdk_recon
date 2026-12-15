@@ -1,7 +1,7 @@
 /* Inferred path: main/gfx_rect.c. */
 #include "loading.h"
 #include "palette.h"
-
+#include "video.h"
 /* Mac spellings with the established PC linkage names. */
 #define gf_copyrect draw_picture
 

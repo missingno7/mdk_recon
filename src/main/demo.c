@@ -3,12 +3,12 @@
 #include <time.h>
 #include <ctype.h>
 #include "menu.h"
+#include "video.h"
 #include "mdkmem.h"
 #include "mdkfile.h"
 #include "savegame.h"
 #include "3d_snd2.h"
 extern int demo_mode_on, illegal_demo;
-
 
 
 extern FILE *demo_list_fp;

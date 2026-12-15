@@ -47,7 +47,7 @@ extern int stereo, double_buffered, damp_gametimer;
 extern int sky_viewport[];
 extern byte palette_changed;
 #include "palette.h"
-extern void move_video_view(int, int, int, int);
+extern void move_video_view(long, long, long, long);
 extern int damp_shake_lx[2], damp_shake_ly[2];
 extern float damp_sshakex, damp_sshakey;
 

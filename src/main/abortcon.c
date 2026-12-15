@@ -1,8 +1,8 @@
 /* Abort confirmation menu. PC-only names are provisional. */
 #include "menu.h"
+#include "video.h"
 #include "mdkmem.h"
 #include "3d_snd2.h"
-
 
 
 

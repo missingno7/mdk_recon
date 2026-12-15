@@ -2,10 +2,10 @@
 #include "motion.h"
 #include "player.h"
 #include "menu.h"
+#include "video.h"
 #include "materials.h"
 #include "3d_snd2.h"
 #include <string.h>
-
 #include "camera.h"
 #include "drawtri.h"
 #include "xform3d.h"

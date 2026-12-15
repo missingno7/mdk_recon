@@ -1,7 +1,7 @@
 /* Inferred path: main/fade.c. */
 #include <time.h>
 #include "menu.h"
-
+#include "video.h"
 void resetPalette(void)
 {
     write_palette(0, 256, menu_palette);

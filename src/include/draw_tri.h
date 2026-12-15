@@ -5,6 +5,7 @@
 #include "xform3d.h"
 #include "materials.h"
 #include "mdkstate.h"
+#include "win_types.h"
 
 enum {
     CLIP_TOP = 1,

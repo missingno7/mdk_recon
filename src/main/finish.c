@@ -7,7 +7,7 @@
 #include "mdkmem.h"
 #include "mdkfile.h"
 #include "menu.h"
-
+#include "video.h"
 #include "flic.h"
 
 /* DirectDraw surface interface used by the 8-bit movie callback. */
@@ -30,7 +30,7 @@ struct Surface { SurfaceOps *lpVtbl; };
 extern HWND game_window;
 extern Surface *primary_surface;
 extern void *direct_sound, *direct_draw;
-extern void expand_video_pixels(unsigned short *, byte *, unsigned);
+
 
 extern void gfx_fadeout(int steps);
 

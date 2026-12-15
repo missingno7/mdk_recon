@@ -3,9 +3,9 @@
 #include <stdio.h>
 #include <ctype.h>
 #include "gf_text.h"
+#include "video.h"
 #include "mdkstate.h"
 #include "archive.h"
-
 /* Mac spellings with the established PC linkage names. */
 
 #define gf_text_findok lookup_string

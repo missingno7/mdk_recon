@@ -2,11 +2,11 @@
 #include <string.h>
 #include <ctype.h>
 #include "gf_text.h"
+#include "video.h"
 #include "mdkfile.h"
 #include "savegame.h"
 #include "3d_snd2.h"
 #include "traverse.h"
-
 extern arena_struct *damp_arena, *damp_arenashow;
 extern int damp_mat_loading, cutscene;
 extern int hotkeys_enabled;

@@ -1,7 +1,7 @@
 /* Inferred path: main/gfx_fade.c. */
 #include <string.h>
 #include "palette.h"
-
+#include "video.h"
 void gfx_setfade(float ratio, byte *source_base, byte red, byte green, byte blue)
 {
     byte palette[256 * 3];

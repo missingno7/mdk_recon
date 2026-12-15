@@ -33,8 +33,6 @@ void alloc_enemy(badguy *enemy);
 void free_enemy(badguy *enemy);
 
 void gfx_setfade(float, byte *, byte, byte, byte);
-void set_palette(byte *, int);
-void optsave_init(int simple);
 
 
 

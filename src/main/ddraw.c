@@ -3,8 +3,8 @@
 #include <string.h>
 #include "mdk.h"
 #include "menu.h"
+#include "video.h"
 #include "ddraw_pc.h"
-
 enum { MAX_DRAW_DRIVERS = 8, DRIVER_NAME_LENGTH = 128 };
 
 #pragma pack(1)

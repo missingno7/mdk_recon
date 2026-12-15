@@ -1,8 +1,8 @@
 /* Inferred path: main/error.c. */
 #include <string.h>
 #include "gf_text.h"
+#include "video.h"
 #include "mdkstate.h"
-
 extern int save_heading(int, char *);
 
 static int showing_error = 0;

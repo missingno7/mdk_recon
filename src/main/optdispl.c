@@ -1,6 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "menu.h"
+#include "video.h"
 #include "mdkmem.h"
 extern int display_row;
 
@@ -19,11 +20,10 @@ extern int display_row;
 
 
 
-
 extern unsigned char *display_lut, *shaded_lut;
 
-void refresh_colors(void);
-void refresh_display(void);
+
+
 
 
 /* colour test bars for the display options */

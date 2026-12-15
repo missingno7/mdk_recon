@@ -1,6 +1,7 @@
 /* Inferred path: main/main.c. */
 #include "mdk.h"
 #include "menu.h"
+#include "video.h"
 #include "mdkfile.h"
 #include "mdkmem.h"
 #include "player.h"
@@ -15,7 +16,6 @@
 #include "archive.h"
 #include "loading.h"
 #include "window.h"
-
 /* WinMain and init_window take the same four stack arguments. */
 typedef char *LPSTR;
 
@@ -78,7 +78,7 @@ void nextDemo(void);
 void pause_message_clear(void);
 void pause_message(void);
 void setup_stub(void);
-void abortconfirm_init(void);
+
 void frame_hook(void);
 void save_progress(int);
 void cycle_brightness(void);

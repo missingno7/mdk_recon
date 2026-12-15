@@ -1,6 +1,7 @@
 /* Provisional filename. Help screen between display and options. */
 #include <stdio.h>
 #include "menu.h"
+#include "video.h"
 #include "3d_snd2.h"
 extern int previous_mode;
 

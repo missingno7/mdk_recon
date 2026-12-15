@@ -3,7 +3,7 @@
 #include "archive.h"
 #include "player.h"
 #include "menu.h"
-
+#include "video.h"
 #define PI 3.14159265358979
 #define TAU (2.0 * PI)
 #define TIMER 2

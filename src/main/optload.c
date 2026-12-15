@@ -4,10 +4,10 @@
 #include <stdlib.h>
 #include "mdkmem.h"
 #include "menu.h"
+#include "video.h"
 #include "mdkfile.h"
 #include "savegame.h"
 #include "3d_snd2.h"
-
 
 
 

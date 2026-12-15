@@ -4,7 +4,7 @@
 #include "mdkfile.h"
 #include "mdkmem.h"
 #include "menu.h"
-
+#include "video.h"
 #define FLI_MAGIC    0xaf11
 #define FLC_MAGIC    0xaf12
 #define FRAME_MAGIC  0xf1fa

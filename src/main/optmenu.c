@@ -1,4 +1,5 @@
 #include "menu.h"
+#include "video.h"
 #include "mdkmem.h"
 #include "3d_snd2.h"
 extern int menu_row, lock_controls;
@@ -22,16 +23,15 @@ extern byte *saved_palette;
 
 
 
-
 void write_config(void);
 
-void optsound_init(void);
 
 
 
 
 
-void open_d3d(void);
+
+
 
 /* Preserve the source line number of the diagnostic below. */
 

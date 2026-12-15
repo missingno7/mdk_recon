@@ -4,6 +4,7 @@
 #include <string.h>
 #include "mdkmem.h"
 #include "menu.h"
+#include "video.h"
 #include "mdkfile.h"
 #include "savegame.h"
 #include "player.h"
@@ -34,7 +35,6 @@ unsigned CREATE_PTR(unsigned offset, unsigned base)
 
 /* PC memory images in packets. Opaque ranges are fields not used by this TU. */
 #include "traverse.h"
-
 #pragma pack(1)
 typedef struct { unsigned tag; int size; } Packet;
 typedef struct { int state, level, reserved, health, deaths, air_strike; } Game;

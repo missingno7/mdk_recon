@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "stats.h"
-
+#include "video.h"
 enum { SCORES = 1, INTERIOR, MAP, DEBRIEF };
 enum { ROWS = 6, HEADS = 5, LUT_START = 64 * 3, LUT_SIZE = 256 * 3 };
 

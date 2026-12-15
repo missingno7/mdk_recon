@@ -1,7 +1,7 @@
 /* Inferred path main/winvideo.c from the PC function group. */
 #include "menu.h"
+#include "video.h"
 #include "ddraw_surface.h"
-
 extern long video_left, video_top, previous_video_left, previous_video_top;
 extern Surface *primary_surface, *back_surface, *render_target;
 extern int double_buffered;

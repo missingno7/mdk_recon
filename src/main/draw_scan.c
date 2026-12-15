@@ -1,6 +1,6 @@
 /* Inferred path: main/draw_scan.c. */
 #include "palette.h"
-
+#include "video.h"
 void draw_scan(const byte *scan)
 {
     int pitch;

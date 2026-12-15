@@ -5,8 +5,8 @@
 #include "player.h"
 
 #include "menu.h"
+#include "video.h"
 #include "3d_snd2.h"
-
 /* Mac spellings with the established PC linkage names. */
 #define ENDPOLY_Check4Split splitPoly
 #pragma pack(1)

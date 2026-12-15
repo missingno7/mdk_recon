@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "menu.h"
+#include "video.h"
 #include "mdkmem.h"
 extern int archive_open, front_row, playing_intro, intro_active;
 extern int requested_level, can_skip, resume_available, slide_index;
@@ -12,7 +13,6 @@ extern unsigned char *first_intro, *second_intro, *movie_buffer;
 extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
 #include "flic.h"
 #include "archive.h"
-
 
 
 
