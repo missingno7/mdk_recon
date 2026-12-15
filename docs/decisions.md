@@ -346,3 +346,28 @@ that file uses Win32. The trial was reverted.
 SOUND_ProcessConicSound_ remains byte-exact and held; D39 is unchanged. Evidence that would settle it: which original
 headers each TU included. The placement bases (aligned or not) now constrain that per TU.
 tools/pubmk.py now splits name@va at the last '@', so stdcall names such as `_window_proc@16` work.
+
+## D43: batched source search, and what may be published from it (2026-12-15)
+
+**Problem.** Lanes spent most of their time compiling spelling variants one at a time. One `cc.compile_one` takes
+0.33 s, of which 0.24 s is re-hashing the toolchain. The old permuter sampled a few thousand variants per function.
+
+**Change.** `tools/bsearch.py` appends 120 renamed variants of one function to the unmodified TU and compiles them
+together, about 3,000 variants per second on this machine. It selects by overall score, by best match on random
+subsets of the original instructions, and by merging complementary variants. It is diagnostic only. A variant with no
+differing byte is rebuilt alone in the real TU by `gate.rebuild` with every accepted peer required to stay STRICT,
+and publication still goes only through promote.py. The verifier, the gate and the inventory are unchanged.
+
+**Control.** Started from the source before 02608c5, it found GiveDampPickup_ in 164 s (68 s after the selection
+change). Reduced, the hit contained the same two edits that were published by hand.
+
+**Rule for publishing a hit.** Edits need not preserve meaning while searching, because byte equality decides. The
+published source must be natural C with correct types: no integer holding a pointer, no cast without a reason, no
+names such as `value`, no unused variables. When several natural spellings match, D25a applies. A match that exists
+only in an unnatural form is reported, not published.
+
+**Not adopted.** Padding declarations (Lemmings 95), costed non-source interventions (reprobit), `volatile` or pragma
+levers (KKND, vibesynd), assembly stand-ins (Theme Hospital). See research/review8/REPORT.md.
+
+GiveDampPickup_ itself (608 B): `char *item = item_types[i]; name = item;` and an if/else for the number. An earlier
+lane had excluded the copy as redundant; about 60 other spellings failed, and the search now confirms it.

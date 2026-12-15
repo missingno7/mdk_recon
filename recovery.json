@@ -901,8 +901,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
-   "preprocessed_sha256": "a5aeb255b746e0147415d8f4242add2a30de8002884fdac9b2c18e204f52b9f8",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
+   "preprocessed_sha256": "3e8319e284bee47e1868a18715d4c2ba80d022d146d35aa504188a766053c978",
    "functions": {
     "CHUNK_FindBitmap_": {
      "va": "00404b30",
@@ -1026,6 +1026,11 @@
     "CHUNK_Draw_": {
      "va": "00406e24",
      "size": 548,
+     "local": false
+    },
+    "CHUNK_DrawBlit_": {
+     "va": "00407048",
+     "size": 844,
      "local": false
     },
     "CHUNK_DrawDebris_": {
@@ -2201,9 +2206,14 @@
      "-fpi"
     ]
    },
-   "source_sha256": "96113f7249ca19ef4e2b7174ecf900a1e56ad5e86bffa40f02285480438bc702",
-   "preprocessed_sha256": "9f01285dcfae2c9c22fc0676d3a96776f8b023d25332f4d6586d3b4eb880534b",
+   "source_sha256": "89adef8d91613d3c20fa470e44da2b4776db693dc099e8235938829f538b80cb",
+   "preprocessed_sha256": "97cb01c4ac1c4399817ac889a24eda24a7ebc2891e7259098dec4553b19aec80",
    "functions": {
+    "ENDLEV_Init_": {
+     "va": "0040a9e0",
+     "size": 684,
+     "local": false
+    },
     "ENDLEV_finit_": {
      "va": "0040ac8c",
      "size": 60,
@@ -7462,12 +7472,17 @@
      "-fpi"
     ]
    },
-   "source_sha256": "6ca48a783e256d6ee0b86d8f6e22e966da21cb2e2b302fe1710bfdd1e47b20e8",
-   "preprocessed_sha256": "43478d73b9b002145908ed45f8cd527f571aa517edddae3eb2f990a96a686d00",
+   "source_sha256": "f672215cba961889d9b6b21acd50286765bbcd86ca2bf72c625ada9ec398cb14",
+   "preprocessed_sha256": "d678352202c184a7369d38213b5cdc6874cf7b299e9ab059d83454ed86038fff",
    "functions": {
     "COL_Init_": {
      "va": "00407f00",
      "size": 56,
+     "local": false
+    },
+    "COL_Reset_": {
+     "va": "00407f38",
+     "size": 80,
      "local": false
     },
     "free_colour_tree_": {
@@ -7506,9 +7521,7 @@
      "local": false
     }
    },
-   "peers": {
-    "COL_Reset_": "00407f38"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "_DATA": {
@@ -10945,9 +10958,14 @@
      "-fpi"
     ]
    },
-   "source_sha256": "6c9bafeb6c804fd0e64649d86bb188a696c94b413a9861c207c2ac9b2c818da6",
-   "preprocessed_sha256": "5a5acaa52a532e7f7e82d35aa7d0661c3e7863ee782a2a4d2456ed1a2fceefb9",
+   "source_sha256": "2532206cfa5273cc4f4edaf05110c8c40bee8feaf70bd4504630699321f08028",
+   "preprocessed_sha256": "970bf3914b6dedbbb65e7206edbf1ad9fe51b73aa5494cdb60bba3f8219e4ab5",
    "functions": {
+    "blit_scaled_to_frame_": {
+     "va": "00404690",
+     "size": 616,
+     "local": false
+    },
     "blit_scaled_to_buffer_": {
      "va": "004048f8",
      "size": 519,
@@ -11150,8 +11168,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
-   "preprocessed_sha256": "9cc9ef42b10c9f8dd46fe33f0c58e796e4dfaa2780f9fbf2aee1a861b2711dc6",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "preprocessed_sha256": "a1b44e99d936e7efaa7fd0c91e52f45874bcbf899b2e149758237c4cad20470f",
    "functions": {
     "DRAW_SetSortType_": {
      "va": "0040daf0",
@@ -11196,6 +11214,11 @@
     "DRAW_ClearPolyList_": {
      "va": "0040e5e0",
      "size": 20,
+     "local": false
+    },
+    "DRAW_SortAndDrawPolyList_": {
+     "va": "0040e5f4",
+     "size": 208,
      "local": false
     },
     "DRAW_bsp_line_": {
@@ -11626,8 +11649,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "773e320b58160467a529d623aec911dca762444e016f1f5da457c5e8bc69c9e8",
-   "preprocessed_sha256": "5b7d8611d69a9998807791713ad31b766400049e860619670ae3d944e4a89ef8",
+   "source_sha256": "fed7f4615d55c4ddfe8479fa6b149ae67ffe86b13605f260d9184fe0011979fa",
+   "preprocessed_sha256": "63dfaa299a60b59583293acef5787823a0b84c70e59bc74005b7edc8afb7e104",
    "functions": {
     "d3d_reset_batch_": {
      "va": "00470dc0",
@@ -11649,6 +11672,11 @@
      "size": 216,
      "local": false
     },
+    "d3d_set_material_": {
+     "va": "00471290",
+     "size": 1656,
+     "local": false
+    },
     "d3d_backdrop_uv_": {
      "va": "00471908",
      "size": 76,
@@ -11664,6 +11692,11 @@
      "size": 644,
      "local": false
     },
+    "d3d_submit_fan_": {
+     "va": "00471ea4",
+     "size": 780,
+     "local": false
+    },
     "d3d_submit_colored_fan_": {
      "va": "004721b0",
      "size": 624,
@@ -11675,9 +11708,7 @@
      "local": false
     }
    },
-   "peers": {
-    "d3d_set_material_": "00471290"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "_DATA": {
@@ -59908,7 +59939,7 @@
   "00404b70": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_Init_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59929,7 +59960,7 @@
   "00404f54": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_GetBlit_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59950,7 +59981,7 @@
   "0040501c": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_UnInit_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59971,7 +60002,7 @@
   "00405138": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_GetNewChunk_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -59992,7 +60023,7 @@
   "00405250": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_ReleaseChunk_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60013,7 +60044,7 @@
   "00406070": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateSmoke_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60034,7 +60065,7 @@
   "00406434": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateBubble_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60055,7 +60086,7 @@
   "00406590": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_ProcessBubble_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60076,7 +60107,7 @@
   "004067b8": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateWound_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60097,7 +60128,7 @@
   "00406b3c": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_CreateSlime_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60118,7 +60149,7 @@
   "00406ccc": {
    "tu": "src/main/chunks.c",
    "public": "CHUNK_DestroyDebris_",
-   "source_sha256": "198549aaa86cafb1ce35921da061cda4f50118a9453fb8059f00c5c9f80215c5",
+   "source_sha256": "56973a771888784aca937c6f7ba72923c46cd4ec8467420804d65bbda26cbdec",
    "base": "004d3a50",
    "size": 5046,
    "alignment": 16,
@@ -60286,7 +60317,7 @@
   "0040daf0": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_SetSortType_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60307,7 +60338,7 @@
   "0040dafc": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_PushVertexSpaceState_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60328,7 +60359,7 @@
   "0040db48": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_PopVertexSpaceState_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60349,7 +60380,7 @@
   "0040db94": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_GetVertexSpace_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60370,7 +60401,7 @@
   "0040dc2c": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_ReleaseVertexSpace_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60391,7 +60422,7 @@
   "0040e244": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_CreateDummyPolyInList_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60412,7 +60443,7 @@
   "0040e300": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_CreatePolyList_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60433,7 +60464,28 @@
   "0040e5e0": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_ClearPolyList_",
-   "source_sha256": "7e65b2be20083148922ab8462edee3590ff59017d4ff05e4551eab1af1acaae8",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040e244",
+     "site": "0040e25e",
+     "offset": 0
+    },
+    {
+     "reader": "0040e244",
+     "site": "0040e26f",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040e5f4": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_SortAndDrawPolyList_",
+   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,

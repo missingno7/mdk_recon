@@ -50,14 +50,14 @@ void COL_Init(void)
     COL_Reset();
 }
 
-/* UNRESOLVED: free-list loop uses different registers. */
+
 void COL_Reset(void)
 {
     int i;
     for (i = 0; i < NODE_COUNT - 1; i++)
         nodes[i].child[0] = &nodes[i + 1];
-    nodes[NODE_COUNT - 1].child[0] = NULL;
     free_nodes = nodes;
+    nodes[i].child[0] = NULL;
 }
 
 void free_colour_tree(void)

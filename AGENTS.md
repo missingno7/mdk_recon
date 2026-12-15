@@ -34,6 +34,21 @@ publication. Workers get a disjoint directory (`research/<topic>/`, `build/<lane
 explicitly named tool files), and report results; they do not edit files outside their assignment, do not
 commit, and never leave background processes running.
 
+## How to match a function
+Split the work by what each side is good at:
+1. **Structure is for people and agents.** Every block, call, loop, branch, constant and memory access of the
+   original, with the right types and the right repeated code. `tools/bsearch_try.py` scores a candidate in under a
+   second and lists the regions that do not align.
+2. **Spelling is for the search.** `tools/bsearch.py` tries hundreds of thousands of natural variants (declaration
+   order, scopes, temporaries, casts, statement and loop forms) in minutes. `tools/bsearch_all.py` runs it over many
+   functions and picks up `candidates/<lane>/ready/<va>.c`. Do not hand-tune registers, stack slots or scheduling.
+3. **Hits need judgement.** `tools/bsearch_min.py` reduces a hit to the edits that matter. Find out why the compiler
+   needed them and write the natural equivalent (D43). Never publish the mechanical form.
+4. **Only the gate proves a match.** `tools/pubmk.py`, then `tools/promote.py`. Search results are leads.
+
+A near miss is almost always our own spelling, not missing context: about 900 accepted functions have identical code
+in MDK3DFX, where everything around them differs.
+
 ## Toolchains available locally
 `C:\tools\watcom-{9.5a-nt,9.5b,9.5c-nt,10.0,10.0a,10.5,10.5-pck,10.6,11.0}`, `C:\tools\openwatcom-1.4`,
 `C:\tools\tasm-*`, `C:\tools\masm-*`, `C:\tools\dx5sdk` etc., Ghidra `C:\tools\ghidra_12.1_PUBLIC` (headless:

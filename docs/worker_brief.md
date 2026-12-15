@@ -14,6 +14,12 @@ You own only the lane assigned to you.
 - Stop a hypothesis family after ~8 tries without new evidence; record what you tried and why it failed.
 - Do not start long-running or background processes.
 
+## Search first (round 8)
+Read "How to match a function" in AGENTS.md. Before any manual work on a function, look at its search state in
+`build/bsearch/all/<va>*/report.json`. Deliver structural improvements as `candidates/<lane>/ready/<va>.c`
+(a full TU copy). The register, stack-slot and permuter advice further down is for the few functions where the
+search has stopped and the structure is proven right.
+
 ## Evidence sources (use all of them)
 - `python tools/show.py VA` disassembly with relocations; `python tools/xref.py VA` callers/callees/data/strings/
   `..\mdksrc\` path references; `python tools/tumap.py` path-string TU anchors.

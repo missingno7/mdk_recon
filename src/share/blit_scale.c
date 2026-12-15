@@ -6,13 +6,13 @@
 
 extern int scale_clip_width, scale_clip_height;
 extern int scale_clip_left, scale_clip_top;
-/* UNRESOLVED: same-size */
+
 void blit_scaled_to_frame(const BLIT *blit)
 {
     BLITPASS run;
     int pitch;
     unsigned short *frame;
-    int x, y, x_step, y_step, x_start, y_start, bottom, right;
+    int x, y, x_start, y_step, x_step, y_start, bottom, right;
     int colour;
 
     run.size[0] = (blit->image_width * blit->width) >> 8;
@@ -55,11 +55,16 @@ void blit_scaled_to_frame(const BLIT *blit)
         run.size[1] = bottom;
 
     run.x_step = x_step >> 16;
-    run.x_start_frac = (x_start & 0xffff) << 16;
-    run.y_start_frac = (y_start & 0xffff) << 16;
-    x_step = (x_step & 0xffff) << 16;
+    {
+        unsigned x_frac, y_frac;
+        x_frac = (x_start & 0xffffU) << 16;
+        run.x_start_frac = x_frac;
+        y_frac = (y_start & 0xffffU) << 16;
+        run.y_start_frac = y_frac;
+    }
+    x_step = (x_step & 0xffffU) << 16;
     run.x_step_frac = x_step;
-    run.y_step_frac = (y_step & 0xffff) << 16;
+    run.y_step_frac = (y_step & 0xffffU) << 16;
     run.y_step = blit->image_width * (y_step >> 16);
     run.source_width = blit->image_width;
     lockFrame(&frame, &pitch);

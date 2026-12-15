@@ -1000,23 +1000,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00407048",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/chunks.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Five creator references agree with the PS callback graph and PPC bsp_object argument. PC projects vertices from +20h onward and submits triangles. / PC body 00407076 call 0x46e1e8 project_point, 004070aa call 0x4797c0 __CHP, 00407150 call 0x4797c0 __CHP, 00407300 call 0x471954 d3d_submit_triangle / PC use beyond seed CHUNK_CreateSmoke 00406116 mov dword ptr [eax + 0x10], 0x407048 CHUNK_DrawBlit, CHUNK_CreateBubble 0040653e mov dword ptr [ecx + 0x10], 0x407048 CHUNK_DrawBlit, CHUNK_CreateSlime 00406bc7 mov dword ptr [eax + 0x10], 0x407048 CHUNK_DrawBlit / Mac medium CHUNK_DrawBlit(bsp_object *) Mac +0004d758 / PS low CHUNK_DrawBlit five creators write this blit callback at +10 hex, PS stub only",
-   "witness": {
-    "public": "CHUNK_CreateWound_",
-    "site": 4221146,
-    "target": 4223048
-   },
+   "provenance": "promote / src/main/chunks.c",
+   "evidence": "src/main/chunks.c CHUNK_DrawBlit_ full extent 844",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00407048",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/chunks.c",
-    "provenance": "original-candidate",
-    "evidence": "research/mac/pc_names.csv#00407048 CHUNK_DrawBlit medium | research/crosswalk/names.csv#00407048 CHUNK_DrawBlit low | src/main/chunks.c effect_attach_ field 004068da, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Five creator references agree with the PS callback graph and PPC bsp_object argument. PC projects vertices from +20h onward and submits triangles. / PC body 00407076 call 0x46e1e8 project_point, 004070aa call 0x4797c0 __CHP, 00407150 call 0x4797c0 __CHP, 00407300 call 0x471954 d3d_submit_triangle / PC use beyond seed CHUNK_CreateSmoke 00406116 mov dword ptr [eax + 0x10], 0x407048 CHUNK_DrawBlit, CHUNK_CreateBubble 0040653e mov dword ptr [ecx + 0x10], 0x407048 CHUNK_DrawBlit, CHUNK_CreateSlime 00406bc7 mov dword ptr [eax + 0x10], 0x407048 CHUNK_DrawBlit / Mac medium CHUNK_DrawBlit(bsp_object *) Mac +0004d758 / PS low CHUNK_DrawBlit five creators write this blit callback at +10 hex, PS stub only",
     "witness": {
      "public": "CHUNK_CreateWound_",
      "site": 4221146,
@@ -1028,13 +1023,28 @@
      "va": "00407048",
      "status": "hypothesis",
      "tu": "src/main/chunks.c",
-     "provenance": "promote / src/main/chunks.c",
-     "evidence": "src/main/chunks.c effect_attach_ field 004068da, addend 00000000",
+     "provenance": "original-candidate",
+     "evidence": "research/mac/pc_names.csv#00407048 CHUNK_DrawBlit medium | research/crosswalk/names.csv#00407048 CHUNK_DrawBlit low | src/main/chunks.c effect_attach_ field 004068da, addend 00000000",
      "witness": {
-      "public": "effect_attach_",
+      "public": "CHUNK_CreateWound_",
       "site": 4221146,
       "target": 4223048
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00407048",
+      "status": "hypothesis",
+      "tu": "src/main/chunks.c",
+      "provenance": "promote / src/main/chunks.c",
+      "evidence": "src/main/chunks.c effect_attach_ field 004068da, addend 00000000",
+      "witness": {
+       "public": "effect_attach_",
+       "site": 4221146,
+       "target": 4223048
+      }
+     },
+     "name_class": "original-candidate"
     },
     "name_class": "original-candidate"
    },
@@ -1729,8 +1739,8 @@
    "va": "00408244",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00408244 COL_FindColour high | src/main/col_lut.c COL_FindColour_ full extent 158",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c COL_FindColour_ full extent 158",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -1748,8 +1758,8 @@
    "va": "00407fa0",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00407fa0 COL_GeneratePaletteTree high | src/main/col_lut.c COL_GeneratePaletteTree_ full extent 124",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c COL_GeneratePaletteTree_ full extent 124",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -1767,8 +1777,8 @@
    "va": "004081a4",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004081a4 COL_GenerateTransparencyLUT high | src/main/col_lut.c COL_GenerateTransparencyLUT_ full extent 160",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c COL_GenerateTransparencyLUT_ full extent 160",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -1786,8 +1796,8 @@
    "va": "00408158",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00408158 COL_GetNode high | src/main/col_lut.c COL_GetNode_ full extent 76",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c COL_GetNode_ full extent 76",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -1805,8 +1815,8 @@
    "va": "00407f00",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00407f00 COL_Init high | src/main/col_lut.c COL_Init_ full extent 56",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c COL_Init_ full extent 56",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -1822,24 +1832,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00407f38",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "original",
-   "evidence": "PPC no-arg leaf and both PC callers agree. Relinks 28h-byte nodes at +8, publishes head and terminates chain at 00407f6b. / PC use beyond seed COL_GeneratePaletteTree 00407faf call 0x407f38 COL_Reset / Mac high COL_Reset(void) Mac +000633c8",
-   "witness": {
-    "public": "COL_Init_",
-    "site": 4226859,
-    "target": 4226872,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c COL_Reset_ full extent 80",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00407f38",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/col_lut.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00407f38 COL_Reset high | reviewed same-object placement, src/main/col_lut.c COL_Init_ at 00407f2b",
+    "evidence": "PPC no-arg leaf and both PC callers agree. Relinks 28h-byte nodes at +8, publishes head and terminates chain at 00407f6b. / PC use beyond seed COL_GeneratePaletteTree 00407faf call 0x407f38 COL_Reset / Mac high COL_Reset(void) Mac +000633c8",
     "witness": {
      "public": "COL_Init_",
      "site": 4226859,
@@ -1852,14 +1856,30 @@
      "va": "00407f38",
      "status": "hypothesis",
      "tu": "src/main/col_lut.c",
-     "provenance": "promote / src/main/col_lut.c",
-     "evidence": "reviewed same-object placement, src/main/col_lut.c COL_Init_ at 00407f2b",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00407f38 COL_Reset high | reviewed same-object placement, src/main/col_lut.c COL_Init_ at 00407f2b",
      "witness": {
       "public": "COL_Init_",
       "site": 4226859,
       "target": 4226872,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00407f38",
+      "status": "hypothesis",
+      "tu": "src/main/col_lut.c",
+      "provenance": "promote / src/main/col_lut.c",
+      "evidence": "reviewed same-object placement, src/main/col_lut.c COL_Init_ at 00407f2b",
+      "witness": {
+       "public": "COL_Init_",
+       "site": 4226859,
+       "target": 4226872,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -3099,8 +3119,8 @@
    "va": "0040e5e0",
    "status": "matched",
    "tu": "src/share/drawobj.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040e5e0 DRAW_ClearPolyList medium | src/share/drawobj.c DRAW_ClearPolyList_ full extent 20",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c DRAW_ClearPolyList_ full extent 20",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3118,8 +3138,8 @@
    "va": "0040e244",
    "status": "matched",
    "tu": "src/share/drawobj.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040e244 DRAW_CreateDummyPolyInList high | src/share/drawobj.c DRAW_CreateDummyPolyInList_ full extent 188",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c DRAW_CreateDummyPolyInList_ full extent 188",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3137,8 +3157,8 @@
    "va": "0040e300",
    "status": "matched",
    "tu": "src/share/drawobj.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040e300 DRAW_CreatePolyList high | src/share/drawobj.c DRAW_CreatePolyList_ full extent 736",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c DRAW_CreatePolyList_ full extent 736",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3168,8 +3188,8 @@
    "va": "0040db94",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040db94 DRAW_GetVertexSpace high | research/crosswalk/names.csv#0040db94 DRAW_GetVertexSpace high | src/share/drawobj.c DRAW_GetVertexSpace_ full extent 152",
-   "provenance": "original",
+   "evidence": "src/share/drawobj.c DRAW_GetVertexSpace_ full extent 152",
+   "provenance": "promote / src/share/drawobj.c",
    "aliases": [],
    "tu": "src/share/drawobj.c",
    "previous": {
@@ -3195,8 +3215,8 @@
    "va": "0040db48",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040db48 DRAW_PopVertexSpaceState high | research/crosswalk/names.csv#0040db48 DRAW_PopVertexSpaceState high | src/share/drawobj.c DRAW_PopVertexSpaceState_ full extent 76",
-   "provenance": "original",
+   "evidence": "src/share/drawobj.c DRAW_PopVertexSpaceState_ full extent 76",
+   "provenance": "promote / src/share/drawobj.c",
    "aliases": [],
    "tu": "src/share/drawobj.c",
    "previous": {
@@ -3222,8 +3242,8 @@
    "va": "0040dafc",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040dafc DRAW_PushVertexSpaceState high | research/crosswalk/names.csv#0040dafc DRAW_PushVertexSpaceState high | src/share/drawobj.c DRAW_PushVertexSpaceState_ full extent 76",
-   "provenance": "original",
+   "evidence": "src/share/drawobj.c DRAW_PushVertexSpaceState_ full extent 76",
+   "provenance": "promote / src/share/drawobj.c",
    "aliases": [],
    "tu": "src/share/drawobj.c",
    "previous": {
@@ -3251,8 +3271,8 @@
    "va": "0040dc2c",
    "status": "matched",
    "tu": "src/share/drawobj.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040dc2c DRAW_ReleaseVertexSpace high | src/share/drawobj.c DRAW_ReleaseVertexSpace_ full extent 96",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c DRAW_ReleaseVertexSpace_ full extent 96",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3270,8 +3290,8 @@
    "va": "0040daf0",
    "status": "matched",
    "tu": "src/share/drawobj.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040daf0 DRAW_SetSortType high | src/share/drawobj.c DRAW_SetSortType_ full extent 12",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c DRAW_SetSortType_ full extent 12",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3287,23 +3307,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0040e5f4",
-   "status": "confirmed",
-   "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x40e623 call 0x479e26 qsort, 0x40e6b3 call 0x40e770 draw_tri. mac/pc_names high Mac +0005c11c | drawobj PC 12/13 Mac 12/13 | bytes PC/Mac 208/232 | calls 1/1 | called by DrawObjects | calls draw_tri | same spacing to DRAW_ClearPolyList, DRAW_CreatePolyList",
-   "witness": {
-    "public": "DrawObjects_",
-    "site": 4241874,
-    "target": 4253172
-   },
+   "status": "matched",
+   "tu": "src/share/drawobj.c",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c DRAW_SortAndDrawPolyList_ full extent 208",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0040e5f4",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/drawbsp.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0040e5f4 DRAW_SortAndDrawPolyList high | src/main/drawbsp.c DrawObjects_ field 0040b9d2, addend 00000000",
+    "evidence": "PC callee edges 0x40e623 call 0x479e26 qsort, 0x40e6b3 call 0x40e770 draw_tri. mac/pc_names high Mac +0005c11c | drawobj PC 12/13 Mac 12/13 | bytes PC/Mac 208/232 | calls 1/1 | called by DrawObjects | calls draw_tri | same spacing to DRAW_ClearPolyList, DRAW_CreatePolyList",
     "witness": {
      "public": "DrawObjects_",
      "site": 4241874,
@@ -3315,13 +3330,28 @@
      "va": "0040e5f4",
      "status": "hypothesis",
      "tu": "src/main/drawbsp.c",
-     "provenance": "promote / src/main/drawbsp.c",
-     "evidence": "src/main/drawbsp.c DrawObjects_ field 0040b9d2, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0040e5f4 DRAW_SortAndDrawPolyList high | src/main/drawbsp.c DrawObjects_ field 0040b9d2, addend 00000000",
      "witness": {
       "public": "DrawObjects_",
       "site": 4241874,
       "target": 4253172
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0040e5f4",
+      "status": "hypothesis",
+      "tu": "src/main/drawbsp.c",
+      "provenance": "promote / src/main/drawbsp.c",
+      "evidence": "src/main/drawbsp.c DrawObjects_ field 0040b9d2, addend 00000000",
+      "witness": {
+       "public": "DrawObjects_",
+       "site": 4241874,
+       "target": 4253172
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -3689,8 +3719,8 @@
    "va": "0040ae9c",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040ae9c ENDLEV_ActivatePolygon high | src/main/endlev.c ENDLEV_ActivatePolygon_ full extent 256",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_ActivatePolygon_ full extent 256",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3708,8 +3738,8 @@
    "va": "0040b4e8",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040b4e8 ENDLEV_DrawPoly medium | src/main/endlev.c ENDLEV_DrawPoly_ full extent 112",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_DrawPoly_ full extent 112",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3727,8 +3757,8 @@
    "va": "0040b558",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040b558 ENDLEV_HandleDamp high | src/main/endlev.c ENDLEV_HandleDamp_ full extent 657",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ full extent 657",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3744,23 +3774,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0040a9e0",
-   "status": "confirmed",
-   "tu": "src/main/password.c",
-   "provenance": "original",
-   "evidence": "Mac high pc_names 0040a9e0. Body writes ending state 40aa10, frees aliens 40ab47 and invokes ENDLEV_SortPolyIn twice 40ac4d/7a.",
-   "witness": {
-    "public": "check_passwords_",
-    "site": 4378831,
-    "target": 4237792
-   },
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_Init_ full extent 684",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0040a9e0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/password.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0040a9e0 ENDLEV_Init high | src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
+    "evidence": "Mac high pc_names 0040a9e0. Body writes ending state 40aa10, frees aliens 40ab47 and invokes ENDLEV_SortPolyIn twice 40ac4d/7a.",
     "witness": {
      "public": "check_passwords_",
      "site": 4378831,
@@ -3772,13 +3797,28 @@
      "va": "0040a9e0",
      "status": "hypothesis",
      "tu": "src/main/password.c",
-     "provenance": "promote / src/main/password.c",
-     "evidence": "src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0040a9e0 ENDLEV_Init high | src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
      "witness": {
-      "public": "PauseCode_",
+      "public": "check_passwords_",
       "site": 4378831,
       "target": 4237792
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0040a9e0",
+      "status": "hypothesis",
+      "tu": "src/main/password.c",
+      "provenance": "promote / src/main/password.c",
+      "evidence": "src/main/password.c PauseCode_ field 0042d0cf, addend 00000000",
+      "witness": {
+       "public": "PauseCode_",
+       "site": 4378831,
+       "target": 4237792
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -3834,8 +3874,8 @@
    "va": "0040ad9c",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040ad9c ENDLEV_Run high | src/main/endlev.c ENDLEV_Run_ full extent 256",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_Run_ full extent 256",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3853,8 +3893,8 @@
    "va": "0040acc8",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040acc8 ENDLEV_SortPolyIn medium | src/main/endlev.c ENDLEV_SortPolyIn_ full extent 212",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_SortPolyIn_ full extent 212",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3872,8 +3912,8 @@
    "va": "0040ac8c",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040ac8c ENDLEV_finit high | src/main/endlev.c ENDLEV_finit_ full extent 60",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_finit_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3893,8 +3933,8 @@
    "va": "0040b328",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040b328 ENDPOLY_GetAvgPnt high | src/main/endlev.c centrePoly_ full extent 60",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDPOLY_GetAvgPnt_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3927,8 +3967,8 @@
    "va": "0040b280",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040b280 ENDPOLY_Rise high | src/main/endlev.c ENDPOLY_Rise_ full extent 168",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDPOLY_Rise_ full extent 168",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3948,8 +3988,8 @@
    "va": "0040b364",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040b364 ENDPOLY_RotateMe high | src/main/endlev.c rotatePoly_ full extent 104",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDPOLY_RotateMe_ full extent 104",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -12608,6 +12648,14 @@
    "provenance": "promote / src/d3d/texture.c",
    "evidence": "src/d3d/texture.c alloc_texture_slot_ full extent 88"
   },
+  "alpha_shade_mode": {
+   "kind": "data",
+   "va": "0049230c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "Zero initialized. MDKD3D capability selection writes 0 or 8 at 00472fcf and 00473090 (d3d_init.c alpha_shade_mode). Loads at HIGHLOW 00471374 and 004716b3 combine this shade bit with the alpha state. Distinct from renderer_options at 00492304."
+  },
   "alternate_target": {
    "va": "00491e48",
    "kind": "data",
@@ -14219,6 +14267,14 @@
     }
    }
   },
+  "backdrop_desc": {
+   "kind": "data",
+   "va": "00599220",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "Immediately after three confirmed backdrop_surfaces pointers at 00599214. Creation at 00475903..00475998 clears/fills 108-byte SurfaceDesc records (size, flags, height +8, width +0c, caps +68h). Independent sky_draw HIGHLOW 00475dc4 reads 0059922c, the width used to advance between pieces."
+  },
   "backdrop_origin_x": {
    "aliases": [],
    "kind": "data",
@@ -14313,6 +14369,14 @@
      "same_object": true
     }
    }
+  },
+  "backdrop_surface_count": {
+   "kind": "data",
+   "va": "0049233c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "HIGHLOW 004758d4 clears this DGROUP dword, 00475a65 and 00475a7c update/test the count in the creation loop. Independent sky_draw uses 00475d3c and 00475efd for the nonempty check and piece wrap."
   },
   "backdrop_surfaces": {
    "aliases": [],
@@ -14663,27 +14727,36 @@
    "aliases": [],
    "kind": "func",
    "va": "00404690",
-   "status": "confirmed",
-   "tu": "src/main/fall_3d.c",
-   "provenance": "Independent PC review proof3",
-   "evidence": "Callee scales dimensions using +10h/+14h times +8/+c with 8 fractional bits 4046a0..b3 and brackets callback +1c at 404862 with lockFrame/unlockFrame.",
-   "witness": {
-    "public": "FALL3D_DrawIntroGlobe_",
-    "site": 4263843,
-    "target": 4212368
-   },
+   "status": "matched",
+   "tu": "src/share/blit_scale.c",
+   "provenance": "promote / src/share/blit_scale.c",
+   "evidence": "src/share/blit_scale.c blit_scaled_to_frame_ full extent 616",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00404690",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
-    "provenance": "promote / src/main/fall_3d.c",
-    "evidence": "src/main/fall_3d.c FALL3D_DrawIntroGlobe_ field 00410fa3, addend 00000000",
+    "provenance": "Independent PC review proof3",
+    "evidence": "Callee scales dimensions using +10h/+14h times +8/+c with 8 fractional bits 4046a0..b3 and brackets callback +1c at 404862 with lockFrame/unlockFrame.",
     "witness": {
      "public": "FALL3D_DrawIntroGlobe_",
      "site": 4263843,
      "target": 4212368
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00404690",
+     "status": "hypothesis",
+     "tu": "src/main/fall_3d.c",
+     "provenance": "promote / src/main/fall_3d.c",
+     "evidence": "src/main/fall_3d.c FALL3D_DrawIntroGlobe_ field 00410fa3, addend 00000000",
+     "witness": {
+      "public": "FALL3D_DrawIntroGlobe_",
+      "site": 4263843,
+      "target": 4212368
+     }
     }
    }
   },
@@ -16963,8 +17036,8 @@
    "scope": "src/share/drawobj.c",
    "status": "matched",
    "tu": "src/share/drawobj.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040dc8c compare medium | src/share/drawobj.c compare_ full extent 20",
+   "provenance": "promote / src/share/drawobj.c",
+   "evidence": "src/share/drawobj.c compare_ full extent 20",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -18111,26 +18184,41 @@
   "d3d_set_material": {
    "va": "00471290",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "Triangle, fan and line callers. Material lookup 004712b0 then texture access via +34h and +a4h, load 004712dc and RGB packing. / PC body 004712dc call 0x474e80 load_texture_surface, 00471364 call 0x470694 pack_rgb888, 00471755 call 0x470694 pack_rgb888, 0047178b call 0x470694 pack_rgb888 / PC use beyond seed d3d_submit_colored_triangle 00471cce call 0x471290 d3d_set_material, 00471ea4 00471f58 call 0x471290 d3d_set_material, d3d_submit_colored_fan 00472261 call 0x471290 d3d_set_material",
-   "provenance": "Independent PC review proof4",
+   "status": "matched",
+   "evidence": "src/d3d/d3d_execute.c d3d_set_material_ full extent 1656",
+   "provenance": "promote / src/d3d/d3d_execute.c",
    "aliases": [],
    "tu": "src/d3d/d3d_execute.c",
    "previous": {
     "va": "00471290",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "reviewed same-object placement, src/d3d/d3d_execute.c d3d_submit_triangle_ at 004719ff",
-    "provenance": "promote / src/d3d/d3d_execute.c",
+    "status": "confirmed",
+    "evidence": "Triangle, fan and line callers. Material lookup 004712b0 then texture access via +34h and +a4h, load 004712dc and RGB packing. / PC body 004712dc call 0x474e80 load_texture_surface, 00471364 call 0x470694 pack_rgb888, 00471755 call 0x470694 pack_rgb888, 0047178b call 0x470694 pack_rgb888 / PC use beyond seed d3d_submit_colored_triangle 00471cce call 0x471290 d3d_set_material, 00471ea4 00471f58 call 0x471290 d3d_set_material, d3d_submit_colored_fan 00472261 call 0x471290 d3d_set_material",
+    "provenance": "Independent PC review proof4",
     "aliases": [],
     "tu": "src/d3d/d3d_execute.c",
     "previous": {
      "va": "00471290",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/formats.md:205)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "reviewed same-object placement, src/d3d/d3d_execute.c d3d_submit_triangle_ at 004719ff",
+     "provenance": "promote / src/d3d/d3d_execute.c",
+     "aliases": [],
+     "tu": "src/d3d/d3d_execute.c",
+     "previous": {
+      "va": "00471290",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/formats.md:205)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "d3d_submit_triangle_",
+      "site": 4659711,
+      "target": 4657808,
+      "same_object": true
+     }
     },
     "witness": {
      "public": "d3d_submit_triangle_",
@@ -18138,12 +18226,6 @@
      "target": 4657808,
      "same_object": true
     }
-   },
-   "witness": {
-    "public": "d3d_submit_triangle_",
-    "site": 4659711,
-    "target": 4657808,
-    "same_object": true
    }
   },
   "d3d_submit_colored_fan": {
@@ -18168,9 +18250,18 @@
    "kind": "func",
    "va": "00471ea4",
    "aliases": [],
-   "status": "confirmed",
-   "provenance": "Independent MDKD3D review r6bind, reconstructed role",
-   "evidence": "0040f65c rel32 when count != 3. Distinctive fan topology at 004720b3..004720ee emits (base,base+i-1,base+i), i=3..count-1. Material call 00471f58, UV stride 8, vertex stride 24 and output stride 32 at 00472147..0047216c. Existing d3d_execute public, functional name."
+   "status": "matched",
+   "provenance": "promote / src/d3d/d3d_execute.c",
+   "evidence": "src/d3d/d3d_execute.c d3d_submit_fan_ full extent 780",
+   "tu": "src/d3d/d3d_execute.c",
+   "previous": {
+    "kind": "func",
+    "va": "00471ea4",
+    "aliases": [],
+    "status": "confirmed",
+    "provenance": "Independent MDKD3D review r6bind, reconstructed role",
+    "evidence": "0040f65c rel32 when count != 3. Distinctive fan topology at 004720b3..004720ee emits (base,base+i-1,base+i), i=3..count-1. Material call 00471f58, UV stride 8, vertex stride 24 and output stride 32 at 00472147..0047216c. Existing d3d_execute public, functional name."
+   }
   },
   "d3d_submit_line": {
    "aliases": [],
@@ -20494,8 +20585,8 @@
    "va": "0040b238",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0040b238 ENDPOLY_Jitter medium | src/main/endlev.c delayPoly_ full extent 72",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c delayPoly_ full extent 72",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -25418,8 +25509,8 @@
    "va": "00407f88",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00407f88 COL_UnInit medium | src/main/col_lut.c free_colour_tree_ full extent 24",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c free_colour_tree_ full extent 24",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -29482,8 +29573,8 @@
    "va": "0040801c",
    "status": "matched",
    "tu": "src/main/col_lut.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0040801c COL_AddColour medium | src/main/col_lut.c insert_colour_ full extent 248",
+   "provenance": "promote / src/main/col_lut.c",
+   "evidence": "src/main/col_lut.c insert_colour_ full extent 248",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -31292,6 +31383,14 @@
      "target": 5761600
     }
    }
+  },
+  "levelSound": {
+   "kind": "data",
+   "va": "00491e44",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "DGROUP HIGHLOW pointer at 00491e44 to 004968a8, NUL-terminated NUKE. ENDLEV_Init HIGHLOW 0040ab0d supplies SOUND_Lookup. Independent 0043e63f loads the same pointer before calling confirmed SOUND_Lookup at 00403c38, then 0043e660 reloads it to store in the sound record."
   },
   "level_index": {
    "va": "00574268",
@@ -44282,6 +44381,38 @@
    },
    "name_class": "original"
   },
+  "scale_clip_height": {
+   "kind": "data",
+   "va": "00573930",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "Field label only. Confirmed camera at 005738ec + 44h, CameraView.size[1] (camera.h). View initialization HIGHLOW 00410675 in the group at 00410657..00410678 writes dimensions and zero origins. Scaled blit HIGHLOW 0040474d uses the height for clipping. No separate storage."
+  },
+  "scale_clip_left": {
+   "kind": "data",
+   "va": "0057393c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "Field label only. Confirmed camera at 005738ec + 50h, CameraView.topleft[0] (camera.h). View initialization HIGHLOW 00410665 in the group at 00410657..00410678 writes dimensions and zero origins. Scaled blit HIGHLOW 00404706 and 00404816 uses the left for clipping. No separate storage."
+  },
+  "scale_clip_top": {
+   "kind": "data",
+   "va": "00573940",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "Field label only. Confirmed camera at 005738ec + 54h, CameraView.topleft[1] (camera.h). View initialization HIGHLOW 0041065f in the group at 00410657..00410678 writes dimensions and zero origins. Scaled blit HIGHLOW 00404734 and 004047fe uses the top for clipping. No separate storage."
+  },
+  "scale_clip_width": {
+   "kind": "data",
+   "va": "0057392c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "Field label only. Confirmed camera at 005738ec + 40h, CameraView.size[0] (camera.h). View initialization HIGHLOW 00410659 in the group at 00410657..00410678 writes dimensions and zero origins. Scaled blit HIGHLOW 00404742 uses the width for clipping. No separate storage."
+  },
   "scale_indexed": {
    "aliases": [],
    "kind": "func",
@@ -44553,6 +44684,14 @@
     "provenance": "research/labels",
     "aliases": []
    }
+  },
+  "screen_green_mask": {
+   "kind": "data",
+   "va": "005834dc",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "MDKD3D 00474070 compares the surface green mask against 07e0h and stores it at 00474089 alongside red f800h. Alternate path 0047428d..004742ac stores 03e0h alongside red 7c00h. HIGHLOW 0047587a selects palette_555 or palette_565."
   },
   "screen_plot": {
    "aliases": [],
@@ -47118,8 +47257,8 @@
    "va": "0040af9c",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0040af9c ENDPOLY_Check4Split medium | src/main/endlev.c splitPoly_ full extent 668",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c splitPoly_ full extent 668",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49898,10 +50037,18 @@
   "town_flags": {
    "va": "0057440f",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:435)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "MDKD3D 0040aa09..0040aa1a copies confirmed damp_varflags at 00573b5c into this unaligned dword via HIGHLOW 0040aa17. Independent 00432485..0043249c loads it and tests high flag bits with e0000000h. Role is saved flags, retaining the existing label.",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "aliases": [],
+   "previous": {
+    "va": "0057440f",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:435)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "town_ticks": {
    "va": "00574270",
@@ -50968,8 +51115,8 @@
    "va": "0040b3cc",
    "status": "matched",
    "tu": "src/main/endlev.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0040b3cc ENDPOLY_Tumble medium | src/main/endlev.c tumblePoly_ full extent 108",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c tumblePoly_ full extent 108",
    "previous": {
     "aliases": [],
     "kind": "func",

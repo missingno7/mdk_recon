@@ -1026,7 +1026,7 @@ void CHUNK_Draw(struct bsp_object *obj)
 }
 
 
-/* UNRESOLVED */
+
 void CHUNK_DrawBlit(struct bsp_object *obj)
 {
     chunk *me = obj->owner.debris;
@@ -1035,15 +1035,17 @@ void CHUNK_DrawBlit(struct bsp_object *obj)
     TexUV uv[4], *origin;
     int scale, w, h, frame;
     matdef **save, *mat;
+    int height;
     pos.x = me->mat[3];
     pos.y = me->mat[7];
     pos.z = me->mat[11];
     project_point(viewMatrix, &pos, &center);
     if (center.z < 0.05) return;
     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);
-    w = (scale * BLIT(me)->width) >> 9;
-    h = (scale * BLIT(me)->height) >> 9;
+    w = (BLIT(me)->width * scale) >> 9;
+    height = BLIT(me)->height;
     p[0].sx = center.sx - w;
+    h = (height * scale) >> 9;
     p[0].sy = center.sy - h;
     p[1].sx = center.sx + w;
     p[2].sy = center.sy + h;

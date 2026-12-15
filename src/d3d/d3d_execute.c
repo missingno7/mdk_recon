@@ -1,5 +1,7 @@
 /* Inferred path d3d/d3d_execute.c from the PC function group. */
 #include "d3d_execute.h"
+#include "palette_win32.h"
+#include "render_texture.h"
 #include <string.h>
 
 struct Batch *current_batch = NULL;
@@ -10,20 +12,20 @@ extern int max_batch_vertices, execute_buffer_bytes;
 extern ExecuteDevice *d3d_device;
 extern ExecuteViewport *d3d_viewport;
 extern int renderer_options;
-extern unsigned int device_caps, execute_state_base;
+extern unsigned int device_caps;
+extern unsigned long alpha_shade_mode;
 extern unsigned long background_handle;
 extern int video_left, video_top;
 
-extern unsigned int texture_frame;
-extern Texture *backdrop_texture;
-extern TextureLink texture_chain;
+extern int scene_count;
+extern matdef sky_material;
+extern TextureSlot texture_resident;
 extern RenderColor glass_rgba_or_stream_alpha[];
-extern RenderColor render_palette[];
+extern RGBQUAD palette_rgb[256];
 extern int backdrop_origin_x, backdrop_origin_y;
 
-void upload_texture(Texture *);
-unsigned long renderer_rgb(byte red, byte green, byte blue);
-const char *d3d_error_string(long);
+int load_texture_surface(TextureSlot *);
+unsigned pack_rgb888(byte red, byte green, byte blue);
 void d3d_unlock_batch(struct Batch *);
 
 #define INSTRUCTION(batch) ((ExecuteInstruction *)(batch)->next_instruction)
@@ -192,11 +194,11 @@ void end_batch(struct Batch *batch)
 
 #define BACKDROP_MATERIAL(id) ((id) <= MATERIAL_BACKDROP_LAST && (id) >= MATERIAL_BACKDROP_FIRST)
 #define COLOR_WITH_ALPHA(color) \
-    (((unsigned long)(color).a << 24) | renderer_rgb((color).r, (color).g, (color).b))
+    (((unsigned long)(color).a << 24) | pack_rgb888((color).r, (color).g, (color).b))
 #define DIM_COLOR_WITH_ALPHA(color) \
-    (((unsigned long)(color).a << 24) | renderer_rgb((color).r >> 1, (color).g >> 1, (color).b >> 1))
-/* UNRESOLVED: homes */
-void d3d_set_material(int material, Texture **texture, unsigned long *diffuse, int smooth)
+    (((unsigned long)(color).a << 24) | pack_rgb888((color).r >> 1, (color).g >> 1, (color).b >> 1))
+
+void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffuse, int smooth)
 {
     ExecuteInstruction *state_header = NULL;
     unsigned int state, changed;
@@ -205,27 +207,29 @@ void d3d_set_material(int material, Texture **texture, unsigned long *diffuse, i
     if (texture != NULL) {
         if (material >= 0) {
             entry = materials.active_textures[material];
-            if (entry)
-                *texture = entry->texture;
-            else
+            if (entry) {
+                TextureSlot *slot = entry->texture;
+                *texture = slot;
+            } else {
                 *texture = NULL;
+            }
         } else if (BACKDROP_MATERIAL(material)) {
-            *texture = backdrop_texture;
+            *texture = sky_material.texture;
         } else {
             *texture = NULL;
         }
         if (*texture) {
-            if ((*texture)->last_frame == 0) {
-                upload_texture(*texture);
-            } else if ((*texture)->last_frame != texture_frame) {
-                if ((*texture)->link.next)
-                    (*texture)->link.next->link.prev = (*texture)->link.prev;
-                (*texture)->link.prev->link.next = (*texture)->link.next;
-                (*texture)->link.prev = texture_chain.prev;
-                (*texture)->link.next = (Texture *)&texture_chain;
-                texture_chain.prev = *texture;
-                (*texture)->link.prev->link.next = *texture;
-                (*texture)->last_frame = texture_frame;
+            if ((*texture)->loaded_frame == 0) {
+                load_texture_surface(*texture);
+            } else if ((*texture)->loaded_frame != scene_count) {
+                if ((*texture)->next)
+                    (*texture)->next->prev = (*texture)->prev;
+                (*texture)->prev->next = (*texture)->next;
+                (*texture)->prev = texture_resident.prev;
+                (*texture)->next = &texture_resident;
+                texture_resident.prev = *texture;
+                (*texture)->prev->next = *texture;
+                (*texture)->loaded_frame = scene_count;
             }
         }
     }
@@ -233,26 +237,30 @@ void d3d_set_material(int material, Texture **texture, unsigned long *diffuse, i
     if (texture == NULL || *texture == NULL) {
         if (material <= MATERIAL_GLASS_FIRST && material >= MATERIAL_GLASS_LAST) {
             int color = MATERIAL_GLASS_FIRST - material;
+            unsigned shade;
             if (renderer_options & OPTION_STIPPLE)
                 *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[color]);
             else
                 *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[color]);
-            state = execute_state_base | STATE_ALPHA;
+            shade = alpha_shade_mode;
+            state = shade | STATE_ALPHA;
         } else if (material < MATERIAL_SKIP) {
+            unsigned shade;
             material = MATERIAL_TINT_FIRST - material;
             if (renderer_options & OPTION_STIPPLE)
                 *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[material]);
             else
                 *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[material]);
-            state = execute_state_base | STATE_ALPHA;
+            shade = alpha_shade_mode;
+            state = shade | STATE_ALPHA;
         } else if (material >= 0) {
-            *diffuse = renderer_rgb(render_palette[1].r, render_palette[1].g,
-                                    render_palette[1].b);
+            *diffuse = pack_rgb888(palette_rgb[1].rgbRed, palette_rgb[1].rgbGreen,
+                                    palette_rgb[1].rgbBlue);
             state = 0;
         } else {
             material = -material & 255;
-            *diffuse = renderer_rgb(render_palette[material].r, render_palette[material].g,
-                                    render_palette[material].b);
+            *diffuse = pack_rgb888(palette_rgb[material].rgbRed, palette_rgb[material].rgbGreen,
+                                    palette_rgb[material].rgbBlue);
             state = 0;
         }
         if (!texture && ((renderer_options & device_caps) & OPTION_GOURAUD))
@@ -269,9 +277,9 @@ void d3d_set_material(int material, Texture **texture, unsigned long *diffuse, i
             EMIT_STATE(current_batch, RS_TEXTURE_HANDLE, (*texture)->handle);
             execute_texture_handle = (*texture)->handle;
         }
-        if ((*texture)->flags & 1) {
+        if ((*texture)->options & 1) {
             if (renderer_options & OPTION_TEXTURE_ALPHA)
-                state |= execute_state_base | STATE_ALPHA | STATE_MODULATE_ALPHA;
+                state |= alpha_shade_mode | STATE_ALPHA | STATE_MODULATE_ALPHA;
             else
                 state |= STATE_ALPHA;
         }
@@ -325,11 +333,11 @@ void d3d_set_material(int material, Texture **texture, unsigned long *diffuse, i
     execute_render_state = state;
 }
 
-void d3d_backdrop_uv(Texture *texture, int material, struct Vertex *vertex,
+void d3d_backdrop_uv(TextureSlot *texture, int material, struct Vertex *vertex,
                      ExecuteVertex *out)
 {
-    out->u = (backdrop_origin_x + vertex->x) * texture->scale_u;
-    out->v = ((material * 8 + 8360 - backdrop_origin_y) + (int)vertex->y) * texture->scale_v;
+    out->u = (backdrop_origin_x + vertex->x) * texture->inv_width;
+    out->v = ((material * 8 + 8360 - backdrop_origin_y) + (int)vertex->y) * texture->inv_height;
 }
 
 #define ENSURE_SPACE(n) do { \
@@ -403,7 +411,7 @@ void d3d_submit_triangle(int mode, int shade, struct Vertex *a, struct Vertex *b
     ExecuteVertex *out;
     float scale_v;
     unsigned long color;
-    Texture *texture;
+    TextureSlot *texture;
     float scale_u;
 
     if (material == MATERIAL_SKIP)
@@ -424,8 +432,8 @@ void d3d_submit_triangle(int mode, int shade, struct Vertex *a, struct Vertex *b
             out[1].rhw = 1.0f;
             out[2].rhw = 1.0f;
         } else {
-            scale_u = texture->scale_u;
-            scale_v = texture->scale_v;
+            scale_u = texture->inv_width;
+            scale_v = texture->inv_height;
             COPY_UV(out[0], *uv_a, scale_u, scale_v);
             COPY_UV(out[1], *uv_b, scale_u, scale_v);
             COPY_UV(out[2], *uv_c, scale_u, scale_v);
@@ -485,13 +493,12 @@ void d3d_submit_colored_triangle(struct Vertex *a, struct Vertex *b, struct Vert
                   current_batch->vertex_count + 2, TRIANGLE_START);
     END_VERTICES(3);
 }
-/* UNRESOLVED: stack-slots */
+
 void d3d_submit_fan(struct Vertex *vertices, TexUV *uv, int material, int count)
 {
     ExecuteVertex *out;
     unsigned long color;
-    Texture *texture;
-    float scale_v, scale_u;
+    TextureSlot *texture;
     int i;
 
     if (material == MATERIAL_SKIP)
@@ -520,16 +527,17 @@ void d3d_submit_fan(struct Vertex *vertices, TexUV *uv, int material, int count)
                 out[i].rhw = 1.0f;
             }
         } else {
-            scale_u = texture->scale_u;
-            scale_v = texture->scale_v;
+            float scale_u = texture->inv_width;
+            float scale_v = texture->inv_height;
             for (i = 0; i < count; ++i) {
                 COPY_UV(out[i], uv[i], scale_u, scale_v);
                 out[i].rhw = 1.0 / vertices[i].position[2];
             }
         }
     } else {
-        for (i = 0; i < count; ++i)
-            out[i].rhw = 1.0f;
+        int j;
+        for (j = 0; j < count; ++j)
+            out[j].rhw = 1.0f;
     }
 
     for (i = 0; i < count; ++i) {

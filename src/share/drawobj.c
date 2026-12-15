@@ -305,26 +305,28 @@ void DRAW_ClearPolyList(void)
 {
     nsorts = 0;
 }
-/* UNRESOLVED: same-size */
+
 void DRAW_SortAndDrawPolyList(void)
 {
-    matdef **previous_textures;
-    sorttri **item, *record;
+    matdef **previous_textures, **textures;
     int i;
+    sorttri **item, *record;
     Triangle *tri;
     Point3D2D *vertices;
     BspObject *effect;
 
     tri_is_floor = 0;
     qsort(polysort_list, nsorts, sizeof *polysort_list, compare);
-    previous_textures = materials.active_textures;
+    textures = materials.active_textures;
+    previous_textures = textures;
     item = polysort_list;
     for (i = 0; i < nsorts; ++i, ++item) {
         record = *item;
         tri = record->triptr;
         if (tri) {
             vertices = record->subject.vertices;
-            materials.active_textures = record->textures;
+            textures = record->textures;
+            materials.active_textures = textures;
             draw_tri(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
                                 &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
             materials.active_textures = previous_textures;

@@ -110,10 +110,9 @@ int ENDPOLY_Check4Split(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *
 void ENDPOLY_GetAvgPnt(EndPoly *), ENDPOLY_RotateMe(EndPoly *), tumblePoly(EndPoly *, float *);
 #define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0))
 #define USE_SECOND (damp_arenashow && !damp_mat_loading && damp_arenashowon)
-/* UNRESOLVED: same-size */
 void ENDLEV_Init(Point3D *cpos)
 {
-    int i;
+    int i, maxpolys;
     if (player.health <= 0)
         player.health = 1;
     level_over = 1;
@@ -127,7 +126,8 @@ void ENDLEV_Init(Point3D *cpos)
     endlev.ntri = damp_arena->ntris;
     if (USE_SECOND)
         endlev.ntri += damp_arenashow->ntris;
-    endlev.maxendpolys = 4 * endlev.ntri;
+    maxpolys = 4 * endlev.ntri;
+    endlev.maxendpolys = maxpolys;
     endlev.maxmovedht = 500;
     endlev.maxarea = 100000;
     endlev.cpos = *cpos;
@@ -145,9 +145,11 @@ void ENDLEV_Init(Point3D *cpos)
             endlev.maxendpolys -= endlev.ntri;
     }
     if (endlev.ReservedMem) {
+        int nrecords;
         endlev.FreePolyRec = (EndPolyRec *)endlev.ReservedMem;
         endlev.SortedPolyRecs.next = NULL;
-        endlev.FreePoly = (EndPoly *)(endlev.FreePolyRec + endlev.ntri);
+        nrecords = endlev.ntri;
+        endlev.FreePoly = (EndPoly *)(endlev.FreePolyRec + nrecords);
         for (i = 0; i < endlev.maxendpolys - 1; i++)
             endlev.FreePoly[i].next = &endlev.FreePoly[i + 1];
         endlev.EndPolys.next = NULL;
@@ -158,8 +160,6 @@ void ENDLEV_Init(Point3D *cpos)
             ENDLEV_SortPolyIn(damp_arenashow);
     }
 }
-
-
 
 
 
