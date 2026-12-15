@@ -1,0 +1,197 @@
+--- a/src/main/traverse.c
++++ b/src/main/traverse.c
+@@ -388,13 +388,13 @@
+ extern unsigned platform_mask;
+ extern Bullet bullets[3];
+ extern arena_struct *draw_arena_current;
+-extern int draw_timer;
++extern struct Batch main_batch;
+ extern float viewMatrix[12];
+ 
+ Point3D2D *DRAW_GetVertexSpace(int count);
+ void DRAW_ReleaseVertexSpace(void *, int);
+-void begin_draw_timer(int *);
+-void end_draw_timer(int *);
++void begin_batch(struct Batch *);
++void end_batch(struct Batch *);
+ void draw_damp(BspObject *);
+ void draw_alien(BspObject *);
+ void draw_special_alien(BspObject *);
+@@ -434,7 +434,7 @@
+ 
+     arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts);
+     if (!arena->tfvertbase) return;
+-    begin_draw_timer(&draw_timer);
++    begin_batch(&main_batch);
+     for (i = 0; i < arena->nverts; ++i)
+         project_point(viewMatrix, &arena->verts[i], (Point3D2D *)arena->tfvertbase + i);
+     materials = arena->matlkup;
+@@ -558,7 +558,7 @@
+         }
+     }
+     FAN_Show(arena);
+-    end_draw_timer(&draw_timer);
++    end_batch(&main_batch);
+ }
+ 
+ 
+@@ -2946,7 +2946,7 @@
+ }
+ 
+ extern int cutscene, scope_ticks, damp_activepowerup, active_power_ticks, damp_sliding;
+-extern int locked_object, visibility_count, code_pending, cheat_mask, cheat_mode;
++extern int locked_object, airstrike_available, code_pending, cheat_mask, cheat_mode;
+ extern int white_flash, red_flash, last_white, last_red, damp_anim, double_buffered;
+ extern int *bg_time, *clip_time, *draw_time, *copy_time, *sync_time, *alien_time;
+ extern char status_text[], bsp_message[];
+@@ -3076,7 +3076,7 @@
+             !health_bar_object->max_hp || health_bar_object->max_hp > 900 ||
+             health_bar_object->hitpts <= 0) health_bar_seconds = 0;
+     }
+-    visibility_count = 0;
++    airstrike_available = 0;
+     if (stereo) {
+         set_stereo_distance(sniper_mode && damp_snipergo > 1);
+         draw_view(-1, back, front);
+@@ -3232,10 +3232,10 @@
+             corner[0].sy = corner[1].sy = 0;
+             corner[2].sy = corner[3].sy = 360;
+             corner[0].z = corner[1].z = corner[2].z = corner[3].z = 0.05f;
+-            begin_draw_timer(&draw_timer);
++            begin_batch(&main_batch);
+             d3d_submit_triangle(0, 0, &corner[0], &corner[1], &corner[2], &flash_uv, &flash_uv, &flash_uv, -1037);
+             d3d_submit_triangle(0, 0, &corner[1], &corner[3], &corner[2], &flash_uv, &flash_uv, &flash_uv, -1037);
+-            end_draw_timer(&draw_timer);
++            end_batch(&main_batch);
+         }
+     }
+     end_scene();
+@@ -4096,7 +4096,7 @@
+     return 0;
+ }
+ 
+-extern int stereo_lock;
++extern int stereo_eye;
+ #pragma pack(1)
+ typedef struct { Point3D pos, rotation; float scale; } CameraKey;
+ #pragma pack()
+@@ -4118,7 +4118,7 @@
+     Point3D pos;
+     float ax, ay, az;
+     float scale;
+-    if (!stereo_lock || !stereo) {
++    if (!stereo_eye || !stereo) {
+         if (player.bullets_loaded != player.bullets_selected) {
+             clip_timer += g_timing.g_frame_dt * 8.0;
+             if (clip_timer >= 3.0) {
+@@ -4145,7 +4145,7 @@
+         }
+     }
+     begin_scene();
+-    begin_draw_timer(&draw_timer);
++    begin_batch(&main_batch);
+     if (drawscreen) {
+         i = -1;
+         frame = clip_timer;
+@@ -4196,32 +4196,32 @@
+         xform_set_scr(1);
+         memcpy(&camera, &saved, sizeof(saved));
+     }
+-    end_draw_timer(&draw_timer);
++    end_batch(&main_batch);
+     end_scene();
+ }
+ 
+ void BonesEffectAddCircle(int colour, int radius, short **rows);
+-extern Point3D airstrike_pos;
++extern Point3D strikeTarget;
+ int bullet_trace_airstrike_target(Point3D *target);
+-void draw_scope_line(Point3D2D *, Point3D2D *, int, int);
+-/* UNRESOLVED: same-size */
++void d3d_submit_line(Point3D2D *, Point3D2D *, int, int);
++
+ void HandleAirstrikeTargetGFX(void)
+ {
+     short buffer[280][8], *rows[280], *span;
+-    int i, radius, ring, left, right, y, last, colour, length;
++    int i, radius, ring, left, right, next, y, last, colour, length;
+     Point3D2D b, a;
+-    if (!stereo_lock || !stereo) {
+-        if (player.bullets_loaded == 5 && (!stereo_lock || !stereo) && clip_timer == 0.0) {
+-            visibility_count = bullet_trace_airstrike_target(&airstrike_pos);
+-            if (visibility_count) {
++    if (!stereo_eye || !stereo) {
++        if (player.bullets_loaded == 5 && (!stereo_eye || !stereo) && clip_timer == 0.0) {
++            airstrike_available = bullet_trace_airstrike_target(&strikeTarget);
++            if (airstrike_available) {
+                 scope_scale_x -= g_timing.g_frame_dt;
+                 if (scope_scale_x < 0.0) scope_scale_x = 0;
+             }
+         }
+-        if (player.bullets_loaded != 5 || !visibility_count) {
++        if (player.bullets_loaded != 5 || !airstrike_available) {
+             scope_scale_x += g_timing.g_frame_dt;
+             if (scope_scale_x >= 1.0) {
+-                scope_scale_x = scope_scale_y = 1;
++                scope_scale_y = scope_scale_x = 1;
+                 return;
+             }
+         }
+@@ -4232,17 +4232,26 @@
+     }
+     memset(buffer, 0, sizeof(buffer));
+     for (i = 0; i < 280; ++i) rows[i] = buffer[i];
+-    radius = (int)(384.0f * (scope_scale_x * scope_scale_x));
++    {
++        float scale = scope_scale_x;
++        radius = (int)(384.0f * (scale * scale));
++    }
+     if (scope_scale_y != 1.0) {
+-        ring = (int)(392.0f * (scope_scale_y * scope_scale_y));
++        {
++            float scale = scope_scale_y;
++            ring = (int)(392.0f * (scale * scale));
++        }
+         if (ring > radius) {
+             BonesEffectAddCircle(-1036, ring, rows);
+-            ring = (int)(376.0f * (scope_scale_y * scope_scale_y));
++            {
++                float scale = scope_scale_y;
++                ring = (int)(376.0f * (scale * scale));
++            }
+             if (ring > radius) BonesEffectAddCircle(-1034, ring, rows);
+         }
+     }
+     BonesEffectAddCircle(0, radius, rows);
+-    begin_draw_timer(&draw_timer);
++    begin_batch(&main_batch);
+     for (i = 0, y = 80; i < 280; ++y, ++i) {
+         colour = -1034;
+         span = buffer[i];
+@@ -4252,22 +4261,22 @@
+         right = 492;
+         last = 192;
+         do {
+-            int next = *span++;
++            next = *span++;
+             length = last - next;
+             if (length > 0) {
+                 last = next;
+                 a.sx = left;
+                 b.sx = left + length;
+-                draw_scope_line(&a, &b, colour, colour);
++                d3d_submit_line(&a, &b, colour, colour);
+                 a.sx = right - length;
+                 b.sx = right;
+-                draw_scope_line(&a, &b, colour, colour);
++                d3d_submit_line(&a, &b, colour, colour);
+                 left += length;
+                 right -= length;
+             }
+         } while (last && (colour = *span++) != 0);
+     }
+-    end_draw_timer(&draw_timer);
++    end_batch(&main_batch);
+ }
+ 
+ 

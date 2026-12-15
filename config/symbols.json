@@ -6280,10 +6280,20 @@
    "kind": "func",
    "va": "0041ef90",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041ef90 HandleAirstrikeTargetGFX high",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ full extent 820",
+   "name_class": "original",
+   "tu": "src/main/traverse.c",
+   "previous": {
+    "kind": "func",
+    "va": "0041ef90",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0041ef90 HandleAirstrikeTargetGFX high",
+    "name_class": "original"
+   }
   },
   "HandleMessages": {
    "aliases": [],
@@ -27397,23 +27407,20 @@
    ],
    "kind": "func",
    "va": "00415bd8",
-   "status": "confirmed",
-   "tu": "src/main/optjoy.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00415bd8 gf_text_smallleft high | Callee locks frame 00415c05, iterates NUL-terminated ECX argument through 00574420 glyph offsets 00415c15..37, unlocks 00415c3c and optionally highlights at 00415cb0.",
-   "witness": {
-    "public": "joy_label_",
-    "site": 4358676,
-    "target": 4283352
-   },
+   "status": "matched",
+   "tu": "src/main/gf_text.c",
+   "provenance": "promote / src/main/gf_text.c",
+   "evidence": "src/main/gf_text.c gf_text_smallleft_ full extent 364",
    "previous": {
-    "aliases": [],
+    "aliases": [
+     "draw_text"
+    ],
     "kind": "func",
     "va": "00415bd8",
     "status": "confirmed",
     "tu": "src/main/optjoy.c",
-    "provenance": "MDKD3D independent image review, proof1",
-    "evidence": "Callee locks frame 00415c05, iterates NUL-terminated ECX argument through 00574420 glyph offsets 00415c15..37, unlocks 00415c3c and optionally highlights at 00415cb0.",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00415bd8 gf_text_smallleft high | Callee locks frame 00415c05, iterates NUL-terminated ECX argument through 00574420 glyph offsets 00415c15..37, unlocks 00415c3c and optionally highlights at 00415cb0.",
     "witness": {
      "public": "joy_label_",
      "site": 4358676,
@@ -27423,16 +27430,31 @@
      "aliases": [],
      "kind": "func",
      "va": "00415bd8",
-     "status": "hypothesis",
+     "status": "confirmed",
      "tu": "src/main/optjoy.c",
-     "provenance": "promote / src/main/optjoy.c",
-     "evidence": "src/main/optjoy.c joy_label_ field 00428214, addend 00000000",
+     "provenance": "MDKD3D independent image review, proof1",
+     "evidence": "Callee locks frame 00415c05, iterates NUL-terminated ECX argument through 00574420 glyph offsets 00415c15..37, unlocks 00415c3c and optionally highlights at 00415cb0.",
      "witness": {
       "public": "joy_label_",
       "site": 4358676,
       "target": 4283352
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00415bd8",
+      "status": "hypothesis",
+      "tu": "src/main/optjoy.c",
+      "provenance": "promote / src/main/optjoy.c",
+      "evidence": "src/main/optjoy.c joy_label_ field 00428214, addend 00000000",
+      "witness": {
+       "public": "joy_label_",
+       "site": 4358676,
+       "target": 4283352
+      }
      }
-    }
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },
@@ -44279,6 +44301,34 @@
      "site": 4318138,
      "target": 5720820
     }
+   }
+  },
+  "scope_scale_x": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00573c58",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041efe9, addend 00000000",
+   "witness": {
+    "public": "HandleAirstrikeTargetGFX_",
+    "site": 4321257,
+    "target": 5717080
+   }
+  },
+  "scope_scale_y": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00573c5c",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041f011, addend 00000000",
+   "witness": {
+    "public": "HandleAirstrikeTargetGFX_",
+    "site": 4321297,
+    "target": 5717084
    }
   },
   "scope_target_anim": {

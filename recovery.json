@@ -4957,8 +4957,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "73aa996fc5fe1cf85395859c0d4edda7005ebbe55d3fd5679a96021d585aee62",
-   "preprocessed_sha256": "9b313a76e5b22e8042c1c2dbc8e86edf9b0a2122a703558f2af8ee48b90ca777",
+   "source_sha256": "c737ba9d3034e77b585d8db630a1a039a56676160b27c3111ea97d79bc8140fc",
+   "preprocessed_sha256": "ce68e4fd190e40cb2004c731da2e9ef9ba0daca358be1479e66ea25e8c9667b7",
    "functions": {
     "gf_text_find_": {
      "va": "00415620",
@@ -5013,6 +5013,11 @@
     "gf_text_smallwidth_": {
      "va": "00415b8c",
      "size": 76,
+     "local": false
+    },
+    "gf_text_smallleft_": {
+     "va": "00415bd8",
+     "size": 364,
      "local": false
     },
     "gf_text_smallcen_": {
@@ -13771,8 +13776,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "8d5dd269f144f3b9d01ef1017357f41d1bdb4a0b6837d2d6dd6eea71f5a35587",
-   "preprocessed_sha256": "2f75b14d6ca4d4ed562efe7733dffe0cc10d75fe22d5870e108738a3734abe97",
+   "source_sha256": "05b220f14b845844b2401ae71e9f5e3bc2e229c2c7fef33593544c70ecdff1f6",
+   "preprocessed_sha256": "b23776c7fc885ac4aaf5b7518bb7d633e1b2284c7973d1ca169786c9f3694f55",
    "functions": {
     "DISTANCE_": {
      "va": "00417450",
@@ -13995,6 +14000,11 @@
      "size": 84,
      "local": false
     },
+    "HandleAirstrikeTargetGFX_": {
+     "va": "0041ef90",
+     "size": 820,
+     "local": false
+    },
     "BonesEffectAddCircle_": {
      "va": "0041f2c4",
      "size": 164,
@@ -14094,7 +14104,10 @@
       "0041e412",
       "0041e424",
       "0041e4fa",
-      "0041e557"
+      "0041e557",
+      "0041f075",
+      "0041f09a",
+      "0041f293"
      ],
      "excluded": [
       "00417526",
@@ -14245,10 +14258,7 @@
       "0041ede5",
       "0041edef",
       "0041edf9",
-      "0041ee07",
-      "0041f075",
-      "0041f09a",
-      "0041f293"
+      "0041ee07"
      ],
      "sha256": "e893a5640e0adcc31bfc43d22eabc315797fef9b0ecdd62492a5f22c316e69c6"
     }

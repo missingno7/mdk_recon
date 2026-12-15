@@ -152,3 +152,9 @@ mdk-r4e,gpt-6.3-astra,xhigh,,3453,8,,round4 (resumed r3e): gf_text_bigleft, pass
 mdk-r4m,gpt-6.3-astra,xhigh,,0,0,,round4 (resumed r3m): movie_wait_for_clock STRICT in lane copy but breaks movie_set_graphics_mode in the real tree; held; USD 8.56
 mdk-r4bind,gpt-6.3-astra,xhigh,,3448,5,,round4 (resumed r3bind): draw_trilist, draw_bsp_node, open_load, optload_finit, cyl_pt_in_tri STRICT; 11 D40 identities; USD 16.31
 mdk-r5m,gpt-6.3-astra,xhigh,,698,2,,round5 movie: movie_wait_for_clock, movie_sync_audio STRICT; round-4 failure was pubmk dropping msvc42; USD 5.56
+mdk-r5a,gpt-6.3-astra,xhigh,,820,1,,round5 fresh: HandleAirstrikeTargetGFX STRICT; USD 9.40
+mdk-r5b,gpt-6.3-astra,xhigh,,0,0,,round5 fresh: 0 STRICT; Power150 still 2 B; USD 10.95
+mdk-r5bind,gpt-6.3-astra,xhigh,,0,0,,round5 fresh: 0 STRICT; load_menu 394->51 B; setup_one_ob conditional match lost a peer; AUTO proposal; USD 10.74
+mdk-r5c,gpt-6.3-astra,xhigh,,0,0,,round5 fresh: 0 STRICT; CheckHang 55->39 B (stack homes only); USD 10.96
+mdk-r5d,gpt-6.3-astra,xhigh,,0,0,,round5 fresh: 0 STRICT; ENDLEV_PlacePolys exact with test-only binding; ConicSound 21->15 B; USD 12.87
+mdk-r5e,gpt-6.3-astra,xhigh,,364,1,,round5 fresh: gf_text_smallleft STRICT; USD 10.65

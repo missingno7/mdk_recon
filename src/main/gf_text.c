@@ -248,10 +248,10 @@ int gf_text_smallwidth(char *s)
     return w;
 }
 
-/* UNRESOLVED: extent 360 != 364 */
+/* 00415bd8 */
 void gf_text_smallleft(int highlight, int left, int y, char *s)
 {
-    int i, j, x, pitch, offset, h, w, above, below;
+    int i, j, row, k, x, pitch, offset, h, w, above, below;
     unsigned short *screen, *dest;
     unsigned char *src;
     Glyph *g;
@@ -263,8 +263,9 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
     pitch >>= 1;
     text = s;
     while (*text) {
-        offset = (unsigned char)*text++;
-        offset = ((int *)fontsml)[offset];
+        k = (unsigned char)*text++;
+        k *= 4;
+        offset = *(int *)(fontsml + k);
         if (!offset)
             x += 4;
         else {
@@ -273,7 +274,9 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
             below = g->below;
             h = above + below + 1;
             w = g->width;
-            dest = screen + (y - above) * pitch + x;
+            row = y - above;
+            row *= pitch;
+            dest = screen + row + x;
             src = g->pixels;
             for (i = 0; i < h; i++) {
                 for (j = 0; j < w; j++) {
@@ -292,7 +295,8 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
         above = 14;
         below = 2;
         if (s[1] == 0 && !isalnum(*s)) {
-            offset = ((int *)fontsml)[(unsigned char)*s];
+            int ch = (unsigned char)*s;
+            offset = *(int *)(fontsml + ch * 4);
             if (offset) {
                 g = (Glyph *)(fontsml + offset);
                 above = g->above;
