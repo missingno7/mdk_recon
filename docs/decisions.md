@@ -537,3 +537,8 @@ the search. Reports: research/round10/.
   show the same. No type was added for this: which headers the originals included is still unproved. D39 is unchanged.
   Nearly all files that use Win32 start on 16-byte addresses, which fits a shared `windows.h` (its LONGLONG gives alignment 16).
   d3d_init.c (00581e98) is the counterexample that needs an explanation first.
+- do_bullet_camera_ is STRICT in readable form (1,192). It needs one of its globals read as a structure member, and any one of four
+  works. Used: `GAME_STATE.drawscreen`, which the PS1 StateStruct names. `stereo_enabled` and `stereo` lie at +0xb6 and +0xba of the same
+  object, so they are probably state fields too. Open: their use in the other files.
+- `tools/members.py` over all open functions and all pairs of globals for the near-exact versions: no further near miss is explained by
+  this. What remains there is mostly the placement of a few stack slots.

@@ -15531,6 +15531,20 @@
     "evidence": "research/mac/pc_names.csv#00464474 bullet_fn_to_index medium"
    }
   },
+  "bullet_camera_anim": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574adc",
+   "status": "hypothesis",
+   "tu": "src/main/tr_bull.c",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c do_bullet_camera_ field 00461c4d, addend 00000000",
+   "witness": {
+    "public": "do_bullet_camera_",
+    "site": 4594765,
+    "target": 5720796
+   }
+  },
   "bullet_camera_centre": {
    "aliases": [],
    "kind": "data",
@@ -21744,24 +21758,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00461bcc",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/tr_bull.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x461c5c call 0x4014c8 draw_anim, 0x461ccb call 0x4616f0 calc_bullet_camera, 0x461ce4 call 0x4339a0 set_eye, 0x461cf7 call 0x475b4c sky_draw, 0x461cfe call 0x461b58 draw_bview. mac/pc_names high Mac +00045e38 | tr_bull PC 3/25 Mac 3/25 | bytes PC/Mac 436/380 | calls 6/5 | called by draw_bullet_views | calls calc_bullet_camera, draw_bview, draw_anim, gf_fillrect | same spacing to draw_bview, draw_bullet_views",
-   "witness": {
-    "public": "draw_bullet_views_",
-    "site": 4595170,
-    "target": 4594636,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c do_bullet_camera_ full extent 436",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00461bcc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/tr_bull.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00461bcc do_bullet_camera high | reviewed same-object placement, src/main/tr_bull.c draw_bullet_views_ at 00461de2",
+    "evidence": "PC callee edges 0x461c5c call 0x4014c8 draw_anim, 0x461ccb call 0x4616f0 calc_bullet_camera, 0x461ce4 call 0x4339a0 set_eye, 0x461cf7 call 0x475b4c sky_draw, 0x461cfe call 0x461b58 draw_bview. mac/pc_names high Mac +00045e38 | tr_bull PC 3/25 Mac 3/25 | bytes PC/Mac 436/380 | calls 6/5 | called by draw_bullet_views | calls calc_bullet_camera, draw_bview, draw_anim, gf_fillrect | same spacing to draw_bview, draw_bullet_views",
     "witness": {
      "public": "draw_bullet_views_",
      "site": 4595170,
@@ -21774,14 +21782,30 @@
      "va": "00461bcc",
      "status": "hypothesis",
      "tu": "src/main/tr_bull.c",
-     "provenance": "promote / src/main/tr_bull.c",
-     "evidence": "reviewed same-object placement, src/main/tr_bull.c draw_bullet_views_ at 00461de2",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00461bcc do_bullet_camera high | reviewed same-object placement, src/main/tr_bull.c draw_bullet_views_ at 00461de2",
      "witness": {
       "public": "draw_bullet_views_",
       "site": 4595170,
       "target": 4594636,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00461bcc",
+      "status": "hypothesis",
+      "tu": "src/main/tr_bull.c",
+      "provenance": "promote / src/main/tr_bull.c",
+      "evidence": "reviewed same-object placement, src/main/tr_bull.c draw_bullet_views_ at 00461de2",
+      "witness": {
+       "public": "draw_bullet_views_",
+       "site": 4595170,
+       "target": 4594636,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },

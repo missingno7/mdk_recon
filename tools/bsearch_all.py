@@ -103,7 +103,7 @@ def main():
                 rep = None
             with lock:
                 busy.discard(va)
-                past = runs[va][-1]['to'] if runs.get(va) else int(w.get('dist', 500)*4)       # a failed run is no progress
+                past = runs[va][-1]['to'] if runs.get(va) else int((w.get('dist') or 500)*4)       # a failed run is no progress
                 row = dict({'from': rep['seeded'], 'to': rep['best']}, variants=rep['variants'], seconds=rep['seconds']) \
                     if rep else {'from': past, 'to': past, 'error': (r.stderr.strip().split('\n') or [''])[-1][:200]}
                 runs.setdefault(va, []).append(row)

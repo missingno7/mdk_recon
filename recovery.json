@@ -12803,8 +12803,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "41643f49325c6a05f688c40e0c8253f1869bdc44c30a3ef673a8ea3418635f06",
-   "preprocessed_sha256": "13906928e1559a0b8bf3eb352046dc95450a90c2bb75814b33cc351ed003c23d",
+   "source_sha256": "47ae902115ef80e061427be6274f1361f58896bd4ad1fb92f33055c130fc8dca",
+   "preprocessed_sha256": "18c86fc5fe636a1be62c578504109bea8a36e0b27249fed1beeb35150295dfca",
    "functions": {
     "calc_bullet_camera_": {
      "va": "004616f0",
@@ -12814,6 +12814,11 @@
     "draw_bview_": {
      "va": "00461b58",
      "size": 116,
+     "local": false
+    },
+    "do_bullet_camera_": {
+     "va": "00461bcc",
+     "size": 436,
      "local": false
     },
     "draw_bullet_views_": {
@@ -12922,7 +12927,6 @@
     }
    },
    "peers": {
-    "do_bullet_camera_": "00461bcc",
     "damage_area_": "00463a94"
    },
    "data_version": 1,

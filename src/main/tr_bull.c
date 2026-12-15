@@ -1,9 +1,11 @@
 /* Inferred path main/tr_bull.c from the PC function group. */
 #include "tr_bull.h"
+#include "state.h"
 #include "plane.h"
 
 extern int bullet_view_mode, stereo_eye;
-extern int *bullet_camera_anim;
+typedef struct { int frames, offset[1]; } Animation;
+extern Animation *bullet_camera_anim;
 extern int bullet_camera_left[2], bullet_camera_centre[2], bullet_camera_right[2];
 extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
 extern void set_eye(int);
@@ -156,11 +158,11 @@ void draw_bview(int index)
         damp_arena = saved;
     }
 }
-/* UNRESOLVED: same-size */
 void do_bullet_camera(int index, int *sky, int *sky2, int x1,
                       int y1, int x2, int y2, int cx, int cy, int pass)
 {
-    int colour, ticks;
+    Animation *anim;
+    int colour;
     if (!bullets[index].state) colour = 0;
     else if (bullets[index].timer <= 0) {
         if (bullets[index].state == 4) colour = 3;
@@ -174,19 +176,21 @@ void do_bullet_camera(int index, int *sky, int *sky2, int x1,
                 if (!stereo_eye) set_eye(-1);
                 else set_eye(1);
             }
-            if (drawscreen) sky_draw(sky, sky2);
+            if (GAME_STATE.drawscreen) sky_draw(sky, sky2);
             draw_bview(index);
             return;
         }
     }
-    if (drawscreen && pass == 1 && colour != -1) {
+    if (GAME_STATE.drawscreen && pass == 1 && colour != -1) {
         if (bullets[index].state == 4) {
-            draw_anim(cx, cy, (char *)bullet_camera_anim + bullet_camera_anim[bullets[index].frame/2+1]);
+            anim = bullet_camera_anim;
+            draw_anim(cx, cy, (char *)anim + anim->offset[bullets[index].frame / 2]);
             if (!stereo || stereo_eye == 1) {
-                ticks = g_frame_ticks;
-                if (ticks > 2) ticks = 2;
-                bullets[index].frame += ticks;
-                if (bullets[index].frame >= bullet_camera_anim[0]*2) bullets[index].frame = bullet_camera_anim[0]*2-1;
+                colour = g_frame_ticks;
+                if (colour > 2) colour = 2;
+                bullets[index].frame += colour;
+                if (bullets[index].frame >= bullet_camera_anim->frames * 2)
+                    bullets[index].frame = bullet_camera_anim->frames * 2 - 1;
             }
         } else gf_fillrect(colour, x1, y1, x2, y2);
     }
