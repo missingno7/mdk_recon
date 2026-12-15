@@ -6,9 +6,9 @@
    "va": "0045c510",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045c510 ALIEN_BlowPartOff high | research/crosswalk/names.csv#0045c510 ALIEN_BlowPartOff high | src/main/tr_alcmd.c ALIEN_BlowPartOff_ full extent 1168",
+   "evidence": "src/main/tr_alcmd.c ALIEN_BlowPartOff_ full extent 1168",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "blow_off_parts"
    ],
@@ -68,8 +68,8 @@
    "va": "0045c498",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045c498 ALIEN_BlowPartOffNoBlood high | research/crosswalk/names.csv#0045c498 ALIEN_BlowPartOffNoBlood medium | src/main/tr_alcmd.c blow_off_parts_if_detail_ full extent 120",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c ALIEN_BlowPartOffNoBlood_ full extent 120",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "blow_off_parts_if_detail"
    ],
@@ -250,8 +250,8 @@
    "va": "0045cf60",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045cf60 Alien_CheckTouchDamage high | research/crosswalk/names.csv#0045cf60 Alien_CheckTouchDamage high | src/main/tr_alcmd.c Alien_CheckTouchDamage_ full extent 480",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c Alien_CheckTouchDamage_ full extent 480",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "touch_damage"
    ],
@@ -2481,39 +2481,73 @@
    "kind": "func",
    "va": "0046bf40",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046bf40 DAMP_ControlBomber high | research/crosswalk/names.csv#0046bf40 DAMP_ControlBomber medium",
-   "name_class": "original"
+   "status": "hypothesis",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 004667e0",
+   "name_class": "original",
+   "tu": "src/main/tr_damp.c",
+   "previous": {
+    "kind": "func",
+    "va": "0046bf40",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0046bf40 DAMP_ControlBomber high | research/crosswalk/names.csv#0046bf40 DAMP_ControlBomber medium",
+    "name_class": "original"
+   },
+   "witness": {
+    "public": "tmove_damp_",
+    "site": 4614112,
+    "target": 4636480,
+    "same_object": true
+   }
   },
   "DAMP_ControlSnowBoard": {
    "va": "0046ac4c",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#0046ac4c DAMP_ControlSnowBoard high | research/crosswalk/names.csv#0046ac4c DAMP_ControlSnowBoard high | MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
-   "provenance": "original",
+   "status": "hypothesis",
+   "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 004667fe",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "snowboard_update"
    ],
    "previous": {
     "va": "0046ac4c",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
-    "provenance": "research/crosswalk high",
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#0046ac4c DAMP_ControlSnowBoard high | research/crosswalk/names.csv#0046ac4c DAMP_ControlSnowBoard high | MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
+    "provenance": "original",
     "aliases": [
      "snowboard_update"
     ],
     "previous": {
      "va": "0046ac4c",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:618 | docs/gameplay.md:666 | game/scripts/snowboard.gd:1)",
-     "provenance": "research/labels",
-     "aliases": []
-    }
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "snowboard_update"
+     ],
+     "previous": {
+      "va": "0046ac4c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:618 | docs/gameplay.md:666 | game/scripts/snowboard.gd:1)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/tr_damp.c",
+   "witness": {
+    "public": "tmove_damp_",
+    "site": 4614142,
+    "target": 4631628,
+    "same_object": true
+   }
   },
   "DAMP_DrawBombTarget": {
    "aliases": [],
@@ -5788,8 +5822,8 @@
    "va": "0045d770",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045d770 GenerateBLUPos high | research/crosswalk/names.csv#0045d770 GenerateBLUPos low | src/main/tr_alcmd.c local_to_world_ full extent 135",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c GenerateBLUPos_ full extent 135",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "local_to_world"
    ],
@@ -12374,8 +12408,8 @@
    "va": "0045a184",
    "status": "matched",
    "tu": "src/main/tr_alcmd.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0045a184 alien_cyl_bsp_coll high | research/crosswalk/names.csv#0045a184 alien_cyl_bsp_coll medium | src/main/tr_alcmd.c alien_cyl_bsp_coll_ full extent 88",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c alien_cyl_bsp_coll_ full extent 88",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -13142,8 +13176,8 @@
    "va": "00440adc",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440adc anim_find_localban high | src/main/tr_alcmd.c arena_find_animation_ full extent 172",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c anim_find_localban_ full extent 172",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "arena_find_animation"
    ],
@@ -13437,8 +13471,8 @@
    "va": "00440b88",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440b88 anim_resolve high | src/main/tr_alcmd.c resolve_anim_ref_ full extent 64",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c anim_resolve_ full extent 64",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "resolve_anim_ref"
    ],
@@ -19303,23 +19337,44 @@
   "damp_debug_keys": {
    "va": "00467a70",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
-   "provenance": "label",
+   "status": "hypothesis",
+   "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 00466548",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [],
    "previous": {
     "va": "00467a70",
     "kind": "func",
     "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
-    "provenance": "research/labels",
-    "aliases": []
+    "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
+    "provenance": "label",
+    "aliases": [],
+    "previous": {
+     "va": "00467a70",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "DAMP_HandleSpecialKeys",
+     "name_class": "original-candidate",
+     "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium"
+    }
    },
    "name_class": "label",
    "name_candidate": {
     "name": "DAMP_HandleSpecialKeys",
     "name_class": "original-candidate",
     "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium"
+   },
+   "tu": "src/main/tr_damp.c",
+   "witness": {
+    "public": "tmove_damp_",
+    "site": 4613448,
+    "target": 4618864,
+    "same_object": true
    }
   },
   "damp_enemies": {
@@ -24127,8 +24182,8 @@
    "va": "0045cb88",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045cb88 find_door_alien medium | research/crosswalk/names.csv#0045cb88 find_door_alien low | research/mac/withheld.csv#0045cb88 | src/main/tr_alcmd.c find_connector_ full extent 288",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c find_door_alien_ full extent 288",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "find_connector"
    ],
@@ -24373,8 +24428,8 @@
    "va": "0045cb04",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045cb04 find_max_id high | research/crosswalk/names.csv#0045cb04 find_max_id medium | src/main/tr_alcmd.c enemy_max_instance_ full extent 132",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c find_max_id_ full extent 132",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "enemy_max_instance"
    ],
@@ -24402,8 +24457,8 @@
    "va": "0045ca88",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045ca88 find_named_enemy high | research/crosswalk/names.csv#0045ca88 find_named_enemy high | src/main/tr_alcmd.c find_named_enemy_ full extent 124",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c find_named_enemy_ full extent 124",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "enemy_type_find"
    ],
@@ -26813,8 +26868,8 @@
    "va": "0045cdec",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045cdec gen_alien high | research/crosswalk/names.csv#0045cdec gen_alien high | src/main/tr_alcmd.c gen_alien_ full extent 372",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c gen_alien_ full extent 372",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "object_spawn"
    ],
@@ -26870,8 +26925,8 @@
    "va": "0045cca8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045cca8 gen_blit_alien high | research/crosswalk/names.csv#0045cca8 gen_blit_alien high | src/main/tr_alcmd.c gen_blit_alien_ full extent 324",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c gen_blit_alien_ full extent 324",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "spawn_box_object"
    ],
@@ -27070,9 +27125,9 @@
    "va": "00440a34",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440a34 get_flag_ptr high | research/crosswalk/names.csv#00440a34 get_flag_ptr high | src/main/tr_alcmd.c get_flag_ptr_ full extent 168",
+   "evidence": "src/main/tr_alcmd.c get_flag_ptr_ full extent 168",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "flags_ptr"
    ],
@@ -27241,9 +27296,9 @@
    "va": "00440944",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440944 get_var_ptr high | research/crosswalk/names.csv#00440944 get_var_ptr high | src/main/tr_alcmd.c get_var_ptr_ full extent 240",
+   "evidence": "src/main/tr_alcmd.c get_var_ptr_ full extent 240",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "script_var_ptr"
    ],
@@ -28328,8 +28383,8 @@
    "va": "00440384",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440384 give_order high | research/crosswalk/names.csv#00440384 give_order medium | src/main/tr_alcmd.c command_objects_ full extent 588",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c give_order_ full extent 588",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "command_objects"
    ],
@@ -28357,8 +28412,8 @@
    "va": "004405d0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004405d0 give_order2 high | research/crosswalk/names.csv#004405d0 give_order2 medium | src/main/tr_alcmd.c command_object_ full extent 884",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c give_order2_ full extent 884",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "command_object"
    ],
@@ -28430,9 +28485,9 @@
    "va": "00440300",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440300 gosub_error high | research/crosswalk/names.csv#00440300 gosub_error high | src/main/tr_alcmd.c gosub_error_ full extent 132",
+   "evidence": "src/main/tr_alcmd.c gosub_error_ full extent 132",
    "scope": "src/main/tr_alcmd.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "gosub_stack_error"
    ],
@@ -29230,8 +29285,8 @@
    "va": "0045a7d4",
    "status": "matched",
    "tu": "src/main/tr_alcmd.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0045a7d4 homeinxy high | research/crosswalk/names.csv#0045a7d4 homeinxy medium | src/main/tr_alcmd.c homeinxy_ full extent 1696",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c homeinxy_ full extent 1696",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -29249,8 +29304,8 @@
    "va": "0045ae74",
    "status": "matched",
    "tu": "src/main/tr_alcmd.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0045ae74 homeinxyz high | research/crosswalk/names.csv#0045ae74 homeinxyz medium | src/main/tr_alcmd.c homeinxyz_ full extent 2132",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c homeinxyz_ full extent 2132",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -34354,8 +34409,8 @@
    "va": "0045a1dc",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045a1dc move_home_fix high | research/crosswalk/names.csv#0045a1dc move_home_fix medium | src/main/tr_alcmd.c plan_move_ full extent 600",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c move_home_fix_ full extent 600",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "plan_move"
    ],
@@ -34385,8 +34440,8 @@
    "va": "0045a434",
    "status": "matched",
    "tu": "src/main/tr_alcmd.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0045a434 move_home_stuck_fix high | research/crosswalk/names.csv#0045a434 move_home_stuck_fix low | src/main/tr_alcmd.c move_home_stuck_fix_ full extent 928",
+   "provenance": "promote / src/main/tr_alcmd.c",
+   "evidence": "src/main/tr_alcmd.c move_home_stuck_fix_ full extent 928",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -44090,8 +44145,8 @@
    "va": "0045c9a0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045c9a0 run_state high | research/crosswalk/names.csv#0045c9a0 run_state low | src/main/tr_alcmd.c run_hit_script_ full extent 232",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c run_state_ full extent 232",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "run_hit_script"
    ],
@@ -46700,8 +46755,8 @@
    "va": "0045d6d4",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045d6d4 solve_quadratic medium | research/crosswalk/names.csv#0045d6d4 solve_quadratic low | research/mac/withheld.csv#0045d6d4 | src/main/tr_alcmd.c solve_quadratic_ full extent 156",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c solve_quadratic_ full extent 156",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [],
    "tu": "src/main/tr_alcmd.c",
    "previous": {
@@ -48856,8 +48911,8 @@
    "va": "00440bc8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00440bc8 tcmd_alien high | research/crosswalk/names.csv#00440bc8 tcmd_alien high | src/main/tr_alcmd.c tcmd_alien_ full extent 103868",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c tcmd_alien_ full extent 103868",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [
     "script_run"
    ],
@@ -50094,9 +50149,9 @@
   "tmove_damp": {
    "va": "00466368",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#00466368 tmove_damp high | research/crosswalk/names.csv#00466368 tmove_damp1 high | MAIN.SYM tmove_damp1 via research/crosswalk/ | shared 'Unrecognised controlalien', 'X_STRIKE', 'SKILAND', 'SKITURN' | calls rndint, sniper_forceout, push_damp, DAMP_SniperControls, DAMP_StandardControls, DAMP_LoseInertia et al. | shared immediates 0x65, 0xd0, 0x12c, 0x190, 0x1f4, 0x320",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c tmove_damp_ full extent 3184",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "damp_control",
     "tmove_damp1"
@@ -50104,22 +50159,35 @@
    "previous": {
     "va": "00466368",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM tmove_damp1 via research/crosswalk/ | shared 'Unrecognised controlalien', 'X_STRIKE', 'SKILAND', 'SKITURN' | calls rndint, sniper_forceout, push_damp, DAMP_SniperControls, DAMP_StandardControls, DAMP_LoseInertia et al. | shared immediates 0x65, 0xd0, 0x12c, 0x190, 0x1f4, 0x320",
-    "provenance": "research/crosswalk high",
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#00466368 tmove_damp high | research/crosswalk/names.csv#00466368 tmove_damp1 high | MAIN.SYM tmove_damp1 via research/crosswalk/ | shared 'Unrecognised controlalien', 'X_STRIKE', 'SKILAND', 'SKITURN' | calls rndint, sniper_forceout, push_damp, DAMP_SniperControls, DAMP_StandardControls, DAMP_LoseInertia et al. | shared immediates 0x65, 0xd0, 0x12c, 0x190, 0x1f4, 0x320",
+    "provenance": "original",
     "aliases": [
-     "damp_control"
+     "damp_control",
+     "tmove_damp1"
     ],
     "previous": {
      "va": "00466368",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:89 | docs/gameplay.md:590 | docs/gameplay.md:612 | docs/gameplay.md:932 | docs/gameplay.md:1035 | game/scripts/rides.gd:1)",
-     "provenance": "research/labels",
-     "aliases": []
-    }
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM tmove_damp1 via research/crosswalk/ | shared 'Unrecognised controlalien', 'X_STRIKE', 'SKILAND', 'SKITURN' | calls rndint, sniper_forceout, push_damp, DAMP_SniperControls, DAMP_StandardControls, DAMP_LoseInertia et al. | shared immediates 0x65, 0xd0, 0x12c, 0x190, 0x1f4, 0x320",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "damp_control"
+     ],
+     "previous": {
+      "va": "00466368",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:89 | docs/gameplay.md:590 | docs/gameplay.md:612 | docs/gameplay.md:932 | docs/gameplay.md:1035 | game/scripts/rides.gd:1)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/tr_damp.c"
   },
   "tmove_pickup": {
    "aliases": [],
@@ -50195,8 +50263,8 @@
    "va": "0045b6c8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0045b6c8 toper_alien high | research/crosswalk/names.csv#0045b6c8 toper_alien high | src/main/tr_alcmd.c toper_alien_ full extent 3536",
-   "provenance": "original",
+   "evidence": "src/main/tr_alcmd.c toper_alien_ full extent 3536",
+   "provenance": "promote / src/main/tr_alcmd.c",
    "aliases": [],
    "tu": "src/main/tr_alcmd.c",
    "previous": {

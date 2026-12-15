@@ -97,7 +97,7 @@ int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, 
 
 extern int roll_set, illegal_demo, view_reset;
 extern Point3D eventPosition;
-extern byte last_thumbnail[];
+extern byte save_preview[];
 
 #define STOP_MOTION() (DAMP_AXES.forward = DAMP_AXES.side = DAMP_AXES.turn = DAMP_AXES.zoom_speed = 0)
 #define CONTROL_DROID 0x10000
@@ -126,7 +126,7 @@ void captureThumbnail(byte *);
 void SAVE_RecordGame(char *, byte *, int);
 void gfx_fadeout(int steps);
 void SAVE_StopDemoPlayback(void);
-void return_from_demo(void);
+void clear_key_bits(void);
 
 #include "control.h"
 

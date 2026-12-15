@@ -442,7 +442,8 @@ for exactly 00485e80, 00485eb0, 00485ec0, 00485ed0, 00485ef0, 00487520, 00487590
 
 ## Round 9 integration notes (2026-12-15)
 
-**Matched after D45:** CalculateObjectTFBBOX_, STREAM_Draw_, FALL3D_GenerateLUTs_. 1,161 / 418,697 B to 1,164 / 421,433 B.
+**Matched after D45:** CalculateObjectTFBBOX_, STREAM_Draw_, FALL3D_GenerateLUTs_, tmove_damp_ (3,184 B, found by the
+unattended search). 1,161 / 418,697 B to 1,165 / 424,617 B.
 
 **Search corrections.**
 - A variant whose scalar local is read before it is written is now rejected. Such variants had scored well by leaving
@@ -465,6 +466,6 @@ the owner's estimate; the supervisor is excluded):
 | Period | Lanes | Cost | New STRICT | Per function | Per KB |
 |---|---:|---:|---:|---:|---:|
 | Rounds 5 to 7 | 15 | USD 129 | 7 (4,334 B) | USD 18 | USD 30 |
-| Rounds 8 and 9 | 18 | USD 91 | 28 (19,714 B) | USD 3.3 | USD 4.6 |
+| Rounds 8 and 9 | 18 | USD 91 | 29 (22,898 B) | USD 3.2 | USD 4.0 |
 
-Of the 28, 16 use the inline routines of D45, so the search is not the only reason for the drop.
+Of the 29, 16 use the inline routines of D45, so the search is not the only reason for the drop.

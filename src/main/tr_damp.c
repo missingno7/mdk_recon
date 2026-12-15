@@ -553,21 +553,24 @@ void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags)
 {
     BSP_RegisterHit(damp_loc.player_arena, tri, 0, 8, -11, hit, &damp_loc.pos, &DAMP_MOVE.lastloc);
 }
-/* UNRESOLVED: shape */
 void tmove_damp(void)
 {
-    float s, c, rate, floor_z;
+    float s;
+    Point3D hit;
+    float c;
+    float rate;
+    float floor_z;
     int react;
-    Point3D test, hit;
+    Point3D test;
     char path[256];
 
     damp_loc.touched_objects = NULL;
-    roll_set = DAMP_ANIM.forward = 0;
+    DAMP_ANIM.forward = roll_set = 0;
     if (DAMP_FLASH.flight) {
         ENDLEV_HandleDamp();
         return;
     }
-    next_damp_anim = next_damp_animpri = 0;
+    next_damp_animpri = next_damp_anim = 0;
     if (DAMP_CAMERA.anim == 600 || DAMP_CAMERA.anim == 601 || DAMP_CAMERA.anim == 300 ||
         DAMP_CAMERA.anim == 400 || DAMP_CAMERA.anim == 500)
         DAMP_ANIM.priority = 0;
@@ -580,10 +583,12 @@ void tmove_damp(void)
                 DAMP_ANIM.priority = 0;
                 MOTION(damp_loc.mount).vel.x = (DAMP_AXES.forward*c + DAMP_AXES.side*s) * 30 * 1.1;
                 MOTION(damp_loc.mount).vel.y = (DAMP_AXES.forward*s - DAMP_AXES.side*c) * 30 * 1.1;
+                MOTION(damp_loc.mount).vel.z = DAMP_AIR.zvel;
                 MOTION(damp_loc.mount).ginertia = 64;
                 MOTION(damp_loc.mount).ainertia = 0;
-                MOTION(damp_loc.mount).vel.z = DAMP_AIR.zvel;
-                MOTION(damp_loc.mount).pos = damp_loc.pos;
+                MOTION(damp_loc.mount).pos.x = damp_loc.pos.x;
+                MOTION(damp_loc.mount).pos.y = damp_loc.pos.y;
+                MOTION(damp_loc.mount).pos.z = damp_loc.pos.z;
                 DAMP_AIR.falling = 1;
                 SOUND_StopOne(SOUND_Lookup("SKI"));
                 SOUND_StopOne(SOUND_Lookup("SKILAND"));
@@ -653,8 +658,8 @@ void tmove_damp(void)
                 CONTROL_STATE.flags = 0x10039;
                 damp_loc.mount->flags |= 0x80000;
                 BOARD_HEADING = MOTION(damp_loc.mount).vpn;
-                next_damp_anim = next_damp_animpri = 0;
                 damp_loc.pos = MOTION(damp_loc.mount).pos;
+                next_damp_animpri = next_damp_anim = 0;
                 STOP_MOTION();
             } else if (strmatch("XSNOWB", damp_loc.mount->model->ename)) {
                 CONTROL_STATE.flags = 0x20002;
@@ -664,25 +669,26 @@ void tmove_damp(void)
                     DAMP_PLATFORM.ledge = 0;
                 }
                 damp_loc.mount->flags &= ~0x800100;
-                next_damp_anim = next_damp_animpri = 0;
+                next_damp_animpri = next_damp_anim = 0;
                 BOARD_HEADING = MOTION(damp_loc.mount).vpn;
                 STOP_MOTION();
             } else if (strmatch("X_STRIKE", damp_loc.mount->model->ename) ||
                        strmatch("XE", damp_loc.mount->model->ename)) {
                 CONTROL_STATE.flags = 0x40031;
                 DAMP_MOVE.vpn = MOTION(damp_loc.mount).vpn;
-                next_damp_anim = next_damp_animpri = 0;
+                next_damp_anim = 0;
+                next_damp_animpri = 0;
                 eventState = 1;
                 view_reset = 0;
-                eventPosition.x = eventPosition.y = 0;
-                eventPosition.z = 50;
                 damp_loc.pos = MOTION(damp_loc.mount).pos;
+                eventPosition.x = eventPosition.y = 0;
                 DAMP_SIGHT.active = 0;
+                eventPosition.z = 50;
                 DAMP_AXES.forward = 300;
                 DAMP_AXES.side = 180;
                 DAMP_AXES.turn = DAMP_AXES.zoom_speed = 0;
-                CONTROL_STATE.bomb_delay = 1;
                 CONTROL_STATE.bombs = 10;
+                CONTROL_STATE.bomb_delay = 1;
             } else
                 debug_error("Unrecognised controlalien");
         }
@@ -722,21 +728,22 @@ void tmove_damp(void)
         if ((DAMP_SIGHT.idle || rndint(100) < 5) && !damp_loc.mount) {
             DAMP_SIGHT.idle = 0;
             next_damp_anim = 101;
+            next_damp_animpri = 1;
         } else {
             DAMP_ANIM.last = 0;
             next_damp_anim = 100;
+            next_damp_animpri = 1;
         }
-        next_damp_animpri = 1;
     }
     if (DAMP_CAMERA.anim == 1002 || damp_loc.delay == 1) {
         DAMP_FLASH.red += SECONDS * 100;
         if (DAMP_FLASH.red > 255) {
             DAMP_FLASH.red = 0;
             player.deaths++;
-            captureThumbnail(last_thumbnail);
+            captureThumbnail(save_preview);
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
-            SAVE_RecordGame(path, last_thumbnail, 1);
+            SAVE_RecordGame(path, save_preview, 1);
             gfx_fadeout(60);
             clearVideo();
             traversal_finit();
@@ -750,23 +757,22 @@ void tmove_damp(void)
         if (react && (DAMP_AIR.zvel || !(DAMP_SCREEN.flags & 1))) {
             test = damp_loc.pos;
             test.z -= 13;
-            if (intersect_bsp(&damp_loc.pos, &test, BSP_DATA(damp_loc.player_arena), &hit)) {
-                if (DAMP_AIR.zvel > -64.0)
-                    DAMP_AIR.zvel = -64;
-            } else
+            if (!intersect_bsp(&damp_loc.pos, &test, BSP_DATA(damp_loc.player_arena), &hit))
                 react = 0;
+            else if (DAMP_AIR.zvel > -64.0)
+                DAMP_AIR.zvel = -64;
         }
         if (react) {
             if (DAMP_VIEW.sniper_mode)
                 sniper_forceout();
-            else if (CONTROL_STATE.fadedout) {
+            if (CONTROL_STATE.fadedout) {
                 strike_fade_in(1, menu_palette);
                 CONTROL_STATE.fadedout = 0;
             }
             if (!no_die && !player.health) {
                 if (demo.playing) {
                     SAVE_StopDemoPlayback();
-                    return_from_demo();
+                    clear_key_bits();
                     illegal_demo = 1;
                 } else {
                     next_damp_anim = 1002;
@@ -776,7 +782,7 @@ void tmove_damp(void)
                 next_damp_anim = 901;
                 next_damp_animpri = 9;
             }
-            DAMP_AXES.pitch = DAMP_AXES.hurt = 0;
+            DAMP_AXES.hurt = DAMP_AXES.pitch = 0;
             DAMP_SLIDE.immunity = 3;
             if (DAMP_AIR.firing) {
                 DAMP_AIR.firing = 0;
@@ -805,8 +811,9 @@ void tmove_damp(void)
         if (DAMP_CAMERA.anim != 1000) {
             if (DAMP_VIEW.sniper_mode) sniper_forceout();
             STOP_MOTION();
-            DAMP_ANIM.last = DAMP_ANIM.frame = 0;
+            DAMP_ANIM.last = 0;
             DAMP_CAMERA.anim = 1000;
+            DAMP_ANIM.frame = 0;
             DAMP_ANIM.priority = 10;
         }
         if (!(DAMP_SCREEN.flags & 1)) {
