@@ -100,8 +100,9 @@ def main():
                 rep = None
             with lock:
                 busy.discard(va)
+                past = runs[va][-1]['to'] if runs.get(va) else int(w.get('dist', 500)*4)       # a failed run is no progress
                 row = dict({'from': rep['seeded'], 'to': rep['best']}, variants=rep['variants'], seconds=rep['seconds']) \
-                    if rep else {'from': 1, 'to': 1, 'error': (r.stderr.strip().split('\n') or [''])[-1][:200]}
+                    if rep else {'from': past, 'to': past, 'error': (r.stderr.strip().split('\n') or [''])[-1][:200]}
                 runs.setdefault(va, []).append(row)
                 book.write_text(json.dumps(runs, indent=1))
                 print(time.strftime('%H:%M'), va, w['name'], f"run {n+1}", row['from'], '->', row['to'],
