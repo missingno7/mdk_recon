@@ -1,0 +1,13 @@
+va,name,before_diff_bytes,after_diff_bytes,result_class,residue_class,tried,prediction,verdict
+0040b438,ENDLEV_PlacePolys_,98,0,UNRESOLVED,held shared return,r5d patch and confirmed arena plus full TU,only guarded shared return review could admit 176 bytes,ACCEPT binding NEED-MORE gate
+004185f0,draw_arena_,1636,1636,UNRESOLVED,extent,existing spelling plus reviewed catalog,store identifies arena but will not repair 12 extra bytes,ACCEPT binding
+00478be8,muse_draw_arena_,301,301,UNRESOLVED,extent,rename drawArena to shared spelling,store identifies arena but will not repair 2 extra bytes,ACCEPT binding
+0040e770,draw_tri_,36,36,UNRESOLVED,code generation,rename polygon call to existing renderer public,missing field disappears but 36 other bytes differ,ACCEPT destination REJECT duplicate name
+00471ea4,d3d_submit_fan_,8,8,UNRESOLVED,stack offsets,reviewed function identity and fresh renderer build,public placement will not change emitted body,ACCEPT identity
+0043daf4,trun_pickup_,72,76,UNRESOLVED,shifted fixups and animation names,r4 sound patch using runner_sample,fixes role but shifted location exposes four bytes,ACCEPT member
+0043efcc,trun_ws_nuke_,377,381,UNRESOLVED,shifted fixups,r4 sound patch using explosion_sound,fixes role but shifted location exposes four bytes,ACCEPT member
+00427a98,map_item_,0,0,STRICT,binding closed,confirm three hypotheses and reuse local LANG,close 292 existing bytes with no source changes,ACCEPT identities
+0046ea04,init_direct_input_,0,0,RELOC_NORMALIZED,library data in AUTO,SDK COFF and GUID comparison plus diagnostic export substitution,484 exact only if reviewed data path passes gate,ACCEPT roles NEED-MORE admission
+00412f94,FALL3D_SetupRadarModel_,0,0,RELOC_NORMALIZED,CODE ownership at 0040fec0,face decoding and fresh OMF external check,need local template and matching fixup before prefix review,NEED-MORE
+00475fe8,open_d3d_,0,0,UNRESOLVED,CODE ownership at 00475fd0,full prefix and negative raw controls,32 body bytes may qualify after D9 review,ACCEPT prefix NEED-MORE gate
+00476afc,render_d3d_test_,7,7,UNRESOLVED,other fields and code generation,same-segment fixups into both triples,reader remains different after prefix decision,ACCEPT ownership evidence

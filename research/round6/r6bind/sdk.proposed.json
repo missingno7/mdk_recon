@@ -1,0 +1,66 @@
+[
+  {
+    "name": "c_dfDIKeyboard",
+    "kind": "data",
+    "status": "lib",
+    "expect": "absent",
+    "va": "00485b60",
+    "sdk_data": {
+      "schema": "DIDATAFORMAT.keyboard.v1",
+      "oracle": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+      "section": "AUTO",
+      "table": "00484b60",
+      "header": "00485b60",
+      "header_size": 24,
+      "row_size": 16,
+      "rows": 256,
+      "guids": {
+        "GUID_Key": [
+          "0x499cb8",
+          "208272553cd3cf11bfc7444553540000"
+        ]
+      },
+      "span_sha256": "6e5042b34be4e8872653554ca2b208e376a86a9d579af5ab24926ff358debdc3",
+      "highlow_count": 257,
+      "site": "0046eb62"
+    },
+    "provenance": "MDKD3D and DX5 dinput.h, dinput.lib dilib2.obj SHA256 4164d8a8f4f866d0826f24a2a1a80819836c08e5a5b1fa07614c286f2285d211",
+    "evidence": "SetDataFormat push at field 0046eb62 and full object array, HIGHLOW and GUID evidence in r6bind/sdk.json. Complete placed SDK bytes agree."
+  },
+  {
+    "name": "c_dfDIMouse",
+    "kind": "data",
+    "status": "lib",
+    "expect": "absent",
+    "va": "00484b40",
+    "sdk_data": {
+      "schema": "DIDATAFORMAT.mouse.v1",
+      "oracle": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+      "section": "AUTO",
+      "table": "00484ad0",
+      "header": "00484b40",
+      "header_size": 24,
+      "row_size": 16,
+      "rows": 7,
+      "guids": {
+        "GUID_XAxis": [
+          "0x499ca8",
+          "e0026da3f3c9cf11bfc7444553540000"
+        ],
+        "GUID_YAxis": [
+          "0x499c98",
+          "e1026da3f3c9cf11bfc7444553540000"
+        ],
+        "GUID_ZAxis": [
+          "0x499c88",
+          "e2026da3f3c9cf11bfc7444553540000"
+        ]
+      },
+      "span_sha256": "05fecd766592f2d15ac4489f7668eca9f23e0864ad30363f73790a81e44fa9ed",
+      "highlow_count": 4,
+      "site": "0046eb28"
+    },
+    "provenance": "MDKD3D and DX5 dinput.h, dinput.lib dilib1.obj SHA256 4164d8a8f4f866d0826f24a2a1a80819836c08e5a5b1fa07614c286f2285d211",
+    "evidence": "SetDataFormat push at field 0046eb28 and full object array, HIGHLOW and GUID evidence in r6bind/sdk.json. Earlier or variant instance mask in all seven rows, exact version unknown."
+  }
+]

@@ -25,7 +25,7 @@ import xref
 import promote
 import symbols
 import verify
-from common import CONFIG, ROOT, TOOLS_DIR, dump_json, load_json, scratch
+from common import CONFIG, INFRA, ROOT, TOOLS_DIR, dump_json, load_json, scratch
 
 LEAF = 0x421128
 PADDED = 0x4040e0
@@ -670,7 +670,9 @@ class Proof(unittest.TestCase):
             rows,stamp = gate.rebuild(src,TU,"base",(self.img,self.funcs,{}),at,segments=True)
             self.assertEqual(rows[0]["status"],"STRICT")
             self.assertEqual(stamp["segments"][0]["hex"],self.img.read_va(LEAF,7).hex())
-            self.assertTrue((lane/"cc").is_dir())
+            # D42: WC11 compiler work stays in INFRA/cc, independent of the output scratch.
+            self.assertFalse((lane/"cc").is_dir())
+            self.assertTrue((INFRA/"cc").is_dir())
             (self.root/"local.h").write_text("#define DEF invalid invalid")
             with self.assertRaises(ValueError):
                 gate.rebuild(src,TU,"base",(self.img,self.funcs,{}),at)

@@ -1,0 +1,175 @@
+--- a/src/main/tr_damp.c
++++ b/src/main/tr_damp.c
+@@ -1669,16 +1669,21 @@
+     DAMP_CheckHang();
+     DAMP_SLIDE.wind = 0;
+ }
+-/* UNRESOLVED: shape */
++/* UNRESOLVED: plane comparison stack slot */
+ void DAMP_CheckHang(void)
+ {
+-    arena_struct *arena = NULL;
+-    Point3D from, to, hit, low, high, offset;
+-    Point3D *a, *b, *first, *second;
++    Point3D from, to;
++    float u1;
++    int count, i;
+     BspNode *node;
+     Triangle *tri;
+-    float s, c, normal, best, fraction, yaw, turn;
+-    int i, count;
++    float s, t3, yaw, best;
++    Point3D offset;
++    arena_struct *arena = NULL;
++    float c, t2, turn, t1, u3;
++    Point3D *first, *second;
++    Point3D hit;
++    float u2, fraction;
+ 
+     if (control.move_accel <= 0 || DAMP_AIR.zvel > -.25 || DAMP_AIR.hang ||
+         DAMP_CAMERA.anim == 800 || DAMP_ANIM.priority > 8)
+@@ -1711,10 +1716,9 @@
+     to.x = hit.x - offset.x;
+     to.y = hit.y - offset.y;
+     to.z = hit.z;
+-    normal = node->pln.C;
+-    if (fabs(normal) < .85)
++    if (fabs(node->pln.C) < .85)
+         return;
+-    if (normal > 0) {
++    if (node->pln.C > 0.0) {
+         tri = arena->tris + node->sameidx;
+         count = node->samecnt;
+     } else {
+@@ -1723,49 +1727,47 @@
+     }
+     best = -1;
+     while (count--) {
+-        {
+-            float t, u;
+-            a = &arena->verts[tri->t1];
+-            b = &arena->verts[tri->t2];
+-            t = line_intersect(&hit, &to, a, b);
+-            if (t > best) {
+-                u = line_intersect(a, b, &hit, &to);
+-                if (u >= 0.0 && u <= 1.0) {
+-                    first = a;
+-                    best = t;
+-                    second = b;
+-                    fraction = u;
+-                }
+-            }
+-            a = b;
+-        }
+-        {
+-            float t, u;
+-            b = &arena->verts[tri->t3];
+-            t = line_intersect(&hit, &to, a, b);
+-            if (t > best) {
+-                u = line_intersect(a, b, &hit, &to);
+-                if (u >= 0.0 && u <= 1.0) {
+-                    first = a;
+-                    best = t;
+-                    second = b;
+-                    fraction = u;
+-                }
+-            }
+-            a = b;
+-        }
+-        {
+-            float t, u;
+-            b = &arena->verts[tri->t1];
+-            t = line_intersect(&hit, &to, a, b);
+-            if (t > best) {
+-                u = line_intersect(a, b, &hit, &to);
+-                if (u >= 0.0 && u <= 1.0) {
+-                    first = a;
+-                    best = t;
+-                    second = b;
+-                    fraction = u;
+-                }
++        Point3D *b, *a;
++
++        b = arena->verts;
++        i = tri->t1;
++        a = &b[i];
++        i = tri->t2;
++        b += i;
++        t1 = line_intersect(&hit, &to, a, b);
++        if (t1 > best) {
++            u1 = line_intersect(a, b, &hit, &to);
++            if (u1 >= 0.0 && u1 <= 1.0) {
++                first = a;
++                best = t1;
++                second = b;
++                fraction = u1;
++            }
++        }
++        a = arena->verts;
++        i = tri->t3;
++        a += i;
++        t2 = line_intersect(&hit, &to, a, b);
++        if (t2 > best) {
++            u2 = line_intersect(b, a, &hit, &to);
++            if (u2 >= 0.0 && u2 <= 1.0) {
++                first = b;
++                best = t2;
++                second = a;
++                fraction = u2;
++            }
++        }
++        b = arena->verts;
++        i = tri->t1;
++        b += i;
++        t3 = line_intersect(&hit, &to, a, b);
++        if (t3 > best) {
++            u3 = line_intersect(a, b, &hit, &to);
++            if (u3 >= 0.0 && u3 <= 1.0) {
++                first = a;
++                best = t3;
++                second = b;
++                fraction = u3;
+             }
+         }
+         tri++;
+@@ -1781,26 +1783,29 @@
+     if (turn > 180) turn = 360 - turn;
+     if (turn > 30) return;
+ 
+-    low.x = to.x - c;
+-    low.y = to.y - s;
+-    low.z = to.z + 2.5;
+-    high.x = to.x + c * .5;
+-    high.y = to.y + s * .5;
+-    high.z = low.z;
+     {
++        Point3D high;
+         Point3D radius = {.5f, .5f, 2};
++        Point3D low;
++
++        low.x = to.x - (double)c;
++        low.y = to.y - (double)s;
++        low.z = to.z + 2.5;
++        high.x = to.x + c * .5;
++        high.y = to.y + s * .5;
++        high.z = low.z;
+         if (cyl_bsp_coll(&low, &high, &radius, &hit, 0, BSP_DATA(damp_loc.player_arena), 0, NULL, NULL))
+             return;
+     }
+     DAMP_AIR.hang = 2;
+     DAMP_MOVE.vpn = yaw;
++    damp_loc.pos.x = to.x - (double)c;
++    damp_loc.pos.y = to.y - (double)s;
++    damp_loc.pos.z = to.z - offset.z;
++    next_damp_anim = 800;
+     next_damp_animpri = 8;
+     DAMP_ANIM.priority = 0;
+-    DAMP_AIR.falling = DAMP_AIR.zvel = 0;
+-    damp_loc.pos.x = to.x - c;
+-    damp_loc.pos.y = to.y - s;
+-    damp_loc.pos.z = to.z - offset.z;
+-    next_damp_anim = 800;
++    DAMP_AIR.zvel = DAMP_AIR.falling = 0;
+ }
+ 
+ float line_intersect(Point3D *a, Point3D *b, Point3D *c, Point3D *d)

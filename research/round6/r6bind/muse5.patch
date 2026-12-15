@@ -1,0 +1,20 @@
+--- a/src/main/muse5.c
++++ b/src/main/muse5.c
+@@ -60,7 +60,7 @@
+ extern void draw_bsp(Point3D *, struct BspNode *, Triangle *, void *, int, BspObject *);
+ extern void FatalError(const char *);
+ extern float viewMatrix[12];
+-extern arena_struct *drawArena;
++extern arena_struct *draw_arena_current;
+ extern badguy enemies[];
+ extern alien_data *platform_object, *damp_controlalien;
+ extern int damp_platobj, damp_controlalienflags;
+@@ -548,7 +548,7 @@
+                               c->mat[11] * viewMatrix[10] + viewMatrix[11];
+         ADVANCE_OBJECT();
+     }
+-    drawArena = arena;
++    draw_arena_current = arena;
+     draw_bsp(&VIEW.vrp, arena->nodes, arena->tris, arena->tfvertbase, count, objects);
+     DRAW_FreeVertexSpace(arena->tfvertbase, arena->nverts);
+     end_batch(&main_batch);

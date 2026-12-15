@@ -1,0 +1,22 @@
+--- a/src/main/savegame.c
++++ b/src/main/savegame.c
+@@ -600,7 +600,7 @@
+ /* UNRESOLVED: same-size */
+ int SAVE_ReadTravData(void)
+ {
+-    int i, j, count, size;
++    int i, j, count, size, k;
+     arena_struct *arena;
+     alien_data *a, *next;
+     Fan *fan, *nextFan;
+@@ -722,8 +722,8 @@
+     damp_loc.temporary = NULL;
+     LOAD_ID(damp_loc.health_bar_object);
+     LOAD_ARENA(damp_loc.teleport);
+-    for (i = 0; i < num_arenas; i++) {
+-        arena = &arena_list.g_arenas[i];
++    for (k = 0; k < num_arenas; k++) {
++        arena = &arena_list.g_arenas[k];
+         do_create_alien(&arena->control);
+         arena->control.model = enemies;
+         for (a = arena->alive_alien; a; a = a->next)

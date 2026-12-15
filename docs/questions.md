@@ -32,6 +32,12 @@ unadopted medium spelling is recorded in name_candidate. See research/mac/pc_nam
 research/crosswalk/{names,globals}.csv by PC VA. All accepted functions and D32 scopes replayed.
 
 ## Q11: base-d2 output depends on the scratch path
+
+**Mechanism found 2026-12-15 (research/q11/REPORT.md); gate pinned by D42.** WCC386 11.0 allocates absolute
+paths on its heap; the cwd length shifts later allocations. setupob: the multiply optimizer reads a stale temp
+pointer byte as a constant kind (wccd386.dll 7db1c). tr_alcmd (-d2): an uninitialised block field inherits a
+previous block's alignment sentinel. Still open: the original absolute build path (setup_one_ob_'s natural
+spelling matches only at cwd 37..40), and tr_alcmd's rare fixed-path variation with heap region order.
 infra7 observed that nested or long scratch paths can change tr_alcmd.c output under base-d2 (consistent with
 the recycled-memory alignment state, research/align). Canonical verification and promotion must use the
 default short scratch root (as verify.py does). Open: the mechanism (path length in the compiler's memory

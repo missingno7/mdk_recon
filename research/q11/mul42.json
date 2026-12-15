@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "cwd": 42,
+  "which": "cursor",
+  "command": [
+   "D:\\Prog\\mdk_recon\\build\\r6q11\\wcc386.exe",
+   "-zq",
+   "-bt=nt",
+   "-mf",
+   "-5r",
+   "-s",
+   "-oaxt",
+   "-of+",
+   "-fpi",
+   "share\\setupob.c",
+   "-fo=unit.obj"
+  ],
+  "env": {
+   "SYSTEMROOT": "C:\\WINDOWS",
+   "WATCOM": "C:\\tools\\watcom-11.0",
+   "INCLUDE": "D:\\Prog\\mdk_recon\\src\\share;C:\\tools\\watcom-11.0\\h;C:\\tools\\watcom-11.0\\h\\nt;D:\\Prog\\mdk_recon\\src\\include",
+   "PATH": "C:\\tools\\watcom-11.0\\BINNT",
+   "TMP": "D:\\Prog\\mdk_recon\\build\\r6q11",
+   "TEMP": "D:\\Prog\\mdk_recon\\build\\r6q11"
+  },
+  "omf_control": true,
+  "text": "3b91452e26e14f9fa5f68792e8fecf54835ed196cd08faab6b5fe4c04069a835"
+ },
+ "events": [
+  {
+   "temp": "0x236730c",
+   "cls": 0,
+   "alias": "0x0",
+   "low": 0,
+   "op": "0x236730c",
+   "real_type": 0,
+   "raw": "ac223602000d0000000000004c7436025c00000000000000000000000000000025000000",
+   "check": true,
+   "cost": 11,
+   "other": 10,
+   "changed": true
+  },
+  {
+   "temp": "0x2365d70",
+   "cls": 0,
+   "alias": "0x0",
+   "low": 0,
+   "op": "0x2365d70",
+   "real_type": 0,
+   "raw": "643f3602000d000000000000c06936020c000000000000000000000000000000f1000000",
+   "check": true,
+   "cost": 11,
+   "other": 6,
+   "changed": true
+  },
+  {
+   "temp": "0x23633fc",
+   "cls": 2,
+   "alias": "0x23633fc",
+   "low": 252,
+   "op": "0x2365d70",
+   "real_type": 0,
+   "raw": "643f3602000d000000000000c06936020c000000000000000000000000000000f1000000",
+   "check": false
+  },
+  {
+   "temp": "0x2361ccc",
+   "cls": 2,
+   "alias": "0x2361ccc",
+   "low": 204,
+   "op": "0x236473c",
+   "real_type": 0,
+   "raw": "74933602000d0000000000004c5d3602240000000000000000000000000000005d000000",
+   "check": false
+  }
+ ]
+}

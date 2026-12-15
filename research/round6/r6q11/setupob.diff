@@ -1,0 +1,39 @@
+--- a/src/share/setupob.c
++++ b/src/share/setupob.c
+@@ -3,7 +3,7 @@
+ #include "materials.h"
+ #include "mdkmem.h"
+ #include "setupob.h"
+-
++extern char diagnostic_buffer[];
+ #define MAX_REFS 8
+ 
+ /* A model starts with a count and 16-byte material names. The lookup code expects
+@@ -59,12 +59,13 @@
+         obj->nverts = *(int *)obptr;
+         obptr += sizeof(int);
+         obj->verts = (Point3D *)obptr;
+-        obptr += 3 * obj->nverts * sizeof(float);
++        obptr = (byte *)((Point3D *)obptr + obj->nverts);
+         MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+ 
+         obj->ntris = *(int *)obptr;
+-        obj->tris = (Triangle *)(obptr + sizeof(int));
+-        obptr += sizeof(int) + obj->ntris * sizeof(Triangle);
++        obptr += sizeof(int);
++        obj->tris = (Triangle *)obptr;
++        obptr += obj->ntris * sizeof(Triangle);
+         if (isoba)
+             obptr += sizeof(BoundBox);
+     }
+@@ -76,8 +77,8 @@
+     memset(enemy->refs, 0, sizeof(enemy->refs));
+     if (nrefs > MAX_REFS) {
+         nrefs = MAX_REFS;
+-        sprintf(error_message, "Too many reference points for %s", enemy->ename);
+-        debug_error(error_message);
++        sprintf(diagnostic_buffer, "Too many reference points for %s", enemy->ename);
++        debug_error(diagnostic_buffer);
+     }
+     if (nrefs > 0)
+         memcpy(enemy->refs, obptr, nrefs * sizeof(Point3D));

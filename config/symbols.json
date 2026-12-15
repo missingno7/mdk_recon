@@ -18132,6 +18132,14 @@
    "provenance": "promote / src/d3d/d3d_execute.c",
    "evidence": "src/d3d/d3d_execute.c d3d_submit_colored_triangle_ full extent 644"
   },
+  "d3d_submit_fan": {
+   "kind": "func",
+   "va": "00471ea4",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent MDKD3D review r6bind, reconstructed role",
+   "evidence": "0040f65c rel32 when count != 3. Distinctive fan topology at 004720b3..004720ee emits (base,base+i-1,base+i), i=3..count-1. Material call 00471f58, UV stride 8, vertex stride 24 and output stride 32 at 00472147..0047216c. Existing d3d_execute public, functional name."
+  },
   "d3d_submit_line": {
    "aliases": [],
    "kind": "func",
@@ -21511,6 +21519,14 @@
    },
    "name_class": "original"
   },
+  "draw_arena_current": {
+   "kind": "data",
+   "va": "00490dc0",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent MDKD3D review r6bind, reconstructed role",
+   "evidence": "Zero DGROUP pointer. MDKD3D draw_arena and muse_draw_arena reload saved first argument at 0041897e and 00478e60, store through HIGHLOW 0041898b and 00478e67 before draw_bsp. Its call at 0040c64b reaches ENDLEV_PlacePolys, which tests 0040b46f against EndPoly +68h. PS1 drawing_arena is a typed parallel only."
+  },
   "draw_bar": {
    "aliases": [
     "performance_bar"
@@ -22893,14 +22909,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004911d0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optkey.c",
-   "provenance": "promote / src/main/optkey.c",
-   "evidence": "src/main/optkey.c map_item_ field 00427b2a, addend 00000000",
+   "provenance": "Independent MDKD3D review r6bind, reconstructed role",
+   "evidence": "MDKD3D map_item reads LANG at 004950f0 then defaults to 00427b2a, QWERTY with [] and semicolon. Distinctive scan-code rows at +10h,+1eh,+2ch. Identical unique 128-byte window in MDK95 and MDK3DFX. Inferred label only.",
    "witness": {
     "public": "map_item_",
     "site": 4356906,
     "target": 4788688
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004911d0",
+    "status": "hypothesis",
+    "tu": "src/main/optkey.c",
+    "provenance": "promote / src/main/optkey.c",
+    "evidence": "src/main/optkey.c map_item_ field 00427b2a, addend 00000000",
+    "witness": {
+     "public": "map_item_",
+     "site": 4356906,
+     "target": 4788688
+    }
    }
   },
   "enum_device": {
@@ -25694,14 +25724,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00491250",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optkey.c",
-   "provenance": "promote / src/main/optkey.c",
-   "evidence": "src/main/optkey.c map_item_ field 00427b41, addend 00000000",
+   "provenance": "Independent MDKD3D review r6bind, reconstructed role",
+   "evidence": "MDKD3D map_item reads LANG at 004950f0 then takes F at 00427b37 to 00427b41, AZERTY with QSDFGHJKLM. Distinctive scan-code rows at +10h,+1eh,+2ch. Identical unique 128-byte window in MDK95 and MDK3DFX. Inferred label only.",
    "witness": {
     "public": "map_item_",
     "site": 4356929,
     "target": 4788816
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491250",
+    "status": "hypothesis",
+    "tu": "src/main/optkey.c",
+    "provenance": "promote / src/main/optkey.c",
+    "evidence": "src/main/optkey.c map_item_ field 00427b41, addend 00000000",
+    "witness": {
+     "public": "map_item_",
+     "site": 4356929,
+     "target": 4788816
+    }
    }
   },
   "freopen": {
@@ -26510,14 +26554,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004912d0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/optkey.c",
-   "provenance": "promote / src/main/optkey.c",
-   "evidence": "src/main/optkey.c map_item_ field 00427bb1, addend 00000000",
+   "provenance": "Independent MDKD3D review r6bind, reconstructed role",
+   "evidence": "MDKD3D map_item reads LANG at 004950f0 then takes G at 00427ba7 to 00427bb1, QWERTZ with DC D6 C4 umlauts. Distinctive scan-code rows at +10h,+1eh,+2ch. Identical unique 128-byte window in MDK95 and MDK3DFX. Inferred label only.",
    "witness": {
     "public": "map_item_",
     "site": 4357041,
     "target": 4788944
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004912d0",
+    "status": "hypothesis",
+    "tu": "src/main/optkey.c",
+    "provenance": "promote / src/main/optkey.c",
+    "evidence": "src/main/optkey.c map_item_ field 00427bb1, addend 00000000",
+    "witness": {
+     "public": "map_item_",
+     "site": 4357041,
+     "target": 4788944
+    }
    }
   },
   "getBuffer": {

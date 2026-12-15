@@ -1,0 +1,629 @@
+[
+ {
+  "n": 40,
+  "tu": "src/share/setupob.c",
+  "stamp": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "4b005da4c479fe051a285c27f6041e4236ac0e050107ac547c5cb4e2a3b95a86",
+   "preprocessed_sha256": "05e246145782fde92f81ad88e7620248c766462cc13585e3d4bcc98c2abd6139"
+  },
+  "text": "c2b2d410a044f396fd462aea8351498a5e2d162d60ea50c12f98704988d44502",
+  "protect": [],
+  "strict": [
+   "setup_one_ob_",
+   "setup_all_ob_"
+  ],
+  "failures": []
+ },
+ {
+  "n": 41,
+  "tu": "src/share/setupob.c",
+  "stamp": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "4b005da4c479fe051a285c27f6041e4236ac0e050107ac547c5cb4e2a3b95a86",
+   "preprocessed_sha256": "05e246145782fde92f81ad88e7620248c766462cc13585e3d4bcc98c2abd6139"
+  },
+  "text": "3b91452e26e14f9fa5f68792e8fecf54835ed196cd08faab6b5fe4c04069a835",
+  "protect": [
+   "lost or changed STRICT extent setup_all_ob_ (CONST insufficient independent claim sites or self-reference, 0043105d seg:CONST)",
+   "src/share/setupob.c: data obligations changed CONST ['section', 'sha256', 'sites', 'size', 'va'] at ['00430d9a', '00430da2', '00430eea', '00430f58'] (CONST insufficient independent claim sites or self-reference)"
+  ],
+  "strict": [],
+  "failures": [
+   {
+    "name": "setup_one_ob_",
+    "size": 712,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 712 != 728"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    },
+    "missing": []
+   },
+   {
+    "name": "setup_all_ob_",
+    "size": 192,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    },
+    "missing": [
+     "0043105d seg:CONST"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 42,
+  "tu": "src/share/setupob.c",
+  "stamp": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "4b005da4c479fe051a285c27f6041e4236ac0e050107ac547c5cb4e2a3b95a86",
+   "preprocessed_sha256": "05e246145782fde92f81ad88e7620248c766462cc13585e3d4bcc98c2abd6139"
+  },
+  "text": "3b91452e26e14f9fa5f68792e8fecf54835ed196cd08faab6b5fe4c04069a835",
+  "protect": [
+   "lost or changed STRICT extent setup_all_ob_ (CONST insufficient independent claim sites or self-reference, 0043105d seg:CONST)",
+   "src/share/setupob.c: data obligations changed CONST ['section', 'sha256', 'sites', 'size', 'va'] at ['00430d9a', '00430da2', '00430eea', '00430f58'] (CONST insufficient independent claim sites or self-reference)"
+  ],
+  "strict": [],
+  "failures": [
+   {
+    "name": "setup_one_ob_",
+    "size": 712,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 712 != 728"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    },
+    "missing": []
+   },
+   {
+    "name": "setup_all_ob_",
+    "size": 192,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    },
+    "missing": [
+     "0043105d seg:CONST"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 44,
+  "tu": "src/share/setupob.c",
+  "stamp": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "4b005da4c479fe051a285c27f6041e4236ac0e050107ac547c5cb4e2a3b95a86",
+   "preprocessed_sha256": "05e246145782fde92f81ad88e7620248c766462cc13585e3d4bcc98c2abd6139"
+  },
+  "text": "3b91452e26e14f9fa5f68792e8fecf54835ed196cd08faab6b5fe4c04069a835",
+  "protect": [
+   "lost or changed STRICT extent setup_all_ob_ (CONST insufficient independent claim sites or self-reference, 0043105d seg:CONST)",
+   "src/share/setupob.c: data obligations changed CONST ['section', 'sha256', 'sites', 'size', 'va'] at ['00430d9a', '00430da2', '00430eea', '00430f58'] (CONST insufficient independent claim sites or self-reference)"
+  ],
+  "strict": [],
+  "failures": [
+   {
+    "name": "setup_one_ob_",
+    "size": 712,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 712 != 728"
+    ],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    },
+    "missing": []
+   },
+   {
+    "name": "setup_all_ob_",
+    "size": 192,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "CONST": "insufficient independent claim sites or self-reference"
+    },
+    "missing": [
+     "0043105d seg:CONST"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 42,
+  "tu": "src/main/tr_alcmd.c",
+  "stamp": {
+   "profile": "base-d2",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi",
+     "-d2"
+    ]
+   },
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "preprocessed_sha256": "3f50438b57a4b3ee9ae9f8f3315c1fada7030977eb84698a43893213144c3f9e"
+  },
+  "text": "851bcd145543b1f449627db0863884aa19fafbfc938d62aecaf6a9a4ce9bb74f",
+  "protect": [],
+  "strict": [
+   "gosub_error_",
+   "give_order_",
+   "give_order2_",
+   "get_var_ptr_",
+   "get_flag_ptr_",
+   "anim_find_localban_",
+   "anim_resolve_",
+   "tcmd_alien_",
+   "alien_cyl_bsp_coll_",
+   "move_home_fix_",
+   "move_home_stuck_fix_",
+   "homeinxy_",
+   "homeinxyz_",
+   "toper_alien_",
+   "ALIEN_BlowPartOffNoBlood_",
+   "ALIEN_BlowPartOff_",
+   "run_state_",
+   "find_named_enemy_",
+   "find_max_id_",
+   "find_door_alien_",
+   "gen_blit_alien_",
+   "gen_alien_",
+   "Alien_CheckTouchDamage_",
+   "special_130_",
+   "edge_intersection_parameter_",
+   "solve_quadratic_",
+   "GenerateBLUPos_"
+  ],
+  "failures": []
+ },
+ {
+  "n": 47,
+  "tu": "src/main/tr_alcmd.c",
+  "stamp": {
+   "profile": "base-d2",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi",
+     "-d2"
+    ]
+   },
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "preprocessed_sha256": "3f50438b57a4b3ee9ae9f8f3315c1fada7030977eb84698a43893213144c3f9e"
+  },
+  "text": "bfa7f8023d903c188067fc7a1797ea133d9100ea94f24e44b8257d0dec43a3da",
+  "protect": [
+   "lost or changed STRICT extent get_var_ptr_ (_DATA ambiguous initialized contribution, 00440a0a _missing_var)",
+   "src/main/tr_alcmd.c: data obligations changed CONST ['excluded', 'sites'] at ['00440d1d', '00441bf1', '00441c0c', '00441c29'], _BSS ['excluded', 'sites'] at ['00440bda', '00440bee', '00440c0b', '00440c20'], _DATA ['section', 'sha256', 'sites', 'size', 'va'] at ['00440a0a', '00440aa2', '00440ab7', '0044856d'] (_DATA ambiguous initialized contribution)"
+  ],
+  "strict": [
+   "gosub_error_",
+   "give_order_",
+   "give_order2_",
+   "anim_find_localban_",
+   "anim_resolve_",
+   "alien_cyl_bsp_coll_",
+   "move_home_fix_",
+   "move_home_stuck_fix_",
+   "homeinxy_",
+   "homeinxyz_",
+   "toper_alien_",
+   "ALIEN_BlowPartOffNoBlood_",
+   "ALIEN_BlowPartOff_",
+   "run_state_",
+   "find_named_enemy_",
+   "find_max_id_",
+   "find_door_alien_",
+   "gen_blit_alien_",
+   "gen_alien_",
+   "Alien_CheckTouchDamage_",
+   "special_130_",
+   "edge_intersection_parameter_",
+   "solve_quadratic_",
+   "GenerateBLUPos_"
+  ],
+  "failures": [
+   {
+    "name": "get_var_ptr_",
+    "size": 240,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": [
+     "00440a0a _missing_var"
+    ]
+   },
+   {
+    "name": "get_flag_ptr_",
+    "size": 168,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": [
+     "00440aa2 _missing_flags",
+     "00440ab7 _missing_flags"
+    ]
+   },
+   {
+    "name": "tcmd_alien_",
+    "size": 103872,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 103872 != 103868",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": []
+   }
+  ]
+ },
+ {
+  "n": 54,
+  "tu": "src/main/tr_alcmd.c",
+  "stamp": {
+   "profile": "base-d2",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi",
+     "-d2"
+    ]
+   },
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "preprocessed_sha256": "3f50438b57a4b3ee9ae9f8f3315c1fada7030977eb84698a43893213144c3f9e"
+  },
+  "text": "bfa7f8023d903c188067fc7a1797ea133d9100ea94f24e44b8257d0dec43a3da",
+  "protect": [
+   "lost or changed STRICT extent get_var_ptr_ (_DATA ambiguous initialized contribution, 00440a0a _missing_var)",
+   "src/main/tr_alcmd.c: data obligations changed CONST ['excluded', 'sites'] at ['00440d1d', '00441bf1', '00441c0c', '00441c29'], _BSS ['excluded', 'sites'] at ['00440bda', '00440bee', '00440c0b', '00440c20'], _DATA ['section', 'sha256', 'sites', 'size', 'va'] at ['00440a0a', '00440aa2', '00440ab7', '0044856d'] (_DATA ambiguous initialized contribution)"
+  ],
+  "strict": [
+   "gosub_error_",
+   "give_order_",
+   "give_order2_",
+   "anim_find_localban_",
+   "anim_resolve_",
+   "alien_cyl_bsp_coll_",
+   "move_home_fix_",
+   "move_home_stuck_fix_",
+   "homeinxy_",
+   "homeinxyz_",
+   "toper_alien_",
+   "ALIEN_BlowPartOffNoBlood_",
+   "ALIEN_BlowPartOff_",
+   "run_state_",
+   "find_named_enemy_",
+   "find_max_id_",
+   "find_door_alien_",
+   "gen_blit_alien_",
+   "gen_alien_",
+   "Alien_CheckTouchDamage_",
+   "special_130_",
+   "edge_intersection_parameter_",
+   "solve_quadratic_",
+   "GenerateBLUPos_"
+  ],
+  "failures": [
+   {
+    "name": "get_var_ptr_",
+    "size": 240,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": [
+     "00440a0a _missing_var"
+    ]
+   },
+   {
+    "name": "get_flag_ptr_",
+    "size": 168,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": [
+     "00440aa2 _missing_flags",
+     "00440ab7 _missing_flags"
+    ]
+   },
+   {
+    "name": "tcmd_alien_",
+    "size": 103872,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 103872 != 103868",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": []
+   }
+  ]
+ },
+ {
+  "n": 77,
+  "tu": "src/main/tr_alcmd.c",
+  "stamp": {
+   "profile": "base-d2",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi",
+     "-d2"
+    ]
+   },
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "preprocessed_sha256": "3f50438b57a4b3ee9ae9f8f3315c1fada7030977eb84698a43893213144c3f9e"
+  },
+  "text": "38b3413befd7f404d6a18ea81e6d928a5745a9e0592cdac34a34a50ecb0fb021",
+  "protect": [
+   "lost or changed STRICT extent tcmd_alien_ (independent DIFF in data-site peer, extent 103864 != 103868, invalid embedded switch, invalid embedded switch, invalid embedded switch, invalid embedded switch)",
+   "src/main/tr_alcmd.c: data obligations changed CONST ['excluded', 'sites'] at ['00440d1d', '00441bf1', '00441c0c', '00441c29'], _BSS ['excluded', 'sites'] at ['00440bda', '00440bee', '00440c0b', '00440c20']"
+  ],
+  "strict": [
+   "gosub_error_",
+   "give_order_",
+   "give_order2_",
+   "get_var_ptr_",
+   "get_flag_ptr_",
+   "anim_find_localban_",
+   "anim_resolve_",
+   "alien_cyl_bsp_coll_",
+   "move_home_fix_",
+   "move_home_stuck_fix_",
+   "homeinxy_",
+   "homeinxyz_",
+   "toper_alien_",
+   "ALIEN_BlowPartOffNoBlood_",
+   "ALIEN_BlowPartOff_",
+   "run_state_",
+   "find_named_enemy_",
+   "find_max_id_",
+   "find_door_alien_",
+   "gen_blit_alien_",
+   "gen_alien_",
+   "Alien_CheckTouchDamage_",
+   "special_130_",
+   "edge_intersection_parameter_",
+   "solve_quadratic_",
+   "GenerateBLUPos_"
+  ],
+  "failures": [
+   {
+    "name": "tcmd_alien_",
+    "size": 103864,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 103864 != 103868",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch"
+    ],
+    "missing": []
+   }
+  ]
+ },
+ {
+  "n": 80,
+  "tu": "src/main/tr_alcmd.c",
+  "stamp": {
+   "profile": "base-d2",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi",
+     "-d2"
+    ]
+   },
+   "source_sha256": "ffe95dfb2e3511665d064e3627b941480d0c6c8401d7aef4f74e4d1c051503cf",
+   "preprocessed_sha256": "3f50438b57a4b3ee9ae9f8f3315c1fada7030977eb84698a43893213144c3f9e"
+  },
+  "text": "9c8c84a905825f8d9bfc49b91f94112e4135bcdb207253544fa44a50869e2432",
+  "protect": [
+   "lost or changed STRICT extent get_var_ptr_ (_DATA ambiguous initialized contribution, 00440a0a _missing_var)",
+   "src/main/tr_alcmd.c: data obligations changed CONST ['excluded', 'sites'] at ['00440d1d', '00441bf1', '00441c0c', '00441c29'], _BSS ['excluded', 'sites'] at ['00440bda', '00440bee', '00440c0b', '00440c20'], _DATA ['section', 'sha256', 'sites', 'size', 'va'] at ['00440a0a', '00440aa2', '00440ab7', '0044856d'] (_DATA ambiguous initialized contribution)"
+  ],
+  "strict": [
+   "gosub_error_",
+   "give_order_",
+   "give_order2_",
+   "anim_find_localban_",
+   "anim_resolve_",
+   "alien_cyl_bsp_coll_",
+   "move_home_fix_",
+   "move_home_stuck_fix_",
+   "homeinxy_",
+   "homeinxyz_",
+   "toper_alien_",
+   "ALIEN_BlowPartOffNoBlood_",
+   "ALIEN_BlowPartOff_",
+   "run_state_",
+   "find_named_enemy_",
+   "find_max_id_",
+   "find_door_alien_",
+   "gen_blit_alien_",
+   "gen_alien_",
+   "Alien_CheckTouchDamage_",
+   "special_130_",
+   "edge_intersection_parameter_",
+   "solve_quadratic_",
+   "GenerateBLUPos_"
+  ],
+  "failures": [
+   {
+    "name": "get_var_ptr_",
+    "size": 240,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": [
+     "00440a0a _missing_var"
+    ]
+   },
+   {
+    "name": "get_flag_ptr_",
+    "size": 168,
+    "status": "RELOC_NORMALIZED",
+    "problems": [],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": [
+     "00440aa2 _missing_flags",
+     "00440ab7 _missing_flags"
+    ]
+   },
+   {
+    "name": "tcmd_alien_",
+    "size": 103872,
+    "status": "DIFF",
+    "problems": [
+     "independent DIFF in data-site peer",
+     "extent 103872 != 103868",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch",
+     "invalid embedded switch"
+    ],
+    "data_errors": {
+     "_DATA": "ambiguous initialized contribution"
+    },
+    "missing": []
+   }
+  ]
+ }
+]

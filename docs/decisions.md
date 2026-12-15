@@ -283,3 +283,36 @@ Resumed round-3 lanes added 13 STRICT functions: 1,111 -> 1,124 / 393,937 B (res
 The held round-4 movie match failed only because tools/pubmk.py wrote manifests without each TU's `profile`, so
 promote rebuilt msvc42 movie sources with the default Watcom profile. pubmk now copies any non-base profile from
 recovery.json. `_movie_wait_for_clock` and `_movie_sync_audio` then published (1,131 / 398,083 B).
+
+
+## D42: WC11 WCC386 runs from a fixed 42-byte private directory (2026-12-15)
+
+**Problem (Q11).** r6q11 (research/q11/REPORT.md) showed that WCC386 11.0 allocates absolute source and debug
+paths on its own heap before code generation, so the compiler's working-directory length shifts later heap
+addresses. Two observed consequences: the multiply optimizer (wccd386.dll 7db1c) reads a byte of a stale temp
+pointer as a constant kind (setupob.c), and with -d2 an uninitialised block field inherits a previous block's
+alignment sentinel (tr_alcmd.c). Preprocessed input was identical in every case; only paths changed. The gate's
+compiler cwd was `scratch()/cc/cXXXXXXXX`, i.e. it followed the caller's `--scratch`, so a lane's choice of
+scratch path could change accepted output.
+
+**Decision.** tools/cc.py runs WC110 WCC386 in `INFRA/cc/c<8 random>` regardless of the output scratch, and
+fails if that path is not 42 bytes of ASCII. 42 is the existing default; the full ledger (1,133 STRICT /
+399,267 B) replays with it, and with nested output scratch (research/q11/pinned.json). Other compilers are
+unchanged. This makes verification independent of the caller's scratch path; it does not choose a path to
+create a match. Header roots and the checkout path remain part of the compile environment (moving the checkout
+changes the length and now fails loudly rather than silently changing output).
+
+**Not decided.** setup_one_ob_'s natural Point3D cursor spelling matches only at cwd lengths 37..40; it is
+UNRESOLVED under the canonical 42. The embedded `..\mdksrc\` names do not determine the original absolute
+build path, so no per-TU path is chosen to admit it. tr_alcmd also varies at a fixed path with heap region
+order (rare at 42: 48/48 samples stable); the gate keeps rejecting any changed object.
+
+## Round 6 integration note (2026-12-15)
+
+Four focused lanes (research/round6/, research/q11/), USD 31.08, 0 new STRICT functions. Applied: r6bind's five
+reviewed identities (draw_arena_current 00490dc0, d3d_submit_fan 00471ea4 confirmed, english/french/german_keys)
+via symbols.py amend; D42 compiler-path pin with test_gate updated to assert it. Held: ENDLEV_PlacePolys_ (exact
+body; needs a reviewed exception for the nonadjacent shared return at 0040b18d inside splitPoly_), init_direct_input_
+(SDK data in AUTO needs a reviewed library-data validator; r6bind/sdk.proposed.json), the r4 sound member
+corrections (accepted but the functions still differ). Leads: STREAM_HandlePower150_ 1 B, DAMP_CheckHang_ 2 B,
+SOUND_ProcessConicSound_ 5 B (stack slots), CHUNK_RunStreamer_ 14 B, SAVE_ReadTravData_ 24 B, load_menu_ 51 B.

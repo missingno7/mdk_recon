@@ -1,0 +1,24 @@
+--- a/src/main/stream.c
++++ b/src/main/stream.c
+@@ -661,6 +661,8 @@
+ /* 00435b18 */
+ /* UNRESOLVED: shape */ void STREAM_HandlePower150(alien_data *alien)
+ {
++    double x;
++
+     if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+         STREAM_FreeAlien(alien);
+         stream.power150 = NULL;
+@@ -670,9 +672,10 @@
+     animate_alien(alien);
+     STREAM_GetLookMatInStream(alien->rmat, alien->flooroff, alien->flooroff + 1.0);
+     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
+-    transformPoint(stream.mats[(int)alien->flooroff & 31], &alien->origin, &alien->pos);
++    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
++    x = alien->pos.x;
+     alien->origin.y = 0.0f;
+-    alien->rmat[3] = alien->pos.x;
++    alien->rmat[3] = x;
+     alien->rmat[7] = alien->pos.y;
+     alien->rmat[11] = alien->pos.z;
+     if (DISTANCE(&alien->pos, &stream.kurt->pos) < 5.0f) {

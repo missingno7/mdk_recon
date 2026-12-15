@@ -1,0 +1,474 @@
+{
+ "meta": {
+  "cwd": 80,
+  "which": "alcmd",
+  "command": [
+   "D:\\Prog\\mdk_recon\\build\\r6q11\\wcc386.exe",
+   "-zq",
+   "-bt=nt",
+   "-mf",
+   "-5r",
+   "-s",
+   "-oaxt",
+   "-of+",
+   "-fpi",
+   "-d2",
+   "main\\tr_alcmd.c",
+   "-fo=unit.obj"
+  ],
+  "env": {
+   "SYSTEMROOT": "C:\\WINDOWS",
+   "WATCOM": "C:\\tools\\watcom-11.0",
+   "INCLUDE": "D:\\Prog\\mdk_recon\\src\\main;C:\\tools\\watcom-11.0\\h;C:\\tools\\watcom-11.0\\h\\nt;D:\\Prog\\mdk_recon\\src\\include",
+   "PATH": "C:\\tools\\watcom-11.0\\BINNT",
+   "TMP": "D:\\Prog\\mdk_recon\\build\\r6q11",
+   "TEMP": "D:\\Prog\\mdk_recon\\build\\r6q11"
+  },
+  "omf_control": true,
+  "text": "9c8c84a905825f8d9bfc49b91f94112e4135bcdb207253544fa44a50869e2432"
+ },
+ "counts": {
+  "A": 4736,
+  "neg": 5,
+  "unexpected": 0,
+  "R": 1863,
+  "W": 4736,
+  "P": 4364,
+  "paired": 4358,
+  "mask_diff": 27
+ },
+ "rows": [
+  {
+   "pc": "0x0",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 1,
+   "block": "0x2720d30",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x27205ac",
+   "index": 1
+  },
+  {
+   "pc": "0x83",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 5,
+   "block": "0x27257dc",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2725d0c",
+   "index": 5
+  },
+  {
+   "pc": "0x2cf",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 62,
+   "block": "0x236ac20",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236a668",
+   "index": 62
+  },
+  {
+   "pc": "0x643",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 87,
+   "block": "0x23650dc",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364c8c",
+   "index": 87
+  },
+  {
+   "pc": "0x734",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 113,
+   "block": "0x2361d98",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2361a88",
+   "index": 113
+  },
+  {
+   "pc": "0x7da",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 127,
+   "block": "0x2360248",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2361b50",
+   "index": 127
+  },
+  {
+   "pc": "0x887",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 138,
+   "block": "0x2361584",
+   "old": "0x236167c",
+   "copy": [],
+   "write": "0x2361480",
+   "index": 138
+  },
+  {
+   "pc": "0x8c7",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 142,
+   "block": "0x2361584",
+   "old": "0x236167c",
+   "copy": [],
+   "write": "0x274115c",
+   "index": 142
+  },
+  {
+   "pc": "0xa4c",
+   "mask": 3,
+   "pad": 0,
+   "emitted": ""
+  },
+  {
+   "pc": "0x23cb",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90"
+  },
+  {
+   "pc": "0x2cc0",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 501,
+   "block": "0x2784ba0",
+   "old": "0xffffffff",
+   "copy": [],
+   "write": "0x2784ba0",
+   "index": 501,
+   "donor": {
+    "ordinal": 494,
+    "write": "0x2784ba4",
+    "index": 494,
+    "pc": "0x2c43"
+   }
+  },
+  {
+   "pc": "0x2cd4",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 503,
+   "block": "0x2784ba0",
+   "old": "0xffffffff",
+   "copy": [],
+   "write": "0x2784ba0",
+   "index": 503,
+   "donor": {
+    "ordinal": 494,
+    "write": "0x2784ba4",
+    "index": 494,
+    "pc": "0x2c43"
+   }
+  },
+  {
+   "pc": "0x2cd9",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 504,
+   "block": "0x2784ba0",
+   "old": "0xffffffff",
+   "copy": [],
+   "write": "0x2784ba0",
+   "index": 504,
+   "donor": {
+    "ordinal": 494,
+    "write": "0x2784ba4",
+    "index": 494,
+    "pc": "0x2c43"
+   }
+  },
+  {
+   "pc": "0x2cf9",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 505,
+   "block": "0x2784ba0",
+   "old": "0xffffffff",
+   "copy": [],
+   "write": "0x2785b5c",
+   "index": 505,
+   "donor": {
+    "ordinal": 494,
+    "write": "0x2784ba4",
+    "index": 494,
+    "pc": "0x2c43"
+   }
+  },
+  {
+   "pc": "0x8a12",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0"
+  },
+  {
+   "pc": "0x135e0",
+   "mask": 3,
+   "pad": 0,
+   "emitted": ""
+  },
+  {
+   "pc": "0x13768",
+   "mask": 3,
+   "pad": 0,
+   "emitted": ""
+  },
+  {
+   "pc": "0x13a5d",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000"
+  },
+  {
+   "pc": "0x19e85",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 4167,
+   "block": "0x23633e8",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x23632e4",
+   "index": 4167
+  },
+  {
+   "pc": "0x19ede",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 4171,
+   "block": "0x23633e8",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236326c",
+   "index": 4171
+  },
+  {
+   "pc": "0x1a135",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 4185,
+   "block": "0x2363528",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x23639a8",
+   "index": 4185
+  },
+  {
+   "pc": "0x1a4d7",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 4215,
+   "block": "0x2363874",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236422c",
+   "index": 4215
+  },
+  {
+   "pc": "0x1ab76",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 4280,
+   "block": "0x2363ec0",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364df4",
+   "index": 4280
+  },
+  {
+   "pc": "0x1b3ca",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 4374,
+   "block": "0x2363dd0",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2365818",
+   "index": 4374
+  },
+  {
+   "pc": "0x1c19a",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 4555,
+   "block": "0x2364784",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364f44",
+   "index": 4555
+  },
+  {
+   "pc": "0x1c213",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 4562,
+   "block": "0x2364784",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364784",
+   "index": 4562
+  },
+  {
+   "pc": "0x1c6a1",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 4600,
+   "block": "0x2364784",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364784",
+   "index": 4600
+  },
+  {
+   "pc": "0x1c78c",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 4601,
+   "block": "0x2364784",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364784",
+   "index": 4601
+  },
+  {
+   "pc": "0x1c806",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 4608,
+   "block": "0x2364784",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2364784",
+   "index": 4608
+  },
+  {
+   "pc": "0x1c88c",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 4618,
+   "block": "0x236a198",
+   "old": "0x4",
+   "copy": [],
+   "write": "0x236a198",
+   "index": 4618
+  },
+  {
+   "pc": "0x1c9a9",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 4650,
+   "block": "0x236a198",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236a094",
+   "index": 4650
+  },
+  {
+   "pc": "0x1caee",
+   "mask": 3,
+   "pad": 2,
+   "emitted": "8bc0",
+   "ordinal": 4656,
+   "block": "0x236a198",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236a094",
+   "index": 4656
+  },
+  {
+   "pc": "0x1cc63",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 4664,
+   "block": "0x236a198",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236a01c",
+   "index": 4664
+  },
+  {
+   "pc": "0x1ce41",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 4699,
+   "block": "0x236a058",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x2369f04",
+   "index": 4699
+  },
+  {
+   "pc": "0x1d298",
+   "mask": 3,
+   "pad": 0,
+   "emitted": "",
+   "ordinal": 4724,
+   "block": "0x2369bf8",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236a044",
+   "index": 4724
+  },
+  {
+   "pc": "0x1d3d7",
+   "mask": 3,
+   "pad": 1,
+   "emitted": "90",
+   "ordinal": 4728,
+   "block": "0x2369bf8",
+   "old": "0x0",
+   "copy": [],
+   "write": "0x236a044",
+   "index": 4728
+  },
+  {
+   "pc": "0x1d471",
+   "mask": 3,
+   "pad": 3,
+   "emitted": "8d4000",
+   "ordinal": 4736,
+   "block": "0x236a058",
+   "old": "0x4",
+   "copy": [],
+   "write": "0x236a058",
+   "index": 4736
+  }
+ ]
+}

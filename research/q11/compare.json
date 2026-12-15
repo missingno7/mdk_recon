@@ -1,0 +1,461 @@
+{
+ "40": {
+  "first_sort": 55,
+  "around_mul": [
+   {
+    "name": "t119@0/4",
+    "savings": 281,
+    "ir": [
+     [
+      41,
+      -1,
+      0,
+      0
+     ],
+     [
+      13,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      3,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      13,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      41,
+      0,
+      -1,
+      0
+     ]
+    ],
+    "first": 1380,
+    "last": 1420,
+    "actual": 16777219
+   },
+   {
+    "name": "t118@0/4",
+    "savings": 181,
+    "ir": [
+     [
+      41,
+      -1,
+      0,
+      0
+     ],
+     [
+      41,
+      16777219,
+      -1,
+      0
+     ],
+     [
+      13,
+      16777219,
+      16777219,
+      -1
+     ],
+     [
+      3,
+      16777219,
+      16777219,
+      -1
+     ]
+    ],
+    "first": 1370,
+    "last": 1400,
+    "actual": 134217920
+   },
+   {
+    "name": "t51@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      16777219,
+      0
+     ],
+     [
+      1,
+      -2,
+      -2,
+      -1
+     ]
+    ],
+    "first": 1420,
+    "last": 1430,
+    "actual": 16777219
+   },
+   {
+    "name": "t143@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      134217920,
+      0,
+      0
+     ]
+    ],
+    "first": 1370,
+    "last": 1371,
+    "actual": 134217920
+   },
+   {
+    "name": "t142@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      0,
+      -2,
+      0
+     ]
+    ],
+    "first": 1360,
+    "last": 1361,
+    "actual": 16777219
+   },
+   {
+    "name": "t160@0/4",
+    "savings": 0,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      0,
+      -1,
+      0
+     ]
+    ],
+    "first": 1361,
+    "last": 1362,
+    "actual": 134217920
+   }
+  ],
+  "listing": [
+   "00430e35 add edi, 4",
+   "00430e38 mov dword ptr [edx + 0xc], eax",
+   "00430e3b mov dword ptr [edx + 0x14], edi",
+   "00430e3e mov edx, dword ptr [edx + 0xc]",
+   "00430e41 lea eax, [edx*4]",
+   "00430e48 sub eax, edx",
+   "00430e4a mov ebx, dword ptr [ebp - 0x14]",
+   "00430e4d shl eax, 2",
+   "00430e50 mov dword ptr [ebp - 0x10], edi",
+   "00430e53 lea edx, [edi + eax]",
+   "00430e56 mov eax, dword ptr [ebp - 0x14]",
+   "00430e59 mov dword ptr [ebp - 0x10], edx",
+   "00430e5c mov edx, dword ptr [ebp - 0x14]",
+   "00430e5f mov ebx, dword ptr [ebx + 0xc]",
+   "00430e62 add eax, 0x2c",
+   "00430e65 mov edx, dword ptr [edx + 0x14]",
+   "00430e68 call 0x430e6d",
+   "00430e6d mov eax, dword ptr [ebp - 0x10]",
+   "00430e70 mov edx, dword ptr [ebp - 0x14]",
+   "00430e73 mov eax, dword ptr [eax]",
+   "00430e75 mov dword ptr [edx + 0x10], eax",
+   "00430e78 imul eax, dword ptr [edx + 0x10], 0x24",
+   "00430e7c mov ecx, dword ptr [ebp - 0x10]",
+   "00430e7f add ecx, 4",
+   "00430e82 mov dword ptr [ebp - 0x10], ecx",
+   "00430e85 mov dword ptr [edx + 0x18], ecx",
+   "00430e88 lea esi, [ecx + eax]"
+  ]
+ },
+ "42": {
+  "first_sort": 53,
+  "around_mul": [
+   {
+    "name": "t55@0/4",
+    "savings": 181,
+    "ir": [
+     [
+      41,
+      -1,
+      0,
+      0
+     ],
+     [
+      41,
+      33554444,
+      0,
+      0
+     ],
+     [
+      41,
+      134217920,
+      -1,
+      0
+     ]
+    ],
+    "first": 1400,
+    "last": 1430,
+    "actual": 134217920
+   },
+   {
+    "name": "t52@0/4",
+    "savings": 181,
+    "ir": [
+     [
+      1,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      33554444,
+      0,
+      0
+     ],
+     [
+      41,
+      134217920,
+      134217920,
+      0
+     ],
+     [
+      41,
+      16777219,
+      -1,
+      0
+     ]
+    ],
+    "first": 1410,
+    "last": 1440,
+    "actual": 16777219
+   },
+   {
+    "name": "t54@0/4",
+    "savings": 181,
+    "ir": [
+     [
+      41,
+      -1,
+      0,
+      0
+     ],
+     [
+      41,
+      134217920,
+      0,
+      0
+     ],
+     [
+      41,
+      33554444,
+      -1,
+      0
+     ]
+    ],
+    "first": 1390,
+    "last": 1420,
+    "actual": 33554444
+   },
+   {
+    "name": "t51@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      5,
+      -1,
+      0,
+      0
+     ],
+     [
+      1,
+      -2,
+      -2,
+      -1
+     ]
+    ],
+    "first": 1370,
+    "last": 1380,
+    "actual": 16777219
+   },
+   {
+    "name": "t143@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      134217920,
+      0,
+      0
+     ]
+    ],
+    "first": 1400,
+    "last": 1401,
+    "actual": 134217920
+   },
+   {
+    "name": "t142@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      33554444,
+      0,
+      0
+     ]
+    ],
+    "first": 1390,
+    "last": 1391,
+    "actual": 33554444
+   },
+   {
+    "name": "t141@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ]
+    ],
+    "first": 1370,
+    "last": 1371,
+    "actual": 16777219
+   },
+   {
+    "name": "t140@0/4",
+    "savings": 161,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      0,
+      -2,
+      0
+     ]
+    ],
+    "first": 1360,
+    "last": 1361,
+    "actual": 16777219
+   },
+   {
+    "name": "t158@0/4",
+    "savings": 0,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      41,
+      0,
+      -1,
+      0
+     ]
+    ],
+    "first": 1361,
+    "last": 1362,
+    "actual": 134217920
+   },
+   {
+    "name": "t161@0/4",
+    "savings": 0,
+    "ir": [
+     [
+      41,
+      -1,
+      -2,
+      0
+     ],
+     [
+      1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      41,
+      16777219,
+      -1,
+      0
+     ]
+    ],
+    "first": 1410,
+    "last": 1412,
+    "actual": 16777219
+   }
+  ],
+  "listing": [
+   "00430e35 add edi, 4",
+   "00430e38 mov dword ptr [edx + 0xc], eax",
+   "00430e3b mov dword ptr [edx + 0x14], edi",
+   "00430e3e imul eax, dword ptr [edx + 0xc], 0xc",
+   "00430e42 mov ebx, dword ptr [ebp - 0x14]",
+   "00430e45 mov dword ptr [ebp - 0x10], edi",
+   "00430e48 mov ebx, dword ptr [ebx + 0xc]",
+   "00430e4b mov edx, dword ptr [ebp - 0x14]",
+   "00430e4e lea ecx, [edi + eax]",
+   "00430e51 mov eax, dword ptr [ebp - 0x14]",
+   "00430e54 mov edx, dword ptr [edx + 0x14]",
+   "00430e57 add eax, 0x2c",
+   "00430e5a call 0x430e5f",
+   "00430e5f mov edx, dword ptr [ebp - 0x14]",
+   "00430e62 mov eax, dword ptr [ecx]",
+   "00430e64 mov dword ptr [edx + 0x10], eax",
+   "00430e67 imul eax, dword ptr [edx + 0x10], 0x24",
+   "00430e6b mov dword ptr [ebp - 0x10], ecx",
+   "00430e6e lea ebx, [ecx + 4]",
+   "00430e71 mov dword ptr [ebp - 0x10], ebx",
+   "00430e74 mov dword ptr [edx + 0x18], ebx",
+   "00430e77 lea edi, [ebx + eax]",
+   "00430e7a mov eax, dword ptr [ebp - 0x24]",
+   "00430e7d mov dword ptr [ebp - 0x10], edi",
+   "00430e80 test eax, eax",
+   "00430e82 je 0x430e8a",
+   "00430e84 lea edx, [edi + 0x18]",
+   "00430e87 mov dword ptr [ebp - 0x10], edx"
+  ]
+ }
+}

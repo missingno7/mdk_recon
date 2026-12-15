@@ -1,0 +1,36 @@
+--- a/src/main/tr_alien.c
++++ b/src/main/tr_alien.c
+@@ -1457,7 +1457,6 @@
+ static char *toothSound = "DROP";
+ static char *nukeSound = "NUKE";
+ extern AlienAnim *healthIdle, *healthRun, *wmibAnim, *nukeAnim, *holoAnim, *thumperAnim;
+-extern ssam *healthSound;
+ extern int g_frame_ticks, damp_activepowerup, air_strike, teethInFlight;
+ extern alien_data *decoy;
+ int find_named_enemy(char *name);
+@@ -1557,7 +1556,7 @@
+             a->flags |= 8;
+             a->anim = healthRun;
+             a->iframeno = -1;
+-            SOUND_SpotEffectOne(healthSound, 0);
++            SOUND_SpotEffectOne(traverse_sounds.runner_sample, 0);
+         }
+     } else if (!strmatch(a->model->ename, "SW_SEAL") && !strmatch(a->model->ename, "SW_SBONE"))
+         a->vpn += g_frame_dt * 180.0;
+@@ -1769,7 +1768,6 @@
+ extern void *on_floor;
+ extern float damp_hurtmeter, camera_shake;
+ extern alien_data *interesting_bomb;
+-extern ssam *nukeBlast;
+ void DAMP_ShakeScreen(float amount);
+ void stats_registeralienkill(alien_data *me);
+ AlienAnim *anim_find_localban(char *name);
+@@ -2022,7 +2020,7 @@
+             if (piece)
+                 CHUNK_Setup(piece, &a->pos, 1, 48, 16);
+         }
+-        SOUND_Start3DDup(NULL, nukeBlast, 0x10006, &a->pos, NULL, NULL, 32767, 1, 200);
++        SOUND_Start3DDup(NULL, traverse_sounds.explosion_sound, 0x10006, &a->pos, NULL, NULL, 32767, 1, 200);
+         destroy_alien_quiet(a);
+     } else {
+         if (camera_shake < 3.0)

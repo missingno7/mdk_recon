@@ -1,0 +1,54 @@
+--- a/src/main/optload.c
++++ b/src/main/optload.c
+@@ -221,13 +221,8 @@
+ void load_menu(void)
+ {
+     char path[256], name[32];
+-    int i, ch;
+-    if (options_up()) {
+-        int row = save_row - 1;
+-        save_row = row;
+-        if (row < 0)
+-            save_row = 0;
+-    }
++    int i, ch, top;
++    if (options_up() && --save_row < 0) save_row = 0;
+     if (options_down() && save_count > 0 && ++save_row >= save_count)
+         save_row = save_count - 1;
+     if (home_key) save_row = 0;
+@@ -251,11 +246,8 @@
+         if (pointer_y > 350) pointer_y = 350;
+         save_mouse_active = 1;
+         if (save_count > 0 && pointer_y >= 103 && pointer_y < 311) {
+-            int count;
+             save_row = save_top + (pointer_y - 103)/16;
+-            count = save_count;
+-            if (save_row >= count)
+-                save_row = count-1;
++            if (save_row >= save_count) save_row = save_count - 1;
+         }
+     }
+     if (save_mouse_active && save_count > 0) {
+@@ -281,15 +273,13 @@
+         else menu_mode = 0;
+         return;
+     }
+-    {
+-        int cancel = escape_key;
+-        if (cancel) {
+-            optload_finit(1);
+-            return;
+-        }
+-    }
+-    if (save_top + 13 <= save_row) save_top = save_row - 12;
+-    if (save_row < save_top) save_top = save_row;
++    if (escape_key) {
++        optload_finit(1);
++        return;
++    }
++    top = save_top;
++    if (top + 13 <= save_row) save_top = save_row - 12;
++    if (save_row < top) save_top = save_row;
+     if (save_row != last_save) {
+         sprintf(name, "%s.SAV", save_names[save_row]);
+         SavePath(name, path);

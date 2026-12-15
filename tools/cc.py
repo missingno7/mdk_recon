@@ -58,7 +58,10 @@ def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as
     ent, base = install(inst or prof["install"])
     if ent["tools"][tool] not in ent["key_files"]:
         raise ValueError("unlocked tool")
-    work = scratch() / "cc"
+    # Q11. The WC11 backend allocates absolute source paths before codegen.
+    # Keep compiler-private paths independent of the output scratch directory.
+    pinned = (inst or prof["install"]) == "wc110" and tool == "wcc386"
+    work = scratch(INFRA if pinned else None) / "cc"
     work.mkdir(parents=True, exist_ok=True)
     src = Path(src).resolve()
     out = Path(out).resolve()
@@ -70,6 +73,8 @@ def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as
     inc.append(str(SRC / "include"))
     with tempfile.TemporaryDirectory(prefix="c", dir=work) as td:
         td = Path(td)
+        if pinned and (len(str(td)) != 42 or not str(td).isascii()):
+            raise ValueError("Q11 requires a 42-byte ASCII compiler cwd. Check checkout path and temp naming.")
         rel = Path(as_name.replace("\\", "/")) if as_name else Path(src.name)
         if rel.anchor or ".." in rel.parts or rel.suffix.lower() != ".c" or str(rel).startswith(("-", "@")):
             raise ValueError("expected relative C source path")
