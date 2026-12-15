@@ -470,8 +470,8 @@
    "va": "0041f2c4",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041f2c4 BonesEffectAddCircle high | src/main/traverse.c BonesEffectAddCircle_ full extent 164",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c BonesEffectAddCircle_ full extent 164",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -489,8 +489,8 @@
    "va": "0041f368",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0041f368 BonesEffectAddPoint medium | src/main/traverse.c BonesEffectAddPoint_ full extent 48",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c BonesEffectAddPoint_ full extent 48",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2096,8 +2096,8 @@
    "va": "0041f398",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041f398 CreateBonesEffectLuts high | src/main/traverse.c CreateBonesEffectLuts_ full extent 258",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c CreateBonesEffectLuts_ full extent 258",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2944,8 +2944,8 @@
    "va": "00417450",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00417450 DISTANCE high | src/main/traverse.c distance3d_ full extent 48",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c DISTANCE_ full extent 48",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "distance3d"
    ],
@@ -2987,8 +2987,8 @@
    "va": "004174ac",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004174ac DISTANCE2 high | src/main/traverse.c dist2d_ full extent 36",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c DISTANCE2_ full extent 36",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "dist2d"
    ],
@@ -3030,8 +3030,8 @@
    "va": "00417480",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00417480 DISTANCESQ high | research/crosswalk/names.csv#00417480 mickDISTANCE medium | src/main/traverse.c distance_sq_ full extent 44",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c DISTANCESQ_ full extent 44",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "distance_sq"
    ],
@@ -3592,8 +3592,8 @@
    "va": "0041e88c",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041e88c Draw3DLine high | src/main/traverse.c Draw3DLine_ full extent 104",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c Draw3DLine_ full extent 104",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -3613,8 +3613,8 @@
    "va": "0041e784",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041e784 DrawAxisBox high | src/main/traverse.c draw_box_ full extent 264",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c DrawAxisBox_ full extent 264",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -11792,18 +11792,18 @@
   "activate_arena": {
    "va": "00419d00",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x419d34 call 0x41970c force_material_load, 0x419d4c call 0x4192c4 force_song_load, 0x419d63 call 0x42325c fix_mat_lookup, 0x419d76 call 0x419158 play_arena_song, 0x419dc0 call 0x4709d8 set_palette_range. mac/pc_names high Mac +00003f60 | traverse PC 20/59 Mac 20/54 | bytes PC/Mac 632/700 | calls 16/17 | PS1 high TRAVERSE.CPP 1931-2269 | same DB name | strings ['MEAT_3', 'MEAT_4', 'MEAT_8'] | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | calls play_arena_song, force_song_load, finished_material_load, force_material_load, CreateBonesEffectLuts | same spacing to deactivate_arena, clear_arenashow / crosswalk/names high calls change_alien_arena | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | in traversal_init between show_arena and trav_damp_collide at PS 8001881c / PC 0041bc79 | TU inferred by stem and order",
+   "status": "matched",
+   "evidence": "src/main/traverse.c activate_arena_ full extent 632",
    "scope": "src/main/traverse.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_load"
    ],
    "previous": {
     "va": "00419d00",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00419d00 activate_arena high | research/crosswalk/names.csv#00419d00 activate_arena high | reviewed same-object placement, src/main/traverse.c show_arena_ at 0041a154",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x419d34 call 0x41970c force_material_load, 0x419d4c call 0x4192c4 force_song_load, 0x419d63 call 0x42325c fix_mat_lookup, 0x419d76 call 0x419158 play_arena_song, 0x419dc0 call 0x4709d8 set_palette_range. mac/pc_names high Mac +00003f60 | traverse PC 20/59 Mac 20/54 | bytes PC/Mac 632/700 | calls 16/17 | PS1 high TRAVERSE.CPP 1931-2269 | same DB name | strings ['MEAT_3', 'MEAT_4', 'MEAT_8'] | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | calls play_arena_song, force_song_load, finished_material_load, force_material_load, CreateBonesEffectLuts | same spacing to deactivate_arena, clear_arenashow / crosswalk/names high calls change_alien_arena | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | in traversal_init between show_arena and trav_damp_collide at PS 8001881c / PC 0041bc79 | TU inferred by stem and order",
     "scope": "src/main/traverse.c",
     "provenance": "original",
     "aliases": [
@@ -11813,29 +11813,47 @@
      "va": "00419d00",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/traverse.c show_arena_ at 0041a154",
+     "evidence": "research/mac/pc_names.csv#00419d00 activate_arena high | research/crosswalk/names.csv#00419d00 activate_arena high | reviewed same-object placement, src/main/traverse.c show_arena_ at 0041a154",
      "scope": "src/main/traverse.c",
-     "provenance": "promote / src/main/traverse.c",
+     "provenance": "original",
      "aliases": [
       "arena_load"
      ],
      "previous": {
       "va": "00419d00",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM activate_arena via research/crosswalk/ | calls change_alien_arena | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | in traversal_init between show_arena and trav_damp_collide at PS 8001881c / PC 0041bc79 | TU inferred by stem and order",
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/traverse.c show_arena_ at 0041a154",
       "scope": "src/main/traverse.c",
-      "provenance": "research/crosswalk high",
+      "provenance": "promote / src/main/traverse.c",
       "aliases": [
        "arena_load"
       ],
       "previous": {
        "va": "00419d00",
        "kind": "func",
-       "status": "label",
-       "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:343 | game/scripts/script_runtime.gd:349 | game/scripts/script_runtime.gd:371 | tests/door_arena_test.gd:5); alternatives=arena_load_begin",
-       "provenance": "research/labels",
-       "aliases": []
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM activate_arena via research/crosswalk/ | calls change_alien_arena | called by show_arena, load_arenaname, traversal_init, force_teleport, check_hot | in traversal_init between show_arena and trav_damp_collide at PS 8001881c / PC 0041bc79 | TU inferred by stem and order",
+       "scope": "src/main/traverse.c",
+       "provenance": "research/crosswalk high",
+       "aliases": [
+        "arena_load"
+       ],
+       "previous": {
+        "va": "00419d00",
+        "kind": "func",
+        "status": "label",
+        "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:343 | game/scripts/script_runtime.gd:349 | game/scripts/script_runtime.gd:371 | tests/door_arena_test.gd:5); alternatives=arena_load_begin",
+        "provenance": "research/labels",
+        "aliases": []
+       }
+      },
+      "tu": "src/main/traverse.c",
+      "witness": {
+       "public": "show_arena_",
+       "site": 4301140,
+       "target": 4300032,
+       "same_object": true
       }
      },
      "tu": "src/main/traverse.c",
@@ -11844,7 +11862,8 @@
       "site": 4301140,
       "target": 4300032,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "tu": "src/main/traverse.c",
     "witness": {
@@ -11856,12 +11875,6 @@
     "name_class": "original"
    },
    "tu": "src/main/traverse.c",
-   "witness": {
-    "public": "show_arena_",
-    "site": 4301140,
-    "target": 4300032,
-    "same_object": true
-   },
    "name_class": "original"
   },
   "activate_pickup": {
@@ -15358,8 +15371,8 @@
    "va": "004193d8",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004193d8 calc_arena_bbox high | src/main/traverse.c prepare_arena_ full extent 268",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c calc_arena_bbox_ full extent 268",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -15959,8 +15972,8 @@
    "va": "0041bf1c",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041bf1c check_hot high | research/crosswalk/names.csv#0041bf1c check_hot medium | src/main/traverse.c check_hot_ full extent 784",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c check_hot_ full extent 784",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -16141,8 +16154,8 @@
    "va": "00419f78",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00419f78 clear_arenashow high | research/crosswalk/names.csv#00419f78 clear_arenashow medium | src/main/traverse.c arena_clear_ full extent 60",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c clear_arenashow_ full extent 60",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_clear"
    ],
@@ -16955,8 +16968,8 @@
    "va": "00419ac0",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00419ac0 continue_corr_load high | src/main/traverse.c continue_corr_load_ full extent 404",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c continue_corr_load_ full extent 404",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -16972,8 +16985,8 @@
    "va": "0041983c",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041983c continue_material_load high | src/main/traverse.c arena_load_step_ full extent 320",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c continue_material_load_ full extent 320",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_load_step"
    ],
@@ -17003,8 +17016,8 @@
    "va": "0041997c",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041997c continue_skicorr_load high | src/main/traverse.c continue_skicorr_load_ full extent 324",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c continue_skicorr_load_ full extent 324",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17022,8 +17035,8 @@
    "va": "004193a4",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004193a4 continue_song_load high | src/main/traverse.c continue_song_load_ full extent 52",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c continue_song_load_ full extent 52",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17372,8 +17385,8 @@
    "va": "0041e8f4",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041e8f4 create_ricochet high | research/crosswalk/names.csv#0041e8f4 create_ricochet high | src/main/traverse.c create_ricochet_ full extent 432",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c create_ricochet_ full extent 432",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "spark_burst"
    ],
@@ -20090,8 +20103,8 @@
    "va": "00419cb0",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00419cb0 deactivate_arena high | src/main/traverse.c deactivate_arena_ full extent 80",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c deactivate_arena_ full extent 80",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -20744,8 +20757,8 @@
    "va": "0041eaa4",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0041eaa4 detecttriggerframe medium | src/main/traverse.c detecttriggerframe_ full extent 84",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c detecttriggerframe_ full extent 84",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -22142,8 +22155,8 @@
    "va": "0041d460",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0041d460 draw_target medium | src/main/traverse.c draw_target_ full extent 72",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c draw_target_ full extent 72",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23568,8 +23581,8 @@
    "va": "0041a244",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041a244 find_arenaname high | research/crosswalk/names.csv#0041a244 find_arenaname high | src/main/traverse.c find_arenaname_ full extent 140",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c find_arenaname_ full extent 140",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_find_by_name"
    ],
@@ -24324,9 +24337,9 @@
    "va": "0041c22c",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041c22c fix_connect high | research/crosswalk/names.csv#0041c22c fix_connect high | src/main/traverse.c fix_connect_ full extent 804",
+   "evidence": "src/main/traverse.c fix_connect_ full extent 804",
    "scope": "src/main/traverse.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "tu": "src/main/traverse.c",
    "previous": {
@@ -24795,8 +24808,8 @@
    "va": "00419fb4",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00419fb4 force_load_arena high | src/main/traverse.c force_load_arena_ full extent 284",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c force_load_arena_ full extent 284",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -24812,8 +24825,8 @@
    "va": "0041970c",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041970c force_material_load high | src/main/traverse.c arena_switch_ full extent 304",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c force_material_load_ full extent 304",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_switch"
    ],
@@ -24871,8 +24884,8 @@
    "va": "004192c4",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004192c4 force_song_load high | src/main/traverse.c force_song_load_ full extent 224",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c force_song_load_ full extent 224",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -24888,8 +24901,8 @@
    "va": "0041bce4",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041bce4 force_teleport high | research/crosswalk/names.csv#0041bce4 force_teleport high | src/main/traverse.c force_teleport_ full extent 568",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c force_teleport_ full extent 568",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "tu": "src/main/traverse.c",
    "previous": {
@@ -25194,8 +25207,8 @@
    "va": "0041e53c",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041e53c free_arena high | research/crosswalk/names.csv#0041e53c free_arena low | src/main/traverse.c free_arena_ full extent 44",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c free_arena_ full extent 44",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -26410,8 +26423,8 @@
    "va": "00419c54",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00419c54 get_arena high | research/crosswalk/names.csv#00419c54 get_arena high | src/main/traverse.c get_arena_ full extent 92",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c get_arena_ full extent 92",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_find"
    ],
@@ -31228,8 +31241,8 @@
    "va": "0041a2d0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041a2d0 load_arenaname high | research/crosswalk/names.csv#0041a2d0 load_arenaname medium | src/main/traverse.c arena_set_neighbour_ full extent 52",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c load_arenaname_ full extent 52",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_set_neighbour"
    ],
@@ -39928,27 +39941,36 @@
    "aliases": [],
    "kind": "func",
    "va": "004705b8",
-   "status": "confirmed",
-   "tu": "src/d3d/texture.c",
-   "provenance": "Independent PC review proof3",
-   "evidence": "PC callee 4705d7/e8 masks F0, shifts 4 at 47063a. Distinct from adjacent 555 and 565 routines.",
-   "witness": {
-    "public": "upload_argb4444_",
-    "site": 4674882,
-    "target": 4654520
-   },
+   "status": "matched",
+   "tu": "src/d3d/palette.c",
+   "provenance": "promote / src/d3d/palette.c",
+   "evidence": "src/d3d/palette.c palette_444_ full extent 220",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004705b8",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/d3d/texture.c",
-    "provenance": "promote / src/d3d/texture.c",
-    "evidence": "src/d3d/texture.c upload_argb4444_ field 00475542, addend 00000000",
+    "provenance": "Independent PC review proof3",
+    "evidence": "PC callee 4705d7/e8 masks F0, shifts 4 at 47063a. Distinct from adjacent 555 and 565 routines.",
     "witness": {
      "public": "upload_argb4444_",
      "site": 4674882,
      "target": 4654520
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004705b8",
+     "status": "hypothesis",
+     "tu": "src/d3d/texture.c",
+     "provenance": "promote / src/d3d/texture.c",
+     "evidence": "src/d3d/texture.c upload_argb4444_ field 00475542, addend 00000000",
+     "witness": {
+      "public": "upload_argb4444_",
+      "site": 4674882,
+      "target": 4654520
+     }
     }
    }
   },
@@ -39984,27 +40006,36 @@
    "aliases": [],
    "kind": "func",
    "va": "004703ec",
-   "status": "confirmed",
-   "tu": "src/d3d/texture.c",
-   "provenance": "Independent PC review proof3",
-   "evidence": "PC callee 47040c/41e masks FC and F8, shifts 8 and 3 at 470474/494.",
-   "witness": {
-    "public": "upload_565_",
-    "site": 4674552,
-    "target": 4654060
-   },
+   "status": "matched",
+   "tu": "src/d3d/palette.c",
+   "provenance": "promote / src/d3d/palette.c",
+   "evidence": "src/d3d/palette.c palette_565_ full extent 232",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004703ec",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/d3d/texture.c",
-    "provenance": "promote / src/d3d/texture.c",
-    "evidence": "src/d3d/texture.c upload_565_ field 004753f8, addend 00000000",
+    "provenance": "Independent PC review proof3",
+    "evidence": "PC callee 47040c/41e masks FC and F8, shifts 8 and 3 at 470474/494.",
     "witness": {
      "public": "upload_565_",
      "site": 4674552,
      "target": 4654060
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004703ec",
+     "status": "hypothesis",
+     "tu": "src/d3d/texture.c",
+     "provenance": "promote / src/d3d/texture.c",
+     "evidence": "src/d3d/texture.c upload_565_ field 004753f8, addend 00000000",
+     "witness": {
+      "public": "upload_565_",
+      "site": 4674552,
+      "target": 4654060
+     }
     }
    }
   },
@@ -40740,8 +40771,8 @@
    "va": "00419158",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00419158 play_arena_song high | src/main/traverse.c play_arena_song_ full extent 364",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c play_arena_song_ full extent 364",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -43302,8 +43333,8 @@
    "va": "00418ffc",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00418ffc run_timers high | src/main/traverse.c run_timers_ full extent 348",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c run_timers_ full extent 348",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -44345,10 +44376,24 @@
   "set_palette_range": {
    "va": "004709d8",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:62)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/traverse.c activate_arena_ field 00419dc1, addend 00000000",
+   "provenance": "promote / src/main/traverse.c",
+   "aliases": [],
+   "tu": "src/main/traverse.c",
+   "previous": {
+    "va": "004709d8",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:62)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "activate_arena_",
+    "site": 4300225,
+    "target": 4655576
+   }
   },
   "set_stereo_distance": {
    "aliases": [],
@@ -44801,8 +44846,8 @@
    "va": "0041a11c",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041a11c show_arena high | research/crosswalk/names.csv#0041a11c show_arena high | src/main/traverse.c show_arena_ full extent 144",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c show_arena_ full extent 144",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "bspshow"
    ],
@@ -44858,8 +44903,8 @@
    "va": "0041a1ac",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041a1ac show_arenaname high | research/crosswalk/names.csv#0041a1ac show_arenaname high | src/main/traverse.c show_arenaname_ full extent 152",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c show_arenaname_ full extent 152",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_show_by_name"
    ],
@@ -48548,8 +48593,8 @@
    "va": "0041ab2c",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041ab2c tfire_score high | research/crosswalk/names.csv#0041ab2c tfire_score low | src/main/traverse.c tfire_score_ full extent 416",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c tfire_score_ full extent 416",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49598,8 +49643,8 @@
    "va": "0041d2c4",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041d2c4 trav_damp_collide high | research/crosswalk/names.csv#0041d2c4 trav_damp_collide high | src/main/traverse.c trav_damp_collide_ full extent 412",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c trav_damp_collide_ full extent 412",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "damp_platform_floor"
    ],
@@ -49641,8 +49686,8 @@
    "va": "0041e568",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041e568 trav_finit_sounds high | src/main/traverse.c trav_finit_sounds_ full extent 56",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c trav_finit_sounds_ full extent 56",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49658,8 +49703,8 @@
    "va": "0041accc",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041accc trav_init_sounds high | research/crosswalk/names.csv#0041accc trav_init_sounds high | src/main/traverse.c trav_init_sounds_ full extent 768",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c trav_init_sounds_ full extent 768",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "level_load_sounds"
    ],
@@ -49720,8 +49765,8 @@
    "va": "0041e658",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041e658 traversal_finit high | src/main/traverse.c traversal_finit_ full extent 300",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_finit_ full extent 300",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49751,8 +49796,8 @@
    "va": "0041ba68",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041ba68 traversal_init high | research/crosswalk/names.csv#0041ba68 traversal_init high | src/main/traverse.c traversal_init_ full extent 560",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c traversal_init_ full extent 560",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "tu": "src/main/traverse.c",
    "previous": {
@@ -49871,8 +49916,8 @@
    "va": "0041bc98",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041bc98 traversal_resume high | src/main/traverse.c resume_game_ full extent 76",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_resume_ full extent 76",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49904,8 +49949,8 @@
    "va": "0041afcc",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041afcc traversal_setdefaults medium | research/crosswalk/names.csv#0041afcc traversal_setdefaults low | research/mac/withheld.csv#0041afcc | src/main/traverse.c traversal_setdefaults_ full extent 244",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_setdefaults_ full extent 244",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49935,8 +49980,8 @@
    "va": "0041e5a0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0041e5a0 traverse_free_all_aliens high | research/crosswalk/names.csv#0041e5a0 traverse_free_all_aliens high | src/main/traverse.c traverse_free_all_aliens_ full extent 184",
-   "provenance": "original",
+   "evidence": "src/main/traverse.c traverse_free_all_aliens_ full extent 184",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "tu": "src/main/traverse.c",
    "previous": {
@@ -51089,8 +51134,8 @@
    "va": "0041a0d0",
    "status": "matched",
    "tu": "src/main/traverse.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041a0d0 wait_for_load high | src/main/traverse.c finish_arena_load_ full extent 76",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c wait_for_load_ full extent 76",
    "previous": {
     "aliases": [],
     "kind": "func",

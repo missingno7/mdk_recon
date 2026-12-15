@@ -1502,7 +1502,7 @@ void deactivate_arena(arena_struct *arena)
         }
     }
 }
-/* UNRESOLVED: shape */
+/* 00419d00 */
 static void activate_arena(arena_struct *arena)
 {
     int i;
@@ -1524,7 +1524,7 @@ static void activate_arena(arena_struct *arena)
     else
         finished_material_load();
 
-    if (arena != song_arena && (arena->flags & 2))
+    if (song_arena != arena && (arena->flags & 2))
         force_song_load(arena);
     if (!arena->matlkup)
         fix_mat_lookup(arena->nmats, arena->matnames, &arena->matlkup);
@@ -1532,7 +1532,7 @@ static void activate_arena(arena_struct *arena)
         play_arena_song(arena);
 
     if (arena->palette) {
-        memcpy(palette_subset, arena->palette, 3 * g_arena_palette_count);
+        memcpy(palette_subset, arena->palette, g_arena_palette_count * 3);
         set_palette_range(64, g_arena_palette_count, arena->palette);
         COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);
         COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[0], glass_rgba_or_stream_alpha[0][3], light_luts);

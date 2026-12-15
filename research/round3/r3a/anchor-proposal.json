@@ -1,0 +1,42 @@
+{
+ "tu": "src/d3d/palette.c",
+ "subject": "recovery.json data_map keys only",
+ "proposed": {
+  "convert_palette_rgb444_": "palette_444_",
+  "convert_palette_rgb565_": "palette_565_"
+ },
+ "before": {
+  "convert_palette_rgb555_": "004704d4",
+  "flush_palette_": "004708b0",
+  "pack_rgb565_": "004701d0",
+  "set_palette_effect_": "00470a88",
+  "store_palette_": "004702d0",
+  "set_palette_range_": "004709d8",
+  "pack_rgb888_": "00470694",
+  "read_palette_": "00470af8",
+  "convert_palette_rgb565_": "004703ec",
+  "wait_palette_": "00470b30",
+  "convert_palette_rgb32_": "00470348",
+  "pack_rgb555_": "00470200",
+  "write_palette_": "0047070c",
+  "init_direct_draw_palette_": "00470230",
+  "convert_palette_rgb444_": "004705b8"
+ },
+ "after": {
+  "convert_palette_rgb555_": "004704d4",
+  "flush_palette_": "004708b0",
+  "pack_rgb565_": "004701d0",
+  "set_palette_effect_": "00470a88",
+  "store_palette_": "004702d0",
+  "set_palette_range_": "004709d8",
+  "pack_rgb888_": "00470694",
+  "read_palette_": "00470af8",
+  "palette_565_": "004703ec",
+  "wait_palette_": "00470b30",
+  "convert_palette_rgb32_": "00470348",
+  "pack_rgb555_": "00470200",
+  "write_palette_": "0047070c",
+  "init_direct_draw_palette_": "00470230",
+  "palette_444_": "004705b8"
+ }
+}

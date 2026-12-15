@@ -90,26 +90,30 @@ void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *sour
     }
 }
 
-/* UNRESOLVED: byte mismatch at +63 */
-void convert_palette_rgb565(unsigned short *dest, int unused, int count, byte *source)
+/* 004703ec */
+void palette_565(unsigned short *dest, int unused, int count, byte *source)
 {
-    int component, i;
-    int level = brightness;
+    int level, component, i;
 
-    if (level == 0) {
+    if (brightness == 0) {
         for (i = 0; i < count; i++, source += 3)
-            *dest++ = ((source[0] & 0xf8) << 8)
-                | ((source[1] & 0xfc) << 3) | (source[2] >> 3);
+            *dest++ = ((source[1] & 0xfc) << 3) | ((source[0] & 0xf8) << 8)
+                | (source[2] >> 3);
     } else {
-        level <<= 4;
-        for (i = 0; i < count; i++, dest++) {
-            component = *source++ + level;
+        int channel, j;
+
+        level = brightness << 4;
+        for (j = 0; j < count; j++, dest++) {
+            channel = *source++;
+            component = channel + level;
             if (component > 255) component = 255;
-            *dest = ((byte)component & 0xf8) << 8;
-            component = *source++ + level;
+            *dest = ((unsigned short)(byte)component & 0xf8) << 8;
+            channel = *source++;
+            component = channel + level;
             if (component > 255) component = 255;
-            *dest |= ((byte)component & 0xfc) << 3;
-            component = *source++ + level;
+            *dest |= ((unsigned short)(byte)component & 0xfc) << 3;
+            channel = *source++;
+            component = channel + level;
             if (component > 255) component = 255;
             *dest |= component >> 3;
         }
@@ -141,8 +145,8 @@ void convert_palette_rgb555(unsigned short *dest, int unused, int count, byte *s
     }
 }
 
-/* UNRESOLVED: byte mismatch at +c */
-void convert_palette_rgb444(unsigned short *dest, int unused, int count, byte *source)
+/* 004705b8 */
+void palette_444(unsigned short *dest, int unused, int count, byte *source)
 {
     int i, component;
     int level = brightness;
@@ -151,14 +155,18 @@ void convert_palette_rgb444(unsigned short *dest, int unused, int count, byte *s
         for (i = 0; i < count; i++, source += 3)
             *dest++ = (source[2] >> 4) | (((source[0] & 0xf0) << 4) | (source[1] & 0xf0));
     } else {
+        unsigned short red, green;
+
         level <<= 4;
         for (i = 0; i < count; i++, dest++) {
             component = *source++ + level;
             if (component > 255) component = 255;
-            *dest = ((byte)component & 0xf0) << 4;
+            red = ((unsigned short)(byte)component & 0xf0) << 4;
+            *dest = red;
             component = *source++ + level;
             if (component > 255) component = 255;
-            *dest |= (byte)component & 0xf0;
+            green = (unsigned short)(byte)component & 0xf0;
+            *dest |= green;
             component = *source++ + level;
             if (component > 255) component = 255;
             *dest |= component >> 4;

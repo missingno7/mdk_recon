@@ -254,3 +254,13 @@ must be recorded here with justification and review.
 `mve_player.h` into `mve_player.c`, which made the pin fail although every byte and the import order were equal.
 Like D34a/D34b, a header mismatch is now only reported: each TU's preprocessed text is pinned in recovery.json by
 promote, and the derived import order is still compared against research/idata1/order.json, which is the proof.
+
+## Round 3 integration note (2026-12-15)
+Seven astra xhigh lanes (research/round3/) added 20 STRICT functions: 1,090 -> 1,110 / 387,853 B.
+- r3a: the source now uses the catalog names `palette_444`/`palette_565` (confirmed by texture-upload witnesses
+  00475542/004753f8). Only the two matching `data_map` keys in recovery.json for src/d3d/palette.c were renamed;
+  their VAs are unchanged (research/round3/r3a/anchor-proposal.json).
+- r3bind: eight D40 identities (DirectInput mouse/keyboard state, window cursor fields, SDK GUIDs and the
+  DirectInputCreateA thunk), each with instruction sites in research/round3/r3bind/amend.json.
+- r3e `quit_window_` (window.c, 40 B) is held: it moves one intra-object PostQuitMessage site in the frozen D34
+  order (78 -> 77) while all .idata bytes stay equal. Publishing it needs a reviewed verifier change (D34d proposal).

@@ -9744,8 +9744,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "892af72cbc4a8011835c127f70328184780c49ffa2f8ffd8f0e185e9d49297f9",
-   "preprocessed_sha256": "290b45d4b5adf66e232498c0ecd7faee810e97c327b6426d327f577829e8e14c",
+   "source_sha256": "1505dded42642694874bbc0877b88c4bea883bbec1d97ee0b250e8919bd3fd6a",
+   "preprocessed_sha256": "45eeef379003011fccb89fb5b99f880267b50e9e69717aa8c6b5dbe8c0244fa0",
    "functions": {
     "pack_rgb565_": {
      "va": "004701d0",
@@ -9770,6 +9770,16 @@
     "convert_palette_rgb32_": {
      "va": "00470348",
      "size": 164,
+     "local": false
+    },
+    "palette_565_": {
+     "va": "004703ec",
+     "size": 232,
+     "local": false
+    },
+    "palette_444_": {
+     "va": "004705b8",
+     "size": 220,
      "local": false
     },
     "pack_rgb888_": {
@@ -9827,13 +9837,13 @@
     "set_palette_range_": "004709d8",
     "pack_rgb888_": "00470694",
     "read_palette_": "00470af8",
-    "convert_palette_rgb565_": "004703ec",
     "wait_palette_": "00470b30",
     "convert_palette_rgb32_": "00470348",
     "pack_rgb555_": "00470200",
     "write_palette_": "0047070c",
     "init_direct_draw_palette_": "00470230",
-    "convert_palette_rgb444_": "004705b8"
+    "palette_444_": "004705b8",
+    "palette_565_": "004703ec"
    }
   },
   "src/main/picture_frame.c": {
@@ -13572,8 +13582,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "702c245f983198c657383ac99a75032a342bcea6fa250ab2d19f2ef2ca69427e",
-   "preprocessed_sha256": "4e9b0a1289471170e1f2519b327e2b20c810ad281654abe65af982f88f531930",
+   "source_sha256": "8d5dd269f144f3b9d01ef1017357f41d1bdb4a0b6837d2d6dd6eea71f5a35587",
+   "preprocessed_sha256": "2f75b14d6ca4d4ed562efe7733dffe0cc10d75fe22d5870e108738a3734abe97",
    "functions": {
     "DISTANCE_": {
      "va": "00417450",
@@ -13644,6 +13654,11 @@
      "va": "00419cb0",
      "size": 80,
      "local": false
+    },
+    "activate_arena_": {
+     "va": "00419d00",
+     "size": 632,
+     "local": true
     },
     "clear_arenashow_": {
      "va": "00419f78",
@@ -13809,7 +13824,6 @@
    },
    "peers": {
     "finished_material_load_": "004194e4",
-    "activate_arena_": "00419d00",
     "traversal_load_": "0041b0c0"
    },
    "data_version": 1,
@@ -13825,6 +13839,9 @@
       "00419b0f",
       "00419b26",
       "00419b3d",
+      "00419f06",
+      "00419f23",
+      "00419f36",
       "0041a001",
       "0041a05a",
       "0041a06d",
@@ -13943,9 +13960,6 @@
       "00418f89",
       "00418fa2",
       "00418fbe",
-      "00419f04",
-      "00419f21",
-      "00419f34",
       "0041a359",
       "0041a536",
       "0041a5d4",

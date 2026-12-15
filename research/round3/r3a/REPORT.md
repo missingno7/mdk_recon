@@ -1,0 +1,58 @@
+# Round 3 a
+
+## Outcome
+
+There are three new full-extent matches totaling 1,084 bytes. None was published. The arena claim passes the standard batch with pending binding. The two palette claims pass the full TU together but need an anchor-name migration for the global gate. The combined result below is conditional on that migration. The other 32 functions remain UNRESOLVED. See `results.csv` for all 35 measurements, hypotheses, predictions, exclusions and exact receipt paths.
+
+| Oracle | Public | Bytes | Baseline to replay | Proof |
+|---|---|---:|---:|---|
+| 004705b8 | palette_444_ | 220 | 14 to 0 | STRICT in `palette.try.json` |
+| 004703ec | palette_565_ | 232 | 122 to 0 | STRICT in `palette.try.json` |
+| 00419d00 | activate_arena_ | 632 | 352 to 0 | RELOC_NORMALIZED in `traverse.try.json`, STRICT with pending-binding in the arena proposal |
+
+The starting point was 1,090 STRICT / 380,225 B. A concurrent movie update brought the shared ledger to 1,092 / 382,000 B. I rebuilt all 19 TU receipts against the newer state and compared every row with the earlier results. All rows were unchanged. The new base ledger starts `7fcd9012` and the symbol table starts `9a635d68`. These inputs are pinned in each manifest. The earlier palette failure and combined dry run on the original base are in `evidence/first-base/` for provenance only.
+
+## Integration choices
+
+Use one path at a time. Each manifest pins the entire source tree as it looks **after** applying the indicated patch or patches. Each includes the old claims for every named TU. Regenerate with `tools/pubmk.py` if any baseline input changes. Do not include the exploratory files under `near/`.
+
+1. For the directly replayable claim, apply `traverse.diff` alone. Use `arena/publish_manifest.json` and `arena/promote.json`. The unchanged ledger passed the batch with 1,093 STRICT / 382,632 B, including all 46 old traversal claims. The implied binding is a hypothesis pending review.
+2. For all three together, apply `traverse.diff` and `palette.diff`. The supervisor must review the two name changes in `rehearsal/anchor-proposal.json` and migrate only those keys in the palette TU's `data_map` as part of the same integration. The exact scratch ledger hash starts `462e3d7c`. `rehearsal/publish_manifest.json` and `rehearsal/promote.json` give 1,095 STRICT / 383,084 B, preserving all 10 prior palette claims and all 46 traversal claims. No addresses, function records, verifier, inventory or symbol file were changed for this test.
+3. `palette-blocked/` documents why applying `palette.diff` alone cannot currently be published. Its current-base `publish_manifest.json` reproduces the failure in `promote.failed.json`. The supervisor can reissue a palette-only manifest if the arena is integrated separately.
+
+The catalog already confirms `palette_444` and `palette_565` using texture upload witnesses `00475542` and `004753f8` respectively. The old `convert_palette_rgb444_` and `convert_palette_rgb565_` spellings collide with the reserved names in `symbols.record`. The old spelling trial failed on RGB565. With the canonical names, `promote.prepare` carries forward both old data-map keys. They no longer name publics in this object and `gate.verify` rejects the map at line 256. No source-only alias or extra public was introduced. The scratch rehearsal preserved every address and replaced exactly those two keys. The live ledger and config were left alone.
+
+### Reproduction
+
+The following are the manifest arguments used for the combined run. For arena only, keep just the traversal argument. For palette only, keep the first two. Run in a staged checkout with matching pinned inputs. The example uses the short scratch subdirectory that passed the global rebuild.
+
+```
+python -B tools/pubmk.py stage.json src/d3d/palette.c=palette_444_@004705b8 src/d3d/palette.c=palette_565_@004703ec src/main/traverse.c=activate_arena_@00419d00
+python -B tools/promote.py --batch stage.json --scratch build/r3a/w --json
+```
+
+Batch mode reads canonical source paths and takes a writer lock even in a dry run. I used isolated scratch copies of the project inputs with the original assets accessible for reading. Saved manifests are renamed from the CLI input file. No publish flag was used. The final arena-only scratch root was the absolute lane path ending in `build/r3a/j`, the combined run ended in `build/r3a/w`. Earlier attempts exposed Q11 path sensitivity in unrelated `tr_alcmd.c`. With `build/r3a` the measured `tcmd_alien_` extent was 103,864 against 103,868 expected, yielding changed data sites. The child path `build/r3a/w` reproduced 103,868 twice. See `evidence/scratch-path.txt`. The first global audit in the mirrors lacked the pinned D34 input. The missing-input logs are retained in `evidence/`. Both final runs used the pinned file and passed the global audit.
+
+## Evidence and reconstruction decisions
+
+**RGB444.** The Round 2a width changes reduced the initial distance to six stack displacements. In the bright loop I named the packed red and green contributions as unsigned shorts, keeping saturation and the sequence of three writes intact. WCC uses AX for both short contributions. The trace replays 34 of 34 color choices and 85 of 85 scheduler decisions. The loop stays close to the other packers. The local names and exact spelling are D25a reconstruction choices.
+
+**RGB565.** The starting trace assigns the shared level to EDX at decision 4 and the counter to EBX at decision 6. Giving the bright loop its own counter shortened the conflict and left six differing bytes. Staging each input channel separately from its adjusted component, using explicit short packing, and expressing green before red in the unadjusted OR produced the matching homes. The final trace gives j EDX and level EBX, with 38 of 38 color choices and 89 of 89 scheduler decisions replayed. Reversing the channel and j declarations failed. These are ordinary source choices among plausible spellings. D33 evidence does not establish this exact declaration order.
+
+**Arena.** Reversing the operands of the unequal-pointer comparison and writing the palette byte count as count times three restored the full 632-byte extent without altering the guard order. The only unresolved field before implication is the direct call at `00419dc0`, rel32 field `00419dc1`, addend zero. The executable sends EAX = 64, EDX = [00573b90] and EBX = [EBX + 40h] to `004709d8`. The separate PC call in `finished_material_load_` at `00419582`, field `00419583`, reaches the same inventory start with the same argument sequence. The callee indexes 4-byte colors and 2-byte packed entries, consumes RGB triples, then updates count and start at `00581820` and `00581824`. This supports the proposed identity `set_palette_range_`. The prior name is a reconstructed label. The second caller is independent PC evidence, not a second STRICT claim. See `evidence/arena-pc.json` for both displacements and disassembly, and `evidence/arena-staged.json` for the staged hypothesis. The manifest's normal `imply` step resolves the field for verification. A separate supervisor review is needed to confirm the identity. The callee's own code still differs.
+
+## Remaining work
+
+- RGB555 improved from 190 to 11 at the correct 228-byte extent. The oracle executes `shl ebx,2` at `004704fd` before `and dl,0xf8` and `and edx,0xff`. The candidate schedules it at `00470506` after those masks. The selected trace replays all 87 scheduler choices. More register rotations alone are unlikely to resolve this. `evidence/instruction-order.json` also shows why the event-loop call and constant pairings from semdiff deserve block-level inspection. The compared 5 and 7 and both call targets occur in sequence despite the mismatched pairing.
+- The parser still uses CL where the oracle uses BH. The prior line-cursor patch still leaves two bytes in `draw_diagnostic_lines`. The historical exact `GiveDampPickup` trial depended on a redundant item copy and was excluded under D41. Equivalent lookup and quantity spellings did not recover its spill tie. The Q1 byte at `00402945` was left to the reviewed oracle process. No C simulation of that patch was attempted.
+- I rejected an unsupported precision change and an artificial single-axis shadowing variant even where they reduced the score. Longer functions often showed better raw distances at the wrong extent. I left these as experiments. No new boundary or hand-assembly conclusion is justified.
+- For open relocations see `evidence/binding-sites.csv` for 113 unbound fields and `evidence/object-fields.csv` for six CONST and two plane_parts references in `airstrike_anim` that also require object data proof. Values at displaced DIFF sites are observations only. Verify instruction alignment, independent PC uses, storage and addends before binding. Repeated constants need independent valid claim sites and the linked data needs whole-segment proof.
+
+## Reading the evidence
+
+- The lane includes 15 of Round 2a's 16 unresolved targets. The other one is in `mve_player.c` outside the assignment. With rg unavailable I scanned research, candidates and docs by address using Python. `evidence/history-index.txt` lists the hits. PC evidence was primary. The evidence1 matrix supplied TU and cross-platform label context where available. Prior improved seeds were remeasured before the next search.
+- `receipts/baseline/` contains the fresh full builds of all 11 TUs. `receipts/near/` holds six separate exploratory builds. The four `near/*.diff` files apply individually to the current source. For the two TUs with a promotion patch, the corresponding near receipts instead use all `near/<va>.c.txt` bodies for that TU together on the original source, with the original signatures. Replace the braced bodies only, ignoring the final file newline. Neither promotion patch includes these experiments.
+- Each build used `tools/try.py` with the TU and open placements, followed by `tools/semdiff.py` diagnostics via its Python API. `results.csv` uses the permuter's `bytes_off` measure, unequal positions plus the length gap on the diagnostic extent after `parked.masked`. Raw fallbacks and leading tables can affect the count. The metric cannot certify a binding. Only the full comparison and staged gate determine the classes. The CSV records pre-implication status separately.
+- `evidence/semdiff.json` contains register-blind diagnostics. Structural mismatches can mispair neighboring fields, calls and constants. I treated those as open where correspondence was unclear. `evidence/trace/` contains the WCC allocator traces for 34 targets, including the Round 2a seeds at 0042b468, 004705b8, 00404690 and 004398f0, plus selected replays. `evidence/asmshapes.json` records structural probes, including a retest after correcting a local name collision. A shape flag alone gives no binding proof.
+- `evidence/search.csv` summarizes 77 bounded v4 runs across 34 targets with 13,559 logged trial records and 12,226 scored. The Q1 entry was inspected directly. I used single-worker model searches and supplied guided expression and declaration alternatives to the v4 search in memory, with at most three concurrent workers. The prior-list filter was bypassed in the scratch search driver for guided retests. No repository tool or gate was edited.
+- `evidence/peers.json` checks 132 prior claims across all 11 TUs. `evidence/patch-check.json` records the hashes from applying the six patches, reproducing the 19 source hashes and checking all 196 source pins per current manifest. `evidence/validation.json` summarizes the final global receipts and protected claim counts.
