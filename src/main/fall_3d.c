@@ -1384,14 +1384,21 @@ alien_data *FALL3D_HandleRadar(alien_data *me)
 
 #include "fall_radar.h"
 
-extern const RadarMesh radarLUT; /* Initialized template in the oracle's CODE prefix. */
-
 extern void *MemAllocLevelMsg(unsigned long, char *, char *, unsigned short);
-/* UNRESOLVED: unowned radar template in CODE */
 void FALL3D_SetupRadarModel(void)
 {
     Triangle *t;
-    RadarMesh mesh = radarLUT;
+    /* Three vertices and the ring of each triangle. */
+    RadarFace faces[46] = {
+        {0, 2, 1, 0}, {0, 3, 2, 0}, {0, 4, 3, 0}, {0, 5, 4, 0}, {0, 6, 5, 0}, {0, 1, 6, 0}, {1, 8, 7, 1},
+        {1, 2, 8, 1}, {2, 9, 8, 1}, {2, 3, 9, 1}, {3, 10, 9, 1}, {3, 4, 10, 1}, {4, 11, 10, 1}, {4, 5, 11, 1},
+        {5, 12, 11, 1}, {5, 6, 12, 1}, {6, 7, 12, 1}, {6, 1, 7, 1}, {7, 14, 13, 2}, {7, 8, 14, 2},
+        {8, 15, 14, 2}, {8, 9, 15, 2}, {9, 16, 15, 2}, {9, 10, 16, 2}, {10, 17, 16, 2}, {10, 11, 17, 2},
+        {11, 18, 17, 2}, {11, 12, 18, 2}, {12, 13, 18, 2}, {12, 7, 13, 2}, {13, 20, 19, 3}, {13, 14, 20, 3},
+        {14, 21, 20, 3}, {14, 15, 21, 3}, {15, 22, 21, 3}, {15, 16, 22, 3}, {16, 23, 22, 3}, {16, 17, 23, 3},
+        {17, 24, 23, 3}, {17, 18, 24, 3}, {18, 19, 24, 3}, {18, 13, 19, 3}, {24, 19, 21, 4}, {21, 22, 24, 4},
+        {23, 24, 22, 4}, {19, 20, 21, 4}
+    };
     const byte *r;
     int i;
 
@@ -1399,7 +1406,6 @@ void FALL3D_SetupRadarModel(void)
     strcpy(fall_radar_model.ename, "RADAR");
     fall_radar_model.numobjs = 1;
     /* Preserve the source line carried by the allocation diagnostic. */
-
 
 
 
@@ -2168,7 +2174,7 @@ void FALL3D_SetupRadarModel(void)
     fall_radar_model.objlist->verts = (Point3D *)(fall_radar_model.objlist + 1);
     fall_radar_model.objlist->tris = (Triangle *)(fall_radar_model.objlist->verts + 25);
     t = fall_radar_model.objlist->tris;
-    r = (const byte *)mesh.faces;
+    r = &faces[0].v1;
     for (i = 0; i < 46; ++i, ++t) {
         t->t1 = *r++;
         t->t2 = *r++;

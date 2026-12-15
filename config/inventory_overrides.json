@@ -33,6 +33,39 @@
   ]
  },
  {
+  "decision": "D44",
+  "evidence": "Initialiser copied whole by one reader. See docs/decisions.md D44.",
+  "old": [
+   {
+    "va": "0040febc",
+    "end": "0040fec1",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   },
+   {
+    "va": "0040fec1",
+    "end": "0040ff78",
+    "kind": "unknown",
+    "evidence": "no supported entry"
+   }
+  ],
+  "replacement": [
+   {
+    "va": "0040febc",
+    "end": "0040fec0",
+    "kind": "padding",
+    "evidence": "zero fill after RET at 0040febb"
+   },
+   {
+    "va": "0040fec0",
+    "end": "0040ff78",
+    "kind": "data-in-code",
+    "object_prefix": true,
+    "evidence": "HIGHLOW 00412fb3 loads 0040fec0, ECX = 46 at 00412fa2, REP MOVSD at 00412fbe"
+   }
+  ]
+ },
+ {
   "decision": "D29",
   "evidence": "Two three-dword copies in tr_damp. See docs/decisions.md D29.",
   "old": [
@@ -62,6 +95,93 @@
     "kind": "data-in-code",
     "object_prefix": true,
     "evidence": "HIGHLOW 004668bf and 00469d99 load 004645b0 and 004645bc for three MOVSD each"
+   }
+  ]
+ },
+ {
+  "decision": "D44",
+  "evidence": "Initialiser copied whole by one reader. See docs/decisions.md D44.",
+  "old": [
+   {
+    "va": "0047448c",
+    "end": "00474494",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   }
+  ],
+  "replacement": [
+   {
+    "va": "0047448c",
+    "end": "00474490",
+    "kind": "padding",
+    "evidence": "zero fill after RET at 0047448b"
+   },
+   {
+    "va": "00474490",
+    "end": "00474494",
+    "kind": "data-in-code",
+    "object_prefix": true,
+    "evidence": "HIGHLOW 00475323 loads the dword at 00474490, stored to the frame at 00475327"
+   }
+  ]
+ },
+ {
+  "decision": "D44",
+  "evidence": "Initialiser copied whole by one reader. See docs/decisions.md D44.",
+  "old": [
+   {
+    "va": "00475858",
+    "end": "00475868",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   }
+  ],
+  "replacement": [
+   {
+    "va": "00475858",
+    "end": "00475860",
+    "kind": "padding",
+    "evidence": "zero fill before aligned data"
+   },
+   {
+    "va": "00475860",
+    "end": "00475868",
+    "kind": "data-in-code",
+    "object_prefix": true,
+    "evidence": "HIGHLOW 00475b63 loads 00475860 for two MOVSD at 00475b72"
+   }
+  ]
+ },
+ {
+  "decision": "D44",
+  "evidence": "Initialiser copied whole by one reader. See docs/decisions.md D44.",
+  "old": [
+   {
+    "va": "00475fc1",
+    "end": "00475fda",
+    "kind": "padding",
+    "evidence": "unowned filler"
+   },
+   {
+    "va": "00475fda",
+    "end": "00475fe8",
+    "kind": "unknown",
+    "evidence": "no supported entry"
+   }
+  ],
+  "replacement": [
+   {
+    "va": "00475fc1",
+    "end": "00475fd0",
+    "kind": "padding",
+    "evidence": "zero fill before aligned data"
+   },
+   {
+    "va": "00475fd0",
+    "end": "00475fe8",
+    "kind": "data-in-code",
+    "object_prefix": true,
+    "evidence": "HIGHLOW 00476b0e and 00476b19 load 00475fd0 and 00475fdc for three MOVSD each"
    }
   ]
  }

@@ -11,6 +11,7 @@ import pe
 from common import BUILD, CONFIG, INFRA, dump_json, load_json, scratch, sha256_bytes
 
 SNAPSHOT = CONFIG / "functions.json"
+HELD_REVIEWS = CONFIG / "held_reviews.json"
 EXPORT = BUILD / "ghidra/export.csv"
 PROPOSED = INFRA / "functions_proposed.json"
 
@@ -138,6 +139,23 @@ def apply_overrides(spans, overrides):
         cursor = start + len(old)
     result.extend(spans[cursor:])
     return result
+
+
+def apply_held_reviews(funcs, review):
+    """D46: boundary evidence from a public counterpart for uncalled library entries.
+
+    Only third-party entries that are still held. Extents, eligibility and kind never change.
+    """
+    if review["decision"] != "D46" or not review["evidence"] or not review["source"]:
+        raise ValueError("incomplete held review")
+    for va, row in review["entries"].items():
+        f = funcs.get(int(va, 16))
+        if (not f or f["va"] != va or f["end"] != row["end"] or f["kind"] != "function" or f["eligible"]
+                or f.get("provenance") != "third-party-mve" or f.get("range_conflicts") or f.get("held_evidence")
+                or f["callers"] or f["ptr_refs"]
+                or f["end_evidence"].split("+")[0] != "ret" or not row["public"] or not row["evidence"]):
+            raise ValueError(f"stale held review at {va}")
+        f["held_evidence"] = f"D46 public counterpart {row['public']}"
 
 
 def apply_asm_reviews(funcs, spans, reviews):
@@ -550,6 +568,7 @@ def inventory(img, path=SNAPSHOT):
                         (va==end or img.read_va(end,va-end).hex() in ("90","8bc0","8d4000"))):
                     f["held_evidence"] = previous["va"]+" terminal + alignment"
         previous = f
+    apply_held_reviews(funcs, load_json(HELD_REVIEWS))
     for s in data["spans"]:
         if s["kind"]=="data-in-code" and "owner" in s:
             a,b = int(s["va"],16),int(s["end"],16)

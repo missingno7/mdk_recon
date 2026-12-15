@@ -1,0 +1,57 @@
+{
+ "decision": "D46",
+ "evidence": "research/mve_public/REPORT.md",
+ "source": "github.com/NBlood/Redneck-Rampage-RE mve/mvelib32.c, read 2026-12-15",
+ "entries": {
+  "00485e80": {
+   "end": "00485e95",
+   "public": "MVE_gfxReset",
+   "evidence": "resets the display mode state, two constant stores"
+  },
+  "00485eb0": {
+   "end": "00485eba",
+   "public": "MVE_rmCallbacks",
+   "evidence": "stores the control callback that RunMovie calls"
+  },
+  "00485ec0": {
+   "end": "00485eca",
+   "public": "MVE_rmFastMode",
+   "evidence": "stores the single option argument"
+  },
+  "00485ed0": {
+   "end": "00485eed",
+   "public": "MVE_rmHScale",
+   "evidence": "stores 3 for argument 3, otherwise 4"
+  },
+  "00485ef0": {
+   "end": "00485f09",
+   "public": "MVE_rmFrameCounts",
+   "evidence": "copies two counters through two pointer arguments"
+  },
+  "00487520": {
+   "end": "00487581",
+   "public": "MVE_RunMovie",
+   "evidence": "prepare, step, control and hold loops, then the end call; -1 becomes 0"
+  },
+  "00487590": {
+   "end": "004875e4",
+   "public": "MVE_RunMovieContinue",
+   "evidence": "the same loops without the end call; -1 becomes 0"
+  },
+  "00487670": {
+   "end": "00487717",
+   "public": "MVE_strerror",
+   "evidence": "table of message pointers on the stack, clamped above at 2"
+  },
+  "00487720": {
+   "end": "004877ef",
+   "public": "MVE_frOpen",
+   "evidence": "allocates and clears a context, saves and loads state, reads the first record"
+  },
+  "00487970": {
+   "end": "00487bd2",
+   "public": "MVE_frGet",
+   "evidence": "opcode switch with cases 0, 1, 5, 7, 15 and 17, returns the frame and size"
+  }
+ }
+}

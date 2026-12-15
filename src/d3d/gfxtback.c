@@ -14,7 +14,7 @@ extern int sky_left, sky_top, sky_pitch_pixels;
 
 extern RenderSurface *backdrop_surfaces[3];
 extern SurfaceDesc backdrop_desc[3];
-/* UNRESOLVED: same-size */
+
 void backdrop_setup(void)
 {
     unsigned short colors[256];
@@ -36,6 +36,7 @@ void backdrop_setup(void)
     width = g_sky_wrap_width;
     while (width) {
         unsigned x, y;
+        int height;
         memset(&backdrop_desc[i], 0, sizeof(backdrop_desc[i]));
         backdrop_desc[i].size = sizeof(backdrop_desc[i]);
         backdrop_desc[i].flags = 7;
@@ -45,7 +46,8 @@ void backdrop_setup(void)
             backdrop_desc[i].width = width;
         width -= backdrop_desc[i].width;
         backdrop_desc[i].caps = 0x800;
-        backdrop_desc[i].height = g_sky_height;
+        height = g_sky_height;
+        backdrop_desc[i].height = height;
         result = direct_draw->methods->CreateSurface(direct_draw, &backdrop_desc[i],
             &backdrop_surfaces[i], NULL);
         if (result) {
@@ -70,7 +72,7 @@ void backdrop_setup(void)
     return;
 
 failed:
-    debug_error(ddraw_error(result));
+    debug_error(d3d_error_string(result));
 }
 
 void backdrop_release(void)
@@ -189,7 +191,7 @@ void sky_draw(POINT *origin, const POINT *size)
                 &source, 0x01000000, NULL);
             if (result) {
                 debug_error("Error blitting backdrop");
-                debug_error(ddraw_error(result));
+                debug_error(d3d_error_string(result));
                 return;
             }
             dest.left = dest.right;

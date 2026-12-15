@@ -48159,15 +48159,16 @@
   },
   {
    "va": "0040febc",
-   "end": "0040fec1",
+   "end": "0040fec0",
    "kind": "padding",
-   "evidence": "unowned filler"
+   "evidence": "zero fill after RET at 0040febb"
   },
   {
-   "va": "0040fec1",
+   "va": "0040fec0",
    "end": "0040ff78",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "data-in-code",
+   "object_prefix": true,
+   "evidence": "HIGHLOW 00412fb3 loads 0040fec0, ECX = 46 at 00412fa2, REP MOVSD at 00412fbe"
   },
   {
    "va": "0040ff78",
@@ -63740,9 +63741,16 @@
   },
   {
    "va": "0047448c",
-   "end": "00474494",
+   "end": "00474490",
    "kind": "padding",
-   "evidence": "unowned filler"
+   "evidence": "zero fill after RET at 0047448b"
+  },
+  {
+   "va": "00474490",
+   "end": "00474494",
+   "kind": "data-in-code",
+   "object_prefix": true,
+   "evidence": "HIGHLOW 00475323 loads the dword at 00474490, stored to the frame at 00475327"
   },
   {
    "va": "00474494",
@@ -64322,9 +64330,16 @@
   },
   {
    "va": "00475858",
-   "end": "00475868",
+   "end": "00475860",
    "kind": "padding",
-   "evidence": "unowned filler"
+   "evidence": "zero fill before aligned data"
+  },
+  {
+   "va": "00475860",
+   "end": "00475868",
+   "kind": "data-in-code",
+   "object_prefix": true,
+   "evidence": "HIGHLOW 00475b63 loads 00475860 for two MOVSD at 00475b72"
   },
   {
    "va": "00475868",
@@ -64401,15 +64416,16 @@
   },
   {
    "va": "00475fc1",
-   "end": "00475fda",
+   "end": "00475fd0",
    "kind": "padding",
-   "evidence": "unowned filler"
+   "evidence": "zero fill before aligned data"
   },
   {
-   "va": "00475fda",
+   "va": "00475fd0",
    "end": "00475fe8",
-   "kind": "unknown",
-   "evidence": "no supported entry"
+   "kind": "data-in-code",
+   "object_prefix": true,
+   "evidence": "HIGHLOW 00476b0e and 00476b19 load 00475fd0 and 00475fdc for three MOVSD each"
   },
   {
    "va": "00475fe8",

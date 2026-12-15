@@ -780,21 +780,24 @@ typedef struct {
 #pragma pack()
 
 void sound_load_set(int, byte *, SoundEntry *, ssam **);
-/* UNRESOLVED: shape */
 void finished_material_load(void)
 {
     arena_struct *arena = g_current_arena;
     OverlayDirectory *overlay;
     alien_data *alien;
-    arena_struct *other;
+    int offset;
+    byte *world;
 
     if (!arena)
         return;
 
     if (!arena->verts) {
         overlay = (OverlayDirectory *)mto_arena_buffer();
-        arena->palette = (byte *)overlay + overlay->palette_offset;
-        arena_parse_world((byte *)overlay + overlay->world_offset,
+        offset = overlay->palette_offset;
+        arena->palette = (byte *)overlay + offset;
+        offset = overlay->world_offset;
+        world = (byte *)overlay + offset;
+        arena_parse_world(world,
                           &arena->nnodes, &arena->ntris, &arena->nverts,
                           &arena->nmats, &arena->matnames, &arena->nodes,
                           &arena->tris, &arena->verts, &arena->pvs);
@@ -802,12 +805,10 @@ void finished_material_load(void)
         calc_arena_bbox(arena);
     }
 
-    other = damp_arena;
-    if (other)
-        fix_mat_lookup(other->nmats, other->matnames, &other->matlkup);
-    other = damp_arenashow;
-    if (other)
-        fix_mat_lookup(other->nmats, other->matnames, &other->matlkup);
+    if (damp_arena)
+        fix_mat_lookup(damp_arena->nmats, damp_arena->matnames, &damp_arena->matlkup);
+    if (damp_arenashow)
+        fix_mat_lookup(damp_arenashow->nmats, damp_arenashow->matnames, &damp_arenashow->matlkup);
 
     if (arena->palette) {
         memcpy(palette_subset, arena->palette, 3 * g_arena_palette_count);
@@ -863,7 +864,6 @@ void force_material_load(void)
     do {
         if (enemy->overlaid && enemy->objlist) {
 /* Original line gap retained for the allocator diagnostic. */
-
 
 
 

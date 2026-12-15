@@ -5,7 +5,6 @@
 
 #pragma pack(1)
 typedef struct { byte v1, v2, v3, band; } RadarFace;
-typedef struct { RadarFace faces[46]; } RadarMesh;
 #pragma pack()
 
 #endif

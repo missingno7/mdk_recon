@@ -12,7 +12,7 @@ int explosion_count = 0;
 extern DWORD texture_formats;
 extern int renderer_options;
 extern int sky_texture_offset, sky_texture_shifted;
-extern int texture_frame;
+extern int scene_count;
 extern void *d3d_device;
 extern RenderDDraw *direct_draw2;
 extern const RenderGuid iid_d3d_texture;
@@ -385,15 +385,17 @@ void upload_565(void *, int, TextureSlot *);
 void upload_555(void *, int, TextureSlot *);
 void upload_argb1555(void *, int, TextureSlot *, int);
 void upload_argb4444(void *, int, TextureSlot *, int);
-/* UNRESOLVED: shape */ int load_texture_surface(TextureSlot *slot)
+int load_texture_surface(TextureSlot *slot)
 {
+    unsigned short key;
     RenderSurface *staging = NULL;
     DWORD previous_memory;
     RenderTexture *staging_texture = NULL;
     SurfaceDesc locked;
-    long result;
-    int retries;
     DWORD color_key[2];
+    int retries;
+    long result;
+    void **texture;
     byte entries[256][4];
 
     setup_texture_desc(slot);
@@ -437,7 +439,7 @@ void upload_argb4444(void *, int, TextureSlot *, int);
         if (result)
             goto retry;
         if (texture_formats & 1) {
-            palette_rgbx32(entries, 0, 256, texture_palette);
+            convert_palette_rgb32(entries, 0, 256, texture_palette);
             result = direct_draw->methods->CreatePalette(direct_draw, 0x44,
                 entries, &slot->surface_palette, NULL);
             if (result)
@@ -450,8 +452,8 @@ void upload_argb4444(void *, int, TextureSlot *, int);
             if (texture_formats & 1) {
                 color_key[0] = color_key[1] = 0;
             } else {
-                unsigned short key;
-                unsigned long black = 0;
+                PaletteColor black = { 0, 0, 0, 0 };
+
                 if (texture_formats & 2)
                     palette_565(&key, 0, 1, (const byte *)&black);
                 else
@@ -460,8 +462,8 @@ void upload_argb4444(void *, int, TextureSlot *, int);
             }
             slot->surface->methods->SetColorKey(slot->surface, 8, color_key);
         }
-        result = slot->surface->methods->QueryInterface(slot->surface,
-            &iid_d3d_texture, (void **)&slot->interface);
+        texture = (void **)&slot->interface;
+        result = slot->surface->methods->QueryInterface(slot->surface, &iid_d3d_texture, texture);
         if (result)
             goto retry;
         result = slot->interface->methods->Load(slot->interface, staging_texture);
@@ -484,7 +486,7 @@ retry:
         slot->interface = NULL;
         slot->surface = NULL;
         if (++retries > 8 || texture_resident.next == &texture_resident ||
-            texture_frame == texture_resident.next->loaded_frame)
+            texture_resident.next->loaded_frame == scene_count)
             goto failed;
         evict_texture(texture_resident.next);
     }
@@ -497,7 +499,7 @@ retry:
     slot->next = &texture_resident;
     texture_resident.prev = slot;
     slot->prev->next = slot;
-    slot->loaded_frame = texture_frame;
+    slot->loaded_frame = scene_count;
     return 1;
 
 failed:

@@ -4879,16 +4879,16 @@
   "FALL3D_SetupRadarModel": {
    "va": "00412f94",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x412fc0 call 0x4793c0 memset, 0x41300d call 0x424efc MemAllocLevelMsg, 0x41301e call 0x4793c0 memset. mac/pc_names high Mac +00069fb4 | fall_3d PC 27/32 Mac 23/28 | bytes PC/Mac 280/360 | calls 1/1 | PS1 high FALL_3D.CPP 3161-3226 | same DB name | strings ['Object', 'RADAR'] | called by FALL3D_Init | same spacing to FALL3D_HandleRadar, FALL3D_CreateRadar / crosswalk/names high shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/fall_3d.c FALL3D_SetupRadarModel_ full extent 280",
+   "provenance": "promote / src/main/fall_3d.c",
    "aliases": [],
    "tu": "src/main/fall_3d.c",
    "previous": {
     "va": "00412f94",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00412f94 FALL3D_SetupRadarModel high | research/crosswalk/names.csv#00412f94 FALL3D_SetupRadarModel high | reviewed same-object placement, src/main/fall_3d.c FALL3D_Init_ at 004103c9",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x412fc0 call 0x4793c0 memset, 0x41300d call 0x424efc MemAllocLevelMsg, 0x41301e call 0x4793c0 memset. mac/pc_names high Mac +00069fb4 | fall_3d PC 27/32 Mac 23/28 | bytes PC/Mac 280/360 | calls 1/1 | PS1 high FALL_3D.CPP 3161-3226 | same DB name | strings ['Object', 'RADAR'] | called by FALL3D_Init | same spacing to FALL3D_HandleRadar, FALL3D_CreateRadar / crosswalk/names high shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/fall_3d.c",
@@ -4896,24 +4896,40 @@
      "va": "00412f94",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Init_ at 004103c9",
-     "provenance": "promote / src/main/fall_3d.c",
+     "evidence": "research/mac/pc_names.csv#00412f94 FALL3D_SetupRadarModel high | research/crosswalk/names.csv#00412f94 FALL3D_SetupRadarModel high | reviewed same-object placement, src/main/fall_3d.c FALL3D_Init_ at 004103c9",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/fall_3d.c",
      "previous": {
       "va": "00412f94",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM FALL3D_SetupRadarModel via research/crosswalk/ | shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/fall_3d.c FALL3D_Init_ at 004103c9",
+      "provenance": "promote / src/main/fall_3d.c",
+      "aliases": [],
+      "tu": "src/main/fall_3d.c",
+      "previous": {
+       "va": "00412f94",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM FALL3D_SetupRadarModel via research/crosswalk/ | shared 'Object', 'RADAR' | PC lines 2169 | called by FALL3D_Init | in FALL3D_Init between alloc_enemy and HUD_ReadBitmaps at PS 800e7384 / PC 004103c8 | shared immediates 0x19, 0x2e",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "FALL3D_Init_",
+       "site": 4260809,
+       "target": 4272020,
+       "same_object": true
+      }
      },
      "witness": {
       "public": "FALL3D_Init_",
       "site": 4260809,
       "target": 4272020,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "FALL3D_Init_",
@@ -4922,12 +4938,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "FALL3D_Init_",
-    "site": 4260809,
-    "target": 4272020,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -14551,29 +14561,38 @@
    "aliases": [],
    "kind": "func",
    "va": "00475868",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/d3d/gfxtback.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Background surface failure text and 555/565 conversions in display refresh and traversal paths. / PC body 0047589d call 0x4703ec palette_565, 004758af call 0x4793c0 memset, 00475939 call 0x4793c0 memset, 00475aae call 0x4704d4 palette_555 / PC use beyond seed traversal_init 0041bc4a call 0x475868 backdrop_setup",
-   "witness": {
-    "public": "refresh_display_",
-    "site": 4676418,
-    "target": 4675688,
-    "same_object": true
-   },
+   "provenance": "promote / src/d3d/gfxtback.c",
+   "evidence": "src/d3d/gfxtback.c backdrop_setup_ full extent 640",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00475868",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/d3d/gfxtback.c",
-    "provenance": "promote / src/d3d/gfxtback.c",
-    "evidence": "reviewed same-object placement, src/d3d/gfxtback.c refresh_display_ at 00475b42",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Background surface failure text and 555/565 conversions in display refresh and traversal paths. / PC body 0047589d call 0x4703ec palette_565, 004758af call 0x4793c0 memset, 00475939 call 0x4793c0 memset, 00475aae call 0x4704d4 palette_555 / PC use beyond seed traversal_init 0041bc4a call 0x475868 backdrop_setup",
     "witness": {
      "public": "refresh_display_",
      "site": 4676418,
      "target": 4675688,
      "same_object": true
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00475868",
+     "status": "hypothesis",
+     "tu": "src/d3d/gfxtback.c",
+     "provenance": "promote / src/d3d/gfxtback.c",
+     "evidence": "reviewed same-object placement, src/d3d/gfxtback.c refresh_display_ at 00475b42",
+     "witness": {
+      "public": "refresh_display_",
+      "site": 4676418,
+      "target": 4675688,
+      "same_object": true
+     }
     }
    }
   },
@@ -21822,8 +21841,8 @@
    "va": "004014c8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004014c8 draw_anim high | src/main/sprite_draw.c rle_draw_hotspot_ full extent 80",
-   "provenance": "original",
+   "evidence": "src/main/sprite_draw.c draw_anim_ full extent 80",
+   "provenance": "promote / src/main/sprite_draw.c",
    "aliases": [
     "rle_draw_hotspot"
    ],
@@ -22185,8 +22204,8 @@
    "va": "00401464",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00401464 draw_damp_anim high | src/main/sprite_draw.c damp_sprite_draw_ full extent 100",
-   "provenance": "original",
+   "evidence": "src/main/sprite_draw.c draw_damp_anim_ full extent 100",
+   "provenance": "promote / src/main/sprite_draw.c",
    "aliases": [
     "damp_sprite_draw"
    ],
@@ -24700,9 +24719,9 @@
   "finished_material_load": {
    "va": "004194e4",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x41951e call 0x42325c fix_mat_lookup, 0x419536 call 0x42325c fix_mat_lookup, 0x419582 call 0x4709d8 set_palette_range, 0x419591 call 0x407fa0 COL_GeneratePaletteTree, 0x4195ae call 0x4081a4 COL_GenerateTransparencyLUT. mac/pc_names high Mac +000034e4 | traverse PC 13/59 Mac 13/54 | bytes PC/Mac 552/592 | calls 15/16 | called by force_material_load, continue_skicorr_load, continue_corr_load, activate_arena, force_load_arena | calls calc_arena_bbox, CreateBonesEffectLuts, resume_alien, load_bsp_mem, get_overlay_data | same spacing to calc_arena_bbox, force_material_load",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/traverse.c finished_material_load_ full extent 552",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_activate"
    ],
@@ -24710,8 +24729,8 @@
    "previous": {
     "va": "004194e4",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#004194e4 finished_material_load high | reviewed same-object placement, src/main/traverse.c arena_switch_ at 00419811",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x41951e call 0x42325c fix_mat_lookup, 0x419536 call 0x42325c fix_mat_lookup, 0x419582 call 0x4709d8 set_palette_range, 0x419591 call 0x407fa0 COL_GeneratePaletteTree, 0x4195ae call 0x4081a4 COL_GenerateTransparencyLUT. mac/pc_names high Mac +000034e4 | traverse PC 13/59 Mac 13/54 | bytes PC/Mac 552/592 | calls 15/16 | called by force_material_load, continue_skicorr_load, continue_corr_load, activate_arena, force_load_arena | calls calc_arena_bbox, CreateBonesEffectLuts, resume_alien, load_bsp_mem, get_overlay_data | same spacing to calc_arena_bbox, force_material_load",
     "provenance": "original",
     "aliases": [
      "arena_activate"
@@ -24721,24 +24740,42 @@
      "va": "004194e4",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/traverse.c arena_switch_ at 00419811",
-     "provenance": "promote / src/main/traverse.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#004194e4 finished_material_load high | reviewed same-object placement, src/main/traverse.c arena_switch_ at 00419811",
+     "provenance": "original",
+     "aliases": [
+      "arena_activate"
+     ],
      "tu": "src/main/traverse.c",
      "previous": {
       "va": "004194e4",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:48)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/traverse.c arena_switch_ at 00419811",
+      "provenance": "promote / src/main/traverse.c",
+      "aliases": [],
+      "tu": "src/main/traverse.c",
+      "previous": {
+       "va": "004194e4",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:48)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "arena_switch_",
+       "site": 4298769,
+       "target": 4297956,
+       "same_object": true
+      }
      },
      "witness": {
-      "public": "arena_switch_",
+      "public": "force_material_load_",
       "site": 4298769,
       "target": 4297956,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "force_material_load_",
@@ -24747,12 +24784,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "force_material_load_",
-    "site": 4298769,
-    "target": 4297956,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -32141,27 +32172,36 @@
    "aliases": [],
    "kind": "func",
    "va": "00474e80",
-   "status": "confirmed",
-   "tu": "src/main/sprite_draw.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Surface creation diagnostic, texture descriptor setup, format-specific uploads and eviction. / PC body 00474e98 call 0x474c9c setup_texture_desc, 00474ed2 call 0x4793c0 memset, 00474f07 call 0x47319c d3d_error_string, 00474f0c call 0x40a2d0 debug_error / PC use beyond seed d3d_set_material 004712dc call 0x474e80 load_texture_surface",
-   "witness": {
-    "public": "damp_sprite_draw_d3d_",
-    "site": 4200487,
-    "target": 4673152
-   },
+   "status": "matched",
+   "tu": "src/d3d/texture.c",
+   "provenance": "promote / src/d3d/texture.c",
+   "evidence": "src/d3d/texture.c load_texture_surface_ full extent 1284",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00474e80",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/sprite_draw.c",
-    "provenance": "promote / src/main/sprite_draw.c",
-    "evidence": "src/main/sprite_draw.c damp_sprite_draw_d3d_ field 00401827, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Surface creation diagnostic, texture descriptor setup, format-specific uploads and eviction. / PC body 00474e98 call 0x474c9c setup_texture_desc, 00474ed2 call 0x4793c0 memset, 00474f07 call 0x47319c d3d_error_string, 00474f0c call 0x40a2d0 debug_error / PC use beyond seed d3d_set_material 004712dc call 0x474e80 load_texture_surface",
     "witness": {
      "public": "damp_sprite_draw_d3d_",
      "site": 4200487,
      "target": 4673152
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00474e80",
+     "status": "hypothesis",
+     "tu": "src/main/sprite_draw.c",
+     "provenance": "promote / src/main/sprite_draw.c",
+     "evidence": "src/main/sprite_draw.c damp_sprite_draw_d3d_ field 00401827, addend 00000000",
+     "witness": {
+      "public": "damp_sprite_draw_d3d_",
+      "site": 4200487,
+      "target": 4673152
+     }
     }
    }
   },
@@ -35496,6 +35536,14 @@
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_configure_video full extent 430"
   },
+  "movie_control": {
+   "kind": "data",
+   "va": "0059a584",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Supervisor review round 9, functional role and public counterpart",
+   "evidence": "Setter 00485eb4 stores its argument here. Both movie loops call through it at 0048754e and 004875b9 and treat -1 as hold. The public reconstruction of the library has the same setter (MVE_rmCallbacks) and the same calls through rm_ctl (research/mve_public/REPORT.md). Functional name."
+  },
   "movie_current_mode": {
    "aliases": [],
    "kind": "data",
@@ -36054,6 +36102,17 @@
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_end_timer full extent 11"
   },
+  "movie_error_string": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487670",
+   "external": "_movie_error_string",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_error_string in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_error_string full extent 167"
+  },
   "movie_field_count": {
    "aliases": [],
    "kind": "data",
@@ -36103,6 +36162,17 @@
    "tu": "src/movie/mve_setup.c",
    "provenance": "promote / src/movie/mve_setup.c",
    "evidence": "src/movie/mve_setup.c _movie_frame full extent 10"
+  },
+  "movie_frame_counts": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485ef0",
+   "external": "_movie_frame_counts",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_frame_counts in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_frame_counts full extent 25"
   },
   "movie_frames_dropped": {
    "aliases": [],
@@ -36480,6 +36550,17 @@
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_next_chunk full extent 46"
   },
+  "movie_open_context": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487720",
+   "external": "_movie_open_context",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_open_context in src/movie/mve_context.c",
+   "status": "matched",
+   "tu": "src/movie/mve_context.c",
+   "provenance": "promote / src/movie/mve_context.c",
+   "evidence": "src/movie/mve_context.c _movie_open_context full extent 207"
+  },
   "movie_palette": {
    "aliases": [],
    "kind": "func",
@@ -36602,6 +36683,28 @@
      "target": 5876740
     }
    }
+  },
+  "movie_play": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487520",
+   "external": "_movie_play",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_play in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_play full extent 97"
+  },
+  "movie_play_without_cleanup": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487590",
+   "external": "_movie_play_without_cleanup",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_play_without_cleanup in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_play_without_cleanup full extent 84"
   },
   "movie_prepared": {
    "aliases": [],
@@ -36977,6 +37080,17 @@
    "provenance": "promote / src/movie/mve_setup.c",
    "evidence": "src/movie/mve_setup.c _movie_set_buffer full extent 42"
   },
+  "movie_set_control": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485eb0",
+   "external": "_movie_set_control",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_set_control in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_set_control full extent 10"
+  },
   "movie_set_graphics_mode": {
    "aliases": [],
    "kind": "func",
@@ -36987,6 +37101,28 @@
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_set_graphics_mode full extent 3"
+  },
+  "movie_set_horizontal_divisor": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485ed0",
+   "external": "_movie_set_horizontal_divisor",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_set_horizontal_divisor in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_set_horizontal_divisor full extent 29"
+  },
+  "movie_set_video_flags": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485ec0",
+   "external": "_movie_set_video_flags",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_set_video_flags in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_set_video_flags full extent 10"
   },
   "movie_setup_noop": {
    "aliases": [],
@@ -37076,6 +37212,17 @@
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_start_timer full extent 31"
+  },
+  "movie_step_context": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00487970",
+   "external": "_movie_step_context",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_step_context in src/movie/mve_context.c",
+   "status": "matched",
+   "tu": "src/movie/mve_context.c",
+   "provenance": "promote / src/movie/mve_context.c",
+   "evidence": "src/movie/mve_context.c _movie_step_context full extent 610"
   },
   "movie_stop_audio": {
    "aliases": [],
@@ -37260,6 +37407,17 @@
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_unlock_surfaces full extent 34"
+  },
+  "movie_use_default_mode": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485e80",
+   "external": "_movie_use_default_mode",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_use_default_mode in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_use_default_mode full extent 21"
   },
   "movie_video": {
    "aliases": [],
@@ -39099,27 +39257,36 @@
    "aliases": [],
    "kind": "func",
    "va": "00475fe8",
-   "status": "confirmed",
-   "tu": "src/main/optmenu.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Body 475fe8..6007 selects menu 14 then clears both D3D menu state words 599498/599494. Paired with adjacent update_d3d_options.",
-   "witness": {
-    "public": "optmenu_action_",
-    "site": 4365098,
-    "target": 4677608
-   },
+   "status": "matched",
+   "tu": "src/d3d/optd3d.c",
+   "provenance": "promote / src/d3d/optd3d.c",
+   "evidence": "src/d3d/optd3d.c open_d3d_ full extent 32",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00475fe8",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/optmenu.c",
-    "provenance": "promote / src/main/optmenu.c",
-    "evidence": "src/main/optmenu.c options_menu_ field 00429b2a, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Body 475fe8..6007 selects menu 14 then clears both D3D menu state words 599498/599494. Paired with adjacent update_d3d_options.",
     "witness": {
      "public": "optmenu_action_",
      "site": 4365098,
      "target": 4677608
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00475fe8",
+     "status": "hypothesis",
+     "tu": "src/main/optmenu.c",
+     "provenance": "promote / src/main/optmenu.c",
+     "evidence": "src/main/optmenu.c options_menu_ field 00429b2a, addend 00000000",
+     "witness": {
+      "public": "optmenu_action_",
+      "site": 4365098,
+      "target": 4677608
+     }
     }
    }
   },
@@ -43377,30 +43544,40 @@
    "kind": "func",
    "va": "00476afc",
    "scope": "src/d3d/optd3d.c",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/d3d/optd3d.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Option updater runs scene and batch brackets with stream triangle, line and color tests. / PC body 00476b2a call 0x46f93c start_frame, 00476b7a call 0x47678c close_d3d_test, 00476b95 call 0x476804 00476804, 00476bbb call 0x440288 sincosd / PC site update_d3d_options 00476199 call 0x476afc render_d3d_test",
-   "witness": {
-    "public": "update_d3d_options_",
-    "site": 4678042,
-    "target": 4680444,
-    "same_object": true
-   },
+   "provenance": "promote / src/d3d/optd3d.c",
+   "evidence": "src/d3d/optd3d.c render_d3d_test_ full extent 1260",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00476afc",
     "scope": "src/d3d/optd3d.c",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/d3d/optd3d.c",
-    "provenance": "promote / src/d3d/optd3d.c",
-    "evidence": "reviewed same-object placement, src/d3d/optd3d.c update_d3d_options_ at 0047619a",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Option updater runs scene and batch brackets with stream triangle, line and color tests. / PC body 00476b2a call 0x46f93c start_frame, 00476b7a call 0x47678c close_d3d_test, 00476b95 call 0x476804 00476804, 00476bbb call 0x440288 sincosd / PC site update_d3d_options 00476199 call 0x476afc render_d3d_test",
     "witness": {
      "public": "update_d3d_options_",
      "site": 4678042,
      "target": 4680444,
      "same_object": true
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00476afc",
+     "scope": "src/d3d/optd3d.c",
+     "status": "hypothesis",
+     "tu": "src/d3d/optd3d.c",
+     "provenance": "promote / src/d3d/optd3d.c",
+     "evidence": "reviewed same-object placement, src/d3d/optd3d.c update_d3d_options_ at 0047619a",
+     "witness": {
+      "public": "update_d3d_options_",
+      "site": 4678042,
+      "target": 4680444,
+      "same_object": true
+     }
     }
    }
   },
@@ -45398,6 +45575,22 @@
      "site": 4210630,
      "target": 4406056
     }
+   }
+  },
+  "set_test_camera": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00476804",
+   "scope": "src/d3d/optd3d.c",
+   "status": "hypothesis",
+   "tu": "src/d3d/optd3d.c",
+   "provenance": "promote / src/d3d/optd3d.c",
+   "evidence": "reviewed same-object placement, src/d3d/optd3d.c render_d3d_test_ at 00476b96",
+   "witness": {
+    "public": "render_d3d_test_",
+    "site": 4680598,
+    "target": 4679684,
+    "same_object": true
    }
   },
   "setup_alien_defaults": {
@@ -49345,6 +49538,14 @@
    "tu": "src/d3d/texture.c",
    "provenance": "promote / src/d3d/texture.c",
    "evidence": "src/d3d/texture.c texture_log2_ full extent 40"
+  },
+  "texture_mem_after": {
+   "kind": "data",
+   "va": "005991d4",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Supervisor review round 9, functional role",
+   "evidence": "load_texture_surface passes the address 5991d4 as the output of query_free_texture_memory at 00475242 and reads it back at 0047524e to compare free texture memory after the load with the value from before. No other HIGHLOW refers to it. Functional name."
   },
   "texture_palette": {
    "aliases": [],

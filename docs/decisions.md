@@ -372,7 +372,7 @@ levers (KKND, vibesynd), assembly stand-ins (Theme Hospital). See research/revie
 GiveDampPickup_ itself (608 B): `char *item = item_types[i]; name = item;` and an if/else for the number. An earlier
 lane had excluded the copy as redundant; about 60 other spellings failed, and the search now confirms it.
 
-## D44 (proposed, not applied): four initialisers stored before their object's first function
+## D44 (approved by the owner and applied 2026-12-15): four initialisers stored before their object's first function
 
 Same class and same mechanism as D9 and D29. Each is loaded by address by one reader, which copies the exact length:
 - [0040fec0,0040ff78), 184 B: HIGHLOW 00412fb3, ECX = 46 at 00412fa2, REP MOVSD at 00412fbe. Byte table in fall_3d.
@@ -384,6 +384,13 @@ Same class and same mechanism as D9 and D29. Each is loaded by address by one re
 Recorded today as padding or unknown. Proposed: data-in-code with `object_prefix`, as in D9. No function start, end,
 eligibility or byte credit changes. It would let the gate consider backdrop_setup_ and render_d3d_test_, whose bytes
 already agree, and then open_d3d_. Since round 9 also load_texture_surface_ (build/p4/tx3.c, exact in natural C).
+
+Applied: config/inventory_overrides.json, regenerated config/functions.json (only 6 gap spans replaced by 8, every
+function record identical). StartWind and texture_start_level_ now own the template in front of them, so map and sources
+had to change in one step. `tools/promote.py` accepts an `inventory` entry {previous, new} in a batch for that: it
+extends accepted claims by newly mapped leading data, moves the map hash, and replays the whole ledger as always.
+Matched with it: load_texture_surface_, backdrop_setup_, render_d3d_test_, open_d3d_ and FALL3D_SetupRadarModel_. Writing
+the templates as byte arrays is refused by the source rules; they are typed records (RadarFace, PaletteColor).
 
 ## D45 (approved by the user 2026-12-15): the original inasm_ routines
 
@@ -431,7 +438,7 @@ blit_scaled_to_frame_, ENDLEV_Init_, animate_alien_model_, arena_aliens_, DRAW_o
   states only.
 - A mode that shuffles function-scope declarations runs when every instruction lines up and only stack homes differ.
 
-## D46 (proposed 2026-12-15, not approved): held MVE entries with a public counterpart
+## D46 (approved by the owner and applied 2026-12-15): held MVE entries with a public counterpart
 
 Ten held entries of the third-party movie library have no caller in MDK, so the inventory marks them not eligible. A
 public, independent reconstruction of the same library has a separate function for each, with the same parameters,
@@ -439,6 +446,9 @@ effects and file order (research/mve_public/REPORT.md). Proposal: treat that cor
 for exactly 00485e80, 00485eb0, 00485ec0, 00485ed0, 00485ef0, 00487520, 00487590, 00487670, 00487720 and 00487970
 (1,260 B). Starts, ends and the denominator stay unchanged, and every other STRICT check still applies. 00485ba0,
 00485be0 and 00485d40 stay held: the first has no counterpart, the other two do but are not written yet.
+
+Applied: config/held_reviews.json lists the ten entries, `funcmap.apply_held_reviews` refuses any entry that is not a held,
+uncalled third-party function with the recorded end. All ten are STRICT. `test_d46_held_reviews` covers it.
 
 ## Round 9 integration notes (2026-12-15)
 
@@ -469,3 +479,19 @@ the owner's estimate; the supervisor is excluded):
 | Rounds 8 and 9 | 18 | USD 91 | 29 (22,898 B) | USD 3.2 | USD 4.0 |
 
 Of the 29, 16 use the inline routines of D45, so the search is not the only reason for the drop.
+
+## Round 10 integration notes (2026-12-15)
+
+1,165 / 424,617 B to 1,181 / 429,925 B: 5 functions with D44, 10 with D46, finished_material_load_ from a lane and the search.
+
+Five Astra lanes (USD 23.5, 20 to 30 minutes each) rebuilt the structure of 32 far functions and left the spelling to
+the search. Reports: research/round10/.
+
+- **A correct structure can score worse.** finished_material_load_ went from 233 to 1,171 when the lane replaced a wrong
+  shared local by two global reads, and the search then matched it in one five-minute run. The same happened with
+  DAMP_ControlBomber_, damage_area_, STREAM_action_ and others, where the result is still open. Judge a lane's version by
+  its operations, not by its score.
+- After one search run: BSP_PlaceObjects_ 5,633 to 888, tmove_bullet_ 643 to 118, move_video_view_ 353 to 327,
+  camera_check_walls_ 343 to 280.
+- Editing a function moves the `__LINE__` values after it. traverse.c and fall_3d.c carry pinned line numbers, so keep
+  the line count or adjust the marked gap.

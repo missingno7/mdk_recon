@@ -456,7 +456,10 @@ static void test_color(TestColor *color, int intensity)
         color->green = 0;
     color->alpha = 128;
 }
-/* UNRESOLVED: homes */
+
+void STREAM_DrawClippedTri(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);
+void draw_line_3d(Point3D2D *, Point3D2D *, int);
+
 static void render_d3d_test(void)
 {
     /* The fourth UV reuses the camera target after set_test_camera returns. */
@@ -465,12 +468,12 @@ static void render_d3d_test(void)
         TexUV last_uv;
     } scratch = {{0, 0, 80}};
     Point3D eye = {160, 160, 210};
-    Point3D point;
-    Point3D2D projected[512];
-    TexUV uv[3];
-    float cosine, sine;
     matdef **saved_materials;
+    Point3D2D projected[512];
     int i, color, row;
+    float cosine, sine;
+    Point3D point;
+    TexUV uv[3];
     float radius;
     matdef *test_material;
 
@@ -479,7 +482,7 @@ static void render_d3d_test(void)
         return;
     }
     start_frame();
-    test_angle -= g_frame_dt * 30.0;
+    test_angle = test_angle - g_frame_dt * 30.0;
     while (test_angle < 0.0) {
         test_angle += 10;
         test_phase = (test_phase + 1) & 255;
@@ -547,12 +550,12 @@ static void render_d3d_test(void)
         }
 
         if (d3d_test_stage == 4) {
-            draw_test_gradient(&projected[row], &projected[row + 1], &projected[row + 36],
+            STREAM_DrawClippedTri(&projected[row], &projected[row + 1], &projected[row + 36],
                                 -1029, -1030, -1031);
-            draw_test_gradient(&projected[row + 1], &projected[row + 36], &projected[row + 37],
+            STREAM_DrawClippedTri(&projected[row + 1], &projected[row + 36], &projected[row + 37],
                                 -1030, -1031, -1032);
         } else if (d3d_test_stage == 5) {
-            draw_test_line(&projected[row], &projected[row + 1], color);
+            draw_line_3d(&projected[row], &projected[row + 1], color);
         } else {
             draw_tri(&projected[row], &projected[row + 1], &projected[row + 36],
                                 &uv[0], &uv[1], &uv[2], color);
@@ -573,7 +576,7 @@ static void render_d3d_test(void)
             if (d3d_test_stage == 6)
                 draw_effect(&projected[0], &projected[1], 17, 37);
             else
-                draw_test_line(&projected[0], &projected[1], -1024);
+                draw_line_3d(&projected[0], &projected[1], -1024);
         }
     }
 

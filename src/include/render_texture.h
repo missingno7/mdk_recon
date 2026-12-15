@@ -21,6 +21,9 @@ typedef struct {
     byte tail[8];
 } RenderGuid;
 
+typedef struct {
+    byte red, green, blue, flags;
+} PaletteColor;
 typedef struct RenderSurface RenderSurface;
 typedef struct RenderDDraw RenderDDraw;
 typedef struct RenderTexture RenderTexture;
@@ -95,7 +98,7 @@ extern RenderDDraw *direct_draw;
 extern byte texture_palette[256 * 3];
 extern int g_sky_wrap_width, g_sky_height;
 extern byte *g_sky_pixels;
-void palette_rgbx32(void *, int, int, const byte *);
+void convert_palette_rgb32(void *, int, int, const byte *);
 void palette_555(void *, int, int, const byte *);
 void palette_565(void *, int, int, const byte *);
 void palette_444(void *, int, int, const byte *);

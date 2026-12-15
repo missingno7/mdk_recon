@@ -12,6 +12,7 @@ import funcmap
 import gate
 import symbols
 import object_data
+import pe
 from common import dump_json, sha256_file, scratch, load_json, SRC, CONFIG
 
 
@@ -233,6 +234,16 @@ def publish_d39(manifest, write):
                 certificates=strict.certificates)
 
 
+def extend_owned_data(state, funcs):
+    """Add newly mapped leading data to accepted claims. The replay must then prove those bytes too."""
+    for entry in state["tus"].values():
+        for row in entry["functions"].values():
+            va = int(row["va"],16)
+            size = funcs[va].get("leading_aggregate",0)
+            if size and "owned_data" not in row:
+                row["owned_data"] = [va-size,va]
+
+
 def batch(manifest, write=False):
     """Single writer, including dry runs. No worker receipts or cached OBJs."""
     with writer():
@@ -241,11 +252,20 @@ def batch(manifest, write=False):
             return {"recovered":True}
         if manifest.get("rule")=="D39":
             return publish_d39(manifest,write)
-        if set(manifest)!={"base","tus"} or not manifest["tus"]:
+        if set(manifest)-{"inventory"}!={"base","tus"} or not manifest["tus"]:
             raise ValueError("expected base and nonempty tus")
         if baseline()!=manifest["base"]:
             raise ValueError("stale batch base")
         state,catalog = symbols.ledger(),symbols.load()
+        if "inventory" in manifest:
+            # A reviewed map correction that needs source changes in the same step (D44).
+            # The whole ledger is still replayed against the new map below.
+            if manifest["inventory"]!={"previous":state.get("inventory_sha256"),"new":manifest["base"]["inventory"]}:
+                raise ValueError("stale inventory replacement")
+            state["inventory_sha256"] = manifest["base"]["inventory"]
+            extend_owned_data(state,funcmap.inventory(pe.load()))
+            if "runtime-library" in state:  # only the pin moves, the replay compares every other field
+                state["runtime-library"]["inventory"] = manifest["base"]["inventory"]
         ctx = gate.context(state,catalog)
         seen = set()
         for item in manifest["tus"]:
