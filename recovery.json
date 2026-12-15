@@ -9122,20 +9122,84 @@
      "-fpi"
     ]
    },
-   "source_sha256": "2be4dc834c452d8dabeb29e0ac9c5ad00e3026caaa30434a81b4c9e58b588a39",
-   "preprocessed_sha256": "9a97be19c05e4dd8f389e2b86985d0ed09e64043d52be54b70cd9a9da87a314a",
+   "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+   "preprocessed_sha256": "286aa95b3ee27f48e2a525a5992d70606dd900118b4392d6667b014d6d2162bf",
    "functions": {
+    "init_joystick_": {
+     "va": "0046e4b0",
+     "size": 500,
+     "local": false
+    },
+    "sample_joystick_": {
+     "va": "0046e6a4",
+     "size": 548,
+     "local": false
+    },
     "joystick_caps_": {
      "va": "0046e8c8",
      "size": 32,
      "local": false
+    },
+    "joystick_available_": {
+     "va": "0046e8e8",
+     "size": 32,
+     "local": false
+    },
+    "sample_mouse_": {
+     "va": "0046e908",
+     "size": 252,
+     "local": false
+    },
+    "shutdown_direct_input_": {
+     "va": "0046ebe8",
+     "size": 125,
+     "local": false
     }
    },
-   "peers": {
-    "init_joystick_": "0046e4b0"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
+    "_DATA": {
+     "va": "0049227c",
+     "size": 24,
+     "section": "DGROUP",
+     "sites": [
+      "0046e4c0",
+      "0046e4d5",
+      "0046e73b",
+      "0046e75d",
+      "0046e8f2",
+      "0046e91c",
+      "0046e936",
+      "0046e953",
+      "0046ea13",
+      "0046ea3c",
+      "0046ea41",
+      "0046ea57",
+      "0046ea76",
+      "0046ea88",
+      "0046ea96",
+      "0046ea9b",
+      "0046eab1",
+      "0046ead0",
+      "0046eae4",
+      "0046eb1a",
+      "0046eb2d",
+      "0046eb40",
+      "0046eb67",
+      "0046eb98",
+      "0046ebc2",
+      "0046ebf2",
+      "0046ebfc",
+      "0046ec0b",
+      "0046ec19",
+      "0046ec1f",
+      "0046ec3a",
+      "0046ec48",
+      "0046ec57"
+     ],
+     "sha256": "a90d90bbbac09e655865d42536c19ef1068baad0e2318d06db7772ed130968d0"
+    },
     "_BSS": {
      "va": "0057ffc0",
      "size": 64,
@@ -9177,6 +9241,23 @@
       "0046e8dc",
       "0046ea1f"
      ]
+    },
+    "CONST": {
+     "va": "00497dd0",
+     "size": 132,
+     "section": "DGROUP",
+     "sites": [
+      "0046e78d",
+      "0046e7c4",
+      "0046e7fc",
+      "0046e834",
+      "0046e86c",
+      "0046e8a4",
+      "0046ea6b",
+      "0046eac5",
+      "0046eafb"
+     ],
+     "sha256": "d0333960e14a268cb0b9b0223d0cbe3766aa5c0fb7a5f6d24d9d2f8b79a1add7"
     }
    },
    "data_map": {
@@ -16520,6 +16601,53 @@
    "data_version": 1,
    "data": {},
    "data_map": {}
+  },
+  "src/share/setupob.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "fbc11bf4b83499b051db9f069c099c2c3b4c7b180dc06e384f657e01c40eea75",
+   "preprocessed_sha256": "2456745d53bb11bfb4adc79fdfea97ace91e9c2d4ab05c51233c5a19a4d516b6",
+   "functions": {
+    "setup_all_ob_": {
+     "va": "00430fc8",
+     "size": 192,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00496108",
+     "size": 115,
+     "section": "DGROUP",
+     "sites": [
+      "00430d9a",
+      "00430da2",
+      "00430eea",
+      "00430f58",
+      "00430fa0",
+      "0043105d"
+     ],
+     "sha256": "525885ac91a2ac7f512b59daf77287d763194174a48be10075806d2efe59260f"
+    }
+   },
+   "data_map": {
+    "setup_one_ob_": "00430cf0"
+   }
   }
  },
  "inventory_sha256": "7254b9420373f60300d13d3c141627fd0876f36aa03178d96ee638b64531008c",
@@ -61376,6 +61504,69 @@
      "reader": "00440bc8",
      "site": "00440bda",
      "offset": 4
+    }
+   ]
+  },
+  "0046e4b0": {
+   "tu": "src/share/wininput.c",
+   "public": "init_joystick_",
+   "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+   "base": "0057ffc0",
+   "size": 64,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0046e6a4",
+     "site": "0046e782",
+     "offset": 0
+    },
+    {
+     "reader": "0046e6a4",
+     "site": "0046e774",
+     "offset": 24
+    }
+   ]
+  },
+  "0046e6a4": {
+   "tu": "src/share/wininput.c",
+   "public": "sample_joystick_",
+   "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+   "base": "0057ffc0",
+   "size": 64,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0046e4b0",
+     "site": "0046e620",
+     "offset": 0
+    },
+    {
+     "reader": "0046e4b0",
+     "site": "0046e547",
+     "offset": 24
+    }
+   ]
+  },
+  "0046e8c8": {
+   "tu": "src/share/wininput.c",
+   "public": "joystick_caps_",
+   "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+   "base": "0057ffc0",
+   "size": 64,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0046e4b0",
+     "site": "0046e620",
+     "offset": 0
+    },
+    {
+     "reader": "0046e4b0",
+     "site": "0046e547",
+     "offset": 24
     }
    ]
   },

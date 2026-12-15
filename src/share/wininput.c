@@ -33,6 +33,7 @@ LONG __stdcall DirectInputCreateA(HINSTANCE, DWORD, DirectInput **, void *);
 extern const GUID GUID_SysMouse, GUID_SysKeyboard;
 extern const DataFormat c_dfDIMouse, c_dfDIKeyboard;
 extern char diagnostic_buffer[];
+extern int force_software;
 
 static DirectInput *direct_input = 0;
 DirectInputDevice *di_mouse = 0;
@@ -46,7 +47,6 @@ static int joy_center[6];
 static int joy_valid, joy_axes, joy_buttons;
 static HWND input_window;
 
-/* UNRESOLVED: unresolved references */
 void init_joystick(void)
 {
     JoyCaps caps;
@@ -86,16 +86,16 @@ void init_joystick(void)
 
 #define SAMPLE_AXIS(bit, field, i)                         \
     if (mask & (bit)) {                                    \
-        float value = ((int)info.field - joy_center[i]) * joy_scale[i]; \
+        value = ((int)info.field - joy_center[i]) * joy_scale[i]; \
         if (fabs(value) < 0.2)                             \
             value = 0.0f;                                  \
         axes[i] = value;                                   \
     }
 
-/* UNRESOLVED: byte mismatch at +e4 */
 void sample_joystick(int mask, float *axes, int *buttons)
 {
     JoyInfo info;
+    float value;
     init_joystick();
     memset(axes, 0, 6 * sizeof(*axes));
     *buttons = 0;
@@ -140,7 +140,6 @@ void joystick_caps(int *buttons, int *axes)
     *axes = joy_axes;
 }
 
-/* UNRESOLVED: unresolved references */
 int joystick_available(void)
 {
     init_joystick();
@@ -149,11 +148,10 @@ int joystick_available(void)
     return 0;
 }
 
-/* UNRESOLVED: relocation sites differ */
 void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
 {
-    MouseState state;
     LONG result;
+    MouseState state;
 
     if (di_mouse) {
         di_mouse_acquired = 1;
@@ -186,7 +184,7 @@ void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
     }
 }
 
-/* UNRESOLVED: extent 480 != 484 */
+/* RELOC_NORMALIZED: the two SDK format descriptors are in AUTO. */
 void init_direct_input(HINSTANCE instance, HWND window)
 {
     LONG result;
@@ -201,37 +199,44 @@ void init_direct_input(HINSTANCE instance, HWND window)
         return;
     }
 
-    if (!debug_window) {
-        if (direct_input->vt->CreateDevice(direct_input, &GUID_SysMouse, &di_mouse, 0) == 0 &&
-            di_mouse->vt->SetCooperativeLevel(di_mouse, window, 5) == 0 &&
-            di_mouse->vt->SetDataFormat(di_mouse, &c_dfDIMouse) == 0 &&
-            di_mouse->vt->Acquire(di_mouse) == 0) {
-            di_mouse_acquired = 1;
-        } else {
-            debug_error("Cannot initialise mouse from directinput");
-            if (di_mouse) {
-                di_mouse->vt->Release(di_mouse);
-                di_mouse = 0;
+    if (!force_software) {
+        if (direct_input->vt->CreateDevice(direct_input, &GUID_SysMouse, &di_mouse, 0) == 0) {
+            if (di_mouse->vt->SetCooperativeLevel(di_mouse, window, 5) != 0)
+                goto mouse_failed;
+            if (di_mouse->vt->SetDataFormat(di_mouse, &c_dfDIMouse) == 0 &&
+                di_mouse->vt->Acquire(di_mouse) == 0) {
+                di_mouse_acquired = 1;
+                goto keyboard;
             }
-            di_mouse_acquired = 0;
         }
+    mouse_failed:
+        debug_error("Cannot initialise mouse from directinput");
+        if (di_mouse) {
+            di_mouse->vt->Release(di_mouse);
+            di_mouse = 0;
+        }
+        di_mouse_acquired = 0;
     }
 
-    if (direct_input->vt->CreateDevice(direct_input, &GUID_SysKeyboard, &di_keyboard, 0) == 0 &&
-        di_keyboard->vt->SetCooperativeLevel(di_keyboard, window, 6) == 0 &&
-        di_keyboard->vt->SetDataFormat(di_keyboard, &c_dfDIKeyboard) == 0) {
-        memset(&buffer_size, 0, sizeof(buffer_size));
-        buffer_size.header.size = sizeof(buffer_size);
-        buffer_size.header.header_size = sizeof(buffer_size.header);
-        buffer_size.header.object = 0;
-        buffer_size.header.how = 0;
-        buffer_size.value = 128;
-        if (di_keyboard->vt->SetProperty(di_keyboard, (const GUID *)1, &buffer_size.header) == 0 &&
-            di_keyboard->vt->Acquire(di_keyboard) == 0) {
-            di_keyboard_acquired = 1;
-            return;
+keyboard:
+    if (direct_input->vt->CreateDevice(direct_input, &GUID_SysKeyboard, &di_keyboard, 0) == 0) {
+        if (di_keyboard->vt->SetCooperativeLevel(di_keyboard, window, 6) != 0)
+            goto keyboard_failed;
+        if (di_keyboard->vt->SetDataFormat(di_keyboard, &c_dfDIKeyboard) == 0) {
+            memset(&buffer_size, 0, sizeof(buffer_size));
+            buffer_size.header.size = sizeof(buffer_size);
+            buffer_size.header.header_size = sizeof(buffer_size.header);
+            buffer_size.header.object = 0;
+            buffer_size.header.how = 0;
+            buffer_size.value = 128;
+            if (di_keyboard->vt->SetProperty(di_keyboard, (const GUID *)1, &buffer_size.header) == 0 &&
+                di_keyboard->vt->Acquire(di_keyboard) == 0) {
+                di_keyboard_acquired = 1;
+                return;
+            }
         }
     }
+keyboard_failed:
     debug_error("Cannot initialise keyboard from directinput");
     if (di_keyboard) {
         di_keyboard->vt->Release(di_keyboard);
@@ -240,7 +245,6 @@ void init_direct_input(HINSTANCE instance, HWND window)
     di_keyboard_acquired = 0;
 }
 
-/* UNRESOLVED: unresolved references */
 void shutdown_direct_input(void)
 {
     if (di_mouse) {

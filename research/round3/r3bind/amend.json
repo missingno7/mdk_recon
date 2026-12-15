@@ -1,0 +1,76 @@
+[
+  {
+    "name": "di_mouse_acquired",
+    "kind": "data",
+    "va": "004922b8",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. window.c _DATA+12. Acquire at 46eb47 followed by set at 46eb54. Reset 46ea8f and window guards 46fd93/46fe0c."
+  },
+  {
+    "name": "cursor_buttons",
+    "kind": "data",
+    "va": "00581800",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 B. Window button state from wParam at 46fdea and 46fe64. Real mouse sample field is 46e9d0."
+  },
+  {
+    "name": "cursor_dx",
+    "kind": "data",
+    "va": "00581804",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Window movement subtracts 320 at 46fe22 and accumulates at 46fe30. Read at 46e9da then cleared at 46e9f7."
+  },
+  {
+    "name": "cursor_dy",
+    "kind": "data",
+    "va": "00581808",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Window movement subtracts 200 at 46fe44 and accumulates at 46fe57. Read at 46e9e1 then cleared at 46e9f1."
+  },
+  {
+    "name": "di_mouse",
+    "kind": "data",
+    "va": "00492280",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. CreateDevice output 46ea3c for system mouse GUID at 499c38, call 46ea4d. Sixteen-byte state read 46e936..46e93f. Release 46ec41, clear field 46ec48 and window guard 46fd8a."
+  },
+  {
+    "name": "GUID_SysMouse",
+    "kind": "data",
+    "va": "00499c38",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind primary PC SDK identification",
+    "evidence": "D40 A. Mouse GUID 6f1d2b60-d5a0-11cf-bfc7-444553540000, pushed at 0046ea45 to CreateDevice with output 00492280. GetDeviceState asks for 16 bytes at 0046e936."
+  },
+  {
+    "name": "GUID_SysKeyboard",
+    "kind": "data",
+    "va": "00499c48",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind primary PC SDK identification",
+    "evidence": "D40 A. Keyboard GUID 6f1d2b61-d5a0-11cf-bfc7-444553540000, pushed at 0046ea9f for CreateDevice with known keyboard output 00492284. Buffered keyboard property set at 0046ebb6."
+  },
+  {
+    "name": "DirectInputCreateA_thunk",
+    "kind": "func",
+    "va": "0048e3be",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind primary PC SDK identification",
+    "evidence": "D40 A. FF 25 2C F4 48 00 jumps through the DirectInputCreateA IAT slot 0048f42c. Four stdcall arguments at 0046ea10..0046ea23 include SDK version 0300h.",
+    "external": "_DirectInputCreateA@16",
+    "abi_evidence": "Win32 DirectInputCreateA stdcall, four dwords. WCC EXTDEF _DirectInputCreateA@16, field 0046ea24."
+  }
+]

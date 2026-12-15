@@ -3514,6 +3514,16 @@
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "DINPUT.dll!DirectInputCreateA"
   },
+  "DirectInputCreateA_thunk": {
+   "kind": "func",
+   "va": "0048e3be",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind primary PC SDK identification",
+   "evidence": "D40 A. FF 25 2C F4 48 00 jumps through the DirectInputCreateA IAT slot 0048f42c. Four stdcall arguments at 0046ea10..0046ea23 include SDK version 0300h.",
+   "external": "_DirectInputCreateA@16",
+   "abi_evidence": "Win32 DirectInputCreateA stdcall, four dwords. WCC EXTDEF _DirectInputCreateA@16, field 0046ea24."
+  },
   "DirectSoundCreate": {
    "va": "0048f424",
    "kind": "func",
@@ -5621,6 +5631,22 @@
     "name_class": "original-candidate",
     "evidence": "research/mac/pc_names.csv#004252d8 memblock_corridor_free medium"
    }
+  },
+  "GUID_SysKeyboard": {
+   "kind": "data",
+   "va": "00499c48",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind primary PC SDK identification",
+   "evidence": "D40 A. Keyboard GUID 6f1d2b61-d5a0-11cf-bfc7-444553540000, pushed at 0046ea9f for CreateDevice with known keyboard output 00492284. Buffered keyboard property set at 0046ebb6."
+  },
+  "GUID_SysMouse": {
+   "kind": "data",
+   "va": "00499c38",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind primary PC SDK identification",
+   "evidence": "D40 A. Mouse GUID 6f1d2b60-d5a0-11cf-bfc7-444553540000, pushed at 0046ea45 to CreateDevice with output 00492280. GetDeviceState asks for 16 bytes at 0046e936."
   },
   "GenerateBLUPos": {
    "va": "0045d770",
@@ -17541,6 +17567,30 @@
     }
    }
   },
+  "cursor_buttons": {
+   "kind": "data",
+   "va": "00581800",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 B. Window button state from wParam at 46fdea and 46fe64. Real mouse sample field is 46e9d0."
+  },
+  "cursor_dx": {
+   "kind": "data",
+   "va": "00581804",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. Window movement subtracts 320 at 46fe22 and accumulates at 46fe30. Read at 46e9da then cleared at 46e9f7."
+  },
+  "cursor_dy": {
+   "kind": "data",
+   "va": "00581808",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. Window movement subtracts 200 at 46fe44 and accumulates at 46fe57. Read at 46e9e1 then cleared at 46e9f1."
+  },
   "cutscene": {
    "va": "00573c60",
    "kind": "data",
@@ -20790,6 +20840,22 @@
      "target": 4793012
     }
    }
+  },
+  "di_mouse": {
+   "kind": "data",
+   "va": "00492280",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. CreateDevice output 46ea3c for system mouse GUID at 499c38, call 46ea4d. Sixteen-byte state read 46e936..46e93f. Release 46ec41, clear field 46ec48 and window guard 46fd8a."
+  },
+  "di_mouse_acquired": {
+   "kind": "data",
+   "va": "004922b8",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. window.c _DATA+12. Acquire at 46eb47 followed by set at 46eb54. Reset 46ea8f and window guards 46fd93/46fe0c."
   },
   "diagnostic_buffer": {
    "aliases": [],
@@ -28927,29 +28993,38 @@
    "aliases": [],
    "kind": "func",
    "va": "0046e4b0",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/share/wininput.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Queries WINMM device count and capabilities before sampling. Function body remains outside STRICT. / PC body 0046e4d9 call dword ptr cs:[0x48f284] WINMM.dll!joyGetNumDevs, 0046e504 call dword ptr cs:[0x48f280] WINMM.dll!joyGetDevCapsA / PC use beyond seed sample_joystick 0046e6b4 call 0x46e4b0 init_joystick, 0046e8e8 0046e8eb call 0x46e4b0 init_joystick",
-   "witness": {
-    "public": "joystick_caps_",
-    "site": 4647119,
-    "target": 4646064,
-    "same_object": true
-   },
+   "provenance": "promote / src/share/wininput.c",
+   "evidence": "src/share/wininput.c init_joystick_ full extent 500",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046e4b0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/share/wininput.c",
-    "provenance": "promote / src/share/wininput.c",
-    "evidence": "reviewed same-object placement, src/share/wininput.c joystick_caps_ at 0046e8cf",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Queries WINMM device count and capabilities before sampling. Function body remains outside STRICT. / PC body 0046e4d9 call dword ptr cs:[0x48f284] WINMM.dll!joyGetNumDevs, 0046e504 call dword ptr cs:[0x48f280] WINMM.dll!joyGetDevCapsA / PC use beyond seed sample_joystick 0046e6b4 call 0x46e4b0 init_joystick, 0046e8e8 0046e8eb call 0x46e4b0 init_joystick",
     "witness": {
      "public": "joystick_caps_",
      "site": 4647119,
      "target": 4646064,
      "same_object": true
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046e4b0",
+     "status": "hypothesis",
+     "tu": "src/share/wininput.c",
+     "provenance": "promote / src/share/wininput.c",
+     "evidence": "reviewed same-object placement, src/share/wininput.c joystick_caps_ at 0046e8cf",
+     "witness": {
+      "public": "joystick_caps_",
+      "site": 4647119,
+      "target": 4646064,
+      "same_object": true
+     }
     }
    }
   },
@@ -30040,6 +30115,15 @@
     "site": 4359304,
     "target": 5718228
    }
+  },
+  "joystick_available": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046e8e8",
+   "status": "matched",
+   "tu": "src/share/wininput.c",
+   "provenance": "promote / src/share/wininput.c",
+   "evidence": "src/share/wininput.c joystick_available_ full extent 32"
   },
   "joystick_caps": {
    "aliases": [],
@@ -43259,27 +43343,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0046e6a4",
-   "status": "confirmed",
-   "tu": "src/main/input.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Body calls init_joystick at 46e6b4, builds six axis request bits at 46e6f8..720 and polls device zero at 46e72c.",
-   "witness": {
-    "public": "mouse_key_read_",
-    "site": 4330241,
-    "target": 4646564
-   },
+   "status": "matched",
+   "tu": "src/share/wininput.c",
+   "provenance": "promote / src/share/wininput.c",
+   "evidence": "src/share/wininput.c sample_joystick_ full extent 548",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046e6a4",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/input.c",
-    "provenance": "promote / src/main/input.c",
-    "evidence": "src/main/input.c update_clock_ field 00421301, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Body calls init_joystick at 46e6b4, builds six axis request bits at 46e6f8..720 and polls device zero at 46e72c.",
     "witness": {
      "public": "mouse_key_read_",
      "site": 4330241,
      "target": 4646564
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046e6a4",
+     "status": "hypothesis",
+     "tu": "src/main/input.c",
+     "provenance": "promote / src/main/input.c",
+     "evidence": "src/main/input.c update_clock_ field 00421301, addend 00000000",
+     "witness": {
+      "public": "mouse_key_read_",
+      "site": 4330241,
+      "target": 4646564
+     }
     }
    }
   },
@@ -43287,27 +43380,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0046e908",
-   "status": "confirmed",
-   "tu": "src/main/input.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Body 46e908 takes four output pointers, queries 16-byte DirectInput state at 46e93f and reacquires on input loss at 46e95a.",
-   "witness": {
-    "public": "mouse_key_read_",
-    "site": 4330044,
-    "target": 4647176
-   },
+   "status": "matched",
+   "tu": "src/share/wininput.c",
+   "provenance": "promote / src/share/wininput.c",
+   "evidence": "src/share/wininput.c sample_mouse_ full extent 252",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046e908",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/input.c",
-    "provenance": "promote / src/main/input.c",
-    "evidence": "src/main/input.c update_clock_ field 0042123c, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Body 46e908 takes four output pointers, queries 16-byte DirectInput state at 46e93f and reacquires on input loss at 46e95a.",
     "witness": {
      "public": "mouse_key_read_",
      "site": 4330044,
      "target": 4647176
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046e908",
+     "status": "hypothesis",
+     "tu": "src/main/input.c",
+     "provenance": "promote / src/main/input.c",
+     "evidence": "src/main/input.c update_clock_ field 0042123c, addend 00000000",
+     "witness": {
+      "public": "mouse_key_read_",
+      "site": 4330044,
+      "target": 4647176
+     }
     }
    }
   },
@@ -44392,31 +44494,43 @@
   "setup_all_ob": {
    "va": "00430fc8",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#00430fc8 setup_all_ob high | research/crosswalk/names.csv#00430fc8 setup_all_ob high | MAIN.SYM setup_all_ob via research/crosswalk/ | shared 'Overflowed enemy table' | calls setup_one_ob, alloc_enemy, debug_error | called by traversal_load | in traversal_load between cmdtab_get_obtab and strmatch at PS 80018494 / PC 0041b67b | TU inferred by stem and order",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/share/setupob.c setup_all_ob_ full extent 192",
+   "provenance": "promote / src/share/setupob.c",
    "aliases": [
     "cmi_load_model_table"
    ],
    "previous": {
     "va": "00430fc8",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM setup_all_ob via research/crosswalk/ | shared 'Overflowed enemy table' | calls setup_one_ob, alloc_enemy, debug_error | called by traversal_load | in traversal_load between cmdtab_get_obtab and strmatch at PS 80018494 / PC 0041b67b | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#00430fc8 setup_all_ob high | research/crosswalk/names.csv#00430fc8 setup_all_ob high | MAIN.SYM setup_all_ob via research/crosswalk/ | shared 'Overflowed enemy table' | calls setup_one_ob, alloc_enemy, debug_error | called by traversal_load | in traversal_load between cmdtab_get_obtab and strmatch at PS 80018494 / PC 0041b67b | TU inferred by stem and order",
+    "provenance": "original",
     "aliases": [
      "cmi_load_model_table"
     ],
     "previous": {
      "va": "00430fc8",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:139)",
-     "provenance": "research/labels",
-     "aliases": []
-    }
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM setup_all_ob via research/crosswalk/ | shared 'Overflowed enemy table' | calls setup_one_ob, alloc_enemy, debug_error | called by traversal_load | in traversal_load between cmdtab_get_obtab and strmatch at PS 80018494 / PC 0041b67b | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "cmi_load_model_table"
+     ],
+     "previous": {
+      "va": "00430fc8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:139)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/share/setupob.c"
   },
   "setup_bullet_draw": {
    "aliases": [],
@@ -44958,6 +45072,15 @@
      }
     }
    }
+  },
+  "shutdown_direct_input": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046ebe8",
+   "status": "matched",
+   "tu": "src/share/wininput.c",
+   "provenance": "promote / src/share/wininput.c",
+   "evidence": "src/share/wininput.c shutdown_direct_input_ full extent 125"
   },
   "signal": {
    "va": "00482802",

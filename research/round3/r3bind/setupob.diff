@@ -1,0 +1,31 @@
+--- a/src/share/setupob.c
++++ b/src/share/setupob.c
+@@ -9,7 +9,7 @@
+ /* A model starts with a count and 16-byte material names. The lookup code expects
+  * a compact list with a 10-byte stride in the same buffer.
+  */
+-/* UNRESOLVED: extent 720 != 728 */
++/* UNRESOLVED: extent 724 != 728 */
+ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
+ {
+     int mn, nmats, ob, nobjs, nrefs;
+@@ -63,9 +63,8 @@
+         MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+ 
+         obj->ntris = *(int *)obptr;
+-        obptr += sizeof(int);
+-        obj->tris = (Triangle *)obptr;
+-        obptr += obj->ntris * sizeof(Triangle);
++        obj->tris = (Triangle *)(obptr + sizeof(int));
++        obptr += sizeof(int) + obj->ntris * sizeof(Triangle);
+         if (isoba)
+             obptr += sizeof(BoundBox);
+     }
+@@ -94,7 +93,6 @@
+     }
+ }
+ 
+-/* UNRESOLVED: string pool depends on setup_one_ob */
+ void setup_all_ob(byte *cmdtab, byte *cmdptr, int maxenm, badguy *enemies)
+ {
+     int indx, count, offset, isoba;
