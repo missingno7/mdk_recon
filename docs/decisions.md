@@ -482,16 +482,20 @@ Of the 29, 16 use the inline routines of D45, so the search is not the only reas
 
 ## Round 10 integration notes (2026-12-15)
 
-1,165 / 424,617 B to 1,181 / 429,925 B: 5 functions with D44, 10 with D46, finished_material_load_ from a lane and the search.
+1,165 / 424,617 B to 1,182 / 431,113 B: 5 functions with D44, 10 with D46, finished_material_load_ and
+DAMP_ControlBomber_ from a lane plus the search.
 
 Five Astra lanes (USD 23.5, 20 to 30 minutes each) rebuilt the structure of 32 far functions and left the spelling to
 the search. Reports: research/round10/.
 
 - **A correct structure can score worse.** finished_material_load_ went from 233 to 1,171 when the lane replaced a wrong
-  shared local by two global reads, and the search then matched it in one five-minute run. The same happened with
-  DAMP_ControlBomber_, damage_area_, STREAM_action_ and others, where the result is still open. Judge a lane's version by
+  shared local by two global reads, and the search then matched it in one five-minute run. DAMP_ControlBomber_ went
+  from 424 to 1,849 with local scopes and operand order restored; the search then only swapped two statements and two
+  declarations. damage_area_, STREAM_action_ and others are still open. Judge a lane's version by
   its operations, not by its score.
 - After one search run: BSP_PlaceObjects_ 5,633 to 888, tmove_bullet_ 643 to 118, move_video_view_ 353 to 327,
   camera_check_walls_ 343 to 280.
 - Editing a function moves the `__LINE__` values after it. traverse.c and fall_3d.c carry pinned line numbers, so keep
   the line count or adjust the marked gap.
+- The batch size of the search now shrinks with the function size: draw_damp_ (3.6 KB) hit the compiler timeout with 120
+  copies in one file on a loaded machine.

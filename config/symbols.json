@@ -2481,25 +2481,35 @@
    "kind": "func",
    "va": "0046bf40",
    "aliases": [],
-   "status": "hypothesis",
+   "status": "matched",
    "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 004667e0",
+   "evidence": "src/main/tr_damp.c DAMP_ControlBomber_ full extent 1188",
    "name_class": "original",
    "tu": "src/main/tr_damp.c",
    "previous": {
     "kind": "func",
     "va": "0046bf40",
     "aliases": [],
-    "status": "label",
-    "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0046bf40 DAMP_ControlBomber high | research/crosswalk/names.csv#0046bf40 DAMP_ControlBomber medium",
-    "name_class": "original"
-   },
-   "witness": {
-    "public": "tmove_damp_",
-    "site": 4614112,
-    "target": 4636480,
-    "same_object": true
+    "status": "hypothesis",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 004667e0",
+    "name_class": "original",
+    "tu": "src/main/tr_damp.c",
+    "previous": {
+     "kind": "func",
+     "va": "0046bf40",
+     "aliases": [],
+     "status": "label",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0046bf40 DAMP_ControlBomber high | research/crosswalk/names.csv#0046bf40 DAMP_ControlBomber medium",
+     "name_class": "original"
+    },
+    "witness": {
+     "public": "tmove_damp_",
+     "site": 4614112,
+     "target": 4636480,
+     "same_object": true
+    }
    }
   },
   "DAMP_ControlSnowBoard": {
@@ -15031,6 +15041,14 @@
      "target": 4285024
     }
    }
+  },
+  "bomb_sound_name": {
+   "kind": "data",
+   "va": "004920d8",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Supervisor review round 10, functional role",
+   "evidence": "The pointer at 4920d8 holds 49758c, the string DROP. Its only HIGHLOW reference is 0046c24d in DAMP_ControlBomber, which stores it as the ambient sound name of the dropped XBN_BOMB and passes it to SOUND_Lookup at 0046c257. Functional name."
   },
   "bomb_target": {
    "aliases": [],

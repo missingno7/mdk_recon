@@ -2444,21 +2444,16 @@ void DAMP_DrawBombTarget(void)
     sprintf(count, "%d", CONTROL_STATE.bombs);
     gf_text_bigleft(0, 472 - gf_text_bigwidth(count), 56, count);
 }
-/* UNRESOLVED: shape */
 void DAMP_ControlBomber(void)
 {
-    int axes = 0, enemy;
-    Point3D origin, target, ray;
-    float time, inv;
-    alien_data *bomb;
-    ssam *sample;
+    int axes = 0;
 
     DAMP_MOVE.vpn = MOTION(damp_loc.mount).vpn;
     damp_loc.pos = MOTION(damp_loc.mount).pos;
     eventPosition.z -= SECONDS * 25.0;
     if (eventPosition.z < 0.0) {
-        eventPosition.z = 0;
         damp_loc.mount->flags |= 16;
+        eventPosition.z = 0;
     }
     if (!(damp_loc.mount->flags & 0x4000000)) {
         if (control.bomber_x_accel) {
@@ -2472,7 +2467,7 @@ void DAMP_ControlBomber(void)
         if (!axes && (mouse_dx || mouse_dy) && mouseon) {
             DAMP_AXES.forward += mouse_dx * (1.0/3);
             DAMP_AXES.side += mouse_dy * (1.0/3);
-            DAMP_AXES.turn = DAMP_AXES.zoom_speed = 0;
+            DAMP_AXES.zoom_speed = DAMP_AXES.turn = 0;
         }
         if (!(axes & 4)) DAMP_LoseInertia(&DAMP_AXES.turn, 2.f/3);
         if (!(axes & 8)) DAMP_LoseInertia(&DAMP_AXES.zoom_speed, 2.f/3);
@@ -2484,7 +2479,11 @@ void DAMP_ControlBomber(void)
         else if (DAMP_AXES.side > 296.f) DAMP_AXES.side = 296;
         if (control.fire) {
             if (DAMP_SIGHT.ready == 999 && CONTROL_STATE.bombs > 0) {
-                double x, y;
+                float time, x, y;
+                Point3D origin, target, ray;
+                int enemy;
+
+                --CONTROL_STATE.bombs;
                 origin = damp_loc.pos;
                 origin.z -= 5.0;
                 x = DAMP_AXES.forward - 300.0;
@@ -2492,17 +2491,18 @@ void DAMP_ControlBomber(void)
                 ray.x = VIEW.norm_mat[0][0] * x + VIEW.norm_mat[0][1] * y;
                 ray.y = VIEW.norm_mat[1][0] * x + VIEW.norm_mat[1][1] * y;
                 ray.z = -600.f / VIEW.width;
-                CONTROL_STATE.bombs--;
                 if (BULLET_TraceTarget(&damp_loc.pos, &ray, 1000, &target, NULL, NULL, 3, 48, 0))
                     time = sqrt((origin.z - target.z) * 2.0 / MOTION(damp_loc.mount).ginertia);
                 else
                     time = 2.5f;
-                inv = 1.f / time;
-                ray.x = (target.x - origin.x) * inv;
-                ray.y = (target.y - origin.y) * inv;
+                ray.x = (target.x - origin.x) * (1.f / time);
+                ray.y = (target.y - origin.y) * (1.f / time);
                 ray.z = 0;
                 enemy = find_named_enemy("XBN_BOMB");
                 if (enemy >= 0) {
+                    alien_data *bomb;
+                    ssam *sample;
+
                     bomb = gen_alien(damp_loc.player_arena, origin.x, origin.y, origin.z, 1, enemy, NULL, 0);
                     bomb->param = 900;
                     MOTION(bomb).scale = 1;
@@ -2532,7 +2532,7 @@ void DAMP_ControlBomber(void)
         } else
             CONTROL_STATE.bomb_delay = 1;
     } else
-        DAMP_AXES.pitch = DAMP_AXES.zoom_speed = 0;
+        DAMP_AXES.zoom_speed = DAMP_AXES.pitch = 0;
     if (damp_loc.mount->hitpts != 10000) {
         hurt_damp2(10000 - damp_loc.mount->hitpts, NULL);
         damp_loc.mount->hitpts = 10000;

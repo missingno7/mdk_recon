@@ -168,8 +168,9 @@ CODE = {}                                                              # object 
 
 
 def start(args):
-    global UNIT, CC
+    global UNIT, CC, BATCH
     UNIT = Unit(*args)
+    BATCH = max(10, min(120, 240000//UNIT.size))     # a batch of the largest functions would hit the compiler timeout
     CC = Compiler(cc.profile(cc.default_profile(UNIT.tu)))
 
 
