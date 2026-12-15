@@ -90,9 +90,25 @@ class Unit:
                     want[i.address-va+1:i.address-va+5] = b'\0\0\0\0'
                     self.goal[i.address-va+1] = t
         self.want = bytes(want[:self.size])
+        self.img = img
         rows = symbols.load()
         rows = rows.get('symbols', rows) if isinstance(rows, dict) else rows
-        self.names = {symbols.external(n, r): int(r['va'], 16) for n, r in rows.items()}
+        self.names = {symbols.external(n, r): int(r['va'], 16) for n, r in rows.items() if r.get('scope', tu) in ('', tu)}
+        self.own = load_json('recovery.json')['tus'].get(tu, {}).get('data_map', {})
+        self.names.update((n, int(v, 16)) for n, v in self.own.items())      # this file's own names win, also over a static's namesake
+
+    def same(self, ref, goal, op):
+        """ref is the address a field refers to, or the bytes of a constant of this TU. Constants count by value."""
+        if not isinstance(ref, bytes):
+            return ref == goal
+        try:
+            orig = bytes(self.img.read_va(goal, 8))
+        except Exception:                                              # a variable without initial value
+            return False
+        if 'ptr' not in op:                                            # the address itself: a string
+            return ref.split(b'\0')[0] == orig.split(b'\0')[0]
+        n = 8 if 'qword' in op else 4
+        return ref[:n] == orig[:n]
 
     def body(self, text):
         a, b = bounds(text, self.name)
@@ -111,7 +127,7 @@ class Unit:
 
         def wrong(i, j, count):
             return [k for k in range(count) for x in range(at[i+k], at[i+k+1])
-                    if x in self.goal and names.get(x-at[i+k]+bt[j+k], self.goal[x]) != self.goal[x]]
+                    if x in self.goal and not self.same(names.get(x-at[i+k]+bt[j+k], self.goal[x]), self.goal[x], a[i+k][2])]
         if got == self.want:
             mask, bad = (1 << len(a))-1, wrong(0, 0, len(a)) if names else []
             for k in bad:
@@ -203,6 +219,14 @@ def unset(body, known=None):
     return out
 
 
+def constant(mod, seg, at, fixed):
+    """Eight bytes of an unnamed constant, or None when the address is something else."""
+    s = mod.segments[seg]
+    if s.name not in ('CONST', 'CONST2') or any((seg, x) in fixed for x in range(at-3, at+8)):
+        return None
+    return bytes(s.data[at:at+8]).ljust(8, b'\0') or None
+
+
 def compile_batch(bodies, code=False):
     """Return {index: (key, size, score, n, d)} for the bodies that compile."""
     u = UNIT
@@ -258,7 +282,8 @@ def compile_batch(bodies, code=False):
         kind, d = f.target[0] & 3, f.target[1]
         fx.setdefault(f.seg, []).append((f.off, u.names.get(mod.externs[d]) if kind == 2 else ('seg', d) if kind == 0 else None,
                                          f.disp or 0))
-    pubs = {(i, o): n for n, i, o, l in mod.publics}
+    pubs = {(i, o): '' if l and n not in u.own else n for n, i, o, l in mod.publics}
+    fixed = {(f.seg, f.off) for f in mod.fixups}
     seen = {}
     for si, seg in enumerate(mod.segments):
         if not seg or not compare.code(seg):
@@ -270,7 +295,11 @@ def compile_batch(bodies, code=False):
         for o, va, disp in offs:
             add = disp+int.from_bytes(data[o:o+4], 'little') & 0xffffffff
             if isinstance(va, tuple):                                  # a public of this TU, or unknown
-                va, add = u.names.get(pubs.get((va[1], add))), 0
+                home, va = va[1], None
+                if (home, add) in pubs:
+                    va, add = u.names.get(pubs[home, add]), 0
+                elif (c := constant(mod, home, add, fixed)) is not None:
+                    refs[o] = c
             if va is not None:
                 refs[o] = va+add & 0xffffffff
             data[o:o+4] = b'\0\0\0\0'
@@ -309,7 +338,8 @@ def inplace(body):
     if not spot:
         return None
     i, o = spot
-    pubs = {(j, p): n for n, j, p, l in mod.publics}
+    pubs = {(j, p): '' if l and n not in u.own else n for n, j, p, l in mod.publics}
+    fixed = {(f.seg, f.off) for f in mod.fixups}
     data, refs = bytearray(mod.segments[i].data), {}
     end = min([p for j, p in pubs if j == i and p > o], default=mod.segments[i].size)
     for f in mod.fixups:
@@ -319,6 +349,8 @@ def inplace(body):
             va = u.names.get(mod.externs[d]) if kind == 2 else u.names.get(pubs.get((d, add))) if kind == 0 else None
             if va is not None:
                 refs[f.off-o] = va+(add if kind == 2 else 0) & 0xffffffff
+            elif kind == 0 and (d, add) not in pubs and (c := constant(mod, d, add, fixed)) is not None:
+                refs[f.off-o] = c
             data[f.off:f.off+4] = b'\0\0\0\0'
     got = bytes(data[o:end])
     while len(got) > u.size and got[-1] == 0:

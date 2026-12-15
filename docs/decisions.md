@@ -499,3 +499,13 @@ the search. Reports: research/round10/.
   the line count or adjust the marked gap.
 - The batch size of the search now shrinks with the function size: draw_damp_ (3.6 KB) hit the compiler timeout with 120
   copies in one file on a loaded machine.
+
+## Round 11 preparation (2026-12-15)
+
+- The search score compares constants by value and honours file scope now. Before, a multiply by an unnamed constant in place of a
+  variable, or by a wrong constant, cost nothing. Nine best versions scored worse afterwards, cyl_bsp_coll_node_ 100 to 352 and
+  damage_area_ 1,055 to 1,292 among them. 259 sampled accepted functions compiled in their own file: all score 0 except three with
+  differences from before this change (a static's namesake in keys.c, two with placement effects of the copy).
+  The gate is not affected: it never used this score.
+- `tools/like.py` searches the original code of accepted functions for an instruction pattern.
+- The search runs its compilers below normal priority.

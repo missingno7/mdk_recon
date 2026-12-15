@@ -43,6 +43,8 @@ Split the work by what each side is good at:
 2. **Spelling is for the search.** `tools/bsearch.py` tries hundreds of thousands of natural variants (declaration
    order, scopes, temporaries, casts, statement and loop forms) in minutes. `tools/bsearch_all.py` runs it over many
    functions and picks up `candidates/<lane>/ready/<va>.c`. Do not hand-tune registers, stack slots or scheduling.
+   When the search stalls, look for the cause of the first difference: `tools/like.py --at VA N` lists accepted functions whose
+   original code has the same instruction pattern, so their source shows a spelling that produces it.
 3. **Hits need judgement.** `tools/bsearch_min.py` reduces a hit to the edits that matter. Find out why the compiler
    needed them and write the natural equivalent (D43). Never publish the mechanical form.
    A version with corrected logic may score worse at first. Queue it anyway: the search recovers the spelling, not the logic.

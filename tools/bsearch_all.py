@@ -91,7 +91,8 @@ def main():
             n = len(runs.get(va, []))
             r = subprocess.run([sys.executable, 'tools/bsearch.py', w['tu'], f"{w['name']}={va[:8]}", '--src', w['src'],
                                 '--minutes', str(a.slice*(1+min(n, 3)/2)), '--jobs', str(a.jobs), '--seed', str(n+1),
-                                '--out', str(a.out), '--key', va], capture_output=True, text=True)
+                                '--out', str(a.out), '--key', va], capture_output=True, text=True,
+                               creationflags=getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))     # its workers and compilers inherit it
             with open(a.out/(va+'.log'), 'a') as f:
                 f.write(r.stdout+r.stderr[-1500:])
             try:
