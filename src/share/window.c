@@ -46,8 +46,8 @@ void hide_window_cursor(void)
         SetCursor(0);
 }
 
-/* UNRESOLVED: relocation sites differ */
-void quit_window(void)
+/* Reconstructed WM_DESTROY handler. The register saves suggest a message parameter pair. */
+__inline void quit_window(WPARAM wparam, LPARAM lparam)
 {
     PostQuitMessage(0);
     quit_game = 1;
@@ -65,8 +65,7 @@ LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 
     switch (message) {
     case WM_DESTROY:
-        PostQuitMessage(0);
-        quit_game = 1;
+        quit_window(wparam, lparam);
         break;
     case WM_ACTIVATE:
         break;

@@ -345,7 +345,13 @@ def reviewed_order(work):
     """Compare the live derivation with the frozen D34 order, ignoring only diagnostic trace fields."""
     frozen = load_json(RESEARCH / "order.json")
     live = load_json(work / "order.json")
-    strip = lambda d: {k: v for k, v in d.items() if k not in DIAGNOSTIC_ORDER_FIELDS}
+    def strip(d):
+        d = {k: v for k, v in d.items() if k not in DIAGNOSTIC_ORDER_FIELDS}
+        # D34d: offsets of the reference sites inside the first module's object move with that module's code;
+        # the module, its rank, the external and its index (which decide the order) are still compared.
+        d["resolution"] = [dict(r, first={k: v for k, v in r["first"].items() if k != "sites"})
+                           for r in d.get("resolution", [])]
+        return d
     return strip(live) == strip(frozen)
 
 

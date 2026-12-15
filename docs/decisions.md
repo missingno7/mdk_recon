@@ -264,3 +264,10 @@ Seven astra xhigh lanes (research/round3/) added 20 STRICT functions: 1,090 -> 1
   DirectInputCreateA thunk), each with instruction sites in research/round3/r3bind/amend.json.
 - r3e `quit_window_` (window.c, 40 B) is held: it moves one intra-object PostQuitMessage site in the frozen D34
   order (78 -> 77) while all .idata bytes stay equal. Publishing it needs a reviewed verifier change (D34d proposal).
+
+## D34d: idata site offsets are diagnostic (2026-12-15)
+Round 3 matched `quit_window_` (window.c), which moved one `PostQuitMessage` reference inside window.c's own
+object from offset 78 to 77. The frozen D34 order records those intra-object site offsets for each import's first
+module. They come from the candidate object, not the oracle, and cannot change the import order; all 3,584 .idata
+bytes and 109 thunks stayed equal. `reviewed_order` now ignores `resolution[*].first.sites`; the first module,
+its rank, the external and its index are still compared (test_idata covers both directions). Approved by the user.

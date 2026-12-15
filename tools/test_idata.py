@@ -61,6 +61,14 @@ class ImportSection(unittest.TestCase):
         self.assertFalse(idata.reviewed_order(self.work))
         dump_json(self.work / "order.json", dict(live, libraries=live["libraries"][::-1]))
         self.assertFalse(idata.reviewed_order(self.work))
+        moved = [dict(r, first=dict(r["first"], sites=[[s, o + 1] for s, o in r["first"]["sites"]]))
+                 for r in live["resolution"]]
+        dump_json(self.work / "order.json", dict(live, resolution=moved))
+        self.assertTrue(idata.reviewed_order(self.work))  # D34d: site offsets inside a module may move
+        ranked = [dict(r, first=dict(r["first"], module_rank=r["first"]["module_rank"] + 1))
+                  for r in live["resolution"]]
+        dump_json(self.work / "order.json", dict(live, resolution=ranked))
+        self.assertFalse(idata.reviewed_order(self.work))  # the first module may not
 
     def test_reorder(self):
         seq = self.seq.copy()

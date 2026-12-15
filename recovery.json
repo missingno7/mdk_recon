@@ -9015,13 +9015,19 @@
      "-fpi"
     ]
    },
-   "source_sha256": "43dd7beca3d02d8e5ae3eea39d26b6ef08831383b27aac9ebd5163329900d137",
-   "preprocessed_sha256": "75627824eb1fa7c9c752a5aab80bafd20b933421de6ad52fbf0437925e31fa07",
+   "source_sha256": "494aacab6e0f9bedc6a138ed9cd79b7928d1bb9fe65cfa210d859aa83adefcfa",
+   "preprocessed_sha256": "f0123a487d3154e1ffb3abc16558b76e878ec0998ff63e7b65592509cc30f4c0",
    "functions": {
     "hide_window_cursor_": {
      "va": "0046fc10",
      "size": 68,
      "local": false
+    },
+    "quit_window_": {
+     "va": "0046fc54",
+     "size": 32,
+     "local": true,
+     "held-boundary": "0046fc10 terminal + alignment"
     },
     "center_window_cursor_": {
      "va": "0046fc74",
