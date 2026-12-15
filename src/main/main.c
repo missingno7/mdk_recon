@@ -64,43 +64,8 @@ extern ENDLEV endlev;
 
 extern int cheat_mask, code_pending, ignore_cpu, force_hel;
 
-enum modetype {
-    ModeOptions, ModeIntro, ModeFreefall, ModeTraversal, ModeSVGA,
-    ModeStream, ModeStats, ModeLastSave, ModeFinish
-};
-
-enum submodetype {
-    SubModeNone, SubModeLoad, SubModeSound, SubModeJoy, SubModeMouse,
-    SubModeKey, SubModePerf, SubModeDisplay, SubModeSave, SubModeAbort,
-    SubModeHelp, SubModeOptions, SubModeHMI, SubModeD3D = 14
-};
-
-/* StateStruct on PC has byte-sized modes. The last five members
- * extend the PS1 definition. */
-#pragma pack(1)
-typedef struct {
-    int quit_game;
-    enum modetype game_state;
-    enum submodetype menu_mode;
-    int help, level_index, alert_level;
-    float town_ticks, town_duration, last_time_left;
-    int timer_mode, enable_sound, camera_noroll, tri_is_floor, unknown_2e;
-    int demo_mode_on;
-    FILE *demo_list_fp;
-    int joystick, test_toggle, illegal_demo, drawscreen, frame_count;
-    int pickup_codes, view_codes, detail_codes, cheat_mode, level_select, extra_codes;
-    int lock_controls, autorecord, idle_ticks;
-    int interobject_polysort, bsp_split_aliens, double_buffer, effects_detail;
-    int no_die, suppress_abort;
-    unsigned long blink_counter;
-    int pause_enabled, cpu_type;
-    char *travname;
-    int debug_enabled, intro_active, language, backdraw, sound_only, check_disc;
-    int check_speed, unknown_b6, unknown_ba, initial_health, unknown_c2;
-} StateStruct;
-#pragma pack()
-/* The mode bytes follow the first int of the packed state. */
-#define state (*(StateStruct *)&quit_game)
+#include "state.h"
+#define state GAME_STATE
 #include "mouse.h"
 #include "keys.h"
 #include "joystick.h"

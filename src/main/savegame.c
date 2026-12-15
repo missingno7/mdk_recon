@@ -474,16 +474,16 @@ void SAVE_WriteTravData(void)
     copy = damp_loc;
     STORE_ARENA(copy.player_arena);
     STORE_ID(copy.attachment);
-    STORE_ARENA(copy.second_arena);
+    STORE_ARENA(copy.arenashow);
     STORE_ID(copy.focus);
-    copy.contact1 = NULL;
-    copy.contact2 = NULL;
-    copy.contact3 = NULL;
-    copy.contact4 = NULL;
+    copy.song_a = NULL;
+    copy.song_b = NULL;
+    copy.previous_song_a = NULL;
+    copy.previous_song_b = NULL;
     STORE_ARENA(copy.g_current_arena);
-    STORE_ARENA(copy.from);
-    STORE_ARENA(copy.to);
-    STORE_ARENA(copy.next);
+    STORE_ARENA(copy.oldarena);
+    STORE_ARENA(copy.oldarenashow);
+    STORE_ARENA(copy.song_overlay);
     STORE_ID(copy.platform_object);
     for (i = 0; i < 16; i++)
         copy.palette[i] = NULL;
@@ -700,16 +700,16 @@ int SAVE_ReadTravData(void)
     LOAD_ID(alternate_target);
     LOAD_ARENA(damp_loc.player_arena);
     LOAD_ID(damp_loc.attachment);
-    LOAD_ARENA(damp_loc.second_arena);
+    LOAD_ARENA(damp_loc.arenashow);
     LOAD_ID(damp_loc.focus);
-    damp_loc.contact1 = NULL;
-    damp_loc.contact2 = NULL;
-    damp_loc.contact3 = NULL;
-    damp_loc.contact4 = NULL;
+    damp_loc.song_a = NULL;
+    damp_loc.song_b = NULL;
+    damp_loc.previous_song_a = NULL;
+    damp_loc.previous_song_b = NULL;
     LOAD_ARENA(damp_loc.g_current_arena);
-    LOAD_ARENA(damp_loc.from);
-    LOAD_ARENA(damp_loc.to);
-    LOAD_ARENA(damp_loc.next);
+    LOAD_ARENA(damp_loc.oldarena);
+    LOAD_ARENA(damp_loc.oldarenashow);
+    LOAD_ARENA(damp_loc.song_overlay);
     LOAD_ID(damp_loc.platform_object);
     for (i = 0; i < 16; i++)
         damp_loc.palette[i] = NULL;
@@ -745,14 +745,14 @@ int SAVE_ReadTravData(void)
     }
     arena = damp_loc.g_current_arena;
     damp_loc.g_current_arena = NULL;
-    damp_loc.next = NULL;
-    damp_loc.transition = 0;
-    damp_loc.neighbour = 0;
-    damp_loc.disable_neighbour_test = 0;
+    damp_loc.song_overlay = NULL;
+    damp_loc.song_loading = 0;
+    damp_loc.corr_loading = 0;
+    damp_loc.mat_loading = 0;
     force_load_arena(arena);
     show_arena(damp_loc.player_arena);
-    if (damp_loc.second_arena)
-        show_arena(damp_loc.second_arena);
+    if (damp_loc.arenashow)
+        show_arena(damp_loc.arenashow);
     traversal_resume();
     return 1;
 }

@@ -30,11 +30,11 @@ typedef struct bsp_object {
 } BspObject;
 #pragma pack()
 
-extern int damp_firing, cutscene, damp_anim, damp_animlast, damp_animframe;
+extern int damp_firing, cutscene, damp_anim;
 extern int scope_view, sniper_mode, damp_snipergo, camera_noroll, drawscreen;
 extern int white_flash, red_flash, last_white_flash, last_red_flash;
 extern float damp_vpn, camera_shake;
-extern int faded;
+extern int damp_fadedout;
 extern void sniper_forceout(void), damp_chaingunsound(int), airstrike_anim(int);
 extern void finish_init(int show_flic);
 extern float DISTANCE2(Point3D *a, Point3D *b);
@@ -82,28 +82,34 @@ void cinematic_init(void)
     }
 }
 
-/* UNRESOLVED: same-size */
+/* Animation prefix shared with DampAnim in tr_damp.h. */
+typedef struct {
+    int arenaShowOn, anim, last, frame;
+} MuseAnimation;
+#define MUSE_ANIM (*(MuseAnimation *)damp_loc.camera)
+#define MUSE_ACTION (*(int *)(damp_loc.inventory + 0x2c))
+
 void muse5_plane(alien_data *alien)
 {
     airstrike_anim(1);
-    if (faded) {
+    if (damp_fadedout) {
         strike_fade_in(8, menu_palette);
-        faded = 0;
+        damp_fadedout = 0;
     }
+    camera_alien = alien;
     damp_loc.pos = MOTION(alien).pos;
     damp_vpn = MOTION(alien).vpn;
     MOTION(alien).pos.y += 4;
-    damp_animlast = 100;
-    damp_anim = 100;
-    camera_alien = alien;
-    cutscene = 71;
     last_camdist = 10;
     last_pos = damp_loc.pos;
-    last_pos.x -= 10;
+    last_pos.x -= last_camdist;
     last_pos.z += 8;
-    last_vpn = 90 - damp_vpn;
     last_zang = 0;
-    damp_animframe = 0;
+    last_vpn = 90 - damp_vpn;
+    MUSE_ANIM.last = 100;
+    MUSE_ANIM.anim = 100;
+    MUSE_ANIM.frame = 0;
+    MUSE_ACTION = 71;
 }
 
 

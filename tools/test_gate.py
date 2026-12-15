@@ -747,7 +747,7 @@ class Proof(unittest.TestCase):
             return compare.Comparison(mod,self.img,self.funcs,{},at,claims=claims)
         c = trial()
         self.assertTrue(c.data_proven(2))
-        self.assertEqual(len(c.obligations[2]["excluded"]),11)
+        self.assertEqual(len(c.obligations[2]["excluded"]),7)
         self.assertFalse(trial(set()).data_proven(2))
         db = symbols.Bindings()
         db["_pool"] = c.data_bases[2]

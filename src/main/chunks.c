@@ -592,7 +592,7 @@ void CHUNK_CreateFaceNormal(Point3D *verts, Triangle *tri, Point3D *n)
     n->z *= a.x;
 }
 
-extern arena_struct *damp_arena, *damp_arenashow;
+extern Damp damp_loc;
 
 #define BEFORE(a,b) ((a)->priority < (b)->priority || \
     ((a)->priority == (b)->priority && (a)->life < (b)->life))
@@ -609,7 +609,7 @@ release:
             CHUNK_ReleaseChunk(me);
             me = next;
         } else if (me->newarena) {
-            if (me->newarena == damp_arena || me->newarena == damp_arenashow) {
+            if (me->newarena == damp_loc.player_arena || me->newarena == damp_loc.arenashow) {
                 next = me->next;
                 me->next->prev = me->prev;
                 me->prev->next = me->next;
@@ -1195,8 +1195,8 @@ static chunk *CHUNK_SpawnStreamer(chunk *him)
     return me;
 }
 
-extern int damp_activepowerup, damp_mat_loading;
-extern Point3D damp_loc;
+
+
 extern void stats_registeralienkill(alien_data *me);
 extern void destroy_alien(alien_data *alien, Point3D *pos, float yaw);
 extern float atand2pos(float y, float x);
@@ -1209,7 +1209,7 @@ static int CHUNK_RunStreamerStart(chunk *me)
     chunk *newstr;
     alien_data *al;
     int pass, ntarg;
-    damp_activepowerup = 1;
+    damp_loc.activepowerup = 1;
     me->dmat[3] += g_frame_dt * 720.0;
     frac = me->dmat[3] * (1.0/1440);
     sincosd(me->dmat[3] + me->dmat[4], &sind, &cosd);
@@ -1246,8 +1246,8 @@ static int CHUNK_RunStreamerStart(chunk *me)
         ntarg = 0;
         for (pass = 0; pass < 2; ++pass) {
             if (!pass) al = me->arena->alive_alien;
-            else if (me->arena != damp_arena) al = damp_arena->alive_alien;
-            else if (damp_arenashow && !damp_mat_loading) al = damp_arenashow->alive_alien;
+            else if (me->arena != damp_loc.player_arena) al = damp_loc.player_arena->alive_alien;
+            else if (damp_loc.arenashow && !damp_loc.mat_loading) al = damp_loc.arenashow->alive_alien;
             else break;
             for (; al; al = al->next) {
                 if (!al->alive || (al->flags & 0x30)) continue;
@@ -1261,17 +1261,16 @@ static int CHUNK_RunStreamerStart(chunk *me)
     return 0;
 }
 
-/* UNRESOLVED */
 static int CHUNK_RunStreamer(chunk *me)
 {
-    Point3D inter, start, alpos, end;
+    Point3D end, start, alpos, inter;
     BspNode *hit;
     alien_data *alien, *next;
-    float bf, len, xdif, ydif, avpn;
-    damp_activepowerup = 1;
-    end.x = me->spd[0] * (double)g_frame_dt + (start.x = me->mat[3]);
-    end.y = me->spd[1] * (double)g_frame_dt + (start.y = me->mat[7]);
-    end.z = me->spd[2] * (double)g_frame_dt + (start.z = me->mat[11]);
+    float bf, xdif, ydif, avpn;
+    damp_loc.activepowerup = 1;
+    end.x = me->spd[0] * g_timing.g_frame_dt + (start.x = me->mat[3]);
+    end.y = me->spd[1] * g_timing.g_frame_dt + (start.y = me->mat[7]);
+    end.z = me->spd[2] * (double)g_timing.g_frame_dt + (start.z = me->mat[11]);
     hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
     if (hit) {
         bf = -2.0 * (hit->pln.A*me->spd[0] + hit->pln.B*me->spd[1] + hit->pln.C*me->spd[2]);
@@ -1301,11 +1300,10 @@ static int CHUNK_RunStreamer(chunk *me)
         alpos.x = (alien->bbox.min.x + alien->bbox.max.x) * 0.5;
         alpos.y = (alien->bbox.min.y + alien->bbox.max.y) * 0.5;
         alpos.z = (alien->bbox.min.z + alien->bbox.max.z) * 0.5;
-        xdif = alpos.x - damp_loc.x;
-        ydif = alpos.y - damp_loc.y;
+        xdif = alpos.x - damp_loc.pos.x;
+        ydif = alpos.y - damp_loc.pos.y;
         avpn = atand2pos(ydif, xdif);
-        if (alien->hitpts < 65000)
-            alien->hitpts -= g_frame_ticks * 2;
+        if (alien->hitpts < 65000) alien->hitpts -= g_timing.g_frame_ticks * 2;
         alien->hitPart = -1;
         alien->hitAngle = avpn;
         alien->hitPitch = 0;
@@ -1313,9 +1311,9 @@ static int CHUNK_RunStreamer(chunk *me)
             stats_registeralienkill(alien);
             destroy_alien(alien, &alpos, avpn + 180);
         }
-        me->life -= g_frame_ticks;
+        me->life -= g_timing.g_frame_ticks;
     }
-    me->life -= g_frame_ticks;
+    me->life -= g_timing.g_frame_ticks;
     if (me->life <= 0) return 1;
     STREAMER_Update(STR(me)->stream);
     start.x = me->spd[0] * 30;
@@ -1327,6 +1325,7 @@ static int CHUNK_RunStreamer(chunk *me)
         me->spd[2] = start.z * (1.0f/30);
     }
     if (STR(me)->target && STR(me)->target->hitpts > 0) {
+        float len;
         alien = STR(me)->target;
         alpos.x = (alien->bbox.min.x + alien->bbox.max.x) * 0.5;
         alpos.y = (alien->bbox.min.y + alien->bbox.max.y) * 0.5;
@@ -1360,19 +1359,19 @@ void CHUNK_DrawStreamer(struct bsp_object *obj)
 extern struct BspNode *intersect_bsp(Point3D *, Point3D *, struct BspNode *,
                                      Triangle *, Point3D *, Point3D *);
 extern arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
-/* UNRESOLVED: same-size */
+/* Follows the object from arena to arena. */
 static struct BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start,
                                               Point3D *end, Point3D *inter)
 {
     arena_struct *arena = me->arena;
     struct BspNode *hit;
     hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
-    if (!hit && me->arena != damp_arena) {
-        arena = damp_arena;
+    if (!hit && me->arena != damp_loc.player_arena) {
+        arena = damp_loc.player_arena;
         hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
     }
-    if (!hit && damp_arenashow && !damp_mat_loading && me->arena != damp_arenashow) {
-        arena = damp_arenashow;
+    if (!hit && damp_loc.arenashow && !damp_loc.mat_loading && me->arena != damp_loc.arenashow) {
+        arena = damp_loc.arenashow;
         hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
     }
     if (hit) {

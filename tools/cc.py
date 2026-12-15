@@ -91,12 +91,12 @@ def compile_one(src, out, flags=None, inst=None, tool=None, extra_include=(), as
             cmd = [str(exe), *flags, str(rel), "/Founit.obj"]
             if "/EP" in flags:
                 # CL emits preprocessed C on stdout. Preserve byte encoding.
-                r = subprocess.run(cmd, env=env, cwd=td, capture_output=True, timeout=120)
+                r = subprocess.run(cmd, env=env, cwd=td, capture_output=True, timeout=int(os.environ.get('CC_TIMEOUT', 120)))
                 if not r.returncode and r.stdout:
                     out.parent.mkdir(parents=True, exist_ok=True)
                     out.write_bytes(r.stdout)
                 return r.returncode or int(not r.stdout), r.stderr.decode("latin-1")
-        r = subprocess.run(cmd, env=env, cwd=td, capture_output=True, text=True, timeout=120)
+        r = subprocess.run(cmd, env=env, cwd=td, capture_output=True, text=True, timeout=int(os.environ.get('CC_TIMEOUT', 120)))
         text = r.stdout + r.stderr
         if r.returncode == 0 and obj.is_file() and obj.stat().st_size:
             out.parent.mkdir(parents=True, exist_ok=True)

@@ -5,9 +5,13 @@
 extern long video_left, video_top, previous_video_left, previous_video_top;
 extern Surface *primary_surface, *back_surface, *render_target;
 extern int double_buffered;
+#include "state.h"
+/* Two screen positions, each an x, y pair. */
+typedef struct { long x, y; } ScreenPos;
+#define VIDEO_POS (*(ScreenPos *)&video_left)
+#define PREVIOUS_VIDEO_POS (*(ScreenPos *)&previous_video_left)
 #include "palette_win32.h"
 extern RGBQUAD palette_rgb[256];
-/* UNRESOLVED: shape */
 void move_video_view(long left, long top, long previous_left, long previous_top)
 {
     BltFx fx;
@@ -19,20 +23,20 @@ void move_video_view(long left, long top, long previous_left, long previous_top)
 
     fx.size = sizeof(fx);
     fx.fill_color = 0;
-    min_left = video_left;
-    if (video_left < previous_video_left) {
-        rect.left = video_left + 600;
-        rect.right = previous_video_left + 601;
-        rect.top = video_top;
-        rect.bottom = video_top + 360;
+    min_left = VIDEO_POS.x;
+    if (VIDEO_POS.x < PREVIOUS_VIDEO_POS.x) {
+        rect.left = VIDEO_POS.x + 600;
+        rect.right = PREVIOUS_VIDEO_POS.x + 601;
+        rect.top = VIDEO_POS.y;
+        rect.bottom = VIDEO_POS.y + 360;
         strip_width = rect.right - rect.left;
         render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
-    } else if (video_left > previous_video_left) {
-        min_left = previous_video_left;
-        rect.left = previous_video_left - 1;
-        rect.right = video_left;
-        rect.top = video_top;
-        rect.bottom = video_top + 360;
+    } else if (VIDEO_POS.x > PREVIOUS_VIDEO_POS.x) {
+        min_left = PREVIOUS_VIDEO_POS.x;
+        rect.left = PREVIOUS_VIDEO_POS.x - 1;
+        rect.right = VIDEO_POS.x;
+        rect.top = VIDEO_POS.y;
+        rect.bottom = VIDEO_POS.y + 360;
         strip_width = rect.right - rect.left;
         render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
     } else {
@@ -40,25 +44,25 @@ void move_video_view(long left, long top, long previous_left, long previous_top)
     }
 
     strip_width += 600;
-    if (previous_video_top > video_top) {
+    if (PREVIOUS_VIDEO_POS.y > VIDEO_POS.y) {
         rect.left = min_left;
         rect.right = min_left + strip_width;
-        rect.top = video_top + 360;
-        rect.bottom = previous_video_top + 361;
+        rect.top = VIDEO_POS.y + 360;
+        rect.bottom = PREVIOUS_VIDEO_POS.y + 361;
         render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
-    } else if (previous_video_top < video_top) {
+    } else if (PREVIOUS_VIDEO_POS.y < VIDEO_POS.y) {
         rect.left = min_left;
         rect.right = min_left + strip_width;
-        rect.top = previous_video_top - 1;
-        rect.bottom = video_top;
+        rect.top = PREVIOUS_VIDEO_POS.y - 1;
+        rect.bottom = VIDEO_POS.y;
         render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
     }
-    if (double_buffered)
+    if (GAME_STATE.double_buffer)
         primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
-    previous_video_top = previous_top;
-    video_left = left;
-    video_top = top;
-    previous_video_left = previous_left;
+    PREVIOUS_VIDEO_POS.y = previous_top;
+    VIDEO_POS.x = left;
+    VIDEO_POS.y = top;
+    PREVIOUS_VIDEO_POS.x = previous_left;
 }
 
 void end_frame(void)

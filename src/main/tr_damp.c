@@ -464,9 +464,9 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
         end.z = trace.start.z + dz;
         flags = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 4, BSP_DATA(damp_loc.player_arena),
                              step, plane, pushdampcallback);
-        if (!flags && damp_loc.second_arena && !damp_loc.disable_neighbour_test && DAMP_CAMERA.arenaShowOn && !damp_loc.mount) {
+        if (!flags && damp_loc.arenashow && !damp_loc.mat_loading && DAMP_CAMERA.arenaShowOn && !damp_loc.mount) {
             end = trace.result;
-            flags = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 0, BSP_DATA(damp_loc.second_arena),
+            flags = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 0, BSP_DATA(damp_loc.arenashow),
                                  step, plane, pushdampcallback);
         }
         dx = trace.result.x - trace.start.x;
@@ -1236,7 +1236,7 @@ void DAMP_StandardControls(void)
             activate_wmib();
         else if (player.npickups) {
             if (player.pickups[player.activepickup].type != 6 &&
-                (!damp_loc.floorState[0] ||
+                (!damp_loc.activepowerup ||
                  player.pickups[player.activepickup].type == 1 ||
                  player.pickups[player.activepickup].type == 8 ||
                  player.pickups[player.activepickup].type == 9)) {
@@ -1713,10 +1713,10 @@ void DAMP_CheckHang(void)
             arena = damp_loc.player_arena;
             break;
         }
-        if (damp_loc.second_arena && !damp_loc.disable_neighbour_test) {
-            node = intersect_floor_bsp(&from, &to, BSP_DATA(damp_loc.second_arena), &hit);
+        if (damp_loc.arenashow && !damp_loc.mat_loading) {
+            node = intersect_floor_bsp(&from, &to, BSP_DATA(damp_loc.arenashow), &hit);
             if (node) {
-                arena = damp_loc.second_arena;
+                arena = damp_loc.arenashow;
                 break;
             }
         }
@@ -1878,7 +1878,7 @@ void DAMP_ApplyGravity(void)
     air.y = air.x = 0;
     air.z = DAMP_AIR.zvel;
     if (FAN_Check(damp_loc.player_arena, &damp_loc.pos, &air, 1) ||
-        (damp_loc.second_arena && !damp_loc.disable_neighbour_test && FAN_Check(damp_loc.second_arena, &damp_loc.pos, &air, 1))) {
+        (damp_loc.arenashow && !damp_loc.mat_loading && FAN_Check(damp_loc.arenashow, &damp_loc.pos, &air, 1))) {
         DAMP_AIR.zvel = air.z;
         if (DAMP_ANIM.priority == 7) DAMP_ANIM.priority = 0;
         next_damp_anim = 701;
@@ -2263,14 +2263,14 @@ void DAMP_ControlSnowBoard(void)
     probe = front;
     probe.z += 3.0;
     if (intersect_floor_bsp(&probe, &front, BSP_DATA(damp_loc.player_arena), &hit) ||
-        (damp_loc.second_arena && !damp_loc.disable_neighbour_test && intersect_bsp(&probe, &front, BSP_DATA(damp_loc.second_arena), &hit))) {
+        (damp_loc.arenashow && !damp_loc.mat_loading && intersect_bsp(&probe, &front, BSP_DATA(damp_loc.arenashow), &hit))) {
         front = hit;
         contacts |= 1;
     }
     probe = rear;
     probe.z += 3.0;
     if (intersect_floor_bsp(&probe, &rear, BSP_DATA(damp_loc.player_arena), &hit) ||
-        (damp_loc.second_arena && !damp_loc.disable_neighbour_test && intersect_bsp(&probe, &rear, BSP_DATA(damp_loc.second_arena), &hit))) {
+        (damp_loc.arenashow && !damp_loc.mat_loading && intersect_bsp(&probe, &rear, BSP_DATA(damp_loc.arenashow), &hit))) {
         rear = hit;
         contacts |= 2;
     }

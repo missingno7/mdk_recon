@@ -18,6 +18,6 @@ void xform_pt3D2D(Point3D2D *pt);
 void d3d_submit_line(Point3D2D *, Point3D2D *, int, int);
 void d3d_submit_triangle(int, int, Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
-void d3d_submit_polygon(Point3D2D *, TexUV *, int, int);
+void d3d_submit_fan(Point3D2D *, TexUV *, int, int);
 
 #endif

@@ -49,6 +49,8 @@ Split the work by what each side is good at:
    needed them and write the natural equivalent (D43). Never publish the mechanical form.
    A version with corrected logic may score worse at first. Queue it anyway: the search recovers the spelling, not the logic.
    Keep the line count of files that pass `__LINE__`.
+   When a function reads globals, run `tools/members.py` on it, also from the plain `src/` version: reading a global as a member of its
+   structure (`damp_loc`, `GAME_STATE`) instead of a separate `extern` changes the code, and the search cannot try that.
 4. **Only the gate proves a match.** `tools/pubmk.py`, then `tools/promote.py`. Search results are leads.
 
 A near miss is almost always our own spelling, not missing context: about 900 accepted functions have identical code

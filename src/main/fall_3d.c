@@ -2328,19 +2328,28 @@ typedef struct {
     unsigned short colors[9 * 256];
 } Landscape;
 #pragma pack()
-void draw_fall_landscape(Landscape *);
-/* UNRESOLVED: shape */
+void scale_words(Landscape *);
 void FALL3D_RenderLandscape(void)
 {
-    Landscape land;
+    float sy;
     BLIT city;
-    float x, y, sx, sy, cx, cy;
-    int row, nrows, i, width, shift;
-    byte *pod, *bg, *src, *dst;
+    float y, cx;
+    byte *dst, *bg, *src;
+    float sx;
+    int shift, row;
+    float cy;
+    byte *pod;
+    float x;
+    int nrows, i;
+    Landscape land;
+    int width;
 
     x = 512.0 + VIEW.vrp.x * 0.36;
     y = 824.0 + fall.time * 0.030303030303030304 /* 1/33 */ * -624.0 - VIEW.vrp.y * 0.36;
-    land.lut = fall.cloudLUTs + (fall.cloudcolour & ~255);
+    {
+        int cloudcolour = fall.cloudcolour;
+        land.lut = fall.cloudLUTs + (cloudcolour & ~255);
+    }
     sy = sx = VIEW.vrp.z * (1.0 / 5280.0);
     cx = -(VIEW.vrp.x * 0.36);
     cy = VIEW.vrp.y * 0.36;
@@ -2359,8 +2368,11 @@ void FALL3D_RenderLandscape(void)
         dst = bg - width;
         src = pod + 32 - width;
         while (width--) {
-            *dst++ = *src++;
-            *dst++ = *src++;
+            byte pixel = *src++;
+
+            *dst++ = pixel;
+            pixel = *src++;
+            *dst++ = pixel;
         }
         bg += 1024;
         pod += 64;
@@ -2387,12 +2399,12 @@ void FALL3D_RenderLandscape(void)
         fall.cloudframe = 0;
     land.cloud = fall.clouds[fall.cloudframe];
     land.step_x = land.du >> 16;
-    land.step_y = (land.dv >> 16) * 1024;
     land.u <<= 16;
     land.v <<= 16;
     land.du <<= 16;
+    land.step_y = (land.dv >> 16) * 1024;
     land.dv <<= 16;
-    draw_fall_landscape(&land);
+    scale_words(&land);
     unlockFrame();
 
     city.x = inasm_fistp(cx);

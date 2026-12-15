@@ -509,3 +509,31 @@ the search. Reports: research/round10/.
   The gate is not affected: it never used this score.
 - `tools/like.py` searches the original code of accepted functions for an instruction pattern.
 - The search runs its compilers below normal priority.
+
+## Round 11 integration notes (2026-12-15)
+
+1,182 / 431,113 B to 1,191. Seven Astra lanes worked on 51 stalled functions. Reports: research/round11/.
+
+- **Structure membership of a global matters.** Watcom schedules and reuses loads differently when a global is read as a member of a
+  larger structure than when it is a separate `extern`. Eight functions became exact by this or by a lane's structure fix, most of
+  them straight from the readable version in `src/`. The search could not find it, because it edits function bodies, not
+  declarations, and its best versions had moved away from the source that was right.
+- The structures are not chosen to fit. The PS1 symbols give the global `state` with its type and field order, and the PC addresses
+  have the same spacing (`StateStruct`, now `src/include/state.h`). The save game copies the player object as one block of 724
+  bytes (`Damp`, `src/include/traverse.h`, which now has a named field for nearly every offset). Where a field is listed in the PS1
+  symbols as a variable of its own (the `damp_` names), the membership on PC rests on the layout, the block copy and the code.
+  `VIDEO_POS` / `PREVIOUS_VIDEO_POS` in winvideo.c are weaker: two adjacent x, y pairs, inferred from the code only.
+- `tools/members.py` probes one function for this: each global as its own structure, inside `damp_loc`, or grouped with its neighbours.
+- **The reverse also holds.** Changing every file to the structure view breaks accepted functions (for `state`: STREAM_Draw_,
+  DRAW_objects_, options_action_). Some original files did name the fields as separate variables, or our spelling there
+  compensates. So convert per function and keep what the bytes show, not wholesale.
+- BulletTurn_ came from a lane's natural version (21 points off) plus one search edit: the angle and the returned error share a variable.
+- `test_gate.test_diff_peer` counts the literal references of muse5.c that lie in functions which still differ. Its expected number
+  went from 11 to 7, because muse5_plane_ is now equal. Checked against the committed source: the four entries that left are
+  00477a45, 00477a62, 00477a76 and 00477a8e, all inside muse5_plane_, and none was added. The verifier is unchanged.
+- **DRAW_objects_nosort_ (0040e018, 556 B) is byte-exact and held** (research/round11/held/0040e018.patch). With it drawobj.c is complete,
+  and the D39 order check then finds 12 unexplained bytes between its _BSS end 00501444 and draw_tri.c's 00501450. draw_tri.c's _BSS
+  would need alignment 16, as abortcon.c's does for SOUND_ProcessConicSound_ (round 7, r7align). findhit.c, bni.c and d3d_device.c
+  show the same. No type was added for this: which headers the originals included is still unproved. D39 is unchanged.
+  Nearly all files that use Win32 start on 16-byte addresses, which fits a shared `windows.h` (its LONGLONG gives alignment 16).
+  d3d_init.c (00581e98) is the counterexample that needs an explanation first.

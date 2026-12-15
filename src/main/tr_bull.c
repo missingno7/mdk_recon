@@ -537,35 +537,72 @@ void BulletMoveHome(bullet_data *b)
     }
     BulletMoveNormal(b);
 }
-/* UNRESOLVED: stack-slots */
+/* Turns the bullet towards target. Returns the remaining angle error. */
 float BulletTurn(bullet_data *b, Point3D *target)
 {
-    float angle, dx, dy, dz, turn, delta, error;
-    dx=target->x-b->pos.x; dy=target->y-b->pos.y; dz=target->z-b->pos.z;
-    if (!dx && !dy) angle=b->vpn;
-    else angle=atand2pos(dy,dx);
-    delta=angle-b->vpn;
-    if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
-    else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
-    turn=g_frame_dt*540.0f;
-    error=(float)fabs(delta);
-    if (delta>0.0f) { if (b->angvel[0]<0.0) b->angvel[0]=0; b->angvel[0]+=turn; if (b->angvel[0]>270) b->angvel[0]=270; }
-    else if (delta<0.0f) { if (b->angvel[0]>0.0) b->angvel[0]=0; b->angvel[0]-=turn; if (b->angvel[0]<-270) b->angvel[0]=-270; }
-    else b->angvel[0]=0;
-    turn=b->angvel[0]*g_frame_dt;
-    if (delta>0) { if (turn>delta) turn=delta; }
-    else if (delta<0 && turn<delta) turn=delta;
-    b->vpn+=turn;
-    if (b->vpn>=360.0f) b->vpn-=360.0f;
-    if (b->vpn<0) b->vpn+=360.0f;
-    dx=(float)sqrt(dx*dx+dy*dy);
-    delta=360.0f-atand2pos(dz,dx)-b->vpnz;
-    if (delta>180.0f) delta-=(int)((delta+180.0f)*(1.0f/360.0f))*360.0;
-    else if (delta<(float)-180.0) delta+=(int)((180.0f-delta)*(1.0f/360.0f))*360.0;
-    error+=(float)fabs(delta);
-    turn=g_frame_dt*120.0f;
-    if (delta>0.0f) { if (turn>delta) turn=delta; b->vpnz+=turn; }
-    else if (delta<0.0f) { float down=-delta; if (turn>down) turn=down; b->vpnz-=turn; }
+    float dx, dy, dz, turn, delta, error;
+
+    dx = target->x - b->pos.x;
+    dy = target->y - b->pos.y;
+    dz = target->z - b->pos.z;
+
+    if (!dx && !dy) error = b->vpn;
+    else error = atand2pos(dy, dx);
+    delta = error - b->vpn;
+    if (delta > 180.0f)
+        delta -= (int)((delta + 180.0f) * (1.0f / 360.0f)) * 360.0;
+    else if (delta < (float)-180.0)
+        delta += (int)((180.0f - delta) * (1.0f / 360.0f)) * 360.0;
+
+    turn = 540.0f;
+    turn *= g_frame_dt;
+    {
+        float yaw_error = (float)fabs(delta);
+        error = yaw_error;
+    }
+    if (delta > 0.0f) {
+        if (b->angvel[0] < 0.0) b->angvel[0] = 0;
+        b->angvel[0] += turn;
+        if (b->angvel[0] > 270) b->angvel[0] = 270;
+    } else if (delta < 0.0f) {
+        if (b->angvel[0] > 0.0) b->angvel[0] = 0;
+        b->angvel[0] -= turn;
+        if (b->angvel[0] < -270) b->angvel[0] = -270;
+    } else b->angvel[0] = 0.0;
+
+    turn = b->angvel[0] * g_frame_dt;
+    if (delta > 0) {
+        if (turn > delta) turn = delta;
+    } else if (delta < 0 && turn < delta) turn = delta;
+    b->vpn += turn;
+    if (b->vpn >= 360.0f) b->vpn -= 360.0f;
+    if (b->vpn < 0) b->vpn += 360.0f;
+
+    {
+        double distance = sqrt(dx*dx + dy*dy);
+        dx = (float)distance;
+    }
+    {
+        float pitch = atand2pos(dz, dx);
+        delta = 360.0f - pitch - b->vpnz;
+    }
+    if (delta > 180.0f)
+        delta -= (int)((delta + 180.0f) * (1.0f / 360.0f)) * 360.0;
+    else if (delta < (float)-180.0)
+        delta = delta + (int)((180.0f - delta) * (1.0f / 360.0f)) * 360.0;
+    error += (float)fabs(delta);
+
+    {
+        float dt = g_frame_dt;
+        turn = dt * 120.0f;
+        if (delta > 0.0f) {
+            if (turn > delta) turn = delta;
+            b->vpnz += turn;
+        } else if (delta < 0.0f) {
+            if (turn > -delta) turn = -delta;
+            b->vpnz -= turn;
+        }
+    }
     return error;
 }
 

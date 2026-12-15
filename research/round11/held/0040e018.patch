@@ -1,0 +1,49 @@
+diff --git a/src/share/drawobj.c b/src/share/drawobj.c
+index 3618a8b..821fa77 100644
+--- a/src/share/drawobj.c
++++ b/src/share/drawobj.c
+@@ -2,6 +2,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include "drawtri.h"
++#include "state.h"
+ #include "materials.h"
+ #include "xform3d.h"
+ 
+@@ -202,15 +203,15 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
+     }
+     DRAW_PopVertexSpaceState();
+ }
+-/* UNRESOLVED: same-size */
+ void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned long hide_mask)
+ {
+-    int part, i;
+     Triangle *tri;
++    int part, i;
+     Point3D point;
+     float facing;
++    Point3D2D *vertices;
+ 
+-    tri_is_floor = 0;
++    GAME_STATE.tri_is_floor = 0;
+     for (part = 0; part < count; ++part, ++objects) {
+         if (hide_mask & (1UL << part))
+             continue;
+@@ -223,13 +224,13 @@ void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned lon
+         }
+         tri = objects->tris;
+         for (i = 0; i < objects->ntris; ++tri, ++i) {
+-            Point3D2D *c, *a, *b;
++            Point3D2D *c, *a;
+             a = (Point3D2D *)objects->tfvertbase + tri->t1;
+-            b = (Point3D2D *)objects->tfvertbase + tri->t2;
++            vertices = (Point3D2D *)objects->tfvertbase + tri->t2;
+             c = (Point3D2D *)objects->tfvertbase + tri->t3;
+-            FACE_TRIANGLE(facing, a, b, c)
++            FACE_TRIANGLE(facing, a, vertices, c)
+             if (0.0f <= facing) {
+-                draw_tri(a, b, c, &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
++                draw_tri(a, vertices, c, &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
+             }
+         }
+ 

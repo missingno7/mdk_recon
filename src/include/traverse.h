@@ -216,38 +216,108 @@ typedef struct bullet_data {
     union { byte extra[24]; struct { float speed, angvel[2], zspeed; int frame, bflags; }; };
 } Bullet;
 
+/* The player. One object of 724 bytes in the original: the save game copies it whole. The fields that the PS1 symbols
+ * list as separate damp_ variables keep those names here. The byte ranges are views that some files still use. */
 typedef struct {
     Point3D pos;
-    byte motion[0x4c - 12];
+    union {                                                         /* 00c */
+        byte motion[0x4c - 12];
+        struct { Point3D lastloc; byte unknown_18[24]; float vpn; BoundBox bounds; };
+    };
     arena_struct *player_arena;
-    byte cursor[20];
+    union {                                                         /* 050 */
+        byte cursor[20];
+        struct { int cursor_x, cursor_y, collis; float plat_z, foot_offset; };
+    };
     alien_data *attachment;
-    byte view[0xa8 - 0x68];
-    arena_struct *second_arena;
-    byte camera[0xdc - 0xac];
+    union {                                                         /* 068 */
+        byte view[0xa8 - 0x68];
+        struct {
+            int contact_mask, enemies, enable_motion, enable_control, firing;
+            float zvel;
+            int hang, jumping;
+            float falling;
+            int unknown_8c[3], newturnhyst, unknown_9c, sniper_mode, snipergo;
+        };
+    };
+    arena_struct *arenashow;
+    union {                                                         /* 0ac */
+        byte camera[0xdc - 0xac];
+        struct {
+            int arenashowon, anim, animlast, animframe;
+            float run_frame;
+            int animpri, animdir, fwdbck, locked_object, unknown_d0[3];
+        };
+    };
     alien_data *focus;
-    byte movement[0x114 - 0xe0];
-    void *contact1, *contact2;
-    int contactFlags;
-    void *contact3, *contact4;
-    byte surface[12];
+    union {                                                         /* 0e0 */
+        byte movement[0x114 - 0xe0];
+        struct {
+            float lock_scale;
+            int gametimer;
+            float shake;
+            int shake_lx[2], shake_ly[2];
+            float sshakex, sshakey;
+            int idle, tracking, view_active, target_ticks;
+        };
+    };
+    void *song_a, *song_b;
+    int song_volume;
+    void *previous_song_a, *previous_song_b;
+    int previous_song_volume, alarm_ticks, exit_alarm_ticks;
     arena_struct *g_current_arena;
-    int active, mode, disable_neighbour_test, neighbour;
-    byte angles[0x164 - 0x148];
-    arena_struct *from, *to;
-    int transition;
-    arena_struct *next;
-    byte state[0x1c4 - 0x174];
+    int active, sturbo, mat_loading, corr_loading;
+    union {                                                         /* 148 */
+        byte angles[0x164 - 0x148];
+        struct { int bullet_view; float forward, side, turn, zoom_speed, pitch, hurtmeter; };
+    };
+    arena_struct *oldarena, *oldarenashow;
+    int song_loading;
+    arena_struct *song_overlay;
+    union {                                                         /* 174 */
+        byte state[0x1c4 - 0x174];
+        struct {
+            char music[12], ambient[12];
+            float vars[4];
+            unsigned long varflags;
+            int level_ending, flight, white_flash, last_white_flash, red_flash, last_red_flash;
+            float pivot_distance, pivot_height;
+            int sprite_scale;
+        };
+    };
     alien_data *platform_object;
-    byte palettes[12];
+    union {                                                         /* 1c8 */
+        byte palettes[12];
+        struct { unsigned platform_mask; int ledge_state, palette_count; };
+    };
     void *palette[16];
-    byte collision[0x250 - 0x214];
+    union {                                                         /* 214 */
+        byte collision[0x250 - 0x214];
+        struct {
+            float immunity;
+            int airstrike;
+            Point3D strike_target;
+            int sliding, wind_zone;
+            float slide_velocity[2], slide_limit;
+            Point3D slide_normal;
+            float push_x, push_y;
+        };
+    };
     void *on_floor, *standplane;
-    int floorState[2];
+    int activepowerup, teeth_in_flight;
     alien_data *decoy, *interesting_bomb;
     int count;
     alien_data *touched_objects, *mount;
-    byte inventory[0x2ac - 0x274];
+    union {                                                         /* 274 */
+        byte inventory[0x2ac - 0x274];
+        struct {
+            int draw_flags, fadedout, fire_ticks, on_target_ticks, rounds_fired, hits, headshots;
+            int enemies_created, enemies_killed;
+            float scope_scale_x, scope_scale_y;
+            int cutscene, bombs;
+            float bomb_delay;
+        };
+    };
     void *temporary;
     int counters[2];
     alien_data *health_bar_object;

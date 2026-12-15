@@ -1348,8 +1348,8 @@ void tcmd_alien(alien_data *alien)
                 to.y = damp_loc.interesting_bomb->pos.y;
                 to.z = damp_loc.interesting_bomb->pos.z + 5.0;
                 if (intersect_bsp(&from, &to, damp_arena->nodes, damp_arena->tris, damp_arena->verts, &hit) ||
-                    (!damp_mat_loading && damp_loc.second_arena &&
-                     intersect_bsp(&from, &to, damp_loc.second_arena->nodes, damp_loc.second_arena->tris, damp_loc.second_arena->verts, &hit)))
+                    (!damp_mat_loading && damp_loc.arenashow &&
+                     intersect_bsp(&from, &to, damp_loc.arenashow->nodes, damp_loc.arenashow->tris, damp_loc.arenashow->verts, &hit)))
                     ival = 0;
                 else ival = 1;
             } else ival = 0;
@@ -2158,7 +2158,7 @@ void tcmd_alien(alien_data *alien)
                 if (en < 0) break;
                 sub = find_door_alien(arena, other, en, id);
                 if (sub) {
-                    if (sub->arena != damp_arena && sub->arena != damp_loc.second_arena) {
+                    if (sub->arena != damp_arena && sub->arena != damp_loc.arenashow) {
                         sub->newarena = sub->door.otherArena;
                         change_alien_arena(sub);
                     }

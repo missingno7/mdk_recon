@@ -1,5 +1,6 @@
 /* Inferred path main/draw_tri.c from the PC function group. */
 #include "draw_tri.h"
+#include "state.h"
 
 matdef **draw_tri_materials;
 
@@ -113,7 +114,6 @@ matdef **draw_tri_materials;
         other = active; \
         active ^= 1; \
     }
-/* UNRESOLVED: same-size */
 void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
               TexUV *uv_a, TexUV *uv_b, TexUV *uv_c, int material)
 {
@@ -127,7 +127,7 @@ void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     int count, remaining_clip;
     float edge_fraction;
 
-    if (!drawscreen)
+    if (!GAME_STATE.drawscreen)
         return;
     if (a->clipflags & b->clipflags & c->clipflags)
         return;
@@ -182,7 +182,7 @@ void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     in = points[active];
     uv_in = uv[active];
     if (count != 3)
-        d3d_submit_polygon(in, uv_in, material, count);
+        d3d_submit_fan(in, uv_in, material, count);
     else
         d3d_submit_triangle(0, 1, in, in + 1, in + 2,
                             uv_in, uv_in + 1, uv_in + 2, material);

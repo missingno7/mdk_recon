@@ -4,11 +4,12 @@
 
 WORK.json: {"va": {"tu": ..., "name": public name, "src": ..., "dist": ...}}. Files dropped into
 candidates/<lane>/ready/<va>.c (full TU copies) are picked up as additional starting points. State is kept in OUT, so a run can be
-stopped and started again. Functions with a hit (hit*.c or 3 bind*.c) are skipped.
+stopped and started again. A file OUT/<key>/rejected (with the reason) takes a wrong lead out. Functions with a hit (hit*.c or 3 bind*.c) are skipped.
 """
 import argparse
 import hashlib
 import json
+import os
 import random
 import subprocess
 import sys
@@ -32,12 +33,13 @@ def main():
     book = a.out/'book.json'
     base = dict(work)
     runs = json.loads(book.read_text()) if book.exists() else {}
+    os.environ['CC_TIMEOUT'] = '900'                                   # at low priority a compile may wait long
     lock, busy, t0 = threading.Lock(), set(), time.time()
 
     accepted = set()
 
     def done(key):
-        return key[:8] in accepted or any(any(d.glob('hit*.c')) or len(list(d.glob('bind?.c'))) >= 3 for d in a.out.glob(key[:8]+'*') if d.is_dir())
+        return key[:8] in accepted or (a.out/key/'rejected').exists() or any(any(d.glob('hit*.c')) or len(list(d.glob('bind?.c'))) >= 3 for d in a.out.glob(key[:8]+'*') if d.is_dir())
 
     def pickup():
         accepted.clear()
