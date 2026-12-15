@@ -97,7 +97,7 @@ typedef struct {
 } AAPieceTF;
 #pragma pack()
 
-static void anim_apply_matrix_track(int, Object *, AAPieceTF *);
+void anim_apply_matrix_track(int, Object *, AAPieceTF *);
 void destroy_alien_quiet(alien_data *alien);
 
 static void animate_blit_alien(alien_data *alien)
@@ -197,12 +197,15 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
 {
     badguy *model;
     Point3D *offsets, *refs;
-    int nrefs, step, frame, wrapped, i, j;
-    Point3D moved;
+    int i, j;
+    int nrefs;
+    int step, frame;
+    int flag;
     Object *obj;
+    Point3D moved;
     AAPiece *piece;
     signed char *delta;
-    short delta_frame;
+    int delta_frame;
 
     if (!anim)
         return;
@@ -217,11 +220,11 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
             return;
         }
         ++alien->iframeno;
-        wrapped = alien->iframeno >= anim->nframes;
-        if (wrapped)
+        flag = alien->iframeno >= anim->nframes;
+        if (flag)
             alien->iframeno = 0;
         frame = alien->iframeno;
-        if ((frame > 0 || wrapped) && !(alien->flags & 0x80000000UL)) {
+        if ((frame > 0 || flag) && !(alien->flags & 0x80000000UL)) {
             float rate;
             mat3_mul_vec(alien->rmat, &offsets[frame], &moved);
             rate = 1.0f / g_frame_dt;
@@ -244,22 +247,27 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
             if (j == anim->npieces)
                 continue;
 
+            flag = 0;
             if (piece->ascale == 0) {
                 anim_apply_matrix_track(frame, obj, (AAPieceTF *)piece);
-                MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+                flag = 1;
             } else if (frame == 0) {
                 for (j = 0; j < obj->nverts; ++j) {
                     obj->verts[j].x = piece->firstframe[j].x;
                     obj->verts[j].y = piece->firstframe[j].y;
                     obj->verts[j].z = piece->firstframe[j].z;
                 }
-                MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+                flag = 1;
             } else {
-                delta = (signed char *)(piece->firstframe + obj->nverts);
+                Point3D *frame_end = piece->firstframe + obj->nverts;
+
+                delta = (signed char *)frame_end;
                 delta_frame = *(short *)delta;
                 delta += sizeof(short);
                 while (delta_frame >= 0 && delta_frame < frame) {
-                    delta += obj->nverts * 3;
+                    int nverts = obj->nverts;
+
+                    delta += nverts * 3;
                     delta_frame = *(short *)delta;
                     delta += sizeof(short);
                 }
@@ -270,9 +278,11 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
                         obj->verts[j].z += delta[2] * piece->ascale;
                         delta += 3;
                     }
-                    MakeBBox(&obj->bbox, obj->verts, obj->nverts);
+                    flag = 1;
                 }
             }
+            if (flag)
+                MakeBBox(&obj->bbox, obj->verts, obj->nverts);
         }
         if (alien->animpause >= 0 && alien->iframeno == alien->animpause) {
             alien->frameno = alien->iframeno;
@@ -281,7 +291,7 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
     }
 }
 /* UNRESOLVED: shape */
-static void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
+void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
 {
     Point3D *base;
     short *key;

@@ -1,7 +1,8 @@
 # Lane @LANE@: get functions structurally right, the search does the rest
 
 Write only in `candidates/@LANE@/` and `build/@LANE@/`. Never edit src/, tools/, config/, docs/, research/ or
-recovery.json. Never commit, never run promote.py --publish. Never touch assets/. Leave no background processes.
+recovery.json. Never commit, never run promote.py --publish. Never modify assets/ or copy from it; project tools may read it, so promote.py and gate dry runs are allowed
+(run them one at a time; if the writer lock is held, wait and retry). Leave no background processes.
 A long search is using most of the CPU; do not stop it. docs/worker_brief.md lists the evidence sources (MDK95 and
 MDK3DFX bodies, PS1 and Mac symbols, demo, accepted functions) and the source rules.
 

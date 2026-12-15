@@ -12772,17 +12772,31 @@
   "anim_apply_matrix_track": {
    "va": "0043af28",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
-   "provenance": "label",
+   "status": "confirmed",
+   "evidence": "Only caller is the CALL at 0043adfd in animate_alien_model_, taken when the track ascale (+10h) is zero, with EAX frame, EDX object, EBX track. Body 0043af28..0043b104 decodes a fixed point matrix per frame after the base vertices and writes the object vertices. Immediately follows its caller in tr_alien. Reconstructed name; the Mac symbol animate_tform is the candidate original name.",
+   "provenance": "Supervisor review round 8, reconstructed role",
    "aliases": [],
    "previous": {
     "va": "0043af28",
     "kind": "func",
     "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
-    "provenance": "research/labels",
-    "aliases": []
+    "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
+    "provenance": "label",
+    "aliases": [],
+    "previous": {
+     "va": "0043af28",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:145)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "animate_tform",
+     "name_class": "original-candidate",
+     "evidence": "research/mac/pc_names.csv#0043af28 animate_tform medium"
+    }
    },
    "name_class": "label",
    "name_candidate": {
@@ -13790,9 +13804,9 @@
   "animate_alien_model": {
    "va": "0043ab70",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x43ac75 call 0x46dd38 mat3_mul_vec, 0x43ad30 call 0x43a040 strmatch, 0x43adfd call 0x43af28 anim_apply_matrix_track, 0x43ae0b call 0x43f284 MakeBBox, 0x43ae58 call 0x43f284 MakeBBox. mac/pc_names high Mac +0003a2a8 | tr_alien PC 3/49 Mac 4/50 | bytes PC/Mac 952/1032 | calls 6/3 | called by animate_alien, resume_alien | calls strmatch, animate_tform, MakeBBox | same spacing to animate_alien, animate_tform",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c animate_alien_model_ full extent 952",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [
     "anim_step_frames"
    ],
@@ -13800,8 +13814,8 @@
    "previous": {
     "va": "0043ab70",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0043ab70 animate_alien_model high | reviewed same-object placement, src/main/tr_alien.c resume_alien_ at 0043f9be",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x43ac75 call 0x46dd38 mat3_mul_vec, 0x43ad30 call 0x43a040 strmatch, 0x43adfd call 0x43af28 anim_apply_matrix_track, 0x43ae0b call 0x43f284 MakeBBox, 0x43ae58 call 0x43f284 MakeBBox. mac/pc_names high Mac +0003a2a8 | tr_alien PC 3/49 Mac 4/50 | bytes PC/Mac 952/1032 | calls 6/3 | called by animate_alien, resume_alien | calls strmatch, animate_tform, MakeBBox | same spacing to animate_alien, animate_tform",
     "provenance": "original",
     "aliases": [
      "anim_step_frames"
@@ -13811,24 +13825,42 @@
      "va": "0043ab70",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/tr_alien.c resume_alien_ at 0043f9be",
-     "provenance": "promote / src/main/tr_alien.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#0043ab70 animate_alien_model high | reviewed same-object placement, src/main/tr_alien.c resume_alien_ at 0043f9be",
+     "provenance": "original",
+     "aliases": [
+      "anim_step_frames"
+     ],
      "tu": "src/main/tr_alien.c",
      "previous": {
       "va": "0043ab70",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:144 | docs/engine.md:948 | game/objects/mdk_object.gd:47 | game/objects/mdk_object.gd:372 | mdk/formats/mdk_model_animation.gd:11 | tests/root_motion_test.gd:3)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/tr_alien.c resume_alien_ at 0043f9be",
+      "provenance": "promote / src/main/tr_alien.c",
+      "aliases": [],
+      "tu": "src/main/tr_alien.c",
+      "previous": {
+       "va": "0043ab70",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:144 | docs/engine.md:948 | game/objects/mdk_object.gd:47 | game/objects/mdk_object.gd:372 | mdk/formats/mdk_model_animation.gd:11 | tests/root_motion_test.gd:3)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "resume_alien_",
+       "site": 4454846,
+       "target": 4434800,
+       "same_object": true
+      }
      },
      "witness": {
       "public": "resume_alien_",
       "site": 4454846,
       "target": 4434800,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "resume_alien_",
@@ -13837,12 +13869,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "resume_alien_",
-    "site": 4454846,
-    "target": 4434800,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -32550,10 +32576,18 @@
   "mat3_mul_vec": {
    "va": "0046dd38",
    "kind": "func",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:150)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "Only caller is the CALL at 0043ac75 in animate_alien_model_. Body is 84 bytes of x87: EAX matrix rows at +0,+10h,+20h (columns +0,+4,+8 only, no translation), EDX input Point3D, EBX output Point3D stored at 0046dd7f..0046dd84. A 3x3 rotation of a vector; the caller passes alien rmat, offsets[frame] and a local whose x,y,z are then scaled into push. Reconstructed name.",
+   "provenance": "Supervisor review round 8, reconstructed role",
+   "aliases": [],
+   "previous": {
+    "va": "0046dd38",
+    "kind": "func",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:150)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "mat_find_mat": {
    "aliases": [
