@@ -2116,8 +2116,8 @@
    "scope": "src/main/tr_pick.c",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046d718 CreateCowDrop high | research/crosswalk/names.csv#0046d718 CreateCowDrop medium | src/main/tr_pick.c CreateCowDrop_ full extent 750",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c CreateCowDrop_ full extent 750",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2622,8 +2622,8 @@
    "va": "0046c448",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046c448 DAMP_HandlePickups high | research/crosswalk/names.csv#0046c448 DAMP_HandlePickups medium | src/main/tr_pick.c damp_collect_pickups_ full extent 1208",
-   "provenance": "original",
+   "evidence": "src/main/tr_pick.c DAMP_HandlePickups_ full extent 1208",
+   "provenance": "promote / src/main/tr_pick.c",
    "aliases": [
     "damp_collect_pickups"
    ],
@@ -2801,8 +2801,8 @@
    "va": "0046d0c0",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046d0c0 DAMP_LosePickup high | research/crosswalk/names.csv#0046d0c0 DAMP_LosePickup low | src/main/tr_pick.c DAMP_LosePickup_ full extent 260",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c DAMP_LosePickup_ full extent 260",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2820,8 +2820,8 @@
    "va": "0046ca38",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046ca38 DAMP_PickupControls high | research/crosswalk/names.csv#0046ca38 DAMP_PickupControls medium | src/main/tr_pick.c DAMP_PickupControls_ full extent 316",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c DAMP_PickupControls_ full extent 316",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2840,8 +2840,8 @@
    "scope": "src/main/tr_pick.c",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046cb74 DAMP_SelectPickup medium | src/main/tr_pick.c DAMP_SelectPickup_ full extent 136",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c DAMP_SelectPickup_ full extent 136",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2922,8 +2922,8 @@
    "va": "0046c900",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046c900 DAMP_SniperPickupControls medium | research/crosswalk/names.csv#0046c900 DAMP_SniperPickupControls low | research/mac/withheld.csv#0046c900 | src/main/tr_pick.c DAMP_SniperPickupControls_ full extent 312",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c DAMP_SniperPickupControls_ full extent 312",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6101,23 +6101,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0046d1e8",
-   "status": "confirmed",
-   "tu": "src/main/password.c",
-   "provenance": "original",
-   "evidence": "Mac and PS1 high 0046d1e8. Body checks player+bc 46d245, updates indexed counts 46d2a3 then calls GenerateMessage 46d2bc.",
-   "witness": {
-    "public": "check_passwords_",
-    "site": 4376289,
-    "target": 4641256
-   },
+   "status": "matched",
+   "tu": "src/main/tr_pick.c",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c GiveDampPickup_ full extent 608",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046d1e8",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/password.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0046d1e8 GiveDampPickup high | research/crosswalk/names.csv#0046d1e8 GiveDampPickup medium | src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
+    "evidence": "Mac and PS1 high 0046d1e8. Body checks player+bc 46d245, updates indexed counts 46d2a3 then calls GenerateMessage 46d2bc.",
     "witness": {
      "public": "check_passwords_",
      "site": 4376289,
@@ -6129,13 +6124,28 @@
      "va": "0046d1e8",
      "status": "hypothesis",
      "tu": "src/main/password.c",
-     "provenance": "promote / src/main/password.c",
-     "evidence": "src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0046d1e8 GiveDampPickup high | research/crosswalk/names.csv#0046d1e8 GiveDampPickup medium | src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
      "witness": {
-      "public": "PauseCode_",
+      "public": "check_passwords_",
       "site": 4376289,
       "target": 4641256
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0046d1e8",
+      "status": "hypothesis",
+      "tu": "src/main/password.c",
+      "provenance": "promote / src/main/password.c",
+      "evidence": "src/main/password.c PauseCode_ field 0042c6e1, addend 00000000",
+      "witness": {
+       "public": "PauseCode_",
+       "site": 4376289,
+       "target": 4641256
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -6147,8 +6157,8 @@
    "va": "0046d478",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046d478 GiveDampPowerup high | research/crosswalk/names.csv#0046d478 GiveDampPowerup medium | src/main/tr_pick.c GiveDampPowerup_ full extent 568",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c GiveDampPowerup_ full extent 568",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -6178,8 +6188,8 @@
    "va": "0046d6b0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046d6b0 GiveDampPowerupS high | research/crosswalk/names.csv#0046d6b0 GiveDampPowerupS high | src/main/tr_pick.c GiveDampPowerupS_ full extent 104",
-   "provenance": "original",
+   "evidence": "src/main/tr_pick.c GiveDampPowerupS_ full extent 104",
+   "provenance": "promote / src/main/tr_pick.c",
    "aliases": [],
    "tu": "src/main/tr_pick.c",
    "previous": {
@@ -11945,8 +11955,8 @@
    "va": "0046ce78",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0046ce78 activate_pickup high | research/crosswalk/names.csv#0046ce78 activate_pickup high | src/main/tr_pick.c activate_pickup_ full extent 584",
-   "provenance": "original",
+   "evidence": "src/main/tr_pick.c activate_pickup_ full extent 584",
+   "provenance": "promote / src/main/tr_pick.c",
    "aliases": [],
    "tu": "src/main/tr_pick.c",
    "previous": {
@@ -22086,8 +22096,8 @@
    "va": "0046cce4",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046cce4 draw_pickups high | src/main/tr_pick.c draw_pickups_ full extent 404",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c draw_pickups_ full extent 404",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -25686,8 +25696,8 @@
    "va": "0046d1e0",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046d1e0 free_pickup_anims medium | src/main/tr_pick.c free_pickup_anims_ full extent 8",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c free_pickup_anims_ full extent 8",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -42667,8 +42677,8 @@
    "va": "0046d1c4",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046d1c4 read_pickup_anims high | src/main/tr_pick.c read_pickup_anims_ full extent 28",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c read_pickup_anims_ full extent 28",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -49675,8 +49685,8 @@
    "scope": "src/main/tr_pick.c",
    "status": "matched",
    "tu": "src/main/tr_pick.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046cbfc tmove_pickup medium | src/main/tr_pick.c tmove_pickup_ full extent 232",
+   "provenance": "promote / src/main/tr_pick.c",
+   "evidence": "src/main/tr_pick.c tmove_pickup_ full extent 232",
    "previous": {
     "aliases": [],
     "kind": "func",

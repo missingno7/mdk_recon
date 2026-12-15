@@ -367,7 +367,7 @@ void free_pickup_anims(void)
 {
 }
 
-/* UNRESOLVED: byte mismatch at +253 */
+
 void GiveDampPickup(int pickuptype)
 {
     Pickup *pkup;
@@ -380,7 +380,8 @@ void GiveDampPickup(int pickuptype)
     name = 0;
     for (i = 0; i < NUM_PICKUPS; i++) {
         if (pickuptype == pickupid[i]) {
-            name = item_types[i];
+            char *item = item_types[i];
+            name = item;
             break;
         }
     }
@@ -412,7 +413,8 @@ void GiveDampPickup(int pickuptype)
     pkup->xvel = 0;
     pkup->yvel = 0;
     pkup->type = pickuptype;
-    pkup->number = pickuptype == BOMB ? pickupnumbers[BOMB - 1] : 1;
+    if (pickuptype == BOMB) pkup->number = pickupnumbers[BOMB - 1];
+    else pkup->number = 1;
     player.npickups++;
     player.pickupsvisible = PICKUP_TIME;
     if (pickuptype == GATT) player.bullets[0] += pickupnumbers[GATT - 1];
