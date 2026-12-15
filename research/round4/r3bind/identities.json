@@ -1,0 +1,2853 @@
+{
+  "ledger": "5868bcfc2220db99a715aaa10b2d11d86e74fe839c129af51df23a70520f837d",
+  "accepted": {
+    "STRICT": {
+      "functions": 1027,
+      "bytes": 364708
+    },
+    "closed": {
+      "functions": 946,
+      "bytes": 230771
+    },
+    "pending-binding": {
+      "functions": 81,
+      "bytes": 133937
+    },
+    "RELOC_NORMALIZED": {
+      "functions": 3,
+      "bytes": 2400
+    },
+    "other": {
+      "functions": 141,
+      "bytes": 127903
+    },
+    "total": {
+      "functions": 1171,
+      "bytes": 495011
+    }
+  },
+  "targets": [
+    {
+      "kind": "BSS",
+      "name": "src/main/tr_alcmd.c",
+      "va": "0057fc30",
+      "users": 1,
+      "exposed": 103868,
+      "sole_users": 1,
+      "sole_bytes": 103868,
+      "rank": 1,
+      "consumers": [
+        "00440bc8"
+      ],
+      "sole_consumers": [
+        "00440bc8"
+      ],
+      "previous_review": "Recompiled PUBLIC starts _target_yaw +0, _target_position +4 and _scratch_object +16. Withholding 00440bc8 leaves +4 and +16. Every HIGHLOW to +0 (00440bee, 00440c20, 00440c4b, 00441d93, 0044b648, 0044b8bd) belongs to that consumer. D39 lacks a surviving zero reader. No admissible span.",
+      "action": "hold D39"
+    },
+    {
+      "kind": "data",
+      "name": "damp_jumping",
+      "va": "00573a44",
+      "users": 1,
+      "exposed": 3784,
+      "sole_users": 1,
+      "sole_bytes": 3784,
+      "rank": 2,
+      "consumers": [
+        "00408334"
+      ],
+      "sole_consumers": [
+        "00408334"
+      ],
+      "previous_review": "Hold conflicting role. 0046957a clears and 004695d5 sets the flag to 1 after the test of 00573a48, 00573be8 and input at 0050152c. Paired writes of 701 and 7 at 004695c9/cf. 0046a04b clears again. Independent tests at 004186d8 and 0046564a. PS crosswalk at 00573a44 favors damp_chuting (0.971 vs 0.648). Resolve chute vs jump from the animation/state transition before confirming this functional label.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/mem.c",
+      "va": "0057ec48",
+      "users": 8,
+      "exposed": 1940,
+      "sole_users": 8,
+      "sole_bytes": 1940,
+      "rank": 3,
+      "consumers": [
+        "00424748",
+        "004247b8",
+        "00424844",
+        "004248e4",
+        "00424af0",
+        "00424c68",
+        "00424de0",
+        "00424f78"
+      ],
+      "sole_consumers": [
+        "00424748",
+        "004247b8",
+        "00424844",
+        "004248e4",
+        "00424af0",
+        "00424c68",
+        "00424de0",
+        "00424f78"
+      ],
+      "previous_review": "Only PUBLIC _heap at +0, length 68. Interior heap fields cannot create another PUBLIC. Need evidence of another authentic PUBLIC or review a different independent placement rule.",
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/gfx_rle.c",
+      "va": "00574430",
+      "users": 6,
+      "exposed": 1761,
+      "sole_users": 6,
+      "sole_bytes": 1761,
+      "rank": 4,
+      "consumers": [
+        "004162c0",
+        "004162ec",
+        "00416340",
+        "004166ac",
+        "00416854",
+        "00416b4c"
+      ],
+      "sole_consumers": [
+        "004162c0",
+        "004162ec",
+        "00416340",
+        "004166ac",
+        "00416854",
+        "00416b4c"
+      ],
+      "previous_review": "Only PUBLIC _screen at +0 in four bytes. Multiple readers at the same offset cannot satisfy D39. No allowed span.",
+      "action": "hold D39"
+    },
+    {
+      "kind": "data",
+      "name": "strikePath",
+      "va": "0057fb30",
+      "users": 1,
+      "exposed": 1480,
+      "sole_users": 1,
+      "sole_bytes": 1480,
+      "rank": 5,
+      "consumers": [
+        "0043fa0c"
+      ],
+      "sole_consumers": [
+        "0043fa0c"
+      ],
+      "previous_review": "Only direct site 0043fb01. Typed five-key output is strong role evidence. Pointer saved 0043fb09, five local 40h-byte records passed to CompAllDerivsOpen at 0043fd13. 0043fd18 reloads destination, writes count 5 (0043fd1d), packs with 28h stride (0043fd32), reloads 0043fdbf and attaches at +ec (0043fdcc). D40 B held. All downstream uses depend on the same initial pointer, seek a separate direct reference or original data symbol.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "func",
+      "name": "los2mat",
+      "va": "004123e8",
+      "users": 1,
+      "exposed": 1280,
+      "sole_users": 1,
+      "sole_bytes": 1280,
+      "rank": 6,
+      "consumers": [
+        "00411ee8"
+      ],
+      "sole_consumers": [
+        "00411ee8"
+      ],
+      "previous_review": "Mac traceback +00068ef4 names los2mat(float *, Point3D *, Point3D *). In primary 004123f7 selects the optional up vector 00490d40 (0,0,1). Two input triples copied at 00412401 and 00412412. Three cross-product subtractions 00412437/39/3b, length normalizations with fsqrt 0041247f and 004124d3, complementary cross product 0041251a/1c/1e. Nine interleaved float outputs 0041252d..0041255c give three orthogonal axes with stride 10h. Distinguishes line-of-sight basis construction from generic matrix math.",
+      "action": "propose review D40 A"
+    },
+    {
+      "kind": "func",
+      "name": "CHUNK_CheckMoveAndChangeArenas",
+      "va": "00407e2c",
+      "users": 3,
+      "exposed": 1668,
+      "sole_users": 2,
+      "sole_bytes": 1156,
+      "rank": 7,
+      "consumers": [
+        "004061d8",
+        "00406590",
+        "00407774"
+      ],
+      "sole_consumers": [
+        "004061d8",
+        "00406590"
+      ],
+      "previous_review": "0040626b and 00407810 are direct E8 calls from separately confirmed CHUNK_Process and CHUNK_RunStreamerStart. A fourth at 004079d9. At 00407e52, 00407e7e and 00407eb7 three calls to matched intersect_bsp check coordinates from +24/+28/+2c. Alternate path 00407ee0 calls 0041c550 then stores the result in chunk +1a6 at 00407ee8, same slot as direct success 00407ec8. MAIN.SYM CHUNKS.CPP:1926-1976 and Mac agree on chunk plus vectors (research/crosswalk/names.csv, 00407e2c).",
+      "action": "propose review D40 B"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/d3d/d3d_device.c",
+      "va": "00581e40",
+      "users": 2,
+      "exposed": 1112,
+      "sole_users": 2,
+      "sole_bytes": 1112,
+      "rank": 8,
+      "consumers": [
+        "0047291c",
+        "00472ce4"
+      ],
+      "sole_consumers": [
+        "0047291c",
+        "00472ce4"
+      ],
+      "previous_review": "D39 order and fill fail with +4 before d3d_init. Withholding either reader previously also left just +0 or +80.",
+      "action": "hold D39"
+    },
+    {
+      "kind": "data",
+      "name": "fall_intro_view",
+      "va": "00490d34",
+      "users": 1,
+      "exposed": 1080,
+      "sole_users": 1,
+      "sole_bytes": 1080,
+      "rank": 9,
+      "consumers": [
+        "0041106c"
+      ],
+      "sole_consumers": [
+        "0041106c"
+      ],
+      "previous_review": "Single reference to three zero dwords at 00490d34. 004110df passes pointer to FALL3D_CreateCamera, x/y used 0041348d/004134b5, z 0041353f, triple copied at 0041355a..0041356e. Consistent camera input, generic zero data. D40 B held until a second direct site.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/share/findhit.c",
+      "va": "00501470",
+      "users": 2,
+      "exposed": 1000,
+      "sole_users": 2,
+      "sole_bytes": 1000,
+      "rank": 10,
+      "consumers": [
+        "004144c0",
+        "00414668"
+      ],
+      "sole_consumers": [
+        "004144c0",
+        "00414668"
+      ],
+      "previous_review": "Both surviving sets previously yielded +0 only. Need a second PUBLIC start.",
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/d3d/d3d_init.c",
+      "va": "00581e98",
+      "users": 5,
+      "exposed": 943,
+      "sole_users": 5,
+      "sole_bytes": 943,
+      "rank": 11,
+      "consumers": [
+        "00472df0",
+        "00472ef0",
+        "0047312c",
+        "00473c90",
+        "00473ccc"
+      ],
+      "sole_consumers": [
+        "00472df0",
+        "00472ef0",
+        "0047312c",
+        "00473c90",
+        "00473ccc"
+      ],
+      "previous_review": "Resolve the four-byte unexplained interval after d3d_device before reconsidering the repeated +0, +2976, +3048, +3056 starts. No artificial filler.",
+      "action": "hold D39"
+    },
+    {
+      "kind": "func",
+      "name": "draw_diagnostic_lines",
+      "va": "0042b468",
+      "users": 1,
+      "exposed": 872,
+      "sole_users": 1,
+      "sole_bytes": 872,
+      "rank": 12,
+      "consumers": [
+        "0042b0d8"
+      ],
+      "sole_consumers": [
+        "0042b0d8"
+      ],
+      "previous_review": "0042b475 calls gf_text_find. Inside the callee body the string scan splits at NUL or backslash (0042b491), lays out text at 270 + 18*line + 5*group (0042b49a..0042b4ab), calls gf_text_smallcen 0042b4af and advances counters at 0042b4bb and 0042b4c1. The separator and exact layout identify the centered multiline diagnostic renderer.",
+      "action": "propose review D40 A"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/d3d/d3d_execute.c",
+      "va": "00581e30",
+      "users": 1,
+      "exposed": 744,
+      "sole_users": 1,
+      "sole_bytes": 744,
+      "rank": 13,
+      "consumers": [
+        "00470dc0"
+      ],
+      "sole_consumers": [
+        "00470dc0"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/stats.c",
+      "va": "0057f3a0",
+      "users": 1,
+      "exposed": 720,
+      "sole_users": 1,
+      "sole_bytes": 720,
+      "rank": 14,
+      "consumers": [
+        "004328a4"
+      ],
+      "sole_consumers": [
+        "004328a4"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/abortcon.c",
+      "va": "004d3a30",
+      "users": 3,
+      "exposed": 714,
+      "sole_users": 3,
+      "sole_bytes": 714,
+      "rank": 15,
+      "consumers": [
+        "00403c70",
+        "00403cf8",
+        "00403eb4"
+      ],
+      "sole_consumers": [
+        "00403c70",
+        "00403cf8",
+        "00403eb4"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/perfchec.c",
+      "va": "0057f2f0",
+      "users": 1,
+      "exposed": 674,
+      "sole_users": 1,
+      "sole_bytes": 674,
+      "rank": 16,
+      "consumers": [
+        "0042d71c"
+      ],
+      "sole_consumers": [
+        "0042d71c"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "data",
+      "name": "movement_or_cursor",
+      "va": "00573b0c",
+      "users": 1,
+      "exposed": 657,
+      "sole_users": 1,
+      "sole_bytes": 657,
+      "rank": 17,
+      "consumers": [
+        "0040b558"
+      ],
+      "sole_consumers": [
+        "0040b558"
+      ],
+      "previous_review": "Hold layout. Distinct float readers 0040b719 and 0045120a. PS damp_inertia may span verticalSpeed at +8. Establish the base and layout before inferring identity.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "func",
+      "name": "set_palette_range",
+      "va": "004709d8",
+      "users": 1,
+      "exposed": 632,
+      "sole_users": 1,
+      "sole_bytes": 632,
+      "rank": 18,
+      "consumers": [
+        "00419d00"
+      ],
+      "sole_consumers": [
+        "00419d00"
+      ],
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "traversal_timer",
+      "va": "00491f30",
+      "users": 1,
+      "exposed": 560,
+      "sole_users": 1,
+      "sole_bytes": 560,
+      "rank": 19,
+      "consumers": [
+        "0041ba68"
+      ],
+      "sole_consumers": [
+        "0041ba68"
+      ],
+      "previous_review": "Latch candidate. 00465047 tests the word, 00465059 calls SOUND_SpotEffectDup, 0046505e tests again, 00465070 sets one and 0046533a clears. Hold timer label pending independent role resolution.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/readcfg.c",
+      "va": "0057f340",
+      "users": 1,
+      "exposed": 516,
+      "sole_users": 1,
+      "sole_bytes": 516,
+      "rank": 20,
+      "consumers": [
+        "0042e9a0"
+      ],
+      "sole_consumers": [
+        "0042e9a0"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/loading.c",
+      "va": "00573f90",
+      "users": 3,
+      "exposed": 483,
+      "sole_users": 3,
+      "sole_bytes": 483,
+      "rank": 21,
+      "consumers": [
+        "00422a10",
+        "00422bbc",
+        "00422bdc"
+      ],
+      "sole_consumers": [
+        "00422a10",
+        "00422bbc",
+        "00422bdc"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "data",
+      "name": "mortar_frames",
+      "va": "00491e4c",
+      "users": 1,
+      "exposed": 464,
+      "sole_users": 1,
+      "sole_bytes": 464,
+      "rank": 22,
+      "consumers": [
+        "0043e690"
+      ],
+      "sole_consumers": [
+        "0043e690"
+      ],
+      "previous_review": "Hold. 1c,36 hex thresholds at 00491e4c and indexed comparison 0043e6cd show frame-like data only. No independent mortar role.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/share/winkeys.c",
+      "va": "0057ffa0",
+      "users": 2,
+      "exposed": 404,
+      "sole_users": 2,
+      "sole_bytes": 404,
+      "rank": 23,
+      "consumers": [
+        "0046e310",
+        "0046e378"
+      ],
+      "sole_consumers": [
+        "0046e310",
+        "0046e378"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/intro.c",
+      "va": "0057ebdc",
+      "users": 2,
+      "exposed": 244,
+      "sole_users": 2,
+      "sole_bytes": 244,
+      "rank": 24,
+      "consumers": [
+        "00421804",
+        "00421824"
+      ],
+      "sole_consumers": [
+        "00421804",
+        "00421824"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/optutil.c",
+      "va": "0057f2dc",
+      "users": 1,
+      "exposed": 236,
+      "sole_users": 1,
+      "sole_bytes": 236,
+      "rank": 25,
+      "consumers": [
+        "0042c374"
+      ],
+      "sole_consumers": [
+        "0042c374"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/col_lut.c",
+      "va": "004d4e10",
+      "users": 4,
+      "exposed": 224,
+      "sole_users": 4,
+      "sole_bytes": 224,
+      "rank": 26,
+      "consumers": [
+        "00407f00",
+        "00407f88",
+        "00408114",
+        "00408158"
+      ],
+      "sole_consumers": [
+        "00407f00",
+        "00407f88",
+        "00408114",
+        "00408158"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/3d_sound.c",
+      "va": "004d1b58",
+      "users": 1,
+      "exposed": 220,
+      "sole_users": 1,
+      "sole_bytes": 220,
+      "rank": 27,
+      "consumers": [
+        "00402b40"
+      ],
+      "sole_consumers": [
+        "00402b40"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/chunks.c",
+      "va": "004d3a50",
+      "users": 1,
+      "exposed": 204,
+      "sole_users": 1,
+      "sole_bytes": 204,
+      "rank": 28,
+      "consumers": [
+        "00404e88"
+      ],
+      "sole_consumers": [
+        "00404e88"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/share/winsound.c",
+      "va": "00580000",
+      "users": 1,
+      "exposed": 200,
+      "sole_users": 1,
+      "sole_bytes": 200,
+      "rank": 29,
+      "consumers": [
+        "0046eeb0"
+      ],
+      "sole_consumers": [
+        "0046eeb0"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/bni.c",
+      "va": "004d3a40",
+      "users": 5,
+      "exposed": 180,
+      "sole_users": 5,
+      "sole_bytes": 180,
+      "rank": 30,
+      "consumers": [
+        "00404540",
+        "0040455c",
+        "00404578",
+        "00404594",
+        "004045a8"
+      ],
+      "sole_consumers": [
+        "00404540",
+        "0040455c",
+        "00404578",
+        "00404594",
+        "004045a8"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/timer.c",
+      "va": "0057f8b0",
+      "users": 1,
+      "exposed": 168,
+      "sole_users": 1,
+      "sole_bytes": 168,
+      "rank": 31,
+      "consumers": [
+        "0043a4e4"
+      ],
+      "sole_consumers": [
+        "0043a4e4"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/cdcheck.c",
+      "va": "00599950",
+      "users": 1,
+      "exposed": 164,
+      "sole_users": 1,
+      "sole_bytes": 164,
+      "rank": 32,
+      "consumers": [
+        "004791e8"
+      ],
+      "sole_consumers": [
+        "004791e8"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/share/window.c",
+      "va": "00581810",
+      "users": 1,
+      "exposed": 160,
+      "sole_users": 1,
+      "sole_bytes": 160,
+      "rank": 33,
+      "consumers": [
+        "0046ffec"
+      ],
+      "sole_consumers": [
+        "0046ffec"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/keys.c",
+      "va": "0057ebe0",
+      "users": 1,
+      "exposed": 148,
+      "sole_users": 1,
+      "sole_bytes": 148,
+      "rank": 34,
+      "consumers": [
+        "00421af4"
+      ],
+      "sole_consumers": [
+        "00421af4"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/hud.c",
+      "va": "0057e8c0",
+      "users": 1,
+      "exposed": 124,
+      "sole_users": 1,
+      "sole_bytes": 124,
+      "rank": 35,
+      "consumers": [
+        "004210ac"
+      ],
+      "sole_consumers": [
+        "004210ac"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/state_scale.c",
+      "va": "0057f79c",
+      "users": 2,
+      "exposed": 96,
+      "sole_users": 2,
+      "sole_bytes": 96,
+      "rank": 36,
+      "consumers": [
+        "00433940",
+        "00433970"
+      ],
+      "sole_consumers": [
+        "00433940",
+        "00433970"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/share/gifwrite.c",
+      "va": "00574b30",
+      "users": 1,
+      "exposed": 96,
+      "sole_users": 1,
+      "sole_bytes": 96,
+      "rank": 37,
+      "consumers": [
+        "004200d0"
+      ],
+      "sole_consumers": [
+        "004200d0"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/main/streamer.c",
+      "va": "00501574",
+      "users": 1,
+      "exposed": 88,
+      "sole_users": 1,
+      "sole_bytes": 88,
+      "rank": 38,
+      "consumers": [
+        "00439000"
+      ],
+      "sole_consumers": [
+        "00439000"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "data",
+      "name": "movie_gradient_palette",
+      "va": "0059a280",
+      "users": 1,
+      "exposed": 34,
+      "sole_users": 1,
+      "sole_bytes": 34,
+      "rank": 39,
+      "consumers": [
+        "00487360"
+      ],
+      "sole_consumers": [
+        "00487360"
+      ],
+      "previous_review": "Palette callback first argument at 00487373 immediately before indirect call, identifying source buffer only. / PC site movie_apply_gradient 00487373 push 0x59a280 movie_gradient_palette No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "BSS",
+      "name": "src/share/cyl_coll.c",
+      "va": "004d4e30",
+      "users": 2,
+      "exposed": 184,
+      "sole_users": 1,
+      "sole_bytes": 12,
+      "rank": 40,
+      "consumers": [
+        "00409674",
+        "00409c40"
+      ],
+      "sole_consumers": [
+        "00409674"
+      ],
+      "action": "hold D39"
+    },
+    {
+      "kind": "func",
+      "name": "CHUNK_SpawnStreamer",
+      "va": "004075e4",
+      "users": 1,
+      "exposed": 512,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 41,
+      "consumers": [
+        "00407774"
+      ],
+      "sole_consumers": [],
+      "action": "hold D40"
+    },
+    {
+      "kind": "func",
+      "name": "CHUNK_RunStreamer",
+      "va": "00407974",
+      "users": 1,
+      "exposed": 512,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 42,
+      "consumers": [
+        "00407774"
+      ],
+      "sole_consumers": [],
+      "action": "hold D40"
+    },
+    {
+      "kind": "func",
+      "name": "cyl_pt_in_tri",
+      "va": "00409de0",
+      "users": 1,
+      "exposed": 172,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 43,
+      "consumers": [
+        "00409c40"
+      ],
+      "sole_consumers": [],
+      "previous_review": "PPC and PS six-argument test with plane third. PC tests absolute component through saved EBX at 00409e01 and selects axes in leaf triangle path. / PC site bsp_leaf_tri_test 00409ccb call 0x409de0 cyl_pt_in_tri / Mac medium cyl_pt_in_tri(Point3D *, Point3D *, Plane3D *, Point3D *, Point3D *, Point3D *) Mac +00050c08 No new independent proof in this lane.",
+      "action": "Stage the matching definition in this batch. The leaf still needs D39 placement."
+    },
+    {
+      "kind": "func",
+      "name": "movie_sync_audio",
+      "va": "004869d0",
+      "users": 1,
+      "exposed": 1580,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 44,
+      "consumers": [
+        "004861b0"
+      ],
+      "sole_consumers": [],
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "collide_aliens",
+      "va": "0049001c",
+      "users": 1,
+      "exposed": 1292,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 45,
+      "consumers": [
+        "00465e34"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Guard follows nonempty damp_enemies check 00465fb8..00465fd3 and bypasses enemy collision tests (hit_bbox_bbox, hit_vec_bbox_2_noz). / PC bytes at target 01000000312e3100 / PC site push_damp 00465fcc cmp dword ptr [0x49001c], 0 collide_aliens / MDK95 and MDK3DFX deltas agree with stereo_eye 00490018+4 and cheat_mask 00490028-12 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "english_keys",
+      "va": "004911d0",
+      "users": 1,
+      "exposed": 292,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 46,
+      "consumers": [
+        "00427a98"
+      ],
+      "sole_consumers": [],
+      "action": "propose review D40 A as a set covering map_item_"
+    },
+    {
+      "kind": "data",
+      "name": "french_keys",
+      "va": "00491250",
+      "users": 1,
+      "exposed": 292,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 47,
+      "consumers": [
+        "00427a98"
+      ],
+      "sole_consumers": [],
+      "action": "propose review D40 A as a set covering map_item_"
+    },
+    {
+      "kind": "data",
+      "name": "german_keys",
+      "va": "004912d0",
+      "users": 1,
+      "exposed": 292,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 48,
+      "consumers": [
+        "00427a98"
+      ],
+      "sole_consumers": [],
+      "action": "propose review D40 A as a set covering map_item_"
+    },
+    {
+      "kind": "data",
+      "name": "bullet_overlay_left",
+      "va": "00491ef4",
+      "users": 1,
+      "exposed": 244,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 49,
+      "consumers": [
+        "00461d80"
+      ],
+      "sole_consumers": [],
+      "previous_review": "EBX points at three 140 by 70 pairs associated with successive camera indices 0,1,2. Position in call sequence distinguishes equal values. / PC bytes at target 8c00000046000000 / PC site draw_bullet_views 00461dc3 mov ebx, 0x491ef4 bullet_overlay_left / MDK95 and MDK3DFX deltas agree with current_mortar 00491ef0+4 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "bullet_overlay_centre",
+      "va": "00491efc",
+      "users": 1,
+      "exposed": 244,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 50,
+      "consumers": [
+        "00461d80"
+      ],
+      "sole_consumers": [],
+      "previous_review": "EBX points at three 140 by 70 pairs associated with successive camera indices 0,1,2. Position in call sequence distinguishes equal values. / PC bytes at target 8c00000046000000 / PC site draw_bullet_views 00461e09 mov ebx, 0x491efc bullet_overlay_centre / MDK95 and MDK3DFX deltas agree with current_mortar 00491ef0+12 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "bullet_overlay_right",
+      "va": "00491f04",
+      "users": 1,
+      "exposed": 244,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 51,
+      "consumers": [
+        "00461d80"
+      ],
+      "sole_consumers": [],
+      "previous_review": "EBX points at three 140 by 70 pairs associated with successive camera indices 0,1,2. Position in call sequence distinguishes equal values. / PC bytes at target 8c00000046000000 / PC site draw_bullet_views 00461e2c mov ebx, 0x491f04 bullet_overlay_right / MDK95 and MDK3DFX deltas agree with current_mortar 00491ef0+20 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "air_radius",
+      "va": "004920b4",
+      "users": 1,
+      "exposed": 1292,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 52,
+      "consumers": [
+        "00465e34"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Alternate triples .4 and .6 in push helper 00465e53..00465e63 and 004660e5. Zero third displacement need not mean grounded. / PC bytes at target cdcccc3ecdcccc3e / PC site push_damp 00465e63 mov dword ptr [ebp + 0x18], 0x4920b4 air_radius No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "ground_radius",
+      "va": "004920c0",
+      "users": 1,
+      "exposed": 1292,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 53,
+      "consumers": [
+        "00465e34"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Alternate triples .4 and .6 in push helper 00465e53..00465e63 and 004660e5. Zero third displacement need not mean grounded. / PC bytes at target 9a99193f9a99193f / PC site push_damp 004660e5 mov dword ptr [ebp + 0x18], 0x4920c0 ground_radius No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "movie_drop_frame",
+      "va": "00499ed8",
+      "users": 1,
+      "exposed": 1580,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 54,
+      "consumers": [
+        "004861b0"
+      ],
+      "sole_consumers": [],
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "movie_previous_frame_dropped",
+      "va": "00499edc",
+      "users": 1,
+      "exposed": 1580,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 55,
+      "consumers": [
+        "004861b0"
+      ],
+      "sole_consumers": [],
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "movie_current_mode",
+      "va": "00499ef8",
+      "users": 1,
+      "exposed": 1580,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 56,
+      "consumers": [
+        "004861b0"
+      ],
+      "sole_consumers": [],
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "enable_control",
+      "va": "00573a34",
+      "users": 1,
+      "exposed": 244,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 57,
+      "consumers": [
+        "0041afcc"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Branches at 00465e99 and 0046607b are consistent with a collision toggle. User control remains ambiguous. / PC use beyond seed push_damp 0046607b cmp dword ptr [0x573a34], 0 enable_control, 00467a70 00467b27 mov dword ptr [0x573a34], edx enable_control / MDK95 and MDK3DFX deltas agree with damp_enemies 00573a2c+8 and damp_firing 00573a38-4 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "previous_anim",
+      "va": "00573af8",
+      "users": 1,
+      "exposed": 244,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 58,
+      "consumers": [
+        "0041afcc"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Possible conflict. PS damp_sproff usage and sniper reset do not establish a prior animation. / PC use beyond seed sniper_forceout 00464679 mov dword ptr [0x573af8], ecx previous_anim, 004646a4 00464ba7 fistp dword ptr [0x573af8] previous_anim, DAMP_SniperControls 00467783 mov dword ptr [0x573af8], ebx previous_anim / PS medium damp_sproff reference score 0.985, next 0.861 over candidate PCs / MDK95 and MDK3DFX deltas agree with g_current_arena 00573af4+4 and damp_mat_loading 00573b00-8 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "movie_display_height",
+      "va": "0059a278",
+      "users": 1,
+      "exposed": 159,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 59,
+      "consumers": [
+        "00485c70"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Single stores mirror the same incoming height ECX and width EAX as screen dimensions 00485c79..00485c8d. No claim about later use. / PC site movie_mode 00485c8d mov dword ptr [0x59a278], ecx movie_display_height / MDK95 and MDK3DFX deltas agree with movie_chunk 0059a264+20 No new independent proof in this lane.",
+      "action": "hold D40"
+    },
+    {
+      "kind": "data",
+      "name": "movie_display_width",
+      "va": "0059a69c",
+      "users": 1,
+      "exposed": 159,
+      "sole_users": 0,
+      "sole_bytes": 0,
+      "rank": 60,
+      "consumers": [
+        "00485c70"
+      ],
+      "sole_consumers": [],
+      "previous_review": "Single stores mirror the same incoming height ECX and width EAX as screen dimensions 00485c79..00485c8d. No claim about later use. / PC site movie_mode 00485c84 mov dword ptr [0x59a69c], eax movie_display_width / MDK95 and MDK3DFX deltas agree with movie_free 0059a59c+256 and movie_clock_deadline 0059a6a4-8 No new independent proof in this lane.",
+      "action": "hold D40"
+    }
+  ],
+  "consumers": [
+    {
+      "va": "00402b40",
+      "tu": "src/main/3d_sound.c",
+      "name": "SOUND_Init_",
+      "size": 220,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d1b58",
+          "rank": 27
+        }
+      ]
+    },
+    {
+      "va": "00403c70",
+      "tu": "src/main/abortcon.c",
+      "name": "options_item_",
+      "size": 136,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a30",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "va": "00403cf8",
+      "tu": "src/main/abortcon.c",
+      "name": "abortconfirm_init_",
+      "size": 124,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a30",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "va": "00403eb4",
+      "tu": "src/main/abortcon.c",
+      "name": "abortconfirm_action_",
+      "size": 454,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a30",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "va": "00404540",
+      "tu": "src/main/bni.c",
+      "name": "open_archive_",
+      "size": 28,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a40",
+          "rank": 30
+        }
+      ]
+    },
+    {
+      "va": "0040455c",
+      "tu": "src/main/bni.c",
+      "name": "open_local_archive_",
+      "size": 28,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a40",
+          "rank": 30
+        }
+      ]
+    },
+    {
+      "va": "00404578",
+      "tu": "src/main/bni.c",
+      "name": "binfile_init_level_",
+      "size": 28,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a40",
+          "rank": 30
+        }
+      ]
+    },
+    {
+      "va": "00404594",
+      "tu": "src/main/bni.c",
+      "name": "binfile_finit_",
+      "size": 20,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a40",
+          "rank": 30
+        }
+      ]
+    },
+    {
+      "va": "004045a8",
+      "tu": "src/main/bni.c",
+      "name": "binfile_check_",
+      "size": 76,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a40",
+          "rank": 30
+        }
+      ]
+    },
+    {
+      "va": "00404e88",
+      "tu": "src/main/chunks.c",
+      "name": "CHUNK_InitBlits_",
+      "size": 204,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d3a50",
+          "rank": 28
+        }
+      ]
+    },
+    {
+      "va": "004061d8",
+      "tu": "src/main/chunks.c",
+      "name": "CHUNK_Process_",
+      "size": 604,
+      "dependencies": [
+        {
+          "name": "CHUNK_CheckMoveAndChangeArenas_",
+          "source": "hypothesis",
+          "va": "00407e2c",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "va": "00406590",
+      "tu": "src/main/chunks.c",
+      "name": "CHUNK_ProcessBubble_",
+      "size": 552,
+      "dependencies": [
+        {
+          "name": "CHUNK_CheckMoveAndChangeArenas_",
+          "source": "hypothesis",
+          "va": "00407e2c",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "va": "00407774",
+      "tu": "src/main/chunks.c",
+      "name": "CHUNK_RunStreamerStart_",
+      "size": 512,
+      "dependencies": [
+        {
+          "name": "CHUNK_CheckMoveAndChangeArenas_",
+          "source": "hypothesis",
+          "va": "00407e2c",
+          "rank": 7
+        },
+        {
+          "name": "CHUNK_RunStreamer_",
+          "source": "hypothesis",
+          "va": "00407974",
+          "rank": 42
+        },
+        {
+          "name": "CHUNK_SpawnStreamer_",
+          "source": "hypothesis",
+          "va": "004075e4",
+          "rank": 41
+        }
+      ]
+    },
+    {
+      "va": "00407f00",
+      "tu": "src/main/col_lut.c",
+      "name": "COL_Init_",
+      "size": 56,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d4e10",
+          "rank": 26
+        }
+      ]
+    },
+    {
+      "va": "00407f88",
+      "tu": "src/main/col_lut.c",
+      "name": "free_colour_tree_",
+      "size": 24,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d4e10",
+          "rank": 26
+        }
+      ]
+    },
+    {
+      "va": "00408114",
+      "tu": "src/main/col_lut.c",
+      "name": "free_colour_node_",
+      "size": 68,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d4e10",
+          "rank": 26
+        }
+      ]
+    },
+    {
+      "va": "00408158",
+      "tu": "src/main/col_lut.c",
+      "name": "COL_GetNode_",
+      "size": 76,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d4e10",
+          "rank": 26
+        }
+      ]
+    },
+    {
+      "va": "00408334",
+      "tu": "src/main/control.c",
+      "name": "input_read_axes_",
+      "size": 3784,
+      "dependencies": [
+        {
+          "name": "_damp_jumping",
+          "source": "hypothesis",
+          "va": "00573a44",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "va": "00409674",
+      "tu": "src/share/cyl_coll.c",
+      "name": "cyl_bsp_col_plane_",
+      "size": 12,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d4e30",
+          "rank": 40
+        }
+      ]
+    },
+    {
+      "va": "00409c40",
+      "tu": "src/share/cyl_coll.c",
+      "name": "bsp_leaf_tri_test_",
+      "size": 172,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "004d4e30",
+          "rank": 40
+        },
+        {
+          "name": "cyl_pt_in_tri_",
+          "source": "hypothesis",
+          "va": "00409de0",
+          "rank": 43
+        }
+      ]
+    },
+    {
+      "va": "0040b558",
+      "tu": "src/main/endlev.c",
+      "name": "ENDLEV_HandleDamp_",
+      "size": 657,
+      "dependencies": [
+        {
+          "name": "_movement_or_cursor",
+          "source": "hypothesis",
+          "va": "00573b0c",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "va": "0041106c",
+      "tu": "src/main/fall_3d.c",
+      "name": "FALL3D_Intro_",
+      "size": 1080,
+      "dependencies": [
+        {
+          "name": "_fall_intro_view",
+          "source": "hypothesis",
+          "va": "00490d34",
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "va": "00411ee8",
+      "tu": "src/main/fall_3d.c",
+      "name": "FALL3D_HandleMissile_",
+      "size": 1280,
+      "dependencies": [
+        {
+          "name": "los2mat_",
+          "source": "hypothesis",
+          "va": "004123e8",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "va": "004144c0",
+      "tu": "src/share/findhit.c",
+      "name": "find_hit2_",
+      "size": 424,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00501470",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "va": "00414668",
+      "tu": "src/share/findhit.c",
+      "name": "find_hit_",
+      "size": 576,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00501470",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "va": "004162c0",
+      "tu": "src/main/gfx_rle.c",
+      "name": "screen_plot_",
+      "size": 44,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574430",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "va": "004162ec",
+      "tu": "src/main/gfx_rle.c",
+      "name": "alloc_screen_",
+      "size": 84,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574430",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "va": "00416340",
+      "tu": "src/main/gfx_rle.c",
+      "name": "gfx_finit_",
+      "size": 24,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574430",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "va": "004166ac",
+      "tu": "src/main/gfx_rle.c",
+      "name": "rle_blit_indexed_",
+      "size": 424,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574430",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "va": "00416854",
+      "tu": "src/main/gfx_rle.c",
+      "name": "rle_blit_flipped_",
+      "size": 760,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574430",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "va": "00416b4c",
+      "tu": "src/main/gfx_rle.c",
+      "name": "rle_blit_indexed_flipped_",
+      "size": 425,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574430",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "va": "00419d00",
+      "tu": "src/main/traverse.c",
+      "name": "activate_arena_",
+      "size": 632,
+      "dependencies": [
+        {
+          "name": "set_palette_range_",
+          "source": "hypothesis",
+          "va": "004709d8",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "va": "0041afcc",
+      "tu": "src/main/traverse.c",
+      "name": "traversal_setdefaults_",
+      "size": 244,
+      "dependencies": [
+        {
+          "name": "_enable_control",
+          "source": "hypothesis",
+          "va": "00573a34",
+          "rank": 57
+        },
+        {
+          "name": "_previous_anim",
+          "source": "hypothesis",
+          "va": "00573af8",
+          "rank": 58
+        }
+      ]
+    },
+    {
+      "va": "0041ba68",
+      "tu": "src/main/traverse.c",
+      "name": "traversal_init_",
+      "size": 560,
+      "dependencies": [
+        {
+          "name": "_traversal_timer",
+          "source": "hypothesis",
+          "va": "00491f30",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "va": "004200d0",
+      "tu": "src/share/gifwrite.c",
+      "name": "gif_flush_block_",
+      "size": 96,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00574b30",
+          "rank": 37
+        }
+      ]
+    },
+    {
+      "va": "004210ac",
+      "tu": "src/main/hud.c",
+      "name": "HUD_ReadBitmaps_",
+      "size": 124,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057e8c0",
+          "rank": 35
+        }
+      ]
+    },
+    {
+      "va": "00421804",
+      "tu": "src/main/intro.c",
+      "name": "intro_finit_",
+      "size": 32,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ebdc",
+          "rank": 24
+        }
+      ]
+    },
+    {
+      "va": "00421824",
+      "tu": "src/main/intro.c",
+      "name": "intro_frame_",
+      "size": 212,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ebdc",
+          "rank": 24
+        }
+      ]
+    },
+    {
+      "va": "00421af4",
+      "tu": "src/main/keys.c",
+      "name": "key_history_",
+      "size": 148,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ebe0",
+          "rank": 34
+        }
+      ]
+    },
+    {
+      "va": "00422a10",
+      "tu": "src/main/loading.c",
+      "name": "loading_draw_",
+      "size": 428,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00573f90",
+          "rank": 21
+        }
+      ]
+    },
+    {
+      "va": "00422bbc",
+      "tu": "src/main/loading.c",
+      "name": "loading_update_one_",
+      "size": 32,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00573f90",
+          "rank": 21
+        }
+      ]
+    },
+    {
+      "va": "00422bdc",
+      "tu": "src/main/loading.c",
+      "name": "CopyProgress_",
+      "size": 23,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00573f90",
+          "rank": 21
+        }
+      ]
+    },
+    {
+      "va": "00424748",
+      "tu": "src/main/mem.c",
+      "name": "MemCheckAll_",
+      "size": 56,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "004247b8",
+      "tu": "src/main/mem.c",
+      "name": "MemInit_",
+      "size": 140,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "00424844",
+      "tu": "src/main/mem.c",
+      "name": "MemTerm_",
+      "size": 160,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "004248e4",
+      "tu": "src/main/mem.c",
+      "name": "MemStats_",
+      "size": 368,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "00424af0",
+      "tu": "src/main/mem.c",
+      "name": "MemAlloc_",
+      "size": 376,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "00424c68",
+      "tu": "src/main/mem.c",
+      "name": "MemAllocLevel_",
+      "size": 376,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "00424de0",
+      "tu": "src/main/mem.c",
+      "name": "mem_free_",
+      "size": 156,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "00424f78",
+      "tu": "src/main/mem.c",
+      "name": "MemDump_",
+      "size": 308,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ec48",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "va": "00427a98",
+      "tu": "src/main/optkey.c",
+      "name": "map_item_",
+      "size": 292,
+      "dependencies": [
+        {
+          "name": "_english_keys",
+          "source": "hypothesis",
+          "va": "004911d0",
+          "rank": 46
+        },
+        {
+          "name": "_french_keys",
+          "source": "hypothesis",
+          "va": "00491250",
+          "rank": 47
+        },
+        {
+          "name": "_german_keys",
+          "source": "hypothesis",
+          "va": "004912d0",
+          "rank": 48
+        }
+      ]
+    },
+    {
+      "va": "0042b0d8",
+      "tu": "src/main/optperf.c",
+      "name": "optperf_diagnostics_",
+      "size": 872,
+      "dependencies": [
+        {
+          "name": "draw_diagnostic_lines_",
+          "source": "hypothesis",
+          "va": "0042b468",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "va": "0042c374",
+      "tu": "src/main/optutil.c",
+      "name": "options_get_zoom_",
+      "size": 236,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f2dc",
+          "rank": 25
+        }
+      ]
+    },
+    {
+      "va": "0042d71c",
+      "tu": "src/main/perfchec.c",
+      "name": "measure_speed_",
+      "size": 674,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f2f0",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "va": "0042e9a0",
+      "tu": "src/main/readcfg.c",
+      "name": "write_config_",
+      "size": 516,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f340",
+          "rank": 20
+        }
+      ]
+    },
+    {
+      "va": "004328a4",
+      "tu": "src/main/stats.c",
+      "name": "stats_runstats_",
+      "size": 720,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f3a0",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "va": "00433940",
+      "tu": "src/main/state_scale.c",
+      "name": "save_stereo_camera_",
+      "size": 48,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f79c",
+          "rank": 36
+        }
+      ]
+    },
+    {
+      "va": "00433970",
+      "tu": "src/main/state_scale.c",
+      "name": "restore_stereo_camera_",
+      "size": 48,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f79c",
+          "rank": 36
+        }
+      ]
+    },
+    {
+      "va": "00439000",
+      "tu": "src/main/streamer.c",
+      "name": "STREAMER_InitStreamers_",
+      "size": 88,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00501574",
+          "rank": 38
+        }
+      ]
+    },
+    {
+      "va": "0043a4e4",
+      "tu": "src/main/timer.c",
+      "name": "TIMER_GetTimer_",
+      "size": 168,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057f8b0",
+          "rank": 31
+        }
+      ]
+    },
+    {
+      "va": "0043e690",
+      "tu": "src/main/tr_alien.c",
+      "name": "trun_thumper_",
+      "size": 464,
+      "dependencies": [
+        {
+          "name": "_mortar_frames",
+          "source": "hypothesis",
+          "va": "00491e4c",
+          "rank": 22
+        }
+      ]
+    },
+    {
+      "va": "0043fa0c",
+      "tu": "src/main/tr_alien.c",
+      "name": "GenerateBonesAirstrike_",
+      "size": 1480,
+      "dependencies": [
+        {
+          "name": "_strikePath",
+          "source": "hypothesis",
+          "va": "0057fb30",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "va": "00440bc8",
+      "tu": "src/main/tr_alcmd.c",
+      "name": "tcmd_alien_",
+      "size": 103868,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057fc30",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "va": "00461d80",
+      "tu": "src/main/tr_bull.c",
+      "name": "draw_bullet_views_",
+      "size": 244,
+      "dependencies": [
+        {
+          "name": "_bullet_overlay_left",
+          "source": "hypothesis",
+          "va": "00491ef4",
+          "rank": 49
+        },
+        {
+          "name": "_bullet_overlay_centre",
+          "source": "hypothesis",
+          "va": "00491efc",
+          "rank": 50
+        },
+        {
+          "name": "_bullet_overlay_right",
+          "source": "hypothesis",
+          "va": "00491f04",
+          "rank": 51
+        }
+      ]
+    },
+    {
+      "va": "00465e34",
+      "tu": "src/main/tr_damp.c",
+      "name": "push_damp_",
+      "size": 1292,
+      "dependencies": [
+        {
+          "name": "_air_radius",
+          "source": "hypothesis",
+          "va": "004920b4",
+          "rank": 52
+        },
+        {
+          "name": "_collide_aliens",
+          "source": "hypothesis",
+          "va": "0049001c",
+          "rank": 45
+        },
+        {
+          "name": "_ground_radius",
+          "source": "hypothesis",
+          "va": "004920c0",
+          "rank": 53
+        }
+      ]
+    },
+    {
+      "va": "0046e310",
+      "tu": "src/share/winkeys.c",
+      "name": "update_scan_code_",
+      "size": 104,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ffa0",
+          "rank": 23
+        }
+      ]
+    },
+    {
+      "va": "0046e378",
+      "tu": "src/share/winkeys.c",
+      "name": "poll_keyboard_",
+      "size": 300,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "0057ffa0",
+          "rank": 23
+        }
+      ]
+    },
+    {
+      "va": "0046eeb0",
+      "tu": "src/share/winsound.c",
+      "name": "SoundInit_",
+      "size": 200,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00580000",
+          "rank": 29
+        }
+      ]
+    },
+    {
+      "va": "0046ffec",
+      "tu": "src/share/window.c",
+      "name": "init_instance_",
+      "size": 160,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581810",
+          "rank": 33
+        }
+      ]
+    },
+    {
+      "va": "00470dc0",
+      "tu": "src/d3d/d3d_execute.c",
+      "name": "d3d_reset_batch_",
+      "size": 744,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e30",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "va": "0047291c",
+      "tu": "src/d3d/d3d_device.c",
+      "name": "create_device_",
+      "size": 968,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e40",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "va": "00472ce4",
+      "tu": "src/d3d/d3d_device.c",
+      "name": "init_background_material_",
+      "size": 144,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e40",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "va": "00472df0",
+      "tu": "src/d3d/d3d_init.c",
+      "name": "_enum_device@24",
+      "size": 256,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e98",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "va": "00472ef0",
+      "tu": "src/d3d/d3d_init.c",
+      "name": "enumerate_devices_",
+      "size": 452,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e98",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "va": "0047312c",
+      "tu": "src/d3d/d3d_init.c",
+      "name": "init_d3d_",
+      "size": 112,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e98",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "va": "00473c90",
+      "tu": "src/d3d/d3d_init.c",
+      "name": "suspend_scene_",
+      "size": 60,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e98",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "va": "00473ccc",
+      "tu": "src/d3d/d3d_init.c",
+      "name": "resume_scene_",
+      "size": 63,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00581e98",
+          "rank": 11
+        }
+      ]
+    },
+    {
+      "va": "004791e8",
+      "tu": "src/main/cdcheck.c",
+      "name": "find_cd_drive_",
+      "size": 164,
+      "dependencies": [
+        {
+          "name": "segment:_BSS",
+          "source": "object-bss",
+          "va": "00599950",
+          "rank": 32
+        }
+      ]
+    },
+    {
+      "va": "00485c70",
+      "tu": "src/movie/mve_setup.c",
+      "name": "_movie_mode",
+      "size": 159,
+      "dependencies": [
+        {
+          "name": "_movie_display_width",
+          "source": "hypothesis",
+          "va": "0059a69c",
+          "rank": 60
+        },
+        {
+          "name": "_movie_display_height",
+          "source": "hypothesis",
+          "va": "0059a278",
+          "rank": 59
+        }
+      ]
+    },
+    {
+      "va": "004861b0",
+      "tu": "src/movie/mve_player.c",
+      "name": "_rmstepmovie",
+      "size": 1580,
+      "dependencies": [
+        {
+          "name": "_movie_sync_audio",
+          "source": "hypothesis",
+          "va": "004869d0",
+          "rank": 44
+        },
+        {
+          "name": "_movie_current_mode",
+          "source": "hypothesis",
+          "va": "00499ef8",
+          "rank": 56
+        },
+        {
+          "name": "_movie_drop_frame",
+          "source": "hypothesis",
+          "va": "00499ed8",
+          "rank": 54
+        },
+        {
+          "name": "_movie_previous_frame_dropped",
+          "source": "hypothesis",
+          "va": "00499edc",
+          "rank": 55
+        }
+      ]
+    },
+    {
+      "va": "00487360",
+      "tu": "src/movie/mve_player.c",
+      "name": "_movie_apply_gradient",
+      "size": 34,
+      "dependencies": [
+        {
+          "name": "_movie_gradient_palette",
+          "source": "hypothesis",
+          "va": "0059a280",
+          "rank": 39
+        }
+      ]
+    }
+  ],
+  "pending_count": 81,
+  "pending_bytes": 133937,
+  "method": "Unmodified 1124 ledger. objcert.replay with status.summary. Accepted subtotal here is game C only. Ranked by sole_bytes, then users, then VA. Exposed bytes overlap. Pending consumer list precedes the proposed batch.",
+  "history": "Earlier role reviews from candidates/r3bind/identities.json. D39 withholding evidence is historical. I rechecked the three prior D40 proposals at the primary instructions and identified three additional language tables. All six were previewed through symbols.amend. None are batch inputs.",
+  "guarded_review_only": [
+    {
+      "name": "los2mat",
+      "kind": "func",
+      "va": "004123e8",
+      "expect": "hypothesis",
+      "status": "confirmed",
+      "provenance": "r3bind primary PC role review, retain provenance class",
+      "evidence": "D40 A. Mac traceback +00068ef4 names los2mat(float *, Point3D *, Point3D *). In primary 004123f7 selects the optional up vector 00490d40 (0,0,1). Two input triples copied at 00412401 and 00412412. Three cross-product subtractions 00412437/39/3b, length normalizations with fsqrt 0041247f and 004124d3, complementary cross product 0041251a/1c/1e. Nine interleaved float outputs 0041252d..0041255c give three orthogonal axes with stride 10h. Distinguishes line-of-sight basis construction from generic matrix math."
+    },
+    {
+      "name": "draw_diagnostic_lines",
+      "kind": "func",
+      "va": "0042b468",
+      "expect": "hypothesis",
+      "status": "confirmed",
+      "provenance": "r3bind primary PC role review, retain provenance class",
+      "evidence": "D40 A. 0042b475 calls gf_text_find. Inside the callee body the string scan splits at NUL or backslash (0042b491), lays out text at 270 + 18*line + 5*group (0042b49a..0042b4ab), calls gf_text_smallcen 0042b4af and advances counters at 0042b4bb and 0042b4c1. The separator and exact layout identify the centered multiline diagnostic renderer."
+    },
+    {
+      "name": "CHUNK_CheckMoveAndChangeArenas",
+      "kind": "func",
+      "va": "00407e2c",
+      "expect": "hypothesis",
+      "status": "confirmed",
+      "provenance": "r3bind primary PC role review, retain provenance class",
+      "evidence": "D40 B. 0040626b and 00407810 are direct E8 calls from separately confirmed CHUNK_Process and CHUNK_RunStreamerStart. A fourth at 004079d9. At 00407e52, 00407e7e and 00407eb7 three calls to matched intersect_bsp check coordinates from +24/+28/+2c. Alternate path 00407ee0 calls 0041c550 then stores the result in chunk +1a6 at 00407ee8, same slot as direct success 00407ec8. MAIN.SYM CHUNKS.CPP:1926-1976 and Mac agree on chunk plus vectors (research/crosswalk/names.csv, 00407e2c)."
+    },
+    {
+      "name": "english_keys",
+      "kind": "data",
+      "va": "004911d0",
+      "expect": "hypothesis",
+      "status": "confirmed",
+      "provenance": "r3bind round 4, primary language switch and table contents. Preserve the prior role spelling.",
+      "evidence": "D40 A. map_item_ looks up LANG at 00427b19/1e using the literal at 004950f0. Default single-byte lookup 00427b28 precedes the language tests and survives the null path at 00427b33. Primary +10h is QWERTYUIOP, +1eh is A, +2ch is Z, with [ and ] at +1ah/1bh. Single HIGHLOW 00427b2a. The selected character is terminated at 00427b5c and displayed via 00427b8b/90."
+    },
+    {
+      "name": "french_keys",
+      "kind": "data",
+      "va": "00491250",
+      "expect": "hypothesis",
+      "status": "confirmed",
+      "provenance": "r3bind round 4, primary language switch and table contents. Preserve the prior role spelling.",
+      "evidence": "D40 A. map_item_ looks up LANG at 00427b19/1e using the literal at 004950f0. Test for F at 00427b37 selects indexed byte 00427b3f, then store 00427b45. Primary +10h is AZERTYUIOP, +1eh is Q and +2ch is W. Single HIGHLOW 00427b41. The selected character is terminated at 00427b5c and displayed via 00427b8b/90."
+    },
+    {
+      "name": "german_keys",
+      "kind": "data",
+      "va": "004912d0",
+      "expect": "hypothesis",
+      "status": "confirmed",
+      "provenance": "r3bind round 4, primary language switch and table contents. Preserve the prior role spelling.",
+      "evidence": "D40 A. map_item_ looks up LANG at 00427b19/1e using the literal at 004950f0. Test for G at 00427ba7 selects indexed byte 00427baf. Primary +10h is QWERTZUIOP, +2ch is Y and +1ah/27h/28h contain DC/D6/C4. Single HIGHLOW 00427bb1. The selected character is terminated at 00427b5c and displayed via 00427b8b/90."
+    }
+  ],
+  "proposed_closures": [
+    "004061d8",
+    "00406590",
+    "00411ee8",
+    "00427a98",
+    "0042b0d8"
+  ],
+  "proposed_closure_bytes": 3600,
+  "publish_batch": [
+    {
+      "name": "reverse_bsp_order",
+      "kind": "data",
+      "va": "00490c80",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "r3bind round 4, zero1 functional label revisited on original PC, spelling unclaimed",
+      "evidence": "D40 A. Initialized dword 1. Sole HIGHLOW 0040ba2f, test 0040ba36, branch 0040ba38. On positive plane distance, nonzero visits the negative child (+10h) at 0040ba4c/63 and rear list (+28h) at 0040ba68 first. Zero visits the positive child (+12h) at 0040bc94/ac and front list (+24h) at 0040bcb1 first. Both are recursive calls to 0040b9fc. Complementary child selection on nonpositive distance at 0040bb08 and 0040bbd5. The reversed child and object-list traversal identifies the role independently of the field address.",
+      "direct_highlow": [
+        "0040ba2f"
+      ]
+    },
+    {
+      "name": "save_count",
+      "kind": "data",
+      "va": "00491358",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+      "evidence": "D40 A. Search loop 428d4e/428d5b increments count between 428d43 and 428d5f. Loaded into EDI at 428e36 and passed as count to qsort at 428e53.",
+      "direct_highlow": [
+        "00428d3f",
+        "00428d4e",
+        "00428d5b",
+        "00428d75",
+        "00428da0",
+        "00428dd6",
+        "00428e1c",
+        "00428e36",
+        "00428ee2",
+        "00428fbe",
+        "00429137",
+        "00429174",
+        "004291c3",
+        "00429213",
+        "0042927b",
+        "004292b6",
+        "004292d7",
+        "00429311",
+        "00429472",
+        "004295d4",
+        "00429603"
+      ]
+    },
+    {
+      "name": "save_names",
+      "kind": "data",
+      "va": "0049135c",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+      "evidence": "D40 A. Allocation stored at 428db0. Base at 428e4d of qsort at 428e53 with nine-byte elements and comparator 428cf0. Character access at 429228.",
+      "direct_highlow": [
+        "00428db0",
+        "00428e4d",
+        "00428f4f",
+        "00428fa8",
+        "00428fb8",
+        "00429228",
+        "0042938c",
+        "00429514",
+        "00429626"
+      ]
+    },
+    {
+      "name": "save_status",
+      "kind": "data",
+      "va": "00491360",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+      "evidence": "D40 B. Preview call 429559 result stored at 42955f, tested and reloaded at 42957c. Clear at 429023 on teardown.",
+      "direct_highlow": [
+        "00428ee8",
+        "00429023",
+        "0042955f",
+        "0042957c"
+      ]
+    },
+    {
+      "name": "save_luts",
+      "kind": "data",
+      "va": "00491364",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+      "evidence": "D40 A. 0x1500 allocation at 428e15..428e2b before palette read at 428e2f. Load at 428ff4 precedes palette restoration at 429003 and free at 429014.",
+      "direct_highlow": [
+        "00428e2b",
+        "00428e9c",
+        "00428ff4",
+        "0042900e",
+        "0042901b",
+        "00429683"
+      ]
+    },
+    {
+      "name": "previews",
+      "kind": "data",
+      "va": "0049136c",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+      "evidence": "D40 A. Six pointer slots initialized around 428e60 with palette stride 0x300. Indexed use at 4296a7. Teardown at 428fc9/428fe6 advances by four through 0x18 bytes.",
+      "direct_highlow": [
+        "00428e60",
+        "00428fc9",
+        "00428fe6",
+        "004296a7"
+      ]
+    },
+    {
+      "name": "save_row",
+      "kind": "data",
+      "va": "00491350",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+      "evidence": "D40 A. Selected row. 00429117/1e decrement with a lower clamp and 0042913f/46 increment bounded by count at 0042914c. Pointer Y minus 103 divided by 16 plus the list origin computes the same index at 0042929c..ba. It selects a nine-byte name at 004294fb..00429518.",
+      "direct_highlow": [
+        "00428eda",
+        "00428f0a",
+        "00429119",
+        "00429120",
+        "00429141",
+        "00429148",
+        "00429154",
+        "00429165",
+        "00429180",
+        "00429199",
+        "004291a1",
+        "004291cd",
+        "004291d6",
+        "004291e2",
+        "0042920e",
+        "004292bb",
+        "004292c8",
+        "004292df",
+        "004292fd",
+        "0042937d",
+        "004293e2",
+        "004293ef",
+        "00429437",
+        "00429441",
+        "00429478",
+        "0042949a",
+        "004294d6",
+        "004294ea",
+        "004294fc",
+        "00429576",
+        "0042960f"
+      ]
+    },
+    {
+      "name": "preview_sizes",
+      "kind": "data",
+      "va": "0057f1f0",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+      "evidence": "D40 A. The six-file loop with LOAD_%d.LBB passes width and height outputs at 00428e5a (+4 at 00428e69) and 00428e90, stride eight at 00428eb7, into read_bin_lbm_cd at 00428eb2. Independently 004296ba/c1 read +4 and +0 at level*8 for draw_picture at 004296da, centering from 450 minus half the width.",
+      "direct_highlow": [
+        "00428e5b",
+        "00428e92",
+        "004296c4"
+      ]
+    },
+    {
+      "name": "bad_save",
+      "kind": "data",
+      "va": "00491368",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+      "evidence": "D40 A. Failure of previewSave at 00429559 yields one at 0042956b, success clears EAX at 0042966a. Both store through 00429571. Nonzero selects SVBAD at 004295a8/b5 and blocks activation at 00429323.",
+      "direct_highlow": [
+        "00428eee",
+        "00429325",
+        "00429571",
+        "004295aa"
+      ]
+    },
+    {
+      "name": "save_mouse_active",
+      "kind": "data",
+      "va": "0057f230",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+      "evidence": "D40 B. Mouse scrolling latch. The pointer adjustment path sets one at 00429275/7f. Test 004292cc gates scrolling above Y=103 at 004292eb..fb. options_click at 00429301 clears the latch on success at 0042930e/15. Open resets at 00428ef2.",
+      "direct_highlow": [
+        "00428ef4",
+        "00429281",
+        "004292ce",
+        "00429317"
+      ]
+    },
+    {
+      "name": "last_save",
+      "kind": "data",
+      "va": "0057f234",
+      "status": "confirmed",
+      "expect": "absent",
+      "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+      "evidence": "D40 B. Cached preview row. Open writes -1 at 00428ed4/f8. The comparison at 00429500/06 skips filename construction and preview on an unchanged selection. The result path copies the selected index from 00429575 to 00429580, even for an invalid preview.",
+      "direct_highlow": [
+        "00428efa",
+        "00429502",
+        "00429581"
+      ]
+    }
+  ],
+  "held_auto": [
+    {
+      "name": "c_dfDIKeyboard",
+      "va": "00485b60",
+      "field": "0046eb62",
+      "instruction": "0046eb61",
+      "set_data_format": "0046eb6e",
+      "section": "AUTO",
+      "verifier": "invalid data address 00485b60",
+      "coff_member": "dilib2.obj",
+      "coff_export": "_c_dfDIKeyboard",
+      "coff_offset": 4096,
+      "first_object": "00484b60",
+      "header_dwords": [
+        "00000018",
+        "00000010",
+        "00000002",
+        "00000100",
+        "00000100",
+        "00484b60"
+      ],
+      "guids": {
+        "_GUID_Key": {
+          "address": "00499cb8",
+          "guid": "55728220-d33c-11cf-bfc7-444553540000"
+        }
+      },
+      "objects": 256,
+      "fixups": 257,
+      "primary_sha256": "6e5042b34be4e8872653554ca2b208e376a86a9d579af5ab24926ff358debdc3",
+      "sdk_placed_sha256": "6e5042b34be4e8872653554ca2b208e376a86a9d579af5ab24926ff358debdc3",
+      "dword_differences": [],
+      "descriptor_equal": true
+    },
+    {
+      "name": "c_dfDIMouse",
+      "va": "00484b40",
+      "field": "0046eb28",
+      "instruction": "0046eb27",
+      "set_data_format": "0046eb34",
+      "section": "AUTO",
+      "verifier": "invalid data address 00484b40",
+      "coff_member": "dilib1.obj",
+      "coff_export": "_c_dfDIMouse",
+      "coff_offset": 112,
+      "first_object": "00484ad0",
+      "header_dwords": [
+        "00000018",
+        "00000010",
+        "00000002",
+        "00000010",
+        "00000007",
+        "00484ad0"
+      ],
+      "guids": {
+        "_GUID_XAxis": {
+          "address": "00499ca8",
+          "guid": "a36d02e0-c9f3-11cf-bfc7-444553540000"
+        },
+        "_GUID_YAxis": {
+          "address": "00499c98",
+          "guid": "a36d02e1-c9f3-11cf-bfc7-444553540000"
+        },
+        "_GUID_ZAxis": {
+          "address": "00499c88",
+          "guid": "a36d02e2-c9f3-11cf-bfc7-444553540000"
+        }
+      },
+      "objects": 7,
+      "fixups": 4,
+      "primary_sha256": "05fecd766592f2d15ac4489f7668eca9f23e0864ad30363f73790a81e44fa9ed",
+      "sdk_placed_sha256": "e6cc26e9192a7333c75d14a604dca9a68fd643f207e852ff703a897902132920",
+      "dword_differences": [
+        {
+          "address": "00484ad8",
+          "sdk": "00ffff03",
+          "primary": "0000ff03"
+        },
+        {
+          "address": "00484ae8",
+          "sdk": "00ffff03",
+          "primary": "0000ff03"
+        },
+        {
+          "address": "00484af8",
+          "sdk": "80ffff03",
+          "primary": "8000ff03"
+        },
+        {
+          "address": "00484b08",
+          "sdk": "00ffff0c",
+          "primary": "0000ff0c"
+        },
+        {
+          "address": "00484b18",
+          "sdk": "00ffff0c",
+          "primary": "0000ff0c"
+        },
+        {
+          "address": "00484b28",
+          "sdk": "80ffff0c",
+          "primary": "8000ff0c"
+        },
+        {
+          "address": "00484b38",
+          "sdk": "80ffff0c",
+          "primary": "8000ff0c"
+        }
+      ],
+      "descriptor_equal": true
+    }
+  ],
+  "held_reason": "init_direct_input_ requires both c_dfDIMouse and c_dfDIKeyboard. SDK symbols and SetDataFormat slot +2c distinguish their roles under D40 A. The mouse instance mask differs from DX5 by one byte per row. Current symbols.check_target excludes AUTO in both cases. No proposed verifier change or new extent.",
+  "additional_leads": [
+    {
+      "tu": "src/main/drawbsp.c",
+      "name": "draw_damp",
+      "va": "004646a4",
+      "fields": [
+        "0040c110",
+        "0040c15a"
+      ],
+      "evidence": "Mac traceback +000316dc to +00032f30 names draw_damp(BspObject *). Original 0040c10d and 0040c157 compare object +4 against this function before saving front or rear list addresses. The differing caller has fields two bytes later. Hold the catalog label pending caller recovery."
+    },
+    {
+      "tu": "src/share/setupob.c",
+      "name": "diagnostic_buffer",
+      "va": "004d1a50",
+      "fields": [
+        "00430eef",
+        "00430efc"
+      ],
+      "evidence": "Existing confirmation with independent sprintf/debug_error uses at 00421a44 and 004747ce. Here 00430eee and 00430efb feed the same pair. See leads/setupob.diff."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "SAVE_LoadSavedGame",
+      "va": "00430930",
+      "fields": [
+        "004293c0"
+      ],
+      "evidence": "Already matched. Original call 004293bf with path after SavePath and optload_finit. Replaced inferred loadGame in the differing caller."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "home_key",
+      "va": "0057ea9c",
+      "fields": [
+        "0042915a"
+      ],
+      "evidence": "00429158..63 clears the selected index.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "end_key",
+      "va": "0057eaa0",
+      "fields": [
+        "0042916b"
+      ],
+      "evidence": "00429169..7f selects count minus one when nonempty.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "page_up",
+      "va": "0057ea94",
+      "fields": [
+        "0042918b"
+      ],
+      "evidence": "00429189 loads state for key_repeat(1), then subtracts 13 at 0042919d.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "page_down",
+      "va": "0057ea98",
+      "fields": [
+        "004291b4"
+      ],
+      "evidence": "004291b2 loads state for key_repeat(2), then adds a page.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "save_top",
+      "va": "00491354",
+      "fields": [
+        "004292ae",
+        "004294d0",
+        "004294e5",
+        "004294f0",
+        "004294f7",
+        "004295fd",
+        "00429620"
+      ],
+      "evidence": "004292ac adds the list origin to the Y-derived row. 004294d0..f7 adjust the scroll window.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "save_level",
+      "va": "0057f220",
+      "fields": [
+        "00429545",
+        "00429673",
+        "0042969e",
+        "004296b5"
+      ],
+      "evidence": "00429544 supplies preview output. Index at 004296b3 selects the two dimensions.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "save_version",
+      "va": "0057f22c",
+      "fields": [
+        "0042953b",
+        "0042958b",
+        "00429693"
+      ],
+      "evidence": "0042953a supplies preview output. 00429589 tests it against 1000 before choosing the palette.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "save_info1",
+      "va": "0057f224",
+      "fields": [
+        "00429540"
+      ],
+      "evidence": "0042953f supplies ECX for previewSave. Output type and semantics open.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    },
+    {
+      "tu": "src/main/optload.c",
+      "name": "save_info2",
+      "va": "0057f228",
+      "fields": [
+        "0042954a"
+      ],
+      "evidence": "00429549 pushes a previewSave output pointer. Output type and semantics open.",
+      "action": "Hold pending caller recovery. Sites are primary fields, never aligned by assumption."
+    }
+  ],
+  "protected_ledger": "5868bcfc2220db99a715aaa10b2d11d86e74fe839c129af51df23a70520f837d"
+}

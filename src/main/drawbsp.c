@@ -11,7 +11,6 @@ static BspNode *nodelist;
 static Triangle *trilist;
 static Point3D *vrp;
 static BspObject *objlist;
-/* UNRESOLVED: unproved relocation targets */
 void draw_trilist(int front, int count, int start, BspNode *node)
 {
     int tn;
@@ -87,7 +86,6 @@ void DrawObjects(BspObject *first, int sorttype)
 #define DRAW_CHILD(child) \
     if (node->child >= 0) \
         draw_bsp_node(nodelist + node->child, node->child)
-/* UNRESOLVED: unproved relocation targets */
 void draw_bsp_node(BspNode *node, int nodeid)
 {
     float dis;
@@ -169,65 +167,65 @@ void BSP_PlaceObjects(BspNode *in_dnodelist, int in_nobjs, BspObject *in_objlist
     BspNode *node;
     BspObject *obj, *split;
     float radius;
-    struct { float first, second; } distances; /* Endpoint or centre and corner distances. */
+    float first, second; /* Endpoint or centre and corner distances. */
     int n, nodeid, dampnode;
+    unsigned char flags;
     unsigned splitparts, bit;
 
     dampobjlist = 0;
     for (n = 0; n < in_nobjs; n++) {
         obj = &in_objlist[n];
         node = in_dnodelist;
+        flags = obj->flags;
         nodeid = 0;
-        if ((obj->flags & 8) && dampobjlist) {
+        if ((flags & 8) && dampobjlist) {
             BSP_PutObjectAtNode(obj, (void **)dampobjlist, dampnode);
             continue;
         }
         /* Line objects can straddle the plane. Keep the piece at the first endpoint. */
         if (obj->flags & 6) {
             while (node) {
-                PLANE_DISTANCE(&obj->bbox.min, &node->pln, &distances.first);
-                PLANE_DISTANCE(&obj->bbox.max, &node->pln, &distances.second);
-                if (distances.first * distances.second < 0.0) {
+                PLANE_DISTANCE(&obj->bbox.min, &node->pln, &first);
+                PLANE_DISTANCE(&obj->bbox.max, &node->pln, &second);
+                if (first * second < 0.0) {
                     if ((obj->flags & 4) && in_nobjs < 191) {
                         split = &in_objlist[in_nobjs];
                         *split = *obj;
-                        xget_inter(distances.first, &obj->bbox.min, &obj->bbox.max,
-                                   &node->pln, &split->bbox.min);
                         in_nobjs++;
+                        xget_inter(first, &obj->bbox.min, &obj->bbox.max,
+                                   &node->pln, &split->bbox.min);
                         obj->bbox.max = split->bbox.min;
                         obj->avgz = (obj->bbox.min.z + obj->bbox.max.z) * 0.5;
                         split->avgz = (split->bbox.min.z + split->bbox.max.z) * 0.5;
                     } else {
-                        if (fabs(distances.first) > fabs(distances.second)) {
-                            if (distances.first >= 0.0) goto line_front;
+                        if (fabs(first) > fabs(second)) {
+                            if (first >= 0.0) goto line_front;
                             goto line_rear;
                         }
-                        if (distances.second >= 0.0) goto line_front;
+                        if (second >= 0.0) goto line_front;
                         goto line_rear;
                     }
                 } else {
-                    if (distances.first > 0.0) goto line_front;
-                    if (distances.first < 0.0) goto line_rear;
-                    if (distances.second >= 0.0) goto line_front;
+                    if (first > 0.0) goto line_front;
+                    if (first < 0.0) goto line_rear;
+                    if (second >= 0.0) goto line_front;
                     goto line_rear;
                 }
-                if (distances.first >= 0.0) {
+                if (first < 0.0) goto line_rear;
 line_front:
-                    if (node->posidx < 0) {
-                        BSP_PutObjectAtNode(obj, &node->front, nodeid);
-                        break;
-                    }
-                    nodeid = node->posidx;
-                    node = in_dnodelist + nodeid;
-                    continue;
-                } else {
-line_rear:
-                    if (node->negidx < 0) {
-                        BSP_PutObjectAtNode(obj, &node->rear, nodeid);
-                        break;
-                    }
-                    nodeid = node->negidx;
+                if (node->posidx < 0) {
+                    BSP_PutObjectAtNode(obj, &node->front, nodeid);
+                    break;
                 }
+                nodeid = node->posidx;
+                node = in_dnodelist + nodeid;
+                continue;
+line_rear:
+                if (node->negidx < 0) {
+                    BSP_PutObjectAtNode(obj, &node->rear, nodeid);
+                    break;
+                }
+                nodeid = node->negidx;
                 node = in_dnodelist + nodeid;
             }
         } else {
@@ -238,24 +236,26 @@ line_rear:
             radius = sqrt(LENGTH_SQUARED(half_extent));
             while (node) {
                 Plane3D *plane = &node->pln;
-                PLANE_DISTANCE(&centre, plane, &distances.first);
-                if (distances.first >= radius) {
+                PLANE_DISTANCE(&centre, plane, &first);
+                if (radius <= first) {
 positive:
                     if (node->posidx < 0) {
+                        void **list = &node->front;
                         if (obj->func == draw_damp) {
-                            dampobjlist = (BspObject **)&node->front;
                             dampnode = nodeid;
+                            dampobjlist = (BspObject **)list;
                         }
                         BSP_PutObjectAtNode(obj, &node->front, nodeid);
                         break;
                     }
                     nodeid = node->posidx;
-                } else if (distances.first <= -radius) {
+                } else if (first <= -radius) {
 negative:
                     if (node->negidx < 0) {
+                        void **list = &node->rear;
                         if (obj->func == draw_damp) {
-                            dampobjlist = (BspObject **)&node->rear;
                             dampnode = nodeid;
+                            dampobjlist = (BspObject **)list;
                         }
                         BSP_PutObjectAtNode(obj, &node->rear, nodeid);
                         break;
@@ -263,21 +263,21 @@ negative:
                     nodeid = node->negidx;
                 } else {
                     /* Test the box corner furthest across the plane from its centre. */
-                    distances.second = plane->D;
-                    if (plane->A * distances.first < 0.0)
-                        distances.second += obj->bbox.max.x * plane->A;
+                    second = plane->D;
+                    if (plane->A * first < 0.0)
+                        second += obj->bbox.max.x * plane->A;
                     else
-                        distances.second += obj->bbox.min.x * plane->A;
-                    if (plane->B * distances.first < 0.0)
-                        distances.second += obj->bbox.max.y * plane->B;
+                        second += obj->bbox.min.x * plane->A;
+                    if (plane->B * first < 0.0)
+                        second += obj->bbox.max.y * plane->B;
                     else
-                        distances.second += obj->bbox.min.y * plane->B;
-                    if (plane->C * distances.first < 0.0)
-                        distances.second += obj->bbox.max.z * plane->C;
+                        second += obj->bbox.min.y * plane->B;
+                    if (plane->C * first < 0.0)
+                        second += obj->bbox.max.z * plane->C;
                     else
-                        distances.second += obj->bbox.min.z * plane->C;
-                    if (distances.second * distances.first >= 0.0) {
-                        if (distances.first >= 0.0) goto positive;
+                        second += obj->bbox.min.z * plane->C;
+                    if (second * first >= 0.0) {
+                        if (first >= 0.0) goto positive;
                         goto negative;
                     } else {
                         if (option_c && obj->func == draw_alien &&
@@ -298,8 +298,8 @@ negative:
                                 part = &model->objlist[i];
 
                                 MIDPOINT(part_centre, part->tf_bbox.min, part->tf_bbox.max);
-                                distances.second = NODE_DIST(node, &part_centre);
-                                if (distances.second * distances.first < 0.0) {
+                                second = NODE_DIST(node, &part_centre);
+                                if (second * first < 0.0) {
                                     splitparts |= bit;
                                     obj->partflags ^= bit;
                                 }
@@ -341,15 +341,15 @@ negative:
                                 }
                             } else {
                                 obj->partflags = splitparts;
-                                distances.first = -distances.first;
+                                first = -first;
                             }
-                            if (distances.first >= 0.0) goto positive;
+                            if (first >= 0.0) goto positive;
                             goto negative;
-                        } else if (distances.first / distances.second > -1.0) {
-                            distances.first = NODE_DIST(node, vrp);
+                        } else if (first / second > -1.0) {
+                            first = NODE_DIST(node, vrp);
                         }
                     }
-                    if (distances.first >= 0.0) goto positive;
+                    if (first >= 0.0) goto positive;
                     goto negative;
                 }
                 node = in_dnodelist + nodeid;

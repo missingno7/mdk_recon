@@ -1,0 +1,101 @@
+[
+  {
+    "name": "reverse_bsp_order",
+    "kind": "data",
+    "va": "00490c80",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind round 4, zero1 functional label revisited on original PC, spelling unclaimed",
+    "evidence": "D40 A. Initialized dword 1. Sole HIGHLOW 0040ba2f, test 0040ba36, branch 0040ba38. On positive plane distance, nonzero visits the negative child (+10h) at 0040ba4c/63 and rear list (+28h) at 0040ba68 first. Zero visits the positive child (+12h) at 0040bc94/ac and front list (+24h) at 0040bcb1 first. Both are recursive calls to 0040b9fc. Complementary child selection on nonpositive distance at 0040bb08 and 0040bbd5. The reversed child and object-list traversal identifies the role independently of the field address."
+  },
+  {
+    "name": "save_count",
+    "kind": "data",
+    "va": "00491358",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Search loop 428d4e/428d5b increments count between 428d43 and 428d5f. Loaded into EDI at 428e36 and passed as count to qsort at 428e53."
+  },
+  {
+    "name": "save_names",
+    "kind": "data",
+    "va": "0049135c",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Allocation stored at 428db0. Base at 428e4d of qsort at 428e53 with nine-byte elements and comparator 428cf0. Character access at 429228."
+  },
+  {
+    "name": "save_status",
+    "kind": "data",
+    "va": "00491360",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 B. Preview call 429559 result stored at 42955f, tested and reloaded at 42957c. Clear at 429023 on teardown."
+  },
+  {
+    "name": "save_luts",
+    "kind": "data",
+    "va": "00491364",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. 0x1500 allocation at 428e15..428e2b before palette read at 428e2f. Load at 428ff4 precedes palette restoration at 429003 and free at 429014."
+  },
+  {
+    "name": "previews",
+    "kind": "data",
+    "va": "0049136c",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+    "evidence": "D40 A. Six pointer slots initialized around 428e60 with palette stride 0x300. Indexed use at 4296a7. Teardown at 428fc9/428fe6 advances by four through 0x18 bytes."
+  },
+  {
+    "name": "save_row",
+    "kind": "data",
+    "va": "00491350",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+    "evidence": "D40 A. Selected row. 00429117/1e decrement with a lower clamp and 0042913f/46 increment bounded by count at 0042914c. Pointer Y minus 103 divided by 16 plus the list origin computes the same index at 0042929c..ba. It selects a nine-byte name at 004294fb..00429518."
+  },
+  {
+    "name": "preview_sizes",
+    "kind": "data",
+    "va": "0057f1f0",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+    "evidence": "D40 A. The six-file loop with LOAD_%d.LBB passes width and height outputs at 00428e5a (+4 at 00428e69) and 00428e90, stride eight at 00428eb7, into read_bin_lbm_cd at 00428eb2. Independently 004296ba/c1 read +4 and +0 at level*8 for draw_picture at 004296da, centering from 450 minus half the width."
+  },
+  {
+    "name": "bad_save",
+    "kind": "data",
+    "va": "00491368",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+    "evidence": "D40 A. Failure of previewSave at 00429559 yields one at 0042956b, success clears EAX at 0042966a. Both store through 00429571. Nonzero selects SVBAD at 004295a8/b5 and blocks activation at 00429323."
+  },
+  {
+    "name": "save_mouse_active",
+    "kind": "data",
+    "va": "0057f230",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+    "evidence": "D40 B. Mouse scrolling latch. The pointer adjustment path sets one at 00429275/7f. Test 004292cc gates scrolling above Y=103 at 004292eb..fb. options_click at 00429301 clears the latch on success at 0042930e/15. Open resets at 00428ef2."
+  },
+  {
+    "name": "last_save",
+    "kind": "data",
+    "va": "0057f234",
+    "status": "confirmed",
+    "expect": "absent",
+    "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+    "evidence": "D40 B. Cached preview row. Open writes -1 at 00428ed4/f8. The comparison at 00429500/06 skips filename construction and preview on an unchanged selection. The result path copies the selected index from 00429575 to 00429580, even for an invalid preview."
+  }
+]

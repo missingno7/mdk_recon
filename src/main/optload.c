@@ -21,11 +21,11 @@
 struct PreviewSize { int width, height; };
 typedef char SaveName[9];
 #pragma pack()
-extern int save_count, save_row, save_status, bad_save, save_timer, last_save;
+extern int save_count, save_row, save_status, bad_save, save_mouse_active, last_save;
 extern SaveName *save_names;
 extern unsigned char *save_luts, *previews[6];
 
-extern struct PreviewSize sizes[6];
+extern struct PreviewSize preview_sizes[6];
 extern unsigned repeat_at;
 extern int repeat_key;
 
@@ -46,12 +46,12 @@ int compare_saves(const void *a, const void *b)
     return stricmp(a, b);
 }
 
-/* UNRESOLVED: extent 676 != 672 */
+/* 00428cfc */
 void open_load(void)
 {
     struct find_t info;
-    char filename[256], pattern[256];
-    int i, len, result;
+    char pattern[256], filename[256];
+    int i, len, result, level;
 
     if (game_state)
         SOUND_Pause();
@@ -101,11 +101,11 @@ void open_load(void)
     result = _dos_findfirst(pattern, 0, &info);
     i = 0;
     while (!result && i < save_count) {
-        len = 0;
-        while (info.name[len]) {
+        for (len = 0; len < 8; ++len) {
+            if (!info.name[len]) break;
             if (info.name[len] == ' ' || info.name[len] == '.') break;
-            if (++len >= 8) break;
         }
+
         if (!len) break;
         memcpy(save_names[i], info.name, len);
         ++i;
@@ -118,15 +118,16 @@ void open_load(void)
     read_palette(save_luts);
     if (save_count > 0) {
         qsort(save_names, save_count, sizeof(SaveName), compare_saves);
-        for (i = 0; i < 6; ++i) {
-            sprintf(filename, "MISC\\LOAD_%d.LBB", level_order[i]);
-            read_bin_lbm_cd(filename, &sizes[i].width, &sizes[i].height,
-                         &previews[i], save_luts + ((i + 1) * 768));
+        for (level = 0; level < 6; ++level) {
+            sprintf(filename, "MISC\\LOAD_%d.LBB", level_order[level]);
+            read_bin_lbm_cd(filename, &preview_sizes[level].width,
+                            &preview_sizes[level].height, &previews[level],
+                            save_luts + ((level + 1) * 768));
         }
     }
     save_status = 0;
     bad_save = 0;
-    save_timer = 0;
+    save_mouse_active = 0;
     last_save = -1;
     if (save_row >= save_count || save_row < 0)
         save_row = 0;
@@ -150,7 +151,6 @@ void open_load(void)
 
 
 
-/* UNRESOLVED: unplaced CONST pool */
 void optload_finit(int cancel)
 {
     int i;
@@ -215,13 +215,19 @@ int key_character(int);
 void draw_picture(int, int, int, int, unsigned char *);
 
 void save_heading(int, char *);
+int SAVE_LoadSavedGame(char *name);
 
-/* UNRESOLVED: extent 1556 != 1577 */
+/* UNRESOLVED: selection and preview code still differ. */
 void load_menu(void)
 {
     char path[256], name[32];
     int i, ch;
-    if (options_up() && --save_row < 0) save_row = 0;
+    if (options_up()) {
+        int row = save_row - 1;
+        save_row = row;
+        if (row < 0)
+            save_row = 0;
+    }
     if (options_down() && save_count > 0 && ++save_row >= save_count)
         save_row = save_count - 1;
     if (home_key) save_row = 0;
@@ -236,25 +242,28 @@ void load_menu(void)
     }
     ch = key_character(read_key());
     if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) {
-        save_row = 0;
-        while (save_row < save_count-1 && ch > save_names[save_row][0])
-            ++save_row;
+        for (save_row = 0; save_row < save_count-1; save_row++)
+            if (ch <= save_names[save_row][0])
+                break;
     }
     if (mouse_dx || mouse_dy || mouse_button) {
         if (pointer_x > 590) pointer_x = 590;
         if (pointer_y > 350) pointer_y = 350;
-        save_timer = 1;
+        save_mouse_active = 1;
         if (save_count > 0 && pointer_y >= 103 && pointer_y < 311) {
+            int count;
             save_row = save_top + (pointer_y - 103)/16;
-            if (save_row >= save_count) save_row = save_count-1;
+            count = save_count;
+            if (save_row >= count)
+                save_row = count-1;
         }
     }
-    if (save_timer && save_count > 0) {
+    if (save_mouse_active && save_count > 0) {
         if (save_row > 0 && pointer_y < 103) --save_row;
         else if (save_row < save_count-1 && pointer_y >= 311) ++save_row;
     }
     if (options_click()) {
-        save_timer = 0;
+        save_mouse_active = 0;
         if (!save_count || bad_save) {
             optload_finit(1);
             return;
@@ -268,13 +277,16 @@ void load_menu(void)
         sprintf(name, "%s.SAV", save_names[save_row]);
         SavePath(name, path);
         optload_finit(0);
-        if (!loadGame(path)) options_init(0);
+        if (!SAVE_LoadSavedGame(path)) options_init(0);
         else menu_mode = 0;
         return;
     }
-    if (escape_key) {
-        optload_finit(1);
-        return;
+    {
+        int cancel = escape_key;
+        if (cancel) {
+            optload_finit(1);
+            return;
+        }
     }
     if (save_top + 13 <= save_row) save_top = save_row - 12;
     if (save_row < save_top) save_top = save_row;
@@ -286,10 +298,10 @@ void load_menu(void)
         bad_save = !save_status;
         last_save = save_row;
         if (save_status) {
-            if (save_version < 1000)
-                setPalette(save_luts + (save_level+1)*768);
-            else
+            if (save_version >= 1000)
                 setPalette(save_preview.palette);
+            else
+                setPalette(save_luts + (save_level+1)*768);
         }
     }
     start_frame();
@@ -297,8 +309,8 @@ void load_menu(void)
         gf_text_smallleft(0, 10, 354, gf_text_find("SVBAD"));
     else if (save_version < 1000) {
         if (previews[save_level])
-            draw_picture(450 - (sizes[save_level].width >> 1), 103,
-                         sizes[save_level].width, sizes[save_level].height, previews[save_level]);
+            draw_picture(450 - (preview_sizes[save_level].width >> 1), 103,
+                         preview_sizes[save_level].width, preview_sizes[save_level].height, previews[save_level]);
     } else {
         draw_picture(418, 103, 64, 45, save_preview.image[0]);
     }
@@ -307,8 +319,14 @@ void load_menu(void)
     } else {
         save_heading(31, gf_text_find("SVOPT1"));
         for (i = 0; i < 13; ++i) {
-            if (save_top + i >= save_count) break;
-            gf_text_smallleft(save_top + i == save_row, 98, 103 + i*16, save_names[save_top+i]);
+            int selected;
+            if (save_top + i >= save_count)
+                break;
+            if (save_top + i == save_row)
+                selected = 1;
+            else
+                selected = 0;
+            gf_text_smallleft(selected, 98, 103 + i*16, save_names[save_top+i]);
         }
     }
     draw_pointer(pointer_x, pointer_y);

@@ -29,6 +29,7 @@ static float firstcolltime, stopmevalue, cylmag, maxslidedot;
 int (*sweep_state_start)(Point3D *, Plane3D *, Point3D *, int, int, Triangle **);
 
 #include <stddef.h>
+#include <string.h>
 
 #define SUBTRACT(out,a,b) \
     (out).x = (a).x - (b).x; \
@@ -40,7 +41,7 @@ int (*sweep_state_start)(Point3D *, Plane3D *, Point3D *, int, int, Triangle **)
     (pos).y = startpos.y + (time)*dir.y; \
     (pos).z = startpos.z + (time)*dir.z
 
-/* UNRESOLVED: extent 632 != 660 */
+/* UNRESOLVED: extent 652 != 660 */
 Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *finalpos,
                        int maxslides, BspNode *root, Triangle *trilist, Point3D *vertlist,
                        float hitvalue, Plane3D **apln, CollisionCallback fn)
@@ -49,24 +50,25 @@ Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
     if (!vertlist || !root) return NULL;
     sweep_state_start = cyl_bsp_coll_trilist;
     vlist = vertlist;
-    tlist = trilist;
     nodes = root;
     startpos = *start;
     endpos = *end;
-    cylinder = *cyl;
-    stopmevalue = hitvalue;
+    tlist = trilist;
     slid = 1;
+    memcpy(&cylinder, cyl, sizeof(cylinder));
     hittri = NULL;
     hitpln = NULL;
-    callback = fn;
     SUBTRACT(origdir,endpos,startpos);
+    stopmevalue = hitvalue;
     maxslidedot = origdir.x*origdir.x + origdir.y*origdir.y + origdir.z*origdir.z;
     maxslidedot *= stopmevalue;
+    callback = fn;
     cylmag = (fabs(cylinder.x) + fabs(cylinder.y) + fabs(cylinder.z))*2.0;
 
     while (maxslides >= 0 && slid) {
         hittri = NULL;
-        allow_slide = maxslides != 0;
+        allow_slide = 0;
+        if (maxslides) allow_slide = 1;
         slid = 0;
         firstcolltime = 5000;
         SUBTRACT(dir,endpos,startpos);
@@ -94,7 +96,7 @@ Plane3D *cyl_bsp_col_plane(void)
     return hitpln;
 }
 
-/* UNRESOLVED: extent 1560 != 1472 */
+/* UNRESOLVED: extent 1540 != 1472 */
 void cyl_bsp_coll_node(BspNode *node)
 {
     Triangle *tri;
@@ -125,14 +127,17 @@ void cyl_bsp_coll_node(BspNode *node)
     if (!((startdot < 0 && enddot >= startdot) ||
           (startdot >= 0 && enddot <= startdot))) goto far_side;
 
-    if (startdot < 0.0)
-        mindist = startdot > -cyldot ? startdot : -cyldot;
-    else
-        mindist = startdot < cyldot ? startdot : cyldot;
+    if (startdot < 0.0) {
+        if (startdot > -cyldot) mindist = startdot;
+        else mindist = -cyldot;
+    } else {
+        if (startdot < cyldot) mindist = startdot;
+        else mindist = cyldot;
+    }
     PnRd = DOT(node->pln,dir);
     if (PnRd == 0.0) goto far_side;
     t = -(startdot - mindist) / PnRd;
-    if (t > firstcolltime || t > 1) goto far_side;
+    if (t > 1 || t > firstcolltime) goto far_side;
     AT_TIME(tpos,t);
 
     /* Retry at the plane if the leading surface missed the triangle list. */
@@ -241,7 +246,6 @@ void plane_pushout_xy(Point3D *pos, Plane3D *plane, float dist)
 #define EDGE_Y(bound) (tp[i][1] + (tp[nexti][1]-tp[i][1])*((bound)-tp[i][0]) / (tp[nexti][0]-tp[i][0]))
 #define EDGE_X(bound) (tp[i][0] + ((bound)-tp[i][1])*(tp[nexti][0]-tp[i][0]) / (tp[nexti][1]-tp[i][1]))
 
-/* UNRESOLVED: object references unproved */
 int cyl_pt_in_tri(Point3D *pos, Point3D *cyl, Plane3D *normal,
                   Point3D *p1, Point3D *p2, Point3D *p3)
 {

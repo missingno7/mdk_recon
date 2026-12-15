@@ -356,8 +356,8 @@
    "va": "0040c5b4",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040c5b4 BSP_PutObjectAtNode high | src/main/drawbsp.c BSP_PutObjectAtNode_ full extent 100",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c BSP_PutObjectAtNode_ full extent 100",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -373,8 +373,8 @@
    "va": "0040d560",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040d560 BSP_RegisterHit high | research/crosswalk/names.csv#0040d560 BSP_RegisterHit high | src/main/drawbsp.c BSP_RegisterHit_ full extent 338",
-   "provenance": "original",
+   "evidence": "src/main/drawbsp.c BSP_RegisterHit_ full extent 338",
+   "provenance": "promote / src/main/drawbsp.c",
    "aliases": [
     "tri_group_hit"
    ],
@@ -3658,8 +3658,8 @@
    "va": "0040b990",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040b990 DrawObjects high | src/main/drawbsp.c DrawObjects_ full extent 108",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c DrawObjects_ full extent 108",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14328,6 +14328,14 @@
     }
    }
   },
+  "bad_save": {
+   "kind": "data",
+   "va": "00491368",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+   "evidence": "D40 A. Failure of previewSave at 00429559 yields one at 0042956b, success clears EAX at 0042966a. Both store through 00429571. Nonzero selects SVBAD at 004295a8/b5 and blocks activation at 00429323."
+  },
   "begin_batch": {
    "aliases": [],
    "kind": "func",
@@ -14886,8 +14894,8 @@
    "va": "00409c40",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00409c40 cyl_bsp_coll_trilist medium | src/share/cyl_coll.c bsp_leaf_tri_test_ full extent 172",
-   "provenance": "label",
+   "evidence": "src/share/cyl_coll.c bsp_leaf_tri_test_ full extent 172",
+   "provenance": "promote / src/share/cyl_coll.c",
    "aliases": [],
    "tu": "src/share/cyl_coll.c",
    "previous": {
@@ -14922,8 +14930,8 @@
    "va": "0040d46c",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040d46c bsp_reset_visibility high | src/main/drawbsp.c setup_arena_bsp_ full extent 244",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c bsp_reset_visibility_ full extent 244",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -14953,8 +14961,8 @@
    "va": "0040c694",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040c694 bsp_set_vis high | research/crosswalk/names.csv#0040c694 bsp_set_vis medium | src/main/drawbsp.c tri_group_set_state_ full extent 340",
-   "provenance": "original",
+   "evidence": "src/main/drawbsp.c bsp_set_vis_ full extent 340",
+   "provenance": "promote / src/main/drawbsp.c",
    "aliases": [
     "tri_group_set_state"
    ],
@@ -14982,8 +14990,8 @@
    "va": "0040c7e8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040c7e8 bsp_setcolour medium | research/crosswalk/names.csv#0040c7e8 bsp_setcolour low | research/mac/withheld.csv#0040c7e8 | src/main/drawbsp.c tri_group_set_texture_ full extent 64",
-   "provenance": "original",
+   "evidence": "src/main/drawbsp.c bsp_setcolour_ full extent 64",
+   "provenance": "promote / src/main/drawbsp.c",
    "aliases": [
     "tri_group_set_texture"
    ],
@@ -15011,8 +15019,8 @@
    "va": "0040c828",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0040c828 bsp_shatter high | research/crosswalk/names.csv#0040c828 bsp_shatter medium | src/main/drawbsp.c shatter_group_ full extent 952",
-   "provenance": "original",
+   "evidence": "src/main/drawbsp.c bsp_shatter_ full extent 952",
+   "provenance": "promote / src/main/drawbsp.c",
    "aliases": [
     "shatter_group"
    ],
@@ -15042,8 +15050,8 @@
    "va": "0040cbe0",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040cbe0 bsp_shattertriangle high | research/crosswalk/names.csv#0040cbe0 bsp_shattertriangle low | src/main/drawbsp.c bsp_shattertriangle_ full extent 1076",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c bsp_shattertriangle_ full extent 1076",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -15061,8 +15069,8 @@
    "va": "0040d014",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040d014 bsp_shattertriangle_UV high | research/crosswalk/names.csv#0040d014 bsp_shattertriangle_UV low | src/main/drawbsp.c bsp_shattertriangle_UV_ full extent 1112",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c bsp_shattertriangle_UV_ full extent 1112",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17806,8 +17814,8 @@
    "va": "00409674",
    "status": "matched",
    "tu": "src/share/cyl_coll.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00409674 cyl_bsp_col_plane medium | src/share/cyl_coll.c cyl_bsp_col_plane_ full extent 12",
+   "provenance": "promote / src/share/cyl_coll.c",
+   "evidence": "src/share/cyl_coll.c cyl_bsp_col_plane_ full extent 12",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17910,30 +17918,40 @@
    "aliases": [],
    "kind": "func",
    "va": "00409de0",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/share/cyl_coll.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00409de0 cyl_pt_in_tri medium | reviewed same-object placement, src/share/cyl_coll.c bsp_leaf_tri_test_ at 00409ccc",
-   "witness": {
-    "public": "bsp_leaf_tri_test_",
-    "site": 4234444,
-    "target": 4234720,
-    "same_object": true
-   },
+   "provenance": "promote / src/share/cyl_coll.c",
+   "evidence": "src/share/cyl_coll.c cyl_pt_in_tri_ full extent 1264",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00409de0",
     "status": "hypothesis",
     "tu": "src/share/cyl_coll.c",
-    "provenance": "promote / src/share/cyl_coll.c",
-    "evidence": "reviewed same-object placement, src/share/cyl_coll.c bsp_leaf_tri_test_ at 00409ccc",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#00409de0 cyl_pt_in_tri medium | reviewed same-object placement, src/share/cyl_coll.c bsp_leaf_tri_test_ at 00409ccc",
     "witness": {
      "public": "bsp_leaf_tri_test_",
      "site": 4234444,
      "target": 4234720,
      "same_object": true
-    }
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "00409de0",
+     "status": "hypothesis",
+     "tu": "src/share/cyl_coll.c",
+     "provenance": "promote / src/share/cyl_coll.c",
+     "evidence": "reviewed same-object placement, src/share/cyl_coll.c bsp_leaf_tri_test_ at 00409ccc",
+     "witness": {
+      "public": "bsp_leaf_tri_test_",
+      "site": 4234444,
+      "target": 4234720,
+      "same_object": true
+     }
+    },
+    "name_class": "original-candidate"
    },
    "name_class": "original-candidate"
   },
@@ -21573,8 +21591,8 @@
    "va": "0040c618",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040c618 draw_bsp high | src/main/drawbsp.c draw_bsp_ full extent 100",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c draw_bsp_ full extent 100",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -21590,24 +21608,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0040b9fc",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x40ba87 call 0x40b990 DrawObjects, 0x40baa6 call 0x40b7f0 draw_trilist, 0x40bac6 call 0x40b990 DrawObjects, 0x40bb43 call 0x40b990 DrawObjects, 0x40bb62 call 0x40b7f0 draw_trilist. mac/pc_names high Mac +0005c6ec | drawbsp PC 3/14 Mac 3/14 | bytes PC/Mac 856/904 | calls 16/28 | called by draw_bsp | calls draw_trilist, DrawObjects | same spacing to DrawObjects, get_inter",
-   "witness": {
-    "public": "draw_bsp_",
-    "site": 4245103,
-    "target": 4241916,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c draw_bsp_node_ full extent 856",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0040b9fc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/drawbsp.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0040b9fc draw_bsp_node high | reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c66f",
+    "evidence": "PC callee edges 0x40ba87 call 0x40b990 DrawObjects, 0x40baa6 call 0x40b7f0 draw_trilist, 0x40bac6 call 0x40b990 DrawObjects, 0x40bb43 call 0x40b990 DrawObjects, 0x40bb62 call 0x40b7f0 draw_trilist. mac/pc_names high Mac +0005c6ec | drawbsp PC 3/14 Mac 3/14 | bytes PC/Mac 856/904 | calls 16/28 | called by draw_bsp | calls draw_trilist, DrawObjects | same spacing to DrawObjects, get_inter",
     "witness": {
      "public": "draw_bsp_",
      "site": 4245103,
@@ -21620,14 +21632,30 @@
      "va": "0040b9fc",
      "status": "hypothesis",
      "tu": "src/main/drawbsp.c",
-     "provenance": "promote / src/main/drawbsp.c",
-     "evidence": "reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c66f",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0040b9fc draw_bsp_node high | reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c66f",
      "witness": {
       "public": "draw_bsp_",
       "site": 4245103,
       "target": 4241916,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0040b9fc",
+      "status": "hypothesis",
+      "tu": "src/main/drawbsp.c",
+      "provenance": "promote / src/main/drawbsp.c",
+      "evidence": "reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c66f",
+      "witness": {
+       "public": "draw_bsp_",
+       "site": 4245103,
+       "target": 4241916,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -22303,10 +22331,20 @@
    "kind": "func",
    "va": "0040b7f0",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040b7f0 draw_trilist high",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c draw_trilist_ full extent 416",
+   "name_class": "original",
+   "tu": "src/main/drawbsp.c",
+   "previous": {
+    "kind": "func",
+    "va": "0040b7f0",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0040b7f0 draw_trilist high",
+    "name_class": "original"
+   }
   },
   "draw_updatetimer": {
    "va": "00420cb0",
@@ -30973,6 +31011,14 @@
     }
    }
   },
+  "last_save": {
+   "kind": "data",
+   "va": "0057f234",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+   "evidence": "D40 B. Cached preview row. Open writes -1 at 00428ed4/f8. The comparison at 00429500/06 skips filename construction and preview on an unchanged selection. The result path copies the selected index from 00429575 to 00429580, even for an invalid preview."
+  },
   "last_time_left": {
    "aliases": [],
    "kind": "data",
@@ -38549,23 +38595,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00428cfc",
-   "status": "confirmed",
-   "tu": "src/main/options.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Body enumerates SavePath via _dos_findfirst/next/close at 428d30..6e, sorts at 428e53 and loads menu image 428eb2. Medium Mac correspondence, retained label.",
-   "witness": {
-    "public": "options_action_",
-    "site": 4352257,
-    "target": 4361468
-   },
+   "status": "matched",
+   "tu": "src/main/optload.c",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c open_load_ full extent 672",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00428cfc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/options.c",
-    "provenance": "label",
-    "evidence": "research/mac/pc_names.csv#00428cfc optload_init medium | src/main/options.c options_action_ field 00426901, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Body enumerates SavePath via _dos_findfirst/next/close at 428d30..6e, sorts at 428e53 and loads menu image 428eb2. Medium Mac correspondence, retained label.",
     "witness": {
      "public": "options_action_",
      "site": 4352257,
@@ -38577,12 +38618,32 @@
      "va": "00428cfc",
      "status": "hypothesis",
      "tu": "src/main/options.c",
-     "provenance": "promote / src/main/options.c",
-     "evidence": "src/main/options.c options_action_ field 00426901, addend 00000000",
+     "provenance": "label",
+     "evidence": "research/mac/pc_names.csv#00428cfc optload_init medium | src/main/options.c options_action_ field 00426901, addend 00000000",
      "witness": {
       "public": "options_action_",
       "site": 4352257,
       "target": 4361468
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00428cfc",
+      "status": "hypothesis",
+      "tu": "src/main/options.c",
+      "provenance": "promote / src/main/options.c",
+      "evidence": "src/main/options.c options_action_ field 00426901, addend 00000000",
+      "witness": {
+       "public": "options_action_",
+       "site": 4352257,
+       "target": 4361468
+      }
+     },
+     "name_class": "label",
+     "name_candidate": {
+      "name": "optload_init",
+      "name_class": "original-candidate",
+      "evidence": "research/mac/pc_names.csv#00428cfc optload_init medium"
      }
     },
     "name_class": "label",
@@ -39598,21 +39659,33 @@
   "optload_finit": {
    "va": "00428f9c",
    "kind": "func",
-   "status": "label",
+   "status": "matched",
    "aliases": [
     "close_load"
    ],
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00428f9c optload_finit high",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c optload_finit_ full extent 240",
    "previous": {
     "va": "00428f9c",
     "kind": "func",
     "status": "label",
-    "aliases": [],
-    "provenance": "pre-pass spelling",
-    "evidence": "config/symbols.json or research/evidence1/matrix.csv#00428f9c"
+    "aliases": [
+     "close_load"
+    ],
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00428f9c optload_finit high",
+    "previous": {
+     "va": "00428f9c",
+     "kind": "func",
+     "status": "label",
+     "aliases": [],
+     "provenance": "pre-pass spelling",
+     "evidence": "config/symbols.json or research/evidence1/matrix.csv#00428f9c"
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/optload.c"
   },
   "optmenu_action": {
    "aliases": [
@@ -40755,8 +40828,8 @@
    "va": "00409cec",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00409cec cyl_fix_to_surface medium | src/share/cyl_coll.c plane_pushout_ full extent 128",
-   "provenance": "label",
+   "evidence": "src/share/cyl_coll.c plane_pushout_ full extent 128",
+   "provenance": "promote / src/share/cyl_coll.c",
    "aliases": [],
    "tu": "src/share/cyl_coll.c",
    "previous": {
@@ -40787,8 +40860,8 @@
    "va": "00409d6c",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00409d6c cyl_fix_to_surface2 medium | src/share/cyl_coll.c plane_pushout_xy_ full extent 116",
-   "provenance": "label",
+   "evidence": "src/share/cyl_coll.c plane_pushout_xy_ full extent 116",
+   "provenance": "promote / src/share/cyl_coll.c",
    "aliases": [],
    "tu": "src/share/cyl_coll.c",
    "previous": {
@@ -41343,6 +41416,22 @@
    "tu": "src/main/savegame.c",
    "provenance": "promote / src/main/savegame.c",
    "evidence": "src/main/savegame.c previewSave_ full extent 332"
+  },
+  "preview_sizes": {
+   "kind": "data",
+   "va": "0057f1f0",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+   "evidence": "D40 A. The six-file loop with LOAD_%d.LBB passes width and height outputs at 00428e5a (+4 at 00428e69) and 00428e90, stride eight at 00428eb7, into read_bin_lbm_cd at 00428eb2. Independently 004296ba/c1 read +4 and +0 at level*8 for draw_picture at 004296da, centering from 450 minus half the width."
+  },
+  "previews": {
+   "kind": "data",
+   "va": "0049136c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. Six pointer slots initialized around 428e60 with palette stride 0x300. Indexed use at 4296a7. Teardown at 428fc9/428fe6 advances by four through 0x18 bytes."
   },
   "previous_anim": {
    "aliases": [],
@@ -43077,6 +43166,14 @@
     }
    }
   },
+  "reverse_bsp_order": {
+   "kind": "data",
+   "va": "00490c80",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind round 4, zero1 functional label revisited on original PC, spelling unclaimed",
+   "evidence": "D40 A. Initialized dword 1. Sole HIGHLOW 0040ba2f, test 0040ba36, branch 0040ba38. On positive plane distance, nonzero visits the negative child (+10h) at 0040ba4c/63 and rear list (+28h) at 0040ba68 first. Zero visits the positive child (+12h) at 0040bc94/ac and front list (+24h) at 0040bcb1 first. Both are recursive calls to 0040b9fc. Complementary child selection on nonpositive distance at 0040bb08 and 0040bbd5. The reversed child and object-list traversal identifies the role independently of the field address."
+  },
   "rewind": {
    "va": "0047a8fa",
    "kind": "func",
@@ -43770,6 +43867,14 @@
     }
    }
   },
+  "save_count": {
+   "kind": "data",
+   "va": "00491358",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. Search loop 428d4e/428d5b increments count between 428d43 and 428d5f. Loaded into EDI at 428e36 and passed as count to qsort at 428e53."
+  },
   "save_heading": {
    "aliases": [],
    "kind": "func",
@@ -43787,6 +43892,22 @@
    "provenance": "original-candidate",
    "evidence": "research/crosswalk/globals.csv#0057ebb4 save_hittri medium",
    "name_class": "original-candidate"
+  },
+  "save_luts": {
+   "kind": "data",
+   "va": "00491364",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. 0x1500 allocation at 428e15..428e2b before palette read at 428e2f. Load at 428ff4 precedes palette restoration at 429003 and free at 429014."
+  },
+  "save_mouse_active": {
+   "kind": "data",
+   "va": "0057f230",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+   "evidence": "D40 B. Mouse scrolling latch. The pointer adjustment path sets one at 00429275/7f. Test 004292cc gates scrolling above Y=103 at 004292eb..fb. options_click at 00429301 clears the latch on success at 0042930e/15. Open resets at 00428ef2."
   },
   "save_name": {
    "aliases": [],
@@ -43816,6 +43937,14 @@
     }
    }
   },
+  "save_names": {
+   "kind": "data",
+   "va": "0049135c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 A. Allocation stored at 428db0. Base at 428e4d of qsort at 428e53 with nine-byte elements and comparator 428cf0. Character access at 429228."
+  },
   "save_preview": {
    "aliases": [],
    "kind": "data",
@@ -43844,6 +43973,14 @@
     }
    }
   },
+  "save_row": {
+   "kind": "data",
+   "va": "00491350",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "r3bind round 4, primary PC uses, descriptive name only",
+   "evidence": "D40 A. Selected row. 00429117/1e decrement with a lower clamp and 0042913f/46 increment bounded by count at 0042914c. Pointer Y minus 103 divided by 16 plus the list origin computes the same index at 0042929c..ba. It selects a nine-byte name at 004294fb..00429518."
+  },
   "save_screenshot": {
    "aliases": [],
    "kind": "func",
@@ -43852,6 +43989,14 @@
    "tu": "src/share/gifwrite.c",
    "provenance": "promote / src/share/gifwrite.c",
    "evidence": "src/share/gifwrite.c save_screenshot_ full extent 247"
+  },
+  "save_status": {
+   "kind": "data",
+   "va": "00491360",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
+   "evidence": "D40 B. Preview call 429559 result stored at 42955f, tested and reloaded at 42957c. Clear at 429023 on teardown."
   },
   "save_stereo_camera": {
    "aliases": [],
@@ -51837,8 +51982,8 @@
    "va": "0040bd54",
    "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0040bd54 get_inter medium | src/main/drawbsp.c xget_inter_ full extent 136",
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c xget_inter_ full extent 136",
    "previous": {
     "aliases": [],
     "kind": "func",
