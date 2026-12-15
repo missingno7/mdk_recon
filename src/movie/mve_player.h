@@ -9,6 +9,10 @@ typedef struct IDirectDrawSurface IDirectDrawSurface;
 typedef struct IDirectSoundBuffer IDirectSoundBuffer;
 typedef void (__stdcall *MovieComSlot)(void);
 
+__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+__declspec(dllimport) DWORD __stdcall GetLastError(void);
+__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);
+
 typedef struct MovieColorKey {
     DWORD low, high;
 } MovieColorKey;
@@ -100,10 +104,6 @@ struct IDirectSoundBuffer {
     const MovieSoundBufferVtable *lpVtbl;
 };
 
-__declspec(dllimport) DWORD __stdcall timeGetTime(void);
-__declspec(dllimport) DWORD __stdcall GetLastError(void);
-__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);
-
 #define PAGE_EXECUTE_READWRITE 0x40
 #define DD_OK 0
 #define DSDESC_PLAYBACK_FLAGS 0xe0
@@ -170,11 +170,12 @@ extern int movie_drop_frame, movie_previous_frame_dropped;
 /* The SetFilePointer thunk marks the end of the decoder range. Only its address is used. */
 extern byte set_file_pointer_thunk[];
 extern IDirectSoundBuffer *movie_sound_buffer;
+extern DWORD movie_audio_packet_bytes;
 extern MovieSoundCaps movie_audio_caps;
 extern unsigned movie_audio_stereo, movie_audio_16bit, movie_audio_compressed;
-extern DWORD movie_audio_bytes, movie_audio_write_pos, movie_audio_packet_bytes;
 extern DWORD movie_audio_positions[MOVIE_AUDIO_QUEUE_LENGTH];
-extern unsigned movie_audio_read_index, movie_audio_write_index;
+extern unsigned movie_audio_write_index, movie_audio_read_index;
+extern DWORD movie_audio_write_pos;
 extern IDirectDrawSurface *movie_surface, *movie_previous_surface;
 extern byte *movie_pixels, *movie_previous_pixels;
 extern void *movie_decoder_buffer;

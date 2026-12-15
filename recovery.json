@@ -16543,7 +16543,7 @@
      "/Gy"
     ]
    },
-   "source_sha256": "18704a7e4b3433602ae8be5cd6f48d2bbaeeec92720d5a2aceabc5cd2d290348",
+   "source_sha256": "9be9d476395ef312438913de56504bef1c0851726e959388d3aee74d690b9053",
    "coff": {
     "dir": "msvc42",
     "tools": {
@@ -16561,7 +16561,7 @@
      "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
     }
    },
-   "preprocessed_sha256": "2ba2ec1b4f207b844dce30cf08de2c3b8e3df02852e1b3e208d272beaf213870",
+   "preprocessed_sha256": "fa0bfc45806712c04337b23d1c2a7dc8e48e66e0f827be94617d81ed4192d0fb",
    "functions": {
     "_movie_set_graphics_mode": {
      "va": "00485e70",
@@ -16646,6 +16646,16 @@
     "_movie_release_audio": {
      "va": "004869a0",
      "size": 43,
+     "local": false
+    },
+    "_movie_sync_audio": {
+     "va": "004869d0",
+     "size": 645,
+     "local": false
+    },
+    "_movie_wait_for_clock": {
+     "va": "00486c60",
+     "size": 53,
      "local": false
     },
     "_movie_queue_audio": {
@@ -16744,9 +16754,7 @@
      "local": false
     }
    },
-   "peers": {
-    "_movie_sync_audio": "004869d0"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     ".data#19": {
@@ -16796,7 +16804,7 @@
      "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
     }
    },
-   "preprocessed_sha256": "6f982068fd76c0d5938256bbff4844588adf19c27f227f791eadd92e04f7a44f",
+   "preprocessed_sha256": "0754ca42da369c53f578f94d0960d69ff9a5cf988cb26de980e55b0c463eff78",
    "functions": {
     "_movie_load_context": {
      "va": "004877f0",

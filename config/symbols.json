@@ -36618,15 +36618,26 @@
    "va": "004869d0",
    "external": "_movie_sync_audio",
    "abi_evidence": "MSVC 4.2 COFF decoration _movie_sync_audio in src/movie/mve_player.c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
-   "evidence": "reviewed same-object placement, src/movie/mve_player.c _rmstepmovie at 004862b9",
-   "witness": {
-    "public": "_rmstepmovie",
-    "site": 4743865,
-    "target": 4745680,
-    "same_object": true
+   "evidence": "src/movie/mve_player.c _movie_sync_audio full extent 645",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "004869d0",
+    "external": "_movie_sync_audio",
+    "abi_evidence": "MSVC 4.2 COFF decoration _movie_sync_audio in src/movie/mve_player.c",
+    "status": "hypothesis",
+    "tu": "src/movie/mve_player.c",
+    "provenance": "promote / src/movie/mve_player.c",
+    "evidence": "reviewed same-object placement, src/movie/mve_player.c _rmstepmovie at 004862b9",
+    "witness": {
+     "public": "_rmstepmovie",
+     "site": 4743865,
+     "target": 4745680,
+     "same_object": true
+    }
    }
   },
   "movie_timer_started": {
@@ -36745,6 +36756,17 @@
      "target": 4824264
     }
    }
+  },
+  "movie_wait_for_clock": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00486c60",
+   "external": "_movie_wait_for_clock",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_wait_for_clock in src/movie/mve_player.c",
+   "status": "matched",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_wait_for_clock full extent 53"
   },
   "movie_width_bytes": {
    "aliases": [],

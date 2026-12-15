@@ -456,22 +456,27 @@ void __cdecl movie_release_audio(void)
 }
 
 #define RING_CONTAINS(first, end, pos) \
-    ((end) < (first) ? (pos) >= (first) || (pos) < (end) : (pos) >= (first) && (pos) < (end))
+    ((first) > (end) ? (first) <= (pos) || (end) > (pos) : (first) <= (pos) && (end) > (pos))
 
 void __cdecl movie_sync_audio(void)
 {
-    DWORD play, write, status, target;
+    DWORD target, play, write, status;
+    HRESULT result;
     int waited;
-    int lateness = movie_wait_for_clock((int)movie_clock_period >> 2);
+    /* The timer stores a negative period. Use signed shifts for the frame offsets. */
+    const int *period = (const int *)&movie_clock_period;
 
-    movie_drop_frame = lateness > (-(int)movie_clock_period >> 1) && !movie_previous_frame_dropped;
+    movie_drop_frame = movie_wait_for_clock(*period >> 2) > (-*period >> 1) &&
+        !movie_previous_frame_dropped;
     movie_previous_frame_dropped = 0;
     if (movie_direct_sound == 0 || movie_sound_buffer == 0)
         return;
     waited = 0;
     for (;;) {
-        if (movie_sound_buffer->lpVtbl->GetStatus(movie_sound_buffer, &status) != 0 ||
-            movie_sound_buffer->lpVtbl->GetCurrentPosition(movie_sound_buffer, &play, &write) != 0)
+        result = movie_sound_buffer->lpVtbl->GetStatus(movie_sound_buffer, &status);
+        if (result != 0)
+            return;
+        if (movie_sound_buffer->lpVtbl->GetCurrentPosition(movie_sound_buffer, &play, &write) != 0)
             return;
         write = movie_audio_write_pos;
         target = (movie_audio_positions[movie_audio_read_index] - movie_audio_packet_bytes +
@@ -481,7 +486,7 @@ void __cdecl movie_sync_audio(void)
         waited = 1;
     }
     if (waited)
-        movie_start_timer(movie_clock_period + ((int)movie_clock_period >> 2));
+        movie_start_timer(movie_clock_period + (*period >> 2));
 
     if (!(status & DSBSTATUS_PLAYING)) {
         target = (movie_audio_positions[movie_audio_read_index] + movie_audio_caps.bufferBytes) %
@@ -493,16 +498,15 @@ void __cdecl movie_sync_audio(void)
             movie_start_timer(movie_clock_period);
         }
     } else {
-        long distance;
-        DWORD margin;
+        long margin;
 
         target = (movie_audio_positions[movie_audio_read_index] + movie_audio_caps.bufferBytes +
             movie_audio_packet_bytes) % movie_audio_caps.bufferBytes;
-        distance = write - play;
-        if (distance < 0)
-            distance += movie_audio_caps.bufferBytes;
-        margin = movie_audio_caps.bufferBytes - distance - 1;
-        if ((long)margin > (long)movie_audio_caps.bufferBytes / 2)
+        margin = write - play;
+        if (margin < 0)
+            margin += movie_audio_caps.bufferBytes;
+        margin = movie_audio_caps.bufferBytes - margin - 1;
+        if (margin > (long)movie_audio_caps.bufferBytes / 2)
             margin = movie_audio_caps.bufferBytes >> 1;
         play = (play - margin + movie_audio_caps.bufferBytes) % movie_audio_caps.bufferBytes;
         if (!RING_CONTAINS(play, write, target))
@@ -518,15 +522,16 @@ void __cdecl movie_sync_audio(void)
 
 int __cdecl movie_wait_for_clock(unsigned adjustment)
 {
+    unsigned *deadline = &movie_clock_deadline;
     int lateness;
 
     if (!movie_timer_started)
         return 0;
-    adjustment += movie_clock_deadline;
+    adjustment += *deadline;
     do {
         lateness = (int)(timeGetTime() + adjustment);
     } while (lateness < 0);
-    movie_clock_deadline += movie_clock_period;
+    *deadline += movie_clock_period;
     return lateness;
 }
 

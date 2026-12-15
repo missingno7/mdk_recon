@@ -278,3 +278,8 @@ Resumed round-3 lanes added 13 STRICT functions: 1,111 -> 1,124 / 393,937 B (res
   D25a reconstructions: the arithmetic is evidenced by the binary, the exact spelling is not.
 - r4m's `_movie_wait_for_clock` (53 B) is held: its patch passed in the lane's isolated copy but in the real tree
   changes the accepted `_movie_set_graphics_mode` extent (4 != 3). Cause not yet diagnosed.
+
+## Round 5: pubmk keeps compiler profiles (2026-12-15)
+The held round-4 movie match failed only because tools/pubmk.py wrote manifests without each TU's `profile`, so
+promote rebuilt msvc42 movie sources with the default Watcom profile. pubmk now copies any non-base profile from
+recovery.json. `_movie_wait_for_clock` and `_movie_sync_audio` then published (1,131 / 398,083 B).

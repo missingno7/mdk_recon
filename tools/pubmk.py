@@ -17,6 +17,9 @@ for tu,new in adds.items():
     rv,imp=revs.get(tu,({},True)); nr={}
     for k,v in rv.items():
         b=k.rstrip('_'); nr[(alias[b]+k[len(b):]) if b in alias else k]=v
-    tus.append({'tu':tu,'at':at,'reviewed':nr,'imply':imp})
+    item={'tu':tu,'at':at,'reviewed':nr,'imply':imp}
+    prof=r['tus'].get(tu,{}).get('profile')
+    if prof and prof!='base': item['profile']=prof  # keep the TU's accepted compiler profile (e.g. msvc42)
+    tus.append(item)
 b=json.loads(subprocess.check_output(['python','tools/promote.py','--base']))
 json.dump({'base':b.get('base',b),'tus':tus},open(out,'w'),indent=1)

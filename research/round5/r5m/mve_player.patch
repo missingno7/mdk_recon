@@ -1,0 +1,127 @@
+--- a/src/movie/mve_player.c
++++ b/src/movie/mve_player.c
+@@ -456,22 +456,27 @@
+ }
+ 
+ #define RING_CONTAINS(first, end, pos) \
+-    ((end) < (first) ? (pos) >= (first) || (pos) < (end) : (pos) >= (first) && (pos) < (end))
++    ((first) > (end) ? (first) <= (pos) || (end) > (pos) : (first) <= (pos) && (end) > (pos))
+ 
+ void __cdecl movie_sync_audio(void)
+ {
+-    DWORD play, write, status, target;
++    DWORD target, play, write, status;
++    HRESULT result;
+     int waited;
+-    int lateness = movie_wait_for_clock((int)movie_clock_period >> 2);
+-
+-    movie_drop_frame = lateness > (-(int)movie_clock_period >> 1) && !movie_previous_frame_dropped;
++    /* The timer stores a negative period. Use signed shifts for the frame offsets. */
++    const int *period = (const int *)&movie_clock_period;
++
++    movie_drop_frame = movie_wait_for_clock(*period >> 2) > (-*period >> 1) &&
++        !movie_previous_frame_dropped;
+     movie_previous_frame_dropped = 0;
+     if (movie_direct_sound == 0 || movie_sound_buffer == 0)
+         return;
+     waited = 0;
+     for (;;) {
+-        if (movie_sound_buffer->lpVtbl->GetStatus(movie_sound_buffer, &status) != 0 ||
+-            movie_sound_buffer->lpVtbl->GetCurrentPosition(movie_sound_buffer, &play, &write) != 0)
++        result = movie_sound_buffer->lpVtbl->GetStatus(movie_sound_buffer, &status);
++        if (result != 0)
++            return;
++        if (movie_sound_buffer->lpVtbl->GetCurrentPosition(movie_sound_buffer, &play, &write) != 0)
+             return;
+         write = movie_audio_write_pos;
+         target = (movie_audio_positions[movie_audio_read_index] - movie_audio_packet_bytes +
+@@ -481,7 +486,7 @@
+         waited = 1;
+     }
+     if (waited)
+-        movie_start_timer(movie_clock_period + ((int)movie_clock_period >> 2));
++        movie_start_timer(movie_clock_period + (*period >> 2));
+ 
+     if (!(status & DSBSTATUS_PLAYING)) {
+         target = (movie_audio_positions[movie_audio_read_index] + movie_audio_caps.bufferBytes) %
+@@ -493,16 +498,15 @@
+             movie_start_timer(movie_clock_period);
+         }
+     } else {
+-        long distance;
+-        DWORD margin;
++        long margin;
+ 
+         target = (movie_audio_positions[movie_audio_read_index] + movie_audio_caps.bufferBytes +
+             movie_audio_packet_bytes) % movie_audio_caps.bufferBytes;
+-        distance = write - play;
+-        if (distance < 0)
+-            distance += movie_audio_caps.bufferBytes;
+-        margin = movie_audio_caps.bufferBytes - distance - 1;
+-        if ((long)margin > (long)movie_audio_caps.bufferBytes / 2)
++        margin = write - play;
++        if (margin < 0)
++            margin += movie_audio_caps.bufferBytes;
++        margin = movie_audio_caps.bufferBytes - margin - 1;
++        if (margin > (long)movie_audio_caps.bufferBytes / 2)
+             margin = movie_audio_caps.bufferBytes >> 1;
+         play = (play - margin + movie_audio_caps.bufferBytes) % movie_audio_caps.bufferBytes;
+         if (!RING_CONTAINS(play, write, target))
+@@ -518,15 +522,16 @@
+ 
+ int __cdecl movie_wait_for_clock(unsigned adjustment)
+ {
++    unsigned *deadline = &movie_clock_deadline;
+     int lateness;
+ 
+     if (!movie_timer_started)
+         return 0;
+-    adjustment += movie_clock_deadline;
++    adjustment += *deadline;
+     do {
+         lateness = (int)(timeGetTime() + adjustment);
+     } while (lateness < 0);
+-    movie_clock_deadline += movie_clock_period;
++    *deadline += movie_clock_period;
+     return lateness;
+ }
+ 
+--- a/src/movie/mve_player.h
++++ b/src/movie/mve_player.h
+@@ -8,6 +8,10 @@
+ typedef struct IDirectDrawSurface IDirectDrawSurface;
+ typedef struct IDirectSoundBuffer IDirectSoundBuffer;
+ typedef void (__stdcall *MovieComSlot)(void);
++
++__declspec(dllimport) DWORD __stdcall timeGetTime(void);
++__declspec(dllimport) DWORD __stdcall GetLastError(void);
++__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);
+ 
+ typedef struct MovieColorKey {
+     DWORD low, high;
+@@ -99,10 +103,6 @@
+ struct IDirectSoundBuffer {
+     const MovieSoundBufferVtable *lpVtbl;
+ };
+-
+-__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+-__declspec(dllimport) DWORD __stdcall GetLastError(void);
+-__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);
+ 
+ #define PAGE_EXECUTE_READWRITE 0x40
+ #define DD_OK 0
+@@ -170,11 +170,12 @@
+ /* The SetFilePointer thunk marks the end of the decoder range. Only its address is used. */
+ extern byte set_file_pointer_thunk[];
+ extern IDirectSoundBuffer *movie_sound_buffer;
++extern DWORD movie_audio_packet_bytes;
+ extern MovieSoundCaps movie_audio_caps;
+ extern unsigned movie_audio_stereo, movie_audio_16bit, movie_audio_compressed;
+-extern DWORD movie_audio_bytes, movie_audio_write_pos, movie_audio_packet_bytes;
+ extern DWORD movie_audio_positions[MOVIE_AUDIO_QUEUE_LENGTH];
+-extern unsigned movie_audio_read_index, movie_audio_write_index;
++extern unsigned movie_audio_write_index, movie_audio_read_index;
++extern DWORD movie_audio_write_pos;
+ extern IDirectDrawSurface *movie_surface, *movie_previous_surface;
+ extern byte *movie_pixels, *movie_previous_pixels;
+ extern void *movie_decoder_buffer;
