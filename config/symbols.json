@@ -3369,18 +3369,18 @@
   "DRAW_objects": {
    "va": "0040dca0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x40dcc2 call 0x40dafc DRAW_PushVertexSpaceState, 0x40dd11 call 0x479e26 qsort, 0x40dd69 call 0x40e770 draw_tri, 0x40dd78 call 0x40db48 DRAW_PopVertexSpaceState, 0x40dd8d call 0x40db94 DRAW_GetVertexSpace. mac/pc_names high Mac +0005b4b4 | drawobj PC 7/13 Mac 7/13 | bytes PC/Mac 888/1052 | calls 6/5 | strings ['Too many polygons for current sort list'] | FP 8000 | called by draw_sniper_bullets, airstrike_anim, draw_alien, draw_bullet, CHUNK_DrawDebris | calls debug_error, DRAW_PushVertexSpaceState, DRAW_PopVertexSpaceState, DRAW_GetVertexSpace, draw_tri | same spacing to DRAW_objects_nosort, DRAW_ReleaseVertexSpace",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/share/drawobj.c DRAW_objects_ full extent 888",
+   "provenance": "promote / src/share/drawobj.c",
    "aliases": [
     "model_draw_parts"
    ],
-   "tu": "src/main/stats.c",
+   "tu": "src/share/drawobj.c",
    "previous": {
     "va": "0040dca0",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0040dca0 DRAW_objects high | src/main/stats.c stats_draw_heads_ field 00432ce9, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x40dcc2 call 0x40dafc DRAW_PushVertexSpaceState, 0x40dd11 call 0x479e26 qsort, 0x40dd69 call 0x40e770 draw_tri, 0x40dd78 call 0x40db48 DRAW_PopVertexSpaceState, 0x40dd8d call 0x40db94 DRAW_GetVertexSpace. mac/pc_names high Mac +0005b4b4 | drawobj PC 7/13 Mac 7/13 | bytes PC/Mac 888/1052 | calls 6/5 | strings ['Too many polygons for current sort list'] | FP 8000 | called by draw_sniper_bullets, airstrike_anim, draw_alien, draw_bullet, CHUNK_DrawDebris | calls debug_error, DRAW_PushVertexSpaceState, DRAW_PopVertexSpaceState, DRAW_GetVertexSpace, draw_tri | same spacing to DRAW_objects_nosort, DRAW_ReleaseVertexSpace",
     "provenance": "original",
     "aliases": [
      "model_draw_parts"
@@ -3390,23 +3390,40 @@
      "va": "0040dca0",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/stats.c stats_draw_heads_ field 00432ce9, addend 00000000",
-     "provenance": "promote / src/main/stats.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#0040dca0 DRAW_objects high | src/main/stats.c stats_draw_heads_ field 00432ce9, addend 00000000",
+     "provenance": "original",
+     "aliases": [
+      "model_draw_parts"
+     ],
      "tu": "src/main/stats.c",
      "previous": {
       "va": "0040dca0",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:147)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/stats.c stats_draw_heads_ field 00432ce9, addend 00000000",
+      "provenance": "promote / src/main/stats.c",
+      "aliases": [],
+      "tu": "src/main/stats.c",
+      "previous": {
+       "va": "0040dca0",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:147)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "stats_draw_heads_",
+       "site": 4402409,
+       "target": 4250784
+      }
      },
      "witness": {
       "public": "stats_draw_heads_",
       "site": 4402409,
       "target": 4250784
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "stats_draw_heads_",
@@ -3414,11 +3431,6 @@
      "target": 4250784
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "stats_draw_heads_",
-    "site": 4402409,
-    "target": 4250784
    },
    "name_class": "original"
   },
@@ -13934,16 +13946,16 @@
   "arena_aliens": {
    "va": "0043bd38",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x43bde2 call 0x45fd4c get_free_alien, 0x43be01 call 0x404374 make_enemy_clone, 0x43be88 call 0x43bc20 setup_alien_defaults, 0x43beb7 call 0x479511 sprintf, 0x43bed9 call 0x43a040 strmatch. mac/pc_names high Mac +0003b620 | tr_alien PC 9/49 Mac 10/50 | bytes PC/Mac 960/1204 | calls 10/12 | PS1 high TR_ALIEN.CPP 1276-1410 | same DB name | strings ['%s$%s_%d', 'SW_DUMMY', '%s$%s'] | called by show_arena | calls strmatch, setup_alien_defaults, get_free_alien, make_enemy_clone | same spacing to setup_alien_defaults, tpath_get_point / crosswalk/names high shared '%s$%s_%d', '%s$%s' | calls setup_alien_defaults, get_free_alien, make_enemy_clone, strmatch | called by show_arena | shared immediates 0x2008a0",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c arena_aliens_ full extent 960",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [],
-   "tu": "src/main/traverse.c",
+   "tu": "src/main/tr_alien.c",
    "previous": {
     "va": "0043bd38",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0043bd38 arena_aliens high | research/crosswalk/names.csv#0043bd38 arena_aliens high | src/main/traverse.c show_arena_ field 0041a19c, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x43bde2 call 0x45fd4c get_free_alien, 0x43be01 call 0x404374 make_enemy_clone, 0x43be88 call 0x43bc20 setup_alien_defaults, 0x43beb7 call 0x479511 sprintf, 0x43bed9 call 0x43a040 strmatch. mac/pc_names high Mac +0003b620 | tr_alien PC 9/49 Mac 10/50 | bytes PC/Mac 960/1204 | calls 10/12 | PS1 high TR_ALIEN.CPP 1276-1410 | same DB name | strings ['%s$%s_%d', 'SW_DUMMY', '%s$%s'] | called by show_arena | calls strmatch, setup_alien_defaults, get_free_alien, make_enemy_clone | same spacing to setup_alien_defaults, tpath_get_point / crosswalk/names high shared '%s$%s_%d', '%s$%s' | calls setup_alien_defaults, get_free_alien, make_enemy_clone, strmatch | called by show_arena | shared immediates 0x2008a0",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/traverse.c",
@@ -13951,23 +13963,38 @@
      "va": "0043bd38",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/traverse.c show_arena_ field 0041a19c, addend 00000000",
-     "provenance": "promote / src/main/traverse.c",
+     "evidence": "research/mac/pc_names.csv#0043bd38 arena_aliens high | research/crosswalk/names.csv#0043bd38 arena_aliens high | src/main/traverse.c show_arena_ field 0041a19c, addend 00000000",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/traverse.c",
      "previous": {
       "va": "0043bd38",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM arena_aliens via research/crosswalk/ | shared '%s$%s_%d', '%s$%s' | calls setup_alien_defaults, get_free_alien, make_enemy_clone, strmatch | called by show_arena | shared immediates 0x2008a0",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/traverse.c show_arena_ field 0041a19c, addend 00000000",
+      "provenance": "promote / src/main/traverse.c",
+      "aliases": [],
+      "tu": "src/main/traverse.c",
+      "previous": {
+       "va": "0043bd38",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM arena_aliens via research/crosswalk/ | shared '%s$%s_%d', '%s$%s' | calls setup_alien_defaults, get_free_alien, make_enemy_clone, strmatch | called by show_arena | shared immediates 0x2008a0",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "show_arena_",
+       "site": 4301212,
+       "target": 4439352
+      }
      },
      "witness": {
       "public": "show_arena_",
       "site": 4301212,
       "target": 4439352
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "show_arena_",
@@ -13975,11 +14002,6 @@
      "target": 4439352
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "show_arena_",
-    "site": 4301212,
-    "target": 4439352
    },
    "name_class": "original"
   },

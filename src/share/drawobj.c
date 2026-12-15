@@ -146,14 +146,16 @@ static int compare(const void *left, const void *right)
         if ((c)->z < (depth)) (depth) = (c)->z; \
         break; \
     }
-/* UNRESOLVED: same-size */
 void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_mask)
 {
+    Point3D2D *vertices;
     int part, i, queued = 0;
-    sorttri **item;
-    Triangle *tri;
-    Point3D2D *c, *a, *b;
+    int face;
     Point3D point;
+    int index;
+    Triangle *tri;
+    sorttri **item;
+    Point3D2D *c, *a;
     float depth;
 
     tri_is_floor = 0;
@@ -169,13 +171,13 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
             project_point(matrix, &point, (Point3D2D *)objects->tfvertbase + i);
         }
         tri = objects->tris;
-        for (i = 0; i < objects->ntris; ++i, ++tri) {
+        for (face = 0; face < objects->ntris; ++face, ++tri) {
             a = (Point3D2D *)objects->tfvertbase + tri->t1;
-            b = (Point3D2D *)objects->tfvertbase + tri->t2;
+            vertices = (Point3D2D *)objects->tfvertbase + tri->t2;
             c = (Point3D2D *)objects->tfvertbase + tri->t3;
-            FACE_TRIANGLE(depth, a, b, c)
+            FACE_TRIANGLE(depth, a, vertices, c)
             if (0.0f <= depth) {
-                SET_TRIANGLE_DEPTH(depth, a, b, c)
+                SET_TRIANGLE_DEPTH(depth, a, vertices, c)
                 depth += 8000.0f;
                 if (queued >= MAX_POLYGONS) {
                     debug_error("Too many polygons for current sort list");
@@ -192,11 +194,11 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
 
     qsort(polysort_list, queued, sizeof *polysort_list, compare);
     item = polysort_list;
-    for (i = 0; i < queued; ++i) {
-        Point3D2D *vertices = (*item)->subject.vertices;
-        tri = (*item++)->triptr;
+    for (index = 0; index < queued; ++index, ++item) {
+        vertices = (*item)->subject.vertices;
+        tri = (*item)->triptr;
         draw_tri(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
-                            &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
+                 &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
     }
     DRAW_PopVertexSpaceState();
 }

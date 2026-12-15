@@ -56,3 +56,16 @@ not need. Publication is unchanged: a person or agent rewrites the reduced chang
 
 Measured rate: about 3,000 variants per second on this machine (32 threads), against about 3 per second for one
 `cc.compile_one` loop.
+
+## Results after the first day
+
+| Step | Result | Cost |
+|---|---|---|
+| Search over 43 near misses, about 5 minutes each | 9 byte-exact, 15 more at less than half their score | CPU only |
+| 10 rebuild lanes (missing logic, types, branches) | scores down by 2 to 40 times, for example tmove_damp 5290 to 398 after search | USD 3 to 7 each |
+| 3 near-miss lanes with the search's stalled states | 2 STRICT (arena_aliens, DRAW_objects), 10 better starts | USD 10.76 |
+| r8dot, one systematic question | the inasm_ finding: 22 functions, 19 KB | USD 4.57 |
+
+Rounds 6 and 7 together added 2 functions and about 1,800 B. This round added 11 functions and 8,276 B so far, and the
+inline routine finding is worth more than either. Lesson: the search shows quickly which functions do *not* give way,
+and what those have in common is the next question to put to a lane.

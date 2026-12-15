@@ -1,0 +1,108 @@
+image,kernel,site,end,bytes,owner,name,primary,primary_accepted,tu,accepted_source,mapping,exact,primary_site,eax,edx,ebx
+mdkd3d,dot,004094b3,004094cb,24,004093e0,cyl_bsp_coll,004093e0,no,cyl_coll,,inventory,yes,004094b3,origdir,origdir,maxslidedot
+mdkd3d,planedist,004096c9,004096e6,29,00409680,cyl_bsp_coll_node,00409680,no,cyl_coll,,inventory,yes,004096c9,startpos,node plane,startdot
+mdkd3d,planedist,0040973c,00409759,29,00409680,cyl_bsp_coll_node,00409680,no,cyl_coll,,inventory,yes,0040973c,endpos,node plane,enddot
+mdkd3d,dot,004097eb,00409803,24,00409680,cyl_bsp_coll_node,00409680,no,cyl_coll,,inventory,yes,004097eb,dir,node normal,PnRd
+mdkd3d,dot,004098d8,004098f0,24,00409680,cyl_bsp_coll_node,00409680,no,cyl_coll,,inventory,yes,004098d8,origdir,node normal,dot
+mdkd3d,planedist,0040be94,0040beb1,29,0040bddc,BSP_PlaceObjects,0040bddc,no,drawbsp,,inventory,yes,0040be94,bbox.min,node plane,first distance
+mdkd3d,planedist,0040beb9,0040bed6,29,0040bddc,BSP_PlaceObjects,0040bddc,no,drawbsp,,inventory,yes,0040beb9,bbox.max,node plane,second distance
+mdkd3d,planedist,0040c0b9,0040c0d6,29,0040bddc,BSP_PlaceObjects,0040bddc,no,drawbsp,,inventory,yes,0040c0b9,centre,node plane,first distance
+mdkd3d,cross,00412415,00412447,50,004123e8,los2mat,004123e8,no,fall_3d,,inventory,yes,00412415,r2,r3,r1
+mdkd3d,cross,004124f8,0041252a,50,004123e8,los2mat,004123e8,no,fall_3d,,inventory,yes,004124f8,r1,r2,r3
+mdkd3d,planedist,00417fef,0041800c,29,00417ee8,camera_check_walls,00417ee8,no,traverse,,inventory,yes,00417fef,eye,last plane,side
+mdkd3d,cross,00434b52,00434b84,50,00434838,STREAM_AddLayer,00434838,no,stream,,inventory,yes,00434b52,edge,side,wall[0].normal
+mdkd3d,cross,00434bfa,00434c2c,50,00434838,STREAM_AddLayer,00434838,no,stream,,inventory,yes,00434bfa,edge,side,wall[1].normal
+mdkd3d,cross,00436762,00436794,50,004366f4,STREAM_GetLookMatInStream,004366f4,no,stream,,inventory,yes,00436762,forward,up,right
+mdkd3d,cross,004367a5,004367d7,50,004366f4,STREAM_GetLookMatInStream,004366f4,no,stream,,inventory,yes,004367a5,right,forward,up
+mdkd3d,cross,004368b6,004368e8,50,00436828,STREAM_CreateCamera,00436828,no,stream,,inventory,yes,004368b6,stream_camera_up,forward,right
+mdkd3d,cross,004368fb,0043692d,50,00436828,STREAM_CreateCamera,00436828,no,stream,,inventory,yes,004368fb,forward,right,stream_camera_up
+mdkd3d,cross,00439e02,00439e34,50,00439d70,airstrike_camera,00439d70,no,strikean,,inventory,yes,00439e02,up,forward,right
+mdkd3d,cross,00439e45,00439e77,50,00439d70,airstrike_camera,00439d70,no,strikean,,inventory,yes,00439e45,forward,right,up
+mdkd3d,vecmult34,0043b095,0043b0f0,91,0043af28,animate_tform,0043af28,no,tr_alien,,inventory,yes,0043b095,matrix from animation keys,base vertex,obj->verts[i]
+mdkd3d,vecmult34,0043f39c,0043f3f7,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f39c,matrix,corner,points[7]
+mdkd3d,vecmult34,0043f408,0043f463,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f408,matrix,corner,points[0]
+mdkd3d,vecmult34,0043f474,0043f4cf,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f474,matrix,corner,points[1]
+mdkd3d,vecmult34,0043f4dd,0043f538,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f4dd,matrix,corner,points[2]
+mdkd3d,vecmult34,0043f546,0043f5a1,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f546,matrix,corner,points[3]
+mdkd3d,vecmult34,0043f5af,0043f60a,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f5af,matrix,corner,points[4]
+mdkd3d,vecmult34,0043f618,0043f673,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f618,matrix,corner,points[5]
+mdkd3d,vecmult34,0043f681,0043f6dc,91,0043f370,CalculateObjectTFBBOX,0043f370,no,tr_alien,,inventory,yes,0043f681,matrix,corner,points[6]
+mdkd3d,dot,0045e9b5,0045e9cd,24,0045e810,tinertia_alien,0045e810,no,tr_alops,,inventory,yes,0045e9b5,collision normal via [ebp-30],motion at esi+28,float at ebp-2c
+mdkd3d,dot,0045eaa4,0045eabc,24,0045e810,tinertia_alien,0045e810,no,tr_alops,,inventory,yes,0045eaa4,collision normal via [esi+2b4],motion at esi+28,float at ebp-28
+mdkd3d,dot,00462991,004629a9,24,00462708,tmove_bullet,00462708,no,tr_bull,,inventory,yes,00462991,plane normal,velocity,normal_speed
+mdkd3d,planedist,00462bd2,00462bef,29,00462708,tmove_bullet,00462708,no,tr_bull,,inventory,yes,00462bd2,oldpos,node plane,side
+mdkd3d,vecmult34,0046dcd7,0046dd32,91,0046dcd4,transformPoint,0046dcd4,no,xform3d,,inventory,yes,0046dcd7,matrix,point,out
+mdkd3d,vecmult34_nt,0046dd3b,0046dd87,76,0046dd38,mat3_mul_vec,0046dd38,no,xform3d,,inventory,yes,0046dd3b,matrix,point,out
+mdkd3d,vecmult34,0046e1ee,0046e249,91,0046e1e8,project_point,0046e1e8,no,xform3d,,inventory,yes,0046e1ee,matrix,point,out XYZ before clipping
+mdkd3d,cross,00476885,004768b7,50,00476804,set_test_camera,00476804,no,optd3d,,inventory,yes,00476885,test_up,forward,right
+mdkd3d,cross,004768ca,004768fc,50,00476804,set_test_camera,00476804,no,optd3d,,inventory,yes,004768ca,forward,right,test_up
+mdk95,dot,00408093,004080ab,24,00407fc0,cyl_bsp_coll,004093e0,no,cyl_coll,,tumap,yes,004094b3,origdir,origdir,maxslidedot
+mdk95,planedist,004082a9,004082c6,29,00408260,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,004096c9,startpos,node plane,startdot
+mdk95,planedist,0040831c,00408339,29,00408260,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,0040973c,endpos,node plane,enddot
+mdk95,dot,004083cb,004083e3,24,00408260,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,004097eb,dir,node normal,PnRd
+mdk95,dot,004084b8,004084d0,24,00408260,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,004098d8,origdir,node normal,dot
+mdk95,planedist,00409f04,00409f21,29,00409e4c,BSP_PlaceObjects,0040bddc,no,drawbsp,,tumap,yes,0040be94,bbox.min,node plane,first distance
+mdk95,planedist,00409f29,00409f46,29,00409e4c,BSP_PlaceObjects,0040bddc,no,drawbsp,,tumap,yes,0040beb9,bbox.max,node plane,second distance
+mdk95,planedist,0040a129,0040a146,29,00409e4c,BSP_PlaceObjects,0040bddc,no,drawbsp,,tumap,yes,0040c0b9,centre,node plane,first distance
+mdk95,cross,004113c9,004113fb,50,0041139c,los2mat,004123e8,no,fall_3d,,tumap,yes,00412415,r2,r3,r1
+mdk95,cross,004114ac,004114de,50,0041139c,los2mat,004123e8,no,fall_3d,,tumap,yes,004124f8,r1,r2,r3
+mdk95,cross,0042c166,0042c198,50,0042be4c,STREAM_AddLayer,00434838,no,stream,,tumap,yes,00434b52,edge,side,wall[0].normal
+mdk95,cross,0042c20e,0042c240,50,0042be4c,STREAM_AddLayer,00434838,no,stream,,tumap,yes,00434bfa,edge,side,wall[1].normal
+mdk95,cross,0042dd62,0042dd94,50,0042dcf4,STREAM_GetLookMatInStream,004366f4,no,stream,,tumap,yes,00436762,forward,up,right
+mdk95,cross,0042dda5,0042ddd7,50,0042dcf4,STREAM_GetLookMatInStream,004366f4,no,stream,,tumap,yes,004367a5,right,forward,up
+mdk95,cross,0042deb6,0042dee8,50,0042de28,STREAM_CreateCamera,00436828,no,stream,,tumap,yes,004368b6,stream_camera_up,forward,right
+mdk95,cross,0042defb,0042df2d,50,0042de28,STREAM_CreateCamera,00436828,no,stream,,tumap,yes,004368fb,forward,right,stream_camera_up
+mdk95,cross,0042f812,0042f844,50,0042f780,airstrike_camera,00439d70,no,strikean,,tumap,yes,00439e02,up,forward,right
+mdk95,cross,0042f855,0042f887,50,0042f780,airstrike_camera,00439d70,no,strikean,,tumap,yes,00439e45,forward,right,up
+mdk95,planedist,00430cff,00430d1c,29,00430bf8,camera_check_walls,00417ee8,no,traverse,,tumap,yes,00417fef,eye,last plane,side
+mdk95,vecmult34,00455db5,00455e10,91,00455c48,animate_tform,0043af28,no,tr_alien,,tumap,yes,0043b095,matrix from animation keys,base vertex,obj->verts[i]
+mdk95,vecmult34,00459e6c,00459ec7,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f39c,matrix,corner,points[7]
+mdk95,vecmult34,00459ed8,00459f33,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f408,matrix,corner,points[0]
+mdk95,vecmult34,00459f44,00459f9f,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f474,matrix,corner,points[1]
+mdk95,vecmult34,00459fad,0045a008,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f4dd,matrix,corner,points[2]
+mdk95,vecmult34,0045a016,0045a071,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f546,matrix,corner,points[3]
+mdk95,vecmult34,0045a07f,0045a0da,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f5af,matrix,corner,points[4]
+mdk95,vecmult34,0045a0e8,0045a143,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f618,matrix,corner,points[5]
+mdk95,vecmult34,0045a151,0045a1ac,91,00459e40,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f681,matrix,corner,points[6]
+mdk95,dot,0045bc65,0045bc7d,24,0045bac0,tinertia_alien,0045e810,no,tr_alops,,tumap,yes,0045e9b5,collision normal via [ebp-30],motion at esi+28,float at ebp-2c
+mdk95,dot,0045bd54,0045bd6c,24,0045bac0,tinertia_alien,0045e810,no,tr_alops,,tumap,yes,0045eaa4,collision normal via [esi+2b4],motion at esi+28,float at ebp-28
+mdk95,dot,0045fc41,0045fc59,24,0045f9b8,tmove_bullet,00462708,no,tr_bull,,tumap,yes,00462991,plane normal,velocity,normal_speed
+mdk95,planedist,0045fe82,0045fe9f,29,0045f9b8,tmove_bullet,00462708,no,tr_bull,,tumap,yes,00462bd2,oldpos,node plane,side
+mdk95,vecmult34,0046afe7,0046b042,91,0046afe4,transformPoint,0046dcd4,no,xform3d,,tumap,yes,0046dcd7,matrix,point,out
+mdk95,vecmult34_nt,0046b04b,0046b097,76,0046b048,mat3_mul_vec,0046dd38,no,xform3d,,tumap,yes,0046dd3b,matrix,point,out
+mdk95,vecmult34,0046b4fe,0046b559,91,0046b4f8,project_point,0046e1e8,no,xform3d,,tumap,yes,0046e1ee,matrix,point,out XYZ before clipping
+mdk3dfx,dot,00409413,0040942b,24,00409340,cyl_bsp_coll,004093e0,no,cyl_coll,,tumap,yes,004094b3,origdir,origdir,maxslidedot
+mdk3dfx,planedist,00409629,00409646,29,004095e0,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,004096c9,startpos,node plane,startdot
+mdk3dfx,planedist,0040969c,004096b9,29,004095e0,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,0040973c,endpos,node plane,enddot
+mdk3dfx,dot,0040974b,00409763,24,004095e0,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,004097eb,dir,node normal,PnRd
+mdk3dfx,dot,00409838,00409850,24,004095e0,cyl_bsp_coll_node,00409680,no,cyl_coll,,tumap,yes,004098d8,origdir,node normal,dot
+mdk3dfx,planedist,0040b274,0040b291,29,0040b1bc,BSP_PlaceObjects,0040bddc,no,drawbsp,,tumap,yes,0040be94,bbox.min,node plane,first distance
+mdk3dfx,planedist,0040b299,0040b2b6,29,0040b1bc,BSP_PlaceObjects,0040bddc,no,drawbsp,,tumap,yes,0040beb9,bbox.max,node plane,second distance
+mdk3dfx,planedist,0040b499,0040b4b6,29,0040b1bc,BSP_PlaceObjects,0040bddc,no,drawbsp,,tumap,yes,0040c0b9,centre,node plane,first distance
+mdk3dfx,cross,00411811,00411843,50,004117e4,los2mat,004123e8,no,fall_3d,,tumap,yes,00412415,r2,r3,r1
+mdk3dfx,cross,004118f4,00411926,50,004117e4,los2mat,004123e8,no,fall_3d,,tumap,yes,004124f8,r1,r2,r3
+mdk3dfx,cross,0042bebe,0042bef0,50,0042bba4,STREAM_AddLayer,00434838,no,stream,,tumap,yes,00434b52,edge,side,wall[0].normal
+mdk3dfx,cross,0042bf66,0042bf98,50,0042bba4,STREAM_AddLayer,00434838,no,stream,,tumap,yes,00434bfa,edge,side,wall[1].normal
+mdk3dfx,cross,0042daea,0042db1c,50,0042da7c,STREAM_GetLookMatInStream,004366f4,no,stream,,tumap,yes,00436762,forward,up,right
+mdk3dfx,cross,0042db2d,0042db5f,50,0042da7c,STREAM_GetLookMatInStream,004366f4,no,stream,,tumap,yes,004367a5,right,forward,up
+mdk3dfx,cross,0042dc3e,0042dc70,50,0042dbb0,STREAM_CreateCamera,00436828,no,stream,,tumap,yes,004368b6,stream_camera_up,forward,right
+mdk3dfx,cross,0042dc83,0042dcb5,50,0042dbb0,STREAM_CreateCamera,00436828,no,stream,,tumap,yes,004368fb,forward,right,stream_camera_up
+mdk3dfx,cross,00430f76,00430fa8,50,00430ee4,airstrike_camera,00439d70,no,strikean,,tumap,yes,00439e02,up,forward,right
+mdk3dfx,cross,00430fb9,00430feb,50,00430ee4,airstrike_camera,00439d70,no,strikean,,tumap,yes,00439e45,forward,right,up
+mdk3dfx,planedist,004324ef,0043250c,29,004323e8,camera_check_walls,00417ee8,no,traverse,,tumap,yes,00417fef,eye,last plane,side
+mdk3dfx,vecmult34,004578a5,00457900,91,00457738,animate_tform,0043af28,no,tr_alien,,tumap,yes,0043b095,matrix from animation keys,base vertex,obj->verts[i]
+mdk3dfx,vecmult34,0045bbac,0045bc07,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f39c,matrix,corner,points[7]
+mdk3dfx,vecmult34,0045bc18,0045bc73,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f408,matrix,corner,points[0]
+mdk3dfx,vecmult34,0045bc84,0045bcdf,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f474,matrix,corner,points[1]
+mdk3dfx,vecmult34,0045bced,0045bd48,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f4dd,matrix,corner,points[2]
+mdk3dfx,vecmult34,0045bd56,0045bdb1,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f546,matrix,corner,points[3]
+mdk3dfx,vecmult34,0045bdbf,0045be1a,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f5af,matrix,corner,points[4]
+mdk3dfx,vecmult34,0045be28,0045be83,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f618,matrix,corner,points[5]
+mdk3dfx,vecmult34,0045be91,0045beec,91,0045bb80,CalculateObjectTFBBOX,0043f370,no,tr_alien,,tumap,yes,0043f681,matrix,corner,points[6]
+mdk3dfx,dot,0045d9a5,0045d9bd,24,0045d800,tinertia_alien,0045e810,no,tr_alops,,tumap,yes,0045e9b5,collision normal via [ebp-30],motion at esi+28,float at ebp-2c
+mdk3dfx,dot,0045da94,0045daac,24,0045d800,tinertia_alien,0045e810,no,tr_alops,,tumap,yes,0045eaa4,collision normal via [esi+2b4],motion at esi+28,float at ebp-28
+mdk3dfx,dot,00461981,00461999,24,004616f8,tmove_bullet,00462708,no,tr_bull,,tumap,yes,00462991,plane normal,velocity,normal_speed
+mdk3dfx,planedist,00461bc2,00461bdf,29,004616f8,tmove_bullet,00462708,no,tr_bull,,tumap,yes,00462bd2,oldpos,node plane,side
+mdk3dfx,vecmult34,0046ccb7,0046cd12,91,0046ccb4,transformPoint,0046dcd4,no,xform3d,,tumap,yes,0046dcd7,matrix,point,out
+mdk3dfx,vecmult34_nt,0046cd1b,0046cd67,76,0046cd18,mat3_mul_vec,0046dd38,no,xform3d,,tumap,yes,0046dd3b,matrix,point,out
+mdk3dfx,vecmult34,0046d1ce,0046d229,91,0046d1c8,project_point,0046e1e8,no,xform3d,,tumap,yes,0046e1ee,matrix,point,out XYZ before clipping

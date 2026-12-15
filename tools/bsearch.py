@@ -48,12 +48,14 @@ def header_start(src, name, brace):
 @lru_cache(maxsize=4096)
 def decode(data):
     """Instructions with branch distances dropped, so a size change elsewhere does not count twice."""
-    out = []
+    out, offs, o = [], [], 0
     for raw, m, op in permute.instructions(data):
+        offs.append(o)
+        o += len(raw)
         if m[0] == 'j' or m == 'call' and raw[:1] == b'\xe8' or m.startswith('loop'):
             raw, op = m, ''
         out.append((raw, m, SLOT.sub('slot', op)))
-    return out
+    return out, offs+[o]
 
 
 class Unit:
@@ -74,16 +76,22 @@ class Unit:
         want = bytearray(img.read_va(va, self.size))
         sites = img.reloc_sites()
         md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        self.goal = {}                                                # masked field -> original target
+        raw = img.read_va(va, self.size)
         for k in range(self.size):
             if va+k in sites:
                 want[k:k+4] = b'\0\0\0\0'
-        raw = img.read_va(va, self.size)
+                self.goal[k] = int.from_bytes(raw[k:k+4], 'little')
         for i in md.disasm(raw, va):
             if raw[i.address-va] in (0xe8, 0xe9) and i.size == 5:
                 t = int(i.op_str, 16)
                 if not va <= t < va+self.size:
                     want[i.address-va+1:i.address-va+5] = b'\0\0\0\0'
+                    self.goal[i.address-va+1] = t
         self.want = bytes(want[:self.size])
+        rows = symbols.load()
+        rows = rows.get('symbols', rows) if isinstance(rows, dict) else rows
+        self.names = {symbols.external(n, r): int(r['va'], 16) for n, r in rows.items()}
 
     def body(self, text):
         a, b = bounds(text, self.name)
@@ -92,11 +100,22 @@ class Unit:
     def full(self, body):
         return self.src[:self.h]+self.head+body+self.src[self.b:]
 
-    def score(self, got):
-        """(score, differing bytes, aligned distance, bit mask of original instructions reproduced)."""
-        a, b = decode(self.want), decode(got)
+    def score(self, got, names=()):
+        """(score, differing bytes, aligned distance, bit mask of original instructions reproduced).
+
+        names maps masked fields of got to the address they refer to, where the symbol database knows it. A call or
+        load of something else than the original is a difference even though the masked bytes agree."""
+        (a, at), (b, bt) = decode(self.want), decode(got)
+        names = dict(names)
+
+        def wrong(i, j, count):
+            return [k for k in range(count) for x in range(at[i+k], at[i+k+1])
+                    if x in self.goal and names.get(x-at[i+k]+bt[j+k], self.goal[x]) != self.goal[x]]
         if got == self.want:
-            return 0, 0, 0, (1 << len(a))-1
+            mask, bad = (1 << len(a))-1, wrong(0, 0, len(a)) if names else []
+            for k in bad:
+                mask &= ~(1 << k)
+            return 8*len(bad), 0, 2*len(bad), mask
         n = sum(x != y for x, y in zip(self.want, got))+abs(len(got)-self.size)
         lo = 0
         while lo < min(len(a), len(b)) and a[lo] == b[lo]:
@@ -106,18 +125,40 @@ class Unit:
             hi += 1
         mask = (1 << lo)-1 | ((1 << hi)-1) << len(a)-hi
         d = 0
+        bad = wrong(0, 0, lo)
+        bad += [k+len(a)-hi for k in wrong(len(a)-hi, len(b)-hi, hi)]
         for op, l, r, u, v in difflib.SequenceMatcher(None, a[lo:len(a)-hi], b[lo:len(b)-hi], autojunk=False).get_opcodes():
             if op == 'equal':
                 mask |= (1 << r-l)-1 << lo+l
+                bad += [k+lo+l for k in wrong(lo+l, lo+u, r-l)]
                 continue
             d += abs((r-l)-(v-u))*6
             for p, q in zip(a[lo+l:lo+r], b[lo+u:lo+v]):
                 d += 1 if p[1:] == q[1:] else 3 if p[1] == q[1] else 6
+        for k in bad:
+            mask &= ~(1 << k)
+        d += 2*len(bad)
         return d*4+min(n, 4*d+40)+2*abs(len(got)-self.size), n, d, mask
+
+
+def unpad(got, size):
+    """Drop the filler that follows a copy here but not a function at the end of its TU."""
+    if size < len(got) <= size+15:
+        at = size
+        for raw, m, op in permute.instructions(got[size:]):
+            a = op.replace(' ', '').split(',')
+            if not (m == 'nop' or m == 'mov' and len(a) == 2 and a[0] == a[1]
+                    or m == 'lea' and re.fullmatch(r'(e\w\w),(dwordptr)?\[(\1|\1\+eiz\*1)(\+0(x0)?)?\]', ','.join(a))):
+                return got
+            at += len(raw)
+        if at == len(got):
+            return got[:size]
+    return got
 
 
 UNIT = None
 CC = None
+FORBID = os.environ.get('BSEARCH_FORBID', '')
 CODE = {}                                                              # object key -> bytes, when asked for
 
 
@@ -175,15 +216,24 @@ def compile_batch(bodies, code=False):
         return out
     fx = {}
     for f in mod.fixups:
-        fx.setdefault(f.seg, []).append(f.off)
+        kind, d = f.target[0] & 3, f.target[1]
+        fx.setdefault(f.seg, []).append((f.off, u.names.get(mod.externs[d]) if kind == 2 else ('seg', d) if kind == 0 else None,
+                                         f.disp or 0))
+    pubs = {(i, o): n for n, i, o, l in mod.publics}
     seen = {}
     for si, seg in enumerate(mod.segments):
         if not seg or not compare.code(seg):
             continue
         pub = sorted((o, n) for n, i, o, l in mod.publics if i == si)
-        offs = sorted(fx.get(si, []))
+        offs = sorted(fx.get(si, []), key=lambda f: f[0])
         data = bytearray(seg.data)
-        for o in offs:
+        refs = {}
+        for o, va, disp in offs:
+            add = disp+int.from_bytes(data[o:o+4], 'little') & 0xffffffff
+            if isinstance(va, tuple):                                  # a public of this TU, or unknown
+                va, add = u.names.get(pubs.get((va[1], add))), 0
+            if va is not None:
+                refs[o] = va+add & 0xffffffff
             data[o:o+4] = b'\0\0\0\0'
         for k, (o, n) in enumerate(pub):
             m = re.match(r'_?zv(\d{5})', n)
@@ -195,13 +245,48 @@ def compile_batch(bodies, code=False):
                 got = got[:-1]
             if len(got) < u.size and not any(u.want[len(got):]) and u.size-len(got) < 4:
                 got += bytes(u.size-len(got))
-            key = hashlib.sha1(got).digest()[:10]
+            got = unpad(got, u.size)
+            names = tuple((x-o, refs[x]) for x in range(o, min(e, o+len(got))) if x in refs) if refs else ()
+            key = hashlib.sha1(got+repr(names).encode()).digest()[:10]
             if key not in seen:
-                seen[key] = (key, len(got), *u.score(got))
+                seen[key] = (key, len(got), *u.score(got, names))
                 if code:
                     CODE[key] = got
             out[int(m[1])] = seen[key]
     return out
+
+
+def inplace(body):
+    """Compile the real TU with this body. Slower, but the surroundings are right: (key, size, score, n, d, mask)."""
+    u = UNIT
+    with tempfile.TemporaryDirectory(prefix='b', dir=INFRA/'cc') as td:
+        class L:
+            tu, path, input = u.tu, u.path, u.path.parent
+        obj, _ = CC.compile(L, Path(td), u.full(body).encode('latin1'))
+        if obj is None:
+            return None
+        mod, _ = omf.parse_module(obj.read_bytes())
+    spot = next(((i, o) for n, i, o, l in mod.publics if n == u.target), None)
+    if not spot:
+        return None
+    i, o = spot
+    pubs = {(j, p): n for n, j, p, l in mod.publics}
+    data, refs = bytearray(mod.segments[i].data), {}
+    end = min([p for j, p in pubs if j == i and p > o], default=mod.segments[i].size)
+    for f in mod.fixups:
+        if f.seg == i and o <= f.off < end:
+            kind, d = f.target[0] & 3, f.target[1]
+            add = (f.disp or 0)+int.from_bytes(data[f.off:f.off+4], 'little') & 0xffffffff
+            va = u.names.get(mod.externs[d]) if kind == 2 else u.names.get(pubs.get((d, add))) if kind == 0 else None
+            if va is not None:
+                refs[f.off-o] = va+(add if kind == 2 else 0) & 0xffffffff
+            data[f.off:f.off+4] = b'\0\0\0\0'
+    got = bytes(data[o:end])
+    while len(got) > u.size and got[-1] == 0:
+        got = got[:-1]
+    got = unpad(got, u.size)
+    names = tuple(sorted((k, v) for k, v in refs.items() if k < len(got)))
+    return hashlib.sha1(got+repr(names).encode()).digest()[:10], len(got), *u.score(got, names)
 
 
 def children(body):
@@ -222,6 +307,8 @@ def children(body):
     for label, b in bsearch_ops.edits(text, u.name, body):
         out.setdefault(b, label)
     out.pop(body, None)
+    if FORBID:
+        out = {b: l for b, l in out.items() if not re.search(FORBID, l)}
     return out
 
 
@@ -310,10 +397,14 @@ def main():
     ap.add_argument('--beam', type=int, default=60)
     ap.add_argument('--limit', type=int, default=600, help='children per state')
     ap.add_argument('--key', help='state directory name under --out')
+    ap.add_argument('--forbid', default='', help='regex of edit labels not to use')
+    ap.add_argument('--probe', action='store_true', help='experiment: keep byte-exact variants without asking the gate')
     ap.add_argument('--fresh', action='store_true', help='ignore the saved pool')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--out', type=Path, default=Path('build/bsearch'))
     a = ap.parse_args()
+    if a.forbid:
+        os.environ['BSEARCH_FORBID'] = a.forbid                        # read by the worker processes
     name, va = a.target.rsplit('=', 1)
     spec = (a.tu, a.src or a.tu, name, int(va, 16))
     start(spec)
@@ -346,7 +437,7 @@ def main():
                   f'dist {d} <- {" | ".join(states[body][4])}', flush=True)
             (work/'best.c').write_bytes(u.full(body).encode('latin1'))
         if score == 0 and len(hits)+len(bound) < 8:
-            status, lost, row = confirm(u, u.full(body), work)
+            status, lost, row = ('PROBE', [], {}) if a.probe else confirm(u, u.full(body), work)
             print(f'  EXACT {status} lost peers {lost} <- {states[body][4]}', flush=True)
             kind, keep = ('hit', hits) if status == 'STRICT' and not lost else ('bind', bound)
             keep.append(body)                    # bind: every byte agrees, a relocation target is open
@@ -354,6 +445,13 @@ def main():
             if kind == 'bind' and len(keep) == 1:
                 (work/'bind.json').write_text(json.dumps(row, indent=1, default=str))
 
+    real = inplace(root)
+    blind = real is not None and real[2] != base[2]                    # copies at the end compile differently here
+    checked = set()
+    if blind:
+        print(f'  in place the source scores {real[2]}: checking the best variants in place too', flush=True)
+        states[root] = (min(real[2], base[2]), *states[root][1:])
+        best = min(best, real[2])
     gen = 0
     saved, tag = work/'pool.json', hashlib.sha256(u.src.encode('latin1')).hexdigest()
     if saved.exists() and not a.fresh:                                 # continue an earlier run on the same source
@@ -404,6 +502,19 @@ def main():
                     total += n
                     for body, parent, *v in res:
                         admit(body, parent, 'merge', *v)
+            if blind:
+                todo = [b for b in sorted(states, key=lambda b: states[b][0])[:400] if states[b][3] not in checked][:8*a.jobs]
+                checked.update(states[b][3] for b in todo)
+                for body, v in zip(todo, pool.map(inplace, todo)):
+                    total += 1
+                    if v and v[2] < states[body][0]:
+                        s = states.pop(body)
+                        s = (*s[:4], s[4][:-1], s[5]) if s[4] else s
+                        if s[5] is None:
+                            states[body] = s
+                        else:
+                            lab = (s[4] and 'in place') or 'in place'
+                            admit(body, s[5], lab, b'!'+v[0], *v[1:])
     dt = time.time()-t0
     rows = sorted(states.values(), key=lambda s: s[0])[:20]
     order = sorted(states, key=lambda b: (states[b][0], len(states[b][4])))

@@ -646,14 +646,14 @@ void arena_aliens(arena_struct *arena)
     Hotspot *spot;
     alien_data *alien;
     int count, i;
-    byte *entry;
+    byte *table, *entry;
     char name[32];
 
     remaining = arena->nhot;
     for (spot = arena->hotlist; remaining > 0; --remaining, ++spot) {
         if (spot->type == 2) {
             for (alien = arena->alive_alien; alien; alien = alien->next) {
-                if (alien->alive && alien->atype == (spot->info >> 16) && (spot->info & 0xffff) == alien->id
+                if (alien->alive && alien->atype == (spot->info >> 16) && alien->id == (spot->info & 0xffff)
                     && alien->origin.x == spot->pos.x && alien->origin.y == spot->pos.y
                     && alien->origin.z == spot->pos.z)
                     break;
@@ -680,9 +680,9 @@ void arena_aliens(arena_struct *arena)
             alien->timeout = 7;
 
             sprintf(name, "%s$%s_%d", arena->name, alien->model->ename, alien->id);
-            entry = command_table + 16;
-            count = *(int *)entry;
-            entry += sizeof(int);
+            table = command_table + 16;
+            count = *(int *)table;
+            entry = table + sizeof(int);
             for (i = 0; i < count; ++i) {
                 if (strmatch(name, (char *)entry + 1))
                     break;
@@ -718,9 +718,9 @@ void arena_aliens(arena_struct *arena)
             alien->flags |= 0x2008a0;
 
             sprintf(name, "%s$%s", arena->name, alien->model->ename);
-            entry = command_table + 16;
-            count = *(int *)entry;
-            entry += sizeof(int);
+            table = command_table + 16;
+            count = *(int *)table;
+            entry = table + sizeof(int);
             for (i = 0; i < count; ++i) {
                 if (strmatch(name, (char *)entry + 1))
                     break;

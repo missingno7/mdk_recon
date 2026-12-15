@@ -371,3 +371,46 @@ levers (KKND, vibesynd), assembly stand-ins (Theme Hospital). See research/revie
 
 GiveDampPickup_ itself (608 B): `char *item = item_types[i]; name = item;` and an if/else for the number. An earlier
 lane had excluded the copy as redundant; about 60 other spellings failed, and the search now confirms it.
+
+## D44 (proposed, not applied): three initialisers stored before their object's first function
+
+Same class and same mechanism as D9 and D29. Each is loaded by address by one reader, which copies the exact length:
+- [0040fec0,0040ff78), 184 B: HIGHLOW 00412fb3, ECX = 46 at 00412fa2, REP MOVSD at 00412fbe. Byte table in fall_3d.
+- [00475860,00475868), 8 B: HIGHLOW 00475b63, two MOVSD at 00475b72 (sky_draw_).
+- [00475fd0,00475fe8), 24 B: HIGHLOW 00476b0e and 00476b19 load 00475fd0 and 00475fdc, three MOVSD each.
+
+Recorded today as padding or unknown. Proposed: data-in-code with `object_prefix`, as in D9. No function start, end,
+eligibility or byte credit changes. It would let the gate consider backdrop_setup_ and render_d3d_test_, whose bytes
+already agree, and then open_d3d_.
+
+## D45 (proposed, not applied): the original inasm_ routines
+
+research/inasm/REPORT.md shows that 22 unmatched functions contain six fixed inline assembly routines, four of them
+named `inasm_...` by the Mac build's own symbols, and that seven of the functions become byte-exact when the routine
+is declared inline. AGENTS.md forbids inline assembly standing in for compiled C. Here it would be the original
+construct, but the rule and the verifier need an explicit exception.
+
+Proposed form: one header, `src/include/inasm.h`, holding exactly these six routines in mnemonics, no byte codes. The
+verifier allows a `#pragma aux` body only in that file and only at a pinned SHA-256. No other file may define one.
+Functions that use it stay subject to every other check and are counted as STRICT, and the README states how many
+functions and bytes contain an inline routine. Not a precedent for any other function without the same class of
+evidence.
+
+## Round 8 integration notes (2026-12-15)
+
+Control result, D43 and the method review: research/review8/REPORT.md.
+
+**Matched:** COL_Reset_, DRAW_SortAndDrawPolyList_, d3d_submit_fan_, d3d_set_material_, CHUNK_DrawBlit_,
+blit_scaled_to_frame_, ENDLEV_Init_, animate_alien_model_, arena_aliens_, DRAW_objects_, GiveDampPickup_.
+1,135 / 401,111 B to 1,146 / 409,387 B.
+
+**Search corrections.**
+- Masked relocation fields hid swapped calls. The scorer now compares the target of every call and global that the
+  symbol database knows.
+- A copy at the end of the TU does not always compile like the function in its place: 11 of 89 open and about 7% of
+  accepted functions differ (shared return tails, register knowledge about functions compiled earlier, end padding).
+  For those the best variants are now also compiled in place.
+- Compiler state (D42) is *not* what keeps the near misses open. The best source of each open function, compiled 120
+  times at different positions, gave the same object in 99% of copies, and no unresolved function was exact in some
+  states only.
+- A mode that shuffles function-scope declarations runs when every instruction lines up and only stack homes differ.

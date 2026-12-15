@@ -1,0 +1,45 @@
+/* Scratch experiment only: the port symbols call these inasm_MAT_dot, _planedist, _cross and inasm_fistp. */
+extern void inasm_MAT_dot(void *a, void *b, float *r);
+#pragma aux inasm_MAT_dot = \
+    "fld dword ptr [eax]" "fmul dword ptr [edx]" "fld dword ptr 4[eax]" "fmul dword ptr 4[edx]" \
+    "fld dword ptr 8[eax]" "fmul dword ptr 8[edx]" "fxch st(1)" "faddp st(2),st" "faddp st(1),st" \
+    "fstp dword ptr [ebx]" parm [eax] [edx] [ebx] modify exact [];
+extern void inasm_MAT_planedist(void *a, void *b, float *r);
+#pragma aux inasm_MAT_planedist = \
+    "fld dword ptr [eax]" "fmul dword ptr [edx]" "fld dword ptr 4[eax]" "fmul dword ptr 4[edx]" \
+    "fld dword ptr 8[eax]" "fmul dword ptr 8[edx]" "fxch st(1)" "fadd dword ptr 12[edx]" "fxch st(1)" \
+    "faddp st(2),st" "faddp st(1),st" "fstp dword ptr [ebx]" parm [eax] [edx] [ebx] modify exact [];
+extern void inasm_MAT_cross(void *a, void *b, void *r);
+#pragma aux inasm_MAT_cross = \
+    "fld dword ptr 4[eax]" "fmul dword ptr 8[edx]" "fld dword ptr 8[eax]" "fmul dword ptr [edx]" \
+    "fld dword ptr [eax]" "fmul dword ptr 4[edx]" "fld dword ptr 8[eax]" "fmul dword ptr 4[edx]" \
+    "fld dword ptr [eax]" "fmul dword ptr 8[edx]" "fld dword ptr 4[eax]" "fmul dword ptr [edx]" \
+    "fxch st(2)" "fsubrp st(5),st" "fsubrp st(3),st" "fsubrp st(1),st" "fxch st(2)" \
+    "fstp dword ptr [ebx]" "fstp dword ptr 4[ebx]" "fstp dword ptr 8[ebx]" \
+    parm [eax] [edx] [ebx] modify exact [];
+extern void inasm_MAT_vecmult34(void *m, void *p, void *r);
+#pragma aux inasm_MAT_vecmult34 = \
+    "fld dword ptr [edx]" "fmul dword ptr [eax]" "fld dword ptr [edx]" "fmul dword ptr 16[eax]" \
+    "fld dword ptr [edx]" "fmul dword ptr 32[eax]" "fld dword ptr 4[edx]" "fmul dword ptr 4[eax]" \
+    "fld dword ptr 4[edx]" "fmul dword ptr 20[eax]" "fld dword ptr 4[edx]" "fmul dword ptr 36[eax]" \
+    "fxch st(2)" "faddp st(5),st" "faddp st(3),st" "faddp st(1),st" \
+    "fld dword ptr 8[edx]" "fmul dword ptr 8[eax]" "fld dword ptr 8[edx]" "fmul dword ptr 24[eax]" \
+    "fld dword ptr 8[edx]" "fmul dword ptr 40[eax]" "fxch st(2)" "faddp st(5),st" "faddp st(3),st" \
+    "faddp st(1),st" "fxch st(2)" "fadd dword ptr 12[eax]" "fxch st(1)" "fadd dword ptr 28[eax]" \
+    "fxch st(2)" "fadd dword ptr 44[eax]" "fxch st(1)" "fstp dword ptr [ebx]" "fstp dword ptr 8[ebx]" \
+    "fstp dword ptr 4[ebx]" parm [eax] [edx] [ebx] modify exact [];
+extern void inasm_MAT_vecmult34_nt(void *m, void *p, void *r);
+#pragma aux inasm_MAT_vecmult34_nt = \
+    "fld dword ptr [edx]" "fmul dword ptr [eax]" "fld dword ptr [edx]" "fmul dword ptr 16[eax]" \
+    "fld dword ptr [edx]" "fmul dword ptr 32[eax]" "fld dword ptr 4[edx]" "fmul dword ptr 4[eax]" \
+    "fld dword ptr 4[edx]" "fmul dword ptr 20[eax]" "fld dword ptr 4[edx]" "fmul dword ptr 36[eax]" \
+    "fxch st(2)" "faddp st(5),st" "faddp st(3),st" "faddp st(1),st" \
+    "fld dword ptr 8[edx]" "fmul dword ptr 8[eax]" "fld dword ptr 8[edx]" "fmul dword ptr 24[eax]" \
+    "fld dword ptr 8[edx]" "fmul dword ptr 40[eax]" "fxch st(2)" "faddp st(5),st" "faddp st(3),st" \
+    "faddp st(1),st" "fxch st(2)" "fstp dword ptr [ebx]" "fstp dword ptr 4[ebx]" "fstp dword ptr 8[ebx]" \
+    parm [eax] [edx] [ebx] modify exact [];
+extern float fistp_value;
+extern int inasm_fistp(float);
+#pragma aux inasm_fistp = \
+    "mov fistp_value,eax" "fld fistp_value" "fistp fistp_value" "mov eax,fistp_value" \
+    parm [eax] value [eax] modify exact [eax];

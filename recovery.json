@@ -11168,8 +11168,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
-   "preprocessed_sha256": "a1b44e99d936e7efaa7fd0c91e52f45874bcbf899b2e149758237c4cad20470f",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
+   "preprocessed_sha256": "a0ae3e445523fbde352616ae700701357af223baa4822aba2b56b6e35c4288d0",
    "functions": {
     "DRAW_SetSortType_": {
      "va": "0040daf0",
@@ -11200,6 +11200,11 @@
      "va": "0040dc8c",
      "size": 20,
      "local": true
+    },
+    "DRAW_objects_": {
+     "va": "0040dca0",
+     "size": 888,
+     "local": false
     },
     "DRAW_CreateDummyPolyInList_": {
      "va": "0040e244",
@@ -12946,8 +12951,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "f133e337bb029f4f1acf447fbeabc65315a0597def3306ec1febbd3e23448be1",
-   "preprocessed_sha256": "246bc4b7b466d2461cdb0324fe147311384cbeac595f5a27e64ea4d2b08feb80",
+   "source_sha256": "705021f3a002ab0dcf66ff00964248698b9d9c09b62d0b89eccac08f453353ea",
+   "preprocessed_sha256": "32917db2aaa980ac7ffe421bb901f7335d6cd38a5502e04c845688967303429b",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
@@ -12977,6 +12982,11 @@
     "setup_alien_defaults_": {
      "va": "0043bc20",
      "size": 280,
+     "local": false
+    },
+    "arena_aliens_": {
+     "va": "0043bd38",
+     "size": 960,
      "local": false
     },
     "tpath_get_point_": {
@@ -13167,6 +13177,10 @@
       "0043b567",
       "0043b570",
       "0043bcab",
+      "0043beaf",
+      "0043c006",
+      "0043c064",
+      "0043c07d",
       "0043c160",
       "0043c178",
       "0043ca8e",
@@ -13259,10 +13273,6 @@
       "0043bb3c",
       "0043bb59",
       "0043bb77",
-      "0043beaf",
-      "0043c006",
-      "0043c064",
-      "0043c07d",
       "0043c3b8",
       "0043c3ce",
       "0043c47a",
@@ -60321,20 +60331,20 @@
   "0040daf0": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_SetSortType_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60342,20 +60352,20 @@
   "0040dafc": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_PushVertexSpaceState_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60363,20 +60373,20 @@
   "0040db48": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_PopVertexSpaceState_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60384,20 +60394,20 @@
   "0040db94": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_GetVertexSpace_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60405,7 +60415,28 @@
   "0040dc2c": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_ReleaseVertexSpace_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
+   "base": "004d5400",
+   "size": 180292,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040dca0",
+     "site": "0040de12",
+     "offset": 0
+    },
+    {
+     "reader": "0040dca0",
+     "site": "0040dd08",
+     "offset": 65536
+    }
+   ]
+  },
+  "0040dca0": {
+   "tu": "src/share/drawobj.c",
+   "public": "DRAW_objects_",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
@@ -60426,20 +60457,20 @@
   "0040e244": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_CreateDummyPolyInList_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e300",
-     "site": "0040e47d",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e300",
-     "site": "0040e489",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60447,20 +60478,20 @@
   "0040e300": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_CreatePolyList_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60468,20 +60499,20 @@
   "0040e5e0": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_ClearPolyList_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
@@ -60489,20 +60520,20 @@
   "0040e5f4": {
    "tu": "src/share/drawobj.c",
    "public": "DRAW_SortAndDrawPolyList_",
-   "source_sha256": "97d18caa024673825888aa905a4b4afef19a136c0cbbc3223a1ae88139f638dc",
+   "source_sha256": "e4009218132a4a5d5c44ddef97d9df4bfca49c6e0b2d8a66028f1217f8cfb6bc",
    "base": "004d5400",
    "size": 180292,
    "alignment": 4,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "0040e244",
-     "site": "0040e25e",
+     "reader": "0040dca0",
+     "site": "0040de12",
      "offset": 0
     },
     {
-     "reader": "0040e244",
-     "site": "0040e26f",
+     "reader": "0040dca0",
+     "site": "0040dd08",
      "offset": 65536
     }
    ]
