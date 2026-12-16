@@ -1,6 +1,7 @@
 /* Inferred path: main/optsound.c. */
 /* Options sound test and volume controls. */
 #include "optsound.h"
+#include "mouse.h"
 
 static int sound_rows, sound_selection;
 static ssam *sound_song, *sound_button;
@@ -74,10 +75,10 @@ void optsound_action(void)
         if (++sound_selection >= sound_rows)
             sound_selection = 0;
     }
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
-        row = (pointer_y - 61) / 46;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+        row = (mouse.pointer_y - 61) / 46;
         if (row >= 0 && row < 3)
             sound_selection = row;
     }
@@ -129,7 +130,7 @@ void optsound_action(void)
     sound_bar(0, "SND_FX", soundfx);
     sound_bar(1, "SND_MUSI", soundmusic);
     sound_item(2, "SND_DONE", 0);
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

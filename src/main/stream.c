@@ -1,5 +1,6 @@
 /* Inferred path main/stream.c from the PC function group. */
 #include "stream_render.h"
+#include "state.h"
 #include "plane.h"
 #include "control.h"
 #include <math.h>
@@ -1421,75 +1422,78 @@ void STREAM_ReleaseBackground(void)
 }
 
 /* 00438bfc */
-/* UNRESOLVED: shape */ void STREAM_DrawBG(void)
+void STREAM_DrawBG(void)
 {
-    RECT dest, src;
-    float (*norm)[4] = VIEW.norm_mat;
+    static int x = 0, y = 0;
+    static float cam_lastmat[3][4] = {
+        {1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}
+    };
     float dy, dx;
+    RECT dest, src;
 
-    dy = (norm[1][2] * stream_previous_view[2][2] -
-          norm[2][2] * stream_previous_view[1][2]) * 0.5;
-    dx = (norm[0][0] * stream_previous_view[1][0] -
-          norm[1][0] * stream_previous_view[0][0]) * 0.5;
-    stream_scroll_y += dy * 360;
-    stream_scroll_x += dx * 600;
-    if (stereo)
-        stream_scroll_x -= stream_stereo_scroll;
-    memcpy(stream_previous_view, VIEW.norm_mat, sizeof(stream_previous_view));
+    dy = (VIEW.norm_mat[1][2] * cam_lastmat[2][2] -
+          VIEW.norm_mat[2][2] * cam_lastmat[1][2]) * 0.5;
+    dx = (VIEW.norm_mat[0][0] * cam_lastmat[1][0] -
+          VIEW.norm_mat[1][0] * cam_lastmat[0][0]) * 0.5;
+    y += dy * 360;
+    x += dx * 600;
+    if (GAME_STATE.stereo)
+        x -= stereo_offset;
+    memcpy(cam_lastmat, VIEW.norm_mat, sizeof(cam_lastmat));
 
-    if (stream_scroll_x < 0)
-        stream_scroll_x = 600 - (-stream_scroll_x % 600);
-    else if (stream_scroll_x >= 600)
-        stream_scroll_x %= 600;
-    if (stream_scroll_y < 0)
-        stream_scroll_y = 360 - (-stream_scroll_y % 360);
-    else if (stream_scroll_y >= 360)
-        stream_scroll_y %= 360;
+    if (x < 0)
+        x = 600 - (-x % 600);
+    else if (x >= 600)
+        x %= 600;
+    if (y < 0)
+        y = 360 - (-y % 360);
+    else if (y >= 360)
+        y %= 360;
 
-    if (!stream_scroll_x) {
-        dest.top = stream_screen_y;
-        dest.left = stream_screen_x;
-        dest.right = stream_screen_x + 600;
-        dest.bottom = stream_screen_y + 360 - stream_scroll_y;
-        src.left = 0;
-        src.top = stream_scroll_y;
+    if (!x) {
+        dest.top = video_top;
+        dest.left = video_left;
+        dest.right = video_left + 600;
+        dest.bottom = video_top + 360 - y;
+        src.top = y;
         src.bottom = 360;
+        src.left = 0;
         src.right = 600;
         STREAM_BLT();
-        if (stream_scroll_y) {
-            dest.top = stream_screen_y + 360 - stream_scroll_y;
-            dest.bottom = stream_screen_y + 360;
-            src.bottom = stream_scroll_y;
+        if (y) {
+            dest.top = video_top + 360 - y;
+            dest.bottom = video_top + 360;
             src.top = 0;
+            src.bottom = y;
             STREAM_BLT();
         }
     } else {
-        dest.top = stream_screen_y;
-        dest.left = stream_screen_x;
-        dest.right = stream_screen_x + 600 - stream_scroll_x;
-        dest.bottom = stream_screen_y + 360 - stream_scroll_y;
-        src.left = stream_scroll_x;
-        src.top = stream_scroll_y;
+        dest.top = video_top;
+        dest.left = video_left;
+        dest.right = video_left + 600 - x;
+        dest.bottom = video_top + 360 - y;
+        src.left = x;
+        src.top = y;
         src.bottom = 360;
         src.right = 600;
         STREAM_BLT();
-        if (stream_scroll_y) {
-            dest.top = stream_screen_y + 360 - stream_scroll_y;
-            dest.bottom = stream_screen_y + 360;
-            src.bottom = stream_scroll_y;
+        if (y) {
+            dest.top = video_top + 360 - y;
+            dest.bottom = video_top + 360;
+            src.bottom = y;
             src.top = 0;
             STREAM_BLT();
         }
-        dest.left = stream_screen_x + 600 - stream_scroll_x;
-        dest.right = stream_screen_x + 600;
+        dest.left = video_left + 600 - x;
+        dest.right = video_left + 600;
         src.left = 0;
-        src.right = stream_scroll_x;
+        src.right = x;
         STREAM_BLT();
-        if (stream_scroll_y) {
-            src.top = stream_scroll_y;
+        if (y) {
+            src.top = y;
+            dest.top = video_top;
+            dest.bottom = dest.top + 360 - src.top;
             src.bottom = 360;
-            dest.top = stream_screen_y;
-            dest.bottom = stream_screen_y + 360 - stream_scroll_y;
             STREAM_BLT();
         }
     }

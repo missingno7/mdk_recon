@@ -75,16 +75,15 @@ struct StreamDirectDraw {
 
 typedef char SurfaceDescSize[sizeof(SurfaceDesc) == 108 ? 1 : -1];
 extern StreamDirectDraw *direct_draw;
-extern StreamSurface *stream_background_surface, *stream_back_buffer;
+extern StreamSurface *stream_background_surface, *render_target;
 extern byte texture_palette[256][3];
 extern unsigned short (*pack_color)(int, int, int);
-extern int stream_screen_x, stream_screen_y, stream_stereo_scroll;
-extern int stream_scroll_x, stream_scroll_y, stream_frame;
-extern float stream_previous_view[3][4];
+extern int video_left, video_top, stereo_offset;
+extern int stream_frame;
 const char *d3d_error_string(long);
 
-#define STREAM_BLT() stream_back_buffer->vtbl->blt( \
-    stream_back_buffer, &dest, stream_background_surface, &src, 0x01000000UL, NULL)
+#define STREAM_BLT() render_target->vtbl->blt( \
+    render_target, &dest, stream_background_surface, &src, 0x01000000UL, NULL)
 
 #include "blit.h"
 #include "bsp_object.h"

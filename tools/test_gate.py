@@ -745,6 +745,15 @@ class Proof(unittest.TestCase):
         mod,at = self.vector("src/main/muse5.c",0x4779b0,0x478be8)
         def trial(claims=None):
             return compare.Comparison(mod,self.img,self.funcs,{},at,claims=claims)
+        # Every function of muse5.c matches now. Give this copy a peer that differs: change one opcode byte of muse_draw_arena_ and
+        # the addend of its first literal reference. The pool proof has to leave out its seven literal references.
+        c = trial()
+        self.assertNotIn("excluded",c.obligations[2])
+        lo,hi = next((lo,hi) for name,_,lo,hi in c.extents if name=="muse_draw_arena_")
+        literal = min(f.off for f in c.fx[1] if f.target==(4,2) and lo<=f.off<hi)
+        mod.segments[1].data[literal] ^= 1
+        self.assertFalse(trial().data_proven(2))
+        mod.segments[1].data[lo] ^= 1
         c = trial()
         self.assertTrue(c.data_proven(2))
         self.assertEqual(len(c.obligations[2]["excluded"]),7)

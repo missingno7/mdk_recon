@@ -3,7 +3,6 @@
 
 #include "control.h"
 
-/* PC input state starts at pointer_x and ends immediately before keyinput. */
 #pragma pack(1)
 typedef struct {
     int pointer_x, pointer_y, z, keys;
@@ -13,6 +12,8 @@ typedef struct {
     };
 } MouseStruct;
 #pragma pack()
-#define mouse (*(MouseStruct *)&pointer_x)
+/* The symbol database registers this record under its first field. */
+#define mouse pointer_x
+extern MouseStruct mouse;
 
 #endif

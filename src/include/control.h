@@ -5,7 +5,6 @@
 
 extern signed char game_state, menu_mode;
 extern int quit_game, sound_only, escape_key;
-extern int pointer_x, pointer_y, mouse_dx, mouse_dy, mouse_button;
 int options_up(void);
 int options_down(void);
 int options_left(void);

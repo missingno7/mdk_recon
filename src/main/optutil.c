@@ -1,6 +1,7 @@
 /* Inferred path main/optutil.c from the TU map. No retail source path in this range. */
 #include "gf_text.h"
 #include "3d_snd2.h"
+#include "mouse.h"
 
 void draw_anim(int, int, char *);
 
@@ -37,9 +38,9 @@ void options_play_fx(void)
 
 int options_click(void)
 {
-    if (!mouse_button)
+    if (!mouse.keys)
         mouse_ready = 1;
-    if (accept_key || (mouse_ready && mouse_button)) {
+    if (accept_key || (mouse_ready && mouse.keys)) {
         mouse_ready = 0;
         options_play_fx();
         return 1;

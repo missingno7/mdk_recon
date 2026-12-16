@@ -1,6 +1,8 @@
 /* Provisional filename. Help screen between display and options. */
 #include <stdio.h>
 #include "menu.h"
+#include "keys.h"
+#include "mouse.h"
 #include "video.h"
 #include "3d_snd2.h"
 extern int previous_mode;
@@ -45,24 +47,25 @@ void help_item(int row, char *key)
     }
 }
 
-/* UNRESOLVED: byte mismatch at +82 */
+/* 00425f60 */
 void opthelp_action(void)
 {
     int row, i;
     char key[12];
-    if (escape_key || options_click() || options_up() || options_down() ||
+    if (keys.escape_key || options_click() || options_up() || options_down() ||
         options_left() || options_right()) {
         opthelp_finit();
         return;
     }
     start_frame();
+    i = 1;
     gf_text_bigcen(0, 31, gf_text_find("HELP_TOP"));
-    for (row = 0, i = 1; i <= 18; ++i) {
-        sprintf(key, "HELP_%2.2d", i);
-        help_item(row++, key);
+    for (row = 0; i <= 18; ++row) {
+        sprintf(key, "HELP_%2.2d", i++);
+        help_item(row, key);
     }
     gf_text_smallcen(0, 354, gf_text_find("HELP_BOT"));
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

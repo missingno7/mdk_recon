@@ -1,0 +1,87 @@
+diff --git a/src/main/hud.c b/src/main/hud.c
+index 9ef392f..4c39ee4 100644
+--- a/src/main/hud.c
++++ b/src/main/hud.c
+@@ -12,9 +12,10 @@
+ #define DIGITS 7
+ 
+ #include "mdkstate.h"
+-extern int pause_flash;
+-extern float invulnerable_time;
+-extern int sniper_mode, damp_snipergo;
++extern int stereo_eye;
++#include "state.h"
++#include "camera.h"
++#include "world.h"
+ 
+ static int hudhudims[21][3];
+ static unsigned char *hudhudgfx[21];
+@@ -34,40 +35,40 @@ static void draw_blit_m(unsigned char *src, int *size, int *pos, int *destsize,
+ #define TIMER_X (600 - (hudhudims[TIMER][0] + 16))
+ #define TIMER_Y (360 - (hudhudims[TIMER][1] + 10))
+ 
+-/* UNRESOLVED: code generation differs */
+ void draw_hud(void)
+ {
+     static int flash = 0;
+-    int pos[2], i, size[2];
++    int size[2], pos[2], i;
+ 
+     {
+         float time, lasttime;
+-        time = (1.0 - town_ticks * (1.0f / town_duration)) * TAU;
+-        lasttime = (1.0 - last_time_left * (1.0f / town_duration)) * TAU;
++        time = (1.0 - GAME_STATE.town_ticks * (1.0f / GAME_STATE.town_duration)) * TAU;
++        lasttime = (1.0 - GAME_STATE.last_time_left * (1.0f / GAME_STATE.town_duration)) * TAU;
+         if (time > lasttime + PI / 180.0) {
+             draw_updatetimer(time, lasttime);
+-            last_time_left = town_ticks;
++            GAME_STATE.last_time_left = GAME_STATE.town_ticks;
+         }
+     }
+ 
+     pos[0] = TIMER_X;
+     pos[1] = TIMER_Y;
+     BLIT(TIMER);
+-    if (!game_paused || !pause_flash)
++    if (!GAME_STATE.stereo_enabled || !stereo_eye)
+         flash = (flash + g_timing.g_frame_ticks) & 31;
+-    if ((invulnerable_time <= 0 || (frame_count & 1)) &&
++    if ((damp_loc.immunity <= 0 || (GAME_STATE.frame_count & 1)) &&
+         (player.health > 20 || flash <= 15)) {
+         pos[0] = TIMER_X + (hudhudims[TIMER][0] >> 1);
+         pos[1] = TIMER_Y + ((hudhudims[TIMER][1] - hudhudims[DIGITS][1]) >> 1);
+         draw_number(player.health, pos[0], pos[1]);
+     }
+ 
+-    if (sniper_mode && damp_snipergo > 1 && game_state == 3) {
+-        float sniper_range;
+-        int range, r2;
++    if (damp_loc.sniper_mode && damp_loc.snipergo > 1 && GAME_STATE.game_state == 3) {
+         static int lastrange = 0;
++        float tmp, sniper_range;
++        int range, r2;
+ 
+-        sniper_range = 1.0f - zoom;
++        tmp = VIEW.width;
++        sniper_range = 1.0f - tmp;
+         sniper_range = sniper_range * sniper_range * 1.051939513477975;
+         if (sniper_range < 0.0) sniper_range = 0;
+         else if (sniper_range > 1.0) sniper_range = 1;
+@@ -106,9 +107,13 @@ void draw_hud(void)
+                 draw_number(n, 64, 315);
+         }
+         i = (signed char)player.bullets_selected;
+-        pos[0] = bulllines[i][0];
+-        pos[1] = bulllines[i][1];
+-        BLIT(i + 8);
++        {
++            int y;
++            pos[0] = bulllines[i][0];
++            y = bulllines[i][1];
++            pos[1] = y;
++            BLIT(i + 8);
++        }
+     }
+ }
+ 

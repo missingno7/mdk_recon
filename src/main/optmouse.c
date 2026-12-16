@@ -16,8 +16,8 @@ void test_mouse(void)
 {
     int x, y;
     gf_rect(2, 50, 110, 150, 210);
-    x = mouse_dx * 50 / mousewxscale[0];
-    y = mouse_dy * 50 / mousewxscale[1];
+    x = mouse.mouse_dx * 50 / mousewxscale[0];
+    y = mouse.mouse_dy * 50 / mousewxscale[1];
     if (x > 50) x = 50;
     if (x < -50) x = -50;
     if (y > 50) y = 50;
@@ -139,21 +139,21 @@ void optmouse_action(void)
     }
     if (options_up() && --mouse_row < 0) mouse_row = mouse_axes + 19;
     if (options_down() && ++mouse_row > mouse_axes + 19) mouse_row = 0;
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
-        if (pointer_x < 250) {
-            row = (pointer_y - 2) / 16;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+        if (mouse.pointer_x < 250) {
+            row = (mouse.pointer_y - 2) / 16;
             if (row >= 0 && row < 4) mouse_row = row;
             if (row >= 4) {
-                row = (pointer_y - 259) / 16;
+                row = (mouse.pointer_y - 259) / 16;
                 if (row >= 0 && row < mouse_axes) mouse_row = row + 4;
             }
         } else {
-            row = (pointer_y - 33) / 16;
+            row = (mouse.pointer_y - 33) / 16;
             if (row >= 0 && row < 16) {
                 mouse_row = row + (mouse_axes + 4);
-                i = (pointer_x - (428 - mouse_buttons*16/2))/16;
+                i = (mouse.pointer_x - (428 - mouse_buttons*16/2))/16;
                 if (i >= mouse_buttons) i = mouse_buttons - 1;
                 if (i < 0) i = 0;
                 mouse_column = i;
@@ -221,7 +221,7 @@ void optmouse_action(void)
     mouse_item(1, mouseon ? "M_ENA" : "M_DIS");
     mouse_item(2, mouseyreversed ? "M_REV" : "M_NORM");
     mouse_item(3, "JOY_QUIT");
-    mouse_menu_row(-1, "JOY_B", mouse_button, mouse_buttons, -1);
+    mouse_menu_row(-1, "JOY_B", mouse.keys, mouse_buttons, -1);
     for (i = 0; i < 16; ++i) {
         int *binding = mousewbuttmapa;
         buttons = 0;
@@ -246,7 +246,7 @@ void optmouse_action(void)
         mouse_a_item(i, label, axis, value);
     }
     test_mouse();
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

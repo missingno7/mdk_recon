@@ -698,3 +698,28 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   5,760 tidy declaration orders are exact). The bodies that a search had shaped over several rounds (5 bytes, with a write through an unset pointer) could not lead there. Start from the plain version with the real fields, not from the best score.
 - Tools: `tools/fields.py` writes loose globals as the fields of the structures that contain their addresses; `tools/joint.py` searches spellings and reference styles at the same time (about 900 variants per second).
 - In the pause test the original uses `keys.pause_key | keys.escape_key` (OR at 00439b66), not `||`. Names confirmed: game_paused (00490050), strikeAnim (00574b10), plane_parts (00491ddc).
+## Round 15 integration notes: 1,216 to 1,220 (2026-12-16)
+
+- **opthelp_action_** (229 B), **STREAM_DrawBG_** (852 B), **CHUNK_SpawnStreamer_** (400 B) and **muse_draw_arena_** (1,396 B), found by two
+  gpt-6.3-astra lanes (research/round15/lanes/) and rewritten with proven names. draw_hud_ (928 B) is exact and held, see below.
+- STREAM_DrawBG_: `x`, `y` and `cam_lastmat` are statics of the function, as in the PS1 symbols. They lie at 00491d2c, 00491d30 and 00491d34,
+  and the matrix starts as the identity there.
+- CHUNK_SpawnStreamer_: the original copies the new stream's vertex buffer onto itself (source and destination are the same register).
+- `Damp.tloc` (damp_loc+0x18, a Point3D2D) replaces `unknown_18`: the PS1 lists damp_lastloc, damp_tloc, damp_vpn, damp_bbox in this order and
+  with these sizes.
+- **The mouse is one record.** All files now use `mouse.x` instead of loose `pointer_x`, `mouse_dx` and so on. options_action_, abortconfirm_action_ and
+  update_d3d_options_ stopped matching when only the mouse changed and were exact again with their other globals as structure
+  fields too (D47). optsave.c is converted completely.
+- **D47 applied to two more files.** With CHUNK_SpawnStreamer_ chunks.c is complete and with muse_draw_arena_ muse5.c is. D39 then found 8
+  bytes before col_lut.c and before muse5.c. D47 names both as files whose _BSS starts on a 16-byte address in both 3D builds and not in MDK95,
+  and expected this question. Both now include `video.h`. muse5.c uses the renderer itself; col_lut.c builds the blend tables for it and has no
+  other evidence for the header than its address.
+- **draw_hud_ is held** (research/round15/held/). Completing hud.c shows 412 bytes before interbsp.c. They are the joystick, key, mouse and key input
+  records of input.c, which our source never defines. Defining them withdraws the OBJECT_STRICT certificate of input.c, which was issued without them.
+- New tool `tools/forms.py`: samples natural forms from a template with named choices and shuffled declarations. With the PS1 locals in their blocks it brought
+  camera_check_walls_ from a plain version to 4 unequal bytes and tpath_alien_ to 20, without any mechanical form.
+- optperf.c still declares `pointer_x` and `pointer_y` itself. With the one mouse record DirectDrawEnumerateA becomes external 55 of that object instead of 56.
+  All .idata bytes stay equal, but the frozen order compares that index (D34d relaxed only the site offsets). The check is unchanged.
+- `test_gate.test_diff_peer` needs a function of muse5.c that differs, and none is left. The test now makes muse_draw_arena_ differ in its own copy (one opcode byte
+  and one literal address) and expects the same seven excluded references as before. It also checks that the wrong literal address alone, in
+  a function that otherwise matches, still refuses the pool. The verifier is unchanged.

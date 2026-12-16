@@ -3,6 +3,7 @@
 #include "gf_text.h"
 #include "video.h"
 #include "mdkstate.h"
+#include "mouse.h"
 extern int save_heading(int, char *);
 
 static int showing_error = 0;
@@ -33,7 +34,7 @@ void display_error(char *message)
     do {
         pumpEvents();
         mouse_key_read();
-    } while (!mouse_button && !accept_key && !escape_key);
+    } while (!mouse.keys && !accept_key && !escape_key);
     showing_error = 0;
 }
 
@@ -49,6 +50,6 @@ void report_error(char *message)
     do {
         pumpEvents();
         mouse_key_read();
-    } while (!mouse_button && !accept_key && !escape_key);
+    } while (!mouse.keys && !accept_key && !escape_key);
     showing_error = 0;
 }

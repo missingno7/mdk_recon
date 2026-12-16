@@ -1,10 +1,12 @@
 /* PC input. Function names follow existing callers where available. */
+#include <ctype.h>
+#include <string.h>
 #include "config.h"
 #include "joystick.h"
 #include "mouse.h"
+#include "keys.h"
+#include "control_data.h"
 #include "mdktime.h"
-#include <ctype.h>
-#include <string.h>
 
 /* Mac spellings with the established PC linkage names. */
 #define joy_set_axlist update_joystick
@@ -34,8 +36,8 @@ void joy_set_axlist(void)
 void input_init(void)
 {
     init_keys();
-    pointer_x = 300;
-    pointer_y = 180;
+    mouse.pointer_x = 300;
+    mouse.pointer_y = 180;
     memset(live_joystick.axis, 0, sizeof(live_joystick.axis));
     live_joystick.buttons = 0;
     joy_set_axlist();
@@ -49,15 +51,15 @@ void mouse_key_read(void)
 
     sample_mouse(&mouse.keys, &mouse.mouse_dx, &mouse.mouse_dy, &mouse.rz);
     if (mouse.mouse_dx) {
-        pointer_x += mouse.mouse_dx;
-        if (pointer_x >= 600) pointer_x = 599;
-        else if (pointer_x < 0) pointer_x = 0;
+        mouse.pointer_x += mouse.mouse_dx;
+        if (mouse.pointer_x >= 600) mouse.pointer_x = 599;
+        else if (mouse.pointer_x < 0) mouse.pointer_x = 0;
     }
     if (mouse.mouse_dy) {
-        pointer_y += mouse.mouse_dy;
+        mouse.pointer_y += mouse.mouse_dy;
         /* The PC code checks 600 for both axes. */
-        if (pointer_y >= 600) pointer_y = 359;
-        else if (pointer_y < 0) pointer_y = 0;
+        if (mouse.pointer_y >= 600) mouse.pointer_y = 359;
+        else if (mouse.pointer_y < 0) mouse.pointer_y = 0;
     }
     if (mouse.rz)
         mouse.z += mouse.rz;

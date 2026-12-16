@@ -3,8 +3,8 @@
 #include "video.h"
 #include "mdkmem.h"
 #include "3d_snd2.h"
-
-
+#include "mouse.h"
+#include "state.h"
 
 
 
@@ -110,10 +110,10 @@ void abortconfirm_action(void)
     if (options_down()) {
         if (++selection >= 2) selection = 0;
     }
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
-        i = (pointer_y - 149) / 36;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+        i = (mouse.pointer_y - 149) / 36;
         if (i >= 0 && i < 2) selection = i;
     }
     if (options_click()) {
@@ -130,7 +130,7 @@ void abortconfirm_action(void)
     }
 
     for (i = 0; i < 2; i++) {
-        if (stereo) {
+        if (GAME_STATE.stereo) {
             if (i == 0) set_stereo_eye(-1);
             else set_stereo_eye(1);
         } else if (i == 1)
@@ -139,7 +139,7 @@ void abortconfirm_action(void)
         options_item(-1, "ABORT1");
         options_item(0, "ABORT2");
         options_item(1, "ABORT3");
-        draw_pointer(pointer_x, pointer_y);
+        draw_pointer(mouse.pointer_x, mouse.pointer_y);
     }
     end_frame();
     finish_frame();

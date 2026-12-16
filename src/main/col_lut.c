@@ -1,6 +1,7 @@
 /* Inferred path: main/col_lut.c. */
 #include <string.h>
 #include "mdkmem.h"
+#include "video.h"
 
 #define NODE_COUNT 1352
 

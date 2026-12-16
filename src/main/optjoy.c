@@ -5,6 +5,7 @@
 extern int joy_row, joy_buttons, joy_axes;
 
 #include "joystick.h"
+#include "mouse.h"
 extern struct Joystick joy_sample;
 extern int joy_button, saved_joyon;
 extern unsigned char joy_limit;
@@ -141,21 +142,21 @@ void joy_menu(void)
     if (joy_limit == 6) {
         if (options_up() && --joy_row < 0) joy_row = joy_axes + 19;
         if (options_down() && ++joy_row > joy_axes + 19) joy_row = 0;
-        if (mouse_dx || mouse_dy || mouse_button) {
-            if (pointer_x > 590) pointer_x = 590;
-            if (pointer_y > 350) pointer_y = 350;
-            if (pointer_x < 250) {
-                row = (pointer_y - 2) / 16;
+        if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+            if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+            if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+            if (mouse.pointer_x < 250) {
+                row = (mouse.pointer_y - 2) / 16;
                 if (row >= 0 && row < 4) joy_row = row;
                 if (row >= 4) {
-                    row = (pointer_y - 259) / 16;
+                    row = (mouse.pointer_y - 259) / 16;
                     if (row >= 0 && row < joy_axes) joy_row = row + 4;
                 }
             } else {
-                row = (pointer_y - 33) / 16;
+                row = (mouse.pointer_y - 33) / 16;
                 if (row >= 0 && row < 16) {
                     joy_row = row + (joy_axes + 4);
-                    i = (pointer_x - (428 - joy_buttons*16/2))/16;
+                    i = (mouse.pointer_x - (428 - joy_buttons*16/2))/16;
                     if (i >= joy_buttons) i = joy_buttons - 1;
                     if (i < 0) i = 0;
                     joy_button = i;
@@ -249,7 +250,7 @@ void joy_menu(void)
     }
     if (joy_limit != 0 && joy_limit != 1 && joy_limit != 2)
         test_joy();
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

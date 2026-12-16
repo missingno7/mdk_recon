@@ -2,9 +2,9 @@
 #include "video.h"
 #include "mdkmem.h"
 #include "3d_snd2.h"
+#include "mouse.h"
 extern int menu_row, lock_controls;
 extern byte *saved_palette;
-
 
 
 
@@ -132,10 +132,10 @@ void optmenu_action(void)
         if (++menu_row >= 10) menu_row = 0;
         if (lock_controls && menu_row == 2) menu_row = 5;
     }
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
-        row = (pointer_y - 5) / 36;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+        row = (mouse.pointer_y - 5) / 36;
         if (row >= 0 && row < 10 && (!lock_controls || row < 2 || row > 4))
             menu_row = row;
     }
@@ -205,7 +205,7 @@ void optmenu_action(void)
     optmenu_item(7, "OM_DISPL");
     options_text_bigcen(menu_row == 8, 319, "Direct3D");
     optmenu_item(9, "OM_QUIT");
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

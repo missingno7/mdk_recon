@@ -3,8 +3,8 @@
 #include "menu.h"
 #include "video.h"
 #include "mdkmem.h"
+#include "mouse.h"
 extern int display_row;
-
 
 
 
@@ -108,10 +108,10 @@ void optdispl_action(void)
     char text[80], *format;
     if (options_up() && --display_row < 0) display_row = 2;
     if (options_down() && ++display_row >= 3) display_row = 0;
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
-        row = (pointer_y - 5) / 36;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+        row = (mouse.pointer_y - 5) / 36;
         if (row >= 0 && row < 3)
             display_row = row;
     }
@@ -159,7 +159,7 @@ void optdispl_action(void)
     options_text_bigcen(display_row == 1, 67, gf_text_find(forcepcorrect ? "DSP_DETH" : "DSP_DETL"));
     options_text_bigcen(display_row == 2, 103, gf_text_find("DSP_QUIT"));
     optdispl_drawbar();
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

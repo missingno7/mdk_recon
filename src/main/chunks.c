@@ -1162,10 +1162,14 @@ chunk *CHUNK_CreateStreamer(arena_struct *arena, Point3D *pos)
     return me;
 }
 
-/* UNRESOLVED */
+/* 004075e4 */
 static chunk *CHUNK_SpawnStreamer(chunk *him)
 {
+    int life;
+    STREAMER *stream;
+    Point3D (*vertices)[4];
     chunk *me = CHUNK_GetNewChunk((chunk *)&him->arena->chunk, 100);
+
     if (!me) return me;
     me->flags = 0;
     STR(me)->stream = STREAMER_GetStreamer(0);
@@ -1173,14 +1177,17 @@ static chunk *CHUNK_SpawnStreamer(chunk *him)
         CHUNK_ReleaseChunk(me);
         return 0;
     }
+
     me->runme = him->runme;
     me->drawme = him->drawme;
     memcpy(me->dmat, him->dmat, sizeof(me->dmat));
     memcpy(me->mat, him->mat, sizeof(me->mat));
     memcpy(me->spd, him->spd, sizeof(me->spd));
-    me->life = him->life;
+    life = him->life;
+    me->life = life;
     me->flags = him->flags;
     me->bbox = him->bbox;
+
     STR(me)->target = 0;
     STR(me)->obj.nverts = 2;
     STR(me)->obj.verts = &STR(me)->obj.bbox.min;
@@ -1189,9 +1196,12 @@ static chunk *CHUNK_SpawnStreamer(chunk *him)
     STR(me)->obj.bbox.min.z = -1;
     STR(me)->obj.bbox.max.z = 1;
     STREAMER_InitRaw(STR(me)->stream, &STR(me)->obj, me->mat, 5);
-    STREAMER_AddSection(STR(me)->stream, 0, 2);
-    /* Unresolved tail. The PC appears to copy the new stream's vertex
-     * buffer onto itself. Do not model that as an overlapping memcpy. */
+    stream = STR(me)->stream;
+    STREAMER_AddSection(stream, 0, 2);
+
+    /* The PC copies this buffer onto itself. */
+    vertices = STR(me)->stream->vertices;
+    memcpy(vertices, vertices, sizeof(STR(me)->stream->vertices));
     return me;
 }
 

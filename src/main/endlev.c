@@ -19,7 +19,7 @@ typedef struct BspNode {
     short oppidx;
     void *pospvs, *negpvs, *front, *rear;
 } BspNode;
-typedef struct { float x, y, z, sx, sy; int clipflags; } Point3D2D;
+
 
 
 

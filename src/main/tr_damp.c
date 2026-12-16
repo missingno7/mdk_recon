@@ -3,6 +3,7 @@
 #include "tr_damp.h"
 #include "palette.h"
 #include "video.h"
+#include "mouse.h"
 #include <stdio.h>
 void sniper_forceout(void)
 {
@@ -968,8 +969,8 @@ void DAMP_SniperControls(void)
         axes |= 1;
     }
     if (!axes && mouseon && !side) {
-        dx = mouse_dx * .12;
-        dy = mouse_dy * .12;
+        dx = mouse.mouse_dx * .12;
+        dy = mouse.mouse_dy * .12;
         if (mouseyreversed) dy = -dy;
         VIEW.vpn_zang += dy * DT * VIEW.width * SCOPE_FACTOR;
         if (VIEW.vpn_zang < -50) VIEW.vpn_zang = -50;
@@ -2480,9 +2481,9 @@ void DAMP_ControlBomber(void)
             DAMP_AddToInertia(&DAMP_AXES.zoom_speed, control.bomber_y_accel, control.bomber_y_max);
             axes |= 8;
         }
-        if (!axes && (mouse_dx || mouse_dy) && mouseon) {
-            DAMP_AXES.forward += mouse_dx * (1.0/3);
-            DAMP_AXES.side += mouse_dy * (1.0/3);
+        if (!axes && (mouse.mouse_dx || mouse.mouse_dy) && mouseon) {
+            DAMP_AXES.forward += mouse.mouse_dx * (1.0/3);
+            DAMP_AXES.side += mouse.mouse_dy * (1.0/3);
             DAMP_AXES.zoom_speed = DAMP_AXES.turn = 0;
         }
         if (!(axes & 4)) DAMP_LoseInertia(&DAMP_AXES.turn, 2.f/3);

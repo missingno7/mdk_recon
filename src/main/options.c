@@ -23,11 +23,11 @@ extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image
 
 extern struct Movie movie;
 #include "3d_snd2.h"
+#include "keys.h"
+#include "mouse.h"
+#include "state.h"
 extern ssam *song;
 extern int function_keys[], skip_key;
-
-
-
 
 
 
@@ -271,14 +271,14 @@ void options_action(void)
     char *resume, *options, *quit, *start;
     int load_width, options_width, quit_width, width, row, change;
     unsigned char *palette;
-    if (check_speed) {
+    if (GAME_STATE.check_speed) {
         options_stop_sound();
         if (measure_speed() < 30.0) {
             report_error(gf_text_find("FAIL486"));
             quit_game = 1;
             return;
         }
-        check_speed = 0;
+        GAME_STATE.check_speed = 0;
         options_start_sound();
     }
     SOUND_Process(0);
@@ -286,7 +286,7 @@ void options_action(void)
         options_runintro();
         return;
     }
-    if (sound_only) {
+    if (GAME_STATE.sound_only) {
         clearVideo();
         optmenu_init();
         write_palette(0, 256, menu_palette);
@@ -304,10 +304,10 @@ void options_action(void)
             else front_row = 0;
         }
     }
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
-        row = (pointer_y - 5) / 36;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+        row = (mouse.pointer_y - 5) / 36;
         if (resume_available) {
             if (row >= 0 && row < 5 && row != front_row) {
                 RESET_SLIDE();
@@ -343,14 +343,14 @@ void options_action(void)
         }
         return;
     }
-    if (level_select) {
+    if (GAME_STATE.level_select) {
         if (!requested_level) options_setquickkey();
         if (requested_level >= 3 && requested_level <= 8) {
             start_level(requested_level);
             requested_level = 0;
             return;
         }
-        if (debug_f_pressed) {
+        if (keys.debug_key1) {
             MDK_SetupGame();
             MDK_SetupLevel(4);
             player.health = 100;
@@ -358,7 +358,7 @@ void options_action(void)
             FALL3D_Init();
             return;
         }
-        if (debug_s_pressed) {
+        if (keys.skey1) {
             start_frame();
             MDK_SetupGame();
             MDK_SetupLevel(0);
@@ -366,7 +366,7 @@ void options_action(void)
             STREAM_init();
             return;
         }
-        if (debug_d_pressed) {
+        if (keys.dkey1) {
             start_frame();
             MDK_SetupGame();
             MDK_SetupLevel(0);
@@ -385,7 +385,7 @@ void options_action(void)
         }
     }
     slide_time += g_timing.g_frame_dt;
-    change = right_pressed_once && slide_index >= 0;
+    change = keys.right1 && slide_index >= 0;
     if (!slide_index && slide_time >= 5.0) change = 1;
     if (slide_index == 1 && slide_time >= 4.0) change = 1;
     if (slide_index > 1 && slide_time >= 2.0) change = 1;
@@ -447,7 +447,7 @@ void options_action(void)
         }
     }
 pointer:
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     if (palette) write_palette(0, 256, palette);
     timer_frame();

@@ -2,6 +2,7 @@
 #define MDK_TRAVERSE_H
 
 #include "geometry.h"
+#include "projected.h"
 
 typedef struct chunk chunk;
 #pragma pack(1)
@@ -222,7 +223,7 @@ typedef struct {
     Point3D pos;
     union {                                                         /* 00c */
         byte motion[0x4c - 12];
-        struct { Point3D lastloc; byte unknown_18[24]; float vpn; BoundBox bounds; };
+        struct { Point3D lastloc; Point3D2D tloc; float vpn; BoundBox bounds; };
     };
     arena_struct *player_arena;
     union {                                                         /* 050 */

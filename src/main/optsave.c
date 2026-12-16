@@ -7,18 +7,18 @@
 #include "savegame.h"
 #include "3d_snd2.h"
 #include "traverse.h"
-extern arena_struct *damp_arena, *damp_arenashow;
-extern int damp_mat_loading, cutscene;
-extern int hotkeys_enabled;
+#include "world.h"
+#include "state.h"
 
 extern Thumbnail save_preview;
 
 void captureThumbnail(Thumbnail *);
 int SAVE_RecordGame(char *, Thumbnail *, int);
-int find_named_enemy(char *name);
 void wait_for_load(void);
 void gfx_fadeout(int steps);
 #include "keys.h"
+#include "mouse.h"
+#include "alien_views.h"
 
 extern char save_name[9];
 static int editing_name, name_pos, old_menu, selected;
@@ -33,7 +33,7 @@ static void draw_save_item(int item, char *key)
 
 void optsave_init(int simple)
 {
-    if (!simple && (game_state != 3 || menu_mode || cutscene || level_over))
+    if (!simple && (GAME_STATE.game_state != 3 || GAME_STATE.menu_mode || damp_loc.cutscene || damp_loc.level_ending))
         return;
 
     if (!simple) {
@@ -45,11 +45,11 @@ void optsave_init(int simple)
         strike = find_named_enemy("X_STRIKE");
         for (i = 0; i < 2; ++i) {
             if (i == 0)
-                arena = damp_arena;
+                arena = damp_loc.player_arena;
             else {
-                if (!damp_arenashow || damp_mat_loading)
+                if (!damp_loc.arenashow || damp_loc.mat_loading)
                     break;
-                arena = damp_arenashow;
+                arena = damp_loc.arenashow;
             }
             for (alien = arena->alive_alien; alien; alien = alien->next) {
                 /* Only the low word at alien offset 4 is the type. */
@@ -62,13 +62,13 @@ void optsave_init(int simple)
     ask_first = simple;
     simple_save = simple;
     save_pending = 0;
-    if (game_state && !menu_mode)
+    if (GAME_STATE.game_state && !GAME_STATE.menu_mode)
         SOUND_Pause();
-    old_menu = menu_mode;
-    menu_mode = 8;
-    hotkeys_enabled = 0;
+    old_menu = GAME_STATE.menu_mode;
+    GAME_STATE.menu_mode = 8;
+    GAME_STATE.pause_enabled = 0;
     if (simple)
-        sprintf(save_name, "%d", level_index + 1);
+        sprintf(save_name, "%d", GAME_STATE.level_index + 1);
     name_pos = strlen(save_name);
     mouse_key_read();
     captureThumbnail(&save_preview);
@@ -83,12 +83,12 @@ static void optsave_finit(void)
     if (ask_first)
         gfx_fadeout(30);
     clearVideo();
-    menu_mode = old_menu;
-    hotkeys_enabled = 1;
+    GAME_STATE.menu_mode = old_menu;
+    GAME_STATE.pause_enabled = 1;
     clear_history();
-    if (game_state && !menu_mode) {
+    if (GAME_STATE.game_state && !GAME_STATE.menu_mode) {
         SOUND_Resume();
-        if (game_state == 3)
+        if (GAME_STATE.game_state == 3)
             traversal_resume();
     }
 }
@@ -106,7 +106,7 @@ void optsave_action(void)
     int i, key, ch, x, y, width;
     char letter[2], *p;
 
-    if (escape_key) {
+    if (keys.escape_key) {
         optsave_finit();
         return;
     }
@@ -115,10 +115,10 @@ void optsave_action(void)
             selected = 1;
         if (options_down() && ++selected >= 2)
             selected = 0;
-        if (mouse_dx || mouse_dy || mouse_button) {
-            if (pointer_x > 590) pointer_x = 590;
-            if (pointer_y > 350) pointer_y = 350;
-            i = (pointer_y - 149) / 36;
+        if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+            if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+            if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+            i = (mouse.pointer_y - 149) / 36;
             if (i >= 0 && i < 2)
                 selected = i;
         }
@@ -157,7 +157,7 @@ void optsave_action(void)
                 save_name[name_pos++] = ch;
             }
         }
-        if (accept_key && name_pos > 0 && write_save(save_name)) {
+        if (keys.enter1 && name_pos > 0 && write_save(save_name)) {
             optsave_finit();
             return;
         }
@@ -172,7 +172,7 @@ void optsave_action(void)
             width = gf_text_bigwidth(letter);
             gf_text_bigleft(0, x + i * 28 + 14 - width / 2, y, letter);
         }
-        if (blink_counter & 8) {
+        if (GAME_STATE.blink_counter & 8) {
             letter[0] = '_';
             letter[1] = 0;
             width = gf_text_bigwidth(letter);
@@ -180,7 +180,7 @@ void optsave_action(void)
                             y + 2, letter);
         }
     }
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

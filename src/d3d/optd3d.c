@@ -5,8 +5,10 @@
 #include "camera.h"
 #include "mdkmem.h"
 #include "optd3d_types.h"
+#include "keys.h"
+#include "mouse.h"
+#include "state.h"
 typedef char *MenuText;
-
 static char *display_title = "Direct3D Configuration";
 static char *device_format = "Current device = %s";
 static char *not_available = "Not available";
@@ -35,18 +37,15 @@ static MenuText test_names[] = {
 static Point3D test_up = {0, 0, -1};
 static float test_angle = 0;
 static int test_phase = 0;
-
 extern matdef d3d_test_texture;
 extern TestColor saved_test_colors[4];
 extern float d3d_test_time;
 extern Camera saved_test_camera;
 extern byte *d3d_test_pixels;
 extern int d3d_test_stage, d3d_selected_option;
-
 static void init_d3d_test(void);
 static void close_d3d_test(void);
 static void render_d3d_test(void);
-
 #define LEAVE_D3D_OPTIONS() do { \
     menu_mode = 11; \
     if (d3d_test_stage) \
@@ -109,7 +108,7 @@ void update_d3d_options(void)
         render_d3d_test();
         return;
     }
-    if (escape_key) {
+    if (keys.escape_key) {
         LEAVE_D3D_OPTIONS();
         return;
     }
@@ -118,13 +117,14 @@ void update_d3d_options(void)
         d3d_selected_option = 8;
     if (options_down() && ++d3d_selected_option >= 9)
         d3d_selected_option = 0;
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590)
-            pointer_x = 590;
-        if (pointer_y > 350)
-            pointer_y = 350;
-        if (pointer_x > 90 && pointer_x < 510) {
-            row = (pointer_y - 50) / 20 - 2;
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590)
+            mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350)
+            mouse.pointer_y = 350;
+        if (mouse.pointer_x > 90 && mouse.pointer_x < 510) {
+            row = mouse.pointer_y - 50;
+            row = row / 20 - 2;
             if (row >= 0 && row < 9)
                 d3d_selected_option = row;
         }
@@ -232,7 +232,7 @@ void update_d3d_options(void)
     }
     gf_text_smallcen(d3d_selected_option == 7, 244, option_names[7]);
     gf_text_smallcen(d3d_selected_option == 8, 264, gf_text_find("OM_QUIT"));
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

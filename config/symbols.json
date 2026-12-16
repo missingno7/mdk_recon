@@ -1753,38 +1753,49 @@
   "CHUNK_SpawnStreamer": {
    "va": "004075e4",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "reviewed same-object placement, src/main/chunks.c CHUNK_RunStreamerStart_ at 00407960",
+   "status": "matched",
+   "evidence": "src/main/chunks.c CHUNK_SpawnStreamer_ full extent 400",
    "scope": "src/main/chunks.c",
    "provenance": "promote / src/main/chunks.c",
    "aliases": [],
    "previous": {
     "va": "004075e4",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#004075e4 CHUNK_SpawnStreamer high | research/crosswalk/names.csv#004075e4 CHUNK_SpawnStreamer high | MAIN.SYM CHUNK_SpawnStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by CHUNK_RunStreamerStart | shared immediates 0x600 | TU inferred by stem and order",
+    "status": "hypothesis",
+    "evidence": "reviewed same-object placement, src/main/chunks.c CHUNK_RunStreamerStart_ at 00407960",
     "scope": "src/main/chunks.c",
-    "provenance": "original",
+    "provenance": "promote / src/main/chunks.c",
     "aliases": [],
     "previous": {
      "va": "004075e4",
      "kind": "func",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM CHUNK_SpawnStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by CHUNK_RunStreamerStart | shared immediates 0x600 | TU inferred by stem and order",
+     "status": "label",
+     "evidence": "research/mac/pc_names.csv#004075e4 CHUNK_SpawnStreamer high | research/crosswalk/names.csv#004075e4 CHUNK_SpawnStreamer high | MAIN.SYM CHUNK_SpawnStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by CHUNK_RunStreamerStart | shared immediates 0x600 | TU inferred by stem and order",
      "scope": "src/main/chunks.c",
-     "provenance": "research/crosswalk high",
-     "aliases": []
+     "provenance": "original",
+     "aliases": [],
+     "previous": {
+      "va": "004075e4",
+      "kind": "func",
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM CHUNK_SpawnStreamer via research/crosswalk/ | calls CHUNK_GetNewChunk, CHUNK_ReleaseChunk, STREAMER_GetStreamer, STREAMER_InitRaw, STREAMER_AddSection | called by CHUNK_RunStreamerStart | shared immediates 0x600 | TU inferred by stem and order",
+      "scope": "src/main/chunks.c",
+      "provenance": "research/crosswalk high",
+      "aliases": []
+     },
+     "name_class": "original"
     },
-    "name_class": "original"
+    "name_class": "original",
+    "tu": "src/main/chunks.c",
+    "witness": {
+     "public": "CHUNK_RunStreamerStart_",
+     "site": 4225376,
+     "target": 4224484,
+     "same_object": true
+    }
    },
    "name_class": "original",
-   "tu": "src/main/chunks.c",
-   "witness": {
-    "public": "CHUNK_RunStreamerStart_",
-    "site": 4225376,
-    "target": 4224484,
-    "same_object": true
-   }
+   "tu": "src/main/chunks.c"
   },
   "CHUNK_UnInit": {
    "aliases": [],
@@ -8853,24 +8864,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00438bfc",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/stream.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "PPC and PS void entry. Frame caller and transfer from stream_background_surface to render_target at 00438f1e..00438f42. / PC body 00438c55 call 0x4797c0 __CHP, 00438c78 call 0x4797c0 __CHP / PC site STREAM_RenderFrame 0043592f call 0x438bfc STREAM_DrawBG / Mac medium STREAM_DrawBG(void) Mac +0000e838",
-   "witness": {
-    "public": "STREAM_RenderFrame_",
-    "site": 4413744,
-    "target": 4426748,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/stream.c",
+   "evidence": "src/main/stream.c STREAM_DrawBG_ full extent 852",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00438bfc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/stream.c",
-    "provenance": "original-candidate",
-    "evidence": "research/mac/pc_names.csv#00438bfc STREAM_DrawBG medium | reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435930",
+    "provenance": "Independent PC review proof4",
+    "evidence": "PPC and PS void entry. Frame caller and transfer from stream_background_surface to render_target at 00438f1e..00438f42. / PC body 00438c55 call 0x4797c0 __CHP, 00438c78 call 0x4797c0 __CHP / PC site STREAM_RenderFrame 0043592f call 0x438bfc STREAM_DrawBG / Mac medium STREAM_DrawBG(void) Mac +0000e838",
     "witness": {
      "public": "STREAM_RenderFrame_",
      "site": 4413744,
@@ -8883,14 +8888,30 @@
      "va": "00438bfc",
      "status": "hypothesis",
      "tu": "src/main/stream.c",
-     "provenance": "promote / src/main/stream.c",
-     "evidence": "reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435930",
+     "provenance": "original-candidate",
+     "evidence": "research/mac/pc_names.csv#00438bfc STREAM_DrawBG medium | reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435930",
      "witness": {
       "public": "STREAM_RenderFrame_",
       "site": 4413744,
       "target": 4426748,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00438bfc",
+      "status": "hypothesis",
+      "tu": "src/main/stream.c",
+      "provenance": "promote / src/main/stream.c",
+      "evidence": "reviewed same-object placement, src/main/stream.c STREAM_RenderFrame_ at 00435930",
+      "witness": {
+       "public": "STREAM_RenderFrame_",
+       "site": 4413744,
+       "target": 4426748,
+       "same_object": true
+      }
+     },
+     "name_class": "original-candidate"
     },
     "name_class": "original-candidate"
    },
@@ -16890,8 +16911,8 @@
    "va": "00421acc",
    "status": "matched",
    "tu": "src/main/keys.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00421acc keyboard_zap_string medium | src/main/keys.c clear_history_ full extent 40",
+   "provenance": "promote / src/main/keys.c",
+   "evidence": "src/main/keys.c clear_history_ full extent 40",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17133,8 +17154,8 @@
    "va": "0042196c",
    "status": "matched",
    "tu": "src/main/keys.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042196c keyboard_finit medium | src/main/keys.c close_keys_ full extent 36",
+   "provenance": "promote / src/main/keys.c",
+   "evidence": "src/main/keys.c close_keys_ full extent 36",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17732,8 +17753,8 @@
    "va": "004091fc",
    "status": "matched",
    "tu": "src/main/control.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#004091fc control_endlev medium | src/main/control.c control_endlev_ full extent 116",
+   "provenance": "promote / src/main/control.c",
+   "evidence": "src/main/control.c control_endlev_ full extent 116",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17751,8 +17772,8 @@
    "va": "00409270",
    "status": "matched",
    "tu": "src/main/control.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00409270 control_freefall medium | src/main/control.c control_freefall_ full extent 220",
+   "provenance": "promote / src/main/control.c",
+   "evidence": "src/main/control.c control_freefall_ full extent 220",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17770,8 +17791,8 @@
    "va": "0040934c",
    "status": "matched",
    "tu": "src/main/control.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040934c control_stream medium | src/main/control.c control_stream_ full extent 135",
+   "provenance": "promote / src/main/control.c",
+   "evidence": "src/main/control.c control_stream_ full extent 135",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -30210,8 +30231,8 @@
    "va": "00421920",
    "status": "matched",
    "tu": "src/main/keys.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00421920 keyboard_init medium | src/main/keys.c init_keys_ full extent 76",
+   "provenance": "promote / src/main/keys.c",
+   "evidence": "src/main/keys.c init_keys_ full extent 76",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -30301,8 +30322,8 @@
    "va": "004211b8",
    "status": "matched",
    "tu": "src/main/input.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#004211b8 input_init high | src/main/input.c input_init_ full extent 72",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c input_init_ full extent 72",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -30318,8 +30339,8 @@
    "va": "00408334",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00408334 control_traversal medium | src/main/control.c input_read_axes_ full extent 3784",
-   "provenance": "label",
+   "evidence": "src/main/control.c input_read_axes_ full extent 3784",
+   "provenance": "promote / src/main/control.c",
    "aliases": [],
    "tu": "src/main/control.c",
    "previous": {
@@ -34451,8 +34472,8 @@
    "va": "00421200",
    "status": "matched",
    "tu": "src/main/input.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00421200 mouse_key_read high | src/main/input.c update_clock_ full extent 323",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c mouse_key_read_ full extent 323",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -38380,24 +38401,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00478be8",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/muse5.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x478bff call 0x40db94 DRAW_GetVertexSpace, 0x478c15 call 0x472730 begin_scene, 0x478c1f call 0x4710a8 begin_batch, 0x478c46 call 0x46e1e8 project_point, 0x478c76 call 0x4793c0 memset. mac/pc_names high Mac +00017994 | muse5 PC 13/13 Mac 13/13 | bytes PC/Mac 1396/1612 | calls 18/11 | strings ['Overflowed MaxObjects in draw_arena', 'XM5_FLAP', 'SW_SBONE', 'SW_SEAL'] | called by muse_action | calls debug_fatal, strmatch, setup_alien_draw, DRAW_GetVertexSpace, DRAW_ReleaseVertexSpace | same spacing to muse_action, muse_move_alien",
-   "witness": {
-    "public": "muse_action_",
-    "site": 4687820,
-    "target": 4688872,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/muse5.c",
+   "evidence": "src/main/muse5.c muse_draw_arena_ full extent 1396",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00478be8",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/muse5.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00478be8 muse_draw_arena high | reviewed same-object placement, src/main/muse5.c muse_action_ at 004787cc",
+    "evidence": "PC callee edges 0x478bff call 0x40db94 DRAW_GetVertexSpace, 0x478c15 call 0x472730 begin_scene, 0x478c1f call 0x4710a8 begin_batch, 0x478c46 call 0x46e1e8 project_point, 0x478c76 call 0x4793c0 memset. mac/pc_names high Mac +00017994 | muse5 PC 13/13 Mac 13/13 | bytes PC/Mac 1396/1612 | calls 18/11 | strings ['Overflowed MaxObjects in draw_arena', 'XM5_FLAP', 'SW_SBONE', 'SW_SEAL'] | called by muse_action | calls debug_fatal, strmatch, setup_alien_draw, DRAW_GetVertexSpace, DRAW_ReleaseVertexSpace | same spacing to muse_action, muse_move_alien",
     "witness": {
      "public": "muse_action_",
      "site": 4687820,
@@ -38410,14 +38425,30 @@
      "va": "00478be8",
      "status": "hypothesis",
      "tu": "src/main/muse5.c",
-     "provenance": "promote / src/main/muse5.c",
-     "evidence": "reviewed same-object placement, src/main/muse5.c muse_action_ at 004787cc",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00478be8 muse_draw_arena high | reviewed same-object placement, src/main/muse5.c muse_action_ at 004787cc",
      "witness": {
       "public": "muse_action_",
       "site": 4687820,
       "target": 4688872,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00478be8",
+      "status": "hypothesis",
+      "tu": "src/main/muse5.c",
+      "provenance": "promote / src/main/muse5.c",
+      "evidence": "reviewed same-object placement, src/main/muse5.c muse_action_ at 004787cc",
+      "witness": {
+       "public": "muse_action_",
+       "site": 4687820,
+       "target": 4688872,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -40068,21 +40099,33 @@
   "opthelp_action": {
    "va": "00425f60",
    "kind": "func",
-   "status": "label",
+   "status": "matched",
    "aliases": [
     "show_help"
    ],
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00425f60 opthelp_action high",
+   "provenance": "promote / src/main/opthelp.c",
+   "evidence": "src/main/opthelp.c opthelp_action_ full extent 229",
    "previous": {
     "va": "00425f60",
     "kind": "func",
     "status": "label",
-    "aliases": [],
-    "provenance": "pre-pass spelling",
-    "evidence": "config/symbols.json or research/evidence1/matrix.csv#00425f60"
+    "aliases": [
+     "show_help"
+    ],
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00425f60 opthelp_action high",
+    "previous": {
+     "va": "00425f60",
+     "kind": "func",
+     "status": "label",
+     "aliases": [],
+     "provenance": "pre-pass spelling",
+     "evidence": "config/symbols.json or research/evidence1/matrix.csv#00425f60"
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/opthelp.c"
   },
   "opthelp_finit": {
    "aliases": [
@@ -52683,8 +52726,8 @@
    "va": "00421130",
    "status": "matched",
    "tu": "src/main/input.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00421130 joy_set_axlist medium | src/main/input.c update_joystick_ full extent 136",
+   "provenance": "promote / src/main/input.c",
+   "evidence": "src/main/input.c update_joystick_ full extent 136",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -52721,8 +52764,8 @@
    "va": "00421d90",
    "status": "matched",
    "tu": "src/main/keys.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#00421d90 keyboard_read medium | src/main/keys.c update_keys_ full extent 2913",
+   "provenance": "promote / src/main/keys.c",
+   "evidence": "src/main/keys.c update_keys_ full extent 2913",
    "previous": {
     "aliases": [],
     "kind": "func",

@@ -16,9 +16,9 @@ extern DrawCaps dd_hardware_caps;
 
 extern unsigned char *test_pixels;
 extern float time_total, elapsed;
+extern int pointer_x, pointer_y;
 extern int frame_total, paused, test_done;
 void set_palette(unsigned char *, int);
-
 
 
 

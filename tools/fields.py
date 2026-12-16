@@ -63,7 +63,7 @@ def table():
     t = body('keys.h', 'KeyInfo'); t = t[t.index('struct'):]
     for o, n, arr in layout(t)[0]:
         T.setdefault(va('keys')+o, (f'keys.{n}', arr, 'keys.h'))
-    T[va('damp_loc')+0x18] = ('(*(Point3D2D *)damp_loc.unknown_18)', '', 'world.h')         # the projected position, 24 bytes
+    T[va('damp_loc')+0x18] = ('damp_loc.tloc', '', 'world.h')         # the projected position, 24 bytes
     for o, n in ((0, 'scale'), (4, 'g_frame_ticks'), (8, 'rate'), (12, 'g_frame_dt_ticks'), (16, 'g_frame_dt')):
         T.setdefault(va('g_timing')+o, (f'g_timing.{n}', '', 'mdktime.h'))
     return T

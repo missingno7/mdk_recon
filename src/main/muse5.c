@@ -3,12 +3,14 @@
 #include "chunks.h"
 #include "camera.h"
 #include "alien_views.h"
+#include "state.h"
 #include "xform3d.h"
 #include "drawtri.h"
 #include "world.h"
 #include "materials.h"
 #include "3d_snd2.h"
 #include "menu.h"
+#include "video.h"
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
@@ -54,13 +56,13 @@ extern float damp_sshakex, damp_sshakey;
 int camera_state, camera_smooth;
 
 extern Point3D2D *DRAW_GetVertexSpace(int count);
-extern void DRAW_FreeVertexSpace(void *, int);
-extern void draw_damp(BspObject *), draw_alien(BspObject *), draw_sprite(BspObject *);
+extern void DRAW_ReleaseVertexSpace(void *, int);
+extern void draw_damp(BspObject *), draw_alien(BspObject *), draw_blit_alien(BspObject *);
 extern void CHUNK_DrawDebris(BspObject *);
 extern void draw_bsp(Point3D *, struct BspNode *, Triangle *, void *, int, BspObject *);
 extern void FatalError(const char *);
 extern float viewMatrix[12];
-extern arena_struct *drawArena;
+extern arena_struct *draw_arena_current;
 extern badguy enemies[];
 extern alien_data *platform_object, *damp_controlalien;
 extern int damp_platobj, damp_controlalienflags;
@@ -459,48 +461,47 @@ void muse_action(void)
     else if (debug_enabled) FatalError("Overflowed MaxObjects in draw_arena"); \
 }
 
-/* UNRESOLVED: shape */
+/* 00478be8 */
 void muse_draw_arena(arena_struct *arena)
 {
     int i, count;
     alien_data *alien;
     badguy *enemy;
-    chunk *c;
     BspObject objects[MAX_OBJECTS];
+    chunk *c;
     Point3D pos;
     Point3D2D projected;
 
-    arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts);
-    if (!arena->tfvertbase) return;
+    if (!(arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts))) return;
     begin_scene();
     begin_batch(&main_batch);
     for (i = 0; i < arena->nverts; i++)
-        project_point(viewMatrix, &arena->verts[i], &((Point3D2D *)arena->tfvertbase)[i]);
+        project_point(VIEW.orth_mat[0], &arena->verts[i], &((Point3D2D *)arena->tfvertbase)[i]);
     materials.active_textures = arena->matlkup;
     memset(objects, 0, sizeof(objects));
     count = 0;
-    if (cutscene == 71 || cutscene == 81) {
+    if (damp_loc.cutscene == 71 || damp_loc.cutscene == 81) {
         objects[count].id = NULL;
-        objects[count].bbox = player_bounds;
+        objects[count].bbox = damp_loc.bounds;
         objects[count].flags = 1;
         objects[count].func = draw_damp;
-        project_point(viewMatrix, &damp_loc.pos, &projected_damp);
-        damp_ix = projected_damp.sx;
-        damp_iy = projected_damp.sy;
-        objects[count].avgz = projected_damp.z;
+        project_point(VIEW.orth_mat[0], &damp_loc.pos, &damp_loc.tloc);
+        damp_loc.cursor_x = damp_loc.tloc.sx;
+        damp_loc.cursor_y = damp_loc.tloc.sy;
+        objects[count].avgz = damp_loc.tloc.z;
         pos = damp_loc.pos;
-        pos.z += 1;
-        project_point(viewMatrix, &pos, &projected);
-        damp_height = projected.sy - damp_iy;
         count++;
+        pos.z += 1;
+        project_point(VIEW.orth_mat[0], &pos, &projected);
+        damp_loc.sprite_scale = projected.sy - damp_loc.cursor_y;
     }
     for (alien = arena->alive_alien; alien; alien = alien->next) {
-        if (!ALIEN_KIND(alien).alive) continue;
-        if (cutscene >= 61) {
+        if (!(*(AlienKind *)&alien->type).alive) continue;
+        if (damp_loc.cutscene >= 61) {
             if (alien->flags & HIDDEN_FLAGS) continue;
         } else {
-            if (!(NAMED("XM5_FLAP") || NAMED("XBN") ||
-                  NAMED("SW_SBONE") || NAMED("SW_SEAL"))) continue;
+            if (!(strmatch("XM5_FLAP", alien->model->ename) || strmatch("XBN", alien->model->ename) ||
+                  strmatch("SW_SBONE", alien->model->ename) || strmatch("SW_SEAL", alien->model->ename))) continue;
         }
         if (alien->flags & 16) {
             setup_alien_draw(alien);
@@ -509,36 +510,38 @@ void muse_draw_arena(arena_struct *arena)
         enemy = alien->model;
         objects[count].id = alien;
         objects[count].func = draw_alien;
-        if (ALIEN_KIND(alien).atype == 0xffff) {
+        if ((*(AlienKind *)&alien->type).atype == 0xffff) {
             objects[count].flags = 1;
-            objects[count].func = draw_sprite;
+            objects[count].func = draw_blit_alien;
         }
         if (!setup_alien_draw(alien)) continue;
-        objects[count].bbox = CONTACT(alien).bbox;
+        objects[count].bbox = (*(AlienContact *)alien->collision).bbox;
         objects[count].partflags = 0;
-        if (split_parts && !(alien->flags & 0x8000))
+        if (GAME_STATE.bsp_split_aliens && !(alien->flags & 0x8000))
             /* The PC code uses an arithmetic right shift. */
-            objects[count].partflags = ~HIDE_FLAGS(alien) & (-1 >> (32 - enemy->numobjs));
+            objects[count].partflags = ~(*(unsigned long *)(alien->lines + 8)) & (-1 >> (32 - enemy->numobjs));
         if (enemy == enemies) {
             objects[count].partflags = 0;
             objects[count].flags = 1;
         }
-        if (alien == damp_controlalien && (damp_controlalienflags & 0x20000))
+        if (alien == damp_loc.mount && (damp_loc.draw_flags & 0x20000))
             objects[count].flags |= 8;
-        objects[count].avgz = (SCREEN_BOUNDS(alien).minz + SCREEN_BOUNDS(alien).maxz) * 0.5f;
+        objects[count].avgz = ((*(ScreenBounds *)alien->bounds).minz + (*(ScreenBounds *)alien->bounds).maxz) * 0.5f;
         /* When only some parts support the player, draw them separately. */
-        if (alien == platform_object) {
-            if ((objects[count].partflags & damp_platobj) && !(objects[count].flags & 8) &&
-                (objects[count].partflags & damp_platobj) != objects[count].partflags &&
-                count < MAX_OBJECTS - 2) {
-                objects[count+1] = objects[count];
-                objects[count+1].partflags &= damp_platobj;
-                objects[count+1].flags |= 8;
-                objects[count].partflags &= ~damp_platobj;
-                count++;
+        if (alien == damp_loc.platform_object) {
+            if ((objects[count].partflags & damp_loc.platform_mask) && !(objects[count].flags & 8)) {
+                if ((objects[count].partflags & damp_loc.platform_mask) != objects[count].partflags &&
+                    count < MAX_OBJECTS - 2) {
+                    objects[count+1] = objects[count];
+                    objects[count+1].partflags &= damp_loc.platform_mask;
+                    objects[count+1].flags |= 8;
+                    objects[count].partflags &= ~damp_loc.platform_mask;
+                    count++;
+                } else objects[count].flags |= 8;
             } else objects[count].flags |= 8;
         }
-        ADVANCE_OBJECT();
+        if (count < MAX_OBJECTS - 1) count++;
+        else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
     }
     for (c = arena->chunk.next; c != (chunk *)&arena->chunk; c = c->next) {
         objects[count].id = c;
@@ -550,13 +553,14 @@ void muse_draw_arena(arena_struct *arena)
         objects[count].bbox.max.x = c->mat[3] + c->bbox.max.x;
         objects[count].bbox.max.y = c->mat[7] + c->bbox.max.y;
         objects[count].bbox.max.z = c->mat[11] + c->bbox.max.z;
-        objects[count].avgz = c->mat[3] * viewMatrix[8] + c->mat[7] * viewMatrix[9] +
-                              c->mat[11] * viewMatrix[10] + viewMatrix[11];
-        ADVANCE_OBJECT();
+        objects[count].avgz = c->mat[3] * VIEW.orth_mat[2][0] + c->mat[7] * VIEW.orth_mat[2][1] +
+                              c->mat[11] * VIEW.orth_mat[2][2] + VIEW.orth_mat[2][3];
+        if (count < MAX_OBJECTS - 1) count++;
+        else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
     }
-    drawArena = arena;
+    draw_arena_current = arena;
     draw_bsp(&VIEW.vrp, arena->nodes, arena->tris, arena->tfvertbase, count, objects);
-    DRAW_FreeVertexSpace(arena->tfvertbase, arena->nverts);
+    DRAW_ReleaseVertexSpace(arena->tfvertbase, arena->nverts);
     end_batch(&main_batch);
     end_scene();
 }

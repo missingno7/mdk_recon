@@ -1,6 +1,7 @@
 /* Provisional filename. Key assignment helpers. */
 #include "menu.h"
 #include "keybindings.h"
+#include "mouse.h"
 extern int capturing, key_row;
 extern char english_keys[], french_keys[], german_keys[];
 
@@ -92,16 +93,16 @@ void optkey_action(void)
         if (options_down() || options_right()) {
             if (++key_row >= 21) key_row = 0;
         }
-        if (mouse_dx || mouse_dy || mouse_button) {
-            if (pointer_x > 590) pointer_x = 590;
-            if (pointer_y > 350) pointer_y = 350;
-            if (pointer_y < 64) {
-                if (pointer_y >= 2 && pointer_y < 18) key_row = 19;
-                else if (pointer_y >= 18 && pointer_y < 34) key_row = 20;
+        if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+            if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+            if (mouse.pointer_y > 350) mouse.pointer_y = 350;
+            if (mouse.pointer_y < 64) {
+                if (mouse.pointer_y >= 2 && mouse.pointer_y < 18) key_row = 19;
+                else if (mouse.pointer_y >= 18 && mouse.pointer_y < 34) key_row = 20;
             } else {
-                row = (pointer_y - 50) / 30;
+                row = (mouse.pointer_y - 50) / 30;
                 if (row > 10) row = -1;
-                if (row >= 0 && pointer_x >= 320) row += 10;
+                if (row >= 0 && mouse.pointer_x >= 320) row += 10;
                 if (row >= 0 && row < 19) key_row = row;
             }
         }
@@ -144,7 +145,7 @@ void optkey_action(void)
     gf_text_smallcen(key_row == 20, 32, gf_text_find("KM_QUIT"));
     if (capturing)
         gf_text_smallcen(0, 354, gf_text_find("KM_DOIT"));
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }
