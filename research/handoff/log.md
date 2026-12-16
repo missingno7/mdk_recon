@@ -31,3 +31,7 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
 - **After an exact hit: remove the oddities one by one and compute the order again after each** (research/stackslots/plain.py). Removing a temporary moves other homes, so a plain version looks far away until its order is computed. tpath_alien_
   became plain in 8 steps.
 - Pool.terminate() in Python 3.11 on Windows can raise ValueError (concurrent send_bytes) and skip the code after it. Save results first, or catch it.
+- **Template of natural forms + computed order for every structure (`scopes.py`) solved profile_display_ in 3 seconds** (216 structures). The ordinary search needed minutes and 356,523 versions, and gave an unusable form. Order of work that paid off:
+  correct program first, ordinary search to learn which parts matter, then a natural template where every structure is judged with its best declaration order.
+- **Reducing a mechanical hit one edit at a time can fail completely although a natural version exists** (14 of 14 edits "needed"). Search natural forms together before giving up.
+- A wrong program can hold the best score for weeks (25 against 413 for the correct one). Check that a draft is the right program before searching from it.

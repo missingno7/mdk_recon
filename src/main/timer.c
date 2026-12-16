@@ -21,7 +21,7 @@ void debug_error(const char *);
 unsigned time_ms(void);
 void lockFrame(unsigned short **, int *);
 void unlockFrame(void);
-void draw_small(int, int, int, char *);
+void gf_text(int, int, int, char *);
 /* The PC timer copies 24 bytes and keeps the fractional tick at +20. */
 #pragma pack(1)
 typedef struct {
@@ -159,7 +159,7 @@ void timer_start(void)
 }
 
 /* UNRESOLVED: hardware operations not reconstructed */
-unsigned read_cycles(void)
+unsigned timer_now(void)
 {
     unsigned family = processor_flags & ~0xff00u;
     if (family >= 5 && family <= 15)
@@ -183,54 +183,49 @@ unsigned *TIMER_GetTimer(char *name)
     return &profile_cycles[0];
 }
 
-#define DRAW_COLUMN() do { \
-    pixels[7 * pitch] = color; \
-    pixels[6 * pitch] = color; \
-    pixels[5 * pitch] = color; \
-    pixels[4 * pitch] = color; \
-    pixels[3 * pitch] = color; \
-    pixels[2 * pitch] = color; \
-    pixels[pitch] = color; \
-    *pixels++ = color; \
-} while (0)
+#define DRAW_COLUMN() \
+    (*pixels++ = pixels[pitch] = pixels[2 * pitch] = pixels[3 * pitch] = \
+     pixels[4 * pitch] = pixels[5 * pitch] = pixels[6 * pitch] = pixels[7 * pitch] = color)
 
-/* UNRESOLVED: extent 581 != 585 */
 void profile_display(int enabled, int x, int y)
 {
-    int pitch, i, drawn = 0, width, end;
-    unsigned total = 0;
+    int i, color, pitch, end;
+    int drawn = 0;
     unsigned short *pixels;
-    int color;
+    unsigned total = 0;
 
     if (start_cycles && enabled) {
-        start_cycles = read_cycles() - start_cycles;
+        start_cycles = timer_now() - start_cycles;
         if (start_cycles > 0) {
             lockFrame(&pixels, &pitch);
             pitch >>= 1;
             pixels += y * pitch + x;
             for (i = 0; i < 32; i++) {
                 if (used & (1u << i)) {
+                    int value;
+
                     total += profile_cycles[i];
                     end = total * 512.0 / start_cycles;
                     if (end > 512)
                         end = 512;
-                    draw_small(i + 1, x, y + 8, profile_names[i]);
-                    width = end - drawn;
-                    x += width;
+                    color = i + 1;
+                    gf_text(color, x, y + 8, profile_names[i]);
+                    x += end - drawn;
+                    value = end - drawn;
                     color = palette_remap[i + 1];
-                    while (width-- > 0)
+                    while (value-- > 0)
                         DRAW_COLUMN();
                     if (end > drawn)
                         drawn = end;
                 }
             }
-            width = 512 - drawn;
+            i = 512 - drawn;
             color = palette_remap[0];
-            while (width-- > 0)
+            while (i-- > 0)
                 DRAW_COLUMN();
             unlockFrame();
         }
     }
-    start_cycles = read_cycles();
+    start_cycles = timer_now();
     used = 0;
 }

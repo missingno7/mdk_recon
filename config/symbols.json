@@ -10038,8 +10038,8 @@
    "va": "0043a4e4",
    "status": "matched",
    "tu": "src/main/timer.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0043a4e4 TIMER_GetTimer high | src/main/timer.c profile_counter_ full extent 168",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c TIMER_GetTimer_ full extent 168",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -10055,8 +10055,8 @@
    "va": "0043a2c0",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0043a2c0 TIMER_do_framerate high | src/main/timer.c timer_update_ full extent 248",
-   "provenance": "original",
+   "evidence": "src/main/timer.c TIMER_do_framerate_ full extent 248",
+   "provenance": "promote / src/main/timer.c",
    "aliases": [
     "timer_update"
    ],
@@ -25064,8 +25064,8 @@
    "va": "0043a468",
    "status": "matched",
    "tu": "src/main/timer.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0043a468 TIMER_wait_frame medium | src/main/timer.c finish_frame_ full extent 68",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c finish_frame_ full extent 68",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -43146,9 +43146,18 @@
    "kind": "func",
    "va": "0043a58c",
    "aliases": [],
-   "status": "confirmed",
-   "provenance": "Independent PC review round12",
-   "evidence": "Functional label. Called only by traversal_action_ at 0041d8df with the debug flag and a position, before the timer names are looked up. Lies in timer.c and draws the named timers. mac/pc_names proposes TIMER_Draw(int, int, int) with low confidence."
+   "status": "matched",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c profile_display_ full extent 585",
+   "tu": "src/main/timer.c",
+   "previous": {
+    "kind": "func",
+    "va": "0043a58c",
+    "aliases": [],
+    "status": "confirmed",
+    "provenance": "Independent PC review round12",
+    "evidence": "Functional label. Called only by traversal_action_ at 0041d8df with the debug flag and a position, before the timer names are looked up. Lies in timer.c and draws the named timers. mac/pc_names proposes TIMER_Draw(int, int, int) with low confidence."
+   }
   },
   "project_center": {
    "aliases": [],
@@ -50903,8 +50912,8 @@
    "va": "0043a3b8",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0043a3b8 TIMER_fillout_framerate medium | src/main/timer.c timer_compute_ full extent 176",
-   "provenance": "label",
+   "evidence": "src/main/timer.c timer_compute_ full extent 176",
+   "provenance": "promote / src/main/timer.c",
    "aliases": [],
    "tu": "src/main/timer.c",
    "previous": {
@@ -50935,8 +50944,8 @@
    "va": "0043a158",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0043a158 TIMER_update_framerate medium | src/main/timer.c timer_frame_ full extent 360",
-   "provenance": "label",
+   "evidence": "src/main/timer.c timer_frame_ full extent 360",
+   "provenance": "promote / src/main/timer.c",
    "aliases": [],
    "tu": "src/main/timer.c",
    "previous": {
@@ -50983,8 +50992,8 @@
    "va": "0043a4ac",
    "status": "matched",
    "tu": "src/main/timer.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0043a4ac TIMER_Init medium | src/main/timer.c timer_init_ full extent 8",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c timer_init_ full extent 8",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -51089,8 +51098,8 @@
    "va": "0043a4b4",
    "status": "matched",
    "tu": "src/main/timer.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0043a4b4 TIMER_UnInit medium | src/main/timer.c timer_start_ full extent 8",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c timer_start_ full extent 8",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -53838,8 +53847,8 @@
    "va": "0043a120",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#0043a120 zap_framerate high | src/main/timer.c timer_reset_ full extent 56",
-   "provenance": "original",
+   "evidence": "src/main/timer.c zap_framerate_ full extent 56",
+   "provenance": "promote / src/main/timer.c",
    "aliases": [
     "timer_reset"
    ],

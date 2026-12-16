@@ -795,3 +795,13 @@ functions with a known answer. Numbers, literature and files: research/search_be
 - **profile_display_: the drafts at 25 and 37 were a wrong program** (the width of a bar stored in `pitch`). A correct plain version has every instruction and the right size (research/round17/profile_display_template.txt, score 390 after
   ordering): `end` is in the wrong home and with it one register. The score of a wrong program hid this version for weeks.
 - `forms.py`: ending the worker pool could fail inside Python and took the results with it. Repaired.
+## profile_display_ STRICT: 1,226 accepted (2026-12-16)
+
+- **profile_display_** (0043a58c, 585 B). Replaces the entry above, where it was still open. Three steps: the wrong program was replaced by a plain correct template; the ordinary search reached exact bytes from it, in a mechanical form
+  (double and float casts, split chains) that was not published; that hit showed which parts matter, and a template with only natural forms (research/round17/profile_display_gen.py) was searched by `scopes.py`, which computes the
+  best declaration order of every structure. It was exact after 216 structures and 3 seconds.
+- What the compiler needs: the eight pixels of a column written as one chained assignment, `x += end - drawn` before `value`, and the number of the row kept in `color` for the text call. The chain is shared by both loops as the macro DRAW_COLUMN.
+- The plain forms failed when they were put into the mechanical hit one by one (`plain.py`: all 14 needed). They work together, not alone. So a failed reduction does not show that a mechanical form is needed.
+- Only the key of 0043a4bc in the `data_map` of src/main/timer.c in recovery.json was renamed, `read_cycles_` to the confirmed catalog name `timer_now_`, as for palette_444. The address is unchanged.
+- `pubmk.py` took a name from an old manifest although the function was identified since. It now uses the confirmed catalog name for that address. The gate is unchanged.
+- `scopes.py` printed "wrong homes" for structures whose instructions were wrong. Corrected; the search is the same.
