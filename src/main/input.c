@@ -8,6 +8,11 @@
 #include "control_data.h"
 #include "mdktime.h"
 
+struct Joystick live_joystick;
+KeyInfo keys;
+MouseStruct mouse;
+KeyInput keyinput;
+
 /* Mac spellings with the established PC linkage names. */
 #define joy_set_axlist update_joystick
 

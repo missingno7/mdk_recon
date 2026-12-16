@@ -22737,23 +22737,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00420830",
-   "status": "confirmed",
-   "tu": "src/main/muse5.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x4208b6 call 0x42100c draw_blit_m, 0x420945 call 0x420bd0 draw_number, 0x4209bf call 0x4797c0 __CHP, 0x4209ca call 0x420bd0 draw_number, 0x4209eb call 0x4797c0 __CHP. mac/pc_names high Mac +00060b5c | hud PC 1/7 Mac 1/7 | bytes PC/Mac 928/1080 | calls 9/9 | PS1 medium HUD.CPP 144-261 | FP 0.0174533, 6.28319 | called by muse_action | calls draw_number, draw_updatetimer, draw_blit_m | same spacing to draw_number, draw_updatetimer",
-   "witness": {
-    "public": "muse_action_",
-    "site": 4687826,
-    "target": 4327472
-   },
+   "status": "matched",
+   "tu": "src/main/hud.c",
+   "provenance": "promote / src/main/hud.c",
+   "evidence": "src/main/hud.c draw_hud_ full extent 928",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00420830",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/muse5.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00420830 draw_hud high | research/crosswalk/names.csv#00420830 draw_hud medium | src/main/muse5.c muse_action_ field 004787d2, addend 00000000",
+    "evidence": "PC callee edges 0x4208b6 call 0x42100c draw_blit_m, 0x420945 call 0x420bd0 draw_number, 0x4209bf call 0x4797c0 __CHP, 0x4209ca call 0x420bd0 draw_number, 0x4209eb call 0x4797c0 __CHP. mac/pc_names high Mac +00060b5c | hud PC 1/7 Mac 1/7 | bytes PC/Mac 928/1080 | calls 9/9 | PS1 medium HUD.CPP 144-261 | FP 0.0174533, 6.28319 | called by muse_action | calls draw_number, draw_updatetimer, draw_blit_m | same spacing to draw_number, draw_updatetimer",
     "witness": {
      "public": "muse_action_",
      "site": 4687826,
@@ -22765,13 +22760,28 @@
      "va": "00420830",
      "status": "hypothesis",
      "tu": "src/main/muse5.c",
-     "provenance": "promote / src/main/muse5.c",
-     "evidence": "src/main/muse5.c muse_action_ field 004787d2, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00420830 draw_hud high | research/crosswalk/names.csv#00420830 draw_hud medium | src/main/muse5.c muse_action_ field 004787d2, addend 00000000",
      "witness": {
       "public": "muse_action_",
       "site": 4687826,
       "target": 4327472
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00420830",
+      "status": "hypothesis",
+      "tu": "src/main/muse5.c",
+      "provenance": "promote / src/main/muse5.c",
+      "evidence": "src/main/muse5.c muse_action_ field 004787d2, addend 00000000",
+      "witness": {
+       "public": "muse_action_",
+       "site": 4687826,
+       "target": 4327472
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },

@@ -729,3 +729,18 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   `end.clipflags & start.clipflags` in this order, the debug flag as GAME_STATE.debug_enabled, and the two alien line blocks written out.
 - Negative result: parse_command_line_ (92 B, 2 unequal bytes, CL instead of BH for `end[1]`). About 3.4 million versions (loop shapes, scopes, types, isspace arguments) give 10 at best. nextDemo_ has the same loop
   and the original uses CL there, so the cause is not in the loop.
+## D48: the OBJECT_STRICT certificate of input.c is withdrawn (2026-12-16)
+
+Approved by the user on 2026-12-16, for src/main/input.c only.
+
+- **Why.** D32 certified input.c as a complete rebuilt object with 531 bytes of code and no data. The original object also owns 412 bytes of uninitialised data at 0057ea10 to 0057ebac: live_joystick (32),
+  keys (228), mouse (28) and keyinput (124). Our source declared them and no file defined them, so the certificate covered an incomplete object.
+- **Evidence.** With draw_hud_ exact, hud.c is complete and D39 finds exactly 412 unexplained bytes between the _BSS of hud.c and of interbsp.c. input.c lies between these two files in link order. The PS1 symbols
+  list the same four records, with the same sizes, in INPUT.CPP. Their addresses were already in the symbol database.
+- **Change.** The entry for input.c is removed from `objcert.REVIEWED` and from `certificates.OBJECT_STRICT` in recovery.json. No other certificate, scope or check changes. The comparison of functions is untouched, and the three
+  functions of input.c stay STRICT under it. OBJECT_STRICT goes from 22 to 21.
+- **Then** input.c defines the four records and draw_hud_ is published.
+- **Open.** D32 does not certify objects that depend on their own _BSS. Certifying input.c again needs an extension of the object proof, with its own decision and approval.
+- Result of D48: draw_hud_ (00420830, 928 B) is STRICT, 1,222 accepted. The _BSS of our input.c now lists live_joystick, keys, mouse, keyinput in the original order, and D39 finds no gap between hud.c and interbsp.c.
+- `test_gate.test_compiler_hash_and_framing` failed once here by chance. It changed a character of the scratch path in the first OMF record, and when the checksum of that record is 0 (1 path in 256) the reader rightly skips
+  the check, because OMF defines 0 as "not computed". The test now writes a checksum that is wrong and never 0. The reader is unchanged.

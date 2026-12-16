@@ -1,4 +1,6 @@
-# Held: draw_hud_ (00420830, 928 B, byte-exact)
+# Released 2026-12-16 (D48): draw_hud_ (00420830, 928 B)
+
+Both patches are applied in src/. The text below is the state before D48.
 
 `00420830_hud.patch` makes draw_hud_ exact. With it hud.c is complete, and the D39 order check then finds 412 unexplained bytes between
 the _BSS of hud.c (ends 0057ea10) and of interbsp.c (0057ebac).

@@ -439,8 +439,11 @@ class Proof(unittest.TestCase):
         data = (self.root/"unit.obj").read_bytes()
         with self.assertRaises(ValueError):
             omf.parse_module(data[:-1])
+        # The first record holds the random scratch path. Its checksum can be 0, which OMF defines as not computed, so use one that is
+        # wrong and never 0.
+        last = 2 + int.from_bytes(data[1:3],"little")
         with self.assertRaises(ValueError):
-            omf.parse_module(data[:4] + bytes([data[4]^1]) + data[5:])
+            omf.parse_module(data[:last] + bytes([data[last]%255+1]) + data[last+1:])
 
     def test_wrong_byte_and_mid_function(self):
         m = self.compile(IDLE)
