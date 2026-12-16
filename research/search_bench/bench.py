@@ -1,4 +1,5 @@
-"""bench.py JOBS VERSIONS SEEDS MODES OUT [VA..]: versions to the first exact one."""
+"""bench.py JOBS VERSIONS SEEDS MODES OUT [VA..]: versions to the first exact one.
+For the forms.py of commit 48fb2c4; its flags are gone. Use evolve.py for new comparisons."""
 import json,re,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 par,cap,seeds,modes,out=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4].split(','),sys.argv[5]; only=sys.argv[6:]

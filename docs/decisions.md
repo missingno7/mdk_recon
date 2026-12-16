@@ -758,3 +758,21 @@ Approved by the user on 2026-12-16, for src/main/input.c only.
 - Correction: the first `scopes.py`, `neutral.py` and `extra.py` let the model move names that are not declarations at the top. They are repaired and compile what they predict. The numbers above for draw_effect_, tpath_alien_ and
   DAMP_ControlSnowBoard_ come from the repaired tools. Those for write_palette_ and calc_camera_ come from `order.py`, which was not affected. profile_display_ is 5 by `order.py`; the 4 above came from the faulty version.
 - tpath_alien_ rewritten as plain source from the PS1 locals (research/round16/): every instruction right, one pair of homes exchanged (12). It replaces the old draft as the starting point.
+## Round 17: audit of the search tools (2026-12-16)
+
+The owner asked whether the tools do what they should, because an evolutionary search still finds things when parts of it are broken. Every part was tested alone, bugs were planted to test the tests, and settings were compared on
+functions with a known answer. Numbers, literature and files: research/search_bench/literature.md.
+
+- **Bugs found.** (1) `decode` hid registers, so "only stack homes differ" was also true with wrong registers. (2) `expand` tried 600 random children of a state and called it finished; tpath_alien_ has 2,356. (3) The unset check took
+  `*p = x` for a write to p. (4) One local for two variables lowered the score of a wrong program. (5) A structure change scrambled a third of the learned declaration order. (6) `x * y * z` was read as a pointer type y. (7) `]]` in C ended a
+  template choice. (8) best_bodies.py missed better drafts. Merging and inverse edits were repaired by rayman_recon (727d79b, b66fc45) and are ported: 86 % of single wrong steps can be taken back, 73 % before (514 steps, 47 functions).
+- **Template search rebuilt** (`tools/forms.py`): ask and tell, a sort key per name, a fitness that aligns instructions without homes and counts causes. 4x4 cells with neighbours is the default. The old options are replaced by `--set` and `--fit`.
+- **Not done on purpose:** dead stores as edits (rayman_recon `bsearch_dead.py`). They are statements without effect that steer the compiler; D25a and D41 forbid them.
+- The scorer is diagnostic. The gate, the verifier, the inventory and all boundaries are unchanged. 300 accepted functions score the same as with the committed scorer.
+- **Markers in templates.** `<<` inside a line was taken as text, so those versions never compiled. The round 16 template of write_palette_ had it for every structure with variables in an inner scope. The engine now refuses it. Repeated with the
+  inner scopes working: 563,940 versions, all instructions right after 840, the same one temporary in the wrong home. The conclusion of round 16 stands, now tested.
+- **Lost drafts.** `best_bodies.py --deep` reads every stored version and checks that the chosen file compiles as it stands. STREAM_init_ is back at 22 (it was searched from 752), tpath_alien_ at 6, profile_display_ at 25.
+- **False improvements of this round, not followed:** parse_command_line_ 10 -> 5 (unset pointer), profile_display_ 71 -> 19 (one local for two variables), STREAM_init_ 752 -> 312 (bad start).
+- **Nearest open functions:** one local or temporary in the wrong home: camera_check_walls_ 6, tpath_alien_ 6, draw_effect_ 7, write_palette_. One register pair: STREAM_init_ 22. gf_text_bigleft_zoom_: 311,820 versions of a plain template stop at 634, so a
+  structure is missing (research/round17/).
+- No new STRICT. 1,223 accepted.

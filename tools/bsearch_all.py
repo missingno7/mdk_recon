@@ -27,6 +27,7 @@ def main():
     ap.add_argument('--jobs', type=int, default=8)
     ap.add_argument('--slice', type=float, default=5)
     ap.add_argument('--out', type=Path, default=Path('build/bsearch/all'))
+    ap.add_argument('--no-drafts', action='store_true', help='only the starting points of WORK.json, not candidates/*/ready')
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     work = json.loads(Path(a.work).read_text())
@@ -45,7 +46,7 @@ def main():
         accepted.clear()
         accepted.update(f['va'] for t in json.loads(Path('recovery.json').read_text())['tus'].values()
                         for f in t['functions'].values())
-        for p in Path('candidates').glob('*/ready/*.c'):
+        for p in () if a.no_drafts else Path('candidates').glob('*/ready/*.c'):
             va = p.stem[:8]
             if va not in base:
                 continue

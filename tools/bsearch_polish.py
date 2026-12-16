@@ -73,11 +73,11 @@ def main():
                           key=lambda b: states[b][0]+(20+states[b][1] if states[b][1] else 0)+rng.random())
             if not todo:
                 break
-            for f in as_completed([pool.submit(B.expand, (b, 400, rng.random(), False)) for b in todo[:a.beam]]):
-                parent, res, n = f.result()
+            for f in as_completed([pool.submit(B.expand, (b, 400, rng.random(), False, 0)) for b in todo[:a.beam]]):
+                parent, res, n, _ = f.result()
                 expanded.add(parent)
                 total += n
-                for body, label, key, size, score, nb, d, _ in res:
+                for body, label, key, size, score, nb, d, *_ in res:
                     if body in states or score > 60:
                         continue
                     if score:

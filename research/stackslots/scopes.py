@@ -3,7 +3,7 @@
   python research/stackslots/scopes.py TU func_=VA FILE.c TEMPLATE.txt --out DIR [--minutes 8] [--jobs 16] [--seconds 3]
 
 The plain score of a structure depends mostly on the luck of its declaration order. Here every sampled structure is compiled, traced once and gets its best order from order.py, so two
-structures are compared by what they can reach. The best order is compiled too: if its score does not fit the prediction, the prediction failed. Score: homes that stay wrong; 1000 and more: the instructions are not right. TEMPLATE as for tools/forms.py."""
+structures are compared by what they can reach. The best order is compiled too: if its score does not fit the prediction, the prediction failed. Score: homes that stay wrong; 1000 and more: the instructions are not right, plus their cost without homes. TEMPLATE as for tools/forms.py."""
 import argparse, json, os, random, shutil, sys, time
 from multiprocessing import Pool
 from pathlib import Path
@@ -13,20 +13,18 @@ def start(spec, template, out, seconds):
     global S, OUT, SEC
     import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x4000)
     import bsearch as B, forms as F
-    S, OUT, SEC = spec, Path(out), seconds; B.start(spec); F.SEQ = F.number(F.parse(Path(template).read_text('latin1').replace('\r\n', '\n').strip()+'\n')[0], [0])
+    S, OUT, SEC = spec, Path(out), seconds; F.start(spec, 'plain'); global T; T = F.Template(Path(template).read_text('latin1'))
 
 def job(item):
     import bsearch as B, forms as F, order as O, numpy as np
-    seed, keep = item; rng = random.Random(seed); pick = {}; F.KEEP = 1
-    body = F.declarations(F.render(F.SEQ, rng, pick, keep), rng, pick, keep).rstrip('\n')
+    seed, g = item; g = dict(g); body, used, _ = T.express(g, random.Random(seed)); choice = {k: g[k] for k in T.size if k in used}
     u = B.UNIT; got = []; sc = u.score; u.score = lambda g, n=(): (got.append(bytes(g)), sc(g, n))[1]
     try: v = B.compile_batch([body]).get(0)
     finally: u.score = sc
-    choice = {k: x for k, x in pick.items() if isinstance(x, int)}
     if not v: return 9999, 0, choice, body, {}
     if not v[2]: return 0, 0, choice, body, {}
     moved = F.displaced(u.want, got[-1])
-    if moved is None: return 1000+v[2], 0, choice, body, {}
+    if moved is None: return 1000+F.grade(u.want, got[-1])[0], 0, choice, body, {}
     try: best, ok, real, new, M = O.reach(S, OUT/f't{os.getpid()}', body, SEC, seed)
     except (Exception, SystemExit) as e: return 998, 0, choice, body, {'error': str(e)[-200:]}
     return best+(0 if ok else 500), real, choice, new, {k: (-x, -y) for k, (x, y) in M.wrong(M.best).items()}
@@ -37,13 +35,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True); ap.add_argument('--minutes', type=float, default=8); ap.add_argument('--jobs', type=int, default=16); ap.add_argument('--seconds', type=float, default=3); ap.add_argument('--seed', type=int, default=1)
     a = ap.parse_args(); name, va = a.target.rsplit('=', 1); spec = (a.tu, a.file, name, int(va, 16)); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     start(spec, a.template, a.out, a.seconds); import bsearch as B, forms as F
-    sizes = {}
-    def walk(seq):
-        for x in seq:
-            if not isinstance(x, str):
-                if x[1] == '=': sizes.setdefault(x[0], len(x[2]))
-                for s in x[2]: walk(s)
-    walk(F.SEQ); rng = random.Random(a.seed); done, seen, pending, t0, seed = [], set(), [], time.time(), a.seed*100000
+    sizes = T.size; rng = random.Random(a.seed); done, seen, pending, t0, seed = [], set(), [], time.time(), a.seed*100000
     with Pool(a.jobs, start, (spec, a.template, a.out, a.seconds)) as pool:
         while time.time()-t0 < a.minutes*60 and not any(r[1] == 0 and r[0] < 500 for r in done[:40]):
             tries = 0

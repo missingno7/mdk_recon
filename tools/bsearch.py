@@ -8,6 +8,7 @@ directives, so __LINE__ and the preceding context are unchanged.
 """
 import argparse
 import bisect
+import collections
 import difflib
 import hashlib
 import json
@@ -30,17 +31,19 @@ import cc
 import compare
 import gate
 import omf
+import parked
 import pe
 import permute
 import symbols
 import bsearch_ops
+import bsearch_undo
 from common import INFRA, SRC, load_json
 from permute_build import Compiler
 from permute_edits import bounds, catalogue, clean
 
 BATCH = 120
 WIDTH = re.compile(r'[a-z]+ ptr')                                     # float and double constants differ only here
-SLOT = re.compile(r'R - 0x[0-9a-f]+')                                 # a moved stack home is one cheap difference
+HOME = re.compile(r'\bebp - (?:0x[0-9a-f]+|\d+)')                      # a moved stack home is one cheap difference
 
 
 def header_start(src, name, brace):
@@ -50,16 +53,33 @@ def header_start(src, name, brace):
     return i+re.match(r'\s*', text[i:]).end()
 
 
+MERGED = 4                                                             # price of one home of ours that stands for two of the original
+
+
+def shared(pairs):
+    """How often one home of ours stands for a further home of the original: one variable doing the work of two. The bytes get closer and the program is wrong."""
+    of = collections.defaultdict(set)
+    for p, q in pairs:
+        if p and q:
+            of[q].add(p)
+    return sum(len(v)-1 for v in of.values())
+
+
 @lru_cache(maxsize=4096)
 def decode(data):
-    """Instructions with branch distances dropped, so a size change elsewhere does not count twice."""
-    out, offs, o = [], [], 0
-    for raw, m, op in permute.instructions(data):
+    """([(bytes, mnemonic, operands without registers and homes, homes, operands with registers but without homes)], offsets).
+
+    Branch distances are dropped, so a size change elsewhere does not count twice. Until 2026-12-16 the registers were only in the bytes, and [esi - 3] passed for a stack home."""
+    out, offs, o, md = [], [], 0, capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.skipdata = True
+    for a, n, m, op in md.disasm_lite(data, 0):
+        raw = data[a:a+n]
         offs.append(o)
-        o += len(raw)
+        o += n
         if m[0] == 'j' or m == 'call' and raw[:1] == b'\xe8' or m.startswith('loop'):
             raw, op = m, ''
-        out.append((raw, m, SLOT.sub('slot', op), ''.join(SLOT.findall(op))))
+        real = HOME.sub('slot', op)
+        out.append((raw, m, parked.REG.sub('R', real), ''.join(HOME.findall(op)), real))
     return out, offs+[o]
 
 
@@ -145,25 +165,28 @@ class Unit:
         while hi < min(len(a), len(b))-lo and a[-1-hi] == b[-1-hi]:
             hi += 1
         mask = (1 << lo)-1 | ((1 << hi)-1) << len(a)-hi
-        d, homes = 0, set()
+        d, homes, pairs = 0, set(), {(p[3], q[3]) for p, q in [*zip(a[:lo], b[:lo]), *zip(a[len(a)-hi:], b[len(b)-hi:])] if p[3]}
         bad = wrong(0, 0, lo)
         bad += [k+len(a)-hi for k in wrong(len(a)-hi, len(b)-hi, hi)]
         for op, l, r, u, v in difflib.SequenceMatcher(None, a[lo:len(a)-hi], b[lo:len(b)-hi], autojunk=False).get_opcodes():
             if op == 'equal':
                 mask |= (1 << r-l)-1 << lo+l
                 bad += [k+lo+l for k in wrong(lo+l, lo+u, r-l)]
+                pairs |= {(p[3], p[3]) for p in a[lo+l:lo+r] if p[3]}
                 continue
             d += abs((r-l)-(v-u))*6
             for p, q in zip(a[lo+l:lo+r], b[lo+u:lo+v]):
                 if p[1:3] == q[1:3] and p[3] != q[3]:                  # count a moved home once, not once per use
                     homes.add((p[3], q[3]))
+                    pairs.add((p[3], q[3]))
+                    d += p[4] != q[4]                                  # another register as well
                 else:
                     d += 1 if p[1:3] == q[1:3] else 6 if p[1] != q[1] else 3 if WIDTH.findall(p[2]) == WIDTH.findall(q[2]) else 8
-        d += len(homes)
+        d += len(homes)+MERGED*shared(pairs)
         for k in bad:
             mask &= ~(1 << k)
         d += 2*len(bad)
-        kin = not bad and len(a) == len(b) and all(p == q or p[1:3] == q[1:3] and p[3] != q[3] for p, q in zip(a, b))
+        kin = not bad and len(a) == len(b) and all(p == q or (p[1], p[4]) == (q[1], q[4]) and p[3] != q[3] for p, q in zip(a, b))
         return d*4+min(n, 4*d+40)+2*abs(len(got)-self.size), n, d, mask, kin
 
 
@@ -220,7 +243,7 @@ def unset(body, known=None):
     text = re.sub(r'(?s)/\*.*?\*/|"(?:\\.|[^"\\])*"', ' ', body)
     out = set()
     for m in DECLARATION.finditer(text):
-        for part in m[1].split(','):
+        for k, part in enumerate(m[1].split(',')):
             n = re.fullmatch(r'[\s*]*([A-Za-z_]\w*)\s*', part)      # no array, no initialiser
             if not n:
                 continue
@@ -228,7 +251,8 @@ def unset(body, known=None):
             if not use:
                 continue
             before, after = text[:use.start()].rstrip(), text[use.end():].lstrip()
-            if re.match(r'=(?!=)|\.|\[', after) or before.endswith('sizeof(') or re.search(r'(?<!&)&$', before):
+            through = before.endswith('*') or ('*' in part or not k and '*' in m[0][:m.start(1)-m.start()]) and after[:1] == '['        # *p = x and p[i] = x read p; until 2026-12-16 they passed as writes
+            if re.match(r'=(?!=)|\.|\[', after) and not through or before.endswith('sizeof(') or re.search(r'(?<!&)&$', before):
                 continue
             if re.search(r'\bfor\s*\([^;{}]*;[^;{}]*;[^;{}]*$', before):      # for (...; p = next)
                 continue
@@ -405,26 +429,102 @@ def children(body):
             out.setdefault(u.body(e.apply(text)), e.label)
         except ValueError:
             pass
-    for label, b in bsearch_ops.edits(text, u.name, body):
-        out.setdefault(b, label)
+    for edits in (bsearch_ops.edits(text, u.name, body), bsearch_undo.edits(body)):
+        try:                                                           # one set that fails must not silence the other
+            for label, b in edits:
+                out.setdefault(b, label)
+        except (ValueError, IndexError, AttributeError, TypeError):
+            if os.environ.get('BSEARCH_DEBUG'):
+                raise
     out.pop(body, None)
     if FORBID:
         out = {b: l for b, l in out.items() if not re.search(FORBID, l)}
     return out
 
 
-def merge(root, a, b):
-    """Both sets of line changes relative to root. Where they overlap, a wins."""
-    x, y, z = (t.split('\n') for t in (root, a, b))
-    ops = lambda p: [o for o in difflib.SequenceMatcher(None, x, p, autojunk=False).get_opcodes() if o[0] != 'equal']
-    ha = [(l, r, y[u:v]) for _, l, r, u, v in ops(y)]
-    hb = [(l, r, z[u:v]) for _, l, r, u, v in ops(z)]
-    hb = [h for h in hb if not any(h[0] <= r and l <= h[1] for l, r, _ in ha)]
+LOCAL = re.compile(r'^\s*(?!return\b|goto\b)(?:\{\s*)?[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*[\s*]+([A-Za-z_]\w*)\s*(?:=[^;]*)?;')
+
+
+TOKEN = re.compile(r'\w+|\s+|[^\w\s]')
+
+
+def tokens(x, y, z):
+    """merge() for the tokens of a few lines; a wins."""
+    ha, hb = ([(l, r, p[u:v]) for o, l, r, u, v in difflib.SequenceMatcher(None, x, p, autojunk=False).get_opcodes() if o != 'equal'] for p in (y, z))
+    hb = [h for h in hb if not any(g[0] <= h[1] and h[0] <= g[1] for g in ha)]
     out, last = [], 0
     for l, r, new in sorted(ha+hb, key=lambda h: h[:2]):
         out += x[last:l]+new
         last = r
-    return '\n'.join(out+x[last:])
+    return ''.join(out+x[last:])
+
+
+def merge(root, a, b):
+    """Both sets of line changes relative to root. Where they overlap, a wins."""
+    x, y, z = (t.split('\n') for t in (root, a, b))
+    known = set(x)
+    old = {m[1] for s in x if (m := LOCAL.match(s))}
+
+    def added(p):
+        return {m[1]: s for s in p if s not in known and (m := LOCAL.match(s)) and m[1] not in old}
+    # Two edits that each add a local call it by the same name. Unless it is the same local (some line besides the declaration is the same
+    # in both), b's gets another name: without this every merge of two caches, captures or snapshots was wrong.
+    na, nb = added(y), added(z)
+    words = set(re.findall(r'\w+', a+b)) if na.keys() & nb.keys() else ()
+    for n in na.keys() & nb.keys():
+        word = re.compile(r'(?<![\w.])(?<!->)'+n+r'\b')
+        lines = [{s.strip() for s in p if s not in known and word.search(s) and s.strip() != d[n].strip()} for p, d in ((y, na), (z, nb))]
+        if lines[0] & lines[1] or na[n] == nb[n] and '=' in na[n]:
+            continue
+        other = next(f'{n}{k}' for k in range(2, 99) if f'{n}{k}' not in words)
+        z = [word.sub(other, s) for s in z]
+        words = words | {other}
+
+    def ops(p):
+        return [o for o in difflib.SequenceMatcher(None, x, p, autojunk=False).get_opcodes() if o[0] != 'equal']
+    ha = [(l, r, y[u:v]) for _, l, r, u, v in ops(y)]
+    hb = [(l, r, z[u:v]) for _, l, r, u, v in ops(z)]
+
+    def clash(g, h):
+        if g[0] == g[1] == h[0] == h[1]:                                 # two insertions at one place: both, if they are declarations
+            return not all(LOCAL.match(s) for s in g[2]+h[2])
+        if g[0] == g[1] or h[0] == h[1]:
+            return g[0] < h[1] and h[0] < g[1]
+        return max(g[0], h[0]) < min(g[1], h[1])                         # neighbouring lines are independent
+    used = {s for h in ha for s in h[2]}
+    hb = [(l, r, [s for s in new if s not in used] if l == r and all(map(LOCAL.match, new)) else new) for l, r, new in hb]
+    keep = []
+    for h in hb:
+        hit = [k for k, g in enumerate(ha) if clash(g, h)]
+        if not hit:
+            keep.append(h)
+        elif len(hit) == 1 and sum(clash(ha[hit[0]], q) for q in hb) == 1:   # both changed the same lines: try their tokens
+            g = ha[hit[0]]
+            lo, hi = min(g[0], h[0]), max(g[1], h[1])
+            if any(q is not g and q[0] < hi and lo < q[1] for q in ha) or any(q is not h and q[0] < hi and lo < q[1] for q in hb):
+                continue
+            side = [TOKEN.findall('\n'.join(x[lo:q[0]]+q[2]+x[q[1]:hi])) for q in (g, h)]
+            both = tokens(TOKEN.findall('\n'.join(x[lo:hi])), *side)
+            if all(both.count(o)-both.count(c) == ''.join(side[0]).count(o)-''.join(side[0]).count(c) for o, c in ('()', '[]', '{}')):
+                ha[hit[0]] = lo, hi, both.split('\n')
+    hb = keep
+    out, last = [], 0
+    for l, r, new in sorted(ha+hb, key=lambda h: h[:2]):
+        out += x[last:l]+new
+        last = r
+    new = '\n'.join(out+x[last:])
+    for n, d in added(z).items():                                        # a local of b whose declaration lost against a
+        if n not in na and d not in new and re.search(r'(?<![\w.])(?<!->)'+n+r'\b', new):
+            return a
+    # A statement move is two changes; when only one of them survives, a statement is there twice or not at all.
+    n, p, q, r = effects(new), effects(a), effects('\n'.join(z)), effects(root)
+    return new if all(n[k] in (p[k], q[k], p[k]+q[k]-r[k]) for k in {*n, *p, *q}) else a
+
+
+@lru_cache(4096)
+def effects(body):
+    """How often each function is called and each name assigned."""
+    return collections.Counter(re.findall(r'\b([A-Za-z_]\w*)\s*(\(|[-+*/|&^]?=(?!=)|<<=|>>=|\+\+|--)', body))
 
 
 def cross(job):
@@ -453,13 +553,34 @@ def lexicase(pool, count, width, rng):
     return out
 
 
+DEAD = collections.Counter()                                            # edit -> failures in this process, or a large negative number
+
+
+def edit_key(old, body, label):
+    """The same edit in another state: its label, the lines it makes and the lines around the last of them, invented names as @. Without the
+    neighbours two failures at one place blocked the edit at every other place (found by rayman_recon). None if it only moves or removes lines."""
+    lines, words = old
+    text = body.split('\n')
+    new = [i for i, s in enumerate(text) if s not in lines]
+    if not new:
+        return None
+    return (label, *(re.sub(r'[A-Za-z_]\w*', lambda m: m[0] if m[0] in words else '@', text[i]) for i in new), *text[max(0, new[-1]-1):new[-1]+2:2])
+
+
 def expand(job):
-    body, limit, seed, homes = job
+    """One turn: the next `limit` children, whether more are left included in the answer. The order belongs to the body, so a later turn goes on
+    where the last one stopped. Until 2026-12-16 a state counted as finished after one random sample; large functions have four times as many children."""
+    body, limit, seed, homes, turn = job
     rng = random.Random(seed)
     kids = list(children(body).items())
+    more = len(kids) > limit*(turn+1)
     if len(kids) > limit:
-        kids = rng.sample(kids, limit)
-    if homes:
+        random.Random(body).shuffle(kids)
+        kids = kids[limit*turn:limit*(turn+1)]
+    old = set(body.split('\n')), set(re.findall(r'\w+', body))
+    keys = {b: edit_key(old, b, l) for b, l in kids}                   # the same edits fail in every state
+    kids = [k for k in kids if DEAD[keys[k[0]]] < 2]
+    if homes and not turn:
         known = {b for b, _ in kids}
         kids += [(b, 'declaration shuffle') for b in set(bsearch_ops.shuffles(body, limit, rng)) if b not in known]
     res = []
@@ -467,7 +588,10 @@ def expand(job):
         part = kids[i:i+BATCH]
         r = compile_batch([b for b, _ in part])
         res += [(part[j][0], part[j][1], *v) for j, v in r.items()]
-    return body, res, len(kids)
+        for j, (b, _) in enumerate(part):
+            if keys.get(b) is not None:
+                DEAD[keys[b]] += 1 if j not in r else -10**6
+    return body, res, len(kids), more
 
 
 def baseline(body):
@@ -578,6 +702,7 @@ def main():
     width = base[5].bit_length() or 1
     perkey = {base[0]: 1}
     expanded, total, hits, bound, best = set(), 0, [], [], base[2]
+    turns = collections.Counter()
     print(f'{name} size {u.size} baseline size {base[1]} score {base[2]} bytes {base[3]} dist {base[4]}', flush=True)
 
     kin, layouts = ({root}, {base[0]}) if base[6] else (set(), set())                                        # states where only stack homes are wrong, and their objects
@@ -634,20 +759,21 @@ def main():
             fresh = [b for b in kin if b in states and b not in expanded] if a.walk else []
             if len(fresh) > 5:                                         # the score says nothing between these: walk widely
                 pick = rng.sample(sorted(fresh), min(len(fresh), a.beam//2))+[p[0] for p in todo[:a.beam//8]]
-                futs = [pool.submit(expand, (b, a.limit//2, rng.random(), True)) for b in dict.fromkeys(pick)]
+                futs = [pool.submit(expand, (b, a.limit//2, rng.random(), True, turns[b])) for b in dict.fromkeys(pick)]
                 for _ in range(a.beam//4):                             # and add up edits that are harmless alone
                     x = rng.choice(fresh)
                     futs.append(pool.submit(cross, [(root, x, y) for y in rng.sample(sorted(kin & states.keys()), min(len(kin & states.keys()), BATCH))]))
                 rng.shuffle(futs)
             elif todo:
-                pick = [p[0] for p in todo[:a.beam//3]]
+                new = [p for p in todo if not turns[p[0]]] or todo
+                pick = [p[0] for p in new[:a.beam//3]]+[p[0] for p in todo if turns[p[0]]][:a.beam//6]     # good states with children left
                 pick += lexicase(todo, a.beam//2, width, rng)
                 pick += [p[0] for p in rng.sample(todo, min(len(todo), a.beam//6))]
                 pick = list(dict.fromkeys(pick))
                 rng.shuffle(pick)                                          # a cut generation is then a fair sample
                 # every instruction lines up and only registers or stack homes differ
                 homes = lambda b: states[b][2] == width-masks[b].bit_count()
-                futs = [pool.submit(expand, (b, a.limit, rng.random(), homes(b))) for b in pick]
+                futs = [pool.submit(expand, (b, a.limit, rng.random(), homes(b), turns[b])) for b in pick]
             elif len(states) < 3:
                 break
             if len(ranked) > 20 and len(fresh) <= 5:                   # merge complementary states
@@ -667,9 +793,11 @@ def main():
                     for x in futs:
                         x.cancel()
                 r = f.result()
-                if len(r) == 3:
-                    parent, res, n = r
-                    expanded.add(parent)
+                if len(r) == 4:
+                    parent, res, n, more = r
+                    turns[parent] += 1
+                    if not more:
+                        expanded.add(parent)
                     total += n
                     for body, label, *v in res:
                         admit(body, parent, label, *v)

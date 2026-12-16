@@ -415,8 +415,8 @@ def edits(text, name, body):
     masked = strip_comments(t)
     fresh = next(v for v in ('value', 'temp', 'current', 'saved', *(f'value{i}' for i in range(2, 99)))
                  if v not in decls and not re.search(r'\b'+v+r'\b', masked))
-    types = re.findall(r'\b([A-Za-z_]\w*)\s*\*\s*\w+\s*[;,=)\[]', strip_comments(text[max(0, text.find(body)-400):text.find(body)])+masked)
-    values = ('int', 'float', *(p+' *' for p in [p for p in dict.fromkeys(types) if p not in ('return', 'sizeof', 'void', 'int', 'float')
+    types = re.findall(r'(?:^|[;{}(,]|\bconst\b|\bstruct\b)\s*([A-Za-z_]\w*)\s*\*\s*\w+\s*[;,=)\[]', strip_comments(text[max(0, text.find(body)-400):text.find(body)])+masked, re.M)
+    values = ('int', 'float', *(p+' *' for p in [p for p in dict.fromkeys(types) if p not in decls and p not in ('return', 'sizeof', 'void', 'int', 'float')
                                                  and not re.fullmatch(r'[A-Z0-9_]+', p)][:3]))
     names = list(decls)
     for i, v in enumerate(names):                                     # one variable for two roles

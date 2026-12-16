@@ -1,0 +1,140 @@
+{
+[[A=~~~~]][[K=~~]][[P=~~~~]][[Z=~~]][[Y=~~]][[Q=~~]]
+<<
+    int x, pitch;
+    unsigned short *screen;
+[[K?        int k;
+~~]][[Z?        int h, w, row, dx, dy, u, v;
+[[A?        int above, below;
+~~        int above;
+~~]]        Glyph *g;
+        unsigned char *src;
+        unsigned short *line;
+~~]][[Y?        unsigned char *pix;
+        unsigned short *dest;
+~~]][[N=        int offset;
+~~]][[Q?[[P?        unsigned char pixel;
+~~~~        int pixel;
+]]~~]]>>
+    if (!fonts_ready)
+        gf_font_init();
+    if (zoom <= 0.05)
+        return;
+    if (zoom == 1.0) {
+        gf_text_bigleft(highlight, left, y, text);
+        return;
+    }
+[[X=    x = left;
+    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+~~    lockFrame(&screen, &pitch);
+    x = left;
+    pitch >>= 1;
+~~    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+    x = left;
+]]    while (*text) {
+[[N?~~
+<<
+        int offset;
+>>
+]][[K?        k = (unsigned char)*text++;
+        offset = [[*(int *)(fontbig + k * 4)~~((int *)fontbig)[k]]];
+~~        offset = [[*(int *)(fontbig + (unsigned char)*text++ * 4)~~((int *)fontbig)[(unsigned char)*text++]]];
+]]        if (!offset)
+            x += 6 * zoom;
+        else {
+[[Z?~~
+<<
+        int h, w, row, dx, dy, u, v;
+[[A?        int above, below;
+~~        int above;
+~~]]        Glyph *g;
+        unsigned char *src;
+        unsigned short *line;
+>>
+]]            g = (Glyph *)(fontbig + offset);
+[[A?            above = g->above;
+            below = g->below;
+~~            above = g->above;
+~~]][[O=            h = [[A?above + below~~above + g->below~~g->above + g->below]] + 1;
+            row = y - [[R=g->above~~[[A?above~~above~~g->above]]]] * zoom;
+            w = g->width;
+~~            h = [[A?above + below~~above + g->below~~g->above + g->below]] + 1;
+            w = g->width;
+            row = y - [[R?g->above~~[[A?above~~above~~g->above]]]] * zoom;
+~~            w = g->width;
+            h = [[A?above + below~~above + g->below~~g->above + g->below]] + 1;
+            row = y - [[R?g->above~~[[A?above~~above~~g->above]]]] * zoom;
+~~            row = y - [[R?g->above~~[[A?above~~above~~g->above]]]] * zoom;
+            h = [[A?above + below~~above + g->below~~g->above + g->below]] + 1;
+            w = g->width;
+~~            row = y - [[R?g->above~~[[A?above~~above~~g->above]]]] * zoom;
+            w = g->width;
+            h = [[A?above + below~~above + g->below~~g->above + g->below]] + 1;
+]][[            dx = dy = 65536.0f / zoom;
+~~            dy = 65536.0f / zoom;
+            dx = dy;
+~~            dx = dy = 65536 / zoom;
+~~            dy = dx = 65536.0f / zoom;
+]][[V=            v = ([[A?above~~above~~g->above]] << 16) - (y - row) * dy;
+~~~~            v = [[A?above~~above~~g->above]] << 16;
+            v -= (y - row) * dy;
+]][[L=            line = screen + row * pitch + x;
+~~            line = screen + row * pitch;
+            line += x;
+~~            row *= pitch;
+            line = screen + row + x;
+]]            src = g->pixels;
+[[V?~~            v = ([[A?above~~above~~g->above]] << 16) - (y - row) * dy;
+~~]][[H=~~            h <<= 16;
+]][[W=            while (v < [[H?(h << 16)~~h]]) {
+~~            for (; v < [[H?(h << 16)~~h]]; v += dy) {
+]][[Y?~~
+<<
+        unsigned char *pix;
+        unsigned short *dest;
+>>
+]]                dest = line;
+[[                if (v > 0)
+                    pix = src + (v >> 16) * g->width;
+                else
+                    pix = src;
+~~                pix = v > 0 ? src + (v >> 16) * g->width : src;
+~~                pix = src;
+                if (v > 0)
+                    pix += (v >> 16) * g->width;
+~~                if (v <= 0)
+                    pix = src;
+                else
+                    pix = src + (v >> 16) * g->width;
+~~                pix = v > 0 ? &src[(v >> 16) * g->width] : src;
+]]                for (u = 0; u < (w << 16); u += dx) {
+[[Q?~~
+<<
+[[P?        unsigned char pixel;
+~~~~        int pixel;
+]]>>
+]][[P?                    pixel = pix[u >> 16];
+                    if (pixel)
+                        *dest = palette_remap[pixel];
+~~                    if (pix[u >> 16])
+                        *dest = palette_remap[pix[u >> 16]];
+~~                    pixel = pix[u >> 16];
+                    if (pixel)
+                        *dest = palette_remap[pixel];
+]]                    dest++;
+                }
+[[W?[[                line += pitch;
+                v += dy;
+~~                v += dy;
+                line += pitch;
+]]~~                line += pitch;
+]]            }
+            x += w * zoom;
+        }
+    }
+    unlockFrame();
+    if (highlight)
+        gf_text_highlight(left, y - 26 * zoom, x, y + 5 * zoom);
+}

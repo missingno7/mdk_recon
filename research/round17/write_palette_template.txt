@@ -1,0 +1,356 @@
+{
+<<
+    RGBQUAD *entry[[R= = palette_rgb + start~~]];
+    unsigned short *remap[[R? = palette_remap + start~~]];
+    PALETTEENTRY entries[256];
+[[I=    int i;
+~~]][[L=    int level;
+~~~~~~    int level = brightness << 4;
+]][[C=    int component;
+~~~~]][[B=    byte channel;
+~~]]>>
+[[R?~~
+[[    entry = palette_rgb + start;
+    remap = palette_remap + start;
+~~    remap = palette_remap + start;
+    entry = palette_rgb + start;
+]]]]
+    if ([[S=brightness == 0~~brightness~~!brightness]]) {
+[[S?[[I?~~
+<<
+        int i;
+>>
+]]        for (i = 0; i < count; i++[[z1=~~, entry++~~, remap++~~, entry++, remap++]]) {
+            *remap[[z1?++~~++~~~~]] = pack_color(source[0], source[1], source[2]);
+[[z2=            entries[i].peRed = entry->rgbRed = *source++;
+            entries[i].peGreen = entry->rgbGreen = *source++;
+            entries[i].peBlue = entry->rgbBlue = *source++;
+~~            entry->rgbRed = entries[i].peRed = *source++;
+            entry->rgbGreen = entries[i].peGreen = *source++;
+            entry->rgbBlue = entries[i].peBlue = *source++;
+~~            entry->rgbRed = *source;
+            entries[i].peRed = *source++;
+            entry->rgbGreen = *source;
+            entries[i].peGreen = *source++;
+            entry->rgbBlue = *source;
+            entries[i].peBlue = *source++;
+]][[z1?            entry++;
+~~~~            entry++;
+~~]]        }
+~~
+<<
+[[I?~~        int i;
+]][[C?~~        int component;
+~~]][[B?~~        byte channel;
+]][[L?~~        int level = brightness << 4;
+~~        int level;
+~~]]>>
+[[L?        level = brightness << 4;
+~~~~        level = brightness << 4;
+~~]]        for (i = 0; i < count; i++[[n1=~~, entry++~~, remap++~~, entry++, remap++]]) {
+[[C?~~~~
+<<
+            int component;
+>>
+]][[f=            component = (entry->rgbRed = *source++) + level;
+~~            entry->rgbRed = *source;
+            component = *source++ + level;
+~~            entry->rgbRed = *source++;
+            component = entry->rgbRed + level;
+~~            component = entry->rgbRed = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbRed = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbRed = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbRed = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbRed = *source++;
+            component = channel + level;
+]][[g=            if (component > 255) component = 255;
+            entries[i].peRed = component;
+~~            entries[i].peRed = component > 255 ? 255 : component;
+~~            entries[i].peRed = min(component, 255);
+]][[f?            component = (entry->rgbGreen = *source++) + level;
+~~            entry->rgbGreen = *source;
+            component = *source++ + level;
+~~            entry->rgbGreen = *source++;
+            component = entry->rgbGreen + level;
+~~            component = entry->rgbGreen = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbGreen = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbGreen = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbGreen = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbGreen = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peGreen = component;
+~~            entries[i].peGreen = component > 255 ? 255 : component;
+~~            entries[i].peGreen = min(component, 255);
+]][[f?            component = (entry->rgbBlue = *source++) + level;
+~~            entry->rgbBlue = *source;
+            component = *source++ + level;
+~~            entry->rgbBlue = *source++;
+            component = entry->rgbBlue + level;
+~~            component = entry->rgbBlue = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbBlue = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbBlue = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbBlue = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbBlue = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peBlue = component;
+~~            entries[i].peBlue = component > 255 ? 255 : component;
+~~            entries[i].peBlue = min(component, 255);
+]][[n2=[[n1?            entry++;
+~~~~            entry++;
+~~]]~~]]            *remap[[n1?++~~++~~~~]] = pack_color(entries[i].peRed, entries[i].peGreen, entries[i].peBlue);
+[[n2?~~[[n1?            entry++;
+~~~~            entry++;
+~~]]]]        }
+~~[[I?~~
+<<
+        int i;
+>>
+]]        for (i = 0; i < count; i++[[z1?~~, entry++~~, remap++~~, entry++, remap++]]) {
+            *remap[[z1?++~~++~~~~]] = pack_color(source[0], source[1], source[2]);
+[[z2?            entries[i].peRed = entry->rgbRed = *source++;
+            entries[i].peGreen = entry->rgbGreen = *source++;
+            entries[i].peBlue = entry->rgbBlue = *source++;
+~~            entry->rgbRed = entries[i].peRed = *source++;
+            entry->rgbGreen = entries[i].peGreen = *source++;
+            entry->rgbBlue = entries[i].peBlue = *source++;
+~~            entry->rgbRed = *source;
+            entries[i].peRed = *source++;
+            entry->rgbGreen = *source;
+            entries[i].peGreen = *source++;
+            entry->rgbBlue = *source;
+            entries[i].peBlue = *source++;
+]][[z1?            entry++;
+~~~~            entry++;
+~~]]        }
+]]    } else {
+[[S?
+<<
+[[I?~~        int i;
+]][[C?~~        int component;
+~~]][[B?~~        byte channel;
+]][[L?~~        int level = brightness << 4;
+~~        int level;
+~~]]>>
+[[L?        level = brightness << 4;
+~~~~        level = brightness << 4;
+~~]]        for (i = 0; i < count; i++[[n1?~~, entry++~~, remap++~~, entry++, remap++]]) {
+[[C?~~~~
+<<
+            int component;
+>>
+]][[f?            component = (entry->rgbRed = *source++) + level;
+~~            entry->rgbRed = *source;
+            component = *source++ + level;
+~~            entry->rgbRed = *source++;
+            component = entry->rgbRed + level;
+~~            component = entry->rgbRed = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbRed = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbRed = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbRed = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbRed = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peRed = component;
+~~            entries[i].peRed = component > 255 ? 255 : component;
+~~            entries[i].peRed = min(component, 255);
+]][[f?            component = (entry->rgbGreen = *source++) + level;
+~~            entry->rgbGreen = *source;
+            component = *source++ + level;
+~~            entry->rgbGreen = *source++;
+            component = entry->rgbGreen + level;
+~~            component = entry->rgbGreen = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbGreen = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbGreen = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbGreen = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbGreen = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peGreen = component;
+~~            entries[i].peGreen = component > 255 ? 255 : component;
+~~            entries[i].peGreen = min(component, 255);
+]][[f?            component = (entry->rgbBlue = *source++) + level;
+~~            entry->rgbBlue = *source;
+            component = *source++ + level;
+~~            entry->rgbBlue = *source++;
+            component = entry->rgbBlue + level;
+~~            component = entry->rgbBlue = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbBlue = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbBlue = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbBlue = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbBlue = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peBlue = component;
+~~            entries[i].peBlue = component > 255 ? 255 : component;
+~~            entries[i].peBlue = min(component, 255);
+]][[n2?[[n1?            entry++;
+~~~~            entry++;
+~~]]~~]]            *remap[[n1?++~~++~~~~]] = pack_color(entries[i].peRed, entries[i].peGreen, entries[i].peBlue);
+[[n2?~~[[n1?            entry++;
+~~~~            entry++;
+~~]]]]        }
+~~[[I?~~
+<<
+        int i;
+>>
+]]        for (i = 0; i < count; i++[[z1?~~, entry++~~, remap++~~, entry++, remap++]]) {
+            *remap[[z1?++~~++~~~~]] = pack_color(source[0], source[1], source[2]);
+[[z2?            entries[i].peRed = entry->rgbRed = *source++;
+            entries[i].peGreen = entry->rgbGreen = *source++;
+            entries[i].peBlue = entry->rgbBlue = *source++;
+~~            entry->rgbRed = entries[i].peRed = *source++;
+            entry->rgbGreen = entries[i].peGreen = *source++;
+            entry->rgbBlue = entries[i].peBlue = *source++;
+~~            entry->rgbRed = *source;
+            entries[i].peRed = *source++;
+            entry->rgbGreen = *source;
+            entries[i].peGreen = *source++;
+            entry->rgbBlue = *source;
+            entries[i].peBlue = *source++;
+]][[z1?            entry++;
+~~~~            entry++;
+~~]]        }
+~~
+<<
+[[I?~~        int i;
+]][[C?~~        int component;
+~~]][[B?~~        byte channel;
+]][[L?~~        int level = brightness << 4;
+~~        int level;
+~~]]>>
+[[L?        level = brightness << 4;
+~~~~        level = brightness << 4;
+~~]]        for (i = 0; i < count; i++[[n1?~~, entry++~~, remap++~~, entry++, remap++]]) {
+[[C?~~~~
+<<
+            int component;
+>>
+]][[f?            component = (entry->rgbRed = *source++) + level;
+~~            entry->rgbRed = *source;
+            component = *source++ + level;
+~~            entry->rgbRed = *source++;
+            component = entry->rgbRed + level;
+~~            component = entry->rgbRed = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbRed = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbRed = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbRed = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbRed = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peRed = component;
+~~            entries[i].peRed = component > 255 ? 255 : component;
+~~            entries[i].peRed = min(component, 255);
+]][[f?            component = (entry->rgbGreen = *source++) + level;
+~~            entry->rgbGreen = *source;
+            component = *source++ + level;
+~~            entry->rgbGreen = *source++;
+            component = entry->rgbGreen + level;
+~~            component = entry->rgbGreen = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbGreen = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbGreen = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbGreen = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbGreen = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peGreen = component;
+~~            entries[i].peGreen = component > 255 ? 255 : component;
+~~            entries[i].peGreen = min(component, 255);
+]][[f?            component = (entry->rgbBlue = *source++) + level;
+~~            entry->rgbBlue = *source;
+            component = *source++ + level;
+~~            entry->rgbBlue = *source++;
+            component = entry->rgbBlue + level;
+~~            component = entry->rgbBlue = *source++;
+            component += level;
+~~            component = *source++;
+            entry->rgbBlue = component;
+            component += level;
+~~            channel = *source++;
+            entry->rgbBlue = channel;
+            component = channel + level;
+~~            channel = *source++;
+            entry->rgbBlue = channel;
+            component = channel;
+            component += level;
+~~            channel = entry->rgbBlue = *source++;
+            component = channel + level;
+]][[g?            if (component > 255) component = 255;
+            entries[i].peBlue = component;
+~~            entries[i].peBlue = component > 255 ? 255 : component;
+~~            entries[i].peBlue = min(component, 255);
+]][[n2?[[n1?            entry++;
+~~~~            entry++;
+~~]]~~]]            *remap[[n1?++~~++~~~~]] = pack_color(entries[i].peRed, entries[i].peGreen, entries[i].peBlue);
+[[n2?~~[[n1?            entry++;
+~~~~            entry++;
+~~]]]]        }
+]]    }
+    if (direct_draw_palette)
+        direct_draw_palette->lpVtbl->SetEntries(direct_draw_palette, 0, start, count, entries);
+}
