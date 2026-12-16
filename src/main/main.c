@@ -83,7 +83,7 @@ void frame_hook(void);
 void save_progress(int);
 void cycle_brightness(void);
 void copy_saved_frame(void *);
-void load_menu(void);
+void optload_action(void);
 void optmenu_action(void);
 void front_menu(void);
 void optsave_action(void);
@@ -182,7 +182,7 @@ static void event_loop(void)
         menu = state.menu_mode;
         if (menu) {
             switch (menu) {
-            case SubModeLoad: load_menu(); SOUND_Process(NULL); break;
+            case SubModeLoad: optload_action(); SOUND_Process(NULL); break;
             case SubModeOptions: optmenu_action(); SOUND_Process(NULL); break;
             case SubModeSave: optsave_action(); SOUND_Process(NULL); break;
             case SubModeAbort: abortconfirm_action(); SOUND_Process(NULL); break;

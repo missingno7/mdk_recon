@@ -1,0 +1,47 @@
+[
+ {
+  "name": "save_top",
+  "va": "00491354",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "First visible row of the save list in optload_action_ (00429100): kept within 13 rows of save_row, added to the row counter to index save_names."
+ },
+ {
+  "name": "save_level",
+  "va": "0057f220",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Third argument of previewSave_ in optload_action_, which stores game.level through it. Indexes previews and the palettes in save_luts."
+ },
+ {
+  "name": "save_health",
+  "va": "0057f224",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Fourth argument of previewSave_ in optload_action_, which stores game.health through it."
+ },
+ {
+  "name": "save_deaths",
+  "va": "0057f228",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Fifth argument of previewSave_ in optload_action_, which stores game.deaths through it."
+ },
+ {
+  "name": "save_state",
+  "va": "0057f22c",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Sixth argument of previewSave_ in optload_action_, which stores game.state through it. Values from 1000 select the thumbnail of the save instead of the level picture."
+ }
+]

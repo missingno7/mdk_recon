@@ -16,6 +16,7 @@ for tu,new in adds.items():
     at={k:f['va'] for k,f in r['tus'].get(tu,{'functions':{}})['functions'].items()}; at.update(new)
     rv,imp=revs.get(tu,({},True)); nr={}
     for k,v in rv.items():
+        if int(v,16) in {int(x,16) for x in at.values()}: continue  # the function is claimed under its own name now
         b=k.rstrip('_'); nr[(alias[b]+k[len(b):]) if b in alias else k]=v
     item={'tu':tu,'at':at,'reviewed':nr,'imply':imp}
     prof=r['tus'].get(tu,{}).get('profile')

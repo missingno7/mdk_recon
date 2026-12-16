@@ -1328,7 +1328,6 @@ void clear_commanders(alien_data *alien)
     if (damp_loc.touched_objects == alien)
         damp_loc.touched_objects = 0;
 }
-/* UNRESOLVED: homes */
 void destroy_alien_quiet(alien_data *alien)
 {
     int i;
@@ -1348,7 +1347,7 @@ void destroy_alien_quiet(alien_data *alien)
     if (alien == alternate_target)
         alternate_target = 0;
     if (alien->action == 15)
-        exit_alarm_ticks = 10;
+        damp_loc.exit_alarm_ticks = 10;
     if (alien->model && alien->model != &enemies[0] && alien->model != &enemies[1])
         free_enemy_clone(alien->model);
 

@@ -686,3 +686,11 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
 - The byte register of a load before a test against zero (`mov bh,[mem]; test bh,bh`) comes from the late load/store pass. It takes the registers AL AH DL DH BL BH CL CH in turn and skips used ones, counted from the start of the
   function (docs/watcom_playbook_cyberstorm.md). parse_command_line_ needs one more such request before the inner loop while CL is in use, draw_diagnostic_lines_ one fewer. 21,000 and 90,000 natural forms, signed
   characters and compiler options did not give it.
+- D47 continued: three more functions are STRICT (1,215) after their globals became fields of the structures that the PS1 symbols name. destroy_alien_quiet_ (200 B): `damp_loc.exit_alarm_ticks`, one word.
+  sky_draw_ (1,141 B, 208 before): `GAME_STATE.backdraw`, `VIEW.vpn_ang` and `VIEW.vpn_final_sin_zang`. optload_action_ (1,577 B, 00429100, our old name was load_menu): the game state, `keys` and `mouse`.
+- sky_draw_ needs exactly three members, and 1,125 different sets of three give the same bytes. The accepted set is the only one in which each member is a field that other evidence already names. With the view position as a pair in addition
+  it is no longer exact, so `video_left` and `video_top` stay separate in that file.
+- optload_action_ was byte-exact before only with a hand-computed offset, a `(double)` cast and other mechanical forms, and was held back. With the three structures the plain source is exact. A mechanical form in an exact version is therefore
+  a hint that the structures are wrong, not a need of the compiler.
+- `refs.py` first varied only names with a proven address, which hid the two view angles in sky_draw_. It now varies every declared global, samples natural spellings together with them (`--alts`) and switches whole structures (`--groups`).
+- `pubmk.py` drops a reviewed placement when its address is claimed under the function's own name (the old manifest still said load_menu_).

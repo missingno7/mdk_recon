@@ -8,9 +8,9 @@
 #include "mdkfile.h"
 #include "savegame.h"
 #include "3d_snd2.h"
-
-
-
+#include "state.h"
+#include "keys.h"
+#include "mouse.h"
 
 
 
@@ -206,8 +206,8 @@ int key_repeat(int key, int pressed)
     return fire;
 }
 
-extern int page_up, page_down, home_key, end_key, save_top;
-extern int save_level, save_info1, save_info2, save_version;
+extern int save_top;
+extern int save_level, save_health, save_deaths, save_state;
 extern Thumbnail save_preview;
 
 int key_character(int);
@@ -217,103 +217,104 @@ void draw_picture(int, int, int, int, unsigned char *);
 void save_heading(int, char *);
 int SAVE_LoadSavedGame(char *name);
 
-/* UNRESOLVED: selection and preview code still differ. */
-void load_menu(void)
+void optload_action(void)
 {
     char path[256], name[32];
     int i, ch;
-    if (options_up()) {
-        int row = save_row - 1;
-        save_row = row;
-        if (row < 0)
-            save_row = 0;
-    }
+
+    if (options_up() && --save_row < 0)
+        save_row = 0;
     if (options_down() && save_count > 0 && ++save_row >= save_count)
         save_row = save_count - 1;
-    if (home_key) save_row = 0;
-    if (end_key && save_count > 0) save_row = save_count - 1;
-    if (key_repeat(1, page_up)) {
+    if (keys.home) save_row = 0;
+    if (keys.end && save_count > 0) save_row = save_count - 1;
+    if (key_repeat(1, keys.pageup)) {
         save_row -= 13;
         if (save_row < 0) save_row = 0;
     }
-    if (key_repeat(2, page_down) && save_count > 0) {
+    if (key_repeat(2, keys.pagedown) && save_count > 0) {
         save_row += 13;
-        if (save_row >= save_count) save_row = save_count - 1;
+        if (save_row >= save_count) {
+            save_row = save_count - 1;
+        }
     }
+
     ch = key_character(read_key());
     if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) {
         for (save_row = 0; save_row < save_count-1; save_row++)
             if (ch <= save_names[save_row][0])
                 break;
     }
-    if (mouse_dx || mouse_dy || mouse_button) {
-        if (pointer_x > 590) pointer_x = 590;
-        if (pointer_y > 350) pointer_y = 350;
+
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.pointer_x > 590) mouse.pointer_x = 590;
+        if (mouse.pointer_y > 350) mouse.pointer_y = 350;
         save_mouse_active = 1;
-        if (save_count > 0 && pointer_y >= 103 && pointer_y < 311) {
-            int count;
-            save_row = save_top + (pointer_y - 103)/16;
-            count = save_count;
-            if (save_row >= count)
-                save_row = count-1;
+        if (save_count > 0 && mouse.pointer_y >= 103 && mouse.pointer_y < 311) {
+            save_row = save_top + (mouse.pointer_y - 103)/16;
+            if (save_row >= save_count) save_row = save_count - 1;
         }
     }
     if (save_mouse_active && save_count > 0) {
-        if (save_row > 0 && pointer_y < 103) --save_row;
-        else if (save_row < save_count-1 && pointer_y >= 311) ++save_row;
+        if (save_row > 0 && mouse.pointer_y < 103) --save_row;
+        else if (save_row < save_count-1 && mouse.pointer_y >= 311) ++save_row;
     }
+
     if (options_click()) {
         save_mouse_active = 0;
         if (!save_count || bad_save) {
             optload_finit(1);
             return;
         }
-        if (game_state == 1) intro_finit();
-        if (game_state == 2) FALL3D_UnInit();
-        if (game_state == 3) traversal_finit();
-        if (game_state == 5) STREAM_finit();
-        if (game_state == 6) stats_finit();
+        if (GAME_STATE.game_state == ModeIntro) intro_finit();
+        if (GAME_STATE.game_state == ModeFreefall) FALL3D_UnInit();
+        if (GAME_STATE.game_state == ModeTraversal) traversal_finit();
+        if (GAME_STATE.game_state == ModeStream) STREAM_finit();
+        if (GAME_STATE.game_state == ModeStats) stats_finit();
         start_frame();
         sprintf(name, "%s.SAV", save_names[save_row]);
         SavePath(name, path);
         optload_finit(0);
-        if (!SAVE_LoadSavedGame(path)) options_init(0);
-        else menu_mode = 0;
-        return;
-    }
-    {
-        int cancel = escape_key;
-        if (cancel) {
-            optload_finit(1);
+        if (!SAVE_LoadSavedGame(path)) {
+            options_init(0);
             return;
         }
+        GAME_STATE.menu_mode = SubModeNone;
+        return;
     }
+    if (keys.escape_key) {
+        optload_finit(1);
+        return;
+    }
+
     if (save_top + 13 <= save_row) save_top = save_row - 12;
     if (save_row < save_top) save_top = save_row;
     if (save_row != last_save) {
         sprintf(name, "%s.SAV", save_names[save_row]);
         SavePath(name, path);
-        save_status = previewSave(path, &save_preview, &save_level, &save_info1,
-                                   &save_info2, &save_version);
+        save_status = previewSave(path, &save_preview, &save_level, &save_health,
+                                   &save_deaths, &save_state);
         bad_save = !save_status;
         last_save = save_row;
         if (save_status) {
-            if (save_version >= 1000)
+            if (save_state >= 1000)
                 setPalette(save_preview.palette);
             else
                 setPalette(save_luts + (save_level+1)*768);
         }
     }
+
     start_frame();
     if (bad_save)
         gf_text_smallleft(0, 10, 354, gf_text_find("SVBAD"));
-    else if (save_version < 1000) {
+    else if (save_state < 1000) {
         if (previews[save_level])
             draw_picture(450 - (preview_sizes[save_level].width >> 1), 103,
                          preview_sizes[save_level].width, preview_sizes[save_level].height, previews[save_level]);
     } else {
         draw_picture(418, 103, 64, 45, save_preview.image[0]);
     }
+
     if (!save_count) {
         save_heading(100, gf_text_find("SVOPT3"));
     } else {
@@ -329,7 +330,7 @@ void load_menu(void)
             gf_text_smallleft(selected, 98, 103 + i*16, save_names[save_top+i]);
         }
     }
-    draw_pointer(pointer_x, pointer_y);
+    draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
 }

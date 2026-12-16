@@ -1,12 +1,13 @@
 """Try all ways to refer to the globals of a function together: separate variable, own structure, member of damp_loc, member of GAME_STATE.
 
-  python tools/refs.py TU func_=VA CAND.c [--seconds 60] [--jobs 8] [--alts ALTS.json] [--out FILE]
+  python tools/refs.py TU func_=VA CAND.c [--seconds 60] [--jobs 8] [--alts ALTS.json] [--groups "a,b;c,d"] [--out FILE]
 
 The register allocator of WCC386 11.0 ranks all names of a function with an unstable sort, and every global that the body names counts. A member of a structure and a
 separate variable give different lists. So a single correct change can make the score worse, and only the complete set is exact (draw_view_, D47). members.py keeps
 single changes that improve the score. This samples complete sets. Output: the best sets and how often each choice occurs in them. Write the winner with the real
 parent structures and their real fields; a set that mixes two styles for one structure is a lead and not a match.
 ALTS.json is a list of [text in the body, alternative, alternative, ...]: natural spellings that are sampled together with the references. The result marks them alt N:M.
+--groups: names that belong to one structure switch together, all other names stay as they are. Use it when the real structures are known.
 """
 import argparse, json, random, re, sys, time
 from collections import Counter
@@ -31,10 +32,10 @@ def apply(u, body, views):
 
 def choices(u, root):
     plain = re.sub(r'(?s)/\*.*?\*/|"(?:\\.|[^"\\])*"', ' ', root)
-    used = [n for n in u.decl if '_'+n in u.names and re.search(r'(?<![\w.])(?<!->)'+n+r'\b', plain) and not re.search(r'(?<![\w.>])'+n+r'\s*(\.|\()', plain)]
+    used = [n for n in u.decl if re.search(r'(?<![\w.])(?<!->)'+n+r'\b', plain) and not re.search(r'(?<![\w.>])'+n+r'\s*(\.|\()', plain)]
     out = {}
-    for n in sorted(used, key=lambda n: u.names['_'+n]):
-        va = u.names['_'+n]
+    for n in sorted(used, key=lambda n: (u.names.get('_'+n) or 0, n)):
+        va = u.names.get('_'+n) or 0
         out[n] = ['', 'own']+[k for k, (obj, lo, hi) in OBJECTS.items() if lo < va < hi and (k != 'damp' or re.search(r'\bdamp_loc\b', M.closure(u)))]
     u.fields = M.fields(u, plain)
     out.update({n: ['', 'sep'] for n in u.fields})
@@ -53,7 +54,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('tu'); ap.add_argument('target'); ap.add_argument('file')
     ap.add_argument('--seconds', type=float, default=60); ap.add_argument('--jobs', type=int, default=8)
-    ap.add_argument('--seed', type=int, default=1); ap.add_argument('--alts'); ap.add_argument('--out'); ap.add_argument('--save')
+    ap.add_argument('--seed', type=int, default=1); ap.add_argument('--alts'); ap.add_argument('--groups'); ap.add_argument('--out'); ap.add_argument('--save')
     a = ap.parse_args()
     name, va = a.target.rsplit('=', 1)
     spec = (a.tu, a.file, name, int(va, 16))
@@ -62,7 +63,10 @@ def main():
     root = u.src[u.h+len(u.head):u.b]
     u.decl = M.declarations(u)
     ch = choices(u, root)
-    if not ch:
+    groups = [g.split(',') for g in a.groups.split(';')] if a.groups else []
+    if groups:
+        ch = {f'group {g[0]}': ['']+[x for x in ch[g[0]][1:] if all(x in ch[n] for n in g)] for g in groups}
+    if not ch and not a.alts:
         print(f'{name}: no globals to vary'); return
     alts = json.loads(Path(a.alts).read_text('utf-8')) if a.alts else []
     for i, (q, *_) in enumerate(alts):
@@ -70,6 +74,9 @@ def main():
         ch[f'alt {i}'] = ['']+[str(j) for j in range(1, len(alts[i]))]
     def build(k):
         b, v = root, dict(k)
+        for g in groups:
+            x = v.pop(f'group {g[0]}', '')
+            v.update({n: x for n in g if x})
         for i, row in enumerate(alts):
             b = b.replace(row[0], row[int(v.pop(f'alt {i}', 0))])
         return apply(u, b, {g: x for g, x in v.items() if re.search(r'(?<![\w.>])'+re.escape(g)+r'\b', b)})

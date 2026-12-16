@@ -21401,17 +21401,17 @@
   "destroy_alien_quiet": {
    "va": "0043d7bc",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x43d7ec call 0x402d04 SOUND_StopDup, 0x43d841 call 0x4044d4 free_enemy_clone, 0x43d854 call 0x4793c0 memset, 0x43d860 call 0x43d734 clear_commanders, 0x43d871 call 0x405250 CHUNK_ReleaseChunk. mac/pc_names high Mac +0003d7b0 | tr_alien PC 23/49 Mac 24/50 | bytes PC/Mac 200/272 | calls 4/5 | PS1 high TR_ALIEN.CPP 2701-2778 | same DB name | called by force_teleport, traverse_free_all_aliens, airstrike_anim, tcmd_alien, DAMP_HandlePickups | calls clear_commanders, CHUNK_ReleaseChunk, free_enemy_clone, SOUND_StopDup | same spacing to clear_commanders, destroy_alien_quiet_ds / crosswalk/names high calls CHUNK_ReleaseChunk, clear_commanders, free_enemy_clone, SOUND_StopDup | called by force_teleport, traverse_free_all_aliens, animate_alien, destroy_alien0, destroy_alien_quiet_ds, trun_pickup et al. | in DAMP_HandlePickups between GiveDampPowerup and SOUND_SpotEffectOne at PS 8005ea24 / PC 0046c5d0",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c destroy_alien_quiet_ full extent 200",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [
     "object_free"
    ],
    "previous": {
     "va": "0043d7bc",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0043d7bc destroy_alien_quiet high | research/crosswalk/names.csv#0043d7bc destroy_alien_quiet high | src/main/tr_pick.c damp_collect_pickups_ field 0046c5d1, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x43d7ec call 0x402d04 SOUND_StopDup, 0x43d841 call 0x4044d4 free_enemy_clone, 0x43d854 call 0x4793c0 memset, 0x43d860 call 0x43d734 clear_commanders, 0x43d871 call 0x405250 CHUNK_ReleaseChunk. mac/pc_names high Mac +0003d7b0 | tr_alien PC 23/49 Mac 24/50 | bytes PC/Mac 200/272 | calls 4/5 | PS1 high TR_ALIEN.CPP 2701-2778 | same DB name | called by force_teleport, traverse_free_all_aliens, airstrike_anim, tcmd_alien, DAMP_HandlePickups | calls clear_commanders, CHUNK_ReleaseChunk, free_enemy_clone, SOUND_StopDup | same spacing to clear_commanders, destroy_alien_quiet_ds / crosswalk/names high calls CHUNK_ReleaseChunk, clear_commanders, free_enemy_clone, SOUND_StopDup | called by force_teleport, traverse_free_all_aliens, animate_alien, destroy_alien0, destroy_alien_quiet_ds, trun_pickup et al. | in DAMP_HandlePickups between GiveDampPowerup and SOUND_SpotEffectOne at PS 8005ea24 / PC 0046c5d0",
     "provenance": "original",
     "aliases": [
      "object_free"
@@ -21420,35 +21420,52 @@
      "va": "0043d7bc",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/tr_pick.c damp_collect_pickups_ field 0046c5d1, addend 00000000",
-     "provenance": "promote / src/main/tr_pick.c",
+     "evidence": "research/mac/pc_names.csv#0043d7bc destroy_alien_quiet high | research/crosswalk/names.csv#0043d7bc destroy_alien_quiet high | src/main/tr_pick.c damp_collect_pickups_ field 0046c5d1, addend 00000000",
+     "provenance": "original",
      "aliases": [
       "object_free"
      ],
      "previous": {
       "va": "0043d7bc",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM destroy_alien_quiet via research/crosswalk/ | calls CHUNK_ReleaseChunk, clear_commanders, free_enemy_clone, SOUND_StopDup | called by force_teleport, traverse_free_all_aliens, animate_alien, destroy_alien0, destroy_alien_quiet_ds, trun_pickup et al. | in DAMP_HandlePickups between GiveDampPowerup and SOUND_SpotEffectOne at PS 8005ea24 / PC 0046c5d0",
-      "provenance": "research/crosswalk high",
+      "status": "hypothesis",
+      "evidence": "src/main/tr_pick.c damp_collect_pickups_ field 0046c5d1, addend 00000000",
+      "provenance": "promote / src/main/tr_pick.c",
       "aliases": [
        "object_free"
       ],
       "previous": {
        "va": "0043d7bc",
        "kind": "func",
-       "status": "label",
-       "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:241 | tools/python/script_opcodes.json:2601)",
-       "provenance": "research/labels",
-       "aliases": []
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM destroy_alien_quiet via research/crosswalk/ | calls CHUNK_ReleaseChunk, clear_commanders, free_enemy_clone, SOUND_StopDup | called by force_teleport, traverse_free_all_aliens, animate_alien, destroy_alien0, destroy_alien_quiet_ds, trun_pickup et al. | in DAMP_HandlePickups between GiveDampPowerup and SOUND_SpotEffectOne at PS 8005ea24 / PC 0046c5d0",
+       "provenance": "research/crosswalk high",
+       "aliases": [
+        "object_free"
+       ],
+       "previous": {
+        "va": "0043d7bc",
+        "kind": "func",
+        "status": "label",
+        "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:241 | tools/python/script_opcodes.json:2601)",
+        "provenance": "research/labels",
+        "aliases": []
+       }
+      },
+      "tu": "src/main/tr_pick.c",
+      "witness": {
+       "public": "damp_collect_pickups_",
+       "site": 4638161,
+       "target": 4446140
       }
      },
      "tu": "src/main/tr_pick.c",
      "witness": {
-      "public": "damp_collect_pickups_",
+      "public": "DAMP_HandlePickups_",
       "site": 4638161,
       "target": 4446140
-     }
+     },
+     "name_class": "original"
     },
     "tu": "src/main/tr_pick.c",
     "witness": {
@@ -21458,12 +21475,7 @@
     },
     "name_class": "original"
    },
-   "tu": "src/main/tr_pick.c",
-   "witness": {
-    "public": "DAMP_HandlePickups_",
-    "site": 4638161,
-    "target": 4446140
-   },
+   "tu": "src/main/tr_alien.c",
    "name_class": "original"
   },
   "destroy_alien_quiet_ds": {
@@ -26943,10 +26955,18 @@
   "g_sky_bottom_color": {
    "va": "00599200",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:74)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "traversal_load_ stores the sky record's bottom colour here (0041b2fe). sky_draw_ uses the low byte as a palette_remap index for the fill below the sky picture (00475cfb).",
+   "provenance": "Independent PC review round15",
+   "aliases": [],
+   "previous": {
+    "va": "00599200",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:74)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "g_sky_height": {
    "va": "005991e4",
@@ -26987,18 +27007,34 @@
   "g_sky_horizon_row": {
    "va": "0059920c",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:71)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "traversal_load_ stores the horizon row of the sky record (0041b307). sky_draw_ adds it to the pitch in pixels to get the first visible row (00475c14).",
+   "provenance": "Independent PC review round15",
+   "aliases": [],
+   "previous": {
+    "va": "0059920c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:71)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "g_sky_offset": {
    "va": "00599210",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:72)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "traversal_load_ stores the horizontal offset of the sky record (0041b310). sky_draw_ adds it to heading*5 before the modulo by g_sky_wrap_width (00475bca).",
+   "provenance": "Independent PC review round15",
+   "aliases": [],
+   "previous": {
+    "va": "00599210",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:72)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "g_sky_pixels": {
    "va": "00574b28",
@@ -27039,10 +27075,18 @@
   "g_sky_top_color": {
    "va": "005991f0",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:73)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "traversal_load_ stores the sky record's top colour here (0041b2f5). sky_draw_ uses the low byte as a palette_remap index for the fill above the sky picture (00475e81).",
+   "provenance": "Independent PC review round15",
+   "aliases": [],
+   "previous": {
+    "va": "005991f0",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:73)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "g_sky_wrap_width": {
    "va": "005991e0",
@@ -40862,10 +40906,20 @@
    "kind": "func",
    "va": "00429100",
    "aliases": [],
-   "status": "original-candidate",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00429100 optload_action medium",
-   "name_class": "original-candidate"
+   "status": "matched",
+   "provenance": "promote / src/main/optload.c",
+   "evidence": "src/main/optload.c optload_action_ full extent 1577",
+   "name_class": "original-candidate",
+   "tu": "src/main/optload.c",
+   "previous": {
+    "kind": "func",
+    "va": "00429100",
+    "aliases": [],
+    "status": "original-candidate",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#00429100 optload_action medium",
+    "name_class": "original-candidate"
+   }
   },
   "optload_finit": {
    "va": "00428f9c",
@@ -45158,6 +45212,14 @@
    "provenance": "zero1 functional label from primary PC code, original spelling unclaimed",
    "evidence": "D40 A. Search loop 428d4e/428d5b increments count between 428d43 and 428d5f. Loaded into EDI at 428e36 and passed as count to qsort at 428e53."
   },
+  "save_deaths": {
+   "kind": "data",
+   "va": "0057f228",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "Fifth argument of previewSave_ in optload_action_, which stores game.deaths through it."
+  },
   "save_heading": {
    "aliases": [],
    "kind": "func",
@@ -45167,6 +45229,14 @@
    "provenance": "promote / src/main/optutil.c",
    "evidence": "src/main/optutil.c save_heading_ full extent 96"
   },
+  "save_health": {
+   "kind": "data",
+   "va": "0057f224",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "Fourth argument of previewSave_ in optload_action_, which stores game.health through it."
+  },
   "save_hittri": {
    "kind": "data",
    "va": "0057ebb4",
@@ -45175,6 +45245,14 @@
    "provenance": "original-candidate",
    "evidence": "research/crosswalk/globals.csv#0057ebb4 save_hittri medium",
    "name_class": "original-candidate"
+  },
+  "save_level": {
+   "kind": "data",
+   "va": "0057f220",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "Third argument of previewSave_ in optload_action_, which stores game.level through it. Indexes previews and the palettes in save_luts."
   },
   "save_luts": {
    "kind": "data",
@@ -45273,6 +45351,14 @@
    "provenance": "promote / src/share/gifwrite.c",
    "evidence": "src/share/gifwrite.c save_screenshot_ full extent 247"
   },
+  "save_state": {
+   "kind": "data",
+   "va": "0057f22c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "Sixth argument of previewSave_ in optload_action_, which stores game.state through it. Values from 1000 select the thumbnail of the save instead of the level picture."
+  },
   "save_status": {
    "kind": "data",
    "va": "00491360",
@@ -45289,6 +45375,14 @@
    "tu": "src/main/state_scale.c",
    "provenance": "promote / src/main/state_scale.c",
    "evidence": "src/main/state_scale.c save_stereo_camera_ full extent 48"
+  },
+  "save_top": {
+   "kind": "data",
+   "va": "00491354",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "First visible row of the save list in optload_action_ (00429100): kept within 13 rows of save_row, added to the row counter to index save_names."
   },
   "saved_joyon": {
    "aliases": [],
@@ -47049,37 +47143,46 @@
   "sky_draw": {
    "va": "00475b4c",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "Backdrop blit error text and shared render path including bullet camera and muse. / PC body 00475bce call 0x4797c0 __CHP, 00475c1b call 0x4797c0 __CHP, 00475c7a call 0x4793c0 memset, 00475f18 call 0x40a2d0 debug_error / PC use beyond seed 0041e128 0041e17c call 0x475b4c sky_draw, airstrike_anim 00439cbd call 0x475b4c sky_draw, do_bullet_camera 00461cf7 call 0x475b4c sky_draw",
-   "provenance": "Independent PC review proof4",
+   "status": "matched",
+   "evidence": "src/d3d/gfxtback.c sky_draw_ full extent 1141",
+   "provenance": "promote / src/d3d/gfxtback.c",
    "aliases": [],
-   "tu": "src/main/muse5.c",
+   "tu": "src/d3d/gfxtback.c",
    "previous": {
     "va": "00475b4c",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "src/main/muse5.c muse_action_ field 004787c2, addend 00000000",
-    "provenance": "promote / src/main/muse5.c",
+    "status": "confirmed",
+    "evidence": "Backdrop blit error text and shared render path including bullet camera and muse. / PC body 00475bce call 0x4797c0 __CHP, 00475c1b call 0x4797c0 __CHP, 00475c7a call 0x4793c0 memset, 00475f18 call 0x40a2d0 debug_error / PC use beyond seed 0041e128 0041e17c call 0x475b4c sky_draw, airstrike_anim 00439cbd call 0x475b4c sky_draw, do_bullet_camera 00461cf7 call 0x475b4c sky_draw",
+    "provenance": "Independent PC review proof4",
     "aliases": [],
     "tu": "src/main/muse5.c",
     "previous": {
      "va": "00475b4c",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:66 | docs/formats.md:251 | docs/gameplay.md:1033 | game/level.gd:467)",
-     "provenance": "research/labels",
-     "aliases": []
+     "status": "hypothesis",
+     "evidence": "src/main/muse5.c muse_action_ field 004787c2, addend 00000000",
+     "provenance": "promote / src/main/muse5.c",
+     "aliases": [],
+     "tu": "src/main/muse5.c",
+     "previous": {
+      "va": "00475b4c",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:66 | docs/formats.md:251 | docs/gameplay.md:1033 | game/level.gd:467)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "muse_action_",
+      "site": 4687810,
+      "target": 4676428
+     }
     },
     "witness": {
      "public": "muse_action_",
      "site": 4687810,
      "target": 4676428
     }
-   },
-   "witness": {
-    "public": "muse_action_",
-    "site": 4687810,
-    "target": 4676428
    }
   },
   "sky_material": {
@@ -47227,6 +47330,14 @@
      "target": 5870060
     }
    }
+  },
+  "sky_top": {
+   "kind": "data",
+   "va": "005991fc",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "Only sky_draw_ uses it, seven times (00475c38 to 00475e55): the first row of the sky picture in the view, pitch pixels + g_sky_horizon_row - half of the height. Pair of backdrop_origin_x at 005991f8."
   },
   "sky_viewport": {
    "aliases": [],

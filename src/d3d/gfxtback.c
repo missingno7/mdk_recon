@@ -1,16 +1,16 @@
 /* Inferred path d3d/gfxtback.c from the PC function group. */
 #include "render_texture.h"
+#include "state.h"
+#include "camera.h"
 #include <string.h>
 
 extern int backdrop_surface_count;
 extern int screen_green_mask;
-extern RenderSurface *back_buffer;
-extern int screen_origin_x, screen_origin_y;
-extern int sky_mode;
-extern float sky_heading, sky_pitch;
+extern RenderSurface *render_target;
+extern int video_left, video_top;
 extern int g_sky_offset, g_sky_horizon_row;
 extern int g_sky_top_color, g_sky_bottom_color;
-extern int sky_left, sky_top, sky_pitch_pixels;
+extern int backdrop_origin_x, backdrop_origin_y, sky_top;
 
 extern RenderSurface *backdrop_surfaces[3];
 extern SurfaceDesc backdrop_desc[3];
@@ -93,7 +93,6 @@ void refresh_display(void)
         backdrop_setup();
     }
 }
-/* UNRESOLVED: same-size */
 void sky_draw(POINT *origin, const POINT *size)
 {
     float heading;
@@ -107,23 +106,23 @@ void sky_draw(POINT *origin, const POINT *size)
     RECT dest;
     RECT black_rect;
 
-    heading = sky_heading;
+    heading = VIEW.vpn_ang;
     if (!origin)
         origin = &dest_origin;
-    dest_origin.x = origin->x + screen_origin_x;
-    dest_origin.y = origin->y + screen_origin_y;
+    dest_origin.x = origin->x + video_left;
+    dest_origin.y = origin->y + video_top;
     origin = &dest_origin;
 
     if (heading < 0.0)
         heading += 360.0;
-    sky_left = ((int)(heading * 5.0f) + g_sky_offset) % g_sky_wrap_width;
-    sky_left -= size->x >> 1;
-    if (sky_left < 0)
-        sky_left += g_sky_wrap_width;
-    sky_pitch_pixels = (int)(g_sky_height * sky_pitch);
-    sky_top = sky_pitch_pixels + g_sky_horizon_row - (size->y >> 1);
+    backdrop_origin_x = ((int)(heading * 5.0f) + g_sky_offset) % g_sky_wrap_width;
+    backdrop_origin_x -= size->x >> 1;
+    if (backdrop_origin_x < 0)
+        backdrop_origin_x += g_sky_wrap_width;
+    backdrop_origin_y = (int)(g_sky_height * VIEW.vpn_final_sin_zang);
+    sky_top = backdrop_origin_y + g_sky_horizon_row - (size->y >> 1);
 
-    if (sky_mode == 0) {
+    if (GAME_STATE.backdraw == 0) {
         remaining = size->x;
         memset(&fill, 0, sizeof(fill));
         fill.size = sizeof(fill);
@@ -137,7 +136,7 @@ void sky_draw(POINT *origin, const POINT *size)
                 remaining = 0;
             }
             fill.fill = palette_remap[g_sky_top_color & 255];
-            back_buffer->methods->Blt(back_buffer, &dest, NULL, NULL, 0x01000400, &fill);
+            render_target->methods->Blt(render_target, &dest, NULL, NULL, 0x01000400, &fill);
             if (!remaining)
                 return;
         }
@@ -151,7 +150,7 @@ void sky_draw(POINT *origin, const POINT *size)
             }
             dest.bottom = origin->y + size->y;
             fill.fill = palette_remap[g_sky_bottom_color & 255];
-            back_buffer->methods->Blt(back_buffer, &dest, NULL, NULL, 0x01000400, &fill);
+            render_target->methods->Blt(render_target, &dest, NULL, NULL, 0x01000400, &fill);
             if (!remaining)
                 return;
         }
@@ -163,7 +162,7 @@ void sky_draw(POINT *origin, const POINT *size)
             dest.top = origin->y - sky_top;
         else
             dest.top = origin->y;
-        source.left = sky_left;
+        source.left = backdrop_origin_x;
         if (sky_top > 0)
             source.top = sky_top;
         else
@@ -187,7 +186,7 @@ void sky_draw(POINT *origin, const POINT *size)
                 remaining = 0;
             }
             dest.right = dest.left + source.right - source.left;
-            result = back_buffer->methods->Blt(back_buffer, &dest, backdrop_surfaces[piece],
+            result = render_target->methods->Blt(render_target, &dest, backdrop_surfaces[piece],
                 &source, 0x01000000, NULL);
             if (result) {
                 debug_error("Error blitting backdrop");
@@ -197,7 +196,7 @@ void sky_draw(POINT *origin, const POINT *size)
             dest.left = dest.right;
             source.left = source.right;
         }
-    } else if (sky_mode == 1) {
+    } else if (GAME_STATE.backdraw == 1) {
         memset(&black, 0, sizeof(black));
         black.size = sizeof(black);
         black.fill = 0;
@@ -211,6 +210,6 @@ void sky_draw(POINT *origin, const POINT *size)
             black_rect.right = size->x;
             black_rect.bottom = size->y;
         }
-        back_buffer->methods->Blt(back_buffer, &black_rect, NULL, NULL, 0x01000400, &black);
+        render_target->methods->Blt(render_target, &black_rect, NULL, NULL, 0x01000400, &black);
     }
 }

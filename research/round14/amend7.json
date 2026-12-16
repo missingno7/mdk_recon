@@ -1,0 +1,47 @@
+[
+ {
+  "name": "g_sky_top_color",
+  "va": "005991f0",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "traversal_load_ stores the sky record's top colour here (0041b2f5). sky_draw_ uses the low byte as a palette_remap index for the fill above the sky picture (00475e81)."
+ },
+ {
+  "name": "g_sky_bottom_color",
+  "va": "00599200",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "traversal_load_ stores the sky record's bottom colour here (0041b2fe). sky_draw_ uses the low byte as a palette_remap index for the fill below the sky picture (00475cfb)."
+ },
+ {
+  "name": "g_sky_horizon_row",
+  "va": "0059920c",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "traversal_load_ stores the horizon row of the sky record (0041b307). sky_draw_ adds it to the pitch in pixels to get the first visible row (00475c14)."
+ },
+ {
+  "name": "g_sky_offset",
+  "va": "00599210",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "traversal_load_ stores the horizontal offset of the sky record (0041b310). sky_draw_ adds it to heading*5 before the modulo by g_sky_wrap_width (00475bca)."
+ },
+ {
+  "name": "sky_top",
+  "va": "005991fc",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Only sky_draw_ uses it, seven times (00475c38 to 00475e55): the first row of the sky picture in the view, pitch pixels + g_sky_horizon_row - half of the height. Pair of backdrop_origin_x at 005991f8."
+ }
+]
