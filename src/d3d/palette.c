@@ -120,27 +120,32 @@ void palette_565(unsigned short *dest, int unused, int count, byte *source)
     }
 }
 
-/* UNRESOLVED: extent 232 != 228 */
-void convert_palette_rgb555(unsigned short *dest, int unused, int count, byte *source)
+void palette_555(unsigned short *dest, int unused, int count, byte *source)
 {
-    int i, level, component;
+    int i;
 
     if (brightness == 0) {
-        for (i = 0; i < count; i++, source += 3)
-            *dest++ = ((source[0] & 0xf8) << 7)
-                | ((source[1] & 0xf8) << 2) | (source[2] >> 3);
+        for (i = 0; i < count; i++, source += 3) {
+            int rg = ((source[1] & 0xf8) << 2) | ((source[0] & 0xf8) << 7);
+            *dest++ = (source[2] >> 3) | rg;
+        }
     } else {
+        int j, channel, level;
+
         level = brightness << 4;
-        for (i = 0; i < count; i++, dest++) {
-            component = *source++ + level;
-            if (component > 255) component = 255;
-            *dest = ((byte)component & 0xf8) << 7;
-            component = *source++ + level;
-            if (component > 255) component = 255;
-            *dest |= ((byte)component & 0xf8) << 2;
-            component = *source++ + level;
-            if (component > 255) component = 255;
-            *dest |= component >> 3;
+        for (j = 0; j < count; j++, dest++) {
+            channel = *source++;
+            channel += level;
+            if (channel > 255) channel = 255;
+            *dest = ((unsigned short)(byte)channel & 0xf8) << 7;
+            channel = *source++;
+            channel += level;
+            if (channel > 255) channel = 255;
+            *dest |= ((unsigned short)(byte)channel & 0xf8) << 2;
+            channel = *source++;
+            channel += level;
+            if (channel > 255) channel = 255;
+            *dest |= channel >> 3;
         }
     }
 }

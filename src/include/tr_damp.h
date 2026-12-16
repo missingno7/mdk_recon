@@ -45,7 +45,7 @@ void damp_chaingunsound(int playing);
 
 
 extern int stereo_pass, eventState, inventory_timer;
-extern int muzzle_x, muzzle_y, muzzle_frame, step_pair;
+extern int muzzle_x, muzzle_y, muzzle_frame, traversal_timer;  /* traversal_timer: which pair of footstep sounds is next, not a time */
 extern byte *player_sprite, *muzzle_sprite;
 extern float sprite_depth;
 extern float climb_height[], climb_offset[], jump_speeds[], jump_speeds_2[];

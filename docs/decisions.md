@@ -635,4 +635,12 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   palette_changed). `research/round12/unproven_names.py` lists them. Two small locals (`right`, `current`) are needed for the bytes. Which ones the author had is open: other pairs give the same code.
 - **Macros hide the spelling.** hit_vec_bbox_2_ became exact when the six faces were written out instead of made by one macro, because the faces differ slightly. The search cannot edit inside a macro.
   Its sibling hit_vec_bbox_2_noz_ also reaches zero that way, but only with four odd locals, each in one face. Not published, a more natural form is wanted.
+  Five more searches (1.48 million variants) and 10,345 combinations of natural edits gave one further exact version, as odd as the first, and a consistent natural one at 24 (both in research/round12/leads).
 - `draw_disabled_box` takes the light tables and a box, as its caller shows. The body is empty on the PC.
+
+**Third short wave: r12g, r12h, r12i (2026-12-16).** 1,202 to 1,204 so far.
+- draw_damp_ (6,032 B, the largest function that was open) and palette_555_ (228 B) are STRICT. In draw_damp_ the order of the jump transitions, the surf jump increment and one snapshot of a
+  frame count were wrong. Ten names confirmed (research/round12/amend4.json).
+- `traversal_timer` (00491f30) selects the next pair of footstep sounds. It is no timer, but an accepted function relies on the name and `symbols.py` refuses such a rename. Left as it is, with a comment.
+- palette_555_ has the catalog name. As for palette_444 and palette_565 (round 3), only its key in the `data_map` of src/d3d/palette.c in recovery.json was renamed. The address 004704d4 is unchanged.
+- Several inherited best versions were invalid C that only imitated registers: DAMP_ControlSnowBoard_ (1207), showBitmap_ (847), set_palette_range_ (206). The valid ones score 1276, 986 and 285.

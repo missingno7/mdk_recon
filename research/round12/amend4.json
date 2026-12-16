@@ -1,0 +1,92 @@
+[
+ {
+  "name": "climb_height",
+  "va": "00491f34",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "16 floats up to climb_offset, rising 0.37 to 6.42. draw_damp_ (hang, case 800) adds the difference of entries idx+1 and idx to the height of the player (004654fe, 00465505) for idx below 15."
+ },
+ {
+  "name": "climb_offset",
+  "va": "00491f74",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "16 floats up to anim_bang (00491fb4). draw_damp_ (hang) moves the player back along the view direction by the difference of entries idx+1 and idx (0046552c, 00465533)."
+ },
+ {
+  "name": "jump_speeds",
+  "va": "00492030",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "17 floats up to 00492074, falling from 27 to -20. draw_damp_ (jump, case 702) advances the frame while the vertical speed is not above the entry, limit 16 (004657b4)."
+ },
+ {
+  "name": "jump_speeds_2",
+  "va": "00492074",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Same table for the running jump (case 703), limit 12 (00465888)."
+ },
+ {
+  "name": "muzzle_frame",
+  "va": "00492028",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "All uses are in draw_damp_: 21. Advanced by 1 to 3 at random, masked with 3 and used as frame of anim_muzzf. Zero in the image."
+ },
+ {
+  "name": "muzzle_x",
+  "va": "0057ff7c",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "All uses are in draw_damp_: 8. Random 0 to 4 plus an offset per animation, passed to draw_damp_anim as x of the muzzle flash."
+ },
+ {
+  "name": "muzzle_y",
+  "va": "0057ff80",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "All uses are in draw_damp_: 8. As muzzle_x, passed as y."
+ },
+ {
+  "name": "player_sprite",
+  "va": "0057ff84",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "All uses are in draw_damp_: 43. Set to the frame of the current animation in every case, passed to draw_damp_anim."
+ },
+ {
+  "name": "muzzle_sprite",
+  "va": "0057ff88",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "All uses are in draw_damp_: 9. Cleared on entry, set to a frame of anim_muzzf, passed to draw_damp_anim."
+ },
+ {
+  "name": "sprite_depth",
+  "va": "004d0c08",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "draw_damp_ stores object->avgz at 00464764, damp_sprite_draw_d3d_ (accepted) reads it at 0040189c as depth of the four vertices. Defined in sprite_draw.c."
+ }
+]

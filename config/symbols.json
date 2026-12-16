@@ -16930,18 +16930,34 @@
   "climb_height": {
    "va": "00491f34",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:90)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "16 floats up to climb_offset, rising 0.37 to 6.42. draw_damp_ (hang, case 800) adds the difference of entries idx+1 and idx to the height of the player (004654fe, 00465505) for idx below 15.",
+   "provenance": "Independent PC review round12",
+   "aliases": [],
+   "previous": {
+    "va": "00491f34",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:90)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "climb_offset": {
    "va": "00491f74",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:90)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "16 floats up to anim_bang (00491fb4). draw_damp_ (hang) moves the player back along the view direction by the difference of entries idx+1 and idx (0046552c, 00465533).",
+   "provenance": "Independent PC review round12",
+   "aliases": [],
+   "previous": {
+    "va": "00491f74",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:90)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "clip600": {
    "aliases": [],
@@ -22428,31 +22444,43 @@
   "draw_damp": {
    "va": "004646a4",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#004646a4 draw_damp high | research/crosswalk/names.csv#004646a4 draw_damp high | MAIN.SYM draw_damp via research/crosswalk/ | calls rndint, activate_pickup, debug_error, SOUND_StopOne, SOUND_SpotEffectDup, SOUND_SpotEffectOne et al. | shared immediates 0x65, 0xc9, 0x12c, 0x190, 0x1f4, 0x258",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c draw_damp_ full extent 6032",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "damp_animate"
    ],
    "previous": {
     "va": "004646a4",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM draw_damp via research/crosswalk/ | calls rndint, activate_pickup, debug_error, SOUND_StopOne, SOUND_SpotEffectDup, SOUND_SpotEffectOne et al. | shared immediates 0x65, 0xc9, 0x12c, 0x190, 0x1f4, 0x258",
-    "provenance": "research/crosswalk high",
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#004646a4 draw_damp high | research/crosswalk/names.csv#004646a4 draw_damp high | MAIN.SYM draw_damp via research/crosswalk/ | calls rndint, activate_pickup, debug_error, SOUND_StopOne, SOUND_SpotEffectDup, SOUND_SpotEffectOne et al. | shared immediates 0x65, 0xc9, 0x12c, 0x190, 0x1f4, 0x258",
+    "provenance": "original",
     "aliases": [
      "damp_animate"
     ],
     "previous": {
      "va": "004646a4",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:91 | docs/gameplay.md:100 | docs/gameplay.md:107 | docs/gameplay.md:1220 | docs/sound.md:249 | game/kurt/kurt.gd:54)",
-     "provenance": "research/labels",
-     "aliases": []
-    }
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM draw_damp via research/crosswalk/ | calls rndint, activate_pickup, debug_error, SOUND_StopOne, SOUND_SpotEffectDup, SOUND_SpotEffectOne et al. | shared immediates 0x65, 0xc9, 0x12c, 0x190, 0x1f4, 0x258",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "damp_animate"
+     ],
+     "previous": {
+      "va": "004646a4",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:91 | docs/gameplay.md:100 | docs/gameplay.md:107 | docs/gameplay.md:1220 | docs/sound.md:249 | game/kurt/kurt.gd:54)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/tr_damp.c"
   },
   "draw_damp_anim": {
    "va": "00401464",
@@ -31392,18 +31420,34 @@
   "jump_speeds": {
    "va": "00492030",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:385)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "17 floats up to 00492074, falling from 27 to -20. draw_damp_ (jump, case 702) advances the frame while the vertical speed is not above the entry, limit 16 (004657b4).",
+   "provenance": "Independent PC review round12",
+   "aliases": [],
+   "previous": {
+    "va": "00492030",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:385)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "jump_speeds_2": {
    "va": "00492074",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:385)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "Same table for the running jump (case 703), limit 12 (00465888).",
+   "provenance": "Independent PC review round12",
+   "aliases": [],
+   "previous": {
+    "va": "00492074",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from sdl (src/game/kurt/Kurt.h:385)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "key_bits": {
    "aliases": [],
@@ -38296,6 +38340,38 @@
    "provenance": "promote / src/main/optutil.c",
    "evidence": "src/main/optutil.c mute_push_sound_ full extent 12"
   },
+  "muzzle_frame": {
+   "kind": "data",
+   "va": "00492028",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "All uses are in draw_damp_: 21. Advanced by 1 to 3 at random, masked with 3 and used as frame of anim_muzzf. Zero in the image."
+  },
+  "muzzle_sprite": {
+   "kind": "data",
+   "va": "0057ff88",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "All uses are in draw_damp_: 9. Cleared on entry, set to a frame of anim_muzzf, passed to draw_damp_anim."
+  },
+  "muzzle_x": {
+   "kind": "data",
+   "va": "0057ff7c",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "All uses are in draw_damp_: 8. Random 0 to 4 plus an offset per animation, passed to draw_damp_anim as x of the muzzle flash."
+  },
+  "muzzle_y": {
+   "kind": "data",
+   "va": "0057ff80",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "All uses are in draw_damp_: 8. As muzzle_x, passed as y."
+  },
   "mve_487cab": {
    "aliases": [],
    "kind": "func",
@@ -41316,27 +41392,36 @@
    "aliases": [],
    "kind": "func",
    "va": "004704d4",
-   "status": "confirmed",
-   "tu": "src/d3d/texture.c",
-   "provenance": "Independent PC review proof3",
-   "evidence": "PC callee 4704f6/500 masks F8, shifts 7 and 2 at 470509/578 and writes 16-bit pixel at 4705a4.",
-   "witness": {
-    "public": "upload_555_",
-    "site": 4674660,
-    "target": 4654292
-   },
+   "status": "matched",
+   "tu": "src/d3d/palette.c",
+   "provenance": "promote / src/d3d/palette.c",
+   "evidence": "src/d3d/palette.c palette_555_ full extent 228",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004704d4",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/d3d/texture.c",
-    "provenance": "promote / src/d3d/texture.c",
-    "evidence": "src/d3d/texture.c upload_555_ field 00475464, addend 00000000",
+    "provenance": "Independent PC review proof3",
+    "evidence": "PC callee 4704f6/500 masks F8, shifts 7 and 2 at 470509/578 and writes 16-bit pixel at 4705a4.",
     "witness": {
      "public": "upload_555_",
      "site": 4674660,
      "target": 4654292
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "004704d4",
+     "status": "hypothesis",
+     "tu": "src/d3d/texture.c",
+     "provenance": "promote / src/d3d/texture.c",
+     "evidence": "src/d3d/texture.c upload_555_ field 00475464, addend 00000000",
+     "witness": {
+      "public": "upload_555_",
+      "site": 4674660,
+      "target": 4654292
+     }
     }
    }
   },
@@ -42323,6 +42408,14 @@
     "name_class": "original-candidate",
     "evidence": "research/crosswalk/globals.csv#005739f4 damp_bbox medium"
    }
+  },
+  "player_sprite": {
+   "kind": "data",
+   "va": "0057ff84",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "All uses are in draw_damp_: 43. Set to the frame of the current animation in every case, passed to draw_damp_anim."
   },
   "playing_intro": {
    "aliases": [],
@@ -48213,6 +48306,14 @@
     "provenance": "research/labels",
     "aliases": []
    }
+  },
+  "sprite_depth": {
+   "kind": "data",
+   "va": "004d0c08",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "draw_damp_ stores object->avgz at 00464764, damp_sprite_draw_d3d_ (accepted) reads it at 0040189c as depth of the four vertices. Defined in sprite_draw.c."
   },
   "sqrt": {
    "va": "0047b5d0",

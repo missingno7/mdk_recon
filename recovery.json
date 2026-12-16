@@ -9954,8 +9954,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "2e6d3902f49b6c14fdcc514f550bad73376c5119e420a2481398090a41a920ed",
-   "preprocessed_sha256": "be59b2457425e2cd4546af8db9c6bcc51f50df792d894ed021454cdae24e9c5c",
+   "source_sha256": "51aa2274b339ec506997aade688798a31876732de84e418b66f942eefeca30f8",
+   "preprocessed_sha256": "57767e11903e8bb72821dc8b3b6623df2bfe06feb6e51b3e1b44614e81d07a0c",
    "functions": {
     "pack_rgb565_": {
      "va": "004701d0",
@@ -9985,6 +9985,11 @@
     "palette_565_": {
      "va": "004703ec",
      "size": 232,
+     "local": false
+    },
+    "palette_555_": {
+     "va": "004704d4",
+     "size": 228,
      "local": false
     },
     "palette_444_": {
@@ -10039,7 +10044,7 @@
     }
    },
    "data_map": {
-    "convert_palette_rgb555_": "004704d4",
+    "palette_555_": "004704d4",
     "flush_palette_": "004708b0",
     "pack_rgb565_": "004701d0",
     "set_palette_effect_": "00470a88",
@@ -14612,8 +14617,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "f3fa0b9875ebbb50b34e21c3ba673859bfd26a84a7e06ea2bfb1231c06c63e87",
-   "preprocessed_sha256": "fd321feb0c2420088b67cb6a16cfb3605697ae37bffa20ed2fac37fb0780088f",
+   "source_sha256": "a5c3f9b0eee6bb740d45f4a4d971982da5e8789536a8521bc528d83d3b3e45e5",
+   "preprocessed_sha256": "f71d2d248a17324b2530299b96762ad9932b06c2296e5c1db9c0fe9fa7a5f708",
    "functions": {
     "sniper_forceout_": {
      "va": "004645c8",
@@ -14623,6 +14628,11 @@
       4605360,
       4605384
      ]
+    },
+    "draw_damp_": {
+     "va": "004646a4",
+     "size": 6032,
+     "local": false
     },
     "push_damp_": {
      "va": "00465e34",
@@ -14782,6 +14792,16 @@
      "size": 1584,
      "section": "DGROUP",
      "sites": [
+      "00464703",
+      "00464a66",
+      "00464b98",
+      "004651bf",
+      "0046550b",
+      "00465515",
+      "004655cc",
+      "00465d29",
+      "00465dc4",
+      "00465dca",
       "00466418",
       "00466422",
       "00466493",
@@ -14942,16 +14962,6 @@
       "0046c1ce"
      ],
      "excluded": [
-      "00464703",
-      "00464a68",
-      "00464b9a",
-      "004651c1",
-      "00465500",
-      "0046550a",
-      "004655cb",
-      "00465d37",
-      "00465de9",
-      "00465def",
       "00467aa8",
       "00467adc",
       "00467bec",
@@ -15474,7 +15484,7 @@
     ]
    },
    "source_sha256": "54dd8097028a939c7e327640c5e242b79b96aa805d9d392f672a9e35030a575f",
-   "preprocessed_sha256": "9e4370b9154a3d672d9f9e4b8abaea127c23353d69f7a67cde880ea0528fd082",
+   "preprocessed_sha256": "5ff21824beda7d48c73adcb331b6a8462bc5f360f58a09f097029654b9b57e1b",
    "functions": {
     "gosub_error_": {
      "va": "00440300",
