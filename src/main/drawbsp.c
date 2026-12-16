@@ -2,6 +2,7 @@
 /* DRAWBSP.CPP is the corresponding PS1 unit. The retail PC path is inferred. */
 #include <math.h>
 #include "drawbsp.h"
+#include "inasm.h"
 
 int force_edge_color = 0;
 static BspObject **dampobjlist = 0;
@@ -157,43 +158,36 @@ void xget_inter(float v1, Point3D *p1, Point3D *p2, Plane3D *pln, Point3D *ipt)
     if ((dst).min.z > (src).min.z) (dst).min.z = (src).min.z; \
     if ((dst).max.z < (src).max.z) (dst).max.z = (src).max.z
 
-/* The PC endpoint calculation combines X with Z and Y with the plane offset. */
-#define PLANE_DISTANCE(p, pln, result) \
-    *(result) = ((p)->x * (pln)->A + (p)->z * (pln)->C) + \
-                ((p)->y * (pln)->B + (pln)->D)
-/* UNRESOLVED: shape */
 void BSP_PlaceObjects(BspNode *in_dnodelist, int in_nobjs, BspObject *in_objlist)
 {
-    BspNode *node;
     BspObject *obj, *split;
-    float radius;
-    float first, second; /* Endpoint or centre and corner distances. */
+    float first, radius;
+    unsigned bit, splitparts;
     int n, nodeid, dampnode;
-    unsigned char flags;
-    unsigned splitparts, bit;
+    BspNode *node;
+    float second;
 
     dampobjlist = 0;
     for (n = 0; n < in_nobjs; n++) {
         obj = &in_objlist[n];
         node = in_dnodelist;
-        flags = obj->flags;
         nodeid = 0;
-        if ((flags & 8) && dampobjlist) {
+        if ((obj->flags & 8) && dampobjlist) {
             BSP_PutObjectAtNode(obj, (void **)dampobjlist, dampnode);
             continue;
         }
         /* Line objects can straddle the plane. Keep the piece at the first endpoint. */
         if (obj->flags & 6) {
             while (node) {
-                PLANE_DISTANCE(&obj->bbox.min, &node->pln, &first);
-                PLANE_DISTANCE(&obj->bbox.max, &node->pln, &second);
+                inasm_MAT_planedist(&obj->bbox.min, &node->pln, &first);
+                inasm_MAT_planedist(&obj->bbox.max, &node->pln, &second);
                 if (first * second < 0.0) {
                     if ((obj->flags & 4) && in_nobjs < 191) {
-                        split = &in_objlist[in_nobjs];
+                        split = in_objlist + in_nobjs;
                         *split = *obj;
-                        in_nobjs++;
                         xget_inter(first, &obj->bbox.min, &obj->bbox.max,
-                                   &node->pln, &split->bbox.min);
+                                   &node->pln, &in_objlist[in_nobjs].bbox.min);
+                        in_nobjs++;
                         obj->bbox.max = split->bbox.min;
                         obj->avgz = (obj->bbox.min.z + obj->bbox.max.z) * 0.5;
                         split->avgz = (split->bbox.min.z + split->bbox.max.z) * 0.5;
@@ -202,80 +196,90 @@ void BSP_PlaceObjects(BspNode *in_dnodelist, int in_nobjs, BspObject *in_objlist
                             if (first >= 0.0) goto line_front;
                             goto line_rear;
                         }
-                        if (second >= 0.0) goto line_front;
-                        goto line_rear;
+                        goto longer_second;
                     }
-                } else {
-                    if (first > 0.0) goto line_front;
-                    if (first < 0.0) goto line_rear;
-                    if (second >= 0.0) goto line_front;
-                    goto line_rear;
-                }
-                if (first < 0.0) goto line_rear;
+                } else goto same_side;
+                if (first >= 0.0) goto line_front;
+                goto line_rear;
 line_front:
-                if (node->posidx < 0) {
-                    BSP_PutObjectAtNode(obj, &node->front, nodeid);
-                    break;
-                }
+                if (node->posidx < 0) goto line_front_leaf;
                 nodeid = node->posidx;
                 node = in_dnodelist + nodeid;
                 continue;
 line_rear:
-                if (node->negidx < 0) {
-                    BSP_PutObjectAtNode(obj, &node->rear, nodeid);
-                    break;
-                }
+                if (node->negidx < 0) goto line_rear_leaf;
                 nodeid = node->negidx;
                 node = in_dnodelist + nodeid;
+                continue;
+line_front_leaf:
+                BSP_PutObjectAtNode(obj, &node->front, nodeid);
+                goto next_obj;
+line_rear_leaf:
+                BSP_PutObjectAtNode(obj, &node->rear, nodeid);
+                goto next_obj;
+longer_second:
+                if (second >= 0.0) goto line_front;
+                goto line_rear;
+same_side:
+                if (first > 0.0) goto line_front;
+                if (first < 0.0) goto line_rear;
+                if (second >= 0.0) goto line_front;
+                goto line_rear;
             }
         } else {
             Point3D centre, half_extent;
+            float mid;
+            double half;
 
-            MIDPOINT(centre, obj->bbox.min, obj->bbox.max);
-            HALF_EXTENT(half_extent, obj->bbox);
-            radius = sqrt(LENGTH_SQUARED(half_extent));
+            centre.x = (obj->bbox.min.x + obj->bbox.max.x) * 0.5;
+            centre.y = mid = (obj->bbox.min.y + obj->bbox.max.y) * 0.5;
+            centre.z = (obj->bbox.min.z + obj->bbox.max.z) * 0.5;
+            half_extent.x = (obj->bbox.max.x - obj->bbox.min.x) * 0.5;
+            half_extent.y = (obj->bbox.max.y - obj->bbox.min.y) * 0.5;
+            half = (obj->bbox.max.z - obj->bbox.min.z) * 0.5;
+            half_extent.z = half;
+            radius = sqrt(half_extent.y * half_extent.y + half_extent.x * half_extent.x + half_extent.z * half_extent.z);
             while (node) {
-                Plane3D *plane = &node->pln;
-                PLANE_DISTANCE(&centre, plane, &first);
-                if (radius <= first) {
+                inasm_MAT_planedist(&centre, &node->pln, &first);
+                if (first >= radius) {
 positive:
                     if (node->posidx < 0) {
-                        void **list = &node->front;
                         if (obj->func == draw_damp) {
+                            dampobjlist = (BspObject **)&node->front;
                             dampnode = nodeid;
-                            dampobjlist = (BspObject **)list;
                         }
                         BSP_PutObjectAtNode(obj, &node->front, nodeid);
                         break;
                     }
                     nodeid = node->posidx;
+                    node = in_dnodelist + nodeid;
                 } else if (first <= -radius) {
 negative:
                     if (node->negidx < 0) {
-                        void **list = &node->rear;
                         if (obj->func == draw_damp) {
+                            dampobjlist = (BspObject **)&node->rear;
                             dampnode = nodeid;
-                            dampobjlist = (BspObject **)list;
                         }
                         BSP_PutObjectAtNode(obj, &node->rear, nodeid);
                         break;
                     }
                     nodeid = node->negidx;
+                    node = in_dnodelist + nodeid;
                 } else {
                     /* Test the box corner furthest across the plane from its centre. */
-                    second = plane->D;
-                    if (plane->A * first < 0.0)
-                        second += obj->bbox.max.x * plane->A;
+                    second = node->pln.D;
+                    if (node->pln.A * (double)first < 0.0)
+                        second += obj->bbox.max.x * node->pln.A;
                     else
-                        second += obj->bbox.min.x * plane->A;
-                    if (plane->B * first < 0.0)
-                        second += obj->bbox.max.y * plane->B;
+                        second += obj->bbox.min.x * node->pln.A;
+                    if (node->pln.B * (double)first < 0.0)
+                        second += obj->bbox.max.y * node->pln.B;
                     else
-                        second += obj->bbox.min.y * plane->B;
-                    if (plane->C * first < 0.0)
-                        second += obj->bbox.max.z * plane->C;
+                        second += obj->bbox.min.y * node->pln.B;
+                    if (node->pln.C * first < 0.0)
+                        second += obj->bbox.max.z * node->pln.C;
                     else
-                        second += obj->bbox.min.z * plane->C;
+                        second += obj->bbox.min.z * node->pln.C;
                     if (second * first >= 0.0) {
                         if (first >= 0.0) goto positive;
                         goto negative;
@@ -283,6 +287,7 @@ negative:
                         if (option_c && obj->func == draw_alien &&
                             obj->partflags && in_nobjs < 191) {
                             badguy *model;
+                            Point3D part_centre;
                             int i;
 
                             split = &in_objlist[in_nobjs];
@@ -290,15 +295,17 @@ negative:
                             splitparts = 0;
                             for (i = 0; i < model->numobjs; i++) {
                                 Object *part;
-                                Point3D part_centre;
 
                                 bit = 1U << i;
                                 if (!(obj->partflags & bit))
                                     continue;
                                 part = &model->objlist[i];
 
-                                MIDPOINT(part_centre, part->tf_bbox.min, part->tf_bbox.max);
-                                second = NODE_DIST(node, &part_centre);
+                                part_centre.x = (part->tf_bbox.min.x + part->tf_bbox.max.x) * 0.5;
+                                part_centre.y = (part->tf_bbox.min.y + part->tf_bbox.max.y) * 0.5;
+                                part_centre.z = (part->tf_bbox.min.z + part->tf_bbox.max.z) * 0.5;
+                                second = part_centre.x * node->pln.A + part_centre.y * node->pln.B +
+                                         part_centre.z * node->pln.C + node->pln.D;
                                 if (second * first < 0.0) {
                                     splitparts |= bit;
                                     obj->partflags ^= bit;
@@ -308,22 +315,24 @@ negative:
                             if (model->HoldPart < 32) {
                                 bit = 1U << model->HoldPart;
                                 if (obj->partflags & bit) {
-                                    obj->partflags |= splitparts & (unsigned)model->AttachParts;
+                                    obj->partflags |= (unsigned)model->AttachParts & splitparts;
                                     splitparts &= ~(unsigned)model->AttachParts;
                                 } else if (splitparts & bit) {
-                                    splitparts |= obj->partflags & (unsigned)model->AttachParts;
+                                    splitparts |= (unsigned)model->AttachParts & obj->partflags;
                                     obj->partflags &= ~(unsigned)model->AttachParts;
                                 }
                             }
                             if (obj->partflags) {
                                 if (splitparts) {
-                                    obj->bbox.min.x = obj->bbox.min.y = obj->bbox.min.z = 90000000.0f;
-                                    obj->bbox.max.x = obj->bbox.max.y = obj->bbox.max.z = -90000000.0f;
+                                    obj->bbox.min.z = 90000000.0f;
+                                    obj->bbox.max.z = -90000000.0f;
+                                    obj->bbox.min.x = obj->bbox.min.y = obj->bbox.min.z;
+                                    obj->bbox.max.x = obj->bbox.max.y = obj->bbox.max.z;
                                     *split = *obj;
                                     split->partflags = splitparts;
                                     in_nobjs++;
                                     for (i = 0; i < model->numobjs; i++) {
-                                        Object *part = &model->objlist[i];
+                                        Object *part;
                                         BoundBox *bounds;
 
                                         bit = 1U << i;
@@ -333,11 +342,21 @@ negative:
                                             bounds = &split->bbox;
                                         else
                                             continue;
-                                        EXTEND_BOUNDS(*bounds, part->tf_bbox);
+                                        part = &model->objlist[i];
+                                        if (bounds->min.x > part->tf_bbox.min.x) bounds->min.x = (double)part->tf_bbox.min.x;
+                                        if (bounds->max.x < part->tf_bbox.max.x) bounds->max.x = part->tf_bbox.max.x;
+                                        if (bounds->min.y > part->tf_bbox.min.y) bounds->min.y = part->tf_bbox.min.y;
+                                        if (bounds->max.y < part->tf_bbox.max.y) bounds->max.y = part->tf_bbox.max.y;
+                                        if (bounds->min.z > part->tf_bbox.min.z) bounds->min.z = part->tf_bbox.min.z;
+                                        if (bounds->max.z < part->tf_bbox.max.z) bounds->max.z = part->tf_bbox.max.z;
                                     }
-                                    MIDPOINT(centre, obj->bbox.min, obj->bbox.max);
-                                    HALF_EXTENT(half_extent, obj->bbox);
-                                    radius = sqrt(LENGTH_SQUARED(half_extent));
+                                    centre.x = (obj->bbox.min.x + obj->bbox.max.x) * 0.5;
+                                    centre.y = (obj->bbox.min.y + obj->bbox.max.y) * 0.5;
+                                    centre.z = (obj->bbox.min.z + obj->bbox.max.z) * 0.5;
+                                    half_extent.x = (obj->bbox.max.x - obj->bbox.min.x) * 0.5;
+                                    half_extent.y = (obj->bbox.max.y - obj->bbox.min.y) * 0.5;
+                                    half_extent.z = (obj->bbox.max.z - obj->bbox.min.z) * 0.5;
+                                    radius = sqrt(half_extent.y * half_extent.y + half_extent.x * half_extent.x + half_extent.z * half_extent.z);
                                 }
                             } else {
                                 obj->partflags = splitparts;
@@ -346,15 +365,15 @@ negative:
                             if (first >= 0.0) goto positive;
                             goto negative;
                         } else if (first / second > -1.0) {
-                            first = NODE_DIST(node, vrp);
+                            first = node->pln.A * vrp->x + node->pln.B * vrp->y + node->pln.C * vrp->z + node->pln.D;
                         }
                     }
                     if (first >= 0.0) goto positive;
                     goto negative;
                 }
-                node = in_dnodelist + nodeid;
             }
         }
+next_obj: ;
     }
 }
 

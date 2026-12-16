@@ -17,7 +17,7 @@ extern badguy enemies[80];
 extern int option_b, view_reset;
 extern float viewMatrix[12];
 extern matdef *explosion_materials[];
-extern int sniper_depth, sniper_lock_disabled;
+extern int damp_snipergo, bullet_view_mode;
 
 extern byte *command_table;
 
@@ -454,15 +454,14 @@ void draw_blit_alien(BspObject *object)
     }
 }
 
-/* UNRESOLVED: shape */
 int setup_alien_draw(alien_data *alien)
 {
     badguy *model = alien->model;
     int clips = -1;
-    int i;
-    Point3D corner;
     Point3D2D projected;
-    float turn, slope, run, rise;
+    int i, rn;
+    float turn;
+    Point3D corner;
 
     alien->bbox.min.x = alien->bbox.min.y = alien->bbox.min.z = 1.0e29f;
     alien->bbox.max.x = alien->bbox.max.y = alien->bbox.max.z = -1.0e29f;
@@ -488,21 +487,26 @@ int setup_alien_draw(alien_data *alien)
         else if (turn < -2)
             turn = -2.0f;
         alien->last_vpn = alien->vpn;
-        alien->tilt = (alien->tilt - turn) * 0.95;
+        alien->tilt -= turn;
+        alien->tilt *= 0.95;
         if (alien->tilt > 10)
             alien->tilt = 10.0f;
         else if (alien->tilt < -10)
             alien->tilt = -10.0f;
 
         if (alien->path && (alien->flags & 0x200)) {
+            float newvpnz;
+            float rise;
+            float run;
+
             run = DISTANCE2(&alien->pos, &alien->lastpos);
             rise = alien->pos.z - alien->lastpos.z;
-            slope = atand2pos(rise, run);
-            if (slope - alien->vpnz > 180)
-                slope -= 360.0f;
-            if (slope - alien->vpnz < -180)
-                slope += 360.0f;
-            alien->vpnz = alien->vpnz * 0.8 + slope * 0.2;
+            newvpnz = atand2pos(rise, run);
+            if (newvpnz - alien->vpnz > 180)
+                newvpnz -= 360.0f;
+            if (newvpnz - alien->vpnz < -180)
+                newvpnz += 360.0f;
+            alien->vpnz = alien->vpnz * 0.8 + newvpnz * 0.2;
             if (alien->vpnz >= 360)
                 alien->vpn -= 360.0f;
             if (alien->vpnz < 0)
@@ -527,18 +531,27 @@ int setup_alien_draw(alien_data *alien)
         make_xform_deg_xyzs(alien->tilt, alien->vpnz, alien->vpn, alien->scale,
                             alien->pos.x, alien->pos.y, alien->pos.z, alien->rmat);
     }
-    for (i = 0; i < model->numobjs; ++i) {
-        if (!(alien->objhideflags & (1UL << i)))
-            CalculateObjectTFBBOX(&alien->bbox, &model->objlist[i], alien->rmat);
+    for (rn = 0; rn < model->numobjs; ++rn) {
+        if (!(alien->objhideflags & (1UL << rn)))
+            CalculateObjectTFBBOX(&alien->bbox, &model->objlist[rn], alien->rmat);
     }
     matmult(viewMatrix, alien->rmat, TRANSFORM(alien).tform);
 
     alien->minsx = alien->minsy = 999999;
     alien->maxsx = alien->maxsy = -999999;
     for (i = 0; i < 8; ++i) {
-        corner.x = i & 1 ? alien->bbox.max.x : alien->bbox.min.x;
-        corner.y = i & 2 ? alien->bbox.max.y : alien->bbox.min.y;
-        corner.z = i & 4 ? alien->bbox.max.z : alien->bbox.min.z;
+        if (i & 1)
+            corner.x = alien->bbox.max.x;
+        else
+            corner.x = alien->bbox.min.x;
+        if (i & 2)
+            corner.y = alien->bbox.max.y;
+        else
+            corner.y = alien->bbox.min.y;
+        if (i & 4)
+            corner.z = alien->bbox.max.z;
+        else
+            corner.z = alien->bbox.min.z;
         project_point(viewMatrix, &corner, &projected);
         clips &= projected.clipflags;
         if (i == 0) {
@@ -560,13 +573,13 @@ int setup_alien_draw(alien_data *alien)
         }
     }
 
-    for (i = 0; i < 8; ++i)
-        transformPoint(alien->rmat, &model->refs[i], &alien->refs[i]);
+    for (rn = 0; rn < 8; ++rn)
+        transformPoint(alien->rmat, &model->refs[rn], &alien->refs[rn]);
 
     if (clips)
         return 0;
-    if (!(alien->flags & 0x30) && damp_loc.sniper_mode && sniper_depth && model != enemies
-        && !sniper_lock_disabled && alien->minsx < 331 && alien->maxsx > 267
+    if (!(alien->flags & 0x30) && damp_loc.sniper_mode && damp_snipergo && model != enemies
+        && !bullet_view_mode && alien->minsx < 331 && alien->maxsx > 267
         && alien->minsy < 251 && alien->maxsy > 187) {
         if (damp_loc.locked_object) {
             if (damp_loc.focus->minz > alien->minz)
@@ -574,7 +587,6 @@ int setup_alien_draw(alien_data *alien)
         } else {
             damp_loc.focus = alien;
             damp_loc.locked_object = 1;
-            return 1;
         }
     }
     return 1;

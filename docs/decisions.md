@@ -662,3 +662,11 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
 - setup_one_ob_ (728 B) is STRICT: 1,207 (lane r13c). `error_message` in setupob.h was a name of ours for `diagnostic_buffer` (004d1a50, confirmed). The lane held the version because its first `memcpy` calls
   overlap. The original does the same: 00430d23..00430d32 is the compiler's inline memcpy inside one buffer. The comment in the source says so.
 - Moving a line that contains `__LINE__` can change far more than the pushed number: the value takes part in the sharing of constants. Test header changes in the header itself, not by pasting it into the file.
+- Lane r13d had the seven functions where only stack homes differ, and `invert.py`. Two became STRICT: hit_vec_bbox_2_noz_ (1,012 B; the two midpoint values in separate scopes) and setup_alien_draw_
+  (1,476 B; its own loop index for the object loops, `run`, `rise` and `newvpnz` in the path block). `sniper_depth` and `sniper_lock_disabled` were names of ours for `damp_snipergo` (00573a64) and
+  `bullet_view_mode` (00573b08), both confirmed. 0.73M weighted tokens for both.
+- BSP_PlaceObjects_ (2,008 B) is STRICT: 1,210. Lane r13b corrected the branch order (968 to 16), the layout walk closed it in 144 seconds. `radius` and an address of the compiler have the same priority
+  (1220 each), so their order depends on the rest of the function. Two named intermediate values (`mid`, `half`) are needed in the first sphere calculation and not in the second. Other spellings with the same
+  effect exist (a chained assignment to `radius`), so this detail is one that fits and not proven. It calls `inasm_MAT_planedist` (D45), as the original bytes show. `research/round13/tidy.py` groups
+  scattered declarations of an exact version.
+- Round 13 so far: tfire_gun_, BirdsEyeView_, setup_one_ob_, hit_vec_bbox_2_noz_, setup_alien_draw_ and BSP_PlaceObjects_, 3.8M weighted tokens for four lanes (0.63M each).

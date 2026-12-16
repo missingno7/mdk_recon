@@ -6821,8 +6821,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "41aa7c8f06a7e3905b57cc87bc7808c136b4dc47dbc54a65c47441de1ee5cf74",
-   "preprocessed_sha256": "7bf185beef9fc1b7bfb2b0f5509911d7e07aaf2c92f0d580e90b6d46c9523151",
+   "source_sha256": "e7bfcea95ed16dce1b5b0ce6436b41291934b8095b75d3ce30944110bae50007",
+   "preprocessed_sha256": "8caf0ccdc64cf95f2d9124fc2c733646bd1188216d736517e7b0106f1beba6d2",
    "functions": {
     "draw_number_": {
      "va": "00420bd0",
@@ -10112,8 +10112,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "a9f7821a4afd2d66cd9ad7900f41b4573026f8f59efd2fddab7aebc781b97b80",
-   "preprocessed_sha256": "01b82f1e7d0dbd8150cab3da85e6f2e26e67d2c6035cb12c553484d0f630bb21",
+   "source_sha256": "9a1fa506fc8059d67d1579b4a17d05fdd65b9de1be84aa97c536655eda00e6f1",
+   "preprocessed_sha256": "b14614070c732d348fb284c6b2fd2e02bd32e89069926956792983dac7d86132",
    "functions": {
     "dir_to_obj_": {
      "va": "0045da40",
@@ -10188,6 +10188,11 @@
     "hit_vec_bbox_2_": {
      "va": "0045ef80",
      "size": 1544,
+     "local": false
+    },
+    "hit_vec_bbox_2_noz_": {
+     "va": "0045f588",
+     "size": 1012,
      "local": false
     },
     "hit_vec_bbox_ugly_": {
@@ -11955,8 +11960,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
-   "preprocessed_sha256": "5da42cc256f59d127ee225a7d2b3e9f7de6398703a9ef88fbaedaae9ebd31767",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
+   "preprocessed_sha256": "c1fce207122b3126e41699e64347ca2574390b218bd835a20860440399c9f909",
    "functions": {
     "draw_trilist_": {
      "va": "0040b7f0",
@@ -11976,6 +11981,11 @@
     "xget_inter_": {
      "va": "0040bd54",
      "size": 136,
+     "local": false
+    },
+    "BSP_PlaceObjects_": {
+     "va": "0040bddc",
+     "size": 2008,
      "local": false
     },
     "BSP_PutObjectAtNode_": {
@@ -12028,9 +12038,7 @@
      "local": false
     }
    },
-   "peers": {
-    "BSP_PlaceObjects_": "0040bddc"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "_BSS": {
@@ -12287,6 +12295,11 @@
      "size": 72,
      "section": "DGROUP",
      "sites": [
+      "0040bf4e",
+      "0040c030",
+      "0040c409",
+      "0040c49a",
+      "0040c571",
       "0040c85b",
       "0040cd5d",
       "0040cdee",
@@ -12294,13 +12307,6 @@
       "0040d1b4",
       "0040d294",
       "0040d3ac"
-     ],
-     "excluded": [
-      "0040bf53",
-      "0040c02f",
-      "0040c3fb",
-      "0040c492",
-      "0040c570"
      ],
      "sha256": "6e25456730f0198ebf31c08d3492183ea7b6902cd91e65f7866601f946456510"
     }
@@ -13084,8 +13090,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "1d362905647e329b1bb8c6bb1df499886fc962ac5d8913a9b884786f2c4c0de3",
-   "preprocessed_sha256": "429b4601c1ed22e6d30fff6d3497056908e88528d419e12f16d44da0461db4bf",
+   "source_sha256": "0903dd57b93e49062579ba862baeff7a5553d9e1e6f2ff07848d0710a6a73d20",
+   "preprocessed_sha256": "1427a83388e708abfa828e312156d92dd0725e696c13629dd0056d744be71d76",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
@@ -13115,6 +13121,11 @@
     "draw_blit_alien_": {
      "va": "0043b2b0",
      "size": 940,
+     "local": false
+    },
+    "setup_alien_draw_": {
+     "va": "0043b65c",
+     "size": 1476,
      "local": false
     },
     "setup_alien_defaults_": {
@@ -13331,6 +13342,22 @@
       "0043b529",
       "0043b567",
       "0043b570",
+      "0043b6d3",
+      "0043b891",
+      "0043b9d4",
+      "0043b9dd",
+      "0043ba1a",
+      "0043ba2c",
+      "0043ba4c",
+      "0043bab6",
+      "0043bace",
+      "0043badc",
+      "0043baeb",
+      "0043baf4",
+      "0043bb11",
+      "0043bb2e",
+      "0043bb4b",
+      "0043bb69",
       "0043bcab",
       "0043beaf",
       "0043c006",
@@ -13425,22 +13452,6 @@
       "00491e44"
      ],
      "excluded": [
-      "0043b6d3",
-      "0043b8a3",
-      "0043b9e6",
-      "0043b9ef",
-      "0043ba2c",
-      "0043ba3e",
-      "0043ba5c",
-      "0043bac4",
-      "0043badc",
-      "0043baea",
-      "0043baf9",
-      "0043bb02",
-      "0043bb1f",
-      "0043bb3c",
-      "0043bb59",
-      "0043bb77",
       "0043c3ba",
       "0043c3d0",
       "0043c47c",
@@ -60817,10 +60828,10 @@
   "0040b7f0": {
    "tu": "src/main/drawbsp.c",
    "public": "draw_trilist_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -60838,10 +60849,31 @@
   "0040b9fc": {
    "tu": "src/main/drawbsp.c",
    "public": "draw_bsp_node_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c861",
+     "offset": 4
+    }
+   ]
+  },
+  "0040bddc": {
+   "tu": "src/main/drawbsp.c",
+   "public": "BSP_PlaceObjects_",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
+   "base": "004d5350",
+   "size": 176,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -60859,10 +60891,10 @@
   "0040c618": {
    "tu": "src/main/drawbsp.c",
    "public": "draw_bsp_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -60880,10 +60912,10 @@
   "0040c828": {
    "tu": "src/main/drawbsp.c",
    "public": "bsp_shatter_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -60901,10 +60933,10 @@
   "0040cbe0": {
    "tu": "src/main/drawbsp.c",
    "public": "bsp_shattertriangle_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -60922,10 +60954,10 @@
   "0040d014": {
    "tu": "src/main/drawbsp.c",
    "public": "bsp_shattertriangle_UV_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -60943,10 +60975,10 @@
   "0040d560": {
    "tu": "src/main/drawbsp.c",
    "public": "BSP_RegisterHit_",
-   "source_sha256": "c89e722b5331b337a3730ea2a3679e44567926a53064de0fac8022b1e6ec2c4f",
+   "source_sha256": "8ce3ee0161f9e4ceb36224a6f8c9758795e9decb83b93f10d24badf401dd4e6f",
    "base": "004d5350",
    "size": 176,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -61363,7 +61395,7 @@
   "00420bd0": {
    "tu": "src/main/hud.c",
    "public": "draw_number_",
-   "source_sha256": "41aa7c8f06a7e3905b57cc87bc7808c136b4dc47dbc54a65c47441de1ee5cf74",
+   "source_sha256": "e7bfcea95ed16dce1b5b0ce6436b41291934b8095b75d3ce30944110bae50007",
    "base": "0057e8c0",
    "size": 336,
    "alignment": 16,
@@ -61384,7 +61416,7 @@
   "00420d88": {
    "tu": "src/main/hud.c",
    "public": "draw_updatetimer2_",
-   "source_sha256": "41aa7c8f06a7e3905b57cc87bc7808c136b4dc47dbc54a65c47441de1ee5cf74",
+   "source_sha256": "e7bfcea95ed16dce1b5b0ce6436b41291934b8095b75d3ce30944110bae50007",
    "base": "0057e8c0",
    "size": 336,
    "alignment": 16,

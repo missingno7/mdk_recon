@@ -14,7 +14,7 @@
 #include "mdkstate.h"
 extern int pause_flash;
 extern float invulnerable_time;
-extern int sniper_mode, sniper_depth;
+extern int sniper_mode, damp_snipergo;
 
 static int hudhudims[21][3];
 static unsigned char *hudhudgfx[21];
@@ -62,7 +62,7 @@ void draw_hud(void)
         draw_number(player.health, pos[0], pos[1]);
     }
 
-    if (sniper_mode && sniper_depth > 1 && game_state == 3) {
+    if (sniper_mode && damp_snipergo > 1 && game_state == 3) {
         float sniper_range;
         int range, r2;
         static int lastrange = 0;

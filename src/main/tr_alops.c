@@ -675,12 +675,15 @@ int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Poin
     }
     return (double)t <= 1.;
 }
-/* UNRESOLVED: stack-slots */
 int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide)
 {
-    float t, nt;
+    /* Clip against the four side faces. */
     int outside;
-    Point3D i, v;
+    float t;
+    Point3D v;
+    Point3D i;
+    double mid_y;
+    float nt;
 
     v.x = p2->x - p1->x;
     v.y = p2->y - p1->y;
@@ -689,21 +692,113 @@ int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, 
     t = 1.1f;
     if (p1->z < box->min.z && p2->z < box->min.z) return 0;
     if (p1->z > box->max.z && p2->z > box->max.z) return 0;
-    TEST_AXIS(x,y,z,1,2,1);
-    TEST_AXIS(y,x,z,4,8,1);
+
+    if (p1->x <= box->min.x) {
+        outside |= 1;
+        if (p2->x > box->min.x) {
+            nt = (box->min.x - p1->x) / v.x;
+            if (nt < t) {
+                i.x = box->min.x;
+                i.y = p1->y + nt * v.y;
+                i.z = p1->z + nt * v.z;
+                if (i.y <= box->max.y && i.y >= box->min.y) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->x = box->min.x;
+                        slide->y = p2->y;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    } else if (p1->x >= box->max.x) {
+        outside |= 2;
+        if (p2->x < box->max.x) {
+            nt = (box->max.x - p1->x) / v.x;
+            if (nt < t) {
+                i.x = box->max.x;
+                i.y = p1->y + nt * v.y;
+                i.z = p1->z + nt * v.z;
+                if (i.y <= box->max.y && i.y >= box->min.y) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->x = box->max.x;
+                        slide->y = p2->y;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    }
+
+    if (p1->y <= box->min.y) {
+        outside |= 4;
+        if (p2->y > box->min.y) {
+            nt = (box->min.y - p1->y) / v.y;
+            if (nt < t) {
+                i.y = box->min.y;
+                i.x = p1->x + nt * v.x;
+                i.z = p1->z + nt * v.z;
+                if (i.x <= box->max.x && i.x >= box->min.x) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->y = box->min.y;
+                        slide->x = p2->x;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    } else if (p1->y >= box->max.y) {
+        outside |= 8;
+        if (p2->y < box->max.y) {
+            nt = (box->max.y - p1->y) / v.y;
+            if (nt < t) {
+                i.y = box->max.y;
+                i.x = p1->x + nt * v.x;
+                i.z = p1->z + nt * v.z;
+                if (i.x <= box->max.x && i.x >= box->min.x) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->y = box->max.y;
+                        slide->x = p2->x;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    }
+
     if (!outside) {
         *inter = *p1;
         if (slide) {
             Point3D c;
-            c.x = (box->min.x + box->max.x) * 0.5;
-            c.y = (box->min.y + box->max.y) * 0.5;
-            SLIDE_OUT(x);
-            SLIDE_OUT(y);
+            double mid_x;
+
+            mid_x = (box->min.x + box->max.x) * 0.5;
+            c.x = mid_x;
+            mid_y = (box->min.y + box->max.y) * 0.5;
+            c.y = mid_y;
+
+            if ((p1->x <= c.x && v.x < 0.0) ||
+                (p1->x >= c.x && v.x > 0.0))
+                slide->x = p2->x;
+            else
+                slide->x = p1->x;
+            if ((p1->y <= c.y && v.y < 0.0) ||
+                (p1->y >= c.y && v.y > 0.0))
+                slide->y = p2->y;
+            else
+                slide->y = p1->y;
             slide->z = p2->z;
         }
         return 2;
     }
-    return (double)t <= 1.;
+    return t <= 1.0;
 }
 
 #define SPAN(k) \

@@ -317,24 +317,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0040bddc",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x40be34 call 0x40c5b4 BSP_PutObjectAtNode, 0x40bf2e call 0x40bd54 xget_inter. mac/pc_names high Mac +0005cb80 | drawbsp PC 5/14 Mac 5/14 | bytes PC/Mac 2008/2308 | calls 2/9 | called by draw_bsp | calls get_inter, BSP_PutObjectAtNode | same spacing to get_inter, BSP_PutObjectAtNode",
-   "witness": {
-    "public": "draw_bsp_",
-    "site": 4245077,
-    "target": 4242908,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/drawbsp.c",
+   "evidence": "src/main/drawbsp.c BSP_PlaceObjects_ full extent 2008",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0040bddc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/drawbsp.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0040bddc BSP_PlaceObjects high | reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c655",
+    "evidence": "PC callee edges 0x40be34 call 0x40c5b4 BSP_PutObjectAtNode, 0x40bf2e call 0x40bd54 xget_inter. mac/pc_names high Mac +0005cb80 | drawbsp PC 5/14 Mac 5/14 | bytes PC/Mac 2008/2308 | calls 2/9 | called by draw_bsp | calls get_inter, BSP_PutObjectAtNode | same spacing to get_inter, BSP_PutObjectAtNode",
     "witness": {
      "public": "draw_bsp_",
      "site": 4245077,
@@ -347,14 +341,30 @@
      "va": "0040bddc",
      "status": "hypothesis",
      "tu": "src/main/drawbsp.c",
-     "provenance": "promote / src/main/drawbsp.c",
-     "evidence": "reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c655",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0040bddc BSP_PlaceObjects high | reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c655",
      "witness": {
       "public": "draw_bsp_",
       "site": 4245077,
       "target": 4242908,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0040bddc",
+      "status": "hypothesis",
+      "tu": "src/main/drawbsp.c",
+      "provenance": "promote / src/main/drawbsp.c",
+      "evidence": "reviewed same-object placement, src/main/drawbsp.c draw_bsp_ at 0040c655",
+      "witness": {
+       "public": "draw_bsp_",
+       "site": 4245077,
+       "target": 4242908,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -29356,23 +29366,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0045f588",
-   "status": "confirmed",
-   "tu": "src/main/tr_damp.c",
-   "provenance": "original",
-   "evidence": "Exact PPC and PS sibling signature. Push, wall and alien pair callers distinguish variant. / PC use beyond seed 00417ee8 004183b9 call 0x45f588 hit_vec_bbox_2_noz, Alien2AlienBBoxHit 0043eddf call 0x45f588 hit_vec_bbox_2_noz / Mac high hit_vec_bbox_2_noz(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *) Mac +00042c74 / PS medium hit_vec_bbox_2_noz called by camera_check_walls, push_damp, Alien2AlienBBoxHit",
-   "witness": {
-    "public": "push_damp_",
-    "site": 4612802,
-    "target": 4584840
-   },
+   "status": "matched",
+   "tu": "src/main/tr_alops.c",
+   "provenance": "promote / src/main/tr_alops.c",
+   "evidence": "src/main/tr_alops.c hit_vec_bbox_2_noz_ full extent 1012",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0045f588",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/tr_damp.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0045f588 hit_vec_bbox_2_noz high | research/crosswalk/names.csv#0045f588 hit_vec_bbox_2_noz medium | src/main/tr_damp.c push_damp_ field 004662c2, addend 00000000",
+    "evidence": "Exact PPC and PS sibling signature. Push, wall and alien pair callers distinguish variant. / PC use beyond seed 00417ee8 004183b9 call 0x45f588 hit_vec_bbox_2_noz, Alien2AlienBBoxHit 0043eddf call 0x45f588 hit_vec_bbox_2_noz / Mac high hit_vec_bbox_2_noz(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *) Mac +00042c74 / PS medium hit_vec_bbox_2_noz called by camera_check_walls, push_damp, Alien2AlienBBoxHit",
     "witness": {
      "public": "push_damp_",
      "site": 4612802,
@@ -29384,13 +29389,28 @@
      "va": "0045f588",
      "status": "hypothesis",
      "tu": "src/main/tr_damp.c",
-     "provenance": "promote / src/main/tr_damp.c",
-     "evidence": "src/main/tr_damp.c push_damp_ field 004662c2, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0045f588 hit_vec_bbox_2_noz high | research/crosswalk/names.csv#0045f588 hit_vec_bbox_2_noz medium | src/main/tr_damp.c push_damp_ field 004662c2, addend 00000000",
      "witness": {
       "public": "push_damp_",
       "site": 4612802,
       "target": 4584840
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0045f588",
+      "status": "hypothesis",
+      "tu": "src/main/tr_damp.c",
+      "provenance": "promote / src/main/tr_damp.c",
+      "evidence": "src/main/tr_damp.c push_damp_ field 004662c2, addend 00000000",
+      "witness": {
+       "public": "push_damp_",
+       "site": 4612802,
+       "target": 4584840
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -46130,16 +46150,16 @@
   "setup_alien_draw": {
    "va": "0043b65c",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x43b7ed call 0x43f370 CalculateObjectTFBBOX, 0x43b817 call 0x46dba0 matmult, 0x43b870 call 0x46e1e8 project_point, 0x43b8a8 call 0x4797c0 __CHP, 0x43b8be call 0x4797c0 __CHP. mac/pc_names high Mac +0003ae20 | tr_alien PC 7/49 Mac 8/50 | bytes PC/Mac 1476/1576 | calls 7/4 | PS1 high TR_ALIEN.CPP 790-1008 | same DB name | FP 0.95, 0.8, -180, 0.2 | called by draw_arena, muse_draw_arena, airstrike_anim, activate_pickup, DAMP_ControlBomber | calls DISTANCE2, CalculateObjectTFBBOX, atand2pos, make_xform_deg_xyzs | same spacing to draw_blit_alien, setup_alien_defaults / crosswalk/names high calls make_xform_deg_xyzs | called by DAMP_ControlBomber, setup_alien_defaults, trun_pickup, trun_thrownpickup, activate_pickup | in trun_pickup between gen_alien and destroy_alien_quiet at PS 80036e54 / PC 0043dbdf | shared immediates 0x24",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c setup_alien_draw_ full extent 1476",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [],
-   "tu": "src/main/tr_pick.c",
+   "tu": "src/main/tr_alien.c",
    "previous": {
     "va": "0043b65c",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0043b65c setup_alien_draw high | research/crosswalk/names.csv#0043b65c setup_alien_draw high | src/main/tr_pick.c activate_pickup_ field 0046d011, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x43b7ed call 0x43f370 CalculateObjectTFBBOX, 0x43b817 call 0x46dba0 matmult, 0x43b870 call 0x46e1e8 project_point, 0x43b8a8 call 0x4797c0 __CHP, 0x43b8be call 0x4797c0 __CHP. mac/pc_names high Mac +0003ae20 | tr_alien PC 7/49 Mac 8/50 | bytes PC/Mac 1476/1576 | calls 7/4 | PS1 high TR_ALIEN.CPP 790-1008 | same DB name | FP 0.95, 0.8, -180, 0.2 | called by draw_arena, muse_draw_arena, airstrike_anim, activate_pickup, DAMP_ControlBomber | calls DISTANCE2, CalculateObjectTFBBOX, atand2pos, make_xform_deg_xyzs | same spacing to draw_blit_alien, setup_alien_defaults / crosswalk/names high calls make_xform_deg_xyzs | called by DAMP_ControlBomber, setup_alien_defaults, trun_pickup, trun_thrownpickup, activate_pickup | in trun_pickup between gen_alien and destroy_alien_quiet at PS 80036e54 / PC 0043dbdf | shared immediates 0x24",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/tr_pick.c",
@@ -46147,23 +46167,38 @@
      "va": "0043b65c",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/tr_pick.c activate_pickup_ field 0046d011, addend 00000000",
-     "provenance": "promote / src/main/tr_pick.c",
+     "evidence": "research/mac/pc_names.csv#0043b65c setup_alien_draw high | research/crosswalk/names.csv#0043b65c setup_alien_draw high | src/main/tr_pick.c activate_pickup_ field 0046d011, addend 00000000",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/tr_pick.c",
      "previous": {
       "va": "0043b65c",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM setup_alien_draw via research/crosswalk/ | calls make_xform_deg_xyzs | called by DAMP_ControlBomber, setup_alien_defaults, trun_pickup, trun_thrownpickup, activate_pickup | in trun_pickup between gen_alien and destroy_alien_quiet at PS 80036e54 / PC 0043dbdf | shared immediates 0x24",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/tr_pick.c activate_pickup_ field 0046d011, addend 00000000",
+      "provenance": "promote / src/main/tr_pick.c",
+      "aliases": [],
+      "tu": "src/main/tr_pick.c",
+      "previous": {
+       "va": "0043b65c",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM setup_alien_draw via research/crosswalk/ | calls make_xform_deg_xyzs | called by DAMP_ControlBomber, setup_alien_defaults, trun_pickup, trun_thrownpickup, activate_pickup | in trun_pickup between gen_alien and destroy_alien_quiet at PS 80036e54 / PC 0043dbdf | shared immediates 0x24",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "activate_pickup_",
+       "site": 4640785,
+       "target": 4437596
+      }
      },
      "witness": {
       "public": "activate_pickup_",
       "site": 4640785,
       "target": 4437596
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "activate_pickup_",
@@ -46171,11 +46206,6 @@
      "target": 4437596
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "activate_pickup_",
-    "site": 4640785,
-    "target": 4437596
    },
    "name_class": "original"
   },
