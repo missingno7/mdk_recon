@@ -22,3 +22,5 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
 - **A template can hide that a choice never compiles.** Count the versions that fail per choice, and refuse misplaced markers. One of our negative results rested on structures that were never compiled (write_palette_; repeated, it stands).
 - **Batches in flight belong to the test of a search.** Our old tool kept 16 batches of 240 in flight, so it learned almost nothing in its first 4,000 versions. A test with one batch at a time did not show it.
 - edit_key() in `tools/bsearch.py` (skip edits that failed twice elsewhere) is not measured here. rayman_recon solved 12 of 60 before and 9 of 60 after its change, p = 0.38. Measure it before sharing it.
+- **A mechanical exact version is a measuring instrument, even when it may not be published.** parse_command_line_ was reduced by hand to one cause in two small batches (research/round17/parse_command_line.md). Test parts of the hit in a grid; the
+  automatic reduction left useless pieces in.

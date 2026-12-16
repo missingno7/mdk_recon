@@ -776,3 +776,5 @@ functions with a known answer. Numbers, literature and files: research/search_be
 - **Nearest open functions:** one local or temporary in the wrong home: camera_check_walls_ 6, tpath_alien_ 6, draw_effect_ 7, write_palette_. One register pair: STREAM_init_ 22. gf_text_bigleft_zoom_: 311,820 versions of a plain template stop at 634, so a
   structure is missing (research/round17/).
 - No new STRICT. 1,223 accepted.
+- **parse_command_line_, cause found, not accepted.** The search reached the original bytes with a mechanical form. All it needs is a store of the first byte of the word back to its place, which the compiler removes. Such a store has no effect and
+  no evidence, so it is not published (D25a, D41). research/round17/parse_command_line.md.
