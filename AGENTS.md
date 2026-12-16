@@ -51,7 +51,10 @@ Split the work by what each side is good at:
    Keep the line count of files that pass `__LINE__`.
    When a function reads globals, run `tools/members.py` on it, also from the plain `src/` version: reading a global as a member of its
    structure (`damp_loc`, `GAME_STATE`) instead of a separate `extern` changes the code, and the search cannot try that.
-4. **Only the gate proves a match.** `tools/pubmk.py`, then `tools/promote.py`. Search results are leads.
+4. **A session that reads itself again is the cost.** Agents use the short loop: `tools/packet.py VA` once (body, declarations, PS1 locals,
+   original code, differences, causes already tried), then `tools/round.py VA VARIANTS --lane NAME` (tests 5 to 30 hand-written causes,
+   searches from the best two, reports briefly). `tools/best_bodies.py` refreshes the starting points. Brief: `docs/briefs/reason_then_search.md`.
+5. **Only the gate proves a match.** `tools/pubmk.py`, then `tools/promote.py`. Search results are leads.
 
 A near miss is almost always our own spelling, not missing context: about 900 accepted functions have identical code
 in MDK3DFX, where everything around them differs.

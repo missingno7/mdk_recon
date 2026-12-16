@@ -4105,18 +4105,15 @@ void DRAW_SetSortType(int type);
 int find_named_enemy(char *name);
 void DRAW_objects(Object *, int, float *, int);
 #define TWEEN(f) (camera_keys[key].f + (camera_keys[key+1].f-camera_keys[key].f)*fraction)
-/* UNRESOLVED: shape */
 void draw_sniper_bullets(void)
 {
-    int i, key;
-    float frame, fraction;
+    float ax, fraction, ay, az;
+    alien_data al;
     Camera saved;
     matdef **old;
-    badguy *enemy;
-    /* Only these two 3x4 matrices are established by the PC call sites. */
-    float matrix[12], result[12];
-    Point3D pos;
-    float ax, ay, az;
+    float frame;
+    double time;
+    int key, i;
     float scale;
     if (!stereo_eye || !stereo) {
         if (player.bullets_loaded != player.bullets_selected) {
@@ -4125,14 +4122,14 @@ void draw_sniper_bullets(void)
                 player.nbullets_loaded = 0;
                 player.bullets_loaded = player.bullets_selected;
             }
-        } else {
-            if (clip_timer > 0.0) {
-                clip_timer -= g_timing.g_frame_dt * 4.0;
-                if (clip_timer < 0.0) clip_timer = 0;
-            }
+        } else if (clip_timer > 0.0) {
+            clip_timer = clip_timer - (g_timing.g_frame_dt * 4.0);
+            if (clip_timer < 0.0) clip_timer = 0;
             if (player.nbullets_loaded != 3) {
-                if (!player.bullets_selected ||
-                    player.nbullets_loaded < player.bullets[(signed char)player.bullets_selected]) {
+                if (!player.bullets_selected) {
+                    ++player.nbullets_loaded;
+                    SOUND_SpotEffectOne(traverse_sounds.reload_sample, 1);
+                } else if (player.nbullets_loaded < player.bullets[(signed char)player.bullets_selected]) {
                     ++player.nbullets_loaded;
                     SOUND_SpotEffectOne(traverse_sounds.reload_sample, 1);
                 }
@@ -4164,32 +4161,34 @@ void draw_sniper_bullets(void)
         VIEW.width = VIEW.defwidth = 2.4f;
         VIEW.size[0] = 600;
         VIEW.size[1] = 360;
+        VIEW.topleft[1] = VIEW.topleft[0] = 0;
         VIEW.centre[0] = 300;
         VIEW.centre[1] = 180;
-        VIEW.topleft[0] = VIEW.topleft[1] = 0;
-        VIEW.orth_mat[0][0] = 2.0f / 2.4f;
-        VIEW.orth_mat[0][1] = VIEW.orth_mat[0][2] = VIEW.orth_mat[0][3] = 0;
-        VIEW.orth_mat[1][0] = VIEW.orth_mat[1][1] = VIEW.orth_mat[1][3] = 0;
+        VIEW.orth_mat[0][0] = 2.0f / 2.4f;  VIEW.orth_mat[0][1] = 0;
+        VIEW.orth_mat[0][3] = VIEW.orth_mat[0][2] = 0;
+        VIEW.orth_mat[1][0] = 0;  VIEW.orth_mat[1][1] = 0;
         VIEW.orth_mat[1][2] = 2.0f / 1.44f;
-        VIEW.orth_mat[2][0] = VIEW.orth_mat[2][2] = VIEW.orth_mat[2][3] = 0;
-        VIEW.orth_mat[2][1] = -1;
-        enemy = &enemies[i];
+        VIEW.orth_mat[1][3] = 0;
+        VIEW.orth_mat[2][0] = 0;  VIEW.orth_mat[2][1] = -1.0f;
+        VIEW.orth_mat[2][2] = 0;  VIEW.orth_mat[2][3] = 0;
+        al.model = &enemies[i];
         old = materials;
-        materials = enemy->matlkup;
-        for (i = 0; i < player.nbullets_loaded; ++i, frame = frame + 1.0) {
-            if ((double)frame != 0.0 && (double)frame < 3.0) {
+        materials = al.model->matlkup;
+        for (i = 0; i < player.nbullets_loaded; ++i, frame += 1.0) {
+            time = frame;
+            if (time != 0.0 && time < 3.0) {
                 key = (int)frame;
                 fraction = frame - key;
-                pos.x = TWEEN(pos.x);
-                pos.y = TWEEN(pos.y);
-                pos.z = TWEEN(pos.z);
+                al.pos.x = TWEEN(pos.x);
+                al.pos.y = TWEEN(pos.y);
+                al.pos.z = TWEEN(pos.z);
                 ax = TWEEN(rotation.x);
                 ay = TWEEN(rotation.y);
                 az = TWEEN(rotation.z);
                 scale = TWEEN(scale);
-                make_xform_deg_xyzs(az, ay, ax, scale, pos.x, pos.y, pos.z, matrix);
-                matmult(viewMatrix, matrix, result);
-                DRAW_objects(enemy->objlist, enemy->numobjs, result, 0);
+                make_xform_deg_xyzs(az, ay, ax, scale, al.pos.x, al.pos.y, al.pos.z, al.rmat);
+                matmult(&VIEW.orth_mat[0][0], al.rmat, al.tform);
+                DRAW_objects(al.model->objlist, al.model->numobjs, al.tform, 0);
             }
         }
         materials = old;

@@ -7,16 +7,20 @@ directives, so __LINE__ and the preceding context are unchanged.
   python tools/bsearch.py src/main/x.c func_=00401234 [--src candidate.c] [--minutes 5] [--jobs 12]
 """
 import argparse
+import bisect
 import difflib
 import hashlib
 import json
 import os
+import pickle
 import random
 import re
+import subprocess
 import sys
 import tempfile
+import threading
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 from pathlib import Path
 
@@ -118,7 +122,7 @@ class Unit:
         return self.src[:self.h]+self.head+body+self.src[self.b:]
 
     def score(self, got, names=()):
-        """(score, differing bytes, aligned distance, bit mask of original instructions reproduced).
+        """(score, differing bytes, aligned distance, bit mask of original instructions reproduced, only stack homes differ).
 
         names maps masked fields of got to the address they refer to, where the symbol database knows it. A call or
         load of something else than the original is a difference even though the masked bytes agree."""
@@ -132,7 +136,7 @@ class Unit:
             mask, bad = (1 << len(a))-1, wrong(0, 0, len(a)) if names else []
             for k in bad:
                 mask &= ~(1 << k)
-            return 8*len(bad), 0, 2*len(bad), mask
+            return 8*len(bad), 0, 2*len(bad), mask, not bad
         n = sum(x != y for x, y in zip(self.want, got))+abs(len(got)-self.size)
         lo = 0
         while lo < min(len(a), len(b)) and a[lo] == b[lo]:
@@ -159,7 +163,8 @@ class Unit:
         for k in bad:
             mask &= ~(1 << k)
         d += 2*len(bad)
-        return d*4+min(n, 4*d+40)+2*abs(len(got)-self.size), n, d, mask
+        kin = not bad and len(a) == len(b) and all(p == q or p[1:3] == q[1:3] and p[3] != q[3] for p, q in zip(a, b))
+        return d*4+min(n, 4*d+40)+2*abs(len(got)-self.size), n, d, mask, kin
 
 
 def unpad(got, size):
@@ -169,7 +174,7 @@ def unpad(got, size):
         for raw, m, op in permute.instructions(got[size:]):
             a = op.replace(' ', '').split(',')
             if not (m == 'nop' or m == 'mov' and len(a) == 2 and a[0] == a[1]
-                    or m == 'lea' and re.fullmatch(r'(e\w\w),(dwordptr)?\[(\1|\1\+eiz\*1)(\+0(x0)?)?\]', ','.join(a))):
+                    or m == 'lea' and re.fullmatch(r'(R|esp),\[\1\]', ','.join(a))):     # lea eax, [eax+0] in its lengths
                 return got
             at += len(raw)
         if at == len(got):
@@ -180,14 +185,28 @@ def unpad(got, size):
 UNIT = None
 CC = None
 FORBID = os.environ.get('BSEARCH_FORBID', '')
+SEGMENTS = True                                                        # each copy in its own code segment, see start()
 CODE = {}                                                              # object key -> bytes, when asked for
 
 
 def start(args):
-    global UNIT, CC, BATCH
+    """Load one function and choose the batch layout that agrees with the function compiled in place.
+
+    Watcom shares equal tails inside a segment, so plain copies influence each other; with own segments a few other functions
+    differ. Over 994 testable accepted functions 25 deviate (2026-12-16; 55 before this choice and the filler fix)."""
+    global UNIT, CC, BATCH, SEGMENTS
     UNIT = Unit(*args)
     BATCH = max(10, min(120, 120000//UNIT.size))     # a batch of the largest functions would hit the compiler timeout
     CC = Compiler(cc.profile(cc.default_profile(UNIT.tu)))
+    SEGMENTS, body = True, UNIT.src[UNIT.h+len(UNIT.head):UNIT.b]
+    real = inplace(body)
+    miss = {}
+    for SEGMENTS in (True, False) if real else ():
+        r = compile_batch([body]*2)
+        miss[SEGMENTS] = sum(abs(r[i][2]-real[2]) if i in r else 10**6 for i in range(2))
+        if not miss[SEGMENTS]:
+            break
+    SEGMENTS = min(miss, key=miss.get) if miss else True               # the first wins a tie
 
 
 DECLARATION = re.compile(r'(?m)^[ \t]*(?!return\b|goto\b|else\b|case\b|extern\b|static\b|typedef\b)'
@@ -245,7 +264,10 @@ def compile_batch(bodies, code=False):
         parts = [u.src, '\n']
         for i in live:
             h = re.sub(r'\b'+re.escape(u.name)+r'\b', f'zv{i:05d}', head)
-            parts.append(f'\n#line {u.line} "zv{i:05d}.c"\n{h}{bodies[i]}\n')
+            own = f'#pragma code_seg("zv{i:05d}_TEXT", "CODE")\n' if SEGMENTS else ''
+            parts.append(f'\n{own}#line {u.line} "zv{i:05d}.c"\n{h}{bodies[i]}\n')
+            if SEGMENTS:
+                parts.append(f'void zw{i:05d}(void) {{}}\n')               # the copy needs the padding that follows a function
         parts.append('\nvoid zvend(void) {}\n')               # the last copy needs its inter-function padding too
         (INFRA/'cc').mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix='b', dir=INFRA/'cc') as td:
@@ -281,7 +303,7 @@ def compile_batch(bodies, code=False):
     for f in mod.fixups:
         kind, d = f.target[0] & 3, f.target[1]
         fx.setdefault(f.seg, []).append((f.off, u.names.get(mod.externs[d]) if kind == 2 else ('seg', d) if kind == 0 else None,
-                                         f.disp or 0))
+                                         f.disp or 0, f.self_rel))
     pubs = {(i, o): '' if l and n not in u.own else n for n, i, o, l in mod.publics}
     fixed = {(f.seg, f.off) for f in mod.fixups}
     seen = {}
@@ -291,11 +313,15 @@ def compile_batch(bodies, code=False):
         pub = sorted((o, n) for n, i, o, l in mod.publics if i == si)
         offs = sorted(fx.get(si, []), key=lambda f: f[0])
         data = bytearray(seg.data)
-        refs = {}
-        for o, va, disp in offs:
+        refs, starts = {}, [o for o, _ in pub]
+        for o, va, disp, rel in offs:
             add = disp+int.from_bytes(data[o:o+4], 'little') & 0xffffffff
             if isinstance(va, tuple):                                  # a public of this TU, or unknown
                 home, va = va[1], None
+                k = bisect.bisect(starts, o)-1
+                if rel and home == si and k >= 0 and add == starts[k]:     # a recursive call: the distance is part of the code
+                    data[o:o+4] = (add-o-4 & 0xffffffff).to_bytes(4, 'little')
+                    continue
                 if (home, add) in pubs:
                     va, add = u.names.get(pubs[home, add]), 0
                 elif (c := constant(mod, home, add, fixed)) is not None:
@@ -309,6 +335,7 @@ def compile_batch(bodies, code=False):
                 continue
             e = pub[k+1][0] if k+1 < len(pub) else seg.size
             got = bytes(data[o:e])
+            got = unpad(got, u.size)                                   # first: the filler may end in a zero byte
             while len(got) > u.size and got[-1] == 0:
                 got = got[:-1]
             if len(got) < u.size and not any(u.want[len(got):]) and u.size-len(got) < 4:
@@ -346,13 +373,16 @@ def inplace(body):
         if f.seg == i and o <= f.off < end:
             kind, d = f.target[0] & 3, f.target[1]
             add = (f.disp or 0)+int.from_bytes(data[f.off:f.off+4], 'little') & 0xffffffff
+            if kind == 0 and f.self_rel and (d, add) == (i, o):
+                data[f.off:f.off+4] = (o-f.off-4 & 0xffffffff).to_bytes(4, 'little')
+                continue
             va = u.names.get(mod.externs[d]) if kind == 2 else u.names.get(pubs.get((d, add))) if kind == 0 else None
             if va is not None:
                 refs[f.off-o] = va+(add if kind == 2 else 0) & 0xffffffff
             elif kind == 0 and (d, add) not in pubs and (c := constant(mod, d, add, fixed)) is not None:
                 refs[f.off-o] = c
             data[f.off:f.off+4] = b'\0\0\0\0'
-    got = bytes(data[o:end])
+    got = unpad(bytes(data[o:end]), u.size)
     while len(got) > u.size and got[-1] == 0:
         got = got[:-1]
     got = unpad(got, u.size)
@@ -460,6 +490,58 @@ def confirm(u, text, work):
     return by.get(u.target), lost, row
 
 
+class Workers(ThreadPoolExecutor):
+    """One child process per thread, spoken to over stdin and stdout. The pipes of ProcessPoolExecutor are refused in the
+    sandbox of a Codex worker; lanes used threads instead and their whole search ran on one core."""
+    def __init__(self, jobs, unit):
+        self.unit, self.own, self.all = unit, threading.local(), []
+        super().__init__(jobs)
+
+    def child(self):
+        p = getattr(self.own, 'child', None)
+        if p is None or p.poll() is not None:
+            p = self.own.child = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), '--child'],
+                                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            self.all.append(p)
+            pickle.dump(self.unit, p.stdin)
+        return p
+
+    def ask(self, name, args):
+        p = self.child()
+        pickle.dump((name, args), p.stdin)
+        p.stdin.flush()
+        ok, value = pickle.load(p.stdout)
+        if not ok:
+            raise RuntimeError(value)
+        return value
+
+    def submit(self, fn, *args):
+        return super().submit(self.ask, fn.__name__, args)
+
+    def __exit__(self, *exc):
+        super().__exit__(*exc)
+        for p in self.all:
+            p.stdin.close()
+            p.wait()
+
+
+def child():
+    """The other end of Workers.ask."""
+    out, sys.stdout = sys.stdout.buffer, sys.stderr
+    start(pickle.load(sys.stdin.buffer))
+    while True:
+        try:
+            name, args = pickle.load(sys.stdin.buffer)
+        except EOFError:
+            return
+        try:
+            answer = True, globals()[name](*args)
+        except Exception as e:
+            answer = False, repr(e)
+        pickle.dump(answer, out)
+        out.flush()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('tu')
@@ -472,6 +554,7 @@ def main():
     ap.add_argument('--key', help='state directory name under --out')
     ap.add_argument('--forbid', default='', help='regex of edit labels not to use')
     ap.add_argument('--probe', action='store_true', help='experiment: keep byte-exact variants without asking the gate')
+    ap.add_argument('--walk', action='store_true', help='only stack homes differ: explore all such versions instead of the best scores')
     ap.add_argument('--fresh', action='store_true', help='ignore the saved pool')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--out', type=Path, default=Path('build/bsearch'))
@@ -497,10 +580,15 @@ def main():
     expanded, total, hits, bound, best = set(), 0, [], [], base[2]
     print(f'{name} size {u.size} baseline size {base[1]} score {base[2]} bytes {base[3]} dist {base[4]}', flush=True)
 
-    def admit(body, parent, label, key, size, score, nb, d, mask):
+    kin, layouts = ({root}, {base[0]}) if base[6] else (set(), set())                                        # states where only stack homes are wrong, and their objects
+
+    def admit(body, parent, label, key, size, score, nb, d, mask, only=False):
         nonlocal best
-        if body in states or perkey.get(key, 0) >= 3:
+        if body in states or perkey.get(key, 0) >= (6 if only and a.walk else 3):
             return
+        if only:
+            kin.add(body)
+            layouts.add(key)
         perkey[key] = perkey.get(key, 0)+1
         states[body] = (score, nb, d, key, states[parent][4]+(label,), parent)
         masks[body] = mask
@@ -535,24 +623,34 @@ def main():
                 for j, v in compile_batch(bodies[i:i+BATCH]).items():
                     admit(bodies[i+j], root, ' | '.join(old['states'][i+j][1]), *v)
     seeded = best
-    with ProcessPoolExecutor(a.jobs, initializer=start, initargs=(spec,)) as pool:
+    end = t0+a.minutes*60
+    with Workers(a.jobs, spec) as pool:
         while time.time()-t0 < a.minutes*60 and not hits and len(bound) < 4:
             gen += 1
             order = sorted(states, key=lambda b: (states[b][0], len(states[b][4]), rng.random()))
             ranked = [(b, masks[b], states[b][0]) for b in order[:3000]]
             todo = [p for p in ranked if p[0] not in expanded]
             futs = []
-            if todo:
+            fresh = [b for b in kin if b in states and b not in expanded] if a.walk else []
+            if len(fresh) > 5:                                         # the score says nothing between these: walk widely
+                pick = rng.sample(sorted(fresh), min(len(fresh), a.beam//2))+[p[0] for p in todo[:a.beam//8]]
+                futs = [pool.submit(expand, (b, a.limit//2, rng.random(), True)) for b in dict.fromkeys(pick)]
+                for _ in range(a.beam//4):                             # and add up edits that are harmless alone
+                    x = rng.choice(fresh)
+                    futs.append(pool.submit(cross, [(root, x, y) for y in rng.sample(sorted(kin & states.keys()), min(len(kin & states.keys()), BATCH))]))
+                rng.shuffle(futs)
+            elif todo:
                 pick = [p[0] for p in todo[:a.beam//3]]
                 pick += lexicase(todo, a.beam//2, width, rng)
                 pick += [p[0] for p in rng.sample(todo, min(len(todo), a.beam//6))]
                 pick = list(dict.fromkeys(pick))
+                rng.shuffle(pick)                                          # a cut generation is then a fair sample
                 # every instruction lines up and only registers or stack homes differ
                 homes = lambda b: states[b][2] == width-masks[b].bit_count()
                 futs = [pool.submit(expand, (b, a.limit, rng.random(), homes(b))) for b in pick]
             elif len(states) < 3:
                 break
-            if len(ranked) > 20:                                       # merge complementary states
+            if len(ranked) > 20 and len(fresh) <= 5:                   # merge complementary states
                 fa = lexicase(ranked, 25, width, rng)
                 triples = []
                 for x in fa:
@@ -563,6 +661,11 @@ def main():
             if not futs:
                 break
             for f in as_completed(futs):
+                if f.cancelled():
+                    continue
+                if time.time() > end:                                      # keep the finished part of the last generation
+                    for x in futs:
+                        x.cancel()
                 r = f.result()
                 if len(r) == 3:
                     parent, res, n = r
@@ -575,7 +678,7 @@ def main():
                     total += n
                     for body, parent, *v in res:
                         admit(body, parent, 'merge', *v)
-            if blind:
+            if blind and time.time() < end:
                 todo = [b for b in sorted(states, key=lambda b: states[b][0])[:400] if states[b][3] not in checked][:8*a.jobs]
                 checked.update(states[b][3] for b in todo)
                 for body, v in zip(todo, pool.map(inplace, todo)):
@@ -594,13 +697,22 @@ def main():
     ranked = [(b, masks[b], states[b][0]) for b in order[:3000]]
     count = max(40, min(300, 1500000//len(root)))
     keep = list(dict.fromkeys(order[:count//2]+lexicase(ranked, count//2, width, rng)))
+    if a.walk and kin:                                                  # what the walk can and cannot reach
+        wrong = ((1 << width)-1) & ~masks[root]
+        right = sorted((b for b in kin if b in states and masks[b] & wrong == wrong), key=lambda b: states[b][0])
+        once = sum(1 for k in range(width) if wrong >> k & 1 and any(masks[b] >> k & 1 for b in kin if b in states))
+        print(f'{wrong.bit_count()} instructions have the wrong home; {once} of them are right in some version, all together in {len(right)}', flush=True)
+        for b in right[:3]:
+            at = [k for k in range(width) if not masks[b] >> k & 1]
+            print(f'  then {len(at)} others are wrong (score {states[b][0]}): instructions {at[:12]} <- {" | ".join(states[b][4])[:300]}')
     saved.write_text(json.dumps({'source': tag, 'states': [[b, states[b][4]] for b in keep if b != root]}))
-    report = dict(target=name, va=va, tu=a.tu, src=str(spec[1]), seconds=round(dt, 1), variants=total,
+    report = dict(kin=len(kin), layouts=len(layouts), target=name, va=va, tu=a.tu, src=str(spec[1]), seconds=round(dt, 1), variants=total,
                   objects=len(perkey), generations=gen, baseline=base[2:5], seeded=seeded, best=best, hits=len(hits), bound=len(bound),
                   top=[dict(score=r[0], bytes=r[1], dist=r[2], edits=r[4]) for r in rows])
     (work/'report.json').write_text(json.dumps(report, indent=1))
-    print(f'{name}: {total} variants, {len(perkey)} distinct objects, {dt:.0f}s, best {best} (from {base[2]}), hits {len(hits)} bound {len(bound)}')
+    print(f'{name}: {total} variants, {len(perkey)} distinct objects, {dt:.0f}s, best {best} (from {base[2]}), hits {len(hits)} bound {len(bound)}'
+          f', {len(layouts)} layouts of the right instructions')
 
 
 if __name__ == '__main__':
-    main()
+    child() if sys.argv[1:] == ['--child'] else main()

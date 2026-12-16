@@ -1,0 +1,11 @@
+[
+ {
+  "name": "camera_keys",
+  "va": "00490e4c",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Initialised table in DGROUP: four entries of seven floats at 00490e4c, 00490e68, 00490e84, 00490ea0 (position, rotation, scale), zeros from 00490ebc. draw_sniper_bullets_ is its only user (21 fields) and reads entries key and key+1 with stride 28 for key 0..2, interpolating all seven fields. The last field grows from 4 to 9 and is passed as scale to make_xform_deg_xyzs_."
+ }
+]

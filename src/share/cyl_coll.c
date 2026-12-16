@@ -95,101 +95,115 @@ Plane3D *cyl_bsp_col_plane(void)
     return hitpln;
 }
 
-/* UNRESOLVED: extent 1540 != 1472 */
 void cyl_bsp_coll_node(BspNode *node)
 {
+    int sflags;
+    float cyldot;
+    int eflags;
+    float startdot;
     Triangle *tri;
-    float cyldot, startdot, enddot, mindist, t, t2, PnRd;
-    int sflags, eflags;
-    Point3D tpos, tpos2;
+    float enddot;
+    float mindist;
+    float t;
+    float PnRd;
+    float t2;
+    Point3D tpos;
+    Point3D tpos2;
 
-    cyldot = fabs(cylinder.x*node->pln.A) + fabs(cylinder.y*node->pln.B)
-           + fabs(cylinder.z*node->pln.C);
-    /* The PC helper pairs x with z and adds D to the y product. */
-    startdot = (startpos.x*node->pln.A + startpos.z*node->pln.C)
-             + (startpos.y*node->pln.B + node->pln.D);
-    sflags = 0;
-    if (startdot >= -cylmag) {
-        sflags |= 1;
-        if (node->posidx >= 0) cyl_bsp_coll_node(&nodes[node->posidx]);
-    }
-    if (startdot <= cylmag) {
-        sflags |= 2;
-        if (node->negidx >= 0) cyl_bsp_coll_node(&nodes[node->negidx]);
-    }
-    enddot = (endpos.x*node->pln.A + endpos.z*node->pln.C)
-           + (endpos.y*node->pln.B + node->pln.D);
-    eflags = 0;
-    if (enddot >= -cylmag) eflags |= 1;
-    if (enddot <= cylmag) eflags |= 2;
-    if ((sflags | eflags) != 3) goto far_side;
-    if (!((startdot < 0 && enddot >= startdot) ||
-          (startdot >= 0 && enddot <= startdot))) goto far_side;
-
-    if (startdot < 0.0) {
-        if (startdot > -cyldot) mindist = startdot;
-        else mindist = -cyldot;
-    } else {
-        if (startdot < cyldot) mindist = startdot;
-        else mindist = cyldot;
-    }
-    PnRd = DOT(node->pln,dir);
-    if (PnRd == 0.0) goto far_side;
-    t = -(startdot - mindist) / PnRd;
-    if (t > 1 || t > firstcolltime) goto far_side;
-    AT_TIME(tpos,t);
-
-    /* Retry at the plane if the leading surface missed the triangle list. */
-    if (startdot >= 0.0) {
-        if (sweep_state_start(&tpos,&node->pln,&cylinder,node->samecnt,node->sameidx,&tri) != 1) {
-            t2 = -startdot/PnRd;
-            if (t2 > 1) t2 = 1;
-            AT_TIME(tpos2,t2);
-            if (sweep_state_start(&tpos2,&node->pln,&cylinder,node->samecnt,node->sameidx,&tri) != 1)
-                goto far_side;
-            t = t2;
+    for (;;) {
+        cyldot = fabs(cylinder.x*node->pln.A) + fabs(cylinder.y*node->pln.B)
+               + fabs(cylinder.z*node->pln.C);
+        inasm_MAT_planedist(&startpos, &node->pln, &startdot);
+        sflags = 0;
+        if (startdot >= -cylmag) {
+            sflags |= 1;
+            if (node->posidx >= 0) cyl_bsp_coll_node(&nodes[node->posidx]);
         }
-    } else {
-        if (sweep_state_start(&tpos,&node->pln,&cylinder,node->oppcnt,node->oppidx,&tri) != 1) {
-            t2 = -startdot/PnRd;
-            if (t2 > 1) t2 = 1;
-            AT_TIME(tpos2,t2);
-            if (sweep_state_start(&tpos2,&node->pln,&cylinder,node->oppcnt,node->oppidx,&tri) != 1)
-                goto far_side;
-            t = t2;
+        if (startdot <= cylmag) {
+            sflags |= 2;
+            if (node->negidx >= 0) cyl_bsp_coll_node(&nodes[node->negidx]);
         }
-    }
-    hittri = tri;
-    hitpln = &node->pln;
-    if (allow_slide) {
-        float dot = DOT(node->pln,origdir);
-        if (dot*dot > maxslidedot) {
-            slid = 0;
-            slidepos = tpos;
-        } else {
-            dot = (1.0-t)*PnRd;
-            slidepos.x = endpos.x - dot*node->pln.A;
-            slidepos.y = endpos.y - dot*node->pln.B;
-            slid = 1;
-            if ((node->pln.C >= 0 && node->pln.C < 0.75 && PnRd <= 0) ||
-                (node->pln.C <= 0 && node->pln.C > -0.75 && PnRd >= 0.0)) {
-                slidepos.z = endpos.z;
-                plane_pushout_xy(&slidepos,&node->pln,cyldot+0.01);
+        inasm_MAT_planedist(&endpos, &node->pln, &enddot);
+        eflags = 0;
+        if (enddot >= -cylmag) eflags |= 1;
+        if (enddot <= cylmag) eflags |= 2;
+        if ((sflags | eflags) == 3 &&
+            ((startdot < 0 && enddot >= startdot) ||
+             (startdot >= 0 && enddot <= startdot))) {
+            if (startdot < 0.0) {
+                if (startdot > -cyldot) mindist = startdot;
+                else mindist = -cyldot;
             } else {
-                slidepos.z = endpos.z - dot*node->pln.C;
-                plane_pushout(&slidepos,&node->pln,cyldot+0.01);
+                if (startdot < cyldot) mindist = startdot;
+                else mindist = cyldot;
+            }
+            inasm_MAT_dot(&dir, &node->pln, &PnRd);
+            if (PnRd == 0.0) goto far_side;
+            t = -(startdot - mindist) / PnRd;
+            if (t <= firstcolltime && t <= 1.0) {
+                AT_TIME(tpos,t);
+
+                /* Retry at the plane if the leading surface missed the triangle list. */
+                if (startdot >= 0.0) {
+                    if (sweep_state_start(&tpos,&node->pln,&cylinder,node->samecnt,node->sameidx,&tri) == 1) goto found;
+                    t2 = -startdot/PnRd;
+                    if (t2 > 1.0) t2 = 1;
+                    AT_TIME(tpos2,t2);
+                    if (sweep_state_start(&tpos2,&node->pln,&cylinder,node->samecnt,node->sameidx,&tri) != 1)
+                        goto far_side;
+                    t = t2;
+                } else {
+                    if (sweep_state_start(&tpos,&node->pln,&cylinder,node->oppcnt,node->oppidx,&tri) == 1) goto found;
+                    t2 = -startdot/PnRd;
+                    if (t2 > 1.0) t2 = 1;
+                    AT_TIME(tpos2,t2);
+                    if (sweep_state_start(&tpos2,&node->pln,&cylinder,node->oppcnt,node->oppidx,&tri) != 1)
+                        goto far_side;
+                    t = t2;
+                }
+found:
+                hittri = tri;
+                hitpln = &node->pln;
+                if (allow_slide) {
+                    float dot;
+                    inasm_MAT_dot(&origdir, &node->pln, &dot);
+                    if (dot*dot > maxslidedot) {
+                        slid = 0;
+                        slidepos = tpos;
+                    } else {
+                        dot = (1.0-t)*PnRd;
+                        slidepos.x = endpos.x - dot*node->pln.A;
+                        slidepos.y = endpos.y - dot*node->pln.B;
+                        slid = 1;
+                        if ((node->pln.C >= 0 && node->pln.C < 0.75 && PnRd <= 0.0) ||
+                            (node->pln.C <= 0 && node->pln.C > -0.75 && 0.0 <= PnRd)) {
+                            slidepos.z = endpos.z;
+                            plane_pushout_xy(&slidepos,&node->pln,cyldot+0.01);
+                        } else {
+                            slidepos.z = endpos.z - dot*node->pln.C;
+                            plane_pushout(&slidepos,&node->pln,cyldot+0.01);
+                        }
+                    }
+                }
+                firstcolltime = t;
+                hitpos = tpos;
             }
         }
-    }
-    firstcolltime = t;
-    hitpos = tpos;
 
 far_side:
-    sflags = (sflags ^ eflags) & eflags;
-    if (sflags & 1) {
-        if (node->posidx >= 0) cyl_bsp_coll_node(&nodes[node->posidx]);
-    } else if (sflags & 2) {
-        if (node->negidx >= 0) cyl_bsp_coll_node(&nodes[node->negidx]);
+        sflags = (sflags ^ eflags) & eflags;
+        if (sflags & 1) {
+            if (node->posidx >= 0) {
+                node = &nodes[node->posidx];
+                continue;
+            }
+        } else if (sflags & 2) {
+            if (node->negidx >= 0) {
+                node = &nodes[node->negidx];
+                continue;
+            }
+        }
+        break;
     }
 }
 

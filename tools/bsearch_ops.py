@@ -412,6 +412,12 @@ def edits(text, name, body):
                     yield f'type {ty}->{q}', rep((d.a, d.b, f'{ty} {others};\n{ind}{q} {S(it)};'))
         if it.c and it.c[0].k != 'init' and len(d.c) == 1:          # split initialiser
             pass
+    masked = strip_comments(t)
+    fresh = next(v for v in ('value', 'temp', 'current', 'saved', *(f'value{i}' for i in range(2, 99)))
+                 if v not in decls and not re.search(r'\b'+v+r'\b', masked))
+    types = re.findall(r'\b([A-Za-z_]\w*)\s*\*\s*\w+\s*[;,=)\[]', strip_comments(text[max(0, text.find(body)-400):text.find(body)])+masked)
+    values = ('int', 'float', *(p+' *' for p in [p for p in dict.fromkeys(types) if p not in ('return', 'sizeof', 'void', 'int', 'float')
+                                                 and not re.fullmatch(r'[A-Z0-9_]+', p)][:3]))
     names = list(decls)
     for i, v in enumerate(names):                                     # one variable for two roles
         for w in names:
@@ -554,17 +560,17 @@ def edits(text, name, body):
                 for q in cand[:40]:
                     if q is lhs or q.b-q.a > 160:
                         continue
-                    for ty in ('int', 'float', 'double'):
+                    for ty in (*values, 'double'):
                         isf = q.k in ('bin', 'call', 'cond', 'cast') or True
-                        if ty == 'double' and q.k in ('index', 'field'):
+                        if ty == 'double' and q.k in ('index', 'field') or ty[-1] == '*' and q.k in ('bin', 'cond') and q.op not in '+-':
                             continue
-                        yield f'capture {ty}', rep((s.a, s.b, '{\n'+ind+f'    {ty} value = {S(q)};\n{ind}    '
-                                                              + t[s.a:q.a]+'value'+t[q.b:s.b]+f'\n{ind}}}'))
+                        yield f'capture {ty}', rep((s.a, s.b, '{\n'+ind+f'    {ty}{"" if ty[-1] == "*" else " "}{fresh} = {S(q)};\n{ind}    '
+                                                              + t[s.a:q.a]+fresh+t[q.b:s.b]+f'\n{ind}}}'))
                 if s.k == 'expr' and lhs is not None and lhs.k == 'id' and S(lhs) in decls and s.c[0].op == '=':
                     d = decls[S(lhs)]
                     if not d[2]:
-                        yield 'named copy', rep((s.a, s.b, f'{{\n{ind}    {d[0]} {d[1]}value = {S(s.c[0].c[1])};\n{ind}    '
-                                                           f'{S(lhs)} = value;\n{ind}}}'))
+                        yield 'named copy', rep((s.a, s.b, f'{{\n{ind}    {d[0]} {d[1]}{fresh} = {S(s.c[0].c[1])};\n{ind}    '
+                                                           f'{S(lhs)} = {fresh};\n{ind}}}'))
                 if s.k == 'expr' and s.c[0].k == 'assign' and s.c[0].op == '=' and s.c[0].c[1].k == 'bin':
                     x, r = s.c[0], s.c[0].c[1]
                     if r.op in '+-*/|&^' and r.c[1].k != 'none':
@@ -603,9 +609,6 @@ def edits(text, name, body):
     line = lambda a: t.rfind('\n', 0, a)+1
     indent = lambda a: (lambda w: w if not w.strip() else '    ')(t[line(a):a])
     top = tree.c[lead-1].b if lead else tree.a+1
-    masked = strip_comments(t)
-    fresh = next(v for v in ('value', 'temp', 'current', 'saved', *(f'value{i}' for i in range(2, 99)))
-                 if v not in decls and not re.search(r'\b'+v+r'\b', masked))
     for B in blocks:                                                   # cache a repeated expression
         ss = B.c
         first = next((i for i, s in enumerate(ss) if s.k != 'decl'), len(ss))
@@ -627,8 +630,8 @@ def edits(text, name, body):
                     continue
                 at = ss[use[0][0]]
                 ind = indent(at.a)
-                for ty in (('int', 'float') if not re.search(r'\d\.\d|sizeof', key) else ('float',)):
-                    yield f'cache {ty}', rep((top, top, f'\n    {ty} {fresh};'), (at.a, at.a, f'{fresh} = {key};\n{ind}'),
+                for ty in (values if not re.search(r'\d\.\d|sizeof', key) else ('float',)):
+                    yield f'cache {ty}', rep((top, top, f'\n    {ty}{"" if ty[-1] == "*" else " "}{fresh};'), (at.a, at.a, f'{fresh} = {key};\n{ind}'),
                                              *[(q.a, q.b, fresh) for _, q in use])
         for v, d in decls.items():                                     # a reused variable gets one name per value
             if d[2] or d[4].c:

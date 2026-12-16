@@ -583,3 +583,28 @@ Data and scripts: research/round12/.
   optutil.c, perfchec.c and optsave.c each broke once during this split. `research/round12/bssord.py` prints the order for every file;
   run it in a worktree of the last commit and in the changed tree and compare before publishing. The allowed range is wide (about 20 of 25 positions), so
   it says little about where a declaration really was.
+
+## Reason, then search: the short loop for lanes (2026-12-15)
+
+Taken over from rayman_recon (its docs/BSEARCH.md, commit f994ff1), where long lanes used 35 to 90 million input tokens each, almost all of it the
+session reading itself again. Its first lanes with the short loop used 1 to 2 million in half an hour. They had no exact function yet at that
+point, so the cost per match is not known there. Measure it here (build/p4/cost.py) before scaling up.
+
+- `tools/packet.py`: one text per function, 1,500 to 6,000 tokens. New against Rayman: the original parameters and locals of the PS1 version, which exist for
+  32 of the 54 open functions, and `--type` for a structure definition.
+- `tools/round.py`: hand-written causes and the search in one command, with a record of every cause tried, so a trimmed or new session does not repeat them.
+- `tools/best_bodies.py`: best version per open function. Scoring only the body inside the current file hid good versions that need
+  their own declarations (camera_check_walls_ 952 instead of 7, tpath_alien_ 13,051 instead of 18). It scores both. 27 of 54 open functions are
+  within 155 points.
+- Lanes run with `-c model_auto_compact_token_limit=45000` and about six functions each.
+- `tools/bsearch.py` talks to its workers over plain pipes (a Codex sandbox refuses ProcessPoolExecutor), keeps its time limit inside a generation
+  (a 0.2 minute run on a 2 KB function took over two minutes) and can name a pointer-typed temporary.
+- One code segment per copy: measured on all 1,009 accepted base functions, of which 994 can be tested. Plain copies: 55 do not score 0. Own segments: 38. The tool now
+  takes the layout that agrees with the function compiled in place. With that and a fix for the filler after a copy, 25 remain.
+  `research/round12/batch_selftest.py` repeats the test; run it after every change of the scorer.
+- A recursive call was compared as a masked reference, so a recursive function could not reach 0. That hid cyl_bsp_coll_node_, which the lane had exact.
+
+**First result (2026-12-16).** Lanes r12b and r12c finished twelve functions in 55 minutes: four exact (4,444 bytes).
+draw_sniper_bullets_ waited only for `camera_keys`, confirmed by its data: four entries of seven floats, stepped with stride 28.
+cyl_bsp_coll_node_ visits the far child in a loop, not by recursion, and uses the original MAT_dot and MAT_planedist routines (D45).
+destroy_alien0_ tests the hidden flag inside the search loop and has a second loop counter. 1,194 to 1,198.

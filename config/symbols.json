@@ -16037,10 +16037,18 @@
   "camera_keys": {
    "va": "00490e4c",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:321)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "Initialised table in DGROUP: four entries of seven floats at 00490e4c, 00490e68, 00490e84, 00490ea0 (position, rotation, scale), zeros from 00490ebc. draw_sniper_bullets_ is its only user (21 fields) and reads entries key and key+1 with stride 28 for key 0..2, interpolating all seven fields. The last field grows from 4 to 9 and is passed as scale to make_xform_deg_xyzs_.",
+   "provenance": "Independent PC review round12",
+   "aliases": [],
+   "previous": {
+    "va": "00490e4c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:321)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "camera_noroll": {
    "aliases": [],
@@ -18373,8 +18381,8 @@
   "cyl_bsp_coll_node": {
    "va": "00409680",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "reviewed same-object placement, src/share/cyl_coll.c cyl_bsp_coll_ at 00409587",
+   "status": "matched",
+   "evidence": "src/share/cyl_coll.c cyl_bsp_coll_node_ full extent 1472",
    "provenance": "promote / src/share/cyl_coll.c",
    "aliases": [
     "bsp_sweep_node"
@@ -18382,9 +18390,9 @@
    "previous": {
     "va": "00409680",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#00409680 cyl_bsp_coll_node high | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
-    "provenance": "original",
+    "status": "hypothesis",
+    "evidence": "reviewed same-object placement, src/share/cyl_coll.c cyl_bsp_coll_ at 00409587",
+    "provenance": "promote / src/share/cyl_coll.c",
     "aliases": [
      "bsp_sweep_node"
     ],
@@ -18392,20 +18400,32 @@
      "va": "00409680",
      "kind": "func",
      "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
-     "provenance": "research/labels",
-     "aliases": []
+     "evidence": "research/mac/pc_names.csv#00409680 cyl_bsp_coll_node high | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
+     "provenance": "original",
+     "aliases": [
+      "bsp_sweep_node"
+     ],
+     "previous": {
+      "va": "00409680",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:120); alternatives=sweep_node",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "name_class": "original"
     },
-    "name_class": "original"
+    "name_class": "original",
+    "tu": "src/share/cyl_coll.c",
+    "witness": {
+     "public": "cyl_bsp_coll_",
+     "site": 4232583,
+     "target": 4232832,
+     "same_object": true
+    }
    },
    "name_class": "original",
-   "tu": "src/share/cyl_coll.c",
-   "witness": {
-    "public": "cyl_bsp_coll_",
-    "site": 4232583,
-    "target": 4232832,
-    "same_object": true
-   }
+   "tu": "src/share/cyl_coll.c"
   },
   "cyl_pt_in_tri": {
    "aliases": [],
@@ -21145,9 +21165,9 @@
   "destroy_alien0": {
    "va": "0043d224",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x43d25f call 0x402d04 SOUND_StopDup, 0x43d2ad call 0x403c38 SOUND_Lookup, 0x43d2d1 call 0x402db0 SOUND_Start3DDup, 0x43d2de call 0x417450 DISTANCE, 0x43d301 call 0x4797c0 __CHP. mac/pc_names high Mac +0003d044 | tr_alien PC 19/49 Mac 20/50 | bytes PC/Mac 1100/1268 | calls 17/17 | PS1 medium TR_ALIEN.CPP 2425-2636 | FP 5e-05, 1000, 1.5, 8 | called by destroy_alien | calls DISTANCE, DISTANCE2, strmatch, setup_alien_defaults, destroy_alien_quiet | same spacing to handle_pendulum_alien, destroy_alien",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c destroy_alien0_ full extent 1100",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [
     "object_explode"
    ],
@@ -21155,8 +21175,8 @@
    "previous": {
     "va": "0043d224",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0043d224 destroy_alien0 high | research/crosswalk/names.csv#0043d224 destroy_alien0 medium | reviewed same-object placement, src/main/tr_alien.c destroy_alien_ at 0043d6c9",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x43d25f call 0x402d04 SOUND_StopDup, 0x43d2ad call 0x403c38 SOUND_Lookup, 0x43d2d1 call 0x402db0 SOUND_Start3DDup, 0x43d2de call 0x417450 DISTANCE, 0x43d301 call 0x4797c0 __CHP. mac/pc_names high Mac +0003d044 | tr_alien PC 19/49 Mac 20/50 | bytes PC/Mac 1100/1268 | calls 17/17 | PS1 medium TR_ALIEN.CPP 2425-2636 | FP 5e-05, 1000, 1.5, 8 | called by destroy_alien | calls DISTANCE, DISTANCE2, strmatch, setup_alien_defaults, destroy_alien_quiet | same spacing to handle_pendulum_alien, destroy_alien",
     "provenance": "original",
     "aliases": [
      "object_explode"
@@ -21166,24 +21186,42 @@
      "va": "0043d224",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/tr_alien.c destroy_alien_ at 0043d6c9",
-     "provenance": "promote / src/main/tr_alien.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#0043d224 destroy_alien0 high | research/crosswalk/names.csv#0043d224 destroy_alien0 medium | reviewed same-object placement, src/main/tr_alien.c destroy_alien_ at 0043d6c9",
+     "provenance": "original",
+     "aliases": [
+      "object_explode"
+     ],
      "tu": "src/main/tr_alien.c",
      "previous": {
       "va": "0043d224",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1094)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/tr_alien.c destroy_alien_ at 0043d6c9",
+      "provenance": "promote / src/main/tr_alien.c",
+      "aliases": [],
+      "tu": "src/main/tr_alien.c",
+      "previous": {
+       "va": "0043d224",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_notes (docs/engine.md:1094)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "destroy_alien_",
+       "site": 4445897,
+       "target": 4444708,
+       "same_object": true
+      }
      },
      "witness": {
       "public": "destroy_alien_",
       "site": 4445897,
       "target": 4444708,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "destroy_alien_",
@@ -21192,12 +21230,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "destroy_alien_",
-    "site": 4445897,
-    "target": 4444708,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -22443,24 +22475,18 @@
    "aliases": [],
    "kind": "func",
    "va": "00433268",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/stats.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x4332d5 call 0x4797c0 __CHP, 0x4332f4 call 0x4797c0 __CHP, 0x4332fc call 0x4159d4 gf_text_bigwidth, 0x43331a call 0x4797c0 __CHP, 0x43332f call 0x415d8c gf_text_bigleft_zoom. mac/pc_names high Mac +00015aa0 | stats PC 12/16 Mac 11/15 | bytes PC/Mac 720/1020 | calls 3/3 | PS1 medium STATS.CPP 1349-1436 | FP 0.00390625, 1.5, 20 | called by stats_runstats | calls SOUND_SpotEffectDup, gf_text_bigwidth, gf_text_bigleft_zoom | same spacing to draw_stats_item, stats_registeralien",
-   "witness": {
-    "public": "stats_runstats_",
-    "site": 4401903,
-    "target": 4403816,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/stats.c",
+   "evidence": "src/main/stats.c draw_heads_item_ full extent 720",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "00433268",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/stats.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00433268 draw_heads_item high | research/crosswalk/names.csv#00433268 draw_heads_item medium | reviewed same-object placement, src/main/stats.c stats_runstats_ at 00432aef",
+    "evidence": "PC callee edges 0x4332d5 call 0x4797c0 __CHP, 0x4332f4 call 0x4797c0 __CHP, 0x4332fc call 0x4159d4 gf_text_bigwidth, 0x43331a call 0x4797c0 __CHP, 0x43332f call 0x415d8c gf_text_bigleft_zoom. mac/pc_names high Mac +00015aa0 | stats PC 12/16 Mac 11/15 | bytes PC/Mac 720/1020 | calls 3/3 | PS1 medium STATS.CPP 1349-1436 | FP 0.00390625, 1.5, 20 | called by stats_runstats | calls SOUND_SpotEffectDup, gf_text_bigwidth, gf_text_bigleft_zoom | same spacing to draw_stats_item, stats_registeralien",
     "witness": {
      "public": "stats_runstats_",
      "site": 4401903,
@@ -22473,14 +22499,30 @@
      "va": "00433268",
      "status": "hypothesis",
      "tu": "src/main/stats.c",
-     "provenance": "promote / src/main/stats.c",
-     "evidence": "reviewed same-object placement, src/main/stats.c stats_runstats_ at 00432aef",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00433268 draw_heads_item high | research/crosswalk/names.csv#00433268 draw_heads_item medium | reviewed same-object placement, src/main/stats.c stats_runstats_ at 00432aef",
      "witness": {
       "public": "stats_runstats_",
       "site": 4401903,
       "target": 4403816,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00433268",
+      "status": "hypothesis",
+      "tu": "src/main/stats.c",
+      "provenance": "promote / src/main/stats.c",
+      "evidence": "reviewed same-object placement, src/main/stats.c stats_runstats_ at 00432aef",
+      "witness": {
+       "public": "stats_runstats_",
+       "site": 4401903,
+       "target": 4403816,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -22755,10 +22797,20 @@
    "kind": "func",
    "va": "0041eb10",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0041eb10 draw_sniper_bullets high | research/crosswalk/names.csv#0041eb10 draw_sniper_bullets medium",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c draw_sniper_bullets_ full extent 1152",
+   "name_class": "original",
+   "tu": "src/main/traverse.c",
+   "previous": {
+    "kind": "func",
+    "va": "0041eb10",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#0041eb10 draw_sniper_bullets high | research/crosswalk/names.csv#0041eb10 draw_sniper_bullets medium",
+    "name_class": "original"
+   }
   },
   "draw_sniper_overlay": {
    "aliases": [],

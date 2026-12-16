@@ -24,21 +24,22 @@ def listing(code, base):
     return [(i.address, bytes(i.bytes), f'{i.mnemonic} {i.op_str}'.strip()) for i in MD.disasm(code, base)]
 
 
-def regions(u, got, limit):
-    a, b = listing(u.want, u.va), listing(got, u.va)
+def differences(u, got, limit=10**9):
+    """Lines that show the original and compiled instructions of every region that does not align."""
+    a, b, out = listing(u.want, u.va), listing(got, u.va), []
     shown = 0
     for op, l, r, x, y in difflib.SequenceMatcher(None, [i[1] for i in a], [i[1] for i in b], autojunk=False).get_opcodes():
         if op == 'equal':
             continue
         shown += 1
         if shown > limit:
-            print('... more regions')
-            return
-        print(f'-- {a[l][0] if l < len(a) else u.va+u.size:08x} original {r-l} compiled {y-x}')
+            return out+['... more regions']
+        out.append(f'-- {a[l][0] if l < len(a) else u.va+u.size:08x} original {r-l} compiled {y-x}')
         for k in range(min(max(r-l, y-x), 40)):
             p = a[l+k][2] if l+k < r else ''
             q = b[x+k][2] if x+k < y else ''
-            print(f'  {p:46.46}| {q}')
+            out.append(f'  {p:46.46}| {q}')
+    return out
 
 
 def main():
@@ -78,7 +79,7 @@ def main():
             else:
                 print(f'{i:4} does not compile: {notes[i]}')
         if a.diff and rows and rows[0] in res:
-            regions(u, B.CODE[res[rows[0]][0]], a.diff)
+            print('\n'.join(differences(u, B.CODE[res[rows[0]][0]], a.diff)))
 
 
 if __name__ == '__main__':

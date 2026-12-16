@@ -560,19 +560,22 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
     }
 }
 
-/* UNRESOLVED: shape */
 void draw_heads_item(int i, float posfrac, int skip, int speed)
 {
-    int x;
     float textzoom;
-    int y, halfwidth;
-    int line, n, non;
+    int text_index;
+    int halfwidth;
+    int y;
+    int line, n;
+    int x;
+    int non;
 
     textzoom = ROW_VALUE(3) / 256.0;
     x = (int)ROW_VALUE(0);
     y = (int)ROW_VALUE(1);
-    halfwidth = (int)(gf_text_bigwidth(text[i+2]) * textzoom * 0.5);
-    gf_text_bigleft_zoom(0, x - halfwidth, y, text[i+2], textzoom);
+    text_index = i + 2;
+    halfwidth = (int)(gf_text_bigwidth(text[text_index]) * textzoom * 0.5);
+    gf_text_bigleft_zoom(0, x - halfwidth, y, text[text_index], textzoom);
     if (skip) stats.bardelay = 0;
     /* Skip fills the list in one pass. Otherwise reveal one head per beat. */
     if (stats.bardelay == 0.0 && i == stats.n) {
@@ -586,13 +589,13 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
                     newhead->model = &enemies[1];
                     MOTION(newhead).vpn = newhead->vpnz = MOTION(newhead).tilt = 0;
                     MOTION(newhead).scale = 0.8;
-                    n = stats.stats[i];
-                    non = stats.headsperline;
-                    if (n >= non) {
-                        non = stats.maxheads - non;
-                        n -= stats.headsperline;
+                    if (stats.stats[i] >= stats.headsperline) {
                         line = 1;
+                        non = stats.maxheads - stats.headsperline;
+                        n = stats.stats[i] - stats.headsperline;
                     } else {
+                        n = stats.stats[i];
+                        non = stats.headsperline;
                         line = 0;
                     }
                     MOTION(newhead).pos.x = 20.0 * (n + 1) / (non + 1) - 10.0;

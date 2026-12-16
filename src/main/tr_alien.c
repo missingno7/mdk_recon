@@ -26,8 +26,8 @@ extern alien_data *alternate_target;
 extern Bullet bullets[3];
 
 #include "tr_sounds.h"
-extern int effects_detail, commander_death_delay;
-extern badguy *temporary_debris_models;
+extern int effects_detail, exit_alarm_ticks;
+extern badguy *debris;
 extern alien_data aliens[400];
 
 void SOUND_StopDup(s3d *snd);
@@ -1159,16 +1159,19 @@ void handle_pendulum_alien(alien_data *alien)
     alien->linecolour = 1;
 }
 
-/* UNRESOLVED: shape */
 void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
 {
-    arena_struct *arena;
-    badguy *debris;
-    chunk *head, *piece;
     ssam *sample;
-    float dist, height, frame_height, dz;
-    int i, j;
-    Point3D velocity;
+    badguy *debris_model;
+    chunk *piece;
+    int j;
+    float dist;
+    float height;
+    int i;
+    int n;
+    float dz;
+    float frame_height;
+    arena_struct *arena;
 
     for (i = 0; i < 8; ++i) {
         if (!alien->wounds[i]) continue;
@@ -1181,7 +1184,7 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
         alien->ambname = 0;
     }
     if (alien->action == 15)
-        commander_death_delay = 10;
+        exit_alarm_ticks = 10;
     if (alien->diesound && *alien->diesound != 0)
         sample = SOUND_Lookup(alien->diesound);
     else
@@ -1198,40 +1201,45 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
     }
 
     arena = alien->arena;
-    debris = alien->model->debris;
-    if (debris && debris->overlaid && !debris->objlist) {
-        debris = make_enemy_clone(debris);
-        if (debris) {
-            debris->debris = temporary_debris_models;
-            temporary_debris_models = debris;
-            debris->epad = 255;
+    debris_model = alien->model->debris;
+    if (debris_model && debris_model->overlaid && !debris_model->objlist) {
+        debris_model = make_enemy_clone(debris_model);
+        if (debris_model) {
+            badguy **head = &debris;
+            debris_model->debris = *head;
+            *head = debris_model;
+            debris_model->epad = 255;
         }
     }
-    head = (chunk *)&arena->chunk;
-    if (debris) {
-        for (i = 0; i < debris->numobjs; ++i) {
+    if (debris_model) {
+        for (n = 0; n < debris_model->numobjs; ++n) {
+            int hidden = 0;
             for (j = 0; j < alien->model->numobjs; ++j) {
-                if (strmatch(alien->model->objlist[j].oname, debris->objlist[i].oname))
+                if (strmatch(alien->model->objlist[j].oname, debris_model->objlist[n].oname)) {
+                    if (alien->objhideflags & (1UL << j))
+                        hidden = 1;
                     break;
+                }
             }
-            if (j == alien->model->numobjs || !(alien->objhideflags & (1UL << j))) {
-                piece = CHUNK_GetNewChunk(head, 30);
+            if (!hidden) {
+                piece = CHUNK_GetNewChunk((chunk *)&arena->chunk, 30);
                 if (piece)
-                    CHUNK_SetupDebris(piece, alien, &debris->objlist[i], debris->matlkup);
+                    CHUNK_SetupDebris(piece, alien, &debris_model->objlist[n], debris_model->matlkup);
             }
         }
         if (effects_detail) {
-            for (i = 0; i < 32; ++i) {
+            Point3D velocity;
+            for (n = 0; n < 32; ++n) {
                 velocity.x = (rand() - 0x4000) * (1.0 / 16384) + alien->moved.x;
                 velocity.y = (rand() - 0x4000) * (1.0 / 16384) + alien->moved.y;
                 velocity.z = (rand() - 0x800) * (1.0 / 16384) + alien->moved.z;
-                if (!CHUNK_CreateSlime(alien->rmat, &velocity, head, rand() * 0.00005 + 5.0))
+                if (!CHUNK_CreateSlime(alien->rmat, &velocity, (chunk *)&arena->chunk, rand() * 0.00005 + 5.0))
                     break;
             }
         }
     } else {
-        for (i = 0; i < 16; ++i) {
-            piece = CHUNK_GetNewChunk(head, 20);
+        for (n = 0; n < 16; ++n) {
+            piece = CHUNK_GetNewChunk((chunk *)&arena->chunk, 20);
             if (piece)
                 CHUNK_Setup(piece, &alien->pos, 1.0f, 48, 16);
         }
@@ -1252,15 +1260,14 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
     setup_alien_defaults(alien);
     alien->vpn = yaw;
     dist = DISTANCE2(&VIEW.vrp, pos);
-    dz = VIEW.vrp.z + 5.0 - pos->z;
+    dz = VIEW.vrp.z + 5.0;
+    dz -= pos->z;
     if (fabs(dist) > 5.0 || fabs(dz) > 8.0)
         alien->vpnz = atand2pos(dz, dist);
-    else
-        alien->vpnz = 0;
+    alien->last_vpn = yaw;
     alien->iframeno = -1;
     alien->frameno = -1;
     alien->hitpts = 0;
-    alien->last_vpn = yaw;
     alien->flags |= 0x20;
     alien->scale = height / frame_height * 1.5;
 }
@@ -1329,7 +1336,7 @@ void destroy_alien_quiet(alien_data *alien)
     if (alien == alternate_target)
         alternate_target = 0;
     if (alien->action == 15)
-        commander_death_delay = 10;
+        exit_alarm_ticks = 10;
     if (alien->model && alien->model != &enemies[0] && alien->model != &enemies[1])
         free_enemy_clone(alien->model);
 

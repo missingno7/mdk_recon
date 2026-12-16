@@ -33,6 +33,38 @@ def normal(i, sites):
     return (i.mnemonic+' '+R8.sub('r8', R16.sub('r16', R32.sub('r32', op)))).strip()
 
 
+class Corpus:
+    """The original code of every accepted function, as one line of normalised instructions each."""
+    def __init__(self):
+        self.img = pe.load()
+        self.sites = set(self.img.reloc_sites())
+        self.md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        self.rows = [(row['size'], tu, name, int(row['va'], 16)) for tu, t in load_json('recovery.json')['tus'].items()
+                     if t.get('profile') == 'base' and tu.endswith('.c') for name, row in t['functions'].items()]
+        self.text = {}
+
+    def decode(self, va, size):
+        ins = list(self.md.disasm(bytes(self.img.read_va(va, size)), va))
+        return ins, [normal(i, self.sites) for i in ins]
+
+    def search(self, want, whole=True):
+        """[(size, tu, name, va, instructions, first, last)] of the functions that contain the pattern, shortest first."""
+        rx, hits = re.compile(r'(?<![^ ])'+want+r'(?![^;])' if whole else want), []
+        for size, tu, name, va in self.rows:
+            if va not in self.text:
+                self.text[va] = self.decode(va, size)
+            ins, text = self.text[va]
+            m = rx.search('; '.join(text))
+            if m:
+                starts, o = [], 0
+                for x in text:
+                    starts.append(o)
+                    o += len(x)+2
+                hits.append((size, tu, name, va, ins, max(j for j, s in enumerate(starts) if s <= m.start()),
+                             max(j for j, s in enumerate(starts) if s < m.end())))
+        return sorted(hits, key=lambda h: h[:3])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('pattern', nargs='?')
@@ -41,16 +73,9 @@ def main():
     ap.add_argument('--max', type=int, default=12)
     ap.add_argument('--ctx', type=int, default=2)
     a = ap.parse_args()
-    img = pe.load()
-    sites = set(img.reloc_sites())
-    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-
-    def code(va, size):
-        return list(md.disasm(bytes(img.read_va(va, size)), va))
-
+    c = Corpus()
     if a.at or a.show:
-        va, n = int((a.at or a.show)[0], 16), int((a.at or a.show)[1])
-        seq = [normal(i, sites) for i in code(va, 16*n)[:n]]
+        seq = c.decode(int((a.at or a.show)[0], 16), 16*int((a.at or a.show)[1]))[1][:int((a.at or a.show)[1])]
         print('; '.join(seq))
         if a.show:
             return
@@ -59,26 +84,11 @@ def main():
         want = a.pattern
     else:
         ap.error('give a pattern, --at or --show')
-    rx, hits = re.compile(r'(?<![^ ])'+want+r'(?![^;])' if a.at else want), []
-    for tu, t in load_json('recovery.json')['tus'].items():
-        if t.get('profile') != 'base' or not tu.endswith('.c'):
-            continue
-        for name, row in t['functions'].items():
-            ins = code(int(row['va'], 16), row['size'])
-            text = [normal(i, sites) for i in ins]
-            line, starts, o = '; '.join(text), [], 0
-            for x in text:
-                starts.append(o)
-                o += len(x)+2
-            for m in rx.finditer(line):
-                k = max(j for j, s in enumerate(starts) if s <= m.start())
-                e = max(j for j, s in enumerate(starts) if s < m.end())
-                hits.append((row['size'], tu, name, ins[max(0, k-a.ctx):e+a.ctx+1]))
-                break
+    hits = c.search(want, bool(a.at))
     print(len(hits), 'accepted functions contain it (shortest first)')
-    for size, tu, name, ins in sorted(hits, key=lambda h: h[:3])[:a.max]:
+    for size, tu, name, va, ins, k, e in hits[:a.max]:
         print(f'\n{tu} {name} {size} B')
-        for i in ins:
+        for i in ins[max(0, k-a.ctx):e+a.ctx+1]:
             print(f'  {i.address:08x} {i.mnemonic} {i.op_str}')
 
 
