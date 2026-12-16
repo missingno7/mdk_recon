@@ -610,11 +610,21 @@ cyl_bsp_coll_node_ visits the far child in a loop, not by recursion, and uses th
 destroy_alien0_ tests the hidden flag inside the search loop and has a second loop counter. 1,194 to 1,198.
 
 **Cost: no clear saving per match yet.** In weighted tokens (cached input at a tenth, output eightfold, `research/round12/lane_cost.py`) round 11 spent 6.87M on seven lanes and 51 functions, and
-the project gained nine functions (1,182 to 1,191), about 0.76M each. Part of those nine came from the supervisor's structure probe, not from a lane. Lanes r12a, r12b and r12c stand at 2.85M
-for four, about 0.71M each, with r12a still running. The mean context fell from 57k to 32k. The functions differ and this wave started from round 11's near misses, so the two numbers do not
+the project gained nine functions (1,182 to 1,191), about 0.76M each. Part of those nine came from the supervisor's structure probe, not from a lane. Lanes r12a, r12b and r12c spent 3.11M
+for four, about 0.78M each (r12a, 1.26M, found none). The mean context fell from 57k to 32k. The functions differ and this wave started from round 11's near misses, so the two numbers do not
 show that the short loop is cheaper. The count "exact files" of the tool covers only `build/lanes` and includes reduced copies; count accepted functions instead.
 
 **Negative result: walking over stack layouts (2026-12-16).** In eight open functions every instruction is right and only stack homes differ (tmove_bullet_, draw_effect_, camera_check_walls_,
 write_palette_, setup_alien_draw_, hit_vec_bbox_2_noz_, tpath_alien_, hit_vec_bbox_2_). `bsearch.py --walk` keeps all versions with the right instructions instead of the best scores.
 One and a half minutes each gave 72 to 8,549 layouts per function and no exact one; only hit_vec_bbox_2_ improved (55 to 41). In five of them versions exist where all wrong homes are right, but then at least
 4 to 63 others are wrong. In draw_effect_ no version corrected any of the three. Likely cause: our set of variables differs from the original's. The lane brief now says so.
+
+**Further results (2026-12-16).**
+- optperf_draw_ is STRICT (1,199). The submitted winding and the texture corners were wrong in our version. The original frame holds three texture corners, 8 untouched bytes and three
+  vertices as one object. Two separate arrays score about 1,580, a structure with three corners 46, with four corners 0. That the corners and vertices form one object and that there is room for
+  a fourth corner is measured. The type and its names are ours. `angle` (00491390) is confirmed by its five uses, all in this function.
+- draw_arena_: FAN_Show runs only when `option_a` is set (004189c5 jumps past it). Corrected in src, the function is still open.
+- load_menu_ (00429100) is byte-exact only with a hand-computed offset into `save_names` and a cast to double on an integer argument (research/round12/leads). Not published. The plain
+  version scores 58 in place: one addition at 00429511 uses the other register. Tried without effect: save entries as a structure, 80 spellings of that site in place, 1,936 combinations of
+  both file name sites in the batch, globals as structure members, 106,000 search variants. Its batch score (110) and its score in place (58) disagree, so use `research/round12/inplace_diff.py` there.
+- airstrike_anim_: the version that scored 5 writes through an uninitialised pointer. The best valid one scores 15.

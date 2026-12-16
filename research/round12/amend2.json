@@ -1,0 +1,11 @@
+[
+ {
+  "name": "angle",
+  "va": "00491390",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Four zero bytes in DGROUP between show_raw (0049138c, optperf.c) and save_name (00491394, optsave.c). All five fields that refer to it are in optperf_draw_ (0042aa71, 0042aa83, 0042aaa2, 0042aaba, 0042aaca). The float is passed to sincosd plain, plus 120 and plus 240, then advanced by 3 per frame: the rotation of the test triangle in degrees."
+ }
+]

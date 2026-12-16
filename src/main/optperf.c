@@ -190,54 +190,56 @@ int __stdcall primary_adapter(DrawGUID *, char *, char *, void *);
 
 #define CLIP(v,lo,hi) if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi)
 
-/* UNRESOLVED: extent 844 != 824 */
 void optperf_draw(void)
 {
-    TexUV uv2, uv1, uv3;
-    struct Vertex v[3];
+    struct {                    /* one object in the original frame. Names are ours. */
+        TexUV uv[4];            /* square texture, the triangle leaves corner 3 unset */
+        struct Vertex v[3];
+    } tri;
     matdef **saved = materials.active_textures;
     int x, y;
-    float s1, c1, s2, c2, s3, c3;
-    float ax, ay, bx, by, cx, cy;
+    float ay, ax, by, bx, cx, cy;
+    float s[3], c[3];
     matdef *texture = &test_texture;
 
     begin_scene();
     begin_batch(&main_batch);
     materials.active_textures = &texture;
-    sincosd(angle, &s1, &c1);
-    sincosd(angle + 120.0, &s2, &c2);
-    sincosd(angle + 240.0, &s3, &c3);
+    sincosd(angle, &s[0], &c[0]);
+    sincosd(angle + 120.0, &s[1], &c[1]);
+    sincosd(angle + 240.0, &s[2], &c[2]);
     angle += 3.0;
-    ax = s1 * 80;
-    ay = c1 * 50;
-    bx = s2 * 80;
-    by = c2 * 50;
-    cx = s3 * 80;
-    cy = c3 * 50;
-    v[0].z = v[1].z = v[2].z = 0;
-    v[0].position[2] = 100;
-    v[1].position[2] = 75;
-    v[2].position[2] = 50;
-    uv1.u = uv3.v = 254;
-    uv2.u = uv2.v = uv1.v = uv3.u = 1;
+    ax = s[0] * 80;
+    ay = c[0] * 50;
+    bx = s[1] * 80;
+    by = c[1] * 50;
+    cx = s[2] * 80;
+    cy = c[2] * 50;
+    tri.v[2].z = tri.v[1].z = tri.v[0].z = 0;
+    tri.v[0].position[2] = 100;
+    tri.v[1].position[2] = 75;
+    tri.v[2].position[2] = 50;
+    tri.uv[0].v = tri.uv[0].u = 1;
+    tri.uv[1].u = 254;
+    tri.uv[1].v = 1;
+    tri.uv[2].u = 1;
+    tri.uv[2].v = 254;
     tri_is_floor = 0;
     for (y = 0; y < 8; ++y) {
         for (x = 0; x < 12; ++x) {
-            float dx = x * (580.0f / 12);
-            float dy = y * (146.0f / 8);
-            v[0].x = ax + dx + (10 + 580.0f/24);
-            v[0].y = ay + dy + (210 + 146.0f/16);
-            v[1].x = bx + dx + (10 + 580.0f/24);
-            v[1].y = by + dy + (210 + 146.0f/16);
-            v[2].x = cx + dx + (10 + 580.0f/24);
-            v[2].y = cy + dy + (210 + 146.0f/16);
-            CLIP(v[0].x, 10, 590);
-            CLIP(v[1].x, 10, 590);
-            CLIP(v[2].x, 10, 590);
-            CLIP(v[0].y, 210, 356);
-            CLIP(v[1].y, 210, 356);
-            CLIP(v[2].y, 210, 356);
-            d3d_submit_triangle(0, 1, &v[0], &v[1], &v[2], &uv1, &uv2, &uv3, 0);
+            tri.v[0].x = ax + x * (580.0f / 12) + (10 + 580.0f / 24);
+            tri.v[0].y = ay + (y * (146.0f / 8)) + (210 + 146.0f / 16);
+            tri.v[1].x = bx + x * (580.0f / 12) + (10 + 580.0f / 24);
+            tri.v[1].y = by + (y * (146.0f / 8)) + (210 + 146.0f / 16);
+            tri.v[2].x = cx + x * (580.0f / 12) + (10 + 580.0f / 24);
+            tri.v[2].y = cy + (y * (146.0f / 8)) + (210 + 146.0f / 16);
+            CLIP(tri.v[0].x, 10, 590);
+            CLIP(tri.v[1].x, 10, 590);
+            CLIP(tri.v[2].x, 10, 590);
+            CLIP(tri.v[0].y, 210, 356);
+            CLIP(tri.v[1].y, 210, 356);
+            CLIP(tri.v[2].y, 210, 356);
+            d3d_submit_triangle(0, 1, &tri.v[1], &tri.v[0], &tri.v[2], &tri.uv[1], &tri.uv[0], &tri.uv[2], 0);
         }
     }
     end_batch(&main_batch);

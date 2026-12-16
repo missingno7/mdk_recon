@@ -12975,6 +12975,14 @@
    "provenance": "research/labels",
    "aliases": []
   },
+  "angle": {
+   "kind": "data",
+   "va": "00491390",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round12",
+   "evidence": "Four zero bytes in DGROUP between show_raw (0049138c, optperf.c) and save_name (00491394, optsave.c). All five fields that refer to it are in optperf_draw_ (0042aa71, 0042aa83, 0042aaa2, 0042aaba, 0042aaca). The float is passed to sincosd plain, plus 120 and plus 240, then advanced by 3 per frame: the rotation of the test triangle in degrees."
+  },
   "angle_to_me_alien": {
    "va": "004612e0",
    "kind": "func",
@@ -40799,26 +40807,20 @@
    ],
    "kind": "func",
    "va": "0042aa30",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/optperf.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x42aa4f call 0x472730 begin_scene, 0x42aa5c call 0x4710a8 begin_batch, 0x42aa78 call 0x440288 sincosd, 0x42aa97 call 0x440288 sincosd, 0x42aab3 call 0x440288 sincosd. mac/pc_names high Mac +00078ffc | optperf PC 3/8 Mac 3/6 | bytes PC/Mac 824/908 | calls 8/4 | FP 18.25, 240, 34.1667, 48.3333, 120, 80 | called by optperf_action | calls sincosd | same spacing to optperf_finit, draw_bar",
-   "witness": {
-    "public": "optperf_action_",
-    "site": 4370173,
-    "target": 4368944,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/optperf.c",
+   "evidence": "src/main/optperf.c optperf_draw_ full extent 824",
    "previous": {
     "aliases": [
      "performance_grid"
     ],
     "kind": "func",
     "va": "0042aa30",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/optperf.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0042aa30 optperf_draw high | reviewed same-object placement, src/main/optperf.c performance_menu_ at 0042aefd",
+    "evidence": "PC callee edges 0x42aa4f call 0x472730 begin_scene, 0x42aa5c call 0x4710a8 begin_batch, 0x42aa78 call 0x440288 sincosd, 0x42aa97 call 0x440288 sincosd, 0x42aab3 call 0x440288 sincosd. mac/pc_names high Mac +00078ffc | optperf PC 3/8 Mac 3/6 | bytes PC/Mac 824/908 | calls 8/4 | FP 18.25, 240, 34.1667, 48.3333, 120, 80 | called by optperf_action | calls sincosd | same spacing to optperf_finit, draw_bar",
     "witness": {
      "public": "optperf_action_",
      "site": 4370173,
@@ -40826,19 +40828,37 @@
      "same_object": true
     },
     "previous": {
-     "aliases": [],
+     "aliases": [
+      "performance_grid"
+     ],
      "kind": "func",
      "va": "0042aa30",
      "status": "hypothesis",
      "tu": "src/main/optperf.c",
-     "provenance": "promote / src/main/optperf.c",
-     "evidence": "reviewed same-object placement, src/main/optperf.c performance_menu_ at 0042aefd",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0042aa30 optperf_draw high | reviewed same-object placement, src/main/optperf.c performance_menu_ at 0042aefd",
      "witness": {
-      "public": "performance_menu_",
+      "public": "optperf_action_",
       "site": 4370173,
       "target": 4368944,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0042aa30",
+      "status": "hypothesis",
+      "tu": "src/main/optperf.c",
+      "provenance": "promote / src/main/optperf.c",
+      "evidence": "reviewed same-object placement, src/main/optperf.c performance_menu_ at 0042aefd",
+      "witness": {
+       "public": "performance_menu_",
+       "site": 4370173,
+       "target": 4368944,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },

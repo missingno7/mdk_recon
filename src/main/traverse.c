@@ -556,8 +556,8 @@ void draw_arena(arena_struct *arena)
                 DrawAxisBox(&lo, &hi);
             }
         }
+        FAN_Show(arena);
     }
-    FAN_Show(arena);
     end_batch(&main_batch);
 }
 
