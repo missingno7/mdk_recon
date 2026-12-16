@@ -2,6 +2,7 @@
 #include "tr_bull.h"
 #include "state.h"
 #include "plane.h"
+#include "inasm.h"
 
 extern int bullet_view_mode, stereo_eye;
 typedef struct { int frames, offset[1]; } Animation;
@@ -62,7 +63,7 @@ extern int damp_activepowerup;
 extern int hit_vec_bbox_ugly(Point3D *p1, Point3D *p2, BoundBox *box);
 extern void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *atriindx);
 extern int damp_arenashowon;
-extern Point3D bullet_cylinder;
+extern Point3D mortar_extents;
 
 extern Triangle *cyl_bsp_coll(Point3D *,Point3D *,Point3D *,Point3D *,int,BspNode *,Triangle *,Point3D *,float,Plane3D **,void (*)(Plane3D *,Triangle *,Point3D *,int));
 extern void stats_registeralienkill(alien_data *), destroy_alien1(alien_data *);
@@ -351,55 +352,59 @@ void reset_bullet_camera(bullet_data *b)
     b->campos.y=b->pos.y-b->camdist*sv*cz;
     b->campos.z=b->pos.z+b->camdist*sz;
 }
-/* UNRESOLVED: same-size */
 void tmove_bullet(bullet_data *b)
 {
-    Point3D hit, oldpos, velocity;
-    alien_data *a,*hit_alien=0;
-    BspNode *node;
-    arena_struct *arena;
+    Point3D oldpos, velocity;
+    arena_struct *wall_arena, *arena;
     Triangle *triangle;
+    int tri, hitpart;
+    float s;
+    alien_data *hit_alien=0;
     Plane3D *plane;
-    int i,part,tri,hitpart,hittri;
-    float side,normal_speed,reflect_xy,reflect_z,s,c;
+    BspNode *node;
+    int i, hittri;
+    float reflect_xy, side, reflect_z, normal_speed, c;
+    Point3D hit;
+    int part;
+    alien_data *a;
     if (b->state>1 && b->timer2>0) {
         if (b->timer>0) {
-            int type;
-            b->timer-=g_frame_ticks;
-            type=b->type;
-            if (type!=4 && type!=2 && type!=3) {
-                b->camdist-=g_frame_dt*5.0f;
+            b->timer-=g_timing.g_frame_ticks;
+            if (b->type!=4 && b->type!=2 && b->type!=3) {
+                b->camdist-=g_timing.g_frame_dt*5.0f;
                 reset_bullet_camera(b);
             }
         }
-        b->timer2-=g_frame_ticks;
+        b->timer2-=g_timing.g_frame_ticks;
         if (b->timer2<=0) b->state=0;
         return;
     }
     oldpos=b->pos;
     b->moveme(b);
     if (!(b->bflags&1)) {
-        for (i=0;i<2;i++) {
-            if (!i) a=damp_arena->alive_alien;
+        Point3D *pos;
+
+        for (i=0,pos=&b->pos;i<2;i++) {
+            if (!i) a=damp_loc.player_arena->alive_alien;
             else {
-                if (!damp_arenashowon || !damp_arenashow || damp_mat_loading) continue;
-                a=damp_arenashow->alive_alien;
+                if (!damp_loc.arenashowon || !damp_loc.arenashow || damp_loc.mat_loading) continue;
+                a=damp_loc.arenashow->alive_alien;
             }
             for (;a;a=a->next) {
-                if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&0x10) || (a->flags&0x20)) continue;
-                if (hit_vec_bbox_ugly(&oldpos,&b->pos,&HIT_BOX(a))) {
-                    find_hit(&oldpos,&b->pos,a,&part,&tri);
+                if (!a->alive || !a->hitpts || (a->flags&0x10) || (a->flags&0x20)) continue;
+                if (hit_vec_bbox_ugly(&oldpos,pos,&a->bbox)) {
+                    find_hit(&oldpos,pos,a,&part,&tri);
                     if (part>=0) { hit_alien=a; hitpart=part; hittri=tri; }
                 }
             }
         }
         if (b->type==4) {
-            arena=damp_arena;
-            triangle=cyl_bsp_coll(&oldpos,&b->pos,&bullet_cylinder,&hit,0,arena->nodes,arena->tris,arena->verts,0,&plane,0);
+            arena=damp_loc.player_arena;
+            triangle=cyl_bsp_coll(&oldpos,pos,&mortar_extents,&hit,0,arena->nodes,arena->tris,arena->verts,0,&plane,0);
             if (!triangle) {
-                arena=damp_arenashow;
-                if (arena && !damp_mat_loading)
-                    triangle=cyl_bsp_coll(&oldpos,&b->pos,&bullet_cylinder,&hit,0,arena->nodes,arena->tris,arena->verts,0,&plane,0);
+                arena=damp_loc.arenashow;
+                if (arena && !damp_loc.mat_loading)
+                    triangle=cyl_bsp_coll(&oldpos,pos,&mortar_extents,&hit,0,arena->nodes,arena->tris,arena->verts,0,&plane,0);
             }
             if (triangle) {
                 current_mortar=b;
@@ -409,12 +414,10 @@ void tmove_bullet(bullet_data *b)
                 }
                 sincosd(b->vpn,&s,&c);
                 velocity.x=b->speed*c; velocity.y=b->speed*s; velocity.z=b->zspeed;
-                normal_speed=DOT(*plane,velocity);
-                reflect_xy*=normal_speed;
-                reflect_z*=normal_speed;
-                velocity.x-=reflect_xy*plane->A;
-                velocity.y-=reflect_xy*plane->B;
-                velocity.z-=reflect_z*plane->C;
+                inasm_MAT_dot((Point3D *)plane, &velocity, &normal_speed);
+                velocity.x-=reflect_xy*normal_speed*plane->A;
+                velocity.y-=reflect_xy*normal_speed*plane->B;
+                velocity.z-=reflect_z*normal_speed*plane->C;
                 b->pos=hit; b->zspeed=velocity.z;
                 if (b->zspeed>0 && b->zspeed<4) b->zspeed=0;
                 b->speed=(float)sqrt(velocity.x*velocity.x+velocity.y*velocity.y);
@@ -422,73 +425,71 @@ void tmove_bullet(bullet_data *b)
                 if (b->timer>15 && b->speed<0.5 && b->zspeed<1.0) b->timer=15;
             }
         } else {
-            arena=damp_arena;
-            node=intersect_bsp(&oldpos,&b->pos,arena->nodes,arena->tris,arena->verts,&hit);
+            arena=damp_loc.player_arena;
+            wall_arena=arena;
+            node=intersect_bsp(&oldpos,pos,arena->nodes,arena->tris,arena->verts,&hit);
             if (!node) {
-                arena=damp_arenashow;
-                if (arena && !damp_mat_loading)
-                    node=intersect_bsp(&oldpos,&b->pos,arena->nodes,arena->tris,arena->verts,&hit);
+                arena=damp_loc.arenashow;
+                wall_arena=arena;
+                if (arena && !damp_loc.mat_loading)
+                    node=intersect_bsp(&oldpos,pos,arena->nodes,arena->tris,arena->verts,&hit);
             }
             if (node) {
-                plane=&node->pln;
-                side=oldpos.x*plane->A;
-                side+=oldpos.y*plane->B;
-                side+=oldpos.z*plane->C;
-                side+=plane->D;
-                if (side>0.0) side=1.0; else side=-1.0;
-                hit.x+=side*plane->A; hit.y+=side*plane->B; hit.z+=side*plane->C;
+                inasm_MAT_planedist(&oldpos, &node->pln, &side);
+                if (side<=0) side=-1.0; else side=1.0;
+                hit.x+=side*node->pln.A; hit.y+=side*node->pln.B; hit.z+=side*node->pln.C;
                 if (b->type==2 || b->type==3) {
-                    BulletHitWall(arena,b,1,0,&hit,&oldpos);
+                    BulletHitWall(wall_arena,b,1,0,&hit,&oldpos);
                     b->pos=hit; bullet_grenade_explode(b,150,25.0f,0); return;
                 }
                 b->state=4; b->timer=0; b->timer2=30; b->frame=0;
-                BulletHitWall(arena,b,1,8,&hit,&oldpos);
+                BulletHitWall(wall_arena,b,1,8,&hit,&oldpos);
                 return;
             }
         }
     }
-    b->timer-=g_frame_ticks;
+    b->timer-=g_timing.g_frame_ticks;
     if (b->type==4 && b->timer<=0) { bullet_grenade_explode(b,150,50.0f,hit_alien); return; }
-    if (b->pos.z < *(float *)((char *)b->arena+0x44e) || b->timer<=0) {
+    if (b->pos.z < b->arena->bounds[0].z || b->timer<=0) {
         b->state=4; b->timer=0; b->timer2=30; b->frame=0;
     }
     if (hit_alien) {
         if (b->type==2 || b->type==3 || b->type==4) {
             if (b->type==4) bullet_grenade_explode(b,150,50.0f,hit_alien);
             else bullet_grenade_explode(b,150,25.0f,hit_alien);
-            if ((signed char)BULLET_HIT(hit_alien).part<=0) {
-                BULLET_HIT(hit_alien).part=hitpart+1;
-                BULLET_HIT(hit_alien).part_copy=hitpart+1;
-                BULLET_HIT(hit_alien).weapon=b->type;
+            if (hit_alien->hitPart<=0) {
+                hit_alien->hitPart=hitpart+1;
+                hit_alien->lost_part=hitpart+1;
+                hit_alien->hitType=b->type;
             }
             BULLET_HIT(hit_alien).pos=b->pos;
-            BULLET_HIT(hit_alien).triangle=hittri;
-            BULLET_HIT(hit_alien).yaw=b->vpn;
-            BULLET_HIT(hit_alien).pitch=b->vpnz;
-            ++rounds_hit;
+            hit_alien->hitCount=hittri;
+            hit_alien->hitAngle=b->vpn;
+            hit_alien->hitPitch=b->vpnz;
+            ++damp_loc.hits;
             return;
         }
-        BULLET_HIT(hit_alien).part=(unsigned char)-2;
-        BULLET_HIT(hit_alien).weapon=b->type;
+        hit_alien->hitPart=-2;
+        hit_alien->hitType=b->type;
         BULLET_HIT(hit_alien).pos=b->pos;
-        BULLET_HIT(hit_alien).part_copy=hitpart+1;
-        BULLET_HIT(hit_alien).triangle=hittri;
-        BULLET_HIT(hit_alien).yaw=b->vpn;
-        BULLET_HIT(hit_alien).pitch=b->vpnz;
-        ++rounds_hit;
+        hit_alien->lost_part=hitpart+1;
+        hit_alien->hitCount=hittri;
+        hit_alien->hitAngle=b->vpn;
+        hit_alien->hitPitch=b->vpnz;
         if (hit_alien->hitpts<65000) hit_alien->hitpts-=8;
+        ++damp_loc.hits;
         if (hit_alien->hitpts<=0) {
             stats_registeralienkill(hit_alien);
             destroy_alien1(hit_alien);
             b->state=2; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
             reset_bullet_camera(b);
         } else {
-            create_ricochet(hit_alien->arena,&BULLET_HIT(hit_alien).pos,hit_alien->hitsound,3,BULLET_HIT(hit_alien).effect);
+            create_ricochet(hit_alien->arena,&BULLET_HIT(hit_alien).pos,hit_alien->hitsound,3,hit_alien->hitFlags);
             b->state=3; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
             reset_bullet_camera(b);
-            BULLET_HIT(hit_alien).part=hitpart+1;
+            hit_alien->hitPart=hitpart+1;
         }
-    } else if (b->type!=4) b->tilt+=g_frame_dt*720.0f;
+    } else if (b->type!=4) b->tilt+=g_timing.g_frame_dt*720.0f;
 }
 
 void BulletHitWall(arena_struct *arena, bullet_data *b, int hitmode, int strength,

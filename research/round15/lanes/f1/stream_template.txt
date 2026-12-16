@@ -1,0 +1,173 @@
+{
+#define LERP_CHANNEL(ca, cb, i) \
+    dst_colour->rgba[i] = (byte)([[lf=((cb)->rgba[i] - (ca)->rgba[i]) * t + (ca)->rgba[i]~~t * ((cb)->rgba[i] - (ca)->rgba[i]) + (ca)->rgba[i]]])
+#define LERP_COLOUR(ca, cb) \
+    LERP_CHANNEL(ca, cb, 0); \
+    LERP_CHANNEL(ca, cb, 1); \
+    LERP_CHANNEL(ca, cb, 2); \
+    LERP_CHANNEL(ca, cb, 3)
+#define KEEP_NEAR(v, ca) \
+    if (!((v)->clipflags & 16)) { \
+        [[kn=flags |= (v)->clipflags; *dst++ = *(v); *dst_colour++ = *(ca); count++;~~*dst++ = *(v); *dst_colour++ = *(ca); count++; flags |= (v)->clipflags;~~*dst++ = *(v); *dst_colour++ = *(ca); flags |= (v)->clipflags; count++;~~flags |= (v)->clipflags; count++; *dst++ = *(v); *dst_colour++ = *(ca);~~count++; flags |= (v)->clipflags; *dst++ = *(v); *dst_colour++ = *(ca);~~*dst++ = *(v); flags |= (v)->clipflags; *dst_colour++ = *(ca); count++;~~count++; *dst++ = *(v); *dst_colour++ = *(ca); flags |= (v)->clipflags;~~flags |= (v)->clipflags; *dst++ = *(v); count++; *dst_colour++ = *(ca);]] \
+    }
+#define KEEP(mask, v, ca) \
+    if (!((v)->clipflags & (mask))) { \
+        [[kp=*dst++ = *(v); *dst_colour++ = *(ca); count++; flags |= (v)->clipflags;~~*dst++ = *(v); *dst_colour = *(ca); dst_colour++; count++; flags |= (v)->clipflags;~~*dst++ = *(v); *dst_colour++ = *(ca); flags |= (v)->clipflags; count++;~~*dst++ = *(v); count++; *dst_colour++ = *(ca); flags |= (v)->clipflags;~~flags |= (v)->clipflags; *dst++ = *(v); *dst_colour++ = *(ca); count++;~~*dst = *(v); *dst_colour = *(ca); dst++; dst_colour++; count++; flags |= (v)->clipflags;~~*dst = *(v); *dst_colour = *(ca); flags |= (v)->clipflags; dst++; dst_colour++; count++;~~*dst++ = *(v); *dst_colour = *(ca); count++; dst_colour++; flags |= (v)->clipflags;]] \
+    }
+#define NEAR_EDGE(v, w, ca, cb) \
+    KEEP_NEAR(v, ca) \
+    if (((v)->clipflags ^ (w)->clipflags) & 16) { \
+        t = (0.05 - (v)->z) / ((w)->z - (v)->z); \
+        dst->x = [[xn=((w)->x - (v)->x) * t + (v)->x~~t * ((w)->x - (v)->x) + (v)->x]]; \
+        dst->y = [[yn=((w)->y - (v)->y) * t + (v)->y~~t * ((w)->y - (v)->y) + (v)->y]]; \
+        dst->z = 0.05f; \
+        LERP_COLOUR(ca, cb); \
+        if (dst->x < -dst->z) flags |= dst->clipflags = 8; \
+        else if (dst->x > dst->z) flags |= dst->clipflags = 4; \
+        else if (dst->y > dst->z) flags |= dst->clipflags = 1; \
+        else if (dst->y < -dst->z) flags |= dst->clipflags = 2; \
+        else { dst->clipflags = 0; xform_pt3D2D(dst); } \
+        [[tn=count++; dst++; dst_colour++;~~dst++; dst_colour++; count++;~~count++; dst_colour++; dst++;~~dst_colour++; dst++; count++;~~dst++; count++; dst_colour++;~~dst_colour++; count++; dst++;]] \
+    }
+#define SIDE_EDGE(mask, v, w, ca, cb, T, SETZ) \
+    KEEP(mask, v, ca) \
+    if (((v)->clipflags ^ (w)->clipflags) & (mask)) { \
+        t = T; \
+        dst->x = [[xs=((w)->x - (v)->x) * t + (v)->x~~t * ((w)->x - (v)->x) + (v)->x]]; \
+        dst->y = [[ys=((w)->y - (v)->y) * t + (v)->y~~t * ((w)->y - (v)->y) + (v)->y]]; \
+        SETZ; \
+        LERP_COLOUR(ca, cb); \
+        dst_colour++; \
+        if (dst->y > dst->z) flags |= dst->clipflags = 1; \
+        else if (dst->y < -dst->z) flags |= dst->clipflags = 2; \
+        else { dst->clipflags = 0; xform_pt3D2D(dst); } \
+        [[ts=count++; dst++;~~dst++; count++;]] \
+    }
+#define TOP_EDGE(mask, v, w, ca, cb, T, SETZ) \
+    KEEP(mask, v, ca) \
+    if (((v)->clipflags ^ (w)->clipflags) & (mask)) { \
+        t = T; \
+        dst->x = [[xt=((w)->x - (v)->x) * t + (v)->x~~t * ((w)->x - (v)->x) + (v)->x]]; \
+        dst->y = [[yt=((w)->y - (v)->y) * t + (v)->y~~t * ((w)->y - (v)->y) + (v)->y]]; \
+        SETZ; \
+        LERP_COLOUR(ca, cb); \
+        dst->clipflags = 0; \
+        xform_pt3D2D(dst); \
+        [[tt=dst++; count++; dst_colour++;~~count++; dst++; dst_colour++;~~dst++; dst_colour++; count++;~~count++; dst_colour++; dst++;~~dst_colour++; dst++; count++;~~dst_colour++; count++; dst++;]] \
+    }
+#define CLIP_PLANE(mask, EDGE, T, SETZ) \
+    if (flags & (mask)) { \
+        [[pd=Point3D2D *src = points[side], *start = src, *dst = points[other]; \
+        StreamColour *src_colour = colours[side], *first_colour = src_colour; \
+        StreamColour *dst_colour = colours[other]; \
+        int remaining = count;~~Point3D2D *src = points[side], *dst = points[other]; \
+        StreamColour *src_colour = colours[side], *first_colour = src_colour; \
+        Point3D2D *start = src; \
+        StreamColour *dst_colour = colours[other]; \
+        int remaining = count;~~Point3D2D *src = points[side], *start = src; \
+        StreamColour *src_colour = colours[side], *first_colour = src_colour; \
+        Point3D2D *dst = points[other]; \
+        StreamColour *dst_colour = colours[other]; \
+        int remaining = count;~~Point3D2D *src = points[side], *start = src; \
+        Point3D2D *dst = points[other]; \
+        StreamColour *src_colour = colours[side], *first_colour = src_colour; \
+        StreamColour *dst_colour = colours[other]; \
+        int remaining = count;~~int remaining = count; \
+        Point3D2D *src = points[side], *start = src, *dst = points[other]; \
+        StreamColour *src_colour = colours[side], *first_colour = src_colour; \
+        StreamColour *dst_colour = colours[other];~~Point3D2D *src = points[side], *dst = points[other], *start = src; \
+        StreamColour *src_colour = colours[side], *dst_colour = colours[other], *first_colour = src_colour; \
+        int remaining = count;]] \
+        [[zp=flags = count = 0;~~count = flags = 0;~~flags = 0; count = 0;~~count = 0; flags = 0;]] \
+        [[lp=while (--remaining) {~~for (; --remaining; src++, src_colour++) {]] \
+            EDGE(mask, src, src + 1, src_colour, src_colour + 1, T(src, src + 1), SETZ) \
+            [[lp?src++; \
+            src_colour++;~~]] \
+        } \
+        EDGE(mask, src, start, src_colour, first_colour, T(src, start), SETZ) \
+        if (count < 3) return; \
+        other = side; \
+        side ^= 1; \
+    }
+#define T_LEFT(v, w)   ((-(v)->z - (v)->x) / (((w)->z - (v)->z) + ((w)->x - (v)->x)))
+#define T_RIGHT(v, w)  (((v)->z - (v)->x) / (((w)->x - (v)->x) - ((w)->z - (v)->z)))
+#define T_TOP(v, w)    (((v)->z - (v)->y) / (((w)->y - (v)->y) - ((w)->z - (v)->z)))
+#define T_BOTTOM(v, w) ((-(v)->z - (v)->y) / (((w)->y - (v)->y) + ((w)->z - (v)->z)))
+<<
+    Point3D2D points[2][10];
+    StreamColour colours[2][10];
+    StreamColour initial[3];
+    int side, other, count, flags;
+    float t;
+>>
+    [[st=colour_b = -1029 - colour_b;
+    colour_c = -1029 - colour_c;
+    initial[0] = glass_rgba_or_stream_alpha[-1029 - colour_a];
+    initial[1] = glass_rgba_or_stream_alpha[colour_b];
+    initial[2] = glass_rgba_or_stream_alpha[colour_c];~~colour_c = -1029 - colour_c;
+    colour_b = -1029 - colour_b;
+    initial[0] = glass_rgba_or_stream_alpha[-1029 - colour_a];
+    initial[1] = glass_rgba_or_stream_alpha[colour_b];
+    initial[2] = glass_rgba_or_stream_alpha[colour_c];~~colour_b = -1029 - colour_b;
+    colour_c = -1029 - colour_c;
+    initial[0] = glass_rgba_or_stream_alpha[-colour_a - 1029];
+    initial[1] = glass_rgba_or_stream_alpha[colour_b];
+    initial[2] = glass_rgba_or_stream_alpha[colour_c];]]
+    if (!drawscreen || (a->clipflags & b->clipflags & c->clipflags))
+        return;
+
+    flags = a->clipflags | b->clipflags | c->clipflags;
+    if (!flags) {
+        stream_submit_colour_triangle(a, b, c, colour_a,
+                                      initial[0].rgba, initial[1].rgba, initial[2].rgba);
+        return;
+    }
+    if (flags & 16) {
+        [[nd=Point3D2D *dst = points[0];
+        StreamColour *dst_colour = colours[0];~~StreamColour *dst_colour = colours[0];
+        Point3D2D *dst = points[0];]]
+        [[zn=flags = count = 0;~~count = flags = 0;~~flags = 0; count = 0;~~count = 0; flags = 0;]]
+        NEAR_EDGE(a, b, &initial[0], &initial[1])
+        NEAR_EDGE(b, c, &initial[1], &initial[2])
+        NEAR_EDGE(c, a, &initial[2], &initial[0])
+    } else {
+        points[0][0] = *a;
+        points[0][1] = *b;
+        points[0][2] = *c;
+        colours[0][0] = initial[0];
+        colours[0][1] = initial[1];
+        colours[0][2] = initial[2];
+        count = 3;
+    }
+    [[so=side = 0;
+    other = 1;~~other = 1;
+    side = 0;]]
+    CLIP_PLANE(8, SIDE_EDGE, T_LEFT, dst->z = -dst->x)
+    CLIP_PLANE(4, SIDE_EDGE, T_RIGHT, dst->z = dst->x)
+    CLIP_PLANE(1, TOP_EDGE, T_TOP, dst->z = dst->y)
+    CLIP_PLANE(2, TOP_EDGE, T_BOTTOM, dst->z = -dst->y)
+    if (flags)
+        return;
+
+    {
+        Point3D2D *dst = points[side];
+        StreamColour *dst_colour = colours[side];
+        if (count == 3)
+            stream_submit_colour_triangle(dst, dst + 1, dst + 2, colour_a,
+                                          dst_colour[0].rgba, dst_colour[1].rgba, dst_colour[2].rgba);
+        else
+            stream_submit_colour_polygon(dst, dst_colour, colour_a, count);
+    }
+#undef T_LEFT
+#undef T_RIGHT
+#undef T_TOP
+#undef T_BOTTOM
+#undef CLIP_PLANE
+#undef TOP_EDGE
+#undef SIDE_EDGE
+#undef NEAR_EDGE
+#undef KEEP
+#undef KEEP_NEAR
+#undef LERP_COLOUR
+#undef LERP_CHANNEL
+}

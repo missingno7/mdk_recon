@@ -744,3 +744,14 @@ Approved by the user on 2026-12-16, for src/main/input.c only.
 - Result of D48: draw_hud_ (00420830, 928 B) is STRICT, 1,222 accepted. The _BSS of our input.c now lists live_joystick, keys, mouse, keyinput in the original order, and D39 finds no gap between hud.c and interbsp.c.
 - `test_gate.test_compiler_hash_and_framing` failed once here by chance. It changed a character of the scratch path in the first OMF record, and when the checksum of that record is 0 (1 path in 256) the reader rightly skips
   the check, because OMF defines 0 as "not computed". The test now writes a checksum that is wrong and never 0. The reader is unchanged.
+## Round 16: computed declaration order, torus population, tmove_bullet_ (2026-12-16)
+
+- **tmove_bullet_** (1,964 B) is STRICT: 1,223. Only stack homes were wrong. `research/stackslots/order.py` computed the order from one trace, `scopes.py` then found a structure without the mechanical pieces. Many orders
+  are exact (146 of 146 computed ones), so the published order is one that fits, not evidence. `mortar_extents` replaces our label `bullet_cylinder`.
+- The declaration order of function locals only breaks ties in two unstable sorts of the compiler. That can be replayed, so it is computed now and no longer searched. Validated on 40 scrambled accepted functions: 44 of 52 runs exact
+  when the instructions were right. If no order reaches zero, a scope or temporary is wrong, and the tool names it.
+- `tools/forms.py` now keeps its population on a 12x8 torus (idea from the owner's projects revo and revo2) and counts names out of order when only homes differ. 29 of 45 benchmark runs solved against 22 (p = 0.065). `--grid 0 --plain` is the old behaviour.
+- Open after this, with homes that no computed order fixes: draw_effect_ 1 (6,986 structures, none better; always the spill of `-b->z`), write_palette_ 2, tpath_alien_ 2 (score 18 to 12), profile_display_ 4, calc_camera_ 10, DAMP_ControlSnowBoard_ 17.
+- DAMP_ControlSnowBoard_ has every instruction right (127 bytes differ, all displacements). `heading` is read without being set on two paths, in the original too. STREAM_DrawClippedTri_ went from 41,026 to 6,040 (research/round15/lanes/f1.md). Both stay UNRESOLVED.
+- The verifier, the gate, the inventory and all boundaries are unchanged.
+- Benchmark and results: research/search_bench/. Handoff for the shared `ai_decomp` project: research/handoff/.

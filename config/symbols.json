@@ -34205,10 +34205,24 @@
   "mortar_extents": {
    "va": "00491f24",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:273)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "hypothesis",
+   "evidence": "src/main/tr_bull.c tmove_bullet_ field 004628a9, addend 00000000",
+   "provenance": "promote / src/main/tr_bull.c",
+   "aliases": [],
+   "tu": "src/main/tr_bull.c",
+   "previous": {
+    "va": "00491f24",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:273)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tmove_bullet_",
+    "site": 4597929,
+    "target": 4792100
+   }
   },
   "mortar_frames": {
    "va": "00491e4c",
@@ -51159,16 +51173,16 @@
   "tmove_bullet": {
    "va": "00462708",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x462775 call 0x46269c reset_bullet_camera, 0x462845 call 0x45f97c hit_vec_bbox_ugly, 0x46285c call 0x414668 find_hit, 0x4628b4 call 0x4093e0 cyl_bsp_coll, 0x4628f4 call 0x4093e0 cyl_bsp_coll. mac/pc_names high Mac +00046b60 | tr_bull PC 10/25 Mac 10/25 | bytes PC/Mac 1964/2068 | calls 20/23 | PS1 high TR_BULL.CPP 751-1024 | same DB name | FP 720 | called by tmove_aliens | calls create_ricochet, stats_registeralienkill, destroy_alien1, hit_vec_bbox_ugly, reset_bullet_camera | same spacing to reset_bullet_camera, BulletHitWall / crosswalk/names high calls create_ricochet, destroy_alien1, hit_vec_bbox_ugly, intersect_bsp, cyl_bsp_coll, BulletHitWall et al. | called by tmove_aliens",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_bull.c tmove_bullet_ full extent 1964",
+   "provenance": "promote / src/main/tr_bull.c",
    "aliases": [],
-   "tu": "src/main/tr_alien.c",
+   "tu": "src/main/tr_bull.c",
    "previous": {
     "va": "00462708",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00462708 tmove_bullet high | research/crosswalk/names.csv#00462708 tmove_bullet high | src/main/tr_alien.c tmove_aliens_ field 0043c9f4, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x462775 call 0x46269c reset_bullet_camera, 0x462845 call 0x45f97c hit_vec_bbox_ugly, 0x46285c call 0x414668 find_hit, 0x4628b4 call 0x4093e0 cyl_bsp_coll, 0x4628f4 call 0x4093e0 cyl_bsp_coll. mac/pc_names high Mac +00046b60 | tr_bull PC 10/25 Mac 10/25 | bytes PC/Mac 1964/2068 | calls 20/23 | PS1 high TR_BULL.CPP 751-1024 | same DB name | FP 720 | called by tmove_aliens | calls create_ricochet, stats_registeralienkill, destroy_alien1, hit_vec_bbox_ugly, reset_bullet_camera | same spacing to reset_bullet_camera, BulletHitWall / crosswalk/names high calls create_ricochet, destroy_alien1, hit_vec_bbox_ugly, intersect_bsp, cyl_bsp_coll, BulletHitWall et al. | called by tmove_aliens",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/tr_alien.c",
@@ -51176,23 +51190,38 @@
      "va": "00462708",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/tr_alien.c tmove_aliens_ field 0043c9f4, addend 00000000",
-     "provenance": "promote / src/main/tr_alien.c",
+     "evidence": "research/mac/pc_names.csv#00462708 tmove_bullet high | research/crosswalk/names.csv#00462708 tmove_bullet high | src/main/tr_alien.c tmove_aliens_ field 0043c9f4, addend 00000000",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/tr_alien.c",
      "previous": {
       "va": "00462708",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM tmove_bullet via research/crosswalk/ | calls create_ricochet, destroy_alien1, hit_vec_bbox_ugly, intersect_bsp, cyl_bsp_coll, BulletHitWall et al. | called by tmove_aliens",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/tr_alien.c tmove_aliens_ field 0043c9f4, addend 00000000",
+      "provenance": "promote / src/main/tr_alien.c",
+      "aliases": [],
+      "tu": "src/main/tr_alien.c",
+      "previous": {
+       "va": "00462708",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM tmove_bullet via research/crosswalk/ | calls create_ricochet, destroy_alien1, hit_vec_bbox_ugly, intersect_bsp, cyl_bsp_coll, BulletHitWall et al. | called by tmove_aliens",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "tmove_aliens_",
+       "site": 4442612,
+       "target": 4597512
+      }
      },
      "witness": {
       "public": "tmove_aliens_",
       "site": 4442612,
       "target": 4597512
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "tmove_aliens_",
@@ -51200,11 +51229,6 @@
      "target": 4597512
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "tmove_aliens_",
-    "site": 4442612,
-    "target": 4597512
    },
    "name_class": "original"
   },
