@@ -16120,31 +16120,43 @@
   "camera_check_walls": {
    "va": "00417ee8",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#00417ee8 camera_check_walls high | research/crosswalk/names.csv#00417ee8 camera_check_walls high | MAIN.SYM camera_check_walls via research/crosswalk/ | calls push_damp, hit_vec_bbox_2_noz, intersect_bsp, cyl_bsp_coll | called by calc_camera | shared immediates 0x810 | TU inferred by stem and order",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/traverse.c camera_check_walls_ full extent 1288",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "camera_clearance"
    ],
    "previous": {
     "va": "00417ee8",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM camera_check_walls via research/crosswalk/ | calls push_damp, hit_vec_bbox_2_noz, intersect_bsp, cyl_bsp_coll | called by calc_camera | shared immediates 0x810 | TU inferred by stem and order",
-    "provenance": "research/crosswalk high",
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#00417ee8 camera_check_walls high | research/crosswalk/names.csv#00417ee8 camera_check_walls high | MAIN.SYM camera_check_walls via research/crosswalk/ | calls push_damp, hit_vec_bbox_2_noz, intersect_bsp, cyl_bsp_coll | called by calc_camera | shared immediates 0x810 | TU inferred by stem and order",
+    "provenance": "original",
     "aliases": [
      "camera_clearance"
     ],
     "previous": {
      "va": "00417ee8",
      "kind": "func",
-     "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:129 | docs/gameplay.md:2810 | game/follow_camera.gd:22)",
-     "provenance": "research/labels",
-     "aliases": []
-    }
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM camera_check_walls via research/crosswalk/ | calls push_damp, hit_vec_bbox_2_noz, intersect_bsp, cyl_bsp_coll | called by calc_camera | shared immediates 0x810 | TU inferred by stem and order",
+     "provenance": "research/crosswalk high",
+     "aliases": [
+      "camera_clearance"
+     ],
+     "previous": {
+      "va": "00417ee8",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:129 | docs/gameplay.md:2810 | game/follow_camera.gd:22)",
+      "provenance": "research/labels",
+      "aliases": []
+     }
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/traverse.c"
   },
   "camera_keys": {
    "va": "00490e4c",
@@ -16197,6 +16209,20 @@
    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:316)",
    "provenance": "research/labels",
    "aliases": []
+  },
+  "camera_radius": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490e20",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c camera_check_walls_ field 00417f45, addend 00000000",
+   "witness": {
+    "public": "camera_check_walls_",
+    "site": 4292421,
+    "target": 4787744
+   }
   },
   "camera_roll": {
    "va": "00573910",

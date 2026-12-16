@@ -778,3 +778,12 @@ functions with a known answer. Numbers, literature and files: research/search_be
 - No new STRICT. 1,223 accepted.
 - **parse_command_line_, cause found, not accepted.** The search reached the original bytes with a mechanical form. All it needs is a store of the first byte of the word back to its place, which the compiler removes. Such a store has no effect and
   no evidence, so it is not published (D25a, D41). research/round17/parse_command_line.md.
+## camera_check_walls_ STRICT: 1,224 accepted (2026-12-16)
+
+- **camera_check_walls_** (00417ee8, 1,288 B). `tools/missing.py` showed two stored versions that each had exactly the stack home right which the other had wrong. `order.py` on one of them gave 17 exact orders. What the source needed: the declarations of
+  the callees as they are defined (radius a Point3D, results pointers), the plane distance through `inasm_MAT_planedist` (D45), `dx = dx + d * 0.5 * ny` written out (`+=` gives other code), a pointer `start` for the first test, and
+  the computed declaration order. The two `double` blocks of the old draft are not needed. 13 lines of the filler gap in force_material_load were removed, so every `__LINE__` is unchanged.
+- **Lesson: order and structure were searched in the wrong sequence.** A version with six wrong homes can be one reordering away while one with a single wrong home cannot be repaired. `research/stackslots/reorder.py` computes the best
+  order for every stored version with the right instructions and for their edits.
+- **`tools/missing.py`**: for each original instruction, what any version ever gave (never, register, home), what was always wrong with it, and the best version that has it right. Result for the 25 open functions: only event_loop_,
+  present_indexed_frame_, showBitmap_, expand_video_pixels_ and STREAM_DrawClippedTri_ lack instructions altogether. In the others every instruction was right in some version: the parts are known, the combination is not.

@@ -88,7 +88,7 @@ extern float climb, fall_pitch, damp_vpn, damp_falling, pitch_adjust;
 extern float camera_shake, damp_sshakex, damp_sshakey, pivot_distance, pivot_height;
 extern Point3D damp_lastloc, eventPosition;
 extern int damp_enemies;
-extern float camera_radius;
+extern Point3D camera_radius;
 arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
 void camera_check_walls(Point3D *pos, Point3D *vpn);
 void BirdsEyeView(void);
@@ -236,13 +236,14 @@ void calc_camera(void)
 }
 
 
-Plane3D *last_collision_plane(void);
-int cyl_bsp_coll(Point3D *, Point3D *, float *, Point3D *, int, BspNode *,
-                 Triangle *, Point3D *, int, void *, void *);
-int intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
-int test_box_line(Point3D *, Point3D *, BoundBox *, float *);
-int clip_box_line(Point3D *, Point3D *, BoundBox *, Point3D *, void *);
-void push_damp(float, float, float, float, void *, void *);
+#include "inasm.h"
+Plane3D *cyl_bsp_col_plane(void);
+Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
+                       Triangle *, Point3D *, float, Plane3D **, void (*)(Plane3D *, Triangle *, Point3D *, int));
+BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
+int hit_vec_bbox_bbox_ugly(Point3D *, Point3D *, BoundBox *, Point3D *);
+int hit_vec_bbox_2_noz(Point3D *, Point3D *, BoundBox *, Point3D *, void *);
+Triangle *push_damp(float, float, float, float, Point3D *, Plane3D **);
 
 #define WALL_TEST(a) cyl_bsp_coll(&eye, pos, &camera_radius, &hit, 0, (a)->nodes, \
                                    (a)->tris, (a)->verts, 0, NULL, NULL)
@@ -254,27 +255,31 @@ void push_damp(float, float, float, float, void *, void *);
     pos->y += damp_loc.pos.y - eye.y; \
     pos->z += damp_loc.pos.z - eye.z; \
 } while (0)
-/* UNRESOLVED: shape */
 void camera_check_walls(Point3D *pos, Point3D *vpn)
 {
-    Point3D eye, hit, top, bottom, clipped;
-    float d, nx, ny, side, dx, dy, x, y;
     Plane3D *plane;
-    alien_data *alien;
     Object *obj;
     int i;
+    float nx;
+    alien_data *alien;
+    Point3D hit, eye;
+    float dy;
+    Point3D clipped;
+    float dx, x, ny, d;
+    Point3D top, bottom;
+    float side, y;
 
     eye = damp_loc.pos;
     eye.z += 5.5;
     if (WALL_TEST(damp_arena) ||
         (damp_arenashow && !damp_mat_loading && WALL_TEST(damp_arenashow))) {
         d = DISTANCE2(&hit, pos);
-        plane = last_collision_plane();
+        plane = cyl_bsp_col_plane();
         nx = plane->A;
         ny = plane->B;
         eye = damp_loc.pos;
         eye.z += 5.5;
-        side = eye.x * plane->A + eye.y * plane->B + plane->D + eye.z * plane->C;
+        inasm_MAT_planedist(&eye, plane, &side);
         if (side < 0) {
             nx = -nx;
             ny = -ny;
@@ -282,15 +287,20 @@ void camera_check_walls(Point3D *pos, Point3D *vpn)
         dx = d * nx;
         dy = d * ny;
         if (damp_loc.on_floor) {
-            top.x = bottom.x = damp_loc.pos.x + dx;
-            top.y = bottom.y = damp_loc.pos.y + dy;
-            top.z = damp_loc.pos.z + 4.0f;
-            bottom.z = damp_loc.pos.z - 4.0f;
+            Point3D *start = &damp_loc.pos;
+
+            top.x = start->x + dx;
+            top.y = start->y + dy;
+            top.z = start->z + 4.0f;
+            bottom.x = top.x;
+            bottom.y = top.y;
+            bottom.z = start->z - 4.0f;
             if (!BSP_HIT(damp_arena, &top, &bottom, &eye)) {
                 x = dx;
                 y = dy;
-                dx = x + d * 0.5 * ny;
-                dy = y - d * 0.5 * nx;
+                /* Try one side of the wall, then the other. */
+                dx = dx + d * 0.5 * ny;
+                dy = dy - d * 0.5 * nx;
                 top.x = bottom.x = damp_loc.pos.x + dx;
                 top.y = bottom.y = damp_loc.pos.y + dy;
                 if (!BSP_HIT(damp_arena, &top, &bottom, &eye)) {
@@ -298,7 +308,8 @@ void camera_check_walls(Point3D *pos, Point3D *vpn)
                     dy = y + d * 0.5 * nx;
                     top.x = bottom.x = damp_loc.pos.x + dx;
                     top.y = bottom.y = damp_loc.pos.y + dy;
-                    if (!BSP_HIT(damp_arena, &top, &bottom, &eye)) return;
+                    if (!BSP_HIT(damp_arena, &top, &bottom, &eye))
+                        return;
                 }
             }
         }
@@ -309,12 +320,14 @@ void camera_check_walls(Point3D *pos, Point3D *vpn)
         eye.z += 5.5;
         clipped = VIEW.vrp;
         for (alien = damp_arena->alive_alien; alien; alien = alien->next) {
-            if (alien->alive && alien->hitpts && !(alien->flags & 0x810) &&
+            if (!alien->alive)
+                continue;
+            if (alien->hitpts && !(alien->flags & 0x810) &&
                 (alien->flags & 0x1000000) &&
-                test_box_line(&eye, &clipped, &alien->bbox, &camera_radius)) {
+                hit_vec_bbox_bbox_ugly(&eye, &clipped, &alien->bbox, &camera_radius)) {
                 obj = alien->model->objlist;
                 for (i = 0; i < alien->model->numobjs; ++i, ++obj)
-                    if (clip_box_line(&eye, &clipped, &obj->tf_bbox, &hit, NULL) == 1)
+                    if (hit_vec_bbox_2_noz(&eye, &clipped, &obj->tf_bbox, &hit, NULL) == 1)
                         clipped = hit;
             }
         }
@@ -894,19 +907,6 @@ void force_material_load(void)
     do {
         if (enemy->overlaid && enemy->objlist) {
 /* Original line gap retained for the allocator diagnostic. */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

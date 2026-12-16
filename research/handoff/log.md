@@ -24,3 +24,7 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
 - edit_key() in `tools/bsearch.py` (skip edits that failed twice elsewhere) is not measured here. rayman_recon solved 12 of 60 before and 9 of 60 after its change, p = 0.38. Measure it before sharing it.
 - **A mechanical exact version is a measuring instrument, even when it may not be published.** parse_command_line_ was reduced by hand to one cause in two small batches (research/round17/parse_command_line.md). Test parts of the hit in a grid; the
   automatic reduction left useless pieces in.
+- **Compute the declaration order for every version with the right instructions, not for the best one.** camera_check_walls_ became exact this way after weeks of being "one stack home away" (research/stackslots/reorder.py). The number of wrong homes
+  of a version says little about how many remain after reordering.
+- **`tools/missing.py`: what did no version ever produce?** For 20 of 25 open functions the answer is nothing; then the useful output is which instructions were never right together, and the pair of versions that complete each other. Tests:
+  `tools/test_missing.py`. Carries over as it is where versions are scored instruction by instruction.

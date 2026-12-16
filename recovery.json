@@ -14107,8 +14107,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "6545a80ef0042dc2c8a17110b298bf6630f20e2a0c4516718e00d4ec8e5c7b22",
-   "preprocessed_sha256": "4264e258dbf5bb7e9b3956ab89a3c1757457a6e550cc0c4176f6e67ad39bb5c7",
+   "source_sha256": "a0963640b72cfe6456f247c95f7ff1c76f6a858979428288abcc5b4ea0ace89b",
+   "preprocessed_sha256": "a795d78f505284283b06251844f75c0b49d1b2c9512b8a2171268df1e88b6a58",
    "functions": {
     "DISTANCE_": {
      "va": "00417450",
@@ -14123,6 +14123,11 @@
     "DISTANCE2_": {
      "va": "004174ac",
      "size": 36,
+     "local": false
+    },
+    "camera_check_walls_": {
+     "va": "00417ee8",
+     "size": 1288,
      "local": false
     },
     "BirdsEyeView_": {
@@ -14401,6 +14406,12 @@
      "size": 1788,
      "section": "DGROUP",
      "sites": [
+      "00417f17",
+      "00417fdd",
+      "004180d7",
+      "004181c5",
+      "004181e4",
+      "00418212",
       "00418402",
       "0041842c",
       "00418432",
@@ -14571,12 +14582,6 @@
       "00417dc9",
       "00417dea",
       "00417df0",
-      "00417f19",
-      "00417fd4",
-      "004180ce",
-      "004181ee",
-      "004181fe",
-      "0041822f",
       "0041b112",
       "0041b11d",
       "0041b17c",
