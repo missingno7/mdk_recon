@@ -85,8 +85,8 @@ extern badguy enemies[80];
 
 extern int sniper_mode, damp_snipergo, eventState, scope_view, detail_toggle, camera_arena;
 extern float climb, fall_pitch, damp_vpn, damp_falling, pitch_adjust;
-extern float camera_shake, damp_sshakex, damp_sshakey, pivot_distance, pivot_height, overhead_height;
-extern Point3D damp_lastloc;
+extern float camera_shake, damp_sshakex, damp_sshakey, pivot_distance, pivot_height;
+extern Point3D damp_lastloc, eventPosition;
 extern int damp_enemies;
 extern float camera_radius;
 arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
@@ -321,49 +321,49 @@ void camera_check_walls(Point3D *pos, Point3D *vpn)
         MOVE_CAMERA(clipped.x - pos->x, clipped.y - pos->y);
     }
 }
-/* UNRESOLVED: shape */
 void BirdsEyeView(void)
 {
-    float s, c, height;
+    float c, ny, nx, height, s;
     float halfWidth = VIEW.width * 0.5f;
     if (scope_view) {
-        height = VIEW.width * 280.0f * (1.0f / 384.0f);
         camera.scale[0] = 1.0 / halfWidth;
+        height = VIEW.width * 280.0f * (1.0f / 384.0f);
         camera.scale[1] = 1.0 / (height * 0.5);
     } else {
-        height = VIEW.width * 360.0f * (1.0f / 600.0f);
         camera.scale[0] = 1.0 / halfWidth;
+        height = VIEW.width * 360.0f * (1.0f / 600.0f);
         camera.scale[1] = 1.0 / (height * 0.5);
     }
     camera.scale[2] = 1;
-    sincosd(damp_vpn, &s, &c);
+    sincosd(damp_loc.vpn, &s, &c);
     VIEW.orth_mat[0][0] = camera.scale[0] * s;
     VIEW.orth_mat[0][1] = camera.scale[0] * -c;
     VIEW.orth_mat[0][2] = 0;
-    VIEW.orth_mat[0][3] = camera.scale[0] * -(damp_loc.pos.x*s - damp_loc.pos.y*c);
+    nx = -(damp_loc.pos.x*s - damp_loc.pos.y*c);
+    VIEW.orth_mat[0][3] = camera.scale[0] * nx;
     VIEW.orth_mat[1][0] = camera.scale[1] * -c;
     VIEW.orth_mat[1][1] = camera.scale[1] * -s;
     VIEW.orth_mat[1][2] = 0;
-    VIEW.orth_mat[1][3] = camera.scale[1] * -(-damp_loc.pos.y*s - damp_loc.pos.x*c);
+    ny = -(-damp_loc.pos.y*s - damp_loc.pos.x*c);
+    VIEW.orth_mat[1][3] = camera.scale[1] * ny;
     VIEW.orth_mat[2][0] = 0;
     VIEW.orth_mat[2][1] = 0;
     VIEW.orth_mat[2][2] = camera.scale[2] * -1.0;
-    VIEW.orth_mat[2][3] = camera.scale[2] * (damp_loc.pos.z + overhead_height);
+    height = damp_loc.pos.z + eventPosition.z;
+    VIEW.orth_mat[2][3] = camera.scale[2] * height;
     VIEW.norm_mat[0][0] = s;
     VIEW.norm_mat[0][1] = -c;
     VIEW.norm_mat[0][2] = 0;
-    VIEW.norm_mat[0][3] = -(damp_loc.pos.x*s - damp_loc.pos.y*c);
+    VIEW.norm_mat[0][3] = nx;
     VIEW.norm_mat[1][0] = -c;
     VIEW.norm_mat[1][1] = -s;
     VIEW.norm_mat[1][2] = 0;
-    VIEW.norm_mat[1][3] = -(-damp_loc.pos.y*s - damp_loc.pos.x*c);
-    VIEW.norm_mat[2][0] = 0;
-    VIEW.norm_mat[2][1] = 0;
+    VIEW.norm_mat[1][3] = ny;
+    VIEW.norm_mat[2][0] = 0; VIEW.norm_mat[2][1] = 0;
     VIEW.norm_mat[2][2] = -1;
-    VIEW.norm_mat[2][3] = damp_loc.pos.z + overhead_height;
-    VIEW.vrp.x = damp_loc.pos.x;
-    VIEW.vrp.y = damp_loc.pos.y;
-    VIEW.vrp.z = damp_loc.pos.z + overhead_height;
+    VIEW.norm_mat[2][3] = height;
+    VIEW.vrp.x = damp_loc.pos.x; VIEW.vrp.y = damp_loc.pos.y;
+    VIEW.vrp.z = height;
 }
 
 

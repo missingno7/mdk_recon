@@ -648,3 +648,14 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   minutes. The order counts across types, so the hit had 16 to 21 declaration groups. `research/round12/declaration_groups.py` moves variables next to others of their type and keeps exact results:
   3,407 of 25,417 orders were exact, the tidiest with six groups. The order is one that fits, not a proven original.
 - The same walk on calc_camera_ gave nothing (113,817 variants, best 109). 18 of its 57 wrong homes never appeared in any version, so its variable set is wrong and not only the order.
+
+**Round 13 (2026-12-16).**
+- BirdsEyeView_ (512 B) is STRICT: 1,206. One local holds first the view height and later the camera height (`height`); the search found that merge and the declaration order in 77 seconds.
+  `overhead_height` was a name of ours for `eventPosition.z` (00490de4 + 8) and is gone.
+- Correction to the negative result on stack layouts above: those walks ran for only 90 seconds. With 15 minutes each tmove_bullet_, draw_effect_, camera_check_walls_, write_palette_, setup_alien_draw_ and
+  tpath_alien_ still have no exact version (96 to 87,284 layouts). profile_display_ went from 71 to 19.
+- Why slots move: the home sort is an unstable shell sort over all names of the function (63 to 237 here), so one temporary more or less anywhere exchanges unrelated slots. `research/stackslots/invert.py`
+  replays the sort with names added, dropped or moved and lists the single changes that give the original's layout. camera_check_walls_: one more 8-byte name at place 60. setup_alien_draw_: `run` placed
+  among the compiler's own temporaries. draw_effect_ and tmove_bullet_: no single change, so at least two things differ there. It explains and directs; it does not prove a source.
+- camera_check_walls_: the odd `double value` block is not needed, the plain sums score the same (7). 16,560 forms of those four statements gave nothing better.
+- setup_alien_draw_: five sets of loop counters, a separate pitch variable and the plain comparison, 54,400 variants in 893 objects, stayed at 14.
