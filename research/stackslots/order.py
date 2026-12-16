@@ -229,19 +229,22 @@ def work(job):
         if b == best: found.add(tuple(int(x) for x in o))
     return tried, best, found
 
-def reach(spec, folder, body, seconds, seed=0):
+def reach(spec, folder, body, seconds, seed=0, many=60):
     """(wrong homes under the best order, model reproduces the trace, score of that order when compiled, its text, Model). Needs bsearch.start(spec). Only the declarations at the top
     of the function move. The compiled score is the check of the prediction: 0 is exact."""
     import bsearch as B, shutil
     global M
     u = B.UNIT; d = Path(folder); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); (d/'a.c').write_bytes(u.full(body).encode('latin1')); n = len(declarations(body)[2])
-    M = Model((spec[0], str(d/'a.c'), spec[2], spec[3], str(d/'t')), parameters(u.head), n); start, ok = M.check(); best, t0, k = (start, M.same.copy()), time.time(), 0
+    M = Model((spec[0], str(d/'a.c'), spec[2], spec[3], str(d/'t')), parameters(u.head), n); start, ok = M.check(); t0, k = time.time(), 0; pool = {tuple(int(x) for x in M.same): int(start)}
     if M.top[1] > 1:
-        while best[0] and time.time()-t0 < seconds:
+        while (min(pool.values()) or sum(not b for b in pool.values()) < many) and time.time()-t0 < seconds:
             b, o, _ = climb(seed*1009+k, 2, M.same, np.array(M.span, np.int64), M.args, M.out, M.keep); k += 1
-            if b < best[0]: best = (b, o.copy())
-    new = reorder(body, best[1]); r = B.compile_batch([new]).get(0); M.best = best[1]
-    return int(best[0]), bool(ok), r[2] if r else 99999, new, M
+            pool[tuple(int(x) for x in o)] = int(b)
+    low = min(pool.values()); orders = [o for o, b in pool.items() if b == low][:many]; texts = [reorder(body, o) for o in orders]; rows = {}
+    for i in range(0, len(texts), B.BATCH):                          # orders with the same homes can still differ in the rest: 18 of 340 were exact in tpath_alien_
+        rows.update({i+j: r[2] for j, r in B.compile_batch(texts[i:i+B.BATCH]).items()})
+    k = min(rows, key=rows.get, default=0); M.best = np.array(orders[k], M.same.dtype)
+    return low, bool(ok), rows.get(k, 99999), texts[k], M
 
 def solve(spec, seconds=20, jobs=8, params=0, declared=None):
     prepare(spec, params, declared)

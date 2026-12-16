@@ -51582,23 +51582,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0043c258",
-   "status": "confirmed",
-   "tu": "src/main/muse5.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x43c298 call 0x4797c0 __CHP, 0x43c37b call 0x43c0f8 tpath_get_point, 0x43c3f3 call 0x43c0f8 tpath_get_point, 0x43c404 call 0x43c0f8 tpath_get_point, 0x43c427 call 0x440220 atand2pos. mac/pc_names high Mac +0003bccc | tr_alien PC 11/49 Mac 12/50 | bytes PC/Mac 1340/1480 | calls 7/7 | PS1 low TR_ALIEN.CPP 1476-1655 | called by muse_move_alien, tmove_aliens | calls tpath_get_point, atand2pos, sincosd | same spacing to tpath_get_point, tpath_play",
-   "witness": {
-    "public": "muse_move_alien_",
-    "site": 4687534,
-    "target": 4440664
-   },
+   "status": "matched",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c tpath_alien_ full extent 1340",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0043c258",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/muse5.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0043c258 tpath_alien high | research/crosswalk/names.csv#0043c258 tpath_alien low | src/main/muse5.c muse_move_alien_ field 004786ae, addend 00000000",
+    "evidence": "PC callee edges 0x43c298 call 0x4797c0 __CHP, 0x43c37b call 0x43c0f8 tpath_get_point, 0x43c3f3 call 0x43c0f8 tpath_get_point, 0x43c404 call 0x43c0f8 tpath_get_point, 0x43c427 call 0x440220 atand2pos. mac/pc_names high Mac +0003bccc | tr_alien PC 11/49 Mac 12/50 | bytes PC/Mac 1340/1480 | calls 7/7 | PS1 low TR_ALIEN.CPP 1476-1655 | called by muse_move_alien, tmove_aliens | calls tpath_get_point, atand2pos, sincosd | same spacing to tpath_get_point, tpath_play",
     "witness": {
      "public": "muse_move_alien_",
      "site": 4687534,
@@ -51610,13 +51605,28 @@
      "va": "0043c258",
      "status": "hypothesis",
      "tu": "src/main/muse5.c",
-     "provenance": "promote / src/main/muse5.c",
-     "evidence": "src/main/muse5.c muse_move_alien_ field 004786ae, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0043c258 tpath_alien high | research/crosswalk/names.csv#0043c258 tpath_alien low | src/main/muse5.c muse_move_alien_ field 004786ae, addend 00000000",
      "witness": {
       "public": "muse_move_alien_",
       "site": 4687534,
       "target": 4440664
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0043c258",
+      "status": "hypothesis",
+      "tu": "src/main/muse5.c",
+      "provenance": "promote / src/main/muse5.c",
+      "evidence": "src/main/muse5.c muse_move_alien_ field 004786ae, addend 00000000",
+      "witness": {
+       "public": "muse_move_alien_",
+       "site": 4687534,
+       "target": 4440664
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },

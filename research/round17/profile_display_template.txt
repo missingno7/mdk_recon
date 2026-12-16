@@ -1,0 +1,86 @@
+{
+<<
+    int i;
+    int drawn = 0;
+    unsigned total = 0;
+    int pitch;
+    unsigned short *pixels;
+    int color;
+[[E=    int end;
+~~]][[V=    int value;
+~~]]>>
+
+    if (start_cycles && enabled) {
+        start_cycles = read_cycles() - start_cycles;
+        if (start_cycles > 0) {
+            lockFrame(&pixels, &pitch);
+            pitch >>= 1;
+            pixels += y * pitch + x;
+            for (i = 0; i < 32; i++) {
+                if (used & (1u << i)) {
+<<
+[[E?~~                    int end;
+]][[V?~~                    int value;
+]][[S=~~                    unsigned sample = profile_cycles[i];
+]][[T=~~                    float temp;
+~~                    double temp;
+]]>>
+[[S?                    total += profile_cycles[i];
+~~                    total += sample;
+]][[T?                    end = total * 512.0 / start_cycles;
+~~                    temp = total * 512.0;
+                    end = temp / start_cycles;
+~~                    temp = total * 512.0;
+                    end = temp / start_cycles;
+]]                    if (end > 512)
+                        end = 512;
+[[A=                    color = i + 1;
+                    draw_small(color, x, y + 8, profile_names[i]);
+~~                    draw_small(i + 1, x, y + 8, profile_names[i]);
+]]                    value = end - drawn;
+                    x += value;
+                    color = palette_remap[i + 1];
+                    while (value-- > 0) {
+[[N=~~                        unsigned short *next;
+]]                        pixels[7 * pitch] = color;
+                        pixels[6 * pitch] = color;
+                        pixels[5 * pitch] = color;
+                        pixels[4 * pitch] = color;
+                        pixels[3 * pitch] = color;
+                        pixels[2 * pitch] = color;
+[[N?[[L=                        pixels[pitch] = color;
+                        *pixels++ = color;
+~~                        *pixels++ = pixels[pitch] = color;
+~~                        *pixels = pixels[pitch] = color;
+                        pixels++;
+]]~~                        next = pixels;
+                        *pixels++ = next[1 * pitch] = color;
+]]                    }
+                    if (end > drawn)
+                        drawn = end;
+                }
+            }
+[[I=            i~~            end~~            value]] = 512 - drawn;
+            color = palette_remap[0];
+            while ([[I?i~~end~~value]]-- > 0) {
+[[N?~~                unsigned short *next;
+]]                pixels[7 * pitch] = color;
+                pixels[6 * pitch] = color;
+                pixels[5 * pitch] = color;
+                pixels[4 * pitch] = color;
+                pixels[3 * pitch] = color;
+                pixels[2 * pitch] = color;
+[[N?[[L?                pixels[pitch] = color;
+                *pixels++ = color;
+~~                *pixels++ = pixels[pitch] = color;
+~~                *pixels = pixels[pitch] = color;
+                pixels++;
+]]~~                next = pixels;
+                *pixels++ = next[1 * pitch] = color;
+]]            }
+            unlockFrame();
+        }
+    }
+    start_cycles = read_cycles();
+    used = 0;
+}

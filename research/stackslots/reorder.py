@@ -71,7 +71,7 @@ def main():
                     pending.remove(p); r = p.get(); top = min((x[:2] for x in done), default=(1 << 30, 0)); done.append(r)
                     if r[:2] < top: print(f'  {time.time()-t0:4.0f}s {len(done)}: {r[0]} wrong homes, compiled score {r[1]} {r[4]}', flush=True); (out/'best.c').write_bytes(u.full(r[2]).encode('latin1'))
                 time.sleep(.05)
-            pool.terminate()
+            __import__("forms").stop(pool)
         count = {}
         for r in done: count[r[0]] = count.get(r[0], 0)+1
         print(f'  {len(done)} solved, wrong homes: count', dict(sorted(count.items())), 'EXACT' if any(r[1] == 0 for r in done) else '', flush=True)

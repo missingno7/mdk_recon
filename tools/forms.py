@@ -292,6 +292,11 @@ def searcher(template, seed, p):
     p = dict(p); own = {k: int(p.pop(k)) for k in ('start', 'factor', 'most', 'patience', 'keep') if k in p}; p_ = {k: type(DEFAULT[k])(v) for k, v in p.items() if k != 'grow'}
     return Growing(template, seed, **own, **p_) if int(p.get('grow', 0)) else Search(template, seed, **p_)
 
+def stop(pool):
+    """End the workers. Pool.terminate can collide with its own result thread (ValueError: concurrent send_bytes) and used to take all results with it."""
+    try: pool.terminate()
+    except (ValueError, OSError): pass
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('tu'); ap.add_argument('target'); ap.add_argument('file'); ap.add_argument('template')
@@ -326,7 +331,7 @@ def main():
                 low = min((r[0] for r in best.values()), default=1 << 30)
                 if not curve or low < curve[-1][1]: curve.append((n, low))
                 if len(best) > 4000: best = dict(sorted(best.items(), key=lambda x: x[1][0])[:1000])
-        pool.terminate()
+        stop(pool)
     if not best: raise SystemExit('no version compiles')
     top = sorted(best.values(), key=lambda r: r[:2])
     print(f'{name}: {n} versions, best {top[0][0]:.4f} ({top[0][1]} bytes), {len(hits)} exact, {time.time()-t0:.0f}s, {len(T.size)} choices; {sum(v for (c, _), v in failed.items())//max(1, len(T.size))} did not compile, {S.repeats} repeats skipped')

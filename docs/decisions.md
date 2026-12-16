@@ -787,3 +787,11 @@ functions with a known answer. Numbers, literature and files: research/search_be
   order for every stored version with the right instructions and for their edits.
 - **`tools/missing.py`**: for each original instruction, what any version ever gave (never, register, home), what was always wrong with it, and the best version that has it right. Result for the 25 open functions: only event_loop_,
   present_indexed_frame_, showBitmap_, expand_video_pixels_ and STREAM_DrawClippedTri_ lack instructions altogether. In the others every instruction was right in some version: the parts are known, the combination is not.
+## tpath_alien_ STRICT: 1,225 accepted (2026-12-16)
+
+- **tpath_alien_** (0043c258, 1,340 B). `reorder.py` found an exact order for the first structure it tried. `plain.py` then removed what was odd, one piece at a time, with the order computed again after each. The compiler needs: `pt1` and
+  `rel` declared at the top, `int a` and `int b` in their blocks (the PS1 symbols list both) and `(double)sinta`. Not needed: the temporaries `value`, the other casts, `b` outside its block.
+- `order.reach` now compiles up to 60 orders with the same predicted homes. 18 of 340 were exact here, and with one try the version without `value` had looked like a failure.
+- **profile_display_: the drafts at 25 and 37 were a wrong program** (the width of a bar stored in `pitch`). A correct plain version has every instruction and the right size (research/round17/profile_display_template.txt, score 390 after
+  ordering): `end` is in the wrong home and with it one register. The score of a wrong program hid this version for weeks.
+- `forms.py`: ending the worker pool could fail inside Python and took the results with it. Repaired.

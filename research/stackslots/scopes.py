@@ -53,7 +53,7 @@ if __name__ == '__main__':
                 pending.remove(p); r = p.get(); top = done[0][:2] if done else (1 << 30, 0); done.append(r); done.sort(key=lambda r: r[:2])
                 if r[:2] < top: print(f'{time.time()-t0:4.0f}s {len(done)} {r[0]} wrong homes, compiled score {r[1]}', r[2], flush=True); (out/'best.c').write_bytes(B.UNIT.full(r[3]).encode('latin1'))
             time.sleep(.05)
-        pool.terminate()
+        __import__("forms").stop(pool)
     print(f'{name}: {len(done)} structures, {sum(r[0] < 500 for r in done)} with the right instructions; best {done[0][0]}')
     for k in sizes:
         q = {}

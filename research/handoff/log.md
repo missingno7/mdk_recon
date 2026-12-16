@@ -28,3 +28,6 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
   of a version says little about how many remain after reordering.
 - **`tools/missing.py`: what did no version ever produce?** For 20 of 25 open functions the answer is nothing; then the useful output is which instructions were never right together, and the pair of versions that complete each other. Tests:
   `tools/test_missing.py`. Carries over as it is where versions are scored instruction by instruction.
+- **After an exact hit: remove the oddities one by one and compute the order again after each** (research/stackslots/plain.py). Removing a temporary moves other homes, so a plain version looks far away until its order is computed. tpath_alien_
+  became plain in 8 steps.
+- Pool.terminate() in Python 3.11 on Windows can raise ValueError (concurrent send_bytes) and skip the code after it. Save results first, or catch it.

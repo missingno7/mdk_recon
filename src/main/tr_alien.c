@@ -17,6 +17,7 @@ extern badguy enemies[80];
 extern int option_b, view_reset;
 extern float viewMatrix[12];
 extern matdef *explosion_materials[];
+extern float damp_vpn;
 extern int damp_snipergo, bullet_view_mode;
 
 extern byte *command_table;
@@ -767,116 +768,132 @@ void tpath_get_point(PathData *path, float time, Point3D *out)
     out->y = ((ay * t + by) * t + cy) * t + dy;
     out->z = ((az * t + bz) * t + cz) * t + dz;
 }
-/* UNRESOLVED: shape */
 void tpath_alien(alien_data *alien)
 {
-    Point3D oldpos, current, previous;
-    PathData *path = alien->path;
-    float dx, dy, step, angle, sine, cosine;
-    int last;
-    float ahead, target_speed, speed_step, inv_dt;
+    float dz, inc, newvpn, xdiff;
+    PathData *path;
+    Point3D pt1;
+    float ydiff;
+    int npts;
+    Point3D lastpos, rel;
 
-    oldpos = alien->pos;
-    dx = alien->pos.x;
-    dy = alien->pos.y;
+    lastpos = alien->pos;
+    path = alien->path;
+    xdiff = alien->pos.x;
+    ydiff = alien->pos.y;
     if (alien->pathpause >= 0 && (int)alien->pathidx == alien->pathpause)
         return;
 
     if (alien->flags & 0x10000000UL) {
-        sincosd(damp_loc.vpn, &sine, &cosine);
-        ahead = (alien->pos.x - damp_loc.pos.x) * cosine + (alien->pos.y - damp_loc.pos.y) * sine;
-        if (ahead > alien->pathSpeed.threshold + 5.0)
-            target_speed = alien->pathSpeed.slow;
-        else if (ahead < alien->pathSpeed.threshold - 5.0)
-            target_speed = alien->pathSpeed.fast;
-        else
-            target_speed = alien->pathSpeed.middle;
+        float sinaz, targetspd, cosaz;
 
-        speed_step = (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
-        if (alien->pathspd > target_speed) {
-            alien->pathspd -= speed_step;
-            if (alien->pathspd < target_speed)
-                alien->pathspd = target_speed;
+        sincosd(damp_vpn, &sinaz, &cosaz);
+        rel.x = alien->pos.x - damp_loc.pos.x;
+        rel.y = alien->pos.y - damp_loc.pos.y;
+        /* View depth is the horizontal separation along the facing direction. */
+        rel.z = rel.x * cosaz + rel.y * sinaz;
+        if (rel.z > alien->pathSpeed.threshold + 5.0)
+            targetspd = alien->pathSpeed.slow;
+        else if (rel.z < alien->pathSpeed.threshold - 5.0)
+            targetspd = alien->pathSpeed.fast;
+        else
+            targetspd = alien->pathSpeed.middle;
+
+        if (alien->pathspd > targetspd) {
+            alien->pathspd -= (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            if (alien->pathspd < targetspd)
+                alien->pathspd = targetspd;
         } else {
-            alien->pathspd += speed_step;
-            if (alien->pathspd > target_speed)
-                alien->pathspd = target_speed;
+            alien->pathspd += (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            if (alien->pathspd > targetspd)
+                alien->pathspd = targetspd;
         }
     }
 
-    step = g_frame_dt_ticks * alien->pathspd;
-    if (step < 0.0) {
-        if (alien->pathpause >= 0 && alien->pathidx >= (float)alien->pathpause
-            && alien->pathidx + step <= (float)alien->pathpause)
+    inc = g_frame_dt_ticks * alien->pathspd;
+    if (inc >= 0.0) {
+        if (alien->pathpause >= 0 && alien->pathidx <= (float)alien->pathpause
+            && alien->pathidx + inc >= (float)alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
             alien->pathidx += g_frame_dt_ticks * alien->pathspd;
 
-        last = path->keys[path->nkeys - 1].time - 1;
+        {
+            int a = path->keys[path->nkeys - 1].time;
+            npts = a - 1;
+        }
         if (alien->flags & 0x400) {
-            if (alien->pathidx < 0) {
+            int a = npts - 1;
+            if (alien->pathidx >= a) {
                 alien->path = 0;
-                alien->pathidx = 0;
+                alien->pathidx = a;
             }
-        } else if (alien->pathidx < 0) {
-            alien->pathidx += last;
+        } else if (alien->pathidx >= npts) {
+            alien->pathidx -= npts;
         }
     } else {
-        if (alien->pathpause >= 0 && alien->pathidx <= (float)alien->pathpause
-            && alien->pathidx + step >= (float)alien->pathpause)
+        if (alien->pathpause >= 0 && alien->pathidx >= (float)alien->pathpause
+            && alien->pathidx + inc <= (float)alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
             alien->pathidx += g_frame_dt_ticks * alien->pathspd;
 
-        last = path->keys[path->nkeys - 1].time - 1;
+        {
+            int b = path->keys[path->nkeys - 1].time;
+            npts = b - 1;
+        }
         if (alien->flags & 0x400) {
-            last -= 1;
-            if (alien->pathidx >= last) {
+            int b = 0;
+            if (alien->pathidx < b) {
                 alien->path = 0;
-                alien->pathidx = last;
+                alien->pathidx = b;
             }
-        } else if (alien->pathidx >= last) {
-            alien->pathidx -= last;
+        } else if (alien->pathidx < 0) {
+            alien->pathidx += npts;
         }
     }
 
     tpath_get_point(path, alien->pathidx, &alien->pos);
     alien->pos.x += alien->pathoff.x;
     alien->pos.y += alien->pathoff.y;
-    if (alien->flags & 0x08000000UL)
-        alien->pos.z = oldpos.z;
-    else
+    if (!(alien->flags & 0x08000000UL))
         alien->pos.z += alien->pathoff.z;
+    else
+        alien->pos.z = lastpos.z;
 
     if (alien->pathleftoff != 0 && alien->pathidx > 0.5) {
-        tpath_get_point(path, alien->pathidx - 0.5, &previous);
-        tpath_get_point(path, alien->pathidx, &current);
-        angle = atand2pos(current.y - previous.y, current.x - previous.x);
-        sincosd(angle, &sine, &cosine);
-        alien->pos.x -= alien->pathleftoff * sine;
-        alien->pos.y += alien->pathleftoff * cosine;
+        float vpn, sinta;
+        Point3D pt2;
+        float costa;
+
+        tpath_get_point(path, alien->pathidx - 0.5, &pt1);
+        tpath_get_point(path, alien->pathidx, &pt2);
+        vpn = atand2pos(pt2.y - pt1.y, pt2.x - pt1.x);
+        sincosd(vpn, &sinta, &costa);
+        alien->pos.x -= alien->pathleftoff * (double)sinta;
+        alien->pos.y += alien->pathleftoff * costa;
     }
 
     if (!(alien->flags & 0x10000)) {
-        dx = alien->pos.x - dx;
-        dy = alien->pos.y - dy;
-        if (g_frame_dt * 0.5 < fabs(dx) + fabs(dy)) {
-            angle = atand2pos(dy, dx);
+        xdiff = alien->pos.x - xdiff;
+        ydiff = alien->pos.y - ydiff;
+        if (fabs(xdiff) + fabs(ydiff) > (float)(g_frame_dt * 0.5)) {
+            newvpn = atand2pos(ydiff, xdiff);
             if (alien->pathangle != 0) {
-                angle += alien->pathangle;
-                if (angle >= 360)
-                    angle -= 360.0f;
-                if (angle < 0)
-                    angle += 360.0f;
+                newvpn += alien->pathangle;
+                if (newvpn >= 360)
+                    newvpn -= 360.0f;
+                if (newvpn < 0)
+                    newvpn += 360.0f;
             }
-            alien->vpn = angle;
+            alien->vpn = newvpn;
         }
     }
     if (alien->flags & 0x08000000UL) {
-        inv_dt = 1.0f / g_frame_dt;
-        alien->push.x += (alien->pos.x - oldpos.x) * inv_dt;
-        alien->push.y += (alien->pos.y - oldpos.y) * inv_dt;
-        alien->pos = oldpos;
+        dz = 1.0 / g_frame_dt;
+        alien->push.x += (alien->pos.x - lastpos.x) * dz;
+        alien->push.y += (alien->pos.y - lastpos.y) * dz;
+        alien->pos = lastpos;
     }
 }
 
