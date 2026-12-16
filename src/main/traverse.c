@@ -3193,39 +3193,39 @@ void traversal_action(void)
     }
 }
 
-extern Point3D sky_origin, scope_origin, scope_axis;
-extern TexUV flash_uv;
-extern unsigned overlay_colour, render_flags;
-void offset_stereo_camera(int);
-void sky_draw(Point3D *, Point3D *);
-void begin_scene(void);
-void end_scene(void);
-void draw_scope_pass(int);
+#include "state.h"
+#include "win_api.h"
+#include "palette_win32.h"
+extern POINT sky_viewport, scope_origin, scope_size;
+extern TexUV null_uv;
+extern unsigned renderer_options;
+extern RGBQUAD palette_effect, overlay_colour;
+void sky_draw(POINT *, const POINT *);
+void begin_scene(void), end_scene(void);
+void set_eye(int), draw_bullet_views(int);
 void d3d_submit_triangle(int, int, Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
 void draw_pickups(void);
 void set_stereo_eye(int);
-/* UNRESOLVED: same-size */
 void draw_view(int eye, arena_struct *back, arena_struct *front)
 {
     Camera saved;
-    if (eye) {
-        memcpy(&saved, &camera, sizeof(saved));
-        offset_stereo_camera(eye);
-    }
+    if (eye) { memcpy(&saved, &camera, sizeof(saved)); set_eye(eye); }
     *bg_time = timer_now();
-    if (drawscreen) {
-        if (sniper_mode && damp_snipergo) sky_draw(&scope_origin, &scope_axis);
-        else sky_draw(NULL, &sky_origin);
+    if (GAME_STATE.drawscreen) {
+        if (damp_loc.sniper_mode && damp_loc.snipergo) sky_draw(&scope_origin, &scope_size);
+        else sky_draw(NULL, &sky_viewport);
     }
     *bg_time = timer_now() - *bg_time;
     begin_scene();
     draw_visible_arenas(back, front);
-    if (sniper_mode && damp_snipergo > 1) draw_scope_pass(0);
-    HandleAirstrikeTargetGFX();
-    if ((((byte *)&flash_colour)[3]) && (render_flags & 2)) {
-        overlay_colour = flash_colour;
-        if (((byte *)&overlay_colour)[3]) {
+    if (damp_loc.sniper_mode && damp_loc.snipergo > 1) {
+        draw_bullet_views(0);
+        HandleAirstrikeTargetGFX();
+    }
+    if (palette_effect.rgbReserved && (renderer_options & 0x20000)) {
+        overlay_colour = palette_effect;
+        if (overlay_colour.rgbReserved) {
             Point3D2D corner[4];
             corner[0].sx = corner[2].sx = 0;
             corner[1].sx = corner[3].sx = 600;
@@ -3233,20 +3233,20 @@ void draw_view(int eye, arena_struct *back, arena_struct *front)
             corner[2].sy = corner[3].sy = 360;
             corner[0].z = corner[1].z = corner[2].z = corner[3].z = 0.05f;
             begin_batch(&main_batch);
-            d3d_submit_triangle(0, 0, &corner[0], &corner[1], &corner[2], &flash_uv, &flash_uv, &flash_uv, -1037);
-            d3d_submit_triangle(0, 0, &corner[1], &corner[3], &corner[2], &flash_uv, &flash_uv, &flash_uv, -1037);
+            d3d_submit_triangle(0, 0, &corner[0], &corner[1], &corner[2], &null_uv, &null_uv, &null_uv, -1037);
+            d3d_submit_triangle(0, 0, &corner[1], &corner[3], &corner[2], &null_uv, &null_uv, &null_uv, -1037);
             end_batch(&main_batch);
         }
     }
     end_scene();
     if (eye) memcpy(&camera, &saved, sizeof(saved));
     draw_pickups();
-    if (sniper_mode && damp_snipergo > 1) {
-        draw_scope_pass(1);
+    if (damp_loc.sniper_mode && damp_loc.snipergo > 1) {
+        draw_bullet_views(1);
         draw_sniper_overlay();
         draw_sniper_bullets();
     }
-    if (stereo) set_stereo_eye(eye);
+    if (GAME_STATE.stereo) set_stereo_eye(eye);
     draw_status();
 }
 

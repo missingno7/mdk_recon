@@ -677,3 +677,12 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   local `kurt` are still needed. `+=`, `-=`, `1.0 * dt` and the plain `g_frame_dt` are not exact. The names stereo_enabled, save_stereo_camera, restore_stereo_camera and set_eye replace our own four labels in
   stream_render.h; stream_frame (00491cf4) is confirmed.
 - STREAM_init_ went from 160 to 22 (one exchanged register pair in the third call for the light tables). Round 14 used 2.2M weighted tokens for three lanes and 18 functions; only STREAM_action_ closed.
+- **D47. How a function refers to its globals decides registers, and only the complete set is exact.** draw_view_ (540 B) is STRICT: 1,212. Three instructions used ECX where the original has ESI. About 110 tried causes had failed.
+  `research/stackslots/reginv.py` (new) replays the ranking and the register choice of the compiler with one name more, fewer, moved or reweighted. Its answer was two or three more global names in the list.
+  With `damp_loc.sniper_mode`, `damp_loc.snipergo`, `GAME_STATE.drawscreen`, `GAME_STATE.stereo` and `palette_effect` as RGBQUAD the function is exact. Each of these changes alone keeps or worsens the score, so `members.py`,
+  which keeps only single improvements, could not find it. `tools/refs.py` (new) samples complete sets; from the old body it finds the exact set in 13 seconds.
+- Several sets are exact (256 of 1,295 tested), so the bytes do not prove the choice. The accepted one uses the structure for every field, as the other accepted functions of the file do.
+- Names confirmed for it: palette_effect (004922c4, defined in palette.c), overlay_colour, scope_origin, scope_size. `render_flags & 2` was byte 2 of renderer_options. The unnamed fields +b6 and +ba of StateStruct are stereo_enabled and stereo.
+- The byte register of a load before a test against zero (`mov bh,[mem]; test bh,bh`) comes from the late load/store pass. It takes the registers AL AH DL DH BL BH CL CH in turn and skips used ones, counted from the start of the
+  function (docs/watcom_playbook_cyberstorm.md). parse_command_line_ needs one more such request before the inner loop while CL is in use, draw_diagnostic_lines_ one fewer. 21,000 and 90,000 natural forms, signed
+  characters and compiler options did not give it.

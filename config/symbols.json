@@ -23194,9 +23194,18 @@
    "kind": "func",
    "va": "0041e128",
    "aliases": [],
-   "status": "confirmed",
-   "provenance": "Independent PC review round12",
-   "evidence": "Functional label. Called by traversal_action_ twice when stereo is set (0041d890 with -1, then 1 by the second call) or once with 0, each time with the two arenas. Reads bg_time at 0041e149 and 0041e188. Original spelling unclaimed."
+   "status": "matched",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c draw_view_ full extent 540",
+   "tu": "src/main/traverse.c",
+   "previous": {
+    "kind": "func",
+    "va": "0041e128",
+    "aliases": [],
+    "status": "confirmed",
+    "provenance": "Independent PC review round12",
+    "evidence": "Functional label. Called by traversal_action_ twice when stereo is set (0041d890 with -1, then 1 by the second call) or once with 0, each time with the two arenas. Reads bg_time at 0041e149 and 0041e188. Original spelling unclaimed."
+   }
   },
   "draw_visible_arenas": {
    "aliases": [],
@@ -41287,6 +41296,14 @@
    },
    "name_class": "original"
   },
+  "overlay_colour": {
+   "kind": "data",
+   "va": "005744f8",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round14",
+   "evidence": "Only draw_view_ uses it: it stores palette_effect here (0041e1de) and tests the strength byte at +3 (0041e1e3) before it draws the two triangles over the whole view."
+  },
   "overlay_load_getleft": {
    "aliases": [
     "mto_remaining"
@@ -41585,6 +41602,14 @@
      "target": 5773348
     }
    }
+  },
+  "palette_effect": {
+   "kind": "data",
+   "va": "004922c4",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round14",
+   "evidence": "RGBQUAD defined in src/d3d/palette.c. set_palette_effect_ writes red 255 at +2 (00470aa8), blue and green at +0 and +1 (00470ab4, 00470ab9) and the strength at +3 (00470ac7). draw_view_ tests the strength at 0041e1bf and copies the whole value at 0041e1d9."
   },
   "palette_remap": {
    "va": "00581c28",
@@ -45521,6 +45546,14 @@
     }
    }
   },
+  "scope_origin": {
+   "kind": "data",
+   "va": "00490e00",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round14",
+   "evidence": "POINT {108, 80}, only passed by draw_view_ (0041e177) as the first argument of sky_draw_ in scope mode; that argument is the origin of the sky rectangle (src/d3d/gfxtback.c)."
+  },
   "scope_overlay": {
    "aliases": [],
    "kind": "data",
@@ -45576,6 +45609,14 @@
     "site": 4321297,
     "target": 5717084
    }
+  },
+  "scope_size": {
+   "kind": "data",
+   "va": "00490df8",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round14",
+   "evidence": "POINT {384, 280}, only passed by draw_view_ (0041e172) as the second argument of sky_draw_ in scope mode, where the normal view passes sky_viewport {600, 360}."
   },
   "scope_target_anim": {
    "aliases": [],

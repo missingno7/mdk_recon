@@ -1,0 +1,38 @@
+[
+ {
+  "name": "palette_effect",
+  "va": "004922c4",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round14",
+  "evidence": "RGBQUAD defined in src/d3d/palette.c. set_palette_effect_ writes red 255 at +2 (00470aa8), blue and green at +0 and +1 (00470ab4, 00470ab9) and the strength at +3 (00470ac7). draw_view_ tests the strength at 0041e1bf and copies the whole value at 0041e1d9."
+ },
+ {
+  "name": "overlay_colour",
+  "va": "005744f8",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round14",
+  "evidence": "Only draw_view_ uses it: it stores palette_effect here (0041e1de) and tests the strength byte at +3 (0041e1e3) before it draws the two triangles over the whole view."
+ },
+ {
+  "name": "scope_origin",
+  "va": "00490e00",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round14",
+  "evidence": "POINT {108, 80}, only passed by draw_view_ (0041e177) as the first argument of sky_draw_ in scope mode; that argument is the origin of the sky rectangle (src/d3d/gfxtback.c)."
+ },
+ {
+  "name": "scope_size",
+  "va": "00490df8",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round14",
+  "evidence": "POINT {384, 280}, only passed by draw_view_ (0041e172) as the second argument of sky_draw_ in scope mode, where the normal view passes sky_viewport {600, 360}."
+ }
+]
