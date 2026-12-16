@@ -12368,23 +12368,18 @@
    "aliases": [],
    "kind": "func",
    "va": "004398f0",
-   "status": "confirmed",
-   "tu": "src/main/tr_alien.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x439910 call 0x46f8a0 clearVideo, 0x439915 call 0x40319c SOUND_PauseAllButMusic, 0x43992c call 0x46db50 xform_set_scr, 0x43993e call 0x45ca88 find_named_enemy, 0x439960 call 0x4171bc strike_fade_out. mac/pc_names high Mac +00018014 | strikean PC 1/2 Mac 1/2 | bytes PC/Mac 1152/1324 | calls 36/28 | PS1 low STRIKEAN.CPP 33-202 | strings ['X_STRIKD', 'X_STRIKB'] | FP 1.75, 45 | called by muse5_plane, GenerateBonesAirstrike | calls mouse_key_read, TIMER_update_framerate, pause_message, pause_message_clear, airstrike_camera | same spacing to airstrike_camera",
-   "witness": {
-    "public": "GenerateBonesAirstrike_",
-    "site": 4454947,
-    "target": 4430064
-   },
+   "status": "matched",
+   "tu": "src/main/strikean.c",
+   "provenance": "promote / src/main/strikean.c",
+   "evidence": "src/main/strikean.c airstrike_anim_ full extent 1152",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "004398f0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/tr_alien.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#004398f0 airstrike_anim high | research/crosswalk/names.csv#004398f0 airstrike_anim low | src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fa23, addend 00000000",
+    "evidence": "PC callee edges 0x439910 call 0x46f8a0 clearVideo, 0x439915 call 0x40319c SOUND_PauseAllButMusic, 0x43992c call 0x46db50 xform_set_scr, 0x43993e call 0x45ca88 find_named_enemy, 0x439960 call 0x4171bc strike_fade_out. mac/pc_names high Mac +00018014 | strikean PC 1/2 Mac 1/2 | bytes PC/Mac 1152/1324 | calls 36/28 | PS1 low STRIKEAN.CPP 33-202 | strings ['X_STRIKD', 'X_STRIKB'] | FP 1.75, 45 | called by muse5_plane, GenerateBonesAirstrike | calls mouse_key_read, TIMER_update_framerate, pause_message, pause_message_clear, airstrike_camera | same spacing to airstrike_camera",
     "witness": {
      "public": "GenerateBonesAirstrike_",
      "site": 4454947,
@@ -12396,13 +12391,28 @@
      "va": "004398f0",
      "status": "hypothesis",
      "tu": "src/main/tr_alien.c",
-     "provenance": "promote / src/main/tr_alien.c",
-     "evidence": "src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fa23, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#004398f0 airstrike_anim high | research/crosswalk/names.csv#004398f0 airstrike_anim low | src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fa23, addend 00000000",
      "witness": {
       "public": "GenerateBonesAirstrike_",
       "site": 4454947,
       "target": 4430064
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "004398f0",
+      "status": "hypothesis",
+      "tu": "src/main/tr_alien.c",
+      "provenance": "promote / src/main/tr_alien.c",
+      "evidence": "src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fa23, addend 00000000",
+      "witness": {
+       "public": "GenerateBonesAirstrike_",
+       "site": 4454947,
+       "target": 4430064
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -27207,6 +27217,14 @@
      "target": 5053264
     }
    }
+  },
+  "game_paused": {
+   "kind": "data",
+   "va": "00490050",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "Flag of the pause loop in event_loop_ (00401d58, 00401d9a, 00401dd3, 00401e94) and airstrike_anim_ (00439aa1, 00439ae2, 00439b9c, 00439be2): set by the pause key, cleared together with pause_message_clear_, and pause_message_ is drawn while it is set."
   },
   "game_state": {
    "va": "00574262",
@@ -42121,10 +42139,18 @@
   "plane_parts": {
    "va": "00491ddc",
    "kind": "data",
-   "status": "label",
-   "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:945)",
-   "provenance": "research/labels",
-   "aliases": []
+   "status": "confirmed",
+   "evidence": "Table of part names defined in strikean.c (AWING, CANOPY, LEVER, LEVER01..03, OBJECT, NULL). airstrike_anim_ hides every object of the plane whose name is not in it (004399c5, 004399ca).",
+   "provenance": "Independent PC review round15",
+   "aliases": [],
+   "previous": {
+    "va": "00491ddc",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:945)",
+    "provenance": "research/labels",
+    "aliases": []
+   }
   },
   "plane_pushout": {
    "va": "00409cec",
@@ -49400,6 +49426,14 @@
    "status": "lib",
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF stricmp_"
+  },
+  "strikeAnim": {
+   "kind": "data",
+   "va": "00574b10",
+   "aliases": [],
+   "status": "confirmed",
+   "provenance": "Independent PC review round15",
+   "evidence": "traversal_load_ loads the animation X_STRIKB into it (0041b8fe, name at 0049452c), next to nukeAnim and holoAnim. airstrike_anim_ plays it on the plane (00439b58)."
   },
   "strikeCylinder": {
    "aliases": [],

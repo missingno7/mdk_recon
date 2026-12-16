@@ -1,0 +1,29 @@
+[
+ {
+  "name": "game_paused",
+  "va": "00490050",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Flag of the pause loop in event_loop_ (00401d58, 00401d9a, 00401dd3, 00401e94) and airstrike_anim_ (00439aa1, 00439ae2, 00439b9c, 00439be2): set by the pause key, cleared together with pause_message_clear_, and pause_message_ is drawn while it is set."
+ },
+ {
+  "name": "strikeAnim",
+  "va": "00574b10",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "traversal_load_ loads the animation X_STRIKB into it (0041b8fe, name at 0049452c), next to nukeAnim and holoAnim. airstrike_anim_ plays it on the plane (00439b58)."
+ },
+ {
+  "name": "plane_parts",
+  "va": "00491ddc",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round15",
+  "evidence": "Table of part names defined in strikean.c (AWING, CANOPY, LEVER, LEVER01..03, OBJECT, NULL). airstrike_anim_ hides every object of the plane whose name is not in it (004399c5, 004399ca)."
+ }
+]

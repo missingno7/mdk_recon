@@ -694,3 +694,7 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   a hint that the structures are wrong, not a need of the compiler.
 - `refs.py` first varied only names with a proven address, which hid the two view angles in sky_draw_. It now varies every declared global, samples natural spellings together with them (`--alts`) and switches whole structures (`--groups`).
 - `pubmk.py` drops a reviewed placement when its address is claimed under the function's own name (the old manifest still said load_menu_).
+- airstrike_anim_ (1,152 B) is STRICT: 1,216. The plain source in `src/` with its 12 loose globals written as fields of damp_loc, GAME_STATE and keys was 15 bytes off, and the point line above the integers in the declarations closed it (1,376 of
+  5,760 tidy declaration orders are exact). The bodies that a search had shaped over several rounds (5 bytes, with a write through an unset pointer) could not lead there. Start from the plain version with the real fields, not from the best score.
+- Tools: `tools/fields.py` writes loose globals as the fields of the structures that contain their addresses; `tools/joint.py` searches spellings and reference styles at the same time (about 900 variants per second).
+- In the pause test the original uses `keys.pause_key | keys.escape_key` (OR at 00439b66), not `||`. Names confirmed: game_paused (00490050), strikeAnim (00574b10), plane_parts (00491ddc).

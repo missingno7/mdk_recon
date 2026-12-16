@@ -17525,9 +17525,14 @@
      "-fpi"
     ]
    },
-   "source_sha256": "505f1f8b7398f4c1f6f3376a3b50765a4f4766857a0347f2af472d22e27b6b99",
-   "preprocessed_sha256": "5158dec972c4780d41844e10676da66aa7d7e1648cae2d5945417cc7c6b7108d",
+   "source_sha256": "a2da15ab4f500db97478062d0c4e21e82f8a6b95ab6751247156438b9d162d77",
+   "preprocessed_sha256": "87b4165477e347598d26c9276090157769e92d1f2f978f17d7fd7a7873727e0e",
    "functions": {
+    "airstrike_anim_": {
+     "va": "004398f0",
+     "size": 1152,
+     "local": false
+    },
     "airstrike_camera_": {
      "va": "00439d70",
      "size": 710,
@@ -17542,6 +17547,12 @@
      "size": 128,
      "section": "DGROUP",
      "sites": [
+      "0043993a",
+      "0043996e",
+      "00439a1c",
+      "00439c19",
+      "00439c6a",
+      "00439c7b",
       "00439e7f",
       "00439e95",
       "00439e9b",
@@ -17554,15 +17565,17 @@
       "00491df0",
       "00491df4"
      ],
-     "excluded": [
-      "0043993a",
-      "0043996e",
-      "00439a1c",
-      "00439c1a",
-      "00439c6b",
-      "00439c7c"
-     ],
      "sha256": "6622dd3d1f95d02255db8a6ad11e71bca47dda7dc894a78d57fec91d5f3958e5"
+    },
+    "_DATA": {
+     "va": "00491ddc",
+     "size": 32,
+     "section": "DGROUP",
+     "sites": [
+      "004399c5",
+      "004399ca"
+     ],
+     "sha256": "12b9dcbb21805e094b364a509ef1d33f98c7295c8e688c76bb91cfbd32aae39c"
     }
    },
    "data_map": {}
