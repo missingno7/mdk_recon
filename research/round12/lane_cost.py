@@ -18,8 +18,8 @@ for lane in sys.argv[1:]:
             if c: ctx.append(c)
         elif t in('function_call_output','custom_tool_call_output'):
             s=str(q.get('output')); calls+=1; fail+='Traceback' in s or 'FullyQualifiedErrorId' in s
-    n=len(list(Path('build/lanes',lane,'exact').glob('*.c')))
+    d=Path('build/lanes',lane,'exact'); n=len(list(d.glob('*.c'))) if Path('build/lanes',lane).exists() else None       # only short-loop lanes keep exact/
     inp,cach,out=u.get('input_tokens',0),u.get('cached_input_tokens',0),u.get('output_tokens',0)
-    w=(inp-cach)+cach*.1+out*8; tot['w']+=w; tot['n']+=n
-    print(f'{lane}: input {inp/1e6:.1f}M (cached {cach/1e6:.1f}M) output {out/1e3:.0f}k | weighted {w/1e6:.2f}M | calls {calls} failed {fail} | mean context {sum(ctx)//max(1,len(ctx))//1000}k | exact {n}')
-print(f"all: weighted {tot['w']/1e6:.2f}M, exact {tot['n']}")
+    w=(inp-cach)+cach*.1+out*8; tot['w']+=w; tot['n']+=n or 0
+    print(f'{lane}: input {inp/1e6:.1f}M (cached {cach/1e6:.1f}M) output {out/1e3:.0f}k | weighted {w/1e6:.2f}M | calls {calls} failed {fail} | mean context {sum(ctx)//max(1,len(ctx))//1000}k | exact files {"unknown" if n is None else n}')
+print(f"all: weighted {tot['w']/1e6:.2f}M")

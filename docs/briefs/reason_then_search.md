@@ -18,6 +18,9 @@ Functions, in this order:
    of the file, edit a full copy and pass it with `--context COPY.c`.
 5. Use the result for the next round. After DONE: if the body came from the search, write the natural version and test it with `--minutes 0`. Then take the next function at once. Stop on a function after about 8 rounds, or
    when three rounds with different causes gave nothing, and write three lines into build/lanes/{lane}/REPORT.md: address and name, first difference, causes excluded, best idea left.
+6. When every instruction is right and only [ebp-N] numbers differ, do not try declaration orders: a search over thousands of layouts of eight such functions gave none exact. The set of variables is wrong. Compare the
+   original's slots with ours: which value has its own slot there and shares one here (or the reverse)? Then merge two variables into one, split one with two roles, turn single floats into a Point3D (or the reverse), or
+   move one into the block that uses it.
 Your session is trimmed automatically when it grows. That is safe: packet.py lists every cause already tried, so run it again when you lose the thread. About 12 tool calls per function: combine steps into one call.
 No progress messages, no long listings.
 
