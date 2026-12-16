@@ -523,27 +523,148 @@ int hit_bbox_albox(BoundBox *box, BoundBox *hit, alien_data *a)
     if ((p1->k <= c.k && (double)v.k < 0.) || (p1->k >= c.k && (double)v.k > 0.)) \
         slide->k = p2->k; \
     else slide->k = p1->k
-/* UNRESOLVED: same-size */
 int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide)
 {
-    Point3D v;
-    float t, nt;
+    /* Keep the nearest crossing and project the endpoint onto its face. */
     int outside;
     Point3D i;
+    float t, nt;
+    Point3D v;
 
-    v.x = p2->x - p1->x;
+    v.x = (double)p2->x - p1->x;
     v.y = p2->y - p1->y;
     v.z = p2->z - p1->z;
     outside = 0;
     t = 1.1f;
-    TEST_AXIS(x,y,z,1,2,INSIDE(z));
-    TEST_AXIS(y,x,z,4,8,INSIDE(z));
-    TEST_AXIS(z,x,y,16,32,INSIDE(y));
+    if (p1->x <= box->min.x) {
+        outside |= 1;
+        if (p2->x > box->min.x) {
+            nt = box->min.x - p1->x;
+            nt /= v.x;
+            if (nt < t) {
+                i.x = box->min.x;
+                i.y = p1->y + nt * v.y;
+                i.z = p1->z + nt * v.z;
+                if (INSIDE(y) && INSIDE(z)) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->x = box->min.x;
+                        slide->y = p2->y;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    } else if (p1->x >= box->max.x) {
+        outside |= 2;
+        if (p2->x < box->max.x) {
+            nt = box->max.x - p1->x;
+            nt /= v.x;
+            if (nt < t) {
+                i.x = box->max.x;
+                i.y = p1->y + nt * v.y;
+                i.z = p1->z + nt * v.z;
+                if (INSIDE(y) && INSIDE(z)) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->x = box->max.x;
+                        slide->y = p2->y;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    }
+    if (p1->y <= box->min.y) {
+        outside |= 4;
+        if (p2->y > box->min.y) {
+            nt = box->min.y - p1->y;
+            nt /= v.y;
+            if (nt < t) {
+                i.y = box->min.y;
+                i.x = p1->x + nt * v.x;
+                i.z = p1->z + nt * v.z;
+                if (INSIDE(x) && INSIDE(z)) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->y = (double)box->min.y;
+                        slide->x = p2->x;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    } else if (p1->y >= box->max.y) {
+        outside |= 8;
+        if (p2->y < box->max.y) {
+            nt = box->max.y - p1->y;
+            nt /= v.y;
+            if (nt < t) {
+                i.y = box->max.y;
+                i.x = p1->x + nt * v.x;
+                i.z = p1->z + nt * v.z;
+                if (INSIDE(x) && INSIDE(z)) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->y = box->max.y;
+                        slide->x = p2->x;
+                        slide->z = p2->z;
+                    }
+                }
+            }
+        }
+    }
+    if (p1->z <= box->min.z) {
+        outside |= 16;
+        if (p2->z > box->min.z) {
+            nt = box->min.z - p1->z;
+            nt /= v.z;
+            if (nt < t) {
+                i.z = box->min.z;
+                i.x = p1->x + nt * v.x;
+                i.y = p1->y + nt * v.y;
+                if (INSIDE(x) && INSIDE(y)) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->z = box->min.z;
+                        slide->x = p2->x;
+                        slide->y = p2->y;
+                    }
+                }
+            }
+        }
+    } else if (p1->z >= box->max.z) {
+        outside |= 32;
+        if (p2->z < box->max.z) {
+            nt = box->max.z - p1->z;
+            nt /= v.z;
+            if (nt < t) {
+                i.z = box->max.z;
+                i.x = p1->x + nt * v.x;
+                i.y = p1->y + nt * v.y;
+                if (INSIDE(x) && INSIDE(y)) {
+                    t = nt;
+                    *inter = i;
+                    if (slide) {
+                        slide->z = box->max.z;
+                        slide->x = p2->x;
+                        slide->y = p2->y;
+                    }
+                }
+            }
+        }
+    }
     if (!outside) {
         *inter = *p1;
         if (slide) {
             Point3D c;
-            c.x = (box->min.x + box->max.x) * 0.5;
+            float left = box->min.x;
+            c.x = (left + box->max.x) * 0.5;
             c.y = (box->min.y + box->max.y) * 0.5;
             c.z = (box->min.z + box->max.z) * 0.5;
             SLIDE_OUT(x);

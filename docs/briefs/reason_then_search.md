@@ -21,6 +21,8 @@ Functions, in this order:
 6. When every instruction is right and only [ebp-N] numbers differ, do not try declaration orders: a search over thousands of layouts of eight such functions gave none exact. The set of variables is wrong. Compare the
    original's slots with ours: which value has its own slot there and shares one here (or the reverse)? Then merge two variables into one, split one with two roles, turn single floats into a Point3D (or the reverse), or
    move one into the block that uses it.
+7. Is part of the body made by a macro of ours? Write it out. The copies often differ a little, and the search cannot edit inside a macro.
+8. Score 0 with "RELOC_NORMALIZED" means the bytes are right and a name is not proven yet. That is done for you: list the names and addresses in REPORT.md and take the next function.
 Your session is trimmed automatically when it grows. That is safe: packet.py lists every cause already tried, so run it again when you lose the thread. About 12 tool calls per function: combine steps into one call.
 No progress messages, no long listings.
 

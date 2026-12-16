@@ -628,3 +628,11 @@ One and a half minutes each gave 72 to 8,549 layouts per function and no exact o
   version scores 58 in place: one addition at 00429511 uses the other register. Tried without effect: save entries as a structure, 80 spellings of that site in place, 1,936 combinations of
   both file name sites in the batch, globals as structure members, 106,000 search variants. Its batch score (110) and its score in place (58) disagree, so use `research/round12/inplace_diff.py` there.
 - airstrike_anim_: the version that scored 5 writes through an uninitialised pointer. The best valid one scores 15.
+
+**Second short wave: r12d, r12e, r12f (2026-12-16).** 18 functions, 2.20M weighted tokens, under one hour. Four became exact from their results (optperf_draw_, traversal_action_, nextDemo_,
+hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 about 0.76M. Over both short waves it is 5.32M for eight, 0.66M each. Better, but still with few functions behind it. 1,199 to 1,202.
+- traversal_action_ (3,152 B): the lane had every instruction right and 44 references without a proven name. Most had one already under another spelling (teethInFlight, last_red_flash, damp_sshakex,
+  palette_changed). `research/round12/unproven_names.py` lists them. Two small locals (`right`, `current`) are needed for the bytes. Which ones the author had is open: other pairs give the same code.
+- **Macros hide the spelling.** hit_vec_bbox_2_ became exact when the six faces were written out instead of made by one macro, because the faces differ slightly. The search cannot edit inside a macro.
+  Its sibling hit_vec_bbox_2_noz_ also reaches zero that way, but only with four odd locals, each in one face. Not published, a more natural form is wanted.
+- `draw_disabled_box` takes the light tables and a box, as its caller shows. The body is empty on the PC.

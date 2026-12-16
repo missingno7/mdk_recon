@@ -2147,8 +2147,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "3f0ab313f912fce424ef85f9019b8c7d2cd97a790a36ed48eea76e84cb8b4191",
-   "preprocessed_sha256": "e6eb2899c7937391d7071b8406cfbfc041935e747d0af2c6a0488b4e1e2e9b6a",
+   "source_sha256": "0476c7ed7fa6c1143cdb6d7affc33a22397e6cc6ea9abc75cab844a6aad5a4fc",
+   "preprocessed_sha256": "9e95b525aa87e054805e9e6ff7e5a20c4aa88c9b8990314d2c8b27b78f2d7bc8",
    "functions": {
     "stopDemo_": {
      "va": "0040a460",
@@ -2158,6 +2158,11 @@
     "resetDemo_": {
      "va": "0040a4a8",
      "size": 116,
+     "local": false
+    },
+    "nextDemo_": {
+     "va": "0040a51c",
+     "size": 436,
      "local": false
     },
     "startDemo_": {
@@ -2172,9 +2177,7 @@
      "local": false
     }
    },
-   "peers": {
-    "nextDemo_": "0040a51c"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "CONST": {
@@ -9906,8 +9909,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "d796166d1c4f0ab16636ed1645d2e082ee70fd60c65ed4b2804ea9d5d9eadb16",
-   "preprocessed_sha256": "b3d57c5b389b120948228902dd64819cb8005bf8fd0afef11864d0be5aa9c334",
+   "source_sha256": "a4564088d6ce7a3fc99d2fbfbf515aa07bc756d740d9c870f4b1aa09cb354eca",
+   "preprocessed_sha256": "940bae88457c6621f6e85b1d311d5dbae242dd6465a09705c787f7a8b3b0bdc5",
    "functions": {
     "gf_rect_": {
      "va": "0041f4a0",
@@ -10104,8 +10107,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "43e30679f7f9e87e2bdbccc111a5c8a6823708c3dd264d455bd1cb0d22dca0e4",
-   "preprocessed_sha256": "5356fac5a88c12cb7ddf3314ef44cf551626b30d5e679b95831a0e08b9b8f493",
+   "source_sha256": "a9f7821a4afd2d66cd9ad7900f41b4573026f8f59efd2fddab7aebc781b97b80",
+   "preprocessed_sha256": "01b82f1e7d0dbd8150cab3da85e6f2e26e67d2c6035cb12c553484d0f630bb21",
    "functions": {
     "dir_to_obj_": {
      "va": "0045da40",
@@ -10175,6 +10178,11 @@
     "hit_bbox_albox_": {
      "va": "0045ef08",
      "size": 120,
+     "local": false
+    },
+    "hit_vec_bbox_2_": {
+     "va": "0045ef80",
+     "size": 1544,
      "local": false
     },
     "hit_vec_bbox_ugly_": {
@@ -14021,8 +14029,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "720f0b95b55cb730d75a7a95792189b3f57ac2ae565127436bfc1aae40146e09",
-   "preprocessed_sha256": "7ec82a740cb1bd60e4b21ddc7f4058923ae63eb7ae2584f0d1c124bd6760738d",
+   "source_sha256": "480592a65968c7ce55fc69eb52a06df1951d9e9c86964dcad81edc61af44b5b0",
+   "preprocessed_sha256": "7efff7f6f497fa069c37c71dc4d25b69257ddf523d612cbf1b7d07e48e72d4f1",
    "functions": {
     "DISTANCE_": {
      "va": "00417450",
@@ -14195,6 +14203,11 @@
      "local": false,
      "held-boundary": "0041d460 terminal + alignment"
     },
+    "traversal_action_": {
+     "va": "0041d4d8",
+     "size": 3152,
+     "local": false
+    },
     "draw_visible_arenas_": {
      "va": "0041e344",
      "size": 96,
@@ -14359,6 +14372,34 @@
       "0041c49d",
       "0041d301",
       "0041d312",
+      "0041d5e8",
+      "0041d614",
+      "0041d632",
+      "0041d8e5",
+      "0041d8f4",
+      "0041d903",
+      "0041d912",
+      "0041d921",
+      "0041d930",
+      "0041d99c",
+      "0041d9da",
+      "0041da28",
+      "0041da36",
+      "0041dac7",
+      "0041dadf",
+      "0041db1b",
+      "0041dba1",
+      "0041dba7",
+      "0041dbcb",
+      "0041dbd1",
+      "0041dc53",
+      "0041dc61",
+      "0041dc94",
+      "0041dd43",
+      "0041ddb6",
+      "0041dfed",
+      "0041dff9",
+      "0041e00a",
       "0041e412",
       "0041e424",
       "0041e4fa",
@@ -14488,35 +14529,7 @@
       "0041cf34",
       "0041d093",
       "0041d12f",
-      "0041d147",
-      "0041d5e8",
-      "0041d614",
-      "0041d632",
-      "0041d8dc",
-      "0041d8eb",
-      "0041d8fa",
-      "0041d909",
-      "0041d918",
-      "0041d927",
-      "0041d993",
-      "0041d9d1",
-      "0041da1f",
-      "0041da2d",
-      "0041dabe",
-      "0041dad6",
-      "0041db12",
-      "0041db98",
-      "0041db9e",
-      "0041dbc2",
-      "0041dbc8",
-      "0041dc4a",
-      "0041dc59",
-      "0041dc8b",
-      "0041dd3a",
-      "0041dda7",
-      "0041dfe5",
-      "0041dff1",
-      "0041e002"
+      "0041d147"
      ],
      "sha256": "e893a5640e0adcc31bfc43d22eabc315797fef9b0ecdd62492a5f22c316e69c6"
     }

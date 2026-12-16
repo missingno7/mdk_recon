@@ -9,7 +9,7 @@
 #include "savegame.h"
 #include "3d_snd2.h"
 extern int demo_mode_on, illegal_demo;
-
+#include "state.h"
 
 extern FILE *demo_list_fp;
 extern unsigned char demoPalette[768], *demoBitmap;
@@ -51,18 +51,17 @@ void resetDemo(void)
     options_init(1);
     SOUND_Silence();
 }
-/* UNRESOLVED: byte mismatch at +84 */
+
 void nextDemo(void)
 {
-    char path[80], line[80];
-    char *p, *picture;
+    char path[80], line[80], *p, *end;
     int width, height;
 
-    illegal_demo = 0;
-    if (!demo_mode_on)
+    GAME_STATE.illegal_demo = 0;
+    if (!GAME_STATE.demo_mode_on)
         return;
 
-    p = fgets(line, sizeof(line), demo_list_fp);
+    p = fgets(line, sizeof(line), GAME_STATE.demo_list_fp);
     if (!p) {
         stopDemo();
         return;
@@ -74,12 +73,12 @@ void nextDemo(void)
     }
     while (*p && !isspace(*p))
         p++;
-    *p++ = 0;
-    picture = p;
-    while (*p && !isspace(*p))
-        p++;
     *p = 0;
-    sprintf(path, "demo\\%s", picture);
+    end = ++p;
+    while (*end && !isspace(*end))
+        end++;
+    *end = 0;
+    sprintf(path, "demo\\%s", p);
 
     MDK_StartGame(0);
     resetDemo();
@@ -105,15 +104,16 @@ void nextDemo(void)
 
 
 
+
     mem_free(demoBitmap, SOURCE, __LINE__);
     end_frame();
     if (!waitDemo())
         return;
 
-    if (game_state == 3) {
-        MDK_SetupLevel(level_index);
+    if (GAME_STATE.game_state == 3) {
+        MDK_SetupLevel(GAME_STATE.level_index);
         traversal_init(0);
-    } else if (game_state == 6) {
+    } else if (GAME_STATE.game_state == 6) {
         stats_init(1);
     }
     clearVideo();

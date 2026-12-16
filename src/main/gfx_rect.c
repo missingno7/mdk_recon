@@ -44,7 +44,7 @@ void gf_fillrect(int color, int left, int top, int right, int bottom)
     unlockFrame();
 }
 
-void draw_disabled_box(int color, int left, int top, int right, int bottom)
+void draw_disabled_box(unsigned char *luts, int x, int y, int width, int height)
 {
 }
 

@@ -1,0 +1,146 @@
+[
+ {
+  "name": "bg_time",
+  "va": "00490dd0",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "traversal_action_ stores the result of TIMER_GetTimer(\"BG\") here at 0041d8ef, draw_view reads it at 0041e149 and 0041e188. Same block and form as clip_time and draw_time (confirmed)."
+ },
+ {
+  "name": "copy_time",
+  "va": "00490dd4",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "traversal_action_ stores the result of TIMER_GetTimer(\"COPY\") here at 0041d91c and reads it at 0041db56 and 0041de52 around the copy to the screen. Same block and form as clip_time and draw_time (confirmed)."
+ },
+ {
+  "name": "sync_time",
+  "va": "00490dd8",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "traversal_action_ stores the result of TIMER_GetTimer(\"SYNC\") here at 0041d92b and reads it at 0041de69 and 0041de80 around timer_frame_. Same block and form as clip_time and draw_time (confirmed)."
+ },
+ {
+  "name": "alien_time",
+  "va": "00490ddc",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "traversal_action_ stores the result of TIMER_GetTimer(\"ALIEN\") here at 0041d93a and reads it at 0041d648 and 0041d6f4 around the alien update. Same block and form as clip_time and draw_time (confirmed)."
+ },
+ {
+  "name": "camera_arena",
+  "va": "00490db4",
+  "kind": "data",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Flag. calc_camera clears it at 00417c89 and sets it to 1 at 00417ed5. traversal_action_ tests it at 0041df37 and then draws the two arenas in exchanged order. These are its three uses."
+ },
+ {
+  "name": "bsp_message",
+  "va": "00490e2c",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Text buffer in DGROUP, 32 bytes up to camera_keys (00490e4c). sprintf target of \"last BSP ID = %d\" at 0041db20, drawn by gf_text at 0041db2d. These are its two uses."
+ },
+ {
+  "name": "lock_offset",
+  "va": "00573a90",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Three floats cleared together at 0041d584, 0041d58a and 0041d590 when the sniper view starts. No other use in the program. It follows locked_object (00573a8c) and precedes damp_lockalien (00573a9c). The extent is measured, the name is ours."
+ },
+ {
+  "name": "teleport_pos",
+  "va": "00573c84",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Three floats after teleport (00573c80). tcmd_alien stores all three in each of three places, starting at 0045452b, 004546a6 and 00454769. traversal_action_ passes them to force_teleport_ at 0041d715 to 0041d723 together with teleport."
+ },
+ {
+  "name": "teleport_angle",
+  "va": "00573c90",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Float after teleport_pos. tcmd_alien stores it at 0045454c, 004546dc and 0045478d, traversal_action_ passes it to force_teleport_ at 0041d70f as the angle."
+ },
+ {
+  "name": "calc_camera",
+  "va": "004174d0",
+  "kind": "func",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "original",
+  "evidence": "PC callee edges to camera_check_walls and check_connect. mac/pc_names high Mac +00000f44, calls 8/8, constants agree. crosswalk/names.csv medium. Called only by traversal_action_ at 0041d788, between check_hot_ and the arena choice."
+ },
+ {
+  "name": "tfire_gun",
+  "va": "0041a304",
+  "kind": "func",
+  "expect": "label",
+  "status": "confirmed",
+  "provenance": "original",
+  "evidence": "mac/pc_names high Mac +0000484c, calls 21/22, and crosswalk/names.csv high. Called only by traversal_action_ at 0041d63c."
+ },
+ {
+  "name": "draw_view",
+  "va": "0041e128",
+  "kind": "func",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Functional label. Called by traversal_action_ twice when stereo is set (0041d890 with -1, then 1 by the second call) or once with 0, each time with the two arenas. Reads bg_time at 0041e149 and 0041e188. Original spelling unclaimed."
+ },
+ {
+  "name": "profile_display",
+  "va": "0043a58c",
+  "kind": "func",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Functional label. Called only by traversal_action_ at 0041d8df with the debug flag and a position, before the timer names are looked up. Lies in timer.c and draws the named timers. mac/pc_names proposes TIMER_Draw(int, int, int) with low confidence."
+ },
+ {
+  "name": "demoPalette",
+  "va": "004d4ec0",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "768 bytes up to demoBitmap (004d51c0), the size of a palette. Both uses are in nextDemo_ (0040a609, 0040a62e): palette argument of the picture loader, then of the palette call."
+ },
+ {
+  "name": "demoBitmap",
+  "va": "004d51c0",
+  "kind": "data",
+  "expect": "absent",
+  "status": "confirmed",
+  "provenance": "Independent PC review round12",
+  "evidence": "Pointer. All three uses are in nextDemo_ (0040a60e, 0040a63d, 0040a64c): bitmap output of the picture loader, picture drawn, block freed."
+ },
+ {
+  "name": "check_connect",
+  "va": "0041c550",
+  "kind": "func",
+  "expect": "hypothesis",
+  "status": "confirmed",
+  "provenance": "original",
+  "evidence": "mac/pc_names high Mac +00007090 check_connect(arena_struct *, Point3D *, Point3D *), crosswalk/names.csv medium. Callers CHUNK_CheckMoveAndChangeArenas 00407ee0, calc_camera 00417caf, traversal_action_ 0041d743 and tinertia_alien_ 0045ec02 pass an arena and two positions and use the returned arena."
+ }
+]
