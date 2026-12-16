@@ -2,7 +2,7 @@
 #define MDK_SETUPOB_H
 #include "geometry.h"
 
-extern char error_message[];
+extern char diagnostic_buffer[];
 void alloc_enemy(badguy *enemy);
 void fix_mat_lookup_err(int count, char *names, matdef ***result);
 void MakeBBox(BoundBox *box, Point3D *verts, int count);

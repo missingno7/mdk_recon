@@ -659,3 +659,6 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   among the compiler's own temporaries. draw_effect_ and tmove_bullet_: no single change, so at least two things differ there. It explains and directs; it does not prove a source.
 - camera_check_walls_: the odd `double value` block is not needed, the plain sums score the same (7). 16,560 forms of those four statements gave nothing better.
 - setup_alien_draw_: five sets of loop counters, a separate pitch variable and the plain comparison, 54,400 variants in 893 objects, stayed at 14.
+- setup_one_ob_ (728 B) is STRICT: 1,207 (lane r13c). `error_message` in setupob.h was a name of ours for `diagnostic_buffer` (004d1a50, confirmed). The lane held the version because its first `memcpy` calls
+  overlap. The original does the same: 00430d23..00430d32 is the compiler's inline memcpy inside one buffer. The comment in the source says so.
+- Moving a line that contains `__LINE__` can change far more than the pushed number: the value takes part in the sharing of constants. Test header changes in the header itself, not by pasting it into the file.

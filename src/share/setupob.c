@@ -7,9 +7,9 @@
 #define MAX_REFS 8
 
 /* A model starts with a count and 16-byte material names. The lookup code expects
- * a compact list with a 10-byte stride in the same buffer.
+ * a compact list with a 10-byte stride in the same buffer. The first copies overlap,
+ * and the original uses memcpy there too.
  */
-/* UNRESOLVED: extent 724 != 728 */
 void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
 {
     int mn, nmats, ob, nobjs, nrefs;
@@ -45,8 +45,8 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
 
 
 
-    enemy->objlist = MemAllocMsg(nobjs * sizeof(Object), "ol", SOURCE, __LINE__);
-    memset(enemy->objlist, 0, nobjs * sizeof(Object));
+    enemy->objlist = obj = MemAllocMsg(nobjs * sizeof(Object), "ol", SOURCE, __LINE__);
+    memset(obj, 0, nobjs * sizeof(Object));
     for (ob = 0; ob < nobjs; ob++) {
         obj = &enemy->objlist[ob];
         if (isoba) {
@@ -55,16 +55,16 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
             memcpy(&obj->pivot, obptr, sizeof(Point3D));
             obptr += sizeof(Point3D);
         }
-
         obj->nverts = *(int *)obptr;
         obptr += sizeof(int);
         obj->verts = (Point3D *)obptr;
-        obptr += 3 * obj->nverts * sizeof(float);
+        obptr = (byte *)((float *)obptr + 3 * obj->nverts);
         MakeBBox(&obj->bbox, obj->verts, obj->nverts);
 
         obj->ntris = *(int *)obptr;
-        obj->tris = (Triangle *)(obptr + sizeof(int));
-        obptr += sizeof(int) + obj->ntris * sizeof(Triangle);
+        obptr += sizeof(int);
+        obj->tris = (Triangle *)obptr;
+        obptr += obj->ntris * sizeof(Triangle);
         if (isoba)
             obptr += sizeof(BoundBox);
     }
@@ -76,8 +76,8 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
     memset(enemy->refs, 0, sizeof(enemy->refs));
     if (nrefs > MAX_REFS) {
         nrefs = MAX_REFS;
-        sprintf(error_message, "Too many reference points for %s", enemy->ename);
-        debug_error(error_message);
+        sprintf(diagnostic_buffer, "Too many reference points for %s", enemy->ename);
+        debug_error(diagnostic_buffer);
     }
     if (nrefs > 0)
         memcpy(enemy->refs, obptr, nrefs * sizeof(Point3D));

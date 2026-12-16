@@ -46265,17 +46265,17 @@
   "setup_one_ob": {
    "va": "00430cf0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x430d5d call 0x423270 fix_mat_lookup_err, 0x430da8 call 0x424e90 MemAllocMsg, 0x430db7 call 0x4793c0 memset, 0x430e68 call 0x43f284 MakeBBox, 0x430ed7 call 0x4793c0 memset. mac/pc_names high Mac +0004efb4 | setupob PC 1/2 Mac 1/2 | bytes PC/Mac 728/764 | calls 6/6 | PS1 high SETUPOB.CPP 20-146 | same DB name | strings ['Too many reference points for %s', 'XG1_BODY', 'XG1_HEAD'] | called by STREAM_init, stats_init, enemy_resolve, setup_all_ob, FALL3D_Init | calls debug_error, MemAllocMsg, strmatch, MakeBBox, fix_mat_lookup_err | same spacing to setup_all_ob / crosswalk/names high shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/share/setupob.c setup_one_ob_ full extent 728",
+   "provenance": "promote / src/share/setupob.c",
    "aliases": [
     "model_parse"
    ],
    "previous": {
     "va": "00430cf0",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00430cf0 setup_one_ob high | research/crosswalk/names.csv#00430cf0 setup_one_ob high | src/share/allocenm.c arena_resolve_model_ field 00404177, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x430d5d call 0x423270 fix_mat_lookup_err, 0x430da8 call 0x424e90 MemAllocMsg, 0x430db7 call 0x4793c0 memset, 0x430e68 call 0x43f284 MakeBBox, 0x430ed7 call 0x4793c0 memset. mac/pc_names high Mac +0004efb4 | setupob PC 1/2 Mac 1/2 | bytes PC/Mac 728/764 | calls 6/6 | PS1 high SETUPOB.CPP 20-146 | same DB name | strings ['Too many reference points for %s', 'XG1_BODY', 'XG1_HEAD'] | called by STREAM_init, stats_init, enemy_resolve, setup_all_ob, FALL3D_Init | calls debug_error, MemAllocMsg, strmatch, MakeBBox, fix_mat_lookup_err | same spacing to setup_all_ob / crosswalk/names high shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60",
     "provenance": "original",
     "aliases": [
      "model_parse"
@@ -46284,35 +46284,52 @@
      "va": "00430cf0",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/share/allocenm.c arena_resolve_model_ field 00404177, addend 00000000",
-     "provenance": "promote / src/share/allocenm.c",
+     "evidence": "research/mac/pc_names.csv#00430cf0 setup_one_ob high | research/crosswalk/names.csv#00430cf0 setup_one_ob high | src/share/allocenm.c arena_resolve_model_ field 00404177, addend 00000000",
+     "provenance": "original",
      "aliases": [
       "model_parse"
      ],
      "previous": {
       "va": "00430cf0",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM setup_one_ob via research/crosswalk/ | shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60",
-      "provenance": "research/crosswalk high",
+      "status": "hypothesis",
+      "evidence": "src/share/allocenm.c arena_resolve_model_ field 00404177, addend 00000000",
+      "provenance": "promote / src/share/allocenm.c",
       "aliases": [
        "model_parse"
       ],
       "previous": {
        "va": "00430cf0",
        "kind": "func",
-       "status": "label",
-       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:138)",
-       "provenance": "research/labels",
-       "aliases": []
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM setup_one_ob via research/crosswalk/ | shared 'XG1_BODY', 'XG1_HEAD' | PC lines 48 | calls strmatch | called by setup_all_ob, stats_init, FALL3D_Init, STREAM_init | in STREAM_init between HUD_ReadBitmaps and alloc_enemy at PS 800eeda0 / PC 00433ecb | shared immediates 0x60",
+       "provenance": "research/crosswalk high",
+       "aliases": [
+        "model_parse"
+       ],
+       "previous": {
+        "va": "00430cf0",
+        "kind": "func",
+        "status": "label",
+        "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:138)",
+        "provenance": "research/labels",
+        "aliases": []
+       }
+      },
+      "tu": "src/share/allocenm.c",
+      "witness": {
+       "public": "arena_resolve_model_",
+       "site": 4211063,
+       "target": 4394224
       }
      },
      "tu": "src/share/allocenm.c",
      "witness": {
-      "public": "arena_resolve_model_",
+      "public": "enemy_resolve_",
       "site": 4211063,
       "target": 4394224
-     }
+     },
+     "name_class": "original"
     },
     "tu": "src/share/allocenm.c",
     "witness": {
@@ -46322,12 +46339,7 @@
     },
     "name_class": "original"
    },
-   "tu": "src/share/allocenm.c",
-   "witness": {
-    "public": "enemy_resolve_",
-    "site": 4211063,
-    "target": 4394224
-   },
+   "tu": "src/share/setupob.c",
    "name_class": "original"
   },
   "setup_stub": {
