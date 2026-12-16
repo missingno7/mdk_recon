@@ -50252,31 +50252,42 @@
   "tfire_gun": {
    "va": "0041a304",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "mac/pc_names high Mac +0000484c, calls 21/22, and crosswalk/names.csv high. Called only by traversal_action_ at 0041d63c.",
+   "status": "matched",
+   "evidence": "src/main/traverse.c tfire_gun_ full extent 2088",
    "scope": "src/main/traverse.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "previous": {
     "va": "0041a304",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#0041a304 tfire_gun high | research/crosswalk/names.csv#0041a304 tfire_gun high | MAIN.SYM tfire_gun via research/crosswalk/ | calls tfire_score, create_ricochet, damp_chaingunsound, destroy_alien, intersect_bsp, intersect_bsp_gettri et al. | called by traversal_action | TU inferred by stem and order",
+    "status": "confirmed",
+    "evidence": "mac/pc_names high Mac +0000484c, calls 21/22, and crosswalk/names.csv high. Called only by traversal_action_ at 0041d63c.",
     "scope": "src/main/traverse.c",
     "provenance": "original",
     "aliases": [],
     "previous": {
      "va": "0041a304",
      "kind": "func",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM tfire_gun via research/crosswalk/ | calls tfire_score, create_ricochet, damp_chaingunsound, destroy_alien, intersect_bsp, intersect_bsp_gettri et al. | called by traversal_action | TU inferred by stem and order",
+     "status": "label",
+     "evidence": "research/mac/pc_names.csv#0041a304 tfire_gun high | research/crosswalk/names.csv#0041a304 tfire_gun high | MAIN.SYM tfire_gun via research/crosswalk/ | calls tfire_score, create_ricochet, damp_chaingunsound, destroy_alien, intersect_bsp, intersect_bsp_gettri et al. | called by traversal_action | TU inferred by stem and order",
      "scope": "src/main/traverse.c",
-     "provenance": "research/crosswalk high",
-     "aliases": []
+     "provenance": "original",
+     "aliases": [],
+     "previous": {
+      "va": "0041a304",
+      "kind": "func",
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM tfire_gun via research/crosswalk/ | calls tfire_score, create_ricochet, damp_chaingunsound, destroy_alien, intersect_bsp, intersect_bsp_gettri et al. | called by traversal_action | TU inferred by stem and order",
+      "scope": "src/main/traverse.c",
+      "provenance": "research/crosswalk high",
+      "aliases": []
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/traverse.c"
   },
   "tfire_score": {
    "aliases": [],

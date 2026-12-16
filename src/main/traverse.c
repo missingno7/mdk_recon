@@ -1717,16 +1717,14 @@ void create_ricochet(arena_struct *arena, Point3D *pos, char *name, int count, i
 Triangle *intersect_bsp_gettri(void);
 int BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind, int hittype, Point3D *hitpos, Point3D *pos, Point3D *lastpos);
 float tfire_score(BoundBox *box, Point3D *centre, float best, Point3D *hit, Point3D *origin, float *angle);
-/* UNRESOLVED: shape */
 static void tfire_gun(void)
 {
-    Point3D origin, centre, best, hit, end;
-    alien_data *target = NULL, *alien, *next;
-    float score = -1, value, angle, best_angle, s, c;
-    int part, i, j, damage, super, kind, effect;
+    alien_data *alien, *next, *target = NULL;
+    Point3D best, centre, hit;
+    float c, value, best_angle, angle, s, score = -1;
+    int part, damage, kind, i, j, super;
+    Point3D origin, end;
     arena_struct *arena;
-    BoundBox *box;
-
     if (!damp_firing || (damp_controlalien && !(draw_flags & 2))) return;
     origin = damp_loc.pos;
     origin.z += 5.0f;
@@ -1750,24 +1748,22 @@ static void tfire_gun(void)
     kind = super ? -2 : -1;
     fire_ticks += damage;
     for (i = 0; i < 2; ++i) {
-        if (i == 0) arena = damp_arena;
-        else if (damp_arenashowon && damp_arenashow)
-            arena = damp_arenashow;
-        else continue;
-        for (alien = arena->alive_alien; alien; alien = next) {
+        if (i == 0) alien = damp_arena->alive_alien;
+        else if (damp_arenashowon && damp_arenashow) alien = damp_arenashow->alive_alien;
+        else alien = NULL;
+        for (; alien; alien = next) {
             next = alien->next;
-            if (alien == damp_controlalien || !alien->alive || !alien->hitpts ||
+            if (alien == damp_controlalien) continue;
+            if (!alien->alive || !alien->hitpts ||
                 (alien->flags & 0x10) || (alien->flags & 0x20)) continue;
             if (alien->flags & 0x2000) {
                 for (j = 0; j < alien->model->numobjs; ++j) {
-                    Object *obj = &alien->model->objlist[j];
                     if (HIDE_FLAGS(alien) & (1 << j)) continue;
-                    if (!partmatch(obj, alien->context, alien->script)) continue;
-                    box = &obj->tf_bbox;
-                    centre.x = (box->min.x + box->max.x) * 0.5;
-                    centre.y = (box->min.y + box->max.y) * 0.5;
-                    centre.z = (box->min.z + box->max.z) * 0.5;
-                    value = tfire_score(box, &centre, score, &hit, &origin, &angle);
+                    if (!partmatch(&alien->model->objlist[j], alien->context, alien->script)) continue;
+                    centre.x = (alien->model->objlist[j].tf_bbox.min.x + alien->model->objlist[j].tf_bbox.max.x) * 0.5;
+                    centre.y = (alien->model->objlist[j].tf_bbox.min.y + alien->model->objlist[j].tf_bbox.max.y) * 0.5;
+                    centre.z = (alien->model->objlist[j].tf_bbox.min.z + alien->model->objlist[j].tf_bbox.max.z) * 0.5;
+                    value = tfire_score(&alien->model->objlist[j].tf_bbox, &centre, score, &hit, &origin, &angle);
                     if (value >= 0.0) {
                         score = value;
                         best_angle = angle;
@@ -1777,25 +1773,23 @@ static void tfire_gun(void)
                     }
                 }
                 if (target != alien) {
-                    box = &alien->bbox;
-                    centre.x = (box->min.x + box->max.x) * 0.5;
-                    centre.y = (box->min.y + box->max.y) * 0.5;
-                    centre.z = (box->min.z + box->max.z) * 0.5;
-                    value = tfire_score(box, &centre, score, &hit, &origin, &angle);
+                    centre.x = (alien->bbox.min.x + alien->bbox.max.x) * 0.5;
+                    centre.y = (alien->bbox.min.y + alien->bbox.max.y) * 0.5;
+                    centre.z = (alien->bbox.min.z + alien->bbox.max.z) * 0.5;
+                    value = tfire_score(&alien->bbox, &centre, score, &hit, &origin, &angle);
                     if (value >= 0.0) {
                         score = value;
-                        best_angle = angle;
                         target = alien;
                         best = centre;
                         part = -1;
+                        best_angle = angle;
                     }
                 }
             } else {
-                box = &alien->bbox;
-                centre.x = (box->min.x + box->max.x) * 0.5;
-                centre.y = (box->min.y + box->max.y) * 0.5;
-                centre.z = (box->min.z + box->max.z) * 0.5;
-                value = tfire_score(box, &centre, score, &hit, &origin, &angle);
+                centre.x = (alien->bbox.min.x + alien->bbox.max.x) * 0.5;
+                centre.y = (alien->bbox.min.y + alien->bbox.max.y) * 0.5;
+                centre.z = (alien->bbox.min.z + alien->bbox.max.z) * 0.5;
+                value = tfire_score(&alien->bbox, &centre, score, &hit, &origin, &angle);
                 if (value >= 0.0) {
                     score = value;
                     best_angle = angle;
@@ -1807,62 +1801,56 @@ static void tfire_gun(void)
         }
     }
     if (target) {
+        alien = target;
         angle = best_angle;
-        effect = target->hitFlags;
-        target->hitPart = -1;
+        j = alien->hitFlags;
+        alien->hitPart = -1;
         if (part != -1) {
-            target->part_hp[part] -= damage;
-            if (target->part_hp[part] <= 0) {
-                target->part_hp[part] = 0;
-                target->hitType = 0;
-                target->hitCount = 0;
-                target->hitPart = target->lost_part = part + 1;
-                target->hitAngle = angle;
-                target->hitPitch = 0;
+            alien->part_hp[part] -= damage;
+            j = 0;
+            if (alien->part_hp[part] <= 0) {
+                alien->part_hp[part] = 0;
+                alien->hitType = 0; alien->hitCount = 0;
+                alien->lost_part = alien->hitPart = part + 1;
+                alien->hitAngle = angle; alien->hitPitch = 0;
             }
-            if (target->part_max[part] <= 900) {
-                health_bar_object = &target->arena->control;
+            if (alien->part_max[part] <= 900) {
+                health_bar_object = &alien->arena->control;
                 health_bar_seconds = 1;
                 health_bar_object->alive = 1;
-                health_bar_object->hitpts = target->part_hp[part];
-                health_bar_object->max_hp = target->part_max[part];
+                health_bar_object->hitpts = alien->part_hp[part];
+                health_bar_object->max_hp = alien->part_max[part];
             }
         }
         on_target_ticks += g_timing.g_frame_ticks;
-        if (target->hitpts < 65000) {
-            target->hitpts -= damage;
-            if (target->hitPart == -1) {
-                target->hitType = kind;
-                target->hitPitch = 0;
-                target->hitAngle = angle;
-            }
+        if (alien->hitpts < 65000) alien->hitpts -= damage;
+        if (alien->hitPart == -1) {
+            alien->hitType = kind;
+            alien->hitAngle = angle; alien->hitPitch = 0;
         }
-        if (target->hitpts > 0) {
+        if (alien->hitpts <= 0) {
+            stats_registeralienkill(alien);
+            if (super) {
+                sincosd(alien->hitAngle, &s, &c);
+                ((AlienMotion *)alien->motion)->vel.x += c * 20.0f;
+                ((AlienMotion *)alien->motion)->vel.y += s * 20.0f;
+            }
+            destroy_alien(alien, &best, (double)(angle + 180.0f));
+        } else {
             sincosd(angle, &s, &c);
             if (part == -1) {
-                box = &target->bbox;
-                c *= (box->max.x - box->min.x) * 0.5;
-                s *= (box->max.y - box->min.y) * 0.5;
-                if (target->max_hp <= 900) {
-                    health_bar_object = target;
+                c *= (float)((alien->bbox.max.x - alien->bbox.min.x) * 0.5);
+                s *= (alien->bbox.max.y - alien->bbox.min.y) * 0.5;
+                if (alien->max_hp <= 900) {
+                    health_bar_object = alien;
                     health_bar_seconds = 1;
                 }
             } else {
-                box = &target->model->objlist[part].tf_bbox;
-                c *= (box->max.x - box->min.x) * 0.5;
-                s *= (box->max.y - box->min.y) * 0.5;
+                c *= (float)((alien->model->objlist[part].tf_bbox.max.x - alien->model->objlist[part].tf_bbox.min.x) * 0.5);
+                s *= (float)((alien->model->objlist[part].tf_bbox.max.y - alien->model->objlist[part].tf_bbox.min.y) * 0.5);
             }
-            best.x -= c;
-            best.y -= s;
-            create_ricochet(target->arena, &best, target->hitsound, 1, effect);
-        } else {
-            stats_registeralienkill(target);
-            if (super) {
-                sincosd(target->hitAngle, &s, &c);
-                MOTION(target).vel.x += c * 20.0f;
-                MOTION(target).vel.y += s * 20.0f;
-            }
-            destroy_alien(target, &best, angle + 180.0f);
+            best.x -= c; best.y -= s;
+            create_ricochet(alien->arena, &best, alien->hitsound, 1, j);
         }
         return;
     }
@@ -1871,15 +1859,27 @@ static void tfire_gun(void)
     end.y = damp_loc.pos.y + s * 150.0f;
     end.z = origin.z;
     arena = damp_arena;
-    if (!arena || !BSP_HIT(arena, &origin, &end, &hit)) {
-        arena = damp_arenashow;
-        if (!arena || damp_mat_loading || !BSP_HIT(arena, &origin, &end, &hit)) return;
+    if (arena && intersect_bsp(&origin, &end, arena->nodes, arena->tris, arena->verts, &hit)) {
+        hit.x -= c; hit.y -= s;
+        {
+            Triangle *tri = intersect_bsp_gettri();
+            if (BSP_RegisterHit(arena, tri, damage, 2, kind, &origin, &end, &hit) & 1)
+                create_ricochet(arena, &hit, NULL, 1, 2);
+            else
+                create_ricochet(arena, &hit, NULL, 1, 1);
+        }
+        return;
     }
-    hit.x -= c;
-    hit.y -= s;
-    if (BSP_RegisterHit(arena, intersect_bsp_gettri(), damage, 2, kind, &origin, &end, &hit) & 1)
-        create_ricochet(arena, &hit, NULL, 1, 2);
-    else create_ricochet(arena, &hit, NULL, 1, 1);
+    arena = damp_arenashow;
+    if (!arena || damp_mat_loading || !intersect_bsp(&origin, &end, arena->nodes, arena->tris, arena->verts, &hit)) return;
+    hit.x -= c; hit.y -= s;
+    {
+        Triangle *tri = intersect_bsp_gettri();
+        if (BSP_RegisterHit(arena, tri, damage, 2, kind, &origin, &end, &hit) & 1)
+            create_ricochet(arena, &hit, NULL, 1, 2);
+        else
+            create_ricochet(arena, &hit, NULL, 1, 1);
+    }
 }
 
 float tfire_score(BoundBox *box, Point3D *centre, float best, Point3D *hit,

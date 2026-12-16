@@ -644,3 +644,7 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
 - `traversal_timer` (00491f30) selects the next pair of footstep sounds. It is no timer, but an accepted function relies on the name and `symbols.py` refuses such a rename. Left as it is, with a comment.
 - palette_555_ has the catalog name. As for palette_444 and palette_565 (round 3), only its key in the `data_map` of src/d3d/palette.c in recovery.json was renamed. The address 004704d4 is unchanged.
 - Several inherited best versions were invalid C that only imitated registers: DAMP_ControlSnowBoard_ (1207), showBitmap_ (847), set_palette_range_ (206). The valid ones score 1276, 986 and 285.
+- tfire_gun_ (2,088 B) is STRICT: 1,205. The lane corrected the control flow (600 to 46, only the slots of two points exchanged), then `bsearch.py --walk` found the declaration order in four
+  minutes. The order counts across types, so the hit had 16 to 21 declaration groups. `research/round12/declaration_groups.py` moves variables next to others of their type and keeps exact results:
+  3,407 of 25,417 orders were exact, the tidiest with six groups. The order is one that fits, not a proven original.
+- The same walk on calc_camera_ gave nothing (113,817 variants, best 109). 18 of its 57 wrong homes never appeared in any version, so its variable set is wrong and not only the order.
