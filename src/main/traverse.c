@@ -370,6 +370,7 @@ void BirdsEyeView(void)
 #include "mdkio.h"
 
 #include "bsp_object.h"
+#include "state.h"
 
 
 
@@ -381,9 +382,9 @@ void BirdsEyeView(void)
 
 extern matdef **materials;
 extern BoundBox player_bounds;
-extern int option_a, option_c, debug_enabled, player_extended;
-extern int screen_x, screen_y, screen_height, cursor_locked, draw_flags;
-extern Point3D2D projected_player;
+extern int option_a, option_c, debug_enabled;
+extern int draw_flags;
+
 extern alien_data *damp_controlalien, *platform_object;
 extern unsigned platform_mask;
 extern Bullet bullets[3];
@@ -397,8 +398,8 @@ void begin_batch(struct Batch *);
 void end_batch(struct Batch *);
 void draw_damp(BspObject *);
 void draw_alien(BspObject *);
-void draw_special_alien(BspObject *);
-void draw_alien_line(BspObject *);
+void draw_blit_alien(BspObject *);
+void DRAW_bsp_line(BspObject *);
 void draw_bullet(BspObject *);
 void CHUNK_DrawDebris(BspObject *);
 void setup_bullet_draw(Bullet *);
@@ -407,58 +408,50 @@ void draw_bsp(Point3D *, BspNode *, Triangle *, void *, int, BspObject *);
 void DrawAxisBox(Point3D *a, Point3D *b);
 void FAN_Show(arena_struct *arena);
 
-#define ADD_OBJECT() do { if (n < 191) ++n; else if (debug_enabled) \
-    FatalError("Overflowed MaxObjects in draw_arena"); } while (0)
-#define ADD_LINE(a,b) do { \
-    project_point(viewMatrix, &(a), &start); \
-    project_point(viewMatrix, &(b), &end); \
-    if (!(start.clipflags & end.clipflags)) { \
-        list[n].bbox.min = (a); list[n].bbox.max = (b); \
-        if (alien->lineflags != 255) list[n].bbox.max.z = list[n].bbox.min.z + 5.0f; \
-        list[n].avgz = (b).z; list[n].flags = 3; list[n].partflags = 0; \
-        list[n].owner.ptr = (void *)(unsigned)alien->linecolour; \
-        list[n].func = draw_alien_line; ADD_OBJECT(); \
-    } \
-} while (0)
-/* UNRESOLVED: shape */
+#define MAX_OBJECTS 192
+
+/* 004185f0 */
 void draw_arena(arena_struct *arena)
 {
-    BspObject list[192];
-    Point3D2D start, end, raised;
-    Point3D p, lo, hi;
     alien_data *alien;
+    BspObject list[MAX_OBJECTS];
     badguy *model;
-    struct hotspot_struct *hot;
     chunk *c;
-    int i, j, n;
+    int shot, i, vertex;
+    Point3D hi, lo;
+    Point3D2D start, end;
+    int j, n;
 
-    arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts);
-    if (!arena->tfvertbase) return;
+    if (!(arena->tfvertbase = DRAW_GetVertexSpace(arena->nverts))) return;
     begin_batch(&main_batch);
-    for (i = 0; i < arena->nverts; ++i)
-        project_point(viewMatrix, &arena->verts[i], (Point3D2D *)arena->tfvertbase + i);
+    for (vertex = 0; vertex < arena->nverts; vertex++)
+        project_point(VIEW.orth_mat[0], &arena->verts[vertex],
+                      &((Point3D2D *)arena->tfvertbase)[vertex]);
     materials = arena->matlkup;
     memset(list, 0, sizeof(list));
     n = 0;
-    if (arena == damp_arena && (!sniper_mode || !damp_snipergo) &&
-        (!damp_controlalien || !(draw_flags & 0x20))) {
+    if (arena == damp_loc.player_arena && (!damp_loc.sniper_mode || !damp_loc.snipergo) &&
+        (!damp_loc.mount || !(damp_loc.draw_flags & 0x20))) {
+        Point3D2D raised;
+        Point3D p;
+
         list[n].owner.ptr = NULL;
-        list[n].bbox = player_bounds;
-        if (player_extended) list[n].bbox.max.z += 8.0f;
+        list[n].bbox = damp_loc.bounds;
+        if (damp_loc.jumping) list[n].bbox.max.z += 8.0f;
         list[n].flags = 1;
         list[n].func = draw_damp;
-        project_point(viewMatrix, &damp_loc.pos, &projected_player);
-        if (!cursor_locked) {
-            screen_x = (int)projected_player.sx;
-            screen_y = (int)projected_player.sy;
+        project_point(VIEW.orth_mat[0], &damp_loc.pos, &damp_loc.tloc);
+        if (!damp_loc.flight) {
+            damp_loc.cursor_x = damp_loc.tloc.sx;
+            damp_loc.cursor_y = damp_loc.tloc.sy;
         }
-        list[n++].avgz = projected_player.z;
+        list[n++].avgz = damp_loc.tloc.z;
         p = damp_loc.pos;
         p.z += 1;
-        project_point(viewMatrix, &p, &raised);
-        screen_height = (int)(raised.sy - screen_y);
+        project_point(VIEW.orth_mat[0], &p, &raised);
+        damp_loc.sprite_scale = raised.sy - damp_loc.cursor_y;
     }
-    if (damp_enemies) {
+    if (damp_loc.enemies) {
         for (alien = arena->alive_alien; alien; alien = alien->next) {
             if (!alien->alive) continue;
             if (alien->flags & 0x10) {
@@ -466,59 +459,93 @@ void draw_arena(arena_struct *arena)
                 continue;
             }
             model = alien->model;
+            list[n].owner.ptr = alien;
             list[n].func = draw_alien;
             list[n].flags = 0;
-            list[n].owner.ptr = alien;
             if (alien->atype == 0xffff) {
                 list[n].flags = 1;
-                list[n].func = draw_special_alien;
+                list[n].func = draw_blit_alien;
             }
             if (setup_alien_draw(alien)) {
                 list[n].bbox = alien->bbox;
                 list[n].partflags = 0;
-                if (option_c && !(alien->flags & 0x8000))
-                    list[n].partflags = (-1 >> (32 - model->numobjs)) & ~HIDE_FLAGS(alien);
+                if (GAME_STATE.bsp_split_aliens && !(alien->flags & 0x8000))
+                    list[n].partflags = ~HIDE_FLAGS(alien) & (-1 >> (32 - model->numobjs));
                 if (model == enemies) {
                     list[n].partflags = 0;
                     list[n].flags = 1;
                 }
-                if (alien == damp_controlalien && (draw_flags & 0x20000))
+                if (alien == damp_loc.mount && (damp_loc.draw_flags & 0x20000))
                     list[n].flags |= 8;
                 list[n].avgz = (alien->minz + alien->maxz) * 0.5f;
-                if (alien == platform_object) {
-                    unsigned mask = list[n].partflags & platform_mask;
-                    if (!mask || (list[n].flags & 8) || mask == list[n].partflags || n > 189)
+                if (alien == damp_loc.platform_object) {
+                    if ((list[n].partflags & damp_loc.platform_mask) && !(list[n].flags & 8)) {
+                        if ((list[n].partflags & damp_loc.platform_mask) != list[n].partflags && n < 192 - 2) {
+                            list[n+1] = list[n];
+                            list[n+1].partflags &= damp_loc.platform_mask;
+                            list[n+1].flags |= 8;
+                            list[n].partflags &= ~damp_loc.platform_mask;
+                            n++;
+                        } else {
+                            list[n].flags |= 8;
+                        }
+                    } else {
                         list[n].flags |= 8;
-                    else {
-                        list[n+1] = list[n];
-                        list[n+1].partflags &= platform_mask;
-                        list[n+1].flags |= 8;
-                        list[n].partflags &= ~platform_mask;
-                        ++n;
                     }
                 }
-                ADD_OBJECT();
+                if (n < 192 - 1) n++;
+                else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
             }
-            if (alien->lineflags == 255) {
-                for (j = 0; j < 4; ++j) {
-                    Point3D *to = &alien->line[j/2][j%2];
-                    if (to->x || to->y || to->z)
-                        ADD_LINE(alien->refs[j+1], *to);
+            if (alien->lineflags) {
+                if (alien->lineflags != 255) {
+                    for (j = 0; j < 2; j++) {
+                        if (alien->lineflags & (1 << j)) {
+                            project_point(VIEW.orth_mat[0], &alien->line[j][0], &start);
+                            project_point(VIEW.orth_mat[0], &alien->line[j][1], &end);
+                            if (!(end.clipflags & start.clipflags)) {
+                                list[n].bbox.min = alien->line[j][0];
+                                list[n].bbox.max = alien->line[j][1];
+                                list[n].bbox.max.z = list[n].bbox.min.z + 5.0f;
+                                list[n].avgz = alien->line[j][1].z;
+                                list[n].flags = 3;
+                                list[n].partflags = 0;
+                                list[n].owner.ptr = (void *)(unsigned)alien->linecolour;
+                                list[n].func = DRAW_bsp_line;
+                                if (n < 192 - 1) n++;
+                                else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
+                            }
+                        }
+                    }
+                } else {
+                    for (j = 0; j < 4; j++) {
+                        if (!alien->line[j/2][j%2].x && !alien->line[j/2][j%2].y && !alien->line[j/2][j%2].z)
+                            continue;
+                        project_point(VIEW.orth_mat[0], &alien->refs[j+1], &start);
+                        project_point(VIEW.orth_mat[0], &alien->line[j/2][j%2], &end);
+                        if (!(end.clipflags & start.clipflags)) {
+                            list[n].bbox.min = alien->refs[j+1];
+                            list[n].bbox.max = alien->line[j/2][j%2];
+                            list[n].avgz = alien->line[j/2][j%2].z;
+                            list[n].flags = 3;
+                            list[n].partflags = 0;
+                            list[n].owner.ptr = (void *)(unsigned)alien->linecolour;
+                            list[n].func = DRAW_bsp_line;
+                            if (n < 192 - 1) n++;
+                            else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
+                        }
+                    }
                 }
-            } else if (alien->lineflags) {
-                for (j = 0; j < 2; ++j)
-                    if (alien->lineflags & (1 << j))
-                        ADD_LINE(alien->line[j][0], alien->line[j][1]);
             }
         }
-        for (i = 0; i < 3; ++i) {
-            if (bullets[i].active == 1 && arena == bullets[i].arena) {
-                list[n].owner.ptr = (void *)i;
+        for (shot = 0; shot < 3; shot++) {
+            if (bullets[shot].active == 1 && bullets[shot].arena == arena) {
+                list[n].owner.id = shot;
                 list[n].func = draw_bullet;
-                setup_bullet_draw(&bullets[i]);
-                list[n].bbox = bullets[i].bbox;
-                list[n].avgz = (bullets[i].minz + bullets[i].maxz) * 0.5f;
-                ADD_OBJECT();
+                setup_bullet_draw(&bullets[shot]);
+                list[n].bbox = bullets[shot].bbox;
+                list[n].avgz = (bullets[shot].minz + bullets[shot].maxz) * 0.5f;
+                if (n < 192 - 1) n++;
+                else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
             }
         }
     }
@@ -532,27 +559,30 @@ void draw_arena(arena_struct *arena)
         list[n].bbox.max.x = c->mat[3] + c->bbox.max.x;
         list[n].bbox.max.y = c->mat[7] + c->bbox.max.y;
         list[n].bbox.max.z = c->mat[11] + c->bbox.max.z;
-        list[n].avgz = c->mat[3]*viewMatrix[8] + c->mat[7]*viewMatrix[9] +
-                    c->mat[11]*viewMatrix[10] + viewMatrix[11];
-        ADD_OBJECT();
+        list[n].avgz = c->mat[3]*VIEW.orth_mat[0][8] + c->mat[7]*VIEW.orth_mat[0][9] +
+                    c->mat[11]*VIEW.orth_mat[0][10] + VIEW.orth_mat[0][11];
+        if (n < 192 - 1) n++;
+        else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
     }
     draw_arena_current = arena;
     draw_bsp(&VIEW.vrp, arena->nodes, arena->tris, arena->tfvertbase, n, list);
     DRAW_ReleaseVertexSpace(arena->tfvertbase, arena->nverts);
     if (option_a) {
+        struct hotspot_struct *hot;
+
         hot = arena->hotlist;
-        for (i = arena->nhot; i > 0; --i, ++hot) {
+        for (i = arena->nhot; i > 0; i--, hot++) {
             if (hot->type == 5 || hot->type == 8) {
-                lo = hi = hot->area.min;
-                lo.x -= 0.5;
-                lo.y -= 0.5;
-                hi.x += 0.5;
-                hi.y += 0.5;
-                hi.z += 1;
+                lo.x = hot->area.min.x - 0.5;
+                lo.y = hot->area.min.y - 0.5;
+                lo.z = hot->area.min.z;
+                hi.x = hot->area.min.x + 0.5;
+                hi.y = hot->area.min.y + 0.5;
+                hi.z = hot->area.min.z + 1.0;
                 DrawAxisBox(&lo, &hi);
             } else if (hot->type == 6 || hot->type == 1 || hot->type == 3) {
-                lo = hot->area.min;
-                hi = hot->area.max;
+                lo.x = hot->area.min.x; lo.y = hot->area.min.y; lo.z = hot->area.min.z;
+                hi.x = hot->area.max.x; hi.y = hot->area.max.y; hi.z = hot->area.max.z;
                 DrawAxisBox(&lo, &hi);
             }
         }
@@ -864,36 +894,6 @@ void force_material_load(void)
     do {
         if (enemy->overlaid && enemy->objlist) {
 /* Original line gap retained for the allocator diagnostic. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -22226,18 +22226,18 @@
   "draw_arena": {
    "va": "004185f0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x418607 call 0x40db94 DRAW_GetVertexSpace, 0x418622 call 0x4710a8 begin_batch, 0x418649 call 0x46e1e8 project_point, 0x41867a call 0x4793c0 memset, 0x41872b call 0x46e1e8 project_point. mac/pc_names high Mac +00002120 | traverse PC 7/59 Mac 7/54 | bytes PC/Mac 2572/3008 | calls 22/14 | strings ['Overflowed MaxObjects in draw_arena'] | FP 8 | called by draw_bview | calls DrawAxisBox, debug_fatal, FAN_Show, setup_alien_draw, setup_bullet_draw | same spacing to BirdsEyeView, run_timers",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/traverse.c draw_arena_ full extent 2572",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_build_drawlist"
    ],
-   "tu": "src/main/tr_bull.c",
+   "tu": "src/main/traverse.c",
    "previous": {
     "va": "004185f0",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#004185f0 draw_arena high | src/main/tr_bull.c draw_bview_ field 00461bb0, addend 00000000",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x418607 call 0x40db94 DRAW_GetVertexSpace, 0x418622 call 0x4710a8 begin_batch, 0x418649 call 0x46e1e8 project_point, 0x41867a call 0x4793c0 memset, 0x41872b call 0x46e1e8 project_point. mac/pc_names high Mac +00002120 | traverse PC 7/59 Mac 7/54 | bytes PC/Mac 2572/3008 | calls 22/14 | strings ['Overflowed MaxObjects in draw_arena'] | FP 8 | called by draw_bview | calls DrawAxisBox, debug_fatal, FAN_Show, setup_alien_draw, setup_bullet_draw | same spacing to BirdsEyeView, run_timers",
     "provenance": "original",
     "aliases": [
      "arena_build_drawlist"
@@ -22247,23 +22247,40 @@
      "va": "004185f0",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/tr_bull.c draw_bview_ field 00461bb0, addend 00000000",
-     "provenance": "promote / src/main/tr_bull.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#004185f0 draw_arena high | src/main/tr_bull.c draw_bview_ field 00461bb0, addend 00000000",
+     "provenance": "original",
+     "aliases": [
+      "arena_build_drawlist"
+     ],
      "tu": "src/main/tr_bull.c",
      "previous": {
       "va": "004185f0",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:130 | docs/engine.md:404 | docs/engine.md:880 | docs/gameplay.md:170 | game/objects/mdk_object.gd:470)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/tr_bull.c draw_bview_ field 00461bb0, addend 00000000",
+      "provenance": "promote / src/main/tr_bull.c",
+      "aliases": [],
+      "tu": "src/main/tr_bull.c",
+      "previous": {
+       "va": "004185f0",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:130 | docs/engine.md:404 | docs/engine.md:880 | docs/gameplay.md:170 | game/objects/mdk_object.gd:470)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "draw_bview_",
+       "site": 4594608,
+       "target": 4294128
+      }
      },
      "witness": {
       "public": "draw_bview_",
       "site": 4594608,
       "target": 4294128
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "draw_bview_",
@@ -22271,11 +22288,6 @@
      "target": 4294128
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "draw_bview_",
-    "site": 4594608,
-    "target": 4294128
    },
    "name_class": "original"
   },

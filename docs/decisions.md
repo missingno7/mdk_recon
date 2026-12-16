@@ -723,3 +723,9 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
 - `test_gate.test_diff_peer` needs a function of muse5.c that differs, and none is left. The test now makes muse_draw_arena_ differ in its own copy (one opcode byte
   and one literal address) and expects the same seven excluded references as before. It also checks that the wrong literal address alone, in
   a function that otherwise matches, still refuses the pool. The verifier is unchanged.
+## draw_arena_ STRICT: 1,221 accepted (2026-12-16)
+
+- **draw_arena_** (004185f0, 2,572 B), from the forms of its sibling muse_draw_arena_. What closed it: one counter per loop (`vertex`, `j`, `shot`, `i`), `raised` and `p` in the block of the player,
+  `end.clipflags & start.clipflags` in this order, the debug flag as GAME_STATE.debug_enabled, and the two alien line blocks written out.
+- Negative result: parse_command_line_ (92 B, 2 unequal bytes, CL instead of BH for `end[1]`). About 3.4 million versions (loop shapes, scopes, types, isspace arguments) give 10 at best. nextDemo_ has the same loop
+  and the original uses CL there, so the cause is not in the loop.
