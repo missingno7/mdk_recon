@@ -1,0 +1,141 @@
+{
+<<
+    int npts;
+    float xdiff, ydiff, newvpn, inc;
+    PathData *path;
+    Point3D lastpos;
+[[P=~~    float vpn, sinta, costa;
+    Point3D pt1, pt2;
+~~    float sinta, costa;
+    Point3D pt1, pt2;
+]][[Z=~~    float dz;
+]]>>
+
+    lastpos = alien->pos;
+    path = alien->path;
+    xdiff = alien->pos.x;
+    ydiff = alien->pos.y;
+    if (alien->pathpause >= 0 && (int)alien->pathidx == alien->pathpause)
+        return;
+
+    if (alien->flags & 0x10000000UL) {
+<<
+        Point3D rel;
+        float sinaz, cosaz, targetspd;
+[[T=~~        float temp;
+~~]]>>
+
+        sincosd([[V=damp_loc.vpn~~damp_vpn]], &sinaz, &cosaz);
+[[O=        rel.x = alien->pos.x - damp_loc.pos.x;
+        rel.y = alien->pos.y - damp_loc.pos.y;
+~~        rel.x = alien->pos.x - zs_damp_loc_pos.x;
+        rel.y = alien->pos.y - zs_damp_loc_pos.y;
+]]        /* View depth is the horizontal separation along the facing direction. */
+        rel.z = rel.x * cosaz + rel.y * sinaz;
+        if (rel.z > alien->pathSpeed.threshold + 5.0)
+            targetspd = alien->pathSpeed.slow;
+        else if (rel.z < alien->pathSpeed.threshold - 5.0)
+            targetspd = alien->pathSpeed.fast;
+        else
+            targetspd = alien->pathSpeed.middle;
+
+        if (alien->pathspd > targetspd) {
+            [[T?~~temp = (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            alien->pathspd -= temp;~~float temp = (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            alien->pathspd -= temp;]][[T?alien->pathspd -= [[(alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5~~g_frame_dt * (alien->pathSpeed.fast - alien->pathSpeed.slow) * 0.5~~0.5 * (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt ]];~~~~]]
+            if (alien->pathspd < targetspd)
+                alien->pathspd = targetspd;
+        } else {
+            [[T?~~temp = (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            alien->pathspd += temp;~~float temp = (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            alien->pathspd += temp;]][[T?alien->pathspd += [[(alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5~~g_frame_dt * (alien->pathSpeed.fast - alien->pathSpeed.slow) * 0.5~~(double)(alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5]];~~~~]]
+            if (alien->pathspd > targetspd)
+                alien->pathspd = targetspd;
+        }
+    }
+
+    inc = g_frame_dt_ticks * alien->pathspd;
+    if (inc >= 0.0) {
+        if (alien->pathpause >= 0 && alien->pathidx <= (float)alien->pathpause
+            && alien->pathidx + inc >= (float)alien->pathpause)
+            alien->pathidx = alien->pathpause;
+        else
+            alien->pathidx += g_frame_dt_ticks * alien->pathspd;
+
+        [[N=npts = path->keys[path->nkeys - 1].time - 1;~~npts = path->keys[path->nkeys - 1].time; npts--;~~{ int a = path->keys[path->nkeys - 1].time; npts = a - 1; }]]
+        if (alien->flags & 0x400) {
+[[E=            npts--;
+~~            int a = npts - 1;
+~~            float a = npts - 1;
+]]            if (alien->pathidx >= [[E?npts~~a~~a]]) {
+                alien->path = 0;
+                alien->pathidx = [[E?npts~~a~~a]];
+            }
+        } else if (alien->pathidx >= npts) {
+            alien->pathidx -= npts;
+        }
+    } else {
+        if (alien->pathpause >= 0 && alien->pathidx >= (float)alien->pathpause
+            && alien->pathidx + inc <= (float)alien->pathpause)
+            alien->pathidx = alien->pathpause;
+        else
+            alien->pathidx += g_frame_dt_ticks * alien->pathspd;
+
+        [[npts = path->keys[path->nkeys - 1].time - 1;~~npts = path->keys[path->nkeys - 1].time; npts--;~~{ int b = path->keys[path->nkeys - 1].time; npts = b - 1; }~~{ int b = path->nkeys - 1; npts = path->keys[b].time - 1; }]]
+        if (alien->flags & 0x400) {
+[[H=~~            int b = 0;
+]]            if (alien->pathidx < [[H?0~~b]]) {
+                alien->path = 0;
+                alien->pathidx = [[H?0~~b]];
+            }
+        } else if (alien->pathidx < 0) {
+            alien->pathidx += npts;
+        }
+    }
+
+    tpath_get_point(path, alien->pathidx, &alien->pos);
+    alien->pos.x += alien->pathoff.x;
+    alien->pos.y += alien->pathoff.y;
+    if (!(alien->flags & 0x08000000UL))
+        alien->pos.z += alien->pathoff.z;
+    else
+        alien->pos.z = lastpos.z;
+
+    if (alien->pathleftoff != 0 && alien->pathidx > 0.5) {
+<<
+[[P?        float vpn, sinta, costa;
+        Point3D pt1, pt2;
+~~~~        float vpn;
+]]>>
+        tpath_get_point(path, alien->pathidx - 0.5, &pt1);
+        tpath_get_point(path, alien->pathidx, &pt2);
+        [[U=vpn~~newvpn]] = atand2pos(pt2.y - pt1.y, pt2.x - pt1.x);
+        sincosd([[U?vpn~~newvpn]], &sinta, &costa);
+        alien->pos.x -= [[alien->pathleftoff * sinta~~alien->pathleftoff * (double)sinta]];
+        alien->pos.y += alien->pathleftoff * [[costa~~(double)costa]];
+    }
+
+    if (!(alien->flags & 0x10000)) {
+        xdiff = alien->pos.x - xdiff;
+        ydiff = alien->pos.y - ydiff;
+        if ([[(float)(g_frame_dt * 0.5) < fabs(xdiff) + fabs(ydiff)~~fabs(xdiff) + fabs(ydiff) > (float)(g_frame_dt * 0.5)]]) {
+            newvpn = atand2pos(ydiff, xdiff);
+            if (alien->pathangle != 0) {
+                newvpn += alien->pathangle;
+                if (newvpn >= 360)
+                    newvpn -= 360.0f;
+                if (newvpn < 0)
+                    newvpn += 360.0f;
+            }
+            alien->vpn = newvpn;
+        }
+    }
+    if (alien->flags & 0x08000000UL) {
+[[Z?        float dz;
+~~]][[Z?        dz = 1.0 / g_frame_dt;
+~~        dz = 1.0 / g_frame_dt;
+]]        alien->push.x += (alien->pos.x - lastpos.x) * dz;
+        alien->push.y += (alien->pos.y - lastpos.y) * dz;
+        alien->pos = lastpos;
+    }
+}

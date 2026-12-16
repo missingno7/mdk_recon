@@ -751,7 +751,10 @@ Approved by the user on 2026-12-16, for src/main/input.c only.
 - The declaration order of function locals only breaks ties in two unstable sorts of the compiler. That can be replayed, so it is computed now and no longer searched. Validated on 40 scrambled accepted functions: 44 of 52 runs exact
   when the instructions were right. If no order reaches zero, a scope or temporary is wrong, and the tool names it.
 - `tools/forms.py` now keeps its population on a 12x8 torus (idea from the owner's projects revo and revo2) and counts names out of order when only homes differ. 29 of 45 benchmark runs solved against 22 (p = 0.065). `--grid 0 --plain` is the old behaviour.
-- Open after this, with homes that no computed order fixes: draw_effect_ 1 (6,986 structures, none better; always the spill of `-b->z`), write_palette_ 2, tpath_alien_ 2 (score 18 to 12), profile_display_ 4, calc_camera_ 10, DAMP_ControlSnowBoard_ 17.
+- Open after this, with homes that no computed order fixes: draw_effect_ 1 (4,550 structures, none better; always the spill of `-b->z`), write_palette_ 2, tpath_alien_ 2 (score 18 to 12, plain source), profile_display_ 4, calc_camera_ 10, DAMP_ControlSnowBoard_ 16.
 - DAMP_ControlSnowBoard_ has every instruction right (127 bytes differ, all displacements). `heading` is read without being set on two paths, in the original too. STREAM_DrawClippedTri_ went from 41,026 to 6,040 (research/round15/lanes/f1.md). Both stay UNRESOLVED.
 - The verifier, the gate, the inventory and all boundaries are unchanged.
 - Benchmark and results: research/search_bench/. Handoff for the shared `ai_decomp` project: research/handoff/.
+- Correction: the first `scopes.py`, `neutral.py` and `extra.py` let the model move names that are not declarations at the top. They are repaired and compile what they predict. The numbers above for draw_effect_, tpath_alien_ and
+  DAMP_ControlSnowBoard_ come from the repaired tools. Those for write_palette_ and calc_camera_ come from `order.py`, which was not affected. profile_display_ is 5 by `order.py`; the 4 above came from the faulty version.
+- tpath_alien_ rewritten as plain source from the PS1 locals (research/round16/): every instruction right, one pair of homes exchanged (12). It replaces the old draft as the starting point.

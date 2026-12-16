@@ -1,0 +1,170 @@
+{
+<<
+    Point3D2D [[CL=clipped_a, clipped_b~~clipped[2] ]];
+[[S?    Point3D2D *point;
+~~]][[C?    int color;
+~~]]    int flags;
+    float weight_a, weight_b;
+    int clipped_color_a, clipped_color_b;
+[[Z=    float depth;
+~~~~]][[F=    float fraction;
+~~~~~~    double fraction;
+~~]][[HF=[[H?    float weight;
+~~]]~~]]>>
+
+    if (a->clipflags & b->clipflags)
+        return;
+
+    flags = a->clipflags | b->clipflags;
+    [[weight_a = weight_b = 1;~~weight_a = 1; weight_b = 1;~~weight_b = weight_a = 1;]]
+
+    if (flags) {
+<<
+[[HF?~~[[H?        float weight;
+~~]]]][[F?~~        float fraction;
+~~~~~~        double fraction;
+]][[Z?~~        float depth;
+~~]]>>
+
+        if (a->clipflags) {
+            [[CL?clipped_a~~clipped[1] ]] = *a;
+            a = &[[CL?clipped_a~~clipped[1] ]];
+        }
+        if (b->clipflags) {
+            [[CL?clipped_b~~clipped[0] ]] = *b;
+            b = &[[CL?clipped_b~~clipped[0] ]];
+        }
+
+
+        if (flags & CLIP_NEAR) {
+[[F?~~~~                float fraction;
+~~~~]]            if (a->clipflags & CLIP_NEAR)
+                {
+[[S=~~                Point3D2D *point;
+]][[C=~~                int color;
+]][[H=~~                float weight;
+]]                point = a; a = b; b = point;
+                color = color_a; color_a = color_b; color_b = color;
+                weight = weight_a; weight_a = weight_b; weight_b = weight;
+            }
+            fraction = ([[0.05~~0.05f]] - a->z) / (b->z - a->z);
+            b->x = (b->x - a->x) * fraction + a->x;
+            b->y = (b->y - a->y) * fraction + a->y;
+            b->z = [[0.05f~~0.05]];
+            [[W=weight_b *= fraction;~~weight_b = weight_b * fraction;~~weight_b = fraction * weight_b;]]
+[[Z?            depth = -b->z;
+~~            depth = -b->z;
+~~]]            if ([[b->x < [[Z?depth~~depth~~[[-b->z~~(float)-b->z~~-(b->z)~~-1 * b->z~~0 - b->z~~(-b->z)]]]]~~[[Z?depth~~depth~~-b->z]] > b->x]])
+                b->clipflags = CLIP_LEFT;
+            else if ([[b->x > b->z~~b->z < b->x]])
+                b->clipflags = CLIP_RIGHT;
+            else if ([[b->y > b->z~~b->z < b->y]])
+                b->clipflags = CLIP_TOP;
+            else if ([[b->y < [[Z?depth~~depth~~[[-b->z~~(float)-b->z~~-(b->z)~~-1 * b->z~~0 - b->z~~(-b->z)]]]]~~[[Z?depth~~depth~~-b->z]] > b->y]])
+                b->clipflags = CLIP_BOTTOM;
+            else {
+                b->clipflags = 0;
+                project_clipped_point(b);
+            }
+            flags = a->clipflags | b->clipflags;
+        }
+        if (flags & CLIP_LEFT) {
+[[F?~~~~                float fraction;
+~~~~]]            if (a->clipflags & CLIP_LEFT)
+                {
+[[S=~~                Point3D2D *point;
+]][[C=~~                int color;
+]][[H=~~                float weight;
+]]                point = a; a = b; b = point;
+                color = color_a; color_a = color_b; color_b = color;
+                weight = weight_a; weight_a = weight_b; weight_b = weight;
+            }
+            fraction = (-a->z - a->x) / ((b->z - a->z) + (b->x - a->x));
+            b->x = a->x + fraction * (b->x - a->x);
+            b->y = (b->y - a->y) * fraction + a->y;
+            b->z = -b->x;
+            [[W?weight_b *= fraction;~~weight_b = weight_b * fraction;~~weight_b = fraction * weight_b;]]
+            if ([[b->y > b->z~~b->z < b->y]])
+                b->clipflags = CLIP_TOP;
+            else if ([[b->y < -b->z~~-b->z > b->y]])
+                b->clipflags = CLIP_BOTTOM;
+            else {
+                b->clipflags = 0;
+                project_clipped_point(b);
+            }
+            flags = a->clipflags | b->clipflags;
+        }
+        if (flags & CLIP_RIGHT) {
+[[F?~~~~                float fraction;
+~~~~]]            if (a->clipflags & CLIP_RIGHT)
+                {
+[[S=~~                Point3D2D *point;
+]][[C=~~                int color;
+]][[H=~~                float weight;
+]]                point = a; a = b; b = point;
+                color = color_a; color_a = color_b; color_b = color;
+                weight = weight_a; weight_a = weight_b; weight_b = weight;
+            }
+            fraction = (a->z - a->x) / ((b->x - a->x) - (b->z - a->z));
+            b->x = a->x + fraction * (b->x - a->x);
+            b->y = (b->y - a->y) * fraction + a->y;
+            b->z = b->x;
+            [[W?weight_b *= fraction;~~weight_b = weight_b * fraction;~~weight_b = fraction * weight_b;]]
+            if ([[b->y > b->z~~b->z < b->y]])
+                b->clipflags = CLIP_TOP;
+            else if ([[b->y < -b->z~~-b->z > b->y]])
+                b->clipflags = CLIP_BOTTOM;
+            else {
+                b->clipflags = 0;
+                project_clipped_point(b);
+            }
+            flags = a->clipflags | b->clipflags;
+        }
+        if (flags & CLIP_TOP) {
+[[F?~~~~                float fraction;
+~~~~]]            if (a->clipflags & CLIP_TOP)
+                {
+[[S=~~                Point3D2D *point;
+]][[C=~~                int color;
+]][[H=~~                float weight;
+]]                point = a; a = b; b = point;
+                color = color_a; color_a = color_b; color_b = color;
+                weight = weight_a; weight_a = weight_b; weight_b = weight;
+            }
+            fraction = (a->z - a->y) / ((b->y - a->y) - (b->z - a->z));
+            b->x = (b->x - a->x) * fraction + a->x;
+            b->y = (b->y - a->y) * fraction + a->y;
+            b->z = b->y;
+            [[W?weight_b *= fraction;~~weight_b = weight_b * fraction;~~weight_b = fraction * weight_b;]]
+            b->clipflags = 0;
+            project_clipped_point(b);
+            flags = a->clipflags;
+        }
+        if (flags & CLIP_BOTTOM) {
+[[F?~~~~                float fraction;
+~~~~]]            if (a->clipflags & CLIP_BOTTOM)
+                {
+[[S=~~                Point3D2D *point;
+]][[C=~~                int color;
+]][[H=~~                float weight;
+]]                point = a; a = b; b = point;
+                color = color_a; color_a = color_b; color_b = color;
+                weight = weight_a; weight_a = weight_b; weight_b = weight;
+            }
+            fraction = (-a->z - a->y) / ((b->y - a->y) + (b->z - a->z));
+            b->x = (b->x - a->x) * fraction + a->x;
+            b->y = (b->y - a->y) * fraction + a->y;
+            b->z = -b->y;
+            [[W?weight_b *= fraction;~~weight_b = weight_b * fraction;~~weight_b = fraction * weight_b;]]
+            b->clipflags = 0;
+            project_clipped_point(b);
+            flags = a->clipflags;
+        }
+    }
+
+    if ([[!flags~~flags == 0]]) {
+        clipped_color_a = (int)((color_a - color_b) * weight_a + color_b);
+        clipped_color_b = (int)((color_b - color_a) * weight_b + color_a);
+        emit_effect_line(a, b, -clipped_color_a, -clipped_color_b);
+    }
+}
