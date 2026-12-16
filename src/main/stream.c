@@ -15,7 +15,7 @@
     int width, height, i, n, j, steps;
 
     memblock_reset_level();
-    if (stream_stereo_view)
+    if (stereo_enabled)
         stream_set_detail(3);
     FlushMessageQueue();
     clearVideo();
@@ -470,12 +470,12 @@ void STREAM_finit(void)
 }
 
 /* 004352ac */
-/* UNRESOLVED: shape */ int STREAM_action(void)
+int STREAM_action(void)
 {
-    byte palette[768];
     Point3D eye, target;
-    alien_data *alien, *next;
-    int i, layer, red;
+    byte palette[768];
+    alien_data *next, *alien;
+    int i, layer, red, component;
 
     stream_frame++;
     if (player.health > 0 && (stream.currentviewdepth > 177.0 || player.health == 1)) {
@@ -486,10 +486,14 @@ void STREAM_finit(void)
             stream.bones->pos = stream.kurt->pos;
             stream.bones->vpn = stream.kurt->vpn;
             stream.bones->vpnz = stream.kurt->vpnz;
-            stream.bones->tilt = stream.kurt->tilt;
-            stream.bones->scale = 1.0f;
-            stream.kurt->flags &= ~8;
-            stream.kurt->anim = stream.bones->anim = stream.save_anim;
+            {
+                alien_data *kurt = stream.kurt;
+                stream.bones->tilt = kurt->tilt;
+                stream.bones->scale = 1.0f;
+                kurt->flags &= ~8;
+            }
+            alien = stream.bones;
+            stream.kurt->anim = alien->anim = stream.save_anim;
             stream.kurt->iframeno = stream.bones->iframeno = -1;
             stream.kurt->frameno = stream.bones->frameno = 0.0f;
             stream.kurt->animpause = stream.bones->animpause = -2;
@@ -504,7 +508,7 @@ void STREAM_finit(void)
 
     if (stream.fadepalettein != 1.0 || stream.fadeout) {
         if (stream.fadeout) {
-            stream.fadepalettein -= g_frame_dt;
+            stream.fadepalettein = stream.fadepalettein - (double)g_timing.g_frame_dt;
             if (stream.fadepalettein < 0.0) {
                 stream.fadepalettein = 0.0f;
                 if (stream.laststream || player.health <= 0)
@@ -515,7 +519,7 @@ void STREAM_finit(void)
                 return 1;
             }
         } else {
-            stream.fadepalettein += g_frame_dt;
+            stream.fadepalettein = (double)stream.fadepalettein + g_timing.g_frame_dt;
             if (stream.fadepalettein >= 1.0) {
                 stream.fadepalettein = 1.0f;
                 setPalette(stream.lut);
@@ -525,9 +529,9 @@ void STREAM_finit(void)
 
         if (player.health <= 0) {
             if (stream.fadepalettein > 1.0) {
-                red = (int)((2.0 - stream.fadepalettein) * 255.0);
+                red = (2.0 - stream.fadepalettein) * 255.0;
                 for (i = 0; i < 768; i += 3) {
-                    int component = stream.lut[i] + red;
+                    component = stream.lut[i] + red;
                     if (component > 255)
                         palette[i] = 255;
                     else
@@ -536,22 +540,22 @@ void STREAM_finit(void)
                     palette[i + 2] = stream.lut[i + 2];
                 }
             } else {
-                red = (int)(stream.fadepalettein * 256.0);
+                byte level = stream.fadepalettein * 256.0;
+
                 for (i = 0; i < 768; i += 3) {
-                    palette[i] = (byte)red;
-                    palette[i + 1] = (byte)(int)(stream.lut[i + 1] * stream.fadepalettein);
-                    palette[i + 2] = (byte)(int)(stream.lut[i + 2] * stream.fadepalettein);
+                    palette[i] = level;
+                    palette[i + 1] = stream.lut[i + 1] * stream.fadepalettein;
+                    palette[i + 2] = stream.lut[i + 2] * stream.fadepalettein;
                 }
             }
             write_palette(0, 256, palette);
         } else if (stream.laststream) {
             for (i = 0; i < 768; i++)
-                palette[i] = (byte)(int)(stream.lut[i] * stream.fadepalettein);
+                palette[i] = stream.lut[i] * stream.fadepalettein;
             write_palette(0, 256, palette);
         } else {
             for (i = 0; i < 768; i++)
-                palette[i] = (byte)(int)(stream.lut[i] * stream.fadepalettein +
-                                        (1.0 - stream.fadepalettein) * 255.0);
+                palette[i] = stream.lut[i] * stream.fadepalettein + (1.0 - stream.fadepalettein) * 255.0;
             write_palette(0, 256, palette);
         }
     }
@@ -590,12 +594,12 @@ update_aliens:
     SOUND_Process(VIEW.norm_mat[0]);
 
     if (drawscreen) {
-        if (stream_stereo_view) {
-            stream_left_view();
-            stream_eye_offset(-1);
+        if (stereo_enabled) {
+            save_stereo_camera();
+            set_eye(-1);
             STREAM_RenderFrame();
-            stream_right_view();
-            stream_eye_offset(1);
+            restore_stereo_camera();
+            set_eye(1);
         }
         STREAM_RenderFrame();
         end_frame();

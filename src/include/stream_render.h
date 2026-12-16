@@ -135,7 +135,7 @@ extern float g_frame_dt;
 extern int quit_game;
 void HandleMessages(int), draw_hud(void);
 
-extern int stream_stereo_view;
+extern int stereo_enabled;
 extern byte menu_palette[768];
 extern StreamColour glass_rgba_or_stream_alpha[];
 extern byte *stream_blend_luts;
@@ -156,8 +156,8 @@ void zap_framerate(Timing *);
 void timer_frame(void);
 void write_palette(int, int, byte *);
 void setPalette(byte *);
-void stream_left_view(void), stream_right_view(void);
-void stream_eye_offset(int);
+void save_stereo_camera(void), restore_stereo_camera(void);
+void set_eye(int);
 badguy *make_enemy_clone(badguy *enemy);
 
 #define LOAD_STREAM_SOUND(sample, name, loop) { \

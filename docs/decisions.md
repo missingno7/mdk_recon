@@ -670,3 +670,10 @@ hit_vec_bbox_2_), about 0.55M each. The first wave cost 0.78M each and round 11 
   effect exist (a chained assignment to `radius`), so this detail is one that fits and not proven. It calls `inasm_MAT_planedist` (D45), as the original bytes show. `research/round13/tidy.py` groups
   scattered declarations of an exact version.
 - Round 13 so far: tfire_gun_, BirdsEyeView_, setup_one_ob_, hit_vec_bbox_2_noz_, setup_alien_draw_ and BSP_PlaceObjects_, 3.8M weighted tokens for four lanes (0.63M each).
+- Round 14: STREAM_action_ (1,664 B) is STRICT: 1,211. Lane r14a had the exact bytes and rejected them, because `byte level = stream.fadepalettein * 256.0` is out of range when the fade is 1.0. The
+  original does exactly this: FISTP and then `mov al, byte ptr` (00435812..0043581a), the direct conversion to a byte, where a conversion through `int` loads the whole word. The supervisor allowed the form for that
+  reason, not for the score. A brief must say: follow the original when its bytes show a conversion that C leaves undefined, and report it. The value wraps to 0 only in a frame where the fade is exactly 1.0.
+- A sample of 127,000 combinations of natural forms removed the casts on the colour values; after that a 200 second sample of declaration orders gave 23,000 different exact versions, so the order is not evidence. Two `(double)` casts on the fade steps and the
+  local `kurt` are still needed. `+=`, `-=`, `1.0 * dt` and the plain `g_frame_dt` are not exact. The names stereo_enabled, save_stereo_camera, restore_stereo_camera and set_eye replace our own four labels in
+  stream_render.h; stream_frame (00491cf4) is confirmed.
+- STREAM_init_ went from 160 to 22 (one exchanged register pair in the third call for the light tables). Round 14 used 2.2M weighted tokens for three lanes and 18 functions; only STREAM_action_ closed.

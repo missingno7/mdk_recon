@@ -9271,19 +9271,29 @@
   "STREAM_action": {
    "va": "004352ac",
    "kind": "func",
-   "status": "label",
-   "evidence": "research/mac/pc_names.csv#004352ac STREAM_action high | research/crosswalk/names.csv#004352ac STREAM_action high | MAIN.SYM STREAM_action via research/crosswalk/ | calls make_enemy_clone, SOUND_SpotEffectOne, STREAM_GetAlien, STREAM_HandleLightBlob, STREAM_HandleGunter, STREAM_HandlePower150 et al. | shared immediates 0x300",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/stream.c STREAM_action_ full extent 1664",
+   "provenance": "promote / src/main/stream.c",
    "aliases": [],
    "previous": {
     "va": "004352ac",
     "kind": "func",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM STREAM_action via research/crosswalk/ | calls make_enemy_clone, SOUND_SpotEffectOne, STREAM_GetAlien, STREAM_HandleLightBlob, STREAM_HandleGunter, STREAM_HandlePower150 et al. | shared immediates 0x300",
-    "provenance": "research/crosswalk high",
-    "aliases": []
+    "status": "label",
+    "evidence": "research/mac/pc_names.csv#004352ac STREAM_action high | research/crosswalk/names.csv#004352ac STREAM_action high | MAIN.SYM STREAM_action via research/crosswalk/ | calls make_enemy_clone, SOUND_SpotEffectOne, STREAM_GetAlien, STREAM_HandleLightBlob, STREAM_HandleGunter, STREAM_HandlePower150 et al. | shared immediates 0x300",
+    "provenance": "original",
+    "aliases": [],
+    "previous": {
+     "va": "004352ac",
+     "kind": "func",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM STREAM_action via research/crosswalk/ | calls make_enemy_clone, SOUND_SpotEffectOne, STREAM_GetAlien, STREAM_HandleLightBlob, STREAM_HandleGunter, STREAM_HandlePower150 et al. | shared immediates 0x300",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/stream.c"
   },
   "STREAM_finit": {
    "aliases": [],
@@ -49073,6 +49083,34 @@
    "status": "confirmed",
    "provenance": "r9ina lane, supervisor review round 9",
    "evidence": "Initialised float triple (0,0,-1) at 00491cf8. STREAM_CreateCamera passes it as the first operand of inasm_MAT_cross at 004368b1 and as the result at 004368eb, then copies it to the second row of VIEW.norm_mat: the up vector of the stream camera. Functional name."
+  },
+  "stream_frame": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00491cf4",
+   "status": "confirmed",
+   "tu": "src/main/stream.c",
+   "provenance": "Independent PC review round14",
+   "evidence": "Only STREAM_action_ uses it. It is incremented once at the start of the call (004352bc, 004352c9). Its low 16 bits are compared with and stored in alien_data.stream_frame (00435557, 00435567), so that an alien that moves to a later layer is not handled twice in one frame.",
+   "witness": {
+    "public": "STREAM_action_",
+    "site": 4412092,
+    "target": 4791540
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491cf4",
+    "status": "hypothesis",
+    "tu": "src/main/stream.c",
+    "provenance": "promote / src/main/stream.c",
+    "evidence": "src/main/stream.c STREAM_action_ field 004352bc, addend 00000000",
+    "witness": {
+     "public": "STREAM_action_",
+     "site": 4412092,
+     "target": 4791540
+    }
+   }
   },
   "stream_light": {
    "aliases": [],

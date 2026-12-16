@@ -1,0 +1,11 @@
+[
+ {
+  "name": "stream_frame",
+  "va": "00491cf4",
+  "kind": "data",
+  "expect": "hypothesis",
+  "status": "confirmed",
+  "provenance": "Independent PC review round14",
+  "evidence": "Only STREAM_action_ uses it. It is incremented once at the start of the call (004352bc, 004352c9). Its low 16 bits are compared with and stored in alien_data.stream_frame (00435557, 00435567), so that an alien that moves to a later layer is not handled twice in one frame."
+ }
+]
