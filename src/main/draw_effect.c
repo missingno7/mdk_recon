@@ -6,55 +6,57 @@ enum {
     CLIP_LEFT = 8, CLIP_NEAR = 16
 };
 
-void project_clipped_point(Point3D2D *);
-void emit_effect_line(Point3D2D *, Point3D2D *, int, int);
-/* UNRESOLVED: stack-slots */
+void xform_pt3D2D(Point3D2D *);
+void d3d_submit_line(Point3D2D *, Point3D2D *, int, int);
+
+/* Clips a coloured line at the near plane and the four screen edges and draws it. */
 void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
 {
+    float fraction;
     struct {
-        Point3D2D b, a;
+        Point3D2D second, first;
     } clipped;
-    Point3D2D *point;
-    int color;
-    int flags;
+    Point3D2D *saved;
+    int clip, saved_color;
     float weight_a, weight_b;
-    int clipped_color_a, clipped_color_b;
+    int result_b;
 
     if (a->clipflags & b->clipflags)
         return;
 
-    flags = a->clipflags | b->clipflags;
-    weight_a = weight_b = 1;
+    clip = a->clipflags | b->clipflags;
+    weight_a = weight_b = 1.0f;
 
-    if (flags) {
-        float weight, fraction;
+    if (clip) {
+        float saved_weight;
 
         if (a->clipflags) {
-            clipped.a = *a;
-            a = &clipped.a;
+            clipped.first = *a;
+            a = &clipped.first;
         }
         if (b->clipflags) {
-            clipped.b = *b;
-            b = &clipped.b;
+            clipped.second = *b;
+            b = &clipped.second;
         }
 
 #define SWAP_ENDPOINTS() do {               \
-            point = a; a = b; b = point;    \
-            color = color_a;                 \
-            color_a = color_b;               \
-            color_b = color;                 \
-            weight = weight_a;               \
-            weight_a = weight_b;             \
-            weight_b = weight;               \
+            saved = a; a = b; b = saved;    \
+            saved_color = color_a;          \
+            color_a = color_b;              \
+            color_b = saved_color;          \
+            saved_weight = weight_a;        \
+            weight_a = weight_b;            \
+            weight_b = saved_weight;        \
         } while (0)
 
-        if (flags & CLIP_NEAR) {
-            if (a->clipflags & CLIP_NEAR)
+        if (clip & CLIP_NEAR) {
+            if (a->clipflags & CLIP_NEAR) {
                 SWAP_ENDPOINTS();
+            }
             fraction = (0.05 - a->z) / (b->z - a->z);
-            b->x = (b->x - a->x) * fraction + a->x;
-            b->y = (b->y - a->y) * fraction + a->y;
-            b->z = 0.05f;
+            b->x = a->x + (b->x - a->x) * fraction;
+            b->y = a->y + (b->y - a->y) * fraction;
+            b->z = 0.05;
             weight_b *= fraction;
             if (b->x < -b->z)
                 b->clipflags = CLIP_LEFT;
@@ -66,16 +68,18 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
                 b->clipflags = CLIP_BOTTOM;
             else {
                 b->clipflags = 0;
-                project_clipped_point(b);
+                xform_pt3D2D(b);
             }
-            flags = a->clipflags | b->clipflags;
+            clip = a->clipflags | b->clipflags;
         }
-        if (flags & CLIP_LEFT) {
-            if (a->clipflags & CLIP_LEFT)
+
+        if (clip & CLIP_LEFT) {
+            if (a->clipflags & CLIP_LEFT) {
                 SWAP_ENDPOINTS();
+            }
             fraction = (-a->z - a->x) / ((b->z - a->z) + (b->x - a->x));
             b->x = a->x + fraction * (b->x - a->x);
-            b->y = (b->y - a->y) * fraction + a->y;
+            b->y = a->y + (b->y - a->y) * fraction;
             b->z = -b->x;
             weight_b *= fraction;
             if (b->y > b->z)
@@ -84,16 +88,18 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
                 b->clipflags = CLIP_BOTTOM;
             else {
                 b->clipflags = 0;
-                project_clipped_point(b);
+                xform_pt3D2D(b);
             }
-            flags = a->clipflags | b->clipflags;
+            clip = a->clipflags | b->clipflags;
         }
-        if (flags & CLIP_RIGHT) {
-            if (a->clipflags & CLIP_RIGHT)
+
+        if (clip & CLIP_RIGHT) {
+            if (a->clipflags & CLIP_RIGHT) {
                 SWAP_ENDPOINTS();
+            }
             fraction = (a->z - a->x) / ((b->x - a->x) - (b->z - a->z));
             b->x = a->x + fraction * (b->x - a->x);
-            b->y = (b->y - a->y) * fraction + a->y;
+            b->y = a->y + (b->y - a->y) * fraction;
             b->z = b->x;
             weight_b *= fraction;
             if (b->y > b->z)
@@ -102,40 +108,44 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
                 b->clipflags = CLIP_BOTTOM;
             else {
                 b->clipflags = 0;
-                project_clipped_point(b);
+                xform_pt3D2D(b);
             }
-            flags = a->clipflags | b->clipflags;
+            clip = a->clipflags | b->clipflags;
         }
-        if (flags & CLIP_TOP) {
-            if (a->clipflags & CLIP_TOP)
+
+        if (clip & CLIP_TOP) {
+            if (a->clipflags & CLIP_TOP) {
                 SWAP_ENDPOINTS();
+            }
             fraction = (a->z - a->y) / ((b->y - a->y) - (b->z - a->z));
-            b->x = (b->x - a->x) * fraction + a->x;
-            b->y = (b->y - a->y) * fraction + a->y;
+            b->x = a->x + (b->x - a->x) * fraction;
+            b->y = a->y + (b->y - a->y) * fraction;
             b->z = b->y;
             weight_b *= fraction;
             b->clipflags = 0;
-            project_clipped_point(b);
-            flags = a->clipflags;
+            xform_pt3D2D(b);
+            clip = a->clipflags;
         }
-        if (flags & CLIP_BOTTOM) {
-            if (a->clipflags & CLIP_BOTTOM)
+
+        if (clip & CLIP_BOTTOM) {
+            if (a->clipflags & CLIP_BOTTOM) {
                 SWAP_ENDPOINTS();
+            }
             fraction = (-a->z - a->y) / ((b->y - a->y) + (b->z - a->z));
-            b->x = (b->x - a->x) * fraction + a->x;
-            b->y = (b->y - a->y) * fraction + a->y;
+            b->x = a->x + (b->x - a->x) * fraction;
+            b->y = a->y + (b->y - a->y) * fraction;
             b->z = -b->y;
             weight_b *= fraction;
             b->clipflags = 0;
-            project_clipped_point(b);
-            flags = a->clipflags;
+            xform_pt3D2D(b);
+            clip = a->clipflags;
         }
 #undef SWAP_ENDPOINTS
     }
 
-    if (!flags) {
-        clipped_color_a = (int)((color_a - color_b) * weight_a + color_b);
-        clipped_color_b = (int)((color_b - color_a) * weight_b + color_a);
-        emit_effect_line(a, b, -clipped_color_a, -clipped_color_b);
+    if (!clip) {
+        int result_a = (int)((color_a - color_b) * weight_a + color_b);
+        result_b = (int)((color_b - color_a) * weight_b + color_a);
+        d3d_submit_line(a, b, -result_a, -result_b);
     }
 }

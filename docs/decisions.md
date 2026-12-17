@@ -880,3 +880,10 @@ On the owner's request each open draft is checked by a worker (gpt-6.3-astra, me
 
 showBitmap_, expand_video_pixels_, present_indexed_frame_ and event_loop_ contain inline assembly in the original (EBP used as a data pointer, counters at [esp], FNSTCW and FLDCW). With the routines written as `#pragma aux` in a scratch copy all four have
 every byte equal. Evidence, limits and the exact texts: research/inasm/d49/REPORT.md. `src/include/inasm.h`, its pin and the gate are unchanged until the owner decides. No further C search on these four.
+## draw_effect_ STRICT, 1,230 accepted (2026-12-17)
+
+- **draw_effect_** (0040d6c0, 1,060 B), one stack home wrong since round 16 and the subject of three tools. The draft was the right program. The answer: the two results live in DIFFERENT scopes (`result_b` at function level, `result_a` in the final block) and
+  `fraction` is the first declaration. Both at function level scores 20 or more, both local 1848. 1,080 versions after the worker had traced which home was unused.
+- Our earlier template gave both results the same scope, and every later tool worked from such versions. The entry "what the original's stack needs" above is right about what it measured, and its conclusion that no structure reaches the homes was too strong.
+- **Lesson: sample the scope of each variable on its own,** never of a pair that looks symmetric.
+- write_palette_ with the same idea (every local at function, branch or loop level, 281,700 versions): still the two homes of the blue spill and of `remap` exchanged. Its draft had float and short casts that did nothing; the plain version has 7 wrong bytes.

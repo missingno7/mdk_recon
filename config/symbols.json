@@ -22671,27 +22671,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0040d6c0",
-   "status": "confirmed",
-   "tu": "src/share/drawobj.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Both line renderer and test call this transformed line submission path. / PC body 0040d944 call 0x46e2e0 xform_pt3D2D, 0040d9c6 call 0x46e2e0 xform_pt3D2D, 0040da2d call 0x46e2e0 xform_pt3D2D, 0040da59 call 0x46e2e0 xform_pt3D2D / PC use beyond seed render_d3d_test 00476e03 call 0x40d6c0 draw_effect",
-   "witness": {
-    "public": "DRAW_bsp_line_",
-    "site": 4253457,
-    "target": 4249280
-   },
+   "status": "matched",
+   "tu": "src/main/draw_effect.c",
+   "provenance": "promote / src/main/draw_effect.c",
+   "evidence": "src/main/draw_effect.c draw_effect_ full extent 1060",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0040d6c0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/share/drawobj.c",
-    "provenance": "promote / src/share/drawobj.c",
-    "evidence": "src/share/drawobj.c DRAW_bsp_line_ field 0040e711, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Both line renderer and test call this transformed line submission path. / PC body 0040d944 call 0x46e2e0 xform_pt3D2D, 0040d9c6 call 0x46e2e0 xform_pt3D2D, 0040da2d call 0x46e2e0 xform_pt3D2D, 0040da59 call 0x46e2e0 xform_pt3D2D / PC use beyond seed render_d3d_test 00476e03 call 0x40d6c0 draw_effect",
     "witness": {
      "public": "DRAW_bsp_line_",
      "site": 4253457,
      "target": 4249280
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0040d6c0",
+     "status": "hypothesis",
+     "tu": "src/share/drawobj.c",
+     "provenance": "promote / src/share/drawobj.c",
+     "evidence": "src/share/drawobj.c DRAW_bsp_line_ field 0040e711, addend 00000000",
+     "witness": {
+      "public": "DRAW_bsp_line_",
+      "site": 4253457,
+      "target": 4249280
+     }
     }
    }
   },

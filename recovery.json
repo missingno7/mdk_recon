@@ -17718,6 +17718,46 @@
     }
    },
    "data_map": {}
+  },
+  "src/main/draw_effect.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "b4e9bbf45ec9792604adaa03e53f72615c31b45ef57c151e4a955d455757f552",
+   "preprocessed_sha256": "3d1ed862f0afb741bd68cb4dd0dc35ce4dc7cc8ffe73027035cbab182febb4b0",
+   "functions": {
+    "draw_effect_": {
+     "va": "0040d6c0",
+     "size": 1060,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00493728",
+     "size": 8,
+     "section": "DGROUP",
+     "sites": [
+      "0040d766"
+     ],
+     "sha256": "7f925b2036e92fe2f1f0697c3aedfff74d719c1ee2cb6b739d7c30484e75972c"
+    }
+   },
+   "data_map": {}
   }
  },
  "inventory_sha256": "15108a722585aa2ae9ac7c9cd42bcc74397015f12eddddd54d0aa9a1fe808b1f",
