@@ -20,7 +20,7 @@ T = '''{
 ]]>>
 
     if (start_cycles && enabled) {
-        start_cycles = read_cycles() - start_cycles;
+        start_cycles = timer_now() - start_cycles;
         if (start_cycles > 0) {
             lockFrame(&pixels, &pitch);
             pitch >>= 1;
@@ -41,10 +41,10 @@ T = '''{
                     if (end > 512)
                         end = 512;
 [[N?[[                    color = i + 1;
-                    draw_small(color, x, y + 8, profile_names[i]);
-~~                    draw_small(i + 1, x, y + 8, profile_names[i]);
-]]~~                    draw_small(number, x, y + 8, profile_names[i]);
-~~                    draw_small(number, x, y + 8, profile_names[i]);
+                    gf_text(color, x, y + 8, profile_names[i]);
+~~                    gf_text(i + 1, x, y + 8, profile_names[i]);
+]]~~                    gf_text(number, x, y + 8, profile_names[i]);
+~~                    gf_text(number, x, y + 8, profile_names[i]);
 ]][[X=                    value = end - drawn;
                     x += value;
                     color = palette_remap[ [[N?i + 1~~number~~number]] ];
@@ -76,7 +76,7 @@ T = '''{
             unlockFrame();
         }
     }
-    start_cycles = read_cycles();
+    start_cycles = timer_now();
     used = 0;
 }
 '''

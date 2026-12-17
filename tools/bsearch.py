@@ -232,7 +232,7 @@ def start(args):
     SEGMENTS = min(miss, key=miss.get) if miss else True               # the first wins a tie
 
 
-DECLARATION = re.compile(r'(?m)^[ \t]*(?!return\b|goto\b|else\b|case\b|extern\b|static\b|typedef\b)'
+DECLARATION = re.compile(r'(?m)(?:^|(?<=[{;]))[ \t]*(?!return\b|goto\b|else\b|case\b|extern\b|static\b|typedef\b)'
                          r'(?:(?:const|unsigned|signed|struct|union|enum|register)\s+)*[A-Za-z_]\w*[ \t*]+([^;(){}]+);')
 
 

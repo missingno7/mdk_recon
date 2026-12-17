@@ -35,3 +35,10 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
   correct program first, ordinary search to learn which parts matter, then a natural template where every structure is judged with its best declaration order.
 - **Reducing a mechanical hit one edit at a time can fail completely although a natural version exists** (14 of 14 edits "needed"). Search natural forms together before giving up.
 - A wrong program can hold the best score for weeks (25 against 413 for the correct one). Check that a draft is the right program before searching from it.
+- **Feedback on matchkit 74c41c6, measured on MDK with Watcom 11.0** (details: docs/decisions.md, 2026-12-17). (1) `#line N "zv00000.c"` changes `__FILE__`, so every function that uses it is refused: 3 of the 4 refusals looked at were not real,
+  this is one. Keep the real file name, and find the failing copy by its line number. (2) Add a third layout: copies behind the end of the source, each in its own segment. For profile_display_ in src/main/timer.c it is the only one that agrees
+  (before the function: 597 instead of 585 bytes). (3) `layout` crashes with AttributeError on a file with a function that is not public. (4) One byte of filler behind draw_sniper_bullets_ is reported as a target that cannot match.
+  With (2) it solved profile_display_ as fast as our engine, seeds 1 to 4.
+- A function whose copies agree in none of the usual places can agree in another: animate_alien_model_ only before the function and in `_TEXT`.
+- `rank.py` and `rounds.py` in research/stackslots: which register priority would allow the original stack homes, and which edits change the number of allocation rounds. They say what to look for when `order.py` leaves one or two homes.
+- **A wrong register can come from `c ? a : b`.** The conditional expression makes one more temporary than `if`/`else`, and the variable gets a lower priority. In gf_text_bigleft_zoom_ `reginv.py` showed `row` 20 points short; `if`/`else` gave all registers of the loop.

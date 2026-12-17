@@ -805,3 +805,27 @@ functions with a known answer. Numbers, literature and files: research/search_be
 - Only the key of 0043a4bc in the `data_map` of src/main/timer.c in recovery.json was renamed, `read_cycles_` to the confirmed catalog name `timer_now_`, as for palette_444. The address is unchanged.
 - `pubmk.py` took a name from an old manifest although the function was identified since. It now uses the confirmed catalog name for that address. The gate is unchanged.
 - `scopes.py` printed "wrong homes" for structures whose instructions were wrong. Corrected; the search is the same.
+## Review of the shared tools in ai_decomp 74c41c6 (2026-12-17)
+
+- `matchkit/` there holds our template search, the score, the OMF reader, the unset check and a Watcom batch compile without any knowledge of MDK. Compared on our code (compiler 11.0, our flags):
+  - profile_display_, same template and seeds 1 to 4: shared 1,140 / 720 / 420 / 1,260 versions, ours 1,380 / 900 / 420 / 1,080, all exact, 2 seconds each. Equal within the noise of the worker order.
+  - Copies agree with the normal build for 15 of 15 functions of palette.c, 34 of 34 of tr_damp.c, 48 of 49 of tr_alien.c, 55 of 59 of traverse.c. It refuses the others.
+  - Two causes of refusals are defects there: copies get `zv00000.c` as file name, so every function with `__FILE__` is refused; and it never tries the end of the file, the only place where the copies of profile_display_ are right
+    when they have a segment and a line number of their own. With that place added (in a scratch copy) it solved the function.
+  - Its stricter OMF reader reads the objects of all 102 accepted C files of the base profile exactly as ours does. The gaps it reports in our reader (data past the segment, segments behind a COMDAT) do not touch an accepted file.
+- **Decision:** we keep our tools. They do the same or more (stack homes, report of missing instructions), and nothing there solves better. Taken over: `unset` in `tools/bsearch.py` also sees declarations that share a line (test added).
+- profile_display_ again: with the natural template the plain `forms.py` needs 420 to 1,380 versions and 2 seconds, without computed declaration orders. The template decided it, not the engine.
+
+## draw_effect_: what the original's stack needs (2026-12-17)
+
+- `research/stackslots/rank.py` (new) gives one or two names another register priority in the compiler's list and solves the declaration order again. Of 920 pairs only one kind works: the value of `-b->z` without register competition and the
+  unused home (`fraction` in ours) with it. No single change of a priority works, and no added or dropped temporary (548 tried), and no later creation of the value.
+- In all stored traces a float that is used in several blocks has competition in the first round of register allocation. It can lose it only in a third round. `research/stackslots/rounds.py` (new) shows the rounds: every version of draw_effect_ has
+  two. 4,063 structures with other places for each variable (research/round17/draw_effect_gen.py) and 69,029 forms of the round 16 template: none reaches the original homes.
+- The older guess that the value is "created in a later pass" is refuted for this function, and no single later creation explains write_palette_ either.
+## gf_text_bigleft_zoom_: 110 to 68, one store left (2026-12-17)
+
+- The draft at 110 had every stack home and only exchanged registers. `reginv.py` listed the ranking: `row` got its register after `w << 16`, 20 points too low, because `row = v > 0 ? a : src` goes through a temporary of its own.
+  With `if`/`else` and `offset = v >> 16; offset *= g->width; row = src + offset;` the registers of the loop are right.
+- The ordinary search from there reached 68 (1,187,162 versions): one store of `y`, 22 bytes too late, everything else equal. It needs a copy of `y`, and `below` used again as the loop counter, so it is not publishable.
+- Without the copy: 896, or 584 with a counter of its own. Natural template (research/round17/gf_text_bigleft_zoom_template3.txt, 565,440 versions): 421.5. Something is still missing there.

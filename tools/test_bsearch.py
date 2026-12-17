@@ -28,6 +28,9 @@ class Unset(unittest.TestCase):
         self.assertEqual(B.unset('{\n    char *p;\n    *p = 1;\n}'), {'p'}); self.assertEqual(B.unset('{\n    int *p;\n    p[0] = 1;\n}'), {'p'})
     def test_proper_writes(self):
         self.assertEqual(B.unset('{\n    char *p, b[4];\n    int i;\n    p = q;\n    *p = 1;\n    b[0] = 2;\n    i = 3;\n    f(i);\n}'), set())
+    def test_declarations_on_one_line(self):                             # found by the port in ai_decomp, 2026-12-17
+        self.assertEqual(B.unset('{ int x; f(x); }'), {'x'}); self.assertEqual(B.unset('{\n    int x; int y;\n    x = 1;\n    f(y);\n}'), {'y'})
+        self.assertEqual(B.unset('{ int x; x = 1; f(x); }'), set())
     def test_read_of_a_scalar(self): self.assertEqual(B.unset('{\n    int i;\n    f(i);\n}'), {'i'})
 
 class Turns(unittest.TestCase):
