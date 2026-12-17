@@ -1244,100 +1244,183 @@ int STREAM_DrawTri(Point3D2D *a, Point3D2D *b, Point3D2D *c, Plane3D *wall,
     return 0;
 }
 
-/* The near plane takes three explicit edges. The remaining planes alternate
- * between two polygon buffers, treating the closing edge separately. */
-#define LERP_CHANNEL(ca, cb, i) \
-    dst_colour->rgba[i] = (byte)((ca)->rgba[i] + ((cb)->rgba[i] - (ca)->rgba[i]) * t)
-
-#define CLIP_EDGE(mask, v, w, ca, cb) do { \
-    if (!((v)->clipflags & (mask))) { \
-        *dst++ = *(v); \
-        *dst_colour++ = *(ca); \
-        flags |= (v)->clipflags; \
-        count++; \
-    } \
-    if (((v)->clipflags ^ (w)->clipflags) & (mask)) { \
-        float t; \
-        if ((mask) == 16) \
-            t = (0.05 - (v)->z) / ((w)->z - (v)->z); \
-        else if ((mask) == 8) \
-            t = (-(v)->z - (v)->x) / (((w)->z - (v)->z) + ((w)->x - (v)->x)); \
-        else if ((mask) == 4) \
-            t = ((v)->z - (v)->x) / (((w)->x - (v)->x) - ((w)->z - (v)->z)); \
-        else if ((mask) == 1) \
-            t = ((v)->z - (v)->y) / (((w)->y - (v)->y) - ((w)->z - (v)->z)); \
-        else \
-            t = (-(v)->z - (v)->y) / (((w)->z - (v)->z) + ((w)->y - (v)->y)); \
-        dst->x = (v)->x + ((w)->x - (v)->x) * t; \
-        dst->y = (v)->y + ((w)->y - (v)->y) * t; \
-        if ((mask) == 16) dst->z = 0.05f; \
-        else if ((mask) == 8) dst->z = -dst->x; \
-        else if ((mask) == 4) dst->z = dst->x; \
-        else if ((mask) == 1) dst->z = dst->y; \
-        else dst->z = -dst->y; \
-        LERP_CHANNEL(ca, cb, 0); \
-        LERP_CHANNEL(ca, cb, 1); \
-        LERP_CHANNEL(ca, cb, 2); \
-        LERP_CHANNEL(ca, cb, 3); \
-        if ((mask) == 16 && dst->x < -dst->z) dst->clipflags = 8; \
-        else if ((mask) == 16 && dst->x > dst->z) dst->clipflags = 4; \
-        else if ((mask) >= 4 && dst->y > dst->z) dst->clipflags = 1; \
-        else if ((mask) >= 4 && dst->y < -dst->z) dst->clipflags = 2; \
-        else dst->clipflags = 0; \
-        if (dst->clipflags) flags |= dst->clipflags; \
-        else xform_pt3D2D(dst); \
-        dst++; \
-        dst_colour++; \
-        count++; \
-    } \
-} while (0)
-
-#define CLIP_PLANE(mask) do { \
-    if (flags & (mask)) { \
-        Point3D2D *src = points[side], *start = src; \
-        StreamColour *src_colour = colours[side], *first_colour = src_colour; \
-        int remaining = count; \
-        dst = points[side ^ 1]; \
-        dst_colour = colours[side ^ 1]; \
-        flags = count = 0; \
-        while (--remaining) { \
-            CLIP_EDGE(mask, src, src + 1, src_colour, src_colour + 1); \
-            src++; \
-            src_colour++; \
-        } \
-        CLIP_EDGE(mask, src, start, src_colour, first_colour); \
-        if (count < 3) return; \
-        side ^= 1; \
-    } \
-} while (0)
+/* Declared with the types of this file. Including d3d_execute.h makes the compiled code of STREAM_Draw vary
+ * from run to run. */
+void d3d_submit_colored_triangle(Point3D2D *, Point3D2D *, Point3D2D *, int,
+                                 StreamColour *, StreamColour *, StreamColour *);
+void d3d_submit_colored_fan(Point3D2D *, StreamColour *, int, int);
 
 /* 0043731c */
-/* UNRESOLVED: shape */ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
+/* Clipping of a triangle with a colour at each corner, against the near plane and then the four sides of the view. */
+#define LERP(a, b, t) ((a) + (t) * ((b) - (a)))
+
+#define BLEND_RGBA(ca, cb, dst) \
+    (dst)->rgba[0] = (byte)LERP((ca)->rgba[0], (cb)->rgba[0], edge_fraction); \
+    (dst)->rgba[1] = (byte)LERP((ca)->rgba[1], (cb)->rgba[1], edge_fraction); \
+    (dst)->rgba[2] = (byte)LERP((ca)->rgba[2], (cb)->rgba[2], edge_fraction); \
+    (dst)->rgba[3] = (byte)LERP((ca)->rgba[3], (cb)->rgba[3], edge_fraction);
+
+#define COPY_NEAR(a, colour_a, out, colour_out) \
+    if (!((a)->clipflags & CLIP_NEAR)) { \
+        ++count; \
+        remaining_clip |= (a)->clipflags; \
+        *(out) = *(a); \
+        *(colour_out) = *(colour_a); \
+        ++(out); \
+        ++(colour_out); \
+    }
+
+#define COPY_INSIDE(plane, a, colour_a, out, colour_out) \
+    if (!((a)->clipflags & (plane))) { \
+        *(out) = *(a); \
+        *(colour_out) = *(colour_a); \
+        remaining_clip |= (a)->clipflags; \
+        ++(out); \
+        ++(colour_out); \
+        ++count; \
+    }
+
+/* A new near-plane vertex may still lie outside a side plane. */
+#define INTERSECT_NEAR(a, b, colour_a, colour_b, out, colour_out) \
+    if (((a)->clipflags ^ (b)->clipflags) & CLIP_NEAR) { \
+        edge_fraction = (0.05 - (a)->z) / ((b)->z - (a)->z); \
+        (out)->x = LERP((a)->x, (b)->x, edge_fraction); \
+        (out)->y = LERP((a)->y, (b)->y, edge_fraction); \
+        (out)->z = 0.05; \
+        BLEND_RGBA(colour_a, colour_b, colour_out) \
+        if ((out)->x < -(out)->z) { \
+            remaining_clip |= ((out)->clipflags = CLIP_LEFT); \
+        } else if ((out)->x > (out)->z) { \
+            remaining_clip |= ((out)->clipflags = CLIP_RIGHT); \
+        } else if ((out)->y > (out)->z) { \
+            remaining_clip |= ((out)->clipflags = CLIP_TOP); \
+        } else if ((out)->y < -(out)->z) { \
+            remaining_clip |= ((out)->clipflags = CLIP_BOTTOM); \
+        } else { \
+            (out)->clipflags = 0; \
+            xform_pt3D2D(out); \
+        } \
+        ++count; \
+        ++(out); \
+        ++(colour_out); \
+    }
+
+#define LEFT_FRACTION(a, b) \
+    (-(a)->z - (a)->x) / (((b)->z - (a)->z) + ((b)->x - (a)->x))
+#define RIGHT_FRACTION(a, b) \
+    ((a)->z - (a)->x) / (((b)->x - (a)->x) - ((b)->z - (a)->z))
+#define TOP_FRACTION(a, b) \
+    ((a)->z - (a)->y) / (((b)->y - (a)->y) - ((b)->z - (a)->z))
+#define BOTTOM_FRACTION(a, b) \
+    (-(a)->z - (a)->y) / (((b)->y - (a)->y) + ((b)->z - (a)->z))
+
+/* New vertices on an X plane still need the two Y tests. */
+#define PROJECT_SIDE(out) \
+    if ((out)->y > (out)->z) { \
+        remaining_clip |= ((out)->clipflags = CLIP_TOP); \
+    } else if ((out)->y < -(out)->z) { \
+        remaining_clip |= ((out)->clipflags = CLIP_BOTTOM); \
+    } else { \
+        (out)->clipflags = 0; \
+        xform_pt3D2D(out); \
+    }
+
+#define PROJECT_VERTICAL(out) \
+    (out)->clipflags = 0; \
+    xform_pt3D2D(out);
+
+#define INTERSECT_PLANE(plane, ratio, depth, project, a, b, colour_a, colour_b, out, colour_out) \
+    if (((a)->clipflags ^ (b)->clipflags) & (plane)) { \
+        edge_fraction = ratio(a, b); \
+        (out)->x = LERP((a)->x, (b)->x, edge_fraction); \
+        (out)->y = LERP((a)->y, (b)->y, edge_fraction); \
+        (out)->z = depth; \
+        BLEND_RGBA(colour_a, colour_b, colour_out) \
+        ++(colour_out); \
+        project(out) \
+        ++(out); \
+        ++count; \
+    }
+
+/* Treat the closing edge separately so sequential edges can use pointer increments. */
+#define CLIP_POLYGON(plane, ratio, depth, project) \
+    if (remaining_clip & (plane)) { \
+        first = in = points[active]; \
+        out = points[other]; \
+        first_colour = colour_in = colours[active]; \
+        colour_out = colours[other]; \
+        edges = count; \
+        count = 0; \
+        remaining_clip = 0; \
+        while (--edges) { \
+            COPY_INSIDE(plane, in, colour_in, out, colour_out) \
+            INTERSECT_PLANE(plane, ratio, depth, project, in, in + 1, \
+                            colour_in, colour_in + 1, out, colour_out) \
+            ++in; \
+            ++colour_in; \
+        } \
+        COPY_INSIDE(plane, in, colour_in, out, colour_out) \
+        INTERSECT_PLANE(plane, ratio, depth, project, in, first, colour_in, first_colour, out, colour_out) \
+        if (count < 3) \
+            return; \
+        other = active; \
+        active ^= 1; \
+    }
+
+void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
                            int colour_a, int colour_b, int colour_c)
 {
-    Point3D2D points[2][10], *dst;
-    StreamColour colours[2][10], initial[3], *dst_colour;
-    int side, count, flags;
+    /* Each side pass writes the other bank of points and colours. */
+    StreamColour initial[3];
+    Point3D2D points[2][10];
+    StreamColour colours[2][10];
+    float edge_fraction;
+    int active, other;
+    Point3D2D *out, *in, *first;
+    int edges, count, remaining_clip;
+    StreamColour *colour_out, *colour_in, *first_colour;
+    enum { CLIP_TOP = 1, CLIP_BOTTOM = 2, CLIP_RIGHT = 4, CLIP_LEFT = 8, CLIP_NEAR = 16 };
 
+    /* Both submission paths still need the original colour code for A. */
+    colour_b = -1029 - colour_b;
+    colour_c = -1029 - colour_c;
     initial[0] = glass_rgba_or_stream_alpha[-1029 - colour_a];
-    initial[1] = glass_rgba_or_stream_alpha[-1029 - colour_b];
-    initial[2] = glass_rgba_or_stream_alpha[-1029 - colour_c];
-    if (!drawscreen || (a->clipflags & b->clipflags & c->clipflags))
+    initial[1] = glass_rgba_or_stream_alpha[colour_b];
+    initial[2] = glass_rgba_or_stream_alpha[colour_c];
+
+    if (!GAME_STATE.drawscreen)
+        return;
+    if (a->clipflags & b->clipflags & c->clipflags)
         return;
 
-    flags = a->clipflags | b->clipflags | c->clipflags;
-    if (!flags) {
-        stream_submit_colour_triangle(a, b, c, colour_a,
-                                      initial[0].rgba, initial[1].rgba, initial[2].rgba);
+    remaining_clip = a->clipflags | b->clipflags | c->clipflags;
+    if (!remaining_clip) {
+        /* Vertex reads z and the two screen coordinates from the projected record. */
+        d3d_submit_colored_triangle(a, b, c, colour_a,
+                                    &initial[0], &initial[1], &initial[2]);
         return;
     }
-    if (flags & 16) {
-        dst = points[0];
-        dst_colour = colours[0];
-        flags = count = 0;
-        CLIP_EDGE(16, a, b, &initial[0], &initial[1]);
-        CLIP_EDGE(16, b, c, &initial[1], &initial[2]);
-        CLIP_EDGE(16, c, a, &initial[2], &initial[0]);
+
+    /* The near pass reads the three inputs directly and seeds bank zero. */
+    if (remaining_clip & CLIP_NEAR) {
+        count = 0;
+        out = points[0];
+        colour_out = colours[0];
+        remaining_clip = 0;
+
+        if (!(a->clipflags & CLIP_NEAR)) {
+            remaining_clip = a->clipflags;
+            count = 1;
+            *out = *a;
+            *colour_out = initial[0];
+            ++out;
+            ++colour_out;
+        }
+        INTERSECT_NEAR(a, b, &initial[0], &initial[1], out, colour_out)
+        COPY_NEAR(b, &initial[1], out, colour_out)
+        INTERSECT_NEAR(b, c, &initial[1], &initial[2], out, colour_out)
+        COPY_NEAR(c, &initial[2], out, colour_out)
+        INTERSECT_NEAR(c, a, &initial[2], &initial[0], out, colour_out)
     } else {
         points[0][0] = *a;
         points[0][1] = *b;
@@ -1347,26 +1430,39 @@ int STREAM_DrawTri(Point3D2D *a, Point3D2D *b, Point3D2D *c, Plane3D *wall,
         colours[0][2] = initial[2];
         count = 3;
     }
-    side = 0;
-    CLIP_PLANE(8);
-    CLIP_PLANE(4);
-    CLIP_PLANE(1);
-    CLIP_PLANE(2);
-    if (flags)
+
+    active = 0;
+    other = 1;
+    CLIP_POLYGON(CLIP_LEFT, LEFT_FRACTION, -out->x, PROJECT_SIDE)
+    CLIP_POLYGON(CLIP_RIGHT, RIGHT_FRACTION, out->x, PROJECT_SIDE)
+    CLIP_POLYGON(CLIP_TOP, TOP_FRACTION, out->y, PROJECT_VERTICAL)
+    CLIP_POLYGON(CLIP_BOTTOM, BOTTOM_FRACTION, -out->y, PROJECT_VERTICAL)
+
+    if (remaining_clip)
         return;
 
-    dst = points[side];
-    dst_colour = colours[side];
-    if (count == 3)
-        stream_submit_colour_triangle(dst, dst + 1, dst + 2, colour_a,
-                                      dst_colour[0].rgba, dst_colour[1].rgba, dst_colour[2].rgba);
+    in = points[active];
+    colour_in = colours[active];
+    if (count != 3)
+        d3d_submit_colored_fan(in, colour_in, colour_a, count);
     else
-        stream_submit_colour_polygon(dst, dst_colour, colour_a, count);
+        d3d_submit_colored_triangle(in, in + 1, in + 2, colour_a,
+                                    colour_in, colour_in + 1, colour_in + 2);
 }
 
-#undef CLIP_PLANE
-#undef CLIP_EDGE
-#undef LERP_CHANNEL
+#undef CLIP_POLYGON
+#undef INTERSECT_PLANE
+#undef PROJECT_VERTICAL
+#undef PROJECT_SIDE
+#undef BOTTOM_FRACTION
+#undef TOP_FRACTION
+#undef RIGHT_FRACTION
+#undef LEFT_FRACTION
+#undef INTERSECT_NEAR
+#undef COPY_INSIDE
+#undef COPY_NEAR
+#undef BLEND_RGBA
+#undef LERP
 
 /* 00438a70 */
 void STREAM_CreateBackground(void)

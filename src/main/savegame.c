@@ -10,12 +10,12 @@
 #include "player.h"
 #pragma pack(1)
 extern FILE *saveFile;
-extern long saveLength;
-extern unsigned char *saveBuffer;
-extern unsigned saveSum;
-extern int saveUsed;
+long saveSize;
+unsigned char *saveBuffer;
+int saveFill, simpleSave;
+unsigned checksum;
 typedef struct { unsigned char key, step; } SaveHeader;
-extern SaveHeader cipher;
+SaveHeader cipher;
 #pragma pack()
 enum { HEADER_SIZE = 8, FLUSH_SIZE = 128, BUFFER_SIZE = 512 };
 
@@ -189,9 +189,9 @@ int SAVE_WriteOpen(const char *name)
         return 0;
 
     saveBuffer = MemAllocMsg(BUFFER_SIZE, "sb", SOURCE, __LINE__);
-    saveLength = saveSum = saveUsed = 0;
-    fwrite(&saveLength, 1, sizeof(saveLength), saveFile);
-    fwrite(&saveSum, 1, sizeof(saveSum), saveFile);
+    saveSize = checksum = saveFill = 0;
+    fwrite(&saveSize, 1, sizeof(saveSize), saveFile);
+    fwrite(&checksum, 1, sizeof(checksum), saveFile);
     return 1;
 }
 
@@ -201,11 +201,11 @@ void putByte(int value)
         value ^= cipher.key;
         cipher.key += cipher.step;
     }
-    saveSum += value;
-    saveBuffer[saveUsed++] = value;
-    if (saveUsed >= FLUSH_SIZE) {
-        fwrite(saveBuffer, 1, saveUsed, saveFile);
-        saveUsed = 0;
+    checksum += value;
+    saveBuffer[saveFill++] = value;
+    if (saveFill >= FLUSH_SIZE) {
+        fwrite(saveBuffer, 1, saveFill, saveFile);
+        saveFill = 0;
     }
 }
 
@@ -230,13 +230,13 @@ void SAVE_WriteData(int count, const unsigned char *p)
 
 void SAVE_WriteClose(void)
 {
-    if (saveUsed)
-        fwrite(saveBuffer, 1, saveUsed, saveFile);
+    if (saveFill)
+        fwrite(saveBuffer, 1, saveFill, saveFile);
 
-    saveLength = ftell(saveFile);
+    saveSize = ftell(saveFile);
     fseek(saveFile, 0, SEEK_SET);
-    fwrite(&saveLength, 1, sizeof(saveLength), saveFile);
-    fwrite(&saveSum, 1, sizeof(saveSum), saveFile);
+    fwrite(&saveSize, 1, sizeof(saveSize), saveFile);
+    fwrite(&checksum, 1, sizeof(checksum), saveFile);
     fclose(saveFile);
     saveFile = NULL;
 
@@ -250,11 +250,11 @@ int checkSave(void)
     unsigned sum;
     cipher.key = cipher.step = 0;
 
-    fread(&saveLength, 1, sizeof(saveLength), saveFile);
-    fread(&saveSum, 1, sizeof(saveSum), saveFile);
+    fread(&saveSize, 1, sizeof(saveSize), saveFile);
+    fread(&checksum, 1, sizeof(checksum), saveFile);
     fseek(saveFile, 0, SEEK_END);
     remaining = ftell(saveFile);
-    if (remaining != saveLength) {
+    if (remaining != saveSize) {
         fclose(saveFile);
         saveFile = NULL;
         return 0;
@@ -272,7 +272,7 @@ int checkSave(void)
             sum += block[i];
         remaining -= count;
     }
-    if (sum != saveSum) {
+    if (sum != checksum) {
         fclose(saveFile);
         saveFile = NULL;
         return 0;
@@ -357,7 +357,7 @@ CHECK_SIZE(Camera, 212);
 CHECK_SIZE(More, 52);
 
 extern Packet packetTable[32];
-extern int quietSave, simpleSave, num_arenas;
+extern int quietSave, num_arenas;
 extern int scope_view, sky_mode, eventState;
 
 extern Point3D eventPosition;

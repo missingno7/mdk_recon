@@ -55,7 +55,8 @@ Split the work by what each side is good at:
    original code, differences, causes already tried), then `tools/round.py VA VARIANTS --lane NAME` (tests 5 to 30 hand-written causes,
    searches from the best two, reports briefly). `tools/best_bodies.py` refreshes the starting points (`--deep` looks at every stored file). Brief: `docs/briefs/reason_then_search.md`.
    After a change of `tools/bsearch*.py` or `tools/forms.py` run `tools/test_bsearch.py` and `tools/test_forms.py --sabotage`. A low score can belong to a wrong program: read the code before you follow it.
-5. **Only the gate proves a match.** `tools/pubmk.py`, then `tools/promote.py`. Search results are leads.
+5. **Only the gate proves a match.** `tools/pubmk.py`, then `tools/promote.py`. Search results are leads. First run `tools/stable.py TU` on every changed file: an added
+   include can make an unrelated function of the file compile differently from run to run.
 
 A near miss is almost always our own spelling, not missing context: about 900 accepted functions have identical code
 in MDK3DFX, where everything around them differs.

@@ -701,121 +701,165 @@ int check_part_in_area(BoundBox *box,Point3D *centre,Point3D *origin,int amount,
     if (*distance!=0) *distance=(float)sqrt(*distance);
     return (int)(amount*((radius-*distance)/radius));
 }
-/* UNRESOLVED: same-size */
 void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *direct,int flags,int weapon)
 {
-    Point3D point,centre,hit,playerpos;
-    int pass,damage,i,hitpart,group;
-    unsigned mask;
-    float distance,bestdistance,radius2=radius*radius,angle;
-    int best,part;
-    arena_struct *arena,*other;
-    alien_data *a,*next;
-    Triangle *triangle,*blocking;
+    Point3D dloc, alpos, hitpos;
+    int pass, t, hitpower, i, wasshot, doflags;
+    float mindist, dist, hitdistsq, avpn;
+    alien_data *alien, *nalien;
+    arena_struct *arena, *arena2;
+
+    hitdistsq=radius*radius;
+
     if (flags&2) {
-        for (pass=0;pass<2;pass++) {
-            if (!pass) a=damp_arena->alive_alien;
-            else if (damp_arenashowon && damp_arenashow) a=damp_arenashow->alive_alien;
+        for (pass=0; pass<2; pass++) {
+            if (!pass) alien=damp_arena->alive_alien;
+            else if (damp_arenashowon && damp_arenashow) alien=damp_arenashow->alive_alien;
             else continue;
-            for (;a;a=next) {
-                next=a->next;
-                if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&0x10) || (a->flags&0x20) || a==damp_controlalien) continue;
-                best=0; hitpart=-2;
-                if (a->flags&0x2000) {
-                    for (part=0;part<a->model->numobjs;part++) {
-                        if ((HIDE_FLAGS(a)&(1<<part)) || !partmatch(a->model->objlist[part].oname,(char *)a->context,(int)a->script)) continue;
-                        damage=check_part_in_area(&a->model->objlist[part].tf_bbox,&centre,origin,amount,radius,&distance);
-                        if (damage>0) {
-                            if (damage>best) { best=damage; hit=centre; bestdistance=distance; }
-                            PART_HP(a,part)-=damage;
-                            if (PART_HP(a,part)<=0) { PART_HP(a,part)=0; hitpart=part+1; BULLET_HIT(a).part_copy=part+1; BULLET_HIT(a).triangle=0; }
+            for (; alien; alien=nalien) {
+                int maxhitpow;
+
+                nalien=alien->next;
+                if (!alien->alive || !alien->hitpts || (alien->flags&0x10) ||
+                    (alien->flags&0x20) || alien==damp_loc.mount) continue;
+                maxhitpow=0;
+                wasshot=-2;
+                if (alien->flags&0x2000) {
+                    for (i=0; i<alien->model->numobjs; i++) {
+                        if (alien->objhideflags&(1UL<<i)) continue;
+                        if (!partmatch(alien->model->objlist[i].oname,
+                                       alien->context,(int)alien->script)) continue;
+                        hitpower=check_part_in_area(&alien->model->objlist[i].tf_bbox,
+                                                    &alpos,origin,amount,radius,&dist);
+                        if (hitpower<=0) continue;
+                        if (hitpower>maxhitpow) {
+                            maxhitpow=hitpower;
+                            mindist=dist;
+                            hitpos=alpos;
+                        }
+                        alien->part_hp[i]-=hitpower;
+                        if (alien->part_hp[i]<=0) {
+                            alien->part_hp[i]=0;
+                            wasshot=i+1;
+                            alien->lost_part=i+1;
+                            alien->hitCount=0;
                         }
                     }
                 }
-                if (a!=direct) {
-                    damage=check_part_in_area(&HIT_BOX(a),&centre,origin,amount,radius,&distance);
-                    if (damage>0 && damage>best) { best=damage; hit=centre; bestdistance=distance; }
-                } else {
-                    hit.x=(HIT_BOX(a).min.x+HIT_BOX(a).max.x)*0.5;
-                    hit.y=(HIT_BOX(a).min.y+HIT_BOX(a).max.y)*0.5;
-                    hit.z=(HIT_BOX(a).min.z+HIT_BOX(a).max.z)*0.5;
-                    bestdistance=0; best=amount;
-                }
-                if (best) {
-                    if (bestdistance>*(float *)((char *)a+0x2c4)) continue;
-                    angle=atand2pos(hit.y-origin->y,hit.x-origin->x);
-                    if (a->hitpts<65000) a->hitpts-=best;
-                    BULLET_HIT(a).part=hitpart; BULLET_HIT(a).weapon=weapon;
-                    BULLET_HIT(a).pos=hit; BULLET_HIT(a).pitch=0; BULLET_HIT(a).yaw=angle;
-                    if (a->hitpts<=0) {
-                        if (score) stats_registeralienkill(a);
-                        destroy_alien(a,&hit,angle+180.0f);
+
+                if (alien!=direct) {
+                    hitpower=check_part_in_area(&alien->bbox,&alpos,origin,amount,radius,&dist);
+                    if (hitpower>0 && hitpower>maxhitpow) {
+                        maxhitpow=hitpower;
+                        mindist=dist;
+                        hitpos=alpos;
                     }
+                } else {
+                    hitpos.x=(alien->bbox.min.x+alien->bbox.max.x)*0.5;
+                    hitpos.y=(alien->bbox.min.y+alien->bbox.max.y)*0.5;
+                    hitpos.z=(alien->bbox.min.z+alien->bbox.max.z)*0.5;
+                    mindist=0;
+                    maxhitpow=amount;
+                }
+                if (!maxhitpow || mindist>alien->hitrange) continue;
+
+                avpn=atand2pos(hitpos.y-origin->y,hitpos.x-origin->x);
+                if (alien->hitpts<65000) alien->hitpts-=maxhitpow;
+                alien->hitPart=wasshot;
+                alien->hitType=weapon;
+                BULLET_HIT(alien).pos=hitpos;
+                alien->hitPitch=0;
+                alien->hitAngle=avpn;
+                if (alien->hitpts<=0) {
+                    if (score) stats_registeralienkill(alien);
+                    destroy_alien(alien,&hitpos,avpn+180.0f);
                 }
             }
         }
     }
+
     if (flags&1) {
-        playerpos=damp_loc.pos; playerpos.z+=1;
-        distance=DISTANCESQ(origin,&playerpos); if (distance<0) distance=0;
+        dloc=damp_loc.pos;
+        dloc.z+=1;
+        dist=DISTANCESQ(origin,&dloc);
+        if (dist<0) dist=0;
         arena=damp_arena;
-        if (intersect_bsp(origin,&playerpos,arena->nodes,arena->tris,arena->verts,&hit)) distance=radius2+1;
+        if (intersect_bsp(origin,&dloc,arena->nodes,arena->tris,arena->verts,&hitpos))
+            dist=hitdistsq+1;
         else {
             arena=damp_arenashow;
-            if (arena && !damp_mat_loading && intersect_bsp(origin,&playerpos,arena->nodes,arena->tris,arena->verts,&hit))
-                distance=radius2+1;
+            if (arena && !damp_mat_loading &&
+                intersect_bsp(origin,&dloc,arena->nodes,arena->tris,arena->verts,&hitpos))
+                dist=hitdistsq+1;
         }
-        distance=(float)sqrt(distance)*2.0;
-        if (distance<radius) {
-            damage=(int)(amount*((radius-distance)/radius));
-            if (damage>15) damage=15;
-            hurt_damp(damage,origin); damp_hurtmeter*=2.0f;
+        dist=sqrt(dist)*2.0;
+        if (dist<radius) {
+            hitpower=(int)(amount*((radius-dist)/radius));
+            if (hitpower>15) hitpower=15;
+            hurt_damp(hitpower,origin);
+            damp_loc.hurtmeter*=2.0f;
         }
     }
+
     if (flags&4) {
-        for (pass=0;pass<2;pass++) {
+        Triangle *tri, *tr;
+        Point3D pnt;
+        int no;
+
+        for (pass=0; pass<2; pass++) {
             if (!pass) arena=damp_arena;
             else if (damp_arenashowon && damp_arenashow) arena=damp_arenashow;
             else continue;
-            mask=0;
-            for (i=0;i<16;i++) if (arena->bspcolflg[i] || arena->bspviscmd[i]) mask|=1<<i;
-            if (!mask) continue;
-            triangle=arena->tris;
-            for (i=0;i<arena->ntris;i++,triangle++) {
-                Point3D *p1,*p2,*p3;
-                if (triangle->extra.flags&0x20) continue;
-                group=(triangle->extra.flags>>24)-1;
-                if (!(mask & (1u<<group))) continue;
-                p1=&arena->verts[triangle->t1];
-                p2=&arena->verts[triangle->t2];
-                p3=&arena->verts[triangle->t3];
-                point.x=(p1->x+p2->x+p3->x)*0.3333333;
-                point.y=(p1->y+p2->y+p3->y)*0.3333333;
-                point.z=(p1->z+p2->z+p3->z)*0.3333333;
-                distance=DISTANCESQ(origin,&point);
-                if (distance>radius2) continue;
-                if (distance<0) distance=0;
-                other=damp_arena;
-                if (intersect_bsp(origin,&point,other->nodes,other->tris,other->verts,&hit) &&
-                    (blocking=intersect_bsp_gettri()) && blocking!=triangle) {
-                    if ((blocking->extra.flags>>24)-1!=group) continue;
-                    point=hit;
-                    distance=DISTANCESQ(origin,&hit);
+
+            doflags=0;
+            for (t=0; t<16; t++)
+                if (arena->bspcolflg[t] || arena->bspviscmd[t]) doflags|=1<<t;
+            if (!doflags) continue;
+
+            tri=arena->tris;
+            t=0;
+            if (t>=arena->ntris) continue;
+            do {
+                Point3D *p1, *p2, *p3;
+
+                if (tri->extra.flags&0x20) continue;
+                no=(tri->extra.flags>>24)-1;
+                if (!(doflags&(1u<<no))) continue;
+
+                p1=&arena->verts[tri->t1];
+                p2=&arena->verts[tri->t2];
+                p3=&arena->verts[tri->t3];
+                pnt.x=(p1->x+p2->x+p3->x)*0.3333333;
+                pnt.y=(p1->y+p2->y+p3->y)*0.3333333;
+                pnt.z=(p1->z+p2->z+p3->z)*0.3333333;
+                dist=DISTANCESQ(origin,&pnt);
+                if (dist>hitdistsq) continue;
+                if (dist<0) dist=0;
+
+                arena2=damp_arena;
+                if (intersect_bsp(origin,&pnt,arena2->nodes,arena2->tris,arena2->verts,&hitpos) &&
+                    (tr=intersect_bsp_gettri()) && tr!=tri) {
+                    if ((tr->extra.flags>>24)-1!=no) continue;
+                    pnt=hitpos;
+                    dist=DISTANCESQ(origin,&hitpos);
                 } else {
-                    other=damp_arenashow;
-                    if (other && !damp_mat_loading && intersect_bsp(origin,&point,other->nodes,other->tris,other->verts,&hit) &&
-                        (blocking=intersect_bsp_gettri()) && blocking!=triangle) {
-                        if ((blocking->extra.flags>>24)-1!=group) continue;
-                        point=hit;
-                        distance=DISTANCESQ(origin,&hit);
+                    arena2=damp_arenashow;
+                    if (arena2 && !damp_mat_loading) {
+                        if (intersect_bsp(origin,&pnt,arena2->nodes,arena2->tris,arena2->verts,&hitpos) &&
+                            (tr=intersect_bsp_gettri()) && tr!=tri) {
+                            if ((tr->extra.flags>>24)-1!=no) continue;
+                            pnt=hitpos;
+                            dist=DISTANCESQ(origin,&hitpos);
+                        }
                     }
                 }
-                distance=(float)sqrt(distance);
-                damage=(int)(amount*((radius-distance)/radius));
-                if (score) BSP_RegisterHit(arena,triangle,damage,3,weapon,&point,&point,origin);
-                else BSP_RegisterHit(arena,triangle,damage,4,weapon,&point,&point,origin);
-                mask&=~(1u<<group);
-            }
+
+                dist=sqrt(dist);
+                hitpower=(int)(amount*((radius-dist)/radius));
+                if (score) BSP_RegisterHit(arena,tri,hitpower,3,weapon,&pnt,&pnt,origin);
+                else BSP_RegisterHit(arena,tri,hitpower,4,weapon,&pnt,&pnt,origin);
+                doflags&=~(1u<<no);
+            } while (t++, tri++, t<arena->ntris);
         }
     }
 }

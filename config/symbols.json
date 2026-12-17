@@ -2797,9 +2797,9 @@
   "DAMP_HandleSliding": {
    "va": "00468db8",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x468dd5 call 0x402d5c SOUND_StopOne, 0x468de6 call 0x402d5c SOUND_StopOne, 0x468e11 call 0x403c38 SOUND_Lookup, 0x468e29 call 0x403c38 SOUND_Lookup, 0x468e7d call 0x468be0 update_slide_speed. mac/pc_names high Mac +0003638c | tr_damp PC 22/34 Mac 22/33 | bytes PC/Mac 1796/1836 | calls 15/17 | PS1 medium TR_DAMP.CPP 4051-4402 | strings ['BUTBRAKE', 'BUTSLIDE'] | FP 128, 25, 0.8, 0.9, 0.01, 15 | called by tmove_damp, DAMP_StandardControls | calls push_damp, update_slide_speed, atand2pos, sincosd, SOUND_StopOne | same spacing to update_slide_speed, DAMP_HandleJumping",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ full extent 1796",
+   "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "damp_buttslide"
    ],
@@ -2807,8 +2807,8 @@
    "previous": {
     "va": "00468db8",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00468db8 DAMP_HandleSliding high | research/crosswalk/names.csv#00468db8 DAMP_HandleSliding medium | reviewed same-object placement, src/main/tr_damp.c damp_move_ at 0046838e",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x468dd5 call 0x402d5c SOUND_StopOne, 0x468de6 call 0x402d5c SOUND_StopOne, 0x468e11 call 0x403c38 SOUND_Lookup, 0x468e29 call 0x403c38 SOUND_Lookup, 0x468e7d call 0x468be0 update_slide_speed. mac/pc_names high Mac +0003638c | tr_damp PC 22/34 Mac 22/33 | bytes PC/Mac 1796/1836 | calls 15/17 | PS1 medium TR_DAMP.CPP 4051-4402 | strings ['BUTBRAKE', 'BUTSLIDE'] | FP 128, 25, 0.8, 0.9, 0.01, 15 | called by tmove_damp, DAMP_StandardControls | calls push_damp, update_slide_speed, atand2pos, sincosd, SOUND_StopOne | same spacing to update_slide_speed, DAMP_HandleJumping",
     "provenance": "original",
     "aliases": [
      "damp_buttslide"
@@ -2818,24 +2818,42 @@
      "va": "00468db8",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/tr_damp.c damp_move_ at 0046838e",
-     "provenance": "promote / src/main/tr_damp.c",
-     "aliases": [],
+     "evidence": "research/mac/pc_names.csv#00468db8 DAMP_HandleSliding high | research/crosswalk/names.csv#00468db8 DAMP_HandleSliding medium | reviewed same-object placement, src/main/tr_damp.c damp_move_ at 0046838e",
+     "provenance": "original",
+     "aliases": [
+      "damp_buttslide"
+     ],
      "tu": "src/main/tr_damp.c",
      "previous": {
       "va": "00468db8",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251)",
-      "provenance": "research/labels",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/tr_damp.c damp_move_ at 0046838e",
+      "provenance": "promote / src/main/tr_damp.c",
+      "aliases": [],
+      "tu": "src/main/tr_damp.c",
+      "previous": {
+       "va": "00468db8",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:102 | docs/engine.md:845 | docs/gameplay.md:251)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "witness": {
+       "public": "damp_move_",
+       "site": 4621198,
+       "target": 4623800,
+       "same_object": true
+      }
      },
      "witness": {
-      "public": "damp_move_",
+      "public": "DAMP_StandardControls_",
       "site": 4621198,
       "target": 4623800,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "DAMP_StandardControls_",
@@ -2844,12 +2862,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "DAMP_StandardControls_",
-    "site": 4621198,
-    "target": 4623800,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -8933,29 +8945,38 @@
    "aliases": [],
    "kind": "func",
    "va": "0043731c",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/stream.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "PC stream and test callers, direct colored triangle and transformed fan paths distinguish clipping. / PC body 004374fe call 0x471c20 d3d_submit_colored_triangle, 004375de call 0x4797c0 __CHP, 00437618 call 0x4797c0 __CHP, 00437653 call 0x4797c0 __CHP / PC use beyond seed render_d3d_test 00476d31 call 0x43731c STREAM_DrawClippedTri, render_d3d_test 00476d4c call 0x43731c STREAM_DrawClippedTri",
-   "witness": {
-    "public": "STREAM_DrawTri_",
-    "site": 4420365,
-    "target": 4420380,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/stream.c",
+   "evidence": "src/main/stream.c STREAM_DrawClippedTri_ full extent 5972",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0043731c",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/stream.c",
-    "provenance": "promote / src/main/stream.c",
-    "evidence": "reviewed same-object placement, src/main/stream.c STREAM_DrawTri_ at 0043730d",
+    "provenance": "Independent PC review proof4",
+    "evidence": "PC stream and test callers, direct colored triangle and transformed fan paths distinguish clipping. / PC body 004374fe call 0x471c20 d3d_submit_colored_triangle, 004375de call 0x4797c0 __CHP, 00437618 call 0x4797c0 __CHP, 00437653 call 0x4797c0 __CHP / PC use beyond seed render_d3d_test 00476d31 call 0x43731c STREAM_DrawClippedTri, render_d3d_test 00476d4c call 0x43731c STREAM_DrawClippedTri",
     "witness": {
      "public": "STREAM_DrawTri_",
      "site": 4420365,
      "target": 4420380,
      "same_object": true
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0043731c",
+     "status": "hypothesis",
+     "tu": "src/main/stream.c",
+     "provenance": "promote / src/main/stream.c",
+     "evidence": "reviewed same-object placement, src/main/stream.c STREAM_DrawTri_ at 0043730d",
+     "witness": {
+      "public": "STREAM_DrawTri_",
+      "site": 4420365,
+      "target": 4420380,
+      "same_object": true
+     }
     }
    }
   },
@@ -15383,6 +15404,20 @@
    },
    "name_class": "original"
   },
+  "brake_sample": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004920d0",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468ddc, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623836,
+    "target": 4792528
+   }
+  },
   "brightness": {
    "va": "00574242",
    "kind": "data",
@@ -19052,17 +19087,17 @@
   "damage_area": {
    "va": "00463a94",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x463ade call 0x417480 DISTANCESQ, 0x463b11 call 0x421680 intersect_bsp, 0x463b57 call 0x4797c0 __CHP, 0x463b72 call 0x46a498 hurt_damp, 0x463cfc call 0x462384 partmatch. mac/pc_names high Mac +00048468 | tr_bull PC 20/25 Mac 20/25 | bytes PC/Mac 1816/2096 | calls 17/19 | PS1 high TR_BULL.CPP 1439-1738 | same DB name | FP 0.333333 | called by tcmd_alien, trun_thrownpickup, trun_ws_nuke, trun_WMIB, bullet_grenade_explode | calls DISTANCESQ, stats_registeralienkill, hurt_damp, destroy_alien, partmatch | same spacing to check_part_in_area, bullet_trace_airstrike_target / crosswalk/names high calls mickDISTANCE, hurt_damp, destroy_alien, intersect_bsp, intersect_bsp_gettri, partmatch et al. | called by trun_thrownpickup, trun_ws_nuke, trun_WMIB, tcmd_alien, bullet_grenade_explode | in tcmd_alien between make_explosion and bsp_set_vis at PS 8004d954 / PC 00453833",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_bull.c damage_area_ full extent 1816",
+   "provenance": "promote / src/main/tr_bull.c",
    "aliases": [
     "radius_damage"
    ],
    "previous": {
     "va": "00463a94",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00463a94 damage_area high | research/crosswalk/names.csv#00463a94 damage_area high | reviewed same-object placement, src/main/tr_bull.c bullet_grenade_explode_ at 004638ef",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x463ade call 0x417480 DISTANCESQ, 0x463b11 call 0x421680 intersect_bsp, 0x463b57 call 0x4797c0 __CHP, 0x463b72 call 0x46a498 hurt_damp, 0x463cfc call 0x462384 partmatch. mac/pc_names high Mac +00048468 | tr_bull PC 20/25 Mac 20/25 | bytes PC/Mac 1816/2096 | calls 17/19 | PS1 high TR_BULL.CPP 1439-1738 | same DB name | FP 0.333333 | called by tcmd_alien, trun_thrownpickup, trun_ws_nuke, trun_WMIB, bullet_grenade_explode | calls DISTANCESQ, stats_registeralienkill, hurt_damp, destroy_alien, partmatch | same spacing to check_part_in_area, bullet_trace_airstrike_target / crosswalk/names high calls mickDISTANCE, hurt_damp, destroy_alien, intersect_bsp, intersect_bsp_gettri, partmatch et al. | called by trun_thrownpickup, trun_ws_nuke, trun_WMIB, tcmd_alien, bullet_grenade_explode | in tcmd_alien between make_explosion and bsp_set_vis at PS 8004d954 / PC 00453833",
     "provenance": "original",
     "aliases": [
      "radius_damage"
@@ -19071,27 +19106,44 @@
      "va": "00463a94",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/tr_bull.c bullet_grenade_explode_ at 004638ef",
-     "provenance": "promote / src/main/tr_bull.c",
+     "evidence": "research/mac/pc_names.csv#00463a94 damage_area high | research/crosswalk/names.csv#00463a94 damage_area high | reviewed same-object placement, src/main/tr_bull.c bullet_grenade_explode_ at 004638ef",
+     "provenance": "original",
      "aliases": [
       "radius_damage"
      ],
      "previous": {
       "va": "00463a94",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM damage_area via research/crosswalk/ | calls mickDISTANCE, hurt_damp, destroy_alien, intersect_bsp, intersect_bsp_gettri, partmatch et al. | called by trun_thrownpickup, trun_ws_nuke, trun_WMIB, tcmd_alien, bullet_grenade_explode | in tcmd_alien between make_explosion and bsp_set_vis at PS 8004d954 / PC 00453833",
-      "provenance": "research/crosswalk high",
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/tr_bull.c bullet_grenade_explode_ at 004638ef",
+      "provenance": "promote / src/main/tr_bull.c",
       "aliases": [
        "radius_damage"
       ],
       "previous": {
        "va": "00463a94",
        "kind": "func",
-       "status": "label",
-       "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:247 | tools/python/script_opcodes.json:4685 | docs/script_opcodes.md:185); alternatives=blast_damage",
-       "provenance": "research/labels",
-       "aliases": []
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM damage_area via research/crosswalk/ | calls mickDISTANCE, hurt_damp, destroy_alien, intersect_bsp, intersect_bsp_gettri, partmatch et al. | called by trun_thrownpickup, trun_ws_nuke, trun_WMIB, tcmd_alien, bullet_grenade_explode | in tcmd_alien between make_explosion and bsp_set_vis at PS 8004d954 / PC 00453833",
+       "provenance": "research/crosswalk high",
+       "aliases": [
+        "radius_damage"
+       ],
+       "previous": {
+        "va": "00463a94",
+        "kind": "func",
+        "status": "label",
+        "evidence": "working label proposal; reconstructed-label from godot_notes (docs/scripts/notes_part2.md:247 | tools/python/script_opcodes.json:4685 | docs/script_opcodes.md:185); alternatives=blast_damage",
+        "provenance": "research/labels",
+        "aliases": []
+       }
+      },
+      "tu": "src/main/tr_bull.c",
+      "witness": {
+       "public": "bullet_grenade_explode_",
+       "site": 4602095,
+       "target": 4602516,
+       "same_object": true
       }
      },
      "tu": "src/main/tr_bull.c",
@@ -19100,7 +19152,8 @@
       "site": 4602095,
       "target": 4602516,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "tu": "src/main/tr_bull.c",
     "witness": {
@@ -19112,12 +19165,6 @@
     "name_class": "original"
    },
    "tu": "src/main/tr_bull.c",
-   "witness": {
-    "public": "bullet_grenade_explode_",
-    "site": 4602095,
-    "target": 4602516,
-    "same_object": true
-   },
    "name_class": "original"
   },
   "damp_activepowerup": {
@@ -19672,30 +19719,51 @@
   "damp_debug_keys": {
    "va": "00467a70",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 00466548",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c damp_debug_keys_ full extent 1292",
    "provenance": "promote / src/main/tr_damp.c",
    "aliases": [],
    "previous": {
     "va": "00467a70",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
-    "provenance": "label",
+    "status": "hypothesis",
+    "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 00466548",
+    "provenance": "promote / src/main/tr_damp.c",
     "aliases": [],
     "previous": {
      "va": "00467a70",
      "kind": "func",
      "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
-     "provenance": "research/labels",
-     "aliases": []
+     "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
+     "provenance": "label",
+     "aliases": [],
+     "previous": {
+      "va": "00467a70",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:106)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "name_class": "label",
+     "name_candidate": {
+      "name": "DAMP_HandleSpecialKeys",
+      "name_class": "original-candidate",
+      "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium"
+     }
     },
     "name_class": "label",
     "name_candidate": {
      "name": "DAMP_HandleSpecialKeys",
      "name_class": "original-candidate",
      "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium"
+    },
+    "tu": "src/main/tr_damp.c",
+    "witness": {
+     "public": "tmove_damp_",
+     "site": 4613448,
+     "target": 4618864,
+     "same_object": true
     }
    },
    "name_class": "label",
@@ -19704,13 +19772,7 @@
     "name_class": "original-candidate",
     "evidence": "research/mac/pc_names.csv#00467a70 DAMP_HandleSpecialKeys medium"
    },
-   "tu": "src/main/tr_damp.c",
-   "witness": {
-    "public": "tmove_damp_",
-    "site": 4613448,
-    "target": 4618864,
-    "same_object": true
-   }
+   "tu": "src/main/tr_damp.c"
   },
   "damp_enemies": {
    "aliases": [],
@@ -21186,8 +21248,8 @@
    "va": "0042e610",
    "status": "matched",
    "tu": "src/main/readcfg.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0042e610 default_keyconfig medium | src/main/readcfg.c default_keys_ full extent 32",
+   "provenance": "promote / src/main/readcfg.c",
+   "evidence": "src/main/readcfg.c default_keys_ full extent 32",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -25850,6 +25912,20 @@
    "provenance": "libscan wc110",
    "evidence": "unique exact+sites PUBDEF fopen_"
   },
+  "force_edge_color": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490c68",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c damp_debug_keys_ field 00467da9, addend 00000000",
+   "witness": {
+    "public": "damp_debug_keys_",
+    "site": 4619689,
+    "target": 4787304
+   }
+  },
   "force_hel": {
    "aliases": [],
    "kind": "data",
@@ -29310,6 +29386,34 @@
     "public": "stats_init_",
     "site": 4398546,
     "target": 5717068
+   }
+  },
+  "healthIdle": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574b14",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dd5a, addend 00000000",
+   "witness": {
+    "public": "trun_pickup_",
+    "site": 4447578,
+    "target": 5720852
+   }
+  },
+  "healthRun": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574b20",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dc83, addend 00000000",
+   "witness": {
+    "public": "trun_pickup_",
+    "site": 4447363,
+    "target": 5720864
    }
   },
   "health_bar_object": {
@@ -43955,10 +44059,20 @@
    "kind": "func",
    "va": "0042e654",
    "aliases": [],
-   "status": "original-candidate",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0042e654 read_config medium",
-   "name_class": "original-candidate"
+   "status": "matched",
+   "provenance": "promote / src/main/readcfg.c",
+   "evidence": "src/main/readcfg.c read_config_ full extent 824",
+   "name_class": "original-candidate",
+   "tu": "src/main/readcfg.c",
+   "previous": {
+    "kind": "func",
+    "va": "0042e654",
+    "aliases": [],
+    "status": "original-candidate",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#0042e654 read_config medium",
+    "name_class": "original-candidate"
+   }
   },
   "read_damp_anims": {
    "aliases": [],
@@ -47549,6 +47663,20 @@
     }
    }
   },
+  "slide_heading": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ff94",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e95, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4624021,
+    "target": 5767060
+   }
+  },
   "slide_image": {
    "aliases": [],
    "kind": "data",
@@ -47631,6 +47759,48 @@
      "site": 4356421,
      "target": 4788676
     }
+   }
+  },
+  "slide_sample": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004920cc",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468dcd, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623821,
+    "target": 4792524
+   }
+  },
+  "slide_slope_x": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ff8c",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e79, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623993,
+    "target": 5767052
+   }
+  },
+  "slide_slope_y": {
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ff90",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e73, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623987,
+    "target": 5767056
    }
   },
   "slide_time": {
@@ -52437,16 +52607,16 @@
   "trun_pickup": {
    "va": "0043daf4",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x43db71 call 0x45ca88 find_named_enemy, 0x43db8d call 0x45cdec gen_alien, 0x43dbdf call 0x43b65c setup_alien_draw, 0x43dc27 call 0x43d7bc destroy_alien_quiet, 0x43dc3e call 0x43a040 strmatch. mac/pc_names high Mac +0003de00 | tr_alien PC 31/49 Mac 32/50 | bytes PC/Mac 952/928 | calls 12/12 | PS1 high TR_ALIEN.CPP 2938-3054 | same DB name | strings ['SW_CHUTE', 'SW_H150', 'SW_SBONE', 'SW_SEAL'] | FP -15, 270, 40, 1000, 1.5, 400 | called by tmove_aliens | calls DISTANCESQ, strmatch, find_named_enemy, gen_alien, setup_alien_draw | same spacing to cmdtab_get_arena_control, trun_thrownpickup / crosswalk/names high shared 'SW_CHUTE', 'SW_SBONE', 'SW_H150', 'SW_SEAL' | calls mickDISTANCE, setup_alien_draw, destroy_alien_quiet, TurnToAngle, find_named_enemy, gen_alien et al. | called by tmove_aliens | shared immediates 0x4a, 0x820, 0x20002, 0xffffff00",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/tr_alien.c trun_pickup_ full extent 952",
+   "provenance": "promote / src/main/tr_alien.c",
    "aliases": [],
    "tu": "src/main/tr_alien.c",
    "previous": {
     "va": "0043daf4",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0043daf4 trun_pickup high | research/crosswalk/names.csv#0043daf4 trun_pickup high | reviewed same-object placement, src/main/tr_alien.c tmove_aliens_ at 0043c8d6",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x43db71 call 0x45ca88 find_named_enemy, 0x43db8d call 0x45cdec gen_alien, 0x43dbdf call 0x43b65c setup_alien_draw, 0x43dc27 call 0x43d7bc destroy_alien_quiet, 0x43dc3e call 0x43a040 strmatch. mac/pc_names high Mac +0003de00 | tr_alien PC 31/49 Mac 32/50 | bytes PC/Mac 952/928 | calls 12/12 | PS1 high TR_ALIEN.CPP 2938-3054 | same DB name | strings ['SW_CHUTE', 'SW_H150', 'SW_SBONE', 'SW_SEAL'] | FP -15, 270, 40, 1000, 1.5, 400 | called by tmove_aliens | calls DISTANCESQ, strmatch, find_named_enemy, gen_alien, setup_alien_draw | same spacing to cmdtab_get_arena_control, trun_thrownpickup / crosswalk/names high shared 'SW_CHUTE', 'SW_SBONE', 'SW_H150', 'SW_SEAL' | calls mickDISTANCE, setup_alien_draw, destroy_alien_quiet, TurnToAngle, find_named_enemy, gen_alien et al. | called by tmove_aliens | shared immediates 0x4a, 0x820, 0x20002, 0xffffff00",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/tr_alien.c",
@@ -52454,24 +52624,40 @@
      "va": "0043daf4",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/tr_alien.c tmove_aliens_ at 0043c8d6",
-     "provenance": "promote / src/main/tr_alien.c",
+     "evidence": "research/mac/pc_names.csv#0043daf4 trun_pickup high | research/crosswalk/names.csv#0043daf4 trun_pickup high | reviewed same-object placement, src/main/tr_alien.c tmove_aliens_ at 0043c8d6",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/tr_alien.c",
      "previous": {
       "va": "0043daf4",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM trun_pickup via research/crosswalk/ | shared 'SW_CHUTE', 'SW_SBONE', 'SW_H150', 'SW_SEAL' | calls mickDISTANCE, setup_alien_draw, destroy_alien_quiet, TurnToAngle, find_named_enemy, gen_alien et al. | called by tmove_aliens | shared immediates 0x4a, 0x820, 0x20002, 0xffffff00",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/tr_alien.c tmove_aliens_ at 0043c8d6",
+      "provenance": "promote / src/main/tr_alien.c",
+      "aliases": [],
+      "tu": "src/main/tr_alien.c",
+      "previous": {
+       "va": "0043daf4",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM trun_pickup via research/crosswalk/ | shared 'SW_CHUTE', 'SW_SBONE', 'SW_H150', 'SW_SEAL' | calls mickDISTANCE, setup_alien_draw, destroy_alien_quiet, TurnToAngle, find_named_enemy, gen_alien et al. | called by tmove_aliens | shared immediates 0x4a, 0x820, 0x20002, 0xffffff00",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "tmove_aliens_",
+       "site": 4442326,
+       "target": 4446964,
+       "same_object": true
+      }
      },
      "witness": {
       "public": "tmove_aliens_",
       "site": 4442326,
       "target": 4446964,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "tmove_aliens_",
@@ -52480,12 +52666,6 @@
      "same_object": true
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "tmove_aliens_",
-    "site": 4442326,
-    "target": 4446964,
-    "same_object": true
    },
    "name_class": "original"
   },
@@ -53704,8 +53884,8 @@
    "va": "0042e9a0",
    "status": "matched",
    "tu": "src/main/readcfg.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0042e9a0 write_config medium | src/main/readcfg.c write_config_ full extent 516",
+   "provenance": "promote / src/main/readcfg.c",
+   "evidence": "src/main/readcfg.c write_config_ full extent 516",
    "previous": {
     "aliases": [],
     "kind": "func",

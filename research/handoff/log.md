@@ -50,3 +50,15 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
 - **Check that the best draft is a valid program before you search from it.** The stored draft of set_palette_range_ read unset variables, and searches started from it. A plain version written from the code scored worse in bytes (374 against 206) and better in instructions.
 - **Inconsistent spelling in copied blocks is a sign of a false summit.** Force one form for all copies in the template and compare what is left.
 - Let a script take the list of open functions from the ledger, never from a saved list, and match by address, not by name.
+
+## 2026-12-17, audit of the open drafts (21 to 16 open in one day, four more exact in scratch)
+- **Let a worker derive the program from the original code before it sees the draft.** Method: docs/briefs/audit21.md. Three of 17 drafts were wrong programs, most others had tricks. Five functions became exact within hours after weeks of searching from the drafts.
+- **Compare the instruction shapes of open functions with all accepted ones** (research/inasm/d49/asmscan.py). Instructions that no accepted function has show inline assembly: the frame pointer used as a data pointer, counters at [esp], FNSTCW. No C search can succeed there. Run this before any search.
+- **Masked relocations hide a wrong global in a draft.** Check the names.
+- **Holes in the stack frame** tell the number and the size of variables that never reach memory (research/stackslots/homes.py).
+- **One variable with two roles** and **the scope of each single variable** belong into every template. Each solved one function that had been one step away for weeks.
+- **Split live ranges create extra names whose order follows the declarations** (research/round18/split_orders). A model of the stack order needs them.
+- **Sandboxed Codex workers on Windows cannot open multiprocessing pipes.** Give them a search server with a queue directory (research/round18/searchd.py).
+- **Second round with the same workers:** 4 of 13 more functions exact in 50 minutes. Continue the sessions, do not start new ones, and give all of them what closed the first functions.
+- **An exact function can make another function of the file vary from run to run** (Watcom reads stale heap memory, an added #include is enough). Compile every changed file 100 times before publication (tools/stable.py).
+- **A data placement check found variables without an owner** as soon as the last open function before them was closed. `extern` in the file that owns a variable hides this. The order of such variables also tests invented names.

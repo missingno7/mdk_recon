@@ -44,7 +44,7 @@ enum { DECIMAL, REAL, BOOLEAN, STRING, HEX };
 
 /* The PC label for the whole configuration names its first member. */
 #define config (*(ConfigStruct *)(void *)cddata)
-extern int renderer_options, texture_limit;
+extern int renderer_options, max_texture_size;
 
 char *config_path;
 char config_source;
@@ -170,12 +170,11 @@ void default_keys(void)
     config.key = defaults.key;
 }
 
-/* UNRESOLVED: code generation differs */
 void read_config(void)
 {
-    char buffer[256];
-    char *p, *name, *value;
     FILE *fp;
+    char line[256];
+    char *p, *name, *value;
     int i;
 
     config = defaults;
@@ -198,20 +197,27 @@ void read_config(void)
     if (!fp)
         return;
 
-    while ((p = fgets(buffer, sizeof(buffer), fp)) != NULL) {
+    while ((p = fgets(line, sizeof(line), fp)) != NULL) {
         while (isspace(*p))
             ++p;
         if (!isalpha(*p))
             continue;
+
         name = p;
-        while (*p && !isspace(*p) && *p != '=')
-            ++p;
+        if (*p) {
+            do {
+                if (!isspace(*p) && *p != '=')
+                    ++p;
+                else
+                    break;
+            } while (*p);
+        }
         if (!*p)
             continue;
-        /* The PC binary tests '-' here even though '=' ended the scan. */
-        if (*p == '-')
+        /* The PC parser checks '-' here even though the name scan stops at '='. */
+        if (*p == '-') {
             *p++ = 0;
-        else {
+        } else {
             *p++ = 0;
             while (isspace(*p))
                 ++p;
@@ -223,13 +229,22 @@ void read_config(void)
             ++p;
         if (!*p)
             continue;
+
         value = p;
-        while (*p && *p != ';' && *p != '\n')
-            ++p;
+        /* Both token scans have their own NUL guard. */
+        if (*p) {
+            do {
+                if (*p != ';' && *p != '\n')
+                    ++p;
+                else
+                    break;
+            } while (*p);
+        }
         *p = 0;
         p = value + strlen(value) - 1;
         while (p >= value && isspace(*p))
             *p-- = 0;
+
         for (i = 0; i < KEY_COUNT; ++i) {
             if (strmatchul(name, NAME)) {
                 switch (configuration_keys[i].type) {
@@ -241,7 +256,7 @@ void read_config(void)
                     strcpy(VALUE, value);
                     break;
                 case REAL:
-                    *(float *)VALUE = strtod(value, NULL);
+                    *(float *)VALUE = (float)strtod(value, NULL);
                     break;
                 case BOOLEAN:
                     *(int *)VALUE = toupper(*value) == 'T' ? 1 : 0;
@@ -254,10 +269,10 @@ void read_config(void)
         config.hduse = 6;
     renderer_options = config.d3doptions;
     switch ((renderer_options >> 30) & 3) {
-    case 0: texture_limit = 64; break;
-    case 1: texture_limit = 128; break;
-    case 2: texture_limit = 256; break;
-    case 3: texture_limit = 512; break;
+    case 0: max_texture_size = 64; break;
+    case 1: max_texture_size = 128; break;
+    case 2: max_texture_size = 256; break;
+    case 3: max_texture_size = 512; break;
     }
     fclose(fp);
 }

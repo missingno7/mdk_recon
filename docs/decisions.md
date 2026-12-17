@@ -887,3 +887,31 @@ every byte equal. Evidence, limits and the exact texts: research/inasm/d49/REPOR
 - Our earlier template gave both results the same scope, and every later tool worked from such versions. The entry "what the original's stack needs" above is right about what it measured, and its conclusion that no structure reaches the homes was too strong.
 - **Lesson: sample the scope of each variable on its own,** never of a pair that looks symmetric.
 - write_palette_ with the same idea (every local at function, branch or loop level, 281,700 versions): still the two homes of the blue spill and of `remap` exchanged. Its draft had float and short casts that did nothing; the plain version has 7 wrong bytes.
+## STREAM_DrawClippedTri_ and DAMP_HandleSliding_ STRICT, 1,232 accepted (2026-12-17)
+
+- **STREAM_DrawClippedTri_** (0043731c, 5,972 B, the largest open function; the stored draft did not even compile). The worker read all eleven clip steps from the original code and wrote them in the style of draw_tri.c. Every instruction was right once each side pass
+  had its own edge counter. The rest was the declaration order. The old model failed here because the compiler splits the live ranges of reused pointers into 25 extra names whose order follows the declarations;
+  with these in the model (research/round18/split_orders) 11 orders were exact. Uses the names of the renderer, d3d_submit_colored_triangle and d3d_submit_colored_fan.
+- **DAMP_HandleSliding_** (00468db8, 1,796 B). The stored draft was a wrong program (order of two tests and of two stores). The plain version stood one byte away: a frame 8 bytes too large. Three steps:
+  1. homes.py lists every name with its home: one unused `double` too many, so `pushspeed` is a float.
+  2. Then two homes wrong, and 600,000 versions did not change that: one 4-byte name too few before `sinta`.
+  3. The turn of the frame and the blended heading are one variable (`angle`). Exact after 15 seconds.
+- **Lessons.** (a) Holes in the original's frame tell the number and size of the variables that never reach memory. (b) One variable with two roles is a structure of its own; no order or scope replaces it. Put "are these two one variable?" into every template.
+- **Codex workers cannot create process pools in their sandbox**, so forms.py ran serially there and tried about 50 times fewer versions than it should. `build/p4/searchd.py` (copy in research/round18) runs their jobs from a queue directory.
+## Round 2 of the audit: damp_debug_keys_, trun_pickup_, read_config_, damage_area_ STRICT, 1,236 accepted (2026-12-17)
+
+Ten Astra workers continued their sessions with docs/briefs/audit21_round2.md and a search server. Four functions became exact. Reports: research/round18/audit_VA.md.
+- **damp_debug_keys_** (00467a70, 1,292 B): the two animation assignments stand first; the globals are the confirmed ones (damp_anim, damp_snipergo, damp_enemies, view_active). The stored draft was a wrong program (13 invented externs).
+- **trun_pickup_** (0043daf4, 952 B): the PS1 block with `angle, dx, dy`, where dx and dy hold first the direction and then the distance. The tests for a missing and for a paused animation are two separate branches.
+  Ten forms without goto (or, and-not, empty branch, do/while(0), repeated body) score 371 and worse, so the two labels stay.
+- **read_config_** (0042e654, 824 B): both token scans are a guarded `do { if (..) ++p; else break; } while (*p)`. The second NUL test is in the original code. Four plain `while` and `for` forms leave 11 bytes.
+- **damage_area_** (00463a94, 1,816 B): the triangle loop is a guarded do/while whose `continue` runs the step. Eight `for` forms score 1,336 and worse. Shifts by the group number have no mask, as in the original. The stored draft was a wrong program.
+- **Open**: parse_command_line_ 2 bytes, write_palette_ 7, STREAM_init_ 6, traversal_load_ 11, calc_camera_ 4 homes (score 39), DAMP_ControlSnowBoard_ homes (167), set_palette_range_ (312), check_connect_ (862).
+
+**Compiled code that varies from run to run.** The final replay of STREAM_DrawClippedTri_ failed by chance: STREAM_Draw_, which nobody had edited, came out 20 bytes longer in 5% of the compiles. The cause is the new
+`#include "d3d_execute.h"`: it moves the heap of the compiler (D42). Without it 320 of 320 runs agree. The same happened to DAMP_CheckHang_ when tr_damp.c got `state.h` after `tr_damp.h`; with `state.h` first 220 of 220 runs agree.
+`tools/stable.py TU` compiles a file 120 times and names the functions that vary. Run it on every changed file before publication.
+
+**savegame.c owns its variables.** With read_config_ exact, the D39 order check found 24 unexplained bytes between the data of readcfg.c and soundset.c. They are six variables of savegame.c (0057f350 to 0057f365) that our source only declared `extern`.
+Defined there, the object has the 16-byte alignment that the address needs, with no extra measure. Their order follows the compiler's rule (size rank, group of 25 declarations, hash of the name; research/datalayout). Our own labels saveLength, saveSum and
+saveUsed contradict the original order and were no evidence, so the source now calls them saveSize, checksum and saveFill. The catalog keeps the old labels, because symbols.py refuses to rename confirmed entries.

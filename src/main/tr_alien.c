@@ -1504,24 +1504,20 @@ void trun_WMIB(alien_data *a);
 int HideBonesTooth(alien_data *a, int tooth, Point3D *center);
 
 #define PICKUP(a) ((a)->pickup)
-/* UNRESOLVED: same-size */
 void trun_pickup(alien_data *a)
 {
-    int model;
-    float dy, angle, dx;
-
     if ((a->flags & 0x20002) == 2) {
         if (a->status & 2) {
-            a->pos.z += 1.5;
             a->flags |= 0x20000;
+            a->pos.z += 1.5;
             a->flooroff = 1.5;
         } else if (a->vel.z < -15.0) {
             a->vel.z = -15;
             if (!PICKUP(a).chute) {
-                model = find_named_enemy("SW_CHUTE");
-                if (model > 0) {
+                int en = find_named_enemy("SW_CHUTE");
+                if (en > 0) {
                     PICKUP(a).chute = gen_alien(a->arena, a->pos.x, a->pos.y, a->pos.z,
-                                                1, model, NULL, 0);
+                                                1, en, NULL, 0);
                     if (PICKUP(a).chute) {
                         PICKUP(a).chute->flags = 0x820;
                         PICKUP(a).chute->gluePart = 0;
@@ -1535,30 +1531,43 @@ void trun_pickup(alien_data *a)
         }
         return;
     }
-    if (PICKUP(a).chute && PICKUP(a).chute->scale > .2) {
+
+    if (PICKUP(a).chute && PICKUP(a).chute->scale > 0.2) {
         PICKUP(a).chute->scale -= g_frame_dt;
-        if (PICKUP(a).chute->scale <= .2) {
+        if (PICKUP(a).chute->scale <= 0.2) {
             destroy_alien_quiet(PICKUP(a).chute);
             PICKUP(a).chute = NULL;
         }
     }
+
     if (strmatch(a->model->ename, "SW_H150")) {
         a->flooroff = 0;
         if (PICKUP(a).chute)
             return;
-        if (!(a->anim && a->animpause != -256)) {
-            int limit = 72 * g_frame_ticks;
+
+        if (!a->anim)
+            goto try_idle;
+        if (a->animpause != -256)
+            goto active;
+
+try_idle:
+        {
+            int limit = g_frame_ticks * 72;
             if (rand() < limit) {
                 a->framespd = 30;
                 a->animpause = -1;
-                a->frameno = 0;
-                a->iframeno = -1;
                 a->anim = healthIdle;
+                a->frameno = 0;
                 a->flags &= ~8;
+                a->iframeno = -1;
                 return;
             }
         }
+
+active:
         if (a->anim == healthRun) {
+            float angle, dx, dy;
+
             sincosd(a->vpn, &dy, &dx);
             a->push.x += dx * 40.0;
             a->push.y += dy * 40.0;
@@ -1571,21 +1580,22 @@ void trun_pickup(alien_data *a)
             a->flags |= 2;
             if (dx * dx + dy * dy > 1000.0) {
                 a->flags &= ~8;
+                a->anim = healthIdle;
                 a->frameno = 0;
                 a->iframeno = -1;
-                a->anim = healthIdle;
             }
         } else if (DISTANCESQ(&damp_loc.pos, &a->pos) < 400.0) {
             a->framespd = 30;
             a->animpause = -1;
             a->frameno = 0;
+            a->iframeno = -1;
             a->flags |= 8;
             a->anim = healthRun;
-            a->iframeno = -1;
-            SOUND_SpotEffectOne(healthSound, 0);
+            SOUND_SpotEffectOne(traverse_sounds.runner_sample, 0);
         }
-    } else if (!strmatch(a->model->ename, "SW_SEAL") && !strmatch(a->model->ename, "SW_SBONE"))
+    } else if (!strmatch(a->model->ename, "SW_SEAL") && !strmatch(a->model->ename, "SW_SBONE")) {
         a->vpn += g_frame_dt * 180.0;
+    }
 }
 
 

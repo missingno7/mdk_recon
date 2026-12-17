@@ -1,5 +1,6 @@
 /* Inferred path main/tr_damp.c from the PC function group. */
 
+#include "state.h"
 #include "tr_damp.h"
 #include "palette.h"
 #include "video.h"
@@ -1061,78 +1062,93 @@ void DAMP_HandleSniperLockManual(void)
     if (VIEW.width >= 1.0)
         VIEW.width = 1;
 }
-/* UNRESOLVED: shape */
+extern int hotkeys_enabled, force_edge_color;
+extern int damp_anim, damp_snipergo, damp_enemies, view_active;
+
 void damp_debug_keys(void)
 {
-    char message[108];
-
-    if (view_codes && keys[47]) {
+    if (GAME_STATE.view_codes && keys[47]) {
         eventPosition.z -= DT;
         if (eventPosition.z < 20.0) eventPosition.z = 20;
     }
-    if (view_codes && keys[48]) {
+    if (GAME_STATE.view_codes && keys[48]) {
         eventPosition.z += DT;
         if (eventPosition.z > 200.0) eventPosition.z = 200;
     }
-    if (allow_flight && detail_codes && keys[14]) {
-        DAMP_AIR.gravity = DAMP_AIR.collision = !DAMP_AIR.gravity;
-        if (!DAMP_AIR.gravity && !DAMP_VIEW.sniper_ready) {
-            DAMP_ANIM.last = DAMP_ANIM.priority = next_damp_animpri = 0;
+    if (hotkeys_enabled && GAME_STATE.detail_codes && keys[14]) {
+        DAMP_AIR.gravity = !DAMP_AIR.gravity;
+        DAMP_AIR.collision = DAMP_AIR.gravity;
+        if (!DAMP_AIR.gravity && !damp_snipergo) {
+            damp_anim = 100;
+            next_damp_anim = 100;
+            DAMP_ANIM.last = 0;
+            DAMP_ANIM.priority = 0;
+            next_damp_animpri = 0;
             DAMP_AIR.zvel = 0;
-            DAMP_AIR.hang = DAMP_AIR.chute = 0;
-            DAMP_AIR.falling = DAMP_AIR.jumping = 0;
-            DAMP_CAMERA.anim = next_damp_anim = 100;
+            DAMP_AIR.hang = 0;
+            DAMP_AIR.chute = 0;
+            DAMP_AIR.falling = 0;
+            DAMP_AIR.jumping = 0;
         }
     }
-    if (cheat_mode && keys[24])
-        DAMP_AIR.enemies = !DAMP_AIR.enemies;
-    if (cheat_mode && keys[16] && ++sky_mode > 1)
-        sky_mode = -1;
-    if (allow_flight && detail_codes && keys[19]) {
+    if (GAME_STATE.cheat_mode && keys[24])
+        damp_enemies = !damp_enemies;
+    if (GAME_STATE.cheat_mode && keys[16]) {
+        if (++sky_mode > 1) sky_mode = -1;
+    }
+    if (hotkeys_enabled && GAME_STATE.detail_codes && keys[19]) {
         damp_loc.pos.z += SECONDS * 66.66667;
         DAMP_AIR.zvel = 0;
-    } else if (allow_flight && detail_codes && keys[22]) {
+    } else if (hotkeys_enabled && GAME_STATE.detail_codes && keys[22]) {
         damp_loc.pos.z -= SECONDS * 66.66667;
         DAMP_AIR.zvel = 0;
     }
-    if (view_codes && keys[29])
-        VIEW.width *= 1.05;
-    else if (view_codes && keys[30])
-        VIEW.width *= 0.95238095238095233;
-    if (view_codes && keys[27]) {
+    if (GAME_STATE.view_codes && keys[29]) {
+        float width = VIEW.width;
+        VIEW.width = width * 1.05;
+    } else if (GAME_STATE.view_codes && keys[30]) {
+        float width = VIEW.width;
+        VIEW.width = width * 0.95238095238095233;
+    }
+    if (GAME_STATE.view_codes && keys[27]) {
         damp_loc.player_arena->normalzang -= DT * 4.0 * .2;
         if (damp_loc.player_arena->normalzang < -30) damp_loc.player_arena->normalzang = -30;
         VIEW.vpn_zang = damp_loc.player_arena->normalzang;
-    } else if (view_codes && keys[28]) {
+    } else if (GAME_STATE.view_codes && keys[28]) {
         damp_loc.player_arena->normalzang += DT * 4.0 * .2;
-        if (damp_loc.player_arena->normalzang > 30.f) damp_loc.player_arena->normalzang = 30;
+        if (damp_loc.player_arena->normalzang > 30) damp_loc.player_arena->normalzang = 30;
         VIEW.vpn_zang = damp_loc.player_arena->normalzang;
     }
-    if (view_codes && keys[26]) {
+    if (GAME_STATE.view_codes && keys[26]) {
         VIEW.zoff -= DT * .1111111;
         if (VIEW.zoff < -25) VIEW.zoff = -25;
-    } else if (view_codes && keys[25]) {
+    } else if (GAME_STATE.view_codes && keys[25]) {
         VIEW.zoff += DT * .1111111;
-        if (VIEW.zoff > 25.f) VIEW.zoff = 25;
+        if (VIEW.zoff > 25) VIEW.zoff = 25;
     }
-    if (view_codes && keys[45])
+    if (GAME_STATE.view_codes && keys[45])
         damp_loc.active--;
-    else if (view_codes && keys[46])
+    else if (GAME_STATE.view_codes && keys[46])
         damp_loc.active++;
-    if (keys[41])
-        forcepcorrect = !forcepcorrect;
-    if (cheat_mode && keys[38]) {
-        DAMP_SIGHT.active = !DAMP_SIGHT.active;
-        view_reset = !view_reset;
-    }
-    if (cheat_mode && keys[39])
-        quit_game = 1;
-    if (cheat_mode && keys[37])
-        debug_display = !debug_display;
-    if (cheat_mode && keys[32]) {
-        sprintf(message, "Stats arena %s", damp_loc.player_arena->name);
-        debug_error(message);
-        MemBlockStats();
+
+    {
+        char text[100];
+
+        if (keys[41])
+            forcepcorrect = !forcepcorrect;
+        if (GAME_STATE.cheat_mode && keys[38]) {
+            view_active = !view_active;
+            view_reset = !view_reset;
+        }
+        if (GAME_STATE.cheat_mode && keys[39])
+            quit_game = 1;
+        if (GAME_STATE.cheat_mode && keys[37])
+            force_edge_color = !force_edge_color;
+        if (GAME_STATE.cheat_mode && keys[32]) {
+            sprintf(text, "Stats arena %s", damp_loc.player_arena->name);
+            debug_error(text);
+            MemBlockStats();
+        }
     }
 }
 
@@ -1487,12 +1503,9 @@ void update_slide_speed(float slope, float side_slope)
         }
     }
 }
-/* UNRESOLVED: shape */
 void DAMP_HandleSliding(void)
 {
-    float s, c, speed, change, proposed, step;
-    float dx, dy, x, y, angle, actual, blended, length, nx, ny;
-    Point3D normal;
+    float angle, sinta, speed, costa;
 
     if (!DAMP_SLIDE.active) {
         if (slide_sample) SOUND_StopOne(slide_sample);
@@ -1500,16 +1513,21 @@ void DAMP_HandleSliding(void)
         slide_sample = brake_sample = NULL;
         return;
     }
+
     if (!slide_sample) slide_sample = SOUND_Lookup("BUTSLIDE");
     if (!brake_sample) brake_sample = SOUND_Lookup("BUTBRAKE");
-    if ((DAMP_SLIDE.active < 0 && (DAMP_SLIDE.active += TICKS) >= 0) || DAMP_AIR.falling > 20.f) {
-        DAMP_SLIDE.active = DAMP_ANIM.priority = 0;
+    if ((DAMP_SLIDE.active < 0 && (DAMP_SLIDE.active += TICKS) >= 0) ||
+        DAMP_AIR.falling > 20.f) {
+        DAMP_ANIM.priority = DAMP_SLIDE.active = 0;
         DAMP_SLIDE.vx = DAMP_SLIDE.vy = 0;
         next_damp_anim = 700;
         next_damp_animpri = 7;
         return;
     }
-    if (STAND_PLANE) {
+
+    if (!STAND_PLANE)
+        DAMP_AIR.falling += TICKS;
+    else {
         DAMP_SLIDE.normal.x = STAND_PLANE->A * .2 + DAMP_SLIDE.normal.x * .8;
         DAMP_SLIDE.normal.y = STAND_PLANE->B * .2 + DAMP_SLIDE.normal.y * .8;
         DAMP_SLIDE.normal.z = STAND_PLANE->C * .5 + DAMP_SLIDE.normal.z * .5;
@@ -1517,53 +1535,58 @@ void DAMP_HandleSliding(void)
         slide_slope_y = DAMP_SLIDE.normal.y * 10;
         DAMP_AIR.falling = 0;
         if (!slide_slope_x && !slide_slope_y && !DAMP_SLIDE.vx && !DAMP_SLIDE.vy) {
-            DAMP_SLIDE.active = DAMP_ANIM.priority = 0;
-            next_damp_anim = DAMP_ANIM.last = 901;
+            DAMP_ANIM.priority = DAMP_SLIDE.active = 0;
+            next_damp_anim = 901;
             next_damp_animpri = 9;
+            DAMP_ANIM.last = 901;
             DAMP_ANIM.frame = COUNT(bang);
             return;
         }
-    } else
-        DAMP_AIR.falling += TICKS;
+    }
 
     update_slide_speed(slide_slope_x, slide_slope_y);
     slide_heading = atand2pos(DAMP_SLIDE.vy, DAMP_SLIDE.vx);
     if (fabs(DAMP_SLIDE.vx) + fabs(DAMP_SLIDE.vy) > .5)
         DAMP_MOVE.vpn = slide_heading;
     if (control.slide_rot_speed) {
-        slide_heading += control.slide_rot_speed * SECONDS;
-        DAMP_MOVE.vpn += control.slide_rot_speed * SECONDS;
+        angle = control.slide_rot_speed * SECONDS;
+        slide_heading += angle;
+        DAMP_MOVE.vpn += angle;
     }
-    sincosd(slide_heading, &s, &c);
+    sincosd(slide_heading, &sinta, &costa);
     speed = SLIDE_SPEED();
     if (speed > DAMP_SLIDE.limit) speed = DAMP_SLIDE.limit;
-    change = control.slide_go_speed * SECONDS;
-    proposed = speed + change;
-    next_damp_anim = 808;
-    if (control.slide_go_speed > 0) {
-        if (speed >= 15) speed = proposed;
-        DAMP_SLIDE.limit += SECONDS * 10;
-        if (DAMP_SLIDE.limit > 80.f) DAMP_SLIDE.limit = 80;
-        next_damp_anim = 809;
-    } else if (control.slide_go_speed < 0) {
-        if (speed > 15) {
-            speed = proposed;
-            if (speed < 15) speed = 15;
-        }
-        DAMP_SLIDE.limit -= SECONDS * 25;
-        if (DAMP_SLIDE.limit < 15.f) DAMP_SLIDE.limit = 15;
-        next_damp_anim = 810;
-    } else {
-        step = SECONDS * 20;
-        if (DAMP_SLIDE.limit > 50.f) {
-            DAMP_SLIDE.limit -= step;
-            if (DAMP_SLIDE.limit < 50.f) DAMP_SLIDE.limit = 50;
-        } else if (DAMP_SLIDE.limit < 50.f) {
-            DAMP_SLIDE.limit += step;
-            if (DAMP_SLIDE.limit > 50.f) DAMP_SLIDE.limit = 50;
+
+    {
+        float step = control.slide_go_speed * SECONDS;
+        next_damp_anim = 808;
+        if (control.slide_go_speed > 0) {
+            if (speed >= 15) {
+                speed += step;
+            }
+            DAMP_SLIDE.limit += SECONDS * 10;
+            if (DAMP_SLIDE.limit > 80.f) DAMP_SLIDE.limit = 80;
+            next_damp_anim = 809;
+        } else if (control.slide_go_speed < 0) {
+            if (speed > 15) {
+                speed += step;
+                if (speed < 15.f) speed = 15;
+            }
+            DAMP_SLIDE.limit -= SECONDS * 25;
+            if (DAMP_SLIDE.limit < 15.f) DAMP_SLIDE.limit = 15;
+            next_damp_anim = 810;
+        } else {
+            if (DAMP_SLIDE.limit > 50.f) {
+                DAMP_SLIDE.limit -= SECONDS * 20;
+                if (DAMP_SLIDE.limit < 50.f) DAMP_SLIDE.limit = 50;
+            } else if (DAMP_SLIDE.limit < 50.f) {
+                DAMP_SLIDE.limit += SECONDS * 20;
+                if (DAMP_SLIDE.limit > 50.f) DAMP_SLIDE.limit = 50;
+            }
         }
     }
-    if (DAMP_CAMERA.anim == 807) next_damp_anim = DAMP_CAMERA.anim;
+
+    if (DAMP_CAMERA.anim == 807) next_damp_anim = 807;
     next_damp_animpri = next_damp_anim / 100;
     DAMP_ANIM.priority = 0;
     if (next_damp_anim == 809) {
@@ -1577,40 +1600,51 @@ void DAMP_HandleSliding(void)
         SOUND_SpotEffectOneFreq(slide_sample, 0, 11025);
     }
     if (speed > DAMP_SLIDE.limit) speed = DAMP_SLIDE.limit;
-    DAMP_SLIDE.vx = speed * c;
-    DAMP_SLIDE.vy = speed * s;
-    dx = DAMP_SLIDE.vx * SECONDS;
-    dy = DAMP_SLIDE.vy * SECONDS;
-    x = damp_loc.pos.x;
-    y = damp_loc.pos.y;
-    push_damp(dx, dy, 0, .75f, NULL, NULL);
-    x = damp_loc.pos.x - x;
-    y = damp_loc.pos.y - y;
-    DAMP_AIR.zvel -= SECONDS * 128.0;
-    if ((dx > .5 && dx * .5f > x) || (dx < -.5 && dx * .5f < x) ||
-        (dy > .5 && dy * .5f > y) || (dy < -.5 && dy * .5f < y)) {
-        angle = atand2pos(y, x);
-        actual = sqrt(x*x + y*y) / SECONDS;
-        angle = slide_heading * .5 + angle * .5;
-        blended = speed * .5 + actual * .5;
-        sincosd(angle, &s, &c);
-        DAMP_SLIDE.vx = c * blended;
-        DAMP_SLIDE.vy = s * blended;
-    }
-    nx = ny = 0;
-    length = SLIDE_SPEED();
-    if (length > .01) {
-        float inv = 1.f / length;
-        nx = DAMP_SLIDE.vx * inv;
-        ny = DAMP_SLIDE.vy * inv;
-    }
-    normal.x = DAMP_SLIDE.normal.x;
-    normal.y = DAMP_SLIDE.normal.y;
+    DAMP_SLIDE.vx = costa * speed;
+    DAMP_SLIDE.vy = sinta * speed;
+
     {
-        double target = 90 - atand2pos(DAMP_SLIDE.normal.z, normal.x*ny - normal.y*nx);
-        VIEW.vup_ang = VIEW.vup_ang * .9 + target * .1;
+        float ypush, xpush, newspeed;
+        xpush = DAMP_SLIDE.vx * SECONDS;
+        ypush = DAMP_SLIDE.vy * SECONDS;
+        {
+            float movedx = damp_loc.pos.x;
+            float movedy = damp_loc.pos.y;
+            push_damp(xpush, ypush, 0, .75f, NULL, NULL);
+            movedx = damp_loc.pos.x - movedx;
+            movedy = damp_loc.pos.y - movedy;
+            DAMP_AIR.zvel -= SECONDS * 128.0;
+            if ((xpush > .5 && movedx < xpush * .5f) ||
+                (xpush < -.5 && movedx > xpush * .5f) ||
+                (ypush > .5 && movedy < ypush * .5f) ||
+                (ypush < -.5 && movedy > ypush * .5f)) {
+                float pushspeed, pushvpn;
+                pushvpn = atand2pos(movedy, movedx);
+                pushspeed = sqrt(movedx * movedx + movedy * movedy) / SECONDS;
+                angle = slide_heading * .5 + pushvpn * .5;
+                newspeed = speed * .5 + pushspeed * .5;
+                sincosd(angle, &sinta, &costa);
+                DAMP_SLIDE.vx = costa * newspeed;
+                DAMP_SLIDE.vy = sinta * newspeed;
+            }
+        }
     }
-    roll_set = 1;
+
+    {
+        float cross, movex, facex, movey, facey, tilt, len;
+        movex = movey = 0;
+        len = SLIDE_SPEED();
+        if (len > .01) {
+            movex = DAMP_SLIDE.vx * (1.f / len);
+            movey = DAMP_SLIDE.vy * (1.f / len);
+        }
+        facex = DAMP_SLIDE.normal.x;
+        facey = DAMP_SLIDE.normal.y;
+        cross = facex * movey - facey * movex;
+        tilt = 90 - atand2pos(DAMP_SLIDE.normal.z, cross);
+        VIEW.vup_ang = VIEW.vup_ang * .9 + tilt * .1;
+        roll_set = 1;
+    }
 }
 
 void DAMP_HandleJumping(Point3D *delta)

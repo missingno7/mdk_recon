@@ -1,0 +1,198 @@
+{
+<<
+    float sinta;
+    float speed;
+    float costa;
+    [[tn=~~~~float dvpn;~~float step;~~float newvpn;~~]]
+    [[st=~~float step;~~~~]]
+    [[xp=~~float xpush;
+    float ypush;]]
+>>
+
+    if (!DAMP_SLIDE.active) {
+        if (slide_sample) SOUND_StopOne(slide_sample);
+        if (brake_sample) SOUND_StopOne(brake_sample);
+        slide_sample = brake_sample = NULL;
+        return;
+    }
+
+    if (!slide_sample) slide_sample = SOUND_Lookup("BUTSLIDE");
+    if (!brake_sample) brake_sample = SOUND_Lookup("BUTBRAKE");
+    if ((DAMP_SLIDE.active < 0 && (DAMP_SLIDE.active += TICKS) >= 0) ||
+        DAMP_AIR.falling > 20.f) {
+        DAMP_ANIM.priority = DAMP_SLIDE.active = 0;
+        DAMP_SLIDE.vx = DAMP_SLIDE.vy = 0;
+        next_damp_anim = 700;
+        next_damp_animpri = 7;
+        return;
+    }
+
+    if (!STAND_PLANE)
+        DAMP_AIR.falling += TICKS;
+    else {
+        DAMP_SLIDE.normal.x = STAND_PLANE->A * .2 + DAMP_SLIDE.normal.x * .8;
+        DAMP_SLIDE.normal.y = STAND_PLANE->B * .2 + DAMP_SLIDE.normal.y * .8;
+        DAMP_SLIDE.normal.z = STAND_PLANE->C * .5 + DAMP_SLIDE.normal.z * .5;
+        slide_slope_x = DAMP_SLIDE.normal.x * 10;
+        slide_slope_y = DAMP_SLIDE.normal.y * 10;
+        DAMP_AIR.falling = 0;
+        if (!slide_slope_x && !slide_slope_y && !DAMP_SLIDE.vx && !DAMP_SLIDE.vy) {
+            DAMP_ANIM.priority = DAMP_SLIDE.active = 0;
+            next_damp_anim = 901;
+            next_damp_animpri = 9;
+            DAMP_ANIM.last = 901;
+            DAMP_ANIM.frame = COUNT(bang);
+            return;
+        }
+    }
+
+    update_slide_speed(slide_slope_x, slide_slope_y);
+    slide_heading = atand2pos(DAMP_SLIDE.vy, DAMP_SLIDE.vx);
+    if (fabs(DAMP_SLIDE.vx) + fabs(DAMP_SLIDE.vy) > .5)
+    DAMP_MOVE.vpn = slide_heading;
+    if (control.slide_rot_speed) {
+[[tn?        slide_heading += control.slide_rot_speed * SECONDS;
+        DAMP_MOVE.vpn += control.slide_rot_speed * SECONDS;
+~~        float dvpn = control.slide_rot_speed * SECONDS;
+        slide_heading += dvpn;
+        DAMP_MOVE.vpn += dvpn;
+~~        dvpn = control.slide_rot_speed * SECONDS;
+        slide_heading += dvpn;
+        DAMP_MOVE.vpn += dvpn;
+~~        step = control.slide_rot_speed * SECONDS;
+        slide_heading += step;
+        DAMP_MOVE.vpn += step;
+~~        newvpn = control.slide_rot_speed * SECONDS;
+        slide_heading += newvpn;
+        DAMP_MOVE.vpn += newvpn;
+~~        speed = control.slide_rot_speed * SECONDS;
+        slide_heading += speed;
+        DAMP_MOVE.vpn += speed;
+]]    }
+    sincosd(slide_heading, &sinta, &costa);
+    speed = SLIDE_SPEED();
+    if (speed > DAMP_SLIDE.limit) speed = DAMP_SLIDE.limit;
+
+    {
+[[tn?[[st?        float step = control.slide_go_speed * SECONDS;
+~~        step = control.slide_go_speed * SECONDS;
+~~~~]]~~[[st?        float step = control.slide_go_speed * SECONDS;
+~~        step = control.slide_go_speed * SECONDS;
+~~~~]]~~[[st?        float step = control.slide_go_speed * SECONDS;
+~~        step = control.slide_go_speed * SECONDS;
+~~~~        dvpn = control.slide_go_speed * SECONDS;
+]]~~        step = control.slide_go_speed * SECONDS;
+~~[[st?        float step = control.slide_go_speed * SECONDS;
+~~        step = control.slide_go_speed * SECONDS;
+~~~~]]~~[[st?        float step = control.slide_go_speed * SECONDS;
+~~        step = control.slide_go_speed * SECONDS;
+~~~~]]]]        next_damp_anim = 808;
+        if (control.slide_go_speed > 0) {
+            if (speed >= 15) {
+                speed += [[st?step~~step~~control.slide_go_speed * SECONDS~~[[tn?control.slide_go_speed * SECONDS~~control.slide_go_speed * SECONDS~~dvpn~~step~~control.slide_go_speed * SECONDS~~control.slide_go_speed * SECONDS]]]];
+            }
+            DAMP_SLIDE.limit += SECONDS * 10;
+            if (DAMP_SLIDE.limit > 80.f) DAMP_SLIDE.limit = 80;
+            next_damp_anim = 809;
+        } else if (control.slide_go_speed < 0) {
+            if (speed > 15) {
+                speed += [[st?step~~step~~control.slide_go_speed * SECONDS~~[[tn?control.slide_go_speed * SECONDS~~control.slide_go_speed * SECONDS~~dvpn~~step~~control.slide_go_speed * SECONDS~~control.slide_go_speed * SECONDS]]]];
+                if (speed < 15.f) speed = 15;
+            }
+            DAMP_SLIDE.limit -= SECONDS * 25;
+            if (DAMP_SLIDE.limit < 15.f) DAMP_SLIDE.limit = 15;
+            next_damp_anim = 810;
+        } else {
+            if (DAMP_SLIDE.limit > 50.f) {
+                DAMP_SLIDE.limit -= SECONDS * 20;
+                if (DAMP_SLIDE.limit < 50.f) DAMP_SLIDE.limit = 50;
+            } else if (DAMP_SLIDE.limit < 50.f) {
+                DAMP_SLIDE.limit += SECONDS * 20;
+                if (DAMP_SLIDE.limit > 50.f) DAMP_SLIDE.limit = 50;
+            }
+        }
+    }
+
+    if (DAMP_CAMERA.anim == 807) next_damp_anim = 807;
+    next_damp_animpri = next_damp_anim / 100;
+    DAMP_ANIM.priority = 0;
+    if (next_damp_anim == 809) {
+        SOUND_StopOne(brake_sample);
+        SOUND_SpotEffectOneFreq(slide_sample, 0, 15000);
+    } else if (next_damp_anim == 810) {
+        SOUND_StopOne(slide_sample);
+        SOUND_SpotEffectOne(brake_sample, 0);
+    } else {
+        SOUND_StopOne(brake_sample);
+        SOUND_SpotEffectOneFreq(slide_sample, 0, 11025);
+    }
+    if (speed > DAMP_SLIDE.limit) speed = DAMP_SLIDE.limit;
+    DAMP_SLIDE.vx = costa * speed;
+    DAMP_SLIDE.vy = sinta * speed;
+
+    {
+<<
+        [[xp?float xpush;
+        float ypush;~~]]
+        [[mv=~~float movedx;
+        float movedy;]]
+        [[nv=~~[[tn?float newvpn;~~float newvpn;~~float newvpn;~~float newvpn;~~~~float newvpn;]]]]
+        [[pv=~~float pushvpn;]]
+        [[ps=~~float pushspeed;]]
+        [[ns=~~float newspeed;]]
+>>
+        xpush = DAMP_SLIDE.vx * SECONDS;
+        ypush = DAMP_SLIDE.vy * SECONDS;
+        {
+            [[mv?float movedx = damp_loc.pos.x;
+            float movedy = damp_loc.pos.y;~~movedx = damp_loc.pos.x;
+            movedy = damp_loc.pos.y;]]
+            push_damp(xpush, ypush, 0, .75f, NULL, NULL);
+            movedx = damp_loc.pos.x - movedx;
+            movedy = damp_loc.pos.y - movedy;
+            DAMP_AIR.zvel -= SECONDS * 128.0;
+            if ((xpush > .5 && movedx < xpush * .5f) ||
+                (xpush < -.5 && movedx > xpush * .5f) ||
+                (ypush > .5 && movedy < ypush * .5f) ||
+                (ypush < -.5 && movedy > ypush * .5f)) {
+<<
+                [[nv?[[tn?float newvpn;~~float newvpn;~~float newvpn;~~float newvpn;~~~~float newvpn;]]~~]]
+                [[pv?float pushvpn;~~]]
+                [[ps?float pushspeed;~~]]
+                [[ns?float newspeed;~~]]
+>>
+                pushvpn = atand2pos(movedy, movedx);
+                pushspeed = sqrt(movedx * movedx + movedy * movedy) / SECONDS;
+                newvpn = slide_heading * .5 + pushvpn * .5;
+                newspeed = speed * .5 + pushspeed * .5;
+                sincosd(newvpn, &sinta, &costa);
+                DAMP_SLIDE.vx = costa * newspeed;
+                DAMP_SLIDE.vy = sinta * newspeed;
+            }
+        }
+    }
+
+    {
+<<
+        float movex;
+        float facex;
+        float facey;
+        float len;
+        float movey;
+        [[cr=float cross;~~]]
+        [[ti=float tilt;~~]]
+>>
+        movex = movey = 0;
+        len = SLIDE_SPEED();
+        if (len > .01) {
+            movex = DAMP_SLIDE.vx * (1.f / len);
+            movey = DAMP_SLIDE.vy * (1.f / len);
+        }
+        facex = DAMP_SLIDE.normal.x;
+        facey = DAMP_SLIDE.normal.y;
+[[cr?        cross = facex * movey - facey * movex;
+~~]][[ti?        tilt = 90 - atand2pos(DAMP_SLIDE.normal.z, [[cr?cross~~facex * movey - facey * movex]]);
+~~]]        VIEW.vup_ang = VIEW.vup_ang * .9 + [[ti?tilt~~(90 - atand2pos(DAMP_SLIDE.normal.z, [[cr?cross~~facex * movey - facey * movex]]))]] * .1;
+        roll_set = 1;
+    }
+}
