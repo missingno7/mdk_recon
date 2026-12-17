@@ -1899,8 +1899,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "fb89f5481dd0fc4367d4be6deb2e7482d1fe10f3db1072ed2e91f02280f8d6ca",
-   "preprocessed_sha256": "ecd0657677e82de908931ed2fb46a93bc21af67a056a9c0673060c07e6808aad",
+   "source_sha256": "5870259bb38b20a89530e4b0368862be97338531d2f15859ae0c46b87313950d",
+   "preprocessed_sha256": "c2514d49402afe9b3bd66fb549185ff1c0305e1262c1b4a192300236d706a316",
    "functions": {
     "relativeOffset_": {
      "va": "0042ebb0",
@@ -1989,6 +1989,11 @@
      "size": 740,
      "local": false
     },
+    "SAVE_ReadTravData_": {
+     "va": "0042fb18",
+     "size": 1704,
+     "local": false
+    },
     "SAVE_ReadGameData_": {
      "va": "004301c0",
      "size": 176,
@@ -2060,9 +2065,7 @@
      "local": false
     }
    },
-   "peers": {
-    "SAVE_ReadTravData_": "0042fb18"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "CONST": {
@@ -2076,6 +2079,10 @@
       "0042edb0",
       "0042ef1d",
       "0042ef45",
+      "0042fbe2",
+      "00430171",
+      "00430195",
+      "004301ab",
       "004302e0",
       "0043036b",
       "004303ec",
@@ -2089,12 +2096,6 @@
       "00430902",
       "00430966",
       "004309ab"
-     ],
-     "excluded": [
-      "0042fbe2",
-      "0043016f",
-      "00430193",
-      "004301a9"
      ],
      "sha256": "a644774edf4928c72f592f5ea04a5e95b4427ca6268e65481a9a32c8628d615b"
     }
@@ -2853,8 +2854,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "1f14ff593f9412f08a039197e0c64ca7fe83945e48317db771a1c9188c536298",
-   "preprocessed_sha256": "7fb948742d1dfc2a4d5d406660a146c7d270dd58ad5bebb20470ed0c60d33f9c",
+   "source_sha256": "7cb43b5e78d2942e5dee25daf9b0aa8e88f6c32c046df2e804807b60b3eed195",
+   "preprocessed_sha256": "7dce27e2ee75b3ee08389aa0688af1a62e8253a3c735bb6541ecd8b1dd0449cd",
    "functions": {
     "optperf_init_": {
      "va": "0042a8e0",
@@ -2890,11 +2891,14 @@
      "va": "0042b440",
      "size": 40,
      "local": false
+    },
+    "draw_diagnostic_lines_": {
+     "va": "0042b468",
+     "size": 99,
+     "local": false
     }
    },
-   "peers": {
-    "draw_diagnostic_lines_": "0042b468"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "CONST": {

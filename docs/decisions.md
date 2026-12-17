@@ -867,3 +867,16 @@ So the drafts of these functions do not wait for an unlucky tie. Something in th
 - Open functions: 21. `build/p4/work.json` still listed accepted ones; `palette_555_` was "solved" a second time because it has another name there. Take the list from `recovery.json`.
 The other open functions, same day: no change for event_loop_, SAVE_ReadTravData_, DAMP_HandleSliding_, traversal_load_ and calc_camera_. Small ones for check_connect_ (342 to 312), damage_area_ (1000 to 980) and DAMP_ControlSnowBoard_ (235 to 229),
 all from a single edit, so not from ties. STREAM_DrawClippedTri_ was not tested: its stored draft does not compile in place.
+## Audit of the open drafts: draw_diagnostic_lines_ and SAVE_ReadTravData_ STRICT, 1,229 accepted (2026-12-17)
+
+On the owner's request each open draft is checked by a worker (gpt-6.3-astra, medium to xhigh) that derives the program from the original code BEFORE it sees the draft (docs/briefs/audit21.md), then compares, then samples a natural template.
+
+- **SAVE_ReadTravData_** (0042fb18, 1,704 B): the stored draft was a wrong program. It wrote `zm_eventState.v`, a probe structure left over from `tools/members.py`, and the score cannot see that because relocated addresses are masked. With `eventState` and
+  the loops in their plain form (`a = a->next` after the copy has restored the link, separate loop variables) the declaration order made it exact: 312 versions in three small rounds. Weeks of searches had started from the wrong draft.
+- **draw_diagnostic_lines_** (0042b468, 99 B): the draft had a `float` cast of a character. What the code needs is an early `return` and `while ((*out++ = c = *p++) && c != '\\')`. About 10 minutes of one worker, after 83 earlier causes.
+- **Lesson: check the names of a stored draft too.** Masked relocations hide a wrong global. Every external of a draft has to exist in config/symbols.json with the address of the original.
+
+### D49, proposed, not applied: six more original inline routines
+
+showBitmap_, expand_video_pixels_, present_indexed_frame_ and event_loop_ contain inline assembly in the original (EBP used as a data pointer, counters at [esp], FNSTCW and FLDCW). With the routines written as `#pragma aux` in a scratch copy all four have
+every byte equal. Evidence, limits and the exact texts: research/inasm/d49/REPORT.md. `src/include/inasm.h`, its pin and the gate are unchanged until the owner decides. No further C search on these four.

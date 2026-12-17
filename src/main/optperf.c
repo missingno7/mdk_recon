@@ -405,24 +405,24 @@ int __stdcall primary_adapter(DrawGUID *guid, char *description, char *driver, v
     return 0;
 }
 
-/* UNRESOLVED: extent 96 != 99 */
+/* Draws the lines of one text, split at each backslash. */
 void draw_diagnostic_lines(char *key, int *group, int *line)
 {
-    char *s = gf_text_find(key);
-    char text[80], c, *p;
+    char *p = gf_text_find(key);
+    char *out, c, text[80];
     int y;
-    if (s) {
-        do {
-            p = text;
-            do {
-                c = *p++ = *s++;
-            } while (c && c != '\\');
-            p[-1] = 0;
-            y = *group * 5 + (270 + *line * 18);
-            gf_text_smallcen(0, y, text);
-            ++s;
-            ++*line;
-        } while (c);
-        ++*group;
-    }
+
+    if (!p)
+        return;
+    do {
+        out = text;
+        while ((*out++ = c = *p++) && c != '\\')
+            ;
+        out[-1] = 0;
+        y = 270 + *line * 18 + *group * 5;
+        gf_text_smallcen(0, y, text);
+        ++p;
+        ++*line;
+    } while (c);
+    ++*group;
 }

@@ -1,0 +1,281 @@
+/* Inferred path main/winvideo.c from the PC function group. */
+#include "menu.h"
+#include "video.h"
+#include "ddraw_surface.h"
+extern long video_left, video_top, previous_video_left, previous_video_top;
+extern Surface *primary_surface, *back_surface, *render_target;
+extern int double_buffered;
+#include "state.h"
+/* Two screen positions, each an x, y pair. */
+typedef struct { long x, y; } ScreenPos;
+#define VIDEO_POS (*(ScreenPos *)&video_left)
+#define PREVIOUS_VIDEO_POS (*(ScreenPos *)&previous_video_left)
+#include "palette_win32.h"
+extern RGBQUAD palette_rgb[256];
+/* Proposed additions to src/include/inasm.h (D49, not approved yet). Scratch evidence only. */
+/* One row from 8 bit to 16 bit pixels, from the right, two at a time. */
+void inasm_remap_row(unsigned short *dest, const byte *src, unsigned count, const unsigned short *palette);
+#pragma aux inasm_remap_row = \
+    "sub   ecx,2" \
+    "next: xor ebx,ebx" \
+    "xor   edx,edx" \
+    "mov   bl,[esi+ecx]" \
+    "mov   dl,1[ecx+esi]" \
+    "mov   bx,[eax+ebx*2]" \
+    "mov   dx,[eax+edx*2]" \
+    "mov   [edi+ecx*2],bx" \
+    "mov   2[edi+ecx*2],dx" \
+    "sub   ecx,2" \
+    "jae   next" \
+    parm [edi] [esi] [ecx] [eax] modify [ebx edx];
+
+#define REMAP_FOUR_PIXELS \
+    "mov   al,[esi]" \
+    "mov   bl,1[esi]" \
+    "mov   cx,[ebp+eax*2]" \
+    "mov   dx,[ebp+ebx*2]" \
+    "mov   al,2[esi]" \
+    "mov   bl,3[esi]" \
+    "mov   [edi],cx" \
+    "mov   2[edi],dx" \
+    "mov   cx,[ebp+eax*2]" \
+    "mov   dx,[ebp+ebx*2]" \
+    "add   esi,4" \
+    "mov   4[edi],cx" \
+    "mov   6[edi],dx" \
+    "add   edi,8"
+
+/* count pixels, four at a time and then the rest. */
+void inasm_remap_pixels(unsigned short *dest, const byte *src, const unsigned short *palette, int count);
+#pragma aux inasm_remap_pixels = \
+    "push  ebp" \
+    "push  ebx" \
+    "mov   ebp,eax" \
+    "xor   eax,eax" \
+    "xor   ebx,ebx" \
+    "sub   dword ptr [esp],4" \
+    "jb    rest" \
+    "next:" \
+    REMAP_FOUR_PIXELS \
+    "sub   dword ptr [esp],4" \
+    "jae   next" \
+    "rest: add dword ptr [esp],4" \
+    "je    done" \
+    "one:  mov al,[esi]" \
+    "inc   esi" \
+    "mov   cx,[ebp+eax*2]" \
+    "mov   [edi],cx" \
+    "add   edi,2" \
+    "dec   dword ptr [esp]" \
+    "jne   one" \
+    "done: mov ebp,4[esp]" \
+    "add   esp,8" \
+    parm [edi] [esi] [eax] [ebx] modify [ecx edx];
+
+/* A video frame of 360 rows with 150 groups of four pixels; skip is the rest of a row in bytes. */
+void inasm_remap_frame(unsigned short *dest, const byte *src, const unsigned short *palette, int skip);
+#pragma aux inasm_remap_frame = \
+    "push  ebp" \
+    "mov   ebp,eax" \
+    "mov   ecx,360" \
+    "push  ebx" \
+    "push  ecx" \
+    "push  ecx" \
+    "row:  mov ecx,150" \
+    "xor   eax,eax" \
+    "xor   ebx,ebx" \
+    "mov   [esp],ecx" \
+    "next:" \
+    REMAP_FOUR_PIXELS \
+    "dec   dword ptr [esp]" \
+    "jne   next" \
+    "add   edi,8[esp]" \
+    "dec   dword ptr 4[esp]" \
+    "jne   row" \
+    "mov   ebp,12[esp]" \
+    "add   esp,16" \
+    parm [edi] [esi] [eax] [ebx] modify [ecx edx];
+void move_video_view(long left, long top, long previous_left, long previous_top)
+{
+    BltFx fx;
+    RECT rect;
+    long min_left, strip_width;
+
+    if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
+        primary_surface->lpVtbl->Restore(primary_surface);
+
+    fx.size = sizeof(fx);
+    fx.fill_color = 0;
+    min_left = VIDEO_POS.x;
+    if (VIDEO_POS.x < PREVIOUS_VIDEO_POS.x) {
+        rect.left = VIDEO_POS.x + 600;
+        rect.right = PREVIOUS_VIDEO_POS.x + 601;
+        rect.top = VIDEO_POS.y;
+        rect.bottom = VIDEO_POS.y + 360;
+        strip_width = rect.right - rect.left;
+        render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+    } else if (VIDEO_POS.x > PREVIOUS_VIDEO_POS.x) {
+        min_left = PREVIOUS_VIDEO_POS.x;
+        rect.left = PREVIOUS_VIDEO_POS.x - 1;
+        rect.right = VIDEO_POS.x;
+        rect.top = VIDEO_POS.y;
+        rect.bottom = VIDEO_POS.y + 360;
+        strip_width = rect.right - rect.left;
+        render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+    } else {
+        strip_width = 0;
+    }
+
+    strip_width += 600;
+    if (PREVIOUS_VIDEO_POS.y > VIDEO_POS.y) {
+        rect.left = min_left;
+        rect.right = min_left + strip_width;
+        rect.top = VIDEO_POS.y + 360;
+        rect.bottom = PREVIOUS_VIDEO_POS.y + 361;
+        render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+    } else if (PREVIOUS_VIDEO_POS.y < VIDEO_POS.y) {
+        rect.left = min_left;
+        rect.right = min_left + strip_width;
+        rect.top = PREVIOUS_VIDEO_POS.y - 1;
+        rect.bottom = VIDEO_POS.y;
+        render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+    }
+    if (GAME_STATE.double_buffer)
+        primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
+    PREVIOUS_VIDEO_POS.y = previous_top;
+    VIDEO_POS.x = left;
+    VIDEO_POS.y = top;
+    PREVIOUS_VIDEO_POS.x = previous_left;
+}
+
+void end_frame(void)
+{
+    previous_video_left = video_left;
+    previous_video_top = video_top;
+    video_left = 20;
+    video_top = 60;
+    if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
+        primary_surface->lpVtbl->Restore(primary_surface);
+    if (double_buffered)
+        primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
+}
+
+/* The inner conversion loops in the retail body have evidence of assembly. */
+void present_indexed_frame(const byte *bitmap)
+{
+    SurfaceDesc desc;
+    int pitch, row;
+    const byte *src;
+    unsigned short *dest;
+
+    previous_video_left = video_left;
+    previous_video_top = video_top;
+    video_left = 20;
+    video_top = 60;
+    if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
+        primary_surface->lpVtbl->Restore(primary_surface);
+
+    desc.size = sizeof(desc);
+    if (render_target->lpVtbl->Lock(render_target, 0, &desc, DDLOCK_WAIT, 0))
+        return;
+    src = bitmap;
+    dest = desc.pixels;
+    pitch = desc.pitch >> 1;
+    for (row = 0; row < 480; ++row) {
+        inasm_remap_row(dest, src, 640, palette_remap);
+        src += 640;
+        dest += pitch;
+    }
+    render_target->lpVtbl->Unlock(render_target, 0);
+
+    if (double_buffered) {
+        primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
+        desc.size = sizeof(desc);
+        if (back_surface->lpVtbl->Lock(back_surface, 0, &desc, DDLOCK_WAIT, 0))
+            return;
+        src = bitmap;
+        dest = desc.pixels;
+        pitch = desc.pitch >> 1;
+        for (row = 0; row < 480; ++row) {
+            inasm_remap_row(dest, src, 640, palette_remap);
+            src += 640;
+            dest += pitch;
+        }
+        back_surface->lpVtbl->Unlock(back_surface, 0);
+    }
+}
+void clearVideo(void)
+{
+    BltFx fx;
+    if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
+        primary_surface->lpVtbl->Restore(primary_surface);
+    fx.size = sizeof(fx);
+    fx.fill_color = 0;
+    render_target->lpVtbl->Blt(render_target, 0, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+    if (double_buffered) {
+        primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
+        fx.size = sizeof(fx);
+        fx.fill_color = 0;
+        back_surface->lpVtbl->Blt(back_surface, 0, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+    }
+}
+void start_frame(void)
+{
+    BltFx fx;
+    RECT rect;
+    rect.left = video_left;
+    rect.top = video_top;
+    rect.right = rect.left + 600;
+    rect.bottom = rect.top + 360;
+    fx.size = sizeof(fx);
+    fx.fill_color = (palette_rgb[0].rgbRed << 16) | (palette_rgb[0].rgbGreen << 8) | palette_rgb[0].rgbBlue;
+    render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+}
+void clear_frame_color(void)
+{
+    BltFx fx;
+    RECT rect;
+    rect.left = video_left;
+    rect.top = video_top;
+    rect.right = rect.left + 600;
+    rect.bottom = rect.top + 360;
+    fx.size = sizeof(fx);
+    fx.fill_color = (palette_rgb[16].rgbRed << 16) | (palette_rgb[16].rgbGreen << 8) | palette_rgb[16].rgbBlue;
+    render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
+}
+void showBitmap(byte *src)
+{
+    unsigned short *frame;
+    int pitch;
+
+    lockFrame(&frame, &pitch);
+    pitch >>= 1;
+    inasm_remap_frame(frame, src, palette_remap, pitch * 2 - 1200);
+    unlockFrame();
+}
+void expand_video_pixels(unsigned short *dest, const byte *src, unsigned count)
+{
+    inasm_remap_pixels(dest, src, palette_remap, count);
+}
+
+void draw_palette_span(unsigned short *dest, int color, int count)
+{
+    unsigned short value = palette_remap[color];
+    while (count-- > 0)
+        *dest++ = value;
+}
+
+void draw_video_rows(int offset, int width, int height)
+{
+    struct {
+        int pitch;
+        unsigned short *dest;
+    } frame;
+    lockFrame(&frame.dest, &frame.pitch);
+    frame.pitch >>= 1;
+    frame.dest += (offset / 600) * frame.pitch + offset % 600;
+    while (height-- > 0) {
+        draw_palette_span(frame.dest, 16, width);
+        frame.dest += frame.pitch;
+    }
+}

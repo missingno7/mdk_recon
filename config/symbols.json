@@ -7447,26 +7447,20 @@
    ],
    "kind": "func",
    "va": "0042fb18",
-   "status": "confirmed",
+   "status": "matched",
    "tu": "src/main/savegame.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x42fb2e call 0x4303b4 SAVE_ReadPacket, 0x42fb4b call 0x4303b4 SAVE_ReadPacket, 0x42fb59 call 0x424224 MDK_SetupLevel, 0x42fb63 call 0x41ba68 traversal_init, 0x42fbce call 0x4303b4 SAVE_ReadPacket. mac/pc_names high Mac +00077a64 | savegame PC 18/32 Mac 16/24 | bytes PC/Mac 1704/1928 | calls 44/43 | strings ['Error creating aliens from save file', 'Error creating fans from save file', 'Mismatch Version on Save File'] | called by SAVE_ReadGameData | calls force_load_arena, show_arena, traversal_init, traversal_resume, debug_error | same spacing to do_create_alien, SAVE_ReadGameData",
-   "witness": {
-    "public": "SAVE_ReadGameData_",
-    "site": 4391522,
-    "target": 4389656,
-    "same_object": true
-   },
+   "provenance": "promote / src/main/savegame.c",
+   "evidence": "src/main/savegame.c SAVE_ReadTravData_ full extent 1704",
    "previous": {
     "aliases": [
      "restoreWorld"
     ],
     "kind": "func",
     "va": "0042fb18",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/savegame.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0042fb18 SAVE_ReadTravData high | reviewed same-object placement, src/main/savegame.c loadDemoState_ at 00430262",
+    "evidence": "PC callee edges 0x42fb2e call 0x4303b4 SAVE_ReadPacket, 0x42fb4b call 0x4303b4 SAVE_ReadPacket, 0x42fb59 call 0x424224 MDK_SetupLevel, 0x42fb63 call 0x41ba68 traversal_init, 0x42fbce call 0x4303b4 SAVE_ReadPacket. mac/pc_names high Mac +00077a64 | savegame PC 18/32 Mac 16/24 | bytes PC/Mac 1704/1928 | calls 44/43 | strings ['Error creating aliens from save file', 'Error creating fans from save file', 'Mismatch Version on Save File'] | called by SAVE_ReadGameData | calls force_load_arena, show_arena, traversal_init, traversal_resume, debug_error | same spacing to do_create_alien, SAVE_ReadGameData",
     "witness": {
      "public": "SAVE_ReadGameData_",
      "site": 4391522,
@@ -7474,19 +7468,37 @@
      "same_object": true
     },
     "previous": {
-     "aliases": [],
+     "aliases": [
+      "restoreWorld"
+     ],
      "kind": "func",
      "va": "0042fb18",
      "status": "hypothesis",
      "tu": "src/main/savegame.c",
-     "provenance": "promote / src/main/savegame.c",
-     "evidence": "reviewed same-object placement, src/main/savegame.c loadDemoState_ at 00430262",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0042fb18 SAVE_ReadTravData high | reviewed same-object placement, src/main/savegame.c loadDemoState_ at 00430262",
      "witness": {
-      "public": "loadDemoState_",
+      "public": "SAVE_ReadGameData_",
       "site": 4391522,
       "target": 4389656,
       "same_object": true
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0042fb18",
+      "status": "hypothesis",
+      "tu": "src/main/savegame.c",
+      "provenance": "promote / src/main/savegame.c",
+      "evidence": "reviewed same-object placement, src/main/savegame.c loadDemoState_ at 00430262",
+      "witness": {
+       "public": "loadDemoState_",
+       "site": 4391522,
+       "target": 4389656,
+       "same_object": true
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
@@ -22626,15 +22638,24 @@
    "aliases": [],
    "kind": "func",
    "va": "0042b468",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/main/optperf.c",
    "provenance": "promote / src/main/optperf.c",
-   "evidence": "reviewed same-object placement, src/main/optperf.c show_diagnostics_ at 0042b42d",
-   "witness": {
-    "public": "optperf_diagnostics_",
-    "site": 4371501,
-    "target": 4371560,
-    "same_object": true
+   "evidence": "src/main/optperf.c draw_diagnostic_lines_ full extent 99",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "0042b468",
+    "status": "hypothesis",
+    "tu": "src/main/optperf.c",
+    "provenance": "promote / src/main/optperf.c",
+    "evidence": "reviewed same-object placement, src/main/optperf.c show_diagnostics_ at 0042b42d",
+    "witness": {
+     "public": "optperf_diagnostics_",
+     "site": 4371501,
+     "target": 4371560,
+     "same_object": true
+    }
    }
   },
   "draw_disabled_box": {

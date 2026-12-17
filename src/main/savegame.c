@@ -597,22 +597,21 @@ void do_create_alien(alien_data *a)
     if (a->flags & 0x2000)
         LOAD_SCRIPT(a->context);
 }
-/* UNRESOLVED: same-size */
+/* Restores the level state that a saved game holds. */
 int SAVE_ReadTravData(void)
 {
-    int i, j, count, size;
+    int size, count, k, j, i;
+    Fan *cursor, *fan, *nextFan;
+    Bullet *shot;
+    alien_data *next, *a;
     arena_struct *arena;
-    alien_data *a, *next;
-    Fan *fan, *nextFan;
-    Bullet *bullet;
     arena_struct saved;
     alien_data alien;
     Damp copy;
+    char message[100];
     Fan f;
     More more;
-    char message[100];
 
-    /* Packet sizes below are on-disk sizes, independent of any PS1 layout. */
     if (!SAVE_ReadPacket(PK_MORE, &more))
         return 0;
     if (!SAVE_ReadPacket(PK_PLAY, &player))
@@ -635,12 +634,12 @@ int SAVE_ReadTravData(void)
     eventPosition = more.position;
     if (!SAVE_ReadPacket(PK_DAMP, &copy))
         return 0;
-    size = sizeof(Camera);
+    size = sizeof(camera);
     if (!readSizedPacket(PK_CAME, &camera, &size))
         return 0;
-    if (size != sizeof(Camera)) {
+    if (size != sizeof(camera)) {
         if (size == 200)
-            camera.scale[0] = camera.scale[1] = camera.scale[2] = 1;
+            camera.scale[0] = camera.scale[1] = camera.scale[2] = 1.0f;
         else {
             sprintf(message, "SAVE CORRUPT: CAMERA size want %d, found d", 200, size);
             show_error(message);
@@ -664,7 +663,6 @@ int SAVE_ReadTravData(void)
         arena->bspvisoff3 = saved.bspvisoff3;
         arena->control = saved.control;
         arena->normalzang = saved.normalzang;
-
         count = saved.nverts;
         for (j = 0; j < count; j++) {
             if (!get_free_alien(&arena_list.g_arenas[i])) {
@@ -672,7 +670,7 @@ int SAVE_ReadTravData(void)
                 return 0;
             }
         }
-        for (a = arena->alive_alien; a; a = next) {
+        for (a = arena->alive_alien; a; a = a->next) {
             if (!SAVE_ReadPacket(PK_ALIE, &alien))
                 return 0;
             next = a->next;
@@ -686,7 +684,7 @@ int SAVE_ReadTravData(void)
                 return 0;
             }
         }
-        for (fan = arena->fans; fan; fan = nextFan) {
+        for (fan = arena->fans; fan; fan = fan->next) {
             if (!SAVE_ReadPacket(PK_FAND, &f))
                 return 0;
             nextFan = fan->next;
@@ -697,6 +695,7 @@ int SAVE_ReadTravData(void)
     for (i = 0; i < 3; i++)
         if (!SAVE_ReadPacket(PK_BULL, &bullets[i]))
             return 0;
+
     LOAD_ID(alternate_target);
     LOAD_ARENA(damp_loc.player_arena);
     LOAD_ID(damp_loc.attachment);
@@ -722,26 +721,27 @@ int SAVE_ReadTravData(void)
     damp_loc.temporary = NULL;
     LOAD_ID(damp_loc.health_bar_object);
     LOAD_ARENA(damp_loc.teleport);
-    for (i = 0; i < num_arenas; i++) {
-        arena = &arena_list.g_arenas[i];
+
+    for (k = 0; k < num_arenas; k++) {
+        arena = &arena_list.g_arenas[k];
         do_create_alien(&arena->control);
         arena->control.model = enemies;
         for (a = arena->alive_alien; a; a = a->next)
             do_create_alien(a);
-        for (fan = arena->fans; fan; fan = fan->next) {
-            LOAD_ARENA(fan->arena);
-            LOAD_SCRIPT(fan->script);
+        for (cursor = arena->fans; cursor; cursor = cursor->next) {
+            LOAD_ARENA(cursor->arena);
+            LOAD_SCRIPT(cursor->script);
         }
     }
-    for (i = 0; i < 3; i++) {
-        bullet = &bullets[i];
-        LOAD_ARENA(bullet->arena);
-        bullet->transient = NULL;
-        bullet->kind = bullet_index_to_fn(bullet->kind);
-        LOAD_ID(bullet->owner);
-        if (bullet->active && bullet->part && bullet->owner)
-            bullet->part = &bullet->owner->model->objlist[bullet->partIndex];
-        bullet_fix_enemy(bullet);
+    for (j = 0; j < 3; j++) {
+        shot = &bullets[j];
+        LOAD_ARENA(shot->arena);
+        shot->transient = NULL;
+        shot->kind = bullet_index_to_fn(shot->kind);
+        LOAD_ID(shot->owner);
+        if (shot->active && shot->part && shot->owner)
+            shot->part = &shot->owner->model->objlist[shot->partIndex];
+        bullet_fix_enemy(shot);
     }
     arena = damp_loc.g_current_arena;
     damp_loc.g_current_arena = NULL;
