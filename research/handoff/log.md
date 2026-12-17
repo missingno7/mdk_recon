@@ -46,3 +46,7 @@ Findings after `ai_decomp_2026-12-16.md`, newest last. One entry each: what, evi
 - **When a mechanical edit helps, ask the allocator what it changed, then look for a natural form with the same effect.** gf_text_bigleft_zoom_: a useless copy of `y` helped only because it put some name into EBX early. A float argument in third place does that naturally.
   Tools: `reginv.py` (ranking, field `given`), `insert_name.py`. Forbid the shortcut in the search (`--forbid cast`) to see other routes.
 - **The place of a load in the code is not its place in the source.** Put every order of independent statements into the template, also those that contradict the code.
+- **Stacking edits that leave the code equal did not move any of ten stalled drafts** (`research/stackslots/ties.py`, up to 820,000 sets each). A stalled draft is usually wrong in its structure, not unlucky in a tie. The same tool shows quickly which places of a function control a pair of registers.
+- **Check that the best draft is a valid program before you search from it.** The stored draft of set_palette_range_ read unset variables, and searches started from it. A plain version written from the code scored worse in bytes (374 against 206) and better in instructions.
+- **Inconsistent spelling in copied blocks is a sign of a false summit.** Force one form for all copies in the template and compare what is left.
+- Let a script take the list of open functions from the ledger, never from a saved list, and match by address, not by name.

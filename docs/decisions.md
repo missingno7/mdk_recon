@@ -851,3 +851,17 @@ by looking at the rare codes: 1,000 copies of each of 22 open functions gave no 
 
 On the owner's request, from a separate clone and after its agent had committed. `__FILE__` in copies is translated back. The second defect was not a missing layout, as the review of 2026-12-17 says: one of two test copies had the rare code above.
 Now 7 of 10 copies have to agree. traverse.c 59 of 59, timer.c 7 of 10 (three names are macros).
+## Ties in the allocator's list: what stacking neutral edits can and cannot do (2026-12-17)
+
+The search drops a version whose code it has already seen. Such an edit can still add or remove a name, and several together can exchange two names of equal weight. `research/stackslots/ties.py` compiles every single edit, keeps the harmless ones and tries random
+sets of them. **Result: no improvement** for showBitmap_, write_palette_, present_indexed_frame_, read_config_, trun_pickup_, draw_effect_, damp_debug_keys_, parse_command_line_, draw_diagnostic_lines_ and expand_video_pixels_ (170,000 to 820,000 sets for most).
+So the drafts of these functions do not wait for an unlucky tie. Something in their structure is still wrong. The tool is useful as a probe: it shows which places in a function move which pair.
+
+- `reginv.py` is 30 times faster (17 s instead of 9 min). It cannot exchange two names that live at the same time. `orderinv.py` looks at the order only and can.
+- **STREAM_init_ stays open, one exchanged pair in the third light table call.** The old draft was a false summit: one operand order in three, a cast in one of three calls, and another statement order in the third block. With one statement order for all three
+  blocks (`speed`, `vel.x`, `flags`, `vel.y`, `vel.z`) the last block is right without tricks. Three ties are left (third sum, third call, `gunter->anim`). Two extra names fix two of them; no set of 100,000 fixed all three.
+  Checked and excluded: ten forms of the table address, `lut[9]`/`[3][3]`/three arrays, constant spellings, loop forms.
+- **set_palette_range_: the stored best draft (206) was a wrong program** (it read variables that were never set) and is replaced. The plain one has the right size and, with `remap = palette_remap + start`, the loop in the right registers (68 instruction points).
+  Open: the address of `palette_remap` gets its register before the scaled index, as if it had a variable of its own, and the homes are count, start, remap. With such a variable (`base`) all homes are right, but the compiler adds the address as a constant (4 bytes shorter).
+  Excluded: 10,800 equivalent plain forms, copies of the parameters, `store_palette_` inlined (it keeps a second `count`).
+- Open functions: 21. `build/p4/work.json` still listed accepted ones; `palette_555_` was "solved" a second time because it has another name there. Take the list from `recovery.json`.

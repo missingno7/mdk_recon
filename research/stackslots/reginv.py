@@ -10,6 +10,7 @@ weight. The live ranges stay as traced, so a solution is a lead, not a proof. Di
 """
 import json,subprocess,sys
 from collections import defaultdict
+from multiprocessing import Pool
 from pathlib import Path
 sys.path[:0]=[str(Path(__file__).resolve().parents[1])]
 from regalloc1 import model as M
@@ -36,19 +37,28 @@ def main():
         return
     goal={x:same[x] for x in order}; inv={v:k for k,v in R.items()}
     for a in ask: k,v=a.split('='); goal[k]=inv[v] if v in inv else int(v,0)
-    def good(l): d=decide([c['name'] for c in M.rank(l)],leaf); return all(d.get(k)==v for k,v in goal.items())
-    W=sorted({c['savings'] for c in row}); tries=sorted({x for w in W for x in (w-1,w,w+1) if 0<=x}|{0,1,2}); hit=defaultdict(list); N=len(row)
-    for k in range(1,5):
-        for w in tries:
-            for p in range(N+1):
-                if good(row[:p]+[dict(row[0],name=f'new{j}',savings=w) for j in range(k)]+row[p:]): hit[f'+{k} names of weight {w} at'].append(p)
-        for p in range(N-k+1):
-            if any(c['name'] in goal for c in row[p:p+k]): continue
-            if good(row[:p]+row[p+k:]): hit[f'-{k} names without a register from'].append(p)
-    for k,v in hit.items(): print(' ',k,v if len(v)<24 else f'{len(v)} places: {v[:20]}...')
-    for p,c in enumerate(row):
-        for w in tries:
-            if w!=c['savings'] and good(row[:p]+[dict(c,savings=w)]+row[p+1:]): print(f"  weight of {c['name']} {c['savings']} -> {w}")
-        l=row[:p]+row[p+1:]; q=[j for j in range(N) if j!=p and good(l[:j]+[c]+l[j:])]
-        if q: print(f"  move {c['name']} (weight {c['savings']}, place {p}) to",q[:20])
+    global JOB; JOB=(row,leaf,goal); W=sorted({c['savings'] for c in row}); tries=sorted({0,1,W[-1]+1}|set(W)|{w+1 for w,v in zip(W,W[1:]) if v>w+1}); hit=defaultdict(list); N=len(row)
+    todo=[('+',k,w) for k in range(1,5) for w in tries]+[('-',k,0) for k in range(1,5)]+[('m',p,0) for p in range(N)]+[('w',p,w) for p in range(N) for w in tries if w!=row[p]['savings']]
+    with Pool(initializer=setup,initargs=(JOB,)) as pool:
+        for job,r in zip(todo,pool.imap(solve,todo,chunksize=4)):
+            if r: print('  '+{'+':f'+{job[1]} names of weight {job[2]} at','-':f'-{job[1]} names without a register from','m':f"move {row[job[1]]['name']} (weight {row[job[1]]['savings']}, place {job[1]}) to",'w':f"weight of {row[job[1]]['name']} {row[job[1]]['savings']} -> {job[2]}"}[job[0]],r if len(r)<24 else f'{len(r)} places: {r[:20]}...')
+JOB=None
+def setup(j): global JOB; JOB=j
+def good(l):
+    """Every name gets the wanted register; stops at the first that does not."""
+    row,leaf,goal=JOB; given=0
+    for c in M.rank(l):
+        n=c['name']
+        if n in leaf:
+            got=M.colour(dict(leaf[n],given=given))
+            if goal.get(n,got)!=got: return False
+            given|=got
+    return True
+def solve(job):
+    kind,k,w=job; row,leaf,goal=JOB; N=len(row)
+    if kind=='+': return [p for p in range(N+1) if good(row[:p]+[dict(row[0],name=f'new{j}',savings=w) for j in range(k)]+row[p:])]
+    if kind=='-': return [p for p in range(N-k+1) if not any(c['name'] in goal for c in row[p:p+k]) and good(row[:p]+row[p+k:])]
+    l=row[:k]+row[k+1:]
+    if kind=='m': return [j for j in range(N) if j!=k and good(l[:j]+[row[k]]+l[j:])]
+    return [w] if good(row[:k]+[dict(row[k],savings=w)]+row[k+1:]) else []
 if __name__=='__main__': main()
