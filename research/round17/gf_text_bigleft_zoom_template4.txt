@@ -32,6 +32,7 @@
             x += 6 * zoom;
         else {
 <<
+            int start;
 [[G?            Glyph *g;
             int above, below, h, top, w, dx, dy, v;
             unsigned char *src;
@@ -69,60 +70,65 @@
             top -= g->above * zoom;
 ~~            top = y - above * zoom;
 ]]            dx = dy = 65536.0f / zoom;
-]][[L=[[K=            v = (above << 16) - (y - top) * dy;
-~~            v = above << 16;
-            v -= (y - top) * dy;
-~~            v = (above << 16) - dy * (y - top);
+]][[L=[[K=            start = (above << 16) - (y - top) * dy;
+~~            offset = (above << 16) - (y - top) * dy;
+~~            below = (above << 16) - (y - top) * dy;
+~~            above = (above << 16) - (y - top) * dy;
+~~            u = (above << 16) - (y - top) * dy;
 ]]            line = screen + top * pitch + x;
             src = g->pixels;
 ~~            line = screen + top * pitch + x;
             src = g->pixels;
-[[K?            v = (above << 16) - (y - top) * dy;
-~~            v = above << 16;
-            v -= (y - top) * dy;
-~~            v = (above << 16) - dy * (y - top);
+[[K?            start = (above << 16) - (y - top) * dy;
+~~            offset = (above << 16) - (y - top) * dy;
+~~            below = (above << 16) - (y - top) * dy;
+~~            above = (above << 16) - (y - top) * dy;
+~~            u = (above << 16) - (y - top) * dy;
 ]]~~            src = g->pixels;
             line = screen + top * pitch + x;
-[[K?            v = (above << 16) - (y - top) * dy;
-~~            v = above << 16;
-            v -= (y - top) * dy;
-~~            v = (above << 16) - dy * (y - top);
-]]~~[[K?            v = (above << 16) - (y - top) * dy;
-~~            v = above << 16;
-            v -= (y - top) * dy;
-~~            v = (above << 16) - dy * (y - top);
+[[K?            start = (above << 16) - (y - top) * dy;
+~~            offset = (above << 16) - (y - top) * dy;
+~~            below = (above << 16) - (y - top) * dy;
+~~            above = (above << 16) - (y - top) * dy;
+~~            u = (above << 16) - (y - top) * dy;
+]]~~[[K?            start = (above << 16) - (y - top) * dy;
+~~            offset = (above << 16) - (y - top) * dy;
+~~            below = (above << 16) - (y - top) * dy;
+~~            above = (above << 16) - (y - top) * dy;
+~~            u = (above << 16) - (y - top) * dy;
 ]]            src = g->pixels;
             line = screen + top * pitch + x;
-]]            while (v < (h << 16)) {
+]]            [[W=v = [[K?start~~offset~~below~~above~~u]];
+            while (v < (h << 16)) {~~for (v = [[K?start~~offset~~below~~above~~u]]; v < (h << 16); v += dy) {]]
 <<
                 unsigned short *dest;
                 unsigned char *row;
-[[F?~~                int start;
-~~~~                int start;
+[[F?~~                int k;
+~~~~                int k;
 ]][[U?~~~~                int u;
 ]]>>
                 dest = line;
 [[R=                if (v > 0) {
-                    [[F?offset~~start~~offset~~start]] = v >> 16;
-                    [[F?offset~~start~~offset~~start]] *= g->width;
-                    row = src + [[F?offset~~start~~offset~~start]];
+                    [[F?offset~~k~~offset~~k]] = v >> 16;
+                    [[F?offset~~k~~offset~~k]] *= g->width;
+                    row = src + [[F?offset~~k~~offset~~k]];
                 } else
                     row = src;
 ~~                if (v <= 0)
                     row = src;
                 else {
-                    [[F?offset~~start~~offset~~start]] = v >> 16;
-                    [[F?offset~~start~~offset~~start]] *= g->width;
-                    row = src + [[F?offset~~start~~offset~~start]];
+                    [[F?offset~~k~~offset~~k]] = v >> 16;
+                    [[F?offset~~k~~offset~~k]] *= g->width;
+                    row = src + [[F?offset~~k~~offset~~k]];
                 }
 ~~                if (v > 0) {
-                    [[F?offset~~start~~offset~~start]] = v >> 16;
-                    row = src + [[F?offset~~start~~offset~~start]] * g->width;
+                    [[F?offset~~k~~offset~~k]] = v >> 16;
+                    row = src + [[F?offset~~k~~offset~~k]] * g->width;
                 } else
                     row = src;
-~~                [[F?offset~~start~~offset~~start]] = v >> 16;
+~~                [[F?offset~~k~~offset~~k]] = v >> 16;
                 if (v > 0)
-                    row = src + [[F?offset~~start~~offset~~start]] * g->width;
+                    row = src + [[F?offset~~k~~offset~~k]] * g->width;
                 else
                     row = src;
 ]]                for (u = 0; u < (w << 16); u += dx) {
@@ -135,8 +141,8 @@
                     ++dest;
                 }
                 line += pitch;
-                v += dy;
-            }
+[[W?                v += dy;
+~~]]            }
             [[x += w * zoom;~~x = x + w * zoom;~~x += zoom * w;]]
         }
     }

@@ -829,3 +829,25 @@ functions with a known answer. Numbers, literature and files: research/search_be
   With `if`/`else` and `offset = v >> 16; offset *= g->width; row = src + offset;` the registers of the loop are right.
 - The ordinary search from there reached 68 (1,187,162 versions): one store of `y`, 22 bytes too late, everything else equal. It needs a copy of `y`, and `below` used again as the loop counter, so it is not publishable.
 - Without the copy: 896, or 584 with a counter of its own. Natural template (research/round17/gf_text_bigleft_zoom_template3.txt, 565,440 versions): 421.5. Something is still missing there.
+## gf_text_bigleft_zoom_ (612 B) is STRICT: 1,227 (2026-12-17)
+
+Four causes, each found by asking why a mechanical version was better and then writing the natural form:
+
+1. `row` with `if`/`else` instead of `?:`, and `offset = v >> 16; offset *= g->width; row = src + offset;` (registers of the loop).
+2. The start value has its own variable: `start = (above << 16) - (y - top) * dy; ... for (v = start; ...)`. Every version that computes it directly into `v` stays 80 instruction points behind (6,912 combinations).
+3. `w = g->width` is read right after `above` and `below`. The code reads it much later, because later passes of the compiler move the read down. Its place in the code is not its place in the source.
+4. The third argument of `gf_text_highlight` is a float expression, like its neighbours: `(float)x`. It gives the argument a name of its own in EBX.
+
+Cause 4 was the hard one. The search always found `value = (float)y` at the top (68, three separate runs), which is exact except for one store. The trace of the allocator showed why it helped: when the address for `w` gets a register, EBX is
+preferred only if an earlier name already had it. The copy of `y` was such a name. A template with every natural value that could pass through EBX (the third argument register) was exact after 900 versions. Afterwards the order of the declarations hardly matters.
+
+## Equal text, other code: the place of a copy in a batch (2026-12-17)
+
+`research/stackslots/poscheck.py` compiles 60 equal copies of a body in one run. For most functions all are equal. For profile_display_, draw_arena_, BSP_PlaceObjects_, cyl_bsp_coll_node_, draw_sniper_bullets_, damage_area_ and a few others 1 to 8 of 60 are
+compiled differently (score 57 or 4,548 for the same text). This is the dependence on heap addresses of D42. The usual code is the one that the real file gives. So a search loses a few percent of its versions for such functions, and nothing is gained
+by looking at the rare codes: 1,000 copies of each of 22 open functions gave no rare code that is closer to the original.
+
+## ai_decomp: two defects fixed there (cb987a0, 2026-12-17)
+
+On the owner's request, from a separate clone and after its agent had committed. `__FILE__` in copies is translated back. The second defect was not a missing layout, as the review of 2026-12-17 says: one of two test copies had the rare code above.
+Now 7 of 10 copies have to agree. traverse.c 59 of 59, timer.c 7 of 10 (three names are macros).

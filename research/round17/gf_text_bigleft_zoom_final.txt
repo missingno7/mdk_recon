@@ -1,0 +1,56 @@
+{
+<<
+    int x, pitch, offset, above, below, h, top, w, dx, dy, v, u[[S=, start~~]];
+    unsigned short *screen, *line, *dest;
+    unsigned char *src, *row, pixel;
+    Glyph *g;
+>>
+    if (!fonts_ready)
+        gf_font_init();
+    if (zoom <= 0.05)
+        return;
+    if (zoom == 1.0) {
+        gf_text_bigleft(highlight, left, y, text);
+        return;
+    }
+    x = left;
+    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+    while (*text) {
+        offset = ((int *)fontbig)[(unsigned char)*text++];
+        if (!offset)
+            x += 6 * zoom;
+        else {
+            g = (Glyph *)(fontbig + offset);
+            above = g->above;
+            below = g->below;
+            w = g->width;
+            h = above + below + 1;
+            top = y - g->above * zoom;
+            dx = dy = 65536.0f / zoom;
+            [[S?start~~offset]] = (above << 16) - (y - top) * dy;
+            line = screen + top * pitch + x;
+            src = g->pixels;
+            for (v = [[S?start~~offset]]; v < (h << 16); v += dy) {
+                dest = line;
+                if (v > 0) {
+                    offset = v >> 16;
+                    offset *= g->width;
+                    row = src + offset;
+                } else
+                    row = src;
+                for (u = 0; u < (w << 16); u += dx) {
+                    pixel = row[u >> 16];
+                    if (pixel)
+                        *dest = palette_remap[pixel];
+                    ++dest;
+                }
+                line += pitch;
+            }
+            x += w * zoom;
+        }
+    }
+    unlockFrame();
+    if (highlight)
+        gf_text_highlight(left, y - 26 * zoom, (float)x, y + 5 * zoom);
+}

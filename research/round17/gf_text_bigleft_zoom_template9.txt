@@ -1,0 +1,99 @@
+{
+<<
+    int x, pitch;
+    unsigned short *screen;
+    int offset, above, below, h, top, w, dx, dy, v, u;
+    unsigned char *src, *row, pixel;
+    unsigned short *line, *dest;
+    Glyph *g;
+[[E=~~    int right;
+~~    int i, j;
+~~    int i;
+~~    int i, j, right;
+~~~~]][[S=~~    int start;
+]][[Y=~~    int yy;
+~~    int yy;
+~~    int yy;
+~~    int yy;
+]]>>
+[[Y?~~    yy = y;
+~~~~~~]]    if (!fonts_ready)
+        gf_font_init();
+[[Y?~~~~    yy = y;
+~~~~]]    if (zoom <= 0.05)
+        return;
+    if (zoom == 1.0) {
+        gf_text_bigleft(highlight, left, [[Y?y~~yy~~yy~~y~~y]], text);
+        return;
+    }
+[[Y?~~~~~~    yy = y;
+~~]]    x = left;
+    lockFrame(&screen, &pitch);
+    pitch >>= 1;
+    while (*text) {
+        offset = ((int *)fontbig)[(unsigned char)*text++];
+        if (!offset)
+            x += 6 * zoom;
+        else {
+            g = (Glyph *)(fontbig + offset);
+            above = g->above;
+            below = g->below;
+[[T=            w = g->width;
+            h = above + below + 1;
+~~            h = above + below + 1;
+            w = g->width;
+]][[            top = [[Y?y~~yy~~yy~~yy~~y]] - g->above * zoom;
+~~            top = [[Y?y~~yy~~yy~~yy~~y]];
+            top -= g->above * zoom;
+]]            dx = dy = 65536.0f / zoom;
+            [[S?offset~~start]] = (above << 16) - ([[Y?y~~yy~~yy~~yy~~y]] - top) * dy;
+            line = screen + top * pitch + x;
+            src = g->pixels;
+            for (v = [[S?offset~~start]]; v < (h << 16); v += dy) {
+                dest = line;
+                if (v > 0) {
+                    offset = v >> 16;
+                    offset *= g->width;
+                    row = src + offset;
+                } else
+                    row = src;
+                for (u = 0; u < (w << 16); u += dx) {
+                    pixel = row[u >> 16];
+                    if (pixel)
+                        *dest = palette_remap[pixel];
+                    ++dest;
+                }
+                line += pitch;
+            }
+            [[x += w * zoom~~x = x + w * zoom]];
+        }
+    }
+    unlockFrame();
+[[Y?~~~~~~~~    yy = y;
+]][[E?    if (highlight)
+        gf_text_highlight(left, [[Y?y~~yy~~yy~~yy~~yy]] - 26 * zoom, x, [[Y?y~~yy~~yy~~yy~~yy]] + 5 * zoom);
+~~    if (highlight) {
+        right = x;
+        gf_text_highlight(left, y - 26 * zoom, right, y + 5 * zoom);
+    }
+~~    if (highlight) {
+        i = y - 26 * zoom;
+        j = y + 5 * zoom;
+        gf_text_highlight(left, i, x, j);
+    }
+~~    if (highlight) {
+        i = y - 26 * zoom;
+        gf_text_highlight(left, i, x, y + 5 * zoom);
+    }
+~~    if (highlight) {
+        i = y - 26 * zoom;
+        right = x;
+        j = y + 5 * zoom;
+        gf_text_highlight(left, i, right, j);
+    }
+~~    if (highlight)
+        gf_text_highlight(left, (int)(y - 26 * zoom), (int)(float)x, (int)(y + 5 * zoom));
+~~    if (!highlight)
+        return;
+    gf_text_highlight(left, y - 26 * zoom, x, y + 5 * zoom);
+]]}

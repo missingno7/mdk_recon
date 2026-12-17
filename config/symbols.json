@@ -28204,43 +28204,55 @@
    ],
    "kind": "func",
    "va": "00415d8c",
-   "status": "confirmed",
-   "tu": "src/main/optutil.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x415de4 call 0x4743ac lockFrame, 0x415e30 call 0x4797c0 __CHP, 0x415e43 call 0x474450 unlockFrame, 0x415e59 call 0x41576c gf_font_init, 0x415e6f call 0x415a20 gf_text_bigleft. mac/pc_names high Mac +00062fb4 | gf_text PC 14/15 Mac 13/14 | bytes PC/Mac 612/612 | calls 5/2 | PS1 medium MESSAGE.CPP 782-939 | FP 65536, 6 | called by draw_stats_item, draw_heads_item, options_text_bigleft, options_text_bigcenx, gf_text_bigcen_zoom | calls gf_font_init, gf_text_bigleft | same spacing to gf_text_smallcen, gf_text_bigcen_zoom",
-   "witness": {
-    "public": "options_text_bigleft_",
-    "site": 4375675,
-    "target": 4283788
-   },
+   "status": "matched",
+   "tu": "src/main/gf_text.c",
+   "provenance": "promote / src/main/gf_text.c",
+   "evidence": "src/main/gf_text.c gf_text_bigleft_zoom_ full extent 612",
    "previous": {
     "aliases": [
      "large_scaled"
     ],
     "kind": "func",
     "va": "00415d8c",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/optutil.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#00415d8c gf_text_bigleft_zoom high | research/crosswalk/names.csv#00415d8c gf_text_bigleft_zoom medium | src/main/optutil.c menu_label_ field 0042c47b, addend 00000000",
+    "evidence": "PC callee edges 0x415de4 call 0x4743ac lockFrame, 0x415e30 call 0x4797c0 __CHP, 0x415e43 call 0x474450 unlockFrame, 0x415e59 call 0x41576c gf_font_init, 0x415e6f call 0x415a20 gf_text_bigleft. mac/pc_names high Mac +00062fb4 | gf_text PC 14/15 Mac 13/14 | bytes PC/Mac 612/612 | calls 5/2 | PS1 medium MESSAGE.CPP 782-939 | FP 65536, 6 | called by draw_stats_item, draw_heads_item, options_text_bigleft, options_text_bigcenx, gf_text_bigcen_zoom | calls gf_font_init, gf_text_bigleft | same spacing to gf_text_smallcen, gf_text_bigcen_zoom",
     "witness": {
      "public": "options_text_bigleft_",
      "site": 4375675,
      "target": 4283788
     },
     "previous": {
-     "aliases": [],
+     "aliases": [
+      "large_scaled"
+     ],
      "kind": "func",
      "va": "00415d8c",
      "status": "hypothesis",
      "tu": "src/main/optutil.c",
-     "provenance": "promote / src/main/optutil.c",
-     "evidence": "src/main/optutil.c menu_label_ field 0042c47b, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#00415d8c gf_text_bigleft_zoom high | research/crosswalk/names.csv#00415d8c gf_text_bigleft_zoom medium | src/main/optutil.c menu_label_ field 0042c47b, addend 00000000",
      "witness": {
-      "public": "menu_label_",
+      "public": "options_text_bigleft_",
       "site": 4375675,
       "target": 4283788
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "00415d8c",
+      "status": "hypothesis",
+      "tu": "src/main/optutil.c",
+      "provenance": "promote / src/main/optutil.c",
+      "evidence": "src/main/optutil.c menu_label_ field 0042c47b, addend 00000000",
+      "witness": {
+       "public": "menu_label_",
+       "site": 4375675,
+       "target": 4283788
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },

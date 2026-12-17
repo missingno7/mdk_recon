@@ -315,11 +315,13 @@ void gf_text_smallcen(int highlight, int y, char *text)
     gf_text_smallleft(highlight, (600 - gf_text_smallwidth(text)) / 2, y, text);
 }
 
-/* UNRESOLVED: code generation differs */
+/* 00415d8c */
 void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom)
 {
-    int x, pitch;
-    unsigned short *screen;
+    unsigned char *src, *row, pixel;
+    Glyph *g;
+    int x, offset, above, below, w, h, top, dx, dy, pitch, start, u, v;
+    unsigned short *screen, *line, *dest;
     if (!fonts_ready)
         gf_font_init();
     if (zoom <= 0.05)
@@ -332,39 +334,42 @@ void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom
     lockFrame(&screen, &pitch);
     pitch >>= 1;
     while (*text) {
-        int offset = ((int *)fontbig)[(unsigned char)*text];
-        ++text;
+        offset = ((int *)fontbig)[(unsigned char)*text++];
         if (!offset)
             x += 6 * zoom;
         else {
-            Glyph *g = (Glyph *)(fontbig + offset);
-            int above = g->above, below = g->below;
-            int h = above + below + 1;
-            int top = y - g->above * zoom;
-            int w = g->width;
-            int dx, dy, u, v;
-            unsigned char *src = g->pixels;
-            unsigned short *line = screen + top * pitch + x;
+            g = (Glyph *)(fontbig + offset);
+            above = g->above;
+            below = g->below;
+            w = g->width;
+            h = above + below + 1;
+            top = y - g->above * zoom;
             dx = dy = 65536.0f / zoom;
-            v = (above << 16) - (y - top) * dy;
-            while (v < (h << 16)) {
-                unsigned short *dest = line;
-                unsigned char *row = v > 0 ? src + (v >> 16) * g->width : src;
+            start = (above << 16) - (y - top) * dy;
+            line = screen + top * pitch + x;
+            src = g->pixels;
+            for (v = start; v < (h << 16); v += dy) {
+                dest = line;
+                if (v > 0) {
+                    offset = v >> 16;
+                    offset *= g->width;
+                    row = src + offset;
+                } else
+                    row = src;
                 for (u = 0; u < (w << 16); u += dx) {
-                    unsigned char pixel = row[u >> 16];
+                    pixel = row[u >> 16];
                     if (pixel)
                         *dest = palette_remap[pixel];
                     ++dest;
                 }
                 line += pitch;
-                v += dy;
             }
             x += w * zoom;
         }
     }
     unlockFrame();
     if (highlight)
-        gf_text_highlight(left, y - 26 * zoom, x, y + 5 * zoom);
+        gf_text_highlight(left, y - 26 * zoom, (float)x, y + 5 * zoom);
 }
 
 /* 00415ff0 */
