@@ -1,0 +1,19 @@
+{
+    char *end, first, save;
+
+    for (;;) {
+        while (isspace(*cmd))
+            cmd++;
+        first = *cmd;
+        if (!first)
+            return;
+        end = cmd;
+        while (*end && !isspace(*end))
+            end++;
+        save = *end;
+        *end = 0;
+        parse_option(cmd);
+        cmd = end;
+        *end = save;
+    }
+}

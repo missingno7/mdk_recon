@@ -1,0 +1,30 @@
+{
+    int nhot = arena->nhot;
+    struct hotspot_struct *hot = arena->hotlist;
+    float nz;
+    for (; nhot > 0; --nhot, ++hot) {
+        if (hot->type != 6) continue;
+        if (hot->param == 0) {
+            if (THROUGH_Z && THROUGH_Y && CROSS_NEG(x, hot->area.min.x)) return &arena_list.g_arenas[hot->id];
+        } else if (hot->param == 1) {
+            if (THROUGH_Z && THROUGH_Y && CROSS_POS(x, hot->area.min.x)) return &arena_list.g_arenas[hot->id];
+        } else if (hot->param == 2) {
+            if (THROUGH_Z && THROUGH_X && CROSS_NEG(y, hot->area.min.y)) return &arena_list.g_arenas[hot->id];
+        } else if (hot->param == 3) {
+            if (THROUGH_Z && THROUGH_X && CROSS_POS(y, hot->area.min.y)) return &arena_list.g_arenas[hot->id];
+        } else if (hot->param == 6) {
+            if (THROUGH_FLOOR && CROSS_NEG(z, hot->area.min.z - 0.5)) return &arena_list.g_arenas[hot->id];
+        } else if (hot->param == 7) {
+            if (THROUGH_FLOOR && CROSS_POS(z, hot->area.min.z - 0.5)) return &arena_list.g_arenas[hot->id];
+        } else if (hot->param == 5) {
+            if (!(THROUGH_Z && THROUGH_FLOOR)) continue;
+            nz = DIAGONAL_SIDE;
+            if (nz > 0) return &arena_list.g_arenas[hot->id];
+        } else {
+            if (!(THROUGH_Z && THROUGH_FLOOR)) continue;
+            nz = DIAGONAL_SIDE;
+            if (nz < 0) return &arena_list.g_arenas[hot->id];
+        }
+    }
+    return NULL;
+}

@@ -1,6 +1,6 @@
 # D49 proposal: six more original inline assembly routines in four functions (2026-12-17)
 
-**Not applied. `src/include/inasm.h`, its pin and the gate are unchanged, so nothing here counts as STRICT.**
+**Applied 2026-12-17 after the user approved D49. The routines are in `src/include/inasm_pc.h`, see docs/decisions.md. The text below is the proposal.**
 
 Four functions that no C version ever came near (best 26% to 74% equal instructions for three of them, after 10 rounds) contain inline assembly in the original.
 

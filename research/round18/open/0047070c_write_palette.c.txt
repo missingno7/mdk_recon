@@ -1,0 +1,41 @@
+{
+    PALETTEENTRY entries[256];
+    RGBQUAD *entry = palette_rgb + start;
+    unsigned adjusted;
+    unsigned short *remap = palette_remap + start;
+    int component, i;
+
+    if (brightness == 0) {
+        for (i = 0; i < count; i++) {
+            *remap++ = pack_color(source[0], source[1], source[2]);
+            entries[i].peRed = entry->rgbRed = *source++;
+            entries[i].peGreen = entry->rgbGreen = *source++;
+            entries[i].peBlue = entry->rgbBlue = *source++;
+            entry++;
+        }
+    } else {
+        int level = brightness << 4;
+        for (i = 0; i < count; i++) {
+            component = entry->rgbRed = *source++;
+            component += level;
+            if (component > 255) component = 255;
+            entries[i].peRed = component;
+            component = entry->rgbGreen = *source++;
+            component += level;
+            if (component > 255) component = 255;
+            entries[i].peGreen = component;
+            component = entry->rgbBlue = *source++;
+            component += level;
+            if (component > 255) component = 255;
+            entries[i].peBlue = component;
+            entry++;
+            adjusted = pack_color(entries[i].peRed, entries[i].peGreen,
+                                  entries[i].peBlue);
+            *remap++ = adjusted;
+        }
+    }
+
+    if (direct_draw_palette)
+        direct_draw_palette->lpVtbl->SetEntries(direct_draw_palette, 0,
+            start, count, entries);
+}

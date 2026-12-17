@@ -69,10 +69,10 @@ extern int cheat_mask, code_pending, ignore_cpu, force_hel;
 #include "mouse.h"
 #include "keys.h"
 #include "joystick.h"
-extern int sniper_mode, restore_frames;
-extern void *saved_screen;
+#include "inasm_pc.h"
+extern int sniper_mode, damp_snipergo;
+extern byte *scope_main;
 extern unsigned short fp_mode;
-extern unsigned fp_control;
 
 void nextDemo(void);
 void pause_message_clear(void);
@@ -80,12 +80,11 @@ void pause_message(void);
 void setup_stub(void);
 
 void frame_hook(void);
-void save_progress(int);
 void cycle_brightness(void);
-void copy_saved_frame(void *);
+void present_indexed_frame(const byte *);
 void optload_action(void);
 void optmenu_action(void);
-void front_menu(void);
+void options_action(void);
 void optsave_action(void);
 void abortconfirm_action(void);
 void optsound_action(void);
@@ -95,7 +94,7 @@ void joy_menu(void);
 void optmouse_action(void);
 void optperf_action(void);
 void opthelp_action(void);
-void d3d_menu(void);
+void update_d3d_options(void);
 void traversal_action(void);
 int FALL3D_Action(void);
 void FALL3D_Init(void);
@@ -105,22 +104,18 @@ void intro_frame(void);
 int stats_action(void);
 void finish_action(void);
 
-/* UNRESOLVED: Direct x87 control-word accesses and menu dispatch differ. */
-static void event_loop(void)
+void event_loop(void)
 {
     char path[256];
-    enum submodetype menu;
 
-    /* Retail sets the x87 control word directly. */
-    fp_control = _control87(0, 0);
-    fp_mode = _PC_64 | _RC_CHOP;
-    fp_control = (fp_control & ~(_MCW_PC | _MCW_RC)) | fp_mode;
-    _control87(fp_control, _MCW_PC | _MCW_RC);
-    fp_control |= _RC_CHOP;
-    _control87(fp_control, _MCW_RC);
+    inasm_fnstcw();
+    fp_mode = 0xf00;
+    fp_control = (fp_control & ~0xf00) | fp_mode;
+    inasm_fldcw();
+    inasm_fp_truncate();
+    state.quit_game = 0;
     state.interobject_polysort = 1;
     state.bsp_split_aliens = 1;
-    state.quit_game = 0;
     do {
         pumpEvents();
         mouse_key_read();
@@ -166,22 +161,21 @@ static void event_loop(void)
             if (keys.help_key)
                 opthelp_init();
             else if (keys.save_key)
-                save_progress(0);
+                optsave_init(0);
             else if (keys.load_key)
                 open_load();
             else if (keys.abort_key)
                 abortconfirm_init();
             else if (keys.brightness_key) {
                 cycle_brightness();
-                if (state.game_state == ModeTraversal && sniper_mode && restore_frames > 1)
-                    copy_saved_frame(saved_screen);
+                if (state.game_state == ModeTraversal && sniper_mode && damp_snipergo > 1)
+                    present_indexed_frame(scope_main);
             } else if (keys.options_key)
                 optmenu_init();
         }
 
-        menu = state.menu_mode;
-        if (menu) {
-            switch (menu) {
+        if (state.menu_mode) {
+            switch (state.menu_mode) {
             case SubModeLoad: optload_action(); SOUND_Process(NULL); break;
             case SubModeOptions: optmenu_action(); SOUND_Process(NULL); break;
             case SubModeSave: optsave_action(); SOUND_Process(NULL); break;
@@ -193,7 +187,7 @@ static void event_loop(void)
             case SubModePerf: optperf_action(); SOUND_Process(NULL); break;
             case SubModeDisplay: optdispl_action(); SOUND_Process(NULL); break;
             case SubModeHelp: opthelp_action(); SOUND_Process(NULL); break;
-            case SubModeD3D: d3d_menu(); break;
+            case SubModeD3D: update_d3d_options(); break;
             }
         } else if (state.game_state == ModeFreefall) {
             if (FALL3D_Action()) {
@@ -236,7 +230,7 @@ static void event_loop(void)
                         stats_init(0);
                     else {
                         state.level_index = 5;
-                        save_progress(1);
+                        optsave_init(1);
                         state.game_state = ModeLastSave;
                     }
                 } else
@@ -251,7 +245,7 @@ static void event_loop(void)
         } else if (state.game_state == ModeIntro)
             intro_frame();
         else
-            front_menu();
+            options_action();
     } while (!state.quit_game);
 
     SavePath("LASTGAME", path);

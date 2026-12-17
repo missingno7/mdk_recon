@@ -915,3 +915,40 @@ Ten Astra workers continued their sessions with docs/briefs/audit21_round2.md an
 **savegame.c owns its variables.** With read_config_ exact, the D39 order check found 24 unexplained bytes between the data of readcfg.c and soundset.c. They are six variables of savegame.c (0057f350 to 0057f365) that our source only declared `extern`.
 Defined there, the object has the 16-byte alignment that the address needs, with no extra measure. Their order follows the compiler's rule (size rank, group of 25 declarations, hash of the name; research/datalayout). Our own labels saveLength, saveSum and
 saveUsed contradict the original order and were no evidence, so the source now calls them saveSize, checksum and saveFill. The catalog keeps the old labels, because symbols.py refuses to rename confirmed entries.
+## D49 (approved by the user 2026-12-17): six more inline assembly routines of the original
+
+Approval in the user's words: "If the original code most likely had the inline assembly we can use it, just don't use it as a shortcut."
+Every routine was checked again against that condition before it was added. Evidence and limits: research/inasm/d49/REPORT.md.
+
+- **Pixel conversion** (`inasm_remap_row`, `inasm_remap_pixels`, `inasm_remap_frame`): EBP is a data pointer and counters live at [esp], which no accepted C function has.
+  The row loop writes the same address as `[esi+ecx]` and as `[ecx+esi+1]` in neighbouring instructions. Both loops of `present_indexed_frame_` do it, no other function of the program does.
+- **Control word** (`inasm_fnstcw`, `inasm_fldcw`, `inasm_fp_truncate`): the compiler never emits FNSTCW or FLDCW for a variable. `fp_control |= 0xc00` in C gives `or byte ptr [m],0Ch`, while the original
+  has `or dword ptr [m],0C00h`, so the OR is part of the assembly.
+- **What is deduced and not proven:** the names, the split, and `modify [edx]` on `inasm_fldcw`. Without EDX in a modify list 1 goes to another register (49 bytes differ). Tested without success: no list, EAX, EBX, ECX, EAX+ECX+EDX, one joined routine, a parameter
+  in EDX, `_asm { }` statements in five splits (Watcom 11.0 accepts them when a semicolon follows), and 168 C spellings of the block. Lists with EDX and without ECX all give the original code. The list adds no instruction and replaces no C.
+
+Form: a second header, `src/include/inasm_pc.h`. In `inasm.h` the new names changed the order of the variables of drawbsp.c (the gate refused draw_trilist_), so the original did not have them in the shared header either. `inasm.h` and its D45 pin are unchanged.
+`config/inline_routines.json` pins each header with its own routine list and `tools/gate.py` holds each to its own list of instructions. All other checks are unchanged, and the statement pattern is too. Tests: altered, renamed and misplaced routines of both headers are refused.
+This header changes the D34 header digest, so the three pins named under D45 were refreshed. `sources` and the derived order are unchanged.
+
+**Matched:** event_loop_ (1,548 B), present_indexed_frame_ (488 B), showBitmap_ (164 B), expand_video_pixels_ (128 B). **1,240 accepted.** Five old invented names in main.c are replaced by the catalog's names. `event_loop` is no longer `static`, for which there was no evidence.
+
+This is no precedent for the eight functions that are still open. `asmscan.py` finds nothing in them that a compiler would not write.
+
+## 2026-12-17: ties in the remaining functions
+In six of the eight open functions the instructions are right and only registers or stack homes differ. The other two are set_palette_range_ and check_connect_.
+The allocator sorts its list with an unstable sort, so the place of a compiler temporary depends on the total number of names. A rewrite that leaves the code equal but changes that number can repair homes that no declaration order reaches.
+
+- `research/stackslots/formorder.py` uses this: it samples structures from a template, keeps those with the right instructions, and computes the best declaration order of each. calc_camera_: 3,901 structures, best 5 homes wrong (the known best has 4). DAMP_ControlSnowBoard_: 1,039 and
+  4,456 structures with the right instructions, no exact one (680 ordered, best 13 homes wrong).
+- `ties.py` on the corrected versions, up to 2,185,020 sets: write_palette_ 15, parse_command_line_ 10, STREAM_init_ 22, traversal_load_ 55, all without gain. set_palette_range_ 312 to 293.
+- set_palette_range_: an address formed with a shift and integer arithmetic scores 116 against 224 for every pointer form, but it is 4 bytes short. No natural form found yet.
+- The best valid version of each open function is in `research/round18/open/`. The starting points in `build/best` are replaced by them, except check_connect_, write_palette_ and parse_command_line_, whose scores are equal or better there.
+### D49, second part: the link order confirms the assembly; the frozen D34 ranks are corrected
+Before the push `verify.py --objcert` refused with "derivation differs from frozen order". All 3,584 .idata bytes, the 109 thunks and the order of all 109 imports were equal. Only `module_rank` was one lower for 68 imports.
+
+- The reason is the library module `cntrl87` (`_control87`). Our old C version of event_loop_ called it, so the linker took it early, as module 112. Now `signal` is the first to need it, and it stands between `abort` and `i8d`.
+- **The original has exactly that order:** abort 0048405f, _control87 00484077, __I8D 004840c4. The only call of `_control87` in the whole program is in `signal` (0048284f). This evidence does not depend on the code of event_loop_. It shows that the original did not
+  call the library function there. The frozen record held the mistake of our draft.
+- Correction: these 68 `module_rank` numbers in research/idata1/order.json, each lower by one, nothing else. No field leaves the comparison and no check is relaxed. It changes a frozen reference, so the user approved this one edit separately (2026-12-17). The script checked that every other compared field was equal.
+- **General:** the place of a library module in the original image tells which function was the first to need it. This can refute or support a library call in a draft.

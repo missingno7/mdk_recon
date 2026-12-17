@@ -6,6 +6,7 @@ extern long video_left, video_top, previous_video_left, previous_video_top;
 extern Surface *primary_surface, *back_surface, *render_target;
 extern int double_buffered;
 #include "state.h"
+#include "inasm_pc.h"
 /* Two screen positions, each an x, y pair. */
 typedef struct { long x, y; } ScreenPos;
 #define VIDEO_POS (*(ScreenPos *)&video_left)
@@ -77,14 +78,12 @@ void end_frame(void)
         primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
 }
 
-/* The inner conversion loops in the retail body have evidence of assembly. */
-/* UNRESOLVED: shape */ void present_indexed_frame(const byte *bitmap)
+void present_indexed_frame(const byte *bitmap)
 {
     SurfaceDesc desc;
+    int pitch, row;
     const byte *src;
     unsigned short *dest;
-    int pitch, row;
-    unsigned column;
 
     previous_video_left = video_left;
     previous_video_top = video_top;
@@ -100,14 +99,7 @@ void end_frame(void)
     dest = desc.pixels;
     pitch = desc.pitch >> 1;
     for (row = 0; row < 480; ++row) {
-        for (column = 640; column != 0;) {
-            unsigned short first, second;
-            column -= 2;
-            first = palette_remap[src[column]];
-            second = palette_remap[src[column + 1]];
-            dest[column] = first;
-            dest[column + 1] = second;
-        }
+        inasm_remap_row(dest, src, 640, palette_remap);
         src += 640;
         dest += pitch;
     }
@@ -122,14 +114,7 @@ void end_frame(void)
         dest = desc.pixels;
         pitch = desc.pitch >> 1;
         for (row = 0; row < 480; ++row) {
-            for (column = 640; column != 0;) {
-                unsigned short first, second;
-                column -= 2;
-                first = palette_remap[src[column]];
-                second = palette_remap[src[column + 1]];
-                dest[column] = first;
-                dest[column + 1] = second;
-            }
+            inasm_remap_row(dest, src, 640, palette_remap);
             src += 640;
             dest += pitch;
         }
@@ -175,50 +160,19 @@ void clear_frame_color(void)
     fx.fill_color = (palette_rgb[16].rgbRed << 16) | (palette_rgb[16].rgbGreen << 8) | palette_rgb[16].rgbBlue;
     render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
 }
-/* UNRESOLVED: shape */
 void showBitmap(byte *src)
 {
-    unsigned short *frame, *dest;
-    int pitch, row, group;
+    unsigned short *frame;
+    int pitch;
+
     lockFrame(&frame, &pitch);
     pitch >>= 1;
-    dest = frame;
-    pitch -= 600;
-    for (row = 0; row < 360; ++row) {
-        for (group = 0; group < 150; ++group) {
-            unsigned short first = palette_remap[src[0]];
-            unsigned short second = palette_remap[src[1]];
-            unsigned short third = palette_remap[src[2]];
-            unsigned short fourth = palette_remap[src[3]];
-            dest[0] = first;
-            dest[1] = second;
-            dest[2] = third;
-            dest[3] = fourth;
-            src += 4;
-            dest += 4;
-        }
-        dest += pitch;
-    }
+    inasm_remap_frame(frame, src, palette_remap, pitch * 2 - 1200);
     unlockFrame();
 }
-/* UNRESOLVED: shape */
 void expand_video_pixels(unsigned short *dest, const byte *src, unsigned count)
 {
-    while (count >= 4) {
-        unsigned short first = palette_remap[src[0]];
-        unsigned short second = palette_remap[src[1]];
-        unsigned short third = palette_remap[src[2]];
-        unsigned short fourth = palette_remap[src[3]];
-        dest[0] = first;
-        dest[1] = second;
-        dest[2] = third;
-        dest[3] = fourth;
-        src += 4;
-        dest += 4;
-        count -= 4;
-    }
-    while (count--)
-        *dest++ = palette_remap[*src++];
+    inasm_remap_pixels(dest, src, palette_remap, count);
 }
 
 void draw_palette_span(unsigned short *dest, int color, int count)

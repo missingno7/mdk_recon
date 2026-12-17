@@ -521,13 +521,18 @@ class Proof(unittest.TestCase):
 
     def test_d45_inline_routines(self):
         """Only the pinned header's exact statements pass, and only after preprocessing."""
-        pin = gate.load_json(gate.INLINE)
-        header = gate.ROOT/pin["header"]
+        pins = gate.load_json(gate.INLINE)["headers"]
+        headers = [gate.ROOT/p["header"] for p in pins]
+        header = headers[0]
         text = header.read_text(encoding="latin-1")
         allowed = gate.inline_routines()
-        self.assertEqual(list(allowed),pin["routines"])
-        self.assertEqual(len(allowed),6)
-        self.assertFalse(gate.policy(header))
+        self.assertEqual(list(allowed),pins[0]["routines"]+pins[1]["routines"])
+        self.assertEqual(len(allowed),12)
+        for path in headers:
+            self.assertFalse(gate.policy(path))
+            self.assertTrue(gate.violations(path.read_text(encoding="latin-1")))
+        # each header is held to its own routines
+        self.assertTrue(gate.violations(text,gate.inline_routines(headers[1]).values()))
         # a source file may not define one, not even with the reviewed text
         self.assertTrue(gate.violations(text))
         self.assertTrue(gate.policy(self.source(text)))
@@ -539,6 +544,11 @@ class Proof(unittest.TestCase):
                         ("aux inasm_MAT_dot","aux inasm_MAT_dot2"),('"fxch st(1)"','0xd9 0xc9')]:
             self.assertIn(old,text)
             self.assertTrue(gate.violations(text.replace(old,new,1),allowed.values()),new)
+        pc = headers[1].read_text(encoding="latin-1")
+        for old,new in [('"next: xor ebx,ebx"','"next: xor edx,edx"'),('"dec   dword ptr 4[esp]"','"db 0FFh"'),
+                        ("parm [] modify [edx]","parm []"),("aux inasm_fldcw","aux inasm_fldcw2")]:
+            self.assertIn(old,pc)
+            self.assertTrue(gate.violations(pc.replace(old,new,1),allowed.values()),new)
         for more in ['#pragma aux g = "nop" parm [eax];',"__asm { nop }","#pragma aux g = 0x90 parm [eax];"]:
             self.assertTrue(gate.violations(text+"\n"+more,allowed.values()),more)
         # hidden in another header: caught after preprocessing
@@ -551,7 +561,7 @@ class Proof(unittest.TestCase):
                 gate.inline_routines()
         # no other file in the tree defines an inline routine
         for path in gate.SRC.rglob("*.[ch]"):
-            if path != header:
+            if path not in headers:
                 self.assertNotIn("pragma aux body",gate.violations(path.read_text(encoding="latin-1")),path)
 
     def test_preprocessor_policy(self):

@@ -24054,10 +24054,20 @@
    "kind": "func",
    "va": "00401cb8",
    "aliases": [],
-   "status": "label",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00401cb8 event_loop high",
-   "name_class": "original"
+   "status": "matched",
+   "provenance": "promote / src/main/main.c",
+   "evidence": "src/main/main.c event_loop_ full extent 1548",
+   "name_class": "original",
+   "tu": "src/main/main.c",
+   "previous": {
+    "kind": "func",
+    "va": "00401cb8",
+    "aliases": [],
+    "status": "label",
+    "provenance": "original",
+    "evidence": "research/mac/pc_names.csv#00401cb8 event_loop high",
+    "name_class": "original"
+   }
   },
   "evict_texture": {
    "aliases": [],
@@ -24178,27 +24188,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0046fae0",
-   "status": "confirmed",
-   "tu": "src/main/fall_3d.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Movie and intro background helper. Four byte indices expand into words through palette_remap in loop from 0046fafd. / PC use beyond seed FALL3D_DrawIntroBackground 00410ec7 call 0x46fae0 expand_video_pixels, show_movie_frame 00477187 call 0x46fae0 expand_video_pixels",
-   "witness": {
-    "public": "FALL3D_DrawIntroBackground_",
-    "site": 4263466,
-    "target": 4651744
-   },
+   "status": "matched",
+   "tu": "src/main/winvideo.c",
+   "provenance": "promote / src/main/winvideo.c",
+   "evidence": "src/main/winvideo.c expand_video_pixels_ full extent 128",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046fae0",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/fall_3d.c",
-    "provenance": "promote / src/main/fall_3d.c",
-    "evidence": "src/main/fall_3d.c FALL3D_DrawIntroBackground_ field 00410e2a, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Movie and intro background helper. Four byte indices expand into words through palette_remap in loop from 0046fafd. / PC use beyond seed FALL3D_DrawIntroBackground 00410ec7 call 0x46fae0 expand_video_pixels, show_movie_frame 00477187 call 0x46fae0 expand_video_pixels",
     "witness": {
      "public": "FALL3D_DrawIntroBackground_",
      "site": 4263466,
      "target": 4651744
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046fae0",
+     "status": "hypothesis",
+     "tu": "src/main/fall_3d.c",
+     "provenance": "promote / src/main/fall_3d.c",
+     "evidence": "src/main/fall_3d.c FALL3D_DrawIntroBackground_ field 00410e2a, addend 00000000",
+     "witness": {
+      "public": "FALL3D_DrawIntroBackground_",
+      "site": 4263466,
+      "target": 4651744
+     }
     }
    }
   },
@@ -26124,6 +26143,34 @@
     "public": "optdispl_action_",
     "site": 4349153,
     "target": 5718598
+   }
+  },
+  "fp_control": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004d3a3c",
+   "status": "hypothesis",
+   "tu": "src/main/main.c",
+   "provenance": "promote / src/main/main.c",
+   "evidence": "src/main/main.c event_loop_ field 00401cc8, addend 00000000",
+   "witness": {
+    "public": "event_loop_",
+    "site": 4201672,
+    "target": 5061180
+   }
+  },
+  "fp_mode": {
+   "aliases": [],
+   "kind": "data",
+   "va": "004d1b54",
+   "status": "hypothesis",
+   "tu": "src/main/main.c",
+   "provenance": "promote / src/main/main.c",
+   "evidence": "src/main/main.c event_loop_ field 00401ce4, addend 00000000",
+   "witness": {
+    "public": "event_loop_",
+    "site": 4201700,
+    "target": 5053268
    }
   },
   "fprintf": {
@@ -42971,27 +43018,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0046f6b8",
-   "status": "confirmed",
-   "tu": "src/main/traverse.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Saves both prior origin coordinates, maps through palette_remap in two 640-wide surface paths at 0046f759 and 0046f82a. / PC use beyond seed 00401cb8 0040204e call 0x46f6b8 present_indexed_frame, 0041d4d8 0041d562 call 0x46f6b8 present_indexed_frame, airstrike_anim 00439b3d call 0x46f6b8 present_indexed_frame",
-   "witness": {
-    "public": "traversal_resume_",
-    "site": 4308173,
-    "target": 4650680
-   },
+   "status": "matched",
+   "tu": "src/main/winvideo.c",
+   "provenance": "promote / src/main/winvideo.c",
+   "evidence": "src/main/winvideo.c present_indexed_frame_ full extent 488",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046f6b8",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/traverse.c",
-    "provenance": "promote / src/main/traverse.c",
-    "evidence": "src/main/traverse.c resume_game_ field 0041bccd, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Saves both prior origin coordinates, maps through palette_remap in two 640-wide surface paths at 0046f759 and 0046f82a. / PC use beyond seed 00401cb8 0040204e call 0x46f6b8 present_indexed_frame, 0041d4d8 0041d562 call 0x46f6b8 present_indexed_frame, airstrike_anim 00439b3d call 0x46f6b8 present_indexed_frame",
     "witness": {
      "public": "traversal_resume_",
      "site": 4308173,
      "target": 4650680
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046f6b8",
+     "status": "hypothesis",
+     "tu": "src/main/traverse.c",
+     "provenance": "promote / src/main/traverse.c",
+     "evidence": "src/main/traverse.c resume_game_ field 0041bccd, addend 00000000",
+     "witness": {
+      "public": "traversal_resume_",
+      "site": 4308173,
+      "target": 4650680
+     }
     }
    }
   },
@@ -46944,27 +47000,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0046fa3c",
-   "status": "confirmed",
-   "tu": "src/main/finish.c",
-   "provenance": "MDKD3D independent review, proof2",
-   "evidence": "Body 46fa3c locks frame 46fa4f, halves pitch and uses palette_remap 46fa59 across 360 rows 46fa70 before unlock 46face.",
-   "witness": {
-    "public": "finish_run_flic_",
-    "site": 4683707,
-    "target": 4651580
-   },
+   "status": "matched",
+   "tu": "src/main/winvideo.c",
+   "provenance": "promote / src/main/winvideo.c",
+   "evidence": "src/main/winvideo.c showBitmap_ full extent 164",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0046fa3c",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/finish.c",
-    "provenance": "promote / src/main/finish.c",
-    "evidence": "src/main/finish.c play_finish_ field 004777bb, addend 00000000",
+    "provenance": "MDKD3D independent review, proof2",
+    "evidence": "Body 46fa3c locks frame 46fa4f, halves pitch and uses palette_remap 46fa59 across 360 rows 46fa70 before unlock 46face.",
     "witness": {
      "public": "finish_run_flic_",
      "site": 4683707,
      "target": 4651580
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0046fa3c",
+     "status": "hypothesis",
+     "tu": "src/main/finish.c",
+     "provenance": "promote / src/main/finish.c",
+     "evidence": "src/main/finish.c play_finish_ field 004777bb, addend 00000000",
+     "witness": {
+      "public": "finish_run_flic_",
+      "site": 4683707,
+      "target": 4651580
+     }
     }
    }
   },

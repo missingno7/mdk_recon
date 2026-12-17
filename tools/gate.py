@@ -27,28 +27,33 @@ BANNED = [
 
 INLINE = CONFIG/"inline_routines.json"
 ROUTINE = re.compile(r'#[ \t]*pragma[ \t]+aux[ \t]+(\w+)[ \t]*=[ \t]*((?:"[^"\n]*"[ \t]*)+)(parm[^"\n;]*);')
-MNEMONICS = {"fld", "fmul", "fadd", "faddp", "fsubp", "fxch", "fstp", "fistp", "mov"}
+MNEMONICS = {"D45": {"fld", "fmul", "fadd", "faddp", "fsubp", "fxch", "fstp", "fistp", "mov"},
+             "D49": {"mov", "push", "add", "sub", "or", "xor", "inc", "dec", "jb", "jae", "je", "jne", "fnstcw", "fldcw"}}
 
 
 def splice(text):
     return re.sub(r"\\\r?\n", "", text)
 
 
-def inline_routines():
-    """D45: the reviewed original inline routines, as exact statements. Any change to the header needs a new pin."""
-    pin = load_json(INLINE)
-    path = ROOT/pin["header"]
-    if sha256_file(path) != pin["sha256"]:
-        raise ValueError(f"{pin['header']} differs from its D45 pin")
-    found = {}
-    for m in ROUTINE.finditer(splice(path.read_text(encoding="latin-1"))):
-        ops = [line.split()[0] for line in re.findall(r'"([^"]*)"', m[2])]
-        if not MNEMONICS.issuperset(ops):
-            raise ValueError(f"unreviewed instruction in {m[1]}")
-        found[m[1]] = " ".join(m[0].split())
-    if list(found) != pin["routines"]:
-        raise ValueError("inline routines differ from the D45 list")
-    return found
+def inline_routines(header=None):
+    """D45, D49: the reviewed original inline routines, as exact statements. Any change to a header needs a new pin.
+    With header: only those of that file."""
+    out = {}
+    for pin in load_json(INLINE)["headers"]:
+        path = ROOT/pin["header"]
+        if sha256_file(path) != pin["sha256"]:
+            raise ValueError(f"{pin['header']} differs from its {pin['decision']} pin")
+        found = {}
+        for m in ROUTINE.finditer(splice(path.read_text(encoding="latin-1"))):
+            lines = [re.sub(r"^\s*[a-z]\w*:\s*", "", line) for line in re.findall(r'"([^"]*)"', m[2])]   # without labels
+            if not MNEMONICS[pin["decision"]].issuperset(line.split()[0] for line in lines if line):
+                raise ValueError(f"unreviewed instruction in {m[1]}")
+            found[m[1]] = " ".join(m[0].split())
+        if list(found) != pin["routines"] or found.keys() & out.keys():
+            raise ValueError(f"inline routines differ from the {pin['decision']} list")
+        if header in (None, path):
+            out.update(found)
+    return out
 
 
 def violations(text, inline=()):
@@ -80,8 +85,9 @@ def policy(path):
         return []
     if path.suffix.lower() not in (".c", ".h"):
         return ["expected C, header or assembly source"]
-    if path.resolve() == (ROOT/load_json(INLINE)["header"]).resolve():
-        return violations(path.read_text(encoding="latin-1"), inline_routines().values())
+    for pin in load_json(INLINE)["headers"]:
+        if path.resolve() == (ROOT/pin["header"]).resolve():
+            return violations(path.read_text(encoding="latin-1"), inline_routines(ROOT/pin["header"]).values())
     return violations(path.read_text(encoding="latin-1"))
 
 

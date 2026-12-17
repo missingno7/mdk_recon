@@ -1,0 +1,25 @@
+{
+    int i;
+    RGBQUAD *entry = palette_rgb + start;
+    unsigned short *remap = palette_remap + start;
+    int channel;
+
+    for (i = 0; i < count; ++i) {
+        unsigned color = pack_color(source[0], source[1], source[2]);
+        *remap++ = color;
+        channel = *source++;
+        entry->rgbRed = channel;
+        channel = *source++;
+        entry->rgbGreen = channel;
+        channel = *source++;
+        entry->rgbBlue = channel;
+        entry++;
+    }
+    if (palette_dirty_count) {
+        palette_dirty_count = 256;
+        palette_dirty_start = 0;
+    } else {
+        palette_dirty_count = count;
+        palette_dirty_start = start;
+    }
+}

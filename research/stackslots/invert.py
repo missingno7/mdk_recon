@@ -37,7 +37,7 @@ def setup(tu,src,public,va,out):
     B.start((tu,src,public,va)); u=B.UNIT; keep=[]; s=u.score; u.score=lambda g,n:(keep.append(bytes(g)),s(g,n))[1]
     B.inplace(u.src[u.h+len(u.head):u.b]); ours,orig=slots(keep[-1]),slots(pe.load().read_va(va,u.size))
     bad=[(a,b) for a,b in zip(ours,orig) if a[:2]!=b[:2]]
-    if bad or len(ours)!=len(orig): print('warning: the instructions differ too',len(bad))
+    if bad or len(ours)!=len(orig): print('warning: the instructions differ too',len(bad),file=sys.stderr)
     move=defaultdict(Counter)
     for (_,_,a),(_,_,b) in zip(ours,orig):
         if a is not None and b is not None: move[a][b]+=1

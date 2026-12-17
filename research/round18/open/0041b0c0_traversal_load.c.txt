@@ -1,0 +1,537 @@
+{
+    char name[32];
+    int k, aid;
+    byte templut[768];
+    byte *dtiptr, *workptr;
+    int j, total, hn, level;
+    arena_struct *arena;
+    int an, i;
+    char path[256];
+    int current;
+
+    switch (skill) {
+    case 0:
+        town_ticks = town_duration = last_time_left = 81000.0f;
+        break;
+    case 1:
+        town_ticks = town_duration = last_time_left = 54000.0f;
+        break;
+    case 2:
+        town_ticks = town_duration = last_time_left = 36000.0f;
+        break;
+    }
+
+    level = level_order[level_index];
+    loading.active = 1;
+    loading.text = "LOAD_MSG";
+    sprintf(path, "MISC\\LOAD_%d.LBB", level);
+    read_bin_lbm_cd(path, &loading.pict_width, &loading.pict_height, &loading.pict, templut);
+    setPalette(templut);
+    current = 0;
+    total = 13;
+    loading_update_one(current, total);
+    sprintf(path, "%s\\LEVEL%d\\LEVEL%dS.MTI", travname, level, level);
+    load_mats_levelx_mem(path, "TLEVEL.MTI", (Allocate)memblock_level);
+    loading_update_one(++current, total);
+    sprintf(path, "%s\\TRAVSPRT.BNI", travname);
+    binfile_init_level(path);
+    loading_update_one(++current, total);
+    sprintf(path, "%s\\LEVEL%d\\LEVEL%d.CMI", travname, level, level);
+    read_bin_file_levelx_mem_size(path, "TLEVEL.CMI", &command_table, (Allocate)memblock_level, &command_size);
+    loading_update_one(++current, total);
+    trav_init_sounds();
+    loading_update_one(++current, total);
+    sprintf(path, "%s\\LEVEL%d\\LEVEL%d.DTI", travname, level, level);
+    read_bin_file_levelx_mem(path, "TLEVEL.DTI", &g_dti, (Allocate)memblock_level);
+    loading_update_one(++current, total);
+    sprintf(path, "%s\\LEVEL%d\\LEVEL%dO.MTO", travname, level, level);
+    load_overlay_init(path, "TLEVEL.mto");
+    loading_update_one(++current, total);
+
+    dtiptr = DTI_SECTION(7);
+    g_arena_palette_count = *(int *)dtiptr;
+    dtiptr += 4;
+    dtiptr[0] = dtiptr[1] = dtiptr[2] = 0;
+    g_base_palette = dtiptr;
+
+    workptr = DTI_SECTION(4);
+    aid = *(int *)workptr; workptr += 4;
+    damp_loc.pos.x = *(float *)workptr; workptr += 4;
+    damp_loc.pos.y = *(float *)workptr; workptr += 4;
+    damp_loc.pos.z = *(float *)workptr; workptr += 4;
+    damp_loc.vpn = *(float *)workptr; workptr += 4;
+    g_sky_top_color = *(int *)workptr; workptr += 4;
+    g_sky_bottom_color = *(int *)workptr; workptr += 4;
+    g_sky_horizon_row = *(int *)workptr; workptr += 4;
+    g_sky_offset = *(int *)workptr; workptr += 4;
+    g_sky_wrap_width = *(int *)workptr; workptr += 4;
+    g_sky_height = *(int *)workptr; workptr += 4;
+    secondary_top = *(int *)workptr; workptr += 4;
+    secondary_bottom = *(int *)workptr; workptr += 4;
+
+    sky_texture_offset = (g_sky_wrap_width + 4) * g_sky_height;
+    g_sky_top_color |= (unsigned)g_sky_top_color << 8;
+    g_sky_top_color |= (unsigned)g_sky_top_color << 16;
+    g_sky_bottom_color |= (unsigned)g_sky_bottom_color << 8;
+    g_sky_bottom_color |= (unsigned)g_sky_bottom_color << 16;
+    if (secondary_top > 0) {
+        sky_texture_shifted = 1;
+        secondary_top |= (unsigned)secondary_top << 8;
+        secondary_top |= (unsigned)secondary_top << 16;
+        secondary_bottom |= (unsigned)secondary_bottom << 8;
+        secondary_bottom |= (unsigned)secondary_bottom << 16;
+    } else
+        sky_texture_shifted = 0;
+
+    {
+        int r, g, b;
+        for (i = 0; i < 4; i++) {
+            r = *(int *)workptr; workptr += 4;
+            g = *(int *)workptr; workptr += 4;
+            b = *(int *)workptr; workptr += 4;
+            k = *(int *)workptr; workptr += 4;
+            glass_rgba_or_stream_alpha[i][0] = b;
+            glass_rgba_or_stream_alpha[i][3] = k;
+            glass_rgba_or_stream_alpha[i][1] = g;
+            glass_rgba_or_stream_alpha[i][2] = r;
+        }
+    }
+    damp_loc.lastloc = damp_loc.pos;
+
+    dtiptr = DTI_SECTION(6);
+    num_arenas = *(int *)dtiptr;
+    dtiptr += 4;
+    arena_list.g_arenas = memblock_level(num_arenas * sizeof(arena_struct));
+    memset(arena_list.g_arenas, 0, num_arenas * sizeof(arena_struct));
+    damp_loc.player_arena = &arena_list.g_arenas[aid];
+    CHUNK_Init();
+    loading_update_one(++current, total);
+
+    for (an = 0; an < num_arenas; an++) {
+        arena = &arena_list.g_arenas[an];
+        arena->chunk.next = arena->chunk.prev = (chunk *)&arena->chunk;
+        arena->chunk.arena = arena;
+        memcpy(arena->name, dtiptr, 8);
+        dtiptr += 8;
+        arena->tfvertbase = NULL;
+        arena->palette = NULL;
+        workptr = g_dti + *(int *)dtiptr;
+        dtiptr += 4;
+        arena->nhot = *(int *)workptr;
+        arena->hotlist = (struct hotspot_struct *)(workptr + 4);
+        arena->normalzang = *(float *)dtiptr;
+        dtiptr += 4;
+        if (arena->name[0] != 'c' && arena->name[0] != 'C')
+            arena->flags |= 3;
+    }
+    loading_update_one(++current, total);
+
+    memset(enemies, 0, sizeof(enemies));
+    memset(aliens, 0, sizeof(aliens));
+    for (i = 0; i < 399; i++)
+        aliens[i].next = &aliens[i + 1];
+    free_alien = aliens;
+    memset(bullets, 0, sizeof(bullets));
+    memset(fans, 0, sizeof(fans));
+    for (i = 0; i < 31; i++)
+        fans[i].next = &fans[i + 1];
+    free_fan = fans;
+
+    setup_all_ob(command_table, cmdtab_get_obtab(), 80, enemies);
+    for (i = 0; i < 80; i++) {
+        sprintf(name, "%sD", enemies[i].ename);
+        for (j = 0; j < 80; j++)
+            if (strmatch(name, enemies[j].ename)) break;
+        if (j != 80)
+            enemies[i].debris = &enemies[j];
+    }
+
+    for (an = 0; an < num_arenas; an++) {
+        arena = &arena_list.g_arenas[an];
+        for (hn = 0; hn < arena->nhot; hn++) {
+            struct hotspot_struct *hot = &arena->hotlist[hn];
+            char *namptr = (char *)&hot->max;
+            if (hot->type == 2) {
+                for (k = 0; k < 80; k++)
+                    if (strmatch(namptr, enemies[k].ename)) break;
+                if (k == 80) {
+                    char mess[80];
+                    sprintf(mess, "HotGen %s not found", namptr);
+                    debug_error(mess);
+                } else
+                    hot->id |= k << 16;
+            } else if (hot->type == 4) {
+                for (k = 0; k < 80; k++)
+                    if (strmatch(namptr, enemies[k].ename)) break;
+                if (k == 80) {
+                    char mess[80];
+                    sprintf(mess, "HotPick %s not found", namptr);
+                    debug_error(mess);
+                } else
+                    hot->id = k;
+            }
+        }
+    }
+
+    for (an = 0; an < num_arenas; an++) {
+        arena = &arena_list.g_arenas[an];
+        arena->control.model = enemies;
+        arena->control.arena = arena;
+        arena->control.cmdptr = cmdtab_get_arena_control(arena->name);
+    }
+    fix_connect();
+    loading_update_one(++current, total);
+
+    workptr = DTI_SECTION(8);
+    g_sky_pixels = workptr;
+    loading_update_one(++current, total);
+
+    binfile_get_raw("SNIPERS1", &scope_main);
+    binfile_get_file("SNIPERS2", &scope_overlay);
+    binfile_get_abb("SNIPERGA", &bullet_camera_anim);
+    HUD_ReadBitmaps(hud_bitmaps);
+    loading_update_one(++current, total);
+    read_damp_anims();
+    read_pickup_anims();
+    loading_update_one(++current, total);
+
+    binfile_get_abb("BOMBTARG", &bomb_target);
+    binfile_get_abb("CROSS", &scope_target_anim);
+    binfile_get_raw("H150_I", &icon_h150);
+    binfile_get_raw("H150_R", &reload_h150);
+    binfile_get_raw("SW_THUMP", &thumperAnim);
+    binfile_get_raw("SW_DUM_M", &holoAnim);
+    binfile_get_raw("SW_DUM_I", &holodamp_inflate_anim);
+    binfile_get_raw("SW_INTER", &wmibAnim);
+    binfile_get_raw("SW_NUKE", &nukeAnim);
+    binfile_get_raw("X_STRIKB", &strikeAnim);
+
+    if (effects_detail)
+        binfile_get_bmsz("BHOLE", &hole_width, &hole_height, &hole_pixels, &hole_bitmap);
+    else
+        binfile_get_bmsz("BHOLE2", &hole_width, &hole_height, &hole_pixels, &hole_bitmap);
+    loading_update_one(++current, total);
+    loading.active = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    mem_free(loading.pict, SOURCE, __LINE__);
+}

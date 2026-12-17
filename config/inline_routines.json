@@ -1,17 +1,37 @@
 {
- "decision": "D45",
- "header": "src/include/inasm.h",
- "sha256": "f54808c0891cc22c1ebd96206dc38beae71b914c04544af5f037e1ba5fb8b7b3",
- "routines": [
-  "inasm_MAT_dot",
-  "inasm_MAT_planedist",
-  "inasm_MAT_cross",
-  "inasm_MAT_vecmult34",
-  "inasm_MAT_vecmult34_nt",
-  "inasm_fistp"
+ "decision": "D45, D49",
+ "headers": [
+  {
+   "decision": "D45",
+   "header": "src/include/inasm.h",
+   "sha256": "f54808c0891cc22c1ebd96206dc38beae71b914c04544af5f037e1ba5fb8b7b3",
+   "routines": [
+    "inasm_MAT_dot",
+    "inasm_MAT_planedist",
+    "inasm_MAT_cross",
+    "inasm_MAT_vecmult34",
+    "inasm_MAT_vecmult34_nt",
+    "inasm_fistp"
+   ],
+   "evidence": "research/inasm/REPORT.md"
+  },
+  {
+   "decision": "D49",
+   "header": "src/include/inasm_pc.h",
+   "sha256": "41012933992eb84c2de81de43c4c3d910d7e2e8d28ca1860fe7f068082e062fa",
+   "routines": [
+    "inasm_remap_row",
+    "inasm_remap_pixels",
+    "inasm_remap_frame",
+    "inasm_fnstcw",
+    "inasm_fldcw",
+    "inasm_fp_truncate"
+   ],
+   "evidence": "research/inasm/d49/REPORT.md"
+  }
  ],
- "evidence": "research/inasm/REPORT.md",
  "functions": [
+  "00401cb8",
   "004093e0",
   "00409680",
   "0040bddc",
@@ -33,6 +53,9 @@
   "0046dcd4",
   "0046dd38",
   "0046e1e8",
+  "0046f6b8",
+  "0046fa3c",
+  "0046fae0",
   "00476804"
  ]
 }
