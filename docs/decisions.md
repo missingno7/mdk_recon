@@ -865,3 +865,5 @@ So the drafts of these functions do not wait for an unlucky tie. Something in th
   Open: the address of `palette_remap` gets its register before the scaled index, as if it had a variable of its own, and the homes are count, start, remap. With such a variable (`base`) all homes are right, but the compiler adds the address as a constant (4 bytes shorter).
   Excluded: 10,800 equivalent plain forms, copies of the parameters, `store_palette_` inlined (it keeps a second `count`).
 - Open functions: 21. `build/p4/work.json` still listed accepted ones; `palette_555_` was "solved" a second time because it has another name there. Take the list from `recovery.json`.
+The other open functions, same day: no change for event_loop_, SAVE_ReadTravData_, DAMP_HandleSliding_, traversal_load_ and calc_camera_. Small ones for check_connect_ (342 to 312), damage_area_ (1000 to 980) and DAMP_ControlSnowBoard_ (235 to 229),
+all from a single edit, so not from ties. STREAM_DrawClippedTri_ was not tested: its stored draft does not compile in place.
