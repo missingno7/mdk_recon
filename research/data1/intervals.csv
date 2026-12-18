@@ -1,0 +1,66 @@
+section,start,end,width,nonzero,next_module,names,uses,proposal_bytes,ceiling_only,without_proposal,owners
+DGROUP,00490004,00490014,16,2,src/main/sprite_draw.c,1,1,4,0,12,src/asm/pixel_remap.asm
+DGROUP,00490018,00490058,64,12,src/main/3d_sound.c,8,46,60,0,4,src/main/main.c
+DGROUP,004900f0,004900f8,8,4,src/main/chunks.c,0,0,0,0,8,
+DGROUP,0049052f,00490570,65,25,src/main/control.c,1,2,64,0,1,src/main/control.c
+DGROUP,00490598,00490c68,1744,0,src/main/drawbsp.c,1,89,1744,0,0,src/main/endlev.c
+DGROUP,00490c80,00490ca0,32,3,src/main/error.c,2,2,8,0,24,src/asm/raster_float.asm src/main/drawbsp.c
+DGROUP,00490ca4,00490cbc,24,23,src/main/fall_3d.c,1,4,23,0,1,src/main/fall_3d.c
+DGROUP,00490d1c,00490d7c,96,42,src/main/fan.c,4,6,96,0,0,src/main/fall_3d.c
+DGROUP,00490d9c,00490da4,8,0,src/main/gf_text.c,1,18,8,0,0,gamevars?
+DGROUP,00490dac,00490ebc,272,87,src/share/gifwrite.c,27,120,232,32,40,src/main/traverse.c
+DGROUP,00490f00,00490fa8,168,60,src/main/hud.c,2,3,168,0,0,src/main/hud.c
+DGROUP,00491190,004913a0,528,352,src/main/optutil.c,31,310,521,0,7,src/main/optdispl.c src/main/options.c src/main/optkey.c src/main/optload.c src/main/optmenu.c src/main/optperf.c src/main/optsave.c
+DGROUP,004919d1,00491b34,355,87,src/main/soundset.c,6,103,352,0,3,src/main/savegame.c
+DGROUP,00491ccc,00491d2c,96,41,src/main/stream.c,5,43,96,0,0,src/main/stream.c
+DGROUP,00491e48,00491eac,100,21,src/main/tr_alcmd.c,3,18,100,0,0,src/main/tr_alien.c
+DGROUP,00491ee4,004920dc,504,238,src/main/tr_pick.c,49,177,476,0,28,src/main/tr_bull.c src/main/tr_damp.c
+DGROUP,004921fc,0049227c,128,128,src/share/wininput.c,1,2,128,0,0,src/share/winkeys.c
+DGROUP,0049229c,004922ac,16,4,src/share/window.c,4,50,16,0,0,src/main/winvideo.c
+DGROUP,004922bc,004922c4,8,6,src/d3d/palette.c,2,5,8,0,0,src/share/window.c
+DGROUP,004922c8,004922d0,8,0,src/d3d/d3d_execute.c,0,0,0,0,8,
+DGROUP,004922f4,004922f8,4,0,src/d3d/d3d_init.c,0,0,0,0,4,
+DGROUP,0049233c,00492340,4,0,src/d3d/optd3d.c,1,5,4,0,0,src/d3d/gfxtback.c
+DGROUP,004923e4,004923ec,8,6,clib3r/01h,0,0,0,0,8,
+DGROUP,004947ab,00494844,153,123,src/main/hud.c,0,0,0,0,153,
+DGROUP,0049758c,00497594,8,4,src/main/tr_damp.c,0,0,0,0,8,
+DGROUP,004994bc,004994d4,24,19,clib3r/statwnt,0,0,0,0,24,
+DGROUP,00499c36,00499f0c,726,578,src/movie/mve_player.c,27,387,724,0,2,dxguid.lib src/movie/mve_player.c
+DGROUP,00499f20,00499f24,4,0,src/movie/mve_player.c,0,0,0,0,4,
+.bss,0049c000,0049c010,16,0,src/main/sprite_draw.c,0,0,0,0,16,
+.bss,004d0c0c,004d1b58,3916,0,src/main/3d_sound.c,4,45,3654,256,262,src/main/main.c
+.bss,004d3a28,004d3a30,8,0,src/main/abortcon.c,0,0,0,0,8,
+.bss,004d3a34,004d3a40,12,0,src/main/bni.c,2,63,8,0,4,x87 workspace (unknown TU)
+.bss,004d3a44,004d3a50,12,0,src/main/chunks.c,0,0,0,0,12,
+.bss,004d4e06,004d4e10,10,0,src/main/col_lut.c,0,0,0,0,10,
+.bss,004d4e14,004d4e30,28,0,src/share/cyl_coll.c,0,0,0,0,28,
+.bss,004d4eb8,004d5350,1176,0,src/main/drawbsp.c,3,7,1156,0,20,src/main/demo.c src/main/endlev.c
+.bss,00501444,00501450,12,0,src/main/draw_tri.c,0,0,0,0,12,
+.bss,00501454,00501460,12,0,src/main/fall_3d.c,0,0,0,0,12,
+.bss,00501474,00501574,256,0,src/main/streamer.c,8,307,256,0,0,gamevars?
+.bss,0051a274,00573f90,367900,0,src/main/loading.c,113,4277,367900,0,0,gamevars?
+.bss,00573fb4,00574430,1148,0,src/main/gfx_rle.c,68,1261,1131,0,17,gamevars? src/main/gf_text.c
+.bss,00574434,00574b30,1788,0,src/share/gifwrite.c,42,845,1776,0,12,src/main/traverse.c
+.bss,0057e8bc,0057e8c0,4,0,src/main/hud.c,0,0,0,0,4,
+.bss,0057ebd9,0057ebdc,3,0,src/main/intro.c,0,0,0,0,3,
+.bss,0057ec01,0057ec10,15,0,src/share/loadmats.c,0,0,0,0,15,
+.bss,0057ec8c,0057f2b0,1572,0,src/main/optsave.c,37,419,1517,0,55,src/main/message.c src/main/optdispl.c src/main/opthelp.c src/main/options.c src/main/optjoy.c src/main/optkey.c src/main/optload.c src/main/optmenu.c src/main/optmouse.c src/main/optperf.c
+.bss,0057f338,0057f340,8,0,src/main/readcfg.c,0,0,0,0,8,
+.bss,0057f345,0057f350,11,0,src/main/savegame.c,0,0,0,0,11,
+.bss,0057f366,0057f368,2,0,src/main/soundset.c,0,0,0,0,2,
+.bss,0057f394,0057f3a0,12,0,src/main/stats.c,0,0,0,0,12,
+.bss,0057f870,0057f8b0,64,0,src/main/timer.c,1,9,56,0,8,src/main/stream.c
+.bss,0057fb30,0057fc30,256,0,src/main/tr_alcmd.c,1,1,256,0,0,src/main/tr_alien.c
+.bss,0057ff6e,0057ffa0,50,0,src/share/winkeys.c,10,166,40,0,10,src/main/tr_damp.c
+.bss,00581800,00581810,16,0,src/share/window.c,3,15,12,0,4,src/share/window.c
+.bss,00581818,00581e30,1560,0,src/d3d/d3d_execute.c,6,79,1552,0,8,src/d3d/palette.c src/share/window.c
+.bss,00581e38,00581e40,8,0,src/d3d/d3d_device.c,0,0,0,0,8,
+.bss,00581e94,00581e98,4,0,src/d3d/d3d_init.c,0,0,0,0,4,
+.bss,00583620,005994a0,89728,0,src/main/finish.c,38,220,89700,0,28,src/d3d/gfxtback.c src/d3d/optd3d.c src/d3d/texture.c
+.bss,00599918,00599920,8,0,src/main/muse5.c,0,0,0,0,8,
+.bss,00599944,00599950,12,0,src/main/cdcheck.c,0,0,0,0,12,
+.bss,0059999c,005999a0,4,0,clib3r/heapmod,0,0,0,0,4,
+.bss,005999a2,005999a4,2,0,clib3r/mthread,0,0,0,0,2,
+.bss,0059a10d,0059a110,3,0,clib3r/mbisdbcs,0,0,0,0,3,
+.bss,0059a215,0059a218,3,0,clib3r/getchwnt,0,0,0,0,3,
+.bss,0059a228,0059ae00,3032,0,,58,492,2519,0,513,src/movie/mve_context.c src/movie/mve_player.c src/movie/mve_setup.c

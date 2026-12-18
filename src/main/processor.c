@@ -1,80 +1,84 @@
 /* Inferred path main/processor.c from the TU map. No retail source path in this range. */
 #include <string.h>
 
-/* The original embeds these hardware operations at their use sites.
- * External interfaces describe the missing operations for C review only. */
-#pragma pack(1)
-typedef struct {
-    unsigned signature, ebx, edx, ecx;
-    char terminator;
-} CpuInfo;
-#pragma pack()
+#include "inasm_cpu.h"
 
-int has_cpuid(void);
-int cyrix_div_flags(void);
-void cpu_id(unsigned, CpuInfo *);
-unsigned char cyrix_read(unsigned char);
-void cyrix_write(unsigned char, unsigned char);
+typedef union {
+    struct {
+        unsigned max_leaf;
+        char vendor[13];
+    } id;
+    struct {
+        unsigned char signature[4];
+        unsigned ebx, edx, ecx;
+    } features;
+} CpuInfo;
+
 unsigned cyrix_type(void);
 
-/* UNRESOLVED: hardware operations not reconstructed */
 unsigned processor_type(void)
 {
     CpuInfo info;
     unsigned result;
 
-    if (!has_cpuid()) {
-        if (cyrix_div_flags())
+    if (!inasm_has_cpuid()) {
+        if (inasm_cyrix_div_flags())
             return cyrix_type();
         return 4;
     }
 
-    info.terminator = 0;
+    info.id.vendor[12] = '\0';
     result = 0;
-    cpu_id(0, &info);
-    if (strcmpi("GenuineIntel", (char *)&info.ebx)) {
-        if (!strcmpi("CyrixInstead", (char *)&info.ebx))
+    inasm_cpu_id(0, &info);
+    if (_stricmp("GenuineIntel", info.id.vendor)) {
+        if (!_stricmp("CyrixInstead", info.id.vendor))
             result = cyrix_type();
-        else if (!strcmpi("AuthenticAMD", (char *)&info.ebx))
+        else if (!_stricmp("AuthenticAMD", info.id.vendor))
             result = 0x20000;
         else
             result = 0xff0000;
     }
-    cpu_id(1, &info);
-    result |= (info.signature >> 8) & 15;
-    if (info.edx & (1u << 23))
+    inasm_cpu_id(1, &info);
+    result |= (unsigned)info.features.signature[1] & 15u;
+    if (info.features.edx & (1u << 23))
         result |= 0x100;
-    if (info.edx & 1)
+    if (info.features.edx & 1)
         result |= 0x200;
-    if (info.edx & 16)
+    if (info.features.edx & 16)
         result |= 0x400;
     return result;
 }
 
-/* UNRESOLVED: hardware operations not reconstructed */
 unsigned cyrix_type(void)
 {
-    unsigned char old, id;
-    int has_ccr3 = 0;
+    unsigned char ccr3, ccr2, id;
+    int has_ccr2 = 0, has_ccr3 = 0;
 
-    old = cyrix_read(0xc2);
-    cyrix_write(0xc2, old ^ 4);
-    cyrix_read(0xc0);
-    cyrix_read(0xc2);
-    cyrix_write(0xc2, old);
+    ccr2 = inasm_cyrix_read(0xc2);
+    inasm_cyrix_write(0xc2, ccr2 ^ 4);
+    inasm_cyrix_read(0xc0);  /* Change the bus value before reading back. */
+    if (inasm_cyrix_read(0xc2) != ccr2)
+        has_ccr2 = 1;
+    inasm_cyrix_write(0xc2, ccr2);
 
-    old = cyrix_read(0xc3);
-    cyrix_write(0xc3, old ^ 0x80);
-    cyrix_read(0xc0);
-    if (cyrix_read(0xc3) != old)
+    ccr3 = inasm_cyrix_read(0xc3);
+    inasm_cyrix_write(0xc3, ccr3 ^ 0x80);
+    inasm_cyrix_read(0xc0);  /* Change the bus value before reading back. */
+    if (inasm_cyrix_read(0xc3) != ccr3)
         has_ccr3 = 1;
-    cyrix_write(0xc3, old);
+    inasm_cyrix_write(0xc3, ccr3);
 
-    if (has_ccr3) {
-        id = cyrix_read(0xfe);
-        cyrix_read(0xff);
-    } else {
-        return 0x10004;
+    /* Both CCR3-writable cases use DIR0. Read DIR1 too, even though it is unused. */
+    if (has_ccr2 && has_ccr3) {
+        id = inasm_cyrix_read(0xfe);
+        inasm_cyrix_read(0xff);
+    } else if (!has_ccr2 && has_ccr3) {
+        id = inasm_cyrix_read(0xfe);
+        inasm_cyrix_read(0xff);
+    } else if (has_ccr2 && !has_ccr3) {
+        id = 0xfe;
+    } else if (!has_ccr2 && !has_ccr3) {
+        id = 0xfd;
     }
     switch (id) {
     case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:

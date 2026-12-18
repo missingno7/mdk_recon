@@ -1,0 +1,28 @@
+--- a/src/main/tr_alien.c
++++ b/src/main/tr_alien.c
+@@ -2242,7 +2242,7 @@
+ #include "bsp.h"
+ 
+ extern Point3D strikeCylinder;
+-extern PathData strikePath;
++
+ void airstrike_anim(int opt);
+ int cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
+                  Triangle *, Point3D *, float, Plane3D **,
+@@ -2255,6 +2255,7 @@
+     arena_struct *arena = damp_loc.player_arena;
+     float dx;
+     alien_data *a;
++    static unsigned char bp[256];
+     PathData *path;
+     Point3D delta, step;
+     /* Group the approach points to keep their adjacent frame slots. */
+@@ -2280,7 +2281,7 @@
+     a->vpn = damp_loc.vpn;
+     a->homein = damp_loc.strike_target;
+     a->homein.z += 32.0;
+-    path = &strikePath;
++    path = (PathData *)bp;
+     KEY_POS(key[0]) = KEY_POS(key[1]) = approach.start;
+     KEY_POS(key[2]) = a->homein;
+     if (air_strike) {

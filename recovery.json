@@ -4204,8 +4204,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "3bdc302ac2ee1e59f520f0ffe74922496f17aa33d1201c35fd25985422047710",
-   "preprocessed_sha256": "012bd69f27b063966f06b9af3e0ca38172f08427581d1a3b650a00bbd80ae937",
+   "source_sha256": "2e7abde8dd2f881e7fdafd942ee878ea10f60c94356144bfa998912af30ec249",
+   "preprocessed_sha256": "a73737468146acd69f112a7d5cb0bbb6bdabeba046a56f6d4d28de52e8cf8896",
    "functions": {
     "zap_framerate_": {
      "va": "0043a120",
@@ -4240,6 +4240,11 @@
     "timer_start_": {
      "va": "0043a4b4",
      "size": 8,
+     "local": false
+    },
+    "timer_now_": {
+     "va": "0043a4bc",
+     "size": 40,
      "local": false
     },
     "TIMER_GetTimer_": {
@@ -5245,8 +5250,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "79bc2216cc1a05d960806c6c831a31a25d151008cd15abfc3239aeb1764bf0e2",
-   "preprocessed_sha256": "a9820d226ba958c3741fc4d7bca4cfcf5870677a66478675749f05fd80c570b4",
+   "source_sha256": "0625839c4950894c1fa979370cc2734c939367bacc819165112c14be95b33ce4",
+   "preprocessed_sha256": "2c7971607c1448369b43c85e47003574e74bde9d22431935f8c8077248783aa2",
    "functions": {
     "default_keys_": {
      "va": "0042e610",
@@ -13255,8 +13260,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "4bf766a4cfc91233dcc0f978f22f6fe0e1654887c7a00a80b965c4a3515daf70",
-   "preprocessed_sha256": "ff614f950a04cd224979b1b5ad2caf115af36090c195583279cd9b921a51b377",
+   "source_sha256": "c7272084a786204dbcfa9dd4e333285fab9cee4f6d9dd498195203e437f3b41c",
+   "preprocessed_sha256": "abbaaeec28bc68204c1cf7dd7fb01277cdb623f3256a9b29fdfc5e0d86c988b6",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
@@ -13667,6 +13672,14 @@
       "0043e662"
      ],
      "sha256": "bb6391ae3a45319a7653d21f77b32179c6ead06936918b8da44a43b50ae568a9"
+    },
+    "_BSS": {
+     "va": "0057fb30",
+     "size": 256,
+     "section": ".bss",
+     "sites": [
+      "0043fb02"
+     ]
     }
    },
    "data_map": {
@@ -17871,6 +17884,53 @@
       "0040d766"
      ],
      "sha256": "7f925b2036e92fe2f1f0697c3aedfff74d719c1ee2cb6b739d7c30484e75972c"
+    }
+   },
+   "data_map": {}
+  },
+  "src/main/processor.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "a8ea1fb16091c6189b43afd67fc081048dca05573551089e57ebfd80e3b8acc9",
+   "preprocessed_sha256": "88608cf65a54770553eeace4706774f2424d1a06ff61fc089d8081678135a9ef",
+   "functions": {
+    "processor_type_": {
+     "va": "0042db70",
+     "size": 288,
+     "local": false
+    },
+    "cyrix_type_": {
+     "va": "0042dc90",
+     "size": 457,
+     "local": false
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {
+    "CONST": {
+     "va": "00495934",
+     "size": 45,
+     "section": "DGROUP",
+     "sites": [
+      "0042dbf3",
+      "0042dc04",
+      "0042dc71"
+     ],
+     "sha256": "cddbe9e8eb9313909da7bac048874c7bd7f0aefad99367c096655b03b94997bb"
     }
    },
    "data_map": {}
@@ -62495,10 +62555,10 @@
   "0042e654": {
    "tu": "src/main/readcfg.c",
    "public": "read_config_",
-   "source_sha256": "79bc2216cc1a05d960806c6c831a31a25d151008cd15abfc3239aeb1764bf0e2",
+   "source_sha256": "0625839c4950894c1fa979370cc2734c939367bacc819165112c14be95b33ce4",
    "base": "0057f340",
    "size": 5,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -62516,10 +62576,10 @@
   "0042e9a0": {
    "tu": "src/main/readcfg.c",
    "public": "write_config_",
-   "source_sha256": "79bc2216cc1a05d960806c6c831a31a25d151008cd15abfc3239aeb1764bf0e2",
+   "source_sha256": "0625839c4950894c1fa979370cc2734c939367bacc819165112c14be95b33ce4",
    "base": "0057f340",
    "size": 5,
-   "alignment": 4,
+   "alignment": 16,
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
@@ -63209,7 +63269,7 @@
   "0043a4e4": {
    "tu": "src/main/timer.c",
    "public": "TIMER_GetTimer_",
-   "source_sha256": "3bdc302ac2ee1e59f520f0ffe74922496f17aa33d1201c35fd25985422047710",
+   "source_sha256": "2e7abde8dd2f881e7fdafd942ee878ea10f60c94356144bfa998912af30ec249",
    "base": "0057f8b0",
    "size": 640,
    "alignment": 4,
@@ -63230,7 +63290,7 @@
   "0043a58c": {
    "tu": "src/main/timer.c",
    "public": "profile_display_",
-   "source_sha256": "3bdc302ac2ee1e59f520f0ffe74922496f17aa33d1201c35fd25985422047710",
+   "source_sha256": "2e7abde8dd2f881e7fdafd942ee878ea10f60c94356144bfa998912af30ec249",
    "base": "0057f8b0",
    "size": 640,
    "alignment": 4,

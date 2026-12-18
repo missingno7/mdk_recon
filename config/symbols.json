@@ -18694,6 +18694,15 @@
    },
    "name_class": "original-candidate"
   },
+  "cyrix_type": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042dc90",
+   "status": "matched",
+   "tu": "src/main/processor.c",
+   "provenance": "promote / src/main/processor.c",
+   "evidence": "src/main/processor.c cyrix_type_ full extent 457"
+  },
   "d3d_backdrop_uv": {
    "aliases": [],
    "kind": "func",
@@ -43363,6 +43372,15 @@
    "size": 4,
    "aliases": []
   },
+  "processor_type": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0042db70",
+   "status": "matched",
+   "tu": "src/main/processor.c",
+   "provenance": "promote / src/main/processor.c",
+   "evidence": "src/main/processor.c processor_type_ full extent 288"
+  },
   "profile_display": {
    "kind": "func",
    "va": "0043a58c",
@@ -49874,17 +49892,27 @@
    }
   },
   "strikePath": {
-   "aliases": [],
+   "aliases": [
+    "bp"
+   ],
    "kind": "data",
    "va": "0057fb30",
-   "status": "hypothesis",
-   "tu": "src/main/tr_alien.c",
-   "provenance": "promote / src/main/tr_alien.c",
-   "evidence": "src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fb02, addend 00000000",
-   "witness": {
-    "public": "GenerateBonesAirstrike_",
-    "site": 4455170,
-    "target": 5765936
+   "status": "label",
+   "provenance": "research/data1",
+   "evidence": "static unsigned char bp[256] local to GenerateBonesAirstrike in src/main/tr_alien.c (PS1 TR_ALIEN declaration, Mac and both Windows siblings; research/data1/REPORT.md). No public; the name strikePath is ours.",
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057fb30",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alien.c",
+    "provenance": "promote / src/main/tr_alien.c",
+    "evidence": "src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fb02, addend 00000000",
+    "witness": {
+     "public": "GenerateBonesAirstrike_",
+     "site": 4455170,
+     "target": 5765936
+    }
    }
   },
   "strikeTarget": {
@@ -51338,23 +51366,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0043a4bc",
-   "status": "confirmed",
-   "tu": "src/main/traverse.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "CPU family check and RDTSC at 0043a4d9, PPC TIMER_GetTime role with matching leaf size. / PC use beyond seed 0041d4d8 0041de79 call 0x43a4bc timer_now, 0041e128 0041e181 call 0x43a4bc timer_now, 0043a58c 0043a7bb call 0x43a4bc timer_now / Mac medium TIMER_GetTime(void) Mac +000130f8",
-   "witness": {
-    "public": "draw_visible_arenas_",
-    "site": 4318061,
-    "target": 4433084
-   },
+   "status": "matched",
+   "tu": "src/main/timer.c",
+   "provenance": "promote / src/main/timer.c",
+   "evidence": "src/main/timer.c timer_now_ full extent 40",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0043a4bc",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/traverse.c",
-    "provenance": "label",
-    "evidence": "research/mac/pc_names.csv#0043a4bc TIMER_GetTime medium | src/main/traverse.c draw_visible_arenas_ field 0041e36d, addend 00000000",
+    "provenance": "Independent PC review proof4",
+    "evidence": "CPU family check and RDTSC at 0043a4d9, PPC TIMER_GetTime role with matching leaf size. / PC use beyond seed 0041d4d8 0041de79 call 0x43a4bc timer_now, 0041e128 0041e181 call 0x43a4bc timer_now, 0043a58c 0043a7bb call 0x43a4bc timer_now / Mac medium TIMER_GetTime(void) Mac +000130f8",
     "witness": {
      "public": "draw_visible_arenas_",
      "site": 4318061,
@@ -51366,12 +51389,32 @@
      "va": "0043a4bc",
      "status": "hypothesis",
      "tu": "src/main/traverse.c",
-     "provenance": "promote / src/main/traverse.c",
-     "evidence": "src/main/traverse.c draw_visible_arenas_ field 0041e36d, addend 00000000",
+     "provenance": "label",
+     "evidence": "research/mac/pc_names.csv#0043a4bc TIMER_GetTime medium | src/main/traverse.c draw_visible_arenas_ field 0041e36d, addend 00000000",
      "witness": {
       "public": "draw_visible_arenas_",
       "site": 4318061,
       "target": 4433084
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0043a4bc",
+      "status": "hypothesis",
+      "tu": "src/main/traverse.c",
+      "provenance": "promote / src/main/traverse.c",
+      "evidence": "src/main/traverse.c draw_visible_arenas_ field 0041e36d, addend 00000000",
+      "witness": {
+       "public": "draw_visible_arenas_",
+       "site": 4318061,
+       "target": 4433084
+      }
+     },
+     "name_class": "label",
+     "name_candidate": {
+      "name": "TIMER_GetTime",
+      "name_class": "original-candidate",
+      "evidence": "research/mac/pc_names.csv#0043a4bc TIMER_GetTime medium"
      }
     },
     "name_class": "label",

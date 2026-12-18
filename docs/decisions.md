@@ -978,3 +978,60 @@ targets and addends, GUID payloads) and tools/compare.py uses it for exactly two
 runtime credit; placement of the tables remains the validator's stated hypothesis.
 The libraries are not in C:\tools: download archive.org/details/directx3sdk `DIRECTX3.rar` (SHA-1 11b777e71afaba9cdad6e3f90c6959dd1fe15c9a)
 and extract DIRECTX3\SDK\LIB\DINPUT.LIB and DXGUID.LIB with 7-Zip to extracted/dx3sdk/sdk30/ (3.0a, directx3asdk, has identical libraries).
+## D50 (approved by the user 2026-12-18): six inline routines of the original's CPU and timer code
+
+Approval, in the user's words: "I approve D50 under the existing principle that original inline assembly is legitimate when supported by
+convincing evidence ... Do not allow this approval to become a general precedent for replacing difficult compiled C with handwritten assembly."
+Evidence: research/inasm/d50/REPORT.md (lane inasm50). An independent audit of every register list of D45, D49 and D50 runs separately
+(research/inasm/audit/); its findings may narrow what is written here.
+
+**Why the original most likely used assembly.** The three functions detect the processor (EFLAGS.ID, the Cyrix division test, CPUID, Cyrix
+configuration registers through ports 22h/23h) and read the cycle counter. These operations have no C expression. A 1997 Watcom game had two
+ways to write them: `#pragma aux` routines or a separate assembly module. Both functions keep their spacing in MDK95 and MDK3DFX with the
+Cyrix body equal in all three builds, and their frames, saves and switch tree are ordinary Watcom 11.0 output, so they are C functions that
+contain assembly, not assembly modules. The 1996 DOS demo has the same RDTSC and CPUID probe shape (there it may be separate assembly).
+
+**Which Watcom alternatives were tried.** I86.H and CONIO.H supply `_disable`, `inp` and `outp`: they give CLI with the port in DX and no
+flags save, not `out 22h,al` inside PUSHF/POPF. `__rdtsc` and `__cpuid` do not exist as intrinsics in 11.0 and compile to calls. The C
+library has no CPUID or flags function. `_asm` blocks that store C locals give other code (64, 296, 546 bytes against 40, 288, 457). No
+accepted C function of 1,118 contains RDTSC, CPUID, PUSHF(D), POPF(D), LAHF, an 8-bit DIV, CLI, IN, OUT, SETE or SETNE. That absence and
+the failed spellings support the hypothesis; they do not prove that no C spelling exists.
+
+| Routine | Instructions that need it | Boundary | parm / value / modify, and how established | Independent | Inferred from the match |
+|---|---|---|---|---|---|
+| `inasm_timestamp` | RDTSC | the one instruction | none / EAX / EDX: RDTSC writes EDX:EAX, only the low half is used | the instruction's own outputs | that the source declares the low half only (a 64-bit value also matches) |
+| `inasm_has_cpuid` | PUSHFD, POPFD on EFLAGS.ID | flag toggle, restore, compare, SETNE | none / ECX / EAX EBX: the probe uses EAX for new flags and EBX for saved ones | the operation needs the flags register | that the AND/CMP/SETNE belong inside: SETNE never appears in compiled C, and returning AH or EBX:EAX to C gives 284 and 300 bytes |
+| `inasm_cyrix_div_flags` | SAHF, DIV BL, LAHF | flags cleared, 5/2 division, flags read, compare, SETE | none / ECX / EAX EBX | the period test needs the flags after DIV | as above for the CMP and SETE; whole EAX/EBX in modify is conservative |
+| `inasm_cpu_id` | CPUID | copy of the buffer pointer, CPUID, four stores | EAX leaf, EBX buffer / none / ECX EDX EDI | CPUID destroys EAX to EDX, so the stores must follow at once | the pointer in EBX copied to EDI (taking it in EDI gives 284 bytes) |
+| `inasm_cyrix_read` | PUSHF, CLI, OUT 22h, IN 23h, POPF | one indexed read with interrupts held | AL index / AL / none | the indexed pair must not be interrupted; immediate ports | none beyond the names |
+| `inasm_cyrix_write` | PUSHF, CLI, OUT 22h, OUT 23h, POPF | one indexed write | AL index, BL data / none / none | as above | BL for the data |
+
+**What stays C.** Every frame, save, branch and return; the vendor string comparisons with three `stricmp` calls; family and feature bits;
+the whole Cyrix switch tree; the timer's family check and fallback. The routines are the smallest spans that hold the instructions above
+plus, in two probes, the comparison that turns flags into a result.
+
+**Deduced, not proven:** the names, the split into six routines, BL as the write data register, EDI as the CPUID pointer copy, and the
+comparisons inside the two probes.
+
+**cpu_type.** timer_now_ reads 005742f0. The catalog confirms it as `cpu_type` (D40, proof4: startup stores processor_type_'s result at
+004027d1; optperf_diagnostics_ reads it), and the accepted optperf.c declares it the same way. The timer used the invented name
+`processor_flags`.
+
+Form: a third header `src/include/inasm_cpu.h`, pinned in config/inline_routines.json with its own routine list and instruction set in
+tools/gate.py, like D49.
+
+**Independent audit (research/inasm/audit, 2026-12-18).** A separate audit that did not rely on the lane's conclusions found every D50
+contract plausible: the hardware operations support each clobber (removing any CPU clobber fails; EDX after RDTSC is the real high half),
+reversed or widened arguments fail, and the probe spans agree with MDK95 and MDK3DFX apart from three string and three call fields.
+It leaves underdetermined: the timestamp's width (a 64-bit EDX:EAX result also fits), the probes' exact boundaries, and whether the two
+Boolean tails (SETNE/SETE CL) were inside the assembly; the DOS demo uses the same technique with a different tail.
+
+**Publication (2026-12-18).** Completing timer.c and processor.c first failed D39's order walk: two intervals closed with space no source
+accounted for, and the walk refused to drop read_config_'s and TIMER_GetTimer_'s bindings. Both were our data, not D50's:
+- the 256 bytes after timer's _BSS are `static unsigned char bp[256]` local to GenerateBonesAirstrike in tr_alien.c (PS1 gives the declaration;
+  Mac and both Windows siblings agree; research/data1). The extern `strikePath` it replaces is kept in the catalog as a label.
+- the 8 bytes before readcfg's _BSS are its 16-byte alignment: readcfg.c includes win_types.h, whose __int64 type gives the unit's _BSS
+  16-byte alignment (D47); MDK3DFX repeats the gap. No variable was added.
+With those two source changes (each stable in 120 builds, every accepted function and D39 discharge re-proved) timer_now_, processor_type_
+and cyrix_type_ are STRICT. tools/test_gate.py holds the third header to its own six routines and refuses altered instructions, lists,
+names or byte forms.

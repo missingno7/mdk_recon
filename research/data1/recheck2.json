@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "tools/gate.py": "edc2e6f2b855a1855b11b29ae7671a390b3a294c1723cb6e02d9427076efd202",
+    "tools/compare.py": "a990f4dc318fcb6b7c5f00d43965098ea19fee1bb92f8525a69d0a6778789dcd",
+    "tools/object_data.py": "eef668404e893074d37081c1691100b65248115ca345a38aed043b16ab650d0a",
+    "recovery.json": "ef1ab0af11d1e29e6bac9985625e71c9a8c1942109e59a6faf478fbe6341727e",
+    "config/symbols.json": "7a3816a0e29ecd2882663dc3f8f8c882112e3eef2460496e284ff59ac692dd08"
+  },
+  "retired_in_memory": "strikePath",
+  "verified": 1242,
+  "d39_before": 168,
+  "d39_after": 168,
+  "intervals": {
+    "src/main/tr_alien.c": {
+      "previous": "src/main/timer.c",
+      "size": 256,
+      "alignment": 4,
+      "excess": 0,
+      "errors": [
+        "single site"
+      ],
+      "open_interval": true
+    },
+    "src/main/readcfg.c": {
+      "previous": "src/main/perfchec.c",
+      "size": 5,
+      "alignment": 16,
+      "excess": 0,
+      "errors": [],
+      "open_interval": true
+    },
+    "src/main/tr_alcmd.c": {
+      "previous": "src/main/tr_alien.c",
+      "size": 830,
+      "alignment": 4,
+      "excess": 0,
+      "errors": [],
+      "open_interval": false
+    }
+  }
+}

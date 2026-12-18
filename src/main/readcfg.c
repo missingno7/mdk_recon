@@ -1,6 +1,7 @@
 /* Inferred path main/readcfg.c from the TU map. No retail source path in this range. */
 #include "archive.h"
 #include "config.h"
+#include "win_types.h"
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>

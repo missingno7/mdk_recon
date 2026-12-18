@@ -28,7 +28,9 @@ BANNED = [
 INLINE = CONFIG/"inline_routines.json"
 ROUTINE = re.compile(r'#[ \t]*pragma[ \t]+aux[ \t]+(\w+)[ \t]*=[ \t]*((?:"[^"\n]*"[ \t]*)+)(parm[^"\n;]*);')
 MNEMONICS = {"D45": {"fld", "fmul", "fadd", "faddp", "fsubp", "fxch", "fstp", "fistp", "mov"},
-             "D49": {"mov", "push", "add", "sub", "or", "xor", "inc", "dec", "jb", "jae", "je", "jne", "fnstcw", "fldcw"}}
+             "D49": {"mov", "push", "add", "sub", "or", "xor", "inc", "dec", "jb", "jae", "je", "jne", "fnstcw", "fldcw"},
+             "D50": {"rdtsc", "pushfd", "popfd", "pushf", "popf", "pop", "push", "mov", "xor", "and", "cmp", "setne", "sete", "sahf",
+                     "lahf", "div", "cpuid", "cli", "in", "out"}}
 
 
 def splice(text):
@@ -36,7 +38,7 @@ def splice(text):
 
 
 def inline_routines(header=None):
-    """D45, D49: the reviewed original inline routines, as exact statements. Any change to a header needs a new pin.
+    """D45, D49, D50: the reviewed original inline routines, as exact statements. Any change to a header needs a new pin.
     With header: only those of that file."""
     out = {}
     for pin in load_json(INLINE)["headers"]:

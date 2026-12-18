@@ -12,7 +12,7 @@
 
 #include "mdktime.h"
 #include "mdkstate.h"
-extern unsigned processor_flags;
+extern int cpu_type;
 extern unsigned short palette_remap[];
 
 int SAVE_ReadPacket(unsigned, void *);
@@ -32,8 +32,7 @@ typedef struct {
 void TIMER_do_framerate(FrameTimer *);
 void TIMER_fillout_framerate(FrameTimer *);
 
-/* Hardware operation in the original. No matching C intrinsic established. */
-unsigned timestamp_low(void);
+#include "inasm_cpu.h"
 
 #define RATE 0x45544152UL
 #define SECONDS_PER_FRAME (1.0f / 30.0f)
@@ -158,12 +157,11 @@ void timer_start(void)
 {
 }
 
-/* UNRESOLVED: hardware operations not reconstructed */
 unsigned timer_now(void)
 {
-    unsigned family = processor_flags & ~0xff00u;
+    unsigned family = cpu_type & ~0xff00u;
     if (family >= 5 && family <= 15)
-        return timestamp_low();
+        return inasm_timestamp();
     return 0;
 }
 
@@ -229,3 +227,4 @@ void profile_display(int enabled, int x, int y)
     start_cycles = timer_now();
     used = 0;
 }
+

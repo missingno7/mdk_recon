@@ -1,0 +1,740 @@
+{
+  "ledger_sha256": "b0861eca8281e12f45bcdfbc17807192faff8a28a85995cc88ccdaca0f34d8ab",
+  "cases": {
+    "src/main/tr_alien.c": {
+      "source": "c7272084a786204dbcfa9dd4e333285fab9cee4f6d9dd498195203e437f3b41c",
+      "count": 49,
+      "total": 23101,
+      "bss": {
+        "va": "0057fb30",
+        "size": 256,
+        "section": ".bss",
+        "sites": [
+          "0043fb02"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "animate_blit_alien_",
+          "va": "0043a7e0",
+          "size": 188,
+          "status": "STRICT"
+        },
+        {
+          "public": "animate_alien_",
+          "va": "0043a89c",
+          "size": 724,
+          "status": "STRICT"
+        },
+        {
+          "public": "animate_alien_model_",
+          "va": "0043ab70",
+          "size": 952,
+          "status": "STRICT"
+        },
+        {
+          "public": "anim_apply_matrix_track_",
+          "va": "0043af28",
+          "size": 476,
+          "status": "STRICT"
+        },
+        {
+          "public": "draw_alien_",
+          "va": "0043b104",
+          "size": 428,
+          "status": "STRICT"
+        },
+        {
+          "public": "draw_blit_alien_",
+          "va": "0043b2b0",
+          "size": 940,
+          "status": "STRICT"
+        },
+        {
+          "public": "setup_alien_draw_",
+          "va": "0043b65c",
+          "size": 1476,
+          "status": "STRICT"
+        },
+        {
+          "public": "setup_alien_defaults_",
+          "va": "0043bc20",
+          "size": 280,
+          "status": "STRICT"
+        },
+        {
+          "public": "arena_aliens_",
+          "va": "0043bd38",
+          "size": 960,
+          "status": "STRICT"
+        },
+        {
+          "public": "tpath_get_point_",
+          "va": "0043c0f8",
+          "size": 352,
+          "status": "STRICT"
+        },
+        {
+          "public": "tpath_alien_",
+          "va": "0043c258",
+          "size": 1340,
+          "status": "STRICT"
+        },
+        {
+          "public": "tpath_play_",
+          "va": "0043c794",
+          "size": 72,
+          "status": "STRICT"
+        },
+        {
+          "public": "tmove_aliens_",
+          "va": "0043c7dc",
+          "size": 548,
+          "status": "STRICT"
+        },
+        {
+          "public": "change_alien_arena_",
+          "va": "0043ca00",
+          "size": 300,
+          "status": "STRICT"
+        },
+        {
+          "public": "make_explosion_",
+          "va": "0043cb2c",
+          "size": 316,
+          "status": "STRICT"
+        },
+        {
+          "public": "handle_door_alien_",
+          "va": "0043cc68",
+          "size": 820,
+          "status": "STRICT"
+        },
+        {
+          "public": "door_play_sound_",
+          "va": "0043cf9c",
+          "size": 76,
+          "status": "STRICT"
+        },
+        {
+          "public": "handle_pendulum_alien_",
+          "va": "0043cfe8",
+          "size": 572,
+          "status": "STRICT"
+        },
+        {
+          "public": "destroy_alien0_",
+          "va": "0043d224",
+          "size": 1100,
+          "status": "STRICT"
+        },
+        {
+          "public": "destroy_alien_",
+          "va": "0043d670",
+          "size": 100,
+          "status": "STRICT"
+        },
+        {
+          "public": "destroy_alien1_",
+          "va": "0043d6d4",
+          "size": 96,
+          "status": "STRICT"
+        },
+        {
+          "public": "clear_commanders_",
+          "va": "0043d734",
+          "size": 136,
+          "status": "STRICT"
+        },
+        {
+          "public": "destroy_alien_quiet_",
+          "va": "0043d7bc",
+          "size": 200,
+          "status": "STRICT"
+        },
+        {
+          "public": "destroy_alien_quiet_ds_",
+          "va": "0043d884",
+          "size": 168,
+          "status": "STRICT"
+        },
+        {
+          "public": "cmdtab_get_init_",
+          "va": "0043d92c",
+          "size": 16,
+          "status": "STRICT"
+        },
+        {
+          "public": "cmdtab_get_obtab_",
+          "va": "0043d93c",
+          "size": 48,
+          "status": "STRICT"
+        },
+        {
+          "public": "cmdtab_get_setup_",
+          "va": "0043d96c",
+          "size": 48,
+          "status": "STRICT"
+        },
+        {
+          "public": "cmdtab_get_arena_",
+          "va": "0043d99c",
+          "size": 48,
+          "status": "STRICT"
+        },
+        {
+          "public": "cmdtab_get_arena_info_",
+          "va": "0043d9cc",
+          "size": 180,
+          "status": "STRICT"
+        },
+        {
+          "public": "cmdtab_get_arena_control_",
+          "va": "0043da80",
+          "size": 116,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_pickup_",
+          "va": "0043daf4",
+          "size": 952,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_thrownpickup_",
+          "va": "0043deac",
+          "size": 2020,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_thumper_",
+          "va": "0043e690",
+          "size": 464,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_holodamp_",
+          "va": "0043e860",
+          "size": 288,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_seal_",
+          "va": "0043e980",
+          "size": 260,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_sbone_",
+          "va": "0043ea84",
+          "size": 196,
+          "status": "STRICT"
+        },
+        {
+          "public": "Alien2AlienBBoxHit_",
+          "va": "0043eb48",
+          "size": 848,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_twister_",
+          "va": "0043ee98",
+          "size": 128,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_collectedpickup_",
+          "va": "0043ef18",
+          "size": 180,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_ws_nuke_",
+          "va": "0043efcc",
+          "size": 448,
+          "status": "STRICT"
+        },
+        {
+          "public": "trun_WMIB_",
+          "va": "0043f18c",
+          "size": 204,
+          "status": "STRICT"
+        },
+        {
+          "public": "activate_wmib_",
+          "va": "0043f258",
+          "size": 44,
+          "status": "STRICT"
+        },
+        {
+          "public": "MakeBBox_",
+          "va": "0043f284",
+          "size": 236,
+          "status": "STRICT"
+        },
+        {
+          "public": "CalculateObjectTFBBOX_",
+          "va": "0043f370",
+          "size": 1168,
+          "status": "STRICT"
+        },
+        {
+          "public": "suspend_alien_",
+          "va": "0043f800",
+          "size": 224,
+          "status": "STRICT"
+        },
+        {
+          "public": "resume_alien_",
+          "va": "0043f8e0",
+          "size": 300,
+          "status": "STRICT"
+        },
+        {
+          "public": "GenerateBonesAirstrike_",
+          "va": "0043fa0c",
+          "size": 1480,
+          "status": "STRICT"
+        },
+        {
+          "public": "HideBonesTooth_",
+          "va": "0043ffd4",
+          "size": 160,
+          "status": "STRICT"
+        },
+        {
+          "public": "handle_cow_alien_",
+          "va": "00440074",
+          "size": 425,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/readcfg.c": {
+      "source": "0625839c4950894c1fa979370cc2734c939367bacc819165112c14be95b33ce4",
+      "count": 3,
+      "total": 1372,
+      "bss": {
+        "va": "0057f340",
+        "size": 5,
+        "section": ".bss",
+        "sites": [
+          "0042e685",
+          "0042e697",
+          "0042e6bf",
+          "0042e6df",
+          "0042e731",
+          "0042e9aa",
+          "0042e9be"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "default_keys_",
+          "va": "0042e610",
+          "size": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "read_config_",
+          "va": "0042e654",
+          "size": 824,
+          "status": "STRICT"
+        },
+        {
+          "public": "write_config_",
+          "va": "0042e9a0",
+          "size": 516,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/trig.c": {
+      "source": "f7e31b017a778e3fa434cf4413078894dd16013b7bcc25df7fd3fa8ce370751e",
+      "count": 5,
+      "total": 222,
+      "bss": null,
+      "accepted": [
+        {
+          "public": "atand2pos_",
+          "va": "00440220",
+          "size": 104,
+          "status": "STRICT"
+        },
+        {
+          "public": "sincosd_",
+          "va": "00440288",
+          "size": 44,
+          "status": "STRICT"
+        },
+        {
+          "public": "sind_",
+          "va": "004402b4",
+          "size": 24,
+          "status": "STRICT"
+        },
+        {
+          "public": "cos_deg_",
+          "va": "004402cc",
+          "size": 24,
+          "status": "STRICT"
+        },
+        {
+          "public": "asin_deg_",
+          "va": "004402e4",
+          "size": 26,
+          "status": "STRICT"
+        }
+      ]
+    }
+  },
+  "stable": {
+    "src/main/tr_alien.c": {
+      "runs": 120,
+      "variant": "a127a2388d4d"
+    },
+    "src/main/readcfg.c": {
+      "runs": 120,
+      "variant": "3e0a963ad0ae"
+    }
+  },
+  "scratch_only_retired_hypothesis": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057fb30",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alien.c",
+    "provenance": "promote / src/main/tr_alien.c",
+    "evidence": "src/main/tr_alien.c GenerateBonesAirstrike_ field 0043fb02, addend 00000000",
+    "witness": {
+      "public": "GenerateBonesAirstrike_",
+      "site": 4455170,
+      "target": 5765936
+    }
+  },
+  "verified": 1241,
+  "d39_before": 167,
+  "d39_after": 167,
+  "actual": {
+    "src/main/perfchec.c": {
+      "size": 72,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763824,
+      "previous": "src/main/optutil.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets"
+    },
+    "src/main/readcfg.c": {
+      "size": 5,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763904,
+      "previous": "src/main/perfchec.c",
+      "excess": 0,
+      "open_interval": true,
+      "proof": "distinct PUBDEF offsets"
+    },
+    "src/main/savegame.c": {
+      "size": 22,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763920,
+      "previous": "src/main/readcfg.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets"
+    },
+    "src/main/timer.c": {
+      "size": 640,
+      "alignment": 4,
+      "errors": [],
+      "base": 5765296,
+      "previous": "src/main/state_scale.c",
+      "excess": 64,
+      "open_interval": true,
+      "proof": "distinct PUBDEF offsets"
+    },
+    "src/main/tr_alien.c": {
+      "size": 256,
+      "alignment": 4,
+      "errors": [
+        "single site"
+      ],
+      "base": 5765936,
+      "previous": "src/main/timer.c",
+      "excess": 0,
+      "open_interval": true
+    },
+    "src/main/tr_alcmd.c": {
+      "size": 830,
+      "alignment": 4,
+      "errors": [],
+      "base": 5766192,
+      "previous": "src/main/tr_alien.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets"
+    }
+  },
+  "withheld": {
+    "src/main/tr_alien.c": {
+      "0043fa0c": {
+        "name": "GenerateBonesAirstrike_",
+        "size": 1480,
+        "other": [],
+        "failure": "single site"
+      }
+    },
+    "src/main/readcfg.c": {
+      "0042e654": {
+        "name": "read_config_",
+        "size": 824,
+        "other": [],
+        "proof": "distinct PUBDEF offsets"
+      },
+      "0042e9a0": {
+        "name": "write_config_",
+        "size": 516,
+        "other": [],
+        "proof": "distinct PUBDEF offsets"
+      }
+    }
+  },
+  "missing_to_close": {
+    "perfchec": [],
+    "picture_frame": [],
+    "processor": [
+      "0042db70",
+      "0042dc90"
+    ],
+    "ray_test": [],
+    "password_shift": [],
+    "readbin": [],
+    "readcfg": [],
+    "timer": [
+      "0043a4bc"
+    ],
+    "tr_alien": [],
+    "trig": [],
+    "tr_alcmd": []
+  },
+  "walk": {
+    "before_actual": {
+      "src/main/perfchec.c": {
+        "base": 5763824,
+        "size": 72,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optutil.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/readcfg.c": {
+        "base": 5763904,
+        "size": 5,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/perfchec.c",
+        "excess": 8,
+        "open_interval": true
+      },
+      "src/main/savegame.c": {
+        "base": 5763920,
+        "size": 22,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/readcfg.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/timer.c": {
+        "base": 5765296,
+        "size": 640,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/state_scale.c",
+        "excess": 64,
+        "open_interval": true
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/timer.c",
+        "excess": 256,
+        "open_interval": true
+      }
+    },
+    "before_closed_model": {
+      "src/main/perfchec.c": {
+        "base": 5763824,
+        "size": 72,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/perfchec.c -> src/main/readcfg.c (+8)"
+        ],
+        "previous": "src/main/optutil.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/readcfg.c": {
+        "base": 5763904,
+        "size": 5,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/perfchec.c -> src/main/readcfg.c (+8)"
+        ],
+        "previous": "src/main/perfchec.c",
+        "excess": 8,
+        "open_interval": false
+      },
+      "src/main/savegame.c": {
+        "base": 5763920,
+        "size": 22,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/readcfg.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/timer.c": {
+        "base": 5765296,
+        "size": 640,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/timer.c -> src/main/tr_alcmd.c (+256)"
+        ],
+        "previous": "src/main/state_scale.c",
+        "excess": 64,
+        "open_interval": true
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/timer.c -> src/main/tr_alcmd.c (+256)"
+        ],
+        "previous": "src/main/timer.c",
+        "excess": 256,
+        "open_interval": false
+      }
+    },
+    "after_actual": {
+      "src/main/perfchec.c": {
+        "base": 5763824,
+        "size": 72,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optutil.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/readcfg.c": {
+        "base": 5763904,
+        "size": 5,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/perfchec.c",
+        "excess": 0,
+        "open_interval": true
+      },
+      "src/main/savegame.c": {
+        "base": 5763920,
+        "size": 22,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/readcfg.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/timer.c": {
+        "base": 5765296,
+        "size": 640,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/state_scale.c",
+        "excess": 64,
+        "open_interval": true
+      },
+      "src/main/tr_alien.c": {
+        "base": 5765936,
+        "size": 256,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/timer.c",
+        "excess": 0,
+        "open_interval": true
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alien.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    },
+    "after_closed_model": {
+      "src/main/perfchec.c": {
+        "base": 5763824,
+        "size": 72,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optutil.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/readcfg.c": {
+        "base": 5763904,
+        "size": 5,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/perfchec.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/savegame.c": {
+        "base": 5763920,
+        "size": 22,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/readcfg.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/timer.c": {
+        "base": 5765296,
+        "size": 640,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/state_scale.c",
+        "excess": 64,
+        "open_interval": true
+      },
+      "src/main/tr_alien.c": {
+        "base": 5765936,
+        "size": 256,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/timer.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alien.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    }
+  },
+  "wrong_order_source_then_path": "conflicting offset at 0042e685"
+}

@@ -1,0 +1,4876 @@
+[
+ {
+  "function": "d3d_submit_fan",
+  "source": "src/d3d/d3d_execute.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 143,
+   "layouts": 59,
+   "target": "d3d_submit_fan_",
+   "va": "00471ea4",
+   "tu": "src/d3d/d3d_execute.c",
+   "seconds": 64.5,
+   "variants": 11541,
+   "objects": 4298,
+   "generations": 2,
+   "baseline": [
+    16,
+    8,
+    2
+   ],
+   "seeded": 16,
+   "best": 12,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "backdrop_setup",
+  "source": "src/d3d/gfxtback.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [
+   {
+    "seconds": 5.477,
+    "rejected": "backdrop_setup refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float',)"
+   },
+   {
+    "seconds": 27.518,
+    "rejected": "backdrop_setup refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'undo while')"
+   },
+   {
+    "seconds": 27.518,
+    "rejected": "backdrop_setup refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'capture int')"
+   }
+  ],
+  "report": {
+   "kin": 6,
+   "layouts": 2,
+   "target": "backdrop_setup_",
+   "va": "00475868",
+   "tu": "src/d3d/gfxtback.c",
+   "seconds": 66.2,
+   "variants": 7923,
+   "objects": 2427,
+   "generations": 2,
+   "baseline": [
+    144,
+    250,
+    13
+   ],
+   "seeded": 144,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  }
+ },
+ {
+  "function": "render_d3d_test",
+  "source": "src/d3d/optd3d.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 3,
+   "layouts": 3,
+   "target": "render_d3d_test_",
+   "va": "00476afc",
+   "tu": "src/d3d/optd3d.c",
+   "seconds": 66.6,
+   "variants": 2552,
+   "objects": 359,
+   "generations": 2,
+   "baseline": [
+    35,
+    7,
+    7
+   ],
+   "seeded": 35,
+   "best": 35,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "convert_palette_rgb32",
+  "source": "src/d3d/palette.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "convert_palette_rgb32_",
+   "va": "00470348",
+   "tu": "src/d3d/palette.c",
+   "seconds": 61.0,
+   "variants": 32356,
+   "objects": 11927,
+   "generations": 4,
+   "baseline": [
+    598,
+    134,
+    114
+   ],
+   "seeded": 598,
+   "best": 397,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SOUND_ProcessConicSound",
+  "source": "src/main/3d_sound.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 116,
+   "layouts": 69,
+   "target": "SOUND_ProcessConicSound_",
+   "va": "00403750",
+   "tu": "src/main/3d_sound.c",
+   "seconds": 65.8,
+   "variants": 11181,
+   "objects": 6314,
+   "generations": 2,
+   "baseline": [
+    833,
+    69,
+    191
+   ],
+   "seeded": 833,
+   "best": 14,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CHUNK_SpawnStreamer",
+  "source": "src/main/chunks.c",
+  "commit": "774dc8a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CHUNK_SpawnStreamer_",
+   "va": "004075e4",
+   "tu": "src/main/chunks.c",
+   "seconds": 61.4,
+   "variants": 14255,
+   "objects": 4512,
+   "generations": 3,
+   "baseline": [
+    461,
+    53,
+    84
+   ],
+   "seeded": 461,
+   "best": 461,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CHUNK_DrawBlit",
+  "source": "src/main/chunks.c",
+  "commit": "e17d7d6",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CHUNK_DrawBlit_",
+   "va": "00407048",
+   "tu": "src/main/chunks.c",
+   "seconds": 64.3,
+   "variants": 10896,
+   "objects": 4054,
+   "generations": 2,
+   "baseline": [
+    536,
+    176,
+    90
+   ],
+   "seeded": 536,
+   "best": 40,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CHUNK_GetBlit",
+  "source": "src/main/chunks.c",
+  "commit": "4e2b892",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CHUNK_GetBlit_",
+   "va": "00404f54",
+   "tu": "src/main/chunks.c",
+   "seconds": 60.6,
+   "variants": 17823,
+   "objects": 2877,
+   "generations": 5,
+   "baseline": [
+    267,
+    131,
+    34
+   ],
+   "seeded": 267,
+   "best": 152,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CHUNK_Process",
+  "source": "src/main/chunks.c",
+  "commit": "4e2b892",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CHUNK_Process_",
+   "va": "004061d8",
+   "tu": "src/main/chunks.c",
+   "seconds": 63.2,
+   "variants": 12043,
+   "objects": 5077,
+   "generations": 2,
+   "baseline": [
+    353,
+    41,
+    78
+   ],
+   "seeded": 353,
+   "best": 162,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CHUNK_ProcessBubble",
+  "source": "src/main/chunks.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 11.142,
+  "attempts": [
+   {
+    "seconds": 11.142,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture float', 'drop cast')"
+   }
+  ],
+  "report": {
+   "kin": 4,
+   "layouts": 2,
+   "target": "CHUNK_ProcessBubble_",
+   "va": "00406590",
+   "tu": "src/main/chunks.c",
+   "seconds": 62.2,
+   "variants": 14165,
+   "objects": 5595,
+   "generations": 2,
+   "baseline": [
+    56,
+    8,
+    12
+   ],
+   "seeded": 56,
+   "best": 0,
+   "hits": 0,
+   "bound": 1
+  },
+  "text": "{\n    Point3D end, inter, start;\n    if (!BLIT(me)->state) {\n        me->spd[2] += g_frame_dt * 0.5;\n        me->spd[0] += (rand()-16384) * 0.0001 * g_frame_dt;\n        me->spd[1] += (rand()-16384) * 0.0001 * g_frame_dt;\n        BLIT(me)->size += g_frame_dt * 4;\n    }\n    if (me->spd[0] != 0.0 || me->spd[1] != 0.0 || me->spd[2] != 0.0) {\n        end.x = me->spd[0] * g_frame_dt_ticks + (start.x = me->mat[3]);\n        {\n            float value = me->spd[1] * (double)g_frame_dt_ticks + (start.y = me->mat[7]);\n            end.y = value;\n        }\n        end.z = me->spd[2] * (double)g_frame_dt_ticks + (start.z = me->mat[11]);\n        if (CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter)) {\n            me->life = 0;\n            me->mat[3] = inter.x;\n            me->mat[7] = inter.y;\n            me->mat[11] = inter.z;\n            me->spd[0] = me->spd[1] = me->spd[2] = 0;\n        } else {\n            me->mat[3] = end.x;\n            me->mat[7] = end.y;\n            me->mat[11] = end.z;\n        }\n    }\n    me->life -= g_frame_ticks;\n    if (me->life <= 0) {\n        if (BLIT(me)->state) return 1;\n        BLIT(me)->state = 1;\n        BLIT(me)->width = bubdim[1][0];\n        BLIT(me)->height = bubdim[1][1];\n        BLIT(me)->area = bubdim[1][0]*bubdim[1][1];\n        BLIT(me)->mat = &bubmats[1];\n        BLIT(me)->frames = bubdim[1][2];\n        me->life = 2*BLIT(me)->frames - 1;\n    }\n    return 0;\n}"
+ },
+ {
+  "function": "CHUNK_CreateTriangle",
+  "source": "src/main/chunks.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CHUNK_CreateTriangle_",
+   "va": "0040564c",
+   "tu": "src/main/chunks.c",
+   "seconds": 65.7,
+   "variants": 10536,
+   "objects": 3787,
+   "generations": 2,
+   "baseline": [
+    239,
+    83,
+    39
+   ],
+   "seeded": 239,
+   "best": 26,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "COL_Reset",
+  "source": "src/main/col_lut.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 1.619,
+  "attempts": [
+   {
+    "seconds": 1.619,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('terminal index', 'statement down')"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "COL_Reset_",
+   "va": "00407f38",
+   "tu": "src/main/col_lut.c",
+   "seconds": 60.3,
+   "variants": 36597,
+   "objects": 2678,
+   "generations": 13,
+   "baseline": [
+    15,
+    3,
+    3
+   ],
+   "seeded": 15,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    int i;\n    for (i = 0; i < NODE_COUNT - 1; i++)\n        nodes[i].child[0] = &nodes[i + 1];\n    free_nodes = nodes;\n    nodes[i].child[0] = NULL;\n}"
+ },
+ {
+  "function": "nextDemo",
+  "source": "src/main/demo.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "nextDemo_",
+   "va": "0040a51c",
+   "tu": "src/main/demo.c",
+   "seconds": 62.1,
+   "variants": 15102,
+   "objects": 5331,
+   "generations": 3,
+   "baseline": [
+    128,
+    24,
+    26
+   ],
+   "seeded": 128,
+   "best": 128,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "draw_tri",
+  "source": "src/main/draw_tri.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_tri_",
+   "va": "0040e770",
+   "tu": "src/main/draw_tri.c",
+   "seconds": 85.1,
+   "variants": 3165,
+   "objects": 1049,
+   "generations": 2,
+   "baseline": [
+    252,
+    36,
+    54
+   ],
+   "seeded": 252,
+   "best": 252,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "BSP_PlaceObjects",
+  "source": "src/main/drawbsp.c",
+  "commit": "47be1fe",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "BSP_PlaceObjects_",
+   "va": "0040bddc",
+   "tu": "src/main/drawbsp.c",
+   "seconds": 71.0,
+   "variants": 4101,
+   "objects": 1401,
+   "generations": 2,
+   "baseline": [
+    17031,
+    1903,
+    3730
+   ],
+   "seeded": 17031,
+   "best": 6675,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "ENDLEV_Init",
+  "source": "src/main/endlev.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "ENDLEV_Init_",
+   "va": "0040a9e0",
+   "tu": "src/main/endlev.c",
+   "seconds": 66.0,
+   "variants": 7949,
+   "objects": 3490,
+   "generations": 2,
+   "baseline": [
+    430,
+    34,
+    99
+   ],
+   "seeded": 430,
+   "best": 13,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "ENDLEV_HandleDamp",
+  "source": "src/main/endlev.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "ENDLEV_HandleDamp_",
+   "va": "0040b558",
+   "tu": "src/main/endlev.c",
+   "seconds": 61.6,
+   "variants": 6674,
+   "objects": 1019,
+   "generations": 4,
+   "baseline": [
+    254,
+    160,
+    25
+   ],
+   "seeded": 204,
+   "best": 196,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "delayPoly",
+  "source": "src/main/endlev.c",
+  "commit": "161948d",
+  "solved": true,
+  "seconds": 1.158,
+  "attempts": [
+   {
+    "seconds": 1.158,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('cast double',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "delayPoly_",
+   "va": "0040b238",
+   "tu": "src/main/endlev.c",
+   "seconds": 60.5,
+   "variants": 28616,
+   "objects": 2754,
+   "generations": 11,
+   "baseline": [
+    113,
+    41,
+    18
+   ],
+   "seeded": 113,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    p->angvel -= g_timing.g_frame_dt_ticks;\n    if ((double)p->angvel < 0) {\n        p->angvel = 0;\n        p->vel[2] = 0;\n        p->vel[0] = 0;\n        p->fn = ENDPOLY_Rise;\n    }\n    return 0;\n}"
+ },
+ {
+  "function": "FALL3D_RenderLandscape",
+  "source": "src/main/fall_3d.c",
+  "commit": "8f7418d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "FALL3D_RenderLandscape_",
+   "va": "0041357c",
+   "tu": "src/main/fall_3d.c",
+   "seconds": 69.0,
+   "variants": 5087,
+   "objects": 1763,
+   "generations": 2,
+   "baseline": [
+    468,
+    44,
+    106
+   ],
+   "seeded": 468,
+   "best": 64,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "FALL3D_GenerateLUTs",
+  "source": "src/main/fall_3d.c",
+  "commit": "f12c15a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 47,
+   "layouts": 23,
+   "target": "FALL3D_GenerateLUTs_",
+   "va": "00410874",
+   "tu": "src/main/fall_3d.c",
+   "seconds": 65.4,
+   "variants": 8768,
+   "objects": 2475,
+   "generations": 2,
+   "baseline": [
+    24,
+    12,
+    3
+   ],
+   "seeded": 24,
+   "best": 24,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "FALL3D_FadeToBlack",
+  "source": "src/main/fall_3d.c",
+  "commit": "a305e13",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "FALL3D_FadeToBlack_",
+   "va": "00410c28",
+   "tu": "src/main/fall_3d.c",
+   "seconds": 60.4,
+   "variants": 21885,
+   "objects": 3235,
+   "generations": 7,
+   "baseline": [
+    325,
+    101,
+    48
+   ],
+   "seeded": 325,
+   "best": 267,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "FALL3D_FadeToWhite",
+  "source": "src/main/fall_3d.c",
+  "commit": "a305e13",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "FALL3D_FadeToWhite_",
+   "va": "00410cc0",
+   "tu": "src/main/fall_3d.c",
+   "seconds": 61.0,
+   "variants": 18341,
+   "objects": 3857,
+   "generations": 4,
+   "baseline": [
+    640,
+    200,
+    98
+   ],
+   "seeded": 640,
+   "best": 266,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "FALL3D_Action",
+  "source": "src/main/fall_3d.c",
+  "commit": "a305e13",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "FALL3D_Action_",
+   "va": "004114a4",
+   "tu": "src/main/fall_3d.c",
+   "seconds": 75.3,
+   "variants": 4572,
+   "objects": 2328,
+   "generations": 2,
+   "baseline": [
+    464,
+    674,
+    49
+   ],
+   "seeded": 464,
+   "best": 320,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "los2mat",
+  "source": "src/main/fall_3d.c",
+  "commit": "a305e13",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "los2mat_",
+   "va": "004123e8",
+   "tu": "src/main/fall_3d.c",
+   "seconds": 62.6,
+   "variants": 14936,
+   "objects": 8449,
+   "generations": 2,
+   "baseline": [
+    3298,
+    338,
+    734
+   ],
+   "seeded": 3298,
+   "best": 2246,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "FAN_CheckFan",
+  "source": "src/main/fan.c",
+  "commit": "6219d29",
+  "solved": true,
+  "seconds": 3.194,
+  "attempts": [
+   {
+    "seconds": 3.194,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float',)"
+   }
+  ],
+  "report": {
+   "kin": 6,
+   "layouts": 2,
+   "target": "FAN_CheckFan_",
+   "va": "00413d14",
+   "tu": "src/main/fan.c",
+   "seconds": 63.0,
+   "variants": 17663,
+   "objects": 7624,
+   "generations": 3,
+   "baseline": [
+    39,
+    31,
+    2
+   ],
+   "seeded": 39,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    float dist, speed;\n    static int speeddir = 1;\n    if (!(STATE(me).affectflags & checktype) ||\n        pos->x < STATE(me).area.min.x || pos->x > STATE(me).area.max.x ||\n        pos->y < STATE(me).area.min.y || pos->y > STATE(me).area.max.y ||\n        pos->z < STATE(me).area.min.z || pos->z > STATE(me).area.max.z + 5.0)\n        return 0;\n    if (!STATE(me).direction)\n        dist = (pos->z - STATE(me).area.min.z) / (STATE(me).area.max.z - STATE(me).area.min.z);\n    else\n        dist = 1;\n    switch (STATE(me).fadetype) {\n    case 1: dist = 1.0 - dist * dist; break;\n    case 4: dist = 1.0 - dist * dist * dist; break;\n    case 2:\n        dist = 1.0 - dist;\n        dist *= dist;\n        break;\n    case 5:\n        dist = 1.0 - dist;\n        dist = dist * dist * dist;\n        break;\n    case 3: dist = 1.0 - dist; break;\n    case 6:\n        if (STATE(me).area.max.z - pos->z >= 5.0)\n            dist = 1;\n        else\n            dist = 1.0 - (pos->z - (STATE(me).area.max.z - 5.0)) * 0.2;\n        break;\n    case 0:\n    default: dist = 1; break;\n    }\n    speed = STATE(me).strength * dist;\n    if (STATE(me).fadetype == 6) {\n        if (STATE(me).area.max.z - pos->z < 2) {\n            if (speeddir) {\n                wobble += 0.1;\n                if (wobble > 2)\n                    speeddir = !speeddir;\n            } else {\n                wobble -= 0.1;\n                if (wobble < -2)\n                    speeddir = !speeddir;\n            }\n            speed += wobble;\n        }\n        if (vel->z > speed)\n            vel->z = (float)(vel->z * 0.5) + speed * 0.5;\n    } else if (dist < 0)\n        speed = -64;\n    if (vel->z < speed) {\n        vel->z += (speed + 64.0) * g_frame_dt;\n        if (vel->z > speed)\n            vel->z = speed;\n    }\n    return 1;\n}"
+ },
+ {
+  "function": "FAN_HandleFans",
+  "source": "src/main/fan.c",
+  "commit": "6219d29",
+  "solved": true,
+  "seconds": 4.066,
+  "attempts": [
+   {
+    "seconds": 4.066,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('cast double',)"
+   }
+  ],
+  "report": {
+   "kin": 42,
+   "layouts": 16,
+   "target": "FAN_HandleFans_",
+   "va": "00414230",
+   "tu": "src/main/fan.c",
+   "seconds": 63.5,
+   "variants": 10589,
+   "objects": 3830,
+   "generations": 2,
+   "baseline": [
+    16,
+    8,
+    2
+   ],
+   "seeded": 16,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    Fan *me;\n    for (me = arena->fans; me; me = me->next) {\n        if (STATE(me).targetstr != STATE(me).strength) {\n            float newstr = (double)(STATE(me).strength + STATE(me).strchangespeed * g_frame_dt);\n            if ((STATE(me).strength - STATE(me).targetstr) * (newstr - STATE(me).targetstr) <= 0) {\n                STATE(me).strchangespeed = 0;\n                STATE(me).strength = STATE(me).targetstr;\n            } else\n                STATE(me).strength = newstr;\n        }\n        if (STATE(me).fadetype != CONVEYOR) {\n            if ((rand() & 7) == 0) {\n                Point3D pos;\n                chunk *bit;\n                pos.x = STATE(me).area.min.x + (rand() / 32768.0) * (STATE(me).area.max.x - STATE(me).area.min.x);\n                pos.y = STATE(me).area.min.y + (rand() / 32768.0) * (STATE(me).area.max.y - STATE(me).area.min.y);\n                pos.z = STATE(me).area.min.z + 0.25;\n                bit = CHUNK_GetNewChunk((chunk *)&me->arena->chunk, 0);\n                if (bit) {\n                    CHUNK_Setup(bit, &pos, 0.5, 48, 16);\n                    bit->mat[3] = pos.x;\n                    bit->mat[7] = pos.y;\n                    bit->mat[11] = pos.z;\n                    bit->spd[0] = bit->spd[1] = bit->spd[2] = 0;\n                }\n            }\n        } else {\n            int i;\n            Triangle *t = arena->tris;\n            float dU = STATE(me).area.max.x * STATE(me).strength * g_frame_dt;\n            float dV = STATE(me).area.max.y * STATE(me).strength * g_frame_dt;\n            STATE(me).totaldU += dU;\n            STATE(me).totaldV += dV;\n            if (STATE(me).totaldU > 512.0) {\n                STATE(me).totaldU -= 512.0;\n                dU -= 512.0;\n            } else if (STATE(me).totaldU < -512.0) {\n                STATE(me).totaldU += 512.0;\n                dU += 512.0;\n            }\n            if (STATE(me).totaldV > 512.0) {\n                STATE(me).totaldV -= 512.0;\n                dV -= 512.0;\n            } else if (STATE(me).totaldV < -512.0) {\n                STATE(me).totaldV += 512.0;\n                dV += 512.0;\n            }\n            for (i = 0; i < arena->ntris; i++, t++) {\n                if (CONVEYOR_ID(t) == STATE(me).id) {\n                    t->tx1.u += dU;\n                    t->tx1.v += dV;\n                    t->tx2.u += dU;\n                    t->tx2.v += dV;\n                    t->tx3.u += dU;\n                    t->tx3.v += dV;\n                }\n            }\n        }\n    }\n}"
+ },
+ {
+  "function": "gf_text_bigleft_zoom",
+  "source": "src/main/gf_text.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "gf_text_bigleft_zoom_",
+   "va": "00415d8c",
+   "tu": "src/main/gf_text.c",
+   "seconds": 63.7,
+   "variants": 13301,
+   "objects": 5240,
+   "generations": 2,
+   "baseline": [
+    1691,
+    311,
+    345
+   ],
+   "seeded": 1691,
+   "best": 1188,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "gf_text_smallleft",
+  "source": "src/main/gf_text.c",
+  "commit": "7768634",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 25,
+   "layouts": 11,
+   "target": "gf_text_smallleft_",
+   "va": "00415bd8",
+   "tu": "src/main/gf_text.c",
+   "seconds": 63.9,
+   "variants": 15886,
+   "objects": 3035,
+   "generations": 2,
+   "baseline": [
+    487,
+    223,
+    64
+   ],
+   "seeded": 487,
+   "best": 37,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "gf_text_bigleft",
+  "source": "src/main/gf_text.c",
+  "commit": "e17d7d6",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 1,
+   "layouts": 1,
+   "target": "gf_text_bigleft_",
+   "va": "00415a20",
+   "tu": "src/main/gf_text.c",
+   "seconds": 61.3,
+   "variants": 17241,
+   "objects": 2533,
+   "generations": 3,
+   "baseline": [
+    296,
+    211,
+    31
+   ],
+   "seeded": 296,
+   "best": 15,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "gf_text_bigwidth",
+  "source": "src/main/gf_text.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 1.076,
+  "attempts": [
+   {
+    "seconds": 1.076,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('widen scope',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "gf_text_bigwidth_",
+   "va": "004159d4",
+   "tu": "src/main/gf_text.c",
+   "seconds": 60.3,
+   "variants": 35143,
+   "objects": 3363,
+   "generations": 12,
+   "baseline": [
+    173,
+    33,
+    35
+   ],
+   "seeded": 173,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    Glyph *g;\n    int w = 0;\n    while (*s) {\n        int offset = ((int *)fontbig)[(unsigned char)*s++];\n        if (!offset)\n            w += 6;\n        else {\n            g = (Glyph *)(fontbig + offset);\n            w += g->width;\n        }\n    }\n    return w;\n}"
+ },
+ {
+  "function": "gf_text_smallwidth",
+  "source": "src/main/gf_text.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 1.083,
+  "attempts": [
+   {
+    "seconds": 1.083,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('widen scope',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "gf_text_smallwidth_",
+   "va": "00415b8c",
+   "tu": "src/main/gf_text.c",
+   "seconds": 60.3,
+   "variants": 33870,
+   "objects": 3383,
+   "generations": 12,
+   "baseline": [
+    173,
+    33,
+    35
+   ],
+   "seeded": 173,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    Glyph *g;\n    int w = 0;\n    while (*s) {\n        int offset = ((int *)fontsml)[(unsigned char)*s++];\n        if (!offset)\n            w += 4;\n        else {\n            g = (Glyph *)(fontsml + offset);\n            w += g->width;\n        }\n    }\n    return w;\n}"
+ },
+ {
+  "function": "gf_text_bigcen_zoom",
+  "source": "src/main/gf_text.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "gf_text_bigcen_zoom_",
+   "va": "00415ff0",
+   "tu": "src/main/gf_text.c",
+   "seconds": 60.4,
+   "variants": 29810,
+   "objects": 6368,
+   "generations": 8,
+   "baseline": [
+    1025,
+    165,
+    207
+   ],
+   "seeded": 1025,
+   "best": 169,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "gf_rect",
+  "source": "src/main/gfx_rect.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "gf_rect_",
+   "va": "0041f4a0",
+   "tu": "src/main/gfx_rect.c",
+   "seconds": 60.6,
+   "variants": 35861,
+   "objects": 8596,
+   "generations": 6,
+   "baseline": [
+    534,
+    122,
+    101
+   ],
+   "seeded": 534,
+   "best": 153,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "HUD_ReadBitmaps",
+  "source": "src/main/hud.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "HUD_ReadBitmaps_",
+   "va": "004210ac",
+   "tu": "src/main/hud.c",
+   "seconds": 60.4,
+   "variants": 16110,
+   "objects": 2184,
+   "generations": 5,
+   "baseline": [
+    232,
+    32,
+    48
+   ],
+   "seeded": 232,
+   "best": 165,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "intersect_bsp_node",
+  "source": "src/main/interbsp.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "intersect_bsp_node_",
+   "va": "00421470",
+   "tu": "src/main/interbsp.c",
+   "seconds": 62.8,
+   "variants": 17419,
+   "objects": 6433,
+   "generations": 3,
+   "baseline": [
+    2163,
+    399,
+    437
+   ],
+   "seeded": 4,
+   "best": 4,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "MDK_UpdateGameTimer",
+  "source": "src/main/mdkinit.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "MDK_UpdateGameTimer_",
+   "va": "004240c4",
+   "tu": "src/main/mdkinit.c",
+   "seconds": 60.3,
+   "variants": 39024,
+   "objects": 9449,
+   "generations": 10,
+   "baseline": [
+    144,
+    84,
+    15
+   ],
+   "seeded": 144,
+   "best": 144,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "HandleMessages",
+  "source": "src/main/message.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "HandleMessages_",
+   "va": "00425474",
+   "tu": "src/main/message.c",
+   "seconds": 64.6,
+   "variants": 7775,
+   "objects": 3660,
+   "generations": 2,
+   "baseline": [
+    2380,
+    764,
+    394
+   ],
+   "seeded": 2380,
+   "best": 2054,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "muse5_gunta_die",
+  "source": "src/main/muse5.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "muse5_gunta_die_",
+   "va": "00477b44",
+   "tu": "src/main/muse5.c",
+   "seconds": 60.8,
+   "variants": 21112,
+   "objects": 5373,
+   "generations": 4,
+   "baseline": [
+    373,
+    119,
+    60
+   ],
+   "seeded": 373,
+   "best": 278,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "muse_calc_camera",
+  "source": "src/main/muse5.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "muse_calc_camera_",
+   "va": "00477d94",
+   "tu": "src/main/muse5.c",
+   "seconds": 76.7,
+   "variants": 4085,
+   "objects": 2484,
+   "generations": 2,
+   "baseline": [
+    11175,
+    2051,
+    2231
+   ],
+   "seeded": 11175,
+   "best": 4182,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "options_runintro1",
+  "source": "src/main/options.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "options_runintro1_",
+   "va": "00426edc",
+   "tu": "src/main/options.c",
+   "seconds": 65.3,
+   "variants": 7839,
+   "objects": 4184,
+   "generations": 2,
+   "baseline": [
+    967,
+    459,
+    125
+   ],
+   "seeded": 967,
+   "best": 445,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "options_runintro2",
+  "source": "src/main/options.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "options_runintro2_",
+   "va": "00427210",
+   "tu": "src/main/options.c",
+   "seconds": 66.7,
+   "variants": 5462,
+   "objects": 3304,
+   "generations": 2,
+   "baseline": [
+    1264,
+    661,
+    151
+   ],
+   "seeded": 1264,
+   "best": 432,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "joy_button_row",
+  "source": "src/main/optjoy.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "joy_button_row_",
+   "va": "004282f4",
+   "tu": "src/main/optjoy.c",
+   "seconds": 60.6,
+   "variants": 18208,
+   "objects": 4742,
+   "generations": 2,
+   "baseline": [
+    759,
+    127,
+    156
+   ],
+   "seeded": 759,
+   "best": 288,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "joy_axis",
+  "source": "src/main/optjoy.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [
+   {
+    "seconds": 1.241,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast double',)"
+   },
+   {
+    "seconds": 1.242,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float',)"
+   },
+   {
+    "seconds": 1.242,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('declaration order',)"
+   },
+   {
+    "seconds": 6.276,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'cast int')"
+   },
+   {
+    "seconds": 6.276,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'cast int')"
+   },
+   {
+    "seconds": 6.276,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'cast int')"
+   },
+   {
+    "seconds": 6.277,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'commute')"
+   },
+   {
+    "seconds": 6.277,
+    "rejected": "joy_axis refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('cast float', 'cast int')"
+   }
+  ],
+  "report": {
+   "kin": 12,
+   "layouts": 4,
+   "target": "joy_axis_",
+   "va": "00428238",
+   "tu": "src/main/optjoy.c",
+   "seconds": 11.6,
+   "variants": 6225,
+   "objects": 1521,
+   "generations": 2,
+   "baseline": [
+    265,
+    121,
+    36
+   ],
+   "seeded": 265,
+   "best": 0,
+   "hits": 0,
+   "bound": 8
+  }
+ },
+ {
+  "function": "map_item",
+  "source": "src/main/optkey.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "map_item_",
+   "va": "00427a98",
+   "tu": "src/main/optkey.c",
+   "seconds": 60.9,
+   "variants": 29112,
+   "objects": 9325,
+   "generations": 4,
+   "baseline": [
+    378,
+    50,
+    82
+   ],
+   "seeded": 378,
+   "best": 355,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "mouse_menu_row",
+  "source": "src/main/optmouse.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "mouse_menu_row_",
+   "va": "00429f74",
+   "tu": "src/main/optmouse.c",
+   "seconds": 60.6,
+   "variants": 18571,
+   "objects": 4775,
+   "generations": 2,
+   "baseline": [
+    759,
+    127,
+    156
+   ],
+   "seeded": 759,
+   "best": 288,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "draw_diagnostic_lines",
+  "source": "src/main/optperf.c",
+  "commit": "78bb2bb",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_diagnostic_lines_",
+   "va": "0042b468",
+   "tu": "src/main/optperf.c",
+   "seconds": 60.3,
+   "variants": 32552,
+   "objects": 5904,
+   "generations": 7,
+   "baseline": [
+    173,
+    23,
+    36
+   ],
+   "seeded": 173,
+   "best": 10,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "optperf_draw",
+  "source": "src/main/optperf.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "optperf_draw_",
+   "va": "0042aa30",
+   "tu": "src/main/optperf.c",
+   "seconds": 68.8,
+   "variants": 7313,
+   "objects": 3851,
+   "generations": 2,
+   "baseline": [
+    2265,
+    551,
+    419
+   ],
+   "seeded": 2265,
+   "best": 1438,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "draw_scaled_menu_text",
+  "source": "src/main/optutil.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_scaled_menu_text_",
+   "va": "0042c508",
+   "tu": "src/main/optutil.c",
+   "seconds": 60.1,
+   "variants": 29612,
+   "objects": 3264,
+   "generations": 19,
+   "baseline": [
+    250,
+    40,
+    47
+   ],
+   "seeded": 250,
+   "best": 172,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "password_shift",
+  "source": "src/main/password_shift.c",
+  "commit": "6219d29",
+  "solved": true,
+  "seconds": 2.136,
+  "attempts": [
+   {
+    "seconds": 2.136,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('cast double', 'cast double')"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "password_shift_",
+   "va": "0042e060",
+   "tu": "src/main/password_shift.c",
+   "seconds": 60.3,
+   "variants": 38101,
+   "objects": 5809,
+   "generations": 10,
+   "baseline": [
+    582,
+    124,
+    114
+   ],
+   "seeded": 557,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    int shift;\n\n    src += length - 1;\n    dest += length;\n    shift = 3;\n    *dest-- = 0;\n    while (length-- > 0) {\n        int c = *src--;\n        if (isalpha(c))\n            c = (tolower(c) - 'a' + shift) % 26 + 'a';\n        else if (isdigit(c))\n            c = (double)((c - '0' + shift) % 10 + '0');\n        *dest-- = (double)c;\n        shift += 7;\n    }\n}"
+ },
+ {
+  "function": "speed_grid",
+  "source": "src/main/perfchec.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "speed_grid_",
+   "va": "0042d3d0",
+   "tu": "src/main/perfchec.c",
+   "seconds": 63.4,
+   "variants": 12112,
+   "objects": 6372,
+   "generations": 2,
+   "baseline": [
+    3375,
+    787,
+    629
+   ],
+   "seeded": 3375,
+   "best": 393,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "texture_set_frame",
+  "source": "src/main/picture_frame.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "texture_set_frame_",
+   "va": "0042d9c0",
+   "tu": "src/main/picture_frame.c",
+   "seconds": 61.0,
+   "variants": 29675,
+   "objects": 9329,
+   "generations": 4,
+   "baseline": [
+    741,
+    245,
+    116
+   ],
+   "seeded": 741,
+   "best": 562,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SAVE_ReadTravData",
+  "source": "src/main/savegame.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "SAVE_ReadTravData_",
+   "va": "0042fb18",
+   "tu": "src/main/savegame.c",
+   "seconds": 95.1,
+   "variants": 2379,
+   "objects": 960,
+   "generations": 2,
+   "baseline": [
+    680,
+    244,
+    109
+   ],
+   "seeded": 680,
+   "best": 120,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SAVE_RecordGame",
+  "source": "src/main/savegame.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "SAVE_RecordGame_",
+   "va": "00430870",
+   "tu": "src/main/savegame.c",
+   "seconds": 60.3,
+   "variants": 22611,
+   "objects": 6402,
+   "generations": 6,
+   "baseline": [
+    328,
+    112,
+    52
+   ],
+   "seeded": 328,
+   "best": 264,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "draw_heads_item",
+  "source": "src/main/stats.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_heads_item_",
+   "va": "00433268",
+   "tu": "src/main/stats.c",
+   "seconds": 64.0,
+   "variants": 9159,
+   "objects": 3674,
+   "generations": 2,
+   "baseline": [
+    216,
+    194,
+    21
+   ],
+   "seeded": 216,
+   "best": 192,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "draw_stats_item",
+  "source": "src/main/stats.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_stats_item_",
+   "va": "00432de0",
+   "tu": "src/main/stats.c",
+   "seconds": 69.6,
+   "variants": 7077,
+   "objects": 3461,
+   "generations": 2,
+   "baseline": [
+    350,
+    795,
+    38
+   ],
+   "seeded": 350,
+   "best": 304,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_DrawClippedTri",
+  "source": "src/main/stream.c",
+  "commit": "78bb2bb",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_DrawClippedTri_",
+   "va": "0043731c",
+   "tu": "src/main/stream.c",
+   "seconds": 67.6,
+   "variants": 6126,
+   "objects": 1643,
+   "generations": 2,
+   "baseline": [
+    64971,
+    5935,
+    12011
+   ],
+   "seeded": 64971,
+   "best": 63651,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_Draw",
+  "source": "src/main/stream.c",
+  "commit": "f12c15a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_Draw_",
+   "va": "00436b00",
+   "tu": "src/main/stream.c",
+   "seconds": 78.0,
+   "variants": 4099,
+   "objects": 2318,
+   "generations": 2,
+   "baseline": [
+    8147,
+    855,
+    1811
+   ],
+   "seeded": 8147,
+   "best": 4003,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_AddLayer",
+  "source": "src/main/stream.c",
+  "commit": "d094e45",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_AddLayer_",
+   "va": "00434838",
+   "tu": "src/main/stream.c",
+   "seconds": 72.2,
+   "variants": 4027,
+   "objects": 1728,
+   "generations": 2,
+   "baseline": [
+    11360,
+    1592,
+    2424
+   ],
+   "seeded": 11360,
+   "best": 7607,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_GetLookMatInStream",
+  "source": "src/main/stream.c",
+  "commit": "d094e45",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_GetLookMatInStream_",
+   "va": "004366f4",
+   "tu": "src/main/stream.c",
+   "seconds": 64.1,
+   "variants": 15703,
+   "objects": 9396,
+   "generations": 2,
+   "baseline": [
+    2782,
+    258,
+    621
+   ],
+   "seeded": 2782,
+   "best": 1611,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_CreateCamera",
+  "source": "src/main/stream.c",
+  "commit": "d094e45",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_CreateCamera_",
+   "va": "00436828",
+   "tu": "src/main/stream.c",
+   "seconds": 65.0,
+   "variants": 9284,
+   "objects": 4282,
+   "generations": 2,
+   "baseline": [
+    3443,
+    487,
+    725
+   ],
+   "seeded": 3443,
+   "best": 2972,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_HandlePower150",
+  "source": "src/main/stream.c",
+  "commit": "7768634",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_HandlePower150_",
+   "va": "00435b18",
+   "tu": "src/main/stream.c",
+   "seconds": 61.1,
+   "variants": 14280,
+   "objects": 4731,
+   "generations": 3,
+   "baseline": [
+    492,
+    248,
+    59
+   ],
+   "seeded": 492,
+   "best": 13,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAM_HandleLightBlob",
+  "source": "src/main/stream.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 2.336,
+  "attempts": [
+   {
+    "seconds": 2.336,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture double',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "STREAM_HandleLightBlob_",
+   "va": "0043596c",
+   "tu": "src/main/stream.c",
+   "seconds": 61.4,
+   "variants": 12974,
+   "objects": 3021,
+   "generations": 4,
+   "baseline": [
+    35,
+    7,
+    7
+   ],
+   "seeded": 35,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    if (alien->speed != 0.0) {\n        {\n            double value = (int)(alien->flooroff += alien->speed * g_frame_dt);\n            if (!STREAM_MoveAlienToLayer(alien, value)) {\n            STREAM_FreeAlien(alien);\n            return;\n        }\n        }\n    }\n\n    alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;\n    transformPoint(stream.mats[(int)alien->flooroff & 31], &alien->origin, &alien->pos);\n    alien->origin.y = 0.0f;\n    alien->rmat[3] = alien->pos.x;\n    alien->rmat[7] = alien->pos.y;\n    alien->rmat[11] = alien->pos.z;\n}"
+ },
+ {
+  "function": "STREAM_HandleGunter",
+  "source": "src/main/stream.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 2.336,
+  "attempts": [
+   {
+    "seconds": 2.336,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture double',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "STREAM_HandleGunter_",
+   "va": "00435a34",
+   "tu": "src/main/stream.c",
+   "seconds": 61.0,
+   "variants": 14250,
+   "objects": 3915,
+   "generations": 4,
+   "baseline": [
+    35,
+    7,
+    7
+   ],
+   "seeded": 35,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    {\n        double value = (int)(alien->flooroff += alien->speed * g_frame_dt);\n        if (!STREAM_MoveAlienToLayer(alien, value)) {\n        STREAM_FreeAlien(alien);\n        stream.gunter = NULL;\n        return;\n    }\n    }\n\n    animate_alien(alien);\n    STREAM_GetLookMatInStream(alien->rmat, alien->flooroff, alien->flooroff + 1.0);\n    alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;\n    transformPoint(stream.mats[(int)alien->flooroff & 31], &alien->origin, &alien->pos);\n    alien->origin.y = 0.0f;\n    alien->rmat[3] = alien->pos.x;\n    alien->rmat[7] = alien->pos.y;\n    alien->rmat[11] = alien->pos.z;\n}"
+ },
+ {
+  "function": "STREAM_HandlePlayer",
+  "source": "src/main/stream.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "STREAM_HandlePlayer_",
+   "va": "00435c4c",
+   "tu": "src/main/stream.c",
+   "seconds": 73.1,
+   "variants": 3988,
+   "objects": 2390,
+   "generations": 2,
+   "baseline": [
+    840,
+    1114,
+    95
+   ],
+   "seeded": 840,
+   "best": 448,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "STREAMER_Update",
+  "source": "src/main/streamer.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 2.229,
+  "attempts": [
+   {
+    "seconds": 2.229,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture float',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "STREAMER_Update_",
+   "va": "004392a4",
+   "tu": "src/main/streamer.c",
+   "seconds": 61.8,
+   "variants": 15969,
+   "objects": 5415,
+   "generations": 3,
+   "baseline": [
+    264,
+    40,
+    56
+   ],
+   "seeded": 264,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    int i;\n    if (!me->alien && !me->object)\n        return;\n    if (!me->nparts)\n        return;\n\n#define V(i) me->vertices[me->writeindex][i]\n    for (i = 0; i <= me->nparts; i++)\n        transformPoint(me->mat, me->p[i], &V(i));\n    V(3) = V(0);\n    for (i = 1; i <= me->nparts; i++) {\n        {\n            float value = V(i).x;\n            V(3).x += value;\n        }\n        V(3).y += V(i).y;\n        V(3).z += V(i).z;\n    }\n    {\n        float scale = 1.0f / (me->nparts + 1);\n        V(3).x *= scale;\n        V(3).y *= scale;\n        V(3).z *= scale;\n    }\n    for (i = 0; i <= me->nparts; i++) {\n        V(i).x -= V(3).x;\n        V(i).y -= V(3).y;\n        V(i).z -= V(3).z;\n    }\n#undef V\n    me->writeindex = (me->writeindex + 1) & 31;\n    if (me->length != me->maxlength)\n        ++me->length;\n    else\n        me->readindex = (me->readindex + 1) & 31;\n}"
+ },
+ {
+  "function": "STREAMER_Draw2",
+  "source": "src/main/streamer.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [
+   {
+    "seconds": 3.956,
+    "rejected": "STREAMER_Draw2 refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('separate loops by nest',)"
+   },
+   {
+    "seconds": 18.258,
+    "rejected": "STREAMER_Draw2 refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('separate loops by nest', 'declaration swap')"
+   },
+   {
+    "seconds": 18.258,
+    "rejected": "STREAMER_Draw2 refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('separate loops by nest', 'increment')"
+   }
+  ],
+  "report": {
+   "kin": 1303,
+   "layouts": 750,
+   "target": "STREAMER_Draw2_",
+   "va": "00439454",
+   "tu": "src/main/streamer.c",
+   "seconds": 63.9,
+   "variants": 11383,
+   "objects": 4315,
+   "generations": 2,
+   "baseline": [
+    46,
+    22,
+    6
+   ],
+   "seeded": 46,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  }
+ },
+ {
+  "function": "airstrike_camera",
+  "source": "src/main/strikean.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "airstrike_camera_",
+   "va": "00439d70",
+   "tu": "src/main/strikean.c",
+   "seconds": 60.2,
+   "variants": 10533,
+   "objects": 8,
+   "generations": 109,
+   "baseline": [
+    6042,
+    602,
+    1231
+   ],
+   "seeded": 6042,
+   "best": 6042,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "profile_display",
+  "source": "src/main/timer.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [
+   {
+    "seconds": 43.149,
+    "rejected": "profile_display refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('split initialiser', 'declaration order')"
+   },
+   {
+    "seconds": 50.242,
+    "rejected": "profile_display refers to something else in place",
+    "edits": "  EXACT PROBE lost peers [] <- ('capture int', 'declaration order')"
+   }
+  ],
+  "report": {
+   "kin": 67,
+   "layouts": 27,
+   "target": "profile_display_",
+   "va": "0043a58c",
+   "tu": "src/main/timer.c",
+   "seconds": 62.9,
+   "variants": 12197,
+   "objects": 4466,
+   "generations": 2,
+   "baseline": [
+    88,
+    12,
+    19
+   ],
+   "seeded": 88,
+   "best": 0,
+   "hits": 0,
+   "bound": 2
+  }
+ },
+ {
+  "function": "trun_pickup",
+  "source": "src/main/tr_alien.c",
+  "commit": "6e3bc6d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "trun_pickup_",
+   "va": "0043daf4",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 67.5,
+   "variants": 7642,
+   "objects": 2589,
+   "generations": 2,
+   "baseline": [
+    387,
+    75,
+    78
+   ],
+   "seeded": 387,
+   "best": 352,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "tpath_alien",
+  "source": "src/main/tr_alien.c",
+  "commit": "a4d343f",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "tpath_alien_",
+   "va": "0043c258",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 69.4,
+   "variants": 7027,
+   "objects": 4091,
+   "generations": 2,
+   "baseline": [
+    13114,
+    1222,
+    2949
+   ],
+   "seeded": 13114,
+   "best": 1432,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "destroy_alien_quiet",
+  "source": "src/main/tr_alien.c",
+  "commit": "fe380a9",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "destroy_alien_quiet_",
+   "va": "0043d7bc",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 61.8,
+   "variants": 14153,
+   "objects": 3015,
+   "generations": 3,
+   "baseline": [
+    20,
+    4,
+    4
+   ],
+   "seeded": 20,
+   "best": 20,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CalculateObjectTFBBOX",
+  "source": "src/main/tr_alien.c",
+  "commit": "f12c15a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CalculateObjectTFBBOX_",
+   "va": "0043f370",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 64.0,
+   "variants": 8772,
+   "objects": 5865,
+   "generations": 2,
+   "baseline": [
+    11935,
+    1115,
+    2361
+   ],
+   "seeded": 11935,
+   "best": 9411,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "anim_apply_matrix_track",
+  "source": "src/main/tr_alien.c",
+  "commit": "01b00fa",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "anim_apply_matrix_track_",
+   "va": "0043af28",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 63.2,
+   "variants": 12370,
+   "objects": 5045,
+   "generations": 2,
+   "baseline": [
+    4979,
+    459,
+    1042
+   ],
+   "seeded": 4979,
+   "best": 3866,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "arena_aliens",
+  "source": "src/main/tr_alien.c",
+  "commit": "464a8bb",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "arena_aliens_",
+   "va": "0043bd38",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 66.4,
+   "variants": 5699,
+   "objects": 1935,
+   "generations": 2,
+   "baseline": [
+    172,
+    12,
+    40
+   ],
+   "seeded": 172,
+   "best": 120,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "animate_alien",
+  "source": "src/main/tr_alien.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 4.3,
+  "attempts": [
+   {
+    "seconds": 4.3,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture int',)"
+   }
+  ],
+  "report": {
+   "kin": 15,
+   "layouts": 5,
+   "target": "animate_alien_",
+   "va": "0043a89c",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 64.6,
+   "variants": 12260,
+   "objects": 4613,
+   "generations": 2,
+   "baseline": [
+    14,
+    6,
+    2
+   ],
+   "seeded": 14,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    AlienAnim *anim;\n    badguy *model;\n    int advance;\n\n    if (alien->atype == 0xffff) {\n        animate_blit_alien(alien);\n        return;\n    }\n    model = alien->model;\n    {\n        int value = model == enemies;\n        if (value) {\n        advance = model->matlkup[0]->opts >> 16;\n        alien->frameno += g_frame_dt_ticks;\n        if (!(alien->flags & 0x4000)) {\n            if (advance <= alien->frameno) {\n                destroy_alien_quiet(alien);\n                return;\n            }\n        } else if (advance <= alien->frameno) {\n            alien->iframeno = advance - 1;\n            return;\n        }\n        alien->iframeno = (int)alien->frameno;\n        return;\n    }\n    }\n    if ((alien->animpause >= 0 && alien->iframeno == alien->animpause)\n        || alien->animpause == -256) {\n        alien->frameno = alien->iframeno;\n        return;\n    }\n    anim = alien->anim;\n    if (anim == 0)\n        return;\n\n    if (alien->soundno && *alien->soundno != 0\n        && alien->frameno < (float)alien->soundfr\n        && anim->speed * alien->framespd * g_frame_dt + alien->frameno >= (float)alien->soundfr) {\n        ssam *sample = SOUND_Lookup(alien->soundno);\n        SOUND_Start3DDup(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);\n        alien->soundno = 0;\n    }\n    alien->frameno += anim->speed * alien->framespd * g_frame_dt;\n    if (alien->animpause >= 0 && alien->iframeno < alien->animpause\n        && (int)alien->frameno >= alien->animpause) {\n        alien->frameno = alien->animpause;\n    }\n\n    if (alien->frameno >= (float)(anim->nframes - 1)) {\n        if (alien->flags & 8) {\n            advance = (int)(alien->frameno - alien->iframeno);\n            if (alien->frameno >= (float)anim->nframes)\n                alien->frameno -= (float)anim->nframes;\n        } else {\n            alien->frameno = anim->nframes - 1;\n            advance = (int)(alien->frameno - alien->iframeno);\n        }\n    } else {\n        advance = (int)(alien->frameno - alien->iframeno);\n    }\n\n    animate_alien_model(alien, advance, anim);\n    if (alien->iframeno == anim->nframes - 1 && !(alien->flags & 8)\n        && alien->iframeno != alien->animpause) {\n        alien->animpause = -256;\n    }\n}"
+ },
+ {
+  "function": "draw_blit_alien",
+  "source": "src/main/tr_alien.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_blit_alien_",
+   "va": "0043b2b0",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 65.4,
+   "variants": 7529,
+   "objects": 3844,
+   "generations": 2,
+   "baseline": [
+    3504,
+    880,
+    618
+   ],
+   "seeded": 3504,
+   "best": 2129,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "make_explosion",
+  "source": "src/main/tr_alien.c",
+  "commit": "fcf76d4",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "make_explosion_",
+   "va": "0043cb2c",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 61.1,
+   "variants": 15724,
+   "objects": 4815,
+   "generations": 2,
+   "baseline": [
+    1273,
+    291,
+    226
+   ],
+   "seeded": 1273,
+   "best": 1156,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "door_play_sound",
+  "source": "src/main/tr_alien.c",
+  "commit": "fcf76d4",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "door_play_sound_",
+   "va": "0043cf9c",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 60.1,
+   "variants": 12003,
+   "objects": 994,
+   "generations": 9,
+   "baseline": [
+    174,
+    48,
+    30
+   ],
+   "seeded": 174,
+   "best": 100,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "handle_pendulum_alien",
+  "source": "src/main/tr_alien.c",
+  "commit": "fcf76d4",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "handle_pendulum_alien_",
+   "va": "0043cfe8",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 63.8,
+   "variants": 11371,
+   "objects": 6792,
+   "generations": 2,
+   "baseline": [
+    1138,
+    528,
+    143
+   ],
+   "seeded": 1138,
+   "best": 864,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "destroy_alien1",
+  "source": "src/main/tr_alien.c",
+  "commit": "fcf76d4",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "destroy_alien1_",
+   "va": "0043d6d4",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 60.4,
+   "variants": 16271,
+   "objects": 2039,
+   "generations": 7,
+   "baseline": [
+    415,
+    61,
+    85
+   ],
+   "seeded": 415,
+   "best": 256,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "resume_alien",
+  "source": "src/main/tr_alien.c",
+  "commit": "fcf76d4",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "resume_alien_",
+   "va": "0043f8e0",
+   "tu": "src/main/tr_alien.c",
+   "seconds": 61.6,
+   "variants": 14184,
+   "objects": 1402,
+   "generations": 3,
+   "baseline": [
+    116,
+    52,
+    12
+   ],
+   "seeded": 116,
+   "best": 116,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "hit_vec_bbox_2_noz",
+  "source": "src/main/tr_alops.c",
+  "commit": "694500e",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 265,
+   "layouts": 114,
+   "target": "hit_vec_bbox_2_noz_",
+   "va": "0045f588",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 65.7,
+   "variants": 8406,
+   "objects": 3353,
+   "generations": 2,
+   "baseline": [
+    31,
+    19,
+    3
+   ],
+   "seeded": 31,
+   "best": 31,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "hit_vec_bbox_2",
+  "source": "src/main/tr_alops.c",
+  "commit": "f12c15a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 276,
+   "layouts": 118,
+   "target": "hit_vec_bbox_2_",
+   "va": "0045ef80",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 64.2,
+   "variants": 5974,
+   "objects": 1729,
+   "generations": 2,
+   "baseline": [
+    225,
+    77,
+    37
+   ],
+   "seeded": 225,
+   "best": 67,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "tinertia_alien",
+  "source": "src/main/tr_alops.c",
+  "commit": "7768634",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "tinertia_alien_",
+   "va": "0045e810",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 64.1,
+   "variants": 7492,
+   "objects": 2984,
+   "generations": 2,
+   "baseline": [
+    1168,
+    838,
+    141
+   ],
+   "seeded": 1168,
+   "best": 488,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "find_jump_turngo",
+  "source": "src/main/tr_alops.c",
+  "commit": "ed969a3",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 43,
+   "layouts": 24,
+   "target": "find_jump_turngo_",
+   "va": "00460d24",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 62.8,
+   "variants": 14308,
+   "objects": 5279,
+   "generations": 2,
+   "baseline": [
+    74,
+    10,
+    16
+   ],
+   "seeded": 74,
+   "best": 7,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "find_jump_set",
+  "source": "src/main/tr_alops.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "find_jump_set_",
+   "va": "00460a6c",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 67.4,
+   "variants": 7757,
+   "objects": 1930,
+   "generations": 2,
+   "baseline": [
+    10,
+    2,
+    2
+   ],
+   "seeded": 10,
+   "best": 10,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "dir_to_obj",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "dir_to_obj_",
+   "va": "0045da40",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 60.3,
+   "variants": 25290,
+   "objects": 5057,
+   "generations": 8,
+   "baseline": [
+    378,
+    50,
+    72
+   ],
+   "seeded": 378,
+   "best": 318,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "find_hide",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "find_hide_",
+   "va": "0045dbac",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 66.1,
+   "variants": 6265,
+   "objects": 2664,
+   "generations": 2,
+   "baseline": [
+    1110,
+    587,
+    129
+   ],
+   "seeded": 1110,
+   "best": 486,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "move_hide",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "move_hide_",
+   "va": "0045dfac",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 63.6,
+   "variants": 8728,
+   "objects": 3500,
+   "generations": 2,
+   "baseline": [
+    408,
+    347,
+    42
+   ],
+   "seeded": 408,
+   "best": 408,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "thome_turn2",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "thome_turn2_",
+   "va": "0045e2bc",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 61.9,
+   "variants": 19456,
+   "objects": 6781,
+   "generations": 3,
+   "baseline": [
+    482,
+    186,
+    64
+   ],
+   "seeded": 482,
+   "best": 454,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "thome_weak",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "thome_weak_",
+   "va": "0045e448",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 65.6,
+   "variants": 9628,
+   "objects": 5112,
+   "generations": 2,
+   "baseline": [
+    1481,
+    625,
+    198
+   ],
+   "seeded": 1481,
+   "best": 880,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "alien_wall_ad",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "alien_wall_ad_",
+   "va": "004603d4",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 60.8,
+   "variants": 20460,
+   "objects": 4364,
+   "generations": 5,
+   "baseline": [
+    311,
+    23,
+    72
+   ],
+   "seeded": 311,
+   "best": 46,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "alien_floor_blu",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "alien_floor_blu_",
+   "va": "0046046c",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 60.3,
+   "variants": 19326,
+   "objects": 4722,
+   "generations": 4,
+   "baseline": [
+    277,
+    153,
+    29
+   ],
+   "seeded": 277,
+   "best": 240,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "damp_visible_loc",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "damp_visible_loc_",
+   "va": "00460518",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 60.6,
+   "variants": 18601,
+   "objects": 3845,
+   "generations": 5,
+   "baseline": [
+    299,
+    161,
+    31
+   ],
+   "seeded": 299,
+   "best": 256,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "damp_visible",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "damp_visible_",
+   "va": "004605d0",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 63.1,
+   "variants": 15342,
+   "objects": 4619,
+   "generations": 2,
+   "baseline": [
+    672,
+    316,
+    83
+   ],
+   "seeded": 672,
+   "best": 480,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "alien_visible",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "alien_visible_",
+   "va": "00460730",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 64.1,
+   "variants": 13939,
+   "objects": 3856,
+   "generations": 2,
+   "baseline": [
+    735,
+    349,
+    89
+   ],
+   "seeded": 735,
+   "best": 501,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "alien_target_fire",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "alien_target_fire_",
+   "va": "00461024",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 63.0,
+   "variants": 12163,
+   "objects": 4074,
+   "generations": 2,
+   "baseline": [
+    1181,
+    385,
+    187
+   ],
+   "seeded": 1181,
+   "best": 1003,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "bounce_alien",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "bounce_alien_",
+   "va": "004611e4",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 61.1,
+   "variants": 16905,
+   "objects": 5335,
+   "generations": 4,
+   "baseline": [
+    315,
+    89,
+    53
+   ],
+   "seeded": 315,
+   "best": 302,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "angle_to_me_alien",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "angle_to_me_alien_",
+   "va": "004612e0",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 63.0,
+   "variants": 16305,
+   "objects": 6026,
+   "generations": 3,
+   "baseline": [
+    771,
+    385,
+    93
+   ],
+   "seeded": 771,
+   "best": 455,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "alien_get_buddy",
+  "source": "src/main/tr_alops.c",
+  "commit": "0ddba78",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "alien_get_buddy_",
+   "va": "004614d0",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 65.5,
+   "variants": 7321,
+   "objects": 2482,
+   "generations": 2,
+   "baseline": [
+    615,
+    307,
+    70
+   ],
+   "seeded": 576,
+   "best": 416,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "ALIEN_Strafe",
+  "source": "src/main/tr_alops.c",
+  "commit": "fcf76d4",
+  "solved": true,
+  "seconds": 4.834,
+  "attempts": [
+   {
+    "seconds": 4.834,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture int',)"
+   }
+  ],
+  "report": {
+   "kin": 22,
+   "layouts": 9,
+   "target": "ALIEN_Strafe_",
+   "va": "0045ec18",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 64.3,
+   "variants": 11583,
+   "objects": 3066,
+   "generations": 2,
+   "baseline": [
+    13,
+    5,
+    2
+   ],
+   "seeded": 13,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    int hitdamp = 0;\n    Point3D target, hit;\n    float d, d1;\n    arena_struct *room;\n\n    d1 = DOT(dir, damp_loc);\n    d = -(DOT(dir, MOTION(a).pos) - d1);\n    {\n        int value = d > 0.;\n        if (value && d < 150.f) {\n        PROJECT(target, MOTION(a).pos, dir, d);\n        d1 = target.x - damp_loc.x;\n        d = target.y - damp_loc.y;\n        if (d1*d1 + d*d < 3. && damp_loc.z - 0.5 < target.z && damp_loc.z + 5. > target.z) {\n            hitdamp = 1;\n            goto trace;\n        }\n    }\n    }\n    PROJECT(target, MOTION(a).pos, dir, 150.f);\ntrace:\n    room = a->arena;\n    if (room && TRACE(intersect_bsp, room, &MOTION(a).pos, &target, &hit)) {\n        create_ricochet(room, &hit, NULL, 1, 1);\n        return;\n    }\n    room = room == damp_arena ? damp_arenashow : damp_arena;\n    if (room && !damp_mat_loading && TRACE(intersect_bsp, room, &MOTION(a).pos, &target, &hit)) {\n        create_ricochet(room, &hit, NULL, 1, 1);\n        return;\n    }\n    if (hitdamp) {\n        create_ricochet(damp_arena, &target, NULL, 1, 0);\n        hurt_damp(1, &MOTION(a).pos);\n    }\n}"
+ },
+ {
+  "function": "troll_alien",
+  "source": "src/main/tr_alops.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 17,
+   "layouts": 13,
+   "target": "troll_alien_",
+   "va": "004602c8",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 69.3,
+   "variants": 14091,
+   "objects": 6013,
+   "generations": 2,
+   "baseline": [
+    184,
+    150,
+    18
+   ],
+   "seeded": 184,
+   "best": 22,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "alien_target_place",
+  "source": "src/main/tr_alops.c",
+  "commit": "161948d",
+  "solved": true,
+  "seconds": 18.325,
+  "attempts": [
+   {
+    "seconds": 18.325,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('guard continue', 'operand order')"
+   }
+  ],
+  "report": {
+   "kin": 5,
+   "layouts": 3,
+   "target": "alien_target_place_",
+   "va": "00460f00",
+   "tu": "src/main/tr_alops.c",
+   "seconds": 62.0,
+   "variants": 17372,
+   "objects": 7376,
+   "generations": 3,
+   "baseline": [
+    582,
+    160,
+    102
+   ],
+   "seeded": 582,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    float x, width;\n    int pct = rndint(100);\n    alien_data *b;\n    if (pct < 25 || damp_loc.x < xmin || damp_loc.x > xmax || damp_loc.y > y)\n        x = xmin + rndint(10000) * (xmax - xmin) * 0.0001f;\n    else if (pct < 50)\n        x = damp_loc.x;\n    else\n        x = damp_loc.x + (damp_loc.x - damp_lastloc.x) / g_frame_dt * 2.673333333333334;\n    width = xmax - xmin;\n    do {\n        if (x < xmin) x += width;\n        for (b = a->arena->alive_alien; b; b = b->next) {\n            if ((((!ALIEN_KIND(b).alive) || (a == b)) || (MOTION(a).pos.y != MOTION(b).pos.y)) || (fabs(x - MOTION(b).pos.x) >= 11.5)) continue;\n\n                x = MOTION(b).pos.x - 12.f;\n                break;\n            \n        }\n    } while (b);\n    MOTION(a).pos.x = x;\n}"
+ },
+ {
+  "function": "damage_area",
+  "source": "src/main/tr_bull.c",
+  "commit": "4223a5f",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "damage_area_",
+   "va": "00463a94",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 81.0,
+   "variants": 4107,
+   "objects": 1658,
+   "generations": 2,
+   "baseline": [
+    2670,
+    590,
+    520
+   ],
+   "seeded": 2670,
+   "best": 1480,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "BulletTurn",
+  "source": "src/main/tr_bull.c",
+  "commit": "a305e13",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 163,
+   "layouts": 102,
+   "target": "BulletTurn_",
+   "va": "00463174",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 64.1,
+   "variants": 12816,
+   "objects": 7192,
+   "generations": 2,
+   "baseline": [
+    138,
+    38,
+    25
+   ],
+   "seeded": 138,
+   "best": 57,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "create_bullet",
+  "source": "src/main/tr_bull.c",
+  "commit": "a2d4dcb",
+  "solved": true,
+  "seconds": 35.967,
+  "attempts": [
+   {
+    "seconds": 35.967,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('capture int', 'cast double')"
+   }
+  ],
+  "report": {
+   "kin": 11,
+   "layouts": 6,
+   "target": "create_bullet_",
+   "va": "00461e88",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 68.0,
+   "variants": 6453,
+   "objects": 2002,
+   "generations": 2,
+   "baseline": [
+    217,
+    25,
+    48
+   ],
+   "seeded": 217,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    int i;\n    bullet_data *b;\n    float c, s;\n    if (player.bullets_loaded == 5) {\n        if (airstrike_available && !air_strike) {\n            if (level_index>=4) air_strike=1;\n            --player.nbullets_loaded;\n            player.load_time += 1.0;\n            --player.bullets[5];\n            if (!player.nbullets_loaded) player.load_time = 3.0;\n            GenerateBonesAirstrike();\n        } else SOUND_SpotEffectOne(traverse_sounds.airstrike_error_sound,1);\n        return;\n    }\n    for (i=0; i<3 && bullets[i].state; ++i) { }\n    if (i==3) return;\n    target_ticks=0;\n    SOUND_SpotEffectDup(traverse_sounds.sniper_shot_sample);\n    b=&bullets[i];\n    memset(b,0,sizeof(*b));\n    b->state=1; b->enemy=&enemies[1]; b->pos=VIEW.vrp;\n    b->vpn=damp_vpn;\n    b->arena=damp_arena;\n    b->camwidth=2.0;\n    b->vpnz=VIEW.vpn_zang+pitch_adjust;\n    switch (player.bullets_loaded) {\n    case 0: b->type=0; b->moveme=BulletMoveNormal; b->timer=75; b->speed=1100.0; break;\n    case 1: b->timer=240; b->type=1; b->moveme=BulletMoveHome; b->speed=400.0;\n            --player.bullets[1]; b->enemy=&enemies[find_named_enemy(\"SW_HOME\")]; break;\n    case 2: b->type=2; b->moveme=BulletMoveNormal; b->timer=75; b->speed=1100.0;\n            --player.bullets[2]; b->enemy=&enemies[find_named_enemy(\"SW_SGREN\")]; break;\n    case 3: b->timer=240; b->type=3; b->moveme=BulletMoveHome; b->speed=400.0;\n            --player.bullets[3]; b->enemy=&enemies[find_named_enemy(\"SW_HGREN\")]; break;\n    case 4: b->timer=450; b->type=4; b->moveme=BulletMoveGrenade;\n            --player.bullets[4]; sincosd(b->vpnz,&s,&c);\n            b->speed=c*150.0f; b->zspeed=s*(float)-150.0;\n            b->enemy=&enemies[find_named_enemy(\"SW_LGREN\")]; break;\n    }\n    player.load_time += 1.0; --player.nbullets_loaded;\n    if (!player.nbullets_loaded) player.load_time=3.0;\n    if (locked_object) {\n        {\n            int value = damp_loc.focus;\n            b->lockalien=value;\n        }\n        if (player.bullets_loaded==1 || player.bullets_loaded==3) {\n            badguy *model=b->lockalien->model;\n            Point3D ray,hit;\n            float dist,nearest;\n            int j;\n            b->lockpart=0;\n            for (j=0; j<model->numobjs; ++j) {\n                if (strstr(model->objlist[j].oname,\"HEAD\")) { b->lockpart=&model->objlist[j]; b->lockindex=j; break; }\n                if (damp_loc.focus->flags & 0x2000) {\n                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.focus->context,(int)damp_loc.focus->script)) continue;\n                    ray.x=b->pos.x-VIEW.norm_mat[2][0]*10000.0;\n                    ray.y=b->pos.y-VIEW.norm_mat[2][1]*10000.0;\n                    ray.z=b->pos.z-VIEW.norm_mat[2][2]*10000.0;\n                    if (hit_vec_bbox_2(&b->pos,&ray,&model->objlist[j].tf_bbox,&hit,0)) {\n                        dist=(float)sqrt((double)(hit.x*hit.x)+hit.y*hit.y+hit.z*hit.z);\n                        if (!b->lockpart || dist<nearest) { nearest=dist; b->lockpart=&model->objlist[j]; b->lockindex=j; }\n                    }\n                }\n            }\n        }\n    } else {\n        b->lockalien=0;\n        b->lockpart=0;\n    }\n    ++rounds_fired;\n}"
+ },
+ {
+  "function": "bullet_trace_airstrike_target",
+  "source": "src/main/tr_bull.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "bullet_trace_airstrike_target_",
+   "va": "004641ac",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 62.6,
+   "variants": 15530,
+   "objects": 2619,
+   "generations": 3,
+   "baseline": [
+    178,
+    54,
+    31
+   ],
+   "seeded": 178,
+   "best": 173,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "calc_bullet_camera",
+  "source": "src/main/tr_bull.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "calc_bullet_camera_",
+   "va": "004616f0",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 65.8,
+   "variants": 8050,
+   "objects": 3588,
+   "generations": 2,
+   "baseline": [
+    3268,
+    906,
+    579
+   ],
+   "seeded": 3268,
+   "best": 2074,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "reset_bullet_camera",
+  "source": "src/main/tr_bull.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "reset_bullet_camera_",
+   "va": "0046269c",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 60.6,
+   "variants": 24357,
+   "objects": 6928,
+   "generations": 5,
+   "baseline": [
+    393,
+    101,
+    67
+   ],
+   "seeded": 393,
+   "best": 267,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "BulletMoveNormal",
+  "source": "src/main/tr_bull.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "BulletMoveNormal_",
+   "va": "00462f24",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 61.2,
+   "variants": 22147,
+   "objects": 9499,
+   "generations": 3,
+   "baseline": [
+    500,
+    212,
+    66
+   ],
+   "seeded": 500,
+   "best": 344,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "BulletMoveGrenade",
+  "source": "src/main/tr_bull.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "BulletMoveGrenade_",
+   "va": "0046360c",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 64.7,
+   "variants": 12856,
+   "objects": 5867,
+   "generations": 2,
+   "baseline": [
+    496,
+    359,
+    55
+   ],
+   "seeded": 496,
+   "best": 241,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "bullet_grenade_explode",
+  "source": "src/main/tr_bull.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "bullet_grenade_explode_",
+   "va": "004638cc",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 60.5,
+   "variants": 23242,
+   "objects": 2538,
+   "generations": 6,
+   "baseline": [
+    144,
+    48,
+    24
+   ],
+   "seeded": 144,
+   "best": 144,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "check_part_in_area",
+  "source": "src/main/tr_bull.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "check_part_in_area_",
+   "va": "00463958",
+   "tu": "src/main/tr_bull.c",
+   "seconds": 62.3,
+   "variants": 17967,
+   "objects": 4667,
+   "generations": 3,
+   "baseline": [
+    572,
+    284,
+    66
+   ],
+   "seeded": 572,
+   "best": 350,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "damp_debug_keys",
+  "source": "src/main/tr_damp.c",
+  "commit": "78bb2bb",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "damp_debug_keys_",
+   "va": "00467a70",
+   "tu": "src/main/tr_damp.c",
+   "seconds": 68.4,
+   "variants": 6767,
+   "objects": 3725,
+   "generations": 2,
+   "baseline": [
+    3362,
+    958,
+    579
+   ],
+   "seeded": 3362,
+   "best": 1528,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DAMP_HandleSliding",
+  "source": "src/main/tr_damp.c",
+  "commit": "78bb2bb",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "DAMP_HandleSliding_",
+   "va": "00468db8",
+   "tu": "src/main/tr_damp.c",
+   "seconds": 75.8,
+   "variants": 3575,
+   "objects": 2343,
+   "generations": 2,
+   "baseline": [
+    14260,
+    1364,
+    3222
+   ],
+   "seeded": 14260,
+   "best": 3044,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DAMP_HandleLooking",
+  "source": "src/main/tr_damp.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "DAMP_HandleLooking_",
+   "va": "004689c8",
+   "tu": "src/main/tr_damp.c",
+   "seconds": 62.1,
+   "variants": 15064,
+   "objects": 4255,
+   "generations": 3,
+   "baseline": [
+    200,
+    299,
+    20
+   ],
+   "seeded": 200,
+   "best": 160,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DAMP_HandleSniperLockManual",
+  "source": "src/main/tr_damp.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "DAMP_HandleSniperLockManual_",
+   "va": "004678b0",
+   "tu": "src/main/tr_damp.c",
+   "seconds": 61.9,
+   "variants": 10218,
+   "objects": 4091,
+   "generations": 2,
+   "baseline": [
+    295,
+    147,
+    35
+   ],
+   "seeded": 295,
+   "best": 144,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DAMP_ControlAlertDroid",
+  "source": "src/main/tr_damp.c",
+  "commit": "de7b274",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "DAMP_ControlAlertDroid_",
+   "va": "0046a840",
+   "tu": "src/main/tr_damp.c",
+   "seconds": 71.7,
+   "variants": 6319,
+   "objects": 3164,
+   "generations": 2,
+   "baseline": [
+    400,
+    767,
+    44
+   ],
+   "seeded": 400,
+   "best": 240,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "GiveDampPickup",
+  "source": "src/main/tr_pick.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 46.411,
+  "attempts": [
+   {
+    "seconds": 46.411,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('ternary to if', 'capture char *')"
+   }
+  ],
+  "report": {
+   "kin": 2,
+   "layouts": 1,
+   "target": "GiveDampPickup_",
+   "va": "0046d1e8",
+   "tu": "src/main/tr_pick.c",
+   "seconds": 62.6,
+   "variants": 13293,
+   "objects": 5459,
+   "generations": 2,
+   "baseline": [
+    67,
+    11,
+    14
+   ],
+   "seeded": 67,
+   "best": 0,
+   "hits": 0,
+   "bound": 2
+  },
+  "text": "{\n    Pickup *pkup;\n    char *name;\n    int i, *pickupnumbers;\n    if (skill == 0) pickupnumbers = pickupnumberseasy;\n    else if (skill == 1) pickupnumbers = pickupnumbersnormal;\n    else pickupnumbers = pickupnumbershard;\n\n    name = 0;\n    for (i = 0; i < NUM_PICKUPS; i++) {\n        if (pickuptype == pickupid[i]) {\n            {\n                char *value = item_types[i];\n                name = value;\n            }\n            break;\n        }\n    }\n    if (name == NULL) return;\n    if (pickuptype == BOMB || pickuptype == GATT) {\n        for (i = 0; i < player.npickups; i++) {\n            if (pickuptype == player.pickups[i].type) {\n                if (game_state == PLAYING) SOUND_SpotEffectOne(pickup_sound, 1);\n                if (pickuptype == BOMB)\n                    player.pickups[i].number += pickupnumbers[BOMB - 1];\n                else player.bullets[0] += pickupnumbers[GATT - 1];\n                GenerateMessage(name, 1, 2.0f);\n                player.pickupsvisible = PICKUP_TIME;\n                if (pickuptype != GATT) player.activepickup = i;\n                return;\n            }\n        }\n    }\n    if (player.npickups == MAX_PICKUPS) return;\n    if (game_state == PLAYING) {\n        if (pickuptype == INTER) SOUND_SpotEffectOne(wmib_sound, 1);\n        else SOUND_SpotEffectOne(pickup_sound, 1);\n    }\n    pkup = &player.pickups[player.npickups];\n    GenerateMessage(name, 1, 2.0f);\n    pkup->altype = 0;\n    pkup->xpos = pkup->ixpos = SLOT_X(player.npickups);\n    pkup->ypos = pkup->iypos = SLOT_Y;\n    pkup->xvel = 0;\n    pkup->yvel = 0;\n    pkup->type = pickuptype;\n    if (pickuptype == BOMB) pkup->number = pickupnumbers[BOMB - 1];\n    else pkup->number = 1;\n    player.npickups++;\n    player.pickupsvisible = PICKUP_TIME;\n    if (pickuptype == GATT) player.bullets[0] += pickupnumbers[GATT - 1];\n    if (pickuptype != GATT || player.npickups == 1)\n        player.activepickup = player.npickups - 1;\n}"
+ },
+ {
+  "function": "activate_pickup",
+  "source": "src/main/tr_pick.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "activate_pickup_",
+   "va": "0046ce78",
+   "tu": "src/main/tr_pick.c",
+   "seconds": 64.7,
+   "variants": 12241,
+   "objects": 4226,
+   "generations": 2,
+   "baseline": [
+    392,
+    264,
+    42
+   ],
+   "seeded": 392,
+   "best": 220,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "CreateCowDrop",
+  "source": "src/main/tr_pick.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "CreateCowDrop_",
+   "va": "0046d718",
+   "tu": "src/main/tr_pick.c",
+   "seconds": 66.1,
+   "variants": 10282,
+   "objects": 3671,
+   "generations": 2,
+   "baseline": [
+    660,
+    481,
+    74
+   ],
+   "seeded": 608,
+   "best": 448,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "camera_check_walls",
+  "source": "src/main/traverse.c",
+  "commit": "d9e5836",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "camera_check_walls_",
+   "va": "00417ee8",
+   "tu": "src/main/traverse.c",
+   "seconds": 78.3,
+   "variants": 4657,
+   "objects": 2263,
+   "generations": 2,
+   "baseline": [
+    8987,
+    1019,
+    1992
+   ],
+   "seeded": 8987,
+   "best": 2136,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "tfire_gun",
+  "source": "src/main/traverse.c",
+  "commit": "694500e",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "tfire_gun_",
+   "va": "0041a304",
+   "tu": "src/main/traverse.c",
+   "seconds": 81.0,
+   "variants": 3537,
+   "objects": 1297,
+   "generations": 2,
+   "baseline": [
+    13727,
+    1771,
+    2947
+   ],
+   "seeded": 13727,
+   "best": 10330,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "draw_sniper_bullets",
+  "source": "src/main/traverse.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "draw_sniper_bullets_",
+   "va": "0041eb10",
+   "tu": "src/main/traverse.c",
+   "seconds": 70.1,
+   "variants": 3875,
+   "objects": 1613,
+   "generations": 2,
+   "baseline": [
+    2130,
+    846,
+    305
+   ],
+   "seeded": 2130,
+   "best": 1769,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "finished_material_load",
+  "source": "src/main/traverse.c",
+  "commit": "61c20a5",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "finished_material_load_",
+   "va": "004194e4",
+   "tu": "src/main/traverse.c",
+   "seconds": 64.5,
+   "variants": 6142,
+   "objects": 1686,
+   "generations": 2,
+   "baseline": [
+    870,
+    430,
+    106
+   ],
+   "seeded": 870,
+   "best": 803,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "activate_arena",
+  "source": "src/main/traverse.c",
+  "commit": "ba9a069",
+  "solved": true,
+  "seconds": 7.745,
+  "attempts": [
+   {
+    "seconds": 7.745,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('comparison order',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "activate_arena_",
+   "va": "00419d00",
+   "tu": "src/main/traverse.c",
+   "seconds": 69.3,
+   "variants": 5604,
+   "objects": 1627,
+   "generations": 2,
+   "baseline": [
+    168,
+    429,
+    15
+   ],
+   "seeded": 168,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    int i;\n    struct hotspot_struct *hot;\n    arena_struct *neighbor;\n    alien_data *alien;\n\n    if (!arena)\n        return;\n\n    if (damp_arena == g_current_arena &&\n        (strmatch(g_current_arena->name, \"MEAT_3\") ||\n         strmatch(g_current_arena->name, \"MEAT_4\") ||\n         strmatch(g_current_arena->name, \"MEAT_8\")))\n        corridor_loading = 1;\n\n    if (arena->flags & 1)\n        force_material_load();\n    else\n        finished_material_load();\n\n    if (song_arena != arena && (arena->flags & 2))\n        force_song_load(arena);\n    if (!arena->matlkup)\n        fix_mat_lookup(arena->nmats, arena->matnames, &arena->matlkup);\n    if (arena == damp_arena)\n        play_arena_song(arena);\n\n    if (arena->palette) {\n        memcpy(palette_subset, arena->palette, 3 * g_arena_palette_count);\n        set_palette_range(64, g_arena_palette_count, arena->palette);\n        COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);\n        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[0], glass_rgba_or_stream_alpha[0][3], light_luts);\n        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[1], glass_rgba_or_stream_alpha[1][3], light_luts + 0x100);\n        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[2], glass_rgba_or_stream_alpha[2][3], light_luts + 0x200);\n        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[3], glass_rgba_or_stream_alpha[3][3], light_luts + 0x300);\n        if (sniper_mode && damp_snipergo > 1)\n            CreateBonesEffectLuts();\n    }\n\n    for (i = 0; i < arena->nhot; i++) {\n        hot = &arena->hotlist[i];\n        if (hot->type == 6) {\n            neighbor = &arena_list.g_arenas[hot->id];\n            if (neighbor != damp_arena && (neighbor != damp_arenashow || !damp_arenashowon)) {\n                for (alien = neighbor->alive_alien; alien; alien = alien->next) {\n                    if (alien->alive && (alien->flags & 0x100000) &&\n                        (alien->arena == arena || alien->context == arena)) {\n                        alien->newarena = arena;\n                        change_alien_arena(alien);\n                    }\n                }\n            }\n        }\n    }\n}"
+ },
+ {
+  "function": "force_material_load",
+  "source": "src/main/traverse.c",
+  "commit": "2ec12a5",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "force_material_load_",
+   "va": "0041970c",
+   "tu": "src/main/traverse.c",
+   "seconds": 70.6,
+   "variants": 7317,
+   "objects": 1923,
+   "generations": 2,
+   "baseline": [
+    13,
+    1,
+    3
+   ],
+   "seeded": 13,
+   "best": 13,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "tfire_score",
+  "source": "src/main/traverse.c",
+  "commit": "2ec12a5",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "tfire_score_",
+   "va": "0041ab2c",
+   "tu": "src/main/traverse.c",
+   "seconds": 64.5,
+   "variants": 8479,
+   "objects": 3474,
+   "generations": 2,
+   "baseline": [
+    1210,
+    318,
+    223
+   ],
+   "seeded": 1210,
+   "best": 576,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "create_ricochet",
+  "source": "src/main/traverse.c",
+  "commit": "2ec12a5",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "create_ricochet_",
+   "va": "0041e8f4",
+   "tu": "src/main/traverse.c",
+   "seconds": 63.8,
+   "variants": 8901,
+   "objects": 1963,
+   "generations": 2,
+   "baseline": [
+    160,
+    319,
+    12
+   ],
+   "seeded": 160,
+   "best": 160,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "fix_connect",
+  "source": "src/main/traverse.c",
+  "commit": "5d020b9",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "fix_connect_",
+   "va": "0041c22c",
+   "tu": "src/main/traverse.c",
+   "seconds": 70.5,
+   "variants": 6104,
+   "objects": 2574,
+   "generations": 2,
+   "baseline": [
+    4546,
+    686,
+    935
+   ],
+   "seeded": 4546,
+   "best": 1943,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "traverse_free_all_aliens",
+  "source": "src/main/traverse.c",
+  "commit": "161948d",
+  "solved": true,
+  "seconds": 6.948,
+  "attempts": [
+   {
+    "seconds": 6.948,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('declaration order',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "traverse_free_all_aliens_",
+   "va": "0041e5a0",
+   "tu": "src/main/traverse.c",
+   "seconds": 60.9,
+   "variants": 4927,
+   "objects": 492,
+   "generations": 2,
+   "baseline": [
+    25,
+    5,
+    5
+   ],
+   "seeded": 25,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    alien_data *alien, *next;\n    int i;\n\n    for (i = 0; i < num_arenas; i++) {\n        for (alien = arena_list.g_arenas[i].alive_alien; alien; alien = next) {\n            next = alien->next;\n            if (alien->alive)\n                destroy_alien_quiet(alien);\n        }\n\n        if (all)\n            clear_dead_aliens(&arena_list.g_arenas[i]);\n        while (arena_list.g_arenas[i].chunk.next != (chunk *)&arena_list.g_arenas[i].chunk)\n            CHUNK_ReleaseChunk(arena_list.g_arenas[i].chunk.next);\n    }\n    free_all_debris();\n    for (i = 0; i < 80; ++i) {\n        if (!enemies[i].ename[0]) continue;\n        free_enemy(&enemies[i]);\n    }\n}"
+ },
+ {
+  "function": "present_indexed_frame",
+  "source": "src/main/winvideo.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "present_indexed_frame_",
+   "va": "0046f6b8",
+   "tu": "src/main/winvideo.c",
+   "seconds": 63.5,
+   "variants": 9559,
+   "objects": 2941,
+   "generations": 2,
+   "baseline": [
+    1328,
+    348,
+    235
+   ],
+   "seeded": 1328,
+   "best": 1194,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "showBitmap",
+  "source": "src/main/winvideo.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "showBitmap_",
+   "va": "0046fa3c",
+   "tu": "src/main/winvideo.c",
+   "seconds": 61.0,
+   "variants": 27755,
+   "objects": 6634,
+   "generations": 5,
+   "baseline": [
+    1328,
+    156,
+    283
+   ],
+   "seeded": 1328,
+   "best": 890,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "expand_video_pixels",
+  "source": "src/main/winvideo.c",
+  "commit": "283ee5a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "expand_video_pixels_",
+   "va": "0046fae0",
+   "tu": "src/main/winvideo.c",
+   "seconds": 60.3,
+   "variants": 28202,
+   "objects": 6905,
+   "generations": 8,
+   "baseline": [
+    1199,
+    131,
+    259
+   ],
+   "seeded": 1199,
+   "best": 855,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "move_video_view",
+  "source": "src/main/winvideo.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "move_video_view_",
+   "va": "0046f460",
+   "tu": "src/main/winvideo.c",
+   "seconds": 63.5,
+   "variants": 18671,
+   "objects": 6808,
+   "generations": 2,
+   "baseline": [
+    1199,
+    135,
+    264
+   ],
+   "seeded": 1199,
+   "best": 684,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "movie_sync_audio",
+  "source": "src/movie/mve_player.c",
+  "commit": "4ba456c",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "_movie_sync_audio",
+   "va": "004869d0",
+   "tu": "src/movie/mve_player.c",
+   "seconds": 62.6,
+   "variants": 13000,
+   "objects": 5212,
+   "generations": 2,
+   "baseline": [
+    6409,
+    609,
+    1435
+   ],
+   "seeded": 6409,
+   "best": 4897,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "movie_wait_for_clock",
+  "source": "src/movie/mve_player.c",
+  "commit": "4ba456c",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "_movie_wait_for_clock",
+   "va": "00486c60",
+   "tu": "src/movie/mve_player.c",
+   "seconds": 60.2,
+   "variants": 34707,
+   "objects": 3860,
+   "generations": 16,
+   "baseline": [
+    658,
+    52,
+    150
+   ],
+   "seeded": 658,
+   "best": 320,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "movie_program_vga",
+  "source": "src/movie/mve_setup.c",
+  "commit": "42ea86f",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "_movie_program_vga",
+   "va": "00485d70",
+   "tu": "src/movie/mve_setup.c",
+   "seconds": 60.6,
+   "variants": 42812,
+   "objects": 14787,
+   "generations": 5,
+   "baseline": [
+    1922,
+    188,
+    432
+   ],
+   "seeded": 1900,
+   "best": 1312,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "blit_scaled_to_frame",
+  "source": "src/share/blit_scale.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "blit_scaled_to_frame_",
+   "va": "00404690",
+   "tu": "src/share/blit_scale.c",
+   "seconds": 63.5,
+   "variants": 15851,
+   "objects": 6166,
+   "generations": 2,
+   "baseline": [
+    145,
+    21,
+    31
+   ],
+   "seeded": 145,
+   "best": 101,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "cyl_bsp_coll_node",
+  "source": "src/share/cyl_coll.c",
+  "commit": "f12c15a",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "cyl_bsp_coll_node_",
+   "va": "00409680",
+   "tu": "src/share/cyl_coll.c",
+   "seconds": 68.0,
+   "variants": 7800,
+   "objects": 3736,
+   "generations": 2,
+   "baseline": [
+    9129,
+    1221,
+    1943
+   ],
+   "seeded": 9129,
+   "best": 6286,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "cyl_bsp_coll",
+  "source": "src/share/cyl_coll.c",
+  "commit": "47be1fe",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "cyl_bsp_coll_",
+   "va": "004093e0",
+   "tu": "src/share/cyl_coll.c",
+   "seconds": 63.6,
+   "variants": 14085,
+   "objects": 4711,
+   "generations": 2,
+   "baseline": [
+    2136,
+    300,
+    455
+   ],
+   "seeded": 2136,
+   "best": 1781,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DRAW_objects_nosort",
+  "source": "src/share/drawobj.c",
+  "commit": "01b00fa",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "DRAW_objects_nosort_",
+   "va": "0040e018",
+   "tu": "src/share/drawobj.c",
+   "seconds": 63.0,
+   "variants": 11991,
+   "objects": 3386,
+   "generations": 2,
+   "baseline": [
+    512,
+    305,
+    59
+   ],
+   "seeded": 512,
+   "best": 440,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DRAW_objects",
+  "source": "src/share/drawobj.c",
+  "commit": "b34335c",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "DRAW_objects_",
+   "va": "0040dca0",
+   "tu": "src/share/drawobj.c",
+   "seconds": 66.1,
+   "variants": 7238,
+   "objects": 2148,
+   "generations": 2,
+   "baseline": [
+    646,
+    94,
+    138
+   ],
+   "seeded": 646,
+   "best": 373,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "DRAW_SortAndDrawPolyList",
+  "source": "src/share/drawobj.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [
+   {
+    "seconds": 3.332,
+    "rejected": "changes DRAW_objects_",
+    "edits": "  EXACT PROBE lost peers [] <- ('named copy', 'declaration swap')"
+   },
+   {
+    "seconds": 3.333,
+    "rejected": "changes DRAW_objects_",
+    "edits": "  EXACT PROBE lost peers [] <- ('named copy', 'declaration swap')"
+   },
+   {
+    "seconds": 3.333,
+    "rejected": "changes DRAW_objects_",
+    "edits": "  EXACT PROBE lost peers [] <- ('named copy', 'declaration swap')"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "DRAW_SortAndDrawPolyList_",
+   "va": "0040e5f4",
+   "tu": "src/share/drawobj.c",
+   "seconds": 60.2,
+   "variants": 27894,
+   "objects": 1804,
+   "generations": 4,
+   "baseline": [
+    53,
+    5,
+    12
+   ],
+   "seeded": 53,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  }
+ },
+ {
+  "function": "gif_read",
+  "source": "src/share/gifread.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 75,
+   "layouts": 62,
+   "target": "gif_read_",
+   "va": "0041f8a8",
+   "tu": "src/share/gifread.c",
+   "seconds": 91.7,
+   "variants": 2995,
+   "objects": 1558,
+   "generations": 2,
+   "baseline": [
+    36,
+    12,
+    6
+   ],
+   "seeded": 36,
+   "best": 36,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "arena_parse_world",
+  "source": "src/share/loadbsp.c",
+  "commit": "6219d29",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "arena_parse_world_",
+   "va": "00422900",
+   "tu": "src/share/loadbsp.c",
+   "seconds": 60.3,
+   "variants": 27132,
+   "objects": 9079,
+   "generations": 3,
+   "baseline": [
+    787,
+    143,
+    161
+   ],
+   "seeded": 787,
+   "best": 295,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "sample_mouse",
+  "source": "src/share/wininput.c",
+  "commit": "97df518",
+  "solved": true,
+  "seconds": 1.586,
+  "attempts": [
+   {
+    "seconds": 1.586,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('declaration order',)"
+   }
+  ],
+  "report": {
+   "kin": 6,
+   "layouts": 2,
+   "target": "sample_mouse_",
+   "va": "0046e908",
+   "tu": "src/share/wininput.c",
+   "seconds": 60.7,
+   "variants": 31516,
+   "objects": 7081,
+   "generations": 5,
+   "baseline": [
+    502,
+    94,
+    102
+   ],
+   "seeded": 502,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    LONG result;\n    MouseState state;\n\n    if (di_mouse) {\n        di_mouse_acquired = 1;\n        for (;;) {\n            result = di_mouse->vt->GetDeviceState(di_mouse, sizeof(state), &state);\n            if (result == INPUT_LOST || result == INPUT_NOT_ACQUIRED) {\n                if (di_mouse->vt->Acquire(di_mouse) == 0)\n                    continue;\n                di_mouse_acquired = 0;\n            }\n            break;\n        }\n\n        if (result == 0) {\n            *dx = state.x;\n            *dy = state.y;\n            *wheel = state.wheel;\n            *buttons = ((state.buttons[0] & 0x80) >> 7)\n                     | ((state.buttons[1] & 0x80) >> 6)\n                     | ((state.buttons[2] & 0x80) >> 5)\n                     | ((state.buttons[3] & 0x80) >> 4);\n        }\n    } else {\n        *buttons = cursor_buttons;\n        *dx = cursor_dx;\n        *dy = cursor_dy;\n        *wheel = 0;\n        cursor_dy = 0;\n        cursor_dx = 0;\n    }\n}"
+ },
+ {
+  "function": "init_direct_input",
+  "source": "src/share/wininput.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "init_direct_input_",
+   "va": "0046ea04",
+   "tu": "src/share/wininput.c",
+   "seconds": 61.8,
+   "variants": 15125,
+   "objects": 4663,
+   "generations": 3,
+   "baseline": [
+    3121,
+    341,
+    693
+   ],
+   "seeded": 3121,
+   "best": 1054,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "poll_keyboard",
+  "source": "src/share/winkeys.c",
+  "commit": "97df518",
+  "solved": true,
+  "seconds": 1.772,
+  "attempts": [
+   {
+    "seconds": 1.772,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('statement order',)"
+   }
+  ],
+  "report": {
+   "kin": 3,
+   "layouts": 1,
+   "target": "poll_keyboard_",
+   "va": "0046e378",
+   "tu": "src/share/winkeys.c",
+   "seconds": 60.9,
+   "variants": 24089,
+   "objects": 4564,
+   "generations": 4,
+   "baseline": [
+    107,
+    11,
+    24
+   ],
+   "seeded": 107,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    DeviceEvent events[64];\n    DWORD count;\n    unsigned i;\n    LONG result;\n\n    if (di_keyboard) {\n        di_keyboard_acquired = 1;\n        do {\n            count = 64;\n            memset(events, 0, sizeof(events));\n            result = di_keyboard->vt->GetDeviceData(di_keyboard, sizeof(DeviceEvent),\n                                                     events, &count, 0);\n            if (result != INPUT_LOST && result != INPUT_NOT_ACQUIRED)\n                break;\n            if (di_keyboard->vt->Acquire(di_keyboard) != 0) {\n                di_keyboard_acquired = 0;\n                break;\n            }\n        } while (1);\n\n        if (result == 0 || result == 1) {\n            for (i = 0; i < count; ++i) {\n                int scan = events[i].offset & 255;\n                DWORD down;\n                int index;\n                unsigned long mask;\n                if (scan > 127)\n                    scan = extended_scan_codes[scan & 127];\n                down = events[i].data & 0x80;\n                index = scan >> 5;\n                mask = 1UL << (scan & 31);\n                if (down) {\n                    key_bits->pressed[index] |= mask;\n                    key_bits->down[index] |= mask;\n                } else {\n                    key_bits->down[index] &= ~mask;\n                }\n            }\n        }\n    }\n}"
+ },
+ {
+  "function": "create_sample_buffer",
+  "source": "src/share/winsound.c",
+  "commit": "de7b274",
+  "solved": true,
+  "seconds": 2.969,
+  "attempts": [
+   {
+    "seconds": 2.969,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('declaration order', 'declaration move')"
+   }
+  ],
+  "report": {
+   "kin": 55,
+   "layouts": 19,
+   "target": "create_sample_buffer_",
+   "va": "0046f078",
+   "tu": "src/share/winsound.c",
+   "seconds": 61.5,
+   "variants": 26044,
+   "objects": 6849,
+   "generations": 4,
+   "baseline": [
+    29,
+    17,
+    3
+   ],
+   "seeded": 29,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    SoundBuffer *buffer;\n    PcmFormat wave;\n    DWORD locked_bytes;\n    void *samples;\n    SoundBufferDesc desc;\n\n    memset(&wave, 0, sizeof(wave));\n    wave.channels = slot->channels;\n    wave.samples_per_sec = slot->rate;\n    wave.block_align = slot->align;\n    wave.bits_per_sample = slot->bits;\n    wave.bytes_per_sec = wave.samples_per_sec * wave.block_align;\n    wave.format = 1;\n\n    memset(&desc, 0, sizeof(desc));\n    desc.size = sizeof(desc);\n    desc.flags = DSB_STATIC | DSB_CONTROL_FREQUENCY | DSB_CONTROL_PAN | DSB_CONTROL_VOLUME;\n    desc.bytes = slot->bytes;\n    desc.format = &wave;\n\n    if (direct_sound->vt->CreateSoundBuffer(direct_sound, &desc, &buffer, 0) != 0)\n        return;\n    if (buffer->vt->Lock(buffer, 0, slot->bytes, &samples, &locked_bytes, 0, 0, 0) != 0)\n        return;\n    if (locked_bytes < slot->bytes)\n        slot->bytes = locked_bytes;\n    memcpy(samples, slot->samples, slot->bytes);\n    buffer->vt->Unlock(buffer, samples, locked_bytes, 0, 0);\n    slot->buffer = buffer;\n}"
+ },
+ {
+  "function": "SndPlay",
+  "source": "src/share/winsound.c",
+  "commit": "de7b274",
+  "solved": true,
+  "seconds": 2.173,
+  "attempts": [
+   {
+    "seconds": 2.173,
+    "rejected": null,
+    "edits": "  EXACT PROBE lost peers [] <- ('declaration swap',)"
+   }
+  ],
+  "report": {
+   "kin": 6,
+   "layouts": 2,
+   "target": "SndPlay_",
+   "va": "0046f19c",
+   "tu": "src/share/winsound.c",
+   "seconds": 61.4,
+   "variants": 24562,
+   "objects": 4182,
+   "generations": 3,
+   "baseline": [
+    42,
+    10,
+    8
+   ],
+   "seeded": 42,
+   "best": 0,
+   "hits": 0,
+   "bound": 3
+  },
+  "text": "{\n    BufferSlot *slot;\n    SoundBuffer *copy;\n    SoundBuffer *buffer;\n    BufferSlot *duplicate;\n    LONG result;\n\n    if (!direct_sound_ready)\n        return 0;\n\n    collect_finished_sounds();\n    slot = handle;\n    if (sound_buffer_status(slot) & DSB_PLAYING) {\n        collect_sound_duplicates();\n        duplicate = alloc_sound_buffer();\n        if (!duplicate)\n            return 0;\n        if (slot->buffer) {\n            if (direct_sound->vt->DuplicateSoundBuffer(direct_sound, slot->buffer, &copy) != 0)\n                return 0;\n            duplicate->buffer = copy;\n        }\n        duplicate->flags |= SLOT_DUPLICATE;\n        duplicate->samples = slot->samples;\n        duplicate->bytes = slot->bytes;\n        slot = duplicate;\n    } else if (slot->flags & SLOT_ACTIVE) {\n        SOUND_FinishedCallback(slot->sound);\n    }\n\n    if (!slot->buffer)\n        create_sample_buffer(slot, 0);\n    buffer = slot->buffer;\n    if (!buffer)\n        return 0;\n\n    buffer->vt->SetVolume(buffer, DSB_VOLUME(volume));\n    buffer->vt->SetFrequency(buffer, rate);\n    slot->flags &= ~(SLOT_ACTIVE | SLOT_PAUSED | SLOT_LOOP);\n    slot->flags |= SLOT_ACTIVE;\n    slot->sound = sound;\n    buffer->vt->SetCurrentPosition(buffer, 0);\n    if (loop) {\n        slot->flags |= SLOT_LOOP;\n        result = buffer->vt->Play(buffer, 0, 0, DSB_LOOPING);\n    } else {\n        result = buffer->vt->Play(buffer, 0, 0, 0);\n    }\n    if (result)\n        slot->flags &= ~SLOT_ACTIVE;\n    return slot;\n}"
+ },
+ {
+  "function": "collect_sound_duplicates",
+  "source": "src/share/winsound.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "collect_sound_duplicates_",
+   "va": "0046edb8",
+   "tu": "src/share/winsound.c",
+   "seconds": 60.4,
+   "variants": 27283,
+   "objects": 6283,
+   "generations": 8,
+   "baseline": [
+    590,
+    98,
+    115
+   ],
+   "seeded": 590,
+   "best": 243,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "collect_finished_sounds",
+  "source": "src/share/winsound.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "collect_finished_sounds_",
+   "va": "0046ee28",
+   "tu": "src/share/winsound.c",
+   "seconds": 60.4,
+   "variants": 29375,
+   "objects": 5400,
+   "generations": 8,
+   "baseline": [
+    1196,
+    120,
+    257
+   ],
+   "seeded": 1196,
+   "best": 185,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SoundInit",
+  "source": "src/share/winsound.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "SoundInit_",
+   "va": "0046eeb0",
+   "tu": "src/share/winsound.c",
+   "seconds": 60.3,
+   "variants": 33484,
+   "objects": 5536,
+   "generations": 9,
+   "baseline": [
+    249,
+    123,
+    30
+   ],
+   "seeded": 249,
+   "best": 78,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SndPause",
+  "source": "src/share/winsound.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "SndPause_",
+   "va": "0046f320",
+   "tu": "src/share/winsound.c",
+   "seconds": 60.2,
+   "variants": 30351,
+   "objects": 2742,
+   "generations": 11,
+   "baseline": [
+    442,
+    74,
+    84
+   ],
+   "seeded": 442,
+   "best": 168,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SndResume",
+  "source": "src/share/winsound.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "SndResume_",
+   "va": "0046f368",
+   "tu": "src/share/winsound.c",
+   "seconds": 60.2,
+   "variants": 29029,
+   "objects": 2736,
+   "generations": 11,
+   "baseline": [
+    180,
+    60,
+    30
+   ],
+   "seeded": 180,
+   "best": 180,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "SndLoad",
+  "source": "src/share/winsound.c",
+  "commit": "97df518",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "SndLoad_",
+   "va": "0046f3b0",
+   "tu": "src/share/winsound.c",
+   "seconds": 60.2,
+   "variants": 46183,
+   "objects": 5109,
+   "generations": 14,
+   "baseline": [
+    339,
+    83,
+    60
+   ],
+   "seeded": 339,
+   "best": 276,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "transformPoint",
+  "source": "src/share/xform3d.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "transformPoint_",
+   "va": "0046dcd4",
+   "tu": "src/share/xform3d.c",
+   "seconds": 60.6,
+   "variants": 42578,
+   "objects": 14368,
+   "generations": 4,
+   "baseline": [
+    630,
+    94,
+    132
+   ],
+   "seeded": 630,
+   "best": 511,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "mat3_mul_vec",
+  "source": "src/share/xform3d.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "mat3_mul_vec_",
+   "va": "0046dd38",
+   "tu": "src/share/xform3d.c",
+   "seconds": 60.7,
+   "variants": 42203,
+   "objects": 12994,
+   "generations": 5,
+   "baseline": [
+    511,
+    79,
+    108
+   ],
+   "seeded": 511,
+   "best": 486,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "project_point",
+  "source": "src/share/xform3d.c",
+  "commit": "ba9a069",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "project_point_",
+   "va": "0046e1e8",
+   "tu": "src/share/xform3d.c",
+   "seconds": 61.9,
+   "variants": 30984,
+   "objects": 13141,
+   "generations": 3,
+   "baseline": [
+    984,
+    212,
+    187
+   ],
+   "seeded": 984,
+   "best": 793,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "make_xform_deg",
+  "source": "src/share/xform3d.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "make_xform_deg_",
+   "va": "0046de70",
+   "tu": "src/share/xform3d.c",
+   "seconds": 62.0,
+   "variants": 28120,
+   "objects": 12245,
+   "generations": 3,
+   "baseline": [
+    509,
+    229,
+    60
+   ],
+   "seeded": 509,
+   "best": 509,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "make_xform_deg_xz",
+  "source": "src/share/xform3d.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "make_xform_deg_xz_",
+   "va": "0046df5c",
+   "tu": "src/share/xform3d.c",
+   "seconds": 60.2,
+   "variants": 41079,
+   "objects": 14594,
+   "generations": 7,
+   "baseline": [
+    290,
+    122,
+    36
+   ],
+   "seeded": 290,
+   "best": 290,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "make_xform_deg_xyzs",
+  "source": "src/share/xform3d.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "make_xform_deg_xyzs_",
+   "va": "0046dfe8",
+   "tu": "src/share/xform3d.c",
+   "seconds": 61.5,
+   "variants": 28648,
+   "objects": 11700,
+   "generations": 3,
+   "baseline": [
+    507,
+    227,
+    60
+   ],
+   "seeded": 507,
+   "best": 507,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "make_xform_deg_xzs",
+  "source": "src/share/xform3d.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "make_xform_deg_xzs_",
+   "va": "0046e0d4",
+   "tu": "src/share/xform3d.c",
+   "seconds": 60.5,
+   "variants": 32958,
+   "objects": 12659,
+   "generations": 5,
+   "baseline": [
+    314,
+    146,
+    36
+   ],
+   "seeded": 314,
+   "best": 314,
+   "hits": 0,
+   "bound": 0
+  }
+ },
+ {
+  "function": "make_rform_deg_xy",
+  "source": "src/share/xform3d.c",
+  "commit": "161948d",
+  "solved": false,
+  "seconds": null,
+  "attempts": [],
+  "report": {
+   "kin": 0,
+   "layouts": 0,
+   "target": "make_rform_deg_xy_",
+   "va": "0046e170",
+   "tu": "src/share/xform3d.c",
+   "seconds": 60.3,
+   "variants": 47959,
+   "objects": 15529,
+   "generations": 10,
+   "baseline": [
+    913,
+    107,
+    196
+   ],
+   "seeded": 913,
+   "best": 263,
+   "hits": 0,
+   "bound": 0
+  }
+ }
+]

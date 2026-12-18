@@ -40,7 +40,7 @@ def badge(pct):
 
 
 def inline(funcs, strict):
-    """D45, D49: accepted functions whose original bytes contain an inline assembly routine."""
+    """D45, D49, D50: accepted functions whose original bytes contain an inline assembly routine."""
     used = {int(v, 16) for v in load_json(CONFIG / "inline_routines.json")["functions"]} & set(strict)
     return len(used), sum(funcs[v]["size"] for v in used)
 
@@ -84,8 +84,8 @@ def section(t):
         f"{game['RELOC_NORMALIZED'][0]} functions ({game['RELOC_NORMALIZED'][1]:,} B) match only with relocation "
         "fields masked and are not counted. The Watcom runtime library and import thunks are excluded.",
         "",
-        f"**D45, D49:** {t['inline'][0]} of the STRICT game functions ({t['inline'][1]:,} B) contain one of the original's twelve "
-        "inline assembly routines, declared in `src/include/inasm.h` and `inasm_pc.h`. The rest of each function is compiled C.",
+        f"**D45, D49, D50:** {t['inline'][0]} of the STRICT game functions ({t['inline'][1]:,} B) contain one of the original's eighteen "
+        "inline assembly routines, declared in `src/include/inasm.h`, `inasm_pc.h` and `inasm_cpu.h`. The rest of each function is compiled C.",
         "",
         f"**D39** discharges object BSS bindings for {bss['discharged']} functions across "
         f"{bss['placements']} placements. Of these, {bss['closed']} are closed and "

@@ -1,0 +1,21 @@
+name,typed_bytes,model_name,bucket,rank,role,mdkd3d,mdk3dfx,mdk95,mdk3dfx_step_from_previous,mdk95_step_from_previous,single_group_inversion
+memblock,48,memblock,6,5,proposal,00501474,004c6874,004ce6b0,,,0
+control,208,control,13,5,proposal,005014a4,004c68a4,004ce6e0,48,48,0
+streamers,101632,streamers,57,5,already paired,00501574,004c6974,004ce7b0,208,208,0
+stream,26160,stream,91,5,proposal,0051a274,004df674,004e74b0,101632,101632,0
+fall,480,fall,120,5,proposal,005208a4,004e5ca4,004edae0,26160,26160,0
+enemies,10880,enemies,119,5,proposal,00520a84,004e5e84,004edcc0,480,480,1
+aliens,325600,aliens,129,5,proposal,00523504,004e8904,004f0740,10880,10880,0
+fans,2304,fans,119,5,proposal,00572ce4,005380e4,0053ff20,325600,325600,1
+menu_palette,768,system_lut,117,5,proposal,005735e4,005389e4,00540820,2304,2304,1
+light_luts,4,translut,109,4,proposal,005738e4,00538ce4,00540b20,768,768,0
+firstfreestreamer,4,firstfreestreamer,141,4,proposal,005738e8,00538ce8,00540b24,4,4,0
+camera,212,camera,63,4,proposal,005738ec,00538cec,00540b28,4,4,1
+damp_loc,724,damp_loc,169,4,proposal,005739c0,00538dc0,00540bfc,212,212,0
+free_alien,4,free_alien,190,4,proposal,00573c94,00539094,00540ed0,724,724,0
+bullets,756,bullets,191,4,proposal,00573c98,00539098,00540ed4,4,4,0
+free_fan,4,free_fan,122,4,proposal,00573f8c,0053938c,005411c8,756,756,1
+loading,36,loading,167,4,already paired,00573f90,00539390,005411cc,4,4,0
+cddata,682,config,85,3,proposal,00573fb4,005393b4,005411f0,36,36,0
+quit_game,198,state,48,3,proposal,0057425e,00539652,0054148e,670,670,1
+player,239,player,55,1,proposal,00574324,00539718,00541554,198,198,0

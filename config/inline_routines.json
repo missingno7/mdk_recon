@@ -1,5 +1,5 @@
 {
- "decision": "D45, D49",
+ "decision": "D45, D49, D50",
  "headers": [
   {
    "decision": "D45",
@@ -28,6 +28,20 @@
     "inasm_fp_truncate"
    ],
    "evidence": "research/inasm/d49/REPORT.md"
+  },
+  {
+   "decision": "D50",
+   "header": "src/include/inasm_cpu.h",
+   "sha256": "2c4b984e153de532a693a0d4e1a9a19fa7f8955d327486047100f2151982a270",
+   "routines": [
+    "inasm_timestamp",
+    "inasm_has_cpuid",
+    "inasm_cyrix_div_flags",
+    "inasm_cpu_id",
+    "inasm_cyrix_read",
+    "inasm_cyrix_write"
+   ],
+   "evidence": "research/inasm/d50/REPORT.md"
   }
  ],
  "functions": [
@@ -42,10 +56,13 @@
   "004123e8",
   "0041357c",
   "00417ee8",
+  "0042db70",
+  "0042dc90",
   "00434838",
   "004366f4",
   "00436828",
   "00439d70",
+  "0043a4bc",
   "0043af28",
   "0043f370",
   "0045e810",

@@ -11,7 +11,8 @@ oracle. Proof is strict and per function first, then per object (TU), later per 
   names are reconstructed labels unless the evidence says they come from original symbols.
 - Never derive expected bytes from a candidate. No inline asm, `_emit`, byte arrays or `#pragma aux` code bytes
   standing in for compiled C. Hand-written assembly is legitimate only for modules with evidence they were
-  assembly in the original. One exception (D45, D49): the original's twelve `inasm_` routines in `src/include/inasm.h` and `src/include/inasm_pc.h`, pinned by hash.
+  assembly in the original. One exception (D45, D49, D50): the original's eighteen `inasm_` routines in `src/include/inasm.h`,
+  `src/include/inasm_pc.h` and `src/include/inasm_cpu.h`, pinned by hash. Each was admitted on its own evidence; none is a precedent.
   Call them where the original bytes contain them; never edit those headers or add another body. They are not a shortcut: instructions that a C spelling could give are compiled C, however hard they are to match.
 - Keep these result classes separate, always: STRICT (every byte of the extent equal, relocations resolved to
   the right targets), RELOC_NORMALIZED (equal after masking relocation fields, targets unproven), EQUIVALENT

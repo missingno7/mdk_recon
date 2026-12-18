@@ -526,8 +526,9 @@ class Proof(unittest.TestCase):
         header = headers[0]
         text = header.read_text(encoding="latin-1")
         allowed = gate.inline_routines()
-        self.assertEqual(list(allowed),pins[0]["routines"]+pins[1]["routines"])
-        self.assertEqual(len(allowed),12)
+        self.assertEqual(list(allowed),[r for p in pins for r in p["routines"]])
+        self.assertEqual(len(allowed),18)
+        self.assertEqual([p["decision"] for p in pins],["D45","D49","D50"])
         for path in headers:
             self.assertFalse(gate.policy(path))
             self.assertTrue(gate.violations(path.read_text(encoding="latin-1")))
@@ -549,6 +550,13 @@ class Proof(unittest.TestCase):
                         ("parm [] modify [edx]","parm []"),("aux inasm_fldcw","aux inasm_fldcw2")]:
             self.assertIn(old,pc)
             self.assertTrue(gate.violations(pc.replace(old,new,1),allowed.values()),new)
+        cpu = headers[2].read_text(encoding="latin-1")
+        for old,new in [('"rdtsc"','"rdtsc" "nop"'),("value [eax] modify [edx]","value [eax]"),
+                        ('"cpuid"','"db 0Fh,0A2h"'),("aux inasm_cyrix_read","aux inasm_cyrix_read2"),
+                        ('"out   22h,al"','"out   23h,al"')]:
+            self.assertIn(old,cpu)
+            self.assertTrue(gate.violations(cpu.replace(old,new,1),allowed.values()),new)
+        self.assertTrue(gate.violations(cpu,gate.inline_routines(headers[0]).values()))
         for more in ['#pragma aux g = "nop" parm [eax];',"__asm { nop }","#pragma aux g = 0x90 parm [eax];"]:
             self.assertTrue(gate.violations(text+"\n"+more,allowed.values()),more)
         # hidden in another header: caught after preprocessing
