@@ -12,7 +12,7 @@ extern int demo_mode_on, illegal_demo;
 #include "state.h"
 
 extern FILE *demo_list_fp;
-extern unsigned char demoPalette[768], *demoBitmap;
+unsigned char demoPalette[768], *demoBitmap;
 
 
 

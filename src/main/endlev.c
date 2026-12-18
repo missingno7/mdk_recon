@@ -77,8 +77,8 @@ typedef struct endlev {
 } ENDLEV;
 #pragma pack()
 extern ENDLEV endlev;
-extern float tumbleMatrices[8][12];
-extern arena_struct *damp_arena, *damp_arenashow, *drawArena;
+float tumbleMatrices[8][12];
+extern arena_struct *damp_arena, *damp_arenashow, *draw_arena_current;
 extern int damp_arenashowon, damp_mat_loading;
 extern int town_flags, damp_firing;
 extern char *levelSound;
@@ -91,7 +91,7 @@ extern void damp_chaingunsound(int), traverse_free_all_aliens(int);
 
 
 extern void transformPoint(float *, const Point3D *, Point3D *);
-extern void queueObject(BspObject *, void **);
+extern void BSP_PutObjectAtNode(BspObject *, void **, int);
 extern void project_point(float *, Point3D *, Point3D2D *);
 extern void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                                 TexUV *, TexUV *, TexUV *, int);
@@ -401,30 +401,35 @@ void tumblePoly(EndPoly *p, float *mat)
         transformPoint(mat, &d, &p->vertices[i]);
     }
 }
-/* UNRESOLVED: held */
+/* UNRESOLVED: shared return and current arena binding */
 void ENDLEV_PlacePolys(BspNode *node)
 {
     EndPoly *p = &endlev.EndPolys;
     if (!level_over || !endlev.ReservedMem)
         return;
     while ((p = p->next) != NULL) {
-        BspNode *n = node;
-        Point3D *v = p->vertices + 3;
-        if (drawArena != p->arena)
+        BspNode *n;
+        int nodeid;
+        if (p->arena != draw_arena_current)
             continue;
+        n = node;
+        nodeid = 0;
         while (n) {
-            if (n->a*v->x + n->b*v->y + n->c*v->z + n->d >= 0) {
+            if (n->a*p->vertices[3].x + n->b*p->vertices[3].y
+                    + n->c*p->vertices[3].z + n->d >= 0) {
                 if (n->posidx < 0) {
-                    queueObject(&p->BspObj, &n->front);
+                    BSP_PutObjectAtNode(&p->BspObj, &n->front, nodeid);
                     break;
                 }
-                n = &node[n->posidx];
+                nodeid = n->posidx;
+                n = &node[nodeid];
             } else {
                 if (n->negidx < 0) {
-                    queueObject(&p->BspObj, &n->rear);
+                    BSP_PutObjectAtNode(&p->BspObj, &n->rear, nodeid);
                     break;
                 }
-                n = &node[n->negidx];
+                nodeid = n->negidx;
+                n = &node[nodeid];
             }
         }
     }

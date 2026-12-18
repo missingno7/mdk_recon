@@ -3989,23 +3989,18 @@
    "aliases": [],
    "kind": "func",
    "va": "0040b438",
-   "status": "confirmed",
-   "tu": "src/main/drawbsp.c",
-   "provenance": "original",
-   "evidence": "PC callee edges 0x40b4bc call 0x40c5b4 BSP_PutObjectAtNode, 0x40b4de call 0x40c5b4 BSP_PutObjectAtNode. mac/pc_names high Mac +00010abc | endlev PC 12/14 Mac 12/14 | bytes PC/Mac 176/316 | calls 2/2 | called by draw_bsp | calls BSP_PutObjectAtNode | same spacing to ENDPOLY_Tumble, ENDLEV_DrawPoly",
-   "witness": {
-    "public": "draw_bsp_",
-    "site": 4245068,
-    "target": 4240440
-   },
+   "status": "matched",
+   "tu": "src/main/endlev.c",
+   "provenance": "promote / src/main/endlev.c",
+   "evidence": "src/main/endlev.c ENDLEV_PlacePolys_ full extent 176",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0040b438",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/drawbsp.c",
     "provenance": "original",
-    "evidence": "research/mac/pc_names.csv#0040b438 ENDLEV_PlacePolys high | src/main/drawbsp.c draw_bsp_ field 0040c64c, addend 00000000",
+    "evidence": "PC callee edges 0x40b4bc call 0x40c5b4 BSP_PutObjectAtNode, 0x40b4de call 0x40c5b4 BSP_PutObjectAtNode. mac/pc_names high Mac +00010abc | endlev PC 12/14 Mac 12/14 | bytes PC/Mac 176/316 | calls 2/2 | called by draw_bsp | calls BSP_PutObjectAtNode | same spacing to ENDPOLY_Tumble, ENDLEV_DrawPoly",
     "witness": {
      "public": "draw_bsp_",
      "site": 4245068,
@@ -4017,13 +4012,28 @@
      "va": "0040b438",
      "status": "hypothesis",
      "tu": "src/main/drawbsp.c",
-     "provenance": "promote / src/main/drawbsp.c",
-     "evidence": "src/main/drawbsp.c draw_bsp_ field 0040c64c, addend 00000000",
+     "provenance": "original",
+     "evidence": "research/mac/pc_names.csv#0040b438 ENDLEV_PlacePolys high | src/main/drawbsp.c draw_bsp_ field 0040c64c, addend 00000000",
      "witness": {
       "public": "draw_bsp_",
       "site": 4245068,
       "target": 4240440
-     }
+     },
+     "previous": {
+      "aliases": [],
+      "kind": "func",
+      "va": "0040b438",
+      "status": "hypothesis",
+      "tu": "src/main/drawbsp.c",
+      "provenance": "promote / src/main/drawbsp.c",
+      "evidence": "src/main/drawbsp.c draw_bsp_ field 0040c64c, addend 00000000",
+      "witness": {
+       "public": "draw_bsp_",
+       "site": 4245068,
+       "target": 4240440
+      }
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
