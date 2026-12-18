@@ -1,6 +1,7 @@
 """python -B tools/playbuild.py   Build from source only, without running the result."""
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -26,13 +27,20 @@ DX = {
 }
 
 
+def compiler_directory(prefix, dir):
+    # D42. In a nested build/wt checkout even build/play/cc is too long.
+    # The checkout itself is already under build. Allow for the separator
+    # and tempfile's eight random characters. cc checks the final length.
+    if ROOT.parent.parts[-2:] == ("build", "wt"):
+        return tempfile.TemporaryDirectory(prefix="c" * (42 - len(str(ROOT)) - 9), dir=ROOT)
+    return tempfile.TemporaryDirectory(prefix="cc", dir=dir)
+
+
 def setup(inputs):
-    # D42. Keep cc's 42-byte Watcom cwd inside build/play, including for tests.
     OUT.mkdir(parents=True, exist_ok=True)
     os.environ["MDK_SCRATCH"] = str(OUT)
     cc.INFRA = OUT
-    cc.tempfile = SimpleNamespace(TemporaryDirectory=lambda prefix, dir:
-                                  tempfile.TemporaryDirectory(prefix="cc", dir=dir))
+    cc.tempfile = SimpleNamespace(TemporaryDirectory=compiler_directory)
     _, w = cc.install("wc110")  # includes the runtime and WLINK pins
     for path, digest in inputs["tools"].items():
         if Path(path).name.lower() not in DX:
@@ -63,6 +71,10 @@ def compile_unit(root, tu, obj, record):
         return changed
 
     flags = prof["flags"].copy()
+    if tu == "src/main/main.c":
+        # GOG's executable replaces WinMain's verify_cd call with a nonzero constant (Q1, 00402945). The playable
+        # build takes the same branch: play/nocd.c answers "disc present". The historical source keeps the call.
+        flags += ["-dverify_cd=play_disc_present"]
     if tu in idata.DX_NAMES:
         flags += ["-dDirectDrawEnumerateA_thunk=DirectDrawEnumerateA",
                   "-dDirectSoundCreate_thunk=DirectSoundCreate"]
@@ -76,6 +88,75 @@ def compile_unit(root, tu, obj, record):
     mod = coff.parse(obj.read_bytes()) if prof["tool"] == "cl" else omf.load(obj)[0]
     return any(seg and mod.segments[seg].cls == "CODE" and name not in record["functions"]
                for name, seg, _, _ in mod.publics)
+
+
+def field_views(table):
+    """Read Watcom's &object.member fixups and check the independent reader offsets."""
+    mod, = omf.load(table)
+    fixups = {(f.seg, f.off): f for f in mod.fixups}
+    require(len(fixups) == len(mod.fixups) == len(mod.publics) > 0, "invalid field view table")
+    views = {}
+    for name, seg, off, local in mod.publics:
+        f = fixups.pop((seg, off), None)
+        data = mod.segments[seg]
+        require(not local and name.startswith("_view_") and data.name == "_DATA"
+                and f and f.kind() == "off32" and not f.self_rel and f.target[0] & 3 == 2
+                and off + 8 <= data.size, f"invalid field view: {name}")
+        addend, expected = struct.unpack_from("<II", data.data, off)
+        require(addend + f.disp == expected > 0, f"field offset drift: {name}")
+        views.setdefault(mod.target_name(f), []).append((name.removeprefix("_view"), expected))
+    return views
+
+
+def pubdef32(segment, name, offset):
+    """One OMF PUBDEF32 for a Watcom DGROUP member, with a null type index."""
+    payload = bytes([1, segment, len(name)]) + name.encode("ascii") + struct.pack("<IB", offset, 0)
+    record = struct.pack("<BH", 0x91, len(payload) + 1) + payload
+    return record + bytes([-sum(record) % 256])
+
+
+def export_views(objects, table):
+    """Add names only, in play-only copies. Keep every compiler output intact."""
+    views = field_views(table)
+    aliases = {alias for fields in views.values() for alias, _ in fields}
+    require(len(aliases) == sum(map(len, views.values())), "duplicate field view")
+    seen = set()
+    files = []
+    for obj in objects:
+        raw = obj.read_bytes()
+        mod, = omf.parse_object(raw)
+        labels = []
+        for name, seg, off, local in mod.publics:
+            if local:
+                continue
+            require(name not in aliases, f"field already has storage: {name}")
+            if name not in views:
+                continue
+            require(name not in seen, f"duplicate view owner: {name}")
+            seen.add(name)
+            data = mod.segments[seg]
+            require(0 < seg < 128 and data.use32 and data.name in ("_BSS", "_DATA")
+                    and len(mod.groups) > 1 and mod.groups[1][0] == "DGROUP" and data.name in mod.groups[1][1],
+                    f"unexpected view segment: {name}")
+            limit = min((o for _, s, o, _ in mod.publics if s == seg and o > off), default=data.size)
+            for alias, delta in views[name]:
+                require(off + delta < limit, f"view outside {name}: {alias}")
+                labels.append((alias, seg, off + delta, False))
+        if labels:
+            # Insert before Watcom's short MODEND. PUBDEF adds no segment,
+            # storage or fixup and cannot renumber existing external indices.
+            require(raw[-5:-1] == b"\x8a\x02\0\0", f"unexpected MODEND: {obj}")
+            records = b"".join(pubdef32(s, n, o) for n, s, o, _ in labels)
+            output = raw[:-5] + records + raw[-5:]
+            check, = omf.parse_object(output)
+            require(check.publics == mod.publics + labels and check.segments == mod.segments
+                    and check.fixups == mod.fixups and check.externs == mod.externs,
+                    f"view export changed object contents: {obj}")
+            obj = obj.with_suffix(".views.obj")
+            obj.write_bytes(output)
+        files.append(obj)
+    require(seen == views.keys(), f"missing view owners: {sorted(views.keys() - seen)}")
+    return files
 
 
 def link(w, work, files, archive):
@@ -111,15 +192,21 @@ def build(root, work, inputs):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     dirty = bool(subprocess.check_output(["git", "--no-optional-locks", "status", "--porcelain"], cwd=root))
     ledger = load_json(root / "recovery.json")["tus"]
-    drafts, files, archive = [], [], []
+    drafts, objects, archive = [], [], []
+    table = None
     for i, tu in enumerate(sources(root, inputs["sources"])):
         obj = work / f"u{i}.obj"
         if compile_unit(root, tu, obj, ledger.get(tu, {})):
             drafts.append(tu)
-        if tu.startswith("src/movie/"):
+        if tu == "play/views.c":
+            table = obj
+        elif tu.startswith("src/movie/"):
             archive.append("+" + obj.name)
         else:
-            files.append("file " + obj.name)
+            objects.append(obj)
+    if table is not None:
+        objects = export_views(objects, table)
+    files = ["file " + obj.name for obj in objects]
     dump_json(work / "build.json", dict(revision=revision, dirty=dirty, draft_units=drafts))
     return link(w, work, files, archive)
 
