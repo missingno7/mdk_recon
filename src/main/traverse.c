@@ -2028,30 +2028,30 @@ void traversal_setdefaults(void)
 
 extern byte *g_dti, *command_table, *g_base_palette, *g_sky_pixels;
 extern int command_size, g_sky_top_color, g_sky_bottom_color, g_sky_height, g_sky_wrap_width;
-extern int g_sky_horizon_row, g_sky_offset, sky_size, secondary_top, secondary_bottom, second_sky;
+extern int g_sky_horizon_row, g_sky_offset, sky_texture_offset;
+extern int secondary_top, secondary_bottom, sky_texture_shifted;
 extern alien_data aliens[400], *free_alien;
 extern Fan fans[32], *free_fan;
-extern byte *scope_main, *scope_detail, *scope_glass, *bomb_target, *crosshair;
-extern byte *icon_h150, *reload_h150, *thump, *dummy_map, *dummy_icon, *intercept, *nuke, *strike;
+extern byte *scope_main, *bullet_camera_anim, *bomb_target;
+extern struct AlienAnim *healthIdle, *healthRun;
+extern struct AlienAnim *thumperAnim, *holoAnim, *holodamp_inflate_anim;
+extern struct AlienAnim *wmibAnim, *nukeAnim, *strikeAnim;
 extern int hole_width, hole_height, hole_pixels;
 extern byte *hole_bitmap;
-extern int hud_bitmaps[];
+extern char *thudnames[21];
 void load_mats_levelx_mem(char *, char *, Allocate);
 void load_overlay_init(char *name, char *alias);
-void read_bin_file_levelx_mem_size(char *, char *, byte **, Allocate, int *);
+void read_bin_file_levelx_mem_size(const char *, const char *, byte **, Allocate, int *);
 void CHUNK_Init(void);
-void *cmdtab_get_obtab(void);
-void setup_all_ob(byte *, void *, int, badguy *);
-void *cmdtab_get_arena_control(char *name);
+byte *cmdtab_get_obtab(void);
+void setup_all_ob(byte *, byte *, int, badguy *);
+byte *cmdtab_get_arena_control(char *name);
 static void fix_connect(void);
 void binfile_get_file(char *, byte **);
 void binfile_get_abb(char *, byte **);
-void HUD_ReadBitmaps(int *);
+void HUD_ReadBitmaps(char **);
 void read_damp_anims(void);
 void read_pickup_anims(void);
-
-#include "tr_level.h"
-
 
 
 
@@ -2060,17 +2060,21 @@ void read_pickup_anims(void);
 
 #define DTI_SECTION(i) (g_dti + ((int *)g_dti)[i])
 #define EXTEND_COLOUR(v) do { (v) |= (v) << 8; (v) |= (v) << 16; } while (0)
-/* UNRESOLVED: shape */
+/* Reads the DTI sections through one cursor; workptr, an and hn are the PS1 locals' names. */
 static void traversal_load(void)
 {
-    char path[256], name[32];
-    byte palette[768];
-    int i, j, k, level, first, *data;
-    int step = 0, total = 13;
-    LevelStart *start;
-    ArenaRecord *record;
+    char path[256];
+    int red, green, blue;
+    Point3D *payload;
+    byte *workptr;
+    int hn;
+    byte *record;
     arena_struct *arena;
-    struct hotspot_struct *hot;
+    int i, j, k;
+    int step, total;
+    int an, level, arenaIndex;
+    char name[32];
+    byte palette[768];
 
     switch (skill) {
     case 0: town_ticks = town_duration = last_time_left = 81000; break;
@@ -2078,11 +2082,13 @@ static void traversal_load(void)
     case 2: town_ticks = town_duration = last_time_left = 36000; break;
     }
     level = level_order[level_index];
-    loading.text = "LOAD_MSG";
     loading.active = 1;
+    loading.text = "LOAD_MSG";
     sprintf(path, "MISC\\LOAD_%d.LBB", level);
     read_bin_lbm_cd(path, &loading.pict_width, &loading.pict_height, &loading.pict, palette);
     setPalette(palette);
+    step = 0;
+    total = 13;
     loading_update_one(step, total);
     sprintf(path, "%s\\LEVEL%d\\LEVEL%dS.MTI", travname, level, level);
     load_mats_levelx_mem(path, "TLEVEL.MTI", (Allocate)memblock_level);
@@ -2102,67 +2108,84 @@ static void traversal_load(void)
     load_overlay_init(path, "TLEVEL.mto");
     loading_update_one(++step, total);
 
-    data = (int *)DTI_SECTION(7);
-    g_arena_palette_count = *data++;
-    g_base_palette = (byte *)data;
+    workptr = DTI_SECTION(7);
+    g_arena_palette_count = *(int *)workptr;
+    g_base_palette = workptr + 4;
     g_base_palette[0] = g_base_palette[1] = g_base_palette[2] = 0;
-    start = (LevelStart *)DTI_SECTION(4);
-    first = start->arena;
-    g_sky_top_color = start->top;
-    g_sky_bottom_color = start->bottom;
-    g_sky_horizon_row = start->horizon;
-    g_sky_offset = start->offset;
-    g_sky_wrap_width = start->width;
-    g_sky_height = start->height;
-    secondary_top = start->top2;
-    secondary_bottom = start->bottom2;
-    sky_size = (g_sky_wrap_width + 4) * g_sky_height;
-    damp_loc.pos = start->pos;
-    damp_vpn = start->vpn;
+
+    workptr = DTI_SECTION(4);
+    an = *(int *)workptr; workptr += 4;
+    damp_loc.pos.x = *(float *)workptr; workptr += 4;
+    damp_loc.pos.y = *(float *)workptr; workptr += 4;
+    damp_loc.pos.z = *(float *)workptr; workptr += 4;
+    damp_vpn = *(float *)workptr; workptr += 4;
+    g_sky_top_color = *(int *)workptr; workptr += 4;
+    g_sky_bottom_color = *(int *)workptr; workptr += 4;
+    g_sky_horizon_row = *(int *)workptr; workptr += 4;
+    g_sky_offset = *(int *)workptr; workptr += 4;
+    g_sky_wrap_width = *(int *)workptr; workptr += 4;
+    g_sky_height = *(int *)workptr; workptr += 4;
+    secondary_top = *(int *)workptr; workptr += 4;
+    secondary_bottom = *(int *)workptr; workptr += 4;
+    sky_texture_offset = (g_sky_wrap_width + 4) * g_sky_height;
     EXTEND_COLOUR(g_sky_top_color);
     EXTEND_COLOUR(g_sky_bottom_color);
     if (secondary_top > 0) {
+        sky_texture_shifted = 1;
         EXTEND_COLOUR(secondary_top);
         EXTEND_COLOUR(secondary_bottom);
-        second_sky = 1;
-    } else second_sky = 0;
+    } else sky_texture_shifted = 0;
+
+    /* The DTI supplies RGBA as four integers. The lookup table takes BGRA bytes. */
     for (i = 0; i < 4; ++i) {
-        glass_rgba_or_stream_alpha[i][0] = start->colours[i][2];
-        glass_rgba_or_stream_alpha[i][1] = start->colours[i][1];
-        glass_rgba_or_stream_alpha[i][2] = start->colours[i][0];
-        glass_rgba_or_stream_alpha[i][3] = start->colours[i][3];
+        red = *(int *)workptr; workptr += 4;
+        green = *(int *)workptr; workptr += 4;
+        blue = *(int *)workptr; workptr += 4;
+        k = *(int *)workptr; workptr += 4;
+        glass_rgba_or_stream_alpha[i][0] = blue;
+        glass_rgba_or_stream_alpha[i][3] = k;
+        glass_rgba_or_stream_alpha[i][1] = green;
+        glass_rgba_or_stream_alpha[i][2] = red;
     }
     damp_lastloc = damp_loc.pos;
-    data = (int *)DTI_SECTION(6);
-    num_arenas = *data++;
-    record = (ArenaRecord *)data;
+
+    record = DTI_SECTION(6);
+    num_arenas = *(int *)record;
+    record += 4;
     arena_list.g_arenas = memblock_level(num_arenas * sizeof(arena_struct));
     memset(arena_list.g_arenas, 0, num_arenas * sizeof(arena_struct));
-    damp_arena = &arena_list.g_arenas[first];
+    damp_arena = &arena_list.g_arenas[an];
     CHUNK_Init();
     loading_update_one(++step, total);
-    for (i = 0; i < num_arenas; ++i, ++record) {
-        arena = &arena_list.g_arenas[i];
+    for (arenaIndex = 0; arenaIndex < num_arenas; ++arenaIndex) {
+        arena = &arena_list.g_arenas[arenaIndex];
         arena->chunk.next = arena->chunk.prev = (chunk *)&arena->chunk;
         arena->chunk.arena = arena;
-        memcpy(arena->name, record->name, 8);
+        memcpy(arena->name, record, 8);
+        record += 8;
         arena->tfvertbase = NULL;
         arena->palette = NULL;
-        data = (int *)(g_dti + record->hot_offset);
-        arena->nhot = *data++;
-        arena->hotlist = (struct hotspot_struct *)data;
-        arena->normalzang = record->pitch;
+        workptr = g_dti + *(int *)record;
+        record += 4;
+        arena->nhot = *(int *)workptr;
+        arena->hotlist = (struct hotspot_struct *)(workptr + 4);
+        arena->normalzang = *(float *)record;
+        record += 4;
         if (arena->name[0] != 'c' && arena->name[0] != 'C') arena->flags |= 3;
     }
     loading_update_one(++step, total);
+
     memset(enemies, 0, sizeof(enemies));
     memset(aliens, 0, sizeof(aliens));
-    for (i = 0; i < 399; ++i) aliens[i].next = &aliens[i+1];
+    for (j = 0; j < 399; ++j)
+        aliens[j].next = &aliens[j + 1];
     free_alien = aliens;
     memset(bullets, 0, sizeof(bullets));
     memset(fans, 0, sizeof(fans));
-    for (i = 0; i < 31; ++i) fans[i].next = &fans[i+1];
+    for (j = 0; j < 31; ++j)
+        fans[j].next = &fans[j + 1];
     free_fan = fans;
+
     setup_all_ob(command_table, cmdtab_get_obtab(), 80, enemies);
     for (i = 0; i < 80; ++i) {
         sprintf(name, "%sD", enemies[i].ename);
@@ -2170,97 +2193,74 @@ static void traversal_load(void)
             if (strmatch(name, enemies[j].ename)) break;
         if (j != 80) enemies[i].debris = &enemies[j];
     }
-    for (i = 0; i < num_arenas; ++i) {
-        arena = &arena_list.g_arenas[i];
-        for (j = 0; j < arena->nhot; ++j) {
-            hot = &arena->hotlist[j];
+
+    for (an = 0; an < num_arenas; ++an) {
+        arena = &arena_list.g_arenas[an];
+        for (hn = 0; hn < arena->nhot; ++hn) {
+            struct hotspot_struct *hot = &arena->hotlist[hn];
+            /* Generators and pickups store the model name in the max point. */
+            payload = &hot->max;
             if (hot->type == 2) {
+                char *namptr = (char *)payload;
                 for (k = 0; k < 80; ++k)
-                    if (strmatch((char *)&hot->area.max, enemies[k].ename)) break;
+                    if (strmatch(namptr, enemies[k].ename)) break;
                 if (k == 80) {
                     char msg[80];
-                    sprintf(msg, "HotGen %s not found", &hot->area.max);
+                    sprintf(msg, "HotGen %s not found", namptr);
                     debug_error(msg);
                 } else hot->id |= k << 16;
             } else if (hot->type == 4) {
                 for (k = 0; k < 80; ++k)
-                    if (strmatch((char *)&hot->area.max, enemies[k].ename)) break;
+                    if (strmatch((char *)payload, enemies[k].ename)) break;
                 if (k == 80) {
                     char msg[80];
-                    sprintf(msg, "HotPick %s not found", &hot->area.max);
+                    sprintf(msg, "HotPick %s not found", (char *)payload);
                     debug_error(msg);
                 } else hot->id = k;
             }
         }
     }
-    for (i = 0; i < num_arenas; ++i) {
-        arena = &arena_list.g_arenas[i];
+
+    for (an = 0; an < num_arenas; ++an) {
+        arena = &arena_list.g_arenas[an];
         arena->control.model = enemies;
         arena->control.arena = arena;
         arena->control.cmdptr = cmdtab_get_arena_control(arena->name);
     }
+
     fix_connect();
     loading_update_one(++step, total);
-    g_sky_pixels = DTI_SECTION(8);
+    {
+        byte *sky = DTI_SECTION(8);
+        g_sky_pixels = sky;
+    }
     loading_update_one(++step, total);
+
     binfile_get_raw("SNIPERS1", &scope_main);
-    binfile_get_file("SNIPERS2", &scope_detail);
-    binfile_get_abb("SNIPERGA", &scope_glass);
-    HUD_ReadBitmaps(hud_bitmaps);
+    binfile_get_file("SNIPERS2", &scope_overlay);
+    binfile_get_abb("SNIPERGA", &bullet_camera_anim);
+    HUD_ReadBitmaps(thudnames);
     loading_update_one(++step, total);
     read_damp_anims();
     read_pickup_anims();
     loading_update_one(++step, total);
+
     binfile_get_abb("BOMBTARG", &bomb_target);
-    binfile_get_abb("CROSS", &crosshair);
-    binfile_get_raw("H150_I", &icon_h150);
-    binfile_get_raw("H150_R", &reload_h150);
-    binfile_get_raw("SW_THUMP", &thump);
-    binfile_get_raw("SW_DUM_M", &dummy_map);
-    binfile_get_raw("SW_DUM_I", &dummy_icon);
-    binfile_get_raw("SW_INTER", &intercept);
-    binfile_get_raw("SW_NUKE", &nuke);
-    binfile_get_raw("X_STRIKB", &strike);
+    binfile_get_abb("CROSS", &scope_target_anim);
+    binfile_get_raw("H150_I", (byte **)&healthIdle);
+    binfile_get_raw("H150_R", (byte **)&healthRun);
+    binfile_get_raw("SW_THUMP", (byte **)&thumperAnim);
+    binfile_get_raw("SW_DUM_M", (byte **)&holoAnim);
+    binfile_get_raw("SW_DUM_I", (byte **)&holodamp_inflate_anim);
+    binfile_get_raw("SW_INTER", (byte **)&wmibAnim);
+    binfile_get_raw("SW_NUKE", (byte **)&nukeAnim);
+    binfile_get_raw("X_STRIKB", (byte **)&strikeAnim);
+
     if (effects_detail)
         binfile_get_bmsz("BHOLE", &hole_width, &hole_height, &hole_pixels, &hole_bitmap);
     else binfile_get_bmsz("BHOLE2", &hole_width, &hole_height, &hole_pixels, &hole_bitmap);
     loading_update_one(++step, total);
     loading.active = 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

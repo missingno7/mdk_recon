@@ -6989,8 +6989,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "66e44ef55e6897c690ed67854db3960210e1c3d3224aac8e6e5e3aae7ff3dd31",
-   "preprocessed_sha256": "67be073dadba84d95566f24bfd9eb81cf6e75d30ef2a470d072b29239645f460",
+   "source_sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
+   "preprocessed_sha256": "968df358172c366a4602638c0321dba7c6c01671209abddc7d38e9167409a7f9",
    "functions": {
     "draw_hud_": {
      "va": "00420830",
@@ -7032,8 +7032,8 @@
    "data_version": 1,
    "data": {
     "CONST": {
-     "va": "00494844",
-     "size": 112,
+     "va": "004947ac",
+     "size": 264,
      "section": "DGROUP",
      "sites": [
       "00420851",
@@ -7060,9 +7060,29 @@
       "00420f56",
       "00420f6f",
       "00420f8a",
-      "00420fab"
+      "00420fab",
+      "00490f08",
+      "00490f0c",
+      "00490f14",
+      "00490f18",
+      "00490f1c",
+      "00490f20",
+      "00490f24",
+      "00490f28",
+      "00490f2c",
+      "00490f30",
+      "00490f34",
+      "00490f38",
+      "00490f3c",
+      "00490f40",
+      "00490f44",
+      "00490f48",
+      "00490f4c",
+      "00490f5c",
+      "00490f60",
+      "00490f70"
      ],
-     "sha256": "4b9cf279244475724c7e7b067404070da01c1e6f01c32a0dba52588bea6aed30"
+     "sha256": "a17f4a48923ff645aed7ed1b87aa9b3a42050424b7495459c089e1e13b68f98c"
     },
     "_BSS": {
      "va": "0057e8c0",
@@ -7118,8 +7138,8 @@
      ]
     },
     "_DATA": {
-     "va": "00490fa8",
-     "size": 104,
+     "va": "00490f00",
+     "size": 272,
      "section": "DGROUP",
      "sites": [
       "004208c9",
@@ -7135,7 +7155,7 @@
       "00420b89",
       "00420b93"
      ],
-     "sha256": "d81427dd351e53b5dcde46295bbcde16f71ebc64d64d090407ac1dc47970ae9b"
+     "sha256": "953bf46dd7da72930c3d468463a5486857e23add0412fdc3997ac8ceb59e9356"
     }
    },
    "data_map": {
@@ -14497,8 +14517,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "a0963640b72cfe6456f247c95f7ff1c76f6a858979428288abcc5b4ea0ace89b",
-   "preprocessed_sha256": "a795d78f505284283b06251844f75c0b49d1b2c9512b8a2171268df1e88b6a58",
+   "source_sha256": "9d3c95ff2b07934b71ef8f936050efcdcb2630e4347aeea86973ea3e88482db2",
+   "preprocessed_sha256": "9c014028158b41e9d8ebe2693141b85b74b93c61d982e4c5cb08cc776df6905f",
    "functions": {
     "DISTANCE_": {
      "va": "00417450",
@@ -14650,6 +14670,11 @@
      "size": 244,
      "local": false
     },
+    "traversal_load_": {
+     "va": "0041b0c0",
+     "size": 2472,
+     "local": true
+    },
     "traversal_init_": {
      "va": "0041ba68",
      "size": 560,
@@ -14786,9 +14811,7 @@
      "local": false
     }
    },
-   "peers": {
-    "traversal_load_": "0041b0c0"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "CONST": {
@@ -14893,6 +14916,36 @@
       "0041af58",
       "0041af6a",
       "0041af7c",
+      "0041b105",
+      "0041b110",
+      "0041b173",
+      "0041b18c",
+      "0041b1af",
+      "0041b1e6",
+      "0041b209",
+      "0041b244",
+      "0041b262",
+      "0041b28a",
+      "0041b29e",
+      "0041b684",
+      "0041b746",
+      "0041b81c",
+      "0041b82b",
+      "0041b83d",
+      "0041b87d",
+      "0041b88c",
+      "0041b89b",
+      "0041b8aa",
+      "0041b8b9",
+      "0041b8c8",
+      "0041b8d7",
+      "0041b8e6",
+      "0041b8f5",
+      "0041b904",
+      "0041b933",
+      "0041b955",
+      "0041ba2b",
+      "0041ba5e",
       "0041c314",
       "0041c3f7",
       "0041c49d",
@@ -14972,36 +15025,6 @@
       "00417dc9",
       "00417dea",
       "00417df0",
-      "0041b112",
-      "0041b11d",
-      "0041b17c",
-      "0041b195",
-      "0041b1ba",
-      "0041b1f3",
-      "0041b216",
-      "0041b252",
-      "0041b273",
-      "0041b29b",
-      "0041b2af",
-      "0041b62f",
-      "0041b6f7",
-      "0041b7ce",
-      "0041b7dd",
-      "0041b7ef",
-      "0041b82f",
-      "0041b83e",
-      "0041b84d",
-      "0041b85c",
-      "0041b86b",
-      "0041b87a",
-      "0041b889",
-      "0041b898",
-      "0041b8a7",
-      "0041b8b6",
-      "0041b8e5",
-      "0041b907",
-      "0041b9d7",
-      "0041ba0a",
       "0041c593",
       "0041c5fa",
       "0041c612",
@@ -62126,7 +62149,7 @@
   "00420830": {
    "tu": "src/main/hud.c",
    "public": "draw_hud_",
-   "source_sha256": "66e44ef55e6897c690ed67854db3960210e1c3d3224aac8e6e5e3aae7ff3dd31",
+   "source_sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
    "base": "0057e8c0",
    "size": 336,
    "alignment": 16,
@@ -62147,7 +62170,7 @@
   "00420bd0": {
    "tu": "src/main/hud.c",
    "public": "draw_number_",
-   "source_sha256": "66e44ef55e6897c690ed67854db3960210e1c3d3224aac8e6e5e3aae7ff3dd31",
+   "source_sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
    "base": "0057e8c0",
    "size": 336,
    "alignment": 16,
@@ -62168,7 +62191,7 @@
   "00420d88": {
    "tu": "src/main/hud.c",
    "public": "draw_updatetimer2_",
-   "source_sha256": "66e44ef55e6897c690ed67854db3960210e1c3d3224aac8e6e5e3aae7ff3dd31",
+   "source_sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
    "base": "0057e8c0",
    "size": 336,
    "alignment": 16,
@@ -64380,13 +64403,13 @@
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "00474694",
-     "site": "00474699",
+     "reader": "0041b0c0",
+     "site": "0041b319",
      "offset": 0
     },
     {
-     "reader": "00474694",
-     "site": "004746a6",
+     "reader": "0041b0c0",
+     "site": "0041b325",
      "offset": 4
     }
    ]
@@ -64401,13 +64424,13 @@
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "00474694",
-     "site": "00474699",
+     "reader": "0041b0c0",
+     "site": "0041b319",
      "offset": 0
     },
     {
-     "reader": "00474694",
-     "site": "004746a6",
+     "reader": "0041b0c0",
+     "site": "0041b325",
      "offset": 4
     }
    ]
@@ -64422,13 +64445,13 @@
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "00474694",
-     "site": "00474699",
+     "reader": "0041b0c0",
+     "site": "0041b319",
      "offset": 0
     },
     {
-     "reader": "00474694",
-     "site": "004746a6",
+     "reader": "0041b0c0",
+     "site": "0041b325",
      "offset": 4
     }
    ]
@@ -64443,13 +64466,13 @@
    "proof": "distinct PUBDEF offsets",
    "witnesses": [
     {
-     "reader": "00474694",
-     "site": "00474699",
+     "reader": "0041b0c0",
+     "site": "0041b319",
      "offset": 0
     },
     {
-     "reader": "00474694",
-     "site": "004746a6",
+     "reader": "0041b0c0",
+     "site": "0041b325",
      "offset": 4
     }
    ]

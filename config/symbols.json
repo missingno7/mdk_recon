@@ -17546,6 +17546,20 @@
    "provenance": "promote / src/asm/scale_words.asm",
    "evidence": "src/asm/scale_words.asm combine_bytes_ full extent 223"
   },
+  "command_size": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00574af0",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b204, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4305412,
+    "target": 5720816
+   }
+  },
   "command_table": {
    "va": "00574b2c",
    "kind": "data",
@@ -24566,19 +24580,34 @@
   "fans": {
    "va": "00572ce4",
    "kind": "data",
-   "status": "label",
-   "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
-   "provenance": "original",
+   "status": "hypothesis",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b62b, addend 00000000",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [],
    "previous": {
     "va": "00572ce4",
     "kind": "data",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
-    "provenance": "research/crosswalk high",
-    "aliases": []
+    "status": "label",
+    "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+    "provenance": "original",
+    "aliases": [],
+    "previous": {
+     "va": "00572ce4",
+     "kind": "data",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/traverse.c",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4306475,
+    "target": 5713124
+   }
   },
   "fclose": {
    "va": "00479532",
@@ -46381,6 +46410,34 @@
     }
    }
   },
+  "secondary_bottom": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00599204",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b340, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4305728,
+    "target": 5870084
+   }
+  },
+  "secondary_top": {
+   "aliases": [],
+   "kind": "data",
+   "va": "005991f4",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b334, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4305716,
+    "target": 5870068
+   }
+  },
   "select_next": {
    "aliases": [],
    "kind": "data",
@@ -51234,6 +51291,20 @@
    },
    "name_class": "original"
   },
+  "thudnames": {
+   "aliases": [],
+   "kind": "data",
+   "va": "00490f00",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b84a, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4307018,
+    "target": 4787968
+   }
+  },
   "thumperAnim": {
    "aliases": [],
    "kind": "data",
@@ -52432,18 +52503,18 @@
   "traversal_load": {
    "va": "0041b0c0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges 0x41b12b call 0x479511 sprintf, 0x41b14a call 0x42e100 read_bin_lbm_cd, 0x41b15a call 0x4148d0 setPalette, 0x41b164 call 0x422bbc loading_update_one, 0x41b183 call 0x479511 sprintf. mac/pc_names high Mac +0000581c | traverse PC 32/59 Mac 32/54 | bytes PC/Mac 2472/3032 | calls 50/63 | PS1 high TRAVERSE.CPP 3004-3388 | same DB name | strings ['BOMBTARG', 'CROSS', 'H150_I', 'H150_R'] | called by traversal_init | calls trav_init_sounds, fix_connect, debug_error, memblock_level, MemFree | same spacing to traversal_setdefaults, traversal_init / crosswalk/names high shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63",
+   "status": "matched",
+   "evidence": "src/main/traverse.c traversal_load_ full extent 2472",
    "scope": "src/main/traverse.c",
-   "provenance": "original",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "level_load"
    ],
    "previous": {
     "va": "0041b0c0",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#0041b0c0 traversal_load high | research/crosswalk/names.csv#0041b0c0 traversal_load high | reviewed same-object placement, src/main/traverse.c traversal_init_ at 0041bad3",
+    "status": "confirmed",
+    "evidence": "PC callee edges 0x41b12b call 0x479511 sprintf, 0x41b14a call 0x42e100 read_bin_lbm_cd, 0x41b15a call 0x4148d0 setPalette, 0x41b164 call 0x422bbc loading_update_one, 0x41b183 call 0x479511 sprintf. mac/pc_names high Mac +0000581c | traverse PC 32/59 Mac 32/54 | bytes PC/Mac 2472/3032 | calls 50/63 | PS1 high TRAVERSE.CPP 3004-3388 | same DB name | strings ['BOMBTARG', 'CROSS', 'H150_I', 'H150_R'] | called by traversal_init | calls trav_init_sounds, fix_connect, debug_error, memblock_level, MemFree | same spacing to traversal_setdefaults, traversal_init / crosswalk/names high shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63",
     "scope": "src/main/traverse.c",
     "provenance": "original",
     "aliases": [
@@ -52453,29 +52524,47 @@
      "va": "0041b0c0",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "reviewed same-object placement, src/main/traverse.c traversal_init_ at 0041bad3",
+     "evidence": "research/mac/pc_names.csv#0041b0c0 traversal_load high | research/crosswalk/names.csv#0041b0c0 traversal_load high | reviewed same-object placement, src/main/traverse.c traversal_init_ at 0041bad3",
      "scope": "src/main/traverse.c",
-     "provenance": "promote / src/main/traverse.c",
+     "provenance": "original",
      "aliases": [
       "level_load"
      ],
      "previous": {
       "va": "0041b0c0",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM traversal_load via research/crosswalk/ | shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63",
+      "status": "hypothesis",
+      "evidence": "reviewed same-object placement, src/main/traverse.c traversal_init_ at 0041bad3",
       "scope": "src/main/traverse.c",
-      "provenance": "research/crosswalk high",
+      "provenance": "promote / src/main/traverse.c",
       "aliases": [
        "level_load"
       ],
       "previous": {
        "va": "0041b0c0",
        "kind": "func",
-       "status": "label",
-       "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:25 | docs/engine.md:1144 | docs/formats.md:276 | docs/gameplay.md:420 | docs/gameplay.md:1234 | game/hud/loading_screen.gd:1 | mdk/formats/mdk_dti.gd:12)",
-       "provenance": "research/labels",
-       "aliases": []
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM traversal_load via research/crosswalk/ | shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63",
+       "scope": "src/main/traverse.c",
+       "provenance": "research/crosswalk high",
+       "aliases": [
+        "level_load"
+       ],
+       "previous": {
+        "va": "0041b0c0",
+        "kind": "func",
+        "status": "label",
+        "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:25 | docs/engine.md:1144 | docs/formats.md:276 | docs/gameplay.md:420 | docs/gameplay.md:1234 | game/hud/loading_screen.gd:1 | mdk/formats/mdk_dti.gd:12)",
+        "provenance": "research/labels",
+        "aliases": []
+       }
+      },
+      "tu": "src/main/traverse.c",
+      "witness": {
+       "public": "traversal_init_",
+       "site": 4307667,
+       "target": 4305088,
+       "same_object": true
       }
      },
      "tu": "src/main/traverse.c",
@@ -52484,7 +52573,8 @@
       "site": 4307667,
       "target": 4305088,
       "same_object": true
-     }
+     },
+     "name_class": "original"
     },
     "tu": "src/main/traverse.c",
     "witness": {
@@ -52496,12 +52586,6 @@
     "name_class": "original"
    },
    "tu": "src/main/traverse.c",
-   "witness": {
-    "public": "traversal_init_",
-    "site": 4307667,
-    "target": 4305088,
-    "same_object": true
-   },
    "name_class": "original"
   },
   "traversal_resume": {

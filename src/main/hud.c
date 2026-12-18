@@ -19,6 +19,15 @@ extern int stereo_eye;
 
 static int hudhudims[21][3];
 static unsigned char *hudhudgfx[21];
+typedef char *BitmapName;
+BitmapName thudnames[21] = {
+    0, 0, "SC_STAT", "SC_BSTAT", 0, "SNIP_RNG", "SNIP_WEP", "SNIP_TXT",
+    "SNIP_L1", "SNIP_L2", "SNIP_L3", "SNIP_L4", "SNIP_L5", "SNIP_L6",
+    "SNIP_W1", "SNIP_W2", "SNIP_W3", "SNIP_W4", "SNIP_W5", "SNIP_W6", 0
+};
+BitmapName hud_bitmap_names[21] = {
+    0, 0, "SC_STAT", "SC_BSTAT", 0, 0, 0, "SNIP_TXT"
+};
 static int bulllines[6][2] = {
     {12,268}, {12,288}, {12,308}, {20,320}, {24,328}, {36,336}
 };
