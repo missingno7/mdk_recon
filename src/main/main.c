@@ -15,6 +15,7 @@
 #include "mdkstate.h"
 #include "archive.h"
 #include "loading.h"
+#include "savegame.h"
 #include "window.h"
 /* WinMain and init_window take the same four stack arguments. */
 typedef char *LPSTR;
@@ -72,6 +73,10 @@ extern int cheat_mask, code_pending, ignore_cpu, force_hel;
 #include "inasm_pc.h"
 extern int sniper_mode, damp_snipergo;
 extern byte *scope_main;
+
+Thumbnail save_preview;
+char diagnostic_buffer[256];
+byte *gameInitialized;
 extern unsigned short fp_mode;
 
 void nextDemo(void);

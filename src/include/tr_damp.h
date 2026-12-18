@@ -20,7 +20,7 @@ typedef struct {
 extern int scope_view;
 #include "tr_sounds.h"
 extern int no_die;
-extern int next_damp_anim, next_damp_animpri;
+extern int next_damp_anim;
 extern int super_chain_ticks;
 
 
@@ -45,8 +45,7 @@ void damp_chaingunsound(int playing);
 
 
 extern int stereo_pass, eventState, inventory_timer;
-extern int muzzle_x, muzzle_y, muzzle_frame, traversal_timer;  /* traversal_timer: which pair of footstep sounds is next, not a time */
-extern byte *player_sprite, *muzzle_sprite;
+extern int muzzle_frame, traversal_timer;  /* traversal_timer: which pair of footstep sounds is next, not a time */
 extern float sprite_depth;
 extern float climb_height[], climb_offset[], jump_speeds[], jump_speeds_2[];
 
@@ -69,14 +68,6 @@ void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags);
 #define FRAME(x, i) (anim_##x + ANIM(x)->offset[i])
 #define NEW_ANIM (DAMP_ANIM.last != DAMP_CAMERA.anim)
 #define RESET_FRAME() (previous = DAMP_ANIM.frame = 0)
-#define MUZZLE(x, y) do { \
-    if (DAMP_AIR.firing && (DAMP_SIGHT.phase & 1)) { \
-        muzzle_frame = (muzzle_frame + rndint(3) + 1) & 3; \
-        muzzle_sprite = FRAME(muzzf, muzzle_frame); \
-        muzzle_x = rndint(5) + (x); \
-        muzzle_y = rndint(5) + (y); \
-    } \
-} while (0)
 
 extern Point3D air_radius, ground_radius;
 extern BoundBox player_bounds;
@@ -95,9 +86,10 @@ int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, 
 #include "control_data.h"
 #include <string.h>
 
-extern int roll_set, illegal_demo, view_reset;
+extern int illegal_demo, view_reset;
 extern Point3D eventPosition;
-extern byte save_preview[];
+#include "savegame.h"
+extern Thumbnail save_preview;
 
 #define STOP_MOTION() (DAMP_AXES.forward = DAMP_AXES.side = DAMP_AXES.turn = DAMP_AXES.zoom_speed = 0)
 #define CONTROL_DROID 0x10000
@@ -122,8 +114,8 @@ void ENDLEV_HandleDamp(void);
 void DAMP_HandlePickups(void);
 void FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *standface);
 int intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
-void captureThumbnail(byte *);
-void SAVE_RecordGame(char *, byte *, int);
+void captureThumbnail(Thumbnail *);
+int SAVE_RecordGame(char *, Thumbnail *, int);
 void gfx_fadeout(int steps);
 void SAVE_StopDemoPlayback(void);
 void clear_key_bits(void);

@@ -47,7 +47,8 @@ def sources(root, ranks):
     paths = {p.relative_to(root).as_posix() for p in (root / "src").rglob("*")
              if p.suffix.lower() in (".c", ".asm") and p.is_file()}
     require(paths.issuperset(frozen), f"missing D34 sources: {sorted(set(frozen) - paths)}")
-    overlay = sorted(p.relative_to(root).as_posix() for p in (root / "play").glob("*.c") if p.is_file())
+    overlay = sorted(p.relative_to(root).as_posix() for p in (root / "play").glob("*")
+                     if p.suffix.lower() in (".c", ".asm") and p.is_file())
     return frozen + sorted(paths.difference(frozen)) + overlay
 
 

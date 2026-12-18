@@ -6,6 +6,10 @@
 #include "video.h"
 #include "mouse.h"
 #include <stdio.h>
+
+int next_damp_anim;
+static int next_damp_animpri, roll_set;
+
 void sniper_forceout(void)
 {
     if (!DAMP_VIEW.sniper_mode)
@@ -32,9 +36,21 @@ void sniper_forceout(void)
     DAMP_ANIM.priority = 0;
     DAMP_CAMERA.anim = 100;
 }
+
+#define MUZZLE(x, y) do { \
+    if (DAMP_AIR.firing && (DAMP_SIGHT.phase & 1)) { \
+        muzzle_frame = (muzzle_frame + rndint(3) + 1) & 3; \
+        muzzle_sprite = FRAME(muzzf, muzzle_frame); \
+        muzzle_x = rndint(5) + (x); \
+        muzzle_y = rndint(5) + (y); \
+    } \
+} while (0)
+
 void draw_damp(BspObject *object)
 {
     extern int stereo_eye;
+    static int muzzle_x, muzzle_y;
+    static byte *player_sprite, *muzzle_sprite;
     int ifr, previous;
 
     if (!stereo_eye || !stereo) {
@@ -758,10 +774,10 @@ void tmove_damp(void)
         if (DAMP_FLASH.red > 255) {
             DAMP_FLASH.red = 0;
             player.deaths++;
-            captureThumbnail(save_preview);
+            captureThumbnail(&save_preview);
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
-            SAVE_RecordGame(path, save_preview, 1);
+            SAVE_RecordGame(path, &save_preview, 1);
             gfx_fadeout(60);
             clearVideo();
             traversal_finit();
