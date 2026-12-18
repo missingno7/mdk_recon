@@ -113,12 +113,7 @@ extern Point3D stream_camera_up;
     } \
 }
 
-#pragma pack(1)
-typedef union StreamColour {
-    unsigned packed;
-    byte rgba[4];
-} StreamColour;
-#pragma pack()
+#include "glass.h"
 
 void stream_submit_colour_triangle(Point3D2D *, Point3D2D *, Point3D2D *, int,
                                    byte *, byte *, byte *);
@@ -130,13 +125,9 @@ int STREAM_DrawTri(Point3D2D *, Point3D2D *, Point3D2D *, Plane3D *, int, int, i
 
 extern tun stream;
 extern matdef stream_light;
-
-extern int quit_game;
 void HandleMessages(int), draw_hud(void);
 
-extern int stereo_enabled;
 extern byte menu_palette[768];
-extern StreamColour glass_rgba_or_stream_alpha[];
 extern byte *light_luts;
 extern char *hud_bitmap_names[];
 typedef struct { byte red, green, blue, steps; } RampStop;
@@ -171,12 +162,12 @@ badguy *make_enemy_clone(badguy *enemy);
     alloc_enemy(&(enemy)); \
 }
 #define STORE_STREAM_CHANNEL(ch) \
-    glass_rgba_or_stream_alpha[i].rgba[ch] = \
-    glass_rgba_or_stream_alpha[i + 64].rgba[ch] = \
-    glass_rgba_or_stream_alpha[i + 128].rgba[ch] = \
-    glass_rgba_or_stream_alpha[i + 192].rgba[ch] = \
-    glass_rgba_or_stream_alpha[i + 256].rgba[ch] = \
-    glass_rgba_or_stream_alpha[i + 320].rgba[ch] = lut[6 + ch]
+    glass_rgba_or_stream_alpha.stream[i].rgba[ch] = \
+    glass_rgba_or_stream_alpha.stream[i + 64].rgba[ch] = \
+    glass_rgba_or_stream_alpha.stream[i + 128].rgba[ch] = \
+    glass_rgba_or_stream_alpha.stream[i + 192].rgba[ch] = \
+    glass_rgba_or_stream_alpha.stream[i + 256].rgba[ch] = \
+    glass_rgba_or_stream_alpha.stream[i + 320].rgba[ch] = lut[6 + ch]
 
 #define MAKE_STREAM_LUT(layer, alpha) \
     COL_GenerateTransparencyLUT(&bones_palette_tree, lut + 6, alpha, \
@@ -195,7 +186,7 @@ void STREAM_HandleGunter(alien_data *);
 void STREAM_HandlePower150(alien_data *);
 void control_stream(void);
 float cos_deg(float);
-extern float stream_x_accel, stream_y_accel;
+#include "control_data.h"
 #define STORE_STREAM_POSITION(alien) { \
     (alien)->pos.x = (alien)->rmat[3]; \
     (alien)->pos.y = (alien)->rmat[7]; \

@@ -1,4 +1,5 @@
 /* Inferred path: main/control.c. */
+#include "state.h"
 #include <math.h>
 #include <stdio.h>
 #include "mdk.h"
@@ -96,12 +97,12 @@ void input_read_axes(void)
     if (keyinput.zoomout) control.want_zoom--;
 
     want_side = keyinput.side;
-    buttons = joywbuttmapa;
+    buttons = config.joybuttons;
     for (i = 0; i < 16; i++, buttons++) {
         if (!(live_joystick.buttons & (1 << i))) continue;
         READ_BUTTONS(*buttons);
     }
-    buttons = mousewbuttmapa;
+    buttons = config.mousewbuttons;
     for (i = 0; i < 4; i++, buttons++) {
         if (!(mouse.keys & (1 << i))) continue;
         READ_BUTTONS(*buttons);
@@ -117,15 +118,15 @@ void input_read_axes(void)
         turnctl = -1;
     else if (keyinput.right && !want_side)
         turnctl = 1;
-    else if (joyon) {
-        map = joywaxesmap;
+    else if (config.joyon) {
+        map = config.joywaxesmap;
         for (i = 0; i < 6; i++) {
             axis = *map++;
             if (!axis) break;
             if ((axis == 'A' || axis == 'D') && !want_side && live_joystick.axis[i]) {
                 turnctl = live_joystick.axis[i];
                 if (axis == 'D') turnctl = -turnctl;
-                turnturbo |= joytype != 0;
+                turnturbo |= config.joytype != 0;
                 break;
             }
         }
@@ -138,15 +139,15 @@ void input_read_axes(void)
         movectl = wmmovectl = -1;
     else if (keyinput.down)
         movectl = wmmovectl = 1;
-    else if (joyon) {
-        map = joywaxesmap;
+    else if (config.joyon) {
+        map = config.joywaxesmap;
         for (i = 0; i < 6; i++) {
             axis = *map++;
             if (!axis) break;
             if ((axis == 'B' || axis == 'E') && live_joystick.axis[i]) {
                 wmmovectl = live_joystick.axis[i];
                 if (axis == 'E') wmmovectl = -wmmovectl;
-                moveturbo |= joytype != 0;
+                moveturbo |= config.joytype != 0;
                 if (fabs(wmmovectl) > fabs(movectl))
                     movectl = wmmovectl;
                 break;
@@ -159,8 +160,8 @@ void input_read_axes(void)
         sidectl = -1;
     else if ((keyinput.right && want_side) || keyinput.sidestepright)
         sidectl = 1;
-    else if (joyon) {
-        map = joywaxesmap;
+    else if (config.joyon) {
+        map = config.joywaxesmap;
         for (i = 0; i < 6; i++) {
             axis = *map++;
             if (!axis) break;
@@ -168,7 +169,7 @@ void input_read_axes(void)
                 && live_joystick.axis[i]) {
                 sidectl = live_joystick.axis[i];
                 if (axis == 'F' || axis == 'D') sidectl = -sidectl;
-                sideturbo |= joytype != 0;
+                sideturbo |= config.joytype != 0;
                 break;
             }
         }
@@ -176,8 +177,8 @@ void input_read_axes(void)
     if (fabs(turnctl) > fabs(sidectl)) movexctl = turnctl;
     else movexctl = sidectl;
 
-    if (mouseon) {
-        map = mousewaxesmap;
+    if (config.mouseon) {
+        map = config.mousewaxesmap;
         for (i = 0; i < 3; i++) {
             int sign, zoom_step;
             axis = *map++;
@@ -188,9 +189,9 @@ void input_read_axes(void)
                     if (axis == 'H') sign = -1;
                     /* The rounding direction always comes from X, even for Y/Z. */
                     if (mouse.delta[0] < 0)
-                        zoom_step = (int)(mouse.delta[i] / mousewxscale[i] - 1);
+                        zoom_step = (int)(mouse.delta[i] / config.mousewxscale[i] - 1);
                     else
-                        zoom_step = (int)(mouse.delta[i] / mousewxscale[i] + 1);
+                        zoom_step = (int)(mouse.delta[i] / config.mousewxscale[i] + 1);
                     control.want_zoom += sign * zoom_step;
                     if (control.want_zoom > 8) control.want_zoom = 8;
                     else if (control.want_zoom < -8) control.want_zoom = -8;
@@ -268,7 +269,7 @@ void input_read_axes(void)
         control.bomber_y_max = wmmovectl * 10.0;
         if (wmmovectl < 0) control.slide_go_speed = -movectl * 15;
         else control.slide_go_speed = -movectl * 35;
-        if (detail_codes && key_tab)
+        if (GAME_STATE.detail_codes && key_tab)
             control.move_max = control.move_accel = -movectl * (200.0 / 30.0);
     } else {
         control.sniper_pitch_accel = 0;
@@ -284,10 +285,10 @@ void input_read_axes(void)
     }
 
     control.mouse4turn = 0;
-    if (mouseon) {
+    if (config.mouseon) {
         float mside, mmove, mturn, mx;
         mturn = mmove = mside = 0;
-        map = mousewaxesmap;
+        map = config.mousewaxesmap;
         for (i = 0; i < 3; i++) {
             axis = *map++;
             if (!axis) break;
@@ -295,7 +296,7 @@ void input_read_axes(void)
             case 'A': case 'D':
                 if (!want_side) {
                     if (mouse.delta[i]) {
-                        mturn = mouse.delta[i] / mousewxscale[i];
+                        mturn = mouse.delta[i] / config.mousewxscale[i];
                         if (axis == 'D') mturn = -mturn;
                         if (fabs(mturn) < .2) mturn = 0;
                     }
@@ -303,7 +304,7 @@ void input_read_axes(void)
                 break;
             case 'B': case 'E':
                 if (mouse.delta[i]) {
-                    mmove = mouse.delta[i] / mousewxscale[i];
+                    mmove = mouse.delta[i] / config.mousewxscale[i];
                     if (axis == 'E') mmove = -mmove;
                     if (fabs(mmove) < .2) mmove = 0;
                 }
@@ -311,7 +312,7 @@ void input_read_axes(void)
             case 'C': case 'F':
             mouse_side:
                 if (mouse.delta[i]) {
-                    mside = mouse.delta[i] / mousewxscale[i];
+                    mside = mouse.delta[i] / config.mousewxscale[i];
                     if (axis == 'F' || axis == 'D') mside = -mside;
                     if (fabs(mside) < .2) mside = 0;
                 }

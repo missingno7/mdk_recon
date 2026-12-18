@@ -39,6 +39,7 @@ static struct {
     ssam *activesamples, *inactivesamples, samples[SAMPLES];
 } sound_mode;
 #pragma pack()
+typedef char SoundModeSize[sizeof(sound_mode) == 0x1ed0 ? 1 : -1];
 
 extern int SndInit(void);
 extern void SndExit(void);
@@ -103,8 +104,8 @@ void SOUND_SetSphereSpace(void)
 static int get_config_vol(int flags, int invol)
 {
     if (flags & MUSIC)
-        return invol * soundmusic / 100;
-    return invol * soundfx / 100;
+        return invol * config.soundmusic / 100;
+    return invol * config.soundfx / 100;
 }
 
 static void SOUND_ReleaseDup(s3d *snd)

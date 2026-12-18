@@ -17,11 +17,8 @@ typedef struct {
 #include "bsp_object.h"
 #pragma pack()
 
-extern int scope_view;
 #include "tr_sounds.h"
-extern int no_die;
 extern int next_damp_anim;
-extern int super_chain_ticks;
 
 
 extern byte *anim_bang, *anim_bflip, *anim_chute, *anim_chutec, *anim_crashl;
@@ -86,7 +83,7 @@ int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, 
 #include "control_data.h"
 #include <string.h>
 
-extern int illegal_demo, view_reset;
+extern int view_reset;
 extern Point3D eventPosition;
 #include "savegame.h"
 extern Thumbnail save_preview;
@@ -122,7 +119,6 @@ void clear_key_bits(void);
 
 #include "control.h"
 
-extern float clip_timer;
 extern char diagnostic_buffer[];
 void DAMP_ApplyGravity(void);
 void DAMP_HandleSniperLockManual(void);
@@ -137,8 +133,8 @@ float DISTANCE(Point3D *a, Point3D *b);
 #define FAST_DRAG (2.0*SLOW_DRAG)
 #define SCOPE_FACTOR 0.41666666666666663  /* reciprocal of the 2.4 default VIEW.width */
 
-extern int keys[], view_codes, detail_codes, cheat_mode, allow_flight;
-extern int sky_mode, forcepcorrect, debug_display;
+extern int keys[], allow_flight;
+extern int debug_display;
 void MemBlockStats(void);
 
 void activate_wmib(void);

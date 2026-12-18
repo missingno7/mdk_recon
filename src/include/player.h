@@ -18,7 +18,7 @@ typedef struct {
     char bullets_loaded, bullets_selected;
     unsigned char nbullets_loaded;
     float load_time;
-    int bullets[6], deaths, air_strike, savedflags;
+    int bullets[6], deaths, air_strike, savedflags;  /* bullets[0] counts super chaingun ticks. */
 } Player;
 
 /* PS1 cameracam maps the first 200 bytes. PC saves also carry the scale vector. */
@@ -34,6 +34,5 @@ typedef struct { CameraView state; float scale[3]; } Camera;
 #pragma pack()
 extern Player player;
 extern Camera camera;
-extern float town_ticks, town_duration, last_time_left;
 
 #endif

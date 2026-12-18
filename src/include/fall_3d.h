@@ -4,9 +4,7 @@
 #include "traverse.h"
 #include "3d_snd2.h"
 
-#pragma pack(1)
-typedef struct { byte r, g, b, flags; } Colour;
-#pragma pack()
+#include "glass.h"
 
 /* PS1 fall3d, with PC floating point fields confirmed by the x87 accesses. */
 #pragma pack(1)

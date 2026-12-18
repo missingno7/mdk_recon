@@ -9,7 +9,7 @@
 
 
 
-extern int suppress_abort;
+
 
 
 
@@ -34,11 +34,11 @@ static void options_item(int item, char *key)
 
 void abortconfirm_init(void)
 {
-    if (suppress_abort && !game_state)
+    if (GAME_STATE.suppress_abort && !GAME_STATE.game_state)
         return;
 
     selection = 0;
-    menu_mode = 9;
+    GAME_STATE.menu_mode = 9;
     SOUND_Pause();
     mouse_key_read();
     clearVideo();
@@ -62,13 +62,13 @@ extern void finish_finit(void);
 
 static void abortconfirm_no(void)
 {
-    menu_mode = 0;
+    GAME_STATE.menu_mode = 0;
     SOUND_Resume();
     abortconfirm_resetpalette(1);
-    if (game_state == 0) {
+    if (GAME_STATE.game_state == 0) {
         options_finit();
         options_init(0);
-    } else if (game_state == 3) {
+    } else if (GAME_STATE.game_state == 3) {
         traversal_resume();
     }
 }
@@ -77,19 +77,19 @@ static void abortconfirm_yes(void)
 {
     SOUND_Silence();
     abortconfirm_resetpalette(0);
-    menu_mode = 0;
-    if (!game_state) {
+    GAME_STATE.menu_mode = 0;
+    if (!GAME_STATE.game_state) {
         options_finit();
-        quit_game = 1;
+        GAME_STATE.quit_game = 1;
     } else {
         start_frame();
         end_frame();
-        if (game_state == 1) intro_finit();
-        if (game_state == 2) FALL3D_UnInit();
-        if (game_state == 3) traversal_finit();
-        if (game_state == 5) STREAM_finit();
-        if (game_state == 6) stats_finit();
-        if (game_state == 8) finish_finit();
+        if (GAME_STATE.game_state == 1) intro_finit();
+        if (GAME_STATE.game_state == 2) FALL3D_UnInit();
+        if (GAME_STATE.game_state == 3) traversal_finit();
+        if (GAME_STATE.game_state == 5) STREAM_finit();
+        if (GAME_STATE.game_state == 6) stats_finit();
+        if (GAME_STATE.game_state == 8) finish_finit();
         options_init(0);
         start_frame();
     }
@@ -97,7 +97,7 @@ static void abortconfirm_yes(void)
 
 extern void set_stereo_eye(int);
 
-extern int keys[], stereo;
+extern int keys[];
 enum { KEY_BACK = 8, KEY_NO = 17, KEY_YES = 23 };
 
 void abortconfirm_action(void)

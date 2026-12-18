@@ -10,14 +10,12 @@
 #include "control.h"
 
 #include "world.h"
-extern int *g_dti;
-extern int ledge_state;
 
-extern int level_select, cheat_mode;
-extern int pickup_codes, view_codes, detail_codes, extra_codes;
+extern int ledge_state;
+extern int *g_dti;
 extern int cheat_mask, code_pending;
-extern int no_die, detail_toggle, eventState, view_reset;
-extern int option_a, option_b, option_c;
+extern int detail_toggle, eventState, view_reset;
+extern int option_a;
 extern int hole_width, hole_height, hole_pixels;
 extern unsigned char *hole_bitmap;
 
@@ -64,34 +62,34 @@ void check_passwords(void)
     if (!keys) return;
     password_shift(32, keys - 32, code);
     if (CODE("bemsdyoujuzxj")) {
-        view_codes = !view_codes;
+        GAME_STATE.view_codes = !GAME_STATE.view_codes;
         code_pending = 0;
         clear_history();
     } else if (CODE("hccefqhprjb")) {
-        detail_codes = !detail_codes;
+        GAME_STATE.detail_codes = !GAME_STATE.detail_codes;
         code_pending = 0;
         clear_history();
     } else if (CODE("nqyexzxffdv")) {
-        extra_codes = !extra_codes;
+        GAME_STATE.extra_codes = !GAME_STATE.extra_codes;
         code_pending = 0;
         clear_history();
     } else if (CODE("ityflvbg")) {
-        cheat_mode = !cheat_mode;
+        GAME_STATE.cheat_mode = !GAME_STATE.cheat_mode;
         code_pending = 0;
-        cheat_mask = cheat_mode ? -1 : 0;
+        cheat_mask = GAME_STATE.cheat_mode ? -1 : 0;
         clear_history();
     } else if (CODE("punvcsdhhxjerwh")) {
-        level_select = !level_select;
+        GAME_STATE.level_select = !GAME_STATE.level_select;
         code_pending = 0;
         clear_history();
     } else if (CODE("wrxzalaexnurxw")) {
-        pickup_codes = !pickup_codes;
+        GAME_STATE.pickup_codes = !GAME_STATE.pickup_codes;
         code_pending = 0;
         clear_history();
     }
 
     /* The digit shortcut reads the original keys. All CODE tests use the encoded copy. */
-    if (level_select && keys[-2] == 't' && isdigit(keys[-1])) {
+    if (GAME_STATE.level_select && keys[-2] == 't' && isdigit(keys[-1])) {
         int n = keys[-1] - '0';
         clear_history();
         teleport_to_marker(n);
@@ -139,25 +137,25 @@ void check_passwords(void)
         }
         clear_history();
     } else if (CODE("ocomhfmyeuv")) {
-        if (level_index == 2 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 2 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("vgvhpsmatfrbg")) {
-        if (level_index == 3 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 3 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("iucozglemtjzfcv")) {
-        if (level_index == 5 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 5 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("jxqhouymmwevdv")) {
-        if (level_index == 1 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 1 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("pjavrxakrysv")) {
-        if (level_index == 0 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 0 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("bsaooqwelxw")) {
-        if (level_index == 4 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 4 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("cosw")) {
-        quit_game = 1;
+        GAME_STATE.quit_game = 1;
         clear_history();
     } else if (CODE("izvo")) {
         player.health = 0;
@@ -165,7 +163,7 @@ void check_passwords(void)
     }
 
     /* Short pickup codes are independent of the single-use flags above. */
-    if (pickup_codes) {
+    if (GAME_STATE.pickup_codes) {
         if (CODE("uep")) {
             GiveDampPickup(1);
             clear_history();
@@ -213,22 +211,22 @@ void check_passwords(void)
             damp_loc.enemies = 0;
             ENDLEV_Init(&damp_loc.pos);
         } else if (CODE("cqjgjakkkmiwh")) {
-            effects_detail = !effects_detail;
+            GAME_STATE.effects_detail = !GAME_STATE.effects_detail;
             clear_history();
-            binfile_get_bmsz(effects_detail ? "BHOLE" : "BHOLE2", &hole_width,
+            binfile_get_bmsz(GAME_STATE.effects_detail ? "BHOLE" : "BHOLE2", &hole_width,
                         &hole_height, &hole_pixels, &hole_bitmap);
         } else if (CODE("mtyunicabxwnjcog")) {
-            no_die = !no_die;
-            if (no_die) GenerateMessage("NODIE", 3, 2.0);
+            GAME_STATE.no_die = !GAME_STATE.no_die;
+            if (GAME_STATE.no_die) GenerateMessage("NODIE", 3, 2.0);
             clear_history();
         }
     }
 
-    if (detail_codes && CODE("lchsyamqxrzxj")) {
+    if (GAME_STATE.detail_codes && CODE("lchsyamqxrzxj")) {
         detail_toggle = !detail_toggle;
         clear_history();
     }
-    if (view_codes && CODE("ddfksxkjtzoz")) {
+    if (GAME_STATE.view_codes && CODE("ddfksxkjtzoz")) {
         eventState = !eventState;
         if (eventState) {
             damp_loc.view_active = 1;
@@ -238,15 +236,15 @@ void check_passwords(void)
             damp_loc.view_active = 0;
         }
     }
-    if (cheat_mode) {
+    if (GAME_STATE.cheat_mode) {
         if (CODE("vasqyyz")) {
             option_a = !option_a;
             clear_history();
         } else if (CODE("gvrmyjryyg")) {
-            option_b = !option_b;
+            GAME_STATE.interobject_polysort = !GAME_STATE.interobject_polysort;
             clear_history();
         } else if (CODE("pzaeyjryyg")) {
-            option_c = !option_c;
+            GAME_STATE.bsp_split_aliens = !GAME_STATE.bsp_split_aliens;
             clear_history();
         }
     }

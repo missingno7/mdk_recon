@@ -10,7 +10,7 @@ char *lookup_string(char *);
 /* 00427a60 */
 void open_keyboard(void)
 {
-    menu_mode = 5;
+    GAME_STATE.menu_mode = 5;
     capturing = 0;
     key_row = 20;
 }
@@ -18,7 +18,7 @@ void open_keyboard(void)
 /* 00427a88 */
 void close_keyboard(void)
 {
-    menu_mode = 11;
+    GAME_STATE.menu_mode = 11;
 }
 
 /* 00427a98. The three keyboard layout names are inferred. */
@@ -80,7 +80,7 @@ void optkey_action(void)
             else if (key_row == 18) binding = &BINDING(itemuse);
             else binding = 0;
             if (binding && key != *binding) {
-                int *changed = &config_changed;
+                int *changed = &config.modified;
                 *changed = 1;
                 *binding = key;
             }
@@ -107,16 +107,16 @@ void optkey_action(void)
             }
         }
         if (escape_key) {
-            menu_mode = 11;
+            GAME_STATE.menu_mode = 11;
             return;
         }
         if (options_click()) {
             if (key_row < 19) capturing = 1;
             else if (key_row == 19) {
                 default_keys();
-                config_changed = 1;
+                config.modified = 1;
             } else {
-                menu_mode = 11;
+                GAME_STATE.menu_mode = 11;
                 return;
             }
         }

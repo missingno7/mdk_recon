@@ -3,8 +3,8 @@
 
 #include "config.h"
 
-extern signed char game_state, menu_mode;
-extern int quit_game, sound_only, escape_key;
+#include "state.h"
+extern int escape_key;
 int options_up(void);
 int options_down(void);
 int options_left(void);

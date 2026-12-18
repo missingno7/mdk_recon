@@ -27,8 +27,6 @@ typedef struct {
 } sorttri;
 #pragma pack()
 
-extern int drawscreen, quit_game;
-
 void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
 void draw_effect(Point3D2D *, Point3D2D *, int, int);
@@ -37,8 +35,6 @@ Point3D2D *vstackbaseptr[VERTEX_STACK_DEPTH];
 int vstacknverts[VERTEX_STACK_DEPTH];
 Point3D2D tfverts[MAX_VERTICES];
 int nsorts;
-static sorttri sort_records[MAX_POLYGONS];
-static sorttri *polysort_list[MAX_POLYGONS];
 
 int ntfverts = 0;
 int vstatestackindex = 0;
@@ -46,6 +42,9 @@ Point3D2D *tf_base = tfverts;
 static unsigned sort_type = DEPTH_SUM;
 
 #include "camera.h"
+
+static sorttri sort_records[MAX_POLYGONS];
+static sorttri *polysort_list[MAX_POLYGONS];
 
 void DRAW_SetSortType(int type)
 {
@@ -81,10 +80,10 @@ Point3D2D *DRAW_GetVertexSpace(int count)
         char message[256];
         sprintf(message, "Too many vertices requested: %d req, %d in use", count, ntfverts);
         debug_error(message);
-        if (!drawscreen)
+        if (!GAME_STATE.drawscreen)
             debug_error("Guess what?");
         base = NULL;
-        quit_game = 1;
+        GAME_STATE.quit_game = 1;
     } else {
         base = tf_base;
         tf_base += count;

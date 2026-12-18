@@ -75,7 +75,7 @@ void end_frame(void)
     video_top = 60;
     if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
         primary_surface->lpVtbl->Restore(primary_surface);
-    if (double_buffered)
+    if (GAME_STATE.double_buffer)
         primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
 }
 

@@ -19,6 +19,10 @@ int stream_frame = 0;
 Point3D stream_camera_up = { 0, 0, -1 };
 BLIT stream_planet_blit = { 0, 0, 0, 0, 64, 64, NULL, blit_skull_row, NULL };
 StreamSurface *stream_background_surface = NULL;
+extern signed char game_state;
+extern int skill;
+extern int stereo_enabled, drawscreen;
+typedef char StreamColourSize[sizeof(StreamColour) == 4 ? 1 : -1];
 
 /* 00433b50 */
 /* UNRESOLVED: shape */ void STREAM_init(void)
@@ -41,7 +45,7 @@ StreamSurface *stream_background_surface = NULL;
     for (i = 0; i < 399; i++)
         aliens[i].next = &aliens[i + 1];
     free_alien = aliens;
-    if (level_index >= 4)
+    if (GAME_STATE.level_index >= 4)
         stream.laststream = 1;
     else
         stream.laststream = 0;
@@ -105,19 +109,19 @@ StreamSurface *stream_background_surface = NULL;
 
     switch (skill) {
     case 0:
-        stream.maxdangles = level_index + 6.0;
-        stream.maxradius = 17.0 - (level_index >> 1);
-        stream.minradius = 10.0 - (level_index >> 1);
+        stream.maxdangles = GAME_STATE.level_index + 6.0;
+        stream.maxradius = 17.0 - (GAME_STATE.level_index >> 1);
+        stream.minradius = 10.0 - (GAME_STATE.level_index >> 1);
         break;
     case 1:
-        stream.maxdangles = level_index + 8.0;
-        stream.maxradius = 17.0 - level_index;
-        stream.minradius = 10.0 - (level_index >> 1);
+        stream.maxdangles = GAME_STATE.level_index + 8.0;
+        stream.maxradius = 17.0 - GAME_STATE.level_index;
+        stream.minradius = 10.0 - (GAME_STATE.level_index >> 1);
         break;
     case 2:
-        stream.maxdangles = level_index + 10.0;
-        stream.maxradius = 13.0 - (level_index >> 1);
-        stream.minradius = 10.0 - (level_index >> 1);
+        stream.maxdangles = GAME_STATE.level_index + 10.0;
+        stream.maxradius = 13.0 - (GAME_STATE.level_index >> 1);
+        stream.minradius = 10.0 - (GAME_STATE.level_index >> 1);
         break;
     }
     stream.currentviewdepth = stream.currentcreatedepth = 0;
@@ -157,12 +161,12 @@ StreamSurface *stream_background_surface = NULL;
             STORE_STREAM_CHANNEL(0);
             STORE_STREAM_CHANNEL(1);
             STORE_STREAM_CHANNEL(2);
-            glass_rgba_or_stream_alpha[i].rgba[3] = 90;
-            glass_rgba_or_stream_alpha[i + 64].rgba[3] = 85;
-            glass_rgba_or_stream_alpha[i + 128].rgba[3] = 80;
-            glass_rgba_or_stream_alpha[i + 192].rgba[3] = 60;
-            glass_rgba_or_stream_alpha[i + 256].rgba[3] = 40;
-            glass_rgba_or_stream_alpha[i + 320].rgba[3] = 15;
+            glass_rgba_or_stream_alpha.stream[i].rgba[3] = 90;
+            glass_rgba_or_stream_alpha.stream[i + 64].rgba[3] = 85;
+            glass_rgba_or_stream_alpha.stream[i + 128].rgba[3] = 80;
+            glass_rgba_or_stream_alpha.stream[i + 192].rgba[3] = 60;
+            glass_rgba_or_stream_alpha.stream[i + 256].rgba[3] = 40;
+            glass_rgba_or_stream_alpha.stream[i + 320].rgba[3] = 15;
             MAKE_STREAM_LUT(0, 90);
             MAKE_STREAM_LUT(1, 85);
             MAKE_STREAM_LUT(2, 80);
@@ -248,7 +252,7 @@ alien_data *STREAM_GetAlien(float depth, int layer)
 
     if (!free_alien) {
         debug_error("No Aliens available in stream!");
-        quit_game = 1;
+        GAME_STATE.quit_game = 1;
         return NULL;
     }
 
@@ -752,12 +756,12 @@ void STREAM_HandlePlayer(void)
         MOVE_TOWARD(stream.kurt->origin.z, 0.0, 6.25 * g_timing.g_frame_dt);
     }
 
-    if (steer && stream_x_accel < 0) {
-        stream.kurt->vpn += stream_x_accel * g_timing.g_frame_dt;
+    if (steer && control.stream_x_accel < 0) {
+        stream.kurt->vpn += control.stream_x_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpn < 45.0)
             stream.kurt->vpn = 45.0f;
-    } else if (steer && stream_x_accel > 0) {
-        stream.kurt->vpn += stream_x_accel * g_timing.g_frame_dt;
+    } else if (steer && control.stream_x_accel > 0) {
+        stream.kurt->vpn += control.stream_x_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpn > 135.0)
             stream.kurt->vpn = 135.0f;
     } else {
@@ -771,12 +775,12 @@ void STREAM_HandlePlayer(void)
                 stream.kurt->vpn = 90.0;
         }
     }
-    if (steer && stream_y_accel < 0) {
-        stream.kurt->vpnz += stream_y_accel * g_timing.g_frame_dt;
+    if (steer && control.stream_y_accel < 0) {
+        stream.kurt->vpnz += control.stream_y_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpnz < -45.0)
             stream.kurt->vpnz = -45.0f;
-    } else if (steer && stream_y_accel > 0) {
-        stream.kurt->vpnz += stream_y_accel * g_timing.g_frame_dt;
+    } else if (steer && control.stream_y_accel > 0) {
+        stream.kurt->vpnz += control.stream_y_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpnz > 45.0)
             stream.kurt->vpnz = 45.0f;
     } else {
@@ -822,7 +826,7 @@ void STREAM_HandlePlayer(void)
             SOUND_SpotEffectOne(stream.hitside, 0);
             SOUND_SpotEffectOne(stream.hurt[rndint(7)], 1);
             if (player.health > 0) {
-                switch (skill) {
+                switch (config.skill) {
                 case 0:
                     player.health -= 2;
                     break;
@@ -1396,9 +1400,9 @@ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     /* Both submission paths still need the original colour code for A. */
     colour_b = -1029 - colour_b;
     colour_c = -1029 - colour_c;
-    initial[0] = glass_rgba_or_stream_alpha[-1029 - colour_a];
-    initial[1] = glass_rgba_or_stream_alpha[colour_b];
-    initial[2] = glass_rgba_or_stream_alpha[colour_c];
+    initial[0] = glass_rgba_or_stream_alpha.stream[-1029 - colour_a];
+    initial[1] = glass_rgba_or_stream_alpha.stream[colour_b];
+    initial[2] = glass_rgba_or_stream_alpha.stream[colour_c];
 
     if (!GAME_STATE.drawscreen)
         return;

@@ -12,8 +12,8 @@ static int test_done;
 #include "win_types.h"
 static matdef test_texture;
 extern DrawCaps dd_hardware_caps;
-
-
+extern signed char game_state, menu_mode;
+extern int timer_mode;
 static unsigned char *test_pixels;
 static float time_total, elapsed;
 extern int pointer_x, pointer_y;
@@ -184,7 +184,7 @@ void gf_text(int clr, int x, int y, char *text);
 void optperf_diagnostics(void);
 void draw_diagnostic_lines(char *, int *, int *);
 
-extern int cpu_type;
+
 extern char game_version[];
 int __stdcall primary_adapter(DrawGUID *, char *, char *, void *);
 
@@ -341,8 +341,8 @@ void optperf_diagnostics(void)
     sprintf(text, "%s v%s", label, game_version);
     gf_text_smallleft(0, 256, 64, text);
     gf_text_smallleft(0, 80, 87, gf_text_find("DG_PROC"));
-    family = cpu_type & 15;
-    switch (cpu_type >> 16) {
+    family = GAME_STATE.cpu_type & 15;
+    switch (GAME_STATE.cpu_type >> 16) {
     case 0:
         if (family == 5) label = gf_text_find("DG_PIP");
         else if (family >= 6) label = gf_text_find("DG_PIPP");
@@ -359,7 +359,7 @@ void optperf_diagnostics(void)
         else label = gf_text_find("DG_P486");
         break;
     default:
-        family = cpu_type & 15;
+        family = GAME_STATE.cpu_type & 15;
         if (family == 5) label = gf_text_find("DG_P5");
         else if (family >= 6) label = gf_text_find("DG_P6");
         else label = gf_text_find("DG_P486");
@@ -367,7 +367,7 @@ void optperf_diagnostics(void)
     }
     gf_text_smallleft(0, 256, 87, label);
     gf_text_smallleft(0, 100, 105, gf_text_find("DG_MMX"));
-    gf_text_smallleft(0, 256, 105, gf_text_find(cpu_type & 256 ? "DG_MMXY" : "DG_MMXN"));
+    gf_text_smallleft(0, 256, 105, gf_text_find(GAME_STATE.cpu_type & 256 ? "DG_MMXY" : "DG_MMXN"));
     gf_text_smallleft(0, 80, 128, gf_text_find("DG_VID"));
     DirectDrawEnumerateA_thunk(primary_adapter, adapter);
     gf_text_smallleft(0, 256, 128, adapter[0]);

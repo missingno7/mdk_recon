@@ -1,4 +1,5 @@
 /* Inferred path main/strikean.c from the TU map. No retail source path in this range. */
+#include "level_data.h"
 #include "motion.h"
 #include "player.h"
 #include "menu.h"
@@ -14,8 +15,7 @@
 #include "state.h"
 #include "keys.h"
 
-extern void *strikeAnim;
-extern byte *scope_main;
+extern struct AlienAnim *strikeAnim;
 #include "win_api.h"
 extern POINT sky_viewport;
 void strike_fade_out(int, byte *);
@@ -148,7 +148,7 @@ void airstrike_anim(int opt)
     xform_set_scr(1);
     if (!opt) {
         write_palette(0,256,menu_palette);
-        present_indexed_frame(scope_main);
+        present_indexed_frame(arena_list.scope_main);
         damp_loc.snipergo = 2;
     }
     SOUND_Resume();

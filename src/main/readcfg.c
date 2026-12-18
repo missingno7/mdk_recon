@@ -8,33 +8,6 @@
 
 #pragma pack(1)
 typedef struct {
-    int left, right, up, down, jump, side, fire, sniper, turbo, sturbo;
-    int lookup, lookdown, zoomin, zoomout;
-    int item[10];
-    int itemnext, itemprev, itemuse, sidel, sider;
-} KeyMapping;
-
-typedef struct {
-    char cddata[128], hddata[128];
-    int hduse, soundidx, soundid, soundirq, sounddma, soundport;
-    int soundfx, soundmusic, joyon;
-    int joyminx, joycenx, joymaxx, joyminy, joyceny, joymaxy;
-    int joyminz, joycenz, joymaxz, joytype;
-    char joywaxesmap[7], joydaxesmap[7], joywbuttmap[5], joydbuttmap[5];
-    int joywbuttons[12], joydbuttons[12];
-    char mousewbuttmap[5], mousedbuttmap[5];
-    int mousewbuttons[4], mousedbuttons[4];
-    char mousewaxesmap[4], mousedaxesmap[4];
-    float mousewxscale, mousewyscale, mousewzscale;
-    float mousedxscale, mousedyscale, mousedzscale;
-    KeyMapping key;
-    int mouseon;
-    float mouseyreversed;
-    int skill, brightness, forcepcorrect, modified;
-    int d3doptions, s3don, s3ddoppler, s3dfalloff;
-} ConfigStruct;
-
-typedef struct {
     char *name;
     unsigned char type;
     void *value;
@@ -43,8 +16,6 @@ typedef struct {
 
 enum { DECIMAL, REAL, BOOLEAN, STRING, HEX };
 
-/* The PC label for the whole configuration names its first member. */
-#define config (*(ConfigStruct *)(void *)cddata)
 extern int renderer_options, max_texture_size;
 
 char *config_path;
@@ -113,14 +84,14 @@ ConfigKey configuration_keys[] = {
     KEY("MouseDButtMapB", DECIMAL, mousedbuttons[1]),
     KEY("MouseDButtMapC", DECIMAL, mousedbuttons[2]),
     KEY("MouseDButtMapD", DECIMAL, mousedbuttons[3]),
-    KEY("MouseWXScale", REAL, mousewxscale),
-    KEY("MouseWYScale", REAL, mousewyscale),
-    KEY("MouseWZScale", REAL, mousewzscale),
+    KEY("MouseWXScale", REAL, mousewxscale[0]),
+    KEY("MouseWYScale", REAL, mousewxscale[1]),
+    KEY("MouseWZScale", REAL, mousewxscale[2]),
     KEY("MouseDXScale", REAL, mousedxscale),
     KEY("MouseDYScale", REAL, mousedyscale),
     KEY("MouseDZScale", REAL, mousedzscale),
     KEY("MouseOn", BOOLEAN, mouseon),
-    KEY("MouseYReversed", REAL, mouseyreversed),
+    KEY("MouseYReversed", REAL, reverse_scale),
     KEY("KeyLeft", DECIMAL, key.left),
     KEY("KeyRight", DECIMAL, key.right),
     KEY("KeyUp", DECIMAL, key.up),
@@ -153,12 +124,12 @@ ConfigStruct defaults = {
     "", "", 2, -1, -1, -1, -1, -1, 70, 100, 0,
     0, 400, 800, 0, 400, 800, 0, 400, 800, 0,
     "AB", "AB", "KABJ", "KABJ",
-    {0x104, 1, 2, 0x200}, {0x104, 1, 2, 0x200},
+    {{{0x104, 1, 2, 0x200}, {0x104, 1, 2, 0x200}}},
     "ACB", "ACB", {1, 4, 2, 0}, {1, 4, 2, 0}, "ABG", "ABG",
-    16, 16, 50, 16, 16, 50,
+    {16, 16, 50}, 16, 16, 50,
     {105, 106, 103, 108, 56, 45, 29, 57, 42, 58, 30, 44, 30, 44,
      {2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 27, 26, 28, 51, 52},
-    1, 0, 1, 0, 0, 0, 0, 0, 0, 0
+    1, {0}, 1, 0, 0, 0, 0, 0, 0, 0
 };
 
 #define KEY_COUNT ((int)(sizeof(configuration_keys) / sizeof(ConfigKey)))

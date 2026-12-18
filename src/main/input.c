@@ -30,7 +30,7 @@ void joy_set_axlist(void)
     joystick_caps(&buttons, &axes);
     if (axes > 6)
         axes = 6;
-    map = joywaxesmap;
+    map = config.joywaxesmap;
     live_joystick.mask = 0;
     for (i = 0; i < axes && *map; ++i, ++map) {
         if (isalpha(*map))
@@ -69,8 +69,8 @@ void mouse_key_read(void)
     if (mouse.rz)
         mouse.z += mouse.rz;
     /* The PC build tests joyon twice. The inner clear is unreachable. */
-    if (joyon) {
-        if (!joyon) {
+    if (config.joyon) {
+        if (!config.joyon) {
             memset(live_joystick.axis, 0, sizeof(live_joystick.axis));
             live_joystick.buttons = 0;
         } else

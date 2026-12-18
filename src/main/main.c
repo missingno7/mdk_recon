@@ -1,4 +1,5 @@
 /* Inferred path: main/main.c. */
+#include "level_data.h"
 #include "mdk.h"
 #include "menu.h"
 #include "video.h"
@@ -33,7 +34,7 @@ extern int cheat_mask, code_pending, force_hel;
 #include "joystick.h"
 #include "inasm_pc.h"
 
-extern byte *scope_main;
+
 
 Thumbnail save_preview;
 char diagnostic_buffer[256];
@@ -134,7 +135,7 @@ void event_loop(void)
             else if (keys.brightness_key) {
                 cycle_brightness();
                 if (state.game_state == ModeTraversal && damp_loc.sniper_mode && damp_loc.snipergo > 1)
-                    present_indexed_frame(scope_main);
+                    present_indexed_frame(arena_list.scope_main);
             } else if (keys.options_key)
                 optmenu_init();
         }

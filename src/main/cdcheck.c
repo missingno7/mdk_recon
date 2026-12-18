@@ -72,8 +72,8 @@ int cd_dialog(void)
     for (;;) {
         pumpEvents();
         mouse_key_read();
-        blink_counter += g_timing.g_frame_ticks;
-        frame_count++;
+        GAME_STATE.blink_counter += g_timing.g_frame_ticks;
+        GAME_STATE.frame_count++;
         frame_hook();
         if (options_up() || options_down())
             quit = !quit;

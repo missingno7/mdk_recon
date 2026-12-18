@@ -1,4 +1,5 @@
 /* Inferred path main/debug.c from the TU map. No retail source path in this range. */
+#include "state.h"
 #include "archive.h"
 
 #include "config.h"
@@ -11,7 +12,7 @@ void debug_error(const char *message)
 {
     FILE *log;
 
-    if (!debug_enabled)
+    if (!GAME_STATE.debug_enabled)
         return;
     log = fopen("debug.err", "at");
     if (!log)

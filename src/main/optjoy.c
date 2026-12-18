@@ -72,13 +72,13 @@ static int joy_column, joy_axes;
 /* 00428454 */
 void open_joystick(void)
 {
-    menu_mode = 3;
+    GAME_STATE.menu_mode = 3;
     joy_row = 0;
     joy_column = 0;
     joy_sample = live_joystick;
     joy_limit = 6;
-    saved_joyon = joyon;
-    joyon = 0;
+    saved_joyon = config.joyon;
+    config.joyon = 0;
     joystick_caps(&joy_buttons, &joy_axes);
     if (joy_axes > 6) joy_axes = 6;
     joy_sample.mask = (1 << joy_axes) - 1;
@@ -87,18 +87,18 @@ void open_joystick(void)
 /* 004284e0 */
 void close_joystick(int cancel)
 {
-    joyon = saved_joyon;
+    config.joyon = saved_joyon;
     update_joystick();
-    menu_mode = 11;
+    GAME_STATE.menu_mode = 11;
 }
 
 /* 00428500 */
 void cycle_joy_axis(int row, int direction)
 {
     int axis = row - 4;
-    char *p = joywaxesmap;
-    while (axis >= strlen(joywaxesmap))
-        strcat(joywaxesmap, "0");
+    char *p = config.joywaxesmap;
+    while (axis >= strlen(config.joywaxesmap))
+        strcat(config.joywaxesmap, "0");
     p += axis;
     if (direction == -1) {
         if (*p == '0') *p = 'F';
@@ -113,17 +113,17 @@ void cycle_joy_axis(int row, int direction)
             if (*p < 'A' || *p > 'F') *p = '0';
         }
     }
-    config_changed = 1;
+    config.modified = 1;
 }
 
 /* 004285d4 */
 void toggle_joy_button(int action, int button)
 {
-    int *p = &joywbuttmapa[button];
+    int *p = &config.joybuttons[button];
     if (!(*p & (1 << action)))
         *p &= ~exclusive_buttons[action];
     *p ^= 1 << action;
-    config_changed = 1;
+    config.modified = 1;
 }
 
 #include <stdio.h>
@@ -168,11 +168,11 @@ void joy_menu(void)
             switch (joy_row) {
             case 1:
                 saved_joyon = !saved_joyon;
-                config_changed = 1;
+                config.modified = 1;
                 break;
             case 2:
-                if (--joytype < 0) joytype = 1;
-                config_changed = 1;
+                if (--config.joytype < 0) config.joytype = 1;
+                config.modified = 1;
                 break;
             }
             if (joy_row >= 4 && joy_row < joy_axes + 4)
@@ -185,11 +185,11 @@ void joy_menu(void)
             switch (joy_row) {
             case 1:
                 saved_joyon = !saved_joyon;
-                config_changed = 1;
+                config.modified = 1;
                 break;
             case 2:
-                if (++joytype > 1) joytype = 0;
-                config_changed = 1;
+                if (++config.joytype > 1) config.joytype = 0;
+                config.modified = 1;
                 break;
             }
             if (joy_row >= 4 && joy_row < joy_axes + 4)
@@ -204,11 +204,11 @@ void joy_menu(void)
                 break;
             case 1:
                 saved_joyon = !saved_joyon;
-                config_changed = 1;
+                config.modified = 1;
                 break;
             case 2:
-                if (++joytype > 1) joytype = 0;
-                config_changed = 1;
+                if (++config.joytype > 1) config.joytype = 0;
+                config.modified = 1;
                 break;
             case 3:
                 close_joystick(0);
@@ -225,12 +225,12 @@ void joy_menu(void)
     if (joy_limit == 6) {
         joy_label(0, "JOY_TEST");
         joy_label(1, saved_joyon ? "JOY_DIS" : "JOY_ENA");
-        joy_label(2, !joytype ? "JOY_GPAD" : "JOY_PROP");
+        joy_label(2, !config.joytype ? "JOY_GPAD" : "JOY_PROP");
         joy_label(3, "JOY_QUIT");
     }
     joy_button_row(-1, "JOY_B", joy_sample.buttons, joy_buttons, -1);
     for (i = 0; i < 16; ++i) {
-        int *binding = joywbuttmapa;
+        int *binding = config.joybuttons;
         buttons = 0;
         for (j = 0; j < joy_buttons; ++j)
             if (binding[j] & (1 << i)) buttons |= 1 << j;
@@ -240,7 +240,7 @@ void joy_menu(void)
         else
             joy_button_row(i, action, buttons, joy_buttons, -1);
     }
-    map = joywaxesmap;
+    map = config.joywaxesmap;
     for (i = 0; i < joy_axes; ++i) {
         ch = *map;
         if (ch) ++map;

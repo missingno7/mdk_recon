@@ -119,7 +119,7 @@ void sample_joystick(int mask, float *axes, int *buttons)
         joy_valid = 0;
         if (joy_failures > 20) {
             joy_failures = 0;
-            joyon = 0;
+            config.joyon = 0;
         }
         return;
     }

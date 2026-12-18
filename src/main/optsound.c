@@ -1,5 +1,7 @@
 /* Inferred path: main/optsound.c. */
 /* Options sound test and volume controls. */
+#include "config.h"
+#include "state.h"
 #include "optsound.h"
 #include "mouse.h"
 
@@ -18,7 +20,7 @@ void stop_sound_song(void)
 
 void optsound_init(void)
 {
-    menu_mode = 2;
+    GAME_STATE.menu_mode = 2;
     options_stop_sound();
     sound_load_base0_cd("MISC\\MDKSOUND.SNI");
     sound_song = SOUND_Lookup("OPTSONG");
@@ -29,10 +31,10 @@ void optsound_init(void)
 
 void optsound_finit(void)
 {
-    menu_mode = 11;
+    GAME_STATE.menu_mode = 11;
     SOUND_StopOne(sound_song);
     sound_unload_free_base0();
-    if (!game_state)
+    if (!GAME_STATE.game_state)
         options_start_sound();
 }
 
@@ -63,8 +65,8 @@ void sound_item(int row, char *key, char *fallback)
 void optsound_action(void)
 {
     int row;
-    if (sound_only)
-        sound_only = 0;
+    if (GAME_STATE.sound_only)
+        GAME_STATE.sound_only = 0;
     if (options_up()) {
         SOUND_SpotEffectOne(sound_button, 1);
         if (--sound_selection < 0)
@@ -89,28 +91,28 @@ void optsound_action(void)
     if (options_left()) {
         SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0) {
-            soundfx -= 10;
-            if (soundfx < 0) soundfx = 0;
-            config_changed = 1;
+            config.soundfx -= 10;
+            if (config.soundfx < 0) config.soundfx = 0;
+            config.modified = 1;
             SOUND_NewVolume();
         } else if (sound_selection == 1) {
-            soundmusic -= 10;
-            if (soundmusic < 0) soundmusic = 0;
-            config_changed = 1;
+            config.soundmusic -= 10;
+            if (config.soundmusic < 0) config.soundmusic = 0;
+            config.modified = 1;
             SOUND_NewVolume();
         }
     }
     if (options_right()) {
         SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0) {
-            soundfx += 10;
-            if (soundfx > 100) soundfx = 100;
-            config_changed = 1;
+            config.soundfx += 10;
+            if (config.soundfx > 100) config.soundfx = 100;
+            config.modified = 1;
             SOUND_NewVolume();
         } else if (sound_selection == 1) {
-            soundmusic += 10;
-            if (soundmusic > 100) soundmusic = 100;
-            config_changed = 1;
+            config.soundmusic += 10;
+            if (config.soundmusic > 100) config.soundmusic = 100;
+            config.modified = 1;
             SOUND_NewVolume();
         }
     }
@@ -127,8 +129,8 @@ void optsound_action(void)
     start_frame();
     gf_text_bigcen(0, 31, gf_text_find("SND_TITL"));
     gf_text_bigcen(0, 350, gf_text_find("SND_INFO"));
-    sound_bar(0, "SND_FX", soundfx);
-    sound_bar(1, "SND_MUSI", soundmusic);
+    sound_bar(0, "SND_FX", config.soundfx);
+    sound_bar(1, "SND_MUSI", config.soundmusic);
     sound_item(2, "SND_DONE", 0);
     draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();

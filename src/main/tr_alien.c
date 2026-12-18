@@ -11,11 +11,11 @@
 #include "xform3d.h"
 #include "world.h"
 #include "chunks.h"
+#include "mdkstate.h"
 
 extern float g_frame_dt, g_frame_dt_ticks;
 extern badguy enemies[80];
-extern int option_b, view_reset;
-
+extern int view_reset;
 extern matdef *explosion_materials[];
 extern float damp_vpn;
 
@@ -338,7 +338,7 @@ void draw_alien(BspObject *object)
         DRAW_objects_nosort(model->objlist, model->numobjs, matrix, alien->objhideflags);
         materials.active_textures = saved_mats;
         model->matlkup[0] = saved_frame;
-    } else if (!option_b) {
+    } else if (!GAME_STATE.interobject_polysort) {
         saved_mats = materials.active_textures;
         materials.active_textures = model->matlkup;
         if (object->partflags == 0)
@@ -1483,7 +1483,6 @@ char *levelSound = "NUKE";
 alien_data *alternate_target = NULL;
 extern AlienAnim *healthIdle, *healthRun, *wmibAnim, *nukeAnim, *holoAnim, *thumperAnim;
 extern ssam *healthSound;
-extern int air_strike;
 
 int find_named_enemy(char *name);
 alien_data *gen_alien(arena_struct *, float, float, float, int, int, byte *, int);
@@ -1616,7 +1615,7 @@ void trun_thrownpickup(alien_data *a)
     if (a->flags & 0x4000) {
         switch (PICKUP(a).kind) {
         case 0x80:
-            if (!air_strike) {
+            if (!player.air_strike) {
                 if (!a->path) {
                     destroy_alien_quiet(a);
                     return;
@@ -2284,7 +2283,7 @@ alien_data *GenerateBonesAirstrike(void)
     path = (PathData *)bp;
     KEY_POS(key[0]) = KEY_POS(key[1]) = approach.start;
     KEY_POS(key[2]) = a->homein;
-    if (air_strike) {
+    if (player.air_strike) {
         key[4].pos[0] = 2 * key[2].pos[0] - key[0].pos[0];
         key[4].pos[1] = 2 * key[2].pos[1] - key[0].pos[1];
         key[4].pos[2] = 2 * key[2].pos[2] - key[0].pos[2];
@@ -2315,7 +2314,7 @@ alien_data *GenerateBonesAirstrike(void)
             continue;
         break;
     }
-    if (!air_strike) {
+    if (!player.air_strike) {
         if (i > 7)
             key[2].pos[2] += (key[0].pos[2] - key[2].pos[2]) * (i - 4) * (0.14285714285714285);
         step.x = (key[2].pos[0] - key[4].pos[0]) * .1;

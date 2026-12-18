@@ -56,7 +56,7 @@ void optdispl_drawbar(void)
 void optdispl_init(void)
 {
     int i, value;
-    menu_mode = 7;
+    GAME_STATE.menu_mode = 7;
     display_row = 2;
     display_lut = MemAllocMsg(768, "dlut", SOURCE, __LINE__);
     shaded_lut = MemAllocMsg(768, "slut", SOURCE, __LINE__);
@@ -82,7 +82,7 @@ void optdispl_init(void)
 
 void optdispl_finit(void)
 {
-    menu_mode = 11;
+    GAME_STATE.menu_mode = 11;
     write_palette(0, 256, display_lut);
 
     mem_free(shaded_lut, SOURCE, __LINE__);
@@ -94,8 +94,8 @@ void cycle_brightness(void)
 {
     unsigned char palette[768];
     read_palette(palette);
-    if (++brightness >= 8)
-        brightness = 0;
+    if (++config.brightness >= 8)
+        config.brightness = 0;
     write_palette(0, 256, palette);
     refresh_colors();
     refresh_display();
@@ -121,32 +121,32 @@ void optdispl_action(void)
     }
     if (options_left()) {
         if (display_row == 0) {
-            if (--brightness < 0) brightness = 7;
-            config_changed = 1;
+            if (--config.brightness < 0) config.brightness = 7;
+            config.modified = 1;
             write_palette(0, 256, shaded_lut);
         } else if (display_row == 1) {
-            forcepcorrect = !forcepcorrect;
-            config_changed = 1;
+            config.forcepcorrect = !config.forcepcorrect;
+            config.modified = 1;
         }
     }
     if (options_right()) {
         if (display_row == 0) {
-            if (++brightness >= 8) brightness = 0;
-            config_changed = 1;
+            if (++config.brightness >= 8) config.brightness = 0;
+            config.modified = 1;
             write_palette(0, 256, shaded_lut);
         } else if (display_row == 1) {
-            forcepcorrect = !forcepcorrect;
-            config_changed = 1;
+            config.forcepcorrect = !config.forcepcorrect;
+            config.modified = 1;
         }
     }
     if (options_click()) {
         if (display_row == 0) {
-            if (++brightness >= 8) brightness = 0;
-            config_changed = 1;
+            if (++config.brightness >= 8) config.brightness = 0;
+            config.modified = 1;
             write_palette(0, 256, shaded_lut);
         } else if (display_row == 1) {
-            forcepcorrect = !forcepcorrect;
-            config_changed = 1;
+            config.forcepcorrect = !config.forcepcorrect;
+            config.modified = 1;
         } else {
             optdispl_finit();
             return;
@@ -154,9 +154,9 @@ void optdispl_action(void)
     }
     start_frame();
     format = gf_text_find("DSP_BRGT");
-    sprintf(text, format, brightness);
+    sprintf(text, format, config.brightness);
     options_text_bigcen(display_row == 0, 31, text);
-    options_text_bigcen(display_row == 1, 67, gf_text_find(forcepcorrect ? "DSP_DETH" : "DSP_DETL"));
+    options_text_bigcen(display_row == 1, 67, gf_text_find(config.forcepcorrect ? "DSP_DETH" : "DSP_DETL"));
     options_text_bigcen(display_row == 2, 103, gf_text_find("DSP_QUIT"));
     optdispl_drawbar();
     draw_pointer(mouse.pointer_x, mouse.pointer_y);

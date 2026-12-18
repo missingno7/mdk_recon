@@ -975,8 +975,7 @@ void CHUNK_DestroyDebris(chunk *me)
 }
 
 #include "bsp_object.h"
-
-extern int option_b;
+#include "state.h"
 extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 
 
@@ -1099,7 +1098,7 @@ void CHUNK_DrawDebris(struct bsp_object *obj)
     float mat[12];
     chunk *me = obj->owner.debris;
     matmult(VIEW.orth_mat[0], me->mat, mat);
-    if (option_b) {
+    if (GAME_STATE.interobject_polysort) {
         DRAW_CreatePolyList(me->data.object.objlist, me->data.object.nobjs, mat,
                             me->data.object.matlkup, 0);
     } else {

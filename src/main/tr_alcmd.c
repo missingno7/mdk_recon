@@ -313,7 +313,7 @@ void mortar_path(byte *);
 
 void tpath_play(alien_data *alien);
 
-extern int debug_enabled;
+extern int debug_enabled, cheat_mode, effects_detail, sky_mode;
 s3d *SOUND_Start3DOne(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade);
 #define READ_POINT(point) { \
     READ_SCALAR((point).x) \

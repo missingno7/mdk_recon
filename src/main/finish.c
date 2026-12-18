@@ -139,7 +139,7 @@ void __cdecl free_movie(void *ptr)
 
 void finish_init(int show_flic)
 {
-    game_state = 8;
+    GAME_STATE.game_state = 8;
     finish_pending = 1;
     skip_flic = !show_flic;
 }

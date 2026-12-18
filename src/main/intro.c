@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
-
+extern signed char game_state;
 #include "menu.h"
 #include "mdkmem.h"
 

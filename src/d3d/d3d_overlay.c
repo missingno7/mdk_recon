@@ -1,7 +1,7 @@
 /* Inferred path d3d/d3d_overlay.c from the PC function group. */
 #include "gfx_rle.h"
 
-extern byte glass_rgba_or_stream_alpha[4][4];
+#include "glass.h"
 
 void draw_box_shadow(int tint, int left, int top, int right, int bottom)
 {
@@ -9,7 +9,7 @@ void draw_box_shadow(int tint, int left, int top, int right, int bottom)
     int red, green, blue;
     int pitch, width, height, count;
     int index = tint & 3;
-    const byte *colour = glass_rgba_or_stream_alpha[index];
+    const byte *colour = glass_rgba_or_stream_alpha.glass[index];
     unsigned short pixel;
 
     lockFrame(&pixels, &pitch);

@@ -4,6 +4,7 @@
 #include "plane.h"
 #include "inasm.h"
 
+extern int stereo;
 extern int stereo_eye;
 #include "animation.h"
 extern Animation *bullet_camera_anim;
@@ -31,7 +32,7 @@ extern int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inte
 
 #include "drawtri.h"
 #include "materials.h"
-extern int option_b;
+
 extern void CalculateObjectTFBBOX(BoundBox *box, Object *obj, float *matrix);
 extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 #include "bsp_object.h"
@@ -213,8 +214,8 @@ void create_bullet(void)
     bullet_data *b;
     float c, s;
     if (player.bullets_loaded == 5) {
-        if (damp_loc.airstrike && !air_strike) {
-            if (level_index>=4) air_strike=1;
+        if (damp_loc.airstrike && !player.air_strike) {
+            if (GAME_STATE.level_index>=4) player.air_strike=1;
             --player.nbullets_loaded;
             player.load_time += 1.0;
             --player.bullets[5];
@@ -332,7 +333,7 @@ void draw_bullet(BspObject *object)
     badguy *enemy=b->enemy;
     matdef **saved;
     if (b->minsx>=600 || b->minsy>=360 || b->maxsx<0 || b->maxsy<0) return;
-    if (!option_b) {
+    if (!GAME_STATE.interobject_polysort) {
         saved=materials.active_textures;
         materials.active_textures=enemy->matlkup;
         DRAW_objects(enemy->objlist,enemy->numobjs,transform,0);

@@ -1,5 +1,6 @@
 /* Inferred path main/tr_damp.c from the PC function group. */
 
+#include "config.h"
 #include "state.h"
 #include "tr_damp.h"
 #include "palette.h"
@@ -31,6 +32,7 @@ byte *anim_slide = NULL, *anim_slip = NULL, *anim_spwep = NULL;
 byte *anim_still = NULL, *anim_surf = NULL, *anim_surfj = NULL;
 byte *anim_takeof = NULL, *anim_trn45 = NULL;
 int muzzle_frame = 0;
+extern int hotkeys_enabled, sky_mode, stereo, forcepcorrect;
 
 void sniper_forceout(void)
 {
@@ -44,7 +46,7 @@ void sniper_forceout(void)
         CONTROL_STATE.fadedout = 0;
     }
     VIEW.vpn_zang = damp_loc.player_arena->normalzang;
-    scope_view = 0;
+    GAME_STATE.scope_view = 0;
     VIEW.width = 2.4f;
     STOP_MOTION();
     SOUND_SetSphereSpace();
@@ -487,7 +489,7 @@ void draw_damp(BspObject *object)
         }
         DAMP_ANIM.last = DAMP_CAMERA.anim;
     }
-    if ((!eventState || (DAMP_VIEW.sniper_mode && DAMP_VIEW.sniper_ready < 2)) && drawscreen) {
+    if ((!eventState || (DAMP_VIEW.sniper_mode && DAMP_VIEW.sniper_ready < 2)) && GAME_STATE.drawscreen) {
         sprite_depth = object->avgz;
         draw_damp_anim(DAMP_SCREEN.x, DAMP_SCREEN.y + damp_loc.active, player_sprite, muzzle_sprite, muzzle_x, muzzle_y);
     }
@@ -767,7 +769,7 @@ void tmove_damp(void)
     }
     damp_debug_keys();
     input_read_axes();
-    if (!no_die && !player.health) {
+    if (!GAME_STATE.no_die && !player.health) {
         memset(&control, 0, sizeof(control));
         if (!damp_loc.delay)
             damp_loc.delay = 240;
@@ -807,7 +809,7 @@ void tmove_damp(void)
             return;
         }
     } else {
-        if (!no_die && !player.health)
+        if (!GAME_STATE.no_die && !player.health)
             DAMP_AXES.hurt = 5;
         react = DAMP_AXES.hurt >= 5.f && !DAMP_AIR.hang && !damp_loc.mount;
         if (react && (DAMP_AIR.zvel || !(DAMP_SCREEN.flags & 1))) {
@@ -825,11 +827,11 @@ void tmove_damp(void)
                 strike_fade_in(1, menu_palette);
                 CONTROL_STATE.fadedout = 0;
             }
-            if (!no_die && !player.health) {
+            if (!GAME_STATE.no_die && !player.health) {
                 if (demo.playing) {
                     SAVE_StopDemoPlayback();
                     clear_key_bits();
-                    illegal_demo = 1;
+                    GAME_STATE.illegal_demo = 1;
                 } else {
                     next_damp_anim = 1002;
                     next_damp_animpri = 10;
@@ -1007,10 +1009,10 @@ void DAMP_SniperControls(void)
         DAMP_AddToInertiaFD(&DAMP_AXES.forward, control.sniper_pitch_accel, control.sniper_pitch_max);
         axes |= 1;
     }
-    if (!axes && mouseon && !side) {
+    if (!axes && config.mouseon && !side) {
         dx = mouse.mouse_dx * .12;
         dy = mouse.mouse_dy * .12;
-        if (mouseyreversed) dy = -dy;
+        if (config.mouseyreversed) dy = -dy;
         VIEW.vpn_zang += dy * DT * VIEW.width * SCOPE_FACTOR;
         if (VIEW.vpn_zang < -50) VIEW.vpn_zang = -50;
         else if (VIEW.vpn_zang > 50.f) VIEW.vpn_zang = 50;
@@ -1044,7 +1046,7 @@ void DAMP_SniperControls(void)
             clearVideo();
             VIEW.vpn_zang = damp_loc.player_arena->normalzang;
             DAMP_AXES.pitch = 0;
-            scope_view = 0;
+            GAME_STATE.scope_view = 0;
             VIEW.width = 2.4f;
             SOUND_StopOne(traverse_sounds.breath_sample);
             SOUND_SpotEffectOne(traverse_sounds.scope_out, 1);
@@ -1055,7 +1057,7 @@ void DAMP_SniperControls(void)
             SOUND_SetSphereSpace();
             SOUND_StopOne(traverse_sounds.sniper_lock_sample);
         }
-        if (control.fire && DAMP_SIGHT.ready >= 5 && clip_timer == 0.0)
+        if (control.fire && DAMP_SIGHT.ready >= 5 && player.load_time == 0.0)
             create_bullet();
         DAMP_HandleSniperLockManual();
     }
@@ -1100,7 +1102,7 @@ void DAMP_HandleSniperLockManual(void)
     if (VIEW.width >= 1.0)
         VIEW.width = 1;
 }
-extern int hotkeys_enabled, force_edge_color;
+extern int force_edge_color;
 extern int damp_anim, damp_snipergo, damp_enemies, view_active;
 
 void damp_debug_keys(void)
@@ -1179,7 +1181,7 @@ void damp_debug_keys(void)
             view_reset = !view_reset;
         }
         if (GAME_STATE.cheat_mode && keys[39])
-            quit_game = 1;
+            GAME_STATE.quit_game = 1;
         if (GAME_STATE.cheat_mode && keys[37])
             force_edge_color = !force_edge_color;
         if (GAME_STATE.cheat_mode && keys[32]) {
@@ -2044,18 +2046,18 @@ void DAMP_ApplyGravity(void)
 
 void hurt_damp(int damage, Point3D *hit)
 {
-    if (!player.health && !no_die)
+    if (!player.health && !GAME_STATE.no_die)
         return;
     if (DAMP_SLIDE.immunity > 0 || DAMP_CAMERA.anim == 806 || DAMP_CAMERA.anim == 901 ||
         DAMP_CAMERA.anim == 1002 || damp_loc.delay == 1) {
         DAMP_AXES.hurt = 0;
         return;
     }
-    if (!skill) {
+    if (!config.skill) {
         damage = damage * 2 / 3;
         if (damage < 1)
             damage = 1;
-    } else if (skill == 2) {
+    } else if (config.skill == 2) {
         damage *= 2;
     }
     if (damage > 0) {
@@ -2080,18 +2082,18 @@ void hurt_damp(int damage, Point3D *hit)
 
 void hurt_kurt(int damage, float impact)
 {
-    if (!player.health && !no_die)
+    if (!player.health && !GAME_STATE.no_die)
         return;
     if (DAMP_SLIDE.immunity > 0 || DAMP_CAMERA.anim == 806 || DAMP_CAMERA.anim == 901 ||
         DAMP_CAMERA.anim == 1002 || damp_loc.delay == 1) {
         DAMP_AXES.hurt = 0;
         return;
     }
-    if (!skill) {
+    if (!config.skill) {
         damage = damage * 2 / 3;
         if (damage < 1)
             damage = 1;
-    } else if (skill == 2) {
+    } else if (config.skill == 2) {
         damage *= 2;
     }
     if (damage > 0) {
@@ -2116,13 +2118,13 @@ void hurt_kurt(int damage, float impact)
 
 void hurt_damp2(int damage, Point3D *hit)
 {
-    if (!player.health && !no_die)
+    if (!player.health && !GAME_STATE.no_die)
         return;
-    if (!skill) {
+    if (!config.skill) {
         damage = damage * 2 / 3;
         if (damage < 1)
             damage = 1;
-    } else if (skill == 2) {
+    } else if (config.skill == 2) {
         damage *= 2;
     }
     if (damage > 0) {
@@ -2230,7 +2232,7 @@ void DAMP_ControlSnowBoard(void)
     Point3D delta, front, rear, probe, hit, point, origin;
     ssam *ski, *land, *carve;
 
-    if (!player.health && !no_die)
+    if (!player.health && !GAME_STATE.no_die)
         damp_loc.mount->flags &= ~CONTROLLED;
     ski = SOUND_Lookup("SKI");
     land = SOUND_Lookup("SKILAND");
@@ -2553,7 +2555,7 @@ void DAMP_ControlBomber(void)
             DAMP_AddToInertia(&DAMP_AXES.zoom_speed, control.bomber_y_accel, control.bomber_y_max);
             axes |= 8;
         }
-        if (!axes && (mouse.mouse_dx || mouse.mouse_dy) && mouseon) {
+        if (!axes && (mouse.mouse_dx || mouse.mouse_dy) && config.mouseon) {
             DAMP_AXES.forward += mouse.mouse_dx * (1.0/3);
             DAMP_AXES.side += mouse.mouse_dy * (1.0/3);
             DAMP_AXES.zoom_speed = DAMP_AXES.turn = 0;
@@ -2635,7 +2637,7 @@ void DAMP_ControlBomber(void)
 void damp_chaingunsound(int playing)
 {
     if (playing) {
-        if (super_chain_ticks > 0) {
+        if (player.bullets[0] > 0) {
             SOUND_StopOne(traverse_sounds.chaingun_sample);
             SOUND_SpotEffectOne(traverse_sounds.super_chaingun_sample, 0);
         } else {

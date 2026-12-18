@@ -13,9 +13,7 @@ typedef DirectDrawSurface *LPDIRECTDRAWSURFACE;
 typedef DirectDrawPalette *LPDIRECTDRAWPALETTE;
 typedef void (__stdcall *ComMethod)(void);
 
-typedef struct {
-    byte rgbBlue, rgbGreen, rgbRed, rgbReserved;
-} RGBQUAD;
+#include "glass.h"
 typedef struct {
     byte peRed, peGreen, peBlue, peFlags;
 } PALETTEENTRY;

@@ -61,7 +61,7 @@ void stats_init(int newgame)
     byte *temp;
 
     setup_material_textures(0);
-    game_state = 6;
+    GAME_STATE.game_state = 6;
     FlushMessageQueue();
     clearVideo();
     memset(enemies, 0, sizeof(enemies));
@@ -192,8 +192,8 @@ int stats_action(void)
         return stats_runmap();
     case SCORES:
         if (stats_runstats()) {
-            level_index++;
-            if (level_index == 6) return 1;
+            GAME_STATE.level_index++;
+            if (GAME_STATE.level_index == 6) return 1;
             optsave_init(1);
             stats.mode = MAP;
         }
@@ -214,7 +214,7 @@ int stats_rundebrief(void)
     int end = 0;
     char name[12], mapname[12];
     if (stats.lastmode != DEBRIEF) {
-        sprintf(mapname, "L%d_MAP", level_index + 1);
+        sprintf(mapname, "L%d_MAP", GAME_STATE.level_index + 1);
         binfile_get_raw(mapname, &stats.maplut);
         stats.lastmode = DEBRIEF;
         stats.fadein = stats.fadeinspeed * g_timing.g_frame_dt;
@@ -248,13 +248,13 @@ int stats_rundebrief(void)
                 stats.teletypestring = gf_text_find("DEBTOP");
             } else if (i == 1) {
                 switch (player.savedflags & 0xe0000000) {
-                case 0x80000000: sprintf(name, "DEB%dSS", level_index+1); break;
-                case 0x40000000: sprintf(name, "DEB%dF", level_index+1); break;
-                case 0xc0000000: sprintf(name, "DEB%dFS", level_index+1); break;
-                case 0xe0000000: sprintf(name, "DEB%dFF", level_index+1); break;
-                case 0xa0000000: sprintf(name, "DEB%dSF", level_index+1); break;
+                case 0x80000000: sprintf(name, "DEB%dSS", GAME_STATE.level_index+1); break;
+                case 0x40000000: sprintf(name, "DEB%dF", GAME_STATE.level_index+1); break;
+                case 0xc0000000: sprintf(name, "DEB%dFS", GAME_STATE.level_index+1); break;
+                case 0xe0000000: sprintf(name, "DEB%dFF", GAME_STATE.level_index+1); break;
+                case 0xa0000000: sprintf(name, "DEB%dSF", GAME_STATE.level_index+1); break;
                 case 0:
-                default: sprintf(name, "DEB%dS", level_index+1); break;
+                default: sprintf(name, "DEB%dS", GAME_STATE.level_index+1); break;
                 }
                 line = 120;
                 stats.teletypestring = gf_text_find(name);
@@ -288,7 +288,7 @@ int stats_runmap(void)
     int end = 0;
     if (stats.lastmode != MAP) {
         char name[12];
-        sprintf(name, "L%d_MAP", level_index + 1);
+        sprintf(name, "L%d_MAP", GAME_STATE.level_index + 1);
         binfile_get_raw(name, &stats.maplut);
         stats.mapgfx = stats.maplut + LUT_SIZE + 4;
 
@@ -309,7 +309,7 @@ int stats_runmap(void)
         memcpy(stats.lut + LUT_START, stats.maplut + LUT_START, LUT_SIZE - LUT_START);
         stats.teletypecounter = 1;
         stats.telecursorflash = 0;
-        sprintf(name, "BRIEF%d", level_index + 1);
+        sprintf(name, "BRIEF%d", GAME_STATE.level_index + 1);
         stats.teletypestring = gf_text_find(name);
         return 0;
     }
@@ -368,7 +368,7 @@ int stats_runstats(void)
     gf_text_smallcen(0, 48, text[1]);
     if (stats.fadein == 1.0) {
         for (i = 0; i < ROWS && i <= stats.n; i++) {
-            if (!effects_detail && i == HEADS) {
+            if (!GAME_STATE.effects_detail && i == HEADS) {
                 i++;
                 if (stats.n == HEADS) stats.n++;
                 continue;

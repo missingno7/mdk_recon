@@ -381,7 +381,7 @@ void gf_text_bigcen_zoom(int highlight, int y, char *text, float zoom)
     if (zoom <= 0.0)
         return;
     x = (600 - gf_text_bigwidth(text) * zoom) / 2;
-    if (stereo)
+    if (GAME_STATE.stereo)
         x -= (zoom - 0.5) * stereo_offset * 0.5;
     if (zoom == 1.0)
         gf_text_bigleft(highlight, x, y, text);

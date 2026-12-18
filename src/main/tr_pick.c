@@ -3,9 +3,12 @@
 #include "pickup.h"
 #include "stats.h"
 
-extern void *holodamp_inflate_anim;
-extern ssam *health_sound, *cow_sound, *wmib_sound, *bone_sound, *pickup_sound;
-extern int select_next, select_prev, select_slot[10];
+#include "tr_sounds.h"
+#include "control_data.h"
+
+extern struct AlienAnim *holodamp_inflate_anim;
+extern int skill;
+extern signed char game_state;
 
 void binfile_get_abb(char *, byte **);
 void draw_anim(int, int, void *);
@@ -123,7 +126,7 @@ void DAMP_HandlePickups(void)
         if (type == BOMB || type == GATT) {
             for (loc = 0; loc < player.npickups; loc++) {
                 if (player.pickups[loc].type == type) {
-                    if (game_state == PLAYING) SOUND_SpotEffectOne(pickup_sound, 1);
+                    if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
                     if (type != GATT) {
                         if (strmatch(damp_loc.player_arena->name, "DANT_2"))
                             player.pickups[loc].number++;
@@ -146,8 +149,8 @@ void DAMP_HandlePickups(void)
         }
         if (player.npickups >= MAX_PICKUPS) continue;
         if (game_state == PLAYING) {
-            if (type == INTER) SOUND_SpotEffectOne(wmib_sound, 1);
-            else SOUND_SpotEffectOne(pickup_sound, 1);
+            if (type == INTER) SOUND_SpotEffectOne(traverse_sounds.wmib_sound, 1);
+            else SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         }
         GenerateMessage(enemy->ename, 1, 2.0f);
         player.pickupsvisible = PICKUP_TIME;
@@ -185,20 +188,20 @@ void DAMP_SniperPickupControls(void)
 {
     int dir;
 
-    if (select_slot[0]) SELECTED_AMMO = 0;
-    else if (select_slot[1]) {
+    if (control.item1) SELECTED_AMMO = 0;
+    else if (control.item2) {
         if (player.bullets[1]) SELECTED_AMMO = 1;
-    } else if (select_slot[2]) {
+    } else if (control.item3) {
         if (player.bullets[2]) SELECTED_AMMO = 2;
-    } else if (select_slot[3]) {
+    } else if (control.item4) {
         if (player.bullets[3]) SELECTED_AMMO = 3;
-    } else if (select_slot[4]) {
+    } else if (control.item5) {
         if (player.bullets[4]) SELECTED_AMMO = 4;
-    } else if (select_slot[5]) {
+    } else if (control.item6) {
         if (player.bullets[5]) SELECTED_AMMO = 5;
     } else {
-        if (select_next) dir = 1;
-        else if (select_prev) dir = -1;
+        if (control.itemnext) dir = 1;
+        else if (control.itemprev) dir = -1;
         else return;
         for (;;) {
             SELECTED_AMMO += dir;
@@ -212,18 +215,18 @@ void DAMP_SniperPickupControls(void)
 void DAMP_PickupControls(void)
 {
     if (!player.npickups) return;
-    if (select_next) DAMP_SelectPickup(1, 0);
-    if (select_prev) DAMP_SelectPickup(-1, 0);
-    if (select_slot[0]) DAMP_SelectPickup(0, 1);
-    if (select_slot[1]) DAMP_SelectPickup(1, 1);
-    if (select_slot[2]) DAMP_SelectPickup(2, 1);
-    if (select_slot[3]) DAMP_SelectPickup(3, 1);
-    if (select_slot[4]) DAMP_SelectPickup(4, 1);
-    if (select_slot[5]) DAMP_SelectPickup(5, 1);
-    if (select_slot[6]) DAMP_SelectPickup(6, 1);
-    if (select_slot[7]) DAMP_SelectPickup(7, 1);
-    if (select_slot[8]) DAMP_SelectPickup(8, 1);
-    if (select_slot[9]) DAMP_SelectPickup(9, 1);
+    if (control.itemnext) DAMP_SelectPickup(1, 0);
+    if (control.itemprev) DAMP_SelectPickup(-1, 0);
+    if (control.item1) DAMP_SelectPickup(0, 1);
+    if (control.item2) DAMP_SelectPickup(1, 1);
+    if (control.item3) DAMP_SelectPickup(2, 1);
+    if (control.item4) DAMP_SelectPickup(3, 1);
+    if (control.item5) DAMP_SelectPickup(4, 1);
+    if (control.item6) DAMP_SelectPickup(5, 1);
+    if (control.item7) DAMP_SelectPickup(6, 1);
+    if (control.item8) DAMP_SelectPickup(7, 1);
+    if (control.item9) DAMP_SelectPickup(8, 1);
+    if (control.item0) DAMP_SelectPickup(9, 1);
 }
 
 static void DAMP_SelectPickup(int n, int mode)
@@ -389,7 +392,7 @@ void GiveDampPickup(int pickuptype)
     if (pickuptype == BOMB || pickuptype == GATT) {
         for (i = 0; i < player.npickups; i++) {
             if (pickuptype == player.pickups[i].type) {
-                if (game_state == PLAYING) SOUND_SpotEffectOne(pickup_sound, 1);
+                if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
                 if (pickuptype == BOMB)
                     player.pickups[i].number += pickupnumbers[BOMB - 1];
                 else player.bullets[0] += pickupnumbers[GATT - 1];
@@ -402,8 +405,8 @@ void GiveDampPickup(int pickuptype)
     }
     if (player.npickups == MAX_PICKUPS) return;
     if (game_state == PLAYING) {
-        if (pickuptype == INTER) SOUND_SpotEffectOne(wmib_sound, 1);
-        else SOUND_SpotEffectOne(pickup_sound, 1);
+        if (pickuptype == INTER) SOUND_SpotEffectOne(traverse_sounds.wmib_sound, 1);
+        else SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
     }
     pkup = &player.pickups[player.npickups];
     GenerateMessage(name, 1, 2.0f);
@@ -427,52 +430,52 @@ void GiveDampPowerup(int poweruptype)
     int count;
     switch (poweruptype) {
     case POWERUP_BONES:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(bone_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
         /* fall through */
     case POWERUP_HOME:
     case POWERUP_EXPL:
     case POWERUP_EXPLHOME:
     case POWERUP_GREN:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(pickup_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         count = powerupnumbers[poweruptype];
         if (skill == 2 && count > 1) count /= 2;
         player.bullets[poweruptype + 1] += count;
         SELECTED_AMMO = poweruptype + 1;
         break;
     case POWERUP_HEALTH01:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(health_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 1;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH10:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(health_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 10;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH50:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(health_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 50;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH100:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(health_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) player.health = 100;
         break;
     case POWERUP_EWJCOW:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(pickup_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         CreateCowDrop();
         break;
     case POWERUP_NOTAPPEARINGINTHISGAME:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(bone_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
         break;
     case POWERUP_HEALTH150:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(health_sound, 1);
+        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 150) player.health = 150;
         break;
     }
@@ -543,7 +546,7 @@ static void CreateCowDrop(void)
     if (!bestalien) pos1 = damp_loc.pos;
     else pos1 = MOTION(bestalien).pos;
     pos1.z += 100;
-    SOUND_SpotEffectOne(cow_sound, 1);
+    SOUND_SpotEffectOne(traverse_sounds.cow_sound, 1);
     en = find_named_enemy("SW_HCOW");
     if (en < 0) return;
     alien = gen_alien(damp_loc.player_arena, pos1.x, pos1.y, pos1.z, 0, en, 0, 0);

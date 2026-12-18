@@ -11,6 +11,8 @@ int d3d_selected_option;
 #include "keys.h"
 #include "mouse.h"
 #include "state.h"
+TestColor saved_test_colors[4];
+int d3d_test_stage;
 typedef char *MenuText;
 static char *display_title = "Direct3D Configuration";
 static char *device_format = "Current device = %s";
@@ -37,8 +39,6 @@ static MenuText test_names[] = {
     "Direct3D features test", "Flat color", "Textured", "Transparency",
     "Gouraud transparency", "Lines", "Gouraud lines", "Transparent lines"
 };
-TestColor saved_test_colors[4];
-int d3d_test_stage;
 static Point3D test_up = {0, 0, -1};
 static float test_angle = 0;
 static int test_phase = 0;
@@ -53,14 +53,14 @@ static void set_test_camera(Point3D *, Point3D *);
 static void test_color(TestColor *, int);
 static void render_d3d_test(void);
 #define LEAVE_D3D_OPTIONS() do { \
-    menu_mode = 11; \
+    GAME_STATE.menu_mode = 11; \
     if (d3d_test_stage) \
         close_d3d_test(); \
 } while (0)
 
 void open_d3d(void)
 {
-    menu_mode = 14;
+    GAME_STATE.menu_mode = 14;
     d3d_selected_option = 0;
     d3d_test_stage = 0;
 }
@@ -183,7 +183,7 @@ void update_d3d_options(void)
             init_d3d_test();
             break;
         }
-        config_changed = 1;
+        config.modified = 1;
     }
 
     start_frame();
@@ -249,7 +249,7 @@ static void init_d3d_test(void)
     int x, y;
     byte *pixel;
     saved_test_camera = camera;
-    memcpy(saved_test_colors, glass_rgba_or_stream_alpha, sizeof(saved_test_colors));
+    memcpy(saved_test_colors, glass_rgba_or_stream_alpha.test, sizeof(saved_test_colors));
     d3d_test_stage = 1;
     d3d_test_time = 0;
 
@@ -364,7 +364,7 @@ static void init_d3d_test(void)
 static void close_d3d_test(void)
 {
     camera = saved_test_camera;
-    memcpy(glass_rgba_or_stream_alpha, saved_test_colors, sizeof(saved_test_colors));
+    memcpy(glass_rgba_or_stream_alpha.test, saved_test_colors, sizeof(saved_test_colors));
 
 
 
@@ -535,13 +535,13 @@ static void render_d3d_test(void)
             uv[2].u = uv[0].u;
             break;
         case 3:
-            test_color(&glass_rgba_or_stream_alpha[0], test_phase + row);
+            test_color(&glass_rgba_or_stream_alpha.test[0], test_phase + row);
             break;
         case 4:
-            test_color(&glass_rgba_or_stream_alpha[0], test_phase + row);
-            test_color(&glass_rgba_or_stream_alpha[1], test_phase + row + 1);
-            test_color(&glass_rgba_or_stream_alpha[2], test_phase + row + 36);
-            test_color(&glass_rgba_or_stream_alpha[3], test_phase + row + 37);
+            test_color(&glass_rgba_or_stream_alpha.test[0], test_phase + row);
+            test_color(&glass_rgba_or_stream_alpha.test[1], test_phase + row + 1);
+            test_color(&glass_rgba_or_stream_alpha.test[2], test_phase + row + 36);
+            test_color(&glass_rgba_or_stream_alpha.test[3], test_phase + row + 37);
             break;
         default:
             if (--color <= -64)
@@ -565,10 +565,10 @@ static void render_d3d_test(void)
     }
 
     if (d3d_test_stage == 7 || d3d_test_stage == 6) {
-        glass_rgba_or_stream_alpha[0].green = 0;
-        glass_rgba_or_stream_alpha[0].blue = 0;
-        glass_rgba_or_stream_alpha[0].red = 255;
-        glass_rgba_or_stream_alpha[0].alpha = 128;
+        glass_rgba_or_stream_alpha.test[0].green = 0;
+        glass_rgba_or_stream_alpha.test[0].blue = 0;
+        glass_rgba_or_stream_alpha.test[0].red = 255;
+        glass_rgba_or_stream_alpha.test[0].alpha = 128;
         for (row = 128; row != 320; ++row) {
             projected[0].sx = 100;
             projected[1].sx = 500;

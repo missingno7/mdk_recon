@@ -1,4 +1,5 @@
 /* Inferred path main/tr_alops.c from the PC function group. */
+#include "state.h"
 #include "alien_views.h"
 #include "tr_actor.h"
 #include "camera.h"
@@ -7,7 +8,6 @@
 #include <stdio.h>
 #include "inasm.h"
 
-extern int level_index;
 int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
 
 float dir_to_obj(Point3D *src, Point3D *obj)
@@ -290,7 +290,7 @@ void tgrav_alien(alien_data *a)
 {
     if (a->flags & 2) {
         MOTION(a).vel.z -= MOTION(a).ginertia * g_timing.g_frame_dt;
-        if ((level_index != 1 || !(a->flags & 0x40)) &&
+        if ((GAME_STATE.level_index != 1 || !(a->flags & 0x40)) &&
             FAN_Check(a->arena, &MOTION(a).pos, &MOTION(a).vel, 2) &&
             (a->flags & 0x45000) == 0x1000 &&
             (int)a->command != 128 && (int)a->command != 4) {
@@ -840,7 +840,7 @@ int hit_bbox_bbox(BoundBox *a, BoundBox *b)
 }
 
 extern alien_data *free_alien;
-extern int quit_game;
+
 void free_enemy_clone(badguy *enemy);
 void put_free_alien(alien_data *a);
 void debug_error(const char *);
@@ -886,7 +886,7 @@ void put_free_alien(alien_data *a)
     }
     if (!*chase) {
         debug_error("Cannot delete alien from chain because its not in it!!");
-        quit_game = 1;
+        GAME_STATE.quit_game = 1;
         return;
     }
     *chase = a->next;
@@ -896,7 +896,7 @@ void put_free_alien(alien_data *a)
 }
 
 extern int num_arenas;
-
+#include "level_data.h"
 extern badguy enemies[];
 extern char diagnostic_buffer[];
 void destroy_alien_quiet(alien_data *alien);

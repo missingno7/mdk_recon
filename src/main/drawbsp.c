@@ -1,9 +1,11 @@
 /* Inferred path main/drawbsp.c from the PC function group. */
 /* DRAWBSP.CPP is the corresponding PS1 unit. The retail PC path is inferred. */
+#include "state.h"
 #include <math.h>
 #include "drawbsp.h"
 #include "inasm.h"
 
+extern int camera_noroll, drawscreen;
 int force_edge_color = 0;
 static BspObject **dampobjlist = 0;
 static Point3D2D *vertlist;
@@ -55,7 +57,7 @@ void draw_trilist(int front, int count, int start, BspNode *node)
 
 void DrawObjects(BspObject *first, int sorttype)
 {
-    if (option_b) {
+    if (GAME_STATE.interobject_polysort) {
         DRAW_SetSortType(sorttype);
         DRAW_ClearPolyList();
         DRAW_PushVertexSpaceState();
@@ -284,7 +286,7 @@ negative:
                         if (first >= 0.0) goto positive;
                         goto negative;
                     } else {
-                        if (option_c && obj->func == draw_alien &&
+                        if (GAME_STATE.bsp_split_aliens && obj->func == draw_alien &&
                             obj->partflags && in_nobjs < 191) {
                             badguy *model;
                             Point3D part_centre;
@@ -382,7 +384,7 @@ void BSP_PutObjectAtNode(BspObject *obj, void **puthere, int nodeid)
 {
     BspObject *current;
 
-    if (option_b) {
+    if (GAME_STATE.interobject_polysort) {
         obj->next = *puthere;
         *puthere = obj;
     } else {

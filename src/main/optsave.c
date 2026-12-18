@@ -11,6 +11,8 @@
 #include "state.h"
 
 extern Thumbnail save_preview;
+static int editing_name, name_pos, old_menu, selected;
+static int save_pending, ask_first, simple_save;
 
 void captureThumbnail(Thumbnail *);
 int SAVE_RecordGame(char *, Thumbnail *, int);
@@ -21,8 +23,6 @@ void gfx_fadeout(int steps);
 #include "alien_views.h"
 
 extern char save_name[9];
-static int editing_name, name_pos, old_menu, selected;
-static int save_pending, ask_first, simple_save;
 
 static void draw_save_item(int item, char *key)
 {

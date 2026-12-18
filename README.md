@@ -22,7 +22,7 @@ STRICT = every byte of the function equal to the original, relocations resolved.
 
 **D45, D49, D50:** 29 of the STRICT game functions (22,161 B) contain one of the original's eighteen inline assembly routines, declared in `src/include/inasm.h`, `inasm_pc.h` and `inasm_cpu.h`. The rest of each function is compiled C.
 
-**D39** discharges object BSS bindings for 250 functions across 39 placements. Of these, 246 are closed and 4 still depend on other bindings.
+**D39** discharges object BSS bindings for 272 functions across 40 placements. Of these, 265 are closed and 7 still depend on other bindings.
 
 **Watcom runtime library** covers 307 STRICT entries (37,988 B) from 154 archive members. 3 entries (262 B) remain RELOC_NORMALIZED.
 

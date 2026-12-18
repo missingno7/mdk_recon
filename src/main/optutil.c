@@ -1,4 +1,5 @@
 /* Inferred path main/optutil.c from the TU map. No retail source path in this range. */
+#include "state.h"
 #include "gf_text.h"
 #include "3d_snd2.h"
 #include "mouse.h"
@@ -53,16 +54,16 @@ int options_up(void)
     static unsigned repeat_up = 0;
     int pressed;
 
-    if (up_key && blink_counter > repeat_up)
+    if (up_key && GAME_STATE.blink_counter > repeat_up)
         pressed = 1;
     else
         pressed = 0;
     if (up_key) {
         if (!repeat_up)
-            repeat_up = blink_counter + 30;
-        else if (blink_counter > repeat_up)
-            repeat_up = blink_counter + 3;
-        else if (blink_counter + 100 < repeat_up)
+            repeat_up = GAME_STATE.blink_counter + 30;
+        else if (GAME_STATE.blink_counter > repeat_up)
+            repeat_up = GAME_STATE.blink_counter + 3;
+        else if (GAME_STATE.blink_counter + 100 < repeat_up)
             repeat_up = 0;
     } else {
         repeat_up = 0;
@@ -77,16 +78,16 @@ int options_down(void)
     static unsigned repeat_down = 0;
     int pressed;
 
-    if (down_key && blink_counter > repeat_down)
+    if (down_key && GAME_STATE.blink_counter > repeat_down)
         pressed = 1;
     else
         pressed = 0;
     if (down_key) {
         if (!repeat_down)
-            repeat_down = blink_counter + 30;
-        else if (blink_counter > repeat_down)
-            repeat_down = blink_counter + 3;
-        else if (blink_counter + 100 < repeat_down)
+            repeat_down = GAME_STATE.blink_counter + 30;
+        else if (GAME_STATE.blink_counter > repeat_down)
+            repeat_down = GAME_STATE.blink_counter + 3;
+        else if (GAME_STATE.blink_counter + 100 < repeat_down)
             repeat_down = 0;
     } else {
         repeat_down = 0;
@@ -101,16 +102,16 @@ int options_left(void)
     static unsigned repeat_left = 0;
     int pressed;
 
-    if (left_key && blink_counter > repeat_left)
+    if (left_key && GAME_STATE.blink_counter > repeat_left)
         pressed = 1;
     else
         pressed = 0;
     if (left_key) {
         if (!repeat_left)
-            repeat_left = blink_counter + 30;
-        else if (blink_counter > repeat_left)
-            repeat_left = blink_counter + 3;
-        else if (blink_counter + 100 < repeat_left)
+            repeat_left = GAME_STATE.blink_counter + 30;
+        else if (GAME_STATE.blink_counter > repeat_left)
+            repeat_left = GAME_STATE.blink_counter + 3;
+        else if (GAME_STATE.blink_counter + 100 < repeat_left)
             repeat_left = 0;
     } else {
         repeat_left = 0;
@@ -125,16 +126,16 @@ int options_right(void)
     static unsigned repeat_right = 0;
     int pressed;
 
-    if (right_key && blink_counter > repeat_right)
+    if (right_key && GAME_STATE.blink_counter > repeat_right)
         pressed = 1;
     else
         pressed = 0;
     if (right_key) {
         if (!repeat_right)
-            repeat_right = blink_counter + 30;
-        else if (blink_counter > repeat_right)
-            repeat_right = blink_counter + 3;
-        else if (blink_counter + 100 < repeat_right)
+            repeat_right = GAME_STATE.blink_counter + 30;
+        else if (GAME_STATE.blink_counter > repeat_right)
+            repeat_right = GAME_STATE.blink_counter + 3;
+        else if (GAME_STATE.blink_counter + 100 < repeat_right)
             repeat_right = 0;
     } else {
         repeat_right = 0;

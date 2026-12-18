@@ -5,15 +5,10 @@
 #include "drawtri.h"
 #include "xform3d.h"
 
-#pragma pack(1)
-typedef struct {
-    byte blue, green, red, alpha;
-} TestColor;
-#pragma pack()
+#include "glass.h"
 
 extern unsigned long renderer_options, device_caps;
 extern int max_texture_size;
-extern TestColor glass_rgba_or_stream_alpha[4];
 extern float g_frame_dt;
 
 void d3d_reset_batch(struct Batch *);

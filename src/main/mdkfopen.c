@@ -4,7 +4,7 @@
 #include <io.h>
 #include <sys/stat.h>
 #include <sys/utime.h>
-
+#include "state.h"
 #include "config.h"
 #include "mdkmem.h"
 #include "mdkfile.h"
@@ -38,7 +38,7 @@ void SavePath(char *name, char *out)
 {
     char *p;
 
-    strcpy(out, hddata);
+    strcpy(out, config.hddata);
     p = out;
 
     if (*out) {
@@ -74,8 +74,8 @@ void get_fnptrs(char *path, char **name, char **end)
 
 void get_scratchpath(char *name, char *out)
 {
-    if (*hddata) {
-        strcpy(out, hddata);
+    if (*config.hddata) {
+        strcpy(out, config.hddata);
         out += strlen(out);
         if (NEED_SLASH(out[-1]))
             *out++ = '\\';
@@ -91,10 +91,10 @@ void get_cdpath(char *name, char *out)
 {
     char *base, *p;
 
-    if (hduse == HD_FIRST)
-        base = hddata;
+    if (config.hduse == HD_FIRST)
+        base = config.hddata;
     else
-        base = cddata;
+        base = config.cddata;
 
     if (!*base) {
         strcpy(out, name);
@@ -111,10 +111,10 @@ void get_cdpath(char *name, char *out)
 void HardDiskPath(char *name, char *out)
 {
     char *p;
-    if (!*hddata) {
+    if (!*config.hddata) {
         strcpy(out, name);
     } else {
-        strcpy(out, hddata);
+        strcpy(out, config.hddata);
         p = out + strlen(out);
         if (NEED_SLASH(p[-1]))
             *p++ = '\\';
@@ -204,10 +204,10 @@ FILE *mdk_fopen_cd(char *name, char *mode)
     FILE *fp;
     get_cdpath(name, path);
     fp = fopen(path, mode);
-    if (!fp && hduse == HD_FIRST) {
-        hduse = CD_ONLY;
+    if (!fp && config.hduse == HD_FIRST) {
+        config.hduse = CD_ONLY;
         get_cdpath(name, path);
-        hduse = HD_FIRST;
+        config.hduse = HD_FIRST;
         fp = fopen(path, mode);
     }
     return fp;
@@ -218,10 +218,10 @@ void FindData(char *name, char *path)
     FILE *fp;
     get_cdpath(name, path);
     fp = fopen(path, "rb");
-    if (!fp && hduse == HD_FIRST) {
-        hduse = CD_ONLY;
+    if (!fp && config.hduse == HD_FIRST) {
+        config.hduse = CD_ONLY;
         get_cdpath(name, path);
-        hduse = HD_FIRST;
+        config.hduse = HD_FIRST;
         fp = fopen(path, "rb");
     }
     if (!fp)
@@ -251,12 +251,12 @@ FILE *mdk_fopen_level(char *name, char *mode)
     char scratch[PATH_SIZE], source[PATH_SIZE];
     char *start, *end;
     FILE *fp;
-    if (hduse != CACHE && hduse != TEMP_CACHE)
+    if (config.hduse != CACHE && config.hduse != TEMP_CACHE)
         return mdk_fopen_cd(name, mode);
     get_fnptrs(name, &start, &end);
     get_scratchpath(start, scratch);
     get_cdpath(name, source);
-    if (!debug_enabled || SameFile(scratch, source)) {
+    if (!GAME_STATE.debug_enabled || SameFile(scratch, source)) {
         fp = fopen(scratch, mode);
         if (fp)
             return fp;
@@ -270,12 +270,12 @@ FILE *mdk_fopen_levelo(char *name, char *alias, char *mode)
     char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
     char *start, *end;
     FILE *fp;
-    if (hduse == CD_ONLY || hduse == HD_FIRST)
+    if (config.hduse == CD_ONLY || config.hduse == HD_FIRST)
         return mdk_fopen_cd(name, mode);
     get_fnptrs(name, &start, &end);
     get_scratchpath(alias, scratch);
     get_cdpath(name, source);
-    if (!debug_enabled || SameFile(scratch, source)) {
+    if (!GAME_STATE.debug_enabled || SameFile(scratch, source)) {
         fp = fopen(scratch, mode);
         if (fp) {
             if (fread(header, sizeof(header), 1, fp) == 1 &&
@@ -292,7 +292,7 @@ FILE *mdk_fopen_levelo(char *name, char *alias, char *mode)
 
 FILE *mdk_fopen_levelx(char *name, char *alias, char *mode)
 {
-    if (hduse != CACHE && hduse != TEMP_CACHE)
+    if (config.hduse != CACHE && config.hduse != TEMP_CACHE)
         return mdk_fopen_cd(name, mode);
     return mdk_fopen_levelo(name, alias, mode);
 }
@@ -306,7 +306,7 @@ void verify_copy_level(char *name, Progress progress)
     get_fnptrs(name, &start, &end);
     get_scratchpath(start, scratch);
     get_cdpath(name, source);
-    if (!debug_enabled || SameFile(scratch, source))
+    if (!GAME_STATE.debug_enabled || SameFile(scratch, source))
         if (!access(scratch, 0))
             return;
     mdk_file_copy(source, scratch, progress);
@@ -322,7 +322,7 @@ void verify_copy_levelx(char *name, char *alias, Progress progress)
     get_fnptrs(name, &start, &end);
     get_scratchpath(alias, scratch);
     get_cdpath(name, source);
-    if (!debug_enabled || SameFile(scratch, source)) {
+    if (!GAME_STATE.debug_enabled || SameFile(scratch, source)) {
         fp = fopen(scratch, "rb");
         if (fp) {
             if (fread(header, sizeof(header), 1, fp) == 1 &&
@@ -342,13 +342,13 @@ void ClearScratch(void)
     char path[PATH_SIZE];
     struct find_t file;
     char *p;
-    if (hduse != TEMP_FILES && hduse != TEMP_CACHE)
+    if (config.hduse != TEMP_FILES && config.hduse != TEMP_CACHE)
         return;
 
-    if (!*hddata) {
+    if (!*config.hddata) {
         strcpy(path, "SCRATCH\\");
     } else {
-        strcpy(path, hddata);
+        strcpy(path, config.hddata);
         p = path + strlen(path);
         if (NEED_SLASH(p[-1]))
             *p++ = '\\';

@@ -21,7 +21,7 @@ extern int video_left, video_top;
 extern int scene_count;
 extern matdef sky_material;
 extern TextureSlot texture_resident;
-extern RenderColor glass_rgba_or_stream_alpha[];
+
 extern RGBQUAD palette_rgb[256];
 extern int backdrop_origin_x, backdrop_origin_y;
 
@@ -240,18 +240,18 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
             int color = MATERIAL_GLASS_FIRST - material;
             unsigned shade;
             if (renderer_options & OPTION_STIPPLE)
-                *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[color]);
+                *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[color]);
             else
-                *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[color]);
+                *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[color]);
             shade = alpha_shade_mode;
             state = shade | STATE_ALPHA;
         } else if (material < MATERIAL_SKIP) {
             unsigned shade;
             material = MATERIAL_TINT_FIRST - material;
             if (renderer_options & OPTION_STIPPLE)
-                *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[material]);
+                *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[material]);
             else
-                *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha[material]);
+                *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[material]);
             shade = alpha_shade_mode;
             state = shade | STATE_ALPHA;
         } else if (material >= 0) {

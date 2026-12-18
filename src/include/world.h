@@ -3,7 +3,7 @@
 
 #include "traverse.h"
 
-extern struct { arena_struct *g_arenas; int levelData[3]; int fileVersion; } arena_list;
+#include "level_data.h"
 extern Damp damp_loc;
 
 #endif

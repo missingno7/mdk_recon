@@ -8,10 +8,10 @@
 #include "mdkfile.h"
 #include "savegame.h"
 #include "3d_snd2.h"
-extern int demo_mode_on, illegal_demo;
+
 #include "state.h"
 
-extern FILE *demo_list_fp;
+
 unsigned char demoPalette[768], *demoBitmap;
 
 
@@ -31,11 +31,11 @@ int waitDemo(void);
 
 void stopDemo(void)
 {
-    fclose(demo_list_fp);
-    demo_mode_on = 0;
+    fclose(GAME_STATE.demo_list_fp);
+    GAME_STATE.demo_mode_on = 0;
     resetDemo();
     demo.playing = demo.recording = 0;
-    illegal_demo = 0;
+    GAME_STATE.illegal_demo = 0;
     clearVideo();
     resetPalette();
     options_init(1);
@@ -43,11 +43,11 @@ void stopDemo(void)
 
 void resetDemo(void)
 {
-    if (game_state == 1) intro_finit();
-    if (game_state == 2) FALL3D_UnInit();
-    if (game_state == 3) traversal_finit();
-    if (game_state == 5) STREAM_finit();
-    if (game_state == 6) stats_finit();
+    if (GAME_STATE.game_state == 1) intro_finit();
+    if (GAME_STATE.game_state == 2) FALL3D_UnInit();
+    if (GAME_STATE.game_state == 3) traversal_finit();
+    if (GAME_STATE.game_state == 5) STREAM_finit();
+    if (GAME_STATE.game_state == 6) stats_finit();
     options_init(1);
     SOUND_Silence();
 }
@@ -122,14 +122,14 @@ void nextDemo(void)
 
 void startDemo(void)
 {
-    illegal_demo = 0;
-    demo_list_fp = mdk_fopen_cd("DEMODEMO_SET.TXT", "rt");
-    if (!demo_list_fp) {
+    GAME_STATE.illegal_demo = 0;
+    GAME_STATE.demo_list_fp = mdk_fopen_cd("DEMODEMO_SET.TXT", "rt");
+    if (!GAME_STATE.demo_list_fp) {
         show_error("Open failure on demo_set.txt");
         stopDemo();
         return;
     }
-    demo_mode_on = 1;
+    GAME_STATE.demo_mode_on = 1;
     nextDemo();
 }
 
@@ -142,7 +142,7 @@ int waitDemo(void)
     while (clock() < deadline) {
         pumpEvents();
         mouse_key_read();
-        if (!demo_mode_on || illegal_demo)
+        if (!GAME_STATE.demo_mode_on || GAME_STATE.illegal_demo)
             return 0;
     }
     demo.playing = playing;

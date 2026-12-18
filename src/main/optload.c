@@ -13,7 +13,7 @@ static unsigned repeat_at;
 #include "state.h"
 #include "keys.h"
 #include "mouse.h"
-
+extern signed char game_state, menu_mode;
 
 
 
@@ -176,15 +176,15 @@ void optload_finit(int cancel)
     }
     save_status = 0;
     if (cancel) {
-        if (game_state) {
+        if (GAME_STATE.game_state) {
             SOUND_Resume();
-            if (game_state == 3)
+            if (GAME_STATE.game_state == 3)
                 traversal_resume();
         } else {
             options_init(0);
         }
     }
-    menu_mode = 0;
+    GAME_STATE.menu_mode = 0;
 }
 
 /* 0042908c */
@@ -192,11 +192,11 @@ int key_repeat(int key, int pressed)
 {
     int fire;
     if (pressed) {
-        if (key != repeat_key || blink_counter + 100 < repeat_at)
+        if (key != repeat_key || GAME_STATE.blink_counter + 100 < repeat_at)
             repeat_at = 0;
-        fire = blink_counter > repeat_at;
+        fire = GAME_STATE.blink_counter > repeat_at;
         if (fire)
-            repeat_at = blink_counter + 7;
+            repeat_at = GAME_STATE.blink_counter + 7;
         repeat_key = key;
     } else {
         if (key == repeat_key)

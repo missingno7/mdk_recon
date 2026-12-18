@@ -1,3 +1,4 @@
+#include "glass.h"
 #include "traverse.h"
 #include "menu.h"
 #include "video.h"
@@ -66,7 +67,12 @@ int option_a = 0, view_reset = 0;
 Animation *scope_target_anim = NULL, *bomb_target = NULL;
 int song_bytes_left = 0, material_bytes_left = 0;
 
-extern int num_arenas;
+extern char *travname;
+extern int stereo, drawscreen, skill;
+extern signed char game_state;
+extern float town_ticks, town_duration, last_time_left;
+int num_arenas;
+Animation *bullet_camera_anim;
 extern alien_data *alternate_target;
 extern arena_struct *damp_arena, *damp_arenashow;
 extern int damp_arenashowon, damp_mat_loading, corridor_loading;
@@ -76,7 +82,8 @@ extern arena_struct *g_current_arena;
 
 
 #include "tr_sounds.h"
-
+TraverseSounds traverse_sounds;
+GlassColours glass_rgba_or_stream_alpha;
 
 void SOUND_SetVolume(s3d *snd, int vol);
 int sound_load_ovmore(void);
@@ -206,7 +213,7 @@ void calc_camera(void)
     VIEW.vup.y = -sy * sr + cy * cr * sp;
     VIEW.vup.z = cr * cp;
     halfWidth = VIEW.width * 0.5f;
-    if (scope_view) height = VIEW.width * 280.0f * (1.0f / 384.0f);
+    if (GAME_STATE.scope_view) height = VIEW.width * 280.0f * (1.0f / 384.0f);
     else height = VIEW.width * 360.0f * (1.0f / 600.0f);
     camera.scale[0] = 1.0 / halfWidth;
     camera.scale[1] = 1.0 / (height * 0.5);
@@ -400,18 +407,9 @@ void BirdsEyeView(void)
 
 #include "bsp_object.h"
 #include "state.h"
-
-
-
-
-
-
-
-
-
 extern matdef **materials;
-
-extern int option_c, debug_enabled;
+extern int effects_detail;
+extern byte *g_base_palette, *scope_main;
 extern int draw_flags;
 
 extern alien_data *damp_controlalien;
@@ -786,8 +784,6 @@ void calc_arena_bbox(arena_struct *arena)
 
 
 extern int g_arena_palette_count;
-
-extern byte glass_rgba_or_stream_alpha[4][4];
 extern byte *light_luts;
 extern byte palette_rgb[];
 
@@ -871,10 +867,10 @@ void finished_material_load(void)
         memcpy(menu_palette + 64 * 3, arena->palette, 3 * damp_loc.palette_count);
         set_palette_range(64, damp_loc.palette_count, arena->palette);
         COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[0], glass_rgba_or_stream_alpha[0][3], light_luts);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[1], glass_rgba_or_stream_alpha[1][3], light_luts + 0x100);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[2], glass_rgba_or_stream_alpha[2][3], light_luts + 0x200);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[3], glass_rgba_or_stream_alpha[3][3], light_luts + 0x300);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[0], glass_rgba_or_stream_alpha.glass[0][3], light_luts);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[1], glass_rgba_or_stream_alpha.glass[1][3], light_luts + 0x100);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[2], glass_rgba_or_stream_alpha.glass[2][3], light_luts + 0x200);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[3], glass_rgba_or_stream_alpha.glass[3][3], light_luts + 0x300);
         if (damp_loc.sniper_mode && damp_loc.snipergo > 1)
             CreateBonesEffectLuts();
     }
@@ -921,6 +917,10 @@ void force_material_load(void)
     do {
         if (enemy->overlaid && enemy->objlist) {
 /* Original line gap retained for the allocator diagnostic. */
+
+
+
+
 
 
 
@@ -1535,10 +1535,10 @@ static void activate_arena(arena_struct *arena)
         memcpy(menu_palette + 64 * 3, arena->palette, damp_loc.palette_count * 3);
         set_palette_range(64, damp_loc.palette_count, arena->palette);
         COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[0], glass_rgba_or_stream_alpha[0][3], light_luts);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[1], glass_rgba_or_stream_alpha[1][3], light_luts + 0x100);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[2], glass_rgba_or_stream_alpha[2][3], light_luts + 0x200);
-        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[3], glass_rgba_or_stream_alpha[3][3], light_luts + 0x300);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[0], glass_rgba_or_stream_alpha.glass[0][3], light_luts);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[1], glass_rgba_or_stream_alpha.glass[1][3], light_luts + 0x100);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[2], glass_rgba_or_stream_alpha.glass[2][3], light_luts + 0x200);
+        COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[3], glass_rgba_or_stream_alpha.glass[3][3], light_luts + 0x300);
         if (damp_loc.sniper_mode && damp_loc.snipergo > 1)
             CreateBonesEffectLuts();
     }
@@ -1911,7 +1911,7 @@ float tfire_score(BoundBox *box, Point3D *centre, float best, Point3D *hit,
 }
 
 
-extern byte *scope_main;
+
 
 
 extern byte *scope_overlay;
@@ -1931,7 +1931,7 @@ void Draw3DLine(float ax, float ay, float az, float bx, float by, float bz);
 void draw_line_3d(Point3D2D *a, Point3D2D *b, int color);
 void BonesEffectAddPoint(int, int, int, short **);
 
-extern char *travname;
+
 
 void sound_load_base1_level(char *name);
 void sound_load_base2_levelx(char *name, char *base);
@@ -1988,7 +1988,7 @@ void trav_init_sounds(void)
     if (*b) traverse_sounds.default_song_b = SOUND_Lookup(b);
 }
 
-extern int camera_noroll; extern float clip_timer;
+extern int camera_noroll;
 extern int enable_control, previous_anim;
 
 
@@ -1996,7 +1996,7 @@ void traversal_setdefaults(void)
 {
     scope_view = 0;
     drawscreen = 1;
-    tri_is_floor = 0;
+    GAME_STATE.tri_is_floor = 0;
     camera_noroll = 1;
     memset(&camera, 0, sizeof(camera));
     VIEW.width = 2.4f;
@@ -2014,7 +2014,7 @@ void traversal_setdefaults(void)
     damp_loc.shake_ly[0] = damp_loc.shake_ly[1] = 60;
     damp_loc.shake = 0;
     damp_loc.used_codes = 0;
-    clip_timer = 0;
+    player.load_time = 0;
     player.nbullets_loaded = 3;
     player.bullets_loaded = player.bullets_selected = 0;
 }
@@ -2026,14 +2026,12 @@ void traversal_setdefaults(void)
 #include "keys.h"
 #include <stdlib.h>
 
-extern byte *g_dti, *command_table, *g_base_palette, *g_sky_pixels;
+extern byte *command_table, *g_sky_pixels;
 extern int command_size, g_sky_top_color, g_sky_bottom_color, g_sky_height, g_sky_wrap_width;
 extern int g_sky_horizon_row, g_sky_offset, sky_texture_offset;
 extern int secondary_top, secondary_bottom, sky_texture_shifted;
 extern alien_data aliens[400], *free_alien;
 extern Fan fans[32], *free_fan;
-extern byte *scope_main;
-extern Animation *bullet_camera_anim;
 extern struct AlienAnim *healthIdle, *healthRun;
 extern struct AlienAnim *thumperAnim, *holoAnim, *holodamp_inflate_anim;
 extern struct AlienAnim *wmibAnim, *nukeAnim, *strikeAnim;
@@ -2059,7 +2057,7 @@ void read_pickup_anims(void);
 
 
 
-#define DTI_SECTION(i) (g_dti + ((int *)g_dti)[i])
+#define DTI_SECTION(i) (arena_list.g_dti + ((int *)arena_list.g_dti)[i])
 #define EXTEND_COLOUR(v) do { (v) |= (v) << 8; (v) |= (v) << 16; } while (0)
 /* Reads the DTI sections through one cursor; workptr, an and hn are the PS1 locals' names. */
 static void traversal_load(void)
@@ -2103,7 +2101,7 @@ static void traversal_load(void)
     trav_init_sounds();
     loading_update_one(++step, total);
     sprintf(path, "%s\\LEVEL%d\\LEVEL%d.DTI", travname, level, level);
-    read_bin_file_levelx_mem(path, "TLEVEL.DTI", &g_dti, (Allocate)memblock_level);
+    read_bin_file_levelx_mem(path, "TLEVEL.DTI", &arena_list.g_dti, (Allocate)memblock_level);
     loading_update_one(++step, total);
     sprintf(path, "%s\\LEVEL%d\\LEVEL%dO.MTO", travname, level, level);
     load_overlay_init(path, "TLEVEL.mto");
@@ -2143,10 +2141,10 @@ static void traversal_load(void)
         green = *(int *)workptr; workptr += 4;
         blue = *(int *)workptr; workptr += 4;
         k = *(int *)workptr; workptr += 4;
-        glass_rgba_or_stream_alpha[i][0] = blue;
-        glass_rgba_or_stream_alpha[i][3] = k;
-        glass_rgba_or_stream_alpha[i][1] = green;
-        glass_rgba_or_stream_alpha[i][2] = red;
+        glass_rgba_or_stream_alpha.glass[i][0] = blue;
+        glass_rgba_or_stream_alpha.glass[i][3] = k;
+        glass_rgba_or_stream_alpha.glass[i][1] = green;
+        glass_rgba_or_stream_alpha.glass[i][2] = red;
     }
     damp_loc.lastloc = damp_loc.pos;
 
@@ -2166,7 +2164,7 @@ static void traversal_load(void)
         record += 8;
         arena->tfvertbase = NULL;
         arena->palette = NULL;
-        workptr = g_dti + *(int *)record;
+        workptr = arena_list.g_dti + *(int *)record;
         record += 4;
         arena->nhot = *(int *)workptr;
         arena->hotlist = (struct hotspot_struct *)(workptr + 4);
@@ -2597,6 +2595,8 @@ static void traversal_load(void)
 
 
 
+
+
     mem_free(loading.pict, SOURCE, __LINE__);
 }
 
@@ -2644,10 +2644,10 @@ void traversal_init(int flags)
     memcpy(menu_palette + 64 * 3, g_base_palette + 192, 576);
     resetPalette();
     COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[0], glass_rgba_or_stream_alpha[0][3], light_luts + 0);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[1], glass_rgba_or_stream_alpha[1][3], light_luts + 256);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[2], glass_rgba_or_stream_alpha[2][1], light_luts + 512);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha[3], glass_rgba_or_stream_alpha[3][3], light_luts + 768);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[0], glass_rgba_or_stream_alpha.glass[0][3], light_luts + 0);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[1], glass_rgba_or_stream_alpha.glass[1][3], light_luts + 256);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[2], glass_rgba_or_stream_alpha.glass[2][1], light_luts + 512);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[3], glass_rgba_or_stream_alpha.glass[3][3], light_luts + 768);
     if (!(flags & 2)) {
         show_arena(damp_loc.player_arena);
         if (damp_loc.arenashow) activate_arena(damp_loc.arenashow);
@@ -3196,7 +3196,7 @@ void traversal_action(void)
 #include "palette_win32.h"
 extern TexUV null_uv;
 extern unsigned renderer_options;
-extern RGBQUAD palette_effect, overlay_colour;
+extern RGBQUAD palette_effect;
 void sky_draw(POINT *, const POINT *);
 void begin_scene(void), end_scene(void);
 void set_eye(int), draw_bullet_views(int);
@@ -3221,8 +3221,8 @@ void draw_view(int eye, arena_struct *back, arena_struct *front)
         HandleAirstrikeTargetGFX();
     }
     if (palette_effect.rgbReserved && (renderer_options & 0x20000)) {
-        overlay_colour = palette_effect;
-        if (overlay_colour.rgbReserved) {
+        glass_rgba_or_stream_alpha.overlay_colour = palette_effect;
+        if (glass_rgba_or_stream_alpha.overlay_colour.rgbReserved) {
             Point3D2D corner[4];
             corner[0].sx = corner[2].sx = 0;
             corner[1].sx = corner[3].sx = 600;
@@ -4118,14 +4118,14 @@ void draw_sniper_bullets(void)
     float scale;
     if (!stereo_eye || !stereo) {
         if (player.bullets_loaded != player.bullets_selected) {
-            clip_timer += g_timing.g_frame_dt * 8.0;
-            if (clip_timer >= 3.0) {
+            player.load_time += g_timing.g_frame_dt * 8.0;
+            if (player.load_time >= 3.0) {
                 player.nbullets_loaded = 0;
                 player.bullets_loaded = player.bullets_selected;
             }
-        } else if (clip_timer > 0.0) {
-            clip_timer = clip_timer - (g_timing.g_frame_dt * 4.0);
-            if (clip_timer < 0.0) clip_timer = 0;
+        } else if (player.load_time > 0.0) {
+            player.load_time = player.load_time - (g_timing.g_frame_dt * 4.0);
+            if (player.load_time < 0.0) player.load_time = 0;
             if (player.nbullets_loaded != 3) {
                 if (!player.bullets_selected) {
                     ++player.nbullets_loaded;
@@ -4146,7 +4146,7 @@ void draw_sniper_bullets(void)
     begin_batch(&main_batch);
     if (drawscreen) {
         i = -1;
-        frame = clip_timer;
+        frame = player.load_time;
         DRAW_SetSortType(0);
         switch (player.bullets_loaded) {
         case 0: i = find_named_enemy("SW_SHOT"); break;
@@ -4211,7 +4211,7 @@ void HandleAirstrikeTargetGFX(void)
     int i, radius, ring, left, right, next, y, last, colour, length;
     Point3D2D b, a;
     if (!stereo_eye || !stereo) {
-        if (player.bullets_loaded == 5 && (!stereo_eye || !stereo) && clip_timer == 0.0) {
+        if (player.bullets_loaded == 5 && (!stereo_eye || !stereo) && player.load_time == 0.0) {
             damp_loc.airstrike = bullet_trace_airstrike_target(&damp_loc.strike_target);
             if (damp_loc.airstrike) {
                 scope_scale_x -= g_timing.g_frame_dt;
@@ -4312,22 +4312,22 @@ void BonesEffectAddPoint(int x, int y, int colour, short **rows)
     }
 }
 
-extern byte bones_colours[4][4];
+
 
 void CreateBonesEffectLuts(void)
 {
-    bones_colours[0][0] = bones_colours[0][1] =
-    bones_colours[1][0] = bones_colours[1][1] =
-    bones_colours[2][0] = bones_colours[2][1] =
-    bones_colours[3][0] = bones_colours[3][1] = 0;
-    bones_colours[0][2] = bones_colours[1][2] =
-    bones_colours[2][2] = bones_colours[3][2] = 200;
-    bones_colours[0][3] = 64;
-    bones_colours[1][3] = 96;
-    bones_colours[2][3] = 128;
-    bones_colours[3][3] = 196;
-    COL_GenerateTransparencyLUT(&bones_palette_tree, bones_colours[0], bones_colours[0][3], light_luts + 0x400);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, bones_colours[1], bones_colours[1][3], light_luts + 0x500);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, bones_colours[2], bones_colours[2][3], light_luts + 0x600);
-    COL_GenerateTransparencyLUT(&bones_palette_tree, bones_colours[3], bones_colours[3][3], light_luts + 0x700);
+    glass_rgba_or_stream_alpha.bones_colours[0][0] = glass_rgba_or_stream_alpha.bones_colours[0][1] =
+    glass_rgba_or_stream_alpha.bones_colours[1][0] = glass_rgba_or_stream_alpha.bones_colours[1][1] =
+    glass_rgba_or_stream_alpha.bones_colours[2][0] = glass_rgba_or_stream_alpha.bones_colours[2][1] =
+    glass_rgba_or_stream_alpha.bones_colours[3][0] = glass_rgba_or_stream_alpha.bones_colours[3][1] = 0;
+    glass_rgba_or_stream_alpha.bones_colours[0][2] = glass_rgba_or_stream_alpha.bones_colours[1][2] =
+    glass_rgba_or_stream_alpha.bones_colours[2][2] = glass_rgba_or_stream_alpha.bones_colours[3][2] = 200;
+    glass_rgba_or_stream_alpha.bones_colours[0][3] = 64;
+    glass_rgba_or_stream_alpha.bones_colours[1][3] = 96;
+    glass_rgba_or_stream_alpha.bones_colours[2][3] = 128;
+    glass_rgba_or_stream_alpha.bones_colours[3][3] = 196;
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.bones_colours[0], glass_rgba_or_stream_alpha.bones_colours[0][3], light_luts + 0x400);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.bones_colours[1], glass_rgba_or_stream_alpha.bones_colours[1][3], light_luts + 0x500);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.bones_colours[2], glass_rgba_or_stream_alpha.bones_colours[2][3], light_luts + 0x600);
+    COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.bones_colours[3], glass_rgba_or_stream_alpha.bones_colours[3][3], light_luts + 0x700);
 }

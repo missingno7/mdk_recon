@@ -15,6 +15,8 @@
 #include <math.h>
 #include <string.h>
 
+extern int scope_view;
+
 /* The DB labels at either end of the camera state correspond to
  * last_vpn and camera_alien in the console symbols. */
 alien_data *cutscene_camera_end;
@@ -33,8 +35,6 @@ typedef struct bsp_object {
 #pragma pack()
 
 extern int cutscene;
-extern int scope_view, camera_noroll, drawscreen;
-
 extern int damp_fadedout;
 extern void sniper_forceout(void), damp_chaingunsound(int), airstrike_anim(int);
 extern void finish_init(int show_flic);
@@ -44,7 +44,6 @@ extern void tgrav_alien(alien_data *), tinertia_alien(alien_data *), animate_ali
 extern void MDK_UpdateGameTimer(void);
 extern void CHUNK_ProcessChunkList(arena_struct *), FAN_HandleFans(arena_struct *);
 extern void save_stereo_camera(void), restore_stereo_camera(void), set_eye(int), draw_hud(void);
-extern int stereo, double_buffered;
 extern byte palette_changed;
 #include "palette.h"
 extern void move_video_view(long, long, long, long);
@@ -380,12 +379,12 @@ void muse_action(void)
     }
 
     muse_calc_camera();
-    camera_noroll = VIEW.vup_ang + VIEW.vup_off == 0;
+    GAME_STATE.camera_noroll = VIEW.vup_ang + VIEW.vup_off == 0;
     xform_set_scr(0);
     CHUNK_ProcessChunkList(damp_loc.player_arena);
     FAN_HandleFans(damp_loc.player_arena);
     for (i = 0; i < 2; i++) {
-        if (stereo) {
+        if (GAME_STATE.stereo) {
             if (i == 0) {
                 save_stereo_camera();
                 set_eye(-1);
@@ -394,7 +393,7 @@ void muse_action(void)
                 set_eye(1);
             }
         } else if (i == 1) break;
-        if (drawscreen) sky_draw(0, &sky_viewport);
+        if (GAME_STATE.drawscreen) sky_draw(0, &sky_viewport);
         muse_draw_arena(damp_loc.player_arena);
         draw_hud();
     }
@@ -414,7 +413,7 @@ void muse_action(void)
             y = 60;
         }
     }
-    if (drawscreen) {
+    if (GAME_STATE.drawscreen) {
         if (damp_loc.white_flash != damp_loc.last_white_flash || damp_loc.red_flash != damp_loc.last_red_flash) {
             set_palette_effect(damp_loc.white_flash, damp_loc.red_flash);
             damp_loc.last_white_flash = damp_loc.white_flash;
@@ -428,7 +427,7 @@ void muse_action(void)
             damp_loc.sshakex = x - 20;
             damp_loc.sshakey = y - 60;
             end_frame();
-        } else if (double_buffered) {
+        } else if (GAME_STATE.double_buffer) {
             move_video_view(x, y, damp_loc.shake_lx[1], damp_loc.shake_ly[1]);
         } else {
             move_video_view(x, y, damp_loc.shake_lx[0], damp_loc.shake_ly[0]);

@@ -7,7 +7,6 @@
 #include "video.h"
 #include "mdkfile.h"
 #include "savegame.h"
-#include "player.h"
 #pragma pack(1)
 extern FILE *saveFile;
 long saveSize;
@@ -34,6 +33,7 @@ unsigned CREATE_PTR(unsigned offset, unsigned base)
 }
 
 /* PC memory images in packets. Opaque ranges are fields not used by this TU. */
+#include "player.h"
 #include "traverse.h"
 #pragma pack(1)
 typedef struct { unsigned tag; int size; } Packet;
@@ -367,6 +367,7 @@ Packet packetTable[32] = {
     { PK_FAND, sizeof(Fan) }, { PK_BULL, sizeof(Bullet) }
 };
 extern int num_arenas;
+extern float town_ticks, town_duration, last_time_left;
 extern int scope_view, sky_mode, eventState;
 
 extern Point3D eventPosition;
@@ -374,7 +375,7 @@ extern alien_data *alternate_target;
 #pragma pack(1)
 #include "world.h"
 #pragma pack()
-extern void *command_table;
+extern byte *command_table;
 extern badguy enemies[];
 extern Bullet bullets[3];
 
@@ -468,7 +469,7 @@ void SAVE_WriteTravData(void)
         for (a = arena->alive_alien; a; a = a->next)
             a->saveId = id++;
     }
-    more.version = arena_list.fileVersion;
+    more.version = arena_list.command_size;
     more.ticks = town_ticks;
     more.duration = town_duration;
     more.last_time_left = last_time_left;
@@ -550,12 +551,12 @@ void SAVE_GameData(void)
     Game game;
     if (!simpleSave)
         game.state = 1003;
-    else if (game_state != 6)
+    else if (GAME_STATE.game_state != 6)
         game.state = 3;
     else
         game.state = 6;
     /* The PC writer leaves the reserved word untouched. */
-    game.level = level_index;
+    game.level = GAME_STATE.level_index;
     game.deaths = player.deaths;
     game.air_strike = player.air_strike;
     if (player.health > 100 || !simpleSave)
@@ -630,7 +631,7 @@ int SAVE_ReadTravData(void)
         return 0;
     MDK_SetupLevel(level_index);
     traversal_init(2);
-    if (more.version != arena_list.fileVersion) {
+    if (more.version != arena_list.command_size) {
         show_error("Mismatch Version on Save File");
         return 0;
     }
@@ -776,10 +777,10 @@ int SAVE_ReadGameData(void)
         return 0;
     simpleSave = game.state < 1000;
     if (simpleSave)
-        game_state = game.state;
+        GAME_STATE.game_state = game.state;
     else
-        game_state = game.state - 1000;
-    level_index = game.level;
+        GAME_STATE.game_state = game.state - 1000;
+    GAME_STATE.level_index = game.level;
     player.health = game.health;
     player.deaths = game.deaths;
     player.air_strike = game.air_strike;
@@ -967,7 +968,7 @@ extern void report_error(char *);
         header.step = rand();
         SAVE_WritePacket(PK_SAVE, &header);
         cipher = header;
-        if (game_state == 3) SAVE_WritePacket(PK_THMB, thumb); else SAVE_WritePacket(PK_THMB, thumb);
+        if (GAME_STATE.game_state == 3) SAVE_WritePacket(PK_THMB, thumb); else SAVE_WritePacket(PK_THMB, thumb);
         SAVE_GameData();
         SAVE_WritePacket(PK_SEND, NULL);
         SAVE_WriteClose();
@@ -1012,16 +1013,16 @@ int SAVE_LoadSavedGame(char *name)
     }
     closeSave();
     if (simpleSave) {
-        if (game_state == 3) {
-            MDK_SetupLevel(level_index);
+        if (GAME_STATE.game_state == 3) {
+            MDK_SetupLevel(GAME_STATE.level_index);
             traversal_init(0);
             return 1;
         }
-        if (game_state == 6) {
+        if (GAME_STATE.game_state == 6) {
             stats_init(1);
             return 1;
         }
-        if (game_state != 7) {
+        if (GAME_STATE.game_state != 7) {
             options_init(0);
             return 0;
         }

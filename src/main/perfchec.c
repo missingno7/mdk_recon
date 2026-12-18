@@ -39,7 +39,7 @@ static void speed_grid(void)
     a.position[2] = 100;
     b.position[2] = 75;
     c.position[2] = 50;
-    tri_is_floor = 0;
+    GAME_STATE.tri_is_floor = 0;
     for (y = 0; y < 8; ++y) {
         for (x = 0; x < 12; ++x) {
             /* Centre each rotated triangle in its grid cell. */
@@ -182,10 +182,10 @@ float measure_speed(void)
         gf_text_smallleft(0, 300, 330, text);
         end_frame();
 
-        saved = timer_mode;
-        timer_mode = 0;
+        saved = GAME_STATE.timer_mode;
+        GAME_STATE.timer_mode = 0;
         timer_frame();
-        timer_mode = saved;
+        GAME_STATE.timer_mode = saved;
 
         if (interval > 1.0) {
             if (perf_elapsed > 3 && fabs(speed - previous) / speed < 0.05)

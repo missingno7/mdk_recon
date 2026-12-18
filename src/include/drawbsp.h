@@ -9,8 +9,6 @@
 #include "bsp_object.h"
 #include "projected.h"
 
-extern int camera_noroll, tri_is_floor;
-extern int option_b, option_c; /* Password toggles for polygon sorting and part splitting. */
 extern int reverse_bsp_order;
 extern TexUV null_uv;
 void draw_damp(BspObject *);

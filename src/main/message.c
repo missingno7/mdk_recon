@@ -1,8 +1,9 @@
 /* Inferred path: main/message.c. */
+#include "state.h"
 #include "gf_text.h"
 #include "message.h"
 
-extern int stereo, stereo_eye;
+extern int stereo_eye;
 
 #define ZOOM_TIME 0.5
 #define ZOOM_IN 1
@@ -51,14 +52,14 @@ void HandleMessages(int draw)
                     gf_text_bigcen_zoom(0, 120 + f * 15, msg.lines[1], f);
                 }
             }
-            if (!stereo_eye || !stereo) {
+            if (!stereo_eye || !GAME_STATE.stereo) {
                 msg.zoomtime += g_timing.g_frame_dt;
                 if (msg.zoomtime > ZOOM_TIME)
                     msg.zoomtime = ZOOM_TIME;
             }
         } else {
             if (draw) {
-                if (stereo) {
+                if (GAME_STATE.stereo) {
                     if (msg.nlines == 1)
                         gf_text_bigcen_zoom(0, 120, msg.lines[0], 1);
                     else {
@@ -74,7 +75,7 @@ void HandleMessages(int draw)
                     }
                 }
             }
-            if (!stereo_eye || !stereo) {
+            if (!stereo_eye || !GAME_STATE.stereo) {
                 msg.time -= time;
                 if (msg.time < 0.0)
                     msg.time = 0;
@@ -90,7 +91,7 @@ void HandleMessages(int draw)
                 gf_text_bigcen_zoom(0, 120 + f * 15, msg.lines[1], f);
             }
         }
-        if (!stereo_eye || !stereo) {
+        if (!stereo_eye || !GAME_STATE.stereo) {
             msg.zoomtime -= g_timing.g_frame_dt;
             if (msg.zoomtime < 0.0)
                 msg.zoomtime = 0;

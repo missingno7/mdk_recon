@@ -62,7 +62,7 @@ void hide_window_cursor(void)
 __inline void quit_window(WPARAM wparam, LPARAM lparam)
 {
     PostQuitMessage(0);
-    quit_game = 1;
+    GAME_STATE.quit_game = 1;
 }
 
 void center_window_cursor(void)

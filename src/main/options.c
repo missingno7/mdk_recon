@@ -5,7 +5,7 @@
 #include "video.h"
 #include "mdkmem.h"
 int front_row = 0, playing_intro = 0, archive_open = 0;
-extern int intro_active;
+
 static float intro_time;
 #include "mdkfile.h"
 #include "savegame.h"
@@ -105,7 +105,7 @@ static int requested_level;
 void options_init(int intro)
 {
     char path[256];
-    game_state = 0;
+    GAME_STATE.game_state = 0;
     requested_level = 0;
     can_skip = 0;
     resume_available = 0;
@@ -127,7 +127,7 @@ void options_init(int intro)
             binfile_get_raw("INTRO2", &second_intro);
         else
             second_intro = NULL;
-        intro_active = 1;
+        GAME_STATE.intro_active = 1;
     } else {
         options_setup_display();
     }
@@ -174,8 +174,8 @@ void options_openflic_nodisplay(char *path)
         end_frame();
         pumpEvents();
         mouse_key_read();
-        blink_counter += g_timing.g_frame_ticks;
-        ++frame_count;
+        GAME_STATE.blink_counter += g_timing.g_frame_ticks;
+        ++GAME_STATE.frame_count;
         if (skip_key && can_skip) {
             fclose(f);
             return;
@@ -275,7 +275,7 @@ void options_action(void)
         options_stop_sound();
         if (measure_speed() < 30.0) {
             report_error(gf_text_find("FAIL486"));
-            quit_game = 1;
+            GAME_STATE.quit_game = 1;
             return;
         }
         GAME_STATE.check_speed = 0;
@@ -338,7 +338,7 @@ void options_action(void)
         } else if (front_row == 3) {
             optmenu_init();
         } else {
-            quit_game = 1;
+            GAME_STATE.quit_game = 1;
             options_finit();
         }
         return;
@@ -568,7 +568,7 @@ void options_runintro1(void)
         playing_intro = 0;
         clearVideo();
         options_setup_display();
-        intro_active = 0;
+        GAME_STATE.intro_active = 0;
     }
     if (!skip_key) can_skip = 1;
 }
@@ -673,7 +673,7 @@ void options_runintro2(void)
         clearVideo();
         write_palette(0, 256, menu_palette);
         options_setup_display();
-        intro_active = 0;
+        GAME_STATE.intro_active = 0;
     }
     if (!skip_key) can_skip = 1;
 }
@@ -741,7 +741,7 @@ void intro_playmate(void)
         }
         clearVideo();
         options_setup_display();
-        intro_active = 0;
+        GAME_STATE.intro_active = 0;
     }
     if (!skip_key) can_skip = 1;
 }

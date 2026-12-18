@@ -12,7 +12,8 @@
 
 #include "mdktime.h"
 #include "mdkstate.h"
-extern int cpu_type;
+
+extern int timer_mode, drawscreen;
 extern unsigned short palette_remap[];
 
 int SAVE_ReadPacket(unsigned, void *);
@@ -61,7 +62,7 @@ void TIMER_update_framerate(void)
 
     if (demo.playing) {
         TIMER_do_framerate(&playback);
-        drawscreen = 1;
+        GAME_STATE.drawscreen = 1;
         if (!SAVE_ReadPacket(RATE, &g_timing.frame.rate)) {
             sprintf(message, "FATAL - cannot find framerate");
             debug_error(message);
@@ -80,12 +81,12 @@ void TIMER_update_framerate(void)
                 return;
             }
             skipped++;
-            drawscreen = 0;
+            GAME_STATE.drawscreen = 0;
         } else {
             skipped = 0;
         }
     } else {
-        drawscreen = 1;
+        GAME_STATE.drawscreen = 1;
         TIMER_do_framerate(&g_timing);
         if (demo.recording)
             SAVE_WritePacket(RATE, &g_timing.frame.rate);
@@ -139,14 +140,14 @@ void TIMER_fillout_framerate(FrameTimer *t)
 
 void TIMER_wait_frame(void)
 {
-    int saved_mode = timer_mode;
-    int saved_draw = drawscreen;
+    int saved_mode = GAME_STATE.timer_mode;
+    int saved_draw = GAME_STATE.drawscreen;
 
-    drawscreen = 1;
-    timer_mode = 1;
+    GAME_STATE.drawscreen = 1;
+    GAME_STATE.timer_mode = 1;
     TIMER_do_framerate(&g_timing);
-    timer_mode = saved_mode;
-    drawscreen = saved_draw;
+    GAME_STATE.timer_mode = saved_mode;
+    GAME_STATE.drawscreen = saved_draw;
 }
 
 void timer_init(void)
@@ -159,7 +160,7 @@ void timer_start(void)
 
 unsigned timer_now(void)
 {
-    unsigned family = cpu_type & ~0xff00u;
+    unsigned family = GAME_STATE.cpu_type & ~0xff00u;
     if (family >= 5 && family <= 15)
         return inasm_timestamp();
     return 0;

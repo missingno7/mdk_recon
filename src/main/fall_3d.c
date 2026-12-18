@@ -18,11 +18,12 @@ void HUD_FreeBitmaps(void);
 void explosion_textures_finit(void);
 void sound_free_base1(void);
 void options_init_fx(void);
-
+extern int stereo_enabled, stereo, skill;
+extern signed char game_state;
 extern ColourTree bones_palette_tree;
 extern byte *light_luts;
 /* Five glass colours, 24 haze levels, then eight steps to white. */
-extern Colour glass_rgba_or_stream_alpha[];
+
 /* Haze, the two view vectors and radar_ring follow oba_names in the PC image.
  * Externs describe references while storage ownership remains open. */
 extern byte haze_blend[24];
@@ -46,7 +47,6 @@ alien_data *FALL3D_HandlePlayer(alien_data *me);
 void FALL3D_RenderLandscape(void);
 
 
-extern int stereo_enabled;
 extern char *hud_bitmap_names[];
 /* PC enemy slots selected by the fall model table and the clone callers. */
 #define fall_radar_model enemies[2]
@@ -113,21 +113,21 @@ void FALL3D_Init(void)
         aliens[i].next = &aliens[i + 1];
     free_alien = aliens;
     invulnerable_time = 0;
-    if (level_index >= 4)
+    if (GAME_STATE.level_index >= 4)
         fall.lastfreefall = 1;
     else
         fall.lastfreefall = 0;
     STREAMER_InitStreamers();
     setup_material_textures(0);
-    sprintf(name, "FALL3D\\FALL3D_%d.MTI", level_index + 1);
+    sprintf(name, "FALL3D\\FALL3D_%d.MTI", GAME_STATE.level_index + 1);
     load_mats_level_mem(name, (Allocate)memblock_level);
     binfile_init_level("FALL3D\\FALL3D.BNI");
     read_pickup_anims();
-    sprintf(name, "FALLP%d", level_index + 1);
+    sprintf(name, "FALLP%d", GAME_STATE.level_index + 1);
     binfile_get_raw(name, &fall.lut);
-    sprintf(name, "LEVEL%d", level_index + 1);
+    sprintf(name, "LEVEL%d", GAME_STATE.level_index + 1);
     CHUNK_FindBitmap(name, &fall.bg, fall.introsize[2]);
-    sprintf(name, "POD%d", level_index + 1);
+    sprintf(name, "POD%d", GAME_STATE.level_index + 1);
     CHUNK_FindBitmap(name, &fall.pod, fall.introsize[2]);
     fall.lastpodline = 1024;
     fall.lut[0] = fall.lut[1] = fall.lut[2] = 0;
@@ -143,7 +143,7 @@ void FALL3D_Init(void)
                        &fall.introsize[0][2], &fall.introgfx[0]);
     fall.introlut[0] = fall.introlut[1] = fall.introlut[2] = 0;
     for (i = 0; i < 8; i++) {
-        sprintf(name, "L%d_C000%d", level_index + 1, i + 1);
+        sprintf(name, "L%d_C000%d", GAME_STATE.level_index + 1, i + 1);
         CHUNK_FindBitmap(name, &fall.citygfx[i], fall.citysize);
     }
     binfile_get_bmsz("PICK", &fall.picksize[0], &fall.picksize[1], &fall.picksize[2], &fall.pickgfx);
@@ -191,7 +191,7 @@ void FALL3D_Init(void)
     binfile_get_raw("KURTANIM", (byte **)&fall.fly_anim);
     binfile_get_raw("KURT_HIT", (byte **)&fall.hit_anim);
     binfile_get_raw("BONESANM", (byte **)&fall.bones_anim);
-    sprintf(name, "FALLPU_%d", level_index + 1);
+    sprintf(name, "FALLPU_%d", GAME_STATE.level_index + 1);
     fall.poweruplist = NULL;
     binfile_get_raw(name, (byte **)&fall.poweruplist);
     if (!fall.poweruplist)
@@ -221,30 +221,30 @@ void FALL3D_Init(void)
     FALL3D_StartWind();
     switch (skill) {
     case 0:
-        fall.radarspeed = 2000.0 / 17 + level_index * (2000.0 / 17) * 0.1;
-        fall.missileaimoffset = 7.5 - level_index;
-        fall.missilesperradar = 2 + level_index / 5;
-        fall.missilegap = 32 - level_index;
-        fall.radargap = 63 - level_index * 3;
+        fall.radarspeed = 2000.0 / 17 + GAME_STATE.level_index * (2000.0 / 17) * 0.1;
+        fall.missileaimoffset = 7.5 - GAME_STATE.level_index;
+        fall.missilesperradar = 2 + GAME_STATE.level_index / 5;
+        fall.missilegap = 32 - GAME_STATE.level_index;
+        fall.radargap = 63 - GAME_STATE.level_index * 3;
         break;
     case 1:
-        fall.radarspeed = 2000.0 / 17 + level_index * (2000.0 / 17) * 0.2;
-        fall.missileaimoffset = 6.5 - level_index;
-        fall.missilesperradar = 2 + level_index / 3;
-        fall.missilegap = 32 - level_index * 3;
-        fall.radargap = 63 - level_index * 7;
+        fall.radarspeed = 2000.0 / 17 + GAME_STATE.level_index * (2000.0 / 17) * 0.2;
+        fall.missileaimoffset = 6.5 - GAME_STATE.level_index;
+        fall.missilesperradar = 2 + GAME_STATE.level_index / 3;
+        fall.missilegap = 32 - GAME_STATE.level_index * 3;
+        fall.radargap = 63 - GAME_STATE.level_index * 7;
         break;
     case 2:
-        fall.radarspeed = 2000.0 / 17 + level_index * (2000.0 / 17) * 0.333333333333333333;
-        fall.missileaimoffset = 5.5 - level_index;
-        fall.missilesperradar = 2 + level_index / 2;
-        fall.missilegap = 32 - level_index * 5;
-        fall.radargap = 63 - level_index * 9;
+        fall.radarspeed = 2000.0 / 17 + GAME_STATE.level_index * (2000.0 / 17) * 0.333333333333333333;
+        fall.missileaimoffset = 5.5 - GAME_STATE.level_index;
+        fall.missilesperradar = 2 + GAME_STATE.level_index / 2;
+        fall.missilegap = 32 - GAME_STATE.level_index * 5;
+        fall.radargap = 63 - GAME_STATE.level_index * 9;
         break;
     }
     clearVideo();
     setPalette(fall.introlut);
-    if (level_index == 0)
+    if (GAME_STATE.level_index == 0)
         GenerateMessage("FALL_T1", 1, 3.0f);
     DRAW_SetSortType(0);
     if (stereo_enabled)
@@ -263,26 +263,26 @@ void FALL3D_GenerateLUTs(byte *pal)
     }
     COL_GeneratePaletteTree(&bones_palette_tree, templut);
 
-    glass_rgba_or_stream_alpha[0].flags = 48;
-    glass_rgba_or_stream_alpha[1].flags = 64;
-    glass_rgba_or_stream_alpha[2].flags = 80;
-    glass_rgba_or_stream_alpha[3].flags = 96;
-    glass_rgba_or_stream_alpha[4].flags = 128;
+    glass_rgba_or_stream_alpha.fall[0].flags = 48;
+    glass_rgba_or_stream_alpha.fall[1].flags = 64;
+    glass_rgba_or_stream_alpha.fall[2].flags = 80;
+    glass_rgba_or_stream_alpha.fall[3].flags = 96;
+    glass_rgba_or_stream_alpha.fall[4].flags = 128;
     for (i = 0; i < 5; ++i) {
-        glass_rgba_or_stream_alpha[i].r = glass_rgba_or_stream_alpha[i].b = 0;
-        glass_rgba_or_stream_alpha[i].g = 255;
-        COL_GenerateTransparencyLUT(&bones_palette_tree, &glass_rgba_or_stream_alpha[i],
-                                   glass_rgba_or_stream_alpha[i].flags,
+        glass_rgba_or_stream_alpha.fall[i].r = glass_rgba_or_stream_alpha.fall[i].b = 0;
+        glass_rgba_or_stream_alpha.fall[i].g = 255;
+        COL_GenerateTransparencyLUT(&bones_palette_tree, &glass_rgba_or_stream_alpha.fall[i],
+                                   glass_rgba_or_stream_alpha.fall[i].flags,
                                    light_luts + i * 256);
     }
 
     fall.cloudLUTs = light_luts + 4 * 256;
     templut[0].b = templut[0].g = templut[0].r = 255;
     for (i = 0; i < 24; ++i) {
-        glass_rgba_or_stream_alpha[5 + i].r =
-            glass_rgba_or_stream_alpha[5 + i].g =
-            glass_rgba_or_stream_alpha[5 + i].b = 255;
-        glass_rgba_or_stream_alpha[5 + i].flags = haze_blend[i];
+        glass_rgba_or_stream_alpha.fall[5 + i].r =
+            glass_rgba_or_stream_alpha.fall[5 + i].g =
+            glass_rgba_or_stream_alpha.fall[5 + i].b = 255;
+        glass_rgba_or_stream_alpha.fall[5 + i].flags = haze_blend[i];
         COL_GenerateTransparencyLUT(&bones_palette_tree, templut, haze_blend[i],
                                    fall.cloudLUTs + (i + 1) * 256);
     }
@@ -291,10 +291,10 @@ void FALL3D_GenerateLUTs(byte *pal)
 
         weight = 8 - i;
         red = (255 * weight) >> 3;
-        glass_rgba_or_stream_alpha[29 + i].r = templut[0].r = red;
-        glass_rgba_or_stream_alpha[29 + i].b = templut[0].b = 255;
-        glass_rgba_or_stream_alpha[29 + i].g = templut[0].g = 255;
-        glass_rgba_or_stream_alpha[29 + i].flags = weight = (weight * haze_blend[20] + i * 255) >> 3;
+        glass_rgba_or_stream_alpha.fall[29 + i].r = templut[0].r = red;
+        glass_rgba_or_stream_alpha.fall[29 + i].b = templut[0].b = 255;
+        glass_rgba_or_stream_alpha.fall[29 + i].g = templut[0].g = 255;
+        glass_rgba_or_stream_alpha.fall[29 + i].flags = weight = (weight * haze_blend[20] + i * 255) >> 3;
         COL_GenerateTransparencyLUT(&bones_palette_tree, templut, weight,
                                    fall.cloudLUTs + (i + 25) * 256);
     }
@@ -306,7 +306,7 @@ alien_data *FALL3D_GetAlien(alien_data *parent)
 
     if (!me) {
         debug_error("No free aliens");
-        quit_game = 1;
+        GAME_STATE.quit_game = 1;
         return NULL;
     }
 
@@ -774,7 +774,7 @@ void FALL3D_RenderFrame(int skull)
 
     FALL3D_RenderLandscape();
     FALL3D_RenderAliens();
-    HandleMessages(drawscreen);
+    HandleMessages(GAME_STATE.drawscreen);
     draw_hud();
     draw_pickups();
     if (skull > 0) {
@@ -2203,7 +2203,7 @@ alien_data *FALL3D_CreateRadar(void)
     return me;
 }
 
-extern struct FallControl { float x, max_x, y, max_y; } fall_control;
+#include "control_data.h"
 void control_freefall(alien_data *);
 void DAMP_PickupControls(void);
 void DAMP_AddToInertia(float *velocity, float acceleration, float limit);
@@ -2230,12 +2230,12 @@ alien_data *FALL3D_HandlePlayer(alien_data *me)
         FALL_VEL(me).x = (FALL_VEL(me).x - 2.0 * FALL_POS(me).x) * 0.5;
         FALL_VEL(me).y = (FALL_VEL(me).y - 2.0 * FALL_POS(me).y) * 0.5;
     } else {
-        if (fall_control.x)
-            DAMP_AddToInertia(&FALL_VEL(me).x, fall_control.x, fall_control.max_x);
+        if (control.fall_x_accel)
+            DAMP_AddToInertia(&FALL_VEL(me).x, control.fall_x_accel, control.fall_x_max);
         else
             DAMP_LoseInertia(&FALL_VEL(me).x, 200.0f / 17.0f);
-        if (fall_control.y)
-            DAMP_AddToInertia(&FALL_VEL(me).y, fall_control.y, fall_control.max_y);
+        if (control.fall_y_accel)
+            DAMP_AddToInertia(&FALL_VEL(me).y, control.fall_y_accel, control.fall_y_max);
         else
             DAMP_LoseInertia(&FALL_VEL(me).y, 200.0f / 17.0f);
     }

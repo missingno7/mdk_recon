@@ -16,8 +16,8 @@ void test_mouse(void)
 {
     int x, y;
     gf_rect(2, 50, 110, 150, 210);
-    x = mouse.mouse_dx * 50 / mousewxscale[0];
-    y = mouse.mouse_dy * 50 / mousewxscale[1];
+    x = mouse.mouse_dx * 50 / config.mousewxscale[0];
+    y = mouse.mouse_dy * 50 / config.mousewxscale[1];
     if (x > 50) x = 50;
     if (x < -50) x = -50;
     if (y > 50) y = 50;
@@ -78,7 +78,7 @@ static int mouse_axes;
 /* 0042a0d4 */
 void open_mouse(void)
 {
-    menu_mode = 4;
+    GAME_STATE.menu_mode = 4;
     mouse_row = 0;
     mouse_column = 0;
     mouse_axes = 3;
@@ -89,9 +89,9 @@ void open_mouse(void)
 void click_a(int row, int direction)
 {
     int axis = row - 4;
-    char *p = mousewaxesmap;
-    while (axis >= strlen(mousewaxesmap))
-        strcat(mousewaxesmap, "0");
+    char *p = config.mousewaxesmap;
+    while (axis >= strlen(config.mousewaxesmap))
+        strcat(config.mousewaxesmap, "0");
     p += axis;
     if (direction == -1) {
         if (*p == '0') *p = 'H';
@@ -106,23 +106,23 @@ void click_a(int row, int direction)
             if (*p < 'A' || *p > 'H') *p = '0';
         }
     }
-    config_changed = 1;
+    config.modified = 1;
 }
 
 /* 0042a1e4 */
 void toggle_mouse_button(int action, int button)
 {
-    int *p = &mousewbuttmapa[button];
+    int *p = &config.mousewbuttons[button];
     if (!(*p & (1 << action)))
         *p &= ~exclusive_buttons[action];
     *p ^= 1 << action;
-    config_changed = 1;
+    config.modified = 1;
 }
 
 /* 0042a238 */
 void close_mouse(void)
 {
-    menu_mode = 11;
+    GAME_STATE.menu_mode = 11;
 }
 
 #include <stdio.h>
@@ -136,7 +136,7 @@ void optmouse_action(void)
     char *map;
 
     if (escape_key) {
-        menu_mode = 11;
+        GAME_STATE.menu_mode = 11;
         return;
     }
     if (options_up() && --mouse_row < 0) mouse_row = mouse_axes + 19;
@@ -165,12 +165,12 @@ void optmouse_action(void)
     if (options_left()) {
         switch (mouse_row) {
         case 1:
-            mouseon = !mouseon;
-            config_changed = 1;
+            config.mouseon = !config.mouseon;
+            config.modified = 1;
             break;
         case 2:
-            mouseyreversed = !mouseyreversed;
-            config_changed = 1;
+            config.mouseyreversed = !config.mouseyreversed;
+            config.modified = 1;
             break;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
@@ -182,12 +182,12 @@ void optmouse_action(void)
     if (options_right()) {
         switch (mouse_row) {
         case 1:
-            mouseon = !mouseon;
-            config_changed = 1;
+            config.mouseon = !config.mouseon;
+            config.modified = 1;
             break;
         case 2:
-            mouseyreversed = !mouseyreversed;
-            config_changed = 1;
+            config.mouseyreversed = !config.mouseyreversed;
+            config.modified = 1;
             break;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
@@ -201,15 +201,15 @@ void optmouse_action(void)
         case 0:
             break;
         case 1:
-            mouseon = !mouseon;
-            config_changed = 1;
+            config.mouseon = !config.mouseon;
+            config.modified = 1;
             break;
         case 2:
-            mouseyreversed = !mouseyreversed;
-            config_changed = 1;
+            config.mouseyreversed = !config.mouseyreversed;
+            config.modified = 1;
             break;
         case 3:
-            menu_mode = 11;
+            GAME_STATE.menu_mode = 11;
             return;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
@@ -220,12 +220,12 @@ void optmouse_action(void)
     }
     start_frame();
     mouse_item(0, "JOY_TEST");
-    mouse_item(1, mouseon ? "M_ENA" : "M_DIS");
-    mouse_item(2, mouseyreversed ? "M_REV" : "M_NORM");
+    mouse_item(1, config.mouseon ? "M_ENA" : "M_DIS");
+    mouse_item(2, config.mouseyreversed ? "M_REV" : "M_NORM");
     mouse_item(3, "JOY_QUIT");
     mouse_menu_row(-1, "JOY_B", mouse.keys, mouse_buttons, -1);
     for (i = 0; i < 16; ++i) {
-        int *binding = mousewbuttmapa;
+        int *binding = config.mousewbuttons;
         buttons = 0;
         for (j = 0; j < mouse_buttons; ++j)
             if (binding[j] & (1 << i)) buttons |= 1 << j;
@@ -235,14 +235,14 @@ void optmouse_action(void)
         else
             mouse_menu_row(i, action, buttons, mouse_buttons, -1);
     }
-    map = mousewaxesmap;
+    map = config.mousewaxesmap;
     for (i = 0; i < mouse_axes; ++i) {
         ch = *map;
         if (ch) ++map;
         if (ch < 'A' || ch > 'H') ch = '0';
         sprintf(axis, "JOY_A%c", ch);
         sprintf(label, "JOY_AX%d", i);
-        value = mouse.delta[i] / mousewxscale[i];
+        value = mouse.delta[i] / config.mousewxscale[i];
         if (value > 1.0) value = 1;
         else if (value < -1.0) value = -1;
         mouse_a_item(i, label, axis, value);

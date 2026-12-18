@@ -91,8 +91,8 @@ struct Texture {
     unsigned int last_frame;
 };
 
-typedef struct { byte b, g, r, a; } RenderColor;
 #pragma pack()
+#include "glass.h"
 
 enum {
     OP_LINE = 2, OP_TRIANGLE = 3, OP_LIGHT_STATE = 7, OP_RENDER_STATE = 8,

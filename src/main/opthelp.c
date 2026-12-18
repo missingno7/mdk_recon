@@ -10,20 +10,20 @@ extern int previous_mode;
 /* 00425e70 */
 void opthelp_init(void)
 {
-    if (game_state && !menu_mode)
+    if (GAME_STATE.game_state && !GAME_STATE.menu_mode)
         SOUND_Pause();
-    previous_mode = menu_mode;
-    menu_mode = 10;
+    previous_mode = GAME_STATE.menu_mode;
+    GAME_STATE.menu_mode = 10;
     clearVideo();
 }
 
 /* 00425eac */
 void opthelp_finit(void)
 {
-    menu_mode = previous_mode;
-    if (game_state && !menu_mode) {
+    GAME_STATE.menu_mode = previous_mode;
+    if (GAME_STATE.game_state && !GAME_STATE.menu_mode) {
         SOUND_Resume();
-        if (game_state == 3)
+        if (GAME_STATE.game_state == 3)
             traversal_resume();
     }
 }
