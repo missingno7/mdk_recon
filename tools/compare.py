@@ -370,6 +370,19 @@ class Comparison:
             add = struct.unpack_from("<I",got,i)[0]
             target = self.resolve(f, add, (si,lo if public is None else public))
             label = self.m.target_name(f)
+            # DX3 formats are COFF data in AUTO. No catalog or runtime binding.
+            if (target is None and self.tu == "src/share/wininput.c"
+                    and self.img.name == "mdkd3d" and self.m.dialect == "intel"
+                    and va == 0x46ea04 and hi-lo == 484 and public == lo
+                    and self.publics.get("init_direct_input_") == (si, lo, False)
+                    and self.placed.get("init_direct_input_") == va
+                    and (site, label) in ((0x46eb28, "_c_dfDIMouse"),
+                                          (0x46eb62, "_c_dfDIKeyboard"))
+                    and label not in self.publics and f.target[0] == 6
+                    and f.loc == 9 and not f.self_rel and add == f.disp == 0):
+                import dx3sdk
+                target = dx3sdk.verify(self.img, self.funcs, label)
+                self.depend(label, target, "dx3-format")
             if target is None:
                 missing.append(f"{site:08x} {label}")
                 if f.target[0]&3==2 and label not in self.publics and not label.startswith("__imp_"):
@@ -408,8 +421,29 @@ class Comparison:
                 and self.img.read_va(0x415417,2).hex()=="74b9"
                 and self.img.read_va(0x4153d2,9).hex()=="8d65f05f5e595b5dc3")
 
+    def endlev_tail(self, owner, si, lo):
+        # D18 extension for one nonadjacent owner. The three JEs are
+        # segment-relative instruction bytes, not OMF target fixups.
+        start, reader, tail = 0x40af9c, 0x40b438, 0x40b18d
+        data = self.m.segments[si].data
+        return (self.img.name=="mdkd3d" and self.tu=="src/main/endlev.c"
+                and owner is not None and owner["va"]==start
+                and owner["status"]=="STRICT" and owner["name"] in self.claims
+                and self.publics[owner["name"]][0]==si and owner["size"]==668
+                and lo-owner["offset"]==reader-start
+                and self.funcs[reader].get("range_conflicts")==["0040b18d"]
+                and self.funcs[reader]["end"]=="0040b4e8" and 0x40b4e8 in self.funcs
+                and self.funcs[reader]["callers"]==["0040c64b"]
+                and self.img.read_va(0x40c64b,5).hex()=="e8e8edffff"
+                and 0x40af8c in self.sites and self.img.u32_va(0x40af8c)==start
+                and all(self.img.read_va(v,8).hex()=="5589e55351525657" for v in (start,reader))
+                and self.img.read_va(tail,10).hex()=="8d65ec5f5e5a595b5dc3"
+                and all(data[lo+p-reader:lo+p-reader+6]==self.img.read_va(p,6)
+                        ==struct.pack("<BBi",0x0f,0x84,tail-p-6)
+                        for p in (0x40b44f,0x40b45c,0x40b467)))
+
     def reports(self):
-        prior = None
+        prior = endlev_owner = None
         for name, si, lo, hi in self.extents:
             va = self.placed[name]
             row = dict(name=name, va=va, size=hi-lo, local=self.publics[name][2],
@@ -438,6 +472,10 @@ class Comparison:
                     row["held"] = True
                     if entry.get("held_evidence"):
                         row["held-boundary"] = entry["held_evidence"]
+                    elif (va==0x40b438 and name=="ENDLEV_PlacePolys_"
+                          and self.endlev_tail(endlev_owner,si,lo)):
+                        row["held-boundary"] = "shared return 0040b18d owned by 0040af9c"
+                        self.dependencies.extend(endlev_owner["dependencies"])
                     elif self.shared_tail(prior,si,lo,va):
                         row["held-boundary"] = "shared return 004153d2 owned by 00415368"
                         self.dependencies.extend(prior["dependencies"])
@@ -481,6 +519,8 @@ class Comparison:
             restored = oracle_patches.restored(row,self.patches)
             if restored:
                 row.update(status="STRICT_RESTORED",restored_sites=restored)
+            if name=="splitPoly_":
+                endlev_owner = row
             prior = row
             yield row
 

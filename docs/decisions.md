@@ -952,3 +952,29 @@ Before the push `verify.py --objcert` refused with "derivation differs from froz
   call the library function there. The frozen record held the mistake of our draft.
 - Correction: these 68 `module_rank` numbers in research/idata1/order.json, each lower by one, nothing else. No field leaves the comparison and no check is relaxed. It changes a frozen reference, so the user approved this one edit separately (2026-12-17). The script checked that every other compared field was equal.
 - **General:** the place of a library module in the original image tells which function was the first to need it. This can refute or support a library call in a draft.
+## D52 (approved by the user 2026-12-18): ENDLEV_PlacePolys_ may end in splitPoly_'s return (D18 addendum)
+
+ENDLEV_PlacePolys_ 0040b438 has three `je` jumps (0040b44f/45c/467) whose rel32 targets the epilogue 0040b18d of splitPoly_ 0040af9c,
+five publics earlier in the same CODE segment of src/main/endlev.c. D18's shared_tail only recognises the immediately preceding owner, so
+the gate held the reader even with every byte equal. tools/compare.py `endlev_tail` admits exactly this case and nothing else: image mdkd3d,
+TU src/main/endlev.c, reader 0040b438 with range conflict [0040b18d] and end 0040b4e8, sole caller CALL 0040c64b, HIGHLOW 0040af8c naming
+the owner, owner STRICT, claimed, 668 bytes and at the right offset, both frames `5589e55351525657`, the tail `8d65ec5f5e5a595b5dc3`, and
+each of the three jumps equal in the object and the image. The return is charged once, to splitPoly_; the reader takes the owner's
+dependencies. Any altered displacement, wrong TU, missing owner claim, altered tail or changed conflict refuses (research/held2/replay.py).
+The source correction (draw_arena_current, the fourth vertex, BSP_PutObjectAtNode's node index) is research/round6/r6bind/endlev.patch.
+Not yet published: completing endlev.c closes the D39 interval between cyl_coll.c and drawbsp.c, where demoPalette/demoBitmap (demo.c)
+and tumbleMatrices (endlev.c) are declared extern but defined by no unit, and the walk refuses to drop cyl_coll's binding. That is a
+data-ownership task, not a reason to relax D39.
+
+## D53 (approved by the user 2026-12-18): the DirectX 3 SDK supplies the DirectInput data formats
+
+MDKD3D was built against DirectX 3 (research/dx3, research/dx3bind): DX3 dinput.lib's dilib1.obj/dilib2.obj equal `_c_dfDIMouse` 00484ad0
+and `_c_dfDIKeyboard` 00484b60 in every byte and relocation, DX3 dxguid.lib the six GUIDs, while DX5 differs at seven mouse bytes
+(DIDFT_ANYINSTANCE). Independent of the tables: the game's D3DDEVICEDESC is 172 bytes and DDCAPS 316 bytes (DX3 layouts) and
+init_direct_input_ passes DIRECTINPUT_VERSION 0x0300. DX3 and DX5 import libraries give the same .idata, so D34 is unaffected.
+tools/dx3sdk.py validates the two library members (SHA-256 pins, COFF layout, payloads, unique placement, exact HIGHLOW multiset, DIR32
+targets and addends, GUID payloads) and tools/compare.py uses it for exactly two absolute zero-addend fields of one reader:
+0046eb28 `_c_dfDIMouse` and 0046eb62 `_c_dfDIKeyboard` in init_direct_input_ 0046ea04, src/share/wininput.c. No generic AUTO-data or
+runtime credit; placement of the tables remains the validator's stated hypothesis.
+The libraries are not in C:\tools: download archive.org/details/directx3sdk `DIRECTX3.rar` (SHA-1 11b777e71afaba9cdad6e3f90c6959dd1fe15c9a)
+and extract DIRECTX3\SDK\LIB\DINPUT.LIB and DXGUID.LIB with 7-Zip to extracted/dx3sdk/sdk30/ (3.0a, directx3asdk, has identical libraries).

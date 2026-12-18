@@ -9467,6 +9467,11 @@
      "size": 252,
      "local": false
     },
+    "init_direct_input_": {
+     "va": "0046ea04",
+     "size": 484,
+     "local": false
+    },
     "shutdown_direct_input_": {
      "va": "0046ebe8",
      "size": 125,
@@ -63330,6 +63335,27 @@
   "0046e8c8": {
    "tu": "src/share/wininput.c",
    "public": "joystick_caps_",
+   "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+   "base": "0057ffc0",
+   "size": 64,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0046e4b0",
+     "site": "0046e620",
+     "offset": 0
+    },
+    {
+     "reader": "0046e4b0",
+     "site": "0046e547",
+     "offset": 24
+    }
+   ]
+  },
+  "0046ea04": {
+   "tu": "src/share/wininput.c",
+   "public": "init_direct_input_",
    "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
    "base": "0057ffc0",
    "size": 64,
