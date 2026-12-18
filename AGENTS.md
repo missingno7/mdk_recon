@@ -6,7 +6,8 @@ oracle. Proof is strict and per function first, then per object (TU), later per 
 
 ## Hard rules
 - `assets/` holds the original files. Read-only: never modify, patch, move or run them. Their hashes are in
-  `config/asset_hashes.json`. Derived copies go to `extracted/` (regenerable, never committed).
+  `config/asset_hashes.json`. Derived copies go to `extracted/` (regenerable, never committed). One exception (D56):
+  `tools/rundir.py` makes hash-checked copies in `build/rt/<name>` for controlled runtime testing of the original and our builds.
 - `refs/external/` holds third-party checkouts (mdk-godot, mdk-sdl, mdk-recomp). Read-only evidence; their
   names are reconstructed labels unless the evidence says they come from original symbols.
 - Never derive expected bytes from a candidate. No inline asm, `_emit`, byte arrays or `#pragma aux` code bytes

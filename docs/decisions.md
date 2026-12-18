@@ -1125,3 +1125,15 @@ iobaddr. D37 reuses that disjoint placement and pins the archive, member, sole i
 00492e00 (__RWD_matherr in _matherr) and rel32 to closed matherr_ at 00402ab8. Check both contributions
 on every replay. The one fixed opcode cannot establish identity by scanning. Scan thresholds stay fixed.
 Credit only the five-byte PUBLIC in the runtime ledger. The alignment byte remains outside the claim.
+## D56 (owner approved 2026-12-18) Controlled runtime testing
+
+The owner authorized running isolated copies of the original MDKD3D.EXE and of GOG's bundled DirectDraw wrapper
+(ddraw.dll with dxcfg.ini) for behavioural reference testing, and running our reconstructed executables with the same
+wrapper. This is the only exception to the rule that original files are never run.
+`python tools/rundir.py NAME [--exe PATH]` copies the game data, MDK.CFG, the wrapper and the executable into
+build/rt/NAME, checking every source against config/asset_hashes.json before copying and every copy afterwards;
+assets/ is never executed, linked or written, and each folder has its own configuration, Saves and Scratch. The original
+and each of our builds use separate folders. Only the known original binaries and bundled dependencies are used: no
+system-wide settings, no installed drivers, no other wrappers. Desktop-control tools may drive the game window for
+screenshots, input and comparisons. Compatibility differences that also affect the original under the same environment
+are recorded as such, separately from reconstruction defects. None of this changes any verification rule.
