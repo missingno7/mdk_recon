@@ -89,7 +89,7 @@ DirectSound *direct_sound = 0;
 int direct_sound_ready = 0;
 BufferSlot sound_buffers[SOUND_SLOT_COUNT];
 
-/* UNRESOLVED: boundary needs review */
+/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 int dsb_volume(int volume)
 {
     return DSB_VOLUME(volume);

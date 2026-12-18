@@ -9648,8 +9648,8 @@
    "va": "0046ef9c",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046ef9c SndUnInitialize medium | src/share/winsound.c SndExit_ full extent 48",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndExit_ full extent 48",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9686,8 +9686,8 @@
    "va": "0046f408",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046f408 SndUnLoad medium | src/share/winsound.c SndFree_ full extent 43",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndFree_ full extent 43",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9747,8 +9747,8 @@
    "va": "0046ef78",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046ef78 SndInitialize medium | src/share/winsound.c SndInit_ full extent 16",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndInit_ full extent 16",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9794,8 +9794,8 @@
    "va": "0046f3b0",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046f3b0 SndLoad medium | src/share/winsound.c SndLoad_ full extent 88",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndLoad_ full extent 88",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9850,8 +9850,8 @@
    "va": "0046f320",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046f320 SndPause high | src/share/winsound.c SndPause_ full extent 72",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndPause_ full extent 72",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9883,8 +9883,8 @@
    "va": "0046f19c",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0046f19c SndPlay high | src/share/winsound.c SndPlay_ full extent 316",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndPlay_ full extent 316",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9939,8 +9939,8 @@
    "va": "0046f368",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046f368 SndResume medium | src/share/winsound.c SndResume_ full extent 72",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndResume_ full extent 72",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -9972,8 +9972,8 @@
    "va": "0046f2d8",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0046f2d8 SndStop medium | src/share/winsound.c SndStop_ full extent 52",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndStop_ full extent 52",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -10005,8 +10005,8 @@
    "va": "0046efcc",
    "status": "matched",
    "tu": "src/share/winsound.c",
-   "provenance": "label",
-   "evidence": "research/mac/pc_names.csv#0046efcc SndSetVolume medium | src/share/winsound.c SndVolume_ full extent 76",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c SndVolume_ full extent 76",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -23445,6 +23445,15 @@
      "target": 5718692
     }
    }
+  },
+  "dsb_volume": {
+   "aliases": [],
+   "kind": "func",
+   "va": "0046ec70",
+   "status": "matched",
+   "tu": "src/share/winsound.c",
+   "provenance": "promote / src/share/winsound.c",
+   "evidence": "src/share/winsound.c dsb_volume_ full extent 40"
   },
   "dump_sound_buffers": {
    "aliases": [],

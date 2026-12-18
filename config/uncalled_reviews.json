@@ -31,6 +31,13 @@
    "unit": "returns the FILE at 0057ec38 that load_overlay_init writes at 004232cf",
    "siblings": "MDK95 41a840 and MDK3DFX 41b6a0 read their own copy written by the next initializer"
   },
+  "0046ec70": {
+   "end": "0046ec98",
+   "tu": "src/share/winsound.c",
+   "public": "dsb_volume_",
+   "unit": "the constants 2500.0/32767.0 at 00497e54 and the same arithmetic inside SndVolume and SndPlay (0046efe3, 0046f201)",
+   "siblings": "Mac SndSetVolume 5a4e8 performs the same conversion"
+  },
   "00479160": {
    "end": "004791e8",
    "tu": "src/main/cdcheck.c",

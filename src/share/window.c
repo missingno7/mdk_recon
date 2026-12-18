@@ -1,5 +1,15 @@
 /* Inferred path: share/window.c. */
+#include "window.h"
+HINSTANCE game_instance;
+HWND game_window;
+
 #include "mdk.h"
+
+/* Window-message mouse state read by sample_mouse. The fourth word, between the deltas and
+   the handles in five Windows builds, has no reader; its name and role are placeholders. */
+int cursor_dx, cursor_dy;
+static int cursor_wheel;
+
 #include "control.h"
 #include "platform_input.h"
 #include <string.h>
@@ -23,8 +33,7 @@ int window_active = 0;
 int debug_window = 0;
 int di_keyboard_acquired = 0;
 int di_mouse_acquired = 0;
-HINSTANCE game_instance;
-HWND game_window;
+int cursor_buttons;
 
 extern char window_class[4], window_title[4];
 extern int init_direct_draw(void);

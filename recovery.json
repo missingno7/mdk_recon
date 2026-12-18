@@ -9385,8 +9385,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "2e79eb2736196601778b97912b551451d4735fa11b0646c41d2022f5f32b7ec5",
-   "preprocessed_sha256": "b01b6586532b04934d6a63c5c25ef145df1dd2c91c508d2e58d3ddc1864818f5",
+   "source_sha256": "7b3dde57d309ba8c443bb211507fd86b5a8fd6185e25a6023b03a199917a3f9a",
+   "preprocessed_sha256": "361d5b7b186871001fc548f30796fd735fe1a0f99d05e8f103a705cd7f033e73",
    "functions": {
     "hide_window_cursor_": {
      "va": "0046fc10",
@@ -9457,10 +9457,20 @@
      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
     },
     "_BSS": {
-     "va": "00581810",
-     "size": 8,
+     "va": "00581800",
+     "size": 24,
      "section": ".bss",
      "sites": [
+      "0046fda2",
+      "0046fdc5",
+      "0046fdd7",
+      "0046fddd",
+      "0046fdea",
+      "0046fe1e",
+      "0046fe30",
+      "0046fe40",
+      "0046fe57",
+      "0046fe64",
       "0046fff8",
       "0047007e"
      ]
@@ -9729,9 +9739,15 @@
      "-fpi"
     ]
    },
-   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
    "preprocessed_sha256": "7c219d9ee92b3df447b0f3dfc87a0ed4608873d3f0969ce1d9b736f41d425dfc",
    "functions": {
+    "dsb_volume_": {
+     "va": "0046ec70",
+     "size": 40,
+     "local": false,
+     "held-boundary": "D51 reviewed uncalled function dsb_volume_"
+    },
     "alloc_sound_buffer_": {
      "va": "0046ec98",
      "size": 64,
@@ -9848,21 +9864,6 @@
    "peers": {},
    "data_version": 1,
    "data": {
-    "_BSS": {
-     "va": "00580000",
-     "size": 6144,
-     "section": ".bss",
-     "sites": [
-      "0046ec9e",
-      "0046ecb5",
-      "0046ecbe",
-      "0046ecc4",
-      "0046ed63",
-      "0046edbf",
-      "0046ee2f",
-      "0046ef31"
-     ]
-    },
     "CONST": {
      "va": "00497e54",
      "size": 160,
@@ -9877,6 +9878,21 @@
       "0046f203"
      ],
      "sha256": "126f0ad063415d457e05d551224031cfe91e29fdd6751b71f8d52d0f9b458754"
+    },
+    "_BSS": {
+     "va": "00580000",
+     "size": 6144,
+     "section": ".bss",
+     "sites": [
+      "0046ec9e",
+      "0046ecb5",
+      "0046ecbe",
+      "0046ecc4",
+      "0046ed63",
+      "0046edbf",
+      "0046ee2f",
+      "0046ef31"
+     ]
     },
     "_DATA": {
      "va": "00492294",
@@ -63827,7 +63843,7 @@
   "0046ec98": {
    "tu": "src/share/winsound.c",
    "public": "alloc_sound_buffer_",
-   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
    "base": "00580000",
    "size": 6144,
    "alignment": 4,
@@ -63848,7 +63864,7 @@
   "0046ed58": {
    "tu": "src/share/winsound.c",
    "public": "dump_sound_buffers_",
-   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
    "base": "00580000",
    "size": 6144,
    "alignment": 4,
@@ -63869,7 +63885,7 @@
   "0046edb8": {
    "tu": "src/share/winsound.c",
    "public": "collect_sound_duplicates_",
-   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
    "base": "00580000",
    "size": 6144,
    "alignment": 4,
@@ -63890,7 +63906,7 @@
   "0046ee28": {
    "tu": "src/share/winsound.c",
    "public": "collect_finished_sounds_",
-   "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+   "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
    "base": "00580000",
    "size": 6144,
    "alignment": 4,
@@ -63905,6 +63921,48 @@
      "reader": "0046ec98",
      "site": "0046ec9e",
      "offset": 8
+    }
+   ]
+  },
+  "0046fc94": {
+   "tu": "src/share/window.c",
+   "public": "_window_proc@16",
+   "source_sha256": "7b3dde57d309ba8c443bb211507fd86b5a8fd6185e25a6023b03a199917a3f9a",
+   "base": "00581800",
+   "size": 24,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0046e908",
+     "site": "0046e9d0",
+     "offset": 0
+    },
+    {
+     "reader": "0046e908",
+     "site": "0046e9da",
+     "offset": 4
+    }
+   ]
+  },
+  "0046ffec": {
+   "tu": "src/share/window.c",
+   "public": "init_instance_",
+   "source_sha256": "7b3dde57d309ba8c443bb211507fd86b5a8fd6185e25a6023b03a199917a3f9a",
+   "base": "00581800",
+   "size": 24,
+   "alignment": 4,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "0046e908",
+     "site": "0046e9d0",
+     "offset": 0
+    },
+    {
+     "reader": "0046e908",
+     "site": "0046e9da",
+     "offset": 4
     }
    ]
   },
