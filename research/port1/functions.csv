@@ -1,0 +1,1171 @@
+file,first,last,function,proposed_role,hits
+src/d3d/d3d_device.c,23,26,begin_scene,host,d3d
+src/d3d/d3d_device.c,28,31,end_scene,host,d3d
+src/d3d/d3d_device.c,33,77,enum_texture_format,host,abi win_types
+src/d3d/d3d_device.c,79,195,create_device,host,d3d draw host_call texture win_types
+src/d3d/d3d_device.c,197,214,init_background_material,host,d3d
+src/d3d/d3d_device.c,216,235,release_device,host,d3d
+src/d3d/d3d_execute.c,54,103,d3d_reset_batch,mixed,long submission
+src/d3d/d3d_execute.c,105,132,begin_batch,mixed,d3d
+src/d3d/d3d_execute.c,134,149,d3d_unlock_batch,mixed,d3d long
+src/d3d/d3d_execute.c,151,182,end_batch,mixed,d3d long
+src/d3d/d3d_execute.c,201,334,d3d_set_material,mixed,long texture
+src/d3d/d3d_execute.c,336,341,d3d_backdrop_uv,mixed,cast_review
+src/d3d/d3d_execute.c,407,460,d3d_submit_triangle,mixed,long
+src/d3d/d3d_execute.c,462,495,d3d_submit_colored_triangle,mixed,long
+src/d3d/d3d_execute.c,497,562,d3d_submit_fan,mixed,long
+src/d3d/d3d_execute.c,564,595,d3d_submit_colored_fan,mixed,long
+src/d3d/d3d_execute.c,597,634,d3d_submit_line,mixed,
+src/d3d/d3d_init.c,31,60,enum_device,host,abi win_types
+src/d3d/d3d_init.c,62,115,enumerate_devices,host,d3d win_types
+src/d3d/d3d_init.c,117,125,query_direct3d,host,d3d draw win_types
+src/d3d/d3d_init.c,127,135,shutdown_d3d,host,d3d host_call texture
+src/d3d/d3d_init.c,137,151,init_d3d,host,d3d host_call texture
+src/d3d/d3d_init.c,155,164,display_d3d_error,host,events framebuffer host_call
+src/d3d/d3d_init.c,166,172,suspend_scene,host,d3d submission
+src/d3d/d3d_init.c,174,179,resume_scene,host,d3d submission
+src/d3d/d3d_overlay.c,6,42,draw_box_shadow,core,framebuffer host_call shift_review
+src/d3d/gfxtback.c,43,101,backdrop_setup,mixed,draw long shift_review texture
+src/d3d/gfxtback.c,103,112,backdrop_release,mixed,draw
+src/d3d/gfxtback.c,114,120,refresh_display,mixed,texture
+src/d3d/gfxtback.c,121,240,sky_draw,mixed,cast_review draw long shift_review win_types
+src/d3d/optd3d.c,61,66,open_d3d,mixed,
+src/d3d/optd3d.c,68,71,close_d3d,mixed,
+src/d3d/optd3d.c,73,99,draw_d3d_option,mixed,
+src/d3d/optd3d.c,108,244,update_d3d_options,mixed,cast_review clock framebuffer host_call long shift_review submission texture
+src/d3d/optd3d.c,247,362,init_d3d_test,mixed,alloc shift_review texture
+src/d3d/optd3d.c,364,383,close_d3d_test,mixed,alloc framebuffer host_call texture
+src/d3d/optd3d.c,387,441,set_test_camera,mixed,inline
+src/d3d/optd3d.c,443,458,test_color,mixed,
+src/d3d/optd3d.c,463,596,render_d3d_test,mixed,clock framebuffer host_call submission timing
+src/d3d/palette.c,14,17,pack_rgb565,mixed,shift_review
+src/d3d/palette.c,19,22,pack_rgb555,mixed,shift_review
+src/d3d/palette.c,24,41,init_direct_draw_palette,mixed,draw win32 win_types
+src/d3d/palette.c,43,62,store_palette,mixed,
+src/d3d/palette.c,65,91,convert_palette_rgb32,mixed,shift_review
+src/d3d/palette.c,94,121,palette_565,mixed,shift_review
+src/d3d/palette.c,123,151,palette_555,mixed,shift_review
+src/d3d/palette.c,154,180,palette_444,mixed,shift_review
+src/d3d/palette.c,182,201,pack_rgb888,mixed,shift_review
+src/d3d/palette.c,204,241,write_palette,mixed,draw shift_review
+src/d3d/palette.c,243,276,flush_palette,mixed,draw shift_review
+src/d3d/palette.c,280,305,set_palette_range,mixed,
+src/d3d/palette.c,307,326,set_palette_effect,mixed,shift_review
+src/d3d/palette.c,328,338,read_palette,mixed,
+src/d3d/palette.c,340,342,wait_palette,mixed,
+src/d3d/texture.c,58,60,texture_start_level,mixed,
+src/d3d/texture.c,62,95,constrain_texture_size,mixed,shift_review texture
+src/d3d/texture.c,100,123,explosion_textures_init,mixed,shift_review texture
+src/d3d/texture.c,125,131,explosion_textures_finit,mixed,texture
+src/d3d/texture.c,133,142,sky_setup,mixed,texture
+src/d3d/texture.c,144,147,sky_release_texture,mixed,texture
+src/d3d/texture.c,149,158,query_free_texture_memory,mixed,draw long win_types
+src/d3d/texture.c,160,182,texture_surface_changes_memory,mixed,d3d draw long texture win_types
+src/d3d/texture.c,184,195,setup_texture_limits,mixed,
+src/d3d/texture.c,197,217,set_palette,mixed,
+src/d3d/texture.c,219,231,setup_material_textures,mixed,texture
+src/d3d/texture.c,233,238,create_texture,mixed,texture
+src/d3d/texture.c,240,245,release_texture,mixed,texture
+src/d3d/texture.c,247,257,texture_log2,mixed,shift_review
+src/d3d/texture.c,259,273,init_texture_pool,mixed,
+src/d3d/texture.c,275,281,free_all_texture_slots,mixed,texture
+src/d3d/texture.c,283,287,refresh_colors,mixed,texture
+src/d3d/texture.c,289,304,alloc_texture_slot,mixed,
+src/d3d/texture.c,306,326,free_texture_slot,mixed,d3d draw
+src/d3d/texture.c,328,349,prepare_texture,mixed,texture
+src/d3d/texture.c,353,380,setup_texture_desc,mixed,texture
+src/d3d/texture.c,382,404,evict_texture,mixed,d3d draw
+src/d3d/texture.c,406,543,load_texture_surface,mixed,d3d draw long texture win_types
+src/d3d/texture.c,545,554,reacquire_texture_handles,mixed,d3d
+src/d3d/texture.c,556,566,upload_565,mixed,texture
+src/d3d/texture.c,568,578,upload_555,mixed,texture
+src/d3d/texture.c,580,590,upload_argb1555,mixed,texture
+src/d3d/texture.c,592,602,upload_argb4444,mixed,texture
+src/d3d/texture.c,604,623,copy_indexed,mixed,texture
+src/d3d/texture.c,625,649,copy_mapped,mixed,texture
+src/d3d/texture.c,651,674,scale_indexed,mixed,cast_review shift_review
+src/d3d/texture.c,676,701,scale_mapped,mixed,cast_review shift_review
+src/main/3d_sound.c,61,81,SOUND_Init,core,host_call sample
+src/main/3d_sound.c,83,91,SOUND_UnInit,core,host_call sample
+src/main/3d_sound.c,93,96,SOUND_SetConicSpace,core,
+src/main/3d_sound.c,98,101,SOUND_SetSphereSpace,core,
+src/main/3d_sound.c,103,108,get_config_vol,core,
+src/main/3d_sound.c,110,122,SOUND_ReleaseDup,core,
+src/main/3d_sound.c,124,138,SOUND_StopDup,core,host_call sample
+src/main/3d_sound.c,140,150,SOUND_StopOne,core,
+src/main/3d_sound.c,152,157,SOUND_IsPlayingOne,core,
+src/main/3d_sound.c,159,199,SOUND_Start3DDup,core,host_call sample
+src/main/3d_sound.c,201,206,SOUND_Start3DOne,core,
+src/main/3d_sound.c,208,237,SOUND_SpotEffectDup,core,host_call sample
+src/main/3d_sound.c,239,251,SOUND_SpotEffectOne,core,
+src/main/3d_sound.c,253,282,SOUND_SpotEffectDupFreq,core,host_call sample
+src/main/3d_sound.c,284,300,SOUND_SpotEffectOneFreq,core,host_call sample
+src/main/3d_sound.c,302,310,SOUND_NewVolume,core,host_call sample
+src/main/3d_sound.c,312,322,SOUND_Pause,core,host_call sample
+src/main/3d_sound.c,324,334,SOUND_PauseAllButMusic,core,host_call sample
+src/main/3d_sound.c,336,347,SOUND_Resume,core,host_call sample
+src/main/3d_sound.c,349,357,SOUND_Silence,core,
+src/main/3d_sound.c,359,372,SOUND_GetSound,core,
+src/main/3d_sound.c,374,384,SOUND_GetPlay,core,host_call sample
+src/main/3d_sound.c,386,392,SOUND_SetVolume,core,host_call sample
+src/main/3d_sound.c,394,403,SOUND_FinishedCallback,core,
+src/main/3d_sound.c,405,459,SOUND_Process,core,
+src/main/3d_sound.c,461,526,SOUND_ProcessSound,core,host_call math sample timing
+src/main/3d_sound.c,528,609,SOUND_ProcessConicSound,core,host_call math sample timing
+src/main/3d_sound.c,612,664,SOUND_Load,core,host_call sample
+src/main/3d_sound.c,666,683,SOUND_UnLoad,core,host_call sample
+src/main/3d_sound.c,685,692,SOUND_UnLoadAll,core,
+src/main/3d_sound.c,694,701,SOUND_Lookup,core,
+src/main/abortcon.c,24,33,options_item,core,
+src/main/abortcon.c,35,49,abortconfirm_init,core,alloc framebuffer host_call texture
+src/main/abortcon.c,51,58,abortconfirm_resetpalette,core,alloc texture
+src/main/abortcon.c,63,74,abortconfirm_no,core,
+src/main/abortcon.c,76,96,abortconfirm_yes,core,framebuffer host_call
+src/main/abortcon.c,103,146,abortconfirm_action,core,clock framebuffer host_call
+src/main/bni.c,15,18,open_archive,core,resources
+src/main/bni.c,20,23,open_local_archive,core,resources
+src/main/bni.c,25,28,binfile_init_level,core,resources
+src/main/bni.c,30,33,binfile_finit,core,
+src/main/bni.c,35,48,binfile_check,core,raw_access
+src/main/bni.c,50,57,binfile_find,core,resources
+src/main/bni.c,59,62,binfile_get_raw,core,resources
+src/main/bni.c,64,67,binfile_get_file,core,resources
+src/main/bni.c,69,72,binfile_get_abb,core,resources
+src/main/bni.c,74,82,binfile_get_bmsz,core,resources
+src/main/cdcheck.c,19,38,verify_cd,host,framebuffer host_call
+src/main/cdcheck.c,40,63,find_cd_drive,host,shift_review win32 win_types
+src/main/cdcheck.c,65,94,cd_dialog,host,clock events framebuffer host_call timing
+src/main/chunks.c,92,103,CHUNK_FindBitmap,core,shift_review
+src/main/chunks.c,105,134,CHUNK_Init,core,alloc memblock
+src/main/chunks.c,136,184,CHUNK_BuildBlit,core,alloc cast_review math texture
+src/main/chunks.c,187,204,CHUNK_InitBlits,core,
+src/main/chunks.c,207,228,CHUNK_GetBlit,core,shift_review
+src/main/chunks.c,231,273,CHUNK_UnInit,core,alloc texture
+src/main/chunks.c,298,347,CHUNK_GetNewChunk,core,
+src/main/chunks.c,350,370,CHUNK_ReleaseChunk,core,alloc
+src/main/chunks.c,380,436,CHUNK_Setup,core,rng shift_review
+src/main/chunks.c,438,492,CHUNK_CreateTriangle,core,rng shift_review
+src/main/chunks.c,498,533,CHUNK_SetupDebris,core,rng shift_review
+src/main/chunks.c,535,571,CHUNK_SetupTempDebris,core,math rng shift_review
+src/main/chunks.c,573,593,CHUNK_CreateFaceNormal,core,math
+src/main/chunks.c,600,648,CHUNK_ProcessChunkList,core,
+src/main/chunks.c,653,665,CHUNK_ProcessSmokeDropper,core,timing
+src/main/chunks.c,683,709,CHUNK_CreateSmoke,core,
+src/main/chunks.c,721,769,CHUNK_Process,core,timing
+src/main/chunks.c,771,797,CHUNK_CreateBubble,core,rng
+src/main/chunks.c,800,837,CHUNK_ProcessBubble,core,rng timing
+src/main/chunks.c,839,866,CHUNK_CreateWound,core,
+src/main/chunks.c,870,912,CHUNK_ProcessWound,core,math rng timing
+src/main/chunks.c,914,942,CHUNK_CreateSlime,core,rng
+src/main/chunks.c,944,975,CHUNK_DestroyDebris,core,
+src/main/chunks.c,988,1026,CHUNK_Draw,core,
+src/main/chunks.c,1030,1094,CHUNK_DrawBlit,core,cast_review primitive shift_review submission
+src/main/chunks.c,1096,1111,CHUNK_DrawDebris,core,
+src/main/chunks.c,1129,1163,CHUNK_CreateStreamer,core,
+src/main/chunks.c,1166,1206,CHUNK_SpawnStreamer,core,
+src/main/chunks.c,1214,1272,CHUNK_RunStreamerStart,core,timing
+src/main/chunks.c,1274,1360,CHUNK_RunStreamer,core,math timing
+src/main/chunks.c,1364,1367,CHUNK_DrawStreamer,core,
+src/main/chunks.c,1373,1394,CHUNK_CheckMoveAndChangeArenas,core,
+src/main/col_lut.c,44,52,COL_Init,core,alloc memblock
+src/main/col_lut.c,55,62,COL_Reset,core,
+src/main/col_lut.c,64,68,free_colour_tree,core,
+src/main/col_lut.c,70,81,COL_GeneratePaletteTree,core,
+src/main/col_lut.c,83,112,insert_colour,core,shift_review
+src/main/col_lut.c,114,123,free_colour_node,core,
+src/main/col_lut.c,125,136,COL_GetNode,core,
+src/main/col_lut.c,138,148,COL_GenerateTransparencyLUT,core,shift_review
+src/main/col_lut.c,150,173,COL_FindColour,core,
+src/main/control.c,12,15,parse_ctl_init,core,
+src/main/control.c,17,19,do_ctl_init,core,
+src/main/control.c,21,23,frame_hook,core,
+src/main/control.c,57,363,input_read_axes,core,cast_review math shift_review timing
+src/main/control.c,365,373,control_endlev,core,
+src/main/control.c,378,400,control_freefall,core,
+src/main/control.c,402,410,control_stream,core,
+src/main/ddraw.c,44,46,start_screen_display,host,
+src/main/ddraw.c,48,50,stop_screen_display,host,
+src/main/ddraw.c,52,79,enumerate_draw_driver,host,abi draw win_types
+src/main/ddraw.c,81,206,init_direct_draw,host,draw win32 win_types
+src/main/ddraw.c,208,222,shutdown_dd,host,draw
+src/main/ddraw.c,224,244,lockFrame,host,draw
+src/main/ddraw.c,246,252,unlockFrame,host,draw
+src/main/debug.c,10,22,debug_error,core,file
+src/main/debug.c,24,33,show_error,core,
+src/main/debug.c,35,38,clear_error_log,core,file
+src/main/debug.c,40,45,report_debug_errors,core,
+src/main/debug.c,47,54,file_open_error,core,
+src/main/debug.c,56,63,data_find_error,core,
+src/main/debug.c,65,72,file_io_error,core,
+src/main/debug.c,74,78,FatalError,core,
+src/main/demo.c,32,42,stopDemo,mixed,file framebuffer host_call
+src/main/demo.c,44,53,resetDemo,mixed,
+src/main/demo.c,55,121,nextDemo,mixed,alloc file framebuffer host_call resources save
+src/main/demo.c,123,134,startDemo,mixed,resources
+src/main/demo.c,136,150,waitDemo,mixed,clock events host_call
+src/main/draw_effect.c,13,151,draw_effect,core,cast_review primitive submission
+src/main/draw_scan.c,4,13,draw_scan,core,assembly_ref framebuffer host_call shift_review
+src/main/draw_tri.c,117,189,draw_tri,core,primitive submission timing
+src/main/draw_tri.c,198,297,draw_line_3d,core,primitive submission
+src/main/drawbsp.c,15,54,draw_trilist,core,timing
+src/main/drawbsp.c,56,75,DrawObjects,core,
+src/main/drawbsp.c,90,126,draw_bsp_node,core,
+src/main/drawbsp.c,128,141,xget_inter,core,
+src/main/drawbsp.c,161,378,BSP_PlaceObjects,core,cast_review inline math shift_review
+src/main/drawbsp.c,381,405,BSP_PutObjectAtNode,core,
+src/main/drawbsp.c,407,421,draw_bsp,core,
+src/main/drawbsp.c,429,464,bsp_set_vis,core,shift_review
+src/main/drawbsp.c,466,476,bsp_setcolour,core,shift_review
+src/main/drawbsp.c,524,606,bsp_shatter,core,math shift_review
+src/main/drawbsp.c,608,653,bsp_shattertriangle,core,cast_review
+src/main/drawbsp.c,655,707,bsp_shattertriangle_UV,core,cast_review
+src/main/drawbsp.c,709,742,bsp_reset_visibility,core,shift_review
+src/main/drawbsp.c,744,777,BSP_RegisterHit,core,shift_review
+src/main/endlev.c,113,162,ENDLEV_Init,core,alloc
+src/main/endlev.c,171,177,ENDLEV_finit,core,alloc
+src/main/endlev.c,179,205,ENDLEV_SortPolyIn,core,
+src/main/endlev.c,207,240,ENDLEV_Run,core,rng timing
+src/main/endlev.c,242,264,ENDLEV_ActivatePolygon,core,
+src/main/endlev.c,267,338,ENDPOLY_Check4Split,core,cast_review rng
+src/main/endlev.c,339,349,delayPoly,core,timing
+src/main/endlev.c,351,367,ENDPOLY_Rise,core,timing
+src/main/endlev.c,369,374,ENDPOLY_GetAvgPnt,core,
+src/main/endlev.c,376,388,ENDPOLY_RotateMe,core,
+src/main/endlev.c,390,403,tumblePoly,core,
+src/main/endlev.c,405,436,ENDLEV_PlacePolys,core,
+src/main/endlev.c,438,448,ENDLEV_DrawPoly,core,
+src/main/endlev.c,449,500,ENDLEV_HandleDamp,core,shift_review texture timing
+src/main/error.c,11,39,display_error,core,events framebuffer host_call texture
+src/main/error.c,41,55,report_error,core,events framebuffer host_call texture
+src/main/fade.c,5,8,resetPalette,mixed,texture
+src/main/fade.c,10,14,setPalette,mixed,texture
+src/main/fade.c,16,35,flash_palette_color,mixed,clock texture
+src/main/fall_3d.c,113,117,FALL3D_StartWind,core,
+src/main/fall_3d.c,119,136,FALL3D_CityGrindVolume,core,cast_review
+src/main/fall_3d.c,137,288,FALL3D_Init,core,alloc clock framebuffer host_call memblock resources shift_review texture timing
+src/main/fall_3d.c,289,337,FALL3D_GenerateLUTs,core,shift_review
+src/main/fall_3d.c,339,358,FALL3D_GetAlien,core,
+src/main/fall_3d.c,360,390,FALL3D_LoseAlien,core,
+src/main/fall_3d.c,392,420,FALL3D_UnInit,core,alloc framebuffer host_call memblock resources texture
+src/main/fall_3d.c,422,436,FALL3D_FadeToBlack,core,inline shift_review texture
+src/main/fall_3d.c,437,460,FALL3D_FadeToWhite,core,inline shift_review texture
+src/main/fall_3d.c,462,501,FALL3D_DrawIntroBackground,core,framebuffer host_call shift_review
+src/main/fall_3d.c,503,517,FALL3D_DrawIntroGlobe,core,assembly_ref cast_review
+src/main/fall_3d.c,519,534,FALL3D_DrawIntroCity,core,assembly_ref cast_review
+src/main/fall_3d.c,571,678,FALL3D_Intro,core,clock framebuffer host_call rng shift_review timing
+src/main/fall_3d.c,685,800,FALL3D_Action,core,clock framebuffer host_call inline rng texture timing
+src/main/fall_3d.c,806,826,FALL3D_RenderFrame,core,assembly_ref resources timing
+src/main/fall_3d.c,835,838,F3Dcompare,core,cast_review
+src/main/fall_3d.c,845,954,FALL3D_RenderAliens,core,assembly_ref cast_review host_call inline submission
+src/main/fall_3d.c,959,988,FALL3D_HandleAliens,core,
+src/main/fall_3d.c,997,1096,FALL3D_HandleMissile,core,math rng sentinel_review timing
+src/main/fall_3d.c,1098,1137,los2mat,core,inline math
+src/main/fall_3d.c,1143,1171,FALL3D_CreateMissile,core,math rng
+src/main/fall_3d.c,1173,1188,FALL3D_HandleExplosion,core,cast_review shift_review timing
+src/main/fall_3d.c,1193,1228,FALL3D_HandlePickup,core,rng timing
+src/main/fall_3d.c,1232,1257,FALL3D_CreatePickup,core,rng
+src/main/fall_3d.c,1259,1284,FALL3D_GetRadarTarget,core,rng
+src/main/fall_3d.c,1290,1383,FALL3D_HandleRadar,core,math rng timing
+src/main/fall_3d.c,1388,2185,FALL3D_SetupRadarModel,core,alloc
+src/main/fall_3d.c,2187,2204,FALL3D_CreateRadar,core,
+src/main/fall_3d.c,2212,2269,FALL3D_HandlePlayer,core,timing
+src/main/fall_3d.c,2271,2282,FALL3D_HandleBones,core,timing
+src/main/fall_3d.c,2284,2320,FALL3D_CreateCamera,core,
+src/main/fall_3d.c,2332,2419,FALL3D_RenderLandscape,core,assembly_ref cast_review framebuffer host_call inline shift_review
+src/main/fan.c,33,40,FAN_Find,core,crt
+src/main/fan.c,42,57,FAN_GetNewFan,core,
+src/main/fan.c,59,102,FAN_Activate,core,
+src/main/fan.c,104,123,FAN_Create,core,
+src/main/fan.c,125,135,FAN_Check,core,
+src/main/fan.c,139,154,FAN_CheckConveyors,core,timing
+src/main/fan.c,158,218,FAN_CheckFan,core,pack timing
+src/main/fan.c,220,246,FAN_Deactivate,core,crt
+src/main/fan.c,248,254,FAN_Show,core,
+src/main/fan.c,256,273,FAN_SetStrength,core,
+src/main/fan.c,275,284,FAN_AffectsDamp,core,
+src/main/fan.c,286,307,FAN_ActivateConveyor,core,math
+src/main/fan.c,309,320,FAN_FaceIsConveyor,core,
+src/main/fan.c,322,325,FAN_DeactivateConveyor,core,
+src/main/fan.c,327,330,FAN_SetConveyorSpeed,core,
+src/main/fan.c,332,393,FAN_HandleFans,core,rng timing
+src/main/finish.c,66,78,set_movie_palette,mixed,abi shift_review texture
+src/main/finish.c,81,121,show_movie_frame,mixed,abi draw framebuffer host_call shift_review win32 win_types
+src/main/finish.c,123,128,read_movie,mixed,abi file
+src/main/finish.c,130,133,alloc_movie,mixed,abi alloc
+src/main/finish.c,135,138,free_movie,mixed,abi alloc
+src/main/finish.c,140,145,finish_init,mixed,
+src/main/finish.c,147,162,finish_action,mixed,
+src/main/finish.c,164,169,finish_finit,mixed,alloc memblock
+src/main/finish.c,265,320,finish_start_flic,mixed,alloc file framebuffer host_call memblock resources
+src/main/finish.c,322,335,flash_palette,mixed,texture
+src/main/finish.c,337,384,finish_run_flic,mixed,clock framebuffer host_call texture timing
+src/main/finish.c,386,389,finish_movie_only,mixed,
+src/main/finish.c,417,430,finish_end_flic,mixed,alloc memblock resources
+src/main/finish.c,433,465,play_end_movie,mixed,file framebuffer host_call resources win32 win_types
+src/main/gf_text.c,31,54,gf_text_find,core,raw_access
+src/main/gf_text.c,57,79,gf_text_findok,core,raw_access
+src/main/gf_text.c,81,85,lookup_or_default,core,
+src/main/gf_text.c,88,94,gf_font_init,core,
+src/main/gf_text.c,96,126,gf_char,core,framebuffer host_call shift_review
+src/main/gf_text.c,128,138,gf_text,core,
+src/main/gf_text.c,140,157,gf_text_highlight,core,timing
+src/main/gf_text.c,159,175,gf_text_bigwidth,core,
+src/main/gf_text.c,178,219,gf_text_bigleft,core,framebuffer host_call raw_access shift_review
+src/main/gf_text.c,221,231,gf_text_bigcen,core,
+src/main/gf_text.c,233,249,gf_text_smallwidth,core,
+src/main/gf_text.c,252,309,gf_text_smallleft,core,framebuffer host_call raw_access shift_review
+src/main/gf_text.c,311,316,gf_text_smallcen,core,
+src/main/gf_text.c,319,373,gf_text_bigleft_zoom,core,framebuffer host_call shift_review
+src/main/gf_text.c,376,390,gf_text_bigcen_zoom,core,
+src/main/gfx_fade.c,5,22,gfx_setfade,core,cast_review shift_review texture
+src/main/gfx_fade.c,24,40,gfx_makefade,core,cast_review shift_review
+src/main/gfx_fade.c,42,59,gfx_makecrossfade,core,cast_review shift_review
+src/main/gfx_fade.c,61,63,strike_fade_out,core,
+src/main/gfx_fade.c,65,67,strike_fade_in,core,
+src/main/gfx_fade.c,69,93,gfx_fadeout,core,clock texture
+src/main/gfx_fade.c,95,134,fade_through_white,core,clock texture
+src/main/gfx_fade.c,136,156,screen_flash_white,core,clock framebuffer host_call texture
+src/main/gfx_rect.c,8,28,gf_rect,core,framebuffer host_call shift_review
+src/main/gfx_rect.c,30,45,gf_fillrect,core,framebuffer host_call shift_review
+src/main/gfx_rect.c,47,49,draw_disabled_box,core,
+src/main/gfx_rect.c,51,68,gf_copyrect,core,framebuffer host_call shift_review
+src/main/gfx_rle.c,13,16,screen_plot,core,
+src/main/gfx_rle.c,18,25,alloc_screen,core,alloc host_call memblock
+src/main/gfx_rle.c,27,31,gfx_finit,core,host_call
+src/main/gfx_rle.c,37,211,rle_blit,core,framebuffer host_call shift_review
+src/main/gfx_rle.c,284,287,rle_blit_indexed,core,
+src/main/gfx_rle.c,290,449,rle_blit_flipped,core,
+src/main/gfx_rle.c,451,454,rle_blit_indexed_flipped,core,
+src/main/gfx_span.c,7,105,gfx_line_fade,core,cast_review
+src/main/hud.c,47,127,draw_hud,core,cast_review shift_review timing
+src/main/hud.c,130,156,draw_number,core,
+src/main/hud.c,159,172,draw_updatetimer,core,
+src/main/hud.c,185,227,draw_updatetimer2,core,shift_review
+src/main/hud.c,229,246,draw_blit_m,core,framebuffer host_call shift_review
+src/main/hud.c,248,260,HUD_ReadBitmaps,core,resources
+src/main/hud.c,262,264,HUD_FreeBitmaps,core,
+src/main/input.c,26,39,joy_set_axlist,core,events host_call shift_review
+src/main/input.c,41,49,input_init,core,
+src/main/input.c,51,85,mouse_key_read,core,events host_call
+src/main/interbsp.c,20,39,intersect_trilist,core,
+src/main/interbsp.c,41,53,get_inter,core,
+src/main/interbsp.c,59,98,intersect_bsp_node,core,math
+src/main/interbsp.c,100,120,intersect_bsp,core,
+src/main/interbsp.c,122,142,intersect_floor_bsp,core,
+src/main/interbsp.c,144,147,intersect_bsp_gettri,core,
+src/main/intro.c,240,251,intro_init,core,alloc rng
+src/main/intro.c,259,262,intro_finit,core,alloc
+src/main/intro.c,264,286,intro_frame,core,framebuffer host_call rng shift_review
+src/main/keys.c,54,57,clear_key_bits,core,
+src/main/keys.c,60,68,init_keys,core,
+src/main/keys.c,71,75,close_keys,core,
+src/main/keys.c,80,104,wait_for_key_release,core,events host_call
+src/main/keys.c,107,113,reset_keys,core,
+src/main/keys.c,116,120,clear_history,core,
+src/main/keys.c,124,134,key_history,core,
+src/main/keys.c,137,154,first_key,core,shift_review
+src/main/keys.c,156,163,read_key,core,
+src/main/keys.c,166,176,key_character,core,
+src/main/keys.c,178,184,key_held,core,
+src/main/keys.c,187,193,key_pressed,core,
+src/main/keys.c,196,348,update_keys,core,events host_call save
+src/main/loading.c,6,40,loading_draw,core,cast_review framebuffer host_call
+src/main/loading.c,42,48,loading_update_one,core,
+src/main/loading.c,50,55,CopyProgress,core,long
+src/main/loadmto.c,16,19,mto_file,core,
+src/main/loadmto.c,21,36,load_overlay_init,core,alloc file memblock resources
+src/main/loadmto.c,38,52,load_overlay_alloc,core,alloc file memblock
+src/main/loadmto.c,54,60,mto_close,core,file
+src/main/loadmto.c,62,83,load_overlay,core,file
+src/main/loadmto.c,85,88,overlay_load_getleft,core,
+src/main/loadmto.c,90,103,mto_load_arena_chunk,core,file
+src/main/loadmto.c,105,108,mto_arena_buffer,core,
+src/main/main.c,107,253,event_loop,mixed,events file framebuffer host_call inline resources timing
+src/main/main.c,255,261,init_palette,mixed,
+src/main/main.c,264,273,match_option,mixed,
+src/main/main.c,275,329,parse_option,mixed,crt timing
+src/main/main.c,332,350,parse_command_line,mixed,
+src/main/main.c,381,481,WinMain,mixed,abi alloc clock cpu events file host_call memblock resources rng timing win_types
+src/main/main.c,483,492,QuitGame,mixed,host_call
+src/main/main.c,494,503,matherr,mixed,abi
+src/main/main.c,505,508,rndint,mixed,rng shift_review
+src/main/mdkfopen.c,37,52,SavePath,mixed,
+src/main/mdkfopen.c,56,73,get_fnptrs,mixed,
+src/main/mdkfopen.c,75,88,get_scratchpath,mixed,
+src/main/mdkfopen.c,90,109,get_cdpath,mixed,
+src/main/mdkfopen.c,111,124,HardDiskPath,mixed,
+src/main/mdkfopen.c,128,185,mdk_file_copy,mixed,alloc crt file long
+src/main/mdkfopen.c,187,199,SameFile,mixed,crt file
+src/main/mdkfopen.c,201,214,mdk_fopen_cd,mixed,file
+src/main/mdkfopen.c,216,231,FindData,mixed,file
+src/main/mdkfopen.c,233,242,mdk_fopen_hd,mixed,file resources
+src/main/mdkfopen.c,244,247,OpenDirect,mixed,file
+src/main/mdkfopen.c,249,266,mdk_fopen_level,mixed,file resources
+src/main/mdkfopen.c,268,291,mdk_fopen_levelo,mixed,file resources
+src/main/mdkfopen.c,293,298,mdk_fopen_levelx,mixed,resources
+src/main/mdkfopen.c,300,313,verify_copy_level,mixed,crt file
+src/main/mdkfopen.c,315,337,verify_copy_levelx,mixed,file
+src/main/mdkfopen.c,340,366,ClearScratch,mixed,crt file
+src/main/mdkinit.c,21,26,MDK_StartGame,core,
+src/main/mdkinit.c,28,46,MDK_UpdateGameTimer,core,timing
+src/main/mdkinit.c,48,61,MDK_SetupGame,core,rng timing
+src/main/mdkinit.c,63,131,MDK_SetupLevel,core,resources
+src/main/mem.c,34,37,MemError,core,
+src/main/mem.c,39,41,MemBreak,core,
+src/main/mem.c,43,68,MemCheckBounds,core,cast_review long
+src/main/mem.c,70,90,MemVfy,core,cast_review long
+src/main/mem.c,92,100,MemCheckAll,core,
+src/main/mem.c,102,110,MemCheckAlloc,core,
+src/main/mem.c,112,131,MemInit,core,
+src/main/mem.c,133,153,MemTerm,core,cast_review file long
+src/main/mem.c,157,182,MemStats,core,
+src/main/mem.c,184,201,MemBaseName,core,
+src/main/mem.c,203,249,MemAlloc,core,alloc long
+src/main/mem.c,251,297,MemAllocLevel,core,alloc long
+src/main/mem.c,299,324,mem_free,core,alloc
+src/main/mem.c,326,329,LevelFree,core,alloc
+src/main/mem.c,331,341,MemAllocMsg,core,alloc long
+src/main/mem.c,343,353,MemAllocLevelMsg,core,alloc long
+src/main/mem.c,364,367,MemCompare,core,
+src/main/mem.c,369,405,MemDump,core,alloc cast_review file long
+src/main/memblock.c,14,26,MemBlockInit,core,alloc shift_review
+src/main/memblock.c,31,34,memblock_finit,core,alloc
+src/main/memblock.c,40,44,memblock_fatal_oom,core,
+src/main/memblock.c,48,58,memblock_game,core,alloc
+src/main/memblock.c,60,64,memblock_reset_level,core,
+src/main/memblock.c,66,74,memblock_level,core,alloc
+src/main/memblock.c,76,88,memblock_overlay,core,alloc
+src/main/memblock.c,90,106,memblock_corridor,core,alloc
+src/main/memblock.c,108,114,FreeCorridor,core,
+src/main/memblock.c,116,131,MemBlockStats,core,
+src/main/message.c,29,46,GenerateMessage,core,
+src/main/message.c,48,144,HandleMessages,core,timing
+src/main/message.c,146,151,FlushMessageQueue,core,
+src/main/muse5.c,78,85,cinematic_init,core,
+src/main/muse5.c,94,115,muse5_plane,core,
+src/main/muse5.c,118,130,muse5_bones_free,core,
+src/main/muse5.c,132,135,muse5_bones_free_end,core,
+src/main/muse5.c,138,158,muse5_gunta_die,core,
+src/main/muse5.c,161,169,dant10_dant_die,core,
+src/main/muse5.c,172,180,gunt10_gunta_leave,core,
+src/main/muse5.c,182,186,muse5_do_flic,core,
+src/main/muse5.c,189,207,muse5_command,core,
+src/main/muse5.c,222,337,muse_calc_camera,core,math timing
+src/main/muse5.c,339,352,muse_move_alien,core,
+src/main/muse5.c,359,456,muse_action,core,clock framebuffer host_call rng texture timing
+src/main/muse5.c,465,566,muse_draw_arena,core,host_call long raw_access shift_review submission
+src/main/optdispl.c,30,40,optdispl_drawbar,core,
+src/main/optdispl.c,56,81,optdispl_init,core,alloc texture
+src/main/optdispl.c,83,90,optdispl_finit,core,alloc texture
+src/main/optdispl.c,93,102,cycle_brightness,core,texture
+src/main/optdispl.c,105,165,optdispl_action,core,clock framebuffer host_call texture
+src/main/opthelp.c,11,18,opthelp_init,core,framebuffer host_call
+src/main/opthelp.c,21,29,opthelp_finit,core,
+src/main/opthelp.c,32,48,help_item,core,
+src/main/opthelp.c,51,71,opthelp_action,core,clock framebuffer host_call
+src/main/options.c,61,69,options_start_sound,core,resources
+src/main/options.c,72,80,options_stop_sound,core,
+src/main/options.c,83,92,options_setup_display,core,resources
+src/main/options.c,95,102,options_init_binfile,core,resources
+src/main/options.c,105,134,options_init,core,resources save
+src/main/options.c,137,147,options_openflic,core,resources
+src/main/options.c,150,195,options_openflic_nodisplay,core,alloc events file framebuffer host_call memblock resources timing
+src/main/options.c,198,215,options_finit,core,alloc memblock resources
+src/main/options.c,218,228,start_level,core,
+src/main/options.c,266,454,options_action,core,clock framebuffer host_call resources rng save texture timing
+src/main/options.c,457,491,unrle_pic,core,framebuffer host_call shift_review
+src/main/options.c,499,574,options_runintro1,core,clock framebuffer host_call texture timing
+src/main/options.c,577,679,options_runintro2,core,clock framebuffer host_call texture timing
+src/main/options.c,682,747,intro_playmate,core,clock framebuffer host_call resources
+src/main/options.c,750,758,options_runintro,core,resources
+src/main/options.c,761,769,options_setquickkey,core,
+src/main/options.c,1221,1232,free_gif_pict,core,alloc
+src/main/options.c,1235,1253,next_slide,core,file resources
+src/main/optjoy.c,16,24,test_joy,core,
+src/main/optjoy.c,27,32,joy_label,core,shift_review
+src/main/optjoy.c,35,46,joy_axis,core,
+src/main/optjoy.c,50,67,joy_button_row,core,shift_review
+src/main/optjoy.c,72,84,open_joystick,core,events host_call shift_review
+src/main/optjoy.c,87,92,close_joystick,core,
+src/main/optjoy.c,95,116,cycle_joy_axis,core,
+src/main/optjoy.c,119,126,toggle_joy_button,core,shift_review
+src/main/optjoy.c,133,256,joy_menu,core,clock events framebuffer host_call shift_review
+src/main/optkey.c,11,16,open_keyboard,core,
+src/main/optkey.c,19,22,close_keyboard,core,
+src/main/optkey.c,25,50,map_item,core,
+src/main/optkey.c,55,151,optkey_action,core,clock framebuffer host_call
+src/main/optload.c,44,47,compare_saves,mixed,crt
+src/main/optload.c,50,135,open_load,mixed,alloc crt file framebuffer host_call resources texture
+src/main/optload.c,154,188,optload_finit,mixed,alloc framebuffer host_call
+src/main/optload.c,191,207,key_repeat,mixed,timing
+src/main/optload.c,220,336,optload_action,mixed,clock framebuffer host_call resources save shift_review
+src/main/optmenu.c,69,80,optmenu_init,core,alloc framebuffer host_call texture
+src/main/optmenu.c,83,110,optmenu_finit,core,alloc framebuffer host_call texture
+src/main/optmenu.c,113,117,optmenu_item,core,
+src/main/optmenu.c,120,211,optmenu_action,core,clock framebuffer host_call
+src/main/optmouse.c,15,29,test_mouse,core,
+src/main/optmouse.c,32,37,mouse_item,core,shift_review
+src/main/optmouse.c,40,51,mouse_a_item,core,
+src/main/optmouse.c,55,72,mouse_menu_row,core,shift_review
+src/main/optmouse.c,77,84,open_mouse,core,
+src/main/optmouse.c,87,108,click_a,core,
+src/main/optmouse.c,111,118,toggle_mouse_button,core,shift_review
+src/main/optmouse.c,121,124,close_mouse,core,
+src/main/optmouse.c,129,252,optmouse_action,core,clock framebuffer host_call shift_review
+src/main/optperf.c,100,128,optperf_init,mixed,alloc texture
+src/main/optperf.c,154,161,optperf_finit,mixed,alloc texture
+src/main/optperf.c,193,248,optperf_draw,mixed,host_call primitive submission
+src/main/optperf.c,251,262,draw_bar,mixed,cast_review
+src/main/optperf.c,265,328,optperf_action,mixed,clock framebuffer host_call timing
+src/main/optperf.c,331,395,optperf_diagnostics,mixed,clock draw framebuffer host_call shift_review
+src/main/optperf.c,398,406,primary_adapter,mixed,abi
+src/main/optperf.c,409,428,draw_diagnostic_lines,mixed,
+src/main/optsave.c,27,32,draw_save_item,core,
+src/main/optsave.c,34,79,optsave_init,core,framebuffer host_call texture
+src/main/optsave.c,81,94,optsave_finit,core,framebuffer host_call
+src/main/optsave.c,96,102,write_save,core,resources save
+src/main/optsave.c,104,186,optsave_action,core,clock framebuffer host_call timing
+src/main/optsound.c,9,12,play_sound_song,core,
+src/main/optsound.c,14,17,stop_sound_song,core,
+src/main/optsound.c,19,28,optsound_init,core,
+src/main/optsound.c,30,37,optsound_finit,core,
+src/main/optsound.c,39,51,sound_bar,core,
+src/main/optsound.c,53,61,sound_item,core,
+src/main/optsound.c,63,136,optsound_action,core,clock framebuffer host_call
+src/main/optutil.c,15,20,draw_pointer,core,
+src/main/optutil.c,22,25,options_init_fx,core,
+src/main/optutil.c,27,30,mute_push_sound,core,
+src/main/optutil.c,32,37,options_play_fx,core,
+src/main/optutil.c,39,49,options_click,core,
+src/main/optutil.c,51,73,options_up,core,timing
+src/main/optutil.c,75,97,options_down,core,timing
+src/main/optutil.c,99,121,options_left,core,timing
+src/main/optutil.c,123,145,options_right,core,timing
+src/main/optutil.c,147,167,save_heading,core,
+src/main/optutil.c,169,193,options_get_zoom,core,timing
+src/main/optutil.c,195,198,options_text_bigleft,core,
+src/main/optutil.c,200,206,options_text_bigcenx,core,
+src/main/optutil.c,208,211,options_text_bigcen,core,
+src/main/optutil.c,213,218,draw_scaled_menu_text,core,
+src/main/password.c,34,56,teleport_to_marker,core,raw_access
+src/main/password.c,60,254,check_passwords,core,resources
+src/main/password_shift.c,7,26,password_shift,core,
+src/main/pause.c,10,14,pause_box,core,
+src/main/pause.c,16,42,pause_message,core,clock framebuffer host_call timing
+src/main/pause.c,44,52,pause_message_clear,core,framebuffer host_call
+src/main/perfchec.c,21,76,speed_grid,core,
+src/main/perfchec.c,132,213,measure_speed,core,alloc cast_review clock framebuffer host_call math timing
+src/main/picture_frame.c,8,44,texture_set_frame,core,cast_review long shift_review texture
+src/main/picture_frame.c,46,64,apply_texture_delta,core,raw_access
+src/main/processor.c,19,50,processor_type,host,cast_review cpu crt host_call inline shift_review
+src/main/processor.c,52,97,cyrix_type,host,cpu inline
+src/main/readcfg.c,169,172,default_keys,mixed,
+src/main/readcfg.c,174,279,read_config,mixed,file raw_access resources shift_review
+src/main/readcfg.c,281,332,write_config,mixed,file raw_access
+src/main/savegame.c,22,27,relativeOffset,core,pointer_idiom
+src/main/savegame.c,29,34,CREATE_PTR,core,pointer_idiom
+src/main/savegame.c,184,196,SAVE_WriteOpen,core,alloc file
+src/main/savegame.c,198,210,putByte,core,file
+src/main/savegame.c,212,216,SAVE_WriteData,core,save
+src/main/savegame.c,231,244,SAVE_WriteClose,core,alloc file
+src/main/savegame.c,246,282,checkSave,core,file
+src/main/savegame.c,284,290,openSave,core,file save
+src/main/savegame.c,292,298,openDemoSave,core,resources save
+src/main/savegame.c,300,308,getByte,core,file
+src/main/savegame.c,310,314,getBuffer,core,save
+src/main/savegame.c,316,320,skipBuffer,core,abi save
+src/main/savegame.c,322,328,closeSave,core,abi file
+src/main/savegame.c,399,436,storeAlien,core,pointer_idiom
+src/main/savegame.c,438,534,SAVE_WriteTravData,core,pointer_idiom save timing
+src/main/savegame.c,536,556,SAVE_GameData,core,save
+src/main/savegame.c,558,599,do_create_alien,core,pointer_idiom
+src/main/savegame.c,601,758,SAVE_ReadTravData,core,pointer_idiom save timing
+src/main/savegame.c,760,779,SAVE_ReadGameData,core,save
+src/main/savegame.c,781,789,SAVE_WritePacket,core,save
+src/main/savegame.c,793,822,readSizedPacket,core,save
+src/main/savegame.c,824,850,SAVE_ReadPacket,core,save
+src/main/savegame.c,852,878,skipPacket,core,save
+src/main/savegame.c,880,890,SAVE_GetPacket,core,
+src/main/savegame.c,892,915,SAVE_DemoPlayback,core,clock rng save timing
+src/main/savegame.c,917,923,SAVE_StopDemoPlayback,core,save
+src/main/savegame.c,925,946,captureThumbnail,core,framebuffer host_call shift_review texture
+src/main/savegame.c,948,972,SAVE_RecordGame,core,rng save
+src/main/savegame.c,974,1018,SAVE_LoadSavedGame,core,rng save
+src/main/savegame.c,1020,1053,previewSave,core,rng save
+src/main/savegame.c,1055,1062,probeSave,core,save
+src/main/savegame.c,1064,1079,findAlien,core,
+src/main/setup_stub.c,2,4,setup_stub,core,
+src/main/soundset.c,68,74,sound_unload_set,core,
+src/main/soundset.c,76,86,sound_load_set,core,
+src/main/soundset.c,89,103,sound_load_base0_cd,core,resources
+src/main/soundset.c,106,121,sound_load_base1_level,core,resources
+src/main/soundset.c,124,140,sound_load_base2_levelx,core,resources
+src/main/soundset.c,145,156,sound_get_binfile_abb,core,
+src/main/soundset.c,159,182,sound_load_ovinit,core,alloc file memblock resources
+src/main/soundset.c,188,194,sound_free_base0,core,alloc
+src/main/soundset.c,196,207,sound_unload_free_base0,core,
+src/main/soundset.c,209,213,sound_free_base1,core,
+src/main/soundset.c,215,219,reset_level_sounds,core,
+src/main/soundset.c,221,229,sound_free_overlay,core,file
+src/main/soundset.c,231,242,sound_loadup_overlay,core,
+src/main/soundset.c,244,247,sound_load_getleft,core,
+src/main/soundset.c,249,290,sound_load_ovarena,core,file
+src/main/soundset.c,292,321,sound_load_ovmore,core,file
+src/main/soundset.c,323,358,corridor_overlay_load,core,alloc file memblock resources
+src/main/soundset.c,360,364,corridor_overlay_free,core,alloc memblock
+src/main/sprite_draw.c,39,100,rle_bounds,mixed,
+src/main/sprite_draw.c,103,115,draw_damp_anim,mixed,host_call submission
+src/main/sprite_draw.c,123,135,draw_anim,mixed,long
+src/main/sprite_draw.c,137,162,rle_draw_mirrored,mixed,
+src/main/sprite_draw.c,164,173,init_sprite_texture,mixed,texture
+src/main/sprite_draw.c,175,178,free_sprite_texture,mixed,texture
+src/main/sprite_draw.c,180,268,damp_sprite_draw_d3d,mixed,primitive submission texture
+src/main/sprite_draw.c,270,427,rle_blit_to_texture,mixed,
+src/main/state_scale.c,10,13,save_stereo_camera,core,
+src/main/state_scale.c,15,18,restore_stereo_camera,core,
+src/main/state_scale.c,20,42,set_eye,core,
+src/main/state_scale.c,44,59,set_stereo_distance,core,
+src/main/state_scale.c,61,64,set_stereo_eye,core,
+src/main/stats.c,57,123,stats_init,core,framebuffer host_call resources texture
+src/main/stats.c,125,133,stats_finit,core,resources
+src/main/stats.c,136,156,stats_runendtimer,core,timing
+src/main/stats.c,159,208,stats_action,core,timing
+src/main/stats.c,211,282,stats_rundebrief,core,cast_review clock framebuffer host_call resources timing
+src/main/stats.c,285,334,stats_runmap,core,cast_review clock framebuffer host_call resources timing
+src/main/stats.c,337,350,stats_runinterior,core,clock framebuffer host_call timing
+src/main/stats.c,353,403,stats_runstats,core,clock framebuffer host_call texture timing
+src/main/stats.c,406,457,stats_draw_heads,core,host_call submission timing
+src/main/stats.c,460,472,stats_draw_bar,core,
+src/main/stats.c,478,561,draw_stats_item,core,cast_review rng timing
+src/main/stats.c,563,624,draw_heads_item,core,cast_review rng timing
+src/main/stats.c,627,639,stats_registeralien,core,
+src/main/stats.c,642,654,stats_registeralienkill,core,
+src/main/stats.c,658,763,stats_print_teletype,core,
+src/main/stats.c,765,771,stats_teletype_print,core,shift_review
+src/main/stream.c,12,230,STREAM_init,mixed,alloc clock framebuffer host_call memblock resources rng shift_review texture timing
+src/main/stream.c,233,252,STREAM_GetAlien,mixed,
+src/main/stream.c,255,362,STREAM_AddLayer,mixed,cast_review inline math rng
+src/main/stream.c,365,395,STREAM_CreateLightBlob,mixed,cast_review rng
+src/main/stream.c,398,418,STREAM_CreatePlanet,mixed,cast_review
+src/main/stream.c,421,439,STREAM_FreeAlien,mixed,
+src/main/stream.c,442,471,STREAM_finit,mixed,alloc memblock resources texture
+src/main/stream.c,474,610,STREAM_action,mixed,clock framebuffer host_call texture timing
+src/main/stream.c,613,623,STREAM_RenderFrame,mixed,host_call submission timing
+src/main/stream.c,630,645,STREAM_HandleLightBlob,mixed,cast_review timing
+src/main/stream.c,648,664,STREAM_HandleGunter,mixed,cast_review timing
+src/main/stream.c,667,697,STREAM_HandlePower150,mixed,alias_review cast_review raw_access timing
+src/main/stream.c,702,840,STREAM_HandlePlayer,mixed,math rng timing
+src/main/stream.c,843,864,STREAM_DetectCollisions,mixed,cast_review
+src/main/stream.c,867,890,STREAM_MoveAlienToLayer,mixed,
+src/main/stream.c,893,898,STREAM_HandleBones,mixed,
+src/main/stream.c,901,931,STREAM_HandleProf,mixed,cast_review timing
+src/main/stream.c,934,945,STREAM_GetPosInStream,mixed,cast_review
+src/main/stream.c,948,977,STREAM_GetLookMatInStream,mixed,inline
+src/main/stream.c,980,1032,STREAM_CreateCamera,mixed,inline
+src/main/stream.c,1035,1143,STREAM_Draw,mixed,
+src/main/stream.c,1146,1209,STREAM_DrawLight,mixed,cast_review primitive shift_review submission
+src/main/stream.c,1212,1235,STREAM_DrawPlanet,mixed,cast_review host_call submission
+src/main/stream.c,1238,1245,STREAM_DrawTri,mixed,
+src/main/stream.c,1370,1451,STREAM_DrawClippedTri,mixed,primitive submission timing
+src/main/stream.c,1468,1509,STREAM_CreateBackground,mixed,draw long shift_review
+src/main/stream.c,1512,1518,STREAM_ReleaseBackground,mixed,draw
+src/main/stream.c,1521,1596,STREAM_DrawBG,mixed,draw win_types
+src/main/stream.c,1599,1612,mat_normalise3x4,mixed,math
+src/main/stream.c,1615,1628,matvec_normalise,mixed,math
+src/main/streamer.c,20,28,STREAMER_InitStreamers,core,
+src/main/streamer.c,30,44,STREAMER_Free,core,
+src/main/streamer.c,46,58,STREAMER_GetStreamer,core,
+src/main/streamer.c,60,68,STREAMER_Init,core,
+src/main/streamer.c,70,79,STREAMER_InitRaw,core,
+src/main/streamer.c,85,137,STREAMER_AddSection,core,
+src/main/streamer.c,140,174,STREAMER_Update,core,
+src/main/streamer.c,177,214,STREAMER_Draw2,core,
+src/main/streamer.c,216,256,STREAMER_Draw3,core,
+src/main/strikean.c,48,154,airstrike_anim,core,clock crt events framebuffer host_call shift_review submission texture timing
+src/main/strikean.c,159,214,airstrike_camera,core,inline
+src/main/strmatch.c,4,19,strmatch,core,
+src/main/strmatch.c,22,38,match_name,core,
+src/main/strmatch.c,40,55,strmatchul,core,
+src/main/strmatch.c,57,73,NameMatches,core,
+src/main/timer.c,48,56,zap_framerate,mixed,timing
+src/main/timer.c,58,93,TIMER_update_framerate,mixed,clock save timing
+src/main/timer.c,95,119,TIMER_do_framerate,mixed,clock host_call timing
+src/main/timer.c,121,138,TIMER_fillout_framerate,mixed,shift_review timing
+src/main/timer.c,140,150,TIMER_wait_frame,mixed,clock timing
+src/main/timer.c,152,154,timer_init,mixed,
+src/main/timer.c,156,158,timer_start,mixed,
+src/main/timer.c,160,166,timer_now,mixed,clock cpu inline
+src/main/timer.c,168,182,TIMER_GetTimer,mixed,shift_review
+src/main/timer.c,188,229,profile_display,mixed,clock framebuffer host_call shift_review
+src/main/tr_alcmd.c,30,40,gosub_error,core,
+src/main/tr_alcmd.c,43,81,give_order,core,alias_review raw_access
+src/main/tr_alcmd.c,84,141,give_order2,core,
+src/main/tr_alcmd.c,144,161,get_var_ptr,core,
+src/main/tr_alcmd.c,164,175,get_flag_ptr,core,
+src/main/tr_alcmd.c,177,194,anim_find_localban,core,raw_access resources
+src/main/tr_alcmd.c,196,202,anim_resolve,core,
+src/main/tr_alcmd.c,482,3023,tcmd_alien,core,alias_review cast_review math raw_access rng sentinel_review shift_review timing
+src/main/tr_alcmd.c,3052,3056,alien_cyl_bsp_coll,core,
+src/main/tr_alcmd.c,3065,3097,move_home_fix,core,math
+src/main/tr_alcmd.c,3100,3152,move_home_stuck_fix,core,math
+src/main/tr_alcmd.c,3191,3224,homeinxy,core,math
+src/main/tr_alcmd.c,3231,3287,homeinxyz,core,math
+src/main/tr_alcmd.c,3304,3510,toper_alien,core,math timing
+src/main/tr_alcmd.c,3512,3520,ALIEN_BlowPartOffNoBlood,core,
+src/main/tr_alcmd.c,3526,3613,ALIEN_BlowPartOff,core,alloc long shift_review
+src/main/tr_alcmd.c,3618,3638,run_state,core,
+src/main/tr_alcmd.c,3641,3652,find_named_enemy,core,
+src/main/tr_alcmd.c,3654,3662,find_max_id,core,
+src/main/tr_alcmd.c,3664,3676,find_door_alien,core,
+src/main/tr_alcmd.c,3681,3708,gen_blit_alien,core,
+src/main/tr_alcmd.c,3710,3740,gen_alien,core,alias_review raw_access
+src/main/tr_alcmd.c,3744,3785,Alien_CheckTouchDamage,core,shift_review
+src/main/tr_alcmd.c,3794,3873,special_130,core,assembly_ref cast_review math shift_review texture
+src/main/tr_alcmd.c,3876,3887,edge_intersection_parameter,core,
+src/main/tr_alcmd.c,3890,3898,solve_quadratic,core,math
+src/main/tr_alcmd.c,3900,3907,GenerateBLUPos,core,
+src/main/tr_alien.c,104,125,animate_blit_alien,core,cast_review shift_review timing
+src/main/tr_alien.c,126,194,animate_alien,core,cast_review shift_review timing
+src/main/tr_alien.c,197,293,animate_alien_model,core,raw_access timing
+src/main/tr_alien.c,296,320,anim_apply_matrix_track,core,inline shift_review
+src/main/tr_alien.c,323,368,draw_alien,core,shift_review
+src/main/tr_alien.c,370,456,draw_blit_alien,core,cast_review primitive shift_review submission
+src/main/tr_alien.c,458,594,setup_alien_draw,core,cast_review shift_review timing
+src/main/tr_alien.c,596,633,setup_alien_defaults,core,long raw_access
+src/main/tr_alien.c,636,737,arena_aliens,core,long raw_access shift_review
+src/main/tr_alien.c,739,770,tpath_get_point,core,
+src/main/tr_alien.c,771,898,tpath_alien,core,cast_review math timing
+src/main/tr_alien.c,900,906,tpath_play,core,
+src/main/tr_alien.c,908,974,tmove_aliens,core,timing
+src/main/tr_alien.c,976,1018,change_alien_arena,core,
+src/main/tr_alien.c,1021,1055,make_explosion,core,math
+src/main/tr_alien.c,1057,1131,handle_door_alien,core,
+src/main/tr_alien.c,1133,1137,door_play_sound,core,
+src/main/tr_alien.c,1139,1189,handle_pendulum_alien,core,timing
+src/main/tr_alien.c,1191,1302,destroy_alien0,core,math rng shift_review
+src/main/tr_alien.c,1304,1316,destroy_alien,core,
+src/main/tr_alien.c,1318,1327,destroy_alien1,core,
+src/main/tr_alien.c,1329,1347,clear_commanders,core,
+src/main/tr_alien.c,1348,1377,destroy_alien_quiet,core,
+src/main/tr_alien.c,1379,1396,destroy_alien_quiet_ds,core,
+src/main/tr_alien.c,1398,1401,cmdtab_get_init,core,
+src/main/tr_alien.c,1403,1413,cmdtab_get_obtab,core,long raw_access
+src/main/tr_alien.c,1415,1423,cmdtab_get_setup,core,long
+src/main/tr_alien.c,1425,1433,cmdtab_get_arena,core,long
+src/main/tr_alien.c,1435,1455,cmdtab_get_arena_info,core,long raw_access
+src/main/tr_alien.c,1457,1480,cmdtab_get_arena_control,core,long raw_access
+src/main/tr_alien.c,1507,1599,trun_pickup,core,rng timing
+src/main/tr_alien.c,1602,1801,trun_thrownpickup,core,cast_review timing
+src/main/tr_alien.c,1814,1854,trun_thumper,core,
+src/main/tr_alien.c,1856,1880,trun_holodamp,core,timing
+src/main/tr_alien.c,1882,1909,trun_seal,core,timing
+src/main/tr_alien.c,1911,1929,trun_sbone,core,timing
+src/main/tr_alien.c,1930,1997,Alien2AlienBBoxHit,core,
+src/main/tr_alien.c,2000,2013,trun_twister,core,timing
+src/main/tr_alien.c,2015,2028,trun_collectedpickup,core,timing
+src/main/tr_alien.c,2029,2069,trun_ws_nuke,core,cast_review
+src/main/tr_alien.c,2071,2086,trun_WMIB,core,timing
+src/main/tr_alien.c,2088,2092,activate_wmib,core,
+src/main/tr_alien.c,2094,2121,MakeBBox,core,
+src/main/tr_alien.c,2122,2180,CalculateObjectTFBBOX,core,inline
+src/main/tr_alien.c,2182,2205,suspend_alien,core,
+src/main/tr_alien.c,2209,2239,resume_alien,core,cast_review
+src/main/tr_alien.c,2253,2374,GenerateBonesAirstrike,core,cast_review math
+src/main/tr_alien.c,2376,2395,HideBonesTooth,core,shift_review
+src/main/tr_alien.c,2399,2434,handle_cow_alien,core,timing
+src/main/tr_alops.c,16,26,dir_to_obj,core,
+src/main/tr_alops.c,28,41,opcompare,core,math
+src/main/tr_alops.c,81,145,find_hide,core,cast_review rng
+src/main/tr_alops.c,146,192,move_hide,core,cast_review rng
+src/main/tr_alops.c,198,221,thome_turn2,core,timing
+src/main/tr_alops.c,223,227,thome_turn,core,
+src/main/tr_alops.c,231,293,thome_weak,core,math timing
+src/main/tr_alops.c,295,308,tgrav_alien,core,cast_review timing
+src/main/tr_alops.c,332,397,tinertia_alien,core,math timing
+src/main/tr_alops.c,409,443,ALIEN_Strafe,core,
+src/main/tr_alops.c,447,454,ALIEN_FindPart,core,
+src/main/tr_alops.c,456,463,ALIEN_FindPartN,core,
+src/main/tr_alops.c,471,477,scale_bbox,core,
+src/main/tr_alops.c,481,494,hit_bbox_albox,core,shift_review
+src/main/tr_alops.c,526,677,hit_vec_bbox_2,core,
+src/main/tr_alops.c,678,802,hit_vec_bbox_2_noz,core,
+src/main/tr_alops.c,810,821,hit_vec_bbox_ugly,core,
+src/main/tr_alops.c,826,837,hit_vec_bbox_bbox_ugly,core,
+src/main/tr_alops.c,839,846,hit_bbox_bbox,core,
+src/main/tr_alops.c,855,863,free_all_debris,core,
+src/main/tr_alops.c,865,885,clear_dead_aliens,core,
+src/main/tr_alops.c,887,903,put_free_alien,core,
+src/main/tr_alops.c,910,951,get_free_alien,core,
+src/main/tr_alops.c,970,1016,tpush_alien,core,
+src/main/tr_alops.c,1021,1043,troll_alien,core,math raw_access
+src/main/tr_alops.c,1044,1056,alien_wall_ad,core,
+src/main/tr_alops.c,1058,1070,alien_floor_blu,core,
+src/main/tr_alops.c,1072,1084,damp_visible_loc,core,
+src/main/tr_alops.c,1085,1110,damp_visible,core,math
+src/main/tr_alops.c,1113,1139,alien_visible,core,math
+src/main/tr_alops.c,1141,1162,alien_object_center,core,
+src/main/tr_alops.c,1164,1188,TurnToAngle,core,
+src/main/tr_alops.c,1190,1254,find_jump_set,core,math rng
+src/main/tr_alops.c,1256,1291,find_jump_turngo,core,alias_review math raw_access timing
+src/main/tr_alops.c,1292,1316,alien_target_place,core,math rng timing
+src/main/tr_alops.c,1318,1355,alien_target_fire,core,cast_review math rng timing
+src/main/tr_alops.c,1359,1377,bounce_alien,core,
+src/main/tr_alops.c,1380,1402,angle_to_me_alien,core,cast_review
+src/main/tr_alops.c,1405,1449,alien_get_buddy,core,rng
+src/main/tr_bull.c,92,148,calc_bullet_camera,core,
+src/main/tr_bull.c,150,161,draw_bview,core,
+src/main/tr_bull.c,162,198,do_bullet_camera,core,texture timing
+src/main/tr_bull.c,200,210,draw_bullet_views,core,
+src/main/tr_bull.c,212,283,create_bullet,core,cast_review math
+src/main/tr_bull.c,285,296,partmatch,core,
+src/main/tr_bull.c,298,329,setup_bullet_draw,core,cast_review
+src/main/tr_bull.c,331,344,draw_bullet,core,
+src/main/tr_bull.c,346,354,reset_bullet_camera,core,
+src/main/tr_bull.c,355,493,tmove_bullet,core,inline math timing
+src/main/tr_bull.c,495,502,BulletHitWall,core,
+src/main/tr_bull.c,504,518,BulletMoveNormal,core,timing
+src/main/tr_bull.c,520,544,BulletMoveHome,core,shift_review timing
+src/main/tr_bull.c,546,612,BulletTurn,core,cast_review math timing
+src/main/tr_bull.c,614,630,BulletMoveGrenadePath,core,math timing
+src/main/tr_bull.c,632,639,mortar_path,core,cast_review
+src/main/tr_bull.c,641,674,BulletMoveGrenade,core,math timing
+src/main/tr_bull.c,676,682,bullet_grenade_explode,core,cast_review
+src/main/tr_bull.c,684,703,check_part_in_area,core,cast_review math
+src/main/tr_bull.c,704,865,damage_area,core,cast_review math shift_review
+src/main/tr_bull.c,867,883,bullet_trace_airstrike_target,core,
+src/main/tr_bull.c,885,927,BULLET_TraceTarget,core,math
+src/main/tr_bull.c,929,935,bulletIndex,core,
+src/main/tr_bull.c,937,943,bullet_index_to_fn,core,
+src/main/tr_bull.c,945,954,bullet_fix_enemy,core,
+src/main/tr_damp.c,9,34,sniper_forceout,core,framebuffer host_call
+src/main/tr_damp.c,35,458,draw_damp,core,cast_review shift_review timing
+src/main/tr_damp.c,460,568,push_damp,core,shift_review
+src/main/tr_damp.c,570,573,pushdampcallback,core,
+src/main/tr_damp.c,574,843,tmove_damp,core,framebuffer host_call resources rng save
+src/main/tr_damp.c,846,861,anim_step_dir,core,timing
+src/main/tr_damp.c,863,893,damp_run_anim_frame,core,cast_review timing
+src/main/tr_damp.c,895,926,read_damp_anims,core,resources
+src/main/tr_damp.c,928,930,free_damp_anims,core,
+src/main/tr_damp.c,932,1024,DAMP_SniperControls,core,framebuffer host_call
+src/main/tr_damp.c,1026,1064,DAMP_HandleSniperLockManual,core,
+src/main/tr_damp.c,1068,1153,damp_debug_keys,core,
+src/main/tr_damp.c,1156,1160,DAMP_ShakeScreen,core,
+src/main/tr_damp.c,1161,1315,DAMP_StandardControls,core,
+src/main/tr_damp.c,1317,1331,DAMP_LoseInertia,core,timing
+src/main/tr_damp.c,1334,1361,DAMP_LoseInertia2,core,timing
+src/main/tr_damp.c,1363,1382,DAMP_AddToInertia,core,timing
+src/main/tr_damp.c,1385,1402,DAMP_AddToInertiaFD,core,
+src/main/tr_damp.c,1404,1442,DAMP_HandleLooking,core,timing
+src/main/tr_damp.c,1444,1461,sliding_init,core,
+src/main/tr_damp.c,1463,1505,update_slide_speed,core,
+src/main/tr_damp.c,1506,1648,DAMP_HandleSliding,core,math
+src/main/tr_damp.c,1650,1729,DAMP_HandleJumping,core,
+src/main/tr_damp.c,1731,1868,DAMP_CheckHang,core,math
+src/main/tr_damp.c,1870,1886,line_intersect,core,
+src/main/tr_damp.c,1888,2005,DAMP_ApplyGravity,core,
+src/main/tr_damp.c,2007,2041,hurt_damp,core,
+src/main/tr_damp.c,2043,2077,hurt_kurt,core,
+src/main/tr_damp.c,2079,2101,hurt_damp2,core,
+src/main/tr_damp.c,2103,2181,DAMP_ControlAlertDroid,core,
+src/main/tr_damp.c,2183,2484,DAMP_ControlSnowBoard,core,math
+src/main/tr_damp.c,2486,2497,DAMP_DrawBombTarget,core,cast_review
+src/main/tr_damp.c,2498,2595,DAMP_ControlBomber,core,math sentinel_review
+src/main/tr_damp.c,2597,2611,damp_chaingunsound,core,
+src/main/tr_pick.c,65,67,ReadNPickups,core,
+src/main/tr_pick.c,69,182,DAMP_HandlePickups,core,
+src/main/tr_pick.c,184,210,DAMP_SniperPickupControls,core,
+src/main/tr_pick.c,212,227,DAMP_PickupControls,core,
+src/main/tr_pick.c,229,242,DAMP_SelectPickup,core,
+src/main/tr_pick.c,244,254,tmove_pickup,core,timing
+src/main/tr_pick.c,256,285,draw_pickups,core,timing
+src/main/tr_pick.c,287,342,activate_pickup,core,
+src/main/tr_pick.c,344,359,DAMP_LosePickup,core,
+src/main/tr_pick.c,361,364,read_pickup_anims,core,resources
+src/main/tr_pick.c,366,368,free_pickup_anims,core,
+src/main/tr_pick.c,371,423,GiveDampPickup,core,
+src/main/tr_pick.c,425,481,GiveDampPowerup,core,
+src/main/tr_pick.c,483,498,GiveDampPowerupS,core,
+src/main/tr_pick.c,500,556,CreateCowDrop,core,cast_review
+src/main/traverse.c,10,20,DISTANCE,core,math
+src/main/traverse.c,22,30,DISTANCESQ,core,
+src/main/traverse.c,32,40,DISTANCE2,core,math
+src/main/traverse.c,116,236,calc_camera,core,math timing
+src/main/traverse.c,258,336,camera_check_walls,core,inline
+src/main/traverse.c,337,380,BirdsEyeView,core,
+src/main/traverse.c,427,605,draw_arena,core,cast_review shift_review submission
+src/main/traverse.c,608,647,run_timers,core,timing
+src/main/traverse.c,649,701,play_arena_song,core,
+src/main/traverse.c,703,728,force_song_load,core,
+src/main/traverse.c,730,742,continue_song_load,core,
+src/main/traverse.c,744,770,calc_arena_bbox,core,
+src/main/traverse.c,826,876,finished_material_load,core,resources texture
+src/main/traverse.c,878,1353,force_material_load,core,alloc resources
+src/main/traverse.c,1355,1393,continue_material_load,core,resources texture
+src/main/traverse.c,1395,1432,continue_skicorr_load,core,
+src/main/traverse.c,1434,1479,continue_corr_load,core,
+src/main/traverse.c,1481,1489,get_arena,core,
+src/main/traverse.c,1491,1504,deactivate_arena,core,
+src/main/traverse.c,1506,1561,activate_arena,core,texture
+src/main/traverse.c,1563,1569,clear_arenashow,core,
+src/main/traverse.c,1571,1610,force_load_arena,core,
+src/main/traverse.c,1612,1620,wait_for_load,core,
+src/main/traverse.c,1622,1648,show_arena,core,
+src/main/traverse.c,1650,1671,show_arenaname,core,
+src/main/traverse.c,1673,1693,find_arenaname,core,
+src/main/traverse.c,1695,1704,load_arenaname,core,
+src/main/traverse.c,1720,1883,tfire_gun,core,shift_review timing
+src/main/traverse.c,1885,1911,tfire_score,core,
+src/main/traverse.c,1940,1989,trav_init_sounds,core,
+src/main/traverse.c,1995,2020,traversal_setdefaults,core,timing
+src/main/traverse.c,2064,2601,traversal_load,core,alloc memblock raw_access resources shift_review
+src/main/traverse.c,2621,2670,traversal_init,core,alloc clock framebuffer host_call memblock resources rng texture timing
+src/main/traverse.c,2672,2679,traversal_resume,core,framebuffer host_call texture
+src/main/traverse.c,2683,2739,force_teleport,core,framebuffer host_call
+src/main/traverse.c,2749,2774,check_hot,core,
+src/main/traverse.c,2775,2836,fix_connect,core,
+src/main/traverse.c,2846,2877,check_connect,core,
+src/main/traverse.c,2885,2931,trav_damp_collide,core,shift_review
+src/main/traverse.c,2934,2939,draw_target,core,long
+src/main/traverse.c,2942,2946,current_scope_bitmap,core,
+src/main/traverse.c,2986,3194,traversal_action,core,cast_review clock framebuffer host_call rng sentinel_review shift_review texture timing
+src/main/traverse.c,3210,3251,draw_view,core,clock host_call primitive submission texture timing
+src/main/traverse.c,3253,3258,draw_visible_arenas,core,clock
+src/main/traverse.c,3260,3266,draw_sniper_overlay,core,timing
+src/main/traverse.c,3282,3311,draw_status,core,assembly_ref cast_review resources timing
+src/main/traverse.c,3314,3904,free_arena,core,alloc
+src/main/traverse.c,3906,3915,trav_finit_sounds,core,
+src/main/traverse.c,3922,3944,traverse_free_all_aliens,core,
+src/main/traverse.c,3958,3988,traversal_finit,core,alloc memblock resources texture
+src/main/traverse.c,3991,4007,DrawAxisBox,core,
+src/main/traverse.c,4009,4023,Draw3DLine,core,
+src/main/traverse.c,4030,4069,create_ricochet,core,rng
+src/main/traverse.c,4072,4097,detecttriggerframe,core,
+src/main/traverse.c,4108,4200,draw_sniper_bullets,core,cast_review host_call submission timing
+src/main/traverse.c,4207,4279,HandleAirstrikeTargetGFX,core,cast_review primitive submission timing
+src/main/traverse.c,4282,4302,BonesEffectAddCircle,core,
+src/main/traverse.c,4304,4312,BonesEffectAddPoint,core,
+src/main/traverse.c,4316,4332,CreateBonesEffectLuts,core,
+src/main/trig.c,8,17,atand2pos,core,math
+src/main/trig.c,19,23,sincosd,core,math
+src/main/trig.c,25,28,sind,core,math
+src/main/trig.c,30,33,cos_deg,core,math
+src/main/trig.c,35,38,asin_deg,core,math
+src/main/winvideo.c,16,67,move_video_view,host,draw long win_types
+src/main/winvideo.c,69,79,end_frame,host,draw
+src/main/winvideo.c,81,123,present_indexed_frame,host,draw inline shift_review
+src/main/winvideo.c,124,138,clearVideo,host,draw
+src/main/winvideo.c,139,150,start_frame,host,draw shift_review win_types
+src/main/winvideo.c,151,162,clear_frame_color,host,draw shift_review win_types
+src/main/winvideo.c,163,172,showBitmap,host,framebuffer host_call inline shift_review
+src/main/winvideo.c,173,176,expand_video_pixels,host,inline
+src/main/winvideo.c,178,183,draw_palette_span,host,
+src/main/winvideo.c,185,198,draw_video_rows,host,framebuffer host_call shift_review
+src/movie/mve_context.c,4,33,movie_open_context,core,abi
+src/movie/mve_context.c,35,55,movie_load_context,core,abi
+src/movie/mve_context.c,57,77,movie_save_context,core,abi
+src/movie/mve_context.c,79,180,movie_step_context,core,abi assembly_ref
+src/movie/mve_context.c,182,193,movie_close_context,core,abi
+src/movie/mve_player.c,22,25,movie_set_graphics_mode,mixed,abi
+src/movie/mve_player.c,27,31,movie_use_default_mode,mixed,abi
+src/movie/mve_player.c,33,36,movie_video,mixed,abi
+src/movie/mve_player.c,38,41,movie_set_control,mixed,abi
+src/movie/mve_player.c,43,46,movie_set_video_flags,mixed,abi
+src/movie/mve_player.c,48,54,movie_set_horizontal_divisor,mixed,abi
+src/movie/mve_player.c,56,60,movie_frame_counts,mixed,abi
+src/movie/mve_player.c,62,88,rmprepmovie,mixed,abi shift_review
+src/movie/mve_player.c,90,103,movie_read_header,mixed,abi
+src/movie/mve_player.c,105,112,movie_read_bytes,mixed,abi
+src/movie/mve_player.c,114,131,movie_reserve_buffer,mixed,abi
+src/movie/mve_player.c,133,141,movie_next_chunk,mixed,abi
+src/movie/mve_player.c,143,154,movie_make_decoder_writable,mixed,abi assembly_ref win32 win_types
+src/movie/mve_player.c,156,164,movie_hold,mixed,abi
+src/movie/mve_player.c,166,177,movie_timer_tick,mixed,abi clock win32
+src/movie/mve_player.c,179,183,movie_stop_audio,mixed,abi sound
+src/movie/mve_player.c,185,386,rmstepmovie,mixed,abi assembly_ref raw_access shift_review
+src/movie/mve_player.c,388,397,movie_configure_timer,mixed,abi
+src/movie/mve_player.c,399,405,movie_start_timer,mixed,abi clock win32
+src/movie/mve_player.c,407,440,movie_configure_audio,mixed,abi shift_review sound
+src/movie/mve_player.c,442,447,movie_sample_clock,mixed,abi clock win32
+src/movie/mve_player.c,449,456,movie_release_audio,mixed,abi sound
+src/movie/mve_player.c,461,521,movie_sync_audio,mixed,abi cast_review long shift_review sound win_types
+src/movie/mve_player.c,523,536,movie_wait_for_clock,mixed,abi cast_review clock win32
+src/movie/mve_player.c,538,572,movie_queue_audio,mixed,abi sound win_types
+src/movie/mve_player.c,574,609,movie_write_audio,mixed,abi assembly_ref raw_access shift_review
+src/movie/mve_player.c,611,613,movie_resume_noop,mixed,abi
+src/movie/mve_player.c,625,676,movie_configure_video,mixed,abi assembly_ref draw shift_review
+src/movie/mve_player.c,678,694,movie_lock_surfaces,mixed,abi draw
+src/movie/mve_player.c,696,700,movie_unlock_surfaces,mixed,abi draw
+src/movie/mve_player.c,702,708,movie_swap_surfaces,mixed,abi
+src/movie/mve_player.c,710,737,movie_present,mixed,abi assembly_ref shift_review
+src/movie/mve_player.c,739,741,movie_present_noop,mixed,abi
+src/movie/mve_player.c,743,747,movie_apply_palette,mixed,abi
+src/movie/mve_player.c,749,753,movie_apply_gradient,mixed,abi
+src/movie/mve_player.c,755,778,movie_build_gradient,mixed,abi
+src/movie/mve_player.c,780,783,movie_load_palette,mixed,abi
+src/movie/mve_player.c,785,793,movie_finish_playback,mixed,abi
+src/movie/mve_player.c,795,798,movie_end_timer,mixed,abi
+src/movie/mve_player.c,800,817,movie_play,mixed,abi
+src/movie/mve_player.c,819,835,movie_play_without_cleanup,mixed,abi
+src/movie/mve_player.c,837,843,rmendmovie,mixed,abi
+src/movie/mve_player.c,845,848,movie_end_input,mixed,abi
+src/movie/mve_player.c,850,852,movie_end_audio,mixed,abi
+src/movie/mve_player.c,854,862,movie_release_surfaces,mixed,abi draw
+src/movie/mve_player.c,864,888,movie_error_string,mixed,abi
+src/movie/mve_setup.c,14,18,movie_memory,mixed,abi
+src/movie/mve_setup.c,20,25,movie_timer_elapsed,mixed,abi clock win32
+src/movie/mve_setup.c,27,29,movie_timer_noop,mixed,abi
+src/movie/mve_setup.c,31,34,movie_io,mixed,abi
+src/movie/mve_setup.c,36,39,movie_io_buffer,mixed,abi
+src/movie/mve_setup.c,41,49,movie_set_buffer,mixed,abi
+src/movie/mve_setup.c,51,58,movie_free_buffer,mixed,abi
+src/movie/mve_setup.c,60,63,movie_sound,mixed,abi
+src/movie/mve_setup.c,65,90,movie_mode,mixed,abi
+src/movie/mve_setup.c,92,95,movie_frame,mixed,abi
+src/movie/mve_setup.c,97,99,movie_setup_noop,mixed,abi
+src/movie/mve_setup.c,101,104,movie_palette,mixed,abi
+src/movie/mve_setup.c,106,109,movie_set_default_vga_timing,mixed,abi
+src/movie/mve_setup.c,111,131,movie_program_vga,mixed,abi assembly_ref shift_review
+src/share/allocenm.c,11,17,free_enemy,core,alloc
+src/share/allocenm.c,19,21,alloc_enemy,core,
+src/share/allocenm.c,58,76,enemy_resolve,core,raw_access resources
+src/share/allocenm.c,79,152,make_blit_enemy_clone,core,alloc
+src/share/allocenm.c,155,194,make_enemy_clone,core,alloc resources
+src/share/allocenm.c,196,212,free_enemy_clone,core,alloc
+src/share/blit_scale.c,10,79,blit_scaled_to_frame,core,framebuffer host_call shift_review
+src/share/blit_scale.c,81,138,blit_scaled_to_buffer,core,shift_review
+src/share/cyl_coll.c,45,91,cyl_bsp_coll,core,inline math
+src/share/cyl_coll.c,93,96,cyl_bsp_col_plane,core,
+src/share/cyl_coll.c,98,208,cyl_bsp_coll_node,core,inline math
+src/share/cyl_coll.c,210,228,cyl_bsp_coll_trilist,core,
+src/share/cyl_coll.c,230,241,plane_pushout,core,
+src/share/cyl_coll.c,243,253,plane_pushout_xy,core,
+src/share/cyl_coll.c,262,343,cyl_pt_in_tri,core,math
+src/share/derivs.c,6,13,CompElementDeriv,core,
+src/share/derivs.c,15,44,CompDeriv,core,math
+src/share/derivs.c,46,53,CompAllDerivsClosed,core,
+src/share/derivs.c,55,62,CompAllDerivsOpen,core,
+src/share/drawobj.c,48,51,DRAW_SetSortType,core,
+src/share/drawobj.c,53,61,DRAW_PushVertexSpaceState,core,
+src/share/drawobj.c,63,72,DRAW_PopVertexSpaceState,core,
+src/share/drawobj.c,74,92,DRAW_GetVertexSpace,core,timing
+src/share/drawobj.c,94,105,DRAW_ReleaseVertexSpace,core,
+src/share/drawobj.c,107,112,compare,core,
+src/share/drawobj.c,150,205,DRAW_objects,core,long shift_review
+src/share/drawobj.c,206,239,DRAW_objects_nosort,core,long shift_review
+src/share/drawobj.c,241,263,DRAW_CreateDummyPolyInList,core,
+src/share/drawobj.c,265,305,DRAW_CreatePolyList,core,long shift_review
+src/share/drawobj.c,307,310,DRAW_ClearPolyList,core,
+src/share/drawobj.c,312,342,DRAW_SortAndDrawPolyList,core,
+src/share/drawobj.c,344,354,DRAW_bsp_line,core,
+src/share/findhit.c,7,38,find_hit2,core,
+src/share/findhit.c,51,79,find_hit,core,shift_review
+src/share/flic.c,52,88,FLIC_OpenMem,core,
+src/share/flic.c,91,158,FLIC_Open,core,alloc file memblock resources
+src/share/flic.c,160,164,FLIC_Close,core,file
+src/share/flic.c,167,170,FLIC_FreeTempMemory,core,
+src/share/flic.c,172,177,FLIC_IsDone,core,
+src/share/flic.c,180,258,FLIC_NextFrame,core,cast_review file long
+src/share/flic.c,260,277,flic_palette256,core,raw_access texture
+src/share/flic.c,279,293,flic_palette64,core,raw_access texture
+src/share/flic.c,295,322,flic_byte_run,core,
+src/share/flic.c,325,374,flic_delta,core,raw_access
+src/share/flic.c,376,386,flic_copy,core,
+src/share/float_raster_wrap.c,7,36,raster_triangle_clipped,core,assembly_ref
+src/share/gifread.c,14,82,gif_get_code,core,file shift_review
+src/share/gifread.c,84,448,gif_read,core,alloc file raw_access shift_review
+src/share/gifread.c,450,462,gif_load,core,file
+src/share/gifwrite.c,42,45,gif_write_bytes,mixed,abi file
+src/share/gifwrite.c,48,52,gif_write_word,mixed,abi
+src/share/gifwrite.c,55,59,gif_write_byte,mixed,abi
+src/share/gifwrite.c,62,65,gif_init_block,mixed,abi
+src/share/gifwrite.c,68,75,gif_flush_block,mixed,
+src/share/gifwrite.c,78,83,gif_buffer_byte,mixed,
+src/share/gifwrite.c,86,122,gif_output,mixed,shift_review
+src/share/gifwrite.c,125,152,gif_clear_hash,mixed,
+src/share/gifwrite.c,155,161,gif_clear_dictionary,mixed,
+src/share/gifwrite.c,164,222,gif_compress,mixed,shift_review
+src/share/gifwrite.c,225,254,gif_write,mixed,
+src/share/gifwrite.c,256,283,save_screenshot,mixed,crt file
+src/share/loadbsp.c,5,60,arena_parse_world,core,cast_review raw_access
+src/share/loadmats.c,23,168,load_mat_table_mem,core,alloc raw_access shift_review texture
+src/share/loadmats.c,170,173,register_materials,core,resources
+src/share/loadmats.c,193,203,load_mats_level_mem,core,resources
+src/share/loadmats.c,205,215,load_mats_levelx_mem,core,resources
+src/share/loadmats.c,217,227,free_mats,core,texture
+src/share/loadmats.c,230,277,free_omats,core,alloc texture
+src/share/loadmats.c,279,282,get_materials,core,
+src/share/loadmats.c,284,298,mat_find_mat,core,
+src/share/loadmats.c,300,324,mat_find_mat_fromall,core,
+src/share/loadmats.c,326,390,fix_mat_lookup_x,core,alloc
+src/share/loadmats.c,392,395,fix_mat_lookup,core,
+src/share/loadmats.c,397,400,fix_mat_lookup_err,core,
+src/share/loadmats.c,402,406,arena_register_textures,core,resources
+src/share/ray_test.c,5,59,point_in_triangle,core,math
+src/share/readbin.c,195,222,read_bin_lbm_cd,core,alloc file resources
+src/share/readbin.c,403,427,read_bin_file_cd,core,alloc file resources
+src/share/readbin.c,429,449,readBinAlloc,core,file resources
+src/share/readbin.c,451,473,read_bin_file_hd_mem,core,file resources
+src/share/readbin.c,475,490,read_bin_file_level_mem,core,file resources
+src/share/readbin.c,492,507,read_bin_file_levelx_mem,core,file resources
+src/share/readbin.c,509,525,read_bin_file_levelx_mem_size,core,file resources
+src/share/setupob.c,13,94,setup_one_ob,core,alloc raw_access shift_review
+src/share/setupob.c,96,127,setup_all_ob,core,raw_access resources
+src/share/window.c,46,56,hide_window_cursor,host,win32
+src/share/window.c,59,63,quit_window,host,abi win32 win_types
+src/share/window.c,65,68,center_window_cursor,host,win32
+src/share/window.c,71,142,window_proc,host,abi events host_call shift_review win32 win_types
+src/share/window.c,144,157,pumpEvents,host,host_call win32 win_types
+src/share/window.c,159,179,init_instance,host,host_call win32 win_types
+src/share/window.c,181,196,init_application,host,win32 win_types
+src/share/window.c,198,224,init_window,host,abi crt framebuffer host_call texture win32 win_types
+src/share/window.c,226,231,close_window,host,host_call win32
+src/share/wininput.c,50,85,init_joystick,host,cast_review shift_review win32
+src/share/wininput.c,95,134,sample_joystick,host,events host_call win32
+src/share/wininput.c,136,141,joystick_caps,host,events host_call
+src/share/wininput.c,143,149,joystick_available,host,events host_call
+src/share/wininput.c,151,185,sample_mouse,host,input shift_review win_types
+src/share/wininput.c,188,246,init_direct_input,host,input win_types
+src/share/wininput.c,248,264,shutdown_direct_input,host,input
+src/share/winkeys.c,12,28,update_scan_code,host,long shift_review
+src/share/winkeys.c,30,72,poll_keyboard,host,input long shift_review win_types
+src/share/winsound.c,93,96,dsb_volume,host,
+src/share/winsound.c,98,108,alloc_sound_buffer,host,
+src/share/winsound.c,110,116,release_sound_buffer,host,sound
+src/share/winsound.c,118,122,free_sound_buffer,host,host_call
+src/share/winsound.c,124,134,sound_buffer_status,host,sound win_types
+src/share/winsound.c,136,149,dump_sound_buffers,host,host_call
+src/share/winsound.c,151,167,collect_sound_duplicates,host,host_call
+src/share/winsound.c,169,189,collect_finished_sounds,host,host_call
+src/share/winsound.c,191,213,SoundInit,host,sound win_types
+src/share/winsound.c,215,218,SndInit,host,host_call
+src/share/winsound.c,220,223,SndInitAlternate,host,host_call
+src/share/winsound.c,225,231,SndUnInitialize,host,sound
+src/share/winsound.c,233,241,SndSetVolume,host,sound
+src/share/winsound.c,243,248,SndSetRate,host,sound
+src/share/winsound.c,250,255,SndPan,host,shift_review sound
+src/share/winsound.c,258,289,create_sample_buffer,host,sound win_types
+src/share/winsound.c,292,343,SndPlay,host,host_call sound win_types
+src/share/winsound.c,345,353,SndStop,host,sound
+src/share/winsound.c,355,359,SndPoll,host,host_call
+src/share/winsound.c,361,375,SndPause,host,host_call sound
+src/share/winsound.c,377,389,SndResume,host,sound win_types
+src/share/winsound.c,391,407,SndLoad,host,host_call
+src/share/winsound.c,409,417,SndUnLoad,host,host_call
+src/share/wintime.c,4,7,time_ms,host,clock long win32
+src/share/xform3d.c,7,11,project_divide,core,
+src/share/xform3d.c,14,18,project_center,core,
+src/share/xform3d.c,21,25,project_left,core,
+src/share/xform3d.c,28,32,project_middle,core,
+src/share/xform3d.c,35,39,project_right,core,
+src/share/xform3d.c,44,56,xform_set_scr,core,
+src/share/xform3d.c,59,75,matmult,core,
+src/share/xform3d.c,79,82,transformPoint,core,inline
+src/share/xform3d.c,84,87,mat3_mul_vec,core,inline
+src/share/xform3d.c,89,102,matmult3x3,core,
+src/share/xform3d.c,104,126,make_xform_deg,core,
+src/share/xform3d.c,128,149,make_xform_deg_xz,core,
+src/share/xform3d.c,151,173,make_xform_deg_xyzs,core,
+src/share/xform3d.c,175,196,make_xform_deg_xzs,core,
+src/share/xform3d.c,198,215,make_rform_deg_xy,core,
+src/share/xform3d.c,217,240,project_point,core,inline
+src/share/xform3d.c,243,249,xform_pt3D2D,core,

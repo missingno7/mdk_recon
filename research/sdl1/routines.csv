@@ -1,0 +1,45 @@
+topic,reconstruction_source,ledger_symbol,va_hex,size_bytes,ledger_reference,mdk_sdl_source_under_build_ext_mdk_sdl,proposed_check
+flow,src/main/main.c:107-240,event_loop_,0x00401cb8,1548,recovery.json:24,"src/game/flow/Game.cpp:262-285,431-482",Test menu to briefing to fall and death to last save.
+timing,src/main/timer.c:60-93,timer_frame_,0x0043a158,360,recovery.json:4254,src/game/flow/Game.cpp:271-285,Replay the rate packet stream and draw suppression decisions.
+timing,src/main/timer.c:121-137,timer_compute_,0x0043a3b8,176,recovery.json:4264,src/game/Viewer.cpp:577-602,Compare integer ticks and smoothed seconds after a stall.
+random,src/main/traverse.c:2621-2636,traversal_init_,0x0041ba68,560,recovery.json:14678,src/game/scripts/ScriptRuntime.cpp:83-89,Log initial level seed and first random draw.
+random,src/main/main.c:505-508,rndint_,0x00402b24,23,recovery.json:63,"src/core/DotNet.cpp:70-101,117-119",Compare scaling for the same limit and verify draw order.
+random,src/main/tr_alcmd.c:975-986,tcmd_alien_,0x00440bc8,103868,recovery.json:16085,src/game/scripts/ScriptVm.cpp:1386-1392,Compare branches 47 and 48 with a fixed time sequence.
+order,src/main/traverse.c:3015-3054,traversal_action_,0x0041d4d8,3152,recovery.json:14719,"src/game/scripts/ScriptRuntime.cpp:707-728,756-768",Log object arena and controller order on the crossing tick.
+input,src/main/control.c:289-335,input_read_axes_,0x00408334,3784,recovery.json:9012,src/game/kurt/Kurt.cpp:234-249,Feed a mouse burst and verify consumption once per simulated frame.
+jump,src/main/tr_damp.c:1667-1692,DAMP_HandleJumping_,0x004694bc,940,recovery.json:15247,src/game/kurt/Kurt.cpp:284-325,Press and release after 50 and 100 ms. Log remaining hold and apex.
+gravity,"src/main/tr_damp.c:1900-1928,1968-2004",DAMP_ApplyGravity_,0x00469efc,1436,recovery.json:15262,"src/game/kurt/Kurt.cpp:337-347,469-502",Separate ascent and chute from a 0.1 unit ordinary landing.
+sweep,src/share/cyl_coll.c:45-91,cyl_bsp_coll_,0x004093e0,660,recovery.json:7446,src/game/collision/Bsp.cpp:19-74,Assert callback point and returned centre agree with the winning plane.
+sweep,src/share/cyl_coll.c:113-205,cyl_bsp_coll_node_,0x00409680,1472,recovery.json:7456,src/game/collision/Bsp.cpp:77-189,Run probe.py controls and miss. Also test retry with retained leading centre.
+sweep,src/share/cyl_coll.c:270-312,cyl_pt_in_tri_,0x00409de0,1264,recovery.json:7476,src/game/collision/Bsp.cpp:226-295,Check small normals and vertices exactly on the projected box.
+camera,src/main/traverse.c:248-336,camera_check_walls_,0x00417ee8,1288,recovery.json:14538,src/game/kurt/FollowCamera.cpp:181-242,Check a long wall push and all three floor probes failing with a door behind.
+camera,src/main/tr_damp.c:460-489,push_damp_,0x00465e34,1292,recovery.json:15147,src/game/kurt/Kurt.cpp:167-178,Compare actual displacement including the second arena.
+sight,src/main/tr_alops.c:1085-1109,damp_visible_,0x004605d0,352,recovery.json:10500,src/game/scripts/ScriptRuntime.cpp:3116-3130,Test range 100 cone 30 at 50 units and 45 degrees in open space.
+sight,src/main/tr_alops.c:1113-1139,alien_visible_,0x00460730,384,recovery.json:10505,src/game/scripts/ScriptRuntime.cpp:2534-2550,Positive control for distance interpolation and heights 5 and 2.
+sight,src/main/tr_alcmd.c:987-1005,tcmd_alien_,0x00440bc8,103868,recovery.json:16085,"src/game/scripts/ScriptVm.cpp:1378-1383,1462-1463",Check 14 and 57 invert and 87 uses the reverse view.
+path,src/main/tr_alien.c:739-769,tpath_get_point_,0x0043c0f8,352,recovery.json:13593,src/game/scripts/ObjectMotion.cpp:171-191,Test ordinary cubics and exact key times with positive segment length.
+path,src/main/tr_alcmd.c:2993-2994,tcmd_alien_,0x00440bc8,103868,recovery.json:16085,src/game/scripts/ScriptVm.cpp:1718-1723,Load Level 5 lateral offsets and preserve signs on save.
+path,src/main/tr_alien.c:856-897,tpath_alien_,0x0043c258,1340,recovery.json:13598,src/game/scripts/ObjectMotion.cpp:254-276,On a straight +X path compare Y at 0.5 and just after.
+touch,src/main/tr_alien.c:609-613,setup_alien_defaults_,0x0043bc20,280,recovery.json:13583,src/game/objects/MdkObject.h:163-167,Distinguish no assignment from an explicit zero scale.
+touch,"src/main/tr_alcmd.c:1485-1496,2803-2822",tcmd_alien_,0x00440bc8,103868,recovery.json:16085,"src/game/scripts/ScriptVm.cpp:648-654,1580-1594,1718-1723",Check 108 and 158 at the edge of a half-size box after 210.
+touch,src/main/tr_alops.c:465-477,scale_bbox_,0x0045ee88,128,recovery.json:10420,src/game/scripts/ScriptRuntime.cpp:2939-2956,Scale the world envelope about its centre independently of mesh scale.
+touch,src/main/traverse.c:3020-3027,traversal_action_,0x0041d4d8,3152,recovery.json:14719,src/game/scripts/ScriptRuntime.cpp:2684-2687,Probe player contact at lateral offset 1 and at height 4.5.
+touch,src/main/tr_alops.c:481-494,hit_bbox_albox_,0x0045ef08,120,recovery.json:10425,src/game/scripts/ScriptVm.cpp:648-654,Place player in a gap between visible parts for 108.
+touch,src/main/tr_alcmd.c:3744-3770,Alien_CheckTouchDamage_,0x0045cf60,480,recovery.json:16160,src/game/scripts/ScriptRuntime.cpp:2590-2628,Hide a part and retest damage with overlapping outer boxes.
+commands,"src/main/tr_alcmd.c:522-533,661-663,2713-2715",tcmd_alien_,0x00440bc8,103868,recovery.json:16085,"src/game/scripts/ScriptVm.cpp:81-109,424-437,1835-1864",Check 1001st command abort and 5 at zoom 0.5 with scope on and off. Record six floats for 239.
+loading,src/main/traverse.c:2093-2118,traversal_load_,0x0041b0c0,2472,recovery.json:14673,src/game/level/LevelData.cpp:11-46,Check asset paths and DTI palette count before parsing rooms.
+loading,src/main/loadmto.c:62-83,load_overlay_,0x00423448,236,recovery.json:3858,src/game/level/LevelData.cpp:22-28,Check first and last directory entry for each retail MTO.
+loading,src/main/loadmto.c:90-103,mto_load_arena_chunk_,0x00423540,116,recovery.json:3868,src/game/level/LevelData.cpp:22-45,Emulate load events with at most 32768 bytes per read.
+loading,src/main/traverse.c:1355-1379,continue_material_load_,0x0041983c,320,recovery.json:14588,src/game/scripts/ScriptRuntime.cpp:393-408,Compare transition flags while a neighbour is preloaded.
+loading,src/share/loadbsp.c:20-59,arena_parse_world_,0x00422900,259,recovery.json:18024,src/formats/Arena.cpp:70-127,Compare odd material counts and node strides. Preserve visibility offsets.
+loading,src/main/traverse.c:837-859,finished_material_load_,0x004194e4,552,recovery.json:14578,src/game/level/LevelData.cpp:77-95,Trace when palette entry 64 becomes active.
+render,src/main/drawbsp.c:709-729,bsp_reset_visibility_,0x0040d46c,244,recovery.json:12476,src/game/level/TriangleGroups.cpp:23-31,Check disabled triangles become both hidden and non-solid.
+render,src/main/drawbsp.c:90-125,draw_bsp_node_,0x0040b9fc,856,recovery.json:12422,src/game/level/LevelView.cpp:69-116,Collect ordered object and glass draws from both sides of one plane.
+render,src/main/drawbsp.c:15-53,draw_trilist_,0x0040b7f0,416,recovery.json:12412,src/game/level/LevelView.cpp:270-295,Draw bit 23 plus a single edge bit on flat and textured materials.
+render,src/main/traverse.c:3210-3250,draw_view_,0x0041e128,540,recovery.json:14724,src/game/Viewer.cpp:797-811,Check sniper insets and status placement in mono and stereo.
+render,src/d3d/d3d_execute.c:393-454,d3d_submit_triangle_,0x00471954,716,recovery.json:12253,src/engine/render/Renderer.cpp:1159-1177,Test perspective UVs with projected input and avoid projecting twice.
+audio,src/main/3d_sound.c:482-525,SOUND_ProcessSound_,0x0040347c,724,recovery.json:1591,src/game/audio/SoundMixer.cpp:255-273,Use a rotated listener and vary distance across 1 and 20 and 250 units.
+movies,src/main/finish.c:337-382,finish_run_flic_,0x00477604,484,recovery.json:6263,src/game/menu/EndMovie.cpp:53-85,Compare cues around frame 188 and flash values at 233 and 234.
+movies,src/main/finish.c:433-462,play_end_movie_,0x00477870,311,recovery.json:6279,"src/game/menu/VideoPlayer.cpp:29-48,139-186",Compare presentation timestamps and queued stereo frames after a delay.
+save,src/main/savegame.c:184-196,SAVE_WriteOpen_,0x0042ebdc,164,recovery.json:1929,src/game/flow/SaveGames.cpp:22-40,Check the container type before offering a load.
+save,src/main/savegame.c:781-789,SAVE_WritePacket_,0x00430270,60,recovery.json:2016,src/game/flow/SaveGames.cpp:67-84,Keep round trips separate for tagged packets and JSON snapshots.

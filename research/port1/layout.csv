@@ -1,0 +1,24 @@
+type_or_prefix,packed_struct_format_P_pointer_L_long,ILP32,LLP64,LP64,source
+Triangle (larger union member),3Hh6fP,36,40,40,src/include/geometry.h:10-15
+BspNode,4f6h4P,44,60,60,src/include/bsp.h:8-17
+Point3D,3f,12,12,12,src/include/geometry.h:7
+Object,12sii3P15f,92,104,104,src/include/geometry.h:29-37
+matdef (larger union members),4i2PiIfP12sP,56,72,72,src/include/geometry.h:17-27
+hotspot_struct,3i6f,36,36,36,src/include/traverse.h:18-23
+DirectoryEntry,8si,12,12,12,src/include/overlay.h:7-10
+BniEntry,12sI,16,16,16,src/main/bni.c:6-9
+OverlayDirectory prefix,4i,16,16,16,src/main/traverse.c:807-811
+SoundEntry in overlay,12sHHii,24,24,24,src/main/traverse.c:813-817
+BLITPASS palette offset,2P10iP,52,64,64,src/include/blit.h:8-16
+BLITPASS,2P10iP256H,564,576,576,src/include/blit.h:8-16
+ExecuteVertex,4f2L2f,32,32,40,src/include/d3d_execute.h:41-45
+Timing,fii2f,20,20,20,src/include/mdktime.h:7-11
+FrameTimer,fii2fi,24,24,24,src/main/timer.c:25-31
+Demo,ii5Lii,36,36,56,src/include/mdktime.h:2-6
+find_t,21sB2HL256s,286,286,290,src/include/mdkfile.h:27-33
+MemAlloc Packet,2L2P20si,40,48,56,src/main/mem.c:16-22
+save length plus sum,LI,8,8,12,src/main/savegame.c:13-20
+Packet on disk,Ii,8,8,8,src/main/savegame.c:39
+Game,6i,24,24,24,src/main/savegame.c:40
+More,i3f4iPi3f,52,56,56,src/main/savegame.c:173-180
+Thumbnail,768s2880s,3648,3648,3648,src/include/savegame.h:6-8
