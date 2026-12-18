@@ -1,118 +1,118 @@
-file,line,symbol,kind,inferred_operation
-src/asm/clip600.asm,13,clip600_,entry,"Clipped indexed run blit to 600-wide screen, skip zero, FE row and FF end"
-src/asm/masked_pixel.asm,24,blit_transparent_pixels_,entry,Scaled byte blit skipping index zero with fractional carry stepping
-src/asm/mve_decode.asm,35,_movie_decode_dpcm_mono,entry,Integrate lookup deltas into mono PCM and return predictor
-src/asm/mve_decode.asm,63,_movie_decode_dpcm_stereo,entry,Integrate separate channel deltas into interleaved stereo PCM and return predictors
-src/asm/mve_decode.asm,100,mve_487cab_,movie_path,High-color changed rectangle and block decode without skip map
-src/asm/mve_decode.asm,387,mve_487ed0_,movie_path,High-color changed rectangle and block decode with skip map
-src/asm/mve_decode.asm,704,_movie_decode_unmapped,entry,Decode rectangular block data or dispatch to high-color variant
-src/asm/mve_decode.asm,958,_movie_decode_with_skip_map,entry,Decode blocks selected by skip bits or dispatch to high-color variant
-src/asm/mve_decode.asm,1245,_movie_decode_tables,entry,Build signed motion-vector byte offsets from pitch
-src/asm/mve_decode.asm,1276,_movie_decode_packed,entry,Packed 8-bit block driver
-src/asm/mve_decode.asm,1332,mve_next_pair_a_,movie_path,indexed - dispatch two block codes from one byte
-src/asm/mve_decode.asm,1358,mve_block_a_0_,movie_path,indexed - copy same location from previous buffer
-src/asm/mve_decode.asm,1363,mve_block_a_1_,movie_path,indexed - leave block untouched and advance
-src/asm/mve_decode.asm,1368,mve_block_a_2_,movie_path,indexed - motion-table displaced current-buffer copy
-src/asm/mve_decode.asm,1382,mve_block_a_3_,movie_path,indexed - negated motion-table displaced current-buffer copy
-src/asm/mve_decode.asm,1393,mve_block_a_4_,movie_path,indexed - near-vector previous-buffer copy
-src/asm/mve_decode.asm,1402,mve_block_a_5_,movie_path,indexed - explicit-vector previous-buffer copy
-src/asm/mve_decode.asm,1415,mve_block_a_6_,movie_path,indexed - skip block pairs
-src/asm/mve_decode.asm,1491,mve_block_a_7_,movie_path,indexed - two-color pattern
-src/asm/mve_decode.asm,1742,mve_block_a_8_,movie_path,indexed - partitioned two-color patterns
-src/asm/mve_decode.asm,2276,mve_block_a_9_,movie_path,indexed - four-color pattern
-src/asm/mve_decode.asm,2927,mve_block_a_a_,movie_path,indexed - partitioned four-color patterns
-src/asm/mve_decode.asm,3659,mve_block_a_b_,movie_path,indexed - literal pixel block
-src/asm/mve_decode.asm,3706,mve_block_a_c_,movie_path,indexed - expand colors across 2x2 cells
-src/asm/mve_decode.asm,3782,mve_block_a_d_,movie_path,indexed - expand quadrant colors
-src/asm/mve_decode.asm,3830,mve_block_a_e_,movie_path,indexed - solid fill
-src/asm/mve_decode.asm,3842,mve_unused_ret_a_,gap,Unowned RET/alignment sentinel
-src/asm/mve_decode.asm,3847,mve_block_a_f_,movie_path,indexed - alternating checkerboard
-src/asm/mve_decode.asm,3885,_movie_decode_packed_scaled,entry,Vertically reduced packed 8-bit block driver
-src/asm/mve_decode.asm,3945,mve_next_pair_b_,movie_path,reduced indexed - dispatch two block codes from one byte
-src/asm/mve_decode.asm,3971,mve_block_b_0_,movie_path,reduced indexed - copy same location from previous buffer
-src/asm/mve_decode.asm,3976,mve_block_b_1_,movie_path,reduced indexed - leave block untouched and advance
-src/asm/mve_decode.asm,3981,mve_block_b_2_,movie_path,reduced indexed - motion-table displaced current-buffer copy
-src/asm/mve_decode.asm,3998,mve_block_b_3_,movie_path,reduced indexed - negated motion-table displaced current-buffer copy
-src/asm/mve_decode.asm,4009,mve_block_b_4_,movie_path,reduced indexed - near-vector previous-buffer copy
-src/asm/mve_decode.asm,4018,mve_block_b_5_,movie_path,reduced indexed - explicit-vector previous-buffer copy
-src/asm/mve_decode.asm,4034,mve_block_b_6_,movie_path,reduced indexed - skip block pairs
-src/asm/mve_decode.asm,4086,mve_block_b_7_,movie_path,reduced indexed - two-color pattern
-src/asm/mve_decode.asm,4264,mve_block_b_8_,movie_path,reduced indexed - partitioned two-color patterns
-src/asm/mve_decode.asm,4610,mve_block_b_9_,movie_path,reduced indexed - four-color pattern
-src/asm/mve_decode.asm,5055,mve_block_b_a_,movie_path,reduced indexed - partitioned four-color patterns
-src/asm/mve_decode.asm,5454,mve_block_b_b_,movie_path,reduced indexed - literal pixel block
-src/asm/mve_decode.asm,5481,mve_block_b_c_,movie_path,reduced indexed - expand colors across 2x2 cells
-src/asm/mve_decode.asm,5548,mve_block_b_d_,movie_path,reduced indexed - expand quadrant colors
-src/asm/mve_decode.asm,5586,mve_block_b_e_,movie_path,reduced indexed - solid fill
-src/asm/mve_decode.asm,5598,mve_unused_ret_b_,gap,Unowned RET/alignment sentinel
-src/asm/mve_decode.asm,5603,mve_block_b_f_,movie_path,reduced indexed - alternating checkerboard
-src/asm/mve_decode.asm,5629,_movie_decode_packed_hicolor,entry,Packed high-color block driver
-src/asm/mve_decode.asm,5690,mve_next_pair_c_,movie_path,high-color - dispatch two block codes from one byte
-src/asm/mve_decode.asm,5716,mve_block_c_0_,movie_path,high-color - copy same location from previous buffer
-src/asm/mve_decode.asm,5721,mve_block_c_1_,movie_path,high-color - leave block untouched and advance
-src/asm/mve_decode.asm,5726,mve_block_c_2_,movie_path,high-color - motion-table displaced current-buffer copy
-src/asm/mve_decode.asm,5742,mve_block_c_3_,movie_path,high-color - negated motion-table displaced current-buffer copy
-src/asm/mve_decode.asm,5753,mve_block_c_4_,movie_path,high-color - near-vector previous-buffer copy
-src/asm/mve_decode.asm,5762,mve_block_c_5_,movie_path,high-color - explicit-vector previous-buffer copy
-src/asm/mve_decode.asm,5775,mve_block_c_6_,movie_path,high-color - explicit-vector current-buffer copy
-src/asm/mve_decode.asm,5867,mve_block_c_7_,movie_path,high-color - two-color pattern
-src/asm/mve_decode.asm,6092,mve_block_c_8_,movie_path,high-color - partitioned two-color patterns
-src/asm/mve_decode.asm,6528,mve_block_c_9_,movie_path,high-color - four-color pattern
-src/asm/mve_decode.asm,7199,mve_block_c_a_,movie_path,high-color - partitioned four-color patterns
-src/asm/mve_decode.asm,8059,mve_block_c_b_,movie_path,high-color - literal pixel block
-src/asm/mve_decode.asm,8138,mve_block_c_c_,movie_path,high-color - expand colors across 2x2 cells
-src/asm/mve_decode.asm,8230,mve_block_c_d_,movie_path,high-color - expand quadrant colors
-src/asm/mve_decode.asm,8286,mve_block_c_e_,movie_path,high-color - solid fill
-src/asm/mve_decode.asm,8336,mve_block_c_f_,movie_path,high-color - return without pixel work
-src/asm/mve_decode.asm,8340,_movie_present_mapped,entry,Present mapped image rows with banked display support
-src/asm/mve_decode.asm,8583,mve_48d3bd_,movie_path,Present translated pixels with banked display support
-src/asm/mve_decode.asm,8781,mve_copy_rows_a_,movie_path,Mapped row copy family a with computed MOVSD entry
-src/asm/mve_decode.asm,8914,mve_48d72b_,movie_path,Copy selected row span in dwords
-src/asm/mve_decode.asm,8962,mve_48d783_,movie_path,Scan change mask into skipped and copied spans
-src/asm/mve_decode.asm,9002,mve_48d7de_,movie_path,Copy span up to bank aperture
-src/asm/mve_decode.asm,9083,mve_48d87f_,movie_path,Advance window and invoke bank switch for split span
-src/asm/mve_decode.asm,9133,mve_48d902_,movie_path,Copy remaining span accounting for bank overlap
-src/asm/mve_decode.asm,9260,mve_restore_a_,movie_path,Restore copy driver registers and return
-src/asm/mve_decode.asm,9268,mve_copy_rows_b_,movie_path,Mapped row copy family b with computed MOVSD entry
-src/asm/mve_decode.asm,9401,mve_48db7e_,movie_path,Copy selected row span in dwords
-src/asm/mve_decode.asm,9449,mve_48dbd6_,movie_path,Scan change mask into skipped and copied spans
-src/asm/mve_decode.asm,9489,mve_48dc31_,movie_path,Copy span up to bank aperture
-src/asm/mve_decode.asm,9570,mve_48dcd2_,movie_path,Advance window and invoke bank switch for split span
-src/asm/mve_decode.asm,9620,mve_48dd55_,movie_path,Copy remaining span accounting for bank overlap
-src/asm/mve_decode.asm,9747,mve_restore_b_,movie_path,Restore copy driver registers and return
-src/asm/mve_decode.asm,9756,_movie_write_palette,entry,Clamp range and stream RGB triples to VGA DAC
-src/asm/mve_decode.asm,9791,_movie_decode_palette,entry,Expand bitmask-selected changes into palette data
-src/asm/mve_decode.asm,9888,mve_bios_video_,movie_path,Invoke BIOS video service with supplied mode
-src/asm/mve_decode.asm,9905,mve_48df5d_,movie_path,Synchronize retrace and program clock and 24 CRTC registers
-src/asm/mve_decode.asm,9956,mve_48dfcc_,movie_path,Read back 24 CRTC registers
-src/asm/mve_decode.asm,9980,_movie_write_vga,entry,Program VGA registers after retrace synchronization
-src/asm/mve_decode.asm,10079,mve_48e0c7_,movie_path,Wait for VGA status bit 3 set or clear
-src/asm/mve_decode.asm,10100,mve_set_line_compare_,movie_path,Program VGA line compare including overflow bits
-src/asm/mve_vga.asm,8,mve_vga_,entry,Set CRTC double scan bit if clear
-src/asm/pixel_lookup.asm,25,blit_skull_row_,entry,Scaled indexed blit through 16-bit palette skipping zero
-src/asm/pixel_lookup.asm,26,pixel_lookup_opaque_,entry,Same scaled lookup including index zero
-src/asm/pixel_remap.asm,29,pixel_remap_,entry,Triangle scan conversion using biased float coordinates and byte remap of destination
-src/asm/raster_float.asm,27,raster_float_,entry,Solid triangle spans from biased float coordinates and fixed-point edges
-src/asm/raster_line.asm,15,raster_line_,entry,Solid line runs with fractional carry and signed row pitch
-src/asm/raster_line.asm,16,raster_line_lut_,entry,Line runs applying selected 256-byte lighting lookup
-src/asm/scale_words.asm,11,scale_words_,entry,Fractionally step two byte streams into combined palette indices with alternate middle palette
-src/asm/scale_words.asm,12,combine_bytes_,entry,Combine source and destination bytes through lookup in groups of four
-src/asm/scan_words.asm,10,draw_scan_pixels_,entry,Interpret word runs/skips and palette-expand byte indices into 600-wide pitched rows
-src/include/inasm.h,12,inasm_MAT_dot,inline,"3-component dot product, (x product + y product) + z product"
-src/include/inasm.h,26,inasm_MAT_planedist,inline,"Plane (Ax + Cz) + (By + D), adding D to By first"
-src/include/inasm.h,42,inasm_MAT_cross,inline,3D vector cross product with float outputs
-src/include/inasm.h,66,inasm_MAT_vecmult34,inline,Affine 3x4 row dot products plus translation
-src/include/inasm.h,107,inasm_MAT_vecmult34_nt,inline,3x3 linear transform using 4-float row stride
-src/include/inasm.h,142,inasm_fistp,inline,Float to signed 32-bit integer using active x87 rounding through shared scratch
-src/include/inasm_cpu.h,8,inasm_timestamp,inline,Low 32 bits of RDTSC
-src/include/inasm_cpu.h,14,inasm_has_cpuid,inline,Test if EFLAGS.ID can toggle and restore flags
-src/include/inasm_cpu.h,34,inasm_cyrix_div_flags,inline,Detect preserved DIV flags on early Cyrix
-src/include/inasm_cpu.h,48,inasm_cpu_id,inline,CPUID leaf to EAX EBX EDX ECX words in vendor order
-src/include/inasm_cpu.h,59,inasm_cyrix_read,inline,Interrupt-masked indexed Cyrix register read via ports 22h/23h
-src/include/inasm_cpu.h,68,inasm_cyrix_write,inline,Interrupt-masked indexed Cyrix register write via ports 22h/23h
-src/include/inasm_pc.h,12,inasm_remap_row,inline,"Expand indexed pixels to words, backwards in pairs, assumes even count >=2"
-src/include/inasm_pc.h,28,inasm_remap_pixels,inline,Expand indexed pixels to words in groups of four plus tail
-src/include/inasm_pc.h,68,inasm_remap_frame,inline,Expand 600x360 indices to words with byte skip per row
-src/include/inasm_pc.h,108,inasm_fnstcw,inline,Read control word into shared low 16 bits and return dword
-src/include/inasm_pc.h,114,inasm_fldcw,inline,Write shared dword and load its low 16 bits as x87 control
-src/include/inasm_pc.h,120,inasm_fp_truncate,inline,Set both x87 rounding bits to select truncation
+file,line,symbol,kind,inferred_operation,stage,proposed_replacement,smallest_experiment
+src/asm/clip600.asm,13,clip600_,entry,"Clipped indexed run blit to 600-wide screen, skip zero, FE row and FF end",4,"Bounded literal/repeat decoder, clip to 600x360 and preserve zero transparency",Place FE/FF runs over left and bottom edges and check guards
+src/asm/masked_pixel.asm,24,blit_transparent_pixels_,entry,Scaled byte blit skipping index zero with fractional carry stepping,3,"Byte blit with uint32_t carry for X and Y, preserving phase and zero mask",Stamp a 2x2 mask across a fractional carry and check destination and next source row
+src/asm/mve_decode.asm,35,_movie_decode_dpcm_mono,entry,Integrate lookup deltas into mono PCM and return predictor,4,Accumulate table deltas modulo 65536 and emit PCM16,Decode two deltas across wrap and check final predictor
+src/asm/mve_decode.asm,63,_movie_decode_dpcm_stereo,entry,Integrate separate channel deltas into interleaved stereo PCM and return predictors,4,Maintain two modular predictors and interleave PCM16,Start channels at different values and change only left
+src/asm/mve_decode.asm,100,mve_487cab_,movie_path,High-color changed rectangle and block decode without skip map,4,Share rectangle decoder with two-byte pixels,One high-color block at nonzero X
+src/asm/mve_decode.asm,387,mve_487ed0_,movie_path,High-color changed rectangle and block decode with skip map,4,Share mapped decoder with two-byte pixels,Skip first high-color block and verify second
+src/asm/mve_decode.asm,704,_movie_decode_unmapped,entry,Decode rectangular block data or dispatch to high-color variant,4,"Decode rectangular blocks into pitched memory, dispatch on color depth",Decode one changed rectangle surrounded by sentinel pixels at both depths
+src/asm/mve_decode.asm,958,_movie_decode_with_skip_map,entry,Decode blocks selected by skip bits or dispatch to high-color variant,4,Use bounded change-bit reader before decoding active blocks,Skip then update two neighboring blocks at both depths
+src/asm/mve_decode.asm,1245,_movie_decode_tables,entry,Build signed motion-vector byte offsets from pitch,4,Compute signed row displacement times pitch on demand,"Check input bytes 0,127,128,255 at pitch 640"
+src/asm/mve_decode.asm,1276,_movie_decode_packed,entry,Packed 8-bit block driver,4,Bounded packed 8-bit decoder using current and previous image slices,Decode one mixed opcode pair and compare pixel indices
+src/asm/mve_decode.asm,1332,mve_next_pair_a_,movie_path,indexed - dispatch two block codes from one byte,4,Dispatch low then high nibble in a bounded C loop,Use two different consecutive solid and skip opcodes and check order
+src/asm/mve_decode.asm,1358,mve_block_a_0_,movie_path,indexed - copy same location from previous buffer,4,8-bit C decoder. Copy co-located previous block,Mark previous and destination with distinct colors. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1363,mve_block_a_1_,movie_path,indexed - leave block untouched and advance,4,8-bit C decoder. Advance destination without writing,Pre-fill destination and confirm it survives. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1368,mve_block_a_2_,movie_path,indexed - motion-table displaced current-buffer copy,4,8-bit C decoder. Decode vector pair and copy within current plane,Use a distinct neighbor in the positive direction. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1382,mve_block_a_3_,movie_path,indexed - negated motion-table displaced current-buffer copy,4,8-bit C decoder. Negate both vector components before current-plane copy,Mirror case 2 and check source address. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1393,mve_block_a_4_,movie_path,indexed - near-vector previous-buffer copy,4,8-bit C decoder. Read near-vector index and copy previous plane,Use a row-crossing displacement with padded pitch. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1402,mve_block_a_5_,movie_path,indexed - explicit-vector previous-buffer copy,4,8-bit C decoder. Read explicit signed x/y and copy previous plane,Use dx=-1 and dy=1 with two different buffers. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1415,mve_block_a_6_,movie_path,indexed - skip block pairs,4,8-bit C decoder. Advance run of pairs across row boundaries,End skip exactly at a row boundary. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1491,mve_block_a_7_,movie_path,indexed - two-color pattern,4,8-bit C decoder. Expand two-color selector bits,Alternate bits then reverse color order to select compact form. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,1742,mve_block_a_8_,movie_path,indexed - partitioned two-color patterns,4,8-bit C decoder. Expand subregion two-color masks,Give each region a different color pair. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,2276,mve_block_a_9_,movie_path,indexed - four-color pattern,4,8-bit C decoder. Expand two-bit selectors from four colors,Cycle selectors 0..3 and test each compact form. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,2927,mve_block_a_a_,movie_path,indexed - partitioned four-color patterns,4,8-bit C decoder. Expand subregion four-color masks,Use distinct four-color sets across a split. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3659,mve_block_a_b_,movie_path,indexed - literal pixel block,4,8-bit C decoder. Copy literal rows,Decode ascending pixels at non-tight pitch. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3706,mve_block_a_c_,movie_path,indexed - expand colors across 2x2 cells,4,8-bit C decoder. Replicate each sample over a 2x2 cell,Use a different sample for every cell. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3782,mve_block_a_d_,movie_path,indexed - expand quadrant colors,4,8-bit C decoder. Fill quadrants from four samples,Check each corner and center boundary. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3830,mve_block_a_e_,movie_path,indexed - solid fill,4,8-bit C decoder. Fill the block from one sample,Check solid pixels and row padding. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3842,mve_unused_ret_a_,gap,Unowned RET/alignment sentinel,4,Omit padding,Verify neither dispatch table targets the gap
+src/asm/mve_decode.asm,3847,mve_block_a_f_,movie_path,indexed - alternating checkerboard,4,8-bit C decoder. Alternate two indices with opposite phase per row,Verify first two pixels on adjacent rows. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3885,_movie_decode_packed_scaled,entry,Vertically reduced packed 8-bit block driver,4,Specialize indexed decoder for half-height rows and adjusted motion,Decode a vertical ramp with odd negative displacement
+src/asm/mve_decode.asm,3945,mve_next_pair_b_,movie_path,reduced indexed - dispatch two block codes from one byte,4,Dispatch low then high nibble in a bounded C loop,Use two different consecutive solid and skip opcodes and check order
+src/asm/mve_decode.asm,3971,mve_block_b_0_,movie_path,reduced indexed - copy same location from previous buffer,4,8-bit reduced rows C decoder. Copy co-located previous block,Mark previous and destination with distinct colors. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3976,mve_block_b_1_,movie_path,reduced indexed - leave block untouched and advance,4,8-bit reduced rows C decoder. Advance destination without writing,Pre-fill destination and confirm it survives. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3981,mve_block_b_2_,movie_path,reduced indexed - motion-table displaced current-buffer copy,4,8-bit reduced rows C decoder. Decode vector pair and copy within current plane,Use a distinct neighbor in the positive direction. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,3998,mve_block_b_3_,movie_path,reduced indexed - negated motion-table displaced current-buffer copy,4,8-bit reduced rows C decoder. Negate both vector components before current-plane copy,Mirror case 2 and check source address. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,4009,mve_block_b_4_,movie_path,reduced indexed - near-vector previous-buffer copy,4,8-bit reduced rows C decoder. Read near-vector index and copy previous plane,Use a row-crossing displacement with padded pitch. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,4018,mve_block_b_5_,movie_path,reduced indexed - explicit-vector previous-buffer copy,4,8-bit reduced rows C decoder. Read explicit signed x/y and copy previous plane,Use dx=-1 and dy=1 with two different buffers. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,4034,mve_block_b_6_,movie_path,reduced indexed - skip block pairs,4,8-bit reduced rows C decoder. Advance run of pairs across row boundaries,End skip exactly at a row boundary. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,4086,mve_block_b_7_,movie_path,reduced indexed - two-color pattern,4,8-bit reduced rows C decoder. Expand two-color selector bits,Alternate bits then reverse color order to select compact form. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,4264,mve_block_b_8_,movie_path,reduced indexed - partitioned two-color patterns,4,8-bit reduced rows C decoder. Expand subregion two-color masks,Give each region a different color pair. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,4610,mve_block_b_9_,movie_path,reduced indexed - four-color pattern,4,8-bit reduced rows C decoder. Expand two-bit selectors from four colors,Cycle selectors 0..3 and test each compact form. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5055,mve_block_b_a_,movie_path,reduced indexed - partitioned four-color patterns,4,8-bit reduced rows C decoder. Expand subregion four-color masks,Use distinct four-color sets across a split. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5454,mve_block_b_b_,movie_path,reduced indexed - literal pixel block,4,8-bit reduced rows C decoder. Copy literal rows,Decode ascending pixels at non-tight pitch. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5481,mve_block_b_c_,movie_path,reduced indexed - expand colors across 2x2 cells,4,8-bit reduced rows C decoder. Replicate each sample over a 2x2 cell,Use a different sample for every cell. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5548,mve_block_b_d_,movie_path,reduced indexed - expand quadrant colors,4,8-bit reduced rows C decoder. Fill quadrants from four samples,Check each corner and center boundary. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5586,mve_block_b_e_,movie_path,reduced indexed - solid fill,4,8-bit reduced rows C decoder. Fill the block from one sample,Check solid pixels and row padding. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5598,mve_unused_ret_b_,gap,Unowned RET/alignment sentinel,4,Omit padding,Verify neither dispatch table targets the gap
+src/asm/mve_decode.asm,5603,mve_block_b_f_,movie_path,reduced indexed - alternating checkerboard,4,8-bit reduced rows C decoder. Alternate two indices with opposite phase per row,Verify first two pixels on adjacent rows. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5629,_movie_decode_packed_hicolor,entry,Packed high-color block driver,4,Decode LE16 samples with separate motion cursor and two-byte X stride,Decode a literal followed by displaced high-color block
+src/asm/mve_decode.asm,5690,mve_next_pair_c_,movie_path,high-color - dispatch two block codes from one byte,4,Dispatch low then high nibble in a bounded C loop,Use two different consecutive solid and skip opcodes and check order
+src/asm/mve_decode.asm,5716,mve_block_c_0_,movie_path,high-color - copy same location from previous buffer,4,16-bit C decoder. Copy co-located previous block,Mark previous and destination with distinct colors. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5721,mve_block_c_1_,movie_path,high-color - leave block untouched and advance,4,16-bit C decoder. Advance destination without writing,Pre-fill destination and confirm it survives. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5726,mve_block_c_2_,movie_path,high-color - motion-table displaced current-buffer copy,4,16-bit C decoder. Decode vector pair and copy within current plane,Use a distinct neighbor in the positive direction. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5742,mve_block_c_3_,movie_path,high-color - negated motion-table displaced current-buffer copy,4,16-bit C decoder. Negate both vector components before current-plane copy,Mirror case 2 and check source address. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5753,mve_block_c_4_,movie_path,high-color - near-vector previous-buffer copy,4,16-bit C decoder. Read near-vector index and copy previous plane,Use a row-crossing displacement with padded pitch. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5762,mve_block_c_5_,movie_path,high-color - explicit-vector previous-buffer copy,4,16-bit C decoder. Read explicit signed x/y and copy previous plane,Use dx=-1 and dy=1 with two different buffers. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5775,mve_block_c_6_,movie_path,high-color - explicit-vector current-buffer copy,4,16-bit C decoder. Decode explicit vector relative to current plane,Offset one pixel into a distinct adjacent block. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,5867,mve_block_c_7_,movie_path,high-color - two-color pattern,4,16-bit C decoder. Expand two-color selector bits,Alternate bits then reverse color order to select compact form. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,6092,mve_block_c_8_,movie_path,high-color - partitioned two-color patterns,4,16-bit C decoder. Expand subregion two-color masks,Give each region a different color pair. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,6528,mve_block_c_9_,movie_path,high-color - four-color pattern,4,16-bit C decoder. Expand two-bit selectors from four colors,Cycle selectors 0..3 and test each compact form. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,7199,mve_block_c_a_,movie_path,high-color - partitioned four-color patterns,4,16-bit C decoder. Expand subregion four-color masks,Use distinct four-color sets across a split. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,8059,mve_block_c_b_,movie_path,high-color - literal pixel block,4,16-bit C decoder. Copy literal rows,Decode ascending pixels at non-tight pitch. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,8138,mve_block_c_c_,movie_path,high-color - expand colors across 2x2 cells,4,16-bit C decoder. Replicate each sample over a 2x2 cell,Use a different sample for every cell. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,8230,mve_block_c_d_,movie_path,high-color - expand quadrant colors,4,16-bit C decoder. Fill quadrants from four samples,Check each corner and center boundary. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,8286,mve_block_c_e_,movie_path,high-color - solid fill,4,16-bit C decoder. Fill the block from one sample,Check solid pixels and row padding. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,8336,mve_block_c_f_,movie_path,high-color - return without pixel work,4,16-bit C decoder. Return without writing or advancing as in this handler,Pair with a solid block and check cursor position. Check bytes consumed and output cursor
+src/asm/mve_decode.asm,8340,_movie_present_mapped,entry,Present mapped image rows with banked display support,4,Send changed rectangles to linear texture upload with pitch,Copy two changed spans across an old bank boundary
+src/asm/mve_decode.asm,8583,mve_48d3bd_,movie_path,Present translated pixels with banked display support,4,Translate pixels through palette during upload,Map index 255 at a padded row edge
+src/asm/mve_decode.asm,8781,mve_copy_rows_a_,movie_path,Mapped row copy family a with computed MOVSD entry,4,Bounded row copies with explicit stride,Copy a short span and confirm neighboring bytes unchanged
+src/asm/mve_decode.asm,8914,mve_48d72b_,movie_path,Copy selected row span in dwords,4,Bounded row copies with explicit stride,Copy a short span and confirm neighboring bytes unchanged
+src/asm/mve_decode.asm,8962,mve_48d783_,movie_path,Scan change mask into skipped and copied spans,4,Bounded changed-span iterator,Check alternating mask across a 16-bit word boundary
+src/asm/mve_decode.asm,9002,mve_48d7de_,movie_path,Copy span up to bank aperture,4,Collapse bank transitions into linear byte offsets with pitch,Copy a span straddling 64 KiB with padding guards
+src/asm/mve_decode.asm,9083,mve_48d87f_,movie_path,Advance window and invoke bank switch for split span,4,Collapse bank transitions into linear byte offsets with pitch,Copy a span straddling 64 KiB with padding guards
+src/asm/mve_decode.asm,9133,mve_48d902_,movie_path,Copy remaining span accounting for bank overlap,4,Collapse bank transitions into linear byte offsets with pitch,Copy a span straddling 64 KiB with padding guards
+src/asm/mve_decode.asm,9260,mve_restore_a_,movie_path,Restore copy driver registers and return,4,Use normal C function return,Finish a row and check next frame cursor
+src/asm/mve_decode.asm,9268,mve_copy_rows_b_,movie_path,Mapped row copy family b with computed MOVSD entry,4,Bounded row copies with explicit stride,Copy a short span and confirm neighboring bytes unchanged
+src/asm/mve_decode.asm,9401,mve_48db7e_,movie_path,Copy selected row span in dwords,4,Bounded row copies with explicit stride,Copy a short span and confirm neighboring bytes unchanged
+src/asm/mve_decode.asm,9449,mve_48dbd6_,movie_path,Scan change mask into skipped and copied spans,4,Bounded changed-span iterator,Check alternating mask across a 16-bit word boundary
+src/asm/mve_decode.asm,9489,mve_48dc31_,movie_path,Copy span up to bank aperture,4,Collapse bank transitions into linear byte offsets with pitch,Copy a span straddling 64 KiB with padding guards
+src/asm/mve_decode.asm,9570,mve_48dcd2_,movie_path,Advance window and invoke bank switch for split span,4,Collapse bank transitions into linear byte offsets with pitch,Copy a span straddling 64 KiB with padding guards
+src/asm/mve_decode.asm,9620,mve_48dd55_,movie_path,Copy remaining span accounting for bank overlap,4,Collapse bank transitions into linear byte offsets with pitch,Copy a span straddling 64 KiB with padding guards
+src/asm/mve_decode.asm,9747,mve_restore_b_,movie_path,Restore copy driver registers and return,4,Use normal C function return,Finish a row and check next frame cursor
+src/asm/mve_decode.asm,9756,_movie_write_palette,entry,Clamp range and stream RGB triples to VGA DAC,4,Update a bounded host RGB palette and mark affected image dirty,Start at 255 with two colors and check clamp
+src/asm/mve_decode.asm,9791,_movie_decode_palette,entry,Expand bitmask-selected changes into palette data,4,Consume mask bytes and read RGB triples only for selected bits,"Set first and last bits, preserve unselected entries"
+src/asm/mve_decode.asm,9888,mve_bios_video_,movie_path,Invoke BIOS video service with supplied mode,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/mve_decode.asm,9905,mve_48df5d_,movie_path,Synchronize retrace and program clock and 24 CRTC registers,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/mve_decode.asm,9956,mve_48dfcc_,movie_path,Read back 24 CRTC registers,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/mve_decode.asm,9980,_movie_write_vga,entry,Program VGA registers after retrace synchronization,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/mve_decode.asm,10079,mve_48e0c7_,movie_path,Wait for VGA status bit 3 set or clear,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/mve_decode.asm,10100,mve_set_line_compare_,movie_path,Program VGA line compare including overflow bits,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/mve_vga.asm,8,mve_vga_,entry,Set CRTC double scan bit if clear,4,"Remove BIOS, bank and CRTC operations. Host scales frame and paces playback from movie time",Present one frame and skip playback with VGA path absent
+src/asm/pixel_lookup.asm,25,blit_skull_row_,entry,Scaled indexed blit through 16-bit palette skipping zero,4,"Pitched uint16_t scaled LUT blit, unsigned phase carry and skip index 0","Scale [0,1] over a colored row with fractional step"
+src/asm/pixel_lookup.asm,26,pixel_lookup_opaque_,entry,Same scaled lookup including index zero,4,Reuse scaled lookup with zero writes enabled if referenced,Repeat masked test using a nonzero palette[0]
+src/asm/pixel_remap.asm,29,pixel_remap_,entry,Triangle scan conversion using biased float coordinates and byte remap of destination,4,If needed share signed 16.16 edge walker with solid spans and remap existing indices through LUT,Test two half triangles with inverted LUT for holes and double writes
+src/asm/raster_float.asm,27,raster_float_,entry,Solid triangle spans from biased float coordinates and fixed-point edges,4,Convert biased coordinates explicitly then step half-pixel 16.16 spans using wide intermediates,"Check flat top, flat bottom and zero height at half-pixel ties"
+src/asm/raster_line.asm,15,raster_line_,entry,Solid line runs with fractional carry and signed row pitch,4,"If needed use X ordering, signed pitch and unsigned fractional run carry",Compare reversed steep and shallow lines including endpoints
+src/asm/raster_line.asm,16,raster_line_lut_,entry,Line runs applying selected 256-byte lighting lookup,4,If needed reuse run walker with 256-entry lighting lookup on destination,Use a non-identity LUT and a descending diagonal
+src/asm/scale_words.asm,11,scale_words_,entry,Fractionally step two byte streams into combined palette indices with alternate middle palette,4,"Scalar fractional stepping, (overlay<<8)|sample word lookup and separate center palette","Use one left, center and right group spanning a carry and verify repeated rows"
+src/asm/scale_words.asm,12,combine_bytes_,entry,Combine source and destination bytes through lookup in groups of four,4,"If needed map (source<<8)|dest through byte LUT, skip center, repeat row data",Use asymmetric indices and verify unchanged center in two adjacent rows
+src/asm/scan_words.asm,10,draw_scan_pixels_,entry,Interpret word runs/skips and palette-expand byte indices into 600-wide pitched rows,4,"Read LE16 commands for four-pixel groups, 12-bit skips, FF tails and FF00 stop. Expand through LUT",Skip across column 599 then write a short tail with padded pitch
+src/include/inasm.h,12,inasm_MAT_dot,inline,"3-component dot product, (x product + y product) + z product",2,Scalar products and ordered (x+y)+z sum with explicit final float store,"Test (2^24,1,-2^24) dot (1,1,1) and record sign and bits"
+src/include/inasm.h,26,inasm_MAT_planedist,inline,"Plane (Ax + Cz) + (By + D), adding D to By first",2,Evaluate (Ax+Cz)+(By+D) and store float,Choose nearly coplanar points on both sides and compare branch decisions
+src/include/inasm.h,42,inasm_MAT_cross,inline,3D vector cross product with float outputs,2,Three product differences in locals before writing any result,Cross X with Y in place and verify positive Z
+src/include/inasm.h,66,inasm_MAT_vecmult34,inline,Affine 3x4 row dot products plus translation,2,"Row dot products plus translation last, cache input before output",Identity plus translation in place and one z near 0.05
+src/include/inasm.h,107,inasm_MAT_vecmult34_nt,inline,3x3 linear transform using 4-float row stride,2,Three row dot products with four-float stride and no translation,Use nonzero translation with an unchanged direction
+src/include/inasm.h,142,inasm_fistp,inline,Float to signed 32-bit integer using active x87 rounding through shared scratch,2,Check finite and -2^31 <= x < 2^31 then truncate to int32_t in the event path. Define outlier behavior from fixtures,"Check both signs of 1.75, endpoints, NaN and infinity before conversion"
+src/include/inasm_cpu.h,8,inasm_timestamp,inline,Low 32 bits of RDTSC,4,Inject optional host monotonic counter for profiling only,Disable profiling and compare one replay step
+src/include/inasm_cpu.h,14,inasm_has_cpuid,inline,Test if EFLAGS.ID can toggle and restore flags,2,Remove CPU probe and select portable defaults. No vendor or port access,Link a scalar initialization path without has_cpuid and check quality settings
+src/include/inasm_cpu.h,34,inasm_cyrix_div_flags,inline,Detect preserved DIV flags on early Cyrix,2,Remove CPU probe and select portable defaults. No vendor or port access,Link a scalar initialization path without cyrix_div_flags and check quality settings
+src/include/inasm_cpu.h,48,inasm_cpu_id,inline,CPUID leaf to EAX EBX EDX ECX words in vendor order,2,Remove CPU probe and select portable defaults. No vendor or port access,Link a scalar initialization path without cpu_id and check quality settings
+src/include/inasm_cpu.h,59,inasm_cyrix_read,inline,Interrupt-masked indexed Cyrix register read via ports 22h/23h,2,Remove CPU probe and select portable defaults. No vendor or port access,Link a scalar initialization path without cyrix_read and check quality settings
+src/include/inasm_cpu.h,68,inasm_cyrix_write,inline,Interrupt-masked indexed Cyrix register write via ports 22h/23h,2,Remove CPU probe and select portable defaults. No vendor or port access,Link a scalar initialization path without cyrix_write and check quality settings
+src/include/inasm_pc.h,12,inasm_remap_row,inline,"Expand indexed pixels to words, backwards in pairs, assumes even count >=2",4,Expand indices backward through a 256-entry uint16_t LUT,"Compare a 640-pixel row including 0 and 255, guard both ends"
+src/include/inasm_pc.h,28,inasm_remap_pixels,inline,Expand indexed pixels to words in groups of four plus tail,4,Scalar palette lookup for each index,Check counts 0 through 5 including the old tail
+src/include/inasm_pc.h,68,inasm_remap_frame,inline,Expand 600x360 indices to words with byte skip per row,4,Loop over 360 rows of 600 pixels using byte pitch,Use padded pitch and check last row and padding
+src/include/inasm_pc.h,108,inasm_fnstcw,inline,Read control word into shared low 16 bits and return dword,2,Drop shared x87 scratch. Inspect rounding only in diagnostic code,Run a boundary vector before and after the game step and check caller FP state
+src/include/inasm_pc.h,114,inasm_fldcw,inline,Write shared dword and load its low 16 bits as x87 control,2,Remove the control word setter. Specify precision and store policy per measured operation,Compare cancellation at 2^24 and 2^53 with explicit intermediate stores
+src/include/inasm_pc.h,120,inasm_fp_truncate,inline,Set both x87 rounding bits to select truncation,2,Replace ambient rounding with explicit local conversion and narrowing rules,Store 0.05 into float under both modes and compare near clip

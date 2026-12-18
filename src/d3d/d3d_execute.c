@@ -1,6 +1,7 @@
 /* Inferred path d3d/d3d_execute.c from the PC function group. */
 #include "d3d_execute.h"
 #include "palette_win32.h"
+#include "win_types.h"
 #include "render_texture.h"
 #include <string.h>
 

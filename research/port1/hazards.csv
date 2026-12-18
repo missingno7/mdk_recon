@@ -1,31 +1,31 @@
-file,line,function_or_context,fact,inferred_risk,recommendation
-src/main/endlev.c,332,ENDPOLY_Check4Split,three addresses converted to unsigned to relocate fields,pointers truncate on 64-bit,copy by member index
-src/main/tr_alcmd.c,2204,tcmd_alien,opcode 152 merges target low nibble with mask,slot can be bits or reference,represent payload by opcode and separate handle
-src/main/tr_alcmd.c,3299,toper_alien macros,context and script accessed as floats,incompatible access and stale upper bytes,store float payloads explicitly
-src/main/tr_alcmd.c,221,tcmd_alien READ_OFFSET,byte cursor interpreted as int,alignment and bounds,checked little-endian 32-bit read
-src/main/tr_alcmd.c,1707,tcmd_alien,signed one shifted by vnum masked to 31,bit 31 can overflow signed int in C,use uint32 masks
-src/main/tr_damp.c,2560,DAMP_ControlBomber,129 stored in pointer,implementation-defined pointer representation,typed command variant
-src/main/traverse.c,3188,traversal_action,minus one arena pointer denotes ending,non-object sentinel,explicit end state
-src/main/traverse.c,525,draw_arena,line colour passed in owner pointer,type pun across callback boundary,typed payload
-src/main/tr_bull.c,267,create_bullet,script pointer cast to integer for partmatch,non-address data stored in pointer,separate integer index
-src/main/drawbsp.c,750,BSP_RegisterHit,signed flags shifted right by 24,negative shift results depend on C implementation,extract unsigned group and check range
-src/main/main.c,507,rndint,rand times limit then right shift 15,wide RAND_MAX can overflow and change distribution,replicate original sequence and 15-bit range
-src/main/optsave.c,146,optsave_action,strcpy shifts adjacent bytes within name,overlap undefined for longer tails,memmove including terminator at 146 and 150
-src/share/setupob.c,24,setup_one_ob,compact 16-byte names to 10 bytes by memcpy,overlap at start,memmove or separate name table
-src/share/setupob.c,112,setup_all_ob,reads int after variable-length name,unaligned loads and stride drift,bounded byte reader
-src/share/loadbsp.c,34,arena_parse_world,strides use sizes of node and triangle,64-bit layout moves subsequent fields,decode fixed 44 and 36 byte records
-src/share/loadbsp.c,49,arena_parse_world,offset read via pointer then added to PVS base,pointer width and repeated in-place fixup,preserve raw offsets and resolve once
-src/share/loadmats.c,90,load_mat_table_mem,shift type by 16,high bit signed overflow possible,combine unsigned fields
-src/share/drawobj.c,109,compare,sort float depth through integer union member,representation and C++ inactive member rules,copy bits with explicit positive-depth invariant and test ties
-src/main/stream.c,685,STREAM_HandlePower150,float coordinate bits copied via unsigned lvalues,strict aliasing,copy bytes
-src/main/memblock.c,52,memblock_game,advance before comparing to end,forming past-end pointer and signed roundup overflow,validate remaining bytes before bump
-src/main/loadmto.c,97,mto_load_arena_chunk,advance by requested count regardless of fread result,stale overlay on short read,require complete chunks
-src/main/soundset.c,362,corridor_overlay_free,derive base as matnames minus four,assumes material list and exact byte layout,retain allocation handle separately
-src/main/savegame.c,390,ENCODE_PTR,cast both addresses to unsigned,offsets also depend on original arena stride,encode from legacy index and field offset
-src/main/savegame.c,545,SAVE_GameData,reserved int untouched,nondeterministic output and checksum,define reserved bytes for new writes
-src/main/savegame.c,378,bulletIndex and bullet_index_to_fn declarations,unsigned signatures differ from tr_bull.c 929-943,incompatible calls and truncated function pointer,share prototype and translate index at codec
-src/main/timer.c,41,g_timing,FrameTimer differs from Timing extern in mdk.h 33,conflicting types and extra four-byte write in zap_framerate,one shared owner and typed accessors
-src/main/timer.c,110,TIMER_do_framerate,unsigned difference compared with 2000,wrap on deadline overshoot,model unsigned wrap in replay tests
-src/include/mdkfile.h,8,Allocate,unsigned argument differs from signed memblock_level in mdkmem.h 20,incompatible callback function type,typed checked adapter
-src/d3d/d3d_execute.c,365,ALIGN_TRIANGLES,address cast to unsigned long,LLP64 truncation even though only low bits used,align offsets in buffer
-src/movie/mve_player.c,149,movie_make_decoder_writable,uses difference of code addresses and writable text,address layout dependency,portable table decoder
+file,line,function_or_context,fact,inferred_risk,recommendation,stage,smallest_experiment
+src/main/endlev.c,332,ENDPOLY_Check4Split,three addresses converted to unsigned to relocate fields,pointers truncate on 64-bit,copy by member index,3,Split a polygon on a 64-bit heap. Mutate the child and check only the intended vertex and UV changed
+src/main/tr_alcmd.c,2204,tcmd_alien,opcode 152 merges target low nibble with mask,slot can be bits or reference,represent payload by opcode and separate handle,3,Feed opcode 152 two different low nibbles and verify the resulting masks without dereference
+src/main/tr_alcmd.c,3299,toper_alien macros,context and script accessed as floats,incompatible access and stale upper bytes,store float payloads explicitly,3,Round-trip one duration and elapsed pair across an action transition and inspect raw float bits
+src/main/tr_alcmd.c,221,tcmd_alien READ_OFFSET,byte cursor interpreted as int,alignment and bounds,checked little-endian 32-bit read,3,Decode offset 4 at each byte alignment then reject one past the table
+src/main/tr_alcmd.c,1707,tcmd_alien,signed one shifted by vnum masked to 31,bit 31 can overflow signed int in C,use uint32 masks,2,Execute set/test/clear on bit 31 under an undefined-behavior sanitizer
+src/main/tr_damp.c,2560,DAMP_ControlBomber,129 stored in pointer,implementation-defined pointer representation,typed command variant,3,Follow the bomber command 129 through a state change without using a pointer
+src/main/traverse.c,3188,traversal_action,minus one arena pointer denotes ending,non-object sentinel,explicit end state,3,Trigger level end and ordinary teleport and check distinct outcomes
+src/main/traverse.c,525,draw_arena,line colour passed in owner pointer,type pun across callback boundary,typed payload,3,Queue a line with a nonzero color and read back color from its callback
+src/main/tr_bull.c,267,create_bullet,script pointer cast to integer for partmatch,non-address data stored in pointer,separate integer index,3,Run partmatch for a named part with digit at index 2 then an out-of-range index
+src/main/drawbsp.c,750,BSP_RegisterHit,signed flags shifted right by 24,negative shift results depend on C implementation,extract unsigned group and check range,2,"Decode group bytes 0,1,16,128 and reject invalid array indices before access"
+src/main/main.c,507,rndint,rand times limit then right shift 15,wide RAND_MAX can overflow and change distribution,replicate original sequence and 15-bit range,2,Compare the first 16 draws after seed 12345 for limits 1 and 70 to a frozen sequence
+src/main/optsave.c,146,optsave_action,strcpy shifts adjacent bytes within name,overlap undefined for longer tails,memmove including terminator at 146 and 150,2,Delete the first character in an eight-character name and verify the terminator
+src/share/setupob.c,24,setup_one_ob,compact 16-byte names to 10 bytes by memcpy,overlap at start,memmove or separate name table,2,Compact three distinct 16-byte material names and verify all three 10-byte spans
+src/share/setupob.c,112,setup_all_ob,reads int after variable-length name,unaligned loads and stride drift,bounded byte reader,3,Parse a one-character model name followed by an unaligned offset and a truncated copy
+src/share/loadbsp.c,34,arena_parse_world,strides use sizes of node and triangle,64-bit layout moves subsequent fields,decode fixed 44 and 36 byte records,3,Parse two nodes and one triangle then confirm identical vertex start on x86 and x64
+src/share/loadbsp.c,49,arena_parse_world,offset read via pointer then added to PVS base,pointer width and repeated in-place fixup,preserve raw offsets and resolve once,3,Resolve offsets 0 and 1 twice from immutable bytes and compare pointed-to PVS bytes
+src/share/loadmats.c,90,load_mat_table_mem,shift type by 16,high bit signed overflow possible,combine unsigned fields,2,Use type 0x8000 with flags 3 and verify unsigned 0x80000003
+src/share/drawobj.c,109,compare,sort float depth through integer union member,representation and C++ inactive member rules,copy bits with explicit positive-depth invariant and test ties,2,Sort duplicate depths and two adjacent positive floats. Compare exact ID order across optimization levels
+src/main/stream.c,685,STREAM_HandlePower150,float coordinate bits copied via unsigned lvalues,strict aliasing,copy bytes,2,Transfer a negative zero and a normal coordinate. Compare all bits at O0 and O2
+src/main/memblock.c,52,memblock_game,advance before comparing to end,forming past-end pointer and signed roundup overflow,validate remaining bytes before bump,3,Allocate the exact aligned capacity then exceed it by one and test SIZE_MAX rounding
+src/main/loadmto.c,97,mto_load_arena_chunk,advance by requested count regardless of fread result,stale overlay on short read,require complete chunks,3,Pass a short final chunk and verify no overlay becomes visible
+src/main/soundset.c,362,corridor_overlay_free,derive base as matnames minus four,assumes material list and exact byte layout,retain allocation handle separately,3,Load two corridors including one without materials and free in reverse order
+src/main/savegame.c,390,ENCODE_PTR,cast both addresses to unsigned,offsets also depend on original arena stride,encode from legacy index and field offset,3,Round-trip a pointer to a field inside arena 1 and null. Verify offset equals 1126 plus field displacement or 0xffffffff
+src/main/savegame.c,545,SAVE_GameData,reserved int untouched,nondeterministic output and checksum,define reserved bytes for new writes,3,Write the same simple save twice with fixed seed and check reserved word and checksum
+src/main/savegame.c,378,bulletIndex and bullet_index_to_fn declarations,unsigned signatures differ from tr_bull.c 929-943,incompatible calls and truncated function pointer,share prototype and translate index at codec,3,Round-trip all four move functions via indices 0 to 3 with a single typed declaration
+src/main/timer.c,41,g_timing,FrameTimer differs from Timing extern in mdk.h 33,conflicting types and extra four-byte write in zap_framerate,one shared owner and typed accessors,2,Reset a timer between two canaries and verify the four-byte remainder and both canaries
+src/main/timer.c,110,TIMER_do_framerate,unsigned difference compared with 2000,wrap on deadline overshoot,model unsigned wrap in replay tests,3,Supply samples on both sides of 34 ms and a 32-bit wrap then compare emitted RATE and next deadline
+src/include/mdkfile.h,8,Allocate,unsigned argument differs from signed memblock_level in mdkmem.h 20,incompatible callback function type,typed checked adapter,2,Pass a small allocation then an oversized request through a correctly typed callback with warnings as errors
+src/d3d/d3d_execute.c,365,ALIGN_TRIANGLES,address cast to unsigned long,LLP64 truncation even though only low bits used,align offsets in buffer,4,Submit an odd triangle count and verify the next primitive and material survive with no instruction padding
+src/movie/mve_player.c,149,movie_make_decoder_writable,uses difference of code addresses and writable text,address layout dependency,portable table decoder,4,Decode a two-color block in a read-only-code build and check its pixels and consumed byte count

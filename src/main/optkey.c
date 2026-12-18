@@ -2,7 +2,7 @@
 #include "menu.h"
 #include "keybindings.h"
 #include "mouse.h"
-extern int capturing, key_row;
+static int capturing, key_row;
 extern char english_keys[], french_keys[], german_keys[];
 
 char *lookup_string(char *);

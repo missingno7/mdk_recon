@@ -6,10 +6,13 @@
 extern LPDIRECTDRAW direct_draw;
 extern LPDIRECTDRAWSURFACE primary_surface, back_surface;
 extern LPDIRECTDRAWPALETTE direct_draw_palette;
-extern RGBQUAD palette_rgb[256];
+
+RGBQUAD palette_rgb[256];
+unsigned short palette_remap[256];
 RGBQUAD palette_effect = {0};
-extern int palette_dirty_count, palette_dirty_start;
-extern unsigned short (*pack_color)(byte, byte, byte);
+/* These two fields are read and reset together. Their grouping is inferred. */
+static struct { int count, start; } dirty;
+unsigned short (*pack_color)(byte, byte, byte);
 
 unsigned short pack_rgb565(byte red, byte green, byte blue)
 {
@@ -200,41 +203,54 @@ unsigned pack_rgb888(byte red, byte green, byte blue)
     return color;
 }
 
-/* UNRESOLVED: extent 408 != 420 */
+/* The word-sized channel copies are inferred. */
 void write_palette(int start, int count, byte *source)
 {
     PALETTEENTRY entries[256];
     RGBQUAD *entry = palette_rgb + start;
     unsigned short *remap = palette_remap + start;
-    int i, level, component;
+    unsigned short red, green, blue, channel;
+    int i, adjusted;
 
     if (brightness == 0) {
-        for (i = 0; i < count; i++, entry++) {
+        for (i = 0; i < count; i++) {
             *remap++ = pack_color(source[0], source[1], source[2]);
-            entry->rgbRed = *source;
-            entries[i].peRed = *source;
-            entry->rgbGreen = source[1];
-            entries[i].peGreen = source[1];
-            entry->rgbBlue = source[2];
-            entries[i].peBlue = source[2];
-            source += 3;
+            red = *source++;
+            entries[i].peRed = entry->rgbRed = red;
+            green = *source++;
+            entries[i].peGreen = entry->rgbGreen = green;
+            blue = *source++;
+            entries[i].peBlue = entry->rgbBlue = blue;
+            entry++;
         }
     } else {
-        level = brightness << 4;
-        for (i = 0; i < count; i++, entry++) {
-            component = (entry->rgbRed = *source++) + level;
-            if (component > 255) component = 255;
-            entries[i].peRed = component;
-            component = (entry->rgbGreen = *source++) + level;
-            if (component > 255) component = 255;
-            entries[i].peGreen = component;
-            component = (entry->rgbBlue = *source++) + level;
-            if (component > 255) component = 255;
-            entries[i].peBlue = component;
+        int level = brightness << 4;
+
+        for (i = 0; i < count; i++) {
+            channel = entry->rgbRed = *source++;
+            adjusted = channel + level;
+            if (adjusted > 255) adjusted = 255;
+            channel = adjusted;
+            entries[i].peRed = channel;
+
+            channel = entry->rgbGreen = *source++;
+            adjusted = channel + level;
+            if (adjusted > 255) adjusted = 255;
+            channel = adjusted;
+            entries[i].peGreen = channel;
+
+            channel = entry->rgbBlue = *source++;
+            adjusted = channel + level;
+            if (adjusted > 255) adjusted = 255;
+            channel = adjusted;
+            entries[i].peBlue = channel;
+
+            entry++;
             *remap++ = pack_color(entries[i].peRed, entries[i].peGreen,
                                   entries[i].peBlue);
         }
     }
+
     if (direct_draw_palette)
         direct_draw_palette->lpVtbl->SetEntries(direct_draw_palette, 0, start,
                                                 count, entries);
@@ -246,18 +262,18 @@ void flush_palette(void)
     RGBQUAD *entry;
     int i, level, component;
 
-    if (palette_dirty_count == 0)
+    if (dirty.count == 0)
         return;
-    entry = palette_rgb + palette_dirty_start;
+    entry = palette_rgb + dirty.start;
     if (brightness == 0) {
-        for (i = 0; i < palette_dirty_count; i++, entry++) {
+        for (i = 0; i < dirty.count; i++, entry++) {
             entries[i].peRed = entry->rgbRed;
             entries[i].peGreen = entry->rgbGreen;
             entries[i].peBlue = entry->rgbBlue;
         }
     } else {
         level = brightness << 4;
-        for (i = 0; i < palette_dirty_count; i++, entry++) {
+        for (i = 0; i < dirty.count; i++, entry++) {
             component = entry->rgbRed + level;
             if (component > 255) component = 255;
             entries[i].peRed = component;
@@ -271,36 +287,30 @@ void flush_palette(void)
     }
     if (direct_draw_palette)
         direct_draw_palette->lpVtbl->SetEntries(direct_draw_palette, 0,
-            palette_dirty_start, palette_dirty_count, entries);
-    palette_dirty_count = palette_dirty_start = 0;
+            dirty.start, dirty.count, entries);
+    dirty.count = dirty.start = 0;
 }
 
-/* pack_color returns a word. How the channel copies share their two word temporaries is inferred:
-   it decides the stack homes, and the original grouping is not recoverable from the evidence. */
 void set_palette_range(int start, int count, byte *source)
 {
     int i;
     RGBQUAD *entry = palette_rgb + start;
     unsigned short *remap = palette_remap + start;
-    unsigned short red_blue, green;
 
     for (i = 0; i < count; i++) {
         *remap = pack_color(source[0], source[1], source[2]);
-        red_blue = *source++;
-        entry->rgbRed = red_blue;
-        green = *source++;
-        entry->rgbGreen = green;
-        red_blue = *source++;
-        entry->rgbBlue = red_blue;
+        entry->rgbRed = *source++;
+        entry->rgbGreen = *source++;
+        entry->rgbBlue = *source++;
         entry++;
         remap++;
     }
-    if (palette_dirty_count) {
-        palette_dirty_count = 256;
-        palette_dirty_start = 0;
+    if (dirty.count) {
+        dirty.count = 256;
+        dirty.start = 0;
     } else {
-        palette_dirty_count = count;
-        palette_dirty_start = start;
+        dirty.count = count;
+        dirty.start = start;
     }
 }
 
@@ -308,7 +318,7 @@ void set_palette_effect(int base, int boost)
 {
     int intensity;
 
-    palette_dirty_count = palette_dirty_start = 0;
+    dirty.count = dirty.start = 0;
     if (boost == 0) {
         intensity = base;
         palette_effect.rgbRed = 255;

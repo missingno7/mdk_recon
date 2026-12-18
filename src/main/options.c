@@ -5,7 +5,8 @@
 #include "video.h"
 #include "mdkmem.h"
 extern int archive_open, front_row, playing_intro, intro_active;
-extern int requested_level, can_skip, resume_available, slide_index;
+extern int slide_index;
+static float intro_time;
 #include "mdkfile.h"
 #include "savegame.h"
 #include "player.h"
@@ -17,11 +18,8 @@ extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image
 
 
 
-
-
-
-
-extern struct Movie movie;
+static struct Movie movie;
+static int can_skip, resume_available;
 #include "3d_snd2.h"
 #include "keys.h"
 #include "mouse.h"
@@ -100,6 +98,8 @@ void options_init_binfile(void)
         binfile_get_raw("INTRO1A", &first_intro);
     }
 }
+
+static int requested_level;
 
 /* 0042618c */
 void options_init(int intro)
@@ -233,7 +233,7 @@ extern int debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select;
 extern int fire_ticks, on_target_ticks, rounds_fired, hits, headshots;
 extern int enemies_created, enemies_killed;
 
-extern float slide_time, intro_time;
+extern float slide_time;
 float measure_speed(void);
 
 

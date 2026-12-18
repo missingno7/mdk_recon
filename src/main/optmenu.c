@@ -3,13 +3,13 @@
 #include "mdkmem.h"
 #include "3d_snd2.h"
 #include "mouse.h"
-extern int menu_row, lock_controls;
+
+/* The mouse column follows the main menu selection in all three retail builds.
+   Its placement here is inferred. Only optmouse.c uses the column. */
+static int menu_row;
+int mouse_column;
+extern int lock_controls;
 extern byte *saved_palette;
-
-
-
-
-
 
 
 

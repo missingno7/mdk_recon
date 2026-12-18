@@ -6,7 +6,7 @@
 #define click_a cycle_mouse_axis
 
 
-extern int mouse_row, mouse_buttons, mouse_axes;
+static int mouse_row, mouse_buttons;
 
 #include "mouse.h"
 extern int mouse_column;
@@ -36,7 +36,7 @@ void mouse_item(int row, char *key)
     gf_text_smallleft(row == mouse_row, (300 - width) >> 1, 16 + row*16, text);
 }
 
-/* UNRESOLVED: HIGHLOW mismatch */
+/* 00429eb8 */
 void mouse_a_item(int axis, char *label, char *mapping, float value)
 {
     char *text = gf_text_find(mapping);
@@ -72,6 +72,8 @@ void mouse_menu_row(int row, char *key, int mask, int count, int selected)
 }
 
 #undef BUTTON_X
+
+static int mouse_axes;
 
 /* 0042a0d4 */
 void open_mouse(void)

@@ -26305,34 +26305,6 @@
     }
    }
   },
-  "frame_total": {
-   "aliases": [],
-   "kind": "data",
-   "va": "0057f29c",
-   "status": "confirmed",
-   "tu": "src/main/optperf.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Integer frame count and float accumulated time used in ratio at 0042af34..0042af3a. / PC use beyond seed optperf_action 0042af07 mov ebx, dword ptr [0x57f29c] frame_total, optperf_action 0042af67 mov dword ptr [0x57f29c], 1 frame_total",
-   "witness": {
-    "public": "optperf_init_",
-    "site": 4368849,
-    "target": 5763740
-   },
-   "previous": {
-    "aliases": [],
-    "kind": "data",
-    "va": "0057f29c",
-    "status": "hypothesis",
-    "tu": "src/main/optperf.c",
-    "provenance": "promote / src/main/optperf.c",
-    "evidence": "src/main/optperf.c open_performance_ field 0042a9d1, addend 00000000",
-    "witness": {
-     "public": "optperf_init_",
-     "site": 4368849,
-     "target": 5763740
-    }
-   }
-  },
   "fread": {
    "va": "0047a40f",
    "kind": "func",
@@ -31231,34 +31203,6 @@
     }
    }
   },
-  "joy_button": {
-   "aliases": [],
-   "kind": "data",
-   "va": "0057f1d0",
-   "status": "confirmed",
-   "tu": "src/main/optjoy.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "Joystick configuration and menu separate selected button, axes and row mappings. Only mappings also used by row renderer. / PC use beyond seed joy_menu 00428717 mov esi, dword ptr [0x57f1d0] joy_button, joy_menu 00428b89 mov dword ptr [0x57f1d0], eax joy_button / MDK95 and MDK3DFX deltas agree with joy_sample 0057f1b0+32 and saved_joyon 0057f1d8-8",
-   "witness": {
-    "public": "open_joystick_",
-    "site": 4359295,
-    "target": 5763536
-   },
-   "previous": {
-    "aliases": [],
-    "kind": "data",
-    "va": "0057f1d0",
-    "status": "hypothesis",
-    "tu": "src/main/optjoy.c",
-    "provenance": "promote / src/main/optjoy.c",
-    "evidence": "src/main/optjoy.c open_joystick_ field 0042847f, addend 00000000",
-    "witness": {
-     "public": "open_joystick_",
-     "site": 4359295,
-     "target": 5763536
-    }
-   }
-  },
   "joy_button_row": {
    "aliases": [],
    "kind": "func",
@@ -31323,6 +31267,50 @@
      "public": "open_joystick_",
      "site": 4359325,
      "target": 5763552
+    }
+   }
+  },
+  "joy_column": {
+   "aliases": [
+    "joy_button"
+   ],
+   "kind": "data",
+   "va": "0057f1d0",
+   "status": "confirmed",
+   "tu": "src/main/optjoy.c",
+   "provenance": "Independent PC review proof4",
+   "evidence": "Joystick configuration and menu separate selected button, axes and row mappings. Only mappings also used by row renderer. / PC use beyond seed joy_menu 00428717 mov esi, dword ptr [0x57f1d0] joy_button, joy_menu 00428b89 mov dword ptr [0x57f1d0], eax joy_button / MDK95 and MDK3DFX deltas agree with joy_sample 0057f1b0+32 and saved_joyon 0057f1d8-8 / src/main/optjoy.c local _joy_column at _BSS +32 reproduces the observed order. Spelling inferred.",
+   "witness": {
+    "public": "open_joystick_",
+    "site": 4359295,
+    "target": 5763536
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f1d0",
+    "status": "confirmed",
+    "tu": "src/main/optjoy.c",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Joystick configuration and menu separate selected button, axes and row mappings. Only mappings also used by row renderer. / PC use beyond seed joy_menu 00428717 mov esi, dword ptr [0x57f1d0] joy_button, joy_menu 00428b89 mov dword ptr [0x57f1d0], eax joy_button / MDK95 and MDK3DFX deltas agree with joy_sample 0057f1b0+32 and saved_joyon 0057f1d8-8",
+    "witness": {
+     "public": "open_joystick_",
+     "site": 4359295,
+     "target": 5763536
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "0057f1d0",
+     "status": "hypothesis",
+     "tu": "src/main/optjoy.c",
+     "provenance": "promote / src/main/optjoy.c",
+     "evidence": "src/main/optjoy.c open_joystick_ field 0042847f, addend 00000000",
+     "witness": {
+      "public": "open_joystick_",
+      "site": 4359295,
+      "target": 5763536
+     }
     }
    }
   },
@@ -51924,6 +51912,50 @@
    },
    "name_class": "original"
   },
+  "total_frames": {
+   "aliases": [
+    "frame_total"
+   ],
+   "kind": "data",
+   "va": "0057f29c",
+   "status": "confirmed",
+   "tu": "src/main/optperf.c",
+   "provenance": "Independent PC review proof4",
+   "evidence": "Integer frame count and float accumulated time used in ratio at 0042af34..0042af3a. / PC use beyond seed optperf_action 0042af07 mov ebx, dword ptr [0x57f29c] frame_total, optperf_action 0042af67 mov dword ptr [0x57f29c], 1 frame_total / src/main/optperf.c local _total_frames at _BSS +60 reproduces the observed order. Spelling inferred.",
+   "witness": {
+    "public": "optperf_init_",
+    "site": 4368849,
+    "target": 5763740
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057f29c",
+    "status": "confirmed",
+    "tu": "src/main/optperf.c",
+    "provenance": "Independent PC review proof4",
+    "evidence": "Integer frame count and float accumulated time used in ratio at 0042af34..0042af3a. / PC use beyond seed optperf_action 0042af07 mov ebx, dword ptr [0x57f29c] frame_total, optperf_action 0042af67 mov dword ptr [0x57f29c], 1 frame_total",
+    "witness": {
+     "public": "optperf_init_",
+     "site": 4368849,
+     "target": 5763740
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "0057f29c",
+     "status": "hypothesis",
+     "tu": "src/main/optperf.c",
+     "provenance": "promote / src/main/optperf.c",
+     "evidence": "src/main/optperf.c open_performance_ field 0042a9d1, addend 00000000",
+     "witness": {
+      "public": "optperf_init_",
+      "site": 4368849,
+      "target": 5763740
+     }
+    }
+   }
+  },
   "touched_objects": {
    "va": "00573c2c",
    "kind": "data",
@@ -54229,27 +54261,36 @@
    "aliases": [],
    "kind": "func",
    "va": "0047070c",
-   "status": "confirmed",
-   "tu": "src/main/optdispl.c",
-   "provenance": "MDKD3D independent image review, proof1",
-   "evidence": "Callee 00470720..42 indexes 00581828 by start*4 and 00581c28 by start*2. RGB triplets through conversion call 00470766 to word table and BGR quads 0047076f..a9, loop bounded by count*4.",
-   "witness": {
-    "public": "cycle_brightness_",
-    "site": 4348658,
-    "target": 4654860
-   },
+   "status": "matched",
+   "tu": "src/d3d/palette.c",
+   "provenance": "promote / src/d3d/palette.c",
+   "evidence": "src/d3d/palette.c write_palette_ full extent 420",
    "previous": {
     "aliases": [],
     "kind": "func",
     "va": "0047070c",
-    "status": "hypothesis",
+    "status": "confirmed",
     "tu": "src/main/optdispl.c",
-    "provenance": "promote / src/main/optdispl.c",
-    "evidence": "src/main/optdispl.c cycle_brightness_ field 00425af2, addend 00000000",
+    "provenance": "MDKD3D independent image review, proof1",
+    "evidence": "Callee 00470720..42 indexes 00581828 by start*4 and 00581c28 by start*2. RGB triplets through conversion call 00470766 to word table and BGR quads 0047076f..a9, loop bounded by count*4.",
     "witness": {
      "public": "cycle_brightness_",
      "site": 4348658,
      "target": 4654860
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "func",
+     "va": "0047070c",
+     "status": "hypothesis",
+     "tu": "src/main/optdispl.c",
+     "provenance": "promote / src/main/optdispl.c",
+     "evidence": "src/main/optdispl.c cycle_brightness_ field 00425af2, addend 00000000",
+     "witness": {
+      "public": "cycle_brightness_",
+      "site": 4348658,
+      "target": 4654860
+     }
     }
    }
   },

@@ -2,13 +2,12 @@
 #include <string.h>
 #include "menu.h"
 
-extern int joy_row, joy_buttons, joy_axes;
+static int joy_row, joy_buttons, saved_joyon;
 
 #include "joystick.h"
 #include "mouse.h"
-extern struct Joystick joy_sample;
-extern int joy_button, saved_joyon;
-extern unsigned char joy_limit;
+static struct Joystick joy_sample;
+static unsigned char joy_limit;
 void joystick_caps(int *, int *);
 void update_joystick(void);
 
@@ -68,12 +67,14 @@ void joy_button_row(int row, char *key, int mask, int count, int selected)
 
 #undef BUTTON_X
 
+static int joy_column, joy_axes;
+
 /* 00428454 */
 void open_joystick(void)
 {
     menu_mode = 3;
     joy_row = 0;
-    joy_button = 0;
+    joy_column = 0;
     joy_sample = live_joystick;
     joy_limit = 6;
     saved_joyon = joyon;
@@ -159,7 +160,7 @@ void joy_menu(void)
                     i = (mouse.pointer_x - (428 - joy_buttons*16/2))/16;
                     if (i >= joy_buttons) i = joy_buttons - 1;
                     if (i < 0) i = 0;
-                    joy_button = i;
+                    joy_column = i;
                 }
             }
         }
@@ -177,7 +178,7 @@ void joy_menu(void)
             if (joy_row >= 4 && joy_row < joy_axes + 4)
                 cycle_joy_axis(joy_row, -1);
             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
-                if (--joy_button < 0) joy_button = joy_buttons - 1;
+                if (--joy_column < 0) joy_column = joy_buttons - 1;
             }
         }
         if (options_right()) {
@@ -194,7 +195,7 @@ void joy_menu(void)
             if (joy_row >= 4 && joy_row < joy_axes + 4)
                 cycle_joy_axis(joy_row, 1);
             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
-                if (++joy_button >= joy_buttons) joy_button = 0;
+                if (++joy_column >= joy_buttons) joy_column = 0;
             }
         }
         if (options_click()) {
@@ -216,7 +217,7 @@ void joy_menu(void)
             if (joy_row >= 4 && joy_row < joy_axes + 4)
                 cycle_joy_axis(joy_row, 1);
             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
-                toggle_joy_button(joy_row - (joy_axes + 4), joy_button);
+                toggle_joy_button(joy_row - (joy_axes + 4), joy_column);
             }
         }
     }
@@ -235,7 +236,7 @@ void joy_menu(void)
             if (binding[j] & (1 << i)) buttons |= 1 << j;
         sprintf(action, "JOY_B%c", 'A'+i);
         if (joy_axes + 4 + i == joy_row)
-            joy_button_row(i, action, buttons, joy_buttons, joy_button);
+            joy_button_row(i, action, buttons, joy_buttons, joy_column);
         else
             joy_button_row(i, action, buttons, joy_buttons, -1);
     }

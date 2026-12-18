@@ -1,4 +1,7 @@
 /* Inferred path: share/window.c. */
+/* CreateFontA result from init_direct_draw. Inferred here because the font
+   follows the two handles even when the palette is in another part of BSS. */
+void *text_font;
 #include "window.h"
 HINSTANCE game_instance;
 HWND game_window;

@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include "mdkmem.h"
 #include "menu.h"
+static int last_save;
+static unsigned repeat_at;
 #include "video.h"
 #include "mdkfile.h"
 #include "savegame.h"
@@ -15,20 +17,18 @@
 
 
 
-
-
 #pragma pack(1)
 struct PreviewSize { int width, height; };
 typedef char SaveName[9];
 #pragma pack()
-extern int save_count, save_row, save_status, bad_save, save_mouse_active, last_save;
+extern int save_count, save_row, save_status, bad_save;
 extern SaveName *save_names;
 extern unsigned char *save_luts, *previews[6];
 
-extern struct PreviewSize preview_sizes[6];
-extern unsigned repeat_at;
+static struct PreviewSize preview_sizes[6];
+static struct { int level, health, deaths, state; } saved;
+static int save_mouse_active;
 extern int repeat_key;
-
 
 
 
@@ -207,7 +207,6 @@ int key_repeat(int key, int pressed)
 }
 
 extern int save_top;
-extern int save_level, save_health, save_deaths, save_state;
 extern Thumbnail save_preview;
 
 int key_character(int);
@@ -292,25 +291,25 @@ void optload_action(void)
     if (save_row != last_save) {
         sprintf(name, "%s.SAV", save_names[save_row]);
         SavePath(name, path);
-        save_status = previewSave(path, &save_preview, &save_level, &save_health,
-                                   &save_deaths, &save_state);
+        save_status = previewSave(path, &save_preview, &saved.level, &saved.health,
+                                 &saved.deaths, &saved.state);
         bad_save = !save_status;
         last_save = save_row;
         if (save_status) {
-            if (save_state >= 1000)
+            if (saved.state >= 1000)
                 setPalette(save_preview.palette);
             else
-                setPalette(save_luts + (save_level+1)*768);
+                setPalette(save_luts + (saved.level+1)*768);
         }
     }
 
     start_frame();
     if (bad_save)
         gf_text_smallleft(0, 10, 354, gf_text_find("SVBAD"));
-    else if (save_state < 1000) {
-        if (previews[save_level])
-            draw_picture(450 - (preview_sizes[save_level].width >> 1), 103,
-                         preview_sizes[save_level].width, preview_sizes[save_level].height, previews[save_level]);
+    else if (saved.state < 1000) {
+        if (previews[saved.level])
+            draw_picture(450 - (preview_sizes[saved.level].width >> 1), 103,
+                         preview_sizes[saved.level].width, preview_sizes[saved.level].height, previews[saved.level]);
     } else {
         draw_picture(418, 103, 64, 45, save_preview.image[0]);
     }

@@ -2,22 +2,22 @@
 #include <stdio.h>
 #include "menu.h"
 #include "mdkmem.h"
+static int test_done;
 #include "materials.h"
 #include "mdkstate.h"
 #include "keys.h"
 #include "control_data.h"
 #include "ddraw_pc.h"
 
-extern matdef test_texture;
+#include "win_types.h"
+static matdef test_texture;
 extern DrawCaps dd_hardware_caps;
 
 
-
-
-extern unsigned char *test_pixels;
-extern float time_total, elapsed;
+static unsigned char *test_pixels;
+static float time_total, elapsed;
 extern int pointer_x, pointer_y;
-extern int frame_total, paused, test_done;
+static int total_frames, paused;
 void set_palette(unsigned char *, int);
 
 
@@ -122,7 +122,7 @@ void optperf_init(void)
     set_palette(menu_palette, 3);
     create_texture(&test_texture);
     time_total = 0;
-    frame_total = 0;
+    total_frames = 0;
     elapsed = 0;
     paused = 0;
 }
@@ -294,13 +294,13 @@ void optperf_action(void)
         gf_text_bigcen(0, 31, gf_text_find("PRF_TEST"));
         optperf_draw();
         elapsed += g_timing.g_frame_dt;
-        ++frame_total;
+        ++total_frames;
         time_total += g_timing.scale;
-        average = time_total / frame_total;
+        average = time_total / total_frames;
         if (average <= 0.1) average = 0.1;
-        if (frame_total > 3600) {
+        if (total_frames > 3600) {
             time_total = average;
-            frame_total = 1;
+            total_frames = 1;
         }
         gf_text_smallleft(0, 10, 100, gf_text_find("PRF_P90"));
         gf_text_smallleft(0, 10, 122, gf_text_find("PRF_P166"));
