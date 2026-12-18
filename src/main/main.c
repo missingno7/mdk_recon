@@ -332,23 +332,21 @@ static void parse_option(char *option)
 /* UNRESOLVED: The inner loop chooses CL instead of BH for the next byte. */
 static void parse_command_line(char *cmd)
 {
-    char ch;
-    char *end;
+    char save;
+    char *p, *end;
 
-    for (;;) {
-        while (isspace(*cmd))
-            cmd++;
-        ch = *cmd;
-        if (!ch)
+    for (p = cmd; ; p = end) {
+        while (isspace(*p))
+            p++;
+        if (!*p)
             break;
-        end = cmd;
+        end = p;
         while (*end && !isspace(*end))
             end++;
-        ch = *end;
+        save = *end;
         *end = 0;
-        parse_option(cmd);
-        *end = ch;
-        cmd = end;
+        parse_option(p);
+        *end = save;
     }
 }
 

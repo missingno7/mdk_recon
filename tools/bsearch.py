@@ -210,6 +210,7 @@ CC = None
 FORBID = os.environ.get('BSEARCH_FORBID', '')
 SEGMENTS = True                                                        # each copy in its own code segment, see start()
 CODE = {}                                                              # object key -> bytes, when asked for
+NAMES = {}                                                             # object key -> ((field, address), ...), when asked for
 
 
 def start(args):
@@ -371,6 +372,7 @@ def compile_batch(bodies, code=False):
                 seen[key] = (key, len(got), *u.score(got, names))
                 if code:
                     CODE[key] = got
+                    NAMES[key] = names
             out[int(m[1])] = seen[key]
     return out
 
