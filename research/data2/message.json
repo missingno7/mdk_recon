@@ -1,0 +1,487 @@
+{
+  "message.c": {
+    "bss": {
+      "size": 144,
+      "alignment": 4,
+      "publics": [
+        [
+          0,
+          "_msg"
+        ]
+      ]
+    },
+    "functions": [
+      {
+        "name": "GenerateMessage_",
+        "start": "00425400",
+        "size": 116,
+        "gate": "RELOC_NORMALIZED",
+        "oracle_sha256": "a042c1cae675c8e27054a8d16e9c2f64b337fdb74edab2ba7949cf36561de496",
+        "diagnostic_fixed_sha256": "a042c1cae675c8e27054a8d16e9c2f64b337fdb74edab2ba7949cf36561de496",
+        "signed_msg_addends": {
+          "00425410": 92,
+          "0042541e": 96,
+          "00425443": 92,
+          "0042544c": 92,
+          "0042545f": 88,
+          "00425468": 88
+        }
+      },
+      {
+        "name": "HandleMessages_",
+        "start": "00425474",
+        "size": 1032,
+        "gate": "RELOC_NORMALIZED",
+        "oracle_sha256": "d625d7bd5db1043772afc413dbf456e61441c245c349a5646a6dbb75338d0148",
+        "diagnostic_fixed_sha256": "d625d7bd5db1043772afc413dbf456e61441c245c349a5646a6dbb75338d0148",
+        "signed_msg_addends": {
+          "00425482": 88,
+          "00425488": 92,
+          "004254a0": 80,
+          "004254b3": 72,
+          "004254d1": 76,
+          "004254dd": 0,
+          "00425501": 80,
+          "0042550a": 80,
+          "00425539": 96,
+          "0042554c": 84,
+          "00425571": 76,
+          "0042557e": 0,
+          "004255a6": 84,
+          "004255ac": 84,
+          "004255c1": 84,
+          "004255e0": 0,
+          "00425609": 36,
+          "0042563d": 0,
+          "00425653": 36,
+          "00425663": 76,
+          "0042566b": 0,
+          "00425681": 0,
+          "00425692": 36,
+          "004256c1": 80,
+          "004256d1": 84,
+          "004256fd": 76,
+          "0042570a": 0,
+          "00425732": 84,
+          "00425738": 84,
+          "0042574c": 84,
+          "00425767": 0,
+          "00425790": 36,
+          "004257d1": 72,
+          "004257d9": 80,
+          "004257de": 84,
+          "004257e3": 76,
+          "004257fd": 76,
+          "00425806": -1,
+          "00425817": 76,
+          "00425829": 0,
+          "0042582f": 76,
+          "00425838": 76,
+          "00425842": 0,
+          "00425848": 76,
+          "0042585a": 0,
+          "00425860": 76,
+          "00425865": 88,
+          "0042586e": 88
+        }
+      },
+      {
+        "name": "FlushMessageQueue_",
+        "start": "0042587c",
+        "size": 36,
+        "gate": "RELOC_NORMALIZED",
+        "oracle_sha256": "1a1bc3dc1fecaff98578761aa1e85aebe927ac923c80620b069c47b8e700785c",
+        "diagnostic_fixed_sha256": "1a1bc3dc1fecaff98578761aa1e85aebe927ac923c80620b069c47b8e700785c",
+        "signed_msg_addends": {
+          "00425884": 92,
+          "0042588a": 88,
+          "00425890": 80,
+          "00425896": 84
+        }
+      }
+    ],
+    "fixups": 94,
+    "sha256": "b288a3c3efe5d8066c0c3c98bea4ea2f7f4f8c8202cfa3bd3ec74f7386093064",
+    "raw_text_sha256": "04f60da0aaa4d409ee12c441983fae7f8081eaf908454a76751907be1a080af2",
+    "same_text_and_fixups_as_accepted": true,
+    "gate_rejection": {
+      "_BSS": "out-of-range target at 00425806 (HandleMessages_)"
+    }
+  },
+  "msg16.c": {
+    "bss": {
+      "size": 144,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_msg"
+        ]
+      ]
+    },
+    "functions": [
+      {
+        "name": "GenerateMessage_",
+        "start": "00425400",
+        "size": 116,
+        "gate": "RELOC_NORMALIZED",
+        "oracle_sha256": "a042c1cae675c8e27054a8d16e9c2f64b337fdb74edab2ba7949cf36561de496",
+        "diagnostic_fixed_sha256": "a042c1cae675c8e27054a8d16e9c2f64b337fdb74edab2ba7949cf36561de496",
+        "signed_msg_addends": {
+          "00425410": 92,
+          "0042541e": 96,
+          "00425443": 92,
+          "0042544c": 92,
+          "0042545f": 88,
+          "00425468": 88
+        }
+      },
+      {
+        "name": "HandleMessages_",
+        "start": "00425474",
+        "size": 1032,
+        "gate": "RELOC_NORMALIZED",
+        "oracle_sha256": "d625d7bd5db1043772afc413dbf456e61441c245c349a5646a6dbb75338d0148",
+        "diagnostic_fixed_sha256": "d625d7bd5db1043772afc413dbf456e61441c245c349a5646a6dbb75338d0148",
+        "signed_msg_addends": {
+          "00425482": 88,
+          "00425488": 92,
+          "004254a0": 80,
+          "004254b3": 72,
+          "004254d1": 76,
+          "004254dd": 0,
+          "00425501": 80,
+          "0042550a": 80,
+          "00425539": 96,
+          "0042554c": 84,
+          "00425571": 76,
+          "0042557e": 0,
+          "004255a6": 84,
+          "004255ac": 84,
+          "004255c1": 84,
+          "004255e0": 0,
+          "00425609": 36,
+          "0042563d": 0,
+          "00425653": 36,
+          "00425663": 76,
+          "0042566b": 0,
+          "00425681": 0,
+          "00425692": 36,
+          "004256c1": 80,
+          "004256d1": 84,
+          "004256fd": 76,
+          "0042570a": 0,
+          "00425732": 84,
+          "00425738": 84,
+          "0042574c": 84,
+          "00425767": 0,
+          "00425790": 36,
+          "004257d1": 72,
+          "004257d9": 80,
+          "004257de": 84,
+          "004257e3": 76,
+          "004257fd": 76,
+          "00425806": -1,
+          "00425817": 76,
+          "00425829": 0,
+          "0042582f": 76,
+          "00425838": 76,
+          "00425842": 0,
+          "00425848": 76,
+          "0042585a": 0,
+          "00425860": 76,
+          "00425865": 88,
+          "0042586e": 88
+        }
+      },
+      {
+        "name": "FlushMessageQueue_",
+        "start": "0042587c",
+        "size": 36,
+        "gate": "RELOC_NORMALIZED",
+        "oracle_sha256": "1a1bc3dc1fecaff98578761aa1e85aebe927ac923c80620b069c47b8e700785c",
+        "diagnostic_fixed_sha256": "1a1bc3dc1fecaff98578761aa1e85aebe927ac923c80620b069c47b8e700785c",
+        "signed_msg_addends": {
+          "00425884": 92,
+          "0042588a": 88,
+          "00425890": 80,
+          "00425896": 84
+        }
+      }
+    ],
+    "fixups": 94,
+    "sha256": "cb23b42c4e5c4da63b43a15aa8db9c747b5e5500ff70e29869472e7c8c963105",
+    "raw_text_sha256": "04f60da0aaa4d409ee12c441983fae7f8081eaf908454a76751907be1a080af2",
+    "same_text_and_fixups_as_accepted": true,
+    "gate_rejection": {
+      "_BSS": "out-of-range target at 00425806 (HandleMessages_)"
+    }
+  },
+  "indexed_store": [
+    {
+      "va": "004257d0",
+      "instruction": "mov dword ptr [0x57ecd8], eax",
+      "hex": "a3d8ec5700"
+    },
+    {
+      "va": "004257d5",
+      "instruction": "xor eax, eax",
+      "hex": "31c0"
+    },
+    {
+      "va": "004257d7",
+      "instruction": "fstp dword ptr [0x57ece0]",
+      "hex": "d91de0ec5700"
+    },
+    {
+      "va": "004257dd",
+      "instruction": "mov dword ptr [0x57ece4], eax",
+      "hex": "a3e4ec5700"
+    },
+    {
+      "va": "004257e2",
+      "instruction": "mov dword ptr [0x57ecdc], eax",
+      "hex": "a3dcec5700"
+    },
+    {
+      "va": "004257e7",
+      "instruction": "mov ebx, dword ptr [edx + 8]",
+      "hex": "8b5a08"
+    },
+    {
+      "va": "004257ea",
+      "instruction": "lea ecx, [ebx + 1]",
+      "hex": "8d4b01"
+    },
+    {
+      "va": "004257ed",
+      "instruction": "mov dword ptr [edx + 8], ecx",
+      "hex": "894a08"
+    },
+    {
+      "va": "004257f0",
+      "instruction": "mov bl, byte ptr [ebx]",
+      "hex": "8a1b"
+    },
+    {
+      "va": "004257f2",
+      "instruction": "test bl, bl",
+      "hex": "84db"
+    },
+    {
+      "va": "004257f4",
+      "instruction": "je 0x425846",
+      "hex": "7450"
+    },
+    {
+      "va": "004257f6",
+      "instruction": "cmp bl, 0x5c",
+      "hex": "80fb5c"
+    },
+    {
+      "va": "004257f9",
+      "instruction": "je 0x42580c",
+      "hex": "7411"
+    },
+    {
+      "va": "004257fb",
+      "instruction": "imul ecx, dword ptr [0x57ecdc], 0x24",
+      "hex": "6b0ddcec570024"
+    },
+    {
+      "va": "00425802",
+      "instruction": "inc eax",
+      "hex": "40"
+    },
+    {
+      "va": "00425803",
+      "instruction": "mov byte ptr [ecx + eax + 0x57ec8f], bl",
+      "hex": "889c018fec5700"
+    },
+    {
+      "va": "0042580a",
+      "instruction": "jmp 0x4257e7",
+      "hex": "ebdb"
+    },
+    {
+      "va": "0042580c",
+      "instruction": "cmp byte ptr [ecx], 0x6e",
+      "hex": "80396e"
+    },
+    {
+      "va": "0042580f",
+      "instruction": "jne 0x4257fb",
+      "hex": "75ea"
+    },
+    {
+      "va": "00425811",
+      "instruction": "inc ecx",
+      "hex": "41"
+    },
+    {
+      "va": "00425812",
+      "instruction": "mov dword ptr [edx + 8], ecx",
+      "hex": "894a08"
+    },
+    {
+      "va": "00425815",
+      "instruction": "mov ebx, dword ptr [0x57ecdc]",
+      "hex": "8b1ddcec5700"
+    },
+    {
+      "va": "0042581b",
+      "instruction": "imul ecx, ebx, 0x24",
+      "hex": "6bcb24"
+    },
+    {
+      "va": "0042581e",
+      "instruction": "add ecx, eax",
+      "hex": "01c1"
+    },
+    {
+      "va": "00425820",
+      "instruction": "cmp ebx, 1",
+      "hex": "83fb01"
+    },
+    {
+      "va": "00425823",
+      "instruction": "je 0x42583e",
+      "hex": "7419"
+    },
+    {
+      "va": "00425825",
+      "instruction": "xor al, al",
+      "hex": "30c0"
+    },
+    {
+      "va": "00425827",
+      "instruction": "mov byte ptr [ecx + 0x57ec90], al",
+      "hex": "888190ec5700"
+    },
+    {
+      "va": "0042582d",
+      "instruction": "mov edi, dword ptr [0x57ecdc]",
+      "hex": "8b3ddcec5700"
+    },
+    {
+      "va": "00425833",
+      "instruction": "inc edi",
+      "hex": "47"
+    },
+    {
+      "va": "00425834",
+      "instruction": "xor eax, eax",
+      "hex": "31c0"
+    },
+    {
+      "va": "00425836",
+      "instruction": "mov dword ptr [0x57ecdc], edi",
+      "hex": "893ddcec5700"
+    },
+    {
+      "va": "0042583c",
+      "instruction": "jmp 0x4257e7",
+      "hex": "eba9"
+    },
+    {
+      "va": "0042583e",
+      "instruction": "xor dl, dl",
+      "hex": "30d2"
+    },
+    {
+      "va": "00425840",
+      "instruction": "mov byte ptr [ecx + 0x57ec90], dl",
+      "hex": "889190ec5700"
+    },
+    {
+      "va": "00425846",
+      "instruction": "mov ecx, dword ptr [0x57ecdc]",
+      "hex": "8b0ddcec5700"
+    },
+    {
+      "va": "0042584c",
+      "instruction": "lea edx, [ecx*8]",
+      "hex": "8d14cd00000000"
+    },
+    {
+      "va": "00425853",
+      "instruction": "add edx, ecx",
+      "hex": "01ca"
+    },
+    {
+      "va": "00425855",
+      "instruction": "xor bl, bl",
+      "hex": "30db"
+    },
+    {
+      "va": "00425857",
+      "instruction": "mov byte ptr [eax + edx*4 + 0x57ec90], bl",
+      "hex": "889c9090ec5700"
+    },
+    {
+      "va": "0042585e",
+      "instruction": "inc dword ptr [0x57ecdc]",
+      "hex": "ff05dcec5700"
+    },
+    {
+      "va": "00425864",
+      "instruction": "mov eax, dword ptr [0x57ece8]",
+      "hex": "a1e8ec5700"
+    },
+    {
+      "va": "00425869",
+      "instruction": "inc eax",
+      "hex": "40"
+    },
+    {
+      "va": "0042586a",
+      "instruction": "and eax, 3",
+      "hex": "83e003"
+    },
+    {
+      "va": "0042586d",
+      "instruction": "mov dword ptr [0x57ece8], eax",
+      "hex": "a3e8ec5700"
+    },
+    {
+      "va": "00425872",
+      "instruction": "lea esp, [ebp - 0x14]",
+      "hex": "8d65ec"
+    },
+    {
+      "va": "00425875",
+      "instruction": "pop edi",
+      "hex": "5f"
+    },
+    {
+      "va": "00425876",
+      "instruction": "pop esi",
+      "hex": "5e"
+    },
+    {
+      "va": "00425877",
+      "instruction": "pop edx",
+      "hex": "5a"
+    },
+    {
+      "va": "00425878",
+      "instruction": "pop ecx",
+      "hex": "59"
+    },
+    {
+      "va": "00425879",
+      "instruction": "pop ebx",
+      "hex": "5b"
+    },
+    {
+      "va": "0042587a",
+      "instruction": "pop ebp",
+      "hex": "5d"
+    },
+    {
+      "va": "0042587b",
+      "instruction": "ret ",
+      "hex": "c3"
+    }
+  ]
+}

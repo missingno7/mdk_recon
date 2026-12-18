@@ -1,0 +1,3522 @@
+{
+  "resource": "assets/gog/MISC/mdkfont.fti",
+  "sha256": "4b821a9bc4b4fe74151543cd127061f67432b1e79dc769dab36c60ad4769ed9b",
+  "payload_size": 160337,
+  "count": 329,
+  "assumption": "One successful lookup from the unmodified default resource, index zero at entry, first two literal backslash-n delimited lines. Counts include binary resources up to their first NUL. No claim for alternate files, stale pointers or C subarray bounds.",
+  "limits": {
+    "max_first": 49,
+    "max_second": 32,
+    "max_later": 34,
+    "largest_char_offset": 67,
+    "largest_terminator_offset": 68,
+    "long_first": [
+      "DIAG95A",
+      "DGW_REAL",
+      "DGW_BANK",
+      "DGW_FPU",
+      "HELP_09",
+      "BRIEF1",
+      "BRIEF2",
+      "BRIEF3",
+      "BRIEF4",
+      "BRIEF5"
+    ]
+  },
+  "code": {
+    "generate": {
+      "00425400": "push ebp",
+      "00425401": "mov ebp, esp",
+      "00425403": "push ebx",
+      "00425404": "push ecx",
+      "00425405": "mov ebx, eax",
+      "00425407": "mov ecx, edx",
+      "00425409": "test cl, 2",
+      "0042540c": "jne 0x42545e",
+      "0042540e": "mov edx, dword ptr [0x57ecec]",
+      "00425414": "lea eax, [edx*4]",
+      "0042541b": "sub eax, edx",
+      "0042541d": "mov edx, 0x57ecf0",
+      "00425422": "shl eax, 2",
+      "00425425": "add edx, eax",
+      "00425427": "mov eax, ebx",
+      "00425429": "call 0x415620",
+      "0042542e": "mov dword ptr [edx + 8], eax",
+      "00425431": "test eax, eax",
+      "00425433": "je 0x425455",
+      "00425435": "mov eax, dword ptr [ebp + 8]",
+      "00425438": "mov dword ptr [edx + 4], ecx",
+      "0042543b": "mov dword ptr [edx], eax",
+      "0042543d": "test cl, 2",
+      "00425440": "jne 0x425450",
+      "00425442": "mov eax, dword ptr [0x57ecec]",
+      "00425447": "inc eax",
+      "00425448": "and eax, 3",
+      "0042544b": "mov dword ptr [0x57ecec], eax",
+      "00425450": "mov eax, 1",
+      "00425455": "lea esp, [ebp - 8]",
+      "00425458": "pop ecx",
+      "00425459": "pop ebx",
+      "0042545a": "pop ebp",
+      "0042545b": "ret 4",
+      "0042545e": "mov eax, dword ptr [0x57ece8]",
+      "00425463": "dec eax",
+      "00425464": "and eax, 3",
+      "00425467": "mov dword ptr [0x57ece8], eax",
+      "0042546c": "mov edx, eax",
+      "0042546e": "shl eax, 2",
+      "00425471": "jmp 0x42541b"
+    },
+    "write": {
+      "004257d5": "xor eax, eax",
+      "004257d7": "fstp dword ptr [0x57ece0]",
+      "004257dd": "mov dword ptr [0x57ece4], eax",
+      "004257e2": "mov dword ptr [0x57ecdc], eax",
+      "004257e7": "mov ebx, dword ptr [edx + 8]",
+      "004257ea": "lea ecx, [ebx + 1]",
+      "004257ed": "mov dword ptr [edx + 8], ecx",
+      "004257f0": "mov bl, byte ptr [ebx]",
+      "004257f2": "test bl, bl",
+      "004257f4": "je 0x425846",
+      "004257f6": "cmp bl, 0x5c",
+      "004257f9": "je 0x42580c",
+      "004257fb": "imul ecx, dword ptr [0x57ecdc], 0x24",
+      "00425802": "inc eax",
+      "00425803": "mov byte ptr [ecx + eax + 0x57ec8f], bl",
+      "0042580a": "jmp 0x4257e7",
+      "0042580c": "cmp byte ptr [ecx], 0x6e",
+      "0042580f": "jne 0x4257fb",
+      "00425811": "inc ecx",
+      "00425812": "mov dword ptr [edx + 8], ecx",
+      "00425815": "mov ebx, dword ptr [0x57ecdc]",
+      "0042581b": "imul ecx, ebx, 0x24",
+      "0042581e": "add ecx, eax",
+      "00425820": "cmp ebx, 1",
+      "00425823": "je 0x42583e",
+      "00425825": "xor al, al",
+      "00425827": "mov byte ptr [ecx + 0x57ec90], al",
+      "0042582d": "mov edi, dword ptr [0x57ecdc]",
+      "00425833": "inc edi",
+      "00425834": "xor eax, eax",
+      "00425836": "mov dword ptr [0x57ecdc], edi",
+      "0042583c": "jmp 0x4257e7",
+      "0042583e": "xor dl, dl",
+      "00425840": "mov byte ptr [ecx + 0x57ec90], dl",
+      "00425846": "mov ecx, dword ptr [0x57ecdc]",
+      "0042584c": "lea edx, [ecx*8]",
+      "00425853": "add edx, ecx",
+      "00425855": "xor bl, bl",
+      "00425857": "mov byte ptr [eax + edx*4 + 0x57ec90], bl",
+      "0042585e": "inc dword ptr [0x57ecdc]",
+      "00425864": "mov eax, dword ptr [0x57ece8]",
+      "00425869": "inc eax",
+      "0042586a": "and eax, 3",
+      "0042586d": "mov dword ptr [0x57ece8], eax"
+    }
+  },
+  "entries": [
+    {
+      "key": "ARROW",
+      "offset": 3952,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "SYS_PAL",
+      "offset": 4048,
+      "bytes_to_nul": 0,
+      "parts": [
+        0
+      ],
+      "largest_char_offset": -1,
+      "largest_terminator_offset": 0
+    },
+    {
+      "key": "SND_PUSH",
+      "offset": 4240,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "F8",
+      "offset": 10264,
+      "bytes_to_nul": 0,
+      "parts": [
+        0
+      ],
+      "largest_char_offset": -1,
+      "largest_terminator_offset": 0
+    },
+    {
+      "key": "FONTBIG",
+      "offset": 11288,
+      "bytes_to_nul": 0,
+      "parts": [
+        0
+      ],
+      "largest_char_offset": -1,
+      "largest_terminator_offset": 0
+    },
+    {
+      "key": "FONTSML",
+      "offset": 101940,
+      "bytes_to_nul": 0,
+      "parts": [
+        0
+      ],
+      "largest_char_offset": -1,
+      "largest_terminator_offset": 0
+    },
+    {
+      "key": "LANG",
+      "offset": 153087,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "BADEXE",
+      "offset": 153089,
+      "bytes_to_nul": 51,
+      "parts": [
+        25,
+        24
+      ],
+      "largest_char_offset": 59,
+      "largest_terminator_offset": 60
+    },
+    {
+      "key": "FAILWAIT",
+      "offset": 153141,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "FAIL486",
+      "offset": 153153,
+      "bytes_to_nul": 113,
+      "parts": [
+        31,
+        22,
+        28,
+        26
+      ],
+      "largest_char_offset": 57,
+      "largest_terminator_offset": 58
+    },
+    {
+      "key": "SV_FAIL",
+      "offset": 153267,
+      "bytes_to_nul": 28,
+      "parts": [
+        13,
+        2,
+        9
+      ],
+      "largest_char_offset": 37,
+      "largest_terminator_offset": 38
+    },
+    {
+      "key": "PAUSED",
+      "offset": 153296,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "OOM",
+      "offset": 153308,
+      "bytes_to_nul": 32,
+      "parts": [
+        32
+      ],
+      "largest_char_offset": 31,
+      "largest_terminator_offset": 32
+    },
+    {
+      "key": "NODIE",
+      "offset": 153341,
+      "bytes_to_nul": 44,
+      "parts": [
+        21,
+        21
+      ],
+      "largest_char_offset": 56,
+      "largest_terminator_offset": 57
+    },
+    {
+      "key": "OPT0",
+      "offset": 153386,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "OPT1",
+      "offset": 153395,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "OPT2",
+      "offset": 153404,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "OPT3",
+      "offset": 153415,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "OPT4",
+      "offset": 153423,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "OPTSTRT",
+      "offset": 153428,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "SVOPT1",
+      "offset": 153449,
+      "bytes_to_nul": 30,
+      "parts": [
+        17,
+        11
+      ],
+      "largest_char_offset": 46,
+      "largest_terminator_offset": 47
+    },
+    {
+      "key": "SVOPT2",
+      "offset": 153480,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "SVOPT3",
+      "offset": 153493,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "SV_TITLE",
+      "offset": 153514,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "SV_ASK",
+      "offset": 153534,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "SVBAD",
+      "offset": 153545,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "ABORT1",
+      "offset": 153566,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "ABORT2",
+      "offset": 153579,
+      "bytes_to_nul": 3,
+      "parts": [
+        3
+      ],
+      "largest_char_offset": 2,
+      "largest_terminator_offset": 3
+    },
+    {
+      "key": "ABORT3",
+      "offset": 153583,
+      "bytes_to_nul": 2,
+      "parts": [
+        2
+      ],
+      "largest_char_offset": 1,
+      "largest_terminator_offset": 2
+    },
+    {
+      "key": "OM_HELP",
+      "offset": 153586,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "OM_SOUND",
+      "offset": 153591,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "OM_JOY",
+      "offset": 153597,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "OM_MOUSE",
+      "offset": 153606,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "OM_KEY",
+      "offset": 153612,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "OM_PERF",
+      "offset": 153621,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "OM_SK_0",
+      "offset": 153633,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "OM_SK_1",
+      "offset": 153646,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "OM_SK_2",
+      "offset": 153661,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "OM_DISPL",
+      "offset": 153674,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "OM_3D",
+      "offset": 153682,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "OM_QUIT",
+      "offset": 153691,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "OD3D_CON",
+      "offset": 153696,
+      "bytes_to_nul": 22,
+      "parts": [
+        22
+      ],
+      "largest_char_offset": 21,
+      "largest_terminator_offset": 22
+    },
+    {
+      "key": "OD3D_CUR",
+      "offset": 153719,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "OD3D_NA",
+      "offset": 153739,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "OD3D_ON",
+      "offset": 153753,
+      "bytes_to_nul": 2,
+      "parts": [
+        2
+      ],
+      "largest_char_offset": 1,
+      "largest_terminator_offset": 2
+    },
+    {
+      "key": "OD3D_OFF",
+      "offset": 153756,
+      "bytes_to_nul": 3,
+      "parts": [
+        3
+      ],
+      "largest_char_offset": 2,
+      "largest_terminator_offset": 3
+    },
+    {
+      "key": "OD3D_0",
+      "offset": 153760,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "OD3D_1",
+      "offset": 153779,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "OD3D_2",
+      "offset": 153789,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "OD3D_3",
+      "offset": 153802,
+      "bytes_to_nul": 17,
+      "parts": [
+        17
+      ],
+      "largest_char_offset": 16,
+      "largest_terminator_offset": 17
+    },
+    {
+      "key": "OD3D_4",
+      "offset": 153820,
+      "bytes_to_nul": 22,
+      "parts": [
+        22
+      ],
+      "largest_char_offset": 21,
+      "largest_terminator_offset": 22
+    },
+    {
+      "key": "OD3D_5",
+      "offset": 153843,
+      "bytes_to_nul": 21,
+      "parts": [
+        21
+      ],
+      "largest_char_offset": 20,
+      "largest_terminator_offset": 21
+    },
+    {
+      "key": "OD3D_6",
+      "offset": 153865,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "OD3D_7",
+      "offset": 153884,
+      "bytes_to_nul": 21,
+      "parts": [
+        21
+      ],
+      "largest_char_offset": 20,
+      "largest_terminator_offset": 21
+    },
+    {
+      "key": "KM_LEFT",
+      "offset": 153906,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "KM_RIGHT",
+      "offset": 153911,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "KM_UP",
+      "offset": 153917,
+      "bytes_to_nul": 2,
+      "parts": [
+        2
+      ],
+      "largest_char_offset": 1,
+      "largest_terminator_offset": 2
+    },
+    {
+      "key": "KM_DOWN",
+      "offset": 153920,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "KM_JUMP",
+      "offset": 153925,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "KM_SIDEL",
+      "offset": 153930,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "KM_SIDER",
+      "offset": 153942,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "KM_SIDE",
+      "offset": 153955,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "KM_SNIPE",
+      "offset": 153964,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "KM_FIRE",
+      "offset": 153971,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "KM_TURBO",
+      "offset": 153976,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "KM_STURB",
+      "offset": 153982,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "KM_LKUP",
+      "offset": 153991,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "KM_LKDWN",
+      "offset": 153999,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "KM_ZOOMI",
+      "offset": 154009,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "KM_ZOOMO",
+      "offset": 154017,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "KM_INEXT",
+      "offset": 154026,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "KM_IPREV",
+      "offset": 154036,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "KM_IUSE",
+      "offset": 154046,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "KM_RESET",
+      "offset": 154055,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "KM_QUIT",
+      "offset": 154068,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "KM_DOIT",
+      "offset": 154073,
+      "bytes_to_nul": 27,
+      "parts": [
+        27
+      ],
+      "largest_char_offset": 26,
+      "largest_terminator_offset": 27
+    },
+    {
+      "key": "M_DIS",
+      "offset": 154101,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "M_ENA",
+      "offset": 154116,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "M_REV",
+      "offset": 154130,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "M_NORM",
+      "offset": 154147,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "JOY_TEST",
+      "offset": 154163,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "JOY_DIS",
+      "offset": 154168,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "JOY_ENA",
+      "offset": 154185,
+      "bytes_to_nul": 17,
+      "parts": [
+        17
+      ],
+      "largest_char_offset": 16,
+      "largest_terminator_offset": 17
+    },
+    {
+      "key": "JOY_CAL",
+      "offset": 154203,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "JOY_QUIT",
+      "offset": 154213,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "JOY_GPAD",
+      "offset": 154218,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "JOY_2AXE",
+      "offset": 154226,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "JOY_3AXE",
+      "offset": 154242,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "JOY_PROP",
+      "offset": 154258,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "JOY_B0",
+      "offset": 154267,
+      "bytes_to_nul": 3,
+      "parts": [
+        3
+      ],
+      "largest_char_offset": 2,
+      "largest_terminator_offset": 3
+    },
+    {
+      "key": "JOY_B",
+      "offset": 154271,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "JOY_BA",
+      "offset": 154281,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "JOY_BB",
+      "offset": 154286,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "JOY_BC",
+      "offset": 154293,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "JOY_BD",
+      "offset": 154298,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "JOY_BE",
+      "offset": 154305,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "JOY_BF",
+      "offset": 154314,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "JOY_BG",
+      "offset": 154323,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "JOY_BH",
+      "offset": 154333,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "JOY_BI",
+      "offset": 154347,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "JOY_BJ",
+      "offset": 154354,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "JOY_BK",
+      "offset": 154362,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "JOY_BL",
+      "offset": 154371,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "JOY_BM",
+      "offset": 154383,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "JOY_BN",
+      "offset": 154396,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "JOY_BO",
+      "offset": 154409,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "JOY_BP",
+      "offset": 154423,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "JOY_AX0",
+      "offset": 154429,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "JOY_AX1",
+      "offset": 154431,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "JOY_AX2",
+      "offset": 154433,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "JOY_AX3",
+      "offset": 154435,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "JOY_AX4",
+      "offset": 154437,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "JOY_AX5",
+      "offset": 154439,
+      "bytes_to_nul": 1,
+      "parts": [
+        1
+      ],
+      "largest_char_offset": 0,
+      "largest_terminator_offset": 1
+    },
+    {
+      "key": "JOY_A0",
+      "offset": 154441,
+      "bytes_to_nul": 3,
+      "parts": [
+        3
+      ],
+      "largest_char_offset": 2,
+      "largest_terminator_offset": 3
+    },
+    {
+      "key": "JOY_AA",
+      "offset": 154445,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "JOY_AB",
+      "offset": 154450,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "JOY_AC",
+      "offset": 154455,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "JOY_AD",
+      "offset": 154464,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "JOY_AE",
+      "offset": 154474,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "JOY_AF",
+      "offset": 154484,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "JOY_AG",
+      "offset": 154498,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "JOY_AH",
+      "offset": 154510,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "JOY_CEN1",
+      "offset": 154527,
+      "bytes_to_nul": 23,
+      "parts": [
+        23
+      ],
+      "largest_char_offset": 22,
+      "largest_terminator_offset": 23
+    },
+    {
+      "key": "JOY_CEN2",
+      "offset": 154551,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "JOY_LOC1",
+      "offset": 154570,
+      "bytes_to_nul": 24,
+      "parts": [
+        24
+      ],
+      "largest_char_offset": 23,
+      "largest_terminator_offset": 24
+    },
+    {
+      "key": "JOY_LOC2",
+      "offset": 154595,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "JOY_RCE1",
+      "offset": 154615,
+      "bytes_to_nul": 26,
+      "parts": [
+        26
+      ],
+      "largest_char_offset": 25,
+      "largest_terminator_offset": 26
+    },
+    {
+      "key": "JOY_RCE2",
+      "offset": 154642,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "DSP_DETH",
+      "offset": 154661,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "DSP_DETL",
+      "offset": 154676,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DSP_BRGT",
+      "offset": 154690,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DSP_QUIT",
+      "offset": 154704,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "PRF_TEST",
+      "offset": 154709,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "PRF_P90",
+      "offset": 154726,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "PRF_P166",
+      "offset": 154737,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "PRF_P200",
+      "offset": 154749,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "PRF_THIS",
+      "offset": 154759,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "PRF_ELAP",
+      "offset": 154772,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "DIAG",
+      "offset": 154789,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "DIAG95A",
+      "offset": 154805,
+      "bytes_to_nul": 37,
+      "parts": [
+        37
+      ],
+      "largest_char_offset": 36,
+      "largest_terminator_offset": 37
+    },
+    {
+      "key": "DIAG95B",
+      "offset": 154843,
+      "bytes_to_nul": 29,
+      "parts": [
+        29
+      ],
+      "largest_char_offset": 28,
+      "largest_terminator_offset": 29
+    },
+    {
+      "key": "DG_VERS",
+      "offset": 154873,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "DG_VW95",
+      "offset": 154882,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "DG_VDOS",
+      "offset": 154893,
+      "bytes_to_nul": 3,
+      "parts": [
+        3
+      ],
+      "largest_char_offset": 2,
+      "largest_terminator_offset": 3
+    },
+    {
+      "key": "DG_PROC",
+      "offset": 154897,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "DG_P486",
+      "offset": 154908,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "DG_PIP",
+      "offset": 154923,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DG_PIPP",
+      "offset": 154937,
+      "bytes_to_nul": 27,
+      "parts": [
+        27
+      ],
+      "largest_char_offset": 26,
+      "largest_terminator_offset": 27
+    },
+    {
+      "key": "DG_P5",
+      "offset": 154965,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DG_P6",
+      "offset": 154979,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DG_PC5",
+      "offset": 154993,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "DG_PC6",
+      "offset": 155003,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "DG_PAMD5",
+      "offset": 155023,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "DG_PAMD6",
+      "offset": 155038,
+      "bytes_to_nul": 24,
+      "parts": [
+        24
+      ],
+      "largest_char_offset": 23,
+      "largest_terminator_offset": 24
+    },
+    {
+      "key": "DG_MMX",
+      "offset": 155063,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "DG_MMXY",
+      "offset": 155068,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "DG_MMXN",
+      "offset": 155076,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "DG_FPU",
+      "offset": 155088,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "DG_FPUY",
+      "offset": 155093,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "DG_FPUN",
+      "offset": 155101,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "DG_VID",
+      "offset": 155113,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "DG_VMEM",
+      "offset": 155120,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "DG_VDRIV",
+      "offset": 155128,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "DG_VESA",
+      "offset": 155136,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "DG_VDX",
+      "offset": 155143,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "DG_VTYPE",
+      "offset": 155152,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "DG_LFB",
+      "offset": 155160,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "DG_REAL",
+      "offset": 155179,
+      "bytes_to_nul": 21,
+      "parts": [
+        21
+      ],
+      "largest_char_offset": 20,
+      "largest_terminator_offset": 21
+    },
+    {
+      "key": "DG_PROT",
+      "offset": 155201,
+      "bytes_to_nul": 26,
+      "parts": [
+        26
+      ],
+      "largest_char_offset": 25,
+      "largest_terminator_offset": 26
+    },
+    {
+      "key": "DG_BANK",
+      "offset": 155228,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DGW_REAL",
+      "offset": 155242,
+      "bytes_to_nul": 72,
+      "parts": [
+        38,
+        32
+      ],
+      "largest_char_offset": 67,
+      "largest_terminator_offset": 68
+    },
+    {
+      "key": "DGW_BANK",
+      "offset": 155315,
+      "bytes_to_nul": 46,
+      "parts": [
+        46
+      ],
+      "largest_char_offset": 45,
+      "largest_terminator_offset": 46
+    },
+    {
+      "key": "DGW_FPU",
+      "offset": 155362,
+      "bytes_to_nul": 39,
+      "parts": [
+        39
+      ],
+      "largest_char_offset": 38,
+      "largest_terminator_offset": 39
+    },
+    {
+      "key": "DG_WARN",
+      "offset": 155402,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "DG_OPT",
+      "offset": 155412,
+      "bytes_to_nul": 23,
+      "parts": [
+        23
+      ],
+      "largest_char_offset": 22,
+      "largest_terminator_offset": 23
+    },
+    {
+      "key": "SND_TITL",
+      "offset": 155436,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "SND_INFO",
+      "offset": 155451,
+      "bytes_to_nul": 28,
+      "parts": [
+        28
+      ],
+      "largest_char_offset": 27,
+      "largest_terminator_offset": 28
+    },
+    {
+      "key": "SND_FX",
+      "offset": 155480,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "SND_MUSI",
+      "offset": 155488,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "SND_SET",
+      "offset": 155494,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "SND_100",
+      "offset": 155507,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "SND_0",
+      "offset": 155512,
+      "bytes_to_nul": 2,
+      "parts": [
+        2
+      ],
+      "largest_char_offset": 1,
+      "largest_terminator_offset": 2
+    },
+    {
+      "key": "SND_DONE",
+      "offset": 155515,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "HMI_TITL",
+      "offset": 155520,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "HMI_DEVI",
+      "offset": 155532,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "HMI_PORT",
+      "offset": 155540,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "HMI_IRQ",
+      "offset": 155546,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "HMI_DMA",
+      "offset": 155551,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "HMI_AUTD",
+      "offset": 155556,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "HMI_AUTA",
+      "offset": 155571,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "HMI_TEST",
+      "offset": 155587,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "HMI_DONE",
+      "offset": 155592,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "HMI_NONE",
+      "offset": 155597,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "HMI_INFO",
+      "offset": 155602,
+      "bytes_to_nul": 25,
+      "parts": [
+        25
+      ],
+      "largest_char_offset": 24,
+      "largest_terminator_offset": 25
+    },
+    {
+      "key": "HELP_TOP",
+      "offset": 155628,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "HELP_01",
+      "offset": 155644,
+      "bytes_to_nul": 29,
+      "parts": [
+        29
+      ],
+      "largest_char_offset": 28,
+      "largest_terminator_offset": 29
+    },
+    {
+      "key": "HELP_02",
+      "offset": 155674,
+      "bytes_to_nul": 30,
+      "parts": [
+        30
+      ],
+      "largest_char_offset": 29,
+      "largest_terminator_offset": 30
+    },
+    {
+      "key": "HELP_03",
+      "offset": 155705,
+      "bytes_to_nul": 35,
+      "parts": [
+        35
+      ],
+      "largest_char_offset": 34,
+      "largest_terminator_offset": 35
+    },
+    {
+      "key": "HELP_04",
+      "offset": 155741,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "HELP_05",
+      "offset": 155762,
+      "bytes_to_nul": 30,
+      "parts": [
+        30
+      ],
+      "largest_char_offset": 29,
+      "largest_terminator_offset": 30
+    },
+    {
+      "key": "HELP_06",
+      "offset": 155793,
+      "bytes_to_nul": 21,
+      "parts": [
+        21
+      ],
+      "largest_char_offset": 20,
+      "largest_terminator_offset": 21
+    },
+    {
+      "key": "HELP_07",
+      "offset": 155815,
+      "bytes_to_nul": 28,
+      "parts": [
+        28
+      ],
+      "largest_char_offset": 27,
+      "largest_terminator_offset": 28
+    },
+    {
+      "key": "HELP_08",
+      "offset": 155844,
+      "bytes_to_nul": 29,
+      "parts": [
+        29
+      ],
+      "largest_char_offset": 28,
+      "largest_terminator_offset": 29
+    },
+    {
+      "key": "HELP_09",
+      "offset": 155874,
+      "bytes_to_nul": 40,
+      "parts": [
+        40
+      ],
+      "largest_char_offset": 39,
+      "largest_terminator_offset": 40
+    },
+    {
+      "key": "HELP_10",
+      "offset": 155915,
+      "bytes_to_nul": 31,
+      "parts": [
+        31
+      ],
+      "largest_char_offset": 30,
+      "largest_terminator_offset": 31
+    },
+    {
+      "key": "HELP_11",
+      "offset": 155947,
+      "bytes_to_nul": 23,
+      "parts": [
+        23
+      ],
+      "largest_char_offset": 22,
+      "largest_terminator_offset": 23
+    },
+    {
+      "key": "HELP_12",
+      "offset": 155971,
+      "bytes_to_nul": 28,
+      "parts": [
+        28
+      ],
+      "largest_char_offset": 27,
+      "largest_terminator_offset": 28
+    },
+    {
+      "key": "HELP_13",
+      "offset": 156000,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "HELP_14",
+      "offset": 156020,
+      "bytes_to_nul": 21,
+      "parts": [
+        21
+      ],
+      "largest_char_offset": 20,
+      "largest_terminator_offset": 21
+    },
+    {
+      "key": "HELP_15",
+      "offset": 156042,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "HELP_16",
+      "offset": 156057,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "HELP_17",
+      "offset": 156074,
+      "bytes_to_nul": 23,
+      "parts": [
+        23
+      ],
+      "largest_char_offset": 22,
+      "largest_terminator_offset": 23
+    },
+    {
+      "key": "HELP_18",
+      "offset": 156098,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "HELP_BOT",
+      "offset": 156119,
+      "bytes_to_nul": 34,
+      "parts": [
+        34
+      ],
+      "largest_char_offset": 33,
+      "largest_terminator_offset": 34
+    },
+    {
+      "key": "LOAD_CPY",
+      "offset": 156154,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "LOAD_MSG",
+      "offset": 156174,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "ERR_M1",
+      "offset": 156182,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "ERR_M2",
+      "offset": 156202,
+      "bytes_to_nul": 24,
+      "parts": [
+        24
+      ],
+      "largest_char_offset": 23,
+      "largest_terminator_offset": 24
+    },
+    {
+      "key": "DEM_PLY1",
+      "offset": 156227,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "DEM_PLY2",
+      "offset": 156237,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "CD_NONE",
+      "offset": 156251,
+      "bytes_to_nul": 17,
+      "parts": [
+        17
+      ],
+      "largest_char_offset": 16,
+      "largest_terminator_offset": 17
+    },
+    {
+      "key": "CD_M1",
+      "offset": 156269,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "CD_M2",
+      "offset": 156290,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "CD_OK",
+      "offset": 156304,
+      "bytes_to_nul": 2,
+      "parts": [
+        2
+      ],
+      "largest_char_offset": 1,
+      "largest_terminator_offset": 2
+    },
+    {
+      "key": "CD_QUIT",
+      "offset": 156307,
+      "bytes_to_nul": 4,
+      "parts": [
+        4
+      ],
+      "largest_char_offset": 3,
+      "largest_terminator_offset": 4
+    },
+    {
+      "key": "TELEPORT",
+      "offset": 156312,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "DA1_WSN1",
+      "offset": 156327,
+      "bytes_to_nul": 23,
+      "parts": [
+        16,
+        5
+      ],
+      "largest_char_offset": 40,
+      "largest_terminator_offset": 41
+    },
+    {
+      "key": "DA2_PRM",
+      "offset": 156351,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "DA2_SNIP",
+      "offset": 156365,
+      "bytes_to_nul": 32,
+      "parts": [
+        19,
+        11
+      ],
+      "largest_char_offset": 46,
+      "largest_terminator_offset": 47
+    },
+    {
+      "key": "DA2_GLAS",
+      "offset": 156398,
+      "bytes_to_nul": 25,
+      "parts": [
+        25
+      ],
+      "largest_char_offset": 24,
+      "largest_terminator_offset": 25
+    },
+    {
+      "key": "DA2_CRAT",
+      "offset": 156424,
+      "bytes_to_nul": 30,
+      "parts": [
+        17,
+        11
+      ],
+      "largest_char_offset": 46,
+      "largest_terminator_offset": 47
+    },
+    {
+      "key": "DA2_HAND",
+      "offset": 156455,
+      "bytes_to_nul": 39,
+      "parts": [
+        19,
+        18
+      ],
+      "largest_char_offset": 53,
+      "largest_terminator_offset": 54
+    },
+    {
+      "key": "DA2_PAR",
+      "offset": 156495,
+      "bytes_to_nul": 28,
+      "parts": [
+        13,
+        13
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "DA2_LOB",
+      "offset": 156524,
+      "bytes_to_nul": 44,
+      "parts": [
+        22,
+        20
+      ],
+      "largest_char_offset": 55,
+      "largest_terminator_offset": 56
+    },
+    {
+      "key": "DA5_BOK",
+      "offset": 156569,
+      "bytes_to_nul": 27,
+      "parts": [
+        11,
+        14
+      ],
+      "largest_char_offset": 49,
+      "largest_terminator_offset": 50
+    },
+    {
+      "key": "OL3_LOB",
+      "offset": 156597,
+      "bytes_to_nul": 29,
+      "parts": [
+        19,
+        8
+      ],
+      "largest_char_offset": 43,
+      "largest_terminator_offset": 44
+    },
+    {
+      "key": "OL4_GUN",
+      "offset": 156627,
+      "bytes_to_nul": 23,
+      "parts": [
+        23
+      ],
+      "largest_char_offset": 22,
+      "largest_terminator_offset": 23
+    },
+    {
+      "key": "MU5_INI",
+      "offset": 156651,
+      "bytes_to_nul": 22,
+      "parts": [
+        10,
+        10
+      ],
+      "largest_char_offset": 45,
+      "largest_terminator_offset": 46
+    },
+    {
+      "key": "SW_DUMMY",
+      "offset": 156674,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "SW_INTER",
+      "offset": 156686,
+      "bytes_to_nul": 30,
+      "parts": [
+        12,
+        16
+      ],
+      "largest_char_offset": 51,
+      "largest_terminator_offset": 52
+    },
+    {
+      "key": "SW_TWIST",
+      "offset": 156717,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "SW_THUMP",
+      "offset": 156725,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "SW_HBOMB",
+      "offset": 156733,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "SW_GATT",
+      "offset": 156746,
+      "bytes_to_nul": 15,
+      "parts": [
+        15
+      ],
+      "largest_char_offset": 14,
+      "largest_terminator_offset": 15
+    },
+    {
+      "key": "SW_HOME",
+      "offset": 156762,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "SW_SGREN",
+      "offset": 156777,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "SW_HGREN",
+      "offset": 156792,
+      "bytes_to_nul": 21,
+      "parts": [
+        21
+      ],
+      "largest_char_offset": 20,
+      "largest_terminator_offset": 21
+    },
+    {
+      "key": "SW_LGREN",
+      "offset": 156814,
+      "bytes_to_nul": 6,
+      "parts": [
+        6
+      ],
+      "largest_char_offset": 5,
+      "largest_terminator_offset": 6
+    },
+    {
+      "key": "SW_KEY",
+      "offset": 156821,
+      "bytes_to_nul": 35,
+      "parts": [
+        16,
+        17
+      ],
+      "largest_char_offset": 52,
+      "largest_terminator_offset": 53
+    },
+    {
+      "key": "SW_BONES",
+      "offset": 156857,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "SW_H25",
+      "offset": 156876,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "SW_H50",
+      "offset": 156887,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "SW_H100",
+      "offset": 156898,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "SW_H150",
+      "offset": 156910,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "SW_H01",
+      "offset": 156924,
+      "bytes_to_nul": 0,
+      "parts": [
+        0
+      ],
+      "largest_char_offset": -1,
+      "largest_terminator_offset": 0
+    },
+    {
+      "key": "SW_EWJ",
+      "offset": 156925,
+      "bytes_to_nul": 7,
+      "parts": [
+        7
+      ],
+      "largest_char_offset": 6,
+      "largest_terminator_offset": 7
+    },
+    {
+      "key": "SW_SEAL",
+      "offset": 156933,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "SW_SBONE",
+      "offset": 156945,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "TENBONES",
+      "offset": 156957,
+      "bytes_to_nul": 44,
+      "parts": [
+        20,
+        22
+      ],
+      "largest_char_offset": 57,
+      "largest_terminator_offset": 58
+    },
+    {
+      "key": "BONE1",
+      "offset": 157002,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "BONE2",
+      "offset": 157017,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "BONE3",
+      "offset": 157032,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "BONE4",
+      "offset": 157047,
+      "bytes_to_nul": 14,
+      "parts": [
+        14
+      ],
+      "largest_char_offset": 13,
+      "largest_terminator_offset": 14
+    },
+    {
+      "key": "BONE5",
+      "offset": 157062,
+      "bytes_to_nul": 17,
+      "parts": [
+        17
+      ],
+      "largest_char_offset": 16,
+      "largest_terminator_offset": 17
+    },
+    {
+      "key": "BONE6",
+      "offset": 157080,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "BONE7",
+      "offset": 157094,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "BONE8",
+      "offset": 157108,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "BONE9",
+      "offset": 157122,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "BONE10",
+      "offset": 157141,
+      "bytes_to_nul": 18,
+      "parts": [
+        18
+      ],
+      "largest_char_offset": 17,
+      "largest_terminator_offset": 18
+    },
+    {
+      "key": "OOT_L1",
+      "offset": 157160,
+      "bytes_to_nul": 25,
+      "parts": [
+        10,
+        13
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "OOT_L2",
+      "offset": 157186,
+      "bytes_to_nul": 19,
+      "parts": [
+        7,
+        10
+      ],
+      "largest_char_offset": 45,
+      "largest_terminator_offset": 46
+    },
+    {
+      "key": "OOT_L3",
+      "offset": 157206,
+      "bytes_to_nul": 22,
+      "parts": [
+        9,
+        11
+      ],
+      "largest_char_offset": 46,
+      "largest_terminator_offset": 47
+    },
+    {
+      "key": "OOT_L4",
+      "offset": 157229,
+      "bytes_to_nul": 24,
+      "parts": [
+        9,
+        13
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "OOT_L5",
+      "offset": 157254,
+      "bytes_to_nul": 20,
+      "parts": [
+        20
+      ],
+      "largest_char_offset": 19,
+      "largest_terminator_offset": 20
+    },
+    {
+      "key": "OOT_L1A",
+      "offset": 157275,
+      "bytes_to_nul": 29,
+      "parts": [
+        9,
+        18
+      ],
+      "largest_char_offset": 53,
+      "largest_terminator_offset": 54
+    },
+    {
+      "key": "OOT_L2A",
+      "offset": 157305,
+      "bytes_to_nul": 19,
+      "parts": [
+        7,
+        10
+      ],
+      "largest_char_offset": 45,
+      "largest_terminator_offset": 46
+    },
+    {
+      "key": "OOT_L3A",
+      "offset": 157325,
+      "bytes_to_nul": 21,
+      "parts": [
+        11,
+        8
+      ],
+      "largest_char_offset": 43,
+      "largest_terminator_offset": 44
+    },
+    {
+      "key": "OOT_L4A",
+      "offset": 157347,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "OOT_L5A",
+      "offset": 157361,
+      "bytes_to_nul": 25,
+      "parts": [
+        5,
+        18
+      ],
+      "largest_char_offset": 53,
+      "largest_terminator_offset": 54
+    },
+    {
+      "key": "SCRT1_A",
+      "offset": 157387,
+      "bytes_to_nul": 27,
+      "parts": [
+        17,
+        8
+      ],
+      "largest_char_offset": 43,
+      "largest_terminator_offset": 44
+    },
+    {
+      "key": "SCRT1_B",
+      "offset": 157415,
+      "bytes_to_nul": 33,
+      "parts": [
+        11,
+        20
+      ],
+      "largest_char_offset": 55,
+      "largest_terminator_offset": 56
+    },
+    {
+      "key": "SCRT1_C",
+      "offset": 157449,
+      "bytes_to_nul": 33,
+      "parts": [
+        12,
+        19
+      ],
+      "largest_char_offset": 54,
+      "largest_terminator_offset": 55
+    },
+    {
+      "key": "SCRT2_A",
+      "offset": 157483,
+      "bytes_to_nul": 29,
+      "parts": [
+        29
+      ],
+      "largest_char_offset": 28,
+      "largest_terminator_offset": 29
+    },
+    {
+      "key": "SCRT2_B",
+      "offset": 157513,
+      "bytes_to_nul": 32,
+      "parts": [
+        11,
+        19
+      ],
+      "largest_char_offset": 54,
+      "largest_terminator_offset": 55
+    },
+    {
+      "key": "SCRT2_C",
+      "offset": 157546,
+      "bytes_to_nul": 30,
+      "parts": [
+        9,
+        19
+      ],
+      "largest_char_offset": 54,
+      "largest_terminator_offset": 55
+    },
+    {
+      "key": "SCRT3_A",
+      "offset": 157577,
+      "bytes_to_nul": 30,
+      "parts": [
+        20,
+        8
+      ],
+      "largest_char_offset": 43,
+      "largest_terminator_offset": 44
+    },
+    {
+      "key": "SCRT3_B",
+      "offset": 157608,
+      "bytes_to_nul": 30,
+      "parts": [
+        11,
+        17
+      ],
+      "largest_char_offset": 52,
+      "largest_terminator_offset": 53
+    },
+    {
+      "key": "SCRT3_C",
+      "offset": 157639,
+      "bytes_to_nul": 31,
+      "parts": [
+        10,
+        19
+      ],
+      "largest_char_offset": 54,
+      "largest_terminator_offset": 55
+    },
+    {
+      "key": "SCRT4_A",
+      "offset": 157671,
+      "bytes_to_nul": 30,
+      "parts": [
+        30
+      ],
+      "largest_char_offset": 29,
+      "largest_terminator_offset": 30
+    },
+    {
+      "key": "SCRT4_B",
+      "offset": 157702,
+      "bytes_to_nul": 28,
+      "parts": [
+        11,
+        15
+      ],
+      "largest_char_offset": 50,
+      "largest_terminator_offset": 51
+    },
+    {
+      "key": "SCRT4_C",
+      "offset": 157731,
+      "bytes_to_nul": 30,
+      "parts": [
+        9,
+        19
+      ],
+      "largest_char_offset": 54,
+      "largest_terminator_offset": 55
+    },
+    {
+      "key": "SCRT5_A",
+      "offset": 157762,
+      "bytes_to_nul": 30,
+      "parts": [
+        20,
+        8
+      ],
+      "largest_char_offset": 43,
+      "largest_terminator_offset": 44
+    },
+    {
+      "key": "SCRT5_B",
+      "offset": 157793,
+      "bytes_to_nul": 28,
+      "parts": [
+        28
+      ],
+      "largest_char_offset": 27,
+      "largest_terminator_offset": 28
+    },
+    {
+      "key": "SCRT5_C",
+      "offset": 157822,
+      "bytes_to_nul": 32,
+      "parts": [
+        11,
+        19
+      ],
+      "largest_char_offset": 54,
+      "largest_terminator_offset": 55
+    },
+    {
+      "key": "FALL_T1",
+      "offset": 157855,
+      "bytes_to_nul": 16,
+      "parts": [
+        16
+      ],
+      "largest_char_offset": 15,
+      "largest_terminator_offset": 16
+    },
+    {
+      "key": "ST_SCR",
+      "offset": 157872,
+      "bytes_to_nul": 13,
+      "parts": [
+        13
+      ],
+      "largest_char_offset": 12,
+      "largest_terminator_offset": 13
+    },
+    {
+      "key": "ST_DAMP",
+      "offset": 157886,
+      "bytes_to_nul": 17,
+      "parts": [
+        17
+      ],
+      "largest_char_offset": 16,
+      "largest_terminator_offset": 17
+    },
+    {
+      "key": "ST_SHF",
+      "offset": 157904,
+      "bytes_to_nul": 11,
+      "parts": [
+        11
+      ],
+      "largest_char_offset": 10,
+      "largest_terminator_offset": 11
+    },
+    {
+      "key": "ST_ACC",
+      "offset": 157916,
+      "bytes_to_nul": 8,
+      "parts": [
+        8
+      ],
+      "largest_char_offset": 7,
+      "largest_terminator_offset": 8
+    },
+    {
+      "key": "ST_SNF",
+      "offset": 157925,
+      "bytes_to_nul": 19,
+      "parts": [
+        19
+      ],
+      "largest_char_offset": 18,
+      "largest_terminator_offset": 19
+    },
+    {
+      "key": "ST_KILL",
+      "offset": 157945,
+      "bytes_to_nul": 5,
+      "parts": [
+        5
+      ],
+      "largest_char_offset": 4,
+      "largest_terminator_offset": 5
+    },
+    {
+      "key": "ST_HEAD",
+      "offset": 157951,
+      "bytes_to_nul": 10,
+      "parts": [
+        10
+      ],
+      "largest_char_offset": 9,
+      "largest_terminator_offset": 10
+    },
+    {
+      "key": "DEBTOP",
+      "offset": 157962,
+      "bytes_to_nul": 12,
+      "parts": [
+        12
+      ],
+      "largest_char_offset": 11,
+      "largest_terminator_offset": 12
+    },
+    {
+      "key": "DEBBOT",
+      "offset": 157975,
+      "bytes_to_nul": 9,
+      "parts": [
+        9
+      ],
+      "largest_char_offset": 8,
+      "largest_terminator_offset": 9
+    },
+    {
+      "key": "BRIEF1",
+      "offset": 157985,
+      "bytes_to_nul": 116,
+      "parts": [
+        49,
+        21,
+        21,
+        19
+      ],
+      "largest_char_offset": 56,
+      "largest_terminator_offset": 57
+    },
+    {
+      "key": "BRIEF2",
+      "offset": 158102,
+      "bytes_to_nul": 118,
+      "parts": [
+        49,
+        25,
+        18,
+        20
+      ],
+      "largest_char_offset": 60,
+      "largest_terminator_offset": 61
+    },
+    {
+      "key": "BRIEF3",
+      "offset": 158221,
+      "bytes_to_nul": 96,
+      "parts": [
+        49,
+        21,
+        22
+      ],
+      "largest_char_offset": 56,
+      "largest_terminator_offset": 57
+    },
+    {
+      "key": "BRIEF4",
+      "offset": 158318,
+      "bytes_to_nul": 116,
+      "parts": [
+        49,
+        21,
+        19,
+        21
+      ],
+      "largest_char_offset": 56,
+      "largest_terminator_offset": 57
+    },
+    {
+      "key": "BRIEF5",
+      "offset": 158435,
+      "bytes_to_nul": 119,
+      "parts": [
+        49,
+        21,
+        21,
+        22
+      ],
+      "largest_char_offset": 56,
+      "largest_terminator_offset": 57
+    },
+    {
+      "key": "DEB1S",
+      "offset": 158555,
+      "bytes_to_nul": 58,
+      "parts": [
+        27,
+        15,
+        12
+      ],
+      "largest_char_offset": 50,
+      "largest_terminator_offset": 51
+    },
+    {
+      "key": "DEB1F",
+      "offset": 158614,
+      "bytes_to_nul": 79,
+      "parts": [
+        20,
+        15,
+        23,
+        15
+      ],
+      "largest_char_offset": 50,
+      "largest_terminator_offset": 51
+    },
+    {
+      "key": "DEB1FS",
+      "offset": 158694,
+      "bytes_to_nul": 117,
+      "parts": [
+        20,
+        15,
+        30,
+        23,
+        21
+      ],
+      "largest_char_offset": 50,
+      "largest_terminator_offset": 51
+    },
+    {
+      "key": "DEB1SS",
+      "offset": 158812,
+      "bytes_to_nul": 87,
+      "parts": [
+        27,
+        17,
+        17,
+        20
+      ],
+      "largest_char_offset": 52,
+      "largest_terminator_offset": 53
+    },
+    {
+      "key": "DEB1SF",
+      "offset": 158900,
+      "bytes_to_nul": 131,
+      "parts": [
+        27,
+        15,
+        29,
+        8,
+        31,
+        11
+      ],
+      "largest_char_offset": 50,
+      "largest_terminator_offset": 51
+    },
+    {
+      "key": "DEB2S",
+      "offset": 159032,
+      "bytes_to_nul": 37,
+      "parts": [
+        23,
+        12
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB2F",
+      "offset": 159070,
+      "bytes_to_nul": 92,
+      "parts": [
+        20,
+        12,
+        30,
+        24
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB2FS",
+      "offset": 159163,
+      "bytes_to_nul": 115,
+      "parts": [
+        20,
+        12,
+        31,
+        23,
+        21
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB2SS",
+      "offset": 159279,
+      "bytes_to_nul": 115,
+      "parts": [
+        23,
+        12,
+        29,
+        34,
+        9
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB2SF",
+      "offset": 159395,
+      "bytes_to_nul": 91,
+      "parts": [
+        23,
+        32,
+        32
+      ],
+      "largest_char_offset": 67,
+      "largest_terminator_offset": 68
+    },
+    {
+      "key": "DEB3S",
+      "offset": 159487,
+      "bytes_to_nul": 43,
+      "parts": [
+        28,
+        13
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "DEB3F",
+      "offset": 159531,
+      "bytes_to_nul": 118,
+      "parts": [
+        20,
+        13,
+        30,
+        28,
+        19
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "DEB3FS",
+      "offset": 159650,
+      "bytes_to_nul": 120,
+      "parts": [
+        20,
+        13,
+        30,
+        26,
+        23
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "DEB3SS",
+      "offset": 159771,
+      "bytes_to_nul": 61,
+      "parts": [
+        28,
+        13,
+        16
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "DEB3SF",
+      "offset": 159833,
+      "bytes_to_nul": 78,
+      "parts": [
+        28,
+        13,
+        33
+      ],
+      "largest_char_offset": 48,
+      "largest_terminator_offset": 49
+    },
+    {
+      "key": "DEB4S",
+      "offset": 159912,
+      "bytes_to_nul": 61,
+      "parts": [
+        26,
+        11,
+        20
+      ],
+      "largest_char_offset": 46,
+      "largest_terminator_offset": 47
+    },
+    {
+      "key": "DEB4F",
+      "offset": 159974,
+      "bytes_to_nul": 97,
+      "parts": [
+        20,
+        12,
+        30,
+        29
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB4FS",
+      "offset": 160072,
+      "bytes_to_nul": 114,
+      "parts": [
+        20,
+        12,
+        30,
+        23,
+        21
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB4SS",
+      "offset": 160187,
+      "bytes_to_nul": 57,
+      "parts": [
+        26,
+        12,
+        15
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    },
+    {
+      "key": "DEB4SF",
+      "offset": 160245,
+      "bytes_to_nul": 91,
+      "parts": [
+        26,
+        12,
+        27,
+        20
+      ],
+      "largest_char_offset": 47,
+      "largest_terminator_offset": 48
+    }
+  ]
+}

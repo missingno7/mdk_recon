@@ -1,0 +1,383 @@
+{
+  "extern_to_static_options": {
+    "tu": "src/main/options.c",
+    "size": 1128,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_movie"
+      ],
+      [
+        1112,
+        "_intro_time"
+      ],
+      [
+        1116,
+        "_can_skip"
+      ],
+      [
+        1120,
+        "_resume_available"
+      ],
+      [
+        1124,
+        "_requested_level"
+      ]
+    ],
+    "failure": "lost or changed STRICT extent options_init_ (_BSS conflicting bases at 00427886 (intro_playmate_ implies 0057ed40, expected 0057ed34), 004261ad _requested_level, 004261b3 _can_skip, 004261b9 _resume_available, 0042628a _resume_available)"
+  },
+  "extern_to_static_optjoy": {
+    "tu": "src/main/optjoy.c",
+    "size": 53,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_joy_sample"
+      ],
+      [
+        32,
+        "_saved_joyon"
+      ],
+      [
+        36,
+        "_joy_axes"
+      ],
+      [
+        40,
+        "_joy_button"
+      ],
+      [
+        44,
+        "_joy_row"
+      ],
+      [
+        48,
+        "_joy_buttons"
+      ],
+      [
+        52,
+        "_joy_limit"
+      ]
+    ],
+    "failure": "lost or changed STRICT extent test_joy_ (_BSS conflicting bases at 00428c7b (joy_menu_ implies 0057f1b8, expected 0057f1b0), 0042815f _joy_sample, 00428175 _joy_sample)"
+  },
+  "extern_to_static_optload": {
+    "tu": "src/main/optload.c",
+    "size": 76,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_preview_sizes"
+      ],
+      [
+        48,
+        "_save_state"
+      ],
+      [
+        52,
+        "_save_deaths"
+      ],
+      [
+        56,
+        "_save_level"
+      ],
+      [
+        60,
+        "_save_health"
+      ],
+      [
+        64,
+        "_repeat_at"
+      ],
+      [
+        68,
+        "_last_save"
+      ],
+      [
+        72,
+        "_save_mouse_active"
+      ]
+    ],
+    "failure": "lost or changed STRICT extent open_load_ (_BSS conflicting bases at 004296b5 (optload_action_ implies 0057f1e8, expected 0057f1f0), 00428e5b _preview_sizes, 00428e92 _preview_sizes, 00428ef4 _save_mouse_active, 00428efa _last_save)"
+  },
+  "extern_to_static_optmouse": {
+    "tu": "src/main/optmouse.c",
+    "size": 16,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_mouse_row"
+      ],
+      [
+        4,
+        "_mouse_axes"
+      ],
+      [
+        8,
+        "_mouse_buttons"
+      ],
+      [
+        12,
+        "_mouse_column"
+      ]
+    ],
+    "failure": "lost or changed STRICT extent mouse_item_ (_BSS conflicting bases at 0042a7ca (optmouse_action_ implies 0057f238, expected 0057f24c), 00429e7b _mouse_row)"
+  },
+  "extern_to_static_optperf": {
+    "tu": "src/main/optperf.c",
+    "size": 80,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_test_texture"
+      ],
+      [
+        56,
+        "_paused"
+      ],
+      [
+        60,
+        "_test_done"
+      ],
+      [
+        64,
+        "_test_pixels"
+      ],
+      [
+        68,
+        "_frame_total"
+      ],
+      [
+        72,
+        "_elapsed"
+      ],
+      [
+        76,
+        "_time_total"
+      ]
+    ],
+    "failure": "lost or changed STRICT extent optperf_init_ (_BSS conflicting bases at 0042b062 (optperf_action_ implies 0057f25c, expected 0057f270), 0042a90a _test_done, 0042a91d _test_pixels, 0042a966 _test_pixels, 0042a96e _test_texture, 0042a974 _test_texture, 0042a97a _test_texture)"
+  },
+  "sentinel_two_nodes": {
+    "tu": "src/main/col_lut.c",
+    "size": 80,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_free_list"
+      ]
+    ],
+    "d15_bss": {
+      "va": "004d4e08",
+      "size": 80,
+      "section": ".bss",
+      "sites": [
+        "00407f17",
+        "00407f67",
+        "00407f96",
+        "00408131",
+        "00408137",
+        "00408160",
+        "00408173"
+      ]
+    },
+    "failure": [
+      "inconsistent link order or fill src/main/col_lut.c -> src/share/cyl_coll.c (-40)"
+    ]
+  },
+  "sentinel_with_video": {
+    "tu": "src/main/col_lut.c",
+    "size": 40,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_free_list"
+      ]
+    ],
+    "d15_bss": {
+      "va": "004d4e08",
+      "size": 40,
+      "section": ".bss",
+      "sites": [
+        "00407f17",
+        "00407f67",
+        "00407f96",
+        "00408131",
+        "00408137",
+        "00408160",
+        "00408173"
+      ]
+    },
+    "failure": "invalid _BSS layout at 004d4e08+28"
+  },
+  "three_cursor_fields": {
+    "tu": "src/share/window.c",
+    "size": 20,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_cursor_buttons"
+      ],
+      [
+        4,
+        "_cursor_dx"
+      ],
+      [
+        8,
+        "_cursor_dy"
+      ],
+      [
+        12,
+        "_game_instance"
+      ],
+      [
+        16,
+        "_game_window"
+      ]
+    ],
+    "failure": "inconsistent data placement"
+  },
+  "wrong_cursor_order": {
+    "tu": "src/share/window.c",
+    "size": 24,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_game_instance"
+      ],
+      [
+        4,
+        "_cursor_wheel"
+      ],
+      [
+        8,
+        "_cursor_dx"
+      ],
+      [
+        12,
+        "_cursor_dy"
+      ],
+      [
+        16,
+        "_cursor_buttons"
+      ],
+      [
+        20,
+        "_game_window"
+      ]
+    ],
+    "failure": "inconsistent data placement"
+  },
+  "without_win_types": {
+    "tu": "src/main/optperf.c",
+    "size": 80,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_test_texture"
+      ],
+      [
+        56,
+        "_paused"
+      ],
+      [
+        60,
+        "_total_frames"
+      ],
+      [
+        64,
+        "_test_pixels"
+      ],
+      [
+        68,
+        "_elapsed"
+      ],
+      [
+        72,
+        "_time_total"
+      ],
+      [
+        76,
+        "_test_done"
+      ]
+    ],
+    "d15_bss": {
+      "va": "0057f260",
+      "size": 80,
+      "section": ".bss",
+      "sites": [
+        "0042a90a",
+        "0042a91d",
+        "0042a966",
+        "0042a96e",
+        "0042a974",
+        "0042a97a",
+        "0042a980",
+        "0042a986",
+        "0042a98b",
+        "0042a9a5",
+        "0042a9ab",
+        "0042a9b6",
+        "0042a9c0",
+        "0042a9cb",
+        "0042a9d1",
+        "0042a9d7",
+        "0042a9dd",
+        "0042a9f2",
+        "0042aa18",
+        "0042aa45",
+        "0042ae3a",
+        "0042ae47",
+        "0042ae58",
+        "0042ae5e",
+        "0042ae6d",
+        "0042ae76",
+        "0042ae9a",
+        "0042aea3",
+        "0042aeb2",
+        "0042aeb8",
+        "0042af09",
+        "0042af0f",
+        "0042af16",
+        "0042af22",
+        "0042af28",
+        "0042af2e",
+        "0042af34",
+        "0042af3a",
+        "0042af55",
+        "0042af63",
+        "0042af69",
+        "0042b062"
+      ]
+    },
+    "failure": [
+      "inconsistent link order or fill src/main/optmouse.c -> src/main/optperf.c (+12)"
+    ]
+  },
+  "message_order_only_queue_3": {
+    "length": 132,
+    "alignment": 16,
+    "optdispl_excess": 0,
+    "errors": [],
+    "capacity_for_mask_3": false
+  },
+  "message_order_only_queue_5": {
+    "length": 156,
+    "alignment": 16,
+    "optdispl_excess": -16,
+    "errors": [
+      "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+    ],
+    "capacity_for_mask_3": true
+  }
+}

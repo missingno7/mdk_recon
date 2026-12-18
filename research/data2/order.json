@@ -1,0 +1,828 @@
+{
+  "groups": {
+    "mem": [],
+    "memblock": [],
+    "message": [],
+    "optdispl": [],
+    "opthelp": [],
+    "options": [],
+    "optkey": [],
+    "optjoy": [],
+    "optload": [],
+    "optmenu": [],
+    "optmouse": [],
+    "optperf": [],
+    "optsave": [],
+    "col_lut": [],
+    "control": [],
+    "cyl_coll": [],
+    "wininput": [],
+    "winsound": [],
+    "wintime": [],
+    "winvideo": [],
+    "window": []
+  },
+  "walks": {
+    "held_no_definitions": {
+      "src/main/col_lut.c": {
+        "base": 5066256,
+        "size": 4,
+        "alignment": 16,
+        "errors": [
+          "inconsistent link order or fill src/main/col_lut.c -> src/share/cyl_coll.c (+28)"
+        ],
+        "previous": "src/main/chunks.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/cyl_coll.c": {
+        "base": 5066288,
+        "size": 136,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/col_lut.c -> src/share/cyl_coll.c (+28)"
+        ],
+        "previous": "src/main/col_lut.c",
+        "excess": 28,
+        "open_interval": false
+      },
+      "src/main/demo.c": {
+        "base": 5066432,
+        "size": 772,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/share/cyl_coll.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/drawbsp.c": {
+        "base": 5067600,
+        "size": 176,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/endlev.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/loadmto.c": {
+        "base": 5762092,
+        "size": 28,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/loadmats.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/mem.c": {
+        "base": 5762120,
+        "size": 68,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/optsave.c (+1568)"
+        ],
+        "previous": "src/main/loadmto.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsave.c": {
+        "base": 5763760,
+        "size": 28,
+        "alignment": 16,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/optsave.c (+1568)"
+        ],
+        "previous": "src/main/mem.c",
+        "excess": 1568,
+        "open_interval": false
+      },
+      "src/main/optsound.c": {
+        "base": 5763788,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optsave.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alien.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winkeys.c": {
+        "base": 5767072,
+        "size": 32,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alcmd.c",
+        "excess": 48,
+        "open_interval": true
+      },
+      "src/share/wininput.c": {
+        "base": 5767104,
+        "size": 64,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winkeys.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winsound.c": {
+        "base": 5767168,
+        "size": 6144,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/share/winsound.c -> src/share/window.c (+16)"
+        ],
+        "previous": "src/share/wininput.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/window.c": {
+        "base": 5773328,
+        "size": 8,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/share/winsound.c -> src/share/window.c (+16)"
+        ],
+        "previous": "src/share/winsound.c",
+        "excess": 16,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "base": 5774896,
+        "size": 8,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+        ],
+        "previous": "src/share/window.c",
+        "excess": 1560,
+        "open_interval": true
+      }
+    },
+    "real_partial": {
+      "src/main/col_lut.c": {
+        "base": 5066248,
+        "size": 40,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/chunks.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/cyl_coll.c": {
+        "base": 5066288,
+        "size": 136,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/col_lut.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/demo.c": {
+        "base": 5066432,
+        "size": 772,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/share/cyl_coll.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/drawbsp.c": {
+        "base": 5067600,
+        "size": 176,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/endlev.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/loadmto.c": {
+        "base": 5762092,
+        "size": 28,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/loadmats.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/mem.c": {
+        "base": 5762120,
+        "size": 68,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+        ],
+        "previous": "src/main/loadmto.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optdispl.c": {
+        "base": 5762336,
+        "size": 4,
+        "alignment": 16,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+        ],
+        "previous": "src/main/mem.c",
+        "excess": 144,
+        "open_interval": false
+      },
+      "src/main/opthelp.c": {
+        "base": 5762352,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optdispl.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/options.c": {
+        "base": 5762368,
+        "size": 1128,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/opthelp.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optkey.c": {
+        "base": 5763496,
+        "size": 8,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/options.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optjoy.c": {
+        "base": 5763504,
+        "size": 53,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optkey.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optload.c": {
+        "base": 5763568,
+        "size": 76,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optjoy.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmenu.c": {
+        "base": 5763648,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optload.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmouse.c": {
+        "base": 5763652,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optmenu.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optperf.c": {
+        "base": 5763680,
+        "size": 80,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optmouse.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsave.c": {
+        "base": 5763760,
+        "size": 28,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optperf.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsound.c": {
+        "base": 5763788,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optsave.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alien.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winkeys.c": {
+        "base": 5767072,
+        "size": 32,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alcmd.c",
+        "excess": 48,
+        "open_interval": true
+      },
+      "src/share/wininput.c": {
+        "base": 5767104,
+        "size": 64,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winkeys.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winsound.c": {
+        "base": 5767168,
+        "size": 6144,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/wininput.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/window.c": {
+        "base": 5773312,
+        "size": 24,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winsound.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "base": 5774896,
+        "size": 8,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+        ],
+        "previous": "src/share/window.c",
+        "excess": 1560,
+        "open_interval": true
+      }
+    },
+    "msg4": {
+      "src/main/col_lut.c": {
+        "base": 5066248,
+        "size": 40,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/chunks.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/cyl_coll.c": {
+        "base": 5066288,
+        "size": 136,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/col_lut.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/demo.c": {
+        "base": 5066432,
+        "size": 772,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/share/cyl_coll.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/drawbsp.c": {
+        "base": 5067600,
+        "size": 176,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/endlev.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/loadmto.c": {
+        "base": 5762092,
+        "size": 28,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/loadmats.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/mem.c": {
+        "base": 5762120,
+        "size": 68,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+        ],
+        "previous": "src/main/loadmto.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optdispl.c": {
+        "base": 5762336,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/message.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/opthelp.c": {
+        "base": 5762352,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optdispl.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/options.c": {
+        "base": 5762368,
+        "size": 1128,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/opthelp.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optkey.c": {
+        "base": 5763496,
+        "size": 8,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/options.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optjoy.c": {
+        "base": 5763504,
+        "size": 53,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optkey.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optload.c": {
+        "base": 5763568,
+        "size": 76,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optjoy.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmenu.c": {
+        "base": 5763648,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optload.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmouse.c": {
+        "base": 5763652,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optmenu.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optperf.c": {
+        "base": 5763680,
+        "size": 80,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optmouse.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsave.c": {
+        "base": 5763760,
+        "size": 28,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optperf.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsound.c": {
+        "base": 5763788,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optsave.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alien.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winkeys.c": {
+        "base": 5767072,
+        "size": 32,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alcmd.c",
+        "excess": 48,
+        "open_interval": true
+      },
+      "src/share/wininput.c": {
+        "base": 5767104,
+        "size": 64,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winkeys.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winsound.c": {
+        "base": 5767168,
+        "size": 6144,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/wininput.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/window.c": {
+        "base": 5773312,
+        "size": 24,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winsound.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "base": 5774896,
+        "size": 8,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+        ],
+        "previous": "src/share/window.c",
+        "excess": 1560,
+        "open_interval": true
+      },
+      "src/main/message.c": {
+        "base": 5762192,
+        "size": 144,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+        ],
+        "previous": "src/main/mem.c",
+        "excess": 4,
+        "open_interval": false
+      }
+    },
+    "msg16": {
+      "src/main/col_lut.c": {
+        "base": 5066248,
+        "size": 40,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/chunks.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/cyl_coll.c": {
+        "base": 5066288,
+        "size": 136,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/col_lut.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/demo.c": {
+        "base": 5066432,
+        "size": 772,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/share/cyl_coll.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/drawbsp.c": {
+        "base": 5067600,
+        "size": 176,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/endlev.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/loadmto.c": {
+        "base": 5762092,
+        "size": 28,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/loadmats.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/mem.c": {
+        "base": 5762120,
+        "size": 68,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/loadmto.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optdispl.c": {
+        "base": 5762336,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/message.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/opthelp.c": {
+        "base": 5762352,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optdispl.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/options.c": {
+        "base": 5762368,
+        "size": 1128,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/opthelp.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optkey.c": {
+        "base": 5763496,
+        "size": 8,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/options.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optjoy.c": {
+        "base": 5763504,
+        "size": 53,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optkey.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optload.c": {
+        "base": 5763568,
+        "size": 76,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optjoy.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmenu.c": {
+        "base": 5763648,
+        "size": 4,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optload.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmouse.c": {
+        "base": 5763652,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optmenu.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optperf.c": {
+        "base": 5763680,
+        "size": 80,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optmouse.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsave.c": {
+        "base": 5763760,
+        "size": 28,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/optperf.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsound.c": {
+        "base": 5763788,
+        "size": 16,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/optsave.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/tr_alcmd.c": {
+        "base": 5766192,
+        "size": 830,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alien.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winkeys.c": {
+        "base": 5767072,
+        "size": 32,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/main/tr_alcmd.c",
+        "excess": 48,
+        "open_interval": true
+      },
+      "src/share/wininput.c": {
+        "base": 5767104,
+        "size": 64,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winkeys.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/winsound.c": {
+        "base": 5767168,
+        "size": 6144,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/wininput.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/share/window.c": {
+        "base": 5773312,
+        "size": 24,
+        "alignment": 4,
+        "errors": [],
+        "previous": "src/share/winsound.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "base": 5774896,
+        "size": 8,
+        "alignment": 4,
+        "errors": [
+          "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+        ],
+        "previous": "src/share/window.c",
+        "excess": 1560,
+        "open_interval": true
+      },
+      "src/main/message.c": {
+        "base": 5762192,
+        "size": 144,
+        "alignment": 16,
+        "errors": [],
+        "previous": "src/main/mem.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    }
+  }
+}

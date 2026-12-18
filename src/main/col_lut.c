@@ -1,7 +1,6 @@
 /* Inferred path: main/col_lut.c. */
 #include <string.h>
 #include "mdkmem.h"
-#include "video.h"
 
 #define NODE_COUNT 1352
 
@@ -33,7 +32,8 @@ static struct { byte flip; } neighbours[] = {
     { RED | GREEN | BLUE }
 };
 #pragma pack()
-static ColourNode *free_nodes;
+/* The list head uses child[0], just like the other free nodes. */
+static ColourNode free_list;
 
 extern byte *memblock_game(int size);
 void COL_Reset(void);
@@ -45,7 +45,7 @@ void COL_Init(void)
 {
     if (nodes) {
         nodes = NULL;
-        free_nodes = NULL;
+        free_list.child[0] = NULL;
     }
     nodes = (ColourNode *)memblock_game(NODE_COUNT * sizeof(ColourNode));
     COL_Reset();
@@ -57,14 +57,14 @@ void COL_Reset(void)
     int i;
     for (i = 0; i < NODE_COUNT - 1; i++)
         nodes[i].child[0] = &nodes[i + 1];
-    free_nodes = nodes;
+    free_list.child[0] = nodes;
     nodes[i].child[0] = NULL;
 }
 
 void free_colour_tree(void)
 {
     nodes = NULL;
-    free_nodes = NULL;
+    free_list.child[0] = NULL;
 }
 
 void COL_GeneratePaletteTree(ColourTree *tree, Colour *palette)
@@ -117,16 +117,16 @@ ColourNode *free_colour_node(ColourNode *node)
     for (i = 0; i < 8; i++)
         if (node->child[i])
             node->child[i] = free_colour_node(node->child[i]);
-    node->child[0] = free_nodes;
-    free_nodes = node;
+    node->child[0] = free_list.child[0];
+    free_list.child[0] = node;
     return NULL;
 }
 
 ColourNode *COL_GetNode(void)
 {
-    ColourNode *node = free_nodes;
+    ColourNode *node = free_list.child[0];
     if (node) {
-        free_nodes = node->child[0];
+        free_list.child[0] = node->child[0];
         memset(node, 0, sizeof(ColourNode));
         node->index = -1;
         return node;

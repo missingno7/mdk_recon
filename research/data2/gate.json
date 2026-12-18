@@ -1,0 +1,3866 @@
+{
+  "frozen": {
+    "src/d3d/optd3d.c": "4c49ec40c1b11b387325068b7ea96b001c148d0861ad712e390cc3df84281634"
+  },
+  "inputs": {
+    "recovery.json": "412303f8e616882e3d59237a7a55f355eb266a9d1f6e89f14486e3ae19508616",
+    "config/symbols.json": "74f9405e9181a2cd3535920b6132d69289e3eabfa1a735b627a87f31ccd22fd2",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "47b90ca475b49f453c825ba27f8828016cfcc8a91b89b98fe5cb309f5b8215f6",
+    "tools/compare.py": "b88d8e34c07b6200aadbbc20bcb099fa4df237d6153fcc5482956454cad98802",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8"
+  },
+  "replaced": {
+    "src/main/col_lut.c": {
+      "_BSS": {
+        "va": "004d4e10",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "00407f17",
+          "00407f67",
+          "00407f96",
+          "00408131",
+          "00408137",
+          "00408160",
+          "00408173"
+        ]
+      }
+    },
+    "src/share/window.c": {
+      "_BSS": {
+        "va": "00581810",
+        "size": 8,
+        "section": ".bss",
+        "sites": [
+          "0046fff8",
+          "0047007e"
+        ]
+      }
+    }
+  },
+  "runs": {
+    "control_and_winsound": {
+      "count": 1252,
+      "before": 172,
+      "after": 174,
+      "lost": [],
+      "gained": [
+        "0046fc94",
+        "0046ffec"
+      ],
+      "placements": {
+        "src/main/col_lut.c": {
+          "size": 40,
+          "alignment": 4,
+          "errors": [
+            "missing offset-zero PUBDEF witness"
+          ],
+          "base": 5066248,
+          "previous": "src/main/chunks.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/share/cyl_coll.c": {
+          "size": 136,
+          "alignment": 4,
+          "errors": [],
+          "base": 5066288,
+          "previous": "src/main/col_lut.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/demo.c": {
+          "size": 772,
+          "alignment": 16,
+          "errors": [],
+          "base": 5066432,
+          "previous": "src/share/cyl_coll.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/drawbsp.c": {
+          "size": 176,
+          "alignment": 16,
+          "errors": [],
+          "base": 5067600,
+          "previous": "src/main/endlev.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/loadmto.c": {
+          "size": 28,
+          "alignment": 4,
+          "errors": [],
+          "base": 5762092,
+          "previous": "src/share/loadmats.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5762120,
+          "previous": "src/main/loadmto.c",
+          "excess": 0,
+          "open_interval": true
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763760,
+          "previous": "src/main/mem.c",
+          "excess": 1568,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsound.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763788,
+          "previous": "src/main/optsave.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/tr_alcmd.c": {
+          "size": 830,
+          "alignment": 4,
+          "errors": [],
+          "base": 5766192,
+          "previous": "src/main/tr_alien.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winkeys.c": {
+          "size": 32,
+          "alignment": 4,
+          "errors": [
+            "no direct STRICT field"
+          ],
+          "base": 5767072,
+          "previous": "src/main/tr_alcmd.c",
+          "excess": 48,
+          "open_interval": true
+        },
+        "src/share/wininput.c": {
+          "size": 64,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767104,
+          "previous": "src/share/winkeys.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winsound.c": {
+          "size": 6144,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767168,
+          "previous": "src/share/wininput.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "full-buffer clear and second reader"
+        },
+        "src/share/window.c": {
+          "size": 24,
+          "alignment": 4,
+          "errors": [],
+          "base": 5773312,
+          "previous": "src/share/winsound.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/d3d/d3d_execute.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+          ],
+          "base": 5774896,
+          "previous": "src/share/window.c",
+          "excess": 1560,
+          "open_interval": true
+        }
+      },
+      "consumers": {
+        "004093e0": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00409680",
+              "site": "004098a7",
+              "offset": 0
+            },
+            {
+              "reader": "00409680",
+              "site": "00409726",
+              "offset": 4
+            }
+          ]
+        },
+        "00409674": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_col_plane_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409680": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_node_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409c40": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "bsp_leaf_tri_test_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b4d0": {
+          "tu": "src/main/optsave.c",
+          "public": "draw_save_item_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b520": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_init_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b75c",
+              "site": "0042b776",
+              "offset": 0
+            },
+            {
+              "reader": "0042b75c",
+              "site": "0042b78c",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b68c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_finit_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b6f4": {
+          "tu": "src/main/optsave.c",
+          "public": "write_save_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b75c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_action_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0046e4b0": {
+          "tu": "src/share/wininput.c",
+          "public": "init_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e6a4",
+              "site": "0046e782",
+              "offset": 0
+            },
+            {
+              "reader": "0046e6a4",
+              "site": "0046e774",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e6a4": {
+          "tu": "src/share/wininput.c",
+          "public": "sample_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e8c8": {
+          "tu": "src/share/wininput.c",
+          "public": "joystick_caps_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ea04": {
+          "tu": "src/share/wininput.c",
+          "public": "init_direct_input_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ec98": {
+          "tu": "src/share/winsound.c",
+          "public": "alloc_sound_buffer_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ed58",
+              "site": "0046ed63",
+              "offset": 0
+            }
+          ]
+        },
+        "0046ed58": {
+          "tu": "src/share/winsound.c",
+          "public": "dump_sound_buffers_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046edb8": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_sound_duplicates_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046ee28": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_finished_sounds_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046fc94": {
+          "tu": "src/share/window.c",
+          "public": "_window_proc@16",
+          "source_sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+          "base": "00581800",
+          "size": 24,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e908",
+              "site": "0046e9d0",
+              "offset": 0
+            },
+            {
+              "reader": "0046e908",
+              "site": "0046e9da",
+              "offset": 4
+            }
+          ]
+        },
+        "0046ffec": {
+          "tu": "src/share/window.c",
+          "public": "init_instance_",
+          "source_sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+          "base": "00581800",
+          "size": 24,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e908",
+              "site": "0046e9d0",
+              "offset": 0
+            },
+            {
+              "reader": "0046e908",
+              "site": "0046e9da",
+              "offset": 4
+            }
+          ]
+        }
+      },
+      "held": {
+        "004082f0": "STRICT",
+        "0046ec70": "STRICT"
+      }
+    },
+    "all_with_message_still_extern": {
+      "count": 1253,
+      "before": 172,
+      "after": 205,
+      "lost": [],
+      "gained": [
+        "0042618c",
+        "004262a8",
+        "00426310",
+        "00426504",
+        "004265c0",
+        "00426edc",
+        "00427210",
+        "00427644",
+        "004278d0",
+        "00427a60",
+        "00427a98",
+        "00427bbc",
+        "00428130",
+        "004281d8",
+        "00428238",
+        "004282f4",
+        "00428454",
+        "004284e0",
+        "00428638",
+        "00428cfc",
+        "0042908c",
+        "00429100",
+        "00429e58",
+        "00429eb8",
+        "00429f74",
+        "0042a0d4",
+        "0042a258",
+        "0042a8e0",
+        "0042a9ec",
+        "0042aa30",
+        "0042ae18",
+        "0046fc94",
+        "0046ffec"
+      ],
+      "placements": {
+        "src/main/col_lut.c": {
+          "size": 40,
+          "alignment": 4,
+          "errors": [
+            "missing offset-zero PUBDEF witness"
+          ],
+          "base": 5066248,
+          "previous": "src/main/chunks.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/share/cyl_coll.c": {
+          "size": 136,
+          "alignment": 4,
+          "errors": [],
+          "base": 5066288,
+          "previous": "src/main/col_lut.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/demo.c": {
+          "size": 772,
+          "alignment": 16,
+          "errors": [],
+          "base": 5066432,
+          "previous": "src/share/cyl_coll.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/drawbsp.c": {
+          "size": 176,
+          "alignment": 16,
+          "errors": [],
+          "base": 5067600,
+          "previous": "src/main/endlev.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/loadmto.c": {
+          "size": 28,
+          "alignment": 4,
+          "errors": [],
+          "base": 5762092,
+          "previous": "src/share/loadmats.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+          ],
+          "base": 5762120,
+          "previous": "src/main/loadmto.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+          ],
+          "base": 5762336,
+          "previous": "src/main/mem.c",
+          "excess": 144,
+          "open_interval": false
+        },
+        "src/main/opthelp.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5762352,
+          "previous": "src/main/optdispl.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/options.c": {
+          "size": 1128,
+          "alignment": 16,
+          "errors": [],
+          "base": 5762368,
+          "previous": "src/main/opthelp.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optkey.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763496,
+          "previous": "src/main/options.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optjoy.c": {
+          "size": 53,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763504,
+          "previous": "src/main/optkey.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optload.c": {
+          "size": 76,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763568,
+          "previous": "src/main/optjoy.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optmenu.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5763648,
+          "previous": "src/main/optload.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmouse.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763652,
+          "previous": "src/main/optmenu.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optperf.c": {
+          "size": 80,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763680,
+          "previous": "src/main/optmouse.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763760,
+          "previous": "src/main/optperf.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsound.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763788,
+          "previous": "src/main/optsave.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/tr_alcmd.c": {
+          "size": 830,
+          "alignment": 4,
+          "errors": [],
+          "base": 5766192,
+          "previous": "src/main/tr_alien.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winkeys.c": {
+          "size": 32,
+          "alignment": 4,
+          "errors": [
+            "no direct STRICT field"
+          ],
+          "base": 5767072,
+          "previous": "src/main/tr_alcmd.c",
+          "excess": 48,
+          "open_interval": true
+        },
+        "src/share/wininput.c": {
+          "size": 64,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767104,
+          "previous": "src/share/winkeys.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winsound.c": {
+          "size": 6144,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767168,
+          "previous": "src/share/wininput.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "full-buffer clear and second reader"
+        },
+        "src/share/window.c": {
+          "size": 24,
+          "alignment": 4,
+          "errors": [],
+          "base": 5773312,
+          "previous": "src/share/winsound.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/d3d/d3d_execute.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+          ],
+          "base": 5774896,
+          "previous": "src/share/window.c",
+          "excess": 1560,
+          "open_interval": true
+        }
+      },
+      "consumers": {
+        "004093e0": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00409680",
+              "site": "004098a7",
+              "offset": 0
+            },
+            {
+              "reader": "00409680",
+              "site": "00409726",
+              "offset": 4
+            }
+          ]
+        },
+        "00409674": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_col_plane_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409680": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_node_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409c40": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "bsp_leaf_tri_test_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "0042618c": {
+          "tu": "src/main/options.c",
+          "public": "options_init_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "004265c0",
+              "site": "00426937",
+              "offset": 1112
+            }
+          ]
+        },
+        "004262a8": {
+          "tu": "src/main/options.c",
+          "public": "options_openflic_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00426310",
+              "site": "00426346",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00426310": {
+          "tu": "src/main/options.c",
+          "public": "options_openflic_nodisplay_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00426504": {
+          "tu": "src/main/options.c",
+          "public": "options_finit_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "004265c0": {
+          "tu": "src/main/options.c",
+          "public": "options_action_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00426edc": {
+          "tu": "src/main/options.c",
+          "public": "options_runintro1_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00427210": {
+          "tu": "src/main/options.c",
+          "public": "options_runintro2_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00427644": {
+          "tu": "src/main/options.c",
+          "public": "intro_playmate_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "004278d0": {
+          "tu": "src/main/options.c",
+          "public": "options_setquickkey_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00427a60": {
+          "tu": "src/main/optkey.c",
+          "public": "open_keyboard_",
+          "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+          "base": "0057f1a8",
+          "size": 8,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00427a98",
+              "site": "00427acf",
+              "offset": 0
+            },
+            {
+              "reader": "00427a98",
+              "site": "00427adc",
+              "offset": 4
+            }
+          ]
+        },
+        "00427a98": {
+          "tu": "src/main/optkey.c",
+          "public": "map_item_",
+          "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+          "base": "0057f1a8",
+          "size": 8,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00427a60",
+              "site": "00427a76",
+              "offset": 0
+            },
+            {
+              "reader": "00427a60",
+              "site": "00427a7c",
+              "offset": 4
+            }
+          ]
+        },
+        "00427bbc": {
+          "tu": "src/main/optkey.c",
+          "public": "optkey_action_",
+          "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+          "base": "0057f1a8",
+          "size": 8,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00427a60",
+              "site": "00427a76",
+              "offset": 0
+            },
+            {
+              "reader": "00427a60",
+              "site": "00427a7c",
+              "offset": 4
+            }
+          ]
+        },
+        "00428130": {
+          "tu": "src/main/optjoy.c",
+          "public": "test_joy_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "004281d8": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_label_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428238": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_axis_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "004282f4": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_button_row_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428454": {
+          "tu": "src/main/optjoy.c",
+          "public": "open_joystick_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428638",
+              "site": "0042864e",
+              "offset": 0
+            },
+            {
+              "reader": "00428638",
+              "site": "00428719",
+              "offset": 32
+            }
+          ]
+        },
+        "004284e0": {
+          "tu": "src/main/optjoy.c",
+          "public": "close_joystick_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428638": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_menu_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428cfc": {
+          "tu": "src/main/optload.c",
+          "public": "open_load_",
+          "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+          "base": "0057f1f0",
+          "size": 76,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00429100",
+              "site": "004296c4",
+              "offset": 0
+            },
+            {
+              "reader": "00429100",
+              "site": "00429545",
+              "offset": 48
+            }
+          ]
+        },
+        "0042908c": {
+          "tu": "src/main/optload.c",
+          "public": "key_repeat_",
+          "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+          "base": "0057f1f0",
+          "size": 76,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428cfc",
+              "site": "00428e5b",
+              "offset": 0
+            },
+            {
+              "reader": "00429100",
+              "site": "00429545",
+              "offset": 48
+            }
+          ]
+        },
+        "00429100": {
+          "tu": "src/main/optload.c",
+          "public": "optload_action_",
+          "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+          "base": "0057f1f0",
+          "size": 76,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428cfc",
+              "site": "00428e5b",
+              "offset": 0
+            },
+            {
+              "reader": "00428cfc",
+              "site": "00428ef4",
+              "offset": 64
+            }
+          ]
+        },
+        "00429e58": {
+          "tu": "src/main/optmouse.c",
+          "public": "mouse_item_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "00429eb8": {
+          "tu": "src/main/optmouse.c",
+          "public": "mouse_a_item_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "00429f74": {
+          "tu": "src/main/optmouse.c",
+          "public": "mouse_menu_row_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "0042a0d4": {
+          "tu": "src/main/optmouse.c",
+          "public": "open_mouse_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a258",
+              "site": "0042a3bf",
+              "offset": 0
+            },
+            {
+              "reader": "0042a258",
+              "site": "0042a2ab",
+              "offset": 4
+            }
+          ]
+        },
+        "0042a258": {
+          "tu": "src/main/optmouse.c",
+          "public": "optmouse_action_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "0042a8e0": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_init_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a9ec",
+              "site": "0042a9f2",
+              "offset": 0
+            },
+            {
+              "reader": "0042ae18",
+              "site": "0042ae3a",
+              "offset": 56
+            }
+          ]
+        },
+        "0042a9ec": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_finit_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a8e0",
+              "site": "0042a96e",
+              "offset": 0
+            },
+            {
+              "reader": "0042a8e0",
+              "site": "0042a9dd",
+              "offset": 56
+            }
+          ]
+        },
+        "0042aa30": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_draw_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a8e0",
+              "site": "0042a96e",
+              "offset": 0
+            },
+            {
+              "reader": "0042a8e0",
+              "site": "0042a9dd",
+              "offset": 56
+            }
+          ]
+        },
+        "0042ae18": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_action_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a8e0",
+              "site": "0042a96e",
+              "offset": 0
+            },
+            {
+              "reader": "0042a8e0",
+              "site": "0042a9dd",
+              "offset": 56
+            }
+          ]
+        },
+        "0042b4d0": {
+          "tu": "src/main/optsave.c",
+          "public": "draw_save_item_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b520": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_init_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b75c",
+              "site": "0042b776",
+              "offset": 0
+            },
+            {
+              "reader": "0042b75c",
+              "site": "0042b78c",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b68c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_finit_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b6f4": {
+          "tu": "src/main/optsave.c",
+          "public": "write_save_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b75c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_action_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0046e4b0": {
+          "tu": "src/share/wininput.c",
+          "public": "init_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e6a4",
+              "site": "0046e782",
+              "offset": 0
+            },
+            {
+              "reader": "0046e6a4",
+              "site": "0046e774",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e6a4": {
+          "tu": "src/share/wininput.c",
+          "public": "sample_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e8c8": {
+          "tu": "src/share/wininput.c",
+          "public": "joystick_caps_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ea04": {
+          "tu": "src/share/wininput.c",
+          "public": "init_direct_input_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ec98": {
+          "tu": "src/share/winsound.c",
+          "public": "alloc_sound_buffer_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ed58",
+              "site": "0046ed63",
+              "offset": 0
+            }
+          ]
+        },
+        "0046ed58": {
+          "tu": "src/share/winsound.c",
+          "public": "dump_sound_buffers_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046edb8": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_sound_duplicates_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046ee28": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_finished_sounds_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046fc94": {
+          "tu": "src/share/window.c",
+          "public": "_window_proc@16",
+          "source_sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+          "base": "00581800",
+          "size": 24,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e908",
+              "site": "0046e9d0",
+              "offset": 0
+            },
+            {
+              "reader": "0046e908",
+              "site": "0046e9da",
+              "offset": 4
+            }
+          ]
+        },
+        "0046ffec": {
+          "tu": "src/share/window.c",
+          "public": "init_instance_",
+          "source_sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+          "base": "00581800",
+          "size": 24,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e908",
+              "site": "0046e9d0",
+              "offset": 0
+            },
+            {
+              "reader": "0046e908",
+              "site": "0046e9da",
+              "offset": 4
+            }
+          ]
+        }
+      },
+      "held": {
+        "00424540": "STRICT",
+        "004082f0": "STRICT",
+        "0046ec70": "STRICT"
+      }
+    }
+  },
+  "results": {
+    "src/main/col_lut.c": {
+      "sha256": "a93ff63d6a708f4e66b93712458435d782fa77429f517e0cccae74a906e0460f",
+      "bss": {
+        "va": "004d4e08",
+        "size": 40,
+        "section": ".bss",
+        "sites": [
+          "00407f17",
+          "00407f67",
+          "00407f96",
+          "00408131",
+          "00408137",
+          "00408160",
+          "00408173"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "COL_Init_",
+          "va": "00407f00",
+          "bytes": 56,
+          "status": "STRICT"
+        },
+        {
+          "public": "COL_Reset_",
+          "va": "00407f38",
+          "bytes": 80,
+          "status": "STRICT"
+        },
+        {
+          "public": "free_colour_tree_",
+          "va": "00407f88",
+          "bytes": 24,
+          "status": "STRICT"
+        },
+        {
+          "public": "COL_GeneratePaletteTree_",
+          "va": "00407fa0",
+          "bytes": 124,
+          "status": "STRICT"
+        },
+        {
+          "public": "insert_colour_",
+          "va": "0040801c",
+          "bytes": 248,
+          "status": "STRICT"
+        },
+        {
+          "public": "free_colour_node_",
+          "va": "00408114",
+          "bytes": 68,
+          "status": "STRICT"
+        },
+        {
+          "public": "COL_GetNode_",
+          "va": "00408158",
+          "bytes": 76,
+          "status": "STRICT"
+        },
+        {
+          "public": "COL_GenerateTransparencyLUT_",
+          "va": "004081a4",
+          "bytes": 160,
+          "status": "STRICT"
+        },
+        {
+          "public": "COL_FindColour_",
+          "va": "00408244",
+          "bytes": 158,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/control.c": {
+      "sha256": "f47e6da9dbed3be9a85b5d886737ee7293242d9e1bb44beccf62a212364112a3",
+      "bss": null,
+      "accepted": [
+        {
+          "public": "parse_ctl_init_",
+          "va": "004082f0",
+          "bytes": 28,
+          "status": "STRICT"
+        },
+        {
+          "public": "do_ctl_init_",
+          "va": "0040830c",
+          "bytes": 8,
+          "status": "STRICT"
+        },
+        {
+          "public": "frame_hook_",
+          "va": "00408314",
+          "bytes": 8,
+          "status": "STRICT"
+        },
+        {
+          "public": "input_read_axes_",
+          "va": "00408334",
+          "bytes": 3784,
+          "status": "STRICT"
+        },
+        {
+          "public": "control_endlev_",
+          "va": "004091fc",
+          "bytes": 116,
+          "status": "STRICT"
+        },
+        {
+          "public": "control_freefall_",
+          "va": "00409270",
+          "bytes": 220,
+          "status": "STRICT"
+        },
+        {
+          "public": "control_stream_",
+          "va": "0040934c",
+          "bytes": 135,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/share/winsound.c": {
+      "sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+      "bss": {
+        "va": "00580000",
+        "size": 6144,
+        "section": ".bss",
+        "sites": [
+          "0046ec9e",
+          "0046ecb5",
+          "0046ecbe",
+          "0046ecc4",
+          "0046ed63",
+          "0046edbf",
+          "0046ee2f",
+          "0046ef31"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "dsb_volume_",
+          "va": "0046ec70",
+          "bytes": 40,
+          "status": "STRICT"
+        },
+        {
+          "public": "alloc_sound_buffer_",
+          "va": "0046ec98",
+          "bytes": 64,
+          "status": "STRICT"
+        },
+        {
+          "public": "release_sound_buffer_",
+          "va": "0046ecd8",
+          "bytes": 44,
+          "status": "STRICT"
+        },
+        {
+          "public": "free_sound_buffer_",
+          "va": "0046ed04",
+          "bytes": 24,
+          "status": "STRICT"
+        },
+        {
+          "public": "sound_buffer_status_",
+          "va": "0046ed1c",
+          "bytes": 60,
+          "status": "STRICT"
+        },
+        {
+          "public": "dump_sound_buffers_",
+          "va": "0046ed58",
+          "bytes": 96,
+          "status": "STRICT"
+        },
+        {
+          "public": "collect_sound_duplicates_",
+          "va": "0046edb8",
+          "bytes": 112,
+          "status": "STRICT"
+        },
+        {
+          "public": "collect_finished_sounds_",
+          "va": "0046ee28",
+          "bytes": 136,
+          "status": "STRICT"
+        },
+        {
+          "public": "SoundInit_",
+          "va": "0046eeb0",
+          "bytes": 200,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndInit_",
+          "va": "0046ef78",
+          "bytes": 16,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndInitAlternate_",
+          "va": "0046ef88",
+          "bytes": 20,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndExit_",
+          "va": "0046ef9c",
+          "bytes": 48,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndVolume_",
+          "va": "0046efcc",
+          "bytes": 76,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndFrequency_",
+          "va": "0046f018",
+          "bytes": 44,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndPan_",
+          "va": "0046f044",
+          "bytes": 52,
+          "status": "STRICT"
+        },
+        {
+          "public": "create_sample_buffer_",
+          "va": "0046f078",
+          "bytes": 292,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndPlay_",
+          "va": "0046f19c",
+          "bytes": 316,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndStop_",
+          "va": "0046f2d8",
+          "bytes": 52,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndPoll_",
+          "va": "0046f30c",
+          "bytes": 20,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndPause_",
+          "va": "0046f320",
+          "bytes": 72,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndResume_",
+          "va": "0046f368",
+          "bytes": 72,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndLoad_",
+          "va": "0046f3b0",
+          "bytes": 88,
+          "status": "STRICT"
+        },
+        {
+          "public": "SndFree_",
+          "va": "0046f408",
+          "bytes": 43,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/share/window.c": {
+      "sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+      "bss": {
+        "va": "00581800",
+        "size": 24,
+        "section": ".bss",
+        "sites": [
+          "0046fda2",
+          "0046fdc5",
+          "0046fdd7",
+          "0046fddd",
+          "0046fdea",
+          "0046fe1e",
+          "0046fe30",
+          "0046fe40",
+          "0046fe57",
+          "0046fe64",
+          "0046fff8",
+          "0047007e"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "hide_window_cursor_",
+          "va": "0046fc10",
+          "bytes": 68,
+          "status": "STRICT"
+        },
+        {
+          "public": "quit_window_",
+          "va": "0046fc54",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "center_window_cursor_",
+          "va": "0046fc74",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "_window_proc@16",
+          "va": "0046fc94",
+          "bytes": 776,
+          "status": "STRICT"
+        },
+        {
+          "public": "pumpEvents_",
+          "va": "0046ff9c",
+          "bytes": 80,
+          "status": "STRICT"
+        },
+        {
+          "public": "init_instance_",
+          "va": "0046ffec",
+          "bytes": 160,
+          "status": "STRICT"
+        },
+        {
+          "public": "init_application_",
+          "va": "0047008c",
+          "bytes": 116,
+          "status": "STRICT"
+        },
+        {
+          "public": "_init_window@16",
+          "va": "00470100",
+          "bytes": 172,
+          "status": "STRICT"
+        },
+        {
+          "public": "close_window_",
+          "va": "004701ac",
+          "bytes": 31,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/mem.c": {
+      "sha256": "70c1ef5539ddf8fb546458adc20fd9a92c0f0e7a4121be07b89dc3b908ae4952",
+      "bss": {
+        "va": "0057ec48",
+        "size": 68,
+        "section": ".bss",
+        "sites": [
+          "00424757",
+          "004247d4",
+          "004247df",
+          "004247e5",
+          "004247eb",
+          "004247f1",
+          "004247f7",
+          "004247fd",
+          "00424803",
+          "00424809",
+          "00424815",
+          "0042481b",
+          "00424821",
+          "0042485c",
+          "004248fa",
+          "00424955",
+          "00424975",
+          "00424995",
+          "004249b5",
+          "004249d5",
+          "004249f4",
+          "00424a14",
+          "00424b24",
+          "00424b2a",
+          "00424b30",
+          "00424b37",
+          "00424b3d",
+          "00424b47",
+          "00424b50",
+          "00424b56",
+          "00424b5c",
+          "00424b66",
+          "00424b6c",
+          "00424b76",
+          "00424b7f",
+          "00424b86",
+          "00424bcf",
+          "00424bda",
+          "00424bec",
+          "00424c9c",
+          "00424ca2",
+          "00424ca8",
+          "00424caf",
+          "00424cb5",
+          "00424cbf",
+          "00424cc8",
+          "00424cce",
+          "00424cd4",
+          "00424cde",
+          "00424ce4",
+          "00424cee",
+          "00424cf7",
+          "00424cfe",
+          "00424d47",
+          "00424d52",
+          "00424d64",
+          "00424e38",
+          "00424e3e",
+          "00424e50",
+          "00424e5e",
+          "00424f90",
+          "00424fd8"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "MemError_",
+          "va": "00424540",
+          "bytes": 16,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemBreak_",
+          "va": "00424550",
+          "bytes": 8,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemCheckBounds_",
+          "va": "00424558",
+          "bytes": 332,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemVfy_",
+          "va": "004246a4",
+          "bytes": 164,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemCheckAll_",
+          "va": "00424748",
+          "bytes": 56,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemCheckAlloc_",
+          "va": "00424780",
+          "bytes": 56,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemInit_",
+          "va": "004247b8",
+          "bytes": 140,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemTerm_",
+          "va": "00424844",
+          "bytes": 160,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemStats_",
+          "va": "004248e4",
+          "bytes": 368,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemBaseName_",
+          "va": "00424a54",
+          "bytes": 156,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemAlloc_",
+          "va": "00424af0",
+          "bytes": 376,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemAllocLevel_",
+          "va": "00424c68",
+          "bytes": 376,
+          "status": "STRICT"
+        },
+        {
+          "public": "mem_free_",
+          "va": "00424de0",
+          "bytes": 156,
+          "status": "STRICT"
+        },
+        {
+          "public": "LevelFree_",
+          "va": "00424e7c",
+          "bytes": 20,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemAllocMsg_",
+          "va": "00424e90",
+          "bytes": 108,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemAllocLevelMsg_",
+          "va": "00424efc",
+          "bytes": 108,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemCompare_",
+          "va": "00424f68",
+          "bytes": 16,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemDump_",
+          "va": "00424f78",
+          "bytes": 308,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optdispl.c": {
+      "sha256": "274b5971817abe36224b6e54447e8a8ad196fa03ab40b7264e659f04885e453b",
+      "bss": {
+        "va": "0057ed20",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "00425964",
+          "00425b1e",
+          "00425b25",
+          "00425b3c",
+          "00425b43",
+          "00425b4f",
+          "00425bab",
+          "00425bc7",
+          "00425c10",
+          "00425c5b",
+          "00425cc6",
+          "00425cf9",
+          "00425d21",
+          "00425d65"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "optdispl_drawbar_",
+          "va": "004258a0",
+          "bytes": 160,
+          "status": "STRICT"
+        },
+        {
+          "public": "optdispl_init_",
+          "va": "00425940",
+          "bytes": 292,
+          "status": "STRICT"
+        },
+        {
+          "public": "optdispl_finit_",
+          "va": "00425a64",
+          "bytes": 80,
+          "status": "STRICT"
+        },
+        {
+          "public": "cycle_brightness_",
+          "va": "00425ab4",
+          "bytes": 84,
+          "status": "STRICT"
+        },
+        {
+          "public": "optdispl_action_",
+          "va": "00425b08",
+          "bytes": 862,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/opthelp.c": {
+      "sha256": "ba995061c66d1dda5115926b7c7a8002b2fcfe64fc8e25d7571d8251126fdea8",
+      "bss": {
+        "va": "0057ed30",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "00425e9c",
+          "00425eb0"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "opthelp_init_",
+          "va": "00425e70",
+          "bytes": 60,
+          "status": "STRICT"
+        },
+        {
+          "public": "opthelp_finit_",
+          "va": "00425eac",
+          "bytes": 56,
+          "status": "STRICT"
+        },
+        {
+          "public": "help_item_",
+          "va": "00425ee4",
+          "bytes": 124,
+          "status": "STRICT"
+        },
+        {
+          "public": "opthelp_action_",
+          "va": "00425f60",
+          "bytes": 229,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/options.c": {
+      "sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "bss": {
+        "va": "0057ed40",
+        "size": 1128,
+        "section": ".bss",
+        "sites": [
+          "004261ad",
+          "004261b3",
+          "004261b9",
+          "0042628a",
+          "004262b4",
+          "004262ff",
+          "00426304",
+          "00426346",
+          "0042636b",
+          "00426377",
+          "00426382",
+          "004263be",
+          "004263d2",
+          "0042645f",
+          "00426471",
+          "00426485",
+          "004264f0",
+          "004264f6",
+          "00426551",
+          "00426657",
+          "004266a2",
+          "00426707",
+          "0042677b",
+          "00426937",
+          "00426945",
+          "00426a0b",
+          "00426b04",
+          "00426bc6",
+          "00426c05",
+          "00426cac",
+          "00426f3c",
+          "00426f55",
+          "00426feb",
+          "00426ff1",
+          "00427005",
+          "00427025",
+          "0042706b",
+          "00427071",
+          "0042708b",
+          "004270ad",
+          "004270b3",
+          "004270c8",
+          "004270ee",
+          "0042712e",
+          "00427134",
+          "0042714a",
+          "00427166",
+          "004271b8",
+          "004271d7",
+          "00427270",
+          "00427289",
+          "00427399",
+          "004273b0",
+          "004273b6",
+          "004273cb",
+          "004273f0",
+          "00427430",
+          "00427436",
+          "00427450",
+          "00427472",
+          "00427478",
+          "0042748d",
+          "004274b3",
+          "004274f9",
+          "004274ff",
+          "00427514",
+          "0042753b",
+          "0042757b",
+          "00427581",
+          "00427597",
+          "004275ae",
+          "00427601",
+          "00427620",
+          "004276c3",
+          "004276e1",
+          "004276f3",
+          "0042771b",
+          "00427758",
+          "00427797",
+          "004277cd",
+          "00427802",
+          "0042781f",
+          "00427865",
+          "00427886",
+          "004278d6",
+          "00427930"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "options_start_sound_",
+          "va": "00426050",
+          "bytes": 84,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_stop_sound_",
+          "va": "004260a4",
+          "bytes": 64,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_setup_display_",
+          "va": "004260e4",
+          "bytes": 104,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_init_binfile_",
+          "va": "0042614c",
+          "bytes": 64,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_init_",
+          "va": "0042618c",
+          "bytes": 284,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_openflic_",
+          "va": "004262a8",
+          "bytes": 104,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_openflic_nodisplay_",
+          "va": "00426310",
+          "bytes": 500,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_finit_",
+          "va": "00426504",
+          "bytes": 112,
+          "status": "STRICT"
+        },
+        {
+          "public": "start_level_",
+          "va": "00426574",
+          "bytes": 76,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_action_",
+          "va": "004265c0",
+          "bytes": 2116,
+          "status": "STRICT"
+        },
+        {
+          "public": "unrle_pic_",
+          "va": "00426e04",
+          "bytes": 192,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_runintro1_",
+          "va": "00426edc",
+          "bytes": 784,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_runintro2_",
+          "va": "00427210",
+          "bytes": 1060,
+          "status": "STRICT"
+        },
+        {
+          "public": "intro_playmate_",
+          "va": "00427644",
+          "bytes": 596,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_runintro_",
+          "va": "00427898",
+          "bytes": 56,
+          "status": "STRICT"
+        },
+        {
+          "public": "options_setquickkey_",
+          "va": "004278d0",
+          "bytes": 108,
+          "status": "STRICT"
+        },
+        {
+          "public": "free_gif_pict_",
+          "va": "0042793c",
+          "bytes": 100,
+          "status": "STRICT"
+        },
+        {
+          "public": "next_slide_",
+          "va": "004279a0",
+          "bytes": 182,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optkey.c": {
+      "sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+      "bss": {
+        "va": "0057f1a8",
+        "size": 8,
+        "section": ".bss",
+        "sites": [
+          "00427a76",
+          "00427a7c",
+          "00427acf",
+          "00427adc",
+          "00427b4f",
+          "00427b68",
+          "00427bc6",
+          "00427be2",
+          "00427d88",
+          "00427db2",
+          "00427dcd",
+          "00427e21",
+          "00427e45",
+          "00427f57",
+          "00427f5e",
+          "00427f79",
+          "00427f80",
+          "00427f8d",
+          "00428020",
+          "00428070",
+          "00428097",
+          "004280c9",
+          "004280e0",
+          "004280fe"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "open_keyboard_",
+          "va": "00427a60",
+          "bytes": 40,
+          "status": "STRICT"
+        },
+        {
+          "public": "close_keyboard_",
+          "va": "00427a88",
+          "bytes": 16,
+          "status": "STRICT"
+        },
+        {
+          "public": "map_item_",
+          "va": "00427a98",
+          "bytes": 292,
+          "status": "STRICT"
+        },
+        {
+          "public": "optkey_action_",
+          "va": "00427bbc",
+          "bytes": 1394,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optjoy.c": {
+      "sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "bss": {
+        "va": "0057f1b0",
+        "size": 53,
+        "section": ".bss",
+        "sites": [
+          "0042815f",
+          "00428175",
+          "004281fb",
+          "0042825c",
+          "00428323",
+          "0042837a",
+          "004283c6",
+          "0042842d",
+          "00428464",
+          "00428479",
+          "0042847f",
+          "0042848e",
+          "00428493",
+          "00428498",
+          "0042849d",
+          "004284ae",
+          "004284bc",
+          "004284c4",
+          "004284d4",
+          "004284e4",
+          "00428644",
+          "00428649",
+          "0042864e",
+          "00428666",
+          "00428678",
+          "00428691",
+          "00428697",
+          "004286af",
+          "004286db",
+          "004286fa",
+          "00428706",
+          "00428719",
+          "00428726",
+          "0042874d",
+          "004287a7",
+          "004287b2",
+          "004287bf",
+          "00428819",
+          "00428820",
+          "00428837",
+          "0042883c",
+          "00428846",
+          "00428851",
+          "004288c0",
+          "004288e8",
+          "004288f2",
+          "00428900",
+          "0042890f",
+          "00428919",
+          "00428931",
+          "00428937",
+          "00428943",
+          "00428950",
+          "00428957",
+          "00428971",
+          "00428980",
+          "00428988",
+          "0042898e",
+          "004289a6",
+          "004289ac",
+          "004289b8",
+          "004289c5",
+          "004289cc",
+          "004289d2",
+          "004289dd",
+          "004289ef",
+          "00428a01",
+          "00428a0b",
+          "00428a23",
+          "00428a29",
+          "00428a3a",
+          "00428a4f",
+          "00428a60",
+          "00428a68",
+          "00428ab9",
+          "00428ac4",
+          "00428acc",
+          "00428af3",
+          "00428b03",
+          "00428b0f",
+          "00428b1c",
+          "00428b2e",
+          "00428b84",
+          "00428b8a",
+          "00428b97",
+          "00428ba9",
+          "00428bee",
+          "00428bfb",
+          "00428c11",
+          "00428c7b"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "test_joy_",
+          "va": "00428130",
+          "bytes": 168,
+          "status": "STRICT"
+        },
+        {
+          "public": "joy_label_",
+          "va": "004281d8",
+          "bytes": 96,
+          "status": "STRICT"
+        },
+        {
+          "public": "joy_axis_",
+          "va": "00428238",
+          "bytes": 188,
+          "status": "STRICT"
+        },
+        {
+          "public": "joy_button_row_",
+          "va": "004282f4",
+          "bytes": 352,
+          "status": "STRICT"
+        },
+        {
+          "public": "open_joystick_",
+          "va": "00428454",
+          "bytes": 140,
+          "status": "STRICT"
+        },
+        {
+          "public": "close_joystick_",
+          "va": "004284e0",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "cycle_joy_axis_",
+          "va": "00428500",
+          "bytes": 212,
+          "status": "STRICT"
+        },
+        {
+          "public": "toggle_joy_button_",
+          "va": "004285d4",
+          "bytes": 84,
+          "status": "STRICT"
+        },
+        {
+          "public": "joy_menu_",
+          "va": "00428638",
+          "bytes": 1707,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optload.c": {
+      "sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+      "bss": {
+        "va": "0057f1f0",
+        "size": 76,
+        "section": ".bss",
+        "sites": [
+          "00428e5b",
+          "00428e92",
+          "00428ef4",
+          "00428efa",
+          "00429092",
+          "004290c9",
+          "004290f6",
+          "00429281",
+          "004292ce",
+          "00429317",
+          "00429502",
+          "0042953b",
+          "00429540",
+          "00429545",
+          "0042954a",
+          "00429581",
+          "0042958b",
+          "00429673",
+          "00429693",
+          "0042969e",
+          "004296b5",
+          "004296bd",
+          "004296c4"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "compare_saves_",
+          "va": "00428cf0",
+          "bytes": 12,
+          "status": "STRICT"
+        },
+        {
+          "public": "open_load_",
+          "va": "00428cfc",
+          "bytes": 672,
+          "status": "STRICT"
+        },
+        {
+          "public": "optload_finit_",
+          "va": "00428f9c",
+          "bytes": 240,
+          "status": "STRICT"
+        },
+        {
+          "public": "key_repeat_",
+          "va": "0042908c",
+          "bytes": 116,
+          "status": "STRICT"
+        },
+        {
+          "public": "optload_action_",
+          "va": "00429100",
+          "bytes": 1577,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optmenu.c": {
+      "sha256": "49115739290dbac5721809feb9228ef1454f21b514ed7e15bcf3acf93d63c42a",
+      "bss": {
+        "va": "0057f240",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "0042974d",
+          "00429859",
+          "00429918",
+          "0042991f",
+          "00429936",
+          "0042993f",
+          "00429952",
+          "00429959",
+          "00429966",
+          "00429975",
+          "0042997e",
+          "004299e7",
+          "00429a06",
+          "00429a32",
+          "00429afa",
+          "00429bbe",
+          "00429cdd"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "optmenu_init_",
+          "va": "00429730",
+          "bytes": 120,
+          "status": "STRICT"
+        },
+        {
+          "public": "optmenu_finit_",
+          "va": "004297a8",
+          "bytes": 144,
+          "status": "STRICT"
+        },
+        {
+          "public": "optmenu_item_",
+          "va": "00429838",
+          "bytes": 80,
+          "status": "STRICT"
+        },
+        {
+          "public": "optmenu_action_",
+          "va": "004298f8",
+          "bytes": 1095,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optmouse.c": {
+      "sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "bss": {
+        "va": "0057f244",
+        "size": 16,
+        "section": ".bss",
+        "sites": [
+          "00429e7b",
+          "00429edc",
+          "00429fa3",
+          "00429ffa",
+          "0042a046",
+          "0042a0ad",
+          "0042a0f0",
+          "0042a0f6",
+          "0042a0fc",
+          "0042a102",
+          "0042a288",
+          "0042a28f",
+          "0042a2a6",
+          "0042a2ab",
+          "0042a2b5",
+          "0042a2c0",
+          "0042a32f",
+          "0042a357",
+          "0042a361",
+          "0042a36f",
+          "0042a37e",
+          "0042a388",
+          "0042a3a0",
+          "0042a3a6",
+          "0042a3b2",
+          "0042a3bf",
+          "0042a3c6",
+          "0042a3e0",
+          "0042a3ef",
+          "0042a3f9",
+          "0042a411",
+          "0042a417",
+          "0042a423",
+          "0042a42f",
+          "0042a436",
+          "0042a43b",
+          "0042a447",
+          "0042a455",
+          "0042a467",
+          "0042a471",
+          "0042a489",
+          "0042a48f",
+          "0042a49c",
+          "0042a4ad",
+          "0042a51e",
+          "0042a53c",
+          "0042a568",
+          "0042a587",
+          "0042a593",
+          "0042a5a6",
+          "0042a5b3",
+          "0042a5da",
+          "0042a667",
+          "0042a6a1",
+          "0042a6a9",
+          "0042a6fa",
+          "0042a705",
+          "0042a70d",
+          "0042a734",
+          "0042a744",
+          "0042a750",
+          "0042a7c4",
+          "0042a7ca"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "test_mouse_",
+          "va": "00429d40",
+          "bytes": 280,
+          "status": "STRICT"
+        },
+        {
+          "public": "mouse_item_",
+          "va": "00429e58",
+          "bytes": 96,
+          "status": "STRICT"
+        },
+        {
+          "public": "mouse_a_item_",
+          "va": "00429eb8",
+          "bytes": 188,
+          "status": "STRICT"
+        },
+        {
+          "public": "mouse_menu_row_",
+          "va": "00429f74",
+          "bytes": 352,
+          "status": "STRICT"
+        },
+        {
+          "public": "open_mouse_",
+          "va": "0042a0d4",
+          "bytes": 60,
+          "status": "STRICT"
+        },
+        {
+          "public": "cycle_mouse_axis_",
+          "va": "0042a110",
+          "bytes": 212,
+          "status": "STRICT"
+        },
+        {
+          "public": "toggle_mouse_button_",
+          "va": "0042a1e4",
+          "bytes": 84,
+          "status": "STRICT"
+        },
+        {
+          "public": "close_mouse_",
+          "va": "0042a238",
+          "bytes": 16,
+          "status": "STRICT"
+        },
+        {
+          "public": "optmouse_action_",
+          "va": "0042a258",
+          "bytes": 1661,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optperf.c": {
+      "sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "bss": {
+        "va": "0057f260",
+        "size": 80,
+        "section": ".bss",
+        "sites": [
+          "0042a90a",
+          "0042a91d",
+          "0042a966",
+          "0042a96e",
+          "0042a974",
+          "0042a97a",
+          "0042a980",
+          "0042a986",
+          "0042a98b",
+          "0042a9a5",
+          "0042a9ab",
+          "0042a9b6",
+          "0042a9c0",
+          "0042a9cb",
+          "0042a9d1",
+          "0042a9d7",
+          "0042a9dd",
+          "0042a9f2",
+          "0042aa18",
+          "0042aa45",
+          "0042ae3a",
+          "0042ae47",
+          "0042ae58",
+          "0042ae5e",
+          "0042ae6d",
+          "0042ae76",
+          "0042ae9a",
+          "0042aea3",
+          "0042aeb2",
+          "0042aeb8",
+          "0042af09",
+          "0042af0f",
+          "0042af16",
+          "0042af22",
+          "0042af28",
+          "0042af2e",
+          "0042af34",
+          "0042af3a",
+          "0042af55",
+          "0042af63",
+          "0042af69",
+          "0042b062"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "optperf_init_",
+          "va": "0042a8e0",
+          "bytes": 268,
+          "status": "STRICT"
+        },
+        {
+          "public": "optperf_finit_",
+          "va": "0042a9ec",
+          "bytes": 68,
+          "status": "STRICT"
+        },
+        {
+          "public": "optperf_draw_",
+          "va": "0042aa30",
+          "bytes": 824,
+          "status": "STRICT"
+        },
+        {
+          "public": "draw_bar_",
+          "va": "0042ad68",
+          "bytes": 176,
+          "status": "STRICT"
+        },
+        {
+          "public": "optperf_action_",
+          "va": "0042ae18",
+          "bytes": 704,
+          "status": "STRICT"
+        },
+        {
+          "public": "optperf_diagnostics_",
+          "va": "0042b0d8",
+          "bytes": 872,
+          "status": "STRICT"
+        },
+        {
+          "public": "_primary_adapter@16",
+          "va": "0042b440",
+          "bytes": 40,
+          "status": "STRICT"
+        },
+        {
+          "public": "draw_diagnostic_lines_",
+          "va": "0042b468",
+          "bytes": 99,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/memblock.c": {
+      "sha256": "4ebb58cbed8cdce12153bed77fb6772a3b130d2568b345944a156a22ed84f0a0",
+      "bss": null,
+      "accepted": [
+        {
+          "public": "MemBlockInit_",
+          "va": "004250b0",
+          "bytes": 104,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_finit_",
+          "va": "00425118",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_fatal_oom_",
+          "va": "00425138",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_game_",
+          "va": "00425158",
+          "bytes": 68,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_reset_level_",
+          "va": "0042519c",
+          "bytes": 24,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_level_",
+          "va": "004251b4",
+          "bytes": 64,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_overlay_",
+          "va": "004251f4",
+          "bytes": 100,
+          "status": "STRICT"
+        },
+        {
+          "public": "memblock_corridor_",
+          "va": "00425258",
+          "bytes": 128,
+          "status": "STRICT"
+        },
+        {
+          "public": "FreeCorridor_",
+          "va": "004252d8",
+          "bytes": 44,
+          "status": "STRICT"
+        },
+        {
+          "public": "MemBlockStats_",
+          "va": "00425304",
+          "bytes": 244,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/optsave.c": {
+      "sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+      "bss": {
+        "va": "0057f2b0",
+        "size": 28,
+        "section": ".bss",
+        "sites": [
+          "0042b4f1",
+          "0042b572",
+          "0042b57a",
+          "0042b580",
+          "0042b5a9",
+          "0042b5e6",
+          "0042b61a",
+          "0042b620",
+          "0042b692",
+          "0042b6a9",
+          "0042b747",
+          "0042b776",
+          "0042b78c",
+          "0042b799",
+          "0042b7b7",
+          "0042b7c4",
+          "0042b7df",
+          "0042b7ed",
+          "0042b810",
+          "0042b81b",
+          "0042b854",
+          "0042b86e",
+          "0042b88c",
+          "0042b8a8",
+          "0042b8b4",
+          "0042b8c3",
+          "0042b971",
+          "0042b9e0",
+          "0042b9e7",
+          "0042b9fe",
+          "0042ba05",
+          "0042ba11",
+          "0042ba70",
+          "0042ba7f",
+          "0042bac6",
+          "0042baf1"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "draw_save_item_",
+          "va": "0042b4d0",
+          "bytes": 80,
+          "status": "STRICT"
+        },
+        {
+          "public": "optsave_init_",
+          "va": "0042b520",
+          "bytes": 364,
+          "status": "STRICT"
+        },
+        {
+          "public": "optsave_finit_",
+          "va": "0042b68c",
+          "bytes": 104,
+          "status": "STRICT"
+        },
+        {
+          "public": "write_save_",
+          "va": "0042b6f4",
+          "bytes": 104,
+          "status": "STRICT"
+        },
+        {
+          "public": "optsave_action_",
+          "va": "0042b75c",
+          "bytes": 996,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/share/cyl_coll.c": {
+      "sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+      "bss": {
+        "va": "004d4e30",
+        "size": 136,
+        "section": ".bss",
+        "sites": [
+          "00409411",
+          "00409417",
+          "0040941f",
+          "0040942a",
+          "00409431",
+          "0040943c",
+          "00409442",
+          "00409447",
+          "0040944e",
+          "00409456",
+          "0040945c",
+          "00409465",
+          "00409470",
+          "00409475",
+          "0040947b",
+          "00409481",
+          "00409489",
+          "0040948e",
+          "00409493",
+          "0040949c",
+          "004094a1",
+          "004094a7",
+          "004094af",
+          "004094cd",
+          "004094d3",
+          "004094d9",
+          "004094df",
+          "004094e7",
+          "004094f1",
+          "00409504",
+          "00409512",
+          "00409524",
+          "00409537",
+          "00409541",
+          "00409549",
+          "00409552",
+          "00409558",
+          "0040955e",
+          "00409564",
+          "0040956a",
+          "00409570",
+          "00409576",
+          "0040957c",
+          "00409582",
+          "0040958d",
+          "00409599",
+          "0040959e",
+          "004095a6",
+          "004095ab",
+          "004095b1",
+          "004095bd",
+          "004095c3",
+          "004095c8",
+          "004095d0",
+          "004095e5",
+          "004095f8",
+          "0040960a",
+          "00409611",
+          "00409636",
+          "0040963f",
+          "0040964d",
+          "00409652",
+          "0040965f",
+          "00409678",
+          "00409693",
+          "004096a1",
+          "004096b0",
+          "004096c2",
+          "004096e8",
+          "00409704",
+          "00409726",
+          "00409738",
+          "0040975b",
+          "0040977a",
+          "004097e7",
+          "00409823",
+          "00409847",
+          "0040984d",
+          "00409858",
+          "0040985e",
+          "00409867",
+          "0040986d",
+          "00409892",
+          "004098a7",
+          "004098b8",
+          "004098c1",
+          "004098c6",
+          "004098d4",
+          "004098f7",
+          "00409907",
+          "0040990d",
+          "0040991e",
+          "00409923",
+          "0040995e",
+          "0040998e",
+          "004099fd",
+          "00409a03",
+          "00409a0e",
+          "00409a14",
+          "00409a20",
+          "00409a27",
+          "00409a38",
+          "00409a4d",
+          "00409a73",
+          "00409a88",
+          "00409ab7",
+          "00409abd",
+          "00409ac8",
+          "00409ace",
+          "00409ada",
+          "00409ae1",
+          "00409af2",
+          "00409b07",
+          "00409b39",
+          "00409b3f",
+          "00409b50",
+          "00409b56",
+          "00409b5c",
+          "00409bb1",
+          "00409bbd",
+          "00409bcb",
+          "00409bea",
+          "00409bf2",
+          "00409c00",
+          "00409c2a",
+          "00409c62",
+          "00409cac"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "cyl_bsp_coll_",
+          "va": "004093e0",
+          "bytes": 660,
+          "status": "STRICT"
+        },
+        {
+          "public": "cyl_bsp_col_plane_",
+          "va": "00409674",
+          "bytes": 12,
+          "status": "STRICT"
+        },
+        {
+          "public": "cyl_bsp_coll_node_",
+          "va": "00409680",
+          "bytes": 1472,
+          "status": "STRICT"
+        },
+        {
+          "public": "bsp_leaf_tri_test_",
+          "va": "00409c40",
+          "bytes": 172,
+          "status": "STRICT"
+        },
+        {
+          "public": "plane_pushout_",
+          "va": "00409cec",
+          "bytes": 128,
+          "status": "STRICT"
+        },
+        {
+          "public": "plane_pushout_xy_",
+          "va": "00409d6c",
+          "bytes": 116,
+          "status": "STRICT"
+        },
+        {
+          "public": "cyl_pt_in_tri_",
+          "va": "00409de0",
+          "bytes": 1264,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/share/wininput.c": {
+      "sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+      "bss": {
+        "va": "0057ffc0",
+        "size": 64,
+        "section": ".bss",
+        "sites": [
+          "0046e4e8",
+          "0046e526",
+          "0046e533",
+          "0046e547",
+          "0046e572",
+          "0046e59d",
+          "0046e5c8",
+          "0046e5f3",
+          "0046e620",
+          "0046e629",
+          "0046e638",
+          "0046e640",
+          "0046e648",
+          "0046e655",
+          "0046e663",
+          "0046e669",
+          "0046e675",
+          "0046e67f",
+          "0046e695",
+          "0046e741",
+          "0046e774",
+          "0046e782",
+          "0046e7ab",
+          "0046e7b9",
+          "0046e7e3",
+          "0046e7f1",
+          "0046e81b",
+          "0046e829",
+          "0046e853",
+          "0046e861",
+          "0046e88b",
+          "0046e899",
+          "0046e8d4",
+          "0046e8dc",
+          "0046ea1f"
+        ]
+      },
+      "accepted": [
+        {
+          "public": "init_joystick_",
+          "va": "0046e4b0",
+          "bytes": 500,
+          "status": "STRICT"
+        },
+        {
+          "public": "sample_joystick_",
+          "va": "0046e6a4",
+          "bytes": 548,
+          "status": "STRICT"
+        },
+        {
+          "public": "joystick_caps_",
+          "va": "0046e8c8",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "joystick_available_",
+          "va": "0046e8e8",
+          "bytes": 32,
+          "status": "STRICT"
+        },
+        {
+          "public": "sample_mouse_",
+          "va": "0046e908",
+          "bytes": 252,
+          "status": "STRICT"
+        },
+        {
+          "public": "init_direct_input_",
+          "va": "0046ea04",
+          "bytes": 484,
+          "status": "STRICT"
+        },
+        {
+          "public": "shutdown_direct_input_",
+          "va": "0046ebe8",
+          "bytes": 125,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/share/wintime.c": {
+      "sha256": "1247218e2d809a296ec098c1f88516cf91654da1b4b25f6c675759de2caf1ee2",
+      "bss": null,
+      "accepted": [
+        {
+          "public": "time_ms_",
+          "va": "0046f440",
+          "bytes": 19,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/winvideo.c": {
+      "sha256": "efced0f6152af0b9ee98d16c66e4424329045ff881d3acee76be5ae735d7418b",
+      "bss": null,
+      "accepted": [
+        {
+          "public": "move_video_view_",
+          "va": "0046f460",
+          "bytes": 468,
+          "status": "STRICT"
+        },
+        {
+          "public": "end_frame_",
+          "va": "0046f634",
+          "bytes": 132,
+          "status": "STRICT"
+        },
+        {
+          "public": "present_indexed_frame_",
+          "va": "0046f6b8",
+          "bytes": 488,
+          "status": "STRICT"
+        },
+        {
+          "public": "clearVideo_",
+          "va": "0046f8a0",
+          "bytes": 156,
+          "status": "STRICT"
+        },
+        {
+          "public": "start_frame_",
+          "va": "0046f93c",
+          "bytes": 128,
+          "status": "STRICT"
+        },
+        {
+          "public": "clear_frame_color_",
+          "va": "0046f9bc",
+          "bytes": 128,
+          "status": "STRICT"
+        },
+        {
+          "public": "showBitmap_",
+          "va": "0046fa3c",
+          "bytes": 164,
+          "status": "STRICT"
+        },
+        {
+          "public": "expand_video_pixels_",
+          "va": "0046fae0",
+          "bytes": 128,
+          "status": "STRICT"
+        },
+        {
+          "public": "draw_palette_span_",
+          "va": "0046fb60",
+          "bytes": 36,
+          "status": "STRICT"
+        },
+        {
+          "public": "draw_video_rows_",
+          "va": "0046fb84",
+          "bytes": 139,
+          "status": "STRICT"
+        }
+      ]
+    },
+    "src/main/message.c": {
+      "sha256": "fa5e84b56077b9b5484da00c86ba3f6028991bbbb81cc53aa3311f97015a264d",
+      "bss": null,
+      "accepted": [
+        {
+          "public": "GenerateMessage_",
+          "va": "00425400",
+          "bytes": 116,
+          "status": "STRICT"
+        },
+        {
+          "public": "HandleMessages_",
+          "va": "00425474",
+          "bytes": 1032,
+          "status": "STRICT"
+        },
+        {
+          "public": "FlushMessageQueue_",
+          "va": "0042587c",
+          "bytes": 36,
+          "status": "STRICT"
+        }
+      ]
+    }
+  },
+  "verified_inputs": true
+}

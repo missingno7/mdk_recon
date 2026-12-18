@@ -1,0 +1,196 @@
+{
+  "options": {
+    "intro_time": {
+      "line": "static float intro_time;",
+      "residue": 4,
+      "bucket": 42
+    },
+    "movie": {
+      "line": "static struct Movie movie;",
+      "residue": 20,
+      "bucket": 171
+    },
+    "can_skip": {
+      "line": "static int can_skip, resume_available;",
+      "residue": 21,
+      "bucket": 125
+    },
+    "resume_available": {
+      "line": "static int can_skip, resume_available;",
+      "residue": 22,
+      "bucket": 156
+    },
+    "requested_level": {
+      "line": "static int requested_level;",
+      "residue": 23,
+      "bucket": 235
+    }
+  },
+  "optkey": {
+    "capturing": {
+      "line": "static int capturing, key_row;",
+      "residue": 19,
+      "bucket": 65
+    },
+    "key_row": {
+      "line": "static int capturing, key_row;",
+      "residue": 20,
+      "bucket": 123
+    }
+  },
+  "optjoy": {
+    "joy_row": {
+      "line": "static int joy_row, joy_buttons, saved_joyon;",
+      "residue": 6,
+      "bucket": 214
+    },
+    "joy_buttons": {
+      "line": "static int joy_row, joy_buttons, saved_joyon;",
+      "residue": 7,
+      "bucket": 223
+    },
+    "saved_joyon": {
+      "line": "static int joy_row, joy_buttons, saved_joyon;",
+      "residue": 8,
+      "bucket": 60
+    },
+    "joy_sample": {
+      "line": "static struct Joystick joy_sample;",
+      "residue": 12,
+      "bucket": 101
+    },
+    "joy_limit": {
+      "line": "static unsigned char joy_limit;",
+      "residue": 13,
+      "bucket": 23
+    },
+    "joy_column": {
+      "line": "static int joy_column, joy_axes;",
+      "residue": 20,
+      "bucket": 169
+    },
+    "joy_axes": {
+      "line": "static int joy_column, joy_axes;",
+      "residue": 21,
+      "bucket": 171
+    }
+  },
+  "optload": {
+    "last_save": {
+      "line": "static int last_save;",
+      "residue": 24,
+      "bucket": 8
+    },
+    "repeat_at": {
+      "line": "static unsigned repeat_at;",
+      "residue": 0,
+      "bucket": 195
+    },
+    "preview_sizes": {
+      "line": "static struct PreviewSize preview_sizes[6];",
+      "residue": 5,
+      "bucket": 53
+    },
+    "saved": {
+      "line": "static struct { int level, health, deaths, state; } saved;",
+      "residue": 6,
+      "bucket": 164
+    },
+    "save_mouse_active": {
+      "line": "static int save_mouse_active;",
+      "residue": 7,
+      "bucket": 104
+    }
+  },
+  "optmouse": {
+    "mouse_row": {
+      "line": "static int mouse_row, mouse_buttons;",
+      "residue": 6,
+      "bucket": 67
+    },
+    "mouse_buttons": {
+      "line": "static int mouse_row, mouse_buttons;",
+      "residue": 7,
+      "bucket": 104
+    },
+    "mouse_col": {
+      "line": "static int mouse_col, mouse_axes;",
+      "residue": 14,
+      "bucket": 28
+    },
+    "mouse_axes": {
+      "line": "static int mouse_col, mouse_axes;",
+      "residue": 15,
+      "bucket": 89
+    }
+  },
+  "optperf": {
+    "test_done": {
+      "line": "static int test_done;",
+      "residue": 15,
+      "bucket": 7
+    },
+    "test_texture": {
+      "line": "static matdef test_texture;",
+      "residue": 12,
+      "bucket": 212
+    },
+    "test_pixels": {
+      "line": "static unsigned char *test_pixels;",
+      "residue": 14,
+      "bucket": 28
+    },
+    "time_total": {
+      "line": "static float time_total, elapsed;",
+      "residue": 15,
+      "bucket": 197
+    },
+    "elapsed": {
+      "line": "static float time_total, elapsed;",
+      "residue": 16,
+      "bucket": 127
+    },
+    "total_frames": {
+      "line": "static int total_frames, paused;",
+      "residue": 19,
+      "bucket": 25
+    },
+    "paused": {
+      "line": "static int total_frames, paused;",
+      "residue": 20,
+      "bucket": 0
+    }
+  },
+  "window": {
+    "game_window": {
+      "line": "extern HWND game_window;",
+      "residue": 21,
+      "bucket": 162
+    },
+    "game_instance": {
+      "line": "HINSTANCE game_instance;",
+      "residue": 1,
+      "bucket": 102
+    },
+    "cursor_dx": {
+      "line": "int cursor_dx, cursor_dy;",
+      "residue": 7,
+      "bucket": 191
+    },
+    "cursor_dy": {
+      "line": "int cursor_dx, cursor_dy;",
+      "residue": 8,
+      "bucket": 192
+    },
+    "cursor_wheel": {
+      "line": "static int cursor_wheel;",
+      "residue": 9,
+      "bucket": 238
+    },
+    "cursor_buttons": {
+      "line": "extern int cursor_buttons, cursor_dx, cursor_dy;",
+      "residue": 0,
+      "bucket": 229
+    }
+  }
+}

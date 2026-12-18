@@ -1,0 +1,40 @@
+diff --git a/src/share/winsound.c b/src/share/winsound.c
+--- a/src/share/winsound.c
++++ b/src/share/winsound.c
+@@ -89,7 +89,7 @@
+ int direct_sound_ready = 0;
+ BufferSlot sound_buffers[SOUND_SLOT_COUNT];
+ 
+-/* UNRESOLVED: boundary needs review */
++/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
+ int dsb_volume(int volume)
+ {
+     return DSB_VOLUME(volume);
+diff --git a/src/share/window.c b/src/share/window.c
+--- a/src/share/window.c
++++ b/src/share/window.c
+@@ -1,5 +1,14 @@
+ /* Inferred path: share/window.c. */
++#include "window.h"
++HINSTANCE game_instance;
++HWND game_window;
++
+ #include "mdk.h"
++
++/* The wheel slot is inferred. sample_mouse supplies zero for window events. */
++int cursor_dx, cursor_dy;
++static int cursor_wheel;
++
+ #include "control.h"
+ #include "platform_input.h"
+ #include <string.h>
+@@ -23,8 +32,7 @@
+ int debug_window = 0;
+ int di_keyboard_acquired = 0;
+ int di_mouse_acquired = 0;
+-HINSTANCE game_instance;
+-HWND game_window;
++int cursor_buttons;
+ 
+ extern char window_class[4], window_title[4];
+ extern int init_direct_draw(void);

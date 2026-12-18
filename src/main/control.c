@@ -8,7 +8,7 @@
 /* The PC parser reads an unsigned long. The PS1 port retains a static ctl_init. */
 static unsigned long ctl_init = 0;
 
-/* UNRESOLVED: boundary needs review */
+/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 void parse_ctl_init(char *text)
 {
     sscanf(text, "%lu", &ctl_init);

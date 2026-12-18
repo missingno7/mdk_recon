@@ -3,6 +3,13 @@
  "evidence": "research/dead/REPORT.md",
  "note": "Reviewed boundaries of uncalled game functions. Identity and extent only: nothing here claims the function is reachable.",
  "entries": {
+  "004082f0": {
+   "end": "0040830c",
+   "tu": "src/main/control.c",
+   "public": "parse_ctl_init_",
+   "unit": "only relocated code use of the static at 00490570; the format string at 00493428 belongs to control.c's CONST",
+   "siblings": "PS1 CONTROL.CPP begins with do_ctl_init and static ctl_init; MDK95 406ed0, MDK3DFX 408250 at the same place"
+  },
   "00420040": {
    "end": "00420064",
    "tu": "src/share/gifwrite.c",

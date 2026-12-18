@@ -1,0 +1,2417 @@
+{
+  "inputs": {
+    "recovery.json": "412303f8e616882e3d59237a7a55f355eb266a9d1f6e89f14486e3ae19508616",
+    "config/symbols.json": "74f9405e9181a2cd3535920b6132d69289e3eabfa1a735b627a87f31ccd22fd2",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "47b90ca475b49f453c825ba27f8828016cfcc8a91b89b98fe5cb309f5b8215f6",
+    "tools/compare.py": "b88d8e34c07b6200aadbbc20bcb099fa4df237d6153fcc5482956454cad98802",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8"
+  },
+  "runs": {
+    "control": {
+      "tus": [
+        "control",
+        "col_lut"
+      ],
+      "count": 1251,
+      "before": 172,
+      "after": 172,
+      "lost": [],
+      "gained": [],
+      "placements": {
+        "src/main/col_lut.c": {
+          "size": 40,
+          "alignment": 4,
+          "errors": [
+            "missing offset-zero PUBDEF witness"
+          ],
+          "base": 5066248,
+          "previous": "src/main/chunks.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/share/cyl_coll.c": {
+          "size": 136,
+          "alignment": 4,
+          "errors": [],
+          "base": 5066288,
+          "previous": "src/main/col_lut.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/demo.c": {
+          "size": 772,
+          "alignment": 16,
+          "errors": [],
+          "base": 5066432,
+          "previous": "src/share/cyl_coll.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/drawbsp.c": {
+          "size": 176,
+          "alignment": 16,
+          "errors": [],
+          "base": 5067600,
+          "previous": "src/main/endlev.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/loadmto.c": {
+          "size": 28,
+          "alignment": 4,
+          "errors": [],
+          "base": 5762092,
+          "previous": "src/share/loadmats.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5762120,
+          "previous": "src/main/loadmto.c",
+          "excess": 0,
+          "open_interval": true
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763760,
+          "previous": "src/main/mem.c",
+          "excess": 1568,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsound.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763788,
+          "previous": "src/main/optsave.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/tr_alcmd.c": {
+          "size": 830,
+          "alignment": 4,
+          "errors": [],
+          "base": 5766192,
+          "previous": "src/main/tr_alien.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winkeys.c": {
+          "size": 32,
+          "alignment": 4,
+          "errors": [
+            "no direct STRICT field"
+          ],
+          "base": 5767072,
+          "previous": "src/main/tr_alcmd.c",
+          "excess": 48,
+          "open_interval": true
+        },
+        "src/share/wininput.c": {
+          "size": 64,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767104,
+          "previous": "src/share/winkeys.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winsound.c": {
+          "size": 6144,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767168,
+          "previous": "src/share/wininput.c",
+          "excess": 0,
+          "open_interval": true,
+          "proof": "full-buffer clear and second reader"
+        },
+        "src/share/window.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [],
+          "base": 5773328,
+          "previous": "src/share/winsound.c",
+          "excess": 16,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/d3d/d3d_execute.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+          ],
+          "base": 5774896,
+          "previous": "src/share/window.c",
+          "excess": 1560,
+          "open_interval": true
+        }
+      },
+      "consumers": {
+        "004093e0": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00409680",
+              "site": "004098a7",
+              "offset": 0
+            },
+            {
+              "reader": "00409680",
+              "site": "00409726",
+              "offset": 4
+            }
+          ]
+        },
+        "00409674": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_col_plane_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409680": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_node_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409c40": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "bsp_leaf_tri_test_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b4d0": {
+          "tu": "src/main/optsave.c",
+          "public": "draw_save_item_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b520": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_init_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b75c",
+              "site": "0042b776",
+              "offset": 0
+            },
+            {
+              "reader": "0042b75c",
+              "site": "0042b78c",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b68c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_finit_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b6f4": {
+          "tu": "src/main/optsave.c",
+          "public": "write_save_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b75c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_action_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0046e4b0": {
+          "tu": "src/share/wininput.c",
+          "public": "init_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e6a4",
+              "site": "0046e782",
+              "offset": 0
+            },
+            {
+              "reader": "0046e6a4",
+              "site": "0046e774",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e6a4": {
+          "tu": "src/share/wininput.c",
+          "public": "sample_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e8c8": {
+          "tu": "src/share/wininput.c",
+          "public": "joystick_caps_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ea04": {
+          "tu": "src/share/wininput.c",
+          "public": "init_direct_input_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ec98": {
+          "tu": "src/share/winsound.c",
+          "public": "alloc_sound_buffer_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ed58",
+              "site": "0046ed63",
+              "offset": 0
+            }
+          ]
+        },
+        "0046ed58": {
+          "tu": "src/share/winsound.c",
+          "public": "dump_sound_buffers_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046edb8": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_sound_duplicates_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046ee28": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_finished_sounds_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        }
+      },
+      "held": {
+        "004082f0": "STRICT"
+      }
+    },
+    "sound": {
+      "tus": [
+        "winsound",
+        "window"
+      ],
+      "count": 1251,
+      "before": 172,
+      "after": 174,
+      "lost": [],
+      "gained": [
+        "0046fc94",
+        "0046ffec"
+      ],
+      "placements": {
+        "src/main/col_lut.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5066256,
+          "previous": "src/main/chunks.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/share/cyl_coll.c": {
+          "size": 136,
+          "alignment": 4,
+          "errors": [],
+          "base": 5066288,
+          "previous": "src/main/col_lut.c",
+          "excess": 28,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/demo.c": {
+          "size": 772,
+          "alignment": 16,
+          "errors": [],
+          "base": 5066432,
+          "previous": "src/share/cyl_coll.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/drawbsp.c": {
+          "size": 176,
+          "alignment": 16,
+          "errors": [],
+          "base": 5067600,
+          "previous": "src/main/endlev.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/loadmto.c": {
+          "size": 28,
+          "alignment": 4,
+          "errors": [],
+          "base": 5762092,
+          "previous": "src/share/loadmats.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5762120,
+          "previous": "src/main/loadmto.c",
+          "excess": 0,
+          "open_interval": true
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763760,
+          "previous": "src/main/mem.c",
+          "excess": 1568,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsound.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763788,
+          "previous": "src/main/optsave.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/tr_alcmd.c": {
+          "size": 830,
+          "alignment": 4,
+          "errors": [],
+          "base": 5766192,
+          "previous": "src/main/tr_alien.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winkeys.c": {
+          "size": 32,
+          "alignment": 4,
+          "errors": [
+            "no direct STRICT field"
+          ],
+          "base": 5767072,
+          "previous": "src/main/tr_alcmd.c",
+          "excess": 48,
+          "open_interval": true
+        },
+        "src/share/wininput.c": {
+          "size": 64,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767104,
+          "previous": "src/share/winkeys.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winsound.c": {
+          "size": 6144,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767168,
+          "previous": "src/share/wininput.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "full-buffer clear and second reader"
+        },
+        "src/share/window.c": {
+          "size": 24,
+          "alignment": 4,
+          "errors": [],
+          "base": 5773312,
+          "previous": "src/share/winsound.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/d3d/d3d_execute.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+          ],
+          "base": 5774896,
+          "previous": "src/share/window.c",
+          "excess": 1560,
+          "open_interval": true
+        }
+      },
+      "consumers": {
+        "004093e0": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00409680",
+              "site": "004098a7",
+              "offset": 0
+            },
+            {
+              "reader": "00409680",
+              "site": "00409726",
+              "offset": 4
+            }
+          ]
+        },
+        "00409674": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_col_plane_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409680": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_node_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409c40": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "bsp_leaf_tri_test_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b4d0": {
+          "tu": "src/main/optsave.c",
+          "public": "draw_save_item_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b520": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_init_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b75c",
+              "site": "0042b776",
+              "offset": 0
+            },
+            {
+              "reader": "0042b75c",
+              "site": "0042b78c",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b68c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_finit_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b6f4": {
+          "tu": "src/main/optsave.c",
+          "public": "write_save_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b75c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_action_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0046e4b0": {
+          "tu": "src/share/wininput.c",
+          "public": "init_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e6a4",
+              "site": "0046e782",
+              "offset": 0
+            },
+            {
+              "reader": "0046e6a4",
+              "site": "0046e774",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e6a4": {
+          "tu": "src/share/wininput.c",
+          "public": "sample_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e8c8": {
+          "tu": "src/share/wininput.c",
+          "public": "joystick_caps_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ea04": {
+          "tu": "src/share/wininput.c",
+          "public": "init_direct_input_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ec98": {
+          "tu": "src/share/winsound.c",
+          "public": "alloc_sound_buffer_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ed58",
+              "site": "0046ed63",
+              "offset": 0
+            }
+          ]
+        },
+        "0046ed58": {
+          "tu": "src/share/winsound.c",
+          "public": "dump_sound_buffers_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046edb8": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_sound_duplicates_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046ee28": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_finished_sounds_",
+          "source_sha256": "2847b87562073ea1cb43ba962a3b42f1f072ab73ec40b0601220c030561bc006",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046fc94": {
+          "tu": "src/share/window.c",
+          "public": "_window_proc@16",
+          "source_sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+          "base": "00581800",
+          "size": 24,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e908",
+              "site": "0046e9d0",
+              "offset": 0
+            },
+            {
+              "reader": "0046e908",
+              "site": "0046e9da",
+              "offset": 4
+            }
+          ]
+        },
+        "0046ffec": {
+          "tu": "src/share/window.c",
+          "public": "init_instance_",
+          "source_sha256": "b522ee155bf971933b2a706140adfccc2bc30baeeedb43ae7cccdc18ac8e769a",
+          "base": "00581800",
+          "size": 24,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e908",
+              "site": "0046e9d0",
+              "offset": 0
+            },
+            {
+              "reader": "0046e908",
+              "site": "0046e9da",
+              "offset": 4
+            }
+          ]
+        }
+      },
+      "held": {
+        "0046ec70": "STRICT"
+      }
+    },
+    "menus_no_msg": {
+      "tus": [
+        "mem",
+        "optdispl",
+        "opthelp",
+        "options",
+        "optkey",
+        "optjoy",
+        "optload",
+        "optmenu",
+        "optmouse",
+        "optperf"
+      ],
+      "count": 1251,
+      "before": 172,
+      "after": 203,
+      "lost": [],
+      "gained": [
+        "0042618c",
+        "004262a8",
+        "00426310",
+        "00426504",
+        "004265c0",
+        "00426edc",
+        "00427210",
+        "00427644",
+        "004278d0",
+        "00427a60",
+        "00427a98",
+        "00427bbc",
+        "00428130",
+        "004281d8",
+        "00428238",
+        "004282f4",
+        "00428454",
+        "004284e0",
+        "00428638",
+        "00428cfc",
+        "0042908c",
+        "00429100",
+        "00429e58",
+        "00429eb8",
+        "00429f74",
+        "0042a0d4",
+        "0042a258",
+        "0042a8e0",
+        "0042a9ec",
+        "0042aa30",
+        "0042ae18"
+      ],
+      "placements": {
+        "src/main/col_lut.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5066256,
+          "previous": "src/main/chunks.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/share/cyl_coll.c": {
+          "size": 136,
+          "alignment": 4,
+          "errors": [],
+          "base": 5066288,
+          "previous": "src/main/col_lut.c",
+          "excess": 28,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/demo.c": {
+          "size": 772,
+          "alignment": 16,
+          "errors": [],
+          "base": 5066432,
+          "previous": "src/share/cyl_coll.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/drawbsp.c": {
+          "size": 176,
+          "alignment": 16,
+          "errors": [],
+          "base": 5067600,
+          "previous": "src/main/endlev.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/loadmto.c": {
+          "size": 28,
+          "alignment": 4,
+          "errors": [],
+          "base": 5762092,
+          "previous": "src/share/loadmats.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+          ],
+          "base": 5762120,
+          "previous": "src/main/loadmto.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+          ],
+          "base": 5762336,
+          "previous": "src/main/mem.c",
+          "excess": 144,
+          "open_interval": false
+        },
+        "src/main/opthelp.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5762352,
+          "previous": "src/main/optdispl.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/options.c": {
+          "size": 1128,
+          "alignment": 16,
+          "errors": [],
+          "base": 5762368,
+          "previous": "src/main/opthelp.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optkey.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763496,
+          "previous": "src/main/options.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optjoy.c": {
+          "size": 53,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763504,
+          "previous": "src/main/optkey.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optload.c": {
+          "size": 76,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763568,
+          "previous": "src/main/optjoy.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optmenu.c": {
+          "size": 4,
+          "alignment": 16,
+          "errors": [
+            "no second PUBDEF or full span"
+          ],
+          "base": 5763648,
+          "previous": "src/main/optload.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmouse.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763652,
+          "previous": "src/main/optmenu.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optperf.c": {
+          "size": 80,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763680,
+          "previous": "src/main/optmouse.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "errors": [],
+          "base": 5763760,
+          "previous": "src/main/optperf.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/optsound.c": {
+          "size": 16,
+          "alignment": 4,
+          "errors": [],
+          "base": 5763788,
+          "previous": "src/main/optsave.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/main/tr_alcmd.c": {
+          "size": 830,
+          "alignment": 4,
+          "errors": [],
+          "base": 5766192,
+          "previous": "src/main/tr_alien.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winkeys.c": {
+          "size": 32,
+          "alignment": 4,
+          "errors": [
+            "no direct STRICT field"
+          ],
+          "base": 5767072,
+          "previous": "src/main/tr_alcmd.c",
+          "excess": 48,
+          "open_interval": true
+        },
+        "src/share/wininput.c": {
+          "size": 64,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767104,
+          "previous": "src/share/winkeys.c",
+          "excess": 0,
+          "open_interval": false,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/share/winsound.c": {
+          "size": 6144,
+          "alignment": 4,
+          "errors": [],
+          "base": 5767168,
+          "previous": "src/share/wininput.c",
+          "excess": 0,
+          "open_interval": true,
+          "proof": "full-buffer clear and second reader"
+        },
+        "src/share/window.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [],
+          "base": 5773328,
+          "previous": "src/share/winsound.c",
+          "excess": 16,
+          "open_interval": true,
+          "proof": "distinct PUBDEF offsets"
+        },
+        "src/d3d/d3d_execute.c": {
+          "size": 8,
+          "alignment": 4,
+          "errors": [
+            "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+          ],
+          "base": 5774896,
+          "previous": "src/share/window.c",
+          "excess": 1560,
+          "open_interval": true
+        }
+      },
+      "consumers": {
+        "004093e0": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00409680",
+              "site": "004098a7",
+              "offset": 0
+            },
+            {
+              "reader": "00409680",
+              "site": "00409726",
+              "offset": 4
+            }
+          ]
+        },
+        "00409674": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_col_plane_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409680": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "cyl_bsp_coll_node_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "00409c40": {
+          "tu": "src/share/cyl_coll.c",
+          "public": "bsp_leaf_tri_test_",
+          "source_sha256": "eb40a9bb5f5c2af89883f2c347575a5593e7f35cf49b9c33acd00ecee6b39d49",
+          "base": "004d4e30",
+          "size": 136,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004093e0",
+              "site": "00409417",
+              "offset": 0
+            },
+            {
+              "reader": "004093e0",
+              "site": "0040944e",
+              "offset": 4
+            }
+          ]
+        },
+        "0042618c": {
+          "tu": "src/main/options.c",
+          "public": "options_init_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "004265c0",
+              "site": "00426937",
+              "offset": 1112
+            }
+          ]
+        },
+        "004262a8": {
+          "tu": "src/main/options.c",
+          "public": "options_openflic_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00426310",
+              "site": "00426346",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00426310": {
+          "tu": "src/main/options.c",
+          "public": "options_openflic_nodisplay_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00426504": {
+          "tu": "src/main/options.c",
+          "public": "options_finit_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "004265c0": {
+          "tu": "src/main/options.c",
+          "public": "options_action_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00426edc": {
+          "tu": "src/main/options.c",
+          "public": "options_runintro1_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00427210": {
+          "tu": "src/main/options.c",
+          "public": "options_runintro2_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00427644": {
+          "tu": "src/main/options.c",
+          "public": "intro_playmate_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "004278d0": {
+          "tu": "src/main/options.c",
+          "public": "options_setquickkey_",
+          "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+          "base": "0057ed40",
+          "size": 1128,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "004262a8",
+              "site": "004262b4",
+              "offset": 0
+            },
+            {
+              "reader": "0042618c",
+              "site": "004261ad",
+              "offset": 1112
+            }
+          ]
+        },
+        "00427a60": {
+          "tu": "src/main/optkey.c",
+          "public": "open_keyboard_",
+          "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+          "base": "0057f1a8",
+          "size": 8,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00427a98",
+              "site": "00427acf",
+              "offset": 0
+            },
+            {
+              "reader": "00427a98",
+              "site": "00427adc",
+              "offset": 4
+            }
+          ]
+        },
+        "00427a98": {
+          "tu": "src/main/optkey.c",
+          "public": "map_item_",
+          "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+          "base": "0057f1a8",
+          "size": 8,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00427a60",
+              "site": "00427a76",
+              "offset": 0
+            },
+            {
+              "reader": "00427a60",
+              "site": "00427a7c",
+              "offset": 4
+            }
+          ]
+        },
+        "00427bbc": {
+          "tu": "src/main/optkey.c",
+          "public": "optkey_action_",
+          "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+          "base": "0057f1a8",
+          "size": 8,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00427a60",
+              "site": "00427a76",
+              "offset": 0
+            },
+            {
+              "reader": "00427a60",
+              "site": "00427a7c",
+              "offset": 4
+            }
+          ]
+        },
+        "00428130": {
+          "tu": "src/main/optjoy.c",
+          "public": "test_joy_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "004281d8": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_label_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428238": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_axis_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "004282f4": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_button_row_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428454": {
+          "tu": "src/main/optjoy.c",
+          "public": "open_joystick_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428638",
+              "site": "0042864e",
+              "offset": 0
+            },
+            {
+              "reader": "00428638",
+              "site": "00428719",
+              "offset": 32
+            }
+          ]
+        },
+        "004284e0": {
+          "tu": "src/main/optjoy.c",
+          "public": "close_joystick_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428638": {
+          "tu": "src/main/optjoy.c",
+          "public": "joy_menu_",
+          "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+          "base": "0057f1b0",
+          "size": 53,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428454",
+              "site": "00428464",
+              "offset": 0
+            },
+            {
+              "reader": "00428454",
+              "site": "0042847f",
+              "offset": 32
+            }
+          ]
+        },
+        "00428cfc": {
+          "tu": "src/main/optload.c",
+          "public": "open_load_",
+          "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+          "base": "0057f1f0",
+          "size": 76,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00429100",
+              "site": "004296c4",
+              "offset": 0
+            },
+            {
+              "reader": "00429100",
+              "site": "00429545",
+              "offset": 48
+            }
+          ]
+        },
+        "0042908c": {
+          "tu": "src/main/optload.c",
+          "public": "key_repeat_",
+          "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+          "base": "0057f1f0",
+          "size": 76,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428cfc",
+              "site": "00428e5b",
+              "offset": 0
+            },
+            {
+              "reader": "00429100",
+              "site": "00429545",
+              "offset": 48
+            }
+          ]
+        },
+        "00429100": {
+          "tu": "src/main/optload.c",
+          "public": "optload_action_",
+          "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+          "base": "0057f1f0",
+          "size": 76,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "00428cfc",
+              "site": "00428e5b",
+              "offset": 0
+            },
+            {
+              "reader": "00428cfc",
+              "site": "00428ef4",
+              "offset": 64
+            }
+          ]
+        },
+        "00429e58": {
+          "tu": "src/main/optmouse.c",
+          "public": "mouse_item_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "00429eb8": {
+          "tu": "src/main/optmouse.c",
+          "public": "mouse_a_item_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "00429f74": {
+          "tu": "src/main/optmouse.c",
+          "public": "mouse_menu_row_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "0042a0d4": {
+          "tu": "src/main/optmouse.c",
+          "public": "open_mouse_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a258",
+              "site": "0042a3bf",
+              "offset": 0
+            },
+            {
+              "reader": "0042a258",
+              "site": "0042a2ab",
+              "offset": 4
+            }
+          ]
+        },
+        "0042a258": {
+          "tu": "src/main/optmouse.c",
+          "public": "optmouse_action_",
+          "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+          "base": "0057f244",
+          "size": 16,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0f6",
+              "offset": 0
+            },
+            {
+              "reader": "0042a0d4",
+              "site": "0042a0fc",
+              "offset": 4
+            }
+          ]
+        },
+        "0042a8e0": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_init_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a9ec",
+              "site": "0042a9f2",
+              "offset": 0
+            },
+            {
+              "reader": "0042ae18",
+              "site": "0042ae3a",
+              "offset": 56
+            }
+          ]
+        },
+        "0042a9ec": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_finit_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a8e0",
+              "site": "0042a96e",
+              "offset": 0
+            },
+            {
+              "reader": "0042a8e0",
+              "site": "0042a9dd",
+              "offset": 56
+            }
+          ]
+        },
+        "0042aa30": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_draw_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a8e0",
+              "site": "0042a96e",
+              "offset": 0
+            },
+            {
+              "reader": "0042a8e0",
+              "site": "0042a9dd",
+              "offset": 56
+            }
+          ]
+        },
+        "0042ae18": {
+          "tu": "src/main/optperf.c",
+          "public": "optperf_action_",
+          "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+          "base": "0057f260",
+          "size": 80,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042a8e0",
+              "site": "0042a96e",
+              "offset": 0
+            },
+            {
+              "reader": "0042a8e0",
+              "site": "0042a9dd",
+              "offset": 56
+            }
+          ]
+        },
+        "0042b4d0": {
+          "tu": "src/main/optsave.c",
+          "public": "draw_save_item_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b520": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_init_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b75c",
+              "site": "0042b776",
+              "offset": 0
+            },
+            {
+              "reader": "0042b75c",
+              "site": "0042b78c",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b68c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_finit_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b6f4": {
+          "tu": "src/main/optsave.c",
+          "public": "write_save_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0042b75c": {
+          "tu": "src/main/optsave.c",
+          "public": "optsave_action_",
+          "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+          "base": "0057f2b0",
+          "size": 28,
+          "alignment": 16,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0042b520",
+              "site": "0042b61a",
+              "offset": 0
+            },
+            {
+              "reader": "0042b520",
+              "site": "0042b5e6",
+              "offset": 4
+            }
+          ]
+        },
+        "0046e4b0": {
+          "tu": "src/share/wininput.c",
+          "public": "init_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e6a4",
+              "site": "0046e782",
+              "offset": 0
+            },
+            {
+              "reader": "0046e6a4",
+              "site": "0046e774",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e6a4": {
+          "tu": "src/share/wininput.c",
+          "public": "sample_joystick_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046e8c8": {
+          "tu": "src/share/wininput.c",
+          "public": "joystick_caps_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ea04": {
+          "tu": "src/share/wininput.c",
+          "public": "init_direct_input_",
+          "source_sha256": "765fe44b75fa5383647862a181aeba7ccac3d06a607c66c94dd4fa9b8c68fea8",
+          "base": "0057ffc0",
+          "size": 64,
+          "alignment": 4,
+          "proof": "distinct PUBDEF offsets",
+          "witnesses": [
+            {
+              "reader": "0046e4b0",
+              "site": "0046e620",
+              "offset": 0
+            },
+            {
+              "reader": "0046e4b0",
+              "site": "0046e547",
+              "offset": 24
+            }
+          ]
+        },
+        "0046ec98": {
+          "tu": "src/share/winsound.c",
+          "public": "alloc_sound_buffer_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ed58",
+              "site": "0046ed63",
+              "offset": 0
+            }
+          ]
+        },
+        "0046ed58": {
+          "tu": "src/share/winsound.c",
+          "public": "dump_sound_buffers_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046edb8": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_sound_duplicates_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        },
+        "0046ee28": {
+          "tu": "src/share/winsound.c",
+          "public": "collect_finished_sounds_",
+          "source_sha256": "463e12b4ca59ed1b90f8741de7286376864c69bd0c362abf2e0af3cdc0bfe015",
+          "base": "00580000",
+          "size": 6144,
+          "alignment": 4,
+          "proof": "full-buffer clear and second reader",
+          "witnesses": [
+            {
+              "reader": "0046eeb0",
+              "site": "0046ef31",
+              "offset": 0
+            },
+            {
+              "reader": "0046ec98",
+              "site": "0046ec9e",
+              "offset": 8
+            }
+          ]
+        }
+      },
+      "held": {
+        "00424540": "STRICT"
+      }
+    },
+    "held_mem": {
+      "tus": [
+        "mem"
+      ],
+      "error": "lost D39 consumer 0042b4d0 (withdrawal requires a decision)"
+    },
+    "held_control": {
+      "tus": [
+        "control"
+      ],
+      "error": "lost D39 consumer 004093e0 (withdrawal requires a decision)"
+    },
+    "held_sound": {
+      "tus": [
+        "winsound"
+      ],
+      "error": "lost D39 consumer 0046ec98 (withdrawal requires a decision)"
+    }
+  }
+}

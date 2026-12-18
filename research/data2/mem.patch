@@ -1,0 +1,404 @@
+diff --git a/src/main/mem.c b/src/main/mem.c
+--- a/src/main/mem.c
++++ b/src/main/mem.c
+@@ -30,7 +30,7 @@
+     Packet root;
+ } heap;
+ #pragma pack()
+-/* UNRESOLVED: boundary needs review */
++/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
+ void MemError(int code, char *msg)
+ {
+     debug_error(msg);
+diff --git a/src/main/optdispl.c b/src/main/optdispl.c
+--- a/src/main/optdispl.c
++++ b/src/main/optdispl.c
+@@ -4,7 +4,7 @@
+ #include "video.h"
+ #include "mdkmem.h"
+ #include "mouse.h"
+-extern int display_row;
++static int display_row;
+ 
+ 
+ 
+diff --git a/src/main/opthelp.c b/src/main/opthelp.c
+--- a/src/main/opthelp.c
++++ b/src/main/opthelp.c
+@@ -5,7 +5,7 @@
+ #include "mouse.h"
+ #include "video.h"
+ #include "3d_snd2.h"
+-extern int previous_mode;
++static int previous_mode;
+ 
+ /* 00425e70 */
+ void opthelp_init(void)
+diff --git a/src/main/options.c b/src/main/options.c
+--- a/src/main/options.c
++++ b/src/main/options.c
+@@ -5,7 +5,8 @@
+ #include "video.h"
+ #include "mdkmem.h"
+ extern int archive_open, front_row, playing_intro, intro_active;
+-extern int requested_level, can_skip, resume_available, slide_index;
++extern int slide_index;
++static float intro_time;
+ #include "mdkfile.h"
+ #include "savegame.h"
+ #include "player.h"
+@@ -17,11 +18,8 @@
+ 
+ 
+ 
+-
+-
+-
+-
+-extern struct Movie movie;
++static struct Movie movie;
++static int can_skip, resume_available;
+ #include "3d_snd2.h"
+ #include "keys.h"
+ #include "mouse.h"
+@@ -100,6 +98,8 @@
+         binfile_get_raw("INTRO1A", &first_intro);
+     }
+ }
++
++static int requested_level;
+ 
+ /* 0042618c */
+ void options_init(int intro)
+@@ -233,7 +233,7 @@
+ extern int fire_ticks, on_target_ticks, rounds_fired, hits, headshots;
+ extern int enemies_created, enemies_killed;
+ 
+-extern float slide_time, intro_time;
++extern float slide_time;
+ float measure_speed(void);
+ 
+ 
+diff --git a/src/main/optkey.c b/src/main/optkey.c
+--- a/src/main/optkey.c
++++ b/src/main/optkey.c
+@@ -2,7 +2,7 @@
+ #include "menu.h"
+ #include "keybindings.h"
+ #include "mouse.h"
+-extern int capturing, key_row;
++static int capturing, key_row;
+ extern char english_keys[], french_keys[], german_keys[];
+ 
+ char *lookup_string(char *);
+diff --git a/src/main/optjoy.c b/src/main/optjoy.c
+--- a/src/main/optjoy.c
++++ b/src/main/optjoy.c
+@@ -2,13 +2,12 @@
+ #include <string.h>
+ #include "menu.h"
+ 
+-extern int joy_row, joy_buttons, joy_axes;
++static int joy_row, joy_buttons, saved_joyon;
+ 
+ #include "joystick.h"
+ #include "mouse.h"
+-extern struct Joystick joy_sample;
+-extern int joy_button, saved_joyon;
+-extern unsigned char joy_limit;
++static struct Joystick joy_sample;
++static unsigned char joy_limit;
+ void joystick_caps(int *, int *);
+ void update_joystick(void);
+ 
+@@ -68,12 +67,14 @@
+ 
+ #undef BUTTON_X
+ 
++static int joy_column, joy_axes;
++
+ /* 00428454 */
+ void open_joystick(void)
+ {
+     menu_mode = 3;
+     joy_row = 0;
+-    joy_button = 0;
++    joy_column = 0;
+     joy_sample = live_joystick;
+     joy_limit = 6;
+     saved_joyon = joyon;
+@@ -159,7 +160,7 @@
+                     i = (mouse.pointer_x - (428 - joy_buttons*16/2))/16;
+                     if (i >= joy_buttons) i = joy_buttons - 1;
+                     if (i < 0) i = 0;
+-                    joy_button = i;
++                    joy_column = i;
+                 }
+             }
+         }
+@@ -177,7 +178,7 @@
+             if (joy_row >= 4 && joy_row < joy_axes + 4)
+                 cycle_joy_axis(joy_row, -1);
+             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
+-                if (--joy_button < 0) joy_button = joy_buttons - 1;
++                if (--joy_column < 0) joy_column = joy_buttons - 1;
+             }
+         }
+         if (options_right()) {
+@@ -194,7 +195,7 @@
+             if (joy_row >= 4 && joy_row < joy_axes + 4)
+                 cycle_joy_axis(joy_row, 1);
+             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
+-                if (++joy_button >= joy_buttons) joy_button = 0;
++                if (++joy_column >= joy_buttons) joy_column = 0;
+             }
+         }
+         if (options_click()) {
+@@ -216,7 +217,7 @@
+             if (joy_row >= 4 && joy_row < joy_axes + 4)
+                 cycle_joy_axis(joy_row, 1);
+             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
+-                toggle_joy_button(joy_row - (joy_axes + 4), joy_button);
++                toggle_joy_button(joy_row - (joy_axes + 4), joy_column);
+             }
+         }
+     }
+@@ -235,7 +236,7 @@
+             if (binding[j] & (1 << i)) buttons |= 1 << j;
+         sprintf(action, "JOY_B%c", 'A'+i);
+         if (joy_axes + 4 + i == joy_row)
+-            joy_button_row(i, action, buttons, joy_buttons, joy_button);
++            joy_button_row(i, action, buttons, joy_buttons, joy_column);
+         else
+             joy_button_row(i, action, buttons, joy_buttons, -1);
+     }
+diff --git a/src/main/optload.c b/src/main/optload.c
+--- a/src/main/optload.c
++++ b/src/main/optload.c
+@@ -4,6 +4,8 @@
+ #include <stdlib.h>
+ #include "mdkmem.h"
+ #include "menu.h"
++static int last_save;
++static unsigned repeat_at;
+ #include "video.h"
+ #include "mdkfile.h"
+ #include "savegame.h"
+@@ -15,20 +17,18 @@
+ 
+ 
+ 
+-
+-
+ #pragma pack(1)
+ struct PreviewSize { int width, height; };
+ typedef char SaveName[9];
+ #pragma pack()
+-extern int save_count, save_row, save_status, bad_save, save_mouse_active, last_save;
++extern int save_count, save_row, save_status, bad_save;
+ extern SaveName *save_names;
+ extern unsigned char *save_luts, *previews[6];
+ 
+-extern struct PreviewSize preview_sizes[6];
+-extern unsigned repeat_at;
++static struct PreviewSize preview_sizes[6];
++static struct { int level, health, deaths, state; } saved;
++static int save_mouse_active;
+ extern int repeat_key;
+-
+ 
+ 
+ 
+@@ -207,7 +207,6 @@
+ }
+ 
+ extern int save_top;
+-extern int save_level, save_health, save_deaths, save_state;
+ extern Thumbnail save_preview;
+ 
+ int key_character(int);
+@@ -292,25 +291,25 @@
+     if (save_row != last_save) {
+         sprintf(name, "%s.SAV", save_names[save_row]);
+         SavePath(name, path);
+-        save_status = previewSave(path, &save_preview, &save_level, &save_health,
+-                                   &save_deaths, &save_state);
++        save_status = previewSave(path, &save_preview, &saved.level, &saved.health,
++                                 &saved.deaths, &saved.state);
+         bad_save = !save_status;
+         last_save = save_row;
+         if (save_status) {
+-            if (save_state >= 1000)
++            if (saved.state >= 1000)
+                 setPalette(save_preview.palette);
+             else
+-                setPalette(save_luts + (save_level+1)*768);
++                setPalette(save_luts + (saved.level+1)*768);
+         }
+     }
+ 
+     start_frame();
+     if (bad_save)
+         gf_text_smallleft(0, 10, 354, gf_text_find("SVBAD"));
+-    else if (save_state < 1000) {
+-        if (previews[save_level])
+-            draw_picture(450 - (preview_sizes[save_level].width >> 1), 103,
+-                         preview_sizes[save_level].width, preview_sizes[save_level].height, previews[save_level]);
++    else if (saved.state < 1000) {
++        if (previews[saved.level])
++            draw_picture(450 - (preview_sizes[saved.level].width >> 1), 103,
++                         preview_sizes[saved.level].width, preview_sizes[saved.level].height, previews[saved.level]);
+     } else {
+         draw_picture(418, 103, 64, 45, save_preview.image[0]);
+     }
+diff --git a/src/main/optmenu.c b/src/main/optmenu.c
+--- a/src/main/optmenu.c
++++ b/src/main/optmenu.c
+@@ -3,9 +3,9 @@
+ #include "mdkmem.h"
+ #include "3d_snd2.h"
+ #include "mouse.h"
+-extern int menu_row, lock_controls;
++static int menu_row;
++extern int lock_controls;
+ extern byte *saved_palette;
+-
+ 
+ 
+ 
+diff --git a/src/main/optmouse.c b/src/main/optmouse.c
+--- a/src/main/optmouse.c
++++ b/src/main/optmouse.c
+@@ -5,11 +5,9 @@
+ /* Mac spellings with the established PC linkage names. */
+ #define click_a cycle_mouse_axis
+ 
+-
+-extern int mouse_row, mouse_buttons, mouse_axes;
++static int mouse_row, mouse_buttons;
+ 
+ #include "mouse.h"
+-extern int mouse_column;
+ 
+ 
+ void test_mouse(void)
+@@ -73,12 +71,14 @@
+ 
+ #undef BUTTON_X
+ 
++static int mouse_col, mouse_axes;
++
+ /* 0042a0d4 */
+ void open_mouse(void)
+ {
+     menu_mode = 4;
+     mouse_row = 0;
+-    mouse_column = 0;
++    mouse_col = 0;
+     mouse_axes = 3;
+     mouse_buttons = 4;
+ }
+@@ -156,7 +156,7 @@
+                 i = (mouse.pointer_x - (428 - mouse_buttons*16/2))/16;
+                 if (i >= mouse_buttons) i = mouse_buttons - 1;
+                 if (i < 0) i = 0;
+-                mouse_column = i;
++                mouse_col = i;
+             }
+         }
+     }
+@@ -174,7 +174,7 @@
+         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
+             click_a(mouse_row, -1);
+         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
+-            if (--mouse_column < 0) mouse_column = mouse_buttons - 1;
++            if (--mouse_col < 0) mouse_col = mouse_buttons - 1;
+         }
+     }
+     if (options_right()) {
+@@ -191,7 +191,7 @@
+         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
+             click_a(mouse_row, 1);
+         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
+-            if (++mouse_column >= mouse_buttons) mouse_column = 0;
++            if (++mouse_col >= mouse_buttons) mouse_col = 0;
+         }
+     }
+     if (options_click()) {
+@@ -213,7 +213,7 @@
+         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
+             click_a(mouse_row, 1);
+         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
+-            toggle_mouse_button(mouse_row - (mouse_axes + 4), mouse_column);
++            toggle_mouse_button(mouse_row - (mouse_axes + 4), mouse_col);
+         }
+     }
+     start_frame();
+@@ -229,7 +229,7 @@
+             if (binding[j] & (1 << i)) buttons |= 1 << j;
+         sprintf(action, "JOY_B%c", 'A'+i);
+         if (mouse_axes + 4 + i == mouse_row)
+-            mouse_menu_row(i, action, buttons, mouse_buttons, mouse_column);
++            mouse_menu_row(i, action, buttons, mouse_buttons, mouse_col);
+         else
+             mouse_menu_row(i, action, buttons, mouse_buttons, -1);
+     }
+diff --git a/src/main/optperf.c b/src/main/optperf.c
+--- a/src/main/optperf.c
++++ b/src/main/optperf.c
+@@ -2,22 +2,22 @@
+ #include <stdio.h>
+ #include "menu.h"
+ #include "mdkmem.h"
++static int test_done;
+ #include "materials.h"
+ #include "mdkstate.h"
+ #include "keys.h"
+ #include "control_data.h"
+ #include "ddraw_pc.h"
+ 
+-extern matdef test_texture;
++#include "win_types.h"
++static matdef test_texture;
+ extern DrawCaps dd_hardware_caps;
+ 
+ 
+-
+-
+-extern unsigned char *test_pixels;
+-extern float time_total, elapsed;
++static unsigned char *test_pixels;
++static float time_total, elapsed;
+ extern int pointer_x, pointer_y;
+-extern int frame_total, paused, test_done;
++static int total_frames, paused;
+ void set_palette(unsigned char *, int);
+ 
+ 
+@@ -122,7 +122,7 @@
+     set_palette(menu_palette, 3);
+     create_texture(&test_texture);
+     time_total = 0;
+-    frame_total = 0;
++    total_frames = 0;
+     elapsed = 0;
+     paused = 0;
+ }
+@@ -294,13 +294,13 @@
+         gf_text_bigcen(0, 31, gf_text_find("PRF_TEST"));
+         optperf_draw();
+         elapsed += g_timing.g_frame_dt;
+-        ++frame_total;
++        ++total_frames;
+         time_total += g_timing.scale;
+-        average = time_total / frame_total;
++        average = time_total / total_frames;
+         if (average <= 0.1) average = 0.1;
+-        if (frame_total > 3600) {
++        if (total_frames > 3600) {
+             time_total = average;
+-            frame_total = 1;
++            total_frames = 1;
+         }
+         gf_text_smallleft(0, 10, 100, gf_text_find("PRF_P90"));
+         gf_text_smallleft(0, 10, 122, gf_text_find("PRF_P166"));

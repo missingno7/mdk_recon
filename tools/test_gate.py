@@ -921,7 +921,7 @@ class Proof(unittest.TestCase):
     def test_d51_uncalled_reviews(self):
         review = load_json(funcmap.UNCALLED_REVIEWS)
         names = {va for va,f in self.funcs.items() if f.get("held_evidence","").startswith("D51")}
-        self.assertEqual(names,{0x420040,0x4217a0,0x4232b0,0x479160})
+        self.assertEqual(names,{0x4082f0,0x420040,0x4217a0,0x4232b0,0x479160})
         self.assertEqual(names,{int(va,16) for va in review["entries"]})
         self.assertTrue(all(not self.funcs[va]["eligible"] and not self.funcs[va]["callers"] for va in names))
         clean = lambda: {k:{n:v for n,v in f.items() if n not in ("held_evidence","review_tu","review_public")}

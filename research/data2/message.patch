@@ -1,0 +1,19 @@
+diff --git a/src/main/message.c b/src/main/message.c
+--- a/src/main/message.c
++++ b/src/main/message.c
+@@ -1,5 +1,6 @@
+ /* Inferred path: main/message.c. */
+ #include "gf_text.h"
++#include "win_types.h"
+ 
+ extern int stereo, stereo_eye;
+ 
+@@ -20,7 +21,7 @@
+ #pragma pack()
+ 
+ /* The queue and display state share a single 144-byte record. */
+-extern MESSAGES msg;
++MESSAGES msg;
+ 
+ #define ZOOM_TIME 0.5
+ #define ZOOM_IN 1
