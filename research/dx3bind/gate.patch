@@ -1,0 +1,22 @@
+--- a/tools/compare.py
++++ b/tools/compare.py
+@@ -370,6 +370,19 @@
+             add = struct.unpack_from("<I",got,i)[0]
+             target = self.resolve(f, add, (si,lo if public is None else public))
+             label = self.m.target_name(f)
++            # DX3 formats are COFF data in AUTO. No catalog or runtime binding.
++            if (target is None and self.tu == "src/share/wininput.c"
++                    and self.img.name == "mdkd3d" and self.m.dialect == "intel"
++                    and va == 0x46ea04 and hi-lo == 484 and public == lo
++                    and self.publics.get("init_direct_input_") == (si, lo, False)
++                    and self.placed.get("init_direct_input_") == va
++                    and (site, label) in ((0x46eb28, "_c_dfDIMouse"),
++                                          (0x46eb62, "_c_dfDIKeyboard"))
++                    and label not in self.publics and f.target[0] == 6
++                    and f.loc == 9 and not f.self_rel and add == f.disp == 0):
++                import dx3sdk
++                target = dx3sdk.verify(self.img, self.funcs, label)
++                self.depend(label, target, "dx3-format")
+             if target is None:
+                 missing.append(f"{site:08x} {label}")
+                 if f.target[0]&3==2 and label not in self.publics and not label.startswith("__imp_"):
