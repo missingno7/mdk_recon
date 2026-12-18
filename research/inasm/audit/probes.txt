@@ -1,0 +1,133 @@
+Unlinked diagnostic functions, code operands before fixups. Header as in src, varying the FLDCW contract.
+#include "inasm_pc.h"
+unsigned probe(unsigned a,unsigned b,unsigned c,unsigned d) {
+    inasm_fldcw();
+    return a + b + c + d;
+}
+unsigned second(unsigned a,unsigned b) { inasm_fldcw(); return b; }
+unsigned first(unsigned a) { inasm_fldcw(); return a; }
+unsigned third(unsigned a,unsigned b,unsigned c) { inasm_fldcw(); return c; }
+unsigned fourth(unsigned a,unsigned b,unsigned c,unsigned d) { inasm_fldcw(); return d; }
+unsigned fifth(unsigned a,unsigned b,unsigned c,unsigned d) { return a+b+c+d; }
+
+header
+probe_ push ebp / mov ebp, esp / push esi / push edi / mov esi, eax / mov edi, edx / fldcw word ptr [0] / lea eax, [esi + edi] / add eax, ebx / add eax, ecx / lea esp, [ebp - 8] / pop edi / pop esi / pop ebp / ret / lea eax, [eax]
+second_ push ebp / mov ebp, esp / push ecx / mov ecx, edx / fldcw word ptr [0] / mov eax, ecx / lea esp, [ebp - 4] / pop ecx / pop ebp / ret
+first_ push ebp / mov ebp, esp / push ecx / push edx / mov ecx, eax / fldcw word ptr [0] / mov eax, ecx / lea esp, [ebp - 8] / pop edx / pop ecx / pop ebp / ret / mov eax, eax
+third_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ebx / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ecx / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+no modify
+probe_ push ebp / mov ebp, esp / push esi / mov esi, eax / fldcw word ptr [0] / lea eax, [esi + edx] / add eax, ebx / add eax, ecx / lea esp, [ebp - 4] / pop esi / pop ebp / ret / lea eax, [eax]
+second_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, edx / mov esp, ebp / pop ebp / ret / nop
+first_ push ebp / mov ebp, esp / push edx / mov edx, eax / fldcw word ptr [0] / mov eax, edx / lea esp, [ebp - 4] / pop edx / pop ebp / ret
+third_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ebx / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ecx / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+no clauses
+probe_ push ebp / mov ebp, esp / push esi / mov esi, eax / fldcw word ptr [0] / lea eax, [esi + edx] / add eax, ebx / add eax, ecx / lea esp, [ebp - 4] / pop esi / pop ebp / ret / lea eax, [eax]
+second_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, edx / mov esp, ebp / pop ebp / ret / nop
+first_ push ebp / mov ebp, esp / push edx / mov edx, eax / fldcw word ptr [0] / mov eax, edx / lea esp, [ebp - 4] / pop edx / pop ebp / ret
+third_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ebx / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ecx / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+empty
+probe_ push ebp / mov ebp, esp / push esi / mov esi, eax / fldcw word ptr [0] / lea eax, [esi + edx] / add eax, ebx / add eax, ecx / lea esp, [ebp - 4] / pop esi / pop ebp / ret / lea eax, [eax]
+second_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, edx / mov esp, ebp / pop ebp / ret / nop
+first_ push ebp / mov ebp, esp / push edx / mov edx, eax / fldcw word ptr [0] / mov eax, edx / lea esp, [ebp - 4] / pop edx / pop ebp / ret
+third_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ebx / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ecx / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+exact
+probe_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / fldcw word ptr [0] / add eax, ecx / mov esp, ebp / pop ebp / ret / nop
+second_ push ebp / mov ebp, esp / mov eax, edx / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / nop
+first_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / lea eax, [eax]
+third_ push ebp / mov ebp, esp / mov eax, ebx / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / mov eax, ecx / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+exact EDX
+probe_ push ebp / mov ebp, esp / push esi / mov esi, edx / add eax, esi / add eax, ebx / fldcw word ptr [0] / add eax, ecx / lea esp, [ebp - 4] / pop esi / pop ebp / ret
+second_ push ebp / mov ebp, esp / mov eax, edx / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / nop
+first_ push ebp / mov ebp, esp / push edx / fldcw word ptr [0] / lea esp, [ebp - 4] / pop edx / pop ebp / ret
+third_ push ebp / mov ebp, esp / mov eax, ebx / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / mov eax, ecx / fldcw word ptr [0] / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+ECX
+probe_ push ebp / mov ebp, esp / push esi / push edi / mov esi, eax / mov edi, ebx / mov ebx, ecx / fldcw word ptr [0] / lea eax, [esi + edx] / add eax, edi / add eax, ebx / lea esp, [ebp - 8] / pop edi / pop esi / pop ebp / ret / nop
+second_ push ebp / mov ebp, esp / push ecx / fldcw word ptr [0] / mov eax, edx / lea esp, [ebp - 4] / pop ecx / pop ebp / ret / mov eax, eax
+first_ push ebp / mov ebp, esp / push ecx / push edx / mov edx, eax / fldcw word ptr [0] / mov eax, edx / lea esp, [ebp - 8] / pop edx / pop ecx / pop ebp / ret / mov eax, eax
+third_ push ebp / mov ebp, esp / push ecx / fldcw word ptr [0] / mov eax, ebx / lea esp, [ebp - 4] / pop ecx / pop ebp / ret / mov eax, eax
+fourth_ push ebp / mov ebp, esp / mov edx, ecx / fldcw word ptr [0] / mov eax, edx / mov esp, ebp / pop ebp / ret / lea eax, [eax]
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+EDX parameter
+probe_ push ebp / mov ebp, esp / push esi / push edi / mov edi, eax / mov esi, edx / fldcw word ptr [0] / lea eax, [edi + esi] / add eax, ebx / add eax, ecx / lea esp, [ebp - 8] / pop edi / pop esi / pop ebp / ret / lea eax, [eax]
+second_ push ebp / mov ebp, esp / push ecx / mov ecx, edx / fldcw word ptr [0] / mov eax, ecx / lea esp, [ebp - 4] / pop ecx / pop ebp / ret
+third_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ebx / mov esp, ebp / pop ebp / ret / nop
+fourth_ push ebp / mov ebp, esp / fldcw word ptr [0] / mov eax, ecx / mov esp, ebp / pop ebp / ret / nop
+fifth_ push ebp / mov ebp, esp / add eax, edx / add eax, ebx / add eax, ecx / mov esp, ebp / pop ebp / ret
+
+#include "inasm.h"
+void dot(Point3D *a, Point3D *b, float *r) { *r = a->x*b->x+a->y*b->y+a->z*b->z; }
+void plane(Point3D *a, Plane3D *b, float *r) { *r = a->x*b->A+a->y*b->B+a->z*b->C+b->D; }
+void plane2(Point3D *a, Plane3D *b, float *r) { *r = (a->x*b->A+a->z*b->C)+(a->y*b->B+b->D); }
+struct align {char a; unsigned b;};
+unsigned layout(void) {return sizeof(struct align);}
+#include <string.h>
+int string_case(char *s) {return strlen(s);}
+#ifdef __INLINE_FUNCTIONS__
+int intrinsic_enabled(void) {return 1;}
+#endif
+
+dot_ push ebp / mov ebp, esp / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax] / fmul dword ptr [edx] / faddp st(1) / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / faddp st(1) / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret / lea eax, [eax]
+plane_ push ebp / mov ebp, esp / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax] / fmul dword ptr [edx] / faddp st(1) / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / faddp st(1) / fadd dword ptr [edx + 0xc] / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret
+plane2_ push ebp / mov ebp, esp / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / fld dword ptr [eax] / fmul dword ptr [edx] / faddp st(1) / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fadd dword ptr [edx + 0xc] / faddp st(1) / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret
+layout_ push ebp / mov ebp, esp / mov eax, 8 / mov esp, ebp / pop ebp / ret
+string_case_ push ebp / mov ebp, esp / push ecx / push edi / mov edi, eax / sub ecx, ecx / dec ecx / xor eax, eax / repne scasb al, byte ptr es:[edi] / not ecx / dec ecx / mov eax, ecx / lea esp, [ebp - 8] / pop edi / pop ecx / pop ebp / ret / mov eax, eax
+intrinsic_enabled_ push ebp / mov ebp, esp / mov eax, 1 / mov esp, ebp / pop ebp / ret
+
+void inasm_MAT_dot(Point3D *a, Point3D *b, float *result) {
+ float x = a->x*b->x, y = a->y*b->y, z = a->z*b->z;
+ *result = (y+x)+z;
+}
+ordinary inasm_MAT_dot_ 36 body occurrences 1 push ebp / mov ebp, esp / sub esp, 0xc / fld dword ptr [eax] / fmul dword ptr [edx] / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / fxch st(1) / faddp st(2) / faddp st(1) / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret / mov eax, eax
+ordinary cyl_bsp_coll_node_ 1436 body occurrences 0 
+__inline  inasm_MAT_dot_ 36 body occurrences 1 push ebp / mov ebp, esp / sub esp, 0xc / fld dword ptr [eax] / fmul dword ptr [edx] / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / fxch st(1) / faddp st(2) / faddp st(1) / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret / mov eax, eax
+__inline  cyl_bsp_coll_node_ 1492 body occurrences 0 
+
+void inasm_MAT_planedist(Point3D *a, Plane3D *b, float *result) {
+ float x = a->x*b->A, y = a->y*b->B, z = a->z*b->C;
+ *result = (z+x)+(y+b->D);
+}
+ordinary inasm_MAT_planedist_ 40 body occurrences 1 push ebp / mov ebp, esp / sub esp, 0xc / fld dword ptr [eax] / fmul dword ptr [edx] / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / fxch st(1) / fadd dword ptr [edx + 0xc] / fxch st(1) / faddp st(2) / faddp st(1) / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret / nop
+ordinary BSP_PlaceObjects_ 1936 body occurrences 0 
+__inline  inasm_MAT_planedist_ 40 body occurrences 1 push ebp / mov ebp, esp / sub esp, 0xc / fld dword ptr [eax] / fmul dword ptr [edx] / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / fxch st(1) / fadd dword ptr [edx + 0xc] / fxch st(1) / faddp st(2) / faddp st(1) / fstp dword ptr [ebx] / mov esp, ebp / pop ebp / ret / nop
+__inline  BSP_PlaceObjects_ 2020 body occurrences 0 
+mdkd3d 0x401cc6 fnstcw word ptr [0x4d3a3c] / mov eax, dword ptr [0x4d3a3c] / mov edx, 0xf00 / and ah, 0xf0 / mov ecx, 1 / or ah, 0xf / mov word ptr [0x4d1b54], dx / mov dword ptr [0x4d3a3c], eax / fldcw word ptr [0x4d3a3c] / fnstcw word ptr [0x4d3a3c] / or dword ptr [0x4d3a3c], 0xc00 / fldcw word ptr [0x4d3a3c] / mov dword ptr [0x5742d0], ecx / xor edx, edx / mov dword ptr [0x5742d4], ecx / mov dword ptr [0x57425e], edx / mov edx, ecx
+mdkd3d 0x43a4bc push ebp / mov ebp, esp / push edx / mov eax, dword ptr [0x5742f0] / xor ah, ah / cmp eax, 5 / jb 0x43a4d1 / cmp eax, 0xf / jbe 0x43a4d9 / xor eax, eax / lea esp, [ebp - 4] / pop edx / pop ebp / ret / rdtsc / lea esp, [ebp - 4] / pop edx / pop ebp / ret / lea eax, [eax]
+mdk95 0x40104a fnstcw word ptr [0x4a1e34] / mov eax, dword ptr [0x4a1e34] / mov edx, 0xf00 / and ah, 0xf0 / mov ecx, 1 / or ah, 0xf / mov word ptr [0x49ff54], dx / mov dword ptr [0x4a1e34], eax / fldcw word ptr [0x4a1e34] / fnstcw word ptr [0x4a1e34] / or dword ptr [0x4a1e34], 0xc00 / fldcw word ptr [0x4a1e34] / mov dword ptr [0x541500], ecx / xor edx, edx / mov dword ptr [0x541504], ecx / mov dword ptr [0x54148e], edx / mov edx, ecx
+mdk95 0x42fecc push ebp / mov ebp, esp / push edx / mov eax, dword ptr [0x541520] / xor ah, ah / cmp eax, 5 / jb 0x42fee1 / cmp eax, 0xf / jbe 0x42fee9 / xor eax, eax / lea esp, [ebp - 4] / pop edx / pop ebp / ret / rdtsc / lea esp, [ebp - 4] / pop edx / pop ebp / ret / lea eax, [eax]
+mdk3dfx 0x401c7a fnstcw word ptr [0x4c4e8c] / mov eax, dword ptr [0x4c4e8c] / mov edx, 0xf00 / and ah, 0xf0 / mov ecx, 1 / or ah, 0xf / mov word ptr [0x4c2fa4], dx / mov dword ptr [0x4c4e8c], eax / fldcw word ptr [0x4c4e8c] / fnstcw word ptr [0x4c4e8c] / or dword ptr [0x4c4e8c], 0xc00 / fldcw word ptr [0x4c4e8c] / mov dword ptr [0x5396c4], ecx / xor edx, edx / mov dword ptr [0x5396c8], ecx / mov dword ptr [0x539652], edx / mov edx, ecx
+mdk3dfx 0x43162c push ebp / mov ebp, esp / push edx / mov eax, dword ptr [0x5396e4] / xor ah, ah / cmp eax, 5 / jb 0x431641 / cmp eax, 0xf / jbe 0x431649 / xor eax, eax / lea esp, [ebp - 4] / pop edx / pop ebp / ret / rdtsc / lea esp, [ebp - 4] / pop edx / pop ebp / ret / lea eax, [eax]
+mdkd3d 0x4094ab mov eax, edx / fstp dword ptr [0x4d4e6c] / fld dword ptr [eax] / fmul dword ptr [edx] / fld dword ptr [eax + 4] / fmul dword ptr [edx + 4] / fld dword ptr [eax + 8] / fmul dword ptr [edx + 8] / fxch st(1) / faddp st(2) / faddp st(1) / fstp dword ptr [ebx] / fld dword ptr [0x4d4e54]
+mdkd3d 0x46e1e8 push ebp / mov ebp, esp / push ecx / mov ecx, ebx / fld dword ptr [edx] / fmul dword ptr [eax] / fld dword ptr [edx] / fmul dword ptr [eax + 0x10] / fld dword ptr [edx] / fmul dword ptr [eax + 0x20] / fld dword ptr [edx + 4] / fmul dword ptr [eax + 4] / fld dword ptr [edx + 4] / fmul dword ptr [eax + 0x14] / fld dword ptr [edx + 4] / fmul dword ptr [eax + 0x24] / fxch st(2) / faddp st(5) / faddp st(3) / faddp st(1) / fld dword ptr [edx + 8] / fmul dword ptr [eax + 8] / fld dword ptr [edx + 8] / fmul dword ptr [eax + 0x18] / fld dword ptr [edx + 8] / fmul dword ptr [eax + 0x28] / fxch st(2) / faddp st(5) / faddp st(3) / faddp st(1) / fxch st(2) / fadd dword ptr [eax + 0xc] / fxch st(1) / fadd dword ptr [eax + 0x1c] / fxch st(2) / fadd dword ptr [eax + 0x2c] / fxch st(1) / fstp dword ptr [ebx] / fstp dword ptr [ebx + 8] / fstp dword ptr [ebx + 4] / fld dword ptr [ecx + 4] / fcomp dword ptr [ecx + 8]
+mdkd3d 0x410c57 fstp dword ptr [ebp - 0x10] / mov eax, dword ptr [ebp - 0x10] / mov edx, dword ptr [ebp + 0xc] / mov dword ptr [0x4d3a38], eax / fld dword ptr [0x4d3a38] / fistp dword ptr [0x4d3a38] / mov eax, dword ptr [0x4d3a38] / mov ebx, eax / xor eax, eax / xor ecx, ecx / mov cl, byte ptr [edx]
+mdkd3d 0x46f759 mov eax, 0x581c28 / mov ecx, 0x280 / mov esi, dword ptr [ebp - 0x28] / mov edi, dword ptr [ebp - 0x24] / sub ecx, 2 / xor ebx, ebx / xor edx, edx / mov bl, byte ptr [esi + ecx] / mov dl, byte ptr [ecx + esi + 1] / mov bx, word ptr [eax + ebx*2] / mov dx, word ptr [eax + edx*2] / mov word ptr [edi + ecx*2], bx / mov word ptr [edi + ecx*2 + 2], dx / sub ecx, 2 / jae 0x46f76c / mov edi, dword ptr [ebp - 0x28] / mov eax, dword ptr [ebp - 0x34] / mov edx, dword ptr [ebp - 0x24] / mov ecx, dword ptr [ebp - 0x2c]
+mdkd3d 0x46fa59 mov eax, 0x581c28 / mov dword ptr [ebp - 0x18], edx / lea ebx, [edx + edx] / mov edi, dword ptr [ebp - 0x1c] / sub ebx, 0x4b0 / push ebp / mov ebp, eax
+mdkd3d 0x46fae0 push ebp / mov ebp, esp / push ecx / push esi / push edi / mov edi, eax / mov eax, 0x581c28 / mov esi, edx / push ebp / push ebx / mov ebp, eax / xor eax, eax / xor ebx, ebx
+mdkd3d 0x42db7b pushfd / pop eax / mov ebx, eax / xor eax, 0x200000 / push eax / popfd / pushfd / pop eax / push ebx / popfd / and eax, 0x200000 / and ebx, 0x200000 / xor ecx, ecx / cmp eax, ebx / setne cl / test ecx, ecx / jne 0x42dbd1 / xor ax, ax / sahf / mov ax, 5 / mov bx, 2 / div bl / lahf / xor ecx, ecx / cmp ah, 2 / sete cl / test ecx, ecx / jne 0x42dbca
+mdkd3d 0x42dbd1 lea ebx, [ebp - 0x2c] / xor ah, ah / xor edx, edx / mov byte ptr [ebp - 0x1c], ah / xor eax, eax / mov dword ptr [ebp - 0x18], edx / mov edi, ebx / cpuid / mov dword ptr [edi], eax / mov dword ptr [edi + 4], ebx / mov dword ptr [edi + 8], edx / mov dword ptr [edi + 0xc], ecx
+mdkd3d 0x42dc19 lea ebx, [ebp - 0x2c] / mov eax, 1 / mov edi, ebx / cpuid / mov dword ptr [edi], eax / mov dword ptr [edi + 4], ebx / mov dword ptr [edi + 8], edx / mov dword ptr [edi + 0xc], ecx / xor eax, eax / mov al, byte ptr [ebp - 0x2b] / mov esi, dword ptr [ebp - 0x18]
+mdkd3d 0x42dc9a mov al, 0xc2 / pushf / cli / out 0x22, al / in al, 0x23 / popf / mov dh, al / mov byte ptr [ebp - 0x14], al / mov bl, al / mov al, 0xc2 / xor bl, 4 / pushf / cli / out 0x22, al / mov al, bl / out 0x23, al / popf / mov al, 0xc0 / xor ecx, ecx / pushf / cli / out 0x22, al / in al, 0x23 / popf / mov al, 0xc2 / xor esi, esi / pushf / cli / out 0x22, al / in al, 0x23 / popf / cmp al, dh / je 0x42dcdf
+mdkd3d 0x47789a push 0x477238 / push 0x477228 / call 0x485b80 / add esp, 8 / push 0x477088
+mdkd3d 0x46fc54 push ebp / mov ebp, esp / push ecx / push 0 / call dword ptr cs:[0x48f2c8] / mov dword ptr [0x57425e], 1 / lea esp, [ebp - 4] / pop ecx / pop ebp / ret / lea eax, [eax]
+mdkd3d 0x46f440 push ebp / mov ebp, esp / push ecx / push edx / call dword ptr cs:[0x48f28c] / lea esp, [ebp - 8] / pop edx / pop ecx / pop ebp / ret
+mdkd3d 0x485b80 mov eax, dword ptr [esp + 4] / mov ecx, dword ptr [esp + 8] / mov dword ptr [0x59a580], eax / mov dword ptr [0x59a59c], ecx / ret
+mdkd3d 0x42b440 mov eax, dword ptr [esp + 0x10] / cmp dword ptr [esp + 4], 0 / je 0x42b453 / mov eax, 1 / ret 0x10 / mov edx, dword ptr [esp + 8] / mov dword ptr [eax], edx / mov edx, dword ptr [esp + 0xc] / mov dword ptr [eax + 4], edx / xor eax, eax
+mdkd3d 0x420064 push ebp / mov ebp, esp / push ebx / push ecx / push edx / sub esp, 4 / mov ebx, 2 / mov edx, 1 / mov ecx, dword ptr [0x574c30] / mov dword ptr [ebp - 0x10], eax / lea eax, [ebp - 0x10] / call 0x47a614 / lea esp, [ebp - 0xc] / pop edx / pop ecx / pop ebx / pop ebp / ret

@@ -1,0 +1,223 @@
+event_loop_ 0 score      0 bytes     0 dist     0 size 1548/1548 same 100%  build/steer/base/main.c
+
+event_loop_ 0 score    213 bytes    49 dist    41 size 1548/1548 same 98%  build/steer/none/main.c
+-- 00401ccc original 0 compiled 1
+                                                | mov edx, 0xf00
+-- 00401cd1 original 1 compiled 1
+  mov edx, 0xf00                                | mov ecx, 1
+-- 00401cd9 original 1 compiled 1
+  mov ecx, 1                                    | mov word ptr [0], dx
+-- 00401ce1 original 1 compiled 1
+  mov word ptr [0], dx                          | xor edx, edx
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        |
+
+event_loop_ 0 score      0 bytes     0 dist     0 size 1548/1548 same 100%  build/steer/moved/main.c
+
+event_loop_ 0 score    213 bytes    49 dist    41 size 1548/1548 same 98%  build/steer/merge/main.c
+-- 00401ccc original 0 compiled 1
+                                                | mov edx, 0xf00
+-- 00401cd1 original 1 compiled 1
+  mov edx, 0xf00                                | mov ecx, 1
+-- 00401cd9 original 1 compiled 1
+  mov ecx, 1                                    | mov word ptr [0], dx
+-- 00401ce1 original 1 compiled 1
+  mov word ptr [0], dx                          | xor edx, edx
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        |
+
+event_loop_ 0 score    856 bytes  1140 dist   100 size 1556/1548 same 93%  build/steer/split/main.c
+-- 00401cd1 original 0 compiled 1
+                                                | and ah, 0xf0
+-- 00401cd6 original 2 compiled 0
+  and ah, 0xf0                                  | 
+  mov ecx, 1                                    | 
+-- 00401cf9 original 1 compiled 5
+  or dword ptr [0], 0xc00                       | mov ah, byte ptr [0]
+                                                | mov ecx, 1
+                                                | or ah, 0xc
+                                                | xor edx, edx
+                                                | mov byte ptr [0], ah
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        | 
+-- 00401e6e original 2 compiled 2
+  mov ah, byte ptr [0]                          | mov bl, byte ptr [0]
+  test ah, ah                                   | test bl, bl
+-- 00401e7c original 1 compiled 1
+  cmp ah, 8                                     | cmp bl, 8
+-- 00401ed5 original 1 compiled 1
+  je 0x401f8e                                   | je 0x401f90
+-- 00401f25 original 1 compiled 1
+  jne 0x401fbe                                  | jne 0x401fc0
+-- 00401f50 original 1 compiled 1
+  je 0x401fc5                                   | je 0x401fc7
+-- 00401f57 original 4 compiled 3
+  mov ch, byte ptr [0]                          | mov al, byte ptr [0]
+  test ch, ch                                   | test al, al
+  je 0x40210c                                   | je 0x40210e
+  mov al, ch                                    | 
+-- 00401f6b original 1 compiled 1
+  ja 0x401de3                                   | ja 0x401de8
+-- 00401f89 original 1 compiled 1
+  jmp 0x401de3                                  | jmp 0x401de8
+-- 00401f98 original 1 compiled 1
+  jne 0x401edb                                  | jne 0x401ee0
+-- 00401fa8 original 1 compiled 1
+  jne 0x401edb                                  | jne 0x401ee0
+-- 00401fb9 original 1 compiled 1
+  jmp 0x401ee3                                  | jmp 0x401ee8
+-- 00401fc0 original 1 compiled 1
+  jmp 0x401f2d                                  | jmp 0x401f32
+-- 00401ff0 original 1 compiled 1
+  je 0x401f57                                   | je 0x401f5c
+-- 00401ffb original 1 compiled 1
+  jmp 0x401f57                                  | jmp 0x401f5c
+... more regions
+
+event_loop_ 0 score    117 bytes    21 dist    24 size 1548/1548 same 99%  build/steer/loadarg/main.c
+-- 00401cf3 original 0 compiled 1
+                                                | xor edx, edx
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        |
+
+event_loop_ 0 score    528 bytes  1216 dist    60 size 1552/1548 same 98%  build/steer/modearg/main.c
+-- 00401ccc original 0 compiled 1
+                                                | mov edx, 0xf00
+-- 00401cd1 original 0 compiled 4
+                                                | mov ecx, 1
+                                                | and ah, 0xf0
+                                                | mov word ptr [0], dx
+                                                | or ah, 0xf
+-- 00401cd6 original 4 compiled 0
+  and ah, 0xf0                                  | 
+  mov ecx, 1                                    | 
+  or ah, 0xf                                    | 
+  mov word ptr [0], dx                          | 
+-- 004022c1 original 1 compiled 1
+  lea eax, [eax]                                | mov eax, eax
+
+event_loop_ 0 score    236 bytes    44 dist    48 size 1548/1548 same 98%  build/steer/asm_all/main.c
+-- 00401cd1 original 0 compiled 1
+                                                | and ah, 0xf0
+-- 00401cd6 original 2 compiled 0
+  and ah, 0xf0                                  | 
+  mov ecx, 1                                    | 
+-- 00401d09 original 0 compiled 3
+                                                | xor edx, edx
+                                                | mov ecx, 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        |
+
+event_loop_ 0 score     87 bytes    15 dist    18 size 1548/1548 same 99%  build/steer/s_pair/main.c
+-- 00401cd1 original 0 compiled 1
+                                                | and ah, 0xf0
+-- 00401cd6 original 1 compiled 1
+  and ah, 0xf0                                  | or ah, 0xf
+-- 00401cde original 1 compiled 0
+  or ah, 0xf                                    |
+
+event_loop_ 0 score    117 bytes    21 dist    24 size 1548/1548 same 99%  build/steer/v_c/main.c
+-- 00401cf3 original 0 compiled 1
+                                                | xor edx, edx
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        |
+
+event_loop_ 0 score      0 bytes     0 dist     0 size 1548/1548 same 100%  build/steer/v_aclean/main.c
+
+event_loop_ 0 score      0 bytes     0 dist     0 size 1548/1548 same 100%  build/steer/tv_aclean/main.c
+
+event_loop_ 0 score      0 bytes     0 dist     0 size 1548/1548 same 100%  build/steer/uv_aclean/main.c
+
+event_loop_ 0 score    213 bytes    49 dist    41 size 1548/1548 same 98%  build/steer/c_c/main.c
+-- 00401ccc original 0 compiled 1
+                                                | mov edx, 0xf00
+-- 00401cd1 original 1 compiled 1
+  mov edx, 0xf00                                | mov ecx, 1
+-- 00401cd9 original 1 compiled 1
+  mov ecx, 1                                    | mov word ptr [0], dx
+-- 00401ce1 original 1 compiled 1
+  mov word ptr [0], dx                          | xor edx, edx
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        |
+
+event_loop_ 0 score      0 bytes     0 dist     0 size 1548/1548 same 100%  build/steer/eax_default_value/main.c
+
+event_loop_ 0 score    424 bytes  1199 dist    48 size 1548/1548 same 98%  build/steer/eax_split/main.c
+-- 00401cf9 original 1 compiled 4
+  or dword ptr [0], 0xc00                       | mov eax, dword ptr [0]
+                                                | or ah, 0xc
+                                                | xor edx, edx
+                                                | mov dword ptr [0], eax
+-- 00401d09 original 0 compiled 1
+                                                | mov dword ptr [0], edx
+-- 00401d0f original 1 compiled 0
+  xor edx, edx                                  | 
+-- 00401d17 original 1 compiled 0
+  mov dword ptr [0], edx                        | 
+-- 004022c1 original 1 compiled 0
+  lea eax, [eax]                                |
+
+event_loop_ 0 score    760 bytes  1210 dist    89 size 1552/1548 same 97%  build/steer/trunc0volatile/main.c
+-- 00401cc6 original 0 compiled 1
+                                                | mov edx, 0xf00
+-- 00401ccc original 0 compiled 1
+                                                | mov word ptr [0], dx
+-- 00401cd1 original 1 compiled 0
+  mov edx, 0xf00                                | 
+-- 00401cd9 original 1 compiled 0
+  mov ecx, 1                                    | 
+-- 00401ce1 original 1 compiled 0
+  mov word ptr [0], dx                          | 
+-- 00401cf9 original 1 compiled 3
+  or dword ptr [0], 0xc00                       | mov edx, dword ptr [0]
+                                                | or dh, 0xc
+                                                | mov dword ptr [0], edx
+-- 00401d09 original 0 compiled 2
+                                                | xor ecx, ecx
+                                                | mov ebx, 1
+-- 00401d0f original 4 compiled 3
+  xor edx, edx                                  | mov dword ptr [0], ebx
+  mov dword ptr [0], ecx                        | mov edx, ebx
+  mov dword ptr [0], edx                        | mov dword ptr [0], ebx
+  mov edx, ecx                                  | 
+-- 004022c1 original 1 compiled 1
+  lea eax, [eax]                                | mov eax, eax
+
+present_indexed_frame_ 0 score      0 bytes     0 dist     0 size 488/488 same 100%  build/steer/base/winvideo.c
+
+present_indexed_frame_ 0 score      0 bytes     0 dist     0 size 488/488 same 100%  build/steer/none/winvideo.c
+
+showBitmap_ 0 score      0 bytes     0 dist     0 size 164/164 same 100%  build/steer/base/winvideo.c
+
+showBitmap_ 0 score      0 bytes     0 dist     0 size 164/164 same 100%  build/steer/none/winvideo.c
+
+expand_video_pixels_ 0 score      0 bytes     0 dist     0 size 128/128 same 100%  build/steer/base/winvideo.c
+
+expand_video_pixels_ 0 score      0 bytes     0 dist     0 size 128/128 same 100%  build/steer/none/winvideo.c

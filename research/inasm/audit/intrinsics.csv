@@ -1,0 +1,451 @@
+file,line,WC11 header,candidate,reason
+src/d3d/d3d_device.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/d3d/d3d_execute.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/d3d/gfxtback.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/d3d/optd3d.c,1,string.h,,system header may enable Watcom intrinsic expansion
+src/d3d/optd3d.c,245,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/d3d/optd3d.c,367,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/d3d/palette.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/d3d/texture.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/d3d/texture.c,601,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/include/stream_render.h,168,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/include/tr_damp.h,96,string.h,,system header may enable Watcom intrinsic expansion
+src/include/tr_damp.h,156,math.h,,system header may enable Watcom intrinsic expansion
+src/include/tr_damp.h,162,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/main/3d_sound.c,4,math.h,,system header may enable Watcom intrinsic expansion
+src/main/3d_sound.c,431,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,490,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,559,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,579,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,592,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,595,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/3d_sound.c,595,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/cdcheck.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/main/chunks.c,2,math.h,,system header may enable Watcom intrinsic expansion
+src/main/chunks.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/chunks.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/main/chunks.c,141,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,176,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,555,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,589,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,690,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,727,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,856,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,897,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,919,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,956,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,957,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,1183,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,1184,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,1185,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,1204,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/chunks.c,1348,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/col_lut.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/col_lut.c,80,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,2,math.h,,system header may enable Watcom intrinsic expansion
+src/main/control.c,142,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,142,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,168,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,168,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,292,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,300,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,308,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,313,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/control.c,313,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/ddraw.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/main/ddraw.c,71,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/ddraw.c,75,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/ddraw.c,76,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,3,math.h,,system header may enable Watcom intrinsic expansion
+src/main/drawbsp.c,195,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,195,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,241,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,359,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,512,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,547,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,582,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,582,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,586,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,586,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,590,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/drawbsp.c,590,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/endlev.c,2,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/error.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/error.c,24,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,2,math.h,,system header may enable Watcom intrinsic expansion
+src/main/fall_3d.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/fall_3d.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/main/fall_3d.c,197,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1080,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1112,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1120,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1153,math.h,sin,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1154,math.h,cos,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1324,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1333,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1334,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,1406,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/fall_3d.c,2171,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/fan.c,3,math.h,,system header may enable Watcom intrinsic expansion
+src/main/fan.c,5,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/fan.c,6,string.h,,system header may enable Watcom intrinsic expansion
+src/main/fan.c,295,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/finish.c,2,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/finish.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/main/gf_text.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/gf_text.c,40,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/gf_text.c,66,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/gf_text.c,133,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/gfx_fade.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/gfx_fade.c,76,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/gfx_fade.c,102,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/gfx_rle.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/gfx_span.c,2,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/gfx_span.c,9,stdlib.h,abs,"candidate call, expansion depends on visibility and optimizer"
+src/main/gfx_span.c,10,stdlib.h,abs,"candidate call, expansion depends on visibility and optimizer"
+src/main/hud.c,2,math.h,,system header may enable Watcom intrinsic expansion
+src/main/hud.c,172,math.h,tan,"candidate call, expansion depends on visibility and optimizer"
+src/main/input.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/main/interbsp.c,55,math.h,,system header may enable Watcom intrinsic expansion
+src/main/interbsp.c,77,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/interbsp.c,78,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/intro.c,1,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/intro.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/keys.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/main/keys.c,130,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/keys.c,131,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,9,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/main.c,10,string.h,,system header may enable Watcom intrinsic expansion
+src/main/main.c,13,math.h,,system header may enable Watcom intrinsic expansion
+src/main/main.c,252,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,260,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,268,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,269,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,293,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,321,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/main.c,327,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/mdkfopen.c,41,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,45,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,50,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,51,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,61,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,78,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,79,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,82,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,83,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,85,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,86,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,100,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,102,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,103,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,107,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,115,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,117,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,118,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,122,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,349,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,351,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,352,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,355,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,357,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,358,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkfopen.c,361,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mdkinit.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/mdkinit.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/mem.c,1,string.h,,system header may enable Watcom intrinsic expansion
+src/main/mem.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/mem.c,51,string.h,memcmp,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,56,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,60,string.h,memcmp,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,65,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,187,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,196,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,199,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,244,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,245,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,292,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/mem.c,293,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/memblock.c,2,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/muse5.c,14,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/muse5.c,15,math.h,,system header may enable Watcom intrinsic expansion
+src/main/muse5.c,16,string.h,,system header may enable Watcom intrinsic expansion
+src/main/muse5.c,325,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/muse5.c,326,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/muse5.c,327,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/optdispl.c,1,string.h,,system header may enable Watcom intrinsic expansion
+src/main/optdispl.c,64,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/options.c,1,string.h,,system header may enable Watcom intrinsic expansion
+src/main/options.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/options.c,113,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/options.c,330,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/optjoy.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/optjoy.c,99,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/optjoy.c,100,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/optload.c,1,string.h,,system header may enable Watcom intrinsic expansion
+src/main/optload.c,4,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/optload.c,110,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/optload.c,243,string.h,strchr,"candidate call, expansion depends on visibility and optimizer"
+src/main/optmouse.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/optmouse.c,91,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/optmouse.c,92,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/optsave.c,72,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,100,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,141,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,146,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,150,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,152,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/optsave.c,153,string.h,strchr,"candidate call, expansion depends on visibility and optimizer"
+src/main/password.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/password.c,58,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/perfchec.c,1,math.h,,system header may enable Watcom intrinsic expansion
+src/main/perfchec.c,191,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/picture_frame.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/picture_frame.c,57,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/processor.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/readcfg.c,4,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/readcfg.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/main/readcfg.c,244,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/readcfg.c,256,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/savegame.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/savegame.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/main/savegame.c,657,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/savegame.c,658,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/savegame.c,659,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/savegame.c,660,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/savegame.c,939,stdlib.h,abs,"candidate call, expansion depends on visibility and optimizer"
+src/main/savegame.c,939,stdlib.h,abs,"candidate call, expansion depends on visibility and optimizer"
+src/main/sprite_draw.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/state_scale.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/state_scale.c,12,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/state_scale.c,17,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,4,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/stats.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/main/stats.c,85,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,89,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,93,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,222,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,308,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,343,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stats.c,360,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,6,math.h,,system header may enable Watcom intrinsic expansion
+src/main/stream.c,7,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/stream.c,8,string.h,,system header may enable Watcom intrinsic expansion
+src/main/stream.c,42,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,43,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,67,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,70,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,350,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,352,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,354,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,486,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,798,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,896,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,1538,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,1606,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/stream.c,1621,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/streamer.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/strikean.c,8,string.h,,system header may enable Watcom intrinsic expansion
+src/main/timer.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/main/timer.c,69,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/timer.c,178,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/timer.c,182,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alcmd.c,5,math.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alcmd.c,1250,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1366,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1415,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1537,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1787,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1837,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1877,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1919,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1919,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,1919,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2731,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2776,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2777,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2957,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2957,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2958,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2958,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,2958,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3079,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3122,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3163,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3175,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3175,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3175,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3195,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3195,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3236,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3236,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3245,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3245,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3245,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3266,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3277,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3400,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3496,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3496,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3496,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3497,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3498,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3499,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3572,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3706,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3827,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3827,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3828,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3828,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3836,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3836,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alcmd.c,3894,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,3,math.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alien.c,4,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alien.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alien.c,880,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,880,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1030,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1031,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1031,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1294,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1294,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1447,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,1449,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alien.c,2347,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,5,math.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alops.c,6,string.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alops.c,36,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,37,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,43,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_alops.c,238,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,250,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,251,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,320,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,343,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,356,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1029,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1042,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1097,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1125,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1220,stdlib.h,abs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1232,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1275,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1278,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1283,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1309,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1327,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1328,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1334,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1335,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_alops.c,1338,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,17,string.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_bull.c,18,math.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_bull.c,203,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,209,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,272,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,423,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,565,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,587,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,598,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,626,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,645,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,669,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,701,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,795,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,857,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_bull.c,895,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,763,string.h,strcat,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,1549,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,1549,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,1623,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,1779,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,2202,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,2342,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,2391,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,2449,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,2469,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_damp.c,2546,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/tr_pick.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/main/tr_pick.c,350,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,7,math.h,,system header may enable Watcom intrinsic expansion
+src/main/traverse.c,18,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,38,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,47,string.h,,system header may enable Watcom intrinsic expansion
+src/main/traverse.c,209,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,210,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,211,math.h,sqrt,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,857,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,1371,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,1372,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,1535,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,2027,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/main/traverse.c,2148,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,2644,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,3111,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,3213,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,3242,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,4159,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/traverse.c,4196,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/main/trig.c,3,math.h,,system header may enable Watcom intrinsic expansion
+src/main/trig.c,13,math.h,atan2,"candidate call, expansion depends on visibility and optimizer"
+src/main/trig.c,21,math.h,cos,"candidate call, expansion depends on visibility and optimizer"
+src/main/trig.c,22,math.h,sin,"candidate call, expansion depends on visibility and optimizer"
+src/main/trig.c,27,math.h,sin,"candidate call, expansion depends on visibility and optimizer"
+src/main/trig.c,32,math.h,cos,"candidate call, expansion depends on visibility and optimizer"
+src/main/trig.c,37,math.h,asin,"candidate call, expansion depends on visibility and optimizer"
+src/share/allocenm.c,23,string.h,,system header may enable Watcom intrinsic expansion
+src/share/allocenm.c,191,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,3,math.h,,system header may enable Watcom intrinsic expansion
+src/share/cyl_coll.c,32,string.h,,system header may enable Watcom intrinsic expansion
+src/share/cyl_coll.c,66,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,66,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,66,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,114,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,114,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,115,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/cyl_coll.c,271,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/derivs.c,2,math.h,,system header may enable Watcom intrinsic expansion
+src/share/derivs.c,25,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/drawobj.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/share/flic.c,2,string.h,,system header may enable Watcom intrinsic expansion
+src/share/flic.c,58,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/flic.c,113,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/flic.c,116,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/flic.c,198,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/flic.c,221,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/gifread.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/share/gifread.c,117,string.h,memcmp,"candidate call, expansion depends on visibility and optimizer"
+src/share/gifread.c,301,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/gifread.c,382,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/gifread.c,395,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/gifwrite.c,4,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/share/gifwrite.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/share/gifwrite.c,269,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/share/gifwrite.c,275,string.h,strlen,"candidate call, expansion depends on visibility and optimizer"
+src/share/loadmats.c,3,string.h,,system header may enable Watcom intrinsic expansion
+src/share/loadmats.c,53,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/ray_test.c,2,math.h,,system header may enable Watcom intrinsic expansion
+src/share/ray_test.c,12,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/ray_test.c,12,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/ray_test.c,13,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/ray_test.c,13,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/ray_test.c,21,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/ray_test.c,21,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/readbin.c,3,stdlib.h,,system header may enable Watcom intrinsic expansion
+src/share/setupob.c,1,string.h,,system header may enable Watcom intrinsic expansion
+src/share/setupob.c,24,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/setupob.c,53,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/setupob.c,55,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/setupob.c,83,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/setupob.c,110,string.h,strcpy,"candidate call, expansion depends on visibility and optimizer"
+src/share/window.c,5,string.h,,system header may enable Watcom intrinsic expansion
+src/share/wininput.c,5,math.h,,system header may enable Watcom intrinsic expansion
+src/share/wininput.c,7,string.h,,system header may enable Watcom intrinsic expansion
+src/share/wininput.c,90,math.h,fabs,"candidate call, expansion depends on visibility and optimizer"
+src/share/winkeys.c,4,string.h,,system header may enable Watcom intrinsic expansion
+src/share/winsound.c,6,string.h,,system header may enable Watcom intrinsic expansion
+src/share/winsound.c,286,string.h,memcpy,"candidate call, expansion depends on visibility and optimizer"

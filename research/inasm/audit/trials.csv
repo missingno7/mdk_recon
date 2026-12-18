@@ -1,0 +1,457 @@
+tu,public,case,contract,comparator,oracle_extent,object_extent,notes
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot base,parm [eax] [edx] [ebx],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot base,parm [eax] [edx] [ebx],STRICT,1472,1472,
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot order 123,parm [eax] [edx] [ebx],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot order 123,parm [eax] [edx] [ebx],STRICT,1472,1472,
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot order 132,parm [eax] [ebx] [edx],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot order 132,parm [eax] [ebx] [edx],DIFF,1472,1472,byte mismatch at +160
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot order 213,parm [edx] [eax] [ebx],DIFF,660,660,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x40941f', '0x409424', '0x40942a', '0x40942c', '0x40943c', '0x40943d', '"
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot order 213,parm [edx] [eax] [ebx],DIFF,1472,1472,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4097e4', '0x4097e7', '0x4098d2', '0x4098d4', '0x4098f7', '0x4098f8', '"
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot order 231,parm [edx] [ebx] [eax],DIFF,660,660,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x40941f', '0x409424', '0x40942a', '0x40942c', '0x40943c', '0x40943d', '"
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot order 231,parm [edx] [ebx] [eax],DIFF,1472,1472,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4097e1', '0x4097e7', '0x4098cf', '0x4098d4', '0x4098f7', '0x4098f8', '"
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot order 312,parm [ebx] [eax] [edx],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot order 312,parm [ebx] [eax] [edx],DIFF,1472,1472,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4097e4', '0x4097e7'], byte mismatch at +160"
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot order 321,parm [ebx] [edx] [eax],DIFF,660,660,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x40941f', '0x409424', '0x40942a', '0x40942c', '0x40943c', '0x40943d', '"
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot order 321,parm [ebx] [edx] [eax],DIFF,1472,1472,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4097e1', '0x4097e7', '0x4098cf', '0x4098d4', '0x4098f7', '0x4098f8', '"
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot omit parm,,compile error,,,"share\cyl_coll.c(140): Warning! W1176: Parameter 2, pointer type mismatch share\cyl_coll.c(169): Warning! W1176: Parameter 2, pointer type mismatch share\cyl_coll.c(64): Error! E1120: Parameter number 1 - invalid register in #pragma share\cyl_coll.c(64): Er"
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot omit parm,,compile error,,,"share\cyl_coll.c(140): Warning! W1176: Parameter 2, pointer type mismatch share\cyl_coll.c(169): Warning! W1176: Parameter 2, pointer type mismatch share\cyl_coll.c(64): Error! E1120: Parameter number 1 - invalid register in #pragma share\cyl_coll.c(64): Er"
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot empty,parm [eax] [edx] [ebx] modify [],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot empty,parm [eax] [edx] [ebx] modify [],STRICT,1472,1472,
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot exact,parm [eax] [edx] [ebx] modify exact [],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot exact,parm [eax] [edx] [ebx] modify exact [],DIFF,1472,1456,"independent DIFF in data-site peer, extent 1456 != 1472"
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot extra ECX,parm [eax] [edx] [ebx] modify [ecx],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot extra ECX,parm [eax] [edx] [ebx] modify [ecx],STRICT,1472,1472,
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],STRICT,660,660,
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],STRICT,1472,1472,
+src/share/cyl_coll.c,cyl_bsp_coll_,MAT_dot C sum,parm [eax] [edx] [ebx],DIFF,660,632,"independent DIFF in data-site peer, extent 632 != 660"
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAT_dot C sum,parm [eax] [edx] [ebx],STRICT,1472,1472,
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist base,parm [eax] [edx] [ebx],STRICT,2008,2008,
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist order 123,parm [eax] [edx] [ebx],STRICT,2008,2008,
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist order 132,parm [eax] [ebx] [edx],DIFF,2008,2008,byte mismatch at +2d4
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist order 213,parm [edx] [eax] [ebx],DIFF,2008,2008,byte mismatch at +2d7
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist order 231,parm [edx] [ebx] [eax],DIFF,2008,2008,byte mismatch at +b0
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist order 312,parm [ebx] [eax] [edx],DIFF,2008,2008,byte mismatch at +b0
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist order 321,parm [ebx] [edx] [eax],DIFF,2008,2008,byte mismatch at +b0
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist omit parm,,compile error,,,main\drawbsp.c(182): Error! E1120: Parameter number 1 - invalid register in #pragma main\drawbsp.c(182): Error! E1120: Parameter number 1 - invalid register in #pragma main\drawbsp.c(183): Error! E1120: Parameter number 1 - invalid register in #pragma main\
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist empty,parm [eax] [edx] [ebx] modify [],STRICT,2008,2008,
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist exact,parm [eax] [edx] [ebx] modify exact [],DIFF,2008,1996,"independent DIFF in data-site peer, extent 1996 != 2008"
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist extra ECX,parm [eax] [edx] [ebx] modify [ecx],DIFF,2008,2008,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x40bf4e', '0x40bf4f', '0x40c030', '0x40c031', '0x40c110', '0x40c111', '"
+src/main/drawbsp.c,BSP_PlaceObjects_,MAT_planedist preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],STRICT,2008,2008,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross base,parm [eax] [edx] [ebx],STRICT,308,308,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross order 123,parm [eax] [edx] [ebx],STRICT,308,308,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross order 132,parm [eax] [ebx] [edx],DIFF,308,308,byte mismatch at +28
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross order 213,parm [edx] [eax] [ebx],STRICT,308,308,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross order 231,parm [edx] [ebx] [eax],STRICT,308,308,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross order 312,parm [ebx] [eax] [edx],DIFF,308,308,byte mismatch at +28
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross order 321,parm [ebx] [edx] [eax],DIFF,308,308,byte mismatch at +28
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross omit parm,,compile error,,,main\stream.c(318): Error! E1120: Parameter number 1 - invalid register in #pragma main\stream.c(318): Error! E1120: Parameter number 1 - invalid register in #pragma main\stream.c(328): Error! E1120: Parameter number 1 - invalid register in #pragma main\str
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross empty,parm [eax] [edx] [ebx] modify [],STRICT,308,308,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross exact,parm [eax] [edx] [ebx] modify exact [],STRICT,308,308,
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross extra ECX,parm [eax] [edx] [ebx] modify [ecx],DIFF,308,312,extent 312 != 308
+src/main/stream.c,STREAM_GetLookMatInStream_,MAT_cross preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],STRICT,308,308,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 base,parm [eax] [edx] [ebx],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 base,parm [eax] [edx] [ebx],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 order 123,parm [eax] [edx] [ebx],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 order 123,parm [eax] [edx] [ebx],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 order 132,parm [eax] [ebx] [edx],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 order 132,parm [eax] [ebx] [edx],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 order 213,parm [edx] [eax] [ebx],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 order 213,parm [edx] [eax] [ebx],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 order 231,parm [edx] [ebx] [eax],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 order 231,parm [edx] [ebx] [eax],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 order 312,parm [ebx] [eax] [edx],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 order 312,parm [ebx] [eax] [edx],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 order 321,parm [ebx] [edx] [eax],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 order 321,parm [ebx] [edx] [eax],STRICT,248,248,
+src/share/xform3d.c,project_point_,MAT_vecmult34 omit parm,,compile error,,,share\xform3d.c(81): Error! E1120: Parameter number 1 - invalid register in #pragma share\xform3d.c(81): Error! E1120: Parameter number 1 - invalid register in #pragma share\xform3d.c(219): Error! E1120: Parameter number 1 - invalid register in #pragma shar
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 omit parm,,compile error,,,share\xform3d.c(81): Error! E1120: Parameter number 1 - invalid register in #pragma share\xform3d.c(81): Error! E1120: Parameter number 1 - invalid register in #pragma share\xform3d.c(219): Error! E1120: Parameter number 1 - invalid register in #pragma shar
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 empty,parm [eax] [edx] [ebx] modify [],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 empty,parm [eax] [edx] [ebx] modify [],STRICT,248,248,
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 exact,parm [eax] [edx] [ebx] modify exact [],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 exact,parm [eax] [edx] [ebx] modify exact [],DIFF,248,248,byte mismatch at +65
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 extra ECX,parm [eax] [edx] [ebx] modify [ecx],DIFF,100,104,extent 104 != 100
+src/share/xform3d.c,project_point_,MAT_vecmult34 extra ECX,parm [eax] [edx] [ebx] modify [ecx],DIFF,248,252,"independent DIFF in data-site peer, extent 252 != 248"
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],STRICT,100,100,
+src/share/xform3d.c,project_point_,MAT_vecmult34 preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],DIFF,248,248,byte mismatch at +65
+src/share/xform3d.c,transformPoint_,MAT_vecmult34 C three sums,parm [eax] [edx] [ebx],DIFF,100,88,extent 88 != 100
+src/share/xform3d.c,project_point_,MAT_vecmult34 C three sums,parm [eax] [edx] [ebx],STRICT,248,248,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt base,parm [eax] [edx] [ebx],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt order 123,parm [eax] [edx] [ebx],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt order 132,parm [eax] [ebx] [edx],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt order 213,parm [edx] [eax] [ebx],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt order 231,parm [edx] [ebx] [eax],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt order 312,parm [ebx] [eax] [edx],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt order 321,parm [ebx] [edx] [eax],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt omit parm,,compile error,,,share\xform3d.c(86): Error! E1120: Parameter number 1 - invalid register in #pragma share\xform3d.c(86): Error! E1120: Parameter number 1 - invalid register in #pragma
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt empty,parm [eax] [edx] [ebx] modify [],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt exact,parm [eax] [edx] [ebx] modify exact [],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt extra ECX,parm [eax] [edx] [ebx] modify [ecx],DIFF,84,88,extent 88 != 84
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt preserve EBX,parm [eax] [edx] [ebx] modify exact [eax edx],STRICT,84,84,
+src/share/xform3d.c,mat3_mul_vec_,MAT_vecmult34_nt C three sums,parm [eax] [edx] [ebx],DIFF,84,80,extent 80 != 84
+src/main/fall_3d.c,FALL3D_FadeToBlack_,fistp base,parm [eax] value [eax],STRICT,152,152,
+src/main/fall_3d.c,FALL3D_FadeToWhite_,fistp base,parm [eax] value [eax],STRICT,272,272,
+src/main/fall_3d.c,FALL3D_FadeToBlack_,fistp implicit return,parm [eax],STRICT,152,152,
+src/main/fall_3d.c,FALL3D_FadeToWhite_,fistp implicit return,parm [eax],STRICT,272,272,
+src/main/fall_3d.c,FALL3D_FadeToBlack_,fistp implicit argument,value [eax],compile error,,,main\fall_3d.c(432): Error! E1120: Parameter number 1 - invalid register in #pragma main\fall_3d.c(432): Error! E1120: Parameter number 1 - invalid register in #pragma main\fall_3d.c(447): Error! E1120: Parameter number 1 - invalid register in #pragma main\
+src/main/fall_3d.c,FALL3D_FadeToWhite_,fistp implicit argument,value [eax],compile error,,,main\fall_3d.c(432): Error! E1120: Parameter number 1 - invalid register in #pragma main\fall_3d.c(432): Error! E1120: Parameter number 1 - invalid register in #pragma main\fall_3d.c(447): Error! E1120: Parameter number 1 - invalid register in #pragma main\
+src/main/fall_3d.c,FALL3D_FadeToBlack_,fistp extra edx,parm [eax] value [eax] modify [edx],DIFF,152,152,"HIGHLOW mismatch at ['0x410c5e', '0x410c61', '0x410c64', '0x410c67', '0x410c6a', '0x410c6d', '0x410c6f', '0x410c72'], byte mismatc"
+src/main/fall_3d.c,FALL3D_FadeToWhite_,fistp extra edx,parm [eax] value [eax] modify [edx],DIFF,272,272,"HIGHLOW mismatch at ['0x410d06', '0x410d0b', '0x410d0c', '0x410d11', '0x410d12', '0x410d1c'], byte mismatch at +f"
+src/main/fall_3d.c,FALL3D_FadeToBlack_,fistp C cast,parm [eax] value [eax],DIFF,152,136,"independent DIFF in data-site peer, extent 136 != 152"
+src/main/fall_3d.c,FALL3D_FadeToWhite_,fistp C cast,parm [eax] value [eax],DIFF,272,256,"independent DIFF in data-site peer, extent 256 != 272"
+src/main/winvideo.c,present_indexed_frame_,remap_row base,parm [edi] [esi] [ecx] [eax] modify [ebx edx],STRICT,488,488,
+src/main/winvideo.c,present_indexed_frame_,remap_row omit modify (unsafe control),parm [edi] [esi] [ecx] [eax],DIFF,488,452,extent 452 != 488
+src/main/winvideo.c,present_indexed_frame_,remap_row drop ebx (control),parm [edi] [esi] [ecx] [eax] modify [edx],DIFF,488,472,extent 472 != 488
+src/main/winvideo.c,present_indexed_frame_,remap_row drop edx (control),parm [edi] [esi] [ecx] [eax] modify [ebx],DIFF,488,472,extent 472 != 488
+src/main/winvideo.c,present_indexed_frame_,remap_row order 1234,parm [edi] [esi] [ecx] [eax] modify [ebx edx],STRICT,488,488,
+src/main/winvideo.c,present_indexed_frame_,remap_row order 1243,parm [edi] [esi] [eax] [ecx] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f75f', '0x46f82b', '0x46f830'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 1324,parm [edi] [ecx] [esi] [eax] modify [ebx edx],DIFF,488,488,byte mismatch at +a6
+src/main/winvideo.c,present_indexed_frame_,remap_row order 1342,parm [edi] [ecx] [eax] [esi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f75d', '0x46f82b', '0x46f82e'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 1423,parm [edi] [eax] [esi] [ecx] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f762', '0x46f82b', '0x46f833'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 1432,parm [edi] [eax] [ecx] [esi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f762', '0x46f82b', '0x46f833'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 2134,parm [esi] [edi] [ecx] [eax] modify [ebx edx],DIFF,488,488,byte mismatch at +ac
+src/main/winvideo.c,present_indexed_frame_,remap_row order 2143,parm [esi] [edi] [eax] [ecx] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f75f', '0x46f82b', '0x46f830'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 2314,parm [esi] [ecx] [edi] [eax] modify [ebx edx],DIFF,488,488,byte mismatch at +a6
+src/main/winvideo.c,present_indexed_frame_,remap_row order 2341,parm [esi] [ecx] [eax] [edi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f75d', '0x46f82b', '0x46f82e'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 2413,parm [esi] [eax] [edi] [ecx] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f762', '0x46f82b', '0x46f833'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 2431,parm [esi] [eax] [ecx] [edi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f762', '0x46f82b', '0x46f833'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 3124,parm [ecx] [edi] [esi] [eax] modify [ebx edx],DIFF,488,488,byte mismatch at +a6
+src/main/winvideo.c,present_indexed_frame_,remap_row order 3142,parm [ecx] [edi] [eax] [esi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f75d', '0x46f82b', '0x46f82e'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 3214,parm [ecx] [esi] [edi] [eax] modify [ebx edx],DIFF,488,488,byte mismatch at +a6
+src/main/winvideo.c,present_indexed_frame_,remap_row order 3241,parm [ecx] [esi] [eax] [edi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f75d', '0x46f82b', '0x46f82e'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 3412,parm [ecx] [eax] [edi] [esi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f760', '0x46f82b', '0x46f831'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 3421,parm [ecx] [eax] [esi] [edi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f760', '0x46f82b', '0x46f831'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 4123,parm [eax] [edi] [esi] [ecx] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f765', '0x46f82b', '0x46f836'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 4132,parm [eax] [edi] [ecx] [esi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f765', '0x46f82b', '0x46f836'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 4213,parm [eax] [esi] [edi] [ecx] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f765', '0x46f82b', '0x46f836'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 4231,parm [eax] [esi] [ecx] [edi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f765', '0x46f82b', '0x46f836'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 4312,parm [eax] [ecx] [edi] [esi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f765', '0x46f82b', '0x46f836'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row order 4321,parm [eax] [ecx] [esi] [edi] modify [ebx edx],DIFF,488,488,"HIGHLOW mismatch at ['0x46f75a', '0x46f765', '0x46f82b', '0x46f836'], byte mismatch at +a1"
+src/main/winvideo.c,present_indexed_frame_,remap_row physical,parm [edi] [esi] [ecx] [eax] modify exact [ecx ebx edx],DIFF,488,480,extent 480 != 488
+src/main/winvideo.c,showBitmap_,remap_frame base,parm [edi] [esi] [eax] [ebx] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame omit modify (unsafe control),parm [edi] [esi] [eax] [ebx],DIFF,164,160,extent 160 != 164
+src/main/winvideo.c,showBitmap_,remap_frame drop ecx (control),parm [edi] [esi] [eax] [ebx] modify [edx],DIFF,164,160,extent 160 != 164
+src/main/winvideo.c,showBitmap_,remap_frame drop edx (control),parm [edi] [esi] [eax] [ebx] modify [ecx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 1234,parm [edi] [esi] [eax] [ebx] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 1243,parm [edi] [esi] [ebx] [eax] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 1324,parm [edi] [eax] [esi] [ebx] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 1342,parm [edi] [eax] [ebx] [esi] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 1423,parm [edi] [ebx] [esi] [eax] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 1432,parm [edi] [ebx] [eax] [esi] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 2134,parm [esi] [edi] [eax] [ebx] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 2143,parm [esi] [edi] [ebx] [eax] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 2314,parm [esi] [eax] [edi] [ebx] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 2341,parm [esi] [eax] [ebx] [edi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 2413,parm [esi] [ebx] [edi] [eax] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 2431,parm [esi] [ebx] [eax] [edi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 3124,parm [eax] [edi] [esi] [ebx] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 3142,parm [eax] [edi] [ebx] [esi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 3214,parm [eax] [esi] [edi] [ebx] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 3241,parm [eax] [esi] [ebx] [edi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 3412,parm [eax] [ebx] [edi] [esi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 3421,parm [eax] [ebx] [esi] [edi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 4123,parm [ebx] [edi] [esi] [eax] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 4132,parm [ebx] [edi] [eax] [esi] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 4213,parm [ebx] [esi] [edi] [eax] modify [ecx edx],STRICT,164,164,
+src/main/winvideo.c,showBitmap_,remap_frame order 4231,parm [ebx] [esi] [eax] [edi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 4312,parm [ebx] [eax] [edi] [esi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame order 4321,parm [ebx] [eax] [esi] [edi] modify [ecx edx],DIFF,164,164,"HIGHLOW mismatch at ['0x46fa5a', '0x46fa63'], byte mismatch at +1d"
+src/main/winvideo.c,showBitmap_,remap_frame physical,parm [edi] [esi] [eax] [ebx] modify exact [eax ebx ecx edx esi edi],STRICT,164,164,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels base,parm [edi] [esi] [eax] [ebx] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels omit modify (unsafe control),parm [edi] [esi] [eax] [ebx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae8', '0x46fae9'], byte mismatch at +3"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels drop ecx (control),parm [edi] [esi] [eax] [ebx] modify [edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae8', '0x46fae9'], byte mismatch at +3"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels drop edx (control),parm [edi] [esi] [eax] [ebx] modify [ecx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 1234,parm [edi] [esi] [eax] [ebx] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 1243,parm [edi] [esi] [ebx] [eax] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 1324,parm [edi] [eax] [esi] [ebx] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 1342,parm [edi] [eax] [ebx] [esi] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 1423,parm [edi] [ebx] [esi] [eax] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 1432,parm [edi] [ebx] [eax] [esi] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 2134,parm [esi] [edi] [eax] [ebx] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 2143,parm [esi] [edi] [ebx] [eax] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 2314,parm [esi] [eax] [edi] [ebx] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 2341,parm [esi] [eax] [ebx] [edi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 2413,parm [esi] [ebx] [edi] [eax] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 2431,parm [esi] [ebx] [eax] [edi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 3124,parm [eax] [edi] [esi] [ebx] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +7"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 3142,parm [eax] [edi] [ebx] [esi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +7"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 3214,parm [eax] [esi] [edi] [ebx] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 3241,parm [eax] [esi] [ebx] [edi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 3412,parm [eax] [ebx] [edi] [esi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +7"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 3421,parm [eax] [ebx] [esi] [edi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 4123,parm [ebx] [edi] [esi] [eax] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 4132,parm [ebx] [edi] [eax] [esi] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 4213,parm [ebx] [esi] [edi] [eax] modify [ecx edx],STRICT,128,128,
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 4231,parm [ebx] [esi] [eax] [edi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 4312,parm [ebx] [eax] [edi] [esi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +7"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels order 4321,parm [ebx] [eax] [esi] [edi] modify [ecx edx],DIFF,128,128,"HIGHLOW mismatch at ['0x46fae9', '0x46faeb'], byte mismatch at +8"
+src/main/winvideo.c,expand_video_pixels_,remap_pixels physical,parm [edi] [esi] [eax] [ebx] modify exact [eax ebx ecx edx esi edi],STRICT,128,128,
+src/main/timer.c,timer_now_,timestamp base,parm [] value [eax] modify [edx],STRICT,40,40,
+src/main/timer.c,timer_now_,timestamp omit modify (unsafe control),parm [] value [eax],DIFF,40,32,extent 32 != 40
+src/main/timer.c,timer_now_,timestamp drop edx (control),parm [] value [eax] modify [],DIFF,40,32,extent 32 != 40
+src/main/timer.c,timer_now_,timestamp no parm,value [eax] modify [edx],STRICT,40,40,
+src/main/timer.c,timer_now_,timestamp no value,parm [] modify [edx],STRICT,40,40,
+src/main/timer.c,timer_now_,timestamp 64 bits,parm [] value [edx eax],STRICT,40,40,
+src/main/processor.c,processor_type_,has_cpuid base,parm [] value [ecx] modify [eax ebx],STRICT,288,288,
+src/main/processor.c,processor_type_,has_cpuid omit modify (unsafe control),parm [] value [ecx],STRICT,288,288,
+src/main/processor.c,processor_type_,has_cpuid drop eax (control),parm [] value [ecx] modify [ebx],STRICT,288,288,
+src/main/processor.c,processor_type_,has_cpuid drop ebx (control),parm [] value [ecx] modify [eax],STRICT,288,288,
+src/main/processor.c,processor_type_,has_cpuid no parm,value [ecx] modify [eax ebx],STRICT,288,288,
+src/main/processor.c,processor_type_,has_cpuid narrow result,parm [] value [cl] modify [eax ebx],DIFF,288,288,byte mismatch at +2c
+src/main/processor.c,processor_type_,has_cpuid exact,parm [] value [ecx] modify exact [eax ebx ecx],STRICT,288,288,
+src/main/processor.c,processor_type_,has_cpuid C inequality,parm [] value [ebx eax],DIFF,288,300,"independent DIFF in data-site peer, extent 300 != 288"
+src/main/processor.c,processor_type_,cyrix_div_flags base,parm [] value [ecx] modify [eax ebx],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags omit modify (unsafe control),parm [] value [ecx],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags drop eax (control),parm [] value [ecx] modify [ebx],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags drop ebx (control),parm [] value [ecx] modify [eax],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags no parm,value [ecx] modify [eax ebx],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags narrow result,parm [] value [cl] modify [eax ebx],DIFF,288,288,byte mismatch at +47
+src/main/processor.c,processor_type_,cyrix_div_flags exact,parm [] value [ecx] modify exact [eax ebx ecx],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags subregisters,parm [] value [ecx] modify [ax bx],STRICT,288,288,
+src/main/processor.c,processor_type_,cyrix_div_flags C equality,parm [] value [ah] modify [eax ebx],DIFF,288,284,"independent DIFF in data-site peer, extent 284 != 288"
+src/main/processor.c,processor_type_,cpu_id base,parm [eax] [ebx] modify [ecx edx edi],STRICT,288,288,
+src/main/processor.c,processor_type_,cpu_id omit modify (unsafe control),parm [eax] [ebx],DIFF,288,272,"independent DIFF in data-site peer, extent 272 != 288"
+src/main/processor.c,processor_type_,cpu_id drop ecx (control),parm [eax] [ebx] modify [edx edi],DIFF,288,276,"independent DIFF in data-site peer, extent 276 != 288"
+src/main/processor.c,processor_type_,cpu_id drop edx (control),parm [eax] [ebx] modify [ecx edi],DIFF,288,288,byte mismatch at +6b
+src/main/processor.c,processor_type_,cpu_id drop edi (control),parm [eax] [ebx] modify [ecx edx],DIFF,288,288,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x42dbf1', '0x42dbf3', '0x42dc02', '0x42dc04', '0x42dc6e', '0x42dc71'],"
+src/main/processor.c,processor_type_,cpu_id order 12,parm [eax] [ebx] modify [ecx edx edi],STRICT,288,288,
+src/main/processor.c,processor_type_,cpu_id order 21,parm [ebx] [eax] modify [ecx edx edi],DIFF,288,288,byte mismatch at +a9
+src/main/processor.c,processor_type_,cpu_id direct EDI,parm [eax] [edi] modify [ebx ecx edx],DIFF,288,284,"independent DIFF in data-site peer, extent 284 != 288"
+src/main/processor.c,cyrix_type_,cyrix_read base,parm [al] value [al],STRICT,457,457,
+src/main/processor.c,cyrix_type_,cyrix_read implicit return,parm [al],STRICT,457,457,
+src/main/processor.c,cyrix_type_,cyrix_read wide parm,parm [eax] value [al],DIFF,457,481,extent 481 != 457
+src/main/processor.c,cyrix_type_,cyrix_read clobber dh (unsafe control),parm [al] value [al] modify [edx],DIFF,457,512,extent 512 != 457
+src/main/processor.c,cyrix_type_,cyrix_write base,parm [al] [bl],STRICT,457,457,
+src/main/processor.c,cyrix_type_,cyrix_write order 12,parm [al] [bl],STRICT,457,457,
+src/main/processor.c,cyrix_type_,cyrix_write order 21,parm [bl] [al],DIFF,457,457,byte mismatch at +4f
+src/main/processor.c,cyrix_type_,cyrix_write physical,parm [al] [bl] modify exact [al],DIFF,457,450,extent 450 != 457
+src/main/processor.c,cyrix_type_,cyrix_write wide parms,parm [eax] [ebx],DIFF,457,475,extent 475 != 457
+src/main/savegame.c,relativeOffset_,inline base,,STRICT,24,24,
+src/main/savegame.c,CREATE_PTR_,inline base,,STRICT,20,20,
+src/main/savegame.c,SAVE_WriteOpen_,inline base,,STRICT,164,164,
+src/main/savegame.c,putByte_,inline base,,STRICT,148,148,
+src/main/savegame.c,SAVE_WriteData_,inline base,,STRICT,44,44,
+src/main/savegame.c,SAVE_WriteClose_,inline base,,STRICT,176,176,
+src/main/savegame.c,checkSave_,inline base,,STRICT,296,296,
+src/main/savegame.c,openSave_,inline base,,STRICT,40,40,
+src/main/savegame.c,openDemoSave_,inline base,,STRICT,40,40,
+src/main/savegame.c,getByte_,inline base,,STRICT,80,80,
+src/main/savegame.c,getBuffer_,inline base,,STRICT,44,44,
+src/main/savegame.c,skipBuffer_,inline base,,STRICT,40,40,
+src/main/savegame.c,closeSave_,inline base,,STRICT,44,44,
+src/main/savegame.c,storeAlien_,inline base,,STRICT,724,724,
+src/main/savegame.c,SAVE_WriteTravData_,inline base,,STRICT,1164,1164,
+src/main/savegame.c,SAVE_GameData_,inline base,,STRICT,156,156,
+src/main/savegame.c,do_create_alien_,inline base,,STRICT,740,740,
+src/main/savegame.c,SAVE_ReadTravData_,inline base,,STRICT,1704,1704,
+src/main/savegame.c,SAVE_ReadGameData_,inline base,,STRICT,176,176,
+src/main/savegame.c,SAVE_WritePacket_,inline base,,STRICT,60,60,
+src/main/savegame.c,readSizedPacket_,inline base,,STRICT,264,264,
+src/main/savegame.c,SAVE_ReadPacket_,inline base,,STRICT,260,260,
+src/main/savegame.c,skipPacket_,inline base,,STRICT,264,264,
+src/main/savegame.c,SAVE_GetPacket_,inline base,,STRICT,136,136,
+src/main/savegame.c,SAVE_DemoPlayback_,inline base,,STRICT,284,284,
+src/main/savegame.c,SAVE_StopDemoPlayback_,inline base,,STRICT,40,40,
+src/main/savegame.c,captureThumbnail_,inline base,,STRICT,228,228,
+src/main/savegame.c,SAVE_RecordGame_,inline base,,STRICT,192,192,
+src/main/savegame.c,SAVE_LoadSavedGame_,inline base,,STRICT,428,428,
+src/main/savegame.c,previewSave_,inline base,,STRICT,332,332,
+src/main/savegame.c,probeSave_,inline base,,STRICT,76,76,
+src/main/savegame.c,findAlien_,inline base,,STRICT,100,100,
+src/main/savegame.c,relativeOffset_,inline skipBuffer,,STRICT,24,24,
+src/main/savegame.c,CREATE_PTR_,inline skipBuffer,,STRICT,20,20,
+src/main/savegame.c,SAVE_WriteOpen_,inline skipBuffer,,STRICT,164,164,
+src/main/savegame.c,putByte_,inline skipBuffer,,STRICT,148,148,
+src/main/savegame.c,SAVE_WriteData_,inline skipBuffer,,STRICT,44,44,
+src/main/savegame.c,SAVE_WriteClose_,inline skipBuffer,,STRICT,176,176,
+src/main/savegame.c,checkSave_,inline skipBuffer,,STRICT,296,296,
+src/main/savegame.c,openSave_,inline skipBuffer,,STRICT,40,40,
+src/main/savegame.c,openDemoSave_,inline skipBuffer,,STRICT,40,40,
+src/main/savegame.c,getByte_,inline skipBuffer,,STRICT,80,80,
+src/main/savegame.c,getBuffer_,inline skipBuffer,,STRICT,44,44,
+src/main/savegame.c,skipBuffer_,inline skipBuffer,,STRICT,40,40,
+src/main/savegame.c,closeSave_,inline skipBuffer,,STRICT,44,44,
+src/main/savegame.c,storeAlien_,inline skipBuffer,,STRICT,724,724,
+src/main/savegame.c,SAVE_WriteTravData_,inline skipBuffer,,STRICT,1164,1164,
+src/main/savegame.c,SAVE_GameData_,inline skipBuffer,,STRICT,156,156,
+src/main/savegame.c,do_create_alien_,inline skipBuffer,,STRICT,740,740,
+src/main/savegame.c,SAVE_ReadTravData_,inline skipBuffer,,STRICT,1704,1704,
+src/main/savegame.c,SAVE_ReadGameData_,inline skipBuffer,,STRICT,176,176,
+src/main/savegame.c,SAVE_WritePacket_,inline skipBuffer,,STRICT,60,60,
+src/main/savegame.c,readSizedPacket_,inline skipBuffer,,STRICT,264,264,
+src/main/savegame.c,SAVE_ReadPacket_,inline skipBuffer,,STRICT,260,260,
+src/main/savegame.c,skipPacket_,inline skipBuffer,,DIFF,264,256,extent 256 != 264
+src/main/savegame.c,SAVE_GetPacket_,inline skipBuffer,,STRICT,136,136,
+src/main/savegame.c,SAVE_DemoPlayback_,inline skipBuffer,,STRICT,284,284,
+src/main/savegame.c,SAVE_StopDemoPlayback_,inline skipBuffer,,STRICT,40,40,
+src/main/savegame.c,captureThumbnail_,inline skipBuffer,,STRICT,228,228,
+src/main/savegame.c,SAVE_RecordGame_,inline skipBuffer,,STRICT,192,192,
+src/main/savegame.c,SAVE_LoadSavedGame_,inline skipBuffer,,STRICT,428,428,
+src/main/savegame.c,previewSave_,inline skipBuffer,,STRICT,332,332,
+src/main/savegame.c,probeSave_,inline skipBuffer,,STRICT,76,76,
+src/main/savegame.c,findAlien_,inline skipBuffer,,STRICT,100,100,
+src/main/savegame.c,relativeOffset_,inline closeSave,,STRICT,24,24,
+src/main/savegame.c,CREATE_PTR_,inline closeSave,,STRICT,20,20,
+src/main/savegame.c,SAVE_WriteOpen_,inline closeSave,,STRICT,164,164,
+src/main/savegame.c,putByte_,inline closeSave,,STRICT,148,148,
+src/main/savegame.c,SAVE_WriteData_,inline closeSave,,STRICT,44,44,
+src/main/savegame.c,SAVE_WriteClose_,inline closeSave,,STRICT,176,176,
+src/main/savegame.c,checkSave_,inline closeSave,,STRICT,296,296,
+src/main/savegame.c,openSave_,inline closeSave,,STRICT,40,40,
+src/main/savegame.c,openDemoSave_,inline closeSave,,STRICT,40,40,
+src/main/savegame.c,getByte_,inline closeSave,,STRICT,80,80,
+src/main/savegame.c,getBuffer_,inline closeSave,,STRICT,44,44,
+src/main/savegame.c,skipBuffer_,inline closeSave,,STRICT,40,40,
+src/main/savegame.c,closeSave_,inline closeSave,,STRICT,44,44,
+src/main/savegame.c,storeAlien_,inline closeSave,,STRICT,724,724,
+src/main/savegame.c,SAVE_WriteTravData_,inline closeSave,,STRICT,1164,1164,
+src/main/savegame.c,SAVE_GameData_,inline closeSave,,STRICT,156,156,
+src/main/savegame.c,do_create_alien_,inline closeSave,,STRICT,740,740,
+src/main/savegame.c,SAVE_ReadTravData_,inline closeSave,,STRICT,1704,1704,
+src/main/savegame.c,SAVE_ReadGameData_,inline closeSave,,STRICT,176,176,
+src/main/savegame.c,SAVE_WritePacket_,inline closeSave,,STRICT,60,60,
+src/main/savegame.c,readSizedPacket_,inline closeSave,,STRICT,264,264,
+src/main/savegame.c,SAVE_ReadPacket_,inline closeSave,,STRICT,260,260,
+src/main/savegame.c,skipPacket_,inline closeSave,,STRICT,264,264,
+src/main/savegame.c,SAVE_GetPacket_,inline closeSave,,STRICT,136,136,
+src/main/savegame.c,SAVE_DemoPlayback_,inline closeSave,,STRICT,284,284,
+src/main/savegame.c,SAVE_StopDemoPlayback_,inline closeSave,,STRICT,40,40,
+src/main/savegame.c,captureThumbnail_,inline closeSave,,STRICT,228,228,
+src/main/savegame.c,SAVE_RecordGame_,inline closeSave,,STRICT,192,192,
+src/main/savegame.c,SAVE_LoadSavedGame_,inline closeSave,,DIFF,428,312,"independent DIFF in data-site peer, extent 312 != 428"
+src/main/savegame.c,previewSave_,inline closeSave,,DIFF,332,264,"independent DIFF in data-site peer, extent 264 != 332"
+src/main/savegame.c,probeSave_,inline closeSave,,DIFF,76,44,extent 44 != 76
+src/main/savegame.c,findAlien_,inline closeSave,,STRICT,100,100,
+src/main/savegame.c,relativeOffset_,inline all,,STRICT,24,24,
+src/main/savegame.c,CREATE_PTR_,inline all,,STRICT,20,20,
+src/main/savegame.c,SAVE_WriteOpen_,inline all,,STRICT,164,164,
+src/main/savegame.c,putByte_,inline all,,STRICT,148,148,
+src/main/savegame.c,SAVE_WriteData_,inline all,,STRICT,44,44,
+src/main/savegame.c,SAVE_WriteClose_,inline all,,STRICT,176,176,
+src/main/savegame.c,checkSave_,inline all,,STRICT,296,296,
+src/main/savegame.c,openSave_,inline all,,STRICT,40,40,
+src/main/savegame.c,openDemoSave_,inline all,,STRICT,40,40,
+src/main/savegame.c,getByte_,inline all,,STRICT,80,80,
+src/main/savegame.c,getBuffer_,inline all,,STRICT,44,44,
+src/main/savegame.c,skipBuffer_,inline all,,STRICT,40,40,
+src/main/savegame.c,closeSave_,inline all,,STRICT,44,44,
+src/main/savegame.c,storeAlien_,inline all,,STRICT,724,724,
+src/main/savegame.c,SAVE_WriteTravData_,inline all,,STRICT,1164,1164,
+src/main/savegame.c,SAVE_GameData_,inline all,,STRICT,156,156,
+src/main/savegame.c,do_create_alien_,inline all,,STRICT,740,740,
+src/main/savegame.c,SAVE_ReadTravData_,inline all,,STRICT,1704,1704,
+src/main/savegame.c,SAVE_ReadGameData_,inline all,,STRICT,176,176,
+src/main/savegame.c,SAVE_WritePacket_,inline all,,STRICT,60,60,
+src/main/savegame.c,readSizedPacket_,inline all,,STRICT,264,264,
+src/main/savegame.c,SAVE_ReadPacket_,inline all,,STRICT,260,260,
+src/main/savegame.c,skipPacket_,inline all,,DIFF,264,256,"independent DIFF in data-site peer, extent 256 != 264"
+src/main/savegame.c,SAVE_GetPacket_,inline all,,STRICT,136,136,
+src/main/savegame.c,SAVE_DemoPlayback_,inline all,,STRICT,284,284,
+src/main/savegame.c,SAVE_StopDemoPlayback_,inline all,,STRICT,40,40,
+src/main/savegame.c,captureThumbnail_,inline all,,STRICT,228,228,
+src/main/savegame.c,SAVE_RecordGame_,inline all,,STRICT,192,192,
+src/main/savegame.c,SAVE_LoadSavedGame_,inline all,,DIFF,428,312,"independent DIFF in data-site peer, extent 312 != 428"
+src/main/savegame.c,previewSave_,inline all,,DIFF,332,264,"independent DIFF in data-site peer, extent 264 != 332"
+src/main/savegame.c,probeSave_,inline all,,DIFF,76,44,extent 44 != 76
+src/main/savegame.c,findAlien_,inline all,,STRICT,100,100,
+src/share/gifwrite.c,gif_write_word_,inline base,,STRICT,44,44,
+src/share/gifwrite.c,gif_write_byte_,inline base,,STRICT,44,44,
+src/share/gifwrite.c,gif_init_block_,inline base,,STRICT,20,20,
+src/share/gifwrite.c,gif_flush_block_,inline base,,STRICT,96,96,
+src/share/gifwrite.c,gif_buffer_byte_,inline base,,STRICT,48,48,
+src/share/gifwrite.c,gif_output_,inline base,,STRICT,380,380,
+src/share/gifwrite.c,gif_clear_hash_,inline base,,STRICT,108,108,
+src/share/gifwrite.c,gif_clear_dictionary_,inline base,,STRICT,52,52,
+src/share/gifwrite.c,gif_compress_,inline base,,STRICT,412,412,
+src/share/gifwrite.c,gif_write_,inline base,,STRICT,536,536,
+src/share/gifwrite.c,save_screenshot_,inline base,,STRICT,247,247,
+src/share/gifwrite.c,gif_write_word_,inline gif_write_bytes,,DIFF,44,32,extent 32 != 44
+src/share/gifwrite.c,gif_write_byte_,inline gif_write_bytes,,DIFF,44,32,extent 32 != 44
+src/share/gifwrite.c,gif_init_block_,inline gif_write_bytes,,RELOC_NORMALIZED,20,20,
+src/share/gifwrite.c,gif_flush_block_,inline gif_write_bytes,,DIFF,96,76,"independent DIFF in data-site peer, extent 76 != 96"
+src/share/gifwrite.c,gif_buffer_byte_,inline gif_write_bytes,,RELOC_NORMALIZED,48,48,
+src/share/gifwrite.c,gif_output_,inline gif_write_bytes,,RELOC_NORMALIZED,380,380,
+src/share/gifwrite.c,gif_clear_hash_,inline gif_write_bytes,,RELOC_NORMALIZED,108,108,
+src/share/gifwrite.c,gif_clear_dictionary_,inline gif_write_bytes,,RELOC_NORMALIZED,52,52,
+src/share/gifwrite.c,gif_compress_,inline gif_write_bytes,,RELOC_NORMALIZED,412,412,
+src/share/gifwrite.c,gif_write_,inline gif_write_bytes,,DIFF,536,384,"independent DIFF in data-site peer, extent 384 != 536"
+src/share/gifwrite.c,save_screenshot_,inline gif_write_bytes,,STRICT,247,247,
+src/share/gifwrite.c,gif_write_word_,inline gif_write_byte,,RELOC_NORMALIZED,44,44,
+src/share/gifwrite.c,gif_write_byte_,inline gif_write_byte,,RELOC_NORMALIZED,44,44,
+src/share/gifwrite.c,gif_init_block_,inline gif_write_byte,,RELOC_NORMALIZED,20,20,
+src/share/gifwrite.c,gif_flush_block_,inline gif_write_byte,,DIFF,96,76,"independent DIFF in data-site peer, extent 76 != 96"
+src/share/gifwrite.c,gif_buffer_byte_,inline gif_write_byte,,RELOC_NORMALIZED,48,48,
+src/share/gifwrite.c,gif_output_,inline gif_write_byte,,RELOC_NORMALIZED,380,380,
+src/share/gifwrite.c,gif_clear_hash_,inline gif_write_byte,,RELOC_NORMALIZED,108,108,
+src/share/gifwrite.c,gif_clear_dictionary_,inline gif_write_byte,,RELOC_NORMALIZED,52,52,
+src/share/gifwrite.c,gif_compress_,inline gif_write_byte,,RELOC_NORMALIZED,412,412,
+src/share/gifwrite.c,gif_write_,inline gif_write_byte,,DIFF,536,384,"independent DIFF in data-site peer, extent 384 != 536"
+src/share/gifwrite.c,save_screenshot_,inline gif_write_byte,,STRICT,247,247,
+src/share/gifwrite.c,gif_write_word_,inline gif_write_word,,STRICT,44,44,
+src/share/gifwrite.c,gif_write_byte_,inline gif_write_word,,STRICT,44,44,
+src/share/gifwrite.c,gif_init_block_,inline gif_write_word,,STRICT,20,20,
+src/share/gifwrite.c,gif_flush_block_,inline gif_write_word,,STRICT,96,96,
+src/share/gifwrite.c,gif_buffer_byte_,inline gif_write_word,,STRICT,48,48,
+src/share/gifwrite.c,gif_output_,inline gif_write_word,,STRICT,380,380,
+src/share/gifwrite.c,gif_clear_hash_,inline gif_write_word,,STRICT,108,108,
+src/share/gifwrite.c,gif_clear_dictionary_,inline gif_write_word,,STRICT,52,52,
+src/share/gifwrite.c,gif_compress_,inline gif_write_word,,STRICT,412,412,
+src/share/gifwrite.c,gif_write_,inline gif_write_word,,DIFF,536,404,"independent DIFF in data-site peer, extent 404 != 536"
+src/share/gifwrite.c,save_screenshot_,inline gif_write_word,,STRICT,247,247,
+src/share/gifwrite.c,gif_write_word_,inline gif_init_block,,STRICT,44,44,
+src/share/gifwrite.c,gif_write_byte_,inline gif_init_block,,STRICT,44,44,
+src/share/gifwrite.c,gif_init_block_,inline gif_init_block,,STRICT,20,20,
+src/share/gifwrite.c,gif_flush_block_,inline gif_init_block,,STRICT,96,96,
+src/share/gifwrite.c,gif_buffer_byte_,inline gif_init_block,,STRICT,48,48,
+src/share/gifwrite.c,gif_output_,inline gif_init_block,,STRICT,380,380,
+src/share/gifwrite.c,gif_clear_hash_,inline gif_init_block,,STRICT,108,108,
+src/share/gifwrite.c,gif_clear_dictionary_,inline gif_init_block,,STRICT,52,52,
+src/share/gifwrite.c,gif_compress_,inline gif_init_block,,DIFF,412,412,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x42039f', '0x4203a1', '0x4203a5', '0x4203a7', '0x4203ab', '0x4203ad', '"
+src/share/gifwrite.c,gif_write_,inline gif_init_block,,STRICT,536,536,
+src/share/gifwrite.c,save_screenshot_,inline gif_init_block,,STRICT,247,247,
+src/share/gifwrite.c,gif_write_word_,inline all,,DIFF,44,32,extent 32 != 44
+src/share/gifwrite.c,gif_write_byte_,inline all,,DIFF,44,32,extent 32 != 44
+src/share/gifwrite.c,gif_init_block_,inline all,,RELOC_NORMALIZED,20,20,
+src/share/gifwrite.c,gif_flush_block_,inline all,,DIFF,96,60,"independent DIFF in data-site peer, extent 60 != 96"
+src/share/gifwrite.c,gif_buffer_byte_,inline all,,RELOC_NORMALIZED,48,48,
+src/share/gifwrite.c,gif_output_,inline all,,RELOC_NORMALIZED,380,380,
+src/share/gifwrite.c,gif_clear_hash_,inline all,,RELOC_NORMALIZED,108,108,
+src/share/gifwrite.c,gif_clear_dictionary_,inline all,,RELOC_NORMALIZED,52,52,
+src/share/gifwrite.c,gif_compress_,inline all,,DIFF,412,412,"independent DIFF in data-site peer, HIGHLOW mismatch at ['0x42039f', '0x4203a1', '0x4203a5', '0x4203a7', '0x4203ab', '0x4203ad', '"
+src/share/gifwrite.c,gif_write_,inline all,,DIFF,536,232,"independent DIFF in data-site peer, extent 232 != 536"
+src/share/gifwrite.c,save_screenshot_,inline all,,STRICT,247,247,
+src/share/window.c,hide_window_cursor_,inline base,,STRICT,68,68,
+src/share/window.c,quit_window_,inline base,,STRICT,32,32,
+src/share/window.c,center_window_cursor_,inline base,,STRICT,32,32,
+src/share/window.c,_window_proc@16,inline base,,STRICT,776,776,
+src/share/window.c,pumpEvents_,inline base,,STRICT,80,80,
+src/share/window.c,init_instance_,inline base,,STRICT,160,160,
+src/share/window.c,init_application_,inline base,,STRICT,116,116,
+src/share/window.c,_init_window@16,inline base,,STRICT,172,172,
+src/share/window.c,close_window_,inline base,,STRICT,31,31,
+src/share/window.c,hide_window_cursor_,inline quit_window,,STRICT,68,68,
+src/share/window.c,quit_window_,inline quit_window,,STRICT,32,32,
+src/share/window.c,center_window_cursor_,inline quit_window,,STRICT,32,32,
+src/share/window.c,_window_proc@16,inline quit_window,,DIFF,776,764,"independent DIFF in data-site peer, extent 764 != 776"
+src/share/window.c,pumpEvents_,inline quit_window,,STRICT,80,80,
+src/share/window.c,init_instance_,inline quit_window,,RELOC_NORMALIZED,160,160,
+src/share/window.c,init_application_,inline quit_window,,STRICT,116,116,
+src/share/window.c,_init_window@16,inline quit_window,,RELOC_NORMALIZED,172,172,
+src/share/window.c,close_window_,inline quit_window,,STRICT,31,31,
+src/share/window.c,hide_window_cursor_,inline all,,STRICT,68,68,
+src/share/window.c,quit_window_,inline all,,STRICT,32,32,
+src/share/window.c,center_window_cursor_,inline all,,STRICT,32,32,
+src/share/window.c,_window_proc@16,inline all,,DIFF,776,764,"independent DIFF in data-site peer, extent 764 != 776"
+src/share/window.c,pumpEvents_,inline all,,STRICT,80,80,
+src/share/window.c,init_instance_,inline all,,RELOC_NORMALIZED,160,160,
+src/share/window.c,init_application_,inline all,,STRICT,116,116,
+src/share/window.c,_init_window@16,inline all,,RELOC_NORMALIZED,172,172,
+src/share/window.c,close_window_,inline all,,STRICT,31,31,
+src/share/window.c,hide_window_cursor_,inline no dummy params,,STRICT,68,68,
+src/share/window.c,quit_window_,inline no dummy params,,DIFF,32,32,"HIGHLOW mismatch at ['0x46fc5d', '0x46fc5e', '0x46fc63', '0x46fc64'], byte mismatch at +4"
+src/share/window.c,center_window_cursor_,inline no dummy params,,STRICT,32,32,
+src/share/window.c,_window_proc@16,inline no dummy params,,STRICT,776,776,
+src/share/window.c,pumpEvents_,inline no dummy params,,STRICT,80,80,
+src/share/window.c,init_instance_,inline no dummy params,,STRICT,160,160,
+src/share/window.c,init_application_,inline no dummy params,,STRICT,116,116,
+src/share/window.c,_init_window@16,inline no dummy params,,STRICT,172,172,
+src/share/window.c,close_window_,inline no dummy params,,STRICT,31,31,

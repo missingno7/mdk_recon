@@ -1,0 +1,607 @@
+file,line,mechanism,occurrences,support,purpose,reason,source
+src/d3d/d3d_device.c,33,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","static HRESULT WINAPI enum_texture_format(SurfaceDesc *surface, void *context)"
+src/d3d/d3d_init.c,31,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","static HRESULT WINAPI enum_device(GUID *guid, char *description, char *name,"
+src/include/3d_snd2.h,6,#pragma pack,1,layout,byte alignment,"ssam, s3d, pcm, extended, with_fact, u, Wave | code/fixups or size checks depend on this scope",#pragma pack(1)
+src/include/3d_snd2.h,42,#pragma pack,1,layout,restore profile alignment,"ssam, s3d, pcm, extended, with_fact, u, Wave | code/fixups or size checks depend on this scope",#pragma pack()
+src/include/alien_views.h,7,#pragma pack,1,layout,byte alignment,"AlienKind, ScreenBounds, AlienContact, PickupState | no object effect seen in removal test",#pragma pack(1)
+src/include/alien_views.h,12,#pragma pack,1,layout,restore profile alignment,"AlienKind, ScreenBounds, AlienContact, PickupState | no object effect seen in removal test",#pragma pack()
+src/include/blit.h,6,#pragma pack,1,layout,byte alignment,"BLITPASS, BLIT | no object effect seen in removal test",#pragma pack(1)
+src/include/blit.h,24,#pragma pack,1,layout,restore profile alignment,"BLITPASS, BLIT | no object effect seen in removal test",#pragma pack()
+src/include/bsp.h,6,#pragma pack,1,layout,byte alignment,"Plane3D, BspNode | no object effect seen in removal test",#pragma pack(1)
+src/include/bsp.h,18,#pragma pack,1,layout,restore profile alignment,"Plane3D, BspNode | no object effect seen in removal test",#pragma pack()
+src/include/bsp_object.h,6,#pragma pack,1,layout,byte alignment,"owner, BspObject | no object effect seen in removal test",#pragma pack(1)
+src/include/bsp_object.h,16,#pragma pack,1,layout,restore profile alignment,"owner, BspObject | no object effect seen in removal test",#pragma pack()
+src/include/camera.h,8,#pragma pack,1,layout,byte alignment,CameraView | no object effect seen in removal test,#pragma pack(1)
+src/include/camera.h,17,#pragma pack,1,layout,restore profile alignment,CameraView | no object effect seen in removal test,#pragma pack()
+src/include/chunks.h,9,#pragma pack,1,layout,byte alignment,"chunk, object, streamer, data | code/fixups or size checks depend on this scope",#pragma pack(1)
+src/include/chunks.h,33,#pragma pack,1,layout,restore profile alignment,"chunk, object, streamer, data | code/fixups or size checks depend on this scope",#pragma pack()
+src/include/control_data.h,5,#pragma pack,1,layout,byte alignment,"KeyInput, ControlData | no object effect seen in removal test",#pragma pack(1)
+src/include/control_data.h,33,#pragma pack,1,layout,restore profile alignment,"KeyInput, ControlData | no object effect seen in removal test",#pragma pack()
+src/include/d3d_device.h,57,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","typedef HRESULT (WINAPI *EnumTexturesCallback)(SurfaceDesc *, void *);"
+src/include/d3d_device.h,58,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","typedef HRESULT (WINAPI *EnumDevicesCallback)(GUID *, char *, char *,"
+src/include/d3d_device.h,63,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(DirectDraw *, const GUID *, void **);"
+src/include/d3d_device.h,68,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(DirectDrawSurface *, const GUID *, void **);"
+src/include/d3d_device.h,73,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(Direct3D *, const GUID *, void **);"
+src/include/d3d_device.h,74,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *AddRef)(Direct3D *);
+src/include/d3d_device.h,75,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(Direct3D *);
+src/include/d3d_device.h,76,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Initialize)(Direct3D *, const GUID *);"
+src/include/d3d_device.h,77,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *EnumDevices)(Direct3D *, EnumDevicesCallback, void *);"
+src/include/d3d_device.h,78,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *CreateLight)(Direct3D *, void **, void *);"
+src/include/d3d_device.h,79,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *CreateMaterial)(Direct3D *, D3DMaterial **, void *);"
+src/include/d3d_device.h,80,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *CreateViewport)(Direct3D *, D3DViewport **, void *);"
+src/include/d3d_device.h,85,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(D3DDevice *, const GUID *, void **);"
+src/include/d3d_device.h,86,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *AddRef)(D3DDevice *);
+src/include/d3d_device.h,87,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(D3DDevice *);
+src/include/d3d_device.h,88,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Initialize)(D3DDevice *, Direct3D *, GUID *, DeviceDesc *);"
+src/include/d3d_device.h,89,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetCaps)(D3DDevice *, DeviceDesc *, DeviceDesc *);"
+src/include/d3d_device.h,90,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *SwapTextureHandles)(D3DDevice *, void *, void *);"
+src/include/d3d_device.h,91,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *CreateExecuteBuffer)(D3DDevice *, ExecuteBufferDesc *,"
+src/include/d3d_device.h,93,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetStats)(D3DDevice *, void *);"
+src/include/d3d_device.h,94,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Execute)(D3DDevice *, D3DExecuteBuffer *, D3DViewport *, DWORD);"
+src/include/d3d_device.h,95,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *AddViewport)(D3DDevice *, D3DViewport *);"
+src/include/d3d_device.h,96,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *DeleteViewport)(D3DDevice *, D3DViewport *);"
+src/include/d3d_device.h,97,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *NextViewport)(D3DDevice *, D3DViewport *, D3DViewport **, DWORD);"
+src/include/d3d_device.h,98,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Pick)(D3DDevice *, D3DExecuteBuffer *, D3DViewport *, DWORD, void *);"
+src/include/d3d_device.h,99,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetPickRecords)(D3DDevice *, DWORD *, void *);"
+src/include/d3d_device.h,100,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *EnumTextureFormats)(D3DDevice *, EnumTexturesCallback, void *);"
+src/include/d3d_device.h,101,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *CreateMatrix)(D3DDevice *, DWORD *);"
+src/include/d3d_device.h,102,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *SetMatrix)(D3DDevice *, DWORD, const void *);"
+src/include/d3d_device.h,103,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetMatrix)(D3DDevice *, DWORD, void *);"
+src/include/d3d_device.h,104,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *DeleteMatrix)(D3DDevice *, DWORD);"
+src/include/d3d_device.h,105,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",HRESULT (WINAPI *BeginScene)(D3DDevice *);
+src/include/d3d_device.h,106,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",HRESULT (WINAPI *EndScene)(D3DDevice *);
+src/include/d3d_device.h,111,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(D3DViewport *, const GUID *, void **);"
+src/include/d3d_device.h,112,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *AddRef)(D3DViewport *);
+src/include/d3d_device.h,113,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(D3DViewport *);
+src/include/d3d_device.h,114,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Initialize)(D3DViewport *, Direct3D *);"
+src/include/d3d_device.h,115,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetViewport)(D3DViewport *, ViewportDesc *);"
+src/include/d3d_device.h,116,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *SetViewport)(D3DViewport *, ViewportDesc *);"
+src/include/d3d_device.h,121,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(D3DMaterial *, const GUID *, void **);"
+src/include/d3d_device.h,122,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *AddRef)(D3DMaterial *);
+src/include/d3d_device.h,123,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(D3DMaterial *);
+src/include/d3d_device.h,124,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Initialize)(D3DMaterial *, Direct3D *);"
+src/include/d3d_device.h,125,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *SetMaterial)(D3DMaterial *, MaterialDesc *);"
+src/include/d3d_device.h,126,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetMaterial)(D3DMaterial *, MaterialDesc *);"
+src/include/d3d_device.h,127,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetHandle)(D3DMaterial *, D3DDevice *, DWORD *);"
+src/include/d3d_device.h,132,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(D3DExecuteBuffer *, const GUID *, void **);"
+src/include/d3d_device.h,133,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *AddRef)(D3DExecuteBuffer *);
+src/include/d3d_device.h,134,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(D3DExecuteBuffer *);
+src/include/d3d_device.h,138,#pragma pack,1,layout,byte alignment,"ExecuteBatch, EnumeratedDevice | no object effect seen in removal test",#pragma pack(1)
+src/include/d3d_device.h,161,#pragma pack,1,layout,restore profile alignment,"ExecuteBatch, EnumeratedDevice | no object effect seen in removal test",#pragma pack()
+src/include/d3d_execute.h,22,__stdcall,2,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","void (__stdcall *query_interface)(void), (__stdcall *add_ref)(void);"
+src/include/d3d_execute.h,23,__stdcall,2,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","void (__stdcall *release)(void), (__stdcall *initialize)(void);"
+src/include/d3d_execute.h,24,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (__stdcall *lock)(ExecuteBuffer *, ExecuteBufferDesc *);"
+src/include/d3d_execute.h,25,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",long (__stdcall *unlock)(ExecuteBuffer *);
+src/include/d3d_execute.h,26,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (__stdcall *set_execute_data)(ExecuteBuffer *, ExecuteData *);"
+src/include/d3d_execute.h,30,__stdcall,2,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","void (__stdcall *query_interface)(void), (__stdcall *add_ref)(void);"
+src/include/d3d_execute.h,31,__stdcall,2,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","void (__stdcall *release)(void), (__stdcall *initialize)(void);"
+src/include/d3d_execute.h,32,__stdcall,2,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","void (__stdcall *get_caps)(void), (__stdcall *swap_texture_handles)(void);"
+src/include/d3d_execute.h,33,__stdcall,2,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","void (__stdcall *create_execute_buffer)(void), (__stdcall *get_stats)(void);"
+src/include/d3d_execute.h,34,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (__stdcall *execute)(ExecuteDevice *, ExecuteBuffer *, ExecuteViewport *, unsigned long);"
+src/include/d3d_execute.h,40,#pragma pack,1,layout,byte alignment,"ExecuteVertex, ExecuteInstruction, ExecuteProcessVertices, ExecuteTriangle, ExecuteLine, ExecuteState, TextureLink, RenderColor | no object effect seen in removal test",#pragma pack(1)
+src/include/d3d_execute.h,95,#pragma pack,1,layout,restore profile alignment,"ExecuteVertex, ExecuteInstruction, ExecuteProcessVertices, ExecuteTriangle, ExecuteLine, ExecuteState, TextureLink, RenderColor | no object effect seen in removal test",#pragma pack()
+src/include/ddraw_pc.h,16,#pragma pack,1,layout,byte alignment,DrawCaps | no object effect seen in removal test,#pragma pack(1)
+src/include/ddraw_pc.h,23,#pragma pack,1,layout,restore profile alignment,DrawCaps | no object effect seen in removal test,#pragma pack()
+src/include/ddraw_pc.h,25,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","typedef int (WINAPI *DrawEnumerateProc)(DrawGUID *, char *, char *, void *);"
+src/include/ddraw_pc.h,28,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *QueryInterface)(DirectDraw *, const DrawGUID *, void **);"
+src/include/ddraw_pc.h,29,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *AddRef)(DirectDraw *);
+src/include/ddraw_pc.h,30,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(DirectDraw *);
+src/include/ddraw_pc.h,31,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_create_surface[3])(void);
+src/include/ddraw_pc.h,32,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *CreateSurface)(DirectDraw *, SurfaceDesc *, Surface **, void *);"
+src/include/ddraw_pc.h,33,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_flip_to_gdi[3])(void);
+src/include/ddraw_pc.h,34,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",HRESULT (WINAPI *FlipToGDISurface)(DirectDraw *);
+src/include/ddraw_pc.h,35,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetCaps)(DirectDraw *, DrawCaps *, DrawCaps *);"
+src/include/ddraw_pc.h,36,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_set_cooperative_level[8])(void);
+src/include/ddraw_pc.h,37,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *SetCooperativeLevel)(DirectDraw *, HWND, DWORD);"
+src/include/ddraw_pc.h,38,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *SetDisplayMode)(DirectDraw *, DWORD, DWORD, DWORD);"
+src/include/ddraw_pc.h,42,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_release[2])(void);
+src/include/ddraw_pc.h,43,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(DirectDraw2 *);
+src/include/ddraw_pc.h,47,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_release[2])(void);
+src/include/ddraw_pc.h,48,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(DrawPalette *);
+src/include/ddraw_pc.h,58,WINAPI,1,ABI,DirectX API,"stack entry, callee cleanup","HRESULT WINAPI DirectDrawCreate(DrawGUID *, DirectDraw **, void *);"
+src/include/ddraw_pc.h,59,WINAPI,1,ABI,DirectX API,"stack entry, callee cleanup","HRESULT WINAPI DirectDrawEnumerateA_thunk(DrawEnumerateProc, void *);"
+src/include/ddraw_pc.h,60,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT void *WINAPI CreateFontA(int, int, int, int, int, DWORD, DWORD,"
+src/include/ddraw_pc.h,60,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT void *WINAPI CreateFontA(int, int, int, int, int, DWORD, DWORD,"
+src/include/ddraw_surface.h,25,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_release[2])(void);
+src/include/ddraw_surface.h,26,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (WINAPI *Release)(Surface *);
+src/include/ddraw_surface.h,27,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_blt[2])(void);
+src/include/ddraw_surface.h,28,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Blt)(Surface *, RECT *, Surface *, RECT *, DWORD, BltFx *);"
+src/include/ddraw_surface.h,29,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_flip[5])(void);
+src/include/ddraw_surface.h,30,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Flip)(Surface *, Surface *, DWORD);"
+src/include/ddraw_surface.h,31,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetAttachedSurface)(Surface *, SurfaceCaps *, Surface **);"
+src/include/ddraw_surface.h,32,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_pixel_format[8])(void);
+src/include/ddraw_surface.h,33,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *GetPixelFormat)(Surface *, PixelFormat *);"
+src/include/ddraw_surface.h,34,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_is_lost[2])(void);
+src/include/ddraw_surface.h,35,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",HRESULT (WINAPI *IsLost)(Surface *);
+src/include/ddraw_surface.h,36,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Lock)(Surface *, RECT *, SurfaceDesc *, DWORD, void *);"
+src/include/ddraw_surface.h,37,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *release_dc)(void);
+src/include/ddraw_surface.h,38,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",HRESULT (WINAPI *Restore)(Surface *);
+src/include/ddraw_surface.h,39,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",void (WINAPI *before_unlock[4])(void);
+src/include/ddraw_surface.h,40,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (WINAPI *Unlock)(Surface *, void *);"
+src/include/derivs.h,4,#pragma pack,1,layout,byte alignment,PosKey | no object effect seen in removal test,#pragma pack(1)
+src/include/derivs.h,10,#pragma pack,1,layout,restore profile alignment,PosKey | no object effect seen in removal test,#pragma pack()
+src/include/draw_tri.h,8,win_types.h,1,matching with layout evidence,propagate WinNT typedef,see win_types.h:6 and packing.csv,"#include ""win_types.h"""
+src/include/drawtri.h,6,#pragma pack,1,layout,byte alignment,Vertex | no object effect seen in removal test,#pragma pack(1)
+src/include/drawtri.h,8,#pragma pack,1,layout,restore profile alignment,Vertex | no object effect seen in removal test,#pragma pack()
+src/include/fall_3d.h,6,#pragma pack,1,layout,byte alignment,Colour | no object effect seen in removal test,#pragma pack(1)
+src/include/fall_3d.h,8,#pragma pack,1,layout,restore profile alignment,Colour | no object effect seen in removal test,#pragma pack()
+src/include/fall_radar.h,6,#pragma pack,1,layout,byte alignment,RadarFace | no object effect seen in removal test,#pragma pack(1)
+src/include/fall_radar.h,8,#pragma pack,1,layout,restore profile alignment,RadarFace | no object effect seen in removal test,#pragma pack()
+src/include/flic.h,13,#pragma pack,1,layout,byte alignment,Movie | no object effect seen in removal test,#pragma pack(1)
+src/include/flic.h,28,#pragma pack,1,layout,restore profile alignment,Movie | no object effect seen in removal test,#pragma pack()
+src/include/geometry.h,6,#pragma pack,1,layout,byte alignment,"Point3D, TexUV, BoundBox, extra, Triangle, lookup, mmask2, distance, matdef, Object, badguy | no object effect seen in removal test",#pragma pack(1)
+src/include/geometry.h,44,#pragma pack,1,layout,restore profile alignment,"Point3D, TexUV, BoundBox, extra, Triangle, lookup, mmask2, distance, matdef, Object, badguy | no object effect seen in removal test",#pragma pack()
+src/include/gfx_rle.h,8,#pragma pack,1,layout,byte alignment,"RleSprite, RleSize | no object effect seen in removal test",#pragma pack(1)
+src/include/gfx_rle.h,18,#pragma pack,1,layout,restore profile alignment,"RleSprite, RleSize | no object effect seen in removal test",#pragma pack()
+src/include/joystick.h,4,#pragma pack,1,layout,byte alignment,Joystick | no object effect seen in removal test,#pragma pack(1)
+src/include/joystick.h,9,#pragma pack,1,layout,restore profile alignment,Joystick | no object effect seen in removal test,#pragma pack()
+src/include/keybindings.h,8,#pragma pack,1,layout,byte alignment,KeyBindings | no object effect seen in removal test,#pragma pack(1)
+src/include/keybindings.h,14,#pragma pack,1,layout,restore profile alignment,KeyBindings | no object effect seen in removal test,#pragma pack()
+src/include/keys.h,22,#pragma pack,1,layout,byte alignment,"KeyInfo, KeyState | no object effect seen in removal test",#pragma pack(1)
+src/include/keys.h,42,#pragma pack,1,layout,restore profile alignment,"KeyInfo, KeyState | no object effect seen in removal test",#pragma pack()
+src/include/loading.h,6,#pragma pack,1,layout,byte alignment,LoadingStruct | no object effect seen in removal test,#pragma pack(1)
+src/include/loading.h,15,#pragma pack,1,layout,restore profile alignment,LoadingStruct | no object effect seen in removal test,#pragma pack()
+src/include/materials.h,6,#pragma pack,1,layout,byte alignment,MaterialLists | no object effect seen in removal test,#pragma pack(1)
+src/include/materials.h,15,#pragma pack,1,layout,restore profile alignment,MaterialLists | no object effect seen in removal test,#pragma pack()
+src/include/mdkfile.h,26,#pragma pack,1,layout,byte alignment,find_t | code/fixups or size checks depend on this scope,#pragma pack(1)
+src/include/mdkfile.h,34,#pragma pack,1,layout,restore profile alignment,find_t | code/fixups or size checks depend on this scope,#pragma pack()
+src/include/mdkmem.h,10,#pragma pack,1,layout,byte alignment,MEMBLOCK | no object effect seen in removal test,#pragma pack(1)
+src/include/mdkmem.h,18,#pragma pack,1,layout,restore profile alignment,MEMBLOCK | no object effect seen in removal test,#pragma pack()
+src/include/mdktime.h,1,#pragma pack,1,layout,byte alignment,"Demo, Timing | no object effect seen in removal test",#pragma pack(1)
+src/include/mdktime.h,12,#pragma pack,1,layout,restore profile alignment,"Demo, Timing | no object effect seen in removal test",#pragma pack()
+src/include/motion.h,8,#pragma pack,1,layout,byte alignment,"AlienMotion, AlienTransform | no object effect seen in removal test",#pragma pack(1)
+src/include/motion.h,18,#pragma pack,1,layout,restore profile alignment,"AlienMotion, AlienTransform | no object effect seen in removal test",#pragma pack()
+src/include/mouse.h,6,#pragma pack,1,layout,byte alignment,MouseStruct | no object effect seen in removal test,#pragma pack(1)
+src/include/mouse.h,14,#pragma pack,1,layout,restore profile alignment,MouseStruct | no object effect seen in removal test,#pragma pack()
+src/include/optd3d_types.h,8,#pragma pack,1,layout,byte alignment,TestColor | no object effect seen in removal test,#pragma pack(1)
+src/include/optd3d_types.h,12,#pragma pack,1,layout,restore profile alignment,TestColor | no object effect seen in removal test,#pragma pack()
+src/include/overlay.h,6,#pragma pack,1,layout,byte alignment,DirectoryEntry | no object effect seen in removal test,#pragma pack(1)
+src/include/overlay.h,11,#pragma pack,1,layout,restore profile alignment,DirectoryEntry | no object effect seen in removal test,#pragma pack()
+src/include/palette_win32.h,14,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",typedef void (__stdcall *ComMethod)(void);
+src/include/palette_win32.h,25,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (__stdcall *CreatePalette)(LPDIRECTDRAW, unsigned long, PALETTEENTRY *,"
+src/include/palette_win32.h,30,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (__stdcall *SetPalette)(LPDIRECTDRAWSURFACE, LPDIRECTDRAWPALETTE);"
+src/include/palette_win32.h,34,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (__stdcall *SetEntries)(LPDIRECTDRAWPALETTE, unsigned long,"
+src/include/palette_win32.h,42,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT HDC WINAPI GetDC(HWND);
+src/include/palette_win32.h,42,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT HDC WINAPI GetDC(HWND);
+src/include/palette_win32.h,43,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI GetDeviceCaps(HDC, int);"
+src/include/palette_win32.h,43,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI GetDeviceCaps(HDC, int);"
+src/include/palette_win32.h,44,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI ReleaseDC(HWND, HDC);"
+src/include/palette_win32.h,44,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI ReleaseDC(HWND, HDC);"
+src/include/pickup.h,8,#pragma pack,1,layout,byte alignment,"DampMovement, DampView, DampCamera | no object effect seen in removal test",#pragma pack(1)
+src/include/pickup.h,12,#pragma pack,1,layout,restore profile alignment,"DampMovement, DampView, DampCamera | no object effect seen in removal test",#pragma pack()
+src/include/platform_input.h,22,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *QueryInterface)(DirectInput *, const GUID *, void **);"
+src/include/platform_input.h,23,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *AddRef)(DirectInput *);
+src/include/platform_input.h,24,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *Release)(DirectInput *);
+src/include/platform_input.h,25,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *CreateDevice)(DirectInput *, const GUID *, DirectInputDevice **, void *);"
+src/include/platform_input.h,29,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *QueryInterface)(DirectInputDevice *, const GUID *, void **);"
+src/include/platform_input.h,30,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *AddRef)(DirectInputDevice *);
+src/include/platform_input.h,31,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *Release)(DirectInputDevice *);
+src/include/platform_input.h,32,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetCapabilities)(DirectInputDevice *, void *);"
+src/include/platform_input.h,33,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *EnumObjects)(DirectInputDevice *, void *, void *, DWORD);"
+src/include/platform_input.h,34,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetProperty)(DirectInputDevice *, const GUID *, PropertyHeader *);"
+src/include/platform_input.h,35,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetProperty)(DirectInputDevice *, const GUID *, const PropertyHeader *);"
+src/include/platform_input.h,36,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",LONG (__stdcall *Acquire)(DirectInputDevice *);
+src/include/platform_input.h,37,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",LONG (__stdcall *Unacquire)(DirectInputDevice *);
+src/include/platform_input.h,38,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetDeviceState)(DirectInputDevice *, DWORD, void *);"
+src/include/platform_input.h,39,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetDeviceData)(DirectInputDevice *, DWORD, DeviceEvent *, DWORD *, DWORD);"
+src/include/platform_input.h,40,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetDataFormat)(DirectInputDevice *, const DataFormat *);"
+src/include/platform_input.h,41,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetEventNotification)(DirectInputDevice *, void *);"
+src/include/platform_input.h,42,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetCooperativeLevel)(DirectInputDevice *, HWND, DWORD);"
+src/include/player.h,6,#pragma pack,1,layout,byte alignment,"Pickup, Player, Camera | code/fixups or size checks depend on this scope",#pragma pack(1)
+src/include/player.h,24,#pragma pack,1,layout,restore profile alignment,"Pickup, Player, Camera | code/fixups or size checks depend on this scope",#pragma pack()
+src/include/projected.h,6,#pragma pack,1,layout,byte alignment,Point3D2D | no object effect seen in removal test,#pragma pack(1)
+src/include/projected.h,11,#pragma pack,1,layout,restore profile alignment,Point3D2D | no object effect seen in removal test,#pragma pack()
+src/include/render_texture.h,32,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",typedef void (WINAPI *UnusedMethod)(void);
+src/include/render_texture.h,34,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *QueryInterface)(RenderSurface *, const RenderGuid *, void **);"
+src/include/render_texture.h,36,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",unsigned long (WINAPI *Release)(RenderSurface *);
+src/include/render_texture.h,38,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *Blt)(RenderSurface *, RECT *, RenderSurface *, RECT *, DWORD, BlitEffects *);"
+src/include/render_texture.h,44,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *Lock)(RenderSurface *, RECT *, SurfaceDesc *, DWORD, void *);"
+src/include/render_texture.h,46,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *SetColorKey)(RenderSurface *, DWORD, void *);"
+src/include/render_texture.h,48,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *SetPalette)(RenderSurface *, RenderPalette *);"
+src/include/render_texture.h,49,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *Unlock)(RenderSurface *, void *);"
+src/include/render_texture.h,55,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *CreatePalette)(RenderDDraw *, DWORD, void *, RenderPalette **, void *);"
+src/include/render_texture.h,56,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *CreateSurface)(RenderDDraw *, SurfaceDesc *, RenderSurface **, void *);"
+src/include/render_texture.h,61,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *GetAvailableVidMem)(RenderDDraw *, DWORD *, DWORD *, DWORD *);"
+src/include/render_texture.h,67,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",unsigned long (WINAPI *Release)(RenderTexture *);
+src/include/render_texture.h,69,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *GetHandle)(RenderTexture *, void *, DWORD *);"
+src/include/render_texture.h,71,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *Load)(RenderTexture *, RenderTexture *);"
+src/include/render_texture.h,72,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",long (WINAPI *Unload)(RenderTexture *);
+src/include/render_texture.h,78,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",unsigned long (WINAPI *Release)(RenderPalette *);
+src/include/render_texture.h,82,#pragma pack,1,layout,byte alignment,TextureSlot | no object effect seen in removal test,#pragma pack(1)
+src/include/render_texture.h,95,#pragma pack,1,layout,restore profile alignment,TextureSlot | no object effect seen in removal test,#pragma pack()
+src/include/savegame.h,6,#pragma pack,1,layout,byte alignment,Thumbnail | no object effect seen in removal test,#pragma pack(1)
+src/include/savegame.h,8,#pragma pack,1,layout,restore profile alignment,Thumbnail | no object effect seen in removal test,#pragma pack()
+src/include/state.h,19,#pragma pack,1,layout,byte alignment,StateStruct | code/fixups or size checks depend on this scope,#pragma pack(1)
+src/include/state.h,40,#pragma pack,1,layout,restore profile alignment,StateStruct | code/fixups or size checks depend on this scope,#pragma pack()
+src/include/stream.h,6,#pragma pack,1,layout,byte alignment,STREAMER | no object effect seen in removal test,#pragma pack(1)
+src/include/stream.h,16,#pragma pack,1,layout,restore profile alignment,STREAMER | no object effect seen in removal test,#pragma pack()
+src/include/stream_render.h,12,#pragma pack,1,layout,byte alignment,tun | no object effect seen in removal test,#pragma pack(1)
+src/include/stream_render.h,35,#pragma pack,1,layout,restore profile alignment,tun | no object effect seen in removal test,#pragma pack()
+src/include/stream_render.h,47,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",typedef void (WINAPI *StreamComMethod)(void);
+src/include/stream_render.h,52,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",unsigned long (WINAPI *release)(StreamSurface *);
+src/include/stream_render.h,54,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *blt)(StreamSurface *, RECT *, StreamSurface *, RECT *, DWORD, void *);"
+src/include/stream_render.h,60,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *lock)(StreamSurface *, RECT *, SurfaceDesc *, DWORD, void *);"
+src/include/stream_render.h,62,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *unlock)(StreamSurface *, void *);"
+src/include/stream_render.h,70,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *create_surface)(StreamDirectDraw *, SurfaceDesc *, StreamSurface **, void *);"
+src/include/stream_render.h,116,#pragma pack,1,layout,byte alignment,StreamColour | no object effect seen in removal test,#pragma pack(1)
+src/include/stream_render.h,121,#pragma pack,1,layout,restore profile alignment,StreamColour | no object effect seen in removal test,#pragma pack()
+src/include/tr_alcmd.h,14,#pragma pack,1,layout,byte alignment,"ScriptVars, StuckState, CmdParms, LocalHit, dampy_teleport | no object effect seen in removal test",#pragma pack(1)
+src/include/tr_alcmd.h,29,#pragma pack,1,layout,restore profile alignment,"ScriptVars, StuckState, CmdParms, LocalHit, dampy_teleport | no object effect seen in removal test",#pragma pack()
+src/include/tr_damp.h,12,#pragma pack,1,layout,byte alignment,Animation | code/fixups or size checks depend on this scope,#pragma pack(1)
+src/include/tr_damp.h,18,#pragma pack,1,layout,restore profile alignment,Animation | code/fixups or size checks depend on this scope,#pragma pack()
+src/include/tr_damp.h,178,#pragma pack,1,layout,byte alignment,PathState | no object effect seen in removal test,#pragma pack(1)
+src/include/tr_damp.h,185,#pragma pack,1,layout,restore profile alignment,PathState | no object effect seen in removal test,#pragma pack()
+src/include/tr_damp.h,207,#pragma pack,1,layout,byte alignment,"DampScreen, DampAir, DampAnim, DampSight, DampAxes, DampFlash, DampPlatform, DampSlide, DampControl | no object effect seen in removal test",#pragma pack(1)
+src/include/tr_damp.h,246,#pragma pack,1,layout,restore profile alignment,"DampScreen, DampAir, DampAnim, DampSight, DampAxes, DampFlash, DampPlatform, DampSlide, DampControl | no object effect seen in removal test",#pragma pack()
+src/include/tr_level.h,6,#pragma pack,1,layout,byte alignment,"LevelStart, ArenaRecord | no object effect seen in removal test",#pragma pack(1)
+src/include/tr_level.h,15,#pragma pack,1,layout,restore profile alignment,"LevelStart, ArenaRecord | no object effect seen in removal test",#pragma pack()
+src/include/tr_sounds.h,7,#pragma pack,1,layout,byte alignment,TraverseSounds | no object effect seen in removal test,#pragma pack(1)
+src/include/tr_sounds.h,23,#pragma pack,1,layout,restore profile alignment,TraverseSounds | no object effect seen in removal test,#pragma pack()
+src/include/traverse.h,8,#pragma pack,1,layout,byte alignment,"blit, pathSpeed, pendulum, door, pickup, cow, chunk, Bullet, Damp | code/fixups or size checks depend on this scope",#pragma pack(1)
+src/include/traverse.h,329,#pragma pack,1,layout,restore profile alignment,"blit, pathSpeed, pendulum, door, pickup, cow, chunk, Bullet, Damp | code/fixups or size checks depend on this scope",#pragma pack()
+src/include/video.h,6,win_types.h,1,matching with layout evidence,propagate WinNT typedef,see win_types.h:6 and packing.csv,"#include ""win_types.h"""
+src/include/win32_abi.h,37,__stdcall,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","typedef LRESULT (__stdcall *WNDPROC)(HWND, UINT, WPARAM, LPARAM);"
+src/include/win32_abi.h,51,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT HDC __stdcall BeginPaint(HWND, PAINTSTRUCT *);"
+src/include/win32_abi.h,51,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT HDC __stdcall BeginPaint(HWND, PAINTSTRUCT *);"
+src/include/win32_abi.h,52,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT BOOL __stdcall EndPaint(HWND, const PAINTSTRUCT *);"
+src/include/win32_abi.h,52,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT BOOL __stdcall EndPaint(HWND, const PAINTSTRUCT *);"
+src/include/win32_abi.h,53,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT LRESULT __stdcall DefWindowProcA(HWND, UINT, WPARAM, LPARAM);"
+src/include/win32_abi.h,53,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT LRESULT __stdcall DefWindowProcA(HWND, UINT, WPARAM, LPARAM);"
+src/include/win32_abi.h,54,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT HWND __stdcall CreateWindowExA(DWORD, const char *, const char *, DWORD,"
+src/include/win32_abi.h,54,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT HWND __stdcall CreateWindowExA(DWORD, const char *, const char *, DWORD,"
+src/include/win32_abi.h,56,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT BOOL __stdcall UpdateWindow(HWND);
+src/include/win32_abi.h,56,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT BOOL __stdcall UpdateWindow(HWND);
+src/include/win32_abi.h,57,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT HWND __stdcall SetFocus(HWND);
+src/include/win32_abi.h,57,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT HWND __stdcall SetFocus(HWND);
+src/include/win32_abi.h,58,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT HCURSOR __stdcall SetCursor(HCURSOR);
+src/include/win32_abi.h,58,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT HCURSOR __stdcall SetCursor(HCURSOR);
+src/include/win32_abi.h,59,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT HCURSOR __stdcall GetCursor(void);
+src/include/win32_abi.h,59,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT HCURSOR __stdcall GetCursor(void);
+src/include/win32_abi.h,60,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT int __stdcall ShowCursor(BOOL);
+src/include/win32_abi.h,60,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT int __stdcall ShowCursor(BOOL);
+src/include/win32_abi.h,61,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT BOOL __stdcall SetCursorPos(int, int);"
+src/include/win32_abi.h,61,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT BOOL __stdcall SetCursorPos(int, int);"
+src/include/win32_abi.h,62,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT HICON __stdcall LoadIconA(HINSTANCE, const char *);"
+src/include/win32_abi.h,62,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT HICON __stdcall LoadIconA(HINSTANCE, const char *);"
+src/include/win32_abi.h,63,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT HGDIOBJ __stdcall GetStockObject(int);
+src/include/win32_abi.h,63,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT HGDIOBJ __stdcall GetStockObject(int);
+src/include/win32_abi.h,64,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT ATOM __stdcall RegisterClassA(const WNDCLASSA *);
+src/include/win32_abi.h,64,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT ATOM __stdcall RegisterClassA(const WNDCLASSA *);
+src/include/win_api.h,16,WINAPI,1,ABI,Win32 macro,WINAPI expands to __stdcall,#define WINAPI __stdcall
+src/include/win_api.h,16,__stdcall,1,ABI,Win32 macro,WINAPI expands to __stdcall,#define WINAPI __stdcall
+src/include/win_api.h,17,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",#define WINIMPORT __declspec(dllimport)
+src/include/win_api.h,17,__declspec,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",#define WINIMPORT __declspec(dllimport)
+src/include/win_api.h,19,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT DWORD WINAPI GetLogicalDrives(void);
+src/include/win_api.h,19,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT DWORD WINAPI GetLogicalDrives(void);
+src/include/win_api.h,20,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT unsigned WINAPI GetDriveTypeA(const char *);
+src/include/win_api.h,20,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT unsigned WINAPI GetDriveTypeA(const char *);
+src/include/win_api.h,21,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI GetVolumeInformationA(const char *, char *, DWORD,"
+src/include/win_api.h,21,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI GetVolumeInformationA(const char *, char *, DWORD,"
+src/include/win_api.h,23,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI ClientToScreen(HWND, POINT *);"
+src/include/win_api.h,23,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI ClientToScreen(HWND, POINT *);"
+src/include/win_api.h,24,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI OffsetRect(RECT *, int, int);"
+src/include/win_api.h,24,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI OffsetRect(RECT *, int, int);"
+src/include/win_api.h,25,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI PeekMessageA(MSG *, HWND, unsigned, unsigned, unsigned);"
+src/include/win_api.h,25,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI PeekMessageA(MSG *, HWND, unsigned, unsigned, unsigned);"
+src/include/win_api.h,26,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT int WINAPI GetMessageA(MSG *, HWND, unsigned, unsigned);"
+src/include/win_api.h,26,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT int WINAPI GetMessageA(MSG *, HWND, unsigned, unsigned);"
+src/include/win_api.h,27,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT void WINAPI PostQuitMessage(int);
+src/include/win_api.h,27,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT void WINAPI PostQuitMessage(int);
+src/include/win_api.h,28,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT int WINAPI TranslateMessage(const MSG *);
+src/include/win_api.h,28,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT int WINAPI TranslateMessage(const MSG *);
+src/include/win_api.h,29,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT long WINAPI DispatchMessageA(const MSG *);
+src/include/win_api.h,29,WINAPI,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT long WINAPI DispatchMessageA(const MSG *);
+src/include/win_types.h,6,__int64,1,matching with layout evidence,BSS alignment,"WinNT LONGLONG typedef. Unused type changes segment layout, see packing.csv",typedef __int64 LONGLONG;
+src/include/window.h,7,WINAPI,1,matching with ABI evidence,WinMain companion,"four stack arguments and ret 16 at 00470169, not an OS callback","int WINAPI init_window(HINSTANCE, HINSTANCE, char *, int);"
+src/main/3d_sound.c,32,#pragma pack,1,layout,byte alignment,sound_mode | no object effect seen in removal test,#pragma pack(1)
+src/main/3d_sound.c,41,#pragma pack,1,layout,restore profile alignment,sound_mode | no object effect seen in removal test,#pragma pack()
+src/main/bni.c,5,#pragma pack,1,layout,byte alignment,BniEntry | no object effect seen in removal test,#pragma pack(1)
+src/main/bni.c,10,#pragma pack,1,layout,restore profile alignment,BniEntry | no object effect seen in removal test,#pragma pack()
+src/main/chunks.c,668,#pragma pack,1,layout,byte alignment,ChunkBlit | no object effect seen in removal test,#pragma pack(1)
+src/main/chunks.c,678,#pragma pack,1,layout,restore profile alignment,ChunkBlit | no object effect seen in removal test,#pragma pack()
+src/main/chunks.c,1114,#pragma pack,1,layout,byte alignment,ChunkStreamer | no object effect seen in removal test,#pragma pack(1)
+src/main/chunks.c,1120,#pragma pack,1,layout,restore profile alignment,ChunkStreamer | no object effect seen in removal test,#pragma pack()
+src/main/col_lut.c,8,#pragma pack,1,layout,byte alignment,"Colour, ColourNode, ColourTree | no object effect seen in removal test",#pragma pack(1)
+src/main/col_lut.c,23,#pragma pack,1,layout,restore profile alignment,"Colour, ColourNode, ColourTree | no object effect seen in removal test",#pragma pack()
+src/main/col_lut.c,29,#pragma pack,1,layout,byte alignment,neighbours | no object effect seen in removal test,#pragma pack(1)
+src/main/col_lut.c,35,#pragma pack,1,layout,restore profile alignment,neighbours | no object effect seen in removal test,#pragma pack()
+src/main/ddraw.c,10,#pragma pack,1,layout,byte alignment,DrawDriver | no object effect seen in removal test,#pragma pack(1)
+src/main/ddraw.c,16,#pragma pack,1,layout,restore profile alignment,DrawDriver | no object effect seen in removal test,#pragma pack()
+src/main/ddraw.c,52,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","static int WINAPI enumerate_draw_driver(DrawGUID *guid, char *description,"
+src/main/endlev.c,12,#pragma pack,1,layout,byte alignment,"BspNode, cursor, EndPolyRec, BspObject, EndPoly, ENDLEV | no object effect seen in removal test",#pragma pack(1)
+src/main/endlev.c,78,#pragma pack,1,layout,restore profile alignment,"BspNode, cursor, EndPolyRec, BspObject, EndPoly, ENDLEV | no object effect seen in removal test",#pragma pack()
+src/main/fall_3d.c,49,#pragma pack,1,layout,byte alignment,"sounds, FALL3D | no object effect seen in removal test",#pragma pack(1)
+src/main/fall_3d.c,80,#pragma pack,1,layout,restore profile alignment,"sounds, FALL3D | no object effect seen in removal test",#pragma pack()
+src/main/fall_3d.c,827,#pragma pack,1,layout,byte alignment,sorty | no object effect seen in removal test,#pragma pack(1)
+src/main/fall_3d.c,834,#pragma pack,1,layout,restore profile alignment,sorty | no object effect seen in removal test,#pragma pack()
+src/main/fall_3d.c,2322,#pragma pack,1,layout,byte alignment,Landscape | no object effect seen in removal test,#pragma pack(1)
+src/main/fall_3d.c,2330,#pragma pack,1,layout,restore profile alignment,Landscape | no object effect seen in removal test,#pragma pack()
+src/main/fan.c,11,#pragma pack,1,layout,byte alignment,FanState | no object effect seen in removal test,#pragma pack(1)
+src/main/fan.c,20,#pragma pack,1,layout,restore profile alignment,FanState | no object effect seen in removal test,#pragma pack()
+src/main/fan.c,160,#pragma pack,1,layout,byte alignment,motion | no object effect seen in removal test,#pragma pack(1)
+src/main/fan.c,162,#pragma pack,1,layout,restore profile alignment,motion | no object effect seen in removal test,#pragma pack()
+src/main/finish.c,24,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *Lock)(Surface *, RECT *, SurfaceDesc *, DWORD, void *);"
+src/main/finish.c,26,WINAPI,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","long (WINAPI *Unlock)(Surface *, void *);"
+src/main/finish.c,37,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","typedef void (__cdecl *PaletteProc)(byte *, unsigned, unsigned);"
+src/main/finish.c,38,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","typedef void (__cdecl *FrameProc)(Surface *, unsigned, unsigned, int,"
+src/main/finish.c,40,__cdecl,3,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","extern void __cdecl movie_memory(void *(__cdecl *)(unsigned), void (__cdecl *)(void *));"
+src/main/finish.c,41,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",extern void __cdecl movie_frame(FrameProc);
+src/main/finish.c,42,__cdecl,2,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","extern void __cdecl movie_io(int (__cdecl *)(FILE *, void *, unsigned));"
+src/main/finish.c,43,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",extern void __cdecl movie_palette(PaletteProc);
+src/main/finish.c,44,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","extern void __cdecl movie_mode(int, int, int, int, int, int, int, int, int);"
+src/main/finish.c,45,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",extern void __cdecl movie_sound(void *);
+src/main/finish.c,46,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",extern void __cdecl movie_video(void *);
+src/main/finish.c,47,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","extern int __cdecl rmprepmovie(FILE *, int, int, int);"
+src/main/finish.c,48,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",extern int __cdecl rmstepmovie(void);
+src/main/finish.c,49,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",extern void __cdecl rmendmovie(void);
+src/main/finish.c,66,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","void __cdecl set_movie_palette(byte *palette, unsigned start, unsigned count)"
+src/main/finish.c,81,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","void __cdecl show_movie_frame(Surface *source, unsigned frame_width, unsigned frame_height,"
+src/main/finish.c,123,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup","int __cdecl read_movie(FILE *file, void *buffer, unsigned size)"
+src/main/finish.c,130,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",void *__cdecl alloc_movie(unsigned size)
+src/main/finish.c,135,__cdecl,1,ABI,MVE stack call or callback,"Watcom to movie library boundary, caller cleanup",void __cdecl free_movie(void *ptr)
+src/main/gf_text.c,15,#pragma pack,1,layout,byte alignment,Glyph | no object effect seen in removal test,#pragma pack(1)
+src/main/gf_text.c,22,#pragma pack,1,layout,restore profile alignment,Glyph | no object effect seen in removal test,#pragma pack()
+src/main/keys.c,44,#pragma pack,1,layout,byte alignment,KeyHistory | no object effect seen in removal test,#pragma pack(1)
+src/main/keys.c,48,#pragma pack,1,layout,restore profile alignment,KeyHistory | no object effect seen in removal test,#pragma pack()
+src/main/main.c,24,#pragma pack,1,layout,byte alignment,"EndPolyRec, BspObject, EndPoly, ENDLEV | no object effect seen in removal test",#pragma pack(1)
+src/main/main.c,62,#pragma pack,1,layout,restore profile alignment,"EndPolyRec, BspObject, EndPoly, ENDLEV | no object effect seen in removal test",#pragma pack()
+src/main/main.c,382,WINAPI,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)"
+src/main/mem.c,16,#pragma pack,1,layout,byte alignment,"Packet, heap | no object effect seen in removal test",#pragma pack(1)
+src/main/mem.c,32,#pragma pack,1,layout,restore profile alignment,"Packet, heap | no object effect seen in removal test",#pragma pack()
+src/main/mem.c,355,#pragma pack,1,layout,byte alignment,MemRecord | no object effect seen in removal test,#pragma pack(1)
+src/main/mem.c,362,#pragma pack,1,layout,restore profile alignment,MemRecord | no object effect seen in removal test,#pragma pack()
+src/main/message.c,6,#pragma pack,1,layout,byte alignment,"MQ, MESSAGES | no object effect seen in removal test",#pragma pack(1)
+src/main/message.c,20,#pragma pack,1,layout,restore profile alignment,"MQ, MESSAGES | no object effect seen in removal test",#pragma pack()
+src/main/muse5.c,23,#pragma pack,1,layout,byte alignment,BspObject | no object effect seen in removal test,#pragma pack(1)
+src/main/muse5.c,33,#pragma pack,1,layout,restore profile alignment,BspObject | no object effect seen in removal test,#pragma pack()
+src/main/optload.c,20,#pragma pack,1,layout,byte alignment,PreviewSize | no object effect seen in removal test,#pragma pack(1)
+src/main/optload.c,23,#pragma pack,1,layout,restore profile alignment,PreviewSize | no object effect seen in removal test,#pragma pack()
+src/main/optperf.c,189,__stdcall,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","int __stdcall primary_adapter(DrawGUID *, char *, char *, void *);"
+src/main/optperf.c,398,__stdcall,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","int __stdcall primary_adapter(DrawGUID *guid, char *description, char *driver, void *context)"
+src/main/processor.c,6,#pragma pack,1,layout,byte alignment,CpuInfo | no object effect seen in removal test,#pragma pack(1)
+src/main/processor.c,11,#pragma pack,1,layout,restore profile alignment,CpuInfo | no object effect seen in removal test,#pragma pack()
+src/main/readcfg.c,8,#pragma pack,1,layout,byte alignment,"KeyMapping, ConfigStruct, ConfigKey | code/fixups or size checks depend on this scope",#pragma pack(1)
+src/main/readcfg.c,41,#pragma pack,1,layout,restore profile alignment,"KeyMapping, ConfigStruct, ConfigKey | code/fixups or size checks depend on this scope",#pragma pack()
+src/main/savegame.c,11,#pragma pack,1,layout,byte alignment,SaveHeader | no object effect seen in removal test,#pragma pack(1)
+src/main/savegame.c,19,#pragma pack,1,layout,restore profile alignment,SaveHeader | no object effect seen in removal test,#pragma pack()
+src/main/savegame.c,38,#pragma pack,1,layout,byte alignment,"Packet, Game, More | no object effect seen in removal test",#pragma pack(1)
+src/main/savegame.c,181,#pragma pack,1,layout,restore profile alignment,"Packet, Game, More | no object effect seen in removal test",#pragma pack()
+src/main/savegame.c,316,__inline,1,matching with call-site evidence,skipBuffer expansion,"skipPacket loop. Keyword inferred, removal changes caller. See trials.csv",__inline void skipBuffer(int count)
+src/main/savegame.c,322,__inline,1,matching with call-site evidence,closeSave expansion,"conditional fclose in load/preview/probe. Keyword inferred, removal changes caller. See trials.csv",__inline void closeSave(void)
+src/main/savegame.c,365,#pragma pack,1,layout,byte alignment,world.h declarations | no object effect seen in removal test,#pragma pack(1)
+src/main/savegame.c,367,#pragma pack,1,layout,restore profile alignment,world.h declarations | no object effect seen in removal test,#pragma pack()
+src/main/soundset.c,13,#pragma pack,1,layout,byte alignment,"SoundEntry, SoundSet | no object effect seen in removal test",#pragma pack(1)
+src/main/soundset.c,24,#pragma pack,1,layout,restore profile alignment,"SoundEntry, SoundSet | no object effect seen in removal test",#pragma pack()
+src/main/sprite_draw.c,9,#pragma pack,1,layout,byte alignment,SpriteBounds | no object effect seen in removal test,#pragma pack(1)
+src/main/sprite_draw.c,14,#pragma pack,1,layout,restore profile alignment,SpriteBounds | no object effect seen in removal test,#pragma pack()
+src/main/stats.c,33,#pragma pack,1,layout,byte alignment,stats | no object effect seen in removal test,#pragma pack(1)
+src/main/stats.c,50,#pragma pack,1,layout,restore profile alignment,stats | no object effect seen in removal test,#pragma pack()
+src/main/strikean.c,40,#pragma pack,1,layout,byte alignment,PlanePart | no object effect seen in removal test,#pragma pack(1)
+src/main/strikean.c,42,#pragma pack,1,layout,restore profile alignment,PlanePart | no object effect seen in removal test,#pragma pack()
+src/main/timer.c,26,#pragma pack,1,layout,byte alignment,FrameTimer | no object effect seen in removal test,#pragma pack(1)
+src/main/timer.c,31,#pragma pack,1,layout,restore profile alignment,FrameTimer | no object effect seen in removal test,#pragma pack()
+src/main/tr_alien.c,84,#pragma pack,1,layout,byte alignment,"AAPiece, AAPieceTF | no object effect seen in removal test",#pragma pack(1)
+src/main/tr_alien.c,99,#pragma pack,1,layout,restore profile alignment,"AAPiece, AAPieceTF | no object effect seen in removal test",#pragma pack()
+src/main/tr_alops.c,71,#pragma pack,1,layout,byte alignment,HidePoint | no object effect seen in removal test,#pragma pack(1)
+src/main/tr_alops.c,73,#pragma pack,1,layout,restore profile alignment,HidePoint | no object effect seen in removal test,#pragma pack()
+src/main/tr_bull.c,47,#pragma pack,1,layout,byte alignment,"MortarPathSegment, MortarPath | no object effect seen in removal test",#pragma pack(1)
+src/main/tr_bull.c,50,#pragma pack,1,layout,restore profile alignment,"MortarPathSegment, MortarPath | no object effect seen in removal test",#pragma pack()
+src/main/tr_bull.c,71,#pragma pack,1,layout,byte alignment,BulletAlienHit | no object effect seen in removal test,#pragma pack(1)
+src/main/tr_bull.c,78,#pragma pack,1,layout,restore profile alignment,BulletAlienHit | no object effect seen in removal test,#pragma pack()
+src/main/traverse.c,807,#pragma pack,1,layout,byte alignment,"OverlayDirectory, SoundEntry, OverlaySounds | no object effect seen in removal test",#pragma pack(1)
+src/main/traverse.c,823,#pragma pack,1,layout,restore profile alignment,"OverlayDirectory, SoundEntry, OverlaySounds | no object effect seen in removal test",#pragma pack()
+src/main/traverse.c,4100,#pragma pack,1,layout,byte alignment,CameraKey | no object effect seen in removal test,#pragma pack(1)
+src/main/traverse.c,4102,#pragma pack,1,layout,restore profile alignment,CameraKey | no object effect seen in removal test,#pragma pack()
+src/movie/mve_context.c,4,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","MovieContext *__cdecl movie_open_context(MovieRead read, void *stream, MovieOpcodeHandler handler)"
+src/movie/mve_context.c,35,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_load_context(const MovieContext *context)
+src/movie/mve_context.c,57,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_save_context(MovieContext *context)
+src/movie/mve_context.c,79,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_step_context(MovieContext *context, IDirectDrawSurface **frame, unsigned *width, unsigned *height)"
+src/movie/mve_context.c,182,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_close_context(MovieContext *context)
+src/movie/mve_internal.h,6,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",typedef void *(__cdecl *MovieAlloc)(unsigned);
+src/movie/mve_internal.h,7,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",typedef void (__cdecl *MovieFree)(void *);
+src/movie/mve_internal.h,8,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","typedef int (__cdecl *MovieRead)(void *stream, void *memory, unsigned bytes);"
+src/movie/mve_internal.h,9,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","typedef void (__cdecl *MovieShow)(void *surface, unsigned pitch, unsigned height,"
+src/movie/mve_internal.h,11,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","typedef void (__cdecl *MoviePalette)(const byte *colors, unsigned first, unsigned count);"
+src/movie/mve_internal.h,16,#pragma pack,1,layout,byte alignment,"MovieBuffer, MovieChunkHeader, MovieFileHeader | no object effect seen in removal test",#pragma pack(1)
+src/movie/mve_internal.h,33,#pragma pack,1,layout,restore profile alignment,"MovieBuffer, MovieChunkHeader, MovieFileHeader | no object effect seen in removal test",#pragma pack()
+src/movie/mve_internal.h,48,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_memory(MovieAlloc allocate, MovieFree release);"
+src/movie/mve_internal.h,49,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_io(MovieRead read);
+src/movie/mve_internal.h,50,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_set_buffer(MovieBuffer *buffer, unsigned size, byte *bytes);"
+src/movie/mve_internal.h,51,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_free_buffer(MovieBuffer *buffer);
+src/movie/mve_internal.h,52,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_end_input(void);
+src/movie/mve_internal.h,53,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_program_vga(byte sync, unsigned vTotal, unsigned vDisplay,"
+src/movie/mve_internal.h,57,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl rmprepmovie(void *stream, int x, int y, unsigned track);"
+src/movie/mve_internal.h,58,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl rmstepmovie(void);
+src/movie/mve_internal.h,59,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl rmendmovie(void);
+src/movie/mve_player.c,22,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_set_graphics_mode(short mode)
+src/movie/mve_player.c,27,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_use_default_mode(void)
+src/movie/mve_player.c,33,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_video(IDirectDraw *draw)
+src/movie/mve_player.c,38,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_set_control(MovieControl control)
+src/movie/mve_player.c,43,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_set_video_flags(int flags)
+src/movie/mve_player.c,48,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_set_horizontal_divisor(unsigned divisor)
+src/movie/mve_player.c,56,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_frame_counts(unsigned *frames, unsigned *dropped)"
+src/movie/mve_player.c,62,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl rmprepmovie(void *stream, int x, int y, unsigned track)"
+src/movie/mve_player.c,90,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_read_header(void *stream)
+src/movie/mve_player.c,105,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",byte *__cdecl movie_read_bytes(unsigned size)
+src/movie/mve_player.c,114,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","byte *__cdecl movie_reserve_buffer(MovieBuffer *buffer, unsigned size)"
+src/movie/mve_player.c,133,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",byte *__cdecl movie_next_chunk(void)
+src/movie/mve_player.c,143,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_make_decoder_writable(void)
+src/movie/mve_player.c,156,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_hold(void)
+src/movie/mve_player.c,166,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_timer_tick(void)
+src/movie/mve_player.c,179,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_stop_audio(void)
+src/movie/mve_player.c,185,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl rmstepmovie(void)
+src/movie/mve_player.c,388,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_configure_timer(unsigned rate, unsigned subdivision)"
+src/movie/mve_player.c,399,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_start_timer(unsigned period)
+src/movie/mve_player.c,407,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_configure_audio(unsigned lead, unsigned bufferBytes, unsigned stereo,"
+src/movie/mve_player.c,442,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_sample_clock(void)
+src/movie/mve_player.c,449,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_release_audio(void)
+src/movie/mve_player.c,461,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_sync_audio(void)
+src/movie/mve_player.c,523,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_wait_for_clock(unsigned adjustment)
+src/movie/mve_player.c,538,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_queue_audio(const byte *data, DWORD size)"
+src/movie/mve_player.c,574,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","unsigned __cdecl movie_write_audio(byte *output, const byte **source, unsigned size,"
+src/movie/mve_player.c,611,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_resume_noop(void)
+src/movie/mve_player.c,625,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_configure_video(unsigned blocksWide, unsigned blocksHigh, unsigned fields, int highColor)"
+src/movie/mve_player.c,678,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_lock_surfaces(void)
+src/movie/mve_player.c,696,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_unlock_surfaces(void)
+src/movie/mve_player.c,702,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_swap_surfaces(void)
+src/movie/mve_player.c,710,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_present(int x, int y, unsigned field)"
+src/movie/mve_player.c,739,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_present_noop(int x, int y, const byte *skipMap)"
+src/movie/mve_player.c,743,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_apply_palette(unsigned first, unsigned count)"
+src/movie/mve_player.c,749,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_apply_gradient(unsigned first, unsigned count)"
+src/movie/mve_player.c,755,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_build_gradient(int baseRed, int rowsRed, int colsRed,"
+src/movie/mve_player.c,780,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_load_palette(const byte *colors, unsigned first, unsigned count)"
+src/movie/mve_player.c,785,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_finish_playback(void)
+src/movie/mve_player.c,795,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_end_timer(void)
+src/movie/mve_player.c,800,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_play(void *stream, int x, int y, unsigned track)"
+src/movie/mve_player.c,819,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_play_without_cleanup(void *stream, int x, int y, unsigned track)"
+src/movie/mve_player.c,837,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl rmendmovie(void)
+src/movie/mve_player.c,845,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_end_input(void)
+src/movie/mve_player.c,850,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_end_audio(void)
+src/movie/mve_player.c,854,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_release_surfaces(void)
+src/movie/mve_player.c,864,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",const char *__cdecl movie_error_string(int code)
+src/movie/mve_player.h,10,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",typedef void (__stdcall *MovieComSlot)(void);
+src/movie/mve_player.h,12,__declspec,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+src/movie/mve_player.h,12,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+src/movie/mve_player.h,13,__declspec,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",__declspec(dllimport) DWORD __stdcall GetLastError(void);
+src/movie/mve_player.h,13,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,__declspec(dllimport) DWORD __stdcall GetLastError(void);
+src/movie/mve_player.h,14,__declspec,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);"
+src/movie/mve_player.h,14,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"__declspec(dllimport) int __stdcall VirtualProtect(void *, DWORD, DWORD, DWORD *);"
+src/movie/mve_player.h,37,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *Release)(IDirectDrawSurface *);
+src/movie/mve_player.h,43,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *Lock)(IDirectDrawSurface *, MovieRect *, DDSURFACEDESC *, DWORD, void *);"
+src/movie/mve_player.h,45,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *Unlock)(IDirectDrawSurface *, void *);"
+src/movie/mve_player.h,54,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *CreateSurface)(IDirectDraw *, DDSURFACEDESC *, IDirectDrawSurface **, void *);"
+src/movie/mve_player.h,61,#pragma pack,1,layout,byte alignment,MovieWaveFormat | no object effect seen in removal test,#pragma pack(1)
+src/movie/mve_player.h,67,#pragma pack,1,layout,restore profile alignment,MovieWaveFormat | no object effect seen in removal test,#pragma pack()
+src/movie/mve_player.h,80,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *CreateSoundBuffer)(IDirectSound *, MovieSoundDesc *, IDirectSoundBuffer **, void *);"
+src/movie/mve_player.h,89,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *Release)(IDirectSoundBuffer *);
+src/movie/mve_player.h,90,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *GetCaps)(IDirectSoundBuffer *, MovieSoundCaps *);"
+src/movie/mve_player.h,91,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *GetCurrentPosition)(IDirectSoundBuffer *, DWORD *, DWORD *);"
+src/movie/mve_player.h,93,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *GetStatus)(IDirectSoundBuffer *, DWORD *);"
+src/movie/mve_player.h,95,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *Lock)(IDirectSoundBuffer *, DWORD, DWORD, void **, DWORD *, void **, DWORD *, DWORD);"
+src/movie/mve_player.h,96,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *Play)(IDirectSoundBuffer *, DWORD, DWORD, DWORD);"
+src/movie/mve_player.h,97,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *SetCurrentPosition)(IDirectSoundBuffer *, DWORD);"
+src/movie/mve_player.h,99,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",HRESULT (__stdcall *Stop)(IDirectSoundBuffer *);
+src/movie/mve_player.h,100,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","HRESULT (__stdcall *Unlock)(IDirectSoundBuffer *, void *, DWORD, void *, DWORD);"
+src/movie/mve_player.h,120,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",typedef int (__cdecl *MovieControl)(void);
+src/movie/mve_player.h,121,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","typedef int (__cdecl *MovieOpcodeHandler)(unsigned, unsigned, const byte *);"
+src/movie/mve_player.h,167,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",extern void (__cdecl *movie_bank_switch)(unsigned);
+src/movie/mve_player.h,185,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",extern void __cdecl movie_decode_tables(void);
+src/movie/mve_player.h,186,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_decode_unmapped(const byte *, unsigned, unsigned, unsigned, unsigned);"
+src/movie/mve_player.h,187,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_decode_with_skip_map(const byte *, const byte *, const byte *,"
+src/movie/mve_player.h,189,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_decode_packed(const byte *, const byte *, unsigned, unsigned, unsigned, unsigned);"
+src/movie/mve_player.h,190,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_decode_packed_scaled(const byte *, const byte *, unsigned, unsigned, unsigned, unsigned);"
+src/movie/mve_player.h,191,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_decode_packed_hicolor(const byte *, const byte *, unsigned, unsigned, unsigned, unsigned);"
+src/movie/mve_player.h,192,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",extern void __cdecl movie_decode_palette(const byte *);
+src/movie/mve_player.h,193,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_present_mapped(byte *, unsigned, unsigned, unsigned, unsigned, unsigned,"
+src/movie/mve_player.h,195,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern unsigned __cdecl movie_decode_dpcm_mono(void *, const byte *, unsigned, unsigned);"
+src/movie/mve_player.h,196,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern unsigned __cdecl movie_decode_dpcm_stereo(void *, const byte *, unsigned, unsigned);"
+src/movie/mve_player.h,198,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_set_graphics_mode(short mode);
+src/movie/mve_player.h,199,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_read_header(void *stream);
+src/movie/mve_player.h,200,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",byte *__cdecl movie_read_bytes(unsigned size);
+src/movie/mve_player.h,201,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","byte *__cdecl movie_reserve_buffer(MovieBuffer *buffer, unsigned size);"
+src/movie/mve_player.h,202,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",byte *__cdecl movie_next_chunk(void);
+src/movie/mve_player.h,203,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_make_decoder_writable(void);
+src/movie/mve_player.h,204,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_hold(void);
+src/movie/mve_player.h,205,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_timer_tick(void);
+src/movie/mve_player.h,206,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_stop_audio(void);
+src/movie/mve_player.h,207,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_start_timer(unsigned period);
+src/movie/mve_player.h,208,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_release_audio(void);
+src/movie/mve_player.h,209,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_end_timer(void);
+src/movie/mve_player.h,210,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_end_audio(void);
+src/movie/mve_player.h,211,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_release_surfaces(void);
+src/movie/mve_player.h,212,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_finish_playback(void);
+src/movie/mve_player.h,213,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_configure_timer(unsigned rate, unsigned subdivision);"
+src/movie/mve_player.h,214,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_configure_audio(unsigned lead, unsigned bufferBytes, unsigned stereo,"
+src/movie/mve_player.h,216,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_sample_clock(void);
+src/movie/mve_player.h,217,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_sync_audio(void);
+src/movie/mve_player.h,218,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_wait_for_clock(unsigned adjustment);
+src/movie/mve_player.h,219,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_queue_audio(const byte *data, DWORD size);"
+src/movie/mve_player.h,220,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","unsigned __cdecl movie_write_audio(byte *output, const byte **source, unsigned size,"
+src/movie/mve_player.h,222,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_resume_noop(void);
+src/movie/mve_player.h,223,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","int __cdecl movie_configure_video(unsigned blocksWide, unsigned blocksHigh, unsigned fields, int highColor);"
+src/movie/mve_player.h,224,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",int __cdecl movie_lock_surfaces(void);
+src/movie/mve_player.h,225,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_unlock_surfaces(void);
+src/movie/mve_player.h,226,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_swap_surfaces(void);
+src/movie/mve_player.h,227,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_present(int x, int y, unsigned field);"
+src/movie/mve_player.h,228,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_present_noop(int x, int y, const byte *skipMap);"
+src/movie/mve_player.h,229,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_apply_palette(unsigned first, unsigned count);"
+src/movie/mve_player.h,230,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_apply_gradient(unsigned first, unsigned count);"
+src/movie/mve_player.h,231,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_build_gradient(int baseRed, int rowsRed, int colsRed,"
+src/movie/mve_player.h,233,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_load_palette(const byte *colors, unsigned first, unsigned count);"
+src/movie/mve_player.h,234,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_load_context(const MovieContext *context);
+src/movie/mve_player.h,235,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_save_context(MovieContext *context);
+src/movie/mve_player.h,236,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_close_context(MovieContext *context);
+src/movie/mve_setup.c,7,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",extern void (__cdecl *movie_bank_callback)(void);
+src/movie/mve_setup.c,9,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",extern void (__cdecl *movie_bank_switch)(unsigned);
+src/movie/mve_setup.c,11,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","extern void __cdecl movie_write_vga(byte sync, const byte *registers);"
+src/movie/mve_setup.c,12,__declspec,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+src/movie/mve_setup.c,12,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+src/movie/mve_setup.c,14,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_memory(MovieAlloc allocate, MovieFree release)"
+src/movie/mve_setup.c,20,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",unsigned __cdecl movie_timer_elapsed(void)
+src/movie/mve_setup.c,27,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_timer_noop(void)
+src/movie/mve_setup.c,31,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_io(MovieRead read)
+src/movie/mve_setup.c,36,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_io_buffer(byte *bytes, unsigned size)"
+src/movie/mve_setup.c,41,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_set_buffer(MovieBuffer *buffer, unsigned size, byte *bytes)"
+src/movie/mve_setup.c,51,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_free_buffer(MovieBuffer *buffer)
+src/movie/mve_setup.c,60,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_sound(IDirectSound *sound)
+src/movie/mve_setup.c,65,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_mode(unsigned width, unsigned height, unsigned pitch,"
+src/movie/mve_setup.c,67,__cdecl,2,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void (__cdecl *bankCallback)(void), void (__cdecl *switchBank)(unsigned))"
+src/movie/mve_setup.c,92,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_frame(MovieShow show)
+src/movie/mve_setup.c,97,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_setup_noop(void)
+src/movie/mve_setup.c,101,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_palette(MoviePalette palette)
+src/movie/mve_setup.c,106,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default",void __cdecl movie_set_default_vga_timing(void)
+src/movie/mve_setup.c,111,__cdecl,1,ABI,MVE stack call or callback,"movie library and decoder interface, caller cleanup, also MSVC C default","void __cdecl movie_program_vga(byte sync, unsigned vTotal, unsigned vDisplay,"
+src/share/drawobj.c,15,#pragma pack,1,layout,byte alignment,"SortDepth, subject, sorttri | no object effect seen in removal test",#pragma pack(1)
+src/share/drawobj.c,28,#pragma pack,1,layout,restore profile alignment,"SortDepth, subject, sorttri | no object effect seen in removal test",#pragma pack()
+src/share/flic.c,18,#pragma pack,1,layout,byte alignment,"FlicHeader, FrameHeader, ChunkHeader | code/fixups or size checks depend on this scope",#pragma pack(1)
+src/share/flic.c,38,#pragma pack,1,layout,restore profile alignment,"FlicHeader, FrameHeader, ChunkHeader | code/fixups or size checks depend on this scope",#pragma pack()
+src/share/gifwrite.c,12,__inline,1,matching with call-site evidence,gif_write_bytes expansion,"direct fwrite in byte/word/flush/write. Keyword inferred, removal changes caller. See trials.csv","__inline void gif_write_bytes(int, void *);"
+src/share/gifwrite.c,13,__inline,1,matching with call-site evidence,gif_write_word expansion,"word in GIF header. Keyword inferred, removal changes caller. See trials.csv",__inline void gif_write_word(int);
+src/share/gifwrite.c,14,__inline,1,matching with call-site evidence,gif_write_byte expansion,"single byte in flush and GIF header. Keyword inferred, removal changes caller. See trials.csv",__inline void gif_write_byte(int);
+src/share/gifwrite.c,15,__inline,1,matching with call-site evidence,gif_init_block expansion,"reset block in gif_compress. Keyword inferred, removal changes caller. See trials.csv",__inline void gif_init_block(void);
+src/share/gifwrite.c,42,__inline,1,matching with call-site evidence,gif_write_bytes expansion,"direct fwrite in byte/word/flush/write. Keyword inferred, removal changes caller. See trials.csv","__inline void gif_write_bytes(int count, void *data)"
+src/share/gifwrite.c,48,__inline,1,matching with call-site evidence,gif_write_word expansion,"word in GIF header. Keyword inferred, removal changes caller. See trials.csv",__inline void gif_write_word(int value)
+src/share/gifwrite.c,55,__inline,1,matching with call-site evidence,gif_write_byte expansion,"single byte in flush and GIF header. Keyword inferred, removal changes caller. See trials.csv",__inline void gif_write_byte(int value)
+src/share/gifwrite.c,62,__inline,1,matching with call-site evidence,gif_init_block expansion,"reset block in gif_compress. Keyword inferred, removal changes caller. See trials.csv",__inline void gif_init_block(void)
+src/share/window.c,50,__inline,1,matching with call-site evidence,quit_window expansion,"WM_DESTROY in window_proc, 0046fc94. Keyword inferred, removal changes caller. See trials.csv","__inline void quit_window(WPARAM wparam, LPARAM lparam)"
+src/share/window.c,62,__stdcall,1,ABI,Win32 or DirectX callback/entry,"stack arguments, callee cleanup","LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)"
+src/share/window.c,189,__stdcall,1,matching with ABI evidence,WinMain companion,"four stack arguments and ret 16 at 00470169, not an OS callback","int __stdcall init_window(HINSTANCE instance, HINSTANCE previous, char *command, int show)"
+src/share/wininput.c,28,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",WINIMPORT UINT __stdcall joyGetNumDevs(void);
+src/share/wininput.c,28,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,WINIMPORT UINT __stdcall joyGetNumDevs(void);
+src/share/wininput.c,29,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT UINT __stdcall joyGetDevCapsA(UINT, JoyCaps *, UINT);"
+src/share/wininput.c,29,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT UINT __stdcall joyGetDevCapsA(UINT, JoyCaps *, UINT);"
+src/share/wininput.c,30,WINIMPORT,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)","WINIMPORT UINT __stdcall joyGetPosEx(UINT, JoyInfo *);"
+src/share/wininput.c,30,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,"WINIMPORT UINT __stdcall joyGetPosEx(UINT, JoyInfo *);"
+src/share/wininput.c,31,__stdcall,1,ABI,DirectX API,"stack entry, callee cleanup","LONG __stdcall DirectInputCreateA(HINSTANCE, DWORD, DirectInput **, void *);"
+src/share/winsound.c,28,#pragma pack,1,layout,byte alignment,BufferSlot | no object effect seen in removal test,#pragma pack(1)
+src/share/winsound.c,36,#pragma pack,1,layout,restore profile alignment,BufferSlot | no object effect seen in removal test,#pragma pack()
+src/share/winsound.c,39,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *QueryInterface)(DirectSound *, const GUID *, void **);"
+src/share/winsound.c,40,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *AddRef)(DirectSound *);
+src/share/winsound.c,41,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *Release)(DirectSound *);
+src/share/winsound.c,42,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *CreateSoundBuffer)(DirectSound *, const SoundBufferDesc *, SoundBuffer **, void *);"
+src/share/winsound.c,43,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetCaps)(DirectSound *, void *);"
+src/share/winsound.c,44,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *DuplicateSoundBuffer)(DirectSound *, SoundBuffer *, SoundBuffer **);"
+src/share/winsound.c,45,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetCooperativeLevel)(DirectSound *, HWND, DWORD);"
+src/share/winsound.c,49,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *QueryInterface)(SoundBuffer *, const GUID *, void **);"
+src/share/winsound.c,50,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *AddRef)(SoundBuffer *);
+src/share/winsound.c,51,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",DWORD (__stdcall *Release)(SoundBuffer *);
+src/share/winsound.c,52,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetCaps)(SoundBuffer *, void *);"
+src/share/winsound.c,53,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetCurrentPosition)(SoundBuffer *, DWORD *, DWORD *);"
+src/share/winsound.c,54,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetFormat)(SoundBuffer *, PcmFormat *, DWORD, DWORD *);"
+src/share/winsound.c,55,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetVolume)(SoundBuffer *, LONG *);"
+src/share/winsound.c,56,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetPan)(SoundBuffer *, LONG *);"
+src/share/winsound.c,57,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetFrequency)(SoundBuffer *, DWORD *);"
+src/share/winsound.c,58,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *GetStatus)(SoundBuffer *, DWORD *);"
+src/share/winsound.c,59,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *Initialize)(SoundBuffer *, DirectSound *, const SoundBufferDesc *);"
+src/share/winsound.c,60,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *Lock)(SoundBuffer *, DWORD, DWORD, void **, DWORD *, void **, DWORD *, DWORD);"
+src/share/winsound.c,61,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *Play)(SoundBuffer *, DWORD, DWORD, DWORD);"
+src/share/winsound.c,62,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetCurrentPosition)(SoundBuffer *, DWORD);"
+src/share/winsound.c,63,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetFormat)(SoundBuffer *, const PcmFormat *);"
+src/share/winsound.c,64,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetVolume)(SoundBuffer *, LONG);"
+src/share/winsound.c,65,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetPan)(SoundBuffer *, LONG);"
+src/share/winsound.c,66,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *SetFrequency)(SoundBuffer *, DWORD);"
+src/share/winsound.c,67,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention",LONG (__stdcall *Stop)(SoundBuffer *);
+src/share/winsound.c,68,__stdcall,1,ABI,Win32/COM function type or declaration,"SDK vtable slot or method, callee cleanup. Uncalled placeholder types follow the interface convention","LONG (__stdcall *Unlock)(SoundBuffer *, void *, DWORD, void *, DWORD);"
+src/share/winsound.c,86,__stdcall,1,ABI,DirectX API,"stack entry, callee cleanup","LONG __stdcall DirectSoundCreate_thunk(const GUID *, DirectSound **, void *);"
+src/share/wintime.c,2,__declspec,1,ABI,dllimport,"PE import slot, avoid local call stub. WINIMPORT expands to __declspec(dllimport)",__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+src/share/wintime.c,2,__stdcall,1,ABI,Win32 import,SDK stack call with callee cleanup,__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
