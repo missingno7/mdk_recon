@@ -1,0 +1,42 @@
+--- start.c
++++ relay.c
+@@ -1,13 +1,16 @@
+ {
+-    void matvec_normalise(Point3D *);
+-    void inasm_MAT_cross(Point3D *, Point3D *, Point3D *);
+-    Point3D forward, right;
+-    float xscale, yscale;
++    void matvec_normalise(Point3D *); void inasm_MAT_cross(Point3D *, Point3D *, Point3D *);
++    float xscale;
++    Point3D right;
++    Point3D forward;
++    float yscale;
+     double vertical_offset;
+     VIEW.width = VIEW.defwidth = 2.4f;
+-    VIEW.size[0] = 600; VIEW.size[1] = 360;
++    VIEW.size[0] = 600;
++    VIEW.size[1] = 360;
+     VIEW.topleft[0] = VIEW.topleft[1] = 0;
+-    VIEW.centre[0] = 300; VIEW.centre[1] = 180;
++    VIEW.centre[0] = 300;
++    VIEW.centre[1] = 180;
+     forward.x = target->x - eye->x;
+     forward.y = target->y - eye->y;
+     forward.z = target->z - eye->z;
+@@ -15,7 +18,7 @@
+     inasm_MAT_cross(&test_up, &forward, &right);
+     matvec_normalise(&right);
+     inasm_MAT_cross(&forward, &right, &test_up);
+-    xscale = 1.0 / (VIEW.width * 0.5f);
++     xscale = 1.0 / (VIEW.width * 0.5f);
+     yscale = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);
+     VIEW.vrp = *eye;
+     VIEW.norm_mat[0][0] = right.x;
+@@ -43,7 +46,4 @@
+     VIEW.orth_mat[2][1] = forward.y;
+     VIEW.orth_mat[2][2] = forward.z;
+     VIEW.orth_mat[2][3] = -(forward.x * eye->x + forward.y * eye->y + forward.z * eye->z);
+-
+-
+-
+ }

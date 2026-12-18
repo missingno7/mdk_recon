@@ -1,0 +1,12 @@
+set_palette_range is another program, original:ours  global _palette_remap 1:0
+226278 versions in 112 s, 6957 distinct results, 58833 not compiled or refused. Best score 172.5029. 0 confirmed, 0 rejected. Ended: time
+progress 1:180.5 25465:172.5 27490:172.5
+set_palette_range: missing-alternative: of 66 instructions 4 never appeared, 1 only with another register, 0 only at another stack home. The best version has 60 right, 400 versions compared
+  +0018 never    lea edx, [eax + eax]
+   ...
+  +001d never    mov eax, 0
+   ...
+  +0028 register add eax, edx
+  +002a never    mov edx, dword ptr [slot] home 0x10
+  +002d never    mov dword ptr [slot], eax home 0x18
+  the best version is another program, original:ours  global 0x581c28 1:0

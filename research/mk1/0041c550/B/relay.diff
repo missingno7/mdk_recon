@@ -1,0 +1,18 @@
+--- start.c
++++ relay.c
+@@ -3,12 +3,12 @@
+     struct hotspot_struct *h = arena->hotlist; float nz;
+     for (; nhot > 0; nhot--, h++) {
+         if (h->type != 6) continue;
+-        if (h->param == 0) {
+-            if (SPANS(p->z, last->z, h->area.min.z - 5.0f, h->area.max.z, <=) && THROUGH_Y && p->x < h->area.min.x && last->x >= h->area.min.x) return &arena_list.g_arenas[h->id];
++        if (!h->param) {
++            if (SPANS(h->area.min.z - 5.0f, last->z, p->z, h->area.max.z, <=) && THROUGH_Y && p->x < h->area.min.x && last->x >= h->area.min.x) return &arena_list.g_arenas[h->id];
+         } else if (h->param == 1) {
+             if (SPANS(p->z, last->z, h->area.min.z - 5.0f, h->area.max.z, <=) && THROUGH_Y && p->x > h->area.min.x && last->x <= h->area.min.x) return &arena_list.g_arenas[h->id];
+         } else if (h->param == 2) {
+-            if (SPANS(p->z, last->z, h->area.min.z - 5.0f, h->area.max.z, <=) && SPANS(p->x, last->x, h->area.min.x, h->area.max.x, <=) && p->y < h->area.min.y && last->y >= h->area.min.y) return &arena_list.g_arenas[h->id];
++            if (SPANS(p->z, last->z, h->area.min.z - 1, h->area.max.z, <=) && SPANS(p->x, last->x, h->area.min.x, h->area.max.x, <=) && p->y < h->area.min.y && last->y >= h->area.min.y) return &arena_list.g_arenas[h->id];
+         } else if (h->param == 3) {
+             if (SPANS(p->z, last->z, h->area.min.z - 5.0f, h->area.max.z, <=) && SPANS(p->x, last->x, h->area.min.x, h->area.max.x, <=) && p->y > h->area.min.y && last->y <= h->area.min.y) return &arena_list.g_arenas[h->id];
+         } else if (h->param == 6) {

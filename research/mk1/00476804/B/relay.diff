@@ -1,0 +1,11 @@
+--- start.c
++++ relay.c
+@@ -11,7 +11,7 @@
+     forward.x = target->x - eye->x;
+     forward.y = target->y - eye->y;
+     forward.z = target->z - eye->z;
+-    matvec_normalise(&forward);
++    S(&forward);
+     inasm_MAT_cross(&test_up, &forward, &right);
+     matvec_normalise(&right);
+     inasm_MAT_cross(&forward, &right, &test_up);

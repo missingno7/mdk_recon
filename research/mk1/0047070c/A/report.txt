@@ -1,0 +1,10 @@
+195290 versions in 117 s, 2842 distinct results, 52320 not compiled or refused. Best score 4.5004. 0 confirmed, 0 rejected. Ended: time
+progress 1:4.5
+write_palette: allocation: of 136 instructions 0 never appeared, 0 only with another register, 4 only at another stack home. The best version has 132 right, 400 versions compared
+  +00c9 home     mov dword ptr [slot], edx home 0x20
+   ...
+  +0148 home     mov dword ptr [slot], eax home 0x10
+   ...
+  +014d home     mov ebx, dword ptr [slot] home 0x10
+   ...
+  +0169 home     mov ebx, dword ptr [slot] home 0x20

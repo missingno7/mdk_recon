@@ -1,0 +1,47 @@
+set_test_camera is another program, original:ours  call inasm_MAT_cross_ 0:2; global _test_up 0:11, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\x00' 2:0, b'\x00\x00\x00\x00' 4:0, b'\x00\x00\x80\xbf' 2:0
+155519 versions in 182 s, 34170 distinct results, 52427 not compiled or refused. Best score 962.5459. 0 confirmed, 0 rejected. Ended: time
+progress 1:962.5
+set_test_camera: missing-alternative: of 197 instructions 40 never appeared, 0 only with another register, 20 only at another stack home. The best version has 137 right, 400 versions compared
+  +0081 never    fld dword ptr [eax + 4]
+  +0084 never    fmul dword ptr [edx + 8]
+  +0087 never    fld dword ptr [eax + 8]
+  +008a never    fmul dword ptr [edx]
+  +008c never    fld dword ptr [eax]
+  +008e never    fmul dword ptr [edx + 4]
+  +0091 never    fld dword ptr [eax + 8]
+  +0094 never    fmul dword ptr [edx + 4]
+  +0097 never    fld dword ptr [eax]
+  +0099 never    fmul dword ptr [edx + 8]
+  +009c never    fld dword ptr [eax + 4]
+  +009f never    fmul dword ptr [edx]
+  +00a1 never    fxch st(2)
+  +00a3 never    fsubp st(5)
+  +00a5 never    fsubp st(3)
+  +00a7 never    fsubp st(1)
+  +00a9 never    fxch st(2)
+  +00ab never    fstp dword ptr [ebx]
+  +00ad never    fstp dword ptr [ebx + 4]
+  +00b0 never    fstp dword ptr [ebx + 8]
+   ...
+  +00c6 never    fld dword ptr [eax + 4]
+  +00c9 never    fmul dword ptr [edx + 8]
+  +00cc never    fld dword ptr [eax + 8]
+  +00cf never    fmul dword ptr [edx]
+  +00d1 never    fld dword ptr [eax]
+  +00d3 never    fmul dword ptr [edx + 4]
+  +00d6 never    fld dword ptr [eax + 8]
+  +00d9 never    fmul dword ptr [edx + 4]
+  +00dc never    fld dword ptr [eax]
+  +00de never    fmul dword ptr [edx + 8]
+  +00e1 never    fld dword ptr [eax + 4]
+  +00e4 never    fmul dword ptr [edx]
+  +00e6 never    fxch st(2)
+  +00e8 never    fsubp st(5)
+  +00ea never    fsubp st(3)
+  +00ec never    fsubp st(1)
+  +00ee never    fxch st(2)
+  +00f0 never    fstp dword ptr [ebx]
+  +00f2 never    fstp dword ptr [ebx + 4]
+  +00f5 never    fstp dword ptr [ebx + 8]
+   and 20 more
+  the best version is another program, original:ours  call 0x438f9c 2:1, S_ 0:1, inasm_MAT_cross_ 0:2; global _test_up 0:11, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\x00' 2:0, b'\x00\x00\x00\x00' 4:0, b'\x00\x00\x80\xbf' 2:0

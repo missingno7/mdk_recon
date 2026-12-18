@@ -1,0 +1,28 @@
+--- start.c
++++ relay.c
+@@ -6,11 +6,11 @@
+     int current;
+     short saved;
+ 
+-    entry += start;
+-    temp = *source += 1;
+-    entry = palette_rgb;
+-    entry += start;
+-    current = *source += 1;
++    
++     
++      entry = (current = palette_rgb);
++    entry += (int)source; 
++    current = *source += 256;
+     temp = (*source++);
+     for (i = 0; i < count; i++) {
+         unsigned short *value;
+@@ -26,7 +26,7 @@
+         value++;
+     }
+     remap = palette_remap;
+-    remap += start;
++    
+     if (palette_dirty_count) {
+         palette_dirty_count = 256;
+         palette_dirty_start = 0;

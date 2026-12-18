@@ -1,0 +1,10 @@
+190265 versions in 111 s, 7021 distinct results, 53599 not compiled or refused. Best score 112.5114. 0 confirmed, 0 rejected. Ended: time
+progress 1:198.5 61:196.5 134:196.5 196:194.5 367:180.5 427:163.5 1748:135.5 4029:132.5 4082:132.5 4337:114.5 5769:112.5
+write_palette: allocation: of 136 instructions 0 never appeared, 3 only with another register, 3 only at another stack home. The best version has 117 right, 400 versions compared
+  +013a home     mov al, byte ptr [edi + slot] home 0x426
+  +0141 home     mov dl, byte ptr [edi + slot] home 0x427
+  +0148 register mov dword ptr [slot], eax home 0x10
+  +014b register xor eax, eax
+  +014d home     mov ebx, dword ptr [slot] home 0x10
+  +0150 register mov al, byte ptr [edi + slot] home 0x428
+  the best version is another program, original:ours  field 1064 0:1

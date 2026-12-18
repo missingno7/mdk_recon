@@ -1,0 +1,1752 @@
+[
+  {
+    "va": "0047070c",
+    "name": "write_palette_",
+    "arm": "A",
+    "label": "A",
+    "start": "build/lanes/r12f/state/0047070c/best.c",
+    "score": 12,
+    "best": 12,
+    "relay": 12,
+    "grade": 4.5004,
+    "after": 4.5004,
+    "seconds": 118.89,
+    "versions": 195290,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "local swap, tie",
+    "verification": {
+      "grade": 4.5004,
+      "rows": [
+        [
+          "start",
+          null,
+          12
+        ],
+        [
+          "relay",
+          4.5004,
+          12
+        ],
+        [
+          "climb",
+          4.5005,
+          17
+        ],
+        [
+          "climb",
+          4.5005,
+          17
+        ],
+        [
+          "climb",
+          4.5006,
+          18
+        ],
+        [
+          "climb",
+          4.5007,
+          23
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 12,
+        "bsearch": 12,
+        "grade": 4.5004,
+        "confirm": "write_palette differs in place",
+        "facts": "{}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 12,
+        "bsearch": 12,
+        "grade": 4.5004,
+        "confirm": "write_palette differs in place",
+        "facts": "{}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/palette.c write_palette_=0047070c build/lanes/r12f/state/0047070c/best.c\n   0 score     12 bytes     4 dist     2 size 420/420 same 97%  build/lanes/r12f/state/0047070c/best.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/palette.c write_palette_=0047070c D:\\Prog\\mdk_recon\\build\\mk\\0047070c\\A\\best.c\n   0 score     12 bytes     4 dist     2 size 420/420 same 97%  D:/Prog/mdk_recon/build/mk/0047070c/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/palette.c write_palette_=0047070c D:\\Prog\\mdk_recon\\build\\mk\\0047070c\\A\\relay.c\n   0 score     12 bytes     4 dist     2 size 420/420 same 97%  D:/Prog/mdk_recon/build/mk/0047070c/A/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "0047070c",
+    "name": "write_palette_",
+    "arm": "B",
+    "label": "B fresh:1",
+    "start": "fresh:1",
+    "score": 412,
+    "best": 341,
+    "relay": 341,
+    "grade": 198.5129,
+    "after": 112.5114,
+    "seconds": 113.91,
+    "versions": 190265,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "wrong RGB stores and arguments",
+    "verification": {
+      "grade": 198.5129,
+      "rows": [
+        [
+          "start",
+          null,
+          412
+        ],
+        [
+          "relay",
+          112.5114,
+          341
+        ],
+        [
+          "climb",
+          112.5114,
+          341
+        ],
+        [
+          "climb",
+          112.5114,
+          341
+        ],
+        [
+          "climb",
+          112.5114,
+          349
+        ],
+        [
+          "climb",
+          112.5114,
+          349
+        ],
+        [
+          "population",
+          196.5131,
+          414
+        ],
+        [
+          "population",
+          196.5132,
+          415
+        ],
+        [
+          "population",
+          196.5132,
+          415
+        ],
+        [
+          "population",
+          196.5132,
+          415
+        ],
+        [
+          "population",
+          196.5133,
+          420
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 341,
+        "bsearch": 341,
+        "grade": 136.5114,
+        "confirm": "write_palette differs in place",
+        "facts": "{'field': [(1064, 0, 1)]}"
+      },
+      "best": {
+        "label": "relay",
+        "inplace": 341,
+        "bsearch": 341,
+        "grade": 136.5114,
+        "confirm": "write_palette differs in place",
+        "facts": "{'field': [(1064, 0, 1)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/palette.c write_palette_=0047070c research\\mk1\\0047070c\\B\\start.c\n   0 score    412 bytes   132 dist    64 size 408/420 same 77%  research/mk1/0047070c/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/palette.c write_palette_=0047070c D:\\Prog\\mdk_recon\\build\\mk\\0047070c\\B\\best.c\n   0 score    341 bytes   117 dist    52 size 412/420 same 86%  D:/Prog/mdk_recon/build/mk/0047070c/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/palette.c write_palette_=0047070c D:\\Prog\\mdk_recon\\build\\mk\\0047070c\\B\\relay.c\n   0 score    341 bytes   117 dist    52 size 412/420 same 86%  D:/Prog/mdk_recon/build/mk/0047070c/B/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "00433b50",
+    "name": "STREAM_init_",
+    "arm": "A",
+    "label": "A",
+    "start": "src/main/stream.c",
+    "score": 752,
+    "best": 392,
+    "relay": 414,
+    "grade": 237.6095,
+    "after": 120.6438,
+    "seconds": 314.67,
+    "versions": 23549,
+    "confirmed": 0,
+    "check": "call set_stereo_distance_ 1:0, clear_frame_color_ 2:0, setup_material_textures_ 2:0, clear_stream_view_ 0:2, stream_set_detail_ 0:1, texture_mode_ 0:2; global _colour_tree 0:7, _stream_blend_luts 0:7, _light_luts 7:0; text b'\\x7f\\x7f\\x7f\\x00' 7:0; store ('_stream_blend_luts', 0) 0:1, _light_luts 1:0",
+    "short": "stereo, clears, textures, LUTs",
+    "edits": "declarations, LUT sum, stores, short depth cast",
+    "verification": {
+      "grade": 237.6095,
+      "rows": [
+        [
+          "start",
+          null,
+          752
+        ],
+        [
+          "relay",
+          120.6438,
+          414
+        ],
+        [
+          "climb",
+          124.6428,
+          438
+        ],
+        [
+          "climb",
+          124.6429,
+          438
+        ],
+        [
+          "climb",
+          124.643,
+          438
+        ],
+        [
+          "climb",
+          124.643,
+          454
+        ],
+        [
+          "population",
+          148.552,
+          392
+        ],
+        [
+          "population",
+          148.552,
+          456
+        ],
+        [
+          "population",
+          148.552,
+          424
+        ],
+        [
+          "population",
+          148.552,
+          488
+        ],
+        [
+          "population",
+          148.552,
+          424
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 414,
+        "bsearch": 414,
+        "grade": 144.6441,
+        "confirm": "STREAM_init differs in place",
+        "facts": "{'call': [('4405996', 1, 0), ('4651452', 2, 0), ('4671740', 2, 0), ('clear_stream_view_', 0, 2), ('stream_set_detail_', 0, 1), ('texture_mode_', 0, 2)], 'global': [('_colour_tree', 0, 7), ('_stream_blend_luts', 0, 7), (5716196, 7, 0)], 'text': [(b'\\x7f\\x7f\\x7f\\x00', 7, 0)], 'store': [(('_stream_blend_luts', 0), 0, 1), (5716196, 1, 0)]}"
+      },
+      "best": {
+        "label": "population",
+        "inplace": 392,
+        "bsearch": 392,
+        "grade": 148.552,
+        "confirm": "STREAM_init differs in place",
+        "facts": "{'call': [('4405996', 1, 0), ('4651452', 2, 0), ('4671740', 2, 0), ('clear_stream_view_', 0, 2), ('stream_set_detail_', 0, 1), ('texture_mode_', 0, 2)], 'global': [('_colour_tree', 0, 7), ('_stream_blend_luts', 0, 7), (5716196, 7, 0)], 'text': [(b'\\x7f\\x7f\\x7f\\x00', 7, 0)], 'store': [(('_stream_blend_luts', 0), 0, 1), (5716196, 1, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 src/main/stream.c\n   0 score    752 bytes  1097 dist    86 size 3180/3168 same 97%  src/main/stream.c\n",
+      "best": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 D:\\Prog\\mdk_recon\\build\\mk\\00433b50\\A\\best.c\n   0 score    392 bytes   520 dist    41 size 3180/3168 same 97%  D:/Prog/mdk_recon/build/mk/00433b50/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 D:\\Prog\\mdk_recon\\build\\mk\\00433b50\\A\\relay.c\n   0 score    414 bytes  1440 dist    45 size 3175/3168 same 98%  D:/Prog/mdk_recon/build/mk/00433b50/A/relay.c\n"
+    },
+    "structure": "{'call': [('4405996', 1, 0), ('4651452', 2, 0), ('4671740', 2, 0), ('clear_stream_view_', 0, 2), ('stream_set_detail_', 0, 1), ('texture_mode_', 0, 2)], 'global': [('_colour_tree', 0, 7), ('_stream_blend_luts', 0, 7), (5716196, 7, 0)], 'text': [(b'\\x7f\\x7f\\x7f\\x00', 7, 0)], 'store': [(('_stream_blend_luts', 0), 0, 1), (5716196, 1, 0)]}"
+  },
+  {
+    "va": "00433b50",
+    "name": "STREAM_init_",
+    "arm": "C",
+    "label": "C",
+    "start": "build/best/00433b50.c",
+    "score": 22,
+    "best": 22,
+    "relay": 22,
+    "grade": 18.5006,
+    "after": 18.5006,
+    "seconds": 317.77,
+    "versions": 23230,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "declarations and initialization, tie",
+    "verification": {
+      "grade": 18.5006,
+      "rows": [
+        [
+          "start",
+          null,
+          22
+        ],
+        [
+          "relay",
+          18.5006,
+          22
+        ],
+        [
+          "climb",
+          18.5006,
+          38
+        ],
+        [
+          "climb",
+          18.5006,
+          54
+        ],
+        [
+          "climb",
+          18.5006,
+          38
+        ],
+        [
+          "climb",
+          18.5006,
+          38
+        ],
+        [
+          "population",
+          18.5006,
+          22
+        ],
+        [
+          "population",
+          18.5006,
+          54
+        ],
+        [
+          "population",
+          18.5006,
+          38
+        ],
+        [
+          "population",
+          18.5006,
+          38
+        ],
+        [
+          "population",
+          18.5006,
+          70
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 22,
+        "bsearch": 22,
+        "grade": 18.5006,
+        "confirm": "STREAM_init differs in place",
+        "facts": "{}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 22,
+        "bsearch": 22,
+        "grade": 18.5006,
+        "confirm": "STREAM_init differs in place",
+        "facts": "{}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 build/best/00433b50.c\n   0 score     22 bytes     6 dist     4 size 3168/3168 same 99%  build/best/00433b50.c\n",
+      "best": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 D:\\Prog\\mdk_recon\\build\\mk\\00433b50\\C\\best.c\n   0 score     22 bytes     6 dist     4 size 3168/3168 same 99%  D:/Prog/mdk_recon/build/mk/00433b50/C/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 D:\\Prog\\mdk_recon\\build\\mk\\00433b50\\C\\relay.c\n   0 score     22 bytes     6 dist     4 size 3168/3168 same 99%  D:/Prog/mdk_recon/build/mk/00433b50/C/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "00433b50",
+    "name": "STREAM_init_",
+    "arm": "B",
+    "label": "B fresh:30",
+    "start": "fresh:30",
+    "score": 136,
+    "best": 84,
+    "relay": 84,
+    "grade": 66.5016,
+    "after": 22.5012,
+    "seconds": 322.8,
+    "versions": 23635,
+    "confirmed": 0,
+    "check": "text b'FL_HVR\\x00' 1:0, b'FL_WAVE\\x00' 1:0, b'PL_HVR\\x00' 0:1, b'PL_WAVE\\x00' 0:1, b'PWH150\\x00' 0:2, b'PWHANM\\x00' 0:1",
+    "short": "four asset names",
+    "edits": "a-j temporary",
+    "verification": {
+      "grade": 66.5016,
+      "rows": [
+        [
+          "start",
+          null,
+          136
+        ],
+        [
+          "relay",
+          22.5012,
+          84
+        ],
+        [
+          "climb",
+          54.5016,
+          120
+        ],
+        [
+          "climb",
+          54.5016,
+          120
+        ],
+        [
+          "climb",
+          54.5016,
+          120
+        ],
+        [
+          "climb",
+          54.5016,
+          120
+        ],
+        [
+          "population",
+          22.5012,
+          100
+        ],
+        [
+          "population",
+          22.5012,
+          84
+        ],
+        [
+          "population",
+          22.5012,
+          116
+        ],
+        [
+          "population",
+          22.5012,
+          100
+        ],
+        [
+          "population",
+          22.5012,
+          132
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 84,
+        "bsearch": 84,
+        "grade": 22.5012,
+        "confirm": "STREAM_init differs in place",
+        "facts": "{'text': [(b'FL_HVR\\x00', 1, 0), (b'FL_WAVE\\x00', 1, 0), (b'PL_HVR\\x00', 0, 1), (b'PL_WAVE\\x00', 0, 1), (b'PWH150\\x00', 0, 2), (b'PWHANM\\x00', 0, 1), (b'SWH150\\x00', 2, 0), (b'SWHANM\\x00', 1, 0)]}"
+      },
+      "best": {
+        "label": "relay",
+        "inplace": 84,
+        "bsearch": 84,
+        "grade": 22.5012,
+        "confirm": "STREAM_init differs in place",
+        "facts": "{'text': [(b'FL_HVR\\x00', 1, 0), (b'FL_WAVE\\x00', 1, 0), (b'PL_HVR\\x00', 0, 1), (b'PL_WAVE\\x00', 0, 1), (b'PWH150\\x00', 0, 2), (b'PWHANM\\x00', 0, 1), (b'SWH150\\x00', 2, 0), (b'SWHANM\\x00', 1, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 research\\mk1\\00433b50\\B\\start.c\n   0 score    136 bytes    16 dist    30 size 3168/3168 same 97%  research/mk1/00433b50/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 D:\\Prog\\mdk_recon\\build\\mk\\00433b50\\B\\best.c\n   0 score     84 bytes    12 dist    18 size 3168/3168 same 98%  D:/Prog/mdk_recon/build/mk/00433b50/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/stream.c STREAM_init_=00433b50 D:\\Prog\\mdk_recon\\build\\mk\\00433b50\\B\\relay.c\n   0 score     84 bytes    12 dist    18 size 3168/3168 same 98%  D:/Prog/mdk_recon/build/mk/00433b50/B/relay.c\n"
+    },
+    "structure": "{'text': [(b'FL_HVR\\x00', 1, 0), (b'FL_WAVE\\x00', 1, 0), (b'PL_HVR\\x00', 0, 1), (b'PL_WAVE\\x00', 0, 1), (b'PWH150\\x00', 0, 2), (b'PWHANM\\x00', 0, 1), (b'SWH150\\x00', 2, 0), (b'SWHANM\\x00', 1, 0)]}"
+  },
+  {
+    "va": "004174d0",
+    "name": "calc_camera_",
+    "arm": "A",
+    "label": "A",
+    "start": "build/p4/w9/six/calc_camera_/best.c",
+    "score": 90,
+    "best": 90,
+    "relay": 120,
+    "grade": 12.5046,
+    "after": 8.506,
+    "seconds": 203.81,
+    "versions": 74666,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "pitch steps and local swaps, worse",
+    "verification": {
+      "grade": 12.5046,
+      "rows": [
+        [
+          "start",
+          null,
+          90
+        ],
+        [
+          "relay",
+          8.506,
+          120
+        ],
+        [
+          "climb",
+          8.506,
+          128
+        ],
+        [
+          "climb",
+          8.506,
+          128
+        ],
+        [
+          "climb",
+          8.506,
+          128
+        ],
+        [
+          "climb",
+          8.506,
+          128
+        ],
+        [
+          "population",
+          8.506,
+          120
+        ],
+        [
+          "population",
+          8.506,
+          136
+        ],
+        [
+          "population",
+          8.506,
+          136
+        ],
+        [
+          "population",
+          8.506,
+          152
+        ],
+        [
+          "population",
+          8.506,
+          136
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 120,
+        "bsearch": 120,
+        "grade": 8.506,
+        "confirm": "calc_camera differs in place",
+        "facts": "{}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 90,
+        "bsearch": 90,
+        "grade": 12.5046,
+        "confirm": "calc_camera differs in place",
+        "facts": "{}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/traverse.c calc_camera_=004174d0 build/p4/w9/six/calc_camera_/best.c\n   0 score     90 bytes    46 dist    11 size 2584/2584 same 92%  build/p4/w9/six/calc_camera_/best.c\n",
+      "best": "python tools/bsearch_try.py src/main/traverse.c calc_camera_=004174d0 D:\\Prog\\mdk_recon\\build\\mk\\004174d0\\A\\best.c\n   0 score     90 bytes    46 dist    11 size 2584/2584 same 92%  D:/Prog/mdk_recon/build/mk/004174d0/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/traverse.c calc_camera_=004174d0 D:\\Prog\\mdk_recon\\build\\mk\\004174d0\\A\\relay.c\n   0 score    120 bytes    60 dist    15 size 2584/2584 same 90%  D:/Prog/mdk_recon/build/mk/004174d0/A/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "004174d0",
+    "name": "calc_camera_",
+    "arm": "B",
+    "label": "B fresh:26",
+    "start": "fresh:26",
+    "score": 163,
+    "best": 156,
+    "relay": 156,
+    "grade": 44.5067,
+    "after": 10.5076,
+    "seconds": 203.78,
+    "versions": 72253,
+    "confirmed": 0,
+    "check": "text b'\\x00\\x00\\x00\\x00\\x00\\x004\\xc0' 0:1, b'\\x00\\x00\\xa0\\xc1' 1:0",
+    "short": "-20 as double instead of float",
+    "edits": "local swaps and incorrect char cast",
+    "verification": {
+      "grade": 44.5067,
+      "rows": [
+        [
+          "start",
+          null,
+          163
+        ],
+        [
+          "relay",
+          10.5076,
+          156
+        ],
+        [
+          "climb",
+          10.5076,
+          220
+        ],
+        [
+          "climb",
+          10.5076,
+          228
+        ],
+        [
+          "climb",
+          10.5076,
+          228
+        ],
+        [
+          "climb",
+          10.5076,
+          228
+        ],
+        [
+          "population",
+          40.5069,
+          169
+        ],
+        [
+          "population",
+          40.5069,
+          217
+        ],
+        [
+          "population",
+          40.5069,
+          185
+        ],
+        [
+          "population",
+          40.5069,
+          169
+        ],
+        [
+          "population",
+          40.5069,
+          185
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 156,
+        "bsearch": 156,
+        "grade": 10.5076,
+        "confirm": "calc_camera differs in place",
+        "facts": "{'text': [(b'\\x00\\x00\\xa0\\xc1', 1, 0), (b'\\x00\\x00lC', 0, 1)]}"
+      },
+      "best": {
+        "label": "relay",
+        "inplace": 156,
+        "bsearch": 156,
+        "grade": 10.5076,
+        "confirm": "calc_camera differs in place",
+        "facts": "{'text': [(b'\\x00\\x00\\xa0\\xc1', 1, 0), (b'\\x00\\x00lC', 0, 1)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/traverse.c calc_camera_=004174d0 research\\mk1\\004174d0\\B\\start.c\n   0 score    163 bytes    67 dist    24 size 2584/2584 same 89%  research/mk1/004174d0/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/main/traverse.c calc_camera_=004174d0 D:\\Prog\\mdk_recon\\build\\mk\\004174d0\\B\\best.c\n   0 score    156 bytes    76 dist    20 size 2584/2584 same 87%  D:/Prog/mdk_recon/build/mk/004174d0/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/traverse.c calc_camera_=004174d0 D:\\Prog\\mdk_recon\\build\\mk\\004174d0\\B\\relay.c\n   0 score    156 bytes    76 dist    20 size 2584/2584 same 87%  D:/Prog/mdk_recon/build/mk/004174d0/B/relay.c\n"
+    },
+    "structure": "{'text': [(b'\\x00\\x00\\x00\\x00\\x00\\x004\\xc0', 0, 1), (b'\\x00\\x00\\xa0\\xc1', 1, 0)]}"
+  },
+  {
+    "va": "0041b0c0",
+    "name": "traversal_load_",
+    "arm": "A",
+    "label": "A",
+    "start": "build/lanes/r12a/state/0041b0c0/best.c",
+    "score": 97,
+    "best": 97,
+    "relay": 264,
+    "grade": 129.5013,
+    "after": 79.622,
+    "seconds": 319.98,
+    "versions": 25161,
+    "confirmed": 0,
+    "check": "global _command_size 0:1, _crosshair 0:1, _dummy_icon 0:1, _dummy_map 0:1, _hud_bitmaps 0:1, _icon_h150 0:1; text b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00' 1:0, b'..\\\\mdksrc\\\\traverse.c\\x00' 0:1, b'\\x00' 2:0; store ('_second_sky', 0) 0:2, ('_secondary_bottom', 0) 0:3, ('_secondary_top', 0) 0:3, ('_sky_size', 0) 0:1, _sky_texture_offset 1:0, _sky_texture_shifted 2:0",
+    "short": "sky stores, globals, path",
+    "edits": "wrong fan index, worse",
+    "verification": {
+      "grade": 129.5013,
+      "rows": [
+        [
+          "start",
+          null,
+          97
+        ],
+        [
+          "relay",
+          79.622,
+          264
+        ],
+        [
+          "climb",
+          79.622,
+          264
+        ],
+        [
+          "climb",
+          81.622,
+          280
+        ],
+        [
+          "climb",
+          81.622,
+          296
+        ],
+        [
+          "climb",
+          81.622,
+          296
+        ],
+        [
+          "population",
+          105.5686,
+          320
+        ],
+        [
+          "population",
+          105.5686,
+          320
+        ],
+        [
+          "population",
+          105.5686,
+          320
+        ],
+        [
+          "population",
+          105.5686,
+          320
+        ],
+        [
+          "population",
+          105.5686,
+          320
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 264,
+        "bsearch": 264,
+        "grade": 103.6221,
+        "confirm": "traversal_load differs in place",
+        "facts": "{'global': [('_command_size', 0, 1), ('_crosshair', 0, 1), ('_dummy_icon', 0, 1), ('_dummy_map', 0, 1), ('_hud_bitmaps', 0, 1), ('_icon_h150', 0, 1), ('_intercept', 0, 1), ('_nuke', 0, 1), ('_reload_h150', 0, 1), ('_scope_detail', 0, 1), ('_scope_glass', 0, 1), ('_second_sky', 0, 2), ('_secondary_bottom', 0, 5), ('_secondary_top', 0, 4), ('_sky_size', 0, 1), ('_strike', 0, 1), ('_thump', 0, 1), (5720796, 1, 0), (5720816, 1, 0), (5720820, 1, 0), (5720840, 1, 0), (5720844, 1, 0), (5720848, 1, 0), (5720852, 1, 0), (5720856, 1, 0), (5720860, 1, 0), (5720864, 1, 0), (5720868, 1, 0), (5870056, 1, 0), (5870060, 2, 0), (5870068, 4, 0), (5870084, 5, 0)], 'text': [(b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00', 1, 0), (b'..\\\\mdksrc\\\\traverse.c\\x00', 0, 1), (b'\\x00', 2, 0)], 'store': [(('_second_sky', 0), 0, 2), (('_secondary_bottom', 0), 0, 3), (('_secondary_top', 0), 0, 3), (('_sky_size', 0), 0, 1), (5870056, 1, 0), (5870060, 2, 0), (5870068, 3, 0), (5870084, 3, 0)]}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 97,
+        "bsearch": 97,
+        "grade": 129.5013,
+        "confirm": "traversal_load differs in place",
+        "facts": "{'global': [('_command_size', 0, 1), ('_crosshair', 0, 1), ('_dummy_icon', 0, 1), ('_dummy_map', 0, 1), ('_hud_bitmaps', 0, 1), ('_icon_h150', 0, 1), ('_intercept', 0, 1), ('_nuke', 0, 1), ('_reload_h150', 0, 1), ('_scope_detail', 0, 1), ('_scope_glass', 0, 1), ('_second_sky', 0, 2), ('_secondary_bottom', 0, 5), ('_secondary_top', 0, 4), ('_sky_size', 0, 1), ('_strike', 0, 1), ('_thump', 0, 1), (5720796, 1, 0), (5720816, 1, 0), (5720820, 1, 0), (5720840, 1, 0), (5720844, 1, 0), (5720848, 1, 0), (5720852, 1, 0), (5720856, 1, 0), (5720860, 1, 0), (5720864, 1, 0), (5720868, 1, 0), (5870056, 1, 0), (5870060, 2, 0), (5870068, 4, 0), (5870084, 5, 0)], 'text': [(b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00', 1, 0), (b'..\\\\mdksrc\\\\traverse.c\\x00', 0, 1), (b'\\x00', 2, 0)], 'store': [(('_second_sky', 0), 0, 2), (('_secondary_bottom', 0), 0, 3), (('_secondary_top', 0), 0, 3), (('_sky_size', 0), 0, 1), (5870056, 1, 0), (5870060, 2, 0), (5870068, 3, 0), (5870084, 3, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/traverse.c traversal_load_=0041b0c0 build/lanes/r12a/state/0041b0c0/best.c\n   0 score     97 bytes    13 dist    21 size 2472/2472 same 97%  build/lanes/r12a/state/0041b0c0/best.c\n",
+      "best": "python tools/bsearch_try.py src/main/traverse.c traversal_load_=0041b0c0 D:\\Prog\\mdk_recon\\build\\mk\\0041b0c0\\A\\best.c\n   0 score     97 bytes    13 dist    21 size 2472/2472 same 97%  D:/Prog/mdk_recon/build/mk/0041b0c0/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/traverse.c traversal_load_=0041b0c0 D:\\Prog\\mdk_recon\\build\\mk\\0041b0c0\\A\\relay.c\n   0 score    264 bytes  1221 dist    27 size 2476/2472 same 97%  D:/Prog/mdk_recon/build/mk/0041b0c0/A/relay.c\n"
+    },
+    "structure": "{'global': [('_command_size', 0, 1), ('_crosshair', 0, 1), ('_dummy_icon', 0, 1), ('_dummy_map', 0, 1), ('_hud_bitmaps', 0, 1), ('_icon_h150', 0, 1), ('_intercept', 0, 1), ('_nuke', 0, 1), ('_reload_h150', 0, 1), ('_scope_detail', 0, 1), ('_scope_glass', 0, 1), ('_second_sky', 0, 2), ('_secondary_bottom', 0, 5), ('_secondary_top', 0, 4), ('_sky_size', 0, 1), ('_strike', 0, 1), ('_thump', 0, 1), (5720796, 1, 0), (5720816, 1, 0), (5720820, 1, 0), (5720840, 1, 0), (5720844, 1, 0), (5720848, 1, 0), (5720852, 1, 0), (5720856, 1, 0), (5720860, 1, 0), (5720864, 1, 0), (5720868, 1, 0), (5870056, 1, 0), (5870060, 2, 0), (5870068, 4, 0), (5870084, 5, 0)], 'text': [(b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00', 1, 0), (b'..\\\\mdksrc\\\\traverse.c\\x00', 0, 1), (b'\\x00', 2, 0)], 'store': [(('_second_sky', 0), 0, 2), (('_secondary_bottom', 0), 0, 3), (('_secondary_top', 0), 0, 3), (('_sky_size', 0), 0, 1), (5870056, 1, 0), (5870060, 2, 0), (5870068, 3, 0), (5870084, 3, 0)]}"
+  },
+  {
+    "va": "0041b0c0",
+    "name": "traversal_load_",
+    "arm": "B",
+    "label": "B simp:30",
+    "start": "simp:30",
+    "score": 165,
+    "best": 135,
+    "relay": 135,
+    "grade": 88.5037,
+    "after": 47.5031,
+    "seconds": 323.36,
+    "versions": 28270,
+    "confirmed": 0,
+    "check": "global _command_size 0:1, _crosshair 0:1, _dummy_icon 0:1, _dummy_map 0:1, _hud_bitmaps 0:1, _icon_h150 0:1; text b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00' 1:0, b'..\\\\mdksrc\\\\traverse.c\\x00' 0:1, b'\\x00' 2:0; store ('_second_sky', 0) 0:2, ('_secondary_bottom', 0) 0:3, ('_secondary_top', 0) 0:3, ('_sky_size', 0) 0:1, _sky_texture_offset 1:0, _sky_texture_shifted 2:0",
+    "short": "sky stores, globals, path",
+    "edits": "declarations, callback cast and hard-coded line",
+    "verification": {
+      "grade": 88.5037,
+      "rows": [
+        [
+          "start",
+          null,
+          165
+        ],
+        [
+          "relay",
+          47.5031,
+          135
+        ],
+        [
+          "climb",
+          47.5031,
+          143
+        ],
+        [
+          "climb",
+          47.5031,
+          143
+        ],
+        [
+          "climb",
+          47.5031,
+          143
+        ],
+        [
+          "climb",
+          47.5031,
+          151
+        ],
+        [
+          "population",
+          59.5033,
+          149
+        ],
+        [
+          "population",
+          59.5033,
+          149
+        ],
+        [
+          "population",
+          59.5033,
+          149
+        ],
+        [
+          "population",
+          59.5033,
+          165
+        ],
+        [
+          "population",
+          59.5033,
+          149
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 135,
+        "bsearch": 135,
+        "grade": 47.5031,
+        "confirm": "traversal_load differs in place",
+        "facts": "{'global': [('_command_size', 0, 1), ('_crosshair', 0, 1), ('_dummy_icon', 0, 1), ('_dummy_map', 0, 1), ('_hud_bitmaps', 0, 1), ('_icon_h150', 0, 1), ('_intercept', 0, 1), ('_nuke', 0, 1), ('_reload_h150', 0, 1), ('_scope_detail', 0, 1), ('_scope_glass', 0, 1), ('_second_sky', 0, 2), ('_secondary_bottom', 0, 5), ('_secondary_top', 0, 4), ('_sky_size', 0, 1), ('_strike', 0, 1), ('_thump', 0, 1), (5720796, 1, 0), (5720816, 1, 0), (5720820, 1, 0), (5720840, 1, 0), (5720844, 1, 0), (5720848, 1, 0), (5720852, 1, 0), (5720856, 1, 0), (5720860, 1, 0), (5720864, 1, 0), (5720868, 1, 0), (5870056, 1, 0), (5870060, 2, 0), (5870068, 4, 0), (5870084, 5, 0)], 'text': [(b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00', 1, 0), (b'..\\\\mdksrc\\\\traverse.c\\x00', 0, 1), (b'\\x00', 2, 0)], 'store': [(('_second_sky', 0), 0, 2), (('_secondary_bottom', 0), 0, 3), (('_secondary_top', 0), 0, 3), (('_sky_size', 0), 0, 1), (5870056, 1, 0), (5870060, 2, 0), (5870068, 3, 0), (5870084, 3, 0)]}"
+      },
+      "best": {
+        "label": "relay",
+        "inplace": 135,
+        "bsearch": 135,
+        "grade": 47.5031,
+        "confirm": "traversal_load differs in place",
+        "facts": "{'global': [('_command_size', 0, 1), ('_crosshair', 0, 1), ('_dummy_icon', 0, 1), ('_dummy_map', 0, 1), ('_hud_bitmaps', 0, 1), ('_icon_h150', 0, 1), ('_intercept', 0, 1), ('_nuke', 0, 1), ('_reload_h150', 0, 1), ('_scope_detail', 0, 1), ('_scope_glass', 0, 1), ('_second_sky', 0, 2), ('_secondary_bottom', 0, 5), ('_secondary_top', 0, 4), ('_sky_size', 0, 1), ('_strike', 0, 1), ('_thump', 0, 1), (5720796, 1, 0), (5720816, 1, 0), (5720820, 1, 0), (5720840, 1, 0), (5720844, 1, 0), (5720848, 1, 0), (5720852, 1, 0), (5720856, 1, 0), (5720860, 1, 0), (5720864, 1, 0), (5720868, 1, 0), (5870056, 1, 0), (5870060, 2, 0), (5870068, 4, 0), (5870084, 5, 0)], 'text': [(b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00', 1, 0), (b'..\\\\mdksrc\\\\traverse.c\\x00', 0, 1), (b'\\x00', 2, 0)], 'store': [(('_second_sky', 0), 0, 2), (('_secondary_bottom', 0), 0, 3), (('_secondary_top', 0), 0, 3), (('_sky_size', 0), 0, 1), (5870056, 1, 0), (5870060, 2, 0), (5870068, 3, 0), (5870084, 3, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/traverse.c traversal_load_=0041b0c0 research\\mk1\\0041b0c0\\B\\start.c\n   0 score    165 bytes    37 dist    32 size 2472/2472 same 94%  research/mk1/0041b0c0/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/main/traverse.c traversal_load_=0041b0c0 D:\\Prog\\mdk_recon\\build\\mk\\0041b0c0\\B\\best.c\n   0 score    135 bytes    31 dist    26 size 2472/2472 same 95%  D:/Prog/mdk_recon/build/mk/0041b0c0/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/traverse.c traversal_load_=0041b0c0 D:\\Prog\\mdk_recon\\build\\mk\\0041b0c0\\B\\relay.c\n   0 score    135 bytes    31 dist    26 size 2472/2472 same 95%  D:/Prog/mdk_recon/build/mk/0041b0c0/B/relay.c\n"
+    },
+    "structure": "{'global': [('_command_size', 0, 1), ('_crosshair', 0, 1), ('_dummy_icon', 0, 1), ('_dummy_map', 0, 1), ('_hud_bitmaps', 0, 1), ('_icon_h150', 0, 1), ('_intercept', 0, 1), ('_nuke', 0, 1), ('_reload_h150', 0, 1), ('_scope_detail', 0, 1), ('_scope_glass', 0, 1), ('_second_sky', 0, 2), ('_secondary_bottom', 0, 5), ('_secondary_top', 0, 4), ('_sky_size', 0, 1), ('_strike', 0, 1), ('_thump', 0, 1), (5720796, 1, 0), (5720816, 1, 0), (5720820, 1, 0), (5720840, 1, 0), (5720844, 1, 0), (5720848, 1, 0), (5720852, 1, 0), (5720856, 1, 0), (5720860, 1, 0), (5720864, 1, 0), (5720868, 1, 0), (5870056, 1, 0), (5870060, 2, 0), (5870068, 4, 0), (5870084, 5, 0)], 'text': [(b'..\\\\mdksrc\\\\main\\\\traverse.c\\x00', 1, 0), (b'..\\\\mdksrc\\\\traverse.c\\x00', 0, 1), (b'\\x00', 2, 0)], 'store': [(('_second_sky', 0), 0, 2), (('_secondary_bottom', 0), 0, 3), (('_secondary_top', 0), 0, 3), (('_sky_size', 0), 0, 1), (5870056, 1, 0), (5870060, 2, 0), (5870068, 3, 0), (5870084, 3, 0)]}"
+  },
+  {
+    "va": "004709d8",
+    "name": "set_palette_range_",
+    "arm": "A",
+    "label": "A",
+    "start": "build/lanes/r12h/state/004709d8/best.c",
+    "score": 206,
+    "best": 197,
+    "relay": 197,
+    "grade": 180.5026,
+    "after": 172.5029,
+    "seconds": 112.44,
+    "versions": 226278,
+    "confirmed": 0,
+    "check": "global _palette_remap 1:0",
+    "short": "palette_remap absent",
+    "edits": "invalid pointer arithmetic",
+    "verification": {
+      "grade": 180.5026,
+      "rows": [
+        [
+          "start",
+          null,
+          206
+        ],
+        [
+          "relay",
+          172.5029,
+          197
+        ],
+        [
+          "climb",
+          172.5029,
+          205
+        ],
+        [
+          "climb",
+          172.5029,
+          213
+        ],
+        [
+          "climb",
+          172.5029,
+          205
+        ],
+        [
+          "climb",
+          172.5029,
+          197
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 197,
+        "bsearch": 197,
+        "grade": 172.5029,
+        "confirm": "set_palette_range differs in place",
+        "facts": "{'global': [(5774376, 1, 0)]}"
+      },
+      "best": {
+        "label": "relay",
+        "inplace": 197,
+        "bsearch": 197,
+        "grade": 172.5029,
+        "confirm": "set_palette_range differs in place",
+        "facts": "{'global': [(5774376, 1, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/palette.c set_palette_range_=004709d8 build/lanes/r12h/state/004709d8/best.c\n   0 score    206 bytes    26 dist    45 size 176/176 same 92%  build/lanes/r12h/state/004709d8/best.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/palette.c set_palette_range_=004709d8 D:\\Prog\\mdk_recon\\build\\mk\\004709d8\\A\\best.c\n   0 score    197 bytes    29 dist    42 size 176/176 same 90%  D:/Prog/mdk_recon/build/mk/004709d8/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/palette.c set_palette_range_=004709d8 D:\\Prog\\mdk_recon\\build\\mk\\004709d8\\A\\relay.c\n   0 score    197 bytes    29 dist    42 size 176/176 same 90%  D:/Prog/mdk_recon/build/mk/004709d8/A/relay.c\n"
+    },
+    "structure": "{'global': [(5774376, 1, 0)]}"
+  },
+  {
+    "va": "004709d8",
+    "name": "set_palette_range_",
+    "arm": "B",
+    "label": "B fresh:2",
+    "start": "fresh:2",
+    "score": 374,
+    "best": 228,
+    "relay": 236,
+    "grade": 274.509,
+    "after": 74.512,
+    "seconds": 106.34,
+    "versions": 217296,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "wrong offset and channels",
+    "verification": {
+      "grade": 274.509,
+      "rows": [
+        [
+          "start",
+          null,
+          374
+        ],
+        [
+          "relay",
+          74.512,
+          236
+        ],
+        [
+          "climb",
+          74.512,
+          228
+        ],
+        [
+          "climb",
+          76.5122,
+          282
+        ],
+        [
+          "climb",
+          76.5122,
+          290
+        ],
+        [
+          "climb",
+          78.5121,
+          257
+        ],
+        [
+          "population",
+          274.509,
+          374
+        ],
+        [
+          "population",
+          302.5089,
+          425
+        ],
+        [
+          "population",
+          314.5092,
+          584
+        ],
+        [
+          "population",
+          314.5143,
+          467
+        ],
+        [
+          "population",
+          328.5149,
+          501
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 236,
+        "bsearch": 236,
+        "grade": 98.512,
+        "confirm": "set_palette_range differs in place",
+        "facts": "{}"
+      },
+      "best": {
+        "label": "climb",
+        "inplace": 228,
+        "bsearch": 228,
+        "grade": 98.512,
+        "confirm": "set_palette_range differs in place",
+        "facts": "{}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/palette.c set_palette_range_=004709d8 research\\mk1\\004709d8\\B\\start.c\n   0 score    374 bytes    90 dist    71 size 176/176 same 80%  research/mk1/004709d8/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/palette.c set_palette_range_=004709d8 D:\\Prog\\mdk_recon\\build\\mk\\004709d8\\B\\best.c\n   0 score    228 bytes   120 dist    27 size 176/176 same 90%  D:/Prog/mdk_recon/build/mk/004709d8/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/palette.c set_palette_range_=004709d8 D:\\Prog\\mdk_recon\\build\\mk\\004709d8\\B\\relay.c\n   0 score    236 bytes   120 dist    29 size 176/176 same 89%  D:/Prog/mdk_recon/build/mk/004709d8/B/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "0046ac4c",
+    "name": "DAMP_ControlSnowBoard_",
+    "arm": "A",
+    "label": "A",
+    "start": "build/p4/w9/nt/n28.c",
+    "score": 235,
+    "best": 235,
+    "relay": 3458,
+    "grade": 32.5127,
+    "after": 20.517,
+    "seconds": 249.66,
+    "versions": 32767,
+    "confirmed": 0,
+    "check": "global _board_airtime 0:5, 0x4920d4 3:0; text b'\\x00\\x00\\x00\\x00' 2:0; store ('_board_airtime', 0) 0:1, 0x4920d4 1:0",
+    "short": "airtime, zero literals",
+    "edits": "steering variable swap, worse",
+    "verification": {
+      "grade": 32.5127,
+      "rows": [
+        [
+          "start",
+          null,
+          235
+        ],
+        [
+          "relay",
+          20.517,
+          3458
+        ],
+        [
+          "climb",
+          20.5173,
+          3461
+        ],
+        [
+          "climb",
+          20.5182,
+          3602
+        ],
+        [
+          "climb",
+          22.5163,
+          3343
+        ],
+        [
+          "climb",
+          22.5163,
+          3343
+        ],
+        [
+          "population",
+          22.5152,
+          3116
+        ],
+        [
+          "population",
+          22.5152,
+          3132
+        ],
+        [
+          "population",
+          22.5152,
+          3132
+        ],
+        [
+          "population",
+          22.5158,
+          3438
+        ],
+        [
+          "population",
+          22.516,
+          3440
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 3458,
+        "bsearch": 3458,
+        "grade": 20.517,
+        "confirm": "DAMP_ControlSnowBoard differs in place",
+        "facts": "{'global': [('_board_airtime', 0, 5), (4792532, 3, 0)], 'text': [(b'\\x00\\x00\\x00\\x00', 2, 0)], 'store': [(('_board_airtime', 0), 0, 1), (4792532, 1, 0)]}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 235,
+        "bsearch": 235,
+        "grade": 32.5127,
+        "confirm": "DAMP_ControlSnowBoard differs in place",
+        "facts": "{'global': [('_board_airtime', 0, 5), (4792532, 3, 0)], 'text': [(b'\\x00\\x00\\x00\\x00', 2, 0)], 'store': [(('_board_airtime', 0), 0, 1), (4792532, 1, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/tr_damp.c DAMP_ControlSnowBoard_=0046ac4c build/p4/w9/nt/n28.c\n   0 score    235 bytes   127 dist    27 size 4684/4684 same 89%  build/p4/w9/nt/n28.c\n",
+      "best": "python tools/bsearch_try.py src/main/tr_damp.c DAMP_ControlSnowBoard_=0046ac4c D:\\Prog\\mdk_recon\\build\\mk\\0046ac4c\\A\\best.c\n   0 score    235 bytes   127 dist    27 size 4684/4684 same 89%  D:/Prog/mdk_recon/build/mk/0046ac4c/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/tr_damp.c DAMP_ControlSnowBoard_=0046ac4c D:\\Prog\\mdk_recon\\build\\mk\\0046ac4c\\A\\relay.c\n   0 score   3458 bytes   170 dist   822 size 4684/4684 same 82%  D:/Prog/mdk_recon/build/mk/0046ac4c/A/relay.c\n"
+    },
+    "structure": "{'global': [('_board_airtime', 0, 5), (4792532, 3, 0)], 'text': [(b'\\x00\\x00\\x00\\x00', 2, 0)], 'store': [(('_board_airtime', 0), 0, 1), (4792532, 1, 0)]}"
+  },
+  {
+    "va": "0046ac4c",
+    "name": "DAMP_ControlSnowBoard_",
+    "arm": "B",
+    "label": "B fresh:7",
+    "start": "fresh:7",
+    "score": 2232,
+    "best": 2136,
+    "relay": 3936,
+    "grade": 412.8776,
+    "after": 190.6999,
+    "seconds": 250.42,
+    "versions": 27562,
+    "confirmed": 0,
+    "check": "global _board_airtime 0:5, 0x4920d4 3:0; text b'CMEAT_1\\x00' 1:0, b'DANT_2\\x00' 0:1, b'\\x00\\x004\\xc3' 1:0, b'\\x00\\x00\\x00\\x00' 2:0, b'\\x00\\x00\\x00\\x00\\x00\\x00.@' 0:1, b'\\x00\\x00\\x00\\x00\\x00\\x00\\xd0\\xbf' 1:0; store ('_board_airtime', 0) 0:1, 0x4920d4 1:0",
+    "short": "airtime, constants, sample",
+    "edits": "distance reuse and store order",
+    "verification": {
+      "grade": 412.8776,
+      "rows": [
+        [
+          "start",
+          null,
+          2232
+        ],
+        [
+          "relay",
+          190.6999,
+          3936
+        ],
+        [
+          "climb",
+          190.6999,
+          3936
+        ],
+        [
+          "climb",
+          190.6999,
+          3936
+        ],
+        [
+          "climb",
+          190.6999,
+          3936
+        ],
+        [
+          "climb",
+          190.6999,
+          3936
+        ],
+        [
+          "population",
+          212.698,
+          2136
+        ],
+        [
+          "population",
+          212.698,
+          2136
+        ],
+        [
+          "population",
+          212.698,
+          2168
+        ],
+        [
+          "population",
+          212.698,
+          2168
+        ],
+        [
+          "population",
+          212.698,
+          2168
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 3936,
+        "bsearch": 3936,
+        "grade": 214.6999,
+        "confirm": "DAMP_ControlSnowBoard differs in place",
+        "facts": "{'global': [('_board_airtime', 0, 5), (4792532, 3, 0)], 'text': [(b'CMEAT_1\\x00', 1, 0), (b'DANT_2\\x00', 0, 1), (b'\\x00\\x004\\xc3', 1, 0), (b'\\x00\\x00\\x00\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x00.@', 0, 1), (b'\\x00\\x00\\x00\\x00\\x00\\x00\\xd0\\xbf', 1, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x00\\xe0?', 0, 2), (b'\\x00\\x00\\x00\\x00\\x00\\x806@', 1, 0), (b'\\x00\\x00\\x00\\xc1', 0, 1), (b'\\x00\\x00\\xb4B', 1, 0), (b'\\x11\\x11\\x11\\x11\\x11\\x11\\xa1?', 5, 0), (b'\\x11\\x11\\x11\\x11\\x11\\x11\\xb1?', 2, 0), (b'\\x12\\x11\\x11\\x11\\x11\\x11\\xa1?', 0, 5), (b'\\x12\\x11\\x11\\x11\\x11\\x11\\xa1\\xbf', 0, 1), (b'\\x17l\\xc1\\x16l\\xc1f?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\x89?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xb9?', 0, 3), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xb9\\xbf', 0, 1), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xc9?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xc9\\xbf', 1, 0), (b'\\xab\\xaa\\xaa\\xaa\\xaa\\xaa\\xea\\xbf', 1, 0), (b'{\\x14\\xaeG\\xe1z\\x84?', 0, 1), (b'{\\x14\\xaeG\\xe1z\\x84\\xbf', 1, 0)], 'store': [(('_board_airtime', 0), 0, 1), (4792532, 1, 0)]}"
+      },
+      "best": {
+        "label": "population",
+        "inplace": 2136,
+        "bsearch": 2136,
+        "grade": 236.698,
+        "confirm": "DAMP_ControlSnowBoard differs in place",
+        "facts": "{'global': [('_board_airtime', 0, 5), (4792532, 3, 0)], 'text': [(b'CMEAT_1\\x00', 1, 0), (b'DANT_2\\x00', 0, 1), (b'\\x00\\x004\\xc3', 1, 0), (b'\\x00\\x00\\x00\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x00.@', 0, 1), (b'\\x00\\x00\\x00\\x00\\x00\\x00\\xd0\\xbf', 1, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x00\\xe0?', 0, 2), (b'\\x00\\x00\\x00\\x00\\x00\\x806@', 1, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x80f\\xc0', 0, 1), (b'\\x00\\x00\\xb4B', 1, 0), (b'\\x11\\x11\\x11\\x11\\x11\\x11\\xa1?', 5, 0), (b'\\x11\\x11\\x11\\x11\\x11\\x11\\xb1?', 2, 0), (b'\\x12\\x11\\x11\\x11\\x11\\x11\\xa1?', 0, 5), (b'\\x12\\x11\\x11\\x11\\x11\\x11\\xa1\\xbf', 0, 1), (b'\\x17l\\xc1\\x16l\\xc1f?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\x89?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xb9?', 0, 3), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xb9\\xbf', 0, 1), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xc9?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xc9\\xbf', 1, 0), (b'\\xab\\xaa\\xaa\\xaa\\xaa\\xaa\\xea\\xbf', 1, 0), (b'{\\x14\\xaeG\\xe1z\\x84?', 0, 1), (b'{\\x14\\xaeG\\xe1z\\x84\\xbf', 1, 0)], 'store': [(('_board_airtime', 0), 0, 1), (4792532, 1, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/tr_damp.c DAMP_ControlSnowBoard_=0046ac4c research\\mk1\\0046ac4c\\B\\start.c\n   0 score   2232 bytes  3777 dist   271 size 4696/4684 same 77%  research/mk1/0046ac4c/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/main/tr_damp.c DAMP_ControlSnowBoard_=0046ac4c D:\\Prog\\mdk_recon\\build\\mk\\0046ac4c\\B\\best.c\n   0 score   2136 bytes  1983 dist   261 size 4680/4684 same 79%  D:/Prog/mdk_recon/build/mk/0046ac4c/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/tr_damp.c DAMP_ControlSnowBoard_=0046ac4c D:\\Prog\\mdk_recon\\build\\mk\\0046ac4c\\B\\relay.c\n   0 score   3936 bytes  2002 dist   486 size 4680/4684 same 78%  D:/Prog/mdk_recon/build/mk/0046ac4c/B/relay.c\n"
+    },
+    "structure": "{'global': [('_board_airtime', 0, 5), (4792532, 3, 0)], 'text': [(b'CMEAT_1\\x00', 1, 0), (b'DANT_2\\x00', 0, 1), (b'\\x00\\x004\\xc3', 1, 0), (b'\\x00\\x00\\x00\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x00.@', 0, 1), (b'\\x00\\x00\\x00\\x00\\x00\\x00\\xd0\\xbf', 1, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x00\\xe0?', 0, 2), (b'\\x00\\x00\\x00\\x00\\x00\\x806@', 1, 0), (b'\\x00\\x00\\x00\\x00\\x00\\x80f\\xc0', 0, 1), (b'\\x00\\x00\\xb4B', 1, 0), (b'\\x11\\x11\\x11\\x11\\x11\\x11\\xa1?', 5, 0), (b'\\x11\\x11\\x11\\x11\\x11\\x11\\xb1?', 2, 0), (b'\\x12\\x11\\x11\\x11\\x11\\x11\\xa1?', 0, 5), (b'\\x12\\x11\\x11\\x11\\x11\\x11\\xa1\\xbf', 0, 1), (b'\\x17l\\xc1\\x16l\\xc1f?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\x89?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xb9?', 0, 3), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xb9\\xbf', 0, 1), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xc9?', 1, 0), (b'\\x9a\\x99\\x99\\x99\\x99\\x99\\xc9\\xbf', 1, 0), (b'\\xab\\xaa\\xaa\\xaa\\xaa\\xaa\\xea\\xbf', 1, 0), (b'{\\x14\\xaeG\\xe1z\\x84?', 0, 1), (b'{\\x14\\xaeG\\xe1z\\x84\\xbf', 1, 0)], 'store': [(('_board_airtime', 0), 0, 1), (4792532, 1, 0)]}"
+  },
+  {
+    "va": "0041c550",
+    "name": "check_connect_",
+    "arm": "A",
+    "label": "A",
+    "start": "build/lanes/r12g/state/0041c550/best.c",
+    "score": 342,
+    "best": 342,
+    "relay": 342,
+    "grade": 12.6957,
+    "after": 12.6957,
+    "seconds": 206.08,
+    "versions": 72210,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "Z comparison and temporary, tie",
+    "verification": {
+      "grade": 12.6957,
+      "rows": [
+        [
+          "start",
+          null,
+          342
+        ],
+        [
+          "relay",
+          12.6957,
+          342
+        ],
+        [
+          "climb",
+          12.6957,
+          358
+        ],
+        [
+          "climb",
+          12.6957,
+          358
+        ],
+        [
+          "climb",
+          12.6957,
+          358
+        ],
+        [
+          "climb",
+          12.6957,
+          358
+        ],
+        [
+          "population",
+          12.6957,
+          342
+        ],
+        [
+          "population",
+          59.8357,
+          432
+        ],
+        [
+          "population",
+          60.6956,
+          438
+        ],
+        [
+          "population",
+          60.6956,
+          438
+        ],
+        [
+          "population",
+          60.6957,
+          438
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 342,
+        "bsearch": 342,
+        "grade": 36.696,
+        "confirm": "check_connect differs in place",
+        "facts": "{}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 342,
+        "bsearch": 342,
+        "grade": 36.696,
+        "confirm": "check_connect differs in place",
+        "facts": "{}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/traverse.c check_connect_=0041c550 build/lanes/r12g/state/0041c550/best.c\n   0 score    342 bytes  1959 dist    35 size 3455/3444 same 93%  build/lanes/r12g/state/0041c550/best.c\n",
+      "best": "python tools/bsearch_try.py src/main/traverse.c check_connect_=0041c550 D:\\Prog\\mdk_recon\\build\\mk\\0041c550\\A\\best.c\n   0 score    342 bytes  1959 dist    35 size 3455/3444 same 93%  D:/Prog/mdk_recon/build/mk/0041c550/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/traverse.c check_connect_=0041c550 D:\\Prog\\mdk_recon\\build\\mk\\0041c550\\A\\relay.c\n   0 score    342 bytes  1959 dist    35 size 3455/3444 same 93%  D:/Prog/mdk_recon/build/mk/0041c550/A/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "0041c550",
+    "name": "check_connect_",
+    "arm": "B",
+    "label": "B simp:7",
+    "start": "simp:7",
+    "score": 862,
+    "best": 862,
+    "relay": 1288,
+    "grade": 304.7946,
+    "after": 216.8195,
+    "seconds": 210.25,
+    "versions": 52664,
+    "confirmed": 0,
+    "check": "",
+    "short": "clear",
+    "edits": "incorrect bounds and arguments",
+    "verification": {
+      "grade": 304.7946,
+      "rows": [
+        [
+          "start",
+          null,
+          862
+        ],
+        [
+          "relay",
+          216.8195,
+          1288
+        ],
+        [
+          "climb",
+          216.8195,
+          1336
+        ],
+        [
+          "climb",
+          216.8195,
+          1336
+        ],
+        [
+          "climb",
+          216.8195,
+          1336
+        ],
+        [
+          "climb",
+          216.8195,
+          1336
+        ],
+        [
+          "population",
+          304.7946,
+          862
+        ],
+        [
+          "population",
+          351.83,
+          952
+        ],
+        [
+          "population",
+          352.7945,
+          958
+        ],
+        [
+          "population",
+          352.7945,
+          958
+        ],
+        [
+          "population",
+          352.7946,
+          958
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 1288,
+        "bsearch": 1288,
+        "grade": 216.8195,
+        "confirm": "check_connect differs in place",
+        "facts": "{'text': [(b'\\x00\\x00\\x80\\xbf', 0, 3)]}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 862,
+        "bsearch": 862,
+        "grade": 328.7949,
+        "confirm": "check_connect differs in place",
+        "facts": "{}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/main/traverse.c check_connect_=0041c550 research\\mk1\\0041c550\\B\\start.c\n   0 score    862 bytes  2948 dist   101 size 3451/3444 same 98%  research/mk1/0041c550/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/main/traverse.c check_connect_=0041c550 D:\\Prog\\mdk_recon\\build\\mk\\0041c550\\B\\best.c\n   0 score    862 bytes  2948 dist   101 size 3451/3444 same 98%  D:/Prog/mdk_recon/build/mk/0041c550/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/main/traverse.c check_connect_=0041c550 D:\\Prog\\mdk_recon\\build\\mk\\0041c550\\B\\relay.c\n   0 score   1288 bytes  3195 dist   153 size 3456/3444 same 90%  D:/Prog/mdk_recon/build/mk/0041c550/B/relay.c\n"
+    },
+    "structure": "{}"
+  },
+  {
+    "va": "00476804",
+    "name": "set_test_camera_",
+    "arm": "A",
+    "label": "A",
+    "start": "src/d3d/optd3d.c",
+    "score": 3454,
+    "best": 2971,
+    "relay": 3199,
+    "grade": 2565.5518,
+    "after": 1694.5531,
+    "seconds": 152.11,
+    "versions": 167054,
+    "confirmed": 0,
+    "check": "call matvec_normalise_ 2:0, normalize_vector_ 0:2; global _test_up 0:18, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\\x00' 2:0, b'\\x00\\x00\\x00\\x00' 4:0, b'\\x00\\x00\\x80\\xbf' 2:0",
+    "short": "normalize calls, up vector, literals",
+    "edits": "chains and store order",
+    "verification": {
+      "grade": 2565.5518,
+      "rows": [
+        [
+          "start",
+          null,
+          3454
+        ],
+        [
+          "relay",
+          1694.5531,
+          3199
+        ],
+        [
+          "climb",
+          1694.5531,
+          3199
+        ],
+        [
+          "climb",
+          1694.5531,
+          3215
+        ],
+        [
+          "climb",
+          1694.5531,
+          3199
+        ],
+        [
+          "climb",
+          1694.5531,
+          3199
+        ],
+        [
+          "population",
+          2036.5479,
+          3011
+        ],
+        [
+          "population",
+          2036.5479,
+          2987
+        ],
+        [
+          "population",
+          2036.5479,
+          3003
+        ],
+        [
+          "population",
+          2036.5479,
+          3011
+        ],
+        [
+          "population",
+          2036.5479,
+          2971
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 3199,
+        "bsearch": 3199,
+        "grade": 1694.5531,
+        "confirm": "set_test_camera differs in place",
+        "facts": "{'call': [('4427676', 2, 0), ('normalize_vector_', 0, 2)], 'global': [('_test_up', 0, 12), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0), (5716372, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)], 'store': [(5716372, 1, 0)], 'number': [(4793288, 0, 1)]}"
+      },
+      "best": {
+        "label": "population",
+        "inplace": 2971,
+        "bsearch": 2971,
+        "grade": 2060.5479,
+        "confirm": "set_test_camera differs in place",
+        "facts": "{'call': [('4427676', 2, 0), ('normalize_vector_', 0, 2)], 'global': [('_test_up', 0, 18), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 src/d3d/optd3d.c\n   0 score   3454 bytes   518 dist   718 size 640/672 same 45%  src/d3d/optd3d.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 D:\\Prog\\mdk_recon\\build\\mk\\00476804\\A\\best.c\n   0 score   2971 bytes   479 dist   605 size 636/672 same 50%  D:/Prog/mdk_recon/build/mk/00476804/A/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 D:\\Prog\\mdk_recon\\build\\mk\\00476804\\A\\relay.c\n   0 score   3199 bytes   531 dist   621 size 580/672 same 43%  D:/Prog/mdk_recon/build/mk/00476804/A/relay.c\n"
+    },
+    "structure": "{'call': [('4427676', 2, 0), ('normalize_vector_', 0, 2)], 'global': [('_test_up', 0, 18), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+  },
+  {
+    "va": "00476804",
+    "name": "set_test_camera_",
+    "arm": "C",
+    "label": "C",
+    "start": "fresh:5 with pinned inasm.h",
+    "score": 60,
+    "best": 18,
+    "relay": 18,
+    "grade": 2.502,
+    "after": 2.5006,
+    "seconds": 185.59,
+    "versions": 163624,
+    "confirmed": 0,
+    "check": "global _test_up 0:11, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\\x00' 2:0, b'\\x00\\x00\\x00\\x00' 4:0, b'\\x00\\x00\\x80\\xbf' 2:0",
+    "short": "up vector, literals",
+    "edits": "reordered declarations",
+    "verification": {
+      "grade": 2.502,
+      "rows": [
+        [
+          "start",
+          null,
+          60
+        ],
+        [
+          "relay",
+          2.5006,
+          18
+        ],
+        [
+          "climb",
+          2.5008,
+          24
+        ],
+        [
+          "climb",
+          2.5008,
+          24
+        ],
+        [
+          "climb",
+          2.5008,
+          24
+        ],
+        [
+          "climb",
+          2.5008,
+          24
+        ],
+        [
+          "climb",
+          2.5008,
+          24
+        ],
+        [
+          "population",
+          2.5006,
+          34
+        ],
+        [
+          "population",
+          2.5006,
+          34
+        ],
+        [
+          "population",
+          2.5006,
+          42
+        ],
+        [
+          "population",
+          2.5006,
+          34
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 18,
+        "bsearch": 18,
+        "grade": 2.5006,
+        "confirm": "set_test_camera differs in place",
+        "facts": "{'global': [('_test_up', 0, 11), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+      },
+      "best": {
+        "label": "relay",
+        "inplace": 18,
+        "bsearch": 18,
+        "grade": 2.5006,
+        "confirm": "set_test_camera differs in place",
+        "facts": "{'global': [('_test_up', 0, 11), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 research\\mk1\\00476804\\C\\start.c\n   0 score     60 bytes    20 dist    10 size 672/672 same 89%  research/mk1/00476804/C/start.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 D:\\Prog\\mdk_recon\\build\\mk\\00476804\\C\\best.c\n   0 score     18 bytes     6 dist     3 size 672/672 same 96%  D:/Prog/mdk_recon/build/mk/00476804/C/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 D:\\Prog\\mdk_recon\\build\\mk\\00476804\\C\\relay.c\n   0 score     18 bytes     6 dist     3 size 672/672 same 96%  D:/Prog/mdk_recon/build/mk/00476804/C/relay.c\n"
+    },
+    "structure": "{'global': [('_test_up', 0, 11), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+  },
+  {
+    "va": "00476804",
+    "name": "set_test_camera_",
+    "arm": "B",
+    "label": "B fresh:5",
+    "start": "fresh:5",
+    "score": 1659,
+    "best": 1659,
+    "relay": 1659,
+    "grade": 962.5459,
+    "after": 962.5459,
+    "seconds": 186.09,
+    "versions": 155519,
+    "confirmed": 0,
+    "check": "call inasm_MAT_cross_ 0:2; global _test_up 0:11, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\\x00' 2:0, b'\\x00\\x00\\x00\\x00' 4:0, b'\\x00\\x00\\x80\\xbf' 2:0",
+    "short": "external crosses, up vector, literals",
+    "edits": "wrong callee, tie",
+    "verification": {
+      "grade": 962.5459,
+      "rows": [
+        [
+          "start",
+          null,
+          1659
+        ],
+        [
+          "relay",
+          962.5459,
+          1659
+        ],
+        [
+          "climb",
+          962.5459,
+          1659
+        ],
+        [
+          "climb",
+          962.5459,
+          1659
+        ],
+        [
+          "climb",
+          962.5459,
+          1659
+        ],
+        [
+          "climb",
+          962.5459,
+          1659
+        ],
+        [
+          "population",
+          962.5459,
+          1659
+        ],
+        [
+          "population",
+          962.5459,
+          1675
+        ],
+        [
+          "population",
+          962.5459,
+          1683
+        ],
+        [
+          "population",
+          962.5459,
+          1675
+        ],
+        [
+          "population",
+          962.5459,
+          1675
+        ]
+      ],
+      "relay": {
+        "label": "relay",
+        "inplace": 1659,
+        "bsearch": 1659,
+        "grade": 986.5459,
+        "confirm": "set_test_camera differs in place",
+        "facts": "{'call': [('4427676', 2, 1), ('S_', 0, 1), ('inasm_MAT_cross_', 0, 2)], 'global': [('_test_up', 0, 11), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+      },
+      "best": {
+        "label": "start",
+        "inplace": 1659,
+        "bsearch": 1659,
+        "grade": 986.5459,
+        "confirm": "set_test_camera differs in place",
+        "facts": "{'call': [('inasm_MAT_cross_', 0, 2)], 'global': [('_test_up', 0, 11), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+      }
+    },
+    "commands": {
+      "start": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 research\\mk1\\00476804\\B\\start.c\n   0 score   1659 bytes   459 dist   256 size 584/672 same 69%  research/mk1/00476804/B/start.c\n",
+      "best": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 D:\\Prog\\mdk_recon\\build\\mk\\00476804\\B\\best.c\n   0 score   1659 bytes   459 dist   256 size 584/672 same 69%  D:/Prog/mdk_recon/build/mk/00476804/B/best.c\n",
+      "relay": "python tools/bsearch_try.py src/d3d/optd3d.c set_test_camera_=00476804 D:\\Prog\\mdk_recon\\build\\mk\\00476804\\B\\relay.c\n   0 score   1659 bytes   459 dist   256 size 584/672 same 69%  D:/Prog/mdk_recon/build/mk/00476804/B/relay.c\n"
+    },
+    "structure": "{'call': [('inasm_MAT_cross_', 0, 2)], 'global': [('_test_up', 0, 11), (4793284, 1, 0), (4793288, 1, 0), (4793292, 1, 0)], 'text': [(b'\\x00', 2, 0), (b'\\x00\\x00\\x00\\x00', 4, 0), (b'\\x00\\x00\\x80\\xbf', 2, 0)]}"
+  }
+]

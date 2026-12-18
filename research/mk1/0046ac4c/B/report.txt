@@ -1,0 +1,64 @@
+DAMP_ControlSnowBoard is another program, original:ours  global _board_airtime 0:5, 0x4920d4 3:0; text b'CMEAT_1\x00' 1:0, b'DANT_2\x00' 0:1, b'\x00\x004\xc3' 1:0, b'\x00\x00\x00\x00' 2:0, b'\x00\x00\x00\x00\x00\x00.@' 0:1, b'\x00\x00\x00\x00\x00\x00\xd0\xbf' 1:0; store ('_board_airtime', 0) 0:1, 0x4920d4 1:0
+27562 versions in 187 s, 7596 distinct results, 3940 not compiled or refused. Best score 190.6999. 0 confirmed, 0 rejected. Ended: time
+progress 718:224.7 838:222.7 1018:222.7 1082:218.7 1090:218.7 1190:216.7 1310:216.7 1370:214.7 1490:214.7 1614:214.7 1664:212.7 3389:190.7
+DAMP_ControlSnowBoard: missing-alternative: of 1132 instructions 5 never appeared, 0 only with another register, 168 only at another stack home. The best version has 914 right, 400 versions compared
+  +0008 never    sub esp, 0x140
+   ...
+  +0054 home     mov dword ptr [slot], eax home 0x70
+   ...
+  +00c0 home     lea eax, [slot] home 0x7c
+   ...
+  +00c4 home     lea eax, [slot] home 0x78
+   ...
+  +01e8 home     mov dword ptr [slot], edx home 0x130
+  +01ee home     mov dword ptr [slot], edx home 0x134
+   ...
+  +01fc home     mov dword ptr [slot], edx home 0x138
+   ...
+  +021a home     fmul dword ptr [slot] home 0x7c
+  +021d home     fstp dword ptr [slot] home 0x74
+  +0220 home     mov eax, dword ptr [slot] home 0x74
+  +0223 home     fmul dword ptr [slot] home 0x78
+  +0226 home     mov dword ptr [slot], eax home 0x138
+  +022c home     fstp dword ptr [slot] home 0x58
+  +022f home     mov eax, dword ptr [slot] home 0x58
+  +0232 home     mov dword ptr [slot], eax home 0x134
+   ...
+  +0244 home     push dword ptr [slot] home 0x58
+  +0247 home     push dword ptr [slot] home 0x74
+   ...
+  +0279 home     fmul dword ptr [slot] home 0x7c
+   ...
+  +028e home     fmul dword ptr [slot] home 0x78
+   ...
+  +02aa home     fmul dword ptr [slot] home 0x78
+  +02ad home     fadd dword ptr [slot] home 0x138
+  +02b3 home     fstp dword ptr [slot] home 0x138
+  +02b9 home     fmul dword ptr [slot] home 0x7c
+  +02bc home     fsubr dword ptr [slot] home 0x134
+  +02c2 home     fstp dword ptr [slot] home 0x134
+   ...
+  +02e2 home     lea edi, [slot] home 0x154
+   ...
+  +02f4 home     fcomp dword ptr [slot] home 0x14c
+   ...
+  +02ff home     mov ch, byte ptr [slot] home 0x151
+  +0305 home     mov al, byte ptr [slot] home 0x14d
+   ...
+  +0319 home     mov byte ptr [slot], al home 0x14d
+  +031f home     mov ah, byte ptr [slot] home 0x149
+  +0325 home     mov byte ptr [slot], ch home 0x151
+   ...
+  +0334 home     mov byte ptr [slot], ah home 0x149
+  +033a home     fld dword ptr [slot] home 0x14c
+   ...
+  +034b home     fld dword ptr [slot] home 0x134
+  +0351 home     fmul dword ptr [slot] home 0x150
+  +0357 home     fld dword ptr [slot] home 0x138
+  +035d home     fmul dword ptr [slot] home 0x154
+   ...
+  +03c5 home     fstp dword ptr [slot] home 0xfc
+   ...
+  +03d6 home     fstp dword ptr [slot] home 0xf8
+   and 133 more
+  the best version is another program, original:ours  global _board_airtime 0:5, 0x4920d4 3:0; text b'CMEAT_1\x00' 1:0, b'DANT_2\x00' 0:1, b'\x00\x004\xc3' 1:0, b'\x00\x00\x00\x00' 2:0, b'\x00\x00\x00\x00\x00\x00.@' 0:1, b'\x00\x00\x00\x00\x00\x00\xd0\xbf' 1:0; store ('_board_airtime', 0) 0:1, 0x4920d4 1:0

@@ -1,0 +1,11 @@
+217296 versions in 105 s, 4722 distinct results, 37991 not compiled or refused. Best score 74.512. 0 confirmed, 0 rejected. Ended: time
+progress 1:274.5 95:242.5 456:242.5 517:196.5 25643:194.5 25684:88.51 26162:86.51 158032:74.51
+set_palette_range: missing-alternative: of 66 instructions 2 never appeared, 2 only with another register, 1 only at another stack home. The best version has 59 right, 400 versions compared
+  +0018 register lea edx, [eax + eax]
+   ...
+  +001d never    mov eax, 0
+   ...
+  +0028 never    add eax, edx
+  +002a home     mov edx, dword ptr [slot] home 0x10
+   ...
+  +003f register mov dl, byte ptr [ecx + 1]

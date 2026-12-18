@@ -1,0 +1,84 @@
+--- start.c
++++ relay.c
+@@ -1,43 +1,53 @@
+ {
+     PALETTEENTRY entries[256];
+     RGBQUAD *entry;
++    int component, i, level;
++    int value1;
+     unsigned short *remap;
+-    int i, level, component;
+-
+-    entry = palette_rgb;
+-    entry += start;
+-    remap = palette_remap;
+-    remap += start;
+-
+-    if (brightness == 0) {
+-        for (i = 0; i < count; i++) {
++    int value5;
++    entry = palette_rgb + start;
++    remap = palette_remap; remap += start;
++    if (!brightness) {
++        for (component = 0; component < count; component++) {
+             *remap = pack_color(source[0], source[1], source[2]);
+-            entries[i].peRed = entry->rgbRed = *source++;
+-            entries[i].peGreen = entry->rgbGreen = *source++;
+-            entries[i].peBlue = entry->rgbBlue = *source++;
++            entries[component].peRed = entry->rgbRed = *source++;
++            
++            entries[component].peGreen = entry->rgbGreen = *source++;
++            
++            entries[component].peBlue = entry->rgbBlue = *source++;
+             entry++;
+             remap++;
+         }
+     } else {
+-        int j;
+-
+-        level = brightness << 4;
++    int j;
++        value1 = brightness << 4;
++        level = value1;
+         for (j = 0; j < count; j++) {
+-            component = (entry->rgbRed = *source++) + level;
+-            if (component > 255) component = 255;
+-            entries[j].peRed = component;
+-            component = (entry->rgbGreen = *source++) + level;
+-            if (component > 255) component = 255;
+-            entries[j].peGreen = component;
+-            component = (entry->rgbBlue = *source++) + level;
+-            if (component > 255) component = 255;
+-            entries[j].peBlue = component;
+-            *remap = pack_color(entries[j].peRed, entries[j].peGreen, entries[j].peBlue);
++            i = (entry->rgbRed = *source++) + level;
++            
++            if (i > 255) {
++                i = 255;
++            }
++            entries[ j].peRed = i;
++            i = (entry->rgbGreen = *source++) + level;
++            
++            if (i > 255) {
++                i = 255;
++            }
++            entries[ j].peGreen = i;
++            i = (entry->rgbBlue = *source++) + level;
++            
++            if (i > 255) {
++                i = 255;
++                entries[ j].peBlue = i;
++            }
++            *remap = pack_color(entries[ j].peBlue, (short)(entries[ i].peRed), entries[ j].peBlue);
+             entry++;
+             remap++;
+         }
+     }
+-    if (direct_draw_palette)
+-        direct_draw_palette->lpVtbl->SetEntries(direct_draw_palette, 0,
+-            start, count, entries);
++    if (direct_draw_palette) {
++        value5 = direct_draw_palette;
++        direct_draw_palette->lpVtbl->SetEntries(value5, 0, start, count, entries);
++    }
+ }

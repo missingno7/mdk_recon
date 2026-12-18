@@ -1,0 +1,9 @@
+--- blind.c
++++ with-header.c
+@@ -1,5 +1,5 @@
+ #include <string.h>
+-
++#include "inasm.h"
+ #include "menu.h"
+ #include "video.h"
+ #include "camera.h"

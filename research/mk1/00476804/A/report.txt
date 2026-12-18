@@ -1,0 +1,54 @@
+set_test_camera is another program, original:ours  call matvec_normalise_ 2:0, normalize_vector_ 0:2; global _test_up 0:18, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\x00' 2:0, b'\x00\x00\x00\x00' 4:0, b'\x00\x00\x80\xbf' 2:0
+167054 versions in 149 s, 27837 distinct results, 57882 not compiled or refused. Best score 1694.5531. 0 confirmed, 0 rejected. Ended: time
+progress 300:2126 360:2094 422:2079 738:2079 1158:2079 1758:2057 2538:1887 2782:1863 2783:1863 3523:1863 8339:1697 9134:1695
+set_test_camera: missing-alternative: of 197 instructions 68 never appeared, 8 only with another register, 25 only at another stack home. The best version has 96 right, 400 versions compared
+  +0007 never    sub esp, 0x44
+   ...
+  +0018 register mov eax, 0x168
+   ...
+  +002f register fsub dword ptr [ecx]
+  +0031 register mov dword ptr [0], eax
+  +0036 home     fstp dword ptr [slot] home 0x54
+  +0039 register mov edi, 0x12c
+  +003e register mov eax, 0xb4
+  +0043 register xor ebx, ebx
+   ...
+  +0048 register mov dword ptr [0], ebx
+   ...
+  +005a never    mov dword ptr [0], eax
+   ...
+  +0062 never    lea eax, [slot] home 0x54
+  +0065 never    lea ebx, [slot] home 0x48
+  +0068 home     fstp dword ptr [slot] home 0x50
+   ...
+  +0071 register lea edx, [slot] home 0x54
+  +0074 home     fstp dword ptr [slot] home 0x4c
+   ...
+  +007c never    mov eax, 0
+  +0081 never    fld dword ptr [eax + 4]
+  +0084 never    fmul dword ptr [edx + 8]
+  +0087 never    fld dword ptr [eax + 8]
+  +008a never    fmul dword ptr [edx]
+  +008c never    fld dword ptr [eax]
+  +008e never    fmul dword ptr [edx + 4]
+  +0091 never    fld dword ptr [eax + 8]
+  +0094 never    fmul dword ptr [edx + 4]
+  +0097 never    fld dword ptr [eax]
+  +0099 never    fmul dword ptr [edx + 8]
+  +009c never    fld dword ptr [eax + 4]
+  +009f never    fmul dword ptr [edx]
+  +00a1 never    fxch st(2)
+  +00a3 never    fsubp st(5)
+  +00a5 never    fsubp st(3)
+  +00a7 never    fsubp st(1)
+  +00a9 never    fxch st(2)
+  +00ab never    fstp dword ptr [ebx]
+  +00ad never    fstp dword ptr [ebx + 4]
+  +00b0 never    fstp dword ptr [ebx + 8]
+  +00b3 home     lea eax, [slot] home 0x48
+  +00b6 never    mov ebx, 0
+  +00bb never    lea edx, [slot] home 0x48
+   ...
+  +00c3 never    lea eax, [slot] home 0x54
+   and 61 more
+  the best version is another program, original:ours  call 0x438f9c 2:0, normalize_vector_ 0:2; global _test_up 0:12, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0, 0x573994 1:0; text b'\x00' 2:0, b'\x00\x00\x00\x00' 4:0, b'\x00\x00\x80\xbf' 2:0; store 0x573994 1:0; number 4793288 0:1

@@ -1,0 +1,17 @@
+--- start.c
++++ relay.c
+@@ -140,12 +140,12 @@
+             if (!lut[3] && !lut[4] && !lut[5])
+                 break;
+             a = colour_ramp[n][3];
+-            for (j = 0; j < a; j++) {
++            for (j = 0; j < a; j++) { int zz85; 
+                 int blend = lut[0] * (a - j) + lut[3] * j;
+                 lut[6] = blend / a;
+                 blend = lut[4] * j + lut[1] * (a - j);
+                 lut[7] = blend / a;
+-                blend = lut[5] * j + lut[2] * (a - j);
++                zz85 = a - j; blend = lut[5] * j + lut[2] * (zz85);
+                 lut[8] = blend / a;
+                 STORE_STREAM_CHANNEL(0);
+                 STORE_STREAM_CHANNEL(1);

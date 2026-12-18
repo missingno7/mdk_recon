@@ -1,0 +1,8 @@
+23230 versions in 187 s, 7147 distinct results, 4510 not compiled or refused. Best score 18.5006. 0 confirmed, 0 rejected. Ended: time
+progress 1:18.5
+STREAM_init: allocation: of 768 instructions 0 never appeared, 4 only with another register, 0 only at another stack home. The best version has 764 right, 400 versions compared
+  +07cb register mov ecx, dword ptr [slot] home 0x24
+   ...
+  +07d3 register shl ecx, 8
+  +07d6 register mov eax, dword ptr [0]
+  +07db register add ecx, 0x8000

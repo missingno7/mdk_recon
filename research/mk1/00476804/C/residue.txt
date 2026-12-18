@@ -1,0 +1,11 @@
+   0 score     18 bytes     6 dist     3 size 672/672 same 96%  build/mk/00476804/C/best.c
+-- 0047698d original 1 compiled 1
+  fstp dword ptr [ebp - 0x38]                   | fstp dword ptr [ebp - 0x30]
+-- 0047699d original 1 compiled 1
+  fadd dword ptr [ebp - 0x38]                   | fadd dword ptr [ebp - 0x30]
+-- 004769a3 original 1 compiled 1
+  fstp dword ptr [ebp - 0x34]                   | fstp dword ptr [ebp - 0x38]
+-- 004769b4 original 3 compiled 3
+  fstp dword ptr [ebp - 0x30]                   | fstp dword ptr [ebp - 0x34]
+  fld dword ptr [ebp - 0x34]                    | fld dword ptr [ebp - 0x38]
+  fadd dword ptr [ebp - 0x30]                   | fadd dword ptr [ebp - 0x34]

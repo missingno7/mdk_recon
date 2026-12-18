@@ -1,0 +1,59 @@
+set_test_camera is another program, original:ours  global _test_up 0:11, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\x00' 2:0, b'\x00\x00\x00\x00' 4:0, b'\x00\x00\x80\xbf' 2:0
+163624 versions in 182 s, 32495 distinct results, 62 not compiled or refused. Best score 2.5006. 0 confirmed, 0 rejected. Ended: time
+progress 60:2.502 600:2.501 840:2.501
+best score of each start 2.501 2.501 2.501 2.501 2.501 2.501 2.501 2.501
+inline_xscale: 2.501 float xscale; | 434.5 (empty)
+inline_yscale: 2.501 float yscale; | 564.5 (empty)
+inline_vertical_offset: 2.501 double vertical_offset; | 6.501 (empty)
+value_0: 2.501 (empty) | 192.5 int value0; | 207.5 short value0;
+value_1: 2.501 (empty) | 438.5 int value1; | 455.5 short value1;
+value_2: 2.501 (empty) | 550.5 int value2; | 563.5 short value2;
+value_3: 2.501 (empty) | 602.5 int value3; | 637.5 short value3;
+value_4: 2.501 (empty) | 766.5 int value4; | 783.5 short value4;
+value_5: 2.501 (empty) | 870.5 int value5; | 874.5 short value5;
+value_6: 2.501 (empty) | 686.5 int value6; | 724.5 short value6;
+value_7: 2.501 (empty) | 585.5 short value7; | 632.5 int value7;
+value_8: 2.501 (empty) | 518.5 short value8; | 540.5 int value8;
+value_9: 2.501 (empty) | 808.5 int value9; | 956.5 short value9;
+value_10: 2.501 (empty) | 388.5 int value10; | 390.5 short value10;
+value_11: 2.501 (empty) | 408.5 int value11; | 408.5 short value11;
+value_12: 2.501 (empty) | 332.5 int value12; | 336.5 short value12;
+value_13: 2.501 (empty) | 380.5 int value13; | 432.5 short value13;
+both1: 2.501 VIEW.width = VIEW.defwidth = 2.4f; | 2.501 VIEW.width = 2.4f; VIEW.defwidth = 2.4f; | 2.501 VIEW.defwidth = 2.4f; VIEW.width = 2.4f;
+both2: 2.501 VIEW.topleft[0] = VIEW.topleft[1] = 0; | 2.501 VIEW.topleft[0] = 0; VIEW.topleft[1] = 0; | 2.501 VIEW.topleft[1] = 0; VIEW.topleft[0] = 0;
+move3: 2.501 (empty) | 290.5 ..
+order4: 2.501 .. * 360.0f * (1.0f / 600.0f) | 2.501 (1.0f / 600.0f) * (.. * 360.0f)
+order8: 2.501 .. + .. + .. | 64.53 .. + .. + .. | 118.5 .. + .. + .. | 286.5 .. + .. + .. | 348.5 .. + .. + ..
+order5: 2.501 .. * eye->x | 26.5 eye->x * ..
+order6: 2.501 .. * eye->y | 26.5 eye->y * ..
+order7: 2.501 .. * eye->z | 26.5 eye->z * ..
+order12: 2.501 .. + .. + .. | 26.5 .. + .. + .. | 64.52 .. + .. + .. | 88.52 .. + .. + .. | 492.5 .. + .. + ..
+order9: 2.501 .. * eye->x | 26.5 eye->x * ..
+order10: 2.501 .. * eye->y | 26.5 eye->y * ..
+order11: 2.501 .. * eye->z | 26.5 eye->z * ..
+order16: 2.501 .. + .. + .. | 66.52 .. + .. + .. | 118.5 .. + .. + .. | 242.5 .. + .. + .. | 242.5 .. + .. + ..
+order13: 2.501 .. * eye->x | 26.5 eye->x * ..
+order14: 2.501 .. * eye->y | 26.5 eye->y * ..
+order15: 2.501 .. * eye->z | 2.501 eye->z * ..
+order17: 2.501 .. * .. | 66.5 .. * ..
+order18: 2.501 .. * .. | 66.5 .. * ..
+order19: 2.501 .. * .. | 26.5 .. * ..
+order24: 2.501 -(..) * .. | 2.501 .. * -(..)
+order23: 2.501 .. + .. + .. | 2.501 .. + .. + .. | 118.5 .. + .. + .. | 196.5 .. + .. + .. | 196.5 .. + .. + ..
+order20: 2.501 .. * eye->x | 2.501 eye->x * ..
+order21: 2.501 .. * eye->y | 2.501 eye->y * ..
+order22: 2.501 .. * eye->z | 2.501 eye->z * ..
+order25: 2.501 .. * .. | 2.501 .. * ..
+order26: 2.501 test_up.y * .. | 4.501 .. * test_up.y
+order27: 2.501 test_up.z * .. | 2.501 .. * test_up.z
+order32: 2.501 -(..) * .. | 2.501 .. * -(..)
+order31: 2.501 .. + .. + .. | 2.501 .. + .. + .. | 26.5 .. + .. + .. | 26.5 .. + .. + .. | 258.5 .. + .. + ..
+order28: 2.501 .. * eye->x | 2.501 eye->x * ..
+order29: 2.501 test_up.y * eye->y | 2.501 eye->y * test_up.y
+order30: 2.501 test_up.z * eye->z | 2.501 eye->z * test_up.z
+order36: 2.501 .. + .. + .. | 2.501 .. + .. + .. | 118.5 .. + .. + .. | 230.5 .. + .. + .. | 252.5 .. + .. + ..
+order33: 2.501 forward.x * eye->x | 2.501 eye->x * forward.x
+order34: 2.501 forward.y * eye->y | 2.501 eye->y * forward.y
+order35: 2.501 forward.z * eye->z | 2.501 eye->z * forward.z
+set_test_camera: coupled: of 197 instructions 0 never appeared, 0 only with another register, 0 only at another stack home. The best version has 191 right, 400 versions compared
+  the best version is another program, original:ours  global _test_up 0:11, 0x4923c4 1:0, 0x4923c8 1:0, 0x4923cc 1:0; text b'\x00' 2:0, b'\x00\x00\x00\x00' 4:0, b'\x00\x00\x80\xbf' 2:0
