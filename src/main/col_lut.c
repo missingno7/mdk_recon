@@ -22,7 +22,7 @@ typedef struct {
 #pragma pack()
 
 static ColourNode *nodes = NULL;
-ColourTree colour_tree = { { 127, 127, 127, 0, -1 } };
+ColourTree bones_palette_tree = { { 127, 127, 127, 0, -1 } };
 enum { RED = 1, GREEN = 2, BLUE = 4 };
 /* Search the three faces, three edges, then the opposite corner. */
 #pragma pack(1)

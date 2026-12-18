@@ -17,12 +17,12 @@
 
     memblock_reset_level();
     if (stereo_enabled)
-        stream_set_detail(3);
+        set_stereo_distance(3);
     FlushMessageQueue();
     clearVideo();
-    clear_stream_view();
+    clear_frame_color();
     end_frame();
-    clear_stream_view();
+    clear_frame_color();
     memset(&stream, 0, sizeof(stream));
     memset(enemies, 0, sizeof(enemies));
     memset(aliens, 0, sizeof(aliens));
@@ -35,7 +35,7 @@
         stream.laststream = 0;
     stream.fadepalettein = 0.0f;
 
-    texture_mode(0);
+    setup_material_textures(0);
     load_mats_level_mem("STREAM\\STREAM.MTI", (Allocate)memblock_level);
     binfile_init_level("STREAM\\STREAM.BNI");
     binfile_get_raw("PAL", &data);
@@ -81,7 +81,7 @@
     binfile_get_raw("FL_WAVE", (byte **)&stream.wave_anim);
 
     set_palette(stream.lut, 3);
-    texture_mode(3);
+    setup_material_textures(3);
     STREAM_CreateBackground();
     stream_light.xsize = 64;
     stream_light.ysize = 64;
@@ -118,13 +118,13 @@
         STREAM_AddLayer();
     zap_framerate(&g_timing);
 
-    stream_blend_luts = memblock_level(6 * 64 * 256);
+    light_luts = memblock_level(6 * 64 * 256);
     for (i = 0; i < 256; i++) {
         palette[i][0] = stream.lut[i * 3 + 2];
         palette[i][1] = stream.lut[i * 3 + 1];
         palette[i][2] = stream.lut[i * 3];
     }
-    COL_GeneratePaletteTree(&colour_tree, palette[0]);
+    COL_GeneratePaletteTree(&bones_palette_tree, palette[0]);
     lut[0] = colour_ramp[0][0];
     lut[1] = colour_ramp[0][1];
     lut[2] = colour_ramp[0][2];

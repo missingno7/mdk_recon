@@ -1480,7 +1480,7 @@ byte *cmdtab_get_arena_control(char *name)
 }
 
 static char *toothSound = "DROP";
-static char *nukeSound = "NUKE";
+char *levelSound = "NUKE";
 extern AlienAnim *healthIdle, *healthRun, *wmibAnim, *nukeAnim, *holoAnim, *thumperAnim;
 extern ssam *healthSound;
 extern int g_frame_ticks, air_strike;
@@ -1792,8 +1792,8 @@ void trun_thrownpickup(alien_data *a)
             a->flags &= ~6;
             if (damp_loc.white_flash < 255)
                 damp_loc.white_flash = 255;
-            sample = SOUND_Lookup(nukeSound);
-            a->ambname = nukeSound;
+            sample = SOUND_Lookup(levelSound);
+            a->ambname = levelSound;
             a->ambient = SOUND_Start3DDup(&a->ambient, sample, 1, &a->pos, &a->pos, NULL, 32767, 1, 50);
             break;
         }

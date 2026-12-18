@@ -3,7 +3,7 @@
 #include "ddraw_types.h"
 
 int texture_memory_limit = 65536;
-int texture_limit = 256;
+int max_texture_size = 256;
 int texture_creation = 1;
 int explosion_count = 0;
 
@@ -31,7 +31,7 @@ matdef *explosion_materials[26];
 
 extern void *d3d_device;
 extern RenderDDraw *direct_draw2;
-extern const RenderGuid iid_d3d_texture;
+extern const RenderGuid IID_IDirect3DTexture;
 extern char diagnostic_buffer[];
 
 /* Unused DWORD, also in the D3D demo; nothing reads it. Its purpose is unknown. The
@@ -63,10 +63,10 @@ void constrain_texture_size(int width, int height, int *out_width, int *out_heig
 {
     *out_width = width;
     *out_height = height;
-    if (*out_width > texture_limit)
-        *out_width = texture_limit;
-    if (*out_height > texture_limit)
-        *out_height = texture_limit;
+    if (*out_width > max_texture_size)
+        *out_width = max_texture_size;
+    if (*out_height > max_texture_size)
+        *out_height = max_texture_size;
 
     if (((byte *)&texture_formats)[2] & 3) {
         width = 1 << texture_log2(*out_width);
@@ -170,7 +170,7 @@ int texture_surface_changes_memory(SurfaceDesc *desc)
         debug_error(d3d_error_string(result));
         return 0;
     }
-    surface->methods->QueryInterface(surface, &iid_d3d_texture, (void **)&texture);
+    surface->methods->QueryInterface(surface, &IID_IDirect3DTexture, (void **)&texture);
     query_free_texture_memory(NULL, &after);
     texture->methods->Release(texture);
     surface->methods->Release(surface);
@@ -184,11 +184,11 @@ int texture_surface_changes_memory(SurfaceDesc *desc)
 void setup_texture_limits(void)
 {
     if (texture_formats & 1) {
-        texture_limit = 256;
+        max_texture_size = 256;
         texture_memory_limit = 65536;
         renderer_options |= 0x80000000UL;
     } else {
-        texture_limit = 128;
+        max_texture_size = 128;
         texture_memory_limit = 65536;
         renderer_options |= 0x40000000UL;
     }
@@ -444,7 +444,7 @@ int load_texture_surface(TextureSlot *slot)
         upload_argb1555(locked.pixels, locked.pitch, slot, 0);
     }
     staging->methods->Unlock(staging, locked.pixels);
-    result = staging->methods->QueryInterface(staging, &iid_d3d_texture,
+    result = staging->methods->QueryInterface(staging, &IID_IDirect3DTexture,
         (void **)&staging_texture);
     if (result)
         goto failed;
@@ -481,7 +481,7 @@ int load_texture_surface(TextureSlot *slot)
             slot->surface->methods->SetColorKey(slot->surface, 8, color_key);
         }
         texture = (void **)&slot->interface;
-        result = slot->surface->methods->QueryInterface(slot->surface, &iid_d3d_texture, texture);
+        result = slot->surface->methods->QueryInterface(slot->surface, &IID_IDirect3DTexture, texture);
         if (result)
             goto retry;
         result = slot->interface->methods->Load(slot->interface, staging_texture);

@@ -33,7 +33,7 @@ enum {
 #define WS_EX_APPWINDOW 0x40000UL
 
 int window_active = 0;
-int debug_window = 0;
+int force_software = 0;
 int di_keyboard_acquired = 0;
 int di_mouse_acquired = 0;
 int cursor_buttons;
@@ -164,7 +164,7 @@ int init_instance(HINSTANCE instance, int show)
     HWND window;
 
     game_instance = instance;
-    if (debug_window) {
+    if (force_software) {
         window = CreateWindowExA(WS_EX_APPWINDOW, window_class, window_title,
                                  WS_POPUP_VISIBLE | WS_SYSMENU,
                                  0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, 0, 0, instance, 0);
@@ -200,7 +200,7 @@ int init_application(HINSTANCE instance)
 
 int __stdcall init_window(HINSTANCE instance, HINSTANCE previous, char *command, int show)
 {
-    debug_window = strnicmp(command, "debug", 5) == 0;
+    force_software = strnicmp(command, "debug", 5) == 0;
     if (!init_application(instance)) {
         debug_error("init_application failed");
         return 0;

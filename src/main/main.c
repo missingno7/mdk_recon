@@ -349,7 +349,7 @@ static void parse_command_line(char *cmd)
     }
 }
 
-extern int hardware_missing;
+extern int is_software_device;
 
 void MemInit(int);
 void MemTerm(void);
@@ -362,12 +362,12 @@ byte *memblock_game(int size);
 void SOUND_Init(int do_enable);
 void SOUND_UnInit(void);
 void input_init(void);
-void gfx_init(void);
+void alloc_screen(void);
 void gfx_finit(void);
 void COL_Init(void);
 void free_colour_tree(void);
 void options_init_fx(void);
-void load_archive(void);
+void options_init_binfile(void);
 void timer_init(void);
 void timer_start(void);
 void gf_font_init(void);
@@ -431,12 +431,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     state.sound_only = 0;
     SOUND_Init(state.enable_sound);
     input_init();
-    gfx_init();
+    alloc_screen();
     COL_Init();
     init_palette();
     srand(time(NULL));
     options_init_fx();
-    load_archive();
+    options_init_binfile();
     timer_init();
     gf_font_init();
 
@@ -451,7 +451,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
             goto done;
         }
     }
-    if (hardware_missing)
+    if (is_software_device)
         report_error("No hardware acceleration found");
     else {
         options_init(1);

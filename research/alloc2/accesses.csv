@@ -1,0 +1,506 @@
+function,offset,va,mode,width,via,original_ebp,candidate_ebp,original_base,key,role,instruction
+calc_camera_,8f,0041755f,W,4,EBP,-20,-20,-20,15@0/4,distance,fst dword ptr [ebp - 0x20]
+calc_camera_,a0,00417570,W,4,EBP,-20,-20,-20,15@0/4,distance,"mov dword ptr [ebp - 0x20], 0x3f000000"
+calc_camera_,a7,00417577,R,4,EBP,-20,-20,-20,15@0/4,distance,fld dword ptr [ebp - 0x20]
+calc_camera_,b5,00417585,W,4,EBP,-20,-20,-20,15@0/4,distance,"mov dword ptr [ebp - 0x20], 0xbf000000"
+calc_camera_,c8,00417598,R,4,EBP,-20,-20,-20,15@0/4,distance,fld dword ptr [ebp - 0x20]
+calc_camera_,ec,004175bc,R,4,EBP,-20,-20,-20,15@0/4,distance,fcomp dword ptr [ebp - 0x20]
+calc_camera_,110,004175e0,R,4,EBP,-20,-20,-20,15@0/4,distance,fcomp dword ptr [ebp - 0x20]
+calc_camera_,118,004175e8,R,4,EBP,-20,-20,-20,15@0/4,distance,"mov eax, dword ptr [ebp - 0x20]"
+calc_camera_,125,004175f5,W,4,EBP,-24,-24,-24,2@0/4,lookval,"mov dword ptr [ebp - 0x24], eax"
+calc_camera_,152,00417622,W,4,EBP,-30,-40,-30,44@0/4,upper,fstp dword ptr [ebp - 0x30]
+calc_camera_,155,00417625,R,4,EBP,-24,-24,-24,2@0/4,lookval,fld dword ptr [ebp - 0x24]
+calc_camera_,15e,0041762e,W,4,EBP,-44,-44,-44,46@0/4,lookval + VIEW.vpn_zang,fst dword ptr [ebp - 0x44]
+calc_camera_,161,00417631,R,4,EBP,-30,-40,-30,44@0/4,upper,fcomp dword ptr [ebp - 0x30]
+calc_camera_,16d,0041763d,R,4,EBP,-30,-40,-30,44@0/4,upper,fld dword ptr [ebp - 0x30]
+calc_camera_,176,00417646,W,4,EBP,-24,-24,-24,2@0/4,lookval,fstp dword ptr [ebp - 0x24]
+calc_camera_,179,00417649,A,,EBP,-7c,-7c,-7c,21@0/4,costa,"lea eax, [ebp - 0x7c]"
+calc_camera_,183,00417653,A,,EBP,-1c,-5c,-1c,5@0/4,sinta,"lea eax, [ebp - 0x1c]"
+calc_camera_,199,00417669,W,4,sincosd output,-1c,-5c,-1c,5@0/4,sinta,call 0x28db8
+calc_camera_,199,00417669,W,4,sincosd output,-7c,-7c,-7c,21@0/4,costa,call 0x28db8
+calc_camera_,1a4,00417674,R,4,EBP,-24,-24,-24,2@0/4,lookval,fadd dword ptr [ebp - 0x24]
+calc_camera_,1bb,0041768b,W,4,EBP,-18,-1c,-18,17@0/4,zang,fstp dword ptr [ebp - 0x18]
+calc_camera_,1f1,004176c1,A,,EBP,-80,-80,-80,4@0/4,cosza,"lea eax, [ebp - 0x80]"
+calc_camera_,1f4,004176c4,R,4,EBP,-18,-1c,-18,17@0/4,zang,fld dword ptr [ebp - 0x18]
+calc_camera_,1f8,004176c8,A,,EBP,-74,-74,-74,12@0/4,sinza,"lea eax, [ebp - 0x74]"
+calc_camera_,202,004176d2,W,4,EBP,-18,-1c,-18,17@0/4,zang,fstp dword ptr [ebp - 0x18]
+calc_camera_,205,004176d5,R,4,EBP,-18,-1c,-18,17@0/4,zang,push dword ptr [ebp - 0x18]
+calc_camera_,208,004176d8,W,4,sincosd output,-74,-74,-74,12@0/4,sinza,call 0x28db8
+calc_camera_,208,004176d8,W,4,sincosd output,-80,-80,-80,4@0/4,cosza,call 0x28db8
+calc_camera_,20d,004176dd,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fld dword ptr [ebp - 0x1c]
+calc_camera_,210,004176e0,R,4,EBP,-18,-1c,-18,17@0/4,zang,"mov eax, dword ptr [ebp - 0x18]"
+calc_camera_,215,004176e5,R,4,EBP,-80,-80,-80,4@0/4,cosza,fmul dword ptr [ebp - 0x80]
+calc_camera_,21d,004176ed,R,4,EBP,-74,-74,-74,12@0/4,sinza,"mov eax, dword ptr [ebp - 0x74]"
+calc_camera_,226,004176f6,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fld dword ptr [ebp - 0x7c]
+calc_camera_,230,00417700,R,4,EBP,-80,-80,-80,4@0/4,cosza,"mov eax, dword ptr [ebp - 0x80]"
+calc_camera_,233,00417703,R,4,EBP,-80,-80,-80,4@0/4,cosza,fmul dword ptr [ebp - 0x80]
+calc_camera_,241,00417711,R,4,EBP,-74,-74,-74,12@0/4,sinza,"mov eax, dword ptr [ebp - 0x74]"
+calc_camera_,24b,0041771b,R,4,EBP,-18,-1c,-18,17@0/4,zang,fcomp dword ptr [ebp - 0x18]
+calc_camera_,257,00417727,A,,EBP,-70,-70,-70,20@0/4,cosla,"lea eax, [ebp - 0x70]"
+calc_camera_,25b,0041772b,A,,EBP,-84,-84,-84,3@0/4,sinla,"lea eax, [ebp - 0x84]"
+calc_camera_,262,00417732,R,4,EBP,-18,-1c,-18,17@0/4,zang,push dword ptr [ebp - 0x18]
+calc_camera_,265,00417735,W,4,sincosd output,-84,-84,-84,3@0/4,sinla,call 0x28db8
+calc_camera_,265,00417735,W,4,sincosd output,-70,-70,-70,20@0/4,cosla,call 0x28db8
+calc_camera_,278,00417748,R,4,EBP,-70,-70,-70,20@0/4,cosla,fsub dword ptr [ebp - 0x70]
+calc_camera_,287,00417757,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fld dword ptr [ebp - 0x1c]
+calc_camera_,28c,0041775c,R,4,EBP,-70,-70,-70,20@0/4,cosla,fmul dword ptr [ebp - 0x70]
+calc_camera_,297,00417767,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fmul dword ptr [ebp - 0x1c]
+calc_camera_,2a2,00417772,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fld dword ptr [ebp - 0x7c]
+calc_camera_,2a7,00417777,R,4,EBP,-70,-70,-70,20@0/4,cosla,fmul dword ptr [ebp - 0x70]
+calc_camera_,2b2,00417782,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fmul dword ptr [ebp - 0x7c]
+calc_camera_,2c7,00417797,R,4,EBP,-84,-84,-84,3@0/4,sinla,fmul dword ptr [ebp - 0x84]
+calc_camera_,30d,004177dd,A,,EBP,-68,-68,-68,11@0/4,cosra,"lea eax, [ebp - 0x68]"
+calc_camera_,311,004177e1,A,,EBP,-64,-64,-64,16@0/4,sinra,"lea eax, [ebp - 0x64]"
+calc_camera_,327,004177f7,W,4,sincosd output,-64,-64,-64,16@0/4,sinra,call 0x28db8
+calc_camera_,327,004177f7,W,4,sincosd output,-68,-68,-68,11@0/4,cosra,call 0x28db8
+calc_camera_,32c,004177fc,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fld dword ptr [ebp - 0x1c]
+calc_camera_,32f,004177ff,R,4,EBP,-68,-68,-68,11@0/4,cosra,fmul dword ptr [ebp - 0x68]
+calc_camera_,332,00417802,R,4,EBP,-74,-74,-74,12@0/4,sinza,fmul dword ptr [ebp - 0x74]
+calc_camera_,335,00417805,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fld dword ptr [ebp - 0x7c]
+calc_camera_,338,00417808,R,4,EBP,-64,-64,-64,16@0/4,sinra,fmul dword ptr [ebp - 0x64]
+calc_camera_,343,00417813,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fld dword ptr [ebp - 0x7c]
+calc_camera_,346,00417816,R,4,EBP,-68,-68,-68,11@0/4,cosra,fmul dword ptr [ebp - 0x68]
+calc_camera_,349,00417819,R,4,EBP,-74,-74,-74,12@0/4,sinza,fmul dword ptr [ebp - 0x74]
+calc_camera_,34c,0041781c,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fld dword ptr [ebp - 0x1c]
+calc_camera_,351,00417821,R,4,EBP,-64,-64,-64,16@0/4,sinra,fmul dword ptr [ebp - 0x64]
+calc_camera_,35c,0041782c,R,4,EBP,-68,-68,-68,11@0/4,cosra,fld dword ptr [ebp - 0x68]
+calc_camera_,35f,0041782f,R,4,EBP,-80,-80,-80,4@0/4,cosza,fmul dword ptr [ebp - 0x80]
+calc_camera_,37a,0041784a,W,4,EBP,-3c,-3c,-3c,18@0/4,halfWidth,fstp dword ptr [ebp - 0x3c]
+calc_camera_,385,00417855,R,4,EBP,-3c,-3c,-3c,18@0/4,halfWidth,fld dword ptr [ebp - 0x3c]
+calc_camera_,3ce,0041789e,W,4,EBP,-a0,-a0,-a0,19@0/12,u,fstp dword ptr [ebp - 0xa0]
+calc_camera_,3ee,004178be,W,4,EBP,-9c,-9c,-a0,19@0/12,u,fstp dword ptr [ebp - 0x9c]
+calc_camera_,411,004178e1,A,,EBP,-ac,-ac,-ac,8@0/12,n,"lea edi, [ebp - 0xac]"
+calc_camera_,424,004178f4,W,4,movsd destination,-ac,-ac,-ac,8@0/12,n,"movsd dword ptr es:[edi], dword ptr [esi]"
+calc_camera_,425,004178f5,W,4,movsd destination,-a8,-a8,-ac,8@0/12,n,"movsd dword ptr es:[edi], dword ptr [esi]"
+calc_camera_,426,004178f6,W,4,movsd destination,-a4,-a4,-ac,8@0/12,n,"movsd dword ptr es:[edi], dword ptr [esi]"
+calc_camera_,427,004178f7,W,4,EBP,-98,-98,-a0,19@0/12,u,fstp dword ptr [ebp - 0x98]
+calc_camera_,42d,004178fd,R,4,EBP,-a8,-a8,-ac,8@0/12,n,fld dword ptr [ebp - 0xa8]
+calc_camera_,433,00417903,R,4,EBP,-98,-98,-a0,19@0/12,u,fmul dword ptr [ebp - 0x98]
+calc_camera_,439,00417909,R,4,EBP,-a4,-a4,-ac,8@0/12,n,fld dword ptr [ebp - 0xa4]
+calc_camera_,43f,0041790f,R,4,EBP,-9c,-9c,-a0,19@0/12,u,fmul dword ptr [ebp - 0x9c]
+calc_camera_,447,00417917,W,4,EBP,-c4,-c4,-c4,9@0/12,v,fstp dword ptr [ebp - 0xc4]
+calc_camera_,44d,0041791d,R,4,EBP,-a4,-a4,-ac,8@0/12,n,fld dword ptr [ebp - 0xa4]
+calc_camera_,453,00417923,R,4,EBP,-a0,-a0,-a0,19@0/12,u,fmul dword ptr [ebp - 0xa0]
+calc_camera_,459,00417929,R,4,EBP,-ac,-ac,-ac,8@0/12,n,fld dword ptr [ebp - 0xac]
+calc_camera_,45f,0041792f,R,4,EBP,-98,-98,-a0,19@0/12,u,fmul dword ptr [ebp - 0x98]
+calc_camera_,467,00417937,W,4,EBP,-c0,-c0,-c4,9@0/12,v,fstp dword ptr [ebp - 0xc0]
+calc_camera_,46d,0041793d,R,4,EBP,-ac,-ac,-ac,8@0/12,n,fld dword ptr [ebp - 0xac]
+calc_camera_,473,00417943,R,4,EBP,-9c,-9c,-a0,19@0/12,u,fmul dword ptr [ebp - 0x9c]
+calc_camera_,479,00417949,R,4,EBP,-a8,-a8,-ac,8@0/12,n,fld dword ptr [ebp - 0xa8]
+calc_camera_,47f,0041794f,R,4,EBP,-a0,-a0,-a0,19@0/12,u,fmul dword ptr [ebp - 0xa0]
+calc_camera_,48b,0041795b,R,1,EBP,-bd,-bd,-c4,9@0/12,v,"mov dl, byte ptr [ebp - 0xbd]"
+calc_camera_,491,00417961,R,1,EBP,-c1,-c1,-c4,9@0/12,v,"mov ah, byte ptr [ebp - 0xc1]"
+calc_camera_,49c,0041796c,W,1,EBP,-bd,-bd,-c4,9@0/12,v,"mov byte ptr [ebp - 0xbd], dl"
+calc_camera_,4a2,00417972,W,4,EBP,-bc,-bc,-c4,9@0/12,v,fstp dword ptr [ebp - 0xbc]
+calc_camera_,4a8,00417978,R,1,EBP,-b9,-b9,-c4,9@0/12,v,"mov dh, byte ptr [ebp - 0xb9]"
+calc_camera_,4b4,00417984,W,1,EBP,-c1,-c1,-c4,9@0/12,v,"mov byte ptr [ebp - 0xc1], ah"
+calc_camera_,4ba,0041798a,W,1,EBP,-b9,-b9,-c4,9@0/12,v,"mov byte ptr [ebp - 0xb9], dh"
+calc_camera_,4d0,004179a0,A,,EBP,-ac,-ac,-ac,8@0/12,n,"lea edx, [ebp - 0xac]"
+calc_camera_,4db,004179ab,R,12,camera_check_walls argument,-ac,-ac,-ac,8@0/12,n,call 0xa18
+calc_camera_,4e6,004179b6,R,4,EBP,-a0,-a0,-a0,19@0/12,u,fmul dword ptr [ebp - 0xa0]
+calc_camera_,4f8,004179c8,R,4,EBP,-9c,-9c,-a0,19@0/12,u,fmul dword ptr [ebp - 0x9c]
+calc_camera_,50a,004179da,R,4,EBP,-98,-98,-a0,19@0/12,u,fmul dword ptr [ebp - 0x98]
+calc_camera_,516,004179e6,R,4,EBP,-9c,-9c,-a0,19@0/12,u,fld dword ptr [ebp - 0x9c]
+calc_camera_,522,004179f2,R,4,EBP,-a0,-a0,-a0,19@0/12,u,fld dword ptr [ebp - 0xa0]
+calc_camera_,530,00417a00,R,4,EBP,-98,-98,-a0,19@0/12,u,fld dword ptr [ebp - 0x98]
+calc_camera_,554,00417a24,R,4,EBP,-c4,-c4,-c4,9@0/12,v,fmul dword ptr [ebp - 0xc4]
+calc_camera_,566,00417a36,R,4,EBP,-c0,-c0,-c4,9@0/12,v,fmul dword ptr [ebp - 0xc0]
+calc_camera_,578,00417a48,R,4,EBP,-bc,-bc,-c4,9@0/12,v,fmul dword ptr [ebp - 0xbc]
+calc_camera_,584,00417a54,R,4,EBP,-c0,-c0,-c4,9@0/12,v,fld dword ptr [ebp - 0xc0]
+calc_camera_,590,00417a60,R,4,EBP,-c4,-c4,-c4,9@0/12,v,fld dword ptr [ebp - 0xc4]
+calc_camera_,59e,00417a6e,R,4,EBP,-bc,-bc,-c4,9@0/12,v,fld dword ptr [ebp - 0xbc]
+calc_camera_,5c2,00417a92,R,4,EBP,-ac,-ac,-ac,8@0/12,n,fmul dword ptr [ebp - 0xac]
+calc_camera_,5d4,00417aa4,R,4,EBP,-a8,-a8,-ac,8@0/12,n,fmul dword ptr [ebp - 0xa8]
+calc_camera_,5e6,00417ab6,R,4,EBP,-a4,-a4,-ac,8@0/12,n,fmul dword ptr [ebp - 0xa4]
+calc_camera_,5f2,00417ac2,R,4,EBP,-a8,-a8,-ac,8@0/12,n,fld dword ptr [ebp - 0xa8]
+calc_camera_,5fe,00417ace,W,4,EBP,-54,-54,-54,159@0/4,n.y * vrp.y,fstp dword ptr [ebp - 0x54]
+calc_camera_,601,00417ad1,R,4,EBP,-ac,-ac,-ac,8@0/12,n,fld dword ptr [ebp - 0xac]
+calc_camera_,60d,00417add,R,4,EBP,-54,-54,-54,159@0/4,n.y * vrp.y,fadd dword ptr [ebp - 0x54]
+calc_camera_,610,00417ae0,W,4,EBP,-4c,-4c,-4c,160@0/4,n dot vrp xy sum,fstp dword ptr [ebp - 0x4c]
+calc_camera_,613,00417ae3,R,4,EBP,-a4,-a4,-ac,8@0/12,n,fld dword ptr [ebp - 0xa4]
+calc_camera_,61f,00417aef,W,4,EBP,-50,-50,-50,161@0/4,n.z * vrp.z,fstp dword ptr [ebp - 0x50]
+calc_camera_,622,00417af2,R,4,EBP,-4c,-4c,-4c,160@0/4,n dot vrp xy sum,fld dword ptr [ebp - 0x4c]
+calc_camera_,625,00417af5,R,4,EBP,-50,-50,-50,161@0/4,n.z * vrp.z,fadd dword ptr [ebp - 0x50]
+calc_camera_,62a,00417afa,W,4,EBP,-38,-38,-38,163@0/4,negative n dot vrp,fstp dword ptr [ebp - 0x38]
+calc_camera_,633,00417b03,R,4,EBP,-38,-38,-38,163@0/4,negative n dot vrp,fmul dword ptr [ebp - 0x38]
+calc_camera_,63c,00417b0c,R,4,EBP,-9c,-9c,-a0,19@0/12,u,fld dword ptr [ebp - 0x9c]
+calc_camera_,644,00417b14,R,4,EBP,-a0,-a0,-a0,19@0/12,u,fld dword ptr [ebp - 0xa0]
+calc_camera_,64e,00417b1e,R,4,EBP,-98,-98,-a0,19@0/12,u,fld dword ptr [ebp - 0x98]
+calc_camera_,65a,00417b2a,R,4,EBP,-c0,-c0,-c4,9@0/12,v,fld dword ptr [ebp - 0xc0]
+calc_camera_,662,00417b32,R,4,EBP,-c4,-c4,-c4,9@0/12,v,fld dword ptr [ebp - 0xc4]
+calc_camera_,66c,00417b3c,R,4,EBP,-bc,-bc,-c4,9@0/12,v,fld dword ptr [ebp - 0xbc]
+calc_camera_,678,00417b48,R,4,EBP,-a8,-a8,-ac,8@0/12,n,fld dword ptr [ebp - 0xa8]
+calc_camera_,680,00417b50,R,4,EBP,-ac,-ac,-ac,8@0/12,n,fld dword ptr [ebp - 0xac]
+calc_camera_,68a,00417b5a,R,4,EBP,-a4,-a4,-ac,8@0/12,n,fld dword ptr [ebp - 0xa4]
+calc_camera_,696,00417b66,W,4,EBP,-2c,-2c,-2c,7@0/4,nmag,fstp dword ptr [ebp - 0x2c]
+calc_camera_,699,00417b69,R,4,EBP,-a0,-a0,-a0,19@0/12,u,fld dword ptr [ebp - 0xa0]
+calc_camera_,6a7,00417b77,R,4,EBP,-9c,-9c,-a0,19@0/12,u,fld dword ptr [ebp - 0x9c]
+calc_camera_,6b5,00417b85,R,4,EBP,-98,-98,-a0,19@0/12,u,fld dword ptr [ebp - 0x98]
+calc_camera_,6cd,00417b9d,R,4,EBP,-c4,-c4,-c4,9@0/12,v,fld dword ptr [ebp - 0xc4]
+calc_camera_,6db,00417bab,R,4,EBP,-c0,-c0,-c4,9@0/12,v,fld dword ptr [ebp - 0xc0]
+calc_camera_,6e9,00417bb9,R,4,EBP,-bc,-bc,-c4,9@0/12,v,fld dword ptr [ebp - 0xbc]
+calc_camera_,6ff,00417bcf,R,4,EBP,-ac,-ac,-ac,8@0/12,n,fld dword ptr [ebp - 0xac]
+calc_camera_,705,00417bd5,R,4,EBP,-2c,-2c,-2c,7@0/4,nmag,fmul dword ptr [ebp - 0x2c]
+calc_camera_,70e,00417bde,R,4,EBP,-a8,-a8,-ac,8@0/12,n,fld dword ptr [ebp - 0xa8]
+calc_camera_,714,00417be4,R,4,EBP,-2c,-2c,-2c,7@0/4,nmag,fmul dword ptr [ebp - 0x2c]
+calc_camera_,71d,00417bed,R,4,EBP,-a4,-a4,-ac,8@0/12,n,fld dword ptr [ebp - 0xa4]
+calc_camera_,723,00417bf3,R,4,EBP,-2c,-2c,-2c,7@0/4,nmag,fmul dword ptr [ebp - 0x2c]
+calc_camera_,72c,00417bfc,R,4,EBP,-38,-38,-38,163@0/4,negative n dot vrp,fld dword ptr [ebp - 0x38]
+calc_camera_,72f,00417bff,R,4,EBP,-2c,-2c,-2c,7@0/4,nmag,fmul dword ptr [ebp - 0x2c]
+calc_camera_,7aa,00417c7a,A,,EBP,-b8,-b8,-b8,10@0/12,startpos,"lea edx, [ebp - 0xb8]"
+calc_camera_,7bd,00417c8d,W,4,EBP,-b8,-b8,-b8,10@0/12,startpos,"mov dword ptr [ebp - 0xb8], eax"
+calc_camera_,7ce,00417c9e,W,4,EBP,-b4,-b4,-b8,10@0/12,startpos,"mov dword ptr [ebp - 0xb4], eax"
+calc_camera_,7d9,00417ca9,W,4,EBP,-b0,-b0,-b8,10@0/12,startpos,fstp dword ptr [ebp - 0xb0]
+calc_camera_,7df,00417caf,R,12,check_connect argument,-b8,-b8,-b8,10@0/12,startpos,call 0x5080
+calc_camera_,846,00417d16,R,4,EBP,-20,-20,-20,15@0/4,distance,fcomp dword ptr [ebp - 0x20]
+calc_camera_,86a,00417d3a,R,4,EBP,-20,-20,-20,15@0/4,distance,fcomp dword ptr [ebp - 0x20]
+calc_camera_,887,00417d57,W,4,EBP,-34,-34,-34,47@0/4,lower,fstp dword ptr [ebp - 0x34]
+calc_camera_,88a,00417d5a,R,4,EBP,-44,-44,-44,46@0/4,lookval + VIEW.vpn_zang,fld dword ptr [ebp - 0x44]
+calc_camera_,88d,00417d5d,R,4,EBP,-34,-34,-34,47@0/4,lower,fcomp dword ptr [ebp - 0x34]
+calc_camera_,899,00417d69,R,4,EBP,-34,-34,-34,47@0/4,lower,fld dword ptr [ebp - 0x34]
+calc_camera_,8a7,00417d77,W,8,EBP,-94,-94,-94,60@0/8,fall_pitch comparison,fstp qword ptr [ebp - 0x94]
+calc_camera_,8af,00417d7f,R,8,EBP,-94,-94,-94,60@0/8,fall_pitch comparison,fcomp qword ptr [ebp - 0x94]
+calc_camera_,8c6,00417d96,R,8,EBP,-94,-94,-94,60@0/8,fall_pitch comparison,fsubr qword ptr [ebp - 0x94]
+calc_camera_,8f2,00417dc2,A,,EBP,-70,-70,-70,20@0/4,cosla,"lea eax, [ebp - 0x70]"
+calc_camera_,8f6,00417dc6,A,,EBP,-84,-84,-84,3@0/4,sinla,"lea eax, [ebp - 0x84]"
+calc_camera_,8fd,00417dcd,R,4,EBP,-18,-1c,-18,17@0/4,zang,push dword ptr [ebp - 0x18]
+calc_camera_,902,00417dd2,W,4,sincosd output,-84,-84,-84,3@0/4,sinla,call 0x28db8
+calc_camera_,902,00417dd2,W,4,sincosd output,-70,-70,-70,20@0/4,cosla,call 0x28db8
+calc_camera_,913,00417de3,W,4,EBP,-40,-30,-40,226@0/4,negative pivot zero (lookval split),"mov dword ptr [ebp - 0x40], edx"
+calc_camera_,916,00417de6,W,4,EBP,-48,-48,-48,13@0/4,hgt,fstp dword ptr [ebp - 0x48]
+calc_camera_,919,00417de9,R,4,EBP,-18,-1c,-18,17@0/4,zang,fld dword ptr [ebp - 0x18]
+calc_camera_,927,00417df7,R,4,EBP,-18,-1c,-18,17@0/4,zang,fld dword ptr [ebp - 0x18]
+calc_camera_,93c,00417e0c,W,4,EBP,-28,-28,-28,228@0/4,negative pivot distance (distance split),fstp dword ptr [ebp - 0x28]
+calc_camera_,93f,00417e0f,R,4,EBP,-28,-28,-28,228@0/4,negative pivot distance (distance split),fld dword ptr [ebp - 0x28]
+calc_camera_,942,00417e12,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fld dword ptr [ebp - 0x1c]
+calc_camera_,947,00417e17,R,4,EBP,-70,-70,-70,20@0/4,cosla,fmul dword ptr [ebp - 0x70]
+calc_camera_,950,00417e20,R,4,EBP,-40,-30,-40,226@0/4,negative pivot zero (lookval split),fld dword ptr [ebp - 0x40]
+calc_camera_,955,00417e25,R,4,EBP,-1c,-5c,-1c,5@0/4,sinta,fmul dword ptr [ebp - 0x1c]
+calc_camera_,962,00417e32,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fld dword ptr [ebp - 0x7c]
+calc_camera_,967,00417e37,R,4,EBP,-70,-70,-70,20@0/4,cosla,fmul dword ptr [ebp - 0x70]
+calc_camera_,972,00417e42,R,4,EBP,-7c,-7c,-7c,21@0/4,costa,fmul dword ptr [ebp - 0x7c]
+calc_camera_,983,00417e53,R,4,EBP,-48,-48,-48,13@0/4,hgt,fadd dword ptr [ebp - 0x48]
+calc_camera_,992,00417e62,W,4,EBP,-28,-28,-28,228@0/4,negative pivot distance (distance split),"mov dword ptr [ebp - 0x28], eax"
+calc_camera_,997,00417e67,R,4,EBP,-3c,-3c,-3c,18@0/4,halfWidth,fld dword ptr [ebp - 0x3c]
+DAMP_ControlSnowBoard_,1b,0046ac67,W,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"mov dword ptr [ebp - 0x2c], edx"
+DAMP_ControlSnowBoard_,1e,0046ac6a,W,4,EBP,-34,-38,-34,24@0/4,ucontrol,"mov dword ptr [ebp - 0x34], ebx"
+DAMP_ControlSnowBoard_,21,0046ac6d,W,4,EBP,-30,-30,-30,7@0/4,hitflags,"mov dword ptr [ebp - 0x30], edx"
+DAMP_ControlSnowBoard_,47,0046ac93,W,4,EBP,-54,-54,-54,2@0/4,sfx,"mov dword ptr [ebp - 0x54], eax"
+DAMP_ControlSnowBoard_,54,0046aca0,W,4,EBP,-70,-70,-70,19@0/4,sfx2,"mov dword ptr [ebp - 0x70], eax"
+DAMP_ControlSnowBoard_,72,0046acbe,W,4,EBP,-50,-50,-50,11@0/4,sfx3,"mov dword ptr [ebp - 0x50], eax"
+DAMP_ControlSnowBoard_,ad,0046acf9,W,4,EBP,-34,-38,-34,24@0/4,ucontrol,"mov dword ptr [ebp - 0x34], esi"
+DAMP_ControlSnowBoard_,b9,0046ad05,W,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"mov dword ptr [ebp - 0x2c], 1"
+DAMP_ControlSnowBoard_,c0,0046ad0c,A,,EBP,-7c,-7c,-7c,10@0/4,costa,"lea eax, [ebp - 0x7c]"
+DAMP_ControlSnowBoard_,c4,0046ad10,A,,EBP,-78,-78,-78,12@0/4,sinta,"lea eax, [ebp - 0x78]"
+DAMP_ControlSnowBoard_,ce,0046ad1a,W,4,sincosd output,-78,-78,-78,12@0/4,sinta,call 0xfffd563c
+DAMP_ControlSnowBoard_,ce,0046ad1a,W,4,sincosd output,-7c,-7c,-7c,10@0/4,costa,call 0xfffd563c
+DAMP_ControlSnowBoard_,d3,0046ad1f,R,4,EBP,-34,-38,-34,24@0/4,ucontrol,"cmp dword ptr [ebp - 0x34], 0"
+DAMP_ControlSnowBoard_,11a,0046ad66,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,12f,0046ad7b,W,8,EBP,-d8,-a0,-d8,94@0/8,pathangle for side,fstp qword ptr [ebp - 0xd8]
+DAMP_ControlSnowBoard_,135,0046ad81,R,4,EBP,-d4,-9c,-d8,94@0/8,pathangle for side,"mov eax, dword ptr [ebp - 0xd4]"
+DAMP_ControlSnowBoard_,13b,0046ad87,R,4,EBP,-d8,-a0,-d8,94@0/8,pathangle for side,"mov ecx, dword ptr [ebp - 0xd8]"
+DAMP_ControlSnowBoard_,14c,0046ad98,R,8,EBP,-d8,-a0,-d8,94@0/8,pathangle for side,fld qword ptr [ebp - 0xd8]
+DAMP_ControlSnowBoard_,16d,0046adb9,R,4,EBP,-34,-38,-34,24@0/4,ucontrol,"mov ebx, dword ptr [ebp - 0x34]"
+DAMP_ControlSnowBoard_,17e,0046adca,W,8,EBP,-c8,-c8,-c8,101@0/8,forward auto acceleration,fst qword ptr [ebp - 0xc8]
+DAMP_ControlSnowBoard_,19b,0046ade7,R,8,EBP,-c8,-c8,-c8,101@0/8,forward auto acceleration,fadd qword ptr [ebp - 0xc8]
+DAMP_ControlSnowBoard_,1c4,0046ae10,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,1e8,0046ae34,W,4,EBP,-130,-130,-138,13@0/12,dvel,"mov dword ptr [ebp - 0x130], edx"
+DAMP_ControlSnowBoard_,1ee,0046ae3a,W,4,EBP,-134,-134,-138,13@0/12,dvel,"mov dword ptr [ebp - 0x134], edx"
+DAMP_ControlSnowBoard_,1f4,0046ae40,W,4,EBP,-3c,-3c,-3c,20@0/4,oldx,"mov dword ptr [ebp - 0x3c], eax"
+DAMP_ControlSnowBoard_,1fc,0046ae48,W,4,EBP,-138,-138,-138,13@0/12,dvel,"mov dword ptr [ebp - 0x138], edx"
+DAMP_ControlSnowBoard_,202,0046ae4e,W,4,EBP,-38,-44,-38,22@0/4,oldy,"mov dword ptr [ebp - 0x38], eax"
+DAMP_ControlSnowBoard_,21a,0046ae66,R,4,EBP,-7c,-7c,-7c,10@0/4,costa,fmul dword ptr [ebp - 0x7c]
+DAMP_ControlSnowBoard_,21d,0046ae69,W,4,EBP,-74,-74,-74,129@0/4,forward X,fstp dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,220,0046ae6c,R,4,EBP,-74,-74,-74,129@0/4,forward X,"mov eax, dword ptr [ebp - 0x74]"
+DAMP_ControlSnowBoard_,223,0046ae6f,R,4,EBP,-78,-78,-78,12@0/4,sinta,fmul dword ptr [ebp - 0x78]
+DAMP_ControlSnowBoard_,226,0046ae72,W,4,EBP,-138,-138,-138,13@0/12,dvel,"mov dword ptr [ebp - 0x138], eax"
+DAMP_ControlSnowBoard_,22c,0046ae78,W,4,EBP,-58,-18,-58,131@0/4,forward Y,fstp dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,22f,0046ae7b,R,4,EBP,-58,-18,-58,131@0/4,forward Y,"mov eax, dword ptr [ebp - 0x58]"
+DAMP_ControlSnowBoard_,232,0046ae7e,W,4,EBP,-134,-134,-138,13@0/12,dvel,"mov dword ptr [ebp - 0x134], eax"
+DAMP_ControlSnowBoard_,238,0046ae84,A,,EBP,-80,-80,-80,126@0/4,wall,"lea eax, [ebp - 0x80]"
+DAMP_ControlSnowBoard_,244,0046ae90,R,4,EBP,-58,-18,-58,131@0/4,forward Y,push dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,247,0046ae93,R,4,EBP,-74,-74,-74,129@0/4,forward X,push dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,24a,0046ae96,W,4,push_damp output if set,-80,-80,-80,126@0/4,wall,call 0xffffb1e8
+DAMP_ControlSnowBoard_,25e,0046aeaa,A,,EBP,-80,-80,-80,126@0/4,wall,"lea eax, [ebp - 0x80]"
+DAMP_ControlSnowBoard_,279,0046aec5,R,4,EBP,-7c,-7c,-7c,10@0/4,costa,fmul dword ptr [ebp - 0x7c]
+DAMP_ControlSnowBoard_,28e,0046aeda,R,4,EBP,-78,-78,-78,12@0/4,sinta,fmul dword ptr [ebp - 0x78]
+DAMP_ControlSnowBoard_,297,0046aee3,W,4,push_damp output if set,-80,-80,-80,126@0/4,wall,call 0xffffb1e8
+DAMP_ControlSnowBoard_,2aa,0046aef6,R,4,EBP,-78,-78,-78,12@0/4,sinta,fmul dword ptr [ebp - 0x78]
+DAMP_ControlSnowBoard_,2ad,0046aef9,R,4,EBP,-138,-138,-138,13@0/12,dvel,fadd dword ptr [ebp - 0x138]
+DAMP_ControlSnowBoard_,2b3,0046aeff,W,4,EBP,-138,-138,-138,13@0/12,dvel,fstp dword ptr [ebp - 0x138]
+DAMP_ControlSnowBoard_,2b9,0046af05,R,4,EBP,-7c,-7c,-7c,10@0/4,costa,fmul dword ptr [ebp - 0x7c]
+DAMP_ControlSnowBoard_,2bc,0046af08,R,4,EBP,-134,-134,-138,13@0/12,dvel,fsubr dword ptr [ebp - 0x134]
+DAMP_ControlSnowBoard_,2c2,0046af0e,W,4,EBP,-134,-134,-138,13@0/12,dvel,fstp dword ptr [ebp - 0x134]
+DAMP_ControlSnowBoard_,2e2,0046af2e,A,,EBP,-154,-154,-154,151@0/16,pl,"lea edi, [ebp - 0x154]"
+DAMP_ControlSnowBoard_,2ee,0046af3a,W,4,movsd destination,-154,-154,-154,151@0/16,pl,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,2ef,0046af3b,W,4,movsd destination,-150,-150,-154,151@0/16,pl,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,2f0,0046af3c,W,4,movsd destination,-14c,-14c,-154,151@0/16,pl,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,2f1,0046af3d,W,4,movsd destination,-148,-148,-154,151@0/16,pl,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,2f4,0046af40,R,4,EBP,-14c,-14c,-154,151@0/16,pl,fcomp dword ptr [ebp - 0x14c]
+DAMP_ControlSnowBoard_,2ff,0046af4b,R,1,EBP,-151,-151,-154,151@0/16,pl,"mov ch, byte ptr [ebp - 0x151]"
+DAMP_ControlSnowBoard_,305,0046af51,R,1,EBP,-14d,-14d,-154,151@0/16,pl,"mov al, byte ptr [ebp - 0x14d]"
+DAMP_ControlSnowBoard_,30b,0046af57,R,1,EBP,-145,-145,-154,151@0/16,pl,"mov dl, byte ptr [ebp - 0x145]"
+DAMP_ControlSnowBoard_,319,0046af65,W,1,EBP,-14d,-14d,-154,151@0/16,pl,"mov byte ptr [ebp - 0x14d], al"
+DAMP_ControlSnowBoard_,31f,0046af6b,R,1,EBP,-149,-149,-154,151@0/16,pl,"mov ah, byte ptr [ebp - 0x149]"
+DAMP_ControlSnowBoard_,325,0046af71,W,1,EBP,-151,-151,-154,151@0/16,pl,"mov byte ptr [ebp - 0x151], ch"
+DAMP_ControlSnowBoard_,32e,0046af7a,W,1,EBP,-145,-145,-154,151@0/16,pl,"mov byte ptr [ebp - 0x145], dl"
+DAMP_ControlSnowBoard_,334,0046af80,W,1,EBP,-149,-149,-154,151@0/16,pl,"mov byte ptr [ebp - 0x149], ah"
+DAMP_ControlSnowBoard_,33a,0046af86,R,4,EBP,-14c,-14c,-154,151@0/16,pl,fld dword ptr [ebp - 0x14c]
+DAMP_ControlSnowBoard_,34b,0046af97,R,4,EBP,-134,-134,-138,13@0/12,dvel,fld dword ptr [ebp - 0x134]
+DAMP_ControlSnowBoard_,351,0046af9d,R,4,EBP,-150,-150,-154,151@0/16,pl,fmul dword ptr [ebp - 0x150]
+DAMP_ControlSnowBoard_,357,0046afa3,R,4,EBP,-138,-138,-138,13@0/12,dvel,fld dword ptr [ebp - 0x138]
+DAMP_ControlSnowBoard_,35d,0046afa9,R,4,EBP,-154,-154,-154,151@0/16,pl,fmul dword ptr [ebp - 0x154]
+DAMP_ControlSnowBoard_,365,0046afb1,W,4,EBP,-44,-4c,-44,150@0/4,dotty,fstp dword ptr [ebp - 0x44]
+DAMP_ControlSnowBoard_,36a,0046afb6,R,4,EBP,-44,-4c,-44,150@0/4,dotty,fcomp dword ptr [ebp - 0x44]
+DAMP_ControlSnowBoard_,37a,0046afc6,R,4,EBP,-44,-4c,-44,150@0/4,dotty,fdivr dword ptr [ebp - 0x44]
+DAMP_ControlSnowBoard_,37d,0046afc9,W,4,EBP,-44,-4c,-44,150@0/4,dotty,fstp dword ptr [ebp - 0x44]
+DAMP_ControlSnowBoard_,386,0046afd2,R,4,EBP,-44,-4c,-44,150@0/4,dotty,fcomp dword ptr [ebp - 0x44]
+DAMP_ControlSnowBoard_,38e,0046afda,R,4,EBP,-44,-4c,-44,150@0/4,dotty,"mov eax, dword ptr [ebp - 0x44]"
+DAMP_ControlSnowBoard_,3c5,0046b011,W,4,EBP,-fc,-fc,-fc,160@0/12,frnt,fstp dword ptr [ebp - 0xfc]
+DAMP_ControlSnowBoard_,3d6,0046b022,W,4,EBP,-f8,-f8,-fc,160@0/12,frnt,fstp dword ptr [ebp - 0xf8]
+DAMP_ControlSnowBoard_,3f1,0046b03d,W,4,EBP,-f4,-f4,-fc,160@0/12,frnt,fstp dword ptr [ebp - 0xf4]
+DAMP_ControlSnowBoard_,404,0046b050,W,4,EBP,-114,-114,-114,159@0/12,rear,fstp dword ptr [ebp - 0x114]
+DAMP_ControlSnowBoard_,417,0046b063,W,4,EBP,-110,-110,-114,159@0/12,rear,fstp dword ptr [ebp - 0x110]
+DAMP_ControlSnowBoard_,427,0046b073,A,,EBP,-12c,-12c,-12c,5@0/12,offs,"lea edi, [ebp - 0x12c]"
+DAMP_ControlSnowBoard_,42d,0046b079,A,,EBP,-fc,-fc,-fc,160@0/12,frnt,"lea esi, [ebp - 0xfc]"
+DAMP_ControlSnowBoard_,436,0046b082,A,,EBP,-108,-108,-108,158@0/12,inter,"lea eax, [ebp - 0x108]"
+DAMP_ControlSnowBoard_,43e,0046b08a,R,4,movsd source,-fc,-fc,-fc,160@0/12,frnt,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,43e,0046b08a,W,4,movsd destination,-12c,-12c,-12c,5@0/12,offs,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,43f,0046b08b,R,4,movsd source,-f8,-f8,-fc,160@0/12,frnt,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,43f,0046b08b,W,4,movsd destination,-128,-128,-12c,5@0/12,offs,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,440,0046b08c,R,4,movsd source,-f4,-f4,-fc,160@0/12,frnt,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,440,0046b08c,W,4,movsd destination,-124,-124,-12c,5@0/12,offs,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,444,0046b090,W,4,EBP,-10c,-10c,-114,159@0/12,rear,fstp dword ptr [ebp - 0x10c]
+DAMP_ControlSnowBoard_,44a,0046b096,R,4,EBP,-124,-124,-12c,5@0/12,offs,fld dword ptr [ebp - 0x124]
+DAMP_ControlSnowBoard_,45f,0046b0ab,W,4,EBP,-124,-124,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x124]
+DAMP_ControlSnowBoard_,46f,0046b0bb,A,,EBP,-12c,-12c,-12c,5@0/12,offs,"lea eax, [ebp - 0x12c]"
+DAMP_ControlSnowBoard_,475,0046b0c1,A,,EBP,-fc,-fc,-fc,160@0/12,frnt,"lea edx, [ebp - 0xfc]"
+DAMP_ControlSnowBoard_,47b,0046b0c7,R,12,intersection input,-12c,-12c,-12c,5@0/12,offs,call 0xfffb6abc
+DAMP_ControlSnowBoard_,47b,0046b0c7,R,12,intersection input,-fc,-fc,-fc,160@0/12,frnt,call 0xfffb6abc
+DAMP_ControlSnowBoard_,47b,0046b0c7,W,12,intersection output on success,-108,-108,-108,158@0/12,inter,call 0xfffb6abc
+DAMP_ControlSnowBoard_,488,0046b0d4,R,1,EBP,-30,-30,-30,7@0/4,hitflags,"mov bh, byte ptr [ebp - 0x30]"
+DAMP_ControlSnowBoard_,48b,0046b0d7,A,,EBP,-fc,-fc,-fc,160@0/12,frnt,"lea edi, [ebp - 0xfc]"
+DAMP_ControlSnowBoard_,491,0046b0dd,A,,EBP,-108,-108,-108,158@0/12,inter,"lea esi, [ebp - 0x108]"
+DAMP_ControlSnowBoard_,49a,0046b0e6,R,4,movsd source,-108,-108,-108,158@0/12,inter,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,49a,0046b0e6,W,4,movsd destination,-fc,-fc,-fc,160@0/12,frnt,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,49b,0046b0e7,R,4,movsd source,-104,-104,-108,158@0/12,inter,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,49b,0046b0e7,W,4,movsd destination,-f8,-f8,-fc,160@0/12,frnt,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,49c,0046b0e8,R,4,movsd source,-100,-100,-108,158@0/12,inter,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,49c,0046b0e8,W,4,movsd destination,-f4,-f4,-fc,160@0/12,frnt,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,49d,0046b0e9,W,1,EBP,-30,-30,-30,7@0/4,hitflags,"mov byte ptr [ebp - 0x30], bh"
+DAMP_ControlSnowBoard_,4a0,0046b0ec,A,,EBP,-12c,-12c,-12c,5@0/12,offs,"lea edi, [ebp - 0x12c]"
+DAMP_ControlSnowBoard_,4a6,0046b0f2,A,,EBP,-114,-114,-114,159@0/12,rear,"lea esi, [ebp - 0x114]"
+DAMP_ControlSnowBoard_,4ac,0046b0f8,A,,EBP,-108,-108,-108,158@0/12,inter,"lea eax, [ebp - 0x108]"
+DAMP_ControlSnowBoard_,4b2,0046b0fe,A,,EBP,-114,-114,-114,159@0/12,rear,"lea edx, [ebp - 0x114]"
+DAMP_ControlSnowBoard_,4b8,0046b104,R,4,movsd source,-114,-114,-114,159@0/12,rear,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,4b8,0046b104,W,4,movsd destination,-12c,-12c,-12c,5@0/12,offs,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,4b9,0046b105,R,4,movsd source,-110,-110,-114,159@0/12,rear,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,4b9,0046b105,W,4,movsd destination,-128,-128,-12c,5@0/12,offs,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,4ba,0046b106,R,4,movsd source,-10c,-10c,-114,159@0/12,rear,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,4ba,0046b106,W,4,movsd destination,-124,-124,-12c,5@0/12,offs,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,4bc,0046b108,R,4,EBP,-124,-124,-12c,5@0/12,offs,fld dword ptr [ebp - 0x124]
+DAMP_ControlSnowBoard_,4d1,0046b11d,W,4,EBP,-124,-124,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x124]
+DAMP_ControlSnowBoard_,4e1,0046b12d,A,,EBP,-12c,-12c,-12c,5@0/12,offs,"lea eax, [ebp - 0x12c]"
+DAMP_ControlSnowBoard_,4e7,0046b133,R,12,intersection input,-12c,-12c,-12c,5@0/12,offs,call 0xfffb6abc
+DAMP_ControlSnowBoard_,4e7,0046b133,R,12,intersection input,-114,-114,-114,159@0/12,rear,call 0xfffb6abc
+DAMP_ControlSnowBoard_,4e7,0046b133,W,12,intersection output on success,-108,-108,-108,158@0/12,inter,call 0xfffb6abc
+DAMP_ControlSnowBoard_,4f4,0046b140,R,1,EBP,-30,-30,-30,7@0/4,hitflags,"mov cl, byte ptr [ebp - 0x30]"
+DAMP_ControlSnowBoard_,4f7,0046b143,A,,EBP,-114,-114,-114,159@0/12,rear,"lea edi, [ebp - 0x114]"
+DAMP_ControlSnowBoard_,4fd,0046b149,A,,EBP,-108,-108,-108,158@0/12,inter,"lea esi, [ebp - 0x108]"
+DAMP_ControlSnowBoard_,506,0046b152,R,4,movsd source,-108,-108,-108,158@0/12,inter,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,506,0046b152,W,4,movsd destination,-114,-114,-114,159@0/12,rear,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,507,0046b153,R,4,movsd source,-104,-104,-108,158@0/12,inter,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,507,0046b153,W,4,movsd destination,-110,-110,-114,159@0/12,rear,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,508,0046b154,R,4,movsd source,-100,-100,-108,158@0/12,inter,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,508,0046b154,W,4,movsd destination,-10c,-10c,-114,159@0/12,rear,"movsd dword ptr es:[edi], dword ptr [esi]"
+DAMP_ControlSnowBoard_,509,0046b155,W,1,EBP,-30,-30,-30,7@0/4,hitflags,"mov byte ptr [ebp - 0x30], cl"
+DAMP_ControlSnowBoard_,50c,0046b158,R,4,EBP,-30,-30,-30,7@0/4,hitflags,"mov ebx, dword ptr [ebp - 0x30]"
+DAMP_ControlSnowBoard_,518,0046b164,R,4,EBP,-fc,-fc,-fc,160@0/12,frnt,fld dword ptr [ebp - 0xfc]
+DAMP_ControlSnowBoard_,51e,0046b16a,R,4,EBP,-114,-114,-114,159@0/12,rear,fsub dword ptr [ebp - 0x114]
+DAMP_ControlSnowBoard_,524,0046b170,W,4,EBP,-12c,-12c,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x12c]
+DAMP_ControlSnowBoard_,52a,0046b176,R,4,EBP,-f8,-f8,-fc,160@0/12,frnt,fld dword ptr [ebp - 0xf8]
+DAMP_ControlSnowBoard_,530,0046b17c,R,4,EBP,-110,-110,-114,159@0/12,rear,fsub dword ptr [ebp - 0x110]
+DAMP_ControlSnowBoard_,536,0046b182,W,4,EBP,-128,-128,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x128]
+DAMP_ControlSnowBoard_,53c,0046b188,R,4,EBP,-f4,-f4,-fc,160@0/12,frnt,fld dword ptr [ebp - 0xf4]
+DAMP_ControlSnowBoard_,542,0046b18e,R,4,EBP,-10c,-10c,-114,159@0/12,rear,fsub dword ptr [ebp - 0x10c]
+DAMP_ControlSnowBoard_,548,0046b194,W,4,EBP,-124,-124,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x124]
+DAMP_ControlSnowBoard_,54e,0046b19a,R,4,EBP,-30,-30,-30,7@0/4,hitflags,"cmp dword ptr [ebp - 0x30], 0"
+DAMP_ControlSnowBoard_,558,0046b1a4,R,4,EBP,-128,-128,-12c,5@0/12,offs,fld dword ptr [ebp - 0x128]
+DAMP_ControlSnowBoard_,560,0046b1ac,R,4,EBP,-12c,-12c,-12c,5@0/12,offs,fld dword ptr [ebp - 0x12c]
+DAMP_ControlSnowBoard_,56c,0046b1b8,W,4,EBP,-12c,-12c,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x12c]
+DAMP_ControlSnowBoard_,572,0046b1be,R,4,EBP,-12c,-12c,-12c,5@0/12,offs,push dword ptr [ebp - 0x12c]
+DAMP_ControlSnowBoard_,578,0046b1c4,R,4,EBP,-124,-124,-12c,5@0/12,offs,push dword ptr [ebp - 0x124]
+DAMP_ControlSnowBoard_,588,0046b1d4,W,4,EBP,-28,-2c,-28,14@0/4,tvpnz,fstp dword ptr [ebp - 0x28]
+DAMP_ControlSnowBoard_,591,0046b1dd,W,8,EBP,-e8,-f0,-e8,262@0/8,vpnz first clamp,fst qword ptr [ebp - 0xe8]
+DAMP_ControlSnowBoard_,5a6,0046b1f2,R,8,EBP,-e8,-f0,-e8,262@0/8,vpnz first clamp,fld qword ptr [ebp - 0xe8]
+DAMP_ControlSnowBoard_,5bb,0046b207,W,4,EBP,-28,-2c,-28,14@0/4,tvpnz,"mov dword ptr [ebp - 0x28], 0x42340000"
+DAMP_ControlSnowBoard_,5c2,0046b20e,R,4,EBP,-28,-2c,-28,14@0/4,tvpnz,fld dword ptr [ebp - 0x28]
+DAMP_ControlSnowBoard_,5cb,0046b217,W,8,EBP,-a8,-a8,-a8,269@0/8,tvpnz normalization,fstp qword ptr [ebp - 0xa8]
+DAMP_ControlSnowBoard_,5d4,0046b220,R,8,EBP,-a8,-a8,-a8,269@0/8,tvpnz normalization,fld qword ptr [ebp - 0xa8]
+DAMP_ControlSnowBoard_,5eb,0046b237,R,8,EBP,-a8,-a8,-a8,269@0/8,tvpnz normalization,fld qword ptr [ebp - 0xa8]
+DAMP_ControlSnowBoard_,5f7,0046b243,W,4,EBP,-28,-2c,-28,14@0/4,tvpnz,fstp dword ptr [ebp - 0x28]
+DAMP_ControlSnowBoard_,606,0046b252,W,8,EBP,-e0,-e0,-e0,273@0/8,vpnz normalization,fst qword ptr [ebp - 0xe0]
+DAMP_ControlSnowBoard_,617,0046b263,R,8,EBP,-e0,-e0,-e0,273@0/8,vpnz normalization,fld qword ptr [ebp - 0xe0]
+DAMP_ControlSnowBoard_,63b,0046b287,W,4,EBP,-68,-68,-68,254@0/4,step,fstp dword ptr [ebp - 0x68]
+DAMP_ControlSnowBoard_,644,0046b290,R,4,EBP,-28,-2c,-28,14@0/4,tvpnz,fcomp dword ptr [ebp - 0x28]
+DAMP_ControlSnowBoard_,656,0046b2a2,R,4,EBP,-68,-68,-68,254@0/4,step,fsub dword ptr [ebp - 0x68]
+DAMP_ControlSnowBoard_,65f,0046b2ab,R,4,EBP,-28,-2c,-28,14@0/4,tvpnz,fcomp dword ptr [ebp - 0x28]
+DAMP_ControlSnowBoard_,667,0046b2b3,R,4,EBP,-28,-2c,-28,14@0/4,tvpnz,"mov eax, dword ptr [ebp - 0x28]"
+DAMP_ControlSnowBoard_,67c,0046b2c8,W,8,EBP,-98,-d8,-98,290@0/8,vpnz wrap after step,fstp qword ptr [ebp - 0x98]
+DAMP_ControlSnowBoard_,684,0046b2d0,R,8,EBP,-98,-d8,-98,290@0/8,vpnz wrap after step,fcomp qword ptr [ebp - 0x98]
+DAMP_ControlSnowBoard_,68f,0046b2db,R,8,EBP,-98,-d8,-98,290@0/8,vpnz wrap after step,fld qword ptr [ebp - 0x98]
+DAMP_ControlSnowBoard_,6c3,0046b30f,W,4,EBP,-6c,-6c,-6c,293@0/4,sine,fstp dword ptr [ebp - 0x6c]
+DAMP_ControlSnowBoard_,6cc,0046b318,W,8,EBP,-c0,-c0,-c0,15@0/8,pitch,fstp qword ptr [ebp - 0xc0]
+DAMP_ControlSnowBoard_,6d4,0046b320,R,8,EBP,-c0,-c0,-c0,15@0/8,pitch,fcomp qword ptr [ebp - 0xc0]
+DAMP_ControlSnowBoard_,6e9,0046b335,W,8,EBP,-d0,-d0,-d0,297@0/8,downhill speed,fst qword ptr [ebp - 0xd0]
+DAMP_ControlSnowBoard_,6fa,0046b346,R,4,EBP,-6c,-6c,-6c,293@0/4,sine,fld dword ptr [ebp - 0x6c]
+DAMP_ControlSnowBoard_,709,0046b355,R,8,EBP,-d0,-d0,-d0,297@0/8,downhill speed,fsubr qword ptr [ebp - 0xd0]
+DAMP_ControlSnowBoard_,72a,0046b376,R,4,EBP,-34,-38,-34,24@0/4,ucontrol,"cmp dword ptr [ebp - 0x34], 0"
+DAMP_ControlSnowBoard_,758,0046b3a4,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,7c1,0046b40d,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,7d9,0046b425,R,4,EBP,-70,-70,-70,19@0/4,sfx2,"mov eax, dword ptr [ebp - 0x70]"
+DAMP_ControlSnowBoard_,7e1,0046b42d,R,4,EBP,-54,-54,-54,2@0/4,sfx,"mov eax, dword ptr [ebp - 0x54]"
+DAMP_ControlSnowBoard_,80f,0046b45b,R,4,EBP,-50,-50,-50,11@0/4,sfx3,"mov eax, dword ptr [ebp - 0x50]"
+DAMP_ControlSnowBoard_,86c,0046b4b8,W,4,EBP,-18,-1c,-18,341@0/4,t,"mov dword ptr [ebp - 0x18], eax"
+DAMP_ControlSnowBoard_,87c,0046b4c8,R,4,EBP,-18,-1c,-18,341@0/4,t,fcomp dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,888,0046b4d4,A,,EBP,-144,-144,-144,350@0/12,pos,"lea eax, [ebp - 0x144]"
+DAMP_ControlSnowBoard_,891,0046b4dd,R,4,EBP,-18,-1c,-18,341@0/4,t,push dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,894,0046b4e0,W,12,tpath_get_point output,-144,-144,-144,350@0/12,pos,call 0xfffd14ac
+DAMP_ControlSnowBoard_,899,0046b4e5,R,4,EBP,-144,-144,-144,350@0/12,pos,fld dword ptr [ebp - 0x144]
+DAMP_ControlSnowBoard_,8a5,0046b4f1,R,4,EBP,-140,-140,-144,350@0/12,pos,fld dword ptr [ebp - 0x140]
+DAMP_ControlSnowBoard_,8b9,0046b505,W,4,EBP,-1c,-24,-1c,348@0/4,d,fstp dword ptr [ebp - 0x1c]
+DAMP_ControlSnowBoard_,8bc,0046b508,R,4,EBP,-18,-1c,-18,341@0/4,t,fld dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,8bf,0046b50b,R,4,EBP,-1c,-24,-1c,348@0/4,d,"mov eax, dword ptr [ebp - 0x1c]"
+DAMP_ControlSnowBoard_,8c4,0046b510,W,4,EBP,-24,-28,-24,349@0/4,lastd,"mov dword ptr [ebp - 0x24], eax"
+DAMP_ControlSnowBoard_,8c9,0046b515,A,,EBP,-144,-144,-144,350@0/12,pos,"lea eax, [ebp - 0x144]"
+DAMP_ControlSnowBoard_,8d2,0046b51e,W,4,EBP,-18,-1c,-18,341@0/4,t,fstp dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,8d7,0046b523,R,4,EBP,-18,-1c,-18,341@0/4,t,push dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,8da,0046b526,W,12,tpath_get_point output,-144,-144,-144,350@0/12,pos,call 0xfffd14ac
+DAMP_ControlSnowBoard_,8df,0046b52b,R,4,EBP,-144,-144,-144,350@0/12,pos,fld dword ptr [ebp - 0x144]
+DAMP_ControlSnowBoard_,8eb,0046b537,R,4,EBP,-140,-140,-144,350@0/12,pos,fld dword ptr [ebp - 0x140]
+DAMP_ControlSnowBoard_,8ff,0046b54b,W,4,EBP,-1c,-24,-1c,348@0/4,d,fst dword ptr [ebp - 0x1c]
+DAMP_ControlSnowBoard_,902,0046b54e,R,4,EBP,-24,-28,-24,349@0/4,lastd,fcomp dword ptr [ebp - 0x24]
+DAMP_ControlSnowBoard_,90a,0046b556,R,4,EBP,-18,-1c,-18,341@0/4,t,fld dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,90d,0046b559,R,4,EBP,-24,-28,-24,349@0/4,lastd,"mov eax, dword ptr [ebp - 0x24]"
+DAMP_ControlSnowBoard_,916,0046b562,W,4,EBP,-20,-20,-20,489@0/4,fine d split,"mov dword ptr [ebp - 0x20], eax"
+DAMP_ControlSnowBoard_,919,0046b565,W,4,EBP,-18,-1c,-18,341@0/4,t,fstp dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,91c,0046b568,R,4,EBP,-18,-1c,-18,341@0/4,t,fld dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,91f,0046b56b,R,4,EBP,-20,-20,-20,489@0/4,fine d split,"mov eax, dword ptr [ebp - 0x20]"
+DAMP_ControlSnowBoard_,924,0046b570,W,4,EBP,-58,-18,-58,490@0/4,fine lastd split,"mov dword ptr [ebp - 0x58], eax"
+DAMP_ControlSnowBoard_,92d,0046b579,A,,EBP,-144,-144,-144,350@0/12,pos,"lea eax, [ebp - 0x144]"
+DAMP_ControlSnowBoard_,936,0046b582,W,4,EBP,-18,-1c,-18,341@0/4,t,fstp dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,93b,0046b587,R,4,EBP,-18,-1c,-18,341@0/4,t,push dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,93e,0046b58a,W,12,tpath_get_point output,-144,-144,-144,350@0/12,pos,call 0xfffd14ac
+DAMP_ControlSnowBoard_,943,0046b58f,R,4,EBP,-144,-144,-144,350@0/12,pos,fld dword ptr [ebp - 0x144]
+DAMP_ControlSnowBoard_,94f,0046b59b,R,4,EBP,-140,-140,-144,350@0/12,pos,fld dword ptr [ebp - 0x140]
+DAMP_ControlSnowBoard_,963,0046b5af,W,4,EBP,-20,-20,-20,489@0/4,fine d split,fst dword ptr [ebp - 0x20]
+DAMP_ControlSnowBoard_,966,0046b5b2,R,4,EBP,-58,-18,-58,490@0/4,fine lastd split,fcomp dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,96e,0046b5ba,R,4,EBP,-18,-1c,-18,341@0/4,t,fld dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,97d,0046b5c9,W,4,EBP,-18,-1c,-18,341@0/4,t,fst dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,98f,0046b5db,A,,EBP,-120,-120,-120,373@0/12,pos2,"lea eax, [ebp - 0x120]"
+DAMP_ControlSnowBoard_,99e,0046b5ea,W,12,tpath_get_point output,-120,-120,-120,373@0/12,pos2,call 0xfffd14ac
+DAMP_ControlSnowBoard_,9a3,0046b5ef,R,4,EBP,-18,-1c,-18,341@0/4,t,"mov edx, dword ptr [ebp - 0x18]"
+DAMP_ControlSnowBoard_,9ab,0046b5f7,R,4,EBP,-18,-1c,-18,341@0/4,t,fld dword ptr [ebp - 0x18]
+DAMP_ControlSnowBoard_,9bf,0046b60b,W,4,EBP,-58,-18,-58,588@0/4,pathpause conversion,fistp dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,9c2,0046b60e,R,4,EBP,-58,-18,-58,588@0/4,pathpause conversion,"mov eax, dword ptr [ebp - 0x58]"
+DAMP_ControlSnowBoard_,9cc,0046b618,R,4,EBP,-144,-144,-144,350@0/12,pos,fld dword ptr [ebp - 0x144]
+DAMP_ControlSnowBoard_,9d2,0046b61e,R,4,EBP,-120,-120,-120,373@0/12,pos2,fsub dword ptr [ebp - 0x120]
+DAMP_ControlSnowBoard_,9d8,0046b624,W,4,EBP,-144,-144,-144,350@0/12,pos,fstp dword ptr [ebp - 0x144]
+DAMP_ControlSnowBoard_,9de,0046b62a,R,4,EBP,-140,-140,-144,350@0/12,pos,fld dword ptr [ebp - 0x140]
+DAMP_ControlSnowBoard_,9e4,0046b630,R,4,EBP,-11c,-11c,-120,373@0/12,pos2,fsub dword ptr [ebp - 0x11c]
+DAMP_ControlSnowBoard_,9ea,0046b636,W,4,EBP,-140,-140,-144,350@0/12,pos,fstp dword ptr [ebp - 0x140]
+DAMP_ControlSnowBoard_,9f0,0046b63c,R,4,EBP,-144,-144,-144,350@0/12,pos,push dword ptr [ebp - 0x144]
+DAMP_ControlSnowBoard_,9f6,0046b642,R,4,EBP,-140,-140,-144,350@0/12,pos,push dword ptr [ebp - 0x140]
+DAMP_ControlSnowBoard_,a01,0046b64d,W,4,EBP,-64,-64,-64,18@0/4,newvpn,fstp dword ptr [ebp - 0x64]
+DAMP_ControlSnowBoard_,a19,0046b665,R,4,EBP,-3c,-3c,-3c,20@0/4,oldx,fld dword ptr [ebp - 0x3c]
+DAMP_ControlSnowBoard_,a22,0046b66e,W,4,EBP,-3c,-3c,-3c,20@0/4,oldx,fstp dword ptr [ebp - 0x3c]
+DAMP_ControlSnowBoard_,a25,0046b671,R,4,EBP,-38,-44,-38,22@0/4,oldy,fld dword ptr [ebp - 0x38]
+DAMP_ControlSnowBoard_,a2e,0046b67a,W,4,EBP,-38,-44,-38,22@0/4,oldy,fstp dword ptr [ebp - 0x38]
+DAMP_ControlSnowBoard_,a39,0046b685,R,4,EBP,-3c,-3c,-3c,20@0/4,oldx,fld dword ptr [ebp - 0x3c]
+DAMP_ControlSnowBoard_,a3e,0046b68a,W,4,EBP,-3c,-3c,-3c,20@0/4,oldx,fstp dword ptr [ebp - 0x3c]
+DAMP_ControlSnowBoard_,a41,0046b68d,R,4,EBP,-38,-44,-38,22@0/4,oldy,fmul dword ptr [ebp - 0x38]
+DAMP_ControlSnowBoard_,a44,0046b690,W,4,EBP,-38,-44,-38,22@0/4,oldy,fstp dword ptr [ebp - 0x38]
+DAMP_ControlSnowBoard_,a47,0046b693,R,4,EBP,-3c,-3c,-3c,20@0/4,oldx,fld dword ptr [ebp - 0x3c]
+DAMP_ControlSnowBoard_,a4c,0046b698,R,4,EBP,-38,-44,-38,22@0/4,oldy,fld dword ptr [ebp - 0x38]
+DAMP_ControlSnowBoard_,a53,0046b69f,W,4,EBP,-118,-118,-120,373@0/12,pos2,fst dword ptr [ebp - 0x118]
+DAMP_ControlSnowBoard_,a64,0046b6b0,R,4,EBP,-120,-120,-120,373@0/12,pos2,fld dword ptr [ebp - 0x120]
+DAMP_ControlSnowBoard_,a70,0046b6bc,W,4,EBP,-74,-74,-74,486@0/4,recovery oldx split,fstp dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,a73,0046b6bf,R,4,EBP,-11c,-11c,-120,373@0/12,pos2,fld dword ptr [ebp - 0x11c]
+DAMP_ControlSnowBoard_,a7f,0046b6cb,W,4,EBP,-58,-18,-58,488@0/4,recovery oldy split,fstp dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,a82,0046b6ce,R,4,EBP,-74,-74,-74,486@0/4,recovery oldx split,fld dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,a87,0046b6d3,R,4,EBP,-58,-18,-58,488@0/4,recovery oldy split,fld dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,a96,0046b6e2,W,4,EBP,-118,-118,-120,373@0/12,pos2,fstp dword ptr [ebp - 0x118]
+DAMP_ControlSnowBoard_,a9c,0046b6e8,R,4,EBP,-74,-74,-74,486@0/4,recovery oldx split,fld dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,a9f,0046b6eb,R,4,EBP,-118,-118,-120,373@0/12,pos2,fmul dword ptr [ebp - 0x118]
+DAMP_ControlSnowBoard_,aa7,0046b6f3,W,4,EBP,-74,-74,-74,486@0/4,recovery oldx split,fstp dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,aaa,0046b6f6,R,4,EBP,-58,-18,-58,488@0/4,recovery oldy split,fld dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,aad,0046b6f9,R,4,EBP,-118,-118,-120,373@0/12,pos2,fmul dword ptr [ebp - 0x118]
+DAMP_ControlSnowBoard_,ab5,0046b701,W,4,EBP,-58,-18,-58,488@0/4,recovery oldy split,fstp dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,abf,0046b70b,R,4,EBP,-58,-18,-58,488@0/4,recovery oldy split,push dword ptr [ebp - 0x58]
+DAMP_ControlSnowBoard_,ac2,0046b70e,R,4,EBP,-74,-74,-74,486@0/4,recovery oldx split,push dword ptr [ebp - 0x74]
+DAMP_ControlSnowBoard_,aca,0046b716,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,ad4,0046b720,R,4,EBP,-64,-64,-64,18@0/4,newvpn,fld dword ptr [ebp - 0x64]
+DAMP_ControlSnowBoard_,add,0046b729,W,4,EBP,-4c,-58,-4c,4@0/4,diff,fst dword ptr [ebp - 0x4c]
+DAMP_ControlSnowBoard_,b10,0046b75c,W,4,EBP,-48,-48,-48,9@0/4,speed,fstp dword ptr [ebp - 0x48]
+DAMP_ControlSnowBoard_,b13,0046b75f,R,4,EBP,-48,-48,-48,9@0/4,speed,fld dword ptr [ebp - 0x48]
+DAMP_ControlSnowBoard_,b28,0046b774,R,4,EBP,-64,-64,-64,18@0/4,newvpn,push dword ptr [ebp - 0x64]
+DAMP_ControlSnowBoard_,bc6,0046b812,W,4,EBP,-40,-40,-40,23@0/4,target_vup,"mov dword ptr [ebp - 0x40], eax"
+DAMP_ControlSnowBoard_,bcf,0046b81b,R,4,EBP,-40,-40,-40,23@0/4,target_vup,fcomp dword ptr [ebp - 0x40]
+DAMP_ControlSnowBoard_,bf3,0046b83f,R,4,EBP,-40,-40,-40,23@0/4,target_vup,fcomp dword ptr [ebp - 0x40]
+DAMP_ControlSnowBoard_,bfb,0046b847,R,4,EBP,-40,-40,-40,23@0/4,target_vup,"mov eax, dword ptr [ebp - 0x40]"
+DAMP_ControlSnowBoard_,c3a,0046b886,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,c61,0046b8ad,W,4,EBP,-60,-60,-60,487@0/4,negative turn rate split,fstp dword ptr [ebp - 0x60]
+DAMP_ControlSnowBoard_,c64,0046b8b0,R,4,EBP,-60,-60,-60,487@0/4,negative turn rate split,fld dword ptr [ebp - 0x60]
+DAMP_ControlSnowBoard_,ca3,0046b8ef,W,4,EBP,-60,-60,-60,487@0/4,negative turn rate split,"mov dword ptr [ebp - 0x60], eax"
+DAMP_ControlSnowBoard_,ca8,0046b8f4,R,4,EBP,-34,-38,-34,24@0/4,ucontrol,"cmp dword ptr [ebp - 0x34], 0"
+DAMP_ControlSnowBoard_,ced,0046b939,R,4,EBP,-2c,-34,-2c,16@0/4,onfloor,"cmp dword ptr [ebp - 0x2c], 0"
+DAMP_ControlSnowBoard_,d10,0046b95c,W,4,EBP,-5c,-5c,-5c,21@0/4,rate,fstp dword ptr [ebp - 0x5c]
+DAMP_ControlSnowBoard_,d13,0046b95f,R,4,EBP,-5c,-5c,-5c,21@0/4,rate,fld dword ptr [ebp - 0x5c]
+DAMP_ControlSnowBoard_,d52,0046b99e,W,4,EBP,-5c,-5c,-5c,21@0/4,rate,"mov dword ptr [ebp - 0x5c], eax"
+DAMP_ControlSnowBoard_,d6b,0046b9b7,W,8,EBP,-a0,-e8,-a0,74@0/8,pathangle neutral decay,fstp qword ptr [ebp - 0xa0]
+DAMP_ControlSnowBoard_,d73,0046b9bf,R,8,EBP,-a0,-e8,-a0,74@0/8,pathangle neutral decay,fcomp qword ptr [ebp - 0xa0]
+DAMP_ControlSnowBoard_,d8a,0046b9d6,R,8,EBP,-a0,-e8,-a0,74@0/8,pathangle neutral decay,fadd qword ptr [ebp - 0xa0]
+DAMP_ControlSnowBoard_,dc0,0046ba0c,R,8,EBP,-a0,-e8,-a0,74@0/8,pathangle neutral decay,fsubr qword ptr [ebp - 0xa0]
+DAMP_ControlSnowBoard_,e1f,0046ba6b,R,4,EBP,-34,-38,-34,24@0/4,ucontrol,"cmp dword ptr [ebp - 0x34], 0"
+DAMP_ControlSnowBoard_,e83,0046bacf,W,8,EBP,-b8,-b8,-b8,112@0/8,forward coast to 1.5,fst qword ptr [ebp - 0xb8]
+DAMP_ControlSnowBoard_,ea0,0046baec,R,8,EBP,-b8,-b8,-b8,112@0/8,forward coast to 1.5,fadd qword ptr [ebp - 0xb8]
+DAMP_ControlSnowBoard_,edc,0046bb28,R,8,EBP,-b8,-b8,-b8,112@0/8,forward coast to 1.5,fsubr qword ptr [ebp - 0xb8]
+DAMP_ControlSnowBoard_,f2d,0046bb79,A,,EBP,-108,-108,-108,158@0/12,inter,"lea eax, [ebp - 0x108]"
+DAMP_ControlSnowBoard_,f33,0046bb7f,A,,EBP,-fc,-fc,-fc,160@0/12,frnt,"lea edx, [ebp - 0xfc]"
+DAMP_ControlSnowBoard_,f46,0046bb92,A,,EBP,-12c,-12c,-12c,5@0/12,offs,"lea eax, [ebp - 0x12c]"
+DAMP_ControlSnowBoard_,f4c,0046bb98,R,12,intersection input,-12c,-12c,-12c,5@0/12,offs,call 0xfffb6a34
+DAMP_ControlSnowBoard_,f4c,0046bb98,R,12,intersection input,-fc,-fc,-fc,160@0/12,frnt,call 0xfffb6a34
+DAMP_ControlSnowBoard_,f4c,0046bb98,W,12,intersection output on success,-108,-108,-108,158@0/12,inter,call 0xfffb6a34
+DAMP_ControlSnowBoard_,f78,0046bbc4,A,,EBP,-108,-108,-108,158@0/12,inter,"lea eax, [ebp - 0x108]"
+DAMP_ControlSnowBoard_,f84,0046bbd0,A,,EBP,-114,-114,-114,159@0/12,rear,"lea edx, [ebp - 0x114]"
+DAMP_ControlSnowBoard_,f94,0046bbe0,A,,EBP,-12c,-12c,-12c,5@0/12,offs,"lea eax, [ebp - 0x12c]"
+DAMP_ControlSnowBoard_,f9a,0046bbe6,R,12,intersection input,-12c,-12c,-12c,5@0/12,offs,call 0xfffb6a34
+DAMP_ControlSnowBoard_,f9a,0046bbe6,R,12,intersection input,-114,-114,-114,159@0/12,rear,call 0xfffb6a34
+DAMP_ControlSnowBoard_,f9a,0046bbe6,W,12,intersection output on success,-108,-108,-108,158@0/12,inter,call 0xfffb6a34
+DAMP_ControlSnowBoard_,fb6,0046bc02,R,4,EBP,-fc,-fc,-fc,160@0/12,frnt,fld dword ptr [ebp - 0xfc]
+DAMP_ControlSnowBoard_,fbf,0046bc0b,W,4,EBP,-12c,-12c,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x12c]
+DAMP_ControlSnowBoard_,fc5,0046bc11,R,4,EBP,-f8,-f8,-fc,160@0/12,frnt,fld dword ptr [ebp - 0xf8]
+DAMP_ControlSnowBoard_,fce,0046bc1a,W,4,EBP,-128,-128,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x128]
+DAMP_ControlSnowBoard_,fd4,0046bc20,R,4,EBP,-f4,-f4,-fc,160@0/12,frnt,fld dword ptr [ebp - 0xf4]
+DAMP_ControlSnowBoard_,ff3,0046bc3f,R,4,EBP,-114,-114,-114,159@0/12,rear,fsub dword ptr [ebp - 0x114]
+DAMP_ControlSnowBoard_,ff9,0046bc45,W,4,EBP,-12c,-12c,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x12c]
+DAMP_ControlSnowBoard_,1002,0046bc4e,R,4,EBP,-110,-110,-114,159@0/12,rear,fsub dword ptr [ebp - 0x110]
+DAMP_ControlSnowBoard_,1008,0046bc54,W,4,EBP,-128,-128,-12c,5@0/12,offs,fstp dword ptr [ebp - 0x128]
+DAMP_ControlSnowBoard_,1021,0046bc6d,W,8,EBP,-f0,-98,-f0,266@0/8,vpnz second clamp,fst qword ptr [ebp - 0xf0]
+DAMP_ControlSnowBoard_,1036,0046bc82,R,8,EBP,-f0,-98,-f0,266@0/8,vpnz second clamp,fld qword ptr [ebp - 0xf0]
+DAMP_ControlSnowBoard_,104b,0046bc97,W,4,EBP,-28,-2c,-28,14@0/4,tvpnz,"mov dword ptr [ebp - 0x28], 0x439d8000"
+DAMP_ControlSnowBoard_,105d,0046bca9,R,4,EBP,-68,-68,-68,254@0/4,step,fadd dword ptr [ebp - 0x68]
+DAMP_ControlSnowBoard_,1066,0046bcb2,R,4,EBP,-28,-2c,-28,14@0/4,tvpnz,fcomp dword ptr [ebp - 0x28]
+DAMP_ControlSnowBoard_,1077,0046bcc3,R,8,EBP,-c0,-c0,-c0,15@0/8,pitch,fld qword ptr [ebp - 0xc0]
+DAMP_ControlSnowBoard_,108e,0046bcda,R,8,EBP,-c0,-c0,-c0,15@0/8,pitch,fcomp qword ptr [ebp - 0xc0]
+DAMP_ControlSnowBoard_,10a3,0046bcef,W,8,EBP,-b0,-90,-b0,6@0/8,uphill_speed,fst qword ptr [ebp - 0xb0]
+DAMP_ControlSnowBoard_,10b8,0046bd04,R,4,EBP,-6c,-6c,-6c,293@0/4,sine,fld dword ptr [ebp - 0x6c]
+DAMP_ControlSnowBoard_,10c7,0046bd13,R,8,EBP,-b0,-90,-b0,6@0/8,uphill_speed,fsubr qword ptr [ebp - 0xb0]
+DAMP_ControlSnowBoard_,110e,0046bd5a,R,4,EBP,-50,-50,-50,11@0/4,sfx3,"mov eax, dword ptr [ebp - 0x50]"
+DAMP_ControlSnowBoard_,1143,0046bd8f,R,4,EBP,-54,-54,-54,2@0/4,sfx,"mov eax, dword ptr [ebp - 0x54]"
+DAMP_ControlSnowBoard_,1153,0046bd9f,R,4,EBP,-54,-54,-54,2@0/4,sfx,"mov eax, dword ptr [ebp - 0x54]"
+DAMP_ControlSnowBoard_,115b,0046bda7,R,4,EBP,-50,-50,-50,11@0/4,sfx3,"mov eax, dword ptr [ebp - 0x50]"
+DAMP_ControlSnowBoard_,1186,0046bdd2,R,4,EBP,-4c,-58,-4c,4@0/4,diff,fcomp dword ptr [ebp - 0x4c]
+DAMP_ControlSnowBoard_,11b4,0046be00,R,4,EBP,-4c,-58,-4c,4@0/4,diff,fld dword ptr [ebp - 0x4c]
+DAMP_ControlSnowBoard_,11ec,0046be38,W,4,EBP,-48,-48,-48,9@0/4,speed,"mov dword ptr [ebp - 0x48], 0x3ecccccd"
+DAMP_ControlSnowBoard_,1216,0046be62,R,4,EBP,-40,-40,-40,23@0/4,target_vup,fcomp dword ptr [ebp - 0x40]

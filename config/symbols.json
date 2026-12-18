@@ -6740,6 +6740,50 @@
     }
    }
   },
+  "IID_IDirect3DTexture": {
+   "aliases": [
+    "iid_d3d_texture"
+   ],
+   "kind": "data",
+   "va": "00499c78",
+   "status": "confirmed",
+   "tu": "src/d3d/texture.c",
+   "provenance": "Independent PC review proof4",
+   "evidence": "16-byte GUID matches DX5 d3d.h IID_IDirect3DTexture at both texture probes and load. / PC bytes at target e0d9dc2ca025cf11a31a00aa00b93356 / PC use beyond seed load_texture_surface 0047501d push 0x499c78 iid_d3d_texture, load_texture_surface 004751e6 push 0x499c78 iid_d3d_texture / The DirectX 3 SDK's DXGUID.LIB member supplies _IID_IDirect3DTexture with all 16 bytes at this address (D53); the SDK name replaces our label.",
+   "witness": {
+    "public": "texture_surface_changes_memory_",
+    "site": 4671379,
+    "target": 4824184
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00499c78",
+    "status": "confirmed",
+    "tu": "src/d3d/texture.c",
+    "provenance": "Independent PC review proof4",
+    "evidence": "16-byte GUID matches DX5 d3d.h IID_IDirect3DTexture at both texture probes and load. / PC bytes at target e0d9dc2ca025cf11a31a00aa00b93356 / PC use beyond seed load_texture_surface 0047501d push 0x499c78 iid_d3d_texture, load_texture_surface 004751e6 push 0x499c78 iid_d3d_texture",
+    "witness": {
+     "public": "texture_surface_changes_memory_",
+     "site": 4671379,
+     "target": 4824184
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "00499c78",
+     "status": "hypothesis",
+     "tu": "src/d3d/texture.c",
+     "provenance": "promote / src/d3d/texture.c",
+     "evidence": "src/d3d/texture.c texture_surface_changes_memory_ field 00474793, addend 00000000",
+     "witness": {
+      "public": "texture_surface_changes_memory_",
+      "site": 4671379,
+      "target": 4824184
+     }
+    }
+   }
+  },
   "IID_IDirectDraw2": {
    "kind": "data",
    "va": "00499c68",
@@ -15663,6 +15707,110 @@
     "evidence": "src/main/drawbsp.c bsp_shattertriangle_UV_ full extent 1112"
    },
    "name_class": "original"
+  },
+  "bsphitdir": {
+   "va": "004d5358",
+   "kind": "data",
+   "status": "confirmed",
+   "evidence": "Paired hit and script paths provide data for both UV and plain triangle shattering. / PC use beyond seed bsp_shatter 0040cb35 mov dword ptr [0x4d5358], esi shatter_direction, bsp_shattertriangle 0040ce81 fld dword ptr [0x4d5358] shatter_direction, bsp_shattertriangle_UV 0040d327 fld dword ptr [0x4d5358] shatter_direction / src/main/drawbsp.c defines bsphitdir in _BSS; renaming its definitions moves them (Watcom's name-dependent BSS order), so this spelling holds the slot. Spelling inferred.",
+   "provenance": "Independent PC review proof4",
+   "aliases": [
+    "shatter_direction"
+   ],
+   "tu": "src/main/drawbsp.c",
+   "previous": {
+    "va": "004d5358",
+    "kind": "data",
+    "status": "confirmed",
+    "evidence": "Paired hit and script paths provide data for both UV and plain triangle shattering. / PC use beyond seed bsp_shatter 0040cb35 mov dword ptr [0x4d5358], esi shatter_direction, bsp_shattertriangle 0040ce81 fld dword ptr [0x4d5358] shatter_direction, bsp_shattertriangle_UV 0040d327 fld dword ptr [0x4d5358] shatter_direction",
+    "provenance": "Independent PC review proof4",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "004d5358",
+     "kind": "data",
+     "status": "hypothesis",
+     "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004533bb, addend 00000000",
+     "provenance": "promote / src/main/tr_alcmd.c",
+     "aliases": [],
+     "tu": "src/main/tr_alcmd.c",
+     "previous": {
+      "va": "004d5358",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "tcmd_alien_",
+      "site": 4535227,
+      "target": 5067608
+     }
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4535227,
+     "target": 5067608
+    }
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4535227,
+    "target": 5067608
+   }
+  },
+  "bsphitpos": {
+   "va": "004d5374",
+   "kind": "data",
+   "status": "confirmed",
+   "evidence": "Paired hit and script paths provide data for both UV and plain triangle shattering. / PC use beyond seed bsp_shatter 0040c9c3 fld dword ptr [0x4d5374] shatter_position, bsp_shattertriangle 0040cdf6 fsub dword ptr [0x4d5374] shatter_position, bsp_shattertriangle_UV 0040d29c fsub dword ptr [0x4d5374] shatter_position / src/main/drawbsp.c defines bsphitpos in _BSS; renaming its definitions moves them (Watcom's name-dependent BSS order), so this spelling holds the slot. Spelling inferred.",
+   "provenance": "Independent PC review proof4",
+   "aliases": [
+    "shatter_position"
+   ],
+   "tu": "src/main/drawbsp.c",
+   "previous": {
+    "va": "004d5374",
+    "kind": "data",
+    "status": "confirmed",
+    "evidence": "Paired hit and script paths provide data for both UV and plain triangle shattering. / PC use beyond seed bsp_shatter 0040c9c3 fld dword ptr [0x4d5374] shatter_position, bsp_shattertriangle 0040cdf6 fsub dword ptr [0x4d5374] shatter_position, bsp_shattertriangle_UV 0040d29c fsub dword ptr [0x4d5374] shatter_position",
+    "provenance": "Independent PC review proof4",
+    "aliases": [],
+    "tu": "src/main/tr_alcmd.c",
+    "previous": {
+     "va": "004d5374",
+     "kind": "data",
+     "status": "hypothesis",
+     "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0045337c, addend 00000000",
+     "provenance": "promote / src/main/tr_alcmd.c",
+     "aliases": [],
+     "tu": "src/main/tr_alcmd.c",
+     "previous": {
+      "va": "004d5374",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "tcmd_alien_",
+      "site": 4535164,
+      "target": 5067636
+     }
+    },
+    "witness": {
+     "public": "tcmd_alien_",
+     "site": 4535164,
+     "target": 5067636
+    }
+   },
+   "witness": {
+    "public": "tcmd_alien_",
+    "site": 4535164,
+    "target": 5067636
+   }
   },
   "bulletIndex": {
    "aliases": [],
@@ -29261,6 +29409,25 @@
    "tu": "src/main/tr_alcmd.c",
    "name_class": "original"
   },
+  "green_mask_16": {
+   "kind": "data",
+   "va": "005834dc",
+   "aliases": [
+    "screen_green_mask"
+   ],
+   "status": "confirmed",
+   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+   "evidence": "MDKD3D 00474070 compares the surface green mask against 07e0h and stores it at 00474089 alongside red f800h. Alternate path 0047428d..004742ac stores 03e0h alongside red 7c00h. HIGHLOW 0047587a selects palette_555 or palette_565. / src/main/ddraw.c defines green_mask_16 in _BSS; renaming it moves its Watcom BSS position (name-dependent order), so this spelling holds the slot. Spelling inferred.",
+   "tu": "src/main/ddraw.c",
+   "previous": {
+    "kind": "data",
+    "va": "005834dc",
+    "aliases": [],
+    "status": "confirmed",
+    "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
+    "evidence": "MDKD3D 00474070 compares the surface green mask against 07e0h and stores it at 00474089 alongside red f800h. Alternate path 0047428d..004742ac stores 03e0h alongside red 7c00h. HIGHLOW 0047587a selects palette_555 or palette_565."
+   }
+  },
   "ground_radius": {
    "aliases": [],
    "kind": "data",
@@ -30293,34 +30460,6 @@
      "public": "parse_option_",
      "site": 4203432,
      "target": 4784212
-    }
-   }
-  },
-  "iid_d3d_texture": {
-   "aliases": [],
-   "kind": "data",
-   "va": "00499c78",
-   "status": "confirmed",
-   "tu": "src/d3d/texture.c",
-   "provenance": "Independent PC review proof4",
-   "evidence": "16-byte GUID matches DX5 d3d.h IID_IDirect3DTexture at both texture probes and load. / PC bytes at target e0d9dc2ca025cf11a31a00aa00b93356 / PC use beyond seed load_texture_surface 0047501d push 0x499c78 iid_d3d_texture, load_texture_surface 004751e6 push 0x499c78 iid_d3d_texture",
-   "witness": {
-    "public": "texture_surface_changes_memory_",
-    "site": 4671379,
-    "target": 4824184
-   },
-   "previous": {
-    "aliases": [],
-    "kind": "data",
-    "va": "00499c78",
-    "status": "hypothesis",
-    "tu": "src/d3d/texture.c",
-    "provenance": "promote / src/d3d/texture.c",
-    "evidence": "src/d3d/texture.c texture_surface_changes_memory_ field 00474793, addend 00000000",
-    "witness": {
-     "public": "texture_surface_changes_memory_",
-     "site": 4671379,
-     "target": 4824184
     }
    }
   },
@@ -46325,14 +46464,6 @@
     "aliases": []
    }
   },
-  "screen_green_mask": {
-   "kind": "data",
-   "va": "005834dc",
-   "aliases": [],
-   "status": "confirmed",
-   "provenance": "MDKD3D r8fin identity proposal, reconstructed role",
-   "evidence": "MDKD3D 00474070 compares the surface green mask against 07e0h and stores it at 00474089 alongside red f800h. Alternate path 0047428d..004742ac stores 03e0h alongside red 7c00h. HIGHLOW 0047587a selects palette_555 or palette_565."
-  },
   "screen_plot": {
    "aliases": [],
    "kind": "func",
@@ -47097,78 +47228,6 @@
      "site": 4348315,
      "target": 4788632
     }
-   }
-  },
-  "shatter_direction": {
-   "va": "004d5358",
-   "kind": "data",
-   "status": "confirmed",
-   "evidence": "Paired hit and script paths provide data for both UV and plain triangle shattering. / PC use beyond seed bsp_shatter 0040cb35 mov dword ptr [0x4d5358], esi shatter_direction, bsp_shattertriangle 0040ce81 fld dword ptr [0x4d5358] shatter_direction, bsp_shattertriangle_UV 0040d327 fld dword ptr [0x4d5358] shatter_direction",
-   "provenance": "Independent PC review proof4",
-   "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
-   "previous": {
-    "va": "004d5358",
-    "kind": "data",
-    "status": "hypothesis",
-    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 004533bb, addend 00000000",
-    "provenance": "promote / src/main/tr_alcmd.c",
-    "aliases": [],
-    "tu": "src/main/tr_alcmd.c",
-    "previous": {
-     "va": "004d5358",
-     "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
-     "provenance": "research/labels",
-     "aliases": []
-    },
-    "witness": {
-     "public": "tcmd_alien_",
-     "site": 4535227,
-     "target": 5067608
-    }
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4535227,
-    "target": 5067608
-   }
-  },
-  "shatter_position": {
-   "va": "004d5374",
-   "kind": "data",
-   "status": "confirmed",
-   "evidence": "Paired hit and script paths provide data for both UV and plain triangle shattering. / PC use beyond seed bsp_shatter 0040c9c3 fld dword ptr [0x4d5374] shatter_position, bsp_shattertriangle 0040cdf6 fsub dword ptr [0x4d5374] shatter_position, bsp_shattertriangle_UV 0040d29c fsub dword ptr [0x4d5374] shatter_position",
-   "provenance": "Independent PC review proof4",
-   "aliases": [],
-   "tu": "src/main/tr_alcmd.c",
-   "previous": {
-    "va": "004d5374",
-    "kind": "data",
-    "status": "hypothesis",
-    "evidence": "src/main/tr_alcmd.c tcmd_alien_ field 0045337c, addend 00000000",
-    "provenance": "promote / src/main/tr_alcmd.c",
-    "aliases": [],
-    "tu": "src/main/tr_alcmd.c",
-    "previous": {
-     "va": "004d5374",
-     "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:813)",
-     "provenance": "research/labels",
-     "aliases": []
-    },
-    "witness": {
-     "public": "tcmd_alien_",
-     "site": 4535164,
-     "target": 5067636
-    }
-   },
-   "witness": {
-    "public": "tcmd_alien_",
-    "site": 4535164,
-    "target": 5067636
    }
   },
   "showBitmap": {

@@ -137,17 +137,17 @@ void HandleMessages(int), draw_hud(void);
 extern int stereo_enabled;
 extern byte menu_palette[768];
 extern StreamColour glass_rgba_or_stream_alpha[];
-extern byte *stream_blend_luts;
+extern byte *light_luts;
 extern char *hud_bitmap_names[];
 extern const byte colour_ramp[][4];
 
 typedef struct ColourTree ColourTree;
-extern ColourTree colour_tree;
+extern ColourTree bones_palette_tree;
 void COL_GeneratePaletteTree(ColourTree *, byte *);
 void COL_GenerateTransparencyLUT(ColourTree *, byte *, int, byte *);
-void stream_set_detail(int);
+void set_stereo_distance(int);
 void FlushMessageQueue(void);
-void clearVideo(void), clear_stream_view(void), end_frame(void);
+void clearVideo(void), clear_frame_color(void), end_frame(void);
 void SOUND_SetSphereSpace(void);
 void HUD_ReadBitmaps(char **names);
 void STREAM_CreateBackground(void);
@@ -178,8 +178,8 @@ badguy *make_enemy_clone(badguy *enemy);
     glass_rgba_or_stream_alpha[i + 320].rgba[ch] = lut[6 + ch]
 
 #define MAKE_STREAM_LUT(layer, alpha) \
-    COL_GenerateTransparencyLUT(&colour_tree, lut + 6, alpha, \
-                                stream_blend_luts + ((layer) * 64 + i) * 256)
+    COL_GenerateTransparencyLUT(&bones_palette_tree, lut + 6, alpha, \
+                                light_luts + ((layer) * 64 + i) * 256)
 
 void STREAM_init(void);
 alien_data *STREAM_GetAlien(float depth, int layer);

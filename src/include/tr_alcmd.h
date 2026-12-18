@@ -7,8 +7,8 @@
 /* PS1 spelling where the PC operations also identify the object. */
 #define dampyvpn target_yaw
 #define dampyloc target_position
-#define bsphitpos shatter_position
-#define bsphitdir shatter_direction
+
+
 
 /* PC views within the shared alien_data record. */
 #pragma pack(1)

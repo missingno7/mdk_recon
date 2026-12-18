@@ -36,7 +36,7 @@ int g_sky_height;
 int g_sky_wrap_width;
 
 extern int backdrop_surface_count;
-extern int screen_green_mask;
+extern unsigned green_mask_16;
 extern RenderSurface *render_target;
 extern int video_left, video_top;
 
@@ -50,7 +50,7 @@ void backdrop_setup(void)
     byte *src;
     unsigned short *dest;
 
-    if (screen_green_mask == 0x3e0)
+    if (green_mask_16 == 0x3e0)
         palette_555(colors, 0, 256, texture_palette);
     else
         palette_565(colors, 0, 256, texture_palette);

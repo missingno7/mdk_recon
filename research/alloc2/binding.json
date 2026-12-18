@@ -1,0 +1,212 @@
+{
+  "catalog_names": [],
+  "object_data": {
+    "va": "004920d4",
+    "size": 4,
+    "section": "DGROUP",
+    "sites": [
+      "0046b419",
+      "0046b436",
+      "0046bd69",
+      "0046bd7e",
+      "0046bd84"
+    ],
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  "observed_binding": [
+    {
+      "name": "segment:_DATA",
+      "va": 4792532,
+      "source": "object-data"
+    }
+  ],
+  "ps1": {
+    "name": "timeofffloor",
+    "offset": 905107,
+    "storage": "static",
+    "code": 4,
+    "size": 0,
+    "unit": 5,
+    "overlay": 0,
+    "address": 2148238796,
+    "block": 1743,
+    "type": "int",
+    "storage_size": 4
+  },
+  "mac": {
+    "mac": {
+      "start": "38264",
+      "relative": [
+        "0c40 lbz r0, -0x658c(r2)",
+        "0c54 stw r3, -0x6588(r2)",
+        "0c64 lwz r0, -0x6588(r2)",
+        "0c68 cmpwi r0, 0xf",
+        "0c8c stw r21, -0x6588(r2)",
+        "0cd4 lwz r3, -0x6588(r2)",
+        "0d08 stw r0, -0x6588(r2)",
+        "0d0c lwz r0, -0x6588(r2)",
+        "0d10 cmpwi r0, 7"
+      ]
+    },
+    "cd": {
+      "start": "38260",
+      "relative": [
+        "0c40 lbz r0, -0x658c(r2)",
+        "0c54 stw r3, -0x6588(r2)",
+        "0c64 lwz r0, -0x6588(r2)",
+        "0c68 cmpwi r0, 0xf",
+        "0c8c stw r21, -0x6588(r2)",
+        "0cd4 lwz r3, -0x6588(r2)",
+        "0d08 stw r0, -0x6588(r2)",
+        "0d0c lwz r0, -0x6588(r2)",
+        "0d10 cmpwi r0, 7"
+      ]
+    }
+  },
+  "pc": {
+    "mdkd3d": {
+      "start": "0046ac4c",
+      "initial": 0,
+      "readers_and_writers": [
+        {
+          "field": "0046b419",
+          "insn": "0046b417",
+          "target": "004920d4",
+          "code": "cmp dword ptr [0x4920d4], 0xf"
+        },
+        {
+          "field": "0046b436",
+          "insn": "0046b434",
+          "target": "004920d4",
+          "code": "mov dword ptr [0x4920d4], edi"
+        },
+        {
+          "field": "0046bd69",
+          "insn": "0046bd67",
+          "target": "004920d4",
+          "code": "fild dword ptr [0x4920d4]"
+        },
+        {
+          "field": "0046bd7e",
+          "insn": "0046bd7c",
+          "target": "004920d4",
+          "code": "fistp dword ptr [0x4920d4]"
+        },
+        {
+          "field": "0046bd84",
+          "insn": "0046bd82",
+          "target": "004920d4",
+          "code": "cmp dword ptr [0x4920d4], 7"
+        }
+      ],
+      "camera": {
+        "start": "004174d0",
+        "reference_extent": 2584,
+        "operand_count": 171,
+        "same_EBP_operands_and_positions": true
+      },
+      "snow": {
+        "start": "0046ac4c",
+        "reference_extent": 4684,
+        "operand_count": 276,
+        "same_EBP_operands_and_positions": true
+      }
+    },
+    "mdk95": {
+      "start": "00467ed0",
+      "initial": 0,
+      "readers_and_writers": [
+        {
+          "field": "0046869d",
+          "insn": "0046869b",
+          "target": "0049bac8",
+          "code": "cmp dword ptr [0x49bac8], 0xf"
+        },
+        {
+          "field": "004686ba",
+          "insn": "004686b8",
+          "target": "0049bac8",
+          "code": "mov dword ptr [0x49bac8], edi"
+        },
+        {
+          "field": "00468fed",
+          "insn": "00468feb",
+          "target": "0049bac8",
+          "code": "fild dword ptr [0x49bac8]"
+        },
+        {
+          "field": "00469002",
+          "insn": "00469000",
+          "target": "0049bac8",
+          "code": "fistp dword ptr [0x49bac8]"
+        },
+        {
+          "field": "00469008",
+          "insn": "00469006",
+          "target": "0049bac8",
+          "code": "cmp dword ptr [0x49bac8], 7"
+        }
+      ],
+      "camera": {
+        "start": "004301e0",
+        "reference_extent": 2584,
+        "operand_count": 171,
+        "same_EBP_operands_and_positions": true
+      },
+      "snow": {
+        "start": "00467ed0",
+        "reference_extent": 4684,
+        "operand_count": 276,
+        "same_EBP_operands_and_positions": true
+      }
+    },
+    "mdk3dfx": {
+      "start": "00469c2c",
+      "initial": 0,
+      "readers_and_writers": [
+        {
+          "field": "0046a3f9",
+          "insn": "0046a3f7",
+          "target": "00492a18",
+          "code": "cmp dword ptr [0x492a18], 0xf"
+        },
+        {
+          "field": "0046a416",
+          "insn": "0046a414",
+          "target": "00492a18",
+          "code": "mov dword ptr [0x492a18], edi"
+        },
+        {
+          "field": "0046ad49",
+          "insn": "0046ad47",
+          "target": "00492a18",
+          "code": "fild dword ptr [0x492a18]"
+        },
+        {
+          "field": "0046ad5e",
+          "insn": "0046ad5c",
+          "target": "00492a18",
+          "code": "fistp dword ptr [0x492a18]"
+        },
+        {
+          "field": "0046ad64",
+          "insn": "0046ad62",
+          "target": "00492a18",
+          "code": "cmp dword ptr [0x492a18], 7"
+        }
+      ],
+      "camera": {
+        "start": "004319d0",
+        "reference_extent": 2584,
+        "operand_count": 171,
+        "same_EBP_operands_and_positions": true
+      },
+      "snow": {
+        "start": "00469c2c",
+        "reference_extent": 4684,
+        "operand_count": 276,
+        "same_EBP_operands_and_positions": true
+      }
+    }
+  }
+}

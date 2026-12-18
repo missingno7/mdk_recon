@@ -1,0 +1,418 @@
+[
+  {
+    "function": "calc_camera_",
+    "key": "17@0/4",
+    "role": "zang",
+    "required_ebp": "-18",
+    "compiled_ebp": "-1c",
+    "occupants_at_required_slot": [
+      "v dot product intermediate",
+      "positive pivot offset (lookval split)",
+      "positive hgt split",
+      "148@0/4",
+      "154@0/4",
+      "157@0/4"
+    ],
+    "decision": "zang spans both fall paths. A gap-35 exchange moves it ahead of the vertical delta, behind the scratch shared by the v dot product and the positive pivot.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        35,
+        97,
+        62,
+        "254@0/8"
+      ]
+    ]
+  },
+  {
+    "function": "calc_camera_",
+    "key": "226@0/4",
+    "role": "negative pivot zero (lookval split)",
+    "required_ebp": "-40",
+    "compiled_ebp": "-30",
+    "occupants_at_required_slot": [
+      "upper"
+    ],
+    "decision": "Writing zero to lookval on the negative pivot path splits off a fresh name at the second rough pass. The three-savings tie puts it before lower, the n projection and halfWidth.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "calc_camera_",
+    "key": "44@0/4",
+    "role": "upper",
+    "required_ebp": "-30",
+    "compiled_ebp": "-40",
+    "occupants_at_required_slot": [
+      "negative pivot zero (lookval split)"
+    ],
+    "decision": "The explicit upper bound ties the split zero and the lower bound on three savings. Its rank survives the last rough and size sorts.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "calc_camera_",
+    "key": "5@0/4",
+    "role": "sinta",
+    "required_ebp": "-1c",
+    "compiled_ebp": "-5c",
+    "occupants_at_required_slot": [
+      "zang"
+    ],
+    "decision": "The address passed to sincosd mandates dedicated space. It has no conflict savings. The trig declarations and the n and startpos field aliases set its late starting rank.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        70,
+        275,
+        205,
+        "100@0/8"
+      ],
+      [
+        18,
+        205,
+        187,
+        "121@0/8"
+      ],
+      [
+        18,
+        187,
+        169,
+        "252@0/8"
+      ],
+      [
+        18,
+        169,
+        151,
+        "270@0/8"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "588@0/4",
+    "role": "pathpause conversion",
+    "required_ebp": "-58",
+    "compiled_ebp": "-18",
+    "occupants_at_required_slot": [
+      "diff"
+    ],
+    "decision": "Direct short conversion adds late width aliases and a dword FISTP temporary before the conflict list. The temporary opens the first reusable slot.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "341@0/4",
+    "role": "t",
+    "required_ebp": "-18",
+    "compiled_ebp": "-1c",
+    "occupants_at_required_slot": [
+      "pathpause conversion",
+      "forward Y",
+      "fine lastd split",
+      "recovery oldy split",
+      "forward * DT"
+    ],
+    "decision": "Both path loops read and update t. It leads the conflict list at 130, behind the late conversion slot.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "348@0/4",
+    "role": "d",
+    "required_ebp": "-1c",
+    "compiled_ebp": "-24",
+    "occupants_at_required_slot": [
+      "t"
+    ],
+    "decision": "The coarse distance ties its fine split at 61. The split goes first, leaving the coarse value after it.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "349@0/4",
+    "role": "lastd",
+    "required_ebp": "-24",
+    "compiled_ebp": "-28",
+    "occupants_at_required_slot": [
+      "d"
+    ],
+    "decision": "The coarse previous distance survives at 41 after the fine interval splits off. Both distance values precede it.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "14@0/4",
+    "role": "tvpnz",
+    "required_ebp": "-28",
+    "compiled_ebp": "-2c",
+    "occupants_at_required_slot": [
+      "lastd"
+    ],
+    "decision": "The pitch target covers both step arms. Ten savings place it directly after the two passes of d and coarse lastd.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "16@0/4",
+    "role": "onfloor",
+    "required_ebp": "-2c",
+    "compiled_ebp": "-34",
+    "occupants_at_required_slot": [
+      "tvpnz"
+    ],
+    "decision": "The early floor flag and hitflags tie at nine savings. The last rough pass puts hitflags first.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "24@0/4",
+    "role": "ucontrol",
+    "required_ebp": "-34",
+    "compiled_ebp": "-38",
+    "occupants_at_required_slot": [
+      "onfloor"
+    ],
+    "decision": "The control flag follows both nine-savings flags at eight. It cannot share a block-local slot.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "22@0/4",
+    "role": "oldy",
+    "required_ebp": "-38",
+    "compiled_ebp": "-44",
+    "occupants_at_required_slot": [
+      "ucontrol"
+    ],
+    "decision": "The recovery write splits from oldy. The surviving original ties at seven with oldx and target_vup, behind both.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "150@0/4",
+    "role": "dotty",
+    "required_ebp": "-44",
+    "compiled_ebp": "-4c",
+    "occupants_at_required_slot": [
+      "oldy"
+    ],
+    "decision": "The floor-plane projection survives across the comparison and division. Its six-savings tie puts speed first.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "4@0/4",
+    "role": "diff",
+    "required_ebp": "-4c",
+    "compiled_ebp": "-58",
+    "occupants_at_required_slot": [
+      "dotty"
+    ],
+    "decision": "The heading difference ties both sound pointers at four. Both pointers precede it.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "131@0/4",
+    "role": "forward Y",
+    "required_ebp": "-58",
+    "compiled_ebp": "-18",
+    "occupants_at_required_slot": [
+      "diff"
+    ],
+    "decision": "Forward Y must coexist with X. It reaches the conversion slot before X is allocated. Their live ranges force different locations.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        241,
+        413,
+        172,
+        "262@0/8"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "490@0/4",
+    "role": "fine lastd split",
+    "required_ebp": "-58",
+    "compiled_ebp": "-18",
+    "occupants_at_required_slot": [
+      "diff"
+    ],
+    "decision": "The second loop gets a split lastd after the first rough pass. Its interval ends before the conversion, so it reuses that slot.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "488@0/4",
+    "role": "recovery oldy split",
+    "required_ebp": "-58",
+    "compiled_ebp": "-18",
+    "occupants_at_required_slot": [
+      "diff"
+    ],
+    "decision": "The split recovery Y interval starts after the conversion. It reuses that slot and overlaps recovery X, which then opens the other slot.",
+    "sort_swaps_gap_from_to_other": []
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "6@0/8",
+    "role": "uphill_speed",
+    "required_ebp": "-b0",
+    "compiled_ebp": "-90",
+    "occupants_at_required_slot": [
+      "451@0/8",
+      "444@0/8",
+      "314@0/8",
+      "364@0/8",
+      "356@0/8",
+      "39@0/8",
+      "448@0/8",
+      "225@0/8",
+      "202@0/8"
+    ],
+    "decision": "The named uphill comparison snapshot is eight bytes. The final size sort takes it ahead of the other pitch and speed snapshots.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        121,
+        182,
+        303,
+        "346@0/4"
+      ],
+      [
+        8,
+        303,
+        311,
+        "245@0/4"
+      ],
+      [
+        8,
+        311,
+        319,
+        "204@0/4"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "266@0/8",
+    "role": "vpnz second clamp",
+    "required_ebp": "-f0",
+    "compiled_ebp": "-98",
+    "occupants_at_required_slot": [
+      "vpnz first clamp"
+    ],
+    "decision": "The second comparison pair reloads vpnz and promotes it to double. It ties the side expression and the uphill snapshot.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        121,
+        180,
+        301,
+        "350@4/4"
+      ],
+      [
+        31,
+        301,
+        332,
+        "160@4/4"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "94@0/8",
+    "role": "pathangle for side",
+    "required_ebp": "-d8",
+    "compiled_ebp": "-a0",
+    "occupants_at_required_slot": [
+      "vpnz wrap after step"
+    ],
+    "decision": "Comparing pathangle with 0.0 generates a double also used by the side product. It follows the second pitch comparison.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        121,
+        181,
+        302,
+        "347@0/4"
+      ],
+      [
+        31,
+        302,
+        333,
+        "160@8/4"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "290@0/8",
+    "role": "vpnz wrap after step",
+    "required_ebp": "-98",
+    "compiled_ebp": "-d8",
+    "occupants_at_required_slot": [
+      "vpnz second clamp"
+    ],
+    "decision": "The post-step vpnz wrap has its own double. Its savings fall from four to three, behind auto acceleration and downhill speed.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        241,
+        164,
+        405,
+        "147@0/4"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "74@0/8",
+    "role": "pathangle neutral decay",
+    "required_ebp": "-a0",
+    "compiled_ebp": "-e8",
+    "occupants_at_required_slot": [
+      "pathangle for side"
+    ],
+    "decision": "The two neutral steering arms share a promoted angle across branches. Its high initial rank is displaced by the size sort.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        241,
+        154,
+        395,
+        "159@4/4"
+      ],
+      [
+        60,
+        395,
+        455,
+        "62@0/4"
+      ]
+    ]
+  },
+  {
+    "function": "DAMP_ControlSnowBoard_",
+    "key": "262@0/8",
+    "role": "vpnz first clamp",
+    "required_ebp": "-e8",
+    "compiled_ebp": "-f0",
+    "occupants_at_required_slot": [
+      "pathangle neutral decay"
+    ],
+    "decision": "The first pair of bounds shares a promoted vpnz. The size sort moves it behind the other visible eight-byte values.",
+    "sort_swaps_gap_from_to_other": [
+      [
+        241,
+        172,
+        413,
+        "131@0/4"
+      ],
+      [
+        60,
+        413,
+        473,
+        "25@0/4"
+      ],
+      [
+        15,
+        473,
+        458,
+        "158@0/12"
+      ]
+    ]
+  }
+]

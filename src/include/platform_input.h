@@ -50,7 +50,7 @@ struct DirectInputDevice { const DirectInputDeviceMethods *vt; };
 
 extern DirectInputDevice *di_mouse, *di_keyboard;
 extern int di_keyboard_acquired, di_mouse_acquired;
-extern int debug_window;
+extern int force_software;
 extern int cursor_buttons, cursor_dx, cursor_dy;
 
 void update_scan_code(int, int, int);

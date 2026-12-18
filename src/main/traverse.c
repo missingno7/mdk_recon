@@ -84,7 +84,7 @@ extern badguy enemies[80];
 #include "motion.h"
 
 extern int sniper_mode, damp_snipergo, eventState, scope_view, detail_toggle, camera_arena;
-extern float climb, fall_pitch, damp_vpn, damp_falling, pitch_adjust;
+extern float climb, fall_pitch, damp_vpn, pitch_adjust;
 extern float camera_shake, damp_sshakex, damp_sshakey, pivot_distance, pivot_height;
 extern Point3D damp_lastloc, eventPosition;
 extern int damp_enemies;
@@ -153,8 +153,8 @@ void calc_camera(void)
     }
     VIEW.vpn_ang = 90.0f - damp_vpn;
     sincosd(VIEW.vpn_ang, &sy, &cy);
-    if (damp_falling) {
-        fall_pitch = damp_falling * (2.0 / 3.0);
+    if (damp_loc.falling) {
+        fall_pitch = damp_loc.falling * (2.0 / 3.0);
         if (fall_pitch > 40.0f) fall_pitch = 40.0f;
     } else {
         if (fall_pitch > 0.0) fall_pitch -= g_timing.g_frame_dt * 40.0;
