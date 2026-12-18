@@ -1,0 +1,31 @@
+--- a/src/main/cdcheck.c
++++ b/src/main/cdcheck.c
+@@ -5,27 +5,27 @@
+ 
+ #include "gf_text.h"
+ #include "video.h"
+ #include "archive.h"
+ #include "mdkstate.h"
+ extern void frame_hook(void);
+ 
+ char cd_volume[32];
+ int cd_drive;
+ 
+ void find_cd_drive(void);
+ int cd_dialog(void);
+ 
+-/* UNRESOLVED: boundary needs review */
++/* Mac verify_cd(void), PC linkage check_cd, held entry 00479160. */
+ int check_cd(void)
+ {
+     int quit = 0;
+     for (;;) {
+         cd_drive = 0;
+         memset(cd_volume, 0, sizeof cd_volume);
+         find_cd_drive();
+         if (!cd_drive) {
+             show_error(gf_text_find("CD_NONE"));
+             return 0;
+         }
+         if (strmatchul(cd_volume, "MDK"))
+             return 1;

@@ -1,0 +1,17 @@
+--- a/src/share/gifwrite.c
++++ b/src/share/gifwrite.c
+@@ -35,13 +35,13 @@
+ static FILE *file;
+ static byte accum[256];
+ static int a_count;
+ static int n_bits, maxbits, maxcode, free_ent, clear_flg;
+ static int cur_accum, cur_bits, out_count;
+ 
+-/* UNRESOLVED: held */
++/* Reconstructed label, held entry 00420040. */
+ __inline void gif_write_bytes(int count, void *data)
+ {
+     fwrite(data, 1, count, file);
+ }
+ 
+ 

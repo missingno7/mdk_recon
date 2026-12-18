@@ -1,0 +1,24 @@
+[
+  {
+    "name": "processor_type", "expect": "absent", "kind": "func", "status": "confirmed",
+    "va": "0042db70", "provenance": "PC role, inferred spelling",
+    "evidence": "research/tumap/functions.csv processor and src/main/processor.c. CPUID, Intel/Cyrix/AMD strings at 00495934/44/54 and family result. See research/round3/r3e/REPORT.md."
+  },
+  {
+    "name": "init_direct_input", "expect": "absent", "kind": "func", "status": "confirmed",
+    "va": "0046ea04", "provenance": "PC role, inferred spelling",
+    "evidence": "wininput data_map, GUID_SysMouse and GUID_SysKeyboard at 0046ea46 and 0046eaa0 and two SetDataFormat calls. Identity only, SDK data proof remains separate."
+  },
+  {
+    "name": "verify_cd", "rename": "check_cd", "expect": "original-candidate", "kind": "func",
+    "status": "confirmed", "va": "00479160", "provenance": "PC role with Mac crosswalk, inferred C spelling",
+    "evidence": "research/tumap/functions.csv cdcheck, cdcheck.c data_map and CD_NONE/MDK strings. D14 three-image correspondence. No function or boundary claim."
+  },
+  {
+    "name": "MDK_Main", "expect": "original-candidate", "kind": "func", "status": "confirmed",
+    "va": "0040272c", "external": "_WinMain@16",
+    "abi_evidence": "Startup call 0047c37f, four WINAPI arguments and callee stack cleanup, matching main.c OMF PUBLIC.",
+    "provenance": "PC entry role and Mac crosswalk, inferred PC ABI",
+    "evidence": "D37 startup call and main.c data_map. Placement only for the separate D14 diagnostic."
+  }
+]

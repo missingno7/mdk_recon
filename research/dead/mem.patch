@@ -1,0 +1,17 @@
+--- a/src/main/mem.c
++++ b/src/main/mem.c
+@@ -27,13 +27,13 @@
+ static struct {
+     unsigned long largest, totalBytes, currentCount, currentBytes;
+     unsigned long maxBytes, totalCount, maxCount;
+     Packet root;
+ } heap;
+ #pragma pack()
+-/* UNRESOLVED: boundary needs review */
++/* Reconstructed label, held entry 00424540. */
+ void MemError(int code, char *msg)
+ {
+     debug_error(msg);
+ }
+ 
+ void MemBreak(void)

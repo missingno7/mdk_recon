@@ -1,0 +1,17 @@
+--- a/src/main/loadmto.c
++++ b/src/main/loadmto.c
+@@ -9,13 +9,13 @@
+ DirectoryEntry *g_mto_directory;
+ FILE *g_mto_file;
+ static byte *g_mto_buffer_cursor;
+ byte *g_arena_buffer;
+ int g_mto_arena_count;
+ 
+-/* UNRESOLVED: boundary needs review */
++/* Reconstructed label, held entry 004232b0. */
+ FILE *mto_file(void)
+ {
+     return g_mto_file;
+ }
+ 
+ void load_overlay_init(char *name, char *alias)

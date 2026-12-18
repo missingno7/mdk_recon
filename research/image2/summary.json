@@ -1,0 +1,467 @@
+{
+ "sections": {
+  "headers": {
+   "oracle": 1024,
+   "linked": 1024,
+   "different": 220,
+   "causes": {
+    "DOS stub and offset": 37,
+    "PE header shift": 160,
+    "timestamp": 4,
+    "PE sizes and offsets": 17,
+    "entry point": 2
+   }
+  },
+  "AUTO": {
+   "oracle": 578560,
+   "linked": 578560,
+   "different": 512355,
+   "causes": {
+    "undefined DGROUP": 4452,
+    "absolute .bss": 7061,
+    "absolute DGROUP": 9211,
+    "relative code": 8035,
+    "undefined .bss": 22451,
+    "open bodies": 16080,
+    "absolute AUTO": 1501,
+    "early size shift": 532,
+    "appended units": 4022,
+    "AUTO fill": 1150,
+    "downstream game shift": 359693,
+    "runtime code placement": 43740,
+    "SDK placement": 3230,
+    "SDK mouse flags": 7,
+    "movie code placement": 30612,
+    "undefined AUTO": 3,
+    "transfer placement": 575
+   }
+  },
+  ".idata": {
+   "oracle": 3584,
+   "linked": 3584,
+   "different": 0,
+   "causes": {}
+  },
+  "DGROUP": {
+   "oracle": 48640,
+   "linked": 43520,
+   "different": 42001,
+   "causes": {
+    "unpaired DGROUP": 3576,
+    "game data placement": 2747,
+    "absolute .bss": 6,
+    "absolute DGROUP": 526,
+    "absolute AUTO": 400,
+    "undefined .bss": 284,
+    "runtime data placement": 3145,
+    "data alignment": 88,
+    "CONST placement": 24754,
+    "movie DATA order": 6207,
+    "DGROUP file fill": 268
+   }
+  },
+  ".bss": {
+   "oracle": 0,
+   "linked": 0,
+   "different": 0,
+   "causes": {}
+  },
+  ".reloc": {
+   "oracle": 39424,
+   "linked": 19456,
+   "different": 38868,
+   "causes": {
+    "reloc block header": 1159,
+    "reloc undefined DGROUP": 2999,
+    "reloc retained in place": 2230,
+    "reloc undefined .bss": 15046,
+    "reloc open code": 2052,
+    "reloc ABSOLUTE padding": 138,
+    "reloc transported": 14946,
+    "reloc undefined AUTO": 2,
+    "reloc unpaired data": 64,
+    "reloc file fill": 232
+   }
+  }
+ },
+ "raw_causes": {
+  "DOS stub and offset": 37,
+  "PE header shift": 160,
+  "timestamp": 4,
+  "PE sizes and offsets": 17,
+  "entry point": 2,
+  "undefined DGROUP": 4452,
+  "absolute .bss": 7067,
+  "absolute DGROUP": 9737,
+  "relative code": 8035,
+  "undefined .bss": 22735,
+  "open bodies": 16080,
+  "absolute AUTO": 1900,
+  "early size shift": 532,
+  "appended units": 4022,
+  "AUTO fill": 1150,
+  "downstream game shift": 359693,
+  "runtime code placement": 43740,
+  "SDK placement": 3230,
+  "SDK mouse flags": 7,
+  "movie code placement": 30612,
+  "undefined AUTO": 3,
+  "transfer placement": 575,
+  "unpaired DGROUP": 3576,
+  "game data placement": 2747,
+  "runtime data placement": 3138,
+  "data alignment": 88,
+  "CONST placement": 24754,
+  "movie DATA order": 6191,
+  "DGROUP file fill": 267,
+  "raw offset only": 547,
+  "reloc block header": 1145,
+  "reloc undefined DGROUP": 2973,
+  "reloc retained in place": 2175,
+  "reloc undefined .bss": 14887,
+  "reloc open code": 2029,
+  "reloc ABSOLUTE padding": 135,
+  "reloc transported": 14809,
+  "reloc undefined AUTO": 2,
+  "reloc unpaired data": 64,
+  "reloc file fill": 232
+ },
+ "raw_different": 593549,
+ "section_different": 593444,
+ "headers": [
+  [
+   "e_lfanew",
+   128,
+   112
+  ],
+  [
+   "timestamp",
+   867692759,
+   1797587238
+  ],
+  [
+   "linker",
+   [
+    2,
+    18
+   ],
+   [
+    2,
+    18
+   ]
+  ],
+  [
+   "size_code",
+   578560,
+   578560
+  ],
+  [
+   "size_idata",
+   52224,
+   47104
+  ],
+  [
+   "size_udata",
+   1043968,
+   571904
+  ],
+  [
+   "entry_rva",
+   497484,
+   522948
+  ],
+  [
+   "size_image",
+   1724416,
+   1228800
+  ],
+  [
+   "checksum",
+   0,
+   0
+  ],
+  [
+   "stack_reserve",
+   80000,
+   80000
+  ],
+  [
+   "subsystem",
+   2,
+   2
+  ],
+  [
+   "relocation directory",
+   [
+    1683456,
+    39192
+   ],
+   [
+    1208320,
+    19384
+   ]
+  ],
+  [
+   "AUTO rva",
+   4096,
+   4096
+  ],
+  [
+   "AUTO rawsize",
+   578560,
+   578560
+  ],
+  [
+   "AUTO rawoff",
+   1024,
+   1024
+  ],
+  [
+   "AUTO extent",
+   581632,
+   581632
+  ],
+  [
+   ".idata rva",
+   585728,
+   585728
+  ],
+  [
+   ".idata rawsize",
+   3584,
+   3584
+  ],
+  [
+   ".idata rawoff",
+   579584,
+   579584
+  ],
+  [
+   ".idata extent",
+   4096,
+   4096
+  ],
+  [
+   "DGROUP rva",
+   589824,
+   589824
+  ],
+  [
+   "DGROUP rawsize",
+   48640,
+   43520
+  ],
+  [
+   "DGROUP rawoff",
+   583168,
+   583168
+  ],
+  [
+   "DGROUP extent",
+   49152,
+   45056
+  ],
+  [
+   ".bss rva",
+   638976,
+   634880
+  ],
+  [
+   ".bss rawsize",
+   1043968,
+   571904
+  ],
+  [
+   ".bss rawoff",
+   0,
+   0
+  ],
+  [
+   ".bss extent",
+   1044480,
+   573440
+  ],
+  [
+   ".reloc rva",
+   1683456,
+   1208320
+  ],
+  [
+   ".reloc rawsize",
+   39424,
+   19456
+  ],
+  [
+   ".reloc rawoff",
+   631808,
+   626688
+  ],
+  [
+   ".reloc extent",
+   40960,
+   20480
+  ]
+ ],
+ "operands": {
+  "undefined DGROUP": 1518,
+  "absolute .bss": 2579,
+  "absolute DGROUP": 4923,
+  "relative code": 6657,
+  "absolute AUTO": 943,
+  "undefined .bss": 7619,
+  "absolute .idata": 280,
+  "undefined AUTO": 1
+ },
+ "own_position_diffs": {
+  "undefined DGROUP": 4479,
+  "absolute .bss": 7102,
+  "absolute DGROUP": 9791,
+  "relative code": 8070,
+  "undefined .bss": 22810,
+  "open bodies": 16652,
+  "absolute AUTO": 1906,
+  "SDK mouse flags": 7,
+  "undefined AUTO": 3
+ },
+ "oracle_sites": {
+  "unpaired data": 32,
+  "undefined DGROUP": 1518,
+  "retained in place": 1162,
+  "undefined .bss": 7619,
+  "open code": 1042,
+  "transported": 7563,
+  "undefined AUTO": 1
+ },
+ "linked_sites": 9060,
+ "linked_open": 335,
+ "common_site_addresses": 1539,
+ "undefined": 612,
+ "undefined_sites": 9868,
+ "revision": "7879c0afdd54b97ab3207e0c1048253b3897c3d1",
+ "oracle": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+ "linked": "d80fecab611ffc7d616bbba224790e440a67078c40619d65959d80ddde2154b6",
+ "map_publics": 1807,
+ "order": [
+  "src/asm/pixel_remap.asm",
+  "src/main/sprite_draw.c",
+  "src/main/main.c",
+  "src/main/3d_sound.c",
+  "src/main/abortcon.c",
+  "src/share/allocenm.c",
+  "src/main/bni.c",
+  "src/share/blit_scale.c",
+  "src/main/chunks.c",
+  "src/main/col_lut.c",
+  "src/main/control.c",
+  "src/share/cyl_coll.c",
+  "src/main/debug.c",
+  "src/main/demo.c",
+  "src/share/derivs.c",
+  "src/main/endlev.c",
+  "src/main/drawbsp.c",
+  "src/share/drawobj.c",
+  "src/main/draw_scan.c",
+  "src/main/draw_tri.c",
+  "src/asm/raster_float.asm",
+  "src/asm/raster_line.asm",
+  "src/main/error.c",
+  "src/main/fall_3d.c",
+  "src/main/fan.c",
+  "src/share/findhit.c",
+  "src/main/fade.c",
+  "src/share/flic.c",
+  "src/main/gf_text.c",
+  "src/asm/clip600.asm",
+  "src/asm/masked_pixel.asm",
+  "src/main/gfx_rle.c",
+  "src/main/gfx_fade.c",
+  "src/main/traverse.c",
+  "src/main/gfx_rect.c",
+  "src/share/gifread.c",
+  "src/share/gifwrite.c",
+  "src/main/hud.c",
+  "src/main/input.c",
+  "src/main/interbsp.c",
+  "src/main/intro.c",
+  "src/main/keys.c",
+  "src/main/loading.c",
+  "src/share/loadmats.c",
+  "src/main/loadmto.c",
+  "src/main/mdkfopen.c",
+  "src/main/mdkinit.c",
+  "src/main/mem.c",
+  "src/main/memblock.c",
+  "src/main/message.c",
+  "src/main/optdispl.c",
+  "src/main/opthelp.c",
+  "src/main/options.c",
+  "src/main/optkey.c",
+  "src/main/optjoy.c",
+  "src/main/optload.c",
+  "src/main/optmenu.c",
+  "src/main/optmouse.c",
+  "src/main/optperf.c",
+  "src/main/optsave.c",
+  "src/main/optsound.c",
+  "src/main/optutil.c",
+  "src/main/password.c",
+  "src/main/pause.c",
+  "src/main/perfchec.c",
+  "src/main/picture_frame.c",
+  "src/share/ray_test.c",
+  "src/share/readbin.c",
+  "src/main/readcfg.c",
+  "src/main/savegame.c",
+  "src/main/setup_stub.c",
+  "src/main/soundset.c",
+  "src/main/stats.c",
+  "src/main/state_scale.c",
+  "src/main/stream.c",
+  "src/main/streamer.c",
+  "src/main/strmatch.c",
+  "src/main/timer.c",
+  "src/main/tr_alien.c",
+  "src/main/trig.c",
+  "src/main/tr_alcmd.c",
+  "src/asm/pixel_lookup.asm",
+  "src/asm/scan_words.asm",
+  "src/main/tr_alops.c",
+  "src/main/tr_bull.c",
+  "src/main/tr_damp.c",
+  "src/main/tr_pick.c",
+  "src/share/xform3d.c",
+  "src/share/winkeys.c",
+  "src/share/wininput.c",
+  "src/share/winsound.c",
+  "src/share/wintime.c",
+  "src/main/winvideo.c",
+  "src/share/window.c",
+  "src/d3d/palette.c",
+  "src/asm/scale_words.asm",
+  "src/d3d/d3d_execute.c",
+  "src/d3d/d3d_overlay.c",
+  "src/d3d/d3d_device.c",
+  "src/d3d/d3d_init.c",
+  "src/main/ddraw.c",
+  "src/d3d/texture.c",
+  "src/d3d/gfxtback.c",
+  "src/d3d/optd3d.c",
+  "src/main/finish.c",
+  "src/main/muse5.c",
+  "src/main/cdcheck.c",
+  "src/movie/mve_setup.c",
+  "src/asm/mve_vga.asm",
+  "src/movie/mve_player.c",
+  "src/movie/mve_context.c",
+  "src/asm/mve_decode.asm",
+  "src/main/draw_effect.c",
+  "src/main/gfx_span.c",
+  "src/main/password_shift.c",
+  "src/main/processor.c",
+  "src/main/strikean.c",
+  "src/share/float_raster_wrap.c",
+  "src/share/loadbsp.c",
+  "src/share/setupob.c"
+ ],
+ "transfer": "0048df78"
+}

@@ -1,0 +1,2265 @@
+module,symbol,basis,oracle,linked,delta,oracle_size,linked_size,different,extent
+src/asm/pixel_remap.asm,pixel_remap_,MAP,00401010,00401010,0,772,772,5,inventory
+src/main/sprite_draw.c,_sprite_material,local,0049c010,0049b010,-4096,56,56,0,zero fill
+src/main/sprite_draw.c,_sprite_pixels,local,0049c048,0049b048,-4096,216000,216000,0,zero fill
+src/main/sprite_draw.c,rle_bounds_,MAP,00401320,00401320,0,324,324,0,inventory
+src/main/sprite_draw.c,draw_damp_anim_,MAP,00401464,00401464,0,100,100,6,inventory
+src/main/sprite_draw.c,draw_anim_,MAP,004014c8,004014c8,0,80,80,2,inventory
+src/main/sprite_draw.c,rle_draw_mirrored_,MAP,00401518,00401518,0,168,168,8,inventory
+src/main/sprite_draw.c,init_sprite_texture_,MAP,004015c0,004015c0,0,100,100,12,inventory
+src/main/sprite_draw.c,free_sprite_texture_,MAP,00401624,00401624,0,20,20,3,inventory
+src/main/sprite_draw.c,damp_sprite_draw_d3d_,MAP,00401638,00401638,0,860,860,35,inventory
+src/main/sprite_draw.c,rle_blit_to_texture_,MAP,00401994,00401994,0,736,736,0,inventory
+src/main/sprite_draw.c,_sprite_materials,local,00490014,00490004,-16,4,4,1,to next public/end
+src/main/sprite_draw.c,_sprite_depth,MAP,004d0c08,004cfc08,-4096,4,4,0,zero fill
+src/main/main.c,event_loop_,MAP,00401cb8,00401cb8,0,1548,1548,367,inventory
+src/main/main.c,init_palette_,local,004022c4,004022c4,0,72,72,9,inventory
+src/main/main.c,match_option_,local,0040230c,0040230c,0,92,92,4,inventory
+src/main/main.c,parse_option_,local,00402368,00402368,0,872,872,128,inventory
+src/main/main.c,parse_command_line_,local,004026d0,004026d0,0,92,92,6,inventory
+src/main/main.c,_WinMain@16,MAP,0040272c,0040272c,0,856,856,248,inventory
+src/main/main.c,QuitGame_,MAP,00402a84,00402a84,0,52,52,10,inventory
+src/main/main.c,matherr_,MAP,00402ab8,00402ab8,0,108,108,7,inventory
+src/main/main.c,rndint_,MAP,00402b24,00402b24,0,23,23,2,inventory
+src/main/3d_sound.c,SOUND_Init_,MAP,00402b40,00402b40,0,220,220,61,inventory
+src/main/3d_sound.c,SOUND_UnInit_,MAP,00402c1c,00402c1c,0,48,48,8,inventory
+src/main/3d_sound.c,SOUND_SetConicSpace_,MAP,00402c4c,00402c4c,0,24,24,6,inventory
+src/main/3d_sound.c,SOUND_SetSphereSpace_,MAP,00402c64,00402c64,0,24,24,6,inventory
+src/main/3d_sound.c,get_config_vol_,local,00402c7c,00402c7c,0,60,60,6,inventory
+src/main/3d_sound.c,SOUND_ReleaseDup_,local,00402cb8,00402cb8,0,76,76,9,inventory
+src/main/3d_sound.c,SOUND_StopDup_,MAP,00402d04,00402d04,0,88,88,10,inventory
+src/main/3d_sound.c,SOUND_StopOne_,MAP,00402d5c,00402d5c,0,60,60,9,inventory
+src/main/3d_sound.c,SOUND_IsPlayingOne_,MAP,00402d98,00402d98,0,24,24,0,inventory
+src/main/3d_sound.c,SOUND_Start3DDup_,MAP,00402db0,00402db0,0,296,296,8,inventory
+src/main/3d_sound.c,SOUND_Start3DOne_,MAP,00402ed8,00402ed8,0,48,48,0,inventory
+src/main/3d_sound.c,SOUND_SpotEffectDup_,MAP,00402f08,00402f08,0,208,208,6,inventory
+src/main/3d_sound.c,SOUND_SpotEffectOne_,MAP,00402fd8,00402fd8,0,44,44,0,inventory
+src/main/3d_sound.c,SOUND_SpotEffectDupFreq_,MAP,00403004,00403004,0,200,200,6,inventory
+src/main/3d_sound.c,SOUND_SpotEffectOneFreq_,MAP,004030cc,004030cc,0,72,72,2,inventory
+src/main/3d_sound.c,SOUND_NewVolume_,MAP,00403114,00403114,0,76,76,11,inventory
+src/main/3d_sound.c,SOUND_Pause_,MAP,00403160,00403160,0,60,60,11,inventory
+src/main/3d_sound.c,SOUND_PauseAllButMusic_,MAP,0040319c,0040319c,0,68,68,11,inventory
+src/main/3d_sound.c,SOUND_Resume_,MAP,004031e0,004031e0,0,64,64,11,inventory
+src/main/3d_sound.c,SOUND_Silence_,MAP,00403220,00403220,0,52,52,9,inventory
+src/main/3d_sound.c,SOUND_GetSound_,local,00403254,00403254,0,84,84,24,inventory
+src/main/3d_sound.c,SOUND_GetPlay_,MAP,004032a8,004032a8,0,64,64,11,inventory
+src/main/3d_sound.c,SOUND_SetVolume_,MAP,004032e8,004032e8,0,52,52,2,inventory
+src/main/3d_sound.c,SOUND_FinishedCallback_,MAP,0040331c,0040331c,0,44,44,0,inventory
+src/main/3d_sound.c,SOUND_Process_,MAP,00403348,00403348,0,308,308,30,inventory
+src/main/3d_sound.c,SOUND_ProcessSound_,local,0040347c,0040347c,0,724,724,74,inventory
+src/main/3d_sound.c,SOUND_ProcessConicSound_,local,00403750,00403750,0,812,812,76,inventory
+src/main/3d_sound.c,SOUND_Load_,MAP,00403a7c,00403a7c,0,324,324,21,inventory
+src/main/3d_sound.c,SOUND_UnLoad_,MAP,00403bc0,00403bc0,0,84,84,10,inventory
+src/main/3d_sound.c,SOUND_UnLoadAll_,MAP,00403c14,00403c14,0,36,36,2,inventory
+src/main/3d_sound.c,SOUND_Lookup_,MAP,00403c38,00403c38,0,48,48,4,inventory
+src/main/3d_sound.c,_sound_mode,local,004d1b58,004cfc10,-8008,7888,7888,0,zero fill
+src/main/abortcon.c,options_item_,local,00403c70,00403c70,0,136,136,12,inventory
+src/main/abortcon.c,abortconfirm_init_,MAP,00403cf8,00403cf8,0,124,124,29,inventory
+src/main/abortcon.c,abortconfirm_resetpalette_,local,00403d74,00403d74,0,72,72,9,inventory
+src/main/abortcon.c,abortconfirm_no_,local,00403dbc,00403dbc,0,76,76,12,inventory
+src/main/abortcon.c,abortconfirm_yes_,local,00403e08,00403e08,0,172,172,49,inventory
+src/main/abortcon.c,abortconfirm_action_,MAP,00403eb4,00403eb4,0,454,454,80,inventory
+src/main/abortcon.c,_abort_palette,local,0049005c,0049000c,-80,4,4,0,to next public/end
+src/main/abortcon.c,_selection,local,004d3a30,004d1ae0,-8016,4,4,0,zero fill
+src/share/allocenm.c,free_enemy_,MAP,00404080,00404080,0,96,96,8,inventory
+src/share/allocenm.c,alloc_enemy_,MAP,004040e0,004040e0,0,8,8,0,inventory
+src/share/allocenm.c,enemy_resolve_,MAP,004040e8,004040e8,0,160,160,7,inventory
+src/share/allocenm.c,make_blit_enemy_clone_,MAP,00404188,00404188,0,492,492,35,inventory
+src/share/allocenm.c,make_enemy_clone_,MAP,00404374,00404374,0,352,352,22,inventory
+src/share/allocenm.c,free_enemy_clone_,MAP,004044d4,004044d4,0,105,105,15,inventory
+src/main/bni.c,open_archive_,MAP,00404540,00404540,0,28,28,6,inventory
+src/main/bni.c,open_local_archive_,MAP,0040455c,0040455c,0,28,28,6,inventory
+src/main/bni.c,binfile_init_level_,MAP,00404578,00404578,0,28,28,6,inventory
+src/main/bni.c,binfile_finit_,MAP,00404594,00404594,0,20,20,2,inventory
+src/main/bni.c,binfile_check_,MAP,004045a8,004045a8,0,76,76,6,inventory
+src/main/bni.c,binfile_find_,MAP,004045f4,004045f4,0,36,36,0,inventory
+src/main/bni.c,binfile_get_raw_,MAP,00404618,00404618,0,16,16,0,inventory
+src/main/bni.c,binfile_get_file_,MAP,00404628,00404628,0,20,20,0,inventory
+src/main/bni.c,binfile_get_abb_,MAP,0040463c,0040463c,0,20,20,0,inventory
+src/main/bni.c,binfile_get_bmsz_,MAP,00404650,00404650,0,52,52,0,inventory
+src/main/bni.c,_archive,local,004d3a40,004d1ae4,-8028,4,4,0,zero fill
+src/share/blit_scale.c,blit_scaled_to_frame_,MAP,00404690,00404690,0,616,616,26,inventory
+src/share/blit_scale.c,blit_scaled_to_buffer_,MAP,004048f8,004048f8,0,519,519,0,inventory
+src/main/chunks.c,_slime_uvs,local,004d3a50,004d1af0,-8032,1280,1280,0,zero fill
+src/main/chunks.c,_blituv,local,004d3f50,004d1ff0,-8032,2048,2048,0,zero fill
+src/main/chunks.c,_slimemat,local,004d4750,004d27f0,-8032,280,280,0,zero fill
+src/main/chunks.c,_bubmats,local,004d4868,004d2908,-8032,112,112,0,zero fill
+src/main/chunks.c,_trailmat,local,004d48d8,004d2978,-8032,56,56,0,zero fill
+src/main/chunks.c,_bubuvs,local,004d4910,004d29b0,-8032,128,128,0,zero fill
+src/main/chunks.c,_trail_texcoords,local,004d4990,004d2a30,-8032,128,128,0,zero fill
+src/main/chunks.c,_blit_mat,local,004d4a10,004d2ab0,-8032,448,448,0,zero fill
+src/main/chunks.c,_bubdim,local,004d4bd0,004d2c70,-8032,24,24,0,zero fill
+src/main/chunks.c,_bubble,local,004d4be8,004d2c88,-8032,8,8,0,zero fill
+src/main/chunks.c,_blit_mat_count,local,004d4bf0,004d2c90,-8032,4,4,0,zero fill
+src/main/chunks.c,_slimedim,local,004d4bf4,004d2c94,-8032,60,60,0,zero fill
+src/main/chunks.c,_slime,local,004d4c30,004d2cd0,-8032,20,20,0,zero fill
+src/main/chunks.c,_trailanim,local,004d4c44,004d2ce4,-8032,4,4,0,zero fill
+src/main/chunks.c,_traildim,local,004d4c48,004d2ce8,-8032,12,12,0,zero fill
+src/main/chunks.c,_chunks,local,004d4c54,004d2cf4,-8032,4,4,0,zero fill
+src/main/chunks.c,_wmibtex,MAP,004d4c58,004d2cf8,-8032,4,4,0,zero fill
+src/main/chunks.c,CHUNK_FindBitmap_,MAP,00404b30,00404b30,0,64,64,2,inventory
+src/main/chunks.c,CHUNK_Init_,MAP,00404b70,00404b70,0,292,292,71,inventory
+src/main/chunks.c,CHUNK_BuildBlit_,local,00404c94,00404c94,0,500,500,13,inventory
+src/main/chunks.c,CHUNK_InitBlits_,MAP,00404e88,00404e88,0,204,204,26,inventory
+src/main/chunks.c,CHUNK_GetBlit_,MAP,00404f54,00404f54,0,200,200,24,inventory
+src/main/chunks.c,CHUNK_UnInit_,MAP,0040501c,0040501c,0,284,284,60,inventory
+src/main/chunks.c,CHUNK_GetNewChunk_,MAP,00405138,00405138,0,280,280,12,inventory
+src/main/chunks.c,CHUNK_ReleaseChunk_,MAP,00405250,00405250,0,132,132,12,inventory
+src/main/chunks.c,CHUNK_Setup_,MAP,004052d4,004052d4,0,888,888,66,inventory
+src/main/chunks.c,CHUNK_CreateTriangle_,MAP,0040564c,0040564c,0,692,692,20,inventory
+src/main/chunks.c,CHUNK_SetupDebris_,MAP,00405900,00405900,0,580,580,52,inventory
+src/main/chunks.c,CHUNK_SetupTempDebris_,MAP,00405b44,00405b44,0,620,620,34,inventory
+src/main/chunks.c,face_normal_,MAP,00405db0,00405db0,0,240,240,0,inventory
+src/main/chunks.c,CHUNK_ProcessChunkList_,MAP,00405ea0,00405ea0,0,356,356,8,inventory
+src/main/chunks.c,CHUNK_ProcessSmokeDropper_,MAP,00406004,00406004,0,108,108,3,inventory
+src/main/chunks.c,CHUNK_CreateSmoke_,MAP,00406070,00406070,0,360,360,12,inventory
+src/main/chunks.c,CHUNK_Process_,MAP,004061d8,004061d8,0,604,604,25,inventory
+src/main/chunks.c,CHUNK_CreateBubble_,MAP,00406434,00406434,0,348,348,22,inventory
+src/main/chunks.c,CHUNK_ProcessBubble_,MAP,00406590,00406590,0,552,552,42,inventory
+src/main/chunks.c,CHUNK_CreateWound_,MAP,004067b8,004067b8,0,340,340,14,inventory
+src/main/chunks.c,CHUNK_ProcessWound_,MAP,0040690c,0040690c,0,560,560,24,inventory
+src/main/chunks.c,CHUNK_CreateSlime_,MAP,00406b3c,00406b3c,0,400,400,20,inventory
+src/main/chunks.c,CHUNK_DestroyDebris_,MAP,00406ccc,00406ccc,0,344,344,2,inventory
+src/main/chunks.c,CHUNK_Draw_,MAP,00406e24,00406e24,0,548,548,29,inventory
+src/main/chunks.c,CHUNK_DrawBlit_,MAP,00407048,00407048,0,844,844,42,inventory
+src/main/chunks.c,CHUNK_DrawDebris_,MAP,00407394,00407394,0,136,136,21,inventory
+src/main/chunks.c,CHUNK_CreateStreamer_,MAP,0040741c,0040741c,0,456,456,10,inventory
+src/main/chunks.c,CHUNK_SpawnStreamer_,local,004075e4,004075e4,0,400,400,6,inventory
+src/main/chunks.c,CHUNK_RunStreamerStart_,local,00407774,00407774,0,512,512,33,inventory
+src/main/chunks.c,CHUNK_RunStreamer_,local,00407974,00407974,0,1176,1176,51,inventory
+src/main/chunks.c,CHUNK_DrawStreamer_,MAP,00407e0c,00407e0c,0,32,32,5,inventory
+src/main/chunks.c,CHUNK_CheckMoveAndChangeArenas_,local,00407e2c,00407e2c,0,203,203,17,inventory
+src/main/chunks.c,_processing_chunk,local,004900f8,004900a0,-88,4,4,0,to next public/end
+src/main/chunks.c,_unusedchunks,local,004d4c5c,004d2cfc,-8032,426,426,0,zero fill
+src/main/col_lut.c,_nodes,local,004900fc,004900a4,-88,4,4,0,to next public/end
+src/main/col_lut.c,_colour_tree,MAP,00490100,004900a8,-88,1064,1064,0,to next public/end
+src/main/col_lut.c,COL_Init_,MAP,00407f00,00407f00,0,56,56,7,inventory
+src/main/col_lut.c,COL_Reset_,MAP,00407f38,00407f38,0,80,80,4,inventory
+src/main/col_lut.c,free_colour_tree_,MAP,00407f88,00407f88,0,24,24,3,inventory
+src/main/col_lut.c,COL_GeneratePaletteTree_,MAP,00407fa0,00407fa0,0,124,124,2,inventory
+src/main/col_lut.c,insert_colour_,MAP,0040801c,0040801c,0,248,248,0,inventory
+src/main/col_lut.c,free_colour_node_,MAP,00408114,00408114,0,68,68,4,inventory
+src/main/col_lut.c,COL_GetNode_,MAP,00408158,00408158,0,76,76,8,inventory
+src/main/col_lut.c,COL_GenerateTransparencyLUT_,MAP,004081a4,004081a4,0,160,160,0,inventory
+src/main/col_lut.c,COL_FindColour_,MAP,00408244,00408244,0,158,158,4,inventory
+src/main/col_lut.c,_neighbours,local,00490528,004904d0,-88,7,7,0,to next public/end
+src/main/col_lut.c,_free_nodes,local,004d4e10,004d2eb0,-8032,4,4,0,zero fill
+src/main/control.c,parse_ctl_init_,MAP,004082f0,004082f0,0,28,28,6,inventory
+src/main/control.c,do_ctl_init_,local,0040830c,0040830c,0,8,8,0,inventory
+src/main/control.c,frame_hook_,MAP,00408314,00408314,0,8,8,0,inventory
+src/main/control.c,input_read_axes_,MAP,00408334,00408334,0,3784,3784,768,inventory
+src/main/control.c,control_endlev_,MAP,004091fc,004091fc,0,116,116,36,inventory
+src/main/control.c,control_freefall_,MAP,00409270,00409270,0,220,220,62,inventory
+src/main/control.c,control_stream_,MAP,0040934c,0040934c,0,135,135,40,inventory
+src/main/control.c,_ctl_init,local,00490570,004904d8,-152,8,8,0,to next public/end
+src/share/cyl_coll.c,_sweep_state_start,MAP,004d4e30,004d2eb4,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_nodes,local,004d4e34,004d2eb8,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_firstcolltime,local,004d4e38,004d2ebc,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_allow_slide,local,004d4e3c,004d2ec0,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_cylmag,local,004d4e40,004d2ec4,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_tlist,local,004d4e44,004d2ec8,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_endpos,local,004d4e48,004d2ecc,-8060,12,12,0,zero fill
+src/share/cyl_coll.c,_stopmevalue,local,004d4e54,004d2ed8,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_maxslidedot,local,004d4e58,004d2edc,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_slid,local,004d4e5c,004d2ee0,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_hitpln,local,004d4e60,004d2ee4,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_origdir,local,004d4e64,004d2ee8,-8060,12,12,0,zero fill
+src/share/cyl_coll.c,_hittri,local,004d4e70,004d2ef4,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_dir,local,004d4e74,004d2ef8,-8060,12,12,0,zero fill
+src/share/cyl_coll.c,_startpos,local,004d4e80,004d2f04,-8060,12,12,0,zero fill
+src/share/cyl_coll.c,cyl_bsp_coll_,MAP,004093e0,004093e0,0,660,660,130,inventory
+src/share/cyl_coll.c,cyl_bsp_col_plane_,MAP,00409674,00409674,0,12,12,2,inventory
+src/share/cyl_coll.c,cyl_bsp_coll_node_,MAP,00409680,00409680,0,1472,1472,130,inventory
+src/share/cyl_coll.c,bsp_leaf_tri_test_,MAP,00409c40,00409c40,0,172,172,4,inventory
+src/share/cyl_coll.c,plane_pushout_,MAP,00409cec,00409cec,0,128,128,0,inventory
+src/share/cyl_coll.c,plane_pushout_xy_,MAP,00409d6c,00409d6c,0,116,116,0,inventory
+src/share/cyl_coll.c,cyl_pt_in_tri_,MAP,00409de0,00409de0,0,1264,1264,6,inventory
+src/share/cyl_coll.c,_vlist,local,004d4e8c,004d2f10,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_hitpos,local,004d4e90,004d2f14,-8060,12,12,0,zero fill
+src/share/cyl_coll.c,_callback,local,004d4e9c,004d2f20,-8060,4,4,0,zero fill
+src/share/cyl_coll.c,_cylinder,local,004d4ea0,004d2f24,-8060,12,12,0,zero fill
+src/share/cyl_coll.c,_slidepos,local,004d4eac,004d2f30,-8060,12,12,0,zero fill
+src/main/debug.c,debug_error_,MAP,0040a2d0,0040a2d0,0,80,80,20,inventory
+src/main/debug.c,show_error_,MAP,0040a320,0040a320,0,60,60,8,inventory
+src/main/debug.c,clear_error_log_,MAP,0040a35c,0040a35c,0,20,20,5,inventory
+src/main/debug.c,report_debug_errors_,MAP,0040a370,0040a370,0,36,36,7,inventory
+src/main/debug.c,file_open_error_,MAP,0040a394,0040a394,0,56,56,5,inventory
+src/main/debug.c,data_find_error_,MAP,0040a3cc,0040a3cc,0,56,56,5,inventory
+src/main/debug.c,file_io_error_,MAP,0040a404,0040a404,0,56,56,5,inventory
+src/main/debug.c,FatalError_,MAP,0040a43c,0040a43c,0,22,22,0,inventory
+src/main/debug.c,_errors_logged,local,00490590,004904f8,-152,4,4,0,to next public/end
+src/main/debug.c,_show_errors,local,00490594,004904fc,-152,4,4,0,to next public/end
+src/main/demo.c,stopDemo_,MAP,0040a460,0040a460,0,72,72,24,inventory
+src/main/demo.c,resetDemo_,MAP,0040a4a8,0040a4a8,0,116,116,29,inventory
+src/main/demo.c,nextDemo_,MAP,0040a51c,0040a51c,0,436,436,82,inventory
+src/main/demo.c,startDemo_,MAP,0040a6d0,0040a6d0,0,80,80,17,inventory
+src/main/demo.c,waitDemo_,MAP,0040a720,0040a720,0,100,100,28,inventory
+src/share/derivs.c,CompElementDeriv_,MAP,0040a790,0040a790,0,60,60,0,inventory
+src/share/derivs.c,CompDeriv_,local,0040a7cc,0040a7cc,0,256,256,4,inventory
+src/share/derivs.c,CompAllDerivsClosed_,MAP,0040a8cc,0040a8cc,0,140,140,0,inventory
+src/share/derivs.c,CompAllDerivsOpen_,MAP,0040a958,0040a958,0,129,129,0,inventory
+src/main/endlev.c,ENDLEV_Init_,MAP,0040a9e0,0040a9e0,0,684,684,177,inventory
+src/main/endlev.c,ENDLEV_finit_,MAP,0040ac8c,0040ac8c,0,60,60,13,inventory
+src/main/endlev.c,ENDLEV_SortPolyIn_,MAP,0040acc8,0040acc8,0,212,212,12,inventory
+src/main/endlev.c,ENDLEV_Run_,MAP,0040ad9c,0040ad9c,0,256,256,61,inventory
+src/main/endlev.c,ENDLEV_ActivatePolygon_,MAP,0040ae9c,0040ae9c,0,256,256,19,inventory
+src/main/endlev.c,splitPoly_,MAP,0040af9c,0040af9c,0,668,668,40,inventory
+src/main/endlev.c,delayPoly_,MAP,0040b238,0040b238,0,72,72,2,inventory
+src/main/endlev.c,ENDPOLY_Rise_,MAP,0040b280,0040b280,0,168,168,15,inventory
+src/main/endlev.c,ENDPOLY_GetAvgPnt_,MAP,0040b328,0040b328,0,60,60,2,inventory
+src/main/endlev.c,ENDPOLY_RotateMe_,MAP,0040b364,0040b364,0,104,104,8,inventory
+src/main/endlev.c,tumblePoly_,MAP,0040b3cc,0040b3cc,0,108,108,2,inventory
+src/main/endlev.c,ENDLEV_PlacePolys_,MAP,0040b438,0040b438,0,176,172,117,inventory
+src/main/endlev.c,ENDLEV_DrawPoly_,MAP,0040b4e8,0040b4e4,-4,112,112,10,inventory
+src/main/endlev.c,ENDLEV_HandleDamp_,MAP,0040b558,0040b554,-4,657,657,195,inventory
+src/main/drawbsp.c,_bspexplode,local,004d5350,004d2f40,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_bspqmaxareasqd,local,004d5354,004d2f44,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_bsphitdir,MAP,004d5358,004d2f48,-9232,12,12,0,zero fill
+src/main/drawbsp.c,_bsphitmovespeed,local,004d5364,004d2f54,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_quitshatter,local,004d5368,004d2f58,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_bspmaxdist2hit2,local,004d536c,004d2f5c,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_bsphitlife,local,004d5370,004d2f60,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_bsphitpos,MAP,004d5374,004d2f64,-9232,12,12,0,zero fill
+src/main/drawbsp.c,_force_edge_color,MAP,00490c68,00490500,-1896,4,4,0,to next public/end
+src/main/drawbsp.c,draw_trilist_,MAP,0040b7f0,0040b7f0,0,416,416,33,inventory
+src/main/drawbsp.c,DrawObjects_,MAP,0040b990,0040b990,0,108,108,17,inventory
+src/main/drawbsp.c,draw_bsp_node_,MAP,0040b9fc,0040b9fc,0,856,856,37,inventory
+src/main/drawbsp.c,xget_inter_,MAP,0040bd54,0040bd54,0,136,136,0,inventory
+src/main/drawbsp.c,BSP_PlaceObjects_,MAP,0040bddc,0040bddc,0,2008,2008,29,inventory
+src/main/drawbsp.c,BSP_PutObjectAtNode_,MAP,0040c5b4,0040c5b4,0,100,100,3,inventory
+src/main/drawbsp.c,draw_bsp_,MAP,0040c618,0040c618,0,100,100,14,inventory
+src/main/drawbsp.c,bsp_set_vis_,MAP,0040c694,0040c694,0,340,340,0,inventory
+src/main/drawbsp.c,bsp_setcolour_,MAP,0040c7e8,0040c7e8,0,64,64,0,inventory
+src/main/drawbsp.c,bsp_shatter_,MAP,0040c828,0040c828,0,952,952,56,inventory
+src/main/drawbsp.c,bsp_shattertriangle_,MAP,0040cbe0,0040cbe0,0,1076,1076,203,inventory
+src/main/drawbsp.c,bsp_shattertriangle_UV_,MAP,0040d014,0040d014,0,1112,1112,177,inventory
+src/main/drawbsp.c,bsp_reset_visibility_,MAP,0040d46c,0040d46c,0,244,244,0,inventory
+src/main/drawbsp.c,BSP_RegisterHit_,MAP,0040d560,0040d560,0,338,338,10,inventory
+src/main/drawbsp.c,_dampobjlist,local,00490c6c,00490504,-1896,4,4,0,to next public/end
+src/main/drawbsp.c,_bsphitarena,local,004d5380,004d2f70,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_vertlist,local,004d5384,004d2f74,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_nobjs,local,004d5388,004d2f78,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_nodelist,local,004d538c,004d2f7c,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_trilist,local,004d5390,004d2f80,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_vrp,local,004d5394,004d2f84,-9232,4,4,0,zero fill
+src/main/drawbsp.c,_objlist,local,004d5398,004d2f88,-9232,104,104,0,zero fill
+src/share/drawobj.c,_sort_records,local,004d5400,004d2ff0,-9232,65536,65536,0,zero fill
+src/share/drawobj.c,_polysort_list,local,004e5400,004e2ff0,-9232,16384,16384,0,zero fill
+src/share/drawobj.c,_ntfverts,MAP,00490c70,00490508,-1896,4,4,0,to next public/end
+src/share/drawobj.c,_vstatestackindex,MAP,00490c74,0049050c,-1896,4,4,0,to next public/end
+src/share/drawobj.c,_tf_base,MAP,00490c78,00490510,-1896,4,4,2,to next public/end
+src/share/drawobj.c,DRAW_SetSortType_,MAP,0040daf0,0040d6c0,-1072,12,12,2,inventory
+src/share/drawobj.c,DRAW_PushVertexSpaceState_,MAP,0040dafc,0040d6cc,-1072,76,76,16,inventory
+src/share/drawobj.c,DRAW_PopVertexSpaceState_,MAP,0040db48,0040d718,-1072,76,76,16,inventory
+src/share/drawobj.c,DRAW_GetVertexSpace_,MAP,0040db94,0040d764,-1072,152,152,27,inventory
+src/share/drawobj.c,DRAW_ReleaseVertexSpace_,MAP,0040dc2c,0040d7fc,-1072,96,96,16,inventory
+src/share/drawobj.c,compare_,local,0040dc8c,0040d85c,-1072,20,20,0,inventory
+src/share/drawobj.c,DRAW_objects_,MAP,0040dca0,0040d870,-1072,888,888,33,inventory
+src/share/drawobj.c,DRAW_objects_nosort_,MAP,0040e018,0040dbe8,-1072,556,556,6,inventory
+src/share/drawobj.c,DRAW_CreateDummyPolyInList_,MAP,0040e244,0040de14,-1072,188,188,42,inventory
+src/share/drawobj.c,DRAW_CreatePolyList_,MAP,0040e300,0040ded0,-1072,736,736,31,inventory
+src/share/drawobj.c,DRAW_ClearPolyList_,MAP,0040e5e0,0040e1b0,-1072,20,20,3,inventory
+src/share/drawobj.c,DRAW_SortAndDrawPolyList_,MAP,0040e5f4,0040e1c4,-1072,208,208,33,inventory
+src/share/drawobj.c,DRAW_bsp_line_,MAP,0040e6c4,0040e294,-1072,91,91,14,inventory
+src/share/drawobj.c,_sort_type,local,00490c7c,00490514,-1896,4,4,0,to next public/end
+src/share/drawobj.c,_vstackbaseptr,MAP,004e9400,004e6ff0,-9232,32,32,0,zero fill
+src/share/drawobj.c,_vstacknverts,MAP,004e9420,004e7010,-9232,32,32,0,zero fill
+src/share/drawobj.c,_tfverts,MAP,004e9440,004e7030,-9232,98304,98304,0,zero fill
+src/share/drawobj.c,_nsorts,MAP,00501440,004ff030,-9232,4,4,0,zero fill
+src/main/draw_scan.c,draw_scan_,MAP,0040e720,0040e2f0,-1072,69,69,7,inventory
+src/main/draw_tri.c,draw_tri_,MAP,0040e770,0040e340,-1072,3880,3880,40,inventory
+src/main/draw_tri.c,draw_line_3d_,MAP,0040f698,0040f268,-1072,807,807,13,inventory
+src/main/draw_tri.c,_draw_tri_materials,MAP,00501450,004ff040,-9232,4,4,0,zero fill
+src/asm/raster_float.asm,raster_float_,MAP,0040f9c0,0040f590,-1072,493,493,6,inventory
+src/asm/raster_line.asm,raster_line_,MAP,0040fbb0,0040f780,-1072,160,160,3,inventory
+src/asm/raster_line.asm,raster_line_lut_,MAP,0040fc50,0040f820,-1072,197,197,6,inventory
+src/main/error.c,display_error_,MAP,0040fd20,0040f8f0,-1072,272,272,56,inventory
+src/main/error.c,report_error_,MAP,0040fe30,0040fa00,-1072,140,140,35,inventory
+src/main/error.c,_showing_error,local,00490ca0,00490518,-1928,4,4,0,to next public/end
+src/main/fall_3d.c,FALL3D_StartWind_,MAP,0040ff78,0040fb48,-1072,36,36,10,inventory
+src/main/fall_3d.c,FALL3D_CityGrindVolume_,MAP,0040ff9c,0040fb6c,-1072,124,124,31,inventory
+src/main/fall_3d.c,FALL3D_Init_,MAP,00410018,0040fbe8,-1072,2140,2140,685,inventory
+src/main/fall_3d.c,FALL3D_GenerateLUTs_,MAP,00410874,00410444,-1072,528,528,91,inventory
+src/main/fall_3d.c,FALL3D_GetAlien_,MAP,00410a84,00410654,-1072,100,100,15,inventory
+src/main/fall_3d.c,FALL3D_LoseAlien_,local,00410ae8,004106b8,-1072,152,152,23,inventory
+src/main/fall_3d.c,FALL3D_UnInit_,MAP,00410b80,00410750,-1072,168,168,46,inventory
+src/main/fall_3d.c,FALL3D_FadeToBlack_,MAP,00410c28,004107f8,-1072,152,152,16,inventory
+src/main/fall_3d.c,FALL3D_FadeToWhite_,MAP,00410cc0,00410890,-1072,272,272,16,inventory
+src/main/fall_3d.c,FALL3D_DrawIntroBackground_,MAP,00410dd0,004109a0,-1072,316,316,40,inventory
+src/main/fall_3d.c,FALL3D_DrawIntroGlobe_,MAP,00410f0c,00410adc,-1072,168,168,38,inventory
+src/main/fall_3d.c,FALL3D_DrawIntroCity_,MAP,00410fb4,00410b84,-1072,184,184,44,inventory
+src/main/fall_3d.c,FALL3D_Intro_,local,0041106c,00410c3c,-1072,1080,1080,173,inventory
+src/main/fall_3d.c,FALL3D_Action_,MAP,004114a4,00411074,-1072,1352,1352,342,inventory
+src/main/fall_3d.c,FALL3D_RenderFrame_,MAP,004119ec,004115bc,-1072,132,132,17,inventory
+src/main/fall_3d.c,F3Dcompare_,MAP,00411a70,00411640,-1072,32,32,2,inventory
+src/main/fall_3d.c,FALL3D_RenderAliens_,MAP,00411aa4,00411674,-1072,968,968,117,inventory
+src/main/fall_3d.c,FALL3D_HandleAliens_,MAP,00411e84,00411a54,-1072,100,100,5,inventory
+src/main/fall_3d.c,FALL3D_HandleMissile_,MAP,00411ee8,00411ab8,-1072,1280,1280,130,inventory
+src/main/fall_3d.c,los2mat_,MAP,004123e8,00411fb8,-1072,384,384,3,inventory
+src/main/fall_3d.c,FALL3D_CreateMissile_,MAP,00412568,00412138,-1072,324,324,43,inventory
+src/main/fall_3d.c,FALL3D_HandleExplosion_,MAP,004126ac,0041227c,-1072,176,176,11,inventory
+src/main/fall_3d.c,FALL3D_HandlePickup_,MAP,0041275c,0041232c,-1072,416,416,50,inventory
+src/main/fall_3d.c,FALL3D_CreatePickup_,MAP,004128fc,004124cc,-1072,316,316,44,inventory
+src/main/fall_3d.c,FALL3D_GetRadarTarget_,MAP,00412a38,00412608,-1072,192,192,17,inventory
+src/main/fall_3d.c,FALL3D_HandleRadar_,MAP,00412af8,004126c8,-1072,1180,1180,113,inventory
+src/main/fall_3d.c,FALL3D_SetupRadarModel_,MAP,00412f94,00412b64,-1072,280,280,34,inventory
+src/main/fall_3d.c,FALL3D_CreateRadar_,MAP,004130ac,00412c7c,-1072,172,172,16,inventory
+src/main/fall_3d.c,FALL3D_HandlePlayer_,MAP,00413158,00412d28,-1072,608,608,81,inventory
+src/main/fall_3d.c,FALL3D_HandleBones_,MAP,004133b8,00412f88,-1072,136,136,22,inventory
+src/main/fall_3d.c,FALL3D_CreateCamera_,MAP,00413440,00413010,-1072,316,316,118,inventory
+src/main/fall_3d.c,FALL3D_RenderLandscape_,MAP,0041357c,0041314c,-1072,1166,1166,238,inventory
+src/main/fall_3d.c,_oba_names,local,00490cbc,0049051c,-1952,96,96,46,to next public/end
+src/main/fan.c,FAN_Find_,MAP,00413a10,004135e0,-1072,56,56,2,inventory
+src/main/fan.c,FAN_GetNewFan_,MAP,00413a48,00413618,-1072,76,76,10,inventory
+src/main/fan.c,FAN_Activate_,MAP,00413a94,00413664,-1072,268,268,10,inventory
+src/main/fan.c,FAN_Create_,MAP,00413ba0,00413770,-1072,132,132,4,inventory
+src/main/fan.c,FAN_Check_,MAP,00413c24,004137f4,-1072,92,92,0,inventory
+src/main/fan.c,FAN_CheckConveyors_,MAP,00413c80,00413850,-1072,120,120,3,inventory
+src/main/fan.c,FAN_CheckFan_,MAP,00413d14,004138e4,-1072,652,652,37,inventory
+src/main/fan.c,FAN_Deactivate_,MAP,00413fa0,00413b70,-1072,148,148,16,inventory
+src/main/fan.c,FAN_Show_,MAP,00414034,00413c04,-1072,60,60,2,inventory
+src/main/fan.c,FAN_SetStrength_,MAP,00414070,00413c40,-1072,116,116,6,inventory
+src/main/fan.c,FAN_AffectsDamp_,MAP,004140e4,00413cb4,-1072,44,44,0,inventory
+src/main/fan.c,FAN_ActivateConveyor_,MAP,00414110,00413ce0,-1072,172,172,0,inventory
+src/main/fan.c,FAN_FaceIsConveyor_,MAP,004141bc,00413d8c,-1072,84,84,0,inventory
+src/main/fan.c,FAN_DeactivateConveyor_,MAP,00414210,00413de0,-1072,12,12,0,inventory
+src/main/fan.c,FAN_SetConveyorSpeed_,MAP,0041421c,00413dec,-1072,20,20,0,inventory
+src/main/fan.c,FAN_HandleFans_,MAP,00414230,00413e00,-1072,643,643,38,inventory
+src/main/fan.c,_wobble,MAP,00490d7c,0049057c,-2048,8,8,0,to next public/end
+src/share/findhit.c,find_hit2_,MAP,004144c0,00414090,-1072,424,424,5,inventory
+src/share/findhit.c,find_hit_,MAP,00414668,00414238,-1072,576,576,3,inventory
+src/share/findhit.c,_verts,local,00501470,004ff060,-9232,4,4,0,zero fill
+src/main/fade.c,resetPalette_,MAP,004148b0,00414480,-1072,32,32,5,inventory
+src/main/fade.c,setPalette_,MAP,004148d0,004144a0,-1072,56,56,7,inventory
+src/main/fade.c,flash_palette_color_,MAP,00414908,004144d8,-1072,163,163,10,inventory
+src/share/flic.c,FLIC_OpenMem_,MAP,004149b0,00414580,-1072,440,440,7,inventory
+src/share/flic.c,FLIC_Open_,MAP,00414b68,00414738,-1072,744,744,33,inventory
+src/share/flic.c,FLIC_Close_,MAP,00414e50,00414a20,-1072,32,32,2,inventory
+src/share/flic.c,FLIC_FreeTempMemory_,MAP,00414e70,00414a40,-1072,20,20,1,inventory
+src/share/flic.c,FLIC_IsDone_,MAP,00414e84,00414a54,-1072,40,40,0,inventory
+src/share/flic.c,FLIC_NextFrame_,MAP,00414ee8,00414ab8,-1072,864,864,17,inventory
+src/share/flic.c,flic_palette256_,local,00415248,00414e18,-1072,152,152,2,inventory
+src/share/flic.c,flic_palette64_,local,004152e0,00414eb0,-1072,136,136,2,inventory
+src/share/flic.c,flic_byte_run_,local,00415368,00414f38,-1072,132,132,0,inventory
+src/share/flic.c,flic_delta_,local,004153ec,00414fbc,-1072,240,240,0,inventory
+src/share/flic.c,flic_copy_,local,004154dc,004150ac,-1072,90,90,0,inventory
+src/share/flic.c,_flic_buffer,local,00490d84,00490584,-2048,4,4,0,to next public/end
+src/share/flic.c,_handlers,local,00490d88,00490588,-2048,20,20,10,to next public/end
+src/main/gf_text.c,gf_text_find_,MAP,00415620,00415110,-1296,160,160,15,inventory
+src/main/gf_text.c,lookup_string_,MAP,004156c0,004151b0,-1296,148,148,13,inventory
+src/main/gf_text.c,lookup_or_default_,MAP,00415754,00415244,-1296,24,24,0,inventory
+src/main/gf_text.c,gf_font_init_,MAP,0041576c,0041525c,-1296,68,68,17,inventory
+src/main/gf_text.c,gf_char_,MAP,004157b0,004152a0,-1296,252,252,10,inventory
+src/main/gf_text.c,gf_text_,MAP,004158ac,0041539c,-1296,104,104,2,inventory
+src/main/gf_text.c,gf_text_highlight_,MAP,00415914,00415404,-1296,192,192,14,inventory
+src/main/gf_text.c,gf_text_bigwidth_,MAP,004159d4,004154c4,-1296,76,76,6,inventory
+src/main/gf_text.c,gf_text_bigleft_,MAP,00415a20,00415510,-1296,272,272,12,inventory
+src/main/gf_text.c,gf_text_bigcen_,MAP,00415b30,00415620,-1296,92,92,2,inventory
+src/main/gf_text.c,gf_text_smallwidth_,MAP,00415b8c,0041567c,-1296,76,76,6,inventory
+src/main/gf_text.c,gf_text_smallleft_,MAP,00415bd8,004156c8,-1296,364,364,17,inventory
+src/main/gf_text.c,gf_text_smallcen_,MAP,00415d44,00415834,-1296,72,72,2,inventory
+src/main/gf_text.c,gf_text_bigleft_zoom_,MAP,00415d8c,0041587c,-1296,612,612,32,inventory
+src/main/gf_text.c,gf_text_bigcen_zoom_,MAP,00415ff0,00415ae0,-1296,199,199,19,inventory
+src/main/gf_text.c,_fonts_ready,MAP,00490da4,0049059c,-2056,4,4,0,to next public/end
+src/main/gf_text.c,_highlight_time,MAP,00490da8,004905a0,-2056,4,4,0,to next public/end
+src/asm/clip600.asm,clip600_,MAP,004160c0,00415ba8,-1304,416,416,3,inventory
+src/asm/masked_pixel.asm,blit_transparent_pixels_,MAP,00416260,00415d50,-1296,81,81,0,inventory
+src/main/gfx_rle.c,screen_plot_,MAP,004162c0,00415db0,-1296,44,44,3,inventory
+src/main/gfx_rle.c,alloc_screen_,MAP,004162ec,00415ddc,-1296,84,84,17,inventory
+src/main/gfx_rle.c,gfx_finit_,MAP,00416340,00415e30,-1296,24,24,5,inventory
+src/main/gfx_rle.c,rle_blit_,MAP,00416358,00415e48,-1296,852,852,29,inventory
+src/main/gfx_rle.c,rle_blit_indexed_,MAP,004166ac,0041619c,-1296,424,424,3,inventory
+src/main/gfx_rle.c,rle_blit_flipped_,MAP,00416854,00416344,-1296,760,760,3,inventory
+src/main/gfx_rle.c,rle_blit_indexed_flipped_,MAP,00416b4c,0041663c,-1296,425,425,3,inventory
+src/main/gfx_rle.c,_screen,MAP,00574430,004ff070,-480192,4,4,0,zero fill
+src/main/gfx_fade.c,gfx_setfade_,MAP,00416f80,004167f0,-1936,192,192,6,inventory
+src/main/gfx_fade.c,gfx_makefade_,MAP,00417040,004168b0,-1936,172,172,4,inventory
+src/main/gfx_fade.c,gfx_makecrossfade_,MAP,004170ec,0041695c,-1936,208,208,4,inventory
+src/main/gfx_fade.c,strike_fade_out_,MAP,004171bc,00416a2c,-1936,8,8,0,inventory
+src/main/gfx_fade.c,strike_fade_in_,MAP,004171c4,00416a34,-1936,8,8,0,inventory
+src/main/gfx_fade.c,gfx_fadeout_,MAP,004171cc,00416a3c,-1936,172,172,8,inventory
+src/main/gfx_fade.c,fade_through_white_,MAP,00417278,00416ae8,-1936,276,276,12,inventory
+src/main/gfx_fade.c,screen_flash_white_,MAP,0041738c,00416bfc,-1936,192,192,22,inventory
+src/main/traverse.c,DISTANCE_,MAP,00417450,00416cc0,-1936,48,48,0,inventory
+src/main/traverse.c,DISTANCESQ_,MAP,00417480,00416cf0,-1936,44,44,0,inventory
+src/main/traverse.c,DISTANCE2_,MAP,004174ac,00416d1c,-1936,36,36,0,inventory
+src/main/traverse.c,calc_camera_,MAP,004174d0,00416d40,-1936,2584,2440,2414,inventory
+src/main/traverse.c,camera_check_walls_,MAP,00417ee8,004176c8,-2080,1288,1288,126,inventory
+src/main/traverse.c,BirdsEyeView_,MAP,004183f0,00417bd0,-2080,512,512,172,inventory
+src/main/traverse.c,draw_arena_,MAP,004185f0,00417dd0,-2080,2572,2572,246,inventory
+src/main/traverse.c,run_timers_,MAP,00418ffc,004187dc,-2080,348,348,99,inventory
+src/main/traverse.c,play_arena_song_,MAP,00419158,00418938,-2080,364,364,120,inventory
+src/main/traverse.c,force_song_load_,MAP,004192c4,00418aa4,-2080,224,224,77,inventory
+src/main/traverse.c,continue_song_load_,MAP,004193a4,00418b84,-2080,52,52,14,inventory
+src/main/traverse.c,calc_arena_bbox_,MAP,004193d8,00418bb8,-2080,268,268,2,inventory
+src/main/traverse.c,finished_material_load_,MAP,004194e4,00418cc4,-2080,552,552,107,inventory
+src/main/traverse.c,force_material_load_,MAP,0041970c,00418eec,-2080,304,304,52,inventory
+src/main/traverse.c,continue_material_load_,MAP,0041983c,0041901c,-2080,320,320,48,inventory
+src/main/traverse.c,continue_skicorr_load_,MAP,0041997c,0041915c,-2080,324,324,43,inventory
+src/main/traverse.c,continue_corr_load_,MAP,00419ac0,004192a0,-2080,404,404,73,inventory
+src/main/traverse.c,get_arena_,MAP,00419c54,00419434,-2080,92,92,15,inventory
+src/main/traverse.c,deactivate_arena_,MAP,00419cb0,00419490,-2080,80,80,4,inventory
+src/main/traverse.c,activate_arena_,local,00419d00,004194e0,-2080,632,632,130,inventory
+src/main/traverse.c,clear_arenashow_,MAP,00419f78,00419758,-2080,60,60,17,inventory
+src/main/traverse.c,force_load_arena_,MAP,00419fb4,00419794,-2080,284,284,62,inventory
+src/main/traverse.c,wait_for_load_,MAP,0041a0d0,004198b0,-2080,76,76,13,inventory
+src/main/traverse.c,show_arena_,MAP,0041a11c,004198fc,-2080,144,144,22,inventory
+src/main/traverse.c,show_arenaname_,MAP,0041a1ac,0041998c,-2080,152,152,25,inventory
+src/main/traverse.c,find_arenaname_,MAP,0041a244,00419a24,-2080,140,140,25,inventory
+src/main/traverse.c,load_arenaname_,MAP,0041a2d0,00419ab0,-2080,52,52,9,inventory
+src/main/traverse.c,tfire_gun_,local,0041a304,00419ae4,-2080,2088,2088,139,inventory
+src/main/traverse.c,tfire_score_,MAP,0041ab2c,0041a30c,-2080,416,416,38,inventory
+src/main/traverse.c,trav_init_sounds_,MAP,0041accc,0041a4ac,-2080,768,768,297,inventory
+src/main/traverse.c,traversal_setdefaults_,MAP,0041afcc,0041a7ac,-2080,244,244,84,inventory
+src/main/traverse.c,traversal_load_,local,0041b0c0,0041a8a0,-2080,2472,2388,2340,inventory
+src/main/traverse.c,traversal_init_,MAP,0041ba68,0041b1f4,-2164,560,560,181,inventory
+src/main/traverse.c,traversal_resume_,MAP,0041bc98,0041b424,-2164,76,76,21,inventory
+src/main/traverse.c,force_teleport_,MAP,0041bce4,0041b470,-2164,568,568,94,inventory
+src/main/traverse.c,check_hot_,MAP,0041bf1c,0041b6a8,-2164,784,784,95,inventory
+src/main/traverse.c,fix_connect_,local,0041c22c,0041b9b8,-2164,804,804,39,inventory
+src/main/traverse.c,check_connect_,MAP,0041c550,0041bcdc,-2164,3444,3444,3081,inventory
+src/main/traverse.c,trav_damp_collide_,MAP,0041d2c4,0041ca50,-2164,412,412,88,inventory
+src/main/traverse.c,draw_target_,MAP,0041d460,0041cbec,-2164,72,72,11,inventory
+src/main/traverse.c,current_scope_bitmap_,MAP,0041d4a8,0041cc34,-2164,48,48,12,inventory
+src/main/traverse.c,traversal_action_,MAP,0041d4d8,0041cc64,-2164,3152,3152,827,inventory
+src/main/traverse.c,draw_view_,MAP,0041e128,0041d8b4,-2164,540,540,108,inventory
+src/main/traverse.c,draw_visible_arenas_,MAP,0041e344,0041dad0,-2164,96,96,22,inventory
+src/main/traverse.c,draw_sniper_overlay_,MAP,0041e3a4,0041db30,-2164,36,36,8,inventory
+src/main/traverse.c,draw_status_,MAP,0041e3c8,0041db54,-2164,372,372,56,inventory
+src/main/traverse.c,free_arena_,MAP,0041e53c,0041dcc8,-2164,44,44,4,inventory
+src/main/traverse.c,trav_finit_sounds_,MAP,0041e568,0041dcf4,-2164,56,56,17,inventory
+src/main/traverse.c,traverse_free_all_aliens_,MAP,0041e5a0,0041dd2c,-2164,184,184,31,inventory
+src/main/traverse.c,traversal_finit_,MAP,0041e658,0041dde4,-2164,300,300,81,inventory
+src/main/traverse.c,DrawAxisBox_,MAP,0041e784,0041df10,-2164,264,264,0,inventory
+src/main/traverse.c,Draw3DLine_,MAP,0041e88c,0041e018,-2164,104,104,12,inventory
+src/main/traverse.c,create_ricochet_,MAP,0041e8f4,0041e080,-2164,432,432,27,inventory
+src/main/traverse.c,detecttriggerframe_,MAP,0041eaa4,0041e230,-2164,84,84,0,inventory
+src/main/traverse.c,draw_sniper_bullets_,MAP,0041eb10,0041e29c,-2164,1152,1152,285,inventory
+src/main/traverse.c,HandleAirstrikeTargetGFX_,MAP,0041ef90,0041e71c,-2164,820,820,116,inventory
+src/main/traverse.c,BonesEffectAddCircle_,MAP,0041f2c4,0041ea50,-2164,164,164,0,inventory
+src/main/traverse.c,BonesEffectAddPoint_,MAP,0041f368,0041eaf4,-2164,48,48,0,inventory
+src/main/traverse.c,CreateBonesEffectLuts_,MAP,0041f398,0041eb24,-2164,258,258,97,inventory
+src/main/gfx_rect.c,gf_rect_,MAP,0041f4a0,0041ec30,-2160,160,160,13,inventory
+src/main/gfx_rect.c,gf_fillrect_,MAP,0041f540,0041ecd0,-2160,116,116,7,inventory
+src/main/gfx_rect.c,draw_disabled_box_,MAP,0041f5b4,0041ed44,-2160,12,12,0,inventory
+src/main/gfx_rect.c,draw_picture_,MAP,0041f5c0,0041ed50,-2160,109,109,5,inventory
+src/share/gifread.c,gif_get_code_,MAP,0041f630,0041edc0,-2160,632,632,18,inventory
+src/share/gifread.c,gif_read_,MAP,0041f8a8,0041f038,-2160,1852,1852,89,inventory
+src/share/gifread.c,gif_load_,MAP,0041ffe4,0041f774,-2160,78,78,8,inventory
+src/share/gifwrite.c,_accum,local,00574b30,004ff080,-481968,256,256,0,zero fill
+src/share/gifwrite.c,_file,local,00574c30,004ff180,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_a_count,local,00574c34,004ff184,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_maxcode,local,00574c38,004ff188,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_cur_bits,local,00574c3c,004ff18c,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_clear_flg,local,00574c40,004ff190,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_free_ent,local,00574c44,004ff194,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_n_bits,local,00574c48,004ff198,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_cur_accum,local,00574c4c,004ff19c,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_out_count,local,00574c50,004ff1a0,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_maxbits,local,00574c54,004ff1a4,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_codetab,local,00574c58,004ff1a8,-481968,20012,20012,0,zero fill
+src/share/gifwrite.c,_htab,local,00579a84,00503fd4,-481968,20012,20012,0,zero fill
+src/share/gifwrite.c,_ClearCode,local,0057e8b0,00508e00,-481968,4,4,0,zero fill
+src/share/gifwrite.c,gif_write_bytes_,local,00420040,0041f7d0,-2160,36,36,6,inventory
+src/share/gifwrite.c,gif_write_word_,local,00420064,0041f7f4,-2160,44,44,6,inventory
+src/share/gifwrite.c,gif_write_byte_,local,00420090,0041f820,-2160,44,44,6,inventory
+src/share/gifwrite.c,gif_init_block_,local,004200bc,0041f84c,-2160,20,20,3,inventory
+src/share/gifwrite.c,gif_flush_block_,MAP,004200d0,0041f860,-2160,96,96,24,inventory
+src/share/gifwrite.c,gif_buffer_byte_,MAP,00420130,0041f8c0,-2160,48,48,9,inventory
+src/share/gifwrite.c,gif_output_,MAP,00420160,0041f8f0,-2160,380,380,110,inventory
+src/share/gifwrite.c,gif_clear_hash_,MAP,004202dc,0041fa6c,-2160,108,108,3,inventory
+src/share/gifwrite.c,gif_clear_dictionary_,MAP,00420348,0041fad8,-2160,52,52,12,inventory
+src/share/gifwrite.c,gif_compress_,MAP,0042037c,0041fb0c,-2160,412,412,75,inventory
+src/share/gifwrite.c,gif_write_,MAP,00420518,0041fca8,-2160,536,536,119,inventory
+src/share/gifwrite.c,save_screenshot_,MAP,00420730,0041fec0,-2160,247,247,24,inventory
+src/share/gifwrite.c,_masks,local,00490ebc,004905a4,-2328,68,68,0,to next public/end
+src/share/gifwrite.c,_EOFCode,local,0057e8b4,00508e04,-481968,4,4,0,zero fill
+src/share/gifwrite.c,_in_count,local,0057e8b8,00508e08,-481968,4,4,0,zero fill
+src/main/hud.c,draw_hud_,MAP,00420830,0041ffc0,-2160,928,928,153,inventory
+src/main/hud.c,draw_number_,MAP,00420bd0,00420360,-2160,224,224,9,inventory
+src/main/hud.c,draw_updatetimer_,MAP,00420cb0,00420440,-2160,216,216,16,inventory
+src/main/hud.c,draw_updatetimer2_,local,00420d88,00420518,-2160,644,644,81,inventory
+src/main/hud.c,draw_blit_m_,local,0042100c,0042079c,-2160,160,160,7,inventory
+src/main/hud.c,HUD_ReadBitmaps_,MAP,004210ac,0042083c,-2160,124,124,20,inventory
+src/main/hud.c,HUD_FreeBitmaps_,MAP,00421128,004208b8,-2160,7,7,0,inventory
+src/main/hud.c,_bulllines,local,00490fa8,004905e8,-2496,48,48,0,to next public/end
+src/main/hud.c,_bulldots,local,00490fd8,00490618,-2496,56,56,0,to next public/end
+src/main/hud.c,_hudhudgfx,local,0057e8c0,00508e10,-481968,84,84,0,zero fill
+src/main/hud.c,_hudhudims,local,0057e914,00508e64,-481968,252,252,0,zero fill
+src/main/input.c,update_joystick_,MAP,00421130,004208c0,-2160,136,136,12,inventory
+src/main/input.c,input_init_,MAP,004211b8,00420948,-2160,72,72,14,inventory
+src/main/input.c,mouse_key_read_,MAP,00421200,00420990,-2160,323,323,91,inventory
+src/main/input.c,_live_joystick,MAP,0057ea10,00508f60,-481968,32,32,0,zero fill
+src/main/input.c,_keys,MAP,0057ea30,00508f80,-481968,228,228,0,zero fill
+src/main/input.c,_pointer_x,MAP,0057eb14,00509064,-481968,28,28,0,zero fill
+src/main/input.c,_keyinput,MAP,0057eb30,00509080,-481968,124,124,0,zero fill
+src/main/interbsp.c,_vertlist,local,0057ebac,005090fc,-481968,4,4,0,zero fill
+src/main/interbsp.c,_backface,local,0057ebb0,00509100,-481968,4,4,0,zero fill
+src/main/interbsp.c,_save_hittri,local,0057ebb4,00509104,-481968,4,4,0,zero fill
+src/main/interbsp.c,_nodelist,MAP,0057ebb8,00509108,-481968,4,4,0,zero fill
+src/main/interbsp.c,_itrilist,local,0057ebbc,0050910c,-481968,4,4,0,zero fill
+src/main/interbsp.c,_ihitpos,local,0057ebc0,00509110,-481968,12,12,0,zero fill
+src/main/interbsp.c,_pos2,MAP,0057ebcc,0050911c,-481968,4,4,0,zero fill
+src/main/interbsp.c,_pos1,MAP,0057ebd0,00509120,-481968,4,4,0,zero fill
+src/main/interbsp.c,intersect_trilist_,MAP,00421350,00420ae0,-2160,152,152,16,inventory
+src/main/interbsp.c,get_inter_,MAP,004213e8,00420b78,-2160,136,136,0,inventory
+src/main/interbsp.c,intersect_bsp_node_,MAP,00421470,00420c00,-2160,528,528,39,inventory
+src/main/interbsp.c,intersect_bsp_,MAP,00421680,00420e10,-2160,136,136,36,inventory
+src/main/interbsp.c,intersect_floor_bsp_,MAP,00421708,00420e98,-2160,132,132,36,inventory
+src/main/interbsp.c,intersect_bsp_gettri_,MAP,0042178c,00420f1c,-2160,12,12,3,inventory
+src/main/interbsp.c,_save_hitplane,local,0057ebd4,00509124,-481968,4,4,0,zero fill
+src/main/interbsp.c,_type,local,0057ebd8,00509128,-481968,1,1,0,zero fill
+src/main/intro.c,intro_init_,MAP,004217a0,00420f30,-2160,100,100,19,inventory
+src/main/intro.c,intro_finit_,MAP,00421804,00420f94,-2160,32,32,7,inventory
+src/main/intro.c,intro_frame_,MAP,00421824,00420fb4,-2160,212,212,17,inventory
+src/main/intro.c,_fire,local,0057ebdc,0050912c,-481968,4,4,0,zero fill
+src/main/keys.c,clear_key_bits_,MAP,00421900,00421090,-2160,32,32,4,inventory
+src/main/keys.c,init_keys_,MAP,00421920,004210b0,-2160,76,76,13,inventory
+src/main/keys.c,close_keys_,MAP,0042196c,004210fc,-2160,36,36,4,inventory
+src/main/keys.c,wait_for_key_release_,MAP,00421990,00421120,-2160,220,220,27,inventory
+src/main/keys.c,reset_keys_,MAP,00421a6c,004211fc,-2160,96,96,23,inventory
+src/main/keys.c,clear_history_,MAP,00421acc,0042125c,-2160,40,40,8,inventory
+src/main/keys.c,key_history_,MAP,00421af4,00421284,-2160,148,148,30,inventory
+src/main/keys.c,first_key_,MAP,00421b88,00421318,-2160,244,244,16,inventory
+src/main/keys.c,read_key_,MAP,00421c7c,0042140c,-2160,56,56,0,inventory
+src/main/keys.c,key_character_,MAP,00421cb4,00421444,-2160,56,56,4,inventory
+src/main/keys.c,key_held_,MAP,00421cec,0042147c,-2160,84,84,11,inventory
+src/main/keys.c,key_pressed_,MAP,00421d40,004214d0,-2160,80,80,11,inventory
+src/main/keys.c,update_keys_,MAP,00421d90,00421520,-2160,2913,2913,611,inventory
+src/main/keys.c,_installed,local,00491010,00490650,-2496,4,4,0,to next public/end
+src/main/keys.c,_pressed,local,00491014,00490654,-2496,16,16,0,to next public/end
+src/main/keys.c,_previous,local,00491024,00490664,-2496,16,16,0,to next public/end
+src/main/keys.c,_letter_word,local,00491034,00490674,-2496,144,144,0,to next public/end
+src/main/keys.c,_letter_mask,local,004910c4,00490704,-2496,144,144,0,to next public/end
+src/main/keys.c,_ring,local,00491154,00490794,-2496,32,32,0,to next public/end
+src/main/keys.c,_cursor,local,00491174,004907b4,-2496,4,4,2,to next public/end
+src/main/keys.c,_changed,local,00491178,004907b8,-2496,4,4,0,to next public/end
+src/main/keys.c,_lower_keys,local,0049117c,004907bc,-2496,4,4,2,to next public/end
+src/main/keys.c,_upper_keys,local,00491180,004907c0,-2496,4,4,2,to next public/end
+src/main/loading.c,loading_draw_,local,00422a10,00422090,-2432,428,428,93,inventory
+src/main/loading.c,loading_update_one_,MAP,00422bbc,0042223c,-2432,32,32,9,inventory
+src/main/loading.c,CopyProgress_,MAP,00422bdc,0042225c,-2432,23,23,6,inventory
+src/main/loading.c,_loading,MAP,00573f90,00509154,-437820,36,36,0,zero fill
+src/share/loadmats.c,load_mat_table_mem_,MAP,00422c00,00422280,-2432,632,632,8,inventory
+src/share/loadmats.c,register_materials_,MAP,00422e78,004224f8,-2432,20,20,0,inventory
+src/share/loadmats.c,load_mats_level_mem_,MAP,00422e8c,0042250c,-2432,80,80,22,inventory
+src/share/loadmats.c,load_mats_levelx_mem_,MAP,00422edc,0042255c,-2432,88,88,22,inventory
+src/share/loadmats.c,free_mats_,MAP,00422f34,004225b4,-2432,76,76,16,inventory
+src/share/loadmats.c,free_omats_,MAP,00422f80,00422600,-2432,104,104,25,inventory
+src/share/loadmats.c,get_materials_,MAP,00422fe8,00422668,-2432,12,12,3,inventory
+src/share/loadmats.c,mat_find_mat_,MAP,00422ff4,00422674,-2432,92,92,13,inventory
+src/share/loadmats.c,mat_find_mat_fromall_,MAP,00423050,004226d0,-2432,168,168,31,inventory
+src/share/loadmats.c,fix_mat_lookup_x_,MAP,004230f8,00422778,-2432,356,356,46,inventory
+src/share/loadmats.c,fix_mat_lookup_,MAP,0042325c,004228dc,-2432,20,20,0,inventory
+src/share/loadmats.c,fix_mat_lookup_err_,MAP,00423270,004228f0,-2432,20,20,0,inventory
+src/share/loadmats.c,arena_register_textures_,MAP,00423284,00422904,-2432,31,31,6,inventory
+src/share/loadmats.c,_materials,MAP,0057ec10,00509178,-481944,24,24,0,zero fill
+src/share/loadmats.c,_fallback_material,MAP,0057ec28,00509190,-481944,4,4,0,zero fill
+src/main/loadmto.c,_g_mto_arena_count,MAP,0057ec2c,00509194,-481944,4,4,0,zero fill
+src/main/loadmto.c,_g_arena_buffer,MAP,0057ec30,00509198,-481944,4,4,0,zero fill
+src/main/loadmto.c,_g_mto_buffer_cursor,local,0057ec34,0050919c,-481944,4,4,0,zero fill
+src/main/loadmto.c,_g_mto_file,MAP,0057ec38,005091a0,-481944,4,4,0,zero fill
+src/main/loadmto.c,_g_mto_directory,MAP,0057ec3c,005091a4,-481944,4,4,0,zero fill
+src/main/loadmto.c,mto_file_,MAP,004232b0,00422930,-2432,12,12,3,inventory
+src/main/loadmto.c,load_overlay_init_,MAP,004232bc,0042293c,-2432,196,196,50,inventory
+src/main/loadmto.c,load_overlay_alloc_,MAP,00423380,00422a00,-2432,160,160,38,inventory
+src/main/loadmto.c,mto_close_,MAP,00423420,00422aa0,-2432,40,40,14,inventory
+src/main/loadmto.c,load_overlay_,MAP,00423448,00422ac8,-2432,236,236,56,inventory
+src/main/loadmto.c,overlay_load_getleft_,MAP,00423534,00422bb4,-2432,12,12,3,inventory
+src/main/loadmto.c,mto_load_arena_chunk_,MAP,00423540,00422bc0,-2432,116,116,26,inventory
+src/main/loadmto.c,mto_arena_buffer_,MAP,004235b4,00422c34,-2432,12,12,3,inventory
+src/main/loadmto.c,_overlay_bytes_remaining,local,0057ec40,005091a8,-481944,4,4,0,zero fill
+src/main/loadmto.c,_mto_size,local,0057ec44,005091ac,-481944,4,4,0,zero fill
+src/main/mdkfopen.c,SavePath_,MAP,004235c0,00422c40,-2432,188,188,7,inventory
+src/main/mdkfopen.c,get_fnptrs_,MAP,0042367c,00422cfc,-2432,76,76,0,inventory
+src/main/mdkfopen.c,get_scratchpath_,MAP,004236c8,00422d48,-2432,188,188,10,inventory
+src/main/mdkfopen.c,get_cdpath_,MAP,00423784,00422e04,-2432,164,164,11,inventory
+src/main/mdkfopen.c,HardDiskPath_,MAP,00423828,00422ea8,-2432,152,152,8,inventory
+src/main/mdkfopen.c,mdk_file_copy_,MAP,004238c0,00422f40,-2432,360,360,40,inventory
+src/main/mdkfopen.c,SameFile_,MAP,00423a28,004230a8,-2432,76,76,4,inventory
+src/main/mdkfopen.c,mdk_fopen_cd_,MAP,00423a74,004230f4,-2432,128,128,13,inventory
+src/main/mdkfopen.c,FindData_,MAP,00423af4,00423174,-2432,116,116,19,inventory
+src/main/mdkfopen.c,mdk_fopen_hd_,MAP,00423b68,004231e8,-2432,68,68,2,inventory
+src/main/mdkfopen.c,OpenDirect_,MAP,00423bac,0042322c,-2432,12,12,2,inventory
+src/main/mdkfopen.c,mdk_fopen_level_,MAP,00423bb8,00423238,-2432,176,176,10,inventory
+src/main/mdkfopen.c,mdk_fopen_levelo_,MAP,00423c68,004232e8,-2432,264,264,18,inventory
+src/main/mdkfopen.c,mdk_fopen_levelx_,MAP,00423d70,004233f0,-2432,44,44,3,inventory
+src/main/mdkfopen.c,verify_copy_level_,MAP,00423d9c,0042341c,-2432,152,152,5,inventory
+src/main/mdkfopen.c,verify_copy_levelx_,MAP,00423e34,004234b4,-2432,240,240,15,inventory
+src/main/mdkfopen.c,ClearScratch_,MAP,00423f24,004235a4,-2432,367,367,27,inventory
+src/main/mdkinit.c,MDK_StartGame_,MAP,004240a0,00423720,-2432,36,36,2,inventory
+src/main/mdkinit.c,MDK_UpdateGameTimer_,MAP,004240c4,00423744,-2432,208,208,48,inventory
+src/main/mdkinit.c,MDK_SetupGame_,MAP,00424194,00423814,-2432,144,144,42,inventory
+src/main/mdkinit.c,MDK_SetupLevel_,MAP,00424224,004238a4,-2432,792,792,146,inventory
+src/main/mem.c,MemError_,MAP,00424540,00423bc0,-2432,16,16,2,inventory
+src/main/mem.c,MemBreak_,MAP,00424550,00423bd0,-2432,8,8,0,inventory
+src/main/mem.c,MemCheckBounds_,MAP,00424558,00423bd8,-2432,332,332,36,inventory
+src/main/mem.c,MemVfy_,MAP,004246a4,00423d24,-2432,164,164,18,inventory
+src/main/mem.c,MemCheckAll_,MAP,00424748,00423dc8,-2432,56,56,5,inventory
+src/main/mem.c,MemCheckAlloc_,MAP,00424780,00423e00,-2432,56,56,8,inventory
+src/main/mem.c,MemInit_,MAP,004247b8,00423e38,-2432,140,140,46,inventory
+src/main/mem.c,MemTerm_,MAP,00424844,00423ec4,-2432,160,160,25,inventory
+src/main/mem.c,MemStats_,MAP,004248e4,00423f64,-2432,368,368,80,inventory
+src/main/mem.c,MemBaseName_,MAP,00424a54,004240d4,-2432,156,156,0,inventory
+src/main/mem.c,MemAlloc_,MAP,00424af0,00424170,-2432,376,376,67,inventory
+src/main/mem.c,MemAllocLevel_,MAP,00424c68,004242e8,-2432,376,376,67,inventory
+src/main/mem.c,mem_free_,MAP,00424de0,00424460,-2432,156,156,22,inventory
+src/main/mem.c,LevelFree_,MAP,00424e7c,004244fc,-2432,20,20,0,inventory
+src/main/mem.c,MemAllocMsg_,MAP,00424e90,00424510,-2432,108,108,8,inventory
+src/main/mem.c,MemAllocLevelMsg_,MAP,00424efc,0042457c,-2432,108,108,8,inventory
+src/main/mem.c,MemCompare_,MAP,00424f68,004245e8,-2432,16,16,0,inventory
+src/main/mem.c,MemDump_,MAP,00424f78,004245f8,-2432,308,308,32,inventory
+src/main/mem.c,_initialized,local,00491184,004907c4,-2496,4,4,0,to next public/end
+src/main/mem.c,_options,local,00491188,004907c8,-2496,4,4,0,to next public/end
+src/main/mem.c,_guard,local,0049118c,004907cc,-2496,4,4,2,to next public/end
+src/main/mem.c,_heap,local,0057ec48,005091b0,-481944,68,68,0,zero fill
+src/main/memblock.c,MemBlockInit_,MAP,004250b0,00424730,-2432,104,104,29,inventory
+src/main/memblock.c,memblock_finit_,MAP,00425118,00424798,-2432,32,32,5,inventory
+src/main/memblock.c,memblock_fatal_oom_,MAP,00425138,004247b8,-2432,32,32,8,inventory
+src/main/memblock.c,memblock_game_,MAP,00425158,004247d8,-2432,68,68,18,inventory
+src/main/memblock.c,memblock_reset_level_,MAP,0042519c,0042481c,-2432,24,24,9,inventory
+src/main/memblock.c,memblock_level_,MAP,004251b4,00424834,-2432,64,64,9,inventory
+src/main/memblock.c,memblock_overlay_,MAP,004251f4,00424874,-2432,100,100,33,inventory
+src/main/memblock.c,memblock_corridor_,MAP,00425258,004248d8,-2432,128,128,31,inventory
+src/main/memblock.c,FreeCorridor_,MAP,004252d8,00424958,-2432,44,44,9,inventory
+src/main/memblock.c,MemBlockStats_,MAP,00425304,00424984,-2432,244,244,72,inventory
+src/main/message.c,GenerateMessage_,MAP,00425400,00424a80,-2432,116,116,20,inventory
+src/main/message.c,HandleMessages_,MAP,00425474,00424af4,-2432,1032,1032,219,inventory
+src/main/message.c,FlushMessageQueue_,MAP,0042587c,00424efc,-2432,36,36,12,inventory
+src/main/optdispl.c,optdispl_drawbar_,MAP,004258a0,00424f20,-2432,160,160,2,inventory
+src/main/optdispl.c,optdispl_init_,MAP,00425940,00424fc0,-2432,292,292,36,inventory
+src/main/optdispl.c,optdispl_finit_,MAP,00425a64,004250e4,-2432,80,80,18,inventory
+src/main/optdispl.c,cycle_brightness_,MAP,00425ab4,00425134,-2432,84,84,18,inventory
+src/main/optdispl.c,optdispl_action_,MAP,00425b08,00425188,-2432,862,862,184,inventory
+src/main/opthelp.c,opthelp_init_,MAP,00425e70,004254f0,-2432,60,60,20,inventory
+src/main/opthelp.c,opthelp_finit_,MAP,00425eac,0042552c,-2432,56,56,16,inventory
+src/main/opthelp.c,help_item_,MAP,00425ee4,00425564,-2432,124,124,11,inventory
+src/main/opthelp.c,opthelp_action_,MAP,00425f60,004255e0,-2432,229,229,32,inventory
+src/main/options.c,options_start_sound_,MAP,00426050,004256d0,-2432,84,84,16,inventory
+src/main/options.c,options_stop_sound_,MAP,004260a4,00425724,-2432,64,64,15,inventory
+src/main/options.c,options_setup_display_,MAP,004260e4,00425764,-2432,104,104,29,inventory
+src/main/options.c,options_init_binfile_,MAP,0042614c,004257cc,-2432,64,64,17,inventory
+src/main/options.c,options_init_,MAP,0042618c,0042580c,-2432,284,284,60,inventory
+src/main/options.c,options_openflic_,MAP,004262a8,00425928,-2432,104,104,29,inventory
+src/main/options.c,options_openflic_nodisplay_,MAP,00426310,00425990,-2432,500,500,110,inventory
+src/main/options.c,options_finit_,MAP,00426504,00425b84,-2432,112,112,30,inventory
+src/main/options.c,start_level_,MAP,00426574,00425bf4,-2432,76,76,8,inventory
+src/main/options.c,options_action_,MAP,004265c0,00425c40,-2432,2116,2116,405,inventory
+src/main/options.c,unrle_pic_,MAP,00426e04,00426484,-2432,192,192,10,inventory
+src/main/options.c,options_runintro1_,MAP,00426edc,0042655c,-2432,784,784,195,inventory
+src/main/options.c,options_runintro2_,MAP,00427210,00426890,-2432,1060,1060,263,inventory
+src/main/options.c,intro_playmate_,MAP,00427644,00426cc4,-2432,596,596,179,inventory
+src/main/options.c,options_runintro_,MAP,00427898,00426f18,-2432,56,56,7,inventory
+src/main/options.c,options_setquickkey_,MAP,004278d0,00426f50,-2432,108,108,24,inventory
+src/main/options.c,free_gif_pict_,MAP,0042793c,00426fbc,-2432,100,100,16,inventory
+src/main/options.c,next_slide_,MAP,004279a0,00427020,-2432,182,182,31,inventory
+src/main/optkey.c,open_keyboard_,MAP,00427a60,004270e0,-2432,40,40,9,inventory
+src/main/optkey.c,close_keyboard_,MAP,00427a88,00427108,-2432,16,16,3,inventory
+src/main/optkey.c,map_item_,MAP,00427a98,00427118,-2432,292,292,31,inventory
+src/main/optkey.c,optkey_action_,MAP,00427bbc,0042723c,-2432,1394,1394,288,inventory
+src/main/optjoy.c,test_joy_,MAP,00428130,004277b0,-2432,168,168,22,inventory
+src/main/optjoy.c,joy_label_,MAP,004281d8,00427858,-2432,96,96,11,inventory
+src/main/optjoy.c,joy_axis_,MAP,00428238,004278b8,-2432,188,188,21,inventory
+src/main/optjoy.c,joy_button_row_,MAP,004282f4,00427974,-2432,352,352,24,inventory
+src/main/optjoy.c,open_joystick_,MAP,00428454,00427ad4,-2432,140,140,47,inventory
+src/main/optjoy.c,close_joystick_,MAP,004284e0,00427b60,-2432,32,32,11,inventory
+src/main/optjoy.c,cycle_joy_axis_,MAP,00428500,00427b80,-2432,212,212,17,inventory
+src/main/optjoy.c,toggle_joy_button_,MAP,004285d4,00427c54,-2432,84,84,9,inventory
+src/main/optjoy.c,joy_menu_,MAP,00428638,00427cb8,-2432,1707,1707,350,inventory
+src/main/optload.c,compare_saves_,MAP,00428cf0,00428370,-2432,12,12,2,inventory
+src/main/optload.c,open_load_,MAP,00428cfc,0042837c,-2432,672,672,119,inventory
+src/main/optload.c,optload_finit_,MAP,00428f9c,0042861c,-2432,240,240,53,inventory
+src/main/optload.c,key_repeat_,MAP,0042908c,0042870c,-2432,116,116,27,inventory
+src/main/optload.c,optload_action_,MAP,00429100,00428780,-2432,1577,1577,362,inventory
+src/main/optmenu.c,optmenu_init_,MAP,00429730,00428db0,-2432,120,120,33,inventory
+src/main/optmenu.c,optmenu_finit_,MAP,004297a8,00428e28,-2432,144,144,36,inventory
+src/main/optmenu.c,optmenu_item_,MAP,00429838,00428eb8,-2432,80,80,5,inventory
+src/main/optmenu.c,optmenu_action_,MAP,004298f8,00428f78,-2432,1095,1095,198,inventory
+src/main/optmouse.c,test_mouse_,MAP,00429d40,004293c0,-2432,280,280,24,inventory
+src/main/optmouse.c,mouse_item_,MAP,00429e58,004294d8,-2432,96,96,11,inventory
+src/main/optmouse.c,mouse_a_item_,MAP,00429eb8,00429538,-2432,188,188,22,inventory
+src/main/optmouse.c,mouse_menu_row_,MAP,00429f74,004295f4,-2432,352,352,24,inventory
+src/main/optmouse.c,open_mouse_,MAP,0042a0d4,00429754,-2432,60,60,15,inventory
+src/main/optmouse.c,cycle_mouse_axis_,MAP,0042a110,00429790,-2432,212,212,20,inventory
+src/main/optmouse.c,toggle_mouse_button_,MAP,0042a1e4,00429864,-2432,84,84,9,inventory
+src/main/optmouse.c,close_mouse_,MAP,0042a238,004298b8,-2432,16,16,3,inventory
+src/main/optmouse.c,optmouse_action_,MAP,0042a258,004298d8,-2432,1661,1661,330,inventory
+src/main/optperf.c,optperf_init_,MAP,0042a8e0,00429f60,-2432,268,268,65,inventory
+src/main/optperf.c,optperf_finit_,MAP,0042a9ec,0042a06c,-2432,68,68,16,inventory
+src/main/optperf.c,optperf_draw_,MAP,0042aa30,0042a0b0,-2432,824,824,70,inventory
+src/main/optperf.c,draw_bar_,MAP,0042ad68,0042a3e8,-2432,176,176,25,inventory
+src/main/optperf.c,optperf_action_,MAP,0042ae18,0042a498,-2432,704,704,158,inventory
+src/main/optperf.c,optperf_diagnostics_,MAP,0042b0d8,0042a758,-2432,872,872,169,inventory
+src/main/optperf.c,_primary_adapter@16,MAP,0042b440,0042aac0,-2432,40,40,0,inventory
+src/main/optperf.c,draw_diagnostic_lines_,MAP,0042b468,0042aae8,-2432,99,99,4,inventory
+src/main/optsave.c,draw_save_item_,local,0042b4d0,0042ab50,-2432,80,80,5,inventory
+src/main/optsave.c,optsave_init_,MAP,0042b520,0042aba0,-2432,364,364,93,inventory
+src/main/optsave.c,optsave_finit_,local,0042b68c,0042ad0c,-2432,104,104,31,inventory
+src/main/optsave.c,write_save_,local,0042b6f4,0042ad74,-2432,104,104,10,inventory
+src/main/optsave.c,optsave_action_,MAP,0042b75c,0042addc,-2432,996,996,190,inventory
+src/main/optsave.c,_editing_name,local,0057f2b0,00509200,-483504,4,4,0,zero fill
+src/main/optsave.c,_name_pos,local,0057f2b4,00509204,-483504,4,4,0,zero fill
+src/main/optsave.c,_old_menu,local,0057f2b8,00509208,-483504,4,4,0,zero fill
+src/main/optsave.c,_selected,local,0057f2bc,0050920c,-483504,4,4,0,zero fill
+src/main/optsave.c,_save_pending,local,0057f2c0,00509210,-483504,4,4,0,zero fill
+src/main/optsave.c,_ask_first,local,0057f2c4,00509214,-483504,4,4,0,zero fill
+src/main/optsave.c,_simple_save,local,0057f2c8,00509218,-483504,4,4,0,zero fill
+src/main/optsound.c,play_sound_song_,MAP,0042bb40,0042b1c0,-2432,24,24,5,inventory
+src/main/optsound.c,stop_sound_song_,MAP,0042bb58,0042b1d8,-2432,20,20,5,inventory
+src/main/optsound.c,optsound_init_,MAP,0042bb6c,0042b1ec,-2432,84,84,29,inventory
+src/main/optsound.c,optsound_finit_,MAP,0042bbc0,0042b240,-2432,48,48,13,inventory
+src/main/optsound.c,sound_bar_,MAP,0042bbf0,0042b270,-2432,212,212,19,inventory
+src/main/optsound.c,sound_item_,MAP,0042bcc4,0042b344,-2432,92,92,7,inventory
+src/main/optsound.c,optsound_action_,MAP,0042bd20,0042b3a0,-2432,742,742,176,inventory
+src/main/optsound.c,_sound_rows,local,0057f2cc,0050921c,-483504,4,4,0,zero fill
+src/main/optsound.c,_sound_selection,local,0057f2d0,00509220,-483504,4,4,0,zero fill
+src/main/optsound.c,_sound_song,local,0057f2d4,00509224,-483504,4,4,0,zero fill
+src/main/optsound.c,_sound_button,local,0057f2d8,00509228,-483504,4,4,0,zero fill
+src/main/optutil.c,draw_pointer_,MAP,0042c010,0042b690,-2432,60,60,12,inventory
+src/main/optutil.c,options_init_fx_,MAP,0042c04c,0042b6cc,-2432,44,44,8,inventory
+src/main/optutil.c,mute_push_sound_,MAP,0042c078,0042b6f8,-2432,12,12,2,inventory
+src/main/optutil.c,options_play_fx_,MAP,0042c084,0042b704,-2432,48,48,8,inventory
+src/main/optutil.c,options_click_,MAP,0042c0b4,0042b734,-2432,80,80,15,inventory
+src/main/optutil.c,options_up_,MAP,0042c104,0042b784,-2432,132,132,23,inventory
+src/main/optutil.c,options_down_,MAP,0042c188,0042b808,-2432,132,132,23,inventory
+src/main/optutil.c,options_left_,MAP,0042c20c,0042b88c,-2432,132,132,23,inventory
+src/main/optutil.c,options_right_,MAP,0042c290,0042b910,-2432,132,132,23,inventory
+src/main/optutil.c,save_heading_,MAP,0042c314,0042b994,-2432,96,96,2,inventory
+src/main/optutil.c,options_get_zoom_,MAP,0042c374,0042b9f4,-2432,236,236,61,inventory
+src/main/optutil.c,options_text_bigleft_,MAP,0042c460,0042bae0,-2432,40,40,2,inventory
+src/main/optutil.c,options_text_bigcenx_,MAP,0042c488,0042bb08,-2432,80,80,9,inventory
+src/main/optutil.c,options_text_bigcen_,MAP,0042c4d8,0042bb58,-2432,48,48,2,inventory
+src/main/optutil.c,draw_scaled_menu_text_,MAP,0042c508,0042bb88,-2432,53,53,2,inventory
+src/main/optutil.c,_arrow,local,004913a0,004907d0,-3024,4,4,0,to next public/end
+src/main/optutil.c,_muted,local,004913a4,004907d4,-3024,4,4,0,to next public/end
+src/main/optutil.c,_mouse_ready,local,004913a8,004907d8,-3024,20,20,0,to next public/end
+src/main/optutil.c,_selected_x,local,0057f2dc,0050922c,-483504,4,4,0,zero fill
+src/main/optutil.c,_selected_y,local,0057f2e0,00509230,-483504,4,4,0,zero fill
+src/main/optutil.c,_old_x,local,0057f2e4,00509234,-483504,4,4,0,zero fill
+src/main/optutil.c,_old_y,local,0057f2e8,00509238,-483504,4,4,0,zero fill
+src/main/optutil.c,_scale_time,local,0057f2ec,0050923c,-483504,4,4,0,zero fill
+src/main/password.c,teleport_to_marker_,local,0042c540,0042bbc0,-2432,176,176,14,inventory
+src/main/password.c,check_passwords_,MAP,0042c5f0,0042bc70,-2432,3114,3114,637,inventory
+src/main/pause.c,pause_box_,local,0042d220,0042c8a0,-2432,128,128,10,inventory
+src/main/pause.c,pause_message_,MAP,0042d2a0,0042c920,-2432,244,244,52,inventory
+src/main/pause.c,pause_message_clear_,MAP,0042d394,0042ca14,-2432,57,57,9,inventory
+src/main/pause.c,_pause_visible,local,004913bc,004907ec,-3024,4,4,0,to next public/end
+src/main/pause.c,_pause_text,local,004913c0,004907f0,-3024,4,4,0,to next public/end
+src/main/pause.c,_pause_width,local,004913c4,004907f4,-3024,4,4,0,to next public/end
+src/main/pause.c,_pause_ticks,local,004913c8,004907f8,-3024,4,4,0,to next public/end
+src/main/perfchec.c,speed_grid_,local,0042d3d0,0042ca50,-2432,844,844,37,inventory
+src/main/perfchec.c,measure_speed_,MAP,0042d71c,0042cd9c,-2432,674,674,144,inventory
+src/main/perfchec.c,_perf_angle,local,004913cc,004907fc,-3024,4,4,0,to next public/end
+src/main/perfchec.c,_perf_texture,local,0057f2f0,00509240,-483504,56,56,0,zero fill
+src/main/perfchec.c,_perf_frames,local,0057f328,00509278,-483504,4,4,0,zero fill
+src/main/perfchec.c,_perf_pixels,local,0057f32c,0050927c,-483504,4,4,0,zero fill
+src/main/perfchec.c,_perf_elapsed,local,0057f330,00509280,-483504,4,4,0,zero fill
+src/main/perfchec.c,_perf_time,local,0057f334,00509284,-483504,4,4,0,zero fill
+src/main/picture_frame.c,texture_set_frame_,MAP,0042d9c0,0042d040,-2432,284,284,10,inventory
+src/main/picture_frame.c,apply_texture_delta_,local,0042dadc,0042d15c,-2432,136,136,0,inventory
+src/share/ray_test.c,point_in_triangle_,MAP,0042de60,0042d1f0,-3184,505,505,0,inventory
+src/share/readbin.c,read_bin_lbm_cd_,MAP,0042e100,0042d3f0,-3344,264,264,36,inventory
+src/share/readbin.c,read_bin_file_cd_,MAP,0042e208,0042d4f8,-3344,216,216,43,inventory
+src/share/readbin.c,readBinAlloc_,MAP,0042e2e0,0042d5d0,-3344,180,180,35,inventory
+src/share/readbin.c,read_bin_file_hd_mem_,MAP,0042e394,0042d684,-3344,200,200,37,inventory
+src/share/readbin.c,read_bin_file_level_mem_,MAP,0042e45c,0042d74c,-3344,144,144,22,inventory
+src/share/readbin.c,read_bin_file_levelx_mem_,MAP,0042e4ec,0042d7dc,-3344,140,140,22,inventory
+src/share/readbin.c,read_bin_file_levelx_mem_size_,MAP,0042e578,0042d868,-3344,137,137,19,inventory
+src/main/readcfg.c,default_keys_,MAP,0042e610,0042d900,-3344,32,32,5,inventory
+src/main/readcfg.c,read_config_,MAP,0042e654,0042d944,-3344,824,824,121,inventory
+src/main/readcfg.c,write_config_,MAP,0042e9a0,0042dc90,-3344,516,516,123,inventory
+src/main/readcfg.c,_configuration_keys,MAP,004913d0,00490800,-3024,855,855,475,to next public/end
+src/main/readcfg.c,_defaults,MAP,00491727,00490b57,-3024,682,682,0,to next public/end
+src/main/readcfg.c,_config_path,MAP,0057f340,00509288,-483512,4,4,0,zero fill
+src/main/readcfg.c,_config_source,MAP,0057f344,0050928c,-483512,1,1,0,zero fill
+src/main/savegame.c,relativeOffset_,MAP,0042ebb0,0042dea0,-3344,24,24,0,inventory
+src/main/savegame.c,CREATE_PTR_,MAP,0042ebc8,0042deb8,-3344,20,20,0,inventory
+src/main/savegame.c,SAVE_WriteOpen_,MAP,0042ebdc,0042decc,-3344,164,164,50,inventory
+src/main/savegame.c,putByte_,MAP,0042ec80,0042df70,-3344,148,148,42,inventory
+src/main/savegame.c,SAVE_WriteData_,MAP,0042ed14,0042e004,-3344,44,44,0,inventory
+src/main/savegame.c,SAVE_WriteClose_,MAP,0042ed40,0042e030,-3344,176,176,61,inventory
+src/main/savegame.c,checkSave_,MAP,0042edf0,0042e0e0,-3344,296,296,69,inventory
+src/main/savegame.c,openSave_,MAP,0042ef18,0042e208,-3344,40,40,8,inventory
+src/main/savegame.c,openDemoSave_,MAP,0042ef40,0042e230,-3344,40,40,7,inventory
+src/main/savegame.c,getByte_,MAP,0042ef68,0042e258,-3344,80,80,24,inventory
+src/main/savegame.c,getBuffer_,MAP,0042efb8,0042e2a8,-3344,44,44,0,inventory
+src/main/savegame.c,skipBuffer_,local,0042efe4,0042e2d4,-3344,40,40,0,inventory
+src/main/savegame.c,closeSave_,local,0042f00c,0042e2fc,-3344,44,44,9,inventory
+src/main/savegame.c,storeAlien_,MAP,0042f038,0042e328,-3344,724,724,66,inventory
+src/main/savegame.c,SAVE_WriteTravData_,MAP,0042f30c,0042e5fc,-3344,1164,1164,95,inventory
+src/main/savegame.c,SAVE_GameData_,MAP,0042f798,0042ea88,-3344,156,156,27,inventory
+src/main/savegame.c,do_create_alien_,MAP,0042f834,0042eb24,-3344,740,740,72,inventory
+src/main/savegame.c,SAVE_ReadTravData_,MAP,0042fb18,0042ee08,-3344,1704,1704,312,inventory
+src/main/savegame.c,SAVE_ReadGameData_,MAP,004301c0,0042f4b0,-3344,176,176,21,inventory
+src/main/savegame.c,SAVE_WritePacket_,MAP,00430270,0042f560,-3344,60,60,0,inventory
+src/main/savegame.c,readSizedPacket_,MAP,004302ac,0042f59c,-3344,264,264,20,inventory
+src/main/savegame.c,SAVE_ReadPacket_,MAP,004303b4,0042f6a4,-3344,260,260,20,inventory
+src/main/savegame.c,skipPacket_,MAP,004304b8,0042f7a8,-3344,264,264,20,inventory
+src/main/savegame.c,SAVE_GetPacket_,MAP,004305c0,0042f8b0,-3344,136,136,15,inventory
+src/main/savegame.c,SAVE_DemoPlayback_,MAP,00430648,0042f938,-3344,284,284,42,inventory
+src/main/savegame.c,SAVE_StopDemoPlayback_,MAP,00430764,0042fa54,-3344,40,40,6,inventory
+src/main/savegame.c,captureThumbnail_,MAP,0043078c,0042fa7c,-3344,228,228,13,inventory
+src/main/savegame.c,SAVE_RecordGame_,MAP,00430870,0042fb60,-3344,192,192,28,inventory
+src/main/savegame.c,SAVE_LoadSavedGame_,MAP,00430930,0042fc20,-3344,428,428,71,inventory
+src/main/savegame.c,previewSave_,MAP,00430adc,0042fdcc,-3344,332,332,55,inventory
+src/main/savegame.c,probeSave_,MAP,00430c28,0042ff18,-3344,76,76,11,inventory
+src/main/savegame.c,findAlien_,MAP,00430c74,0042ff64,-3344,100,100,9,inventory
+src/main/savegame.c,_saveSize,MAP,0057f350,00509290,-483520,4,4,0,zero fill
+src/main/savegame.c,_saveBuffer,MAP,0057f354,00509294,-483520,4,4,0,zero fill
+src/main/savegame.c,_checksum,MAP,0057f358,00509298,-483520,4,4,0,zero fill
+src/main/savegame.c,_saveFill,MAP,0057f35c,0050929c,-483520,4,4,0,zero fill
+src/main/savegame.c,_simpleSave,MAP,0057f360,005092a0,-483520,4,4,0,zero fill
+src/main/savegame.c,_cipher,MAP,0057f364,005092a4,-483520,2,2,0,zero fill
+src/main/setup_stub.c,setup_stub_,MAP,00430ce0,0042ffd0,-3344,7,7,0,inventory
+src/main/soundset.c,_read_ptr,local,0057f368,005092a8,-483520,4,4,0,zero fill
+src/main/soundset.c,_track1,local,0057f36c,005092ac,-483520,4,4,0,zero fill
+src/main/soundset.c,_track2,local,0057f370,005092b0,-483520,4,4,0,zero fill
+src/main/soundset.c,_stream_sound_count,local,0057f374,005092b4,-483520,4,4,0,zero fill
+src/main/soundset.c,_stream_sound_table,local,0057f378,005092b8,-483520,4,4,0,zero fill
+src/main/soundset.c,_level_sound_count,local,0057f37c,005092bc,-483520,4,4,0,zero fill
+src/main/soundset.c,_traverse_nsounds,local,0057f380,005092c0,-483520,4,4,0,zero fill
+src/main/soundset.c,_misc_sound_count,local,0057f384,005092c4,-483520,4,4,0,zero fill
+src/main/soundset.c,_level_sound_list,local,0057f388,005092c8,-483520,4,4,0,zero fill
+src/main/soundset.c,_traverse_sound_list,local,0057f38c,005092cc,-483520,4,4,0,zero fill
+src/main/soundset.c,sound_unload_set_,MAP,00431090,0042ffe0,-4272,60,60,2,inventory
+src/main/soundset.c,sound_load_set_,MAP,004310cc,0043001c,-4272,92,92,2,inventory
+src/main/soundset.c,sound_load_base0_cd_,MAP,00431128,00430078,-4272,116,116,22,inventory
+src/main/soundset.c,sound_load_base1_level_,MAP,0043119c,004300ec,-4272,128,128,29,inventory
+src/main/soundset.c,sound_load_base2_levelx_,MAP,0043121c,0043016c,-4272,132,132,29,inventory
+src/main/soundset.c,sound_get_binfile_abb_,MAP,004312a0,004301f0,-4272,108,108,16,inventory
+src/main/soundset.c,sound_load_ovinit_,MAP,0043130c,0043025c,-4272,236,236,58,inventory
+src/main/soundset.c,sound_free_base0_,MAP,004313f8,00430348,-4272,60,60,11,inventory
+src/main/soundset.c,sound_unload_free_base0_,MAP,00431434,00430384,-4272,68,68,13,inventory
+src/main/soundset.c,sound_free_base1_,MAP,00431478,004303c8,-4272,24,24,5,inventory
+src/main/soundset.c,reset_level_sounds_,MAP,00431490,004303e0,-4272,24,24,5,inventory
+src/main/soundset.c,sound_free_overlay_,MAP,004314a8,004303f8,-4272,64,64,10,inventory
+src/main/soundset.c,sound_loadup_overlay_,MAP,004314e8,00430438,-4272,148,148,24,inventory
+src/main/soundset.c,sound_load_getleft_,MAP,0043157c,004304cc,-4272,20,20,4,inventory
+src/main/soundset.c,sound_load_ovarena_,MAP,00431590,004304e0,-4272,584,584,128,inventory
+src/main/soundset.c,sound_load_ovmore_,MAP,004317d8,00430728,-4272,316,316,56,inventory
+src/main/soundset.c,corridor_overlay_load_,MAP,00431914,00430864,-4272,452,452,71,inventory
+src/main/soundset.c,corridor_overlay_free_,MAP,00431ad8,00430a28,-4272,30,30,2,inventory
+src/main/soundset.c,_misc_data,local,00491b34,00490e04,-3376,4,4,0,to next public/end
+src/main/soundset.c,_traverse_data,local,00491b38,00490e08,-3376,4,4,0,to next public/end
+src/main/soundset.c,_level_data,local,00491b3c,00490e0c,-3376,4,4,0,to next public/end
+src/main/soundset.c,_stream_buffer,local,00491b40,00490e10,-3376,4,4,0,to next public/end
+src/main/soundset.c,_stream_file,local,00491b44,00490e14,-3376,4,4,0,to next public/end
+src/main/soundset.c,_index1,local,00491b48,00490e18,-3376,4,4,0,to next public/end
+src/main/soundset.c,_left1,local,00491b4c,00490e1c,-3376,4,4,0,to next public/end
+src/main/soundset.c,_index2,local,00491b50,00490e20,-3376,4,4,0,to next public/end
+src/main/soundset.c,_left2,local,00491b54,00490e24,-3376,4,4,0,to next public/end
+src/main/soundset.c,_misc_sounds,local,0057f390,005092d0,-483520,4,4,0,zero fill
+src/main/stats.c,stats_init_,MAP,00431b00,00430a50,-4272,992,992,291,inventory
+src/main/stats.c,stats_finit_,MAP,00431ee0,00430e30,-4272,60,60,12,inventory
+src/main/stats.c,stats_runendtimer_,MAP,00431f1c,00430e6c,-4272,224,224,43,inventory
+src/main/stats.c,stats_action_,MAP,0043200c,00430f5c,-4272,660,660,121,inventory
+src/main/stats.c,stats_rundebrief_,MAP,004322a0,004311f0,-4272,784,784,178,inventory
+src/main/stats.c,stats_runmap_,MAP,004325b0,00431500,-4272,616,616,168,inventory
+src/main/stats.c,stats_runinterior_,MAP,00432818,00431768,-4272,140,140,32,inventory
+src/main/stats.c,stats_runstats_,MAP,004328a4,004317f4,-4272,720,720,148,inventory
+src/main/stats.c,stats_draw_heads_,MAP,00432b74,00431ac4,-4272,460,460,139,inventory
+src/main/stats.c,stats_draw_bar_,MAP,00432d40,00431c90,-4272,140,140,6,inventory
+src/main/stats.c,draw_stats_item_,MAP,00432de0,00431d30,-4272,1160,1160,218,inventory
+src/main/stats.c,draw_heads_item_,MAP,00433268,004321b8,-4272,720,720,167,inventory
+src/main/stats.c,stats_registeralien_,MAP,00433538,00432488,-4272,68,68,7,inventory
+src/main/stats.c,stats_registeralienkill_,MAP,0043357c,004324cc,-4272,68,68,7,inventory
+src/main/stats.c,stats_print_teletype_,MAP,004335c0,00432510,-4272,844,844,4,inventory
+src/main/stats.c,stats_teletype_print_,MAP,0043390c,0043285c,-4272,49,49,4,inventory
+src/main/stats.c,_textlut,local,00491b58,00490e28,-3376,32,32,16,to next public/end
+src/main/stats.c,_score_rows,local,00491b78,00490e48,-3376,96,96,0,to next public/end
+src/main/stats.c,_score_rows_2,local,00491bd8,00490ea8,-3376,96,96,0,to next public/end
+src/main/stats.c,_enemy_types,local,00491c38,00490f08,-3376,136,136,68,to next public/end
+src/main/stats.c,_text,local,0057f3a0,005092e0,-483520,64,64,0,zero fill
+src/main/stats.c,_stats,local,0057f3e0,00509320,-483520,956,956,0,zero fill
+src/main/state_scale.c,_eye_separation,local,00491cc0,00490f90,-3376,4,4,0,to next public/end
+src/main/state_scale.c,_stereo_distance,local,00491cc4,00490f94,-3376,4,4,0,to next public/end
+src/main/state_scale.c,save_stereo_camera_,MAP,00433940,00432890,-4272,48,48,6,inventory
+src/main/state_scale.c,restore_stereo_camera_,MAP,00433970,004328c0,-4272,48,48,6,inventory
+src/main/state_scale.c,set_eye_,MAP,004339a0,004328f0,-4272,316,316,120,inventory
+src/main/state_scale.c,set_stereo_distance_,MAP,00433aec,00432a3c,-4272,60,60,8,inventory
+src/main/state_scale.c,set_stereo_eye_,MAP,00433b28,00432a78,-4272,33,33,6,inventory
+src/main/state_scale.c,_stereo_offset,MAP,00491cc8,00490f98,-3376,4,4,0,to next public/end
+src/main/state_scale.c,_saved_camera,local,0057f79c,005096dc,-483520,212,212,0,zero fill
+src/main/stream.c,STREAM_init_,MAP,00433b50,00432aa0,-4272,3168,3180,1769,inventory
+src/main/stream.c,STREAM_GetAlien_,MAP,004347b0,0043370c,-4260,136,136,21,inventory
+src/main/stream.c,STREAM_AddLayer_,MAP,00434838,00433794,-4260,1836,1836,292,inventory
+src/main/stream.c,STREAM_CreateLightBlob_,MAP,00434f64,00433ec0,-4260,376,376,38,inventory
+src/main/stream.c,STREAM_CreatePlanet_,MAP,004350dc,00434038,-4260,196,196,14,inventory
+src/main/stream.c,STREAM_FreeAlien_,MAP,004351a0,004340fc,-4260,112,112,16,inventory
+src/main/stream.c,STREAM_finit_,MAP,00435210,0043416c,-4260,156,156,34,inventory
+src/main/stream.c,STREAM_action_,MAP,004352ac,00434208,-4260,1664,1664,299,inventory
+src/main/stream.c,STREAM_RenderFrame_,MAP,0043592c,00434888,-4260,64,64,22,inventory
+src/main/stream.c,STREAM_HandleLightBlob_,MAP,0043596c,004348c8,-4260,200,200,16,inventory
+src/main/stream.c,STREAM_HandleGunter_,MAP,00435a34,00434990,-4260,228,228,21,inventory
+src/main/stream.c,STREAM_HandlePower150_,MAP,00435b18,00434a74,-4260,308,308,39,inventory
+src/main/stream.c,STREAM_HandlePlayer_,MAP,00435c4c,00434ba8,-4260,1840,1840,287,inventory
+src/main/stream.c,STREAM_DetectCollisions_,MAP,0043637c,004352d8,-4260,196,196,7,inventory
+src/main/stream.c,STREAM_MoveAlienToLayer_,MAP,00436440,0043539c,-4260,124,124,18,inventory
+src/main/stream.c,STREAM_HandleBones_,MAP,004364bc,00435418,-4260,80,80,11,inventory
+src/main/stream.c,STREAM_HandleProf_,MAP,0043650c,00435468,-4260,348,348,38,inventory
+src/main/stream.c,STREAM_GetPosInStream_,MAP,00436668,004355c4,-4260,140,140,8,inventory
+src/main/stream.c,STREAM_GetLookMatInStream_,MAP,004366f4,00435650,-4260,308,308,9,inventory
+src/main/stream.c,STREAM_CreateCamera_,MAP,00436828,00435784,-4260,728,728,188,inventory
+src/main/stream.c,STREAM_Draw_,MAP,00436b00,00435a5c,-4260,1040,1040,57,inventory
+src/main/stream.c,STREAM_DrawLight_,MAP,00436f10,00435e6c,-4260,736,736,47,inventory
+src/main/stream.c,STREAM_DrawPlanet_,MAP,004371f0,0043614c,-4260,208,208,58,inventory
+src/main/stream.c,STREAM_DrawTri_,MAP,004372c0,0043621c,-4260,92,92,9,inventory
+src/main/stream.c,STREAM_DrawClippedTri_,MAP,0043731c,00436278,-4260,5972,5972,134,inventory
+src/main/stream.c,STREAM_CreateBackground_,MAP,00438a70,004379cc,-4260,348,348,41,inventory
+src/main/stream.c,STREAM_ReleaseBackground_,MAP,00438bcc,00437b28,-4260,48,48,6,inventory
+src/main/stream.c,STREAM_DrawBG_,MAP,00438bfc,00437b58,-4260,852,852,130,inventory
+src/main/stream.c,mat_normalise3x4_,MAP,00438f50,00437eac,-4260,76,76,0,inventory
+src/main/stream.c,matvec_normalise_,MAP,00438f9c,00437ef8,-4260,90,90,0,inventory
+src/main/streamer.c,STREAMER_InitStreamers_,MAP,00439000,00437f60,-4256,88,88,16,inventory
+src/main/streamer.c,STREAMER_Free_,MAP,00439058,00437fb8,-4256,48,48,6,inventory
+src/main/streamer.c,STREAMER_GetStreamer_,MAP,00439088,00437fe8,-4256,52,52,6,inventory
+src/main/streamer.c,STREAMER_Init_,MAP,004390bc,0043801c,-4256,48,48,0,inventory
+src/main/streamer.c,STREAMER_InitRaw_,MAP,004390ec,0043804c,-4256,48,48,0,inventory
+src/main/streamer.c,STREAMER_AddSection_,MAP,0043911c,0043807c,-4256,392,392,4,inventory
+src/main/streamer.c,STREAMER_Update_,MAP,004392a4,00438204,-4256,432,432,2,inventory
+src/main/streamer.c,STREAMER_Draw2_,MAP,00439454,004383b4,-4256,572,572,26,inventory
+src/main/streamer.c,STREAMER_Draw3_,MAP,00439690,004385f0,-4256,607,607,23,inventory
+src/main/streamer.c,_trail_width,MAP,00491d64,00490fd4,-3472,24,24,0,to next public/end
+src/main/streamer.c,_edge_columns,MAP,00491d7c,00490fec,-3472,32,32,0,to next public/end
+src/main/streamer.c,_trail_middle,MAP,00491d9c,0049100c,-3472,32,32,0,to next public/end
+src/main/streamer.c,_trail_start,MAP,00491dbc,0049102c,-3472,32,32,0,to next public/end
+src/main/streamer.c,_streamers,MAP,00501574,005097b0,33340,101632,101632,0,zero fill
+src/main/strmatch.c,strmatch_,MAP,0043a040,00438850,-6128,48,48,0,inventory
+src/main/strmatch.c,match_name_,MAP,0043a070,00438880,-6128,52,52,0,inventory
+src/main/strmatch.c,strmatchul_,MAP,0043a0a4,004388b4,-6128,52,52,0,inventory
+src/main/strmatch.c,NameMatches_,MAP,0043a0d8,004388e8,-6128,58,58,0,inventory
+src/main/timer.c,_playback,local,00491dfc,0049104c,-3504,24,24,0,to next public/end
+src/main/timer.c,_g_timing,MAP,00491e14,00491064,-3504,24,24,0,to next public/end
+src/main/timer.c,zap_framerate_,MAP,0043a120,00438930,-6128,56,56,2,inventory
+src/main/timer.c,timer_frame_,MAP,0043a158,00438968,-6128,360,360,75,inventory
+src/main/timer.c,TIMER_do_framerate_,MAP,0043a2c0,00438ad0,-6128,248,248,39,inventory
+src/main/timer.c,timer_compute_,MAP,0043a3b8,00438bc8,-6128,176,176,10,inventory
+src/main/timer.c,finish_frame_,MAP,0043a468,00438c78,-6128,68,68,20,inventory
+src/main/timer.c,timer_init_,MAP,0043a4ac,00438cbc,-6128,8,8,0,inventory
+src/main/timer.c,timer_start_,MAP,0043a4b4,00438cc4,-6128,8,8,0,inventory
+src/main/timer.c,timer_now_,MAP,0043a4bc,00438ccc,-6128,40,36,37,inventory
+src/main/timer.c,TIMER_GetTimer_,MAP,0043a4e4,00438cf0,-6132,168,168,16,inventory
+src/main/timer.c,profile_display_,MAP,0043a58c,00438d98,-6132,585,585,36,inventory
+src/main/timer.c,_skipped,local,00491e2c,0049107c,-3504,4,4,0,to next public/end
+src/main/timer.c,_last_ms,local,00491e30,00491080,-3504,4,4,0,to next public/end
+src/main/timer.c,_next_ms,local,00491e34,00491084,-3504,4,4,0,to next public/end
+src/main/timer.c,_used,local,00491e38,00491088,-3504,4,4,0,to next public/end
+src/main/timer.c,_start_cycles,local,00491e3c,0049108c,-3504,4,4,0,to next public/end
+src/main/timer.c,_profile_names,local,0057f8b0,005224b0,-381952,512,512,0,zero fill
+src/main/timer.c,_profile_cycles,local,0057fab0,005226b0,-381952,128,128,0,zero fill
+src/main/tr_alien.c,animate_blit_alien_,local,0043a7e0,00438ff0,-6128,188,188,8,inventory
+src/main/tr_alien.c,animate_alien_,MAP,0043a89c,004390ac,-6128,724,724,28,inventory
+src/main/tr_alien.c,animate_alien_model_,MAP,0043ab70,00439380,-6128,952,952,4,inventory
+src/main/tr_alien.c,anim_apply_matrix_track_,MAP,0043af28,00439738,-6128,476,476,0,inventory
+src/main/tr_alien.c,draw_alien_,MAP,0043b104,00439914,-6128,428,428,42,inventory
+src/main/tr_alien.c,draw_blit_alien_,MAP,0043b2b0,00439ac0,-6128,940,940,46,inventory
+src/main/tr_alien.c,setup_alien_draw_,MAP,0043b65c,00439e6c,-6128,1476,1476,86,inventory
+src/main/tr_alien.c,setup_alien_defaults_,MAP,0043bc20,0043a430,-6128,280,280,10,inventory
+src/main/tr_alien.c,arena_aliens_,MAP,0043bd38,0043a548,-6128,960,960,42,inventory
+src/main/tr_alien.c,tpath_get_point_,MAP,0043c0f8,0043a908,-6128,352,352,4,inventory
+src/main/tr_alien.c,tpath_alien_,MAP,0043c258,0043aa68,-6128,1340,1340,53,inventory
+src/main/tr_alien.c,tpath_play_,MAP,0043c794,0043afa4,-6128,72,72,0,inventory
+src/main/tr_alien.c,tmove_aliens_,MAP,0043c7dc,0043afec,-6128,548,548,39,inventory
+src/main/tr_alien.c,change_alien_arena_,MAP,0043ca00,0043b210,-6128,300,300,18,inventory
+src/main/tr_alien.c,make_explosion_,MAP,0043cb2c,0043b33c,-6128,316,316,23,inventory
+src/main/tr_alien.c,handle_door_alien_,MAP,0043cc68,0043b478,-6128,820,820,34,inventory
+src/main/tr_alien.c,door_play_sound_,local,0043cf9c,0043b7ac,-6128,76,76,4,inventory
+src/main/tr_alien.c,handle_pendulum_alien_,MAP,0043cfe8,0043b7f8,-6128,572,572,38,inventory
+src/main/tr_alien.c,destroy_alien0_,MAP,0043d224,0043ba34,-6128,1100,1100,102,inventory
+src/main/tr_alien.c,destroy_alien_,MAP,0043d670,0043be80,-6128,100,100,0,inventory
+src/main/tr_alien.c,destroy_alien1_,MAP,0043d6d4,0043bee4,-6128,96,96,8,inventory
+src/main/tr_alien.c,clear_commanders_,MAP,0043d734,0043bf44,-6128,136,136,30,inventory
+src/main/tr_alien.c,destroy_alien_quiet_,MAP,0043d7bc,0043bfcc,-6128,200,200,24,inventory
+src/main/tr_alien.c,destroy_alien_quiet_ds_,MAP,0043d884,0043c094,-6128,168,168,4,inventory
+src/main/tr_alien.c,cmdtab_get_init_,MAP,0043d92c,0043c13c,-6128,16,16,3,inventory
+src/main/tr_alien.c,cmdtab_get_obtab_,MAP,0043d93c,0043c14c,-6128,48,48,3,inventory
+src/main/tr_alien.c,cmdtab_get_setup_,MAP,0043d96c,0043c17c,-6128,48,48,0,inventory
+src/main/tr_alien.c,cmdtab_get_arena_,MAP,0043d99c,0043c1ac,-6128,48,48,0,inventory
+src/main/tr_alien.c,cmdtab_get_arena_info_,MAP,0043d9cc,0043c1dc,-6128,180,180,3,inventory
+src/main/tr_alien.c,cmdtab_get_arena_control_,MAP,0043da80,0043c290,-6128,116,116,3,inventory
+src/main/tr_alien.c,trun_pickup_,MAP,0043daf4,0043c304,-6128,952,952,75,inventory
+src/main/tr_alien.c,trun_thrownpickup_,MAP,0043deac,0043c6bc,-6128,2020,2020,119,inventory
+src/main/tr_alien.c,trun_thumper_,MAP,0043e690,0043cea0,-6128,464,464,27,inventory
+src/main/tr_alien.c,trun_holodamp_,MAP,0043e860,0043d070,-6128,288,288,21,inventory
+src/main/tr_alien.c,trun_seal_,MAP,0043e980,0043d190,-6128,260,260,9,inventory
+src/main/tr_alien.c,trun_sbone_,MAP,0043ea84,0043d294,-6128,196,196,5,inventory
+src/main/tr_alien.c,Alien2AlienBBoxHit_,MAP,0043eb48,0043d358,-6128,848,848,9,inventory
+src/main/tr_alien.c,trun_twister_,MAP,0043ee98,0043d6a8,-6128,128,128,10,inventory
+src/main/tr_alien.c,trun_collectedpickup_,MAP,0043ef18,0043d728,-6128,180,180,21,inventory
+src/main/tr_alien.c,trun_ws_nuke_,MAP,0043efcc,0043d7dc,-6128,448,448,43,inventory
+src/main/tr_alien.c,trun_WMIB_,MAP,0043f18c,0043d99c,-6128,204,204,14,inventory
+src/main/tr_alien.c,activate_wmib_,MAP,0043f258,0043da68,-6128,44,44,3,inventory
+src/main/tr_alien.c,MakeBBox_,MAP,0043f284,0043da94,-6128,236,236,0,inventory
+src/main/tr_alien.c,CalculateObjectTFBBOX_,MAP,0043f370,0043db80,-6128,1168,1168,0,inventory
+src/main/tr_alien.c,suspend_alien_,MAP,0043f800,0043e010,-6128,224,224,22,inventory
+src/main/tr_alien.c,resume_alien_,MAP,0043f8e0,0043e0f0,-6128,300,300,17,inventory
+src/main/tr_alien.c,GenerateBonesAirstrike_,MAP,0043fa0c,0043e21c,-6128,1480,1480,94,inventory
+src/main/tr_alien.c,HideBonesTooth_,MAP,0043ffd4,0043e7e4,-6128,160,160,7,inventory
+src/main/tr_alien.c,handle_cow_alien_,MAP,00440074,0043e884,-6128,425,425,23,inventory
+src/main/tr_alien.c,_toothSound,local,00491e40,00491090,-3504,4,4,2,to next public/end
+src/main/tr_alien.c,_nukeSound,local,00491e44,00491094,-3504,4,4,2,to next public/end
+src/main/trig.c,atand2pos_,MAP,00440220,0043ea30,-6128,104,104,7,inventory
+src/main/trig.c,sincosd_,MAP,00440288,0043ea98,-6128,44,44,2,inventory
+src/main/trig.c,sind_,MAP,004402b4,0043eac4,-6128,24,24,2,inventory
+src/main/trig.c,cos_deg_,MAP,004402cc,0043eadc,-6128,24,24,2,inventory
+src/main/trig.c,asin_deg_,MAP,004402e4,0043eaf4,-6128,26,26,5,inventory
+src/main/tr_alcmd.c,gosub_error_,local,00440300,0043eb10,-6128,132,132,14,inventory
+src/main/tr_alcmd.c,give_order_,MAP,00440384,0043eb94,-6128,588,588,8,inventory
+src/main/tr_alcmd.c,give_order2_,MAP,004405d0,0043ede0,-6128,884,884,7,inventory
+src/main/tr_alcmd.c,get_var_ptr_,local,00440944,0043f154,-6128,240,240,5,inventory
+src/main/tr_alcmd.c,get_flag_ptr_,local,00440a34,0043f244,-6128,168,168,7,inventory
+src/main/tr_alcmd.c,anim_find_localban_,MAP,00440adc,0043f2ec,-6128,172,172,2,inventory
+src/main/tr_alcmd.c,anim_resolve_,MAP,00440b88,0043f398,-6128,64,64,0,inventory
+src/main/tr_alcmd.c,tcmd_alien_,MAP,00440bc8,0043f3d8,-6128,103868,103868,3138,inventory
+src/main/tr_alcmd.c,alien_cyl_bsp_coll_,MAP,0045a184,00458994,-6128,88,88,2,inventory
+src/main/tr_alcmd.c,move_home_fix_,MAP,0045a1dc,004589ec,-6128,600,600,24,inventory
+src/main/tr_alcmd.c,move_home_stuck_fix_,MAP,0045a434,00458c44,-6128,928,928,40,inventory
+src/main/tr_alcmd.c,homeinxy_,MAP,0045a7d4,00458fe4,-6128,1696,1696,36,inventory
+src/main/tr_alcmd.c,homeinxyz_,MAP,0045ae74,00459684,-6128,2132,2132,56,inventory
+src/main/tr_alcmd.c,toper_alien_,MAP,0045b6c8,00459ed8,-6128,3536,3536,75,inventory
+src/main/tr_alcmd.c,ALIEN_BlowPartOffNoBlood_,MAP,0045c498,0045aca8,-6128,120,120,3,inventory
+src/main/tr_alcmd.c,ALIEN_BlowPartOff_,local,0045c510,0045ad20,-6128,1168,1168,19,inventory
+src/main/tr_alcmd.c,run_state_,MAP,0045c9a0,0045b1b0,-6128,232,232,51,inventory
+src/main/tr_alcmd.c,find_named_enemy_,MAP,0045ca88,0045b298,-6128,124,124,10,inventory
+src/main/tr_alcmd.c,find_max_id_,MAP,0045cb04,0045b314,-6128,132,132,0,inventory
+src/main/tr_alcmd.c,find_door_alien_,MAP,0045cb88,0045b398,-6128,288,288,0,inventory
+src/main/tr_alcmd.c,gen_blit_alien_,MAP,0045cca8,0045b4b8,-6128,324,324,12,inventory
+src/main/tr_alcmd.c,gen_alien_,MAP,0045cdec,0045b5fc,-6128,372,372,8,inventory
+src/main/tr_alcmd.c,Alien_CheckTouchDamage_,MAP,0045cf60,0045b770,-6128,480,480,6,inventory
+src/main/tr_alcmd.c,special_130_,MAP,0045d140,0045b950,-6128,1108,1108,21,inventory
+src/main/tr_alcmd.c,edge_intersection_parameter_,MAP,0045d594,0045bda4,-6128,320,320,0,inventory
+src/main/tr_alcmd.c,solve_quadratic_,MAP,0045d6d4,0045bee4,-6128,156,156,9,inventory
+src/main/tr_alcmd.c,GenerateBLUPos_,MAP,0045d770,0045bf80,-6128,135,135,0,inventory
+src/main/tr_alcmd.c,_missing_var,local,00491eac,00491098,-3604,4,4,0,to next public/end
+src/main/tr_alcmd.c,_missing_flags,local,00491eb0,0049109c,-3604,4,4,0,to next public/end
+src/main/tr_alcmd.c,_script_identity,local,00491eb4,004910a0,-3604,48,48,0,to next public/end
+src/main/tr_alcmd.c,_target_yaw,MAP,0057fc30,00522730,-382208,4,4,0,zero fill
+src/main/tr_alcmd.c,_target_position,MAP,0057fc34,00522734,-382208,12,12,0,zero fill
+src/main/tr_alcmd.c,_scratch_object,MAP,0057fc40,00522740,-382208,814,814,0,zero fill
+src/asm/pixel_lookup.asm,blit_skull_row_,MAP,0045d800,0045c010,-6128,96,96,0,inventory
+src/asm/pixel_lookup.asm,pixel_lookup_opaque_,MAP,0045d860,0045c070,-6128,91,91,0,inventory
+src/asm/scan_words.asm,draw_scan_pixels_,MAP,0045d8c0,0045c0d0,-6128,382,382,0,inventory
+src/main/tr_alops.c,dir_to_obj_,MAP,0045da40,0045c250,-6128,80,80,0,inventory
+src/main/tr_alops.c,opcompare_,MAP,0045da90,0045c2a0,-6128,284,284,8,inventory
+src/main/tr_alops.c,find_hide_,MAP,0045dbac,0045c3bc,-6128,1024,1024,38,inventory
+src/main/tr_alops.c,move_hide_,MAP,0045dfac,0045c7bc,-6128,784,784,17,inventory
+src/main/tr_alops.c,thome_turn2_,MAP,0045e2bc,0045cacc,-6128,372,372,31,inventory
+src/main/tr_alops.c,thome_turn_,MAP,0045e430,0045cc40,-6128,24,24,0,inventory
+src/main/tr_alops.c,thome_weak_,MAP,0045e448,0045cc58,-6128,772,772,58,inventory
+src/main/tr_alops.c,tgrav_alien_,MAP,0045e74c,0045cf5c,-6128,196,196,12,inventory
+src/main/tr_alops.c,tinertia_alien_,MAP,0045e810,0045d020,-6128,1032,1032,30,inventory
+src/main/tr_alops.c,ALIEN_Strafe_,MAP,0045ec18,0045d428,-6128,476,476,49,inventory
+src/main/tr_alops.c,ALIEN_FindPart_,MAP,0045edf4,0045d604,-6128,76,76,0,inventory
+src/main/tr_alops.c,ALIEN_FindPartN_,MAP,0045ee40,0045d650,-6128,72,72,0,inventory
+src/main/tr_alops.c,scale_bbox_,MAP,0045ee88,0045d698,-6128,128,128,2,inventory
+src/main/tr_alops.c,hit_bbox_albox_,MAP,0045ef08,0045d718,-6128,120,120,0,inventory
+src/main/tr_alops.c,hit_vec_bbox_2_,MAP,0045ef80,0045d790,-6128,1544,1544,6,inventory
+src/main/tr_alops.c,hit_vec_bbox_2_noz_,MAP,0045f588,0045dd98,-6128,1012,1012,2,inventory
+src/main/tr_alops.c,hit_vec_bbox_ugly_,MAP,0045f97c,0045e18c,-6128,268,268,0,inventory
+src/main/tr_alops.c,hit_vec_bbox_bbox_ugly_,MAP,0045fa88,0045e298,-6128,288,288,0,inventory
+src/main/tr_alops.c,hit_bbox_bbox_,MAP,0045fba8,0045e3b8,-6128,144,144,0,inventory
+src/main/tr_alops.c,free_all_debris_,MAP,0045fc38,0045e448,-6128,48,48,8,inventory
+src/main/tr_alops.c,clear_dead_aliens_,MAP,0045fc68,0045e478,-6128,120,120,11,inventory
+src/main/tr_alops.c,put_free_alien_,MAP,0045fce0,0045e4f0,-6128,108,108,16,inventory
+src/main/tr_alops.c,get_free_alien_,MAP,0045fd4c,0045e55c,-6128,376,376,51,inventory
+src/main/tr_alops.c,tpush_alien_,MAP,0045fec4,0045e6d4,-6128,1028,1028,22,inventory
+src/main/tr_alops.c,troll_alien_,MAP,004602c8,0045ead8,-6128,268,268,8,inventory
+src/main/tr_alops.c,alien_wall_ad_,MAP,004603d4,0045ebe4,-6128,152,152,4,inventory
+src/main/tr_alops.c,alien_floor_blu_,MAP,0046046c,0045ec7c,-6128,172,172,8,inventory
+src/main/tr_alops.c,damp_visible_loc_,MAP,00460518,0045ed28,-6128,184,184,22,inventory
+src/main/tr_alops.c,damp_visible_,MAP,004605d0,0045ede0,-6128,352,352,40,inventory
+src/main/tr_alops.c,alien_visible_,MAP,00460730,0045ef40,-6128,384,384,43,inventory
+src/main/tr_alops.c,alien_object_center_,MAP,004608b0,0045f0c0,-6128,184,184,1,inventory
+src/main/tr_alops.c,TurnToAngle_,MAP,00460968,0045f178,-6128,260,260,10,inventory
+src/main/tr_alops.c,find_jump_set_,MAP,00460a6c,0045f27c,-6128,696,696,31,inventory
+src/main/tr_alops.c,find_jump_turngo_,MAP,00460d24,0045f534,-6128,476,476,15,inventory
+src/main/tr_alops.c,alien_target_place_,MAP,00460f00,0045f710,-6128,292,292,33,inventory
+src/main/tr_alops.c,alien_target_fire_,MAP,00461024,0045f834,-6128,448,448,41,inventory
+src/main/tr_alops.c,bounce_alien_,MAP,004611e4,0045f9f4,-6128,252,252,10,inventory
+src/main/tr_alops.c,angle_to_me_alien_,MAP,004612e0,0045faf0,-6128,496,496,74,inventory
+src/main/tr_alops.c,alien_get_buddy_,MAP,004614d0,0045fce0,-6128,534,534,15,inventory
+src/main/tr_bull.c,calc_bullet_camera_,MAP,004616f0,0045ff00,-6128,1128,1128,264,inventory
+src/main/tr_bull.c,draw_bview_,MAP,00461b58,00460368,-6128,116,116,22,inventory
+src/main/tr_bull.c,do_bullet_camera_,MAP,00461bcc,004603dc,-6128,436,436,57,inventory
+src/main/tr_bull.c,draw_bullet_views_,MAP,00461d80,00460590,-6128,244,244,30,inventory
+src/main/tr_bull.c,create_bullet_,MAP,00461e88,00460698,-6128,1276,1276,198,inventory
+src/main/tr_bull.c,partmatch_,MAP,00462384,00460b94,-6128,60,60,0,inventory
+src/main/tr_bull.c,setup_bullet_draw_,MAP,004623c0,00460bd0,-6128,584,584,24,inventory
+src/main/tr_bull.c,draw_bullet_,MAP,00462608,00460e18,-6128,148,148,19,inventory
+src/main/tr_bull.c,reset_bullet_camera_,MAP,0046269c,00460eac,-6128,108,108,0,inventory
+src/main/tr_bull.c,tmove_bullet_,MAP,00462708,00460f18,-6128,1964,1964,83,inventory
+src/main/tr_bull.c,BulletHitWall_,MAP,00462eb4,004616c4,-6128,112,112,8,inventory
+src/main/tr_bull.c,BulletMoveNormal_,MAP,00462f24,00461734,-6128,260,260,10,inventory
+src/main/tr_bull.c,BulletMoveHome_,MAP,00463028,00461838,-6128,332,332,14,inventory
+src/main/tr_bull.c,BulletTurn_,MAP,00463174,00461984,-6128,824,824,61,inventory
+src/main/tr_bull.c,BulletMoveGrenadePath_,MAP,004634ac,00461cbc,-6128,260,260,11,inventory
+src/main/tr_bull.c,mortar_path_,MAP,004635b0,00461dc0,-6128,92,92,5,inventory
+src/main/tr_bull.c,BulletMoveGrenade_,MAP,0046360c,00461e1c,-6128,704,704,49,inventory
+src/main/tr_bull.c,bullet_grenade_explode_,MAP,004638cc,004620dc,-6128,140,140,4,inventory
+src/main/tr_bull.c,check_part_in_area_,MAP,00463958,00462168,-6128,316,316,22,inventory
+src/main/tr_bull.c,damage_area_,MAP,00463a94,004622a4,-6128,1816,1816,82,inventory
+src/main/tr_bull.c,bullet_trace_airstrike_target_,MAP,004641ac,004629bc,-6128,224,224,32,inventory
+src/main/tr_bull.c,BULLET_TraceTarget_,MAP,0046428c,00462a9c,-6128,488,488,23,inventory
+src/main/tr_bull.c,bulletIndex_,MAP,00464474,00462c84,-6128,60,60,6,inventory
+src/main/tr_bull.c,bullet_index_to_fn_,MAP,004644b0,00462cc0,-6128,56,56,8,inventory
+src/main/tr_bull.c,bullet_fix_enemy_,MAP,004644e8,00462cf8,-6128,192,192,23,inventory
+src/main/tr_damp.c,sniper_forceout_,MAP,004645c8,00462dd8,-6128,220,220,75,inventory
+src/main/tr_damp.c,draw_damp_,MAP,004646a4,00462eb4,-6128,6032,6032,1706,inventory
+src/main/tr_damp.c,push_damp_,MAP,00465e34,00464644,-6128,1292,1292,111,inventory
+src/main/tr_damp.c,pushdampcallback_,MAP,00466340,00464b50,-6128,40,40,11,inventory
+src/main/tr_damp.c,tmove_damp_,MAP,00466368,00464b78,-6128,3184,3184,793,inventory
+src/main/tr_damp.c,anim_step_dir_,MAP,00466fd8,004657e8,-6128,144,144,37,inventory
+src/main/tr_damp.c,damp_run_anim_frame_,MAP,00467068,00465878,-6128,340,340,79,inventory
+src/main/tr_damp.c,read_damp_anims_,MAP,004671bc,004659cc,-6128,448,448,202,inventory
+src/main/tr_damp.c,free_damp_anims_,MAP,0046737c,00465b8c,-6128,8,8,0,inventory
+src/main/tr_damp.c,DAMP_SniperControls_,MAP,00467384,00465b94,-6128,1324,1324,331,inventory
+src/main/tr_damp.c,DAMP_HandleSniperLockManual_,MAP,004678b0,004660c0,-6128,448,448,104,inventory
+src/main/tr_damp.c,damp_debug_keys_,MAP,00467a70,00466280,-6128,1292,1292,344,inventory
+src/main/tr_damp.c,DAMP_ShakeScreen_,MAP,00467f7c,0046678c,-6128,40,40,6,inventory
+src/main/tr_damp.c,DAMP_StandardControls_,MAP,00467fa4,004667b4,-6128,2048,2048,435,inventory
+src/main/tr_damp.c,DAMP_LoseInertia_,MAP,004687a4,00466fb4,-6128,92,92,2,inventory
+src/main/tr_damp.c,DAMP_LoseInertia2_,MAP,00468800,00467010,-6128,208,208,4,inventory
+src/main/tr_damp.c,DAMP_AddToInertia_,MAP,004688d0,004670e0,-6128,132,132,2,inventory
+src/main/tr_damp.c,DAMP_AddToInertiaFD_,MAP,00468954,00467164,-6128,116,116,0,inventory
+src/main/tr_damp.c,DAMP_HandleLooking_,MAP,004689c8,004671d8,-6128,412,412,98,inventory
+src/main/tr_damp.c,sliding_init_,MAP,00468b64,00467374,-6128,124,124,38,inventory
+src/main/tr_damp.c,update_slide_speed_,MAP,00468be0,004673f0,-6128,472,472,95,inventory
+src/main/tr_damp.c,DAMP_HandleSliding_,MAP,00468db8,004675c8,-6128,1796,1796,452,inventory
+src/main/tr_damp.c,DAMP_HandleJumping_,MAP,004694bc,00467ccc,-6128,940,940,212,inventory
+src/main/tr_damp.c,DAMP_CheckHang_,MAP,00469868,00468078,-6128,1536,1536,118,inventory
+src/main/tr_damp.c,line_intersect_,MAP,00469e68,00468678,-6128,148,148,0,inventory
+src/main/tr_damp.c,DAMP_ApplyGravity_,MAP,00469efc,0046870c,-6128,1436,1436,373,inventory
+src/main/tr_damp.c,hurt_damp_,MAP,0046a498,00468ca8,-6128,364,364,57,inventory
+src/main/tr_damp.c,hurt_kurt_,MAP,0046a604,00468e14,-6128,376,376,57,inventory
+src/main/tr_damp.c,hurt_damp2_,MAP,0046a77c,00468f8c,-6128,196,196,36,inventory
+src/main/tr_damp.c,DAMP_ControlAlertDroid_,MAP,0046a840,00469050,-6128,1036,1036,232,inventory
+src/main/tr_damp.c,DAMP_ControlSnowBoard_,MAP,0046ac4c,0046945c,-6128,4684,4632,4393,inventory
+src/main/tr_damp.c,DAMP_DrawBombTarget_,MAP,0046be98,0046a674,-6180,168,168,37,inventory
+src/main/tr_damp.c,DAMP_ControlBomber_,MAP,0046bf40,0046a71c,-6180,1188,1188,258,inventory
+src/main/tr_damp.c,damp_chaingunsound_,MAP,0046c3e4,0046abc0,-6180,90,90,31,inventory
+src/main/tr_pick.c,ReadNPickups_,MAP,0046c440,0046ac20,-6176,8,8,0,inventory
+src/main/tr_pick.c,DAMP_HandlePickups_,MAP,0046c448,0046ac28,-6176,1208,1208,127,inventory
+src/main/tr_pick.c,DAMP_SniperPickupControls_,MAP,0046c900,0046b0e0,-6176,312,312,75,inventory
+src/main/tr_pick.c,DAMP_PickupControls_,MAP,0046ca38,0046b218,-6176,316,316,39,inventory
+src/main/tr_pick.c,DAMP_SelectPickup_,local,0046cb74,0046b354,-6176,136,136,39,inventory
+src/main/tr_pick.c,tmove_pickup_,local,0046cbfc,0046b3dc,-6176,232,232,2,inventory
+src/main/tr_pick.c,draw_pickups_,MAP,0046cce4,0046b4c4,-6176,404,404,80,inventory
+src/main/tr_pick.c,activate_pickup_,MAP,0046ce78,0046b658,-6176,584,584,72,inventory
+src/main/tr_pick.c,DAMP_LosePickup_,MAP,0046d0c0,0046b8a0,-6176,260,260,56,inventory
+src/main/tr_pick.c,read_pickup_anims_,MAP,0046d1c4,0046b9a4,-6176,28,28,6,inventory
+src/main/tr_pick.c,free_pickup_anims_,MAP,0046d1e0,0046b9c0,-6176,8,8,0,inventory
+src/main/tr_pick.c,GiveDampPickup_,MAP,0046d1e8,0046b9c8,-6176,608,608,95,inventory
+src/main/tr_pick.c,GiveDampPowerup_,MAP,0046d478,0046bc58,-6176,568,568,131,inventory
+src/main/tr_pick.c,GiveDampPowerupS_,MAP,0046d6b0,0046be90,-6176,104,104,8,inventory
+src/main/tr_pick.c,CreateCowDrop_,local,0046d718,0046bef8,-6176,750,750,72,inventory
+src/main/tr_pick.c,_base_pickups,local,004920dc,004910d0,-4108,4,4,0,to next public/end
+src/main/tr_pick.c,_immediate_pickups,local,004920e0,004910d4,-4108,48,48,24,to next public/end
+src/main/tr_pick.c,_powerupnumbers,local,00492110,00491104,-4108,48,48,0,to next public/end
+src/main/tr_pick.c,_pickupnumberseasy,local,00492140,00491134,-4108,36,36,0,to next public/end
+src/main/tr_pick.c,_pickupnumbersnormal,local,00492164,00491158,-4108,36,36,0,to next public/end
+src/main/tr_pick.c,_pickupnumbershard,local,00492188,0049117c,-4108,36,36,0,to next public/end
+src/main/tr_pick.c,_item_types,local,004921ac,004911a0,-4108,36,36,18,to next public/end
+src/main/tr_pick.c,_pickupid,local,004921d0,004911c4,-4108,36,36,0,to next public/end
+src/share/xform3d.c,project_divide_,MAP,0046da10,0046c1f0,-6176,56,56,6,inventory
+src/share/xform3d.c,project_center_,local,0046da48,0046c228,-6176,68,68,10,inventory
+src/share/xform3d.c,project_left_,local,0046da8c,0046c26c,-6176,68,68,10,inventory
+src/share/xform3d.c,project_middle_,local,0046dad0,0046c2b0,-6176,60,60,8,inventory
+src/share/xform3d.c,project_right_,local,0046db0c,0046c2ec,-6176,68,68,10,inventory
+src/share/xform3d.c,xform_set_scr_,MAP,0046db50,0046c330,-6176,80,80,14,inventory
+src/share/xform3d.c,matmult_,MAP,0046dba0,0046c380,-6176,308,308,0,inventory
+src/share/xform3d.c,transformPoint_,MAP,0046dcd4,0046c4b4,-6176,100,100,0,inventory
+src/share/xform3d.c,mat3_mul_vec_,MAP,0046dd38,0046c518,-6176,84,84,0,inventory
+src/share/xform3d.c,matmult3x3_,MAP,0046dd8c,0046c56c,-6176,228,228,0,inventory
+src/share/xform3d.c,make_xform_deg_,MAP,0046de70,0046c650,-6176,236,236,6,inventory
+src/share/xform3d.c,make_xform_deg_xz_,MAP,0046df5c,0046c73c,-6176,140,140,2,inventory
+src/share/xform3d.c,make_xform_deg_xyzs_,MAP,0046dfe8,0046c7c8,-6176,236,236,3,inventory
+src/share/xform3d.c,make_xform_deg_xzs_,MAP,0046e0d4,0046c8b4,-6176,156,156,2,inventory
+src/share/xform3d.c,make_rform_deg_xy_,MAP,0046e170,0046c950,-6176,120,120,4,inventory
+src/share/xform3d.c,project_point_,MAP,0046e1e8,0046c9c8,-6176,248,248,4,inventory
+src/share/xform3d.c,xform_pt3D2D_,MAP,0046e2e0,0046cac0,-6176,44,44,2,inventory
+src/share/xform3d.c,_projection,MAP,004921f4,004911e8,-4108,4,4,2,to next public/end
+src/share/winkeys.c,update_scan_code_,MAP,0046e310,0046caf0,-6176,104,104,7,inventory
+src/share/winkeys.c,poll_keyboard_,MAP,0046e378,0046cb58,-6176,300,300,20,inventory
+src/share/winkeys.c,_key_bits,MAP,004921f8,004911ec,-4108,4,4,3,to next public/end
+src/share/winkeys.c,_keyboard_state,MAP,0057ffa0,00522a70,-382256,32,32,0,zero fill
+src/share/wininput.c,_direct_input,local,0049227c,004911f0,-4236,4,4,0,to next public/end
+src/share/wininput.c,_di_mouse,MAP,00492280,004911f4,-4236,4,4,0,to next public/end
+src/share/wininput.c,_di_keyboard,MAP,00492284,004911f8,-4236,4,4,0,to next public/end
+src/share/wininput.c,init_joystick_,MAP,0046e4b0,0046cc90,-6176,500,500,61,inventory
+src/share/wininput.c,sample_joystick_,MAP,0046e6a4,0046ce84,-6176,548,548,64,inventory
+src/share/wininput.c,joystick_caps_,MAP,0046e8c8,0046d0a8,-6176,32,32,6,inventory
+src/share/wininput.c,joystick_available_,MAP,0046e8e8,0046d0c8,-6176,32,32,2,inventory
+src/share/wininput.c,sample_mouse_,MAP,0046e908,0046d0e8,-6176,252,252,24,inventory
+src/share/wininput.c,init_direct_input_,MAP,0046ea04,0046d1e4,-6176,484,484,85,inventory
+src/share/wininput.c,shutdown_direct_input_,MAP,0046ebe8,0046d3c8,-6176,125,125,16,inventory
+src/share/wininput.c,_joy_first_poll,local,00492288,004911fc,-4236,4,4,0,to next public/end
+src/share/wininput.c,_joy_available,local,0049228c,00491200,-4236,4,4,0,to next public/end
+src/share/wininput.c,_joy_failures,local,00492290,00491204,-4236,4,4,0,to next public/end
+src/share/wininput.c,_joy_scale,local,0057ffc0,00522a90,-382256,24,24,0,zero fill
+src/share/wininput.c,_joy_center,local,0057ffd8,00522aa8,-382256,24,24,0,zero fill
+src/share/wininput.c,_joy_valid,local,0057fff0,00522ac0,-382256,4,4,0,zero fill
+src/share/wininput.c,_joy_axes,local,0057fff4,00522ac4,-382256,4,4,0,zero fill
+src/share/wininput.c,_input_window,local,0057fff8,00522ac8,-382256,4,4,0,zero fill
+src/share/wininput.c,_joy_buttons,local,0057fffc,00522acc,-382256,4,4,0,zero fill
+src/share/winsound.c,dsb_volume_,MAP,0046ec70,0046d450,-6176,40,40,5,inventory
+src/share/winsound.c,alloc_sound_buffer_,local,0046ec98,0046d478,-6176,64,64,12,inventory
+src/share/winsound.c,release_sound_buffer_,local,0046ecd8,0046d4b8,-6176,44,44,0,inventory
+src/share/winsound.c,free_sound_buffer_,MAP,0046ed04,0046d4e4,-6176,24,24,0,inventory
+src/share/winsound.c,sound_buffer_status_,local,0046ed1c,0046d4fc,-6176,60,60,0,inventory
+src/share/winsound.c,dump_sound_buffers_,MAP,0046ed58,0046d538,-6176,96,96,10,inventory
+src/share/winsound.c,collect_sound_duplicates_,local,0046edb8,0046d598,-6176,112,112,5,inventory
+src/share/winsound.c,collect_finished_sounds_,local,0046ee28,0046d608,-6176,136,136,5,inventory
+src/share/winsound.c,SoundInit_,local,0046eeb0,0046d690,-6176,200,200,38,inventory
+src/share/winsound.c,SndInit_,MAP,0046ef78,0046d758,-6176,16,16,0,inventory
+src/share/winsound.c,SndInitAlternate_,MAP,0046ef88,0046d768,-6176,20,20,0,inventory
+src/share/winsound.c,SndExit_,MAP,0046ef9c,0046d77c,-6176,48,48,6,inventory
+src/share/winsound.c,SndVolume_,MAP,0046efcc,0046d7ac,-6176,76,76,7,inventory
+src/share/winsound.c,SndFrequency_,MAP,0046f018,0046d7f8,-6176,44,44,2,inventory
+src/share/winsound.c,SndPan_,MAP,0046f044,0046d824,-6176,52,52,2,inventory
+src/share/winsound.c,create_sample_buffer_,local,0046f078,0046d858,-6176,292,292,8,inventory
+src/share/winsound.c,SndPlay_,MAP,0046f19c,0046d97c,-6176,316,316,11,inventory
+src/share/winsound.c,SndStop_,MAP,0046f2d8,0046dab8,-6176,52,52,2,inventory
+src/share/winsound.c,SndPoll_,MAP,0046f30c,0046daec,-6176,20,20,0,inventory
+src/share/winsound.c,SndPause_,MAP,0046f320,0046db00,-6176,72,72,2,inventory
+src/share/winsound.c,SndResume_,MAP,0046f368,0046db48,-6176,72,72,2,inventory
+src/share/winsound.c,SndLoad_,MAP,0046f3b0,0046db90,-6176,88,88,2,inventory
+src/share/winsound.c,SndFree_,MAP,0046f408,0046dbe8,-6176,43,43,2,inventory
+src/share/winsound.c,_direct_sound,MAP,00492294,00491208,-4236,4,4,0,to next public/end
+src/share/winsound.c,_direct_sound_ready,MAP,00492298,0049120c,-4236,4,4,0,to next public/end
+src/share/winsound.c,_sound_buffers,MAP,00580000,00522ad0,-382256,6144,6144,0,zero fill
+src/share/wintime.c,time_ms_,MAP,0046f440,0046dc20,-6176,19,19,0,inventory
+src/main/winvideo.c,move_video_view_,MAP,0046f460,0046dc40,-6176,468,468,53,inventory
+src/main/winvideo.c,end_frame_,MAP,0046f634,0046de14,-6176,132,132,30,inventory
+src/main/winvideo.c,present_indexed_frame_,MAP,0046f6b8,0046de98,-6176,488,488,41,inventory
+src/main/winvideo.c,clearVideo_,MAP,0046f8a0,0046e080,-6176,156,156,13,inventory
+src/main/winvideo.c,start_frame_,MAP,0046f93c,0046e11c,-6176,128,128,17,inventory
+src/main/winvideo.c,clear_frame_color_,MAP,0046f9bc,0046e19c,-6176,128,128,17,inventory
+src/main/winvideo.c,showBitmap_,MAP,0046fa3c,0046e21c,-6176,164,164,5,inventory
+src/main/winvideo.c,expand_video_pixels_,MAP,0046fae0,0046e2c0,-6176,128,128,3,inventory
+src/main/winvideo.c,draw_palette_span_,MAP,0046fb60,0046e340,-6176,36,36,3,inventory
+src/main/winvideo.c,draw_video_rows_,MAP,0046fb84,0046e364,-6176,139,139,2,inventory
+src/share/window.c,hide_window_cursor_,MAP,0046fc10,0046e3f0,-6176,68,68,0,inventory
+src/share/window.c,quit_window_,local,0046fc54,0046e434,-6176,32,32,3,inventory
+src/share/window.c,center_window_cursor_,MAP,0046fc74,0046e454,-6176,32,32,0,inventory
+src/share/window.c,_window_proc@16,MAP,0046fc94,0046e474,-6176,776,776,53,inventory
+src/share/window.c,pumpEvents_,MAP,0046ff9c,0046e77c,-6176,80,80,0,inventory
+src/share/window.c,init_instance_,MAP,0046ffec,0046e7cc,-6176,160,160,20,inventory
+src/share/window.c,init_application_,MAP,0047008c,0046e86c,-6176,116,116,8,inventory
+src/share/window.c,_init_window@16,MAP,00470100,0046e8e0,-6176,172,172,21,inventory
+src/share/window.c,close_window_,MAP,004701ac,0046e98c,-6176,31,31,2,inventory
+src/share/window.c,_window_active,MAP,004922ac,00491210,-4252,4,4,0,to next public/end
+src/share/window.c,_debug_window,MAP,004922b0,00491214,-4252,4,4,0,to next public/end
+src/share/window.c,_di_keyboard_acquired,MAP,004922b4,00491218,-4252,4,4,0,to next public/end
+src/share/window.c,_di_mouse_acquired,MAP,004922b8,0049121c,-4252,4,4,0,to next public/end
+src/share/window.c,_game_instance,MAP,00581810,005242d0,-382272,4,4,0,zero fill
+src/share/window.c,_game_window,MAP,00581814,005242d4,-382272,4,4,0,zero fill
+src/d3d/palette.c,pack_rgb565_,MAP,004701d0,0046e9b0,-6176,48,48,0,inventory
+src/d3d/palette.c,pack_rgb555_,MAP,00470200,0046e9e0,-6176,48,48,0,inventory
+src/d3d/palette.c,init_direct_draw_palette_,MAP,00470230,0046ea10,-6176,160,160,15,inventory
+src/d3d/palette.c,store_palette_,MAP,004702d0,0046eab0,-6176,120,120,9,inventory
+src/d3d/palette.c,convert_palette_rgb32_,MAP,00470348,0046eb28,-6176,164,164,3,inventory
+src/d3d/palette.c,palette_565_,MAP,004703ec,0046ebcc,-6176,232,232,3,inventory
+src/d3d/palette.c,palette_555_,MAP,004704d4,0046ecb4,-6176,228,228,3,inventory
+src/d3d/palette.c,palette_444_,MAP,004705b8,0046ed98,-6176,220,220,3,inventory
+src/d3d/palette.c,pack_rgb888_,MAP,00470694,0046ee74,-6176,120,120,3,inventory
+src/d3d/palette.c,write_palette_,MAP,0047070c,0046eeec,-6176,420,408,195,inventory
+src/d3d/palette.c,flush_palette_,MAP,004708b0,0046f084,-6188,296,296,35,inventory
+src/d3d/palette.c,set_palette_range_,MAP,004709d8,0046f1ac,-6188,176,176,110,inventory
+src/d3d/palette.c,set_palette_effect_,MAP,00470a88,0046f25c,-6188,112,112,22,inventory
+src/d3d/palette.c,read_palette_,MAP,00470af8,0046f2cc,-6188,56,56,3,inventory
+src/d3d/palette.c,wait_palette_,MAP,00470b30,0046f304,-6188,7,7,0,inventory
+src/d3d/palette.c,_palette_effect,MAP,004922c4,00491220,-4260,4,4,0,to next public/end
+src/asm/scale_words.asm,scale_words_,MAP,00470b40,0046f310,-6192,412,412,0,inventory
+src/asm/scale_words.asm,combine_bytes_,MAP,00470cdc,0046f4ac,-6192,223,223,0,inventory
+src/d3d/d3d_execute.c,d3d_reset_batch_,MAP,00470dc0,0046f590,-6192,744,744,27,inventory
+src/d3d/d3d_execute.c,begin_batch_,MAP,004710a8,0046f878,-6192,188,188,16,inventory
+src/d3d/d3d_execute.c,d3d_unlock_batch_,MAP,00471164,0046f934,-6192,84,84,8,inventory
+src/d3d/d3d_execute.c,end_batch_,MAP,004711b8,0046f988,-6192,216,216,18,inventory
+src/d3d/d3d_execute.c,d3d_set_material_,MAP,00471290,0046fa60,-6192,1656,1656,158,inventory
+src/d3d/d3d_execute.c,d3d_backdrop_uv_,MAP,00471908,004700d8,-6192,76,76,8,inventory
+src/d3d/d3d_execute.c,d3d_submit_triangle_,MAP,00471954,00470124,-6192,716,716,21,inventory
+src/d3d/d3d_execute.c,d3d_submit_colored_triangle_,MAP,00471c20,004703f0,-6192,644,644,21,inventory
+src/d3d/d3d_execute.c,d3d_submit_fan_,MAP,00471ea4,00470674,-6192,780,780,25,inventory
+src/d3d/d3d_execute.c,d3d_submit_colored_fan_,MAP,004721b0,00470980,-6192,624,624,25,inventory
+src/d3d/d3d_execute.c,d3d_submit_line_,MAP,00472420,00470bf0,-6192,492,492,21,inventory
+src/d3d/d3d_execute.c,_current_batch,MAP,004922d0,00491224,-4268,4,4,0,to next public/end
+src/d3d/d3d_execute.c,_execute_render_state,MAP,004922d4,00491228,-4268,4,4,0,to next public/end
+src/d3d/d3d_execute.c,_execute_texture_handle,MAP,004922d8,0049122c,-4268,4,4,0,to next public/end
+src/d3d/d3d_execute.c,_execute_state_count,MAP,00581e30,005242e0,-383824,4,4,0,zero fill
+src/d3d/d3d_execute.c,_execute_texture_count,MAP,00581e34,005242e4,-383824,4,4,0,zero fill
+src/d3d/d3d_overlay.c,draw_box_shadow_,MAP,00472610,00470de0,-6192,280,280,3,inventory
+src/d3d/d3d_device.c,_background,local,00581e40,005242e8,-383832,80,80,0,zero fill
+src/d3d/d3d_device.c,begin_scene_,MAP,00472730,00470f00,-6192,36,36,6,inventory
+src/d3d/d3d_device.c,end_scene_,MAP,00472754,00470f24,-6192,24,24,2,inventory
+src/d3d/d3d_device.c,_enum_texture_format@8,local,0047276c,00470f3c,-6192,432,432,55,inventory
+src/d3d/d3d_device.c,create_device_,MAP,0047291c,004710ec,-6192,968,968,175,inventory
+src/d3d/d3d_device.c,init_background_material_,local,00472ce4,004714b4,-6192,144,144,49,inventory
+src/d3d/d3d_device.c,release_device_,MAP,00472d74,00471544,-6192,124,124,20,inventory
+src/d3d/d3d_device.c,_scene_count,MAP,004922dc,00491230,-4268,4,4,0,to next public/end
+src/d3d/d3d_device.c,_force_hel,MAP,004922e0,00491234,-4268,4,4,0,to next public/end
+src/d3d/d3d_device.c,_direct3d,MAP,004922e4,00491238,-4268,4,4,0,to next public/end
+src/d3d/d3d_device.c,_d3d_device,MAP,004922e8,0049123c,-4268,4,4,0,to next public/end
+src/d3d/d3d_device.c,_d3d_viewport,MAP,004922ec,00491240,-4268,4,4,0,to next public/end
+src/d3d/d3d_device.c,_background_material,MAP,004922f0,00491244,-4268,4,4,0,to next public/end
+src/d3d/d3d_device.c,_background_handle,MAP,00581e90,00524338,-383832,4,4,0,zero fill
+src/d3d/d3d_init.c,_devices,local,00581e98,0052433c,-383836,2976,2976,0,zero fill
+src/d3d/d3d_init.c,_enumerated_device_count,local,004922f8,00491248,-4272,4,4,0,to next public/end
+src/d3d/d3d_init.c,_enum_device@24,local,00472df0,004715c0,-6192,256,256,33,inventory
+src/d3d/d3d_init.c,enumerate_devices_,local,00472ef0,004716c0,-6192,452,452,72,inventory
+src/d3d/d3d_init.c,query_direct3d_,local,004730b4,00471884,-6192,60,60,9,inventory
+src/d3d/d3d_init.c,shutdown_d3d_,MAP,004730f0,004718c0,-6192,60,60,6,inventory
+src/d3d/d3d_init.c,init_d3d_,MAP,0047312c,004718fc,-6192,112,112,14,inventory
+src/d3d/d3d_init.c,d3d_error_string_,MAP,0047319c,0047196c,-6192,2748,2748,274,inventory
+src/d3d/d3d_init.c,display_d3d_error_,MAP,00473c58,00472428,-6192,56,56,10,inventory
+src/d3d/d3d_init.c,suspend_scene_,MAP,00473c90,00472460,-6192,60,60,9,inventory
+src/d3d/d3d_init.c,resume_scene_,MAP,00473ccc,0047249c,-6192,63,63,9,inventory
+src/d3d/d3d_init.c,_selected_device,MAP,004922fc,0049124c,-4272,4,4,0,to next public/end
+src/d3d/d3d_init.c,_texture_formats,MAP,00492300,00491250,-4272,4,4,0,to next public/end
+src/d3d/d3d_init.c,_renderer_options,MAP,00492304,00491254,-4272,4,4,0,to next public/end
+src/d3d/d3d_init.c,_device_caps,MAP,00492308,00491258,-4272,4,4,0,to next public/end
+src/d3d/d3d_init.c,_alpha_shade_mode,MAP,0049230c,0049125c,-4272,4,4,0,to next public/end
+src/d3d/d3d_init.c,_main_batch,MAP,00582a38,00524edc,-383836,72,72,0,zero fill
+src/d3d/d3d_init.c,_suspended_batch,MAP,00582a80,00524f24,-383836,4,4,0,zero fill
+src/d3d/d3d_init.c,_is_software_device,MAP,00582a84,00524f28,-383836,4,4,0,zero fill
+src/d3d/d3d_init.c,_max_batch_vertices,MAP,00582a88,00524f2c,-383836,4,4,0,zero fill
+src/d3d/d3d_init.c,_execute_buffer_bytes,MAP,00582a8c,00524f30,-383836,4,4,0,zero fill
+src/main/ddraw.c,_draw_drivers,local,00582a90,00524f40,-383824,2208,2208,0,zero fill
+src/main/ddraw.c,_frame_desc,local,00583330,005257e0,-383824,108,108,0,zero fill
+src/main/ddraw.c,_dd_driver_count,local,0058339c,0052584c,-383824,4,4,0,zero fill
+src/main/ddraw.c,_dd_hardware_caps,MAP,005833a0,00525850,-383824,316,316,0,zero fill
+src/main/ddraw.c,_green_mask_16,MAP,005834dc,0052598c,-383824,4,4,0,zero fill
+src/main/ddraw.c,_dd_software_caps,local,005834e0,00525990,-383824,316,316,0,zero fill
+src/main/ddraw.c,_direct_draw,MAP,00492310,00491260,-4272,4,4,0,to next public/end
+src/main/ddraw.c,_direct_draw2,MAP,00492314,00491264,-4272,4,4,0,to next public/end
+src/main/ddraw.c,_primary_surface,MAP,00492318,00491268,-4272,4,4,0,to next public/end
+src/main/ddraw.c,_back_surface,MAP,0049231c,0049126c,-4272,4,4,0,to next public/end
+src/main/ddraw.c,_render_target,MAP,00492320,00491270,-4272,4,4,0,to next public/end
+src/main/ddraw.c,_direct_draw_palette,MAP,00492324,00491274,-4272,4,4,0,to next public/end
+src/main/ddraw.c,start_screen_display_,MAP,00473d10,004724e0,-6192,8,8,0,inventory
+src/main/ddraw.c,stop_screen_display_,MAP,00473d18,004724e8,-6192,8,8,0,inventory
+src/main/ddraw.c,_enumerate_draw_driver@16,local,00473d20,004724f0,-6192,412,412,65,inventory
+src/main/ddraw.c,init_direct_draw_,MAP,00473ebc,0047268c,-6192,1112,1112,211,inventory
+src/main/ddraw.c,shutdown_dd_,MAP,00474314,00472ae4,-6192,152,152,19,inventory
+src/main/ddraw.c,lockFrame_,MAP,004743ac,00472b7c,-6192,164,164,33,inventory
+src/main/ddraw.c,unlockFrame_,MAP,00474450,00472c20,-6192,60,60,9,inventory
+src/main/ddraw.c,_frame_locked,local,00492328,00491278,-4272,4,4,0,to next public/end
+src/main/ddraw.c,_red_mask_16,MAP,0058361c,00525acc,-383824,4,4,0,zero fill
+src/d3d/texture.c,texture_start_level_,MAP,00474494,00472c64,-6192,8,8,0,inventory
+src/d3d/texture.c,constrain_texture_size_,MAP,0047449c,00472c6c,-6192,176,176,8,inventory
+src/d3d/texture.c,explosion_textures_init_,MAP,0047454c,00472d1c,-6192,260,260,43,inventory
+src/d3d/texture.c,explosion_textures_finit_,MAP,00474650,00472e20,-6192,68,68,9,inventory
+src/d3d/texture.c,sky_setup_,MAP,00474694,00472e64,-6192,100,100,36,inventory
+src/d3d/texture.c,sky_release_texture_,MAP,004746f8,00472ec8,-6192,20,20,3,inventory
+src/d3d/texture.c,query_free_texture_memory_,MAP,0047470c,00472edc,-6192,80,80,8,inventory
+src/d3d/texture.c,texture_surface_changes_memory_,MAP,0047475c,00472f2c,-6192,200,200,23,inventory
+src/d3d/texture.c,setup_texture_limits_,MAP,00474824,00472ff4,-6192,112,112,16,inventory
+src/d3d/texture.c,set_palette_,MAP,00474894,00473064,-6192,104,104,3,inventory
+src/d3d/texture.c,setup_material_textures_,MAP,004748fc,004730cc,-6192,124,124,23,inventory
+src/d3d/texture.c,create_texture_,MAP,00474978,00473148,-6192,76,76,5,inventory
+src/d3d/texture.c,release_texture_,MAP,004749c4,00473194,-6192,52,52,0,inventory
+src/d3d/texture.c,texture_log2_,MAP,004749f8,004731c8,-6192,40,40,0,inventory
+src/d3d/texture.c,init_texture_pool_,MAP,00474a20,004731f0,-6192,144,144,42,inventory
+src/d3d/texture.c,free_all_texture_slots_,MAP,00474ab0,00473280,-6192,80,80,21,inventory
+src/d3d/texture.c,refresh_colors_,MAP,00474b00,004732d0,-6192,44,44,15,inventory
+src/d3d/texture.c,alloc_texture_slot_,MAP,00474b2c,004732fc,-6192,88,88,17,inventory
+src/d3d/texture.c,free_texture_slot_,MAP,00474b84,00473354,-6192,136,136,9,inventory
+src/d3d/texture.c,prepare_texture_,MAP,00474c0c,004733dc,-6192,144,144,0,inventory
+src/d3d/texture.c,setup_texture_desc_,MAP,00474c9c,0047346c,-6192,304,304,23,inventory
+src/d3d/texture.c,evict_texture_,MAP,00474dcc,0047359c,-6192,180,180,9,inventory
+src/d3d/texture.c,load_texture_surface_,MAP,00474e80,00473650,-6192,1284,1284,71,inventory
+src/d3d/texture.c,reacquire_texture_handles_,MAP,00475384,00473b54,-6192,80,80,12,inventory
+src/d3d/texture.c,upload_565_,MAP,004753d4,00473ba4,-6192,108,108,2,inventory
+src/d3d/texture.c,upload_555_,MAP,00475440,00473c10,-6192,108,108,1,inventory
+src/d3d/texture.c,upload_argb1555_,MAP,004754ac,00473c7c,-6192,112,112,2,inventory
+src/d3d/texture.c,upload_argb4444_,MAP,0047551c,00473cec,-6192,112,112,1,inventory
+src/d3d/texture.c,copy_indexed_,MAP,0047558c,00473d5c,-6192,140,140,0,inventory
+src/d3d/texture.c,copy_mapped_,MAP,00475618,00473de8,-6192,160,160,0,inventory
+src/d3d/texture.c,scale_indexed_,MAP,004756b8,00473e88,-6192,196,196,6,inventory
+src/d3d/texture.c,scale_mapped_,MAP,0047577c,00473f4c,-6192,220,220,6,inventory
+src/d3d/texture.c,_texture_memory_limit,MAP,0049232c,0049127c,-4272,4,4,0,to next public/end
+src/d3d/texture.c,_texture_limit,MAP,00492330,00491280,-4272,4,4,0,to next public/end
+src/d3d/texture.c,_texture_creation,MAP,00492334,00491284,-4272,4,4,0,to next public/end
+src/d3d/texture.c,_explosion_count,MAP,00492338,00491288,-4272,4,4,0,to next public/end
+src/d3d/gfxtback.c,backdrop_setup_,MAP,00475868,00474038,-6192,640,640,86,inventory
+src/d3d/gfxtback.c,backdrop_release_,MAP,00475ae8,004742b8,-6192,68,68,6,inventory
+src/d3d/gfxtback.c,refresh_display_,MAP,00475b2c,004742fc,-6192,32,32,3,inventory
+src/d3d/gfxtback.c,sky_draw_,MAP,00475b4c,0047431c,-6192,1141,1141,123,inventory
+src/d3d/optd3d.c,_display_title,local,00492340,0049128c,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_device_format,local,00492344,00491290,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_not_available,local,00492348,00491294,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_enabled,local,0049234c,00491298,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_disabled,local,00492350,0049129c,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_alpha_blending,local,00492354,004912a0,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_stippled,local,00492358,004912a4,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_direct3d,local,0049235c,004912a8,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_direct3d_shiny,local,00492360,004912ac,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_texture_sizes,local,00492364,004912b0,-4276,16,16,8,to next public/end
+src/d3d/optd3d.c,_chroma_keying,local,00492374,004912c0,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,open_d3d_,MAP,00475fe8,004747b8,-6192,32,32,9,inventory
+src/d3d/optd3d.c,close_d3d_,MAP,00476008,004747d8,-6192,40,40,6,inventory
+src/d3d/optd3d.c,draw_d3d_option_,local,00476040,00474810,-6192,216,216,30,inventory
+src/d3d/optd3d.c,update_d3d_options_,MAP,00476160,00474930,-6192,1308,1308,213,inventory
+src/d3d/optd3d.c,init_d3d_test_,local,0047667c,00474e4c,-6192,272,272,63,inventory
+src/d3d/optd3d.c,close_d3d_test_,local,0047678c,00474f5c,-6192,120,120,28,inventory
+src/d3d/optd3d.c,set_test_camera_,local,00476804,00474fd4,-6192,672,640,613,inventory
+src/d3d/optd3d.c,test_color_,local,00476aa4,00475254,-6224,88,88,0,inventory
+src/d3d/optd3d.c,render_d3d_test_,local,00476afc,004752ac,-6224,1260,1260,187,inventory
+src/d3d/optd3d.c,_texture_alpha,local,00492378,004912c4,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_blit,local,0049237c,004912c8,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_texture,local,00492380,004912cc,-4276,4,4,2,to next public/end
+src/d3d/optd3d.c,_option_names,local,00492384,004912d0,-4276,32,32,16,to next public/end
+src/d3d/optd3d.c,_test_names,local,004923a4,004912f0,-4276,32,32,16,to next public/end
+src/d3d/optd3d.c,_test_up,local,004923c4,00491310,-4276,12,12,0,to next public/end
+src/d3d/optd3d.c,_test_angle,local,004923d0,0049131c,-4276,4,4,0,to next public/end
+src/d3d/optd3d.c,_test_phase,local,004923d4,00491320,-4276,4,4,0,to next public/end
+src/main/finish.c,_set_movie_palette,MAP,00476ff0,004757a0,-6224,152,152,1,inventory
+src/main/finish.c,_show_movie_frame,MAP,00477088,00475838,-6224,368,368,14,inventory
+src/main/finish.c,_read_movie,MAP,004771f8,004759a8,-6224,48,48,2,inventory
+src/main/finish.c,_alloc_movie,MAP,00477228,004759d8,-6224,16,16,2,inventory
+src/main/finish.c,_free_movie,MAP,00477238,004759e8,-6224,16,16,2,inventory
+src/main/finish.c,finish_init_,MAP,00477248,004759f8,-6224,52,52,11,inventory
+src/main/finish.c,finish_action_,MAP,0047727c,00475a2c,-6224,108,108,20,inventory
+src/main/finish.c,finish_finit_,MAP,004772e8,00475a98,-6224,36,36,7,inventory
+src/main/finish.c,finish_start_flic_,MAP,0047730c,00475abc,-6224,648,648,145,inventory
+src/main/finish.c,flash_palette_,MAP,00477594,00475d44,-6224,112,112,5,inventory
+src/main/finish.c,finish_run_flic_,MAP,00477604,00475db4,-6224,484,484,119,inventory
+src/main/finish.c,finish_movie_only_,MAP,004777e8,00475f98,-6224,12,12,0,inventory
+src/main/finish.c,finish_end_flic_,MAP,004777f4,00475fa4,-6224,124,124,30,inventory
+src/main/finish.c,play_end_movie_,MAP,00477870,00476020,-6224,311,311,60,inventory
+src/main/finish.c,_finish_pending,local,004923d8,00491324,-4276,4,4,0,to next public/end
+src/main/finish.c,_finish_pixels,local,004923dc,00491328,-4276,4,4,0,to next public/end
+src/main/finish.c,_fliclut,local,004923e0,0049132c,-4276,4,4,0,to next public/end
+src/main/finish.c,_finish_flic,local,005994a0,00525ad0,-473552,1112,1112,0,zero fill
+src/main/finish.c,_end_sounds,local,005998f8,00525f28,-473552,20,20,0,zero fill
+src/main/finish.c,_skip_flic,local,0059990c,00525f3c,-473552,4,4,0,zero fill
+src/main/finish.c,_pause_time,local,00599910,00525f40,-473552,4,4,0,zero fill
+src/main/finish.c,_flic_frame,local,00599914,00525f44,-473552,4,4,0,zero fill
+src/main/muse5.c,cinematic_init_,MAP,004779b0,00476160,-6224,48,48,8,inventory
+src/main/muse5.c,muse5_plane_,MAP,004779e0,00476190,-6224,228,228,75,inventory
+src/main/muse5.c,muse5_bones_free_,MAP,00477ac4,00476274,-6224,108,108,15,inventory
+src/main/muse5.c,muse5_bones_free_end_,MAP,00477b30,004762e0,-6224,20,20,3,inventory
+src/main/muse5.c,muse5_gunta_die_,MAP,00477b44,004762f4,-6224,240,240,51,inventory
+src/main/muse5.c,dant10_dant_die_,MAP,00477c34,004763e4,-6224,80,80,15,inventory
+src/main/muse5.c,gunt10_gunta_leave_,MAP,00477c84,00476434,-6224,80,80,15,inventory
+src/main/muse5.c,muse5_do_flic_,MAP,00477cd4,00476484,-6224,32,32,3,inventory
+src/main/muse5.c,muse5_command_,MAP,00477cf4,004764a4,-6224,160,160,18,inventory
+src/main/muse5.c,muse_calc_camera_,MAP,00477d94,00476544,-6224,2296,2296,431,inventory
+src/main/muse5.c,muse_move_alien_,MAP,0047868c,00476e3c,-6224,120,120,9,inventory
+src/main/muse5.c,muse_action_,MAP,00478704,00476eb4,-6224,1252,1252,270,inventory
+src/main/muse5.c,muse_draw_arena_,MAP,00478be8,00477398,-6224,1396,1396,157,inventory
+src/main/muse5.c,_cutscene_camera,MAP,00599920,00525f50,-473552,4,4,0,zero fill
+src/main/muse5.c,_last_zang,MAP,00599924,00525f54,-473552,4,4,0,zero fill
+src/main/muse5.c,_last_camdist,MAP,00599928,00525f58,-473552,4,4,0,zero fill
+src/main/muse5.c,_last_pos,MAP,0059992c,00525f5c,-473552,12,12,0,zero fill
+src/main/muse5.c,_camera_state,MAP,00599938,00525f68,-473552,4,4,0,zero fill
+src/main/muse5.c,_camera_smooth,MAP,0059993c,00525f6c,-473552,4,4,0,zero fill
+src/main/muse5.c,_cutscene_camera_end,MAP,00599940,00525f70,-473552,4,4,0,zero fill
+src/main/cdcheck.c,check_cd_,MAP,00479160,00477910,-6224,136,136,22,inventory
+src/main/cdcheck.c,find_cd_drive_,MAP,004791e8,00477998,-6224,164,164,12,inventory
+src/main/cdcheck.c,cd_dialog_,MAP,0047928c,00477a3c,-6224,307,307,70,inventory
+src/main/cdcheck.c,_cd_volume,MAP,00599950,00525f80,-473552,32,32,0,zero fill
+src/main/cdcheck.c,_cd_drive,MAP,00599970,00525fa0,-473552,4,4,0,zero fill
+src/movie/mve_setup.c,_movie_memory,MAP,00485b80,0048c410,26768,20,20,6,inventory
+src/movie/mve_setup.c,_movie_timer_elapsed,MAP,00485ba0,0048c430,26768,25,25,6,inventory
+src/movie/mve_setup.c,_movie_timer_noop,MAP,00485bc0,0048c450,26768,1,1,0,to next public/end
+src/movie/mve_setup.c,_movie_io,MAP,00485bd0,0048c460,26768,10,10,3,inventory
+src/movie/mve_setup.c,_movie_io_buffer,MAP,00485be0,0048c470,26768,24,24,3,inventory
+src/movie/mve_setup.c,_movie_set_buffer,MAP,00485c00,0048c490,26768,42,42,0,inventory
+src/movie/mve_setup.c,_movie_free_buffer,MAP,00485c30,0048c4c0,26768,48,48,6,inventory
+src/movie/mve_setup.c,_movie_sound,MAP,00485c60,0048c4f0,26768,10,10,3,inventory
+src/movie/mve_setup.c,_movie_mode,MAP,00485c70,0048c500,26768,159,159,51,inventory
+src/movie/mve_setup.c,_movie_frame,MAP,00485d10,0048c5a0,26768,10,10,3,inventory
+src/movie/mve_setup.c,_movie_setup_noop,MAP,00485d20,0048c5b0,26768,1,1,0,inventory
+src/movie/mve_setup.c,_movie_palette,MAP,00485d30,0048c5c0,26768,10,10,3,inventory
+src/movie/mve_setup.c,_movie_set_default_vga_timing,MAP,00485d40,0048c5d0,26768,37,37,0,inventory
+src/movie/mve_setup.c,_movie_program_vga,MAP,00485d70,0048c600,26768,195,195,4,inventory
+src/asm/mve_vga.asm,mve_vga_,MAP,00485e40,00477b70,-58064,40,40,0,inventory
+src/movie/mve_player.c,_movie_set_graphics_mode,MAP,00485e70,0048c6d0,26720,3,3,0,inventory
+src/movie/mve_player.c,_movie_use_default_mode,MAP,00485e80,0048c6e0,26720,21,21,6,inventory
+src/movie/mve_player.c,_movie_video,MAP,00485ea0,0048c700,26720,10,10,3,inventory
+src/movie/mve_player.c,_movie_set_control,MAP,00485eb0,0048c710,26720,10,10,3,inventory
+src/movie/mve_player.c,_movie_set_video_flags,MAP,00485ec0,0048c720,26720,10,10,3,inventory
+src/movie/mve_player.c,_movie_set_horizontal_divisor,MAP,00485ed0,0048c730,26720,29,29,6,inventory
+src/movie/mve_player.c,_movie_frame_counts,MAP,00485ef0,0048c750,26720,25,25,6,inventory
+src/movie/mve_player.c,_rmprepmovie,MAP,00485f10,0048c770,26720,160,160,32,inventory
+src/movie/mve_player.c,_movie_read_header,MAP,00485fb0,0048c810,26720,101,101,8,inventory
+src/movie/mve_player.c,??_C@_0BE@GGGM@Interplay?5MVE?5File?$BK?$AA@,MAP,00499f0c,0049a424,1304,20,20,0,to next public/end
+src/movie/mve_player.c,_movie_read_bytes,MAP,00486020,0048c880,26720,64,64,9,inventory
+src/movie/mve_player.c,_movie_reserve_buffer,MAP,00486060,0048c8c0,26720,88,88,8,inventory
+src/movie/mve_player.c,_movie_next_chunk,MAP,004860c0,0048c920,26720,46,46,9,inventory
+src/movie/mve_player.c,_movie_make_decoder_writable,MAP,004860f0,0048c950,26720,65,65,15,inventory
+src/movie/mve_player.c,_movie_hold,MAP,00486140,0048c9a0,26720,32,32,4,inventory
+src/movie/mve_player.c,_movie_timer_tick,MAP,00486160,0048c9c0,26720,41,41,9,inventory
+src/movie/mve_player.c,_movie_stop_audio,MAP,00486190,0048c9f0,26720,21,21,6,inventory
+src/movie/mve_player.c,_rmstepmovie,MAP,004861b0,0048ca10,26720,1580,1580,174,inventory
+src/movie/mve_player.c,_movie_configure_timer,MAP,004867e0,0048d040,26720,79,79,9,inventory
+src/movie/mve_player.c,_movie_start_timer,MAP,00486830,0048d090,26720,31,31,6,inventory
+src/movie/mve_player.c,_movie_configure_audio,MAP,00486850,0048d0b0,26720,291,291,36,inventory
+src/movie/mve_player.c,_movie_sample_clock,MAP,00486980,0048d1e0,26720,20,20,3,inventory
+src/movie/mve_player.c,_movie_release_audio,MAP,004869a0,0048d200,26720,43,43,12,inventory
+src/movie/mve_player.c,_movie_sync_audio,MAP,004869d0,0048d230,26720,645,645,126,inventory
+src/movie/mve_player.c,_movie_wait_for_clock,MAP,00486c60,0048d4c0,26720,53,53,12,inventory
+src/movie/mve_player.c,_movie_queue_audio,MAP,00486ca0,0048d500,26720,353,353,54,inventory
+src/movie/mve_player.c,_movie_write_audio,MAP,00486e10,0048d670,26720,292,292,17,inventory
+src/movie/mve_player.c,_movie_resume_noop,MAP,00486f40,0048d7a0,26720,1,1,0,inventory
+src/movie/mve_player.c,_movie_configure_video,MAP,00486f50,0048d7b0,26720,430,430,82,inventory
+src/movie/mve_player.c,_movie_lock_surfaces,MAP,00487100,0048d960,26720,144,144,21,inventory
+src/movie/mve_player.c,_movie_unlock_surfaces,MAP,00487190,0048d9f0,26720,34,34,6,inventory
+src/movie/mve_player.c,_movie_swap_surfaces,MAP,004871c0,0048da20,26720,23,23,12,inventory
+src/movie/mve_player.c,_movie_present,MAP,004871e0,0048da40,26720,319,319,74,inventory
+src/movie/mve_player.c,_movie_present_noop,MAP,00487320,0048db80,26720,1,1,0,inventory
+src/movie/mve_player.c,_movie_apply_palette,MAP,00487330,0048db90,26720,34,34,9,inventory
+src/movie/mve_player.c,_movie_apply_gradient,MAP,00487360,0048dbc0,26720,34,34,9,inventory
+src/movie/mve_player.c,_movie_build_gradient,MAP,00487390,0048dbf0,26720,282,282,18,inventory
+src/movie/mve_player.c,_movie_load_palette,MAP,004874b0,0048dd10,26720,41,41,3,inventory
+src/movie/mve_player.c,_movie_finish_playback,MAP,004874e0,0048dd40,26720,35,35,6,inventory
+src/movie/mve_player.c,_movie_end_timer,MAP,00487510,0048dd70,26720,11,11,3,inventory
+src/movie/mve_player.c,_movie_play,MAP,00487520,0048dd80,26720,97,97,3,inventory
+src/movie/mve_player.c,_movie_play_without_cleanup,MAP,00487590,0048ddf0,26720,84,84,3,inventory
+src/movie/mve_player.c,_rmendmovie,MAP,004875f0,0048de50,26720,20,20,0,inventory
+src/movie/mve_player.c,_movie_end_input,MAP,00487610,0048de70,26720,14,14,4,inventory
+src/movie/mve_player.c,_movie_end_audio,MAP,00487620,0048de80,26720,1,1,0,inventory
+src/movie/mve_player.c,_movie_release_surfaces,MAP,00487630,0048de90,26720,61,61,18,inventory
+src/movie/mve_player.c,_movie_error_string,MAP,00487670,0048ded0,26720,167,167,30,inventory
+src/movie/mve_player.c,??_C@_0BJ@NGDJ@Unknown?5movie?5error?5code?$AA@,MAP,00499f24,0049a438,1300,25,25,0,to next public/end
+src/movie/mve_player.c,??_C@_0BI@GNHN@DirectDraw?5Surface?5Lost?$AA@,MAP,00499f40,0049a454,1300,24,24,0,to next public/end
+src/movie/mve_player.c,??_C@_0CA@HLPC@Unable?5to?5initialize?5DirectDraw?$AA@,MAP,00499f58,0049a46c,1300,32,32,0,to next public/end
+src/movie/mve_player.c,??_C@_0CA@EIFA@StepMovie?$CI?$CJ?5without?5PrepMovie?$CI?$CJ?$AA@,MAP,00499f78,0049a48c,1300,32,32,0,to next public/end
+src/movie/mve_player.c,??_C@_0BM@OFAJ@Incorrect?5screen?5color?5mode?$AA@,MAP,00499f98,0049a4ac,1300,28,28,0,to next public/end
+src/movie/mve_player.c,??_C@_0BD@GFFP@Invalid?5movie?5file?$AA@,MAP,00499fb4,0049a4c8,1300,19,19,0,to next public/end
+src/movie/mve_player.c,??_C@_0CM@FOMI@Unable?5to?5setup?5graphics?5mode?5us@,MAP,00499fc8,0049a4dc,1300,44,44,0,to next public/end
+src/movie/mve_player.c,??_C@_0CJ@LOHF@Insufficient?5screen?5resolution?5f@,MAP,00499ff4,0049a508,1300,41,41,0,to next public/end
+src/movie/mve_player.c,??_C@_0CB@HGCE@Unable?5to?5allocate?5video?5buffers@,MAP,0049a020,0049a534,1300,33,33,0,to next public/end
+src/movie/mve_player.c,??_C@_0CB@PGDP@Unable?5to?5allocate?5sound?5buffers@,MAP,0049a044,0049a558,1300,33,33,0,to next public/end
+src/movie/mve_player.c,??_C@_0BH@LGND@Unable?5to?5create?5timer?$AA@,MAP,0049a068,0049a57c,1300,23,23,0,to next public/end
+src/movie/mve_player.c,??_C@_0DB@CBH@File?5I?1O?5error?5or?5Unable?5to?5allo@,MAP,0049a080,0049a594,1300,49,49,0,to next public/end
+src/movie/mve_player.c,??_C@_0BJ@LNOL@Movie?5completed?5normally?$AA@,MAP,0049a0b4,0049a5c8,1300,25,25,0,to next public/end
+src/movie/mve_player.c,??_C@_0O@EHDL@Movie?5aborted?$AA@,MAP,0049a0d0,0049a5e4,1300,14,14,0,to next public/end
+src/movie/mve_player.c,??_C@_0CA@DCMO@Movie?5aborted?5with?5special?5code?$AA@,MAP,0049a0e0,0049a5f4,1300,32,32,0,to next public/end
+src/movie/mve_context.c,_movie_open_context,MAP,00487720,0048ae50,14128,207,207,25,inventory
+src/movie/mve_context.c,_movie_load_context,MAP,004877f0,0048af20,14128,177,177,53,inventory
+src/movie/mve_context.c,_movie_save_context,MAP,004878b0,0048afe0,14128,177,177,53,inventory
+src/movie/mve_context.c,_movie_step_context,MAP,00487970,0048b0a0,14128,610,610,73,inventory
+src/movie/mve_context.c,_movie_close_context,MAP,00487be0,0048b310,14128,73,73,11,inventory
+src/asm/mve_decode.asm,mve_block_c_9_,MAP,0048bb50,0047babc,-65684,2076,2076,31,inventory
+src/asm/mve_decode.asm,mve_block_c_8_,MAP,0048b69c,0047b608,-65684,1204,1204,23,inventory
+src/asm/mve_decode.asm,mve_block_c_7_,MAP,0048b428,0047b394,-65684,628,628,16,inventory
+src/asm/mve_decode.asm,mve_block_c_6_,MAP,0048b340,0047b2ac,-65684,232,232,3,inventory
+src/asm/mve_decode.asm,mve_block_c_5_,MAP,0048b324,0047b290,-65684,28,28,2,inventory
+src/asm/mve_decode.asm,mve_block_c_4_,MAP,0048b310,0047b27c,-65684,20,20,2,inventory
+src/asm/mve_decode.asm,mve_block_c_3_,MAP,0048b2f8,0047b264,-65684,24,24,2,inventory
+src/asm/mve_decode.asm,mve_block_c_2_,MAP,0048b2d0,0047b23c,-65684,40,40,4,inventory
+src/asm/mve_decode.asm,mve_block_c_1_,MAP,0048b2cc,0047b238,-65684,4,4,0,inventory
+src/asm/mve_decode.asm,mve_block_c_0_,MAP,0048b2c4,0047b230,-65684,8,8,0,inventory
+src/asm/mve_decode.asm,mve_block_b_9_,MAP,0048a7bc,0047a728,-65684,1148,1148,30,inventory
+src/asm/mve_decode.asm,mve_block_b_8_,MAP,0048a440,0047a3ac,-65684,892,892,23,inventory
+src/asm/mve_decode.asm,mve_block_b_7_,MAP,0048a264,0047a1d0,-65684,476,476,14,inventory
+src/asm/mve_decode.asm,mve_block_b_6_,MAP,0048a1f4,0047a160,-65684,112,112,3,inventory
+src/asm/mve_decode.asm,mve_block_b_5_,MAP,0048a1d0,0047a13c,-65684,36,36,2,inventory
+src/asm/mve_decode.asm,mve_block_b_4_,MAP,0048a1c0,0047a12c,-65684,16,16,2,inventory
+src/asm/mve_decode.asm,mve_block_b_3_,MAP,0048a1ac,0047a118,-65684,20,20,2,inventory
+src/asm/mve_decode.asm,mve_block_b_2_,MAP,0048a184,0047a0f0,-65684,40,40,4,inventory
+src/asm/mve_decode.asm,mve_block_b_1_,MAP,0048a180,0047a0ec,-65684,4,4,0,inventory
+src/asm/mve_decode.asm,mve_block_b_0_,MAP,0048a178,0047a0e4,-65684,8,8,0,inventory
+src/asm/mve_decode.asm,mve_block_a_9_,MAP,00489044,00478fb0,-65684,1708,1708,30,inventory
+src/asm/mve_decode.asm,mve_block_a_8_,MAP,00488ab0,00478a1c,-65684,1428,1428,23,inventory
+src/asm/mve_decode.asm,mve_block_a_7_,MAP,004887fc,00478768,-65684,692,692,15,inventory
+src/asm/mve_decode.asm,mve_block_a_6_,MAP,00488754,004786c0,-65684,168,168,3,inventory
+src/asm/mve_decode.asm,mve_block_a_5_,MAP,00488738,004786a4,-65684,28,28,2,inventory
+src/asm/mve_decode.asm,mve_block_a_4_,MAP,00488728,00478694,-65684,16,16,2,inventory
+src/asm/mve_decode.asm,mve_block_a_3_,MAP,00488714,00478680,-65684,20,20,2,inventory
+src/asm/mve_decode.asm,mve_block_a_2_,MAP,004886f4,00478660,-65684,32,32,4,inventory
+src/asm/mve_decode.asm,mve_block_a_1_,MAP,004886f0,0047865c,-65684,4,4,0,inventory
+src/asm/mve_decode.asm,mve_block_a_0_,MAP,004886e8,00478654,-65684,8,8,0,inventory
+src/asm/mve_decode.asm,mve_block_c_f_,MAP,0048d140,0047d0ac,-65684,1,1,0,inventory
+src/asm/mve_decode.asm,mve_block_c_e_,MAP,0048d0c0,0047d02c,-65684,128,128,3,inventory
+src/asm/mve_decode.asm,mve_block_c_d_,MAP,0048d014,0047cf80,-65684,172,172,3,inventory
+src/asm/mve_decode.asm,mve_block_c_c_,MAP,0048cee4,0047ce50,-65684,304,304,3,inventory
+src/asm/mve_decode.asm,mve_block_c_b_,MAP,0048ce0c,0047cd78,-65684,216,216,3,inventory
+src/asm/mve_decode.asm,mve_block_c_a_,MAP,0048c36c,0047c2d8,-65684,2720,2720,23,inventory
+src/asm/mve_decode.asm,mve_block_b_f_,MAP,0048b1a0,0047b10c,-65684,56,56,3,inventory
+src/asm/mve_decode.asm,mve_block_b_e_,MAP,0048b18c,0047b0f8,-65684,17,17,0,inventory
+src/asm/mve_decode.asm,mve_block_b_d_,MAP,0048b130,0047b09c,-65684,92,92,3,inventory
+src/asm/mve_decode.asm,mve_block_b_c_,MAP,0048b098,0047b004,-65684,152,152,3,inventory
+src/asm/mve_decode.asm,mve_block_b_b_,MAP,0048b058,0047afc4,-65684,64,64,3,inventory
+src/asm/mve_decode.asm,mve_block_b_a_,MAP,0048ac38,0047aba4,-65684,1056,1056,23,inventory
+src/asm/mve_decode.asm,mve_block_a_f_,MAP,0048a030,00479f9c,-65684,84,84,3,inventory
+src/asm/mve_decode.asm,mve_block_a_e_,MAP,0048a01c,00479f88,-65684,17,17,0,inventory
+src/asm/mve_decode.asm,mve_block_a_d_,MAP,00489fa0,00479f0c,-65684,124,124,3,inventory
+src/asm/mve_decode.asm,mve_block_a_c_,MAP,00489ee8,00479e54,-65684,184,184,3,inventory
+src/asm/mve_decode.asm,mve_block_a_b_,MAP,00489e74,00479de0,-65684,116,116,3,inventory
+src/asm/mve_decode.asm,mve_block_a_a_,MAP,004896f0,0047965c,-65684,1924,1924,24,inventory
+src/asm/mve_decode.asm,_movie_write_vga,MAP,0048dff6,0047df62,-65684,209,209,0,inventory
+src/asm/mve_decode.asm,_movie_decode_dpcm_mono,MAP,00487c2c,00477b98,-65684,49,49,3,inventory
+src/asm/mve_decode.asm,mve_set_line_compare_,MAP,0048e0e4,0047e050,-65684,88,88,0,inventory
+src/asm/mve_decode.asm,_movie_decode_palette,MAP,0048deb2,0047de1e,-65684,153,153,3,inventory
+src/asm/mve_decode.asm,_movie_decode_packed_hicolor,MAP,0048b1d8,0047b144,-65684,180,180,42,inventory
+src/asm/mve_decode.asm,mve_next_pair_c_,MAP,0048b28c,0047b1f8,-65684,56,56,7,inventory
+src/asm/mve_decode.asm,mve_next_pair_b_,MAP,0048a140,0047a0ac,-65684,56,56,7,inventory
+src/asm/mve_decode.asm,mve_next_pair_a_,MAP,004886b0,0047861c,-65684,56,56,6,inventory
+src/asm/mve_decode.asm,mve_bios_video_,MAP,0048df4b,0047deb7,-65684,18,18,0,inventory
+src/asm/mve_decode.asm,_movie_decode_packed_scaled,MAP,0048a084,00479ff0,-65684,188,188,51,inventory
+src/asm/mve_decode.asm,_movie_decode_unmapped,MAP,00488144,004780b0,-65684,538,538,69,inventory
+src/asm/mve_decode.asm,_movie_decode_tables,MAP,004885cd,00478539,-65684,60,60,5,inventory
+src/asm/mve_decode.asm,_movie_decode_packed,MAP,00488609,00478575,-65684,167,167,42,inventory
+src/asm/mve_decode.asm,mve_48d902_,MAP,0048d902,0047d86e,-65684,279,279,30,inventory
+src/asm/mve_decode.asm,mve_48d72b_,MAP,0048d72b,0047d697,-65684,88,88,0,inventory
+src/asm/mve_decode.asm,mve_48dc31_,MAP,0048dc31,0047db9d,-65684,161,161,6,inventory
+src/asm/mve_decode.asm,mve_48dd55_,MAP,0048dd55,0047dcc1,-65684,279,279,36,inventory
+src/asm/mve_decode.asm,mve_48df5d_,MAP,0048df5d,0047dec9,-65684,111,111,0,inventory
+src/asm/mve_decode.asm,_movie_present_mapped,MAP,0048d141,0047d0ad,-65684,636,636,63,inventory
+src/asm/mve_decode.asm,mve_48db7e_,MAP,0048db7e,0047daea,-65684,88,88,0,inventory
+src/asm/mve_decode.asm,mve_48d87f_,MAP,0048d87f,0047d7eb,-65684,131,131,15,inventory
+src/asm/mve_decode.asm,mve_48d783_,MAP,0048d783,0047d6ef,-65684,91,91,0,inventory
+src/asm/mve_decode.asm,_movie_write_palette,MAP,0048de71,0047dddd,-65684,65,65,0,inventory
+src/asm/mve_decode.asm,_movie_decode_dpcm_stereo,MAP,00487c5d,00477bc9,-65684,78,78,6,inventory
+src/asm/mve_decode.asm,mve_unused_ret_a_,MAP,0048a02d,00479f99,-65684,3,3,0,to next public/end
+src/asm/mve_decode.asm,mve_unused_ret_b_,MAP,0048b19d,0047b109,-65684,3,3,0,to next public/end
+src/asm/mve_decode.asm,mve_487cab_,MAP,00487cab,00477c17,-65684,549,549,66,inventory
+src/asm/mve_decode.asm,mve_487ed0_,MAP,00487ed0,00477e3c,-65684,628,628,66,inventory
+src/asm/mve_decode.asm,mve_48d3bd_,MAP,0048d3bd,0047d329,-65684,526,526,57,inventory
+src/asm/mve_decode.asm,mve_48dfcc_,MAP,0048dfcc,0047df38,-65684,42,42,0,inventory
+src/asm/mve_decode.asm,mve_48e0c7_,MAP,0048e0c7,0047e033,-65684,29,29,0,inventory
+src/asm/mve_decode.asm,mve_48dcd2_,MAP,0048dcd2,0047dc3e,-65684,131,131,15,inventory
+src/asm/mve_decode.asm,mve_48dbd6_,MAP,0048dbd6,0047db42,-65684,91,91,0,inventory
+src/asm/mve_decode.asm,mve_48d7de_,MAP,0048d7de,0047d74a,-65684,161,161,6,inventory
+src/asm/mve_decode.asm,_movie_decode_with_skip_map,MAP,0048835e,004782ca,-65684,623,623,69,inventory
+src/asm/mve_decode.asm,mve_copy_rows_b_,MAP,0048da1e,0047d98a,-65684,352,352,45,inventory
+src/asm/mve_decode.asm,mve_copy_rows_a_,MAP,0048d5cb,0047d537,-65684,352,352,45,inventory
+src/asm/mve_decode.asm,mve_restore_b_,MAP,0048de6c,0047ddd8,-65684,5,5,0,inventory
+src/asm/mve_decode.asm,mve_restore_a_,MAP,0048da19,0047d985,-65684,5,5,0,inventory
+src/main/draw_effect.c,draw_effect_,MAP,0040d6c0,0047e0b0,461296,1060,1060,32,inventory
+src/main/gfx_span.c,draw_shaded_line_,MAP,00416d00,0047e4e0,423904,631,625,452,inventory
+src/main/password_shift.c,password_shift_,MAP,0042e060,0047e760,329472,147,147,5,inventory
+src/main/processor.c,processor_type_,MAP,0042db70,0047e800,330896,288,196,277,inventory
+src/main/processor.c,cyrix_type_,MAP,0042dc90,0047e8c4,330804,457,409,439,inventory
+src/main/strikean.c,airstrike_anim_,MAP,004398f0,0047ea60,282992,1152,1152,280,inventory
+src/main/strikean.c,airstrike_camera_,MAP,00439d70,0047eee0,282992,710,710,161,inventory
+src/main/strikean.c,_plane_parts,MAP,00491ddc,00492c70,3732,32,32,14,to next public/end
+src/share/float_raster_wrap.c,raster_triangle_clipped_,MAP,00415540,0047f1b0,433264,212,212,4,inventory
+src/share/loadbsp.c,arena_parse_world_,MAP,00422900,0047f290,379280,259,259,0,inventory
+src/share/setupob.c,setup_one_ob_,MAP,00430cf0,0047f3a0,321200,728,728,46,inventory
+src/share/setupob.c,setup_all_ob_,MAP,00430fc8,0047f678,321200,192,192,8,inventory
+clib3r/memset,memset_,MAP,004793c0,0047f738,25464,24,24,1,inventory
+emu387/386inite,__fini_387_emulator,MAP,004793d9,0047f751,25464,1,1,0,inventory
+emu387/386inite,__init_387_emulator,MAP,004793d8,0047f750,25464,1,1,0,inventory
+clib3r/01h,__8087,MAP,004923ec,00492c90,2212,1,1,0,to next public/end
+clib3r/01h,__real87,MAP,004923ed,00492c91,2212,1,1,0,to next public/end
+clib3r/remove,remove_,MAP,004793da,0047f752,25464,5,5,1,inventory
+clib3r/_istricm,_stricmp_,MAP,004793e0,0047f758,25464,5,5,0,inventory
+clib3r/toupper,toupper_,MAP,004793e5,0047f75d,25464,14,14,0,inventory
+clib3r/atoi,atoi_,MAP,004793f3,0047f76b,25464,87,87,4,inventory
+clib3r/istable,__IsTable,MAP,004923f0,00492c94,2212,257,257,0,to next public/end
+clib3r/getenv,getenv_,MAP,0047944a,0047f7c2,25464,90,90,4,inventory
+clib3r/time,time_,MAP,004794a4,0047f81c,25464,47,47,3,inventory
+clib3r/rand,initrandnext_,local,004794d3,0047f84b,25464,10,10,2,inventory
+clib3r/rand,rand_,MAP,004794dd,0047f855,25464,36,36,0,inventory
+clib3r/rand,srand_,MAP,00479501,0047f879,25464,16,16,0,inventory
+clib3r/sprintf,sprintf_,MAP,00479511,0047f889,25464,33,33,1,inventory
+clib3r/fclose,fclose_,MAP,00479532,0047f8aa,25464,63,63,9,inventory
+clib3r/fclose,__shutdown_stream_,MAP,00479571,0047f8e9,25464,21,21,1,inventory
+clib3r/fclose,__hex_,local,00479586,0047f8fe,25464,12,12,0,inventory
+clib3r/fclose,__MkTmpFile_,MAP,00479592,0047f90a,25464,170,170,2,inventory
+clib3r/fclose,__doclose_,MAP,0047963c,0047f9b4,25464,189,189,9,inventory
+clib3r/exit,_null_exit_rtn_,local,004796f9,0047fa71,25464,1,1,0,inventory
+clib3r/exit,__null_int23_exit_,MAP,004796f9,0047fa71,25464,1,1,0,inventory
+clib3r/exit,exit_,MAP,004796fa,0047fa72,25464,44,44,6,inventory
+clib3r/exit,_exit_,MAP,00479726,0047fa9e,25464,37,37,9,inventory
+clib3r/exit,___int23_exit,MAP,004924f4,00492d98,2212,4,4,2,to next public/end
+clib3r/exit,___FPE_handler_exit,MAP,004924f8,00492d9c,2212,4,4,2,to next public/end
+clib3r/cstrtwwt,_wstart_,MAP,0047974c,0047fac4,25464,5,5,1,inventory
+clib3r/cstrtwwt,_wstart2_,MAP,0047974c,0047fac4,25464,5,5,1,inventory
+clib3r/cstrtwwt,WinMainCRTStartup,MAP,0047974c,0047fac4,25464,5,5,1,inventory
+clib3r/fltused,_fltused_,MAP,004924fc,00492da0,2212,4,4,0,to next public/end
+clib3r/fltused,___anon39,local,00499bf4,0049a3e0,2028,6,6,3,to next public/end
+math387r/fchop,__CHP,MAP,004797c0,0047fb38,25464,29,29,0,inventory
+clib3r/strncpy,strncpy_,MAP,004797dd,0047fb55,25464,37,37,0,inventory
+clib3r/strstr,strstr_,MAP,00479802,0047fb7a,25464,190,190,0,inventory
+clib3r/sscanf,cget_string_,local,004798c0,0047fc38,25464,41,41,0,inventory
+clib3r/sscanf,uncget_string_,local,004798e9,0047fc61,25464,4,4,0,inventory
+clib3r/sscanf,vsscanf_,MAP,004798ed,0047fc65,25464,39,39,5,inventory
+clib3r/sscanf,sscanf_,MAP,00479914,0047fc8c,25464,33,33,0,inventory
+clib3r/fopen,__open_flags_,MAP,00479935,0047fcad,25464,283,283,5,inventory
+clib3r/fopen,__doopen_,local,00479a50,0047fdc8,25464,230,230,5,inventory
+clib3r/fopen,_fsopen_,MAP,00479b36,0047feae,25464,68,68,2,inventory
+clib3r/fopen,fopen_,MAP,00479b7a,0047fef2,25464,10,10,0,inventory
+clib3r/fopen,close_file_,local,00479b84,0047fefc,25464,122,122,19,inventory
+clib3r/fopen,freopen_,MAP,00479bfe,0047ff76,25464,119,119,8,inventory
+clib3r/fprintf,fprintf_,MAP,00479c75,0047ffed,25464,33,33,1,inventory
+clib3r/printf,printf_,MAP,00479c96,0048000e,25464,34,34,3,inventory
+clib3r/fgets,fgets_,MAP,00479cb8,00480030,25464,117,117,5,inventory
+clib3r/clock,get_clock_time_,local,00479d2d,004800a5,25464,29,29,2,inventory
+clib3r/clock,clock_,MAP,00479d4a,004800c2,25464,89,89,6,inventory
+clib3r/clock,__clock_init_,local,00479da3,0048011b,25464,18,18,6,inventory
+clib3r/clock,_init_seconds,local,00599974,00525fb0,-473540,4,4,0,zero fill
+clib3r/clock,_init_milliseconds,local,00599978,00525fb4,-473540,4,4,0,zero fill
+clib3r/clock,___anon94,local,00499bfa,0049a3e6,2028,6,6,3,to next public/end
+clib3r/qsort,med3_,local,00479db5,0048012d,25464,75,75,0,inventory
+clib3r/qsort,byteswap_,local,00479e00,00480178,25464,38,38,0,inventory
+clib3r/qsort,qsort_,MAP,00479e26,0048019e,25464,1067,1067,0,inventory
+clib3r/fseek,__update_buffer_,local,0047a251,004805c9,25464,63,63,0,inventory
+clib3r/fseek,__reset_buffer_,local,0047a290,00480608,25464,22,22,0,inventory
+clib3r/fseek,fseek_,MAP,0047a2a6,0048061e,25464,272,272,11,inventory
+clib3r/ftell,ftell_,MAP,0047a3b6,0048072e,25464,89,89,6,inventory
+clib3r/fread,fread_,MAP,0047a40f,00480787,25464,517,517,14,inventory
+clib3r/fwrite,fwrite_,MAP,0047a614,0048098c,25464,518,518,16,inventory
+clib3r/findwnt,_dos_findfirst_,MAP,0047a81a,00480b92,25464,116,116,4,inventory
+clib3r/findwnt,_dos_findnext_,MAP,0047a88e,00480c06,25464,74,74,3,inventory
+clib3r/findwnt,_dos_findclose_,MAP,0047a8d8,00480c50,25464,34,34,1,inventory
+clib3r/rewind,rewind_,MAP,0047a8fa,00480c72,25464,23,23,0,inventory
+clib3r/statwnt,at2mode_,local,0047a911,00480c89,25464,251,251,11,inventory
+clib3r/statwnt,stat_,MAP,0047aa0c,00480d84,25464,569,569,21,inventory
+clib3r/utimewnt,utime_,MAP,0047ac45,00480fbd,25464,338,338,2,inventory
+clib3r/accsswnt,access_,MAP,0047ad97,0048110f,25464,52,52,2,inventory
+clib3r/iob,___iob,MAP,00492500,00492da4,2212,520,520,0,to next public/end
+clib3r/iob,___tmpfnext,MAP,00492708,00492fac,2212,1,1,0,to next public/end
+clib3r/iob,__fmode,MAP,00492709,00492fad,2212,4,4,0,to next public/end
+clib3r/iob,___OpenStreams,MAP,0059997c,00525fb8,-473540,4,4,0,zero fill
+clib3r/iob,___ClosedStreams,MAP,00599980,00525fbc,-473540,4,4,0,zero fill
+clib3r/iob,___anon72,local,00499c2a,0049a416,2028,6,6,3,to next public/end
+clib3r/iob,___anon71,local,00499c00,0049a3ec,2028,6,6,3,to next public/end
+clib3r/nmalloc,_nmalloc_,MAP,0047adcb,00481143,25464,237,237,27,inventory
+clib3r/nmalloc,malloc_,MAP,0047adcb,00481143,25464,237,237,27,inventory
+clib3r/nmalloc,___nheapbeg,MAP,00492710,00492fb4,2212,4,4,0,to next public/end
+clib3r/nmalloc,___MiniHeapRover,MAP,00492714,00492fb8,2212,4,4,0,to next public/end
+clib3r/nmalloc,___LargestSizeB4MiniHeapRover,MAP,00492718,00492fbc,2212,4,4,0,to next public/end
+clib3r/nfree,_nfree_,MAP,0047aeb8,00481230,25464,260,260,26,inventory
+clib3r/nfree,free_,MAP,0047aeb8,00481230,25464,260,260,26,inventory
+clib3r/nfree,___MiniHeapFreeRover,MAP,00599984,00525fc0,-473540,4,4,0,zero fill
+clib3r/stricmp,stricmp_,MAP,0047afbc,00481334,25464,59,59,0,inventory
+clib3r/strtol,_stol_,local,0047b005,0048136f,25450,319,319,6,inventory
+clib3r/strtol,strtoul_,MAP,0047b144,004814ae,25450,3,3,0,inventory
+clib3r/strtol,strtol_,MAP,0047b14e,004814b8,25450,8,8,0,inventory
+clib3r/strtol,radix_value_,local,0047b156,004814c0,25450,81,81,4,inventory
+clib3r/strtol,_nearly_overflowing,local,0049271c,00492fc0,2212,140,140,0,to next public/end
+math387r/strtod,__Strtold_,MAP,0047b1a7,00481511,25450,404,404,2,inventory
+math387r/strtod,strtod_,MAP,0047b33b,004816a5,25450,127,127,8,inventory
+clib3r/fgetc,fgetc_,MAP,0047b3ba,00481724,25450,197,197,7,inventory
+clib3r/fgetc,__filbuf_,MAP,0047b47f,004817e9,25450,47,47,0,inventory
+clib3r/fgetc,__fill_buffer_,MAP,0047b4ae,00481818,25450,180,180,4,inventory
+math387r/atan387,atan_,MAP,0047b58c,004818f6,25450,12,12,0,inventory
+math387r/atan387,atan2_,MAP,0047b598,00481902,25450,16,16,0,inventory
+math387r/atan387,IF@ATAN,MAP,0047b562,004818cc,25450,21,21,3,inventory
+math387r/atan387,IF@DATAN,MAP,0047b562,004818cc,25450,21,21,3,inventory
+math387r/atan387,IF@ATAN2,MAP,0047b577,004818e1,25450,21,21,4,inventory
+math387r/atan387,IF@DATAN2,MAP,0047b577,004818e1,25450,21,21,4,inventory
+math387r/asin387,asin_,MAP,0047b5c3,0048192d,25450,12,12,0,inventory
+math387r/asin387,IF@DASIN,MAP,0047b5a8,00481912,25450,27,27,0,inventory
+math387r/asin387,IF@ASIN,MAP,0047b5a8,00481912,25450,27,27,0,inventory
+math387r/sqrt387,sqrt_,MAP,0047b5d0,0048193a,25450,48,48,1,inventory
+math387r/sqrt387,IF@SQRT,MAP,0047b600,0048196a,25450,2,2,0,inventory
+math387r/sqrt387,IF@DSQRT,MAP,0047b600,0048196a,25450,2,2,0,inventory
+math387r/sqrt387,__@DSQRT,MAP,0047b602,0048196c,25450,53,53,1,inventory
+clib3r/strcpy,strcpy_,MAP,0047b637,004819a1,25450,31,31,0,inventory
+clib3r/strnicmp,strnicmp_,MAP,0047b656,004819c0,25450,73,73,0,inventory
+clib3r/tolower,tolower_,MAP,0047aff7,00481a09,27154,14,14,0,inventory
+clib3r/_istrcmp,strcmpi_,MAP,004793e0,00481a18,34360,5,5,4,alternative identity only
+clib3r/__stos,__STOSB,MAP,0047b6a0,00481a20,25472,55,55,0,inventory
+clib3r/__stos,__STOSD,MAP,0047b6d7,00481a57,25472,108,108,0,inventory
+clib3r/chk8087,__save_8087_,local,0047b743,00481ac3,25472,5,5,0,inventory
+clib3r/chk8087,__rest_8087_,local,0047b748,00481ac8,25472,4,4,0,inventory
+clib3r/chk8087,__init_8087_,MAP,0047b74c,00481acc,25472,49,49,14,inventory
+clib3r/chk8087,_fpreset_,MAP,0047b77d,00481afd,25472,10,10,2,inventory
+clib3r/chk8087,__chk8087_,MAP,0047b787,00481b07,25472,68,68,10,inventory
+clib3r/crwdata,__psp,MAP,004927c8,0049306c,2212,4,4,0,to next public/end
+clib3r/crwdata,__osmajor,MAP,004927f3,00493097,2212,1,1,0,to next public/end
+clib3r/crwdata,__osminor,MAP,004927f4,00493098,2212,1,1,0,to next public/end
+clib3r/crwdata,__osbuild,MAP,004927f5,00493099,2212,2,2,0,to next public/end
+clib3r/crwdata,__osver,MAP,004927f7,0049309b,2212,4,4,0,to next public/end
+clib3r/crwdata,__winmajor,MAP,004927fb,0049309f,2212,4,4,0,to next public/end
+clib3r/crwdata,__winminor,MAP,004927ff,004930a3,2212,4,4,0,to next public/end
+clib3r/crwdata,__winver,MAP,00492803,004930a7,2212,4,4,0,to next public/end
+clib3r/crwdata,__Extender,MAP,004927ea,0049308e,2212,1,1,0,to next public/end
+clib3r/crwdata,__ExtenderSubtype,MAP,004927eb,0049308f,2212,1,1,0,to next public/end
+clib3r/crwdata,__X32VM,MAP,004927ec,00493090,2212,1,1,0,to next public/end
+clib3r/crwdata,__x386_stacklow,MAP,004927cc,00493070,2212,4,4,0,to next public/end
+clib3r/crwdata,__LpCmdLine,MAP,004927b0,00493054,2212,4,4,0,to next public/end
+clib3r/crwdata,__LpPgmName,MAP,004927b4,00493058,2212,4,4,0,to next public/end
+clib3r/crwdata,__LpDllName,MAP,004927b8,0049305c,2212,4,4,0,to next public/end
+clib3r/crwdata,__LpwCmdLine,MAP,004927bc,00493060,2212,4,4,0,to next public/end
+clib3r/crwdata,__LpwPgmName,MAP,004927c0,00493064,2212,4,4,0,to next public/end
+clib3r/crwdata,__LpwDllName,MAP,004927c4,00493068,2212,4,4,0,to next public/end
+clib3r/crwdata,__dynend,MAP,004927a8,0049304c,2212,4,4,0,to next public/end
+clib3r/crwdata,__curbrk,MAP,004927ac,00493050,2212,4,4,0,to next public/end
+clib3r/crwdata,__STACKLOW,MAP,004927cc,00493070,2212,4,4,0,to next public/end
+clib3r/crwdata,__STACKTOP,MAP,004927d0,00493074,2212,4,4,0,to next public/end
+clib3r/crwdata,__ASTACKSIZ,MAP,004927d4,00493078,2212,4,4,0,to next public/end
+clib3r/crwdata,__ASTACKPTR,MAP,004927d8,0049307c,2212,4,4,0,to next public/end
+clib3r/crwdata,__cbyte,MAP,004927dc,00493080,2212,4,4,0,to next public/end
+clib3r/crwdata,__cbyte2,MAP,004927e0,00493084,2212,4,4,0,to next public/end
+clib3r/crwdata,__child,MAP,004927e4,00493088,2212,4,4,0,to next public/end
+clib3r/crwdata,__Envptr,MAP,004927ed,00493091,2212,4,4,0,to next public/end
+clib3r/crwdata,__Envseg,MAP,004927f1,00493095,2212,2,2,0,to next public/end
+clib3r/crwdata,__no87,MAP,004927e8,0049308c,2212,2,2,0,to next public/end
+clib3r/crwdata,__FPE_handler,MAP,00492807,004930ab,2212,4,4,3,to next public/end
+clib3r/crwdata,___FPE_handler,MAP,00492807,004930ab,2212,4,4,3,to next public/end
+clib3r/crwdata,__null_FPE_rtn,local,0047b7cb,00481b4b,25472,1,1,0,inventory
+clib3r/unlnkwnt,unlink_,MAP,0047b7cc,00481b4c,25472,27,27,0,inventory
+clib3r/environ,___env_mask,MAP,00599988,00525fc4,-473540,4,4,0,zero fill
+clib3r/environ,_environ,MAP,0059998c,00525fc8,-473540,4,4,0,zero fill
+clib3r/environ,__wenviron,MAP,00599990,00525fcc,-473540,4,4,0,zero fill
+clib3r/environ,___anon34,local,00499c06,0049a3f2,2028,6,6,3,to next public/end
+clib3r/mbsnicmp,_mbsnicmp_,MAP,0047b7e7,00481b67,25472,114,114,0,inventory
+clib3r/gtctmwnt,__getctime_,MAP,0047b859,00481bd9,25472,103,103,0,inventory
+clib3r/mktime,mktime_,MAP,0047b8c0,00481c40,25472,399,399,10,inventory
+clib3r/mainwnt,___TlsIndex,MAP,0049280c,004930b0,2212,4,4,0,to next public/end
+clib3r/mainwnt,___GetThreadPtr,MAP,00492810,004930b4,2212,4,4,3,to next public/end
+clib3r/mainwnt,__AccessFileH,MAP,00492814,004930b8,2212,4,4,3,to next public/end
+clib3r/mainwnt,__ReleaseFileH,MAP,00492818,004930bc,2212,4,4,3,to next public/end
+clib3r/mainwnt,__InitAccessH,MAP,0049281c,004930c0,2212,4,4,3,to next public/end
+clib3r/mainwnt,__FiniAccessH,MAP,00492820,004930c4,2212,4,4,3,to next public/end
+clib3r/mainwnt,__AccessIOB,MAP,00492824,004930c8,2212,4,4,3,to next public/end
+clib3r/mainwnt,__ReleaseIOB,MAP,00492828,004930cc,2212,4,4,3,to next public/end
+clib3r/mainwnt,__AccessNHeap,MAP,0049282c,004930d0,2212,4,4,3,to next public/end
+clib3r/mainwnt,__AccessFHeap,MAP,00492830,004930d4,2212,4,4,3,to next public/end
+clib3r/mainwnt,__ReleaseNHeap,MAP,00492834,004930d8,2212,4,4,3,to next public/end
+clib3r/mainwnt,__threadid_,MAP,0047ba4f,00481dcf,25472,12,12,2,inventory
+clib3r/mainwnt,__SingleThread_,local,0047ba5b,00481ddb,25472,5,5,3,inventory
+clib3r/mainwnt,__sig_null_rtn_,MAP,0047ba60,00481de0,25472,1,1,0,inventory
+clib3r/mainwnt,__NullAccTDListRtn_,local,0047ba60,00481de0,25472,1,1,0,inventory
+clib3r/mainwnt,__NullAccHeapRtn_,local,0047ba60,00481de0,25472,1,1,0,inventory
+clib3r/mainwnt,__NullAccIOBRtn_,local,0047ba60,00481de0,25472,1,1,0,inventory
+clib3r/mainwnt,__NullExitRtn_,local,0047ba60,00481de0,25472,1,1,0,inventory
+clib3r/mainwnt,__NullAccessRtn_,local,0047ba60,00481de0,25472,1,1,0,inventory
+clib3r/mainwnt,__DefInitAccessH_,local,0047ba61,00481de1,25472,5,5,0,inventory
+clib3r/mainwnt,__DefFiniAccessH_,local,0047ba66,00481de6,25472,5,5,0,inventory
+clib3r/mainwnt,__NTInit_,MAP,0047ba6b,00481deb,25472,555,555,53,inventory
+clib3r/mainwnt,__NTMainInit_,MAP,0047bc96,00482016,25472,82,82,6,inventory
+clib3r/mainwnt,__exit_,MAP,0047bce8,00482068,25472,66,66,9,inventory
+clib3r/mainwnt,__ReleaseFHeap,MAP,00492838,004930dc,2212,4,4,3,to next public/end
+clib3r/mainwnt,__AccessTDList,MAP,0049283c,004930e0,2212,4,4,3,to next public/end
+clib3r/mainwnt,__ReleaseTDList,MAP,00492840,004930e4,2212,4,4,3,to next public/end
+clib3r/mainwnt,__AccessFList,MAP,00492844,004930e8,2212,4,4,3,to next public/end
+clib3r/mainwnt,__ReleaseFList,MAP,00492848,004930ec,2212,4,4,3,to next public/end
+clib3r/mainwnt,__ThreadExitRtn,MAP,0049284c,004930f0,2212,4,4,3,to next public/end
+clib3r/mainwnt,___sig_init_rtn,MAP,00492850,004930f4,2212,4,4,3,to next public/end
+clib3r/mainwnt,___sig_fini_rtn,MAP,00492854,004930f8,2212,4,4,3,to next public/end
+clib3r/mainwnt,___process_fini,MAP,00492858,004930fc,2212,4,4,0,to next public/end
+clib3r/mainwnt,___Is_DLL,MAP,00599994,00525fd0,-473540,4,4,0,zero fill
+clib3r/mainwnt,___FirstThreadData,MAP,00599998,00525fd4,-473540,4,4,0,zero fill
+clib3r/vsprintf,mem_putc_,local,0047bd2a,004820aa,25472,19,19,0,inventory
+clib3r/vsprintf,vsprintf_,MAP,0047bd3d,004820bd,25472,21,21,3,inventory
+clib3r/allocfp,__allocfp_,MAP,0047bd52,004820d2,25472,187,187,25,inventory
+clib3r/allocfp,__freefp_,MAP,0047be0d,0048218d,25472,57,57,9,inventory
+clib3r/allocfp,__purgefp_,MAP,0047be46,004821c6,25472,30,30,7,inventory
+clib3r/gtpidwnt,getpid_,MAP,0047be64,004821e4,25472,12,12,0,inventory
+clib3r/tmpfl,tmpfile_,MAP,0047be70,004821f0,25472,245,245,15,inventory
+clib3r/tmpfl,__GetTmpPath_,MAP,0047bf65,004822e5,25472,200,200,17,inventory
+clib3r/flush,__flush_,MAP,0047c02d,004823ad,25472,271,271,4,inventory
+clib3r/lseekwnt,lseek_,MAP,0047c13c,004824bc,25472,116,116,8,inventory
+clib3r/_clsewnt,__close_,MAP,0047c1b0,00482530,25472,141,141,12,inventory
+clib3r/initrtns,callit_,local,0047c23d,004825bd,25472,12,12,0,inventory
+clib3r/initrtns,__InitRtns,MAP,0047c249,004825c9,25472,76,76,8,inventory
+clib3r/initrtns,__FiniRtns,MAP,0047c295,00482615,25472,81,81,8,inventory
+clib3r/winrtns,__WindowsIsWindowedHandle,MAP,00492974,00493218,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsRemoveWindowedHandle,MAP,00492978,0049321c,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsNewWindow,MAP,0049297c,00493220,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsCloseWindow,MAP,00492980,00493224,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsSetAbout,MAP,00492984,00493228,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsSetAppTitle,MAP,00492988,0049322c,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsSetConTitle,MAP,0049298c,00493230,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsDestroyOnClose,MAP,00492990,00493234,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsYieldControl,MAP,00492994,00493238,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsShutDown,MAP,00492998,0049323c,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsStdin,MAP,0049299c,00493240,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsStdout,MAP,004929a0,00493244,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsKbhit,MAP,004929a4,00493248,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsGetch,MAP,004929a8,0049324c,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsGetche,MAP,004929ac,00493250,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowsPutch,MAP,004929b0,00493254,2212,4,4,0,to next public/end
+clib3r/winrtns,__WindowExitRtn,MAP,004929b4,00493258,2212,4,4,0,to next public/end
+clib3r/wmainwnt,__WinMain,MAP,0047c2e6,00482666,25472,170,170,20,inventory
+clib3r/segdefns,___begtext,MAP,00401003,00401003,0,4,4,0,to next public/end
+clib3r/segdefns,__nullarea,MAP,00490000,00490000,0,4,4,0,to next public/end
+clib3r/segdefns,__Start_XI,MAP,00499be8,0049a3d4,2028,0,0,,boundary
+clib3r/segdefns,__End_XI,MAP,00499c24,0049a410,2028,0,0,,boundary
+clib3r/segdefns,__Start_YI,MAP,00499c24,0049a410,2028,0,0,,boundary
+clib3r/segdefns,__End_YI,MAP,00499c36,0049a422,2028,0,0,,boundary
+clib3r/setefg,__setEFGfmt_,MAP,0047c390,00482710,25472,27,27,8,inventory
+clib3r/scnf,cget_,local,0047c3ab,0048272b,25472,7,7,0,inventory
+clib3r/scnf,uncget_,local,0047c3b2,00482732,25472,8,8,0,inventory
+clib3r/scnf,__scnf_,MAP,0047c3ba,0048273a,25472,628,628,2,inventory
+clib3r/scnf,get_opt_,local,0047c62e,004829ae,25472,247,247,4,inventory
+clib3r/scnf,scan_white_,local,0047c725,00482aa5,25472,55,55,2,inventory
+clib3r/scnf,scan_char_,local,0047c75c,00482adc,25472,226,226,6,inventory
+clib3r/scnf,scan_string_,local,0047c83e,00482bbe,25472,339,339,10,inventory
+clib3r/scnf,report_scan_,local,0047c991,00482d11,25472,94,94,0,inventory
+clib3r/scnf,makelist_,local,0047c9ef,00482d6f,25472,67,67,3,inventory
+clib3r/scnf,scan_arb_,local,0047ca32,00482db2,25472,246,246,2,inventory
+clib3r/scnf,scan_float_,local,0047cb28,00482ea8,25472,726,726,18,inventory
+clib3r/scnf,scan_int_,local,0047cdfe,0048317e,25472,1029,1029,2,inventory
+clib3r/scnf,radix_value_,local,0047d203,00483583,25472,39,39,2,inventory
+clib3r/scnf,cgetw_,local,0047d22a,004835aa,25472,38,38,0,inventory
+clib3r/scnf,_lst_mask,local,004929b8,0049325c,2212,8,8,0,to next public/end
+clib3r/comtflag,__set_commode_,MAP,0047d250,004835d0,25472,11,11,2,inventory
+clib3r/comtflag,__commode,MAP,004929c0,00493264,2212,4,4,0,to next public/end
+clib3r/seterrno,__set_errno_,MAP,0047d25b,004835db,25472,14,14,2,inventory
+clib3r/seterrno,__set_EDOM_,MAP,0047d269,004835e9,25472,7,7,0,inventory
+clib3r/seterrno,__set_ERANGE_,MAP,0047d270,004835f0,25472,7,7,0,inventory
+clib3r/seterrno,__set_EINVAL_,MAP,0047d277,004835f7,25472,16,16,0,inventory
+clib3r/seterrno,__set_doserrno_,MAP,0047d287,00483607,25472,14,14,2,inventory
+clib3r/openwnt,open_,MAP,0047d295,00483615,25472,36,36,0,inventory
+clib3r/openwnt,sopen_,MAP,0047d2b9,00483639,25472,39,39,0,inventory
+clib3r/openwnt,_sopen_,local,0047d2e0,00483660,25472,521,521,17,inventory
+clib3r/chktty,__chktty_,MAP,0047d4e9,00483869,25472,49,49,0,inventory
+clib3r/fprtf,file_putc_,local,0047d51a,0048389a,25472,17,17,0,inventory
+clib3r/fprtf,__fprtf_,MAP,0047d52b,004838ab,25472,192,192,9,inventory
+clib3r/tellwnt,tell_,MAP,0047d5eb,0048396b,25472,91,91,8,inventory
+clib3r/fflush,fflush_,MAP,0047d646,004839c6,25472,16,16,0,inventory
+clib3r/ioalloc,__ioalloc_,MAP,0047d656,004839d6,25472,135,135,1,inventory
+clib3r/qread,__qread_,MAP,0047d6dd,00483a5d,25472,146,146,18,inventory
+clib3r/qwrit,__qwrite_,MAP,0047d76f,00483aef,25472,202,202,18,inventory
+clib3r/fputc,fputc_,MAP,0047d839,00483bb9,25472,222,222,6,inventory
+clib3r/dosret,_dosret0_,MAP,0047d917,00483c97,25472,7,7,0,inventory
+clib3r/dosret,_dosretax_,MAP,0047d91e,00483c9e,25472,4,4,0,inventory
+clib3r/dosret,__set_errno_dos_,MAP,0047d922,00483ca2,25472,81,81,2,inventory
+clib3r/dosret,__set_errno_nt_,MAP,0047d973,00483cf3,25472,17,17,0,inventory
+clib3r/dosret,_xlat,local,004929c4,00493268,2212,20,20,0,to next public/end
+clib3r/ntdirinf,__MakeDOSDT_,MAP,0047d984,00483d04,25472,38,38,0,inventory
+clib3r/ntdirinf,__FromDOSDT_,MAP,0047d9aa,00483d2a,25472,45,45,0,inventory
+clib3r/ntdirinf,__GetNTDirInfo_,MAP,0047d9d7,00483d57,25472,59,59,1,inventory
+clib3r/ntdirinf,__NTFindNextFileWithAttr_,MAP,0047da12,00483d92,25472,48,48,0,inventory
+clib3r/_strcmp,strcmp_,MAP,0047da50,00483dd0,25472,161,161,0,inventory
+clib3r/mbspbrk,_mbspbrk_,MAP,0047daf1,00483e71,25472,58,58,0,inventory
+clib3r/gtcwdwnt,getcwd_,MAP,0047db2b,00483eab,25472,129,129,1,inventory
+clib3r/fullpath,_fullpath_,MAP,0047dbac,00483f2c,25472,145,145,8,inventory
+clib3r/mbsinc,_mbsinc_,MAP,0047dc3d,00483fbd,25472,45,45,6,inventory
+clib3r/chdirwnt,chdir_,MAP,0047dc6a,00483fea,25472,27,27,0,inventory
+clib3r/d2ttime,_d2ttime_,MAP,0047dc85,00484005,25472,102,102,0,inventory
+clib3r/localtim,_localtime_,MAP,0047dceb,0048406b,25472,81,81,6,inventory
+clib3r/localtim,localtime_,MAP,0047dd3c,004840bc,25472,23,23,2,inventory
+clib3r/initfile,__InitFiles_,MAP,0047dd53,004840d3,25472,146,146,21,inventory
+clib3r/ioexit,__full_io_exit_,MAP,0047dde5,00484165,25472,12,12,0,inventory
+clib3r/ioexit,fcloseall_,MAP,0047ddf1,00484171,25472,5,5,0,inventory
+clib3r/ioexit,docloseall_,local,0047ddf6,00484176,25472,88,88,8,inventory
+clib3r/mem,__MemAllocator,MAP,0047de50,004841d0,25472,176,176,0,inventory
+clib3r/mem,__MemFree,MAP,0047df00,00484280,25472,304,304,0,inventory
+clib3r/grownear,__LinkUpNewMHeap_,local,0047e030,004843b0,25472,116,116,4,inventory
+clib3r/grownear,__CreateNewNHeap_,local,0047e0a4,00484424,25472,146,146,5,inventory
+clib3r/grownear,__ExpandDGROUP_,MAP,0047e136,004844b6,25472,17,17,0,inventory
+clib3r/grownear,__AdjustAmount_,local,0047e147,004844c7,25472,74,74,2,inventory
+clib3r/nmemneed,__nmemneed_,MAP,0047e191,00484511,25472,3,3,0,inventory
+clib3r/heapmod,___nheap_clean,MAP,005999a0,00525fe0,-473536,1,1,0,zero fill
+clib3r/heapmod,___fheap_clean,MAP,005999a1,00525fe1,-473536,1,1,0,zero fill
+clib3r/bufld386,__ZBuf2LD,MAP,0047e194,00484514,25472,98,98,0,inventory
+math387r/ldcvt,CalcScaleFactor_,local,0047e237,004845b7,25472,93,93,2,inventory
+math387r/ldcvt,_do_LDScale10x_,local,0047e294,00484614,25472,129,129,0,inventory
+math387r/ldcvt,_LDScale10x_,MAP,0047e315,00484695,25472,70,70,0,inventory
+math387r/ldcvt,__LDcvt_,MAP,0047e36f,004846ef,25472,724,724,3,inventory
+math387r/ldcvt,DoFFormat_,local,0047e7b1,00484b31,25472,526,526,0,inventory
+math387r/ldcvt,DoEFormat_,local,0047e9cf,00484d4f,25472,854,854,6,inventory
+math387r/ldcvt,_LDPowTable,local,004929d8,0049327c,2212,140,140,0,to next public/end
+clib3r/hugeval,__HugeValue,MAP,00499bac,0049a398,2028,8,8,0,to next public/end
+clib3r/flushall,flushall_,MAP,0047ed25,004850a5,25472,5,5,0,inventory
+clib3r/flushall,__flushall_,MAP,0047ed2a,004850aa,25472,59,59,7,inventory
+clib3r/gtchewnt,getche_,MAP,0047ed65,004850e5,25472,34,34,2,inventory
+clib3r/chipvar,___chipbug,MAP,00492a64,00493308,2212,4,4,0,to next public/end
+clib3r/chipvar,__chipbug,MAP,00492a64,00493308,2212,4,4,0,to next public/end
+clib3r/chipw32,__fpatan_wrap,MAP,0047ed88,00485108,25472,52,52,0,inventory
+math387r/math87e,__math87_err_,MAP,0047edbc,0048513c,25472,123,123,0,inventory
+clib3r/save8087,_do_nothing_,local,0047ee37,004851b7,25472,1,1,0,inventory
+clib3r/save8087,___Save8087,MAP,00492a68,0049330c,2212,4,4,3,to next public/end
+clib3r/save8087,___Rest8087,MAP,00492a6c,00493310,2212,4,4,3,to next public/end
+clib3r/8087cw,__8087cw,MAP,00492a70,00493314,2212,2,2,0,to next public/end
+clib3r/init8087,__init_80x87,MAP,0047ee38,004851b8,25472,39,39,0,inventory
+clib3r/setenvp,allocate_,local,0047ee5f,004851df,25472,5,5,1,inventory
+clib3r/setenvp,__setenvp_,MAP,0047ee64,004851e4,25472,189,189,21,inventory
+clib3r/mbterm,_mbterm_,MAP,0047ef21,004852a1,25472,60,60,6,inventory
+clib3r/mbcicmp,_mbcicmp_,MAP,0047ef5d,004852dd,25472,87,87,0,inventory
+clib3r/timeutil,__leapyear_,MAP,0047efb4,00485334,25472,51,51,0,inventory
+clib3r/timeutil,calc_yday_,local,0047efe7,00485367,25472,229,229,8,inventory
+clib3r/timeutil,check_order_,local,0047f0cc,0048544c,25472,66,66,0,inventory
+clib3r/timeutil,__isindst_,MAP,0047f10e,0048548e,25472,687,687,26,inventory
+clib3r/timeutil,time_less_,local,0047f3bd,0048573d,25472,48,48,0,inventory
+clib3r/timeutil,___diyr,MAP,00499bb4,0049a3a0,2028,26,26,0,to next public/end
+clib3r/timeutil,___dilyr,MAP,00499bce,0049a3ba,2028,26,26,0,to next public/end
+clib3r/gmtime,__brktime_,MAP,0047f3ed,0048576d,25472,277,277,4,inventory
+clib3r/gmtime,_gmtime_,MAP,0047f502,00485882,25472,30,30,0,inventory
+clib3r/gmtime,gmtime_,MAP,0047f520,004858a0,25472,23,23,2,inventory
+clib3r/tzset,___start_dst,MAP,00492a74,00493318,2212,36,36,0,to next public/end
+clib3r/tzset,___end_dst,MAP,00492a98,0049333c,2212,36,36,0,to next public/end
+clib3r/tzset,_stzone,local,00492abc,00493360,2212,129,129,0,to next public/end
+clib3r/tzset,_dtzone,local,00492b3d,004933e1,2212,129,129,0,to next public/end
+clib3r/tzset,_tzname,MAP,00492bbe,00493462,2212,8,8,4,to next public/end
+clib3r/tzset,_timezone,MAP,00492bc6,0049346a,2212,4,4,0,to next public/end
+clib3r/tzset,_daylight,MAP,00492bca,0049346e,2212,4,4,0,to next public/end
+clib3r/tzset,___dst_adjust,MAP,00492bce,00493472,2212,4,4,0,to next public/end
+clib3r/tzset,__DontCacheOSTZ_,MAP,0047f537,004858b7,25472,26,26,6,inventory
+clib3r/tzset,__CacheOSTZ_,MAP,0047f551,004858d1,25472,37,37,8,inventory
+clib3r/tzset,tryOSTimeZone_,local,0047f576,004858f6,25472,246,246,28,inventory
+clib3r/tzset,tzset_,MAP,0047f66c,004859ec,25472,18,18,3,inventory
+clib3r/tzset,__parse_tz_,MAP,0047f67e,004859fe,25472,55,55,8,inventory
+clib3r/tzset,parse_time_,local,0047f6b5,00485a35,25472,38,38,0,inventory
+clib3r/tzset,parse_offset_,local,0047f6db,00485a5b,25472,277,277,0,inventory
+clib3r/tzset,parse_rule_,local,0047f7f0,00485b70,25472,438,438,32,inventory
+clib3r/tzset,_tzFlag,local,00492bd2,00493476,2212,4,4,0,to next public/end
+clib3r/nthdl,___FileHandleIDs,MAP,00492bd8,0049347c,2212,4,4,0,to next public/end
+clib3r/nthdl,__NTAtMaxFiles_,MAP,0047f9a6,00485d26,25472,69,69,10,inventory
+clib3r/nthdl,__NTAddFileHandle_,MAP,0047f9eb,00485d6b,25472,121,121,22,inventory
+clib3r/nthdl,__NTAddSpecificFileHandle_,MAP,0047fa64,00485de4,25472,165,165,20,inventory
+clib3r/nthdl,__NTRemoveFileHandle_,MAP,0047fb09,00485e89,25472,44,44,8,inventory
+clib3r/nthdl,__NTInitFileHandles_,MAP,0047fb35,00485eb5,25472,95,95,0,inventory
+clib3r/nthdl,__NTGetFakeHandle_,MAP,0047fb94,00485f14,25472,41,41,4,inventory
+clib3r/nthdl,_topFileID,local,00492bdc,00493480,2212,8,8,0,to next public/end
+clib3r/mthread,nullSema4Rtn_,local,0047fbbd,00485f3d,25472,1,1,0,inventory
+clib3r/mthread,__NTGetCriticalSection_,MAP,0047fbbe,00485f3e,25472,84,84,11,inventory
+clib3r/mthread,__CloseSemaphore_,MAP,0047fc12,00485f92,25472,46,46,0,inventory
+clib3r/mthread,__AccessIOB_,MAP,0047fc40,00485fc0,25472,10,10,3,inventory
+clib3r/mthread,__ReleaseIOB_,MAP,0047fc4a,00485fca,25472,10,10,3,inventory
+clib3r/mthread,__AccessFileH_,MAP,0047fc54,00485fd4,25472,13,13,3,inventory
+clib3r/mthread,__ReleaseFileH_,MAP,0047fc61,00485fe1,25472,16,16,3,inventory
+clib3r/mthread,__InitAccessH_,MAP,0047fc71,00485ff1,25472,5,5,0,inventory
+clib3r/mthread,__FiniAccessH_,MAP,0047fc76,00485ff6,25472,28,28,3,inventory
+clib3r/mthread,__AccessNHeap_,MAP,0047fc92,00486012,25472,7,7,3,inventory
+clib3r/mthread,__ReleaseNHeap_,MAP,0047fc99,00486019,25472,10,10,3,inventory
+clib3r/mthread,__AccessFHeap_,MAP,0047fca3,00486023,25472,7,7,3,inventory
+clib3r/mthread,__ReleaseFHeap_,MAP,0047fcaa,0048602a,25472,10,10,3,inventory
+clib3r/mthread,__AccessTDList_,MAP,0047fcb4,00486034,25472,7,7,3,inventory
+clib3r/mthread,__ReleaseTDList_,MAP,0047fcbb,0048603b,25472,7,7,3,inventory
+clib3r/mthread,__AccessFList_,MAP,0047fcc2,00486042,25472,5,5,3,inventory
+clib3r/mthread,__AccessSemaphore_,MAP,0047fcc7,00486047,25472,97,97,6,inventory
+clib3r/mthread,__ReleaseFList_,MAP,0047fd28,004860a8,25472,5,5,3,inventory
+clib3r/mthread,__ReleaseSemaphore_,MAP,0047fd2d,004860ad,25472,39,39,0,inventory
+clib3r/mthread,__MultipleThread_,MAP,0047fd54,004860d4,25472,68,68,2,inventory
+clib3r/mthread,__AllocInitThreadData_,MAP,0047fd98,00486118,25472,58,58,4,inventory
+clib3r/mthread,__NTThreadInit_,MAP,0047fdd2,00486152,25472,85,85,12,inventory
+clib3r/mthread,__NTAddThread_,MAP,0047fe27,004861a7,25472,79,79,5,inventory
+clib3r/mthread,__NTRemoveThread_,MAP,0047fe76,004861f6,25472,85,85,4,inventory
+clib3r/mthread,__ThreadExit_,local,0047fecb,0048624b,25472,10,10,0,inventory
+clib3r/mthread,__NTThreadFini_,MAP,0047fed5,00486255,25472,34,34,4,inventory
+clib3r/mthread,__InitMultipleThread_,MAP,0047fef7,00486277,25472,284,284,109,inventory
+clib3r/mthread,__FiniSema4s_,local,00480013,00486393,25472,107,107,35,inventory
+clib3r/mthread,___AccessSema4,MAP,00492be4,00493488,2212,4,4,3,to next public/end
+clib3r/mthread,___ReleaseSema4,MAP,00492be8,0049348c,2212,4,4,3,to next public/end
+clib3r/mthread,___CloseSema4,MAP,00492bec,00493490,2212,4,4,3,to next public/end
+clib3r/mthread,_IOBSemaphore,local,005999a4,00525fe4,-473536,16,16,0,zero fill
+clib3r/mthread,_FHeapSemaphore,local,005999b4,00525ff4,-473536,16,16,0,zero fill
+clib3r/mthread,_FileSemaphores,local,005999c4,00526004,-473536,256,256,0,zero fill
+clib3r/mthread,_NHeapSemaphore,local,00599ac4,00526104,-473536,16,16,0,zero fill
+clib3r/mthread,_InitSemaphore,local,00599ad4,00526114,-473536,16,16,0,zero fill
+clib3r/mthread,_TDListSemaphore,local,00599ae4,00526124,-473536,16,16,0,zero fill
+clib3r/mthread,_FListSemaphore,local,00599af4,00526134,-473536,1556,1556,0,zero fill
+clib3r/mthread,___anon680,local,00499c30,0049a41c,2028,6,6,2,to next public/end
+clib3r/strdup,strdup_,MAP,0048007e,004863fe,25472,69,69,1,inventory
+clib3r/getmodfn,__lib_GetModuleFileNameW_,MAP,004800c3,00486443,25472,144,144,3,inventory
+clib3r/ustrdup,_wcsdup_,MAP,00480153,004864d3,25472,39,39,1,inventory
+clib3r/stklmwnt,__init_stack_limits_,MAP,0048017a,004864fa,25472,103,103,4,inventory
+clib3r/excptwnt,_my_GetActiveWindow_,local,004801e1,00486561,25472,58,58,4,inventory
+clib3r/excptwnt,fmt_hex_,local,0048021b,0048659b,25472,77,77,2,inventory
+clib3r/excptwnt,___ReportException@4,local,00480268,004865e8,25472,441,441,38,inventory
+clib3r/excptwnt,___ExceptionFilter,MAP,0048043d,004867bd,25472,452,452,20,inventory
+clib3r/excptwnt,__NewExceptionHandler_,MAP,00480601,00486981,25472,76,76,12,inventory
+clib3r/excptwnt,__DoneExceptionHandler_,MAP,0048064d,004869cd,25472,36,36,4,inventory
+clib3r/excptwnt,___oscode_check_func,MAP,00492bf0,00493494,2212,4,4,0,to next public/end
+clib3r/excptwnt,___raise_func,MAP,00492bf4,00493498,2212,21,21,0,to next public/end
+clib3r/excptwnt,_sw,MAP,0059a108,00526748,-473536,4,4,0,zero fill
+clib3r/excptwnt,___ExceptionHandled,MAP,0059a10c,0052674c,-473536,1,1,0,zero fill
+clib3r/prtf,__prtf_,MAP,00480671,004869f1,25472,705,705,0,inventory
+clib3r/prtf,getprintspecs_,local,00480932,00486cb2,25472,333,333,0,inventory
+clib3r/prtf,evalflags_,local,00480a7f,00486dff,25472,93,93,0,inventory
+clib3r/prtf,far_strlen_,local,00480adc,00486e5c,25472,36,36,0,inventory
+clib3r/prtf,far_other_strlen_,local,00480b00,00486e80,25472,105,105,0,inventory
+clib3r/prtf,fmt4hex_,local,00480b69,00486ee9,25472,94,94,0,inventory
+clib3r/prtf,FixedPoint_Format_,local,00480bc7,00486f47,25472,219,219,0,inventory
+clib3r/prtf,float_format_,local,00480ca2,00487022,25472,7,7,2,inventory
+clib3r/prtf,SetZeroPad_,local,00480ca9,00487029,25472,67,67,0,inventory
+clib3r/prtf,write_wide_string_,local,00480cec,0048706c,25472,88,88,0,inventory
+clib3r/prtf,formstring_,local,00480d44,004870c4,25472,1436,1436,6,inventory
+clib3r/prtf,zupstr_,local,004812e0,00487660,25472,24,24,1,inventory
+clib3r/errno,__get_errno_ptr_,MAP,004812f8,00487678,25472,10,10,2,inventory
+clib3r/errno,__get_doserrno_ptr_,MAP,00481302,00487682,25472,10,10,2,inventory
+clib3r/renamwnt,rename_,MAP,0048130c,0048768c,25472,25,25,0,inventory
+clib3r/fsync,fsync_,MAP,00481325,004876a5,25472,93,93,8,inventory
+clib3r/iomode,__IOMode_,MAP,00481382,00487702,25472,85,85,8,inventory
+clib3r/iomode,__SetIOMode_,MAP,004813d7,00487757,25472,33,33,4,inventory
+clib3r/iomode,___NFiles,MAP,00492c0c,004934b0,2212,4,4,0,to next public/end
+clib3r/iomode,___init_mode,MAP,00492c10,004934b4,2212,80,80,0,to next public/end
+clib3r/iomode,__iomode,MAP,00492c60,00493504,2212,4,4,2,to next public/end
+clib3r/regdata,__RegisterThreadDataSize_,MAP,004813f8,00487778,25472,40,40,8,inventory
+clib3r/regdata,___ThreadDataSize,MAP,00492c64,00493508,2212,4,4,0,to next public/end
+clib3r/stackwnt,stackavail_,MAP,00481420,004877a0,25472,15,15,2,inventory
+clib3r/stk,__CHK,MAP,00481431,004877b1,25472,16,16,0,inventory
+clib3r/stk,__STK,MAP,00481441,004877c1,25472,31,31,2,inventory
+clib3r/stk,__STKOVERFLOW_,MAP,00481460,004877e0,25472,16,16,2,inventory
+clib3r/stk,__GRO,MAP,00481470,004877f0,25472,32,32,0,inventory
+clib3r/stk,__alloca_probe,MAP,00481490,00487810,25472,20,20,0,inventory
+clib3r/cinit,__CommonInit_,MAP,004814a4,00487824,25472,1,1,0,inventory
+clib3r/dosseg,__DOSseg__,MAP,,00001234,,0,0,,"absolute, no PE location"
+math387r/efgfmt,_EFG_Format_,MAP,004814a6,00487826,25472,276,276,0,inventory
+math387r/cnvs2d,__cnvs2d_,MAP,004815ba,0048793a,25472,14,14,1,inventory
+clib3r/noefgfmt,_no_support_loaded_,local,004815c8,00487948,25472,18,18,2,inventory
+clib3r/noefgfmt,___EFG_printf,MAP,00492c7c,00493520,2212,4,4,2,to next public/end
+clib3r/noefgfmt,___EFG_scanf,MAP,00492c80,00493524,2212,4,4,2,to next public/end
+clib3r/mbisdbcs,___IsDBCS,MAP,0059a110,00526750,-473536,4,4,0,zero fill
+clib3r/mbislead,_ismbblead_,MAP,004815da,0048795a,25472,14,14,3,inventory
+clib3r/mbislead,__mbInitOnStartup_,local,004815e8,00487968,25472,7,7,0,inventory
+clib3r/mbislead,___MBCSIsTable,MAP,0059a114,00526754,-473536,257,257,0,zero fill
+clib3r/mbislead,___anon61,local,00499c12,0049a3fe,2028,6,6,2,to next public/end
+clib3r/mbtowc,mbtowc_,MAP,004815ef,0048796f,25472,148,148,8,inventory
+clib3r/fdfs,__FDFS,MAP,00481684,00487a04,25472,76,76,0,inventory
+clib3r/i8m,__I8M,MAP,004816d0,00487a50,25472,28,28,0,inventory
+clib3r/i8m,__U8M,MAP,004816d0,00487a50,25472,28,28,0,inventory
+clib3r/ntfio,__GetNTCreateAttr_,MAP,004816ec,00487a6c,25472,45,45,0,inventory
+clib3r/ntfio,__GetNTAccessAttr_,MAP,00481719,00487a99,25472,44,44,0,inventory
+clib3r/ntfio,__GetNTShareAttr_,MAP,00481745,00487ac5,25472,88,88,0,inventory
+clib3r/umaskval,___umaskval,MAP,00492c84,00493528,2212,4,4,0,to next public/end
+clib3r/isattwnt,isatty_,MAP,0048179d,00487b1d,25472,86,86,12,inventory
+clib3r/mbsnextc,_mbsnextc_,MAP,004817f3,00487b73,25472,59,59,6,inventory
+clib3r/mbschr,_mbschr_,MAP,0048182e,00487bae,25472,92,92,0,inventory
+clib3r/xmsgwnt,__exit_with_msg_,MAP,0048188a,00487c0a,25472,57,57,2,inventory
+clib3r/xmsgwnt,__fatal_runtime_error_,MAP,004818c3,00487c43,25472,29,29,0,inventory
+clib3r/heapen,_heapenable_,MAP,004818e0,00487c60,25472,33,33,8,inventory
+clib3r/heapen,___heap_enabled,MAP,00492c88,0049352c,2212,4,4,0,to next public/end
+clib3r/nheapmin,_nheapshrink_,MAP,00481901,00487c81,25472,20,20,4,inventory
+clib3r/nheapmin,_nheapmin_,MAP,00481901,00487c81,25472,20,20,4,inventory
+clib3r/nheapmin,_heapmin_,MAP,00481901,00487c81,25472,20,20,4,inventory
+clib3r/nheapmin,_heapshrink_,MAP,00481901,00487c81,25472,20,20,4,inventory
+clib3r/nheapmin,__ReturnMemToSystem_,local,00481915,00487c95,25472,96,96,16,inventory
+clib3r/nheapmin,__ReleaseMiniHeap_,local,00481975,00487cf5,25472,83,83,4,inventory
+clib3r/amblksiz,__amblksiz,MAP,00492c8c,00493530,2212,4,4,0,to next public/end
+math387r/ldclass,__LDClass_,MAP,004819c8,00487d48,25472,80,80,0,inventory
+clib3r/getchwnt,do_getch_,local,00481a18,00487d98,25472,269,269,48,inventory
+clib3r/getchwnt,getch_,MAP,00481b25,00487ea5,25472,124,124,14,inventory
+clib3r/putchwnt,putch_,MAP,00481ba1,00487f21,25472,100,100,10,inventory
+clib3r/chipbug,__verify_pentium_fdiv_bug_,MAP,00481c05,00487f85,25472,126,126,4,inventory
+clib3r/chipbug,___anon46,local,00499c18,0049a404,2028,6,6,2,to next public/end
+clib3r/chipa32,__fpatan_chk,MAP,00481c90,00488010,25472,352,352,22,inventory
+math387r/math2err,__math1err_,MAP,00481e90,00488210,25472,10,10,0,inventory
+math387r/math2err,__math2err_,MAP,00481e9a,0048821a,25472,219,219,8,inventory
+math387r/math2err,_MathFuncNames,local,00492c94,00493538,2212,92,92,46,to next public/end
+clib3r/dofilstr,__ParsePosixHandleStr_,MAP,00481f75,004882f5,25472,288,288,11,inventory
+clib3r/mbccpy,_mbccpy_,MAP,00482095,00488415,25472,49,49,6,inventory
+clib3r/mbclen,_mbclen_,MAP,004820c6,00488446,25472,43,43,6,inventory
+clib3r/mbsupr,_mbsupr_,MAP,004820f1,00488471,25472,79,79,0,inventory
+clib3r/mbccmp,_mbccmp_,MAP,00482140,004884c0,25472,88,88,6,inventory
+clib3r/wcstombs,wcstombs_,MAP,00482198,00488518,25472,182,182,0,inventory
+clib3r/nrealloc,_nrealloc_,MAP,0048224e,004885ce,25472,122,122,5,inventory
+clib3r/nrealloc,realloc_,MAP,0048224e,004885ce,25472,122,122,5,inventory
+clib3r/calloc,calloc_,MAP,004822c8,00488648,25472,24,24,2,inventory
+clib3r/trdlist,__GetThreadData_,MAP,004822e0,00488660,25472,57,57,4,inventory
+clib3r/trdlist,__ReallocThreadData_,MAP,00482319,00488699,25472,212,212,19,inventory
+clib3r/trdlist,__AddThreadData_,MAP,004823ed,0048876d,25472,97,97,11,inventory
+clib3r/trdlist,__RemoveThreadData_,MAP,0048244e,004887ce,25472,74,74,12,inventory
+clib3r/trdlist,__ResizeThreadDataList_,MAP,00482498,00488818,25472,35,35,7,inventory
+clib3r/trdlist,__FreeThreadDataList_,MAP,004824bb,0048883b,25472,41,41,5,inventory
+clib3r/trdlist,___thread_data_list,local,0059a224,00526864,-473536,4,4,0,zero fill
+clib3r/mthrdini,__InitThreadData_,MAP,004824e4,00488864,25472,40,40,0,inventory
+clib3r/trdalloc,__FiniThreadProcessing_,MAP,0048250c,0048888c,25472,5,5,0,inventory
+clib3r/ustrlen,wcslen_,MAP,00482511,00488891,25472,19,19,0,inventory
+clib3r/memcpy,memcpy_,MAP,00482524,004888a4,25472,37,37,0,inventory
+clib3r/conutwnt,__NTRealKey_,MAP,00482549,004888c9,25472,37,37,0,inventory
+clib3r/conutwnt,initConsoleHandles_,local,0048256e,004888ee,25472,109,109,16,inventory
+clib3r/conutwnt,__NTConsoleInput_,MAP,004825db,0048895b,25472,11,11,2,inventory
+clib3r/conutwnt,__NTConsoleOutput_,MAP,004825e6,00488966,25472,11,11,2,inventory
+clib3r/conutwnt,_console_in,local,00492cf0,00493594,2212,4,4,0,to next public/end
+clib3r/conutwnt,_console_out,local,00492cf4,00493598,2212,4,4,0,to next public/end
+clib3r/fclex387,_ClearFPE_,MAP,004825f1,00488971,25472,3,3,0,inventory
+clib3r/signlwnt,_SignalTable,MAP,00492cf8,0049359c,2212,104,104,0,to next public/end
+clib3r/signlwnt,__SetSignalFunc_,MAP,004825f4,00488974,25472,60,60,8,inventory
+clib3r/signlwnt,__GetSignalFunc_,MAP,00482630,004889b0,25472,34,34,4,inventory
+clib3r/signlwnt,__GetSignalOSCode_,MAP,00482652,004889d2,25472,34,34,4,inventory
+clib3r/signlwnt,__CheckSignalExCode_,MAP,00482674,004889f4,25472,25,25,0,inventory
+clib3r/signlwnt,_CtrlSignalHandler@4,local,0048268d,00488a0d,25472,18,18,0,inventory
+clib3r/signlwnt,CtrlHandlerIsNeeded_,local,004826ef,00488a6f,25472,54,54,0,inventory
+clib3r/signlwnt,StartCtrlHandler_,local,00482725,00488aa5,25472,46,46,8,inventory
+clib3r/signlwnt,KillCtrlHandler_,local,00482753,00488ad3,25472,57,57,8,inventory
+clib3r/signlwnt,__sigabort_,MAP,0048278c,00488b0c,25472,5,5,0,inventory
+clib3r/signlwnt,raise_,MAP,00482791,00488b11,25472,45,45,0,inventory
+clib3r/signlwnt,__sigfpe_handler_,MAP,004827be,00488b3e,25472,68,68,0,inventory
+clib3r/signlwnt,signal_,MAP,00482802,00488b82,25472,210,210,4,inventory
+clib3r/signlwnt,__SigInit_,MAP,004828d4,00488c54,25472,70,70,12,inventory
+clib3r/signlwnt,__SigFini_,MAP,0048291a,00488c9a,25472,47,47,0,inventory
+clib3r/signlwnt,__sig_init_,MAP,00482949,00488cc9,25472,27,27,8,inventory
+clib3r/signlwnt,_CtrlHandlerRunning,local,00492d60,00493604,2212,1,1,0,to next public/end
+clib3r/signlwnt,___anon334,local,00499c1e,0049a40a,2028,6,6,2,to next public/end
+clib3r/wctomb,wctomb_,MAP,00482964,00488ce4,25472,53,53,2,inventory
+clib3r/itoa,utoa_,MAP,00482999,00488d19,25472,73,73,2,inventory
+clib3r/itoa,itoa_,MAP,004829e2,00488d62,25472,27,27,0,inventory
+clib3r/itoa,_Alphabet,local,00492d64,00493608,2212,37,37,0,to next public/end
+clib3r/lltoa,__clib_ulltoa_,MAP,004829fd,00488d7d,25472,151,151,2,inventory
+clib3r/lltoa,__clib_lltoa_,MAP,00482a94,00488e14,25472,86,86,0,inventory
+clib3r/lltoa,_Alphabet,local,00492d8c,00493630,2212,37,37,0,to next public/end
+clib3r/ltoa,ultoa_,MAP,00482aea,00488e6a,25472,73,73,2,inventory
+clib3r/ltoa,ltoa_,MAP,00482b33,00488eb3,25472,27,27,0,inventory
+clib3r/ltoa,_Alphabet,local,00492db4,00493658,2212,37,37,0,to next public/end
+clib3r/mbinit,__mbinit_,MAP,00482b4e,00488ece,25472,332,332,40,inventory
+clib3r/mbinit,___MBCodePage,MAP,00492ddc,00493680,2212,4,4,0,to next public/end
+clib3r/mbconv,_mbvtop_,MAP,00482c9a,0048901a,25472,26,26,0,inventory
+clib3r/enterdb,__EnterWVIDEO_,MAP,00482cb4,00489034,25472,38,38,2,inventory
+clib3r/enterdb,___WD_Present,MAP,00492de0,00493684,2212,1,1,0,to next public/end
+clib3r/div386,__FDD,MAP,00482cda,0048905a,25472,83,83,4,inventory
+clib3r/fd386mth,__FDA,MAP,00482ee6,00489266,25472,439,439,2,inventory
+clib3r/fd386mth,__FDS,MAP,00482ee0,00489260,25472,6,6,0,inventory
+clib3r/fd386mth,__FDM,MAP,0048309d,0048941d,25472,413,413,2,inventory
+clib3r/fdc,__FDC,MAP,0048323a,004895ba,25472,56,56,0,inventory
+clib3r/chipd32,__fdiv_fpr,MAP,0048338b,0048970b,25472,10,10,2,inventory
+clib3r/chipd32,__fdiv_chk,MAP,0048384d,00489bcd,25472,19,19,0,inventory
+clib3r/chipd32,__fdiv_m32,MAP,00483860,00489be0,25472,76,76,0,inventory
+clib3r/chipd32,__fdiv_m64,MAP,004838ac,00489c2c,25472,76,76,0,inventory
+clib3r/chipd32,__fdiv_m32r,MAP,004838f8,00489c78,25472,76,76,0,inventory
+clib3r/chipd32,__fdiv_m64r,MAP,00483944,00489cc4,25472,76,76,0,inventory
+clib3r/chipd32,fdiv_main_routine,local,00483274,004895f4,25472,279,279,12,inventory
+clib3r/chipd32,__fdivp_sti_st,local,00483827,00489ba7,25472,19,19,0,inventory
+clib3r/chipd32,__fdivrp_sti_st,local,0048383a,00489bba,25472,19,19,0,inventory
+math387r/_matherr,_Msgs,local,00492de4,00493688,2212,28,28,12,to next public/end
+math387r/_matherr,_set_matherr_,MAP,00483990,00489d10,25472,6,6,2,inventory
+math387r/_matherr,__rterrmsg_,MAP,00483996,00489d16,25472,72,72,4,inventory
+math387r/_matherr,_matherr_,MAP,004839de,00489d5e,25472,47,47,2,inventory
+math387r/_matherr,__RWD_matherr,MAP,00492e00,004936a4,2212,4,4,2,to next public/end
+clib3r/putenv,putenv_,MAP,00483a0d,00489d8d,25472,344,344,9,inventory
+clib3r/putenv,__putenv_,MAP,00483b65,00489ee5,25472,363,363,33,inventory
+clib3r/putenv,findenv_,local,00483cd0,0048a050,25472,224,224,24,inventory
+clib3r/mbcupper,_mbctoupper_,MAP,00483db0,0048a130,25472,105,105,8,inventory
+clib3r/nmsize,_nmsize_,MAP,00483e19,0048a199,25472,11,11,0,inventory
+clib3r/nmsize,_msize_,MAP,00483e19,0048a199,25472,11,11,0,inventory
+clib3r/nexpand,_nexpand_,MAP,00483e24,0048a1a4,25472,58,58,6,inventory
+clib3r/nexpand,_expand_,MAP,00483e24,0048a1a4,25472,58,58,6,inventory
+clib3r/nexpand,__HeapManager_expand_,MAP,00483e5e,0048a1de,25472,426,426,17,inventory
+clib3r/register,__CInitThread_,local,00484008,0048a388,25472,3,3,0,inventory
+clib3r/register,_beginthread_,MAP,0048400b,0048a38b,25472,7,7,2,inventory
+clib3r/register,_endthread_,MAP,00484012,0048a392,25472,7,7,2,inventory
+clib3r/register,__initthread_,MAP,00484019,0048a399,25472,7,7,2,inventory
+clib3r/register,__RegisterThreadData_,MAP,00484020,0048a3a0,25472,63,63,12,inventory
+clib3r/register,___BeginThread,local,00492e04,004936a8,2212,4,4,2,to next public/end
+clib3r/register,___EndThread,local,00492e08,004936ac,2212,4,4,2,to next public/end
+clib3r/register,___InitThread,local,00492e0c,004936b0,2212,4,4,2,to next public/end
+clib3r/abort,abort_,MAP,0048405f,0048a3df,25472,6,6,2,inventory
+clib3r/abort,__terminate_,MAP,00484065,0048a3e5,25472,18,18,2,inventory
+clib3r/abort,___abort,MAP,00492e10,004936b4,2212,4,4,2,to next public/end
+clib3r/cntrl87,_control87_,MAP,00484077,0048a3f7,25472,76,76,2,inventory
+clib3r/i8d,__I8D,MAP,004840c4,0048a444,25472,85,85,0,inventory
+clib3r/i8d,__U8D,MAP,00484119,0048a499,25472,142,142,0,inventory
+clib3r/fstatus,F8UnderFlow,MAP,004841a8,0048a528,25472,2,2,0,inventory
+clib3r/fstatus,F4UnderFlow,MAP,004841aa,0048a52a,25472,3,3,0,inventory
+clib3r/fstatus,F8InvalidOp,MAP,004841ad,0048a52d,25472,12,12,0,inventory
+clib3r/fstatus,F8DivZero,MAP,004841b9,0048a539,25472,12,12,0,inventory
+clib3r/fstatus,F4DivZero,MAP,004841e5,0048a565,25472,12,12,0,inventory
+clib3r/fstatus,F8OverFlow,MAP,004841c5,0048a545,25472,32,32,0,inventory
+clib3r/fstatus,F4OverFlow,MAP,004841f1,0048a571,25472,28,28,0,inventory
+clib3r/fstatus,F8RetInf_,MAP,004841c5,0048a545,25472,32,32,0,inventory
+clib3r/fstatus,_F8RetInf_,MAP,004841c5,0048a545,25472,32,32,0,inventory
+clib3r/fstatus,F4RetInf,local,004841f1,0048a571,25472,28,28,0,inventory
+math387r/__mtherr,__matherr,MAP,0048420e,0048a58e,25472,5,5,2,inventory
+clib3r/iobaddr,__get_std_stream_,MAP,00484213,0048a593,25472,31,31,2,inventory
+clib3r/fputs,fputs_,MAP,00484232,0048a5b2,25472,150,150,4,inventory
+clib3r/mbslen,_mbslen_,MAP,004842c8,0048a648,25472,34,34,0,inventory
+clib3r/mbstowcs,mbstowcs_,MAP,004842ea,0048a66a,25472,115,115,0,inventory
+clib3r/uputenv,_wputenv_,MAP,0048435d,0048a6dd,25472,299,299,9,inventory
+clib3r/uputenv,__wputenv_,MAP,00484488,0048a808,25472,332,332,33,inventory
+clib3r/uputenv,findenv_,local,004845d4,0048a954,25472,233,233,22,inventory
+clib3r/memmove,memmove_,MAP,004846bd,0048aa3d,25472,77,77,0,inventory
+clib3r/mbdtoupp,_mbdtoupper_,MAP,0048470a,0048aa8a,25472,19,19,0,inventory
+clib3r/thredwnt,_begin_thread_helper,local,0048471d,0048aa9d,25472,167,167,14,inventory
+clib3r/thredwnt,__CBeginThread_,MAP,004847c4,0048ab44,25472,217,217,6,inventory
+clib3r/thredwnt,__CEndThread_,MAP,0048489d,0048ac1d,25472,44,44,5,inventory
+clib3r/fpexcept,__FPE_exception_,MAP,004848c9,0048ac49,25472,7,7,2,inventory
+clib3r/ustrchr,wcschr_,MAP,004848d0,0048ac50,25472,22,22,0,inventory
+clib3r/setenvar,__lib_SetEnvironmentVariableW_,MAP,004848e6,0048ac66,25472,198,198,8,inventory
+clib3r/crtwenv,__create_wide_environment_,MAP,004849ac,0048ad2c,25472,80,80,5,inventory
+clib3r/utoupper,towupper_,MAP,004849fc,0048ad7c,25472,16,16,0,inventory
+clib3r/ismbdlow,_ismbdlower_,MAP,00484a0c,0048ad8c,25472,67,67,2,inventory
+clib3r/mbislegl,_ismbclegal_,MAP,00484a4f,0048adcf,25472,63,63,6,inventory
+clib3r/mbistrai,_ismbbtrail_,MAP,00484a8e,0048ae0e,25472,36,36,5,inventory
+clib3r/isktable,__IsKTable,MAP,00492e14,004936b8,2212,257,257,0,to next public/end
+dinput/..\dilib1.c,_c_dfDIMouse,MAP,00484b40,0048b3d0,26768,24,24,2,to end of SDK table
+dinput/..\dilib2.c,_c_dfDIKeyboard,MAP,00485b60,0048c3f0,26768,24,24,2,to end of SDK table

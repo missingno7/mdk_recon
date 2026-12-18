@@ -1,0 +1,33 @@
+--- a/src/main/intro.c
++++ b/src/main/intro.c
+@@ -225,29 +225,29 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-/* UNRESOLVED: boundary needs review */
++/* Reconstructed label, held entry 004217a0. */
+ void intro_init(void)
+ {
+     unsigned char *p;
+     int i;
+ 
+     game_state = 1;
+     fire = MemAllocMsg(WIDTH * HEIGHT, "wibble", SOURCE, __LINE__);
+     memset(fire, 0, WIDTH * HEIGHT);
+     p = fire + FIRE_BASE;
+     for (i = 0; i < WIDTH; i++)
+         *p++ = (rand() & 127) + 128;
+ }
+ 
+ 
