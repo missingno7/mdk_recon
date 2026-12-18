@@ -1,0 +1,89 @@
+kind,sha,label,score,distance,round
+N,21e4267c14,static timeofffloor,158,17,1
+N,e24272e604,static and state owner,158,17,1
+N,2678603676,direct damp,158,17,1
+N,070f318433,direct actor,158,17,1
+N,2239de9979,both direct,158,17,1
+N,98c768cb17,both direct and path test,1038,122,1
+N,49b0460dd4,slope no speed temp,1667,369,1
+N,52e2084a22,slope no pitch temp,2590,316,1
+N,ee51cb6eb6,slope both direct,3592,438,1
+N,2ac2e2bdd5,inline pitch step,2319,524,1
+N,e8de7e3415,direct goal deltas,712,111,1
+N,b5c3d05301,independent rates,1052,200,1
+N,a4c7115948,PS1 movement contains contact probes,1110,131,1
+N,8b9a67b4b2,PS1 path block,5552,686,1
+N,75e5d286aa,PS1 both blocks plus local diff,878,102,1
+N,615a64e48c,PS1 scope and recovery deltas,3950,483,1
+N,64dd466dee,PS1 and Mac variable owners,2342,282,1
+N,191944d827,PS1 and Mac direct path test,4246,523,1
+N,8a849a91d3,PS1 and Mac recovery deltas,6208,766,1
+N,14f8efd0fc,pause from stored float,568,65,2
+N,ff3a18d556,chained path store,1568,191,2
+N,03e8eb86e7,pause converted through key time,1574,189,2
+N,9870ea37ec,pause from truncated new path index,1872,227,2
+N,ccc9fdb6ce,pause from signed key local,3496,429,2
+M,722d72f502,reuse key index for pause,3720,457,2
+M,c20331915f,pause index before assignment,3720,457,2
+M,e48d37feff,pause as nested assignment,3968,488,2
+N,e0926a3632,fine search owns d,1446,306,2
+N,a7cfc134e3,reuse lastd for fine distance,3048,374,2
+N,16f42bc3d6,restore distance before time,158,17,2
+S,cd02343ee7,PS1 old deltas divided by frame ticks,4168,514,2
+M,48156cd995,two speed stages,2400,539,2
+N,baa73b2944,local delta in grounded branch,712,111,2
+N,14ab4dff13,PS1 path delta in recovery,4664,573,2
+N,7fdf6c66e1,PS1 fine scope,4672,578,2
+N,ebf5ef9e9d,PS1 lastd carries to fine phase,2744,338,2
+S,8e424931b4,PS1 recovery and ticks,2382,285,2
+S,cf90a140d1,PS1 blocks with direct path division,5374,663,2
+N,615e7c8645,key int rate and speed,3384,417,2
+N,222ee5d429,key int rate in each arm,4600,566,2
+N,fcd0fbc2e9,key int initial turn speed,2342,287,2
+N,23bd07f7fc,key int rate for pitch step,1550,186,2
+N,5633db2354,key int unnamed pitch step,3504,432,2
+N,cdda403932,key int inline uphill speed,3936,486,2
+N,38994aed12,key int explicit uphill subtraction,3944,487,2
+N,0ffa221e41,key int inline pitch,5182,640,2
+N,b245ff8d9a,key int direct slope,2848,350,2
+N,8dff5b7278,key int direct delta,2446,295,2
+N,2c81b1d3bc,key int speed for delta,1374,161,2
+N,d402bf7be9,key int ground delta scope,2446,295,2
+N,c590a972fb,key int delta for recovery,6672,824,2
+N,a8351b9e39,key int PS1 path,1560,186,2
+N,b1601ca5e3,key int PS1 motion blocks,1353,278,2
+N,47b35ee03b,key int PS1 motion path and delta,1982,240,2
+N,eaa6e52f2c,key int authored scope,798,92,2
+N,2568de3816,key int PS1 owners,3952,487,2
+N,43115d2cd1,key int authored speed,4472,554,2
+N,1013c85a34,key int author with short index,902,102,2
+N,fa7e1944ed,key int PS1 speed in turning and pitch,5408,667,2
+N,382d4bab44,key int speed in all angle changes,1918,229,2
+N,15f5a18c4b,key int turn and inline pitch,4808,592,2
+N,ab00096b53,key int rate per arm and direct slope,3622,445,2
+N,87bd09cff4,key int rate per arm and recovery,4152,511,2
+N,0e4cc2a83c,key int slope and direct angle,1432,174,2
+N,bb19005f86,key int downhill with explicit uphill,1224,147,2
+N,919cc2747e,path time int with PS1 distance owners and increment first,1432,171,2
+N,6e08f8a569,wide steer at ground,1432,171,3
+N,df482bfb7b,wide side coefficient,3240,399,3
+N,42e2570b91,wide lateral momentum,1432,171,3
+N,ed18cd34ad,wide current speed and steer,2246,271,3
+N,c9f228bfe5,wide scaled turn,7038,872,3
+N,f9b9ca6107,wide scaled turn and speed,7094,880,3
+N,a26393807a,wide angle direct,3118,382,3
+N,0f8b867110,wide pitch forward snapshot,3454,425,3
+N,8484d98f5a,wide two stage side,5835,953,3
+N,91e7569d04,wide forward after side,3566,438,3
+N,fc81522c46,wide rate snapshot,2942,358,3
+N,7a89ffc63e,single steer at ground,1952,235,3
+N,541b89242f,single side coefficient,1008,117,3
+N,fdbe0d3617,single lateral momentum,1952,235,3
+N,2d76ae34cd,single current speed and steer,4336,529,3
+N,4cabcf9eb6,single scaled turn,4576,561,3
+N,ce5cc3439f,single scaled turn and speed,3374,411,3
+N,742aaf351e,single angle direct,1952,235,3
+N,753abb8c35,single pitch forward snapshot,1214,142,3
+N,5560a3c2eb,single two stage side,1038,119,3
+N,fa2171f9f2,single forward after side,4152,510,3
+N,47a84a7d2b,single rate snapshot,5688,699,3

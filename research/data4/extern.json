@@ -1,0 +1,1277 @@
+{
+  "key": "extern",
+  "inputs": {
+    "recovery.json": "6604bfd0ab3d9c2d19c48413b5bb34b4bd64b9a23f4a15407086e876d77ee274",
+    "config/symbols.json": "b7193beb15be7505f40018e0864bc645a619e36999eb2bc7c6d0f02c2ee9a305",
+    "config/functions.json": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
+    "config/uncalled_reviews.json": "fb2db6b0fb383401757e65be446c9bab9989e318760b2218c64053df5465056b",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "213f0174c449a432c82f8fc1c96cf7c8a1759dd5c61e35a93dc1e53655afaf80",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8"
+  },
+  "scratch_review": {
+    "end": "00424550",
+    "tu": "src/main/mem.c",
+    "public": "MemError_",
+    "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
+    "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+  },
+  "changes": {
+    "src/main/mem.c": {
+      "source": "mem.c",
+      "sha256": "70c1ef5539ddf8fb546458adc20fd9a92c0f0e7a4121be07b89dc3b908ae4952",
+      "prior": 17,
+      "prior_bytes": 2908,
+      "bss": {
+        "va": "0057ec48",
+        "size": 68,
+        "section": ".bss",
+        "sites": [
+          "00424757",
+          "004247d4",
+          "004247df",
+          "004247e5",
+          "004247eb",
+          "004247f1",
+          "004247f7",
+          "004247fd",
+          "00424803",
+          "00424809",
+          "00424815",
+          "0042481b",
+          "00424821",
+          "0042485c",
+          "004248fa",
+          "00424955",
+          "00424975",
+          "00424995",
+          "004249b5",
+          "004249d5",
+          "004249f4",
+          "00424a14",
+          "00424b24",
+          "00424b2a",
+          "00424b30",
+          "00424b37",
+          "00424b3d",
+          "00424b47",
+          "00424b50",
+          "00424b56",
+          "00424b5c",
+          "00424b66",
+          "00424b6c",
+          "00424b76",
+          "00424b7f",
+          "00424b86",
+          "00424bcf",
+          "00424bda",
+          "00424bec",
+          "00424c9c",
+          "00424ca2",
+          "00424ca8",
+          "00424caf",
+          "00424cb5",
+          "00424cbf",
+          "00424cc8",
+          "00424cce",
+          "00424cd4",
+          "00424cde",
+          "00424ce4",
+          "00424cee",
+          "00424cf7",
+          "00424cfe",
+          "00424d47",
+          "00424d52",
+          "00424d64",
+          "00424e38",
+          "00424e3e",
+          "00424e50",
+          "00424e5e",
+          "00424f90",
+          "00424fd8"
+        ]
+      },
+      "accepted": [
+        [
+          "MemError_",
+          "00424540",
+          16,
+          "STRICT"
+        ],
+        [
+          "MemBreak_",
+          "00424550",
+          8,
+          "STRICT"
+        ],
+        [
+          "MemCheckBounds_",
+          "00424558",
+          332,
+          "STRICT"
+        ],
+        [
+          "MemVfy_",
+          "004246a4",
+          164,
+          "STRICT"
+        ],
+        [
+          "MemCheckAll_",
+          "00424748",
+          56,
+          "STRICT"
+        ],
+        [
+          "MemCheckAlloc_",
+          "00424780",
+          56,
+          "STRICT"
+        ],
+        [
+          "MemInit_",
+          "004247b8",
+          140,
+          "STRICT"
+        ],
+        [
+          "MemTerm_",
+          "00424844",
+          160,
+          "STRICT"
+        ],
+        [
+          "MemStats_",
+          "004248e4",
+          368,
+          "STRICT"
+        ],
+        [
+          "MemBaseName_",
+          "00424a54",
+          156,
+          "STRICT"
+        ],
+        [
+          "MemAlloc_",
+          "00424af0",
+          376,
+          "STRICT"
+        ],
+        [
+          "MemAllocLevel_",
+          "00424c68",
+          376,
+          "STRICT"
+        ],
+        [
+          "mem_free_",
+          "00424de0",
+          156,
+          "STRICT"
+        ],
+        [
+          "LevelFree_",
+          "00424e7c",
+          20,
+          "STRICT"
+        ],
+        [
+          "MemAllocMsg_",
+          "00424e90",
+          108,
+          "STRICT"
+        ],
+        [
+          "MemAllocLevelMsg_",
+          "00424efc",
+          108,
+          "STRICT"
+        ],
+        [
+          "MemCompare_",
+          "00424f68",
+          16,
+          "STRICT"
+        ],
+        [
+          "MemDump_",
+          "00424f78",
+          308,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optdispl.c": {
+      "source": "optdispl.c",
+      "sha256": "274b5971817abe36224b6e54447e8a8ad196fa03ab40b7264e659f04885e453b",
+      "prior": 5,
+      "prior_bytes": 1478,
+      "bss": {
+        "va": "0057ed20",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "00425964",
+          "00425b1e",
+          "00425b25",
+          "00425b3c",
+          "00425b43",
+          "00425b4f",
+          "00425bab",
+          "00425bc7",
+          "00425c10",
+          "00425c5b",
+          "00425cc6",
+          "00425cf9",
+          "00425d21",
+          "00425d65"
+        ]
+      },
+      "accepted": [
+        [
+          "optdispl_drawbar_",
+          "004258a0",
+          160,
+          "STRICT"
+        ],
+        [
+          "optdispl_init_",
+          "00425940",
+          292,
+          "STRICT"
+        ],
+        [
+          "optdispl_finit_",
+          "00425a64",
+          80,
+          "STRICT"
+        ],
+        [
+          "cycle_brightness_",
+          "00425ab4",
+          84,
+          "STRICT"
+        ],
+        [
+          "optdispl_action_",
+          "00425b08",
+          862,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/opthelp.c": {
+      "source": "opthelp.c",
+      "sha256": "ba995061c66d1dda5115926b7c7a8002b2fcfe64fc8e25d7571d8251126fdea8",
+      "prior": 4,
+      "prior_bytes": 469,
+      "bss": {
+        "va": "0057ed30",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "00425e9c",
+          "00425eb0"
+        ]
+      },
+      "accepted": [
+        [
+          "opthelp_init_",
+          "00425e70",
+          60,
+          "STRICT"
+        ],
+        [
+          "opthelp_finit_",
+          "00425eac",
+          56,
+          "STRICT"
+        ],
+        [
+          "help_item_",
+          "00425ee4",
+          124,
+          "STRICT"
+        ],
+        [
+          "opthelp_action_",
+          "00425f60",
+          229,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/options.c": {
+      "source": "options.c",
+      "sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "prior": 18,
+      "prior_bytes": 6586,
+      "bss": {
+        "va": "0057ed40",
+        "size": 1128,
+        "section": ".bss",
+        "sites": [
+          "004261ad",
+          "004261b3",
+          "004261b9",
+          "0042628a",
+          "004262b4",
+          "004262ff",
+          "00426304",
+          "00426346",
+          "0042636b",
+          "00426377",
+          "00426382",
+          "004263be",
+          "004263d2",
+          "0042645f",
+          "00426471",
+          "00426485",
+          "004264f0",
+          "004264f6",
+          "00426551",
+          "00426657",
+          "004266a2",
+          "00426707",
+          "0042677b",
+          "00426937",
+          "00426945",
+          "00426a0b",
+          "00426b04",
+          "00426bc6",
+          "00426c05",
+          "00426cac",
+          "00426f3c",
+          "00426f55",
+          "00426feb",
+          "00426ff1",
+          "00427005",
+          "00427025",
+          "0042706b",
+          "00427071",
+          "0042708b",
+          "004270ad",
+          "004270b3",
+          "004270c8",
+          "004270ee",
+          "0042712e",
+          "00427134",
+          "0042714a",
+          "00427166",
+          "004271b8",
+          "004271d7",
+          "00427270",
+          "00427289",
+          "00427399",
+          "004273b0",
+          "004273b6",
+          "004273cb",
+          "004273f0",
+          "00427430",
+          "00427436",
+          "00427450",
+          "00427472",
+          "00427478",
+          "0042748d",
+          "004274b3",
+          "004274f9",
+          "004274ff",
+          "00427514",
+          "0042753b",
+          "0042757b",
+          "00427581",
+          "00427597",
+          "004275ae",
+          "00427601",
+          "00427620",
+          "004276c3",
+          "004276e1",
+          "004276f3",
+          "0042771b",
+          "00427758",
+          "00427797",
+          "004277cd",
+          "00427802",
+          "0042781f",
+          "00427865",
+          "00427886",
+          "004278d6",
+          "00427930"
+        ]
+      },
+      "accepted": [
+        [
+          "options_start_sound_",
+          "00426050",
+          84,
+          "STRICT"
+        ],
+        [
+          "options_stop_sound_",
+          "004260a4",
+          64,
+          "STRICT"
+        ],
+        [
+          "options_setup_display_",
+          "004260e4",
+          104,
+          "STRICT"
+        ],
+        [
+          "options_init_binfile_",
+          "0042614c",
+          64,
+          "STRICT"
+        ],
+        [
+          "options_init_",
+          "0042618c",
+          284,
+          "STRICT"
+        ],
+        [
+          "options_openflic_",
+          "004262a8",
+          104,
+          "STRICT"
+        ],
+        [
+          "options_openflic_nodisplay_",
+          "00426310",
+          500,
+          "STRICT"
+        ],
+        [
+          "options_finit_",
+          "00426504",
+          112,
+          "STRICT"
+        ],
+        [
+          "start_level_",
+          "00426574",
+          76,
+          "STRICT"
+        ],
+        [
+          "options_action_",
+          "004265c0",
+          2116,
+          "STRICT"
+        ],
+        [
+          "unrle_pic_",
+          "00426e04",
+          192,
+          "STRICT"
+        ],
+        [
+          "options_runintro1_",
+          "00426edc",
+          784,
+          "STRICT"
+        ],
+        [
+          "options_runintro2_",
+          "00427210",
+          1060,
+          "STRICT"
+        ],
+        [
+          "intro_playmate_",
+          "00427644",
+          596,
+          "STRICT"
+        ],
+        [
+          "options_runintro_",
+          "00427898",
+          56,
+          "STRICT"
+        ],
+        [
+          "options_setquickkey_",
+          "004278d0",
+          108,
+          "STRICT"
+        ],
+        [
+          "free_gif_pict_",
+          "0042793c",
+          100,
+          "STRICT"
+        ],
+        [
+          "next_slide_",
+          "004279a0",
+          182,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optkey.c": {
+      "source": "optkey.c",
+      "sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+      "prior": 4,
+      "prior_bytes": 1742,
+      "bss": {
+        "va": "0057f1a8",
+        "size": 8,
+        "section": ".bss",
+        "sites": [
+          "00427a76",
+          "00427a7c",
+          "00427acf",
+          "00427adc",
+          "00427b4f",
+          "00427b68",
+          "00427bc6",
+          "00427be2",
+          "00427d88",
+          "00427db2",
+          "00427dcd",
+          "00427e21",
+          "00427e45",
+          "00427f57",
+          "00427f5e",
+          "00427f79",
+          "00427f80",
+          "00427f8d",
+          "00428020",
+          "00428070",
+          "00428097",
+          "004280c9",
+          "004280e0",
+          "004280fe"
+        ]
+      },
+      "accepted": [
+        [
+          "open_keyboard_",
+          "00427a60",
+          40,
+          "STRICT"
+        ],
+        [
+          "close_keyboard_",
+          "00427a88",
+          16,
+          "STRICT"
+        ],
+        [
+          "map_item_",
+          "00427a98",
+          292,
+          "STRICT"
+        ],
+        [
+          "optkey_action_",
+          "00427bbc",
+          1394,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optjoy.c": {
+      "source": "optjoy.c",
+      "sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "prior": 9,
+      "prior_bytes": 2979,
+      "bss": {
+        "va": "0057f1b0",
+        "size": 53,
+        "section": ".bss",
+        "sites": [
+          "0042815f",
+          "00428175",
+          "004281fb",
+          "0042825c",
+          "00428323",
+          "0042837a",
+          "004283c6",
+          "0042842d",
+          "00428464",
+          "00428479",
+          "0042847f",
+          "0042848e",
+          "00428493",
+          "00428498",
+          "0042849d",
+          "004284ae",
+          "004284bc",
+          "004284c4",
+          "004284d4",
+          "004284e4",
+          "00428644",
+          "00428649",
+          "0042864e",
+          "00428666",
+          "00428678",
+          "00428691",
+          "00428697",
+          "004286af",
+          "004286db",
+          "004286fa",
+          "00428706",
+          "00428719",
+          "00428726",
+          "0042874d",
+          "004287a7",
+          "004287b2",
+          "004287bf",
+          "00428819",
+          "00428820",
+          "00428837",
+          "0042883c",
+          "00428846",
+          "00428851",
+          "004288c0",
+          "004288e8",
+          "004288f2",
+          "00428900",
+          "0042890f",
+          "00428919",
+          "00428931",
+          "00428937",
+          "00428943",
+          "00428950",
+          "00428957",
+          "00428971",
+          "00428980",
+          "00428988",
+          "0042898e",
+          "004289a6",
+          "004289ac",
+          "004289b8",
+          "004289c5",
+          "004289cc",
+          "004289d2",
+          "004289dd",
+          "004289ef",
+          "00428a01",
+          "00428a0b",
+          "00428a23",
+          "00428a29",
+          "00428a3a",
+          "00428a4f",
+          "00428a60",
+          "00428a68",
+          "00428ab9",
+          "00428ac4",
+          "00428acc",
+          "00428af3",
+          "00428b03",
+          "00428b0f",
+          "00428b1c",
+          "00428b2e",
+          "00428b84",
+          "00428b8a",
+          "00428b97",
+          "00428ba9",
+          "00428bee",
+          "00428bfb",
+          "00428c11",
+          "00428c7b"
+        ]
+      },
+      "accepted": [
+        [
+          "test_joy_",
+          "00428130",
+          168,
+          "STRICT"
+        ],
+        [
+          "joy_label_",
+          "004281d8",
+          96,
+          "STRICT"
+        ],
+        [
+          "joy_axis_",
+          "00428238",
+          188,
+          "STRICT"
+        ],
+        [
+          "joy_button_row_",
+          "004282f4",
+          352,
+          "STRICT"
+        ],
+        [
+          "open_joystick_",
+          "00428454",
+          140,
+          "STRICT"
+        ],
+        [
+          "close_joystick_",
+          "004284e0",
+          32,
+          "STRICT"
+        ],
+        [
+          "cycle_joy_axis_",
+          "00428500",
+          212,
+          "STRICT"
+        ],
+        [
+          "toggle_joy_button_",
+          "004285d4",
+          84,
+          "STRICT"
+        ],
+        [
+          "joy_menu_",
+          "00428638",
+          1707,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optload.c": {
+      "source": "optload.c",
+      "sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+      "prior": 5,
+      "prior_bytes": 2617,
+      "bss": {
+        "va": "0057f1f0",
+        "size": 76,
+        "section": ".bss",
+        "sites": [
+          "00428e5b",
+          "00428e92",
+          "00428ef4",
+          "00428efa",
+          "00429092",
+          "004290c9",
+          "004290f6",
+          "00429281",
+          "004292ce",
+          "00429317",
+          "00429502",
+          "0042953b",
+          "00429540",
+          "00429545",
+          "0042954a",
+          "00429581",
+          "0042958b",
+          "00429673",
+          "00429693",
+          "0042969e",
+          "004296b5",
+          "004296bd",
+          "004296c4"
+        ]
+      },
+      "accepted": [
+        [
+          "compare_saves_",
+          "00428cf0",
+          12,
+          "STRICT"
+        ],
+        [
+          "open_load_",
+          "00428cfc",
+          672,
+          "STRICT"
+        ],
+        [
+          "optload_finit_",
+          "00428f9c",
+          240,
+          "STRICT"
+        ],
+        [
+          "key_repeat_",
+          "0042908c",
+          116,
+          "STRICT"
+        ],
+        [
+          "optload_action_",
+          "00429100",
+          1577,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optmenu.c": {
+      "source": "optmenu.c",
+      "sha256": "49115739290dbac5721809feb9228ef1454f21b514ed7e15bcf3acf93d63c42a",
+      "prior": 4,
+      "prior_bytes": 1439,
+      "bss": {
+        "va": "0057f240",
+        "size": 4,
+        "section": ".bss",
+        "sites": [
+          "0042974d",
+          "00429859",
+          "00429918",
+          "0042991f",
+          "00429936",
+          "0042993f",
+          "00429952",
+          "00429959",
+          "00429966",
+          "00429975",
+          "0042997e",
+          "004299e7",
+          "00429a06",
+          "00429a32",
+          "00429afa",
+          "00429bbe",
+          "00429cdd"
+        ]
+      },
+      "accepted": [
+        [
+          "optmenu_init_",
+          "00429730",
+          120,
+          "STRICT"
+        ],
+        [
+          "optmenu_finit_",
+          "004297a8",
+          144,
+          "STRICT"
+        ],
+        [
+          "optmenu_item_",
+          "00429838",
+          80,
+          "STRICT"
+        ],
+        [
+          "optmenu_action_",
+          "004298f8",
+          1095,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optmouse.c": {
+      "source": "optmouse.c",
+      "sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "prior": 9,
+      "prior_bytes": 2949,
+      "bss": {
+        "va": "0057f244",
+        "size": 16,
+        "section": ".bss",
+        "sites": [
+          "00429e7b",
+          "00429edc",
+          "00429fa3",
+          "00429ffa",
+          "0042a046",
+          "0042a0ad",
+          "0042a0f0",
+          "0042a0f6",
+          "0042a0fc",
+          "0042a102",
+          "0042a288",
+          "0042a28f",
+          "0042a2a6",
+          "0042a2ab",
+          "0042a2b5",
+          "0042a2c0",
+          "0042a32f",
+          "0042a357",
+          "0042a361",
+          "0042a36f",
+          "0042a37e",
+          "0042a388",
+          "0042a3a0",
+          "0042a3a6",
+          "0042a3b2",
+          "0042a3bf",
+          "0042a3c6",
+          "0042a3e0",
+          "0042a3ef",
+          "0042a3f9",
+          "0042a411",
+          "0042a417",
+          "0042a423",
+          "0042a42f",
+          "0042a436",
+          "0042a43b",
+          "0042a447",
+          "0042a455",
+          "0042a467",
+          "0042a471",
+          "0042a489",
+          "0042a48f",
+          "0042a49c",
+          "0042a4ad",
+          "0042a51e",
+          "0042a53c",
+          "0042a568",
+          "0042a587",
+          "0042a593",
+          "0042a5a6",
+          "0042a5b3",
+          "0042a5da",
+          "0042a667",
+          "0042a6a1",
+          "0042a6a9",
+          "0042a6fa",
+          "0042a705",
+          "0042a70d",
+          "0042a734",
+          "0042a744",
+          "0042a750",
+          "0042a7c4",
+          "0042a7ca"
+        ]
+      },
+      "accepted": [
+        [
+          "test_mouse_",
+          "00429d40",
+          280,
+          "STRICT"
+        ],
+        [
+          "mouse_item_",
+          "00429e58",
+          96,
+          "STRICT"
+        ],
+        [
+          "mouse_a_item_",
+          "00429eb8",
+          188,
+          "STRICT"
+        ],
+        [
+          "mouse_menu_row_",
+          "00429f74",
+          352,
+          "STRICT"
+        ],
+        [
+          "open_mouse_",
+          "0042a0d4",
+          60,
+          "STRICT"
+        ],
+        [
+          "cycle_mouse_axis_",
+          "0042a110",
+          212,
+          "STRICT"
+        ],
+        [
+          "toggle_mouse_button_",
+          "0042a1e4",
+          84,
+          "STRICT"
+        ],
+        [
+          "close_mouse_",
+          "0042a238",
+          16,
+          "STRICT"
+        ],
+        [
+          "optmouse_action_",
+          "0042a258",
+          1661,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/optperf.c": {
+      "source": "optperf.c",
+      "sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "prior": 8,
+      "prior_bytes": 3051,
+      "bss": {
+        "va": "0057f260",
+        "size": 80,
+        "section": ".bss",
+        "sites": [
+          "0042a90a",
+          "0042a91d",
+          "0042a966",
+          "0042a96e",
+          "0042a974",
+          "0042a97a",
+          "0042a980",
+          "0042a986",
+          "0042a98b",
+          "0042a9a5",
+          "0042a9ab",
+          "0042a9b6",
+          "0042a9c0",
+          "0042a9cb",
+          "0042a9d1",
+          "0042a9d7",
+          "0042a9dd",
+          "0042a9f2",
+          "0042aa18",
+          "0042aa45",
+          "0042ae3a",
+          "0042ae47",
+          "0042ae58",
+          "0042ae5e",
+          "0042ae6d",
+          "0042ae76",
+          "0042ae9a",
+          "0042aea3",
+          "0042aeb2",
+          "0042aeb8",
+          "0042af09",
+          "0042af0f",
+          "0042af16",
+          "0042af22",
+          "0042af28",
+          "0042af2e",
+          "0042af34",
+          "0042af3a",
+          "0042af55",
+          "0042af63",
+          "0042af69",
+          "0042b062"
+        ]
+      },
+      "accepted": [
+        [
+          "optperf_init_",
+          "0042a8e0",
+          268,
+          "STRICT"
+        ],
+        [
+          "optperf_finit_",
+          "0042a9ec",
+          68,
+          "STRICT"
+        ],
+        [
+          "optperf_draw_",
+          "0042aa30",
+          824,
+          "STRICT"
+        ],
+        [
+          "draw_bar_",
+          "0042ad68",
+          176,
+          "STRICT"
+        ],
+        [
+          "optperf_action_",
+          "0042ae18",
+          704,
+          "STRICT"
+        ],
+        [
+          "optperf_diagnostics_",
+          "0042b0d8",
+          872,
+          "STRICT"
+        ],
+        [
+          "_primary_adapter@16",
+          "0042b440",
+          40,
+          "STRICT"
+        ],
+        [
+          "draw_diagnostic_lines_",
+          "0042b468",
+          99,
+          "STRICT"
+        ]
+      ]
+    }
+  },
+  "strict": 1256,
+  "held": "STRICT",
+  "norm": 0,
+  "d39_before": 199,
+  "d39_after": 230,
+  "dropped": [],
+  "added": [
+    "0042618c",
+    "004262a8",
+    "00426310",
+    "00426504",
+    "004265c0",
+    "00426edc",
+    "00427210",
+    "00427644",
+    "004278d0",
+    "00427a60",
+    "00427a98",
+    "00427bbc",
+    "00428130",
+    "004281d8",
+    "00428238",
+    "004282f4",
+    "00428454",
+    "004284e0",
+    "00428638",
+    "00428cfc",
+    "0042908c",
+    "00429100",
+    "00429e58",
+    "00429eb8",
+    "00429f74",
+    "0042a0d4",
+    "0042a258",
+    "0042a8e0",
+    "0042a9ec",
+    "0042aa30",
+    "0042ae18"
+  ],
+  "prior_identical": true,
+  "placements": {
+    "src/main/loadmto.c": {
+      "size": 28,
+      "alignment": 4,
+      "errors": [],
+      "base": 5762092,
+      "previous": "src/share/loadmats.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 51
+    },
+    "src/main/mem.c": {
+      "size": 68,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+      ],
+      "base": 5762120,
+      "previous": "src/main/loadmto.c",
+      "excess": 0,
+      "open_interval": false,
+      "field_count": 62
+    },
+    "src/main/optdispl.c": {
+      "size": 4,
+      "alignment": 16,
+      "errors": [
+        "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+      ],
+      "base": 5762336,
+      "previous": "src/main/mem.c",
+      "excess": 144,
+      "open_interval": false,
+      "field_count": 14
+    },
+    "src/main/opthelp.c": {
+      "size": 4,
+      "alignment": 16,
+      "errors": [
+        "no second PUBDEF or full span"
+      ],
+      "base": 5762352,
+      "previous": "src/main/optdispl.c",
+      "excess": 0,
+      "open_interval": false,
+      "field_count": 2
+    },
+    "src/main/options.c": {
+      "size": 1128,
+      "alignment": 16,
+      "errors": [],
+      "base": 5762368,
+      "previous": "src/main/opthelp.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 86
+    },
+    "src/main/optkey.c": {
+      "size": 8,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763496,
+      "previous": "src/main/options.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 24
+    },
+    "src/main/optjoy.c": {
+      "size": 53,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763504,
+      "previous": "src/main/optkey.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 90
+    },
+    "src/main/optload.c": {
+      "size": 76,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763568,
+      "previous": "src/main/optjoy.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 23
+    },
+    "src/main/optmenu.c": {
+      "size": 4,
+      "alignment": 16,
+      "errors": [
+        "no second PUBDEF or full span"
+      ],
+      "base": 5763648,
+      "previous": "src/main/optload.c",
+      "excess": 0,
+      "open_interval": false,
+      "field_count": 17
+    },
+    "src/main/optmouse.c": {
+      "size": 16,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763652,
+      "previous": "src/main/optmenu.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 63
+    },
+    "src/main/optperf.c": {
+      "size": 80,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763680,
+      "previous": "src/main/optmouse.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 42
+    },
+    "src/main/optsave.c": {
+      "size": 28,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763760,
+      "previous": "src/main/optperf.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "field_count": 36
+    }
+  }
+}

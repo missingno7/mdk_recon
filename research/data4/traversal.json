@@ -1,0 +1,567 @@
+{
+  "canonical": {
+    "tu": "src/main/traverse.c",
+    "source": "traverse.c",
+    "sha256": "1019978f8743c708d96da9af343086e2aa9df4f8df43011f31ec0a416b8b2315",
+    "previous": 56,
+    "lost": [],
+    "data_same": false,
+    "status": "DIFF",
+    "missing": [
+      "0041b204 _command_size",
+      "0041b334 _secondary_top",
+      "0041b340 _secondary_bottom",
+      "0041b3d1 _secondary_top",
+      "0041b411 _secondary_bottom",
+      "0041b417 _secondary_bottom",
+      "0041b428 _secondary_top",
+      "0041b435 _secondary_bottom",
+      "0041b43d _secondary_top",
+      "0041b443 _secondary_bottom",
+      "0041b62b _fans",
+      "0041b637 _fans",
+      "0041b642 _fans",
+      "0041b654 _fans",
+      "0041b84a _thudnames"
+    ],
+    "fields_valid": true,
+    "fields": 225,
+    "resolved": 210,
+    "changes": [
+      {
+        "va": "0041b718",
+        "oracle": 119,
+        "actual": 79
+      },
+      {
+        "va": "0041b723",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b72b",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b72d",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041b744",
+        "oracle": 86,
+        "actual": 81
+      },
+      {
+        "va": "0041b9c8",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041b9ef",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b9f7",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b9f9",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041ba12",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041ba29",
+        "oracle": 86,
+        "actual": 81
+      }
+    ],
+    "problems": [
+      "independent DIFF in data-site peer",
+      "byte mismatch at +658"
+    ]
+  },
+  "only_four_new": {
+    "tu": "src/main/traverse.c",
+    "source": "traverse.c",
+    "sha256": "1019978f8743c708d96da9af343086e2aa9df4f8df43011f31ec0a416b8b2315",
+    "previous": 56,
+    "lost": [],
+    "data_same": false,
+    "status": "DIFF",
+    "missing": [
+      "0041b62b _fans",
+      "0041b637 _fans",
+      "0041b642 _fans",
+      "0041b654 _fans"
+    ],
+    "fields_valid": true,
+    "fields": 225,
+    "resolved": 221,
+    "changes": [
+      {
+        "va": "0041b718",
+        "oracle": 119,
+        "actual": 79
+      },
+      {
+        "va": "0041b723",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b72b",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b72d",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041b744",
+        "oracle": 86,
+        "actual": 81
+      },
+      {
+        "va": "0041b9c8",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041b9ef",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b9f7",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b9f9",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041ba12",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041ba29",
+        "oracle": 86,
+        "actual": 81
+      }
+    ],
+    "problems": [
+      "independent DIFF in data-site peer",
+      "byte mismatch at +658"
+    ]
+  },
+  "all": {
+    "tu": "src/main/traverse.c",
+    "source": "traverse.c",
+    "sha256": "1019978f8743c708d96da9af343086e2aa9df4f8df43011f31ec0a416b8b2315",
+    "previous": 56,
+    "lost": [],
+    "data_same": false,
+    "status": "DIFF",
+    "missing": [],
+    "fields_valid": true,
+    "fields": 225,
+    "resolved": 225,
+    "changes": [
+      {
+        "va": "0041b718",
+        "oracle": 119,
+        "actual": 79
+      },
+      {
+        "va": "0041b723",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b72b",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b72d",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041b744",
+        "oracle": 86,
+        "actual": 81
+      },
+      {
+        "va": "0041b9c8",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041b9ef",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b9f7",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b9f9",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041ba12",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041ba29",
+        "oracle": 86,
+        "actual": 81
+      }
+    ],
+    "problems": [
+      "independent DIFF in data-site peer",
+      "byte mismatch at +658"
+    ]
+  },
+  "swap_healthRun": {
+    "tu": "src/main/traverse.c",
+    "source": "traverse.c",
+    "sha256": "1019978f8743c708d96da9af343086e2aa9df4f8df43011f31ec0a416b8b2315",
+    "previous": 56,
+    "lost": [],
+    "data_same": false,
+    "status": "DIFF",
+    "missing": [],
+    "fields_valid": true,
+    "fields": 225,
+    "resolved": 225,
+    "changes": [
+      {
+        "va": "0041b718",
+        "oracle": 119,
+        "actual": 79
+      },
+      {
+        "va": "0041b723",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b72b",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b72d",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041b744",
+        "oracle": 86,
+        "actual": 81
+      },
+      {
+        "va": "0041b896",
+        "oracle": 20,
+        "actual": 32
+      },
+      {
+        "va": "0041b8a5",
+        "oracle": 32,
+        "actual": 20
+      },
+      {
+        "va": "0041b9c8",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041b9ef",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b9f7",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b9f9",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041ba12",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041ba29",
+        "oracle": 86,
+        "actual": 81
+      }
+    ],
+    "problems": [
+      "independent DIFF in data-site peer",
+      "byte mismatch at +658"
+    ]
+  },
+  "swap_secondary_bottom": {
+    "tu": "src/main/traverse.c",
+    "source": "traverse.c",
+    "sha256": "1019978f8743c708d96da9af343086e2aa9df4f8df43011f31ec0a416b8b2315",
+    "previous": 56,
+    "lost": [],
+    "data_same": false,
+    "status": "DIFF",
+    "missing": [],
+    "fields_valid": true,
+    "fields": 225,
+    "resolved": 225,
+    "changes": [
+      {
+        "va": "0041b334",
+        "oracle": 244,
+        "actual": 4
+      },
+      {
+        "va": "0041b335",
+        "oracle": 145,
+        "actual": 146
+      },
+      {
+        "va": "0041b340",
+        "oracle": 4,
+        "actual": 244
+      },
+      {
+        "va": "0041b341",
+        "oracle": 146,
+        "actual": 145
+      },
+      {
+        "va": "0041b3d1",
+        "oracle": 244,
+        "actual": 4
+      },
+      {
+        "va": "0041b3d2",
+        "oracle": 145,
+        "actual": 146
+      },
+      {
+        "va": "0041b411",
+        "oracle": 4,
+        "actual": 244
+      },
+      {
+        "va": "0041b412",
+        "oracle": 146,
+        "actual": 145
+      },
+      {
+        "va": "0041b417",
+        "oracle": 4,
+        "actual": 244
+      },
+      {
+        "va": "0041b418",
+        "oracle": 146,
+        "actual": 145
+      },
+      {
+        "va": "0041b428",
+        "oracle": 244,
+        "actual": 4
+      },
+      {
+        "va": "0041b429",
+        "oracle": 145,
+        "actual": 146
+      },
+      {
+        "va": "0041b435",
+        "oracle": 4,
+        "actual": 244
+      },
+      {
+        "va": "0041b436",
+        "oracle": 146,
+        "actual": 145
+      },
+      {
+        "va": "0041b43d",
+        "oracle": 244,
+        "actual": 4
+      },
+      {
+        "va": "0041b43e",
+        "oracle": 145,
+        "actual": 146
+      },
+      {
+        "va": "0041b443",
+        "oracle": 4,
+        "actual": 244
+      },
+      {
+        "va": "0041b444",
+        "oracle": 146,
+        "actual": 145
+      },
+      {
+        "va": "0041b718",
+        "oracle": 119,
+        "actual": 79
+      },
+      {
+        "va": "0041b723",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b72b",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b72d",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041b744",
+        "oracle": 86,
+        "actual": 81
+      },
+      {
+        "va": "0041b9c8",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041b9ef",
+        "oracle": 185,
+        "actual": 190
+      },
+      {
+        "va": "0041b9f7",
+        "oracle": 202,
+        "actual": 242
+      },
+      {
+        "va": "0041b9f9",
+        "oracle": 240,
+        "actual": 200
+      },
+      {
+        "va": "0041ba12",
+        "oracle": 193,
+        "actual": 198
+      },
+      {
+        "va": "0041ba29",
+        "oracle": 86,
+        "actual": 81
+      }
+    ],
+    "problems": [
+      "independent DIFF in data-site peer",
+      "byte mismatch at +274"
+    ]
+  },
+  "savegame": {
+    "tu": "src/main/savegame.c",
+    "source": "savegame.c",
+    "sha256": "1f30a16e0509e9e1fcb30c63f0088b29c28ff52af057500ee9f27887275e0d61",
+    "previous": 32,
+    "lost": [
+      "SAVE_ReadTravData_"
+    ],
+    "data_same": true,
+    "fields": [
+      [
+        "0042f362",
+        "_command_size",
+        "00574af0"
+      ],
+      [
+        "0042fb6d",
+        "_command_size",
+        "00574af0"
+      ]
+    ]
+  },
+  "hud": {
+    "tu": "src/main/hud.c",
+    "source": "hud.c",
+    "sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
+    "previous": 7,
+    "lost": [],
+    "data_same": false,
+    "segments": [
+      [
+        "CONST",
+        264,
+        []
+      ],
+      [
+        "_DATA",
+        272,
+        [
+          [
+            "_thudnames",
+            0
+          ],
+          [
+            "_hud_bitmap_names",
+            84
+          ],
+          [
+            "_bulllines",
+            168
+          ],
+          [
+            "_bulldots",
+            216
+          ]
+        ]
+      ]
+    ],
+    "issues": ""
+  },
+  "gfxtback": {
+    "_secondary_top": {
+      "offset": 20,
+      "base": "005991e0",
+      "address": "005991f4",
+      "local": false
+    },
+    "_secondary_bottom": {
+      "offset": 36,
+      "base": "005991e0",
+      "address": "00599204",
+      "local": false
+    }
+  }
+}

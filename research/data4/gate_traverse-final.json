@@ -1,0 +1,1004 @@
+{
+  "inputs": {
+    "recovery.json": "6604bfd0ab3d9c2d19c48413b5bb34b4bd64b9a23f4a15407086e876d77ee274",
+    "config/symbols.json": "b7193beb15be7505f40018e0864bc645a619e36999eb2bc7c6d0f02c2ee9a305",
+    "config/functions.json": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "213f0174c449a432c82f8fc1c96cf7c8a1759dd5c61e35a93dc1e53655afaf80",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8"
+  },
+  "files": {
+    "src/main/hud.c": {
+      "source": "hud.c",
+      "sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
+      "prior": 7,
+      "prior_bytes": 2303,
+      "data": {
+        "CONST": {
+          "va": "004947ac",
+          "size": 264,
+          "section": "DGROUP",
+          "sites": [
+            "00420851",
+            "0042086f",
+            "00420983",
+            "004209b1",
+            "00420cdb",
+            "00420ce9",
+            "00420cfa",
+            "00420d08",
+            "00420d19",
+            "00420d27",
+            "00420d40",
+            "00420d4e",
+            "00420dda",
+            "00420dec",
+            "00420e10",
+            "00420e22",
+            "00420e3c",
+            "00420e4e",
+            "00420ee9",
+            "00420f14",
+            "00420f32",
+            "00420f56",
+            "00420f6f",
+            "00420f8a",
+            "00420fab",
+            "00490f08",
+            "00490f0c",
+            "00490f14",
+            "00490f18",
+            "00490f1c",
+            "00490f20",
+            "00490f24",
+            "00490f28",
+            "00490f2c",
+            "00490f30",
+            "00490f34",
+            "00490f38",
+            "00490f3c",
+            "00490f40",
+            "00490f44",
+            "00490f48",
+            "00490f4c",
+            "00490f5c",
+            "00490f60",
+            "00490f70"
+          ],
+          "sha256": "a17f4a48923ff645aed7ed1b87aa9b3a42050424b7495459c089e1e13b68f98c"
+        },
+        "_BSS": {
+          "va": "0057e8c0",
+          "size": 336,
+          "section": ".bss",
+          "sites": [
+            "00420887",
+            "00420891",
+            "00420898",
+            "004208ad",
+            "004208fa",
+            "00420909",
+            "00420912",
+            "0042091b",
+            "00420924",
+            "004209d1",
+            "00420a1c",
+            "00420a37",
+            "00420a46",
+            "00420a82",
+            "00420a88",
+            "00420b4a",
+            "00420b5c",
+            "00420b67",
+            "00420ba9",
+            "00420bb8",
+            "00420c40",
+            "00420c56",
+            "00420c5b",
+            "00420d94",
+            "00420d9a",
+            "00420da5",
+            "00420dac",
+            "00420db5",
+            "00420dc0",
+            "00420dca",
+            "00420dfa",
+            "00420e67",
+            "00420e89",
+            "00420ea1",
+            "00420efb",
+            "00420f1e",
+            "00420f3c",
+            "00420f79",
+            "00420f94",
+            "00420fee",
+            "004210d0",
+            "004210d6",
+            "004210dc",
+            "004210e2",
+            "00421103",
+            "0042110a"
+          ]
+        },
+        "_DATA": {
+          "va": "00490f00",
+          "size": 272,
+          "section": "DGROUP",
+          "sites": [
+            "004208c9",
+            "004208d7",
+            "004209e0",
+            "00420a06",
+            "00420a10",
+            "00420a16",
+            "00420a60",
+            "00420a6a",
+            "00420b10",
+            "00420b2f",
+            "00420b89",
+            "00420b93"
+          ],
+          "sha256": "953bf46dd7da72930c3d468463a5486857e23add0412fdc3997ac8ceb59e9356"
+        }
+      },
+      "accepted": [
+        [
+          "draw_hud_",
+          "00420830",
+          928,
+          "STRICT"
+        ],
+        [
+          "draw_number_",
+          "00420bd0",
+          224,
+          "STRICT"
+        ],
+        [
+          "draw_updatetimer_",
+          "00420cb0",
+          216,
+          "STRICT"
+        ],
+        [
+          "draw_updatetimer2_",
+          "00420d88",
+          644,
+          "STRICT"
+        ],
+        [
+          "draw_blit_m_",
+          "0042100c",
+          160,
+          "STRICT"
+        ],
+        [
+          "HUD_ReadBitmaps_",
+          "004210ac",
+          124,
+          "STRICT"
+        ],
+        [
+          "HUD_FreeBitmaps_",
+          "00421128",
+          7,
+          "STRICT"
+        ]
+      ]
+    },
+    "src/main/traverse.c": {
+      "source": "traverse-final.c",
+      "sha256": "36487f7e521d748247296b4c4dcb5876df37f11af6e0951fe531155fcf06fdc4",
+      "prior": 56,
+      "prior_bytes": 24318,
+      "data": {
+        "CONST": {
+          "va": "00494068",
+          "size": 1788,
+          "section": "DGROUP",
+          "sites": [
+            "00417f17",
+            "00417fdd",
+            "004180d7",
+            "004181c5",
+            "004181e4",
+            "00418212",
+            "00418402",
+            "0041842c",
+            "00418432",
+            "00418438",
+            "0041850a",
+            "004185de",
+            "004185e4",
+            "004186ea",
+            "00418859",
+            "004189e4",
+            "004189fe",
+            "00418b80",
+            "00418d21",
+            "00418dd0",
+            "00418de8",
+            "00418f6b",
+            "00418f87",
+            "00418fa3",
+            "004194a7",
+            "0041979e",
+            "00419932",
+            "00419b0f",
+            "00419b26",
+            "00419b3d",
+            "00419f06",
+            "00419f23",
+            "00419f36",
+            "0041a001",
+            "0041a05a",
+            "0041a06d",
+            "0041a1ba",
+            "0041a1f4",
+            "0041a252",
+            "0041a2aa",
+            "0041a359",
+            "0041a526",
+            "0041a5dc",
+            "0041a683",
+            "0041a7cd",
+            "0041a914",
+            "0041a937",
+            "0041a96d",
+            "0041a9ab",
+            "0041ab4b",
+            "0041ab6c",
+            "0041abad",
+            "0041abd3",
+            "0041abf3",
+            "0041ac00",
+            "0041ac16",
+            "0041ac3e",
+            "0041acff",
+            "0041ad27",
+            "0041ad3b",
+            "0041ad54",
+            "0041ad68",
+            "0041ad78",
+            "0041ad87",
+            "0041ad96",
+            "0041ada5",
+            "0041adb4",
+            "0041adc3",
+            "0041add2",
+            "0041ade1",
+            "0041adf0",
+            "0041adff",
+            "0041ae0e",
+            "0041ae1d",
+            "0041ae2c",
+            "0041ae3b",
+            "0041ae4a",
+            "0041ae59",
+            "0041ae68",
+            "0041ae77",
+            "0041ae86",
+            "0041ae95",
+            "0041aea4",
+            "0041aeb3",
+            "0041aec2",
+            "0041aed1",
+            "0041aee0",
+            "0041aeef",
+            "0041aefe",
+            "0041af0d",
+            "0041af1c",
+            "0041af2b",
+            "0041af3a",
+            "0041af49",
+            "0041af58",
+            "0041af6a",
+            "0041af7c",
+            "0041b105",
+            "0041b110",
+            "0041b173",
+            "0041b18c",
+            "0041b1af",
+            "0041b1e6",
+            "0041b209",
+            "0041b244",
+            "0041b262",
+            "0041b28a",
+            "0041b29e",
+            "0041b684",
+            "0041b746",
+            "0041b81c",
+            "0041b82b",
+            "0041b83d",
+            "0041b87d",
+            "0041b88c",
+            "0041b89b",
+            "0041b8aa",
+            "0041b8b9",
+            "0041b8c8",
+            "0041b8d7",
+            "0041b8e6",
+            "0041b8f5",
+            "0041b904",
+            "0041b933",
+            "0041b955",
+            "0041ba2b",
+            "0041ba5e",
+            "0041c314",
+            "0041c3f7",
+            "0041c49d",
+            "0041d301",
+            "0041d312",
+            "0041d5e8",
+            "0041d614",
+            "0041d632",
+            "0041d8e5",
+            "0041d8f4",
+            "0041d903",
+            "0041d912",
+            "0041d921",
+            "0041d930",
+            "0041d99c",
+            "0041d9da",
+            "0041da28",
+            "0041da36",
+            "0041dac7",
+            "0041dadf",
+            "0041db1b",
+            "0041dba1",
+            "0041dba7",
+            "0041dbcb",
+            "0041dbd1",
+            "0041dc53",
+            "0041dc61",
+            "0041dc94",
+            "0041dd43",
+            "0041ddb6",
+            "0041dfed",
+            "0041dff9",
+            "0041e00a",
+            "0041e412",
+            "0041e424",
+            "0041e4fa",
+            "0041e557",
+            "0041eb44",
+            "0041eb56",
+            "0041ebb9",
+            "0041ed37",
+            "0041edd7",
+            "0041ede1",
+            "0041edeb",
+            "0041edf5",
+            "0041edff",
+            "0041ee0d",
+            "0041f075",
+            "0041f09a",
+            "0041f293"
+          ],
+          "excluded": [
+            "00417526",
+            "0041753b",
+            "00417553",
+            "0041755c",
+            "0041758f",
+            "004175d7",
+            "004175e6",
+            "00417626",
+            "00417654",
+            "00417660",
+            "00417687",
+            "00417709",
+            "00417780",
+            "0041780d",
+            "0041782a",
+            "00417830",
+            "00417849",
+            "00417c52",
+            "00417cc6",
+            "00417cd2",
+            "00417d17",
+            "00417d6a",
+            "00417daf",
+            "00417dbd",
+            "00417dc9",
+            "00417dea",
+            "00417df0",
+            "0041c593",
+            "0041c5fa",
+            "0041c612",
+            "0041c70f",
+            "0041c77e",
+            "0041c796",
+            "0041c88b",
+            "0041c8fa",
+            "0041c910",
+            "0041ca01",
+            "0041ca6f",
+            "0041ca87",
+            "0041cbb0",
+            "0041cd24",
+            "0041ce7f",
+            "0041cf1c",
+            "0041cf34",
+            "0041d093",
+            "0041d12f",
+            "0041d147"
+          ],
+          "sha256": "e893a5640e0adcc31bfc43d22eabc315797fef9b0ecdd62492a5f22c316e69c6"
+        }
+      },
+      "accepted": [
+        [
+          "DISTANCE_",
+          "00417450",
+          48,
+          "STRICT"
+        ],
+        [
+          "DISTANCESQ_",
+          "00417480",
+          44,
+          "STRICT"
+        ],
+        [
+          "DISTANCE2_",
+          "004174ac",
+          36,
+          "STRICT"
+        ],
+        [
+          "camera_check_walls_",
+          "00417ee8",
+          1288,
+          "STRICT"
+        ],
+        [
+          "BirdsEyeView_",
+          "004183f0",
+          512,
+          "STRICT"
+        ],
+        [
+          "draw_arena_",
+          "004185f0",
+          2572,
+          "STRICT"
+        ],
+        [
+          "run_timers_",
+          "00418ffc",
+          348,
+          "STRICT"
+        ],
+        [
+          "play_arena_song_",
+          "00419158",
+          364,
+          "STRICT"
+        ],
+        [
+          "force_song_load_",
+          "004192c4",
+          224,
+          "STRICT"
+        ],
+        [
+          "continue_song_load_",
+          "004193a4",
+          52,
+          "STRICT"
+        ],
+        [
+          "calc_arena_bbox_",
+          "004193d8",
+          268,
+          "STRICT"
+        ],
+        [
+          "finished_material_load_",
+          "004194e4",
+          552,
+          "STRICT"
+        ],
+        [
+          "force_material_load_",
+          "0041970c",
+          304,
+          "STRICT"
+        ],
+        [
+          "continue_material_load_",
+          "0041983c",
+          320,
+          "STRICT"
+        ],
+        [
+          "continue_skicorr_load_",
+          "0041997c",
+          324,
+          "STRICT"
+        ],
+        [
+          "continue_corr_load_",
+          "00419ac0",
+          404,
+          "STRICT"
+        ],
+        [
+          "get_arena_",
+          "00419c54",
+          92,
+          "STRICT"
+        ],
+        [
+          "deactivate_arena_",
+          "00419cb0",
+          80,
+          "STRICT"
+        ],
+        [
+          "activate_arena_",
+          "00419d00",
+          632,
+          "STRICT"
+        ],
+        [
+          "clear_arenashow_",
+          "00419f78",
+          60,
+          "STRICT"
+        ],
+        [
+          "force_load_arena_",
+          "00419fb4",
+          284,
+          "STRICT"
+        ],
+        [
+          "wait_for_load_",
+          "0041a0d0",
+          76,
+          "STRICT"
+        ],
+        [
+          "show_arena_",
+          "0041a11c",
+          144,
+          "STRICT"
+        ],
+        [
+          "show_arenaname_",
+          "0041a1ac",
+          152,
+          "STRICT"
+        ],
+        [
+          "find_arenaname_",
+          "0041a244",
+          140,
+          "STRICT"
+        ],
+        [
+          "load_arenaname_",
+          "0041a2d0",
+          52,
+          "STRICT"
+        ],
+        [
+          "tfire_gun_",
+          "0041a304",
+          2088,
+          "STRICT"
+        ],
+        [
+          "tfire_score_",
+          "0041ab2c",
+          416,
+          "STRICT"
+        ],
+        [
+          "trav_init_sounds_",
+          "0041accc",
+          768,
+          "STRICT"
+        ],
+        [
+          "traversal_setdefaults_",
+          "0041afcc",
+          244,
+          "STRICT"
+        ],
+        [
+          "traversal_load_",
+          "0041b0c0",
+          2472,
+          "STRICT"
+        ],
+        [
+          "traversal_init_",
+          "0041ba68",
+          560,
+          "STRICT"
+        ],
+        [
+          "traversal_resume_",
+          "0041bc98",
+          76,
+          "STRICT"
+        ],
+        [
+          "force_teleport_",
+          "0041bce4",
+          568,
+          "STRICT"
+        ],
+        [
+          "check_hot_",
+          "0041bf1c",
+          784,
+          "STRICT"
+        ],
+        [
+          "fix_connect_",
+          "0041c22c",
+          804,
+          "STRICT"
+        ],
+        [
+          "trav_damp_collide_",
+          "0041d2c4",
+          412,
+          "STRICT"
+        ],
+        [
+          "draw_target_",
+          "0041d460",
+          72,
+          "STRICT"
+        ],
+        [
+          "current_scope_bitmap_",
+          "0041d4a8",
+          48,
+          "STRICT"
+        ],
+        [
+          "traversal_action_",
+          "0041d4d8",
+          3152,
+          "STRICT"
+        ],
+        [
+          "draw_view_",
+          "0041e128",
+          540,
+          "STRICT"
+        ],
+        [
+          "draw_visible_arenas_",
+          "0041e344",
+          96,
+          "STRICT"
+        ],
+        [
+          "draw_sniper_overlay_",
+          "0041e3a4",
+          36,
+          "STRICT"
+        ],
+        [
+          "draw_status_",
+          "0041e3c8",
+          372,
+          "STRICT"
+        ],
+        [
+          "free_arena_",
+          "0041e53c",
+          44,
+          "STRICT"
+        ],
+        [
+          "trav_finit_sounds_",
+          "0041e568",
+          56,
+          "STRICT"
+        ],
+        [
+          "traverse_free_all_aliens_",
+          "0041e5a0",
+          184,
+          "STRICT"
+        ],
+        [
+          "traversal_finit_",
+          "0041e658",
+          300,
+          "STRICT"
+        ],
+        [
+          "DrawAxisBox_",
+          "0041e784",
+          264,
+          "STRICT"
+        ],
+        [
+          "Draw3DLine_",
+          "0041e88c",
+          104,
+          "STRICT"
+        ],
+        [
+          "create_ricochet_",
+          "0041e8f4",
+          432,
+          "STRICT"
+        ],
+        [
+          "detecttriggerframe_",
+          "0041eaa4",
+          84,
+          "STRICT"
+        ],
+        [
+          "draw_sniper_bullets_",
+          "0041eb10",
+          1152,
+          "STRICT"
+        ],
+        [
+          "HandleAirstrikeTargetGFX_",
+          "0041ef90",
+          820,
+          "STRICT"
+        ],
+        [
+          "BonesEffectAddCircle_",
+          "0041f2c4",
+          164,
+          "STRICT"
+        ],
+        [
+          "BonesEffectAddPoint_",
+          "0041f368",
+          48,
+          "STRICT"
+        ],
+        [
+          "CreateBonesEffectLuts_",
+          "0041f398",
+          258,
+          "STRICT"
+        ]
+      ]
+    }
+  },
+  "strict": 1256,
+  "d39": 199,
+  "prior_preserved": true,
+  "delta": {
+    "fans": {
+      "va": "00572ce4",
+      "kind": "data",
+      "status": "hypothesis",
+      "evidence": "src/main/traverse.c traversal_load_ field 0041b62b, addend 00000000",
+      "provenance": "promote / src/main/traverse.c",
+      "aliases": [],
+      "previous": {
+        "va": "00572ce4",
+        "kind": "data",
+        "status": "label",
+        "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+        "provenance": "original",
+        "aliases": [],
+        "previous": {
+          "va": "00572ce4",
+          "kind": "data",
+          "status": "original-candidate",
+          "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+          "provenance": "research/crosswalk high",
+          "aliases": []
+        },
+        "name_class": "original"
+      },
+      "name_class": "original",
+      "tu": "src/main/traverse.c",
+      "witness": {
+        "public": "traversal_load_",
+        "site": 4306475,
+        "target": 5713124
+      }
+    },
+    "traversal_load": {
+      "va": "0041b0c0",
+      "kind": "func",
+      "status": "matched",
+      "evidence": "src/main/traverse.c traversal_load_ full extent 2472",
+      "scope": "src/main/traverse.c",
+      "provenance": "promote / src/main/traverse.c",
+      "aliases": [
+        "level_load"
+      ],
+      "previous": {
+        "va": "0041b0c0",
+        "kind": "func",
+        "status": "confirmed",
+        "evidence": "PC callee edges 0x41b12b call 0x479511 sprintf, 0x41b14a call 0x42e100 read_bin_lbm_cd, 0x41b15a call 0x4148d0 setPalette, 0x41b164 call 0x422bbc loading_update_one, 0x41b183 call 0x479511 sprintf. mac/pc_names high Mac +0000581c | traverse PC 32/59 Mac 32/54 | bytes PC/Mac 2472/3032 | calls 50/63 | PS1 high TRAVERSE.CPP 3004-3388 | same DB name | strings ['BOMBTARG', 'CROSS', 'H150_I', 'H150_R'] | called by traversal_init | calls trav_init_sounds, fix_connect, debug_error, memblock_level, MemFree | same spacing to traversal_setdefaults, traversal_init / crosswalk/names high shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63",
+        "scope": "src/main/traverse.c",
+        "provenance": "original",
+        "aliases": [
+          "level_load"
+        ],
+        "previous": {
+          "va": "0041b0c0",
+          "kind": "func",
+          "status": "hypothesis",
+          "evidence": "research/mac/pc_names.csv#0041b0c0 traversal_load high | research/crosswalk/names.csv#0041b0c0 traversal_load high | reviewed same-object placement, src/main/traverse.c traversal_init_ at 0041bad3",
+          "scope": "src/main/traverse.c",
+          "provenance": "original",
+          "aliases": [
+            "level_load"
+          ],
+          "previous": {
+            "va": "0041b0c0",
+            "kind": "func",
+            "status": "hypothesis",
+            "evidence": "reviewed same-object placement, src/main/traverse.c traversal_init_ at 0041bad3",
+            "scope": "src/main/traverse.c",
+            "provenance": "promote / src/main/traverse.c",
+            "aliases": [
+              "level_load"
+            ],
+            "previous": {
+              "va": "0041b0c0",
+              "kind": "func",
+              "status": "original-candidate",
+              "evidence": "MAIN.SYM traversal_load via research/crosswalk/ | shared 'HotPick %s not found', 'HotGen %s not found', 'LOAD_MSG', 'SW_DUM_I' | PC lines 2600 | calls trav_init_sounds, fix_connect, cmdtab_get_obtab, cmdtab_get_arena_control, setup_all_ob, strmatch et al. | called by traversal_init | in traversal_init between traversal_setdefaults and show_arena at PS 800187e0 / PC 0041bad2 | shared immediates 0x63",
+              "scope": "src/main/traverse.c",
+              "provenance": "research/crosswalk high",
+              "aliases": [
+                "level_load"
+              ],
+              "previous": {
+                "va": "0041b0c0",
+                "kind": "func",
+                "status": "label",
+                "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:25 | docs/engine.md:1144 | docs/formats.md:276 | docs/gameplay.md:420 | docs/gameplay.md:1234 | game/hud/loading_screen.gd:1 | mdk/formats/mdk_dti.gd:12)",
+                "provenance": "research/labels",
+                "aliases": []
+              }
+            },
+            "tu": "src/main/traverse.c",
+            "witness": {
+              "public": "traversal_init_",
+              "site": 4307667,
+              "target": 4305088,
+              "same_object": true
+            }
+          },
+          "tu": "src/main/traverse.c",
+          "witness": {
+            "public": "traversal_init_",
+            "site": 4307667,
+            "target": 4305088,
+            "same_object": true
+          },
+          "name_class": "original"
+        },
+        "tu": "src/main/traverse.c",
+        "witness": {
+          "public": "traversal_init_",
+          "site": 4307667,
+          "target": 4305088,
+          "same_object": true
+        },
+        "name_class": "original"
+      },
+      "tu": "src/main/traverse.c",
+      "name_class": "original"
+    },
+    "command_size": {
+      "aliases": [],
+      "kind": "data",
+      "va": "00574af0",
+      "status": "hypothesis",
+      "tu": "src/main/traverse.c",
+      "provenance": "promote / src/main/traverse.c",
+      "evidence": "src/main/traverse.c traversal_load_ field 0041b204, addend 00000000",
+      "witness": {
+        "public": "traversal_load_",
+        "site": 4305412,
+        "target": 5720816
+      }
+    },
+    "secondary_top": {
+      "aliases": [],
+      "kind": "data",
+      "va": "005991f4",
+      "status": "hypothesis",
+      "tu": "src/main/traverse.c",
+      "provenance": "promote / src/main/traverse.c",
+      "evidence": "src/main/traverse.c traversal_load_ field 0041b334, addend 00000000",
+      "witness": {
+        "public": "traversal_load_",
+        "site": 4305716,
+        "target": 5870068
+      }
+    },
+    "secondary_bottom": {
+      "aliases": [],
+      "kind": "data",
+      "va": "00599204",
+      "status": "hypothesis",
+      "tu": "src/main/traverse.c",
+      "provenance": "promote / src/main/traverse.c",
+      "evidence": "src/main/traverse.c traversal_load_ field 0041b340, addend 00000000",
+      "witness": {
+        "public": "traversal_load_",
+        "site": 4305728,
+        "target": 5870084
+      }
+    },
+    "thudnames": {
+      "aliases": [],
+      "kind": "data",
+      "va": "00490f00",
+      "status": "hypothesis",
+      "tu": "src/main/traverse.c",
+      "provenance": "promote / src/main/traverse.c",
+      "evidence": "src/main/traverse.c traversal_load_ field 0041b84a, addend 00000000",
+      "witness": {
+        "public": "traversal_load_",
+        "site": 4307018,
+        "target": 4787968
+      }
+    }
+  },
+  "status": "STRICT",
+  "size": 2472,
+  "sha256": "3dfb3a0bd7a2059f83c6f83cf52d0a2d70659830a3dd3d9d83c08aadeafcbf13",
+  "pending": [
+    {
+      "name": "_command_size",
+      "va": 5720816,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_secondary_top",
+      "va": 5870068,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_secondary_bottom",
+      "va": 5870084,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_fans",
+      "va": 5713124,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_bullet_camera_anim",
+      "va": 5720796,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_thudnames",
+      "va": 4787968,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_healthIdle",
+      "va": 5720852,
+      "source": "hypothesis"
+    },
+    {
+      "name": "_healthRun",
+      "va": 5720864,
+      "source": "hypothesis"
+    }
+  ],
+  "resolved": 225
+}

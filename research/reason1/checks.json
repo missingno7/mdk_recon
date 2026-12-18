@@ -1,0 +1,450 @@
+{
+ "source": "MDKD3D",
+ "toolchain": {
+  "install": "wc110",
+  "tool": "wcc386",
+  "flags": [
+   "-zq",
+   "-bt=nt",
+   "-mf",
+   "-5r",
+   "-s",
+   "-oaxt",
+   "-of+",
+   "-fpi"
+  ]
+ },
+ "target": "004709d8",
+ "size": 176,
+ "score": 0,
+ "differing": 0,
+ "distance": 0,
+ "references": [
+  {
+   "offset": "1e",
+   "va": "004709f6",
+   "expected": "00581c28",
+   "observed": "00581c28"
+  },
+  {
+   "offset": "24",
+   "va": "004709fc",
+   "expected": "00581828",
+   "observed": "00581828"
+  },
+  {
+   "offset": "44",
+   "va": "00470a1c",
+   "expected": "00581e28",
+   "observed": "00581e28"
+  },
+  {
+   "offset": "76",
+   "va": "00470a4e",
+   "expected": "00581820",
+   "observed": "00581820"
+  },
+  {
+   "offset": "86",
+   "va": "00470a5e",
+   "expected": "00581820",
+   "observed": "00581820"
+  },
+  {
+   "offset": "8c",
+   "va": "00470a64",
+   "expected": "00581824",
+   "observed": "00581824"
+  },
+  {
+   "offset": "9c",
+   "va": "00470a74",
+   "expected": "00581820",
+   "observed": "00581820"
+  },
+  {
+   "offset": "a4",
+   "va": "00470a7c",
+   "expected": "00581824",
+   "observed": "00581824"
+  }
+ ],
+ "reg_replay": {
+  "colours": [
+   23,
+   23
+  ],
+  "interference": [
+   23,
+   23
+  ],
+  "scratch": [
+   6,
+   6
+  ],
+  "rotation": [
+   6,
+   6
+  ],
+  "savings": [
+   33,
+   33
+  ],
+  "orders": [
+   3,
+   3
+  ],
+  "scheduler": [
+   57,
+   57
+  ]
+ },
+ "builds": [
+  {
+   "tu": "src/d3d/palette.c",
+   "file": "candidates/reason1/ready/004709d8.c",
+   "sha256": "7c8eb32cb70042cb40768d06d62648ebef35b218557fdb49790ef7420ea02644",
+   "protected": 13,
+   "checked": [
+    {
+     "name": "pack_rgb565_",
+     "status": "STRICT",
+     "va": "004701d0",
+     "size": 48
+    },
+    {
+     "name": "pack_rgb555_",
+     "status": "STRICT",
+     "va": "00470200",
+     "size": 48
+    },
+    {
+     "name": "init_direct_draw_palette_",
+     "status": "STRICT",
+     "va": "00470230",
+     "size": 160
+    },
+    {
+     "name": "store_palette_",
+     "status": "STRICT",
+     "va": "004702d0",
+     "size": 120
+    },
+    {
+     "name": "convert_palette_rgb32_",
+     "status": "STRICT",
+     "va": "00470348",
+     "size": 164
+    },
+    {
+     "name": "palette_565_",
+     "status": "STRICT",
+     "va": "004703ec",
+     "size": 232
+    },
+    {
+     "name": "palette_555_",
+     "status": "STRICT",
+     "va": "004704d4",
+     "size": 228
+    },
+    {
+     "name": "palette_444_",
+     "status": "STRICT",
+     "va": "004705b8",
+     "size": 220
+    },
+    {
+     "name": "pack_rgb888_",
+     "status": "STRICT",
+     "va": "00470694",
+     "size": 120
+    },
+    {
+     "name": "flush_palette_",
+     "status": "STRICT",
+     "va": "004708b0",
+     "size": 296
+    },
+    {
+     "name": "set_palette_range_",
+     "status": "STRICT",
+     "va": "004709d8",
+     "size": 176
+    },
+    {
+     "name": "set_palette_effect_",
+     "status": "STRICT",
+     "va": "00470a88",
+     "size": 112
+    },
+    {
+     "name": "read_palette_",
+     "status": "STRICT",
+     "va": "00470af8",
+     "size": 56
+    },
+    {
+     "name": "wait_palette_",
+     "status": "STRICT",
+     "va": "00470b30",
+     "size": 7
+    }
+   ],
+   "stable": {
+    "runs": 120,
+    "jobs": 3,
+    "variants": {
+     "396ce1afa58b": 120
+    }
+   }
+  },
+  {
+   "tu": "src/main/ddraw.c",
+   "file": "candidates/reason1/companion/ddraw.c",
+   "sha256": "afc96dc4a2952b29266614137a1764a3f9e763d22b6e3d63564ad02776701e49",
+   "protected": 7,
+   "checked": [
+    {
+     "name": "start_screen_display_",
+     "status": "STRICT",
+     "va": "00473d10",
+     "size": 8
+    },
+    {
+     "name": "stop_screen_display_",
+     "status": "STRICT",
+     "va": "00473d18",
+     "size": 8
+    },
+    {
+     "name": "_enumerate_draw_driver@16",
+     "status": "STRICT",
+     "va": "00473d20",
+     "size": 412
+    },
+    {
+     "name": "init_direct_draw_",
+     "status": "STRICT",
+     "va": "00473ebc",
+     "size": 1112
+    },
+    {
+     "name": "shutdown_dd_",
+     "status": "STRICT",
+     "va": "00474314",
+     "size": 152
+    },
+    {
+     "name": "lockFrame_",
+     "status": "STRICT",
+     "va": "004743ac",
+     "size": 164
+    },
+    {
+     "name": "unlockFrame_",
+     "status": "STRICT",
+     "va": "00474450",
+     "size": 60
+    }
+   ],
+   "stable": {
+    "runs": 120,
+    "jobs": 3,
+    "variants": {
+     "bdf146b46c2a": 120
+    }
+   }
+  },
+  {
+   "tu": "src/main/stream.c",
+   "file": "build/reason1/companion/stream.c",
+   "sha256": "d5e7fe840db01be188edf908bea66d0f9016cb52d7a4cfafb80be6e4b8c6a195",
+   "protected": 29,
+   "checked": [
+    {
+     "name": "STREAM_GetAlien_",
+     "status": "STRICT",
+     "va": "004347b0",
+     "size": 136
+    },
+    {
+     "name": "STREAM_AddLayer_",
+     "status": "STRICT",
+     "va": "00434838",
+     "size": 1836
+    },
+    {
+     "name": "STREAM_CreateLightBlob_",
+     "status": "STRICT",
+     "va": "00434f64",
+     "size": 376
+    },
+    {
+     "name": "STREAM_CreatePlanet_",
+     "status": "STRICT",
+     "va": "004350dc",
+     "size": 196
+    },
+    {
+     "name": "STREAM_FreeAlien_",
+     "status": "STRICT",
+     "va": "004351a0",
+     "size": 112
+    },
+    {
+     "name": "STREAM_finit_",
+     "status": "STRICT",
+     "va": "00435210",
+     "size": 156
+    },
+    {
+     "name": "STREAM_action_",
+     "status": "STRICT",
+     "va": "004352ac",
+     "size": 1664
+    },
+    {
+     "name": "STREAM_RenderFrame_",
+     "status": "STRICT",
+     "va": "0043592c",
+     "size": 64
+    },
+    {
+     "name": "STREAM_HandleLightBlob_",
+     "status": "STRICT",
+     "va": "0043596c",
+     "size": 200
+    },
+    {
+     "name": "STREAM_HandleGunter_",
+     "status": "STRICT",
+     "va": "00435a34",
+     "size": 228
+    },
+    {
+     "name": "STREAM_HandlePower150_",
+     "status": "STRICT",
+     "va": "00435b18",
+     "size": 308
+    },
+    {
+     "name": "STREAM_HandlePlayer_",
+     "status": "STRICT",
+     "va": "00435c4c",
+     "size": 1840
+    },
+    {
+     "name": "STREAM_DetectCollisions_",
+     "status": "STRICT",
+     "va": "0043637c",
+     "size": 196
+    },
+    {
+     "name": "STREAM_MoveAlienToLayer_",
+     "status": "STRICT",
+     "va": "00436440",
+     "size": 124
+    },
+    {
+     "name": "STREAM_HandleBones_",
+     "status": "STRICT",
+     "va": "004364bc",
+     "size": 80
+    },
+    {
+     "name": "STREAM_HandleProf_",
+     "status": "STRICT",
+     "va": "0043650c",
+     "size": 348
+    },
+    {
+     "name": "STREAM_GetPosInStream_",
+     "status": "STRICT",
+     "va": "00436668",
+     "size": 140
+    },
+    {
+     "name": "STREAM_GetLookMatInStream_",
+     "status": "STRICT",
+     "va": "004366f4",
+     "size": 308
+    },
+    {
+     "name": "STREAM_CreateCamera_",
+     "status": "STRICT",
+     "va": "00436828",
+     "size": 728
+    },
+    {
+     "name": "STREAM_Draw_",
+     "status": "STRICT",
+     "va": "00436b00",
+     "size": 1040
+    },
+    {
+     "name": "STREAM_DrawLight_",
+     "status": "STRICT",
+     "va": "00436f10",
+     "size": 736
+    },
+    {
+     "name": "STREAM_DrawPlanet_",
+     "status": "STRICT",
+     "va": "004371f0",
+     "size": 208
+    },
+    {
+     "name": "STREAM_DrawTri_",
+     "status": "STRICT",
+     "va": "004372c0",
+     "size": 92
+    },
+    {
+     "name": "STREAM_DrawClippedTri_",
+     "status": "STRICT",
+     "va": "0043731c",
+     "size": 5972
+    },
+    {
+     "name": "STREAM_CreateBackground_",
+     "status": "STRICT",
+     "va": "00438a70",
+     "size": 348
+    },
+    {
+     "name": "STREAM_ReleaseBackground_",
+     "status": "STRICT",
+     "va": "00438bcc",
+     "size": 48
+    },
+    {
+     "name": "STREAM_DrawBG_",
+     "status": "STRICT",
+     "va": "00438bfc",
+     "size": 852
+    },
+    {
+     "name": "mat_normalise3x4_",
+     "status": "STRICT",
+     "va": "00438f50",
+     "size": 76
+    },
+    {
+     "name": "matvec_normalise_",
+     "status": "STRICT",
+     "va": "00438f9c",
+     "size": 90
+    }
+   ],
+   "stable": {
+    "runs": 120,
+    "jobs": 3,
+    "variants": {
+     "be852cbd819f": 120
+    }
+   }
+  }
+ ],
+ "stream_header_sha256": "7305542f2a3fa7ebce3bbdf922e47ad2c23e7635ee4758d0242b9e5f437cd31d"
+}

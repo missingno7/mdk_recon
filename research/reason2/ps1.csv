@@ -1,0 +1,34 @@
+name,type,storage,location,block,parent
+costa,struct flixed,auto,-384,0,
+sinta,struct flixed,auto,-376,0,
+oldx,struct flixed,auto,-368,0,
+oldy,struct flixed,auto,-360,0,
+target_vup,struct flixed,auto,-352,0,
+tvpnz,struct flixed,auto,-344,0,
+movedflags,int,register,20,0,
+newvpn,struct flixed,auto,-336,0,
+speed,struct flixed,auto,-328,0,
+onfloor,int,register,22,0,
+ucontrol,int,register,23,0,
+sfx,struct ssam *,register,30,0,
+sfx2,struct ssam *,auto,-52,0,
+sfx3,struct ssam *,auto,-48,0,
+hitflags,int,register,21,0,
+dvel,struct anon_Point3D,auto,-320,594,0
+wall,struct anon_Plane3D *,auto,-56,594,0
+dotty,struct flixed,auto,-304,921,920
+pl,struct anon_Plane3D,auto,-296,921,920
+offs,struct anon_Point3D,auto,-304,1057,594
+frnt,struct anon_Point3D,auto,-288,1057,594
+rear,struct anon_Point3D,auto,-272,1057,594
+inter,struct anon_Point3D,auto,-256,1057,594
+sine,struct flixed,auto,-320,1591,1590
+timeofffloor,int,static,800b85cc,1743,0
+path,struct anon_PathData *,register,16,1768,0
+t,struct flixed,auto,-320,1768,0
+pos,struct anon_Point3D,auto,-304,1778,1771
+lastd,struct flixed,auto,-288,1778,1771
+d,struct flixed,auto,-280,1778,1771
+dx,struct flixed,auto,-272,1778,1771
+dy,struct flixed,auto,-264,1778,1771
+pos2,struct anon_Point3D,auto,-208,2063,2052

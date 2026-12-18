@@ -1,0 +1,158 @@
+version,param,axis,bound,value,EBP_hex,bytes,access_VA_mnemonic
+oracle,0,z,min,start,-28,4,41c61c_mov 41c623_xor 41c664_mov
+oracle,0,z,max,end,-88,4,41c633_mov 41c64d_xor 41c669_mov 41c673_xor
+oracle,0,y,min,start,-24,4,41c69f_mov 41c6a6_xor 41c6e5_mov
+oracle,0,y,max,end,-60,4,41c6ba_mov 41c6d1_xor 41c6ea_mov 41c6f1_xor
+oracle,1,z,min,start,-4c,4,41c79e_mov 41c7a5_xor 41c7e4_mov
+oracle,1,z,max,end,-2c,4,41c7b9_mov 41c7d0_xor 41c7e9_mov 41c7f0_xor
+oracle,1,y,min,start,-40,4,41c819_mov 41c820_xor 41c85f_mov
+oracle,1,y,max,start,-34,4,41c844_mov 41c84b_xor 41c866_mov 41c869_xor
+oracle,2,z,min,start,-20,4,41c915_mov 41c91c_xor 41c95b_mov
+oracle,2,z,max,start,-3c,4,41c940_mov 41c947_xor 41c962_mov 41c965_xor
+oracle,2,x,min,start,-38,4,41c98c_mov 41c993_xor 41c9d0_mov
+oracle,2,x,max,start,-44,4,41c9b5_mov 41c9bc_xor 41c9d7_mov 41c9da_xor
+oracle,3,z,min,end,-48,4,41ca71_mov 41ca8e_xor 41cac9_mov
+oracle,3,z,max,end,-50,4,41caa2_mov 41cab9_xor 41cad4_mov 41cadb_xor
+oracle,3,x,min,end,-80,4,41caf3_mov 41cb09_xor 41cb42_mov
+oracle,3,x,max,start,-18,4,41cb2b_mov 41cb32_xor 41cb51_mov 41cb54_xor
+oracle,6,x,min,start,-5c,4,41cc01_mov 41cc08_xor 41cc45_mov
+oracle,6,x,max,start,-6c,4,41cc2a_mov 41cc31_xor 41cc4c_mov 41cc4f_xor
+oracle,6,y,min,end,-64,4,41cc68_mov 41cc7f_xor 41ccba_mov
+oracle,6,y,max,end,-54,4,41cc93_mov 41ccaa_xor 41ccc5_mov 41cccc_xor
+oracle,7,x,min,end,-14,4,41cd6a_mov 41cd80_xor 41cdb9_mov
+oracle,7,x,max,start,-30,4,41cda2_mov 41cda9_xor 41cdc8_mov 41cdcb_xor
+oracle,7,y,min,end,-98,4,41cde4_mov 41cdfe_xor 41ce42_mov
+oracle,7,y,max,end,-90,4,41ce15_mov 41ce2f_xor 41ce50_mov 41ce5a_xor
+oracle,5,z,min,end,-1c,4,41cf21_mov 41cf3e_xor 41cf79_mov
+oracle,5,z,max,start,-10,4,41cf62_mov 41cf69_xor 41cf88_mov 41cf8b_xor
+oracle,5,x,min,start,-70,4,41cfb2_mov 41cfb9_xor 41cff6_mov
+oracle,5,x,max,start,-68,4,41cfdb_mov 41cfe2_xor 41cffd_mov 41d000_xor
+oracle,5,y,min,start,-78,4,41d029_mov 41d030_xor 41d06f_mov
+oracle,5,y,max,start,-74,4,41d054_mov 41d05b_xor 41d076_mov 41d079_xor
+oracle,*,z,min,start,-9c,4,41d14a_mov 41d154_xor 41d19c_mov
+oracle,*,z,max,start,-94,4,41d17b_mov 41d185_xor 41d1a6_mov 41d1ac_xor
+oracle,*,x,min,start,-8c,4,41d1d6_mov 41d1e0_xor 41d226_mov
+oracle,*,x,max,start,-84,4,41d205_mov 41d20f_xor 41d230_mov 41d236_xor
+oracle,*,y,min,end,-58,4,41d252_mov 41d269_xor 41d2a4_mov
+oracle,*,y,max,start,-7c,4,41d28d_mov 41d294_xor 41d2b3_mov 41d2b6_xor
+oracle,6,z,min - 0.5,threshold,-b0,8,41cba5_fstp 41cbae_fcomp 41cbc0_fcomp
+oracle,7,z,min - 0.5,threshold,-a8,8,41cd1e_fstp 41cd27_fcomp 41cd39_fcomp
+oracle,,,,untouched,-a0,4,
+862,0,z,min,start,-28,4,41c61c_mov 41c623_xor 41c664_mov
+862,0,z,max,end,-88,4,41c633_mov 41c64d_xor 41c669_mov 41c673_xor
+862,0,y,min,end,-3c,4,41c68f_mov 41c6a6_xor 41c6e1_mov
+862,0,y,max,end,-60,4,41c6ba_mov 41c6d1_xor 41c6ec_mov 41c6f3_xor
+862,1,z,min,start,-4c,4,41c7a0_mov 41c7a7_xor 41c7e6_mov
+862,1,z,max,end,-2c,4,41c7bb_mov 41c7d2_xor 41c7eb_mov 41c7f2_xor
+862,1,y,min,start,-40,4,41c81b_mov 41c822_xor 41c861_mov
+862,1,y,max,end,-24,4,41c836_mov 41c84d_xor 41c866_mov 41c86d_xor
+862,2,z,min,start,-20,4,41c919_mov 41c920_xor 41c95f_mov
+862,2,z,max,start,-38,4,41c944_mov 41c94b_xor 41c966_mov 41c969_xor
+862,2,x,min,start,-34,4,41c990_mov 41c997_xor 41c9d4_mov
+862,2,x,max,start,-44,4,41c9b9_mov 41c9c0_xor 41c9db_mov 41c9de_xor
+862,3,z,min,end,-48,4,41ca75_mov 41ca92_xor 41cacd_mov
+862,3,z,max,end,-50,4,41caa6_mov 41cabd_xor 41cad8_mov 41cadf_xor
+862,3,x,min,end,-80,4,41caf7_mov 41cb0d_xor 41cb46_mov
+862,3,x,max,start,-18,4,41cb2f_mov 41cb36_xor 41cb55_mov 41cb58_xor
+862,6,x,min,start,-5c,4,41cc05_mov 41cc0c_xor 41cc49_mov
+862,6,x,max,start,-6c,4,41cc2e_mov 41cc35_xor 41cc50_mov 41cc53_xor
+862,6,y,min,end,-64,4,41cc6c_mov 41cc83_xor 41ccbe_mov
+862,6,y,max,end,-54,4,41cc97_mov 41ccae_xor 41ccc9_mov 41ccd0_xor
+862,7,x,min,end,-14,4,41cd6e_mov 41cd84_xor 41cdbd_mov
+862,7,x,max,start,-30,4,41cda6_mov 41cdad_xor 41cdcc_mov 41cdcf_xor
+862,7,y,min,end,-98,4,41cde8_mov 41ce02_xor 41ce46_mov
+862,7,y,max,end,-90,4,41ce19_mov 41ce33_xor 41ce54_mov 41ce5e_xor
+862,5,z,min,end,-1c,4,41cf26_mov 41cf43_xor 41cf7e_mov
+862,5,z,max,start,-10,4,41cf67_mov 41cf6e_xor 41cf8d_mov 41cf90_xor
+862,5,x,min,start,-70,4,41cfb7_mov 41cfbe_xor 41cffb_mov
+862,5,x,max,start,-68,4,41cfe0_mov 41cfe7_xor 41d002_mov 41d005_xor
+862,5,y,min,start,-78,4,41d02e_mov 41d035_xor 41d074_mov
+862,5,y,max,start,-74,4,41d059_mov 41d060_xor 41d07b_mov 41d07e_xor
+862,*,z,min,start,-9c,4,41d14f_mov 41d159_xor 41d1a1_mov
+862,*,z,max,start,-94,4,41d180_mov 41d18a_xor 41d1ab_mov 41d1b1_xor
+862,*,x,min,start,-8c,4,41d1db_mov 41d1e5_xor 41d22b_mov
+862,*,x,max,start,-84,4,41d20a_mov 41d214_xor 41d235_mov 41d23b_xor
+862,*,y,min,end,-58,4,41d257_mov 41d26e_xor 41d2a9_mov
+862,*,y,max,start,-7c,4,41d292_mov 41d299_xor 41d2b8_mov 41d2bb_xor
+862,6,z,min - 0.5,threshold,-b0,8,41cba9_fstp 41cbb2_fcomp 41cbc4_fcomp
+862,7,z,min - 0.5,threshold,-a8,8,41cd22_fstp 41cd2b_fcomp 41cd3d_fcomp
+862,,,,untouched,-a0,4,
+342,0,z,min,start,-28,4,41c61c_mov 41c623_xor 41c664_mov
+342,0,z,max,end,-8c,4,41c633_mov 41c64d_xor 41c669_mov 41c673_xor
+342,0,y,min,start,-24,4,41c69f_mov 41c6a6_xor 41c6e5_mov
+342,0,y,max,end,-64,4,41c6ba_mov 41c6d1_xor 41c6ea_mov 41c6f1_xor
+342,1,z,min,start,-4c,4,41c79e_mov 41c7a5_xor 41c7e4_mov
+342,1,z,max,end,-2c,4,41c7b9_mov 41c7d0_xor 41c7e9_mov 41c7f0_xor
+342,1,y,min,start,-40,4,41c819_mov 41c820_xor 41c85f_mov
+342,1,y,max,start,-34,4,41c844_mov 41c84b_xor 41c866_mov 41c869_xor
+342,2,z,min,start,-20,4,41c915_mov 41c91c_xor 41c95b_mov
+342,2,z,max,start,-3c,4,41c940_mov 41c947_xor 41c962_mov 41c965_xor
+342,2,x,min,start,-38,4,41c98c_mov 41c993_xor 41c9d0_mov
+342,2,x,max,start,-44,4,41c9b5_mov 41c9bc_xor 41c9d7_mov 41c9da_xor
+342,3,z,min,end,-48,4,41ca71_mov 41ca8e_xor 41cac9_mov
+342,3,z,max,end,-50,4,41caa2_mov 41cab9_xor 41cad4_mov 41cadb_xor
+342,3,x,min,end,-84,4,41caf3_mov 41cb0c_xor 41cb48_mov
+342,3,x,max,start,-18,4,41cb31_mov 41cb38_xor 41cb5a_mov 41cb5d_xor
+342,6,x,min,start,-60,4,41cc0a_mov 41cc11_xor 41cc4e_mov
+342,6,x,max,start,-70,4,41cc33_mov 41cc3a_xor 41cc55_mov 41cc58_xor
+342,6,y,min,end,-68,4,41cc71_mov 41cc88_xor 41ccc3_mov
+342,6,y,max,end,-54,4,41cc9c_mov 41ccb3_xor 41ccce_mov 41ccd5_xor
+342,7,x,min,end,-14,4,41cd73_mov 41cd89_xor 41cdc2_mov
+342,7,x,max,start,-30,4,41cdab_mov 41cdb2_xor 41cdd1_mov 41cdd4_xor
+342,7,y,min,end,-9c,4,41cded_mov 41ce07_xor 41ce4b_mov
+342,7,y,max,end,-94,4,41ce1e_mov 41ce38_xor 41ce59_mov 41ce63_xor
+342,5,z,min,end,-1c,4,41cf2a_mov 41cf47_xor 41cf82_mov
+342,5,z,max,start,-10,4,41cf6b_mov 41cf72_xor 41cf91_mov 41cf94_xor
+342,5,x,min,start,-74,4,41cfbb_mov 41cfc2_xor 41cfff_mov
+342,5,x,max,start,-6c,4,41cfe4_mov 41cfeb_xor 41d006_mov 41d009_xor
+342,5,y,min,start,-7c,4,41d032_mov 41d039_xor 41d078_mov
+342,5,y,max,start,-78,4,41d05d_mov 41d064_xor 41d07f_mov 41d082_xor
+342,*,z,min,start,-a0,4,41d153_mov 41d15d_xor 41d1a5_mov
+342,*,z,max,start,-98,4,41d184_mov 41d18e_xor 41d1af_mov 41d1b5_xor
+342,*,x,min,start,-90,4,41d1df_mov 41d1e9_xor 41d22f_mov
+342,*,x,max,start,-88,4,41d20e_mov 41d218_xor 41d239_mov 41d23f_xor
+342,*,y,min,end,-5c,4,41d25b_mov 41d272_xor 41d2ad_mov
+342,*,y,max,start,-80,4,41d296_mov 41d29d_xor 41d2bc_mov 41d2bf_xor
+342,6,z,min - 0.5,threshold,-b4,8,41cbae_fstp 41cbb7_fcomp 41cbc9_fcomp
+342,7,z,min - 0.5,threshold,-ac,8,41cd27_fstp 41cd30_fcomp 41cd42_fcomp
+342,,,,untouched,-58,4,
+342,,,,untouched,-a4,4,
+208,0,z,min,start,-28,4,41c61c_mov 41c623_xor 41c664_mov
+208,0,z,max,end,-88,4,41c633_mov 41c64d_xor 41c669_mov 41c673_xor
+208,0,y,min,start,-24,4,41c69f_mov 41c6a6_xor 41c6e5_mov
+208,0,y,max,end,-60,4,41c6ba_mov 41c6d1_xor 41c6ea_mov 41c6f1_xor
+208,1,z,min,start,-4c,4,41c79e_mov 41c7a5_xor 41c7e4_mov
+208,1,z,max,end,-2c,4,41c7b9_mov 41c7d0_xor 41c7e9_mov 41c7f0_xor
+208,1,y,min,start,-40,4,41c819_mov 41c820_xor 41c85f_mov
+208,1,y,max,start,-34,4,41c844_mov 41c84b_xor 41c866_mov 41c869_xor
+208,2,z,min,start,-20,4,41c915_mov 41c91c_xor 41c95b_mov
+208,2,z,max,start,-3c,4,41c940_mov 41c947_xor 41c962_mov 41c965_xor
+208,2,x,min,start,-38,4,41c98c_mov 41c993_xor 41c9d0_mov
+208,2,x,max,start,-44,4,41c9b5_mov 41c9bc_xor 41c9d7_mov 41c9da_xor
+208,3,z,min,end,-48,4,41ca71_mov 41ca8e_xor 41cac9_mov
+208,3,z,max,end,-50,4,41caa2_mov 41cab9_xor 41cad4_mov 41cadb_xor
+208,3,x,min,end,-80,4,41caf3_mov 41cb09_xor 41cb42_mov
+208,3,x,max,start,-18,4,41cb2b_mov 41cb32_xor 41cb51_mov 41cb54_xor
+208,6,x,min,start,-5c,4,41cc01_mov 41cc08_xor 41cc45_mov
+208,6,x,max,start,-6c,4,41cc2a_mov 41cc31_xor 41cc4c_mov 41cc4f_xor
+208,6,y,min,end,-64,4,41cc68_mov 41cc7f_xor 41ccba_mov
+208,6,y,max,end,-54,4,41cc93_mov 41ccaa_xor 41ccc5_mov 41cccc_xor
+208,7,x,min,end,-14,4,41cd6a_mov 41cd80_xor 41cdb9_mov
+208,7,x,max,start,-30,4,41cda2_mov 41cda9_xor 41cdc8_mov 41cdcb_xor
+208,7,y,min,end,-98,4,41cde4_mov 41cdfe_xor 41ce42_mov
+208,7,y,max,end,-90,4,41ce15_mov 41ce2f_xor 41ce50_mov 41ce5a_xor
+208,5,z,min,end,-1c,4,41cf21_mov 41cf3e_xor 41cf79_mov
+208,5,z,max,start,-10,4,41cf62_mov 41cf69_xor 41cf88_mov 41cf8b_xor
+208,5,x,min,start,-70,4,41cfb2_mov 41cfb9_xor 41cff6_mov
+208,5,x,max,start,-68,4,41cfdb_mov 41cfe2_xor 41cffd_mov 41d000_xor
+208,5,y,min,start,-78,4,41d029_mov 41d030_xor 41d06f_mov
+208,5,y,max,start,-74,4,41d054_mov 41d05b_xor 41d076_mov 41d079_xor
+208,*,z,min,start,-9c,4,41d156_mov 41d160_xor 41d1a8_mov
+208,*,z,max,start,-94,4,41d187_mov 41d191_xor 41d1b2_mov 41d1b8_xor
+208,*,x,min,start,-8c,4,41d1e2_mov 41d1ec_xor 41d232_mov
+208,*,x,max,start,-84,4,41d211_mov 41d21b_xor 41d23c_mov 41d242_xor
+208,*,y,min,end,-58,4,41d25e_mov 41d275_xor 41d2b0_mov
+208,*,y,max,start,-7c,4,41d299_mov 41d2a0_xor 41d2bf_mov 41d2c2_xor
+208,6,z,min - 0.5,threshold,-b0,8,41cba5_fstp 41cbae_fcomp 41cbc0_fcomp
+208,7,z,min - 0.5,threshold,-a8,8,41cd1e_fstp 41cd27_fcomp 41cd39_fcomp
+208,*,z,min - 5,end copy,-a0,4,41d12f_mov 41d135_fcomp

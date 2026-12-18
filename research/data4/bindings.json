@@ -1,0 +1,61 @@
+{
+  "command_size": {
+    "va": "00574af0",
+    "kind": "data",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "size": 4,
+    "aliases": [],
+    "provenance": "data4 scratch",
+    "evidence": "CMI int *outSize, SAVE version field"
+  },
+  "secondary_top": {
+    "va": "005991f4",
+    "kind": "data",
+    "status": "hypothesis",
+    "tu": "src/d3d/gfxtback.c",
+    "size": 4,
+    "aliases": [],
+    "provenance": "data4 scratch",
+    "evidence": "LevelStart +44 at 41b334, second-sky test, owner PUBDEF"
+  },
+  "secondary_bottom": {
+    "va": "00599204",
+    "kind": "data",
+    "status": "hypothesis",
+    "tu": "src/d3d/gfxtback.c",
+    "size": 4,
+    "aliases": [],
+    "provenance": "data4 scratch",
+    "evidence": "LevelStart +48 at 41b340, colour expansion, owner PUBDEF"
+  },
+  "thudnames": {
+    "va": "00490f00",
+    "kind": "data",
+    "status": "hypothesis",
+    "tu": "src/main/hud.c",
+    "size": 84,
+    "aliases": [],
+    "provenance": "data4 scratch",
+    "evidence": "PS1 HUD unit 27, 21 pointers to traversal HUD resources, 41b84a"
+  },
+  "fans": {
+    "va": "00572ce4",
+    "kind": "data",
+    "status": "hypothesis",
+    "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+    "provenance": "original",
+    "aliases": [],
+    "previous": {
+      "va": "00572ce4",
+      "kind": "data",
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+      "provenance": "research/crosswalk high",
+      "aliases": []
+    },
+    "name_class": "original",
+    "tu": "src/main/traverse.c",
+    "size": 2304
+  }
+}

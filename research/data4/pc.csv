@@ -1,0 +1,234 @@
+image,role,va,insn
+mdkd3d,msg,004257d5,"xor eax, eax"
+mdkd3d,msg,004257d7,fstp dword ptr [0x57ece0]
+mdkd3d,msg,004257dd,"mov dword ptr [0x57ece4], eax"
+mdkd3d,msg,004257e2,"mov dword ptr [0x57ecdc], eax"
+mdkd3d,msg,004257e7,"mov ebx, dword ptr [edx + 8]"
+mdkd3d,msg,004257ea,"lea ecx, [ebx + 1]"
+mdkd3d,msg,004257ed,"mov dword ptr [edx + 8], ecx"
+mdkd3d,msg,004257f0,"mov bl, byte ptr [ebx]"
+mdkd3d,msg,004257f2,"test bl, bl"
+mdkd3d,msg,004257f4,je 0x425846
+mdkd3d,msg,004257f6,"cmp bl, 0x5c"
+mdkd3d,msg,004257f9,je 0x42580c
+mdkd3d,msg,004257fb,"imul ecx, dword ptr [0x57ecdc], 0x24"
+mdkd3d,msg,00425802,inc eax
+mdkd3d,msg,00425803,"mov byte ptr [ecx + eax + 0x57ec8f], bl"
+mdkd3d,msg,0042580a,jmp 0x4257e7
+mdkd3d,msg,0042580c,"cmp byte ptr [ecx], 0x6e"
+mdkd3d,msg,0042580f,jne 0x4257fb
+mdkd3d,msg,00425811,inc ecx
+mdkd3d,msg,00425812,"mov dword ptr [edx + 8], ecx"
+mdkd3d,msg,00425815,"mov ebx, dword ptr [0x57ecdc]"
+mdkd3d,msg,0042581b,"imul ecx, ebx, 0x24"
+mdkd3d,msg,0042581e,"add ecx, eax"
+mdkd3d,msg,00425820,"cmp ebx, 1"
+mdkd3d,msg,00425823,je 0x42583e
+mdkd3d,msg,00425825,"xor al, al"
+mdkd3d,msg,00425827,"mov byte ptr [ecx + 0x57ec90], al"
+mdkd3d,msg,0042582d,"mov edi, dword ptr [0x57ecdc]"
+mdkd3d,msg,00425833,inc edi
+mdkd3d,msg,00425834,"xor eax, eax"
+mdkd3d,msg,00425836,"mov dword ptr [0x57ecdc], edi"
+mdkd3d,msg,0042583c,jmp 0x4257e7
+mdkd3d,msg,0042583e,"xor dl, dl"
+mdkd3d,msg,00425840,"mov byte ptr [ecx + 0x57ec90], dl"
+mdkd3d,msg,00425846,"mov ecx, dword ptr [0x57ecdc]"
+mdkd3d,msg,0042584c,"lea edx, [ecx*8]"
+mdkd3d,msg,00425853,"add edx, ecx"
+mdkd3d,msg,00425855,"xor bl, bl"
+mdkd3d,msg,00425857,"mov byte ptr [eax + edx*4 + 0x57ec90], bl"
+mdkd3d,msg,0042585e,inc dword ptr [0x57ecdc]
+mdk95,msg,0041ce9d,fstp dword ptr [0x54b7f4]
+mdk95,msg,0041cea3,"mov dword ptr [0x54b7ec], eax"
+mdk95,msg,0041cea8,"xor eax, eax"
+mdk95,msg,0041ceaa,"xor edx, edx"
+mdk95,msg,0041ceac,"mov dword ptr [0x54b7f8], eax"
+mdk95,msg,0041ceb1,"mov dword ptr [0x54b7f0], eax"
+mdk95,msg,0041ceb6,"mov ecx, dword ptr [ebx + 8]"
+mdk95,msg,0041ceb9,"lea eax, [ecx + 1]"
+mdk95,msg,0041cebc,"mov dword ptr [ebx + 8], eax"
+mdk95,msg,0041cebf,"mov cl, byte ptr [ecx]"
+mdk95,msg,0041cec1,"test cl, cl"
+mdk95,msg,0041cec3,je 0x41cf26
+mdk95,msg,0041cec5,"cmp cl, 0x5c"
+mdk95,msg,0041cec8,je 0x41cee3
+mdk95,msg,0041ceca,"mov esi, dword ptr [0x54b7f0]"
+mdk95,msg,0041ced0,"lea eax, [esi*8]"
+mdk95,msg,0041ced7,inc edx
+mdk95,msg,0041ced8,"add eax, esi"
+mdk95,msg,0041ceda,"mov byte ptr [edx + eax*4 + 0x54b7a3], cl"
+mdk95,msg,0041cee1,jmp 0x41ceb6
+mdk95,msg,0041cee3,"cmp byte ptr [eax], 0x6e"
+mdk95,msg,0041cee6,jne 0x41ceca
+mdk95,msg,0041cee8,inc eax
+mdk95,msg,0041cee9,"mov dword ptr [ebx + 8], eax"
+mdk95,msg,0041ceec,"mov esi, dword ptr [0x54b7f0]"
+mdk95,msg,0041cef2,"lea eax, [esi*8]"
+mdk95,msg,0041cef9,"add eax, esi"
+mdk95,msg,0041cefb,"shl eax, 2"
+mdk95,msg,0041cefe,"add eax, edx"
+mdk95,msg,0041cf00,"cmp esi, 1"
+mdk95,msg,0041cf03,je 0x41cf1e
+mdk95,msg,0041cf05,"xor dl, dl"
+mdk95,msg,0041cf07,"mov byte ptr [eax + 0x54b7a4], dl"
+mdk95,msg,0041cf0d,"mov edi, dword ptr [0x54b7f0]"
+mdk95,msg,0041cf13,inc edi
+mdk95,msg,0041cf14,"xor edx, edx"
+mdk95,msg,0041cf16,"mov dword ptr [0x54b7f0], edi"
+mdk95,msg,0041cf1c,jmp 0x41ceb6
+mdk95,msg,0041cf1e,"xor bl, bl"
+mdk95,msg,0041cf20,"mov byte ptr [eax + 0x54b7a4], bl"
+mdk95,msg,0041cf26,"mov ecx, dword ptr [0x54b7f0]"
+mdk95,msg,0041cf2c,"lea eax, [ecx*8]"
+mdk95,msg,0041cf33,"add eax, ecx"
+mdk95,msg,0041cf35,"xor bh, bh"
+mdk95,msg,0041cf37,"mov byte ptr [edx + eax*4 + 0x54b7a4], bh"
+mdk95,msg,0041cf3e,inc dword ptr [0x54b7f0]
+mdk3dfx,msg,0041d050,"mov dword ptr [0x5439e0], eax"
+mdk3dfx,msg,0041d055,"xor eax, eax"
+mdk3dfx,msg,0041d057,fstp dword ptr [0x5439e8]
+mdk3dfx,msg,0041d05d,"mov dword ptr [0x5439ec], eax"
+mdk3dfx,msg,0041d062,"mov dword ptr [0x5439e4], eax"
+mdk3dfx,msg,0041d067,"mov ebx, dword ptr [edx + 8]"
+mdk3dfx,msg,0041d06a,"lea ecx, [ebx + 1]"
+mdk3dfx,msg,0041d06d,"mov dword ptr [edx + 8], ecx"
+mdk3dfx,msg,0041d070,"mov bl, byte ptr [ebx]"
+mdk3dfx,msg,0041d072,"test bl, bl"
+mdk3dfx,msg,0041d074,je 0x41d0c6
+mdk3dfx,msg,0041d076,"cmp bl, 0x5c"
+mdk3dfx,msg,0041d079,je 0x41d08c
+mdk3dfx,msg,0041d07b,"imul ecx, dword ptr [0x5439e4], 0x24"
+mdk3dfx,msg,0041d082,inc eax
+mdk3dfx,msg,0041d083,"mov byte ptr [ecx + eax + 0x543997], bl"
+mdk3dfx,msg,0041d08a,jmp 0x41d067
+mdk3dfx,msg,0041d08c,"cmp byte ptr [ecx], 0x6e"
+mdk3dfx,msg,0041d08f,jne 0x41d07b
+mdk3dfx,msg,0041d091,inc ecx
+mdk3dfx,msg,0041d092,"mov dword ptr [edx + 8], ecx"
+mdk3dfx,msg,0041d095,"mov ebx, dword ptr [0x5439e4]"
+mdk3dfx,msg,0041d09b,"imul ecx, ebx, 0x24"
+mdk3dfx,msg,0041d09e,"add ecx, eax"
+mdk3dfx,msg,0041d0a0,"cmp ebx, 1"
+mdk3dfx,msg,0041d0a3,je 0x41d0be
+mdk3dfx,msg,0041d0a5,"xor al, al"
+mdk3dfx,msg,0041d0a7,"mov byte ptr [ecx + 0x543998], al"
+mdk3dfx,msg,0041d0ad,"mov edi, dword ptr [0x5439e4]"
+mdk3dfx,msg,0041d0b3,inc edi
+mdk3dfx,msg,0041d0b4,"xor eax, eax"
+mdk3dfx,msg,0041d0b6,"mov dword ptr [0x5439e4], edi"
+mdk3dfx,msg,0041d0bc,jmp 0x41d067
+mdk3dfx,msg,0041d0be,"xor dl, dl"
+mdk3dfx,msg,0041d0c0,"mov byte ptr [ecx + 0x543998], dl"
+mdk3dfx,msg,0041d0c6,"mov ecx, dword ptr [0x5439e4]"
+mdk3dfx,msg,0041d0cc,"lea edx, [ecx*8]"
+mdk3dfx,msg,0041d0d3,"add edx, ecx"
+mdk3dfx,msg,0041d0d5,"xor bl, bl"
+mdk3dfx,msg,0041d0d7,"mov byte ptr [eax + edx*4 + 0x543998], bl"
+mdk3dfx,msg,0041d0de,inc dword ptr [0x5439e4]
+mdk3dfx,GIF,00418520,push ebp
+mdk3dfx,GIF,00418521,"mov ebp, esp"
+mdk3dfx,GIF,00418523,push edx
+mdk3dfx,GIF,00418524,"mov edx, eax"
+mdk3dfx,GIF,00418526,"mov eax, dword ptr [0x53997c]"
+mdk3dfx,GIF,0041852b,inc eax
+mdk3dfx,GIF,0041852c,"mov byte ptr [eax + 0x539877], dl"
+mdk3dfx,GIF,00418532,"mov dword ptr [0x53997c], eax"
+mdk3dfx,GIF,00418537,"cmp eax, 0xfe"
+mdk3dfx,GIF,0041853c,jge 0x418544
+mdkd3d,packet,00424b85,"mov dword ptr [0x57ec48], eax"
+mdkd3d,packet,00424b8a,"mov bl, byte ptr [0x491188]"
+mdkd3d,packet,00424b90,"mov eax, dword ptr [ebp - 0x10]"
+mdkd3d,packet,00424b93,"test bl, 1"
+mdkd3d,packet,00424b96,je 0x424b9b
+mdkd3d,packet,00424b98,"add eax, 0x20"
+mdkd3d,packet,00424b9b,"add eax, 0x28"
+mdkd3d,packet,00424b9e,call 0x47adcb
+mdkd3d,packet,00424ba3,"mov ecx, eax"
+mdkd3d,packet,00424ba5,"test eax, eax"
+mdkd3d,packet,00424ba7,je 0x424c3a
+mdkd3d,packet,00424bad,"mov dword ptr [eax], 0x12345678"
+mdkd3d,packet,00424bb3,"mov eax, dword ptr [ebp - 0x10]"
+mdkd3d,packet,00424bb6,"mov dword ptr [ecx + 4], eax"
+mdkd3d,packet,00424bb9,"lea eax, [ecx + 0x10]"
+mdkd3d,packet,00424bbc,"mov ebx, edx"
+mdkd3d,packet,00424bbe,"mov edx, eax"
+mdkd3d,packet,00424bc0,"mov eax, 0x14"
+mdkd3d,packet,00424bc5,call 0x424a54
+mdkd3d,packet,00424bca,"xor eax, eax"
+mdkd3d,packet,00424bcc,"mov dword ptr [ecx + 8], 0x57ec64"
+mdkd3d,packet,00424bd3,"mov ax, si"
+mdkd3d,packet,00424bd6,"mov dword ptr [ecx + 0x24], eax"
+mdkd3d,packet,00424bd9,"mov eax, dword ptr [0x57ec70]"
+mdkd3d,packet,00424bde,"mov dword ptr [ecx + 0xc], eax"
+mdkd3d,packet,00424be1,"mov dword ptr [eax + 8], ecx"
+mdkd3d,packet,00424be4,"mov bh, byte ptr [0x491188]"
+mdkd3d,packet,00424bea,"mov dword ptr [0x57ec70], ecx"
+mdkd3d,packet,00424bf0,"lea edx, [ecx + 0x28]"
+mdk95,packet,0041c115,"mov dword ptr [0x54b75c], eax"
+mdk95,packet,0041c11a,"mov bl, byte ptr [0x49aa5c]"
+mdk95,packet,0041c120,"mov eax, dword ptr [ebp - 0x10]"
+mdk95,packet,0041c123,"test bl, 1"
+mdk95,packet,0041c126,je 0x41c12b
+mdk95,packet,0041c128,"add eax, 0x20"
+mdk95,packet,0041c12b,"add eax, 0x28"
+mdk95,packet,0041c12e,call 0x47ebab
+mdk95,packet,0041c133,"mov ecx, eax"
+mdk95,packet,0041c135,"test eax, eax"
+mdk95,packet,0041c137,je 0x41c1ca
+mdk95,packet,0041c13d,"mov dword ptr [eax], 0x12345678"
+mdk95,packet,0041c143,"mov eax, dword ptr [ebp - 0x10]"
+mdk95,packet,0041c146,"mov dword ptr [ecx + 4], eax"
+mdk95,packet,0041c149,"lea eax, [ecx + 0x10]"
+mdk95,packet,0041c14c,"mov ebx, edx"
+mdk95,packet,0041c14e,"mov edx, eax"
+mdk95,packet,0041c150,"mov eax, 0x14"
+mdk95,packet,0041c155,call 0x41bfe4
+mdk95,packet,0041c15a,"xor eax, eax"
+mdk95,packet,0041c15c,"mov dword ptr [ecx + 8], 0x54b778"
+mdk95,packet,0041c163,"mov ax, si"
+mdk95,packet,0041c166,"mov dword ptr [ecx + 0x24], eax"
+mdk95,packet,0041c169,"mov eax, dword ptr [0x54b784]"
+mdk95,packet,0041c16e,"mov dword ptr [ecx + 0xc], eax"
+mdk95,packet,0041c171,"mov dword ptr [eax + 8], ecx"
+mdk95,packet,0041c174,"mov bh, byte ptr [0x49aa5c]"
+mdk95,packet,0041c17a,"mov dword ptr [0x54b784], ecx"
+mdk95,packet,0041c180,"lea edx, [ecx + 0x28]"
+mdk3dfx,packet,004174f5,"mov dword ptr [0x539830], eax"
+mdk3dfx,packet,004174fa,"mov bl, byte ptr [0x491734]"
+mdk3dfx,packet,00417500,"mov eax, dword ptr [ebp - 0x10]"
+mdk3dfx,packet,00417503,"test bl, 1"
+mdk3dfx,packet,00417506,je 0x41750b
+mdk3dfx,packet,00417508,"add eax, 0x20"
+mdk3dfx,packet,0041750b,"add eax, 0x28"
+mdk3dfx,packet,0041750e,call 0x4759b4
+mdk3dfx,packet,00417513,"mov ecx, eax"
+mdk3dfx,packet,00417515,"test eax, eax"
+mdk3dfx,packet,00417517,je 0x4175aa
+mdk3dfx,packet,0041751d,"mov dword ptr [eax], 0x12345678"
+mdk3dfx,packet,00417523,"mov eax, dword ptr [ebp - 0x10]"
+mdk3dfx,packet,00417526,"mov dword ptr [ecx + 4], eax"
+mdk3dfx,packet,00417529,"lea eax, [ecx + 0x10]"
+mdk3dfx,packet,0041752c,"mov ebx, edx"
+mdk3dfx,packet,0041752e,"mov edx, eax"
+mdk3dfx,packet,00417530,"mov eax, 0x14"
+mdk3dfx,packet,00417535,call 0x4173c4
+mdk3dfx,packet,0041753a,"xor eax, eax"
+mdk3dfx,packet,0041753c,"mov dword ptr [ecx + 8], 0x53984c"
+mdk3dfx,packet,00417543,"mov ax, si"
+mdk3dfx,packet,00417546,"mov dword ptr [ecx + 0x24], eax"
+mdk3dfx,packet,00417549,"mov eax, dword ptr [0x539858]"
+mdk3dfx,packet,0041754e,"mov dword ptr [ecx + 0xc], eax"
+mdk3dfx,packet,00417551,"mov dword ptr [eax + 8], ecx"
+mdk3dfx,packet,00417554,"mov bh, byte ptr [0x491734]"
+mdk3dfx,packet,0041755a,"mov dword ptr [0x539858], ecx"
+mdk3dfx,packet,00417560,"lea edx, [ecx + 0x28]"
+mdk95,sky,0047a8c9,"cmp dword ptr [0x54ec98], 0"
+mdk95,sky,0047a8d0,je 0x47a99a
+mdk95,sky,0047a8d6,"mov edx, dword ptr [0x54c6b8]"
+mdk95,sky,0047a8dc,"add edx, dword ptr [0x54ec94]"
+mdk95,sky,0047a8e2,"add edx, eax"
+mdk95,sky,0047a8e4,"mov eax, dword ptr [0x54eca0]"
+mdk95,sky,0047a8e9,"mov dword ptr [ebp - 0x38], eax"
+mdk95,sky,0047a8ec,"mov eax, dword ptr [0x54ecb0]"
+mdk95,sky,0047a8f1,"mov dword ptr [ebp - 0x18], edx"

@@ -1,0 +1,163 @@
+{
+  "0047070c": {
+    "name": "write_palette_",
+    "tu": "src/d3d/palette.c",
+    "candidate": "candidates/alloc1/ready/0047070c.c",
+    "sha256": "c02c6f49515715f7e8aa32c22dfd5915669d62ca6cec8633ccb3c951d08589ce",
+    "score": 0,
+    "differing": 0,
+    "extent": 420,
+    "oracle": 420,
+    "gate": "STRICT",
+    "peers": 14,
+    "lost": [],
+    "issues": [],
+    "missing": [],
+    "resolved": 6,
+    "stability": {
+      "fecce7d9101e": 120
+    },
+    "controls_size_score_bytes_distance": {
+      "final": [
+        420,
+        0,
+        0,
+        0
+      ],
+      "byte RGB": [
+        420,
+        27,
+        11,
+        4
+      ],
+      "byte channel": [
+        412,
+        647,
+        135,
+        124
+      ],
+      "int channel": [
+        420,
+        15,
+        7,
+        2
+      ],
+      "direct output": [
+        412,
+        647,
+        135,
+        124
+      ],
+      "single raw": [
+        420,
+        50,
+        22,
+        7
+      ]
+    },
+    "missing_probe": {
+      "stored": 901,
+      "objects": 516,
+      "edits": 611,
+      "best": 12,
+      "lost": 25
+    },
+    "round1": [
+      {
+        "baseline": 12,
+        "best": 12,
+        "variants": 8555
+      },
+      {
+        "baseline": 14,
+        "best": 14,
+        "variants": 8408
+      }
+    ]
+  },
+  "00433b50": {
+    "name": "STREAM_init_",
+    "tu": "src/main/stream.c",
+    "candidate": "candidates/alloc1/near/00433b50.c",
+    "sha256": "54f0d71b0f8d37779ce43a806896c41beaa87712ba51f9be9f9c335ae9459440",
+    "score": 22,
+    "differing": 6,
+    "extent": 3168,
+    "oracle": 3168,
+    "gate": "DIFF",
+    "peers": 29,
+    "lost": [],
+    "issues": [
+      "HIGHLOW mismatch at ['0x434327', '0x434328']",
+      "byte mismatch at +7cc"
+    ],
+    "missing": [
+      "00434163 _colour_ramp",
+      "0043416d _colour_ramp",
+      "00434178 _colour_ramp",
+      "00434187 _colour_ramp",
+      "00434193 _colour_ramp",
+      "0043419f _colour_ramp",
+      "004341c2 _colour_ramp"
+    ],
+    "resolved": 295,
+    "stability": {
+      "f18fd8f2b634": 12
+    },
+    "missing_probe": {
+      "stored": 524,
+      "objects": 707,
+      "edits": 1655,
+      "best": 22,
+      "lost": 26
+    },
+    "round1": [
+      {
+        "baseline": 22,
+        "best": 22,
+        "variants": 2314
+      }
+    ]
+  },
+  "004174d0": {
+    "name": "calc_camera_",
+    "tu": "src/main/traverse.c",
+    "candidate": "candidates/alloc1/near/004174d0.c",
+    "sha256": "1b3302695c037d7d681b75cf7da7f976be9a540ea51c80d15e94c8ca34bcd1a9",
+    "score": 39,
+    "differing": 23,
+    "extent": 2584,
+    "oracle": 2584,
+    "gate": "DIFF",
+    "peers": 56,
+    "lost": [],
+    "issues": [
+      "independent DIFF in data-site peer",
+      "byte mismatch at +154"
+    ],
+    "missing": [],
+    "resolved": 211,
+    "stability": {
+      "5ec9f2e33ed0": 12
+    },
+    "missing_probe": {
+      "stored": 5946,
+      "objects": 2423,
+      "edits": 3000,
+      "best": 39,
+      "lost": 3
+    },
+    "round1": [
+      {
+        "baseline": 39,
+        "best": 39,
+        "variants": 2992
+      },
+      {
+        "baseline": 45,
+        "best": 45,
+        "variants": 2974
+      }
+    ]
+  }
+}

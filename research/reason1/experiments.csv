@@ -1,0 +1,138 @@
+set,class,hypothesis,score,distance,body_sha1_prefix
+causes,N,store_palette setup with channel reloads,807,179,84e4694011
+causes,N,remap computed first and still live at RGB scale,914,205,f40c509ee3
+causes,N,remap base live over RGB setup,807,179,19516a0914
+causes,N,offset remap into initialized base,807,179,64838ee290
+causes,N,RGB base live over remap scale,914,205,184684d7d1
+causes,N,offsets together after both bases,807,179,031402e29b
+causes,N,RGB and remap bases from palette origin,914,205,dc8e5875af
+causes,N,separate table base in setup,807,179,00532a013c
+causes,N,start saved as first entry before both offsets,807,179,076899abc2
+causes,M,remap cursor from RGB index,551,92,7b2e64dca3
+causes,M,RGB cursor from remap index,1230,267,34254e38be
+causes,N,byte addressing remap by doubled index,922,203,8fff02e54d
+causes,M,RGB byte offset and derived word offset,900,189,1e620bf370
+causes,M,single word offset scales both arrays,,,7ede6e9929
+causes,N,remap address in loop initializer,807,179,4933b1e732
+causes,M,remap address from loop entry index,968,202,e955a0dad5
+causes,M,remap and RGB both offset by active index,761,144,1a579be99f
+causes,N,remap indexed from palette origin per iteration,972,220,6bf4d87575
+causes,N,remap indexed by advancing index from start,912,191,9c9cbb6f25
+causes,N,word cursor computed from table and per-iteration index,972,220,4397a808e1
+causes,N,two cursors in local scope for positive count,1219,266,79bf564d00
+causes,M,dirty range from original loop bound,1295,280,2e5a8250fa
+s2,M,word byte offset start + start,521,106,b557651057
+s2,M,word byte offset start * 2,312,56,8f6b49f9af
+s2,M,word byte offset start << 1,312,56,b6de0fabb2
+s2,M,word byte offset start * sizeof(unsigned short),312,56,c8ac568db7
+s2,M,named byte offset start * sizeof(unsigned short),328,59,f2a03588ce
+s2,M,named byte offset start + start,817,179,f0fa41565b
+s2,N,saved first dirty index,366,68,103cfd624d
+s2,N,first index for table pair,312,56,26eaebb38b
+s2,M,reversed cursors,351,66,7cd89a212c
+s2,N,table base with paired cursors,312,56,93254c2497
+s2,M,use original start to report and double byte index for remap,817,179,1d888c122a
+s2,M,common offset for RGB and remap tables,534,111,6cdc732276
+s2,N,remap pointer as word base plus offset after RGB,807,179,91096c1636
+s2,N,RGB cursor via start indexed first entry,312,56,4111e9ae9d
+s2,N,same source as store_palette and loop counter at top,328,59,9d23980df9
+s2,N,direct store and counter before both cursors,328,59,2820f83eca
+s3,N,direct copy direct,374,71,cbb920a3e5
+s3,N,direct copy word,374,71,e65d8daff7
+s3,N,direct copy unsigned,885,199,38404ee72c
+s3,N,direct copy truncate,374,71,42e9ea20d8
+s3,N,direct copy wordSlot,374,71,e9b45e6d43
+s3,N,direct copy short,374,71,eb1946b9ef
+s3,N,byte reload direct,1119,256,6bec5d9774
+s3,N,byte reload word,1119,256,f4aa6c2278
+s3,N,byte reload unsigned,328,59,e101b9b84a
+s3,N,byte reload truncate,1119,256,b273a74a8e
+s3,N,byte reload wordSlot,919,206,a4ece6eb63
+s3,N,byte reload short,328,59,91ddfe7add
+s3,N,int reload direct,328,59,b5c7d1e207
+s3,N,int reload word,328,59,aadb7c2dff
+s3,N,int reload unsigned,312,56,9a0868ea42
+s3,N,int reload truncate,328,59,48e991a928
+s3,N,int reload wordSlot,328,59,c766d39cbd
+s3,N,int reload short,328,59,51aa4e29ef
+s4,N,named channel reloads,885,199,5ad2c80209
+s4,N,named channel reloads R,486,99,a66cb78032
+s4,N,named channel reloads G,486,99,9884df8a44
+s4,N,named channel reloads RG,1147,264,7488f1a00a
+s4,N,named channel reloads B,486,99,d78134ae2d
+s4,N,named channel reloads RB,1147,264,933b1b66b5
+s4,N,named channel reloads GB,1147,264,75c77a09b4
+s4,N,named channel reloads RGB,374,71,32a0dafba6
+s4,N,channel reuse channel channel channel,21,3,7a09dda014
+s4,N,channel reuse channel channel blue,374,71,a6ce7d4d11
+s4,N,channel reuse red channel channel,1119,256,f84bd11e3e
+s4,N,channel reuse channel green channel,1119,256,a00f773a53
+s4,N,all channel locals with packed,374,71,b52e1f51e3
+s4,N,shared byte channel with packed,21,3,fa7c954252
+s4,N,all channel locals with slot,1232,263,36756f40e8
+s4,N,shared byte channel with slot,930,193,300df8befc
+s4,N,all channel locals with packblock,374,71,ed6a0d5ecb
+s4,N,shared byte channel with packblock,21,3,0f24be0062
+s4,N,all channel locals with late,374,71,4ef90ccf9a
+s4,N,shared byte channel with late,21,3,6bed89c77b
+s4,N,pack from reuse and copy 7,640,121,9335a30185
+s4,N,pack from locals and copy 0,2023,465,318a8b4ab1
+s4,N,"pack from locals and copy ['channel', 'channel', 'channel']",407,63,61e4c139b5
+s4,N,outer RGB and call result,358,68,81c54a4d09
+s4,N,use visible slot then advance,781,173,e9686fcb5a
+s5,N,outer word result and shared byte,21,3,48f1468164
+s5,N,outer word result and inner byte,21,3,04efdc2881
+s5,M,one word for packed and each channel,885,199,cfe0642018
+s5,M,one word for packed and red only,551,101,b7edc2e13d
+s5,N,byte temporary across first two channels and third direct,21,3,562ee0762e
+s5,N,byte reload for first and last only,21,3,7fdd163c6f
+s5,N,byte reload for two tail channels,21,3,61f68b22aa
+s5,N,word temporary and three direct stores,885,199,162ed6465e
+s5,N,copy through word channel,1119,256,b8947adac5
+s5,M,word result shared across all writes in loop,1153,265,6465261b70
+s5,M,word result converted in assignment to entry,21,3,1429b3d16f
+s5,N,named red argument,1203,260,874261e980
+s5,M,shared byte includes red argument,861,193,30593662cd
+s5,N,named green argument,1223,283,5bb2835e30
+s5,M,shared byte includes green argument,610,108,aac4fa3d21
+s5,N,named blue argument,1212,280,4a0d81e345
+s5,M,shared byte includes blue argument,288,39,4007ed4d1b
+s5,N,short for red argument and byte channel,294,33,c911c3651f
+s5,M,two independent word and byte scopes,21,3,b1a66707d6
+s5,N,RGB reader and word result initialized together,358,68,2891d02464
+s5,N,unpacking channels in inner block after word assignment,21,3,3df7c1291f
+s5,N,word result in scope of call and outer channel,21,3,a0a46da34e
+s5,N,word and byte copies with immediate remap write,21,3,0bccecb3f6
+final,N,"paired red/blue and green word reloads, consistent 16-bit return",0,0,fb5b4ca57a
+control,N,build\reason1\exact\004709d8.c final,0,0,
+control,N,build\reason1\exact\004709d8.c byte reloads,919,206,
+control,N,build\reason1\exact\004709d8.c single word,919,206,
+control,N,build\reason1\exact\004709d8.c int reloads,312,56,
+control,N,build\reason1\exact\004709d8.c direct,697,152,
+control,N,build\reason1\exact\004709d8.c Red direct,358,68,
+control,N,build\reason1\exact\004709d8.c Green direct,919,206,
+control,N,build\reason1\exact\004709d8.c Blue direct,358,68,
+control,N,src\d3d\palette.c final,312,56,
+control,N,src\d3d\palette.c byte reloads,328,59,
+control,N,src\d3d\palette.c single word,328,59,
+control,N,src\d3d\palette.c int reloads,328,59,
+control,N,src\d3d\palette.c direct,374,71,
+control,N,src\d3d\palette.c Red direct,358,68,
+control,N,src\d3d\palette.c Green direct,328,59,
+control,N,src\d3d\palette.c Blue direct,358,68,
+control,N,build\reason1\exact\004709d8.c write_palette src/d3d/palette.c,1129,231,
+control,M,build\reason1\exact\004709d8.c write_palette build/best/0047070c.c,33,5,
+control,N,build\reason1\exact\004709d8.c write_palette build/struct1/5.nat21.c,217,32,
+control,N,src\d3d\palette.c write_palette src/d3d/palette.c,1181,244,
+control,M,src\d3d\palette.c write_palette build/best/0047070c.c,12,2,
+control,N,src\d3d\palette.c write_palette build/struct1/5.nat21.c,15,2,
+stored,S,indexed form with unset cursors (struct1 record),206,,
+s2 spelling,S,preincrement writes slot start + 1 initially,293,,
+bytype,M,"uneven a b b component reloads, raw search result",0,,
+word,N,direct 16-bit return and one byte reload,21,,
+wordsearch,M,"filtered spelling walk, 72737 variants, one layout",21,,
+reorder,N,three displaced stack homes remain,21,,
+mixed,M,inner temporary for green and blue only,15,,
+members,M,"plain TU, grouping dirty fields",312,,
+members,M,"stored 312, grouping test",312,,
+members,M,"word callback, grouping test",21,,

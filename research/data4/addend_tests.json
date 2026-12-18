@@ -1,0 +1,521 @@
+{
+  "external": {
+    "sha256": "fa5e84b56077b9b5484da00c86ba3f6028991bbbb81cc53aa3311f97015a264d",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": true,
+    "gate_error": null,
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ]
+  },
+  "message": {
+    "sha256": "b288a3c3efe5d8066c0c3c98bea4ea2f7f4f8c8202cfa3bd3ec74f7386093064",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": "out-of-range offset at 00425806",
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ]
+        },
+        "src/main/message.c": {
+          "size": 144,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ],
+          "previous": "src/main/mem.c",
+          "excess": 4,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "msgpre": {
+    "sha256": "070ec6cdf6a83723854124cc25d1df520afd205b1c9228da45c4f59df2fe65f8",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": "out-of-range offset at 00425806",
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ]
+        },
+        "src/main/message.c": {
+          "size": 144,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ],
+          "previous": "src/main/mem.c",
+          "excess": 4,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "msgzero": {
+    "sha256": "86abdfd26f349857f06d37effd959bf7c33469e2e71bef17708d4a71cd85dce0",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": "out-of-range offset at 00425806",
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ]
+        },
+        "src/main/message.c": {
+          "size": 144,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ],
+          "previous": "src/main/mem.c",
+          "excess": 4,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "msg16": {
+    "sha256": "cb23b42c4e5c4da63b43a15aa8db9c747b5e5500ff70e29869472e7c8c963105",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": "out-of-range offset at 00425806",
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": []
+        },
+        "src/main/message.c": {
+          "size": 144,
+          "alignment": 16,
+          "base": 5762192,
+          "errors": [],
+          "previous": "src/main/mem.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "msgprefix": {
+    "sha256": "ec491ab4a5d91b7eceb36d4164a86704ba274d3d8493c546e7c7b833665393e1",
+    "text_size": 1184,
+    "same_text": false,
+    "first_raw_change": "00425410",
+    "same_fixups": false,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent HandleMessages_ (byte mismatch at +29)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "00000003",
+        "signed": 3,
+        "target": "_display",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": null,
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": []
+        },
+        "src/main/message.c": {
+          "size": 148,
+          "alignment": 4,
+          "base": 5762188,
+          "errors": [],
+          "previous": "src/main/mem.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "msgseparate": {
+    "sha256": "eb3f9f407dc5548e0164c86a9d2b34486e1baeb288d40eb9a70e8e99715d3bcb",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": "out-of-range offset at 00425806",
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ]
+        },
+        "src/main/message.c": {
+          "size": 148,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)",
+            "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+          ],
+          "previous": "src/main/mem.c",
+          "excess": 4,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [
+            "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+          ],
+          "previous": "src/main/message.c",
+          "excess": -16,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "msginc": {
+    "sha256": "e3677fbd6970745dd19b65e0008431e5de60507845a3a66e2a11e06e30760c5a",
+    "text_size": 1188,
+    "same_text": false,
+    "first_raw_change": "0042549d",
+    "same_fixups": false,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent HandleMessages_ (independent DIFF in data-site peer, extent 1036 != 1032)",
+    "fields": 58,
+    "matched_fields": 47,
+    "negative": [],
+    "at_425806": []
+  },
+  "msgflat": {
+    "sha256": "59a6521780afa5d226d4955dd17ba4af6afe659f5469a3c7ddb67b55bc166840",
+    "text_size": 1188,
+    "same_text": false,
+    "first_raw_change": "0042549d",
+    "same_fixups": false,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent HandleMessages_ (independent DIFF in data-site peer, extent 1036 != 1032)",
+    "fields": 58,
+    "matched_fields": 47,
+    "negative": [],
+    "at_425806": []
+  },
+  "msgqueue": {
+    "sha256": "d4d5fc7c9e05993710c6ef8c75ffd0e18a9bcf3b1b9e58a09ea3f62fc8e0d3b9",
+    "text_size": 1184,
+    "same_text": true,
+    "first_raw_change": null,
+    "same_fixups": true,
+    "text_fixups": 94,
+    "prepared": false,
+    "gate_error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+    "fields": 58,
+    "matched_fields": 58,
+    "negative": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "at_425806": [
+      {
+        "site": "00425806",
+        "reader": "HandleMessages_",
+        "raw": "ffffffff",
+        "signed": -1,
+        "target": "_msg",
+        "oracle": "0057ec8f",
+        "value_matches": true
+      }
+    ],
+    "conditional_only": {
+      "bss_agreement_error": "out-of-range offset at 00425806",
+      "order": {
+        "src/main/mem.c": {
+          "size": 68,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+          ]
+        },
+        "src/main/message.c": {
+          "size": 156,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [
+            "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)",
+            "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+          ],
+          "previous": "src/main/mem.c",
+          "excess": 4,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [
+            "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+          ],
+          "previous": "src/main/message.c",
+          "excess": -16,
+          "open_interval": false
+        }
+      }
+    }
+  }
+}

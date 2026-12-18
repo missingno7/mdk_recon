@@ -1,0 +1,1060 @@
+{
+  "base": "0d97297",
+  "score_model": "bsearch_try.py, scratch symbol hypotheses (bindings.json), independent bindings and bytes checked separately in combined.json",
+  "files": {
+    "candidates/data4/ready/0041b0c0.c": {
+      "sha256": "36487f7e521d748247296b4c4dcb5876df37f11af6e0951fe531155fcf06fdc4",
+      "source": "traverse-final.c",
+      "tu": "src/main/traverse.c"
+    },
+    "candidates/data4/ready/00424540.c": {
+      "sha256": "70c1ef5539ddf8fb546458adc20fd9a92c0f0e7a4121be07b89dc3b908ae4952",
+      "source": "mem.c",
+      "tu": "src/main/mem.c"
+    },
+    "candidates/data4/hud.c": {
+      "sha256": "f3cd2c23b8265363ebbbdf711366a9b11746778c54c07cc22d430fe3daedcc92",
+      "source": "hud.c",
+      "tu": "src/main/hud.c"
+    }
+  },
+  "scores": {
+    "mem.c": [
+      0,
+      0,
+      0,
+      16
+    ],
+    "traverse.c": [
+      55,
+      11,
+      11,
+      2472
+    ],
+    "natmin/base.c": [
+      85,
+      25,
+      15,
+      2472
+    ],
+    "traverse-final.c": [
+      0,
+      0,
+      0,
+      2472
+    ]
+  },
+  "columns": [
+    "score",
+    "different",
+    "distance",
+    "size"
+  ],
+  "rounds": [
+    {
+      "kin": 0,
+      "layouts": 0,
+      "target": "traversal_load_",
+      "va": "0041b0c0",
+      "tu": "src/main/traverse.c",
+      "src": "build\\data4\\state\\0041b0c0\\r1_0\\start.c",
+      "seconds": 170.4,
+      "variants": 1194,
+      "objects": 594,
+      "generations": 1,
+      "baseline": [
+        55,
+        11,
+        11
+      ],
+      "seeded": 55,
+      "best": 55,
+      "hits": 0,
+      "bound": 0
+    },
+    {
+      "kin": 0,
+      "layouts": 0,
+      "target": "traversal_load_",
+      "va": "0041b0c0",
+      "tu": "src/main/traverse.c",
+      "src": "build\\data4\\state\\0041b0c0\\r1_1\\start.c",
+      "seconds": 209.6,
+      "variants": 1793,
+      "objects": 803,
+      "generations": 2,
+      "baseline": [
+        108,
+        28,
+        20
+      ],
+      "seeded": 108,
+      "best": 55,
+      "hits": 0,
+      "bound": 0
+    }
+  ],
+  "trials": [
+    {
+      "sha": "649d12980a",
+      "label": "base",
+      "score": 55,
+      "distance": 11,
+      "round": 1
+    },
+    {
+      "sha": "7c4f579681",
+      "label": "initialize name from hot",
+      "score": 55,
+      "distance": 11,
+      "round": 1
+    },
+    {
+      "sha": "4a9b90f811",
+      "label": "PS1 outer both",
+      "score": 108,
+      "distance": 20,
+      "round": 1
+    },
+    {
+      "sha": "9ee297e60d",
+      "label": "PS1 outer both and al2 for lookups",
+      "score": 3016,
+      "distance": 371,
+      "round": 1
+    },
+    {
+      "sha": "53ccf15d03",
+      "label": "PS1 outer name",
+      "score": 108,
+      "distance": 20,
+      "round": 1
+    },
+    {
+      "sha": "eddc0c1deb",
+      "label": "PS1 outer name and al2 for lookups",
+      "score": 3136,
+      "distance": 392,
+      "round": 1
+    },
+    {
+      "sha": "d7967042f9",
+      "label": "PS1 outer hot",
+      "score": 108,
+      "distance": 20,
+      "round": 1
+    },
+    {
+      "sha": "edd2ed3b7d",
+      "label": "PS1 outer hot and al2 for lookups",
+      "score": 3132,
+      "distance": 391,
+      "round": 1
+    },
+    {
+      "sha": "ccd255d464",
+      "label": "reuse debris inner",
+      "score": 3275,
+      "distance": 428,
+      "round": 1
+    },
+    {
+      "sha": "4afa946119",
+      "label": "reuse debris outer",
+      "score": 3164,
+      "distance": 399,
+      "round": 1
+    },
+    {
+      "sha": "2e325380c1",
+      "label": "reuse arena index",
+      "score": 4105,
+      "distance": 655,
+      "round": 1
+    },
+    {
+      "sha": "52f7af3817",
+      "label": "reuse different indices",
+      "score": 1498,
+      "distance": 184,
+      "round": 1
+    },
+    {
+      "sha": "345ef42dd4",
+      "label": "reuse different reverse",
+      "score": 846,
+      "distance": 161,
+      "round": 1
+    },
+    {
+      "sha": "c9fa198030",
+      "label": "advance hot pointer with hn",
+      "score": 3050,
+      "distance": 464,
+      "round": 1
+    },
+    {
+      "sha": "fec5438a4c",
+      "label": "array lookup by pointer in both arms",
+      "score": 3871,
+      "distance": 755,
+      "round": 1
+    },
+    {
+      "sha": "d68a1a8762",
+      "label": "use position union",
+      "score": 55,
+      "distance": 11,
+      "round": 1
+    },
+    {
+      "sha": "93fb376551",
+      "label": "separate PS1 alpha and loop locals",
+      "score": 3222,
+      "distance": 414,
+      "round": 1
+    },
+    {
+      "sha": "41bc56e6bf",
+      "label": "PS1 inner local colours",
+      "score": 4098,
+      "distance": 654,
+      "round": 1
+    },
+    {
+      "sha": "85d7bb38d3",
+      "label": "shared string scratch",
+      "score": 3310,
+      "distance": 584,
+      "round": 1
+    },
+    {
+      "sha": "757fc9bcb3",
+      "label": "reuse string pointer for debris",
+      "score": 3879,
+      "distance": 683,
+      "round": 1
+    },
+    {
+      "sha": "3b2c2a0c18",
+      "label": "name / name",
+      "score": 3902,
+      "distance": 599,
+      "round": 2
+    },
+    {
+      "sha": "ba62637a37",
+      "label": "assigned / assigned",
+      "score": 4662,
+      "distance": 789,
+      "round": 2
+    },
+    {
+      "sha": "aa23e5fec8",
+      "label": "inline / inline",
+      "score": 432,
+      "distance": 46,
+      "round": 2
+    },
+    {
+      "sha": "2b9821d5a7",
+      "label": "inline / outer",
+      "score": 216,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "dea7cb28ec",
+      "label": "outer / inline",
+      "score": 148,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "e35eec5e82",
+      "label": "point / point",
+      "score": 3902,
+      "distance": 599,
+      "round": 2
+    },
+    {
+      "sha": "7ac1fed035",
+      "label": "point / outer",
+      "score": 256,
+      "distance": 45,
+      "round": 2
+    },
+    {
+      "sha": "0e267d1a9e",
+      "label": "outer / point",
+      "score": 2813,
+      "distance": 491,
+      "round": 2
+    },
+    {
+      "sha": "9af6186ba7",
+      "label": "key / outer",
+      "score": 256,
+      "distance": 45,
+      "round": 2
+    },
+    {
+      "sha": "b097ead76d",
+      "label": "outer / key",
+      "score": 2813,
+      "distance": 491,
+      "round": 2
+    },
+    {
+      "sha": "1e350c840c",
+      "label": "directmsg / directmsg",
+      "score": 1224,
+      "distance": 147,
+      "round": 2
+    },
+    {
+      "sha": "9d6c6f3f8b",
+      "label": "directmsg / outer",
+      "score": 1016,
+      "distance": 120,
+      "round": 2
+    },
+    {
+      "sha": "5b0d50c9f3",
+      "label": "outer / directmsg",
+      "score": 648,
+      "distance": 120,
+      "round": 2
+    },
+    {
+      "sha": "8bc726ec28",
+      "label": "directcall / directcall",
+      "score": 4034,
+      "distance": 624,
+      "round": 2
+    },
+    {
+      "sha": "5e69a355e2",
+      "label": "directcall / outer",
+      "score": 1088,
+      "distance": 127,
+      "round": 2
+    },
+    {
+      "sha": "8563e70f75",
+      "label": "outer / directcall",
+      "score": 3479,
+      "distance": 582,
+      "round": 2
+    },
+    {
+      "sha": "21cfb96b74",
+      "label": "&hot->params[0]",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "40e1ea84f0",
+      "label": "hot->params",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "f2ff021aaa",
+      "label": "&hot->max.x",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "2065737846",
+      "label": "&hot->area.max.x",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "50c1684647",
+      "label": "select hotspot type",
+      "score": 2284,
+      "distance": 392,
+      "round": 2
+    },
+    {
+      "sha": "da5ff923bf",
+      "label": "independent hot tests",
+      "score": 1888,
+      "distance": 317,
+      "round": 2
+    },
+    {
+      "sha": "dac91c6da4",
+      "label": "hot lookup name from local point",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "8a89b7935d",
+      "label": "pointer by hotspot",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "71e86ee102",
+      "label": "cursor reused for hotspot data",
+      "score": 78,
+      "distance": 14,
+      "round": 2
+    },
+    {
+      "sha": "6a6e43a314",
+      "label": "per case inline / name",
+      "score": 3020,
+      "distance": 487,
+      "round": 2
+    },
+    {
+      "sha": "f2d297b2c2",
+      "label": "per case name / inline",
+      "score": 1484,
+      "distance": 264,
+      "round": 2
+    },
+    {
+      "sha": "d1a32664cd",
+      "label": "per case assigned / inline",
+      "score": 1484,
+      "distance": 264,
+      "round": 2
+    },
+    {
+      "sha": "6ddeab248b",
+      "label": "per case inline / assigned",
+      "score": 1904,
+      "distance": 257,
+      "round": 2
+    },
+    {
+      "sha": "2553d621f6",
+      "label": "per case name / point",
+      "score": 3902,
+      "distance": 599,
+      "round": 2
+    },
+    {
+      "sha": "33c3abee6c",
+      "label": "per case point / name",
+      "score": 3902,
+      "distance": 599,
+      "round": 2
+    },
+    {
+      "sha": "d018bdeb6e",
+      "label": "PS1 name outer / inline",
+      "score": 3054,
+      "distance": 536,
+      "round": 2
+    },
+    {
+      "sha": "caccc8f768",
+      "label": "PS1 hot outer / inline",
+      "score": 3054,
+      "distance": 536,
+      "round": 2
+    },
+    {
+      "sha": "a299bf6020",
+      "label": "PS1 both outer / inline",
+      "score": 156,
+      "distance": 21,
+      "round": 2
+    },
+    {
+      "sha": "8e7f271edc",
+      "label": "reuse arenaIndex outer / inline",
+      "score": 133,
+      "distance": 18,
+      "round": 2
+    },
+    {
+      "sha": "e504eaaabe",
+      "label": "reuse record outer / inline",
+      "score": 148,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "d079ba3fec",
+      "label": "fan reuse i outer / inline",
+      "score": 148,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "6aee43021a",
+      "label": "PS1 name key / outer",
+      "score": 15,
+      "distance": 2,
+      "round": 2
+    },
+    {
+      "sha": "885514e65e",
+      "label": "PS1 hot key / outer",
+      "score": 30,
+      "distance": 4,
+      "round": 2
+    },
+    {
+      "sha": "902f7c9b36",
+      "label": "PS1 both key / outer",
+      "score": 45,
+      "distance": 8,
+      "round": 2
+    },
+    {
+      "sha": "801e2ec7d7",
+      "label": "reuse arenaIndex key / outer",
+      "score": 119,
+      "distance": 16,
+      "round": 2
+    },
+    {
+      "sha": "2d4cff1838",
+      "label": "reuse record key / outer",
+      "score": 23,
+      "distance": 3,
+      "round": 2
+    },
+    {
+      "sha": "95b4b029e0",
+      "label": "fan reuse i key / outer",
+      "score": 256,
+      "distance": 45,
+      "round": 2
+    },
+    {
+      "sha": "75f7912bfc",
+      "label": "PS1 name inline / outer",
+      "score": 3272,
+      "distance": 543,
+      "round": 2
+    },
+    {
+      "sha": "2b6b83d134",
+      "label": "PS1 hot inline / outer",
+      "score": 1344,
+      "distance": 162,
+      "round": 2
+    },
+    {
+      "sha": "2fdc7fd756",
+      "label": "PS1 both inline / outer",
+      "score": 3217,
+      "distance": 531,
+      "round": 2
+    },
+    {
+      "sha": "84b2bdefe4",
+      "label": "reuse arenaIndex inline / outer",
+      "score": 200,
+      "distance": 18,
+      "round": 2
+    },
+    {
+      "sha": "79b8c3e2d7",
+      "label": "reuse record inline / outer",
+      "score": 200,
+      "distance": 18,
+      "round": 2
+    },
+    {
+      "sha": "08411f646d",
+      "label": "fan reuse i inline / outer",
+      "score": 216,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "9ce4dbe84c",
+      "label": "Mac assigned / assigned hot inner name PS1",
+      "score": 2552,
+      "distance": 313,
+      "round": 2
+    },
+    {
+      "sha": "c072ad0a43",
+      "label": "Mac assigned / assigned hot PS1 name PS1",
+      "score": 2640,
+      "distance": 324,
+      "round": 2
+    },
+    {
+      "sha": "41bb6c84b9",
+      "label": "Mac assigned / assigned hot inner name arena",
+      "score": 4662,
+      "distance": 789,
+      "round": 2
+    },
+    {
+      "sha": "dcf6bc48a4",
+      "label": "Mac assigned / assigned hot PS1 name arena",
+      "score": 3781,
+      "distance": 569,
+      "round": 2
+    },
+    {
+      "sha": "728bc128cb",
+      "label": "Mac key / assigned hot inner name PS1",
+      "score": 3794,
+      "distance": 572,
+      "round": 2
+    },
+    {
+      "sha": "eaaa623e15",
+      "label": "Mac key / assigned hot PS1 name PS1",
+      "score": 2744,
+      "distance": 337,
+      "round": 2
+    },
+    {
+      "sha": "70eb998d6b",
+      "label": "Mac key / assigned hot inner name arena",
+      "score": 3902,
+      "distance": 599,
+      "round": 2
+    },
+    {
+      "sha": "95707d015f",
+      "label": "Mac key / assigned hot PS1 name arena",
+      "score": 2344,
+      "distance": 287,
+      "round": 2
+    },
+    {
+      "sha": "a7bec17340",
+      "label": "Mac assigned / key hot inner name PS1",
+      "score": 3881,
+      "distance": 593,
+      "round": 2
+    },
+    {
+      "sha": "bbf52cd417",
+      "label": "Mac assigned / key hot PS1 name PS1",
+      "score": 2984,
+      "distance": 367,
+      "round": 2
+    },
+    {
+      "sha": "09b851cc61",
+      "label": "Mac assigned / key hot inner name arena",
+      "score": 2568,
+      "distance": 315,
+      "round": 2
+    },
+    {
+      "sha": "17c89b5c2b",
+      "label": "Mac assigned / key hot PS1 name arena",
+      "score": 3881,
+      "distance": 593,
+      "round": 2
+    },
+    {
+      "sha": "3b26d6fb92",
+      "label": "Mac inline / assigned hot inner name PS1",
+      "score": 2060,
+      "distance": 289,
+      "round": 2
+    },
+    {
+      "sha": "e38137af40",
+      "label": "Mac inline / assigned hot PS1 name PS1",
+      "score": 2060,
+      "distance": 289,
+      "round": 2
+    },
+    {
+      "sha": "e104f39dd4",
+      "label": "Mac inline / assigned hot inner name arena",
+      "score": 1904,
+      "distance": 257,
+      "round": 2
+    },
+    {
+      "sha": "5aa2648f38",
+      "label": "Mac inline / assigned hot PS1 name arena",
+      "score": 2060,
+      "distance": 289,
+      "round": 2
+    },
+    {
+      "sha": "073344806d",
+      "label": "Mac assigned / inline hot inner name PS1",
+      "score": 3072,
+      "distance": 514,
+      "round": 2
+    },
+    {
+      "sha": "0d02a1a867",
+      "label": "Mac assigned / inline hot PS1 name PS1",
+      "score": 3072,
+      "distance": 514,
+      "round": 2
+    },
+    {
+      "sha": "5d4d10763c",
+      "label": "Mac assigned / inline hot inner name arena",
+      "score": 1484,
+      "distance": 264,
+      "round": 2
+    },
+    {
+      "sha": "ff21701e7d",
+      "label": "Mac assigned / inline hot PS1 name arena",
+      "score": 3072,
+      "distance": 514,
+      "round": 2
+    },
+    {
+      "sha": "45201a22e6",
+      "label": "Mac key / key hot PS1 name inner",
+      "score": 3794,
+      "distance": 572,
+      "round": 2
+    },
+    {
+      "sha": "20def7b321",
+      "label": "Mac inline / key hot PS1 name inner",
+      "score": 3016,
+      "distance": 486,
+      "round": 2
+    },
+    {
+      "sha": "6c71fc1d4c",
+      "label": "Mac key / inline hot PS1 name inner",
+      "score": 1628,
+      "distance": 293,
+      "round": 2
+    },
+    {
+      "sha": "7dd708a919",
+      "label": "two case origins assigned / name",
+      "score": 3881,
+      "distance": 593,
+      "round": 2
+    },
+    {
+      "sha": "5c5cc80280",
+      "label": "two case origins assigned / key",
+      "score": 3881,
+      "distance": 593,
+      "round": 2
+    },
+    {
+      "sha": "829714c099",
+      "label": "two case origins key / name",
+      "score": null,
+      "distance": null,
+      "round": 2
+    },
+    {
+      "sha": "728bc128cb",
+      "label": "two case origins key / assigned",
+      "score": 3794,
+      "distance": 572,
+      "round": 2
+    },
+    {
+      "sha": "e7fdb8d735",
+      "label": "named alias outer / key",
+      "score": 15,
+      "distance": 2,
+      "round": 2
+    },
+    {
+      "sha": "2e6c01e6d2",
+      "label": "named alias key / outer",
+      "score": 15,
+      "distance": 2,
+      "round": 2
+    },
+    {
+      "sha": "e7fbab14cc",
+      "label": "inner int type",
+      "score": 744,
+      "distance": 109,
+      "round": 2
+    },
+    {
+      "sha": "d37d746054",
+      "label": "inner Point3D",
+      "score": 512,
+      "distance": 102,
+      "round": 2
+    },
+    {
+      "sha": "b15d98a288",
+      "label": "inner BoundBox",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "e24bac8326",
+      "label": "inner char *",
+      "score": 512,
+      "distance": 102,
+      "round": 2
+    },
+    {
+      "sha": "9f7f40c678",
+      "label": "inner hotlist",
+      "score": 3037,
+      "distance": 545,
+      "round": 2
+    },
+    {
+      "sha": "779f32975c",
+      "label": "inner arena",
+      "score": 55,
+      "distance": 11,
+      "round": 2
+    },
+    {
+      "sha": "2148b35650",
+      "label": "name int type",
+      "score": 512,
+      "distance": 66,
+      "round": 2
+    },
+    {
+      "sha": "543cc78b6d",
+      "label": "name Point3D",
+      "score": 511,
+      "distance": 102,
+      "round": 2
+    },
+    {
+      "sha": "5360421def",
+      "label": "name BoundBox",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "06563225ed",
+      "label": "name char *",
+      "score": 2177,
+      "distance": 357,
+      "round": 2
+    },
+    {
+      "sha": "0dfe6ee86d",
+      "label": "name hotlist",
+      "score": 2971,
+      "distance": 530,
+      "round": 2
+    },
+    {
+      "sha": "edc8ff96db",
+      "label": "name arena",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "ef41fcaf45",
+      "label": "name enemy 2",
+      "score": 844,
+      "distance": 163,
+      "round": 2
+    },
+    {
+      "sha": "422f2cedb1",
+      "label": "name enemy 4",
+      "score": 1502,
+      "distance": 186,
+      "round": 2
+    },
+    {
+      "sha": "7b5bcddc71",
+      "label": "hot int type",
+      "score": 497,
+      "distance": 64,
+      "round": 2
+    },
+    {
+      "sha": "3a9935f9fc",
+      "label": "hot Point3D",
+      "score": 519,
+      "distance": 103,
+      "round": 2
+    },
+    {
+      "sha": "058e8655a6",
+      "label": "hot BoundBox",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "a9f4f2a248",
+      "label": "hot char *",
+      "score": 519,
+      "distance": 103,
+      "round": 2
+    },
+    {
+      "sha": "d0bd2e4f2a",
+      "label": "hot hotlist",
+      "score": 2947,
+      "distance": 524,
+      "round": 2
+    },
+    {
+      "sha": "eb0fcecb2d",
+      "label": "hot arena",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "f2a183a9b4",
+      "label": "both int type",
+      "score": 542,
+      "distance": 72,
+      "round": 2
+    },
+    {
+      "sha": "7f83b309ec",
+      "label": "both Point3D",
+      "score": 511,
+      "distance": 102,
+      "round": 2
+    },
+    {
+      "sha": "f553714bb7",
+      "label": "both BoundBox",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "a4b19c4182",
+      "label": "both char *",
+      "score": 511,
+      "distance": 102,
+      "round": 2
+    },
+    {
+      "sha": "2c0bd928ce",
+      "label": "both hotlist",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "8a065f7765",
+      "label": "both arena",
+      "score": 108,
+      "distance": 20,
+      "round": 2
+    },
+    {
+      "sha": "478663688c",
+      "label": "both enemy 2",
+      "score": 2368,
+      "distance": 287,
+      "round": 2
+    },
+    {
+      "sha": "6b1e1485f1",
+      "label": "both enemy 4",
+      "score": 1593,
+      "distance": 203,
+      "round": 2
+    }
+  ],
+  "missing": {
+    "stored": 1068,
+    "edits": 440,
+    "objects": 231,
+    "all_instructions": 643,
+    "report": [
+      "## traversal_load_ 0041b0c0 src/main/traverse.c",
+      "best 55, 643 instructions: never 0, register 0, home 0, all right 643; 231 different objects from 1068 stored versions (0 no longer compile) and 440 edits",
+      "right in 11 versions, wrong in the best: 0041b717 lea esi, [edi + 0x18], 0041b723 mov ecx, 0x520a84, 0041b72a mov edx, ecx, 0041b72c mov eax, esi, 0041b9c7 add ecx, 0x88, 0041b9ef mov ecx, 0x520a84, 0041b9f6 mov edx, ecx, 0041b9f8 mov eax, esi, 0041ba11 add ecx, 0x88",
+      "  always wrong with it: nothing in common",
+      "  other: score 148, wrong there: 0041b50e mov dword ptr [ebp - 0x28], edx, 0041b511 mov ecx, dword ptr [ebp - 0x28], 0041b594 mov ebx, dword ptr [ebp - 0x28], 0041b5a4 mov dword ptr [ebp - 0x28], ebx, 0041b6e0 mov dword ptr [ebp - 0x2c], edx, 0041b781 mov esi, dword ptr [ebp - 0x2c], 0041b794 mov dword ptr [ebp - 0x2c], esi, 0041ba29 push esi, 0041ba67 nop",
+      "right in 7 versions, wrong in the best: 0041b744 push esi, 0041ba29 push esi",
+      "  always wrong with it: 0041b50e mov dword ptr [ebp - 0x28], edx, 0041b511 mov ecx, dword ptr [ebp - 0x28], 0041b594 mov ebx, dword ptr [ebp - 0x28], 0041b5a4 mov dword ptr [ebp - 0x28], ebx",
+      "  other: score 256, wrong there: 0041b161 mov dword ptr [ebp - 0x38], edx, 0041b2ed mov dword ptr [ebp - 0x3c], edx, 0041b320 mov dword ptr [ebp - 0x34], ecx, 0041b457 mov dword ptr [ebp - 0x40], edx, 0041b46f mov dl, byte ptr [ebp - 0x40], 0041b4bf mov dword ptr [ebp - 0x24], edx, 0041b4d1 imul edx, dword ptr [ebp - 0x3c], 0x466, 0041b4df mov edx, dword ptr [ebp - 0x34], 0041b4ed mov dword ptr [ebp - 0x34], edx, 0041b4f0 mov edx, dword ptr [ebp - 0x38] and 42 more"
+    ]
+  },
+  "mechanical": {
+    "orders": {
+      "orders": 61,
+      "best": 0,
+      "hits": 1,
+      "counts": {
+        "3623": 5,
+        "3797": 3,
+        "3821": 2,
+        "3817": 3,
+        "3627": 2,
+        "61": 1,
+        "3785": 4,
+        "45": 1,
+        "38": 1,
+        "3008": 2,
+        "3651": 1,
+        "68": 4,
+        "3793": 6,
+        "2866": 1,
+        "3639": 1,
+        "2921": 3,
+        "30": 3,
+        "60": 2,
+        "3012": 1,
+        "53": 3,
+        "0": 1,
+        "2897": 2,
+        "3782": 1,
+        "15": 1,
+        "2868": 1,
+        "3904": 1,
+        "4718": 1,
+        "2731": 1,
+        "2727": 1,
+        "2925": 1,
+        "3928": 1
+      }
+    },
+    "exact": "orderhit1.c",
+    "disposition": "reject: changed draw_sniper_bullets_ from 1152 to 1164 bytes"
+  },
+  "natural": {
+    "groupings": 300,
+    "zeros": [
+      116,
+      175,
+      246,
+      280
+    ],
+    "chosen": 246,
+    "diagnostic": "Earlier n2 translation retained a single object after the unused level header was removed. The final declaration groups and API types retain that object.",
+    "minimization": {
+      "tool": "tools/bsearch_min.py",
+      "base": "natmin/base.c",
+      "base_sha256": "5ad51a9e26a99e3bad8e165a22472dc0088eaa50a288fe0d5414b8e27bb63da0",
+      "output": "natmin/min1.c",
+      "output_sha256": "36487f7e521d748247296b4c4dcb5876df37f11af6e0951fe531155fcf06fdc4",
+      "cost": 32,
+      "retained": "Use a Point3D pointer for hot->max. Give its char view a name for HotGen. Cast directly for HotPick.",
+      "lost": []
+    }
+  }
+}
