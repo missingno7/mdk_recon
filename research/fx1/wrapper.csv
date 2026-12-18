@@ -1,0 +1,33 @@
+va,instruction,meaning
+181335b8,via 18002504 to 1801ef40,EnumDevices
+18133050,via 18001b04 to 18005d10,EnumTextureFormats
+18133028,via 18001dc5 to 18004320,GetCaps
+1801ef9c,"mov eax, 0xac",v1 size
+1801efa1,"mov dword ptr [esp + 0x18], eax",hardware descriptor
+1801efac,"mov eax, 0x1fff",blend mask
+1801efd0,"mov dword ptr [esp + 0xa4], eax",triangle texture blend
+1801f0b0,"mov dword ptr [esp + 0x98], 0x15aaa",triangle shade
+1801f0bb,"mov dword ptr [esp + 0x9c], 0xd",triangle texture
+1801f0c6,"mov dword ptr [esp + 0xa0], 0x700073f",triangle filter
+1801f0ea,"mov dword ptr [esp + 0xb4], 0xd00",render depth
+1801f3df,"lea eax, [esp + 0x1c]",first description after push
+1801f3e4,push eax,hardware argument
+1801f3f4,call dword ptr [esp + 0x230],device callback
+18005d3b,"mov ebx, 0x10",16 bits
+18005d76,"mov dword ptr [esp + 0x70], 0xf800",565 red
+18005d7e,"mov dword ptr [esp + 0x74], 0x7e0",565 green
+18005d92,call esi,callback
+18005dbb,"mov dword ptr [esp + 0x70], 0x7c00",555 red
+18005dc3,"mov dword ptr [esp + 0x74], 0x3e0",555 green
+18005dd7,call esi,callback
+18005df4,"mov dword ptr [esp + 0x64], 0x41",RGB and alpha
+18005e00,"mov dword ptr [esp + 0x70], 0x7c00",1555 red
+18005e08,"mov dword ptr [esp + 0x74], 0x3e0",1555 green
+18005e14,"mov dword ptr [esp + 0x7c], 0x8000",1555 alpha
+18005e1c,call esi,callback
+18005e39,"mov dword ptr [esp + 0x64], 0x41",RGB and alpha
+18005e45,"mov dword ptr [esp + 0x70], 0xf00",4444 red
+18005e4d,"mov dword ptr [esp + 0x74], 0xf0",4444 green
+18005e5d,"mov dword ptr [esp + 0x7c], 0xf000",4444 alpha
+18005e65,call esi,callback
+18004464,"mov dword ptr [esp + 0x8c], 5","Device.GetCaps triangle texture field, different path"

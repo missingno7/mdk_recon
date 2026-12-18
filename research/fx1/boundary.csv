@@ -1,0 +1,443 @@
+function,side,builds,called from,arguments,purpose
+begin_batch,primitive,D,"D FALL3D_RenderAliens, HandleAirstrikeTargetGFX, STREAM_RenderFrame, airstrike_anim, d3d_reset_batch, d3d_submit_colored_fan, d3d_submit_colored_triangle, d3d_submit_fan, d3d_submit_line, d3d_submit_triangle, draw_arena, draw_sniper_bullets, draw_view, muse_draw_arena, optperf_draw, render_d3d_test, resume_scene, stats_draw_heads",struct Batch *batch,Set default states and delimit execute buffer writes
+d3d_backdrop_uv,primitive,DF,"DF d3d_submit_fan, d3d_submit_triangle","TextureSlot *texture, int material, struct Vertex *vertex, ExecuteVertex *out",Derive sky coordinates from projected position
+d3d_reset_batch,primitive,D,"D init_d3d, update_d3d_options",struct Batch *batch,Set default states and delimit execute buffer writes
+d3d_set_material,primitive,DF,"D d3d_submit_colored_fan, d3d_submit_colored_triangle, d3d_submit_fan, d3d_submit_line, d3d_submit_triangle | F d3d_submit_colored_fan, d3d_submit_colored_triangle, d3d_submit_fan, d3d_submit_line, d3d_submit_triangle, draw_box_shadow","int material, TextureSlot **texture, unsigned long *diffuse, int smooth","Bind texture or signed colour, update blend and shading"
+d3d_submit_colored_fan,primitive,DF,DF STREAM_DrawClippedTri,"struct Vertex *vertices, RenderColor *colors, int material, int count",Submit vertex-coloured primitive
+d3d_submit_colored_triangle,primitive,DF,DF STREAM_DrawClippedTri,"struct Vertex *a, struct Vertex *b, struct Vertex *c, int material, RenderColor *color_a, RenderColor *color_b, RenderColor *color_c",Submit vertex-coloured primitive
+d3d_submit_fan,primitive,DF,DF draw_tri,"struct Vertex *vertices, TexUV *uv, int material, int count",Submit material primitive with projected positions and UVs
+d3d_submit_line,primitive,DF,"DF HandleAirstrikeTargetGFX, draw_effect, draw_line_3d","struct Vertex *a, struct Vertex *b, int material_a, int material_b",Submit line with endpoint colours
+d3d_submit_triangle,primitive,DF,"D CHUNK_DrawBlit, STREAM_DrawLight, damp_sprite_draw_d3d, draw_blit_alien, draw_tri, draw_view, optperf_draw | F CHUNK_DrawBlit, STREAM_DrawLight, draw_blit_alien, draw_tri, optperf_draw, sky_draw","int mode, int shade, struct Vertex *a, struct Vertex *b, struct Vertex *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c, int material",Submit material primitive with projected positions and UVs
+d3d_unlock_batch,primitive,D,D end_batch,struct Batch *batch,Set default states and delimit execute buffer writes
+draw_box_shadow,primitive,DF,DF draw_pickups,"int tint, int left, int top, int right, int bottom",Tint rectangle by saturating CPU addition in D or blended polygon in F
+draw_effect,primitive,DFS,"D DRAW_bsp_line, render_d3d_test | FS DRAW_bsp_line","Point3D2D *a, Point3D2D *b, int color_a, int color_b",Clip a gradient line and interpolate endpoint colours
+draw_line_3d,primitive,DFS,"D Draw3DLine, draw_trilist, render_d3d_test | FS Draw3DLine, draw_trilist","Point3D2D *a, Point3D2D *b, int color",Clip and submit 3D segment
+draw_tri,primitive,DFS,"D CHUNK_Draw, DRAW_SortAndDrawPolyList, DRAW_objects, DRAW_objects_nosort, ENDLEV_DrawPoly, STREAMER_Draw2, STREAMER_Draw3, draw_trilist, render_d3d_test | F CHUNK_Draw, DRAW_SortAndDrawPolyList, DRAW_objects, DRAW_objects_nosort, ENDLEV_DrawPoly, STREAMER_Draw2, STREAMER_Draw3, draw_trilist | S CHUNK_Draw, DRAW_SortAndDrawPolyList, DRAW_objects, DRAW_objects_nosort, ENDLEV_DrawPoly, STREAMER_Draw2, STREAMER_Draw3, STREAM_DrawTri, draw_trilist","Point3D2D *a, Point3D2D *b, Point3D2D *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c, int material","Clip projected textured face with UVs, emit triangles or fan"
+end_batch,primitive,D,"D FALL3D_RenderAliens, HandleAirstrikeTargetGFX, STREAM_RenderFrame, airstrike_anim, d3d_reset_batch, d3d_submit_colored_fan, d3d_submit_colored_triangle, d3d_submit_fan, d3d_submit_line, d3d_submit_triangle, draw_arena, draw_sniper_bullets, draw_view, muse_draw_arena, optperf_draw, render_d3d_test, stats_draw_heads, suspend_scene",struct Batch *batch,Set default states and delimit execute buffer writes
+raster_triangle_clipped,primitive,DFS,DFS -,"int colour, const Point3D2D *a, const Point3D2D *b, const Point3D2D *c",Indexed triangle scan conversion
+begin_scene,video,DF,"D FALL3D_RenderAliens, STREAM_RenderFrame, airstrike_anim, draw_sniper_bullets, draw_view, muse_draw_arena, optperf_draw, render_d3d_test, stats_draw_heads, update_d3d_options | F FALL3D_RenderAliens, STREAM_DrawPlanet, STREAM_RenderFrame, airstrike_anim, draw_sniper_bullets, draw_view, muse_draw_arena, optperf_draw, stats_draw_heads",void,"Enter device scene, F advances residency counter"
+center_window_cursor,video,DFS,DFS -,void,Manage system pointer
+clearVideo,video,DFS,"D DAMP_SniperControls, FALL3D_Init, FALL3D_UnInit, STREAM_init, abortconfirm_init, airstrike_anim, close_d3d_test, display_d3d_error, event_loop, force_teleport, init_window, intro_playmate, nextDemo, open_load, opthelp_init, options_action, options_openflic_nodisplay, options_runintro1, options_runintro2, optload_finit, optmenu_finit, optmenu_init, optsave_finit, optsave_init, play_end_movie, screen_flash_white, sniper_forceout, stats_init, stopDemo, tmove_damp, traversal_init, verify_cd | F DAMP_SniperControls, FALL3D_Init, FALL3D_UnInit, STREAM_init, abortconfirm_init, airstrike_anim, event_loop, force_teleport, init_direct_draw, init_window, intro_playmate, nextDemo, open_load, opthelp_init, options_action, options_openflic_nodisplay, options_runintro1, options_runintro2, optload_finit, optmenu_finit, optmenu_init, optsave_finit, optsave_init, play_end_movie, screen_flash_white, sniper_forceout, stats_init, stopDemo, tmove_damp, traversal_init, verify_cd | S DAMP_SniperControls, FALL3D_Init, FALL3D_UnInit, STREAM_init, WinMain, abortconfirm_init, airstrike_anim, event_loop, force_teleport, init_window, intro_playmate, nextDemo, open_load, opthelp_init, options_action, options_openflic_nodisplay, options_runintro1, options_runintro2, optload_finit, optmenu_finit, optmenu_init, optsave_finit, optsave_init, play_end_movie, screen_flash_white, sniper_forceout, stats_init, stopDemo, tmove_damp, traversal_init, verify_cd",void,Clear full display pages
+clear_frame_color,video,DFS,"DF STREAM_init | S STREAM_init, sky_draw",void,Clear view with background or colour 16
+close_window,video,DFS,"DFS QuitGame, WinMain",void,Register window and manage display lifecycle
+create_device,video,D,D init_d3d,void,"Manage D3D interface, viewport, materials and execute storage"
+d3d_error_string,video,D,"D STREAM_CreateBackground, backdrop_setup, create_device, d3d_unlock_batch, end_batch, load_texture_surface, query_direct3d, query_free_texture_memory, sky_draw, texture_surface_changes_memory",unsigned long,Translate or show API failure
+display_d3d_error,video,D,D -,char *message,Translate or show API failure
+draw_palette_span,video,DF,"D draw_video_rows, gf_fillrect, gf_rect | F draw_video_rows, gf_rect","unsigned short *dest, int color, int count","Expand indexed bitmap, span or rows into display words"
+draw_video_rows,video,DF,DF -,"int offset, int width, int height","Expand indexed bitmap, span or rows into display words"
+end_frame,video,DFS,"D FALL3D_Action, FALL3D_Intro, STREAM_action, STREAM_init, abortconfirm_action, abortconfirm_yes, airstrike_anim, cd_dialog, close_d3d_test, display_d3d_error, display_error, finish_run_flic, finish_start_flic, intro_frame, intro_playmate, joy_menu, loading_draw, measure_speed, muse_action, nextDemo, optdispl_action, opthelp_action, options_action, options_openflic_nodisplay, options_runintro1, options_runintro2, optkey_action, optload_action, optmenu_action, optmouse_action, optperf_action, optperf_diagnostics, optsave_action, optsound_action, pause_message, pause_message_clear, render_d3d_test, report_error, stats_rundebrief, stats_runinterior, stats_runmap, stats_runstats, traversal_action, update_d3d_options | F FALL3D_Action, FALL3D_Intro, STREAM_action, STREAM_init, abortconfirm_action, abortconfirm_yes, airstrike_anim, cd_dialog, display_error, finish_run_flic, finish_start_flic, init_direct_draw, intro_frame, intro_playmate, joy_menu, loading_draw, measure_speed, muse_action, nextDemo, optdispl_action, opthelp_action, options_action, options_openflic_nodisplay, options_runintro1, options_runintro2, optkey_action, optload_action, optmenu_action, optmouse_action, optperf_action, optsave_action, optsound_action, pause_message, pause_message_clear, report_error, show_movie_frame, stats_rundebrief, stats_runinterior, stats_runmap, stats_runstats, traversal_action | S FALL3D_Action, FALL3D_Intro, STREAM_action, STREAM_init, WinMain, abortconfirm_action, abortconfirm_yes, airstrike_anim, cd_dialog, display_error, finish_run_flic, finish_start_flic, intro_frame, intro_playmate, joy_menu, loading_draw, measure_speed, muse_action, nextDemo, optdispl_action, opthelp_action, options_action, options_openflic_nodisplay, options_runintro1, options_runintro2, optkey_action, optload_action, optmenu_action, optmouse_action, optperf_action, optperf_diagnostics, optsave_action, optsound_action, pause_message, pause_message_clear, report_error, stats_rundebrief, stats_runinterior, stats_runmap, stats_runstats, traversal_action",void,Present and recenter view
+end_scene,video,DF,"D FALL3D_RenderAliens, STREAM_RenderFrame, airstrike_anim, draw_sniper_bullets, draw_view, muse_draw_arena, optperf_draw, render_d3d_test, stats_draw_heads, update_d3d_options | F -",void,"Leave device scene, empty in F"
+enum_device,video,D,D enumerate_devices,"GUID *guid, char *description, char *name, DeviceDesc *hardware, DeviceDesc *software, void *context","Collect devices, formats or capabilities"
+enum_texture_format,video,D,D create_device,"SurfaceDesc *surface, void *context","Collect devices, formats or capabilities"
+enumerate_devices,video,D,D init_d3d,void,"Collect devices, formats or capabilities"
+enumerate_draw_driver,video,D,D init_direct_draw,"DrawGUID *guid, char *description, char *name, void *context","Collect devices, formats or capabilities"
+expand_video_pixels,video,DF,"D FALL3D_DrawIntroBackground, show_movie_frame | F FALL3D_DrawIntroBackground, STREAM_DrawBG, show_movie_frame","unsigned short *dest, const byte *src, unsigned count","Expand indexed bitmap, span or rows into display words"
+hide_window_cursor,video,DFS,"DFS init_instance, pumpEvents",void,Manage system pointer
+init_application,video,DFS,DFS init_window,HINSTANCE instance,Register window and manage display lifecycle
+init_background_material,video,D,D create_device,void,"Manage D3D interface, viewport, materials and execute storage"
+init_d3d,video,D,D init_window,void,"Manage D3D interface, viewport, materials and execute storage"
+init_direct_draw,video,DFS,DFS init_window,void,"Manage mode, front and back targets or Glide context"
+init_instance,video,DFS,DFS init_window,"HINSTANCE instance, int show",Register window and manage display lifecycle
+init_window,video,DFS,DFS WinMain,"HINSTANCE instance, HINSTANCE previous, char *command, int show",Register window and manage display lifecycle
+lockFrame,video,DF,"D FALL3D_DrawIntroBackground, FALL3D_RenderLandscape, blit_scaled_to_frame, captureThumbnail, draw_blit_m, draw_box_shadow, draw_picture, draw_scan, draw_video_rows, gf_char, gf_fillrect, gf_rect, gf_text_bigleft, gf_text_bigleft_zoom, gf_text_smallleft, profile_display, rle_blit, showBitmap, unrle_pic | F FALL3D_DrawIntroBackground, FALL3D_RenderLandscape, STREAM_DrawBG, blit_scaled_to_frame, draw_blit_m, draw_picture, draw_scan, draw_video_rows, gf_char, gf_rect, gf_text_bigleft, gf_text_bigleft_zoom, gf_text_smallleft, profile_display, rle_blit, showBitmap, unrle_pic","unsigned short **pixels, int *pitch",Map or unmap view pixels and byte pitch
+move_video_view,video,DFS,"DFS muse_action, traversal_action","long left, long top, long previous_left, long previous_top","Clear exposed strips and change current and prior view origins, S copies indexed pixels"
+present_indexed_frame,video,DFS,"DFS airstrike_anim, event_loop, traversal_action, traversal_resume",const byte *bitmap,Display full 640 by 480 indexed frame
+pumpEvents,video,DFS,"D airstrike_anim, cd_dialog, display_d3d_error, display_error, event_loop, options_openflic_nodisplay, report_error, waitDemo, wait_for_key_release | FS airstrike_anim, cd_dialog, display_error, event_loop, options_openflic_nodisplay, report_error, waitDemo, wait_for_key_release",void,"Dispatch messages, focus and quit"
+query_direct3d,video,D,D init_d3d,void,"Manage D3D interface, viewport, materials and execute storage"
+quit_window,video,DFS,DFS -,"WPARAM wparam, LPARAM lparam","Dispatch messages, focus and quit"
+release_device,video,D,"D create_device, shutdown_d3d",void,"Manage D3D interface, viewport, materials and execute storage"
+resume_scene,video,DF,"D STREAM_DrawPlanet, draw_damp_anim | F draw_damp_anim",void,"Enter device scene, F advances residency counter"
+showBitmap,video,DF,"DF FALL3D_DrawIntroBackground, finish_run_flic, intro_playmate, nextDemo, options_action, stats_rundebrief, stats_runinterior, stats_runmap",byte *src,"Expand indexed bitmap, span or rows into display words"
+shutdown_d3d,video,D,D close_window,void,"Manage D3D interface, viewport, materials and execute storage"
+shutdown_dd,video,DFS,DFS close_window,void,"Manage mode, front and back targets or Glide context"
+start_frame,video,DFS,"D abortconfirm_action, abortconfirm_yes, cd_dialog, display_error, finish_start_flic, intro_frame, joy_menu, loading_draw, measure_speed, nextDemo, optdispl_action, opthelp_action, options_action, optkey_action, optload_action, optmenu_action, optmouse_action, optperf_action, optperf_diagnostics, optsave_action, optsound_action, render_d3d_test, report_error, stats_runstats, update_d3d_options | F abortconfirm_action, abortconfirm_yes, cd_dialog, display_error, finish_start_flic, intro_frame, joy_menu, loading_draw, measure_speed, nextDemo, optdispl_action, opthelp_action, options_action, optkey_action, optload_action, optmenu_action, optmouse_action, optperf_action, optsave_action, optsound_action, report_error, stats_runstats | S WinMain, abortconfirm_action, abortconfirm_yes, cd_dialog, display_error, finish_start_flic, intro_frame, joy_menu, loading_draw, measure_speed, nextDemo, optdispl_action, opthelp_action, options_action, optkey_action, optload_action, optmenu_action, optmouse_action, optperf_action, optperf_diagnostics, optsave_action, optsound_action, report_error, stats_runstats",void,Clear view with background or colour 16
+start_screen_display,video,DFS,DFS alloc_screen,void,Initialize or finalize raster state
+stop_screen_display,video,DFS,DFS gfx_finit,void,Initialize or finalize raster state
+suspend_scene,video,DF,"D STREAM_DrawPlanet, draw_damp_anim | F draw_damp_anim",void,"Leave device scene, empty in F"
+unlockFrame,video,DF,"D FALL3D_DrawIntroBackground, FALL3D_RenderLandscape, blit_scaled_to_frame, captureThumbnail, draw_blit_m, draw_box_shadow, draw_scan, gf_char, gf_fillrect, gf_rect, gf_text_bigleft, gf_text_bigleft_zoom, gf_text_smallleft, profile_display, rle_blit, showBitmap, unrle_pic | F FALL3D_DrawIntroBackground, FALL3D_RenderLandscape, STREAM_DrawBG, blit_scaled_to_frame, draw_blit_m, draw_scan, gf_char, gf_rect, gf_text_bigleft, gf_text_bigleft_zoom, gf_text_smallleft, present_indexed_frame, profile_display, rle_blit, showBitmap, show_movie_frame, sky_draw, unrle_pic",void,Map or unmap view pixels and byte pitch
+window_proc,video,DFS,DFS init_application,"HWND window, UINT message, WPARAM wparam, LPARAM lparam","Dispatch messages, focus and quit"
+alloc_texture_slot,texture,DF,DF prepare_texture,void,Manage slot pool
+apply_texture_delta,texture,DFS,DFS texture_set_frame,"byte *pixels, byte *control, byte *data","Patch animated indexed bitmap, invalidate changed GPU texture in D and F"
+arena_register_textures,texture,DFS,DFS continue_material_load,byte *archive,Register arena material textures
+backdrop_release,texture,DF,"D refresh_display, traversal_finit | F traversal_finit",void,"Prepare, update or draw scrolling sky"
+backdrop_setup,texture,DF,"D refresh_display, traversal_init | F traversal_init",void,"Prepare, update or draw scrolling sky"
+constrain_texture_size,texture,DF,DF setup_texture_desc,"width, height, [F only: texture info*], out_width*, out_height*",Choose supported image dimensions
+copy_indexed,texture,DF,DF load_texture_surface,"byte *dest, int pitch, TextureSlot *slot","Convert, copy or resize texture pixels"
+copy_mapped,texture,D,"D upload_555, upload_565, upload_argb1555, upload_argb4444","unsigned short *dest, int pitch, TextureSlot *slot, const unsigned short *colors","Convert, copy or resize texture pixels"
+create_texture,texture,DF,"D CHUNK_BuildBlit, STREAM_init, explosion_textures_init, init_d3d_test, init_sprite_texture, load_mat_table_mem, optperf_init, setup_material_textures, sky_setup, special_130, texture_set_frame | F CHUNK_BuildBlit, STREAM_init, explosion_textures_init, load_mat_table_mem, optperf_init, setup_material_textures, sky_setup, special_130, texture_set_frame",matdef *material,Associate or detach material and texture slot
+evict_texture,texture,DF,"D damp_sprite_draw_d3d, load_texture_surface, refresh_colors | F load_texture_surface, refresh_colors",TextureSlot *slot,"Manage residency, transfers or restored handles"
+explosion_textures_finit,texture,DF,"DF FALL3D_UnInit, traversal_finit",void,Build or free per-frame explosion materials
+explosion_textures_init,texture,DF,"DF FALL3D_Init, traversal_init",void,Build or free per-frame explosion materials
+fix_mat_lookup,texture,DFS,"DFS activate_arena, continue_material_load, finished_material_load, force_load_arena","int count, char *names, matdef ***result",Resolve material references and indices
+fix_mat_lookup_err,texture,DFS,DFS setup_one_ob,"int count, char *names, matdef ***result",Resolve material references and indices
+fix_mat_lookup_x,texture,DFS,"DFS fix_mat_lookup, fix_mat_lookup_err","int count, char *names, matdef ***result, int warn",Resolve material references and indices
+free_all_texture_slots,texture,DF,D shutdown_d3d | F shutdown_dd,void,Manage slot pool
+free_mats,texture,DFS,"DFS FALL3D_UnInit, STREAM_finit, stats_finit, traversal_finit",void,Drop material set and associated resources
+free_omats,texture,DFS,"DFS force_material_load, traversal_finit",void,Drop material set and associated resources
+free_texture_slot,texture,DF,"DF free_all_texture_slots, prepare_texture, release_texture",TextureSlot *slot,Manage slot pool
+get_materials,texture,DFS,DFS -,void,Resolve material references and indices
+init_texture_pool,texture,DF,D init_d3d | F init_direct_draw,void,Manage slot pool
+load_mat_table_mem,texture,DFS,"DFS arena_register_textures, load_mats_level_mem, load_mats_levelx_mem, register_materials","byte *archive, int *count, matdef **result, Allocate alloc",Read or register packed material table
+load_mats_level_mem,texture,DFS,"DFS FALL3D_Init, STREAM_init, stats_init","char *name, Allocate alloc",Read or register packed material table
+load_mats_levelx_mem,texture,DFS,DFS traversal_load,"char *path, char *name, Allocate alloc",Read or register packed material table
+load_texture_surface,texture,DF,"D d3d_set_material, damp_sprite_draw_d3d | F d3d_set_material",TextureSlot *slot,"Manage residency, transfers or restored handles"
+mat_find_mat,texture,DFS,DFS CHUNK_FindBitmap,char *name,Resolve material references and indices
+mat_find_mat_fromall,texture,DFS,"DF CHUNK_GetBlit, animate_blit_alien, draw_blit_alien | S animate_blit_alien, draw_blit_alien",char *name,Resolve material references and indices
+prepare_texture,texture,DF,DF create_texture,"const byte *pixels, const byte *palette, int width, int height, int options",Prepare resident image layout
+query_free_texture_memory,texture,D,"D load_texture_surface, texture_surface_changes_memory","DWORD *total, DWORD *available",Probe texture memory
+reacquire_texture_handles,texture,D,D -,void,"Manage residency, transfers or restored handles"
+refresh_colors,texture,DF,"D cycle_brightness, update_d3d_options | F -",void,Refresh texture lookup colours
+refresh_display,texture,DF,D cycle_brightness | F backdrop_setup,void,"Prepare, update or draw scrolling sky"
+register_materials,texture,DFS,DFS -,"byte *archive, int *count, matdef **result",Read or register packed material table
+release_texture,texture,DF,"D CHUNK_UnInit, STREAM_finit, close_d3d_test, explosion_textures_finit, free_mats, free_omats, free_sprite_texture, optperf_finit, sky_release_texture, special_130, texture_set_frame | F CHUNK_UnInit, STREAM_finit, explosion_textures_finit, free_mats, free_omats, optperf_finit, sky_release_texture, special_130, texture_set_frame",matdef *material,Associate or detach material and texture slot
+scale_indexed,texture,DF,DF copy_indexed,"byte *dest, int pitch, TextureSlot *slot","Convert, copy or resize texture pixels"
+scale_mapped,texture,D,D copy_mapped,"unsigned short *dest, int pitch, TextureSlot *slot, const unsigned short *colors","Convert, copy or resize texture pixels"
+set_palette,texture,DF,"D FALL3D_Init, STREAM_init, continue_material_load, init_d3d_test, optperf_init, stats_runstats, traversal_init | F FALL3D_Action, FALL3D_FadeToBlack, FALL3D_FadeToWhite, FALL3D_Init, STREAM_action, STREAM_init, continue_material_load, optperf_init, set_palette_effect, stats_runstats, traversal_init","const byte *source, int stride",Refresh texture lookup colours
+setup_material_textures,texture,DF,"DF FALL3D_Init, STREAM_init, stats_init, traversal_init",int flags,Associate or detach material and texture slot
+setup_texture_desc,texture,DF,"DF load_texture_surface, prepare_texture",TextureSlot *slot,Prepare resident image layout
+setup_texture_limits,texture,D,D create_device,void,Choose supported image dimensions
+sky_draw,texture,DFS,"DFS airstrike_anim, do_bullet_camera, draw_view, muse_action","POINT *origin, const POINT *size","Prepare, update or draw scrolling sky"
+sky_release_texture,texture,DF,DF traversal_finit,void,Manage sky material
+sky_setup,texture,DF,DF traversal_init,void,Manage sky material
+texture_log2,texture,DF,DF constrain_texture_size,int value,Choose supported image dimensions
+texture_set_frame,texture,DFS,DFS tcmd_alien,"matdef *material, int relative, float frame","Patch animated indexed bitmap, invalidate changed GPU texture in D and F"
+texture_start_level,texture,D,D traversal_init,void,"Per-level hook, empty body"
+texture_surface_changes_memory,texture,D,D -,SurfaceDesc *desc,Probe texture memory
+upload_555,texture,D,D load_texture_surface,"void *dest, int pitch, TextureSlot *slot","Convert, copy or resize texture pixels"
+upload_565,texture,D,D load_texture_surface,"void *dest, int pitch, TextureSlot *slot","Convert, copy or resize texture pixels"
+upload_argb1555,texture,D,D load_texture_surface,"void *dest, int pitch, TextureSlot *slot, int transparent","Convert, copy or resize texture pixels"
+upload_argb4444,texture,D,D load_texture_surface,"void *dest, int pitch, TextureSlot *slot, int transparent","Convert, copy or resize texture pixels"
+COL_FindColour,colour,DFS,DFS COL_GenerateTransparencyLUT,"ColourNode *node, Colour *colour",Maintain or search nearest palette colour tree
+COL_GeneratePaletteTree,colour,DFS,"DFS FALL3D_GenerateLUTs, STREAM_init, activate_arena, finished_material_load, traversal_init","ColourTree *tree, Colour *palette",Maintain or search nearest palette colour tree
+COL_GenerateTransparencyLUT,colour,DFS,"DFS CreateBonesEffectLuts, FALL3D_GenerateLUTs, STREAM_init, activate_arena, finished_material_load, traversal_init","ColourTree *tree, Colour *colour, int weight, byte *lut",Precompute indexed colour blends
+COL_GetNode,colour,DFS,DFS insert_colour,void,Maintain or search nearest palette colour tree
+COL_Init,colour,DFS,DFS WinMain,void,Maintain or search nearest palette colour tree
+COL_Reset,colour,DFS,"DFS COL_GeneratePaletteTree, COL_Init",void,Maintain or search nearest palette colour tree
+convert_palette_rgb32,colour,D,D load_texture_surface,"PALETTEENTRY *dest, int unused, int count, byte *source",Pack palette components for chosen pixel format
+fade_through_white,colour,DFS,DFS -,int steps,Time palette transition
+flash_palette_color,colour,DFS,DF - | S setup_stub,"int duration, int red, int green, int blue",Control base palette or transient tint
+flush_palette,colour,DFS,"DFS muse_action, traversal_action",void,"Initialize, read, update or synchronize palette"
+free_colour_node,colour,DFS,DFS -,ColourNode *node,Maintain or search nearest palette colour tree
+free_colour_tree,colour,DFS,DFS WinMain,void,Maintain or search nearest palette colour tree
+gfx_fadeout,colour,DFS,"DFS finish_end_flic, finish_start_flic, options_action, optsave_finit, tmove_damp, traversal_init",int steps,Time palette transition
+gfx_makecrossfade,colour,DFS,"DFS options_runintro1, options_runintro2","float ratio, byte *first_base, byte *second_base, byte *dest_base",Build or apply interpolated palette
+gfx_makefade,colour,DFS,"DFS options_runintro1, options_runintro2","float ratio, byte *source_base, byte red, byte green, byte blue, byte *dest_base",Build or apply interpolated palette
+gfx_setfade,colour,DFS,"DFS options_runintro1, options_runintro2, stats_action","float ratio, byte *source_base, byte red, byte green, byte blue",Build or apply interpolated palette
+init_direct_draw_palette,colour,DFS,DFS init_window,void,"Initialize, read, update or synchronize palette"
+insert_colour,colour,DFS,DFS COL_GeneratePaletteTree,"ColourNode *node, Colour *colour, int index",Maintain or search nearest palette colour tree
+pack_rgb555,colour,D,D init_direct_draw,"byte red, byte green, byte blue",Pack palette components for chosen pixel format
+pack_rgb565,colour,DF,D init_direct_draw | F -,"byte red, byte green, byte blue",Pack palette components for chosen pixel format
+pack_rgb888,colour,DF,"D d3d_set_material | F clear_frame_color, d3d_set_material, gf_fillrect","byte red, byte green, byte blue",Pack palette components for chosen pixel format
+palette_444,colour,D,D upload_argb4444,"unsigned short *dest, int unused, int count, byte *source",Pack palette components for chosen pixel format
+palette_555,colour,D,"D backdrop_setup, load_texture_surface, upload_555, upload_argb1555","unsigned short *dest, int unused, int count, byte *source",Pack palette components for chosen pixel format
+palette_565,colour,DF,"D backdrop_setup, load_texture_surface, upload_565 | F refresh_display","unsigned short *dest, int unused, int count, byte *source",Pack palette components for chosen pixel format
+read_palette,colour,DFS,"DF ENDLEV_HandleDamp, abortconfirm_init, captureThumbnail, cycle_brightness, fade_through_white, finish_run_flic, flash_palette_color, gfx_fadeout, open_load, optdispl_init, optmenu_init, screen_flash_white | S ENDLEV_HandleDamp, abortconfirm_init, captureThumbnail, cycle_brightness, fade_through_white, finish_run_flic, flash_palette_color, gfx_fadeout, open_load, optdispl_init, optmenu_init, screen_flash_white, setup_stub",byte *dest,"Initialize, read, update or synchronize palette"
+resetPalette,colour,DFS,"DFS FALL3D_UnInit, event_loop, init_palette, nextDemo, play_end_movie, start_level, stopDemo, traversal_init",void,Control base palette or transient tint
+screen_flash_white,colour,DFS,DFS tcmd_alien,"int flashes, int duration",Time palette transition
+setPalette,colour,DFS,"DFS FALL3D_Init, FALL3D_Intro, STREAM_action, intro_playmate, nextDemo, optdispl_init, options_action, options_setup_display, optload_action, optload_finit, stats_action, traversal_load",byte *palette,Control base palette or transient tint
+set_palette_effect,colour,DFS,"DFS muse_action, traversal_action","int base, int boost",Set screen tint and update colour mapping
+set_palette_range,colour,DFS,"DFS activate_arena, finished_material_load","int start, int count, byte *source","Initialize, read, update or synchronize palette"
+store_palette,colour,DFS,DFS gfx_fadeout,"int start, int count, byte *source","Initialize, read, update or synchronize palette"
+strike_fade_in,colour,DFS,"DF airstrike_anim, draw_damp, muse5_plane, sniper_forceout, tmove_damp, traversal_action | S airstrike_anim, draw_damp, muse5_plane, options_action, optsave_action, sniper_forceout, tmove_damp, traversal_action","int steps, byte *palette",Time palette transition
+strike_fade_out,colour,DFS,"DF DAMP_SniperControls, airstrike_anim | S DAMP_SniperControls, airstrike_anim, traversal_action","int steps, byte *palette",Time palette transition
+wait_palette,colour,DFS,"DF options_runintro1, options_runintro2, screen_flash_white | S options_runintro1, options_runintro2, screen_flash_white, set_palette_effect",void,"Initialize, read, update or synchronize palette"
+write_palette,colour,DFS,"DF FALL3D_Action, FALL3D_FadeToBlack, FALL3D_FadeToWhite, STREAM_action, abortconfirm_init, abortconfirm_resetpalette, airstrike_anim, cycle_brightness, display_error, fade_through_white, flash_palette, flash_palette_color, flic_palette256, flic_palette64, gfx_fadeout, gfx_setfade, optdispl_action, optdispl_finit, options_action, options_runintro1, options_runintro2, optmenu_finit, optmenu_init, optsave_init, report_error, resetPalette, screen_flash_white, setPalette, set_movie_palette, traversal_action, traversal_resume | S ENDLEV_HandleDamp, FALL3D_Action, FALL3D_FadeToBlack, FALL3D_FadeToWhite, STREAM_action, abortconfirm_init, abortconfirm_resetpalette, cycle_brightness, display_error, fade_through_white, flash_palette, flash_palette_color, flic_palette256, flic_palette64, gfx_fadeout, gfx_setfade, optdispl_action, optdispl_finit, options_action, options_runintro1, options_runintro2, optmenu_finit, optmenu_init, report_error, resetPalette, screen_flash_white, setPalette, strike_fade_in, strike_fade_out","int start, int count, byte *source","Initialize, read, update or synchronize palette"
+alloc_screen,2D,DFS,DFS WinMain,void,Start or stop indexed screen with guard rows
+blit_scaled_to_buffer,2D,DFS,DFS special_130,"const BLIT *blit, int width, int height, int pitch, byte *frame",Scale bitmap into visible or memory target
+blit_scaled_to_frame,2D,DFS,"DF FALL3D_DrawIntroCity, FALL3D_DrawIntroGlobe, FALL3D_RenderAliens, FALL3D_RenderFrame, FALL3D_RenderLandscape, STREAM_DrawPlanet, draw_status | S CHUNK_DrawBlit, FALL3D_DrawIntroCity, FALL3D_DrawIntroGlobe, FALL3D_RenderAliens, FALL3D_RenderFrame, FALL3D_RenderLandscape, STREAM_DrawLight, STREAM_DrawPlanet, draw_blit_alien, draw_status",const BLIT *blit,Scale bitmap into visible or memory target
+damp_sprite_draw_d3d,2D,D,D draw_damp_anim,"int x, int y, const RleSprite *sprite, const RleSprite *shadow, int dx, int dy",Expand runs into texture for character quad
+draw_anim,2D,DFS,"DFS DAMP_DrawBombTarget, do_bullet_camera, draw_damp_anim, draw_pickups, draw_pointer, draw_target","int x, int y, const RleSprite *sprite","Apply hotspot and decode sprite, optionally mirrored"
+draw_damp_anim,2D,DFS,DFS draw_damp,"int x, int y, const RleSprite *sprite, const RleSprite *shadow, int dx, int dy",Draw Kurt and optional shadow via RLE or D-only textured path
+draw_disabled_box,2D,DFS,DFS traversal_action,"unsigned char *luts, int x, int y, int width, int height","Grey disabled area by lookup in S, empty in D and F"
+draw_picture,2D,DFS,"DFS loading_draw, optload_action","int x, int y, int width, int height, byte *picture",Copy palette indices to view
+draw_scan,2D,DFS,DFS draw_sniper_overlay,const byte *scan,Composite sight scan pixels in view
+free_sprite_texture,2D,D,D traversal_finit,void,Manage D-only character texture
+gf_char,2D,DFS,DFS gf_text,"unsigned char ch, int clr, int x, int y",Draw bitmap glyphs with requested style and alignment
+gf_fillrect,2D,DFS,"DF do_bullet_camera, draw_bar, draw_status, finish_start_flic, joy_axis, joy_button_row, loading_draw, mouse_a_item, mouse_menu_row, optdispl_drawbar, options_openflic_nodisplay, pause_box, sound_bar, stats_draw_bar, traversal_action | S do_bullet_camera, draw_bar, draw_status, finish_start_flic, joy_axis, joy_button_row, loading_draw, mouse_a_item, mouse_menu_row, optdispl_drawbar, options_openflic_nodisplay, pause_box, sound_bar, traversal_action","int color, int left, int top, int right, int bottom",Fill rectangle with palette colour
+gf_font_init,2D,DFS,"DFS WinMain, gf_text, gf_text_bigcen, gf_text_bigcen_zoom, gf_text_bigleft, gf_text_bigleft_zoom, gf_text_smallcen, gf_text_smallleft",void,Initialize bitmap font
+gf_rect,2D,DFS,"DF draw_pickups, draw_status, finish_start_flic, gf_text_highlight, joy_axis, joy_button_row, loading_draw, mouse_a_item, mouse_menu_row, options_openflic_nodisplay, pause_box, test_joy, test_mouse, traversal_action | S draw_status, finish_start_flic, gf_text_highlight, joy_axis, joy_button_row, loading_draw, mouse_a_item, mouse_menu_row, options_openflic_nodisplay, pause_box, test_joy, test_mouse, traversal_action","int color, int left, int top, int right, int bottom",Draw outline
+gf_text,2D,DFS,"DFS optperf_action, profile_display, traversal_action","int clr, int x, int y, char *text",Draw bitmap glyphs with requested style and alignment
+gf_text_bigcen,2D,DFS,"D HandleMessages, cd_dialog, display_error, loading_draw, measure_speed, opthelp_action, options_item, optperf_action, optperf_diagnostics, optsave_action, optsound_action, pause_message, render_d3d_test, save_heading, stats_runstats, update_d3d_options | F HandleMessages, cd_dialog, display_error, loading_draw, measure_speed, opthelp_action, options_item, optperf_action, optsave_action, optsound_action, pause_message, save_heading, stats_runstats | S HandleMessages, cd_dialog, display_error, loading_draw, measure_speed, opthelp_action, options_item, optperf_action, optperf_diagnostics, optsave_action, optsound_action, pause_message, save_heading, stats_runstats","int highlight, int y, char *text",Draw bitmap glyphs with requested style and alignment
+gf_text_bigcen_zoom,2D,DFS,"DFS HandleMessages, draw_scaled_menu_text, options_text_bigcen","int highlight, int y, char *text, float zoom",Draw bitmap glyphs with requested style and alignment
+gf_text_bigleft,2D,DFS,"DFS DAMP_DrawBombTarget, gf_text_bigcen, gf_text_bigcen_zoom, gf_text_bigleft_zoom, optsave_action, stats_teletype_print","int highlight, int left, int y, char *text",Draw bitmap glyphs with requested style and alignment
+gf_text_bigleft_zoom,2D,DFS,"DFS draw_heads_item, draw_stats_item, gf_text_bigcen_zoom, options_text_bigcenx, options_text_bigleft","int highlight, int left, int y, char *text, float zoom",Draw bitmap glyphs with requested style and alignment
+gf_text_bigwidth,2D,DFS,"DFS DAMP_DrawBombTarget, draw_heads_item, draw_stats_item, gf_text_bigcen, gf_text_bigcen_zoom, options_action, options_text_bigcenx, optsave_action, pause_message, stats_teletype_print",char *s,Measure bitmap text
+gf_text_find,2D,DFS,"D GenerateMessage, SAVE_RecordGame, WinMain, cd_dialog, display_error, draw_diagnostic_lines, draw_pointer, draw_save_item, gf_font_init, help_item, init_palette, joy_axis, joy_button_row, joy_label, loading_draw, map_item, measure_speed, memblock_fatal_oom, mouse_a_item, mouse_item, mouse_menu_row, optdispl_action, opthelp_action, options_action, options_init_fx, options_item, optkey_action, optload_action, optmenu_item, optperf_action, optperf_diagnostics, optsave_action, optsound_action, pause_message, sound_bar, sound_item, stats_init, stats_rundebrief, stats_runmap, traversal_action, update_d3d_options, verify_cd | F GenerateMessage, SAVE_RecordGame, WinMain, cd_dialog, display_error, draw_pointer, draw_save_item, gf_font_init, help_item, init_palette, joy_axis, joy_button_row, joy_label, loading_draw, map_item, measure_speed, memblock_fatal_oom, mouse_a_item, mouse_item, mouse_menu_row, optdispl_action, opthelp_action, options_action, options_init_fx, options_item, optkey_action, optload_action, optmenu_item, optperf_action, optsave_action, optsound_action, pause_message, sound_bar, sound_item, stats_init, stats_rundebrief, stats_runmap, traversal_action, verify_cd | S GenerateMessage, SAVE_RecordGame, WinMain, cd_dialog, display_error, draw_diagnostic_lines, draw_pointer, draw_save_item, gf_font_init, help_item, init_palette, joy_axis, joy_button_row, joy_label, loading_draw, map_item, measure_speed, memblock_fatal_oom, mouse_a_item, mouse_item, mouse_menu_row, optdispl_action, opthelp_action, options_action, options_init_fx, options_item, optkey_action, optload_action, optmenu_item, optperf_action, optperf_diagnostics, optsave_action, optsound_action, pause_message, sound_bar, sound_item, stats_init, stats_rundebrief, stats_runmap, traversal_action, verify_cd",const char *indx,Resolve localized message
+gf_text_highlight,2D,DFS,"DFS gf_text_bigleft, gf_text_bigleft_zoom, gf_text_smallleft","int left, int top, int right, int bottom",Draw bitmap glyphs with requested style and alignment
+gf_text_smallcen,2D,DFS,"D display_d3d_error, display_error, draw_diagnostic_lines, gf_text_bigcen, opthelp_action, optkey_action, optperf_diagnostics, stats_runstats, traversal_action, update_d3d_options | F display_error, gf_text_bigcen, opthelp_action, optkey_action, stats_runstats, traversal_action | S display_error, draw_diagnostic_lines, gf_text_bigcen, opthelp_action, optkey_action, optperf_diagnostics, stats_runstats, traversal_action","int highlight, int y, char *text",Draw bitmap glyphs with requested style and alignment
+gf_text_smallleft,2D,DFS,"D draw_bar, draw_d3d_option, gf_text_smallcen, help_item, joy_axis, joy_button_row, joy_label, map_item, measure_speed, mouse_a_item, mouse_item, mouse_menu_row, optload_action, optperf_action, optperf_diagnostics, sound_bar, stats_draw_bar | F draw_bar, gf_text_smallcen, help_item, joy_axis, joy_button_row, joy_label, map_item, measure_speed, mouse_a_item, mouse_item, mouse_menu_row, optload_action, optperf_action, sound_bar, stats_draw_bar | S draw_bar, gf_text_smallcen, help_item, joy_axis, joy_button_row, joy_label, map_item, measure_speed, mouse_a_item, mouse_item, mouse_menu_row, optload_action, optperf_action, optperf_diagnostics, sound_bar, stats_draw_bar","int highlight, int left, int y, char *s",Draw bitmap glyphs with requested style and alignment
+gf_text_smallwidth,2D,DFS,"DFS display_error, gf_text_smallcen, joy_button_row, joy_label, mouse_item, mouse_menu_row, stats_draw_bar, traversal_action",char *s,Measure bitmap text
+gfx_finit,2D,DFS,"DFS QuitGame, WinMain",void,Start or stop indexed screen with guard rows
+gfx_line_fade,2D,DFS,DF - | S draw_effect,"int shade1, int shade2, int x1, int y1, int x2, int y2",Draw indexed solid or table-shaded line
+init_sprite_texture,2D,D,D traversal_init,void,Manage D-only character texture
+lookup_or_default,2D,D,D sound_item,"char *indx, char *fallback",Resolve localized message
+lookup_string,2D,DFS,"D lookup_or_default, map_item | FS map_item",char *,Resolve localized message
+rle_blit,2D,DFS,"DF draw_anim, rle_draw_mirrored | S rle_draw_mirrored","int x, int y, const RleSize *size, const byte *runs",Clip and decode run stream with transparency
+rle_blit_flipped,2D,DFS,DFS rle_draw_mirrored,"int x, int y, const RleSize *size, const byte *runs",Clip and decode run stream with transparency
+rle_blit_indexed,2D,DFS,DFS rle_draw_mirrored,"int x, int y, const RleSize *size, const byte *runs",Clip and decode run stream with transparency
+rle_blit_indexed_flipped,2D,DFS,DFS rle_draw_mirrored,"int x, int y, const RleSize *size, const byte *runs",Clip and decode run stream with transparency
+rle_blit_to_texture,2D,D,D damp_sprite_draw_d3d,"int x, int y, const RleSize *size, const byte *runs, byte *pixels, int pitch",Expand runs into texture for character quad
+rle_bounds,2D,DFS,D damp_sprite_draw_d3d | FS -,"int x, int y, SpriteBounds *bounds, const RleSize *size, const byte *runs",Intersect sprite bounds with view
+rle_draw_mirrored,2D,DFS,DFS -,"int x, int y, int flip_x, int flip_y, const RleSprite *sprite","Apply hotspot and decode sprite, optionally mirrored"
+screen_plot,2D,DFS,DFS gfx_line_fade,"int x, int y, int colour",Write indexed pixel
+SndExit,platform,DFS,DFS SOUND_UnInit,void,"Open or close sound device (D has alternate wrapper, F and S initialize directly)"
+SndFree,platform,DFS,DFS SOUND_UnLoad,void *handle,Manage sample data
+SndFrequency,platform,DFS,"DFS SOUND_ProcessConicSound, SOUND_ProcessSound, SOUND_SpotEffectOneFreq","void *handle, int rate","Adjust voice gain, pitch or stereo position"
+SndInit,platform,D,D SOUND_Init,void,"Open or close sound device (D has alternate wrapper, F and S initialize directly)"
+SndInitAlternate,platform,D,D -,void,"Open or close sound device (D has alternate wrapper, F and S initialize directly)"
+SndLoad,platform,DFS,DFS SOUND_Load,"void *samples, int bytes, int bits, int channels, int rate, int align, int volume",Manage sample data
+SndPan,platform,DFS,DFS SOUND_ProcessSound,"void *handle, int pan","Adjust voice gain, pitch or stereo position"
+SndPause,platform,DFS,"DFS SOUND_Pause, SOUND_PauseAllButMusic",void *handle,Control sample voice
+SndPlay,platform,DFS,"DFS SOUND_SpotEffectDup, SOUND_SpotEffectDupFreq, SOUND_Start3DDup","void *handle, int volume, int rate, int pan, int loop, s3d *sound",Control sample voice
+SndPoll,platform,DFS,"DFS SOUND_GetPlay, SOUND_StopDup",void,Service completed sounds
+SndResume,platform,DFS,DFS SOUND_Resume,void *handle,Control sample voice
+SndStop,platform,DFS,DFS SOUND_StopDup,void *handle,Control sample voice
+SndVolume,platform,DFS,"DFS SOUND_NewVolume, SOUND_ProcessConicSound, SOUND_ProcessSound, SOUND_SetVolume","void *handle, int volume","Adjust voice gain, pitch or stereo position"
+SoundInit,platform,DFS,"D SndInit, SndInitAlternate | FS SOUND_Init","int alternate (D only), F/S no alternate selector","Open or close sound device (D has alternate wrapper, F and S initialize directly)"
+TIMER_GetTimer,platform,DFS,DFS traversal_action,char *name,"Maintain frame clock, simulation ticks and pacing"
+TIMER_do_framerate,platform,DFS,"DFS finish_frame, timer_frame",FrameTimer *t,"Maintain frame clock, simulation ticks and pacing"
+alloc_sound_buffer,platform,DFS,"DFS SndLoad, SndPlay",void,"Manage DirectSound buffers, status and lifetime"
+cd_dialog,platform,DFS,DFS verify_cd,void,Check installation media or prompt
+clear_history,platform,DFS,"DFS check_passwords, optsave_finit",void,"Maintain key state, transitions, characters and history"
+clear_key_bits,platform,DFS,DFS tmove_damp,void,"Maintain key state, transitions, characters and history"
+close_keys,platform,DFS,"DFS QuitGame, WinMain",void,"Maintain key state, transitions, characters and history"
+collect_finished_sounds,platform,DFS,"DFS SndPause, SndPlay, SndPoll",void,"Manage DirectSound buffers, status and lifetime"
+collect_sound_duplicates,platform,DFS,"DFS SndFree, SndPlay, SndPoll",void,"Manage DirectSound buffers, status and lifetime"
+create_sample_buffer,platform,D,"D SndLoad, SndPlay","BufferSlot *slot, int options","Manage DirectSound buffers, status and lifetime"
+cyrix_type,platform,DFS,DFS processor_type,void,Detect CPU
+dsb_volume,platform,DFS,DFS -,int volume,Convert mixer volume to device units
+dump_sound_buffers,platform,DFS,DFS -,void,"Manage DirectSound buffers, status and lifetime"
+find_cd_drive,platform,DFS,DFS verify_cd,void,Check installation media or prompt
+finish_frame,platform,DFS,"D abortconfirm_action, fade_through_white, gfx_fadeout, joy_menu, optdispl_action, opthelp_action, optkey_action, optload_action, optmenu_action, optmouse_action, optsave_action, optsound_action, render_d3d_test, screen_flash_white, update_d3d_options | F abortconfirm_action, fade_through_white, gfx_fadeout, joy_menu, optdispl_action, opthelp_action, optkey_action, optload_action, optmenu_action, optmouse_action, optsave_action, optsound_action, screen_flash_white | S abortconfirm_action, fade_through_white, gfx_fadeout, joy_menu, optdispl_action, opthelp_action, optkey_action, optload_action, optmenu_action, optmouse_action, optsave_action, optsound_action, screen_flash_white, strike_fade_in, strike_fade_out",void,"Maintain frame clock, simulation ticks and pacing"
+first_key,platform,DFS,DFS read_key,void,"Maintain key state, transitions, characters and history"
+free_sound_buffer,platform,D,D -,BufferSlot *slot,"Manage DirectSound buffers, status and lifetime"
+init_direct_input,platform,DFS,DFS WinMain,"HINSTANCE instance, HWND window",Manage DirectInput
+init_joystick,platform,DFS,"DFS joystick_available, joystick_caps, sample_joystick",void,Discover and sample controllers or mouse
+init_keys,platform,DFS,DFS input_init,void,"Maintain key state, transitions, characters and history"
+input_init,platform,DFS,DFS WinMain,void,Initialize or update input bindings and state
+joystick_available,platform,DFS,DFS -,void,Discover and sample controllers or mouse
+joystick_caps,platform,DFS,"DFS open_joystick, update_joystick","int *buttons, int *axes",Discover and sample controllers or mouse
+key_character,platform,DFS,"DFS optload_action, optsave_action",int key,"Maintain key state, transitions, characters and history"
+key_held,platform,DFS,DFS update_keys,int key,"Maintain key state, transitions, characters and history"
+key_history,platform,DFS,DFS check_passwords,void,"Maintain key state, transitions, characters and history"
+key_pressed,platform,DFS,DFS update_keys,int key,"Maintain key state, transitions, characters and history"
+mouse_key_read,platform,DFS,"D abortconfirm_init, airstrike_anim, cd_dialog, display_d3d_error, display_error, event_loop, options_openflic_nodisplay, optsave_init, report_error, update_keys, waitDemo, wait_for_key_release | FS abortconfirm_init, airstrike_anim, cd_dialog, display_error, event_loop, options_openflic_nodisplay, optsave_init, report_error, update_keys, waitDemo, wait_for_key_release",void,Initialize or update input bindings and state
+poll_keyboard,platform,DFS,DFS update_keys,void,Track keyboard scan codes
+processor_type,platform,DFS,DFS WinMain,void,Detect CPU
+profile_display,platform,DFS,DFS traversal_action,"int enabled, int x, int y",Draw timing statistics
+read_key,platform,DFS,"DFS optkey_action, optload_action, optsave_action",void,"Maintain key state, transitions, characters and history"
+release_sound_buffer,platform,DFS,"D SndFree, collect_finished_sounds, collect_sound_duplicates, free_sound_buffer | FS SndFree",BufferSlot *slot,"Manage DirectSound buffers, status and lifetime"
+reset_keys,platform,DFS,DFS wait_for_key_release,void,"Maintain key state, transitions, characters and history"
+sample_joystick,platform,DFS,"DFS joy_menu, mouse_key_read","int mask, float *axes, int *buttons",Discover and sample controllers or mouse
+sample_mouse,platform,DFS,DFS mouse_key_read,"int *buttons, int *dx, int *dy, int *wheel",Discover and sample controllers or mouse
+shutdown_direct_input,platform,DFS,DFS WinMain,void,Manage DirectInput
+sound_buffer_status,platform,D,"D SndPlay, collect_finished_sounds, collect_sound_duplicates, dump_sound_buffers",BufferSlot *slot,"Manage DirectSound buffers, status and lifetime"
+time_ms,platform,DFS,DFS TIMER_do_framerate,void,Read millisecond clock
+timer_compute,platform,DFS,"DFS TIMER_do_framerate, timer_frame",FrameTimer *t,"Maintain frame clock, simulation ticks and pacing"
+timer_frame,platform,DFS,"DS FALL3D_Action, FALL3D_Intro, STREAM_action, airstrike_anim, cd_dialog, finish_run_flic, intro_playmate, measure_speed, muse_action, options_action, options_runintro1, options_runintro2, optperf_action, optperf_diagnostics, pause_message, stats_rundebrief, stats_runinterior, stats_runmap, stats_runstats, traversal_action | F FALL3D_Action, FALL3D_Intro, STREAM_action, airstrike_anim, cd_dialog, finish_run_flic, intro_playmate, measure_speed, muse_action, options_action, options_runintro1, options_runintro2, optperf_action, pause_message, stats_rundebrief, stats_runinterior, stats_runmap, stats_runstats, traversal_action",void,"Maintain frame clock, simulation ticks and pacing"
+timer_init,platform,DFS,DFS WinMain,void,"Maintain frame clock, simulation ticks and pacing"
+timer_now,platform,DFS,"DF draw_view, draw_visible_arenas, profile_display, traversal_action | S draw_view, draw_visible_arenas, profile_display, sw_submit, traversal_action",void,"Maintain frame clock, simulation ticks and pacing"
+timer_start,platform,DFS,DFS WinMain,void,"Maintain frame clock, simulation ticks and pacing"
+update_joystick,platform,DFS,"DFS close_joystick, input_init",void,Initialize or update input bindings and state
+update_keys,platform,DFS,DFS mouse_key_read,void,"Maintain key state, transitions, characters and history"
+update_scan_code,platform,DFS,DFS window_proc,"int down, int scan, int extended",Track keyboard scan codes
+verify_cd,platform,DFS,DFS -,void,Check installation media or prompt
+wait_for_key_release,platform,DFS,DFS traversal_init,void,"Maintain key state, transitions, characters and history"
+zap_framerate,platform,DFS,"DFS FALL3D_Init, SAVE_DemoPlayback, STREAM_init, TIMER_do_framerate, traversal_init",FrameTimer *t,"Maintain frame clock, simulation ticks and pacing"
+movie_frame,movie,DFS,DFS play_end_movie,MovieShow show,Install frame or palette output callback
+movie_io,movie,DFS,"DFS movie_open_context, play_end_movie",MovieRead read,Install movie allocation or read callbacks
+movie_memory,movie,DFS,DFS play_end_movie,"MovieAlloc allocate, MovieFree release",Install movie allocation or read callbacks
+movie_mode,movie,DFS,DFS play_end_movie,"width, height, pitch, segment, overlap, window, bankSize, bankCallback, switchBank","Set movie display dimensions, stride and banking"
+movie_palette,movie,DFS,DFS play_end_movie,MoviePalette palette,Install frame or palette output callback
+movie_sound,movie,DFS,DFS play_end_movie,IDirectSound *sound,Pass DirectSound or DirectDraw to decoder
+movie_video,movie,DFS,DFS play_end_movie,IDirectDraw *draw,Pass DirectSound or DirectDraw to decoder
+rmendmovie,movie,DFS,DFS play_end_movie,void,"Prepare, step or finish movie playback"
+rmprepmovie,movie,DFS,"DFS movie_play, movie_play_without_cleanup, play_end_movie","void *stream, int x, int y, unsigned track","Prepare, step or finish movie playback"
+rmstepmovie,movie,DFS,"DFS movie_play, movie_play_without_cleanup, play_end_movie",void,"Prepare, step or finish movie playback"
+close_d3d,settings,D,D -,void,Run D-only renderer settings
+close_d3d_test,settings,D,"D close_d3d, render_d3d_test, update_d3d_options",void,Draw or manage D-only preview
+draw_bar,settings,DFS,DFS optperf_action,"int index, float average",Run performance test and display results
+draw_d3d_option,settings,D,D update_d3d_options,"int row, int selected, int value, int unavailable",Run D-only renderer settings
+draw_diagnostic_lines,settings,DS,DS optperf_diagnostics,"char *key, int *group, int *line",Report adapter diagnostics (omitted F)
+init_d3d_test,settings,D,D update_d3d_options,void,Draw or manage D-only preview
+open_d3d,settings,D,D optmenu_action,void,Run D-only renderer settings
+optperf_action,settings,DFS,DFS event_loop,void,Run performance test and display results
+optperf_diagnostics,settings,DS,DS optperf_action,void,Report adapter diagnostics (omitted F)
+optperf_draw,settings,DFS,DFS optperf_action,void,Run performance test and display results
+optperf_finit,settings,DFS,DFS optperf_action,void,Run performance test and display results
+optperf_init,settings,DFS,DFS optmenu_action,void,Run performance test and display results
+primary_adapter,settings,DS,DS optperf_diagnostics,"DrawGUID *guid, char *description, char *driver, void *context",Report adapter diagnostics (omitted F)
+render_d3d_test,settings,D,D update_d3d_options,void,Draw or manage D-only preview
+set_test_camera,settings,D,D render_d3d_test,"Point3D *eye, Point3D *target",Draw or manage D-only preview
+test_color,settings,D,D render_d3d_test,"TestColor *color, int intensity",Draw or manage D-only preview
+update_d3d_options,settings,D,D event_loop,void,Run D-only renderer settings
+CHUNK_BuildBlit,integration,DF,"DF CHUNK_GetBlit, CHUNK_InitBlits","matdef *mat, TexUV *uv, byte *data, int *dims",Manage debris sprite cache (S lacks accelerated cache)
+CHUNK_DrawBlit,integration,DFS,"DFS CHUNK_CreateBubble, CHUNK_CreateSlime, CHUNK_CreateSmoke, CHUNK_CreateWound, CHUNK_DestroyDebris",struct bsp_object *obj,Place effect or debris sprite in view
+CHUNK_DrawDebris,integration,DFS,"DFS CHUNK_Process, CHUNK_SetupDebris, CHUNK_SetupTempDebris, draw_arena, muse_draw_arena",struct bsp_object *obj,Place effect or debris sprite in view
+CHUNK_GetBlit,integration,DF,DF make_blit_enemy_clone,char *name,Manage debris sprite cache (S lacks accelerated cache)
+CHUNK_InitBlits,integration,DF,DF traversal_init,void,Manage debris sprite cache (S lacks accelerated cache)
+CHUNK_UnInit,integration,DFS,DFS traversal_finit,void,Manage debris sprite cache (S lacks accelerated cache)
+FALL3D_DrawIntroBackground,integration,DFS,DFS FALL3D_Intro,void,Composite fall introduction layer
+FALL3D_DrawIntroCity,integration,DFS,DFS FALL3D_Intro,float frac,Composite fall introduction layer
+FALL3D_DrawIntroGlobe,integration,DFS,DFS FALL3D_Intro,float frac,Composite fall introduction layer
+FALL3D_RenderAliens,integration,DFS,"DFS FALL3D_Intro, FALL3D_RenderFrame",void,Render falling actors including explosion frames
+FALL3D_RenderLandscape,integration,DFS,DFS FALL3D_RenderFrame,void,Scale terrain and blend clouds
+HandleAirstrikeTargetGFX,integration,DFS,DFS draw_view,void,Render target graphics or airstrike animation
+SOUND_Init,integration,DFS,DFS WinMain,int do_enable,Manage mixer state and platform sound lifetime
+SOUND_UnInit,integration,DFS,"DFS QuitGame, WinMain",void,Manage mixer state and platform sound lifetime
+STREAMER_Draw2,integration,DFS,DFS FALL3D_RenderAliens,"STREAMER *me, float *cammat",Draw ribbon sections
+STREAMER_Draw3,integration,DFS,DFS CHUNK_DrawStreamer,"STREAMER *me, float *cammat",Draw ribbon sections
+STREAM_CreateBackground,integration,DF,D STREAM_init | F -,void,"Manage D surface, empty in F"
+STREAM_Draw,integration,DFS,"DF STREAM_RenderFrame | S STREAM_RenderFrame, STREAM_action",void,Render stream scene layers or clipped coloured geometry
+STREAM_DrawBG,integration,DFS,"DF STREAM_RenderFrame | S STREAM_RenderFrame, STREAM_action",void,Composite stream background
+STREAM_DrawClippedTri,integration,DF,"D STREAM_DrawTri, render_d3d_test | F STREAM_DrawTri","Point3D2D *a, Point3D2D *b, Point3D2D *c, int colour_a, int colour_b, int colour_c",Render stream scene layers or clipped coloured geometry
+STREAM_DrawLight,integration,DFS,DFS STREAM_Draw,BspObject *object,Render stream scene layers or clipped coloured geometry
+STREAM_DrawPlanet,integration,DFS,DFS STREAM_Draw,BspObject *object,Render stream scene layers or clipped coloured geometry
+STREAM_DrawTri,integration,DFS,DFS STREAM_Draw,"Point3D2D *a, Point3D2D *b, Point3D2D *c, Plane3D *wall, int colour_a, int colour_b, int colour_c",Render stream scene layers or clipped coloured geometry
+STREAM_ReleaseBackground,integration,DF,D STREAM_finit | F -,void,"Manage D surface, empty in F"
+STREAM_RenderFrame,integration,DFS,DF STREAM_action | S -,void,Submit stream scene
+airstrike_anim,integration,DFS,"DFS GenerateBonesAirstrike, muse5_plane",int opt,Render target graphics or airstrike animation
+captureThumbnail,integration,DFS,"DFS optsave_init, tmove_damp",Thumbnail *thumb,Capture or preview indexed save image
+draw_arena,integration,DFS,"DFS draw_bview, draw_visible_arenas",arena_struct *arena,"Order world, actors and overlays, including device calls"
+draw_blit_alien,integration,DFS,"DFS draw_arena, muse_draw_arena",BspObject *object,Place effect or debris sprite in view
+draw_blit_m,integration,DFS,"DFS draw_hud, draw_number","unsigned char *src, int *size, int *pos, int *destsize, unsigned char col","Composite HUD images, counter or pickup tiles"
+draw_hud,integration,DFS,"DF FALL3D_RenderFrame, STREAM_RenderFrame, draw_status, muse_action | S FALL3D_RenderFrame, STREAM_RenderFrame, STREAM_action, draw_status, muse_action",void,"Composite HUD images, counter or pickup tiles"
+draw_pickups,integration,DFS,"DFS FALL3D_RenderFrame, draw_view",void,"Composite HUD images, counter or pickup tiles"
+draw_sniper_bullets,integration,DFS,DFS draw_view,void,Render ammunition models in scope
+draw_sniper_overlay,integration,DFS,DFS draw_view,void,Composite scope or status graphics
+draw_status,integration,DFS,DFS draw_view,void,Composite scope or status graphics
+draw_view,integration,DFS,DFS traversal_action,"int eye, arena_struct *back, arena_struct *front","Order world, actors and overlays, including device calls"
+muse_draw_arena,integration,DFS,DFS muse_action,arena_struct *arena,Submit models in statistics or museum
+play_end_movie,integration,DFS,"DFS finish_action, finish_movie_only",void,Bind movie I/O and devices and pump messages during playback
+previewSave,integration,DFS,DFS optload_action,"char *name, Thumbnail *thumb, int *level, int *health, int *deaths, int *state",Capture or preview indexed save image
+save_screenshot,integration,DFS,DF - | S setup_stub,"char *prefix, int xsize, int ysize, byte *pal, byte *image",Write indexed GIF
+set_movie_palette,integration,DFS,DFS play_end_movie,"byte *palette, unsigned start, unsigned count",Movie callbacks for palette and presentation
+setup_stub,integration,DFS,"DFS airstrike_anim, event_loop",void,"Debug screenshot in S, empty in D and F"
+show_movie_frame,integration,DFS,DFS play_end_movie,"Surface *source, unsigned frame_width, unsigned frame_height, int sx, int sy, unsigned w, unsigned h, int x, int y",Movie callbacks for palette and presentation
+stats_draw_heads,integration,DFS,DFS stats_runstats,void,Submit models in statistics or museum
+CHUNK_CreateBubble,variant,DFS,DFS tcmd_alien,"Point3D *pos, arena_struct *arena",Spawn particle effects
+CHUNK_CreateSlime,variant,DFS,"DFS CHUNK_ProcessWound, destroy_alien0, tcmd_alien","float *srcmat, Point3D *dir, chunk *parent, float size",Spawn particle effects
+CHUNK_CreateSmoke,variant,DFS,DFS CHUNK_ProcessSmokeDropper,"chunk *parent, Point3D *pos, float scale",Spawn particle effects
+CHUNK_CreateWound,variant,DFS,DFS tcmd_alien,"alien_data *al, Point3D *pos, int ref1, int ref2",Spawn particle effects
+CHUNK_DestroyDebris,variant,DFS,DFS CHUNK_Process,chunk *me,Release debris resources
+CHUNK_ProcessBubble,variant,DFS,DFS CHUNK_CreateBubble,chunk *me,Update active particles
+CHUNK_ProcessChunkList,variant,DFS,"DFS muse_action, traversal_action",arena_struct *arena,Update active particles
+CreateBonesEffectLuts,variant,DFS,"DFS activate_arena, finished_material_load, traversal_action",void,Build effect colour lookups
+DAMP_HandlePickups,variant,DFS,DFS tmove_damp,void,Apply pickup state changes
+ENDLEV_HandleDamp,variant,DFS,DFS tmove_damp,void,Apply player input to end-level motion
+FALL3D_Action,variant,DFS,DFS event_loop,void,Advance freefall sequence and render
+FALL3D_FadeToBlack,variant,DFS,"DFS FALL3D_Action, FALL3D_Intro","float fadefrac, byte *lut",Apply freefall palette transition
+FALL3D_FadeToWhite,variant,DFS,"DFS FALL3D_Action, FALL3D_Intro","float fadefrac, byte *lut, int incbackgrnd",Apply freefall palette transition
+FALL3D_Init,variant,DFS,"DFS event_loop, options_action",void,Manage freefall level resources
+FALL3D_Intro,variant,DFS,DFS FALL3D_Action,void,Advance freefall sequence and render
+FALL3D_UnInit,variant,DFS,"DFS WinMain, abortconfirm_yes, event_loop, optload_action, resetDemo",void,Manage freefall level resources
+HandleMessages,variant,DFS,"DF FALL3D_RenderFrame, STREAM_RenderFrame, draw_status | S FALL3D_RenderFrame, STREAM_RenderFrame, STREAM_action, draw_status",int draw,Update and optionally draw messages
+SAVE_LoadSavedGame,variant,DFS,"DFS options_action, optload_action",char *name,Restore saved gameplay state
+SAVE_ReadTravData,variant,DFS,DFS SAVE_ReadGameData,void,Restore saved gameplay state
+STREAM_CreateLightBlob,variant,DFS,DFS STREAM_AddLayer,"float depth, Point3D *offset, float speed",Spawn stream light
+STREAM_action,variant,DFS,DFS event_loop,void,Update and present stream sequence
+STREAM_finit,variant,DFS,"DFS WinMain, abortconfirm_yes, event_loop, optload_action, resetDemo",void,Manage stream scene and background lifetime
+STREAM_init,variant,DFS,"DFS event_loop, options_action",void,Manage stream scene and background lifetime
+WinMain,variant,DFS,DFS -,"HINSTANCE instance, HINSTANCE previous, LPSTR command, int show","Initialize platform and game, run loop and shut down"
+continue_material_load,variant,DFS,"DFS force_load_arena, force_material_load, force_teleport, show_arena, traversal_action, wait_for_load",void,Continue material and palette setup
+cycle_brightness,variant,DFS,DFS event_loop,void,Advance brightness and refresh colours
+damp_debug_keys,variant,DFS,DFS tmove_damp,void,Process player debug controls
+draw_alien,variant,DFS,"DFS BSP_PlaceObjects, STREAM_Draw, draw_arena, muse_draw_arena",BspObject *object,"Prepare actor materials, model and sprite draws"
+draw_damp,variant,DFS,"DFS BSP_PlaceObjects, draw_arena, muse_draw_arena",BspObject *object,"Prepare actor materials, model and sprite draws"
+event_loop,variant,DFS,DFS WinMain,void,Pump messages and dispatch current game or menu mode
+finish_run_flic,variant,DFS,DFS finish_action,void,Play ending animation
+flic_palette64,variant,DFS,DFS -,"FLIC *f, byte *src",Decode six-bit palette chunk
+free_arena,variant,DFS,DFS traversal_finit,arena_struct *arena,Release arena or level resources
+free_gif_pict,variant,DFS,"DFS next_slide, options_finit",void,Release GIF image
+intro_playmate,variant,DFS,DFS options_runintro,void,Present introductory menu images or animation
+make_blit_enemy_clone,variant,DFS,"DFS gen_blit_alien, resume_alien","char *txname, float dx, float dy, float dz",Build sprite enemy from named texture
+mdk_file_copy,variant,DFS,"DFS mdk_fopen_level, mdk_fopen_levelo, verify_copy_level, verify_copy_levelx","char *src, char *dst, Progress progress",Copy data with progress callback
+muse_action,variant,DFS,DFS traversal_action,void,Update and present museum
+nextDemo,variant,DFS,"DFS event_loop, startDemo",void,Advance demonstration playback
+options_action,variant,DFS,DFS event_loop,void,Process options UI
+options_runintro1,variant,DFS,DFS options_runintro,void,Present introductory menu images or animation
+options_runintro2,variant,DFS,DFS options_runintro,void,Present introductory menu images or animation
+optload_action,variant,DFS,DFS event_loop,void,Handle load or save UI and previews
+optload_finit,variant,DFS,DFS optload_action,int cancel,Handle load or save UI and previews
+optmenu_action,variant,DFS,DFS event_loop,void,Build and navigate options menu
+optmenu_init,variant,DFS,"DFS event_loop, options_action",void,Build and navigate options menu
+optmenu_item,variant,DFS,DFS optmenu_action,"int row, char *key",Build and navigate options menu
+optsave_action,variant,DFS,DFS event_loop,void,Handle load or save UI and previews
+optsave_init,variant,DFS,"DFS event_loop, stats_action",int simple,Handle load or save UI and previews
+optsound_action,variant,DFS,DFS event_loop,void,Draw sound controls and process volume changes
+parse_option,variant,DFS,DFS parse_command_line,char *option,Decode a command-line option
+read_config,variant,DFS,DFS WinMain,void,Load or persist options including D renderer flags
+setup_one_ob,variant,DFS,"DFS FALL3D_Init, STREAM_init, enemy_resolve, setup_all_ob, stats_init","byte *obptr, int isoba, badguy *enemy",Interpret packed object geometry
+sound_item,variant,DFS,DFS optsound_action,"row, key, [D only: fallback text]",Draw sound controls and process volume changes
+sound_load_ovarena,variant,DFS,DFS force_song_load,"char *first, char *second",Load arena audio
+special_130,variant,DFS,DFS tcmd_alien,alien_data *a,Locate hit and stamp onto material bitmap
+speed_grid,variant,DFS,DFS measure_speed,void,Submit benchmark geometry
+stats_draw_bar,variant,DFS,DFS draw_stats_item,"int y, int x, int height, int maxwidth, int n, int maxn, char *mess",Set up or draw statistics and level debriefing
+stats_init,variant,DFS,"DFS MDK_StartGame, SAVE_LoadSavedGame, event_loop, nextDemo, options_action",int newgame,Set up or draw statistics and level debriefing
+stats_rundebrief,variant,DFS,DFS stats_action,void,Set up or draw statistics and level debriefing
+stats_runinterior,variant,DFS,DFS stats_action,void,Set up or draw statistics and level debriefing
+stats_runmap,variant,DFS,DFS stats_action,void,Set up or draw statistics and level debriefing
+stats_runstats,variant,DFS,DFS stats_action,void,Set up or draw statistics and level debriefing
+tcmd_alien,variant,DFS,"DFS muse_move_alien, run_state, setup_alien_defaults, tmove_aliens, traversal_action",alien_data *alien,Dispatch actor commands including effects
+traversal_action,variant,DFS,DFS event_loop,void,"Update play state, flash, render and present"
+traversal_finit,variant,DFS,"DFS WinMain, abortconfirm_yes, event_loop, finish_action, optload_action, resetDemo, tmove_damp",void,Release arena or level resources
+traversal_init,variant,DFS,"DFS SAVE_LoadSavedGame, SAVE_ReadTravData, event_loop, nextDemo, start_level",int flags,Load or resume level state and render resources
+traversal_load,variant,DFS,DFS traversal_init,void,Load or resume level state and render resources
+traversal_resume,variant,DFS,"DFS SAVE_ReadTravData, abortconfirm_no, opthelp_finit, optload_finit, optmenu_finit, optsave_finit",void,Load or resume level state and render resources
+unrle_pic,variant,DFS,"DFS options_runintro1, options_runintro2",unsigned char *src,Expand compressed menu picture
+write_config,variant,DFS,DFS optmenu_finit,void,Load or persist options including D renderer flags
+fx_0046f9d0,Glide,F,F init_direct_draw,void,initialize Glide render state
+fx_00470fd8,Glide,F,"F present_indexed_frame, sky_draw",frame and pitch outputs,alternate write LFB lock
+fx_00471054,Glide,F,F show_movie_frame,frame and pitch outputs,front LFB write lock (movie)
+fx_004710a0,Glide,F,F init_texture_pool,"TMU base, extent",initialize texture memory ranges
+fx_00471138,Glide,F,"F fx_004710a0, fx_00471294",void,take free range descriptor
+fx_00471168,Glide,F,"F evict_texture, free_texture_slot",range,return texture memory range
+fx_00471294,Glide,F,F load_texture_surface,bytes,allocate texture memory range
+fx_0047130c,Glide,F,F fx_00471294,void,print texture memory map
+fx_004715fc,Glide,F,F -,unknown,"empty stub, uncertain identity"
+fx_00471d28,Glide,F,"F gf_fillrect, move_video_view, sky_draw","x0, y0, x1, y1, color",clip and clear backdrop region
+sw_adjust,software,S,"S flush_palette, init_direct_draw_palette, set_palette_effect, write_palette","entries, start, count",Adjust palette entries
+sw_copy_sky,software,S,S sky_draw,"dst, src, origin*, dimensions*",Copy wrapped backdrop rows
+sw_dispatch,software,S,"S WinMain, parse_option",selector,Choose one of two sets of 12 span addresses
+sw_fill,software,S,S sky_draw,"dst, width, height",Fill indexed rows with 16
+sw_ripple,software,S,S sw_submit,3 projected points,Material -1028 shifts framebuffer pixels horizontally per scanline
+sw_sky_tri,software,S,S sw_submit,"material + 1000, 3 points",Map backdrop onto polygon
+sw_span_00,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_01,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_02,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_03,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_04,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_05,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_06,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_07,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_08,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_09,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_10,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_11,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 0
+sw_span_12,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_13,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_14,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_15,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_16,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_17,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_18,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_19,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_20,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_21,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_22,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_23,software,S,S sw_dispatch,internal register and global inputs,Texture span entry in table 1
+sw_span_setup,software,S,S sw_texture,"material*, 3 points and UVs (inferred from forwarding at 46e194)","Alternate span setup, opts low two bits select routine"
+sw_submit,software,S,S draw_tri,"mode, shade, 3 projected points, 3 UVs, material",Sort vertices by y and dispatch material
+sw_tables,software,S,S start_screen_display,void,Prepare raster lookup tables
+sw_texture,software,S,"S optperf_draw, speed_grid, sw_submit","material*, 3 points and UVs",Set up texture gradients and call selected span routine
+blit_skull_row,raster,DF,"DF FALL3D_DrawIntroCity, FALL3D_DrawIntroGlobe, FALL3D_RenderAliens, FALL3D_RenderFrame, FALL3D_RenderLandscape, draw_status",BLITPASS *,Copy sampled pixels using blit state and palette where applicable
+blit_transparent_pixels,raster,DFS,"DF special_130 | S FALL3D_DrawIntroCity, FALL3D_DrawIntroGlobe, FALL3D_RenderAliens, FALL3D_RenderFrame, FALL3D_RenderLandscape, draw_status, special_130",BLITPASS *,Copy sampled pixels using blit state and palette where applicable
+clip600,raster,DFS,DF - | S draw_anim,"x, y, dimensions*, runs",Clip and decode run stream with transparency
+combine_bytes,raster,DFS,DF - | S FALL3D_Intro,"dest, source, LUT",Combine indexed streams through LUT (S intro)
+draw_scan_pixels,raster,DF,DF draw_scan,"const byte *, unsigned short *, int, unsigned short *",Composite sight scan pixels in view
+pixel_lookup_opaque,raster,DF,DF -,blit state*,Copy sampled pixels using blit state and palette where applicable
+pixel_remap,raster,DFS,DF - | S sw_submit,"LUT, 3 projected points",Remap covered destination indices through LUT
+raster_float,raster,DFS,"DF raster_triangle_clipped | S raster_triangle_clipped, sw_submit","colour, 3 projected points",Indexed triangle scan conversion
+raster_line,raster,DFS,DF - | S draw_line_3d,"colour, x1, y1, x2, y2",Draw indexed solid or table-shaded line
+raster_line_lut,raster,DFS,DF - | S draw_line_3d,"table, x1, y1, x2, y2",Draw indexed solid or table-shaded line
+scale_words,raster,DFS,DFS FALL3D_RenderLandscape,Landscape *,Sample falling landscape and cloud layers through LUT
