@@ -1,6 +1,9 @@
 #include <string.h>
-
+#include "inasm.h"
 #include "menu.h"
+
+int d3d_selected_option;
+
 #include "video.h"
 #include "camera.h"
 #include "mdkmem.h"
@@ -34,24 +37,27 @@ static MenuText test_names[] = {
     "Direct3D features test", "Flat color", "Textured", "Transparency",
     "Gouraud transparency", "Lines", "Gouraud lines", "Transparent lines"
 };
+TestColor saved_test_colors[4];
+int d3d_test_stage;
 static Point3D test_up = {0, 0, -1};
 static float test_angle = 0;
 static int test_phase = 0;
-extern matdef d3d_test_texture;
-extern TestColor saved_test_colors[4];
-extern float d3d_test_time;
-extern Camera saved_test_camera;
-extern byte *d3d_test_pixels;
-extern int d3d_test_stage, d3d_selected_option;
+matdef d3d_test_texture;
+Camera saved_test_camera;
+byte *d3d_test_pixels;
+
+void matvec_normalise(Point3D *);
 static void init_d3d_test(void);
 static void close_d3d_test(void);
+static void set_test_camera(Point3D *, Point3D *);
+static void test_color(TestColor *, int);
 static void render_d3d_test(void);
 #define LEAVE_D3D_OPTIONS() do { \
     menu_mode = 11; \
     if (d3d_test_stage) \
         close_d3d_test(); \
 } while (0)
-/* UNRESOLVED: reloc */
+
 void open_d3d(void)
 {
     menu_mode = 14;
@@ -237,6 +243,7 @@ void update_d3d_options(void)
     finish_frame();
 }
 
+float d3d_test_time;
 static void init_d3d_test(void)
 {
     int x, y;
@@ -245,13 +252,6 @@ static void init_d3d_test(void)
     memcpy(saved_test_colors, glass_rgba_or_stream_alpha, sizeof(saved_test_colors));
     d3d_test_stage = 1;
     d3d_test_time = 0;
-
-
-
-
-
-
-
 
 
 
@@ -382,62 +382,62 @@ static void close_d3d_test(void)
     clearVideo();
 }
 
-#define CROSS(dst, a, b) \
-    (dst)->x = (a)->y * (b)->z - (a)->z * (b)->y; \
-    (dst)->y = (a)->z * (b)->x - (a)->x * (b)->z; \
-    (dst)->z = (a)->x * (b)->y - (a)->y * (b)->x
-
 #define DOT(a, b) ((a)->x * (b)->x + (a)->y * (b)->y + (a)->z * (b)->z)
-/* UNRESOLVED: shape */
+/* Test camera: two inline cross products (D45), one scale per axis. */
 static void set_test_camera(Point3D *eye, Point3D *target)
 {
     Point3D forward, right;
-    float width_scale, height_scale;
+    float xscale, yscale, zscale;
 
-    VIEW.defwidth = 2.4f;
-    VIEW.width = 2.4f;
+    VIEW.width = VIEW.defwidth = 2.4f;
     VIEW.size[0] = 600;
     VIEW.size[1] = 360;
+    VIEW.topleft[0] = VIEW.topleft[1] = 0;
     VIEW.centre[0] = 300;
     VIEW.centre[1] = 180;
-    VIEW.topleft[0] = 0;
-    VIEW.topleft[1] = 0;
+
     forward.x = target->x - eye->x;
     forward.y = target->y - eye->y;
     forward.z = target->z - eye->z;
-    normalize_vector(&forward);
-    /* C equivalent of the two inasm_MAT_cross sequences. */
-    CROSS(&right, &test_up, &forward);
-    normalize_vector(&right);
-    CROSS(&test_up, &forward, &right);
+    matvec_normalise(&forward);
+    inasm_MAT_cross(&test_up, &forward, &right);
+    matvec_normalise(&right);
+    inasm_MAT_cross(&forward, &right, &test_up);
 
-    width_scale = 1.0 / (VIEW.width * 0.5f);
-    height_scale = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);
+    xscale = 1.0 / (VIEW.width * 0.5f);
+    yscale = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);
+    zscale = 1.0f;
     VIEW.vrp = *eye;
+
+    VIEW.norm_mat[0][0] = right.x;
+    VIEW.norm_mat[0][1] = right.y;
+    VIEW.norm_mat[0][2] = right.z;
     VIEW.norm_mat[0][3] = -DOT(&right, eye);
+
     VIEW.norm_mat[1][0] = test_up.x;
     VIEW.norm_mat[1][1] = test_up.y;
     VIEW.norm_mat[1][2] = test_up.z;
-    VIEW.norm_mat[0][0] = right.x;
-    VIEW.norm_mat[0][1] = right.y;
     VIEW.norm_mat[1][3] = -DOT(&test_up, eye);
-    VIEW.norm_mat[0][2] = right.z;
+
     VIEW.norm_mat[2][0] = forward.x;
     VIEW.norm_mat[2][1] = forward.y;
     VIEW.norm_mat[2][2] = forward.z;
     VIEW.norm_mat[2][3] = -DOT(&forward, eye);
-    VIEW.orth_mat[0][0] = right.x * width_scale;
-    VIEW.orth_mat[0][1] = right.y * width_scale;
-    VIEW.orth_mat[0][2] = right.z * width_scale;
-    VIEW.orth_mat[0][3] = VIEW.norm_mat[0][3] * width_scale;
-    VIEW.orth_mat[1][0] = test_up.x * height_scale;
-    VIEW.orth_mat[1][1] = test_up.y * height_scale;
-    VIEW.orth_mat[1][2] = test_up.z * height_scale;
-    VIEW.orth_mat[1][3] = VIEW.norm_mat[1][3] * height_scale;
-    VIEW.orth_mat[2][0] = forward.x;
-    VIEW.orth_mat[2][1] = forward.y;
-    VIEW.orth_mat[2][2] = forward.z;
-    VIEW.orth_mat[2][3] = VIEW.norm_mat[2][3];
+
+    VIEW.orth_mat[0][0] = right.x * xscale;
+    VIEW.orth_mat[0][1] = right.y * xscale;
+    VIEW.orth_mat[0][2] = right.z * xscale;
+    VIEW.orth_mat[0][3] = -DOT(&right, eye) * xscale;
+
+    VIEW.orth_mat[1][0] = test_up.x * yscale;
+    VIEW.orth_mat[1][1] = test_up.y * yscale;
+    VIEW.orth_mat[1][2] = test_up.z * yscale;
+    VIEW.orth_mat[1][3] = -DOT(&test_up, eye) * yscale;
+
+    VIEW.orth_mat[2][0] = forward.x * zscale;
+    VIEW.orth_mat[2][1] = forward.y * zscale;
+    VIEW.orth_mat[2][2] = forward.z * zscale;
+    VIEW.orth_mat[2][3] = -DOT(&forward, eye) * zscale;
 }
 
 static void test_color(TestColor *color, int intensity)

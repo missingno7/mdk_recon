@@ -46678,15 +46678,25 @@
    "kind": "func",
    "va": "00476804",
    "scope": "src/d3d/optd3d.c",
-   "status": "hypothesis",
+   "status": "matched",
    "tu": "src/d3d/optd3d.c",
    "provenance": "promote / src/d3d/optd3d.c",
-   "evidence": "reviewed same-object placement, src/d3d/optd3d.c render_d3d_test_ at 00476b96",
-   "witness": {
-    "public": "render_d3d_test_",
-    "site": 4680598,
-    "target": 4679684,
-    "same_object": true
+   "evidence": "src/d3d/optd3d.c set_test_camera_ full extent 672",
+   "previous": {
+    "aliases": [],
+    "kind": "func",
+    "va": "00476804",
+    "scope": "src/d3d/optd3d.c",
+    "status": "hypothesis",
+    "tu": "src/d3d/optd3d.c",
+    "provenance": "promote / src/d3d/optd3d.c",
+    "evidence": "reviewed same-object placement, src/d3d/optd3d.c render_d3d_test_ at 00476b96",
+    "witness": {
+     "public": "render_d3d_test_",
+     "site": 4680598,
+     "target": 4679684,
+     "same_object": true
+    }
    }
   },
   "setup_alien_defaults": {

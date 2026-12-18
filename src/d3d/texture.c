@@ -1,7 +1,6 @@
 /* Inferred path d3d/texture.c from the PC function group. */
-#include "render_texture.h"
-#include <stdio.h>
-#include <string.h>
+#include "win_types.h"
+#include "ddraw_types.h"
 
 int texture_memory_limit = 65536;
 int texture_limit = 256;
@@ -13,20 +12,31 @@ extern DWORD texture_formats;
 extern int renderer_options;
 extern int sky_texture_offset, sky_texture_shifted;
 extern int scene_count;
+
+/* Watcom groups uninitialized objects by their first declarations. */
+struct TextureSlot texture_waiting_list, texture_resident, texture_free_list;
+PixelFormat texture_rgb8, texture_format_565;
+
+#include "render_texture.h"
+
+TextureSlot texture_slots[512];
+byte texture_palette[256 * 3];
+#define texture_free (texture_free_list.next)
+#define texture_waiting (texture_waiting_list.next)
+
+#include <stdio.h>
+#include <string.h>
+
+matdef *explosion_materials[26];
+
 extern void *d3d_device;
 extern RenderDDraw *direct_draw2;
 extern const RenderGuid iid_d3d_texture;
 extern char diagnostic_buffer[];
 
-extern matdef explosion_frames[25], *explosion_materials[26];
-extern matdef sky_material;
-extern TextureSlot texture_slots[512], texture_free_list, texture_waiting_list;
-extern TextureSlot texture_resident;
-extern DWORD texture_mem_after;
-#define texture_free (texture_free_list.next)
-#define texture_waiting (texture_waiting_list.next)
-extern PixelFormat texture_rgb8, texture_format_555, texture_format_565;
-extern PixelFormat texture_argb1555, texture_argb4444;
+/* Unused DWORD, also in the D3D demo; nothing reads it. Its purpose is unknown. The
+ * name is a placeholder: Watcom's BSS order depends on it, and this one holds the slot. */
+DWORD texture_memory_total, texture_mem_after;
 
 int texture_log2(int value);
 TextureSlot *prepare_texture(const byte *, const byte *, int, int, int);
@@ -37,6 +47,13 @@ void copy_indexed(byte *, int, TextureSlot *);
 void copy_mapped(unsigned short *, int, TextureSlot *, const unsigned short *);
 void scale_indexed(byte *, int, TextureSlot *);
 void scale_mapped(unsigned short *, int, TextureSlot *, const unsigned short *);
+
+void upload_565(void *, int, TextureSlot *);
+void upload_555(void *, int, TextureSlot *);
+void upload_argb1555(void *, int, TextureSlot *, int);
+void upload_argb4444(void *, int, TextureSlot *, int);
+
+matdef sky_material;
 
 void texture_start_level(void)
 {
@@ -76,6 +93,9 @@ void constrain_texture_size(int width, int height, int *out_width, int *out_heig
         }
     }
 }
+
+matdef explosion_frames[25];
+PixelFormat texture_argb1555, texture_argb4444;
 
 void explosion_textures_init(void)
 {
@@ -328,6 +348,8 @@ TextureSlot *prepare_texture(const byte *pixels, const byte *palette,
     return NULL;
 }
 
+PixelFormat texture_format_555;
+
 int setup_texture_desc(TextureSlot *slot)
 {
     memset(&slot->desc, 0, sizeof(slot->desc));
@@ -381,10 +403,6 @@ void evict_texture(TextureSlot *slot)
     slot->loaded_frame = 0;
 }
 
-void upload_565(void *, int, TextureSlot *);
-void upload_555(void *, int, TextureSlot *);
-void upload_argb1555(void *, int, TextureSlot *, int);
-void upload_argb4444(void *, int, TextureSlot *, int);
 int load_texture_surface(TextureSlot *slot)
 {
     unsigned short key;

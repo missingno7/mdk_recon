@@ -1,19 +1,44 @@
-/* Inferred path d3d/gfxtback.c from the PC function group. */
-#include "render_texture.h"
+/* Inferred path d3d/gfxtback.c from the PC function group.
+ * The header boundaries affect Watcom's order of the sky variables. */
+#include "ddraw_types.h"
+
+struct RenderSurface *backdrop_surfaces[3];
+SurfaceDesc backdrop_desc[3];
+
+#include "ddraw_pc.h"
+
+int backdrop_origin_y, g_sky_horizon_row, g_sky_offset;
+
 #include "state.h"
-#include "camera.h"
+
+int g_sky_bottom_color, secondary_bottom;
+
 #include <string.h>
+
+int backdrop_origin_x, sky_top;
+
+#include "mdk.h"
+
+int secondary_top;
+
+#include "video.h"
+
+/* Traversal gives these the size of one sky and the second-sky flag. */
+int sky_texture_offset, sky_texture_shifted;
+int g_sky_top_color;
+
+#include "camera.h"
+
+int g_sky_height;
+
+#include "render_texture.h"
+
+int g_sky_wrap_width;
 
 extern int backdrop_surface_count;
 extern int screen_green_mask;
 extern RenderSurface *render_target;
 extern int video_left, video_top;
-extern int g_sky_offset, g_sky_horizon_row;
-extern int g_sky_top_color, g_sky_bottom_color;
-extern int backdrop_origin_x, backdrop_origin_y, sky_top;
-
-extern RenderSurface *backdrop_surfaces[3];
-extern SurfaceDesc backdrop_desc[3];
 
 void backdrop_setup(void)
 {
@@ -45,7 +70,7 @@ void backdrop_setup(void)
         else
             backdrop_desc[i].width = width;
         width -= backdrop_desc[i].width;
-        backdrop_desc[i].caps = 0x800;
+        backdrop_desc[i].caps = DDSCAPS_SYSTEMMEMORY;
         height = g_sky_height;
         backdrop_desc[i].height = height;
         result = direct_draw->methods->CreateSurface(direct_draw, &backdrop_desc[i],
@@ -54,7 +79,7 @@ void backdrop_setup(void)
             debug_error("Error making bg surfaces");
             goto failed;
         }
-        result = backdrop_surfaces[i]->methods->Lock(backdrop_surfaces[i], NULL, &locked, 1, NULL);
+        result = backdrop_surfaces[i]->methods->Lock(backdrop_surfaces[i], NULL, &locked, DDLOCK_WAIT, NULL);
         if (result)
             goto failed;
         dest = locked.pixels;
@@ -136,7 +161,7 @@ void sky_draw(POINT *origin, const POINT *size)
                 remaining = 0;
             }
             fill.fill = palette_remap[g_sky_top_color & 255];
-            render_target->methods->Blt(render_target, &dest, NULL, NULL, 0x01000400, &fill);
+            render_target->methods->Blt(render_target, &dest, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fill);
             if (!remaining)
                 return;
         }
@@ -150,7 +175,7 @@ void sky_draw(POINT *origin, const POINT *size)
             }
             dest.bottom = origin->y + size->y;
             fill.fill = palette_remap[g_sky_bottom_color & 255];
-            render_target->methods->Blt(render_target, &dest, NULL, NULL, 0x01000400, &fill);
+            render_target->methods->Blt(render_target, &dest, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fill);
             if (!remaining)
                 return;
         }
@@ -187,7 +212,7 @@ void sky_draw(POINT *origin, const POINT *size)
             }
             dest.right = dest.left + source.right - source.left;
             result = render_target->methods->Blt(render_target, &dest, backdrop_surfaces[piece],
-                &source, 0x01000000, NULL);
+                &source, DDBLT_WAIT, NULL);
             if (result) {
                 debug_error("Error blitting backdrop");
                 debug_error(d3d_error_string(result));
@@ -210,6 +235,6 @@ void sky_draw(POINT *origin, const POINT *size)
             black_rect.right = size->x;
             black_rect.bottom = size->y;
         }
-        render_target->methods->Blt(render_target, &black_rect, NULL, NULL, 0x01000400, &black);
+        render_target->methods->Blt(render_target, &black_rect, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &black);
     }
 }
