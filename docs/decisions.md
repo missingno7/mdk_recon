@@ -1035,3 +1035,29 @@ accounted for, and the walk refused to drop read_config_'s and TIMER_GetTimer_'s
 With those two source changes (each stable in 120 builds, every accepted function and D39 discharge re-proved) timer_now_, processor_type_
 and cyrix_type_ are STRICT. tools/test_gate.py holds the third header to its own six routines and refuses altered instructions, lists,
 names or byte forms.
+## D49a (approved by the user 2026-12-18): the control word passes through EAX; `modify [edx]` is withdrawn
+
+D49 gave `inasm_fldcw` a `modify [edx]` list that only the match supported: the routine writes no EDX, and an independent audit
+(research/inasm/audit) found that of 125 event_loop spellings only an EDX clobber reproduced the code with the old split.
+The audit found a second split that reproduces all bytes with no clobber at all, and the owner chose it:
+`unsigned inasm_fnstcw(void)` = `fnstcw word ptr fp_control; mov eax,fp_control`, `parm [] value [eax]`, and
+`void inasm_fldcw(unsigned)` = `mov fp_control,eax; fldcw word ptr fp_control`, `parm [eax]`; event_loop masks the word in C.
+
+**What the original does (401cc6..401cf3), and how the routines represent it.** FNSTCW stores 16 bits to the scratch dword 004d3a3c;
+a 32-bit MOV loads that dword into EAX; compiled C masks it (`and ah,0f0h; or ah,0fh`) and stores the mode word (DX) to 004d1b54;
+a 32-bit MOV stores EAX back to the dword; FLDCW loads 16 bits from it. The routines contain exactly these four memory accesses with
+these widths. Each routine's two instructions are adjacent in the original. The value/parm lists name the only registers they use;
+EDX, ECX and EBX are untouched, matching that the original keeps ECX=1 and EDX=0f00h live across both.
+
+**Why this boundary.** FNSTCW/FLDCW need a memory operand and Watcom C has no intrinsic for them; a routine that hands the word over
+in a register needs the move, as Watcom's own MMINTRIN.H routines pass values through EAX (`parm [eax]`, `value [eax]`). It is minimal
+among the splits that need no clobber: extending only the getter or only the setter misses by 21 bytes; moves written in C around
+the old routines, or in `__inline` C wrappers, miss by 49; a merged load-and-truncate misses by 49. `inasm_fp_truncate` stays one
+routine. Three fresh builds of main.c and winvideo.c reproduced every segment, fixup and symbol of the baseline; stable.py one variant
+in 120 runs each.
+
+**What stays uncertain.** The source-level interface is ours: the names, `unsigned` (a signed or short mode type also fits, and AX
+moves are not distinguishable from the bytes alone because the original moves full dwords), and whether the original wrote one
+routine per instruction pair or a macro. Joining the setter with the truncate routine also fits. This is the most plausible
+reconstruction available, not proof of the original text. The two added moves are argument and result transfer, not C replaced by
+assembly; D49's other routines and the D45/D50 headers are unchanged.

@@ -108,10 +108,9 @@ void event_loop(void)
 {
     char path[256];
 
-    inasm_fnstcw();
+    unsigned control = inasm_fnstcw();
     fp_mode = 0xf00;
-    fp_control = (fp_control & ~0xf00) | fp_mode;
-    inasm_fldcw();
+    inasm_fldcw((control & ~0xf00) | fp_mode);
     inasm_fp_truncate();
     state.quit_game = 0;
     state.interobject_polysort = 1;

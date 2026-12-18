@@ -517,7 +517,7 @@ def bss_witness(fields, span=None, omit=None, evidence=None):
 def bss_order(objects, groups, strict, parts):
     """D34 order, cross-checked against the D32 partition. Never sort by proposed bases."""
     path = ROOT/"research/idata1/inputs.json"
-    if sha256_file(path)!="156c146a626da258d02f5e2cbbf4b4e8da14a90b39465fe2f8d2ca33b0d4f9ca":
+    if sha256_file(path)!="3a51cc3efb1452de7807fed12683b96830d8611663efc224144ffbf569746280":
         raise ValueError("review changed D34 order inputs")
     sources = load_json(path)["sources"]
     order = [t for t in sorted(sources,key=lambda t:sources[t]["first"]) if t in parts]

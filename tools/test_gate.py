@@ -547,7 +547,9 @@ class Proof(unittest.TestCase):
             self.assertTrue(gate.violations(text.replace(old,new,1),allowed.values()),new)
         pc = headers[1].read_text(encoding="latin-1")
         for old,new in [('"next: xor ebx,ebx"','"next: xor edx,edx"'),('"dec   dword ptr 4[esp]"','"db 0FFh"'),
-                        ("parm [] modify [edx]","parm []"),("aux inasm_fldcw","aux inasm_fldcw2")]:
+                        ("parm [] value [eax];","parm [] value [eax] modify [edx];"),
+                        ('"mov   fp_control,eax"','"mov   fp_control,ax"'),("parm [eax];","parm [edx];"),
+                        ("aux inasm_fldcw","aux inasm_fldcw2")]:
             self.assertIn(old,pc)
             self.assertTrue(gate.violations(pc.replace(old,new,1),allowed.values()),new)
         cpu = headers[2].read_text(encoding="latin-1")

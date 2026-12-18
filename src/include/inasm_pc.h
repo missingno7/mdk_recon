@@ -100,17 +100,21 @@ void inasm_remap_frame(unsigned short *dest, const byte *src, const unsigned sho
     "add   esp,16" \
     parm [edi] [esi] [eax] [ebx] modify [ecx edx];
 
-/* The x87 control word. The compiler has no function for it. "modify [edx]" is a deduction: of the lists
-   tried, only those with EDX and without ECX give the original code of event_loop (D49). */
-void inasm_fnstcw(void);
+/* The x87 control word. FNSTCW and FLDCW take only a memory operand; the routines move the word through the
+   scratch dword fp_control. The getter stores the word and returns the whole dword in EAX, the setter takes the
+   new word in EAX, stores the dword and loads it (D49a: what the original reads and writes; names, the unsigned
+   type and the split between the two routines are ours). */
+unsigned inasm_fnstcw(void);
 #pragma aux inasm_fnstcw = \
     "fnstcw word ptr fp_control" \
-    parm [];
+    "mov   eax,fp_control" \
+    parm [] value [eax];
 
-void inasm_fldcw(void);
+void inasm_fldcw(unsigned control);
 #pragma aux inasm_fldcw = \
+    "mov   fp_control,eax" \
     "fldcw word ptr fp_control" \
-    parm [] modify [edx];
+    parm [eax];
 
 void inasm_fp_truncate(void);
 #pragma aux inasm_fp_truncate = \
