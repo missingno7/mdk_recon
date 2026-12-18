@@ -1,0 +1,335 @@
+{
+  "mode": "live",
+  "commit": "1480ab0da13a0c16d826b8740d7830e0b687a5db",
+  "pins": {
+    "recovery.json": "59aa9d210196f9ccbc865bfc7180ba09240818c026a29fd2dbfafb1c1642aa9a",
+    "config/symbols.json": "b8076d12bc9eb28b93f540de8e5692bd651df4b7e4b9e8eebe562c28924d8cf0",
+    "config/functions.json": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "1874d5293fe3bbdca9a8e3ef9689c56996b804b511ed07170ecf7139080dc94a",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8",
+    "config/uncalled_reviews.json": "fb2db6b0fb383401757e65be446c9bab9989e318760b2218c64053df5465056b",
+    "research/idata1/inputs.json": "a79b73218abe5430cddcdb25f1a160ec6ad1d127b2d45f6b64ebe51c9ee6db12",
+    "src/include/stream_render.h": "7305542f2a3fa7ebce3bbdf922e47ad2c23e7635ee4758d0242b9e5f437cd31d"
+  },
+  "d51": {
+    "end": "00424550",
+    "tu": "src/main/mem.c",
+    "public": "MemError_",
+    "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
+    "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+  },
+  "pinned": {},
+  "strict_before": 1257,
+  "strict": 1258,
+  "normalized": 0,
+  "d39_before": 199,
+  "d39": 194,
+  "lost": [
+    "0042b4d0",
+    "0042b520",
+    "0042b68c",
+    "0042b6f4",
+    "0042b75c"
+  ],
+  "refusal": "lost D39 consumer 0042b4d0 (withdrawal requires a decision)",
+  "reproved": {},
+  "new": {},
+  "protected": {
+    "0042b4d0": null,
+    "0046fc94": {
+      "tu": "src/share/window.c",
+      "public": "_window_proc@16",
+      "source_sha256": "7b3dde57d309ba8c443bb211507fd86b5a8fd6185e25a6023b03a199917a3f9a",
+      "base": "00581800",
+      "size": 24,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0046e908",
+          "site": "0046e9d0",
+          "offset": 0
+        },
+        {
+          "reader": "0046e908",
+          "site": "0046e9da",
+          "offset": 4
+        }
+      ]
+    }
+  },
+  "walk": {
+    "src/main/mem.c": {
+      "size": 68,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/main/mem.c -> src/main/optsave.c (+1568)"
+      ],
+      "base": 5762120,
+      "previous": "src/main/loadmto.c",
+      "excess": 0,
+      "open_interval": false,
+      "fields": 62,
+      "users": 8
+    },
+    "src/main/optsave.c": {
+      "size": 28,
+      "alignment": 16,
+      "errors": [
+        "inconsistent link order or fill src/main/mem.c -> src/main/optsave.c (+1568)"
+      ],
+      "base": 5763760,
+      "previous": "src/main/mem.c",
+      "excess": 1568,
+      "open_interval": false,
+      "fields": 36,
+      "users": 5
+    },
+    "src/share/window.c": {
+      "size": 24,
+      "alignment": 4,
+      "errors": [],
+      "base": 5773312,
+      "previous": "src/share/winsound.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 23,
+      "users": 2
+    },
+    "src/d3d/d3d_execute.c": {
+      "size": 8,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+      ],
+      "base": 5774896,
+      "previous": "src/share/window.c",
+      "excess": 1560,
+      "open_interval": true,
+      "fields": 2,
+      "users": 1
+    },
+    "src/d3d/d3d_device.c": {
+      "size": 84,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)",
+        "inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4)"
+      ],
+      "base": 5774912,
+      "previous": "src/d3d/d3d_execute.c",
+      "excess": 8,
+      "open_interval": false,
+      "fields": 17,
+      "users": 2
+    }
+  },
+  "units": {
+    "src/main/mem.c": {
+      "path": "build/data5/mem.c",
+      "source": "70c1ef5539ddf8fb546458adc20fd9a92c0f0e7a4121be07b89dc3b908ae4952",
+      "old": "b5d56aef2a4366acf55c6487c35af51628d8ee9db1b3c74c428f9dcb4fc52274",
+      "seg": {
+        "size": 68,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_heap",
+            true
+          ]
+        ]
+      },
+      "prior": 17,
+      "bytes": 2908,
+      "added": [
+        "MemError_"
+      ],
+      "functions": {
+        "MemError_": {
+          "va": "00424540",
+          "size": 16,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "05af94fc6213cecd1c5d1f5cadb06ff80f7090d0b36f355a04d76b95c32306d9",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemBreak_": {
+          "va": "00424550",
+          "size": 8,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "3db5cf8d366082398a8b67fca6283b1f49957f194e5ceec6326a380e60b80ee1",
+          "fields": 0,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemCheckBounds_": {
+          "va": "00424558",
+          "size": 332,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "b46e527d1820855f43f8163028c75786ee5e0e8e0911bd584319b7b2cee6b9e5",
+          "fields": 20,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemVfy_": {
+          "va": "004246a4",
+          "size": 164,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "5930698bb7f1cdf17c7418b6de50ce9822603186426a9dc6104d46306b9bf653",
+          "fields": 11,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemCheckAll_": {
+          "va": "00424748",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "02db6c5769c4c786fc6d376451332dc2a57429a40b86187673ebb7f504fc8b2c",
+          "fields": 3,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemCheckAlloc_": {
+          "va": "00424780",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "f737f6d0a016ed4a7463db20d984b20c5cef9ea95400fd51388451c289f4e828",
+          "fields": 4,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemInit_": {
+          "va": "004247b8",
+          "size": 140,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "20432d0cb71032dedcd247d5df573fde94c1ce9af86090f2bce7d6e79729c6d0",
+          "fields": 17,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemTerm_": {
+          "va": "00424844",
+          "size": 160,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ce5e248dffdaff4b915a7c94f953788838b82c2d8294ca37a2a35613b081b493",
+          "fields": 13,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemStats_": {
+          "va": "004248e4",
+          "size": 368,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "269ed2997f36e6d245c28cd13cd1c8b24b1e10850eb6ecaec14228293c534423",
+          "fields": 36,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemBaseName_": {
+          "va": "00424a54",
+          "size": 156,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "7b40d87bf106dc04da279b1ff1fcaf7c948c4524f50c85d90cf6c023523493da",
+          "fields": 0,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemAlloc_": {
+          "va": "00424af0",
+          "size": 376,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "40b639b4fe3ac3d5897b1e5fdebea0aeacac94fc6b72666001e621d0ab82e07a",
+          "fields": 27,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemAllocLevel_": {
+          "va": "00424c68",
+          "size": 376,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "a89d8f16361de743c82c0cc75c47f34d090634a0d574fde40a1dfe191c04ce74",
+          "fields": 27,
+          "closure": "before D39",
+          "d39": false
+        },
+        "mem_free_": {
+          "va": "00424de0",
+          "size": 156,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "9b183ace6a49e97d4a5200b85f3cde06ae2536584ba8cc8e783c7fa0235cb567",
+          "fields": 11,
+          "closure": "before D39",
+          "d39": false
+        },
+        "LevelFree_": {
+          "va": "00424e7c",
+          "size": 20,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c844e15b728d4a507508e098e111e27f064c6812b0e807823bfd9c122c6f4163",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemAllocMsg_": {
+          "va": "00424e90",
+          "size": 108,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "cfe0d6c6358b17aebf46091f62fe694dc70b553c896ff219c688c94863e55e18",
+          "fields": 5,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemAllocLevelMsg_": {
+          "va": "00424efc",
+          "size": 108,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "5627a187cb17779ce00a3cc82824a1b59c3a29ea527cb64318334f270fedf8b9",
+          "fields": 5,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemCompare_": {
+          "va": "00424f68",
+          "size": 16,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "031c5a17ef436429ae422c6a551dc866bdded87bb088b11f07ef27a6ad5c738f",
+          "fields": 0,
+          "closure": "before D39",
+          "d39": false
+        },
+        "MemDump_": {
+          "va": "00424f78",
+          "size": 308,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c16018fda811511909fbebc10f5ec39fa6826e689adcb6def5c72c444c7fae4c",
+          "fields": 15,
+          "closure": "before D39",
+          "d39": false
+        }
+      }
+    }
+  }
+}

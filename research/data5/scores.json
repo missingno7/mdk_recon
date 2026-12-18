@@ -1,0 +1,112 @@
+[
+  {
+    "va": "00424540",
+    "name": "MemError_",
+    "sha256": "b5d56aef2a4366acf55c6487c35af51628d8ee9db1b3c74c428f9dcb4fc52274",
+    "file": "mem.c",
+    "size": 16,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "MemError_ 0 -> 0 (0 globals, 0 fields) {}"
+  },
+  {
+    "va": "00424540",
+    "name": "MemError_",
+    "sha256": "c59af347ce284212920d15dfd2eaf1ffde28b5de9dc6f63fadc0e730b298a025",
+    "file": "src_main_mem.c",
+    "size": 16,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "MemError_ 0 -> 0 (0 globals, 0 fields) {}"
+  },
+  {
+    "va": "0047070c",
+    "name": "write_palette_",
+    "sha256": "9e4c50379fd654996362e7072156aa7eddc975c6dfa7c835a4c1ed2949e4ecbb",
+    "file": "palette.c",
+    "size": 408,
+    "score": 1129,
+    "differing": 181,
+    "distance": 231,
+    "members": "write_palette_ 1129 -> 946 (2 globals, 0 fields) {'brightness': 'own'}"
+  },
+  {
+    "va": "0047070c",
+    "name": "write_palette_",
+    "sha256": "c02c6f49515715f7e8aa32c22dfd5915669d62ca6cec8633ccb3c951d08589ce",
+    "file": "held.c",
+    "size": 420,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "write_palette_ 0 -> 0 (2 globals, 0 fields) {}"
+  },
+  {
+    "va": "0047070c",
+    "name": "write_palette_",
+    "sha256": "9147d7b085f216450a725c326e69d410ffc681372e767900a42c749d07fff7f6",
+    "file": "pair.c",
+    "size": 420,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "write_palette_ 0 -> 0 (2 globals, 0 fields) {}"
+  },
+  {
+    "va": "0047070c",
+    "name": "write_palette_",
+    "sha256": "d0f7b0de242bf7b06ea6af984581145137947759449050aa7902477f418d9f73",
+    "file": "src_d3d_palette.c",
+    "size": 420,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "write_palette_ 0 -> 0 (2 globals, 0 fields) {}"
+  },
+  {
+    "va": "004709d8",
+    "name": "set_palette_range_",
+    "sha256": "9e4c50379fd654996362e7072156aa7eddc975c6dfa7c835a4c1ed2949e4ecbb",
+    "file": "palette.c",
+    "size": 176,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "set_palette_range_ 0 -> 0 (2 globals, 0 fields) {}"
+  },
+  {
+    "va": "004709d8",
+    "name": "set_palette_range_",
+    "sha256": "c02c6f49515715f7e8aa32c22dfd5915669d62ca6cec8633ccb3c951d08589ce",
+    "file": "held.c",
+    "size": 176,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "set_palette_range_ 0 -> 0 (2 globals, 0 fields) {}"
+  },
+  {
+    "va": "004709d8",
+    "name": "set_palette_range_",
+    "sha256": "9147d7b085f216450a725c326e69d410ffc681372e767900a42c749d07fff7f6",
+    "file": "pair.c",
+    "size": 176,
+    "score": 358,
+    "differing": 86,
+    "distance": 68,
+    "members": "set_palette_range_ 358 -> 358 (0 globals, 0 fields) {}"
+  },
+  {
+    "va": "004709d8",
+    "name": "set_palette_range_",
+    "sha256": "d0f7b0de242bf7b06ea6af984581145137947759449050aa7902477f418d9f73",
+    "file": "src_d3d_palette.c",
+    "size": 176,
+    "score": 0,
+    "differing": 0,
+    "distance": 0,
+    "members": "set_palette_range_ 0 -> 0 (0 globals, 0 fields) {}"
+  }
+]

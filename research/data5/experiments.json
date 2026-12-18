@@ -1,0 +1,442 @@
+{
+  "direct": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "0a878a06e44742ed4794fa75d85629cc85890f50e5408927837e2f10b50736e9",
+    "size": 1548,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1024,
+        "_palette_remap",
+        false
+      ],
+      [
+        1536,
+        "_palette_dirty_start",
+        true
+      ],
+      [
+        1540,
+        "_palette_dirty_count",
+        true
+      ],
+      [
+        1544,
+        "_pack_color",
+        false
+      ]
+    ],
+    "error": "inconsistent data placement"
+  },
+  "pair": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "9147d7b085f216450a725c326e69d410ffc681372e767900a42c749d07fff7f6",
+    "size": 1548,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_dirty",
+        true
+      ],
+      [
+        8,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1032,
+        "_palette_remap",
+        false
+      ],
+      [
+        1544,
+        "_pack_color",
+        false
+      ]
+    ],
+    "error": "lost or changed STRICT extent set_palette_range_ (independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4709f1', '0x4709f6', '0x4709fc', '0x470a03', '0x470a1b', '0x470a1c'], byte mismatch at +18)"
+  },
+  "palette": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "a573279bcd013d8a6199ed6d4605176f23fb5bca96ef0eef6f5a9080c184c72b",
+    "size": 1548,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_dirty",
+        true
+      ],
+      [
+        8,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1032,
+        "_palette_remap",
+        false
+      ],
+      [
+        1544,
+        "_pack_color",
+        false
+      ]
+    ],
+    "error": "lost or changed STRICT extent set_palette_range_ (independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4709f1', '0x4709f6', '0x4709fc', '0x470a03', '0x470a1b', '0x470a1c'], byte mismatch at +18)"
+  },
+  "wrong_pair": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "89f884f9d50b80c621e9a5037a3be7f80d57e26f2eb0c952d461ceb061d4c104",
+    "size": 1548,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_dirty",
+        true
+      ],
+      [
+        8,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1032,
+        "_palette_remap",
+        false
+      ],
+      [
+        1544,
+        "_pack_color",
+        false
+      ]
+    ],
+    "error": "lost or changed STRICT extent store_palette_ (_BSS conflicting bases at 00470a96 (set_palette_effect_ implies 0058181c, expected 00581820), 004702e6 _palette_remap, 004702f8 _palette_rgb, 00470310 _pack_color)"
+  },
+  "short": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "af40fef22e31e1aa06e07f52186cc41788b79c31af68a2e3310917a6c2e4cf2b",
+    "size": 1544,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_dirty",
+        true
+      ],
+      [
+        8,
+        "_palette_remap",
+        false
+      ],
+      [
+        520,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1540,
+        "_pack_color",
+        false
+      ]
+    ],
+    "error": "inconsistent data placement"
+  },
+  "shortword": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "ef0d88300b17ba08e423be94c8bb713b372c9624d368f040f14b1a80af80ed20",
+    "size": 1544,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_dirty",
+        true
+      ],
+      [
+        8,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1032,
+        "_palette_remap",
+        false
+      ]
+    ],
+    "error": "lost or changed STRICT extent set_palette_range_ (independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4709f1', '0x4709f6', '0x4709fc', '0x470a03', '0x470a1b', '0x470a1c'], byte mismatch at +18)"
+  },
+  "late": {
+    "tu": "src/d3d/palette.c",
+    "sha256": "933acc2e545431b2ed86023cfe1e560300e30ad0563a3e34c5d01e9ea0af58fa",
+    "size": 1548,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_palette_dirty",
+        true
+      ],
+      [
+        8,
+        "_palette_rgb",
+        false
+      ],
+      [
+        1032,
+        "_palette_remap",
+        false
+      ],
+      [
+        1544,
+        "_pack_color",
+        false
+      ]
+    ],
+    "error": "lost or changed STRICT extent set_palette_range_ (independent DIFF in data-site peer, HIGHLOW mismatch at ['0x4709f1', '0x4709f6', '0x4709fc', '0x470a03', '0x470a1b', '0x470a1c'], byte mismatch at +18)"
+  },
+  "execute": {
+    "tu": "src/d3d/d3d_execute.c",
+    "sha256": "0a697a8de229828c31e9f98135e2cf3e5733b3cc85352eadd2de3f340c1d344d",
+    "size": 8,
+    "alignment": 16,
+    "publics": [
+      [
+        0,
+        "_execute_state_count",
+        false
+      ],
+      [
+        4,
+        "_execute_texture_count",
+        false
+      ]
+    ],
+    "strict": 11,
+    "rec": {
+      "va": "00581e30",
+      "size": 8,
+      "section": ".bss",
+      "sites": [
+        "00470de2",
+        "00470de8"
+      ]
+    }
+  },
+  "winfont": {
+    "tu": "src/share/window.c",
+    "sha256": "69b60ba4d49eb6b2502fdb7a9b361a38c627970f978ed0ecdfcf5bc31677ac27",
+    "size": 28,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_cursor_buttons",
+        false
+      ],
+      [
+        4,
+        "_cursor_dx",
+        false
+      ],
+      [
+        8,
+        "_cursor_dy",
+        false
+      ],
+      [
+        12,
+        "_cursor_wheel",
+        true
+      ],
+      [
+        16,
+        "_text_font",
+        false
+      ],
+      [
+        20,
+        "_game_instance",
+        false
+      ],
+      [
+        24,
+        "_game_window",
+        false
+      ]
+    ],
+    "error": "inconsistent data placement"
+  },
+  "font": {
+    "tu": "src/share/window.c",
+    "sha256": "d2b6ac0e9cb668c760d3ccba1beafc913a20e119056c18ba078c19e560c70b3a",
+    "size": 28,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_cursor_buttons",
+        false
+      ],
+      [
+        4,
+        "_cursor_dx",
+        false
+      ],
+      [
+        8,
+        "_cursor_dy",
+        false
+      ],
+      [
+        12,
+        "_cursor_wheel",
+        true
+      ],
+      [
+        16,
+        "_game_instance",
+        false
+      ],
+      [
+        20,
+        "_game_window",
+        false
+      ],
+      [
+        24,
+        "_text_font",
+        false
+      ]
+    ],
+    "strict": 9,
+    "rec": {
+      "va": "00581800",
+      "size": 28,
+      "section": ".bss",
+      "sites": [
+        "0046fda2",
+        "0046fdc5",
+        "0046fdd7",
+        "0046fddd",
+        "0046fdea",
+        "0046fe1e",
+        "0046fe30",
+        "0046fe40",
+        "0046fe57",
+        "0046fe64",
+        "0046fff8",
+        "0047007e"
+      ]
+    }
+  },
+  "memextra": {
+    "tu": "src/main/mem.c",
+    "sha256": "b4151ff35411e732c379d2e25828d5ca17efb1ed2dc36f59239c3c9f2eb2bf95",
+    "size": 72,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_heap_unknown",
+        true
+      ],
+      [
+        4,
+        "_heap",
+        true
+      ]
+    ],
+    "strict": 18,
+    "rec": {
+      "va": "0057ec44",
+      "size": 72,
+      "section": ".bss",
+      "sites": [
+        "00424757",
+        "004247d4",
+        "004247df",
+        "004247e5",
+        "004247eb",
+        "004247f1",
+        "004247f7",
+        "004247fd",
+        "00424803",
+        "00424809",
+        "00424815",
+        "0042481b",
+        "00424821",
+        "0042485c",
+        "004248fa",
+        "00424955",
+        "00424975",
+        "00424995",
+        "004249b5",
+        "004249d5",
+        "004249f4",
+        "00424a14",
+        "00424b24",
+        "00424b2a",
+        "00424b30",
+        "00424b37",
+        "00424b3d",
+        "00424b47",
+        "00424b50",
+        "00424b56",
+        "00424b5c",
+        "00424b66",
+        "00424b6c",
+        "00424b76",
+        "00424b7f",
+        "00424b86",
+        "00424bcf",
+        "00424bda",
+        "00424bec",
+        "00424c9c",
+        "00424ca2",
+        "00424ca8",
+        "00424caf",
+        "00424cb5",
+        "00424cbf",
+        "00424cc8",
+        "00424cce",
+        "00424cd4",
+        "00424cde",
+        "00424ce4",
+        "00424cee",
+        "00424cf7",
+        "00424cfe",
+        "00424d47",
+        "00424d52",
+        "00424d64",
+        "00424e38",
+        "00424e3e",
+        "00424e50",
+        "00424e5e",
+        "00424f90",
+        "00424fd8"
+      ]
+    }
+  },
+  "msg": {
+    "tu": "src/main/message.c",
+    "sha256": "b288a3c3efe5d8066c0c3c98bea4ea2f7f4f8c8202cfa3bd3ec74f7386093064",
+    "size": 144,
+    "alignment": 4,
+    "publics": [
+      [
+        0,
+        "_msg",
+        false
+      ]
+    ],
+    "error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)"
+  }
+}

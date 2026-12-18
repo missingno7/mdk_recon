@@ -1,0 +1,27 @@
+{
+  "range": {
+    "log": "## D:/Prog/mdk_recon/build/data5/set_palette_range/min1.c cost 18 STRICT lost [] (from D:\\Prog\\mdk_recon\\build\\data5\\set_palette_range\\hit.c)\n--- \n+++ \n@@ -8,8 +8,5 @@\n         *remap = pack_color(source[0], source[1], source[2]);\n-        red_blue = *source++;\n-        entry->rgbRed = red_blue;\n-        green = *source++;\n-        entry->rgbGreen = green;\n-        red_blue = *source++;\n-        entry->rgbBlue = red_blue;\n+        entry->rgbRed = *source++;\n+        entry->rgbGreen = *source++;\n+        entry->rgbBlue = *source++;\n         entry++;\n",
+    "root": "b87319dc13f8a464eb02d36eb5bbe8ce5865e6c47783153ccc8f2bb3e3fb8ae6",
+    "hit": "0d61d65187ff7ad348744f17c4facb752fdf29ca231fa83ed3a9c3fdf0a40cff",
+    "minimum": "a1c5a3537766f495c9b2d4c049f34bb2f4da84faca760afab1d186ad2f4c9cbd",
+    "diff": [
+      "--- ",
+      "+++ ",
+      "@@ -297,6 +297,7 @@",
+      "     int i;",
+      "     RGBQUAD *entry = palette_rgb + start;",
+      "     unsigned short *remap = palette_remap + start;",
+      "+    unsigned short red_blue, green;",
+      " ",
+      "     for (i = 0; i < count; i++) {",
+      "         *remap = pack_color(source[0], source[1], source[2]);"
+    ]
+  },
+  "write": {
+    "log": "## D:/Prog/mdk_recon/build/data5/write_palette/min1.c cost 131 STRICT lost [] (from D:\\Prog\\mdk_recon\\build\\data5\\write_palette\\hit.c)\n--- \n+++ \n@@ -4,27 +4,39 @@\n     unsigned short *remap = palette_remap + start;\n-    int i, level, component;\n+    unsigned short red, green, blue, channel;\n+    int i, adjusted;\n \n     if (brightness == 0) {\n-        for (i = 0; i < count; i++, entry++) {\n+        for (i = 0; i < count; i++) {\n             *remap++ = pack_color(source[0], source[1], source[2]);\n-            entry->rgbRed = *source;\n-            entries[i].peRed = *source;\n-            entry->rgbGreen = source[1];\n-            entries[i].peGreen = source[1];\n-            entry->rgbBlue = source[2];\n-            entries[i].peBlue = source[2];\n-            source += 3;\n+            red = *source++;\n+            entries[i].peRed = entry->rgbRed = red;\n+            green = *source++;\n+            entries[i].peGreen = entry->rgbGreen = green;\n+            blue = *source++;\n+            entries[i].peBlue = entry->rgbBlue = blue;\n+            entry++;\n         }\n     } else {\n-        level = brightness << 4;\n-        for (i = 0; i < count; i++, entry++) {\n-            component = (entry->rgbRed = *source++) + level;\n-            if (component > 255) component = 255;\n-            entries[i].peRed = component;\n-            component = (entry->rgbGreen = *source++) + level;\n-            if (component > 255) component = 255;\n-            entries[i].peGreen = component;\n-            component = (entry->rgbBlue = *source++) + level;\n-            if (component > 255) component = 255;\n-            entries[i].peBlue = component;\n+        int level = brightness << 4;\n+\n+        for (i = 0; i < count; i++) {\n+            channel = entry->rgbRed = *source++;\n+            adjusted = channel + level;\n+            if (adjusted > 255) adjusted = 255;\n+            channel = adjusted;\n+            entries[i].peRed = channel;\n+\n+            channel = entry->rgbGreen = *source++;\n+            adjusted = channel + level;\n+            if (adjusted > 255) adjusted = 255;\n+            channel = adjusted;\n+            entries[i].peGreen = channel;\n+\n+            channel = entry->rgbBlue = *source++;\n+            adjusted = channel + level;\n+            if (adjusted > 255) adjusted = 255;\n+            channel = adjusted;\n+            entries[i].peBlue = channel;\n+\n+            entry++;\n             *remap++ = pack_color(entries[i].peRed, entries[i].peGreen,\n@@ -33,2 +45,3 @@\n     }\n+\n     if (direct_draw_palette)\n",
+    "root": "4582bb69184d4682d62386f94a197bb6ebea51b4bb4274f843c5a0389cc57726",
+    "hit": "b21ec17fcea7968a1c015a5d87338535c01524d1b722acaf029c730ff2c5a27d",
+    "minimum": "b21ec17fcea7968a1c015a5d87338535c01524d1b722acaf029c730ff2c5a27d",
+    "diff": []
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "mode": "live",
+  "commit": "1480ab0da13a0c16d826b8740d7830e0b687a5db",
+  "pins": {
+    "recovery.json": "59aa9d210196f9ccbc865bfc7180ba09240818c026a29fd2dbfafb1c1642aa9a",
+    "config/symbols.json": "b8076d12bc9eb28b93f540de8e5692bd651df4b7e4b9e8eebe562c28924d8cf0",
+    "config/functions.json": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "1874d5293fe3bbdca9a8e3ef9689c56996b804b511ed07170ecf7139080dc94a",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8",
+    "config/uncalled_reviews.json": "fb2db6b0fb383401757e65be446c9bab9989e318760b2218c64053df5465056b",
+    "research/idata1/inputs.json": "a79b73218abe5430cddcdb25f1a160ec6ad1d127b2d45f6b64ebe51c9ee6db12",
+    "src/include/stream_render.h": "7305542f2a3fa7ebce3bbdf922e47ad2c23e7635ee4758d0242b9e5f437cd31d"
+  },
+  "d51": {
+    "end": "00424550",
+    "tu": "src/main/mem.c",
+    "public": "MemError_",
+    "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
+    "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+  },
+  "pinned": {},
+  "strict_before": 1257,
+  "strict": 1258,
+  "normalized": 0,
+  "d39_before": 199,
+  "d39": 197,
+  "lost": [
+    "0046fc94",
+    "0046ffec"
+  ],
+  "refusal": "lost D39 consumer 0046fc94 (withdrawal requires a decision)",
+  "reproved": {},
+  "new": {},
+  "protected": {
+    "0042b4d0": {
+      "tu": "src/main/optsave.c",
+      "public": "draw_save_item_",
+      "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+      "base": "0057f2b0",
+      "size": 28,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042b520",
+          "site": "0042b61a",
+          "offset": 0
+        },
+        {
+          "reader": "0042b520",
+          "site": "0042b5e6",
+          "offset": 4
+        }
+      ]
+    },
+    "0046fc94": null
+  },
+  "walk": {
+    "src/main/mem.c": {
+      "size": 68,
+      "alignment": 4,
+      "errors": [
+        "no second PUBDEF or full span"
+      ],
+      "base": 5762120,
+      "previous": "src/main/loadmto.c",
+      "excess": 0,
+      "open_interval": true,
+      "fields": 62,
+      "users": 8
+    },
+    "src/main/optsave.c": {
+      "size": 28,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763760,
+      "previous": "src/main/mem.c",
+      "excess": 1568,
+      "open_interval": true,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 36,
+      "users": 5
+    },
+    "src/share/window.c": {
+      "size": 24,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/share/window.c -> src/d3d/d3d_execute.c (+1560)"
+      ],
+      "base": 5773312,
+      "previous": "src/share/winsound.c",
+      "excess": 0,
+      "open_interval": false,
+      "fields": 23,
+      "users": 2
+    },
+    "src/d3d/d3d_execute.c": {
+      "size": 8,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/share/window.c -> src/d3d/d3d_execute.c (+1560)",
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+      ],
+      "base": 5774896,
+      "previous": "src/share/window.c",
+      "excess": 1560,
+      "open_interval": false,
+      "fields": 2,
+      "users": 1
+    },
+    "src/d3d/d3d_device.c": {
+      "size": 84,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)",
+        "inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4)"
+      ],
+      "base": 5774912,
+      "previous": "src/d3d/d3d_execute.c",
+      "excess": 8,
+      "open_interval": false,
+      "fields": 17,
+      "users": 2
+    }
+  },
+  "units": {
+    "src/d3d/palette.c": {
+      "path": "build/data5/held.c",
+      "source": "c02c6f49515715f7e8aa32c22dfd5915669d62ca6cec8633ccb3c951d08589ce",
+      "old": "9e4c50379fd654996362e7072156aa7eddc975c6dfa7c835a4c1ed2949e4ecbb",
+      "seg": {
+        "size": 0,
+        "alignment": 16,
+        "publics": []
+      },
+      "prior": 14,
+      "bytes": 1987,
+      "added": [
+        "write_palette_"
+      ],
+      "functions": {
+        "pack_rgb565_": {
+          "va": "004701d0",
+          "size": 48,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "7e567605a43940a743739bda8821021e04143cc3384549fd567fa6ca8bb58407",
+          "fields": 0,
+          "closure": "before D39",
+          "d39": false
+        },
+        "pack_rgb555_": {
+          "va": "00470200",
+          "size": 48,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "1ff28a2973207742a2242c509b179d91e10e7d946e327e955c966091ab422b91",
+          "fields": 0,
+          "closure": "before D39",
+          "d39": false
+        },
+        "init_direct_draw_palette_": {
+          "va": "00470230",
+          "size": 160,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "715a8970449dc46d69ceb188bea89006d32d38775158759c7eaa8e2295f750ef",
+          "fields": 10,
+          "closure": "before D39",
+          "d39": false
+        },
+        "store_palette_": {
+          "va": "004702d0",
+          "size": 120,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "792d7f86d5207a948efdd49bf15b0b76097e9a0c31394603027bf3f924ac1184",
+          "fields": 3,
+          "closure": "before D39",
+          "d39": false
+        },
+        "convert_palette_rgb32_": {
+          "va": "00470348",
+          "size": 164,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "77b03e4db3ecbd2336b8e891d899d50dd8c02093b5bbbde38fb0b463af1734bf",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "palette_565_": {
+          "va": "004703ec",
+          "size": 232,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "66c6d6cefc686ababde09b8f09c60cbcf50466a197014873745bc2e7873e3e74",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "palette_555_": {
+          "va": "004704d4",
+          "size": 228,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "550bef6f2d398dea577b6e13814d06862d330d0dd1364c02f2995ec21e09a0f8",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "palette_444_": {
+          "va": "004705b8",
+          "size": 220,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "4f8280551bce27da60f55026f3ea7e2cd78043569582176edec5185aa7467816",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "pack_rgb888_": {
+          "va": "00470694",
+          "size": 120,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "0487fcbc99bac8c3b6ff507344891eb189280fa01a7637aa525f9db4c84dfb55",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "write_palette_": {
+          "va": "0047070c",
+          "size": 420,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "30baa47d574e8511021c71d4fb3471aa1786666f0010d8087c66aa2c194b40d4",
+          "fields": 6,
+          "closure": "before D39",
+          "d39": false
+        },
+        "flush_palette_": {
+          "va": "004708b0",
+          "size": 296,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "37b559d955aec7cbc4f992daa042aa65cd59ec05c7280a70e906a2f6583dc08e",
+          "fields": 12,
+          "closure": "before D39",
+          "d39": false
+        },
+        "set_palette_range_": {
+          "va": "004709d8",
+          "size": 176,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ca3a60041c356799f054b357ddc9cdaab5e51375ec8400a4002cb7dc772d52a3",
+          "fields": 8,
+          "closure": "before D39",
+          "d39": false
+        },
+        "set_palette_effect_": {
+          "va": "00470a88",
+          "size": 112,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "a29ca28990fae5cbf57547c754d2c86d7fbc268f0f8bf1c0632a49625e6b9650",
+          "fields": 10,
+          "closure": "before D39",
+          "d39": false
+        },
+        "read_palette_": {
+          "va": "00470af8",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "7c5d300ea22e8e65ecf0f3c4a56ff87adf670ddde0469d5206022359c42f3dd1",
+          "fields": 1,
+          "closure": "before D39",
+          "d39": false
+        },
+        "wait_palette_": {
+          "va": "00470b30",
+          "size": 7,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "313c49f8ea07c34fd5196d603b73de2e064f0a8a2d6e235bd84ddea9e1986f57",
+          "fields": 0,
+          "closure": "before D39",
+          "d39": false
+        }
+      }
+    }
+  }
+}

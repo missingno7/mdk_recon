@@ -1,0 +1,189 @@
+image,role,va,instruction
+mdkd3d,remap,00404827,"xor eax, eax"
+mdkd3d,remap,00404829,"add eax, 2"
+mdkd3d,remap,0040482c,"mov dx, word ptr [eax + 0x581c26]"
+mdkd3d,remap,00404833,"mov word ptr [eax + ebp - 0x22e], dx"
+mdkd3d,remap,0040483b,"cmp eax, 0x200"
+mdkd3d,remap,00404840,jne 0x404829
+mdkd3d,rgb,00470af8,push ebp
+mdkd3d,rgb,00470af9,"mov ebp, esp"
+mdkd3d,rgb,00470afb,push ebx
+mdkd3d,rgb,00470afc,push ecx
+mdkd3d,rgb,00470afd,push edx
+mdkd3d,rgb,00470afe,"mov edx, 0x581828"
+mdkd3d,rgb,00470b03,"xor ecx, ecx"
+mdkd3d,rgb,00470b05,inc eax
+mdkd3d,rgb,00470b06,"mov bl, byte ptr [edx + 2]"
+mdkd3d,rgb,00470b09,"mov byte ptr [eax - 1], bl"
+mdkd3d,rgb,00470b0c,inc eax
+mdkd3d,rgb,00470b0d,"mov bl, byte ptr [edx + 1]"
+mdkd3d,rgb,00470b10,"add edx, 4"
+mdkd3d,rgb,00470b13,"mov byte ptr [eax - 1], bl"
+mdkd3d,rgb,00470b16,inc eax
+mdkd3d,rgb,00470b17,"mov bl, byte ptr [edx - 4]"
+mdkd3d,rgb,00470b1a,inc ecx
+mdkd3d,rgb,00470b1b,"mov byte ptr [eax - 1], bl"
+mdkd3d,rgb,00470b1e,"cmp ecx, 0x100"
+mdkd3d,rgb,00470b24,jl 0x470b05
+mdkd3d,rgb,00470b26,"lea esp, [ebp - 0xc]"
+mdkd3d,rgb,00470b29,pop edx
+mdkd3d,rgb,00470b2a,pop ecx
+mdkd3d,rgb,00470b2b,pop ebx
+mdkd3d,rgb,00470b2c,pop ebp
+mdkd3d,rgb,00470b2d,ret 
+mdkd3d,flush,004708be,"cmp dword ptr [0x581820], 0"
+mdkd3d,flush,004708c5,je 0x47095f
+mdkd3d,flush,004708cb,"mov edx, dword ptr [0x581824]"
+mdkd3d,flush,004708d1,"mov esi, dword ptr [0x581820]"
+mdkd3d,flush,004708d7,"mov ecx, dword ptr [0x574242]"
+mdkd3d,flush,004708dd,"shl edx, 2"
+mdkd3d,flush,004708e0,"shl esi, 2"
+mdkd3d,flush,004708e3,"add edx, 0x581828"
+mdkd3d,flush,004708e9,"test ecx, ecx"
+mdkd3d,dirty,00470a4c,"cmp dword ptr [0x581820], 0"
+mdkd3d,dirty,00470a53,je 0x470a70
+mdkd3d,dirty,00470a55,"mov ecx, 0x100"
+mdkd3d,dirty,00470a5a,"xor ebx, ebx"
+mdkd3d,dirty,00470a5c,"mov dword ptr [0x581820], ecx"
+mdkd3d,dirty,00470a62,"mov dword ptr [0x581824], ebx"
+mdkd3d,dirty,00470a68,"lea esp, [ebp - 0xc]"
+mdkd3d,dirty,00470a6b,pop edi
+mdkd3d,dirty,00470a6c,pop esi
+mdkd3d,dirty,00470a6d,pop ecx
+mdkd3d,dirty,00470a6e,pop ebp
+mdkd3d,dirty,00470a6f,ret 
+mdkd3d,dirty,00470a70,"mov eax, dword ptr [ebp - 0x10]"
+mdkd3d,dirty,00470a73,"mov dword ptr [0x581820], eax"
+mdkd3d,dirty,00470a78,"mov eax, dword ptr [ebp - 0x14]"
+mdkd3d,dirty,00470a7b,"mov dword ptr [0x581824], eax"
+mdkd3d,dirty,00470a80,"lea esp, [ebp - 0xc]"
+mdkd3d,dirty,00470a83,pop edi
+mdkd3d,dirty,00470a84,pop esi
+mdkd3d,dirty,00470a85,pop ecx
+mdkd3d,dirty,00470a86,pop ebp
+mdkd3d,dirty,00470a87,ret 
+mdkd3d,write,00470720,"lea esi, [eax*4]"
+mdkd3d,write,00470727,"mov edx, 0x581c28"
+mdkd3d,write,0047072c,"add eax, eax"
+mdkd3d,write,0047072e,"add edx, eax"
+mdkd3d,write,00470730,"mov ebx, dword ptr [0x574242]"
+mdkd3d,write,00470736,"mov dword ptr [ebp - 0x14], edx"
+mdkd3d,write,00470739,"mov edx, dword ptr [ebp - 0x24]"
+mdkd3d,write,0047073c,"add esi, 0x581828"
+mdkd3d,write,00470742,"shl edx, 2"
+mdkd3d,write,00470745,"test ebx, ebx"
+mdkd3d,write,00470747,jne 0x4707c6
+mdkd3d,write,0047074d,"cmp dword ptr [ebp - 0x24], 0"
+mdkd3d,write,00470751,jle 0x4707b0
+mdkd3d,write,00470753,"mov dword ptr [ebp - 0x1c], edx"
+mdkd3d,write,00470756,"xor edi, edi"
+mdkd3d,write,00470758,"xor ebx, ebx"
+mdkd3d,write,0047075a,"xor edx, edx"
+mdkd3d,write,0047075c,"xor eax, eax"
+mdkd3d,write,0047075e,"mov bl, byte ptr [ecx + 2]"
+mdkd3d,write,00470761,"mov dl, byte ptr [ecx + 1]"
+mdkd3d,write,00470764,"mov al, byte ptr [ecx]"
+mdkd3d,write,00470766,call dword ptr [0x581e28]
+mdkd3d,write,0047076c,"mov edx, dword ptr [ebp - 0x14]"
+mdkd3d,write,0047076f,"mov word ptr [edx], ax"
+mdkd3d,write,00470772,"mov al, byte ptr [ecx]"
+mdkd3d,execute,00470dc0,push ebp
+mdkd3d,execute,00470dc1,"mov ebp, esp"
+mdkd3d,execute,00470dc3,push ebx
+mdkd3d,execute,00470dc4,push ecx
+mdkd3d,execute,00470dc5,push edx
+mdkd3d,execute,00470dc6,"mov edx, eax"
+mdkd3d,execute,00470dc8,call 0x4710a8
+mdkd3d,execute,00470dcd,"xor ecx, ecx"
+mdkd3d,execute,00470dcf,"mov eax, dword ptr [0x4922d0]"
+mdkd3d,execute,00470dd4,"mov dword ptr [0x4922d4], ecx"
+mdkd3d,execute,00470dda,"mov dword ptr [0x4922d8], ecx"
+mdkd3d,execute,00470de0,"mov dword ptr [0x581e34], ecx"
+mdkd3d,execute,00470de6,"mov dword ptr [0x581e30], ecx"
+mdkd3d,565,0047407f,"mov edx, 0x4701d0"
+mdkd3d,565,00474084,"mov ecx, 0xf800"
+mdkd3d,565,00474089,"mov dword ptr [0x5834dc], ebx"
+mdkd3d,565,0047408f,"mov dword ptr [0x581e28], edx"
+mdkd3d,555,0047428d,"mov esi, 0x470200"
+mdkd3d,555,00474292,"mov edi, 0x7c00"
+mdkd3d,555,00474297,"mov eax, 0x3e0"
+mdkd3d,555,0047429c,"mov dword ptr [0x581e28], esi"
+assets/mdkd3d_d/MDKDEM3D.EXE,remap,00404660,"xor eax, eax"
+assets/mdkd3d_d/MDKDEM3D.EXE,remap,00404662,"add eax, 2"
+assets/mdkd3d_d/MDKDEM3D.EXE,remap,00404665,"mov dx, word ptr [eax + 0x537bf6]"
+assets/mdkd3d_d/MDKDEM3D.EXE,remap,0040466c,"mov word ptr [eax + ebp - 0x22e], dx"
+assets/mdkd3d_d/MDKDEM3D.EXE,remap,00404674,"cmp eax, 0x200"
+assets/mdkd3d_d/MDKDEM3D.EXE,remap,00404679,jne 0x404662
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710c8,push ebp
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710c9,"mov ebp, esp"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710cb,push ebx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710cc,push ecx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710cd,push edx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710ce,"mov edx, 0x5377f8"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710d3,"xor ebx, ebx"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710d5,inc eax
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710d6,"mov cl, byte ptr [edx + 2]"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710d9,"mov byte ptr [eax - 1], cl"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710dc,inc eax
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710dd,"mov cl, byte ptr [edx + 1]"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710e0,"add edx, 4"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710e3,"mov byte ptr [eax - 1], cl"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710e6,inc eax
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710e7,"mov cl, byte ptr [edx - 4]"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710ea,inc ebx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710eb,"mov byte ptr [eax - 1], cl"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710ee,"cmp ebx, 0x100"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710f4,jl 0x4710d5
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710f6,"lea esp, [ebp - 0xc]"
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710f9,pop edx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710fa,pop ecx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710fb,pop ebx
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710fc,pop ebp
+assets/mdkd3d_d/MDKDEM3D.EXE,rgb,004710fd,ret 
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e26,"cmp dword ptr [0x5377f0], 0"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e2d,je 0x470f32
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e33,"mov edx, dword ptr [0x5377f4]"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e39,"mov esi, dword ptr [0x5377f0]"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e3f,"mov ebx, dword ptr [0x529b06]"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e45,"shl edx, 2"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e48,"shl esi, 2"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e4b,"add edx, 0x5377f8"
+assets/mdkd3d_d/MDKDEM3D.EXE,flush,00470e51,"test ebx, ebx"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fae,"cmp dword ptr [0x5377f0], 0"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fb5,je 0x470fcc
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fb7,"mov ecx, 0x100"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fbc,"xor esi, esi"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fbe,"mov dword ptr [0x5377f0], ecx"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fc4,"mov dword ptr [0x5377f4], esi"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fca,jmp 0x470fdc
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fcc,"mov eax, dword ptr [ebp - 0x14]"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fcf,"mov dword ptr [0x5377f0], eax"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fd4,"mov eax, dword ptr [ebp - 0x18]"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fd7,"mov dword ptr [0x5377f4], eax"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fdc,"lea esp, [ebp - 0xc]"
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fdf,pop edi
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fe0,pop esi
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fe1,pop ecx
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fe2,pop ebp
+assets/mdkd3d_d/MDKDEM3D.EXE,dirty,00470fe3,ret 
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470c9b,"mov edx, 0x537bf8"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470ca0,"add eax, eax"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470ca2,"add edx, eax"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470ca4,"mov ebx, dword ptr [0x529b06]"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470caa,"mov dword ptr [ebp - 0x14], edx"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cad,"mov edx, dword ptr [ebp - 0x24]"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cb0,"add esi, 0x5377f8"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cb6,"shl edx, 2"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cb9,"test ebx, ebx"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cbb,jne 0x470d27
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cbd,"cmp dword ptr [ebp - 0x24], 0"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cc1,jle 0x470dec
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cc7,"mov dword ptr [ebp - 0x20], edx"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cca,"xor edi, edi"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470ccc,"xor ebx, ebx"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cce,"xor edx, edx"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cd0,"xor eax, eax"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cd2,"mov bl, byte ptr [ecx + 2]"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cd5,"mov dl, byte ptr [ecx + 1]"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cd8,"mov al, byte ptr [ecx]"
+assets/mdkd3d_d/MDKDEM3D.EXE,write,00470cda,call dword ptr [0x537df8]

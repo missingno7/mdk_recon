@@ -1,0 +1,144 @@
+{
+  "mode": "live",
+  "commit": "1480ab0da13a0c16d826b8740d7830e0b687a5db",
+  "pins": {
+    "recovery.json": "59aa9d210196f9ccbc865bfc7180ba09240818c026a29fd2dbfafb1c1642aa9a",
+    "config/symbols.json": "b8076d12bc9eb28b93f540de8e5692bd651df4b7e4b9e8eebe562c28924d8cf0",
+    "config/functions.json": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "1874d5293fe3bbdca9a8e3ef9689c56996b804b511ed07170ecf7139080dc94a",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8",
+    "config/uncalled_reviews.json": "fb2db6b0fb383401757e65be446c9bab9989e318760b2218c64053df5465056b",
+    "research/idata1/inputs.json": "a79b73218abe5430cddcdb25f1a160ec6ad1d127b2d45f6b64ebe51c9ee6db12",
+    "src/include/stream_render.h": "7305542f2a3fa7ebce3bbdf922e47ad2c23e7635ee4758d0242b9e5f437cd31d"
+  },
+  "d51": {
+    "end": "00424550",
+    "tu": "src/main/mem.c",
+    "public": "MemError_",
+    "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
+    "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+  },
+  "pinned": {},
+  "strict_before": 1257,
+  "strict": 1257,
+  "normalized": 0,
+  "d39_before": 199,
+  "d39": 199,
+  "lost": [],
+  "refusal": null,
+  "reproved": {},
+  "new": {},
+  "protected": {
+    "0042b4d0": {
+      "tu": "src/main/optsave.c",
+      "public": "draw_save_item_",
+      "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+      "base": "0057f2b0",
+      "size": 28,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042b520",
+          "site": "0042b61a",
+          "offset": 0
+        },
+        {
+          "reader": "0042b520",
+          "site": "0042b5e6",
+          "offset": 4
+        }
+      ]
+    },
+    "0046fc94": {
+      "tu": "src/share/window.c",
+      "public": "_window_proc@16",
+      "source_sha256": "7b3dde57d309ba8c443bb211507fd86b5a8fd6185e25a6023b03a199917a3f9a",
+      "base": "00581800",
+      "size": 24,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0046e908",
+          "site": "0046e9d0",
+          "offset": 0
+        },
+        {
+          "reader": "0046e908",
+          "site": "0046e9da",
+          "offset": 4
+        }
+      ]
+    }
+  },
+  "walk": {
+    "src/main/mem.c": {
+      "size": 68,
+      "alignment": 4,
+      "errors": [
+        "no second PUBDEF or full span"
+      ],
+      "base": 5762120,
+      "previous": "src/main/loadmto.c",
+      "excess": 0,
+      "open_interval": true,
+      "fields": 62,
+      "users": 8
+    },
+    "src/main/optsave.c": {
+      "size": 28,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763760,
+      "previous": "src/main/mem.c",
+      "excess": 1568,
+      "open_interval": true,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 36,
+      "users": 5
+    },
+    "src/share/window.c": {
+      "size": 24,
+      "alignment": 4,
+      "errors": [],
+      "base": 5773312,
+      "previous": "src/share/winsound.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 23,
+      "users": 2
+    },
+    "src/d3d/d3d_execute.c": {
+      "size": 8,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+      ],
+      "base": 5774896,
+      "previous": "src/share/window.c",
+      "excess": 1560,
+      "open_interval": true,
+      "fields": 2,
+      "users": 1
+    },
+    "src/d3d/d3d_device.c": {
+      "size": 84,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)",
+        "inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4)"
+      ],
+      "base": 5774912,
+      "previous": "src/d3d/d3d_execute.c",
+      "excess": 8,
+      "open_interval": false,
+      "fields": 17,
+      "users": 2
+    }
+  },
+  "units": {}
+}

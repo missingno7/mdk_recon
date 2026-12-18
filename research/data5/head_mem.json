@@ -1,0 +1,2088 @@
+{
+  "mode": "1499cdba7c0b5afa3aec787896f8a93f2bd00b14",
+  "commit": "1499cdba7c0b5afa3aec787896f8a93f2bd00b14",
+  "pins": {
+    "recovery.json": "ff436e72a2b9415ca2cec4d3ecbc200a93b71edca0f45f4ead89fb3cfab9f065",
+    "config/symbols.json": "7265835e257d426a5fd903ba74810d582af928c6a6ecdf88480147ab25b5f42d",
+    "config/functions.json": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
+    "tools/gate.py": "f425fb5fb5cb09975e96b88b340653e0255ba654cfa4e78e53e7903cb5914385",
+    "tools/object_data.py": "1874d5293fe3bbdca9a8e3ef9689c56996b804b511ed07170ecf7139080dc94a",
+    "tools/promote.py": "49e3a6e6c9554bea22a9173c8a821a5eb16247928db2e343b4d4eb54eb78131b",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8",
+    "config/uncalled_reviews.json": "fb2db6b0fb383401757e65be446c9bab9989e318760b2218c64053df5465056b",
+    "research/idata1/inputs.json": "a79b73218abe5430cddcdb25f1a160ec6ad1d127b2d45f6b64ebe51c9ee6db12",
+    "src/include/stream_render.h": "7305542f2a3fa7ebce3bbdf922e47ad2c23e7635ee4758d0242b9e5f437cd31d"
+  },
+  "d51": {
+    "end": "00424550",
+    "tu": "src/main/mem.c",
+    "public": "MemError_",
+    "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
+    "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+  },
+  "pinned": {
+    "src/main/hud.c": "66e44ef55e6897c690ed67854db3960210e1c3d3224aac8e6e5e3aae7ff3dd31",
+    "src/main/traverse.c": "a0963640b72cfe6456f247c95f7ff1c76f6a858979428288abcc5b4ea0ace89b"
+  },
+  "strict_before": 1256,
+  "strict": 1257,
+  "normalized": 0,
+  "d39_before": 199,
+  "d39": 230,
+  "lost": [],
+  "refusal": null,
+  "reproved": {},
+  "new": {
+    "0042618c": {
+      "tu": "src/main/options.c",
+      "public": "options_init_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "004265c0",
+          "site": "00426937",
+          "offset": 1112
+        }
+      ]
+    },
+    "004262a8": {
+      "tu": "src/main/options.c",
+      "public": "options_openflic_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00426310",
+          "site": "00426346",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "00426310": {
+      "tu": "src/main/options.c",
+      "public": "options_openflic_nodisplay_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "00426504": {
+      "tu": "src/main/options.c",
+      "public": "options_finit_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "004265c0": {
+      "tu": "src/main/options.c",
+      "public": "options_action_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "00426edc": {
+      "tu": "src/main/options.c",
+      "public": "options_runintro1_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "00427210": {
+      "tu": "src/main/options.c",
+      "public": "options_runintro2_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "00427644": {
+      "tu": "src/main/options.c",
+      "public": "intro_playmate_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "004278d0": {
+      "tu": "src/main/options.c",
+      "public": "options_setquickkey_",
+      "source_sha256": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "base": "0057ed40",
+      "size": 1128,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "004262a8",
+          "site": "004262b4",
+          "offset": 0
+        },
+        {
+          "reader": "0042618c",
+          "site": "004261ad",
+          "offset": 1112
+        }
+      ]
+    },
+    "00427a60": {
+      "tu": "src/main/optkey.c",
+      "public": "open_keyboard_",
+      "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+      "base": "0057f1a8",
+      "size": 8,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00427a98",
+          "site": "00427acf",
+          "offset": 0
+        },
+        {
+          "reader": "00427a98",
+          "site": "00427adc",
+          "offset": 4
+        }
+      ]
+    },
+    "00427a98": {
+      "tu": "src/main/optkey.c",
+      "public": "map_item_",
+      "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+      "base": "0057f1a8",
+      "size": 8,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00427a60",
+          "site": "00427a76",
+          "offset": 0
+        },
+        {
+          "reader": "00427a60",
+          "site": "00427a7c",
+          "offset": 4
+        }
+      ]
+    },
+    "00427bbc": {
+      "tu": "src/main/optkey.c",
+      "public": "optkey_action_",
+      "source_sha256": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+      "base": "0057f1a8",
+      "size": 8,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00427a60",
+          "site": "00427a76",
+          "offset": 0
+        },
+        {
+          "reader": "00427a60",
+          "site": "00427a7c",
+          "offset": 4
+        }
+      ]
+    },
+    "00428130": {
+      "tu": "src/main/optjoy.c",
+      "public": "test_joy_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428454",
+          "site": "00428464",
+          "offset": 0
+        },
+        {
+          "reader": "00428454",
+          "site": "0042847f",
+          "offset": 32
+        }
+      ]
+    },
+    "004281d8": {
+      "tu": "src/main/optjoy.c",
+      "public": "joy_label_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428454",
+          "site": "00428464",
+          "offset": 0
+        },
+        {
+          "reader": "00428454",
+          "site": "0042847f",
+          "offset": 32
+        }
+      ]
+    },
+    "00428238": {
+      "tu": "src/main/optjoy.c",
+      "public": "joy_axis_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428454",
+          "site": "00428464",
+          "offset": 0
+        },
+        {
+          "reader": "00428454",
+          "site": "0042847f",
+          "offset": 32
+        }
+      ]
+    },
+    "004282f4": {
+      "tu": "src/main/optjoy.c",
+      "public": "joy_button_row_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428454",
+          "site": "00428464",
+          "offset": 0
+        },
+        {
+          "reader": "00428454",
+          "site": "0042847f",
+          "offset": 32
+        }
+      ]
+    },
+    "00428454": {
+      "tu": "src/main/optjoy.c",
+      "public": "open_joystick_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428638",
+          "site": "0042864e",
+          "offset": 0
+        },
+        {
+          "reader": "00428638",
+          "site": "00428719",
+          "offset": 32
+        }
+      ]
+    },
+    "004284e0": {
+      "tu": "src/main/optjoy.c",
+      "public": "close_joystick_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428454",
+          "site": "00428464",
+          "offset": 0
+        },
+        {
+          "reader": "00428454",
+          "site": "0042847f",
+          "offset": 32
+        }
+      ]
+    },
+    "00428638": {
+      "tu": "src/main/optjoy.c",
+      "public": "joy_menu_",
+      "source_sha256": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "base": "0057f1b0",
+      "size": 53,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428454",
+          "site": "00428464",
+          "offset": 0
+        },
+        {
+          "reader": "00428454",
+          "site": "0042847f",
+          "offset": 32
+        }
+      ]
+    },
+    "00428cfc": {
+      "tu": "src/main/optload.c",
+      "public": "open_load_",
+      "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+      "base": "0057f1f0",
+      "size": 76,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00429100",
+          "site": "004296c4",
+          "offset": 0
+        },
+        {
+          "reader": "00429100",
+          "site": "00429545",
+          "offset": 48
+        }
+      ]
+    },
+    "0042908c": {
+      "tu": "src/main/optload.c",
+      "public": "key_repeat_",
+      "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+      "base": "0057f1f0",
+      "size": 76,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428cfc",
+          "site": "00428e5b",
+          "offset": 0
+        },
+        {
+          "reader": "00429100",
+          "site": "00429545",
+          "offset": 48
+        }
+      ]
+    },
+    "00429100": {
+      "tu": "src/main/optload.c",
+      "public": "optload_action_",
+      "source_sha256": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+      "base": "0057f1f0",
+      "size": 76,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "00428cfc",
+          "site": "00428e5b",
+          "offset": 0
+        },
+        {
+          "reader": "00428cfc",
+          "site": "00428ef4",
+          "offset": 64
+        }
+      ]
+    },
+    "00429e58": {
+      "tu": "src/main/optmouse.c",
+      "public": "mouse_item_",
+      "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "base": "0057f244",
+      "size": 16,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0f6",
+          "offset": 0
+        },
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0fc",
+          "offset": 4
+        }
+      ]
+    },
+    "00429eb8": {
+      "tu": "src/main/optmouse.c",
+      "public": "mouse_a_item_",
+      "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "base": "0057f244",
+      "size": 16,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0f6",
+          "offset": 0
+        },
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0fc",
+          "offset": 4
+        }
+      ]
+    },
+    "00429f74": {
+      "tu": "src/main/optmouse.c",
+      "public": "mouse_menu_row_",
+      "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "base": "0057f244",
+      "size": 16,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0f6",
+          "offset": 0
+        },
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0fc",
+          "offset": 4
+        }
+      ]
+    },
+    "0042a0d4": {
+      "tu": "src/main/optmouse.c",
+      "public": "open_mouse_",
+      "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "base": "0057f244",
+      "size": 16,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a258",
+          "site": "0042a3bf",
+          "offset": 0
+        },
+        {
+          "reader": "0042a258",
+          "site": "0042a2ab",
+          "offset": 4
+        }
+      ]
+    },
+    "0042a258": {
+      "tu": "src/main/optmouse.c",
+      "public": "optmouse_action_",
+      "source_sha256": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "base": "0057f244",
+      "size": 16,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0f6",
+          "offset": 0
+        },
+        {
+          "reader": "0042a0d4",
+          "site": "0042a0fc",
+          "offset": 4
+        }
+      ]
+    },
+    "0042a8e0": {
+      "tu": "src/main/optperf.c",
+      "public": "optperf_init_",
+      "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "base": "0057f260",
+      "size": 80,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a9ec",
+          "site": "0042a9f2",
+          "offset": 0
+        },
+        {
+          "reader": "0042ae18",
+          "site": "0042ae3a",
+          "offset": 56
+        }
+      ]
+    },
+    "0042a9ec": {
+      "tu": "src/main/optperf.c",
+      "public": "optperf_finit_",
+      "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "base": "0057f260",
+      "size": 80,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a8e0",
+          "site": "0042a96e",
+          "offset": 0
+        },
+        {
+          "reader": "0042a8e0",
+          "site": "0042a9dd",
+          "offset": 56
+        }
+      ]
+    },
+    "0042aa30": {
+      "tu": "src/main/optperf.c",
+      "public": "optperf_draw_",
+      "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "base": "0057f260",
+      "size": 80,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a8e0",
+          "site": "0042a96e",
+          "offset": 0
+        },
+        {
+          "reader": "0042a8e0",
+          "site": "0042a9dd",
+          "offset": 56
+        }
+      ]
+    },
+    "0042ae18": {
+      "tu": "src/main/optperf.c",
+      "public": "optperf_action_",
+      "source_sha256": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "base": "0057f260",
+      "size": 80,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042a8e0",
+          "site": "0042a96e",
+          "offset": 0
+        },
+        {
+          "reader": "0042a8e0",
+          "site": "0042a9dd",
+          "offset": 56
+        }
+      ]
+    }
+  },
+  "protected": {
+    "0042b4d0": {
+      "tu": "src/main/optsave.c",
+      "public": "draw_save_item_",
+      "source_sha256": "b77669a55f15fc9cef754dcd9550ffaab136666d1eb1325184af0c7bd91e0121",
+      "base": "0057f2b0",
+      "size": 28,
+      "alignment": 16,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0042b520",
+          "site": "0042b61a",
+          "offset": 0
+        },
+        {
+          "reader": "0042b520",
+          "site": "0042b5e6",
+          "offset": 4
+        }
+      ]
+    },
+    "0046fc94": {
+      "tu": "src/share/window.c",
+      "public": "_window_proc@16",
+      "source_sha256": "7b3dde57d309ba8c443bb211507fd86b5a8fd6185e25a6023b03a199917a3f9a",
+      "base": "00581800",
+      "size": 24,
+      "alignment": 4,
+      "proof": "distinct PUBDEF offsets",
+      "witnesses": [
+        {
+          "reader": "0046e908",
+          "site": "0046e9d0",
+          "offset": 0
+        },
+        {
+          "reader": "0046e908",
+          "site": "0046e9da",
+          "offset": 4
+        }
+      ]
+    }
+  },
+  "walk": {
+    "src/main/mem.c": {
+      "size": 72,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+      ],
+      "base": 5762120,
+      "previous": "src/main/loadmto.c",
+      "excess": 0,
+      "open_interval": false,
+      "fields": 62,
+      "users": 8
+    },
+    "src/main/optdispl.c": {
+      "size": 4,
+      "alignment": 16,
+      "errors": [
+        "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+      ],
+      "base": 5762336,
+      "previous": "src/main/mem.c",
+      "excess": 144,
+      "open_interval": false,
+      "fields": 14,
+      "users": 2
+    },
+    "src/main/opthelp.c": {
+      "size": 4,
+      "alignment": 16,
+      "errors": [
+        "no second PUBDEF or full span"
+      ],
+      "base": 5762352,
+      "previous": "src/main/optdispl.c",
+      "excess": 0,
+      "open_interval": false,
+      "fields": 2,
+      "users": 2
+    },
+    "src/main/options.c": {
+      "size": 1128,
+      "alignment": 16,
+      "errors": [],
+      "base": 5762368,
+      "previous": "src/main/opthelp.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 86,
+      "users": 9
+    },
+    "src/main/optkey.c": {
+      "size": 8,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763496,
+      "previous": "src/main/options.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 24,
+      "users": 3
+    },
+    "src/main/optjoy.c": {
+      "size": 53,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763504,
+      "previous": "src/main/optkey.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 90,
+      "users": 7
+    },
+    "src/main/optload.c": {
+      "size": 76,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763568,
+      "previous": "src/main/optjoy.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 23,
+      "users": 3
+    },
+    "src/main/optmenu.c": {
+      "size": 4,
+      "alignment": 16,
+      "errors": [
+        "no second PUBDEF or full span"
+      ],
+      "base": 5763648,
+      "previous": "src/main/optload.c",
+      "excess": 0,
+      "open_interval": false,
+      "fields": 17,
+      "users": 3
+    },
+    "src/main/optmouse.c": {
+      "size": 16,
+      "alignment": 4,
+      "errors": [],
+      "base": 5763652,
+      "previous": "src/main/optmenu.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 63,
+      "users": 5
+    },
+    "src/main/optperf.c": {
+      "size": 80,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763680,
+      "previous": "src/main/optmouse.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 42,
+      "users": 4
+    },
+    "src/main/optsave.c": {
+      "size": 28,
+      "alignment": 16,
+      "errors": [],
+      "base": 5763760,
+      "previous": "src/main/optperf.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 36,
+      "users": 5
+    },
+    "src/share/window.c": {
+      "size": 24,
+      "alignment": 4,
+      "errors": [],
+      "base": 5773312,
+      "previous": "src/share/winsound.c",
+      "excess": 0,
+      "open_interval": false,
+      "proof": "distinct PUBDEF offsets",
+      "fields": 23,
+      "users": 2
+    },
+    "src/d3d/d3d_execute.c": {
+      "size": 8,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)"
+      ],
+      "base": 5774896,
+      "previous": "src/share/window.c",
+      "excess": 1560,
+      "open_interval": true,
+      "fields": 2,
+      "users": 1
+    },
+    "src/d3d/d3d_device.c": {
+      "size": 84,
+      "alignment": 4,
+      "errors": [
+        "inconsistent link order or fill src/d3d/d3d_execute.c -> src/d3d/d3d_device.c (+8)",
+        "inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4)"
+      ],
+      "base": 5774912,
+      "previous": "src/d3d/d3d_execute.c",
+      "excess": 8,
+      "open_interval": false,
+      "fields": 17,
+      "users": 2
+    }
+  },
+  "units": {
+    "src/main/mem.c": {
+      "path": "candidates/data5/src_main_mem.c",
+      "source": "c59af347ce284212920d15dfd2eaf1ffde28b5de9dc6f63fadc0e730b298a025",
+      "old": "b5d56aef2a4366acf55c6487c35af51628d8ee9db1b3c74c428f9dcb4fc52274",
+      "seg": {
+        "size": 72,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_heap",
+            true
+          ],
+          [
+            68,
+            "_unknown_after_heap",
+            true
+          ]
+        ]
+      },
+      "prior": 17,
+      "bytes": 2908,
+      "added": [
+        "MemError_"
+      ],
+      "functions": {
+        "MemError_": {
+          "va": "00424540",
+          "size": 16,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "05af94fc6213cecd1c5d1f5cadb06ff80f7090d0b36f355a04d76b95c32306d9",
+          "fields": 1,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemBreak_": {
+          "va": "00424550",
+          "size": 8,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "3db5cf8d366082398a8b67fca6283b1f49957f194e5ceec6326a380e60b80ee1",
+          "fields": 0,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemCheckBounds_": {
+          "va": "00424558",
+          "size": 332,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "b46e527d1820855f43f8163028c75786ee5e0e8e0911bd584319b7b2cee6b9e5",
+          "fields": 20,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemVfy_": {
+          "va": "004246a4",
+          "size": 164,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "5930698bb7f1cdf17c7418b6de50ce9822603186426a9dc6104d46306b9bf653",
+          "fields": 11,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemCheckAll_": {
+          "va": "00424748",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "02db6c5769c4c786fc6d376451332dc2a57429a40b86187673ebb7f504fc8b2c",
+          "fields": 3,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "MemCheckAlloc_": {
+          "va": "00424780",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "f737f6d0a016ed4a7463db20d984b20c5cef9ea95400fd51388451c289f4e828",
+          "fields": 4,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemInit_": {
+          "va": "004247b8",
+          "size": 140,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "20432d0cb71032dedcd247d5df573fde94c1ce9af86090f2bce7d6e79729c6d0",
+          "fields": 17,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "MemTerm_": {
+          "va": "00424844",
+          "size": 160,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ce5e248dffdaff4b915a7c94f953788838b82c2d8294ca37a2a35613b081b493",
+          "fields": 13,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "MemStats_": {
+          "va": "004248e4",
+          "size": 368,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "269ed2997f36e6d245c28cd13cd1c8b24b1e10850eb6ecaec14228293c534423",
+          "fields": 36,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "MemBaseName_": {
+          "va": "00424a54",
+          "size": 156,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "7b40d87bf106dc04da279b1ff1fcaf7c948c4524f50c85d90cf6c023523493da",
+          "fields": 0,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemAlloc_": {
+          "va": "00424af0",
+          "size": 376,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "40b639b4fe3ac3d5897b1e5fdebea0aeacac94fc6b72666001e621d0ab82e07a",
+          "fields": 27,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "MemAllocLevel_": {
+          "va": "00424c68",
+          "size": 376,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "a89d8f16361de743c82c0cc75c47f34d090634a0d574fde40a1dfe191c04ce74",
+          "fields": 27,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "mem_free_": {
+          "va": "00424de0",
+          "size": 156,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "9b183ace6a49e97d4a5200b85f3cde06ae2536584ba8cc8e783c7fa0235cb567",
+          "fields": 11,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "LevelFree_": {
+          "va": "00424e7c",
+          "size": 20,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c844e15b728d4a507508e098e111e27f064c6812b0e807823bfd9c122c6f4163",
+          "fields": 1,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemAllocMsg_": {
+          "va": "00424e90",
+          "size": 108,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "cfe0d6c6358b17aebf46091f62fe694dc70b553c896ff219c688c94863e55e18",
+          "fields": 5,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemAllocLevelMsg_": {
+          "va": "00424efc",
+          "size": 108,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "5627a187cb17779ce00a3cc82824a1b59c3a29ea527cb64318334f270fedf8b9",
+          "fields": 5,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemCompare_": {
+          "va": "00424f68",
+          "size": 16,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "031c5a17ef436429ae422c6a551dc866bdded87bb088b11f07ef27a6ad5c738f",
+          "fields": 0,
+          "closure": "closed",
+          "d39": false
+        },
+        "MemDump_": {
+          "va": "00424f78",
+          "size": 308,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c16018fda811511909fbebc10f5ec39fa6826e689adcb6def5c72c444c7fae4c",
+          "fields": 15,
+          "closure": "pending-binding",
+          "d39": false
+        }
+      }
+    },
+    "src/main/optdispl.c": {
+      "path": "candidates/data5/src_main_optdispl.c",
+      "source": "274b5971817abe36224b6e54447e8a8ad196fa03ab40b7264e659f04885e453b",
+      "old": "2b5bf6c971e83fb3b59433e5d1d3700df47c4d8aefb37ee9aaafc7587a1f9e3b",
+      "seg": {
+        "size": 4,
+        "alignment": 16,
+        "publics": [
+          [
+            0,
+            "_display_row",
+            true
+          ]
+        ]
+      },
+      "prior": 5,
+      "bytes": 1478,
+      "added": [],
+      "functions": {
+        "optdispl_drawbar_": {
+          "va": "004258a0",
+          "size": 160,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ec97d8b75b9d8dddcd99e0db713816ffae5c176efd2778d7ac2c24474f7e37e0",
+          "fields": 1,
+          "closure": "closed",
+          "d39": false
+        },
+        "optdispl_init_": {
+          "va": "00425940",
+          "size": 292,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "0c371089133be8f1cf4c58eaca2567d323cbba6d4ff9607624ed4a6c708993d9",
+          "fields": 16,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "optdispl_finit_": {
+          "va": "00425a64",
+          "size": 80,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "03eff427cab483f79b01a64bb9bcc11fda7a9a96a82022adccac961232773a3c",
+          "fields": 9,
+          "closure": "closed",
+          "d39": false
+        },
+        "cycle_brightness_": {
+          "va": "00425ab4",
+          "size": 84,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "81b37d7043cb9e2e385c5136a77bfa054f3a4ba914c242a0dcd6c016f11e1169",
+          "fields": 7,
+          "closure": "closed",
+          "d39": false
+        },
+        "optdispl_action_": {
+          "va": "00425b08",
+          "size": 862,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "482687aec322663b1e8fa32fab9e276f88626aad19c2bb4daaf256f29a091ba2",
+          "fields": 77,
+          "closure": "pending-binding",
+          "d39": false
+        }
+      }
+    },
+    "src/main/opthelp.c": {
+      "path": "candidates/data5/src_main_opthelp.c",
+      "source": "ba995061c66d1dda5115926b7c7a8002b2fcfe64fc8e25d7571d8251126fdea8",
+      "old": "55aec8dc02c3fcb5014c6ce1fe8e300f95b32bc2b4ecb8407e1b939325e5e1ca",
+      "seg": {
+        "size": 4,
+        "alignment": 16,
+        "publics": [
+          [
+            0,
+            "_previous_mode",
+            true
+          ]
+        ]
+      },
+      "prior": 4,
+      "bytes": 469,
+      "added": [],
+      "functions": {
+        "opthelp_init_": {
+          "va": "00425e70",
+          "size": 60,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "2a976dd13c25fb3d0297919bb36fa138a554d841ad9a7e9616170924b6a515fe",
+          "fields": 7,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "opthelp_finit_": {
+          "va": "00425eac",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "313d9e2ab13d9cb3f58ffc5e28f957a256ff93536f63f44c7b9aad688f4dadae",
+          "fields": 6,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "help_item_": {
+          "va": "00425ee4",
+          "size": 124,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "b4c55b2c6cb4f401ffa4f9d8480faf4a71350dde978d46b509d120016a2b39cc",
+          "fields": 4,
+          "closure": "closed",
+          "d39": false
+        },
+        "opthelp_action_": {
+          "va": "00425f60",
+          "size": 229,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "fd782a58ed664e2be6ebb7a4bf4f834c44f3fe1a9025c133fb5936e39a80068d",
+          "fields": 22,
+          "closure": "closed",
+          "d39": false
+        }
+      }
+    },
+    "src/main/options.c": {
+      "path": "candidates/data5/src_main_options.c",
+      "source": "5a5c198f28d24e8924af92d67a2a6b6bdca1c7bd169573bce0e351757523f963",
+      "old": "88031befdba2fe32326449ffd44a4b7de0d95812ca82da8c20f4b57766c7e606",
+      "seg": {
+        "size": 1128,
+        "alignment": 16,
+        "publics": [
+          [
+            0,
+            "_movie",
+            true
+          ],
+          [
+            1112,
+            "_requested_level",
+            true
+          ],
+          [
+            1116,
+            "_can_skip",
+            true
+          ],
+          [
+            1120,
+            "_resume_available",
+            true
+          ],
+          [
+            1124,
+            "_intro_time",
+            true
+          ]
+        ]
+      },
+      "prior": 18,
+      "bytes": 6586,
+      "added": [],
+      "functions": {
+        "options_start_sound_": {
+          "va": "00426050",
+          "size": 84,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c5a9d9eab0254689a2114ca9500871595c6b04d1e342b0a6657959a05ad6433b",
+          "fields": 7,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_stop_sound_": {
+          "va": "004260a4",
+          "size": 64,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "37f337e551cc925e77695fad83646b92d946987dbd8ed5d34d86b198c4b71ea3",
+          "fields": 6,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_setup_display_": {
+          "va": "004260e4",
+          "size": 104,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "72c4a6926ed4a3480056fc5a733d2a4db891bd167233f1da9092fdcd54a1e11f",
+          "fields": 12,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_init_binfile_": {
+          "va": "0042614c",
+          "size": 64,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "56f5f818cd172b2ebf0a67e14f28714296dab6784b3538e6a5b846f40d064e11",
+          "fields": 7,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_init_": {
+          "va": "0042618c",
+          "size": 284,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "16ea2d3424ff7ae6f31f5aaaff9b07a6386d9602cba2f6456abcbe34b05c561c",
+          "fields": 27,
+          "closure": "closed",
+          "d39": true
+        },
+        "options_openflic_": {
+          "va": "004262a8",
+          "size": 104,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "6859cdfa75a91e9171b8d4aa723a3b5928fb0a51f3a4755f1669fb72b93e3812",
+          "fields": 11,
+          "closure": "closed",
+          "d39": true
+        },
+        "options_openflic_nodisplay_": {
+          "va": "00426310",
+          "size": 500,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "695fdccc03b97b2aee6253263dbc5ee473421e10b02db77fc762584eec216433",
+          "fields": 46,
+          "closure": "closed",
+          "d39": true
+        },
+        "options_finit_": {
+          "va": "00426504",
+          "size": 112,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "07ef5f6151cb4117afe026b48f78b015e4bb4e5ff0260b309310fe45a2d86ae7",
+          "fields": 15,
+          "closure": "closed",
+          "d39": true
+        },
+        "start_level_": {
+          "va": "00426574",
+          "size": 76,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "0e4a178c30f6226d549638395afd774e1cc76788b30f581d4bc75ac873c071a1",
+          "fields": 7,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_action_": {
+          "va": "004265c0",
+          "size": 2116,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "7bbeec799a130cb6c06c0e56345ee1d2739d1e6b9c82782b0097dbec4b20732a",
+          "fields": 194,
+          "closure": "closed",
+          "d39": true
+        },
+        "unrle_pic_": {
+          "va": "00426e04",
+          "size": 192,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "175e237ab0a91e6c80b034538c02675f898940364ccded6529b08ef22659c301",
+          "fields": 4,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_runintro1_": {
+          "va": "00426edc",
+          "size": 784,
+          "included_prefix": 24,
+          "status": "STRICT",
+          "sha256": "75fa41079559419ee7a3c59af3ecbd369b10028e8777bf3037ddcbcd4e06917f",
+          "fields": 88,
+          "closure": "closed",
+          "d39": true
+        },
+        "options_runintro2_": {
+          "va": "00427210",
+          "size": 1060,
+          "included_prefix": 36,
+          "status": "STRICT",
+          "sha256": "2c1af048569eab8312015ce53e978ab568ecdfb82d206a2574b5bdc876b58861",
+          "fields": 122,
+          "closure": "closed",
+          "d39": true
+        },
+        "intro_playmate_": {
+          "va": "00427644",
+          "size": 596,
+          "included_prefix": 16,
+          "status": "STRICT",
+          "sha256": "ad99f711ea02fa0acfe9ccc7c907ed17cd52cdd5882ef780609b9b5f132f46c9",
+          "fields": 78,
+          "closure": "closed",
+          "d39": true
+        },
+        "options_runintro_": {
+          "va": "00427898",
+          "size": 56,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "d0793cf48ce455a45440fc6fdd657500f2ea3426702cf0ee17e549d8f9aa71a4",
+          "fields": 6,
+          "closure": "closed",
+          "d39": false
+        },
+        "options_setquickkey_": {
+          "va": "004278d0",
+          "size": 108,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "26d390d655f8495e93b62eada2a102c060cc86a5fefb0d6081b94396b3f01ed5",
+          "fields": 8,
+          "closure": "closed",
+          "d39": true
+        },
+        "free_gif_pict_": {
+          "va": "0042793c",
+          "size": 100,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ff36bed01403cf669963e1d14d31cfb5a908c49e2e51da8d2c75a33ed560e6cf",
+          "fields": 8,
+          "closure": "closed",
+          "d39": false
+        },
+        "next_slide_": {
+          "va": "004279a0",
+          "size": 182,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "914bda84eaddb6d1937907763c7a6b761ec85090d82cbca34c8b3c9dfe832927",
+          "fields": 15,
+          "closure": "closed",
+          "d39": false
+        }
+      }
+    },
+    "src/main/optkey.c": {
+      "path": "candidates/data5/src_main_optkey.c",
+      "source": "21c1acd4e153598d23dfb0d8db271416c771ea4e20701179ac0723ede04290ed",
+      "old": "2c62577f0d10f02deb27690eb0bf8cb163c45038dd4446779bb5da9633d401a3",
+      "seg": {
+        "size": 8,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_capturing",
+            true
+          ],
+          [
+            4,
+            "_key_row",
+            true
+          ]
+        ]
+      },
+      "prior": 4,
+      "bytes": 1742,
+      "added": [],
+      "functions": {
+        "open_keyboard_": {
+          "va": "00427a60",
+          "size": 40,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "5863b1e5d1b01e44d3076abb2e4ced650cc4b455ec38423f4595a4307d15c0b0",
+          "fields": 3,
+          "closure": "closed",
+          "d39": true
+        },
+        "close_keyboard_": {
+          "va": "00427a88",
+          "size": 16,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "2944275c5a9b0ad206d289d6e3f0c6a38afc3ff588d99c07fb6309d645fc7a17",
+          "fields": 1,
+          "closure": "closed",
+          "d39": false
+        },
+        "map_item_": {
+          "va": "00427a98",
+          "size": 292,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "86ed7c122e712c5bc0d4caf32d54fcd08c986fc70f51eba958df8ccd125126c2",
+          "fields": 12,
+          "closure": "closed",
+          "d39": true
+        },
+        "optkey_action_": {
+          "va": "00427bbc",
+          "size": 1394,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "31803954c5485abb45be15f81ec33bd8ae3a64ce3768b0216d40fc6316801f6c",
+          "fields": 132,
+          "closure": "closed",
+          "d39": true
+        }
+      }
+    },
+    "src/main/optjoy.c": {
+      "path": "candidates/data5/src_main_optjoy.c",
+      "source": "cee6c250fdbaa862ef3396fd1b776a6e800f719f0fa4e92ec0be6d29f2a86efe",
+      "old": "7cb2797aabed0a342ee7da99f1ae814e7da0ea0cffc6634802eedcda4d1fe02e",
+      "seg": {
+        "size": 53,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_joy_sample",
+            true
+          ],
+          [
+            32,
+            "_joy_column",
+            true
+          ],
+          [
+            36,
+            "_joy_axes",
+            true
+          ],
+          [
+            40,
+            "_saved_joyon",
+            true
+          ],
+          [
+            44,
+            "_joy_row",
+            true
+          ],
+          [
+            48,
+            "_joy_buttons",
+            true
+          ],
+          [
+            52,
+            "_joy_limit",
+            true
+          ]
+        ]
+      },
+      "prior": 9,
+      "bytes": 2979,
+      "added": [],
+      "functions": {
+        "test_joy_": {
+          "va": "00428130",
+          "size": 168,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "44b8617baa8cba6248e88d9c8a4534476d4c5df6196b36b96ec775a8dfe4cc7d",
+          "fields": 10,
+          "closure": "closed",
+          "d39": true
+        },
+        "joy_label_": {
+          "va": "004281d8",
+          "size": 96,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "cfc709730289c73b23a95aff69c6ee652729080d25f27792354078398c4943de",
+          "fields": 5,
+          "closure": "closed",
+          "d39": true
+        },
+        "joy_axis_": {
+          "va": "00428238",
+          "size": 188,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c7c559aa69d1dc6a457c353ed1b6cf0249992b0880ff91a8871cf2c23522a2cf",
+          "fields": 10,
+          "closure": "closed",
+          "d39": true
+        },
+        "joy_button_row_": {
+          "va": "004282f4",
+          "size": 352,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "3576b49093ea4b96c5003e10599a429e247e3883872a03b6d6c321fa64d5bafa",
+          "fields": 10,
+          "closure": "closed",
+          "d39": true
+        },
+        "open_joystick_": {
+          "va": "00428454",
+          "size": 140,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "7dc4e1cca4a9961d1f0a06ac0a3e587a9bc3fb34002f68715aa4816a7ad50971",
+          "fields": 16,
+          "closure": "closed",
+          "d39": true
+        },
+        "close_joystick_": {
+          "va": "004284e0",
+          "size": 32,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "140916bcbd56eadecb8392ef04eea89c86e2d16423866c1412664c152d7011f9",
+          "fields": 4,
+          "closure": "closed",
+          "d39": true
+        },
+        "cycle_joy_axis_": {
+          "va": "00428500",
+          "size": 212,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "b3a2fc1537e4b54656a307e01d993bf7589dd8a6dce44be42df3f365b2171d1d",
+          "fields": 7,
+          "closure": "closed",
+          "d39": false
+        },
+        "toggle_joy_button_": {
+          "va": "004285d4",
+          "size": 84,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "a1efddaefd83472ba43209f25b6786e7cc36303f6dd0608299e9ae83870651c7",
+          "fields": 3,
+          "closure": "closed",
+          "d39": false
+        },
+        "joy_menu_": {
+          "va": "00428638",
+          "size": 1707,
+          "included_prefix": 16,
+          "status": "STRICT",
+          "sha256": "beb161c12b344567f7446420bc7666c128b12090969846be5aa189872ccb858d",
+          "fields": 147,
+          "closure": "closed",
+          "d39": true
+        }
+      }
+    },
+    "src/main/optload.c": {
+      "path": "candidates/data5/src_main_optload.c",
+      "source": "eee433f47c07f1523a90462a20f4a6732c622d21b6c4657bd39ebb834b9028e2",
+      "old": "a8d2afb6ca04034d62a88e1005a0e98ff69a2f59353d17784a3c9fa4ae90fa75",
+      "seg": {
+        "size": 76,
+        "alignment": 16,
+        "publics": [
+          [
+            0,
+            "_preview_sizes",
+            true
+          ],
+          [
+            48,
+            "_saved",
+            true
+          ],
+          [
+            64,
+            "_save_mouse_active",
+            true
+          ],
+          [
+            68,
+            "_last_save",
+            true
+          ],
+          [
+            72,
+            "_repeat_at",
+            true
+          ]
+        ]
+      },
+      "prior": 5,
+      "bytes": 2617,
+      "added": [],
+      "functions": {
+        "compare_saves_": {
+          "va": "00428cf0",
+          "size": 12,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "622752aae93784a5f8bdf3b3cf93668a89f5bfb27d3167421bc2659abb3f9869",
+          "fields": 1,
+          "closure": "closed",
+          "d39": false
+        },
+        "open_load_": {
+          "va": "00428cfc",
+          "size": 672,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "5b64b5a9c18ab239af150cefd30ba0863bf50071199786aa20a48a95097b2629",
+          "fields": 50,
+          "closure": "closed",
+          "d39": true
+        },
+        "optload_finit_": {
+          "va": "00428f9c",
+          "size": 240,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "1b5ddbd214adcd8acf74467ebbfb0119c36390ba7075b3a4f305bd1b2b801006",
+          "fields": 24,
+          "closure": "closed",
+          "d39": false
+        },
+        "key_repeat_": {
+          "va": "0042908c",
+          "size": 116,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "18cead915ac2090149499c8421a8bb4d667df5d4c523a0b4948e8bd48dfd2dcb",
+          "fields": 9,
+          "closure": "closed",
+          "d39": true
+        },
+        "optload_action_": {
+          "va": "00429100",
+          "size": 1577,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "23ecbb36335c90a95fe3df1d789742777f2e175105834d471697a117870c3c7e",
+          "fields": 143,
+          "closure": "closed",
+          "d39": true
+        }
+      }
+    },
+    "src/main/optmenu.c": {
+      "path": "candidates/data5/src_main_optmenu.c",
+      "source": "49115739290dbac5721809feb9228ef1454f21b514ed7e15bcf3acf93d63c42a",
+      "old": "25e1c10f99f66bd601c73299a3ce8eff6d322d54a6e36295a95493240dd07501",
+      "seg": {
+        "size": 4,
+        "alignment": 16,
+        "publics": [
+          [
+            0,
+            "_menu_row",
+            true
+          ]
+        ]
+      },
+      "prior": 4,
+      "bytes": 1439,
+      "added": [],
+      "functions": {
+        "optmenu_init_": {
+          "va": "00429730",
+          "size": 120,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ddef6e3b7d3513dbff479fff1d6bf6f986dfe78d85e1010ca9aa75d6e808a7d4",
+          "fields": 14,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "optmenu_finit_": {
+          "va": "004297a8",
+          "size": 144,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "97c0d3e14cf054e965824084d2ab4a49b9de0437a069a98f0754b3acc097af23",
+          "fields": 15,
+          "closure": "closed",
+          "d39": false
+        },
+        "optmenu_item_": {
+          "va": "00429838",
+          "size": 80,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "21ff5e2f925b7d7d887178a65e033fa37795d341e37db035a0ee004468a2e3de",
+          "fields": 4,
+          "closure": "pending-binding",
+          "d39": false
+        },
+        "optmenu_action_": {
+          "va": "004298f8",
+          "size": 1095,
+          "included_prefix": 112,
+          "status": "STRICT",
+          "sha256": "ed949b54eee8d5aa7dc89b610470e65cef92a6b0f66e0cf4eb88ab7d147157d3",
+          "fields": 130,
+          "closure": "pending-binding",
+          "d39": false
+        }
+      }
+    },
+    "src/main/optmouse.c": {
+      "path": "candidates/data5/src_main_optmouse.c",
+      "source": "e5540643d8ee748e75b5b92f0b70f44748fc002a76ac374e1d97d938f0664ad7",
+      "old": "3e1147badff75e09ed57213793de992cf7d89629eec27f39378eb7407d1a3cc3",
+      "seg": {
+        "size": 16,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_mouse_col",
+            true
+          ],
+          [
+            4,
+            "_mouse_axes",
+            true
+          ],
+          [
+            8,
+            "_mouse_row",
+            true
+          ],
+          [
+            12,
+            "_mouse_buttons",
+            true
+          ]
+        ]
+      },
+      "prior": 9,
+      "bytes": 2949,
+      "added": [],
+      "functions": {
+        "test_mouse_": {
+          "va": "00429d40",
+          "size": 280,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "c86e4ac587658a813223f32942a7be51fc8d0ba0f8b009a5a160899440be5e45",
+          "fields": 9,
+          "closure": "closed",
+          "d39": false
+        },
+        "mouse_item_": {
+          "va": "00429e58",
+          "size": 96,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "bfb7c0e538d0e80389ebf4b49792df49efab86957b12e879cdb6ffe863161cc7",
+          "fields": 5,
+          "closure": "closed",
+          "d39": true
+        },
+        "mouse_a_item_": {
+          "va": "00429eb8",
+          "size": 188,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "da377b45b2e5b72eb35d8dd338e0c397f594b7e1a3cc119a718b8408f447c54e",
+          "fields": 10,
+          "closure": "closed",
+          "d39": true
+        },
+        "mouse_menu_row_": {
+          "va": "00429f74",
+          "size": 352,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "87258aa7ca3839abd9f3933ec19ccc0b996e9ae94a5b4358e1290783e92693cf",
+          "fields": 10,
+          "closure": "closed",
+          "d39": true
+        },
+        "open_mouse_": {
+          "va": "0042a0d4",
+          "size": 60,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "4ccea243a871f79fe6fdf94ad76360db35cd5b38a3985238464b9e70997a8a58",
+          "fields": 5,
+          "closure": "closed",
+          "d39": true
+        },
+        "cycle_mouse_axis_": {
+          "va": "0042a110",
+          "size": 212,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "28290fd58955cce36e0f3ee6a82f5fdcfdd5c8b598c586fc125ad0499d2ed66d",
+          "fields": 7,
+          "closure": "closed",
+          "d39": false
+        },
+        "toggle_mouse_button_": {
+          "va": "0042a1e4",
+          "size": 84,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "63271451ab3f19b53b47cb01dc19dfc837a8d82ac9d9594e35f789b2e59142f4",
+          "fields": 3,
+          "closure": "closed",
+          "d39": false
+        },
+        "close_mouse_": {
+          "va": "0042a238",
+          "size": 16,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "2944275c5a9b0ad206d289d6e3f0c6a38afc3ff588d99c07fb6309d645fc7a17",
+          "fields": 1,
+          "closure": "closed",
+          "d39": false
+        },
+        "optmouse_action_": {
+          "va": "0042a258",
+          "size": 1661,
+          "included_prefix": 16,
+          "status": "STRICT",
+          "sha256": "b26a0a649f1c91fe86381155ffe24adbe5da5ef7d1aa9a52e6da5038d217b724",
+          "fields": 137,
+          "closure": "closed",
+          "d39": true
+        }
+      }
+    },
+    "src/main/optperf.c": {
+      "path": "candidates/data5/src_main_optperf.c",
+      "source": "9324b62716b9dc0cb60c009bb0b3f5b3bb38fd48228531a2e0ce7f64f66d2114",
+      "old": "7cb43b5e78d2942e5dee25daf9b0aa8e88f6c32c046df2e804807b60b3eed195",
+      "seg": {
+        "size": 80,
+        "alignment": 16,
+        "publics": [
+          [
+            0,
+            "_test_texture",
+            true
+          ],
+          [
+            56,
+            "_paused",
+            true
+          ],
+          [
+            60,
+            "_total_frames",
+            true
+          ],
+          [
+            64,
+            "_test_pixels",
+            true
+          ],
+          [
+            68,
+            "_elapsed",
+            true
+          ],
+          [
+            72,
+            "_time_total",
+            true
+          ],
+          [
+            76,
+            "_test_done",
+            true
+          ]
+        ]
+      },
+      "prior": 8,
+      "bytes": 3051,
+      "added": [],
+      "functions": {
+        "optperf_init_": {
+          "va": "0042a8e0",
+          "size": 268,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ea81bf054706f53198b43914b425726f06274908012030e1c47707632a1ee5ee",
+          "fields": 25,
+          "closure": "closed",
+          "d39": true
+        },
+        "optperf_finit_": {
+          "va": "0042a9ec",
+          "size": 68,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "6090ce56e0868cee21df5e852a493b9f150fa8f7d924cd41ac7f1fb97b27a491",
+          "fields": 8,
+          "closure": "closed",
+          "d39": true
+        },
+        "optperf_draw_": {
+          "va": "0042aa30",
+          "size": 824,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "67c26419f9a1e0591ea07c8f90d75fa49f1e8cb773428f80c6759eb0ce583857",
+          "fields": 29,
+          "closure": "closed",
+          "d39": true
+        },
+        "draw_bar_": {
+          "va": "0042ad68",
+          "size": 176,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "e2a015d80fd165fb74f8f2934d611aef41aab59e3a2f9a7ea1b614acbd89f4fc",
+          "fields": 11,
+          "closure": "closed",
+          "d39": false
+        },
+        "optperf_action_": {
+          "va": "0042ae18",
+          "size": 704,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "8c7e8003281a94bb4e01b06ef3d0ce60316a541786c132fb552646bdbc083728",
+          "fields": 71,
+          "closure": "closed",
+          "d39": true
+        },
+        "optperf_diagnostics_": {
+          "va": "0042b0d8",
+          "size": 872,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "ddcd607a10f6c00a38b228429bd56a390e8b9cb770f74cc9a7dcc41352fcdd33",
+          "fields": 81,
+          "closure": "closed",
+          "d39": false
+        },
+        "_primary_adapter@16": {
+          "va": "0042b440",
+          "size": 40,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "a522c0e9fc17a775fd3fac26a1cfe76b62a5ea56371fb9ed4738d8f511175cba",
+          "fields": 0,
+          "closure": "closed",
+          "d39": false
+        },
+        "draw_diagnostic_lines_": {
+          "va": "0042b468",
+          "size": 99,
+          "included_prefix": 0,
+          "status": "STRICT",
+          "sha256": "1b8ba8cc3ee5a52d4f342f9d41cd2f8947885a37cf7a392db6563db7bea593b8",
+          "fields": 2,
+          "closure": "closed",
+          "d39": false
+        }
+      }
+    }
+  }
+}

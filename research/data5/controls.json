@@ -1,0 +1,357 @@
+{
+  "packet_size": {
+    "tu": "src/main/mem.c",
+    "change": [
+      "char file[20]",
+      "char file[24]"
+    ],
+    "seg": {
+      "size": 76,
+      "alignment": 4,
+      "publics": [
+        [
+          0,
+          "_heap",
+          true
+        ],
+        [
+          72,
+          "_unknown_after_heap",
+          true
+        ]
+      ]
+    },
+    "agreement_fixed_base": null,
+    "prepare": "lost or changed STRICT extent MemCheckBounds_ (byte mismatch at +2b)"
+  },
+  "counters_order": {
+    "tu": "src/main/mem.c",
+    "change": [
+      "largest, totalBytes",
+      "totalBytes, largest"
+    ],
+    "seg": {
+      "size": 72,
+      "alignment": 4,
+      "publics": [
+        [
+          0,
+          "_heap",
+          true
+        ],
+        [
+          68,
+          "_unknown_after_heap",
+          true
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 004247f1",
+    "prepare": "lost or changed STRICT extent MemCheckAll_ (_BSS conflicting bases at 00424cfe (MemAllocLevel_ implies 0057ec44, expected 0057ec48), 00424757 _heap)"
+  },
+  "word_first": {
+    "tu": "src/main/mem.c",
+    "change": [
+      "unknown_after_heap",
+      "heap_unknown"
+    ],
+    "seg": {
+      "size": 72,
+      "alignment": 4,
+      "publics": [
+        [
+          0,
+          "_heap_unknown",
+          true
+        ],
+        [
+          4,
+          "_heap",
+          true
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 00424757",
+    "prepare": "_BSS at 0057ec44+48 does not cover prior bytes [0057ec48,0057ec90)"
+  },
+  "preview_size": {
+    "tu": "src/main/optload.c",
+    "change": [
+      "preview_sizes[6]",
+      "preview_sizes[5]"
+    ],
+    "seg": {
+      "size": 68,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_preview_sizes",
+          true
+        ],
+        [
+          40,
+          "_saved",
+          true
+        ],
+        [
+          56,
+          "_save_mouse_active",
+          true
+        ],
+        [
+          60,
+          "_last_save",
+          true
+        ],
+        [
+          64,
+          "_repeat_at",
+          true
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 00428ef4",
+    "prepare": "lost or changed STRICT extent open_load_ (_BSS conflicting bases at 004296b5 (optload_action_ implies 0057f1f8, expected 0057f1f0), 00428e5b _preview_sizes, 00428e92 _preview_sizes, 00428ef4 _save_mouse_active, 00428efa _last_save)"
+  },
+  "saved_order": {
+    "tu": "src/main/optload.c",
+    "change": [
+      "level, health, deaths, state",
+      "level, deaths, health, state"
+    ],
+    "seg": {
+      "size": 76,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_preview_sizes",
+          true
+        ],
+        [
+          48,
+          "_saved",
+          true
+        ],
+        [
+          64,
+          "_save_mouse_active",
+          true
+        ],
+        [
+          68,
+          "_last_save",
+          true
+        ],
+        [
+          72,
+          "_repeat_at",
+          true
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 00429540",
+    "prepare": "lost or changed STRICT extent open_load_ (_BSS conflicting bases at 0042954a (optload_action_ implies 0057f1f4, expected 0057f1f0), 00428e5b _preview_sizes, 00428e92 _preview_sizes, 00428ef4 _save_mouse_active, 00428efa _last_save)"
+  },
+  "material_size": {
+    "tu": "src/main/optperf.c",
+    "change": [
+      "static matdef test_texture;",
+      "static matdef test_materials[2];\n#define test_texture test_materials[0]"
+    ],
+    "seg": {
+      "size": 136,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_test_materials",
+          true
+        ],
+        [
+          112,
+          "_paused",
+          true
+        ],
+        [
+          116,
+          "_total_frames",
+          true
+        ],
+        [
+          120,
+          "_test_pixels",
+          true
+        ],
+        [
+          124,
+          "_elapsed",
+          true
+        ],
+        [
+          128,
+          "_time_total",
+          true
+        ],
+        [
+          132,
+          "_test_done",
+          true
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 0042a90a",
+    "prepare": "lost or changed STRICT extent optperf_init_ (_BSS conflicting bases at 0042b062 (optperf_action_ implies 0057f228, expected 0057f260), independent DIFF in data-site peer, byte mismatch at +d, 0042a90a _test_done, 0042a91d _test_pixels, 0042a966 _test_pixels, 0042a96e _test_materials)"
+  },
+  "rgb_size": {
+    "tu": "src/d3d/palette.c",
+    "change": [
+      "palette_rgb[256]",
+      "palette_rgb[254]"
+    ],
+    "seg": {
+      "size": 1540,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_dirty",
+          true
+        ],
+        [
+          8,
+          "_palette_rgb",
+          false
+        ],
+        [
+          1024,
+          "_palette_remap",
+          false
+        ],
+        [
+          1536,
+          "_pack_color",
+          false
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 0040482f",
+    "prepare": "inconsistent data placement"
+  },
+  "dirty_order": {
+    "tu": "src/d3d/palette.c",
+    "change": [
+      "int count, start;",
+      "int start, count;"
+    ],
+    "seg": {
+      "size": 1548,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_dirty",
+          true
+        ],
+        [
+          8,
+          "_palette_rgb",
+          false
+        ],
+        [
+          1032,
+          "_palette_remap",
+          false
+        ],
+        [
+          1544,
+          "_pack_color",
+          false
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 004708c0",
+    "prepare": "lost or changed STRICT extent store_palette_ (_BSS conflicting bases at 00470a96 (set_palette_effect_ implies 0058181c, expected 00581820), 004702e6 _palette_remap, 004702f8 _palette_rgb, 00470310 _pack_color)"
+  },
+  "rgb_short_odd": {
+    "tu": "src/d3d/palette.c",
+    "change": [
+      "RGBQUAD palette_rgb[256];",
+      "RGBQUAD palette_rgb[255];"
+    ],
+    "seg": {
+      "size": 1544,
+      "alignment": 16,
+      "publics": [
+        [
+          0,
+          "_dirty",
+          true
+        ],
+        [
+          8,
+          "_palette_remap",
+          false
+        ],
+        [
+          520,
+          "_palette_rgb",
+          false
+        ],
+        [
+          1540,
+          "_pack_color",
+          false
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 0040482f",
+    "prepare": "inconsistent data placement"
+  },
+  "short_window": {
+    "tu": "src/share/window.c",
+    "change": [
+      "static int cursor_wheel;",
+      ""
+    ],
+    "seg": {
+      "size": 24,
+      "alignment": 4,
+      "publics": [
+        [
+          0,
+          "_cursor_buttons",
+          false
+        ],
+        [
+          4,
+          "_cursor_dx",
+          false
+        ],
+        [
+          8,
+          "_cursor_dy",
+          false
+        ],
+        [
+          12,
+          "_game_instance",
+          false
+        ],
+        [
+          16,
+          "_game_window",
+          false
+        ],
+        [
+          20,
+          "_text_font",
+          false
+        ]
+      ]
+    },
+    "agreement_fixed_base": "conflicting offset at 0046eef9",
+    "prepare": "inconsistent data placement"
+  }
+}

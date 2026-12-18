@@ -1,0 +1,587 @@
+site,target,tu,symbol,addend,reader_tu,reader,public,instruction,d39_field,omf_name,d39_offset,anchor,external
+004028bb,00581814,src/share/window.c,game_window,0,main,0040272c,,"004028b9 mov edx, dword ptr [0x581814]",False,,,,
+0040482f,00581c26,src/d3d/palette.c,palette_remap,-2,src/share/blit_scale.c,00404690,blit_scaled_to_frame_,"0040482c mov dx, word ptr [eax + 0x581c26]",True,_palette_remap,1030,False,True
+0040e73d,00581c28,src/d3d/palette.c,palette_remap,0,src/main/draw_scan.c,0040e720,draw_scan_,"0040e73c mov ecx, 0x581c28",True,_palette_remap,1032,True,True
+00413824,00581c28,src/d3d/palette.c,palette_remap,0,src/main/fall_3d.c,0041357c,FALL3D_RenderLandscape_,"00413823 mov ebx, 0x581c28",True,_palette_remap,1032,True,True
+0041385f,00581c28,src/d3d/palette.c,palette_remap,0,src/main/fall_3d.c,0041357c,FALL3D_RenderLandscape_,"0041385b mov cx, word ptr [ecx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+004157e2,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gf_text.c,004157b0,gf_char_,"004157de mov si, word ptr [esi*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00415ae3,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gf_text.c,00415a20,gf_text_bigleft_,"00415adf mov bx, word ptr [ebx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00415d14,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gf_text.c,00415bd8,gf_text_smallleft_,"00415d10 mov bx, word ptr [ebx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00415f52,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gf_text.c,00415d8c,gf_text_bigleft_zoom_,"00415f4e mov cx, word ptr [ecx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+004164ef,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"004164eb mov bx, word ptr [ebx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00416525,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"00416522 mov bx, word ptr [edi + 0x581c28]",True,_palette_remap,1032,True,True
+00416584,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"00416580 mov bx, word ptr [ebx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+004165d0,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"004165cd mov bx, word ptr [edi + 0x581c28]",True,_palette_remap,1032,True,True
+0041660f,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"0041660c mov bx, word ptr [ebx + 0x581c28]",True,_palette_remap,1032,True,True
+0041663b,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"00416637 mov bx, word ptr [ebx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00416665,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rle.c,00416358,rle_blit_,"00416662 mov bx, word ptr [ebx + 0x581c28]",True,_palette_remap,1032,True,True
+00419588,00581828,src/d3d/palette.c,palette_rgb,0,src/main/traverse.c,004194e4,finished_material_load_,"00419587 mov edx, 0x581828",True,_palette_rgb,8,True,True
+00419dc6,00581828,src/d3d/palette.c,palette_rgb,0,src/main/traverse.c,00419d00,activate_arena_,"00419dc5 mov edx, 0x581828",True,_palette_rgb,8,True,True
+0041bb2a,00581828,src/d3d/palette.c,palette_rgb,0,src/main/traverse.c,0041ba68,traversal_init_,"0041bb29 mov edx, 0x581828",True,_palette_rgb,8,True,True
+0041bc2d,00581828,src/d3d/palette.c,palette_rgb,0,src/main/traverse.c,0041ba68,traversal_init_,"0041bc2c mov eax, 0x581828",True,_palette_rgb,8,True,True
+0041f50b,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rect.c,0041f4a0,gf_rect_,"0041f508 mov dx, word ptr [eax + 0x581c28]",True,_palette_remap,1032,True,True
+0041f618,00581c28,src/d3d/palette.c,palette_remap,0,src/main/gfx_rect.c,0041f5c0,draw_picture_,"0041f614 mov bx, word ptr [ebx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00421068,00581c28,src/d3d/palette.c,palette_remap,0,src/main/hud.c,0042100c,draw_blit_m_,"00421064 mov cx, word ptr [ecx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00424757,0057ec6c,src/main/mem.c,heap,36,src/main/mem.c,00424748,MemCheckAll_,"00424755 mov edx, dword ptr [0x57ec6c]",True,_heap,36,False,False
+004247d4,0057ec64,src/main/mem.c,heap,28,src/main/mem.c,004247b8,MemInit_,"004247d3 mov edi, 0x57ec64",True,_heap,28,False,False
+004247df,0057ec68,src/main/mem.c,heap,32,src/main/mem.c,004247b8,MemInit_,"004247dd mov dword ptr [0x57ec68], edx",True,_heap,32,False,False
+004247e5,0057ec5c,src/main/mem.c,heap,20,src/main/mem.c,004247b8,MemInit_,"004247e3 mov dword ptr [0x57ec5c], edx",True,_heap,20,False,False
+004247eb,0057ec60,src/main/mem.c,heap,24,src/main/mem.c,004247b8,MemInit_,"004247e9 mov dword ptr [0x57ec60], edx",True,_heap,24,False,False
+004247f1,0057ec4c,src/main/mem.c,heap,4,src/main/mem.c,004247b8,MemInit_,"004247ef mov dword ptr [0x57ec4c], edx",True,_heap,4,False,False
+004247f7,0057ec58,src/main/mem.c,heap,16,src/main/mem.c,004247b8,MemInit_,"004247f5 mov dword ptr [0x57ec58], edx",True,_heap,16,False,False
+004247fd,0057ec48,src/main/mem.c,heap,0,src/main/mem.c,004247b8,MemInit_,"004247fb mov dword ptr [0x57ec48], edx",True,_heap,0,True,False
+00424803,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,004247b8,MemInit_,"00424801 mov dword ptr [0x57ec50], edx",True,_heap,8,False,False
+00424809,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,004247b8,MemInit_,"00424807 mov dword ptr [0x57ec54], edx",True,_heap,12,False,False
+00424815,0057ec64,src/main/mem.c,heap,28,src/main/mem.c,004247b8,MemInit_,"00424813 mov dword ptr [0x57ec64], ebx",True,_heap,28,False,False
+0042481b,0057ec6c,src/main/mem.c,heap,36,src/main/mem.c,004247b8,MemInit_,"00424819 mov dword ptr [0x57ec6c], edi",True,_heap,36,False,False
+00424821,0057ec70,src/main/mem.c,heap,40,src/main/mem.c,004247b8,MemInit_,"0042481f mov dword ptr [0x57ec70], edi",True,_heap,40,False,False
+0042485c,0057ec6c,src/main/mem.c,heap,36,src/main/mem.c,00424844,MemTerm_,"0042485a mov edx, dword ptr [0x57ec6c]",True,_heap,36,False,False
+004248fa,0057ec6c,src/main/mem.c,heap,36,src/main/mem.c,004248e4,MemStats_,"004248f8 mov edx, dword ptr [0x57ec6c]",True,_heap,36,False,False
+00424955,0057ec5c,src/main/mem.c,heap,20,src/main/mem.c,004248e4,MemStats_,"00424953 mov edx, dword ptr [0x57ec5c]",True,_heap,20,False,False
+00424975,0057ec60,src/main/mem.c,heap,24,src/main/mem.c,004248e4,MemStats_,"00424973 mov ecx, dword ptr [0x57ec60]",True,_heap,24,False,False
+00424995,0057ec4c,src/main/mem.c,heap,4,src/main/mem.c,004248e4,MemStats_,"00424993 mov ebx, dword ptr [0x57ec4c]",True,_heap,4,False,False
+004249b5,0057ec58,src/main/mem.c,heap,16,src/main/mem.c,004248e4,MemStats_,"004249b3 mov esi, dword ptr [0x57ec58]",True,_heap,16,False,False
+004249d5,0057ec48,src/main/mem.c,heap,0,src/main/mem.c,004248e4,MemStats_,"004249d3 mov edi, dword ptr [0x57ec48]",True,_heap,0,True,False
+004249f4,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,004248e4,MemStats_,"004249f3 mov eax, dword ptr [0x57ec54]",True,_heap,12,False,False
+00424a14,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,004248e4,MemStats_,"00424a12 mov edx, dword ptr [0x57ec50]",True,_heap,8,False,False
+00424b24,0057ec5c,src/main/mem.c,heap,20,src/main/mem.c,00424af0,MemAlloc_,"00424b23 mov eax, dword ptr [0x57ec5c]",True,_heap,20,False,False
+00424b2a,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,00424af0,MemAlloc_,"00424b28 mov ecx, dword ptr [0x57ec50]",True,_heap,8,False,False
+00424b30,0057ec60,src/main/mem.c,heap,24,src/main/mem.c,00424af0,MemAlloc_,"00424b2e mov ebx, dword ptr [0x57ec60]",True,_heap,24,False,False
+00424b37,0057ec5c,src/main/mem.c,heap,20,src/main/mem.c,00424af0,MemAlloc_,"00424b36 mov dword ptr [0x57ec5c], eax",True,_heap,20,False,False
+00424b3d,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,00424af0,MemAlloc_,"00424b3b mov dword ptr [0x57ec50], ecx",True,_heap,8,False,False
+00424b47,0057ec60,src/main/mem.c,heap,24,src/main/mem.c,00424af0,MemAlloc_,"00424b45 mov dword ptr [0x57ec60], ecx",True,_heap,24,False,False
+00424b50,0057ec4c,src/main/mem.c,heap,4,src/main/mem.c,00424af0,MemAlloc_,"00424b4e mov edi, dword ptr [0x57ec4c]",True,_heap,4,False,False
+00424b56,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,00424af0,MemAlloc_,"00424b54 mov ecx, dword ptr [0x57ec54]",True,_heap,12,False,False
+00424b5c,0057ec58,src/main/mem.c,heap,16,src/main/mem.c,00424af0,MemAlloc_,"00424b5a mov ebx, dword ptr [0x57ec58]",True,_heap,16,False,False
+00424b66,0057ec4c,src/main/mem.c,heap,4,src/main/mem.c,00424af0,MemAlloc_,"00424b64 mov dword ptr [0x57ec4c], edi",True,_heap,4,False,False
+00424b6c,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,00424af0,MemAlloc_,"00424b6a mov dword ptr [0x57ec54], ecx",True,_heap,12,False,False
+00424b76,0057ec58,src/main/mem.c,heap,16,src/main/mem.c,00424af0,MemAlloc_,"00424b74 mov dword ptr [0x57ec58], ecx",True,_heap,16,False,False
+00424b7f,0057ec48,src/main/mem.c,heap,0,src/main/mem.c,00424af0,MemAlloc_,"00424b7d cmp eax, dword ptr [0x57ec48]",True,_heap,0,True,False
+00424b86,0057ec48,src/main/mem.c,heap,0,src/main/mem.c,00424af0,MemAlloc_,"00424b85 mov dword ptr [0x57ec48], eax",True,_heap,0,True,False
+00424bcf,0057ec64,src/main/mem.c,heap,28,src/main/mem.c,00424af0,MemAlloc_,"00424bcc mov dword ptr [ecx + 8], 0x57ec64",True,_heap,28,False,False
+00424bda,0057ec70,src/main/mem.c,heap,40,src/main/mem.c,00424af0,MemAlloc_,"00424bd9 mov eax, dword ptr [0x57ec70]",True,_heap,40,False,False
+00424bec,0057ec70,src/main/mem.c,heap,40,src/main/mem.c,00424af0,MemAlloc_,"00424bea mov dword ptr [0x57ec70], ecx",True,_heap,40,False,False
+00424c9c,0057ec5c,src/main/mem.c,heap,20,src/main/mem.c,00424c68,MemAllocLevel_,"00424c9b mov eax, dword ptr [0x57ec5c]",True,_heap,20,False,False
+00424ca2,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,00424c68,MemAllocLevel_,"00424ca0 mov ecx, dword ptr [0x57ec50]",True,_heap,8,False,False
+00424ca8,0057ec60,src/main/mem.c,heap,24,src/main/mem.c,00424c68,MemAllocLevel_,"00424ca6 mov ebx, dword ptr [0x57ec60]",True,_heap,24,False,False
+00424caf,0057ec5c,src/main/mem.c,heap,20,src/main/mem.c,00424c68,MemAllocLevel_,"00424cae mov dword ptr [0x57ec5c], eax",True,_heap,20,False,False
+00424cb5,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,00424c68,MemAllocLevel_,"00424cb3 mov dword ptr [0x57ec50], ecx",True,_heap,8,False,False
+00424cbf,0057ec60,src/main/mem.c,heap,24,src/main/mem.c,00424c68,MemAllocLevel_,"00424cbd mov dword ptr [0x57ec60], ecx",True,_heap,24,False,False
+00424cc8,0057ec4c,src/main/mem.c,heap,4,src/main/mem.c,00424c68,MemAllocLevel_,"00424cc6 mov edi, dword ptr [0x57ec4c]",True,_heap,4,False,False
+00424cce,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,00424c68,MemAllocLevel_,"00424ccc mov ecx, dword ptr [0x57ec54]",True,_heap,12,False,False
+00424cd4,0057ec58,src/main/mem.c,heap,16,src/main/mem.c,00424c68,MemAllocLevel_,"00424cd2 mov ebx, dword ptr [0x57ec58]",True,_heap,16,False,False
+00424cde,0057ec4c,src/main/mem.c,heap,4,src/main/mem.c,00424c68,MemAllocLevel_,"00424cdc mov dword ptr [0x57ec4c], edi",True,_heap,4,False,False
+00424ce4,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,00424c68,MemAllocLevel_,"00424ce2 mov dword ptr [0x57ec54], ecx",True,_heap,12,False,False
+00424cee,0057ec58,src/main/mem.c,heap,16,src/main/mem.c,00424c68,MemAllocLevel_,"00424cec mov dword ptr [0x57ec58], ecx",True,_heap,16,False,False
+00424cf7,0057ec48,src/main/mem.c,heap,0,src/main/mem.c,00424c68,MemAllocLevel_,"00424cf5 cmp eax, dword ptr [0x57ec48]",True,_heap,0,True,False
+00424cfe,0057ec48,src/main/mem.c,heap,0,src/main/mem.c,00424c68,MemAllocLevel_,"00424cfd mov dword ptr [0x57ec48], eax",True,_heap,0,True,False
+00424d47,0057ec64,src/main/mem.c,heap,28,src/main/mem.c,00424c68,MemAllocLevel_,"00424d44 mov dword ptr [ecx + 8], 0x57ec64",True,_heap,28,False,False
+00424d52,0057ec70,src/main/mem.c,heap,40,src/main/mem.c,00424c68,MemAllocLevel_,"00424d51 mov eax, dword ptr [0x57ec70]",True,_heap,40,False,False
+00424d64,0057ec70,src/main/mem.c,heap,40,src/main/mem.c,00424c68,MemAllocLevel_,"00424d62 mov dword ptr [0x57ec70], ecx",True,_heap,40,False,False
+00424e38,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,00424de0,mem_free_,"00424e36 mov esi, dword ptr [0x57ec50]",True,_heap,8,False,False
+00424e3e,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,00424de0,mem_free_,"00424e3c mov edi, dword ptr [0x57ec54]",True,_heap,12,False,False
+00424e50,0057ec50,src/main/mem.c,heap,8,src/main/mem.c,00424de0,mem_free_,"00424e4e mov dword ptr [0x57ec50], esi",True,_heap,8,False,False
+00424e5e,0057ec54,src/main/mem.c,heap,12,src/main/mem.c,00424de0,mem_free_,"00424e5c mov dword ptr [0x57ec54], edi",True,_heap,12,False,False
+00424f90,0057ec6c,src/main/mem.c,heap,36,src/main/mem.c,00424f78,MemDump_,"00424f8f mov eax, dword ptr [0x57ec6c]",True,_heap,36,False,False
+00424fd8,0057ec6c,src/main/mem.c,heap,36,src/main/mem.c,00424f78,MemDump_,"00424fd7 mov eax, dword ptr [0x57ec6c]",True,_heap,36,False,False
+00425410,0057ecec,src/main/message.c,msg,92,src/main/message.c,00425400,GenerateMessage_,"0042540e mov edx, dword ptr [0x57ecec]",False,,,,
+0042541e,0057ecf0,src/main/message.c,msg,96,src/main/message.c,00425400,GenerateMessage_,"0042541d mov edx, 0x57ecf0",False,,,,
+00425443,0057ecec,src/main/message.c,msg,92,src/main/message.c,00425400,GenerateMessage_,"00425442 mov eax, dword ptr [0x57ecec]",False,,,,
+0042544c,0057ecec,src/main/message.c,msg,92,src/main/message.c,00425400,GenerateMessage_,"0042544b mov dword ptr [0x57ecec], eax",False,,,,
+0042545f,0057ece8,src/main/message.c,msg,88,src/main/message.c,00425400,GenerateMessage_,"0042545e mov eax, dword ptr [0x57ece8]",False,,,,
+00425468,0057ece8,src/main/message.c,msg,88,src/main/message.c,00425400,GenerateMessage_,"00425467 mov dword ptr [0x57ece8], eax",False,,,,
+00425482,0057ece8,src/main/message.c,msg,88,src/main/message.c,00425474,HandleMessages_,"00425481 mov eax, dword ptr [0x57ece8]",False,,,,
+00425488,0057ecec,src/main/message.c,msg,92,src/main/message.c,00425474,HandleMessages_,"00425486 mov ecx, dword ptr [0x57ecec]",False,,,,
+004254a0,0057ece0,src/main/message.c,msg,80,src/main/message.c,00425474,HandleMessages_,0042549e fld dword ptr [0x57ece0],False,,,,
+004254b3,0057ecd8,src/main/message.c,msg,72,src/main/message.c,00425474,HandleMessages_,"004254b1 test byte ptr [0x57ecd8], 1",False,,,,
+004254d1,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"004254cf cmp dword ptr [0x57ecdc], 1",False,,,,
+004254dd,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"004254dc mov ebx, 0x57ec90",False,,,,
+00425501,0057ece0,src/main/message.c,msg,80,src/main/message.c,00425474,HandleMessages_,004254ff fld dword ptr [0x57ece0],False,,,,
+0042550a,0057ece0,src/main/message.c,msg,80,src/main/message.c,00425474,HandleMessages_,00425508 fst dword ptr [0x57ece0],False,,,,
+00425539,0057ecf0,src/main/message.c,msg,96,src/main/message.c,00425474,HandleMessages_,"00425538 mov edx, 0x57ecf0",False,,,,
+0042554c,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,0042554a fld dword ptr [0x57ece4],False,,,,
+00425571,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"0042556f mov edx, dword ptr [0x57ecdc]",False,,,,
+0042557e,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"0042557d mov ebx, 0x57ec90",False,,,,
+004255a6,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,004255a4 fadd dword ptr [0x57ece4],False,,,,
+004255ac,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,004255aa fst dword ptr [0x57ece4],False,,,,
+004255c1,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,"004255bf mov dword ptr [0x57ece4], 0x3f000000",False,,,,
+004255e0,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"004255df mov ebx, 0x57ec90",False,,,,
+00425609,0057ecb4,src/main/message.c,msg,36,src/main/message.c,00425474,HandleMessages_,"00425608 mov ebx, 0x57ecb4",False,,,,
+0042563d,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"0042563c mov ebx, 0x57ec90",False,,,,
+00425653,0057ecb4,src/main/message.c,msg,36,src/main/message.c,00425474,HandleMessages_,"00425652 mov ebx, 0x57ecb4",False,,,,
+00425663,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"00425661 cmp dword ptr [0x57ecdc], 1",False,,,,
+0042566b,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"0042566a mov ebx, 0x57ec90",False,,,,
+00425681,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"00425680 mov ebx, 0x57ec90",False,,,,
+00425692,0057ecb4,src/main/message.c,msg,36,src/main/message.c,00425474,HandleMessages_,"00425691 mov ebx, 0x57ecb4",False,,,,
+004256c1,0057ece0,src/main/message.c,msg,80,src/main/message.c,00425474,HandleMessages_,"004256c0 mov dword ptr [0x57ece0], eax",False,,,,
+004256d1,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,004256cf fld dword ptr [0x57ece4],False,,,,
+004256fd,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"004256fb mov ebx, dword ptr [0x57ecdc]",False,,,,
+0042570a,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"00425709 mov ebx, 0x57ec90",False,,,,
+00425732,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,00425730 fsubr dword ptr [0x57ece4],False,,,,
+00425738,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,00425736 fst dword ptr [0x57ece4],False,,,,
+0042574c,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,"0042574b mov dword ptr [0x57ece4], eax",False,,,,
+00425767,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"00425766 mov ebx, 0x57ec90",False,,,,
+00425790,0057ecb4,src/main/message.c,msg,36,src/main/message.c,00425474,HandleMessages_,"0042578f mov ebx, 0x57ecb4",False,,,,
+004257d1,0057ecd8,src/main/message.c,msg,72,src/main/message.c,00425474,HandleMessages_,"004257d0 mov dword ptr [0x57ecd8], eax",False,,,,
+004257d9,0057ece0,src/main/message.c,msg,80,src/main/message.c,00425474,HandleMessages_,004257d7 fstp dword ptr [0x57ece0],False,,,,
+004257de,0057ece4,src/main/message.c,msg,84,src/main/message.c,00425474,HandleMessages_,"004257dd mov dword ptr [0x57ece4], eax",False,,,,
+004257e3,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"004257e2 mov dword ptr [0x57ecdc], eax",False,,,,
+004257fd,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"004257fb imul ecx, dword ptr [0x57ecdc], 0x24",False,,,,
+00425806,0057ec8f,src/main/message.c,msg,-1,src/main/message.c,00425474,HandleMessages_,"00425803 mov byte ptr [ecx + eax + 0x57ec8f], bl",False,,,,
+00425817,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"00425815 mov ebx, dword ptr [0x57ecdc]",False,,,,
+00425829,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"00425827 mov byte ptr [ecx + 0x57ec90], al",False,,,,
+0042582f,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"0042582d mov edi, dword ptr [0x57ecdc]",False,,,,
+00425838,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"00425836 mov dword ptr [0x57ecdc], edi",False,,,,
+00425842,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"00425840 mov byte ptr [ecx + 0x57ec90], dl",False,,,,
+00425848,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,"00425846 mov ecx, dword ptr [0x57ecdc]",False,,,,
+0042585a,0057ec90,src/main/message.c,msg,0,src/main/message.c,00425474,HandleMessages_,"00425857 mov byte ptr [eax + edx*4 + 0x57ec90], bl",False,,,,
+00425860,0057ecdc,src/main/message.c,msg,76,src/main/message.c,00425474,HandleMessages_,0042585e inc dword ptr [0x57ecdc],False,,,,
+00425865,0057ece8,src/main/message.c,msg,88,src/main/message.c,00425474,HandleMessages_,"00425864 mov eax, dword ptr [0x57ece8]",False,,,,
+0042586e,0057ece8,src/main/message.c,msg,88,src/main/message.c,00425474,HandleMessages_,"0042586d mov dword ptr [0x57ece8], eax",False,,,,
+00425884,0057ecec,src/main/message.c,msg,92,src/main/message.c,0042587c,FlushMessageQueue_,"00425882 mov dword ptr [0x57ecec], edx",False,,,,
+0042588a,0057ece8,src/main/message.c,msg,88,src/main/message.c,0042587c,FlushMessageQueue_,"00425888 mov dword ptr [0x57ece8], edx",False,,,,
+00425890,0057ece0,src/main/message.c,msg,80,src/main/message.c,0042587c,FlushMessageQueue_,"0042588e mov dword ptr [0x57ece0], edx",False,,,,
+00425896,0057ece4,src/main/message.c,msg,84,src/main/message.c,0042587c,FlushMessageQueue_,"00425894 mov dword ptr [0x57ece4], edx",False,,,,
+00425964,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425940,optdispl_init_,"00425962 mov dword ptr [0x57ed20], edx",True,_display_row,0,True,False
+00425b1e,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425b1c mov edx, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425b25,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425b23 mov dword ptr [0x57ed20], edx",True,_display_row,0,True,False
+00425b3c,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425b3a mov esi, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425b43,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425b41 mov dword ptr [0x57ed20], esi",True,_display_row,0,True,False
+00425b4f,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425b4e mov dword ptr [0x57ed20], eax",True,_display_row,0,True,False
+00425bab,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425baa mov dword ptr [0x57ed20], eax",True,_display_row,0,True,False
+00425bc7,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425bc5 mov ebx, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425c10,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425c0e mov edi, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425c5b,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425c59 mov edx, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425cc6,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425cc4 mov esi, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425cf9,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425cf8 mov eax, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425d21,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425d1f mov ecx, dword ptr [0x57ed20]",True,_display_row,0,True,False
+00425d65,0057ed20,src/main/optdispl.c,display_row,0,src/main/optdispl.c,00425b08,optdispl_action_,"00425d63 mov dword ptr [0x57ed20], 2",True,_display_row,0,True,False
+00425e9c,0057ed30,src/main/opthelp.c,previous_mode,0,src/main/opthelp.c,00425e70,opthelp_init_,"00425e9b mov dword ptr [0x57ed30], eax",True,_previous_mode,0,True,False
+00425eb0,0057ed30,src/main/opthelp.c,previous_mode,0,src/main/opthelp.c,00425eac,opthelp_finit_,"00425eaf mov al, byte ptr [0x57ed30]",True,_previous_mode,0,True,False
+004261ad,0057f198,src/main/options.c,requested_level,0,src/main/options.c,0042618c,options_init_,"004261ab mov dword ptr [0x57f198], edx",True,_requested_level,1112,True,False
+004261b3,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,0042618c,options_init_,"004261b1 mov dword ptr [0x57f19c], edx",True,_can_skip,1116,True,False
+004261b9,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,0042618c,options_init_,"004261b7 mov dword ptr [0x57f1a0], edx",True,_resume_available,1120,True,False
+0042628a,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,0042618c,options_init_,"00426288 mov dword ptr [0x57f1a0], edx",True,_resume_available,1120,True,False
+004262b4,0057ed40,src/main/options.c,movie,0,src/main/options.c,004262a8,options_openflic_,"004262b3 mov edx, 0x57ed40",True,_movie,0,True,False
+004262ff,0057ee80,src/main/options.c,movie,320,src/main/options.c,004262a8,options_openflic_,"004262fd mov dword ptr [0x57ee80], ecx",True,_movie,320,False,False
+00426304,0057ee7c,src/main/options.c,movie,316,src/main/options.c,004262a8,options_openflic_,"00426303 mov dword ptr [0x57ee7c], eax",True,_movie,316,False,False
+00426346,0057ed40,src/main/options.c,movie,0,src/main/options.c,00426310,options_openflic_nodisplay_,"00426345 mov eax, 0x57ed40",True,_movie,0,True,False
+0042636b,0057ee54,src/main/options.c,movie,276,src/main/options.c,00426310,options_openflic_nodisplay_,"0042636a mov dword ptr [0x57ee54], eax",True,_movie,276,False,False
+00426377,0057ee54,src/main/options.c,movie,276,src/main/options.c,00426310,options_openflic_nodisplay_,"00426376 mov eax, dword ptr [0x57ee54]",True,_movie,276,False,False
+00426382,0057ee54,src/main/options.c,movie,276,src/main/options.c,00426310,options_openflic_nodisplay_,"00426380 mov esi, dword ptr [0x57ee54]",True,_movie,276,False,False
+004263be,0057ee54,src/main/options.c,movie,276,src/main/options.c,00426310,options_openflic_nodisplay_,"004263bc mov edi, dword ptr [0x57ee54]",True,_movie,276,False,False
+004263d2,0057ee54,src/main/options.c,movie,276,src/main/options.c,00426310,options_openflic_nodisplay_,004263d0 fild dword ptr [0x57ee54],True,_movie,276,False,False
+0042645f,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00426310,options_openflic_nodisplay_,"0042645d cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+00426471,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00426310,options_openflic_nodisplay_,"0042646f mov dword ptr [0x57f19c], 1",True,_can_skip,1116,True,False
+00426485,0057ed40,src/main/options.c,movie,0,src/main/options.c,00426310,options_openflic_nodisplay_,"00426484 mov edx, 0x57ed40",True,_movie,0,True,False
+004264f0,0057ee7c,src/main/options.c,movie,316,src/main/options.c,00426310,options_openflic_nodisplay_,"004264ef mov dword ptr [0x57ee7c], eax",True,_movie,316,False,False
+004264f6,0057ee80,src/main/options.c,movie,320,src/main/options.c,00426310,options_openflic_nodisplay_,"004264f4 mov dword ptr [0x57ee80], ebx",True,_movie,320,False,False
+00426551,0057ed40,src/main/options.c,movie,0,src/main/options.c,00426504,options_finit_,"00426550 mov eax, 0x57ed40",True,_movie,0,True,False
+00426657,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,004265c0,options_action_,"00426655 cmp dword ptr [0x57f1a0], 0",True,_resume_available,1120,True,False
+004266a2,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,004265c0,options_action_,"004266a0 cmp dword ptr [0x57f1a0], 0",True,_resume_available,1120,True,False
+00426707,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,004265c0,options_action_,"00426705 mov esi, dword ptr [0x57f1a0]",True,_resume_available,1120,True,False
+0042677b,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,004265c0,options_action_,"00426779 cmp dword ptr [0x57f1a0], 0",True,_resume_available,1120,True,False
+00426937,0057f198,src/main/options.c,requested_level,0,src/main/options.c,004265c0,options_action_,"00426935 cmp dword ptr [0x57f198], 0",True,_requested_level,1112,True,False
+00426945,0057f198,src/main/options.c,requested_level,0,src/main/options.c,004265c0,options_action_,"00426943 mov edi, dword ptr [0x57f198]",True,_requested_level,1112,True,False
+00426a0b,0057f198,src/main/options.c,requested_level,0,src/main/options.c,004265c0,options_action_,"00426a0a mov dword ptr [0x57f198], eax",True,_requested_level,1112,True,False
+00426b04,0057ed40,src/main/options.c,movie,0,src/main/options.c,004265c0,options_action_,"00426b03 mov eax, 0x57ed40",True,_movie,0,True,False
+00426bc6,0057ee84,src/main/options.c,movie,324,src/main/options.c,004265c0,options_action_,"00426bc5 mov edi, 0x57ee84",True,_movie,324,False,False
+00426c05,0057ed40,src/main/options.c,movie,0,src/main/options.c,004265c0,options_action_,"00426c04 mov eax, 0x57ed40",True,_movie,0,True,False
+00426cac,0057f1a0,src/main/options.c,resume_available,0,src/main/options.c,004265c0,options_action_,"00426caa cmp dword ptr [0x57f1a0], 0",True,_resume_available,1120,True,False
+00426e3d,00581c28,src/d3d/palette.c,palette_remap,0,src/main/options.c,00426e04,unrle_pic_,"00426e39 mov si, word ptr [esi*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00426e88,00581c28,src/d3d/palette.c,palette_remap,0,src/main/options.c,00426e04,unrle_pic_,"00426e84 mov dx, word ptr [edx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00426f3c,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,"00426f3a mov dword ptr [0x57f1a4], ebx",True,_intro_time,1124,True,False
+00426f55,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00426edc,options_runintro1_,"00426f53 cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+00426feb,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,00426fe9 fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00426ff1,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,00426fef fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427005,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,"00427004 mov dword ptr [0x57f1a4], eax",True,_intro_time,1124,True,False
+00427025,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,00427023 push dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+0042706b,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,00427069 fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427071,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,0042706f fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+0042708b,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,"00427089 mov dword ptr [0x57f1a4], esi",True,_intro_time,1124,True,False
+004270ad,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,004270ab fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004270b3,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,004270b1 fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004270c8,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,"004270c6 mov dword ptr [0x57f1a4], ebx",True,_intro_time,1124,True,False
+004270ee,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,004270ec push dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+0042712e,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,0042712c fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427134,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,00427132 fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+0042714a,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,"00427148 mov dword ptr [0x57f1a4], edx",True,_intro_time,1124,True,False
+00427166,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00426edc,options_runintro1_,00427164 fld dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004271b8,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00426edc,options_runintro1_,"004271b6 cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+004271d7,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00426edc,options_runintro1_,"004271d5 mov dword ptr [0x57f19c], 1",True,_can_skip,1116,True,False
+00427270,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"0042726e mov dword ptr [0x57f1a4], ecx",True,_intro_time,1124,True,False
+00427289,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00427210,options_runintro2_,"00427287 cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+00427399,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"00427398 mov dword ptr [0x57f1a4], eax",True,_intro_time,1124,True,False
+004273b0,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004273ae fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004273b6,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004273b4 fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004273cb,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"004273c9 mov dword ptr [0x57f1a4], edi",True,_intro_time,1124,True,False
+004273f0,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004273ee push dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427430,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,0042742e fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427436,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,00427434 fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427450,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"0042744e mov dword ptr [0x57f1a4], ebx",True,_intro_time,1124,True,False
+00427472,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,00427470 fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427478,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,00427476 fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+0042748d,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"0042748b mov dword ptr [0x57f1a4], ecx",True,_intro_time,1124,True,False
+004274b3,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004274b1 push dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004274f9,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004274f7 fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+004274ff,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004274fd fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427514,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"00427512 mov dword ptr [0x57f1a4], esi",True,_intro_time,1124,True,False
+0042753b,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,00427539 push dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+0042757b,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,00427579 fadd dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427581,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,0042757f fst dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427597,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,"00427595 mov dword ptr [0x57f1a4], edx",True,_intro_time,1124,True,False
+004275ae,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427210,options_runintro2_,004275ac fld dword ptr [0x57f1a4],True,_intro_time,1124,True,False
+00427601,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00427210,options_runintro2_,"004275ff cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+00427620,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00427210,options_runintro2_,"0042761e mov dword ptr [0x57f19c], 1",True,_can_skip,1116,True,False
+004276c3,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427644,intro_playmate_,"004276c2 mov dword ptr [0x57f1a4], eax",True,_intro_time,1124,True,False
+004276e1,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00427644,intro_playmate_,"004276df cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+004276f3,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00427644,intro_playmate_,"004276f1 cmp dword ptr [0x57f19c], 0",True,_can_skip,1116,True,False
+0042771b,0057ed40,src/main/options.c,movie,0,src/main/options.c,00427644,intro_playmate_,"0042771a mov eax, 0x57ed40",True,_movie,0,True,False
+00427758,0057ed40,src/main/options.c,movie,0,src/main/options.c,00427644,intro_playmate_,"00427757 mov eax, 0x57ed40",True,_movie,0,True,False
+00427797,0057ed40,src/main/options.c,movie,0,src/main/options.c,00427644,intro_playmate_,"00427796 mov eax, 0x57ed40",True,_movie,0,True,False
+004277cd,0057ed40,src/main/options.c,movie,0,src/main/options.c,00427644,intro_playmate_,"004277cc mov eax, 0x57ed40",True,_movie,0,True,False
+00427802,0057f1a4,src/main/options.c,intro_time,0,src/main/options.c,00427644,intro_playmate_,"00427800 mov dword ptr [0x57f1a4], edi",True,_intro_time,1124,True,False
+0042781f,0057ed40,src/main/options.c,movie,0,src/main/options.c,00427644,intro_playmate_,"0042781e mov eax, 0x57ed40",True,_movie,0,True,False
+00427865,0057ed40,src/main/options.c,movie,0,src/main/options.c,00427644,intro_playmate_,"00427864 mov eax, 0x57ed40",True,_movie,0,True,False
+00427886,0057f19c,src/main/options.c,can_skip,0,src/main/options.c,00427644,intro_playmate_,"00427884 mov dword ptr [0x57f19c], 1",True,_can_skip,1116,True,False
+004278d6,0057f198,src/main/options.c,requested_level,0,src/main/options.c,004278d0,options_setquickkey_,"004278d4 mov edx, dword ptr [0x57f198]",True,_requested_level,1112,True,False
+00427930,0057f198,src/main/options.c,requested_level,0,src/main/options.c,004278d0,options_setquickkey_,"0042792e mov dword ptr [0x57f198], edx",True,_requested_level,1112,True,False
+00427a76,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427a60,open_keyboard_,"00427a74 mov dword ptr [0x57f1a8], edx",True,_capturing,0,True,False
+00427a7c,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427a60,open_keyboard_,"00427a7a mov dword ptr [0x57f1ac], ecx",True,_key_row,4,True,False
+00427acf,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427a98,map_item_,"00427acd cmp dword ptr [0x57f1a8], 0",True,_capturing,0,True,False
+00427adc,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427a98,map_item_,"00427ada cmp esi, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427b4f,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427a98,map_item_,"00427b4d mov ecx, dword ptr [0x57f1a8]",True,_capturing,0,True,False
+00427b68,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427a98,map_item_,"00427b66 cmp esi, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427bc6,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427bbc,optkey_action_,"00427bc4 cmp dword ptr [0x57f1a8], 0",True,_capturing,0,True,False
+00427be2,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427bbc,optkey_action_,"00427be0 mov dword ptr [0x57f1a8], edx",True,_capturing,0,True,False
+00427d88,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427d86 mov ecx, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427db2,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427db0 mov esi, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427dcd,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427bbc,optkey_action_,"00427dcb cmp dword ptr [0x57f1a8], 0",True,_capturing,0,True,False
+00427e21,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427e1f mov edi, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427e45,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427bbc,optkey_action_,"00427e44 mov dword ptr [0x57f1a8], eax",True,_capturing,0,True,False
+00427f57,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427f55 mov ecx, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427f5e,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427f5c mov dword ptr [0x57f1ac], ecx",True,_key_row,4,True,False
+00427f79,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427f77 mov edi, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+00427f80,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427f7e mov dword ptr [0x57f1ac], edi",True,_key_row,4,True,False
+00427f8d,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00427f8b mov dword ptr [0x57f1ac], edx",True,_key_row,4,True,False
+00428020,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"0042801e mov dword ptr [0x57f1ac], 0x14",True,_key_row,4,True,False
+00428070,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"0042806e mov dword ptr [0x57f1ac], 0x13",True,_key_row,4,True,False
+00428097,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"00428095 mov dword ptr [0x57f1ac], 0x14",True,_key_row,4,True,False
+004280c9,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"004280c8 mov dword ptr [0x57f1ac], eax",True,_key_row,4,True,False
+004280e0,0057f1ac,src/main/optkey.c,key_row,0,src/main/optkey.c,00427bbc,optkey_action_,"004280df mov eax, dword ptr [0x57f1ac]",True,_key_row,4,True,False
+004280fe,0057f1a8,src/main/optkey.c,capturing,0,src/main/optkey.c,00427bbc,optkey_action_,"004280fc mov dword ptr [0x57f1a8], 1",True,_capturing,0,True,False
+0042815f,0057f1b8,src/main/optjoy.c,joy_sample,8,src/main/optjoy.c,00428130,test_joy_,0042815d fld dword ptr [0x57f1b8],True,_joy_sample,8,False,False
+00428175,0057f1bc,src/main/optjoy.c,joy_sample,12,src/main/optjoy.c,00428130,test_joy_,00428173 fmul dword ptr [0x57f1bc],True,_joy_sample,12,False,False
+004281fb,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,004281d8,joy_label_,"004281f9 mov edi, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+0042825c,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428238,joy_axis_,"0042825b mov eax, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428323,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,004282f4,joy_button_row_,"00428321 mov edx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+0042837a,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,004282f4,joy_button_row_,"00428378 mov edx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+004283c6,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,004282f4,joy_button_row_,"004283c4 mov edx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+0042842d,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,004282f4,joy_button_row_,"0042842b mov edx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+00428464,0057f1b0,src/main/optjoy.c,joy_sample,0,src/main/optjoy.c,00428454,open_joystick_,"00428463 mov edi, 0x57f1b0",True,_joy_sample,0,True,False
+00428479,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428454,open_joystick_,"00428477 mov dword ptr [0x57f1dc], edx",True,_joy_row,44,True,False
+0042847f,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428454,open_joystick_,"0042847d mov dword ptr [0x57f1d0], edx",True,_joy_column,32,True,False
+0042848e,0057f1e4,src/main/optjoy.c,joy_limit,0,src/main/optjoy.c,00428454,open_joystick_,"0042848c mov byte ptr [0x57f1e4], dl",True,_joy_limit,52,True,False
+00428493,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428454,open_joystick_,"00428492 mov dword ptr [0x57f1d8], eax",True,_saved_joyon,40,True,False
+00428498,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428454,open_joystick_,"00428497 mov edx, 0x57f1d4",True,_joy_axes,36,True,False
+0042849d,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428454,open_joystick_,"0042849c mov eax, 0x57f1e0",True,_joy_buttons,48,True,False
+004284ae,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428454,open_joystick_,"004284ac cmp dword ptr [0x57f1d4], 6",True,_joy_axes,36,True,False
+004284bc,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428454,open_joystick_,"004284ba mov cl, byte ptr [0x57f1d4]",True,_joy_axes,36,True,False
+004284c4,0057f1b0,src/main/optjoy.c,joy_sample,0,src/main/optjoy.c,00428454,open_joystick_,"004284c3 mov dword ptr [0x57f1b0], eax",True,_joy_sample,0,True,False
+004284d4,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428454,open_joystick_,"004284d2 mov dword ptr [0x57f1d4], 6",True,_joy_axes,36,True,False
+004284e4,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,004284e0,close_joystick_,"004284e3 mov eax, dword ptr [0x57f1d8]",True,_saved_joyon,40,True,False
+00428644,0057f1b4,src/main/optjoy.c,joy_sample,4,src/main/optjoy.c,00428638,joy_menu_,"00428643 mov ebx, 0x57f1b4",True,_joy_sample,4,False,False
+00428649,0057f1b8,src/main/optjoy.c,joy_sample,8,src/main/optjoy.c,00428638,joy_menu_,"00428648 mov edx, 0x57f1b8",True,_joy_sample,8,False,False
+0042864e,0057f1b0,src/main/optjoy.c,joy_sample,0,src/main/optjoy.c,00428638,joy_menu_,"0042864d mov eax, dword ptr [0x57f1b0]",True,_joy_sample,0,True,False
+00428666,0057f1e4,src/main/optjoy.c,joy_limit,0,src/main/optjoy.c,00428638,joy_menu_,"00428664 cmp byte ptr [0x57f1e4], 6",True,_joy_limit,52,True,False
+00428678,0057f1e4,src/main/optjoy.c,joy_limit,0,src/main/optjoy.c,00428638,joy_menu_,"00428676 cmp byte ptr [0x57f1e4], 6",True,_joy_limit,52,True,False
+00428691,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"0042868f mov ecx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+00428697,0057f1b4,src/main/optjoy.c,joy_sample,4,src/main/optjoy.c,00428638,joy_menu_,"00428695 mov ebx, dword ptr [0x57f1b4]",True,_joy_sample,4,False,False
+004286af,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"004286ad mov esi, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+004286db,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"004286d9 mov edi, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+004286fa,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"004286f9 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428706,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428704 mov ecx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428719,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"00428717 mov esi, dword ptr [0x57f1d0]",True,_joy_column,32,True,False
+00428726,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"00428724 mov ecx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+0042874d,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"0042874b mov ebx, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+004287a7,0057f1b8,src/main/optjoy.c,joy_sample,8,src/main/optjoy.c,00428638,joy_menu_,004287a5 push dword ptr [esi + 0x57f1b8],True,_joy_sample,8,False,False
+004287b2,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"004287b1 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+004287bf,0057f1e4,src/main/optjoy.c,joy_limit,0,src/main/optjoy.c,00428638,joy_menu_,"004287bd mov dh, byte ptr [0x57f1e4]",True,_joy_limit,52,True,False
+00428819,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428817 mov ecx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428820,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"0042881e mov dword ptr [0x57f1dc], ecx",True,_joy_row,44,True,False
+00428837,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428835 mov esi, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+0042883c,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"0042883b mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428846,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428844 mov dword ptr [0x57f1dc], esi",True,_joy_row,44,True,False
+00428851,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428850 mov dword ptr [0x57f1dc], eax",True,_joy_row,44,True,False
+004288c0,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"004288bf mov dword ptr [0x57f1dc], eax",True,_joy_row,44,True,False
+004288e8,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"004288e6 cmp eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+004288f2,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"004288f1 mov dword ptr [0x57f1dc], eax",True,_joy_row,44,True,False
+00428900,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"004288ff mov eax, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+0042890f,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"0042890d mov edi, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428919,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428918 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428931,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428930 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428937,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428935 mov ecx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428943,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428942 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428950,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"0042894e mov esi, dword ptr [0x57f1d0]",True,_joy_column,32,True,False
+00428957,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"00428955 mov dword ptr [0x57f1d0], esi",True,_joy_column,32,True,False
+00428971,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428970 mov eax, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428980,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"0042897e cmp dword ptr [0x57f1dc], 4",True,_joy_row,44,True,False
+00428988,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428987 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+0042898e,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"0042898c mov edx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+004289a6,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"004289a5 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+004289ac,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"004289aa mov ecx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+004289b8,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"004289b7 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+004289c5,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"004289c3 mov esi, dword ptr [0x57f1d0]",True,_joy_column,32,True,False
+004289cc,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"004289ca mov edi, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+004289d2,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"004289d0 mov dword ptr [0x57f1d0], esi",True,_joy_column,32,True,False
+004289dd,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"004289dc mov dword ptr [0x57f1d0], eax",True,_joy_column,32,True,False
+004289ef,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"004289ee mov eax, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428a01,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"004289ff mov edx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428a0b,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428a0a mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428a23,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428a22 mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428a29,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428a27 mov ebx, dword ptr [0x57f1dc]",True,_joy_row,44,True,False
+00428a3a,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428a38 mov edx, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428a4f,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"00428a4d mov edx, dword ptr [0x57f1d0]",True,_joy_column,32,True,False
+00428a60,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428a5f mov eax, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428a68,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428a67 mov dword ptr [0x57f1dc], eax",True,_joy_row,44,True,False
+00428ab9,0057f1d4,src/main/optjoy.c,joy_axes,0,src/main/optjoy.c,00428638,joy_menu_,"00428ab7 mov edx, dword ptr [0x57f1d4]",True,_joy_axes,36,True,False
+00428ac4,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"00428ac2 mov edx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+00428acc,0057f1dc,src/main/optjoy.c,joy_row,0,src/main/optjoy.c,00428638,joy_menu_,"00428acb mov dword ptr [0x57f1dc], eax",True,_joy_row,44,True,False
+00428af3,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"00428af1 mov ebx, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+00428b03,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"00428b02 mov dword ptr [0x57f1d0], eax",True,_joy_column,32,True,False
+00428b0f,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"00428b0e mov dword ptr [0x57f1d0], eax",True,_joy_column,32,True,False
+00428b1c,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428b1a cmp dword ptr [0x57f1d8], 0",True,_saved_joyon,40,True,False
+00428b2e,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428b2d mov dword ptr [0x57f1d8], eax",True,_saved_joyon,40,True,False
+00428b84,0057f1e0,src/main/optjoy.c,joy_buttons,0,src/main/optjoy.c,00428638,joy_menu_,"00428b83 mov eax, dword ptr [0x57f1e0]",True,_joy_buttons,48,True,False
+00428b8a,0057f1d0,src/main/optjoy.c,joy_column,0,src/main/optjoy.c,00428638,joy_menu_,"00428b89 mov dword ptr [0x57f1d0], eax",True,_joy_column,32,True,False
+00428b97,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428b95 cmp dword ptr [0x57f1d8], 0",True,_saved_joyon,40,True,False
+00428ba9,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428ba8 mov dword ptr [0x57f1d8], eax",True,_saved_joyon,40,True,False
+00428bee,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428bec cmp dword ptr [0x57f1d8], 0",True,_saved_joyon,40,True,False
+00428bfb,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428bfa mov dword ptr [0x57f1d8], eax",True,_saved_joyon,40,True,False
+00428c11,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428c10 mov dword ptr [0x57f1d8], eax",True,_saved_joyon,40,True,False
+00428c7b,0057f1d8,src/main/optjoy.c,saved_joyon,0,src/main/optjoy.c,00428638,joy_menu_,"00428c79 cmp dword ptr [0x57f1d8], 0",True,_saved_joyon,40,True,False
+00428e5b,0057f1f0,src/main/optload.c,preview_sizes,0,src/main/optload.c,00428cfc,open_load_,"00428e5a mov edi, 0x57f1f0",True,_preview_sizes,0,True,False
+00428e92,0057f1f0,src/main/optload.c,preview_sizes,0,src/main/optload.c,00428cfc,open_load_,"00428e90 add edx, 0x57f1f0",True,_preview_sizes,0,True,False
+00428ef4,0057f230,src/main/optload.c,save_mouse_active,0,src/main/optload.c,00428cfc,open_load_,"00428ef2 mov dword ptr [0x57f230], ecx",True,_save_mouse_active,64,True,False
+00428efa,0057f234,src/main/optload.c,last_save,0,src/main/optload.c,00428cfc,open_load_,"00428ef8 mov dword ptr [0x57f234], edi",True,_last_save,68,True,False
+00429092,0057f238,src/main/optload.c,repeat_at,0,src/main/optload.c,0042908c,key_repeat_,"00429090 mov ebx, dword ptr [0x57f238]",True,_repeat_at,72,True,False
+004290c9,0057f238,src/main/optload.c,repeat_at,0,src/main/optload.c,0042908c,key_repeat_,"004290c7 mov dword ptr [0x57f238], ebx",True,_repeat_at,72,True,False
+004290f6,0057f238,src/main/optload.c,repeat_at,0,src/main/optload.c,0042908c,key_repeat_,"004290f4 mov dword ptr [0x57f238], ebx",True,_repeat_at,72,True,False
+00429281,0057f230,src/main/optload.c,save_mouse_active,0,src/main/optload.c,00429100,optload_action_,"0042927f mov dword ptr [0x57f230], edi",True,_save_mouse_active,64,True,False
+004292ce,0057f230,src/main/optload.c,save_mouse_active,0,src/main/optload.c,00429100,optload_action_,"004292cc cmp dword ptr [0x57f230], 0",True,_save_mouse_active,64,True,False
+00429317,0057f230,src/main/optload.c,save_mouse_active,0,src/main/optload.c,00429100,optload_action_,"00429315 mov dword ptr [0x57f230], edi",True,_save_mouse_active,64,True,False
+00429502,0057f234,src/main/optload.c,last_save,0,src/main/optload.c,00429100,optload_action_,"00429500 cmp eax, dword ptr [0x57f234]",True,_last_save,68,True,False
+0042953b,0057f22c,src/main/optload.c,saved,12,src/main/optload.c,00429100,optload_action_,0042953a push 0x57f22c,True,_saved,60,False,False
+00429540,0057f224,src/main/optload.c,saved,4,src/main/optload.c,00429100,optload_action_,"0042953f mov ecx, 0x57f224",True,_saved,52,False,False
+00429545,0057f220,src/main/optload.c,saved,0,src/main/optload.c,00429100,optload_action_,"00429544 mov ebx, 0x57f220",True,_saved,48,True,False
+0042954a,0057f228,src/main/optload.c,saved,8,src/main/optload.c,00429100,optload_action_,00429549 push 0x57f228,True,_saved,56,False,False
+00429581,0057f234,src/main/optload.c,last_save,0,src/main/optload.c,00429100,optload_action_,"00429580 mov dword ptr [0x57f234], eax",True,_last_save,68,True,False
+0042958b,0057f22c,src/main/optload.c,saved,12,src/main/optload.c,00429100,optload_action_,"00429589 cmp dword ptr [0x57f22c], 0x3e8",True,_saved,60,False,False
+00429673,0057f220,src/main/optload.c,saved,0,src/main/optload.c,00429100,optload_action_,"00429671 mov edx, dword ptr [0x57f220]",True,_saved,48,True,False
+00429693,0057f22c,src/main/optload.c,saved,12,src/main/optload.c,00429100,optload_action_,"00429691 cmp dword ptr [0x57f22c], 0x3e8",True,_saved,60,False,False
+0042969e,0057f220,src/main/optload.c,saved,0,src/main/optload.c,00429100,optload_action_,"0042969d mov eax, dword ptr [0x57f220]",True,_saved,48,True,False
+004296b5,0057f220,src/main/optload.c,saved,0,src/main/optload.c,00429100,optload_action_,"004296b3 mov ebx, dword ptr [0x57f220]",True,_saved,48,True,False
+004296bd,0057f1f4,src/main/optload.c,preview_sizes,4,src/main/optload.c,00429100,optload_action_,"004296ba mov ecx, dword ptr [ebx*8 + 0x57f1f4]",True,_preview_sizes,4,False,False
+004296c4,0057f1f0,src/main/optload.c,preview_sizes,0,src/main/optload.c,00429100,optload_action_,"004296c1 mov ebx, dword ptr [ebx*8 + 0x57f1f0]",True,_preview_sizes,0,True,False
+0042974d,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,00429730,optmenu_init_,"0042974b mov dword ptr [0x57f240], 9",True,_menu_row,0,True,False
+00429859,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,00429838,optmenu_item_,"00429857 mov esi, dword ptr [0x57f240]",True,_menu_row,0,True,False
+00429918,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429916 mov ecx, dword ptr [0x57f240]",True,_menu_row,0,True,False
+0042991f,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"0042991d mov dword ptr [0x57f240], ecx",True,_menu_row,0,True,False
+00429936,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429934 cmp dword ptr [0x57f240], 4",True,_menu_row,0,True,False
+0042993f,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"0042993d mov dword ptr [0x57f240], 1",True,_menu_row,0,True,False
+00429952,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429950 mov ecx, dword ptr [0x57f240]",True,_menu_row,0,True,False
+00429959,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429957 mov dword ptr [0x57f240], ecx",True,_menu_row,0,True,False
+00429966,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429964 mov dword ptr [0x57f240], esi",True,_menu_row,0,True,False
+00429975,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429973 cmp dword ptr [0x57f240], 2",True,_menu_row,0,True,False
+0042997e,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"0042997c mov dword ptr [0x57f240], 5",True,_menu_row,0,True,False
+004299e7,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"004299e6 mov dword ptr [0x57f240], eax",True,_menu_row,0,True,False
+00429a06,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429a05 mov eax, dword ptr [0x57f240]",True,_menu_row,0,True,False
+00429a32,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429a30 mov dword ptr [0x57f240], 9",True,_menu_row,0,True,False
+00429afa,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429af9 mov eax, dword ptr [0x57f240]",True,_menu_row,0,True,False
+00429bbe,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429bbd mov eax, dword ptr [0x57f240]",True,_menu_row,0,True,False
+00429cdd,0057f240,src/main/optmenu.c,menu_row,0,src/main/optmenu.c,004298f8,optmenu_action_,"00429cdb mov ecx, dword ptr [0x57f240]",True,_menu_row,0,True,False
+00429e7b,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,00429e58,mouse_item_,"00429e79 mov edi, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+00429edc,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,00429eb8,mouse_a_item_,"00429edb mov eax, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+00429fa3,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,00429f74,mouse_menu_row_,"00429fa1 mov edx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+00429ffa,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,00429f74,mouse_menu_row_,"00429ff8 mov edx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a046,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,00429f74,mouse_menu_row_,"0042a044 mov edx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a0ad,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,00429f74,mouse_menu_row_,"0042a0ab mov edx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a0f0,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a0d4,open_mouse_,"0042a0ee mov dword ptr [0x57f24c], edx",True,_mouse_row,8,True,False
+0042a0f6,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a0d4,open_mouse_,"0042a0f4 mov dword ptr [0x57f244], edx",True,_mouse_col,0,True,False
+0042a0fc,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a0d4,open_mouse_,"0042a0fa mov dword ptr [0x57f248], ebx",True,_mouse_axes,4,True,False
+0042a102,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a0d4,open_mouse_,"0042a100 mov dword ptr [0x57f250], esi",True,_mouse_buttons,12,True,False
+0042a288,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a286 mov ecx, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a28f,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a28d mov dword ptr [0x57f24c], ecx",True,_mouse_row,8,True,False
+0042a2a6,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a2a4 mov esi, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a2ab,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a2aa mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a2b5,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a2b3 mov dword ptr [0x57f24c], esi",True,_mouse_row,8,True,False
+0042a2c0,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a2bf mov dword ptr [0x57f24c], eax",True,_mouse_row,8,True,False
+0042a32f,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a32e mov dword ptr [0x57f24c], eax",True,_mouse_row,8,True,False
+0042a357,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a355 cmp eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a361,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a360 mov dword ptr [0x57f24c], eax",True,_mouse_row,8,True,False
+0042a36f,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a36e mov eax, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a37e,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a37c mov ebx, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a388,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a387 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a3a0,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a39f mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a3a6,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3a4 mov edi, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a3b2,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3b1 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a3bf,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3bd mov ecx, dword ptr [0x57f244]",True,_mouse_col,0,True,False
+0042a3c6,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3c4 mov dword ptr [0x57f244], ecx",True,_mouse_col,0,True,False
+0042a3e0,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3df mov eax, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a3ef,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3ed mov ecx, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a3f9,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a3f8 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a411,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a410 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a417,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a415 mov esi, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a423,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a422 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a42f,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a42e mov eax, dword ptr [0x57f244]",True,_mouse_col,0,True,False
+0042a436,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a434 mov edx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a43b,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a43a mov dword ptr [0x57f244], eax",True,_mouse_col,0,True,False
+0042a447,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a445 mov dword ptr [0x57f244], ecx",True,_mouse_col,0,True,False
+0042a455,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a454 mov eax, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a467,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a465 mov edx, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a471,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a470 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a489,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a488 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a48f,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a48d mov ebx, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a49c,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a49a mov edx, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a4ad,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a4ab mov edx, dword ptr [0x57f244]",True,_mouse_col,0,True,False
+0042a51e,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a51c mov ecx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a53c,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a53a mov esi, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a568,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a566 mov edi, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a587,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a586 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a593,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a591 mov ecx, dword ptr [0x57f24c]",True,_mouse_row,8,True,False
+0042a5a6,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a5a4 mov esi, dword ptr [0x57f244]",True,_mouse_col,0,True,False
+0042a5b3,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a5b1 mov ecx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a5da,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a5d8 mov ebx, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a667,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a666 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a6a1,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a6a0 mov eax, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a6a9,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a6a8 mov dword ptr [0x57f24c], eax",True,_mouse_row,8,True,False
+0042a6fa,0057f248,src/main/optmouse.c,mouse_axes,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a6f8 mov edx, dword ptr [0x57f248]",True,_mouse_axes,4,True,False
+0042a705,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a703 mov edx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a70d,0057f24c,src/main/optmouse.c,mouse_row,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a70c mov dword ptr [0x57f24c], eax",True,_mouse_row,8,True,False
+0042a734,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a732 mov ebx, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a744,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a743 mov dword ptr [0x57f244], eax",True,_mouse_col,0,True,False
+0042a750,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a74f mov dword ptr [0x57f244], eax",True,_mouse_col,0,True,False
+0042a7c4,0057f250,src/main/optmouse.c,mouse_buttons,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a7c3 mov eax, dword ptr [0x57f250]",True,_mouse_buttons,12,True,False
+0042a7ca,0057f244,src/main/optmouse.c,mouse_col,0,src/main/optmouse.c,0042a258,optmouse_action_,"0042a7c9 mov dword ptr [0x57f244], eax",True,_mouse_col,0,True,False
+0042a90a,0057f2ac,src/main/optperf.c,test_done,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a908 mov dword ptr [0x57f2ac], edx",True,_test_done,76,True,False
+0042a91d,0057f2a0,src/main/optperf.c,test_pixels,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a91c mov dword ptr [0x57f2a0], eax",True,_test_pixels,64,True,False
+0042a966,0057f2a0,src/main/optperf.c,test_pixels,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a964 mov edx, dword ptr [0x57f2a0]",True,_test_pixels,64,True,False
+0042a96e,0057f260,src/main/optperf.c,test_texture,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a96c mov dword ptr [0x57f260], ecx",True,_test_texture,0,True,False
+0042a974,0057f264,src/main/optperf.c,test_texture,4,src/main/optperf.c,0042a8e0,optperf_init_,"0042a972 mov dword ptr [0x57f264], ebx",True,_test_texture,4,False,False
+0042a97a,0057f268,src/main/optperf.c,test_texture,8,src/main/optperf.c,0042a8e0,optperf_init_,"0042a978 mov dword ptr [0x57f268], ebx",True,_test_texture,8,False,False
+0042a980,0057f26c,src/main/optperf.c,test_texture,12,src/main/optperf.c,0042a8e0,optperf_init_,"0042a97e mov dword ptr [0x57f26c], edi",True,_test_texture,12,False,False
+0042a986,0057f284,src/main/optperf.c,test_texture,36,src/main/optperf.c,0042a8e0,optperf_init_,"0042a984 mov dword ptr [0x57f284], edx",True,_test_texture,36,False,False
+0042a98b,0057f27c,src/main/optperf.c,test_texture,28,src/main/optperf.c,0042a8e0,optperf_init_,"0042a98a mov dword ptr [0x57f27c], eax",True,_test_texture,28,False,False
+0042a9a5,0057f270,src/main/optperf.c,test_texture,16,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9a3 mov dword ptr [0x57f270], edx",True,_test_texture,16,False,False
+0042a9ab,0057f278,src/main/optperf.c,test_texture,24,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9a9 mov dword ptr [0x57f278], ecx",True,_test_texture,24,False,False
+0042a9b6,0057f274,src/main/optperf.c,test_texture,20,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9b4 mov dword ptr [0x57f274], ebx",True,_test_texture,20,False,False
+0042a9c0,0057f260,src/main/optperf.c,test_texture,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9bf mov eax, 0x57f260",True,_test_texture,0,True,False
+0042a9cb,0057f2a8,src/main/optperf.c,time_total,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9c9 mov dword ptr [0x57f2a8], edi",True,_time_total,72,True,False
+0042a9d1,0057f29c,src/main/optperf.c,total_frames,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9cf mov dword ptr [0x57f29c], edi",True,_total_frames,60,True,False
+0042a9d7,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9d5 mov dword ptr [0x57f2a4], edi",True,_elapsed,68,True,False
+0042a9dd,0057f298,src/main/optperf.c,paused,0,src/main/optperf.c,0042a8e0,optperf_init_,"0042a9db mov dword ptr [0x57f298], edi",True,_paused,56,True,False
+0042a9f2,0057f260,src/main/optperf.c,test_texture,0,src/main/optperf.c,0042a9ec,optperf_finit_,"0042a9f1 mov eax, 0x57f260",True,_test_texture,0,True,False
+0042aa18,0057f2a0,src/main/optperf.c,test_pixels,0,src/main/optperf.c,0042a9ec,optperf_finit_,"0042aa17 mov eax, dword ptr [0x57f2a0]",True,_test_pixels,64,True,False
+0042aa45,0057f260,src/main/optperf.c,test_texture,0,src/main/optperf.c,0042aa30,optperf_draw_,"0042aa44 mov edx, 0x57f260",True,_test_texture,0,True,False
+0042ae3a,0057f298,src/main/optperf.c,paused,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae38 cmp dword ptr [0x57f298], 0",True,_paused,56,True,False
+0042ae47,0057f298,src/main/optperf.c,paused,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae46 mov dword ptr [0x57f298], eax",True,_paused,56,True,False
+0042ae58,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae56 mov dword ptr [0x57f2a4], edi",True,_elapsed,68,True,False
+0042ae5e,0057f298,src/main/optperf.c,paused,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae5c mov dword ptr [0x57f298], edi",True,_paused,56,True,False
+0042ae6d,0057f2ac,src/main/optperf.c,test_done,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae6b cmp dword ptr [0x57f2ac], 0",True,_test_done,76,True,False
+0042ae76,0057f2ac,src/main/optperf.c,test_done,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae74 mov dword ptr [0x57f2ac], 1",True,_test_done,76,True,False
+0042ae9a,0057f2ac,src/main/optperf.c,test_done,0,src/main/optperf.c,0042ae18,optperf_action_,"0042ae98 cmp dword ptr [0x57f2ac], 1",True,_test_done,76,True,False
+0042aea3,0057f298,src/main/optperf.c,paused,0,src/main/optperf.c,0042ae18,optperf_action_,"0042aea1 cmp dword ptr [0x57f298], 0",True,_paused,56,True,False
+0042aeb2,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042ae18,optperf_action_,0042aeb0 fadd dword ptr [0x57f2a4],True,_elapsed,68,True,False
+0042aeb8,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042ae18,optperf_action_,0042aeb6 fstp dword ptr [0x57f2a4],True,_elapsed,68,True,False
+0042af09,0057f29c,src/main/optperf.c,total_frames,0,src/main/optperf.c,0042ae18,optperf_action_,"0042af07 mov ebx, dword ptr [0x57f29c]",True,_total_frames,60,True,False
+0042af0f,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042ae18,optperf_action_,0042af0d fadd dword ptr [0x57f2a4],True,_elapsed,68,True,False
+0042af16,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042ae18,optperf_action_,0042af14 fstp dword ptr [0x57f2a4],True,_elapsed,68,True,False
+0042af22,0057f2a8,src/main/optperf.c,time_total,0,src/main/optperf.c,0042ae18,optperf_action_,0042af20 fadd dword ptr [0x57f2a8],True,_time_total,72,True,False
+0042af28,0057f29c,src/main/optperf.c,total_frames,0,src/main/optperf.c,0042ae18,optperf_action_,"0042af26 mov dword ptr [0x57f29c], ebx",True,_total_frames,60,True,False
+0042af2e,0057f2a8,src/main/optperf.c,time_total,0,src/main/optperf.c,0042ae18,optperf_action_,0042af2c fstp dword ptr [0x57f2a8],True,_time_total,72,True,False
+0042af34,0057f29c,src/main/optperf.c,total_frames,0,src/main/optperf.c,0042ae18,optperf_action_,0042af32 fild dword ptr [0x57f29c],True,_total_frames,60,True,False
+0042af3a,0057f2a8,src/main/optperf.c,time_total,0,src/main/optperf.c,0042ae18,optperf_action_,0042af38 fdivr dword ptr [0x57f2a8],True,_time_total,72,True,False
+0042af55,0057f29c,src/main/optperf.c,total_frames,0,src/main/optperf.c,0042ae18,optperf_action_,"0042af53 cmp dword ptr [0x57f29c], 0xe10",True,_total_frames,60,True,False
+0042af63,0057f2a8,src/main/optperf.c,time_total,0,src/main/optperf.c,0042ae18,optperf_action_,"0042af62 mov dword ptr [0x57f2a8], eax",True,_time_total,72,True,False
+0042af69,0057f29c,src/main/optperf.c,total_frames,0,src/main/optperf.c,0042ae18,optperf_action_,"0042af67 mov dword ptr [0x57f29c], 1",True,_total_frames,60,True,False
+0042b062,0057f2a4,src/main/optperf.c,elapsed,0,src/main/optperf.c,0042ae18,optperf_action_,0042b060 fld dword ptr [0x57f2a4],True,_elapsed,68,True,False
+004307eb,00581c28,src/d3d/palette.c,palette_remap,0,src/main/savegame.c,0043078c,captureThumbnail_,"004307e8 mov ax, word ptr [ebx + 0x581c28]",True,_palette_remap,1032,True,True
+004307ff,00581c28,src/d3d/palette.c,palette_remap,0,src/main/savegame.c,0043078c,captureThumbnail_,"004307fb mov ax, word ptr [eax*2 + 0x581c28]",True,_palette_remap,1032,True,True
+00438aa2,00581e28,src/d3d/palette.c,pack_color,0,src/main/stream.c,00438a70,STREAM_CreateBackground_,00438aa0 call dword ptr [0x581e28],True,_pack_color,1544,True,True
+0043a68d,00581c2a,src/d3d/palette.c,palette_remap,2,src/main/timer.c,0043a58c,profile_display_,"0043a68a mov si, word ptr [edx + 0x581c2a]",True,_palette_remap,1034,False,True
+0043a74c,00581c28,src/d3d/palette.c,palette_remap,0,src/main/timer.c,0043a58c,profile_display_,"0043a749 mov si, word ptr [0x581c28]",True,_palette_remap,1032,True,True
+0046e9d0,00581800,src/share/window.c,cursor_buttons,0,src/share/wininput.c,0046e908,sample_mouse_,"0046e9cf mov eax, dword ptr [0x581800]",True,_cursor_buttons,0,True,True
+0046e9da,00581804,src/share/window.c,cursor_dx,0,src/share/wininput.c,0046e908,sample_mouse_,"0046e9d9 mov eax, dword ptr [0x581804]",True,_cursor_dx,4,True,True
+0046e9e1,00581808,src/share/window.c,cursor_dy,0,src/share/wininput.c,0046e908,sample_mouse_,"0046e9e0 mov eax, dword ptr [0x581808]",True,_cursor_dy,8,True,True
+0046e9f1,00581808,src/share/window.c,cursor_dy,0,src/share/wininput.c,0046e908,sample_mouse_,"0046e9ef mov dword ptr [0x581808], ecx",True,_cursor_dy,8,True,True
+0046e9f7,00581804,src/share/window.c,cursor_dx,0,src/share/wininput.c,0046e908,sample_mouse_,"0046e9f5 mov dword ptr [0x581804], ecx",True,_cursor_dx,4,True,True
+0046eef9,00581814,src/share/window.c,game_window,0,src/share/winsound.c,0046eeb0,SoundInit_,"0046eef7 mov ebx, dword ptr [0x581814]",True,_game_window,20,True,True
+0046f75a,00581c28,src/d3d/palette.c,palette_remap,0,src/main/winvideo.c,0046f6b8,present_indexed_frame_,"0046f759 mov eax, 0x581c28",True,_palette_remap,1032,True,True
+0046f82b,00581c28,src/d3d/palette.c,palette_remap,0,src/main/winvideo.c,0046f6b8,present_indexed_frame_,"0046f82a mov eax, 0x581c28",True,_palette_remap,1032,True,True
+0046f972,0058182a,src/d3d/palette.c,palette_rgb,2,src/main/winvideo.c,0046f93c,start_frame_,"0046f971 mov al, byte ptr [0x58182a]",True,_palette_rgb,10,False,True
+0046f97e,00581829,src/d3d/palette.c,palette_rgb,1,src/main/winvideo.c,0046f93c,start_frame_,"0046f97d mov al, byte ptr [0x581829]",True,_palette_rgb,9,False,True
+0046f98d,00581828,src/d3d/palette.c,palette_rgb,0,src/main/winvideo.c,0046f93c,start_frame_,"0046f98c mov al, byte ptr [0x581828]",True,_palette_rgb,8,True,True
+0046f9f2,0058186a,src/d3d/palette.c,palette_rgb,66,src/main/winvideo.c,0046f9bc,clear_frame_color_,"0046f9f1 mov al, byte ptr [0x58186a]",True,_palette_rgb,74,False,True
+0046f9fe,00581869,src/d3d/palette.c,palette_rgb,65,src/main/winvideo.c,0046f9bc,clear_frame_color_,"0046f9fd mov al, byte ptr [0x581869]",True,_palette_rgb,73,False,True
+0046fa0d,00581868,src/d3d/palette.c,palette_rgb,64,src/main/winvideo.c,0046f9bc,clear_frame_color_,"0046fa0c mov al, byte ptr [0x581868]",True,_palette_rgb,72,False,True
+0046fa5a,00581c28,src/d3d/palette.c,palette_remap,0,src/main/winvideo.c,0046fa3c,showBitmap_,"0046fa59 mov eax, 0x581c28",True,_palette_remap,1032,True,True
+0046fae9,00581c28,src/d3d/palette.c,palette_remap,0,src/main/winvideo.c,0046fae0,expand_video_pixels_,"0046fae8 mov eax, 0x581c28",True,_palette_remap,1032,True,True
+0046fb68,00581c28,src/d3d/palette.c,palette_remap,0,src/main/winvideo.c,0046fb60,draw_palette_span_,"0046fb64 mov cx, word ptr [edx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+0046fda2,00581804,src/share/window.c,cursor_dx,0,src/share/window.c,0046fc94,_window_proc@16,"0046fda0 mov edi, dword ptr [0x581804]",True,_cursor_dx,4,True,False
+0046fdc5,00581808,src/share/window.c,cursor_dy,0,src/share/window.c,0046fc94,_window_proc@16,"0046fdc3 mov edx, dword ptr [0x581808]",True,_cursor_dy,8,True,False
+0046fdd7,00581804,src/share/window.c,cursor_dx,0,src/share/window.c,0046fc94,_window_proc@16,"0046fdd5 mov dword ptr [0x581804], edi",True,_cursor_dx,4,True,False
+0046fddd,00581808,src/share/window.c,cursor_dy,0,src/share/window.c,0046fc94,_window_proc@16,"0046fddb mov dword ptr [0x581808], edx",True,_cursor_dy,8,True,False
+0046fdea,00581800,src/share/window.c,cursor_buttons,0,src/share/window.c,0046fc94,_window_proc@16,"0046fde8 mov dword ptr [0x581800], ebx",True,_cursor_buttons,0,True,False
+0046fe1e,00581804,src/share/window.c,cursor_dx,0,src/share/window.c,0046fc94,_window_proc@16,"0046fe1c mov edi, dword ptr [0x581804]",True,_cursor_dx,4,True,False
+0046fe30,00581804,src/share/window.c,cursor_dx,0,src/share/window.c,0046fc94,_window_proc@16,"0046fe2e mov dword ptr [0x581804], edi",True,_cursor_dx,4,True,False
+0046fe40,00581808,src/share/window.c,cursor_dy,0,src/share/window.c,0046fc94,_window_proc@16,"0046fe3e mov edx, dword ptr [0x581808]",True,_cursor_dy,8,True,False
+0046fe57,00581808,src/share/window.c,cursor_dy,0,src/share/window.c,0046fc94,_window_proc@16,"0046fe55 mov dword ptr [0x581808], edx",True,_cursor_dy,8,True,False
+0046fe64,00581800,src/share/window.c,cursor_buttons,0,src/share/window.c,0046fc94,_window_proc@16,"0046fe62 mov dword ptr [0x581800], ebx",True,_cursor_buttons,0,True,False
+0046fff8,00581810,src/share/window.c,game_instance,0,src/share/window.c,0046ffec,init_instance_,"0046fff7 mov dword ptr [0x581810], eax",True,_game_instance,16,True,False
+0047007e,00581814,src/share/window.c,game_window,0,src/share/window.c,0046ffec,init_instance_,"0047007c mov dword ptr [0x581814], ebx",True,_game_window,20,True,False
+004702e6,00581c28,src/d3d/palette.c,palette_remap,0,src/d3d/palette.c,004702d0,store_palette_,"004702e5 mov edx, 0x581c28",True,_palette_remap,1032,True,False
+004702f8,00581828,src/d3d/palette.c,palette_rgb,0,src/d3d/palette.c,004702d0,store_palette_,"004702f6 add esi, 0x581828",True,_palette_rgb,8,True,False
+00470310,00581e28,src/d3d/palette.c,pack_color,0,src/d3d/palette.c,004702d0,store_palette_,0047030e call dword ptr [0x581e28],True,_pack_color,1544,True,False
+00470728,00581c28,src/d3d/palette.c,palette_remap,0,src/d3d/palette.c,0047070c,write_palette_,"00470727 mov edx, 0x581c28",True,_palette_remap,1032,True,False
+0047073e,00581828,src/d3d/palette.c,palette_rgb,0,src/d3d/palette.c,0047070c,write_palette_,"0047073c add esi, 0x581828",True,_palette_rgb,8,True,False
+00470768,00581e28,src/d3d/palette.c,pack_color,0,src/d3d/palette.c,0047070c,write_palette_,00470766 call dword ptr [0x581e28],True,_pack_color,1544,True,False
+00470865,00581e28,src/d3d/palette.c,pack_color,0,src/d3d/palette.c,0047070c,write_palette_,00470863 call dword ptr [0x581e28],True,_pack_color,1544,True,False
+004708c0,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004708b0,flush_palette_,"004708be cmp dword ptr [0x581820], 0",True,_dirty,0,True,False
+004708cd,00581824,src/d3d/palette.c,dirty,4,src/d3d/palette.c,004708b0,flush_palette_,"004708cb mov edx, dword ptr [0x581824]",True,_dirty,4,False,False
+004708d3,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004708b0,flush_palette_,"004708d1 mov esi, dword ptr [0x581820]",True,_dirty,0,True,False
+004708e5,00581828,src/d3d/palette.c,palette_rgb,0,src/d3d/palette.c,004708b0,flush_palette_,"004708e3 add edx, 0x581828",True,_palette_rgb,8,True,False
+004708f3,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004708b0,flush_palette_,"004708f1 cmp dword ptr [0x581820], 0",True,_dirty,0,True,False
+0047093f,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004708b0,flush_palette_,"0047093d mov ebx, dword ptr [0x581820]",True,_dirty,0,True,False
+00470946,00581824,src/d3d/palette.c,dirty,4,src/d3d/palette.c,004708b0,flush_palette_,"00470944 mov esi, dword ptr [0x581824]",True,_dirty,4,False,False
+00470955,00581824,src/d3d/palette.c,dirty,4,src/d3d/palette.c,004708b0,flush_palette_,"00470953 mov dword ptr [0x581824], edi",True,_dirty,4,False,False
+0047095b,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004708b0,flush_palette_,"00470959 mov dword ptr [0x581820], edi",True,_dirty,0,True,False
+0047096d,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004708b0,flush_palette_,"0047096b mov edi, dword ptr [0x581820]",True,_dirty,0,True,False
+004709f6,00581c28,src/d3d/palette.c,palette_remap,0,src/d3d/palette.c,004709d8,set_palette_range_,"004709f5 mov eax, 0x581c28",True,_palette_remap,1032,True,False
+004709fc,00581828,src/d3d/palette.c,palette_rgb,0,src/d3d/palette.c,004709d8,set_palette_range_,"004709fa add esi, 0x581828",True,_palette_rgb,8,True,False
+00470a1c,00581e28,src/d3d/palette.c,pack_color,0,src/d3d/palette.c,004709d8,set_palette_range_,00470a1a call dword ptr [0x581e28],True,_pack_color,1544,True,False
+00470a4e,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004709d8,set_palette_range_,"00470a4c cmp dword ptr [0x581820], 0",True,_dirty,0,True,False
+00470a5e,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004709d8,set_palette_range_,"00470a5c mov dword ptr [0x581820], ecx",True,_dirty,0,True,False
+00470a64,00581824,src/d3d/palette.c,dirty,4,src/d3d/palette.c,004709d8,set_palette_range_,"00470a62 mov dword ptr [0x581824], ebx",True,_dirty,4,False,False
+00470a74,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,004709d8,set_palette_range_,"00470a73 mov dword ptr [0x581820], eax",True,_dirty,0,True,False
+00470a7c,00581824,src/d3d/palette.c,dirty,4,src/d3d/palette.c,004709d8,set_palette_range_,"00470a7b mov dword ptr [0x581824], eax",True,_dirty,4,False,False
+00470a90,00581824,src/d3d/palette.c,dirty,4,src/d3d/palette.c,00470a88,set_palette_effect_,"00470a8e mov dword ptr [0x581824], ecx",True,_dirty,4,False,False
+00470a96,00581820,src/d3d/palette.c,dirty,0,src/d3d/palette.c,00470a88,set_palette_effect_,"00470a94 mov dword ptr [0x581820], ecx",True,_dirty,0,True,False
+00470aff,00581828,src/d3d/palette.c,palette_rgb,0,src/d3d/palette.c,00470af8,read_palette_,"00470afe mov edx, 0x581828",True,_palette_rgb,8,True,False
+00470de2,00581e34,src/d3d/d3d_execute.c,execute_texture_count,0,src/d3d/d3d_execute.c,00470dc0,d3d_reset_batch_,"00470de0 mov dword ptr [0x581e34], ecx",True,_execute_texture_count,4,True,False
+00470de8,00581e30,src/d3d/d3d_execute.c,execute_state_count,0,src/d3d/d3d_execute.c,00470dc0,d3d_reset_batch_,"00470de6 mov dword ptr [0x581e30], ecx",True,_execute_state_count,0,True,False
+004717a4,0058182c,src/d3d/palette.c,palette_rgb,4,src/d3d/d3d_execute.c,00471290,d3d_set_material_,"004717a2 mov bl, byte ptr [0x58182c]",True,_palette_rgb,12,False,True
+004717aa,0058182d,src/d3d/palette.c,palette_rgb,5,src/d3d/d3d_execute.c,00471290,d3d_set_material_,"004717a8 mov dl, byte ptr [0x58182d]",True,_palette_rgb,13,False,True
+004717af,0058182e,src/d3d/palette.c,palette_rgb,6,src/d3d/d3d_execute.c,00471290,d3d_set_material_,"004717ae mov al, byte ptr [0x58182e]",True,_palette_rgb,14,False,True
+004717d5,00581828,src/d3d/palette.c,palette_rgb,0,src/d3d/d3d_execute.c,00471290,d3d_set_material_,"004717d2 mov bl, byte ptr [edi*4 + 0x581828]",True,_palette_rgb,8,True,True
+004717dc,00581829,src/d3d/palette.c,palette_rgb,1,src/d3d/d3d_execute.c,00471290,d3d_set_material_,"004717d9 mov dl, byte ptr [edi*4 + 0x581829]",True,_palette_rgb,9,False,True
+004717e3,0058182a,src/d3d/palette.c,palette_rgb,2,src/d3d/d3d_execute.c,00471290,d3d_set_material_,"004717e0 mov al, byte ptr [edi*4 + 0x58182a]",True,_palette_rgb,10,False,True
+00473fa4,00581814,src/share/window.c,game_window,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"00473fa2 mov esi, dword ptr [0x581814]",True,_game_window,20,True,True
+00474091,00581e28,src/d3d/palette.c,pack_color,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"0047408f mov dword ptr [0x581e28], edx",True,_pack_color,1544,True,True
+004740e9,00581818,src/share/window.c,text_font,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"004740e8 mov dword ptr [0x581818], eax",True,_text_font,24,True,True
+004740f9,00581814,src/share/window.c,game_window,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"004740f7 mov ebx, dword ptr [0x581814]",True,_game_window,20,True,True
+0047415a,00581814,src/share/window.c,game_window,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"00474158 mov ebx, dword ptr [0x581814]",True,_game_window,20,True,True
+0047429e,00581e28,src/d3d/palette.c,pack_color,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"0047429c mov dword ptr [0x581e28], esi",True,_pack_color,1544,True,True
+00474305,00581814,src/share/window.c,game_window,0,src/main/ddraw.c,00473ebc,init_direct_draw_,"00474303 mov ecx, dword ptr [0x581814]",True,_game_window,20,True,True
+00475d0c,00581c28,src/d3d/palette.c,palette_remap,0,src/d3d/gfxtback.c,00475b4c,sky_draw_,"00475d09 mov ax, word ptr [edx + 0x581c28]",True,_palette_remap,1032,True,True
+00475e9b,00581c28,src/d3d/palette.c,palette_remap,0,src/d3d/gfxtback.c,00475b4c,sky_draw_,"00475e97 mov ax, word ptr [edx*2 + 0x581c28]",True,_palette_remap,1032,True,True
+004770c1,00581814,src/share/window.c,game_window,0,src/main/finish.c,00477088,_show_movie_frame,"004770bf mov ebx, dword ptr [0x581814]",True,_game_window,20,True,True

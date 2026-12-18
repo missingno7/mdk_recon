@@ -1,0 +1,713 @@
+{
+  "scope": "D39 bss_order only. Message models use confirmed catalog base and measured SEGDEF, no gate credit.",
+  "tests": {
+    "mem_gate_shape": {
+      "src/main/mem.c": {
+        "size": 72,
+        "alignment": 4,
+        "base": 5762120,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+        ]
+      },
+      "src/main/optdispl.c": {
+        "size": 4,
+        "alignment": 16,
+        "base": 5762336,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/optdispl.c (+144)"
+        ],
+        "previous": "src/main/mem.c",
+        "excess": 144,
+        "open_interval": false
+      },
+      "src/main/opthelp.c": {
+        "size": 4,
+        "alignment": 16,
+        "base": 5762352,
+        "errors": [],
+        "previous": "src/main/optdispl.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/options.c": {
+        "size": 1128,
+        "alignment": 16,
+        "base": 5762368,
+        "errors": [],
+        "previous": "src/main/opthelp.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optkey.c": {
+        "size": 8,
+        "alignment": 4,
+        "base": 5763496,
+        "errors": [],
+        "previous": "src/main/options.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optjoy.c": {
+        "size": 53,
+        "alignment": 4,
+        "base": 5763504,
+        "errors": [],
+        "previous": "src/main/optkey.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optload.c": {
+        "size": 76,
+        "alignment": 16,
+        "base": 5763568,
+        "errors": [],
+        "previous": "src/main/optjoy.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmenu.c": {
+        "size": 4,
+        "alignment": 16,
+        "base": 5763648,
+        "errors": [],
+        "previous": "src/main/optload.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmouse.c": {
+        "size": 16,
+        "alignment": 4,
+        "base": 5763652,
+        "errors": [],
+        "previous": "src/main/optmenu.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optperf.c": {
+        "size": 80,
+        "alignment": 16,
+        "base": 5763680,
+        "errors": [],
+        "previous": "src/main/optmouse.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsave.c": {
+        "size": 28,
+        "alignment": 16,
+        "base": 5763760,
+        "errors": [],
+        "previous": "src/main/optperf.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    },
+    "no_placeholder": {
+      "src/main/mem.c": {
+        "size": 68,
+        "alignment": 4,
+        "base": 5762120,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+        ]
+      },
+      "src/main/message.c": {
+        "size": 144,
+        "alignment": 4,
+        "base": 5762192,
+        "errors": [
+          "inconsistent link order or fill src/main/mem.c -> src/main/message.c (+4)"
+        ],
+        "previous": "src/main/mem.c",
+        "excess": 4,
+        "open_interval": false
+      },
+      "src/main/optdispl.c": {
+        "size": 4,
+        "alignment": 16,
+        "base": 5762336,
+        "errors": [],
+        "previous": "src/main/message.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/opthelp.c": {
+        "size": 4,
+        "alignment": 16,
+        "base": 5762352,
+        "errors": [],
+        "previous": "src/main/optdispl.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/options.c": {
+        "size": 1128,
+        "alignment": 16,
+        "base": 5762368,
+        "errors": [],
+        "previous": "src/main/opthelp.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optkey.c": {
+        "size": 8,
+        "alignment": 4,
+        "base": 5763496,
+        "errors": [],
+        "previous": "src/main/options.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optjoy.c": {
+        "size": 53,
+        "alignment": 4,
+        "base": 5763504,
+        "errors": [],
+        "previous": "src/main/optkey.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optload.c": {
+        "size": 76,
+        "alignment": 16,
+        "base": 5763568,
+        "errors": [],
+        "previous": "src/main/optjoy.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmenu.c": {
+        "size": 4,
+        "alignment": 16,
+        "base": 5763648,
+        "errors": [],
+        "previous": "src/main/optload.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optmouse.c": {
+        "size": 16,
+        "alignment": 4,
+        "base": 5763652,
+        "errors": [],
+        "previous": "src/main/optmenu.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optperf.c": {
+        "size": 80,
+        "alignment": 16,
+        "base": 5763680,
+        "errors": [],
+        "previous": "src/main/optmouse.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/main/optsave.c": {
+        "size": 28,
+        "alignment": 16,
+        "base": 5763760,
+        "errors": [],
+        "previous": "src/main/optperf.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    },
+    "palette": {
+      "src/share/window.c": {
+        "size": 28,
+        "alignment": 4,
+        "base": 5773312,
+        "errors": []
+      },
+      "src/d3d/palette.c": {
+        "size": 1548,
+        "alignment": 16,
+        "base": 5773344,
+        "errors": [],
+        "previous": "src/share/window.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "size": 8,
+        "alignment": 16,
+        "base": 5774896,
+        "errors": [],
+        "previous": "src/d3d/palette.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    },
+    "original_execute_alignment": {
+      "src/share/window.c": {
+        "size": 28,
+        "alignment": 4,
+        "base": 5773312,
+        "errors": []
+      },
+      "src/d3d/palette.c": {
+        "size": 1548,
+        "alignment": 16,
+        "base": 5773344,
+        "errors": [
+          "inconsistent link order or fill src/d3d/palette.c -> src/d3d/d3d_execute.c (+4)"
+        ],
+        "previous": "src/share/window.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "size": 8,
+        "alignment": 4,
+        "base": 5774896,
+        "errors": [
+          "inconsistent link order or fill src/d3d/palette.c -> src/d3d/d3d_execute.c (+4)"
+        ],
+        "previous": "src/d3d/palette.c",
+        "excess": 4,
+        "open_interval": false
+      }
+    },
+    "without_text_font": {
+      "src/share/window.c": {
+        "size": 24,
+        "alignment": 4,
+        "base": 5773312,
+        "errors": []
+      },
+      "src/d3d/palette.c": {
+        "size": 1548,
+        "alignment": 16,
+        "base": 5773344,
+        "errors": [],
+        "previous": "src/share/window.c",
+        "excess": 0,
+        "open_interval": false
+      },
+      "src/d3d/d3d_execute.c": {
+        "size": 8,
+        "alignment": 16,
+        "base": 5774896,
+        "errors": [],
+        "previous": "src/d3d/palette.c",
+        "excess": 0,
+        "open_interval": false
+      }
+    }
+  },
+  "queue": {
+    "4": {
+      "layout": {
+        "size": 144,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_msg",
+            false
+          ]
+        ]
+      },
+      "same_text": true,
+      "fields": 58,
+      "negative": [
+        "00425806"
+      ],
+      "decision": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+      "agreement": "out-of-range offset at 00425806",
+      "readers": {
+        "GenerateMessage_": "RELOC_NORMALIZED",
+        "HandleMessages_": "RELOC_NORMALIZED",
+        "FlushMessageQueue_": "RELOC_NORMALIZED"
+      },
+      "conditional_order_only": {
+        "src/main/mem.c": {
+          "size": 72,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": []
+        },
+        "src/main/message.c": {
+          "size": 144,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [],
+          "previous": "src/main/mem.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/opthelp.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762352,
+          "errors": [],
+          "previous": "src/main/optdispl.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/options.c": {
+          "size": 1128,
+          "alignment": 16,
+          "base": 5762368,
+          "errors": [],
+          "previous": "src/main/opthelp.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optkey.c": {
+          "size": 8,
+          "alignment": 4,
+          "base": 5763496,
+          "errors": [],
+          "previous": "src/main/options.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optjoy.c": {
+          "size": 53,
+          "alignment": 4,
+          "base": 5763504,
+          "errors": [],
+          "previous": "src/main/optkey.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optload.c": {
+          "size": 76,
+          "alignment": 16,
+          "base": 5763568,
+          "errors": [],
+          "previous": "src/main/optjoy.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmenu.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5763648,
+          "errors": [],
+          "previous": "src/main/optload.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmouse.c": {
+          "size": 16,
+          "alignment": 4,
+          "base": 5763652,
+          "errors": [],
+          "previous": "src/main/optmenu.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optperf.c": {
+          "size": 80,
+          "alignment": 16,
+          "base": 5763680,
+          "errors": [],
+          "previous": "src/main/optmouse.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "base": 5763760,
+          "errors": [],
+          "previous": "src/main/optperf.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    },
+    "3": {
+      "layout": {
+        "size": 132,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_msg",
+            false
+          ]
+        ]
+      },
+      "same_text": true,
+      "fields": 58,
+      "negative": [
+        "00425806"
+      ],
+      "decision": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+      "agreement": "out-of-range offset at 00425806",
+      "readers": {
+        "GenerateMessage_": "RELOC_NORMALIZED",
+        "HandleMessages_": "RELOC_NORMALIZED",
+        "FlushMessageQueue_": "RELOC_NORMALIZED"
+      },
+      "conditional_order_only": {
+        "src/main/mem.c": {
+          "size": 72,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": []
+        },
+        "src/main/message.c": {
+          "size": 132,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [],
+          "previous": "src/main/mem.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [],
+          "previous": "src/main/message.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/opthelp.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762352,
+          "errors": [],
+          "previous": "src/main/optdispl.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/options.c": {
+          "size": 1128,
+          "alignment": 16,
+          "base": 5762368,
+          "errors": [],
+          "previous": "src/main/opthelp.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optkey.c": {
+          "size": 8,
+          "alignment": 4,
+          "base": 5763496,
+          "errors": [],
+          "previous": "src/main/options.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optjoy.c": {
+          "size": 53,
+          "alignment": 4,
+          "base": 5763504,
+          "errors": [],
+          "previous": "src/main/optkey.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optload.c": {
+          "size": 76,
+          "alignment": 16,
+          "base": 5763568,
+          "errors": [],
+          "previous": "src/main/optjoy.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmenu.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5763648,
+          "errors": [],
+          "previous": "src/main/optload.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmouse.c": {
+          "size": 16,
+          "alignment": 4,
+          "base": 5763652,
+          "errors": [],
+          "previous": "src/main/optmenu.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optperf.c": {
+          "size": 80,
+          "alignment": 16,
+          "base": 5763680,
+          "errors": [],
+          "previous": "src/main/optmouse.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "base": 5763760,
+          "errors": [],
+          "previous": "src/main/optperf.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    },
+    "5": {
+      "layout": {
+        "size": 156,
+        "alignment": 4,
+        "publics": [
+          [
+            0,
+            "_msg",
+            false
+          ]
+        ]
+      },
+      "same_text": true,
+      "fields": 58,
+      "negative": [
+        "00425806"
+      ],
+      "decision": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)",
+      "agreement": "out-of-range offset at 00425806",
+      "readers": {
+        "GenerateMessage_": "RELOC_NORMALIZED",
+        "HandleMessages_": "RELOC_NORMALIZED",
+        "FlushMessageQueue_": "RELOC_NORMALIZED"
+      },
+      "conditional_order_only": {
+        "src/main/mem.c": {
+          "size": 72,
+          "alignment": 4,
+          "base": 5762120,
+          "errors": []
+        },
+        "src/main/message.c": {
+          "size": 156,
+          "alignment": 4,
+          "base": 5762192,
+          "errors": [
+            "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+          ],
+          "previous": "src/main/mem.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optdispl.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762336,
+          "errors": [
+            "inconsistent link order or fill src/main/message.c -> src/main/optdispl.c (-16)"
+          ],
+          "previous": "src/main/message.c",
+          "excess": -16,
+          "open_interval": false
+        },
+        "src/main/opthelp.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5762352,
+          "errors": [],
+          "previous": "src/main/optdispl.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/options.c": {
+          "size": 1128,
+          "alignment": 16,
+          "base": 5762368,
+          "errors": [],
+          "previous": "src/main/opthelp.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optkey.c": {
+          "size": 8,
+          "alignment": 4,
+          "base": 5763496,
+          "errors": [],
+          "previous": "src/main/options.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optjoy.c": {
+          "size": 53,
+          "alignment": 4,
+          "base": 5763504,
+          "errors": [],
+          "previous": "src/main/optkey.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optload.c": {
+          "size": 76,
+          "alignment": 16,
+          "base": 5763568,
+          "errors": [],
+          "previous": "src/main/optjoy.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmenu.c": {
+          "size": 4,
+          "alignment": 16,
+          "base": 5763648,
+          "errors": [],
+          "previous": "src/main/optload.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optmouse.c": {
+          "size": 16,
+          "alignment": 4,
+          "base": 5763652,
+          "errors": [],
+          "previous": "src/main/optmenu.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optperf.c": {
+          "size": 80,
+          "alignment": 16,
+          "base": 5763680,
+          "errors": [],
+          "previous": "src/main/optmouse.c",
+          "excess": 0,
+          "open_interval": false
+        },
+        "src/main/optsave.c": {
+          "size": 28,
+          "alignment": 16,
+          "base": 5763760,
+          "errors": [],
+          "previous": "src/main/optperf.c",
+          "excess": 0,
+          "open_interval": false
+        }
+      }
+    }
+  },
+  "omit_menu_unit": {
+    "src/main/optdispl.c": "inconsistent link order or fill src/main/message.c -> src/main/opthelp.c (+16)",
+    "src/main/opthelp.c": "inconsistent link order or fill src/main/optdispl.c -> src/main/options.c (+16)",
+    "src/main/options.c": "inconsistent link order or fill src/main/opthelp.c -> src/main/optkey.c (+1140)",
+    "src/main/optkey.c": "inconsistent link order or fill src/main/options.c -> src/main/optjoy.c (+8)",
+    "src/main/optjoy.c": "inconsistent link order or fill src/main/optkey.c -> src/main/optload.c (+64)",
+    "src/main/optload.c": "inconsistent link order or fill src/main/optjoy.c -> src/main/optmenu.c (+80)",
+    "src/main/optmenu.c": "inconsistent link order or fill src/main/optload.c -> src/main/optmouse.c (+8)",
+    "src/main/optmouse.c": "inconsistent link order or fill src/main/optmenu.c -> src/main/optperf.c (+16)",
+    "src/main/optperf.c": "inconsistent link order or fill src/main/optmouse.c -> src/main/optsave.c (+80)"
+  }
+}
