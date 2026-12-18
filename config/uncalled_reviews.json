@@ -38,5 +38,25 @@
    "unit": "CD_NONE and MDK strings, globals 00599950/00599970, calls find_cd_drive and cd_dialog",
    "siblings": "Mac verify_cd__Fv 78ab8 before cd_dialog. WinMain's patched site 00402945 would call it (D14); no live call is claimed"
   }
+ },
+ "D54": {
+  "00415540": {
+   "previous_end": "00415536",
+   "end": "00415614",
+   "successor": "00415620",
+   "tu": "src/share/float_raster_wrap.c",
+   "public": "raster_triangle_clipped_",
+   "unit": "FLIC ends before the wrapper. Separate alignment before gf_text. See research/units2/REPORT.md.",
+   "siblings": "MDK95 4147b0, MDK3DFX 414ae0, DOS demo 1e4b0 called at 44c76 and 44cea"
+  },
+  "00416d00": {
+   "previous_end": "00416cf5",
+   "end": "00416f77",
+   "successor": "00416f80",
+   "tu": "src/main/gfx_span.c",
+   "public": "gfx_line_fade_",
+   "unit": "Separate alignment between RLE and gfx_fade. See research/units2/REPORT.md.",
+   "siblings": "MDK95 416190 and MDK3DFX 416580 after intervening clip600. Mac gfx_line_fade__Fiiiiii at 65e5c"
+  }
  }
 }

@@ -1,5 +1,5 @@
 {
- "inputs": "3a51cc3efb1452de7807fed12683b96830d8611663efc224144ffbf569746280",
+ "inputs": "33229e7d24667396eaa072e7347ba7965789988ac664e71de7d30424af069632",
  "default_libraries": {
   "src/main/main.c": [
    "clib3r",
@@ -59,7 +59,7 @@
    "member_offset": 10310,
    "first": {
     "module": "src/main/optperf.c",
-    "module_rank": 58,
+    "module_rank": 60,
     "external": "_DirectDrawEnumerateA@8",
     "index": 56,
     "sites": [
@@ -85,7 +85,7 @@
    "member_offset": 1290,
    "first": {
     "module": "src/share/wininput.c",
-    "module_rank": 89,
+    "module_rank": 91,
     "external": "_DirectInputCreateA@16",
     "index": 22,
     "sites": [
@@ -109,7 +109,7 @@
    "member_offset": 2052,
    "first": {
     "module": "src/share/winsound.c",
-    "module_rank": 90,
+    "module_rank": 92,
     "external": "_DirectSoundCreate@12",
     "index": 10,
     "sites": [
@@ -133,7 +133,7 @@
    "member_offset": 8650,
    "first": {
     "module": "src/main/ddraw.c",
-    "module_rank": 100,
+    "module_rank": 102,
     "external": "_DirectDrawCreate@12",
     "index": 4,
     "sites": [
@@ -161,7 +161,7 @@
    "member_offset": 466186,
    "first": {
     "module": "clib3r.lib(qread)",
-    "module_rank": 191,
+    "module_rank": 193,
     "external": "__imp__ReadFile@20",
     "index": 8,
     "sites": [
@@ -185,7 +185,7 @@
    "member_offset": 603062,
    "first": {
     "module": "clib3r.lib(qwrit)",
-    "module_rank": 192,
+    "module_rank": 194,
     "external": "__imp__WriteFile@20",
     "index": 11,
     "sites": [
@@ -212,7 +212,7 @@
    "member_offset": 175448,
    "first": {
     "module": "clib3r.lib(ntdirinf)",
-    "module_rank": 195,
+    "module_rank": 197,
     "external": "__imp__FileTimeToLocalFileTime@8",
     "index": 1,
     "sites": [
@@ -236,7 +236,7 @@
    "member_offset": 174606,
    "first": {
     "module": "clib3r.lib(ntdirinf)",
-    "module_rank": 195,
+    "module_rank": 197,
     "external": "__imp__FileTimeToDosDateTime@12",
     "index": 2,
     "sites": [
@@ -260,7 +260,7 @@
    "member_offset": 145514,
    "first": {
     "module": "clib3r.lib(ntdirinf)",
-    "module_rank": 195,
+    "module_rank": 197,
     "external": "__imp__DosDateTimeToFileTime@12",
     "index": 3,
     "sites": [
@@ -284,7 +284,7 @@
    "member_offset": 250406,
    "first": {
     "module": "clib3r.lib(gtcwdwnt)",
-    "module_rank": 198,
+    "module_rank": 200,
     "external": "__imp__GetCurrentDirectoryA@8",
     "index": 1,
     "sites": [
@@ -308,7 +308,7 @@
    "member_offset": 276202,
    "first": {
     "module": "clib3r.lib(fullpath)",
-    "module_rank": 199,
+    "module_rank": 201,
     "external": "__imp__GetFullPathNameA@16",
     "index": 6,
     "sites": [
@@ -332,7 +332,7 @@
    "member_offset": 511054,
    "first": {
     "module": "clib3r.lib(chdirwnt)",
-    "module_rank": 201,
+    "module_rank": 203,
     "external": "__imp__SetCurrentDirectoryA@4",
     "index": 1,
     "sites": [
@@ -356,7 +356,7 @@
    "member_offset": 576496,
    "first": {
     "module": "clib3r.lib(grownear)",
-    "module_rank": 207,
+    "module_rank": 209,
     "external": "__imp__VirtualAlloc@16",
     "index": 5,
     "sites": [
@@ -380,7 +380,7 @@
    "member_offset": 349498,
    "first": {
     "module": "clib3r.lib(tzset)",
-    "module_rank": 226,
+    "module_rank": 228,
     "external": "__imp__GetTimeZoneInformation@4",
     "index": 4,
     "sites": [
@@ -404,7 +404,7 @@
    "member_offset": 535162,
    "first": {
     "module": "clib3r.lib(nthdl)",
-    "module_rank": 227,
+    "module_rank": 229,
     "external": "__imp__SetStdHandle@8",
     "index": 7,
     "sites": [
@@ -428,7 +428,7 @@
    "member_offset": 324690,
    "first": {
     "module": "clib3r.lib(nthdl)",
-    "module_rank": 227,
+    "module_rank": 229,
     "external": "__imp__GetStdHandle@4",
     "index": 8,
     "sites": [
@@ -460,7 +460,7 @@
    "member_offset": 115040,
    "first": {
     "module": "clib3r.lib(nthdl)",
-    "module_rank": 227,
+    "module_rank": 229,
     "external": "__imp__CreateEventA@16",
     "index": 11,
     "sites": [
@@ -486,7 +486,7 @@
    "member_offset": 139734,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__DeleteCriticalSection@4",
     "index": 5,
     "sites": [
@@ -510,7 +510,7 @@
    "member_offset": 254570,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__GetCurrentThreadId@0",
     "index": 17,
     "sites": [
@@ -538,7 +538,7 @@
    "member_offset": 389570,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__InitializeCriticalSection@4",
     "index": 20,
     "sites": [
@@ -566,7 +566,7 @@
    "member_offset": 149688,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__EnterCriticalSection@4",
     "index": 21,
     "sites": [
@@ -590,7 +590,7 @@
    "member_offset": 407812,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__LeaveCriticalSection@4",
     "index": 22,
     "sites": [
@@ -614,7 +614,7 @@
    "member_offset": 562444,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__TlsGetValue@4",
     "index": 25,
     "sites": [
@@ -644,7 +644,7 @@
    "member_offset": 525996,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__SetLastError@4",
     "index": 28,
     "sites": [
@@ -668,7 +668,7 @@
    "member_offset": 560844,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__TlsAlloc@0",
     "index": 31,
     "sites": [
@@ -696,7 +696,7 @@
    "member_offset": 563254,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__TlsSetValue@8",
     "index": 37,
     "sites": [
@@ -730,7 +730,7 @@
    "member_offset": 561646,
    "first": {
     "module": "clib3r.lib(mthread)",
-    "module_rank": 228,
+    "module_rank": 230,
     "external": "__imp__TlsFree@4",
     "index": 41,
     "sites": [
@@ -754,7 +754,7 @@
    "member_offset": 286992,
    "first": {
     "module": "clib3r.lib(getmodfn)",
-    "module_rank": 230,
+    "module_rank": 232,
     "external": "__imp__GetModuleFileNameW@12",
     "index": 2,
     "sites": [
@@ -778,7 +778,7 @@
    "member_offset": 430566,
    "first": {
     "module": "clib3r.lib(getmodfn)",
-    "module_rank": 230,
+    "module_rank": 232,
     "external": "__imp__MultiByteToWideChar@24",
     "index": 6,
     "sites": [
@@ -804,7 +804,7 @@
    "member_offset": 583082,
    "first": {
     "module": "clib3r.lib(stklmwnt)",
-    "module_rank": 232,
+    "module_rank": 234,
     "external": "__imp__VirtualQuery@12",
     "index": 1,
     "sites": [
@@ -828,7 +828,7 @@
    "member_offset": 408650,
    "first": {
     "module": "clib3r.lib(excptwnt)",
-    "module_rank": 233,
+    "module_rank": 235,
     "external": "__imp__LoadLibraryA@4",
     "index": 1,
     "sites": [
@@ -852,7 +852,7 @@
    "member_offset": 308052,
    "first": {
     "module": "clib3r.lib(excptwnt)",
-    "module_rank": 233,
+    "module_rank": 235,
     "external": "__imp__GetProcAddress@8",
     "index": 2,
     "sites": [
@@ -876,7 +876,7 @@
    "member_offset": 567394,
    "first": {
     "module": "clib3r.lib(excptwnt)",
-    "module_rank": 233,
+    "module_rank": 235,
     "external": "__imp__UnhandledExceptionFilter@4",
     "index": 13,
     "sites": [
@@ -900,7 +900,7 @@
    "member_offset": 545976,
    "first": {
     "module": "clib3r.lib(excptwnt)",
-    "module_rank": 233,
+    "module_rank": 235,
     "external": "__imp__SetUnhandledExceptionFilter@4",
     "index": 18,
     "sites": [
@@ -924,7 +924,7 @@
    "member_offset": 426538,
    "first": {
     "module": "clib3r.lib(renamwnt)",
-    "module_rank": 236,
+    "module_rank": 238,
     "external": "__imp__MoveFileA@8",
     "index": 1,
     "sites": [
@@ -948,7 +948,7 @@
    "member_offset": 194612,
    "first": {
     "module": "clib3r.lib(fsync)",
-    "module_rank": 237,
+    "module_rank": 239,
     "external": "__imp__FlushFileBuffers@4",
     "index": 5,
     "sites": [
@@ -972,7 +972,7 @@
    "member_offset": 578996,
    "first": {
     "module": "clib3r.lib(nheapmin)",
-    "module_rank": 259,
+    "module_rank": 261,
     "external": "__imp__VirtualFree@12",
     "index": 3,
     "sites": [
@@ -996,7 +996,7 @@
    "member_offset": 456958,
    "first": {
     "module": "clib3r.lib(getchwnt)",
-    "module_rank": 262,
+    "module_rank": 264,
     "external": "__imp__ReadConsoleInputA@16",
     "index": 1,
     "sites": [
@@ -1020,7 +1020,7 @@
    "member_offset": 243740,
    "first": {
     "module": "clib3r.lib(getchwnt)",
-    "module_rank": 262,
+    "module_rank": 264,
     "external": "__imp__GetConsoleMode@8",
     "index": 8,
     "sites": [
@@ -1044,7 +1044,7 @@
    "member_offset": 502664,
    "first": {
     "module": "clib3r.lib(getchwnt)",
-    "module_rank": 262,
+    "module_rank": 264,
     "external": "__imp__SetConsoleMode@8",
     "index": 9,
     "sites": [
@@ -1072,7 +1072,7 @@
    "member_offset": 593822,
    "first": {
     "module": "clib3r.lib(putchwnt)",
-    "module_rank": 263,
+    "module_rank": 265,
     "external": "__imp__WriteConsoleA@20",
     "index": 5,
     "sites": [
@@ -1096,7 +1096,7 @@
    "member_offset": 491752,
    "first": {
     "module": "clib3r.lib(signlwnt)",
-    "module_rank": 282,
+    "module_rank": 284,
     "external": "__imp__SetConsoleCtrlHandler@8",
     "index": 9,
     "sites": [
@@ -1124,7 +1124,7 @@
    "member_offset": 592188,
    "first": {
     "module": "clib3r.lib(wctomb)",
-    "module_rank": 283,
+    "module_rank": 285,
     "external": "__imp__WideCharToMultiByte@32",
     "index": 2,
     "sites": [
@@ -1148,7 +1148,7 @@
    "member_offset": 207020,
    "first": {
     "module": "clib3r.lib(mbinit)",
-    "module_rank": 287,
+    "module_rank": 289,
     "external": "__imp__GetACP@0",
     "index": 1,
     "sites": [
@@ -1172,7 +1172,7 @@
    "member_offset": 297060,
    "first": {
     "module": "clib3r.lib(mbinit)",
-    "module_rank": 287,
+    "module_rank": 289,
     "external": "__imp__GetOEMCP@0",
     "index": 2,
     "sites": [
@@ -1200,7 +1200,7 @@
    "member_offset": 211900,
    "first": {
     "module": "clib3r.lib(mbinit)",
-    "module_rank": 287,
+    "module_rank": 289,
     "external": "__imp__GetCPInfo@8",
     "index": 7,
     "sites": [
@@ -1224,7 +1224,7 @@
    "member_offset": 515228,
    "first": {
     "module": "clib3r.lib(putenv)",
-    "module_rank": 295,
+    "module_rank": 297,
     "external": "__imp__SetEnvironmentVariableA@8",
     "index": 5,
     "sites": [
@@ -1250,7 +1250,7 @@
    "member_offset": 95940,
    "first": {
     "module": "clib3r.lib(mbcupper)",
-    "module_rank": 296,
+    "module_rank": 298,
     "external": "__imp__CharUpperBuffA@8",
     "index": 7,
     "sites": [
@@ -1274,7 +1274,7 @@
    "member_offset": 517734,
    "first": {
     "module": "clib3r.lib(thredwnt)",
-    "module_rank": 312,
+    "module_rank": 314,
     "external": "__imp__SetEvent@4",
     "index": 7,
     "sites": [
@@ -1298,7 +1298,7 @@
    "member_offset": 253744,
    "first": {
     "module": "clib3r.lib(thredwnt)",
-    "module_rank": 312,
+    "module_rank": 314,
     "external": "__imp__GetCurrentThread@0",
     "index": 14,
     "sites": [
@@ -1322,7 +1322,7 @@
    "member_offset": 132308,
    "first": {
     "module": "clib3r.lib(thredwnt)",
-    "module_rank": 312,
+    "module_rank": 314,
     "external": "__imp__CreateThread@24",
     "index": 19,
     "sites": [
@@ -1346,7 +1346,7 @@
    "member_offset": 588872,
    "first": {
     "module": "clib3r.lib(thredwnt)",
-    "module_rank": 312,
+    "module_rank": 314,
     "external": "__imp__WaitForSingleObject@8",
     "index": 20,
     "sites": [
@@ -1370,7 +1370,7 @@
    "member_offset": 166294,
    "first": {
     "module": "clib3r.lib(thredwnt)",
-    "module_rank": 312,
+    "module_rank": 314,
     "external": "__imp__ExitThread@4",
     "index": 24,
     "sites": [
@@ -1394,7 +1394,7 @@
    "member_offset": 516074,
    "first": {
     "module": "clib3r.lib(setenvar)",
-    "module_rank": 315,
+    "module_rank": 317,
     "external": "__imp__SetEnvironmentVariableW@8",
     "index": 2,
     "sites": [
@@ -1418,7 +1418,7 @@
    "member_offset": 45196,
    "first": {
     "module": "src/share/wininput.c",
-    "module_rank": 89,
+    "module_rank": 91,
     "external": "__imp__joyGetNumDevs@0",
     "index": 2,
     "sites": [
@@ -1442,7 +1442,7 @@
    "member_offset": 43568,
    "first": {
     "module": "src/share/wininput.c",
-    "module_rank": 89,
+    "module_rank": 91,
     "external": "__imp__joyGetDevCapsA@12",
     "index": 4,
     "sites": [
@@ -1466,7 +1466,7 @@
    "member_offset": 46804,
    "first": {
     "module": "src/share/wininput.c",
-    "module_rank": 89,
+    "module_rank": 91,
     "external": "__imp__joyGetPosEx@8",
     "index": 11,
     "sites": [
@@ -1490,7 +1490,7 @@
    "member_offset": 145522,
    "first": {
     "module": "src/share/wintime.c",
-    "module_rank": 91,
+    "module_rank": 93,
     "external": "__imp__timeGetTime@0",
     "index": 1,
     "sites": [
@@ -1517,7 +1517,7 @@
    "member_offset": 473850,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__ShowCursor@4",
     "index": 1,
     "sites": [
@@ -1549,7 +1549,7 @@
    "member_offset": 241652,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__GetCursor@0",
     "index": 2,
     "sites": [
@@ -1573,7 +1573,7 @@
    "member_offset": 430498,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__SetCursor@4",
     "index": 3,
     "sites": [
@@ -1601,7 +1601,7 @@
    "member_offset": 393626,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__PostQuitMessage@4",
     "index": 4,
     "sites": [
@@ -1631,7 +1631,7 @@
    "member_offset": 431298,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__SetCursorPos@8",
     "index": 6,
     "sites": [
@@ -1667,7 +1667,7 @@
    "member_offset": 163346,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__DefWindowProcA@16",
     "index": 14,
     "sites": [
@@ -1691,7 +1691,7 @@
    "member_offset": 67318,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__BeginPaint@8",
     "index": 16,
     "sites": [
@@ -1715,7 +1715,7 @@
    "member_offset": 202472,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__EndPaint@8",
     "index": 17,
     "sites": [
@@ -1739,7 +1739,7 @@
    "member_offset": 390386,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__PeekMessageA@20",
     "index": 19,
     "sites": [
@@ -1765,7 +1765,7 @@
    "member_offset": 494294,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__TranslateMessage@4",
     "index": 21,
     "sites": [
@@ -1791,7 +1791,7 @@
    "member_offset": 174814,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__DispatchMessageA@4",
     "index": 22,
     "sites": [
@@ -1817,7 +1817,7 @@
    "member_offset": 127998,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__CreateWindowExA@48",
     "index": 27,
     "sites": [
@@ -1841,7 +1841,7 @@
    "member_offset": 501692,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__UpdateWindow@4",
     "index": 28,
     "sites": [
@@ -1865,7 +1865,7 @@
    "member_offset": 437040,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__SetFocus@4",
     "index": 29,
     "sites": [
@@ -1889,7 +1889,7 @@
    "member_offset": 350378,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__LoadIconA@8",
     "index": 33,
     "sites": [
@@ -1913,7 +1913,7 @@
    "member_offset": 191506,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__GetStockObject@4",
     "index": 34,
     "sites": [
@@ -1937,7 +1937,7 @@
    "member_offset": 397708,
    "first": {
     "module": "src/share/window.c",
-    "module_rank": 93,
+    "module_rank": 95,
     "external": "__imp__RegisterClassA@4",
     "index": 35,
     "sites": [
@@ -1961,7 +1961,7 @@
    "member_offset": 243262,
    "first": {
     "module": "src/d3d/palette.c",
-    "module_rank": 94,
+    "module_rank": 96,
     "external": "__imp__GetDC@4",
     "index": 1,
     "sites": [
@@ -1985,7 +1985,7 @@
    "member_offset": 151438,
    "first": {
     "module": "src/d3d/palette.c",
-    "module_rank": 94,
+    "module_rank": 96,
     "external": "__imp__GetDeviceCaps@8",
     "index": 2,
     "sites": [
@@ -2009,7 +2009,7 @@
    "member_offset": 405988,
    "first": {
     "module": "src/d3d/palette.c",
-    "module_rank": 94,
+    "module_rank": 96,
     "external": "__imp__ReleaseDC@8",
     "index": 3,
     "sites": [
@@ -2033,7 +2033,7 @@
    "member_offset": 70084,
    "first": {
     "module": "src/main/ddraw.c",
-    "module_rank": 100,
+    "module_rank": 102,
     "external": "__imp__CreateFontA@56",
     "index": 24,
     "sites": [
@@ -2057,7 +2057,7 @@
    "member_offset": 103330,
    "first": {
     "module": "src/main/finish.c",
-    "module_rank": 104,
+    "module_rank": 106,
     "external": "__imp__ClientToScreen@8",
     "index": 3,
     "sites": [
@@ -2081,7 +2081,7 @@
    "member_offset": 382250,
    "first": {
     "module": "src/main/finish.c",
-    "module_rank": 104,
+    "module_rank": 106,
     "external": "__imp__OffsetRect@12",
     "index": 4,
     "sites": [
@@ -2105,7 +2105,7 @@
    "member_offset": 274370,
    "first": {
     "module": "src/main/finish.c",
-    "module_rank": 104,
+    "module_rank": 106,
     "external": "__imp__GetMessageA@16",
     "index": 76,
     "sites": [
@@ -2129,7 +2129,7 @@
    "member_offset": 284510,
    "first": {
     "module": "src/main/cdcheck.c",
-    "module_rank": 106,
+    "module_rank": 108,
     "external": "__imp__GetLogicalDrives@0",
     "index": 10,
     "sites": [
@@ -2153,7 +2153,7 @@
    "member_offset": 262058,
    "first": {
     "module": "src/main/cdcheck.c",
-    "module_rank": 106,
+    "module_rank": 108,
     "external": "__imp__GetDriveTypeA@4",
     "index": 11,
     "sites": [
@@ -2177,7 +2177,7 @@
    "member_offset": 355302,
    "first": {
     "module": "src/main/cdcheck.c",
-    "module_rank": 106,
+    "module_rank": 108,
     "external": "__imp__GetVolumeInformationA@32",
     "index": 12,
     "sites": [
@@ -2201,7 +2201,7 @@
    "member_offset": 184702,
    "first": {
     "module": "clib3r.lib(findwnt)",
-    "module_rank": 139,
+    "module_rank": 141,
     "external": "__imp__FindFirstFileA@8",
     "index": 1,
     "sites": [
@@ -2227,7 +2227,7 @@
    "member_offset": 181316,
    "first": {
     "module": "clib3r.lib(findwnt)",
-    "module_rank": 139,
+    "module_rank": 141,
     "external": "__imp__FindClose@4",
     "index": 4,
     "sites": [
@@ -2257,7 +2257,7 @@
    "member_offset": 188850,
    "first": {
     "module": "clib3r.lib(findwnt)",
-    "module_rank": 139,
+    "module_rank": 141,
     "external": "__imp__FindNextFileA@8",
     "index": 7,
     "sites": [
@@ -2283,7 +2283,7 @@
    "member_offset": 117480,
    "first": {
     "module": "clib3r.lib(statwnt)",
-    "module_rank": 141,
+    "module_rank": 143,
     "external": "__imp__CreateFileA@28",
     "index": 3,
     "sites": [
@@ -2311,7 +2311,7 @@
    "member_offset": 275392,
    "first": {
     "module": "clib3r.lib(statwnt)",
-    "module_rank": 141,
+    "module_rank": 143,
     "external": "__imp__GetFileType@4",
     "index": 4,
     "sites": [
@@ -2337,7 +2337,7 @@
    "member_offset": 96858,
    "first": {
     "module": "clib3r.lib(statwnt)",
-    "module_rank": 141,
+    "module_rank": 143,
     "external": "__imp__CloseHandle@4",
     "index": 5,
     "sites": [
@@ -2367,7 +2367,7 @@
    "member_offset": 279550,
    "first": {
     "module": "clib3r.lib(statwnt)",
-    "module_rank": 141,
+    "module_rank": 143,
     "external": "__imp__GetLastError@0",
     "index": 6,
     "sites": [
@@ -2395,7 +2395,7 @@
    "member_offset": 274580,
    "first": {
     "module": "clib3r.lib(utimewnt)",
-    "module_rank": 142,
+    "module_rank": 144,
     "external": "__imp__GetFileTime@16",
     "index": 2,
     "sites": [
@@ -2419,7 +2419,7 @@
    "member_offset": 557486,
    "first": {
     "module": "clib3r.lib(utimewnt)",
-    "module_rank": 142,
+    "module_rank": 144,
     "external": "__imp__SystemTimeToFileTime@8",
     "index": 7,
     "sites": [
@@ -2447,7 +2447,7 @@
    "member_offset": 415162,
    "first": {
     "module": "clib3r.lib(utimewnt)",
-    "module_rank": 142,
+    "module_rank": 144,
     "external": "__imp__LocalFileTimeToFileTime@8",
     "index": 8,
     "sites": [
@@ -2477,7 +2477,7 @@
    "member_offset": 522674,
    "first": {
     "module": "clib3r.lib(utimewnt)",
-    "module_rank": 142,
+    "module_rank": 144,
     "external": "__imp__SetFileTime@16",
     "index": 9,
     "sites": [
@@ -2501,7 +2501,7 @@
    "member_offset": 269574,
    "first": {
     "module": "clib3r.lib(accsswnt)",
-    "module_rank": 143,
+    "module_rank": 145,
     "external": "__imp__GetFileAttributesA@4",
     "index": 1,
     "sites": [
@@ -2525,7 +2525,7 @@
    "member_offset": 581436,
    "first": {
     "module": "src/movie/mve_player.c",
-    "module_rank": 159,
+    "module_rank": 161,
     "external": "__imp__VirtualProtect@16",
     "index": 25,
     "sites": [
@@ -2549,7 +2549,7 @@
    "member_offset": 141384,
    "first": {
     "module": "clib3r.lib(unlnkwnt)",
-    "module_rank": 163,
+    "module_rank": 165,
     "external": "__imp__DeleteFileA@4",
     "index": 1,
     "sites": [
@@ -2573,7 +2573,7 @@
    "member_offset": 280364,
    "first": {
     "module": "clib3r.lib(gtctmwnt)",
-    "module_rank": 166,
+    "module_rank": 168,
     "external": "__imp__GetLocalTime@4",
     "index": 1,
     "sites": [
@@ -2597,7 +2597,7 @@
    "member_offset": 165484,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__ExitProcess@4",
     "index": 16,
     "sites": [
@@ -2627,7 +2627,7 @@
    "member_offset": 263690,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__GetEnvironmentStrings@0",
     "index": 18,
     "sites": [
@@ -2651,7 +2651,7 @@
    "member_offset": 352862,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__GetVersion@0",
     "index": 21,
     "sites": [
@@ -2677,7 +2677,7 @@
    "member_offset": 286160,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__GetModuleFileNameA@12",
     "index": 29,
     "sites": [
@@ -2707,7 +2707,7 @@
    "member_offset": 217628,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__GetCommandLineA@0",
     "index": 35,
     "sites": [
@@ -2731,7 +2731,7 @@
    "member_offset": 218450,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__GetCommandLineW@0",
     "index": 38,
     "sites": [
@@ -2755,7 +2755,7 @@
    "member_offset": 287824,
    "first": {
     "module": "clib3r.lib(mainwnt)",
-    "module_rank": 168,
+    "module_rank": 170,
     "external": "__imp__GetModuleHandleA@4",
     "index": 42,
     "sites": [
@@ -2781,7 +2781,7 @@
    "member_offset": 252910,
    "first": {
     "module": "clib3r.lib(gtpidwnt)",
-    "module_rank": 171,
+    "module_rank": 173,
     "external": "__imp__GetCurrentProcessId@0",
     "index": 1,
     "sites": [
@@ -2805,7 +2805,7 @@
    "member_offset": 521854,
    "first": {
     "module": "clib3r.lib(lseekwnt)",
-    "module_rank": 174,
+    "module_rank": 176,
     "external": "__imp__SetFilePointer@16",
     "index": 7,
     "sites": [

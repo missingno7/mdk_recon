@@ -163,6 +163,9 @@ def membership(funcs, strict):
         groups["mve_context"].remove(v)
     for name, additions in (("mve_setup", [0x485ba0]), ("mve_player", [0x485ed0, 0x485ef0])):
         groups[name] = sorted(groups[name] + additions)
+    # D55: the frozen singleton was a runtime callback, never a game TU.
+    require(groups.pop("matherr_bridge", None)==[0x48420e]
+            and funcs[0x48420e]["kind"]=="runtime-library", "changed D55 partition")
     starts = [v for vs in groups.values() for v in vs]
     require(starts==sorted(v for v,f in funcs.items() if f["kind"] in ("function","asm")),
             "TU partition disagrees with inventory")

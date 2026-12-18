@@ -39153,8 +39153,9 @@
    "end": "00484213",
    "code_end": "00484213",
    "size": 5,
-   "kind": "function",
+   "kind": "runtime-library",
    "evidence": [
+    "D55 reviewed PUBLIC",
     "ghidra",
     "reloc-target"
    ],
@@ -39162,6 +39163,12 @@
    "callers": [],
    "ptr_refs": [
     "00492e00"
+   ],
+   "names": [
+    "__matherr"
+   ],
+   "members": [
+    "math387r/__mtherr"
    ]
   },
   {
@@ -70851,8 +70858,9 @@
   {
    "va": "0048420e",
    "end": "00484213",
-   "kind": "function",
+   "kind": "runtime-library",
    "evidence": [
+    "D55 reviewed PUBLIC",
     "ghidra",
     "reloc-target"
    ],

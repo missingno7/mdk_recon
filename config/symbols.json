@@ -28753,6 +28753,15 @@
     }
    }
   },
+  "gfx_line_fade": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00416d00",
+   "status": "matched",
+   "tu": "src/main/gfx_span.c",
+   "provenance": "promote / src/main/gfx_span.c",
+   "evidence": "src/main/gfx_span.c gfx_line_fade_ full extent 631"
+  },
   "gfx_makecrossfade": {
    "aliases": [],
    "kind": "func",
@@ -44025,6 +44034,15 @@
    "tu": "src/asm/raster_line.asm",
    "provenance": "promote / src/asm/raster_line.asm",
    "evidence": "src/asm/raster_line.asm raster_line_lut_ full extent 197"
+  },
+  "raster_triangle_clipped": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00415540",
+   "status": "matched",
+   "tu": "src/share/float_raster_wrap.c",
+   "provenance": "promote / src/share/float_raster_wrap.c",
+   "evidence": "src/share/float_raster_wrap.c raster_triangle_clipped_ full extent 212"
   },
   "reacquire_texture_handles": {
    "aliases": [],

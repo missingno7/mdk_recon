@@ -1,11 +1,10 @@
 /* Inferred path share/float_raster_wrap.c from the PC function group. */
 #include "xform3d.h"
 
-struct RasterContext;
-extern void raster_triangle_sorted(struct RasterContext *, const Point3D2D *,
-                                   const Point3D2D *, const Point3D2D *);
-/* UNRESOLVED: held */
-void raster_triangle_clipped(struct RasterContext *raster, const Point3D2D *a,
+extern void raster_float(int, const Point3D2D *,
+                         const Point3D2D *, const Point3D2D *);
+/* Reconstructed label, held entry 00415540. */
+void raster_triangle_clipped(int colour, const Point3D2D *a,
                              const Point3D2D *b, const Point3D2D *c)
 {
     const Point3D2D *swap;
@@ -33,5 +32,5 @@ void raster_triangle_clipped(struct RasterContext *raster, const Point3D2D *a,
         a = b;
         b = swap;
     }
-    raster_triangle_sorted(raster, a, b, c);
+    raster_float(colour, a, b, c);
 }

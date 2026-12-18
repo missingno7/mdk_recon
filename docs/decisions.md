@@ -1095,3 +1095,33 @@ interval with storage that our source does not yet define, and D39 refuses to dr
 - parse_ctl_init_ completes control.c: 28 unreferenced bytes 004d4e14..004d4e30 between col_lut.c and cyl_coll.c.
 - dsb_volume_ completes winsound.c and loses its own consumer 0046ec98.
 Their entries and source comments are kept in build/p4/d51/ until the data is found; they need no further approval.
+
+## D54 (owner approved 2026-12-18) Two uncalled graphics units
+
+The [approved review](../research/units2/PROPOSAL.md) retains the D7 extents. Both Windows siblings preserve
+the cuts. Each of the four adjacent-unit merges changes an extent or a relative position. See the
+[controls](../research/units2/REPORT.md) and [source evidence](../research/dead/REPORT.md).
+The DOS demo calls the wrapper and the Mac traceback names the six-int line. Both paths and the wrapper
+name are inferred. Callers pass an int colour to screen_plot, which stores BL. Default argument promotion
+could also explain the calls. Ownership of null_uv remains open.
+
+Only the named TU and public can use each review. Require held frames without callers, pointers or conflicts.
+Between 00415536 and 00415620 the wrapper occupies [00415540,00415614) with RET at 00415613.
+Between 00416cf5 and 00416f80 the line occupies [00416d00,00416f77). Both axes exit via 00416de3 to
+RET 8 at 00416de9. The final jump at 00416f75 returns to 00416ef7. Check all four zero gaps without
+crediting them. D51 remains unchanged. No reachability follows.
+
+D34 inserts the two wcc386 inputs at FILE indices 28 and 33. Preserve the relative order of the other
+112 inputs and raise all 109 first module ranks by two. Swapping either unit with its successor kept import
+bytes equal but broke the MAP offsets. Retain the frozen input digest, D34a-d comparisons and D39 replay.
+
+## D55 (owner approved 2026-12-18) Watcom math error callback
+
+Correct the D7 kind and corresponding span of [0048420e,00484213) and remove only the frozen matherr_bridge
+singleton from D32 game membership. This moves one function and five bytes from game inventory to runtime.
+The [member evidence](../research/units2/PROPOSAL.md) identifies MATH387R __mtherr at offset 11632,
+154 bytes through MODEND. Its only PUBLIC __matherr follows fstatus and one alignment zero and ends at
+iobaddr. D37 reuses that disjoint placement and pins the archive, member, sole incoming HIGHLOW at
+00492e00 (__RWD_matherr in _matherr) and rel32 to closed matherr_ at 00402ab8. Check both contributions
+on every replay. The one fixed opcode cannot establish identity by scanning. Scan thresholds stay fixed.
+Credit only the five-byte PUBLIC in the runtime ledger. The alignment byte remains outside the claim.

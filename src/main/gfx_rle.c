@@ -8,7 +8,9 @@ byte *memblock_game(int size);
 void start_screen_display(void);
 void stop_screen_display(void);
 
-void screen_plot(int x, int y, byte colour)
+/* Callers pass an int colour in EBX. Default argument promotion could
+   also explain that calling sequence. Only BL reaches the screen. */
+void screen_plot(int x, int y, int colour)
 {
     *(screen + y * SCREEN_WIDTH + x) = colour;
 }

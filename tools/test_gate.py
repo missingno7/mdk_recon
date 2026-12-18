@@ -932,7 +932,7 @@ class Proof(unittest.TestCase):
             ("004232b4",dict(good,end="004232bc")),          # inside a function: not an inventory start
             ("00424550",dict(good,end="00424558")),          # an ordinary called function
             ("00485e80",dict(good,end="00485e95")),          # a D46 third-party entry
-            ("00415540",dict(good,end="00415614")),          # an uncalled function nobody reviewed with this TU
+            ("00415540",dict(good,end="00415614")),          # D54 is not a D51 boundary
             ("004232b0",dict(good,tu="")),                   # no unit
             ("004232b0",dict(good,siblings="")),             # no independent evidence
         ]
@@ -951,6 +951,50 @@ class Proof(unittest.TestCase):
             funcs = dict(self.funcs)
             funcs[0x4232b0] = dict(self.funcs[0x4232b0],**{key:value})
             self.assertNotIn("held-boundary",row(funcs))
+
+    def test_d54_uncalled_units(self):
+        entries = load_json(funcmap.UNCALLED_REVIEWS)["D54"]
+        edges = {"00415540": (0x415609,0x415613),
+                 "00416d00": (0x416dac,0x416ede,0x416de3,0x416de9,0x416f76)}
+        self.assertEqual(entries.keys(),edges.keys())
+        clean = dict(self.funcs)
+        for key in entries:
+            a = int(key,16)
+            clean[a] = {k:v for k,v in clean[a].items() if k not in ("held_evidence","review_tu","review_public")}
+        def trial(img, records, changes):
+            funcs = {k:dict(v) for k,v in clean.items()}
+            funcs[a].update(changes)
+            with self.assertRaisesRegex(ValueError,"stale D54"):
+                funcmap.review_d54(img,funcs,records)
+        for key,row in entries.items():
+            a = int(key,16)
+            for field,value in (("end","00415615"),("previous_end","00415535"),("successor","00415621"),
+                                ("tu","src/main/gfx_rle.c"),("public","other_")):
+                trial(self.img,{**entries,key:dict(row,**{field:value})},{})
+            for change in (dict(end=row["successor"]),dict(code_end=row["successor"]),
+                           dict(callers=["00401010"]),dict(ptr_refs=["00492e00"]),dict(range_conflicts=[key])):
+                trial(self.img,entries,change)
+            for site in (a-1,int(row["end"],16),*edges[key]):
+                data = bytearray(self.img.data)
+                data[self.img.rva_to_off(site-self.img.image_base)] ^= 1
+                trial(pe.PE(bytes(data)),entries,{})
+            mod,at = self.vector(row["tu"],a,a)
+            def result(tu,funcs):
+                return next(r for r in compare.Comparison(mod,self.img,funcs,{},at,tu=tu).reports()
+                            if r["va"]==a)
+            self.assertTrue(result(row["tu"],self.funcs)["held-boundary"].startswith("D54"))
+            self.assertNotIn("held-boundary",result("src/main/gfx_rle.c",self.funcs))
+            wrong = dict(self.funcs)
+            wrong[a] = dict(wrong[a],review_public="other_")
+            self.assertNotIn("held-boundary",result(row["tu"],wrong))
+
+    def test_d54_order(self):
+        sources = load_json(idata.RESEARCH/"inputs.json")["sources"]
+        ordered = sorted(sources,key=lambda t:sources[t]["first"])
+        for rank,tu,va in ((28,"src/share/float_raster_wrap.c","00415540"),
+                           (33,"src/main/gfx_span.c","00416d00")):
+            self.assertEqual(ordered[rank],tu)
+            self.assertEqual((sources[tu]["first"],sources[tu]["profile"]),(va,"wcc386"))
 
     def test_inventory_replacement(self):
         base = promote.baseline()

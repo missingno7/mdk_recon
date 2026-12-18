@@ -162,6 +162,46 @@ def apply_held_reviews(funcs, review):
 FILL = ("", "90", "8bc0", "8d4000")
 
 
+def review_d54(img, funcs, entries):
+    """Two standalone units with unowned zero fill on both sides."""
+    pins = {
+        "00415540": ("00415536", "00415614", "00415620", "src/share/float_raster_wrap.c",
+                     "raster_triangle_clipped_", "ret"),
+        "00416d00": ("00416cf5", "00416f77", "00416f80", "src/main/gfx_span.c",
+                     "gfx_line_fade_", "jmp"),
+    }
+    if entries.keys() != pins.keys():
+        raise ValueError("incomplete D54 review")
+    order = sorted(funcs)
+    for va, row in entries.items():
+        prior, end, successor, tu, public, terminal = pins[va]
+        a, b, lo, hi = (int(s, 16) for s in (va, end, prior, successor))
+        f = funcs.get(a)
+        i = order.index(a) if f else 0
+        if (not i or i+1 >= len(order) or order[i+1] != hi or funcs[order[i-1]]["end"] != prior
+                or (row.get("previous_end"), row.get("end"), row.get("successor"),
+                    row.get("tu"), row.get("public")) != (prior, end, successor, tu, public)
+                or not row.get("unit") or not row.get("siblings")
+                or f["va"] != va or f["end"] != end or f["code_end"] != end or f["size"] != b-a
+                or f["kind"] != "function" or f["eligible"] or f["end_evidence"] != terminal
+                or f.get("provenance") or f.get("range_conflicts") or f.get("held_evidence")
+                or f["callers"] or f["ptr_refs"] or img.read_va(a, 3).hex() != "5589e5"
+                or img.read_va(lo, a-lo) != bytes(a-lo) or img.read_va(b, hi-b) != bytes(hi-b)):
+            raise ValueError(f"stale D54 review at {va}")
+        if a == 0x415540:
+            # Call raster_float, then restore and RET at 415613.
+            edges = ((0x415609, "e8b2a3ffff8d65fc5e5dc3"),)
+        else:
+            # Both axes exit via 416de3 to RET 8. The last jump returns to 416ef7.
+            edges = ((0x416dac, "7d35"), (0x416ede, "0f8dfffeffff"),
+                     (0x416de3, "8d65f85f5e5dc20800"), (0x416f75, "eb80"))
+        for site, encoding in edges:
+            if img.read_va(site, len(encoding)//2).hex() != encoding:
+                raise ValueError(f"stale D54 edge at {site:x}")
+        f.update(held_evidence=f"D54 reviewed uncalled function {public}",
+                 review_tu=tu, review_public=public)
+
+
 def apply_uncalled_reviews(img, funcs, review):
     """D51: a named review admits the boundary of an uncalled game function; it says nothing about reachability.
 
@@ -194,6 +234,7 @@ def apply_uncalled_reviews(img, funcs, review):
         f["held_evidence"] = f"D51 reviewed uncalled function {row['public']}"
         f["review_tu"] = row["tu"]
         f["review_public"] = row["public"]
+    review_d54(img, funcs, review["D54"])
 
 
 def apply_asm_reviews(funcs, spans, reviews):
@@ -506,6 +547,19 @@ def analyse(img):
                           callers=sorted(calls[a]), ptr_refs=refs[a],
                           **({"names":sorted(names[a])} if a in names else {}),
                           **({"members":sorted(lib[a])} if a in lib else {})))
+    # D55 corrects only the kind of this D7 interval. Its single fixed opcode
+    # is below libscan's threshold. D37 re-proves the archive identity and fields.
+    bridge, = (f for f in funcs if f["va"] == "0048420e")
+    part, = (s for s in spans if s.get("owner") == bridge["va"])
+    if (bridge["kind"] != "function" or not bridge["eligible"] or bridge["size"] != 5
+            or bridge["end"] != "00484213" or bridge["code_end"] != bridge["end"]
+            or bridge["callers"] or bridge["ptr_refs"] != ["00492e00"]
+            or img.read_va(0x48420e, 5).hex() != "e9a5e8f7ff"):
+        raise ValueError("stale D55 interval")
+    bridge["kind"] = part["kind"] = "runtime-library"
+    bridge["names"] = ["__matherr"]
+    bridge["members"] = ["math387r/__mtherr"]
+    bridge["evidence"] = part["evidence"] = ["D55 reviewed PUBLIC", *bridge["evidence"]]
     apply_asm_reviews(funcs, spans, load_json(CONFIG / "asm_reviewed.json"))
     # D31 counts the C library within game code, excluding the intervening D28 assembly.
     for f in funcs:

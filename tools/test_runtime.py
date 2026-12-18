@@ -21,9 +21,48 @@ class Runtime(unittest.TestCase):
         cls.layout = runtime.Layout(img,mods,bases,db["matherr_"])
 
     def test_scope(self):
-        self.assertEqual(runtime.subtotal(self.proof),dict(members=153,
-            STRICT=dict(entries=306,bytes=37983),RELOC_NORMALIZED=dict(entries=3,bytes=262)))
+        self.assertEqual(runtime.subtotal(self.proof),dict(members=154,
+            STRICT=dict(entries=307,bytes=37988),RELOC_NORMALIZED=dict(entries=3,bytes=262)))
+        self.assertEqual(sum(len(r["fixups"]) for r in self.proof["STRICT"].values()),1542)
         self.assertEqual(set(self.proof["RELOC_NORMALIZED"]),{"004793e0","004793f3","0047c2e6"})
+
+    def test_d55_identity(self):
+        state = symbols.ledger()
+        img,funcs,db = gate.context(state)
+        entry = funcs[0x48420e]
+        pins = self.proof["pins"]
+        row = self.proof["STRICT"]["0048420e"]
+        self.assertEqual((row["member"],row["publics"],row["end"]),
+                         ("math387r/__mtherr",["__matherr"],0x484213))
+        ptr = self.proof["identities"]["00492e00"]
+        fields = {0x492e00:ptr,0x48420f:row["fixups"][0]}
+        self.assertEqual(runtime.review_matherr(self.layout,pins,entry,fields),ptr)
+        for change in (dict(offset=11633),dict(sha256="0"*64),dict(archive="0"*64)):
+            bad = dict(pins)
+            bad[row["member"]] = dict(bad[row["member"]],**change)
+            with self.assertRaisesRegex(ValueError,"wrong D55 member"):
+                runtime.review_matherr(self.layout,bad,entry,fields)
+        with self.assertRaisesRegex(ValueError,"wrong D55 PUBLIC"):
+            runtime.review_matherr(self.layout,pins,dict(entry,members=["math387r/_matherr"]),fields)
+        with self.assertRaisesRegex(ValueError,"wrong D55 pointer"):
+            runtime.review_matherr(self.layout,pins,entry,{0x48420f:fields[0x48420f]})
+        with self.assertRaisesRegex(ValueError,"wrong D55 rel32"):
+            runtime.review_matherr(self.layout,pins,entry,
+                                   {**fields,0x48420f:dict(fields[0x48420f],target=0x402ab9)})
+        # A claiming game contribution cannot share even one byte with the callback.
+        state["tus"]["competitor"] = dict(data={"x":dict(va="00484212",size=1)})
+        with self.assertRaisesRegex(ValueError,"runtime collision math387r/__mtherr"):
+            runtime.derive(state,img,funcs,db,{db["matherr_"]})
+
+    def test_d55_linked_fields(self):
+        layout = copy.copy(self.layout)
+        layout.matherr += 1
+        with self.assertRaisesRegex(ValueError,"byte mismatch"):
+            layout.check("math387r/__mtherr",1,0x48420e)
+        layout.img = copy.copy(self.img)
+        layout.img.relocs = lambda: ((v,t) for v,t in self.img.relocs() if v!=0x492e00)
+        with self.assertRaisesRegex(ValueError,"relocation sites differ"):
+            layout.check("math387r/_matherr",4,0x492de4)
 
     def test_loss(self):
         state = symbols.ledger()

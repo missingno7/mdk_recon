@@ -1,6 +1,6 @@
 """D37. Reconstruct the reviewed wc110 runtime placements from fresh OMF.
 
-Only D7 normalized PUBLIC intervals can earn credit here. Other contributions
+Only D7 normalized PUBLIC intervals and D55's __matherr earn credit here. Other contributions
 supply placement evidence but never enter the game claims or D32 counts.
 """
 from collections import defaultdict
@@ -22,6 +22,8 @@ TIES = {0x48007e:"strdup", 0x47974c:"cstrtwwt", 0x4820f1:"mbsupr",
         0x4815da:"mbislead", 0x4815c8:"noefgfmt"}
 AMBIGUOUS = {0x4793e0:{"_istrico","_istricm","_istrcmp"}, 0x4793f3:{"atoi","atol"}}
 OPEN = set(AMBIGUOUS) | {0x47c2e6}
+MTHERR = "math387r/__mtherr"
+BRIDGE = 0x48420e
 
 
 def extract():
@@ -123,7 +125,7 @@ class Layout:
         self.place(("clib3r/segdefns",4),img.image_base+img.section("DGROUP").rva)
         self.place(("clib3r/fltused",4),0x4924fc)
         self.place(("math387r/math2err",2),0x4999ec)
-        self.place(("math387r/__mtherr",1),0x48420e)
+        self.place((MTHERR,1),BRIDGE)
         # XI/YI slots cross-check callbacks only. Never infer CODE from a slot.
         for k,i,s in self.data():
             if s.name in ("XI","YI"):
@@ -233,7 +235,7 @@ class Layout:
     def validate_runs(self,const2_end,candidates):
         # Include the unresolved aliases only to bound neighboring CODE.
         chain = [(a,k) for k,a in self.bases.items()]
-        chain += [(a,candidates[a][0]) for a in AMBIGUOUS] + [(0x48420e,"math387r/__mtherr")]
+        chain += [(a,candidates[a][0]) for a in AMBIGUOUS] + [(self.positions[MTHERR,1],MTHERR)]
         chain.sort()
         for (v,k),(a,q) in zip(chain,chain[1:]):
             end = v+self.mods[k].segments[code(self.mods[k])].size
@@ -293,8 +295,38 @@ class Layout:
         return evidence
 
 
+def review_matherr(layout, pins, entry, fields):
+    """D55: reuse the checked dependency, including the incoming _DATA field."""
+    require(pins[MTHERR]==dict(lib="lib386/math387r.lib",offset=11632,length=154,
+            archive="46e8de11ed4b5deed7fec50b2a983f3ea8761dfcea11ddbbf7f2d06895a4cd1e",
+            sha256="34e0f905daa565312abd76f7bb6f56963391d2f121eb4f6ead98a4f11820e203"),
+            "wrong D55 member")
+    m = layout.mods[MTHERR]
+    require(entry["members"]==[MTHERR] and entry["names"]==["__matherr"]
+            and entry["end"]==entry["code_end"]=="00484213" and entry["size"]==5
+            and not entry["callers"] and entry["ptr_refs"]==["00492e00"]
+            and m.publics==[("__matherr",1,0,False)] and code(m)==1
+            and m.segments[1].size==5 and layout.positions[MTHERR,1]==BRIDGE,
+            "wrong D55 PUBLIC")
+    before = "clib3r/fstatus"
+    require(layout.bases[before]+layout.mods[before].segments[code(layout.mods[before])].size==BRIDGE-1
+            and layout.bases["clib3r/iobaddr"]==BRIDGE+5 and alignment(m.segments[1])==2,
+            "wrong D55 neighbors")
+    site = 0x492e00
+    require(layout.public[None,"__RWD_matherr"]==("math387r/_matherr",4,28)
+            and layout.positions["math387r/_matherr",4]==site-28
+            and layout.mods["math387r/_matherr"].segments[4].name=="_DATA"
+            and [v for v,t in layout.img.relocs() if t==3 and layout.img.u32_va(v)==BRIDGE]==[site]
+            and fields.get(site)==dict(site=site,name="__matherr",frame=[5,None],method=6,
+                relative=False,add=0,target=BRIDGE,evidence=[MTHERR,1,0]), "wrong D55 pointer")
+    require(fields.get(BRIDGE+1)==dict(site=BRIDGE+1,name="matherr_",frame=[5,None],method=6,
+            relative=True,add=0,target=0x402ab8,evidence=["closed","matherr_"]), "wrong D55 rel32")
+    return fields[site]
+
+
 def derive(state,img,funcs,db,closed):
-    require(db.status.get("matherr_")=="matched" and db["matherr_"] in closed, "unproved matherr")
+    require(db.status.get("matherr_")=="matched" and db["matherr_"]==0x402ab8
+            and db["matherr_"] in closed, "unproved matherr")
     paths,mods,pins = extract()
     bases,candidates,keys = select(img,paths,mods)
     layout = Layout(img,mods,bases,db["matherr_"])
@@ -313,11 +345,15 @@ def derive(state,img,funcs,db,closed):
         parts.append(dict(member=k,index=i,segment=s.name,va=a,size=s.size,
                           witnesses=layout.witnesses[k,i]))
     ties = layout.disambiguate(fields)
+    ties["00492e00"] = review_matherr(layout,pins,funcs[BRIDGE],fields)
     for a in AMBIGUOUS:
         for k in candidates[a]:
             layout.check(k,code(mods[k]),a)
     entries,remaining = {},{}
-    for a in sorted(libscan.normalized_functions(img,funcs)):
+    scanned = libscan.normalized_functions(img,funcs)
+    require(BRIDGE not in scanned and MTHERR not in bases, "competing D55 owner")
+    owners_by_member = {**bases,MTHERR:layout.positions[MTHERR,1]}
+    for a in sorted(scanned | {BRIDGE}):
         f = funcs[a]
         b = a+f["size"]
         va = f"{a:08x}"
@@ -325,10 +361,10 @@ def derive(state,img,funcs,db,closed):
         if a in AMBIGUOUS:
             remaining[va] = dict(size=b-a,alternatives=sorted(candidates[a]))
             continue
-        owners = [k for k,v in bases.items() if v<=a and b<=v+mods[k].segments[code(mods[k])].size]
+        owners = [k for k,v in owners_by_member.items() if v<=a and b<=v+mods[k].segments[code(mods[k])].size]
         require(len(owners)==1 and owners[0] in f["members"], "wrong runtime owner "+va)
         k, = owners
-        m,v = mods[k],bases[k]
+        m,v = mods[k],owners_by_member[k]
         i = code(m)
         starts = sorted({v+o for _,j,o,_ in m.publics if j==i}|{v+m.segments[i].size})
         require((a,b) in zip(starts,starts[1:]), "incomplete PUBLIC "+va)
@@ -340,8 +376,8 @@ def derive(state,img,funcs,db,closed):
         entries[va] = dict(member=k,base=v,end=b,size=b-a,fixups=rows,
                            publics=sorted(n for n,j,o,_ in m.publics if j==i and v+o==a),
                            highlow=sorted(r["site"] for r in rows if not r["relative"]))
-    require(set(remaining)=={f"{v:08x}" for v in OPEN} and len(entries)==306
-            and sum(r["size"] for r in entries.values())==37983, "D37 reviewed scope changed")
+    require(set(remaining)=={f"{v:08x}" for v in OPEN} and len(entries)==307
+            and sum(r["size"] for r in entries.values())==37988, "D37 reviewed scope changed")
     return dict(profile="wc110",oracle=sha256_bytes(img.data),inventory=state["inventory_sha256"],
                 pins={k:pins[k] for k in sorted(keys|DEPENDENCIES)},placements=parts,
                 identities=ties,STRICT=entries,RELOC_NORMALIZED=remaining)

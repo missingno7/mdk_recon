@@ -10754,8 +10754,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "b6f343faa5daef8ef9c0e3378eeba18c0c69bbcfd72d81b1fca11e6cbd468124",
-   "preprocessed_sha256": "c8a282a93b90262e9ab200191aa3808fc9db0a545f0aa44827369dfb7f4974f2",
+   "source_sha256": "9c0730bcc25a130c74a60065bd090037e339831277fd4397ec88b352e1585c03",
+   "preprocessed_sha256": "b387fe5f2a623f7270f41d28c32e130213c4c87236e8a23de726b0dc85bb18e5",
    "functions": {
     "screen_plot_": {
      "va": "004162c0",
@@ -17991,9 +17991,71 @@
     }
    },
    "data_map": {}
+  },
+  "src/share/float_raster_wrap.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "62c134e0cd0e3d08d35df106ebae07b77651787ab8ade4bffdf2e236afe8ac23",
+   "preprocessed_sha256": "db598f955f424856c4b8d6067d042ca4cc80b40610ab3937dee1a45642df851d",
+   "functions": {
+    "raster_triangle_clipped_": {
+     "va": "00415540",
+     "size": 212,
+     "local": false,
+     "held-boundary": "D54 reviewed uncalled function raster_triangle_clipped_"
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
+  },
+  "src/main/gfx_span.c": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "a8b208487be48ba8cb051110d01a13e6a3a033176db4332682751e91af300c05",
+   "preprocessed_sha256": "4bc42c00335f02d623181d4c6db0840bd78e9cdfa444a405b0db888efdffa6e5",
+   "functions": {
+    "gfx_line_fade_": {
+     "va": "00416d00",
+     "size": 631,
+     "local": false,
+     "held-boundary": "D54 reviewed uncalled function gfx_line_fade_"
+    }
+   },
+   "peers": {},
+   "data_version": 1,
+   "data": {},
+   "data_map": {}
   }
  },
- "inventory_sha256": "15108a722585aa2ae9ac7c9cd42bcc74397015f12eddddd54d0aa9a1fe808b1f",
+ "inventory_sha256": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
  "certificates": {
   "OBJECT_STRICT": {
    "src/main/password.c": {
@@ -19213,7 +19275,7 @@
  "runtime-library": {
   "profile": "wc110",
   "oracle": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
-  "inventory": "15108a722585aa2ae9ac7c9cd42bcc74397015f12eddddd54d0aa9a1fe808b1f",
+  "inventory": "ebde221aeeba45215fc7ce467e1eda65766809ffc8220101d982b1cc7d504931",
   "pins": {
    "clib3r/01h": {
     "lib": "lib386/nt/clib3r.lib",
@@ -29545,6 +29607,23 @@
     "evidence": [
      "clib3r/noefgfmt",
      2,
+     0
+    ]
+   },
+   "00492e00": {
+    "site": 4795904,
+    "name": "__matherr",
+    "frame": [
+     5,
+     null
+    ],
+    "method": 6,
+    "relative": false,
+    "add": 0,
+    "target": 4735502,
+    "evidence": [
+     "math387r/__mtherr",
+     1,
      0
     ]
    }
@@ -60400,6 +60479,34 @@
      4737618,
      4737638
     ]
+   },
+   "0048420e": {
+    "member": "math387r/__mtherr",
+    "base": 4735502,
+    "end": 4735507,
+    "size": 5,
+    "fixups": [
+     {
+      "site": 4735503,
+      "name": "matherr_",
+      "frame": [
+       5,
+       null
+      ],
+      "method": 6,
+      "relative": true,
+      "add": 0,
+      "target": 4205240,
+      "evidence": [
+       "closed",
+       "matherr_"
+      ]
+     }
+    ],
+    "publics": [
+     "__matherr"
+    ],
+    "highlow": []
    }
   },
   "RELOC_NORMALIZED": {
