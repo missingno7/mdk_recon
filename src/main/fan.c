@@ -20,13 +20,14 @@ typedef struct {
 #pragma pack()
 
 extern Fan *free_fan;
-extern float g_frame_dt; /* g_frame_dt, labelled separately in the PC map. */
+
 typedef char FanSizeCheck[sizeof(FanState) == sizeof(((Fan *)0)->state) ? 1 : -1];
 #define STATE(f) (*(FanState *)(f)->state)
 extern void DrawAxisBox(Point3D *a, Point3D *b);
 extern chunk *CHUNK_GetNewChunk(chunk *parent, int priority);
 extern void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
 int FAN_CheckFan(Fan *, Point3D *, Point3D *, int);
+extern float g_frame_dt;
 
 enum { CONVEYOR = -1, FAN_HOTSPOT = 7 };
 
@@ -144,9 +145,9 @@ int FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle
         return 0;
     while (me) {
         if (STATE(me).fadetype == CONVEYOR && CONVEYOR_ID(standface) == STATE(me).id) {
-            vel->x += STATE(me).area.min.x * STATE(me).strength * g_frame_dt;
-            vel->y += STATE(me).area.min.y * STATE(me).strength * g_frame_dt;
-            vel->z += STATE(me).area.min.z * STATE(me).strength * g_frame_dt;
+            vel->x += STATE(me).area.min.x * STATE(me).strength * g_timing.g_frame_dt;
+            vel->y += STATE(me).area.min.y * STATE(me).strength * g_timing.g_frame_dt;
+            vel->z += STATE(me).area.min.z * STATE(me).strength * g_timing.g_frame_dt;
         }
         me = me->next;
     }
@@ -334,7 +335,7 @@ void FAN_HandleFans(arena_struct *arena)
     Fan *me;
     for (me = arena->fans; me; me = me->next) {
         if (STATE(me).targetstr != STATE(me).strength) {
-            float newstr = STATE(me).strength + STATE(me).strchangespeed * g_frame_dt;
+            float newstr = STATE(me).strength + STATE(me).strchangespeed * g_timing.g_frame_dt;
             if ((STATE(me).strength - STATE(me).targetstr) * (newstr - STATE(me).targetstr) <= 0.0) {
                 STATE(me).strchangespeed = 0;
                 STATE(me).strength = STATE(me).targetstr;
@@ -360,8 +361,8 @@ void FAN_HandleFans(arena_struct *arena)
         } else {
             int i;
             Triangle *t = arena->tris;
-            float dU = STATE(me).area.max.x * STATE(me).strength * g_frame_dt;
-            float dV = STATE(me).area.max.y * STATE(me).strength * g_frame_dt;
+            float dU = STATE(me).area.max.x * STATE(me).strength * g_timing.g_frame_dt;
+            float dV = STATE(me).area.max.y * STATE(me).strength * g_timing.g_frame_dt;
             STATE(me).totaldU += dU;
             STATE(me).totaldV += dV;
             if (STATE(me).totaldU > 512.0) {

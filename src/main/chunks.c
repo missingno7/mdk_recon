@@ -647,13 +647,13 @@ release:
     }
 }
 
-extern int g_frame_ticks;
+
 extern chunk *CHUNK_CreateSmoke(chunk *parent, Point3D *pos, float scale);
 
 int CHUNK_ProcessSmokeDropper(chunk *me)
 {
     Point3D pos;
-    me->smokefreq -= g_frame_ticks;
+    me->smokefreq -= g_timing.g_frame_ticks;
     if (me->smokefreq <= 0) {
         me->smokefreq = me->defsmokefreq;
         pos.x = me->mat[3];
@@ -711,7 +711,7 @@ chunk *CHUNK_CreateSmoke(chunk *parent, Point3D *pos, float scale)
 #include "bsp.h"
 #include "draw_tri.h"
 #include "camera.h"
-extern float g_frame_dt_ticks, g_frame_dt;
+
 
 extern void CHUNK_DestroyDebris(chunk *me);
 static BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start, Point3D *end, Point3D *inter);
@@ -725,9 +725,9 @@ int CHUNK_Process(chunk *me)
     BspNode *hit;
     matmult(me->mat, me->dmat, tmat);
     memcpy(me->mat, tmat, sizeof(tmat));
-    end.x = (double)(me->spd[0] * g_frame_dt_ticks) + (start.x = me->mat[3]);
-    end.y = me->spd[1] * (double)g_frame_dt_ticks + (start.y = me->mat[7]);
-    end.z = me->spd[2] * (double)g_frame_dt_ticks + (start.z = me->mat[11]);
+    end.x = (double)(me->spd[0] * g_timing.g_frame_dt_ticks) + (start.x = me->mat[3]);
+    end.y = me->spd[1] * (double)g_timing.g_frame_dt_ticks + (start.y = me->mat[7]);
+    end.z = me->spd[2] * (double)g_timing.g_frame_dt_ticks + (start.z = me->mat[11]);
     hit = CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter);
     if (hit) {
         if (me->drawme == CHUNK_DrawDebris && (me->flags & 1))
@@ -745,9 +745,9 @@ int CHUNK_Process(chunk *me)
         me->mat[3] = end.x;
         me->mat[7] = end.y;
         me->mat[11] = end.z;
-        me->spd[2] -= g_frame_dt_ticks * (256.0/900) * 0.25;
+        me->spd[2] -= g_timing.g_frame_dt_ticks * (256.0/900) * 0.25;
     }
-    me->life -= g_frame_ticks;
+    me->life -= g_timing.g_frame_ticks;
     if (me->life <= 0) {
         if (me->flags & 8) {
             pos.x = me->mat[3];
@@ -801,15 +801,15 @@ int CHUNK_ProcessBubble(chunk *me)
 {
     Point3D end, start, inter;
     if (!BLIT(me)->state) {
-        me->spd[2] += g_frame_dt * 0.5;
-        me->spd[0] += (rand()-16384) * 0.0001 * g_frame_dt;
-        me->spd[1] += (rand()-16384) * 0.0001 * g_frame_dt;
-        BLIT(me)->size += g_frame_dt * 4;
+        me->spd[2] += g_timing.g_frame_dt * 0.5;
+        me->spd[0] += (rand()-16384) * 0.0001 * g_timing.g_frame_dt;
+        me->spd[1] += (rand()-16384) * 0.0001 * g_timing.g_frame_dt;
+        BLIT(me)->size += g_timing.g_frame_dt * 4;
     }
     if (me->spd[0] != 0.0 || me->spd[1] != 0.0 || me->spd[2] != 0.0) {
-        end.x = (double)(me->spd[0] * g_frame_dt_ticks) + (start.x = me->mat[3]);
-        end.y = me->spd[1] * (double)g_frame_dt_ticks + (start.y = me->mat[7]);
-        end.z = me->spd[2] * (double)g_frame_dt_ticks + (start.z = me->mat[11]);
+        end.x = (double)(me->spd[0] * g_timing.g_frame_dt_ticks) + (start.x = me->mat[3]);
+        end.y = me->spd[1] * (double)g_timing.g_frame_dt_ticks + (start.y = me->mat[7]);
+        end.z = me->spd[2] * (double)g_timing.g_frame_dt_ticks + (start.z = me->mat[11]);
         if (CHUNK_CheckMoveAndChangeArenas(me, &start, &end, &inter)) {
             me->life = 0;
             me->mat[3] = inter.x;
@@ -822,7 +822,7 @@ int CHUNK_ProcessBubble(chunk *me)
             me->mat[11] = end.z;
         }
     }
-    me->life -= g_frame_ticks;
+    me->life -= g_timing.g_frame_ticks;
     if (me->life <= 0) {
         if (BLIT(me)->state) return 1;
         BLIT(me)->state = 1;
@@ -872,7 +872,7 @@ int CHUNK_ProcessWound(chunk *me)
     alien_data *alien = BLIT(me)->alien;
     Point3D r1, r2;
     float l;
-    me->life -= g_frame_ticks;
+    me->life -= g_timing.g_frame_ticks;
     if (me->life < 0) {
         me->life = 2*BLIT(me)->frames - 1;
         BLIT(me)->state -= (rand() & 127) + 128;
@@ -905,7 +905,7 @@ int CHUNK_ProcessWound(chunk *me)
         r2.y *= 0.5;
         r2.z *= 0.5;
         CHUNK_CreateSlime(me->mat, &r2, me, 4);
-        BLIT(me)->age -= g_frame_ticks;
+        BLIT(me)->age -= g_timing.g_frame_ticks;
         if (BLIT(me)->age < 0) BLIT(me)->age = 0;
     }
     return 0;
@@ -975,7 +975,7 @@ void CHUNK_DestroyDebris(chunk *me)
 }
 
 #include "bsp_object.h"
-extern float viewMatrix[12];
+
 extern int option_b;
 extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 
@@ -998,7 +998,7 @@ void CHUNK_Draw(struct bsp_object *obj)
     tri_is_floor = 0;
     verts = out = DRAW_GetVertexSpace(me->data.chunk.nverts);
     if (!verts) return;
-    matmult(viewMatrix, me->mat, mat);
+    matmult(VIEW.orth_mat[0], me->mat, mat);
     for (i = 0; i < me->data.chunk.nverts; i++, out++)
         project_point(mat, &me->data.chunk.verts[i], out);
     tri = me->data.chunk.tris;
@@ -1039,7 +1039,7 @@ void CHUNK_DrawBlit(struct bsp_object *obj)
     pos.x = me->mat[3];
     pos.y = me->mat[7];
     pos.z = me->mat[11];
-    project_point(viewMatrix, &pos, &center);
+    project_point(VIEW.orth_mat[0], &pos, &center);
     if (center.z < 0.05) return;
     scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);
     w = (BLIT(me)->width * scale) >> 9;
@@ -1098,7 +1098,7 @@ void CHUNK_DrawDebris(struct bsp_object *obj)
     matdef **save;
     float mat[12];
     chunk *me = obj->owner.debris;
-    matmult(viewMatrix, me->mat, mat);
+    matmult(VIEW.orth_mat[0], me->mat, mat);
     if (option_b) {
         DRAW_CreatePolyList(me->data.object.objlist, me->data.object.nobjs, mat,
                             me->data.object.matlkup, 0);
@@ -1220,7 +1220,7 @@ static int CHUNK_RunStreamerStart(chunk *me)
     alien_data *al;
     int pass, ntarg;
     damp_loc.activepowerup = 1;
-    me->dmat[3] += g_frame_dt * 720.0;
+    me->dmat[3] += g_timing.g_frame_dt * 720.0;
     frac = me->dmat[3] * (1.0/1440);
     sincosd(me->dmat[3] + me->dmat[4], &sind, &cosd);
     start.x = me->mat[3];
@@ -1363,7 +1363,7 @@ extern void STREAMER_Draw3(struct streamer *, float *);
 
 void CHUNK_DrawStreamer(struct bsp_object *obj)
 {
-    STREAMER_Draw3(obj->owner.debris->data.streamer.streamer, viewMatrix);
+    STREAMER_Draw3(obj->owner.debris->data.streamer.streamer, VIEW.orth_mat[0]);
 }
 
 extern struct BspNode *intersect_bsp(Point3D *, Point3D *, struct BspNode *,

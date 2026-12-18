@@ -486,12 +486,12 @@ void SAVE_WriteTravData(void)
     STORE_ARENA(copy.song_overlay);
     STORE_ID(copy.platform_object);
     for (i = 0; i < 16; i++)
-        copy.palette[i] = NULL;
+        copy.overlay_sounds[i] = NULL;
     STORE_ID(copy.decoy);
     STORE_ID(copy.interesting_bomb);
     STORE_ID(copy.touched_objects);
     STORE_ID(copy.mount);
-    copy.temporary = NULL;
+    copy.debris = NULL;
     STORE_ID(copy.health_bar_object);
     STORE_ARENA(copy.teleport);
     SAVE_WritePacket(PK_DAMP, &copy);
@@ -711,14 +711,14 @@ int SAVE_ReadTravData(void)
     LOAD_ARENA(damp_loc.song_overlay);
     LOAD_ID(damp_loc.platform_object);
     for (i = 0; i < 16; i++)
-        damp_loc.palette[i] = NULL;
+        damp_loc.overlay_sounds[i] = NULL;
     if (damp_loc.on_floor) damp_loc.on_floor = floorFace;
     if (damp_loc.standplane) damp_loc.standplane = floorPlane;
     LOAD_ID(damp_loc.decoy);
     LOAD_ID(damp_loc.interesting_bomb);
     LOAD_ID(damp_loc.touched_objects);
     LOAD_ID(damp_loc.mount);
-    damp_loc.temporary = NULL;
+    damp_loc.debris = NULL;
     LOAD_ID(damp_loc.health_bar_object);
     LOAD_ARENA(damp_loc.teleport);
 

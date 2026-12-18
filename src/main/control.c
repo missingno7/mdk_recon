@@ -4,6 +4,7 @@
 #include "mdk.h"
 #include "config.h"
 #include "control_types.h"
+#include "world.h"
 
 /* The PC parser reads an unsigned long. The PS1 port retains a static ctl_init. */
 static unsigned long ctl_init = 0;
@@ -64,7 +65,7 @@ void input_read_axes(void)
     char *map;
 
     if (keyinput.sturbo)
-        damp_sturbo = !damp_sturbo;
+        damp_loc.sturbo = !damp_loc.sturbo;
 
     control.jump = keyinput.jump;
     control.sniper = keyinput.sniper;
@@ -104,7 +105,7 @@ void input_read_axes(void)
 
     /* A/B/C map turn, forward and strafe. D/E/F invert those axes. */
     turnctl = 0;
-    turnturbo = keyinput.turbo || damp_sturbo || joyturbo;
+    turnturbo = keyinput.turbo || damp_loc.sturbo || joyturbo;
     if (keyinput.left && !want_side)
         turnctl = -1;
     else if (keyinput.right && !want_side)
@@ -125,7 +126,7 @@ void input_read_axes(void)
 
     /* Keep the directional input separate from the button-adjusted movement. */
     wmmovectl = 0;
-    moveturbo = keyinput.turbo || damp_sturbo || joyturbo;
+    moveturbo = keyinput.turbo || damp_loc.sturbo || joyturbo;
     if (keyinput.up)
         movectl = wmmovectl = -1;
     else if (keyinput.down)
@@ -146,7 +147,7 @@ void input_read_axes(void)
         }
     }
 
-    sideturbo = keyinput.turbo || damp_sturbo || joyturbo;
+    sideturbo = keyinput.turbo || damp_loc.sturbo || joyturbo;
     if ((keyinput.left && want_side) || keyinput.sidestepleft)
         sidectl = -1;
     else if ((keyinput.right && want_side) || keyinput.sidestepright)

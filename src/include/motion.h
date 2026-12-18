@@ -22,5 +22,4 @@ typedef struct {
 #define ANIM_PAUSE(a) (*(short *)(a)->commandState)
 #define HIDE_FLAGS(a) (*(unsigned long *)((a)->lines + 8))
 
-extern arena_struct *damp_arena;
 #endif

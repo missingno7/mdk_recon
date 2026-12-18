@@ -5,6 +5,7 @@
 #include "mdkfile.h"
 #include "mdkmem.h"
 #include "player.h"
+#include "world.h"
 #include "3d_snd2.h"
 #include <stdlib.h>
 #include <string.h>
@@ -71,7 +72,7 @@ extern int cheat_mask, code_pending, ignore_cpu, force_hel;
 #include "keys.h"
 #include "joystick.h"
 #include "inasm_pc.h"
-extern int sniper_mode, damp_snipergo;
+
 extern byte *scope_main;
 
 Thumbnail save_preview;
@@ -172,7 +173,7 @@ void event_loop(void)
                 abortconfirm_init();
             else if (keys.brightness_key) {
                 cycle_brightness();
-                if (state.game_state == ModeTraversal && sniper_mode && damp_snipergo > 1)
+                if (state.game_state == ModeTraversal && damp_loc.sniper_mode && damp_loc.snipergo > 1)
                     present_indexed_frame(scope_main);
             } else if (keys.options_key)
                 optmenu_init();

@@ -10,11 +10,11 @@ static float intro_time;
 #include "mdkfile.h"
 #include "savegame.h"
 #include "player.h"
+#include "world.h"
 extern unsigned char *first_intro, *second_intro, *movie_buffer;
 extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
 #include "flic.h"
 #include "archive.h"
-
 
 
 
@@ -230,8 +230,8 @@ void start_level(int level)
 /* Scalar views of KeyInfo.right1, debug_key1, skey1 and dkey1. */
 extern int check_speed, right_pressed_once;
 extern int debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select;
-extern int fire_ticks, on_target_ticks, rounds_fired, hits, headshots;
-extern int enemies_created, enemies_killed;
+extern int fire_ticks, rounds_fired, headshots;
+
 
 extern float slide_time;
 float measure_speed(void);
@@ -373,12 +373,12 @@ void options_action(void)
             do {
                 fire_ticks = rand();
             } while (fire_ticks < 1000);
-            on_target_ticks = rndint(fire_ticks);
+            damp_loc.on_target_ticks = rndint(fire_ticks);
             rounds_fired = rndint(128);
-            hits = rndint(rounds_fired);
+            damp_loc.hits = rndint(rounds_fired);
             headshots = rndint(32);
-            enemies_created = rndint(256);
-            enemies_killed = rndint(enemies_created);
+            damp_loc.enemies_created = rndint(256);
+            damp_loc.enemies_killed = rndint(damp_loc.enemies_created);
             options_finit();
             stats_init(0);
             return;

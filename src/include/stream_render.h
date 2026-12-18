@@ -130,7 +130,7 @@ int STREAM_DrawTri(Point3D2D *, Point3D2D *, Point3D2D *, Plane3D *, int, int, i
 
 extern tun stream;
 extern matdef stream_light;
-extern float g_frame_dt;
+
 extern int quit_game;
 void HandleMessages(int), draw_hud(void);
 

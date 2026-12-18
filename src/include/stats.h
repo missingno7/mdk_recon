@@ -20,8 +20,7 @@
 
 extern alien_data aliens[400], *free_alien;
 extern badguy enemies[80];
-extern int enemies_created, enemies_killed, headshots, fire_ticks, on_target_ticks;
-extern int rounds_fired, hits;
+
 #include "control_data.h"
 
 void setup_material_textures(int flags);

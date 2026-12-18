@@ -228,7 +228,11 @@ typedef struct {
     arena_struct *player_arena;
     union {                                                         /* 050 */
         byte cursor[20];
-        struct { int cursor_x, cursor_y, collis; float plat_z, foot_offset; };
+        struct {
+            int cursor_x, cursor_y;
+            union { int collis; byte collis_flags; };
+            float plat_z, foot_offset;
+        };
     };
     alien_data *attachment;
     union {                                                         /* 068 */
@@ -236,7 +240,7 @@ typedef struct {
         struct {
             int contact_mask, enemies, enable_motion, enable_control, firing;
             float zvel;
-            int hang, jumping;
+            int hang, jumping; /* +0x84 is DampAir.chute in tr_damp. */
             float falling;
             int unknown_8c[3], newturnhyst, unknown_9c, sniper_mode, snipergo;
         };
@@ -247,7 +251,8 @@ typedef struct {
         struct {
             int arenashowon, anim, animlast, animframe;
             float run_frame;
-            int animpri, animdir, fwdbck, locked_object, unknown_d0[3];
+            int animpri, animdir, fwdbck, locked_object;
+            Point3D lock_offset;
         };
     };
     alien_data *focus;
@@ -262,9 +267,9 @@ typedef struct {
             int idle, tracking, view_active, target_ticks;
         };
     };
-    void *song_a, *song_b;
+    struct ssam *song_a, *song_b;
     int song_volume;
-    void *previous_song_a, *previous_song_b;
+    struct ssam *previous_song_a, *previous_song_b;
     int previous_song_volume, alarm_ticks, exit_alarm_ticks;
     arena_struct *g_current_arena;
     int active, sturbo, mat_loading, corr_loading;
@@ -291,7 +296,7 @@ typedef struct {
         byte palettes[12];
         struct { unsigned platform_mask; int ledge_state, palette_count; };
     };
-    void *palette[16];
+    struct ssam *overlay_sounds[16];
     union {                                                         /* 214 */
         byte collision[0x250 - 0x214];
         struct {
@@ -319,12 +324,14 @@ typedef struct {
             float bomb_delay;
         };
     };
-    void *temporary;
-    int counters[2];
+    badguy *debris;
+    int used_codes;
+    float health_bar_seconds;
     alien_data *health_bar_object;
     int delay;
     arena_struct *teleport;
-    byte extra[16];
+    Point3D teleport_pos;
+    float teleport_angle;
 } Damp;
 #pragma pack()
 

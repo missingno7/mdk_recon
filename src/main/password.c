@@ -12,12 +12,11 @@
 #include "world.h"
 extern int *g_dti;
 extern int ledge_state;
-extern alien_data *platform_object;
-extern int damp_enemies;
+
 extern int level_select, cheat_mode;
 extern int pickup_codes, view_codes, detail_codes, extra_codes;
-extern int cheat_mask, code_pending, used_codes;
-extern int no_die, detail_toggle, eventState, view_active, view_reset;
+extern int cheat_mask, code_pending;
+extern int no_die, detail_toggle, eventState, view_reset;
 extern int option_a, option_b, option_c;
 extern int hole_width, hole_height, hole_pixels;
 extern unsigned char *hole_bitmap;
@@ -51,7 +50,7 @@ static void teleport_to_marker(int marker)
     }
     if (i == count) return;
     ledge_state = 0;
-    platform_object = 0;
+    damp_loc.platform_object = 0;
     force_teleport(&arena_list.g_arenas[arena], x, y, z, angle);
 }
 
@@ -103,59 +102,59 @@ void check_passwords(void)
         cheat_mask ^= 4;
         clear_history();
     } else if (CODE("tjycwh")) {
-        if (!(used_codes & 1)) {
+        if (!(damp_loc.used_codes & 1)) {
             GiveDampPowerup(7);
-            used_codes |= 1;
+            damp_loc.used_codes |= 1;
         }
         clear_history();
     } else if (CODE("kisldtnnexeq")) {
-        if (!(used_codes & 2)) {
+        if (!(damp_loc.used_codes & 2)) {
             GiveDampPickup(6);
-            used_codes |= 2;
+            damp_loc.used_codes |= 2;
         }
         clear_history();
     } else if (CODE("ocyntptynkb")) {
-        if (!(used_codes & 4)) {
+        if (!(damp_loc.used_codes & 4)) {
             GiveDampPickup(3);
-            used_codes |= 4;
+            damp_loc.used_codes |= 4;
         }
         clear_history();
     } else if (CODE("qqgcrukfnqweq")) {
-        if (!(used_codes & 8)) {
+        if (!(damp_loc.used_codes & 8)) {
             GiveDampPickup(1);
-            used_codes |= 8;
+            damp_loc.used_codes |= 8;
         }
         clear_history();
     } else if (CODE("wsidqymcye")) {
-        if (!(used_codes & 16)) {
+        if (!(damp_loc.used_codes & 16)) {
             GiveDampPowerupS("SW_LGREN");
-            used_codes |= 16;
+            damp_loc.used_codes |= 16;
         }
         clear_history();
     } else if (CODE("kqbvtgoomfmyeuv")) {
-        if (!(used_codes & 32)) {
+        if (!(damp_loc.used_codes & 32)) {
             GiveDampPowerupS("SW_SGREN");
             GiveDampPowerupS("SW_HGREN");
-            used_codes |= 32;
+            damp_loc.used_codes |= 32;
         }
         clear_history();
     } else if (CODE("ocomhfmyeuv")) {
-        if (level_index == 2 && damp_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (level_index == 2 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("vgvhpsmatfrbg")) {
-        if (level_index == 3 && damp_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (level_index == 3 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("iucozglemtjzfcv")) {
-        if (level_index == 5 && damp_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (level_index == 5 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("jxqhouymmwevdv")) {
-        if (level_index == 1 && damp_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (level_index == 1 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("pjavrxakrysv")) {
-        if (level_index == 0 && damp_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (level_index == 0 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("bsaooqwelxw")) {
-        if (level_index == 4 && damp_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (level_index == 4 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
         clear_history();
     } else if (CODE("cosw")) {
         quit_game = 1;
@@ -211,7 +210,7 @@ void check_passwords(void)
             for (i = 0; i < 5; i++) GiveDampPickup(8);
             clear_history();
         } else if (CODE("vxg")) {
-            damp_enemies = 0;
+            damp_loc.enemies = 0;
             ENDLEV_Init(&damp_loc.pos);
         } else if (CODE("cqjgjakkkmiwh")) {
             effects_detail = !effects_detail;
@@ -232,11 +231,11 @@ void check_passwords(void)
     if (view_codes && CODE("ddfksxkjtzoz")) {
         eventState = !eventState;
         if (eventState) {
-            view_active = 1;
+            damp_loc.view_active = 1;
             view_reset = 0;
         } else {
             view_reset = 0;
-            view_active = 0;
+            damp_loc.view_active = 0;
         }
     }
     if (cheat_mode) {

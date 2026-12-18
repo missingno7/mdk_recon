@@ -5,7 +5,7 @@
 
 #include "mouse.h"
 #include "joystick.h"
-extern int damp_sturbo, damp_jumping;
+extern int damp_jumping;
 extern int detail_codes, key_tab;
 
 void frame_hook(void);

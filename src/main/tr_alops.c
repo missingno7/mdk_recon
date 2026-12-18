@@ -7,9 +7,6 @@
 #include <stdio.h>
 #include "inasm.h"
 
-
-
-extern float g_frame_dt;
 extern int level_index;
 int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
 
@@ -43,7 +40,6 @@ int opcompare(int type, float a, float b, float c)
 #include <stdlib.h>
 int rndint(int limit);
 float DISTANCE2(Point3D *a, Point3D *b);
-extern Point3D damp_lastloc;
 
 #define DEST(a) (*(Point3D *)((a)->commandState + 8))
 #define MOVE_MODE(a) ((a)->commandState[6])
@@ -63,9 +59,8 @@ BspNode *intersect_floor_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist,
 #define TRACE(fn,room,from,to,hit) \
     fn(from, to, (room)->nodes, (room)->tris, (room)->verts, hit)
 
-extern Point3D damp_loc;
-extern arena_struct *damp_arenashow;
-extern int damp_mat_loading;
+#include "world.h"
+
 float DISTANCE(Point3D *a, Point3D *b);
 
 #pragma pack(1)
@@ -94,17 +89,17 @@ void find_hide(alien_data *a)
         HOT_POS(pt, h);
         dist = DISTANCE(&pt, &MOTION(a).pos);
         if (dist < 10.f || dist > 400.f) continue;
-        playerDist = DISTANCE(&damp_loc, &MOTION(a).pos);
-        if (playerDist < dist || DISTANCE(&damp_loc, &pt) > playerDist) continue;
+        playerDist = DISTANCE(&damp_loc.pos, &MOTION(a).pos);
+        if (playerDist < dist || DISTANCE(&damp_loc.pos, &pt) > playerDist) continue;
 
-        start = damp_loc;
+        start = damp_loc.pos;
         start.z += 5.f;
         end = pt;
         end.z += 5.f;
-        room = damp_arena;
+        room = damp_loc.player_arena;
         if (!TRACE(intersect_bsp, room, &start, &end, &hit)) {
-            room = damp_arenashow;
-            if (damp_mat_loading || !room || !TRACE(intersect_bsp, room, &start, &end, &hit))
+            room = damp_loc.arenashow;
+            if (damp_loc.mat_loading || !room || !TRACE(intersect_bsp, room, &start, &end, &hit))
                 continue;
         }
         start = MOTION(a).pos;
@@ -158,8 +153,8 @@ void move_hide(alien_data *a)
         HOT_POS(pt, h);
         dist = DISTANCE2(&pt, &MOTION(a).pos);
         if (dist < 5.f || dist > 400.f) continue;
-        playerDist = DISTANCE2(&damp_loc, &MOTION(a).pos);
-        if (playerDist < dist || DISTANCE2(&damp_loc, &pt) > playerDist) continue;
+        playerDist = DISTANCE2(&damp_loc.pos, &MOTION(a).pos);
+        if (playerDist < dist || DISTANCE2(&damp_loc.pos, &pt) > playerDist) continue;
 
         for (i = 0; i < count; ++i)
             if (dist < best[i].dist) break;
@@ -207,7 +202,7 @@ void thome_turn2(alien_data *a, Point3D *home, float *angle)
     diff = newvpn - MOTION(a).vpn;
     WRAP_DIFF(diff);
     *angle = diff;
-    turnspeed = g_frame_dt * 180.f;
+    turnspeed = g_timing.g_frame_dt * 180.f;
     if (diff < 0) {
         float remaining = -diff;
         if (turnspeed > remaining) turnspeed = remaining;
@@ -226,7 +221,6 @@ void thome_turn(alien_data *a, Point3D *home)
     thome_turn2(a, home, &diff);
 }
 
-extern float g_frame_dt_ticks;
 void ALIEN_Strafe(alien_data *a, Point3D *dir);
 void thome_weak(alien_data *a, Point3D *home)
 {
@@ -250,7 +244,7 @@ void thome_weak(alien_data *a, Point3D *home)
     if (diff < 90.f || fabs(MOTION(a).pos.x - home->x) > 30. ||
         fabs(MOTION(a).pos.y - home->y) > 30.) {
         delta = newvpn - MOTION(a).vpn;
-        turn = g_frame_dt * 180.f;
+        turn = g_timing.g_frame_dt * 180.f;
         if (delta < (float)-180.) {
             MOTION(a).vpn += turn;
             if (MOTION(a).vpn >= 360.f) {
@@ -271,16 +265,16 @@ void thome_weak(alien_data *a, Point3D *home)
             }
         }
         if (diff > 22.5) {
-            speed -= g_frame_dt_ticks * 0.05;
+            speed -= g_timing.g_frame_dt_ticks * 0.05;
             if (speed < 0.33333333) speed = 0.33333333;
         } else {
-            speed += g_frame_dt_ticks * 0.16666667 * (22.5 - diff) * 0.044444444444444446;
+            speed += g_timing.g_frame_dt_ticks * 0.16666667 * (22.5 - diff) * 0.044444444444444446;
             if (speed > 2.33333333) speed = 2.33333333;
         }
         MOTION(a).speed = speed;
     }
     sincosd(MOTION(a).vpn, &s, &c);
-    step = speed * g_frame_dt_ticks;
+    step = speed * g_timing.g_frame_dt_ticks;
     MOTION(a).pos.x += step * c;
     MOTION(a).pos.y += step * s;
     if (MOTION(a).pos.z < home->z) {
@@ -295,7 +289,7 @@ void thome_weak(alien_data *a, Point3D *home)
 void tgrav_alien(alien_data *a)
 {
     if (a->flags & 2) {
-        MOTION(a).vel.z -= MOTION(a).ginertia * g_frame_dt;
+        MOTION(a).vel.z -= MOTION(a).ginertia * g_timing.g_frame_dt;
         if ((level_index != 1 || !(a->flags & 0x40)) &&
             FAN_Check(a->arena, &MOTION(a).pos, &MOTION(a).vel, 2) &&
             (a->flags & 0x45000) == 0x1000 &&
@@ -343,7 +337,7 @@ void tinertia_alien(alien_data *a)
             float speed = sqrt(square);
 
             newspeed = speed;
-            newspeed -= MOTION(a).ainertia * g_frame_dt;
+            newspeed -= MOTION(a).ainertia * g_timing.g_frame_dt;
             if (newspeed < 0.0) newspeed = 0;
             newspeed /= speed;
             MOTION(a).vel.x *= newspeed;
@@ -356,7 +350,7 @@ void tinertia_alien(alien_data *a)
             float speed = sqrt(square);
 
             newspeed = speed;
-            newspeed -= MOTION(a).ainertia * g_frame_dt;
+            newspeed -= MOTION(a).ainertia * g_timing.g_frame_dt;
             if (newspeed < 0.0) newspeed = 0;
             newspeed /= speed;
             MOTION(a).vel.x *= newspeed;
@@ -368,14 +362,14 @@ void tinertia_alien(alien_data *a)
     cyl[1].z = cyl[0].z + 0.5;
     step.x = step.y = step.z = 0;
     if (a->standface) FAN_CheckConveyors(a->arena, &MOTION(a).pos, &step, a->standface);
-    step.x += (MOTION(a).vel.x + PUSH(a).x) * g_frame_dt;
-    step.y += (MOTION(a).vel.y + PUSH(a).y) * g_frame_dt;
-    step.z += (MOTION(a).vel.z + PUSH(a).z) * g_frame_dt;
+    step.x += (MOTION(a).vel.x + PUSH(a).x) * g_timing.g_frame_dt;
+    step.y += (MOTION(a).vel.y + PUSH(a).y) * g_timing.g_frame_dt;
+    step.z += (MOTION(a).vel.z + PUSH(a).z) * g_timing.g_frame_dt;
     if (tpush_alien(a, step.x, step.y, 0, cyl, 0.75f, &plane)) {
         a->status |= 1;
         if (a->flags & 0x20000000) {
             REFLECT(MOTION(a).vel, plane, dot);
-            step.z += plane->C * dot * g_frame_dt;
+            step.z += plane->C * dot * g_timing.g_frame_dt;
         }
     }
     cyl[0].z += MOTION(a).flooroff * 0.5;
@@ -413,13 +407,13 @@ void ALIEN_Strafe(alien_data *a, Point3D *dir)
     Point3D target, hit;
     arena_struct *room;
 
-    d1 = DOT(dir, damp_loc);
+    d1 = DOT(dir, damp_loc.pos);
     d = -(DOT(dir, MOTION(a).pos) - d1);
     if (d > 0. && d < 150.f) {
         PROJECT(target, MOTION(a).pos, dir, d);
-        d1 = target.x - damp_loc.x;
-        d = target.y - damp_loc.y;
-        if (d1*d1 + d*d < 3. && damp_loc.z - 0.5 < target.z && damp_loc.z + 5. > target.z) {
+        d1 = target.x - damp_loc.pos.x;
+        d = target.y - damp_loc.pos.y;
+        if (d1*d1 + d*d < 3. && damp_loc.pos.z - 0.5 < target.z && damp_loc.pos.z + 5. > target.z) {
             hitdamp = 1;
             goto trace;
         }
@@ -431,13 +425,13 @@ trace:
         create_ricochet(room, &hit, NULL, 1, 1);
         return;
     }
-    room = room == damp_arena ? damp_arenashow : damp_arena;
-    if (room && !damp_mat_loading && TRACE(intersect_bsp, room, &MOTION(a).pos, &target, &hit)) {
+    room = room == damp_loc.player_arena ? damp_loc.arenashow : damp_loc.player_arena;
+    if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &MOTION(a).pos, &target, &hit)) {
         create_ricochet(room, &hit, NULL, 1, 1);
         return;
     }
     if (hitdamp) {
-        create_ricochet(damp_arena, &target, NULL, 1, 0);
+        create_ricochet(damp_loc.player_arena, &target, NULL, 1, 0);
         hurt_damp(1, &MOTION(a).pos);
     }
 }
@@ -845,7 +839,6 @@ int hit_bbox_bbox(BoundBox *a, BoundBox *b)
     return xhit && yhit && zhit;
 }
 
-extern badguy *debris;
 extern alien_data *free_alien;
 extern int quit_game;
 void free_enemy_clone(badguy *enemy);
@@ -854,7 +847,7 @@ void debug_error(const char *);
 
 void free_all_debris(void)
 {
-    badguy **link = &debris, *enemy;
+    badguy **link = &damp_loc.debris, *enemy;
     while (*link) {
         enemy = *link;
         *link = enemy->debris;
@@ -866,8 +859,8 @@ void clear_dead_aliens(arena_struct *arena)
 {
     alien_data *a, *next;
     badguy **link, *enemy;
-    if (arena == damp_arena) {
-        link = &debris;
+    if (arena == damp_loc.player_arena) {
+        link = &damp_loc.debris;
         while (*link) {
             enemy = *link;
             if (--enemy->epad == 0) {
@@ -903,7 +896,7 @@ void put_free_alien(alien_data *a)
 }
 
 extern int num_arenas;
-extern arena_struct *arena_list;
+
 extern badguy enemies[];
 extern char diagnostic_buffer[];
 void destroy_alien_quiet(alien_data *alien);
@@ -914,8 +907,8 @@ alien_data *get_free_alien(arena_struct *arena)
     arena_struct *room;
     badguy *enemy;
     if (!free_alien) {
-        for (i = 0, room = arena_list; i < num_arenas; ++i, ++room) {
-            if (room != damp_arena && room != damp_arenashow) {
+        for (i = 0, room = arena_list.g_arenas; i < num_arenas; ++i, ++room) {
+            if (room != damp_loc.player_arena && room != damp_loc.arenashow) {
                 for (a = room->alive_alien; a; a = a->next) {
                     en = ALIEN_KIND(a).atype;
                     if (en && en != 0xffff) {
@@ -995,8 +988,8 @@ Triangle *tpush_alien(alien_data *a, float dx, float dy, float dz, Point3D *coll
                             room->verts, threshold, plane, NULL);
         if ((a->flags & 0x80000) && !face) {
             end = hit;
-            other = room == damp_arena ? damp_arenashow : damp_arena;
-            if (other && !damp_mat_loading) {
+            other = room == damp_loc.player_arena ? damp_loc.arenashow : damp_loc.player_arena;
+            if (other && !damp_loc.mat_loading) {
                 face = cyl_bsp_coll(&start, &end, coll, &hit, 2, other->nodes, other->tris,
                                     other->verts, threshold, plane, NULL);
                 if (face) a->newarena = other;
@@ -1073,13 +1066,13 @@ int damp_visible_loc(Point3D *pos, float maxdist)
 {
     Point3D hit, eye;
     arena_struct *room;
-    if (DISTANCE(&damp_loc, pos) > maxdist) return 0;
-    eye = damp_loc;
+    if (DISTANCE(&damp_loc.pos, pos) > maxdist) return 0;
+    eye = damp_loc.pos;
     eye.z += 5.f;
-    room = damp_arena;
+    room = damp_loc.player_arena;
     if (TRACE(intersect_bsp, room, &eye, pos, &hit)) return 0;
-    room = damp_arenashow;
-    if (room && !damp_mat_loading && TRACE(intersect_bsp, room, &eye, pos, &hit)) return 0;
+    room = damp_loc.arenashow;
+    if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &eye, pos, &hit)) return 0;
     return 1;
 }
 int damp_visible(alien_data *a, float maxdist, float maxang)
@@ -1088,53 +1081,52 @@ int damp_visible(alien_data *a, float maxdist, float maxang)
     Point3D hit, target, eye;
     arena_struct *room;
 
-    dist = DISTANCE(&damp_loc, &MOTION(a).pos);
+    dist = DISTANCE(&damp_loc.pos, &MOTION(a).pos);
     if (dist > maxdist) return 0;
-    dx = damp_loc.x - MOTION(a).pos.x;
-    dy = damp_loc.y - MOTION(a).pos.y;
+    dx = damp_loc.pos.x - MOTION(a).pos.x;
+    dy = damp_loc.pos.y - MOTION(a).pos.y;
     dvpn = atand2pos(dy, dx);
     avpn = MOTION(a).vpn;
     diff = fabs(avpn - dvpn);
     while (diff >= 360.f) diff -= 360.f;
     limit = (maxang - 90.f) / maxdist * dist + 90.f;
     if (diff > limit && diff < 360.f - limit) return 0;
-    eye = damp_loc;
+    eye = damp_loc.pos;
     eye.z += 5.f;
     target = MOTION(a).pos;
     target.z += 10.f - MOTION(a).flooroff;
-    room = damp_arena;
+    room = damp_loc.player_arena;
     if (TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
-    room = damp_arenashow;
-    if (room && !damp_mat_loading && TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
+    room = damp_loc.arenashow;
+    if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
     return 1;
 }
 
-extern float damp_vpn;
 int alien_visible(alien_data *a, float mindist, float maxdist, float maxang)
 {
     float dist, dx, dy, avpn, dvpn, diff, limit;
     Point3D hit, target, eye;
     arena_struct *room;
 
-    dist = DISTANCE(&damp_loc, &MOTION(a).pos);
+    dist = DISTANCE(&damp_loc.pos, &MOTION(a).pos);
     if (dist < mindist || dist > maxdist) return 0;
-    dx = MOTION(a).pos.x - damp_loc.x;
-    dy = MOTION(a).pos.y - damp_loc.y;
+    dx = MOTION(a).pos.x - damp_loc.pos.x;
+    dy = MOTION(a).pos.y - damp_loc.pos.y;
     avpn = atand2pos(dy, dx);
-    dvpn = damp_vpn;
+    dvpn = damp_loc.vpn;
     diff = fabs(dvpn - avpn);
     while (diff < 0) diff += 360.f;
     while (diff >= 360.f) diff -= 360.f;
     limit = (maxang - 90.f) / maxdist * dist + 90.f;
     if (diff > limit && diff < 360.f - limit) return 0;
-    eye = damp_loc;
+    eye = damp_loc.pos;
     eye.z += 5.f;
     target = MOTION(a).pos;
     target.z += 2.f;
-    room = damp_arena;
+    room = damp_loc.player_arena;
     if (TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
-    room = damp_arenashow;
-    if (room && !damp_mat_loading && TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
+    room = damp_loc.arenashow;
+    if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
     return 1;
 }
 
@@ -1226,9 +1218,9 @@ void find_jump_set(int type, alien_data *a)
             continue;
         }
         weight = 500.f - dist;
-        dplayer = DISTANCE2(&pt, &damp_loc);
+        dplayer = DISTANCE2(&pt, &damp_loc.pos);
         if (dplayer < 200.f) weight += 200.f - dplayer;
-        if (DISTANCE2(&MOTION(a).pos, &damp_loc) < dist && dplayer > dist) weight += 250;
+        if (DISTANCE2(&MOTION(a).pos, &damp_loc.pos) < dist && dplayer > dist) weight += 250;
         weight -= fabs(pt.z - MOTION(a).pos.z) * 0.5;
         if (weight <= 0) weight = 1;
         h->info2 = weight;
@@ -1258,7 +1250,7 @@ void find_jump_turngo(alien_data *a, float rate)
     float dx, vpn, g, v0, height, tmp, t, dy, dist, vxy, inv_dist;
 
     vpn = atand2pos(DEST(a).y - MOTION(a).pos.y, DEST(a).x - MOTION(a).pos.x);
-    MOTION(a).vpn = TurnToAngle(vpn, MOTION(a).vpn, rate * g_frame_dt);
+    MOTION(a).vpn = TurnToAngle(vpn, MOTION(a).vpn, rate * g_timing.g_frame_dt);
     if (MOTION(a).vpn != vpn) return;
     MOVE_MODE(a) = 0xe5;
     RESET_MOVE(a);
@@ -1294,12 +1286,12 @@ void alien_target_place(alien_data *a, float xmin, float xmax, float y)
     float x, width;
     int pct = rndint(100);
     alien_data *b;
-    if (pct < 25 || damp_loc.x < xmin || damp_loc.x > xmax || damp_loc.y > y)
+    if (pct < 25 || damp_loc.pos.x < xmin || damp_loc.pos.x > xmax || damp_loc.pos.y > y)
         x = xmin + rndint(10000) * (xmax - xmin) * 0.0001f;
     else if (pct < 50)
-        x = damp_loc.x;
+        x = damp_loc.pos.x;
     else
-        x = damp_loc.x + (damp_loc.x - damp_lastloc.x) / g_frame_dt * 2.673333333333334;
+        x = damp_loc.pos.x + (damp_loc.pos.x - damp_loc.lastloc.x) / g_timing.g_frame_dt * 2.673333333333334;
     width = xmax - xmin;
     do {
         if (x < xmin) x += width;
@@ -1320,9 +1312,9 @@ int alien_target_fire(alien_data *a, float y, float z)
     alien_data *b;
     float vpn, dvpn, vpns[4], rate;
     int count, index, ok;
-    rate = (damp_loc.x - damp_lastloc.x) / g_frame_dt;
-    dvpn = atand2pos(damp_loc.y - MOTION(a).pos.y,
-                     damp_loc.x + rate * 1.673333333333333 - MOTION(a).pos.x);
+    rate = (damp_loc.pos.x - damp_loc.lastloc.x) / g_timing.g_frame_dt;
+    dvpn = atand2pos(damp_loc.pos.y - MOTION(a).pos.y,
+                     damp_loc.pos.x + rate * 1.673333333333333 - MOTION(a).pos.x);
     dvpn += rndint(500) * 0.001 - 0.25;
     ok = fabs(dvpn - 270.f) <= 3.;
     if (ok && rndint(70) < (int)fabs(rate) + 10) {
@@ -1376,26 +1368,25 @@ void bounce_alien(alien_data *a)
     }
 }
 
-extern int sniper_mode;
 void angle_to_me_alien(alien_data *a, int opt, float hgt)
 {
     float xy, pitch, z;
-    if (sniper_mode) return;
+    if (damp_loc.sniper_mode) return;
     VIEW.vpn_zang_changed = 1;
-    xy = atand2pos(MOTION(a).pos.y - damp_loc.y, MOTION(a).pos.x - damp_loc.x);
-    xy = damp_vpn - xy;
+    xy = atand2pos(MOTION(a).pos.y - damp_loc.pos.y, MOTION(a).pos.x - damp_loc.pos.x);
+    xy = damp_loc.vpn - xy;
     if (xy >= 360.f) xy = xy - (int)(xy * (1.f / 360.f)) * 360.;
     else if (xy < 0) xy = xy + (int)((360.f - xy) * (1.f / 360.f)) * 360.;
     if (xy > 180.f) xy = 360.f - xy;
     /* Only modes 0 and 1 set the tracked height in the PC code. */
     if (!opt) z = MOTION(a).pos.z * 0.3 + CONTACT(a).bbox.max.z * 0.7;
     else if (opt == 1) z = hgt * MOTION(a).scale + MOTION(a).pos.z;
-    if (xy > 90.f || z < damp_loc.z)
-        pitch = damp_arena->normalzang;
+    if (xy > 90.f || z < damp_loc.pos.z)
+        pitch = damp_loc.player_arena->normalzang;
     else {
-        pitch = -atand2pos(z - damp_loc.z, DISTANCE2(&damp_loc, &MOTION(a).pos));
+        pitch = -atand2pos(z - damp_loc.pos.z, DISTANCE2(&damp_loc.pos, &MOTION(a).pos));
         pitch = (120.f - xy) * (1.f / 120.f) * pitch;
-        if (pitch > damp_arena->normalzang) pitch = damp_arena->normalzang;
+        if (pitch > damp_loc.player_arena->normalzang) pitch = damp_loc.player_arena->normalzang;
         if (pitch < (float)-30.) pitch = (float)-30.;
     }
     VIEW.vpn_zang = VIEW.vpn_zang * 0.85 + pitch * 0.15;

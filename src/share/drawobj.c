@@ -28,7 +28,7 @@ typedef struct {
 #pragma pack()
 
 extern int drawscreen, quit_game;
-extern float viewMatrix[12];
+
 void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                          TexUV *, TexUV *, TexUV *, int);
 void draw_effect(Point3D2D *, Point3D2D *, int, int);
@@ -44,6 +44,8 @@ int ntfverts = 0;
 int vstatestackindex = 0;
 Point3D2D *tf_base = tfverts;
 static unsigned sort_type = DEPTH_SUM;
+
+#include "camera.h"
 
 void DRAW_SetSortType(int type)
 {
@@ -346,9 +348,9 @@ void DRAW_bsp_line(BspObject *effect)
     Point3D2D from, to;
     Point3D endpoint;
 
-    project_point(viewMatrix, &effect->bbox.min, &from);
+    project_point(VIEW.orth_mat[0], &effect->bbox.min, &from);
     endpoint = effect->bbox.max;
     endpoint.z = effect->avgz;
-    project_point(viewMatrix, &endpoint, &to);
+    project_point(VIEW.orth_mat[0], &endpoint, &to);
     draw_effect(&from, &to, 0x11, 0x25);
 }

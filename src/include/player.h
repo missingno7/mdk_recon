@@ -1,7 +1,7 @@
 #ifndef MDK_PLAYER_H
 #define MDK_PLAYER_H
 
-#include "mdk.h"
+#include "geometry.h"
 
 #pragma pack(1)
 typedef struct {
@@ -20,7 +20,17 @@ typedef struct {
     float load_time;
     int bullets[6], deaths, air_strike, savedflags;
 } Player;
-typedef struct { byte state[200]; float scale[3]; } Camera;
+
+/* PS1 cameracam maps the first 200 bytes. PC saves also carry the scale vector. */
+typedef struct {
+    Point3D vrp, vpn, vup;
+    float vup_ang, vpn_ang, vpn_zang, width, zoff, vup_off, defwidth;
+    int size[2], centre[2], topleft[2];
+    float orth_mat[3][4], norm_mat[3][4];
+    float vpn_final_zang, vpn_final_sin_zang, vpn_final_cos_zang;
+    int vpn_zang_changed;
+} CameraView;
+typedef struct { CameraView state; float scale[3]; } Camera;
 #pragma pack()
 extern Player player;
 extern Camera camera;

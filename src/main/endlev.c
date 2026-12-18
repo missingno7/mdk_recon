@@ -3,7 +3,7 @@
 #include "traverse.h"
 #include "mdkmem.h"
 #include "player.h"
-
+#include "camera.h"
 #include "menu.h"
 #include "video.h"
 #include "3d_snd2.h"
@@ -19,6 +19,7 @@ typedef struct BspNode {
     short oppidx;
     void *pospvs, *negpvs, *front, *rear;
 } BspNode;
+extern float movement_or_cursor;
 
 
 
@@ -34,7 +35,6 @@ typedef struct BspNode {
 
 
 
-extern struct { int cursorX, cursorY; } cursor;
 
 
 
@@ -82,7 +82,7 @@ extern arena_struct *damp_arena, *damp_arenashow, *draw_arena_current;
 extern int damp_arenashowon, damp_mat_loading;
 extern int town_flags, damp_firing;
 extern char *levelSound;
-extern float camera_shake;
+
 
 
 
@@ -95,12 +95,12 @@ extern void BSP_PutObjectAtNode(BspObject *, void **, int);
 extern void project_point(float *, Point3D *, Point3D2D *);
 extern void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
                                 TexUV *, TexUV *, TexUV *, int);
-extern float viewMatrix[12];
 
 
-extern int white_flash;
-extern float movement_or_cursor, pitch_adjust, damp_vpn;
-extern float verticalSpeed, viewAngle;
+
+
+
+extern unsigned long damp_varflags;
 extern Damp damp_loc;
 #include "control_data.h"
 void ENDLEV_SortPolyIn(arena_struct *);
@@ -211,10 +211,10 @@ void ENDLEV_Run(void)
     EndPoly *prev, *p;
     if (player.health <= 0)
         player.health = 1;
-    if (!level_over)
+    if (!damp_loc.level_ending)
         return;
-    if (camera_shake < 5.0)
-        camera_shake += g_timing.g_frame_dt_ticks;
+    if (damp_loc.shake < 5.0)
+        damp_loc.shake += g_timing.g_frame_dt_ticks;
     if (!endlev.ReservedMem)
         return;
     if (endlev.nFreePolys && endlev.SortedPolyRecs.next) {
@@ -405,7 +405,7 @@ void tumblePoly(EndPoly *p, float *mat)
 void ENDLEV_PlacePolys(BspNode *node)
 {
     EndPoly *p = &endlev.EndPolys;
-    if (!level_over || !endlev.ReservedMem)
+    if (!damp_loc.level_ending || !endlev.ReservedMem)
         return;
     while ((p = p->next) != NULL) {
         BspNode *n;
@@ -442,7 +442,7 @@ void ENDLEV_DrawPoly(BspObject *me)
     int i;
     tri_is_floor = 0;
     for (i = 0; i < 3; i++)
-        project_point(viewMatrix, &p->vertices[i], &projected[i]);
+        project_point(VIEW.orth_mat[0], &p->vertices[i], &projected[i]);
     draw_tri(projected, projected+1, projected+2,
                         &p->me.tx1, &p->me.tx2, &p->me.tx3, p->me.matindx);
 }
@@ -460,39 +460,39 @@ void ENDLEV_HandleDamp(void)
     else if (control.endlev_ud < 0)
         target.y = control.endlev_ud * 206 + 270;
     for (i = 0; i < g_timing.g_frame_ticks; i++) {
-        cursor.cursorX = (7 * cursor.cursorX + target.x) >> 3;
-        cursor.cursorY = (7 * cursor.cursorY + target.y) >> 3;
+        damp_loc.cursor_x = (7 * damp_loc.cursor_x + target.x) >> 3;
+        damp_loc.cursor_y = (7 * damp_loc.cursor_y + target.y) >> 3;
     }
     if (movement_or_cursor < 2.5)
         movement_or_cursor += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
     accel = endlev.z_accel * g_timing.g_frame_dt_ticks;
-    verticalSpeed += accel;
-    rise = verticalSpeed * g_timing.g_frame_dt_ticks;
+    damp_loc.turn += accel;
+    rise = damp_loc.turn * g_timing.g_frame_dt_ticks;
     damp_loc.pos.z += rise;
     endlev.maxmovedht += rise;
-    if (verticalSpeed > 3.0) {
-        verticalSpeed += accel * 2;
-        if (pitch_adjust > (-60 - damp_arena->normalzang) * 0.5) {
-            pitch_adjust -= g_timing.g_frame_dt * 22.5;
-            if (pitch_adjust <= (-60 - damp_arena->normalzang) * 0.5) {
+    if (damp_loc.turn > 3.0) {
+        damp_loc.turn += accel * 2;
+        if (damp_loc.pitch > (-60 - damp_loc.player_arena->normalzang) * 0.5) {
+            damp_loc.pitch -= g_timing.g_frame_dt * 22.5;
+            if (damp_loc.pitch <= (-60 - damp_loc.player_arena->normalzang) * 0.5) {
                 endlev.fadetowhite = 0;
                 read_palette(endlev.startlut);
-                pitch_adjust = (-60 - damp_arena->normalzang) * 0.5;
+                damp_loc.pitch = (-60 - damp_loc.player_arena->normalzang) * 0.5;
             }
         } else {
             endlev.fadetowhite += g_timing.g_frame_ticks * 8;
             flash = endlev.fadetowhite;
             if (flash > 255)
                 flash = 255;
-            if (flash > white_flash)
-                white_flash = flash;
+            if (flash > damp_loc.white_flash)
+                damp_loc.white_flash = flash;
             if (endlev.fadetowhite > 300)
                 endlev.finished = 1;
         }
     }
     sincosd(movement_or_cursor, &s, &c);
-    damp_vpn -= movement_or_cursor;
-    viewAngle = 90 - damp_vpn;
+    damp_loc.vpn -= movement_or_cursor;
+    VIEW.vpn_ang = 90 - damp_loc.vpn;
     x = damp_loc.pos.x - endlev.cpos.x;
     y = damp_loc.pos.y - endlev.cpos.y;
     damp_loc.pos.x = endlev.cpos.x + x * c - y * s;

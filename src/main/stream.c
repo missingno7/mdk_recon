@@ -630,7 +630,7 @@ void STREAM_RenderFrame(void)
 void STREAM_HandleLightBlob(alien_data *alien)
 {
     if (alien->speed != 0.0) {
-        if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+        if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_timing.g_frame_dt))) {
             STREAM_FreeAlien(alien);
             return;
         }
@@ -647,7 +647,7 @@ void STREAM_HandleLightBlob(alien_data *alien)
 /* 00435a34 */
 void STREAM_HandleGunter(alien_data *alien)
 {
-    if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+    if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_timing.g_frame_dt))) {
         STREAM_FreeAlien(alien);
         stream.gunter = NULL;
         return;
@@ -668,7 +668,7 @@ void STREAM_HandlePower150(alien_data *alien)
 {
     unsigned coord_bits;
 
-    if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_frame_dt))) {
+    if (!STREAM_MoveAlienToLayer(alien, (int)(alien->flooroff += alien->speed * g_timing.g_frame_dt))) {
         STREAM_FreeAlien(alien);
         stream.power150 = NULL;
         return;
@@ -710,12 +710,12 @@ void STREAM_HandlePlayer(void)
     if (stream.bones || player.health <= 0)
         steer = 0;
     if (stream.kurt->speed < 6.0) {
-        stream.kurt->speed += 1.0 * g_frame_dt;
+        stream.kurt->speed += 1.0 * g_timing.g_frame_dt;
         if (stream.kurt->speed > 6.0)
             stream.kurt->speed = 6.0f;
     }
 
-    stream.kurt->flooroff += stream.kurt->speed * g_frame_dt;
+    stream.kurt->flooroff += stream.kurt->speed * g_timing.g_frame_dt;
     if (stream.currentviewdepth + 1 < stream.kurt->flooroff - 0.75) {
         STREAM_MoveAlienToLayer(stream.kurt, stream.currentviewdepth + 1);
         if (stream.bones)
@@ -732,57 +732,57 @@ void STREAM_HandlePlayer(void)
         stream.kurt->vel.z = stream.kurt->vel.z * 0.75 + look[9] * 0.25;
         matvec_normalise(&stream.kurt->vel);
         stream.kurt->origin.x += (stream.kurt->vel.x * look[0] + stream.kurt->vel.y * look[4] +
-                           stream.kurt->vel.z * look[8]) * 100.0 * g_frame_dt;
+                           stream.kurt->vel.z * look[8]) * 100.0 * g_timing.g_frame_dt;
         stream.kurt->origin.z += (stream.kurt->vel.x * look[2] + stream.kurt->vel.y * look[6] +
-                           stream.kurt->vel.z * look[10]) * 100.0 * g_frame_dt;
+                           stream.kurt->vel.z * look[10]) * 100.0 * g_timing.g_frame_dt;
     } else {
-        MOVE_TOWARD(stream.kurt->origin.x, 0.0, 6.25 * g_frame_dt);
-        MOVE_TOWARD(stream.kurt->origin.z, 0.0, 6.25 * g_frame_dt);
+        MOVE_TOWARD(stream.kurt->origin.x, 0.0, 6.25 * g_timing.g_frame_dt);
+        MOVE_TOWARD(stream.kurt->origin.z, 0.0, 6.25 * g_timing.g_frame_dt);
     }
 
     if (steer && stream_x_accel < 0) {
-        stream.kurt->vpn += stream_x_accel * g_frame_dt;
+        stream.kurt->vpn += stream_x_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpn < 45.0)
             stream.kurt->vpn = 45.0f;
     } else if (steer && stream_x_accel > 0) {
-        stream.kurt->vpn += stream_x_accel * g_frame_dt;
+        stream.kurt->vpn += stream_x_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpn > 135.0)
             stream.kurt->vpn = 135.0f;
     } else {
         if (stream.kurt->vpn < 90.0) {
-            stream.kurt->vpn += 180.0 * g_frame_dt;
+            stream.kurt->vpn += 180.0 * g_timing.g_frame_dt;
             if (stream.kurt->vpn > 90.0)
                 stream.kurt->vpn = 90.0;
         } else {
-            stream.kurt->vpn -= 180.0 * g_frame_dt;
+            stream.kurt->vpn -= 180.0 * g_timing.g_frame_dt;
             if (stream.kurt->vpn < 90.0)
                 stream.kurt->vpn = 90.0;
         }
     }
     if (steer && stream_y_accel < 0) {
-        stream.kurt->vpnz += stream_y_accel * g_frame_dt;
+        stream.kurt->vpnz += stream_y_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpnz < -45.0)
             stream.kurt->vpnz = -45.0f;
     } else if (steer && stream_y_accel > 0) {
-        stream.kurt->vpnz += stream_y_accel * g_frame_dt;
+        stream.kurt->vpnz += stream_y_accel * g_timing.g_frame_dt;
         if (stream.kurt->vpnz > 45.0)
             stream.kurt->vpnz = 45.0f;
     } else {
         if (stream.kurt->vpnz < 0.0) {
-            stream.kurt->vpnz += 180.0 * g_frame_dt;
+            stream.kurt->vpnz += 180.0 * g_timing.g_frame_dt;
             if (stream.kurt->vpnz > 0.0)
                 stream.kurt->vpnz = 0.0;
         } else {
-            stream.kurt->vpnz -= 180.0 * g_frame_dt;
+            stream.kurt->vpnz -= 180.0 * g_timing.g_frame_dt;
             if (stream.kurt->vpnz < 0.0)
                 stream.kurt->vpnz = 0.0;
         }
     }
 
     if (stream.kurt->vpn != 90.0)
-        stream.kurt->origin.x += cos_deg(stream.kurt->vpn) * 25.0 * g_frame_dt;
+        stream.kurt->origin.x += cos_deg(stream.kurt->vpn) * 25.0 * g_timing.g_frame_dt;
     if (stream.kurt->vpnz != 0.0)
-        stream.kurt->origin.z += sind(stream.kurt->vpnz) * 25.0 * g_frame_dt;
+        stream.kurt->origin.z += sind(stream.kurt->vpnz) * 25.0 * g_timing.g_frame_dt;
 
     stream.kurt->lastpos = stream.kurt->pos;
     make_xform_deg_xyzs(stream.kurt->tilt, stream.kurt->vpnz, stream.kurt->vpn, stream.kurt->scale,
@@ -904,7 +904,7 @@ void STREAM_HandleProf(alien_data *alien)
     int layer;
 
     if (alien->speed != 0.0)
-        alien->flooroff += alien->speed * g_frame_dt;
+        alien->flooroff += alien->speed * g_timing.g_frame_dt;
     if (alien->flooroff < stream.kurt->flooroff + 5.0) {
         alien->flooroff = stream.kurt->flooroff + 5.0;
         alien->speed = stream.kurt->speed;

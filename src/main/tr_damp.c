@@ -509,16 +509,16 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
     } else if (plane)
         *plane = NULL;
 
-    player_bounds.min.x = trace.start.x - radius->x;
-    player_bounds.max.x = trace.start.x + radius->x;
-    player_bounds.min.y = trace.start.y - radius->y;
-    player_bounds.max.y = trace.start.y + radius->y;
-    player_bounds.min.z = trace.start.z - radius->z;
-    player_bounds.max.z = trace.start.z + radius->z;
+    damp_loc.bounds.min.x = trace.start.x - radius->x;
+    damp_loc.bounds.max.x = trace.start.x + radius->x;
+    damp_loc.bounds.min.y = trace.start.y - radius->y;
+    damp_loc.bounds.max.y = trace.start.y + radius->y;
+    damp_loc.bounds.min.z = trace.start.z - radius->z;
+    damp_loc.bounds.max.z = trace.start.z + radius->z;
     if (DAMP_AIR.enemies && collide_aliens) {
         BoundBox sweep, expanded;
         hits = 0;
-        sweep = player_bounds;
+        sweep = damp_loc.bounds;
         if (dx < 0.0) sweep.min.x += dx;
         else sweep.max.x += dx;
         if (dy < 0.0) sweep.min.y += dy;
@@ -535,7 +535,7 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
             if (damp_loc.platform_object == alien)
                 sweep.min.z = damp_loc.pos.z + 1;
             else {
-                sweep.min.z = player_bounds.min.z;
+                sweep.min.z = damp_loc.bounds.min.z;
                 if (dz < 0)
                     sweep.min.z += dz;
             }
@@ -841,7 +841,7 @@ void tmove_damp(void)
         if (damp_loc.pos.z < floor_z)
             damp_loc.pos.z = floor_z;
     }
-    if (level_over) {
+    if (damp_loc.level_ending) {
         if (DAMP_CAMERA.anim != 1000) {
             if (DAMP_VIEW.sniper_mode) sniper_forceout();
             STOP_MOTION();
@@ -1180,7 +1180,7 @@ void DAMP_StandardControls(void)
     float c, s, drag, accel, turn, y, x;
     Point3D delta;
 
-    if (level_over)
+    if (damp_loc.level_ending)
         return;
     if (FLOOR_FACE) {
         if (FLOOR_FACE->extra.flags & 4) {

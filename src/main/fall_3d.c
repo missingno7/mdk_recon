@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "stats.h"
+extern float invulnerable_time;
 #include "video.h"
 #include "stream.h"
 void SOUND_SetVolume(s3d *snd, int vol);
@@ -17,7 +18,6 @@ void HUD_FreeBitmaps(void);
 void explosion_textures_finit(void);
 void sound_free_base1(void);
 void options_init_fx(void);
-
 
 extern ColourTree bones_palette_tree;
 extern byte *light_luts;
@@ -45,43 +45,7 @@ alien_data *FALL3D_HandleRadar(alien_data *me);
 alien_data *FALL3D_HandlePlayer(alien_data *me);
 void FALL3D_RenderLandscape(void);
 
-/* PS1 fall3d, with PC floating point fields confirmed by the x87 accesses. */
-#pragma pack(1)
-typedef struct fall3d {
-    void *fly_anim, *hit_anim, *bones_anim;
-    alien_data *kurt, *bones;
-    int lastfreefall, bonessound;
-    int introsize[3][3];
-    byte *introgfx[3], *introlut;
-    int citysize[3];
-    byte *citygfx[8];
-    float cityframe;
-    int picksize[3];
-    byte *pickgfx;
-    int flaresize[4][3];
-    byte *flaregfx[4], *clouds[16];
-    int cloudframe, cloudcolour;
-    byte *base_bang;
-    float camfallspeed, time, fade, fadespeed, fadetarget;
-    float radarspeed, missileaimoffset;
-    int missilesperradar, missilegap, radargap;
-    byte *bg, *lut, *pod;
-    int lastpodline;
-    byte *cloudLUTs, *flareLUTs;
-    struct {
-        ssam *explode[2], *radar[2], *missile[2], *pickups[3], *kurt[12];
-        ssam *windloop, *citygrind, *bones;
-    } sounds;
-    s3d *windsound, *citygrindsound;
-    int npickups, timetillnextpickup, timetillnextradar;
-    int nmissiles, timetillnextmissile, introtime;
-    char *poweruplist;
-} FALL3D;
-#pragma pack()
-extern FALL3D fall;
-typedef char FallSize[sizeof(fall) == 480 ? 1 : -1];
 
-extern float invulnerable_time;
 extern int stereo_enabled;
 extern char *hud_bitmap_names[];
 /* PC enemy slots selected by the fall model table and the clone callers. */
@@ -837,7 +801,7 @@ int F3Dcompare(const sorty **s1, const sorty **s2)
     return (int)((*s1)->depth - (*s2)->depth);
 }
 
-extern float viewMatrix[12];
+
 extern struct Batch main_batch;
 extern matdef *explosion_materials[];
 void STREAMER_Draw2(STREAMER *, float *);
@@ -908,7 +872,7 @@ void FALL3D_RenderAliens(void)
     for (i = 0; i < nsorts; ++i) {
         sorty *it = sortptrs[i];
         me = it->alien;
-        project_point(viewMatrix, &FALL_POS(me), &projected);
+        project_point(VIEW.orth_mat[0], &FALL_POS(me), &projected);
         switch (it->kind) {
         case 1:
             if (projected.z > 0.0) {
@@ -923,7 +887,7 @@ void FALL3D_RenderAliens(void)
             }
             break;
         case 2:
-            matmult(viewMatrix, FALL_MAT(me), (float *)&me->saveId);
+            matmult(VIEW.orth_mat[0], FALL_MAT(me), (float *)&me->saveId);
             saved_materials = materials.active_textures;
             materials.active_textures = it->model->matlkup;
             DRAW_objects(it->model->objlist, it->model->numobjs,
@@ -931,7 +895,7 @@ void FALL3D_RenderAliens(void)
             materials.active_textures = saved_materials;
             break;
         case 3:
-            matmult(viewMatrix, FALL_MAT(me), (float *)&me->saveId);
+            matmult(VIEW.orth_mat[0], FALL_MAT(me), (float *)&me->saveId);
             saved_frame = it->model->matlkup[0];
             if (FALL_IMAGE_FRAME(me) < 0)
                 FALL_IMAGE_FRAME(me) = 0;
@@ -943,7 +907,7 @@ void FALL3D_RenderAliens(void)
             it->model->matlkup[0] = saved_frame;
             break;
         case 4:
-            STREAMER_Draw2((STREAMER *)me->arena, viewMatrix);
+            STREAMER_Draw2((STREAMER *)me->arena, VIEW.orth_mat[0]);
             break;
         case 5:
             break;
@@ -1406,6 +1370,42 @@ void FALL3D_SetupRadarModel(void)
     strcpy(fall_radar_model.ename, "RADAR");
     fall_radar_model.numobjs = 1;
     /* Preserve the source line carried by the allocation diagnostic. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

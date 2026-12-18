@@ -3,9 +3,9 @@
 #include "menu.h"
 #include "video.h"
 #include "blit.h"
+#include "camera.h"
 
 extern int scale_clip_width, scale_clip_height;
-extern int scale_clip_left, scale_clip_top;
 
 void blit_scaled_to_frame(const BLIT *blit)
 {
@@ -24,7 +24,7 @@ void blit_scaled_to_frame(const BLIT *blit)
     run.source = blit->image;
     x = blit->x - (run.size[0] >> 1);
     x_step = (blit->image_width << 16) / run.size[0];
-    x -= scale_clip_left;
+    x -= VIEW.topleft[0];
     if (x < 0) {
         run.size[0] += x;
         if (run.size[0] <= 0)
@@ -35,7 +35,7 @@ void blit_scaled_to_frame(const BLIT *blit)
     }
     y = blit->y - (run.size[1] >> 1);
     y_step = (blit->image_height << 16) / run.size[1];
-    y -= scale_clip_top;
+    y -= VIEW.topleft[1];
     if (y < 0) {
         run.size[1] += y;
         if (run.size[1] <= 0)
@@ -69,7 +69,7 @@ void blit_scaled_to_frame(const BLIT *blit)
     run.source_width = blit->image_width;
     lockFrame(&frame, &pitch);
     pitch >>= 1;
-    run.dest = frame + (y + scale_clip_top) * pitch + x + scale_clip_left;
+    run.dest = frame + (y + VIEW.topleft[1]) * pitch + x + VIEW.topleft[0];
     for (colour = 0; colour < 256; ++colour)
         run.palette[colour] = palette_remap[colour];
     run.dest_skip = (pitch - run.size[0]) * sizeof(*frame);

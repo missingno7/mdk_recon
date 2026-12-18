@@ -8,6 +8,8 @@ extern void GenerateMessage(char *messid, int messagetype, float time);
 extern int drawscreen, camera_noroll, alert_level;
 
 #include "player.h"
+#include "camera.h"
+#include "world.h"
 #include "config.h"
 #include "mdkfile.h"
 
@@ -28,17 +30,17 @@ void MDK_StartGame(int level)
 void MDK_UpdateGameTimer(void)
 {
     char message[12];
-    if (town_ticks > 0.0 && level_index != 5 && !level_over) {
+    if (town_ticks > 0.0 && level_index != 5 && !damp_loc.level_ending) {
         town_ticks -= g_timing.g_frame_dt_ticks;
         if (town_ticks <= 0.0) {
             town_ticks = 0;
             DAMP_ShakeScreen(5.0f);
-            if (damp_varflags & 0x80000000UL) {
+            if (damp_loc.varflags & 0x80000000UL) {
                 sprintf(message, "OOT_L%dA", level_index + 1);
-                damp_varflags |= 0x20000000UL;
+                damp_loc.varflags |= 0x20000000UL;
             } else {
                 sprintf(message, "OOT_L%d", level_index + 1);
-                damp_varflags |= 0x40000000UL;
+                damp_loc.varflags |= 0x40000000UL;
             }
             GenerateMessage(message, 3, 5.0f);
         }
@@ -55,7 +57,7 @@ void MDK_SetupGame(void)
     alert_level = 0;
     level_index = 0;
     memset(&camera, 0, sizeof(camera));
-    zoom = 2.4f;
+    VIEW.width = 2.4f;
     memset(&player, 0, sizeof(Player));
     player.health = 100;
 }

@@ -70,7 +70,7 @@ void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags);
 #define RESET_FRAME() (previous = DAMP_ANIM.frame = 0)
 
 extern Point3D air_radius, ground_radius;
-extern BoundBox player_bounds;
+
 extern int collide_aliens;
 typedef void (*HitCallback)(Plane3D *, Triangle *, Point3D *, int);
 Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,

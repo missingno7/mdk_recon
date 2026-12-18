@@ -22,13 +22,8 @@ typedef struct {
 } StuckState;
 typedef union { byte *dptr; Point3D pos; } CmdParms;
 typedef union { Point3D delta; float offset[3]; } LocalHit;
-typedef struct dampy_teleport {
-    arena_struct *newarena;
-    float x, y, z, vpn;
-} dampy_teleport;
 #pragma pack()
 
-#define damp_teleport (*(dampy_teleport *)&damp_loc.teleport)
 #define SCRIPT(a) (*(ScriptVars *)(a)->vars)
 #define STUCK(a) (*(StuckState *)(a)->limits)
 #define ID(a) ((a)->soundFrame >> 16)
