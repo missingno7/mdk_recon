@@ -1,0 +1,68 @@
+--- a/src/d3d/optd3d.c
++++ b/src/d3d/optd3d.c
+@@ -1,6 +1,9 @@
+ #include <string.h>
+ #include "inasm.h"
+ #include "menu.h"
++
++int d3d_selected_option;
++
+ #include "video.h"
+ #include "camera.h"
+ #include "mdkmem.h"
+@@ -34,25 +37,27 @@
+     "Direct3D features test", "Flat color", "Textured", "Transparency",
+     "Gouraud transparency", "Lines", "Gouraud lines", "Transparent lines"
+ };
++TestColor saved_test_colors[4];
++int d3d_test_stage;
+ static Point3D test_up = {0, 0, -1};
+ static float test_angle = 0;
+ static int test_phase = 0;
+-extern matdef d3d_test_texture;
+-extern TestColor saved_test_colors[4];
+-extern float d3d_test_time;
+-extern Camera saved_test_camera;
+-extern byte *d3d_test_pixels;
+-extern int d3d_test_stage, d3d_selected_option;
++matdef d3d_test_texture;
++Camera saved_test_camera;
++byte *d3d_test_pixels;
++
+ void matvec_normalise(Point3D *);
+ static void init_d3d_test(void);
+ static void close_d3d_test(void);
++static void set_test_camera(Point3D *, Point3D *);
++static void test_color(TestColor *, int);
+ static void render_d3d_test(void);
+ #define LEAVE_D3D_OPTIONS() do { \
+     menu_mode = 11; \
+     if (d3d_test_stage) \
+         close_d3d_test(); \
+ } while (0)
+-/* UNRESOLVED: reloc */
++
+ void open_d3d(void)
+ {
+     menu_mode = 14;
+@@ -238,6 +243,7 @@
+     finish_frame();
+ }
+ 
++float d3d_test_time;
+ static void init_d3d_test(void)
+ {
+     int x, y;
+@@ -246,12 +252,6 @@
+     memcpy(saved_test_colors, glass_rgba_or_stream_alpha, sizeof(saved_test_colors));
+     d3d_test_stage = 1;
+     d3d_test_time = 0;
+-
+-
+-
+-
+-
+-
+ 
+ 
+ 

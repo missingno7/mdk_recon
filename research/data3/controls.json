@@ -1,0 +1,209 @@
+{
+ "alternative": {
+  "variant": "before",
+  "stamp": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "21cbc7a35d41cb051a64c60a87398dad6a51499a1d6331e6fd4c9aff161ae57f",
+   "preprocessed_sha256": "a7ae2ab19f1065660c764ed715c644f77d037f83f2cf2bc8bc336a8414992a6d"
+  },
+  "strict": 32,
+  "size": 89016,
+  "alignment": 16,
+  "publics": [
+   [
+    0,
+    "texture_format_555",
+    false
+   ],
+   [
+    32,
+    "explosion_frames",
+    false
+   ],
+   [
+    1432,
+    "texture_argb4444",
+    false
+   ],
+   [
+    1464,
+    "texture_argb1555",
+    false
+   ],
+   [
+    1496,
+    "sky_material",
+    false
+   ],
+   [
+    1552,
+    "explosion_materials",
+    false
+   ],
+   [
+    1656,
+    "texture_slots",
+    false
+   ],
+   [
+    87672,
+    "texture_palette",
+    false
+   ],
+   [
+    88440,
+    "texture_rgb8",
+    false
+   ],
+   [
+    88472,
+    "texture_format_565",
+    false
+   ],
+   [
+    88504,
+    "texture_free_list",
+    false
+   ],
+   [
+    88672,
+    "texture_waiting_list",
+    false
+   ],
+   [
+    88840,
+    "texture_resident",
+    false
+   ],
+   [
+    89008,
+    "texture_mem_before",
+    false
+   ],
+   [
+    89012,
+    "texture_mem_after",
+    false
+   ]
+  ],
+  "same_D15": true
+ },
+ "alignment": {
+  "variant": "no_ll",
+  "stamp": {
+   "profile": "base",
+   "options": {
+    "install": "wc110",
+    "tool": "wcc386",
+    "flags": [
+     "-zq",
+     "-bt=nt",
+     "-mf",
+     "-5r",
+     "-s",
+     "-oaxt",
+     "-of+",
+     "-fpi"
+    ]
+   },
+   "source_sha256": "3372be8d50ed2eb80e1c16a1ceeeebe4f672af22419b31f69027161a61913c54",
+   "preprocessed_sha256": "a617b8511c3daaef6e6bab7fced9977750a8408d51e4e8bc376d94688b912fe6"
+  },
+  "strict": 4,
+  "size": 388,
+  "alignment": 4,
+  "publics": [
+   [
+    0,
+    "g_sky_wrap_width",
+    false
+   ],
+   [
+    4,
+    "g_sky_height",
+    false
+   ],
+   [
+    8,
+    "sky_texture_offset",
+    false
+   ],
+   [
+    12,
+    "sky_texture_shifted",
+    false
+   ],
+   [
+    16,
+    "g_sky_top_color",
+    false
+   ],
+   [
+    20,
+    "secondary_top",
+    false
+   ],
+   [
+    24,
+    "backdrop_origin_x",
+    false
+   ],
+   [
+    28,
+    "sky_top",
+    false
+   ],
+   [
+    32,
+    "g_sky_bottom_color",
+    false
+   ],
+   [
+    36,
+    "secondary_bottom",
+    false
+   ],
+   [
+    40,
+    "backdrop_origin_y",
+    false
+   ],
+   [
+    44,
+    "g_sky_horizon_row",
+    false
+   ],
+   [
+    48,
+    "g_sky_offset",
+    false
+   ],
+   [
+    52,
+    "backdrop_surfaces",
+    false
+   ],
+   [
+    64,
+    "backdrop_desc",
+    false
+   ]
+  ],
+  "same_D15": true,
+  "order_error": "inconsistent link order or fill src/d3d/texture.c -> src/d3d/gfxtback.c (+8)"
+ }
+}

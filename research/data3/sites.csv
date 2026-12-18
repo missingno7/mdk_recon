@@ -1,0 +1,222 @@
+site,target,tu,reader,start,instruction,operation,owner,name,addend,d39
+00411e1c,00583c30,src/main/fall_3d.c,FALL3D_RenderAliens_,00411aa4,00411e19,"mov edx, dword ptr [edx*4 + 0x583c30]",src/d3d/texture.c,explosion_materials,0,foreign
+0041b2f5,005991f0,src/main/traverse.c,traversal_load_,0041b0c0,0041b2f3,"mov dword ptr [0x5991f0], edx",src/d3d/gfxtback.c,g_sky_top_color,0,open
+0041b2fe,00599200,src/main/traverse.c,traversal_load_,0041b0c0,0041b2fc,"mov dword ptr [0x599200], edx",src/d3d/gfxtback.c,g_sky_bottom_color,0,open
+0041b307,0059920c,src/main/traverse.c,traversal_load_,0041b0c0,0041b305,"mov dword ptr [0x59920c], edx",src/d3d/gfxtback.c,g_sky_horizon_row,0,open
+0041b310,00599210,src/main/traverse.c,traversal_load_,0041b0c0,0041b30e,"mov dword ptr [0x599210], edx",src/d3d/gfxtback.c,g_sky_offset,0,open
+0041b319,005991e0,src/main/traverse.c,traversal_load_,0041b0c0,0041b317,"mov dword ptr [0x5991e0], edx",src/d3d/gfxtback.c,g_sky_wrap_width,0,open
+0041b325,005991e4,src/main/traverse.c,traversal_load_,0041b0c0,0041b323,"mov dword ptr [0x5991e4], edx",src/d3d/gfxtback.c,g_sky_height,0,open
+0041b32e,005991e0,src/main/traverse.c,traversal_load_,0041b0c0,0041b32c,"mov ecx, dword ptr [0x5991e0]",src/d3d/gfxtback.c,g_sky_wrap_width,0,open
+0041b334,005991f4,src/main/traverse.c,traversal_load_,0041b0c0,0041b332,"mov dword ptr [0x5991f4], edx",src/d3d/gfxtback.c,secondary_top,0,open
+0041b340,00599204,src/main/traverse.c,traversal_load_,0041b0c0,0041b33e,"mov dword ptr [0x599204], edx",src/d3d/gfxtback.c,secondary_bottom,0,open
+0041b346,005991e4,src/main/traverse.c,traversal_load_,0041b0c0,0041b344,"mov edx, dword ptr [0x5991e4]",src/d3d/gfxtback.c,g_sky_height,0,open
+0041b388,005991f0,src/main/traverse.c,traversal_load_,0041b0c0,0041b386,"mov edi, dword ptr [0x5991f0]",src/d3d/gfxtback.c,g_sky_top_color,0,open
+0041b391,00599200,src/main/traverse.c,traversal_load_,0041b0c0,0041b38f,"mov ebx, dword ptr [0x599200]",src/d3d/gfxtback.c,g_sky_bottom_color,0,open
+0041b39a,005991f0,src/main/traverse.c,traversal_load_,0041b0c0,0041b398,"mov edx, dword ptr [0x5991f0]",src/d3d/gfxtback.c,g_sky_top_color,0,open
+0041b3ab,005991e8,src/main/traverse.c,traversal_load_,0041b0c0,0041b3a9,"mov dword ptr [0x5991e8], ecx",src/d3d/gfxtback.c,sky_texture_offset,0,open
+0041b3bd,00599200,src/main/traverse.c,traversal_load_,0041b0c0,0041b3bb,"mov edx, dword ptr [0x599200]",src/d3d/gfxtback.c,g_sky_bottom_color,0,open
+0041b3c9,005991f0,src/main/traverse.c,traversal_load_,0041b0c0,0041b3c7,"mov dword ptr [0x5991f0], edi",src/d3d/gfxtback.c,g_sky_top_color,0,open
+0041b3d1,005991f4,src/main/traverse.c,traversal_load_,0041b0c0,0041b3cf,"mov edi, dword ptr [0x5991f4]",src/d3d/gfxtback.c,secondary_top,0,open
+0041b3de,00599200,src/main/traverse.c,traversal_load_,0041b0c0,0041b3dc,"mov dword ptr [0x599200], ebx",src/d3d/gfxtback.c,g_sky_bottom_color,0,open
+0041b3e6,005991f0,src/main/traverse.c,traversal_load_,0041b0c0,0041b3e4,"mov dword ptr [0x5991f0], ecx",src/d3d/gfxtback.c,g_sky_top_color,0,open
+0041b3ec,00599200,src/main/traverse.c,traversal_load_,0041b0c0,0041b3ea,"mov dword ptr [0x599200], esi",src/d3d/gfxtback.c,g_sky_bottom_color,0,open
+0041b411,00599204,src/main/traverse.c,traversal_load_,0041b0c0,0041b40f,"mov edx, dword ptr [0x599204]",src/d3d/gfxtback.c,secondary_bottom,0,open
+0041b417,00599204,src/main/traverse.c,traversal_load_,0041b0c0,0041b415,"mov edi, dword ptr [0x599204]",src/d3d/gfxtback.c,secondary_bottom,0,open
+0041b420,005991ec,src/main/traverse.c,traversal_load_,0041b0c0,0041b41e,"mov dword ptr [0x5991ec], ecx",src/d3d/gfxtback.c,sky_texture_shifted,0,open
+0041b428,005991f4,src/main/traverse.c,traversal_load_,0041b0c0,0041b426,"mov dword ptr [0x5991f4], ebx",src/d3d/gfxtback.c,secondary_top,0,open
+0041b435,00599204,src/main/traverse.c,traversal_load_,0041b0c0,0041b433,"mov dword ptr [0x599204], edi",src/d3d/gfxtback.c,secondary_bottom,0,open
+0041b43d,005991f4,src/main/traverse.c,traversal_load_,0041b0c0,0041b43b,"mov dword ptr [0x5991f4], esi",src/d3d/gfxtback.c,secondary_top,0,open
+0041b443,00599204,src/main/traverse.c,traversal_load_,0041b0c0,0041b441,"mov dword ptr [0x599204], ecx",src/d3d/gfxtback.c,secondary_bottom,0,open
+0041b9a8,005991ec,src/main/traverse.c,traversal_load_,0041b0c0,0041b9a6,"mov dword ptr [0x5991ec], edx",src/d3d/gfxtback.c,sky_texture_shifted,0,open
+00438a8d,00598c9a,src/main/stream.c,STREAM_CreateBackground_,00438a70,00438a8b,"mov bl, byte ptr [ecx + 0x598c9a]",src/d3d/texture.c,texture_palette,2,foreign
+00438a93,00598c99,src/main/stream.c,STREAM_CreateBackground_,00438a70,00438a91,"mov dl, byte ptr [ecx + 0x598c99]",src/d3d/texture.c,texture_palette,1,foreign
+00438a99,00598c98,src/main/stream.c,STREAM_CreateBackground_,00438a70,00438a97,"mov al, byte ptr [ecx + 0x598c98]",src/d3d/texture.c,texture_palette,0,foreign
+0043b1f9,00583c30,src/main/tr_alien.c,draw_alien_,0043b104,0043b1f6,"mov edx, dword ptr [edx*4 + 0x583c30]",src/d3d/texture.c,explosion_materials,0,foreign
+0047158c,00583c2c,src/d3d/d3d_execute.c,d3d_set_material_,00471290,0047158b,"mov eax, dword ptr [0x583c2c]",src/d3d/texture.c,sky_material,52,foreign
+004715c8,0059912c,src/d3d/d3d_execute.c,d3d_set_material_,00471290,004715c7,"mov eax, dword ptr [0x59912c]",src/d3d/texture.c,texture_resident,4,foreign
+004715d3,00599128,src/d3d/d3d_execute.c,d3d_set_material_,00471290,004715d1,"mov dword ptr [eax], 0x599128",src/d3d/texture.c,texture_resident,0,foreign
+004715dd,0059912c,src/d3d/d3d_execute.c,d3d_set_material_,00471290,004715dc,"mov dword ptr [0x59912c], eax",src/d3d/texture.c,texture_resident,4,foreign
+00471912,005991f8,src/d3d/d3d_execute.c,d3d_backdrop_uv_,00471908,00471910,fild dword ptr [0x5991f8],src/d3d/gfxtback.c,backdrop_origin_x,0,foreign
+00471918,00599208,src/d3d/d3d_execute.c,d3d_backdrop_uv_,00471908,00471916,"mov esi, dword ptr [0x599208]",src/d3d/gfxtback.c,backdrop_origin_y,0,foreign
+004727f8,00583bd8,src/d3d/d3d_device.c,_enum_texture_format@8,0047276c,004727f7,"mov edi, 0x583bd8",src/d3d/texture.c,texture_argb1555,0,foreign
+0047282c,00598f98,src/d3d/d3d_device.c,_enum_texture_format@8,0047276c,0047282b,"mov edi, 0x598f98",src/d3d/texture.c,texture_rgb8,0,foreign
+00472860,00598fb8,src/d3d/d3d_device.c,_enum_texture_format@8,0047276c,0047285f,"mov edi, 0x598fb8",src/d3d/texture.c,texture_format_565,0,foreign
+00472894,00583620,src/d3d/d3d_device.c,_enum_texture_format@8,0047276c,00472893,"mov edi, 0x583620",src/d3d/texture.c,texture_format_555,0,foreign
+004728f9,00583bb8,src/d3d/d3d_device.c,_enum_texture_format@8,0047276c,004728f8,"mov edi, 0x583bb8",src/d3d/texture.c,texture_argb4444,0,foreign
+0047459e,00583640,src/d3d/texture.c,explosion_textures_init_,0047454c,0047459d,"mov ecx, 0x583640",src/d3d/texture.c,explosion_frames,0,own
+004745a4,00583c30,src/d3d/texture.c,explosion_textures_init_,0047454c,004745a2,"mov dword ptr [0x583c30], ebx",src/d3d/texture.c,explosion_materials,0,own
+004745cb,00583640,src/d3d/texture.c,explosion_textures_init_,0047454c,004745c9,"lea edi, [eax + 0x583640]",src/d3d/texture.c,explosion_frames,0,own
+004745dd,00583664,src/d3d/texture.c,explosion_textures_init_,0047454c,004745db,"mov edi, dword ptr [eax + 0x583664]",src/d3d/texture.c,explosion_frames,36,own
+004745e8,00583664,src/d3d/texture.c,explosion_textures_init_,0047454c,004745e6,"mov dword ptr [eax + 0x583664], edi",src/d3d/texture.c,explosion_frames,36,own
+004745f1,00583674,src/d3d/texture.c,explosion_textures_init_,0047454c,004745ef,"mov dword ptr [eax + 0x583674], ecx",src/d3d/texture.c,explosion_frames,52,own
+00474600,00583c30,src/d3d/texture.c,explosion_textures_init_,0047454c,004745fe,"mov dword ptr [ecx + 0x583c30], eax",src/d3d/texture.c,explosion_materials,0,own
+00474665,00583640,src/d3d/texture.c,explosion_textures_finit_,00474650,00474664,"mov edx, 0x583640",src/d3d/texture.c,explosion_frames,0,own
+00474699,005991e0,src/d3d/texture.c,sky_setup_,00474694,00474698,"mov eax, dword ptr [0x5991e0]",src/d3d/gfxtback.c,g_sky_wrap_width,0,foreign
+004746a1,00583bfc,src/d3d/texture.c,sky_setup_,00474694,004746a0,"mov dword ptr [0x583bfc], eax",src/d3d/texture.c,sky_material,4,own
+004746a6,005991e4,src/d3d/texture.c,sky_setup_,00474694,004746a5,"mov eax, dword ptr [0x5991e4]",src/d3d/gfxtback.c,g_sky_height,0,foreign
+004746ac,005991ec,src/d3d/texture.c,sky_setup_,00474694,004746aa,"mov edx, dword ptr [0x5991ec]",src/d3d/gfxtback.c,sky_texture_shifted,0,foreign
+004746b1,00583c00,src/d3d/texture.c,sky_setup_,00474694,004746b0,"mov dword ptr [0x583c00], eax",src/d3d/texture.c,sky_material,8,own
+004746c0,005991e8,src/d3d/texture.c,sky_setup_,00474694,004746bf,"mov eax, dword ptr [0x5991e8]",src/d3d/gfxtback.c,sky_texture_offset,0,foreign
+004746c8,00583c1c,src/d3d/texture.c,sky_setup_,00474694,004746c6,"mov dword ptr [0x583c1c], edx",src/d3d/texture.c,sky_material,36,own
+004746cd,00583bf8,src/d3d/texture.c,sky_setup_,00474694,004746cc,"mov eax, 0x583bf8",src/d3d/texture.c,sky_material,0,own
+004746e2,00583c1c,src/d3d/texture.c,sky_setup_,00474694,004746e1,"mov dword ptr [0x583c1c], eax",src/d3d/texture.c,sky_material,36,own
+004746e7,00583bf8,src/d3d/texture.c,sky_setup_,00474694,004746e6,"mov eax, 0x583bf8",src/d3d/texture.c,sky_material,0,own
+004746fc,00583bf8,src/d3d/texture.c,sky_release_texture_,004746f8,004746fb,"mov eax, 0x583bf8",src/d3d/texture.c,sky_material,0,own
+0047489f,00598c98,src/d3d/texture.c,set_palette_,00474894,0047489e,"mov eax, 0x598c98",src/d3d/texture.c,texture_palette,0,own
+004749aa,00598c98,src/d3d/texture.c,create_texture_,00474978,004749a9,"mov edx, 0x598c98",src/d3d/texture.c,texture_palette,0,own
+00474a28,00583c98,src/d3d/texture.c,init_texture_pool_,00474a20,00474a27,"mov edx, 0x583c98",src/d3d/texture.c,texture_slots,0,own
+00474a45,00583c98,src/d3d/texture.c,init_texture_pool_,00474a20,00474a43,"mov dword ptr [ecx + 0x583c98], ebx",src/d3d/texture.c,texture_slots,0,own
+00474a53,00583c9c,src/d3d/texture.c,init_texture_pool_,00474a20,00474a51,"mov dword ptr [esi + 0x583c9c], edx",src/d3d/texture.c,texture_slots,4,own
+00474a65,00598fd8,src/d3d/texture.c,init_texture_pool_,00474a20,00474a64,"mov ecx, 0x598fd8",src/d3d/texture.c,texture_free_list,0,own
+00474a6a,00583c98,src/d3d/texture.c,init_texture_pool_,00474a20,00474a69,"mov ebx, 0x583c98",src/d3d/texture.c,texture_slots,0,own
+00474a71,00599128,src/d3d/texture.c,init_texture_pool_,00474a20,00474a70,"mov esi, 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474a77,00598bf0,src/d3d/texture.c,init_texture_pool_,00474a20,00474a75,"mov dword ptr [0x598bf0], edx",src/d3d/texture.c,texture_slots,85848,own
+00474a7d,00583c9c,src/d3d/texture.c,init_texture_pool_,00474a20,00474a7b,"mov dword ptr [0x583c9c], ecx",src/d3d/texture.c,texture_slots,4,own
+00474a83,00598fd8,src/d3d/texture.c,init_texture_pool_,00474a20,00474a81,"mov dword ptr [0x598fd8], ebx",src/d3d/texture.c,texture_free_list,0,own
+00474a89,0059912c,src/d3d/texture.c,init_texture_pool_,00474a20,00474a87,"mov dword ptr [0x59912c], esi",src/d3d/texture.c,texture_resident,4,own
+00474a8f,00599128,src/d3d/texture.c,init_texture_pool_,00474a20,00474a8d,"mov dword ptr [0x599128], esi",src/d3d/texture.c,texture_resident,0,own
+00474a95,00598fdc,src/d3d/texture.c,init_texture_pool_,00474a20,00474a93,"mov dword ptr [0x598fdc], edx",src/d3d/texture.c,texture_free_list,4,own
+00474a9b,00599084,src/d3d/texture.c,init_texture_pool_,00474a20,00474a99,"mov dword ptr [0x599084], edx",src/d3d/texture.c,texture_waiting_list,4,own
+00474aa1,00599080,src/d3d/texture.c,init_texture_pool_,00474a20,00474a9f,"mov dword ptr [0x599080], edx",src/d3d/texture.c,texture_waiting_list,0,own
+00474ab6,00599128,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474ab4,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474aba,00599128,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474ab4,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474ac1,00599128,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474ac0,"mov eax, dword ptr [0x599128]",src/d3d/texture.c,texture_resident,0,own
+00474acc,00599128,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474aca,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474ad0,00599128,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474aca,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474ada,00599080,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474ad8,"mov ebx, dword ptr [0x599080]",src/d3d/texture.c,texture_waiting_list,0,own
+00474af1,00599080,src/d3d/texture.c,free_all_texture_slots_,00474ab0,00474aef,"mov ebx, dword ptr [0x599080]",src/d3d/texture.c,texture_waiting_list,0,own
+00474b05,00599128,src/d3d/texture.c,refresh_colors_,00474b00,00474b03,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474b09,00599128,src/d3d/texture.c,refresh_colors_,00474b00,00474b03,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474b10,00599128,src/d3d/texture.c,refresh_colors_,00474b00,00474b0f,"mov eax, dword ptr [0x599128]",src/d3d/texture.c,texture_resident,0,own
+00474b1b,00599128,src/d3d/texture.c,refresh_colors_,00474b00,00474b19,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474b1f,00599128,src/d3d/texture.c,refresh_colors_,00474b00,00474b19,"cmp dword ptr [0x599128], 0x599128",src/d3d/texture.c,texture_resident,0,own
+00474b34,00598fd8,src/d3d/texture.c,alloc_texture_slot_,00474b2c,00474b32,"mov ecx, dword ptr [0x598fd8]",src/d3d/texture.c,texture_free_list,0,own
+00474b3f,00598fd8,src/d3d/texture.c,alloc_texture_slot_,00474b2c,00474b3e,"mov dword ptr [0x598fd8], eax",src/d3d/texture.c,texture_free_list,0,own
+00474b4a,00598fd8,src/d3d/texture.c,alloc_texture_slot_,00474b2c,00474b47,"mov dword ptr [eax + 4], 0x598fd8",src/d3d/texture.c,texture_free_list,0,own
+00474b5d,00599080,src/d3d/texture.c,alloc_texture_slot_,00474b2c,00474b5c,"mov eax, dword ptr [0x599080]",src/d3d/texture.c,texture_waiting_list,0,own
+00474b68,00599080,src/d3d/texture.c,alloc_texture_slot_,00474b2c,00474b65,"mov dword ptr [ecx + 4], 0x599080",src/d3d/texture.c,texture_waiting_list,0,own
+00474bd3,00598fd8,src/d3d/texture.c,free_texture_slot_,00474b84,00474bd2,"mov eax, dword ptr [0x598fd8]",src/d3d/texture.c,texture_free_list,0,own
+00474bdb,00598fd8,src/d3d/texture.c,free_texture_slot_,00474b84,00474bd9,"mov dword ptr [0x598fd8], ebx",src/d3d/texture.c,texture_free_list,0,own
+00474be9,00598fd8,src/d3d/texture.c,free_texture_slot_,00474b84,00474be6,"mov dword ptr [ebx + 4], 0x598fd8",src/d3d/texture.c,texture_free_list,0,own
+00474d19,00583bd8,src/d3d/texture.c,setup_texture_desc_,00474c9c,00474d18,"mov esi, 0x583bd8",src/d3d/texture.c,texture_argb1555,0,own
+00474d39,00583bb8,src/d3d/texture.c,setup_texture_desc_,00474c9c,00474d38,"mov esi, 0x583bb8",src/d3d/texture.c,texture_argb4444,0,own
+00474d53,00598f98,src/d3d/texture.c,setup_texture_desc_,00474c9c,00474d52,"mov esi, 0x598f98",src/d3d/texture.c,texture_rgb8,0,own
+00474d78,00598fb8,src/d3d/texture.c,setup_texture_desc_,00474c9c,00474d77,"mov esi, 0x598fb8",src/d3d/texture.c,texture_format_565,0,own
+00474d9d,00583620,src/d3d/texture.c,setup_texture_desc_,00474c9c,00474d9c,"mov esi, 0x583620",src/d3d/texture.c,texture_format_555,0,own
+00474e36,00599080,src/d3d/texture.c,evict_texture_,00474dcc,00474e35,"mov eax, dword ptr [0x599080]",src/d3d/texture.c,texture_waiting_list,0,own
+00474e3e,00599080,src/d3d/texture.c,evict_texture_,00474dcc,00474e3c,"mov dword ptr [0x599080], ebx",src/d3d/texture.c,texture_waiting_list,0,own
+00474e49,00599080,src/d3d/texture.c,evict_texture_,00474dcc,00474e46,"mov dword ptr [ebx + 4], 0x599080",src/d3d/texture.c,texture_waiting_list,0,own
+004750d4,00599128,src/d3d/texture.c,load_texture_surface_,00474e80,004750d3,"mov eax, dword ptr [0x599128]",src/d3d/texture.c,texture_resident,0,own
+004750d9,00599128,src/d3d/texture.c,load_texture_surface_,00474e80,004750d8,"cmp eax, 0x599128",src/d3d/texture.c,texture_resident,0,own
+00475243,005991d4,src/d3d/texture.c,load_texture_surface_,00474e80,00475242,"mov edx, 0x5991d4",src/d3d/texture.c,texture_mem_after,0,own
+00475250,005991d4,src/d3d/texture.c,load_texture_surface_,00474e80,0047524e,"mov edx, dword ptr [0x5991d4]",src/d3d/texture.c,texture_mem_after,0,own
+00475293,0059912c,src/d3d/texture.c,load_texture_surface_,00474e80,00475292,"mov eax, dword ptr [0x59912c]",src/d3d/texture.c,texture_resident,4,own
+00475299,00599128,src/d3d/texture.c,load_texture_surface_,00474e80,00475297,"mov dword ptr [esi], 0x599128",src/d3d/texture.c,texture_resident,0,own
+004752a5,0059912c,src/d3d/texture.c,load_texture_surface_,00474e80,004752a3,"mov dword ptr [0x59912c], esi",src/d3d/texture.c,texture_resident,4,own
+004752c6,00598c98,src/d3d/texture.c,load_texture_surface_,00474e80,004752c5,"mov ecx, 0x598c98",src/d3d/texture.c,texture_palette,0,own
+0047538b,00599128,src/d3d/texture.c,reacquire_texture_handles_,00475384,0047538a,"mov ebx, 0x599128",src/d3d/texture.c,texture_resident,0,own
+00475393,00599128,src/d3d/texture.c,reacquire_texture_handles_,00475384,00475391,"cmp ebx, 0x599128",src/d3d/texture.c,texture_resident,0,own
+0047588e,00598c98,src/d3d/gfxtback.c,backdrop_setup_,00475868,0047588d,"mov ecx, 0x598c98",src/d3d/texture.c,texture_palette,0,foreign
+004758bc,005991e0,src/d3d/gfxtback.c,backdrop_setup_,00475868,004758bb,"mov eax, dword ptr [0x5991e0]",src/d3d/gfxtback.c,g_sky_wrap_width,0,own
+004758c2,0059921c,src/d3d/gfxtback.c,backdrop_setup_,00475868,004758c0,"mov dword ptr [0x59921c], esi",src/d3d/gfxtback.c,backdrop_surfaces,8,own
+004758c8,00599218,src/d3d/gfxtback.c,backdrop_setup_,00475868,004758c6,"mov dword ptr [0x599218], esi",src/d3d/gfxtback.c,backdrop_surfaces,4,own
+004758ce,00599214,src/d3d/gfxtback.c,backdrop_setup_,00475868,004758cc,"mov dword ptr [0x599214], esi",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475903,00599220,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475902,"add eax, 0x599220",src/d3d/gfxtback.c,backdrop_desc,0,own
+00475910,00599214,src/d3d/gfxtback.c,backdrop_setup_,00475868,0047590f,"add eax, 0x599214",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+0047594a,00599220,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475948,"mov dword ptr [ecx + 0x599220], edx",src/d3d/gfxtback.c,backdrop_desc,0,own
+00475953,00599224,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475951,"mov dword ptr [ecx + 0x599224], ebx",src/d3d/gfxtback.c,backdrop_desc,4,own
+00475965,0059922c,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475963,"mov dword ptr [ecx + 0x59922c], esi",src/d3d/gfxtback.c,backdrop_desc,12,own
+0047597c,0059922c,src/d3d/gfxtback.c,backdrop_setup_,00475868,0047597a,"mov edx, dword ptr [eax + 0x59922c]",src/d3d/gfxtback.c,backdrop_desc,12,own
+00475985,00599288,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475983,"mov dword ptr [eax + 0x599288], ebx",src/d3d/gfxtback.c,backdrop_desc,104,own
+00475991,005991e4,src/d3d/gfxtback.c,backdrop_setup_,00475868,0047598f,"mov edx, dword ptr [0x5991e4]",src/d3d/gfxtback.c,g_sky_height,0,own
+00475998,00599228,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475996,"mov dword ptr [eax + 0x599228], edx",src/d3d/gfxtback.c,backdrop_desc,8,own
+004759be,00599214,src/d3d/gfxtback.c,backdrop_setup_,00475868,004759bc,"mov eax, dword ptr [edi + 0x599214]",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475a19,005991e0,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475a17,"mov ecx, dword ptr [0x5991e0]",src/d3d/gfxtback.c,g_sky_wrap_width,0,own
+00475a46,00599214,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475a44,"mov eax, dword ptr [edi + 0x599214]",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475a9f,00598c98,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475a9e,"mov ecx, 0x598c98",src/d3d/texture.c,texture_palette,0,foreign
+00475aba,0059922c,src/d3d/gfxtback.c,backdrop_setup_,00475868,00475ab8,"mov dword ptr [ecx + 0x59922c], 0x280",src/d3d/gfxtback.c,backdrop_desc,12,own
+00475af2,00599214,src/d3d/gfxtback.c,backdrop_release_,00475ae8,00475af0,"mov edx, dword ptr [ebx + 0x599214]",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475b16,00599214,src/d3d/gfxtback.c,backdrop_release_,00475ae8,00475b14,"mov dword ptr [ebx + 0x599214], ecx",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475b31,00599214,src/d3d/gfxtback.c,refresh_display_,00475b2c,00475b2f,"cmp dword ptr [0x599214], 0",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475bca,00599210,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475bc8,"mov esi, dword ptr [0x599210]",src/d3d/gfxtback.c,g_sky_offset,0,own
+00475bdd,005991e0,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475bdb,"mov ecx, dword ptr [0x5991e0]",src/d3d/gfxtback.c,g_sky_wrap_width,0,own
+00475bf3,005991f8,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475bf1,"mov dword ptr [0x5991f8], edx",src/d3d/gfxtback.c,backdrop_origin_x,0,own
+00475bfb,005991f8,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475bf9,"mov dword ptr [0x5991f8], edi",src/d3d/gfxtback.c,backdrop_origin_x,0,own
+00475c05,005991e4,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c03,fild dword ptr [0x5991e4],src/d3d/gfxtback.c,g_sky_height,0,own
+00475c14,0059920c,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c12,"mov ecx, dword ptr [0x59920c]",src/d3d/gfxtback.c,g_sky_horizon_row,0,own
+00475c22,00599208,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c20,fistp dword ptr [0x599208],src/d3d/gfxtback.c,backdrop_origin_y,0,own
+00475c27,00599208,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c26,"mov eax, dword ptr [0x599208]",src/d3d/gfxtback.c,backdrop_origin_y,0,own
+00475c38,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c37,"mov dword ptr [0x5991fc], eax",src/d3d/gfxtback.c,sky_top,0,own
+00475c62,005991f8,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c60,"mov dword ptr [0x5991f8], edx",src/d3d/gfxtback.c,backdrop_origin_x,0,own
+00475c86,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c84,"mov edx, dword ptr [0x5991fc]",src/d3d/gfxtback.c,sky_top,0,own
+00475c9c,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475c9b,"mov eax, dword ptr [0x5991fc]",src/d3d/gfxtback.c,sky_top,0,own
+00475ca5,005991e4,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475ca3,"mov ebx, dword ptr [0x5991e4]",src/d3d/gfxtback.c,g_sky_height,0,own
+00475ccf,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475ccd,"mov ecx, dword ptr [0x5991fc]",src/d3d/gfxtback.c,sky_top,0,own
+00475cfb,00599200,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475cfa,"mov eax, dword ptr [0x599200]",src/d3d/gfxtback.c,g_sky_bottom_color,0,own
+00475d4c,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475d4a,"mov edx, dword ptr [0x5991fc]",src/d3d/gfxtback.c,sky_top,0,own
+00475d69,005991f8,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475d68,"mov eax, dword ptr [0x5991f8]",src/d3d/gfxtback.c,backdrop_origin_x,0,own
+00475d6f,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475d6d,"mov edi, dword ptr [0x5991fc]",src/d3d/gfxtback.c,sky_top,0,own
+00475d82,005991e4,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475d81,"mov eax, dword ptr [0x5991e4]",src/d3d/gfxtback.c,g_sky_height,0,own
+00475dc4,0059922c,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475dc2,"mov ecx, dword ptr [edx + 0x59922c]",src/d3d/gfxtback.c,backdrop_desc,12,own
+00475e01,00599214,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475dfe,"mov edx, dword ptr [ebx*4 + 0x599214]",src/d3d/gfxtback.c,backdrop_surfaces,0,own
+00475e55,005991fc,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475e53,"mov ebx, dword ptr [0x5991fc]",src/d3d/gfxtback.c,sky_top,0,own
+00475e81,005991f0,src/d3d/gfxtback.c,sky_draw_,00475b4c,00475e7f,"mov edx, dword ptr [0x5991f0]",src/d3d/gfxtback.c,g_sky_top_color,0,own
+00475ff8,00599498,src/d3d/optd3d.c,open_d3d_,00475fe8,00475ff6,"mov dword ptr [0x599498], edx",src/d3d/optd3d.c,d3d_selected_option,0,own
+00475ffe,00599494,src/d3d/optd3d.c,open_d3d_,00475fe8,00475ffc,"mov dword ptr [0x599494], edx",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476010,00599494,src/d3d/optd3d.c,close_d3d_,00476008,0047600e,"mov edx, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+0047616d,00599494,src/d3d/optd3d.c,update_d3d_options_,00476160,0047616b,"cmp dword ptr [0x599494], 0",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476181,00599494,src/d3d/optd3d.c,update_d3d_options_,00476160,0047617f,"mov ebx, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+004761b2,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004761b0,"mov ebx, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004761b9,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004761b7,"mov dword ptr [0x599498], ebx",src/d3d/optd3d.c,d3d_selected_option,0,own
+004761cf,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004761ce,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004761d5,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004761d4,"mov dword ptr [0x599498], eax",src/d3d/optd3d.c,d3d_selected_option,0,own
+004761e2,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004761e0,"mov dword ptr [0x599498], ecx",src/d3d/optd3d.c,d3d_selected_option,0,own
+00476255,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,00476253,"mov dword ptr [0x599498], edx",src/d3d/optd3d.c,d3d_selected_option,0,own
+00476267,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,00476266,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004762f1,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004762ef,"cmp ecx, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+00476341,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,0047633f,"mov edx, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+0047635d,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,0047635b,"mov dword ptr [0x599498], 8",src/d3d/optd3d.c,d3d_selected_option,0,own
+0047642b,00599494,src/d3d/optd3d.c,update_d3d_options_,00476160,00476429,"cmp dword ptr [0x599494], 0",src/d3d/optd3d.c,d3d_test_stage,0,own
+0047645a,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,00476459,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004764b5,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004764b4,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004764ea,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004764e9,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+0047651a,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,00476519,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+0047654d,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,0047654c,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+00476587,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,00476585,"mov edx, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004765ad,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004765ac,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+004765e6,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,004765e5,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+0047660f,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,0047660e,"mov eax, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+00476639,00599498,src/d3d/optd3d.c,update_d3d_options_,00476160,00476637,"mov ecx, dword ptr [0x599498]",src/d3d/optd3d.c,d3d_selected_option,0,own
+0047668a,005993bc,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476689,"mov edi, 0x5993bc",src/d3d/optd3d.c,saved_test_camera,0,own
+004766a5,005993a8,src/d3d/optd3d.c,init_d3d_test_,0047667c,004766a4,"mov edi, 0x5993a8",src/d3d/optd3d.c,saved_test_colors,0,own
+004766c5,00599494,src/d3d/optd3d.c,init_d3d_test_,0047667c,004766c3,"mov dword ptr [0x599494], edx",src/d3d/optd3d.c,d3d_test_stage,0,own
+004766d2,005993b8,src/d3d/optd3d.c,init_d3d_test_,0047667c,004766d0,"mov dword ptr [0x5993b8], ecx",src/d3d/optd3d.c,d3d_test_time,0,own
+004766e3,00599490,src/d3d/optd3d.c,init_d3d_test_,0047667c,004766e2,"mov dword ptr [0x599490], eax",src/d3d/optd3d.c,d3d_test_pixels,0,own
+00476727,00599370,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476725,"mov dword ptr [0x599370], ebx",src/d3d/optd3d.c,d3d_test_texture,0,own
+0047672d,00599374,src/d3d/optd3d.c,init_d3d_test_,0047667c,0047672b,"mov dword ptr [0x599374], esi",src/d3d/optd3d.c,d3d_test_texture,4,own
+00476733,00599378,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476731,"mov dword ptr [0x599378], edi",src/d3d/optd3d.c,d3d_test_texture,8,own
+00476738,0059937c,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476737,"mov dword ptr [0x59937c], eax",src/d3d/optd3d.c,d3d_test_texture,12,own
+0047673e,0059938c,src/d3d/optd3d.c,init_d3d_test_,0047667c,0047673c,"mov dword ptr [0x59938c], edx",src/d3d/optd3d.c,d3d_test_texture,28,own
+00476744,00599380,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476742,"mov dword ptr [0x599380], ecx",src/d3d/optd3d.c,d3d_test_texture,16,own
+00476753,00599490,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476752,"mov eax, dword ptr [0x599490]",src/d3d/optd3d.c,d3d_test_pixels,0,own
+0047675d,00599394,src/d3d/optd3d.c,init_d3d_test_,0047667c,0047675c,"mov dword ptr [0x599394], eax",src/d3d/optd3d.c,d3d_test_texture,36,own
+00476763,00599388,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476761,"mov dword ptr [0x599388], ebx",src/d3d/optd3d.c,d3d_test_texture,24,own
+0047676e,00599384,src/d3d/optd3d.c,init_d3d_test_,0047667c,0047676c,"mov dword ptr [0x599384], esi",src/d3d/optd3d.c,d3d_test_texture,20,own
+00476778,00599370,src/d3d/optd3d.c,init_d3d_test_,0047667c,00476777,"mov eax, 0x599370",src/d3d/optd3d.c,d3d_test_texture,0,own
+0047679f,005993bc,src/d3d/optd3d.c,close_d3d_test_,0047678c,0047679e,"mov esi, 0x5993bc",src/d3d/optd3d.c,saved_test_camera,0,own
+004767ab,005993a8,src/d3d/optd3d.c,close_d3d_test_,0047678c,004767aa,"mov esi, 0x5993a8",src/d3d/optd3d.c,saved_test_colors,0,own
+004767ca,00599370,src/d3d/optd3d.c,close_d3d_test_,0047678c,004767c9,"mov eax, 0x599370",src/d3d/optd3d.c,d3d_test_texture,0,own
+004767d9,00599490,src/d3d/optd3d.c,close_d3d_test_,0047678c,004767d8,"mov eax, dword ptr [0x599490]",src/d3d/optd3d.c,d3d_test_pixels,0,own
+004767e6,00599494,src/d3d/optd3d.c,close_d3d_test_,0047678c,004767e4,"mov dword ptr [0x599494], edx",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476c23,00599370,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476c22,"mov ecx, 0x599370",src/d3d/optd3d.c,d3d_test_texture,0,own
+00476c45,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476c44,"mov eax, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476cc5,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476cc4,"mov eax, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476d0e,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476d0d,"mov eax, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476d7e,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476d7c,"mov esi, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476dc2,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476dc0,"mov ecx, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476e3c,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476e3a,"mov ebx, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476e65,005993b8,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476e63,fadd dword ptr [0x5993b8],src/d3d/optd3d.c,d3d_test_time,0,own
+00476e6b,005993b8,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476e69,fst dword ptr [0x5993b8],src/d3d/optd3d.c,d3d_test_time,0,own
+00476e80,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476e7e,"mov esi, dword ptr [0x599494]",src/d3d/optd3d.c,d3d_test_stage,0,own
+00476e89,005993b8,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476e87,"mov dword ptr [0x5993b8], ebx",src/d3d/optd3d.c,d3d_test_time,0,own
+00476e8f,00599494,src/d3d/optd3d.c,render_d3d_test_,00476afc,00476e8d,"mov dword ptr [0x599494], esi",src/d3d/optd3d.c,d3d_test_stage,0,own

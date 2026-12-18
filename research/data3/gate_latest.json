@@ -1,0 +1,3261 @@
+{
+ "ledger": "63f596611ca7a4bad255d084a23562921d682b3090d5bdbe8bcfabe342f3b044",
+ "catalog": "a858fc86caaee285659d92b446333fff28d12334c7c1da0da22280201e11058f",
+ "peer_sources": {},
+ "inventory": "15108a722585aa2ae9ac7c9cd42bcc74397015f12eddddd54d0aa9a1fe808b1f",
+ "old_strict": 1251,
+ "strict": 1252,
+ "pending": 96,
+ "normalized": 0,
+ "d32": {
+  "OBJECT_STRICT": 21,
+  "SEGMENT_STRICT": 3
+ },
+ "d37": 306,
+ "baseline_d39": 172,
+ "proposed_d39": 197,
+ "lost": [],
+ "changed_prior": [],
+ "new": [
+  "0047454c",
+  "00474650",
+  "00474694",
+  "004746f8",
+  "00474894",
+  "00474978",
+  "00474a20",
+  "00474ab0",
+  "00474b00",
+  "00474b2c",
+  "00474b84",
+  "00474c9c",
+  "00474dcc",
+  "00474e80",
+  "00475384",
+  "00475868",
+  "00475ae8",
+  "00475b2c",
+  "00475b4c",
+  "00475fe8",
+  "00476008",
+  "00476160",
+  "0047667c",
+  "0047678c",
+  "00476afc"
+ ],
+ "consumer": {
+  "tu": "src/main/ddraw.c",
+  "public": "_enumerate_draw_driver@16",
+  "source_sha256": "e213593a51ea21066a859a115b011316eabeb721ba1167a95d56c7a8bbe64bde",
+  "base": "00582a90",
+  "size": 2960,
+  "alignment": 16,
+  "proof": "distinct PUBDEF offsets",
+  "witnesses": [
+   {
+    "reader": "00473ebc",
+    "site": "00473ee4",
+    "offset": 0
+   },
+   {
+    "reader": "004743ac",
+    "site": "0047441a",
+    "offset": 2208
+   }
+  ]
+ },
+ "walk": {
+  "src/main/ddraw.c": {
+   "size": 2960,
+   "alignment": 16,
+   "errors": [],
+   "base": 5778064,
+   "previous": "src/d3d/d3d_init.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  },
+  "src/d3d/texture.c": {
+   "size": 89016,
+   "alignment": 16,
+   "errors": [],
+   "base": 5781024,
+   "previous": "src/main/ddraw.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  },
+  "src/d3d/gfxtback.c": {
+   "size": 388,
+   "alignment": 16,
+   "errors": [],
+   "base": 5870048,
+   "previous": "src/d3d/texture.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  },
+  "src/d3d/optd3d.c": {
+   "size": 300,
+   "alignment": 16,
+   "errors": [],
+   "base": 5870448,
+   "previous": "src/d3d/gfxtback.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  },
+  "src/main/finish.c": {
+   "size": 1144,
+   "alignment": 16,
+   "errors": [],
+   "base": 5870752,
+   "previous": "src/d3d/optd3d.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  }
+ },
+ "units": {
+  "src/d3d/texture.c": {
+   "build": {
+    "profile": "base",
+    "options": {
+     "install": "wc110",
+     "tool": "wcc386",
+     "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+     ]
+    },
+    "source_sha256": "b131f15281c804f1b63ecc38bfb00cd094725c28ac9354426b90f6bf5d7f3d40",
+    "preprocessed_sha256": "cbdd1011d5e52f02b093f83f2ce4e7891b8421f4dcad071cc4cca6fb653d07f7"
+   },
+   "functions": {
+    "texture_start_level_": {
+     "va": "00474494",
+     "size": 8,
+     "local": false,
+     "owned_data": [
+      4670608,
+      4670612
+     ],
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "constrain_texture_size_": {
+     "va": "0047449c",
+     "size": 176,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "explosion_textures_init_": {
+     "va": "0047454c",
+     "size": 260,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "explosion_textures_finit_": {
+     "va": "00474650",
+     "size": 68,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "sky_setup_": {
+     "va": "00474694",
+     "size": 100,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "sky_release_texture_": {
+     "va": "004746f8",
+     "size": 20,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "query_free_texture_memory_": {
+     "va": "0047470c",
+     "size": 80,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "texture_surface_changes_memory_": {
+     "va": "0047475c",
+     "size": 200,
+     "local": false,
+     "held-boundary": "0047470c terminal + alignment",
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "setup_texture_limits_": {
+     "va": "00474824",
+     "size": 112,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "set_palette_": {
+     "va": "00474894",
+     "size": 104,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "setup_material_textures_": {
+     "va": "004748fc",
+     "size": 124,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "create_texture_": {
+     "va": "00474978",
+     "size": 76,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "release_texture_": {
+     "va": "004749c4",
+     "size": 52,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "texture_log2_": {
+     "va": "004749f8",
+     "size": 40,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "init_texture_pool_": {
+     "va": "00474a20",
+     "size": 144,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "free_all_texture_slots_": {
+     "va": "00474ab0",
+     "size": 80,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "refresh_colors_": {
+     "va": "00474b00",
+     "size": 44,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "alloc_texture_slot_": {
+     "va": "00474b2c",
+     "size": 88,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "free_texture_slot_": {
+     "va": "00474b84",
+     "size": 136,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "prepare_texture_": {
+     "va": "00474c0c",
+     "size": 144,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "setup_texture_desc_": {
+     "va": "00474c9c",
+     "size": 304,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "evict_texture_": {
+     "va": "00474dcc",
+     "size": 180,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "load_texture_surface_": {
+     "va": "00474e80",
+     "size": 1284,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "reacquire_texture_handles_": {
+     "va": "00475384",
+     "size": 80,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "upload_565_": {
+     "va": "004753d4",
+     "size": 108,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "upload_555_": {
+     "va": "00475440",
+     "size": 108,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "upload_argb1555_": {
+     "va": "004754ac",
+     "size": 112,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "upload_argb4444_": {
+     "va": "0047551c",
+     "size": 112,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "copy_indexed_": {
+     "va": "0047558c",
+     "size": 140,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "copy_mapped_": {
+     "va": "00475618",
+     "size": 160,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "scale_indexed_": {
+     "va": "004756b8",
+     "size": 196,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "scale_mapped_": {
+     "va": "0047577c",
+     "size": 220,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    }
+   },
+   "data": {
+    "_DATA": {
+     "va": "0049232c",
+     "size": 16,
+     "section": "DGROUP",
+     "sites": [
+      "004744ab",
+      "004744b9",
+      "00474640",
+      "0047465e",
+      "00474673",
+      "00474684",
+      "0047484d",
+      "00474853",
+      "00474879",
+      "0047487f",
+      "0047490a",
+      "00474983"
+     ],
+     "sha256": "93f2525dc2bf61e0140dd2f8392002887435e25fbb882b3aaa0cecd16ef6dc28"
+    },
+    "CONST": {
+     "va": "00498ef4",
+     "size": 256,
+     "section": "DGROUP",
+     "sites": [
+      "0047456f",
+      "0047462c",
+      "0047473d",
+      "004747ca",
+      "004747fc",
+      "00474fa3",
+      "004753c9",
+      "004756cb",
+      "00475791"
+     ],
+     "sha256": "88ce43cc7f6944477869fb78979ecd7dda361baf80e77a1df533d52a2563bc11"
+    },
+    "_BSS": {
+     "va": "00583620",
+     "size": 89016,
+     "section": ".bss",
+     "sites": [
+      "0047459e",
+      "004745a4",
+      "004745cb",
+      "004745dd",
+      "004745e8",
+      "004745f1",
+      "00474600",
+      "00474665",
+      "004746a1",
+      "004746b1",
+      "004746c8",
+      "004746cd",
+      "004746e2",
+      "004746e7",
+      "004746fc",
+      "0047489f",
+      "004749aa",
+      "00474a28",
+      "00474a45",
+      "00474a53",
+      "00474a65",
+      "00474a6a",
+      "00474a71",
+      "00474a77",
+      "00474a7d",
+      "00474a83",
+      "00474a89",
+      "00474a8f",
+      "00474a95",
+      "00474a9b",
+      "00474aa1",
+      "00474ab6",
+      "00474aba",
+      "00474ac1",
+      "00474acc",
+      "00474ad0",
+      "00474ada",
+      "00474af1",
+      "00474b05",
+      "00474b09",
+      "00474b10",
+      "00474b1b",
+      "00474b1f",
+      "00474b34",
+      "00474b3f",
+      "00474b4a",
+      "00474b5d",
+      "00474b68",
+      "00474bd3",
+      "00474bdb",
+      "00474be9",
+      "00474d19",
+      "00474d39",
+      "00474d53",
+      "00474d78",
+      "00474d9d",
+      "00474e36",
+      "00474e3e",
+      "00474e49",
+      "004750d4",
+      "004750d9",
+      "00475243",
+      "00475250",
+      "00475293",
+      "00475299",
+      "004752a5",
+      "004752c6",
+      "0047538b",
+      "00475393"
+     ]
+    }
+   },
+   "prior": 32
+  },
+  "src/d3d/gfxtback.c": {
+   "build": {
+    "profile": "base",
+    "options": {
+     "install": "wc110",
+     "tool": "wcc386",
+     "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+     ]
+    },
+    "source_sha256": "aad2392a8f027e7b8acd9a91652fda5b2b77ef204157607278cf694b51268787",
+    "preprocessed_sha256": "96aed36ab109683daae1c9f402009982b9b39439f7453aa0a61cc811c622b0b5"
+   },
+   "functions": {
+    "backdrop_setup_": {
+     "va": "00475868",
+     "size": 640,
+     "local": false,
+     "owned_data": [
+      4675680,
+      4675688
+     ],
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "backdrop_release_": {
+     "va": "00475ae8",
+     "size": 68,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "refresh_display_": {
+     "va": "00475b2c",
+     "size": 32,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "sky_draw_": {
+     "va": "00475b4c",
+     "size": 1141,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    }
+   },
+   "data": {
+    "_BSS": {
+     "va": "005991e0",
+     "size": 388,
+     "section": ".bss",
+     "sites": [
+      "004758bc",
+      "004758c2",
+      "004758c8",
+      "004758ce",
+      "00475903",
+      "00475910",
+      "0047594a",
+      "00475953",
+      "00475965",
+      "0047597c",
+      "00475985",
+      "00475991",
+      "00475998",
+      "004759be",
+      "00475a19",
+      "00475a46",
+      "00475aba",
+      "00475af2",
+      "00475b16",
+      "00475b31",
+      "00475bca",
+      "00475bdd",
+      "00475bf3",
+      "00475bfb",
+      "00475c05",
+      "00475c14",
+      "00475c22",
+      "00475c27",
+      "00475c38",
+      "00475c62",
+      "00475c86",
+      "00475c9c",
+      "00475ca5",
+      "00475ccf",
+      "00475cfb",
+      "00475d4c",
+      "00475d69",
+      "00475d6f",
+      "00475d82",
+      "00475dc4",
+      "00475e01",
+      "00475e55",
+      "00475e81"
+     ]
+    },
+    "CONST": {
+     "va": "00498ff4",
+     "size": 68,
+     "section": "DGROUP",
+     "sites": [
+      "00475ac8",
+      "00475bb8",
+      "00475bc4",
+      "00475f14"
+     ],
+     "sha256": "6f6d7b863a0416859c88eb315c0611cb6c13e6e43dc6a7580149c33e9fb8ac4d"
+    }
+   },
+   "prior": 4
+  },
+  "src/d3d/optd3d.c": {
+   "build": {
+    "profile": "base",
+    "options": {
+     "install": "wc110",
+     "tool": "wcc386",
+     "flags": [
+      "-zq",
+      "-bt=nt",
+      "-mf",
+      "-5r",
+      "-s",
+      "-oaxt",
+      "-of+",
+      "-fpi"
+     ]
+    },
+    "source_sha256": "2949c98165c5756161f09c8be42a24b2a2f6a33ec95b5e40898286e43211efb8",
+    "preprocessed_sha256": "f6ce762dbe216632c916cc325da02b23ba6fb67a161b43c6e6415496afb904a6"
+   },
+   "functions": {
+    "open_d3d_": {
+     "va": "00475fe8",
+     "size": 32,
+     "local": false,
+     "owned_data": [
+      4677584,
+      4677608
+     ],
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "close_d3d_": {
+     "va": "00476008",
+     "size": 40,
+     "local": false,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "draw_d3d_option_": {
+     "va": "00476040",
+     "size": 216,
+     "local": true,
+     "owned_data": [
+      4677680,
+      4677696
+     ],
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "update_d3d_options_": {
+     "va": "00476160",
+     "size": 1308,
+     "local": false,
+     "owned_data": [
+      4677912,
+      4677984
+     ],
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "init_d3d_test_": {
+     "va": "0047667c",
+     "size": 272,
+     "local": true,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "close_d3d_test_": {
+     "va": "0047678c",
+     "size": 120,
+     "local": true,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    },
+    "set_test_camera_": {
+     "va": "00476804",
+     "size": 672,
+     "local": true,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "test_color_": {
+     "va": "00476aa4",
+     "size": 88,
+     "local": true,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": false
+    },
+    "render_d3d_test_": {
+     "va": "00476afc",
+     "size": 1260,
+     "local": true,
+     "status": "STRICT",
+     "closure": "closed",
+     "d39": true
+    }
+   },
+   "data": {
+    "_BSS": {
+     "va": "00599370",
+     "size": 300,
+     "section": ".bss",
+     "sites": [
+      "00475ff8",
+      "00475ffe",
+      "00476010",
+      "0047616d",
+      "00476181",
+      "004761b2",
+      "004761b9",
+      "004761cf",
+      "004761d5",
+      "004761e2",
+      "00476255",
+      "00476267",
+      "004762f1",
+      "00476341",
+      "0047635d",
+      "0047642b",
+      "0047645a",
+      "004764b5",
+      "004764ea",
+      "0047651a",
+      "0047654d",
+      "00476587",
+      "004765ad",
+      "004765e6",
+      "0047660f",
+      "00476639",
+      "0047668a",
+      "004766a5",
+      "004766c5",
+      "004766d2",
+      "004766e3",
+      "00476727",
+      "0047672d",
+      "00476733",
+      "00476738",
+      "0047673e",
+      "00476744",
+      "00476753",
+      "0047675d",
+      "00476763",
+      "0047676e",
+      "00476778",
+      "0047679f",
+      "004767ab",
+      "004767ca",
+      "004767d9",
+      "004767e6",
+      "00476c23",
+      "00476c45",
+      "00476cc5",
+      "00476d0e",
+      "00476d7e",
+      "00476dc2",
+      "00476e3c",
+      "00476e65",
+      "00476e6b",
+      "00476e80",
+      "00476e89",
+      "00476e8f"
+     ]
+    },
+    "_DATA": {
+     "va": "00492340",
+     "size": 152,
+     "section": "DGROUP",
+     "sites": [
+      "00476063",
+      "00476097",
+      "004760c2",
+      "004760ca",
+      "004760d6",
+      "004760de",
+      "004760e7",
+      "004760f3",
+      "004760fb",
+      "00476107",
+      "0047610f",
+      "004762ad",
+      "00476615",
+      "00476881",
+      "004768bb",
+      "00476964",
+      "0047696e",
+      "00476978",
+      "00476983",
+      "00476992",
+      "004769a8",
+      "00476a45",
+      "00476a56",
+      "00476a6c",
+      "00476b3d",
+      "00476b43",
+      "00476b49",
+      "00476b57",
+      "00476b5d",
+      "00476b6f",
+      "00476b74",
+      "00476bae",
+      "00476c68",
+      "00476e2a",
+      "00476e4a",
+      "00476ecb",
+      "00476ee6",
+      "00476f2d",
+      "00476f40",
+      "00476f55"
+     ],
+     "sha256": "fc6413036cb291dbe45f2efa1b4e1346d2a1d54760342b2243a655f944367e17"
+    },
+    "CONST": {
+     "va": "00499038",
+     "size": 640,
+     "section": "DGROUP",
+     "sites": [
+      "00476629",
+      "004766aa",
+      "004766cc",
+      "004767cf",
+      "00476904",
+      "00476917",
+      "0047691d",
+      "00476923",
+      "00476b37",
+      "00476b64",
+      "00476bc7",
+      "00476bcd",
+      "00476be1",
+      "00476be7",
+      "00476bf8",
+      "00476ce0",
+      "00476cfa",
+      "00476e71",
+      "00492340",
+      "00492344",
+      "00492348",
+      "0049234c",
+      "00492350",
+      "00492354",
+      "00492358",
+      "0049235c",
+      "00492360",
+      "00492364",
+      "00492368",
+      "0049236c",
+      "00492370",
+      "00492374",
+      "00492378",
+      "0049237c",
+      "00492380",
+      "00492384",
+      "00492388",
+      "0049238c",
+      "00492390",
+      "00492394",
+      "00492398",
+      "0049239c",
+      "004923a0",
+      "004923a4",
+      "004923a8",
+      "004923ac",
+      "004923b0",
+      "004923b4",
+      "004923b8",
+      "004923bc",
+      "004923c0"
+     ],
+     "sha256": "d07dbcdb7459ce0a9d869ca6a405dc84392919b3db802e4b4640182ff157125f"
+    }
+   },
+   "prior": 8
+  }
+ },
+ "placements": {
+  "src/d3d/texture.c": {
+   "size": 89016,
+   "alignment": 16,
+   "fields": [
+    {
+     "reader": 4675688,
+     "site": 4675726,
+     "offset": 87672,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4676255,
+     "offset": 87672,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": true
+    },
+    {
+     "reader": 4670796,
+     "site": 4670878,
+     "offset": 32,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_frames",
+     "start": 32,
+     "anchor": true
+    },
+    {
+     "reader": 4670796,
+     "site": 4670884,
+     "offset": 1552,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_materials",
+     "start": 1552,
+     "anchor": true
+    },
+    {
+     "reader": 4670796,
+     "site": 4670923,
+     "offset": 32,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_frames",
+     "start": 32,
+     "anchor": true
+    },
+    {
+     "reader": 4670796,
+     "site": 4670941,
+     "offset": 68,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_frames",
+     "start": 32,
+     "anchor": false
+    },
+    {
+     "reader": 4670796,
+     "site": 4670952,
+     "offset": 68,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_frames",
+     "start": 32,
+     "anchor": false
+    },
+    {
+     "reader": 4670796,
+     "site": 4670961,
+     "offset": 84,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_frames",
+     "start": 32,
+     "anchor": false
+    },
+    {
+     "reader": 4670796,
+     "site": 4670976,
+     "offset": 1552,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_materials",
+     "start": 1552,
+     "anchor": true
+    },
+    {
+     "reader": 4671056,
+     "site": 4671077,
+     "offset": 32,
+     "external": false,
+     "supported": true,
+     "symbol": "_explosion_frames",
+     "start": 32,
+     "anchor": true
+    },
+    {
+     "reader": 4671124,
+     "site": 4671137,
+     "offset": 1500,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": false
+    },
+    {
+     "reader": 4671124,
+     "site": 4671153,
+     "offset": 1504,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": false
+    },
+    {
+     "reader": 4671124,
+     "site": 4671176,
+     "offset": 1532,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": false
+    },
+    {
+     "reader": 4671124,
+     "site": 4671181,
+     "offset": 1496,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": true
+    },
+    {
+     "reader": 4671124,
+     "site": 4671202,
+     "offset": 1532,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": false
+    },
+    {
+     "reader": 4671124,
+     "site": 4671207,
+     "offset": 1496,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": true
+    },
+    {
+     "reader": 4671224,
+     "site": 4671228,
+     "offset": 1496,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": true
+    },
+    {
+     "reader": 4671636,
+     "site": 4671647,
+     "offset": 87672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": true
+    },
+    {
+     "reader": 4671864,
+     "site": 4671914,
+     "offset": 87672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672040,
+     "offset": 1656,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_slots",
+     "start": 1656,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672069,
+     "offset": 1656,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_slots",
+     "start": 1656,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672083,
+     "offset": 1660,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_slots",
+     "start": 1656,
+     "anchor": false
+    },
+    {
+     "reader": 4672032,
+     "site": 4672101,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672106,
+     "offset": 1656,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_slots",
+     "start": 1656,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672113,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672119,
+     "offset": 87504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_slots",
+     "start": 1656,
+     "anchor": false
+    },
+    {
+     "reader": 4672032,
+     "site": 4672125,
+     "offset": 1660,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_slots",
+     "start": 1656,
+     "anchor": false
+    },
+    {
+     "reader": 4672032,
+     "site": 4672131,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672137,
+     "offset": 88844,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": false
+    },
+    {
+     "reader": 4672032,
+     "site": 4672143,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672032,
+     "site": 4672149,
+     "offset": 88508,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": false
+    },
+    {
+     "reader": 4672032,
+     "site": 4672155,
+     "offset": 88676,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": false
+    },
+    {
+     "reader": 4672032,
+     "site": 4672161,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672182,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672186,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672193,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672204,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672208,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672218,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672176,
+     "site": 4672241,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672256,
+     "site": 4672261,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672256,
+     "site": 4672265,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672256,
+     "site": 4672272,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672256,
+     "site": 4672283,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672256,
+     "site": 4672287,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4672300,
+     "site": 4672308,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672300,
+     "site": 4672319,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672300,
+     "site": 4672330,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672300,
+     "site": 4672349,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672300,
+     "site": 4672360,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672388,
+     "site": 4672467,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672388,
+     "site": 4672475,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672388,
+     "site": 4672489,
+     "offset": 88504,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_free_list",
+     "start": 88504,
+     "anchor": true
+    },
+    {
+     "reader": 4672668,
+     "site": 4672793,
+     "offset": 1464,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_argb1555",
+     "start": 1464,
+     "anchor": true
+    },
+    {
+     "reader": 4672668,
+     "site": 4672825,
+     "offset": 1432,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_argb4444",
+     "start": 1432,
+     "anchor": true
+    },
+    {
+     "reader": 4672668,
+     "site": 4672851,
+     "offset": 88440,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_rgb8",
+     "start": 88440,
+     "anchor": true
+    },
+    {
+     "reader": 4672668,
+     "site": 4672888,
+     "offset": 88472,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_format_565",
+     "start": 88472,
+     "anchor": true
+    },
+    {
+     "reader": 4672668,
+     "site": 4672925,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_format_555",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4672972,
+     "site": 4673078,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672972,
+     "site": 4673086,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4672972,
+     "site": 4673097,
+     "offset": 88672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_waiting_list",
+     "start": 88672,
+     "anchor": true
+    },
+    {
+     "reader": 4673152,
+     "site": 4673748,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4673152,
+     "site": 4673753,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4673152,
+     "site": 4674115,
+     "offset": 89012,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_mem_after",
+     "start": 89012,
+     "anchor": true
+    },
+    {
+     "reader": 4673152,
+     "site": 4674128,
+     "offset": 89012,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_mem_after",
+     "start": 89012,
+     "anchor": true
+    },
+    {
+     "reader": 4673152,
+     "site": 4674195,
+     "offset": 88844,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": false
+    },
+    {
+     "reader": 4673152,
+     "site": 4674201,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4673152,
+     "site": 4674213,
+     "offset": 88844,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": false
+    },
+    {
+     "reader": 4673152,
+     "site": 4674246,
+     "offset": 87672,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": true
+    },
+    {
+     "reader": 4674436,
+     "site": 4674443,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4674436,
+     "site": 4674451,
+     "offset": 88840,
+     "external": false,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4657808,
+     "site": 4658572,
+     "offset": 1548,
+     "external": true,
+     "supported": true,
+     "symbol": "_sky_material",
+     "start": 1496,
+     "anchor": false
+    },
+    {
+     "reader": 4657808,
+     "site": 4658632,
+     "offset": 88844,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": false
+    },
+    {
+     "reader": 4657808,
+     "site": 4658643,
+     "offset": 88840,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": true
+    },
+    {
+     "reader": 4657808,
+     "site": 4658653,
+     "offset": 88844,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_resident",
+     "start": 88840,
+     "anchor": false
+    },
+    {
+     "reader": 4663148,
+     "site": 4663288,
+     "offset": 1464,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_argb1555",
+     "start": 1464,
+     "anchor": true
+    },
+    {
+     "reader": 4663148,
+     "site": 4663340,
+     "offset": 88440,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_rgb8",
+     "start": 88440,
+     "anchor": true
+    },
+    {
+     "reader": 4663148,
+     "site": 4663392,
+     "offset": 88472,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_format_565",
+     "start": 88472,
+     "anchor": true
+    },
+    {
+     "reader": 4663148,
+     "site": 4663444,
+     "offset": 0,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_format_555",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4663148,
+     "site": 4663545,
+     "offset": 1432,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_argb4444",
+     "start": 1432,
+     "anchor": true
+    },
+    {
+     "reader": 4436228,
+     "site": 4436473,
+     "offset": 1552,
+     "external": true,
+     "supported": true,
+     "symbol": "_explosion_materials",
+     "start": 1552,
+     "anchor": true
+    },
+    {
+     "reader": 4266660,
+     "site": 4267548,
+     "offset": 1552,
+     "external": true,
+     "supported": true,
+     "symbol": "_explosion_materials",
+     "start": 1552,
+     "anchor": true
+    },
+    {
+     "reader": 4426352,
+     "site": 4426381,
+     "offset": 87674,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": false
+    },
+    {
+     "reader": 4426352,
+     "site": 4426387,
+     "offset": 87673,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": false
+    },
+    {
+     "reader": 4426352,
+     "site": 4426393,
+     "offset": 87672,
+     "external": true,
+     "supported": true,
+     "symbol": "_texture_palette",
+     "start": 87672,
+     "anchor": true
+    }
+   ],
+   "errors": [],
+   "users": {
+    "0047454c": {
+     "name": "explosion_textures_init_",
+     "size": 260,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474650": {
+     "name": "explosion_textures_finit_",
+     "size": 68,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474694": {
+     "name": "sky_setup_",
+     "size": 100,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "004746f8": {
+     "name": "sky_release_texture_",
+     "size": 20,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474894": {
+     "name": "set_palette_",
+     "size": 104,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474978": {
+     "name": "create_texture_",
+     "size": 76,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474a20": {
+     "name": "init_texture_pool_",
+     "size": 144,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474ab0": {
+     "name": "free_all_texture_slots_",
+     "size": 80,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474b00": {
+     "name": "refresh_colors_",
+     "size": 44,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474b2c": {
+     "name": "alloc_texture_slot_",
+     "size": 88,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474b84": {
+     "name": "free_texture_slot_",
+     "size": 136,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474c9c": {
+     "name": "setup_texture_desc_",
+     "size": 304,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474dcc": {
+     "name": "evict_texture_",
+     "size": 180,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00474e80": {
+     "name": "load_texture_surface_",
+     "size": 1284,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00475384": {
+     "name": "reacquire_texture_handles_",
+     "size": 80,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    }
+   },
+   "span": null,
+   "base": 5781024,
+   "previous": "src/main/ddraw.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  },
+  "src/d3d/gfxtback.c": {
+   "size": 388,
+   "alignment": 16,
+   "fields": [
+    {
+     "reader": 4675688,
+     "site": 4675772,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_wrap_width",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4675778,
+     "offset": 60,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4675784,
+     "offset": 56,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4675790,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4675843,
+     "offset": 64,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4675856,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4675914,
+     "offset": 64,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4675923,
+     "offset": 68,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4675941,
+     "offset": 76,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4675964,
+     "offset": 76,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4675973,
+     "offset": 168,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4675985,
+     "offset": 4,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_height",
+     "start": 4,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4675992,
+     "offset": 72,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4675688,
+     "site": 4676030,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4676121,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_wrap_width",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4676166,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4675688,
+     "site": 4676282,
+     "offset": 76,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4676328,
+     "site": 4676338,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4676328,
+     "site": 4676374,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4676396,
+     "site": 4676401,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676554,
+     "offset": 48,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_offset",
+     "start": 48,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676573,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_wrap_width",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676595,
+     "offset": 24,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_origin_x",
+     "start": 24,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676603,
+     "offset": 24,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_origin_x",
+     "start": 24,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676613,
+     "offset": 4,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_height",
+     "start": 4,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676628,
+     "offset": 44,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_horizon_row",
+     "start": 44,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676642,
+     "offset": 40,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_origin_y",
+     "start": 40,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676647,
+     "offset": 40,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_origin_y",
+     "start": 40,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676664,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676706,
+     "offset": 24,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_origin_x",
+     "start": 24,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676742,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676764,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676773,
+     "offset": 4,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_height",
+     "start": 4,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676815,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676859,
+     "offset": 32,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_bottom_color",
+     "start": 32,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676940,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676969,
+     "offset": 24,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_origin_x",
+     "start": 24,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676975,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4676994,
+     "offset": 4,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_height",
+     "start": 4,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4677060,
+     "offset": 76,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_desc",
+     "start": 64,
+     "anchor": false
+    },
+    {
+     "reader": 4676428,
+     "site": 4677121,
+     "offset": 52,
+     "external": false,
+     "supported": true,
+     "symbol": "_backdrop_surfaces",
+     "start": 52,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4677205,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_sky_top",
+     "start": 28,
+     "anchor": true
+    },
+    {
+     "reader": 4676428,
+     "site": 4677249,
+     "offset": 16,
+     "external": false,
+     "supported": true,
+     "symbol": "_g_sky_top_color",
+     "start": 16,
+     "anchor": true
+    },
+    {
+     "reader": 4671124,
+     "site": 4671129,
+     "offset": 0,
+     "external": true,
+     "supported": true,
+     "symbol": "_g_sky_wrap_width",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4671124,
+     "site": 4671142,
+     "offset": 4,
+     "external": true,
+     "supported": true,
+     "symbol": "_g_sky_height",
+     "start": 4,
+     "anchor": true
+    },
+    {
+     "reader": 4671124,
+     "site": 4671148,
+     "offset": 12,
+     "external": true,
+     "supported": true,
+     "symbol": "_sky_texture_shifted",
+     "start": 12,
+     "anchor": true
+    },
+    {
+     "reader": 4671124,
+     "site": 4671168,
+     "offset": 8,
+     "external": true,
+     "supported": true,
+     "symbol": "_sky_texture_offset",
+     "start": 8,
+     "anchor": true
+    },
+    {
+     "reader": 4659464,
+     "site": 4659474,
+     "offset": 24,
+     "external": true,
+     "supported": true,
+     "symbol": "_backdrop_origin_x",
+     "start": 24,
+     "anchor": true
+    },
+    {
+     "reader": 4659464,
+     "site": 4659480,
+     "offset": 40,
+     "external": true,
+     "supported": true,
+     "symbol": "_backdrop_origin_y",
+     "start": 40,
+     "anchor": true
+    }
+   ],
+   "errors": [],
+   "users": {
+    "00475868": {
+     "name": "backdrop_setup_",
+     "size": 640,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00475ae8": {
+     "name": "backdrop_release_",
+     "size": 68,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00475b2c": {
+     "name": "refresh_display_",
+     "size": 32,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00475b4c": {
+     "name": "sky_draw_",
+     "size": 1141,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    }
+   },
+   "span": null,
+   "base": 5870048,
+   "previous": "src/d3d/texture.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  },
+  "src/d3d/optd3d.c": {
+   "size": 300,
+   "alignment": 16,
+   "fields": [
+    {
+     "reader": 4677608,
+     "site": 4677624,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677608,
+     "site": 4677630,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4677640,
+     "site": 4677648,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4677997,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678017,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678066,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678073,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678095,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678101,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678114,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678229,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678247,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678385,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678465,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678493,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678699,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678746,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678837,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678890,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678938,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4678989,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4679047,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4679085,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4679142,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4679183,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4677984,
+     "site": 4679225,
+     "offset": 296,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_selected_option",
+     "start": 296,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679306,
+     "offset": 76,
+     "external": false,
+     "supported": true,
+     "symbol": "_saved_test_camera",
+     "start": 76,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679333,
+     "offset": 56,
+     "external": false,
+     "supported": true,
+     "symbol": "_saved_test_colors",
+     "start": 56,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679365,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679378,
+     "offset": 72,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_time",
+     "start": 72,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679395,
+     "offset": 288,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_pixels",
+     "start": 288,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679463,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679469,
+     "offset": 4,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679475,
+     "offset": 8,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679480,
+     "offset": 12,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679486,
+     "offset": 28,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679492,
+     "offset": 16,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679507,
+     "offset": 288,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_pixels",
+     "start": 288,
+     "anchor": true
+    },
+    {
+     "reader": 4679292,
+     "site": 4679517,
+     "offset": 36,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679523,
+     "offset": 24,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679534,
+     "offset": 20,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": false
+    },
+    {
+     "reader": 4679292,
+     "site": 4679544,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4679564,
+     "site": 4679583,
+     "offset": 76,
+     "external": false,
+     "supported": true,
+     "symbol": "_saved_test_camera",
+     "start": 76,
+     "anchor": true
+    },
+    {
+     "reader": 4679564,
+     "site": 4679595,
+     "offset": 56,
+     "external": false,
+     "supported": true,
+     "symbol": "_saved_test_colors",
+     "start": 56,
+     "anchor": true
+    },
+    {
+     "reader": 4679564,
+     "site": 4679626,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4679564,
+     "site": 4679641,
+     "offset": 288,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_pixels",
+     "start": 288,
+     "anchor": true
+    },
+    {
+     "reader": 4679564,
+     "site": 4679654,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4680739,
+     "offset": 0,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_texture",
+     "start": 0,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4680773,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4680901,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4680974,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681086,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681154,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681276,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681317,
+     "offset": 72,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_time",
+     "start": 72,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681323,
+     "offset": 72,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_time",
+     "start": 72,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681344,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681353,
+     "offset": 72,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_time",
+     "start": 72,
+     "anchor": true
+    },
+    {
+     "reader": 4680444,
+     "site": 4681359,
+     "offset": 292,
+     "external": false,
+     "supported": true,
+     "symbol": "_d3d_test_stage",
+     "start": 292,
+     "anchor": true
+    }
+   ],
+   "errors": [],
+   "users": {
+    "00475fe8": {
+     "name": "open_d3d_",
+     "size": 32,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00476008": {
+     "name": "close_d3d_",
+     "size": 40,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00476160": {
+     "name": "update_d3d_options_",
+     "size": 1308,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "0047667c": {
+     "name": "init_d3d_test_",
+     "size": 272,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "0047678c": {
+     "name": "close_d3d_test_",
+     "size": 120,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    },
+    "00476afc": {
+     "name": "render_d3d_test_",
+     "size": 1260,
+     "other": [],
+     "proof": "distinct PUBDEF offsets"
+    }
+   },
+   "span": null,
+   "base": 5870448,
+   "previous": "src/d3d/gfxtback.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  }
+ },
+ "controls": {
+  "one_slot_short": {
+   "tu": "src/d3d/texture.c",
+   "size": 88848,
+   "order": [
+    [
+     0,
+     "texture_format_555",
+     false
+    ],
+    [
+     32,
+     "explosion_frames",
+     false
+    ],
+    [
+     1432,
+     "texture_argb4444",
+     false
+    ],
+    [
+     1464,
+     "texture_argb1555",
+     false
+    ],
+    [
+     1496,
+     "sky_material",
+     false
+    ],
+    [
+     1552,
+     "explosion_materials",
+     false
+    ],
+    [
+     1656,
+     "texture_slots",
+     false
+    ],
+    [
+     87504,
+     "texture_palette",
+     false
+    ],
+    [
+     88272,
+     "texture_rgb8",
+     false
+    ],
+    [
+     88304,
+     "texture_format_565",
+     false
+    ],
+    [
+     88336,
+     "texture_free_list",
+     false
+    ],
+    [
+     88504,
+     "texture_waiting_list",
+     false
+    ],
+    [
+     88672,
+     "texture_resident",
+     false
+    ],
+    [
+     88840,
+     "texture_memory_total",
+     false
+    ],
+    [
+     88844,
+     "texture_mem_after",
+     false
+    ]
+   ],
+   "agreement": "conflicting offset at 00438a8d",
+   "gate": "inconsistent data placement"
+  },
+  "same_size": {
+   "tu": "src/d3d/optd3d.c",
+   "size": 300,
+   "order": [
+    [
+     0,
+     "saved_test_colors",
+     false
+    ],
+    [
+     16,
+     "d3d_test_texture",
+     false
+    ],
+    [
+     72,
+     "d3d_test_time",
+     false
+    ],
+    [
+     76,
+     "saved_test_camera",
+     false
+    ],
+    [
+     288,
+     "d3d_test_pixels",
+     false
+    ],
+    [
+     292,
+     "d3d_test_stage",
+     false
+    ],
+    [
+     296,
+     "d3d_selected_option",
+     false
+    ]
+   ],
+   "agreement": "conflicting offset at 004766a5",
+   "gate": "inconsistent data placement"
+  },
+  "no_memory_pair": {
+   "tu": "src/d3d/texture.c",
+   "size": 89012,
+   "order": [
+    [
+     0,
+     "texture_format_555",
+     false
+    ],
+    [
+     32,
+     "explosion_frames",
+     false
+    ],
+    [
+     1432,
+     "texture_argb4444",
+     false
+    ],
+    [
+     1464,
+     "texture_argb1555",
+     false
+    ],
+    [
+     1496,
+     "sky_material",
+     false
+    ],
+    [
+     1552,
+     "explosion_materials",
+     false
+    ],
+    [
+     1656,
+     "texture_slots",
+     false
+    ],
+    [
+     87672,
+     "texture_palette",
+     false
+    ],
+    [
+     88440,
+     "texture_rgb8",
+     false
+    ],
+    [
+     88472,
+     "texture_format_565",
+     false
+    ],
+    [
+     88504,
+     "texture_free_list",
+     false
+    ],
+    [
+     88672,
+     "texture_waiting_list",
+     false
+    ],
+    [
+     88840,
+     "texture_resident",
+     false
+    ],
+    [
+     89008,
+     "texture_mem_after",
+     false
+    ]
+   ],
+   "agreement": "conflicting offset at 00475243",
+   "gate": "inconsistent data placement"
+  }
+ }
+}
