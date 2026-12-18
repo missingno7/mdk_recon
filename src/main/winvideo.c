@@ -2,13 +2,14 @@
 #include "menu.h"
 #include "video.h"
 #include "ddraw_surface.h"
-extern long video_left, video_top, previous_video_left, previous_video_top;
+int video_left = 20, video_top = 60;
+int previous_video_left = 20, previous_video_top = 60;
 extern Surface *primary_surface, *back_surface, *render_target;
 extern int double_buffered;
 #include "state.h"
 #include "inasm_pc.h"
 /* Two screen positions, each an x, y pair. */
-typedef struct { long x, y; } ScreenPos;
+typedef struct { int x, y; } ScreenPos;
 #define VIDEO_POS (*(ScreenPos *)&video_left)
 #define PREVIOUS_VIDEO_POS (*(ScreenPos *)&previous_video_left)
 #include "palette_win32.h"

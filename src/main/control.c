@@ -6,6 +6,13 @@
 #include "control_types.h"
 #include "world.h"
 
+/* The PS1 mutually_exclusive_controls table also has sixteen entries. */
+enum { BUTTON_FIRE = 1, BUTTON_SNIPER = 2 };
+int exclusive_buttons[16] = {
+    BUTTON_SNIPER, BUTTON_FIRE, 0, 0x7c18, 0x7c18, 0xe0, 0x3e0, 0x3e0,
+    0x3c0, 0x3c0, 0x1c18, 0x1c18, 0x1c18, 0x6018, 0x6018, 0
+};
+
 /* The PC parser reads an unsigned long. The PS1 port retains a static ctl_init. */
 static unsigned long ctl_init = 0;
 
@@ -25,8 +32,8 @@ void frame_hook(void)
 
 #define READ_BUTTONS(bits) do { \
     int mask = (bits); \
-    if (mask & 0x0001) control.fire = 1; \
-    if (mask & 0x0002) joysniprq = 1; \
+    if (mask & BUTTON_FIRE) control.fire = 1; \
+    if (mask & BUTTON_SNIPER) joysniprq = 1; \
     if (mask & 0x0004) control.jump = 1; \
     if (mask & 0x0008) control.lookup = 1; \
     if (mask & 0x0010) control.lookdown = 1; \

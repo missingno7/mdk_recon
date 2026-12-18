@@ -4,15 +4,15 @@
 #include "menu.h"
 #include "video.h"
 #include "mdkmem.h"
-extern int archive_open, front_row, playing_intro, intro_active;
-extern int slide_index;
+int front_row = 0, playing_intro = 0, archive_open = 0;
+extern int intro_active;
 static float intro_time;
 #include "mdkfile.h"
 #include "savegame.h"
 #include "player.h"
 #include "world.h"
-extern unsigned char *first_intro, *second_intro, *movie_buffer;
-extern unsigned char *option_image, *option_pixels, *slide_palette, *slide_image;
+unsigned char *first_intro = NULL, *second_intro = NULL, *movie_buffer = NULL;
+unsigned char *option_image = NULL, *option_pixels = NULL;
 #include "flic.h"
 #include "archive.h"
 
@@ -24,11 +24,11 @@ static int can_skip, resume_available;
 #include "keys.h"
 #include "mouse.h"
 #include "state.h"
-extern ssam *song;
+ssam *song = NULL;
+int slide_index = 0;
+unsigned char *slide_palette = NULL, *slide_image = NULL;
+float slide_time = 0;
 extern int function_keys[], skip_key;
-
-
-
 
 
 
@@ -233,7 +233,7 @@ extern int debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select;
 extern int fire_ticks, rounds_fired, headshots;
 
 
-extern float slide_time;
+
 float measure_speed(void);
 
 

@@ -20,7 +20,7 @@ extern int display_row;
 
 
 
-extern unsigned char *display_lut, *shaded_lut;
+unsigned char *display_lut = NULL, *shaded_lut = NULL;
 
 
 

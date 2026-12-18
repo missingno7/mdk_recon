@@ -50,11 +50,28 @@ typedef char ArenaSizeCheck[sizeof(arena_struct) == 0x466 ? 1 : -1];
 typedef char ArenaBoundsCheck[offsetof(arena_struct, bbox) == 0x446 ? 1 : -1];
 typedef char ArenaCenterCheck[offsetof(arena_struct, control.pos) == 0x128 ? 1 : -1];
 
+#include "win_api.h"
+
+/* The PS1 traversal globals retain the same timer, view and loading groups.
+ * The six profiling slots share tempdraw until TIMER_GetTimer installs them. */
+arena_struct *draw_arena_current = NULL;
+static unsigned tempdraw = 0;
+unsigned *draw_time = &tempdraw, *clip_time = &tempdraw, *bg_time = &tempdraw;
+unsigned *copy_time = &tempdraw, *sync_time = &tempdraw, *alien_time = &tempdraw;
+int eventState = 0;
+Point3D eventPosition = { 0, 0, 50 };
+POINT sky_viewport = { 600, 360 }, scope_size = { 384, 280 }, scope_origin = { 108, 80 };
+int option_a = 0, view_reset = 0;
+#include "animation.h"
+Animation *scope_target_anim = NULL, *bomb_target = NULL;
+int song_bytes_left = 0, material_bytes_left = 0;
+
 extern int num_arenas;
+extern alien_data *alternate_target;
 extern arena_struct *damp_arena, *damp_arenashow;
 extern int damp_arenashowon, damp_mat_loading, corridor_loading;
 extern arena_struct *g_current_arena;
-extern int song_bytes_left;
+
 
 
 
@@ -78,15 +95,14 @@ void continue_corr_load(void);
 
 
 
-
 extern badguy enemies[80];
 #include "camera.h"
 #include "motion.h"
 
-extern int eventState, scope_view, detail_toggle, camera_arena;
+extern int scope_view, detail_toggle, camera_arena;
 extern float climb, fall_pitch, damp_vpn;
 extern float damp_sshakex, damp_sshakey;
-extern Point3D eventPosition;
+
 
 extern Point3D camera_radius;
 arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
@@ -395,13 +411,12 @@ void BirdsEyeView(void)
 
 extern matdef **materials;
 
-extern int option_a, option_c, debug_enabled;
+extern int option_c, debug_enabled;
 extern int draw_flags;
 
 extern alien_data *damp_controlalien;
 
 extern Bullet bullets[3];
-extern arena_struct *draw_arena_current;
 extern struct Batch main_batch;
 
 
@@ -789,7 +804,6 @@ void change_alien_arena(alien_data *alien);
 void corridor_overlay_free(arena_struct *arena);
 void corridor_overlay_load(arena_struct *arena);
 
-extern int material_bytes_left;
 
 extern badguy enemies[80];
 
@@ -907,20 +921,6 @@ void force_material_load(void)
     do {
         if (enemy->overlaid && enemy->objlist) {
 /* Original line gap retained for the allocator diagnostic. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1914,7 +1914,7 @@ float tfire_score(BoundBox *box, Point3D *centre, float best, Point3D *hit,
 extern byte *scope_main;
 
 
-extern byte *scope_target_anim, *scope_overlay;
+extern byte *scope_overlay;
 
 
 
@@ -2032,7 +2032,8 @@ extern int g_sky_horizon_row, g_sky_offset, sky_texture_offset;
 extern int secondary_top, secondary_bottom, sky_texture_shifted;
 extern alien_data aliens[400], *free_alien;
 extern Fan fans[32], *free_fan;
-extern byte *scope_main, *bullet_camera_anim, *bomb_target;
+extern byte *scope_main;
+extern Animation *bullet_camera_anim;
 extern struct AlienAnim *healthIdle, *healthRun;
 extern struct AlienAnim *thumperAnim, *holoAnim, *holodamp_inflate_anim;
 extern struct AlienAnim *wmibAnim, *nukeAnim, *strikeAnim;
@@ -2238,15 +2239,15 @@ static void traversal_load(void)
 
     binfile_get_raw("SNIPERS1", &scope_main);
     binfile_get_file("SNIPERS2", &scope_overlay);
-    binfile_get_abb("SNIPERGA", &bullet_camera_anim);
+    binfile_get_abb("SNIPERGA", (byte **)&bullet_camera_anim);
     HUD_ReadBitmaps(thudnames);
     loading_update_one(++step, total);
     read_damp_anims();
     read_pickup_anims();
     loading_update_one(++step, total);
 
-    binfile_get_abb("BOMBTARG", &bomb_target);
-    binfile_get_abb("CROSS", &scope_target_anim);
+    binfile_get_abb("BOMBTARG", (byte **)&bomb_target);
+    binfile_get_abb("CROSS", (byte **)&scope_target_anim);
     binfile_get_raw("H150_I", (byte **)&healthIdle);
     binfile_get_raw("H150_R", (byte **)&healthRun);
     binfile_get_raw("SW_THUMP", (byte **)&thumperAnim);
@@ -2596,11 +2597,10 @@ static void traversal_load(void)
 
 
 
-
     mem_free(loading.pict, SOURCE, __LINE__);
 }
 
-extern int alternate_target, sky_mode, traversal_timer, input_active;
+extern int sky_mode, traversal_timer, input_active;
 #include "control_data.h"
 #include "mouse.h"
 void setup_material_textures(int);
@@ -2933,7 +2933,7 @@ void trav_damp_collide(void)
 
 void draw_target(void)
 {
-    draw_anim(299, 219, scope_target_anim + ((long *)scope_target_anim)[1]);
+    draw_anim(299, 219, (byte *)scope_target_anim + scope_target_anim->offset[0]);
     if (damp_loc.target_ticks < 999)
         damp_loc.target_ticks++;
 }
@@ -2948,7 +2948,6 @@ byte *current_scope_bitmap(void)
 extern int damp_fadedout, teethInFlight, damp_sliding;
 extern int code_pending, cheat_mask, cheat_mode;
 extern int last_white_flash, last_red_flash, double_buffered;
-extern unsigned *bg_time, *clip_time, *draw_time, *copy_time, *sync_time, *alien_time;
 extern char diagnostic_buffer[], bsp_message[];
 
 
@@ -3194,9 +3193,7 @@ void traversal_action(void)
 }
 
 #include "state.h"
-#include "win_api.h"
 #include "palette_win32.h"
-extern POINT sky_viewport, scope_origin, scope_size;
 extern TexUV null_uv;
 extern unsigned renderer_options;
 extern RGBQUAD palette_effect, overlay_colour;
@@ -3315,6 +3312,9 @@ void free_arena(arena_struct *arena)
 {
     if (arena->matlkup) {
 /* Original line gap retained for the allocator diagnostic. */
+
+
+
 
 
 
@@ -4101,6 +4101,7 @@ extern int stereo_eye;
 typedef struct { Point3D pos, rotation; float scale; } CameraKey;
 #pragma pack()
 extern CameraKey camera_keys[];
+
 void DRAW_SetSortType(int type);
 int find_named_enemy(char *name);
 void DRAW_objects(Object *, int, float *, int);

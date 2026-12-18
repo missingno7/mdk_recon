@@ -8,6 +8,18 @@
 #include <string.h>
 #include "inasm.h"
 
+/* Eight intervals of eight palette entries, followed by the black sentinel. */
+RampStop colour_ramp[] = {
+    { 90, 206, 222, 0 }, { 33, 123, 140, 8 }, { 8, 49, 123, 8 },
+    { 132, 165, 198, 8 }, { 140, 123, 132, 8 }, { 231, 198, 214, 8 },
+    { 132, 165, 198, 8 }, { 8, 49, 123, 8 }, { 90, 206, 222, 8 },
+    { 0, 0, 0, 0 }
+};
+int stream_frame = 0;
+Point3D stream_camera_up = { 0, 0, -1 };
+BLIT stream_planet_blit = { 0, 0, 0, 0, 64, 64, NULL, blit_skull_row, NULL };
+StreamSurface *stream_background_surface = NULL;
+
 /* 00433b50 */
 /* UNRESOLVED: shape */ void STREAM_init(void)
 {
@@ -125,19 +137,19 @@
         palette[i][2] = stream.lut[i * 3];
     }
     COL_GeneratePaletteTree(&bones_palette_tree, palette[0]);
-    lut[0] = colour_ramp[0][0];
-    lut[1] = colour_ramp[0][1];
-    lut[2] = colour_ramp[0][2];
+    lut[0] = colour_ramp[0].red;
+    lut[1] = colour_ramp[0].green;
+    lut[2] = colour_ramp[0].blue;
     n = 0;
     i = 0;
     while (i < 64) {
         n++;
-        lut[3] = colour_ramp[n][0];
-        lut[4] = colour_ramp[n][1];
-        lut[5] = colour_ramp[n][2];
+        lut[3] = colour_ramp[n].red;
+        lut[4] = colour_ramp[n].green;
+        lut[5] = colour_ramp[n].blue;
         if (!lut[3] && !lut[4] && !lut[5])
             break;
-        steps = colour_ramp[n][3];
+        steps = colour_ramp[n].steps;
         for (j = 0; j < steps; j++) {
             lut[6] = (lut[0] * (steps - j) + lut[3] * j) / steps;
             lut[7] = (lut[1] * (steps - j) + lut[4] * j) / steps;

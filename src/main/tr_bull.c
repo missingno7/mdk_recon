@@ -5,9 +5,11 @@
 #include "inasm.h"
 
 extern int stereo_eye;
-typedef struct { int frames, offset[1]; } Animation;
+#include "animation.h"
 extern Animation *bullet_camera_anim;
-extern int bullet_camera_left[2], bullet_camera_centre[2], bullet_camera_right[2];
+int bullet_camera_left[2] = { 72, 10 };
+int bullet_camera_centre[2] = { 228, 0 };
+int bullet_camera_right[2] = { 384, 10 };
 extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
 extern void set_eye(int);
 extern void sky_draw(int *, int *);

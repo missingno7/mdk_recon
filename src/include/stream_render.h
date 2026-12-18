@@ -139,7 +139,8 @@ extern byte menu_palette[768];
 extern StreamColour glass_rgba_or_stream_alpha[];
 extern byte *light_luts;
 extern char *hud_bitmap_names[];
-extern const byte colour_ramp[][4];
+typedef struct { byte red, green, blue, steps; } RampStop;
+extern RampStop colour_ramp[];
 
 typedef struct ColourTree ColourTree;
 extern ColourTree bones_palette_tree;

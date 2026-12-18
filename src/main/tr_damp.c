@@ -10,6 +10,28 @@
 int next_damp_anim;
 static int next_damp_animpri, roll_set;
 
+/* PS1 soundcycle, hang_zvals, hang_fvals and the base_k animation pointers. */
+int traversal_timer = 0;
+float climb_height[16] = {
+    .374f, .326f, .292f, .311f, .677f, 1.263f, 2.754f, 4.172f,
+    4.903f, 5.343f, 5.711f, 6.001f, 6.212f, 6.345f, 6.406f, 6.417f
+};
+float climb_offset[16] = {
+    .685f, .383f, .167f, .254f, .635f, 1.053f, .847f, .514f,
+    .170f, -.125f, -.501f, -.825f, -1.066f, -1.221f, -1.293f, -1.305f
+};
+byte *anim_bang = NULL, *anim_bflip = NULL, *anim_bslide = NULL;
+byte *anim_chute = NULL, *anim_chutec = NULL, *anim_crashl = NULL;
+byte *anim_fall = NULL, *anim_floatc = NULL, *anim_fslide = NULL;
+byte *anim_hang = NULL, *anim_idle = NULL, *anim_jump = NULL;
+byte *anim_land = NULL, *anim_lookd = NULL, *anim_looku = NULL;
+byte *anim_muzzf = NULL, *anim_rjmp = NULL, *anim_run = NULL;
+byte *anim_runfir = NULL, *anim_shot = NULL, *anim_side = NULL;
+byte *anim_slide = NULL, *anim_slip = NULL, *anim_spwep = NULL;
+byte *anim_still = NULL, *anim_surf = NULL, *anim_surfj = NULL;
+byte *anim_takeof = NULL, *anim_trn45 = NULL;
+int muzzle_frame = 0;
+
 void sniper_forceout(void)
 {
     if (!DAMP_VIEW.sniper_mode)

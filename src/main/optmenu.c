@@ -9,7 +9,7 @@
 static int menu_row;
 int mouse_column;
 extern int lock_controls;
-extern byte *saved_palette;
+byte *saved_palette = 0;
 
 
 

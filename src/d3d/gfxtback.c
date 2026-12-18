@@ -35,7 +35,7 @@ int g_sky_height;
 
 int g_sky_wrap_width;
 
-extern int backdrop_surface_count;
+int backdrop_surface_count = 0;
 extern unsigned green_mask_16;
 extern RenderSurface *render_target;
 extern int video_left, video_top;

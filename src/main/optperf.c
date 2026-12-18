@@ -168,7 +168,8 @@ void optperf_finit(void)
 
 
 
-extern float angle;
+int show_raw = 0;
+float angle = 0;
 
 
 
@@ -182,7 +183,6 @@ void gf_text(int clr, int x, int y, char *text);
 
 void optperf_diagnostics(void);
 void draw_diagnostic_lines(char *, int *, int *);
-extern int show_raw;
 
 extern int cpu_type;
 extern char game_version[];

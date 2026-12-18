@@ -21,18 +21,18 @@ static unsigned repeat_at;
 struct PreviewSize { int width, height; };
 typedef char SaveName[9];
 #pragma pack()
-extern int save_count, save_row, save_status, bad_save;
-extern SaveName *save_names;
-extern unsigned char *save_luts, *previews[6];
+int save_row = 0, save_top = 0, save_count = 0;
+SaveName *save_names = NULL;
+int save_status = 0;
 
 static struct PreviewSize preview_sizes[6];
 static struct { int level, health, deaths, state; } saved;
 static int save_mouse_active;
-extern int repeat_key;
-
-
-
-
+unsigned char *save_luts = NULL;
+int bad_save = 0;
+typedef unsigned char *PreviewImage;
+PreviewImage previews[6] = { NULL };
+int repeat_key = 0;
 
 
 
@@ -206,7 +206,6 @@ int key_repeat(int key, int pressed)
     return fire;
 }
 
-extern int save_top;
 extern Thumbnail save_preview;
 
 int key_character(int);

@@ -356,8 +356,17 @@ CHECK_SIZE(Damp, 724);
 CHECK_SIZE(Camera, 212);
 CHECK_SIZE(More, 52);
 
-extern Packet packetTable[32];
-extern int quietSave, num_arenas;
+Demo demo = { 0 };
+int quietSave = 0;
+Packet packetTable[32] = {
+    { PK_DEMO, 0 }, { PK_DEND, 0 }, { PK_KEYS, sizeof(demo.data) }, { PK_RATE, 4 },
+    { PK_SAVE, 2 }, { PK_SEND, 0 }, { PK_GAME, sizeof(Game) }, { PK_THMB, sizeof(Thumbnail) },
+    { PK_MORE, sizeof(More) }, { PK_PLAY, sizeof(Player) }, { PK_DAMP, sizeof(Damp) },
+    { PK_CAME, sizeof(CameraView) }, /* Legacy camera prefix, before the three scale floats. */
+    { PK_AREN, sizeof(arena_struct) }, { PK_ALIE, sizeof(alien_data) },
+    { PK_FAND, sizeof(Fan) }, { PK_BULL, sizeof(Bullet) }
+};
+extern int num_arenas;
 extern int scope_view, sky_mode, eventState;
 
 extern Point3D eventPosition;
@@ -371,7 +380,10 @@ extern Bullet bullets[3];
 
 
 
-extern byte floorFace[], floorPlane[];
+#include "bsp.h"
+Triangle floorFace = { 0, 1, 2, -1 };
+Plane3D floorPlane = { 0, 0, 1, 0 };
+FILE *saveFile = NULL;
 
 extern alien_data *get_free_alien(arena_struct *arena);
 extern Fan *FAN_GetNewFan(arena_struct *arena);
@@ -579,8 +591,8 @@ void do_create_alien(alien_data *a)
     for (i = 0; i < 4; i++)
         LOAD_SCRIPT(a->gosubsl[i]);
     LOAD_ID(a->gluealien);
-    if (a->standface) a->standface = floorFace;
-    if (a->standplane) a->standplane = floorPlane;
+    if (a->standface) a->standface = &floorFace;
+    if (a->standplane) a->standplane = &floorPlane;
     LOAD_ID(a->buddy);
     LOAD_ARENA(a->newarena);
     if (a->flags & 0x200000)
@@ -712,8 +724,8 @@ int SAVE_ReadTravData(void)
     LOAD_ID(damp_loc.platform_object);
     for (i = 0; i < 16; i++)
         damp_loc.overlay_sounds[i] = NULL;
-    if (damp_loc.on_floor) damp_loc.on_floor = floorFace;
-    if (damp_loc.standplane) damp_loc.standplane = floorPlane;
+    if (damp_loc.on_floor) damp_loc.on_floor = &floorFace;
+    if (damp_loc.standplane) damp_loc.standplane = &floorPlane;
     LOAD_ID(damp_loc.decoy);
     LOAD_ID(damp_loc.interesting_bomb);
     LOAD_ID(damp_loc.touched_objects);

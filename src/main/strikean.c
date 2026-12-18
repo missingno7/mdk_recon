@@ -16,7 +16,8 @@
 
 extern void *strikeAnim;
 extern byte *scope_main;
-extern int sky_viewport[];
+#include "win_api.h"
+extern POINT sky_viewport;
 void strike_fade_out(int, byte *);
 void strike_fade_in(int, byte *);
 void SOUND_PauseAllButMusic(void);
@@ -30,7 +31,7 @@ void animate_alien(alien_data *);
 void save_stereo_camera(void);
 void restore_stereo_camera(void);
 void set_eye(int);
-void sky_draw(int, int *);
+void sky_draw(POINT *, const POINT *);
 int setup_alien_draw(alien_data *alien);
 void destroy_alien_quiet(alien_data *alien);
 void present_indexed_frame(byte *);
@@ -127,7 +128,7 @@ void airstrike_anim(int opt)
                     set_eye(1);
                 }
             } else if (eye == 1) break;
-            sky_draw(0,sky_viewport);
+            sky_draw(0, &sky_viewport);
             begin_scene();
             begin_batch(&main_batch);
             setup_alien_draw(plane);

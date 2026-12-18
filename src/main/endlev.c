@@ -19,8 +19,12 @@ typedef struct BspNode {
     short oppidx;
     void *pospvs, *negpvs, *front, *rear;
 } BspNode;
+#pragma pack()
+
+#include "endlev.h"
 extern float movement_or_cursor;
 
+ENDLEV endlev = { 0 };
 
 
 
@@ -38,45 +42,41 @@ extern float movement_or_cursor;
 
 
 
-typedef struct endpolyrec {
-    struct endpolyrec *next;
-    Triangle *mytri;
-    arena_struct *arena;
-    float z;
-} EndPolyRec;
 
-typedef struct bsp_object {
-    struct bsp_object *next;
-    void (*func)(struct bsp_object *);
-    float avgz;
-    int flags;
-} BspObject;
 
-typedef struct endpoly {
-    BspObject BspObj;
-    struct endpoly *next;
-    Triangle me;
-    Point3D vertices[4];
-    arena_struct *arena;
-    int (*fn)(struct endpoly *);
-    float angvel, vel[3];
-    float *tumble;
-} EndPoly;
 
-typedef struct endlev {
-    unsigned char *ReservedMem;
-    EndPolyRec *FreePolyRec;
-    EndPoly *FreePoly;
-    EndPolyRec SortedPolyRecs;
-    EndPoly EndPolys;
-    int finished, ntri, maxendpolys, nFreePolys;
-    Point3D cpos;
-    float maxarea, maxmovedht, angvel_accel, z_accel;
-    unsigned char startlut[768], lut[768];
-    int fadetowhite;
-} ENDLEV;
-#pragma pack()
-extern ENDLEV endlev;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 float tumbleMatrices[8][12];
 extern arena_struct *damp_arena, *damp_arenashow, *draw_arena_current;
 extern int damp_arenashowon, damp_mat_loading;

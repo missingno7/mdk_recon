@@ -43,9 +43,8 @@ extern void tcmd_alien(alien_data *), tpath_alien(alien_data *), toper_alien(ali
 extern void tgrav_alien(alien_data *), tinertia_alien(alien_data *), animate_alien(alien_data *);
 extern void MDK_UpdateGameTimer(void);
 extern void CHUNK_ProcessChunkList(arena_struct *), FAN_HandleFans(arena_struct *);
-extern void save_stereo_camera(void), restore_stereo_camera(void), set_eye(int), sky_draw(int, int *), draw_hud(void);
+extern void save_stereo_camera(void), restore_stereo_camera(void), set_eye(int), draw_hud(void);
 extern int stereo, double_buffered;
-extern int sky_viewport[];
 extern byte palette_changed;
 #include "palette.h"
 extern void move_video_view(long, long, long, long);
@@ -71,6 +70,10 @@ void muse_draw_arena(arena_struct *arena);
 float cutscene_camera, last_zang, last_camdist;
 Point3D last_pos;
 #define last_vpn cutscene_camera
+
+#include "win_api.h"
+extern void sky_draw(POINT *, const POINT *);
+extern POINT sky_viewport;
 
 void cinematic_init(void)
 {
@@ -391,7 +394,7 @@ void muse_action(void)
                 set_eye(1);
             }
         } else if (i == 1) break;
-        if (drawscreen) sky_draw(0, sky_viewport);
+        if (drawscreen) sky_draw(0, &sky_viewport);
         muse_draw_arena(damp_loc.player_arena);
         draw_hud();
     }

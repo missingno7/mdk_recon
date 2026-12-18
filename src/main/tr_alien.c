@@ -1480,6 +1480,7 @@ byte *cmdtab_get_arena_control(char *name)
 
 static char *toothSound = "DROP";
 char *levelSound = "NUKE";
+alien_data *alternate_target = NULL;
 extern AlienAnim *healthIdle, *healthRun, *wmibAnim, *nukeAnim, *holoAnim, *thumperAnim;
 extern ssam *healthSound;
 extern int air_strike;
