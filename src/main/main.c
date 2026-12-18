@@ -375,9 +375,9 @@ void ReadNPickups(void);
 void report_error(char *);
 void report_debug_errors(void);
 void ClearScratch(void);
-int check_cd(void);
+int verify_cd(void);
 
-/* UNRESOLVED: Oracle patch at 00402945 replaces the check_cd call (Q1). */
+/* UNRESOLVED: Oracle patch at 00402945 replaces the verify_cd call (Q1). */
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)
 {
     char path[100];
@@ -440,7 +440,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     timer_init();
     gf_font_init();
 
-    if (state.check_disc && !check_cd())
+    if (state.check_disc && !verify_cd())
         goto done;
     if (!state.debug_enabled) {
         file = mdk_fopen_cd("MISC\\FONTG.FTI", "rb");

@@ -15,8 +15,8 @@ int cd_drive;
 void find_cd_drive(void);
 int cd_dialog(void);
 
-/* UNRESOLVED: boundary needs review */
-int check_cd(void)
+/* No live caller (D14): the boundary is reviewed (D51). Mac name. */
+int verify_cd(void)
 {
     int quit = 0;
     for (;;) {

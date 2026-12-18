@@ -29076,6 +29076,16 @@
    "provenance": "promote / src/share/gifwrite.c",
    "evidence": "src/share/gifwrite.c gif_write_byte_ full extent 44"
   },
+  "gif_write_bytes": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00420040",
+   "scope": "src/share/gifwrite.c",
+   "status": "matched",
+   "tu": "src/share/gifwrite.c",
+   "provenance": "promote / src/share/gifwrite.c",
+   "evidence": "src/share/gifwrite.c gif_write_bytes_ full extent 36"
+  },
   "gif_write_word": {
    "aliases": [],
    "kind": "func",
@@ -30884,6 +30894,15 @@
    "tu": "src/main/intro.c",
    "provenance": "promote / src/main/intro.c",
    "evidence": "src/main/intro.c intro_frame_ full extent 212"
+  },
+  "intro_init": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004217a0",
+   "status": "matched",
+   "tu": "src/main/intro.c",
+   "provenance": "promote / src/main/intro.c",
+   "evidence": "src/main/intro.c intro_init_ full extent 100"
   },
   "intro_playmate": {
    "aliases": [],
@@ -32834,8 +32853,8 @@
    "va": "00423448",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00423448 load_overlay high | src/main/loadmto.c mto_begin_arena_ full extent 236",
-   "provenance": "original",
+   "evidence": "src/main/loadmto.c load_overlay_ full extent 236",
+   "provenance": "promote / src/main/loadmto.c",
    "aliases": [
     "mto_begin_arena"
    ],
@@ -32863,8 +32882,8 @@
    "va": "00423380",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00423380 load_overlay_alloc high | src/main/loadmto.c mto_alloc_arena_buffer_ full extent 160",
-   "provenance": "original",
+   "evidence": "src/main/loadmto.c load_overlay_alloc_ full extent 160",
+   "provenance": "promote / src/main/loadmto.c",
    "aliases": [
     "mto_alloc_arena_buffer"
    ],
@@ -32892,8 +32911,8 @@
    "va": "004232bc",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004232bc load_overlay_init high | src/main/loadmto.c mto_open_ full extent 196",
-   "provenance": "original",
+   "evidence": "src/main/loadmto.c load_overlay_init_ full extent 196",
+   "provenance": "promote / src/main/loadmto.c",
    "aliases": [
     "mto_open"
    ],
@@ -38362,8 +38381,8 @@
    "va": "004235b4",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#004235b4 get_overlay_data medium | src/main/loadmto.c mto_arena_buffer_ full extent 12",
-   "provenance": "label",
+   "evidence": "src/main/loadmto.c mto_arena_buffer_ full extent 12",
+   "provenance": "promote / src/main/loadmto.c",
    "aliases": [],
    "tu": "src/main/loadmto.c",
    "previous": {
@@ -38408,8 +38427,8 @@
    "va": "00423420",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00423420 load_overlay_finit medium | src/main/loadmto.c mto_close_ full extent 40",
-   "provenance": "label",
+   "evidence": "src/main/loadmto.c mto_close_ full extent 40",
+   "provenance": "promote / src/main/loadmto.c",
    "aliases": [],
    "tu": "src/main/loadmto.c",
    "previous": {
@@ -38436,12 +38455,21 @@
     "evidence": "research/mac/pc_names.csv#00423420 load_overlay_finit medium"
    }
   },
+  "mto_file": {
+   "aliases": [],
+   "kind": "func",
+   "va": "004232b0",
+   "status": "matched",
+   "tu": "src/main/loadmto.c",
+   "provenance": "promote / src/main/loadmto.c",
+   "evidence": "src/main/loadmto.c mto_file_ full extent 12"
+  },
   "mto_load_arena_chunk": {
    "va": "00423540",
    "kind": "func",
    "status": "matched",
-   "evidence": "research/mac/pc_names.csv#00423540 load_overlay_more medium | src/main/loadmto.c mto_load_arena_chunk_ full extent 116",
-   "provenance": "label",
+   "evidence": "src/main/loadmto.c mto_load_arena_chunk_ full extent 116",
+   "provenance": "promote / src/main/loadmto.c",
    "aliases": [],
    "tu": "src/main/loadmto.c",
    "previous": {
@@ -41710,8 +41738,8 @@
    "va": "00423534",
    "status": "matched",
    "tu": "src/main/loadmto.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#00423534 overlay_load_getleft high | src/main/loadmto.c mto_remaining_ full extent 12",
+   "provenance": "promote / src/main/loadmto.c",
+   "evidence": "src/main/loadmto.c overlay_load_getleft_ full extent 12",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -53354,10 +53382,20 @@
    "kind": "func",
    "va": "00479160",
    "aliases": [],
-   "status": "original-candidate",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#00479160 verify_cd medium",
-   "name_class": "original-candidate"
+   "status": "matched",
+   "provenance": "promote / src/main/cdcheck.c",
+   "evidence": "src/main/cdcheck.c verify_cd_ full extent 136",
+   "name_class": "original-candidate",
+   "tu": "src/main/cdcheck.c",
+   "previous": {
+    "kind": "func",
+    "va": "00479160",
+    "aliases": [],
+    "status": "original-candidate",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#00479160 verify_cd medium",
+    "name_class": "original-candidate"
+   }
   },
   "verify_copy_level": {
    "aliases": [

@@ -1061,3 +1061,37 @@ moves are not distinguishable from the bytes alone because the original moves fu
 routine per instruction pair or a macro. Joining the setter with the truncate routine also fits. This is the most plausible
 reconstruction available, not proof of the original text. The two added moves are argument and result transfer, not C replaced by
 assembly; D49's other routines and the D45/D50 headers are unchanged.
+## D51 (approved by the user 2026-12-18): named review of uncalled game functions
+
+**Approval scope.** The owner approved seven functions by name: parse_ctl_init, gif_write_bytes, intro_init, mto_file, MemError,
+dsb_volume, verify_cd. "The absence of an incoming reference is not sufficient reason to reject an otherwise well-supported
+reconstruction." It is a narrow exception after D46, not a general rule; the two functions that need new units (00415540, 00416d00)
+and the runtime member `__matherr` (0048420e) are separate investigations.
+
+**Mechanism.** config/uncalled_reviews.json names each function's VA, end, TU, public, unit evidence and sibling evidence.
+tools/funcmap.py `apply_uncalled_reviews` re-checks every entry against the image on each run and refuses (stale review) unless the
+inventory row is a still-held game function (not third-party, not eligible, no conflict, no prior evidence) with no caller and no
+pointer, a paragraph-aligned `55 89 e5` start after zero fill from the previous extent, its own `ret` plus at most owned fill
+(empty, 90, 8bc0, 8d4000) as the end, and the next inventory entry there. tools/compare.py grants the held boundary only to the
+named public in the named TU; the same bytes in another unit or under another name stay held. Every byte, fixup, peer and data
+check is unchanged. The result is identity and extent: the row's evidence reads "D51 reviewed uncalled function", and the dashboard
+keeps listing these as held entries, so nothing claims they run. tools/test_gate.py `test_d51_uncalled_reviews` refuses a wrong
+end, an interior address, an ordinary called function, a D46 entry, an unreviewed uncalled function, an entry without a unit or
+without sibling evidence, another decision name, and a wrong unit or public at the gate.
+
+**Evidence per function** (research/dead/REPORT.md; each entry repeats it in short):
+| VA | public | unit evidence | siblings |
+|---|---|---|---|
+| 00420040 | gif_write_bytes_ | fwrite to gifwrite's static FILE 00574c30, read by the next helpers | DOS demo 27c70, called by the GIF87a writer |
+| 004217a0 | intro_init_ | MemAllocMsg with intro.c's path at line 246; the next function frees at 261 | intro's static fire buffer 0057ebdc |
+| 004232b0 | mto_file_ | returns the FILE that load_overlay_init writes | MDK95 41a840, MDK3DFX 41b6a0 |
+| 00479160 | verify_cd_ | CD_NONE/MDK strings, find_cd_drive and cd_dialog calls | Mac verify_cd__Fv; WinMain's patched site would call it (D14) |
+verify_cd is the catalog's Mac name; the PC spelling check_cd in cdcheck.c and main.c was ours and is renamed (no byte changes).
+
+**Published 2026-12-18: four.** The other three compile exactly and pass their reviews, but completing their units closes a D39
+interval with storage that our source does not yet define, and D39 refuses to drop the neighbours' bindings:
+- MemError_ completes mem.c: the BSS from mem.c to optsave.c must then fill 0057ec8c..0057f2b0 (1,572 B); message_time,
+  message_zoom and message_queue are catalogued there but appear in no source.
+- parse_ctl_init_ completes control.c: 28 unreferenced bytes 004d4e14..004d4e30 between col_lut.c and cyl_coll.c.
+- dsb_volume_ completes winsound.c and loses its own consumer 0046ec98.
+Their entries and source comments are kept in build/p4/d51/ until the data is found; they need no further approval.

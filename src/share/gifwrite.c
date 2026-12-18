@@ -38,7 +38,7 @@ static int a_count;
 static int n_bits, maxbits, maxcode, free_ent, clear_flg;
 static int cur_accum, cur_bits, out_count;
 
-/* UNRESOLVED: held */
+/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 __inline void gif_write_bytes(int count, void *data)
 {
     fwrite(data, 1, count, file);

@@ -236,7 +236,7 @@ static byte *fire;
 
 
 
-/* UNRESOLVED: boundary needs review */
+/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 void intro_init(void)
 {
     unsigned char *p;

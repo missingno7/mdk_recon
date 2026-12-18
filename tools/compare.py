@@ -470,7 +470,10 @@ class Comparison:
                     row["problems"].append(f"extent {hi-lo} != {entry['size']}")
                 if not entry["eligible"]:
                     row["held"] = True
-                    if entry.get("held_evidence"):
+                    if entry.get("held_evidence") and (
+                            # D51 reviews name their unit and public.
+                            "review_tu" not in entry or (entry["review_tu"]==self.tu
+                                                         and entry["review_public"]==name)):
                         row["held-boundary"] = entry["held_evidence"]
                     elif (va==0x40b438 and name=="ENDLEV_PlacePolys_"
                           and self.endlev_tail(endlev_owner,si,lo)):

@@ -12,6 +12,7 @@ from common import BUILD, CONFIG, INFRA, dump_json, load_json, scratch, sha256_b
 
 SNAPSHOT = CONFIG / "functions.json"
 HELD_REVIEWS = CONFIG / "held_reviews.json"
+UNCALLED_REVIEWS = CONFIG / "uncalled_reviews.json"
 EXPORT = BUILD / "ghidra/export.csv"
 PROPOSED = INFRA / "functions_proposed.json"
 
@@ -156,6 +157,43 @@ def apply_held_reviews(funcs, review):
                 or f["end_evidence"].split("+")[0] != "ret" or not row["public"] or not row["evidence"]):
             raise ValueError(f"stale held review at {va}")
         f["held_evidence"] = f"D46 public counterpart {row['public']}"
+
+
+FILL = ("", "90", "8bc0", "8d4000")
+
+
+def apply_uncalled_reviews(img, funcs, review):
+    """D51: a named review admits the boundary of an uncalled game function; it says nothing about reachability.
+
+    Every entry is re-checked against the image on each run, and only a still-held game function with no caller,
+    no pointer and no conflict qualifies: paragraph-aligned frame start after zero fill from the previous extent,
+    own terminal plus at most owned fill, and the next inventory entry at the end. The reviewed TU is bound too.
+    """
+    if review["decision"] != "D51" or not review["evidence"]:
+        raise ValueError("incomplete uncalled review")
+    order = sorted(funcs)
+    for va, row in review["entries"].items():
+        start = int(va, 16)
+        f = funcs.get(start)
+        if not f:
+            raise ValueError(f"stale uncalled review at {va}")
+        end, code_end = int(f["end"], 16), int(f["code_end"], 16)
+        i = order.index(start)
+        prev = funcs[order[i-1]] if i else None
+        gap = start-int(prev["end"], 16) if prev else -1
+        if (f["va"] != va or f["end"] != row["end"] or f["kind"] != "function" or f["eligible"]
+                or f.get("provenance") or f.get("range_conflicts") or f.get("held_evidence")
+                or f["callers"] or f["ptr_refs"] or f["end_evidence"].split("+")[0] != "ret"
+                or start % 16 or img.read_va(start, 3).hex() != "5589e5"
+                or not 0 <= gap < 16 or (gap and any(img.read_va(start-gap, gap)))
+                or not 0 <= end-code_end <= 3 or img.read_va(code_end, end-code_end).hex() not in FILL
+                or end not in funcs
+                or not all(row.get(k) for k in ("tu", "public", "unit", "siblings"))
+                or not row["tu"].startswith("src/") or not row["public"].endswith("_")):
+            raise ValueError(f"stale uncalled review at {va}")
+        f["held_evidence"] = f"D51 reviewed uncalled function {row['public']}"
+        f["review_tu"] = row["tu"]
+        f["review_public"] = row["public"]
 
 
 def apply_asm_reviews(funcs, spans, reviews):
@@ -569,6 +607,7 @@ def inventory(img, path=SNAPSHOT):
                     f["held_evidence"] = previous["va"]+" terminal + alignment"
         previous = f
     apply_held_reviews(funcs, load_json(HELD_REVIEWS))
+    apply_uncalled_reviews(img, funcs, load_json(UNCALLED_REVIEWS))
     for s in data["spans"]:
         if s["kind"]=="data-in-code" and "owner" in s:
             a,b = int(s["va"],16),int(s["end"],16)

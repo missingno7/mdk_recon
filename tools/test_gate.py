@@ -900,8 +900,9 @@ class Proof(unittest.TestCase):
         off = next(o for n,i,o,l in mod.publics if n=="flic_byte_run_")
         mod.segments[1].data[off+0x6a] ^= 1
         self.assertEqual(reader()["status"],"DIFF")
+        # No automatic boundary rule covers these uncalled functions; only their D51 review does.
         for va in (0x4082f0,0x479160,0x420040,0x4217a0,0x4232b0):
-            self.assertNotIn("held_evidence",self.funcs[va])
+            self.assertTrue(self.funcs[va].get("held_evidence","D51 ").startswith("D51 "))
 
     def test_d46_held_reviews(self):
         review = load_json(funcmap.HELD_REVIEWS)
@@ -916,6 +917,40 @@ class Proof(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"stale held review"):
                 funcmap.apply_held_reviews({k:{n:v for n,v in f.items() if n!="held_evidence"}
                                             for k,f in self.funcs.items()},bad)
+
+    def test_d51_uncalled_reviews(self):
+        review = load_json(funcmap.UNCALLED_REVIEWS)
+        names = {va for va,f in self.funcs.items() if f.get("held_evidence","").startswith("D51")}
+        self.assertEqual(names,{0x420040,0x4217a0,0x4232b0,0x479160})
+        self.assertEqual(names,{int(va,16) for va in review["entries"]})
+        self.assertTrue(all(not self.funcs[va]["eligible"] and not self.funcs[va]["callers"] for va in names))
+        clean = lambda: {k:{n:v for n,v in f.items() if n not in ("held_evidence","review_tu","review_public")}
+                         for k,f in self.funcs.items()}
+        good = review["entries"]["004232b0"]
+        bad_entries = [
+            ("004232b0",dict(good,end="004232bd")),          # wrong end
+            ("004232b4",dict(good,end="004232bc")),          # inside a function: not an inventory start
+            ("00424550",dict(good,end="00424558")),          # an ordinary called function
+            ("00485e80",dict(good,end="00485e95")),          # a D46 third-party entry
+            ("00415540",dict(good,end="00415614")),          # an uncalled function nobody reviewed with this TU
+            ("004232b0",dict(good,tu="")),                   # no unit
+            ("004232b0",dict(good,siblings="")),             # no independent evidence
+        ]
+        for va,row in bad_entries:
+            funcs = clean()
+            with self.assertRaisesRegex(ValueError,"stale uncalled review"):
+                funcmap.apply_uncalled_reviews(self.img,funcs,dict(review,entries={va:row}))
+        with self.assertRaisesRegex(ValueError,"incomplete uncalled review"):
+            funcmap.apply_uncalled_reviews(self.img,clean(),dict(review,decision="D46"))
+        # The review binds its unit and public: the same bytes in another unit stay held.
+        mod,at = self.vector("src/main/loadmto.c",0x4232b0,0x4235b4)
+        row = lambda funcs: next(r for r in compare.Comparison(mod,self.img,funcs,{},at,tu="src/main/loadmto.c").reports()
+                                 if r["va"]==0x4232b0)
+        self.assertTrue(row(self.funcs)["held-boundary"].startswith("D51"))
+        for key,value in (("review_tu","src/main/loadmats.c"),("review_public","mto_open_")):
+            funcs = dict(self.funcs)
+            funcs[0x4232b0] = dict(self.funcs[0x4232b0],**{key:value})
+            self.assertNotIn("held-boundary",row(funcs))
 
     def test_inventory_replacement(self):
         base = promote.baseline()

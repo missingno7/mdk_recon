@@ -12,7 +12,7 @@ static byte *g_mto_buffer_cursor;
 byte *g_arena_buffer;
 int g_mto_arena_count;
 
-/* UNRESOLVED: boundary needs review */
+/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 FILE *mto_file(void)
 {
     return g_mto_file;
