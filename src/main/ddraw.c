@@ -21,9 +21,9 @@ extern int force_software, force_hel, double_buffered;
 extern int video_left, video_top;
 extern void *text_font;
 extern char diagnostic_buffer[];
-extern unsigned pack_rgb565(byte, byte, byte);
-extern unsigned pack_rgb555(byte, byte, byte);
-extern unsigned (*pack_color)(byte, byte, byte);
+extern unsigned short pack_rgb565(byte, byte, byte);
+extern unsigned short pack_rgb555(byte, byte, byte);
+extern unsigned short (*pack_color)(byte, byte, byte);
 
 DirectDraw *direct_draw = NULL;
 DirectDraw2 *direct_draw2 = NULL;

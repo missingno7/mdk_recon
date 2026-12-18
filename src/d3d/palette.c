@@ -9,14 +9,14 @@ extern LPDIRECTDRAWPALETTE direct_draw_palette;
 extern RGBQUAD palette_rgb[256];
 RGBQUAD palette_effect = {0};
 extern int palette_dirty_count, palette_dirty_start;
-extern unsigned (*pack_color)(byte, byte, byte);
+extern unsigned short (*pack_color)(byte, byte, byte);
 
-unsigned pack_rgb565(byte red, byte green, byte blue)
+unsigned short pack_rgb565(byte red, byte green, byte blue)
 {
     return ((red & 0xf8) << 8) | ((green & 0xfc) << 3) | (blue >> 3);
 }
 
-unsigned pack_rgb555(byte red, byte green, byte blue)
+unsigned short pack_rgb555(byte red, byte green, byte blue)
 {
     return ((red & 0xf8) << 7) | ((green & 0xf8) << 2) | (blue >> 3);
 }
@@ -275,23 +275,23 @@ void flush_palette(void)
     palette_dirty_count = palette_dirty_start = 0;
 }
 
-/* UNRESOLVED: relocation sites differ */
+/* pack_color returns a word. How the channel copies share their two word temporaries is inferred:
+   it decides the stack homes, and the original grouping is not recoverable from the evidence. */
 void set_palette_range(int start, int count, byte *source)
 {
-    RGBQUAD *entry;
-    unsigned short *remap;
     int i;
-
-    entry = palette_rgb;
-    entry += start;
-    remap = palette_remap;
-    remap += start;
+    RGBQUAD *entry = palette_rgb + start;
+    unsigned short *remap = palette_remap + start;
+    unsigned short red_blue, green;
 
     for (i = 0; i < count; i++) {
         *remap = pack_color(source[0], source[1], source[2]);
-        entry->rgbRed = *source++;
-        entry->rgbGreen = *source++;
-        entry->rgbBlue = *source++;
+        red_blue = *source++;
+        entry->rgbRed = red_blue;
+        green = *source++;
+        entry->rgbGreen = green;
+        red_blue = *source++;
+        entry->rgbBlue = red_blue;
         entry++;
         remap++;
     }

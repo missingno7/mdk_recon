@@ -46631,23 +46631,32 @@
   "set_palette_range": {
    "va": "004709d8",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "src/main/traverse.c activate_arena_ field 00419dc1, addend 00000000",
-   "provenance": "promote / src/main/traverse.c",
+   "status": "matched",
+   "evidence": "src/d3d/palette.c set_palette_range_ full extent 176",
+   "provenance": "promote / src/d3d/palette.c",
    "aliases": [],
-   "tu": "src/main/traverse.c",
+   "tu": "src/d3d/palette.c",
    "previous": {
     "va": "004709d8",
     "kind": "func",
-    "status": "label",
-    "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:62)",
-    "provenance": "research/labels",
-    "aliases": []
-   },
-   "witness": {
-    "public": "activate_arena_",
-    "site": 4300225,
-    "target": 4655576
+    "status": "hypothesis",
+    "evidence": "src/main/traverse.c activate_arena_ field 00419dc1, addend 00000000",
+    "provenance": "promote / src/main/traverse.c",
+    "aliases": [],
+    "tu": "src/main/traverse.c",
+    "previous": {
+     "va": "004709d8",
+     "kind": "func",
+     "status": "label",
+     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:62)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "activate_arena_",
+     "site": 4300225,
+     "target": 4655576
+    }
    }
   },
   "set_stereo_distance": {

@@ -77,7 +77,7 @@ typedef char SurfaceDescSize[sizeof(SurfaceDesc) == 108 ? 1 : -1];
 extern StreamDirectDraw *direct_draw;
 extern StreamSurface *stream_background_surface, *render_target;
 extern byte texture_palette[256][3];
-extern unsigned short (*pack_color)(int, int, int);
+extern unsigned short (*pack_color)(byte, byte, byte);
 extern int video_left, video_top, stereo_offset;
 extern int stream_frame;
 const char *d3d_error_string(long);

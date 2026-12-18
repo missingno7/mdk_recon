@@ -10171,8 +10171,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "51aa2274b339ec506997aade688798a31876732de84e418b66f942eefeca30f8",
-   "preprocessed_sha256": "85985dc20c18cc11202bd3c1a847fab021b80615c0ca0cabb2b581787a02a2d5",
+   "source_sha256": "9e4c50379fd654996362e7072156aa7eddc975c6dfa7c835a4c1ed2949e4ecbb",
+   "preprocessed_sha256": "8d1b3a7b7072346a7fee2108bddece5e9ac38e0e6c7b6014d8f528e5d5927a92",
    "functions": {
     "pack_rgb565_": {
      "va": "004701d0",
@@ -10222,6 +10222,11 @@
     "flush_palette_": {
      "va": "004708b0",
      "size": 296,
+     "local": false
+    },
+    "set_palette_range_": {
+     "va": "004709d8",
+     "size": 176,
      "local": false
     },
     "set_palette_effect_": {
@@ -11353,8 +11358,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "e213593a51ea21066a859a115b011316eabeb721ba1167a95d56c7a8bbe64bde",
-   "preprocessed_sha256": "027a245b8fa70b9fc582099adfe11065636e21e068e9c02745c245561fc87c17",
+   "source_sha256": "afc96dc4a2952b29266614137a1764a3f9e763d22b6e3d63564ad02776701e49",
+   "preprocessed_sha256": "4956a8bf62704f38e55376ec751aaa25c1fc4cec6bfab44824015fb787cbd8e4",
    "functions": {
     "start_screen_display_": {
      "va": "00473d10",
@@ -15620,7 +15625,7 @@
     ]
    },
    "source_sha256": "d5e7fe840db01be188edf908bea66d0f9016cb52d7a4cfafb80be6e4b8c6a195",
-   "preprocessed_sha256": "86307b568c3b86071ea1b8168ba3974e44d956ab36f09cf029679fc2b1348fff",
+   "preprocessed_sha256": "5fd7d1e83727c14b13d8daad690b37e17f31b3a442259cbc4f54c412a4f70995",
    "functions": {
     "STREAM_GetAlien_": {
      "va": "004347b0",
@@ -63969,7 +63974,7 @@
   "00473d20": {
    "tu": "src/main/ddraw.c",
    "public": "_enumerate_draw_driver@16",
-   "source_sha256": "e213593a51ea21066a859a115b011316eabeb721ba1167a95d56c7a8bbe64bde",
+   "source_sha256": "afc96dc4a2952b29266614137a1764a3f9e763d22b6e3d63564ad02776701e49",
    "base": "00582a90",
    "size": 2960,
    "alignment": 16,
@@ -63990,7 +63995,7 @@
   "00473ebc": {
    "tu": "src/main/ddraw.c",
    "public": "init_direct_draw_",
-   "source_sha256": "e213593a51ea21066a859a115b011316eabeb721ba1167a95d56c7a8bbe64bde",
+   "source_sha256": "afc96dc4a2952b29266614137a1764a3f9e763d22b6e3d63564ad02776701e49",
    "base": "00582a90",
    "size": 2960,
    "alignment": 16,
@@ -64011,7 +64016,7 @@
   "004743ac": {
    "tu": "src/main/ddraw.c",
    "public": "lockFrame_",
-   "source_sha256": "e213593a51ea21066a859a115b011316eabeb721ba1167a95d56c7a8bbe64bde",
+   "source_sha256": "afc96dc4a2952b29266614137a1764a3f9e763d22b6e3d63564ad02776701e49",
    "base": "00582a90",
    "size": 2960,
    "alignment": 16,
@@ -64032,7 +64037,7 @@
   "00474450": {
    "tu": "src/main/ddraw.c",
    "public": "unlockFrame_",
-   "source_sha256": "e213593a51ea21066a859a115b011316eabeb721ba1167a95d56c7a8bbe64bde",
+   "source_sha256": "afc96dc4a2952b29266614137a1764a3f9e763d22b6e3d63564ad02776701e49",
    "base": "00582a90",
    "size": 2960,
    "alignment": 16,
