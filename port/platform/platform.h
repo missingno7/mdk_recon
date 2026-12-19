@@ -2,9 +2,18 @@
 #ifndef MDK_PLATFORM_H
 #define MDK_PLATFORM_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 enum { MDK_SCREEN_WIDTH = 640, MDK_SCREEN_HEIGHT = 480 };
+
+typedef struct {
+    bool enhanced, linear, depth, full_size, fullscreen;
+    int scale, samples, anisotropy, vsync, width, height;
+} VideoOptions;
+
+extern VideoOptions video;
+void mdk_video_option(const char *name, const char *value);
 
 int mdk_platform_open(const char *title, char *err, unsigned err_size);
 void mdk_platform_close(void);

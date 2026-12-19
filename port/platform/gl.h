@@ -1,0 +1,23 @@
+#ifndef MDK_GL_H
+#define MDK_GL_H
+
+#include "render.h"
+
+extern bool gl_enabled;
+SDL_Window *gl_open(const char *title, SDL_WindowFlags flags, int vsync);
+void gl_close(void);
+void gl_cpu_access(const Uint16 *pixels);
+void gl_repaint(void);
+void gl_compose(void);
+void gl_present(void);
+SDL_Surface *gl_capture(void);
+void gl_begin_scene(void);
+void gl_triangle(const SDL_Vertex triangle[3], const float depth[3], unsigned texture,
+                 bool sky, bool blend, bool projected);
+void gl_line(const struct Vertex *a, const struct Vertex *b, SDL_FColor ca, SDL_FColor cb, bool edge);
+
+unsigned gl_upload(const TextureSlot *slot, const Uint32 palette[256], SDL_Surface *scaled);
+void gl_release(unsigned texture);
+unsigned texture_gl_image(TextureSlot *slot);
+
+#endif

@@ -12,7 +12,8 @@ void suspend_scene(void)
 
 void resume_scene(void)
 {
-    begin_scene();
+    /* A CPU sprite interrupts the same view. Keep its accumulated depth. */
+    restore_scene_state();
     if (suspended_batch)
         begin_batch(suspended_batch);
 }

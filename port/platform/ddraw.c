@@ -1,4 +1,5 @@
 #include "backend.h"
+#include "gl.h"
 #ifdef _WIN32
 #include "ddraw_pc.h"
 /* The original performance page asks about dedicated DirectDraw memory. */
@@ -23,11 +24,14 @@ bool init_screen(void)
     surface = SDL_CreateSurfaceFrom(640, 480, SDL_PIXELFORMAT_RGB565, frame, 1280);
     if (surface)
         scene_renderer = SDL_CreateSoftwareRenderer(surface);
-    display = SDL_CreateTexture(mdk_renderer(), SDL_PIXELFORMAT_RGB565,
-                                SDL_TEXTUREACCESS_STREAMING, 640, 480);
+    if (gl_enabled)
+        gl_cpu_access(frame);
+    else
+        display = SDL_CreateTexture(mdk_renderer(), SDL_PIXELFORMAT_RGB565,
+                                    SDL_TEXTUREACCESS_STREAMING, 640, 480);
     video_left = previous_video_left = 20;
     video_top = previous_video_top = 60;
-    return scene_renderer && display;
+    return scene_renderer && (gl_enabled || display);
 }
 
 void shutdown_screen(void)
@@ -55,6 +59,8 @@ unsigned short *screen_pixels(void)
 {
     if (scene_renderer)
         SDL_FlushRenderer(scene_renderer);
+    if (gl_enabled)
+        gl_cpu_access(frame);
     return frame;
 }
 
@@ -71,6 +77,11 @@ void unlockFrame(void)
 
 void present_screen(void)
 {
+    if (gl_enabled) {
+        SDL_FlushRenderer(scene_renderer);
+        gl_present();
+        return;
+    }
     if (!display)
         return;
     SDL_UpdateTexture(display, NULL, screen_pixels(), 1280);

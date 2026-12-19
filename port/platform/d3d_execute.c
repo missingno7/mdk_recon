@@ -1,4 +1,5 @@
 #include "render.h"
+#include "gl.h"
 #include <math.h>
 
 /* SDL queues the draws. The game passes the batch by address only. */
@@ -33,7 +34,8 @@ static SDL_FColor diffuse(int material)
                         (rgb & 255) / 255.0f, color.a / 255.0f};
 }
 
-static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int material, int count)
+static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int material,
+                   int count, bool projected)
 {
     if (material == -1028 || count < 3)
         return;
@@ -48,6 +50,8 @@ static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int 
     SDL_Texture *image = texture_image(slot);
     SDL_FColor flat = image ? (SDL_FColor){1, 1, 1, 1} : diffuse(material);
     SDL_Vertex triangle[3] = {0};
+    float depth[3] = {0};
+    bool blend = colors || flat.a < 1 || (material <= -1024 && material >= -1412);
     for (int i = 0; i < count; ++i) {
         struct Vertex *v = vertices + i;
         SDL_Vertex *out = &triangle[SDL_min(i, 2)];
@@ -64,14 +68,26 @@ static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int 
                 out->tex_coord.x = uv[i].u * slot->inv_width;
                 out->tex_coord.y = uv[i].v * slot->inv_height;
             }
-#if !SDL_VERSION_ATLEAST(3, 4, 0)
-            out->tex_coord.x = SDL_clamp(out->tex_coord.x, 0.0f, 1.0f);
-            out->tex_coord.y = SDL_clamp(out->tex_coord.y, 0.0f, 1.0f);
-#endif
         }
+        /* Point3D2D.z aliases position[2]. Vertex.z instead covers clipflags. */
+        if (gl_enabled)
+            depth[SDL_min(i, 2)] = projected ? v->position[2] : 1;
         if (i >= 2) {
+            if (gl_enabled)
+                gl_triangle(triangle, depth, texture_gl_image(slot), sky, blend, projected);
+#if !SDL_VERSION_ATLEAST(3, 4, 0)
+            SDL_Vertex clipped[3];
+            for (int j = 0; j < 3; ++j) {
+                clipped[j] = triangle[j];
+                clipped[j].tex_coord.x = SDL_clamp(clipped[j].tex_coord.x, 0.0f, 1.0f);
+                clipped[j].tex_coord.y = SDL_clamp(clipped[j].tex_coord.y, 0.0f, 1.0f);
+            }
+            SDL_RenderGeometry(scene_renderer, image, clipped, 3, NULL, 0);
+#else
             SDL_RenderGeometry(scene_renderer, image, triangle, 3, NULL, 0);
+#endif
             triangle[1] = triangle[2];
+            depth[1] = depth[2];
         }
     }
 }
@@ -80,7 +96,6 @@ void d3d_submit_triangle(int mode, int shade, struct Vertex *a, struct Vertex *b
                          struct Vertex *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c, int material)
 {
     (void)mode;
-    (void)shade;
     if (material == -1028)
         return;
     struct Vertex vertices[] = {*a, *b, *c};
@@ -90,7 +105,9 @@ void d3d_submit_triangle(int mode, int shade, struct Vertex *a, struct Vertex *b
         uv[1] = *uv_b;
         uv[2] = *uv_c;
     }
-    submit(vertices, uv, NULL, material, 3);
+    /* Direct billboards and the palette flash use shade 0. The performance
+     * menu assigns artificial depths to its rotating test triangles. */
+    submit(vertices, uv, NULL, material, 3, shade && GAME_STATE.menu_mode != SubModePerf);
 }
 
 void d3d_submit_colored_triangle(struct Vertex *a, struct Vertex *b, struct Vertex *c,
@@ -101,22 +118,24 @@ void d3d_submit_colored_triangle(struct Vertex *a, struct Vertex *b, struct Vert
         return;
     struct Vertex vertices[] = {*a, *b, *c};
     RenderColor colors[] = {*color_a, *color_b, *color_c};
-    submit(vertices, NULL, colors, material, 3);
+    submit(vertices, NULL, colors, material, 3, true);
 }
 
 void d3d_submit_fan(struct Vertex *vertices, TexUV *uv, int material, int count)
 {
-    submit(vertices, uv, NULL, material, count);
+    submit(vertices, uv, NULL, material, count, true);
 }
 
 void d3d_submit_colored_fan(struct Vertex *vertices, RenderColor *colors, int material, int count)
 {
-    submit(vertices, NULL, colors, material, count);
+    submit(vertices, NULL, colors, material, count, true);
 }
 
 void d3d_submit_line(struct Vertex *a, struct Vertex *b, int material_a, int material_b)
 {
     SDL_FColor ca = diffuse(material_a), cb = diffuse(material_b);
+    if (gl_enabled && material_a != -1028 && material_b != -1028)
+        gl_line(a, b, ca, cb, material_a == material_b);
     float dx = b->x - a->x, dy = b->y - a->y;
     int steps = (int)ceilf(SDL_max(fabsf(dx), fabsf(dy)));
     if (!steps || material_a == material_b) {

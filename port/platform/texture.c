@@ -1,4 +1,5 @@
 #include "render.h"
+#include "gl.h"
 
 int max_texture_size = 128;
 int texture_creation = 1;
@@ -9,6 +10,7 @@ byte texture_palette[768];
 typedef struct {
     TextureSlot slot;
     SDL_Texture *image;
+    unsigned gl_image;
 } Texture;
 static Texture textures[512];
 
@@ -136,7 +138,7 @@ void release_texture(matdef *material)
 void refresh_colors(void)
 {
     for (size_t i = 0; i < SDL_arraysize(textures); ++i)
-        if (textures[i].image)
+        if (textures[i].image || textures[i].gl_image)
             evict_texture(&textures[i].slot);
 }
 
@@ -153,10 +155,28 @@ void evict_texture(TextureSlot *slot)
     if (!slot)
         return;
     Texture *texture = (Texture *)slot;
+    if (texture->gl_image)
+        gl_release(texture->gl_image);
+    texture->gl_image = 0;
     if (texture->image)
         SDL_DestroyTexture(texture->image);
     texture->image = NULL;
     slot->loaded_frame = 0;
+}
+
+/* scale_mapped advances 16.16 source coordinates, including when capped. */
+void expand_texture(const TextureSlot *slot, const Uint32 *colors, SDL_Surface *surface)
+{
+    Uint64 xstep = ((Uint64)slot->width << 16) / surface->w;
+    Uint64 ystep = ((Uint64)slot->height << 16) / surface->h;
+    Uint64 sy = 0;
+    for (int y = 0; y < surface->h; ++y, sy += ystep) {
+        Uint64 sx = 0;
+        const byte *src = slot->pixels + (sy >> 16) * slot->stride;
+        Uint32 *dest = (Uint32 *)((byte *)surface->pixels + y * surface->pitch);
+        for (int x = 0; x < surface->w; ++x, sx += xstep)
+            dest[x] = colors[src[sx >> 16]];
+    }
 }
 
 int load_texture_surface(TextureSlot *slot)
@@ -178,19 +198,11 @@ int load_texture_surface(TextureSlot *slot)
     if (slot->options & 1)
         colors[0] = 0;
 
-    /* scale_mapped advances 16.16 source coordinates, including when capped. */
-    Uint64 xstep = ((Uint64)slot->width << 16) / w;
-    Uint64 ystep = ((Uint64)slot->height << 16) / h;
-    Uint64 sy = 0;
-    for (int y = 0; y < h; ++y, sy += ystep) {
-        Uint64 sx = 0;
-        const byte *src = slot->pixels + (sy >> 16) * slot->stride;
-        Uint32 *dest = (Uint32 *)((byte *)surface->pixels + y * surface->pitch);
-        for (int x = 0; x < w; ++x, sx += xstep)
-            dest[x] = colors[src[sx >> 16]];
-    }
+    expand_texture(slot, colors, surface);
     Texture *texture = (Texture *)slot;
     texture->image = SDL_CreateTextureFromSurface(scene_renderer, surface);
+    if (gl_enabled && texture->image)
+        texture->gl_image = gl_upload(slot, colors, surface);
     SDL_DestroySurface(surface);
     if (!texture->image)
         return 0;
@@ -207,4 +219,9 @@ SDL_Texture *texture_image(TextureSlot *slot)
     if (!slot || (!slot->loaded_frame && !load_texture_surface(slot)))
         return NULL;
     return ((Texture *)slot)->image;
+}
+
+unsigned texture_gl_image(TextureSlot *slot)
+{
+    return slot ? ((Texture *)slot)->gl_image : 0;
 }

@@ -34,10 +34,44 @@ original files. The port ships no data and does not launch a retail executable.
 ```
 
 An explicit `--data` path takes precedence. Otherwise the launcher tries the `MDK_GAME_DATA` environment
-variable, `data=...` in `mdk.cfg` under SDL's user preferences, `gamedata` beside the program,
+variable, `data=...` in `settings.cfg` under SDL's user preferences, `gamedata` beside the program,
 its own directory and parents, then common GOG and Steam install paths. Game settings, logs and `SAVES`
 use the user directory (normally `%APPDATA%\mdk`). Set `MDK_USER_DIR` to a separate writable
 directory to isolate a test profile. Keep it outside the game data.
+
+## Video
+
+The enhanced renderer uses OpenGL 3.3 core through SDL3. It renders 3D at the drawable resolution
+with perspective-correct textures and colours. The game still draws the HUD, text, menus and many
+sprites at 640 by 480. Both renderers center the 4:3 picture and leave black bars where needed.
+If OpenGL cannot start, the port prints a diagnostic and selects the original SDL software renderer.
+
+Put one `name=value` per line in the user directory's `settings.cfg`. The game keeps its own options
+in `MDK.CFG` beside it. Command-line values override the file.
+Use `--name value` or `--name=value`. For example, `--render-scale 125` and `--render_scale 125`
+are equivalent. Invalid values produce a warning and restore that option's default.
+
+| Name | Default | Values and effect |
+|---|---|---|
+| `renderer` | `enhanced` | `enhanced` or `original` |
+| `window` | `1280x960` | Initial window width and height in SDL window coordinates, e.g. `1920x1080` |
+| `fullscreen` | `off` | `desktop` uses the current display mode, `off` opens a resizable window |
+| `vsync` | `on` | `off`, `on` or `adaptive` with ordinary sync as fallback |
+| `render_scale` | `100` | Integer percent of the 4:3 drawable area on each axis, 1–400, subject to GPU limits |
+| `msaa` | `0` | 0, 2, 4 or 8 samples, limited by the GPU |
+| `texture_filter` | `linear` | `linear` uses trilinear filtering on 3D and linear scaling on CPU images. `nearest` uses point sampling |
+| `anisotropy` | `8` | 1–16 for linear filtering, limited to hardware support. 1 disables it |
+| `texture_size` | `full` | `full` uses the source dimensions. `game` follows the game's Direct3D size limit |
+| `depth` | `off` | `off` preserves draw order. `on` also tests depth and can change overlapping effects |
+
+The last six options apply to enhanced rendering. The original renderer keeps the filtering and
+texture size from the in-game Direct3D options.
+
+```powershell
+.\build\native\mdk.exe --window 1920x1080 --msaa 4 --render-scale 125
+.\build\native\mdk.exe --fullscreen desktop --vsync adaptive
+.\build\native\mdk.exe --renderer original
+```
 
 ## Test with game data
 
@@ -60,7 +94,9 @@ $env:MDK_USER_DIR = "$PWD\build\native\smoke"
 ```
 
 `--frames` uses a simulated clock and closes the program after the requested game frames.
-`--screenshot` saves the final 640 by 480 screen as a BMP. Omit the dummy drivers for interactive play.
+`--screenshot` saves a BMP of the final frame. Enhanced captures include the bars at the drawable's
+pixel dimensions. Original captures are always 640 by 480. The dummy video driver exercises fallback.
+Omit the dummy drivers for interactive play.
 
 This is a work in progress. Full playthroughs, save interchange and other compiler ABIs remain unverified.
 See [architecture](docs/ARCHITECTURE.md), [source inventory](docs/PROVENANCE.md),

@@ -49,8 +49,36 @@ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c, int x, int 
     draw_line_3d(a,b,x);
 }
 
+static void test_video_options(void)
+{
+    VideoOptions saved = video;
+    assert(video.enhanced && video.full_size && video.linear && !video.depth);
+    assert(video.width == 1280 && video.height == 960 && video.scale == 100);
+    mdk_video_option("renderer", "original");
+    mdk_video_option("texture_filter", "nearest");
+    mdk_video_option("texture_size", "game");
+    mdk_video_option("fullscreen", "desktop");
+    mdk_video_option("depth", "on");
+    mdk_video_option("vsync", "adaptive");
+    mdk_video_option("msaa", "8");
+    mdk_video_option("anisotropy", "16");
+    mdk_video_option("render_scale", "125");
+    mdk_video_option("window", "1920x1080");
+    assert(!video.enhanced && !video.linear && !video.full_size && video.fullscreen && video.depth);
+    assert(video.vsync == -1 && video.samples == 8 && video.anisotropy == 16);
+    assert(video.width == 1920 && video.height == 1080 && video.scale == 125);
+    mdk_video_option("window", "1920x1080extra");
+    mdk_video_option("msaa", "3");
+    mdk_video_option("anisotropy", "17");
+    mdk_video_option("render_scale", "0");
+    assert(video.width == saved.width && video.height == saved.height && video.scale == saved.scale);
+    assert(video.samples == saved.samples && video.anisotropy == saved.anisotropy);
+    video = saved;
+}
+
 void test_options(void)
 {
+    test_video_options();
     unsigned initial = renderer_options;
     open_d3d();
     assert(GAME_STATE.menu_mode == 14);

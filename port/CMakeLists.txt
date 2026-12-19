@@ -160,6 +160,8 @@ add_library(mdk-game STATIC
 )
 target_link_libraries(mdk-game PUBLIC mdk-headers mdk-core)
 
+# Keep launcher settings when the PC options menu regenerates its config.
+
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     # The original uses overlapping state views and relies on wrapping integer arithmetic.
     target_compile_options(mdk-game PRIVATE -fno-strict-aliasing -fwrapv

@@ -7,8 +7,11 @@
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL_main.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 static int briefing, freefall, traversal;
+static int advance;
 
 static void play(void)
 {
@@ -23,6 +26,13 @@ static void play(void)
     traversal |= GAME_STATE.game_state == ModeTraversal;
 
     SDL_Event event = {0};
+    if (advance && (frame == 1700 || frame == 1870)) {
+        event.type = SDL_EVENT_KEY_DOWN;
+        event.key.scancode = frame == 1700 ? SDL_SCANCODE_UP : SDL_SCANCODE_LCTRL;
+        event.key.down = true;
+        SDL_PushEvent(&event);
+        return;
+    }
     if (held != SDL_SCANCODE_UNKNOWN) {
         if (frame % 30 != 2)
             return;
@@ -47,18 +57,40 @@ int main(int argc, char **argv)
 {
     char err[1024];
     SDL_SetMainReady();
-    if (argc != 2 || !mdk_files_set_root(argv[1], err, sizeof err)) {
-        fprintf(stderr, "%s\n", argc == 2 ? err : "Expected a data directory");
+    if (argc < 2 || !mdk_files_set_root(argv[1], err, sizeof err)) {
+        fprintf(stderr, "%s\n", argc >= 2 ? err : "Expected a data directory");
         return 1;
+    }
+    /* Optional bounded desktop comparisons use the same event sequence as CTest. */
+    long frames = 2200;
+    const char *screenshot = "traversal.bmp";
+    for (int i = 2; i < argc; ++i) {
+        if (!strcmp(argv[i], "--advance")) {
+            advance = 1;
+            continue;
+        }
+        if (strncmp(argv[i], "--", 2) || i + 1 == argc)
+            return 1;
+        const char *name = argv[i] + 2;
+        const char *value = argv[++i];
+        if (!strcmp(name, "frames")) {
+            char *end;
+            frames = strtol(value, &end, 10);
+            if (*end || frames < 1 || frames > 100000)
+                return 1;
+        } else if (!strcmp(name, "screenshot"))
+            screenshot = value;
+        else
+            mdk_video_option(name, value);
     }
     FILE *cfg = fopen("MDK.CFG", "w");
     if (!cfg)
         return 1;
     fclose(cfg);
     mdk_platform_headless(1);
-    mdk_platform_run_options(2200, "traversal.bmp");
+    mdk_platform_run_options(frames, screenshot);
     mdk_platform_set_event_source(play);
     int status = mdk_game_main(1, argv);
     printf("Briefing %d, freefall %d, traversal %d\n", briefing, freefall, traversal);
-    return status || mdk_platform_result() || !briefing || !freefall || !traversal;
+    return status || mdk_platform_result() || (frames >= 2200 && (!briefing || !freefall || !traversal));
 }

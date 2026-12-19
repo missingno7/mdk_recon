@@ -118,12 +118,33 @@ A read-only D39 replay retained all 272 consumers. It reproduced every record ap
 source hashes, including five `optmouse.c` consumers at four-byte alignment and four `optperf.c`
 consumers at 16-byte alignment.
 
+## Enhanced renderer
+
+OpenGL 3.3 core provides programmable interpolation, texture sampling and multisample framebuffers
+with only a C compiler, CMake and SDL3 at build time. SDL loads the entry points and the driver
+compiles the embedded GLSL. SDL_GPU would require a separate shader compiler or shipped binaries
+for the supported backends. The port retains the SDL software path for the original look, CPU
+framebuffer reads and machines without a suitable context.
+
+Depth testing defaults to off. The game already sorts draws. In a scripted first-level freefall
+at frame 870, enabling depth exposed parts of the player through an explosion. The zoomed scope
+and a view across DANT_1 and CDANT_1 agreed in the two modes. Those checks cannot establish that
+all coplanar details or overlapping arenas are safe with a shared depth buffer.
+
+With depth enabled, each new scene clears depth and uses LEQUAL without reordering geometry.
+Resuming after a CPU sprite keeps the scene's depth. Glass, stream colours and lines never
+write depth. The screen-mapped sky tests at the far plane without writing. Direct billboard
+quads, the palette flash, constant-depth spans and menu test overlays bypass depth.
+Single-colour lines also draw in order because the BSP outlines lost segments against
+their own faces in the sniper view.
+Projected models, including freefall explosions, use camera depth.
+
 ## Remaining limits
 
 The tested ABI is little-endian Windows x64 with 32-bit `long`. Some shared packed scalar records
 and CRT declarations still assume that ABI. The arithmetic uses native floating point, and the CPU
-compatibility routines report a family 6 processor without hardware probes. The renderer uses
-affine texture interpolation. Full-game fidelity, timing against the original, other host toolchains
+compatibility routines report a family 6 processor without hardware probes. The original renderer
+uses affine texture interpolation. Full-game fidelity, timing against the original, other host toolchains
 and a complete playthrough remain open.
 
 Save packets preserve PC sizes, including the 1,126-byte arena stride. Actor links use IDs,

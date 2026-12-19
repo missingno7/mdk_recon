@@ -26,6 +26,7 @@ extern unsigned renderer_options, device_caps;
 extern struct Batch *current_batch;
 void suspend_scene(void);
 void resume_scene(void);
+void restore_scene_state(void);
 void d3d_submit_triangle(int, int, struct Vertex *, struct Vertex *, struct Vertex *,
                          TexUV *, TexUV *, TexUV *, int);
 void d3d_submit_colored_triangle(struct Vertex *, struct Vertex *, struct Vertex *, int,
@@ -49,6 +50,7 @@ void refresh_colors(void);
 void free_all_texture_slots(void);
 void evict_texture(TextureSlot *);
 int load_texture_surface(TextureSlot *);
+void expand_texture(const TextureSlot *, const Uint32 *, SDL_Surface *);
 SDL_Texture *texture_image(TextureSlot *);
 void sky_setup(void);
 void sky_release_texture(void);

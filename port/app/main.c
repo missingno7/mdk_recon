@@ -19,27 +19,36 @@
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL_main.h>
 
-/* data=DIR from mdk.cfg in the user's folder, into DIR. */
-static int configured_data(char *dir, size_t size)
+static const char *user_directory(void)
 {
-    char path[1024], line[1024];
-    const char *user = mdk_platform_user_dir();
-    FILE *f;
-    int found = 0;
-    if (!user || snprintf(path, sizeof path, "%smdk.cfg", user) >= (int)sizeof path)
-        return 0;
-    f = fopen(path, "r");
+    const char *user = getenv("MDK_USER_DIR");
+    return user && *user ? user : mdk_platform_user_dir();
+}
+
+static char configured_data[2048];
+
+static void read_options(void)
+{
+    char path[2048], line[2048];
+    const char *user = user_directory();
+    if (!user || snprintf(path, sizeof path, "%s/settings.cfg", user) >= (int)sizeof path)
+        return;
+    FILE *f = fopen(path, "r");
     if (!f)
-        return 0;
-    while (!found && fgets(line, sizeof line, f)) {
+        return;
+    while (fgets(line, sizeof line, f)) {
+        /* Leave the PC game's "name = value" lines to read_config. */
+        size_t key = strcspn(line, "= \t\r\n;#");
+        if (!key || line[key] != '=')
+            continue;
         line[strcspn(line, "\r\n")] = 0;
-        if (strncmp(line, "data=", 5) == 0 && line[5] && strlen(line + 5) < size) {
-            strcpy(dir, line + 5);
-            found = 1;
-        }
+        line[key] = 0;
+        if (!strcmp(line, "data") && line[key + 1])
+            strcpy(configured_data, line + key + 1);
+        else
+            mdk_video_option(line, line + key + 1);
     }
     fclose(f);
-    return found;
 }
 
 /* Try the candidate folders in order; the first that holds the game becomes the data folder. */
@@ -56,7 +65,7 @@ static int find_data(const char *given, char *err, size_t err_size)
         return mdk_files_set_root(given, err, err_size);
     if (env && *env && mdk_files_set_root(env, first_err, sizeof first_err))
         return 1;
-    if (configured_data(dir, sizeof dir) && mdk_files_set_root(dir, err, err_size))
+    if (*configured_data && mdk_files_set_root(configured_data, err, err_size))
         return 1;
     if (base && snprintf(dir, sizeof dir, "%sgamedata", base) < (int)sizeof dir
         && mdk_files_set_root(dir, err, err_size))
@@ -84,7 +93,7 @@ static int find_data(const char *given, char *err, size_t err_size)
         snprintf(err, err_size, "MDK_GAME_DATA: %s", first_err);
     else
         snprintf(err, err_size, "The MDK game files were not found. Start the program with --data FOLDER, "
-                 "or set MDK_GAME_DATA, or put data=FOLDER in %smdk.cfg.",
+                 "or set MDK_GAME_DATA, or put data=FOLDER in %ssettings.cfg.",
                  mdk_platform_user_dir() ? mdk_platform_user_dir() : "");
     return 0;
 }
@@ -114,9 +123,7 @@ static char *absolute_path(const char *path)
 static int launch(int argc, char **argv, long frames, const char *screenshot)
 {
     char err[1200];
-    const char *user = getenv("MDK_USER_DIR");
-    if (!user || !*user)
-        user = mdk_platform_user_dir();
+    const char *user = user_directory();
     char *data = absolute_path(mdk_files_root());
     if (!data || !mdk_files_set_root(data, err, sizeof err)) {
         free(data);
@@ -158,21 +165,37 @@ int main(int argc, char **argv)
     long frames = -1;
     int count = 1, status = 1;
     SDL_SetMainReady();
+    read_options();
     for (int i = 1; i < argc; ++i) {
-        if (!strcmp(argv[i], "--data") && i + 1 < argc) {
+        if (!strcmp(argv[i], "--data")) {
+            if (i + 1 == argc)
+                goto usage;
             data = argv[++i];
-        } else if (!strcmp(argv[i], "--frames") && i + 1 < argc) {
+        } else if (!strcmp(argv[i], "--frames")) {
+            if (i + 1 == argc)
+                goto usage;
             char *end;
             errno = 0;
             frames = strtol(argv[++i], &end, 10);
             if (errno || *end || frames <= 0)
                 goto usage;
-        } else if (!strcmp(argv[i], "--screenshot") && i + 1 < argc && !screenshot) {
+        } else if (!strcmp(argv[i], "--screenshot")) {
+            if (i + 1 == argc || screenshot)
+                goto usage;
             screenshot = absolute_path(argv[++i]);
             if (!screenshot)
                 goto usage;
         } else if (!strncmp(argv[i], "--", 2)) {
-            goto usage;
+            char *name = argv[i] + 2;
+            char *value = strchr(name, '=');
+            if (value)
+                *value++ = 0;
+            else if (i + 1 < argc && strncmp(argv[i + 1], "--", 2))
+                value = argv[++i];
+            for (char *p = name; *p; ++p)
+                if (*p == '-')
+                    *p = '_';
+            mdk_video_option(name, value ? value : "");
         } else {
             argv[count++] = argv[i];
         }
@@ -185,7 +208,8 @@ int main(int argc, char **argv)
     free(screenshot);
     return status;
 usage:
-    fprintf(stderr, "Usage: %s [--data DIR] [--frames N] [--screenshot FILE.bmp] [game options]\n", argv[0]);
+    fprintf(stderr, "Usage: %s [--data DIR] [--frames N] [--screenshot FILE.bmp] "
+                    "[--renderer enhanced|original] [video options] [game options]\n", argv[0]);
     free(screenshot);
     return 1;
 }

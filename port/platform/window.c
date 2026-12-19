@@ -1,4 +1,5 @@
 #include "render.h"
+#include "gl.h"
 #include <stdio.h>
 
 static long frame_limit = -1;
@@ -59,8 +60,8 @@ int init_window(void *instance, void *previous, char *command, int show)
 static void capture_screen(void)
 {
     if (capture) {
-        SDL_Surface *surface = SDL_CreateSurfaceFrom(640, 480, SDL_PIXELFORMAT_RGB565,
-                                                     screen_pixels(), 1280);
+        SDL_Surface *surface = gl_enabled ? gl_capture() :
+            SDL_CreateSurfaceFrom(640, 480, SDL_PIXELFORMAT_RGB565, screen_pixels(), 1280);
         if (!surface || !SDL_SaveBMP(surface, capture)) {
             mdk_platform_error(SDL_GetError());
             status = 1;
@@ -91,6 +92,8 @@ void close_window(void)
         if (GAME_STATE.frame_count != frame_limit)
             status = 1;
     }
+    if (capture && gl_enabled)
+        gl_compose();
     capture_screen();
     shutdown_screen();
     SDL_ShowCursor();

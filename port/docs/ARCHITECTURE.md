@@ -43,11 +43,42 @@ actor lists exist. The remaining packed scalar overlays assume little-endian x86
 
 ## Rendering and timing
 
-The platform implements the original Windows and DirectX call boundary. CPU blits, the SDL software
-renderer and the video lock share a 640 by 480 RGB565 framebuffer. Geometry is submitted in game
-order with affine UVs. The renderer flushes before CPU access. A streaming texture presents the result
-to a resizable, letterboxed window. Tunnel surfaces and the movie decoder use in-memory buffers.
-Audio mixing uses an SDL stream. Completion callbacks run on the game thread.
+Both renderers implement the same Windows and DirectX calls. The original renderer queues affine
+geometry in an SDL software renderer backed by the 640 by 480 RGB565 surface used by the video lock.
+It flushes before CPU access and presents a streaming texture in a letterboxed window.
+
+The enhanced renderer creates an SDL OpenGL window and a core context. Failure during setup tears
+down that window and retries the original path. `gl_scene.c` batches adjacent compatible triangles
+in submission order. In `Point3D2D`, the first three floats are camera x, y and z. Projection writes
+`sx` and `sy` separately. At the submission boundary these fields correspond to `Vertex.position[2]`
+for camera depth and `Vertex.x` and `Vertex.y` for screen position. The last word, `Vertex.z`,
+overlaps the clip flags. The shader multiplies normalized screen coordinates by camera z and sets
+clip w to z. This gives perspective-correct UV and colour interpolation with a 0.05 near plane.
+
+`gl.c` sizes an offscreen framebuffer to the largest 4:3 area in the drawable times the render
+scale. The scissor follows the 600 by 360 view at the current video offset, including shake.
+Presentation resolves MSAA at the target size before scaling into the window. Captures read the
+back buffer before swap and reverse its rows. CPU-only frames go straight to the letterboxed
+viewport. Texture slots own both SDL images and GL images. Palette changes evict both copies.
+The GL upload uses the full indexed source when requested. It propagates neighbouring RGB into
+transparent texels before generating mipmaps and discards filtered samples with alpha below 0.5.
+
+### CPU drawing between 3D calls
+
+Enhanced mode keeps the SDL software scene running so pixel reads, box shading and save thumbnails
+still see the game's frame. The first GPU draw takes the current CPU image as its background.
+On the first subsequent pixel access the platform flushes SDL and snapshots the RGB565 surface.
+Before more geometry or presentation, it draws the queued triangles and composites the pixels
+that changed. Unchanged pixels have transparent black in this premultiplied overlay. Multiple
+locks can share one snapshot until the next draw. Known complete repaints discard the previous
+scene. Equal-value writes are indistinguishable from untouched pixels in a partial CPU update.
+Set `MDK_RENDER_STATS=1` to time snapshot, comparison and CPU image submission per presented
+3D frame. This excludes the software rasterizer and GPU execution time.
+
+Tunnel surfaces and the movie decoder use in-memory buffers. Audio mixing uses an SDL stream.
+Completion callbacks run on the game thread. The launcher reads its `name=value` settings from
+`settings.cfg` before processing switches. The game's own `MDK.CFG` is a separate file, because the
+game rewrites it whole.
 
 Interactive timing uses SDL ticks. With `--frames`, each time query advances a simulated millisecond,
 vertical sync is off and the event pump requests a normal quit on the final iteration. This exercises
@@ -64,3 +95,10 @@ The new game test sends SDL key events to select New Game and advance the briefi
 briefing, freefall and traversal modes through frame 2,200. The playback test exercises the first
 60 frames of the MVE with the real movie surfaces and PCM ring using the dummy drivers. Visual parity,
 audio quality, save interoperability and full gameplay require separate comparisons.
+
+For desktop comparisons, run `test_play` from the build's disposable `play` directory. It
+truncates the local `MDK.CFG`. Set `mdk_cfg=MDK.CFG` and `MDK_USER_DIR` to that directory,
+use an absolute game data path and leave the dummy video driver unset. For example,
+`../test_play.exe DATA --frames 2200 --screenshot level.bmp --window 1920x1440` captures the
+first level. Use `--advance --frames 2550` for the close wall. This holds Up from frame 1700
+and Fire from frame 1870. The test accepts video options as `--name value` with underscores.
