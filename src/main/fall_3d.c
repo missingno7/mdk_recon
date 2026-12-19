@@ -197,7 +197,7 @@ void FALL3D_Init(void)
     if (!fall.poweruplist)
         debug_error("freefall powerup list not found");
     else
-        while (fall.poweruplist[fall.npickups * 12])
+        while (fall.poweruplist[fall.npickups * FALL_PICKUP_NAME_BYTES])
             fall.npickups++;
     fall.camfallspeed = -200.0 / 3;
     fall.time = 0;
@@ -472,7 +472,7 @@ void FALL3D_DrawIntroGlobe(float frac)
     blit.x = 300;
     blit.image_width = fall.introsize[1][0];
     blit.image_height = fall.introsize[1][1];
-    blit.width = blit.height = (int)(frac * 256.0f + 64.0f);
+    blit.scale_x = blit.scale_y = (int)(frac * 256.0f + 64.0f);
     blit.draw = blit_skull_row;
     blit.image = fall.introgfx[1];
     if (FIELD(stereo))
@@ -485,13 +485,13 @@ void FALL3D_DrawIntroCity(float frac)
     BLIT blit;
 
     blit.y = (int)(488.0f - frac * 224.0f);
-    blit.width = (int)(frac * 128.0f + 300.0f);
+    blit.scale_x = (int)(frac * 128.0f + 300.0f);
     blit.x = 300;
     blit.image_width = fall.introsize[0][0];
     blit.image_height = fall.introsize[0][1];
     blit.draw = blit_skull_row;
     blit.image = fall.introgfx[0];
-    blit.height = (int)(frac * 42.0f + 100.0f);
+    blit.scale_y = (int)(frac * 42.0f + 100.0f);
     if (FIELD(stereo))
         blit.x = (int)((frac * -0.1 + 0.6) * stereo_offset + 300.0);
     blit_scaled_to_frame(&blit);
@@ -538,7 +538,7 @@ static void FALL3D_Intro(void)
     int eye;
 
     introfrac = 1.0f - fall.introtime * (1.0f / 150.0f);
-    fall.introtime -= g_timing.g_frame_ticks;
+    fall.introtime -= g_timing.ticks;
     if (fall.introtime > 90) {
         fall.fade = 1.0f - (fall.introtime - 90) * (1.0f / 60.0f);
         FALL3D_FadeToBlack(fall.fade, fall.introlut);
@@ -658,7 +658,7 @@ int FALL3D_Action(void)
         return 0;
     }
     FALL3D_CityGrindVolume();
-    fall.cityframe += g_timing.g_frame_dt_ticks * 0.5;
+    fall.cityframe += g_timing.dt_ticks * 0.5;
     while (fall.cityframe >= 8.0)
         fall.cityframe -= 8.0;
     skull = 0;
@@ -679,7 +679,7 @@ int FALL3D_Action(void)
         } else if (fall.fade >= 1.0) {
             skull = 256;
             for (i = 1; i < 255; ++i) {
-                red = g_timing.g_frame_ticks * 5 + fall.lut[i * 3];
+                red = g_timing.ticks * 5 + fall.lut[i * 3];
                 if (red < 255)
                     fall.lut[i * 3] = red;
                 else
@@ -714,19 +714,19 @@ int FALL3D_Action(void)
         fall.fadespeed = 0.5f;
     }
 
-    if (fall.timetillnextradar && (fall.timetillnextradar -= g_timing.g_frame_ticks) <= 0) {
+    if (fall.timetillnextradar && (fall.timetillnextradar -= g_timing.ticks) <= 0) {
         FALL3D_CreateRadar();
         fall.timetillnextradar = 0;
     }
-    if (fall.timetillnextpickup && (fall.timetillnextpickup -= g_timing.g_frame_ticks) <= 0) {
-        --fall.npickups;
-        FALL3D_CreatePickup(fall.poweruplist + 12 * fall.npickups);
+    if (fall.timetillnextpickup && (fall.timetillnextpickup -= g_timing.ticks) <= 0) {
+        --fall.npickups; /* Consume the scheduled pickups from the end of the list. */
+        FALL3D_CreatePickup(fall.poweruplist + FALL_PICKUP_NAME_BYTES * fall.npickups);
         if (!fall.npickups)
             fall.timetillnextpickup = 0;
         else
             fall.timetillnextpickup = (rand() & 127) + 31;
     }
-    if (fall.timetillnextmissile && (fall.timetillnextmissile -= g_timing.g_frame_ticks) <= 0) {
+    if (fall.timetillnextmissile && (fall.timetillnextmissile -= g_timing.ticks) <= 0) {
         FALL3D_CreateMissile();
         fall.fadetarget -= 0.2;
         if (fall.fadetarget < 0.5)
@@ -779,8 +779,8 @@ void FALL3D_RenderFrame(int skull)
     draw_pickups();
     if (skull > 0) {
         binfile_get_bmsz("SKULL", &blit.image_width, &blit.image_height, &size, &blit.image);
-        blit.width = skull;
-        blit.height = skull;
+        blit.scale_x = skull;
+        blit.scale_y = skull;
         blit.x = 300;
         blit.y = 180;
         blit.draw = blit_skull_row;
@@ -878,7 +878,7 @@ void FALL3D_RenderAliens(void)
             if (projected.z > 0.0) {
                 blit.x = inasm_fistp(projected.sx);
                 blit.y = inasm_fistp(projected.sy);
-                blit.width = blit.height = (int)((VIEW.size[0] * 32.0) / (projected.z * VIEW.width));
+                blit.scale_x = blit.scale_y = (int)((VIEW.size[0] * 32.0) / (projected.z * VIEW.width));
                 blit.image_width = fall.picksize[0];
                 blit.image_height = fall.picksize[1];
                 blit.image = me->ordercmdptr;
@@ -888,11 +888,11 @@ void FALL3D_RenderAliens(void)
             break;
         case 2:
             matmult(VIEW.orth_mat[0], FALL_MAT(me), (float *)&me->saveId);
-            saved_materials = materials.active_textures;
-            materials.active_textures = it->model->matlkup;
+            saved_materials = materials.matdefindx;
+            materials.matdefindx = it->model->matlkup;
             DRAW_objects(it->model->objlist, it->model->numobjs,
                              (float *)&me->saveId, me->objhideflags);
-            materials.active_textures = saved_materials;
+            materials.matdefindx = saved_materials;
             break;
         case 3:
             matmult(VIEW.orth_mat[0], FALL_MAT(me), (float *)&me->saveId);
@@ -900,10 +900,10 @@ void FALL3D_RenderAliens(void)
             if (FALL_IMAGE_FRAME(me) < 0)
                 FALL_IMAGE_FRAME(me) = 0;
             it->model->matlkup[0] = explosion_materials[FALL_IMAGE_FRAME(me)];
-            saved_materials = materials.active_textures;
-            materials.active_textures = it->model->matlkup;
+            saved_materials = materials.matdefindx;
+            materials.matdefindx = it->model->matlkup;
             DRAW_objects_nosort(it->model->objlist, it->model->numobjs, (float *)&me->saveId, 0);
-            materials.active_textures = saved_materials;
+            materials.matdefindx = saved_materials;
             it->model->matlkup[0] = saved_frame;
             break;
         case 4:
@@ -989,7 +989,7 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
                     player.health -= 4 + rndint(8);
             }
             fall.fade = 3;
-            if (player.health < 0) {
+            if (player.health < 0) { /* At exactly zero the original leaves the death animation bit clear. */
                 player.health = 0;
                 fall.kurt->flags |= 8;
             }
@@ -1020,7 +1020,7 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
         STREAMER_Update((STREAMER *)me->arena);
 
     if (FALL_COUNTDOWN(me) < 0) {
-        FALL_COUNTDOWN(me) -= g_timing.g_frame_ticks;
+        FALL_COUNTDOWN(me) -= g_timing.ticks;
         if (FALL_COUNTDOWN(me) < -60)
             return FALL3D_LoseAlien(me);
     } else if (FALL_COUNTDOWN(me) == 0) {
@@ -1053,7 +1053,7 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
     } else {
         if (FALL_TRAIL_LENGTH(me) != 8)
             ++FALL_TRAIL_LENGTH(me);
-        if ((FALL_COUNTDOWN(me) -= g_timing.g_frame_ticks) <= 0)
+        if ((FALL_COUNTDOWN(me) -= g_timing.ticks) <= 0)
             FALL_COUNTDOWN(me) = 0;
     }
     return me->next;
@@ -1113,7 +1113,7 @@ alien_data *FALL3D_CreateMissile(void)
     FALL_KIND_FIELD(me) = FALL_MISSILE;
     FALL_ACTIVE(me) = 1;
     FALL_SCALE(me) = 1.0f;
-    ang = rand() * 360.0 / 32768.0;
+    ang = rand() * 360.0 / 32768.0; /* The original feeds this 0-to-360 value to radian trig functions. */
     FALL_VEL(me).x = sin(ang) * 250.0;
     FALL_VEL(me).y = cos(ang) * 250.0;
     FALL_VEL(me).z = 250.0f;
@@ -1140,7 +1140,7 @@ alien_data *FALL3D_HandleExplosion(alien_data *me)
     Point3D *kurt = &FALL_POS(fall.kurt);
 
     FALL_POS(me).z = kurt->z;
-    FALL_FRAME(me) += g_timing.g_frame_dt_ticks;
+    FALL_FRAME(me) += g_timing.dt_ticks;
     frames = me->model->matlkup[0]->opts >> 16;
     if (FALL_FRAME(me) >= frames)
         return FALL3D_LoseAlien(me);
@@ -1167,7 +1167,7 @@ alien_data *FALL3D_HandlePickup(alien_data *me)
     make_xform_deg_xz(0, FALL_YAW(me), FALL_POS(me).x, FALL_POS(me).y,
                       FALL_POS(me).z, FALL_MAT(me));
 
-    FALL_COUNTDOWN(me) -= g_timing.g_frame_ticks;
+    FALL_COUNTDOWN(me) -= g_timing.ticks;
     if (FALL_COUNTDOWN(me) <= 0) {
         FALL_COUNTDOWN(me) = 0;
         if (!me->script) {
@@ -1293,7 +1293,7 @@ alien_data *FALL3D_HandleRadar(alien_data *me)
         FALL_PREVIOUS_POS(me) = FALL_RADAR_POINT(me);
         FALL_HISTORY(me).x += FALL_VEL(me).x * g_timing.g_frame_dt;
         FALL_HISTORY(me).y += FALL_VEL(me).y * g_timing.g_frame_dt;
-        FALL_COUNTDOWN(me) += g_timing.g_frame_ticks;
+        FALL_COUNTDOWN(me) += g_timing.ticks;
         if ((fabs(FALL_HISTORY(me).x - FALL_RADAR_POINT(me).x) < 50.0 / 17 &&
              fabs(FALL_HISTORY(me).y - FALL_RADAR_POINT(me).y) < 50.0 / 17) ||
             FALL_COUNTDOWN(me) > 30) {
@@ -2409,8 +2409,8 @@ void FALL3D_RenderLandscape(void)
 
     city.x = inasm_fistp(cx);
     city.y = inasm_fistp(cy);
-    city.width = inasm_fistp(192.0f / sx);
-    city.height = inasm_fistp(192.0f / sy);
+    city.scale_x = inasm_fistp(192.0f / sx);
+    city.scale_y = inasm_fistp(192.0f / sy);
     city.image_width = fall.citysize[0];
     city.image_height = fall.citysize[1];
     city.image = fall.citygfx[(int)fall.cityframe];

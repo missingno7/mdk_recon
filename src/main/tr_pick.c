@@ -9,6 +9,7 @@
 extern struct AlienAnim *holodamp_inflate_anim;
 #include "fields.h"
 
+#define PICKUP_COLLECTED_FLAGS 0x41000
 
 void binfile_get_abb(char *, byte **);
 void draw_anim(int, int, void *);
@@ -35,7 +36,7 @@ static void CreateCowDrop(void);
 #define NUM_POWERUPS 12
 #define PICKUP_TIME 60
 #define MAX_PICKUPS 5
-#define PLAYING 3
+
 enum PickupType { DUMMY = 1, INTER, TWIST, THUMP, BOMB, GATT, KEY, SEAL, SBONE };
 enum powerupenum {
     POWERUP_HOME, POWERUP_EXPL, POWERUP_EXPLHOME, POWERUP_GREN,
@@ -106,11 +107,12 @@ void DAMP_HandlePickups(void)
                 break;
             }
         }
+        /* The original ends this frame's scan on an unrecognized model. Preserve the early exit. */
         if (!type) {
             for (count = 0; count < NUM_POWERUPS; count++) {
                 if (strmatch(enemy->ename, immediate_pickups[count])) {
                     GiveDampPowerup(count);
-                    alien->flags |= 0x41000;
+                    alien->flags |= PICKUP_COLLECTED_FLAGS;
                     alien->pickup.ticks = 30;
                     MOTION(alien).origin = MOTION(alien).pos;
                     if (alien->pickup.chute) {
@@ -126,8 +128,10 @@ void DAMP_HandlePickups(void)
         if (type == BOMB || type == GATT) {
             for (loc = 0; loc < player.npickups; loc++) {
                 if (player.pickups[loc].type == type) {
-                    if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+                    if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
                     if (type != GATT) {
+                        /* In DANT_2 the original awards one bomb regardless of the stored quantity.
+                         * Preserve the arena override. */
                         if (strmatch(damp_loc.arena->name, "DANT_2"))
                             player.pickups[loc].number++;
                         else
@@ -135,7 +139,7 @@ void DAMP_HandlePickups(void)
                     } else player.bullets[0] += pickupnumbers[GATT - 1];
                     GenerateMessage(enemy->ename, 1, 2.0f);
                     MOTION(alien).origin = MOTION(alien).pos;
-                    alien->flags |= 0x41000;
+                    alien->flags |= PICKUP_COLLECTED_FLAGS;
                     alien->pickup.ticks = 30;
                     if (alien->pickup.chute) {
                         destroy_alien_quiet(alien->pickup.chute);
@@ -148,14 +152,14 @@ void DAMP_HandlePickups(void)
             }
         }
         if (player.npickups >= MAX_PICKUPS) continue;
-        if (FIELD(game_state) == PLAYING) {
+        if (FIELD(game_state) == ModeTraversal) {
             if (type == INTER) SOUND_SpotEffectOne(traverse_sounds.wmib_sound, 1);
             else SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         }
         GenerateMessage(enemy->ename, 1, 2.0f);
         player.pickupsvisible = PICKUP_TIME;
         MOTION(alien).origin = MOTION(alien).pos;
-        alien->flags |= 0x41000;
+        alien->flags |= PICKUP_COLLECTED_FLAGS;
         alien->pickup.ticks = 30;
         if (alien->pickup.chute) {
             destroy_alien_quiet(alien->pickup.chute);
@@ -261,6 +265,7 @@ void draw_pickups(void)
     int ix, iy, i;
     if (!player.npickups) return;
     if (damp_loc.sniper && damp_loc.snipergo)
+        /* The original reloads visibility before applying the draw-time countdown. */
         player.pickupsvisible = 0;
     else {
         player.pickupsvisible = PICKUP_TIME;
@@ -275,6 +280,7 @@ void draw_pickups(void)
         if (player.pickupsvisible) {
             ix = player.pickups[i].xpos;
             iy = player.pickups[i].ypos;
+            /* The pickup resource begins with 32-bit icon offsets from base_pickups. */
             draw_anim(ix, iy, base_pickups + ((int *)base_pickups)[player.pickups[i].type]);
             if (player.pickups[i].type == GATT) player.pickups[i].number = player.bullets[0];
             if (player.pickups[i].number > 1) {
@@ -283,7 +289,7 @@ void draw_pickups(void)
             }
         }
     }
-    player.pickupsvisible -= g_timing.g_frame_ticks;
+    player.pickupsvisible -= g_timing.ticks;
     if (player.pickupsvisible < 0) player.pickupsvisible = 0;
 }
 
@@ -392,7 +398,7 @@ void GiveDampPickup(int pickuptype)
     if (pickuptype == BOMB || pickuptype == GATT) {
         for (i = 0; i < player.npickups; i++) {
             if (pickuptype == player.pickups[i].type) {
-                if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+                if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
                 if (pickuptype == BOMB)
                     player.pickups[i].number += pickupnumbers[BOMB - 1];
                 else player.bullets[0] += pickupnumbers[GATT - 1];
@@ -404,7 +410,7 @@ void GiveDampPickup(int pickuptype)
         }
     }
     if (player.npickups == MAX_PICKUPS) return;
-    if (FIELD(game_state) == PLAYING) {
+    if (FIELD(game_state) == ModeTraversal) {
         if (pickuptype == INTER) SOUND_SpotEffectOne(traverse_sounds.wmib_sound, 1);
         else SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
     }
@@ -430,52 +436,53 @@ void GiveDampPowerup(int poweruptype)
     int count;
     switch (poweruptype) {
     case POWERUP_BONES:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
         /* fall through */
     case POWERUP_HOME:
     case POWERUP_EXPL:
     case POWERUP_EXPLHOME:
     case POWERUP_GREN:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         count = powerupnumbers[poweruptype];
         if (FIELD(skill) == 2 && count > 1) count /= 2;
         player.bullets[poweruptype + 1] += count;
         SELECTED_AMMO = poweruptype + 1;
         break;
     case POWERUP_HEALTH01:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 1;
             if (player.health > 100) player.health = 100;
         }
         break;
+    /* The original SW_H25 award adds ten health. Preserve the award despite the resource name. */
     case POWERUP_HEALTH10:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 10;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH50:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 50;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH100:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) player.health = 100;
         break;
     case POWERUP_EWJCOW:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         CreateCowDrop();
         break;
     case POWERUP_NOTAPPEARINGINTHISGAME:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
         break;
     case POWERUP_HEALTH150:
-        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 150) player.health = 150;
         break;
     }

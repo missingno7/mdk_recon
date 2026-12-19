@@ -4,12 +4,12 @@
 typedef struct demomode {
     int playing, recording;
     unsigned long data[5];
-    int demototalframes, playbacktotalframes;
+    int recorded_units120, playback_units120;
 } Demo;
 typedef struct Timing {
-    float scale;
-    int g_frame_ticks, rate;
-    float g_frame_dt_ticks, g_frame_dt;
+    float raw_ticks;
+    int ticks, units120;
+    float dt_ticks, g_frame_dt;
     int remainder;
 } Timing;
 #pragma pack()

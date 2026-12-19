@@ -6,6 +6,12 @@
 #include "video.h"
 #include "mdkstate.h"
 #include "archive.h"
+
+#define SMALL_GLYPH_ASCENT 14
+#define BIG_GLYPH_ASCENT 26
+#define SMALL_GLYPH_SPACE 4
+#define BIG_GLYPH_SPACE 6
+
 /* Mac spellings with the established PC linkage names. */
 
 #define gf_text_findok lookup_string
@@ -27,9 +33,11 @@ extern int stereo_offset;
 int fonts_ready = 0;
 int highlight_time = 0;
 
-/* 00415620 */
+/* The two entry points scan the same resource table. The first reports a missing key. */
 char *gf_text_find(const char *indx)
 {
+    /* Resource keys must fit the 12-byte local, including the terminator. The PC compares the first two
+     * packed words. */
     int name[3], ntext, offset;
     unsigned char *fptr;
     if (!gameInitialized) {
@@ -53,7 +61,6 @@ char *gf_text_find(const char *indx)
     return NULL;
 }
 
-/* 004156c0 */
 char *gf_text_findok(char *indx)
 {
     int name[3], ntext, offset;
@@ -84,7 +91,6 @@ char *lookup_or_default(char *indx, char *fallback)
     return result ? result : fallback;
 }
 
-/* 0041576c */
 void gf_font_init(void)
 {
     font8 = (unsigned char *)gf_text_find("F8");
@@ -104,7 +110,7 @@ void gf_char(unsigned char ch, int clr, int x, int y)
     lockFrame(&dest, &pitch);
     pitch >>= 1;
     src = font8 + ch * 8;
-    clr = palette_remap[clr];
+    clr = palette_remap[clr]; /* The incoming palette index becomes a remapped glyph colour. */
     dest += y * pitch + x;
     for (i = 0; i < 8; i++) {
         if (*src & 0x80) *dest = clr;
@@ -147,7 +153,7 @@ void gf_text_highlight(int left, int top, int right, int bottom)
     if (right > 597) right = 597;
     if (top < 0) top = 0;
     if (bottom > 357) bottom = 357;
-    highlight_time += g_timing.g_frame_dt_ticks;
+    highlight_time += g_timing.dt_ticks;
     if (highlight_time & 8) {
         inner = 1;
         outer = 2;
@@ -168,7 +174,7 @@ int gf_text_bigwidth(char *s)
         table = (int *)fontbig;
         offset = table[(unsigned char)*s++];
         if (!offset)
-            w += 6;
+            w += BIG_GLYPH_SPACE;
         else {
             Glyph *g = (Glyph *)(fontbig + offset);
             w += g->width;
@@ -177,19 +183,19 @@ int gf_text_bigwidth(char *s)
     return w;
 }
 
-/* 00415a20 */
 void gf_text_bigleft(int highlight, int left, int y, char *text)
 {
     int i, j, k, row, x, pitch, offset, h, w, above, below;
-    unsigned short *screen, *dest;
+    unsigned short *frame, *dest;
     unsigned char *src;
     Glyph *g;
     if (!fonts_ready)
         gf_font_init();
 #ifdef MDK_NATIVE
+    /* A successful native text draw skips the PC glyph loop and shares its highlight handling. */
     if (native2d_text(fontbig, 6, left, y, text, 1, &x)) goto highlight_text;
 #endif
-    lockFrame(&screen, &pitch);
+    lockFrame(&frame, &pitch);
     pitch >>= 1;
     x = left;
     while (*text) {
@@ -204,7 +210,7 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
             h = above + below + 1;
             w = g->width;
             row = y - above;
-            dest = screen + row * pitch;
+            dest = frame + row * pitch;
             dest += x;
             src = g->pixels;
             for (i = 0; i < h; i++) {
@@ -224,7 +230,7 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
 highlight_text:
 #endif
     if (highlight)
-        gf_text_highlight(left, y - 26, x, y + 5);
+        gf_text_highlight(left, y - BIG_GLYPH_ASCENT, x, y + 5);
 }
 
 void gf_text_bigcen(int highlight, int y, char *text)
@@ -248,7 +254,7 @@ int gf_text_smallwidth(char *s)
         table = (int *)fontsml;
         offset = table[(unsigned char)*s++];
         if (!offset)
-            w += 4;
+            w += SMALL_GLYPH_SPACE;
         else {
             Glyph *g = (Glyph *)(fontsml + offset);
             w += g->width;
@@ -257,11 +263,10 @@ int gf_text_smallwidth(char *s)
     return w;
 }
 
-/* 00415bd8 */
 void gf_text_smallleft(int highlight, int left, int y, char *s)
 {
     int i, j, row, k, x, pitch, offset, h, w, above, below;
-    unsigned short *screen, *dest;
+    unsigned short *frame, *dest;
     unsigned char *src;
     Glyph *g;
     char *text;
@@ -271,7 +276,7 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
 #ifdef MDK_NATIVE
     if (native2d_text(fontsml, 4, left, y, s, 1, &x)) goto highlight_text;
 #endif
-    lockFrame(&screen, &pitch);
+    lockFrame(&frame, &pitch);
     pitch >>= 1;
     text = s;
     while (*text) {
@@ -288,7 +293,7 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
             w = g->width;
             row = y - above;
             row *= pitch;
-            dest = screen + row + x;
+            dest = frame + row + x;
             src = g->pixels;
             for (i = 0; i < h; i++) {
                 for (j = 0; j < w; j++) {
@@ -307,7 +312,7 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
 highlight_text:
 #endif
     if (highlight) {
-        above = 14;
+        above = SMALL_GLYPH_ASCENT;
         below = 2;
         if (s[1] == 0 && !isalnum(*s)) {
             int ch = (unsigned char)*s;
@@ -330,13 +335,12 @@ void gf_text_smallcen(int highlight, int y, char *text)
     gf_text_smallleft(highlight, (600 - gf_text_smallwidth(text)) / 2, y, text);
 }
 
-/* 00415d8c */
 void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom)
 {
     unsigned char *src, *row, pixel;
     Glyph *g;
     int x, offset, above, below, w, h, top, dx, dy, pitch, start, u, v;
-    unsigned short *screen, *line, *dest;
+    unsigned short *frame, *line, *dest;
     if (!fonts_ready)
         gf_font_init();
     if (zoom <= 0.05)
@@ -349,7 +353,7 @@ void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom
 #ifdef MDK_NATIVE
     if (native2d_text(fontbig, 6, left, y, text, zoom, &x)) goto highlight_text;
 #endif
-    lockFrame(&screen, &pitch);
+    lockFrame(&frame, &pitch);
     pitch >>= 1;
     while (*text) {
         offset = ((int *)fontbig)[(unsigned char)*text++];
@@ -364,7 +368,7 @@ void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom
             top = y - g->above * zoom;
             dx = dy = 65536.0f / zoom;
             start = (above << 16) - (y - top) * dy;
-            line = screen + top * pitch + x;
+            line = frame + top * pitch + x;
             src = g->pixels;
             for (v = start; v < (h << 16); v += dy) {
                 dest = line;
@@ -393,7 +397,6 @@ highlight_text:
         gf_text_highlight(left, y - 26 * zoom, (float)x, y + 5 * zoom);
 }
 
-/* 00415ff0 */
 void gf_text_bigcen_zoom(int highlight, int y, char *text, float zoom)
 {
     int x;

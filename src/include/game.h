@@ -31,4 +31,10 @@ int stats_action(void);
 void stats_finit(void);
 void finish_action(void);
 
+/* Closing FLIC transfer size and flash cue frames. */
+#define END_FLIC_BLOCK_BYTES 0x40000
+#define FLASH_START_FRAME 210
+#define FLASH_PEAK_FRAME 233
+#define FLASH_END_FRAME 260
+
 #endif

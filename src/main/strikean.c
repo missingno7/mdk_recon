@@ -65,7 +65,7 @@ void airstrike_anim(int opt)
 
     if (opt == 1) en = find_named_enemy("X_STRIKD");
     else en = find_named_enemy("X_STRIKB");
-    if (en <= 0) return;
+    if (en <= 0) return; /* Original model and allocation failures bypass the restoration below. */
     plane = gen_alien(damp_loc.arena,5000,5000,10000,1,en,NULL,0);
     if (!plane) return;
     if (player.air_strike && opt != 1) {
@@ -89,10 +89,10 @@ void airstrike_anim(int opt)
     while (plane->anim && ANIM_PAUSE(plane) != -256) {
         pumpEvents();
         mouse_key_read();
-        GAME_STATE.blink_counter += g_timing.g_frame_ticks;
+        GAME_STATE.blink_counter += g_timing.ticks;
         GAME_STATE.frame_count++;
         if (game_paused) {
-            if (GAME_STATE.pause_enabled && (keys.pause_button || (keys.pause_key | keys.escape_key)) && GAME_STATE.menu_mode != 6) {
+            if (GAME_STATE.pause_enabled && (keys.pause_button || (keys.pause_key | keys.escape_key)) && GAME_STATE.menu_mode != SubModePerf) {
                 keys.escape_key = 0;
                 game_paused = 0;
                 pause_message_clear();
@@ -101,7 +101,7 @@ void airstrike_anim(int opt)
             game_paused = 1;
         }
         if (keys.escape_key) break;
-        if (GAME_STATE.game_state && GAME_STATE.pause_enabled && GAME_STATE.extra_codes && keys.debug_key1) setup_stub();
+        if (GAME_STATE.game_state && GAME_STATE.pause_enabled && GAME_STATE.extra_codes && keys.fkey1) setup_stub();
         if (game_paused) {
             pause_message();
             continue;
@@ -132,11 +132,11 @@ void airstrike_anim(int opt)
             begin_scene();
             begin_batch(&main_batch);
             setup_alien_draw(plane);
-            old_textures = materials.active_textures;
-            materials.active_textures = plane->model->matlkup;
+            old_textures = materials.matdefindx;
+            materials.matdefindx = plane->model->matlkup;
             DRAW_objects(plane->model->objlist,plane->model->numobjs,
                              TRANSFORM(plane).tform,HIDE_FLAGS(plane));
-            materials.active_textures = old_textures;
+            materials.matdefindx = old_textures;
             end_batch(&main_batch);
             end_scene();
         }

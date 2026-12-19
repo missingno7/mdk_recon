@@ -16,7 +16,7 @@ extern DrawCaps dd_hardware_caps;
 
 static unsigned char *test_pixels;
 static float time_total, elapsed;
-#ifndef MDK_MOUSE_H
+#ifndef MDK_MOUSE_H /* This unit declares x. fields.h supplies y. */
 extern int pointer_x; /* mouse.h declares the whole mouse record under this name. */
 #endif
 static int total_frames, paused;
@@ -101,11 +101,11 @@ void optperf_init(void)
 {
     int x, y;
     unsigned char *p;
-    FIELD(menu_mode) = 6;
+    FIELD(menu_mode) = SubModePerf;
     options_stop_sound();
     test_done = 0;
     test_pixels = MemAllocMsg(65536, "wibble", "..\\mdksrc\\" __FILE__, __LINE__);
-    p = test_pixels;
+    p = test_pixels; /* 256 x 256 indexed texture. */
     for (y = 0; y < 256; ++y)
         for (x = 0; x < 256; ++x)
             *p++ = y * 3 + x * 7;
@@ -116,10 +116,10 @@ void optperf_init(void)
     test_texture.opts = 0;
     test_texture.bitmap = test_pixels;
     test_texture.distance.signature = 0x5a0e1bca;
-    test_texture.lookup.xmask = 255;
+    test_texture.mmask.xmask = 255;
     test_texture.ymask = 0xffffff00;
     test_texture.mmask2.ymask = 0xff00;
-    set_palette(menu_palette, 3);
+    set_palette(menu_palette, 3); /* The test palette uses the original reverse four-byte input stride. */
     create_texture(&test_texture);
     time_total = 0;
     total_frames = 0;
@@ -154,14 +154,14 @@ void optperf_init(void)
 void optperf_finit(void)
 {
     release_texture(&test_texture);
-    FIELD(menu_mode) = 11;
+    FIELD(menu_mode) = SubModeOptions;
     if (!FIELD(game_state))
         options_start_sound();
     mem_free(test_pixels, "..\\mdksrc\\" __FILE__, __LINE__);
 }
 
-/* Begin one batch with the synthetic texture. Vertex and UV layouts are
- * provisional and cover only the fields used here. */
+/* Begin one batch with the synthetic benchmark texture.
+ * The benchmark initializes the vertex and UV fields used by this test. */
 #include "drawtri.h"
 
 
@@ -196,7 +196,7 @@ void optperf_draw(void)
         TexUV uv[4];            /* square texture, the triangle leaves corner 3 unset */
         struct Vertex v[3];
     } tri;
-    matdef **saved = materials.active_textures;
+    matdef **saved = materials.matdefindx;
     int x, y;
     float ay, ax, by, bx, cx, cy;
     float s[3], c[3];
@@ -204,7 +204,7 @@ void optperf_draw(void)
 
     begin_scene();
     begin_batch(&main_batch);
-    materials.active_textures = &texture;
+    materials.matdefindx = &texture;
     sincosd(angle, &s[0], &c[0]);
     sincosd(angle + 120.0, &s[1], &c[1]);
     sincosd(angle + 240.0, &s[2], &c[2]);
@@ -215,7 +215,7 @@ void optperf_draw(void)
     by = c[1] * 50;
     cx = s[2] * 80;
     cy = c[2] * 50;
-    tri.v[2].z = tri.v[1].z = tri.v[0].z = 0;
+    tri.v[2].z = tri.v[1].z = tri.v[0].z = 0; /* position[2] is view depth. z is projected. */
     tri.v[0].position[2] = 100;
     tri.v[1].position[2] = 75;
     tri.v[2].position[2] = 50;
@@ -225,14 +225,14 @@ void optperf_draw(void)
     tri.uv[2].u = 1;
     tri.uv[2].v = 254;
     FIELD(tri_is_floor) = 0;
-    for (y = 0; y < 8; ++y) {
-        for (x = 0; x < 12; ++x) {
-            tri.v[0].x = ax + x * (580.0f / 12) + (10 + 580.0f / 24);
-            tri.v[0].y = ay + (y * (146.0f / 8)) + (210 + 146.0f / 16);
-            tri.v[1].x = bx + x * (580.0f / 12) + (10 + 580.0f / 24);
-            tri.v[1].y = by + (y * (146.0f / 8)) + (210 + 146.0f / 16);
-            tri.v[2].x = cx + x * (580.0f / 12) + (10 + 580.0f / 24);
-            tri.v[2].y = cy + (y * (146.0f / 8)) + (210 + 146.0f / 16);
+    for (y = 0; y < PERF_GRID_ROWS; ++y) {
+        for (x = 0; x < PERF_GRID_COLUMNS; ++x) {
+            tri.v[0].x = ax + x * (PERF_GRID_WIDTH / PERF_GRID_COLUMNS) + (10 + PERF_GRID_WIDTH / 24);
+            tri.v[0].y = ay + (y * (PERF_GRID_HEIGHT / PERF_GRID_ROWS)) + (210 + PERF_GRID_HEIGHT / 16);
+            tri.v[1].x = bx + x * (PERF_GRID_WIDTH / PERF_GRID_COLUMNS) + (10 + PERF_GRID_WIDTH / 24);
+            tri.v[1].y = by + (y * (PERF_GRID_HEIGHT / PERF_GRID_ROWS)) + (210 + PERF_GRID_HEIGHT / 16);
+            tri.v[2].x = cx + x * (PERF_GRID_WIDTH / PERF_GRID_COLUMNS) + (10 + PERF_GRID_WIDTH / 24);
+            tri.v[2].y = cy + (y * (PERF_GRID_HEIGHT / PERF_GRID_ROWS)) + (210 + PERF_GRID_HEIGHT / 16);
             CLIP(tri.v[0].x, 10, 590);
             CLIP(tri.v[1].x, 10, 590);
             CLIP(tri.v[2].x, 10, 590);
@@ -244,7 +244,7 @@ void optperf_draw(void)
     }
     end_batch(&main_batch);
     end_scene();
-    materials.active_textures = saved;
+    materials.matdefindx = saved;
 }
 
 /* 0042ad68 */
@@ -252,7 +252,7 @@ void draw_bar(int index, float average)
 {
     int left = 140, right, y;
     char text[12];
-    float speed = 125.0 / average;
+    float speed = PERF_RATING_SCALE / average;
     right = speed * 360 / 125 + 140;
     y = 100 + index * 22;
     if (right > 500) right = 500;
@@ -271,7 +271,7 @@ void optperf_action(void)
         optperf_finit();
         return;
     }
-    if (keys.pause_key) paused = !paused;
+    if (keys.pause_key) paused = !paused; /* Pause leaves elapsed time running. */
     if (keyinput.item0) {
         elapsed = 0;
         paused = 0;
@@ -281,9 +281,9 @@ void optperf_action(void)
             optperf_finit();
             return;
         }
-        test_done = 1;
+        test_done = PERF_DIAGNOSTICS_PAGE;
     }
-    if (test_done == 1) {
+    if (test_done == PERF_DIAGNOSTICS_PAGE) {
         optperf_diagnostics();
         return;
     }
@@ -295,10 +295,10 @@ void optperf_action(void)
         optperf_draw();
         elapsed += g_timing.g_frame_dt;
         ++total_frames;
-        time_total += g_timing.scale;
+        time_total += g_timing.raw_ticks;
         average = time_total / total_frames;
-        if (average <= 0.1) average = 0.1;
-        if (total_frames > 3600) {
+        if (average <= PERF_MIN_AVERAGE) average = PERF_MIN_AVERAGE;
+        if (total_frames > PERF_AVERAGE_WINDOW) {
             time_total = average;
             total_frames = 1;
         }
@@ -306,22 +306,22 @@ void optperf_action(void)
         gf_text_smallleft(0, 10, 122, gf_text_find("PRF_P166"));
         gf_text_smallleft(0, 10, 144, gf_text_find("PRF_P200"));
         gf_text_smallleft(0, 10, 166, gf_text_find("PRF_THIS"));
-        draw_bar(0, 2.83f);
-        draw_bar(1, 1.93f);
-        draw_bar(2, 1.25f);
+        draw_bar(0, PERF_REFERENCE_P90);
+        draw_bar(1, PERF_REFERENCE_P166);
+        draw_bar(2, PERF_REFERENCE_P200);
         draw_bar(3, average);
-        if (show_raw) {
+        if (show_raw) { /* The original never enables show_raw. Preserve the optional diagnostic. */
             sprintf(raw, "Raw: %.4f", average);
             gf_text(4, 10, 200, raw);
         }
         format = gf_text_find("PRF_ELAP");
-        minutes = elapsed * (1.0 / 60);
+        minutes = elapsed * (1.0 / SECONDS_PER_MINUTE);
         sprintf(text, format, minutes, elapsed - minutes * 60);
         gf_text_smallleft(0, 2, 350, text);
         draw_pointer(pointer_x, pointer_y);
         end_frame();
     }
-    saved = FIELD(timer_mode);
+    saved = FIELD(timer_mode); /* Temporarily disable the benchmark frame limiter. */
     FIELD(timer_mode) = 0;
     timer_frame();
     FIELD(timer_mode) = saved;
@@ -341,7 +341,7 @@ void optperf_diagnostics(void)
     sprintf(text, "%s v%s", label, game_version);
     gf_text_smallleft(0, 256, 64, text);
     gf_text_smallleft(0, 80, 87, gf_text_find("DG_PROC"));
-    family = GAME_STATE.cpu_type & 15;
+    family = GAME_STATE.cpu_type & 15; /* Family in the low nibble, MMX at bit 8, vendor in the high word. */
     switch (GAME_STATE.cpu_type >> 16) {
     case 0:
         if (family == 5) label = gf_text_find("DG_PIP");
@@ -369,16 +369,16 @@ void optperf_diagnostics(void)
     gf_text_smallleft(0, 100, 105, gf_text_find("DG_MMX"));
     gf_text_smallleft(0, 256, 105, gf_text_find(GAME_STATE.cpu_type & 256 ? "DG_MMXY" : "DG_MMXN"));
     gf_text_smallleft(0, 80, 128, gf_text_find("DG_VID"));
-    DirectDrawEnumerateA_thunk(primary_adapter, adapter);
+    DirectDrawEnumerateA_thunk(primary_adapter, adapter); /* Assumes a primary adapter callback. */
     gf_text_smallleft(0, 256, 128, adapter[0]);
     gf_text_smallleft(0, 100, 146, gf_text_find("DG_VMEM"));
-    sprintf(text, "%d.%dMb", (int)(dd_hardware_caps.dwVidMemTotal >> 20),
+    sprintf(text, "%d.%dMb", (int)(dd_hardware_caps.dwVidMemTotal >> 20), /* MiB and a decimal digit. */
             (int)(((dd_hardware_caps.dwVidMemTotal >> 10) & 1023)*10 >> 10));
     gf_text_smallleft(0, 256, 146, text);
     gf_text_smallleft(0, 100, 164, gf_text_find("DG_VDRIV"));
     gf_text_smallleft(0, 256, 164, gf_text_find("DG_VDX"));
     gf_text_smallleft(0, 100, 182, gf_text_find("DG_VTYPE"));
-    if (!(dd_hardware_caps.dwCaps & 0x08000000))
+    if (!(dd_hardware_caps.dwCaps & DDCAPS_BANKSWITCHED))
         label = gf_text_find("DG_LFB");
     else {
         label = gf_text_find("DG_BANK");
@@ -416,7 +416,7 @@ void draw_diagnostic_lines(char *key, int *group, int *line)
         return;
     do {
         out = text;
-        while ((*out++ = c = *p++) && c != '\\')
+        while ((*out++ = c = *p++) && c != '\\') /* A backslash ends the line and skips the next byte. */
             ;
         out[-1] = 0;
         y = 270 + *line * 18 + *group * 5;

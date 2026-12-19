@@ -54,7 +54,7 @@ void give_order(alien_data *a, int cmd, CmdParms *p, int who, char *name, int nu
         if (!sub->alive) continue;
         if (sub == a) continue;
         if (sub->arena != a->arena) continue;
-        if (who != 3 && !strmatch(name, sub->model->ename)) continue;
+        if (who != 3 && !strmatch(name, sub->model->ename)) continue; /* Selector 8 leaves the name unset. */
         if (sub->commander && sub->commander != a) {
             if (sub->commander->rank >= a->rank) continue;
         }
@@ -95,7 +95,7 @@ void give_order2(alien_data *a, int cmd, CmdParms *p, int *count, alien_data *su
         sub->ordercmdptr = p->dptr;
         break;
     case 252:
-        if (SCRIPT(sub).depth >= 4) gosub_error(sub);
+        if (SCRIPT(sub).depth >= GOSUB_LIMIT) gosub_error(sub);
         else {
             sub->gosubsr[SCRIPT(sub).depth] = sub->cmdptr;
             sub->gosubsl[SCRIPT(sub).depth] = sub->cmdptr;
@@ -165,7 +165,7 @@ static int *get_flag_ptr(alien_data *a, int type)
 {
     if (type == 2) return &SCRIPT(a).flags;
     if (type == 1) return &a->arena->varflags;
-    if (type == 0) return (int *)&damp_loc.varflags;
+    if (type == 0) return (int *)&damp_loc.varflags; /* PC int and unsigned long are both four bytes. */
     if (type == 5) {
         if (a->flags & 0x100000) return &a->target_flags;
         return &missing_flags;
@@ -230,7 +230,7 @@ int opcompare(int type, float a, float b, float c);
         alien->animpause = -1; \
     } \
 }
-#define GET_STATE() { \
+#define GET_STATE() { /* READ_OFFSET maps zero to the table. READ_STATE_TARGET maps zero to null. */ \
     state_cmd = *xcmdptr++; \
     if (state_cmd == 0xfe) { \
         READ_OFFSET(state_ptr) \
@@ -250,7 +250,7 @@ int opcompare(int type, float a, float b, float c);
     TIMERS(alien)[SCRIPT(alien).depth] = 0; \
 }
 #define PUSH_STATE(dest) { \
-    if (SCRIPT(alien).depth >= 4) STATE_ERROR() \
+    if (SCRIPT(alien).depth >= GOSUB_LIMIT) STATE_ERROR() \
     alien->gosubsr[SCRIPT(alien).depth] = xcmdptr; \
     alien->gosubsl[SCRIPT(alien).depth] = alien->cmdptr; \
     SCRIPT(alien).depth++; \
@@ -384,11 +384,11 @@ s3d *SOUND_Start3DOne(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Poin
 }
 #define TIMER_STATE() { \
     GET_STATE() \
-    if ((unsigned short)TIMERS(alien)[SCRIPT(alien).depth] >= fval * 30.0f) { \
+    if ((unsigned short)TIMERS(alien)[SCRIPT(alien).depth] >= fval * 30.0f) { /* Timer wraps at 16 bits. */ \
         TIMERS(alien)[SCRIPT(alien).depth] = 0; \
         SET_STATE() \
     } else { \
-        TIMERS(alien)[SCRIPT(alien).depth] += g_timing.g_frame_ticks; \
+        TIMERS(alien)[SCRIPT(alien).depth] += g_timing.ticks; \
         ELSE_STATE() \
     } \
 }
@@ -518,7 +518,7 @@ void tcmd_alien(alien_data *alien)
         op = *xcmdptr++;
         if (op == 255) break;
         opcount++;
-        if (opcount > 1000) {
+        if (opcount > MAX_SCRIPT_OPS) {
             sprintf(diagnostic_buffer, "Alien %s looped %d commands, off %lx", (char *)enemy, opcount, (unsigned long)(xcmdptr-command_table));
             debug_error(diagnostic_buffer);
             alien->cmdptr = 0;
@@ -590,7 +590,7 @@ void tcmd_alien(alien_data *alien)
                 int part, hp;
                 alien->flags |= 0x2000;
                 READ_NAME(alien->context)
-                alien->part_count = *xcmdptr++;
+                alien->idindex = *xcmdptr++;
                 READ_INT(hp)
                 alien->command_value = *(int *)xcmdptr;
                 xcmdptr += 4;
@@ -909,7 +909,7 @@ void tcmd_alien(alien_data *alien)
                 }
             }
             break;
-        case 129: no = *xcmdptr++;
+        case 129: no = *xcmdptr++; /* Modes above two consume just the mode byte. */
             if (!no) xcmdptr = ALIEN_BlowPartOff(alien, xcmdptr, 0);
             else if (no == 1) xcmdptr = ALIEN_BlowPartOff(alien, xcmdptr, 1);
             else if (no == 2) xcmdptr = ALIEN_BlowPartOffNoBlood(alien, xcmdptr, 0);
@@ -1512,8 +1512,8 @@ void tcmd_alien(alien_data *alien)
         case 41: ival = *xcmdptr++;
             if (ival) alien->flags |= 0x100;
             else alien->flags &= ~0x100;
-            if (ival == 2) alien->flags |= 0x800000;
-            else alien->flags &= ~0x800000;
+            if (ival == 2) alien->flags |= PLATFORM_LOCK;
+            else alien->flags &= ~PLATFORM_LOCK;
             if (!(alien->flags & 0x100) && damp_loc.alienplat == alien) sniper_forceout();
             break;
         case 45: BEGIN_COMPARE()
@@ -1642,7 +1642,7 @@ void tcmd_alien(alien_data *alien)
                 if (maxid >= 0) {
                     selected->commander = NULL;
                     selected->action = 0;
-                } else SET_STATE()
+                } else SET_STATE() /* Missing links repeat the branch through the remaining iterations. */
             }
             break;
         case 65: READ_VARIABLE()
@@ -1665,7 +1665,7 @@ void tcmd_alien(alien_data *alien)
             vptr = get_var_ptr(alien, vtype, vnum);
             count = (int)*vptr;
             if (count >= 0 && count < ival) {
-                for (curmaxid = 0; curmaxid < count; curmaxid++)
+                for (curmaxid = 0; curmaxid < count; curmaxid++) /* Replay this offset before advancing. */
                     dptr = command_table + *(int *)xcmdptr;
                 xcmdptr += 4;
                 READ_STATE_TARGET()
@@ -1686,7 +1686,7 @@ void tcmd_alien(alien_data *alien)
                 state_cmd = 252;
                 SET_STATE()
             } else {
-                for (curmaxid = 0; curmaxid < ival; curmaxid++)
+                for (curmaxid = 0; curmaxid < ival; curmaxid++) /* An invalid selection skips one word. */
                     dptr = command_table + *(int *)xcmdptr;
                 xcmdptr += 4;
             }
@@ -2005,7 +2005,7 @@ void tcmd_alien(alien_data *alien)
                     onoff = find_max_id(whoname, arena) + 1;
                     sub = gen_alien(arena, xval, yval, zval, onoff, en, state_ptr, 0);
                 }
-                sub->flags = 0x2008a6;
+                sub->flags = 0x2008a6; /* The spawn result is unchecked in the original. */
             }
             break;
         case 206: {
@@ -2025,7 +2025,7 @@ void tcmd_alien(alien_data *alien)
                 for (t = 0; t < end; t += step) {
                     tpath_get_point(path, t, &point);
                     sub = gen_alien(arena, point.x, point.y, point.z, onoff, en, state_ptr, 0);
-                    sub->flags = 0x2008a6;
+                    sub->flags = 0x2008a6; /* The PC assumes every path spawn succeeds. */
                     onoff++;
                 }
             }
@@ -2063,13 +2063,13 @@ void tcmd_alien(alien_data *alien)
             }
             break;
         case 181: {
-                int hp, maximum;
+                int hp, maximum; /* Only supported display modes set hp and maximum. */
                 ival = *xcmdptr++;
                 switch (ival) {
                 case 0:
                     ival = *xcmdptr++;
                     READ_INT(maximum)
-                    hp = maximum - arena->bspvisdamage[(ival - 1) % 16];
+                    hp = maximum - arena->bspvisdamage[(ival - 1) % 16]; /* Group zero precedes the array. */
                     break;
                 case 1: {
                     float high, low;
@@ -2159,7 +2159,7 @@ void tcmd_alien(alien_data *alien)
                     break;
                 }
                 sub = gen_alien(arena, xval, yval, zval, id, en, state_ptr, 1);
-                sub->vpn = fval;
+                sub->vpn = fval; /* The retail path uses the spawn result unchecked. */
                 sub->door.otherArena = other;
                 sub->flags = 0x1108000;
                 sub->door.hideOpen = sub->door.hideClosed = 0;
@@ -2168,7 +2168,7 @@ void tcmd_alien(alien_data *alien)
                         sub->door.hideClosed |= 1 << id;
                     else if (sub->model->objlist[id].oname[0] == 'H' &&
                              sub->model->objlist[id].oname[1] == 'C')
-                        sub->door.hideOpen |= 1 << id;
+                        sub->door.hideOpen |= 1 << id; /* The signed shift can reach bit 31 on PC. */
                 }
             }
             break;
@@ -2199,7 +2199,7 @@ void tcmd_alien(alien_data *alien)
                 alien->target_flags |= mask & ~15;
             }
             break;
-        case 153: READ_SCALAR(*(float *)&alien->param)
+        case 153: READ_SCALAR(alien->door.radius)
             break;
         case 88: ival = *xcmdptr++;
             if (ival != 2) {
@@ -2987,7 +2987,7 @@ void tcmd_alien(alien_data *alien)
         case 199: READ_VALUE(alien->pathleftoff)
             break;
         case 196: READ_VALUE(damp_loc.arena->normalzang)
-            return;
+            return; /* The pitch opcode returns from the interpreter. */
         case 242: ival = *xcmdptr++;
             if (ival) {
                 alien->linecolour = 1;
@@ -3119,7 +3119,7 @@ void move_home_stuck_fix(alien_data *a)
     angle = atand2pos(dy, dx);
     dist = DISTANCE(&start, &end);
     sincosd(angle, &s, &c);
-    /* The PC loop steps by two, skipping the pass == 1 path. */
+    /* The original steps by two, so the pass == 1 path is unreachable. Preserve the loop step. */
     for (pass = 0; pass < 3; pass += 2) {
         for (offset = .1; offset <= 2.0; offset += .3) {
             for (side = -1; side <= 1; side += 2) {
@@ -3305,7 +3305,7 @@ void toper_alien(alien_data *a)
     alien_data *other, *part;
     arena_struct *arena;
     int lost;
-
+    /* The positive countdown can cross zero. The action switch below has no timeout-expiry dispatch. */
     if (!a->commander && a->timeout > 0) a->timeout -= TICKS;
     switch (a->action) {
     case 1:
@@ -3332,10 +3332,10 @@ void toper_alien(alien_data *a)
             sincosd(a->vpn, &s, &c);
             PUSH(a).x += a->maxspeed * c;
             PUSH(a).y += a->maxspeed * s;
-            if (GOAL(a).z - g_timing.g_frame_dt_ticks >= a->pos.z)
-                PUSH(a).z += g_timing.g_frame_dt_ticks;
-            else if (GOAL(a).z + g_timing.g_frame_dt_ticks <= a->pos.z)
-                PUSH(a).z -= g_timing.g_frame_dt_ticks;
+            if (GOAL(a).z - g_timing.dt_ticks >= a->pos.z)
+                PUSH(a).z += g_timing.dt_ticks;
+            else if (GOAL(a).z + g_timing.dt_ticks <= a->pos.z)
+                PUSH(a).z -= g_timing.dt_ticks;
             else PUSH(a).z = GOAL(a).z - a->pos.z;
         } else a->action = 0;
         break;
@@ -3556,7 +3556,7 @@ static byte *ALIEN_BlowPartOff(alien_data *me, byte *p, int explode)
         nt += obj->ntris;
     }
     p = start;
-    /* PC reserves a triangle-sized slot per vertex as well as each triangle. */
+    /* The PC reserves a triangle-sized slot per vertex and triangle. */
     debris = MemAllocMsg(sizeof(Object) + nv*sizeof(Triangle) + nt*sizeof(Triangle),
                          "BLOWOFF", SOURCE, 6033);
     if (debris) {
@@ -3610,7 +3610,7 @@ void clear_commanders(alien_data *alien);
 
 void run_state(int offset, arena_struct *arena, int type)
 {
-    memset(&scratch_object, 0, sizeof(alien_data));
+    memset(&scratch_object, 0, sizeof(alien_data)); /* A wall event clears the command and wait state. */
     scratch_object.hitpts = 10;
     scratch_object.maxspeed = 50;
     scratch_object.accel = 10;
@@ -3852,9 +3852,9 @@ void special_130(alien_data *a)
     }
     {
         BLIT stamp;
-        stamp.x = (int)uv.u & mat->lookup.xmask;
+        stamp.x = (int)uv.u & mat->mmask.xmask;
         stamp.y = (int)uv.v & (mat->mmask2.ymask >> mat->pow2);
-        stamp.width = stamp.height = 256;
+        stamp.scale_x = stamp.scale_y = 256;
         stamp.image_width = hole_width;
         stamp.image_height = hole_height;
         stamp.image = hole_bitmap;
@@ -3894,7 +3894,7 @@ void GenerateBLUPos(alien_data *a, Point3D *blu, Point3D *pos)
 {
     float s, c;
     sincosd(a->vpn, &s, &c);
-    pos->x = a->pos.x + -blu->x*c + -blu->y*s;
+    pos->x = a->pos.x + -blu->x*c + -blu->y*s; /* The equal cross-term signs make the axes nonorthogonal. */
     pos->y = a->pos.y + -blu->y*c + -blu->x*s;
     pos->z = a->pos.z + blu->z;
 }

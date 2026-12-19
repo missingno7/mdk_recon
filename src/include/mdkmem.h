@@ -21,4 +21,11 @@ void *memblock_level(int size);
 byte *memblock_overlay(int size);
 void memblock_reset_level(void);
 
+#define MEMBLOCK_ALIGNMENT 8
+
+/* GIF bit reader and LZW allocation limits. */
+#define GIF_REFILL_BITS 255
+#define GIF_MAX_BITS 12
+#define GIF_CODE_COUNT 4096
+
 #endif

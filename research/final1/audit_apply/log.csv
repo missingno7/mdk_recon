@@ -1,0 +1,890 @@
+file,line,kind,action,note
+src/main/tr_alcmd.c,57,bug,applied,Original selector 8 uses the model-name buffer without filling it. Preserve this path.
+src/main/tr_alcmd.c,66,ub,skipped-high,Integer argument is accessed as float through an incompatible pointer
+src/main/tr_alcmd.c,98,magic,applied,GOSUB_LIMIT = 4.
+src/main/tr_alcmd.c,147-159,flow,skipped-high,Four branches repeat the index fallback
+src/main/tr_alcmd.c,168,cast,applied,"This view assumes the PC ABI, where unsigned long and int occupy the same four-byte slot."
+src/main/tr_alcmd.c,219-222,ub,skipped-high,Word loaded through an unaligned bytecode cursor
+src/main/tr_alcmd.c,233-240,comment,applied,READ_OFFSET treats zero as the start of command_table. READ_STATE_TARGET treats it as no target.
+src/main/tr_alcmd.c,252-258,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/tr_alcmd.c,387,cast,applied,"The original compares the short timer as unsigned ticks, allowing the stored word to wrap."
+src/main/tr_alcmd.c,521,magic,applied,MAX_SCRIPT_OPS = 1000.
+src/main/tr_alcmd.c,593,name,applied,part_count -> idindex
+src/main/tr_alcmd.c,912-916,bug,applied,Original modes above two consume the mode byte alone. Preserve the resulting script position.
+src/main/tr_alcmd.c,1515,magic,applied,Shared the actor platform-lock flag between its writer and both readers.
+src/main/tr_alcmd.c,1628,temp,skipped-high,no is set to zero twice before scanning chain links
+src/main/tr_alcmd.c,1645,bug,applied,A missing link repeats the branch on each remaining iteration in the original. Preserve the loop.
+src/main/tr_alcmd.c,1668-1677,bug,applied,The original reloads the same offset inside the loop and advances the cursor once afterward. Preserve that advance.
+src/main/tr_alcmd.c,1689-1691,bug,applied,An invalid selection skips one offset word in the original. Preserve that script position.
+src/main/tr_alcmd.c,2008,bug,applied,The original sets spawn flags even if allocation failed. Preserve the unchecked access.
+src/main/tr_alcmd.c,2028,bug,applied,The original assumes each path-spawn allocation succeeds. Preserve the unchecked access.
+src/main/tr_alcmd.c,2066-2084,ub,applied,Only the supported display modes initialize hp and maximum. The original bytecode must supply one of them.
+src/main/tr_alcmd.c,2072,bug,applied,A group of zero would index the slot before the array in the original. Preserve the original indexing.
+src/main/tr_alcmd.c,2162,bug,applied,The original initializes the door immediately after spawning it. Preserve the unchecked result.
+src/main/tr_alcmd.c,2171,ub,applied,The original signed shift can reach bit 31 on the PC. Preserve the mask expression.
+src/main/tr_alcmd.c,2202,cast,applied,Use the named float overlay for the door activation radius.
+src/main/tr_alcmd.c,2990,bug,applied,The original pitch opcode returns from the interpreter immediately. Preserve that early exit.
+src/main/tr_alcmd.c,3046-3049,name,skipped-high,Name suggests a sweep but arguments for size and slides are ignored
+src/main/tr_alcmd.c,3123,bug,applied,"The original steps by two, so the pass == 1 path is unreachable. Preserve the loop step."
+src/main/tr_alcmd.c,3309,comment,applied,The positive countdown can cross zero. The action switch below has no timeout-expiry dispatch.
+src/main/tr_alcmd.c,3560,bug,applied,The original reserves a triangle-sized slot for each vertex and each triangle. Preserve the allocation size.
+src/main/tr_alcmd.c,3613,comment,applied,"Every wall event clears this shared actor, including its previous command and wait state."
+src/main/tr_alcmd.c,3897-3898,bug,applied,The original lateral terms use the same sign on both cross terms. Preserve the resulting non-orthogonal offsets.
+src/main/tr_alops.c,30-36,comment,applied,Codes 3 and 4 use a 0.05 tolerance. The range tests below include their endpoints.
+src/main/tr_alops.c,44-46,macro,skipped-high,Three accessors repeat byte offsets for actor state
+src/main/tr_alops.c,300,magic,applied,"TERMINAL_FALL_SPEED_THRESHOLD = 220., TERMINAL_FALL_SPEED = 220"
+src/main/tr_alops.c,311-317,comment,applied,The first vector gives the horizontal extents and the second the center offset. The caller fills in z.
+src/main/tr_alops.c,333,magic,applied,"CONTACT_WALL = 1, CONTACT_FLOOR = 2, CONTACT_ACTOR = 16"
+src/main/tr_alops.c,377,cast,skipped-high,standplane is a void pointer written through Plane3D double pointer
+src/main/tr_alops.c,866,name,applied,Debris clones count down this field before release.
+src/main/tr_alops.c,917,magic,applied,Named the health threshold shared by reclamation and damage.
+src/main/tr_alops.c,920-925,flow,skipped-high,Both reclaim branches destroy and relink before jumping to allocate
+src/main/tr_alops.c,1007,bug,applied,A hit in the neighboring arena still reaches BSP_RegisterHit with the original room. Preserve that argument.
+src/main/tr_alops.c,1141-1151,bug,applied,The original seeds the sum with vertex zero and includes it again in the loop. Preserve that weighting.
+src/main/tr_alops.c,1382-1384,ub,applied,Only modes 0 and 1 set the height. The original callers must supply one of them.
+src/main/tr_alien.c,138,comment,applied,On this explosion path the upper material options word is the animation frame count.
+src/main/tr_alien.c,304-315,magic,applied,TRACK_FIXED_BASE = 32768.
+src/main/tr_alien.c,510-513,bug,applied,The original pitch wrap tests adjust yaw. Preserve the writes to vpn.
+src/main/tr_alien.c,927,comment,applied,"After a successful relink, skip this actor for the rest of the pass. The neighbor can have its own pass."
+src/main/tr_alien.c,1064-1074,magic,applied,"DOOR_OPEN = 1, DOOR_OPENING = 2, DOOR_CLOSING = 4, DOOR_CLOSED = 8"
+src/main/tr_alien.c,1143-1151,comment,applied,Position uses the angle sampled before pitch integration. This speed update uses frame ticks.
+src/main/tr_alien.c,1410,type,skipped-high,Offset stride uses host long width
+src/main/tr_alien.c,1629,bug,applied,The original writes the tooth timer immediately after spawning. Preserve the unchecked result.
+src/main/tr_alien.c,1883,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/tr_alien.c,2185,magic,applied,Bits 0x1000 and 0x4000 send the original suspended actor to immediate destruction. The first can also clear the decoy.
+src/main/tr_alien.c,2257,type,rejected-wrong,Outside the requested audit kinds.
+src/main/tr_alien.c,2278,bug,applied,The original assumes that a valid model can always be spawned. Preserve the unchecked initialization.
+src/main/tr_alien.c,2294-2295,temp,skipped-high,Exit x and y are assigned twice
+src/share/allocenm.c,19-21,comment,applied,This entry is empty. make_enemy_clone allocates the clone records.
+src/share/allocenm.c,65-68,name,applied,nfirst -> preceding_entry_count
+src/share/allocenm.c,93,comment,applied,The fixed-width texture-name copy assumes a name short enough to include its terminator.
+src/share/allocenm.c,177-191,comment,applied,Clone the objects and vertex arrays. Triangle data and the material lookup are shared.
+src/main/strikean.c,68-70,bug,applied,Original model and allocation failures bypass the restoration below. Preserve both early exits.
+src/main/strikean.c,95,magic,applied,Use SubModePerf.
+src/include/tr_alcmd.h,29,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/tr_alcmd.h,30,type,skipped-high,Ten bytes hold five signed short timers
+src/include/alien_views.h,8,name,applied,dummy -> target_kind
+src/include/motion.h,9-17,dup,skipped-high,Two record views mirror named actor fields
+src/include/motion.h,23,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/traverse.h,115-121,name,applied,"Script scratch overlays these limits with stuckcnt, stuckdcnt and stuckdiff from the PS1 actor."
+src/include/animation.h,7,comment,applied,One relative offset per sprite frame in this variable-length tail.
+src/asm/mve_decode.asm,1,comment,rejected-wrong,Assembly is outside the C and header staging scope.
+src/asm/mve_decode.asm,100,name,skipped-high,"Address-named entry points (mve_487cab_, mve_487ed0_, mve_48d3bd_, mve_48dbd6_, mve_48dc31_, mve_48dcd2_, mve_48dd55_, mve_48df5d_, mve_48dfcc_, mve_48e0c7_) and thousands of loc_xxxxxx / patch_xxxxxx labels."
+src/asm/mve_decode.asm,1569,comment,rejected-wrong,Assembly is outside the C and header staging scope.
+src/asm/mve_vga.asm,1,comment,rejected-wrong,Assembly is outside the C and header staging scope.
+src/d3d/optd3d.c,56-63,magic,applied,Use the existing named constant.
+src/d3d/optd3d.c,591-594,magic,applied,"Named D3D_STAGE_SECONDS, D3D_STAGE_LIMIT."
+src/include/config.h,33,type,rejected-wrong,Outside the requested audit kinds.
+src/include/config.h,41,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/control_data.h,7,magic,applied,"The indexed view has 31 slots, one for each field of the named input record below."
+src/include/joystick.h,6,name,applied,Joystick.mask -> axis_mask.
+src/include/keybindings.h,6,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/keys.h,22,cast,skipped-high,"#pragma pack(1) around structures made only of 32-bit members (also control_data.h:5, joystick.h:4, mouse.h:6, mdktime.h:3)."
+src/include/keys.h,26,name,skipped-high,"KeyInfo has two naming systems for the same 57 ints: enum KEY_LEFT (edge) / KEY_LEFT_HELD (level) against members left1 (edge) / left (level); dkey1, gkey1, jkey1, aposkey1, bslash1, sqbl, sqbr, kp7, numlck are abbreviations; skip_key is KEY_ANY, escape_key is KEY_BACK, shift_click the edge of Shift."
+src/include/mdktime.h,6,type,skipped-high,"Demo.data[5] is word 0 (always 1) followed by the four key words, and doubles as the KEYS packet buffer."
+src/include/mdktime.h,9,name,applied,Named the tick and 120 Hz fields in Timing and Demo. The g_frame_dt member is used by excluded message.c.
+src/include/menu.h,8,dup,skipped-high,"menu.h mixes frame, text, palette and timer prototypes with the screen entry points; the gf_text_* functions are split between menu.h:14-17 and gf_text.h:7-10; the *_action functions are missing and declared in main.c:52-63."
+src/include/menu.h,35,name,skipped-high,"Entry points are named two ways: open_d3d, open_joystick, open_keyboard, open_load, open_mouse (ours) and optsound_init, optdispl_init, opthelp_init, optsave_init, optmenu_init, optperf_init (Mac, high)."
+src/include/mouse.h,8,name,applied,"MouseStruct uses buttons, wheel_total and wheel_delta."
+src/include/mouse.h,16,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/movie.h,4,comment,skipped-high,"movie.h only includes flic.h; its comment (""The decoder now defines the fields formerly opaque to movie clients"") is stale."
+src/include/optsound.h,6,dup,skipped-high,"optsound.h declares SOUND_NewVolume, sound_load_base0_cd, sound_unload_free_base0 and lookup_or_default, none of which belongs to the sound screen."
+src/include/platform_input.h,1,name,skipped-high,"Include guards do not match file names: MDK_INPUT_H (platform_input.h), MDK_WIN32_H (win32_abi.h), MDK_TIME_H (mdktime.h)."
+src/include/stats.h,26,dup,skipped-high,"stats.h declares functions and data of other units (setup_material_textures, FlushMessageQueue, load_mats_level_mem, free_mats, setup_one_ob, alloc_enemy, free_enemy, gfx_setfade, aliens, free_alien, enemies)."
+src/include/win32_abi.h,5,dup,skipped-high,"Win32 types are spread over win_api.h (DWORD, HWND, MSG, RECT), win32_abi.h (LONG, UINT, GUID, WNDCLASSA), mve_player.h (DWORD, HRESULT again) and local typedefs in winsound.c and finish.c."
+src/include/win_types.h,4,comment,applied,Verified and retained the existing D47 comment about _BSS alignment.
+src/main/abortcon.c,41,magic,applied,Use SubModeAbort.
+src/main/abortcon.c,63-73,comment,applied,Options restores its still picture. Traversal releases the saved palette before resuming.
+src/main/bni.c,13,comment,applied,"Entry pointers borrow this archive allocation. Opening another archive switches the base, and level reset reclaims the old storage."
+src/main/bni.c,37-43,ub,applied,Archive names must terminate in their 12-byte fields. The entry offset is trusted.
+src/main/bni.c,66,magic,applied,BNI_PREFIX_BYTES = 4.
+src/main/cdcheck.c,10,dup,skipped-high,`extern void frame_hook(void);` repeats control_types.h:11 and game.h:9; find_cd_drive and cd_dialog have file-local prototypes.
+src/main/cdcheck.c,18,comment,applied,Clarified the patched WinMain call and restored Mac name provenance and the D51 boundary note.
+src/main/cdcheck.c,48,bug,applied,The original stops at the first CD-ROM drive even when the disc is in a later one. Preserve that search order.
+src/main/cdcheck.c,48,magic,applied,Drive indices 2 through 25 represent C through Z.
+src/main/cdcheck.c,69,bug,applied,The original starts a frame before the font check and formats the resource text into an 80-byte buffer. Preserve that order.
+src/main/chunks.c,82,magic,skipped-high,The lazy material and UV caches share the limit eight and the UV count 32.
+src/main/chunks.c,148,bug,applied,The original keeps the last row when a smaller grid would fit exactly. Preserve the strict comparison.
+src/main/chunks.c,221-225,bug,applied,The original trusts the sheet and frame counts to fit their fixed caches. Preserve that indexing.
+src/main/chunks.c,312-319,comment,applied,"Eviction takes the first unprotected entry. It relies on the earlier sort, even though append can follow it."
+src/main/chunks.c,352-359,magic,applied,"CHUNK_OWNS_STREAMER = 4, CHUNK_OWNS_OBJECTS = 2"
+src/main/chunks.c,597,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/chunks.c,723,name,applied,bf -> normal_impulse
+src/main/chunks.c,735,magic,applied,CHUNK_IMPACT_TICKS = 20.
+src/main/chunks.c,760-766,comment,applied,The fan takes velocity per second. Convert the chunk's per-tick velocity on entry and back on exit.
+src/main/chunks.c,896-897,ub,applied,Coincident reference positions give a zero-length direction and reach the original reciprocal.
+src/main/chunks.c,1200-1205,native,applied,The PC copies this buffer onto itself. The native build omits the copy.
+src/main/chunks.c,1222-1224,magic,applied,"STREAMER_DEG_PER_SEC = 720.0, STREAMER_SPIRAL_DEG = 1440"
+src/main/chunks.c,1323-1325,bug,applied,The original charges a tick step per intersecting eligible actor and again after the loop. Preserve both deductions.
+src/main/chunks.c,1377-1391,comment,applied,"Test the owner first, then the active alternatives. Connection tests run only if no BSP hits."
+src/main/control.c,11,magic,applied,Name the individual READ_BUTTONS masks in the existing control header. Composite conflict masks retain their original values.
+src/main/control.c,20,comment,applied,Explained the unused parser and retained the D51 boundary review and reconstructed name.
+src/main/control.c,34,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/control.c,49,bug,applied,Forward and back buttons update movectl alone. Preserve the original separate sniper and bomber axis value.
+src/main/control.c,60,name,applied,"SIDE_ACCEL -> WALK_ACCEL, SIDE_MAX -> WALK_MAX, TURBO_ACCEL -> RUN_ACCEL, TURBO_MAX -> RUN_MAX"
+src/main/control.c,66,name,skipped-high,"The function is the PS1 control_traversal (CONTROL.CPP line 100); its locals already carry the PS1 names (turnctl, movexctl, wmmovectl, joysniprq)."
+src/main/control.c,101,bug,applied,The last four bits still use the same binding loop even though the walking map names only twelve. Preserve the original routing.
+src/main/control.c,114,magic,applied,Name the eight axis-map letters while retaining the character codes.
+src/main/control.c,190,bug,applied,The original picks the rounding direction from X for all zoom axes. Preserve that X test.
+src/main/control.c,196,magic,applied,"MOUSE_DELTA_LIMIT = 4, ZOOM_STEP_LIMIT = 8"
+src/main/control.c,206,magic,applied,"Named the on-foot, droid, sniper, snowboard, slide and bomber tuning values with their original literal types."
+src/main/control.c,272,comment,applied,The movemecrazy cheat enables the 200-units-per-second Tab override.
+src/main/control.c,303,flow,skipped-high,`goto mouse_side` jumps from case A/D into the body of case C/F.
+src/main/control.c,350,bug,applied,The original tests mouse movement for the scale and applies it to the earlier keyboard value. Preserve both inputs.
+src/main/control.c,387,comment,applied,"The caller passes an actor, but free-fall controls read the input state directly."
+src/main/debug.c,6,type,skipped-high,display_error is declared with a const argument but defined with a mutable pointer and writes through it.
+src/main/debug.c,54,magic,applied,FATAL_EXIT_STATUS = 999.
+src/main/demo.c,34,bug,applied,The missing-list path can reach the original close with a null stream. Preserve the caller behavior.
+src/main/demo.c,69-73,bug,applied,The earlier null test returns first. The original keeps this second test and its diagnostic.
+src/main/demo.c,74-81,comment,applied,Each list line must contain two tokens with a separator. The parser advances past one separator before reading the second token.
+src/main/demo.c,141,magic,applied,DEMO_PICTURE_CLOCK_UNITS = 2000.
+src/main/error.c,14-16,bug,applied,The original starts the frame before either early exit. Preserve the order in both dialogs.
+src/main/error.c,24-28,bug,applied,The original splits the message using the heading length. Preserve that offset.
+src/main/finish.c,284-286,magic,applied,END_FLIC_BLOCK_BYTES = 0x40000.
+src/main/finish.c,286-289,bug,applied,The original advances the cursor and progress by the requested count even on a short read. Preserve those updates.
+src/main/finish.c,342-364,magic,applied,"Name start, peak and end frames, with ramp denominators unchanged."
+src/main/input.c,1,comment,applied,"Sample the keyboard, mouse and joystick each frame. Demo playback suppresses mouse and joystick sampling."
+src/main/input.c,17,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/input.c,20,dup,skipped-high,"Five file-level prototypes (joystick_caps, init_keys, update_keys, sample_mouse, sample_joystick) stand in for headers; sample_* and joystick_caps have no header at all."
+src/main/input.c,31,magic,applied,Use JOY_AXES for the six joystick axes and sampling loops.
+src/main/input.c,44,magic,applied,Input starts at the center of the 600 by 360 view. The original Y clamp uses the width as its threshold.
+src/main/input.c,54,flow,skipped-high,`goto clear_input` jumps over the sampling code to a tail block.
+src/main/input.c,66,bug,applied,"The original compares Y with 600 and clamps to 359, allowing 360 through 599. Preserve the threshold."
+src/main/input.c,72,bug,applied,"The original tests joyon twice, making the clear unreachable when joystick input is off. Preserve both tests."
+src/main/intro.c,270,magic,applied,FIRE_TOP_ROW = 300.
+src/main/keys.c,12,dup,skipped-high,"File-level externs and prototypes (diagnostic_buffer, stopDemo, SAVE_StopDemoPlayback, SAVE_WritePacket, SAVE_ReadPacket) although savegame.h is included; `void reset_keys(void);` is declared in mid-file at line 77."
+src/main/keys.c,18,magic,applied,Shared the KEYS and RATE packet-tag spelling through their existing common header.
+src/main/keys.c,30,name,skipped-high,"Three things are called ""pressed"": static pressed[] (keys new this frame), KeyState.pressed (latched since the last update) and the macro DOWN(), which reads KeyState.pressed, not KeyState.down."
+src/main/keys.c,34,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/keys.c,51,name,skipped-high,lower_keys/upper_keys are not letter cases: they are the characters of scan codes 0-31 and 32-63.
+src/main/keys.c,64,bug,applied,"The original swaps the fill byte and count, so this call clears nothing. Preserve the arguments."
+src/main/keys.c,83,temp,applied,This original store is unused by the wait loop and is cleared by reset_keys at the end.
+src/main/keys.c,84,magic,applied,"The loop stops waiting after Esc goes up, down and up again. Bit 127 is excluded from the held-key test."
+src/main/keys.c,205,magic,applied,KEYS stores a leading 1 and four pressed-key words. Playback reads the words without checking the marker.
+src/main/keys.c,213,flow,rejected-wrong,Outside the requested audit kinds.
+src/main/keys.c,248,magic,applied,"Named keyboard scan codes at the raw-key tests, keeping the existing enum declaration intact."
+src/main/keys.c,259,magic,applied,"The original accepts T, Y, O, S and J as affirmative keys."
+src/main/keys.c,287,comment,applied,Pause arrives as the Ctrl plus NumLock scan-code pair.
+src/main/keys.c,291,type,rejected-wrong,Outside the requested audit kinds.
+src/main/loading.c,28-31,name,applied,"current -> files_completed, total -> files_total"
+src/main/loadmto.c,26,magic,applied,MTO_COUNT_OFFSET = 20.
+src/main/loadmto.c,71-76,bug,applied,The original formats the full diagnostic and passes only the arena name. Preserve that call argument.
+src/main/loadmto.c,96,magic,applied,MTO_READ_BYTES = 32768.
+src/main/loadmto.c,97-99,bug,applied,The original updates both counters by the requested count even on a short read. Preserve the accounting.
+src/main/main.c,143-157,comment,applied,"Most submodes process sound after their handler. Direct3D skips that call, and HMI has no case."
+src/main/main.c,162,magic,applied,INITIAL_TOWN_TICKS = 1000.0f
+src/main/main.c,235,name,applied,n -> prefix_length
+src/main/main.c,373,magic,applied,DEFAULT_GAME_KIB = 10230.
+src/main/main.c,393,comment,applied,The same pointer owns the font resource and marks when modal error rendering can use it.
+src/main/mdkfopen.c,26-31,comment,applied,"The file policy values are 1 for CD only, 2 for the default disk and CD lookup, 3 for temporary files, 4 for persistent caching, 5 for temporary caching and 6 for disk first."
+src/main/mdkfopen.c,56,name,applied,end -> inclusive_end
+src/main/mdkfopen.c,64,ub,applied,For a bare filename the original backward scan can form an address before the buffer. The PC uses the address comparison to stop.
+src/main/mdkfopen.c,128,name,applied,"left -> bytes_left, done -> bytes_copied"
+src/main/mdkfopen.c,187,comment,applied,Debug cache freshness uses size and modification time. The alias lookup separately checks the stored name.
+src/main/mdkfopen.c,207-211,flow,skipped-high,Fallback temporarily changes shared configuration solely to select the CD path.
+src/main/mdkfopen.c,281-282,magic,applied,"Named CACHE_HEADER_BYTES, CACHE_NAME_OFFSET."
+src/main/mdkinit.c,39-46,magic,applied,"TIMEOUT_ALTERNATE = 0x80000000UL, TIMEOUT_A = 0x20000000UL, TIMEOUT_NORMAL = 0x40000000UL"
+src/main/mdkinit.c,75-78,bug,applied,The original full-cache total includes slots beyond those the loader can report. Preserve the progress budget.
+src/main/mem.c,17,name,skipped-high,Packet is the heap header and can be confused with the unrelated save packet.
+src/main/mem.c,216-232,bug,rejected-wrong,Excluded by the audit scope.
+src/main/mem.c,251,dup,skipped-high,Two tracked allocation bodies differ in the stored live tag.
+src/main/mem.c,367,cast,rejected-wrong,Excluded by the audit scope.
+src/main/mem.c,392,bug,rejected-wrong,Excluded by the audit scope.
+src/main/mem.c,396-398,bug,rejected-wrong,Excluded by the audit scope.
+src/main/memblock.c,46,magic,applied,MEMBLOCK_ALIGNMENT = 8
+src/main/memblock.c,50-56,comment,applied,Persistent allocation resets both level cursors. Call before any live level allocations.
+src/main/memblock.c,78-86,comment,applied,The overlay borrows the remaining level tail without advancing the level cursor. Finish using it before reusing that tail.
+src/main/memblock.c,110-113,comment,applied,The caller must pass a live corridor base. Any address other than the bottom base clears the high allocation.
+src/main/message.c,16-23,bug,rejected-wrong,Excluded by the audit scope.
+src/main/message.c,27,bug,rejected-wrong,Excluded by the audit scope.
+src/main/message.c,108-125,bug,rejected-wrong,Excluded by the audit scope.
+src/main/optdispl.c,7,comment,applied,The display-row storage is supplied by the linked game data.
+src/main/optdispl.c,42,comment,applied,Keep allocation diagnostics at lines 61 and 62 and release diagnostics at 88 and 89.
+src/main/optdispl.c,60,magic,applied,Named the three display rows and the navigation limit.
+src/main/optdispl.c,64,magic,applied,"Named RAMP_FIRST, RAMP_STEPS."
+src/main/optdispl.c,93,name,skipped-high,The Mac name of 00425ab4 is optdispl_nextbright (medium).
+src/main/optdispl.c,96,comment,applied,Reapply the current palette so the tables reflect the new brightness.
+src/main/optdispl.c,97,bug,applied,The original F11 step leaves config.modified unchanged. Preserve that save behavior.
+src/main/optdispl.c,97,magic,applied,BRIGHTNESS_LEVELS = 8.
+src/main/optdispl.c,122,dup,applied,"Left, right and click have separate original copies of the row actions. Keep the three input paths."
+src/main/optdispl.c,128,comment,applied,The display menu presents perspective correction as high or low detail.
+src/main/opthelp.c,1,comment,applied,Display help menu (Mac unit opthelp).
+src/main/opthelp.c,8,type,rejected-wrong,Outside the requested audit kinds.
+src/main/opthelp.c,41,magic,applied,"Named HELP_BODY_LEFT, HELP_BODY_RIGHT, HELP_VISIBLE_LINES."
+src/main/opthelp.c,55,name,applied,KEY_BACK -> KEY_ESCAPE
+src/main/opthelp.c,61,flow,skipped-high,"The loop counts with two variables: row in the for header, i tested and incremented in the body."
+src/main/options.c,7,comment,applied,The interleaving of definitions and includes fixes the original data order.
+src/main/options.c,21,type,skipped-high,static struct Movie movie: the record is the FLIC player state; typedef FLIC exists in flic.h:7 and the Mac type name is flic.
+src/main/options.c,61,magic,applied,The song starts at full volume with the original playback flags.
+src/main/options.c,83,magic,applied,PICTURE_PIXEL_OFFSET = 772.
+src/main/options.c,95,temp,applied,The intro startup repeats the original archive lookup even though the entry was already found.
+src/main/options.c,105,magic,applied,Use ModeOptions.
+src/main/options.c,109,dup,applied,The same LASTGAME path is used by the resume checks and loader.
+src/main/options.c,117,bug,applied,"The original preserves -1 after a missing slide, disabling the slide show for the session."
+src/main/options.c,138,bug,applied,"The original clears the borrowed archive entry in place, including its header. Preserve that aliasing."
+src/main/options.c,138,magic,applied,"Used named view dimensions for stills, FLIC buffers and the intro RLE decoder."
+src/main/options.c,147,comment,applied,Preload the FLIC in the overlay and draw progress while reading it. Playback begins separately.
+src/main/options.c,164,magic,applied,Name the FLIC transfer size. Preserve the progress coordinates.
+src/main/options.c,165,ub,applied,The original proceeds after a short read and trusts the full buffer to hold a FLIC.
+src/main/options.c,174,bug,applied,The original counts the last timed frame's ticks for each loaded chunk. Preserve that progress timing.
+src/main/options.c,176,comment,applied,"A skip clears movie_buffer, but the overlay space is reclaimed only at the level reset."
+src/main/options.c,218,bug,applied,The original loop allows eight entries in a six-entry order table. Its quick-level requests match within the table.
+src/main/options.c,228,dup,skipped-high,"extern int check_speed, right_pressed_once, debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select are declared (228-229) but never used: the code reads GAME_STATE.check_speed, keys.right1, keys.debug_key1, keys.skey1, keys.dkey1, GAME_STATE.level_select."
+src/main/options.c,234,dup,skipped-high,"Local prototypes that belong in headers (234-258): gf_text_bigwidth duplicates gf_text.h:7; SAVE_LoadSavedGame also optload.c:216; gfx_fadeout also optsave.c:20; options_text_bigcenx is missing from menu.h:12-13 where its siblings are; report_error, FALL3D_Init, STREAM_init, measure_speed."
+src/main/options.c,260,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/options.c,273,magic,applied,MIN_486_SPEED = 30.0.
+src/main/options.c,286,bug,applied,This original sound-only path has no setter in this build. Preserve the branch.
+src/main/options.c,295,magic,applied,Named the front-menu selections and row count.
+src/main/options.c,304,name,applied,Same shared mouse.buttons rename as row 87.
+src/main/options.c,305,dup,skipped-high,"The pointer clamp to 590 / 350 is repeated in every screen: options.c:305-306, optmenu.c:136-137, optdispl.c:112-113, optsound.c:81-82, optjoy.c:147-148, optkey.c:97-98, optmouse.c:145-146, optload.c:248-249, optsave.c:126-127, abortcon.c:114-115, optd3d.c:127-130."
+src/main/options.c,307,magic,applied,"Named FRONT_ROW_HEIGHT, FRONT_HIT_TOP, FRONT_TEXT_TOP."
+src/main/options.c,350,name,applied,debug_key1 -> fkey1
+src/main/options.c,352,magic,applied,The F shortcut loads level index four. The S and D shortcuts below initialize level index zero.
+src/main/options.c,371,name,skipped-high,"The D cheat fills the statistics through FIELD(fire_ticks), FIELD(rounds_fired), FIELD(headshots) (separate symbols, fields.h:45-48) and through the members damp_loc.stats.num_cg_hits, num_sg_hits, naliens, nkills. The three symbols keep the names from before the rename of the record: they are stats.num_cg_shots, stats.num_sg_shots and stats.numheadkills."
+src/main/options.c,386,magic,applied,Name the three slide dwell times.
+src/main/options.c,415,flow,skipped-high,if (slide_index == 1) goto pointer; followed by a bare block and the label at 446.
+src/main/options.c,432,temp,skipped-high,row = width / 2 reuses the mouse-row variable as the half width that is passed as the x centre at 434-443.
+src/main/options.c,460,native,applied,"The native renderer can consume the intro resource directly, before the PC path locks a 16-bit frame."
+src/main/options.c,464,magic,applied,Convert the locked byte pitch to a count of 16-bit pixels before stepping rows.
+src/main/options.c,478,temp,skipped-high,color = *src; color = palette_remap[color]; ++src; a two-step load.
+src/main/options.c,493,dup,skipped-high,"gfx_setfade, gfx_makefade, gfx_makecrossfade, wait_palette are declared locally; gfx_setfade again in stats.h:34."
+src/main/options.c,502,magic,applied,"Named the states independently for the one-picture, two-picture and movie intros, preserving dispatch order and state values."
+src/main/options.c,506,magic,applied,Name the second palette and RLE data offsets in the intro entry.
+src/main/options.c,513,magic,applied,"Named INTRO_FADE_SECONDS, INTRO_HOLD_SECONDS, INTRO_CROSSFADE_RATE."
+src/main/options.c,561,dup,applied,"Each intro variant has its own original skip and finish path, with variant-specific cleanup."
+src/main/options.c,590,comment,applied,"Keep the original dispatch order, with case 5 before case 2."
+src/main/options.c,595,comment,applied,Draw and flip both pages so the new picture is ready on each page.
+src/main/options.c,599,bug,applied,The original enters the next three-second hold with one second already elapsed. Preserve that shorter hold.
+src/main/options.c,682,name,skipped-high,"The Mac name of 00427644 is options_runintro3 (medium); the present name is ours, after the archive entry PLAYMATE."
+src/main/options.c,706,temp,applied,The open states already skip these playback states on failure. Keep the original repeated buffer check.
+src/main/options.c,752,comment,applied,Each frame chooses the intro format from the archive and the previously selected intro layout.
+src/main/options.c,763,name,skipped-high,"FIELD(function_keys)[0..5] are not function keys. The address 0057eb78 is keyinput + 0x48 = keyinput.item3 .. item8 (control_data.h:11), written by update_keys from the bindings number[2..7] (keys.c:318-323). Key ""3"" requests level 3 and so on."
+src/main/options.c,771,comment,applied,Keep the two slide-buffer release diagnostics at lines 1224 and 1229.
+src/main/options.c,1235,name,skipped-high,"The Mac name of 004279a0 is get_gif_pict (medium), the pair of free_gif_pict (high)."
+src/main/options.c,1237,magic,applied,Slide filenames use a zero-padded numeric suffix. Slides are accepted only at the full view size.
+src/main/optjoy.c,1,comment,applied,Described the joystick menu and kept the inferred PC unit path.
+src/main/optjoy.c,10,bug,applied,The original always sets joy_limit to six. Preserve the later calibration guards.
+src/main/optjoy.c,11,dup,skipped-high,"joystick_caps, update_joystick (11-12) and sample_joystick (131) are declared locally."
+src/main/optjoy.c,18,magic,applied,INPUT_TEST_RADIUS = 50.
+src/main/optjoy.c,26,dup,skipped-high,"joy_label, joy_axis, joy_button_row are the same source as mouse_item, mouse_a_item, mouse_menu_row (optmouse.c:32-72) with other statics. The mouse names are Mac names; the joystick names are ours."
+src/main/optjoy.c,47,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/optjoy.c,83,magic,applied,Use the shared JOY_AXES constant for the limit.
+src/main/optjoy.c,88,bug,applied,Esc and Done both retain changes in the original. Preserve the ignored cancel parameter.
+src/main/optjoy.c,100,ub,applied,"The axis-map padding assumes a nonnegative axis from the menu, within the six-character capacity."
+src/main/optjoy.c,103,magic,applied,"Named JOY_AXIS_FIRST, JOY_AXIS_LAST."
+src/main/optjoy.c,122,bug,applied,The original trusts the driver button count to fit the 24 saved bindings. Preserve the original indexing.
+src/main/optjoy.c,144,magic,applied,"Named JOY_FIXED_ROWS, JOY_ACTION_ROWS."
+src/main/optjoy.c,150,magic,applied,The left side selects fixed settings and axes. The right grid selects an action row and a button column.
+src/main/optjoy.c,227,comment,applied,This row chooses JOY_DIS when the joystick is enabled and JOY_ENA when it is disabled.
+src/main/optjoy.c,233,temp,skipped-high,int *binding = config.joybuttons is declared inside the loop body though it never changes (same in optmouse.c:228).
+src/main/optkey.c,1,comment,applied,Keyboard bindings menu (Mac unit optkey).
+src/main/optkey.c,8,dup,skipped-high,"char *lookup_string(char *) duplicates gf_text.h:11; void default_keys(void) at 52 is a local prototype; english_keys, french_keys, german_keys (6) belong in keys.h."
+src/main/optkey.c,11,name,skipped-high,The Mac name of 00427a60 is optkey_init (medium).
+src/main/optkey.c,15,magic,applied,"Named binding count, quit row and navigation limit."
+src/main/optkey.c,30,magic,applied,"Named KEY_COLUMN_PITCH, KEY_ROW_PITCH."
+src/main/optkey.c,39,comment,applied,The original resolves the language anew for each displayed binding.
+src/main/optkey.c,40,ub,applied,The bindings must be valid scan-code indices into the selected language table.
+src/main/optkey.c,62,flow,rejected-wrong,Outside the requested audit kinds.
+src/main/optkey.c,83,temp,skipped-high,int *changed = &config.modified; *changed = 1; a pointer only to set a flag.
+src/main/optkey.c,104,bug,applied,"The original accepts left-column row 10, which selects the first right-column item. Preserve the comparison."
+src/main/optkey.c,110,comment,applied,Both exit paths set the menu mode directly. The separate close_keyboard entry is unused here.
+src/main/optload.c,29,comment,applied,"Preview loading fills health and deaths, but the load menu only uses the other preview fields."
+src/main/optload.c,33,type,skipped-high,typedef unsigned char *PreviewImage exists only to declare previews[6].
+src/main/optload.c,50,name,skipped-high,The Mac name of 00428cfc is optload_init (medium); the other screens use opt*_init.
+src/main/optload.c,56,comment,applied,FIELD names a separate object symbol here. GAME_STATE addresses the same slot through the enclosing record.
+src/main/optload.c,61,ub,applied,The PC menu uses Watcom's DOS directory API for save enumeration.
+src/main/optload.c,67,bug,applied,With no saves the original returns before resetting the preview and allocating its palettes. Preserve that early return.
+src/main/optload.c,69,comment,applied,"Keep allocation diagnostics at 99 and 117 and release diagnostics at 158, 167 and 174."
+src/main/optload.c,109,bug,applied,"The original ends enumeration on an empty base name, even if later files exist. Preserve the break."
+src/main/optload.c,117,magic,applied,Named the preview level count and palette size.
+src/main/optload.c,191,magic,applied,"Named PAGE_UP_REPEAT, PAGE_DOWN_REPEAT, PAGE_REPEAT_TICKS, PAGE_REPEAT_GUARD."
+src/main/optload.c,209,dup,skipped-high,"extern Thumbnail save_preview is declared in optload.c:209, optsave.c:13 and tr_damp.h:89; int key_character(int) at 211 repeats keys.h:48, which this file includes; draw_picture (213) and SAVE_LoadSavedGame (216, also options.c:254) are local prototypes."
+src/main/optload.c,215,type,skipped-high,"void save_heading(int, char *) conflicts with the definition int save_heading(int, char *) (optutil.c:148) and with error.c:7."
+src/main/optload.c,230,magic,applied,Named the load list dimensions and derived its hit-test bottom from them.
+src/main/optload.c,241,bug,applied,The original tests for a dollar sign even though key_character cannot produce one. Preserve both filters.
+src/main/optload.c,243,ub,applied,This name search compares a scan-derived character with a plain char from the filename. High bytes depend on char signedness.
+src/main/optload.c,267,bug,applied,The original load path shuts down several active modes but omits ModeFinish. Preserve its mode coverage.
+src/main/optload.c,293,comment,applied,bad_save is the inverse of save_status. The preview code keeps both states as in the original.
+src/main/optload.c,298,magic,applied,SAVE_STATE_FULL = 1000.
+src/main/optload.c,301,ub,applied,The save's level value is trusted as a palette and preview index.
+src/main/optload.c,310,magic,applied,Use the dimensions of the existing thumbnail record.
+src/main/optload.c,321,temp,skipped-high,int selected; if (...) selected = 1; else selected = 0; only to pass a boolean.
+src/main/optmenu.c,14,native,applied,The retail menu supplies the literal Direct3D label. The native menu uses Video for its renderer.
+src/main/optmenu.c,26,dup,skipped-high,void write_config(void) is declared locally.
+src/main/optmenu.c,36,comment,applied,Keep the allocation and release diagnostics at lines 77 and 107.
+src/main/optmenu.c,73,magic,applied,Use the existing SubMode constants in menu assignments.
+src/main/optmenu.c,74,magic,applied,Use named options rows in their original dispatch and display order.
+src/main/optmenu.c,146,dup,applied,"Left, right and click have separate original switches. The skill direction and final row differ between them."
+src/main/optmenu.c,155,magic,applied,Named SKILL_LEVELS.
+src/main/optmenu.c,206,magic,applied,Express the D3D row baseline as the first baseline plus eight row steps.
+src/main/optmouse.c,1,comment,applied,Mouse configuration and live input test (Mac unit optmouse).
+src/main/optmouse.c,6,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/optmouse.c,15,name,skipped-high,The Mac name of 00429d40 is optmouse_drawcross (medium); test_joy is its twin.
+src/main/optmouse.c,19,ub,applied,The configured mouse divisors must be nonzero before these results are converted to ints.
+src/main/optmouse.c,84,magic,applied,"Named MOUSE_AXIS_COUNT, MOUSE_BUTTON_COUNT."
+src/main/optmouse.c,113,name,skipped-high,"The Mac name of 0042a1e4 is click_b (medium), the pair of click_a."
+src/main/optmouse.c,222,comment,applied,"The mouse test reuses the joystick text entries for axes, buttons and test controls."
+src/main/optperf.c,14,dup,skipped-high,"extern DrawCaps dd_hardware_caps is declared locally; set_palette (23) repeats video.h:15; d3d_submit_triangle, gf_text, optperf_diagnostics, draw_diagnostic_lines, primary_adapter, game_version (179-189) are local."
+src/main/optperf.c,19,native,applied,"Without mouse.h, this unit declares the scalar x coordinate itself. fields.h supplies the y coordinate."
+src/main/optperf.c,107,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/optperf.c,107,magic,applied,"Allocate one 256 by 256 indexed test texture, filled by the y*3 + x*7 pattern."
+src/main/optperf.c,118,type,skipped-high,"test_texture is filled through union views with misleading names: distance.signature = 0x5a0e1bca is the bit pattern of the float 1.0e16, i.e. MinNonPerspDist (geometry.h:22); lookup.xmask = 255 and mmask2.ymask = 0xff00 (geometry.h:19-20); ymask = 0xffffff00."
+src/main/optperf.c,122,magic,applied,The test palette uses the original reverse four-byte input stride.
+src/main/optperf.c,163,comment,applied,Replaced the two-line provisional-layout note with the batch's purpose.
+src/main/optperf.c,172,name,skipped-high,Global float angle: too general a name for a global; it is the rotation of the test triangles in degrees. show_raw (171) is never written: a debug switch.
+src/main/optperf.c,191,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/optperf.c,218,comment,applied,position[2] is view depth. The separate z field belongs to the projected coordinates.
+src/main/optperf.c,228,magic,applied,"Named PERF_GRID_COLUMNS, PERF_GRID_ROWS, PERF_GRID_WIDTH, PERF_GRID_HEIGHT."
+src/main/optperf.c,255,magic,applied,"Named PERF_RATING_SCALE, PERF_REFERENCE_P90, PERF_REFERENCE_P166, PERF_REFERENCE_P200."
+src/main/optperf.c,274,name,applied,"Pause suppresses drawing and averaging, but elapsed time keeps accumulating."
+src/main/optperf.c,286,magic,applied,Named the completed benchmark state that shows the diagnostics page.
+src/main/optperf.c,300,magic,applied,"Named PERF_MIN_AVERAGE, PERF_AVERAGE_WINDOW, SECONDS_PER_MINUTE."
+src/main/optperf.c,313,bug,applied,The original never enables show_raw. Preserve the optional diagnostic.
+src/main/optperf.c,324,comment,applied,"Disable the frame limiter while updating the benchmark timer, then restore the caller's mode."
+src/main/optperf.c,344,magic,applied,"The low nibble carries the family, bit eight marks MMX and the high word carries the vendor."
+src/main/optperf.c,362,temp,skipped-high,family = GAME_STATE.cpu_type & 15 repeats line 344 in the default case.
+src/main/optperf.c,372,bug,applied,The original prints the driver pointers saved from enumeration after the callback returns. It also assumes a primary adapter is reported.
+src/main/optperf.c,375,magic,applied,The total is printed in MiB with one decimal digit derived from the fractional ten bits.
+src/main/optperf.c,381,magic,applied,DDCAPS_BANKSWITCHED = 0x08000000.
+src/main/optperf.c,419,ub,applied,The fixed buffer assumes short lines. The parser treats any backslash as a break and skips the next byte.
+src/main/optsave.c,14,comment,applied,ask_first and simple_save receive the same input. selected is the confirmation row and old_menu is the return mode.
+src/main/optsave.c,17,dup,skipped-high,"captureThumbnail, SAVE_RecordGame, wait_for_load, gfx_fadeout are declared locally (17-20)."
+src/main/optsave.c,31,cast,applied,Use the C equality result directly.
+src/main/optsave.c,45,comment,applied,Wait for loading before checking the two active arenas for strike aircraft that prevent saving.
+src/main/optsave.c,56,cast,skipped-high,(unsigned short)alien->type == strike: the record already has the 16-bit member atype in a union with type (traverse.h:34); PS1 has unsigned short atype at offset 4.
+src/main/optsave.c,71,comment,applied,"Between-level saves default to the displayed, one-based level number."
+src/main/optsave.c,105,native,applied,The native delete uses memmove because the PC delete copies overlapping source and destination with strcpy.
+src/main/optsave.c,108,ub,applied,Covered at the same site by row 355.
+src/main/optsave.c,128,magic,applied,"SAVE_QUESTION_ROW_HEIGHT = 36, SAVE_QUESTION_BASELINE = 175, SAVE_QUESTION_HIT_TOP = 149"
+src/main/optsave.c,143,comment,applied,The confirmation reuses ABORT2 and ABORT3 for its two answers.
+src/main/optsave.c,152,magic,applied,Named the save editor's raw scan codes.
+src/main/optsave.c,161,magic,applied,SAVE_NAME_LENGTH = 8.
+src/main/optsave.c,167,bug,applied,"The original requires a nonzero cursor position for Enter, and a failed write leaves the editor open. Preserve both conditions."
+src/main/optsave.c,174,magic,applied,"Named SAVE_EDITOR_X, SAVE_EDITOR_Y, SAVE_CURSOR_PITCH."
+src/main/optsound.c,8,bug,applied,The original remembers the selected row when reopening the three-row menu.
+src/main/optsound.c,11,name,skipped-high,The Mac names of 0042bb40 and 0042bb58 are optsound_play and optsound_noplay (medium). Neither is called.
+src/main/optsound.c,44,magic,applied,"Named SOUND_ROW_PITCH, SOUND_BAR_X, SOUND_BAR_WIDTH."
+src/main/optsound.c,55,comment,applied,"The PC fallback parameter is unused by the only caller, which passes zero."
+src/main/optsound.c,71,bug,applied,The original plays a navigation sound in the shared helper and another here. Preserve both.
+src/main/optsound.c,84,magic,applied,The literal mouse row limit is the three rows in sound_rows.
+src/main/optsound.c,94,magic,applied,Name volume adjustment and maximum.
+src/main/optsound.c,121,flow,skipped-high,Empty if-branch that holds only a comment: if (sel == 0 || sel == 1) { } else { finit }.
+src/main/optutil.c,6,type,skipped-high,"void draw_anim(int, int, char *) is declared locally; the Mac signature is draw_anim(int, int, unsigned char *)."
+src/main/optutil.c,8,type,skipped-high,"static char *arrow holds a sprite resource, not text: gf_text_find(""ARROW"") + 4 skips a 4-byte header and ((int *)arrow)[1] is the offset of frame 1."
+src/main/optutil.c,19,ub,applied,The arrow resource stores a little-endian 32-bit value at byte four.
+src/main/optutil.c,25,cast,applied,The font table contains non-text resources too. SND_PUSH names its embedded Wave.
+src/main/optutil.c,28,comment,applied,This entry is unused by the game. The menu helpers below play the navigation sounds directly.
+src/main/optutil.c,43,name,rejected-wrong,mouse_ready is a file-scope static and must keep its name.
+src/main/optutil.c,52,dup,applied,The four original direction helpers each keep a separate repeat timer and input bit.
+src/main/optutil.c,57,bug,applied,At tick zero the original arms repeat without reporting the initial press. Preserve the strict comparison.
+src/main/optutil.c,63,magic,applied,"Use the same repeat-delay, repeat-period and rewind-guard names in all four copies."
+src/main/optutil.c,148,name,skipped-high,The function draws any multi-line centred heading and is also used for error texts (error.c:47); the name is ours.
+src/main/optutil.c,151,name,applied,save -> saved_char
+src/main/optutil.c,155,comment,applied,The resource encodes a break as backslash followed by n.
+src/main/optutil.c,158,ub,applied,"Layout temporarily writes a terminator into the resource, so the string must live in writable storage."
+src/main/optutil.c,174,bug,applied,The original advances animation per active draw call. A two-page draw advances it twice.
+src/main/optutil.c,184,magic,applied,The selection zoom rises from 65 percent to full size over five ticks.
+src/main/optutil.c,211,magic,applied,ZOOM_CENTRED = (-1)
+src/main/password.c,16,dup,skipped-high,"File-level externs (cheat_mask, code_pending, detail_toggle, eventState, view_reset, option_a, hole_*) and seven prototypes instead of headers."
+src/main/password.c,31,type,skipped-high,"The DTI marker table is walked through an int pointer with float casts: count, then records (id, arena, x, y, z, angle)."
+src/main/password.c,59,name,applied,keys -> history_end
+src/main/password.c,61,magic,applied,Share the history length through the existing control header without adding declarations.
+src/main/password.c,64,comment,applied,The strings below are matched against the encoded key history. See the cheat table in docs/engine/files.md for typed forms.
+src/main/password.c,79,magic,applied,The framerate code flips the flag consumed by the timing display path.
+src/main/password.c,103,magic,applied,Named the once-only cheat masks separately from pickup and level identifiers.
+src/main/password.c,179,bug,applied,Both original codes award pickup three. Preserve the duplicate award.
+src/main/password.c,210,bug,applied,These original matches leave the input history intact. Preserve that behavior.
+src/main/password_shift.c,6,comment,applied,Removed address comment at src/main/password_shift.c:6.
+src/main/password_shift.c,13,magic,applied,Name the starting shift and backward traversal step.
+src/main/pause.c,12,magic,applied,Named the pause panel bounds and blink timing.
+src/main/pause.c,23,comment,applied,Stereo draws the pause overlay on both pages before returning.
+src/main/pause.c,44,bug,applied,The original keeps the blink counter across pauses and reloads the text. Preserve the accumulated phase.
+src/main/perfchec.c,17,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/perfchec.c,19,comment,applied,Described the startup benchmark and retained the original stack-offset constraint.
+src/main/perfchec.c,21,bug,applied,The original benchmark sorts its triangles but submits none. Preserve the empty frame timing.
+src/main/perfchec.c,78,comment,applied,Keep the allocation at line 142 and release at line 211 for the original diagnostics.
+src/main/perfchec.c,154,type,skipped-high,"matdef fields are set through members named distance.signature (= 0x5a0e1bca), lookup.xmask, ymask, mmask2.ymask: names and magic value belong to other views of the same unions."
+src/main/perfchec.c,177,magic,applied,"Named SPEED_INDEX_SCALE, SPEED_MIN_AVERAGE."
+src/main/processor.c,6,type,rejected-wrong,Outside the requested audit kinds.
+src/main/processor.c,19,magic,applied,Named the feature and vendor fields in the processor result.
+src/main/processor.c,34,bug,applied,The original ORs the Cyrix probe result with the CPUID family. Preserve both contributions.
+src/main/processor.c,57,magic,applied,Named the Cyrix register selectors used by the CPU probe.
+src/main/processor.c,72,flow,rejected-wrong,Outside the requested audit kinds.
+src/main/readcfg.c,138,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/readcfg.c,190-198,bug,applied,The original name scan stops before a dash and consumes a bare equals delimiter before testing for another. Preserve that parsing.
+src/main/readcfg.c,216-218,comment,applied,An empty value can move p before the value substring while leaving it inside the line buffer.
+src/main/readcfg.c,228,comment,applied,"String configuration entries must fit their destinations, including the terminator."
+src/main/readcfg.c,243-247,magic,applied,"The top two renderer option bits select 64, 128, 256 or 512 pixels."
+src/main/savegame.c,39,type,rejected-wrong,Outside the requested audit kinds.
+src/main/savegame.c,198,comment,applied,The checksum sums stored payload bytes after the stream transformation. It excludes the outer header.
+src/main/savegame.c,302,comment,applied,The payload reader assumes checkSave validated the complete file. It does not treat EOF separately here.
+src/main/savegame.c,403-410,cast,applied,The PC save representation uses 32-bit pointer slots. Offsets and numeric IDs have different null encodings.
+src/main/savegame.c,453,name,applied,n -> list_count
+src/main/savegame.c,553,magic,applied,Share the full-save mode bias between the traversal writer and reader.
+src/main/savegame.c,558-566,bug,applied,The original emits the stack record with the reserved word untouched. Preserve the packet writer.
+src/main/savegame.c,640,bug,applied,The original restores the remaining time from duration. Preserve that assignment despite the separate saved field.
+src/main/savegame.c,654-655,magic,applied,"Use the saved camera prefix type, whose 32-bit size is asserted as 200. Preserve the diagnostic literal and type."
+src/main/savegame.c,657-660,bug,applied,The original prints a literal d for the size and continues after the warning. Preserve both details.
+src/main/savegame.c,778-788,bug,applied,The original updates live state before rejecting the level or health. Preserve that validation order.
+src/main/savegame.c,837-890,dup,skipped-high,The exact-size reader and skipPacket duplicate tag checks and reporting.
+src/main/savegame.c,933,bug,applied,The original closes playback with the writer's cleanup routine. Preserve the shared close path.
+src/main/savegame.c,945,magic,applied,"Named THUMB_LEFT, THUMB_STRIDE."
+src/main/savegame.c,971,flow,skipped-high,Both game-state branches write THMB with the same argument.
+src/main/savegame.c,1070-1074,bug,applied,Both original probe exits leave quietSave enabled. Preserve that state change.
+src/main/stats.c,9,name,skipped-high,"enum { SCORES = 1, INTERIOR, MAP, DEBRIEF } and ROWS, HEADS, LUT_START, LUT_SIZE are our names; the mode order in play is INTERIOR, DEBRIEF, SCORES, MAP."
+src/main/stats.c,12,type,skipped-high,"typedef char *TextString exists for the declarations of text[16], textlut[8] and enemy_types[34]; only 8 of the 16 text slots are used."
+src/main/stats.c,18,type,skipped-high,"score_rows and score_rows_2 are int[ROWS][4] whose columns are x centre, baseline y, bar width, zoom * 256, read as ROW_VALUE(0..3)."
+src/main/stats.c,26,bug,applied,The original table includes XG_BOMB1 twice. Preserve the entry order and count.
+src/main/stats.c,53,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/stats.c,69,magic,applied,Derive the link limit and key slots from their array extents.
+src/main/stats.c,74,cast,skipped-high,(Allocate)memblock_level casts the allocator to the callback type.
+src/main/stats.c,87,bug,applied,The original always uses the first-level interior art for this screen. Preserve the resource key.
+src/main/stats.c,91,magic,applied,Named STATS_HEAD_MODEL_SLOT.
+src/main/stats.c,103,magic,applied,"Named STATS_START_DELAY, STATS_MAP_HOLD, STATS_RESULTS_HOLD."
+src/main/stats.c,108,magic,applied,"Named HEADS_ONE_ROW_MAX, HEADS_TWO_ROW_MAX, HEADS_PER_ROW."
+src/main/stats.c,140,ub,applied,These exact comparisons use the endpoints stored by the clamps below.
+src/main/stats.c,142,bug,applied,The original PC stages use this value as a wait flag. Preserve the key-driven advance.
+src/main/stats.c,196,bug,applied,The original level-six save branch has no path from the retail callers that initialize these stats. Preserve the test.
+src/main/stats.c,197,comment,applied,The save question runs as a menu before the stats screen resumes in the map stage.
+src/main/stats.c,236,magic,applied,"Named TELETYPE_SLOW_CPS, TELETYPE_FAST_CPS, TELETYPE_SHOW_ALL."
+src/main/stats.c,250,magic,applied,This mask selects the debrief text variant from the three high outcome bits.
+src/main/stats.c,256,flow,skipped-high,case 0: default: the case label is redundant.
+src/main/stats.c,295,comment,applied,Entering the between-level map resets the inventory and restores full health.
+src/main/stats.c,412,bug,applied,The original computes the scale from the previous width before resetting the view. Preserve that order.
+src/main/stats.c,415,magic,applied,"Named STATS_HEAD_SPIN_DEG, STATS_HEAD_SCALE."
+src/main/stats.c,440,type,skipped-high,MOTION(head) and TRANSFORM(head) (motion.h:20-21) cast parts of alien_data to other structures.
+src/main/stats.c,471,magic,applied,"Named STATS_BAR_COLOUR, STATS_BAR_HEIGHT."
+src/main/stats.c,475,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/stats.c,496,ub,applied,The caller skips item five. That case has no initialization in the switch.
+src/main/stats.c,529,cast,applied,This expression uses the original floating-point multiply before narrowing to int.
+src/main/stats.c,537,flow,skipped-high,i == 0 || i == 1 || i == 2 || i == 3 at 537 and 545.
+src/main/stats.c,541,magic,applied,"The original plays a random ricochet on the accuracy rows, with one chance in eight per draw."
+src/main/stats.c,564,comment,applied,The speed parameter is unused here. Animation reads stats.speed directly.
+src/main/stats.c,582,flow,skipped-high,"if (cond) { while (cond) { ... with the same condition, and the test at 613 is always true when the inner loop ends."
+src/main/stats.c,628,dup,applied,The original keeps separate lookup loops for appearances and kills. Their counters differ.
+src/main/stats.c,661,ub,applied,The text resource must fit the 80-byte buffers. The temporary prefix is terminated by the later append.
+src/main/stats.c,683,comment,applied,x and c flush and set left or centered x (defaults 0 and 300). y and n flush and advance y (default 36). p pauses. i and d switch typewriter mode off and on.
+src/main/strmatch.c,1,comment,applied,Described the comparisons and retained the translation-unit map as path evidence.
+src/main/strmatch.c,4,type,skipped-high,The four comparison functions take `char *` and never write.
+src/main/strmatch.c,22,name,skipped-high,"match_name is the PS1 strnmatch (STRMATCH.CPP, comment line 21); NameMatches is its case-folding twin."
+src/main/strmatch.c,45,bug,applied,The original bit mask also clears bit 5 in digits and turns spaces into terminators. Preserve that comparison.
+src/main/timer.c,7,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/timer.c,17,dup,skipped-high,File-level prototypes instead of headers; `unsigned time_ms(void)` here disagrees with the definition `unsigned long time_ms(void)` in wintime.c:4.
+src/main/timer.c,32,magic,applied,Spell the RATE packet tag in little-endian character order and preserve unsigned long.
+src/main/timer.c,34,comment,applied,"Initializer order is raw ticks, frame ticks, 120 Hz units, smoothed ticks, seconds and remainder."
+src/main/timer.c,72,magic,applied,"Named DEMO_MAX_SKIPPED_FRAMES, DEMO_RESYNC_UNITS, TIMER_MIN_FRAME_MS, TIMER_MAX_WAIT_MS, TIMER_UNITS_PER_SECOND."
+src/main/timer.c,94,bug,applied,"The original shares last_ms and next_ms between both timing records, using zero as the unstarted stamp."
+src/main/timer.c,147,name,applied,This initialization entry and timer_start are both empty in this build.
+src/main/timer.c,157,bug,applied,The original masks feature bits but retains the vendor field before testing the family. Preserve the mask.
+src/main/timer.c,171,ub,applied,Names must fit the 16-byte slots. A full table reuses slot zero as VOID.
+src/main/timer.c,179,native,applied,The native path sequences the pointer update explicitly. The PC expression uses the original compiler's evaluation order.
+src/main/timer.c,198,name,applied,start_cycles holds a start stamp first and an elapsed cycle count after the subtraction.
+src/movie/mve_context.c,96,comment,applied,The frame-grab path is independent of game playback and supports the indexed opcode subset only.
+src/movie/mve_context.c,116,flow,rejected-wrong,Outside the requested audit kinds.
+src/movie/mve_internal.h,4,comment,skipped-high,"mve_internal.h includes the game header ""game.h"" from the third-party unit."
+src/movie/mve_player.c,7,magic,applied,The frame-grab path uses the same movie result codes as the playback path.
+src/movie/mve_player.c,22,comment,applied,The graphics mode setter is empty. Game playback clears the initialized flag before stepping frames.
+src/movie/mve_player.c,62,comment,applied,Prepare the stream and its buffers before calling the frame step entry.
+src/movie/mve_player.c,70,ub,applied,The original track mask requires a shift count below 32.
+src/movie/mve_player.c,96,magic,applied,"The header contains a 20-byte signature, marker, version and a word checked against the complemented version."
+src/movie/mve_player.c,122,magic,applied,Keep 100 bytes of spare capacity when growing the buffer.
+src/movie/mve_player.c,149,ub,applied,The decoder patches instructions in place. The writable span depends on the order of the linked library code.
+src/movie/mve_player.c,173,bug,applied,The original uses unsigned addition here and never takes the negative-time wait. Preserve the difference from movie_wait_for_clock.
+src/movie/mve_player.c,243,magic,applied,"Audio setup reads flags, rate and a size at byte six. The packed video rectangle is in words 2 through 5, followed by flags and the stream at byte 14."
+src/movie/mve_player.c,354,dup,applied,The original scaled decoder has two separate cases that call the same entry. Keep both cases.
+src/movie/mve_player.c,390,comment,applied,The period is stored negated. Adding the deadline word to the clock gives a negative signed offset before the frame is due.
+src/movie/mve_player.c,423,magic,applied,The playback buffer is one and a half times the requested size rounded down to four bytes. A separate ring retains 60 write positions.
+src/movie/mve_player.c,616,magic,applied,The movie surfaces use offscreen plain system memory and either indexed RGB or 5-5-5 RGB.
+src/movie/mve_player.c,764,ub,applied,The gradient assumes at least two rows and two columns for endpoint interpolation.
+src/movie/mve_player.c,866,magic,applied,Result codes are clamped to -13 through 2 and indexed from the success end of the message table.
+src/movie/mve_player.h,25,dup,applied,The movie library has its own subset of DirectDraw and DirectSound declarations for its compiler and ABI.
+src/movie/mve_player.h,163,name,skipped-high,movie_display_59a8c0 is named after its address; it is the number of source bytes skipped per row when presenting (pitch - (width >> 2) * display_mode).
+src/movie/mve_setup.c,20,name,skipped-high,"Returns timeGetTime() + deadline, i.e. how far the clock is past the next frame deadline (negative before it), not an elapsed time."
+src/movie/mve_setup.c,65,type,skipped-high,finish.c:44 declares movie_mode with nine ints; the definition takes seven unsigned and two function pointers. movie_sound and movie_video take void * there.
+src/movie/mve_setup.c,106,comment,applied,These entries program DOS VGA timing. The Windows playback path does not call them.
+src/share/flic.c,46,comment,applied,This stream pointer can borrow input data or point into either memblock allocation region.
+src/share/flic.c,82-86,comment,applied,The single-row handler table assumes the caller requested the supported mode.
+src/share/flic.c,145,bug,applied,The original seeks to the first frame and keeps the full file length as the incremental byte count. Preserve both values.
+src/share/flic.c,188-190,bug,applied,The original tail read requests a full block and advances without validating the byte count. Preserve the refill.
+src/share/flic.c,242-249,magic,applied,Name the handled and ignored FLIC chunk subtypes.
+src/share/flic.c,287-292,comment,applied,Type 11 consumes 64 palette entries in one update. Type 4 uses a counted series of RGB triples.
+src/share/flic.c,345-347,bug,applied,The original consumes the final-pixel control without writing the pixel. Preserve stream consumption.
+src/share/flic.c,355-356,ub,applied,Byte skips can leave the delta source and destination unaligned for the subsequent word copies.
+src/share/gifread.c,18-22,magic,applied,GIF_REFILL_BITS = 255.
+src/share/gifread.c,117,comment,applied,The original checks the GIF signature prefix and accepts either version suffix.
+src/share/gifread.c,186-188,bug,applied,The original consumes transparency metadata but has no output for it. Preserve the decoded indices.
+src/share/gifread.c,272-275,ub,applied,The little-endian descriptor words may be unaligned in the file buffer.
+src/share/gifread.c,278,bug,applied,The original expands rows in stream order even for interlaced images. Preserve the decode order.
+src/share/gifread.c,295,bug,applied,The original replaces the output pointer for each descriptor and can return before freeing allocations. Preserve the lifetime behavior.
+src/share/gifread.c,351-355,magic,applied,"Named GIF_CODE_COUNT, GIF_MAX_BITS."
+src/share/gifread.c,382-385,bug,applied,The original repeats the last byte in an incomplete dictionary entry. Preserve the synthesized byte.
+src/share/gifwrite.c,81,magic,applied,GIF_BLOCK_LIMIT = 254.
+src/share/gifwrite.c,239,magic,applied,GIF_SCREEN_256 = 0xe7.
+src/share/gifwrite.c,261,name,applied,digits -> suffix_width
+src/share/loadmats.c,26,name,applied,type -> option_high_word
+src/share/loadmats.c,59-66,magic,applied,MAT_HEIGHT_ONLY = (-1)
+src/share/loadmats.c,82-100,flow,skipped-high,The two extended bitmap flag branches perform identical reads.
+src/share/loadmats.c,90,ub,applied,The promoted signed value can overflow while being shifted into the upper option word.
+src/share/loadmats.c,363-365,comment,applied,The original returns before searching the arena table if the main table is empty.
+src/share/loadmats.c,388,magic,applied,MAT_LOOKUP_NAME_BYTES = 10.
+src/share/readbin.c,209-212,bug,applied,The original overwrites the read count for each dimension and uses the dimensions on short input. Preserve that read sequence.
+src/share/readbin.c,215,ub,applied,The unsigned short dimensions multiply as signed ints under the PC ABI.
+src/share/readbin.c,443-446,comment,applied,The size word excludes itself. The selected allocator receives the payload size directly.
+src/share/readbin.c,509,dup,skipped-high,Two levelx readers differ mainly in whether the size is returned.
+src/share/wininput.c,9,type,rejected-wrong,Outside the requested audit kinds.
+src/share/wininput.c,35,dup,skipped-high,extern diagnostic_buffer and force_software are repeated (platform_input.h:53 declares force_software).
+src/share/wininput.c,41,bug,applied,The original never sets joy_available or increments joy_failures. Preserve the dormant failure path.
+src/share/wininput.c,70,cast,skipped-high,"The centre uses `/ 2`, the half range `>> 1`, each with (int) casts of unsigned capabilities."
+src/share/wininput.c,87,macro,rejected-wrong,Outside the requested audit kinds.
+src/share/wininput.c,104,magic,applied,"Named the DirectInput joystick return fields, retaining the individual tests."
+src/share/wininput.c,168,bug,applied,On these original failure paths the shared mouse outputs retain the previous sample. Preserve the updates.
+src/share/wininput.c,178,bug,applied,The fallback retains the Win32 message bits for Shift and Ctrl. Preserve their original overlap with button bits.
+src/share/wininput.c,187,comment,applied,Explained the two DirectInput layouts and retained the AUTO and RELOC_NORMALIZED evidence.
+src/share/wininput.c,194,magic,applied,"Named DIRECTINPUT_VERSION, KEYBOARD_EVENT_COUNT."
+src/share/wininput.c,205,flow,skipped-high,"Three gotos (mouse_failed, keyboard, keyboard_failed) implement ""try, else report and release""."
+src/share/winkeys.c,10,comment,applied,The extended scan-code table comes from the linked PC data. The port provides its own table.
+src/share/winkeys.c,12,dup,applied,The original polling loop repeats the single-event update inline. Keep both entry paths.
+src/share/winkeys.c,38,comment,applied,An acquired keyboard suppresses WM_KEY fallback. Only a failed reacquire clears that flag here.
+src/share/winsound.c,9,macro,rejected-wrong,Outside the requested audit kinds.
+src/share/winsound.c,14,dup,applied,"These are the DirectSound PCM format, buffer descriptor and vtable views. Status PLAYING and play LOOPING are separate flag words."
+src/share/winsound.c,83,bug,applied,The original scales zero to -2500 hundredths of a decibel. Preserve this minimum volume.
+src/share/winsound.c,92,comment,applied,Described the conversion and restored its D51 boundary review and reconstructed name.
+src/share/winsound.c,132,ub,applied,GetStatus must write the output word. The original also returns it on failure.
+src/share/winsound.c,144,ub,applied,The diagnostic prints pointer values through the PC's 32-bit integer format.
+src/share/winsound.c,151,dup,applied,Both routines remove finished buffers. This pass considers duplicate slots alone.
+src/share/winsound.c,191,bug,applied,The original ignores alternate and leaves the interface pointer set after release. Preserve the one-shot initialization behavior.
+src/share/winsound.c,203,magic,applied,Name the two DirectSound initialization error codes.
+src/share/winsound.c,233,type,skipped-high,Every Snd* handle is `void *` and is a BufferSlot *.
+src/share/winsound.c,254,magic,applied,The signed game pan scales to the DirectSound range of -10000 through 9999.
+src/share/winsound.c,258,bug,applied,The original takes no action on a failed lock after creating the PCM buffer. Preserve that ownership path.
+src/share/winsound.c,292,bug,applied,The original ignores pan and leaves the reserved slot marked used when duplication fails. Preserve that failure path.
+src/share/wintime.c,2,dup,skipped-high,"timeGetTime is declared by hand here, in mve_player.h:12 and in mve_setup.c:12."
+src/main/tr_damp.c,91,comment,applied,This render callback also handles animation-driven player state changes.
+src/main/tr_damp.c,507,name,applied,flags -> hit_face
+src/main/tr_damp.c,525,comment,applied,"The neighboring sweep requires visible, loaded geometry and no mount. Its slide budget is zero."
+src/main/tr_damp.c,771,comment,applied,Movement above uses the previous control sample. Refresh the axes for subsequent updates.
+src/main/tr_damp.c,775-781,magic,applied,DEATH_TICKS = 240.
+src/main/tr_damp.c,804,comment,applied,Capture LASTGAME before traversal teardown releases the live state.
+src/main/tr_damp.c,1060,bug,applied,The original shot delay advances through draw_target calls. Preserve the draw-count threshold in stereo.
+src/main/tr_damp.c,1229-1234,comment,applied,On foot and on the droid this counter holds a direction latch. The board uses it as elapsed steering ticks.
+src/main/tr_damp.c,1311-1315,magic,skipped-high,Throw exceptions use raw inventory numbers
+src/main/tr_damp.c,1510-1529,bug,applied,The original x dead zone is 0.1 and the y dead zone is 0.01. Preserve both thresholds.
+src/main/tr_damp.c,1996,cast,skipped-high,Plane output relies on the STAND_PLANE view
+src/main/tr_damp.c,2047-2081,dup,applied,"The original has separate direct and impact damage entries, with the same scaling and player gates."
+src/main/tr_damp.c,2057-2061,comment,applied,"Easy difficulty truncates the scaled damage, then raises any result below one to one."
+src/main/tr_damp.c,2071,magic,applied,Used the shared health threshold at both mounted damage entries.
+src/main/tr_damp.c,2228-2229,comment,rejected-wrong,Excluded by the audit scope.
+src/main/tr_damp.c,2414,bug,rejected-wrong,Excluded by the audit scope.
+src/main/tr_damp.c,2549,magic,applied,MOUNT_NO_STEERING = 0x4000000.
+src/main/tr_damp.c,2609,cast,applied,Use the already typed sound-owner pointer.
+src/main/tr_bull.c,205-214,comment,applied,An airstrike dispatches directly to its animation before any ordinary projectile slot is reserved.
+src/main/tr_bull.c,216,magic,applied,BULLET_SLOTS = 3.
+src/main/tr_bull.c,259,bug,applied,The original ranks candidates by distance from the world origin. Preserve that reference point.
+src/main/tr_bull.c,357-366,name,applied,timer2 -> view_ticks
+src/main/tr_bull.c,509,magic,applied,HOMING_START_REMAINING = 233.
+src/main/tr_bull.c,511,cast,applied,Use the named actor-alive byte at both tests.
+src/main/tr_bull.c,520,ub,applied,The signed part mask can reach bit 31. Preserve the PC mask expression.
+src/main/tr_bull.c,644-648,bug,applied,The original reduces horizontal speed only when the current arena's fan test succeeds. Preserve that enclosure.
+src/main/tr_bull.c,665-666,magic,applied,Named the blast damage targets on the two original calls.
+src/main/tr_bull.c,813-814,ub,applied,"A zero face group can produce a negative shift, and a high group can exceed the PC mask width."
+src/main/tr_bull.c,880,magic,applied,TRACE_NORMALIZE = 0x10000.
+src/main/tr_bull.c,897,comment,applied,Each actor hit shortens end in place. Later candidates are tested only along the remaining segment.
+src/main/tr_bull.c,916-929,comment,applied,These are saved movement callback IDs. They are separate from inventory ammunition types.
+src/main/tr_pick.c,38,magic,applied,Use ModeTraversal from the existing state header.
+src/main/tr_pick.c,82-84,dup,skipped-high,Skill table selection repeated in direct awards
+src/main/tr_pick.c,109-123,bug,applied,The original ends this frame's scan on an unrecognized model. Preserve the early exit.
+src/main/tr_pick.c,113,magic,applied,PICKUP_COLLECTED_FLAGS = 0x41000.
+src/main/tr_pick.c,131,bug,applied,In DANT_2 the original awards one bomb regardless of the stored quantity. Preserve the arena override.
+src/main/tr_pick.c,264-287,bug,applied,The original reloads visibility before applying the draw-time countdown. Preserve that order.
+src/main/tr_pick.c,278,cast,applied,The pickup resource begins with 32-bit icon offsets from base_pickups.
+src/main/tr_pick.c,452-456,bug,applied,The original SW_H25 award adds ten health. Preserve the award despite the resource name.
+src/main/muse5.c,131,dup,applied,Command 53 repeats this original end-of-sequence reset inline.
+src/main/muse5.c,181,dup,applied,Command 81 repeats the original finish handoff inline.
+src/main/muse5.c,190-205,magic,applied,"Named MUSE_PLANE_COMMAND, MUSE_PLANE_ACTION."
+src/main/muse5.c,272-273,bug,applied,The original keeps different weights for old pitch and old yaw. Preserve both blends.
+src/main/muse5.c,355,name,applied,HIDDEN_FLAGS -> CINEMATIC_ITEM_MASK
+src/main/muse5.c,375-376,bug,applied,The original moves BOLT and BIGBOLT here but omits both from the draw list. Preserve the two lists.
+src/main/muse5.c,521,ub,applied,The part mask uses the PC's arithmetic right shift of signed minus one.
+src/main/endlev.c,111,bug,applied,The original random angle subtracts 16834. Preserve the resulting bias.
+src/main/endlev.c,143-145,comment,applied,An allocation retry shrinks polygon capacity only. The record array still has one entry per triangle.
+src/main/endlev.c,221,bug,applied,The original chooses a new activation quota on each frame. Preserve the frame-based cadence.
+src/main/endlev.c,291,comment,applied,"While delayPoly owns the polygon, angvel counts down the delay before it becomes an angular step."
+src/main/endlev.c,381,bug,applied,The original rotates by angvel on each call. Preserve the per-call step.
+src/main/endlev.c,494,bug,applied,The original subtracts forward once per orbit update. Preserve the per-frame step.
+src/main/stream.c,45,magic,applied,Derive the last linkable alien slot from the array capacity.
+src/main/stream.c,199-201,bug,applied,The original builds the first transform before assigning scale one. Preserve that initialization order.
+src/main/stream.c,269-272,magic,applied,Use the existing named constant.
+src/main/stream.c,277,comment,applied,Append the next stream layer and wrap the ring index.
+src/main/stream.c,567,ub,applied,A fade of one can map to 256 before the byte conversion in the original.
+src/main/stream.c,591-592,bug,applied,The original stores the frame stamp in a short and compares with the full counter. Preserve that width mismatch.
+src/main/stream.c,595,comment,applied,The stream keeps a professor-specific update path even though this unit never assigns stream.prof.
+src/main/stream.c,1529,magic,applied,Pitch is in bytes. This blit advances by the fixed 600-pixel view width after each row.
+src/main/fall_3d.c,200,magic,applied,Use the 12-byte pickup-name stride when counting and selecting names.
+src/main/fall_3d.c,350,temp,skipped-high,next cleared immediately before assignment
+src/main/fall_3d.c,503-507,macro,skipped-high,Byte-offset views overlap named motion and matrix members
+src/main/fall_3d.c,723,comment,applied,Consume scheduled pickup names from the end of the list toward the beginning.
+src/main/fall_3d.c,992-995,bug,applied,Exact zero takes the original path without setting the death animation bit. Preserve the strict comparison.
+src/main/fall_3d.c,1116-1118,bug,applied,The original passes a 0-to-360 random value directly to the radian trig functions. Preserve that distribution.
+src/main/3d_sound.c,186,comment,applied,minfadedist is retained on the sound record. This falloff calculation uses the other distance values.
+src/main/3d_sound.c,436-444,comment,applied,Finished duplicates are released. Stopped entries take the separate recycling or waiting path below.
+src/main/3d_sound.c,496,magic,applied,DOPPLER_SPEED = 1100.0.
+src/main/3d_sound.c,593-596,bug,applied,Zero listener depth can reach the original reciprocal of the absolute depth. Preserve that gain path.
+src/main/3d_sound.c,635-649,comment,applied,The fmt chunk length and optional fact tag select the packed wave layout.
+src/main/soundset.c,7,bug,applied,The original limits large requests to 63336 bytes after a 65536-byte test. Preserve both values.
+src/main/soundset.c,136,magic,applied,SOUND_NON_AUDIO = 0x8000.
+src/main/soundset.c,269-276,ub,skipped-high,Second pointer formed before combined size check
+src/main/soundset.c,294,comment,applied,"Progress counts the requested bytes, including any unread part of a short transfer."
+src/main/soundset.c,345-352,bug,applied,A resumed original read resets the file and buffer positions without restoring the remaining-byte count. Preserve that state.
+src/main/soundset.c,358-359,native,applied,Native BSP nodes are expanded into a separate allocation and released before the overlay.
+src/d3d/d3d_device.c,162-163,bug,applied,The original uses the maximum vertex count as the buffer byte size. Preserve that assignment.
+src/d3d/d3d_execute.c,624-630,bug,applied,"The original never opens a shared line header here, so each line emits its own instruction. Preserve the unused branch."
+src/d3d/texture.c,80-93,bug,applied,Both original tests select tall textures. Wide textures stay rectangular on square-only devices. Preserve both comparisons.
+src/d3d/texture.c,610-614;634-638,bug,applied,The original compares the destination width with the slot height and uses the same scaler in both inner arms. Preserve both tests.
+src/d3d/texture.c,461-467;499-505,bug,applied,"The retry releases the texture and surface, but the original can overwrite the palette pointer on the next attempt."
+src/d3d/texture.c,184-195,bug,applied,The original ORs the default into the saved size bits. Preserve the resulting menu index.
+src/d3d/d3d_overlay.c,23-37,bug,applied,The original shadow path always packs RGB565 and adds the first colour byte to red. Preserve those component operations.
+src/d3d/optd3d.c,451,bug,applied,"For intensities above 128, the original narrows a negative red value to a byte. Preserve that wrap."
+src/main/winvideo.c,149;161,bug,applied,The original passes a 24-bit palette colour to the 16-bit fill. Preserve that colour encoding.
+src/main/winvideo.c,186-199,bug,applied,This unused original routine locks the frame without unlocking it. Preserve that sequence.
+src/main/ddraw.c,224-244,bug,applied,The original uses a flag for nested locks. On failure it leaves the caller's output slots untouched.
+src/main/ddraw.c,122;202,bug,applied,Both original cooperative-level failures use the same diagnostic. Preserve the text.
+src/main/ddraw.c,195,bug,applied,The original creates this font without using or deleting it. Preserve the initialization.
+src/main/gfx_rect.c,16-29,bug,applied,The original can draw two spans on adjacent rows for a one-row box. Preserve the span order.
+src/main/gfx_fade.c,69-156,bug,applied,"These original palette fades still wait each frame in 16-bit mode, where displayed pixels are already packed."
+src/main/drawbsp.c,568-579,bug,applied,The original checks a maximum only when the same value does not lower the minimum. Preserve both branches.
+src/main/drawbsp.c,473,bug,applied,The original shifts the supplied group byte without the range check used by the other group routines.
+src/share/drawobj.c,350-360,bug,applied,The original renderer uses a fixed line ramp and ignores the stored line colour. Preserve the two indices.
+src/share/xform3d.c,10,bug,applied,The original scale can project y past the 360-row view. Preserve the vertical factor.
+src/main/traverse.c,243,bug,applied,The original scope view starts one pixel above and left of the projection origin. Preserve both rectangles.
+src/main/traverse.c,2649,bug,applied,The original third glass table takes green as its weight. Preserve the index.
+src/d3d/d3d_execute.c,152-183,bug,applied,The original can submit the previous counts even when the batch was never locked. Preserve that submission path.
+src/main/sprite_draw.c,119-120,ub,skipped-high,"Reads a long at an odd offset over two 16-bit fields and shifts it right arithmetically: needs 32-bit long, unaligned access, type punning and signed shift. On LP64 the result is wrong."
+src/main/winvideo.c,12-14,ub,skipped-high,Two separate int globals are read through a struct cast: relies on video_top directly following video_left (and previous_*).
+src/main/winvideo.c,26-27;96;130-131;148;160,ub,applied,Only the descriptor fields required by the requested DirectDraw operation are initialized.
+src/main/gf_text.c,33-45;59-71,ub,applied,"Resource keys must fit the 12-byte local, including the terminator. The PC compares the first two packed words."
+src/main/gfx_rle.c,219;277-283,ub,applied,The reverse-row scratch buffer assumes sprites are at most 256 pixels wide.
+src/share/setupob.c,23-27,ub,applied,"The PC compacts names in place using memcpy, including overlapping source and destination on some entries."
+src/d3d/texture.c,100-123,ub,applied,The explosion material's frame count must fit the two fixed arrays.
+src/d3d/gfxtback.c,62-96,ub,applied,The sky width must fit the three available 640-pixel surface slots.
+src/include/render_texture.h,91,ub,applied,This private COM view uses interface as a field name. SDK headers that define it as a macro cannot be included here.
+src/include/d3d_device.h,178-186,ub,skipped-high,"The same objects are declared with different types in different units: renderer_options DWORD here, int in texture.c:12, sprite_draw.c:21, d3d_execute.c:15, unsigned in traverse.c:3198; d3d_device D3DDevice* here, ExecuteDevice* in d3d_execute.c:13, void* in texture.c:32; direct_draw in four types; texture_palette as [768] and [256][3]; d3d_error_string(long) and (unsigned long)."
+src/include/d3d_device.h,173-175,name,applied,"CAP_LINEAR_FILTER -> OPT_BILINEAR, CAP_ALPHA_STIPPLE -> OPT_SMOOTH_STREAM, CAP_ALPHA_BLEND -> OPT_TEXTURE_ALPHA, CAP_FLAT_ALPHA -> OPT_STIPPLED_ALPHA, CAP_SMOOTH_ALPHA -> OPT_BLENDED_ALPHA, CAP_SUBPIXEL -> OPT_SUBPIXEL, CAP_TEXTURES -> OPT_SCREEN_FADES"
+src/include/d3d_execute.h,130-131,dup,skipped-high,"OPTION_FILTER, OPTION_GOURAUD, OPTION_TEXTURE_ALPHA, OPTION_STIPPLE, OPTION_SUBPIXEL are a second set of names for the renderer_options bits; optd3d.c:101-106 has a third (OPT_*)."
+src/include/d3d_execute.h,119,name,applied,TRIANGLE_ODD -> TRIANGLE_EVEN
+src/include/d3d_execute.h,127,name,applied,STATE_KEEP_SHADE -> STATE_BACKDROP
+src/include/draw_tri.h,11-12,name,applied,"CLIP_TOP -> CLIP_Y_MAX, CLIP_BOTTOM -> CLIP_Y_MIN, TOP_FRACTION -> Y_MAX_FRACTION, BOTTOM_FRACTION -> Y_MIN_FRACTION"
+src/include/drawtri.h,7,type,skipped-high,"struct Vertex { float position[3], x, y, z; } is Point3D2D under other names: position[2] is view z, x and y are sx and sy, and float z overlays int clipflags."
+src/include/d3d_device.h,139-146,dup,applied,"The device view aliases the renderer's Batch layout. The header pointer slots represent triangle, line, point and process-vertices instructions in that order."
+src/include/d3d_execute.h,73-75,name,applied,Batch members open_triangles and open_lines track open instruction headers.
+src/include/d3d_execute.h,78-92,dup,skipped-high,Unused early model of the texture record with unknown_ members; TextureSlot (render_texture.h:83) is the one in use.
+src/d3d/d3d_execute.c,408,name,applied,"mode -> unused_mode, shade -> unused_shade"
+src/include/mdkstate.h,7,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/share/xform3d.c,7-39,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/share/xform3d.c,41,name,applied,"Projection selects the full view, the sniper scope, or one of the three projectile camera rectangles."
+src/main/gf_text.c,96,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/main/gfx_fade.c,61-67,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/main/gfx_fade.c,136,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/main/gfx_rect.c,5-6,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/gf_text.c,9-11,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/gfx_rle.h,25-27,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/include/blit.h,25,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/include/blit.h,19,name,applied,"BLIT uses scale_x and scale_y in 1/256 units, with x and y at image center."
+src/include/blit.h,11-13,name,applied,size holds pixels per row and row count. The assembly adds the fractional steps to the high 16 bits with carry.
+src/d3d/palette.c,14;319,name,applied,Renamed the two flash-counter parameters. Catalog-bound symbols keep their names.
+src/d3d/texture.c,197,name,applied,stride -> entry_size
+src/d3d/texture.c,283,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/d3d/gfxtback.c,114,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/d3d/gfxtback.c,10-36,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/include/render_texture.h,85;93,name,applied,loaded_frame -> used_in_scene
+src/d3d/d3d_device.c,17,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/d3d/d3d_init.c,12,name,applied,Zero selects flat shading and STATE_GOURAUD selects smooth shading for alpha.
+src/share/drawobj.c,19-27,name,applied,"Sort records use PS1 names z, verts and matlkup."
+src/share/drawobj.c,153;178;233,name,applied,The same local is a triangle vertex during sorting and the vertex-array base during drawing.
+src/main/drawbsp.c,17;92,name,applied,front and node are unused by draw_trilist. The traversal supplies them as part of the original signature.
+src/include/geometry.h,19,name,applied,"matdef.lookup -> mmask, from the PS1 field at the same offset."
+src/main/hud.c,9-12,name,applied,"TIMER -> HUD_DIAL, FACE -> HUD_DIAL_FULL, GAUGE -> HUD_RANGE, DIGITS -> HUD_DIGITS"
+src/main/hud.c,235,name,applied,screen -> frame
+src/main/gf_text.c,184;264;339,name,applied,Rename the three local frame pointers.
+src/d3d/optd3d.c,24,name,rejected-wrong,The requested rename targets a file-level symbol protected by the symbol catalog or audit scope.
+src/main/fade.c,5;10,name,applied,setPalette writes the fixed menu colours followed by the current level colours.
+src/main/winvideo.c,5-6;74-75;91-92,magic,applied,Name the initial view origin and its rendering resets.
+src/include/gfx_rle.h,7,magic,applied,Named the repeated view limits in the video unit without changing its includes.
+src/main/winvideo.c,102-103;117-118,magic,applied,"Named PAGE_WIDTH, PAGE_HEIGHT."
+src/main/winvideo.c,161;196,magic,applied,Palette entry 16 supplies the clear colour.
+src/include/d3d_execute.h,121-125,magic,applied,Named the overlay material code in traversal.
+src/d3d/d3d_execute.c,341,magic,applied,"Each material step spans eight sky rows, with row zero at material -1045."
+src/d3d/d3d_execute.c,64,magic,applied,The packed Direct3D line pattern uses repeat 0xffff and pattern 0x0010.
+src/d3d/d3d_device.c,117;121;126;129,magic,applied,"Named FORMAT_SQUARE_ONLY, FORMAT_POW2, FORMAT_ALPHA_USABLE."
+src/d3d/d3d_device.c,160;162;168,magic,applied,Name the three Direct3D execute-buffer descriptor flags.
+src/d3d/d3d_init.c,39-42;88-101,magic,applied,"The adapter must render at 16 bits and support perspective texture mapping. The capability bits below select filtering, alpha modes and subpixel rendering."
+src/d3d/d3d_init.c,10,magic,applied,"The initial options enable fades, subpixel rendering, smooth stream shading and bilinear filtering."
+src/d3d/texture.c,71;79,magic,applied,The third byte contains square-only and power-of-two constraints in bits zero and one.
+src/d3d/texture.c,151;361;420;429;455;461;481,magic,applied,Named DirectDraw flags where the local texture declarations use their numeric spellings.
+src/d3d/texture.c,186;363-374;432-443;459;469-475;495,magic,skipped-high,"texture_formats & 1, 2, 4, 8 are FORMAT_PALETTE8, FORMAT_RGB565, FORMAT_RGB555, FORMAT_ARGB1555 of d3d_device.h:169-170; renderer_options & 4 and & 8 are the texture-alpha and error-detection options; 0x80000000 and 0x40000000 are size indices 2 and 1."
+src/d3d/optd3d.c,167;203,magic,applied,"OPT_SIZE_STEP = 0x40000000UL, OPT_SIZE_SHIFT = 30"
+src/d3d/optd3d.c,56;63,magic,applied,Same render-options mode constants as row 74.
+src/d3d/optd3d.c,194-199;223-235,magic,applied,The first four menu rows select the same-numbered option bits.
+src/main/sprite_draw.c,106,magic,applied,OPT_KURT_TEXTURE = 0x10000.
+src/main/traverse.c,3223,magic,applied,Moved the screen-fade bit to video.h as SCREEN_FADES_OPTION to avoid the renderer enum spelling.
+src/main/sprite_draw.c,239-246;258-260,magic,applied,SPRITE_MIN_TEXTURE_SIZE = 128.
+src/main/drawbsp.c,27-53,magic,applied,"Named the visibility, collision and outline bits used by the BSP triangle renderer."
+src/main/drawbsp.c,65;177;182;187,magic,applied,"Named BSPOBJ_SORT_AS_ONE, BSPOBJ_WITH_PLAYER, BSPOBJ_LINE_FLAGS, BSPOBJ_SPLIT_LINE."
+src/main/drawbsp.c,187;290,magic,applied,Named DRAW_OBJECT_LAST_SLOT.
+src/main/drawbsp.c,436-465;720-731,magic,applied,Named the six script visibility operations.
+src/main/drawbsp.c,753-765,magic,applied,"Named BSP_HIT_GROUPS, BSP_HIT_REVEAL, BSP_HIT_COUNT, BSP_HIT_REPORT."
+src/main/drawbsp.c,651;705,magic,applied,TICKS_PER_SECOND = 30.0f.
+src/main/drawbsp.c,329-330;554-555,magic,applied,The empty box starts with opposite extreme bounds so each axis can grow to fit the first point.
+src/share/drawobj.c,183;258;263;298,magic,applied,SORT_DEPTH_BIAS = 8000.0f.
+src/share/drawobj.c,359,magic,applied,"LINE_RAMP_FIRST = 0x11, LINE_RAMP_LAST = 0x25"
+src/share/xform3d.c,222-235,magic,skipped-high,"Clip flags written as 1, 2, 4, 8, 16; the enum is in draw_tri.h:10-16, draw_effect.c:4-7 and drawobj.c:10."
+src/share/xform3d.c,233,magic,applied,NEAR_PLANE = 0.05.
+src/main/hud.c,81,magic,applied,The factor normalizes the scope indication to 100 percent at a view width of 0.025.
+src/main/hud.c,84;97-104;116,magic,applied,The range number is drawn beside the scope gauge. Weapon and ammunition indicators occupy the bottom row.
+src/main/gf_text.c,147-149;171;227;251;310-311,magic,applied,"Named BIG_GLYPH_SPACE, SMALL_GLYPH_SPACE, BIG_GLYPH_ASCENT, SMALL_GLYPH_ASCENT."
+src/main/fade.c,12-13,magic,applied,FIXED_COLOURS = 64
+src/main/fade.c,30,magic,applied,The busy wait converts 1/30-second ticks to clock units.
+src/d3d/palette.c,83;110;140;170;195;229;277,magic,applied,Each brightness step adds 16 to a component before clamping. The converters retain separate copies of the loop.
+src/d3d/gfxtback.c,67;143,magic,applied,DDSD_SKY_DIMENSIONS = 7
+src/main/picture_frame.c,51;56;62,magic,applied,"The stream begins with a 16-bit skip and run count. Each run has an 8-bit copy count and skip, measured in four-byte units."
+src/main/draw_scan.c,14,magic,applied,The raster helper receives the byte distance from the end of one view row to the start of the next.
+src/share/window.c,28;107;193,magic,applied,"Named IDI_APPLICATION, KEY_EXTENDED_BIT."
+src/share/setupob.c,24-26;85;89-91,magic,applied,"Named OBJECT_FILE_NAME_BYTES, OBJECT_LOOKUP_NAME_BYTES, NO_HOLD_PART."
+src/main/gfx_rle.c,21-22,magic,applied,The character fills mark the guard rows before and after the indexed screen.
+src/include/geometry.h,26,type,skipped-high,"texture is void *; every use casts it to TextureSlot * (sprite_draw.c:17 macro, d3d_execute.c:212, texture.c:236-243)."
+src/include/bsp.h,82,type,skipped-high,"front and rear are void * but hold BspObject lists; drawbsp.c casts in both directions (lines 83, 178, 250, 262) and dampobjlist is BspObject **."
+src/share/setupob.c,28-29,type,skipped-high,enemy->blit (matdef *) receives the material name list (char *).
+src/main/gf_text.c,33;59,type,skipped-high,int name[3] is a 12-byte key buffer compared as two 32-bit words.
+src/d3d/optd3d.c,351-359,type,rejected-wrong,Outside the requested audit kinds.
+src/main/hud.c,22,type,skipped-high,"typedef char *BitmapName (and typedef char *MenuText, optd3d.c:16) is used only to declare arrays of strings."
+src/d3d/palette.c,214,type,rejected-wrong,Outside the requested audit kinds.
+src/include/render_texture.h,101-104,type,skipped-high,"convert_palette_rgb32, palette_555, palette_565, palette_444 are declared with void * destinations; the definitions take PALETTEENTRY * and unsigned short *."
+src/main/gf_text.c,393,cast,skipped-high,(float)x for an int parameter of gf_text_highlight: int to float to int.
+src/main/drawbsp.c,273;277;348,cast,applied,The bound tests use the original mix of float and double comparisons.
+src/main/drawbsp.c,645;648;702,cast,skipped-high,(chunk *)&bsphitarena->chunk: the list head member is not declared as chunk.
+src/main/hud.c,115;118,cast,skipped-high,(signed char)player.bullets_selected twice.
+src/d3d/texture.c,267;295;298;324;402,cast,applied,The free and waiting list sentinels expose the same first pointer as TextureSlot.next.
+src/d3d/texture.c,357-358,cast,applied,The surface pitch calculation writes the PC's 32-bit dimensions through int pointers.
+src/d3d/optd3d.c,203,cast,applied,The two-bit mask discards any sign extension from the shift.
+src/main/drawbsp.c,197-229,flow,skipped-high,"The line-object branch is a web of labels (line_front, line_rear, line_front_leaf, line_rear_leaf, longer_second, same_side, next_obj)."
+src/main/drawbsp.c,247;259;286-287;367-368;373-374,flow,skipped-high,Labels positive and negative inside the if-chain are targets of gotos from the straddle case.
+src/main/gfx_fade.c,14;33;51,flow,skipped-high,while (--count != -1) with count = 256.
+src/d3d/palette.c,345-349,flow,skipped-high,*dest++ = (entry++)->rgbGreen; *dest++ = entry[-1].rgbBlue.
+src/d3d/d3d_init.c,35-59,flow,skipped-high,Three goto done for early exits.
+src/d3d/gfxtback.c,228-237,flow,rejected-wrong,Outside the requested audit kinds.
+src/d3d/d3d_execute.c,98-101;124-131;246-247;255-256;510-513;554-558,temp,applied,The original command buffer receives copies of the selected material and vertex values in this order.
+src/d3d/texture.c,416;483-484,temp,skipped-high,void **texture holds &slot->interface for one call.
+src/main/ddraw.c,86;131;180-192,temp,applied,The same local passes the primary surface output first and the render target output later.
+src/share/blit_scale.c,61-67,temp,applied,The frame path computes each low fractional half before placing it in the blit pass.
+src/main/winvideo.c,188-191,temp,applied,The original local layout keeps pitch and destination together in that order.
+src/main/draw_effect.c,16-18,temp,applied,Keep the two clipped points in this order to preserve the original stack layout.
+src/main/gf_text.c,107,temp,applied,The incoming palette index becomes a remapped glyph colour.
+src/main/drawbsp.c,149-152;155-161,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/gfx_rle.c,218-285,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/d3d_device.h,192-196,macro,rejected-wrong,Outside the requested audit kinds.
+src/d3d/d3d_execute.c,352-363;509-519,macro,rejected-wrong,Outside the requested audit kinds.
+src/main/hud.c,175-182,macro,rejected-wrong,Outside the requested audit kinds.
+src/include/render_texture.h,9-80,dup,skipped-high,"IDirectDrawSurface is declared five times (RenderSurfaceMethods here, SurfaceVtbl ddraw_surface.h:24, StreamSurfaceVtable stream_render.h:50, DirectDrawSurfaceVtbl palette_win32.h:26, DirectDrawSurface d3d_device.h:66), IDirectDraw five times, DDBLTFX twice (BlitEffects, BltFx), GUID three times (GUID, DrawGUID, RenderGuid), the palette entry three times (PALETTEENTRY, PaletteColor, Colour)."
+src/include/gfx_rle.h,5;22-23,dup,applied,"These declarations also appear in video.h, which serves a different group of compilation units."
+src/main/draw_effect.c,4-10,dup,skipped-high,Own copy of the clip enum and of two prototypes that draw_tri.h has.
+src/share/drawobj.c,10;30-32,dup,skipped-high,Own CLIP_NEAR and prototypes of draw_tri and draw_effect.
+src/main/sprite_draw.c,7;24-35,dup,skipped-high,"RUN_REPEAT, RUN_LINE_END, RUN_END repeat gfx_rle.c:35; local prototypes of suspend_scene, resume_scene, d3d_submit_triangle, evict_texture, load_texture_surface."
+src/main/sprite_draw.c,270-427,dup,applied,This is the texture-target copy of the indexed RLE decoder. Clipping assumes a 600 by 360 extent.
+src/main/gf_text.c,31-79,dup,applied,The two entry points scan the same resource table. The first reports a missing key.
+src/share/blit_scale.c,10-141,dup,applied,"Both scalers clip to the same bounds. The frame path also handles the view origin, lock and palette."
+src/d3d/optd3d.c,101-106,dup,skipped-high,"Third definition of the option bits, local to the file."
+src/main/drawbsp.c,1-2,comment,applied,"BSP visibility, object placement and triangle shattering."
+src/main/gf_text.c,30;56;87;180;260;333;396,comment,applied,"Removed standalone address labels, preserving source line numbers."
+src/main/gfx_rle.c,11-12,comment,applied,Described the low-byte store and retained the EBX and argument-promotion evidence.
+src/main/gfx_span.c,4-6,comment,applied,Draw a shaded line into the indexed screen. This entry is unused by the PC frame path.
+src/share/float_raster_wrap.c,6,comment,applied,Described clipping and retained the reconstructed name and held entry address.
+src/main/gfx_rect.c,53-58,comment,applied,The retail entry is empty. The native path draws the disabled overlay.
+src/d3d/optd3d.c,255-345;368-376,comment,applied,Keep the following gaps for the original allocation and release diagnostic line numbers.
+src/share/setupob.c,42-47,comment,applied,Keep this gap for the original allocation diagnostic line number.
+src/main/drawbsp.c,30,comment,applied,The original records the per-triangle floor state even though this build has no rendering consumer for it.
+src/include/drawbsp.h,12,comment,applied,The linked game data initializes this back-to-front ordering switch to one.
+src/main/drawbsp.c,610-616;657-666,comment,applied,The recursive shatter paths share scratch values. Each level keeps its saved split point on the stack.
+src/share/drawobj.c,151-206,comment,applied,"This entry starts at index zero in the shared sort buffers, replacing any open polygon list."
+src/d3d/texture.c,406-543,comment,applied,Try a video-memory transfer and retry after eviction. The error-detection option also compares available memory.
+src/d3d/d3d_execute.c,365-368,comment,applied,Emit an empty triangle instruction when needed to align the next triangle data.
+src/main/winvideo.c,17-68,comment,applied,The two previous view positions identify the borders to clear on each page of the flip chain.
+src/main/ddraw.c,44-50,comment,applied,These display lifecycle entries are empty in the PC build.
+src/d3d/gfxtback.c,1-36,comment,applied,Replaced the file header with the sky renderer's purpose and data-order constraint.
+src/include/palette.h,6-13,comment,applied,"The palette writers below update conversion tables, a device palette or the texture palette."
+src/main/gf_text.c,190;224;272;307;350;390,native,applied,A successful native text draw skips the PC glyph loop and shares its highlight handling.
+src/share/drawobj.c,208-209,native,applied,The native short name is a macro. Undefine it here to address the game-state member directly.
+src/main/gfx_rle.c,39-41;289-291;298-300;462-464,native,applied,The native renderer gets the first chance to draw the RLE data before the retained PC decoder.
+src/main/gfx_rle.c,287-293;460-466,native,applied,Native mirrored sprites draw on the view. The PC versions write into the separate indexed screen.
+src/include/materials.h,7-14,name,applied,MaterialLists members use the PS1 GBLMAT names.
+src/include/glass.h,18-30,name,applied,"This scratch table serves level glass, flash overlays, the stream and free-fall with different index layouts."
+src/include/glass.h,7-8,dup,skipped-high,"Two identical four-byte structures (b, g, r, a) and (blue, green, red, alpha)."
+src/include/stream_render.h,83-150,dup,applied,This unit's private COM and rendering declarations preserve its original declaration order.
+src/main/gfx_rle.c,18-25,comment,applied,The guard rows bracket the retained indexed screen. The PC frame path does not present it.
+src/main/hud.c,107-116,comment,applied,The first weapon has no count display. A negative argument suppresses digit output.
+src/main/hud.c,184-227,comment,applied,The timer sector update modifies the loaded SC_STAT bitmap for the remainder of the level.
+src/main/picture_frame.c,8-44,comment,applied,"The pixels are followed by a float frame number, then relative offsets for the control streams and data streams."
+src/d3d/d3d_execute.c,344-350,comment,applied,The capacity guard counts vertices only. The following execute instructions share the same buffer.
+src/main/ddraw.c,93-102,comment,applied,The last secondary driver wins. Force HEL selects the primary driver.
+src/main/traverse.c,94,comment,applied,Removed the repeated function name and address from the prototype.
+src/main/traverse.c,148-155,bug,applied,The original pitch easing and climb smoothing step once per frame. Preserve the frame dependence.
+src/main/traverse.c,234-239,bug,applied,The original scales the basis rows by their lengths. Preserve the multiplication.
+src/main/traverse.c,243,bug,applied,Covered at the same site by row 657.
+src/main/traverse.c,278,comment,applied,The wall check uses the position only. The caller still passes the view direction.
+src/main/traverse.c,332,flow,rejected-wrong,Outside the requested audit kinds.
+src/main/traverse.c,345-346,magic,applied,CAMERA_BLOCKER = 0x1000000.
+src/main/traverse.c,395-397,bug,applied,The original overhead view uses the opposite sign for the listener's vertical basis. Preserve that convention.
+src/main/traverse.c,408-414,native,applied,The PC symbol denotes the first material pointer slot. The native header exposes the whole material record.
+src/main/traverse.c,499,bug,applied,The original uses an arithmetic right shift of signed minus one. Preserve that part-mask expression.
+src/main/traverse.c,509,magic,applied,Use the object-list capacity for list construction and reserve checks.
+src/main/traverse.c,621,comment,applied,Music ramps advance by frame counts.
+src/main/traverse.c,662,comment,applied,"The two arena tracks share a fade state, so a change can fade out one while bringing in the other."
+src/main/traverse.c,809,dup,skipped-high,Duplicate prototype in one unit
+src/main/traverse.c,870-873,macro,skipped-high,Four table builds recur at arena activation
+src/main/traverse.c,911,native,applied,Expanded native BSP records are separately allocated and released before the overlay is reused.
+src/main/traverse.c,1386,bug,applied,"In the original, an oversized sample table reports an error without starting the corridor stage. Preserve that branch."
+src/main/traverse.c,1399,name,applied,zone -> zone_digit
+src/main/traverse.c,1552,magic,applied,TRANSFER_ON_ACTIVATION = 0x100000.
+src/main/traverse.c,1890,name,applied,radius -> target_size
+src/main/traverse.c,2173,magic,applied,"ARENA_OVERLAY = 1, ARENA_MUSIC = 2"
+src/main/traverse.c,2179-2185,magic,applied,Name the last indices used to link the alien and fan pools.
+src/main/traverse.c,2649,bug,applied,Covered at the same site by row 658.
+src/main/traverse.c,2744,comment,applied,Hot-area entry tests the horizontal bounds and crossings only.
+src/main/traverse.c,2784,magic,applied,CONNECT_ID_BASE = 1000.
+src/main/traverse.c,2798,bug,applied,The original disables the mismatched pair and leaves found clear. Preserve that error path.
+src/main/traverse.c,2851,magic,applied,HOT_CONNECT = 6
+src/main/traverse.c,2913,ub,applied,The signed part-bit expression can reach bit 31 under the PC compiler.
+src/main/traverse.c,2937,comment,applied,The scope target hysteresis advances during the draw pass.
+src/main/traverse.c,3031-3034,bug,applied,The original updates the player arena and then the visible neighbor. A transferred actor can advance in both passes.
+src/main/traverse.c,3040,cast,applied,Name the typed end-level teleport sentinel.
+src/main/traverse.c,3100,cast,applied,Use the already typed Triangle pointer for both member accesses.
+src/main/traverse.c,3252-3253,comment,applied,The hidden-neighbor filter applies to drawing after the chunk update.
+src/main/traverse.c,3917,dup,skipped-high,Second identical prototype
+src/main/traverse.c,4159,bug,applied,The original missing-model exit leaves the batch open. Preserve that return.
+src/include/traverse.h,174,type,skipped-high,Opaque state hides the conveyor overlay
+src/include/traverse.h,257,comment,applied,"Resident neighbor, drawn only when arenashowon is set."
+src/main/interbsp.c,18,temp,skipped-high,Unused file static
+src/main/interbsp.c,27,magic,applied,TRI_NO_COLLISION = 0x20.
+src/main/interbsp.c,76,bug,applied,The original descends across the plane only for a strict sign change. Preserve the on-plane case.
+src/main/fan.c,38,ub,applied,The original format expects a name that this argument list omits. Keep the PC diagnostic expression.
+src/main/fan.c,102,comment,applied,Fade six treats the supplied strength as timing and derives a speed from the fan height.
+src/main/fan.c,161,bug,applied,The original return value stays zero even when a conveyor changes velocity. Preserve that return.
+src/main/fan.c,235-243,bug,applied,The original dereferences an empty head and never advances past a nonmatching successor. Preserve the list traversal.
+src/main/col_lut.c,87,magic,applied,COLOUR_DEPTH = 7.
+src/main/streamer.c,169,magic,applied,SECTION_MASK = 31.
+src/main/streamer.c,193,comment,applied,"This division runs only for older sections, beyond the first six age steps."
+src/main/streamer.c,228,bug,applied,The original divides as integers before storing the float scale. Preserve the collapsed older sections.
+src/main/trig.c,11,comment,applied,The zero vector uses heading zero explicitly.
+src/main/state_scale.c,22-28,name,applied,shift -> eye_shift
+src/share/cyl_coll.c,29,name,skipped-high,Boundary label hides a triangle callback
+src/share/cyl_coll.c,50,comment,applied,"Without geometry, the sweep clears the optional plane slot and leaves finalpos untouched."
+src/share/cyl_coll.c,154-162,bug,applied,The original retry changes the time but retains the first position. Preserve both values.
+src/share/cyl_coll.c,178-181,magic,applied,WALL_Z_LIMIT = 0.75.
+src/share/cyl_coll.c,323-335,bug,applied,The original outside tests are nested inside the in-range branch and cannot execute. Preserve the clipping tests.
+src/share/findhit.c,26-27,comment,applied,A parallel segment selects the start endpoint.
+src/share/findhit.c,65,ub,applied,The original signed part mask can reach bit 31 on the PC.
+src/share/ray_test.c,29-34,ub,skipped-high,Indexing from a cast struct pointer assumes contiguous float members
+src/share/loadbsp.c,49-50,cast,applied,Disk PVS offsets occupy 32-bit pointer slots until this one in-place fixup.
+src/share/xform3d.c,10,bug,applied,Covered at the same site by row 656.
+src/share/xform3d.c,115,comment,applied,The scale multiplies translation as well as the rotation rows.
+src/share/xform3d.c,234-239,bug,applied,"The near flag is set before projection, but the original still projects nonzero depths. Preserve that order."
+src/share/derivs.c,22-24,comment,applied,The outer key times must differ before taking this reciprocal.
+src/share/derivs.c,58,comment,applied,"The endpoint calculation requires at least two keys, even when the loop is empty."

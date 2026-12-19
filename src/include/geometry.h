@@ -14,9 +14,12 @@ typedef struct {
     union { int flags; struct matdef **matlkup; } extra;
 } Triangle;
 
+/* Triangle flag shared by visibility changes and collision. */
+#define TRI_NO_COLLISION 0x20
+
 typedef struct matdef {
     int pow2, xsize, ysize, opts;
-    union { struct matdef *blit; TexUV *uv; int xmask; } lookup;
+    union { struct matdef *blit; TexUV *uv; int xmask; } mmask;
     union { TexUV *uv; int ymask; } mmask2;
     int ymask;
     union { float MinNonPerspDist; unsigned signature; } distance;

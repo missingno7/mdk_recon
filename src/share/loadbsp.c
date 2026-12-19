@@ -46,6 +46,7 @@ void arena_parse_world(byte *data, int *out_nodes, int *out_tris,
     cursor += 4;  /* Skip the visibility block length. */
     *out_pvs = cursor;
     for (i = 0; i < nnodes; i++) {
+        /* Disk PVS offsets occupy 32-bit pointer slots until this one in-place fixup. */
         nodes[i].pospvs = *out_pvs + (unsigned)nodes[i].pospvs;
         nodes[i].negpvs = *out_pvs + (unsigned)nodes[i].negpvs;
     }

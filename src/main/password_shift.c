@@ -3,14 +3,16 @@
 
 #include <ctype.h>
 
-/* 0042e060 */
+#define PASSWORD_SHIFT_STEP 7
+#define PASSWORD_INITIAL_SHIFT 3
+
 void password_shift(int length, char *src, char *dest)
 {
     int shift;
 
     src += length - 1;
     dest += length;
-    shift = 3;
+    shift = PASSWORD_INITIAL_SHIFT;
     *dest-- = 0;
     while (length-- > 0) {
         int c = *src--;
@@ -21,6 +23,6 @@ void password_shift(int length, char *src, char *dest)
             c = (c - '0' + shift) % 10 + '0';
         }
         *dest-- = c;
-        shift += 7;
+        shift += PASSWORD_SHIFT_STEP;
     }
 }

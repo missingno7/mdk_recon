@@ -11,6 +11,8 @@ void draw_scan(const byte *scan)
 
     lockFrame(&pixels, &pitch);
     pitch >>= 1;
+    /* The raster helper receives the byte distance from the end of one view row to the start of the
+     * next. */
     draw_scan_pixels(scan, pixels, pitch * 2 - 600 * 2, palette_remap);
     unlockFrame();
 }

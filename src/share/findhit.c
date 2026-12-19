@@ -23,7 +23,7 @@ int find_hit2(Point3D *p1, Point3D *p2, Triangle *tri)
     if (v1*v2 > 0) return 0;
 
     d1 = pln.A*(p2->x-p1->x) + pln.B*(p2->y-p1->y) + pln.C*(p2->z-p1->z);
-    if (d1 == 0)
+    if (d1 == 0) /* A parallel segment selects the start endpoint. */
         d = 0;
     else
         d = -(v1/d1);
@@ -62,6 +62,7 @@ void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *a
     *aobjindx = *atriindx = -1;
     for (no = 0; no < enemy->numobjs; no++) {
         object = &enemy->objlist[no];
+        /* The original signed part mask can reach bit 31 on the PC. */
         if (HIDE_FLAGS(alien) & (1 << no)) continue;
         verts = object->verts;
         for (nt = 0; nt < object->ntris; nt++) {

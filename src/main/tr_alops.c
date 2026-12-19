@@ -27,6 +27,7 @@ int opcompare(int type, float a, float b, float c)
     float diff;
     if (type == 1) return a < b;
     if (type == 2) return a > b;
+    /* Codes 3 and 4 use a 0.05 tolerance. The range tests below include their endpoints. */
     if (type == 3) return a - 0.05 < b;
     if (type == 4) return a + 0.05 > b;
     diff = a - b;
@@ -60,6 +61,15 @@ BspNode *intersect_floor_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist,
     fn(from, to, (room)->nodes, (room)->tris, (room)->verts, hit)
 
 #include "world.h"
+
+/* Alien contact bits. */
+#define CONTACT_WALL 1
+#define CONTACT_FLOOR 2
+#define CONTACT_ACTOR 16
+
+/* The compare and clamp use their original literal types. */
+#define TERMINAL_FALL_SPEED_THRESHOLD 220.
+#define TERMINAL_FALL_SPEED 220
 
 float DISTANCE(Point3D *a, Point3D *b);
 
@@ -265,16 +275,16 @@ void thome_weak(alien_data *a, Point3D *home)
             }
         }
         if (diff > 22.5) {
-            speed -= g_timing.g_frame_dt_ticks * 0.05;
+            speed -= g_timing.dt_ticks * 0.05;
             if (speed < 0.33333333) speed = 0.33333333;
         } else {
-            speed += g_timing.g_frame_dt_ticks * 0.16666667 * (22.5 - diff) * 0.044444444444444446;
+            speed += g_timing.dt_ticks * 0.16666667 * (22.5 - diff) * 0.044444444444444446;
             if (speed > 2.33333333) speed = 2.33333333;
         }
         MOTION(a).speed = speed;
     }
     sincosd(MOTION(a).vpn, &s, &c);
-    step = speed * g_timing.g_frame_dt_ticks;
+    step = speed * g_timing.dt_ticks;
     MOTION(a).pos.x += step * c;
     MOTION(a).pos.y += step * s;
     if (MOTION(a).pos.z < home->z) {
@@ -297,7 +307,7 @@ void tgrav_alien(alien_data *a)
             MOTION(a).vel.x *= 0.1;
             MOTION(a).vel.y *= 0.1;
         }
-        if (MOTION(a).vel.z < -220.) MOTION(a).vel.z = -220;
+        if (MOTION(a).vel.z < -TERMINAL_FALL_SPEED_THRESHOLD) MOTION(a).vel.z = -TERMINAL_FALL_SPEED;
     }
 }
 
@@ -308,6 +318,7 @@ void destroy_alien_quiet_ds(alien_data *alien);
 
 #define PUSH(a) (*(Point3D *)((a)->limits + 24))
 #define BBOX(a) (CONTACT(a).bbox)
+/* The first vector gives the horizontal extents and the second the center offset. The caller fills in z. */
 #define CYLINDER(a,cyl) do { \
     cyl[0].x = (BBOX(a).max.x - BBOX(a).min.x) * 0.25; \
     cyl[0].y = (BBOX(a).max.y - BBOX(a).min.y) * 0.25; \
@@ -330,7 +341,7 @@ void tinertia_alien(alien_data *a)
     Plane3D *plane;
     float newspeed;
     double square;
-    a->status &= ~0x13;
+    a->status &= ~(CONTACT_WALL | CONTACT_FLOOR | CONTACT_ACTOR);
     if (!(a->flags & 2)) {
         square = SQ(MOTION(a).vel.z) + SQ(MOTION(a).vel.x) + SQ(MOTION(a).vel.y);
         if (square != 0) {
@@ -863,7 +874,7 @@ void clear_dead_aliens(arena_struct *arena)
         link = &damp_loc.debris_list;
         while (*link) {
             enemy = *link;
-            if (--enemy->epad == 0) {
+            if (--enemy->epad == 0) { /* Debris clones count down this field before release. */
                 *link = enemy->debris;
                 free_enemy_clone(enemy);
             } else {
@@ -914,7 +925,7 @@ alien_data *get_free_alien(arena_struct *arena)
                     if (en && en != 0xffff) {
                         enemy = &enemies[en];
                         if (strmatch(enemy->ename, "XG") || strmatch(enemy->ename, "XF")) {
-                            if (!a->death_command && !(a->flags & 32) && a->hitpts < 65000) {
+                            if (!a->death_command && !(a->flags & 32) && a->hitpts < INDESTRUCTIBLE_HP) {
                                 destroy_alien_quiet(a);
                                 put_free_alien(a);
                                 goto allocate;
@@ -1004,6 +1015,7 @@ Triangle *tpush_alien(alien_data *a, float dx, float dy, float dz, Point3D *coll
         MOTION(a).pos.z += dz;
         CLAMP_POS(a, MOTION(a).pos);
     }
+    /* A hit in the neighboring arena still reaches BSP_RegisterHit with the original room. */
     if (face) BSP_RegisterHit(room, face, 0, 16, -10, &hit, &MOTION(a).pos, &start);
     return face;
 }
@@ -1138,6 +1150,7 @@ void alien_object_center(alien_data *a, char *name, Point3D *cen)
     *cen = MOTION(a).pos;
     obj = ALIEN_FindPart(a, name);
     if (obj) {
+        /* The original seeds the sum with vertex zero and includes it again in the loop. */
         centre.x = obj->verts[0].x;
         centre.y = obj->verts[0].y;
         centre.z = obj->verts[0].z;
@@ -1378,7 +1391,7 @@ void angle_to_me_alien(alien_data *a, int opt, float hgt)
     if (xy >= 360.f) xy = xy - (int)(xy * (1.f / 360.f)) * 360.;
     else if (xy < 0) xy = xy + (int)((360.f - xy) * (1.f / 360.f)) * 360.;
     if (xy > 180.f) xy = 360.f - xy;
-    /* Only modes 0 and 1 set the tracked height in the PC code. */
+    /* Only modes 0 and 1 set the height. The original callers must supply one of them. */
     if (!opt) z = MOTION(a).pos.z * 0.3 + CONTACT(a).bbox.max.z * 0.7;
     else if (opt == 1) z = hgt * MOTION(a).scale + MOTION(a).pos.z;
     if (xy > 90.f || z < damp_loc.pos.z)

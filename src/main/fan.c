@@ -35,6 +35,7 @@ enum { CONVEYOR = -1, FAN_HOTSPOT = 7 };
 #ifdef MDK_NATIVE
 #define FAN_NOT_FOUND(buffer, name) sprintf(buffer, "Fan %s not found", name)
 #else
+/* The original format expects a name that this argument list omits. Keep the PC diagnostic expression. */
 #define FAN_NOT_FOUND(buffer, name) sprintf(buffer, "Fan %s not found")
 #endif
 
@@ -99,6 +100,7 @@ Fan *FAN_Activate(int id, char *name, arena_struct *arena, int direction,
     STATE(me).area.max.y = h->area.max.y;
     STATE(me).area.max.z = h->area.max.z;
     if (fadetype == 6)
+        /* Fade six treats the supplied strength as timing and derives a speed from the fan height. */
         strength = (h->area.max.z - h->area.min.z) / (strength - 0.5);
     STATE(me).direction = direction;
     STATE(me).fadetype = fadetype;
@@ -158,6 +160,7 @@ int FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle
         }
         me = me->next;
     }
+    /* The original return value stays zero even when a conveyor changes velocity. */
     return ret;
 }
 
@@ -231,7 +234,8 @@ void FAN_Deactivate(char *name, arena_struct *arena)
     Fan *me = NULL;
     char mess[256];
 
-    /* The PC loop never advances past a nonmatching successor. */
+    /* The original dereferences an empty head and never advances past a nonmatching successor. Preserve
+     * the list traversal. */
     if (!_stricmp(firstfan->script, name)) {
         me = firstfan;
         arena->fans = me->next;

@@ -7,6 +7,16 @@ struct bsp_object;
 struct streamer;
 
 #pragma pack(1)
+
+/* Chunk flags for resources released with the list entry. */
+#define CHUNK_OWNS_OBJECTS 2
+#define CHUNK_OWNS_STREAMER 4
+
+/* Chunk impact and streamer timing. */
+#define CHUNK_IMPACT_TICKS 20
+#define STREAMER_DEG_PER_SEC 720.0
+#define STREAMER_SPIRAL_DEG 1440
+
 struct chunk {
     chunk *next, *prev;
     arena_struct *arena;

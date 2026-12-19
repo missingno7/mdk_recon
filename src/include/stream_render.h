@@ -80,6 +80,7 @@ extern byte texture_palette[256][3];
 extern unsigned short (*pack_color)(byte, byte, byte);
 extern int video_left, video_top, stereo_offset;
 extern int stream_frame;
+/* This unit's private COM and rendering declarations preserve its original declaration order. */
 const char *d3d_error_string(long);
 
 #define STREAM_BLT() render_target->vtbl->blt( \

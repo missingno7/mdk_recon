@@ -40,9 +40,9 @@ matdef **draw_tri_materials;
         } else if ((out)->x > (out)->z) { \
             remaining_clip |= ((out)->clipflags = CLIP_RIGHT); \
         } else if ((out)->y > (out)->z) { \
-            remaining_clip |= ((out)->clipflags = CLIP_TOP); \
+            remaining_clip |= ((out)->clipflags = CLIP_Y_MAX); \
         } else if ((out)->y < -(out)->z) { \
-            remaining_clip |= ((out)->clipflags = CLIP_BOTTOM); \
+            remaining_clip |= ((out)->clipflags = CLIP_Y_MIN); \
         } else { \
             (out)->clipflags = 0; \
             xform_pt3D2D(out); \
@@ -56,17 +56,17 @@ matdef **draw_tri_materials;
     (-(a)->z - (a)->x) / (((b)->z - (a)->z) + ((b)->x - (a)->x))
 #define RIGHT_FRACTION(a, b) \
     ((a)->z - (a)->x) / (((b)->x - (a)->x) - ((b)->z - (a)->z))
-#define TOP_FRACTION(a, b) \
+#define Y_MAX_FRACTION(a, b) \
     ((a)->z - (a)->y) / (((b)->y - (a)->y) - ((b)->z - (a)->z))
-#define BOTTOM_FRACTION(a, b) \
+#define Y_MIN_FRACTION(a, b) \
     (-(a)->z - (a)->y) / (((b)->y - (a)->y) + ((b)->z - (a)->z))
 
 /* After the X passes only the Y bounds need to be tested again. */
 #define PROJECT_SIDE(out) \
     if ((out)->y > (out)->z) { \
-        remaining_clip |= ((out)->clipflags = CLIP_TOP); \
+        remaining_clip |= ((out)->clipflags = CLIP_Y_MAX); \
     } else if ((out)->y < -(out)->z) { \
-        remaining_clip |= ((out)->clipflags = CLIP_BOTTOM); \
+        remaining_clip |= ((out)->clipflags = CLIP_Y_MIN); \
     } else { \
         (out)->clipflags = 0; \
         xform_pt3D2D(out); \
@@ -132,7 +132,7 @@ void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     if (a->clipflags & b->clipflags & c->clipflags)
         return;
 
-    draw_tri_materials = materials.active_textures;
+    draw_tri_materials = materials.matdefindx;
     remaining_clip = a->clipflags | b->clipflags | c->clipflags;
     if (!remaining_clip) {
         d3d_submit_triangle(0, 1, a, b, c, uv_a, uv_b, uv_c, material);
@@ -173,8 +173,8 @@ void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     other = 1;
     CLIP_POLYGON(CLIP_LEFT, LEFT_FRACTION, -out->x, PROJECT_SIDE)
     CLIP_POLYGON(CLIP_RIGHT, RIGHT_FRACTION, out->x, PROJECT_SIDE)
-    CLIP_POLYGON(CLIP_TOP, TOP_FRACTION, out->y, PROJECT_VERTICAL)
-    CLIP_POLYGON(CLIP_BOTTOM, BOTTOM_FRACTION, -out->y, PROJECT_VERTICAL)
+    CLIP_POLYGON(CLIP_Y_MAX, Y_MAX_FRACTION, out->y, PROJECT_VERTICAL)
+    CLIP_POLYGON(CLIP_Y_MIN, Y_MIN_FRACTION, -out->y, PROJECT_VERTICAL)
 
     if (remaining_clip)
         return;
@@ -227,9 +227,9 @@ void draw_line_3d(Point3D2D *a, Point3D2D *b, int color)
             else if (b->x > b->z)
                 b->clipflags = CLIP_RIGHT;
             else if (b->y > b->z)
-                b->clipflags = CLIP_TOP;
+                b->clipflags = CLIP_Y_MAX;
             else if (b->y < -b->z)
-                b->clipflags = CLIP_BOTTOM;
+                b->clipflags = CLIP_Y_MIN;
             else {
                 b->clipflags = 0;
                 xform_pt3D2D(b);
@@ -244,9 +244,9 @@ void draw_line_3d(Point3D2D *a, Point3D2D *b, int color)
             b->y = a->y + (b->y - a->y) * fraction;
             b->z = -b->x;
             if (b->y > b->z)
-                b->clipflags = CLIP_TOP;
+                b->clipflags = CLIP_Y_MAX;
             else if (-b->z > b->y)
-                b->clipflags = CLIP_BOTTOM;
+                b->clipflags = CLIP_Y_MIN;
             else {
                 b->clipflags = 0;
                 xform_pt3D2D(b);
@@ -261,9 +261,9 @@ void draw_line_3d(Point3D2D *a, Point3D2D *b, int color)
             b->y = a->y + (b->y - a->y) * fraction;
             b->z = b->x;
             if (b->y > b->z)
-                b->clipflags = CLIP_TOP;
+                b->clipflags = CLIP_Y_MAX;
             else if (-b->z > b->y)
-                b->clipflags = CLIP_BOTTOM;
+                b->clipflags = CLIP_Y_MIN;
             else {
                 b->clipflags = 0;
                 xform_pt3D2D(b);
@@ -271,8 +271,8 @@ void draw_line_3d(Point3D2D *a, Point3D2D *b, int color)
             clip = a->clipflags | b->clipflags;
         }
 
-        if (clip & CLIP_TOP) {
-            SWAP_LINE_ENDPOINTS(CLIP_TOP)
+        if (clip & CLIP_Y_MAX) {
+            SWAP_LINE_ENDPOINTS(CLIP_Y_MAX)
             fraction = (a->z - a->y) / ((b->y - a->y) - (b->z - a->z));
             b->x = a->x + (b->x - a->x) * fraction;
             b->z = b->y = a->y + (b->y - a->y) * fraction;
@@ -281,8 +281,8 @@ void draw_line_3d(Point3D2D *a, Point3D2D *b, int color)
             clip = a->clipflags;
         }
 
-        if (clip & CLIP_BOTTOM) {
-            SWAP_LINE_ENDPOINTS(CLIP_BOTTOM)
+        if (clip & CLIP_Y_MIN) {
+            SWAP_LINE_ENDPOINTS(CLIP_Y_MIN)
             fraction = (-a->z - a->y) / ((b->y - a->y) + (b->z - a->z));
             b->x = a->x + (b->x - a->x) * fraction;
             b->z = -(b->y = a->y + (b->y - a->y) * fraction);

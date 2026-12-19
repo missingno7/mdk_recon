@@ -32,6 +32,8 @@ int (*sweep_state_start)(Point3D *, Plane3D *, Point3D *, int, int, Triangle **)
 #include <string.h>
 #include "inasm.h"
 
+#define WALL_Z_LIMIT 0.75
+
 #define SUBTRACT(out,a,b) \
     (out).x = (a).x - (b).x; \
     (out).y = (a).y - (b).y; \
@@ -47,6 +49,7 @@ Triangle *cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
                        float hitvalue, Plane3D **apln, CollisionCallback fn)
 {
     if (apln) *apln = NULL;
+    /* Without geometry, the sweep clears the optional plane slot and leaves finalpos untouched. */
     if (!vertlist || !root) return NULL;
     sweep_state_start = cyl_bsp_coll_trilist;
     vlist = vertlist;
@@ -151,6 +154,7 @@ void cyl_bsp_coll_node(BspNode *node)
                     AT_TIME(tpos2,t2);
                     if (sweep_state_start(&tpos2,&node->pln,&cylinder,node->samecnt,node->sameidx,&tri) != 1)
                         goto far_side;
+                    /* The original retry changes the time but retains the first position. */
                     t = t2;
                 } else {
                     if (sweep_state_start(&tpos,&node->pln,&cylinder,node->oppcnt,node->oppidx,&tri) == 1) goto found;
@@ -175,8 +179,8 @@ found:
                         slidepos.x = endpos.x - dot*node->pln.A;
                         slidepos.y = endpos.y - dot*node->pln.B;
                         slid = 1;
-                        if ((node->pln.C >= 0 && node->pln.C < 0.75 && PnRd <= 0.0) ||
-                            (node->pln.C <= 0 && node->pln.C > -0.75 && 0.0 <= PnRd)) {
+                        if ((node->pln.C >= 0 && node->pln.C < WALL_Z_LIMIT && PnRd <= 0.0) ||
+                            (node->pln.C <= 0 && node->pln.C > -WALL_Z_LIMIT && 0.0 <= PnRd)) {
                             slidepos.z = endpos.z;
                             plane_pushout_xy(&slidepos,&node->pln,cyldot+0.01);
                         } else {
@@ -320,6 +324,8 @@ int cyl_pt_in_tri(Point3D *pos, Point3D *cyl, Plane3D *normal,
                 interflags = clip[i] ^ clip[nexti];
                 if (interflags & 4) {
                     intery = EDGE_X(-CY);
+                    /* The original outside tests are nested inside the in-range branch and cannot
+                     * execute. Preserve the clipping tests. */
                     if (intery >= -CX && intery <= CX) {
                         if (intery < -CX) dclip &= 1;
                         else if (intery > CX) dclip &= 2;

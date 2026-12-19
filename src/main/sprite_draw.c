@@ -13,6 +13,10 @@ typedef struct {
 
 #pragma pack()
 #include "render_texture.h"
+
+#define OPT_KURT_TEXTURE 0x10000
+#define SPRITE_MIN_TEXTURE_SIZE 128
+
 static matdef sprite_material;
 #define SPRITE_TEXTURE ((TextureSlot *)sprite_material.texture)
 static byte sprite_pixels[SCREEN_WIDTH * SCREEN_HEIGHT];
@@ -103,7 +107,7 @@ int rle_bounds(int x, int y, SpriteBounds *bounds, const RleSize *size,
 void draw_damp_anim(int x, int y, const RleSprite *sprite,
                       const RleSprite *shadow, int dx, int dy)
 {
-    if (!(renderer_options & 0x10000)) {
+    if (!(renderer_options & OPT_KURT_TEXTURE)) {
         suspend_scene();
         if (shadow)
             draw_anim(x + dx, y + dy, shadow);
@@ -236,17 +240,17 @@ void damp_sprite_draw_d3d(int x, int y, const RleSprite *sprite,
     {
         struct Vertex v[4];
 
-        if (bounds.right > 128)
+        if (bounds.right > SPRITE_MIN_TEXTURE_SIZE)
             SPRITE_TEXTURE->width = bounds.right;
         else
-            SPRITE_TEXTURE->width = 128;
-        if (bounds.bottom > 128)
+            SPRITE_TEXTURE->width = SPRITE_MIN_TEXTURE_SIZE;
+        if (bounds.bottom > SPRITE_MIN_TEXTURE_SIZE)
             SPRITE_TEXTURE->height = bounds.bottom;
         else
-            SPRITE_TEXTURE->height = 128;
+            SPRITE_TEXTURE->height = SPRITE_MIN_TEXTURE_SIZE;
         SPRITE_TEXTURE->stride = SCREEN_WIDTH;
         SPRITE_TEXTURE->pixels = sprite_pixels;
-        if (SPRITE_TEXTURE->loaded_frame)
+        if (SPRITE_TEXTURE->used_in_scene)
             evict_texture(SPRITE_TEXTURE);
         load_texture_surface(SPRITE_TEXTURE);
 
@@ -259,14 +263,15 @@ void damp_sprite_draw_d3d(int x, int y, const RleSprite *sprite,
         uv[1].u = uv[2].u = bounds.right - 0.5;
         uv[2].v = uv[3].v = bounds.bottom - 0.5;
 
-        old_materials = materials.active_textures;
-        materials.active_textures = sprite_materials;
+        old_materials = materials.matdefindx;
+        materials.matdefindx = sprite_materials;
         d3d_submit_triangle(0, 0, &v[0], &v[1], &v[2], &uv[0], &uv[1], &uv[2], 0);
         d3d_submit_triangle(0, 0, &v[0], &v[2], &v[3], &uv[0], &uv[2], &uv[3], 0);
-        materials.active_textures = old_materials;
+        materials.matdefindx = old_materials;
     }
 }
 
+/* This is the texture-target copy of the indexed RLE decoder. Clipping assumes a 600 by 360 extent. */
 void rle_blit_to_texture(int x, int y, const RleSize *size, const byte *runs,
                          byte *pixels, int pitch)
 {

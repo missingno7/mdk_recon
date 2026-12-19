@@ -8,13 +8,14 @@ byte *memblock_game(int size);
 void start_screen_display(void);
 void stop_screen_display(void);
 
-/* Callers pass an int colour in EBX. Default argument promotion could
-   also explain that calling sequence. Only BL reaches the screen. */
+/* Store the low byte of colour in the indexed screen. PC callers pass the colour
+ * in EBX. Default argument promotion can account for the register width. */
 void screen_plot(int x, int y, int colour)
 {
     *(screen + y * SCREEN_WIDTH + x) = colour;
 }
 
+/* The indexed screen has 's' and 'e' guard rows. The PC frame path does not present it. */
 void alloc_screen(void)
 {
     screen = memblock_game(SCREEN_WIDTH * (SCREEN_HEIGHT + 2));
@@ -36,6 +37,7 @@ enum { RUN_REPEAT = 0x80, RUN_LINE_END = 0xfe, RUN_END = 0xff };
 
 void rle_blit(int x, int y, const RleSize *size, const byte *runs)
 {
+/* The native renderer gets the first chance to draw the RLE data before the retained PC decoder. */
 #ifdef MDK_NATIVE
     if (native2d_rle(x, y, size->width, size->height, runs, 0, 0)) return;
 #endif
@@ -216,7 +218,7 @@ void rle_blit(int x, int y, const RleSize *size, const byte *runs)
 /* The mirrored decoder builds the run stream backwards into one scanline.
  * Only the completed, clipped scanline is copied to the indexed screen. */
 #define BLIT_MIRRORED_ROWS(DIRECTION) \
-    byte line[256]; \
+    byte line[256]; /* The reverse-row scratch buffer assumes sprites are at most 256 pixels wide. */ \
     byte *row, *write, *dest; \
     int room, code, count, colour, skip; \
     if (x >= SCREEN_WIDTH || y >= SCREEN_HEIGHT || \
@@ -284,6 +286,7 @@ void rle_blit(int x, int y, const RleSize *size, const byte *runs)
         } \
     }
 
+/* Native mirrored sprites draw on the view. The PC versions write into the separate indexed screen. */
 void rle_blit_indexed(int x, int y, const RleSize *size, const byte *runs)
 {
 #ifdef MDK_NATIVE

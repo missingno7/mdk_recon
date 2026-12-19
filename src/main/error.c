@@ -11,6 +11,7 @@ static int showing_error = 0;
 void display_error(char *message)
 {
     char *heading;
+    /* The original starts the frame before either early exit. Preserve the order in both dialogs. */
     start_frame();
     if (!gameInitialized || showing_error)
         return;
@@ -20,7 +21,7 @@ void display_error(char *message)
     heading = gf_text_find("ERR_M2");
     gf_text_bigcen(0, 67, heading);
     if (gf_text_smallwidth(message) > 600) {
-        /* The original measures the heading to split the message. */
+        /* The original splits the message using the heading length. */
         char *split = message + strlen(heading) / 2;
         char saved = *split;
         *split = 0;
@@ -34,7 +35,7 @@ void display_error(char *message)
     do {
         pumpEvents();
         mouse_key_read();
-    } while (!mouse.keys && !FIELD(accept_key) && !FIELD(escape_key));
+    } while (!mouse.buttons && !FIELD(accept_key) && !FIELD(escape_key));
     showing_error = 0;
 }
 
@@ -50,6 +51,6 @@ void report_error(char *message)
     do {
         pumpEvents();
         mouse_key_read();
-    } while (!mouse.keys && !FIELD(accept_key) && !FIELD(escape_key));
+    } while (!mouse.buttons && !FIELD(accept_key) && !FIELD(escape_key));
     showing_error = 0;
 }

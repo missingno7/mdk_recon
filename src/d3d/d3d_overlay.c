@@ -20,6 +20,8 @@ void draw_box_shadow(int tint, int left, int top, int right, int bottom)
     while (height-- > 0) {
         count = width;
         while (count-- > 0) {
+            /* The original shadow path always packs RGB565 and adds the first colour byte to red.
+             * Preserve those component operations. */
             pixel = *dest;
             red = (pixel >> 8) & 0xf8;
             green = (pixel >> 3) & 0xfc;

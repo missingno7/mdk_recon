@@ -8,7 +8,7 @@
 float atand2pos(float y, float x)
 {
     float angle;
-    if (x == 0 && y == 0)
+    if (x == 0 && y == 0) /* The zero vector uses heading zero explicitly. */
         return 0;
     angle = atan2(y, x) * RAD_TO_DEG;
     if (angle < 0)

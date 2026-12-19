@@ -4,6 +4,7 @@
 extern int movie_current_mode;
 extern MovieControl movie_control;
 
+/* The frame-grab path uses the same movie result codes as the playback path. */
 enum MovieResult {
     MOVIE_END = -1,
     MOVIE_IO = -2,
@@ -19,6 +20,7 @@ enum MovieResult {
 };
 #define MOVIE_SURFACE_LOST (-12)
 
+/* The graphics mode setter is empty. Game playback clears the initialized flag before stepping frames. */
 int __cdecl movie_set_graphics_mode(short mode)
 {
     return 0;
@@ -59,6 +61,7 @@ void __cdecl movie_frame_counts(unsigned *frames, unsigned *dropped)
     *dropped = movie_frames_dropped;
 }
 
+/* Prepare the stream and its buffers before calling the frame step entry. */
 int __cdecl rmprepmovie(void *stream, int x, int y, unsigned track)
 {
     movie_make_decoder_writable();
@@ -67,6 +70,7 @@ int __cdecl rmprepmovie(void *stream, int x, int y, unsigned track)
 
     movie_dst_x = x;
     movie_dst_y = y;
+    /* The original track mask requires a shift count below 32. */
     movie_track_mask = 1U << track;
     if (movie_track_mask == 0)
         movie_track_mask = 1;
@@ -93,6 +97,8 @@ int __cdecl movie_read_header(void *stream)
 
     movie_stream = stream;
     header = (const MovieFileHeader *)movie_read_bytes(sizeof(*header));
+    /* The header contains a 20-byte signature, marker, version and a word checked against the
+     * complemented version. */
     if (header != 0 && memcmp(header->magic, "Interplay MVE File\x1a", 20) == 0 &&
         ~header->version - header->check == -0x1234 &&
         header->version == 0x100 && header->marker == 0x1a) {
@@ -119,7 +125,7 @@ byte *__cdecl movie_reserve_buffer(MovieBuffer *buffer, unsigned size)
         return buffer->bytes;
     if (movie_alloc != 0) {
         movie_free_buffer(buffer);
-        size += 100;
+        size += 100; /* Keep 100 bytes of spare capacity when growing the buffer. */
         bytes = movie_alloc(size);
         if (bytes == 0)
             return 0;
@@ -146,6 +152,8 @@ void __cdecl movie_make_decoder_writable(void)
     byte *start = (byte *)movie_decode_dpcm_mono;
 
     if (!movie_decoder_unprotected) {
+        /* The decoder patches instructions in place. The writable span depends on the order of the
+         * linked library code. */
         if (!VirtualProtect(start, set_file_pointer_thunk - start,
                 PAGE_EXECUTE_READWRITE, &protection))
             GetLastError();
@@ -170,6 +178,8 @@ int __cdecl movie_timer_tick(void)
 
     if (!movie_timer_started)
         return 0;
+    /* The original uses unsigned addition here and never takes the negative-time wait. Preserve the
+     * difference from movie_wait_for_clock. */
     while (timeGetTime() + movie_clock_deadline < 0)
         waited = 1;
     movie_clock_deadline += movie_clock_period;
@@ -240,6 +250,8 @@ int __cdecl rmstepmovie(void)
                 movie_sync_audio();
                 break;
             case MVE_INIT_VIDEO:
+                /* Audio setup reads flags, rate and a size at byte six. The packed video rectangle is in
+                 * words 2 through 5, followed by flags and the stream at byte 14. */
                 if (!movie_configure_video(words[0], words[1], op.version >= 1 ? words[2] : 1,
                         op.version >= 2 ? words[3] : 0)) {
                     result = MOVIE_VIDEO;
@@ -351,6 +363,7 @@ int __cdecl rmstepmovie(void)
                     }
                     movie_decode_packed_hicolor(decodeMap, data + 14, words[2], words[3], words[4], words[5]);
                     movie_unlock_surfaces();
+                /* The original scaled decoder has two separate cases that call the same entry. */
                 } else if ((movie_video_flags & 3) == 1) {
                     if (!movie_lock_surfaces()) {
                         result = MOVIE_SURFACE_LOST;
@@ -387,6 +400,8 @@ done:
 
 int __cdecl movie_configure_timer(unsigned rate, unsigned subdivision)
 {
+    /* The period is stored negated. Adding the deadline word to the clock gives a negative signed offset
+     * before the frame is due. */
     unsigned period = -((subdivision * rate + 500) / 1000);
     if (movie_timer_started && period == movie_clock_period)
         return 1;
@@ -420,6 +435,8 @@ int __cdecl movie_configure_audio(unsigned lead, unsigned bufferBytes, unsigned 
 
     desc.size = sizeof(desc);
     desc.flags = DSDESC_PLAYBACK_FLAGS;
+    /* The playback buffer is one and a half times the requested size rounded down to four bytes. A
+     * separate ring retains 60 write positions. */
     desc.bufferBytes = (bufferBytes + (bufferBytes >> 1)) & ~3U;
     desc.reserved = 0;
     format.formatTag = 1;
@@ -613,6 +630,7 @@ void __cdecl movie_resume_noop(void)
 }
 
 enum MovieSurfaceFormat {
+    /* The movie surfaces use offscreen plain system memory and either indexed RGB or 5-5-5 RGB. */
     MOVIE_DESC = 0x1007,
     MOVIE_CAPS = 0x840,
     MOVIE_RGB = 0x40,
@@ -761,6 +779,7 @@ void __cdecl movie_build_gradient(int baseRed, int rowsRed, int colsRed,
         for (col = 0; col < colsRed; ++col) {
             int index = baseRed + row * colsRed + col;
 
+            /* The gradient assumes at least two rows and two columns for endpoint interpolation. */
             movie_palette_data[index][0] = (byte)(row * 63 / (rowsRed - 1));
             movie_palette_data[index][1] = 0;
             movie_palette_data[index][2] = (byte)((col * 63 / (colsRed - 1)) * 5 / 8);
@@ -863,6 +882,7 @@ void __cdecl movie_release_surfaces(void)
 
 const char *__cdecl movie_error_string(int code)
 {
+    /* Result codes are clamped to -13 through 2 and indexed from the success end of the message table. */
     const char *messages[16];
 
     messages[0] = "Movie aborted with special code";

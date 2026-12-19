@@ -15,7 +15,7 @@ void free_enemy(badguy *enemy)
     if (enemy->matlkup) FREE(enemy->matlkup);
     enemy->matlkup = 0;
 }
-
+/* This entry is empty. make_enemy_clone allocates the clone records. */
 void alloc_enemy(badguy *enemy)
 {
 }
@@ -58,14 +58,14 @@ extern void setup_one_ob(char *, int, badguy *);
 void enemy_resolve(badguy *enemy)
 {
     byte *buf = mto_arena_buffer();
-    int nfirst, count, i;
+    int preceding_entry_count, count, i;
     int *model;
     DirectoryEntry *entry;
     if (!buf) return;
     buf += *(int *)buf + 4;
-    nfirst = *(int *)buf;
+    preceding_entry_count = *(int *)buf;
     count = ((int *)buf)[1];
-    entry = (DirectoryEntry *)(buf + 12) + nfirst;
+    entry = (DirectoryEntry *)(buf + 12) + preceding_entry_count;
     for (i = 0; i < count; i++, entry++)
         if (match_name(enemy->ename, entry->name, 8))
             break;
@@ -90,7 +90,7 @@ badguy *make_blit_enemy_clone(char *txname, float dx, float dy, float dz)
     };
 
     newenemy = ALLOC(sizeof(badguy), "cen");
-    strncpy(newenemy->ename, txname, 9);
+    strncpy(newenemy->ename, txname, 9); /* The name must fit with its terminator. */
     newenemy->overlaid = 0;
 
     newenemy->blit = CHUNK_GetBlit(txname);
@@ -176,7 +176,7 @@ badguy *make_enemy_clone(badguy *enemy)
     newenemy = ALLOC(sizeof(badguy), "cen");
     *newenemy = *enemy;
 
-    /* Clone the object records and vertex arrays. Triangle data is shared. */
+    /* Clone the objects and vertex arrays. Triangle data and the material lookup are shared. */
 
 
     newenemy->objlist = ALLOC(newenemy->numobjs * sizeof(Object), "cob");

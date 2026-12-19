@@ -5,7 +5,7 @@ LoadingStruct loading;
 
 static void loading_draw(void)
 {
-    float current, total;
+    float files_completed, files_total;
 
     if (!loading.active)
         return;
@@ -25,12 +25,12 @@ static void loading_draw(void)
         loading.c2_current = loading.c2_total;
 
     /* The second bar measures progress within the current file. */
-    current = loading.c1_current;
-    total = loading.c1_total;
+    files_completed = loading.c1_current;
+    files_total = loading.c1_total;
     if (loading.c2_current > 0)
-        current += (float)loading.c2_current / loading.c2_total;
+        files_completed += (float)loading.c2_current / loading.c2_total;
 
-    gf_fillrect(3, 10, 290, (int)(current * 580 / total + 10), 310);
+    gf_fillrect(3, 10, 290, (int)(files_completed * 580 / files_total + 10), 310);
     gf_rect(4, 10, 290, 590, 310);
     if (loading.c2_current > 0) {
         gf_fillrect(3, 10, 330, (int)(loading.c2_current * 580.0f / loading.c2_total + 10), 350);

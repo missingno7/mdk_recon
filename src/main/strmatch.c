@@ -1,4 +1,5 @@
-/* Inferred path main/strmatch.c from the TU map. No retail source path in this range. */
+/* Fixed-width and case-folded comparisons for resource names.
+ * The PC unit path is inferred from the translation-unit map. */
 #include "archive.h"
 
 int strmatch(char *s1, char *s2)
@@ -42,6 +43,7 @@ int strmatchul(char *s1, char *s2)
     char c1, c2;
 
     for (;;) {
+        /* The original bit mask also clears bit 5 in digits and turns spaces into terminators. */
         c1 = *s1++ & 0xdf;
         c2 = *s2++ & 0xdf;
         if (!c1) {

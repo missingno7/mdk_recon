@@ -2,6 +2,8 @@
 #include "archive.h"
 #include "mdkmem.h"
 
+#define BNI_PREFIX_BYTES 4
+
 #pragma pack(1)
 typedef struct {
     char name[12];
@@ -9,7 +11,8 @@ typedef struct {
 } BniEntry;
 #pragma pack()
 
-
+/* Entry pointers borrow this archive allocation. Opening another archive switches the base, and level
+ * reset reclaims the old storage. */
 static byte *archive;
 
 void open_archive(char *name)
@@ -34,6 +37,7 @@ void binfile_finit(void)
 
 byte *binfile_check(char *name)
 {
+    /* Archive names must terminate in their 12-byte fields. The entry offset is trusted. */
     int count = *(int *)archive;
     BniEntry *entry = (BniEntry *)(archive + 4);
 
@@ -63,12 +67,12 @@ void binfile_get_raw(char *name, byte **data)
 
 void binfile_get_file(char *name, byte **data)
 {
-    *data = binfile_find(name) + 4;
+    *data = binfile_find(name) + BNI_PREFIX_BYTES;
 }
 
 void binfile_get_abb(char *name, byte **pixels)
 {
-    *pixels = binfile_find(name) + 4;
+    *pixels = binfile_find(name) + BNI_PREFIX_BYTES;
 }
 
 void binfile_get_bmsz(char *name, int *width, int *height, int *size, byte **pixels)

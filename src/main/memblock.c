@@ -43,11 +43,11 @@ void memblock_fatal_oom(int size)
     QuitGame(999);
 }
 
-#define ROUND_SIZE(n) (((n) + 7) & ~7)
+#define ROUND_SIZE(n) (((n) + (MEMBLOCK_ALIGNMENT - 1)) & ~(MEMBLOCK_ALIGNMENT - 1))
 
 byte *memblock_game(int size)
 {
-    byte *p = memblock.gameend;
+    byte *p = memblock.gameend; /* Persistent allocation resets both level cursors. */
     size = ROUND_SIZE(size);
     memblock.gameend += size;
     if (memblock.gameend > memblock.memend)
@@ -75,7 +75,7 @@ void *memblock_level(int size)
 
 byte *memblock_overlay(int size)
 {
-    memblock.mto = memblock.levelend;
+    memblock.mto = memblock.levelend; /* The overlay borrows the level tail without advancing its cursor. */
     size = ROUND_SIZE(size);
     memblock.sizemto = size;
     memblock.cbsp = memblock.mto + memblock.sizemto;
@@ -107,7 +107,7 @@ byte *memblock_corridor(int size)
 
 void FreeCorridor(byte *p)
 {
-    if (p == memblock.cbsp)
+    if (p == memblock.cbsp) /* Any pointer other than the bottom base clears the high allocation. */
         memblock.cbsp1 = 0;
     else
         memblock.cbsp2 = 0;

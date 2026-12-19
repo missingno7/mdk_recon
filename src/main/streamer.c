@@ -6,6 +6,9 @@
 
 #include "stream.h"
 #include "xform3d.h"
+
+#define SECTION_MASK 31
+
 extern Object *ALIEN_FindPart(alien_data *me, char *name);
 extern void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c, int material);
 extern TexUV null_uv;
@@ -166,7 +169,7 @@ void STREAMER_Update(STREAMER *me)
         V(i).z -= V(3).z;
     }
 #undef V
-    me->writeindex = (me->writeindex + 1) & 31;
+    me->writeindex = (me->writeindex + 1) & SECTION_MASK;
     if (me->length != me->maxlength)
         ++me->length;
     else
@@ -190,6 +193,7 @@ void STREAMER_Draw2(STREAMER *me, float *cammat)
         if (age < 6)
             z = trail_width[age];
         else
+            /* This division runs only for older sections, beyond the first six age steps. */
             z = 1.0f - (float)(age - 6) / (me->maxlength - 6);
         for (j = 0; j <= me->nparts; j++) {
             pt.x = SECTION(j).x * z + SECTION(3).x;
@@ -225,6 +229,8 @@ void STREAMER_Draw3(STREAMER *me, float *cammat)
     for (i = 0; i < me->length; i++) {
         float z;
         if (i < me->length - 2)
+            /* The original divides as integers before storing the float scale. Preserve the collapsed
+             * older sections. */
             z = (i + 1 + me->maxlength - me->length) / (me->maxlength - 1);
         else
             z = 1;
@@ -236,8 +242,8 @@ void STREAMER_Draw3(STREAMER *me, float *cammat)
         }
         rindex = (rindex + 1) & 31;
     }
-    saved = materials.active_textures;
-    materials.active_textures = &wmibtex;
+    saved = materials.matdefindx;
+    materials.matdefindx = &wmibtex;
     for (i = 1; i < me->length; i++) {
         if (i == 1)
             uv = trail_start;
@@ -252,5 +258,5 @@ void STREAMER_Draw3(STREAMER *me, float *cammat)
                                 &uv[0], &uv[3], &uv[2], 0);
         }
     }
-    materials.active_textures = saved;
+    materials.matdefindx = saved;
 }

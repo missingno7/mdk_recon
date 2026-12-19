@@ -88,9 +88,11 @@ typedef struct TextureSlot {
     SurfaceDesc desc;
     DWORD handle;
     RenderSurface *surface;
+    /* This private COM view uses interface as a field name. SDK headers that define it as a macro cannot
+     * be included here. */
     RenderTexture *interface;
     RenderPalette *surface_palette;
-    int loaded_frame;
+    int used_in_scene;
 } TextureSlot;
 #pragma pack()
 

@@ -19,6 +19,7 @@ static void CompDeriv(PosKey *keyp, PosKey *key, PosKey *keyn)
     float ksm, ksp, kdm, kdp, c, dt, fp, fn;
 
     /* Weight the two frame intervals, blending toward equal spacing. */
+    /* The outer key times must differ before taking this reciprocal. */
     dt = 0.5 * (keyn->frame - keyp->frame);
     fp = (key->frame - keyp->frame) * (1.0f / dt);
     fn = (keyn->frame - key->frame) * (1.0f / dt);
@@ -55,6 +56,7 @@ void CompAllDerivsClosed(int nkeys, PosKey *keys)
 void CompAllDerivsOpen(int nkeys, PosKey *keys)
 {
     int i;
+    /* The endpoint calculation requires at least two keys, even when the loop is empty. */
     CompDeriv(&keys[0], &keys[0], &keys[1]);
     for (i = 1; i < nkeys - 1; i++)
         CompDeriv(&keys[i - 1], &keys[i], &keys[i + 1]);

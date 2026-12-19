@@ -11,6 +11,8 @@
 #include "state.h"
 
 extern Thumbnail save_preview;
+/* ask_first and simple_save receive the same input. selected is the confirmation row and old_menu is the
+ * return mode. */
 static int editing_name, name_pos, old_menu, selected;
 static int save_pending, ask_first, simple_save;
 
@@ -22,13 +24,25 @@ void gfx_fadeout(int steps);
 #include "mouse.h"
 #include "alien_views.h"
 
+#define SAVE_QUESTION_HIT_TOP 149
+#define SAVE_QUESTION_BASELINE 175
+#define SAVE_QUESTION_ROW_HEIGHT 36
+#define SAVE_CURSOR_PITCH 28
+#define SAVE_EDITOR_Y 200
+#define SC_END 107
+#define SC_HOME 102
+#define SC_DELETE 111
+#define SC_BACKSPACE 14
+#define SAVE_NAME_LENGTH 8
+#define SAVE_EDITOR_X 188
+
 extern char save_name[9];
 
 static void draw_save_item(int item, char *key)
 {
     char *text = gf_text_find(key);
 
-    options_text_bigcen(item == selected ? 1 : 0, item * 36 + 175, text);
+    options_text_bigcen(item == selected, item * SAVE_QUESTION_ROW_HEIGHT + SAVE_QUESTION_BASELINE, text);
 }
 
 void optsave_init(int simple)
@@ -42,6 +56,8 @@ void optsave_init(int simple)
         alien_data *alien;
 
         wait_for_load();
+        /* Wait for loading before checking the two active arenas for strike aircraft that prevent
+         * saving. */
         strike = find_named_enemy("X_STRIKE");
         for (i = 0; i < 2; ++i) {
             if (i == 0)
@@ -65,9 +81,10 @@ void optsave_init(int simple)
     if (GAME_STATE.game_state && !GAME_STATE.menu_mode)
         SOUND_Pause();
     old_menu = GAME_STATE.menu_mode;
-    GAME_STATE.menu_mode = 8;
+    GAME_STATE.menu_mode = SubModeSave;
     GAME_STATE.pause_enabled = 0;
     if (simple)
+        /* Between-level saves default to the displayed, one-based level number. */
         sprintf(save_name, "%d", GAME_STATE.level_index + 1);
     name_pos = strlen(save_name);
     mouse_key_read();
@@ -102,6 +119,8 @@ static int write_save(char *name)
 }
 
 /* Deleting a character slides the rest of the same string left by one. */
+/* The native delete uses memmove because the PC delete copies overlapping source and destination with
+ * strcpy. */
 #ifdef MDK_NATIVE
 #define DELETE_CHAR(p) memmove((p), (p) + 1, strlen(p))
 #else
@@ -122,10 +141,10 @@ void optsave_action(void)
             selected = 1;
         if (options_down() && ++selected >= 2)
             selected = 0;
-        if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
             if (mouse.pointer_x > 590) mouse.pointer_x = 590;
             if (mouse.pointer_y > 350) mouse.pointer_y = 350;
-            i = (mouse.pointer_y - 149) / 36;
+            i = (mouse.pointer_y - SAVE_QUESTION_HIT_TOP) / SAVE_QUESTION_ROW_HEIGHT;
             if (i >= 0 && i < 2)
                 selected = i;
         }
@@ -140,7 +159,7 @@ void optsave_action(void)
             }
         }
         start_frame();
-        draw_save_item(-1, "SV_ASK");
+        draw_save_item(-1, "SV_ASK"); /* The confirmation reuses ABORT2 and ABORT3 for its two answers. */
         draw_save_item(0, "ABORT2");
         draw_save_item(1, "ABORT3");
     } else {
@@ -149,21 +168,23 @@ void optsave_action(void)
         key = read_key();
         ch = key_character(key);
         /* Backspace, Delete, Home and End use the raw key code. */
-        if (key == 14 && name_pos > 0) {
+        if (key == SC_BACKSPACE && name_pos > 0) {
             DELETE_CHAR(save_name + name_pos - 1);
             --name_pos;
         }
-        if (key == 111 && save_name[name_pos])
+        if (key == SC_DELETE && save_name[name_pos])
             DELETE_CHAR(save_name + name_pos);
-        if (key == 102) name_pos = 0;
+        if (key == SC_HOME) name_pos = 0;
         if (key == 107) name_pos = strlen(save_name);
         if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) {
-            if (name_pos < 8) {
+            if (name_pos < SAVE_NAME_LENGTH) {
                 if (!save_name[name_pos])
                     save_name[name_pos + 1] = 0;
                 save_name[name_pos++] = ch;
             }
         }
+        /* The original requires a nonzero cursor position for Enter, and a failed write leaves the
+         * editor open. */
         if (keys.enter1 && name_pos > 0 && write_save(save_name)) {
             optsave_finit();
             return;
@@ -171,13 +192,13 @@ void optsave_action(void)
 
         start_frame();
         gf_text_bigcen(0, 31, gf_text_find("SV_TITLE"));
-        x = 188;
-        y = 200;
+        x = SAVE_EDITOR_X;
+        y = SAVE_EDITOR_Y;
         for (i = 0, p = save_name; *p; ++i, ++p) {
             letter[0] = *p;
             letter[1] = 0;
             width = gf_text_bigwidth(letter);
-            gf_text_bigleft(0, x + i * 28 + 14 - width / 2, y, letter);
+            gf_text_bigleft(0, x + i * SAVE_CURSOR_PITCH + 14 - width / 2, y, letter);
         }
         if (GAME_STATE.blink_counter & 8) {
             letter[0] = '_';

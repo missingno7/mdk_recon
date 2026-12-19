@@ -103,6 +103,7 @@ void __cdecl movie_palette(MoviePalette palette)
     movie_palette_callback = palette;
 }
 
+/* These entries program DOS VGA timing. The Windows playback path does not call them. */
 void __cdecl movie_set_default_vga_timing(void)
 {
     movie_program_vga(0xa7, 420, 350, 370, 0, 0, 0, 0);

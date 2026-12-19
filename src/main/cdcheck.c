@@ -15,7 +15,8 @@ int cd_drive;
 void find_cd_drive(void);
 int cd_dialog(void);
 
-/* No live caller (D14): the boundary is reviewed (D51). Mac name. */
+/* Mac name. WinMain's call is patched out of the shipped image (D14, D58).
+ * D51 reviews the boundary of this otherwise uncalled entry. */
 int verify_cd(void)
 {
     int quit = 0;
@@ -45,6 +46,8 @@ void find_cd_drive(void)
 
     cd_drive = 0;
     mask = GetLogicalDrives();
+    /* The original stops at the first CD-ROM drive even when the disc is in a later one. Preserve that
+     * search order. Drive indices 2 through 25 represent C through Z. */
     for (i = 2; i < 26; i++) {
         if (mask & (1 << i)) {
             root[0] = 'A' + i;
@@ -66,13 +69,15 @@ int cd_dialog(void)
 {
     int quit = 0;
     char mess[80], *format;
+    /* The original starts a frame before the font check and formats the resource text into an 80-byte
+     * buffer. */
     start_frame();
     if (!gameInitialized)
         return 0;
     for (;;) {
         pumpEvents();
         mouse_key_read();
-        GAME_STATE.blink_counter += g_timing.g_frame_ticks;
+        GAME_STATE.blink_counter += g_timing.ticks;
         GAME_STATE.frame_count++;
         frame_hook();
         if (options_up() || options_down())

@@ -7,8 +7,10 @@
 static int enumerated_device_count = 0;
 EnumeratedDevice *selected_device = 0;
 DWORD texture_formats = 0;
-DWORD renderer_options = CAP_TEXTURES | CAP_SUBPIXEL | CAP_ALPHA_STIPPLE | CAP_LINEAR_FILTER;
+/* The initial options enable fades, subpixel rendering, smooth stream shading and bilinear filtering. */
+DWORD renderer_options = OPT_SCREEN_FADES | OPT_SUBPIXEL | OPT_SMOOTH_STREAM | OPT_BILINEAR;
 DWORD device_caps = 0;
+/* Zero selects flat shading and STATE_GOURAUD selects smooth shading for alpha. */
 DWORD alpha_shade_mode = 0;
 
 static EnumeratedDevice devices[8];
@@ -36,6 +38,8 @@ static HRESULT WINAPI enum_device(GUID *guid, char *description, char *name,
         goto done;
     if (hardware->flags) {
         if (force_software || force_hel ||
+            /* The adapter must render at 16 bits and support perspective texture mapping. The capability
+             * bits below select filtering, alpha modes and subpixel rendering. */
             !(hardware->renderDepth & 0x400) ||
             !(hardware->triangle.textureCaps & 1))
             goto done;
@@ -86,31 +90,31 @@ static int enumerate_devices(void)
 
     device_caps = 0;
     if (caps->triangle.textureFilterCaps & 2)
-        device_caps = CAP_LINEAR_FILTER;
+        device_caps = OPT_BILINEAR;
     if (caps->triangle.shadeCaps & 0x2000)
-        device_caps |= CAP_FLAT_ALPHA;
+        device_caps |= OPT_STIPPLED_ALPHA;
     if (caps->triangle.shadeCaps & 0x1000) {
         alpha_shade_mode = 0;
-        device_caps |= CAP_SMOOTH_ALPHA;
+        device_caps |= OPT_BLENDED_ALPHA;
     } else if (caps->triangle.shadeCaps & 0x4000) {
-        device_caps |= CAP_SMOOTH_ALPHA;
+        device_caps |= OPT_BLENDED_ALPHA;
         alpha_shade_mode = 8;
     }
     if (caps->triangle.rasterCaps & 0x20)
-        device_caps |= CAP_SUBPIXEL;
+        device_caps |= OPT_SUBPIXEL;
     if (caps->triangle.shadeCaps & 0x4000)
-        device_caps |= CAP_ALPHA_STIPPLE;
+        device_caps |= OPT_SMOOTH_STREAM;
 
-    if (device_caps & CAP_SMOOTH_ALPHA) {
-        renderer_options |= CAP_SMOOTH_ALPHA;
-        renderer_options &= ~CAP_FLAT_ALPHA;
+    if (device_caps & OPT_BLENDED_ALPHA) {
+        renderer_options |= OPT_BLENDED_ALPHA;
+        renderer_options &= ~OPT_STIPPLED_ALPHA;
     } else {
-        options = renderer_options & ~(CAP_FLAT_ALPHA | CAP_SMOOTH_ALPHA);
-        if (device_caps & CAP_FLAT_ALPHA)
-            options |= CAP_FLAT_ALPHA;
+        options = renderer_options & ~(OPT_STIPPLED_ALPHA | OPT_BLENDED_ALPHA);
+        if (device_caps & OPT_STIPPLED_ALPHA)
+            options |= OPT_STIPPLED_ALPHA;
         renderer_options = options;
     }
-    device_caps |= CAP_TEXTURES;
+    device_caps |= OPT_SCREEN_FADES;
     return 1;
 }
 

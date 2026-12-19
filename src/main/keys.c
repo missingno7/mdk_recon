@@ -9,13 +9,35 @@
 #include "control_data.h"
 #include "keys.h"
 #include "fields.h"
+
+/* PC keyboard scan codes. */
+#define PK_KEYS SAVE_TAG('K', 'E', 'Y', 'S')
+#define SC_BACKSLASH 43
+#define SC_TAB 15
+#define SC_DELETE 111
+#define SC_INSERT 110
+#define SC_END 107
+#define SC_HOME 102
+#define SC_PAGE_DOWN 109
+#define SC_PAGE_UP 104
+#define SC_W 17
+#define SC_T 20
+#define SC_S 31
+#define SC_Q 16
+#define SC_P 25
+#define SC_B 48
+#define SC_N 49
+#define SC_J 36
+#define SC_G 34
+#define SC_F 33
+#define SC_D 32
+
 extern char diagnostic_buffer[];
 void stopDemo(void);
 void SAVE_StopDemoPlayback(void);
 void SAVE_WritePacket(unsigned tag, const void *data);
 int SAVE_ReadPacket(unsigned tag, void *data);
 
-#define PK_KEYS ('K' | ('E' << 8) | ('Y' << 16) | ('S' << 24))
 #define BIT(n) (1UL << ((n) & 31))
 #define DOWN(n) (key_bits->pressed[(n) >> 5] & BIT(n))
 #define HIT(n) (pressed[(n) >> 5] & BIT(n))
@@ -40,10 +62,9 @@ static unsigned long previous[4] = {0};
 static int letter_word[36] = { LETTER_CODES(KEY_WORD) };
 static unsigned long letter_mask[36] = { LETTER_CODES(BIT) };
 
-#define HISTORY 32
 #pragma pack(1)
 static struct KeyHistory {
-    char text[HISTORY];
+    char text[KEY_HISTORY_LENGTH];
 } ring = { "                                " };
 #pragma pack()
 static char *cursor = ring.text;
@@ -60,7 +81,8 @@ void clear_key_bits(void)
 void init_keys(void)
 {
     if (!installed) {
-        /* Original call has fill value and count reversed. It writes nothing. */
+        /* The original swaps the fill byte and count, so this call clears nothing. Preserve the
+         * arguments. */
         memset(&keys, sizeof(keys), 0);
         installed = 1;
         memset(key_bits, 0, sizeof(*key_bits));
@@ -80,7 +102,10 @@ void reset_keys(void);
 void wait_for_key_release(void)
 {
     int state = 0;
-    keys.values[KEY_BACK] = HIT(ESC) ? 1 : 0;
+    /* This original store is unused by the wait loop and is cleared by reset_keys at the end. */
+    keys.values[KEY_ESCAPE] = HIT(ESC) ? 1 : 0;
+    /* The loop stops waiting after Esc goes up, down and up again. Bit 127 is excluded from the held-key
+     * test. */
     while (key_bits->down[0] || key_bits->down[1] || key_bits->down[2] || (key_bits->down[3] & 0x7fffffff)) {
         pumpEvents();
         mouse_key_read();
@@ -115,7 +140,7 @@ void reset_keys(void)
 
 void clear_history(void)
 {
-    memset(ring.text, ' ', HISTORY);
+    memset(ring.text, ' ', KEY_HISTORY_LENGTH);
     cursor = ring.text;
 }
 
@@ -123,14 +148,14 @@ void clear_history(void)
 
 char *key_history(void)
 {
-    static char text[HISTORY + 1];
+    static char text[KEY_HISTORY_LENGTH + 1];
     if (!changed)
         return NULL;
     changed = 0;
-    memcpy(text, cursor, ring.text + HISTORY - cursor);
-    memcpy(text + (ring.text + HISTORY - cursor), ring.text, cursor - ring.text);
-    text[HISTORY] = 0;
-    return text + HISTORY;
+    memcpy(text, cursor, ring.text + KEY_HISTORY_LENGTH - cursor);
+    memcpy(text + (ring.text + KEY_HISTORY_LENGTH - cursor), ring.text, cursor - ring.text);
+    text[KEY_HISTORY_LENGTH] = 0;
+    return text + KEY_HISTORY_LENGTH;
 }
 
 
@@ -202,6 +227,8 @@ void update_keys(void)
         demo.data[2] = key_bits->pressed[1];
         demo.data[3] = key_bits->pressed[2];
         demo.data[4] = key_bits->pressed[3];
+        /* KEYS stores a leading 1 and four pressed-key words. Playback reads the words without checking
+         * the marker. */
         demo.data[0] = 1;
         SAVE_WritePacket(PK_KEYS, demo.data);
     }
@@ -242,34 +269,35 @@ void update_keys(void)
     keys.values[KEY_RIGHT_HELD] = DOWN(RIGHT) ? 1 : 0;
     keys.values[KEY_UP_HELD] = DOWN(UP) ? 1 : 0;
     keys.values[KEY_DOWN_HELD] = DOWN(DOWN_ARROW) ? 1 : 0;
-    keys.values[KEY_BACK] = HIT(ESC) ? 1 : 0;
+    keys.values[KEY_ESCAPE] = HIT(ESC) ? 1 : 0;
     keys.values[KEY_ENTER] = HIT(ENTER) ? 1 : 0;
     keys.values[KEY_ENTER_DOWN] = DOWN(ENTER) ? 1 : 0;
-    keys.values[KEY_D] = HIT(32) ? 1 : 0;
-    keys.values[KEY_F] = HIT(33) ? 1 : 0;
-    keys.values[KEY_G] = HIT(34) ? 1 : 0;
-    keys.values[KEY_J] = HIT(36) ? 1 : 0;
-    keys.values[KEY_NO] = HIT(49) ? 1 : 0;
-    keys.values[KEY_B] = HIT(48) ? 1 : 0;
-    keys.values[KEY_P] = HIT(25) ? 1 : 0;
-    keys.values[KEY_Q_DOWN] = DOWN(16) ? 1 : 0;
-    keys.values[KEY_S] = HIT(31) ? 1 : 0;
-    keys.values[KEY_T] = HIT(20) ? 1 : 0;
-    keys.values[KEY_W_DOWN] = DOWN(17) ? 1 : 0;
-    keys.values[KEY_YES] = ((pressed[0] & (BIT(20) | BIT(21) | BIT(24) | BIT(31))) ||
-                      HIT(36)) ? 1 : 0;
+    keys.values[KEY_D] = HIT(SC_D) ? 1 : 0;
+    keys.values[KEY_F] = HIT(SC_F) ? 1 : 0;
+    keys.values[KEY_G] = HIT(SC_G) ? 1 : 0;
+    keys.values[KEY_J] = HIT(SC_J) ? 1 : 0;
+    keys.values[KEY_NO] = HIT(SC_N) ? 1 : 0;
+    keys.values[KEY_B] = HIT(SC_B) ? 1 : 0;
+    keys.values[KEY_P] = HIT(SC_P) ? 1 : 0;
+    keys.values[KEY_Q_DOWN] = DOWN(SC_Q) ? 1 : 0;
+    keys.values[KEY_S] = HIT(SC_S) ? 1 : 0;
+    keys.values[KEY_T] = HIT(SC_T) ? 1 : 0;
+    keys.values[KEY_W_DOWN] = DOWN(SC_W) ? 1 : 0;
+    /* The original accepts T, Y, O, S and J as affirmative keys. */
+    keys.values[KEY_YES] = ((pressed[0] & (BIT(SC_T) | BIT(21) | BIT(24) | BIT(SC_S))) ||
+                      HIT(SC_J)) ? 1 : 0;
     keys.values[KEY_APOSTROPHE] = HIT(40) ? 1 : 0;
     keys.values[KEY_BRACKET_LEFT] = DOWN(26) ? 1 : 0;
     keys.values[KEY_BRACKET_RIGHT] = DOWN(27) ? 1 : 0;
     keys.values[KEY_EQUALS] = HIT(13) ? 1 : 0;
-    keys.values[KEY_PAGE_UP] = DOWN(104) ? 1 : 0;
-    keys.values[KEY_PAGE_DOWN] = DOWN(109) ? 1 : 0;
-    keys.values[KEY_HOME] = DOWN(102) ? 1 : 0;
-    keys.values[KEY_END] = DOWN(107) ? 1 : 0;
-    keys.values[KEY_INSERT] = DOWN(110) ? 1 : 0;
-    keys.values[KEY_DEL] = DOWN(111) ? 1 : 0;
-    keys.values[KEY_TAB_DOWN] = DOWN(15) ? 1 : 0;
-    keys.values[KEY_BACKSLASH] = HIT(43) ? 1 : 0;
+    keys.values[KEY_PAGE_UP] = DOWN(SC_PAGE_UP) ? 1 : 0;
+    keys.values[KEY_PAGE_DOWN] = DOWN(SC_PAGE_DOWN) ? 1 : 0;
+    keys.values[KEY_HOME] = DOWN(SC_HOME) ? 1 : 0;
+    keys.values[KEY_END] = DOWN(SC_END) ? 1 : 0;
+    keys.values[KEY_INSERT] = DOWN(SC_INSERT) ? 1 : 0;
+    keys.values[KEY_DEL] = DOWN(SC_DELETE) ? 1 : 0;
+    keys.values[KEY_TAB_DOWN] = DOWN(SC_TAB) ? 1 : 0;
+    keys.values[KEY_BACKSLASH] = HIT(SC_BACKSLASH) ? 1 : 0;
     keys.values[KEY_F1] = HIT(59) ? 1 : 0;
     keys.values[KEY_F2] = HIT(60) ? 1 : 0;
     keys.values[KEY_F3] = HIT(61) ? 1 : 0;
@@ -284,6 +312,7 @@ void update_keys(void)
     keys.values[KEY_F12] = HIT(88) ? 1 : 0;
     keys.values[KEY_NUMLOCK_DOWN] = DOWN(NUMLOCK) ? 1 : 0;
     keys.values[KEY_KEYPAD7_DOWN] = DOWN(71) ? 1 : 0;
+    /* Pause arrives as the Ctrl plus NumLock scan-code pair. */
     keys.values[KEY_CTRL_NUMLOCK] = (((pressed[0] | key_bits->pressed[0]) & BIT(CTRL)) &&
                              ((pressed[2] | key_bits->pressed[2]) & BIT(NUMLOCK))) ? 1 : 0;
     keys.values[KEY_ANY] = (key_bits->pressed[0] | key_bits->pressed[1] | key_bits->pressed[2] | key_bits->pressed[3]) ? 1 : 0;
@@ -336,7 +365,7 @@ void update_keys(void)
                     *cursor++ = '0' + i - 26;
                 else
                     *cursor++ = 'a' + i;
-                if (cursor >= ring.text + HISTORY)
+                if (cursor >= ring.text + KEY_HISTORY_LENGTH)
                     cursor = ring.text;
             }
         }

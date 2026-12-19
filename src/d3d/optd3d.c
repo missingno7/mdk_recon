@@ -53,14 +53,14 @@ static void set_test_camera(Point3D *, Point3D *);
 static void test_color(TestColor *, int);
 static void render_d3d_test(void);
 #define LEAVE_D3D_OPTIONS() do { \
-    GAME_STATE.menu_mode = 11; \
+    GAME_STATE.menu_mode = SubModeOptions; \
     if (d3d_test_stage) \
         close_d3d_test(); \
 } while (0)
 
 void open_d3d(void)
 {
-    GAME_STATE.menu_mode = 14;
+    GAME_STATE.menu_mode = SubModeD3D;
     d3d_selected_option = 0;
     d3d_test_stage = 0;
 }
@@ -123,7 +123,7 @@ void update_d3d_options(void)
         d3d_selected_option = 8;
     if (options_down() && ++d3d_selected_option >= 9)
         d3d_selected_option = 0;
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         if (mouse.pointer_x > 590)
             mouse.pointer_x = 590;
         if (mouse.pointer_y > 350)
@@ -164,7 +164,7 @@ void update_d3d_options(void)
             end_scene();
             break;
         case 4:
-            renderer_options += 0x40000000UL;
+            renderer_options += OPT_SIZE_STEP;
             refresh_colors();
             break;
         case 1:
@@ -191,7 +191,7 @@ void update_d3d_options(void)
     for (row = 0; row < 7; ++row) {
         switch (row) {
         case 2:
-            if (device_caps & OPT_TEXTURE_ALPHA)
+            if (device_caps & OPT_TEXTURE_ALPHA) /* Rows 0-3 select the same-numbered option bits. */
                 draw_d3d_option(row, d3d_selected_option == row,
                                 renderer_options & (1UL << row), 0);
             else {
@@ -200,7 +200,7 @@ void update_d3d_options(void)
             }
             break;
         case 4:
-            switch (((long)renderer_options >> 30) & 3) {
+            switch (((long)renderer_options >> OPT_SIZE_SHIFT) & 3) { /* Mask off the sign extension. */
             case 0:
                 draw_d3d_option(row, d3d_selected_option == row, 0, 0);
                 max_texture_size = 64;
@@ -252,7 +252,7 @@ static void init_d3d_test(void)
     memcpy(saved_test_colors, glass_rgba_or_stream_alpha.test, sizeof(saved_test_colors));
     d3d_test_stage = 1;
     d3d_test_time = 0;
-
+/* Keep the following gaps for the original allocation and release diagnostic line numbers. */
 
 
 
@@ -353,7 +353,7 @@ static void init_d3d_test(void)
     d3d_test_texture.ysize = 128;
     d3d_test_texture.opts = 0;
     d3d_test_texture.distance.signature = 0x5a0e1bca;
-    d3d_test_texture.lookup.xmask = 255;
+    d3d_test_texture.mmask.xmask = 255;
     d3d_test_texture.bitmap = d3d_test_pixels;
     d3d_test_texture.ymask = -128;
     d3d_test_texture.mmask2.ymask = 0xff00;
@@ -448,7 +448,7 @@ static void test_color(TestColor *color, int intensity)
         color->blue = intensity * 2;
     } else {
         color->blue = 0;
-        color->red = (128 - intensity) * 2;
+        color->red = (128 - intensity) * 2; /* Above 128 the PC narrows a negative red value to a byte. */
     }
     if (intensity >= 64 && intensity < 192)
         color->green = (intensity - 64) * 2;
@@ -497,9 +497,9 @@ static void render_d3d_test(void)
         project_point(&VIEW.orth_mat[0][0], &point, &projected[i]);
     }
 
-    saved_materials = materials.active_textures;
+    saved_materials = materials.matdefindx;
     test_material = &d3d_test_texture;
-    materials.active_textures = &test_material;
+    materials.matdefindx = &test_material;
     begin_scene();
     begin_batch(&main_batch);
 
@@ -582,15 +582,15 @@ static void render_d3d_test(void)
 
     end_batch(&main_batch);
     end_scene();
-    materials.active_textures = saved_materials;
+    materials.matdefindx = saved_materials;
     gf_text_bigcen(0, 31, test_names[0]);
     gf_text_bigcen(0, 95, test_names[d3d_test_stage]);
     end_frame();
     finish_frame();
     d3d_test_time += g_frame_dt;
-    if (d3d_test_time > 2.0) {
+    if (d3d_test_time > D3D_STAGE_SECONDS) {
         d3d_test_time = 0;
-        if (++d3d_test_stage >= 8)
+        if (++d3d_test_stage >= D3D_STAGE_LIMIT)
             close_d3d_test();
     }
 }

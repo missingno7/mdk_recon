@@ -1,0 +1,185 @@
+{
+  "inputs": {
+    "src/main/tr_damp.c": "24ecf54419788e6cf9a5e95c3f898ab9d2b9964f1e3f5b7828d9cdfba1e0d282",
+    "src/share/winkeys.c": "ff5752260d42377bd3e936f818fc31ce579d2254b0e35d18c4ab2874d13290bb",
+    "config/toolchain.json": "27a8425f5394c9a02f32ed665151686f25c67c63429c4156d04e75d59ae4cdd8",
+    "recovery.json": "0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484"
+  },
+  "files": {
+    "candidates/f1_damp3/ready/0046ac4c.c": "f9c993fabfe4b9905c6a73c88bf31e807db086f8df5e11ecdd8c3823b8d15a16",
+    "candidates/f1_damp3/companion/winkeys.c": "1d021ad7bc26f732de86afd37091bacd0176f678d062efc0e78d90fa32bc5b75"
+  },
+  "round.py": [
+    "Proposed profile base-on for src/main/tr_damp.c -zq -bt=nt -mf -5r -s -oaxt -of+ -fpi -on",
+    "0046ac4c DAMP_ControlSnowBoard_ round 1: best so far 0 (bytes 0, distance 0, size 4684/4684)",
+    "  in the real file: STRICT, lost []"
+  ],
+  "try.py": {
+    "test_only": false,
+    "tu": "src/main/tr_damp.c",
+    "profile": "base-on",
+    "options": {
+      "install": "wc110",
+      "tool": "wcc386",
+      "flags": [
+        "-zq",
+        "-bt=nt",
+        "-mf",
+        "-5r",
+        "-s",
+        "-oaxt",
+        "-of+",
+        "-fpi",
+        "-on"
+      ]
+    },
+    "source_sha256": "f9c993fabfe4b9905c6a73c88bf31e807db086f8df5e11ecdd8c3823b8d15a16",
+    "preprocessed_sha256": "93cb85c4517492c4624db5d3848f0b1ee0795fea2b512b344610dc261fe03d9a",
+    "transcript": [
+      "0046ac4c STRICT DAMP_ControlSnowBoard_ 4684 B"
+    ],
+    "status_counts": {
+      "STRICT": 34
+    },
+    "resolved": 288,
+    "name": "DAMP_ControlSnowBoard_",
+    "va": 4631628,
+    "size": 4684,
+    "status": "STRICT",
+    "fields_valid": true,
+    "missing": [],
+    "unbound": [],
+    "provisional_placements": [],
+    "closure": "pending-binding",
+    "got": "7f05e1bc9c02e6fe14e50874915dcfcd306773bc2c2f3445cd6f2506a5e8549c",
+    "want": "7f05e1bc9c02e6fe14e50874915dcfcd306773bc2c2f3445cd6f2506a5e8549c"
+  },
+  "on-stable": [
+    "Proposed profile base-on for src/main/tr_damp.c -zq -bt=nt -mf -5r -s -oaxt -of+ -fpi -on",
+    "120 runs 1 variants [('cff83582c783', 120)]",
+    "tr_damp.c base {'STRICT': 33, 'DIFF': 1} DIFF 0 0",
+    "0046ac4c.c base {'STRICT': 15, 'RELOC_NORMALIZED': 18, 'DIFF': 1} DIFF 212 76",
+    "tr_damp.c base-on {'STRICT': 33, 'DIFF': 1} DIFF 0 0",
+    "0046ac4c.c base-on {'STRICT': 34} STRICT 288 0"
+  ],
+  "keys-stable": [
+    "candidates\\f1_damp3\\companion\\winkeys.c: 120 runs, 1 variant(s) {'1d1a1ef33081': 120}"
+  ],
+  "check": [
+    "Proposed profile base-on for src/main/tr_damp.c -zq -bt=nt -mf -5r -s -oaxt -of+ -fpi -on",
+    "ledger 0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484",
+    "claims 34",
+    "D39 277 -> 266 lost ['004646a4', '00466368', '00467384', '00467a70', '00467fa4', '004689c8', '00468db8', '004694bc', '00469868', '00469efc', '0046a840'] added []",
+    "src/main/tr_alcmd.c {'size': 830, 'alignment': 4, 'errors': [], 'span': None, 'base': 5766192, 'previous': 'src/main/tr_alien.c', 'excess': 0, 'open_interval': False, 'proof': 'distinct PUBDEF offsets'}",
+    "src/main/tr_damp.c {'size': 40, 'alignment': 16, 'errors': ['inconsistent link order or fill src/main/tr_damp.c -> src/share/winkeys.c (+8)'], 'span': None, 'base': 5767024, 'previous': 'src/main/tr_alcmd.c', 'excess': 0, 'open_interval': False}",
+    "{'name': 'DAMP_ControlSnowBoard_', 'size': 4684, 'other': [], 'failure': 'inconsistent link order or fill src/main/tr_damp.c -> src/share/winkeys.c (+8)'}",
+    "src/share/winkeys.c {'size': 32, 'alignment': 4, 'errors': ['inconsistent link order or fill src/main/tr_damp.c -> src/share/winkeys.c (+8)'], 'span': None, 'base': 5767072, 'previous': 'src/main/tr_damp.c', 'excess': 8, 'open_interval': False}",
+    "row STRICT pending-binding"
+  ],
+  "pair": [
+    "Proposed profile base-on for src/main/tr_damp.c -zq -bt=nt -mf -5r -s -oaxt -of+ -fpi -on",
+    "ledger 0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484",
+    "claims 34",
+    "winkeys [('update_scan_code_', 'STRICT'), ('poll_keyboard_', 'STRICT')]",
+    "D39 277 -> 278 lost [] added ['0046ac4c']",
+    "src/main/tr_alcmd.c {'size': 830, 'alignment': 4, 'errors': [], 'span': None, 'base': 5766192, 'previous': 'src/main/tr_alien.c', 'excess': 0, 'open_interval': False, 'proof': 'distinct PUBDEF offsets'}",
+    "src/main/tr_damp.c {'size': 40, 'alignment': 16, 'errors': [], 'span': None, 'base': 5767024, 'previous': 'src/main/tr_alcmd.c', 'excess': 0, 'open_interval': False, 'proof': 'distinct PUBDEF offsets'}",
+    "{'name': 'DAMP_ControlSnowBoard_', 'size': 4684, 'other': [], 'proof': 'distinct PUBDEF offsets'}",
+    "src/share/winkeys.c {'size': 32, 'alignment': 16, 'errors': ['no direct STRICT field'], 'span': None, 'base': 5767072, 'previous': 'src/main/tr_damp.c', 'excess': 0, 'open_interval': False}",
+    "row STRICT closed",
+    "promotion dry run passed 1264 STRICT {'tu': 'src/main/tr_damp.c', 'public': 'DAMP_ControlSnowBoard_', 'source_sha256': 'f9c993fabfe4b9905c6a73c88bf31e807db086f8df5e11ecdd8c3823b8d15a16', 'base': '0057ff70', 'size': 40, 'alignment': 16, 'proof': 'distinct PUBDEF offsets', 'witnesses': [{'reader': '00466368', 'site': '004663a0', 'offset': 0}, {'reader': '00466368', 'site': '00466386', 'offset': 4}]}"
+  ],
+  "align": [
+    "mdkd3d end 0057ff98, keyboard 0057ffa0 via 004921f8 (40 uses), gap 8",
+    "mdk3dfx end 005453b8, keyboard 005453c0 via 00492b3c (40 uses), gap 8",
+    "mdk95 end 0054cb28, keyboard 0054cb30 via 0049bbec (40 uses), gap 8",
+    "control [('_DATA', 4, 4), ('_BSS', 32, 4)]",
+    "#include \"win_types.h\" [('_DATA', 4, 4), ('_BSS', 32, 16)]",
+    "#include <windows.h> [('_DATA', 4, 4), ('_BSS', 32, 16)]",
+    "#include <windows.h>",
+    "#define DIRECTINPUT_VERSION 0x0300",
+    "#include <dinput.h> [('_DATA', 4, 4), ('_BSS', 32, 16)]",
+    "full unit [('_TEXT', 404, 16), ('_DATA', 4, 4), ('_BSS', 32, 4)] [('_TEXT', 404, 16), ('_DATA', 4, 4), ('_BSS', 32, 16)]"
+  ],
+  "explain": [
+    "Proposed profile base-on for src/main/tr_damp.c -zq -bt=nt -mf -5r -s -oaxt -of+ -fpi -on",
+    "probe (39, 24, 66, 56)",
+    "rough 3 t56 0x87c2c size 8 savings 21 flags 0x101",
+    "rough 4 t55 0x789f9 size 4 savings None flags 0x0",
+    "rough 5 t54 0x7885b size 4 savings 3 flags 0x81",
+    "ready (349, 125, 481, 320)",
+    "rough 22 t467 0x87c2c size 8 savings 21 flags 0x101",
+    "rough 23 t466 0x789f9 size 4 savings None flags 0x0",
+    "rough 24 t465 0x7885b size 4 savings 3 flags 0x81",
+    "delta from PS1 with reciprocal in dx ['23:[]>[(4, 10, None, 0)]', '']",
+    "visible 51 wrong 0",
+    "local addresses 274",
+    "independent section bytes, publics and fixup sites/targets agree"
+  ],
+  "math": [
+    "case flags size regions ebp bytes fdiv_offsets",
+    "near base 4684 0 90 90 ['0x37a', '0xa33', '0xa90']",
+    "near -om 4684 0 90 90 ['0x37a', '0xa33', '0xa90']",
+    "near -on 4684 0 90 90 ['0x37a', '0xa33', '0xa90']",
+    "near -om -on 4684 0 90 90 ['0x37a', '0xa33', '0xa90']",
+    "shared base 4684 0 209 209 ['0x37a', '0xa33', '0xa90']",
+    "shared -om 4684 0 209 209 ['0x37a', '0xa33', '0xa90']",
+    "shared -on 4684 0 209 209 ['0x37a', '0xa33', '0xa90']",
+    "shared -om -on 4684 0 209 209 ['0x37a', '0xa33', '0xa90']",
+    "shared30 base 4684 5 209 214 ['0x37a', '0xa33', '0xa90', '0xb02', '0xc5b', '0xd0a', '0x11a1', '0x11d9']",
+    "shared30 -om 4684 5 209 214 ['0x37a', '0xa33', '0xa90', '0xb02', '0xc5b', '0xd0a', '0x11a1', '0x11d9']",
+    "shared30 -on 4684 0 209 209 ['0x37a', '0xa33', '0xa90']",
+    "shared30 -om -on 4684 0 209 209 ['0x37a', '0xa33', '0xa90']",
+    "two base 4684 8 208 565 ['0x37a', '0xa3c', '0xa41', '0xa90']",
+    "two -om 4684 8 208 565 ['0x37a', '0xa3c', '0xa41', '0xa90']",
+    "two -on 4684 0 0 0 ['0x37a', '0xa33', '0xa90']",
+    "two -om -on 4684 0 0 0 ['0x37a', '0xa33', '0xa90']",
+    "two30 base 4684 13 208 570 ['0x37a', '0xa3c', '0xa41', '0xa90', '0xb02', '0xc5b', '0xd0a', '0x11a1', '0x11d9']",
+    "two30 -om 4684 13 208 570 ['0x37a', '0xa3c', '0xa41', '0xa90', '0xb02', '0xc5b', '0xd0a', '0x11a1', '0x11d9']",
+    "two30 -on 4684 0 0 0 ['0x37a', '0xa33', '0xa90']",
+    "two30 -om -on 4684 0 0 0 ['0x37a', '0xa33', '0xa90']"
+  ],
+  "variants": [
+    "variant rough late total frame constant:index step:index",
+    "base 38 24 66 56 3 4",
+    "step 38 24 66 56 3 30",
+    "recip 39 24 66 56 3 4",
+    "divide 38 24 65 56 3 4",
+    "dx_before 38 24 66 56 3 4",
+    "across_call 38 24 66 60 3 4",
+    "pause_short 37 27 68 56 3 4",
+    "pause_plain 37 27 68 56 3 4",
+    "roll_plain 39 23 66 56 3 4",
+    "both_plain 40 22 66 56 3 4",
+    "pitch_plain 39 24 67 56 3 4",
+    "advance_plain 39 23 66 56 3 4",
+    "retreat_plain 38 24 66 56 3 4",
+    "float_fine 35 21 60 56 - 4",
+    "hold_fine 37 27 68 64 - 3",
+    "float_roll 33 18 55 60 3 4",
+    "double_pitch 43 30 77 52 3 -",
+    "cond_if 38 25 67 56 3 4",
+    "cond_expr 39 25 67 56 3 4",
+    "clamp_expr 39 26 69 60 3 4",
+    "cmp_double 39 25 68 56 3 4",
+    "cmp_float 38 24 66 56 3 4",
+    "extra_hoist 39 24 67 60 3 4",
+    "roll_equal 38 24 66 56 3 4",
+    "roll_chain 33 18 55 60 3 4",
+    "mul_before 40 25 69 56 3 4",
+    "cap_before 38 25 68 60 3 4"
+  ],
+  "demo": [
+    "callers of 0x37d88 ['0x36cf4', '0x397c8']",
+    "callers of 0x39f68 ['0x3887c', '0x397c8']",
+    "callers of 0x3a2b8 ['0x3813c', '0x397c8']",
+    "\\b0xc9\\b 0",
+    "\\b0x40304000\\b 0",
+    "\\b0x3e4ccccd\\b 0",
+    "inertia 97 97 0",
+    "",
+    "inertia 97 97 0",
+    "inertia 97 97 0",
+    "inertia 97 97 8"
+  ]
+}

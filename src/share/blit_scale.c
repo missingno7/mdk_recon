@@ -7,6 +7,7 @@
 
 #include "fields.h"
 
+/* Both scalers clip to the same bounds. The frame path also handles the view origin, lock and palette. */
 void blit_scaled_to_frame(const BLIT *blit)
 {
 #ifdef MDK_NATIVE
@@ -18,8 +19,8 @@ void blit_scaled_to_frame(const BLIT *blit)
     int x, y, x_start, y_step, x_step, y_start, bottom, right;
     int colour;
 
-    run.size[0] = (blit->image_width * blit->width) >> 8;
-    run.size[1] = (blit->image_height * blit->height) >> 8;
+    run.size[0] = (blit->image_width * blit->scale_x) >> 8;
+    run.size[1] = (blit->image_height * blit->scale_y) >> 8;
     if (run.size[0] <= 0 || run.size[1] <= 0)
         return;
 
@@ -58,7 +59,7 @@ void blit_scaled_to_frame(const BLIT *blit)
         run.size[1] = bottom;
 
     run.x_step = x_step >> 16;
-    {
+    { /* The frame path computes each low fractional half before placing it in the blit pass. */
         unsigned x_frac, y_frac;
         x_frac = (x_start & 0xffffU) << 16;
         run.x_start_frac = x_frac;
@@ -90,8 +91,8 @@ void blit_scaled_to_buffer(const BLIT *blit, int width, int height,
     int x_start, x_step;
     int y_start, right, y_step;
 
-    run.size[0] = (blit->image_width * blit->width) >> 8;
-    run.size[1] = (blit->image_height * blit->height) >> 8;
+    run.size[0] = (blit->image_width * blit->scale_x) >> 8;
+    run.size[1] = (blit->image_height * blit->scale_y) >> 8;
     if (run.size[0] <= 0 || run.size[1] <= 0)
         return;
 

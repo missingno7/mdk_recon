@@ -3,6 +3,16 @@
 #include "mdk.h"
 #include "d3d_device.h"
 
+/* Texture format constraints. */
+#define FORMAT_SQUARE_ONLY 0x10000
+#define FORMAT_POW2 0x20000
+#define FORMAT_ALPHA_USABLE 0x40000
+
+/* Execute-buffer descriptor flags. */
+#define D3DDD_MAXBUFFERSIZE 0x200
+#define D3DDD_MAXVERTEXCOUNT 0x400
+#define D3DDEB_BUFSIZE 1
+
 int scene_count = 0;
 int force_hel = 0;
 Direct3D *direct3d = 0;
@@ -114,17 +124,17 @@ int create_device(void)
         }
 
         if (caps.triangle.textureCaps & TEXTURE_SQUARE) {
-            texture_formats |= 0x10000;
+            texture_formats |= FORMAT_SQUARE_ONLY;
             debug_error("Texture must be square");
         }
         if (caps.triangle.textureCaps & TEXTURE_POW2) {
-            texture_formats |= 0x20000;
+            texture_formats |= FORMAT_POW2;
             debug_error("Texture must be power of 2");
         }
         if ((texture_formats & (FORMAT_ARGB1555 | FORMAT_ARGB4444)) &&
             (caps.triangle.textureBlendCaps & BLEND_MODULATE_ALPHA)) {
-            texture_formats |= 0x40000;
-            device_caps |= CAP_ALPHA_BLEND;
+            texture_formats |= FORMAT_ALPHA_USABLE;
+            device_caps |= OPT_TEXTURE_ALPHA;
             if (!(caps.triangle.textureCaps & TEXTURE_TRANSPARENCY))
                 renderer_options |= 4;
             debug_error("Can use alpha blended masked textures");
@@ -157,15 +167,16 @@ int create_device(void)
 
     execute_buffer_bytes = 65536;
     max_batch_vertices = 1024;
-    if ((selected_device->hardware.flags & 0x200) && selected_device->hardware.maxBufferSize)
+    if ((selected_device->hardware.flags & D3DDD_MAXBUFFERSIZE) && selected_device->hardware.maxBufferSize)
         execute_buffer_bytes = selected_device->hardware.maxBufferSize;
-    if ((selected_device->hardware.flags & 0x400) && selected_device->hardware.maxVertexCount)
+    /* The original uses the maximum vertex count as the buffer byte size. */
+    if ((selected_device->hardware.flags & D3DDD_MAXVERTEXCOUNT) && selected_device->hardware.maxVertexCount)
         execute_buffer_bytes = selected_device->hardware.maxVertexCount;
 
     memset(&buffer, 0, sizeof(buffer));
     buffer.size = sizeof(buffer);
     buffer.buffer_size = execute_buffer_bytes;
-    buffer.flags = 1;
+    buffer.flags = D3DDEB_BUFSIZE;
     if (d3d_device->lpVtbl->CreateExecuteBuffer(d3d_device, &buffer,
                                                 &main_batch.buffer, 0)) {
         debug_error("Cannot create execute buffer");

@@ -1,4 +1,4 @@
-/* Provisional filename. Joystick configuration helpers. */
+/* Joystick configuration and live input test. The PC unit path is inferred. */
 #include <string.h>
 #include "menu.h"
 
@@ -6,7 +6,15 @@ static int joy_row, joy_buttons, saved_joyon;
 
 #include "joystick.h"
 #include "mouse.h"
+
+#define INPUT_TEST_RADIUS 50
+#define JOY_AXIS_LAST 'F'
+#define JOY_AXIS_FIRST 'A'
+#define JOY_ACTION_ROWS 16
+#define JOY_FIXED_ROWS 4
+
 static struct Joystick joy_sample;
+/* The original always sets joy_limit to six. Preserve the later calibration guards. */
 static unsigned char joy_limit;
 void joystick_caps(int *, int *);
 void update_joystick(void);
@@ -15,9 +23,9 @@ void update_joystick(void);
 void test_joy(void)
 {
     int x, y;
-    gf_rect(2, 50, 110, 150, 210);
-    x = joy_sample.axis[0] * 50 + 100;
-    y = joy_sample.axis[1] * 50 + 160;
+    gf_rect(2, INPUT_TEST_RADIUS, 110, 150, 210);
+    x = joy_sample.axis[0] * INPUT_TEST_RADIUS + 100;
+    y = joy_sample.axis[1] * INPUT_TEST_RADIUS + 160;
     gf_rect(3, x-3, y-3, x+3, y+3);
     gf_rect(3, x-2, y-2, x+2, y+2);
 }
@@ -72,7 +80,7 @@ static int joy_column, joy_axes;
 /* 00428454 */
 void open_joystick(void)
 {
-    GAME_STATE.menu_mode = 3;
+    GAME_STATE.menu_mode = SubModeJoy;
     joy_row = 0;
     joy_column = 0;
     joy_sample = live_joystick;
@@ -80,16 +88,17 @@ void open_joystick(void)
     saved_joyon = config.joyon;
     config.joyon = 0;
     joystick_caps(&joy_buttons, &joy_axes);
-    if (joy_axes > 6) joy_axes = 6;
-    joy_sample.mask = (1 << joy_axes) - 1;
+    if (joy_axes > JOY_AXES) joy_axes = JOY_AXES;
+    joy_sample.axis_mask = (1 << joy_axes) - 1;
 }
 
 /* 004284e0 */
+/* Esc and Done both retain changes in the original. Preserve the ignored cancel parameter. */
 void close_joystick(int cancel)
 {
     config.joyon = saved_joyon;
     update_joystick();
-    GAME_STATE.menu_mode = 11;
+    GAME_STATE.menu_mode = SubModeOptions;
 }
 
 /* 00428500 */
@@ -97,20 +106,21 @@ void cycle_joy_axis(int row, int direction)
 {
     int axis = row - 4;
     char *p = config.joywaxesmap;
+    /* The axis-map padding assumes a nonnegative axis from the menu, within the six-character capacity. */
     while (axis >= strlen(config.joywaxesmap))
         strcat(config.joywaxesmap, "0");
     p += axis;
     if (direction == -1) {
-        if (*p == '0') *p = 'F';
+        if (*p == '0') *p = JOY_AXIS_LAST;
         else {
             --*p;
-            if (*p < 'A' || *p > 'F') *p = '0';
+            if (*p < JOY_AXIS_FIRST || *p > JOY_AXIS_LAST) *p = '0';
         }
     } else {
-        if (*p == '0') *p = 'A';
+        if (*p == '0') *p = JOY_AXIS_FIRST;
         else {
             ++*p;
-            if (*p < 'A' || *p > 'F') *p = '0';
+            if (*p < JOY_AXIS_FIRST || *p > JOY_AXIS_LAST) *p = '0';
         }
     }
     config.modified = 1;
@@ -119,6 +129,7 @@ void cycle_joy_axis(int row, int direction)
 /* 004285d4 */
 void toggle_joy_button(int action, int button)
 {
+    /* The original trusts the driver button count to fit the 24 saved bindings. */
     int *p = &config.joybuttons[button];
     if (!(*p & (1 << action)))
         *p &= ~exclusive_buttons[action];
@@ -135,7 +146,7 @@ void joy_menu(void)
 {
     int row, i, j, buttons, ch;
     char *map, axis[12], label[12], action[12];
-    sample_joystick(joy_sample.mask, joy_sample.axis, &joy_sample.buttons);
+    sample_joystick(joy_sample.axis_mask, joy_sample.axis, &joy_sample.buttons);
     if (FIELD(escape_key)) {
         close_joystick(1);
         return;
@@ -143,15 +154,17 @@ void joy_menu(void)
     if (joy_limit == 6) {
         if (options_up() && --joy_row < 0) joy_row = joy_axes + 19;
         if (options_down() && ++joy_row > joy_axes + 19) joy_row = 0;
-        if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+        if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
             if (mouse.pointer_x > 590) mouse.pointer_x = 590;
             if (mouse.pointer_y > 350) mouse.pointer_y = 350;
             if (mouse.pointer_x < 250) {
+                /* The left side selects fixed settings and axes. The right grid selects an action row
+                 * and a button column. */
                 row = (mouse.pointer_y - 2) / 16;
-                if (row >= 0 && row < 4) joy_row = row;
-                if (row >= 4) {
+                if (row >= 0 && row < JOY_FIXED_ROWS) joy_row = row;
+                if (row >= JOY_FIXED_ROWS) {
                     row = (mouse.pointer_y - 259) / 16;
-                    if (row >= 0 && row < joy_axes) joy_row = row + 4;
+                    if (row >= 0 && row < joy_axes) joy_row = row + JOY_FIXED_ROWS;
                 }
             } else {
                 row = (mouse.pointer_y - 33) / 16;
@@ -217,19 +230,20 @@ void joy_menu(void)
             if (joy_row >= 4 && joy_row < joy_axes + 4)
                 cycle_joy_axis(joy_row, 1);
             if (joy_row >= joy_axes + 4 && joy_row <= joy_axes + 19) {
-                toggle_joy_button(joy_row - (joy_axes + 4), joy_column);
+                toggle_joy_button(joy_row - (joy_axes + JOY_FIXED_ROWS), joy_column);
             }
         }
     }
     start_frame();
     if (joy_limit == 6) {
         joy_label(0, "JOY_TEST");
+        /* This row chooses JOY_DIS when the joystick is enabled and JOY_ENA when it is disabled. */
         joy_label(1, saved_joyon ? "JOY_DIS" : "JOY_ENA");
         joy_label(2, !config.joytype ? "JOY_GPAD" : "JOY_PROP");
         joy_label(3, "JOY_QUIT");
     }
     joy_button_row(-1, "JOY_B", joy_sample.buttons, joy_buttons, -1);
-    for (i = 0; i < 16; ++i) {
+    for (i = 0; i < JOY_ACTION_ROWS; ++i) {
         int *binding = config.joybuttons;
         buttons = 0;
         for (j = 0; j < joy_buttons; ++j)

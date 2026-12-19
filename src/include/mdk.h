@@ -3,6 +3,7 @@
 
 typedef unsigned char byte;
 #define SOURCE "..\\mdksrc\\" __FILE__
+#define SAVE_TAG(a, b, c, d) ((a) | ((b) << 8) | ((c) << 16) | ((d) << 24))
 
 void debug_error(const char *);
 void QuitGame(int);

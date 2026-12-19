@@ -15,11 +15,11 @@ int gif_get_code(int bits, FILE *file, byte *b)
 {
     int n, mask, code;
 
-    if (b[0] > 8 && b[0] != 255)
-        b[0] = 255;
+    if (b[0] > 8 && b[0] != GIF_REFILL_BITS)
+        b[0] = GIF_REFILL_BITS;
     if (b[0] == 8) {
         if (b[1] + 1 >= b[2])
-            b[0] = 255;
+            b[0] = GIF_REFILL_BITS;
         else {
             b[0] = 0;
             b[1]++;
@@ -114,15 +114,15 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
         goto read_error;
 
     buf[6] = 0;
-    if (memcmp(buf, "GIF", 3))
+    if (memcmp(buf, "GIF", 3)) /* Either version suffix is accepted. */
         goto bad_signature;
 
 
 
 
 
-    start = ALLOC(4096 * sizeof(byte *));
-    length = ALLOC(4096 * sizeof(int));
+    start = ALLOC(GIF_CODE_COUNT * sizeof(byte *));
+    length = ALLOC(GIF_CODE_COUNT * sizeof(int));
     palette = ALLOC(768);
     if (!start || !length || !palette)
         goto no_memory;
@@ -183,7 +183,7 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
 
                     disposal = (buf[1] & 0x1c) >> 2;
                     user_input = (buf[1] & 2) ? 1 : 0;
-                    transparent = (buf[1] & 1) ? 1 : 0;
+                    transparent = (buf[1] & 1) ? 1 : 0; /* Read transparency metadata without using it. */
                     delay = *(unsigned short *)(buf + 2);
                     transparent_color = buf[4];
                 }
@@ -268,14 +268,14 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
             n = fread(buf + 1, 1, 9, file);
             if (n != 9)
                 goto read_error;
-
+            /* The little-endian descriptor words may be unaligned in the file buffer. */
             left = *(unsigned short *)(buf + 1);
             top = *(unsigned short *)(buf + 3);
             width = *(unsigned short *)(buf + 5);
             height = *(unsigned short *)(buf + 7);
 
             has_local = (buf[9] & 0x80) ? 1 : 0;
-            interlaced = (buf[9] & 0x40) ? 1 : 0;
+            interlaced = (buf[9] & 0x40) ? 1 : 0; /* Interlaced rows stay in stream order. */
             sorted = (buf[9] & 0x20) ? 1 : 0;
 
             exponent = buf[9] & 7;
@@ -291,7 +291,7 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
 
 
 
-
+            /* Each descriptor replaces the output pointer. Early returns can leak allocations. */
             pixels = ALLOC(width * height);
             if (!pixels || !start || !length)
             {
@@ -321,7 +321,7 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
             minimum = buf[0];
             bits = minimum + 1;
 
-            buf[0] = 255;
+            buf[0] = GIF_REFILL_BITS;
             buf[1] = buf[2] = 0;
 
             clear = 1 << minimum;
@@ -348,9 +348,9 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
                 {
                     /* Each dictionary entry points into the output
                      * and includes one byte from the next expansion. */
-                    if (next < 4096)
+                    if (next < GIF_CODE_COUNT)
                     {
-                        if (bits < 12 && (1 << bits) <= next)
+                        if (bits < GIF_MAX_BITS && (1 << bits) <= next)
                         {
                             bits++;
                         }
@@ -378,7 +378,7 @@ int gif_read(FILE *file, int *x, int *y, int *w, int *h,
                         {
                             break;
                         }
-
+                        /* The PC repeats the last byte for an incomplete entry. */
                         memcpy(out, start[source], length[source] - 1);
                         out += length[source];
                         out[-1] = out[-2];

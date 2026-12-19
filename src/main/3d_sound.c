@@ -6,6 +6,8 @@
 #include "3d_snd2.h"
 #include "config.h"
 
+#define DOPPLER_SPEED 1100.0
+
 #define VOICES 64
 #define SAMPLES 128
 #define INITIALIZED 1
@@ -183,6 +185,8 @@ s3d *SOUND_Start3DDup(s3d **ownersptr, ssam *samp, int flags, Point3D *pos,
     else
         snd->currentvolume = 0;
     snd->pitch = pitch;
+    /* minfadedist is retained on the sound record. This falloff calculation uses the other distance
+     * values. */
     snd->minfadedist = distfade;
     snd->lastdist = -1;
     snd->currentpan = 0;
@@ -433,6 +437,8 @@ void SOUND_Process(float *rmat)
 
     snd = sound_mode.activesounds.next;
     while (snd != &sound_mode.activesounds) {
+        /* Finished duplicates are released. Stopped entries take the separate recycling or waiting path
+         * below. */
         if (snd->flags & FINISHED) {
             next = snd->next;
             SOUND_ReleaseDup(snd);
@@ -493,7 +499,7 @@ static void SOUND_ProcessSound(s3d *me)
         dist = 1;
 
     if (me->lastdist >= 0.0 && (me->flags & DOPPLER)) {
-        factor = 1.0 + (me->lastdist - dist) * 30 / (g_timing.g_frame_dt_ticks * 1100.0);
+        factor = 1.0 + (me->lastdist - dist) * 30 / (g_timing.dt_ticks * DOPPLER_SPEED);
         if (factor < 0.25)
             factor = 0.25;
         else if (factor > 3.0)
@@ -562,7 +568,7 @@ static void SOUND_ProcessConicSound(s3d *me)
     if (me->lastdist >= 0.0 && (me->flags & DOPPLER)) {
         float shift;
 
-        shift = (me->lastdist - dist) * 30 / (g_timing.g_frame_dt_ticks * 1100.0);
+        shift = (me->lastdist - dist) * 30 / (g_timing.dt_ticks * 1100.0);
         factor = 1.0 + shift;
         if (factor < 0.25)
             factor = 0.25;
@@ -590,6 +596,7 @@ static void SOUND_ProcessConicSound(s3d *me)
         if (q.z > 0.0)
             me->currentvolume = 0;
         else {
+            /* Zero listener depth can reach the original reciprocal of the absolute depth. */
             gain = (400 / FIELD(zoom)) * 0.75 / fabs(q.z);
             if (gain > 1.0)
                 gain = 1;
@@ -632,6 +639,7 @@ ssam *SOUND_Load(char *name, Wave *image, int volume, int flags)
     }
     header = image;
     /* In the extended forms the PC reads bits together with cbSize. */
+    /* The fmt chunk length and optional fact tag select the packed wave layout. */
     if (header->fmtlen == 18) {
         if (image->u.extended.tag == 0x74636166) { /* fact */
             data = &image->u.with_fact + 1;

@@ -2,11 +2,12 @@
 #include "xform3d.h"
 #include "inasm.h"
 
-
+#define NEAR_PLANE 0.05
 
 void project_divide(Point3D2D *pt)
 {
     pt->sx = (pt->x + pt->z) / pt->z * 299.95 + 0.05;
+    /* The original scale can project y past the 360-row view. Preserve the vertical factor. */
     pt->sy = (pt->y + pt->z) / pt->z * 180.4 + 0.05;
 }
 
@@ -38,6 +39,7 @@ static void project_right(Point3D2D *pt)
     pt->sy = (pt->y + pt->z) / pt->z * 34.95 + 10 + 0.05;
 }
 
+/* Projection selects the full view, the sniper scope, or one of the three projectile camera rectangles. */
 void (*projection)(Point3D2D *) = project_divide;
 
 
@@ -112,7 +114,7 @@ void make_xform_deg(float angx, float angy, float angz, float scl,
     *mat++ = cy * cz * scl;
     *mat++ = -cy * sz * scl;
     *mat++ = sy * scl;
-    *mat++ = tx * scl;
+    *mat++ = tx * scl; /* The scale multiplies translation as well as the rotation rows. */
 
     *mat++ = (cx * sz + sx * sy * cz) * scl;
     *mat++ = (cx * cz - sx * sy * sz) * scl;
@@ -230,7 +232,8 @@ void project_point(float *mat, Point3D *pnt, Point3D2D *out)
     else if (out->x < -out->z)
         out->clipflags |= 8;
 
-    if (out->z < 0.05) {
+    if (out->z < NEAR_PLANE) {
+        /* The near flag is set before projection, but the original still projects nonzero depths. */
         out->sx = out->sy = 0;
         out->clipflags |= 16;
     }

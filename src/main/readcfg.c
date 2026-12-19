@@ -187,6 +187,8 @@ void read_config(void)
         if (!*p)
             continue;
         /* The PC parser checks '-' here even though the name scan stops at '='. */
+        /* The original name scan stops before a dash and consumes a bare equals delimiter before testing
+         * for another. */
         if (*p == '-') {
             *p++ = 0;
         } else {
@@ -213,6 +215,7 @@ void read_config(void)
             } while (*p);
         }
         *p = 0;
+        /* An empty value can move p before the value substring while leaving it inside the line buffer. */
         p = value + strlen(value) - 1;
         while (p >= value && isspace(*p))
             *p-- = 0;
@@ -225,6 +228,8 @@ void read_config(void)
                     *(int *)VALUE = strtol(value, NULL, 0);
                     break;
                 case STRING:
+                    /* String configuration entries must fit their destinations, including the
+                     * terminator. */
                     strcpy(VALUE, value);
                     break;
                 case REAL:
@@ -240,6 +245,7 @@ void read_config(void)
     if (!config.hduse)
         config.hduse = 6;
     renderer_options = config.d3doptions;
+    /* The top two renderer option bits select 64, 128, 256 or 512 pixels. */
     switch ((renderer_options >> 30) & 3) {
     case 0: max_texture_size = 64; break;
     case 1: max_texture_size = 128; break;

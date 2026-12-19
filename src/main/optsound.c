@@ -5,6 +5,13 @@
 #include "optsound.h"
 #include "mouse.h"
 
+#define SOUND_BAR_WIDTH 280
+#define SOUND_BAR_X 210
+#define SOUND_ROW_PITCH 46
+#define VOLUME_MAX 100
+#define VOLUME_STEP 10
+
+/* The original remembers the selected row when reopening the three-row menu. */
 static int sound_rows, sound_selection;
 static ssam *sound_song, *sound_button;
 
@@ -20,7 +27,7 @@ void stop_sound_song(void)
 
 void optsound_init(void)
 {
-    GAME_STATE.menu_mode = 2;
+    GAME_STATE.menu_mode = SubModeSound;
     options_stop_sound();
     sound_load_base0_cd("MISC\\MDKSOUND.SNI");
     sound_song = SOUND_Lookup("OPTSONG");
@@ -31,7 +38,7 @@ void optsound_init(void)
 
 void optsound_finit(void)
 {
-    GAME_STATE.menu_mode = 11;
+    GAME_STATE.menu_mode = SubModeOptions;
     SOUND_StopOne(sound_song);
     sound_unload_free_base0();
     if (!GAME_STATE.game_state)
@@ -41,17 +48,18 @@ void optsound_finit(void)
 void sound_bar(int row, char *key, int volume)
 {
     char *text = gf_text_find(key);
-    int width, top, bottom, y = 87 + row * 46;
+    int width, top, bottom, y = 87 + row * SOUND_ROW_PITCH;
 
     options_text_bigleft(row == sound_selection, 4, y, text);
     top = y - 12;
     bottom = y - 1;
-    width = volume * 280 / 100;
-    gf_fillrect(4, 210, top, 210 + width, bottom);
+    width = volume * SOUND_BAR_WIDTH / 100;
+    gf_fillrect(4, SOUND_BAR_X, top, SOUND_BAR_X + width, bottom);
     gf_text_smallleft(0, 498, y, gf_text_find("SND_100"));
     gf_text_smallleft(0, 175, y, gf_text_find("SND_0"));
 }
 
+/* The PC fallback parameter is unused by the only caller, which passes zero. */
 void sound_item(int row, char *key, char *fallback)
 {
     char *text;
@@ -59,7 +67,7 @@ void sound_item(int row, char *key, char *fallback)
         text = gf_text_find(key);
     else
         text = lookup_or_default(key, fallback);
-    options_text_bigcen(row == sound_selection, 87 + row * 46, text);
+    options_text_bigcen(row == sound_selection, 87 + row * SOUND_ROW_PITCH, text);
 }
 
 void optsound_action(void)
@@ -68,6 +76,7 @@ void optsound_action(void)
     if (GAME_STATE.sound_only)
         GAME_STATE.sound_only = 0;
     if (options_up()) {
+        /* The original plays a navigation sound in the shared helper and another here. Preserve both. */
         SOUND_SpotEffectOne(sound_button, 1);
         if (--sound_selection < 0)
             sound_selection = sound_rows - 1;
@@ -77,11 +86,11 @@ void optsound_action(void)
         if (++sound_selection >= sound_rows)
             sound_selection = 0;
     }
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         if (mouse.pointer_x > 590) mouse.pointer_x = 590;
         if (mouse.pointer_y > 350) mouse.pointer_y = 350;
-        row = (mouse.pointer_y - 61) / 46;
-        if (row >= 0 && row < 3)
+        row = (mouse.pointer_y - 61) / SOUND_ROW_PITCH;
+        if (row >= 0 && row < 3) /* The literal mouse row limit is the three rows in sound_rows. */
             sound_selection = row;
     }
     if (FIELD(escape_key)) {
@@ -91,12 +100,12 @@ void optsound_action(void)
     if (options_left()) {
         SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0) {
-            config.soundfx -= 10;
+            config.soundfx -= VOLUME_STEP;
             if (config.soundfx < 0) config.soundfx = 0;
             config.modified = 1;
             SOUND_NewVolume();
         } else if (sound_selection == 1) {
-            config.soundmusic -= 10;
+            config.soundmusic -= VOLUME_STEP;
             if (config.soundmusic < 0) config.soundmusic = 0;
             config.modified = 1;
             SOUND_NewVolume();
@@ -105,13 +114,13 @@ void optsound_action(void)
     if (options_right()) {
         SOUND_SpotEffectOne(sound_button, 1);
         if (sound_selection == 0) {
-            config.soundfx += 10;
-            if (config.soundfx > 100) config.soundfx = 100;
+            config.soundfx += VOLUME_STEP;
+            if (config.soundfx > VOLUME_MAX) config.soundfx = VOLUME_MAX;
             config.modified = 1;
             SOUND_NewVolume();
         } else if (sound_selection == 1) {
-            config.soundmusic += 10;
-            if (config.soundmusic > 100) config.soundmusic = 100;
+            config.soundmusic += VOLUME_STEP;
+            if (config.soundmusic > VOLUME_MAX) config.soundmusic = VOLUME_MAX;
             config.modified = 1;
             SOUND_NewVolume();
         }

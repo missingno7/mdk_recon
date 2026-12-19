@@ -16,15 +16,24 @@ void draw_pointer(int x, int y)
 {
     if (!arrow)
         arrow = gf_text_find("ARROW") + 4;
+    /* The arrow resource stores a little-endian 32-bit value at byte four. */
     draw_anim(x, y, arrow + ((int *)arrow)[1]);
 }
 
 #include "3d_snd2.h"
+
+#define REPEAT_GUARD 100
+#define REPEAT_PERIOD 3
+#define REPEAT_DELAY 30
+#define ZOOM_CENTRED (-1)
+
 void options_init_fx(void)
 {
+    /* The font table contains non-text resources too. SND_PUSH names its embedded Wave. */
     SOUND_Load("SND_PUSH", (Wave *)gf_text_find("SND_PUSH"), 32767, 0);
 }
 
+/* This entry is unused by the game. The menu helpers below play the navigation sounds directly. */
 void mute_push_sound(int mute)
 {
     muted = mute;
@@ -39,9 +48,9 @@ void options_play_fx(void)
 
 int options_click(void)
 {
-    if (!mouse.keys)
+    if (!mouse.buttons)
         mouse_ready = 1;
-    if (FIELD(accept_key) || (mouse_ready && mouse.keys)) {
+    if (FIELD(accept_key) || (mouse_ready && mouse.buttons)) {
         mouse_ready = 0;
         options_play_fx();
         return 1;
@@ -49,21 +58,24 @@ int options_click(void)
     return 0;
 }
 
+/* The four original direction helpers each keep a separate repeat timer and input bit. */
 int options_up(void)
 {
     static unsigned repeat_up = 0;
     int pressed;
 
+    /* At tick zero the original arms repeat without reporting the initial press. Preserve the strict
+     * comparison. */
     if (FIELD(up_key) && GAME_STATE.blink_counter > repeat_up)
         pressed = 1;
     else
         pressed = 0;
     if (FIELD(up_key)) {
         if (!repeat_up)
-            repeat_up = GAME_STATE.blink_counter + 30;
+            repeat_up = GAME_STATE.blink_counter + REPEAT_DELAY;
         else if (GAME_STATE.blink_counter > repeat_up)
-            repeat_up = GAME_STATE.blink_counter + 3;
-        else if (GAME_STATE.blink_counter + 100 < repeat_up)
+            repeat_up = GAME_STATE.blink_counter + REPEAT_PERIOD;
+        else if (GAME_STATE.blink_counter + REPEAT_GUARD < repeat_up)
             repeat_up = 0;
     } else {
         repeat_up = 0;
@@ -84,10 +96,10 @@ int options_down(void)
         pressed = 0;
     if (FIELD(down_key)) {
         if (!repeat_down)
-            repeat_down = GAME_STATE.blink_counter + 30;
+            repeat_down = GAME_STATE.blink_counter + REPEAT_DELAY;
         else if (GAME_STATE.blink_counter > repeat_down)
-            repeat_down = GAME_STATE.blink_counter + 3;
-        else if (GAME_STATE.blink_counter + 100 < repeat_down)
+            repeat_down = GAME_STATE.blink_counter + REPEAT_PERIOD;
+        else if (GAME_STATE.blink_counter + REPEAT_GUARD < repeat_down)
             repeat_down = 0;
     } else {
         repeat_down = 0;
@@ -108,10 +120,10 @@ int options_left(void)
         pressed = 0;
     if (FIELD(left_key)) {
         if (!repeat_left)
-            repeat_left = GAME_STATE.blink_counter + 30;
+            repeat_left = GAME_STATE.blink_counter + REPEAT_DELAY;
         else if (GAME_STATE.blink_counter > repeat_left)
-            repeat_left = GAME_STATE.blink_counter + 3;
-        else if (GAME_STATE.blink_counter + 100 < repeat_left)
+            repeat_left = GAME_STATE.blink_counter + REPEAT_PERIOD;
+        else if (GAME_STATE.blink_counter + REPEAT_GUARD < repeat_left)
             repeat_left = 0;
     } else {
         repeat_left = 0;
@@ -132,10 +144,10 @@ int options_right(void)
         pressed = 0;
     if (FIELD(right_key)) {
         if (!repeat_right)
-            repeat_right = GAME_STATE.blink_counter + 30;
+            repeat_right = GAME_STATE.blink_counter + REPEAT_DELAY;
         else if (GAME_STATE.blink_counter > repeat_right)
-            repeat_right = GAME_STATE.blink_counter + 3;
-        else if (GAME_STATE.blink_counter + 100 < repeat_right)
+            repeat_right = GAME_STATE.blink_counter + REPEAT_PERIOD;
+        else if (GAME_STATE.blink_counter + REPEAT_GUARD < repeat_right)
             repeat_right = 0;
     } else {
         repeat_right = 0;
@@ -148,19 +160,22 @@ int options_right(void)
 int save_heading(int y, char *text)
 {
     int lines = 1;
-    char *end, save;
+    char *end, saved_char;
 
     for (;;) {
         end = text;
+        /* The resource encodes a break as backslash followed by n. */
         while (*end && (*end != '\\' || end[1] != 'n'))
             end++;
-        save = *end;
+        saved_char = *end;
+        /* Layout temporarily writes a terminator into the resource, so the string must live in writable
+         * storage. */
         *end = 0;
         gf_text_bigcen(0, y, text);
         y += 36;
-        if (!save)
+        if (!saved_char)
             break;
-        *end = save;
+        *end = saved_char;
         text = end + 2;
         lines++;
     }
@@ -171,7 +186,8 @@ float options_get_zoom(int active, int x, int y)
 {
     if (active) {
         if (x == selected_x && y == selected_y) {
-            scale_time += g_timing.g_frame_dt_ticks;
+            /* The original advances animation per active draw call. A two-page draw advances it twice. */
+            scale_time += g_timing.dt_ticks;
         } else {
             scale_time = 0;
             old_x = selected_x;
@@ -181,7 +197,7 @@ float options_get_zoom(int active, int x, int y)
         }
     }
     if (x == selected_x && y == selected_y) {
-        if (scale_time >= 5)
+        if (scale_time >= 5) /* The selection zoom rises from 65 percent to full size over five ticks. */
             return 1;
         return scale_time * 0.35 * 0.2 + 0.65;
     }
@@ -208,12 +224,12 @@ void options_text_bigcenx(int active, int x, int y, char *text)
 
 void options_text_bigcen(int active, int y, char *text)
 {
-    gf_text_bigcen_zoom(0, y, text, options_get_zoom(active, -1, y));
+    gf_text_bigcen_zoom(0, y, text, options_get_zoom(active, ZOOM_CENTRED, y));
 }
 
 void draw_scaled_menu_text(int active, int y, char *text, float scale)
 {
-    float size = options_get_zoom(active, -1, y);
+    float size = options_get_zoom(active, ZOOM_CENTRED, y);
     size *= scale;
     gf_text_bigcen_zoom(0, y, text, size);
 }

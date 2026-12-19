@@ -17,13 +17,13 @@ enum { DEPTH_SUM = 0, DEPTH_MAX, DEPTH_MIN };
 typedef union { float value; int key; } SortDepth;
 
 typedef struct {
-    SortDepth depth;
+    SortDepth z;
     Triangle *triptr;
     union {
-        Point3D2D *vertices;
+        Point3D2D *verts;
         BspObject *effect;
     } subject;
-    matdef **textures;
+    matdef **matlkup;
 } sorttri;
 #pragma pack()
 
@@ -42,6 +42,10 @@ Point3D2D *tf_base = tfverts;
 static unsigned sort_type = DEPTH_SUM;
 
 #include "camera.h"
+
+#define SORT_DEPTH_BIAS 8000.0f
+#define LINE_RAMP_LAST 0x25
+#define LINE_RAMP_FIRST 0x11
 
 static sorttri sort_records[MAX_POLYGONS];
 static sorttri *polysort_list[MAX_POLYGONS];
@@ -108,8 +112,8 @@ void DRAW_ReleaseVertexSpace(Point3D2D *base, int count)
 static int compare(const void *left, const void *right)
 {
     /* Positive floating-point depths sort in the same order as their bit patterns. */
-    return (*(sorttri * const *)right)->depth.key -
-           (*(sorttri * const *)left)->depth.key;
+    return (*(sorttri * const *)right)->z.key -
+           (*(sorttri * const *)left)->z.key;
 }
 
 #define FACE_TRIANGLE(result, a, b, c) \
@@ -148,8 +152,10 @@ static int compare(const void *left, const void *right)
         if ((c)->z < (depth)) (depth) = (c)->z; \
         break; \
     }
+/* This entry starts at index zero in the shared sort buffers, replacing any open polygon list. */
 void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_mask)
 {
+    /* The same local is a triangle vertex during sorting and the vertex-array base during drawing. */
     Point3D2D *vertices;
     int part, i, queued = 0;
     int face;
@@ -180,14 +186,14 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
             FACE_TRIANGLE(depth, a, vertices, c)
             if (0.0f <= depth) {
                 SET_TRIANGLE_DEPTH(depth, a, vertices, c)
-                depth += 8000.0f;
+                depth += SORT_DEPTH_BIAS;
                 if (queued >= MAX_POLYGONS) {
                     debug_error("Too many polygons for current sort list");
                     break;
                 }
                 polysort_list[queued] = &sort_records[queued];
-                sort_records[queued].depth.value = depth;
-                sort_records[queued].subject.vertices = objects->tfvertbase;
+                sort_records[queued].z.value = depth;
+                sort_records[queued].subject.verts = objects->tfvertbase;
                 sort_records[queued].triptr = tri;
                 ++queued;
             }
@@ -197,7 +203,7 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
     qsort(polysort_list, queued, sizeof *polysort_list, compare);
     item = polysort_list;
     for (index = 0; index < queued; ++index, ++item) {
-        vertices = (*item)->subject.vertices;
+        vertices = (*item)->subject.verts;
         tri = (*item)->triptr;
         draw_tri(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
                  &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
@@ -205,7 +211,7 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
     DRAW_PopVertexSpaceState();
 }
 
-/* This routine names the member directly. Restore the short name below. */
+/* Address the game-state member directly. The native short-name macro is restored below. */
 
 void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned long hide_mask)
 {
@@ -255,13 +261,13 @@ void DRAW_CreateDummyPolyInList(BspObject *effect)
     polysort_list[nsorts] = &sort_records[nsorts];
     switch (sort_type) {
     case DEPTH_SUM:
-        depth.value = effect->avgz * 3.0f + 8000.0f;
-        sort_records[nsorts].depth.key = depth.key;
+        depth.value = effect->avgz * 3.0f + SORT_DEPTH_BIAS;
+        sort_records[nsorts].z.key = depth.key;
         break;
     case DEPTH_MAX:
     case DEPTH_MIN:
-        depth.value = effect->avgz + 8000.0f;
-        sort_records[nsorts].depth.key = depth.key;
+        depth.value = effect->avgz + SORT_DEPTH_BIAS;
+        sort_records[nsorts].z.key = depth.key;
         break;
     }
     sort_records[nsorts].subject.effect = effect;
@@ -295,15 +301,15 @@ void DRAW_CreatePolyList(Object *objects, int count, float *matrix, matdef **tex
             FACE_TRIANGLE(depth, a, b, c)
             if (0.0f <= depth) {
                 SET_TRIANGLE_DEPTH(depth, a, b, c)
-                depth += 8000.0f;
+                depth += SORT_DEPTH_BIAS;
                 if (nsorts >= MAX_POLYGONS) {
                     debug_error("Too many polygons for current sort list");
                     return;
                 }
                 polysort_list[nsorts] = &sort_records[nsorts];
-                sort_records[nsorts].textures = textures;
-                sort_records[nsorts].depth.value = depth;
-                sort_records[nsorts].subject.vertices = objects->tfvertbase;
+                sort_records[nsorts].matlkup = textures;
+                sort_records[nsorts].z.value = depth;
+                sort_records[nsorts].subject.verts = objects->tfvertbase;
                 sort_records[nsorts++].triptr = tri;
             }
         }
@@ -326,27 +332,29 @@ void DRAW_SortAndDrawPolyList(void)
 
     FIELD(tri_is_floor) = 0;
     qsort(polysort_list, nsorts, sizeof *polysort_list, compare);
-    textures = materials.active_textures;
+    textures = materials.matdefindx;
     previous_textures = textures;
     item = polysort_list;
     for (i = 0; i < nsorts; ++i, ++item) {
         record = *item;
         tri = record->triptr;
         if (tri) {
-            vertices = record->subject.vertices;
-            textures = record->textures;
-            materials.active_textures = textures;
+            vertices = record->subject.verts;
+            textures = record->matlkup;
+            materials.matdefindx = textures;
             draw_tri(vertices + tri->t1, vertices + tri->t2, vertices + tri->t3,
                                 &tri->tx1, &tri->tx2, &tri->tx3, tri->matindx);
-            materials.active_textures = previous_textures;
+            materials.matdefindx = previous_textures;
         } else {
             effect = record->subject.effect;
             effect->func(effect);
         }
     }
-    materials.active_textures = previous_textures;
+    materials.matdefindx = previous_textures;
 }
 
+/* The original renderer uses a fixed line ramp and ignores the stored line colour. Preserve the two
+ * indices. */
 void DRAW_bsp_line(BspObject *effect)
 {
     Point3D2D from, to;
@@ -356,5 +364,5 @@ void DRAW_bsp_line(BspObject *effect)
     endpoint = effect->bbox.max;
     endpoint.z = effect->avgz;
     project_point(VIEW.orth_mat[0], &endpoint, &to);
-    draw_effect(&from, &to, 0x11, 0x25);
+    draw_effect(&from, &to, LINE_RAMP_FIRST, LINE_RAMP_LAST);
 }

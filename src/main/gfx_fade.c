@@ -66,6 +66,8 @@ void strike_fade_in(int steps, byte *palette)
 {
 }
 
+/* These original palette fades still wait each frame in 16-bit mode, where displayed pixels are already
+ * packed. */
 void gfx_fadeout(int steps)
 {
     byte palette[256 * 3], original[256 * 3];

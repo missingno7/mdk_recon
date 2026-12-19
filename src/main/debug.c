@@ -3,6 +3,9 @@
 #include "archive.h"
 
 #include "config.h"
+
+#define FATAL_EXIT_STATUS 999
+
 void display_error(const char *);
 
 static int errors_logged = 0;
@@ -51,7 +54,7 @@ void file_open_error(const char *name)
 
     sprintf(message, "Error opening/accessing %s", name);
     show_error(message);
-    QuitGame(999);
+    QuitGame(FATAL_EXIT_STATUS);
 }
 
 void data_find_error(const char *name)
@@ -60,7 +63,7 @@ void data_find_error(const char *name)
 
     sprintf(message, "Error finding %s", name);
     show_error(message);
-    QuitGame(999);
+    QuitGame(FATAL_EXIT_STATUS);
 }
 
 void file_io_error(const char *name)
@@ -69,11 +72,11 @@ void file_io_error(const char *name)
 
     sprintf(message, "Error in data in %s", name);
     show_error(message);
-    QuitGame(999);
+    QuitGame(FATAL_EXIT_STATUS);
 }
 
 void FatalError(const char *message)
 {
     show_error(message);
-    QuitGame(999);
+    QuitGame(FATAL_EXIT_STATUS);
 }

@@ -9,6 +9,7 @@
 #include "bsp_object.h"
 #include "projected.h"
 
+/* The linked game data initializes this back-to-front ordering switch to one. */
 extern int reverse_bsp_order;
 extern TexUV null_uv;
 void draw_damp(BspObject *);

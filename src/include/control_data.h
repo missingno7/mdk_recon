@@ -4,7 +4,7 @@
 /* PS1 KeyInput and ControlData field order, with PC floating-point axes. */
 #pragma pack(1)
 typedef union {
-    int values[31];
+    int values[31]; /* The indexed view has 31 slots, one for each field of the named input record below. */
     struct {
         int left, right, up, down, jump, side, fire, sniper, turbo, sturbo;
         int lookup, lookdown, zoomin, zoomout, zoomin1, zoomout1;

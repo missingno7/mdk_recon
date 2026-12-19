@@ -103,7 +103,7 @@ void CHUNK_ReleaseChunk(chunk *me);
 void suspend_alien(alien_data *a);
 void arena_aliens(arena_struct *arena);
 static void activate_arena(arena_struct *arena);
-void continue_material_load(void);  /* continue_material_load at 0041983c */
+void continue_material_load(void);
 void continue_corr_load(void);
 void profile_display(int, int, int);
 
@@ -150,17 +150,17 @@ void calc_camera(void)
         if (VIEW.vpn_zang != damp_loc.arena->normalzang && !VIEW.vpn_zang_changed)
             VIEW.vpn_zang = damp_loc.arena->normalzang * 0.15 + VIEW.vpn_zang * 0.85;
         else VIEW.vpn_zang_changed = 0;
-    } else VIEW.vpn_zang_changed = 0;
+    } else VIEW.vpn_zang_changed = 0; /* Pitch and climb smoothing step once per frame. */
     zdiff = damp_loc.pos.z - damp_loc.lastloc.z;
     damp_loc.lastloc = damp_loc.pos;
     if (zdiff > 0.5) zdiff = 0.5;
     if (zdiff < -0.5) zdiff = -0.5;
     climb = climb * 0.97 + zdiff * 0.03;
     if (climb < 0 && zdiff >= 0) {
-        climb += g_timing.g_frame_dt_ticks * 0.02;
+        climb += g_timing.dt_ticks * 0.02;
         if (climb > zdiff) climb = zdiff;
     } else if (climb > 0 && zdiff <= 0) {
-        climb -= g_timing.g_frame_dt_ticks * 0.02;
+        climb -= g_timing.dt_ticks * 0.02;
         if (climb < zdiff) climb = zdiff;
     }
 
@@ -232,7 +232,7 @@ void calc_camera(void)
     VIEW.orth_mat[2][0] = n.x * camera.scale[2];  VIEW.orth_mat[2][1] = n.y * camera.scale[2];  VIEW.orth_mat[2][2] = n.z * camera.scale[2];
     VIEW.orth_mat[2][3] = -DOT(n, VIEW.vrp) * camera.scale[2];
     {
-        float umag, vmag, nmag;
+        float umag, vmag, nmag; /* Basis rows are scaled by their lengths. */
         umag = sqrt(DOT(u, u));  vmag = sqrt(DOT(v, v));  nmag = sqrt(DOT(n, n));
         VIEW.norm_mat[0][0]= u.x * umag;  VIEW.norm_mat[0][1]= u.y * umag;  VIEW.norm_mat[0][2]= u.z * umag;
         VIEW.norm_mat[0][3] = -DOT(u, VIEW.vrp) * umag;
@@ -240,7 +240,7 @@ void calc_camera(void)
         VIEW.norm_mat[1][3] = -DOT(v, VIEW.vrp) * vmag;
         VIEW.norm_mat[2][0]= n.x * nmag;  VIEW.norm_mat[2][1]= n.y * nmag;  VIEW.norm_mat[2][2]= n.z * nmag;
         VIEW.norm_mat[2][3] = -DOT(n, VIEW.vrp) * nmag;
-    }
+    } /* Scope view starts one pixel above and left of the projection origin. */
     if (damp_loc.sniper && damp_loc.snipergo) {
         VIEW.defwidth = 1.0f;  VIEW.size[0] = 384;  VIEW.size[1] = 280;
         VIEW.topleft[0] = 107;  VIEW.topleft[1] = 79;  VIEW.centre[0] = 299;  VIEW.centre[1] = 219;
@@ -278,7 +278,7 @@ Triangle *push_damp(float, float, float, float, Point3D *, Plane3D **);
     pos->z += damp_loc.pos.z - eye.z; \
 } while (0)
 void camera_check_walls(Point3D *pos, Point3D *vpn)
-{
+{ /* The wall check uses the position only. The caller still passes the view direction. */
     Plane3D *plane;
     Object *obj;
     int i;
@@ -345,7 +345,7 @@ void camera_check_walls(Point3D *pos, Point3D *vpn)
             if (!alien->alive)
                 continue;
             if (alien->hitpts && !(alien->flags & 0x810) &&
-                (alien->flags & 0x1000000) &&
+                (alien->flags & CAMERA_BLOCKER) &&
                 hit_vec_bbox_bbox_ugly(&eye, &clipped, &alien->bbox, &camera_radius)) {
                 obj = alien->model->objlist;
                 for (i = 0; i < alien->model->numobjs; ++i, ++obj)
@@ -394,7 +394,7 @@ void BirdsEyeView(void)
     VIEW.norm_mat[1][1] = -s;
     VIEW.norm_mat[1][2] = 0;
     VIEW.norm_mat[1][3] = ny;
-    VIEW.norm_mat[2][0] = 0; VIEW.norm_mat[2][1] = 0;
+    VIEW.norm_mat[2][0] = 0; VIEW.norm_mat[2][1] = 0; /* Overhead reverses the listener's vertical basis. */
     VIEW.norm_mat[2][2] = -1;
     VIEW.norm_mat[2][3] = height;
     VIEW.vrp.x = damp_loc.pos.x; VIEW.vrp.y = damp_loc.pos.y;
@@ -405,10 +405,10 @@ void BirdsEyeView(void)
 
 #include "bsp_object.h"
 #include "state.h"
-/* The PC unit declares only the first slot of the material list. */
+/* The PC symbol is the first material pointer slot. Native code uses the whole record. */
 #ifdef MDK_NATIVE
 #include "materials.h"
-#define ACTIVE_TEXTURES materials.active_textures
+#define ACTIVE_TEXTURES materials.matdefindx
 #else
 extern matdef **materials;
 #define ACTIVE_TEXTURES materials
@@ -434,9 +434,9 @@ int setup_alien_draw(alien_data *alien);
 void draw_bsp(Point3D *, BspNode *, Triangle *, void *, int, BspObject *);
 void DrawAxisBox(Point3D *a, Point3D *b);
 void FAN_Show(arena_struct *arena);
-#define MAX_OBJECTS 192
+#define MAX_OBJECTS DRAW_OBJECT_CAPACITY
 
-/* 004185f0 */
+
 void draw_arena(arena_struct *arena)
 {
     alien_data *alien;
@@ -494,7 +494,7 @@ void draw_arena(arena_struct *arena)
             }
             if (setup_alien_draw(alien)) {
                 list[n].bbox = alien->bbox;
-                list[n].partflags = 0;
+                list[n].partflags = 0; /* The mask below relies on arithmetic right shift of -1. */
                 if (GAME_STATE.bsp_split_aliens && !(alien->flags & 0x8000))
                     list[n].partflags = ~HIDE_FLAGS(alien) & (-1 >> (32 - model->numobjs));
                 if (model == enemies) {
@@ -506,7 +506,7 @@ void draw_arena(arena_struct *arena)
                 list[n].avgz = (alien->minz + alien->maxz) * 0.5f;
                 if (alien == damp_loc.alienplat) {
                     if ((list[n].partflags & damp_loc.platform_mask) && !(list[n].flags & 8)) {
-                        if ((list[n].partflags & damp_loc.platform_mask) != list[n].partflags && n < 192 - 2) {
+                        if ((list[n].partflags & damp_loc.platform_mask) != list[n].partflags && n < DRAW_OBJECT_CAPACITY - 2) {
                             list[n+1] = list[n];
                             list[n+1].partflags &= damp_loc.platform_mask;
                             list[n+1].flags |= 8;
@@ -519,7 +519,7 @@ void draw_arena(arena_struct *arena)
                         list[n].flags |= 8;
                     }
                 }
-                if (n < 192 - 1) n++;
+                if (n < DRAW_OBJECT_CAPACITY - 1) n++;
                 else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
             }
             if (alien->lineflags) {
@@ -537,7 +537,7 @@ void draw_arena(arena_struct *arena)
                                 list[n].partflags = 0;
                                 list[n].owner.id = alien->linecolour;
                                 list[n].func = DRAW_bsp_line;
-                                if (n < 192 - 1) n++;
+                                if (n < DRAW_OBJECT_CAPACITY - 1) n++;
                                 else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
                             }
                         }
@@ -556,7 +556,7 @@ void draw_arena(arena_struct *arena)
                             list[n].partflags = 0;
                             list[n].owner.id = alien->linecolour;
                             list[n].func = DRAW_bsp_line;
-                            if (n < 192 - 1) n++;
+                            if (n < DRAW_OBJECT_CAPACITY - 1) n++;
                             else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
                         }
                     }
@@ -570,7 +570,7 @@ void draw_arena(arena_struct *arena)
                 setup_bullet_draw(&bullets[shot]);
                 list[n].bbox = bullets[shot].bbox;
                 list[n].avgz = (bullets[shot].minz + bullets[shot].maxz) * 0.5f;
-                if (n < 192 - 1) n++;
+                if (n < DRAW_OBJECT_CAPACITY - 1) n++;
                 else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
             }
         }
@@ -587,7 +587,7 @@ void draw_arena(arena_struct *arena)
         list[n].bbox.max.z = c->mat[11] + c->bbox.max.z;
         list[n].avgz = c->mat[3]*VIEW.orth_mat[2][0] + c->mat[7]*VIEW.orth_mat[2][1] +
                     c->mat[11]*VIEW.orth_mat[2][2] + VIEW.orth_mat[2][3];
-        if (n < 192 - 1) n++;
+        if (n < DRAW_OBJECT_CAPACITY - 1) n++;
         else if (GAME_STATE.debug_enabled) FatalError("Overflowed MaxObjects in draw_arena");
     }
     draw_arena_current = arena;
@@ -617,7 +617,7 @@ void draw_arena(arena_struct *arena)
     end_batch(&main_batch);
 }
 
-
+/* Music ramps advance by frame counts. */
 void run_timers(void)
 {
     s3d *voice;
@@ -654,11 +654,11 @@ void run_timers(void)
     }
 
     if (damp_loc.alerting > 0)
-        damp_loc.alerting -= g_timing.g_frame_ticks;
+        damp_loc.alerting -= g_timing.ticks;
     if (damp_loc.exit_alarm_ticks > 0)
-        damp_loc.exit_alarm_ticks -= g_timing.g_frame_ticks;
+        damp_loc.exit_alarm_ticks -= g_timing.ticks;
 }
-
+/* The two arena tracks share a fade state, so a change can fade out one while bringing in the other. */
 void play_arena_song(arena_struct *arena)
 {
     ssam *track_b, *track_a;
@@ -908,7 +908,7 @@ void force_material_load(void)
     memset(damp_loc.ovsounds, 0, sizeof(damp_loc.ovsounds));
 
     if (damp_loc.current_arena && arena != damp_loc.current_arena) {
-#ifdef MDK_NATIVE  /* Expanded BSP records live outside the overlay. */
+#ifdef MDK_NATIVE /* Free expanded BSP records before reusing the overlay. */
         mem_free(damp_loc.current_arena->nodes, SOURCE, __LINE__);
         damp_loc.current_arena->nodes = NULL;
 #endif
@@ -1383,7 +1383,7 @@ void continue_material_load(void)
     first = sounds->directory_count[0];
     second = sounds->directory_count[1];
     count = sounds->sample_count;
-    if (count > 16) {
+    if (count > 16) { /* An oversized sample table prevents corridor startup. */
         debug_error("Too many overlay sounds");
     } else {
         entries = (SoundEntry *)(sounds->entries + 12 * (first + second));
@@ -1396,23 +1396,23 @@ void continue_skicorr_load(void)
 {
     arena_struct *arena;
     int i;
-    int zone = (unsigned char)damp_loc.current_arena->name[5];
+    int zone_digit = (unsigned char)damp_loc.current_arena->name[5];
 
-    if (zone == '3') {
+    if (zone_digit == '3') {
         if (damp_loc.pos.y > 4000)
-            zone = '3';
-        else zone = '1';
-    } else if (zone == '4') {
+            zone_digit = '3';
+        else zone_digit = '1';
+    } else if (zone_digit == '4') {
         if (damp_loc.pos.y > 7664)
-            zone = '4';
-        else zone = '3';
-    } else if (zone == '8' && damp_loc.pos.y <= 18100) {
-        zone = '7';
+            zone_digit = '4';
+        else zone_digit = '3';
+    } else if (zone_digit == '8' && damp_loc.pos.y <= 18100) {
+        zone_digit = '7';
     }
 
     for (i = 0, arena = arena_list; i < num_arenas; i++, arena++) {
         if (arena->flags & 1) continue;
-        else if (arena->verts && (unsigned char)arena->name[6] != zone) {
+        else if (arena->verts && (unsigned char)arena->name[6] != zone_digit) {
             if (arena == damp_loc.arenashow)
                 damp_loc.arenashow = NULL;
             corridor_overlay_free(arena);
@@ -1422,7 +1422,7 @@ void continue_skicorr_load(void)
 
     for (i = 0, arena = arena_list; i < num_arenas; i++, arena++) {
         if (arena->flags & 1) continue;
-        else if (!arena->verts && (unsigned char)arena->name[6] == zone) {
+        else if (!arena->verts && (unsigned char)arena->name[6] == zone_digit) {
             corridor_overlay_load(arena);
             return;
         }
@@ -1549,7 +1549,7 @@ static void activate_arena(arena_struct *arena)
             neighbor = &arena_list[hot->id];
             if (neighbor != FIELD(damp_arena) && (neighbor != damp_loc.arenashow || !damp_loc.arenashowon)) {
                 for (alien = neighbor->alive_alien; alien; alien = alien->next) {
-                    if (alien->alive && (alien->flags & 0x100000) &&
+                    if (alien->alive && (alien->flags & TRANSFER_ON_ACTIVATION) &&
                         (alien->arena == arena || alien->context == arena)) {
                         alien->newarena = arena;
                         change_alien_arena(alien);
@@ -1730,7 +1730,7 @@ static void tfire_gun(void)
     origin.z += 5.0f;
     if (FIELD(super_chain_ticks) > 0) {
         super = 1;
-        FIELD(super_chain_ticks) -= g_timing.g_frame_ticks;
+        FIELD(super_chain_ticks) -= g_timing.ticks;
         if (FIELD(super_chain_ticks) <= 0) {
             for (i = 0; i < player.npickups; ++i)
                 if (player.pickups[i].type == 6) {
@@ -1740,10 +1740,10 @@ static void tfire_gun(void)
             FIELD(super_chain_ticks) = 0;
             damp_chaingunsound(1);
         }
-        damage = g_timing.g_frame_ticks * 6;
+        damage = g_timing.ticks * 6;
     } else {
         super = 0;
-        damage = g_timing.g_frame_ticks;
+        damage = g_timing.ticks;
     }
     kind = super ? -2 : -1;
     FIELD(fire_ticks) += damage;
@@ -1759,7 +1759,7 @@ static void tfire_gun(void)
             if (alien->flags & 0x2000) {
                 for (j = 0; j < alien->model->numobjs; ++j) {
                     if (HIDE_FLAGS(alien) & (1 << j)) continue;
-                    if (!partmatch(alien->model->objlist[j].oname, alien->context, alien->part_count)) continue;
+                    if (!partmatch(alien->model->objlist[j].oname, alien->context, alien->idindex)) continue;
                     centre.x = (alien->model->objlist[j].tf_bbox.min.x + alien->model->objlist[j].tf_bbox.max.x) * 0.5;
                     centre.y = (alien->model->objlist[j].tf_bbox.min.y + alien->model->objlist[j].tf_bbox.max.y) * 0.5;
                     centre.z = (alien->model->objlist[j].tf_bbox.min.z + alien->model->objlist[j].tf_bbox.max.z) * 0.5;
@@ -1822,8 +1822,8 @@ static void tfire_gun(void)
                 FIELD(health_bar_object)->max_hp = alien->part_max[part];
             }
         }
-        FIELD(on_target_ticks) += g_timing.g_frame_ticks;
-        if (alien->hitpts < 65000) alien->hitpts -= damage;
+        FIELD(on_target_ticks) += g_timing.ticks;
+        if (alien->hitpts < INDESTRUCTIBLE_HP) alien->hitpts -= damage;
         if (alien->hitPart == -1) {
             alien->hitType = kind;
             alien->hitAngle = angle; alien->hitPitch = 0;
@@ -1886,18 +1886,18 @@ float tfire_score(BoundBox *box, Point3D *centre, float best, Point3D *hit,
                   Point3D *origin, float *angle)
 {
     arena_struct *arena;
-    float radius, distance, dy, dx, dz, delta, score, limit;
-    radius = DISTANCE(&box->min, &box->max);
-    if (radius < 10.0f) radius = 10.0f;
+    float target_size, distance, dy, dx, dz, delta, score, limit;
+    target_size = DISTANCE(&box->min, &box->max);
+    if (target_size < 10.0f) target_size = 10.0f;
     distance = DISTANCE(origin, centre);
-    if (distance > radius + 140.0f) return -1;
+    if (distance > target_size + 140.0f) return -1;
     dx = centre->x - origin->x;
     dy = centre->y - origin->y;
     *angle = atand2pos(dy, dx);
     delta = *angle - damp_loc.vpn;
     while (delta < 0) delta += 360.0f;
     while (delta >= 360.0f) delta -= 360.0f;
-    limit = (radius - 2.0f) * 90.0f / (radius - 2.0f + distance);
+    limit = (target_size - 2.0f) * 90.0f / (target_size - 2.0f + distance);
     if (delta > limit && delta < 360.0f - limit) return -1;
     dz = centre->z - damp_loc.pos.z;
     score = dx*dx + dy*dy + dz*4.0f*dz;
@@ -2170,13 +2170,13 @@ static void traversal_load(void)
         arena->hotlist = (struct hotspot_struct *)(workptr + 4);
         arena->normalzang = *(float *)record;
         record += 4;
-        if (arena->name[0] != 'c' && arena->name[0] != 'C') arena->flags |= 3;
+        if (arena->name[0] != 'c' && arena->name[0] != 'C') arena->flags |= ARENA_OVERLAY | ARENA_MUSIC;
     }
     loading_update_one(++step, total);
 
     memset(enemies, 0, sizeof(enemies));
     memset(aliens, 0, sizeof(aliens));
-    for (j = 0; j < 399; ++j)
+    for (j = 0; j < LAST_ALIEN_SLOT; ++j)
         aliens[j].next = &aliens[j + 1];
     free_alien = aliens;
     memset(bullets, 0, sizeof(bullets));
@@ -2642,7 +2642,7 @@ void traversal_init(int flags)
     if (flags & 1) gfx_fadeout(32);
     clearVideo();
     memcpy(menu_palette + 64 * 3, map_palette + 192, 576);
-    resetPalette();
+    resetPalette(); /* The third glass table takes its weight from green instead of alpha. */
     COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);
     COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[0], glass_rgba_or_stream_alpha.glass[0][3], light_luts + 0);
     COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[1], glass_rgba_or_stream_alpha.glass[1][3], light_luts + 256);
@@ -2737,7 +2737,7 @@ void force_teleport(arena_struct *arena, float x, float y, float z, float vpn)
     }
     trav_damp_collide();
 }
-
+/* These tests track crossings in the horizontal plane. */
 #define CROSSES(a,b,k) (((a) < (k)) ^ ((b) < (k)))
 #define SPANS(a,b,lo,hi,op) (((a) >= (lo) && (a) op (hi)) || \
                              CROSSES(a,b,lo) || CROSSES(a,b,hi))
@@ -2781,21 +2781,21 @@ static void fix_connect(void)
         a = &arena_list[i];
         for (j = 0; j < a->nhot; ++j) {
             h = &a->hotlist[j];
-            if (h->type != 6 || h->id < 1000) continue;
+            if (h->type != HOT_CONNECT || h->id < CONNECT_ID_BASE) continue;
             found = 0;
             for (k = 0; k < num_arenas; ++k) {
                 if (i == k) continue;
                 b = &arena_list[k];
                 for (l = 0; l < b->nhot; ++l) {
                     other = &b->hotlist[l];
-                    if (other->type != 6 || other->id < 1000 || h->id != other->id) continue;
+                    if (other->type != 6 || other->id < CONNECT_ID_BASE || h->id != other->id) continue;
                     if (h->area.min.x != other->area.min.x || h->area.min.y != other->area.min.y ||
                         h->area.min.z != other->area.min.z || h->area.max.x != other->area.max.x ||
                         h->area.max.y != other->area.max.y || h->area.max.z != other->area.max.z) {
                         char msg[100];
-                        sprintf(msg, "Mismatched connect coords %s,%s : connect_%d", a->name, b->name, h->id-1000);
+                        sprintf(msg, "Mismatched connect coords %s,%s : connect_%d", a->name, b->name, h->id-CONNECT_ID_BASE);
                         debug_error(msg);
-                        h->type = other->type = 0;
+                        h->type = other->type = 0; /* Disable both spots and leave found clear. */
                         break;
                     }
                     if ((h->param == 0 && other->param != 1) ||
@@ -2807,7 +2807,7 @@ static void fix_connect(void)
                         (h->param == 4 && other->param != 5) ||
                         (h->param == 5 && other->param != 4)) {
                         char msg[100];
-                        sprintf(msg, "Mismatched connect type %s,%s : connect_%d", a->name, b->name, h->id-1000);
+                        sprintf(msg, "Mismatched connect type %s,%s : connect_%d", a->name, b->name, h->id-CONNECT_ID_BASE);
                         debug_error(msg);
                         if (h->param == 0) other->param = 1;
                         if (h->param == 1) other->param = 0;
@@ -2848,7 +2848,7 @@ arena_struct *check_connect(arena_struct *arena, Point3D *start, Point3D *end)
     float nz;
 
     for (nhot = arena->nhot, hot = arena->hotlist; nhot > 0; nhot--, hot++) {
-        if (hot->type != 6) continue;
+        if (hot->type != HOT_CONNECT) continue;
         if (hot->param == 0) {
             if (!THROUGH_Z || !THROUGH_Y) continue;
             if (end->x < hot->area.min.x && start->x >= hot->area.min.x) return &arena_list[hot->id];
@@ -2893,7 +2893,7 @@ void trav_damp_collide(void)
     top.z += 3.0;
     bottom.z -= 3.0;
     damp_loc.collis.alplat = NULL;
-    if (damp_loc.alienplat && !(damp_loc.alienplat->flags & 0x800000) && damp_loc.platlocked) {
+    if (damp_loc.alienplat && !(damp_loc.alienplat->flags & PLATFORM_LOCK) && damp_loc.platlocked) {
         sniper_forceout();
         damp_loc.platlocked = 0;
     }
@@ -2910,7 +2910,7 @@ void trav_damp_collide(void)
         if (alien->hitpts && !(alien->flags & 0x10) && (alien->flags & 0x100)) {
             find_hit(&top, &bottom, alien, &part, &face);
             if (part >= 0) {
-                mask = 1 << part;
+                mask = 1 << part; /* The signed part-bit expression can reach bit 31 under the PC compiler. */
                 platform = alien;
             }
         }
@@ -2934,7 +2934,7 @@ void trav_damp_collide(void)
 void draw_target(void)
 {
     draw_anim(299, 219, (byte *)scope_target_anim + scope_target_anim->offset[0]);
-    if (damp_loc.bullet_hyst < 999)
+    if (damp_loc.bullet_hyst < 999) /* The scope target hysteresis advances during the draw pass. */
         damp_loc.bullet_hyst++;
 }
 
@@ -3028,7 +3028,7 @@ void traversal_action(void)
     *alien_time = timer_now();
     if (damp_loc.enemies) {
         FIELD(teethInFlight) = 0; damp_loc.activepowerup = 0;
-        tmove_aliens(damp_loc.arena);
+        tmove_aliens(damp_loc.arena); /* A transferred actor can advance in both arena updates. */
         clear_dead_aliens(damp_loc.arena);
         if (damp_loc.arenashowon && damp_loc.arenashow) tmove_aliens(damp_loc.arenashow);
         if (damp_loc.arenashowon && damp_loc.arenashow) clear_dead_aliens(damp_loc.arenashow);
@@ -3037,7 +3037,7 @@ void traversal_action(void)
     if (damp_loc.arenashowon && damp_loc.arenashow && damp_loc.arenashow->control.cmdptr)
         tcmd_alien(&damp_loc.arenashow->control);
     *alien_time = timer_now() - *alien_time;
-    if (damp_loc.teleport.newarena && damp_loc.teleport.newarena != (arena_struct *)-1) {
+    if (damp_loc.teleport.newarena && damp_loc.teleport.newarena != END_LEVEL_REQUEST) {
         force_teleport(damp_loc.teleport.newarena, damp_loc.teleport.x, damp_loc.teleport.y, damp_loc.teleport.z, FIELD(teleport_angle));
         damp_loc.teleport.newarena = NULL;
     }
@@ -3097,7 +3097,7 @@ void traversal_action(void)
         sprintf(text, "Damp: %s: %4.2f %4.2f %4.2f VPN: %4.2f VPNZ: %4.2f",
                 damp_loc.arena->name, damp_loc.pos.x, damp_loc.pos.y, damp_loc.pos.z, damp_loc.vpn, VIEW.vpn_zang);
         gf_text(10, 4, 16, text);
-        if (damp_loc.standface && (((Triangle *)damp_loc.standface)->extra.flags & 4))
+        if (damp_loc.standface && (damp_loc.standface->extra.flags & 4))
             gf_text(1, 0, 200, "SLIPPY");
         if (damp_loc.song_loading || damp_loc.mat_loading || FIELD(corridor_loading)) {
             total = song_bytes_left + material_bytes_left;
@@ -3109,13 +3109,13 @@ void traversal_action(void)
     }
     if (code_pending && strlen(diagnostic_buffer) > 0) gf_text(10, 4, 320, diagnostic_buffer);
     if (code_pending && (cheat_mask & 4)) {
-        sprintf(text, "Rate: %2.2f     turn %d", 30.0f / g_timing.g_frame_dt_ticks, damp_loc.gametimer);
+        sprintf(text, "Rate: %2.2f     turn %d", 30.0f / g_timing.dt_ticks, damp_loc.gametimer);
         gf_text(10, 4, 4, text);
         if (damp_loc.standface)
-            sprintf(bsp_message, "last BSP ID = %d", ((Triangle *)damp_loc.standface)->extra.flags >> 24);
+            sprintf(bsp_message, "last BSP ID = %d", damp_loc.standface->extra.flags >> 24);
         gf_text(1, 300, 4, bsp_message);
     } else if (!FIELD(cheat_mode) && (cheat_mask & 4)) {
-        sprintf(text, "%2d", (int)(30.0f / g_timing.g_frame_dt_ticks + 0.5));
+        sprintf(text, "%2d", (int)(30.0f / g_timing.dt_ticks + 0.5));
         gf_text(10, 570, 4, text);
     }
     SOUND_Process(&VIEW.norm_mat[0][0]);
@@ -3154,7 +3154,7 @@ void traversal_action(void)
             end_frame();
         } else if (FIELD(double_buffered)) move_video_view(x, y, damp_loc.shake_lx[1], damp_loc.shake_ly[1]);
         else move_video_view(x, y, damp_loc.shake_lx[0], damp_loc.shake_ly[0]);
-        damp_loc.shakesize -= g_timing.g_frame_dt_ticks * 0.25;
+        damp_loc.shakesize -= g_timing.dt_ticks * 0.25;
         if (damp_loc.shakesize < 0.25) damp_loc.shakesize = 0.25;
         if (damp_loc.shake_lx[0] == damp_loc.shake_lx[1] && damp_loc.shake_ly[0] == damp_loc.shake_ly[1] &&
             damp_loc.shake_lx[0] == x && damp_loc.shake_ly[0] == y &&
@@ -3165,11 +3165,11 @@ void traversal_action(void)
         damp_loc.shake_ly[0] = y;
     }
     if (damp_loc.flashlut) {
-        damp_loc.flashlut -= g_timing.g_frame_ticks * 4;
+        damp_loc.flashlut -= g_timing.ticks * 4;
         if (damp_loc.flashlut < 0) damp_loc.flashlut = 0;
     }
     if (damp_loc.hurtlut && damp_loc.anim != 1002 && damp_loc.death_timer != 1) {
-        damp_loc.hurtlut -= g_timing.g_frame_ticks * 4;
+        damp_loc.hurtlut -= g_timing.ticks * 4;
         if (damp_loc.hurtlut < 0) damp_loc.hurtlut = 0;
     }
     *copy_time = timer_now() - *copy_time;
@@ -3184,7 +3184,7 @@ void traversal_action(void)
         if (previous != damp_loc.arena && previous != damp_loc.arenashow) deactivate_arena(previous);
     }
     damp_loc.oldarena = damp_loc.arena; damp_loc.oldarenashow = damp_loc.arenashow;
-    if (damp_loc.teleport.newarena == (arena_struct *)-1) {
+    if (damp_loc.teleport.newarena == END_LEVEL_REQUEST) {
         damp_loc.teleport.newarena = NULL;
         damp_loc.enemies = 0; damp_loc.firing = 0;
         damp_chaingunsound(0);
@@ -3220,7 +3220,7 @@ void draw_view(int eye, arena_struct *back, arena_struct *front)
         draw_bullet_views(0);
         HandleAirstrikeTargetGFX();
     }
-    if (palette_effect.rgbReserved && (renderer_options & 0x20000)) {
+    if (palette_effect.rgbReserved && (renderer_options & SCREEN_FADES_OPTION)) {
         glass_rgba_or_stream_alpha.overlay_colour = palette_effect;
         if (glass_rgba_or_stream_alpha.overlay_colour.rgbReserved) {
             Point3D2D corner[4];
@@ -3230,8 +3230,8 @@ void draw_view(int eye, arena_struct *back, arena_struct *front)
             corner[2].sy = corner[3].sy = 360;
             corner[0].z = corner[1].z = corner[2].z = corner[3].z = 0.05f;
             begin_batch(&main_batch);
-            d3d_submit_triangle(0, 0, &corner[0], &corner[1], &corner[2], &null_uv, &null_uv, &null_uv, -1037);
-            d3d_submit_triangle(0, 0, &corner[1], &corner[3], &corner[2], &null_uv, &null_uv, &null_uv, -1037);
+            d3d_submit_triangle(0, 0, &corner[0], &corner[1], &corner[2], &null_uv, &null_uv, &null_uv, MATERIAL_FLASH_OVERLAY);
+            d3d_submit_triangle(0, 0, &corner[1], &corner[3], &corner[2], &null_uv, &null_uv, &null_uv, MATERIAL_FLASH_OVERLAY);
             end_batch(&main_batch);
         }
     }
@@ -3246,7 +3246,7 @@ void draw_view(int eye, arena_struct *back, arena_struct *front)
     if (GAME_STATE.stereo) set_stereo_eye(eye);
     draw_status();
 }
-
+/* The hidden-neighbor filter applies to drawing after the chunk update. */
 void draw_visible_arenas(arena_struct *back, arena_struct *front)
 {
     if (back && (damp_loc.arenashowon || back != damp_loc.arenashow)) draw_arena(back);
@@ -3300,7 +3300,7 @@ void draw_status(void)
         binfile_get_bmsz("SKULL", &image.image_width, &image.image_height, &pixels, &image.image);
         image.x = 300;
         image.y = 180;
-        image.height = image.width = damp_loc.hurtlut;
+        image.scale_y = image.scale_x = damp_loc.hurtlut;
         image.draw = blit_skull_row;
         image.colour_map = 0;
         blit_scaled_to_frame(&image);
@@ -4156,7 +4156,7 @@ void draw_sniper_bullets(void)
         case 4: i = find_named_enemy("SW_LGREN"); break;
         case 5: i = find_named_enemy("SW_BONES"); break;
         }
-        if (i == -1) return;
+        if (i == -1) return; /* The original exit leaves the batch open. */
         memcpy(&saved, &camera, sizeof(saved));
         xform_set_scr(0);
         VIEW.width = VIEW.defwidth = 2.4f;

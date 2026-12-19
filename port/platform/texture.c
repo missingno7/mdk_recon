@@ -22,9 +22,9 @@ void explosion_textures_init(void)
 {
     matdef *source = NULL;
     int i;
-    for (i = 0; i < materials.main_count; ++i) {
-        if (strmatch(materials.main[i].name, "EXPLODE")) {
-            source = &materials.main[i];
+    for (i = 0; i < materials.nummatdefs; ++i) {
+        if (strmatch(materials.matdeflist[i].name, "EXPLODE")) {
+            source = &materials.matdeflist[i];
             break;
         }
     }
@@ -97,11 +97,11 @@ void setup_material_textures(int flags)
     int i;
     texture_creation = flags & 1;
     if (flags & 2) {
-        for (i = 0; i < materials.main_count; ++i)
-            create_texture(&materials.main[i]);
-        if (materials.arena) {
-            for (i = 0; i < materials.arena_count; ++i)
-                create_texture(&materials.arena[i]);
+        for (i = 0; i < materials.nummatdefs; ++i)
+            create_texture(&materials.matdeflist[i]);
+        if (materials.matdefolist) {
+            for (i = 0; i < materials.nummatodefs; ++i)
+                create_texture(&materials.matdefolist[i]);
         }
     }
 }
@@ -161,7 +161,7 @@ void evict_texture(TextureSlot *slot)
     if (texture->image)
         SDL_DestroyTexture(texture->image);
     texture->image = NULL;
-    slot->loaded_frame = 0;
+    slot->used_in_scene = 0;
 }
 
 /* scale_mapped advances 16.16 source coordinates, including when capped. */
@@ -213,20 +213,20 @@ int load_texture_surface(TextureSlot *slot)
     }
     slot->inv_width = 1.0f / slot->width;
     slot->inv_height = 1.0f / slot->height;
-    slot->loaded_frame = scene_count ? scene_count : 1;
+    slot->used_in_scene = scene_count ? scene_count : 1;
     return 1;
 }
 
 SDL_Texture *texture_image(TextureSlot *slot)
 {
-    if (!slot || (!slot->loaded_frame && !load_texture_surface(slot)))
+    if (!slot || (!slot->used_in_scene && !load_texture_surface(slot)))
         return NULL;
     return ((Texture *)slot)->image;
 }
 
 unsigned texture_gl_image(TextureSlot *slot)
 {
-    if (!slot || (!slot->loaded_frame && !load_texture_surface(slot)))
+    if (!slot || (!slot->used_in_scene && !load_texture_surface(slot)))
         return 0;
     return ((Texture *)slot)->gl_image;
 }

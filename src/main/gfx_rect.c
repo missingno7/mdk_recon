@@ -13,6 +13,7 @@ void gf_rect(int color, int left, int top, int right, int bottom)
     int height, width, pitch;
     unsigned short *pixels, *row;
 
+    /* The original can draw two spans on adjacent rows for a one-row box. Preserve the span order. */
     lockFrame(&pixels, &pitch);
     pitch >>= 1;
     row = pixels + pitch * top + left;
@@ -50,6 +51,7 @@ void gf_fillrect(int color, int left, int top, int right, int bottom)
     unlockFrame();
 }
 
+/* The retail entry is empty. The native path draws the disabled overlay. */
 void draw_disabled_box(unsigned char *luts, int x, int y, int width, int height)
 {
 #ifdef MDK_NATIVE

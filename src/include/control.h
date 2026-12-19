@@ -13,5 +13,5 @@ int options_click(void);
 int read_key(void);
 void pumpEvents(void);
 void mouse_key_read(void);
-
+#define KEY_HISTORY_LENGTH 32
 #endif

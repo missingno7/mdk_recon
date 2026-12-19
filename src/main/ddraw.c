@@ -41,6 +41,7 @@ static DrawCaps dd_software_caps;
 static SurfaceDesc frame_desc;
 static int dd_driver_count;
 
+/* These display lifecycle entries are empty in the PC build. */
 void start_screen_display(void)
 {
 }
@@ -83,6 +84,7 @@ int init_direct_draw(void)
     SurfaceDesc desc;
     PixelFormat pixel_format;
     SurfaceCaps caps;
+    /* The same local passes the primary surface output first and the render target output later. */
     Surface **surface_out;
     DrawDriver *driver;
     int i;
@@ -90,7 +92,7 @@ int init_direct_draw(void)
 
     dd_driver_count = 0;
     DirectDrawEnumerateA_thunk(enumerate_draw_driver, NULL);
-    driver = draw_drivers;
+    driver = draw_drivers; /* The last secondary driver wins. Force HEL selects the primary driver. */
     if (force_hel)
         driver->guid = NULL;
     else if (dd_driver_count > 1) {
@@ -119,6 +121,7 @@ int init_direct_draw(void)
         status = direct_draw->lpVtbl->SetCooperativeLevel(
             direct_draw, game_window, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_NOWINDOWCHANGES);
     if (status) {
+        /* Both original cooperative-level failures use the same diagnostic. Preserve the text. */
         debug_error("SetCoop1 failed");
         return 0;
     }
@@ -192,6 +195,7 @@ int init_direct_draw(void)
         *surface_out = primary_surface;
     }
 
+    /* The original creates this font without using or deleting it. Preserve the initialization. */
     text_font = CreateFontA(24, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 2, "Comic Sans MS");
     if (force_software)
         status = direct_draw->lpVtbl->SetCooperativeLevel(direct_draw, game_window, DDSCL_NORMAL);
@@ -221,6 +225,7 @@ void shutdown_dd(void)
         direct_draw->lpVtbl->Release(direct_draw);
 }
 
+/* The original uses a flag for nested locks. On failure it leaves the caller's output slots untouched. */
 void lockFrame(unsigned short **pixels, int *pitch)
 {
     if (frame_locked) {

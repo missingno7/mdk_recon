@@ -6,6 +6,19 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Axes and buttons returned by the WinMM joystick API. */
+#define JOY_RETURN_X 1
+#define JOY_RETURN_Y 2
+#define JOY_RETURN_Z 4
+#define JOY_RETURN_R 8
+#define JOY_RETURN_U 16
+#define JOY_RETURN_V 32
+#define JOY_RETURN_BUTTONS 0x80
+
+/* DirectInput version and buffered keyboard events. */
+#define DIRECTINPUT_VERSION 0x300
+#define KEYBOARD_EVENT_COUNT 128
+
 typedef struct {
     unsigned short manufacturer, product;
     char name[32];
@@ -38,6 +51,7 @@ extern int force_software;
 static DirectInput *direct_input = 0;
 DirectInputDevice *di_mouse = 0;
 DirectInputDevice *di_keyboard = 0;
+/* The original never sets joy_available or increments joy_failures. Preserve the dormant failure path. */
 static int joy_first_poll = 1;
 static int joy_available = 0;
 static int joy_failures = 0;
@@ -101,19 +115,19 @@ void sample_joystick(int mask, float *axes, int *buttons)
     *buttons = 0;
     memset(&info, 0, sizeof(info));
     info.size = sizeof(info);
-    info.flags = 0x80;
+    info.flags = JOY_RETURN_BUTTONS;
     if (mask & 1)
-        info.flags |= 1;
+        info.flags |= JOY_RETURN_X;
     if (mask & 2)
-        info.flags |= 2;
+        info.flags |= JOY_RETURN_Y;
     if (mask & 4)
-        info.flags |= 4;
+        info.flags |= JOY_RETURN_Z;
     if (mask & 8)
-        info.flags |= 8;
+        info.flags |= JOY_RETURN_R;
     if (mask & 16)
-        info.flags |= 16;
+        info.flags |= JOY_RETURN_U;
     if (mask & 32)
-        info.flags |= 32;
+        info.flags |= JOY_RETURN_V;
 
     if (joyGetPosEx(0, &info) != 0) {
         joy_valid = 0;
@@ -165,6 +179,8 @@ void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
             break;
         }
 
+        /* On these original failure paths the shared mouse outputs retain the previous sample. Preserve
+         * the updates. */
         if (result == 0) {
             *dx = state.x;
             *dy = state.y;
@@ -175,6 +191,8 @@ void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
                      | ((state.buttons[3] & 0x80) >> 4);
         }
     } else {
+        /* The fallback retains the Win32 message bits for Shift and Ctrl. Preserve their original
+         * overlap with button bits. */
         *buttons = cursor_buttons;
         *dx = cursor_dx;
         *dy = cursor_dy;
@@ -184,14 +202,15 @@ void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
     }
 }
 
-/* RELOC_NORMALIZED: the two SDK format descriptors are in AUTO. */
+/* The two SDK descriptors configure the mouse and keyboard state layouts.
+ * Their references resolve to AUTO data and remain RELOC_NORMALIZED. */
 void init_direct_input(HINSTANCE instance, HWND window)
 {
     LONG result;
     PropertyDword buffer_size;
 
     input_window = window;
-    result = DirectInputCreateA(instance, 0x300, &direct_input, 0);
+    result = DirectInputCreateA(instance, DIRECTINPUT_VERSION, &direct_input, 0);
     if (result != 0) {
         sprintf(diagnostic_buffer, "Cannot initialise directinput 0x%X", result);
         debug_error(diagnostic_buffer);
@@ -228,7 +247,7 @@ keyboard:
             buffer_size.header.header_size = sizeof(buffer_size.header);
             buffer_size.header.object = 0;
             buffer_size.header.how = 0;
-            buffer_size.value = 128;
+            buffer_size.value = KEYBOARD_EVENT_COUNT;
             if (di_keyboard->vt->SetProperty(di_keyboard, (const GUID *)1, &buffer_size.header) == 0 &&
                 di_keyboard->vt->Acquire(di_keyboard) == 0) {
                 di_keyboard_acquired = 1;

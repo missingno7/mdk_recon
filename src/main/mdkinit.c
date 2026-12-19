@@ -16,6 +16,11 @@ extern void GenerateMessage(char *messid, int messagetype, float time);
 
 #include "fields.h"
 #include "loading.h"
+
+#define TIMEOUT_NORMAL 0x40000000UL
+#define TIMEOUT_A 0x20000000UL
+#define TIMEOUT_ALTERNATE 0x80000000UL
+
 extern void loading_update_one(int current, int total);
 
 extern void CopyProgress(long, long);
@@ -32,16 +37,16 @@ void MDK_UpdateGameTimer(void)
 {
     char message[12];
     if (GAME_STATE.town_ticks > 0.0 && GAME_STATE.level_index != 5 && !damp_loc.level_ending) {
-        GAME_STATE.town_ticks -= g_timing.g_frame_dt_ticks;
+        GAME_STATE.town_ticks -= g_timing.dt_ticks;
         if (GAME_STATE.town_ticks <= 0.0) {
             GAME_STATE.town_ticks = 0;
             DAMP_ShakeScreen(5.0f);
-            if (damp_loc.varflags & 0x80000000UL) {
+            if (damp_loc.varflags & TIMEOUT_ALTERNATE) {
                 sprintf(message, "OOT_L%dA", GAME_STATE.level_index + 1);
-                damp_loc.varflags |= 0x20000000UL;
+                damp_loc.varflags |= TIMEOUT_A;
             } else {
                 sprintf(message, "OOT_L%d", GAME_STATE.level_index + 1);
-                damp_loc.varflags |= 0x40000000UL;
+                damp_loc.varflags |= TIMEOUT_NORMAL;
             }
             GenerateMessage(message, 3, 5.0f);
         }
@@ -72,6 +77,8 @@ void MDK_SetupLevel(int level)
 
     number = level_order[level];
     total = 0;
+    /* The original full-cache total includes slots beyond those the loader can report. Preserve the
+     * progress budget. */
     if (config.hduse != 1 && config.hduse != 6)
         total += 2;
     if (config.hduse == 4 || config.hduse == 5)

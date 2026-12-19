@@ -4,7 +4,7 @@
 #include "traverse.h"
 
 #define STREAM_SIZE 512000
-#define CHUNK_SIZE(n) ((n) > 65536 ? 63336 : (n))
+#define CHUNK_SIZE(n) ((n) > 65536 ? 63336 : (n)) /* The short block size above 65536 is intentional. */
 
 /* The in-memory directory follows a 16-byte header and a count.
  * The streamed file also has a leading size word. Its directory offsets
@@ -133,7 +133,7 @@ void sound_load_base2_levelx(char *name, char *base)
     for (i = 0; i < level_sound_count; i++) {
         SoundEntry *s = &level_sound_list[i];
 
-        if (!(s->flags & 0x8000))
+        if (!(s->flags & SOUND_NON_AUDIO))
             SOUND_Load(s->name, (Wave *)(level_data + s->offset),
                      s->volume, s->flags);
     }
@@ -291,7 +291,7 @@ int sound_load_ovmore(void)
 
     if (left1 > 0) {
         size = CHUNK_SIZE(left1);
-        fread(read_ptr, 1, size, stream_file);
+        fread(read_ptr, 1, size, stream_file); /* Advance by the requested count. */
         read_ptr += size;
         left1 -= size;
         if (left1 > 0)
@@ -342,7 +342,7 @@ void corridor_overlay_load(arena_struct *arena)
                       &arena->verts, &arena->pvs);
     bsp_reset_visibility(arena, 1);
     calc_arena_bbox(arena);
-    if (left1 > 0) {
+    if (left1 > 0) { /* Resume resets both positions and keeps the remaining-byte count. */
         offset = stream_sound_table[index1].offset;
         fseek(stream_file, offset + 4, SEEK_SET);
         read_ptr = track1;
@@ -355,7 +355,7 @@ void corridor_overlay_load(arena_struct *arena)
 
 void corridor_overlay_free(arena_struct *arena)
 {
-#ifdef MDK_NATIVE  /* The decoded BSP is separate from the corridor overlay. */
+#ifdef MDK_NATIVE  /* The expanded BSP is separate from the overlay. */
     mem_free(arena->nodes, SOURCE, __LINE__);
     arena->nodes = NULL;
 #endif

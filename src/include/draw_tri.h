@@ -8,8 +8,8 @@
 #include "win_types.h"
 
 enum {
-    CLIP_TOP = 1,
-    CLIP_BOTTOM = 2,
+    CLIP_Y_MAX = 1,
+    CLIP_Y_MIN = 2,
     CLIP_RIGHT = 4,
     CLIP_LEFT = 8,
     CLIP_NEAR = 16

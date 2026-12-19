@@ -93,6 +93,8 @@ int __cdecl movie_step_context(MovieContext *context, IDirectDrawSurface **frame
     for (;;) {
         decodeMap = 0;
         if (data == 0) {
+            /* The frame-grab path is independent of game playback and supports the indexed opcode subset
+             * only. */
             result = -2;
             break;
         }

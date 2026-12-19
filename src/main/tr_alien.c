@@ -135,6 +135,7 @@ void animate_alien(alien_data *alien)
     }
     model = alien->model;
     if (model == enemies) {
+        /* On this explosion path the upper material options word is the animation frame count. */
         advance = model->matlkup[0]->opts >> 16;
         alien->frameno += FIELD(g_frame_dt_ticks);
         if (!(alien->flags & 0x4000)) {
@@ -292,6 +293,14 @@ void animate_alien_model(alien_data *alien, int advance, AlienAnim *anim)
 }
 #include "inasm.h"
 
+#define TRACK_FIXED_BASE 32768
+
+/* Door movement phases. */
+#define DOOR_OPEN 1
+#define DOOR_OPENING 2
+#define DOOR_CLOSING 4
+#define DOOR_CLOSED 8
+
 void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
 {
     short *key;
@@ -301,18 +310,18 @@ void anim_apply_matrix_track(int frame, Object *obj, AAPieceTF *piece)
     key = (short *)(piece->baseframe + obj->nverts);
     key += 12 * frame;
 
-    mat[0] = (float)key[0] / (32768 >> piece->rotfix);
-    mat[1] = (float)key[1] / (32768 >> piece->rotfix);
-    mat[2] = (float)key[2] / (32768 >> piece->rotfix);
-    mat[3] = (float)key[3] / (32768 >> piece->tlatefix);
-    mat[4] = (float)key[4] / (32768 >> piece->rotfix);
-    mat[5] = (float)key[5] / (32768 >> piece->rotfix);
-    mat[6] = (float)key[6] / (32768 >> piece->rotfix);
-    mat[7] = (float)key[7] / (32768 >> piece->tlatefix);
-    mat[8] = (float)key[8] / (32768 >> piece->rotfix);
-    mat[9] = (float)key[9] / (32768 >> piece->rotfix);
-    mat[10] = (float)key[10] / (32768 >> piece->rotfix);
-    mat[11] = (float)key[11] / (32768 >> piece->tlatefix);
+    mat[0] = (float)key[0] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[1] = (float)key[1] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[2] = (float)key[2] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[3] = (float)key[3] / (TRACK_FIXED_BASE >> piece->tlatefix);
+    mat[4] = (float)key[4] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[5] = (float)key[5] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[6] = (float)key[6] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[7] = (float)key[7] / (TRACK_FIXED_BASE >> piece->tlatefix);
+    mat[8] = (float)key[8] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[9] = (float)key[9] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[10] = (float)key[10] / (TRACK_FIXED_BASE >> piece->rotfix);
+    mat[11] = (float)key[11] / (TRACK_FIXED_BASE >> piece->tlatefix);
 
     for (i = 0; i < obj->nverts; ++i)
         inasm_MAT_vecmult34(mat, &piece->baseframe[i], &obj->verts[i]);
@@ -333,19 +342,19 @@ void draw_alien(BspObject *object)
         if (alien->iframeno < 0)
             alien->iframeno = 0;
         model->matlkup[0] = explosion_materials[alien->iframeno];
-        saved_mats = materials.active_textures;
-        materials.active_textures = model->matlkup;
+        saved_mats = materials.matdefindx;
+        materials.matdefindx = model->matlkup;
         DRAW_objects_nosort(model->objlist, model->numobjs, matrix, alien->objhideflags);
-        materials.active_textures = saved_mats;
+        materials.matdefindx = saved_mats;
         model->matlkup[0] = saved_frame;
     } else if (!GAME_STATE.interobject_polysort) {
-        saved_mats = materials.active_textures;
-        materials.active_textures = model->matlkup;
+        saved_mats = materials.matdefindx;
+        materials.matdefindx = model->matlkup;
         if (object->partflags == 0)
             DRAW_objects(model->objlist, model->numobjs, matrix, alien->objhideflags);
         else
             DRAW_objects(model->objlist, model->numobjs, matrix, alien->objhideflags | ~object->partflags);
-        materials.active_textures = saved_mats;
+        materials.matdefindx = saved_mats;
     } else {
         if (object->partflags == 0) {
             DRAW_CreatePolyList(model->objlist, model->numobjs, matrix,
@@ -444,13 +453,13 @@ void draw_blit_alien(BspObject *object)
 
     {
         matdef *frame_atlas = alien->model->blit;
-        saved_mats = materials.active_textures;
-        materials.active_textures = &frame_atlas;
+        saved_mats = materials.matdefindx;
+        materials.matdefindx = &frame_atlas;
         d3d_submit_triangle(0, 0, &points[0], &points[1], &points[2],
                             &uv[0], &uv[1], &uv[2], 0);
         d3d_submit_triangle(0, 0, &points[1], &points[3], &points[2],
                             &uv[1], &uv[3], &uv[2], 0);
-        materials.active_textures = saved_mats;
+        materials.matdefindx = saved_mats;
     }
 }
 
@@ -481,7 +490,7 @@ int setup_alien_draw(alien_data *alien)
             }
         }
     } else if (!(alien->flags & 0x80)) {
-        turn = (alien->vpn - alien->last_vpn) / g_timing.g_frame_dt_ticks;
+        turn = (alien->vpn - alien->last_vpn) / g_timing.dt_ticks;
         if (turn > 2)
             turn = 2.0f;
         else if (turn < -2)
@@ -507,6 +516,7 @@ int setup_alien_draw(alien_data *alien)
             if (newvpnz - alien->vpnz < -180)
                 newvpnz += 360.0f;
             alien->vpnz = alien->vpnz * 0.8 + newvpnz * 0.2;
+            /* The original pitch wrap tests adjust yaw. Preserve the writes to vpn. */
             if (alien->vpnz >= 360)
                 alien->vpn -= 360.0f;
             if (alien->vpnz < 0)
@@ -924,6 +934,8 @@ void tmove_aliens(arena_struct *arena)
             if (!alien->hitpts)
                 continue;
         }
+        /* After a successful relink, skip this actor for the rest of the pass. The neighbor can have its
+         * own pass. */
         if (alien->newarena && change_alien_arena(alien))
             continue;
         if (alien->cmdptr)
@@ -950,9 +962,9 @@ void tmove_aliens(arena_struct *arena)
         if (!alien->alive)
             continue;
 
-        alien->moved.x = (alien->pos.x - alien->lastpos.x) * (1.0f / g_timing.g_frame_dt_ticks);
-        alien->moved.y = (alien->pos.y - alien->lastpos.y) * (1.0f / g_timing.g_frame_dt_ticks);
-        alien->moved.z = (alien->pos.z - alien->lastpos.z) * (1.0f / g_timing.g_frame_dt_ticks);
+        alien->moved.x = (alien->pos.x - alien->lastpos.x) * (1.0f / g_timing.dt_ticks);
+        alien->moved.y = (alien->pos.y - alien->lastpos.y) * (1.0f / g_timing.dt_ticks);
+        alien->moved.z = (alien->pos.z - alien->lastpos.z) * (1.0f / g_timing.dt_ticks);
         if (alien->flags & 0x40)
             troll_alien(alien);
         if (damp_loc.alienplat == alien) {
@@ -1061,16 +1073,16 @@ void handle_door_alien(alien_data *alien)
     if (alien->arena != damp_loc.arena && alien->door.otherArena == damp_loc.arena)
         alien->newarena = alien->door.otherArena;
 
-    if (alien->door.flags & 2) {
+    if (alien->door.flags & DOOR_OPENING) {
         if (!alien->anim || alien->animpause == -256) {
             alien->door.flags &= 0x70;
-            alien->door.flags |= 1;
+            alien->door.flags |= DOOR_OPEN;
             door_play_sound(alien, alien->door.opened);
         }
-    } else if (alien->door.flags & 4) {
+    } else if (alien->door.flags & DOOR_CLOSING) {
         if (!alien->anim || alien->animpause == -256) {
             alien->door.flags &= 0xf0;
-            alien->door.flags |= 8;
+            alien->door.flags |= DOOR_CLOSED;
             show_arena(0);
             door_play_sound(alien, alien->door.closed);
         }
@@ -1140,10 +1152,11 @@ void handle_pendulum_alien(alien_data *alien)
     float sine, cosine, speed;
     float yawcos, yawsin, delta, step;
 
+    /* Position uses the angle sampled before pitch integration. This speed update uses frame ticks. */
     sincosd(alien->vpnz, &sine, &cosine);
     speed = alien->pendulum.speed;
-    alien->pendulum.speed -= sine * alien->pendulum.accel * g_timing.g_frame_dt_ticks;
-    alien->vpnz += alien->pendulum.speed * alien->pendulum.accel * g_timing.g_frame_dt_ticks;
+    alien->pendulum.speed -= sine * alien->pendulum.accel * g_timing.dt_ticks;
+    alien->vpnz += alien->pendulum.speed * alien->pendulum.accel * g_timing.dt_ticks;
 
     sincosd(alien->vpn, &yawsin, &yawcos);
     alien->pos.x = alien->origin.x + yawcos * sine * alien->pendulum.length;
@@ -1551,7 +1564,7 @@ void trun_pickup(alien_data *a)
 
 try_idle:
         {
-            int limit = g_timing.g_frame_ticks * 72;
+            int limit = g_timing.ticks * 72;
             if (rand() < limit) {
                 a->framespd = 30;
                 a->animpause = -1;
@@ -1626,6 +1639,8 @@ void trun_thrownpickup(alien_data *a)
                         model = find_named_enemy("X_TOOTH");
                         if (model >= 0) {
                             tooth = gen_alien(a->arena, pos.x, pos.y, pos.z, 1, model, NULL, 0);
+                            /* The original writes the tooth timer immediately after spawning. Preserve
+                             * the unchecked result. */
                             PICKUP(tooth).ticks = 900;
                             tooth->ainertia = 0;
                             tooth->scale = 1;
@@ -1724,7 +1739,7 @@ void trun_thrownpickup(alien_data *a)
             a->status &= ~16;
         }
     }
-    PICKUP(a).ticks -= g_timing.g_frame_ticks;
+    PICKUP(a).ticks -= g_timing.ticks;
     if ((a->status & 0x13) || PICKUP(a).ticks <= 0) {
         if (PICKUP(a).kind == 4 && !(a->status & 2))
             return;
@@ -1855,7 +1870,7 @@ void trun_thumper(alien_data *a)
 void trun_holodamp(alien_data *a)
 {
     damp_loc.decoy = a;
-    PICKUP(a).ticks -= g_timing.g_frame_ticks;
+    PICKUP(a).ticks -= g_timing.ticks;
     if (!a->anim || a->animpause == -256) {
         if (a->ambient) {
             SOUND_StopDup(a->ambient);
@@ -1886,7 +1901,7 @@ void trun_seal(alien_data *a)
     } else {
         if (PICKUP(a).ticks <= 600)
             a->flags |= 0x200000;
-        PICKUP(a).ticks -= g_timing.g_frame_ticks;
+        PICKUP(a).ticks -= g_timing.ticks;
         if (PICKUP(a).ticks <= 0) {
             a->scale *= .9;
             if (a->scale < .1)
@@ -1915,7 +1930,7 @@ void trun_sbone(alien_data *a)
     } else if (PICKUP(a).ticks <= 600)
         a->flags |= 0x200000;
     else
-        PICKUP(a).ticks -= g_timing.g_frame_ticks;
+        PICKUP(a).ticks -= g_timing.ticks;
     if (!a->anim && !(a->vars[16] & 2)) {
         a->vars[16] |= 2;
         a->anim = anim_find_localban("XMT_LAND");
@@ -2000,7 +2015,7 @@ void trun_twister(alien_data *a)
 {
     chunk *stream;
     a->vpn += g_timing.g_frame_dt * 360.0;
-    PICKUP(a).ticks -= g_timing.g_frame_ticks;
+    PICKUP(a).ticks -= g_timing.ticks;
     if (PICKUP(a).ticks < PICKUP(a).stage) {
         PICKUP(a).stage -= 15;
         stream = CHUNK_CreateStreamer(a->arena, &a->pos);
@@ -2021,7 +2036,7 @@ void trun_collectedpickup(alien_data *a)
     a->pos.x = a->origin.x + (damp_loc.pos.x - a->origin.x) * (1.0 - a->scale);
     a->pos.y = a->origin.y + (damp_loc.pos.y - a->origin.y) * (1.0 - a->scale);
     a->pos.z = a->origin.z + (damp_loc.pos.z + 3 - a->origin.z) * (1.0 - a->scale);
-    PICKUP(a).ticks -= g_timing.g_frame_ticks;
+    PICKUP(a).ticks -= g_timing.ticks;
     if (PICKUP(a).ticks <= 0)
         destroy_alien_quiet(a);
 }
@@ -2072,7 +2087,7 @@ void trun_WMIB(alien_data *a)
     damp_loc.wmib = a;
     if (a->animpause == 0) {
         a->vpn += g_timing.g_frame_dt * 235;
-        PICKUP(a).ticks -= g_timing.g_frame_ticks;
+        PICKUP(a).ticks -= g_timing.ticks;
         if (PICKUP(a).ticks <= 0)
             a->animpause = -1;
     } else if (!a->anim || a->animpause == -256) {
@@ -2182,6 +2197,8 @@ void suspend_alien(alien_data *a)
 {
     if (a == alternate_target)
         alternate_target = NULL;
+    /* Bits 0x1000 and 0x4000 send the original suspended actor to immediate destruction. The first can
+     * also clear the decoy. */
     if (a->flags & 0x5000) {
         if ((a->flags & 0x1000) && PICKUP(a).kind == 1)
             damp_loc.decoy = NULL;
@@ -2275,6 +2292,8 @@ alien_data *GenerateBonesAirstrike(void)
     if (model < 0)
         return NULL;
     a = gen_alien(arena, approach.start.x, approach.start.y, approach.start.z, 1, model, NULL, 0);
+    /* The original assumes that a valid model can always be spawned. Preserve the unchecked
+     * initialization. */
     a->flags = 0x85e20;
     a->hitpts = 65000;
     a->vpn = damp_loc.vpn;

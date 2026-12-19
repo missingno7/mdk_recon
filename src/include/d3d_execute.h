@@ -70,7 +70,7 @@ struct Batch {
     ExecuteBufferDesc desc;
     ExecuteVertex *next_vertex, *vertices;
     byte *instructions, *next_instruction;
-    ExecuteInstruction *triangles, *lines, *points;
+    ExecuteInstruction *open_triangles, *open_lines, *points;
     ExecuteProcessVertices *process_vertices;
     int vertex_count, line_count, point_count, locked;
 };
@@ -116,7 +116,7 @@ enum {
     TEXTURE_MODULATE = 2, TEXTURE_MODULATE_ALPHA = 4,
     CULL_NONE = 1, LIGHT_MATERIAL = 1,
     PROCESS_COPY = 2, EXECUTE_UNCLIPPED = 2,
-    TRIANGLE_START = 0, TRIANGLE_ODD = 0x1f
+    TRIANGLE_START = 0, TRIANGLE_EVEN = 0x1f
 };
 enum {
     MATERIAL_GLASS_FIRST = -1024, MATERIAL_GLASS_LAST = -1027,
@@ -124,7 +124,7 @@ enum {
     MATERIAL_BACKDROP_FIRST = -1010, MATERIAL_BACKDROP_LAST = -990
 };
 enum {
-    STATE_TEXTURE = 1, STATE_ALPHA = 2, STATE_KEEP_SHADE = 4,
+    STATE_TEXTURE = 1, STATE_ALPHA = 2, STATE_BACKDROP = 4,
     STATE_GOURAUD = 8, STATE_MODULATE_ALPHA = 16
 };
 enum { OPTION_FILTER = 1, OPTION_GOURAUD = 2, OPTION_TEXTURE_ALPHA = 4,

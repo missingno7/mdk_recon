@@ -48,6 +48,10 @@ int board_airtime = 0;
 char *bomb_sound_name = "DROP";
 #include "fields.h"
 #include "game.h"
+
+#define DEATH_TICKS 240
+#define MOUNT_NO_STEERING 0x4000000
+
 void sniper_forceout(void)
 {
     if (!damp_loc.sniper)
@@ -97,7 +101,7 @@ void draw_damp(BspObject *object)
         switch (damp_loc.anim) {
         case 1000:
             if (NEW_ANIM)
-                RESET_FRAME();
+                RESET_FRAME(); /* This render callback also handles animation-driven player state changes. */
             player_sprite = anim_step_dir(ANIM(takeof), 1, &previous);
             if (damp_loc.animframe < previous) {
                 damp_loc.animframe = 0;
@@ -516,7 +520,7 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
     alien_data *alien;
     Object *part;
     int hits, i, contact;
-    Triangle *flags = NULL;
+    Triangle *hit_face = NULL;
     float clearance = .01f;
 
     if (!radius) {
@@ -532,11 +536,13 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
         end.x = trace.start.x + dx;
         end.y = trace.start.y + dy;
         end.z = trace.start.z + dz;
-        flags = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 4, BSP_DATA(damp_loc.arena),
+        hit_face = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 4, BSP_DATA(damp_loc.arena),
                              step, plane, pushdampcallback);
-        if (!flags && damp_loc.arenashow && !damp_loc.mat_loading && damp_loc.arenashowon && !damp_loc.controlalien) {
+        /* The neighboring sweep requires visible, loaded geometry and no mount. Its slide budget is
+         * zero. */
+        if (!hit_face && damp_loc.arenashow && !damp_loc.mat_loading && damp_loc.arenashowon && !damp_loc.controlalien) {
             end = trace.result;
-            flags = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 0, BSP_DATA(damp_loc.arenashow),
+            hit_face = cyl_bsp_coll(&trace.start, &end, radius, &trace.result, 0, BSP_DATA(damp_loc.arenashow),
                                  step, plane, pushdampcallback);
         }
         dx = trace.result.x - trace.start.x;
@@ -616,7 +622,7 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
     damp_loc.pos.x += dx;
     damp_loc.pos.y += dy;
     damp_loc.pos.z += dz;
-    return flags;
+    return hit_face;
 }
 
 void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags)
@@ -780,11 +786,12 @@ void tmove_damp(void)
         }
     }
     damp_debug_keys();
+    /* Movement above uses the previous control sample. Refresh the axes for subsequent updates. */
     input_read_axes();
     if (!GAME_STATE.no_die && !player.health) {
         memset(&control, 0, sizeof(control));
         if (!damp_loc.death_timer)
-            damp_loc.death_timer = 240;
+            damp_loc.death_timer = DEATH_TICKS;
         else {
             damp_loc.death_timer -= TICKS;
             if (damp_loc.death_timer < 210 && damp_loc.pos.z >= damp_loc.lastloc.z)
@@ -811,6 +818,7 @@ void tmove_damp(void)
             damp_loc.hurtlut = 0;
             player.deaths++;
             captureThumbnail(&save_preview);
+            /* Capture LASTGAME before traversal teardown releases the live state. */
             SavePath("LASTGAME", path);
             strcat(path, ".SAV");
             SAVE_RecordGame(path, &save_preview, 1);
@@ -901,11 +909,11 @@ byte *anim_step_dir(Animation *anim, int direction, int *draw_flags)
         damp_loc.animframe = 0;
         *draw_flags = 0;
     } else if (direction > 0) {
-        damp_loc.animframe += g_timing.g_frame_ticks;
+        damp_loc.animframe += g_timing.ticks;
         if (damp_loc.animframe >= anim->frames)
             damp_loc.animframe = 0;
     } else {
-        damp_loc.animframe -= g_timing.g_frame_ticks;
+        damp_loc.animframe -= g_timing.ticks;
         if (damp_loc.animframe < 0)
             damp_loc.animframe = anim->frames - 1;
     }
@@ -931,7 +939,7 @@ byte *damp_run_anim_frame(Animation *anim, int direction, int *draw_flags)
             else
                 stride = damp_loc.forward * 1.5000000000000002 * 0.75 - 0.25;
         }
-        damp_loc.run_frame += g_timing.g_frame_dt_ticks * stride;
+        damp_loc.run_frame += g_timing.dt_ticks * stride;
         {
             float frames = anim->frames;
             if (damp_loc.run_frame >= frames)
@@ -1069,6 +1077,8 @@ void DAMP_SniperControls(void)
             SOUND_SetSphereSpace();
             SOUND_StopOne(traverse_sounds.sniper_lock_sample);
         }
+        /* The original shot delay advances through draw_target calls. Preserve the draw-count threshold
+         * in stereo. */
         if (control.fire && damp_loc.bullet_hyst >= 5 && player.load_time == 0.0)
             create_bullet();
         DAMP_HandleSniperLockManual();
@@ -1231,6 +1241,8 @@ void DAMP_StandardControls(void)
         DAMP_AddToInertia(&damp_loc.side, control.sidestep_accel * accel, control.sidestep_max);
         axes |= 2;
     }
+    /* On foot and on the droid this counter holds a direction latch. The board uses it as elapsed
+     * steering ticks. */
     if (control.turn_accel && !damp_loc.newturnhyst) {
         if (!control.mouse4turn)
             DAMP_AddToInertiaFD(&damp_loc.turn, control.turn_accel, control.turn_max);
@@ -1369,7 +1381,7 @@ void DAMP_StandardControls(void)
 void DAMP_LoseInertia(float *velocity, float friction)
 {
     double previous = *velocity;
-    float step = friction * g_timing.g_frame_dt_ticks;
+    float step = friction * g_timing.dt_ticks;
 
     if (previous > 0.0) {
         *velocity -= step;
@@ -1385,7 +1397,7 @@ void DAMP_LoseInertia(float *velocity, float friction)
 /* Mac and PS1 name this DAMP_LoseInertia2. */
 void DAMP_LoseInertia2(float *velocity, float friction, float fast_friction, float threshold)
 {
-    float fast_step = fast_friction * g_timing.g_frame_dt_ticks;
+    float fast_step = fast_friction * g_timing.dt_ticks;
     float step;
     double previous;
 
@@ -1396,7 +1408,7 @@ void DAMP_LoseInertia2(float *velocity, float friction, float fast_friction, flo
         return;
     }
     previous = *velocity;
-    step = friction * g_timing.g_frame_dt_ticks;
+    step = friction * g_timing.dt_ticks;
     if (previous > 0.0) {
         *velocity -= step;
         if (*velocity < 0.0)
@@ -1414,7 +1426,7 @@ void DAMP_LoseInertia2(float *velocity, float friction, float fast_friction, flo
 
 void DAMP_AddToInertia(float *velocity, float acceleration, float limit)
 {
-    float step = acceleration * g_timing.g_frame_dt_ticks;
+    float step = acceleration * g_timing.dt_ticks;
 
     if (acceleration < 0.0) {
         if (*velocity > 0.0)
@@ -1519,6 +1531,7 @@ void update_slide_speed(float slope, float side_slope)
 
     step_x = slope * slope * SECONDS;
 
+    /* The original x dead zone is 0.1 and the y dead zone is 0.01. */
     if (x > 0.1) {
         damp_loc.slide_velocity[0] += step_x;
     } else if (x < -0.1) {
@@ -2011,7 +2024,7 @@ void DAMP_ApplyGravity(void)
         if (!damp_loc.standface) {
             damp_loc.alienplat = damp_loc.collis.alplat;
             damp_loc.platform_mask = damp_loc.collis.alplatobj;
-            if (damp_loc.alienplat->flags & 0x800000)
+            if (damp_loc.alienplat->flags & PLATFORM_LOCK)
                 damp_loc.platlocked = 1;
             else if (damp_loc.platlocked) {
                 sniper_forceout();
@@ -2058,6 +2071,7 @@ void DAMP_ApplyGravity(void)
 }
 
 void hurt_damp(int damage, Point3D *hit)
+/* The original has separate direct and impact damage entries, with the same scaling and player gates. */
 {
     if (!player.health && !GAME_STATE.no_die)
         return;
@@ -2068,6 +2082,7 @@ void hurt_damp(int damage, Point3D *hit)
     }
     if (!config.skill) {
         damage = damage * 2 / 3;
+        /* Easy difficulty truncates the scaled damage, then raises any result below one to one. */
         if (damage < 1)
             damage = 1;
     } else if (config.skill == 2) {
@@ -2081,7 +2096,7 @@ void hurt_damp(int damage, Point3D *hit)
             damp_loc.hurtlut = 75;
     }
     if (damp_loc.controlalien && (damp_loc.draw_flags & 1)) {
-        if (damp_loc.controlalien->hitpts < 65000)
+        if (damp_loc.controlalien->hitpts < INDESTRUCTIBLE_HP)
             damp_loc.controlalien->hitpts -= damage;
         if (damp_loc.controlalien->hitpts <= 0)
             destroy_alien1(damp_loc.controlalien);
@@ -2117,7 +2132,7 @@ void hurt_kurt(int damage, float impact)
             damp_loc.hurtlut = 75;
     }
     if (damp_loc.controlalien && (damp_loc.draw_flags & 1)) {
-        if (damp_loc.controlalien->hitpts < 65000)
+        if (damp_loc.controlalien->hitpts < INDESTRUCTIBLE_HP)
             damp_loc.controlalien->hitpts -= damage;
         if (damp_loc.controlalien->hitpts <= 0)
             destroy_alien1(damp_loc.controlalien);
@@ -2559,7 +2574,7 @@ void DAMP_ControlBomber(void)
         damp_loc.controlalien->flags |= 16;
         eventPosition.z = 0;
     }
-    if (!(damp_loc.controlalien->flags & 0x4000000)) {
+    if (!(damp_loc.controlalien->flags & MOUNT_NO_STEERING)) {
         if (control.bomber_x_accel) {
             DAMP_AddToInertia(&damp_loc.turn, control.bomber_x_accel, control.bomber_x_max);
             axes |= 4;
@@ -2619,7 +2634,7 @@ void DAMP_ControlBomber(void)
                     bomb->ambname = bomb_sound_name;
                     sample = SOUND_Lookup(bomb_sound_name);
                     if (sample)
-                        bomb->ambient = SOUND_Start3DDup((s3d **)&bomb->ambient, sample, 0x2000e,
+                        bomb->ambient = SOUND_Start3DDup(&bomb->ambient, sample, 0x2000e,
                                                      &MOTION(bomb).pos, &MOTION(bomb).pos,
                                                      NULL, 32767, 1, 50);
                 }

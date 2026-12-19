@@ -42,4 +42,7 @@ typedef struct fall3d {
 extern FALL3D fall;
 typedef char FallSize[(sizeof(void *) != 4 || (sizeof(fall) == 480)) ? 1 : -1];
 
+/* Free-fall pickup names in the level data. */
+#define FALL_PICKUP_NAME_BYTES 12
+
 #endif

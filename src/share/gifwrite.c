@@ -4,6 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define GIF_BLOCK_LIMIT 254
+#define GIF_SCREEN_256 0xe7
+
 #define HSIZE 5003
 #define MAX_CODES 4096U
 #define MAXCODE(bits) ((1 << (bits)) - 1)
@@ -78,7 +81,7 @@ void gif_flush_block(void)
 void gif_buffer_byte(int c)
 {
     accum[a_count++] = c;
-    if (a_count >= 254)
+    if (a_count >= GIF_BLOCK_LIMIT)
         gif_flush_block();
 }
 
@@ -236,7 +239,7 @@ void gif_write(FILE *fp, int xsize, int ysize, byte *pal, byte *image)
     gif_write_bytes(6, "GIF87a");
     gif_write_word(xsize);
     gif_write_word(ysize);
-    gif_write_byte(0xe7);
+    gif_write_byte(GIF_SCREEN_256);
     gif_write_byte(0);
     gif_write_byte(0);
     gif_write_bytes(768, pal);
@@ -258,7 +261,7 @@ void save_screenshot(char *prefix, int xsize, int ysize, byte *pal, byte *image)
     struct find_t found;
     char name[100], format[16];
     char *suffix;
-    int maxnum, number, digits;
+    int maxnum, number, suffix_width;
     unsigned status;
     FILE *fp;
 
@@ -272,8 +275,8 @@ void save_screenshot(char *prefix, int xsize, int ysize, byte *pal, byte *image)
             maxnum = number;
         status = _dos_findnext(&found);
     }
-    digits = 8 - strlen(prefix);
-    sprintf(format, "%%s%%%d.%dd.gif", digits, digits);
+    suffix_width = 8 - strlen(prefix);
+    sprintf(format, "%%s%%%d.%dd.gif", suffix_width, suffix_width);
     sprintf(name, format, prefix, maxnum + 1);
     fp = fopen(name, "wb");
     if (fp) {

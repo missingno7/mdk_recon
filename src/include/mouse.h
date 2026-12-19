@@ -5,9 +5,9 @@
 
 #pragma pack(1)
 typedef struct {
-    int pointer_x, pointer_y, z, keys;
+    int pointer_x, pointer_y, wheel_total, buttons;
     union {
-        struct { int mouse_dx, mouse_dy, rz; };
+        struct { int mouse_dx, mouse_dy, wheel_delta; };
         int delta[3];
     };
 } MouseStruct;

@@ -3,6 +3,9 @@
 
 #include "geometry.h"
 
+/* Capacity of the traversal object list. */
+#define DRAW_OBJECT_CAPACITY 192
+
 #pragma pack(1)
 typedef struct bsp_object {
     struct bsp_object *next;

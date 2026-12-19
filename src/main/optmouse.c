@@ -1,4 +1,4 @@
-/* Provisional filename. Mouse configuration helpers. */
+/* Mouse configuration and live input test (Mac unit optmouse). */
 #include <string.h>
 #include "menu.h"
 
@@ -9,6 +9,10 @@
 static int mouse_row, mouse_buttons;
 
 #include "mouse.h"
+
+#define MOUSE_BUTTON_COUNT 4
+#define MOUSE_AXIS_COUNT 3
+
 extern int mouse_column;
 
 
@@ -16,6 +20,7 @@ void test_mouse(void)
 {
     int x, y;
     gf_rect(2, 50, 110, 150, 210);
+    /* The configured mouse divisors must be nonzero before these results are converted to ints. */
     x = mouse.mouse_dx * 50 / config.mousewxscale[0];
     y = mouse.mouse_dy * 50 / config.mousewxscale[1];
     if (x > 50) x = 50;
@@ -81,8 +86,8 @@ void open_mouse(void)
     GAME_STATE.menu_mode = 4;
     mouse_row = 0;
     mouse_column = 0;
-    mouse_axes = 3;
-    mouse_buttons = 4;
+    mouse_axes = MOUSE_AXIS_COUNT;
+    mouse_buttons = MOUSE_BUTTON_COUNT;
 }
 
 /* 0042a110 */
@@ -141,7 +146,7 @@ void optmouse_action(void)
     }
     if (options_up() && --mouse_row < 0) mouse_row = mouse_axes + 19;
     if (options_down() && ++mouse_row > mouse_axes + 19) mouse_row = 0;
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         if (mouse.pointer_x > 590) mouse.pointer_x = 590;
         if (mouse.pointer_y > 350) mouse.pointer_y = 350;
         if (mouse.pointer_x < 250) {
@@ -219,11 +224,12 @@ void optmouse_action(void)
         }
     }
     start_frame();
+    /* The mouse test reuses the joystick text entries for axes, buttons and test controls. */
     mouse_item(0, "JOY_TEST");
     mouse_item(1, config.mouseon ? "M_ENA" : "M_DIS");
     mouse_item(2, config.mouseyreversed ? "M_REV" : "M_NORM");
     mouse_item(3, "JOY_QUIT");
-    mouse_menu_row(-1, "JOY_B", mouse.keys, mouse_buttons, -1);
+    mouse_menu_row(-1, "JOY_B", mouse.buttons, mouse_buttons, -1);
     for (i = 0; i < 16; ++i) {
         int *binding = config.mousewbuttons;
         buttons = 0;

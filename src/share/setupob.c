@@ -20,10 +20,10 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
     obptr += sizeof(int);
     matnames = (char *)obptr;
     mnptr = matnames;
-    for (mn = 0; mn < nmats; mn++) {
-        memcpy(mnptr, obptr, 10);
-        mnptr += 10;
-        obptr += 16;
+    for (mn = 0; mn < nmats; mn++) { /* The original memcpy can copy overlapping names. */
+        memcpy(mnptr, obptr, OBJECT_LOOKUP_NAME_BYTES);
+        mnptr += OBJECT_LOOKUP_NAME_BYTES;
+        obptr += OBJECT_FILE_NAME_BYTES;
     }
     /* This slot holds matnames on models and blit on sprites. */
     enemy->blit = (matdef *)matnames;
@@ -39,7 +39,7 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
     }
     enemy->numobjs = nobjs;
 
-
+/* Keep this gap for the original allocation diagnostic line number. */
 
 
 
@@ -82,7 +82,7 @@ void setup_one_ob(byte *obptr, int isoba, badguy *enemy)
     if (nrefs > 0)
         memcpy(enemy->refs, obptr, nrefs * sizeof(Point3D));
 
-    enemy->HoldPart = 0xff;
+    enemy->HoldPart = NO_HOLD_PART;
     enemy->AttachParts = 0;
     for (ob = 0; ob < nobjs; ob++) {
         obj = &enemy->objlist[ob];

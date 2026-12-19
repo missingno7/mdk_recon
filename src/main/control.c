@@ -7,6 +7,41 @@
 #include "control_types.h"
 #include "world.h"
 
+/* Axis mapping letters in the controller configuration. */
+#define AXIS_TURN 'A'
+#define AXIS_MOVE 'B'
+#define AXIS_SIDE 'C'
+#define AXIS_TURN_INVERTED 'D'
+#define AXIS_MOVE_INVERTED 'E'
+#define AXIS_SIDE_INVERTED 'F'
+#define AXIS_ZOOM 'G'
+#define AXIS_ZOOM_INVERTED 'H'
+
+/* Mouse and zoom step limits. */
+#define MOUSE_DELTA_LIMIT 4
+#define ZOOM_STEP_LIMIT 8
+
+/* On-foot, sniper and mounted movement tuning. */
+#define WALK_ACCEL (40.0 / 900.0)
+#define WALK_MAX (20.0 / 30.0)
+#define RUN_ACCEL (80.0 / 900.0)
+#define RUN_MAX (40.0 / 30.0)
+#define WALK_TURN_ACCEL .9
+#define WALK_TURN_MAX 4.0
+#define RUN_TURN_ACCEL 1.3
+#define RUN_TURN_MAX 6.0
+#define DROID_TURN_SCALE .75
+#define SLOW_SNIPER_ACCEL .4
+#define FAST_SNIPER_ACCEL .6
+#define SLIDE_TURN_SPEED 45
+#define SLIDE_FORWARD_SPEED 15
+#define SLIDE_BACK_SPEED 35
+#define BOARD_TURN_SPEED 4.0
+#define BOARD_MOVE_SPEED .05
+#define BOMBER_AXIS_ACCEL (1.0 / 3.0)
+#define BOMBER_AXIS_MAX 10.0
+#define SUPER_MOVE_PER_TICK (200.0 / 30.0)
+
 /* The PS1 mutually_exclusive_controls table also has sixteen entries. */
 enum { BUTTON_FIRE = 1, BUTTON_SNIPER = 2 };
 int exclusive_buttons[16] = {
@@ -17,7 +52,8 @@ int exclusive_buttons[16] = {
 /* The PC parser reads an unsigned long. The PS1 port retains a static ctl_init. */
 static unsigned long ctl_init = 0;
 
-/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
+/* Uncalled parser for the control-init number. D51 reviews the boundary.
+ * The name is reconstructed. */
 void parse_ctl_init(char *text)
 {
     sscanf(text, "%lu", &ctl_init);
@@ -35,32 +71,27 @@ void frame_hook(void)
     int mask = (bits); \
     if (mask & BUTTON_FIRE) control.fire = 1; \
     if (mask & BUTTON_SNIPER) joysniprq = 1; \
-    if (mask & 0x0004) control.jump = 1; \
-    if (mask & 0x0008) control.lookup = 1; \
-    if (mask & 0x0010) control.lookdown = 1; \
-    if (mask & 0x0020) control.itemuse = 1; \
-    if (mask & 0x0040) control.itemnext = 1; \
-    if (mask & 0x0080) control.itemprev = 1; \
-    if (mask & 0x0100) control.want_zoom++; \
-    if (mask & 0x0200) control.want_zoom--; \
-    if (mask & 0x0400) want_side = 1; \
-    if (mask & 0x0800) sidectl = -1; \
-    if (mask & 0x1000) sidectl = 1; \
-    if (mask & 0x2000) movectl = -1; \
-    if (mask & 0x4000) movectl = 1; \
-    if (mask & 0x8000) joyturbo = 1; \
+    if (mask & BUTTON_JUMP) control.jump = 1; \
+    if (mask & BUTTON_LOOK_UP) control.lookup = 1; \
+    if (mask & BUTTON_LOOK_DOWN) control.lookdown = 1; \
+    if (mask & BUTTON_USE_ITEM) control.itemuse = 1; \
+    if (mask & BUTTON_NEXT_ITEM) control.itemnext = 1; \
+    if (mask & BUTTON_PREV_ITEM) control.itemprev = 1; \
+    if (mask & BUTTON_ZOOM_IN) control.want_zoom++; \
+    if (mask & BUTTON_ZOOM_OUT) control.want_zoom--; \
+    if (mask & BUTTON_SIDE) want_side = 1; \
+    if (mask & BUTTON_SIDE_LEFT) sidectl = -1; \
+    if (mask & BUTTON_SIDE_RIGHT) sidectl = 1; \
+    if (mask & BUTTON_FORWARD) movectl = -1; /* Forward and back buttons update movectl alone. */ \
+    if (mask & BUTTON_BACK) movectl = 1; \
+    if (mask & BUTTON_TURBO) joyturbo = 1; \
 } while (0)
 
 #define LIMIT_MOUSE(v) do { \
-    (v) /= g_timing.g_frame_dt_ticks; \
-    if ((v) > 4) (v) = 4; \
-    else if ((v) < -4) (v) = -4; \
+    (v) /= g_timing.dt_ticks; \
+    if ((v) > MOUSE_DELTA_LIMIT) (v) = MOUSE_DELTA_LIMIT; \
+    else if ((v) < -MOUSE_DELTA_LIMIT) (v) = -MOUSE_DELTA_LIMIT; \
 } while (0)
-
-#define SIDE_ACCEL (40.0 / 900.0)
-#define SIDE_MAX (20.0 / 30.0)
-#define TURBO_ACCEL (80.0 / 900.0)
-#define TURBO_MAX (40.0 / 30.0)
 
 /* control_traversal in the PS1 port. */
 void input_read_axes(void)
@@ -98,13 +129,14 @@ void input_read_axes(void)
 
     want_side = keyinput.side;
     buttons = config.joybuttons;
+    /* The last four bits still use the same binding loop even though the walking map names only twelve. */
     for (i = 0; i < 16; i++, buttons++) {
         if (!(live_joystick.buttons & (1 << i))) continue;
         READ_BUTTONS(*buttons);
     }
     buttons = config.mousewbuttons;
     for (i = 0; i < 4; i++, buttons++) {
-        if (!(mouse.keys & (1 << i))) continue;
+        if (!(mouse.buttons & (1 << i))) continue;
         READ_BUTTONS(*buttons);
     }
     if (joysniprq && !was_joysniprq)
@@ -120,12 +152,12 @@ void input_read_axes(void)
         turnctl = 1;
     else if (config.joyon) {
         map = config.joywaxesmap;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < JOY_AXES; i++) {
             axis = *map++;
             if (!axis) break;
-            if ((axis == 'A' || axis == 'D') && !want_side && live_joystick.axis[i]) {
+            if ((axis == AXIS_TURN || axis == AXIS_TURN_INVERTED) && !want_side && live_joystick.axis[i]) {
                 turnctl = live_joystick.axis[i];
-                if (axis == 'D') turnctl = -turnctl;
+                if (axis == AXIS_TURN_INVERTED) turnctl = -turnctl;
                 turnturbo |= config.joytype != 0;
                 break;
             }
@@ -141,12 +173,12 @@ void input_read_axes(void)
         movectl = wmmovectl = 1;
     else if (config.joyon) {
         map = config.joywaxesmap;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < JOY_AXES; i++) {
             axis = *map++;
             if (!axis) break;
-            if ((axis == 'B' || axis == 'E') && live_joystick.axis[i]) {
+            if ((axis == AXIS_MOVE || axis == AXIS_MOVE_INVERTED) && live_joystick.axis[i]) {
                 wmmovectl = live_joystick.axis[i];
-                if (axis == 'E') wmmovectl = -wmmovectl;
+                if (axis == AXIS_MOVE_INVERTED) wmmovectl = -wmmovectl;
                 moveturbo |= config.joytype != 0;
                 if (fabs(wmmovectl) > fabs(movectl))
                     movectl = wmmovectl;
@@ -162,13 +194,13 @@ void input_read_axes(void)
         sidectl = 1;
     else if (config.joyon) {
         map = config.joywaxesmap;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < JOY_AXES; i++) {
             axis = *map++;
             if (!axis) break;
-            if ((axis == 'C' || axis == 'F' || ((axis == 'A' || axis == 'D') && want_side))
+            if ((axis == AXIS_SIDE || axis == AXIS_SIDE_INVERTED || ((axis == AXIS_TURN || axis == AXIS_TURN_INVERTED) && want_side))
                 && live_joystick.axis[i]) {
                 sidectl = live_joystick.axis[i];
-                if (axis == 'F' || axis == 'D') sidectl = -sidectl;
+                if (axis == AXIS_SIDE_INVERTED || axis == AXIS_TURN_INVERTED) sidectl = -sidectl;
                 sideturbo |= config.joytype != 0;
                 break;
             }
@@ -183,18 +215,18 @@ void input_read_axes(void)
             int sign, zoom_step;
             axis = *map++;
             if (!axis) break;
-            if (axis == 'G' || axis == 'H') {
+            if (axis == AXIS_ZOOM || axis == AXIS_ZOOM_INVERTED) {
                 if (mouse.delta[i]) {
                     sign = 1;
-                    if (axis == 'H') sign = -1;
-                    /* The rounding direction always comes from X, even for Y/Z. */
+                    if (axis == AXIS_ZOOM_INVERTED) sign = -1;
+                    /* The original picks the rounding direction from X for all zoom axes. */
                     if (mouse.delta[0] < 0)
                         zoom_step = (int)(mouse.delta[i] / config.mousewxscale[i] - 1);
                     else
                         zoom_step = (int)(mouse.delta[i] / config.mousewxscale[i] + 1);
                     control.want_zoom += sign * zoom_step;
-                    if (control.want_zoom > 8) control.want_zoom = 8;
-                    else if (control.want_zoom < -8) control.want_zoom = -8;
+                    if (control.want_zoom > ZOOM_STEP_LIMIT) control.want_zoom = ZOOM_STEP_LIMIT;
+                    else if (control.want_zoom < -ZOOM_STEP_LIMIT) control.want_zoom = -ZOOM_STEP_LIMIT;
                 }
                 break;
             }
@@ -203,14 +235,14 @@ void input_read_axes(void)
 
     if (turnctl) {
         if (turnturbo) {
-            control.turn_accel = turnctl * 1.3;
-            control.turn_max = turnctl * 6.0;
+            control.turn_accel = turnctl * RUN_TURN_ACCEL;
+            control.turn_max = turnctl * RUN_TURN_MAX;
         } else {
-            control.turn_accel = turnctl * .9;
-            control.turn_max = turnctl * 4.0;
+            control.turn_accel = turnctl * WALK_TURN_ACCEL;
+            control.turn_max = turnctl * WALK_TURN_MAX;
         }
-        control.droid_turn_accel = turnctl * .9 * .75;
-        control.droid_turn_max = turnctl * 4.0 * .75;
+        control.droid_turn_accel = turnctl * WALK_TURN_ACCEL * DROID_TURN_SCALE;
+        control.droid_turn_max = turnctl * WALK_TURN_MAX * DROID_TURN_SCALE;
     } else {
         control.turn_accel = 0;
         control.turn_max = 0;
@@ -219,16 +251,16 @@ void input_read_axes(void)
     }
     if (movexctl) {
         if (turnturbo || sideturbo) {
-            control.sniper_turn_accel = movexctl * .6;
-            control.sniper_turn_max = movexctl * 6.0;
+            control.sniper_turn_accel = movexctl * FAST_SNIPER_ACCEL;
+            control.sniper_turn_max = movexctl * RUN_TURN_MAX;
         } else {
-            control.sniper_turn_accel = movexctl * .4;
-            control.sniper_turn_max = movexctl * 4.0;
+            control.sniper_turn_accel = movexctl * SLOW_SNIPER_ACCEL;
+            control.sniper_turn_max = movexctl * WALK_TURN_MAX;
         }
-        control.slide_rot_speed = -movexctl * 45;
-        control.snow_turn_speed = movexctl * 4.0;
-        control.bomber_x_accel = movexctl * (1.0 / 3.0);
-        control.bomber_x_max = movexctl * 10.0;
+        control.slide_rot_speed = -movexctl * SLIDE_TURN_SPEED;
+        control.snow_turn_speed = movexctl * BOARD_TURN_SPEED;
+        control.bomber_x_accel = movexctl * BOMBER_AXIS_ACCEL;
+        control.bomber_x_max = movexctl * BOMBER_AXIS_MAX;
     } else {
         control.sniper_turn_accel = 0;
         control.sniper_turn_max = 0;
@@ -239,11 +271,11 @@ void input_read_axes(void)
     }
     if (sidectl) {
         if (sideturbo) {
-            control.sidestep_accel = sidectl * TURBO_ACCEL;
-            control.sidestep_max = sidectl * TURBO_MAX;
+            control.sidestep_accel = sidectl * RUN_ACCEL;
+            control.sidestep_max = sidectl * RUN_MAX;
         } else {
-            control.sidestep_accel = sidectl * SIDE_ACCEL;
-            control.sidestep_max = sidectl * SIDE_MAX;
+            control.sidestep_accel = sidectl * WALK_ACCEL;
+            control.sidestep_max = sidectl * WALK_MAX;
         }
     } else {
         control.sidestep_accel = 0;
@@ -251,26 +283,27 @@ void input_read_axes(void)
     }
     if (movectl) {
         if (moveturbo) {
-            control.sniper_pitch_accel = wmmovectl * .6;
-            control.sniper_pitch_max = wmmovectl * 6.0;
-            control.move_accel = -movectl * TURBO_ACCEL;
+            control.sniper_pitch_accel = wmmovectl * FAST_SNIPER_ACCEL;
+            control.sniper_pitch_max = wmmovectl * RUN_TURN_MAX;
+            control.move_accel = -movectl * RUN_ACCEL;
             if (damp_loc.chuting) control.move_max = -movectl;
-            else control.move_max = -movectl * TURBO_MAX;
+            else control.move_max = -movectl * RUN_MAX;
         } else {
-            control.sniper_pitch_accel = wmmovectl * .4;
-            control.sniper_pitch_max = wmmovectl * 4.0;
-            control.move_accel = -movectl * SIDE_ACCEL;
-            control.move_max = -movectl * SIDE_MAX;
+            control.sniper_pitch_accel = wmmovectl * SLOW_SNIPER_ACCEL;
+            control.sniper_pitch_max = wmmovectl * WALK_TURN_MAX;
+            control.move_accel = -movectl * WALK_ACCEL;
+            control.move_max = -movectl * WALK_MAX;
         }
-        control.droid_move_accel = -movectl * SIDE_ACCEL * .5;
-        control.droid_move_max = -movectl * SIDE_MAX * .5;
-        control.snow_move_speed = -movectl * .05;
-        control.bomber_y_accel = wmmovectl * (1.0 / 3.0);
-        control.bomber_y_max = wmmovectl * 10.0;
-        if (wmmovectl < 0) control.slide_go_speed = -movectl * 15;
-        else control.slide_go_speed = -movectl * 35;
+        control.droid_move_accel = -movectl * WALK_ACCEL * .5;
+        control.droid_move_max = -movectl * WALK_MAX * .5;
+        control.snow_move_speed = -movectl * BOARD_MOVE_SPEED;
+        control.bomber_y_accel = wmmovectl * BOMBER_AXIS_ACCEL;
+        control.bomber_y_max = wmmovectl * BOMBER_AXIS_MAX;
+        if (wmmovectl < 0) control.slide_go_speed = -movectl * SLIDE_FORWARD_SPEED;
+        else control.slide_go_speed = -movectl * SLIDE_BACK_SPEED;
+        /* The movemecrazy cheat enables the 200-units-per-second Tab override. */
         if (GAME_STATE.detail_codes && FIELD(key_tab))
-            control.move_max = control.move_accel = -movectl * (200.0 / 30.0);
+            control.move_max = control.move_accel = -movectl * SUPER_MOVE_PER_TICK;
     } else {
         control.sniper_pitch_accel = 0;
         control.sniper_pitch_max = 0;
@@ -324,32 +357,33 @@ void input_read_axes(void)
         if (mturn) {
             LIMIT_MOUSE(mturn);
             control.turn_max = mturn * 6.0 * .5;
-            control.turn_accel = control.turn_max / g_timing.g_frame_dt_ticks;
+            control.turn_accel = control.turn_max / g_timing.dt_ticks;
             control.droid_turn_accel = control.turn_accel * .75;
             control.droid_turn_max = control.turn_max * .75;
             control.mouse4turn = 1;
         }
         if (mx) {
             LIMIT_MOUSE(mx);
-            control.snow_turn_speed = mx * 4.0;
-            control.slide_rot_speed = -mx * 45;
+            control.snow_turn_speed = mx * BOARD_TURN_SPEED;
+            control.slide_rot_speed = -mx * SLIDE_TURN_SPEED;
         }
         if (mside) {
             LIMIT_MOUSE(mside);
-            control.sidestep_max = mside * TURBO_MAX * .5;
-            control.sidestep_accel = control.sidestep_max / g_timing.g_frame_dt_ticks;
+            control.sidestep_max = mside * RUN_MAX * .5;
+            control.sidestep_accel = control.sidestep_max / g_timing.dt_ticks;
         }
         if (mmove) {
             float inv_ticks;
             LIMIT_MOUSE(mmove);
             if (damp_loc.chuting) control.move_max = -mmove * .5;
-            else control.move_max = -mmove * TURBO_MAX * .5;
-            control.droid_move_max = -mmove * SIDE_MAX * .5 * .5;
-            control.snow_move_speed = -mmove * .05 * .5;
-            /* Mouse selects the scale, but slide speed uses the earlier movement. */
-            if (mmove < 0) control.slide_go_speed = -movectl * 15 * .5;
-            else control.slide_go_speed = -movectl * 35 * .5;
-            inv_ticks = 1.0f / g_timing.g_frame_dt_ticks;
+            else control.move_max = -mmove * RUN_MAX * .5;
+            control.droid_move_max = -mmove * WALK_MAX * .5 * .5;
+            control.snow_move_speed = -mmove * BOARD_MOVE_SPEED * .5;
+            /* The original tests mouse movement for the scale and applies it to the earlier keyboard
+             * value. */
+            if (mmove < 0) control.slide_go_speed = -movectl * SLIDE_FORWARD_SPEED * .5;
+            else control.slide_go_speed = -movectl * SLIDE_BACK_SPEED * .5;
+            inv_ticks = 1.0f / g_timing.dt_ticks;
             control.move_accel = control.move_max * inv_ticks;
             control.droid_move_accel = control.droid_move_max * inv_ticks;
         }
@@ -358,12 +392,12 @@ void input_read_axes(void)
     if (control.want_zoom > 0) {
         control.sniper_zoomin_accel = -.01;
         control.sniper_zoomin_max = -.15;
-        control.want_zoom -= g_timing.g_frame_ticks;
+        control.want_zoom -= g_timing.ticks;
         if (control.want_zoom < 0) control.want_zoom = 0;
     } else if (control.want_zoom < 0) {
         control.sniper_zoomin_accel = .01;
         control.sniper_zoomin_max = .15;
-        control.want_zoom += g_timing.g_frame_ticks;
+        control.want_zoom += g_timing.ticks;
         if (control.want_zoom > 0) control.want_zoom = 0;
     } else {
         control.sniper_zoomin_accel = 0;
@@ -384,6 +418,7 @@ void control_endlev(void)
 #define FALL_ACCEL (200.0 / 17.0)
 #define FALL_MAX (2000.0 / 17.0)
 
+/* The caller passes an actor, but free-fall controls read the input state directly. */
 void control_freefall(struct alien_data *me)
 {
     if (keyinput.left) {

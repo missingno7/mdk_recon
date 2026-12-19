@@ -17,6 +17,9 @@ static int cursor_wheel;
 #include "platform_input.h"
 #include <string.h>
 
+#define KEY_EXTENDED_BIT 0x1000000
+#define IDI_APPLICATION 0x7f00
+
 enum {
     WM_DESTROY = 0x02, WM_ACTIVATE = 0x06, WM_SETFOCUS = 0x07,
     WM_KILLFOCUS = 0x08, WM_PAINT = 0x0f, WM_ERASEBKGND = 0x14,
@@ -70,7 +73,6 @@ void center_window_cursor(void)
     SetCursorPos(CURSOR_X, CURSOR_Y);
 }
 
-/* 0046fc94 */
 LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
     PAINTSTRUCT paint;
@@ -104,7 +106,7 @@ LRESULT __stdcall window_proc(HWND window, UINT message, WPARAM wparam, LPARAM l
     case WM_SYSKEYDOWN:
         if (!di_keyboard || !di_keyboard_acquired) {
             key = (lparam >> 16) & 255;
-            update_scan_code(1, key, (lparam & 0x1000000) ? 1 : 0);
+            update_scan_code(1, key, (lparam & KEY_EXTENDED_BIT) ? 1 : 0);
         }
         break;
     case WM_KEYUP:
@@ -190,7 +192,7 @@ int init_application(HINSTANCE instance)
     wc.lpszMenuName = 0;
     wc.lpfnWndProc = window_proc;
     wc.style = 0;
-    wc.hIcon = LoadIconA(instance, (const char *)0x7f00);
+    wc.hIcon = LoadIconA(instance, (const char *)IDI_APPLICATION);
     wc.hCursor = 0;
     /* Both stores to this member flank LoadIconA in the PC code. */
     wc.lpszMenuName = 0;

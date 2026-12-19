@@ -42,7 +42,7 @@ void STREAM_init(void)
     memset(&stream, 0, sizeof(stream));
     memset(enemies, 0, sizeof(enemies));
     memset(aliens, 0, sizeof(aliens));
-    for (i = 0; i < 399; i++)
+    for (i = 0; i < (sizeof(aliens) / sizeof(aliens[0]) - 1); i++)
         aliens[i].next = &aliens[i + 1];
     free_alien = aliens;
     if (GAME_STATE.level_index >= 4)
@@ -196,6 +196,7 @@ void STREAM_init(void)
     stream.kurt->vpn = 90.0f;
     stream.kurt->vpnz = 0.0f;
     stream.kurt->tilt = 0.0f;
+    /* The original builds the first transform before assigning scale one. */
     make_xform_deg_xyzs(stream.kurt->tilt, stream.kurt->vpnz, stream.kurt->vpn, stream.kurt->scale,
                        stream.kurt->origin.x, stream.kurt->origin.y, stream.kurt->origin.z, stream.kurt->rmat);
     stream.kurt->scale = 1.0f;
@@ -266,15 +267,15 @@ alien_data *STREAM_GetAlien(float depth, int layer)
     alien = free_alien;
     free_alien = alien->next;
     memset(alien, 0, sizeof(*alien));
-    alien->next = stream.aliens[layer & 31];
-    stream.aliens[layer & 31] = alien;
+    alien->next = stream.aliens[layer & (STREAM_LAYERS - 1)];
+    stream.aliens[layer & (STREAM_LAYERS - 1)] = alien;
     alien->flooroff = depth;
     alien->atype = layer & 31;
     STREAM_GetPosInStream(&alien->pos, depth);
     return alien;
 }
 
-/* 00434838 */
+/* Append the next stream layer and wrap the ring index. */
 void STREAM_AddLayer(void)
 {
     Plane3D *wall = NULL;
@@ -564,6 +565,7 @@ int STREAM_action(void)
                     palette[i + 2] = stream.lut[i + 2];
                 }
             } else {
+                /* A fade of one can map to 256 before the byte conversion in the original. */
                 byte level = stream.fadepalettein * 256.0;
 
                 for (i = 0; i < 768; i += 3) {
@@ -588,10 +590,13 @@ update_aliens:
     for (layer = stream.currentviewdepth; layer < stream.currentcreatedepth; layer++) {
         for (alien = stream.aliens[layer & 31]; alien; alien = next) {
             next = alien->next;
+            /* The original stores the frame stamp in a short and compares with the full counter. */
             if (alien->stream_frame != stream_frame) {
                 alien->stream_frame = stream_frame;
                 if (alien == stream.kurt)
                     STREAM_HandlePlayer();
+                /* The stream keeps a professor-specific update path even though this unit never assigns
+                 * stream.prof. */
                 else if (alien == stream.prof)
                     STREAM_HandleProf(alien);
                 else if (alien == stream.gunter)
@@ -1224,11 +1229,11 @@ void STREAM_DrawLight(BspObject *object)
     }
 
     light = &stream_light;
-    old_materials = materials.active_textures;
-    materials.active_textures = &light;
+    old_materials = materials.matdefindx;
+    materials.matdefindx = &light;
     d3d_submit_triangle(0, 0, &vertex[0], &vertex[1], &vertex[2], &uv[0], &uv[1], &uv[2], 0);
     d3d_submit_triangle(0, 0, &vertex[1], &vertex[3], &vertex[2], &uv[1], &uv[3], &uv[2], 0);
-    materials.active_textures = old_materials;
+    materials.matdefindx = old_materials;
 }
 
 /* 004371f0 */
@@ -1249,8 +1254,8 @@ void STREAM_DrawPlanet(BspObject *object)
     stream_planet_blit.y = (int)pos.sy;
     stream_planet_blit.image_width = stream.planetdims[0];
     stream_planet_blit.image_height = stream.planetdims[1];
-    stream_planet_blit.width = (int)(VIEW.size[0] * alien->scale / (pos.z * VIEW.width));
-    stream_planet_blit.height = stream_planet_blit.width;
+    stream_planet_blit.scale_x = (int)(VIEW.size[0] * alien->scale / (pos.z * VIEW.width));
+    stream_planet_blit.scale_y = stream_planet_blit.scale_x;
     stream_planet_blit.image = alien->cmdptr;
     suspend_scene();
     blit_scaled_to_frame(&stream_planet_blit);
@@ -1316,9 +1321,9 @@ void d3d_submit_colored_fan(Point3D2D *, StreamColour *, int, int);
         } else if ((out)->x > (out)->z) { \
             remaining_clip |= ((out)->clipflags = CLIP_RIGHT); \
         } else if ((out)->y > (out)->z) { \
-            remaining_clip |= ((out)->clipflags = CLIP_TOP); \
+            remaining_clip |= ((out)->clipflags = CLIP_Y_MAX); \
         } else if ((out)->y < -(out)->z) { \
-            remaining_clip |= ((out)->clipflags = CLIP_BOTTOM); \
+            remaining_clip |= ((out)->clipflags = CLIP_Y_MIN); \
         } else { \
             (out)->clipflags = 0; \
             xform_pt3D2D(out); \
@@ -1332,17 +1337,17 @@ void d3d_submit_colored_fan(Point3D2D *, StreamColour *, int, int);
     (-(a)->z - (a)->x) / (((b)->z - (a)->z) + ((b)->x - (a)->x))
 #define RIGHT_FRACTION(a, b) \
     ((a)->z - (a)->x) / (((b)->x - (a)->x) - ((b)->z - (a)->z))
-#define TOP_FRACTION(a, b) \
+#define Y_MAX_FRACTION(a, b) \
     ((a)->z - (a)->y) / (((b)->y - (a)->y) - ((b)->z - (a)->z))
-#define BOTTOM_FRACTION(a, b) \
+#define Y_MIN_FRACTION(a, b) \
     (-(a)->z - (a)->y) / (((b)->y - (a)->y) + ((b)->z - (a)->z))
 
 /* New vertices on an X plane still need the two Y tests. */
 #define PROJECT_SIDE(out) \
     if ((out)->y > (out)->z) { \
-        remaining_clip |= ((out)->clipflags = CLIP_TOP); \
+        remaining_clip |= ((out)->clipflags = CLIP_Y_MAX); \
     } else if ((out)->y < -(out)->z) { \
-        remaining_clip |= ((out)->clipflags = CLIP_BOTTOM); \
+        remaining_clip |= ((out)->clipflags = CLIP_Y_MIN); \
     } else { \
         (out)->clipflags = 0; \
         xform_pt3D2D(out); \
@@ -1402,7 +1407,7 @@ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     Point3D2D *out, *in, *first;
     int edges, count, remaining_clip;
     StreamColour *colour_out, *colour_in, *first_colour;
-    enum { CLIP_TOP = 1, CLIP_BOTTOM = 2, CLIP_RIGHT = 4, CLIP_LEFT = 8, CLIP_NEAR = 16 };
+    enum { CLIP_Y_MAX = 1, CLIP_Y_MIN = 2, CLIP_RIGHT = 4, CLIP_LEFT = 8, CLIP_NEAR = 16 };
 
     /* Both submission paths still need the original colour code for A. */
     colour_b = -1029 - colour_b;
@@ -1458,8 +1463,8 @@ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
     other = 1;
     CLIP_POLYGON(CLIP_LEFT, LEFT_FRACTION, -out->x, PROJECT_SIDE)
     CLIP_POLYGON(CLIP_RIGHT, RIGHT_FRACTION, out->x, PROJECT_SIDE)
-    CLIP_POLYGON(CLIP_TOP, TOP_FRACTION, out->y, PROJECT_VERTICAL)
-    CLIP_POLYGON(CLIP_BOTTOM, BOTTOM_FRACTION, -out->y, PROJECT_VERTICAL)
+    CLIP_POLYGON(CLIP_Y_MAX, Y_MAX_FRACTION, out->y, PROJECT_VERTICAL)
+    CLIP_POLYGON(CLIP_Y_MIN, Y_MIN_FRACTION, -out->y, PROJECT_VERTICAL)
 
     if (remaining_clip)
         return;
@@ -1477,8 +1482,8 @@ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c,
 #undef INTERSECT_PLANE
 #undef PROJECT_VERTICAL
 #undef PROJECT_SIDE
-#undef BOTTOM_FRACTION
-#undef TOP_FRACTION
+#undef Y_MIN_FRACTION
+#undef Y_MAX_FRACTION
 #undef RIGHT_FRACTION
 #undef LEFT_FRACTION
 #undef INTERSECT_NEAR
@@ -1526,6 +1531,7 @@ void STREAM_CreateBackground(void)
     for (y = 0; y < desc.height; y++) {
         for (x = 0; x < desc.width; x++)
             *destination++ = pixels[*src++];
+        /* Pitch is in bytes. This blit advances by the fixed 600-pixel view width after each row. */
         destination += (desc.pitch >> 1) - 600;
     }
     stream_background_surface->vtbl->unlock(stream_background_surface, desc.pixels);

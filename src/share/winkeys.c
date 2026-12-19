@@ -7,8 +7,10 @@
 
 KeyState keyboard_state;
 KeyState *key_bits = &keyboard_state;
+/* The extended scan-code table comes from the linked PC data. The port provides its own table. */
 extern unsigned char extended_scan_codes[128];
 
+/* The original polling loop repeats the single-event update inline. */
 void update_scan_code(int down, int scan, int extended)
 {
     unsigned long mask;
@@ -35,6 +37,8 @@ void poll_keyboard(void)
     LONG result;
 
     if (di_keyboard) {
+        /* An acquired keyboard suppresses WM_KEY fallback. Only a failed reacquire clears that flag
+         * here. */
         di_keyboard_acquired = 1;
         do {
             count = 64;

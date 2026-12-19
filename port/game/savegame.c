@@ -624,7 +624,7 @@ int SAVE_DemoPlayback(char *fn)
     char path[256], message[256];
     if (demo.playing || demo.recording)
         return 0;
-    demo.demototalframes = demo.playbacktotalframes = 0;
+    demo.recorded_units120 = demo.playback_units120 = 0;
     sprintf(path, "demo/%s", fn);
     if (!openDemoSave(path)) {
         sprintf(message, "Cannot open demo file %s", path);
@@ -634,7 +634,7 @@ int SAVE_DemoPlayback(char *fn)
     demo.playing = 1;
     zap_framerate(&g_timing);
     if (!SAVE_ReadPacket(PK_DEMO, NULL) || !SAVE_ReadPacket(PK_KEYS, demo.data) ||
-        !SAVE_ReadPacket(PK_RATE, &g_timing.rate)) {
+        !SAVE_ReadPacket(PK_RATE, &g_timing.units120)) {
         sprintf(message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
         show_error(message);
         SAVE_StopDemoPlayback();

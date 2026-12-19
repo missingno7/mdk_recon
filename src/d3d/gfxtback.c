@@ -1,5 +1,5 @@
-/* Inferred path d3d/gfxtback.c from the PC function group.
- * The header boundaries affect Watcom's order of the sky variables. */
+/* Sky setup, wrapping and drawing. The PC unit path is inferred.
+ * Keep the definitions between includes in place to preserve the original Watcom data order. */
 #include "ddraw_types.h"
 
 struct RenderSurface *backdrop_surfaces[3];
@@ -33,6 +33,8 @@ int g_sky_height;
 
 #include "render_texture.h"
 
+#define DDSD_SKY_DIMENSIONS 7
+
 int g_sky_wrap_width;
 
 int backdrop_surface_count = 0;
@@ -59,12 +61,12 @@ void backdrop_setup(void)
     backdrop_surfaces[0] = backdrop_surfaces[1] = backdrop_surfaces[2] = NULL;
     backdrop_surface_count = 0;
     width = g_sky_wrap_width;
-    while (width) {
+    while (width) { /* The sky width must fit the three available 640-pixel surface slots. */
         unsigned x, y;
         int height;
         memset(&backdrop_desc[i], 0, sizeof(backdrop_desc[i]));
         backdrop_desc[i].size = sizeof(backdrop_desc[i]);
-        backdrop_desc[i].flags = 7;
+        backdrop_desc[i].flags = DDSD_SKY_DIMENSIONS;
         if (width > 640)
             backdrop_desc[i].width = 640;
         else

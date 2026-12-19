@@ -281,9 +281,9 @@ void finish_start_flic(void)
     remaining = finish_flic.length;
     while (remaining > 0) {
         n = remaining;
-        if (n > 0x40000)
-            n = 0x40000;
-        fread(p, n, 1, f);
+        if (n > END_FLIC_BLOCK_BYTES)
+            n = END_FLIC_BLOCK_BYTES;
+        fread(p, n, 1, f); /* Even a short read advances progress by the requested count. */
         p += n;
         remaining -= n;
         progress = (finish_flic.length - remaining) * 400.0f / finish_flic.length + 100;
@@ -339,28 +339,28 @@ int finish_run_flic(void)
     float amount;
     if (!finish_pixels || FLIC_IsDone(&finish_flic))
         return 1;
-    if (flic_frame == 210) {
+    if (flic_frame == FLASH_START_FRAME) {
         read_palette(fliclut);
         pause_time = 0;
     }
-    if (flic_frame >= 210 && flic_frame < 233) {
-        amount = (flic_frame - 210) * (1.0f / 23);
+    if (flic_frame >= FLASH_START_FRAME && flic_frame < FLASH_PEAK_FRAME) {
+        amount = (flic_frame - FLASH_START_FRAME) * (1.0f / 23);
         flash_palette(fliclut, amount);
     }
-    if (flic_frame == 233) {
+    if (flic_frame == FLASH_PEAK_FRAME) {
         if (!pause_time) {
             pause_time = 30;
             flash_palette(fliclut, 1);
         }
-        pause_time -= g_timing.g_frame_ticks;
+        pause_time -= g_timing.ticks;
         if (pause_time > 0) {
             timer_frame();
             return 0;
         }
         pause_time = 0;
     }
-    if (flic_frame >= 233 && flic_frame <= 260) {
-        amount = (260 - flic_frame) * (1.0f / 28);
+    if (flic_frame >= FLASH_PEAK_FRAME && flic_frame <= FLASH_END_FRAME) {
+        amount = (FLASH_END_FRAME - flic_frame) * (1.0f / 28);
         flash_palette(fliclut, amount);
     }
     if (flic_frame == 1)

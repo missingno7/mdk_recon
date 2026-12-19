@@ -2,7 +2,7 @@
 #include "xform3d.h"
 
 enum {
-    CLIP_TOP = 1, CLIP_BOTTOM = 2, CLIP_RIGHT = 4,
+    CLIP_Y_MAX = 1, CLIP_Y_MIN = 2, CLIP_RIGHT = 4,
     CLIP_LEFT = 8, CLIP_NEAR = 16
 };
 
@@ -13,7 +13,7 @@ void d3d_submit_line(Point3D2D *, Point3D2D *, int, int);
 void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
 {
     float fraction;
-    struct {
+    struct { /* Keep the two clipped points in this order to preserve the original stack layout. */
         Point3D2D second, first;
     } clipped;
     Point3D2D *saved;
@@ -63,9 +63,9 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
             else if (b->x > b->z)
                 b->clipflags = CLIP_RIGHT;
             else if (b->y > b->z)
-                b->clipflags = CLIP_TOP;
+                b->clipflags = CLIP_Y_MAX;
             else if (b->y < -b->z)
-                b->clipflags = CLIP_BOTTOM;
+                b->clipflags = CLIP_Y_MIN;
             else {
                 b->clipflags = 0;
                 xform_pt3D2D(b);
@@ -83,9 +83,9 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
             b->z = -b->x;
             weight_b *= fraction;
             if (b->y > b->z)
-                b->clipflags = CLIP_TOP;
+                b->clipflags = CLIP_Y_MAX;
             else if (b->y < -b->z)
-                b->clipflags = CLIP_BOTTOM;
+                b->clipflags = CLIP_Y_MIN;
             else {
                 b->clipflags = 0;
                 xform_pt3D2D(b);
@@ -103,9 +103,9 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
             b->z = b->x;
             weight_b *= fraction;
             if (b->y > b->z)
-                b->clipflags = CLIP_TOP;
+                b->clipflags = CLIP_Y_MAX;
             else if (b->y < -b->z)
-                b->clipflags = CLIP_BOTTOM;
+                b->clipflags = CLIP_Y_MIN;
             else {
                 b->clipflags = 0;
                 xform_pt3D2D(b);
@@ -113,8 +113,8 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
             clip = a->clipflags | b->clipflags;
         }
 
-        if (clip & CLIP_TOP) {
-            if (a->clipflags & CLIP_TOP) {
+        if (clip & CLIP_Y_MAX) {
+            if (a->clipflags & CLIP_Y_MAX) {
                 SWAP_ENDPOINTS();
             }
             fraction = (a->z - a->y) / ((b->y - a->y) - (b->z - a->z));
@@ -127,8 +127,8 @@ void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
             clip = a->clipflags;
         }
 
-        if (clip & CLIP_BOTTOM) {
-            if (a->clipflags & CLIP_BOTTOM) {
+        if (clip & CLIP_Y_MIN) {
+            if (a->clipflags & CLIP_Y_MIN) {
                 SWAP_ENDPOINTS();
             }
             fraction = (-a->z - a->y) / ((b->y - a->y) + (b->z - a->z));

@@ -36,4 +36,8 @@ unsigned _dos_findfirst(const char *, unsigned, struct find_t *);
 unsigned _dos_findnext(struct find_t *);
 unsigned _dos_findclose(struct find_t *);
 
+/* Cache alias header layout. */
+#define CACHE_HEADER_BYTES 256
+#define CACHE_NAME_OFFSET 4
+
 #endif

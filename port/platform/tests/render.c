@@ -70,9 +70,9 @@ void test_render(void)
     palette[3] = palette[7] = 255;
     write_palette(0, 256, palette);
     set_palette(palette, 3);
-    materials.active_textures = &entry;
-    materials.main = &mat;
-    materials.main_count = 1;
+    materials.matdefindx = &entry;
+    materials.matdeflist = &mat;
+    materials.nummatdefs = 1;
     texture_start_level();
     setup_material_textures(3);
     assert(mat.texture);

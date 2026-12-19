@@ -4,7 +4,8 @@
 
 static void apply_texture_delta(byte *pixels, byte *control, byte *data);
 
-/* 0042d9c0 */
+/* The pixels are followed by a float frame number, then relative offsets for the control streams and
+ * data streams. */
 void texture_set_frame(matdef *material, int relative, float frame)
 {
     int frames = material->opts >> 16;
@@ -48,6 +49,8 @@ static void apply_texture_delta(byte *pixels, byte *control, byte *data)
     int runs;
     int bytes;
 
+    /* The stream begins with a 16-bit skip and run count. Each run has an 8-bit copy count and skip,
+     * measured in four-byte units. */
     pixels += *(unsigned short *)control * 4;
     control += sizeof(unsigned short);
     runs = *(unsigned short *)control;

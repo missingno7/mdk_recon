@@ -2,6 +2,8 @@
 #include <string.h>
 #include "mdkmem.h"
 
+#define COLOUR_DEPTH 7
+
 #define NODE_COUNT 1352
 
 #pragma pack(1)
@@ -84,7 +86,7 @@ void insert_colour(ColourNode *node, Colour *colour, int index)
 {
     int octant, step;
     ColourNode *child;
-    while (node->depth != 7) {
+    while (node->depth != COLOUR_DEPTH) {
         octant = 0;
         if (colour->r >= node->r) octant = 1;
         if (colour->g >= node->g) octant |= 2;

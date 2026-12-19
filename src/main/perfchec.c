@@ -16,7 +16,7 @@ static float perf_angle = 0;
 
 #define CLIP(v,lo,hi) if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi)
 
-/* The D3D build transforms and sorts the triangles without submitting them. */
+/* Startup speed test for 486-class CPUs. The D3D build sorts triangles without submitting them. */
 /* Declaration order affects stack offsets for these equal-sized locals. */
 static void speed_grid(void)
 {
@@ -75,7 +75,7 @@ static void speed_grid(void)
     }
 }
 
-/* Preserve the two __LINE__ values in the retail allocation diagnostics. */
+/* Keep the allocation at line 142 and release at line 211 for the original diagnostics. */
 
 
 
@@ -152,7 +152,7 @@ float measure_speed(void)
     perf_texture.opts = 0;
     perf_texture.bitmap = perf_pixels;
     perf_texture.distance.signature = 0x5a0e1bca;
-    perf_texture.lookup.xmask = 255;
+    perf_texture.mmask.xmask = 255;
     perf_texture.ymask = 0xffffff00;
     perf_texture.mmask2.ymask = 0xff00;
 
@@ -171,10 +171,10 @@ float measure_speed(void)
         perf_elapsed += g_timing.g_frame_dt;
         interval += g_timing.g_frame_dt;
         ++perf_frames;
-        perf_time += g_timing.scale;
+        perf_time += g_timing.raw_ticks;
         average = perf_time / perf_frames;
-        if (average <= 0.1) average = 0.1;
-        speed = 125.0 / average;
+        if (average <= SPEED_MIN_AVERAGE) average = SPEED_MIN_AVERAGE;
+        speed = SPEED_INDEX_SCALE / average;
         sprintf(text, "%d", (int)(speed + 0.5));
         gf_text_smallleft(0, 300, 300, text);
         minutes = perf_elapsed * (1.0 / 60);

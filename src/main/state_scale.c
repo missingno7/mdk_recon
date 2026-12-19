@@ -19,16 +19,16 @@ void restore_stereo_camera(void)
 
 void set_eye(int eye)
 {
-    float shift = eye_separation * eye;
-    VIEW.vrp.x += VIEW.norm_mat[0][0] * shift;
-    VIEW.vrp.y += VIEW.norm_mat[0][1] * shift;
-    VIEW.vrp.z += VIEW.norm_mat[0][2] * shift;
+    float eye_shift = eye_separation * eye;
+    VIEW.vrp.x += VIEW.norm_mat[0][0] * eye_shift;
+    VIEW.vrp.y += VIEW.norm_mat[0][1] * eye_shift;
+    VIEW.vrp.z += VIEW.norm_mat[0][2] * eye_shift;
 
     stereo_offset = eye * stereo_distance;
-    shift = stereo_offset * (1.0f / 600.0f);
-    VIEW.orth_mat[0][0] += VIEW.orth_mat[2][0] * shift;
-    VIEW.orth_mat[0][1] += VIEW.orth_mat[2][1] * shift;
-    VIEW.orth_mat[0][2] += VIEW.orth_mat[2][2] * shift;
+    eye_shift = stereo_offset * (1.0f / 600.0f);
+    VIEW.orth_mat[0][0] += VIEW.orth_mat[2][0] * eye_shift;
+    VIEW.orth_mat[0][1] += VIEW.orth_mat[2][1] * eye_shift;
+    VIEW.orth_mat[0][2] += VIEW.orth_mat[2][2] * eye_shift;
 
     VIEW.orth_mat[0][3] = -(VIEW.orth_mat[0][0] * VIEW.vrp.x +
                             VIEW.orth_mat[0][1] * VIEW.vrp.y +

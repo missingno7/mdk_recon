@@ -1,4 +1,4 @@
-/* Inferred path main/drawbsp.c from the PC function group. */
+/* BSP visibility, object placement and triangle shattering. */
 /* DRAWBSP.CPP is the corresponding PS1 unit. The retail PC path is inferred. */
 #include "state.h"
 #include <math.h>
@@ -6,6 +6,36 @@
 #include "inasm.h"
 
 #include "fields.h"
+
+/* Triangle visibility and outline flags. */
+#define TRI_HIDDEN 0x10
+#define TRI_OUTLINE 0x800000
+#define TRI_EDGE_12 0x100000
+#define TRI_EDGE_23 0x200000
+#define TRI_EDGE_13 0x400000
+
+/* BSP object sort flags and capacity. */
+#define BSPOBJ_SORT_AS_ONE 1
+#define BSPOBJ_LINE_FLAGS 6
+#define BSPOBJ_SPLIT_LINE 4
+#define BSPOBJ_WITH_PLAYER 8
+#define DRAW_OBJECT_LAST_SLOT 191
+
+/* Script operations for triangle groups. */
+#define BSP_GROUP_HIDE_BOTH 0
+#define BSP_GROUP_SHOW_BOTH 1
+#define BSP_GROUP_HIDE_DRAW 2
+#define BSP_GROUP_SHOW_DRAW 3
+#define BSP_GROUP_DISABLE_COLLISION 4
+#define BSP_GROUP_ENABLE_COLLISION 5
+
+/* Group hit flags and lifetime units. */
+#define BSP_HIT_GROUPS 16
+#define BSP_HIT_REVEAL 0x80
+#define BSP_HIT_COUNT 0x40
+#define BSP_HIT_REPORT 0x20
+#define TICKS_PER_SECOND 30.0f
+
 int force_edge_color = 0;
 static BspObject **dampobjlist = 0;
 static Point3D2D *vertlist;
@@ -13,7 +43,10 @@ static int nobjs;
 static BspNode *nodelist;
 static Triangle *trilist;
 static Point3D *vrp;
+
 static BspObject *objlist;
+/* front and node are unused by draw_trilist. The traversal supplies them as part of the original
+ * signature. */
 void draw_trilist(int front, int count, int start, BspNode *node)
 {
     int tn;
@@ -24,9 +57,11 @@ void draw_trilist(int front, int count, int start, BspNode *node)
         Point3D2D *p[3];
         int colour, edge;
 
-        if (tri->extra.flags & 0x10)
+        if (tri->extra.flags & TRI_HIDDEN)
             continue;
         colour = tri->matindx;
+        /* The original records the per-triangle floor state even though this build has no rendering
+         * consumer for it. */
         FIELD(tri_is_floor) = (tri->extra.flags & 1) ? FIELD(camera_noroll) != 0 : 0;
         p[0] = vertlist + tri->t1;
         p[1] = vertlist + tri->t2;
@@ -37,7 +72,7 @@ void draw_trilist(int front, int count, int start, BspNode *node)
             draw_line_3d(p[1], p[2], force_edge_color);
             draw_line_3d(p[2], p[0], force_edge_color);
         }
-        if ((tri->extra.flags & 0x800000) && FIELD(drawscreen)) {
+        if ((tri->extra.flags & TRI_OUTLINE) && FIELD(drawscreen)) {
             edge = 1;
             if (colour < 0) {
                 if (colour > -256)
@@ -45,11 +80,11 @@ void draw_trilist(int front, int count, int start, BspNode *node)
                 else
                     edge = colour;
             }
-            if (tri->extra.flags & 0x100000)
+            if (tri->extra.flags & TRI_EDGE_12)
                 draw_line_3d(p[0], p[1], edge);
-            if (tri->extra.flags & 0x200000)
+            if (tri->extra.flags & TRI_EDGE_23)
                 draw_line_3d(p[1], p[2], edge);
-            if (tri->extra.flags & 0x400000)
+            if (tri->extra.flags & TRI_EDGE_13)
                 draw_line_3d(p[0], p[2], edge);
         }
     }
@@ -62,7 +97,7 @@ void DrawObjects(BspObject *first, int sorttype)
         DRAW_ClearPolyList();
         DRAW_PushVertexSpaceState();
         for (; first; first = first->next) {
-            if (first->flags & 1)
+            if (first->flags & BSPOBJ_SORT_AS_ONE)
                 DRAW_CreateDummyPolyInList(first);
             else
                 first->func(first);
@@ -174,17 +209,17 @@ void BSP_PlaceObjects(BspNode *in_dnodelist, int in_nobjs, BspObject *in_objlist
         obj = &in_objlist[n];
         node = in_dnodelist;
         nodeid = 0;
-        if ((obj->flags & 8) && dampobjlist) {
+        if ((obj->flags & BSPOBJ_WITH_PLAYER) && dampobjlist) {
             BSP_PutObjectAtNode(obj, (void **)dampobjlist, dampnode);
             continue;
         }
         /* Line objects can straddle the plane. Keep the piece at the first endpoint. */
-        if (obj->flags & 6) {
+        if (obj->flags & BSPOBJ_LINE_FLAGS) {
             while (node) {
                 inasm_MAT_planedist(&obj->bbox.min, &node->pln, &first);
                 inasm_MAT_planedist(&obj->bbox.max, &node->pln, &second);
                 if (first * second < 0.0) {
-                    if ((obj->flags & 4) && in_nobjs < 191) {
+                    if ((obj->flags & BSPOBJ_SPLIT_LINE) && in_nobjs < DRAW_OBJECT_LAST_SLOT) {
                         split = in_objlist + in_nobjs;
                         *split = *obj;
                         xget_inter(first, &obj->bbox.min, &obj->bbox.max,
@@ -270,6 +305,7 @@ negative:
                 } else {
                     /* Test the box corner furthest across the plane from its centre. */
                     second = node->pln.D;
+                    /* The bound tests use the original mix of float and double comparisons. */
                     if (node->pln.A * (double)first < 0.0)
                         second += obj->bbox.max.x * node->pln.A;
                     else
@@ -287,7 +323,7 @@ negative:
                         goto negative;
                     } else {
                         if (GAME_STATE.bsp_split_aliens && obj->func == draw_alien &&
-                            obj->partflags && in_nobjs < 191) {
+                            obj->partflags && in_nobjs < DRAW_OBJECT_LAST_SLOT) {
                             badguy *model;
                             Point3D part_centre;
                             int i;
@@ -326,6 +362,8 @@ negative:
                             }
                             if (obj->partflags) {
                                 if (splitparts) {
+                                    /* The empty box starts with opposite extreme bounds so each axis can
+                                     * grow to fit the first point. */
                                     obj->bbox.min.z = 90000000.0f;
                                     obj->bbox.max.z = -90000000.0f;
                                     obj->bbox.min.x = obj->bbox.min.y = obj->bbox.min.z;
@@ -437,27 +475,27 @@ void bsp_set_vis(int no, int onoff, int ntris, Triangle *tris)
         return;
     no <<= 24;
     switch (onoff) {
-    case 2:
+    case BSP_GROUP_HIDE_DRAW:
         tri = tris;
-        SET_GROUP_FLAGS(|= 0x10);
+        SET_GROUP_FLAGS(|= TRI_HIDDEN);
         return;
-    case 3:
+    case BSP_GROUP_SHOW_DRAW:
         tri = tris;
-        SET_GROUP_FLAGS(&= ~0x10);
+        SET_GROUP_FLAGS(&= ~TRI_HIDDEN);
         return;
-    case 4:
+    case BSP_GROUP_DISABLE_COLLISION:
         tri = tris;
-        SET_GROUP_FLAGS(|= 0x20);
+        SET_GROUP_FLAGS(|= TRI_NO_COLLISION);
         return;
-    case 5:
+    case BSP_GROUP_ENABLE_COLLISION:
         tri = tris;
-        SET_GROUP_FLAGS(&= ~0x20);
+        SET_GROUP_FLAGS(&= ~TRI_NO_COLLISION);
         return;
-    case 0:
+    case BSP_GROUP_HIDE_BOTH:
         tri = tris;
         SET_GROUP_FLAGS(|= 0x30);
         return;
-    case 1:
+    case BSP_GROUP_SHOW_BOTH:
     default:
         tri = tris;
         SET_GROUP_FLAGS(&= ~0x30);
@@ -470,6 +508,8 @@ void bsp_setcolour(int no, short newcolour, arena_struct *arena)
     Triangle *tri;
     int tn;
 
+    /* The original shifts the supplied group byte without the range check used by the other group
+     * routines. */
     no <<= 24;
     tri = arena->tris;
     for (tn = 0; tn < arena->ntris; tn++, tri++)
@@ -565,6 +605,7 @@ void bsp_shatter(int no, float secs, float area, arena_struct *arena, float spee
             p[1] = arena->verts + tri->t2;
             p[2] = arena->verts + tri->t3;
             for (i = 0; i < 3; i++) {
+                /* The original checks a maximum only when the same value does not lower the minimum. */
                 if (p[i]->x < bbox.min.x)
                     bbox.min.x = p[i]->x;
                 else if (p[i]->x > bbox.max.x)
@@ -607,6 +648,7 @@ void bsp_shatter(int no, float secs, float area, arena_struct *arena, float spee
     }
 }
 
+/* The recursive shatter paths share scratch values. Each level keeps its saved split point on the stack. */
 void bsp_shattertriangle(Point3D *p1, Point3D *p2, Point3D *p3, Triangle *me)
 {
     Point3D l1;
@@ -643,12 +685,12 @@ void bsp_shattertriangle(Point3D *p1, Point3D *p2, Point3D *p3, Triangle *me)
         SHATTER_SPEED(l3, l2, d1, d2);
         if (me->matindx < 0)
             t = CHUNK_CreateTriangle((chunk *)&bsphitarena->chunk, p1, p2, p3,
-                me->matindx, &l3, d1, &null_uv, &null_uv, &null_uv, materials.active_textures);
+                me->matindx, &l3, d1, &null_uv, &null_uv, &null_uv, materials.matdefindx);
         else
             t = CHUNK_CreateTriangle((chunk *)&bsphitarena->chunk, p1, p2, p3,
-                -1024, &l3, d1, &null_uv, &null_uv, &null_uv, materials.active_textures);
+                -1024, &l3, d1, &null_uv, &null_uv, &null_uv, materials.matdefindx);
         if (t)
-            t->life = (int)(bsphitlife * 30.0f);
+            t->life = (int)(bsphitlife * TICKS_PER_SECOND);
         else
             quitshatter = 1;
     }
@@ -702,7 +744,7 @@ void bsp_shattertriangle_UV(Point3D *p1, Point3D *p2, Point3D *p3, Triangle *me,
         t = CHUNK_CreateTriangle((chunk *)&bsphitarena->chunk, p1, p2, p3,
             me->matindx, &l3, d1, t1, t2, t3, matlkup);
         if (t)
-            t->life = (int)(bsphitlife * 30.0f);
+            t->life = (int)(bsphitlife * TICKS_PER_SECOND);
         else
             quitshatter = 1;
     }
@@ -750,18 +792,18 @@ int BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind,
 
     if (tri->extra.flags & GROUP_MASK) {
         thit = (tri->extra.flags >> 24) - 1;
-        if (thit < 16) {
+        if (thit < BSP_HIT_GROUPS) {
             if (arena->bspcolflg[thit] & hitkind) {
-                if (arena->bspcolflg[thit] & 0x80) {
+                if (arena->bspcolflg[thit] & BSP_HIT_REVEAL) {
                     arena->bspvisoff3 |= 1U << (thit + 1);
                     bsp_set_vis(thit + 1, 3, arena->ntris, arena->tris);
                 }
-                if (arena->bspcolflg[thit] & 0x40) {
+                if (arena->bspcolflg[thit] & BSP_HIT_COUNT) {
                     causehit = 1;
                     if (!damage)
                         damage = causehit;
                 }
-                if (arena->bspcolflg[thit] & 0x20)
+                if (arena->bspcolflg[thit] & BSP_HIT_REPORT)
                     ret |= 2;
             }
             if (arena->bspviscmd[thit] && ((arena->bspvisflg[thit] & hitkind) || causehit)) {

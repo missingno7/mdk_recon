@@ -17,7 +17,7 @@ typedef struct TextureSlot {
     int width, height, options, stride;
     const byte *pixels, *palette;
     float inv_width, inv_height;
-    int loaded_frame;
+    int used_in_scene;
 } TextureSlot;
 #endif
 

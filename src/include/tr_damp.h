@@ -57,8 +57,8 @@ byte *anim_step_dir(Animation *, int, int *);
 byte *damp_run_anim_frame(Animation *, int, int *);
 void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags);
 
-#define TICKS g_timing.g_frame_ticks
-#define DT g_timing.g_frame_dt_ticks
+#define TICKS g_timing.ticks
+#define DT g_timing.dt_ticks
 #define SECONDS g_timing.g_frame_dt
 #define ANIM(x) ((Animation *)anim_##x)
 #define COUNT(x) (ANIM(x)->frames)

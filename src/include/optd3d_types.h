@@ -7,6 +7,14 @@
 
 #include "glass.h"
 
+/* Texture size bits in renderer_options. */
+#define OPT_SIZE_SHIFT 30
+#define OPT_SIZE_STEP 0x40000000UL
+
+/* Timed stages of the Direct3D test. */
+#define D3D_STAGE_SECONDS 2.0
+#define D3D_STAGE_LIMIT 8
+
 extern unsigned long renderer_options, device_caps;
 extern int max_texture_size;
 #include <fields.h>

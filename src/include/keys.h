@@ -4,7 +4,7 @@
 enum {
     KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN,
     KEY_LEFT_HELD, KEY_RIGHT_HELD, KEY_UP_HELD, KEY_DOWN_HELD,
-    KEY_BACK, KEY_ENTER, KEY_ENTER_DOWN, KEY_ANY,
+    KEY_ESCAPE, KEY_ENTER, KEY_ENTER_DOWN, KEY_ANY,
     KEY_D, KEY_F, KEY_G, KEY_J,
     KEY_APOSTROPHE, KEY_NO, KEY_P, KEY_Q_DOWN,
     KEY_S, KEY_T, KEY_W_DOWN, KEY_YES,
@@ -25,7 +25,7 @@ typedef union {
     struct {
         int left1, right1, up1, down1, left, right, up, down;
         int escape_key, enter1, enter, skip_key;
-        int dkey1, debug_key1, gkey1, jkey1, aposkey1, nokey1, pause_key, qkey;
+        int dkey1, fkey1, gkey1, jkey1, aposkey1, nokey1, pause_key, qkey;
         int skey1, tkey1, wkey, yeskey1, eqkey1, pageup, pagedown, home, end;
         int ins, del, tab, bslash1;
         int help_key, save_key, load_key, f4, f5, f6, f7, f8, f9;

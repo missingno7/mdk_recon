@@ -1,7 +1,8 @@
 /* Inferred path main/gfx_span.c from the PC function group. */
 #include <stdlib.h>
 
-/* The callers put the full converted shade in EBX. The plotter stores BL. */
+/* The indexed line plotter receives the shade in EBX and stores BL.
+ * This entry is unused by the PC frame path. */
 void screen_plot(int, int, int);
 /* Mac traceback gfx_line_fade__Fiiiiii, PC entry 00416d00. */
 void gfx_line_fade(int shade1, int shade2, int x1, int y1, int x2, int y2)

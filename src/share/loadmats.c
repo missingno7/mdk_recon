@@ -23,7 +23,7 @@
 void load_mat_table_mem(byte *archive, int *count, matdef **result,
                               Allocate alloc)
 {
-    int n, value, shift, width, height, flags, offset, type;
+    int n, value, shift, width, height, flags, offset, option_high_word;
     int i;
     matdef *m;
     byte *p, *data;
@@ -56,13 +56,13 @@ void load_mat_table_mem(byte *archive, int *count, matdef **result,
         flags = *(int *)p;
         p += 4;
 
-        if (flags == -1)
+        if (flags == MAT_HEIGHT_ONLY)
         {
             value = *(int *)p;
             p += 4;
             p += 8;
 
-            m[i].opts = -1;
+            m[i].opts = MAT_HEIGHT_ONLY;
             m[i].ysize = value;
         }
         else
@@ -81,23 +81,23 @@ void load_mat_table_mem(byte *archive, int *count, matdef **result,
              * The DOS reader also tests the two flags separately. */
             if (flags & 0x10000)
             {
-                type = ((unsigned short *)data)[0];
+                option_high_word = ((unsigned short *)data)[0];
                 width = ((unsigned short *)data)[2];
                 height = ((unsigned short *)data)[3];
                 data += 8;
 
                 flags &= 0xffff;
-                flags |= type << 16;
+                flags |= option_high_word << 16; /* The promoted signed value can overflow. */
             }
             else if (flags & 0x20000)
             {
-                type = ((unsigned short *)data)[0];
+                option_high_word = ((unsigned short *)data)[0];
                 width = ((unsigned short *)data)[2];
                 height = ((unsigned short *)data)[3];
                 data += 8;
 
                 flags &= 0xffff;
-                flags |= type << 16;
+                flags |= option_high_word << 16;
             }
             else
             {
@@ -121,12 +121,12 @@ void load_mat_table_mem(byte *archive, int *count, matdef **result,
             m[i].opts = flags;
             m[i].bitmap = data;
 
-            m[i].lookup.xmask = (1 << shift) - 1;
-            m[i].ymask = ~m[i].lookup.xmask;
+            m[i].mmask.xmask = (1 << shift) - 1;
+            m[i].ymask = ~m[i].mmask.xmask;
 
             if (m[i].xsize == m[i].ysize)
             {
-                m[i].mmask2.ymask = m[i].lookup.xmask << shift;
+                m[i].mmask2.ymask = m[i].mmask.xmask << shift;
             }
             else if (m[i].ysize <= 16)
             {
@@ -159,7 +159,7 @@ void load_mat_table_mem(byte *archive, int *count, matdef **result,
 
             /* The backend sees both masks before they are cleared. */
             create_texture(&m[i]);
-            m[i].lookup.xmask = m[i].mmask2.ymask = 0;
+            m[i].mmask.xmask = m[i].mmask2.ymask = 0;
         }
     }
 
@@ -194,10 +194,10 @@ void load_mats_level_mem(char *name, Allocate alloc)
 {
     memset(&materials, 0, sizeof(materials));
 
-    read_bin_file_level_mem(name, &materials.archive, alloc);
+    read_bin_file_level_mem(name, &materials.matdata, alloc);
 
-    load_mat_table_mem(materials.archive, &materials.main_count,
-                             &materials.main, alloc);
+    load_mat_table_mem(materials.matdata, &materials.nummatdefs,
+                             &materials.matdeflist, alloc);
 
     fallback_material = NULL;
 }
@@ -206,10 +206,10 @@ void load_mats_levelx_mem(char *path, char *name, Allocate alloc)
 {
     memset(&materials, 0, sizeof(materials));
 
-    read_bin_file_levelx_mem(path, name, &materials.archive, alloc);
+    read_bin_file_levelx_mem(path, name, &materials.matdata, alloc);
 
-    load_mat_table_mem(materials.archive, &materials.main_count,
-                             &materials.main, alloc);
+    load_mat_table_mem(materials.matdata, &materials.nummatdefs,
+                             &materials.matdeflist, alloc);
 
     fallback_material = NULL;
 }
@@ -218,9 +218,9 @@ void free_mats(void)
 {
     int i;
 
-    for (i = 0; i < materials.main_count; i++)
+    for (i = 0; i < materials.nummatdefs; i++)
     {
-        release_texture(&materials.main[i]);
+        release_texture(&materials.matdeflist[i]);
     }
 
     memset(&materials, 0, sizeof(materials));
@@ -231,11 +231,11 @@ void free_omats(void)
 {
     int i;
 
-    if (materials.arena)
+    if (materials.matdefolist)
     {
-        for (i = 0; i < materials.arena_count; i++)
+        for (i = 0; i < materials.nummatodefs; i++)
         {
-            release_texture(&materials.arena[i]);
+            release_texture(&materials.matdefolist[i]);
         }
 
         /* Blank lines retain the file and line annotations of the retail build. */
@@ -269,16 +269,16 @@ void free_omats(void)
 
 
 
-        mem_free(materials.arena, SOURCE, __LINE__);
+        mem_free(materials.matdefolist, SOURCE, __LINE__);
     }
 
-    materials.arena_count = 0;
-    materials.arena = NULL;
+    materials.nummatodefs = 0;
+    materials.matdefolist = NULL;
 }
 
 matdef *get_materials(void)
 {
-    return materials.main;
+    return materials.matdeflist;
 }
 
 matdef *mat_find_mat(char *name)
@@ -286,8 +286,8 @@ matdef *mat_find_mat(char *name)
     matdef *m;
     int i;
 
-    m = materials.main;
-    for (i = 0; i < materials.main_count; i++, m++)
+    m = materials.matdeflist;
+    for (i = 0; i < materials.nummatdefs; i++, m++)
         if (strmatch(name, m->name))
         {
             return m;
@@ -303,16 +303,16 @@ matdef *mat_find_mat_fromall(char *name)
     int i;
     char message[100];
 
-    m = materials.main;
-    for (i = 0; i < materials.main_count; i++, m++)
+    m = materials.matdeflist;
+    for (i = 0; i < materials.nummatdefs; i++, m++)
         if (strmatch(name, m->name))
         {
             return m;
         }
 
     /* Search arena textures only after the main list. */
-    m = materials.arena;
-    for (i = 0; i < materials.arena_count; i++, m++)
+    m = materials.matdefolist;
+    for (i = 0; i < materials.nummatodefs; i++, m++)
         if (strmatch(name, m->name))
         {
             return m;
@@ -359,24 +359,24 @@ void fix_mat_lookup_x(int count, char *names, matdef ***result, int warn)
         lookup = MemAllocMsg(count * sizeof(matdef *), "matlkup", SOURCE, __LINE__);
         *result = lookup;
     }
-
-    if (!materials.main_count) {
+    /* The original returns before searching the arena table if the main table is empty. */
+    if (!materials.nummatdefs) {
         memset(lookup, 0, count * sizeof(matdef *));
         return;
     }
 
     name = names;
     for (i = 0; i < count; i++) {
-        m = materials.main;
-        for (j = 0; j < materials.main_count; j++, m++)
+        m = materials.matdeflist;
+        for (j = 0; j < materials.nummatdefs; j++, m++)
             if (strmatch(name, m->name))
                 break;
-        if (j == materials.main_count) {
-            m = materials.arena;
-            for (j = 0; j < materials.arena_count; j++, m++)
+        if (j == materials.nummatdefs) {
+            m = materials.matdefolist;
+            for (j = 0; j < materials.nummatodefs; j++, m++)
                 if (strmatch(name, m->name))
                     break;
-            if (j == materials.arena_count) {
+            if (j == materials.nummatodefs) {
                 if (warn) {
                     sprintf(message, "Texture %s not in material list", name);
                     debug_error(message);
@@ -385,7 +385,7 @@ void fix_mat_lookup_x(int count, char *names, matdef ***result, int warn)
             }
         }
         lookup[i] = m;
-        name += 10;
+        name += MAT_LOOKUP_NAME_BYTES;
     }
 }
 
@@ -401,6 +401,6 @@ void fix_mat_lookup_err(int count, char *names, matdef ***result)
 
 void arena_register_textures(byte *archive)
 {
-    load_mat_table_mem(archive, &materials.arena_count,
-                             &materials.arena, NULL);
+    load_mat_table_mem(archive, &materials.nummatodefs,
+                             &materials.matdefolist, NULL);
 }

@@ -206,12 +206,12 @@ void read_bin_lbm_cd(const char *name, int *outWidth, int *outHeight, byte **out
     n = fread(palette, 1, 768, fp);
     if (n != 768)
         file_io_error(name);
-    n = fread(&dim, 2, 1, fp);
+    n = fread(&dim, 2, 1, fp); /* Short reads leave the original dimension variables in use. */
     *outWidth = width = dim;
     n = fread(&dim, 2, 1, fp);
     *outHeight = height = dim;
 
-
+    /* The unsigned short dimensions multiply as signed ints under the PC ABI. */
     *outPixels = pixels = MemAllocMsg(width * height, "bm", SOURCE, __LINE__);
     if (!pixels)
         QuitGame(1);
@@ -440,7 +440,7 @@ void readBinAlloc(const char *name, byte **out, Allocate alloc)
         }
         file_open_error(name);
     }
-    if (fread(&size, sizeof(size), 1, fp) != 1)
+    if (fread(&size, sizeof(size), 1, fp) != 1) /* Size excludes the size word itself. */
         file_io_error(name);
     *out = data = alloc(size);
     if (fread(data, 1, size, fp) != size)

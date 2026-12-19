@@ -136,6 +136,8 @@ struct D3DExecuteBuffer {
 };
 
 #pragma pack(1)
+/* The device view aliases the renderer's Batch layout. The header pointer slots represent triangle,
+ * line, point and process-vertices instructions in that order. */
 typedef struct {
     D3DExecuteBuffer *buffer;
     ExecuteBufferDesc lock;
@@ -170,9 +172,9 @@ enum {
     FORMAT_ARGB1555 = 8, FORMAT_ARGB4444 = 16,
     TEXTURE_POW2 = 2, TEXTURE_TRANSPARENCY = 8, TEXTURE_SQUARE = 0x20,
     BLEND_MODULATE_ALPHA = 8,
-    CAP_LINEAR_FILTER = 1, CAP_ALPHA_STIPPLE = 2, CAP_ALPHA_BLEND = 4,
-    CAP_FLAT_ALPHA = 0x10, CAP_SMOOTH_ALPHA = 0x20, CAP_SUBPIXEL = 0x40,
-    CAP_TEXTURES = 0x20000
+    OPT_BILINEAR = 1, OPT_SMOOTH_STREAM = 2, OPT_TEXTURE_ALPHA = 4,
+    OPT_STIPPLED_ALPHA = 0x10, OPT_BLENDED_ALPHA = 0x20, OPT_SUBPIXEL = 0x40,
+    OPT_SCREEN_FADES = 0x20000
 };
 
 extern int scene_count, force_hel;

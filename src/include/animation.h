@@ -4,7 +4,7 @@
 #pragma pack(1)
 typedef struct {
     int frames;
-    int offset[1];              /* One relative offset for each frame. */
+    int offset[1]; /* One relative offset per sprite frame in this variable-length tail. */
 } Animation;
 #pragma pack()
 

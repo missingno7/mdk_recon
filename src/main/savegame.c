@@ -194,7 +194,7 @@ int SAVE_WriteOpen(const char *name)
     fwrite(&checksum, 1, sizeof(checksum), saveFile);
     return 1;
 }
-
+/* The checksum sums stored payload bytes after the stream transformation. It excludes the outer header. */
 void putByte(int value)
 {
     if (cipher.key || cipher.step) {
@@ -299,7 +299,7 @@ int openDemoSave(char *name)
 
 int getByte(void)
 {
-    int value = fgetc(saveFile);
+    int value = fgetc(saveFile); /* Trust checkSave to verify the complete payload. */
     if (cipher.key || cipher.step) {
         value ^= cipher.key;
         cipher.key += cipher.step;
@@ -399,7 +399,7 @@ int SAVE_ReadPacket(unsigned, void *);
 Packet *SAVE_GetPacket(unsigned);
 void SAVE_StopDemoPlayback(void);
 alien_data *findAlien(int);
-
+/* PC pointer slots are 32-bit. Offsets and numeric IDs encode null differently. */
 #define ENCODE_PTR(type, p, base) ((type)relativeOffset((unsigned)(p), (unsigned)(base)))
 #define DECODE_PTR(type, p, base) ((type)CREATE_PTR((unsigned)(p), (unsigned)(base)))
 #define STORE_ID(p) ((p) = (alien_data *)((p) ? (p)->saveId : 0))
@@ -450,7 +450,7 @@ void storeAlien(alien_data *a)
 
 void SAVE_WriteTravData(void)
 {
-    int i, id, n;
+    int i, id, list_count;
     arena_struct *arena;
     alien_data *a;
     Fan *fan;
@@ -513,14 +513,14 @@ void SAVE_WriteTravData(void)
         arena = &ARENAS[i];
         saved = *arena;
         /* Reuse the two geometry counts for the lists following AREN. */
-        n = 0;
+        list_count = 0;
         for (a = arena->alive_alien; a; a = a->next)
-            n++;
-        saved.nverts = n;
-        n = 0;
+            list_count++;
+        saved.nverts = list_count;
+        list_count = 0;
         for (fan = arena->fans; fan; fan = fan->next)
-            n++;
-        saved.ntris = n;
+            list_count++;
+        saved.ntris = list_count;
         storeAlien(&saved.control);
         SAVE_WritePacket(PK_AREN, &saved);
         for (a = arena->alive_alien; a; a = a->next) {
@@ -550,12 +550,12 @@ void SAVE_GameData(void)
 {
     Game game;
     if (!simpleSave)
-        game.state = 1003;
+        game.state = (SAVE_FULL_BIAS + ModeTraversal);
     else if (GAME_STATE.game_state != 6)
         game.state = 3;
     else
         game.state = 6;
-    /* The PC writer leaves the reserved word untouched. */
+    /* The PC writer emits the reserved word with its stack contents intact. */
     game.level = GAME_STATE.level_index;
     game.deaths = player.deaths;
     game.air_strike = player.air_strike;
@@ -637,7 +637,7 @@ int SAVE_ReadTravData(void)
     }
     town_ticks = more.ticks;
     town_duration = more.duration;
-    last_time_left = more.duration;
+    last_time_left = more.duration; /* Restore time left from duration despite the separate saved field. */
     scope_view = more.scope;
     FIELD(frame_count) = more.loop;
     FIELD(blink_counter) = more.blink;
@@ -651,9 +651,9 @@ int SAVE_ReadTravData(void)
     if (!readSizedPacket(PK_CAME, &camera, &size))
         return 0;
     if (size != sizeof(camera)) {
-        if (size == 200)
+        if (size == sizeof(CameraView))
             camera.scale[0] = camera.scale[1] = camera.scale[2] = 1.0f;
-        else {
+        else { /* The original diagnostic prints a literal d and continues. */
             sprintf(message, "SAVE CORRUPT: CAMERA size want %d, found d", 200, size);
             show_error(message);
         }
@@ -775,11 +775,11 @@ int SAVE_ReadGameData(void)
     Game game;
     if (!SAVE_ReadPacket(PK_GAME, &game))
         return 0;
-    simpleSave = game.state < 1000;
+    simpleSave = game.state < SAVE_FULL_BIAS; /* Validation follows the live-state update. */
     if (simpleSave)
         GAME_STATE.game_state = game.state;
     else
-        GAME_STATE.game_state = game.state - 1000;
+        GAME_STATE.game_state = game.state - SAVE_FULL_BIAS;
     GAME_STATE.level_index = game.level;
     player.health = game.health;
     player.deaths = game.deaths;
@@ -907,7 +907,7 @@ int SAVE_DemoPlayback(char *fn)
     char path[256], message[256];
     if (demo.playing || demo.recording)
         return 0;
-    demo.demototalframes = demo.playbacktotalframes = 0;
+    demo.recorded_units120 = demo.playback_units120 = 0;
     sprintf(path, "demo/%s", fn);
     if (!openDemoSave(path)) {
         sprintf(message, "Cannot open demo file %s", path);
@@ -917,7 +917,7 @@ int SAVE_DemoPlayback(char *fn)
     demo.playing = 1;
     zap_framerate(&g_timing);
     if (!SAVE_ReadPacket(PK_DEMO, NULL) || !SAVE_ReadPacket(PK_KEYS, demo.data) ||
-        !SAVE_ReadPacket(PK_RATE, &g_timing.rate)) {
+        !SAVE_ReadPacket(PK_RATE, &g_timing.units120)) {
         sprintf(message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
         show_error(message);
         SAVE_StopDemoPlayback();
@@ -930,7 +930,7 @@ int SAVE_DemoPlayback(char *fn)
 void SAVE_StopDemoPlayback(void)
 {
     if (demo.playing) {
-        SAVE_WriteClose();
+        SAVE_WriteClose(); /* Playback uses the writer's cleanup. */
         demo.playing = 0;
     }
 }
@@ -942,11 +942,11 @@ void captureThumbnail(Thumbnail *thumb)
     byte *dest = &thumb->image[0][0];
     lockFrame(&pixels, &pitch);
     pitch >>= 1;
-    pixels += 44;
+    pixels += THUMB_LEFT;
     read_palette(thumb->palette);
     for (y = 0; y < 45; y++) {
         for (x = 0; x < 64; x++) {
-            colour = pixels[x * 8];
+            colour = pixels[x * THUMB_STRIDE];
             best = 0;
             for (i = 0; i < 256; i++)
                 if (abs(palette_remap[i] - colour) < abs(palette_remap[best] - colour))
@@ -1067,7 +1067,7 @@ int previewSave(char *name, Thumbnail *thumb, int *level, int *health, int *deat
 
 int probeSave(char *name)
 {
-    quietSave = 1;
+    quietSave = 1; /* Both original probe exits leave quietSave enabled. */
     if (!openSave(name))
         return 0;
     closeSave();

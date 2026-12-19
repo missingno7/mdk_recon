@@ -2,8 +2,8 @@
 #include "menu.h"
 #include "video.h"
 #include "ddraw_surface.h"
-int video_left = 20, video_top = 60;
-int previous_video_left = 20, previous_video_top = 60;
+int video_left = VIEW_LEFT, video_top = VIEW_TOP;
+int previous_video_left = VIEW_LEFT, previous_video_top = VIEW_TOP;
 extern Surface *primary_surface, *back_surface, *render_target;
 #include "fields.h"
 #include "state.h"
@@ -13,7 +13,12 @@ typedef struct { int x, y; } ScreenPos;
 #define VIDEO_POS (*(ScreenPos *)&video_left)
 #define PREVIOUS_VIDEO_POS (*(ScreenPos *)&previous_video_left)
 #include "palette_win32.h"
+
+#define PAGE_HEIGHT 480
+#define PAGE_WIDTH 640
+
 extern RGBQUAD palette_rgb[256];
+/* The two previous view positions identify the borders to clear on each page of the flip chain. */
 void move_video_view(long left, long top, long previous_left, long previous_top)
 {
     BltFx fx;
@@ -23,14 +28,15 @@ void move_video_view(long left, long top, long previous_left, long previous_top)
     if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
         primary_surface->lpVtbl->Restore(primary_surface);
 
+    /* Only the descriptor fields required by the requested DirectDraw operation are initialized. */
     fx.size = sizeof(fx);
     fx.fill_color = 0;
     min_left = VIDEO_POS.x;
     if (VIDEO_POS.x < PREVIOUS_VIDEO_POS.x) {
-        rect.left = VIDEO_POS.x + 600;
+        rect.left = VIDEO_POS.x + VIEW_WIDTH_PIXELS;
         rect.right = PREVIOUS_VIDEO_POS.x + 601;
         rect.top = VIDEO_POS.y;
-        rect.bottom = VIDEO_POS.y + 360;
+        rect.bottom = VIDEO_POS.y + VIEW_HEIGHT_PIXELS;
         strip_width = rect.right - rect.left;
         render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
     } else if (VIDEO_POS.x > PREVIOUS_VIDEO_POS.x) {
@@ -71,8 +77,8 @@ void end_frame(void)
 {
     previous_video_left = video_left;
     previous_video_top = video_top;
-    video_left = 20;
-    video_top = 60;
+    video_left = VIEW_LEFT;
+    video_top = VIEW_TOP;
     if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
         primary_surface->lpVtbl->Restore(primary_surface);
     if (GAME_STATE.double_buffer)
@@ -88,8 +94,8 @@ void present_indexed_frame(const byte *bitmap)
 
     previous_video_left = video_left;
     previous_video_top = video_top;
-    video_left = 20;
-    video_top = 60;
+    video_left = VIEW_LEFT;
+    video_top = VIEW_TOP;
     if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
         primary_surface->lpVtbl->Restore(primary_surface);
 
@@ -99,9 +105,9 @@ void present_indexed_frame(const byte *bitmap)
     src = bitmap;
     dest = desc.pixels;
     pitch = desc.pitch >> 1;
-    for (row = 0; row < 480; ++row) {
-        inasm_remap_row(dest, src, 640, palette_remap);
-        src += 640;
+    for (row = 0; row < PAGE_HEIGHT; ++row) {
+        inasm_remap_row(dest, src, PAGE_WIDTH, palette_remap);
+        src += PAGE_WIDTH;
         dest += pitch;
     }
     render_target->lpVtbl->Unlock(render_target, 0);
@@ -114,8 +120,8 @@ void present_indexed_frame(const byte *bitmap)
         src = bitmap;
         dest = desc.pixels;
         pitch = desc.pitch >> 1;
-        for (row = 0; row < 480; ++row) {
-            inasm_remap_row(dest, src, 640, palette_remap);
+        for (row = 0; row < PAGE_HEIGHT; ++row) {
+            inasm_remap_row(dest, src, PAGE_WIDTH, palette_remap);
             src += 640;
             dest += pitch;
         }
@@ -143,9 +149,10 @@ void start_frame(void)
     RECT rect;
     rect.left = video_left;
     rect.top = video_top;
-    rect.right = rect.left + 600;
-    rect.bottom = rect.top + 360;
+    rect.right = rect.left + VIEW_WIDTH_PIXELS;
+    rect.bottom = rect.top + VIEW_HEIGHT_PIXELS;
     fx.size = sizeof(fx);
+    /* The original passes a 24-bit palette colour to the 16-bit fill. */
     fx.fill_color = (palette_rgb[0].rgbRed << 16) | (palette_rgb[0].rgbGreen << 8) | palette_rgb[0].rgbBlue;
     render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
 }
@@ -155,9 +162,10 @@ void clear_frame_color(void)
     RECT rect;
     rect.left = video_left;
     rect.top = video_top;
-    rect.right = rect.left + 600;
-    rect.bottom = rect.top + 360;
+    rect.right = rect.left + VIEW_WIDTH_PIXELS;
+    rect.bottom = rect.top + VIEW_HEIGHT_PIXELS;
     fx.size = sizeof(fx);
+    /* Palette entry 16 supplies the clear colour. */
     fx.fill_color = (palette_rgb[16].rgbRed << 16) | (palette_rgb[16].rgbGreen << 8) | palette_rgb[16].rgbBlue;
     render_target->lpVtbl->Blt(render_target, &rect, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
 }
@@ -183,15 +191,17 @@ void draw_palette_span(unsigned short *dest, int color, int count)
         *dest++ = value;
 }
 
+/* This unused original routine locks the frame without unlocking it. */
 void draw_video_rows(int offset, int width, int height)
 {
+    /* The original local layout keeps pitch and destination together in that order. */
     struct {
         int pitch;
         unsigned short *dest;
     } frame;
     lockFrame(&frame.dest, &frame.pitch);
     frame.pitch >>= 1;
-    frame.dest += (offset / 600) * frame.pitch + offset % 600;
+    frame.dest += (offset / VIEW_WIDTH_PIXELS) * frame.pitch + offset % VIEW_WIDTH_PIXELS;
     while (height-- > 0) {
         draw_palette_span(frame.dest, 16, width);
         frame.dest += frame.pitch;

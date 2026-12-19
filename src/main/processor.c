@@ -3,6 +3,20 @@
 
 #include "inasm_cpu.h"
 
+/* CPU feature bits and vendor values. */
+#define CPU_FLAG_MMX 0x100
+#define CPU_FLAG_FPU 0x200
+#define CPU_FLAG_TSC 0x400
+#define CPU_VENDOR_AMD 0x20000
+#define CPU_VENDOR_UNKNOWN 0xff0000
+
+/* Cyrix configuration and identification registers. */
+#define CYRIX_CCR0 0xc0
+#define CYRIX_CCR2 0xc2
+#define CYRIX_CCR3 0xc3
+#define CYRIX_DIR0 0xfe
+#define CYRIX_DIR1 0xff
+
 typedef union {
     struct {
         unsigned max_leaf;
@@ -31,21 +45,22 @@ unsigned processor_type(void)
     result = 0;
     inasm_cpu_id(0, &info);
     if (_stricmp("GenuineIntel", info.id.vendor)) {
+        /* The original ORs the Cyrix probe result with the CPUID family. */
         if (!_stricmp("CyrixInstead", info.id.vendor))
             result = cyrix_type();
         else if (!_stricmp("AuthenticAMD", info.id.vendor))
-            result = 0x20000;
+            result = CPU_VENDOR_AMD;
         else
-            result = 0xff0000;
+            result = CPU_VENDOR_UNKNOWN;
     }
     inasm_cpu_id(1, &info);
     result |= (unsigned)info.features.signature[1] & 15u;
     if (info.features.edx & (1u << 23))
-        result |= 0x100;
+        result |= CPU_FLAG_MMX;
     if (info.features.edx & 1)
-        result |= 0x200;
+        result |= CPU_FLAG_FPU;
     if (info.features.edx & 16)
-        result |= 0x400;
+        result |= CPU_FLAG_TSC;
     return result;
 }
 
@@ -54,27 +69,27 @@ unsigned cyrix_type(void)
     unsigned char ccr3, ccr2, id;
     int has_ccr2 = 0, has_ccr3 = 0;
 
-    ccr2 = inasm_cyrix_read(0xc2);
-    inasm_cyrix_write(0xc2, ccr2 ^ 4);
-    inasm_cyrix_read(0xc0);  /* Change the bus value before reading back. */
-    if (inasm_cyrix_read(0xc2) != ccr2)
+    ccr2 = inasm_cyrix_read(CYRIX_CCR2);
+    inasm_cyrix_write(CYRIX_CCR2, ccr2 ^ 4);
+    inasm_cyrix_read(CYRIX_CCR0);  /* Change the bus value before reading back. */
+    if (inasm_cyrix_read(CYRIX_CCR2) != ccr2)
         has_ccr2 = 1;
-    inasm_cyrix_write(0xc2, ccr2);
+    inasm_cyrix_write(CYRIX_CCR2, ccr2);
 
-    ccr3 = inasm_cyrix_read(0xc3);
-    inasm_cyrix_write(0xc3, ccr3 ^ 0x80);
-    inasm_cyrix_read(0xc0);  /* Change the bus value before reading back. */
-    if (inasm_cyrix_read(0xc3) != ccr3)
+    ccr3 = inasm_cyrix_read(CYRIX_CCR3);
+    inasm_cyrix_write(CYRIX_CCR3, ccr3 ^ 0x80);
+    inasm_cyrix_read(CYRIX_CCR0);  /* Change the bus value before reading back. */
+    if (inasm_cyrix_read(CYRIX_CCR3) != ccr3)
         has_ccr3 = 1;
-    inasm_cyrix_write(0xc3, ccr3);
+    inasm_cyrix_write(CYRIX_CCR3, ccr3);
 
     /* Both CCR3-writable cases use DIR0. Read DIR1 too, even though it is unused. */
     if (has_ccr2 && has_ccr3) {
-        id = inasm_cyrix_read(0xfe);
-        inasm_cyrix_read(0xff);
+        id = inasm_cyrix_read(CYRIX_DIR0);
+        inasm_cyrix_read(CYRIX_DIR1);
     } else if (!has_ccr2 && has_ccr3) {
-        id = inasm_cyrix_read(0xfe);
-        inasm_cyrix_read(0xff);
+        id = inasm_cyrix_read(CYRIX_DIR0);
+        inasm_cyrix_read(CYRIX_DIR1);
     } else if (has_ccr2 && !has_ccr3) {
         id = 0xfe;
     } else if (!has_ccr2 && !has_ccr3) {

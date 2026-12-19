@@ -34,7 +34,8 @@ extern int cheat_mask, code_pending, force_hel;
 #include "joystick.h"
 #include "inasm_pc.h"
 
-
+#define INITIAL_TOWN_TICKS 1000.0f
+#define DEFAULT_GAME_KIB 10230
 
 Thumbnail save_preview;
 char diagnostic_buffer[256];
@@ -89,7 +90,7 @@ void event_loop(void)
             nextDemo();
             mouse_key_read();
         }
-        state.blink_counter += g_timing.g_frame_ticks;
+        state.blink_counter += g_timing.ticks;
         state.frame_count++;
         if (game_paused) {
             if (state.pause_enabled &&
@@ -105,18 +106,18 @@ void event_loop(void)
             game_paused = 1;
             SOUND_Pause();
         }
-        if (state.game_state && state.pause_enabled && state.extra_codes && keys.debug_key1)
+        if (state.game_state && state.pause_enabled && state.extra_codes && keys.fkey1)
             setup_stub();
         if (game_paused) {
             pause_message();
             continue;
         }
 
-        if ((keys.skip_key | live_joystick.buttons | mouse.mouse_dx | mouse.mouse_dy | mouse.rz) ||
+        if ((keys.skip_key | live_joystick.buttons | mouse.mouse_dx | mouse.mouse_dy | mouse.wheel_delta) ||
             live_joystick.axis[0] || live_joystick.axis[1])
             state.idle_ticks = 0;
         else
-            state.idle_ticks += g_timing.g_frame_ticks;
+            state.idle_ticks += g_timing.ticks;
 
         if (keys.escape_key && !state.menu_mode && state.game_state != ModeStats && !state.intro_active)
             abortconfirm_init();
@@ -140,6 +141,8 @@ void event_loop(void)
                 optmenu_init();
         }
 
+        /* Most submodes process sound after their handler. Direct3D skips that call, and HMI has no
+         * case. */
         if (state.menu_mode) {
             switch (state.menu_mode) {
             case SubModeLoad: optload_action(); SOUND_Process(NULL); break;
@@ -159,7 +162,7 @@ void event_loop(void)
             if (FALL3D_Action()) {
                 FALL3D_UnInit();
                 if (player.health > 0) {
-                    state.town_ticks = state.town_duration = state.last_time_left = 1000.0f;
+                    state.town_ticks = state.town_duration = state.last_time_left = INITIAL_TOWN_TICKS;
                     traversal_init(0);
                 } else
                     options_init(1);
@@ -170,7 +173,7 @@ void event_loop(void)
             else {
                 endlev.finished = 0;
                 traversal_finit();
-                state.town_ticks = state.town_duration = state.last_time_left = 1000.0f;
+                state.town_ticks = state.town_duration = state.last_time_left = INITIAL_TOWN_TICKS;
                 STREAM_init();
             }
         } else if (state.game_state == ModeStats) {
@@ -178,7 +181,7 @@ void event_loop(void)
                 clearVideo();
                 stats_finit();
                 resetPalette();
-                state.town_ticks = state.town_duration = state.last_time_left = 1000.0f;
+                state.town_ticks = state.town_duration = state.last_time_left = INITIAL_TOWN_TICKS;
                 MDK_SetupLevel(state.level_index);
                 if (state.level_index < 5)
                     FALL3D_Init();
@@ -232,11 +235,11 @@ static int match_option(char *option, char *key)
 {
     char encoded[32];
     int length = strlen(option);
-    int n = strlen(key);
-    if (length < n)
+    int prefix_length = strlen(key);
+    if (length < prefix_length)
         return 0;
-    password_shift(n, option, encoded);
-    return match_name(encoded, key, n);
+    password_shift(prefix_length, option, encoded);
+    return match_name(encoded, key, prefix_length);
 }
 
 static void parse_option(char *option)
@@ -370,7 +373,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     state.suppress_abort = 0;
     state.pause_enabled = 1;
     state.menu_mode = SubModeNone;
-    memblock.memsizek = 10230;
+    memblock.memsizek = DEFAULT_GAME_KIB;
     state.language = 0;
     state.travname = "TRAVERSE";
     if (getenv("mdk_nodie"))
@@ -390,6 +393,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     read_config();
     MemBlockInit();
     if (!state.language)
+        /* The same pointer owns the font resource and marks when modal error rendering can use it. */
         read_bin_file_hd_mem("MISC\\MDKFONT.FTI", &gameInitialized, (Allocate)memblock_game);
     else {
         sprintf(path, "MISC\\FONT%c.FTI", state.language);

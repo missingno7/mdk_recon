@@ -8,6 +8,8 @@
 typedef struct {
     const byte *source;
     void *dest;
+    /* size holds pixels per row and row count. The assembly adds the fractional steps to the high 16
+     * bits with carry. */
     int dest_skip, source_width, size[2];
     int x_step, x_step_frac, x_start_frac;
     int y_step, y_step_frac, y_start_frac;
@@ -16,7 +18,7 @@ typedef struct {
 } BLITPASS;
 
 typedef struct {
-    int x, y, width, height, image_width, image_height;
+    int x, y, scale_x, scale_y, image_width, image_height;
     byte *image;
     void (*draw)(BLITPASS *);
     const void *colour_map;

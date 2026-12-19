@@ -5,12 +5,17 @@
 #include <stdio.h>
 #include <string.h>
 
+#define E_INVALIDARG 0x80070057UL
+#define DSERR_ALLOCATED 0x8878000aUL
+
 /* Mac spellings with the established PC linkage names. */
 #define SndUnInitialize SndExit
 #define SndSetVolume SndVolume
 #define SndSetRate SndFrequency
 #define SndUnLoad SndFree
 
+/* These are the DirectSound PCM format, buffer descriptor and vtable views. Status PLAYING and play
+ * LOOPING are separate flag words. */
 typedef struct DirectSound DirectSound;
 typedef struct SoundBuffer SoundBuffer;
 
@@ -80,6 +85,7 @@ enum {
     DSB_CONTROL_FREQUENCY = 0x20, DSB_STATIC = 2,
     SOUND_SLOT_COUNT = 256
 };
+/* The original scales zero to -2500 hundredths of a decibel. */
 #define DSB_VOLUME(volume) ((int)((volume) * (2500.0 / 32767.0)) - 2500)
 
 extern void SOUND_FinishedCallback(s3d *);
@@ -89,7 +95,8 @@ DirectSound *direct_sound = 0;
 int direct_sound_ready = 0;
 BufferSlot sound_buffers[SOUND_SLOT_COUNT];
 
-/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
+/* Uncalled conversion to DirectSound attenuation. D51 reviews the boundary.
+ * The name is reconstructed. */
 int dsb_volume(int volume)
 {
     return DSB_VOLUME(volume);
@@ -129,6 +136,7 @@ static DWORD sound_buffer_status(BufferSlot *slot)
     else if (!slot->buffer)
         status = 0;
     else
+        /* GetStatus must write the output word. The original also returns it on failure. */
         slot->buffer->vt->GetStatus(slot->buffer, &status);
     return status;
 }
@@ -141,6 +149,7 @@ void dump_sound_buffers(void)
     slot = sound_buffers;
     for (i = 0; i < SOUND_SLOT_COUNT; ++i, ++slot) {
         if (slot->flags & SLOT_USED) {
+            /* The diagnostic prints pointer values through the PC's 32-bit integer format. */
             sprintf(message, "%2d : dsb %X snd %X flg %d stat %X",
                     i, slot->buffer, slot->sound, slot->flags, sound_buffer_status(slot));
             debug_error(message);
@@ -148,6 +157,7 @@ void dump_sound_buffers(void)
     }
 }
 
+/* Both routines remove finished buffers. This pass considers duplicate slots alone. */
 static void collect_sound_duplicates(void)
 {
     int i;
@@ -188,6 +198,8 @@ static void collect_finished_sounds(void)
     }
 }
 
+/* The original ignores alternate and leaves the interface pointer set after release. Preserve the
+ * one-shot initialization behavior. */
 static int SoundInit(int alternate)
 {
     LONG result;
@@ -200,9 +212,9 @@ static int SoundInit(int alternate)
         if (direct_sound_ready) {
             result = direct_sound->vt->SetCooperativeLevel(direct_sound, game_window, DS_NORMAL);
             direct_sound_ready = result == 0;
-            if (result == (LONG)0x8878000aUL)
+            if (result == (LONG)DSERR_ALLOCATED)
                 debug_error("SoundInit Failed: Resources in Use");
-            else if (result == (LONG)0x80070057UL)
+            else if (result == (LONG)E_INVALIDARG)
                 debug_error("SoundInit Failed: Invalid Parameter");
             memset(sound_buffers, 0, sizeof(sound_buffers));
         }
@@ -251,10 +263,11 @@ void SndPan(void *handle, int pan)
 {
     BufferSlot *slot = handle;
     if (direct_sound_ready && slot->buffer)
+        /* The signed game pan scales to the DirectSound range of -10000 through 9999. */
         slot->buffer->vt->SetPan(slot->buffer, (pan * 10000) >> 15);
 }
 
-
+/* The original takes no action on a failed lock after creating the PCM buffer. */
 static void create_sample_buffer(BufferSlot *slot, int options)
 {
     PcmFormat wave;
@@ -288,7 +301,7 @@ static void create_sample_buffer(BufferSlot *slot, int options)
     slot->buffer = buffer;
 }
 
-
+/* The original ignores pan and leaves the reserved slot marked used when duplication fails. */
 void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
 {
     BufferSlot *slot;

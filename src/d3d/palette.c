@@ -66,7 +66,6 @@ void store_palette(int start, int count, byte *source)
     }
 }
 
-/* 00470348 */
 void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *source)
 {
     int i, component;
@@ -80,6 +79,8 @@ void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *sour
         }
     } else {
         int j;
+        /* Each brightness step adds 16 to a component before clamping. The converters retain separate
+         * copies of the loop. */
         level = FIELD(brightness) << 4;
         for (j = 0; j < count; j++) {
             component = *source++ + level;
@@ -95,7 +96,6 @@ void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *sour
     }
 }
 
-/* 004703ec */
 void palette_565(unsigned short *dest, int unused, int count, byte *source)
 {
     int level, component, i;
@@ -155,7 +155,6 @@ void palette_555(unsigned short *dest, int unused, int count, byte *source)
     }
 }
 
-/* 004705b8 */
 void palette_444(unsigned short *dest, int unused, int count, byte *source)
 {
     int i, component;
@@ -316,20 +315,20 @@ void set_palette_range(int start, int count, byte *source)
     }
 }
 
-void set_palette_effect(int base, int boost)
+void set_palette_effect(int white, int red)
 {
     int intensity;
 
     dirty.count = dirty.start = 0;
-    if (boost == 0) {
-        intensity = base;
+    if (red == 0) {
+        intensity = white;
         palette_effect.rgbRed = 255;
         palette_effect.rgbGreen = 255;
         palette_effect.rgbBlue = 255;
     } else {
-        intensity = base + boost;
+        intensity = white + red;
         palette_effect.rgbRed = 255;
-        palette_effect.rgbBlue = palette_effect.rgbGreen = (base << 8) / intensity;
+        palette_effect.rgbBlue = palette_effect.rgbGreen = (white << 8) / intensity;
     }
     if (intensity >= 256)
         palette_effect.rgbReserved = 255;

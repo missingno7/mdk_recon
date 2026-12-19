@@ -44,8 +44,8 @@ static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int 
     if (!colors) {
         if (sky)
             slot = sky_material.texture;
-        else if (material >= 0 && materials.active_textures && materials.active_textures[material])
-            slot = materials.active_textures[material]->texture;
+        else if (material >= 0 && materials.matdefindx && materials.matdefindx[material])
+            slot = materials.matdefindx[material]->texture;
     }
     SDL_Texture *image = gl_enabled ? NULL : texture_image(slot);
     unsigned texture = gl_enabled ? texture_gl_image(slot) : 0;

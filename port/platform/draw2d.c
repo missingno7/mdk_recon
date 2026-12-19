@@ -228,7 +228,7 @@ int native2d_scaled(const BLIT *b)
 {
     if (!gl_enabled)
         return 0;
-    int w = (b->image_width * b->width) >> 8, h = (b->image_height * b->height) >> 8;
+    int w = (b->image_width * b->scale_x) >> 8, h = (b->image_height * b->scale_y) >> 8;
     if (w <= 0 || h <= 0)
         return 1;
     int x = b->x - w / 2, y = b->y - h / 2;

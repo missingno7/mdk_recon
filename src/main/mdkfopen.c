@@ -22,7 +22,7 @@ extern int NameMatches(char *, char *, int);
 
 #define COPY_SIZE 65536L
 #define PATH_SIZE 512
-
+/* Modes 1-3 are CD only, default disk/CD lookup and temporary files. See 4-6 below. */
 enum {
     CD_ONLY = 1,
     TEMP_FILES = 3,
@@ -53,14 +53,14 @@ void SavePath(char *name, char *out)
 
 /* The right bound includes the dot, or the final character if
  * the filename has no extension. */
-void get_fnptrs(char *path, char **name, char **end)
+void get_fnptrs(char *path, char **name, char **inclusive_end)
 {
     char *p;
     char *dot;
 
     p = path + strlen(path) - 1;
     dot = p;
-
+    /* For bare names the backward scan stops after comparing a pointer before the buffer. */
     for (; p >= path; p--) {
         if (*p == '/' || *p == '\\')
             break;
@@ -69,7 +69,7 @@ void get_fnptrs(char *path, char **name, char **end)
     }
 
     *name = p + 1;
-    *end = dot;
+    *inclusive_end = dot;
 }
 
 void get_scratchpath(char *name, char *out)
@@ -131,8 +131,8 @@ void mdk_file_copy(char *src, char *dst, Progress progress)
     FILE *out;
     char *buffer;
     long total;
-    long left;
-    long done;
+    long bytes_left;
+    long bytes_copied;
     long count;
     struct stat info;
     struct utimbuf times;
@@ -149,29 +149,29 @@ void mdk_file_copy(char *src, char *dst, Progress progress)
 
     /* Determine total bytes before reporting progress. */
     fseek(in, 0, SEEK_END);
-    left = ftell(in);
+    bytes_left = ftell(in);
     rewind(in);
-    total = left;
+    total = bytes_left;
 
     buffer = MemAllocMsg(COPY_SIZE, "copybuff", SOURCE, __LINE__);
 
-    done = 0;
-    while (left > 0) {
+    bytes_copied = 0;
+    while (bytes_left > 0) {
         if (progress)
-            progress(done, total);
+            progress(bytes_copied, total);
 
-        if (left > COPY_SIZE)
+        if (bytes_left > COPY_SIZE)
             count = COPY_SIZE;
         else
-            count = left;
+            count = bytes_left;
 
         if (fread(buffer, count, 1, in) != 1)
             file_io_error(src);
         if (fwrite(buffer, count, 1, out) != 1)
             file_io_error(dst);
 
-        done += count;
-        left -= count;
+        bytes_copied += count;
+        bytes_left -= count;
     }
 
     mem_free(buffer, SOURCE, __LINE__);
@@ -183,7 +183,7 @@ void mdk_file_copy(char *src, char *dst, Progress progress)
         utime(dst, &times);
     }
 }
-
+/* Debug cache freshness uses size and time. Alias matching checks the stored name. */
 int SameFile(char *a, char *b)
 {
     struct stat first, second;
@@ -267,7 +267,7 @@ FILE *mdk_fopen_level(char *name, char *mode)
 
 FILE *mdk_fopen_levelo(char *name, char *alias, char *mode)
 {
-    char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
+    char scratch[PATH_SIZE], source[PATH_SIZE], header[CACHE_HEADER_BYTES];
     char *start, *end;
     FILE *fp;
     if (config.hduse == CD_ONLY || config.hduse == HD_FIRST)
@@ -279,7 +279,7 @@ FILE *mdk_fopen_levelo(char *name, char *alias, char *mode)
         fp = fopen(scratch, mode);
         if (fp) {
             if (fread(header, sizeof(header), 1, fp) == 1 &&
-                NameMatches(header + 4, start, end - start + 1)) {
+                NameMatches(header + CACHE_NAME_OFFSET, start, end - start + 1)) {
                 rewind(fp);
                 return fp;
             }
@@ -314,7 +314,7 @@ void verify_copy_level(char *name, Progress progress)
 
 void verify_copy_levelx(char *name, char *alias, Progress progress)
 {
-    char scratch[PATH_SIZE], source[PATH_SIZE], header[256];
+    char scratch[PATH_SIZE], source[PATH_SIZE], header[CACHE_HEADER_BYTES];
     char *end, *start;
     FILE *fp;
     if (progress)
@@ -326,7 +326,7 @@ void verify_copy_levelx(char *name, char *alias, Progress progress)
         fp = fopen(scratch, "rb");
         if (fp) {
             if (fread(header, sizeof(header), 1, fp) == 1 &&
-                NameMatches(header + 4, start, end - start + 1)) {
+                NameMatches(header + CACHE_NAME_OFFSET, start, end - start + 1)) {
                 fclose(fp);
                 return;
             }

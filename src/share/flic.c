@@ -5,6 +5,16 @@
 #include "mdkmem.h"
 #include "menu.h"
 #include "video.h"
+
+#define FLIC_THUMB 18
+#define FLIC_BLACK 13
+#define FLIC_LINES 12
+#define FLIC_COPY 16
+#define FLIC_RUN 15
+#define FLIC_DELTA 7
+#define FLIC_PALETTE64 11
+#define FLIC_PALETTE256 4
+
 #define FLI_MAGIC    0xaf11
 #define FLC_MAGIC    0xaf12
 #define FRAME_MAGIC  0xf1fa
@@ -43,6 +53,7 @@ static void flic_delta(FLIC *, byte *);
 static void flic_byte_run(FLIC *, byte *);
 static void flic_copy(FLIC *, byte *);
 
+/* This stream pointer can borrow input data or point into either memblock allocation region. */
 static byte *flic_buffer = NULL;
 static FLICFN handlers[][5] = {
     { flic_palette256, flic_palette64, flic_delta, flic_byte_run, flic_copy }
@@ -79,6 +90,7 @@ int FLIC_OpenMem(byte *data, FLIC *f, byte mode)
     f->pixels = NULL;
     f->pitch = 0;
     f->curframe = 0;
+    /* The single-row handler table assumes the caller requested the supported mode. */
     f->Palette256Handler = handlers[mode][0];
     f->Palette64Handler = handlers[mode][1];
     f->DeltaFLCHandler = handlers[mode][2];
@@ -142,6 +154,8 @@ int FLIC_Open(char *filename, FLIC *f, byte mode, unsigned flags)
     }
 
     if (flags & FLIC_MEMORY) {
+        /* The original seeks to the first frame and keeps the full file length as the incremental byte
+         * count. */
         f->loadlengthleft = f->length;
         flags |= FLIC_LOADING;
     }
@@ -185,6 +199,8 @@ int FLIC_NextFrame(FLIC *f)
     /* Display the first frame immediately, then fetch one block per call. */
     if (f->flags & FLIC_LOADING) {
         if (f->loadlengthleft != f->length) {
+            /* The original tail read requests a full block and advances without validating the byte
+             * count. Preserve the refill. */
             fread(f->writeptr, LOAD_BLOCK, 1, f->fp);
             f->writeptr += LOAD_BLOCK;
             f->loadlengthleft -= LOAD_BLOCK;
@@ -239,14 +255,14 @@ int FLIC_NextFrame(FLIC *f)
     while (frame.chunks--) {
         byte *data = (byte *)(chunk + 1);
         switch (chunk->type) {
-        case 4:  f->Palette256Handler(f, data); break;
-        case 11: f->Palette64Handler(f, data); break;
-        case 7:  f->DeltaFLCHandler(f, data); break;
-        case 15: f->ByteRunHandler(f, data); break;
-        case 16: f->FLICopyHandler(f, data); break;
-        case 12: /* FLI line compression */
-        case 13: /* black */
-        case 18: /* thumbnail */
+        case FLIC_PALETTE256:  f->Palette256Handler(f, data); break;
+        case FLIC_PALETTE64: f->Palette64Handler(f, data); break;
+        case FLIC_DELTA:  f->DeltaFLCHandler(f, data); break;
+        case FLIC_RUN: f->ByteRunHandler(f, data); break;
+        case FLIC_COPY: f->FLICopyHandler(f, data); break;
+        case FLIC_LINES: /* FLI line compression */
+        case FLIC_BLACK: /* black */
+        case FLIC_THUMB: /* thumbnail */
             break;
         default: return -5;
         }
@@ -284,7 +300,7 @@ static void flic_palette64(FLIC *f, byte *src)
     src += 2;
     for (i = 0; i < packets; i++) {
         pos += *src++ * 3;
-        /* This handler uses the count as bytes, even for zero. */
+        /* This count is in bytes, even when zero. This type updates 64 palette entries. */
         count = *src++;
         for (j = 0; j < count; j++)
             f->palette[pos++] = *src++;
@@ -342,7 +358,7 @@ static void flic_delta(FLIC *f, byte *src)
                 packets = *(unsigned short *)src;
                 src += 2;
             } else {
-                /* The PC decoder skips the last-pixel opcode. */
+                /* The PC decoder consumes the last-pixel opcode without writing a pixel. */
                 packets = *(unsigned short *)src;
                 src += 2;
             }
@@ -352,6 +368,8 @@ static void flic_delta(FLIC *f, byte *src)
             skip = *src++;
             if (skip)
                 dest += skip;
+            /* Byte skips can leave the delta source and destination unaligned for the subsequent word
+             * copies. */
             out = (unsigned short *)dest;
             in = (unsigned short *)(src + 1);
             count = *src++;

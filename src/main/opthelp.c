@@ -1,10 +1,15 @@
-/* Provisional filename. Help screen between display and options. */
+/* Display help menu (Mac unit opthelp). */
 #include <stdio.h>
 #include "menu.h"
 #include "keys.h"
 #include "mouse.h"
 #include "video.h"
 #include "3d_snd2.h"
+
+#define HELP_BODY_RIGHT 150
+#define HELP_BODY_LEFT 4
+#define HELP_VISIBLE_LINES 18
+
 extern int previous_mode;
 
 /* 00425e70 */
@@ -13,7 +18,7 @@ void opthelp_init(void)
     if (GAME_STATE.game_state && !GAME_STATE.menu_mode)
         SOUND_Pause();
     previous_mode = GAME_STATE.menu_mode;
-    GAME_STATE.menu_mode = 10;
+    GAME_STATE.menu_mode = SubModeHelp;
     clearVideo();
 }
 
@@ -38,11 +43,11 @@ void help_item(int row, char *key)
         ++p;
     }
     if (*p != '\t') {
-        gf_text_smallleft(0, 4, 60 + row * 16, text);
+        gf_text_smallleft(0, HELP_BODY_LEFT, 60 + row * 16, text);
     } else {
         *p = 0;
-        gf_text_smallleft(0, 4, 60 + row * 16, text);
-        gf_text_smallleft(0, 150, 60 + row * 16, p + 1);
+        gf_text_smallleft(0, HELP_BODY_LEFT, 60 + row * 16, text);
+        gf_text_smallleft(0, HELP_BODY_RIGHT, 60 + row * 16, p + 1);
         *p = '\t';
     }
 }
@@ -60,7 +65,7 @@ void opthelp_action(void)
     start_frame();
     i = 1;
     gf_text_bigcen(0, 31, gf_text_find("HELP_TOP"));
-    for (row = 0; i <= 18; ++row) {
+    for (row = 0; i <= HELP_VISIBLE_LINES; ++row) {
         sprintf(key, "HELP_%2.2d", i++);
         help_item(row, key);
     }

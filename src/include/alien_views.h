@@ -5,7 +5,7 @@
 
 /* PC views within alien_data. The three script slots also carry pickup state. */
 #pragma pack(1)
-typedef struct { unsigned short atype; byte alive, dummy; } AlienKind;
+typedef struct { unsigned short atype; byte alive, target_kind; } AlienKind;
 typedef struct { int minsx, minsy, maxsx, maxsy; float minz, maxz; } ScreenBounds;
 typedef struct { Point3D lastpos, moved; BoundBox bbox; } AlienContact;
 typedef struct { Point3D *cowTarget; float cowTime; int pickupType; } PickupState;

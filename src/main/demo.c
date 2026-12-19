@@ -31,7 +31,7 @@ int waitDemo(void);
 
 void stopDemo(void)
 {
-    fclose(GAME_STATE.demo_list_fp);
+    fclose(GAME_STATE.demo_list_fp); /* A missing list can reach this close with a null stream. */
     GAME_STATE.demo_mode_on = 0;
     resetDemo();
     demo.playing = demo.recording = 0;
@@ -66,12 +66,12 @@ void nextDemo(void)
         stopDemo();
         return;
     }
-    if (!p) { /* Second null test is in the retail code. */
+    if (!p) { /* The earlier null test returns first. Keep the retail diagnostic path. */
         show_error("Read failure from demo_set file");
         stopDemo();
         return;
     }
-    while (*p && !isspace(*p))
+    while (*p && !isspace(*p)) /* Each list line contains two tokens separated by one byte. */
         p++;
     *p = 0;
     end = ++p;
@@ -138,7 +138,7 @@ int waitDemo(void)
     int playing = demo.playing;
     clock_t deadline;
     demo.playing = demo.recording = 0;
-    deadline = clock() + 2000;
+    deadline = clock() + DEMO_PICTURE_CLOCK_UNITS;
     while (clock() < deadline) {
         pumpEvents();
         mouse_key_read();

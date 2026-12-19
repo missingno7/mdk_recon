@@ -15,6 +15,8 @@ typedef union StreamColour {
 
 /* STREAM_init fills six layers of 64. Traversal uses the first nine entries,
  * freefall generates five glass colours, 24 haze levels and eight white blends. */
+/* This scratch table serves level glass, flash overlays, the stream and free-fall with different index
+ * layouts. */
 typedef union {
     StreamColour stream[6 * 64];
     RenderColor diffuse[6 * 64];

@@ -8,7 +8,9 @@
 #define dampyvpn target_yaw
 #define dampyloc target_position
 
-
+/* Alien interpreter call depth and per-update instruction budget. */
+#define GOSUB_LIMIT 4
+#define MAX_SCRIPT_OPS 1000
 
 /* PC views within the shared alien_data record. */
 #pragma pack(1)

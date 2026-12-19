@@ -13,6 +13,13 @@
 
 #include "fields.h"
 
+#define CHEAT_USED_GRENADE_PAIR 32
+#define CHEAT_USED_LARGE_GRENADE 16
+#define CHEAT_USED_DUMMY 8
+#define CHEAT_USED_TWIST 4
+#define CHEAT_USED_GATTLING 2
+#define CHEAT_USED_FULL_HEALTH 1
+
 extern int cheat_mask, code_pending;
 extern int detail_toggle, eventState, view_reset;
 extern int option_a;
@@ -52,15 +59,17 @@ static void teleport_to_marker(int marker)
     force_teleport(&arena_list[arena], x, y, z, angle);
 }
 
-#define CODE(s) strmatch(code + 32 - strlen(s), s)
+#define CODE(s) strmatch(code + KEY_HISTORY_LENGTH - strlen(s), s)
 
 void check_passwords(void)
 {
-    char *keys = key_history();
+    char *history_end = key_history();
     /* password_shift appends a terminator to the 32-byte history. */
-    char code[33];
-    if (!keys) return;
-    password_shift(32, keys - 32, code);
+    char code[KEY_HISTORY_LENGTH + 1];
+    if (!history_end) return;
+    password_shift(KEY_HISTORY_LENGTH, history_end - KEY_HISTORY_LENGTH, code);
+    /* The strings below are matched against the encoded key history. See the cheat table in
+     * docs/engine/files.md for typed forms. */
     if (CODE("bemsdyoujuzxj")) {
         GAME_STATE.view_codes = !GAME_STATE.view_codes;
         code_pending = 0;
@@ -76,6 +85,7 @@ void check_passwords(void)
     } else if (CODE("ityflvbg")) {
         GAME_STATE.cheat_mode = !GAME_STATE.cheat_mode;
         code_pending = 0;
+        /* The framerate code flips the flag consumed by the timing display path. */
         cheat_mask = GAME_STATE.cheat_mode ? -1 : 0;
         clear_history();
     } else if (CODE("punvcsdhhxjerwh")) {
@@ -89,8 +99,8 @@ void check_passwords(void)
     }
 
     /* The digit shortcut reads the original keys. All CODE tests use the encoded copy. */
-    if (GAME_STATE.level_select && keys[-2] == 't' && isdigit(keys[-1])) {
-        int n = keys[-1] - '0';
+    if (GAME_STATE.level_select && history_end[-2] == 't' && isdigit(history_end[-1])) {
+        int n = history_end[-1] - '0';
         clear_history();
         teleport_to_marker(n);
     } else if (CODE("pxxyhccixyiisjn")) {
@@ -100,40 +110,40 @@ void check_passwords(void)
         cheat_mask ^= 4;
         clear_history();
     } else if (CODE("tjycwh")) {
-        if (!(damp_loc.cheats_used & 1)) {
+        if (!(damp_loc.cheats_used & CHEAT_USED_FULL_HEALTH)) {
             GiveDampPowerup(7);
-            damp_loc.cheats_used |= 1;
+            damp_loc.cheats_used |= CHEAT_USED_FULL_HEALTH;
         }
         clear_history();
     } else if (CODE("kisldtnnexeq")) {
-        if (!(damp_loc.cheats_used & 2)) {
+        if (!(damp_loc.cheats_used & CHEAT_USED_GATTLING)) {
             GiveDampPickup(6);
-            damp_loc.cheats_used |= 2;
+            damp_loc.cheats_used |= CHEAT_USED_GATTLING;
         }
         clear_history();
     } else if (CODE("ocyntptynkb")) {
-        if (!(damp_loc.cheats_used & 4)) {
+        if (!(damp_loc.cheats_used & CHEAT_USED_TWIST)) {
             GiveDampPickup(3);
-            damp_loc.cheats_used |= 4;
+            damp_loc.cheats_used |= CHEAT_USED_TWIST;
         }
         clear_history();
     } else if (CODE("qqgcrukfnqweq")) {
-        if (!(damp_loc.cheats_used & 8)) {
+        if (!(damp_loc.cheats_used & CHEAT_USED_DUMMY)) {
             GiveDampPickup(1);
-            damp_loc.cheats_used |= 8;
+            damp_loc.cheats_used |= CHEAT_USED_DUMMY;
         }
         clear_history();
     } else if (CODE("wsidqymcye")) {
-        if (!(damp_loc.cheats_used & 16)) {
+        if (!(damp_loc.cheats_used & CHEAT_USED_LARGE_GRENADE)) {
             GiveDampPowerupS("SW_LGREN");
-            damp_loc.cheats_used |= 16;
+            damp_loc.cheats_used |= CHEAT_USED_LARGE_GRENADE;
         }
         clear_history();
     } else if (CODE("kqbvtgoomfmyeuv")) {
-        if (!(damp_loc.cheats_used & 32)) {
+        if (!(damp_loc.cheats_used & CHEAT_USED_GRENADE_PAIR)) {
             GiveDampPowerupS("SW_SGREN");
             GiveDampPowerupS("SW_HGREN");
-            damp_loc.cheats_used |= 32;
+            damp_loc.cheats_used |= CHEAT_USED_GRENADE_PAIR;
         }
         clear_history();
     } else if (CODE("ocomhfmyeuv")) {
@@ -176,7 +186,7 @@ void check_passwords(void)
         } else if (CODE("krx")) {
             GiveDampPickup(4);
             clear_history();
-        } else if (CODE("kgl")) {
+        } else if (CODE("kgl")) { /* Both original codes award pickup three. Preserve the duplicate award. */
             GiveDampPickup(3);
             clear_history();
         } else if (CODE("ksl")) {
@@ -207,7 +217,7 @@ void check_passwords(void)
             int i;
             for (i = 0; i < 5; i++) GiveDampPickup(8);
             clear_history();
-        } else if (CODE("vxg")) {
+        } else if (CODE("vxg")) { /* These original matches leave the input history intact. */
             damp_loc.enemies = 0;
             ENDLEV_Init(&damp_loc.pos);
         } else if (CODE("cqjgjakkkmiwh")) {

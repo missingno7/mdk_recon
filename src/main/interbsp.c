@@ -24,7 +24,7 @@ int intersect_trilist(Plane3D *normal, int count, int start)
     int tn;
 
     for (tn = 0; tn < count; tn++, tri++) {
-        if (tri->extra.flags & 0x20)
+        if (tri->extra.flags & TRI_NO_COLLISION)
             continue;
         p1 = vertlist + tri->t1;
         p2 = vertlist + tri->t2;
@@ -73,6 +73,7 @@ BspNode *intersect_bsp_node(BspNode *node)
 
     if (ret)
         return ret;
+    /* The original descends across the plane only for a strict sign change. Preserve the on-plane case. */
     if (d1 * d2 < 0.0) {
         if (type == ANY_FACE || (type == WALL && fabs(node->pln.C) <= .707) ||
             (type == FLOOR && fabs(node->pln.C) >= .5)) {

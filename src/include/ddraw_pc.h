@@ -76,4 +76,7 @@ WINIMPORT void *WINAPI CreateFontA(int, int, int, int, int, DWORD, DWORD,
 #define DDSCAPS_VIDEOMEMORY 0x4000
 #define DDSCAPS_3DDEVICE 0x2000
 
+/* Display driver capability used by the performance test. */
+#define DDCAPS_BANKSWITCHED 0x08000000
+
 #endif

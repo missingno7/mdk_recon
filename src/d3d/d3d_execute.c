@@ -61,6 +61,7 @@ void d3d_reset_batch(struct Batch *batch)
     execute_state_count = 0;
 
     EMIT_INSTRUCTION(current_batch, OP_RENDER_STATE, ExecuteState, 19);
+    /* The packed Direct3D line pattern uses repeat 0xffff and pattern 0x0010. */
     EMIT_STATE(current_batch, RS_LINE_PATTERN, 0x10ffff);
     EMIT_STATE(current_batch, RS_TEXTURE_HANDLE, 0);
     EMIT_STATE(current_batch, RS_TEXTURE_BLEND, TEXTURE_MODULATE);
@@ -95,6 +96,7 @@ void d3d_reset_batch(struct Batch *batch)
     EMIT_STATE(current_batch, RS_SRC_BLEND, BLEND_SRC_ALPHA);
     EMIT_INSTRUCTION(current_batch, OP_LIGHT_STATE, ExecuteState, 1);
     STATE(current_batch)->state = LIGHT_MATERIAL;
+    /* Keep this scoped copy for the original Watcom instruction sequence. */
     {
         unsigned long material = background_handle;
         STATE(current_batch)->value = material;
@@ -116,7 +118,7 @@ void begin_batch(struct Batch *batch)
         return;
     }
     memset(batch->desc.data, 0, execute_buffer_bytes);
-    batch->lines = NULL;
+    batch->open_lines = NULL;
     batch->process_vertices = NULL;
     batch->vertex_count = 0;
     batch->line_count = 0;
@@ -129,7 +131,7 @@ void begin_batch(struct Batch *batch)
         batch->instructions = (byte *)(vertices + max_batch_vertices);
         batch->next_instruction = batch->instructions;
     }
-    batch->triangles = batch->points = batch->lines;
+    batch->open_triangles = batch->points = batch->open_lines;
 }
 
 void d3d_unlock_batch(struct Batch *batch)
@@ -149,6 +151,7 @@ void d3d_unlock_batch(struct Batch *batch)
     }
 }
 
+/* The original can submit the previous counts even when the batch was never locked. */
 void end_batch(struct Batch *batch)
 {
     ExecuteData data;
@@ -184,8 +187,8 @@ void end_batch(struct Batch *batch)
 
 #define EMIT_RENDER_STATE_HEADER(header) do { \
     if (!(header)) { \
-        current_batch->lines = NULL; \
-        current_batch->triangles = NULL; \
+        current_batch->open_lines = NULL; \
+        current_batch->open_triangles = NULL; \
         (header) = INSTRUCTION(current_batch); \
         EMIT_INSTRUCTION(current_batch, OP_RENDER_STATE, ExecuteState, 1); \
     } else { \
@@ -207,7 +210,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
 
     if (texture != NULL) {
         if (material >= 0) {
-            entry = materials.active_textures[material];
+            entry = materials.matdefindx[material];
             if (entry) {
                 TextureSlot *slot = entry->texture;
                 *texture = slot;
@@ -220,9 +223,9 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
             *texture = NULL;
         }
         if (*texture) {
-            if ((*texture)->loaded_frame == 0) {
+            if ((*texture)->used_in_scene == 0) {
                 load_texture_surface(*texture);
-            } else if ((*texture)->loaded_frame != scene_count) {
+            } else if ((*texture)->used_in_scene != scene_count) {
                 if ((*texture)->next)
                     (*texture)->next->prev = (*texture)->prev;
                 (*texture)->prev->next = (*texture)->next;
@@ -230,7 +233,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
                 (*texture)->next = &texture_resident;
                 texture_resident.prev = *texture;
                 (*texture)->prev->next = *texture;
-                (*texture)->loaded_frame = scene_count;
+                (*texture)->used_in_scene = scene_count;
             }
         }
     }
@@ -269,7 +272,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
     } else {
         *diffuse = 0xffffffffUL;
         if (BACKDROP_MATERIAL(material))
-            state = STATE_TEXTURE | STATE_KEEP_SHADE;
+            state = STATE_TEXTURE | STATE_BACKDROP;
         else
             state = STATE_TEXTURE;
 
@@ -338,9 +341,11 @@ void d3d_backdrop_uv(TextureSlot *texture, int material, struct Vertex *vertex,
                      ExecuteVertex *out)
 {
     out->u = (backdrop_origin_x + vertex->x) * texture->inv_width;
+    /* Each material step spans eight sky rows, with row zero at material -1045. */
     out->v = ((material * 8 + 8360 - backdrop_origin_y) + (int)vertex->y) * texture->inv_height;
 }
 
+/* The capacity guard counts vertices only. The following execute instructions share the same buffer. */
 #define ENSURE_SPACE(n) do { \
     if (current_batch->vertex_count + (n) >= max_batch_vertices) { \
         struct Batch *batch = current_batch; \
@@ -362,19 +367,20 @@ void d3d_backdrop_uv(TextureSlot *texture, int material, struct Vertex *vertex,
     } \
 } while (0)
 
+/* Emit an empty triangle instruction when needed to align the next triangle data. */
 #define ALIGN_TRIANGLES() do { \
     if (((unsigned long)current_batch->next_instruction & 7) == 0) \
         EMIT_INSTRUCTION(current_batch, OP_TRIANGLE, ExecuteTriangle, 0); \
 } while (0)
 
 #define BEGIN_TRIANGLES(n) do { \
-    if (current_batch->triangles == NULL) { \
+    if (current_batch->open_triangles == NULL) { \
         ALIGN_TRIANGLES(); \
-        current_batch->lines = NULL; \
-        current_batch->triangles = INSTRUCTION(current_batch); \
+        current_batch->open_lines = NULL; \
+        current_batch->open_triangles = INSTRUCTION(current_batch); \
         EMIT_INSTRUCTION(current_batch, OP_TRIANGLE, ExecuteTriangle, (n)); \
     } else { \
-        current_batch->triangles->count += (n); \
+        current_batch->open_triangles->count += (n); \
     } \
 } while (0)
 
@@ -405,7 +411,7 @@ void d3d_backdrop_uv(TextureSlot *texture, int material, struct Vertex *vertex,
 #define ARGB(color) (((unsigned long)(color).a << 24) | ((unsigned long)(color).r << 16) | \
                      ((unsigned long)(color).g << 8) | (color).b)
 
-void d3d_submit_triangle(int mode, int shade, struct Vertex *a, struct Vertex *b,
+void d3d_submit_triangle(int unused_mode, int unused_shade, struct Vertex *a, struct Vertex *b,
                          struct Vertex *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c,
                          int material)
 {
@@ -556,7 +562,7 @@ void d3d_submit_fan(struct Vertex *vertices, TexUV *uv, int material, int count)
         TRIANGLE(current_batch)->v2 = current_batch->vertex_count + i - 1;
         base = current_batch->vertex_count;
         TRIANGLE(current_batch)->v3 = base + i;
-        TRIANGLE(current_batch)->flags = TRIANGLE_ODD;
+        TRIANGLE(current_batch)->flags = TRIANGLE_EVEN;
         ADVANCE(current_batch, ExecuteTriangle);
     }
     END_VERTICES(count);
@@ -590,7 +596,7 @@ void d3d_submit_colored_fan(struct Vertex *vertices, RenderColor *colors, int ma
                   current_batch->vertex_count + 2, TRIANGLE_START);
     for (i = 3; i < count; ++i) {
         EMIT_TRIANGLE(current_batch->vertex_count, current_batch->vertex_count + i - 1,
-                      current_batch->vertex_count + i, TRIANGLE_ODD);
+                      current_batch->vertex_count + i, TRIANGLE_EVEN);
     }
     END_VERTICES(count);
 }
@@ -621,12 +627,14 @@ void d3d_submit_line(struct Vertex *a, struct Vertex *b, int material_a, int mat
     out[1].rhw = 1.0f / b->position[2];
     out[1].specular = 0;
 
-    if (current_batch->lines == NULL) {
-        current_batch->triangles = NULL;
+    /* The original never opens a shared line header here, so each line emits its own instruction.
+     * Preserve the unused branch. */
+    if (current_batch->open_lines == NULL) {
+        current_batch->open_triangles = NULL;
         ALIGN_TRIANGLES();
         EMIT_INSTRUCTION(current_batch, OP_LINE, ExecuteLine, 1);
     } else {
-        ++current_batch->lines->count;
+        ++current_batch->open_lines->count;
     }
     LINE(current_batch)->v1 = current_batch->vertex_count;
     LINE(current_batch)->v2 = current_batch->vertex_count + 1;

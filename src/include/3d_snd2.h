@@ -53,4 +53,7 @@ s3d *SOUND_SpotEffectDup(ssam *samp);
 s3d *SOUND_SpotEffectOne(ssam *samp, int restart);
 void SOUND_StopOne(ssam *samp);
 
+/* Sound directory flag for embedded non-audio data. */
+#define SOUND_NON_AUDIO 0x8000
+
 #endif

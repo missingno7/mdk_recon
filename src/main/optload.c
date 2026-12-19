@@ -25,13 +25,13 @@ int save_row = 0, save_top = 0, save_count = 0;
 SaveName *save_names = NULL;
 int save_status = 0;
 
-static struct PreviewSize preview_sizes[6];
+static struct PreviewSize preview_sizes[SAVE_PREVIEW_LEVELS];
 static struct { int level, health, deaths, state; } saved;
-static int save_mouse_active;
+static int save_mouse_active; /* Preview health and deaths go unused. */
 unsigned char *save_luts = NULL;
 int bad_save = 0;
 typedef unsigned char *PreviewImage;
-PreviewImage previews[6] = { NULL };
+PreviewImage previews[SAVE_PREVIEW_LEVELS] = { NULL };
 int repeat_key = 0;
 
 
@@ -52,21 +52,21 @@ void open_load(void)
     struct find_t info;
     char pattern[256], filename[256];
     int i, len, result, level;
-
+    /* FIELD names the same storage as GAME_STATE through a separate object symbol. */
     if (FIELD(game_state))
         SOUND_Pause();
-    FIELD(menu_mode) = 1;
+    FIELD(menu_mode) = SubModeLoad;
     SavePath("*.SAV", pattern);
     save_count = 0;
-    if (!_dos_findfirst(pattern, 0, &info)) {
+    if (!_dos_findfirst(pattern, 0, &info)) { /* Watcom DOS directory API. */
         do {
             ++save_count;
         } while (!_dos_findnext(&info));
     }
     _dos_findclose(&info);
-    if (!save_count)
+    if (!save_count) /* Preserve the early exit before resetting the preview and palettes. */
         return;
-/* Line gap retained for __LINE__ in this function. */
+/* Keep allocation diagnostics at 99 and 117 and release diagnostics at 158, 167 and 174. */
 
 
 
@@ -105,7 +105,7 @@ void open_load(void)
             if (!info.name[len]) break;
             if (info.name[len] == ' ' || info.name[len] == '.') break;
         }
-
+        /* An empty base name terminates the original enumeration. */
         if (!len) break;
         memcpy(save_names[i], info.name, len);
         ++i;
@@ -114,15 +114,15 @@ void open_load(void)
     _dos_findclose(&info);
     save_count = i;
 
-    save_luts = MemAllocMsg(7 * 768, "lut", SOURCE, __LINE__);
+    save_luts = MemAllocMsg((SAVE_PREVIEW_LEVELS + 1) * SAVE_PALETTE_BYTES, "lut", SOURCE, __LINE__);
     read_palette(save_luts);
     if (save_count > 0) {
         qsort(save_names, save_count, sizeof(SaveName), compare_saves);
-        for (level = 0; level < 6; ++level) {
+        for (level = 0; level < SAVE_PREVIEW_LEVELS; ++level) {
             sprintf(filename, "MISC\\LOAD_%d.LBB", level_order[level]);
             read_bin_lbm_cd(filename, &preview_sizes[level].width,
                             &preview_sizes[level].height, &previews[level],
-                            save_luts + ((level + 1) * 768));
+                            save_luts + ((level + 1) * SAVE_PALETTE_BYTES));
         }
     }
     save_status = 0;
@@ -159,7 +159,7 @@ void optload_finit(int cancel)
     save_names = NULL;
     save_count = 0;
     clearVideo();
-    for (i = 0; i < 6; ++i) {
+    for (i = 0; i < SAVE_PREVIEW_LEVELS; ++i) {
         if (previews[i]) {
 
 
@@ -184,7 +184,7 @@ void optload_finit(int cancel)
             options_init(0);
         }
     }
-    GAME_STATE.menu_mode = 0;
+    GAME_STATE.menu_mode = SubModeNone;
 }
 
 /* 0042908c */
@@ -192,11 +192,11 @@ int key_repeat(int key, int pressed)
 {
     int fire;
     if (pressed) {
-        if (key != repeat_key || GAME_STATE.blink_counter + 100 < repeat_at)
+        if (key != repeat_key || GAME_STATE.blink_counter + PAGE_REPEAT_GUARD < repeat_at)
             repeat_at = 0;
         fire = GAME_STATE.blink_counter > repeat_at;
         if (fire)
-            repeat_at = GAME_STATE.blink_counter + 7;
+            repeat_at = GAME_STATE.blink_counter + PAGE_REPEAT_TICKS;
         repeat_key = key;
     } else {
         if (key == repeat_key)
@@ -226,35 +226,35 @@ void optload_action(void)
         save_row = save_count - 1;
     if (keys.home) save_row = 0;
     if (keys.end && save_count > 0) save_row = save_count - 1;
-    if (key_repeat(1, keys.pageup)) {
-        save_row -= 13;
+    if (key_repeat(PAGE_UP_REPEAT, keys.pageup)) {
+        save_row -= SAVE_LIST_ROWS;
         if (save_row < 0) save_row = 0;
     }
-    if (key_repeat(2, keys.pagedown) && save_count > 0) {
-        save_row += 13;
+    if (key_repeat(PAGE_DOWN_REPEAT, keys.pagedown) && save_count > 0) {
+        save_row += SAVE_LIST_ROWS;
         if (save_row >= save_count) {
             save_row = save_count - 1;
         }
     }
 
     ch = key_character(read_key());
-    if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) {
+    if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) { /* key_character cannot produce '$'. */
         for (save_row = 0; save_row < save_count-1; save_row++)
-            if (ch <= save_names[save_row][0])
+            if (ch <= save_names[save_row][0]) /* High bytes depend on plain-char signedness. */
                 break;
     }
 
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         if (mouse.pointer_x > 590) mouse.pointer_x = 590;
         if (mouse.pointer_y > 350) mouse.pointer_y = 350;
         save_mouse_active = 1;
-        if (save_count > 0 && mouse.pointer_y >= 103 && mouse.pointer_y < 311) {
-            save_row = save_top + (mouse.pointer_y - 103)/16;
+        if (save_count > 0 && mouse.pointer_y >= SAVE_LIST_TOP && mouse.pointer_y < SAVE_LIST_TOP + SAVE_LIST_ROWS * SAVE_LIST_ROW_HEIGHT) {
+            save_row = save_top + (mouse.pointer_y - SAVE_LIST_TOP)/SAVE_LIST_ROW_HEIGHT;
             if (save_row >= save_count) save_row = save_count - 1;
         }
     }
     if (save_mouse_active && save_count > 0) {
-        if (save_row > 0 && mouse.pointer_y < 103) --save_row;
+        if (save_row > 0 && mouse.pointer_y < SAVE_LIST_TOP) --save_row;
         else if (save_row < save_count-1 && mouse.pointer_y >= 311) ++save_row;
     }
 
@@ -264,7 +264,7 @@ void optload_action(void)
             optload_finit(1);
             return;
         }
-        if (GAME_STATE.game_state == ModeIntro) intro_finit();
+        if (GAME_STATE.game_state == ModeIntro) intro_finit(); /* The retail path omits ModeFinish. */
         if (GAME_STATE.game_state == ModeFreefall) FALL3D_UnInit();
         if (GAME_STATE.game_state == ModeTraversal) traversal_finit();
         if (GAME_STATE.game_state == ModeStream) STREAM_finit();
@@ -285,39 +285,39 @@ void optload_action(void)
         return;
     }
 
-    if (save_top + 13 <= save_row) save_top = save_row - 12;
+    if (save_top + SAVE_LIST_ROWS <= save_row) save_top = save_row - (SAVE_LIST_ROWS - 1);
     if (save_row < save_top) save_top = save_row;
     if (save_row != last_save) {
         sprintf(name, "%s.SAV", save_names[save_row]);
         SavePath(name, path);
         save_status = previewSave(path, &save_preview, &saved.level, &saved.health,
                                  &saved.deaths, &saved.state);
-        bad_save = !save_status;
+        bad_save = !save_status; /* Cache a failed preview for this list entry. */
         last_save = save_row;
         if (save_status) {
-            if (saved.state >= 1000)
+            if (saved.state >= SAVE_STATE_FULL)
                 setPalette(save_preview.palette);
             else
-                setPalette(save_luts + (saved.level+1)*768);
+                setPalette(save_luts + (saved.level+1)*SAVE_PALETTE_BYTES); /* Trust the level index. */
         }
     }
 
     start_frame();
     if (bad_save)
         gf_text_smallleft(0, 10, 354, gf_text_find("SVBAD"));
-    else if (saved.state < 1000) {
+    else if (saved.state < SAVE_STATE_FULL) {
         if (previews[saved.level])
             draw_picture(450 - (preview_sizes[saved.level].width >> 1), 103,
                          preview_sizes[saved.level].width, preview_sizes[saved.level].height, previews[saved.level]);
     } else {
-        draw_picture(418, 103, 64, 45, save_preview.image[0]);
+        draw_picture(418, 103, sizeof(save_preview.image[0]), sizeof(save_preview.image) / sizeof(save_preview.image[0]), save_preview.image[0]);
     }
 
     if (!save_count) {
         save_heading(100, gf_text_find("SVOPT3"));
     } else {
         save_heading(31, gf_text_find("SVOPT1"));
-        for (i = 0; i < 13; ++i) {
+        for (i = 0; i < SAVE_LIST_ROWS; ++i) {
             int selected;
             if (save_top + i >= save_count)
                 break;
@@ -325,7 +325,7 @@ void optload_action(void)
                 selected = 1;
             else
                 selected = 0;
-            gf_text_smallleft(selected, 98, 103 + i*16, save_names[save_top+i]);
+            gf_text_smallleft(selected, 98, SAVE_LIST_TOP + i*SAVE_LIST_ROW_HEIGHT, save_names[save_top+i]);
         }
     }
     draw_pointer(mouse.pointer_x, mouse.pointer_y);

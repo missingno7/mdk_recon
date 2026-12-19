@@ -6,6 +6,25 @@
 #include "stats.h"
 #include "world.h"
 #include "video.h"
+
+/* Statistics and debrief timing. */
+#define STATS_START_DELAY 0.5
+#define STATS_MAP_HOLD 5
+#define STATS_RESULTS_HOLD 10
+#define TELETYPE_SLOW_CPS 15
+#define TELETYPE_FAST_CPS 60
+#define TELETYPE_SHOW_ALL 2000
+
+/* Heads and score bars. */
+#define HEADS_ONE_ROW_MAX 4
+#define HEADS_PER_ROW 8
+#define HEADS_TWO_ROW_MAX 16
+#define STATS_HEAD_MODEL_SLOT 1
+#define STATS_HEAD_SCALE 0.8
+#define STATS_HEAD_SPIN_DEG 157.0
+#define STATS_BAR_COLOUR 63
+#define STATS_BAR_HEIGHT 16
+
 enum { SCORES = 1, INTERIOR, MAP, DEBRIEF };
 enum { ROWS = 6, HEADS = 5, LUT_START = 64 * 3, LUT_SIZE = 256 * 3 };
 
@@ -23,6 +42,7 @@ static int score_rows_2[ROWS][4] = {
     {180,  75, 120, 128}, {420,  75, 120, 128}, {180, 125, 120, 128},
     {420, 125, 120, 128}, {300, 175, 120, 128}, {300, 255, 240, 256}
 };
+/* The original table includes XG_BOMB1 twice. Preserve the entry order and count. */
 static TextString enemy_types[34] = {
     "XB", "XB1", "XB2", "XB3", "XBSHARK", "XBSHIP", "XBT", "XC",
     "XCARGO", "XD", "XD6GUN", "XE", "XEARTH", "XF", "XFORK", "XG",
@@ -66,7 +86,7 @@ void stats_init(int newgame)
     clearVideo();
     memset(enemies, 0, sizeof(enemies));
     memset(aliens, 0, sizeof(aliens));
-    for (i = 0; i < 399; i++)
+    for (i = 0; i < (sizeof(aliens) / sizeof(aliens[0]) - 1); i++)
         aliens[i].next = &aliens[i+1];
     free_alien = aliens;
     stats.headlist = NULL;
@@ -84,12 +104,13 @@ void stats_init(int newgame)
     LOAD_SOUND(ttype, "TELETYPE", 0);
 
     memcpy(stats.lut, menu_palette, LUT_SIZE);
+    /* The original always uses the first-level interior art for this screen. Preserve the resource key. */
     binfile_get_raw("L1_INTRM", &stats.intrlut);
     stats.intrgfx = stats.intrlut + LUT_SIZE + 4;
     binfile_get_raw("XGHEAD", &temp);
     strcpy(enemies[1].ename, "XGHEAD");
-    setup_one_ob(temp, 0, &enemies[1]);
-    alloc_enemy(&enemies[1]);
+    setup_one_ob(temp, 0, &enemies[STATS_HEAD_MODEL_SLOT]);
+    alloc_enemy(&enemies[STATS_HEAD_MODEL_SLOT]);
     binfile_get_raw("PAL", &stats.statslut);
     memcpy(stats.lut + LUT_START, stats.statslut + LUT_START, LUT_SIZE - LUT_START);
     for (i = 0; i < 8; i++)
@@ -100,15 +121,15 @@ void stats_init(int newgame)
         stats.stats[3] = stats.stats[4] = stats.stats[5] = 0;
     stats.posfrac[0] = stats.posfrac[1] = stats.posfrac[2] =
         stats.posfrac[3] = stats.posfrac[4] = stats.posfrac[5] = 0;
-    stats.startdelay = 0.5;
-    stats.bardelay = 0.5;
+    stats.startdelay = STATS_START_DELAY;
+    stats.bardelay = STATS_START_DELAY;
     stats.endtimer = 2;
     stats.fadein = stats.fadeout = 0;
     stats.fadeinspeed = stats.fadeoutspeed = 2;
-    if (damp_loc.stats.numheadkills > 4) {
-        if (damp_loc.stats.numheadkills > 16) {
-            stats.headsperline = 8;
-            stats.maxheads = 16;
+    if (damp_loc.stats.numheadkills > HEADS_ONE_ROW_MAX) {
+        if (damp_loc.stats.numheadkills > HEADS_TWO_ROW_MAX) {
+            stats.headsperline = HEADS_PER_ROW;
+            stats.maxheads = HEADS_TWO_ROW_MAX;
         } else {
             stats.headsperline = (damp_loc.stats.numheadkills+1)/2;
             stats.maxheads = damp_loc.stats.numheadkills;
@@ -137,13 +158,15 @@ void stats_finit(void)
 int stats_runendtimer(void)
 {
     int i;
+    /* These exact comparisons use the endpoints stored by the clamps below. */
     if (stats.fadein != 1.0) return 0;
     /* On PC input clears the timer. There is no per-frame decrement. */
+    /* The original PC stages use this value as a wait flag. Preserve the key-driven advance. */
     if (stats.endtimer != 0.0) {
         if (stats.skipcurrent)
             stats.endtimer = 0;
         else
-            for (i = 0; i < 31; i++)
+            for (i = 0; i < (sizeof(keyinput.values) / sizeof(keyinput.values[0])); i++)
                 if (keyinput.values[i]) stats.endtimer = 0;
         if (stats.endtimer <= 0.0) {
             stats.endtimer = 0;
@@ -193,7 +216,10 @@ int stats_action(void)
     case SCORES:
         if (stats_runstats()) {
             GAME_STATE.level_index++;
+            /* The original level-six save branch has no path from the retail callers that initialize
+             * these stats. Preserve the test. */
             if (GAME_STATE.level_index == 6) return 1;
+            /* The save question runs as a menu before the stats screen resumes in the map stage. */
             optsave_init(1);
             stats.mode = MAP;
         }
@@ -218,7 +244,7 @@ int stats_rundebrief(void)
         binfile_get_raw(mapname, &stats.maplut);
         stats.lastmode = DEBRIEF;
         stats.fadein = stats.fadeinspeed * g_timing.g_frame_dt;
-        stats.endtimer = 10;
+        stats.endtimer = STATS_RESULTS_HOLD;
         stats.mapgfx = stats.maplut + LUT_SIZE + 4;
         memcpy(stats.lut + LUT_START, stats.maplut + LUT_START, LUT_SIZE - LUT_START);
         stats.teletypecounter = 1;
@@ -232,12 +258,12 @@ int stats_rundebrief(void)
         char cursor;
         int i;
 
-        stats.telecursorflash += g_timing.g_frame_ticks;
+        stats.telecursorflash += g_timing.ticks;
         if ((stats.telecursorflash & 31) > 15) cursor = ' ';
         else cursor = '_';
         stats.lasttt = (int)stats.teletypecounter;
-        if (stats.speed) stats.teletypecounter += g_timing.g_frame_dt * 60;
-        else stats.teletypecounter += g_timing.g_frame_dt * 15;
+        if (stats.speed) stats.teletypecounter += g_timing.g_frame_dt * TELETYPE_FAST_CPS;
+        else stats.teletypecounter += g_timing.g_frame_dt * TELETYPE_SLOW_CPS;
         if (stats.skipcurrent) {
             stats.teletextitem++;
             stats.teletypecounter = 0;
@@ -247,6 +273,7 @@ int stats_rundebrief(void)
                 line = 64;
                 stats.teletypestring = gf_text_find("DEBTOP");
             } else if (i == 1) {
+                /* This mask selects the debrief text variant from the three high outcome bits. */
                 switch (player.savedflags & 0xe0000000) {
                 case 0x80000000: sprintf(name, "DEB%dSS", GAME_STATE.level_index+1); break;
                 case 0x40000000: sprintf(name, "DEB%dF", GAME_STATE.level_index+1); break;
@@ -266,7 +293,7 @@ int stats_rundebrief(void)
                 break;
             }
             if (i != stats.teletextitem)
-                stats_print_teletype(stats.teletypestring, 2000, line, cursor);
+                stats_print_teletype(stats.teletypestring, TELETYPE_SHOW_ALL, line, cursor);
             else {
                 if (stats_print_teletype(stats.teletypestring, (int)stats.teletypecounter, line, cursor)) {
                     stats.teletextitem++;
@@ -292,6 +319,7 @@ int stats_runmap(void)
         binfile_get_raw(name, &stats.maplut);
         stats.mapgfx = stats.maplut + LUT_SIZE + 4;
 
+        /* Entering the between-level map resets the inventory and restores full health. */
         memset(player.bullets, 0, sizeof(player.bullets));
         memset(player.pickups, 0, sizeof(player.pickups));
         player.activepickup = 0;
@@ -305,7 +333,7 @@ int stats_runmap(void)
 
         stats.lastmode = MAP;
         stats.fadein = stats.fadeinspeed * g_timing.g_frame_dt;
-        stats.endtimer = 5;
+        stats.endtimer = STATS_MAP_HOLD;
         memcpy(stats.lut + LUT_START, stats.maplut + LUT_START, LUT_SIZE - LUT_START);
         stats.teletypecounter = 1;
         stats.telecursorflash = 0;
@@ -316,13 +344,13 @@ int stats_runmap(void)
     showBitmap(stats.mapgfx);
     if (stats.fadein == 1.0) {
         char cursor;
-        stats.telecursorflash += g_timing.g_frame_ticks;
+        stats.telecursorflash += g_timing.ticks;
         if ((stats.telecursorflash & 31) > 15) cursor = ' ';
         else cursor = '_';
         stats.lasttt = (int)stats.teletypecounter;
         if (stats.speed) stats.teletypecounter += g_timing.g_frame_dt * 60;
         else stats.teletypecounter += g_timing.g_frame_dt * 15;
-        if (stats.skipcurrent) stats.teletypecounter = 2000;
+        if (stats.skipcurrent) stats.teletypecounter = TELETYPE_SHOW_ALL;
         if (stats_print_teletype(stats.teletypestring, (int)stats.teletypecounter, 32, cursor))
             end = 1;
         else if (stats.lasttt != (int)stats.teletypecounter)
@@ -340,7 +368,7 @@ int stats_runinterior(void)
     if (stats.lastmode != INTERIOR) {
         stats.lastmode = INTERIOR;
         stats.fadein = stats.fadeinspeed * g_timing.g_frame_dt;
-        stats.endtimer = 10;
+        stats.endtimer = STATS_RESULTS_HOLD;
         memcpy(stats.lut + LUT_START, stats.intrlut + LUT_START, LUT_SIZE - LUT_START);
         return 0;
     }
@@ -357,7 +385,7 @@ int stats_runstats(void)
     if (stats.lastmode != SCORES) {
         stats.lastmode = SCORES;
         stats.fadein = stats.fadeinspeed * g_timing.g_frame_dt;
-        stats.endtimer = 10;
+        stats.endtimer = STATS_RESULTS_HOLD;
         memcpy(stats.lut + LUT_START, stats.statslut + LUT_START, LUT_SIZE - LUT_START);
         set_palette(stats.lut, 3);
         return 0;
@@ -409,6 +437,7 @@ void stats_draw_heads(void)
     alien_data *head;
     int count;
 
+    /* The original computes the scale from the previous width before resetting the view. */
     camera.scale[0] = 1 / (VIEW.width * 0.5f);
     camera.scale[1] = 1 / (VIEW.width * 360 * (1.0f/600) * 0.5);
     camera.scale[2] = 1;
@@ -440,16 +469,16 @@ void stats_draw_heads(void)
         make_xform_deg_xyzs(MOTION(head).tilt, head->vpnz, MOTION(head).vpn, MOTION(head).scale,
                             MOTION(head).pos.x, MOTION(head).pos.y, MOTION(head).pos.z, TRANSFORM(head).rmat);
         matmult(VIEW.orth_mat[0], TRANSFORM(head).rmat, TRANSFORM(head).tform);
-        old = materials.active_textures;
-        materials.active_textures = head->model->matlkup;
+        old = materials.matdefindx;
+        materials.matdefindx = head->model->matlkup;
         count++;
         if (count == 1) {
             begin_scene();
             begin_batch(&main_batch);
         }
         DRAW_objects(head->model->objlist, head->model->numobjs, TRANSFORM(head).tform, 0);
-        MOTION(head).vpn += g_timing.g_frame_dt * 157.0;
-        materials.active_textures = old;
+        MOTION(head).vpn += g_timing.g_frame_dt * STATS_HEAD_SPIN_DEG;
+        materials.matdefindx = old;
     }
     if (count) {
         end_batch(&main_batch);
@@ -468,7 +497,7 @@ void stats_draw_bar(int y, int x, int height, int maxwidth, int n, int maxn, cha
     if (maxn) {
         drawlen = maxwidth * n / maxn;
         if (drawlen)
-            gf_fillrect(63, x, y, x + drawlen - 1, y + height - 1);
+            gf_fillrect(STATS_BAR_COLOUR, x, y, x + drawlen - 1, y + height - 1);
     }
 }
 
@@ -493,6 +522,7 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
         gf_text_bigleft_zoom(0, x - halfwidth, y, text[i+2], textzoom);
     }
 
+    /* The caller skips item five. That case has no initialization in the switch. */
     switch (i) {
     case 0:
         maxl = max = damp_loc.stats.num_cg_shots;
@@ -526,9 +556,10 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
         break;
     }
     if (rate < 1) rate = 1;
+    /* This expression uses the original floating-point multiply before narrowing to int. */
     if (speed) rate *= 2.0;
     if (skip) rate = max;
-    stats_draw_bar((int)(y + textzoom * 18), x - wid/2, 16, wid, stats.stats[i], maxl, mess);
+    stats_draw_bar((int)(y + textzoom * 18), x - wid/2, STATS_BAR_HEIGHT, wid, stats.stats[i], maxl, mess);
 
     if (i == stats.n) {
         if (skip) stats.bardelay = 0;
@@ -538,6 +569,8 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
                     SOUND_SpotEffectOne(stats.chaingun, 0);
                 else if (i == 4)
                     SOUND_SpotEffectOne(stats.aldie, 0);
+                /* The original plays a random ricochet on the accuracy rows, with one chance in eight
+                 * per draw. */
                 if ((i == 1 || i == 3) && !(rand() & 7))
                     SOUND_SpotEffectDup(stats.rico[rndint(3)]);
                 stats.stats[i] += rate;
@@ -561,6 +594,7 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
     }
 }
 
+/* The speed parameter is unused here. Animation reads stats.speed directly. */
 void draw_heads_item(int i, float posfrac, int skip, int speed)
 {
     float textzoom;
@@ -587,9 +621,9 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
                     free_alien = newhead->next;
                     newhead->next = stats.headlist;
                     stats.headlist = newhead;
-                    newhead->model = &enemies[1];
+                    newhead->model = &enemies[STATS_HEAD_MODEL_SLOT];
                     MOTION(newhead).vpn = newhead->vpnz = MOTION(newhead).tilt = 0;
-                    MOTION(newhead).scale = 0.8;
+                    MOTION(newhead).scale = STATS_HEAD_SCALE;
                     if (stats.stats[i] >= stats.headsperline) {
                         line = 1;
                         non = stats.maxheads - stats.headsperline;
@@ -624,7 +658,7 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
     }
 }
 
-
+/* The original keeps separate lookup loops for appearances and kills. Their counters differ. */
 void stats_registeralien(alien_data *me)
 {
     char *ename;
@@ -658,6 +692,8 @@ void stats_registeralienkill(alien_data *me)
  * command in lenline so the visible prefix stays in the same position. */
 int stats_print_teletype(char *string, int nchars, int starty, char cursor)
 {
+    /* The text resource must fit the 80-byte buffers. The temporary prefix is terminated by the later
+     * append. */
     char line[80], lenline[80];
     char *l, *str;
     char c;
@@ -680,6 +716,8 @@ int stats_print_teletype(char *string, int nchars, int starty, char cursor)
                 while ((*str >= '0' && *str <= '9') || *str == '-') str++;
                 nummod = 1;
             } else nummod = 0;
+            /* x and c flush and set left or centered x (defaults 0 and 300). y and n flush and advance y
+             * (default 36). p pauses. i and d switch typewriter mode off and on. */
             switch (*str++) {
             case 'x':
                 *l++ = 0;

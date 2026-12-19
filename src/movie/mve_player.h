@@ -22,6 +22,8 @@ typedef struct MoviePixelFormat {
     DWORD redMask, greenMask, blueMask, alphaMask;
 } MoviePixelFormat;
 
+/* The movie library has its own subset of DirectDraw and DirectSound declarations for its compiler and
+ * ABI. */
 typedef struct DDSURFACEDESC {
     DWORD dwSize, flags, height, width;
     long pitch;

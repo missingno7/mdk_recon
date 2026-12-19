@@ -267,7 +267,7 @@ void intro_frame(void)
     unsigned char *p, *dest;
 
     start_frame();
-    for (row = 300; row < HEIGHT - 1; row++) {
+    for (row = FIRE_TOP_ROW; row < HEIGHT - 1; row++) {
         p = fire + 1 + row * WIDTH;
         dest = screen + 1 + row * WIDTH;
         for (x = 0; x < WIDTH - 2; x++) {

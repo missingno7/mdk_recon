@@ -180,7 +180,7 @@ bool update_video_menu(void)
     if (options_down() && ++selected >= count)
         selected = 0;
     bool hover = false;
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         mouse.pointer_x = SDL_min(mouse.pointer_x, 590);
         mouse.pointer_y = SDL_min(mouse.pointer_y, 350);
         /* Text baselines sit six pixels below the middle of a row. */
@@ -190,7 +190,7 @@ bool update_video_menu(void)
             selected = y / spacing;
     }
     int direction = options_left() ? -1 : options_right() ? 1 : 0;
-    if (options_click() && (!mouse.keys || hover))
+    if (options_click() && (!mouse.buttons || hover))
         direction = 1;
     if (direction) {
         enum Row row = rows[selected];

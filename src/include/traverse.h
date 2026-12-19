@@ -5,6 +5,7 @@
 #include "projected.h"
 
 typedef struct chunk chunk;
+
 #pragma pack(1)
 typedef struct alien_data alien_data;
 typedef struct arena_struct arena_struct;
@@ -27,6 +28,23 @@ struct PathKey {
     Point3D pos, incoming, outgoing;
 };
 struct PathData { int nkeys; struct PathKey keys[1]; };
+
+/* Traversal flags and level records. */
+#define CAMERA_BLOCKER 0x1000000
+#define TRANSFER_ON_ACTIVATION 0x100000
+#define ARENA_OVERLAY 1
+#define ARENA_MUSIC 2
+#define HOT_CONNECT 6
+#define CONNECT_ID_BASE 1000
+#define END_LEVEL_REQUEST ((arena_struct *)-1)
+
+/* Last slots in the level's alien and fan pools. */
+#define LAST_ALIEN_SLOT 399
+#define LAST_FAN_SLOT 31
+
+/* Actor platform-lock flag and protected-health threshold. */
+#define PLATFORM_LOCK 0x800000
+#define INDESTRUCTIBLE_HP 65000
 
 /* Packed PC actor with overlays for save records, animation and script state. */
 struct alien_data {
@@ -112,6 +130,8 @@ struct alien_data {
     byte timers[10], gluePart, glueRef;
     union { alien_data *gluealien; int gluealien_id; };
     union {
+        /* Script scratch overlays these limits with stuckcnt, stuckdcnt and stuckdiff from the PS1
+         * actor. */
         byte limits[52];
         struct {
             BoundBox limitbox;
@@ -136,7 +156,7 @@ struct alien_data {
     };
     union {
         struct { void *context;
-                 union { void *script; int part_count; };
+                 union { void *script; int idindex; };
                  union { void *command; int command_value; };
                  int param;
                  union { alien_data *target; int target_flags; };
@@ -204,7 +224,7 @@ struct arena_struct {
 typedef struct bullet_data {
     union { int state, active; };
     float vpn, vpnz, tilt;
-    int timer, timer2;
+    int timer, view_ticks;
     arena_struct *arena;
     union { badguy *enemy; void *transient; };
     Point3D pos;
@@ -254,7 +274,7 @@ typedef struct {
     float falling;
     int jumping, hold, landing, newturnhyst, jump_lock;
     int sniper, snipergo;
-    arena_struct *arenashow;                                        /* 0a8 the neighbouring arena that is drawn */
+    arena_struct *arenashow; /* 0a8 resident neighbor, drawn when arenashowon is set */
     int arenashowon, anim, animlast, animframe;
     float run_frame;
     int animpri, animdir, fwdbck, enemylock;

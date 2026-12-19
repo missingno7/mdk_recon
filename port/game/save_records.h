@@ -219,7 +219,7 @@ static void record_alien(SaveRecord *r, alien_data *a)
         WORDS(806, a, offsetof(alien_data, door.hideClosed), 2);
     } else if (a->flags & 0x2000) {
         SCRIPT(770, a->context);
-        WORDS(774, a, offsetof(alien_data, part_count), 1);
+        WORDS(774, a, offsetof(alien_data, idindex), 1);
         WORDS(778, a, offsetof(alien_data, command_value), 1);
         SHORTS(782, a, offsetof(alien_data, part_hp), 16);
     } else if (a->flags & 0x200000) {

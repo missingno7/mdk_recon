@@ -108,7 +108,7 @@ void ENDLEV_ActivatePolygon(EndPolyRec *);
 void ENDLEV_DrawPoly(BspObject *);
 int ENDPOLY_Check4Split(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *);
 void ENDPOLY_GetAvgPnt(EndPoly *), ENDPOLY_RotateMe(EndPoly *), tumblePoly(EndPoly *, float *);
-#define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0))
+#define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0)) /* The retail offset biases the angle. */
 #define USE_SECOND (FIELD(damp_arenashow) && !FIELD(damp_mat_loading) && FIELD(damp_arenashowon))
 void ENDLEV_Init(Point3D *cpos)
 {
@@ -139,7 +139,7 @@ void ENDLEV_Init(Point3D *cpos)
     }
     traverse_free_all_aliens(0);
     endlev.ReservedMem = NULL;
-    while (!endlev.ReservedMem && endlev.maxendpolys > 0) {
+    while (!endlev.ReservedMem && endlev.maxendpolys > 0) { /* Capacity shrinks on retry. */
         endlev.ReservedMem = MemAllocMsg(endlev.maxendpolys * sizeof(EndPoly) + endlev.ntri * sizeof(EndPolyRec), "END_LEVEL", SOURCE, __LINE__);
         if (!endlev.ReservedMem)
             endlev.maxendpolys -= endlev.ntri;
@@ -214,11 +214,11 @@ void ENDLEV_Run(void)
     if (!damp_loc.level_ending)
         return;
     if (damp_loc.shakesize < 5.0)
-        damp_loc.shakesize += g_timing.g_frame_dt_ticks;
+        damp_loc.shakesize += g_timing.dt_ticks;
     if (!endlev.ReservedMem)
         return;
     if (endlev.nFreePolys && endlev.SortedPolyRecs.next) {
-        count = rand() & 7;
+        count = rand() & 7; /* Choose an activation quota each frame. */
         while (count-- && endlev.nFreePolys && endlev.SortedPolyRecs.next) {
             rec = endlev.SortedPolyRecs.next;
             endlev.SortedPolyRecs.next = rec->next;
@@ -288,7 +288,7 @@ int ENDPOLY_Check4Split(EndPoly *p)
         else
             p->tumble = NULL;
         p->fn = delayPoly;
-        p->angvel = rand() * 0.0002;
+        p->angvel = rand() * 0.0002; /* While delayPoly owns the polygon, angvel counts down in ticks. */
     } else {
         if (endlev.nFreePolys < 1)
             return 0;
@@ -338,7 +338,7 @@ int ENDPOLY_Check4Split(EndPoly *p)
 }
 int delayPoly(EndPoly *p)
 {
-    p->angvel -= g_timing.g_frame_dt_ticks;
+    p->angvel -= g_timing.dt_ticks;
     if (p->angvel < 0.0) {
         p->angvel = 0;
         p->vel[2] = 0;
@@ -350,15 +350,15 @@ int delayPoly(EndPoly *p)
 
 int ENDPOLY_Rise(EndPoly *p)
 {
-    p->vel[2] += endlev.z_accel * g_timing.g_frame_dt_ticks;
-    p->vel[0] += p->vel[2] * g_timing.g_frame_dt_ticks;
-    p->vertices[0].z += p->vel[2] * g_timing.g_frame_dt_ticks;
-    p->vertices[1].z += p->vel[2] * g_timing.g_frame_dt_ticks;
-    p->vertices[2].z += p->vel[2] * g_timing.g_frame_dt_ticks;
+    p->vel[2] += endlev.z_accel * g_timing.dt_ticks;
+    p->vel[0] += p->vel[2] * g_timing.dt_ticks;
+    p->vertices[0].z += p->vel[2] * g_timing.dt_ticks;
+    p->vertices[1].z += p->vel[2] * g_timing.dt_ticks;
+    p->vertices[2].z += p->vel[2] * g_timing.dt_ticks;
     if (p->vel[0] > endlev.maxmovedht)
         return 1;
     if (p->angvel < 2.5)
-        p->angvel += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
+        p->angvel += endlev.angvel_accel * g_timing.dt_ticks;
     ENDPOLY_RotateMe(p);
     ENDPOLY_GetAvgPnt(p);
     if (p->tumble)
@@ -378,7 +378,7 @@ void ENDPOLY_RotateMe(EndPoly *p)
     float s, c, x, y;
     int i;
     Point3D *v = p->vertices;
-    sincosd(p->angvel, &s, &c);
+    sincosd(p->angvel, &s, &c); /* The original rotates by angvel on each call. Preserve the per-call step. */
     for (i = 0; i < 3; i++, v++) {
         x = v->x - endlev.cpos.x;
         y = v->y - endlev.cpos.y;
@@ -459,15 +459,15 @@ void ENDLEV_HandleDamp(void)
         target.y = control.endlev_ud * 106 + 270;
     else if (control.endlev_ud < 0)
         target.y = control.endlev_ud * 206 + 270;
-    for (i = 0; i < g_timing.g_frame_ticks; i++) {
+    for (i = 0; i < g_timing.ticks; i++) {
         damp_loc.cursor_x = (7 * damp_loc.cursor_x + target.x) >> 3;
         damp_loc.cursor_y = (7 * damp_loc.cursor_y + target.y) >> 3;
     }
     if (damp_loc.forward < 2.5)
-        damp_loc.forward += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
-    accel = endlev.z_accel * g_timing.g_frame_dt_ticks;
+        damp_loc.forward += endlev.angvel_accel * g_timing.dt_ticks;
+    accel = endlev.z_accel * g_timing.dt_ticks;
     damp_loc.turn += accel;
-    rise = damp_loc.turn * g_timing.g_frame_dt_ticks;
+    rise = damp_loc.turn * g_timing.dt_ticks;
     damp_loc.pos.z += rise;
     endlev.maxmovedht += rise;
     if (damp_loc.turn > 3.0) {
@@ -480,7 +480,7 @@ void ENDLEV_HandleDamp(void)
                 damp_loc.lookud = (-60 - damp_loc.arena->normalzang) * 0.5;
             }
         } else {
-            endlev.fadetowhite += g_timing.g_frame_ticks * 8;
+            endlev.fadetowhite += g_timing.ticks * 8;
             flash = endlev.fadetowhite;
             if (flash > 255)
                 flash = 255;
@@ -491,7 +491,7 @@ void ENDLEV_HandleDamp(void)
         }
     }
     sincosd(damp_loc.forward, &s, &c);
-    damp_loc.vpn -= damp_loc.forward;
+    damp_loc.vpn -= damp_loc.forward; /* The original applies one step per frame. */
     VIEW.vpn_ang = 90 - damp_loc.vpn;
     x = damp_loc.pos.x - endlev.cpos.x;
     y = damp_loc.pos.y - endlev.cpos.y;

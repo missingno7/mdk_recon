@@ -27,6 +27,13 @@ byte texture_palette[256 * 3];
 #include <stdio.h>
 #include <string.h>
 
+#define DDSCAPS_TEXTURE 0x1000
+#define DDSD_TEXTURE_DESC 0x1007
+#define DDPCAPS_TEXTURE_PALETTE 0x44
+#define DDSCAPS_STAGING_TEXTURE 0x1800
+#define DDSCAPS_VIDEO_TEXTURE 0x04005000
+#define DDCKEY_SRCBLT 8
+
 matdef *explosion_materials[26];
 
 extern void *d3d_device;
@@ -68,6 +75,7 @@ void constrain_texture_size(int width, int height, int *out_width, int *out_heig
     if (*out_height > max_texture_size)
         *out_height = max_texture_size;
 
+    /* The third byte contains square-only and power-of-two constraints in bits zero and one. */
     if (((byte *)&texture_formats)[2] & 3) {
         width = 1 << texture_log2(*out_width);
         if (width != *out_width)
@@ -77,6 +85,8 @@ void constrain_texture_size(int width, int height, int *out_width, int *out_heig
             *out_height = width;
     }
     if (((byte *)&texture_formats)[2] & 1) {
+        /* Both original tests select tall textures. Wide textures stay rectangular on square-only
+         * devices. */
         if (*out_height > *out_width) {
             while (*out_height != *out_width) {
                 *out_width *= 2;
@@ -97,13 +107,14 @@ void constrain_texture_size(int width, int height, int *out_width, int *out_heig
 matdef explosion_frames[25];
 PixelFormat texture_argb1555, texture_argb4444;
 
+/* The explosion material's frame count must fit the two fixed arrays. */
 void explosion_textures_init(void)
 {
     matdef *source = NULL;
     int i;
-    for (i = 0; i < materials.main_count; ++i) {
-        if (strmatch(materials.main[i].name, "EXPLODE")) {
-            source = &materials.main[i];
+    for (i = 0; i < materials.nummatdefs; ++i) {
+        if (strmatch(materials.matdeflist[i].name, "EXPLODE")) {
+            source = &materials.matdeflist[i];
             break;
         }
     }
@@ -148,7 +159,7 @@ void sky_release_texture(void)
 
 void query_free_texture_memory(DWORD *total, DWORD *available)
 {
-    DWORD caps = 0x1000;
+    DWORD caps = DDSCAPS_TEXTURE;
     long result;
     result = direct_draw2->methods->GetAvailableVidMem(direct_draw2, &caps, total, available);
     if (result) {
@@ -181,6 +192,7 @@ int texture_surface_changes_memory(SurfaceDesc *desc)
     return 1;
 }
 
+/* The original ORs the default into the saved size bits. Preserve the resulting menu index. */
 void setup_texture_limits(void)
 {
     if (texture_formats & 1) {
@@ -194,24 +206,24 @@ void setup_texture_limits(void)
     }
 }
 
-void set_palette(const byte *source, int stride)
+void set_palette(const byte *source, int entry_size)
 {
     const byte *src = source;
     byte *dest = texture_palette;
     int i;
-    if (stride == 3) {
+    if (entry_size == 3) {
         for (i = 0; i < 256; ++i) {
             *dest++ = src[0];
             *dest++ = src[1];
             *dest++ = src[2];
-            src += stride;
+            src += entry_size;
         }
     } else {
         for (i = 0; i < 256; ++i) {
             *dest++ = src[2];
             *dest++ = src[1];
             *dest++ = src[0];
-            src += stride;
+            src += entry_size;
         }
     }
 }
@@ -221,11 +233,11 @@ void setup_material_textures(int flags)
     int i;
     texture_creation = flags & 1;
     if (flags & 2) {
-        for (i = 0; i < materials.main_count; ++i)
-            create_texture(&materials.main[i]);
-        if (materials.arena) {
-            for (i = 0; i < materials.arena_count; ++i)
-                create_texture(&materials.arena[i]);
+        for (i = 0; i < materials.nummatdefs; ++i)
+            create_texture(&materials.matdeflist[i]);
+        if (materials.matdefolist) {
+            for (i = 0; i < materials.nummatodefs; ++i)
+                create_texture(&materials.matdefolist[i]);
         }
     }
 }
@@ -264,6 +276,7 @@ void init_texture_pool(void)
         texture_slots[i + 1].prev = &texture_slots[i];
     }
     texture_slots[511].next = NULL;
+    /* The free and waiting list sentinels expose the same first pointer as TextureSlot.next. */
     texture_slots[0].prev = (TextureSlot *)&texture_free;
     texture_free = texture_slots;
     texture_resident.next = texture_resident.prev = &texture_resident;
@@ -337,7 +350,7 @@ TextureSlot *prepare_texture(const byte *pixels, const byte *palette,
     slot->options = options;
     slot->inv_width = 1.0 / width;
     slot->inv_height = 1.0 / height;
-    slot->loaded_frame = 0;
+    slot->used_in_scene = 0;
     slot->interface = NULL;
     slot->surface = NULL;
     slot->pixels = pixels;
@@ -354,11 +367,12 @@ int setup_texture_desc(TextureSlot *slot)
 {
     memset(&slot->desc, 0, sizeof(slot->desc));
     slot->desc.size = sizeof(slot->desc);
+    /* The surface pitch calculation writes the PC's 32-bit dimensions through int pointers. */
     constrain_texture_size(slot->width, slot->height, (int *)&slot->desc.width,
         (int *)&slot->desc.height);
     slot->inv_width = 1.0 / slot->width;
     slot->inv_height = 1.0 / slot->height;
-    slot->desc.flags |= 0x1007;
+    slot->desc.flags |= DDSD_TEXTURE_DESC;
     slot->desc.pixel_format.size = sizeof(slot->desc.pixel_format);
     if ((slot->options & 1) && (renderer_options & 4)) {
         if (texture_formats & 8)
@@ -400,9 +414,11 @@ void evict_texture(TextureSlot *slot)
     if (slot->next)
         slot->next->prev = slot;
     slot->prev = (TextureSlot *)&texture_waiting;
-    slot->loaded_frame = 0;
+    slot->used_in_scene = 0;
 }
 
+/* Try a video-memory transfer and retry after eviction. The error-detection option also compares
+ * available memory. */
 int load_texture_surface(TextureSlot *slot)
 {
     unsigned short key;
@@ -417,7 +433,7 @@ int load_texture_surface(TextureSlot *slot)
     byte entries[256][4];
 
     setup_texture_desc(slot);
-    slot->desc.caps = 0x1800;
+    slot->desc.caps = DDSCAPS_STAGING_TEXTURE;
     result = direct_draw->methods->CreateSurface(direct_draw, &slot->desc, &staging, NULL);
     if (result) {
         debug_error("Error creating directdraw surface for texture");
@@ -452,13 +468,15 @@ int load_texture_surface(TextureSlot *slot)
     retries = 0;
     for (;;) {
         query_free_texture_memory(NULL, &previous_memory);
-        slot->desc.caps = 0x04005000;
+        slot->desc.caps = DDSCAPS_VIDEO_TEXTURE;
         result = direct_draw->methods->CreateSurface(direct_draw, &slot->desc, &slot->surface, NULL);
         if (result)
             goto retry;
         if (texture_formats & 1) {
             convert_palette_rgb32(entries, 0, 256, texture_palette);
-            result = direct_draw->methods->CreatePalette(direct_draw, 0x44,
+            /* The retry releases the texture and surface, but the original can overwrite the palette
+             * pointer on the next attempt. */
+            result = direct_draw->methods->CreatePalette(direct_draw, DDPCAPS_TEXTURE_PALETTE,
                 entries, &slot->surface_palette, NULL);
             if (result)
                 goto failed;
@@ -478,7 +496,7 @@ int load_texture_surface(TextureSlot *slot)
                     palette_555(&key, 0, 1, (const byte *)&black);
                 color_key[0] = color_key[1] = key;
             }
-            slot->surface->methods->SetColorKey(slot->surface, 8, color_key);
+            slot->surface->methods->SetColorKey(slot->surface, DDCKEY_SRCBLT, color_key);
         }
         texture = (void **)&slot->interface;
         result = slot->surface->methods->QueryInterface(slot->surface, &IID_IDirect3DTexture, texture);
@@ -504,7 +522,7 @@ retry:
         slot->interface = NULL;
         slot->surface = NULL;
         if (++retries > 8 || texture_resident.next == &texture_resident ||
-            texture_resident.next->loaded_frame == scene_count)
+            texture_resident.next->used_in_scene == scene_count)
             goto failed;
         evict_texture(texture_resident.next);
     }
@@ -517,7 +535,7 @@ retry:
     slot->next = &texture_resident;
     texture_resident.prev = slot;
     slot->prev->next = slot;
-    slot->loaded_frame = scene_count;
+    slot->used_in_scene = scene_count;
     return 1;
 
 failed:
@@ -536,7 +554,7 @@ failed:
     slot->interface = NULL;
     slot->surface = NULL;
     slot->handle = 0;
-    slot->loaded_frame = 0;
+    slot->used_in_scene = 0;
     staging = NULL;
     staging_texture = NULL;
     return 0;
@@ -607,6 +625,8 @@ void copy_indexed(byte *dest, int pitch, TextureSlot *slot)
     const byte *src;
     /* Both shrinking and enlarging use the same fixed-point sampler.
        The retail checks use the surface width for both axes. */
+    /* The original compares the destination width with the slot height and uses the same scaler in both
+     * inner arms. */
     if (slot->desc.width != slot->width || slot->desc.width != slot->height) {
         if (slot->desc.width < slot->width || slot->desc.width < slot->height)
             scale_indexed(dest, pitch, slot);

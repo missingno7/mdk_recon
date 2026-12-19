@@ -125,7 +125,7 @@ static void update_legacy_page(void)
         d3d_selected_option = 8;
     if (options_down() && ++d3d_selected_option >= 9)
         d3d_selected_option = 0;
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         if (mouse.pointer_x > 590)
             mouse.pointer_x = 590;
         if (mouse.pointer_y > 350)
@@ -267,7 +267,7 @@ static void init_d3d_test(void)
     d3d_test_texture.ysize = 128;
     d3d_test_texture.opts = 0;
     d3d_test_texture.distance.signature = 0x5a0e1bca;
-    d3d_test_texture.lookup.xmask = 255;
+    d3d_test_texture.mmask.xmask = 255;
     d3d_test_texture.bitmap = d3d_test_pixels;
     d3d_test_texture.ymask = -128;
     d3d_test_texture.mmask2.ymask = 0xff00;
@@ -403,9 +403,9 @@ static void render_d3d_test(void)
         project_point(&VIEW.orth_mat[0][0], &point, &projected[i]);
     }
 
-    saved_materials = materials.active_textures;
+    saved_materials = materials.matdefindx;
     test_material = &d3d_test_texture;
-    materials.active_textures = &test_material;
+    materials.matdefindx = &test_material;
     begin_scene();
     begin_batch(&main_batch);
 
@@ -488,7 +488,7 @@ static void render_d3d_test(void)
 
     end_batch(&main_batch);
     end_scene();
-    materials.active_textures = saved_materials;
+    materials.matdefindx = saved_materials;
     gf_text_bigcen(0, 31, test_names[0]);
     gf_text_bigcen(0, 95, test_names[d3d_test_stage]);
     end_frame();

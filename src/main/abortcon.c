@@ -38,7 +38,7 @@ void abortconfirm_init(void)
         return;
 
     selection = 0;
-    GAME_STATE.menu_mode = 9;
+    GAME_STATE.menu_mode = SubModeAbort;
     SOUND_Pause();
     mouse_key_read();
     clearVideo();
@@ -59,10 +59,10 @@ static void abortconfirm_resetpalette(int restore)
 
 extern void finish_finit(void);
 
-
+/* Options restores its still picture. Traversal releases the saved palette before resuming. */
 static void abortconfirm_no(void)
 {
-    GAME_STATE.menu_mode = 0;
+    GAME_STATE.menu_mode = SubModeNone;
     SOUND_Resume();
     abortconfirm_resetpalette(1);
     if (GAME_STATE.game_state == 0) {
@@ -77,7 +77,7 @@ static void abortconfirm_yes(void)
 {
     SOUND_Silence();
     abortconfirm_resetpalette(0);
-    GAME_STATE.menu_mode = 0;
+    GAME_STATE.menu_mode = SubModeNone;
     if (!GAME_STATE.game_state) {
         options_finit();
         GAME_STATE.quit_game = 1;
@@ -110,7 +110,7 @@ void abortconfirm_action(void)
     if (options_down()) {
         if (++selection >= 2) selection = 0;
     }
-    if (mouse.mouse_dx || mouse.mouse_dy || mouse.keys) {
+    if (mouse.mouse_dx || mouse.mouse_dy || mouse.buttons) {
         if (mouse.pointer_x > 590) mouse.pointer_x = 590;
         if (mouse.pointer_y > 350) mouse.pointer_y = 350;
         i = (mouse.pointer_y - 149) / 36;
@@ -124,7 +124,7 @@ void abortconfirm_action(void)
         abortconfirm_yes();
         return;
     }
-    if (keys.values[KEY_NO] || keys.values[KEY_BACK]) {
+    if (keys.values[KEY_NO] || keys.values[KEY_ESCAPE]) {
         abortconfirm_no();
         return;
     }

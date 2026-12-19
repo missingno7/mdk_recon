@@ -6,16 +6,21 @@
 #include "video.h"
 #define PI 3.14159265358979
 #define TAU (2.0 * PI)
-#define TIMER 2
-#define FACE 3
-#define GAUGE 5
-#define DIGITS 7
 
 #include "mdkstate.h"
 extern int stereo_eye;
 #include "state.h"
 #include "camera.h"
 #include "world.h"
+
+#define HUD_DIAL 2
+#define HUD_DIAL_FULL 3
+#define HUD_RANGE 5
+#define HUD_DIGITS 7
+#define TIMER_X (600 - (hudhudims[HUD_DIAL][0] + 16))
+#define TIMER_Y (360 - (hudhudims[HUD_DIAL][1] + 10))
+#define WIDTH hudhudims[HUD_DIAL][0]
+#define HEIGHT hudhudims[HUD_DIAL][1]
 
 static int hudhudims[21][3];
 static unsigned char *hudhudgfx[21];
@@ -41,8 +46,6 @@ static void draw_updatetimer2(float ang1, float ang2);
 static void draw_blit_m(unsigned char *src, int *size, int *pos, int *destsize, unsigned char col);
 
 #define BLIT(i) draw_blit_m(hudhudgfx[i], hudhudims[i], pos, hudhudims[i], 0)
-#define TIMER_X (600 - (hudhudims[TIMER][0] + 16))
-#define TIMER_Y (360 - (hudhudims[TIMER][1] + 10))
 
 void draw_hud(void)
 {
@@ -61,13 +64,13 @@ void draw_hud(void)
 
     pos[0] = TIMER_X;
     pos[1] = TIMER_Y;
-    BLIT(TIMER);
+    BLIT(HUD_DIAL);
     if (!GAME_STATE.stereo_enabled || !stereo_eye)
-        flash = (flash + g_timing.g_frame_ticks) & 31;
+        flash = (flash + g_timing.ticks) & 31;
     if ((damp_loc.indestructible <= 0 || (GAME_STATE.frame_count & 1)) &&
         (player.health > 20 || flash <= 15)) {
-        pos[0] = TIMER_X + (hudhudims[TIMER][0] >> 1);
-        pos[1] = TIMER_Y + ((hudhudims[TIMER][1] - hudhudims[DIGITS][1]) >> 1);
+        pos[0] = TIMER_X + (hudhudims[HUD_DIAL][0] >> 1);
+        pos[1] = TIMER_Y + ((hudhudims[HUD_DIAL][1] - hudhudims[HUD_DIGITS][1]) >> 1);
         draw_number(player.health, pos[0], pos[1]);
     }
 
@@ -78,33 +81,36 @@ void draw_hud(void)
 
         tmp = VIEW.width;
         sniper_range = 1.0f - tmp;
+        /* The factor normalizes the scope indication to 100 percent at a view width of 0.025. */
         sniper_range = sniper_range * sniper_range * 1.051939513477975;
         if (sniper_range < 0.0) sniper_range = 0;
         else if (sniper_range > 1.0) sniper_range = 1;
+        /* The range number is drawn beside the scope gauge. Weapon and ammunition indicators occupy the
+         * bottom row. */
         draw_number((int)(sniper_range * 100), 564, 155);
 
-        range = hudhudims[GAUGE][1] * sniper_range;
+        range = hudhudims[HUD_RANGE][1] * sniper_range;
         if (range < lastrange) {
-            lastrange -= g_timing.g_frame_ticks * 3;
+            lastrange -= g_timing.ticks * 3;
             if (range > lastrange) lastrange = range;
         } else {
-            lastrange += g_timing.g_frame_ticks * 3;
+            lastrange += g_timing.ticks * 3;
             if (range < lastrange) lastrange = range;
         }
         r2 = lastrange;
-        range = hudhudims[GAUGE][1] - r2;
+        range = hudhudims[HUD_RANGE][1] - r2;
         if (r2) {
             pos[0] = 552;
             pos[1] = 176 + range;
-            size[0] = hudhudims[GAUGE][0];
+            size[0] = hudhudims[HUD_RANGE][0];
             size[1] = r2;
-            draw_blit_m(hudhudgfx[GAUGE] + size[0] * range, hudhudims[GAUGE], pos, size, 0);
+            draw_blit_m(hudhudgfx[HUD_RANGE] + size[0] * range, hudhudims[HUD_RANGE], pos, size, 0);
         }
         pos[0] = 112;
         pos[1] = 304;
         BLIT(6);
         for (i = 0; i < 6; i++) {
-            int n;
+            int n; /* The first weapon has no count display. A negative argument suppresses digit output. */
             if (i) n = player.bullets[i];
             else n = -1;
             if (n) {
@@ -126,7 +132,6 @@ void draw_hud(void)
     }
 }
 
-/* 00420bd0 */
 void draw_number(int n, int cx, int y)
 {
     int x, num, pos[2], size[2];
@@ -149,13 +154,12 @@ void draw_number(int n, int cx, int y)
         pos[0] = x;
         pos[1] = y;
         size[0] = 8;
-        size[1] = hudhudims[DIGITS][1];
-        draw_blit_m(hudhudgfx[DIGITS] + d * 8, hudhudims[DIGITS], pos, size, 0);
+        size[1] = hudhudims[HUD_DIGITS][1];
+        draw_blit_m(hudhudgfx[HUD_DIGITS] + d * 8, hudhudims[HUD_DIGITS], pos, size, 0);
         x += 8;
     }
 }
 
-/* 00420cb0 */
 void draw_updatetimer(float ang1, float ang2)
 {
     while (ang1 < 0.0) ang1 += TAU;
@@ -172,8 +176,7 @@ void draw_updatetimer(float ang1, float ang2)
 }
 
 /* Copy the sector between the two clock hands, using 16.16 x coordinates. */
-#define WIDTH hudhudims[TIMER][0]
-#define HEIGHT hudhudims[TIMER][1]
+
 #define SLOPE(i,angle) { \
     if ((angle) >= PI * .4999 && (angle) <= PI * .5001) dx[i] = 0; \
     else if ((angle) < PI * .00001) dx[i] = WIDTH << 16; \
@@ -181,7 +184,8 @@ void draw_updatetimer(float ang1, float ang2)
     else dx[i] = 65536.0 / tan(angle); \
 }
 
-/* 00420d88 */
+/* The timer sector update modifies the loaded SC_STAT bitmap for the remainder of the level. */
+
 static void draw_updatetimer2(float ang1, float ang2)
 {
     int dx[2], x[2], dy;
@@ -189,8 +193,8 @@ static void draw_updatetimer2(float ang1, float ang2)
     unsigned char *srcptr;
     int i;
     unsigned char *dstptr;
-    srcptr = hudhudgfx[FACE] + (hudhudims[FACE][1] >> 1) * hudhudims[FACE][0];
-    dstptr = hudhudgfx[TIMER] + (HEIGHT >> 1) * WIDTH;
+    srcptr = hudhudgfx[HUD_DIAL_FULL] + (hudhudims[HUD_DIAL_FULL][1] >> 1) * hudhudims[HUD_DIAL_FULL][0];
+    dstptr = hudhudgfx[HUD_DIAL] + (HEIGHT >> 1) * WIDTH;
     x[0] = x[1] = (WIDTH >> 1) << 16;
     if (ang1 <= PI && ang2 <= PI) {
         /* Above the centre we advance by one row towards the top. */
@@ -232,10 +236,10 @@ static void draw_blit_m(unsigned char *src, int *size, int *pos, int *destsize, 
     if (native2d_hud(src, size, pos, destsize, col)) return;
 #endif
     int x, y, pitch;
-    unsigned short *dest, *screen;
-    lockFrame(&screen, &pitch);
+    unsigned short *dest, *frame;
+    lockFrame(&frame, &pitch);
     pitch >>= 1;
-    dest = screen + pos[0] + pos[1] * pitch;
+    dest = frame + pos[0] + pos[1] * pitch;
     for (y = 0; y < destsize[1]; y++) {
         for (x = 0; x < destsize[0]; x++) {
             unsigned char g = *src++;

@@ -44,6 +44,17 @@ extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 extern float BulletTurn(bullet_data *b, Point3D *target);
 extern void tpath_get_point(void *, float, Point3D *);
 #include "world.h"
+
+/* Projectile slots and homing delay. */
+#define BULLET_SLOTS 3
+#define HOMING_START_REMAINING 233
+
+/* Damage targets and trace options. */
+#define DAMAGE_PLAYER 1
+#define DAMAGE_ACTORS 2
+#define DAMAGE_WALLS 4
+#define TRACE_NORMALIZE 0x10000
+
 #define damp_position damp_loc.pos
 
 #pragma pack(1)
@@ -202,6 +213,7 @@ void create_bullet(void)
 {
     int i;
     alien_data *focus;
+    /* An airstrike dispatches directly to its animation before any ordinary projectile slot is reserved. */
     bullet_data *b;
     float c, s;
     if (player.bullets_loaded == 5) {
@@ -215,8 +227,8 @@ void create_bullet(void)
         } else SOUND_SpotEffectOne(traverse_sounds.airstrike_error_sound,1);
         return;
     }
-    for (i=0; i<3 && bullets[i].state; ++i) { }
-    if (i==3) return;
+    for (i=0; i<BULLET_SLOTS && bullets[i].state; ++i) { }
+    if (i==BULLET_SLOTS) return;
     damp_loc.bullet_hyst=0;
     SOUND_SpotEffectDup(traverse_sounds.sniper_shot_sample);
     b=&bullets[i];
@@ -253,12 +265,13 @@ void create_bullet(void)
             for (j=0; j<model->numobjs; ++j) {
                 if (strstr(model->objlist[j].oname,"HEAD")) { b->lockpart=&model->objlist[j]; b->lockindex=j; break; }
                 if (damp_loc.lockalien->flags & 0x2000) {
-                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.lockalien->context,damp_loc.lockalien->part_count)) continue;
+                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.lockalien->context,damp_loc.lockalien->idindex)) continue;
                     ray.x=b->pos.x-VIEW.norm_mat[2][0]*10000.0;
                     ray.y=b->pos.y-VIEW.norm_mat[2][1]*10000.0;
                     ray.z=b->pos.z-VIEW.norm_mat[2][2]*10000.0;
                     if (hit_vec_bbox_2(&b->pos,&ray,&model->objlist[j].tf_bbox,&hit,0)) {
                         dist=(float)sqrt(hit.x*hit.x+hit.y*hit.y+hit.z*hit.z);
+                        /* The original ranks candidates by distance from the world origin. */
                         if (!b->lockpart || dist<nearest) { nearest=dist; b->lockpart=&model->objlist[j]; b->lockindex=j; }
                     }
                 }
@@ -325,10 +338,10 @@ void draw_bullet(BspObject *object)
     matdef **saved;
     if (b->minsx>=600 || b->minsy>=360 || b->maxsx<0 || b->maxsy<0) return;
     if (!GAME_STATE.interobject_polysort) {
-        saved=materials.active_textures;
-        materials.active_textures=enemy->matlkup;
+        saved=materials.matdefindx;
+        materials.matdefindx=enemy->matlkup;
         DRAW_objects(enemy->objlist,enemy->numobjs,transform,0);
-        materials.active_textures=saved;
+        materials.matdefindx=saved;
     } else DRAW_CreatePolyList(enemy->objlist,enemy->numobjs,transform,enemy->matlkup,0);
 }
 
@@ -356,16 +369,16 @@ void tmove_bullet(bullet_data *b)
     Point3D hit;
     int part;
     alien_data *a;
-    if (b->state>1 && b->timer2>0) {
+    if (b->state>1 && b->view_ticks>0) {
         if (b->timer>0) {
-            b->timer-=g_timing.g_frame_ticks;
+            b->timer-=g_timing.ticks;
             if (b->type!=4 && b->type!=2 && b->type!=3) {
                 b->camdist-=g_timing.g_frame_dt*5.0f;
                 reset_bullet_camera(b);
             }
         }
-        b->timer2-=g_timing.g_frame_ticks;
-        if (b->timer2<=0) b->state=0;
+        b->view_ticks-=g_timing.ticks;
+        if (b->view_ticks<=0) b->state=0;
         return;
     }
     oldpos=b->pos;
@@ -431,16 +444,16 @@ void tmove_bullet(bullet_data *b)
                     BulletHitWall(wall_arena,b,1,0,&hit,&oldpos);
                     b->pos=hit; bullet_grenade_explode(b,150,25.0f,0); return;
                 }
-                b->state=4; b->timer=0; b->timer2=30; b->frame=0;
+                b->state=4; b->timer=0; b->view_ticks=30; b->frame=0;
                 BulletHitWall(wall_arena,b,1,8,&hit,&oldpos);
                 return;
             }
         }
     }
-    b->timer-=g_timing.g_frame_ticks;
+    b->timer-=g_timing.ticks;
     if (b->type==4 && b->timer<=0) { bullet_grenade_explode(b,150,50.0f,hit_alien); return; }
     if (b->pos.z < b->arena->bounds[0].z || b->timer<=0) {
-        b->state=4; b->timer=0; b->timer2=30; b->frame=0;
+        b->state=4; b->timer=0; b->view_ticks=30; b->frame=0;
     }
     if (hit_alien) {
         if (b->type==2 || b->type==3 || b->type==4) {
@@ -465,16 +478,16 @@ void tmove_bullet(bullet_data *b)
         hit_alien->hitCount=hittri;
         hit_alien->hitAngle=b->vpn;
         hit_alien->hitPitch=b->vpnz;
-        if (hit_alien->hitpts<65000) hit_alien->hitpts-=8;
+        if (hit_alien->hitpts<INDESTRUCTIBLE_HP) hit_alien->hitpts-=8;
         ++damp_loc.stats.num_sg_hits;
         if (hit_alien->hitpts<=0) {
             stats_registeralienkill(hit_alien);
             destroy_alien1(hit_alien);
-            b->state=2; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
+            b->state=2; b->timer=30; b->view_ticks=b->timer+15; b->frame=0; b->camdist=15;
             reset_bullet_camera(b);
         } else {
             create_ricochet(hit_alien->arena,&hit_alien->contact,hit_alien->hitsound,3,hit_alien->hitFlags);
-            b->state=3; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
+            b->state=3; b->timer=30; b->view_ticks=b->timer+15; b->frame=0; b->camdist=15;
             reset_bullet_camera(b);
             hit_alien->hitPart=hitpart+1;
         }
@@ -508,9 +521,9 @@ void BulletMoveNormal(bullet_data *b)
 
 void BulletMoveHome(bullet_data *b)
 {
-    if (b->lockalien && b->timer<=233) {
+    if (b->lockalien && b->timer<=HOMING_START_REMAINING) {
         alien_data *a=b->lockalien;
-        if (!*((unsigned char *)a+6)) {
+        if (!a->alive) {
             b->lockalien=0;
             BulletMoveNormal(b);
             return;
@@ -519,6 +532,7 @@ void BulletMoveHome(bullet_data *b)
             BoundBox *box;
             Point3D target;
             float desired;
+            /* The signed part mask can reach bit 31. Preserve the PC mask expression. */
             if (b->lockpart && !(HIDE_FLAGS(a)&(1<<b->lockindex))) box=&b->lockpart->tf_bbox;
             else { b->lockpart=0; box=&b->lockalien->bbox; }
             target.x=(box->min.x+box->max.x)*0.5;
@@ -605,7 +619,7 @@ void BulletMoveGrenadePath(bullet_data *b)
     MortarPath *path=b->mortar_path;
     float dx,dist,dy,last;
     int end=path->segment[path->count-1].length-1;
-    b->speed+=g_timing.g_frame_dt_ticks;
+    b->speed+=g_timing.dt_ticks;
     last=(float)end;
     if (b->speed >= last) {
         b->timer=0; b->speed=last;
@@ -641,6 +655,7 @@ void BulletMoveGrenade(bullet_data *b)
         if (b->zspeed<0) b->zspeed=0;
     }
     b->zspeed-=g_timing.g_frame_dt*32.0;
+    /* The original reduces horizontal speed only when the current arena's fan test succeeds. */
     if (b->zspeed< -220.0) b->zspeed=-220.0f;
     vel.x=vel.y=0; vel.z=b->zspeed;
     if (FAN_Check(damp_loc.arena,&b->pos,&vel,4)) {
@@ -664,10 +679,10 @@ void BulletMoveGrenade(bullet_data *b)
 
 void bullet_grenade_explode(bullet_data *b,int amount,float radius,alien_data *hit)
 {
-    damage_area(&b->pos,amount,radius,1,hit,6,-7);
-    damage_area(&b->pos,(int)(amount*0.5),radius,1,hit,1,-7);
+    damage_area(&b->pos,amount,radius,1,hit,DAMAGE_ACTORS | DAMAGE_WALLS,-7);
+    damage_area(&b->pos,(int)(amount*0.5),radius,1,hit,DAMAGE_PLAYER,-7);
     make_explosion(b->arena,&b->pos,2.0f);
-    b->state=5; b->timer=30; b->frame=0; b->timer2=b->timer;
+    b->state=5; b->timer=30; b->frame=0; b->view_ticks=b->timer;
 }
 
 int check_part_in_area(BoundBox *box,Point3D *centre,Point3D *origin,int amount,float radius,float *distance)
@@ -717,7 +732,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                     for (i=0; i<alien->model->numobjs; i++) {
                         if (alien->objhideflags&(1UL<<i)) continue;
                         if (!partmatch(alien->model->objlist[i].oname,
-                                       alien->context,alien->part_count)) continue;
+                                       alien->context,alien->idindex)) continue;
                         hitpower=check_part_in_area(&alien->model->objlist[i].tf_bbox,
                                                     &alpos,origin,amount,radius,&dist);
                         if (hitpower<=0) continue;
@@ -753,7 +768,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                 if (!maxhitpow || mindist>alien->hitrange) continue;
 
                 avpn=atand2pos(hitpos.y-origin->y,hitpos.x-origin->x);
-                if (alien->hitpts<65000) alien->hitpts-=maxhitpow;
+                if (alien->hitpts<INDESTRUCTIBLE_HP) alien->hitpts-=maxhitpow;
                 alien->hitPart=wasshot;
                 alien->hitType=weapon;
                 alien->contact=hitpos;
@@ -813,6 +828,8 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
 
                 if (tri->extra.flags&0x20) continue;
                 no=(tri->extra.flags>>24)-1;
+                /* A zero face group can produce a negative shift, and a high group can exceed the PC
+                 * mask width. */
                 if (!(doflags&(1u<<no))) continue;
 
                 p1=&arena->verts[tri->t1];
@@ -879,7 +896,7 @@ int BULLET_TraceTarget(Point3D *start,Point3D *direction,float length,Point3D *h
     BspNode *node=0;
     alien_data *a,*found=0;
     int i,part,tri;
-    if (flags&0x10000) {
+    if (flags&TRACE_NORMALIZE) {
         double norm=direction->x*direction->x+direction->y*direction->y+direction->z*direction->z;
         if (norm!=1.0) scale=length/(float)sqrt(norm);
         else scale=length;
@@ -893,7 +910,9 @@ int BULLET_TraceTarget(Point3D *start,Point3D *direction,float length,Point3D *h
             else if (damp_loc.arenashowon && damp_loc.arenashow) a=damp_loc.arenashow->alive_alien;
             else a=0;
             for (;a;a=a->next) {
-                if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&exclude) ||
+                if (!a->alive || !a->hitpts || (a->flags&exclude) ||
+                    /* Each actor hit shortens end in place. Later candidates are tested only along the
+                     * remaining segment. */
                     (include && !(a->flags&include))) continue;
                 if (hit_vec_bbox_ugly(start,&end,&a->bbox)) {
                     find_hit(start,&end,a,&part,&tri);
@@ -916,7 +935,7 @@ int BULLET_TraceTarget(Point3D *start,Point3D *direction,float length,Point3D *h
 }
 
 int bulletIndex(bullet_move_fn fn)
-{
+{ /* These are saved movement callback IDs. They are separate from inventory ammunition types. */
     if (fn == BulletMoveHome) return 1;
     if (fn == BulletMoveGrenade) return 2;
     if (fn == BulletMoveGrenadePath) return 3;

@@ -3,7 +3,7 @@
 
 extern void raster_float(int, const Point3D2D *,
                          const Point3D2D *, const Point3D2D *);
-/* Reconstructed label, held entry 00415540. */
+/* Clip the triangle before rasterizing it. Reconstructed name, held entry 00415540. */
 void raster_triangle_clipped(int colour, const Point3D2D *a,
                              const Point3D2D *b, const Point3D2D *c)
 {

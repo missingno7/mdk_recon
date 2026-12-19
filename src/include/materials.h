@@ -5,12 +5,12 @@
 
 #pragma pack(1)
 struct MaterialLists {
-    matdef **active_textures;
-    matdef *main;
-    int main_count;
-    matdef *arena;
-    int arena_count;
-    byte *archive;
+    matdef **matdefindx;
+    matdef *matdeflist;
+    int nummatdefs;
+    matdef *matdefolist;
+    int nummatodefs;
+    byte *matdata;
 };
 #pragma pack()
 extern struct MaterialLists materials;
@@ -20,5 +20,9 @@ void create_texture(matdef *);
 void release_texture(matdef *);
 matdef *mat_find_mat(char *name);
 matdef *mat_find_mat_fromall(char *name);
+
+/* Material table encoding and lookup name stride. */
+#define MAT_HEIGHT_ONLY (-1)
+#define MAT_LOOKUP_NAME_BYTES 10
 
 #endif
