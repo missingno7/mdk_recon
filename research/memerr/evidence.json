@@ -1,0 +1,340 @@
+{
+ "frozen": [
+  {
+   "tu": "src/main/mem.c",
+   "first": "00424550",
+   "inventory_start": "00424540",
+   "bss": "0057ec48",
+   "D32": false
+  },
+  {
+   "tu": "src/main/memblock.c",
+   "first": "004250b0",
+   "inventory_start": "004250b0",
+   "bss": null,
+   "D32": true
+  },
+  {
+   "tu": "src/main/message.c",
+   "first": "00425400",
+   "inventory_start": "00425400",
+   "bss": null,
+   "D32": true
+  },
+  {
+   "tu": "src/main/optdispl.c",
+   "first": "004258a0",
+   "inventory_start": "004258a0",
+   "bss": null,
+   "D32": false
+  },
+  {
+   "tu": "src/main/opthelp.c",
+   "first": "00425e70",
+   "inventory_start": "00425e70",
+   "bss": null,
+   "D32": false
+  },
+  {
+   "tu": "src/main/options.c",
+   "first": "00426050",
+   "inventory_start": "00426050",
+   "bss": "0057ed40",
+   "D32": false
+  }
+ ],
+ "ps1": {
+  "streamers": {
+   "unit": 29,
+   "start": "800ca700",
+   "size": 50816,
+   "end": "800d6d80"
+  },
+  "msg": {
+   "unit": 30,
+   "start": "800d6d80",
+   "size": 144,
+   "end": "800d6e10"
+  },
+  "stats": {
+   "unit": 31,
+   "start": "800d6e10",
+   "size": 956,
+   "end": "800d71cc"
+  },
+  "offsets": {
+   "lines": 0,
+   "type": 72,
+   "nlines": 76,
+   "time": 80,
+   "zoomtime": 84,
+   "mq_read_idx": 88,
+   "mq_write_idx": 92,
+   "queue": 96
+  },
+  "containing_records": []
+ },
+ "mac": {
+  "cd": [
+   {
+    "fn": "keyboard_init",
+    "pc": "00011218",
+    "ins": "addi r29, r2, 0x13e4",
+    "r2_based": "000093e4",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "keyboard_read",
+    "pc": "000114b4",
+    "ins": "addi r30, r2, 0x13e4",
+    "r2_based": "000093e4",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "GenerateMessage",
+    "pc": "00011eb4",
+    "ins": "addi r31, r2, 0x13e8",
+    "r2_based": "000093e8",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "HandleMessages",
+    "pc": "00011f98",
+    "ins": "addi r31, r2, 0x13e8",
+    "r2_based": "000093e8",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "FlushMessageQueue",
+    "pc": "00012340",
+    "ins": "addi r3, r2, 0x13e8",
+    "r2_based": "000093e8",
+    "data_fixup": "",
+    "direct_string": ""
+   }
+  ],
+  "update": [
+   {
+    "fn": "keyboard_init",
+    "pc": "0001121c",
+    "ins": "addi r29, r2, 0x13e4",
+    "r2_based": "000093e4",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "keyboard_read",
+    "pc": "000114b8",
+    "ins": "addi r30, r2, 0x13e4",
+    "r2_based": "000093e4",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "GenerateMessage",
+    "pc": "00011eb8",
+    "ins": "addi r31, r2, 0x13e8",
+    "r2_based": "000093e8",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "HandleMessages",
+    "pc": "00011f9c",
+    "ins": "addi r31, r2, 0x13e8",
+    "r2_based": "000093e8",
+    "data_fixup": "",
+    "direct_string": ""
+   },
+   {
+    "fn": "FlushMessageQueue",
+    "pc": "00012344",
+    "ins": "addi r3, r2, 0x13e8",
+    "r2_based": "000093e8",
+    "data_fixup": "",
+    "direct_string": ""
+   }
+  ]
+ },
+ "mdkd3d": {
+  "sha256": "fabf7169eeb6bb23b813969350e240cec33b0c1f0407e5dd1fb8dbb9e1c787a5",
+  "code": {
+   "mem": "00424540",
+   "memblock": "004250b0",
+   "message": "00425400",
+   "optdispl": "004258a0",
+   "opthelp": "00425e70",
+   "options": "00426050"
+  },
+  "allocator": {
+   "start": "00424540",
+   "end": "004250ac",
+   "instructions": 1041,
+   "rel32": 69,
+   "highlow": 127,
+   "diagnostic_sha256": "83e7d0bb1b63c646115bca56af3d022d7bd779035a711807a1abd4361f96cc3e"
+  },
+  "message": {
+   "start": "00425400",
+   "end": "004258a0",
+   "instructions": 358,
+   "rel32": 14,
+   "highlow": 80,
+   "diagnostic_sha256": "b31c0d8208b5bd088d80727e77591e753d6d3aca62cc4f2b460c9041d14e540c"
+  },
+  "heap": "0057ec48",
+  "msg": "0057ec90",
+  "display_row": "0057ed20",
+  "previous_mode": "0057ed30",
+  "row_minus_msg": 144,
+  "help_minus_row": 16,
+  "references": {
+   "-1": 1,
+   "0": 11,
+   "36": 4,
+   "72": 2,
+   "76": 11,
+   "80": 6,
+   "84": 10,
+   "88": 6,
+   "92": 5,
+   "96": 2
+  },
+  "minus_one": "00425806",
+  "store_context": {
+   "004257f6": "cmp bl, 0x5c",
+   "004257f9": "je 0x42580c",
+   "004257fb": "imul ecx, dword ptr [0x57ecdc], 0x24",
+   "00425802": "inc eax",
+   "00425803": "mov byte ptr [ecx + eax + 0x57ec8f], bl",
+   "0042580a": "jmp 0x4257e7"
+  },
+  "preceding_word_direct": [],
+  "following_record_fits_round_up": true
+ },
+ "mdk3dfx": {
+  "sha256": "920292c19f6e9115a2b03a0369b964c3d39355a3b477dece3ac9f6e9fbc3bc5d",
+  "code": {
+   "mem": "00416eb0",
+   "memblock": "0041c930",
+   "message": "0041cc80",
+   "optdispl": "0041d120",
+   "opthelp": "0041d6e0",
+   "options": "0041d8c0"
+  },
+  "allocator": {
+   "start": "00416eb0",
+   "end": "00417a1c",
+   "instructions": 1041,
+   "rel32": 69,
+   "highlow": 127,
+   "diagnostic_sha256": "83e7d0bb1b63c646115bca56af3d022d7bd779035a711807a1abd4361f96cc3e"
+  },
+  "message": {
+   "start": "0041cc80",
+   "end": "0041d120",
+   "instructions": 358,
+   "rel32": 14,
+   "highlow": 80,
+   "diagnostic_sha256": "b31c0d8208b5bd088d80727e77591e753d6d3aca62cc4f2b460c9041d14e540c"
+  },
+  "heap": "00539830",
+  "msg": "00543998",
+  "display_row": "00543a30",
+  "previous_mode": "00543a40",
+  "row_minus_msg": 152,
+  "help_minus_row": 16,
+  "references": {
+   "-1": 1,
+   "0": 11,
+   "36": 4,
+   "72": 2,
+   "76": 11,
+   "80": 6,
+   "84": 10,
+   "88": 6,
+   "92": 5,
+   "96": 2
+  },
+  "minus_one": "0041d086",
+  "store_context": {
+   "0041d076": "cmp bl, 0x5c",
+   "0041d079": "je 0x41d08c",
+   "0041d07b": "imul ecx, dword ptr [0x5439e4], 0x24",
+   "0041d082": "inc eax",
+   "0041d083": "mov byte ptr [ecx + eax + 0x543997], bl",
+   "0041d08a": "jmp 0x41d067"
+  },
+  "preceding_word_direct": [
+   "0041b749",
+   "0041b7ae",
+   "0041b7d0",
+   "0041b7fa",
+   "0041b828",
+   "0041b8a1",
+   "0041b8c7",
+   "0041b90e"
+  ],
+  "following_record_fits_round_up": true
+ },
+ "mdk95": {
+  "sha256": "e57bd63ba6af1ce201e3dd28a352e36ffa737267a9be0ed733fb81e6c40ba788",
+  "code": {
+   "mem": "0041bad0",
+   "memblock": "0041c780",
+   "message": "0041cad0",
+   "optdispl": "0041cf80",
+   "opthelp": "0041d540",
+   "options": "0041d720"
+  },
+  "allocator": {
+   "start": "0041bad0",
+   "end": "0041c63c",
+   "instructions": 1041,
+   "rel32": 69,
+   "highlow": 127,
+   "diagnostic_sha256": "83e7d0bb1b63c646115bca56af3d022d7bd779035a711807a1abd4361f96cc3e"
+  },
+  "message": {
+   "start": "0041cad0",
+   "end": "0041cf80",
+   "instructions": 362,
+   "rel32": 14,
+   "highlow": 80,
+   "diagnostic_sha256": "92852fe394faf97113193f0c0f4f06f6f3b6ade0849315b6bb2f460ca31eda9a"
+  },
+  "heap": "0054b75c",
+  "msg": "0054b7a4",
+  "display_row": "0054b834",
+  "previous_mode": "0054b838",
+  "row_minus_msg": 144,
+  "help_minus_row": 4,
+  "references": {
+   "-1": 1,
+   "0": 11,
+   "36": 4,
+   "72": 2,
+   "76": 11,
+   "80": 6,
+   "84": 10,
+   "88": 6,
+   "92": 5,
+   "96": 2
+  },
+  "minus_one": "0041cedd",
+  "store_context": {
+   "0041ceca": "mov esi, dword ptr [0x54b7f0]",
+   "0041ced0": "lea eax, [esi*8]",
+   "0041ced7": "inc edx",
+   "0041ced8": "add eax, esi",
+   "0041ceda": "mov byte ptr [edx + eax*4 + 0x54b7a3], cl",
+   "0041cee1": "jmp 0x41ceb6"
+  },
+  "preceding_word_direct": [],
+  "following_record_fits_round_up": true
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "case": "local",
+ "symbols": "86e2409731b12f13339de8a6625ad895e98c23cc99b6ea2f9e8cc745f5e7bcc1",
+ "ledger": "0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484",
+ "copies": {
+  "src/main/mem.c": {
+   "path": "candidates/memerr/mem.c",
+   "sha256": "da93ce0f2650d1116ee6541589443047e7c08de82ae65cc0b6ac69161b411b81"
+  },
+  "src/main/message.c": {
+   "path": "candidates/memerr/probes/message.c",
+   "sha256": "0a8067e7270ad4280ff7cd842d1c683aaf47ec05c0567a02d37f593af08488f4"
+  }
+ },
+ "omf": {
+  "src/main/mem.c": [
+   {
+    "size": 68,
+    "align": 4,
+    "publics": [
+     [
+      "_heap",
+      0,
+      true
+     ]
+    ]
+   }
+  ],
+  "src/main/message.c": [
+   {
+    "size": 144,
+    "align": 4,
+    "publics": [
+     [
+      "_msg",
+      0,
+      false
+     ]
+    ]
+   }
+  ]
+ },
+ "stage": "prepare src/main/message.c",
+ "mem": {
+  "name": "MemError_",
+  "status": "STRICT",
+  "size": 16,
+  "closure": "closed",
+  "resolved": [
+   [
+    4343110,
+    "debug_error_",
+    4235984
+   ]
+  ],
+  "held-boundary": "D51 reviewed uncalled function MemError_"
+ },
+ "passed": false,
+ "error": "lost or changed STRICT extent GenerateMessage_ (_BSS out-of-range target at 00425806 (HandleMessages_), 00425410 _msg, 0042541e _msg, 00425443 _msg, 0042544c _msg, 0042545f _msg, 00425468 _msg)"
+}

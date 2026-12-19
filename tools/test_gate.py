@@ -910,10 +910,11 @@ class Proof(unittest.TestCase):
     def test_d46_held_reviews(self):
         review = load_json(funcmap.HELD_REVIEWS)
         names = {va for va,f in self.funcs.items() if f.get("held_evidence","").startswith("D46")}
-        self.assertEqual(names,{0x485e80,0x485eb0,0x485ec0,0x485ed0,0x485ef0,0x487520,0x487590,0x487670,0x487720,0x487970})
+        self.assertEqual(names,{0x485be0,0x485d40,0x485e80,0x485eb0,0x485ec0,0x485ed0,0x485ef0,0x487520,0x487590,
+                                0x487670,0x487720,0x487970})   # D46 ten, D46a two
         self.assertEqual(names,{int(va,16) for va in review["entries"]})
         self.assertTrue(all(not self.funcs[va]["eligible"] for va in names))
-        for va in (0x485ba0,0x485be0,0x485d40):
+        for va in (0x485ba0,):   # no public counterpart: D46 cannot review it
             self.assertNotIn("held_evidence",self.funcs[va])
         for va,change in (("00485e80",{"end":"00485e96"}),("004082f0",{}),("00485be0",{"public":""})):
             bad = dict(review,entries={va:dict(dict(end=self.funcs[int(va,16)]["end"],public="x",evidence="x"),**change)})

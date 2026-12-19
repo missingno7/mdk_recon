@@ -1,0 +1,893 @@
+{
+  "test_only": false,
+  "tu": "src/movie/mve_setup.c",
+  "profile": "msvc42",
+  "options": {
+    "install": "msvc42",
+    "tool": "cl",
+    "flags": [
+      "/nologo",
+      "/c",
+      "/O2",
+      "/Ob0",
+      "/G4",
+      "/Gy"
+    ]
+  },
+  "source_sha256": "51860baf5c21127fa34372bd895df4d41a4c729d5a4a4911532afe153cdc622a",
+  "coff": {
+    "dir": "msvc42",
+    "tools": {
+      "cl": "MSDEV/BIN/CL.EXE"
+    },
+    "include": [
+      "MSDEV/INCLUDE"
+    ],
+    "include_sha256": {
+      "MSDEV/INCLUDE": "eeb68b6408a47f6c71d9411ec2ed02f021aece14b1a1ca27ac3c511f96b1e283"
+    },
+    "key_files": {
+      "MSDEV/BIN/CL.EXE": "c5bf7ad84482e8a54d5753fcbd3e648d8a1192f5ca8b8cf1f5d23b651750585f",
+      "MSDEV/BIN/C1.EXE": "c5a62937d806fbd8663b05f15bd02670a43bdf983a50ee4080bcfd90a7643b90",
+      "MSDEV/BIN/C2.EXE": "674fb9e410481378c6980c3f21914e513128c85001e8337aca73b587b6273ae9"
+    }
+  },
+  "preprocessed_sha256": "89c8ae7c1f98050a59e504f9c547c3bb740ce273a4b7aa6e92b1d1f2a7c390db",
+  "rows": [
+    {
+      "name": "_movie_memory",
+      "va": 4742016,
+      "size": 20,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742025,
+          "_movie_alloc",
+          5875072
+        ],
+        [
+          4742031,
+          "_movie_free",
+          5875100
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742016,
+      "got": "61983a7d34d3b6b6b20cd17a7ad18c0960ef38b9dcdb0acd3685ef1abcb0aa01",
+      "want": "61983a7d34d3b6b6b20cd17a7ad18c0960ef38b9dcdb0acd3685ef1abcb0aa01",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_alloc",
+          "va": 5875072,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_free",
+          "va": 5875100,
+          "source": "confirmed"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_timer_elapsed",
+      "va": 4742048,
+      "size": 25,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "boundary needs review"
+      ],
+      "missing": [],
+      "resolved": [
+        [
+          4742050,
+          "seg:.data",
+          4824788
+        ],
+        [
+          4742059,
+          "__imp__timeGetTime@0",
+          4780684
+        ],
+        [
+          4742065,
+          "_movie_clock_deadline",
+          5875364
+        ]
+      ],
+      "offset": 0,
+      "held": true,
+      "diff_base": 4742048,
+      "got": "6b178ae241d8f55ce04574ef00f0e09b51b9a0bdfd53c0b1f0368518032279de",
+      "want": "6b178ae241d8f55ce04574ef00f0e09b51b9a0bdfd53c0b1f0368518032279de",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        2,
+        3,
+        4,
+        5,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_setup_noop",
+          "va": 4742432,
+          "source": "placement"
+        },
+        {
+          "name": "_movie_write_palette",
+          "va": 4775537,
+          "source": "matched"
+        },
+        {
+          "name": "segment:.data",
+          "va": 4824784,
+          "source": "object-data"
+        },
+        {
+          "name": "__imp__timeGetTime@0",
+          "va": 4780684,
+          "source": "import"
+        },
+        {
+          "name": "_movie_clock_deadline",
+          "va": 5875364,
+          "source": "confirmed"
+        }
+      ],
+      "data": {
+        ".data": {
+          "va": "00499ed0",
+          "size": 60,
+          "section": "DGROUP",
+          "sites": [
+            "00485ba2",
+            "00485c65",
+            "00485cfb",
+            "00485d15",
+            "00485d35"
+          ],
+          "sha256": "9bf6d6d43c3a4ad0cd3bbc638c310fe795b562e02104ec533d96820ebcca3182"
+        }
+      },
+      "provisional_placements": [],
+      "residue": "HELD",
+      "stack_changes": []
+    },
+    {
+      "name": "_movie_timer_noop",
+      "va": null,
+      "size": 1,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "unplaced or not an inventory start"
+      ],
+      "missing": [],
+      "resolved": [],
+      "offset": 0,
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "UNPLACED",
+      "stack_changes": []
+    },
+    {
+      "name": "_movie_io",
+      "va": 4742096,
+      "size": 10,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742101,
+          "_movie_read",
+          5875368
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742096,
+      "got": "f5fbb9e1822e9e9dd91016bb96703a7a26430c244d30bfaf5748e818bd1332e9",
+      "want": "f5fbb9e1822e9e9dd91016bb96703a7a26430c244d30bfaf5748e818bd1332e9",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_read",
+          "va": 5875368,
+          "source": "confirmed"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_io_buffer",
+      "va": null,
+      "size": 24,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "unplaced or not an inventory start"
+      ],
+      "missing": [],
+      "resolved": [],
+      "offset": 0,
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "UNPLACED",
+      "stack_changes": []
+    },
+    {
+      "name": "_movie_set_buffer",
+      "va": 4742144,
+      "size": 42,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742160,
+          "seg:.text",
+          4742192
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742144,
+      "got": "02e50bd04366b36a56087945177146dd0d3ef927cad147abf57cff26a4a42376",
+      "want": "02e50bd04366b36a56087945177146dd0d3ef927cad147abf57cff26a4a42376",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_free_buffer",
+          "va": 4742192,
+          "source": "placement"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_free_buffer",
+      "va": 4742192,
+      "size": 48,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742205,
+          "_movie_free",
+          5875100
+        ],
+        [
+          4742217,
+          "_movie_free",
+          5875100
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742192,
+      "got": "578de0e5c9d2250320369bb5e1436778b17faa5f3ae42290a33a9e35f7230663",
+      "want": "578de0e5c9d2250320369bb5e1436778b17faa5f3ae42290a33a9e35f7230663",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        13,
+        14,
+        15,
+        16,
+        25,
+        26,
+        27,
+        28
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_free",
+          "va": 5875100,
+          "source": "confirmed"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_sound",
+      "va": 4742240,
+      "size": 10,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742245,
+          "seg:.data",
+          4824800
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742240,
+      "got": "71faa93e0d298ab18e6bb29fb69632e3067bdfaf9f9134816613107b2ecb3d88",
+      "want": "71faa93e0d298ab18e6bb29fb69632e3067bdfaf9f9134816613107b2ecb3d88",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_setup_noop",
+          "va": 4742432,
+          "source": "placement"
+        },
+        {
+          "name": "_movie_write_palette",
+          "va": 4775537,
+          "source": "matched"
+        },
+        {
+          "name": "segment:.data",
+          "va": 4824784,
+          "source": "object-data"
+        }
+      ],
+      "data": {
+        ".data": {
+          "va": "00499ed0",
+          "size": 60,
+          "section": "DGROUP",
+          "sites": [
+            "00485ba2",
+            "00485c65",
+            "00485cfb",
+            "00485d15",
+            "00485d35"
+          ],
+          "sha256": "9bf6d6d43c3a4ad0cd3bbc638c310fe795b562e02104ec533d96820ebcca3182"
+        }
+      },
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_mode",
+      "va": 4742256,
+      "size": 159,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742266,
+          "_movie_screen_width",
+          5874244
+        ],
+        [
+          4742272,
+          "_movie_screen_height",
+          5874292
+        ],
+        [
+          4742277,
+          "_movie_display_width",
+          5875356
+        ],
+        [
+          4742287,
+          "_movie_display_height",
+          5874296
+        ],
+        [
+          4742293,
+          "_movie_video_flags",
+          4824264
+        ],
+        [
+          4742299,
+          "_movie_display_pitch",
+          5875916
+        ],
+        [
+          4742308,
+          "_movie_display_pitch",
+          5875916
+        ],
+        [
+          4742325,
+          "_movie_screen_segment",
+          5876752
+        ],
+        [
+          4742338,
+          "_movie_bank_window",
+          5875900
+        ],
+        [
+          4742344,
+          "_movie_bank_overlap",
+          5876700
+        ],
+        [
+          4742352,
+          "_movie_bank_size",
+          5876748
+        ],
+        [
+          4742358,
+          "_movie_bank_aperture",
+          5875896
+        ],
+        [
+          4742364,
+          "_movie_bank_callback",
+          5875920
+        ],
+        [
+          4742377,
+          "_movie_banks_per_window",
+          5876704
+        ],
+        [
+          4742385,
+          "_movie_banks_per_window",
+          5876704
+        ],
+        [
+          4742395,
+          "seg:.data",
+          4824820
+        ],
+        [
+          4742410,
+          "_movie_bank_switch",
+          5874248
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742256,
+      "got": "ee66d3dd066352ddcf5eb8be2d79a1bb40848b2d9e5baa0f41ede0568c2b1836",
+      "want": "ee66d3dd066352ddcf5eb8be2d79a1bb40848b2d9e5baa0f41ede0568c2b1836",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        43,
+        44,
+        45,
+        46,
+        52,
+        53,
+        54,
+        55,
+        69,
+        70,
+        71,
+        72,
+        82,
+        83,
+        84,
+        85,
+        88,
+        89,
+        90,
+        91,
+        96,
+        97,
+        98,
+        99,
+        102,
+        103,
+        104,
+        105,
+        108,
+        109,
+        110,
+        111,
+        121,
+        122,
+        123,
+        124,
+        129,
+        130,
+        131,
+        132,
+        139,
+        140,
+        141,
+        142,
+        154,
+        155,
+        156,
+        157
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_screen_width",
+          "va": 5874244,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_screen_height",
+          "va": 5874292,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_display_width",
+          "va": 5875356,
+          "source": "hypothesis"
+        },
+        {
+          "name": "_movie_display_height",
+          "va": 5874296,
+          "source": "hypothesis"
+        },
+        {
+          "name": "_movie_video_flags",
+          "va": 4824264,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_display_pitch",
+          "va": 5875916,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_screen_segment",
+          "va": 5876752,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_bank_window",
+          "va": 5875900,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_bank_overlap",
+          "va": 5876700,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_bank_size",
+          "va": 5876748,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_bank_aperture",
+          "va": 5875896,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_bank_callback",
+          "va": 5875920,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_banks_per_window",
+          "va": 5876704,
+          "source": "confirmed"
+        },
+        {
+          "name": "_movie_setup_noop",
+          "va": 4742432,
+          "source": "placement"
+        },
+        {
+          "name": "_movie_write_palette",
+          "va": 4775537,
+          "source": "matched"
+        },
+        {
+          "name": "segment:.data",
+          "va": 4824784,
+          "source": "object-data"
+        },
+        {
+          "name": "_movie_bank_switch",
+          "va": 5874248,
+          "source": "confirmed"
+        }
+      ],
+      "data": {
+        ".data": {
+          "va": "00499ed0",
+          "size": 60,
+          "section": "DGROUP",
+          "sites": [
+            "00485ba2",
+            "00485c65",
+            "00485cfb",
+            "00485d15",
+            "00485d35"
+          ],
+          "sha256": "9bf6d6d43c3a4ad0cd3bbc638c310fe795b562e02104ec533d96820ebcca3182"
+        }
+      },
+      "provisional_placements": [],
+      "closure": "pending-binding"
+    },
+    {
+      "name": "_movie_frame",
+      "va": 4742416,
+      "size": 10,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742421,
+          "seg:.data",
+          4824816
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742416,
+      "got": "1ebaa918b7dcc933a119554ac44ae30f86ded0665a3fd40b58c307100a9f6263",
+      "want": "1ebaa918b7dcc933a119554ac44ae30f86ded0665a3fd40b58c307100a9f6263",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_setup_noop",
+          "va": 4742432,
+          "source": "placement"
+        },
+        {
+          "name": "_movie_write_palette",
+          "va": 4775537,
+          "source": "matched"
+        },
+        {
+          "name": "segment:.data",
+          "va": 4824784,
+          "source": "object-data"
+        }
+      ],
+      "data": {
+        ".data": {
+          "va": "00499ed0",
+          "size": 60,
+          "section": "DGROUP",
+          "sites": [
+            "00485ba2",
+            "00485c65",
+            "00485cfb",
+            "00485d15",
+            "00485d35"
+          ],
+          "sha256": "9bf6d6d43c3a4ad0cd3bbc638c310fe795b562e02104ec533d96820ebcca3182"
+        }
+      },
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_setup_noop",
+      "va": 4742432,
+      "size": 1,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [],
+      "offset": 0,
+      "diff_base": 4742432,
+      "got": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "want": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "unbound": [],
+      "unknown": [],
+      "fields": [],
+      "fields_valid": true,
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_palette",
+      "va": 4742448,
+      "size": 10,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742453,
+          "seg:.data",
+          4824828
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742448,
+      "got": "04dddfc9f4642b0eb45d28c701a87f3d1406823634ce1232734f6da7fbabc518",
+      "want": "04dddfc9f4642b0eb45d28c701a87f3d1406823634ce1232734f6da7fbabc518",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_setup_noop",
+          "va": 4742432,
+          "source": "placement"
+        },
+        {
+          "name": "_movie_write_palette",
+          "va": 4775537,
+          "source": "matched"
+        },
+        {
+          "name": "segment:.data",
+          "va": 4824784,
+          "source": "object-data"
+        }
+      ],
+      "data": {
+        ".data": {
+          "va": "00499ed0",
+          "size": 60,
+          "section": "DGROUP",
+          "sites": [
+            "00485ba2",
+            "00485c65",
+            "00485cfb",
+            "00485d15",
+            "00485d35"
+          ],
+          "sha256": "9bf6d6d43c3a4ad0cd3bbc638c310fe795b562e02104ec533d96820ebcca3182"
+        }
+      },
+      "provisional_placements": [],
+      "closure": "closed"
+    },
+    {
+      "name": "_movie_set_default_vga_timing",
+      "va": null,
+      "size": 37,
+      "local": false,
+      "status": "DIFF",
+      "problems": [
+        "unplaced or not an inventory start"
+      ],
+      "missing": [],
+      "resolved": [],
+      "offset": 0,
+      "dependencies": [],
+      "data": {},
+      "provisional_placements": [],
+      "residue": "UNPLACED",
+      "stack_changes": []
+    },
+    {
+      "name": "_movie_program_vga",
+      "va": 4742512,
+      "size": 195,
+      "local": false,
+      "status": "STRICT",
+      "problems": [],
+      "missing": [],
+      "resolved": [
+        [
+          4742695,
+          "_movie_write_vga",
+          4775926
+        ]
+      ],
+      "offset": 0,
+      "diff_base": 4742512,
+      "got": "fb7c8053520180c571b1cca875431763efc8bc1c01aaa2abbc8e57bfef4d4b0a",
+      "want": "fb7c8053520180c571b1cca875431763efc8bc1c01aaa2abbc8e57bfef4d4b0a",
+      "unbound": [],
+      "unknown": [],
+      "fields": [
+        183,
+        184,
+        185,
+        186
+      ],
+      "fields_valid": true,
+      "dependencies": [
+        {
+          "name": "_movie_write_vga",
+          "va": 4775926,
+          "source": "matched"
+        }
+      ],
+      "data": {},
+      "provisional_placements": [],
+      "closure": "closed"
+    }
+  ]
+}

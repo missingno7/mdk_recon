@@ -3,6 +3,16 @@
  "evidence": "research/mve_public/REPORT.md",
  "source": "github.com/NBlood/Redneck-Rampage-RE mve/mvelib32.c, read 2026-12-15",
  "entries": {
+  "00485be0": {
+   "end": "00485bf8",
+   "public": "MVE_memIO",
+   "evidence": "hands (pointer, size) to the buffer setter for the input buffer, as MVE_memIO hands them to MemInit"
+  },
+  "00485d40": {
+   "end": "00485d65",
+   "public": "ForceVres350",
+   "evidence": "passes 167, 420, 350, 370, 0, 0, 0, 0 to the VGA timing routine, the same eight constants"
+  },
   "00485e80": {
    "end": "00485e95",
    "public": "MVE_gfxReset",

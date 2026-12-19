@@ -1,0 +1,889 @@
+{
+ "menu": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/mem.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c",
+   "src/main/options.c",
+   "src/main/optkey.c",
+   "src/main/optjoy.c",
+   "src/main/optload.c",
+   "src/main/optmenu.c",
+   "src/main/optmouse.c",
+   "src/main/optperf.c",
+   "src/main/optsave.c"
+  ],
+  "anchor": "0x57ec10",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "mem": [
+    56,
+    68
+   ],
+   "optdispl": [
+    128,
+    4
+   ],
+   "opthelp": [
+    144,
+    4
+   ],
+   "options": [
+    160,
+    1128
+   ],
+   "optkey": [
+    1288,
+    8
+   ],
+   "optjoy": [
+    1296,
+    53
+   ],
+   "optload": [
+    1360,
+    76
+   ],
+   "optmenu": [
+    1440,
+    8
+   ],
+   "optmouse": [
+    1448,
+    12
+   ],
+   "optperf": [
+    1472,
+    80
+   ],
+   "optsave": [
+    1552,
+    28
+   ]
+  },
+  "relative_field_deltas": {
+   "mem": {
+    "0": 62
+   },
+   "message": {
+    "unresolved": 58
+   },
+   "optdispl": {
+    "-144": 14
+   },
+   "opthelp": {
+    "-144": 2
+   },
+   "options": {
+    "-144": 86
+   },
+   "optkey": {
+    "-144": 24
+   },
+   "optjoy": {
+    "-144": 90
+   },
+   "optload": {
+    "-144": 23
+   },
+   "optmenu": {
+    "-144": 17
+   },
+   "optmouse": {
+    "-144": 63
+   },
+   "optperf": {
+    "-144": 42
+   }
+  },
+  "totals": {
+   "0": 62,
+   "unresolved": 58,
+   "-144": 361
+  },
+  "unresolved": 184,
+  "msg_unresolved": true,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "menu_fx": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c"
+  ],
+  "anchor": "0x543960",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "optdispl": [
+    64,
+    4
+   ],
+   "opthelp": [
+    80,
+    4
+   ]
+  },
+  "relative_field_deltas": {
+   "loadmats": {
+    "0": 46
+   },
+   "loadmto": {
+    "0": 51
+   },
+   "message": {
+    "unresolved": 58
+   },
+   "optdispl": {
+    "-144": 14
+   },
+   "opthelp": {
+    "-144": 2
+   }
+  },
+  "totals": {
+   "0": 97,
+   "unresolved": 58,
+   "-144": 16
+  },
+  "unresolved": 84,
+  "msg_unresolved": true,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "local": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/mem.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c",
+   "src/main/options.c",
+   "src/main/optkey.c",
+   "src/main/optjoy.c",
+   "src/main/optload.c",
+   "src/main/optmenu.c",
+   "src/main/optmouse.c",
+   "src/main/optperf.c",
+   "src/main/optsave.c"
+  ],
+  "anchor": "0x57ec10",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "mem": [
+    56,
+    68
+   ],
+   "message": [
+    124,
+    144
+   ],
+   "optdispl": [
+    272,
+    4
+   ],
+   "opthelp": [
+    288,
+    4
+   ],
+   "options": [
+    304,
+    1128
+   ],
+   "optkey": [
+    1432,
+    8
+   ],
+   "optjoy": [
+    1440,
+    53
+   ],
+   "optload": [
+    1504,
+    76
+   ],
+   "optmenu": [
+    1584,
+    8
+   ],
+   "optmouse": [
+    1592,
+    12
+   ],
+   "optperf": [
+    1616,
+    80
+   ],
+   "optsave": [
+    1696,
+    28
+   ]
+  },
+  "relative_field_deltas": {
+   "mem": {
+    "0": 62
+   },
+   "message": {
+    "-4": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   },
+   "options": {
+    "0": 86
+   },
+   "optkey": {
+    "0": 24
+   },
+   "optjoy": {
+    "0": 90
+   },
+   "optload": {
+    "0": 23
+   },
+   "optmenu": {
+    "0": 17
+   },
+   "optmouse": {
+    "0": 63
+   },
+   "optperf": {
+    "0": 42
+   }
+  },
+  "totals": {
+   "0": 423,
+   "-4": 58
+  },
+  "unresolved": 183,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "local_fx": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c"
+  ],
+  "anchor": "0x543960",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "message": [
+    56,
+    144
+   ],
+   "optdispl": [
+    208,
+    4
+   ],
+   "opthelp": [
+    224,
+    4
+   ]
+  },
+  "relative_field_deltas": {
+   "loadmats": {
+    "0": 46
+   },
+   "loadmto": {
+    "0": 51
+   },
+   "message": {
+    "0": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   }
+  },
+  "totals": {
+   "0": 171
+  },
+  "unresolved": 83,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "block": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/mem.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c",
+   "src/main/options.c",
+   "src/main/optkey.c",
+   "src/main/optjoy.c",
+   "src/main/optload.c",
+   "src/main/optmenu.c",
+   "src/main/optmouse.c",
+   "src/main/optperf.c",
+   "src/main/optsave.c"
+  ],
+  "anchor": "0x57ec10",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "mem": [
+    56,
+    68
+   ],
+   "memblock": [
+    124,
+    144
+   ],
+   "optdispl": [
+    272,
+    4
+   ],
+   "opthelp": [
+    288,
+    4
+   ],
+   "options": [
+    304,
+    1128
+   ],
+   "optkey": [
+    1432,
+    8
+   ],
+   "optjoy": [
+    1440,
+    53
+   ],
+   "optload": [
+    1504,
+    76
+   ],
+   "optmenu": [
+    1584,
+    8
+   ],
+   "optmouse": [
+    1592,
+    12
+   ],
+   "optperf": [
+    1616,
+    80
+   ],
+   "optsave": [
+    1696,
+    28
+   ]
+  },
+  "relative_field_deltas": {
+   "mem": {
+    "0": 62
+   },
+   "message": {
+    "-4": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   },
+   "options": {
+    "0": 86
+   },
+   "optkey": {
+    "0": 24
+   },
+   "optjoy": {
+    "0": 90
+   },
+   "optload": {
+    "0": 23
+   },
+   "optmenu": {
+    "0": 17
+   },
+   "optmouse": {
+    "0": 63
+   },
+   "optperf": {
+    "0": 42
+   }
+  },
+  "totals": {
+   "0": 423,
+   "-4": 58
+  },
+  "unresolved": 183,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "block_fx": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c"
+  ],
+  "anchor": "0x543960",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "memblock": [
+    56,
+    144
+   ],
+   "optdispl": [
+    208,
+    4
+   ],
+   "opthelp": [
+    224,
+    4
+   ]
+  },
+  "relative_field_deltas": {
+   "loadmats": {
+    "0": 46
+   },
+   "loadmto": {
+    "0": 51
+   },
+   "message": {
+    "0": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   }
+  },
+  "totals": {
+   "0": 171
+  },
+  "unresolved": 83,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "display": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/mem.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c",
+   "src/main/options.c",
+   "src/main/optkey.c",
+   "src/main/optjoy.c",
+   "src/main/optload.c",
+   "src/main/optmenu.c",
+   "src/main/optmouse.c",
+   "src/main/optperf.c",
+   "src/main/optsave.c"
+  ],
+  "anchor": "0x57ec10",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "mem": [
+    56,
+    68
+   ],
+   "optdispl": [
+    128,
+    148
+   ],
+   "opthelp": [
+    288,
+    4
+   ],
+   "options": [
+    304,
+    1128
+   ],
+   "optkey": [
+    1432,
+    8
+   ],
+   "optjoy": [
+    1440,
+    53
+   ],
+   "optload": [
+    1504,
+    76
+   ],
+   "optmenu": [
+    1584,
+    8
+   ],
+   "optmouse": [
+    1592,
+    12
+   ],
+   "optperf": [
+    1616,
+    80
+   ],
+   "optsave": [
+    1696,
+    28
+   ]
+  },
+  "relative_field_deltas": {
+   "mem": {
+    "0": 62
+   },
+   "message": {
+    "0": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   },
+   "options": {
+    "0": 86
+   },
+   "optkey": {
+    "0": 24
+   },
+   "optjoy": {
+    "0": 90
+   },
+   "optload": {
+    "0": 23
+   },
+   "optmenu": {
+    "0": 17
+   },
+   "optmouse": {
+    "0": 63
+   },
+   "optperf": {
+    "0": 42
+   }
+  },
+  "totals": {
+   "0": 481
+  },
+  "unresolved": 183,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "display_fx": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c"
+  ],
+  "anchor": "0x543960",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "optdispl": [
+    64,
+    148
+   ],
+   "opthelp": [
+    224,
+    4
+   ]
+  },
+  "relative_field_deltas": {
+   "loadmats": {
+    "0": 46
+   },
+   "loadmto": {
+    "0": 51
+   },
+   "message": {
+    "8": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   }
+  },
+  "totals": {
+   "0": 113,
+   "8": 58
+  },
+  "unresolved": 83,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "video": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/mem.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c",
+   "src/main/options.c",
+   "src/main/optkey.c",
+   "src/main/optjoy.c",
+   "src/main/optload.c",
+   "src/main/optmenu.c",
+   "src/main/optmouse.c",
+   "src/main/optperf.c",
+   "src/main/optsave.c"
+  ],
+  "anchor": "0x57ec10",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "mem": [
+    56,
+    68
+   ],
+   "message": [
+    128,
+    144
+   ],
+   "optdispl": [
+    272,
+    4
+   ],
+   "opthelp": [
+    288,
+    4
+   ],
+   "options": [
+    304,
+    1128
+   ],
+   "optkey": [
+    1432,
+    8
+   ],
+   "optjoy": [
+    1440,
+    53
+   ],
+   "optload": [
+    1504,
+    76
+   ],
+   "optmenu": [
+    1584,
+    8
+   ],
+   "optmouse": [
+    1592,
+    12
+   ],
+   "optperf": [
+    1616,
+    80
+   ],
+   "optsave": [
+    1696,
+    28
+   ]
+  },
+  "relative_field_deltas": {
+   "mem": {
+    "0": 62
+   },
+   "message": {
+    "0": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   },
+   "options": {
+    "0": 86
+   },
+   "optkey": {
+    "0": 24
+   },
+   "optjoy": {
+    "0": 90
+   },
+   "optload": {
+    "0": 23
+   },
+   "optmenu": {
+    "0": 17
+   },
+   "optmouse": {
+    "0": 63
+   },
+   "optperf": {
+    "0": 42
+   }
+  },
+  "totals": {
+   "0": 481
+  },
+  "unresolved": 183,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ },
+ "video_fx": {
+  "order": [
+   "src/share/loadmats.c",
+   "src/main/loadmto.c",
+   "src/main/mdkfopen.c",
+   "src/main/mdkinit.c",
+   "src/main/memblock.c",
+   "src/main/message.c",
+   "src/main/optdispl.c",
+   "src/main/opthelp.c"
+  ],
+  "anchor": "0x543960",
+  "placement": {
+   "loadmats": [
+    0,
+    28
+   ],
+   "loadmto": [
+    28,
+    28
+   ],
+   "message": [
+    64,
+    144
+   ],
+   "optdispl": [
+    208,
+    4
+   ],
+   "opthelp": [
+    224,
+    4
+   ]
+  },
+  "relative_field_deltas": {
+   "loadmats": {
+    "0": 46
+   },
+   "loadmto": {
+    "0": 51
+   },
+   "message": {
+    "8": 58
+   },
+   "optdispl": {
+    "0": 14
+   },
+   "opthelp": {
+    "0": 2
+   }
+  },
+  "totals": {
+   "0": 113,
+   "8": 58
+  },
+  "unresolved": 83,
+  "msg_unresolved": false,
+  "linker_sha256": "c5b8c42a5abead2e38f427931945721a90ba9b1b8622535b65d70467e6d7784f"
+ }
+}

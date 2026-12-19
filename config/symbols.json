@@ -37708,6 +37708,17 @@
    "provenance": "promote / src/movie/mve_setup.c",
    "evidence": "src/movie/mve_setup.c _movie_io full extent 10"
   },
+  "movie_io_buffer": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485be0",
+   "external": "_movie_io_buffer",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_io_buffer in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_io_buffer full extent 24"
+  },
   "movie_last_block_offset": {
    "aliases": [],
    "kind": "data",
@@ -38395,6 +38406,17 @@
    "tu": "src/movie/mve_player.c",
    "provenance": "promote / src/movie/mve_player.c",
    "evidence": "src/movie/mve_player.c _movie_set_control full extent 10"
+  },
+  "movie_set_default_vga_timing": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485d40",
+   "external": "_movie_set_default_vga_timing",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_set_default_vga_timing in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_set_default_vga_timing full extent 37"
   },
   "movie_set_graphics_mode": {
    "aliases": [],

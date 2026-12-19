@@ -1,0 +1,34 @@
+{
+ "case": "heap",
+ "symbols": "86e2409731b12f13339de8a6625ad895e98c23cc99b6ea2f9e8cc745f5e7bcc1",
+ "ledger": "0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484",
+ "copies": {
+  "src/main/mem.c": {
+   "path": "candidates/memerr/probes/mem.c",
+   "sha256": "9b80810538d44f03b6d1e8122cd5224da14cabb43a2376f2166fe2a5ed75bb39"
+  }
+ },
+ "omf": {
+  "src/main/mem.c": [
+   {
+    "size": 212,
+    "align": 4,
+    "publics": [
+     [
+      "_msg",
+      0,
+      false
+     ],
+     [
+      "_heap",
+      144,
+      true
+     ]
+    ]
+   }
+  ]
+ },
+ "stage": "prepare src/main/mem.c",
+ "passed": false,
+ "error": "lost or changed STRICT extent MemCheckAll_ (_BSS conflicting bases at 00424fd8 (MemDump_ implies 0057ebb8, expected 0057ec90), 00424757 _heap)"
+}

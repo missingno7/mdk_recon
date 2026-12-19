@@ -1230,3 +1230,13 @@ research/final1/cleanup/.
    order.json and tools/object_data.py). `#include <level_data.h>` in world.h, like `<fields.h>`, so that the port's
    own header wins.
 6. Stale `UNRESOLVED` markers removed from accepted functions (32).
+
+## D46a (owner approved 2026-12-19) Two more MVE entries with a public counterpart
+
+D46's boundary review now covers twelve entries: also 00485be0 (`movie_io_buffer`, public MVE_memIO: hands pointer and
+size to the buffer setter) and 00485d40 (`movie_set_default_vga_timing`, public ForceVres350: the same eight constants
+to the VGA timing routine). D46 left them out only because they were not written yet. The criterion, the check
+(`funcmap.apply_held_reviews`: held, uncalled, third-party, recorded `ret` end) and the denominator are unchanged.
+Evidence and the in-memory replay: research/final1/d46a/. 00485ba0 (`movie_timer_elapsed`) has no public counterpart
+and stays held; `test_d46_held_reviews` keeps it refused.
+

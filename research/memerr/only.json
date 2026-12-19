@@ -1,0 +1,160 @@
+{
+ "case": "only",
+ "symbols": "86e2409731b12f13339de8a6625ad895e98c23cc99b6ea2f9e8cc745f5e7bcc1",
+ "ledger": "0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484",
+ "copies": {
+  "src/main/mem.c": {
+   "path": "candidates/memerr/mem.c",
+   "sha256": "da93ce0f2650d1116ee6541589443047e7c08de82ae65cc0b6ac69161b411b81"
+  }
+ },
+ "omf": {
+  "src/main/mem.c": [
+   {
+    "size": 68,
+    "align": 4,
+    "publics": [
+     [
+      "_heap",
+      0,
+      true
+     ]
+    ]
+   }
+  ]
+ },
+ "stage": "verify_proposal",
+ "mem": {
+  "name": "MemError_",
+  "status": "STRICT",
+  "size": 16,
+  "closure": "closed",
+  "resolved": [
+   [
+    4343110,
+    "debug_error_",
+    4235984
+   ]
+  ],
+  "held-boundary": "D51 reviewed uncalled function MemError_"
+ },
+ "passed": false,
+ "error": "lost D39 consumer 0042618c (withdrawal requires a decision)",
+ "before_refusal": {
+  "strict": 1264,
+  "bytes": 518670,
+  "certificates": {
+   "OBJECT_STRICT": 21,
+   "SEGMENT_STRICT": 3
+  },
+  "d39": 268,
+  "lost": [
+   "0042618c",
+   "004262a8",
+   "00426310",
+   "00426504",
+   "004265c0",
+   "00426edc",
+   "00427210",
+   "00427644",
+   "004278d0"
+  ],
+  "changed": [],
+  "gained": [],
+  "walk": {
+   "mem": {
+    "size": 68,
+    "alignment": 4,
+    "errors": [
+     "inconsistent link order or fill src/main/mem.c -> src/main/options.c (+176)"
+    ],
+    "base": 5762120,
+    "previous": "src/main/loadmto.c",
+    "excess": 0,
+    "open_interval": false
+   },
+   "options": {
+    "size": 1128,
+    "alignment": 16,
+    "errors": [
+     "inconsistent link order or fill src/main/mem.c -> src/main/options.c (+176)"
+    ],
+    "base": 5762368,
+    "previous": "src/main/mem.c",
+    "excess": 176,
+    "open_interval": false
+   },
+   "optkey": {
+    "size": 8,
+    "alignment": 4,
+    "errors": [],
+    "base": 5763496,
+    "previous": "src/main/options.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   },
+   "optjoy": {
+    "size": 53,
+    "alignment": 4,
+    "errors": [],
+    "base": 5763504,
+    "previous": "src/main/optkey.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   },
+   "optload": {
+    "size": 76,
+    "alignment": 16,
+    "errors": [],
+    "base": 5763568,
+    "previous": "src/main/optjoy.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   },
+   "optmenu": {
+    "size": 8,
+    "alignment": 16,
+    "errors": [],
+    "base": 5763648,
+    "previous": "src/main/optload.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   },
+   "optmouse": {
+    "size": 12,
+    "alignment": 4,
+    "errors": [],
+    "base": 5763656,
+    "previous": "src/main/optmenu.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   },
+   "optperf": {
+    "size": 80,
+    "alignment": 16,
+    "errors": [],
+    "base": 5763680,
+    "previous": "src/main/optmouse.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   },
+   "optsave": {
+    "size": 28,
+    "alignment": 16,
+    "errors": [],
+    "base": 5763760,
+    "previous": "src/main/optperf.c",
+    "excess": 0,
+    "open_interval": false,
+    "proof": "distinct PUBDEF offsets"
+   }
+  },
+  "foreign": []
+ }
+}

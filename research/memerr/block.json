@@ -1,0 +1,99 @@
+{
+ "case": "block",
+ "symbols": "86e2409731b12f13339de8a6625ad895e98c23cc99b6ea2f9e8cc745f5e7bcc1",
+ "ledger": "0b0d1a8554c2e9bb8bddcfd96799cca8274617a30cc932589b352c26e0664484",
+ "copies": {
+  "src/main/mem.c": {
+   "path": "candidates/memerr/mem.c",
+   "sha256": "da93ce0f2650d1116ee6541589443047e7c08de82ae65cc0b6ac69161b411b81"
+  },
+  "src/main/memblock.c": {
+   "path": "candidates/memerr/probes/memblock.c",
+   "sha256": "d4229b37b5b8e3ad9eed2a4e2b669be608c0c03c95a5bad885288f8071e35dc5"
+  },
+  "src/main/optdispl.c": {
+   "path": "candidates/memerr/optdispl.c",
+   "sha256": "4501f337129c3196597e04f9cfcd0c380bb4f95cf531df99f3f4137815137312"
+  },
+  "src/main/opthelp.c": {
+   "path": "candidates/memerr/opthelp.c",
+   "sha256": "324d698aaa412869c026788243c56f1081df0007b4243c666dd62029cbaa96ac"
+  }
+ },
+ "omf": {
+  "src/main/mem.c": [
+   {
+    "size": 68,
+    "align": 4,
+    "publics": [
+     [
+      "_heap",
+      0,
+      true
+     ]
+    ]
+   }
+  ],
+  "src/main/memblock.c": [
+   {
+    "size": 144,
+    "align": 4,
+    "publics": [
+     [
+      "_msg",
+      0,
+      false
+     ]
+    ]
+   }
+  ],
+  "src/main/optdispl.c": [
+   {
+    "size": 4,
+    "align": 16,
+    "publics": [
+     [
+      "_display_row",
+      0,
+      true
+     ]
+    ]
+   }
+  ],
+  "src/main/opthelp.c": [
+   {
+    "size": 4,
+    "align": 16,
+    "publics": [
+     [
+      "_previous_mode",
+      0,
+      true
+     ]
+    ]
+   }
+  ]
+ },
+ "stage": "verify_proposal",
+ "mem": {
+  "name": "MemError_",
+  "status": "STRICT",
+  "size": 16,
+  "closure": "closed",
+  "resolved": [
+   [
+    4343110,
+    "debug_error_",
+    4235984
+   ]
+  ],
+  "held-boundary": "D51 reviewed uncalled function MemError_"
+ },
+ "passed": false,
+ "error": "src/main/memblock.c: unproven or extra contribution",
+ "before_refusal": {
+  "strict": 1264,
+  "bytes": 518670,
+  "certificates": {}
+ }
+}
