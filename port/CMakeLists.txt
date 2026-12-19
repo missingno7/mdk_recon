@@ -52,6 +52,11 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(mdk-headers INTERFACE -funsigned-char)
     # src/include/win_types.h names Watcom's 64-bit integer type (MinGW also defines it).
     target_compile_definitions(mdk-headers INTERFACE "__int64=long long")
+    # The game names its source files in memory messages (SOURCE in mdk.h). Name them from the
+    # repository (..\mdksrc\main\memblock.c), not from the builder's folders.
+    get_filename_component(MDK_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src" ABSOLUTE)
+    target_compile_options(mdk-headers INTERFACE "-ffile-prefix-map=${MDK_SRC_DIR}/="
+        "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}/=port/")
 endif()
 
 # The shared game. The DirectX, window, input and sound backends live in mdk-platform.
