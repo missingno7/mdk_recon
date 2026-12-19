@@ -1,0 +1,33 @@
+MDK native port @PROJECT_VERSION@ for Windows x64
+
+You need Windows 10 or later, OpenGL 3.3 and your own copy of MDK.
+The ZIP contains no game data.
+
+1. Install MDK from GOG or Steam. Open its game folder in File Explorer.
+2. Extract the ZIP there. Keep the mdk-port folder beside MISC, TRAVERSE,
+   FALL3D and STREAM. Leave the original files in place.
+3. Open mdk-port and double-click mdk.exe. Keep SDL3.dll beside it.
+
+Use the arrow keys and Enter in menus. Esc goes back. During play, use
+the arrows to move and turn, left Alt to jump, left Ctrl to fire, Space
+for sniper mode and P to pause. Change bindings in Options. Alt+Enter
+switches between a window and fullscreen.
+
+Change video settings in the game under Options > Video. Most changes
+apply at once; a renderer change applies after a restart. The game saves
+them to settings.cfg. Paste %APPDATA%\mdk into File Explorer to find your
+SAVES folder, game settings (MDK.CFG) and settings.cfg. You can also edit
+settings.cfg as plain text while the game is closed, one setting per line:
+
+fullscreen=desktop
+vsync=on
+window=1920x1080
+msaa=4
+
+The default enhanced renderer fits a 5:3 picture. Use view=original for
+the full 4:3 page or renderer=original for the original 640x480 renderer.
+MDK switches to the original renderer if OpenGL cannot start.
+
+Report problems at https://github.com/missingno7/mdk_recon/issues
+Include version @PROJECT_VERSION@, Windows version, graphics card, game edition,
+steps to reproduce the problem and any error text. Keep game files private.

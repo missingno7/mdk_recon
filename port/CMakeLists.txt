@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(mdk VERSION 0.0.1 LANGUAGES C)
+project(mdk VERSION 0.1.0 LANGUAGES C)
 
 # MDK native port (docs/ARCHITECTURE.md). Targets, each depending only on those above it:
 #   mdk-core      byte readers, read-only game files; no SDL
@@ -212,15 +212,34 @@ if(MDK_BUILD_APP)
     # SDL3 platform layer, including the replacements of the original's Windows and DirectX backend.
     add_subdirectory(platform)
 
+    configure_file(packaging/version.h.in generated/mdk_version.h @ONLY)
     add_executable(mdk app/main.c)
+    target_include_directories(mdk PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
     target_link_libraries(mdk PRIVATE mdk-game mdk-platform mdk-game)
     set_target_properties(mdk PROPERTIES OUTPUT_NAME mdk)
     if(MINGW)
-        target_link_options(mdk PRIVATE -static)
+        target_link_options(mdk PRIVATE -static $<$<CONFIG:Release>:-s>)
     endif()
     if(WIN32)
+        enable_language(RC)
+        configure_file(packaging/version.rc.in generated/version.rc @ONLY)
+        target_sources(mdk PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated/version.rc")
         add_custom_command(TARGET mdk POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3::SDL3-shared> $<TARGET_FILE_DIR:mdk>)
+    endif()
+
+    if(MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 8)
+        # Windows treats mdk.exe and README.txt as the retail MDK.EXE and ReadMe.txt.
+        # Keep the whole release together one level below the game data.
+        configure_file(packaging/README.txt.in generated/README.txt @ONLY)
+        install(TARGETS mdk RUNTIME DESTINATION mdk-port)
+        install(FILES "$<TARGET_FILE:SDL3::SDL3-shared>" "${CMAKE_CURRENT_BINARY_DIR}/generated/README.txt"
+                LICENSE THIRD_PARTY.md DESTINATION mdk-port)
+
+        set(CPACK_GENERATOR ZIP)
+        set(CPACK_PACKAGE_FILE_NAME "mdk-port-${PROJECT_VERSION}-win64")
+        set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
+        include(CPack)
     endif()
 endif()
 
