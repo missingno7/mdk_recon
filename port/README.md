@@ -46,6 +46,10 @@ with perspective-correct textures and colours. The game still draws the HUD, tex
 sprites at 640 by 480. Both renderers center the 4:3 picture and leave black bars where needed.
 If OpenGL cannot start, the port prints a diagnostic and selects the original SDL software renderer.
 
+Alt+Enter switches between a window and fullscreen. In menus the game's pointer follows the
+system cursor, so the window can be moved, resized or left; play captures the mouse while the
+window has focus.
+
 Put one `name=value` per line in the user directory's `settings.cfg`. The game keeps its own options
 in `MDK.CFG` beside it. Command-line values override the file.
 Use `--name value` or `--name=value`. For example, `--render-scale 125` and `--render_scale 125`

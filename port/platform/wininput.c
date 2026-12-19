@@ -1,9 +1,13 @@
 #include "backend.h"
+#include "state.h"
+#include "mouse.h"
 #include <math.h>
 
 int cursor_dx, cursor_dy, cursor_buttons;
 int di_mouse_acquired, di_keyboard_acquired;
 static int cursor_wheel;
+static float cursor_x, cursor_y;
+static bool cursor_moved, relative;
 static SDL_Gamepad *pad;
 static bool initialized;
 
@@ -19,6 +23,9 @@ void mouse_event(const SDL_Event *event)
     if (event->type == SDL_EVENT_MOUSE_MOTION) {
         cursor_dx += (int)event->motion.xrel;
         cursor_dy += (int)event->motion.yrel;
+        cursor_x = event->motion.x;
+        cursor_y = event->motion.y;
+        cursor_moved = true;
     } else if (event->type == SDL_EVENT_MOUSE_WHEEL) {
         int direction = event->wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -120 : 120;
         cursor_wheel += (int)(event->wheel.y * direction);
@@ -31,9 +38,51 @@ void mouse_event(const SDL_Event *event)
     }
 }
 
+/* The 640x480 screen is centred at the largest 4:3 size in the window. */
+static float screen_scale(float *left, float *top)
+{
+    int w, h;
+    SDL_GetWindowSize(game_window, &w, &h);
+    float scale = SDL_max(SDL_min(w / 640.0f, h / 480.0f), 0.001f);
+    *left = (w - 640 * scale) / 2;
+    *top = (h - 480 * scale) / 2;
+    return scale;
+}
+
+/* Menus draw their own pointer. There the system cursor stays free, so the
+ * window can be left or resized; play captures it while the window has focus. */
+static bool in_menu(void)
+{
+    return GAME_STATE.game_state == 0 || GAME_STATE.menu_mode != SubModeNone;
+}
+
+static void update_capture(void)
+{
+    bool want = game_window && di_mouse_acquired && window_active && !in_menu();
+    if (want == relative)
+        return;
+    relative = want;
+    SDL_SetWindowRelativeMouseMode(game_window, want);
+    if (!want && window_active) {
+        float left, top, scale = screen_scale(&left, &top);
+        SDL_WarpMouseInWindow(game_window, left + (mouse.pointer_x + video_left + 0.5f) * scale,
+                              top + (mouse.pointer_y + video_top + 0.5f) * scale);
+    }
+    cursor_dx = cursor_dy = 0;
+    cursor_moved = false;
+}
+
 void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
 {
     pumpEvents();
+    update_capture();
+    if (in_menu() && cursor_moved && game_window) {
+        /* The menu pointer follows the system cursor. */
+        float left, top, scale = screen_scale(&left, &top);
+        cursor_dx = (int)SDL_floorf((cursor_x - left) / scale) - video_left - mouse.pointer_x;
+        cursor_dy = (int)SDL_floorf((cursor_y - top) / scale) - video_top - mouse.pointer_y;
+    }
+    cursor_moved = false;
     *buttons = cursor_buttons;
     *dx = cursor_dx;
     *dy = cursor_dy;
@@ -96,7 +145,7 @@ void init_direct_input(void *instance, void *window)
         initialized = SDL_InitSubSystem(SDL_INIT_GAMEPAD);
     reset_input();
     di_keyboard_acquired = 1;
-    di_mouse_acquired = window && SDL_SetWindowRelativeMouseMode(window, true);
+    di_mouse_acquired = relative = window && SDL_SetWindowRelativeMouseMode(window, true);
     init_joystick();
 }
 
@@ -108,8 +157,9 @@ void shutdown_direct_input(void)
     if (initialized)
         SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
     initialized = false;
-    if (di_mouse_acquired && game_window)
+    if (relative && game_window)
         SDL_SetWindowRelativeMouseMode(game_window, false);
+    relative = false;
     di_keyboard_acquired = di_mouse_acquired = 0;
     reset_input();
 }

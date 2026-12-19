@@ -1,5 +1,6 @@
 #include "platform/backend.h"
 #include "state.h"
+#include "mouse.h"
 #include "core/bni.h"
 #include "core/files.h"
 #include "core/picture.h"
@@ -138,6 +139,8 @@ static void test_input(void)
     assert(SDL_PushEvent(&event));
     poll_keyboard();
     assert(!key_bits->down[3] && key_bits->pressed[3] == 128);
+    /* In play the mouse gives relative motion. */
+    GAME_STATE.game_state = 3;
     event.type = SDL_EVENT_MOUSE_MOTION;
     event.motion.xrel = 7;
     event.motion.yrel = -4;
@@ -155,6 +158,21 @@ static void test_input(void)
     assert(SDL_PushEvent(&event));
     sample_mouse(&b, &x, &y, &z);
     assert(z == -120);
+    /* In menus the game's pointer follows the system cursor. */
+    if (di_mouse_acquired) {
+        int w, h;
+        GAME_STATE.game_state = 0;
+        sample_mouse(&b, &x, &y, &z);
+        mouse.pointer_x = mouse.pointer_y = 0;
+        SDL_GetWindowSize(game_window, &w, &h);
+        SDL_zero(event);
+        event.type = SDL_EVENT_MOUSE_MOTION;
+        event.motion.x = w / 2.0f;
+        event.motion.y = h / 2.0f;
+        assert(SDL_PushEvent(&event));
+        sample_mouse(&b, &x, &y, &z);
+        assert(x == 320 - video_left && y == 240 - video_top);
+    }
     joystick_caps(&b, &x);
     if (!b && !x) {
         SDL_VirtualJoystickDesc desc;

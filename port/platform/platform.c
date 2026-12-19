@@ -51,7 +51,7 @@ void mdk_platform_error(const char *message)
 {
     fprintf(stderr, "mdk: %s\n", message);
     if (!headless)
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "MDK Definitive", message, window);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "MDK", message, window);
 }
 
 void mdk_platform_headless(int on)

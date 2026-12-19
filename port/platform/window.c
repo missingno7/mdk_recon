@@ -38,7 +38,7 @@ int init_window(void *instance, void *previous, char *command, int show)
     (void)previous;
     (void)show;
     force_software = command && SDL_strncasecmp(command, "debug", 5) == 0;
-    if (!mdk_platform_open("MDK Definitive", error, sizeof error)) {
+    if (!mdk_platform_open("MDK", error, sizeof error)) {
         mdk_platform_error(error);
         mdk_platform_close();
         return 0;
@@ -124,6 +124,16 @@ void pumpEvents(void)
             window_active = 0;
             break;
         case SDL_EVENT_KEY_DOWN:
+            /* Alt+Enter switches fullscreen; the game never sees this Enter. */
+            if ((event.key.scancode == SDL_SCANCODE_RETURN || event.key.scancode == SDL_SCANCODE_KP_ENTER) &&
+                (event.key.mod & SDL_KMOD_ALT)) {
+                if (!event.key.repeat)
+                    SDL_SetWindowFullscreen(mdk_window(),
+                                            !(SDL_GetWindowFlags(mdk_window()) & SDL_WINDOW_FULLSCREEN));
+                break;
+            }
+            keyboard_event(&event.key);
+            break;
         case SDL_EVENT_KEY_UP:
             keyboard_event(&event.key);
             break;

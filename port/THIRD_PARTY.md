@@ -1,4 +1,4 @@
-# Third-party software in MDK Definitive
+# Third-party software in the MDK native port
 
 | Component | Used as | Licence |
 |---|---|---|

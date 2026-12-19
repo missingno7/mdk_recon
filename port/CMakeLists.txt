@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(mdk VERSION 0.0.1 LANGUAGES C)
 
-# MDK Definitive (docs/ARCHITECTURE.md). Targets, each depending only on those above it:
+# MDK native port (docs/ARCHITECTURE.md). Targets, each depending only on those above it:
 #   mdk-core      byte readers, read-only game files; no SDL
 #   mdk-game      the original game from mdk_recon (../src), adapted to native compilers; no SDL
 #   mdk-platform  SDL3: window, presentation, events, time, sound, input; the original backend's replacements
