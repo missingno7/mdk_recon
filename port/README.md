@@ -6,7 +6,7 @@ You need Windows 10 or later on x64, OpenGL 3.3 and your own copy of MDK.
 The ZIP contains no game data.
 
 1. Install MDK from GOG or Steam. Open the game folder containing `MISC`, `TRAVERSE`, `FALL3D` and `STREAM`.
-2. Extract `mdk-port-0.1.0-win64.zip` into that folder. Keep the new `mdk-port` folder next to those four
+2. Extract `mdk-port-0.1.1-win64.zip` into that folder. Keep the new `mdk-port` folder next to those four
    folders. Windows treats `mdk.exe` and `MDK.EXE` as the same name, so keep the port in its own folder.
 3. Double-click `mdk-port\mdk.exe`. Leave `SDL3.dll` beside it. Press **Alt+Enter** to toggle fullscreen.
 
@@ -50,7 +50,7 @@ ctest --test-dir build/rel --output-on-failure
 cpack --config build/rel/CPackConfig.cmake -C Release -G ZIP -B build/rel
 ```
 
-`build/rel/mdk-port-0.1.0-win64.zip` contains the stripped `mdk.exe`, `SDL3.dll`, `README.txt`, `LICENSE`
+`build/rel/mdk-port-0.1.1-win64.zip` contains the stripped `mdk.exe`, `SDL3.dll`, `README.txt`, `LICENSE`
 and `THIRD_PARTY.md` together under `mdk-port\`. Run `mdk.exe --version` to check the version or
 `mdk.exe --help` for launcher switches. Both work without game data.
 For unattended startup tests, `--frames N` with a positive frame count also suppresses error dialogs.

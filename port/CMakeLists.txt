@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(mdk VERSION 0.1.0 LANGUAGES C)
+project(mdk VERSION 0.1.1 LANGUAGES C)
 
 # MDK native port (docs/ARCHITECTURE.md). Targets, each depending only on those above it:
 #   mdk-core      byte readers, read-only game files; no SDL
