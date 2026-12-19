@@ -7,6 +7,7 @@ from pathlib import Path
 import asm
 import cc
 import compare
+import data_tables
 import funcmap
 import object_data
 import pe
@@ -58,12 +59,17 @@ def inline_routines(header=None):
     return out
 
 
-def violations(text, inline=()):
+def violations(text, inline=(), *, tu=None, tables=None):
     """inline holds the exact statements that the reviewed header may contribute to preprocessed text."""
     text = splice(text)
     if inline:
         text = ROUTINE.sub(lambda m: " " if " ".join(m[0].split()) in inline else m[0], text)
     clean = TOKENS.sub(lambda m: " " if m[0].startswith("/") else m[0][0]*2, text)
+    if tables is not None:
+        try:
+            clean = data_tables.screen(clean,tu,tables)
+        except ValueError as exc:
+            return [str(exc)]
     bad = [reason for rx,reason in BANNED if re.search(rx,clean,re.I|re.M)]
     aliases = {"char", "uint8_t", "int8_t", "byte", "uchar", "u_char", "int8", "uint8", "__int8"}
     for decl in re.findall(r"\btypedef\s+([^;{}]+);",clean,re.I):
@@ -78,7 +84,7 @@ def violations(text, inline=()):
     return bad
 
 
-def policy(path):
+def policy(path, *, tu=None, tables=None):
     if path.suffix.lower() == ".asm":
         try:
             asm.tables(path.read_bytes().decode("latin-1"))
@@ -90,7 +96,10 @@ def policy(path):
     for pin in load_json(INLINE)["headers"]:
         if path.resolve() == (ROOT/pin["header"]).resolve():
             return violations(path.read_text(encoding="latin-1"), inline_routines(ROOT/pin["header"]).values())
-    return violations(path.read_text(encoding="latin-1"))
+    if tu is None and path.suffix==".c" and path.resolve().is_relative_to(SRC.resolve()):
+        tu = path.resolve().relative_to(ROOT).as_posix()
+        tables = set()
+    return violations(path.read_text(encoding="latin-1"),tu=tu,tables=tables)
 
 
 def tu_path(tu):
@@ -129,7 +138,8 @@ def compile_checked(src, tu, profile, segments=False, objects=None):
                 raise ValueError("expected C compiler profile")
             if coff:
                 stamp["coff"] = load_json(CONFIG/"toolchain.json")["installs"][prof["install"]]
-            bad = policy(src)
+            raw, preprocessed = set(), set()
+            bad = policy(src,tu=tu,tables=raw)
             if bad:
                 raise ValueError(f"{src}: {bad}")
             expanded = Path(d)/"unit.i"
@@ -139,9 +149,12 @@ def compile_checked(src, tu, profile, segments=False, objects=None):
                 if rc:
                     raise ValueError(f"{src} compile failed\n{log}")
                 if out == expanded:
-                    bad = violations(out.read_text(encoding="latin-1"), inline_routines().values())
+                    bad = violations(out.read_text(encoding="latin-1"), inline_routines().values(),
+                                     tu=tu,tables=preprocessed)
                     if bad:
                         raise ValueError(f"{src} after preprocessing: {bad}")
+                    if raw != preprocessed:
+                        raise ValueError(f"{src}: table definitions changed after preprocessing")
             stamp["preprocessed_sha256"] = sha256_file(expanded)
         if sha256_file(src) != before:
             raise ValueError("source changed during build")
@@ -152,6 +165,13 @@ def compile_checked(src, tu, profile, segments=False, objects=None):
             if [s.name for s in mod.segments if s and compare.code(s)] != ["_TEXT"]:
                 raise ValueError("expected one assembly _TEXT segment")
             mod.asm_tables = tables
+        else:
+            emitted = {n[1:] for n,_,_,_ in mod.publics if n.startswith("_") and n[1:] in data_tables.TABLES}
+            if raw != emitted:
+                raise ValueError(f"{src}: expected reviewed table definitions")
+            for name in raw:
+                data_tables.definition(pe.load("mdkd3d"),mod,tu,name)
+            mod.reviewed_tables = raw
         if segments:
             stamp["segments"] = [dict(name=s.name,size=s.size,cls=s.cls,hex=bytes(s.data).hex(),
                                       publics=[dict(name=n,offset=o,local=l) for n,i,o,l in mod.publics if i==si])
@@ -263,7 +283,7 @@ def verify(state, sources=None, catalog=None, *, objects=None, refresh_d39=False
         raise ValueError("missing D32 or D37 publication")
     if ("certificates" in state) != ("D39" in state):
         raise ValueError("missing D39 publication or prerequisites")
-    if "certificates" in state and objects is None:
+    if objects is None:
         objects = {}
     catalog = symbols.load() if catalog is None else catalog
     ctx = context(state,catalog)
@@ -331,6 +351,7 @@ def verify(state, sources=None, catalog=None, *, objects=None, refresh_d39=False
                 raise ValueError(f"duplicate or wrong inventory kind for {tu} at {va:x}")
             seen.add(va)
         normalized.update(r["va"] for r in rows if r["status"] == "RELOC_NORMALIZED")
+    data_tables.prove(ctx[0],state,objects,seen.rows)
     if library_used:
         symbols.check_libraries(catalog,ctx[0])
     for n,r in catalog.items():

@@ -24869,14 +24869,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00490d34",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/fall_3d.c",
-   "provenance": "promote / src/main/fall_3d.c",
-   "evidence": "src/main/fall_3d.c FALL3D_Intro_ field 004110e0, addend 00000000",
+   "provenance": "tables / initialized data review",
+   "evidence": "FALL3D_Intro_ supplies this position to FALL3D_CreateCamera_ through field 004110e0. Zero Point3D between the 24 haze weights and the fallback up vector. Verified in the complete fall_3d _DATA. See research/tables/REPORT.md.",
    "witness": {
     "public": "FALL3D_Intro_",
     "site": 4264160,
     "target": 4787508
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490d34",
+    "status": "hypothesis",
+    "tu": "src/main/fall_3d.c",
+    "provenance": "promote / src/main/fall_3d.c",
+    "evidence": "src/main/fall_3d.c FALL3D_Intro_ field 004110e0, addend 00000000",
+    "witness": {
+     "public": "FALL3D_Intro_",
+     "site": 4264160,
+     "target": 4787508
+    }
    }
   },
   "fall_palette": {
@@ -24919,14 +24933,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00490d40",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/fall_3d.c",
-   "provenance": "promote / src/main/fall_3d.c",
-   "evidence": "src/main/fall_3d.c los2mat_ field 004123f8, addend 00000000",
+   "provenance": "tables / initialized data review",
+   "evidence": "los2mat_ substitutes this address on null vup at field 004123f8, then copies three dwords. Point3D (0,0,1) ends at radar_ring. Verified in the complete fall_3d _DATA. See research/tables/REPORT.md.",
    "witness": {
     "public": "los2mat_",
     "site": 4269048,
     "target": 4787520
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490d40",
+    "status": "hypothesis",
+    "tu": "src/main/fall_3d.c",
+    "provenance": "promote / src/main/fall_3d.c",
+    "evidence": "src/main/fall_3d.c los2mat_ field 004123f8, addend 00000000",
+    "witness": {
+     "public": "los2mat_",
+     "site": 4269048,
+     "target": 4787520
+    }
    }
   },
   "fallback_material": {
@@ -34993,18 +35021,32 @@
   "mortar_frames": {
    "va": "00491e4c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_alien.c trun_thumper_ field 0043e6d0, addend 00000000",
-   "provenance": "promote / src/main/tr_alien.c",
+   "status": "confirmed",
+   "evidence": "trun_thumper_ compares the animation frame to a stage-indexed dword at field 0043e6d0. Fifteen increasing thresholds from alternate_target + 4 to strikeCylinder, also found between strings in both Mac builds. Verified in tr_alien _DATA. Functional identity only, original name unknown. See research/tables/REPORT.md.",
+   "provenance": "tables / initialized data review",
    "aliases": [],
    "tu": "src/main/tr_alien.c",
    "previous": {
     "va": "00491e4c",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/tr_alien.c trun_thumper_ field 0043e6d0, addend 00000000",
+    "provenance": "promote / src/main/tr_alien.c",
+    "aliases": [],
+    "tu": "src/main/tr_alien.c",
+    "previous": {
+     "va": "00491e4c",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "trun_thumper_",
+     "site": 4450000,
+     "target": 4791884
+    }
    },
    "witness": {
     "public": "trun_thumper_",

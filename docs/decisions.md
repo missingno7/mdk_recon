@@ -1301,3 +1301,18 @@ and closed; 1,169 of 1,170 game C functions are STRICT.
   tcmd_alien_ instead. Stable in 120 builds.
 Every certificate, closure and D39 record kept; tools/baseline.py diff: 72 gains, 0 losses.
 
+## D63 (owner approved 2026-12-19) Reviewed initialized data tables
+
+The gate's text policy refuses numeric array initializers ("numeric array blob", "initialized byte array") so that no
+byte array can stand in for compiled code. tools/data_tables.py admits exactly three reviewed tables, each pinned by
+owner unit, name, element type, count, address and reader (research/tables): main.c `int level_order[8]` (490030;
+start_level's eight-slot scan), fall_3d.c `byte haze_blend[24]` (490d1c; FALL3D_GenerateLUTs), tr_alien.c
+`int mortar_frames[15]` (491e4c; trun_thumper_'s stage-indexed compare; name provisional). The raw and preprocessed text
+must hold that file-scope definition with explicit decimal elements equal to the values read from the locked primary;
+the compiled object must emit one public in a DGROUP _DATA segment with those bytes, no relocations or overlaps; the
+data obligation must place it at its address; a STRICT reader must reference it with a load or compare of the declared
+width (capstone-checked). Anything else (new tables, tables in code, unproven values, address-taking) stays refused.
+Also: fall_intro_view and fall_world_up (blocked behind haze_blend) defined in fall_3d.c; allocenm.c defines the two
+conversion biases after tripnts (4900f0, 1.5*2^23 and 1.5*2^36 as floats; only MDK95 reads them); their historical
+owner is unresolved. Pending 72 -> 69; tools/baseline.py diff: 78 gains, 0 losses.
+

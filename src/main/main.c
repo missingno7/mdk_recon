@@ -24,6 +24,7 @@ typedef char *LPSTR;
 #include "game.h"
 #include "endlev.h"
 
+int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };
 int game_paused = 0, ignore_cpu = 0;
 extern int cheat_mask, code_pending, force_hel;
 

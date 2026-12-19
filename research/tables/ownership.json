@@ -1,0 +1,40 @@
+{
+ "staged": {
+  "tu": "src/share/allocenm.c",
+  "protected": 6,
+  "data": {
+   "va": "00490060",
+   "size": 152,
+   "section": "DGROUP",
+   "sites": [
+    "004042e2",
+    "004042ec",
+    "004042fa"
+   ],
+   "sha256": "3f8e60ef194be596b185b5296e88ec05dca4d4b700ebd787aa672ad0806895ef"
+  }
+ },
+ "before_BSS": "lost or changed STRICT extent CHUNK_Init_ (_BSS conflicting bases at 00406db7 (CHUNK_DestroyDebris_ implies 004d3a50, expected 004d3a64), 00404b87 _chunks, 00404b8f _chunks, 00404bb3 _unusedchunks, 00404bbd _unusedchunks, 00404bc2 _bubdim, 00404bc8 _unusedchunks)",
+ "alternative_only": {
+  "tu": "src/main/chunks.c",
+  "protected": 32,
+  "data": {
+   "va": "004900f0",
+   "size": 12,
+   "section": "DGROUP",
+   "sites": [
+    "00405144",
+    "0040515c",
+    "00405188",
+    "0040519e",
+    "004051c8",
+    "00405210",
+    "0040521f",
+    "00405229",
+    "00405eb8",
+    "00405ed9"
+   ],
+   "sha256": "61014343a00ac8d689280db2194ba13b5b8ed2937059549d1fc5d0d83689c344"
+  }
+ }
+}

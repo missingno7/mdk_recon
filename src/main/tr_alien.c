@@ -1814,10 +1814,9 @@ void trun_thrownpickup(alien_data *a)
     }
 }
 
-extern int mortar_frames[];
-
-
-
+int mortar_frames[15] = {
+    28, 54, 64, 71, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127
+};
 
 void DAMP_ShakeScreen(float amount);
 void stats_registeralienkill(alien_data *me);

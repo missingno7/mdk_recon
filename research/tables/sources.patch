@@ -1,0 +1,98 @@
+diff --git a/src/main/fall_3d.c b/src/main/fall_3d.c
+--- a/src/main/fall_3d.c
++++ b/src/main/fall_3d.c
+@@ -22,16 +22,9 @@
+ 
+ extern ColourTree bones_palette_tree;
+ extern byte *light_luts;
+-/* Five glass colours, 24 haze levels, then eight steps to white. */
+-
+-/* Haze, the two view vectors and radar_ring follow oba_names in the PC image.
+- * Externs describe references while storage ownership remains open. */
+-extern byte haze_blend[24];
+ extern int stereo_offset;
+ #include "blit.h"
+ #include "world.h"
+-
+-
+ 
+ 
+ 
+@@ -58,6 +51,15 @@
+     "SW_H25", "SW_H50", "SW_H100", "SW_DUMMY", "SW_H150", "SW_THUMP",
+     "SW_TWIST", "SW_INTER", "SW_KEY", "EXPLODE", NULL
+ };
++
++/* Five glass colours, 24 haze levels, then eight steps to white. */
++byte haze_blend[24] = {
++    0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 12, 18,
++    24, 48, 72, 96, 120, 144, 168, 192, 215, 230, 245, 255
++};
++Point3D fall_intro_view = { 0, 0, 0 };
++Point3D fall_world_up = { 0, 0, 1 };
++
+ void FlushMessageQueue(void);
+ void STREAMER_InitStreamers(void);
+ void setup_material_textures(int);
+@@ -522,8 +524,6 @@
+  */
+ 
+ 
+-extern Point3D fall_intro_view;
+-extern Point3D fall_world_up; /* Default up vector (0, 0, 1). */
+ void save_stereo_camera(void);
+ void restore_stereo_camera(void);
+ void set_eye(int);
+diff --git a/src/main/main.c b/src/main/main.c
+--- a/src/main/main.c
++++ b/src/main/main.c
+@@ -24,6 +24,7 @@
+ #include "game.h"
+ #include "endlev.h"
+ 
++int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };
+ int game_paused = 0, ignore_cpu = 0;
+ extern int cheat_mask, code_pending, force_hel;
+ 
+diff --git a/src/main/options.c b/src/main/options.c
+--- a/src/main/options.c
++++ b/src/main/options.c
+@@ -215,7 +215,7 @@
+ void start_level(int level)
+ {
+     int i;
+-    for (i = 0; i < 8; ++i) /* The original scans up to eight slots in a six-entry order table. */
++    for (i = 0; i < 8; ++i)
+         if (level_order[i] == level) break;
+     MDK_SetupGame();
+     resetPalette();
+diff --git a/src/main/tr_alien.c b/src/main/tr_alien.c
+--- a/src/main/tr_alien.c
++++ b/src/main/tr_alien.c
+@@ -1814,10 +1814,9 @@
+     }
+ }
+ 
+-extern int mortar_frames[];
+-
+-
+-
++int mortar_frames[15] = {
++    28, 54, 64, 71, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127
++};
+ 
+ void DAMP_ShakeScreen(float amount);
+ void stats_registeralienkill(alien_data *me);
+diff --git a/src/share/allocenm.c b/src/share/allocenm.c
+--- a/src/share/allocenm.c
++++ b/src/share/allocenm.c
+@@ -210,3 +210,9 @@
+     }
+     FREE(enemy);
+ }
++
++/* PC x87 conversion constants follow tripnts in all three images.
++ * Grouped here by layout. Their original source file is unknown.
++ * MDK95 adds the second bias before taking the low 32 bits of a double as 16.16. */
++float x87_bias_12582912 = 12582912.0f;
++float x87_fixed16_bias = 103079215104.0f;

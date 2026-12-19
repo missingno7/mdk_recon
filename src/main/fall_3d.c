@@ -22,16 +22,9 @@ void options_init_fx(void);
 
 extern ColourTree bones_palette_tree;
 extern byte *light_luts;
-/* Five glass colours, 24 haze levels, then eight steps to white. */
-
-/* Haze, the two view vectors and radar_ring follow oba_names in the PC image.
- * Externs describe references while storage ownership remains open. */
-extern byte haze_blend[24];
 extern int stereo_offset;
 #include "blit.h"
 #include "world.h"
-
-
 
 
 
@@ -58,6 +51,15 @@ static ModelName oba_names[] = {
     "SW_H25", "SW_H50", "SW_H100", "SW_DUMMY", "SW_H150", "SW_THUMP",
     "SW_TWIST", "SW_INTER", "SW_KEY", "EXPLODE", NULL
 };
+
+/* Five glass colours, 24 haze levels, then eight steps to white. */
+byte haze_blend[24] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 12, 18,
+    24, 48, 72, 96, 120, 144, 168, 192, 215, 230, 245, 255
+};
+Point3D fall_intro_view = { 0, 0, 0 };
+Point3D fall_world_up = { 0, 0, 1 };
+
 void FlushMessageQueue(void);
 void STREAMER_InitStreamers(void);
 void setup_material_textures(int);
@@ -522,8 +524,6 @@ enum FallAlienKind {
  */
 
 
-extern Point3D fall_intro_view;
-extern Point3D fall_world_up; /* Default up vector (0, 0, 1). */
 void save_stereo_camera(void);
 void restore_stereo_camera(void);
 void set_eye(int);

@@ -1,0 +1,488 @@
+diff --git a/config/symbols.json b/config/symbols.json
+--- a/config/symbols.json
++++ b/config/symbols.json
+@@ -24869,14 +24869,28 @@
+    "aliases": [],
+    "kind": "data",
+    "va": "00490d34",
+-   "status": "hypothesis",
++   "status": "confirmed",
+    "tu": "src/main/fall_3d.c",
+-   "provenance": "promote / src/main/fall_3d.c",
+-   "evidence": "src/main/fall_3d.c FALL3D_Intro_ field 004110e0, addend 00000000",
++   "provenance": "tables / initialized data review",
++   "evidence": "FALL3D_Intro_ supplies this position to FALL3D_CreateCamera_ through field 004110e0. Zero Point3D between the 24 haze weights and the fallback up vector. Verified in the complete fall_3d _DATA. See research/tables/REPORT.md.",
+    "witness": {
+     "public": "FALL3D_Intro_",
+     "site": 4264160,
+     "target": 4787508
++   },
++   "previous": {
++    "aliases": [],
++    "kind": "data",
++    "va": "00490d34",
++    "status": "hypothesis",
++    "tu": "src/main/fall_3d.c",
++    "provenance": "promote / src/main/fall_3d.c",
++    "evidence": "src/main/fall_3d.c FALL3D_Intro_ field 004110e0, addend 00000000",
++    "witness": {
++     "public": "FALL3D_Intro_",
++     "site": 4264160,
++     "target": 4787508
++    }
+    }
+   },
+   "fall_palette": {
+@@ -24919,14 +24933,28 @@
+    "aliases": [],
+    "kind": "data",
+    "va": "00490d40",
+-   "status": "hypothesis",
++   "status": "confirmed",
+    "tu": "src/main/fall_3d.c",
+-   "provenance": "promote / src/main/fall_3d.c",
+-   "evidence": "src/main/fall_3d.c los2mat_ field 004123f8, addend 00000000",
++   "provenance": "tables / initialized data review",
++   "evidence": "los2mat_ substitutes this address on null vup at field 004123f8, then copies three dwords. Point3D (0,0,1) ends at radar_ring. Verified in the complete fall_3d _DATA. See research/tables/REPORT.md.",
+    "witness": {
+     "public": "los2mat_",
+     "site": 4269048,
+     "target": 4787520
++   },
++   "previous": {
++    "aliases": [],
++    "kind": "data",
++    "va": "00490d40",
++    "status": "hypothesis",
++    "tu": "src/main/fall_3d.c",
++    "provenance": "promote / src/main/fall_3d.c",
++    "evidence": "src/main/fall_3d.c los2mat_ field 004123f8, addend 00000000",
++    "witness": {
++     "public": "los2mat_",
++     "site": 4269048,
++     "target": 4787520
++    }
+    }
+   },
+   "fallback_material": {
+@@ -34993,18 +35021,32 @@
+   "mortar_frames": {
+    "va": "00491e4c",
+    "kind": "data",
+-   "status": "hypothesis",
+-   "evidence": "src/main/tr_alien.c trun_thumper_ field 0043e6d0, addend 00000000",
+-   "provenance": "promote / src/main/tr_alien.c",
++   "status": "confirmed",
++   "evidence": "trun_thumper_ compares the animation frame to a stage-indexed dword at field 0043e6d0. Fifteen increasing thresholds from alternate_target + 4 to strikeCylinder, also found between strings in both Mac builds. Verified in tr_alien _DATA. Functional identity only, original name unknown. See research/tables/REPORT.md.",
++   "provenance": "tables / initialized data review",
+    "aliases": [],
+    "tu": "src/main/tr_alien.c",
+    "previous": {
+     "va": "00491e4c",
+     "kind": "data",
+-    "status": "label",
+-    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)",
+-    "provenance": "research/labels",
+-    "aliases": []
++    "status": "hypothesis",
++    "evidence": "src/main/tr_alien.c trun_thumper_ field 0043e6d0, addend 00000000",
++    "provenance": "promote / src/main/tr_alien.c",
++    "aliases": [],
++    "tu": "src/main/tr_alien.c",
++    "previous": {
++     "va": "00491e4c",
++     "kind": "data",
++     "status": "label",
++     "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)",
++     "provenance": "research/labels",
++     "aliases": []
++    },
++    "witness": {
++     "public": "trun_thumper_",
++     "site": 4450000,
++     "target": 4791884
++    }
+    },
+    "witness": {
+     "public": "trun_thumper_",
+diff --git a/tools/data_tables.py b/tools/data_tables.py
+new file mode 100644
+--- /dev/null
++++ b/tools/data_tables.py
+@@ -0,0 +1,150 @@
++"""Reviewed initialized C tables. Syntax admission is provisional until ledger replay."""
++import re
++from typing import NamedTuple
++
++import capstone
++import pe
++from common import sha256_bytes
++
++
++class Table(NamedTuple):
++    owner: str
++    ctype: str
++    count: int
++    va: int
++    reader: str
++    entry: int
++    site: int
++
++    @property
++    def width(self):
++        return {"int": 4, "byte": 1}[self.ctype]
++
++
++# Independent bounds and reader operands in research/tables/REPORT.md.
++TABLES = {
++    "level_order": Table("src/main/main.c", "int", 8, 0x490030,
++                         "src/main/mdkinit.c", 0x424224, 0x424244),
++    "haze_blend": Table("src/main/fall_3d.c", "byte", 24, 0x490d1c,
++                        "src/main/fall_3d.c", 0x410874, 0x410990),
++    "mortar_frames": Table("src/main/tr_alien.c", "int", 15, 0x491e4c,
++                           "src/main/tr_alien.c", 0x43e690, 0x43e6d0),
++}
++
++
++def screen(clean, tu, found):
++    """Remove only one complete, file-scope, decimal definition per review.
++    Run on both token-cleaned source and compiler expansion. Leave all other
++    arrays to the normal bans, including other arrays in the same TU.
++    """
++    for name,t in TABLES.items():
++        if tu != t.owner:
++            continue
++        decl = rf"\b{name}\s*\[[^;{{}}]*\]\s*=(?!=)"
++        if not re.search(decl,clean):
++            continue
++        match = re.search(rf"^[ \t]*{t.ctype}\s+{name}\s*\[\s*{t.count}\s*\]\s*="
++                          r"\s*\{([\d,\s]+)\}\s*;",clean,re.M|re.ASCII)
++        if not match or len(re.findall(decl,clean)) != 1:
++            raise ValueError(f"{name}: unreviewed table declaration")
++        before = clean[:match.start()]
++        if before.count("{") != before.count("}"):
++            raise ValueError(f"{name}: expected file-scope definition")
++        items = [v.strip() for v in match[1].split(",")]
++        if (len(items) != t.count or
++                any(not re.fullmatch(r"0|[1-9][0-9]{0,8}",v) for v in items)):
++            raise ValueError(f"{name}: expected {t.count} decimal elements")
++        data = pe.load("mdkd3d").read_va(t.va,t.width*t.count)
++        if any(int(v) != int.from_bytes(data[i:i+t.width],"little")
++               for v,i in zip(items,range(0,len(data),t.width))):
++            raise ValueError(f"{name}: initializer differs from image")
++        found.add(name)
++        clean = before + ";" + clean[match.end():]
++    return clean
++
++
++def definition(img, mod, tu, name):
++    """Bind the spelling to one emitted, entirely literal, non-code PUBLIC."""
++    t = TABLES[name]
++    pubs = [(i,o,l) for n,i,o,l in mod.publics if n == "_"+name]
++    if tu != t.owner or mod.dialect != "intel" or len(pubs) != 1:
++        raise ValueError(f"{name}: wrong table owner or missing PUBLIC")
++    si,off,local = pubs[0]
++    seg = mod.segments[si]
++    size = t.count*t.width
++    end = off+size
++    sec = img.section_at_rva(t.va-img.image_base)
++    if (img.name != "mdkd3d" or sec.name != "DGROUP" or sec.chars & 0x20000000
++            or local or (seg.name,seg.cls,seg.combine) != ("_DATA","DATA",2)
++            or not seg.use32 or [g for g,parts in mod.groups[1:] if seg.name in parts] != ["DGROUP"]
++            or off < 0 or end > seg.size or off % t.width
++            or any(i==si and off<=o<end and n!="_"+name for n,i,o,_ in mod.publics)
++            or not all(seg.covered[off:end])
++            or any(f.seg==si and f.off<end and off<f.off+f.size() for f in mod.fixups)
++            or any(k and t.va-3<=v<t.va+size for v,k in img.relocs())
++            or seg.data[off:end] != img.read_va(t.va,size)):
++        raise ValueError(f"{name}: expected fully initialized literal DGROUP data")
++    return off,seg.size
++
++
++def read_operand(img, t, entry, site, target):
++    """Decode from the function entry. Never accept address-taking or a jump."""
++    cs = capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
++    cs.detail = True
++    for ins in cs.disasm(img.read_va(entry,site+4-entry),entry):
++        if ins.address+ins.disp_offset == site and ins.disp_size == 4:
++            return (ins.mnemonic in ("mov","cmp") and len(ins.operands)==2
++                    and ins.operands[1].type==capstone.CS_OP_MEM
++                    and ins.operands[1].access==capstone.CS_AC_READ
++                    and ins.operands[1].size==t.width and ins.disp==target
++                    and (not ins.operands[1].mem.index or ins.operands[1].mem.scale==t.width))
++    return False
++
++
++def check_uses(img, name, objects, rows):
++    """Every named reference must be accounted for, even from an unclaimed body."""
++    t = TABLES[name]
++    symbol = "_"+name
++    fields = []
++    for tu,(mod,_) in objects.items():
++        for f in mod.fixups:
++            if mod.target_name(f)==symbol:
++                if f.self_rel or mod.segments[f.seg].cls!="CODE":
++                    raise ValueError(f"{name}: non-reader reference")
++                fields.append((tu,f.seg,f.off))
++    reads = []
++    for va,(tu,row) in rows.items():
++        for site,label,target in row["resolved"]:
++            if label!=symbol:
++                continue
++            if (row["status"]!="STRICT" or not 0<=target-t.va<t.count*t.width
++                    or (target-t.va)%t.width or img.relocs().count((site,3))!=1
++                    or not read_operand(img,t,va,site,target)):
++                raise ValueError(f"{name}: expected STRICT reader of declared width")
++            si, = [i for n,i,_,_ in objects[tu][0].publics if n==row["name"]]
++            reads.append((tu,si,row["offset"]+site-va))
++    if not reads or sorted(fields)!=sorted(reads):
++        raise ValueError(f"{name}: reference without STRICT reader")
++
++
++def prove(img, state, objects, rows):
++    """After D15 replay and protection. Only accepted STRICT rows may witness."""
++    for tu,entry in state["tus"].items():
++        mod = objects[tu][0]
++        for name in getattr(mod,"reviewed_tables",()):
++            t = TABLES[name]
++            off,size = definition(img,mod,tu,name)
++            data = entry.get("data",{}).get("_DATA",{})
++            base = t.va-off
++            if (data.get("va") != f"{base:08x}" or data.get("section") != "DGROUP"
++                    or data.get("size") != size
++                    or data.get("sha256") != sha256_bytes(img.read_va(base,size))):
++                raise ValueError(f"{name}: missing whole _DATA proof")
++            reader,row = rows.get(t.entry,(None,{}))
++            if (reader != t.reader or row.get("status") != "STRICT"
++                    or (t.site,"_"+name,t.va) not in row["resolved"]
++                    or (tu==reader and f"{t.site:08x}" not in data["sites"])
++                    or (tu!=reader and not any(d["name"]=="_"+name and d["source"]=="confirmed"
++                                               for d in row["dependencies"]))):
++                raise ValueError(f"{name}: missing STRICT reader of declared width")
++            check_uses(img,name,objects,rows)
+diff --git a/tools/gate.py b/tools/gate.py
+--- a/tools/gate.py
++++ b/tools/gate.py
+@@ -7,6 +7,7 @@
+ import asm
+ import cc
+ import compare
++import data_tables
+ import funcmap
+ import object_data
+ import pe
+@@ -58,12 +59,17 @@
+     return out
+ 
+ 
+-def violations(text, inline=()):
++def violations(text, inline=(), *, tu=None, tables=None):
+     """inline holds the exact statements that the reviewed header may contribute to preprocessed text."""
+     text = splice(text)
+     if inline:
+         text = ROUTINE.sub(lambda m: " " if " ".join(m[0].split()) in inline else m[0], text)
+     clean = TOKENS.sub(lambda m: " " if m[0].startswith("/") else m[0][0]*2, text)
++    if tables is not None:
++        try:
++            clean = data_tables.screen(clean,tu,tables)
++        except ValueError as exc:
++            return [str(exc)]
+     bad = [reason for rx,reason in BANNED if re.search(rx,clean,re.I|re.M)]
+     aliases = {"char", "uint8_t", "int8_t", "byte", "uchar", "u_char", "int8", "uint8", "__int8"}
+     for decl in re.findall(r"\btypedef\s+([^;{}]+);",clean,re.I):
+@@ -78,7 +84,7 @@
+     return bad
+ 
+ 
+-def policy(path):
++def policy(path, *, tu=None, tables=None):
+     if path.suffix.lower() == ".asm":
+         try:
+             asm.tables(path.read_bytes().decode("latin-1"))
+@@ -90,7 +96,10 @@
+     for pin in load_json(INLINE)["headers"]:
+         if path.resolve() == (ROOT/pin["header"]).resolve():
+             return violations(path.read_text(encoding="latin-1"), inline_routines(ROOT/pin["header"]).values())
+-    return violations(path.read_text(encoding="latin-1"))
++    if tu is None and path.suffix==".c" and path.resolve().is_relative_to(SRC.resolve()):
++        tu = path.resolve().relative_to(ROOT).as_posix()
++        tables = set()
++    return violations(path.read_text(encoding="latin-1"),tu=tu,tables=tables)
+ 
+ 
+ def tu_path(tu):
+@@ -129,7 +138,8 @@
+                 raise ValueError("expected C compiler profile")
+             if coff:
+                 stamp["coff"] = load_json(CONFIG/"toolchain.json")["installs"][prof["install"]]
+-            bad = policy(src)
++            raw, preprocessed = set(), set()
++            bad = policy(src,tu=tu,tables=raw)
+             if bad:
+                 raise ValueError(f"{src}: {bad}")
+             expanded = Path(d)/"unit.i"
+@@ -139,9 +149,12 @@
+                 if rc:
+                     raise ValueError(f"{src} compile failed\n{log}")
+                 if out == expanded:
+-                    bad = violations(out.read_text(encoding="latin-1"), inline_routines().values())
++                    bad = violations(out.read_text(encoding="latin-1"), inline_routines().values(),
++                                     tu=tu,tables=preprocessed)
+                     if bad:
+                         raise ValueError(f"{src} after preprocessing: {bad}")
++                    if raw != preprocessed:
++                        raise ValueError(f"{src}: table definitions changed after preprocessing")
+             stamp["preprocessed_sha256"] = sha256_file(expanded)
+         if sha256_file(src) != before:
+             raise ValueError("source changed during build")
+@@ -152,6 +165,13 @@
+             if [s.name for s in mod.segments if s and compare.code(s)] != ["_TEXT"]:
+                 raise ValueError("expected one assembly _TEXT segment")
+             mod.asm_tables = tables
++        else:
++            emitted = {n[1:] for n,_,_,_ in mod.publics if n.startswith("_") and n[1:] in data_tables.TABLES}
++            if raw != emitted:
++                raise ValueError(f"{src}: expected reviewed table definitions")
++            for name in raw:
++                data_tables.definition(pe.load("mdkd3d"),mod,tu,name)
++            mod.reviewed_tables = raw
+         if segments:
+             stamp["segments"] = [dict(name=s.name,size=s.size,cls=s.cls,hex=bytes(s.data).hex(),
+                                       publics=[dict(name=n,offset=o,local=l) for n,i,o,l in mod.publics if i==si])
+@@ -263,7 +283,7 @@
+         raise ValueError("missing D32 or D37 publication")
+     if ("certificates" in state) != ("D39" in state):
+         raise ValueError("missing D39 publication or prerequisites")
+-    if "certificates" in state and objects is None:
++    if objects is None:
+         objects = {}
+     catalog = symbols.load() if catalog is None else catalog
+     ctx = context(state,catalog)
+@@ -331,6 +351,7 @@
+                 raise ValueError(f"duplicate or wrong inventory kind for {tu} at {va:x}")
+             seen.add(va)
+         normalized.update(r["va"] for r in rows if r["status"] == "RELOC_NORMALIZED")
++    data_tables.prove(ctx[0],state,objects,seen.rows)
+     if library_used:
+         symbols.check_libraries(catalog,ctx[0])
+     for n,r in catalog.items():
+diff --git a/tools/test_gate.py b/tools/test_gate.py
+--- a/tools/test_gate.py
++++ b/tools/test_gate.py
+@@ -1488,6 +1488,116 @@
+         self.assertFalse(state["tus"])
+ 
+ 
++class DataTables(unittest.TestCase):
++    """Use the actual emitted tables, oracle and protected readers."""
++    @classmethod
++    def setUpClass(cls):
++        ledger = symbols.ledger()
++        ctx = gate.context(ledger)
++        cls.img = ctx[0]
++        cls.objects, cls.rows = {}, {}
++        cls.state = {"tus":{}}
++        tables = gate.data_tables.TABLES
++        for tu in sorted({tu for t in tables.values() for tu in (t.owner,t.reader)}):
++            e = ledger["tus"][tu]
++            rows,_ = gate.rebuild(gate.tu_path(tu),tu,e["profile"],ctx,{},objects=cls.objects)
++            gate.protect(e["functions"],gate.accepted(rows),rows)
++            records = object_data.obligations(rows,e["functions"])
++            cls.state["tus"][tu] = dict(data=records)
++            cls.rows.update({r["va"]:(tu,r) for r in rows if r["name"] in e["functions"]})
++
++    def test_reviewed_definitions(self):
++        for name in ("level_order","haze_blend","mortar_frames"):
++            with self.subTest(name=name):
++                t = gate.data_tables.TABLES[name]
++                self.assertEqual(self.objects[t.owner][0].reviewed_tables,{name})
++                self.assertTrue(gate.data_tables.read_operand(self.img,t,t.entry,t.site,t.va))
++        gate.data_tables.prove(self.img,self.state,self.objects,self.rows)
++
++    def test_scope_and_initializer(self):
++        tu = "src/main/main.c"
++        good = "int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };"
++        self.assertFalse(gate.violations(good,tu=tu,tables=set()))
++        self.assertTrue(gate.violations(good,tu=TU,tables=set()))
++        for text in ("void f(void) {\n"+good+"\n}", "static "+good, good+"\n"+good,
++                     good.replace("int","byte"), good.replace("[8]","[9]"),
++                     good.replace("7,","6,"), good.replace("7,","x,"),
++                     good.replace(", 1 }"," }"), good.replace("level_order","opcodes"),
++                     good+"\nint payload[] = {144,144,144,195};",
++                     good+"\nunsigned char code[1] = {195};", good+"\n__asm nop"):
++            with self.subTest(text=text):
++                self.assertTrue(gate.violations(text,tu=tu,tables=set()))
++        with tempfile.TemporaryDirectory(dir=scratch()) as work:
++            src = Path(work)/"fake.c"
++            for text in ("#if 0\n"+good+"\n#endif\nvoid f(void){}",
++                         "#define SCOPE void f(void) {\n#define END }\nSCOPE\n"+good+"\nEND",
++                         "#define int const int\n"+good):
++                src.write_text(text)
++                with self.assertRaisesRegex(ValueError,"preprocessing"):
++                    gate.compile_checked(src,tu,"base")
++
++    def test_object_and_section(self):
++        name = "haze_blend"
++        tu = gate.data_tables.TABLES[name].owner
++        original = self.objects[tu][0]
++        si,off = next((i,o) for n,i,o,_ in original.publics if n=="_"+name)
++        for change in ("code","class","gap","value","fixup","extent","public"):
++            mod = copy.deepcopy(original)
++            seg = mod.segments[si]
++            if change=="code":
++                seg.name,seg.cls = "_TEXT","CODE"
++            if change=="class":
++                seg.cls = "CODE"
++            if change=="gap":
++                seg.covered[off+1] = 0
++            if change=="value":
++                seg.data[off+1] ^= 1
++            if change=="fixup":
++                f = next(f for f in mod.fixups if f.seg==si)
++                f.off = off-1
++            if change=="extent":
++                seg.size = off+23
++            if change=="public":
++                mod.publics.append(("_other",si,off+1,False))
++            with self.subTest(change=change), self.assertRaisesRegex(ValueError,"DGROUP"):
++                gate.data_tables.definition(self.img,mod,tu,name)
++        with patch.object(self.img.section("DGROUP"),"chars",0xe0000040):
++            with self.assertRaisesRegex(ValueError,"DGROUP"):
++                gate.data_tables.definition(self.img,original,tu,name)
++
++    def test_missing_data_or_reader(self):
++        for name,t in gate.data_tables.TABLES.items():
++            state = copy.deepcopy(self.state)
++            data = state["tus"][t.owner]["data"]["_DATA"]
++            for field in ("sha256","size","va"):
++                with self.subTest(name=name,field=field), patch.dict(data,{field:None}):
++                    with self.assertRaisesRegex(ValueError,"whole _DATA"):
++                        gate.data_tables.prove(self.img,state,self.objects,self.rows)
++            rows = dict(self.rows)
++            reader,row = rows.pop(t.entry)
++            for change in (None,dict(status="RELOC_NORMALIZED"),dict(resolved=[])):
++                if change:
++                    rows[t.entry] = reader,dict(row,**change)
++                with self.subTest(name=name,change=change), self.assertRaisesRegex(ValueError,"STRICT reader"):
++                    gate.data_tables.prove(self.img,state,self.objects,rows)
++            other = t._replace(ctype="int" if t.ctype=="byte" else "byte")
++            self.assertFalse(gate.data_tables.read_operand(self.img,other,t.entry,t.site,t.va))
++
++    def test_code_or_unclaimed_use(self):
++        t = gate.data_tables.TABLES["mortar_frames"]
++        objects = self.objects.copy()
++        mod = copy.deepcopy(objects[t.owner][0])
++        objects[t.owner] = mod,None
++        use = copy.copy(next(f for f in mod.fixups if mod.target_name(f)=="_mortar_frames"))
++        mod.fixups.append(use)
++        use.self_rel = True
++        with self.assertRaisesRegex(ValueError,"non-reader"):
++            gate.data_tables.prove(self.img,self.state,objects,self.rows)
++        use.self_rel = False
++        with self.assertRaisesRegex(ValueError,"without STRICT reader"):
++            gate.data_tables.prove(self.img,self.state,objects,self.rows)
++
++
+ class BSSProof(unittest.TestCase):
+     """D39 controls use actual fresh object offsets and locked HIGHLOW fields."""
+     @classmethod

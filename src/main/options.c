@@ -215,7 +215,7 @@ void options_finit(void)
 void start_level(int level)
 {
     int i;
-    for (i = 0; i < 8; ++i) /* The original scans up to eight slots in a six-entry order table. */
+    for (i = 0; i < 8; ++i)
         if (level_order[i] == level) break;
     MDK_SetupGame();
     resetPalette();

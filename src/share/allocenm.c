@@ -210,3 +210,9 @@ void free_enemy_clone(badguy *enemy)
     }
     FREE(enemy);
 }
+
+/* PC x87 conversion constants follow tripnts in all three images.
+ * Grouped here by layout. Their original source file is unknown.
+ * MDK95 adds the second bias before taking the low 32 bits of a double as 16.16. */
+float x87_bias_12582912 = 12582912.0f;
+float x87_fixed16_bias = 103079215104.0f;

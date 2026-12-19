@@ -61,19 +61,12 @@ int collide_aliens = 1;
 char game_version[] = "1.1";
 int cheat_mask = 0;
 int code_pending = 0;
-int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };
 int reverse_bsp_order = 1;
 byte named_parts[] = {
     0x81, 0x83, 0x84, 0x85, 6, 7, 8, 9,
     10, 11, 12, 13, 14, 15, 16, 17,
     0x92, 0x93, 0x94, 0x95, 0x96, 23, 24
 };
-byte haze_blend[24] = {
-    0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 12, 18,
-    24, 48, 72, 96, 120, 144, 168, 192, 215, 230, 245, 255
-};
-Point3D fall_intro_view = { 0, 0, 0 };
-Point3D fall_world_up = { 0, 0, 1 };
 TexUV radar_ring[6] = {
     { .5f, .866f }, { 1, 0 }, { .5f, -.866f },
     { -.5f, -.866f }, { -1, 0 }, { -.5f, .866f }
@@ -117,10 +110,6 @@ char german_keys[128] = {
     (char)0x92, 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '?', '?'
 };
 char save_name[9] = "";
-int mortar_frames[15] = {
-    28, 54, 64, 71, 77, 82, 87, 92,
-    97, 102, 107, 112, 117, 122, 127
-};
 Point3D strikeCylinder = { 3, 3, 1.5f };
 float jump_speeds[17] = {
     25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20, 0

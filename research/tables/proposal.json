@@ -1,0 +1,29 @@
+[
+ {
+  "name": "fall_intro_view",
+  "expect": "hypothesis",
+  "status": "confirmed",
+  "kind": "data",
+  "va": "00490d34",
+  "provenance": "tables / initialized data review",
+  "evidence": "FALL3D_Intro_ supplies this position to FALL3D_CreateCamera_ through field 004110e0. Zero Point3D between the 24 haze weights and the fallback up vector. Verified in the complete fall_3d _DATA. See research/tables/REPORT.md."
+ },
+ {
+  "name": "fall_world_up",
+  "expect": "hypothesis",
+  "status": "confirmed",
+  "kind": "data",
+  "va": "00490d40",
+  "provenance": "tables / initialized data review",
+  "evidence": "los2mat_ substitutes this address on null vup at field 004123f8, then copies three dwords. Point3D (0,0,1) ends at radar_ring. Verified in the complete fall_3d _DATA. See research/tables/REPORT.md."
+ },
+ {
+  "name": "mortar_frames",
+  "expect": "hypothesis",
+  "status": "confirmed",
+  "kind": "data",
+  "va": "00491e4c",
+  "provenance": "tables / initialized data review",
+  "evidence": "trun_thumper_ compares the animation frame to a stage-indexed dword at field 0043e6d0. Fifteen increasing thresholds from alternate_target + 4 to strikeCylinder, also found between strings in both Mac builds. Verified in tr_alien _DATA. Functional identity only, original name unknown. See research/tables/REPORT.md."
+ }
+]

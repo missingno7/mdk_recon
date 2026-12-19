@@ -1488,6 +1488,116 @@ class Proof(unittest.TestCase):
         self.assertFalse(state["tus"])
 
 
+class DataTables(unittest.TestCase):
+    """Use the actual emitted tables, oracle and protected readers."""
+    @classmethod
+    def setUpClass(cls):
+        ledger = symbols.ledger()
+        ctx = gate.context(ledger)
+        cls.img = ctx[0]
+        cls.objects, cls.rows = {}, {}
+        cls.state = {"tus":{}}
+        tables = gate.data_tables.TABLES
+        for tu in sorted({tu for t in tables.values() for tu in (t.owner,t.reader)}):
+            e = ledger["tus"][tu]
+            rows,_ = gate.rebuild(gate.tu_path(tu),tu,e["profile"],ctx,{},objects=cls.objects)
+            gate.protect(e["functions"],gate.accepted(rows),rows)
+            records = object_data.obligations(rows,e["functions"])
+            cls.state["tus"][tu] = dict(data=records)
+            cls.rows.update({r["va"]:(tu,r) for r in rows if r["name"] in e["functions"]})
+
+    def test_reviewed_definitions(self):
+        for name in ("level_order","haze_blend","mortar_frames"):
+            with self.subTest(name=name):
+                t = gate.data_tables.TABLES[name]
+                self.assertEqual(self.objects[t.owner][0].reviewed_tables,{name})
+                self.assertTrue(gate.data_tables.read_operand(self.img,t,t.entry,t.site,t.va))
+        gate.data_tables.prove(self.img,self.state,self.objects,self.rows)
+
+    def test_scope_and_initializer(self):
+        tu = "src/main/main.c"
+        good = "int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };"
+        self.assertFalse(gate.violations(good,tu=tu,tables=set()))
+        self.assertTrue(gate.violations(good,tu=TU,tables=set()))
+        for text in ("void f(void) {\n"+good+"\n}", "static "+good, good+"\n"+good,
+                     good.replace("int","byte"), good.replace("[8]","[9]"),
+                     good.replace("7,","6,"), good.replace("7,","x,"),
+                     good.replace(", 1 }"," }"), good.replace("level_order","opcodes"),
+                     good+"\nint payload[] = {144,144,144,195};",
+                     good+"\nunsigned char code[1] = {195};", good+"\n__asm nop"):
+            with self.subTest(text=text):
+                self.assertTrue(gate.violations(text,tu=tu,tables=set()))
+        with tempfile.TemporaryDirectory(dir=scratch()) as work:
+            src = Path(work)/"fake.c"
+            for text in ("#if 0\n"+good+"\n#endif\nvoid f(void){}",
+                         "#define SCOPE void f(void) {\n#define END }\nSCOPE\n"+good+"\nEND",
+                         "#define int const int\n"+good):
+                src.write_text(text)
+                with self.assertRaisesRegex(ValueError,"preprocessing"):
+                    gate.compile_checked(src,tu,"base")
+
+    def test_object_and_section(self):
+        name = "haze_blend"
+        tu = gate.data_tables.TABLES[name].owner
+        original = self.objects[tu][0]
+        si,off = next((i,o) for n,i,o,_ in original.publics if n=="_"+name)
+        for change in ("code","class","gap","value","fixup","extent","public"):
+            mod = copy.deepcopy(original)
+            seg = mod.segments[si]
+            if change=="code":
+                seg.name,seg.cls = "_TEXT","CODE"
+            if change=="class":
+                seg.cls = "CODE"
+            if change=="gap":
+                seg.covered[off+1] = 0
+            if change=="value":
+                seg.data[off+1] ^= 1
+            if change=="fixup":
+                f = next(f for f in mod.fixups if f.seg==si)
+                f.off = off-1
+            if change=="extent":
+                seg.size = off+23
+            if change=="public":
+                mod.publics.append(("_other",si,off+1,False))
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError,"DGROUP"):
+                gate.data_tables.definition(self.img,mod,tu,name)
+        with patch.object(self.img.section("DGROUP"),"chars",0xe0000040):
+            with self.assertRaisesRegex(ValueError,"DGROUP"):
+                gate.data_tables.definition(self.img,original,tu,name)
+
+    def test_missing_data_or_reader(self):
+        for name,t in gate.data_tables.TABLES.items():
+            state = copy.deepcopy(self.state)
+            data = state["tus"][t.owner]["data"]["_DATA"]
+            for field in ("sha256","size","va"):
+                with self.subTest(name=name,field=field), patch.dict(data,{field:None}):
+                    with self.assertRaisesRegex(ValueError,"whole _DATA"):
+                        gate.data_tables.prove(self.img,state,self.objects,self.rows)
+            rows = dict(self.rows)
+            reader,row = rows.pop(t.entry)
+            for change in (None,dict(status="RELOC_NORMALIZED"),dict(resolved=[])):
+                if change:
+                    rows[t.entry] = reader,dict(row,**change)
+                with self.subTest(name=name,change=change), self.assertRaisesRegex(ValueError,"STRICT reader"):
+                    gate.data_tables.prove(self.img,state,self.objects,rows)
+            other = t._replace(ctype="int" if t.ctype=="byte" else "byte")
+            self.assertFalse(gate.data_tables.read_operand(self.img,other,t.entry,t.site,t.va))
+
+    def test_code_or_unclaimed_use(self):
+        t = gate.data_tables.TABLES["mortar_frames"]
+        objects = self.objects.copy()
+        mod = copy.deepcopy(objects[t.owner][0])
+        objects[t.owner] = mod,None
+        use = copy.copy(next(f for f in mod.fixups if mod.target_name(f)=="_mortar_frames"))
+        mod.fixups.append(use)
+        use.self_rel = True
+        with self.assertRaisesRegex(ValueError,"non-reader"):
+            gate.data_tables.prove(self.img,self.state,objects,self.rows)
+        use.self_rel = False
+        with self.assertRaisesRegex(ValueError,"without STRICT reader"):
+            gate.data_tables.prove(self.img,self.state,objects,self.rows)
+
+
 class BSSProof(unittest.TestCase):
     """D39 controls use actual fresh object offsets and locked HIGHLOW fields."""
     @classmethod
