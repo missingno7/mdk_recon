@@ -1,11 +1,26 @@
 # MDK native port
 
+## Install the Windows release
+
+You need Windows 10 or later on x64, OpenGL 3.3 and your own copy of MDK.
+The ZIP contains no game data.
+
+1. Install MDK from GOG or Steam. Open the game folder containing `MISC`, `TRAVERSE`, `FALL3D` and `STREAM`.
+2. Extract `mdk-port-0.1.0-win64.zip` into that folder. Keep the new `mdk-port` folder next to those four
+   folders. Windows treats `mdk.exe` and `MDK.EXE` as the same name, so keep the port in its own folder.
+3. Double-click `mdk-port\mdk.exe`. Leave `SDL3.dll` beside it. Press **Alt+Enter** to toggle fullscreen.
+
+After installation the game folder can be read-only. Paste `%APPDATA%\mdk` into File Explorer to find
+`SAVES\`, the game's own `MDK.CFG` and the optional `settings.cfg` for [video options](#video).
+The port uses SDL's per-user preferences folder and leaves the original settings and saves alone.
+To uninstall, remove just the `mdk-port` folder. This keeps your saves.
+
+## Build from the repository root
+
 This C17 build shares the reconstruction in `../src`. It needs CMake 3.20 or newer, a 64-bit compiler and
 the SDL3 shared library development package (3.2 or newer). The tested platform is Windows x64 with
 MinGW-w64 GCC 12.2, MinGW Makefiles and SDL 3.4.16. Use a matching x86-64 SDL package for your compiler.
 The build reads only `port/` and `src/` in this repository.
-
-## Build from the repository root
 
 ```powershell
 cmake -S port -B build/native
@@ -22,6 +37,24 @@ cmake -S port -B build/native -G "MinGW Makefiles" -DSDL3_DIR=C:/SDL3/x86_64-w64
 
 Windows builds copy `SDL3.dll` beside the executable. `-DMDK_BUILD_APP=OFF` builds the game library and
 non-SDL tests alone. Machine-specific presets can go in the ignored `port/CMakeUserPresets.json`.
+
+## Package a Windows release
+
+Use the x64 MinGW-w64 toolchain with `gcc`, `windres` and `mingw32-make` on PATH. CPack comes with CMake.
+Adjust the path to the SDL3 development package. Packaging needs no game files.
+
+```powershell
+cmake -S port -B build/rel -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DMDK_WERROR=ON -DSDL3_DIR=C:/SDL3/x86_64-w64-mingw32/lib/cmake/SDL3
+cmake --build build/rel --parallel
+ctest --test-dir build/rel --output-on-failure
+cpack --config build/rel/CPackConfig.cmake -C Release -G ZIP -B build/rel
+```
+
+`build/rel/mdk-port-0.1.0-win64.zip` contains the stripped `mdk.exe`, `SDL3.dll`, `README.txt`, `LICENSE`
+and `THIRD_PARTY.md` together under `mdk-port\`. Run `mdk.exe --version` to check the version or
+`mdk.exe --help` for launcher switches. Both work without game data.
+For unattended startup tests, `--frames N` with a positive frame count also suppresses error dialogs.
+Errors still go to stderr and startup failures return a nonzero exit code.
 
 ## Play with your own files
 
