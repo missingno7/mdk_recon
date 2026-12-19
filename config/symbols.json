@@ -16232,17 +16232,17 @@
   "calc_camera": {
    "va": "004174d0",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "PC callee edges to camera_check_walls and check_connect. mac/pc_names high Mac +00000f44, calls 8/8, constants agree. crosswalk/names.csv medium. Called only by traversal_action_ at 0041d788, between check_hot_ and the arena choice.",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/traverse.c calc_camera_ full extent 2584",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "camera_update"
    ],
    "previous": {
     "va": "004174d0",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#004174d0 calc_camera high | research/crosswalk/names.csv#004174d0 calc_camera medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108)",
+    "status": "confirmed",
+    "evidence": "PC callee edges to camera_check_walls and check_connect. mac/pc_names high Mac +00000f44, calls 8/8, constants agree. crosswalk/names.csv medium. Called only by traversal_action_ at 0041d788, between check_hot_ and the arena choice.",
     "provenance": "original",
     "aliases": [
      "camera_update"
@@ -16251,13 +16251,25 @@
      "va": "004174d0",
      "kind": "func",
      "status": "label",
-     "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108)",
-     "provenance": "research/labels",
-     "aliases": []
+     "evidence": "research/mac/pc_names.csv#004174d0 calc_camera high | research/crosswalk/names.csv#004174d0 calc_camera medium | working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108)",
+     "provenance": "original",
+     "aliases": [
+      "camera_update"
+     ],
+     "previous": {
+      "va": "004174d0",
+      "kind": "func",
+      "status": "label",
+      "evidence": "working label proposal; reconstructed-label from godot_applynames (tools/ghidra/names.txt:128 | docs/engine.md:311 | docs/engine.md:417 | docs/gameplay.md:1197 | docs/gameplay.md:2816 | docs/sound.md:108)",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "name_class": "original"
     },
     "name_class": "original"
    },
-   "name_class": "original"
+   "name_class": "original",
+   "tu": "src/main/traverse.c"
   },
   "calloc": {
    "va": "004822c8",

@@ -132,127 +132,127 @@ void BirdsEyeView(void);
     VIEW.norm_mat[i][2] = (v).z * (k); \
     VIEW.norm_mat[i][3] *= (k); \
 } while (0)
-/* UNRESOLVED: shape */
+/* Locals and their order: PS1 TRAVERSE.CPP:297, the Mac frame and the Aug-1996 demo (research/f1_cam). */
 void calc_camera(void)
 {
-    Point3D right, up, forward, p;
-    float dz, pitch, angle, sy, cy, sp, cp, sr, cr, sn, cs;
-    float dist, offset, height, halfWidth, sx, syScale, sz;
-    arena_struct *other;
+    float costa, sinta, cosra, sinra, cosza, sinza, zdiff, zang, hgt, sinla, cosla, lookval;
+    Point3D u, v, n;
 
     if (!damp_loc.sniper_mode && eventState) {
         BirdsEyeView();
         damp_loc.lastloc = damp_loc.pos;
         return;
     }
-    if (damp_loc.sniper_mode)
-        VIEW.vpn_zang_changed = 0;
-    else if (VIEW.vpn_zang != damp_loc.player_arena->normalzang && !VIEW.vpn_zang_changed)
-        VIEW.vpn_zang = damp_loc.player_arena->normalzang * 0.15 + VIEW.vpn_zang * 0.85;
-    else
-        VIEW.vpn_zang_changed = 0;
-
-    dz = damp_loc.pos.z - damp_loc.lastloc.z;
+    if (!damp_loc.sniper_mode) {
+        if (VIEW.vpn_zang != damp_loc.player_arena->normalzang && !VIEW.vpn_zang_changed)
+            VIEW.vpn_zang = damp_loc.player_arena->normalzang * 0.15 + VIEW.vpn_zang * 0.85;
+        else VIEW.vpn_zang_changed = 0;
+    } else VIEW.vpn_zang_changed = 0;
+    zdiff = damp_loc.pos.z - damp_loc.lastloc.z;
     damp_loc.lastloc = damp_loc.pos;
-    if (dz > 0.5) dz = 0.5;
-    if (dz < -0.5) dz = -0.5;
-    climb = climb * 0.97 + dz * 0.03;
-    if (climb < 0 && dz >= 0) {
+    if (zdiff > 0.5) zdiff = 0.5;
+    if (zdiff < -0.5) zdiff = -0.5;
+    climb = climb * 0.97 + zdiff * 0.03;
+    if (climb < 0 && zdiff >= 0) {
         climb += g_timing.g_frame_dt_ticks * 0.02;
-        if (climb > dz) climb = dz;
-    } else if (climb > 0 && dz <= 0) {
+        if (climb > zdiff) climb = zdiff;
+    } else if (climb > 0 && zdiff <= 0) {
         climb -= g_timing.g_frame_dt_ticks * 0.02;
-        if (climb < dz) climb = dz;
+        if (climb < zdiff) climb = zdiff;
     }
-    pitch = damp_loc.pitch;
-    if (damp_loc.pitch && VIEW.vpn_zang != damp_loc.player_arena->normalzang) {
-        float hi = 90.0f - damp_loc.player_arena->normalzang;
-        float lo = -60.0f - damp_loc.player_arena->normalzang;
-        if (VIEW.vpn_zang + pitch > hi) pitch = hi - VIEW.vpn_zang;
-        else if (VIEW.vpn_zang + pitch < lo) pitch = lo - VIEW.vpn_zang;
+
+    lookval = damp_loc.pitch;
+    if (lookval && VIEW.vpn_zang != damp_loc.player_arena->normalzang) {
+        if (lookval + VIEW.vpn_zang > 90.0f - damp_loc.player_arena->normalzang)
+            lookval = 90.0f - damp_loc.player_arena->normalzang - VIEW.vpn_zang;
+        else if (lookval + VIEW.vpn_zang < -60.0f - damp_loc.player_arena->normalzang)
+            lookval = -60.0f - damp_loc.player_arena->normalzang - VIEW.vpn_zang;
     }
     VIEW.vpn_ang = 90.0f - damp_loc.vpn;
-    sincosd(VIEW.vpn_ang, &sy, &cy);
+    sincosd(VIEW.vpn_ang, &sinta, &costa);
+    zang = VIEW.vpn_zang + lookval - climb * 40.0;
     if (damp_loc.falling) {
         fall_pitch = damp_loc.falling * (2.0 / 3.0);
         if (fall_pitch > 40.0f) fall_pitch = 40.0f;
     } else {
         if (fall_pitch > 0.0) fall_pitch -= g_timing.g_frame_dt * 40.0;
-        if (fall_pitch < 0) fall_pitch = 0;
+        if (fall_pitch < 0.0) fall_pitch = 0;
     }
-    angle = VIEW.vpn_zang + pitch - climb * 40.0 + fall_pitch;
-    sincosd(angle, &sp, &cp);
-    VIEW.vpn.x = -sy * cp;
-    VIEW.vpn.y = -cy * cp;
-    VIEW.vpn.z = sp;
-    VIEW.vpn_final_zang = angle;
-    VIEW.vpn_final_sin_zang = sp;
-    VIEW.vpn_final_cos_zang = cp;
-    if (angle > 0) {
-        sincosd(angle, &sn, &cs);
-        offset = (1.0f - cs) * 5.0f;
-        dist = damp_loc.pivot_distance;
+    zang += fall_pitch;
+    sincosd(zang, &sinza, &cosza);
+    VIEW.vpn_final_zang = zang;  VIEW.vpn_final_sin_zang = sinza;  VIEW.vpn_final_cos_zang = cosza;
+    VIEW.vpn.x = -sinta * cosza;  VIEW.vpn.y = -costa * cosza;  VIEW.vpn.z = sinza;
+    if (zang > 0) {
+        float d2;
+        sincosd(zang, &sinla, &cosla);
+        hgt = damp_loc.pivot_height - VIEW.zoff;
+        d2 = (1.0f - cosla) * 5.0f;
+        VIEW.vrp.x = damp_loc.pos.x - sinta * damp_loc.pivot_distance * cosla + d2 * sinta;
+        VIEW.vrp.y = damp_loc.pos.y - costa * damp_loc.pivot_distance * cosla + d2 * costa;
+        VIEW.vrp.z = damp_loc.pos.z + hgt + damp_loc.pivot_distance * sinla;
     } else {
-        sincosd(angle, &sn, &cs);
-        offset = 0;
-        if (angle < (float)-20) dist = (angle + 100.0f) * damp_loc.pivot_distance * (1.0f / 80.0f);
-        else dist = damp_loc.pivot_distance;
+        float d2, cd;
+        sincosd(zang, &sinla, &cosla);
+        hgt = damp_loc.pivot_height - VIEW.zoff;
+        d2 = 0;
+        if (zang < -20) cd = (zang + 100.0f) * damp_loc.pivot_distance * (1.0f / 80.0f);
+        else cd = damp_loc.pivot_distance;
+        VIEW.vrp.x = damp_loc.pos.x - sinta * cd * cosla + d2 * sinta;
+        VIEW.vrp.y = damp_loc.pos.y - costa * cd * cosla + d2 * costa;
+        VIEW.vrp.z = damp_loc.pos.z + hgt + cd * sinla;
     }
-    VIEW.vrp.x = damp_loc.pos.x - sy * dist * cs + offset * sy;
-    VIEW.vrp.y = damp_loc.pos.y - cy * dist * cs + offset * cy;
-    VIEW.vrp.z = damp_loc.pos.z + (damp_loc.pivot_height - VIEW.zoff) + dist * sn;
     if (damp_loc.shake) {
         VIEW.vrp.x += damp_loc.sshakex * 0.2;
         VIEW.vrp.y += damp_loc.sshakey * 0.2;
     }
-    sincosd(VIEW.vup_ang + VIEW.vup_off, &sr, &cr);
-    VIEW.vup.x = cy * sr + sy * cr * sp;
-    VIEW.vup.y = -sy * sr + cy * cr * sp;
-    VIEW.vup.z = cr * cp;
-    halfWidth = VIEW.width * 0.5f;
-    if (GAME_STATE.scope_view) height = VIEW.width * 280.0f * (1.0f / 384.0f);
-    else height = VIEW.width * 360.0f * (1.0f / 600.0f);
-    camera.scale[0] = 1.0 / halfWidth;
-    camera.scale[1] = 1.0 / (height * 0.5);
-    camera.scale[2] = -1;
-    CROSS(right, VIEW.vup, VIEW.vpn);
-    forward = VIEW.vpn;
-    CROSS(up, forward, right);
-    up.x = -up.x;
-    up.y = -up.y;
-    up.z = -up.z;
-    if (detail_toggle && !damp_loc.pitch)
-        camera_check_walls(&VIEW.vrp, &forward);
-    ORTH_ROW(0, right);
-    ORTH_ROW(1, up);
-    ORTH_ROW(2, forward);
-    sx = sqrt(DOT(right,right));
-    syScale = sqrt(DOT(up,up));
-    sz = sqrt(DOT(forward,forward));
-    NORMAL_ROW(0, right, sx);
-    NORMAL_ROW(1, up, syScale);
-    NORMAL_ROW(2, forward, sz);
-    if (damp_loc.sniper_mode && damp_loc.snipergo) {
-        VIEW.defwidth = 1;
-        VIEW.size[0] = 384;
-        VIEW.size[1] = 280;
-        VIEW.topleft[0] = 107;
-        VIEW.topleft[1] = 79;
-        VIEW.centre[0] = 299;
-        VIEW.centre[1] = 219;
+    sincosd(VIEW.vup_ang + VIEW.vup_off, &sinra, &cosra);
+    VIEW.vup.x = costa * sinra + sinta * cosra * sinza;
+    VIEW.vup.y = -sinta * sinra + costa * cosra * sinza;
+    VIEW.vup.z = cosra * cosza;
+    if (GAME_STATE.scope_view) {
+        camera.scale[0] = 1.0 / (VIEW.width * 0.5f);
+        camera.scale[1] = 1.0 / (VIEW.width * 280.0f * (1.0f / 384.0f) * 0.5);
     } else {
-        VIEW.defwidth = 2.4f;
-        VIEW.size[0] = 600;
-        VIEW.size[1] = 360;
-        VIEW.topleft[0] = VIEW.topleft[1] = 0;
-        VIEW.centre[0] = 300;
-        VIEW.centre[1] = 180;
+        camera.scale[0] = 1.0 / (VIEW.width * 0.5f);
+        camera.scale[1] = 1.0 / (VIEW.width * 360.0f * (1.0f / 600.0f) * 0.5);
     }
-    camera_arena = 0;
-    p = damp_loc.pos;
-    p.z += 3.0;
-    other = check_connect(damp_loc.player_arena, &p, &VIEW.vrp);
-    if (other && other == damp_loc.arenashow) camera_arena = 1;
+    camera.scale[2] = -1;
+    n = VIEW.vpn;
+    CROSS(u, VIEW.vup, VIEW.vpn);
+    CROSS(v, n, u);
+    v.x = -v.x;  v.y = -v.y;  v.z = -v.z;
+    if (detail_toggle && !damp_loc.pitch) camera_check_walls(&VIEW.vrp, &n);
+    VIEW.orth_mat[0][0] = u.x * camera.scale[0];  VIEW.orth_mat[0][1] = u.y * camera.scale[0];  VIEW.orth_mat[0][2] = u.z * camera.scale[0];
+    VIEW.orth_mat[0][3] = -DOT(u, VIEW.vrp) * camera.scale[0];
+    VIEW.orth_mat[1][0] = v.x * camera.scale[1];  VIEW.orth_mat[1][1] = v.y * camera.scale[1];  VIEW.orth_mat[1][2] = v.z * camera.scale[1];
+    VIEW.orth_mat[1][3] = -DOT(v, VIEW.vrp) * camera.scale[1];
+    VIEW.orth_mat[2][0] = n.x * camera.scale[2];  VIEW.orth_mat[2][1] = n.y * camera.scale[2];  VIEW.orth_mat[2][2] = n.z * camera.scale[2];
+    VIEW.orth_mat[2][3] = -DOT(n, VIEW.vrp) * camera.scale[2];
+    {
+        float umag, vmag, nmag;
+        umag = sqrt(DOT(u, u));  vmag = sqrt(DOT(v, v));  nmag = sqrt(DOT(n, n));
+        VIEW.norm_mat[0][0]= u.x * umag;  VIEW.norm_mat[0][1]= u.y * umag;  VIEW.norm_mat[0][2]= u.z * umag;
+        VIEW.norm_mat[0][3] = -DOT(u, VIEW.vrp) * umag;
+        VIEW.norm_mat[1][0]= v.x * vmag;  VIEW.norm_mat[1][1]= v.y * vmag;  VIEW.norm_mat[1][2]= v.z * vmag;
+        VIEW.norm_mat[1][3] = -DOT(v, VIEW.vrp) * vmag;
+        VIEW.norm_mat[2][0]= n.x * nmag;  VIEW.norm_mat[2][1]= n.y * nmag;  VIEW.norm_mat[2][2]= n.z * nmag;
+        VIEW.norm_mat[2][3] = -DOT(n, VIEW.vrp) * nmag;
+    }
+    if (damp_loc.sniper_mode && damp_loc.snipergo) {
+        VIEW.defwidth = 1.0f;  VIEW.size[0] = 384;  VIEW.size[1] = 280;
+        VIEW.topleft[0] = 107;  VIEW.topleft[1] = 79;  VIEW.centre[0] = 299;  VIEW.centre[1] = 219;
+    } else {
+        VIEW.defwidth = 2.4f;  VIEW.size[0] = 600;  VIEW.size[1] = 360;
+        VIEW.topleft[0] = VIEW.topleft[1] = 0;  VIEW.centre[0] = 300;  VIEW.centre[1] = 180;
+    }
+    {
+        Point3D startpos;
+        arena_struct *cama;
+        camera_arena = 0;
+        startpos.x = damp_loc.pos.x;  startpos.y = damp_loc.pos.y;  startpos.z = damp_loc.pos.z + 3.0;
+        cama = check_connect(damp_loc.player_arena, &startpos, &VIEW.vrp);
+        if (cama && cama == damp_loc.arenashow) camera_arena = 1;
+    }
 }
 
 

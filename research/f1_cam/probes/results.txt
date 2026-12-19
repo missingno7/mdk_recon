@@ -1,0 +1,38 @@
+# python research/f1_cam/probes/homes.py research/f1_cam/probes/variants.txt   (wrong = homes at another offset than the original, of 40 operand offsets; lis = homes out of order)
+  0 score      0 bytes     0 frame 0xb0 wrong  0/40 lis  0 | exact body
+  1 score   4157 bytes  1597 frame 0xb0 wrong 30/40 lis  8 | orth rows: scale * component (demo has component * scale)
+  2 score   5001 bytes  1621 frame 0xb0 wrong 34/40 lis  9 | orth row 0 only: scale * component
+  3 score   5001 bytes  1621 frame 0xb0 wrong 34/40 lis  9 | orth [i][3]: scale * -DOT (not decided by the demo)
+  4 score     54 bytes    26 frame 0xb0 wrong  7/40 lis  4 | fall_pitch = fall_pitch - dt * 40.0 (no compound assignment)
+  5 score   2239 bytes   159 frame 0xb0 wrong 36/40 lis 11 | climb = climb + dt * 0.02 (demo has +=)
+  6 score      0 bytes     0 frame 0xb0 wrong  0/40 lis  0 | zang = zang + fall_pitch
+  7 score     19 bytes     7 frame 0xb0 wrong  3/40 lis  2 | float cd, d2 (PS1 has d2, cd)
+  8 score    808 bytes    16 frame 0xb0 wrong  2/40 lis  2 | sinta declared before costa
+  9 score   1858 bytes    98 frame 0xb0 wrong 23/40 lis  7 | Point3D n, v, u
+ 10 score     31 bytes    11 frame 0xb0 wrong  5/40 lis  3 | lookval declared before sinla
+ 11 score   3753 bytes  1733 frame 0xb0 wrong 29/40 lis 10 | umag, vmag, nmag at function level
+ 12 score   3805 bytes  1593 frame 0xb0 wrong 36/40 lis 13 | startpos at function level
+ 13 score   1772 bytes    92 frame 0xb0 wrong 20/40 lis  4 | named half width before the if (float tmp after n)
+ 14 score     13 bytes     5 frame 0xb0 wrong  2/40 lis  2 | named upper bound in the clamp block
+ 15 score    306 bytes    90 size 2584 CODE DIFFERS n=622/622 nd=18 first@309: fld dword ptr [E] || fld dword ptr [0] | DOT with vrp first: (b).x*(a).x
+
+# python research/f1_cam/probes/demo/sens.py   (instructions that differ from the Aug-1996 demo, Watcom 10.6 -bt=dos -s -5r -d2 -of -fpi87; 1 = only the trailing nop)
+base transcription             differing 1
+swap costa/sinta decl        differing 23
+u v n -> n v u               differing 144
+hgt lookval swapped decl     differing 6
+nx*u.x                       differing 3
+nx * -(dot)                  differing 1
+dot terms VRP first          differing 7
+climb = climb +              differing 5
+cross commute                differing 3
+vup commute                  differing 1
+vup commute2                 differing 3
+mags fn-level                differing 302
+v negate *= -1               differing 2
+final order                  differing 5
+zang assoc                   differing 7
+nz = -1.0f                   differing 1
+1.0f/                        differing 1
+n = VPN memberwise           differing 7
+if !sniper nested            differing 1

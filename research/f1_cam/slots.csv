@@ -1,0 +1,35 @@
+ebp_offset,size,kind,source_value,first_write,reads,name_in_exact_body,note
+-0x18,4,local float,zang,+01bb fstp,+01f4 +0205 +0210 +024b +0262 +08fd +0919 +0927,zang (id 9),conflict name; rough rank after zdiff; hops 83>50 in the size sort
+-0x1c,4,local float (address taken),sinta,+0183 lea / sincosd,+020d +0287 +0297 +032c +034c +0942 +0955,sinta (id 3),tail name N-2; hops 263>64 in the size sort
+-0x20,4,local float,zdiff,+008f fst,+00a7 +00c8 +00ec +0110 +0118 +0846 +086a,zdiff (id 8),
+-0x24,4,local float,lookval,+0125 mov,+0155 +01a4,lookval (id 13),
+-0x28,4,block local float,cd (negative pivot arm),+093c fstp / +0992 mov,+093f,cd (id 85),PS1 block 819
+-0x2c,4,block local float,nmag,+0696 fstp,+0705 +0714 +0723 +072f,nmag (id 171),PS1 block 2220
+-0x30,4,compiler temporary,90.0f - normalzang,+0152 fstp,+0161 +016d,CSE (id 41),not a declared local
+-0x34,4,compiler temporary,-60.0f - normalzang,+0887 fstp,+088d +0899,CSE (id 46),not a declared local
+-0x38,4,compiler temporary,-DOT(n VIEW.vrp),+062a fstp,+0633 +072c,CSE (id 168),repeated expression of orth and norm row 2
+-0x3c,4,compiler temporary,VIEW.width * 0.5f,+037a fstp,+0385 +0997,CSE (id 221),hoisted above the scope_view test; the demo has it inline in both arms
+-0x40,4,block local float,d2 = 0 (negative pivot arm),+0913 mov,+0950,d2 (id 84),PS1 block 819
+-0x44,4,compiler temporary,lookval + VIEW.vpn_zang,+015e fst,+088a,CSE (id 40),
+-0x48,4,local float,hgt (negative arm store; x87 in the positive arm),+0916 fstp,+0983,hgt (id 10),
+-0x4c,4,compiler temporary,n.x*vrp.x + n.y*vrp.y,+0610 fstp,+0622,id 165,x87 stack full: the n projection goes through memory
+-0x50,4,compiler temporary,n.z*vrp.z,+061f fstp,+0625,id 166,
+-0x54,4,compiler temporary,n.y*vrp.y,+05fe fstp,+060d,id 164,
+-0x58,4,shared interval slot,no access in the code,,,ids 234 162 159 158 153 152,first opened by the positive-arm hgt copy; later the v projection and product temporaries (all live on the x87 stack)
+-0x5c,4,block local float,vmag (lives on the x87 stack),,,vmag (id 170),dedicated home never used
+-0x60,4,block local float,umag (lives on the x87 stack),,,umag (id 169),dedicated home never used
+-0x64,4,local float (address taken),sinra,+0311 lea,+0338 +0351,sinra (id 5),
+-0x68,4,local float (address taken),cosra,+030d lea,+032f +0346 +035c,cosra (id 4),
+-0x6c,4,interval slot,-DOT(u VIEW.vrp) (lives on the x87 stack),,,id 156,no access in the code
+-0x70,4,local float (address taken),cosla,+0257/+08f2 lea,+0278 +028c +02a7 +0947 +0967,cosla (id 12),
+-0x74,4,local float (address taken),sinza,+01f8 lea,+021d +0241 +0332 +0349,sinza (id 7),
+-0x78,4,block local float,d2 of the positive pivot arm (lives on the x87 stack),,,d2 (id 69),PS1 block 590; dedicated home never used
+-0x7c,4,local float (address taken),costa,+0179 lea,+0226 +02a2 +02b2 +0335 +0343 +0962 +0972,costa (id 2),
+-0x80,4,local float (address taken),cosza,+01f1 lea,+0215 +0230 +0233 +035f,cosza (id 6),
+-0x84,4,local float (address taken),sinla,+025b/+08f6 lea,+02c7,sinla (id 11),
+-0x8c,8,shared interval slot,double comparison temporaries,,,ids 102 36 33 105,no access in the code
+-0x94,8,compiler temporary,(double)fall_pitch,+08a7 fstp q,+08af +08c6,id 59,shared by fall_pitch > 0.0 and fall_pitch -= dt * 40.0
+-0xa0,12,local Point3D,u,+03ce,many,u (id 14),
+-0xac,12,local Point3D (address taken),n,+0424 movsd,many,n (id 16),
+-0xb8,12,block local Point3D (address taken),startpos,+07bd,+07df call,startpos (id 211),PS1 block 2705
+-0xc4,12,local Point3D,v,+0447,many,v (id 15),
