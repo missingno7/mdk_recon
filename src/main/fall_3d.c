@@ -346,7 +346,7 @@ static alien_data *FALL3D_LoseAlien(alien_data *me)
     if (me->model)
         free_enemy_clone(me->model);
     if (me->script)
-        free_enemy_clone((badguy *)me->script);
+        free_enemy_clone(me->script);
     memset(&me->next, 0, sizeof(me->next));
     me->next = free_alien;
     free_alien = me;
@@ -861,7 +861,7 @@ void FALL3D_RenderAliens(void)
             sorts[nsorts].depth = FALL_POS(me).z + 2.0;
             sorts[nsorts].kind = 2;
             sorts[nsorts].alien = me;
-            sorts[nsorts].model = (badguy *)me->script;
+            sorts[nsorts].model = me->script;
             sortptrs[nsorts] = &sorts[nsorts];
             ++nsorts;
         }

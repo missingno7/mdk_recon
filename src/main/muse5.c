@@ -498,7 +498,7 @@ void muse_draw_arena(arena_struct *arena)
         objects[count].avgz = damp_loc.tloc.z;
         pos = damp_loc.pos;
         count++;
-        pos.z += 1;
+        pos.z++;
         project_point(VIEW.orth_mat[0], &pos, &projected);
         damp_loc.sprite_scale = projected.sy - damp_loc.cursor_y;
     }

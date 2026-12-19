@@ -756,23 +756,23 @@ void tcmd_alien(alien_data *alien)
                     case 2: SOUND_SpotEffectOne(sample, 0); break;
                     }
                     break;
-                } {
-                    switch (mode & 3) {
-                    case 0:
-                        SOUND_Start3DDup(voice, sample, flags, pos, source, alien->rmat, 32767, 1, 50);
-                        break;
-                    case 1:
-                        SOUND_Start3DOne(voice, sample, flags, pos, source, alien->rmat, 32767, 1, 50);
-                        break;
-                    case 2: {
-                        s3d *active = SOUND_GetPlay(sample);
-                        if (!active)
-                            SOUND_Start3DOne(voice, sample, flags, pos, source, alien->rmat, 32767, 1, 50);
-                        break;
-                    }
-                    case 3: SOUND_StopOne(sample); break;
-                    }
                 }
+                switch (mode & 3) {
+                case 0:
+                    SOUND_Start3DDup(voice, sample, flags, pos, source, alien->rmat, 32767, 1, 50);
+                    break;
+                case 1:
+                    SOUND_Start3DOne(voice, sample, flags, pos, source, alien->rmat, 32767, 1, 50);
+                    break;
+                case 2: {
+                    s3d *active = SOUND_GetPlay(sample);
+                    if (!active)
+                        SOUND_Start3DOne(voice, sample, flags, pos, source, alien->rmat, 32767, 1, 50);
+                    break;
+                }
+                case 3: SOUND_StopOne(sample); break;
+                }
+
             }
             break;
         case 249: ival = *xcmdptr++;
@@ -1698,7 +1698,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 68: READ_VARIABLE()
             fptr = get_flag_ptr(alien, vtype);
-            *fptr |= (1 << (vnum & 31));
+            *fptr |= 1 << (vnum & 31);
             break;
         case 69: READ_VARIABLE()
             fptr = get_flag_ptr(alien, vtype);
@@ -1706,7 +1706,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 70: READ_VARIABLE()
             fptr = get_flag_ptr(alien, vtype);
-            *fptr ^= (1 << (vnum & 31));
+            *fptr ^= 1 << (vnum & 31);
             break;
         case 71: READ_VARIABLE()
             GET_STATE()
@@ -2443,9 +2443,9 @@ void tcmd_alien(alien_data *alien)
                                 mode = ival;
                             switch (mode) {
                             case 4:
-                                if (!((damp_loc.arena->bspvisoff1 & (1 << group)))) {
+                                if (!(damp_loc.arena->bspvisoff1 & (1 << group))) {
                                     bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
-                                    damp_loc.arena->bspvisoff1 |= (1 << group);
+                                    damp_loc.arena->bspvisoff1 |= 1 << group;
                                 }
                                 break;
                             case 5:
@@ -2455,9 +2455,9 @@ void tcmd_alien(alien_data *alien)
                                 }
                                 break;
                             case 2:
-                                if (!((damp_loc.arena->bspvisoff2 & (1 << group)))) {
+                                if (!(damp_loc.arena->bspvisoff2 & (1 << group))) {
                                     bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
-                                    damp_loc.arena->bspvisoff2 |= (1 << group);
+                                    damp_loc.arena->bspvisoff2 |= 1 << group;
                                 }
                                 break;
                             case 3:
@@ -2469,7 +2469,7 @@ void tcmd_alien(alien_data *alien)
                             case 0:
                                 if (!(damp_loc.arena->bspvisoff2 & (1 << group)) || !(damp_loc.arena->bspvisoff1 & (1 << group))) {
                                     bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
-                                    damp_loc.arena->bspvisoff1 |= (1 << group);
+                                    damp_loc.arena->bspvisoff1 |= 1 << group;
                                     damp_loc.arena->bspvisoff2 |= (1 << group);
                                 }
                                 break;
@@ -2490,7 +2490,7 @@ void tcmd_alien(alien_data *alien)
             bsp_set_vis(curmaxid, ival, arena->ntris, arena->tris);
             switch (ival) {
             case 4:
-                arena->bspvisoff1 |= (1 << curmaxid);
+                arena->bspvisoff1 |= 1 << curmaxid;
                 break;
             case 5:
                 arena->bspvisoff1 &= ~(1 << curmaxid);
@@ -2502,8 +2502,8 @@ void tcmd_alien(alien_data *alien)
                 arena->bspvisoff2 &= ~(1 << curmaxid);
                 break;
             case 0:
-                arena->bspvisoff1 |= (1 << curmaxid);
-                arena->bspvisoff2 |= (1 << curmaxid);
+                arena->bspvisoff1 |= 1 << curmaxid;
+                arena->bspvisoff2 |= 1 << curmaxid;
                 break;
             case 1: default:
                 arena->bspvisoff1 &= ~(1 << curmaxid);

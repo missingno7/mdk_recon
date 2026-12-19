@@ -773,7 +773,7 @@ chunk *CHUNK_CreateBubble(Point3D *pos, arena_struct *arena)
     chunk *me = CHUNK_GetNewChunk((chunk *)&arena->chunk, 5);
     if (!me) return me;
     BLIT(me)->state = 0;
-    BLIT(me)->mat = &bubmats[0];
+    BLIT(me)->mat = bubmats;
     BLIT(me)->width = bubdim[0][0];
     BLIT(me)->height = bubdim[0][1];
     BLIT(me)->area = bubdim[0][0]*bubdim[0][1];
@@ -840,7 +840,7 @@ chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2)
 {
     chunk *me = CHUNK_GetNewChunk((chunk *)&al->arena->chunk, 50);
     if (!me) return me;
-    BLIT(me)->mat = &slimemat[0];
+    BLIT(me)->mat = slimemat;
     BLIT(me)->width = slimedim[0][0];
     BLIT(me)->height = slimedim[0][1];
     BLIT(me)->area = slimedim[0][0]*slimedim[0][1];
@@ -1342,7 +1342,7 @@ static int CHUNK_RunStreamer(chunk *me)
         start.x = alpos.x - end.x;
         start.y = alpos.y - end.y;
         start.z = alpos.z - end.z;
-        len = (float)(start.x*start.x + start.y*start.y + start.z*start.z);
+        len = start.x*start.x + start.y*start.y + start.z*start.z;
         if (len > 0 && len != 1.0) {
             len = 1.0 / sqrt(len);
             start.x *= len;

@@ -126,6 +126,6 @@ void MemBlockStats(void)
     debug_error(msg);
     sprintf(msg, "Used corridor       %8d", memblock.cbsp1 + memblock.cbsp2);
     debug_error(msg);
-    sprintf(msg, "Avail corridor      %8d", (int)(memblock.sizecbsp - memblock.cbsp1) - memblock.cbsp2);
+    sprintf(msg, "Avail corridor      %8d", (memblock.sizecbsp - memblock.cbsp1) - memblock.cbsp2);
     debug_error(msg);
 }

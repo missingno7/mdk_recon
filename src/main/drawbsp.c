@@ -353,11 +353,11 @@ negative:
                             if (model->HoldPart < 32) {
                                 bit = 1U << model->HoldPart;
                                 if (obj->partflags & bit) {
-                                    obj->partflags |= (unsigned)model->AttachParts & splitparts;
-                                    splitparts &= ~(unsigned)model->AttachParts;
+                                    obj->partflags |= model->AttachParts & splitparts;
+                                    splitparts &= ~model->AttachParts;
                                 } else if (splitparts & bit) {
-                                    splitparts |= (unsigned)model->AttachParts & obj->partflags;
-                                    obj->partflags &= ~(unsigned)model->AttachParts;
+                                    splitparts |= model->AttachParts & obj->partflags;
+                                    obj->partflags &= ~model->AttachParts;
                                 }
                             }
                             if (obj->partflags) {

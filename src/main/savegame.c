@@ -22,12 +22,12 @@ enum { HEADER_SIZE = 8, FLUSH_SIZE = 128, BUFFER_SIZE = 512 };
 unsigned relativeOffset(unsigned address, unsigned base)
 {
     if (address < base)
-        return (unsigned)-1;
+        return -1;
     return address - base;
 }
 unsigned CREATE_PTR(unsigned offset, unsigned base)
 {
-    if (offset != (unsigned)-1)
+    if (offset != -1)
         return offset + base;
     return 0;
 }
@@ -550,7 +550,7 @@ void SAVE_GameData(void)
 {
     Game game;
     if (!simpleSave)
-        game.state = (SAVE_FULL_BIAS + ModeTraversal);
+        game.state = SAVE_FULL_BIAS + ModeTraversal;
     else if (GAME_STATE.game_state != 6)
         game.state = 3;
     else

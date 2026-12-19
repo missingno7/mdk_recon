@@ -146,7 +146,7 @@ void sky_draw(POINT *origin, const POINT *size)
     backdrop_origin_x -= size->x >> 1;
     if (backdrop_origin_x < 0)
         backdrop_origin_x += g_sky_wrap_width;
-    backdrop_origin_y = (int)(g_sky_height * VIEW.vpn_final_sin_zang);
+    backdrop_origin_y = g_sky_height * VIEW.vpn_final_sin_zang;
     sky_top = backdrop_origin_y + g_sky_horizon_row - (size->y >> 1);
 
     if (GAME_STATE.backdraw == 0) {
@@ -201,7 +201,7 @@ void sky_draw(POINT *origin, const POINT *size)
             dest.bottom = origin->y + size->y;
         }
         while (remaining) {
-            while ((unsigned)source.left >= backdrop_desc[piece].width) {
+            while (source.left >= backdrop_desc[piece].width) {
                 source.left -= backdrop_desc[piece].width;
                 if (++piece >= backdrop_surface_count)
                     piece = 0;

@@ -160,7 +160,7 @@ void animate_alien(alien_data *alien)
         return;
 
     if (alien->soundno && *alien->soundno != 0
-        && alien->frameno < (sound_frame = (float)alien->soundfr)
+        && alien->frameno < (sound_frame = alien->soundfr)
         && anim->speed * alien->framespd * FIELD(g_frame_dt) + alien->frameno >= sound_frame) {
         ssam *sample = SOUND_Lookup(alien->soundno);
         SOUND_Start3DDup(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
@@ -173,10 +173,10 @@ void animate_alien(alien_data *alien)
     }
 
     last_frame = anim->nframes - 1;
-    if (alien->frameno >= (float)last_frame) {
+    if (alien->frameno >= last_frame) {
         if (alien->flags & 8) {
             advance = (int)(alien->frameno - alien->iframeno);
-            if (alien->frameno >= (float)anim->nframes)
+            if (alien->frameno >= anim->nframes)
                 alien->frameno -= (float)anim->nframes;
         } else {
             alien->frameno = last_frame;
@@ -821,8 +821,8 @@ void tpath_alien(alien_data *alien)
 
     inc = FIELD(g_frame_dt_ticks) * alien->pathspd;
     if (inc >= 0.0) {
-        if (alien->pathpause >= 0 && alien->pathidx <= (float)alien->pathpause
-            && alien->pathidx + inc >= (float)alien->pathpause)
+        if (alien->pathpause >= 0 && alien->pathidx <= alien->pathpause
+            && alien->pathidx + inc >= alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
             alien->pathidx += FIELD(g_frame_dt_ticks) * alien->pathspd;
@@ -841,8 +841,8 @@ void tpath_alien(alien_data *alien)
             alien->pathidx -= npts;
         }
     } else {
-        if (alien->pathpause >= 0 && alien->pathidx >= (float)alien->pathpause
-            && alien->pathidx + inc <= (float)alien->pathpause)
+        if (alien->pathpause >= 0 && alien->pathidx >= alien->pathpause
+            && alien->pathidx + inc <= alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
             alien->pathidx += FIELD(g_frame_dt_ticks) * alien->pathspd;
@@ -2145,7 +2145,7 @@ void CalculateObjectTFBBOX(BoundBox *box, Object *obj, float *matrix)
     corner.z = obj->bbox.min.z;
     inasm_MAT_vecmult34(matrix, &corner, &points[7]);
     corner.y = obj->bbox.min.y;
-    inasm_MAT_vecmult34(matrix, &corner, &points[0]);
+    inasm_MAT_vecmult34(matrix, &corner, points);
     corner.x = obj->bbox.max.x;
     inasm_MAT_vecmult34(matrix, &corner, &points[1]);
     corner.y = obj->bbox.max.y;
@@ -2363,7 +2363,7 @@ alien_data *GenerateBonesAirstrike(void)
         delta.y = key[i].pos[1] - key[i + 1].pos[1];
         delta.z = key[i].pos[2] - key[i + 1].pos[2];
         key[i + 1].frame = key[i].frame +
-            (int)(sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 30.0 * (0.006666666666666666));
+            (int)(sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 30.0 * 0.006666666666666666);
         key[i + 1].tens = 1;
         key[i + 1].cont = .5;
         key[i + 1].bias = .5;

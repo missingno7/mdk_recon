@@ -473,7 +473,7 @@ void draw_arena(arena_struct *arena)
         }
         list[n++].avgz = damp_loc.tloc.z;
         p = damp_loc.pos;
-        p.z += 1;
+        p.z++;
         project_point(VIEW.orth_mat[0], &p, &raised);
         damp_loc.sprite_scale = raised.sy - damp_loc.cursor_y;
     }
@@ -1396,7 +1396,7 @@ void continue_skicorr_load(void)
 {
     arena_struct *arena;
     int i;
-    int zone_digit = (unsigned char)damp_loc.current_arena->name[5];
+    int zone_digit = damp_loc.current_arena->name[5];
 
     if (zone_digit == '3') {
         if (damp_loc.pos.y > 4000)
@@ -1412,7 +1412,7 @@ void continue_skicorr_load(void)
 
     for (i = 0, arena = arena_list; i < num_arenas; i++, arena++) {
         if (arena->flags & 1) continue;
-        else if (arena->verts && (unsigned char)arena->name[6] != zone_digit) {
+        else if (arena->verts && arena->name[6] != zone_digit) {
             if (arena == damp_loc.arenashow)
                 damp_loc.arenashow = NULL;
             corridor_overlay_free(arena);
@@ -1422,7 +1422,7 @@ void continue_skicorr_load(void)
 
     for (i = 0, arena = arena_list; i < num_arenas; i++, arena++) {
         if (arena->flags & 1) continue;
-        else if (!arena->verts && (unsigned char)arena->name[6] == zone_digit) {
+        else if (!arena->verts && arena->name[6] == zone_digit) {
             corridor_overlay_load(arena);
             return;
         }

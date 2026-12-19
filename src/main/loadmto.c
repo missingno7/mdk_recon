@@ -29,7 +29,7 @@ void load_overlay_init(char *name, char *alias)
     fseek(g_mto_file, MTO_COUNT_OFFSET, SEEK_CUR);
     if (fread(&g_mto_arena_count, sizeof(int), 1, g_mto_file) != 1)
         file_io_error(name);
-    g_mto_directory = (DirectoryEntry *)memblock_level(g_mto_arena_count * sizeof(DirectoryEntry));
+    g_mto_directory = memblock_level(g_mto_arena_count * sizeof(DirectoryEntry));
     if (fread(g_mto_directory, sizeof(DirectoryEntry), g_mto_arena_count, g_mto_file)
             != g_mto_arena_count)
         file_io_error(name);

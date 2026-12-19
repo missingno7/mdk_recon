@@ -265,7 +265,7 @@ void create_bullet(void)
             for (j=0; j<model->numobjs; ++j) {
                 if (strstr(model->objlist[j].oname,"HEAD")) { b->lockpart=&model->objlist[j]; b->lockindex=j; break; }
                 if (damp_loc.lockalien->flags & 0x2000) {
-                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.lockalien->context,damp_loc.lockalien->idindex)) continue;
+                    if (!partmatch(model->objlist[j].oname,damp_loc.lockalien->context,damp_loc.lockalien->idindex)) continue;
                     ray.x=b->pos.x-VIEW.norm_mat[2][0]*10000.0;
                     ray.y=b->pos.y-VIEW.norm_mat[2][1]*10000.0;
                     ray.z=b->pos.z-VIEW.norm_mat[2][2]*10000.0;
@@ -784,7 +784,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
 
     if (flags&1) {
         dloc=damp_loc.pos;
-        dloc.z+=1;
+        dloc.z++;
         dist=DISTANCESQ(origin,&dloc);
         if (dist<0) dist=0;
         arena=damp_loc.arena;

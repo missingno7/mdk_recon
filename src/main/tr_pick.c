@@ -91,12 +91,12 @@ void DAMP_HandlePickups(void)
 
         enemy = alien->model;
         bbox = CONTACT(alien).bbox;
-        bbox.min.x -= 1;
-        bbox.max.x += 1;
-        bbox.min.y -= 1;
-        bbox.max.y += 1;
+        bbox.min.x--;
+        bbox.max.x++;
+        bbox.min.y--;
+        bbox.max.y++;
         bbox.min.z -= 5;
-        bbox.max.z += 1;
+        bbox.max.z++;
         if (!hit_vec_bbox_ugly(&damp_loc.lastloc, &damp_loc.pos, &bbox))
             continue;
 
@@ -451,7 +451,7 @@ void GiveDampPowerup(int poweruptype)
     case POWERUP_HEALTH01:
         if (FIELD(game_state) == ModeTraversal) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
-            player.health += 1;
+            player.health++;
             if (player.health > 100) player.health = 100;
         }
         break;

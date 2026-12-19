@@ -172,7 +172,7 @@ void sound_load_ovinit(char *name, char *alias)
     if (fread(&stream_sound_count, sizeof(int), 1, stream_file) != 1)
         file_io_error(name);
 
-    stream_sound_table = (SoundEntry *)memblock_level(
+    stream_sound_table = memblock_level(
         stream_sound_count * sizeof(SoundEntry));
     if (fread(stream_sound_table, sizeof(SoundEntry), stream_sound_count,
               stream_file) != stream_sound_count)

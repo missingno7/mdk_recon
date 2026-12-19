@@ -678,7 +678,7 @@ int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Poin
         }
         return 2;
     }
-    return (double)t <= 1.;
+    return t <= 1.;
 }
 int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide)
 {
@@ -984,7 +984,7 @@ Triangle *tpush_alien(alien_data *a, float dx, float dy, float dz, Point3D *coll
         room = a->arena;
         if (!coll) {
             CYLINDER(a, cyl);
-            if ((double)dz == 0.0) cyl[1].z = cyl[0].z + 0.5;
+            if (dz == 0.0) cyl[1].z = cyl[0].z + 0.5;
             else cyl[1].z = cyl[0].z + 0.05;
             coll = cyl;
         }
@@ -1400,7 +1400,7 @@ void angle_to_me_alien(alien_data *a, int opt, float hgt)
         pitch = -atand2pos(z - damp_loc.pos.z, DISTANCE2(&damp_loc.pos, &MOTION(a).pos));
         pitch = (120.f - xy) * (1.f / 120.f) * pitch;
         if (pitch > damp_loc.arena->normalzang) pitch = damp_loc.arena->normalzang;
-        if (pitch < (float)-30.) pitch = (float)-30.;
+        if (pitch < (float)-30.) pitch = -30.;
     }
     VIEW.vpn_zang = VIEW.vpn_zang * 0.85 + pitch * 0.15;
 }

@@ -212,9 +212,9 @@ static int SoundInit(int alternate)
         if (direct_sound_ready) {
             result = direct_sound->vt->SetCooperativeLevel(direct_sound, game_window, DS_NORMAL);
             direct_sound_ready = result == 0;
-            if (result == (LONG)DSERR_ALLOCATED)
+            if (result == DSERR_ALLOCATED)
                 debug_error("SoundInit Failed: Resources in Use");
-            else if (result == (LONG)E_INVALIDARG)
+            else if (result == E_INVALIDARG)
                 debug_error("SoundInit Failed: Invalid Parameter");
             memset(sound_buffers, 0, sizeof(sound_buffers));
         }

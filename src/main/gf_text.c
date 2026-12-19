@@ -199,7 +199,7 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
     pitch >>= 1;
     x = left;
     while (*text) {
-        k = (unsigned char)*text++;
+        k = *text++;
         offset = *(int *)(fontbig + k * 4);
         if (!offset)
             x += 6;
@@ -280,7 +280,7 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
     pitch >>= 1;
     text = s;
     while (*text) {
-        k = (unsigned char)*text++;
+        k = *text++;
         k *= 4;
         offset = *(int *)(fontsml + k);
         if (!offset)
@@ -315,7 +315,7 @@ highlight_text:
         above = SMALL_GLYPH_ASCENT;
         below = 2;
         if (s[1] == 0 && !isalnum(*s)) {
-            int ch = (unsigned char)*s;
+            int ch = *s;
             offset = *(int *)(fontsml + ch * 4);
             if (offset) {
                 g = (Glyph *)(fontsml + offset);

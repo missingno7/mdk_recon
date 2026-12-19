@@ -444,7 +444,7 @@ alien_data *STREAM_CreatePlanet(float depth)
 /* 004351a0 */
 void STREAM_FreeAlien(alien_data *alien)
 {
-    alien_data **link = &stream.aliens[(unsigned short)(alien->atype & 31)];
+    alien_data **link = &stream.aliens[(alien->atype & 31)];
 
     while (*link && *link != alien)
         link = &(*link)->next;

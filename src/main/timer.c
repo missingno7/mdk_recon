@@ -188,7 +188,7 @@ unsigned *TIMER_GetTimer(char *name)
         }
     }
     strcpy(profile_names[0], "VOID");
-    return &profile_cycles[0];
+    return profile_cycles;
 }
 
 /* The native path sequences the pointer update explicitly. The PC expression uses the original
