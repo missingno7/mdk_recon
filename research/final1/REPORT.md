@@ -130,3 +130,37 @@ for FIELD(name); its level_data.h declares the separate level tables. No gamepla
 5. Whole-image work: the large object-BSS placements (tr_alcmd.c) and the remaining data owners are the gap between
    function matching and an equal executable.
 6. Fold the compiler rules of section 6 into ai_decomp.
+
+## Addendum, later on 2026-12-19: owner decisions integrated, emphasis shifted to the game
+
+| | Campaign start | After the report above | Now |
+|---|---:|---:|---:|
+| Game C functions STRICT | 1,161 | 1,166 | **1,168 / 1,170** |
+| closed | 1,068 | 1,091 | **1,096** |
+| pending-binding | 93 | 75 | **72** |
+| Game C STRICT bytes | 480,168 | 489,425 | **494,134 / 495,006 (99.8 %)** |
+| D39 discharges | 272 | 277 | **278** |
+| Hypothesis data bindings | 43 | 10 | **7** |
+`tools/baseline.py diff` against the campaign baseline: **71 gains, 0 losses**. Certificates unchanged (21 / 3 / 1 of 4).
+
+- **D61** (approved): tr_damp.c is built with `-on` (profile base-on), a strongly supported inference; DAMP_ControlSnowBoard_
+  STRICT; winkeys.c's 16-byte BSS alignment. Port: no fast-math, last-bit differences documented (port/docs/PROVENANCE.md).
+- **D60** (approved): named review of 00485ba0; movie_timer_elapsed STRICT; third-party MVE 64 of 64.
+- **WinMain** stays STRICT_RESTORED (D58), as decided.
+- **MemError_ held.** research/memerr2 meets the owner's conditions for msg (base and extent from the eleven +0
+  references and the PS1/Mac 144-byte layout; the four bytes before msg are a placeholder static whose 4-byte step
+  travels with the allocator in MDK95, MDK3DFX and the DOS demo; both sibling layouts agree) and passes the whole-ledger
+  dry run with zero losses (1,266 STRICT, 74 pending). Remaining obstacle: keeping four menu readers closed needs the
+  D32 extension to discharge two neighbouring cells (optdispl.c display_row, opthelp.c previous_mode) in addition to
+  message.c's new storage; the approval named message.c, and publishing msg alone reopens those four closures.
+- **Data ownership** (lane bind2): d3d_device.c's alignment, fans and fp_control identities. Open: a GAMEVARS-style
+  shared unit reproduces all 20 shared storage offsets (470,943 B) but is not in the frozen link order; three genuine
+  data tables (level_order, haze_blend, mortar_frames) are refused by the gate's "numeric array blob" text rule; three
+  movie COMMON symbols; a four-byte gap at 00581e94 blocks six D39 closures.
+- **Readability and artefacts** (lane artefacts): typed actor members instead of six byte overlays, fan.h, duplicate
+  declarations removed, native conditionals 32 -> 29, 11 earlier audit rejections re-judged.
+- **Gameplay** (lane soak): port/tests/test_soak.c plays all six levels through the real input path, 5,000 active
+  frames each (walking, running, jumping, parachute, firing, sniper and zoom, menus, pause, death and resume), in release
+  and UBSan builds; all pass. One port bug fixed. 433 misaligned packed-field accesses in shared code are harmless on
+  x86-64; fixes for strict-alignment platforms are proposed in research/soak/src (they add native conditionals, so they
+  were not merged).
