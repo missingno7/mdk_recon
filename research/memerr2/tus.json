@@ -1,0 +1,60 @@
+[
+ {
+  "tu": "src/main/mem.c",
+  "at": {
+   "MemBreak_": "00424550",
+   "MemCheckBounds_": "00424558",
+   "MemVfy_": "004246a4",
+   "MemCheckAll_": "00424748",
+   "MemCheckAlloc_": "00424780",
+   "MemInit_": "004247b8",
+   "MemTerm_": "00424844",
+   "MemStats_": "004248e4",
+   "MemBaseName_": "00424a54",
+   "MemAlloc_": "00424af0",
+   "MemAllocLevel_": "00424c68",
+   "mem_free_": "00424de0",
+   "LevelFree_": "00424e7c",
+   "MemAllocMsg_": "00424e90",
+   "MemAllocLevelMsg_": "00424efc",
+   "MemCompare_": "00424f68",
+   "MemDump_": "00424f78",
+   "MemError_": "00424540"
+  },
+  "reviewed": {},
+  "imply": false
+ },
+ {
+  "tu": "src/main/message.c",
+  "at": {
+   "GenerateMessage_": "00425400",
+   "HandleMessages_": "00425474",
+   "FlushMessageQueue_": "0042587c"
+  },
+  "reviewed": {},
+  "imply": false
+ },
+ {
+  "tu": "src/main/optdispl.c",
+  "at": {
+   "optdispl_drawbar_": "004258a0",
+   "optdispl_init_": "00425940",
+   "optdispl_finit_": "00425a64",
+   "cycle_brightness_": "00425ab4",
+   "optdispl_action_": "00425b08"
+  },
+  "reviewed": {},
+  "imply": false
+ },
+ {
+  "tu": "src/main/opthelp.c",
+  "at": {
+   "opthelp_init_": "00425e70",
+   "opthelp_finit_": "00425eac",
+   "help_item_": "00425ee4",
+   "opthelp_action_": "00425f60"
+  },
+  "reviewed": {},
+  "imply": false
+ }
+]

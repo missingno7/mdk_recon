@@ -1,0 +1,85 @@
+--- a/src/main/mem.c
++++ b/src/main/mem.c
+@@ -30,7 +30,13 @@
+     Packet root;
+ } heap;
+ #pragma pack()
+-/* UNRESOLVED: boundary needs review */
++#ifndef MDK_NATIVE
++/* MDK95 and 3DFX both leave one word after the heap, before different tables.
++   Its purpose and original name are unknown. */
++static unsigned long unknown_after_heap;
++#endif
++
++/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
+ void MemError(int code, char *msg)
+ {
+     debug_error(msg);
+--- a/src/main/message.c
++++ b/src/main/message.c
+@@ -4,6 +4,7 @@
+ #include "message.h"
+ 
+ extern int stereo_eye;
++MESSAGES msg;
+ 
+ #define ZOOM_TIME 0.5
+ #define ZOOM_IN 1
+--- a/src/main/optdispl.c
++++ b/src/main/optdispl.c
+@@ -4,7 +4,7 @@
+ #include "video.h"
+ #include "mdkmem.h"
+ #include "mouse.h"
+-extern int display_row; /* The display-row storage is supplied by the linked game data. */
++int display_row;
+ 
+ 
+ 
+--- a/src/main/opthelp.c
++++ b/src/main/opthelp.c
+@@ -10,7 +10,7 @@
+ #define HELP_BODY_LEFT 4
+ #define HELP_VISIBLE_LINES 18
+ 
+-extern int previous_mode;
++int previous_mode;
+ 
+ /* 00425e70 */
+ void opthelp_init(void)
+--- a/play/st4.c
++++ b/play/st4.c
+@@ -1,6 +1,5 @@
+ /* Storage for playbuild only. Addresses below refer to MDKD3D. */
+ #include "geometry.h"
+-#include "message.h"
+ #include "../src/movie/mve_internal.h"
+ #include "../src/movie/mve_player.h"
+ 
+@@ -11,12 +10,6 @@
+ /* The other x87 slot is outside main despite its use by event_loop. */
+ unsigned fp_control;
+ 
+-/* The indexed msg-1 fixup prevents a local proof in message.c. */
+-MESSAGES msg;
+-/* One PUBLIC in optdispl cannot independently bind its own readers. */
+-int display_row;
+-/* The help screen saves this alone, with no second D39 anchor. */
+-int previous_mode;
+ /* The stream texture is the only known PUBLIC between state_scale and timer. */
+ matdef stream_light;
+ 
+--- a/port/game/storage.c
++++ b/port/game/storage.c
+@@ -129,11 +129,6 @@
+     25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20
+ };
+ 
+-#include "message.h"
+-
+-MESSAGES msg;
+-int display_row;
+-int previous_mode;
+ matdef stream_light;
+ 
+ float slide_slope_x;

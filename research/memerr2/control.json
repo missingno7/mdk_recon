@@ -1,0 +1,454 @@
+{
+ "symbols": "cb921bdebca356af0cc54e20178211a385c4762e83eff14fc4f29be7607451e0",
+ "ledger": "5d250a5e7f5bab3ba71198a36cdb38c0cdcb6971fe8e014b111f20732d2ed9d7",
+ "sources": {
+  "src/main/mem.c": "504187bee1b65df47f989b656bec3f277415da1a9e1c544b601397ba95a4b881",
+  "src/main/message.c": "8de256d95c259b0a8289f07ba15e84572fbf20310482beda1329b433c115cc6c",
+  "src/main/optdispl.c": "f5faa577e6d2d1969307bc3e5259bbab1e8b0d5031bc5956184ae0d0afff22a3",
+  "src/main/opthelp.c": "ec0fc6e3c6c5a6bcf12aacb21b3386dc38bb365ce65ed5e9ec5e1637d0a46707"
+ },
+ "before": {
+  "strict": 1265,
+  "size": 523363,
+  "closed": 1191,
+  "pending": 74,
+  "certificates": {
+   "OBJECT_STRICT": 21,
+   "SEGMENT_STRICT": 3,
+   "SECTION_STRICT": 1,
+   "SECTION_STRICT_file_bytes": 3584
+  },
+  "file_backed_sections": 4,
+  "import_thunks": {
+   "count": 109,
+   "auto_bytes": 654
+  },
+  "runtime-library": {
+   "members": 154,
+   "STRICT": {
+    "entries": 307,
+    "bytes": 37988
+   },
+   "RELOC_NORMALIZED": {
+    "entries": 3,
+    "bytes": 262
+   }
+  },
+  "D39": {
+   "placements": 41,
+   "discharged": 278,
+   "closed": 276,
+   "pending": 2
+  }
+ },
+ "after": {
+  "strict": 1266,
+  "size": 523379,
+  "closed": 1188,
+  "pending": 78,
+  "certificates": {
+   "SECTION_STRICT": 1,
+   "SECTION_STRICT_file_bytes": 3584,
+   "OBJECT_STRICT": 21,
+   "SEGMENT_STRICT": 3
+  },
+  "file_backed_sections": 4,
+  "import_thunks": {
+   "count": 109,
+   "auto_bytes": 654
+  },
+  "runtime-library": {
+   "members": 154,
+   "STRICT": {
+    "entries": 307,
+    "bytes": 37988
+   },
+   "RELOC_NORMALIZED": {
+    "entries": 3,
+    "bytes": 262
+   }
+  },
+  "D39": {
+   "placements": 41,
+   "discharged": 278,
+   "closed": 276,
+   "pending": 2
+  }
+ },
+ "lost": [
+  "00425940 optdispl_init_ closed -> pending-binding ['object-bss:segment:_BSS']",
+  "00425b08 optdispl_action_ closed -> pending-binding ['object-bss:segment:_BSS']",
+  "00425e70 opthelp_init_ closed -> pending-binding ['object-bss:segment:_BSS']",
+  "00425eac opthelp_finit_ closed -> pending-binding ['object-bss:segment:_BSS']"
+ ],
+ "gained": [
+  "00424540 MemError_ other -> STRICT (closed)"
+ ],
+ "unchanged_D39": true,
+ "unchanged_runtime": true,
+ "normalized": [],
+ "rows": {
+  "00424540": {
+   "kind": "function",
+   "size": 16,
+   "end": "00424550",
+   "status": "STRICT",
+   "tu": "src/main/mem.c",
+   "name": "MemError_",
+   "closure": "closed",
+   "held-boundary": true
+  },
+  "00425400": {
+   "kind": "function",
+   "size": 116,
+   "end": "00425474",
+   "status": "STRICT",
+   "tu": "src/main/message.c",
+   "name": "GenerateMessage_",
+   "closure": "closed"
+  },
+  "00425474": {
+   "kind": "function",
+   "size": 1032,
+   "end": "0042587c",
+   "status": "STRICT",
+   "tu": "src/main/message.c",
+   "name": "HandleMessages_",
+   "closure": "closed"
+  },
+  "0042587c": {
+   "kind": "function",
+   "size": 36,
+   "end": "004258a0",
+   "status": "STRICT",
+   "tu": "src/main/message.c",
+   "name": "FlushMessageQueue_",
+   "closure": "closed"
+  },
+  "00425940": {
+   "kind": "function",
+   "size": 292,
+   "end": "00425a64",
+   "status": "STRICT",
+   "tu": "src/main/optdispl.c",
+   "name": "optdispl_init_",
+   "closure": "pending-binding",
+   "unproven": [
+    "object-bss:segment:_BSS"
+   ]
+  },
+  "00425b08": {
+   "kind": "function",
+   "size": 862,
+   "end": "00425e66",
+   "status": "STRICT",
+   "tu": "src/main/optdispl.c",
+   "name": "optdispl_action_",
+   "closure": "pending-binding",
+   "unproven": [
+    "object-bss:segment:_BSS"
+   ]
+  },
+  "00425e70": {
+   "kind": "function",
+   "size": 60,
+   "end": "00425eac",
+   "status": "STRICT",
+   "tu": "src/main/opthelp.c",
+   "name": "opthelp_init_",
+   "closure": "pending-binding",
+   "unproven": [
+    "object-bss:segment:_BSS"
+   ]
+  },
+  "00425eac": {
+   "kind": "function",
+   "size": 56,
+   "end": "00425ee4",
+   "status": "STRICT",
+   "tu": "src/main/opthelp.c",
+   "name": "opthelp_finit_",
+   "closure": "pending-binding",
+   "unproven": [
+    "object-bss:segment:_BSS"
+   ]
+  }
+ },
+ "mem_fixups": [
+  [
+   4343110,
+   "debug_error_",
+   4235984
+  ]
+ ],
+ "walk": {
+  "src/main/mem.c": {
+   "size": 72,
+   "alignment": 4,
+   "errors": [
+    "no second PUBDEF or full span"
+   ],
+   "base": 5762120,
+   "previous": "src/main/loadmto.c",
+   "excess": 0,
+   "open_interval": false
+  },
+  "src/main/message.c": {
+   "size": 144,
+   "alignment": 4,
+   "errors": [
+    "no second PUBDEF or full span"
+   ],
+   "base": 5762192,
+   "previous": "src/main/mem.c",
+   "excess": 0,
+   "open_interval": false
+  },
+  "src/main/optdispl.c": {
+   "size": 4,
+   "alignment": 16,
+   "errors": [
+    "no second PUBDEF or full span"
+   ],
+   "base": 5762336,
+   "previous": "src/main/message.c",
+   "excess": 0,
+   "open_interval": false
+  },
+  "src/main/opthelp.c": {
+   "size": 4,
+   "alignment": 16,
+   "errors": [
+    "no second PUBDEF or full span"
+   ],
+   "base": 5762352,
+   "previous": "src/main/optdispl.c",
+   "excess": 0,
+   "open_interval": false
+  },
+  "src/main/options.c": {
+   "size": 1128,
+   "alignment": 16,
+   "errors": [],
+   "base": 5762368,
+   "previous": "src/main/opthelp.c",
+   "excess": 0,
+   "open_interval": false,
+   "proof": "distinct PUBDEF offsets"
+  }
+ },
+ "message_audit": {
+  "contributions": [
+   {
+    "segment": "_TEXT",
+    "va": 4346880,
+    "size": 1184,
+    "alignment": 16,
+    "fill_before": 8,
+    "highlow": [
+     4346896,
+     4346910,
+     4346947,
+     4346956,
+     4346975,
+     4346984,
+     4347010,
+     4347016,
+     4347031,
+     4347040,
+     4347059,
+     4347076,
+     4347089,
+     4347101,
+     4347124,
+     4347137,
+     4347146,
+     4347175,
+     4347186,
+     4347193,
+     4347212,
+     4347221,
+     4347243,
+     4347249,
+     4347262,
+     4347283,
+     4347296,
+     4347302,
+     4347308,
+     4347314,
+     4347329,
+     4347355,
+     4347360,
+     4347369,
+     4347401,
+     4347407,
+     4347431,
+     4347453,
+     4347475,
+     4347491,
+     4347499,
+     4347521,
+     4347538,
+     4347561,
+     4347585,
+     4347601,
+     4347639,
+     4347645,
+     4347658,
+     4347679,
+     4347692,
+     4347698,
+     4347704,
+     4347724,
+     4347746,
+     4347751,
+     4347760,
+     4347792,
+     4347798,
+     4347822,
+     4347857,
+     4347865,
+     4347870,
+     4347875,
+     4347901,
+     4347910,
+     4347927,
+     4347945,
+     4347951,
+     4347960,
+     4347970,
+     4347976,
+     4347994,
+     4348000,
+     4348005,
+     4348014,
+     4348036,
+     4348042,
+     4348048,
+     4348054
+    ],
+    "sha256": "060bf51645def7b45139603ca3001d11de3c2e16e49de00ff0355db927f51518",
+    "data_anchors": []
+   },
+   {
+    "segment": "_BSS",
+    "va": 5762192,
+    "size": 144,
+    "alignment": 4,
+    "fill_before": 0,
+    "highlow": [],
+    "sha256": "81c611f35bff79491538b2f7cf201c7597a661a5c549633541c62bdc8af1613f",
+    "data_anchors": [
+     "004254dd",
+     "0042557e",
+     "004255e0",
+     "0042563d",
+     "0042566b",
+     "00425681",
+     "0042570a",
+     "00425767",
+     "00425829",
+     "00425842",
+     "0042585a"
+    ],
+    "binding_peers": {
+     "00425400": {
+      "symbol": "_msg",
+      "site": "004254dd",
+      "offset": 0
+     },
+     "00425474": {
+      "symbol": "_msg",
+      "site": "00425410",
+      "offset": 92
+     },
+     "0042587c": {
+      "symbol": "_msg",
+      "site": "004254dd",
+      "offset": 0
+     },
+     "00425940": {
+      "symbol": "_display_row",
+      "site": "00425b1e",
+      "offset": 0
+     },
+     "00425b08": {
+      "symbol": "_display_row",
+      "site": "00425964",
+      "offset": 0
+     },
+     "00425e70": {
+      "symbol": "_previous_mode",
+      "site": "00425eb0",
+      "offset": 0
+     },
+     "00425eac": {
+      "symbol": "_previous_mode",
+      "site": "00425e9c",
+      "offset": 0
+     }
+    }
+   },
+   {
+    "segment": "CONST",
+    "va": 4804372,
+    "size": 24,
+    "alignment": 4,
+    "fill_before": 0,
+    "highlow": [],
+    "sha256": "fdcbaaeeb9a75e83d51f4698c68b3455bac27330cff1d8b35e14e85b90e70570",
+    "data_anchors": [
+     "00425532",
+     "00425555",
+     "0042556b",
+     "004255b2",
+     "004255db",
+     "004255e9",
+     "0042560f",
+     "004256f7",
+     "00425762",
+     "00425770",
+     "00425796"
+    ]
+   }
+  ],
+  "fixups": 94,
+  "functions": 3,
+  "object_sha256": "4bde8d71effaa0e184237f2466106865d10119fa7c542b99900ffeccc10848a6",
+  "preceding_start": 4346628,
+  "following_start": 4348064,
+  "reference": {
+   "kind": "call",
+   "site": 4261691,
+   "target": 4346880
+  },
+  "data_neighbors": {
+   "_BSS": [
+    {
+     "tu": "src/main/mem.c",
+     "va": 5762120,
+     "size": 72
+    },
+    {
+     "tu": "src/main/optdispl.c",
+     "va": 5762336,
+     "size": 4
+    }
+   ],
+   "CONST": [
+    {
+     "tu": "src/main/memblock.c",
+     "va": 4804120,
+     "size": 252
+    },
+    {
+     "tu": "src/main/optdispl.c",
+     "va": 4804396,
+     "size": 89
+    }
+   ]
+  },
+  "held_internal": [],
+  "following_reference": null
+ }
+}

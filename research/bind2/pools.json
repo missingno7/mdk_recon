@@ -1,0 +1,702 @@
+[
+ {
+  "name": "memblock",
+  "offset": "0x0",
+  "width": 48,
+  "mdkd3d": {
+   "va": "0x501474",
+   "direct": 4,
+   "first": [
+    "0x4026c1",
+    "0x4027a0",
+    "0x402811",
+    "0x4250b8"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4ce6b0",
+   "direct": 4,
+   "first": [
+    "0x401a4f",
+    "0x401b30",
+    "0x401bbd",
+    "0x41c788"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4c6874",
+   "direct": 4,
+   "first": [
+    "0x40263a",
+    "0x402718",
+    "0x402789",
+    "0x41c938"
+   ]
+  }
+ },
+ {
+  "name": "control",
+  "offset": "0x30",
+  "width": 208,
+  "mdkd3d": {
+   "va": "0x5014a4",
+   "direct": 5,
+   "first": [
+    "0x408608",
+    "0x408ee4",
+    "0x408ef6",
+    "0x466569"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4ce6e0",
+   "direct": 5,
+   "first": [
+    "0x4071e8",
+    "0x407ac4",
+    "0x407ad6",
+    "0x463809"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4c68a4",
+   "direct": 5,
+   "first": [
+    "0x408568",
+    "0x408e44",
+    "0x408e56",
+    "0x465549"
+   ]
+  }
+ },
+ {
+  "name": "streamers",
+  "offset": "0x100",
+  "width": 101632,
+  "mdkd3d": {
+   "va": "0x501574",
+   "direct": 4,
+   "first": [
+    "0x43900c",
+    "0x439018",
+    "0x439026",
+    "0x43903d"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4ce7b0",
+   "direct": 4,
+   "first": [
+    "0x42ea2c",
+    "0x42ea38",
+    "0x42ea46",
+    "0x42ea5d"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4c6974",
+   "direct": 4,
+   "first": [
+    "0x43019c",
+    "0x4301a8",
+    "0x4301b6",
+    "0x4301cd"
+   ]
+  }
+ },
+ {
+  "name": "stream",
+  "offset": "0x18e00",
+  "width": 26160,
+  "mdkd3d": {
+   "va": "0x51a274",
+   "direct": 17,
+   "first": [
+    "0x433b8f",
+    "0x43409c",
+    "0x434426",
+    "0x43442c"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4e74b0",
+   "direct": 17,
+   "first": [
+    "0x42b2af",
+    "0x42b75f",
+    "0x42ba47",
+    "0x42ba4d"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4df674",
+   "direct": 17,
+   "first": [
+    "0x42aeff",
+    "0x42b407",
+    "0x42b791",
+    "0x42b797"
+   ]
+  }
+ },
+ {
+  "name": "fall",
+  "offset": "0x1f430",
+  "width": 480,
+  "mdkd3d": {
+   "va": "0x5208a4",
+   "direct": 4,
+   "first": [
+    "0x410033",
+    "0x410505",
+    "0x4111bf",
+    "0x41318c"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4edae0",
+   "direct": 4,
+   "first": [
+    "0x40ef43",
+    "0x40f3ed",
+    "0x4100ea",
+    "0x412140"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4e5ca4",
+   "direct": 4,
+   "first": [
+    "0x40f403",
+    "0x40f8d5",
+    "0x4105bb",
+    "0x412588"
+   ]
+  }
+ },
+ {
+  "name": "enemies",
+  "offset": "0x1f610",
+  "width": 10880,
+  "mdkd3d": {
+   "va": "0x520a84",
+   "direct": 64,
+   "first": [
+    "0x410044",
+    "0x410347",
+    "0x410381",
+    "0x4103ac"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4edcc0",
+   "direct": 64,
+   "first": [
+    "0x40ef54",
+    "0x40f21e",
+    "0x40f259",
+    "0x40f294"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4e5e84",
+   "direct": 64,
+   "first": [
+    "0x40f414",
+    "0x40f717",
+    "0x40f751",
+    "0x40f77c"
+   ]
+  }
+ },
+ {
+  "name": "aliens",
+  "offset": "0x22090",
+  "width": 325600,
+  "mdkd3d": {
+   "va": "0x523504",
+   "direct": 16,
+   "first": [
+    "0x410055",
+    "0x410061",
+    "0x41006f",
+    "0x410088"
+   ]
+  },
+  "mdk95": {
+   "va": "0x4f0740",
+   "direct": 16,
+   "first": [
+    "0x40ef5b",
+    "0x40ef6a",
+    "0x40ef7f",
+    "0x40ef96"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x4e8904",
+   "direct": 16,
+   "first": [
+    "0x40f425",
+    "0x40f431",
+    "0x40f43f",
+    "0x40f458"
+   ]
+  }
+ },
+ {
+  "name": "fans",
+  "offset": "0x71870",
+  "width": 2304,
+  "mdkd3d": {
+   "va": "0x572ce4",
+   "direct": 4,
+   "first": [
+    "0x41b62b",
+    "0x41b637",
+    "0x41b642",
+    "0x41b654"
+   ]
+  },
+  "mdk95": {
+   "va": "0x53ff20",
+   "direct": 4,
+   "first": [
+    "0x4342ab",
+    "0x4342b7",
+    "0x4342c2",
+    "0x4342d4"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x5380e4",
+   "direct": 4,
+   "first": [
+    "0x435b2d",
+    "0x435b39",
+    "0x435b44",
+    "0x435b56"
+   ]
+  }
+ },
+ {
+  "name": "menu_palette",
+  "offset": "0x72170",
+  "width": 768,
+  "mdkd3d": {
+   "va": "0x5735e4",
+   "direct": 28,
+   "first": [
+    "0x4022e2",
+    "0x403d51",
+    "0x40fd5e",
+    "0x40fdb6"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540820",
+   "direct": 24,
+   "first": [
+    "0x40165a",
+    "0x403101",
+    "0x40ec6e",
+    "0x40ecc6"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x5389e4",
+   "direct": 27,
+   "first": [
+    "0x40228a",
+    "0x403cb1",
+    "0x412e4e",
+    "0x412ea6"
+   ]
+  }
+ },
+ {
+  "name": "light_luts",
+  "offset": "0x72470",
+  "width": 4,
+  "mdkd3d": {
+   "va": "0x5738e4",
+   "direct": 29,
+   "first": [
+    "0x40fc58",
+    "0x410630",
+    "0x410915",
+    "0x41094e"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540b20",
+   "direct": 37,
+   "first": [
+    "0x40c9a3",
+    "0x40c9c3",
+    "0x40f514",
+    "0x40f7fd"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x538ce4",
+   "direct": 29,
+   "first": [
+    "0x40fa00",
+    "0x40fce5",
+    "0x40fd1e",
+    "0x4158d8"
+   ]
+  }
+ },
+ {
+  "name": "firstfreestreamer",
+  "offset": "0x72474",
+  "width": 4,
+  "mdkd3d": {
+   "va": "0x5738e8",
+   "direct": 5,
+   "first": [
+    "0x439045",
+    "0x439074",
+    "0x439079",
+    "0x439090"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540b24",
+   "direct": 5,
+   "first": [
+    "0x42ea65",
+    "0x42ea94",
+    "0x42ea99",
+    "0x42eab0"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x538ce8",
+   "direct": 5,
+   "first": [
+    "0x4301d5",
+    "0x430204",
+    "0x430209",
+    "0x430220"
+   ]
+  }
+ },
+ {
+  "name": "camera",
+  "offset": "0x72478",
+  "width": 212,
+  "mdkd3d": {
+   "va": "0x5738ec",
+   "direct": 55,
+   "first": [
+    "0x412bd4",
+    "0x41355e",
+    "0x413592",
+    "0x41776e"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540b28",
+   "direct": 52,
+   "first": [
+    "0x411b88",
+    "0x412512",
+    "0x412546",
+    "0x41b747"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x538cec",
+   "direct": 52,
+   "first": [
+    "0x411fd0",
+    "0x41295a",
+    "0x41298e",
+    "0x41c5a7"
+   ]
+  }
+ },
+ {
+  "name": "damp_loc",
+  "offset": "0x7254c",
+  "width": 724,
+  "mdkd3d": {
+   "va": "0x5739c0",
+   "direct": 149,
+   "first": [
+    "0x407d4a",
+    "0x40b739",
+    "0x40b763",
+    "0x41755b"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540bfc",
+   "direct": 149,
+   "first": [
+    "0x40692a",
+    "0x40eb39",
+    "0x40eb63",
+    "0x424774"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x538dc0",
+   "direct": 149,
+   "first": [
+    "0x407caa",
+    "0x40dc29",
+    "0x40dc53",
+    "0x4244d4"
+   ]
+  }
+ },
+ {
+  "name": "free_alien",
+  "offset": "0x72820",
+  "width": 4,
+  "mdkd3d": {
+   "va": "0x573c94",
+   "direct": 19,
+   "first": [
+    "0x410096",
+    "0x410a8f",
+    "0x410aa1",
+    "0x410b58"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540ed0",
+   "direct": 19,
+   "first": [
+    "0x40efa4",
+    "0x40f977",
+    "0x40f989",
+    "0x40fa40"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x539094",
+   "direct": 19,
+   "first": [
+    "0x40f466",
+    "0x40fe5f",
+    "0x40fe71",
+    "0x40ff28"
+   ]
+  }
+ },
+ {
+  "name": "bullets",
+  "offset": "0x72824",
+  "width": 756,
+  "mdkd3d": {
+   "va": "0x573c98",
+   "direct": 17,
+   "first": [
+    "0x418803",
+    "0x418825",
+    "0x41b614",
+    "0x42f6df"
+   ]
+  },
+  "mdk95": {
+   "va": "0x540ed4",
+   "direct": 17,
+   "first": [
+    "0x426ddf",
+    "0x42756c",
+    "0x42778d",
+    "0x431503"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x539098",
+   "direct": 17,
+   "first": [
+    "0x426a4f",
+    "0x4271dc",
+    "0x4273fd",
+    "0x432cf3"
+   ]
+  }
+ },
+ {
+  "name": "free_fan",
+  "offset": "0x72b18",
+  "width": 4,
+  "mdkd3d": {
+   "va": "0x573f8c",
+   "direct": 5,
+   "first": [
+    "0x413a51",
+    "0x413a5f",
+    "0x413ff4",
+    "0x413ffa"
+   ]
+  },
+  "mdk95": {
+   "va": "0x5411c8",
+   "direct": 5,
+   "first": [
+    "0x412cc1",
+    "0x412ccf",
+    "0x413264",
+    "0x41326a"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x53938c",
+   "direct": 5,
+   "first": [
+    "0x412ff1",
+    "0x412fff",
+    "0x413594",
+    "0x41359a"
+   ]
+  }
+ },
+ {
+  "name": "loading",
+  "offset": "0x72b1c",
+  "width": 36,
+  "mdkd3d": {
+   "va": "0x573f90",
+   "direct": 7,
+   "first": [
+    "0x40278f",
+    "0x41b127",
+    "0x41b960",
+    "0x422a1d"
+   ]
+  },
+  "mdk95": {
+   "va": "0x5411cc",
+   "direct": 7,
+   "first": [
+    "0x401b1f",
+    "0x419ffd",
+    "0x41b812",
+    "0x41ba8b"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x539390",
+   "direct": 7,
+   "first": [
+    "0x402707",
+    "0x41ae0d",
+    "0x41c672",
+    "0x41c8eb"
+   ]
+  }
+ },
+ {
+  "name": "cddata",
+  "offset": "0x72b40",
+  "width": 682,
+  "mdkd3d": {
+   "va": "0x573fb4",
+   "direct": 4,
+   "first": [
+    "0x423807",
+    "0x42e668",
+    "0x42ea0e",
+    "0x4913d5"
+   ]
+  },
+  "mdk95": {
+   "va": "0x5411f0",
+   "direct": 4,
+   "first": [
+    "0x41ad97",
+    "0x425df8",
+    "0x42610c",
+    "0x49acad"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x5393b4",
+   "direct": 4,
+   "first": [
+    "0x41bbf7",
+    "0x425a68",
+    "0x425d7c",
+    "0x491c45"
+   ]
+  }
+ },
+ {
+  "name": "quit_game",
+  "offset": "0x72dea",
+  "width": 198,
+  "mdkd3d": {
+   "va": "0x57425e",
+   "direct": 14,
+   "first": [
+    "0x401d19",
+    "0x401de5",
+    "0x40274d",
+    "0x403eaa"
+   ]
+  },
+  "mdk95": {
+   "va": "0x54148e",
+   "direct": 13,
+   "first": [
+    "0x40109d",
+    "0x401169",
+    "0x401add",
+    "0x40325a"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x539652",
+   "direct": 14,
+   "first": [
+    "0x40113c",
+    "0x401ccd",
+    "0x401d99",
+    "0x4026c5"
+   ]
+  }
+ },
+ {
+  "name": "player",
+  "offset": "0x72eb0",
+  "width": 239,
+  "mdkd3d": {
+   "va": "0x574324",
+   "direct": 75,
+   "first": [
+    "0x402144",
+    "0x402255",
+    "0x40a9ef",
+    "0x40ac0d"
+   ]
+  },
+  "mdk95": {
+   "va": "0x541554",
+   "direct": 75,
+   "first": [
+    "0x4014be",
+    "0x4015cf",
+    "0x40ddef",
+    "0x40e00d"
+   ]
+  },
+  "mdk3dfx": {
+   "va": "0x539718",
+   "direct": 75,
+   "first": [
+    "0x4020ee",
+    "0x4021ff",
+    "0x40cedf",
+    "0x40d0fd"
+   ]
+  }
+ }
+]

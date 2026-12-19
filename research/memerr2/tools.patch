@@ -1,0 +1,369 @@
+--- a/tools/objcert.py
++++ b/tools/objcert.py
+@@ -27,7 +27,8 @@
+     "src/main/draw_scan.c": [("_TEXT",0x40e720,69,1)],
+     "src/main/fade.c": [("_TEXT",0x4148b0,251,8)],
+     "src/main/mdkfopen.c": [("_TEXT",0x4235c0,2771,0),("CONST",0x4949c4,72,1)],
+-    "src/main/message.c": [("_TEXT",0x425400,1184,8),("CONST",0x494f14,24,0)],
++    "src/main/message.c": [("_TEXT",0x425400,1184,8),("CONST",0x494f14,24,0),
++                           ("_BSS",0x57ec90,144,0)],
+     "src/main/pause.c": [("_TEXT",0x42d220,429,6),("_DATA",0x4913bc,16,0),("CONST",0x495894,7,1)],
+     "src/asm/masked_pixel.asm": [("_TEXT",0x416260,81,0)],
+     "src/asm/pixel_lookup.asm": [("_TEXT",0x45d800,187,9)],
+@@ -131,6 +132,10 @@
+             else:
+                 require(method & 3 == 0, "unsupported target method")
+             add &= 0xffffffff
++            if (bases[i]+k==object_data.MSG_STORE and name=="_msg" and method==6
++                    and bases.get(d)==0x57ec90 and add==0xffffffff
++                    and object_data.message_store(img,tu,mod,d)):
++                add = -1
+             require(d in bases and add < mod.segments[d].size, "unplaced local target")
+             target = bases[d]+add
+         site = bases[i]+k
+@@ -312,9 +317,14 @@
+         else:
+             require(initialized(mod,i), "uncovered or overlapping bytes")
+         extent(img,va,va+seg.size,contents[i],sites[i])
++        anchors = entry.get("data",{}).get(seg.name,{}).get("sites",[])
++        if tu==object_data.MESSAGE and seg.name=="_BSS":
++            anchors = [p for p in anchors if img.u32_va(int(p,16))==va]
++            require(anchors==sorted(f"{p:08x}" for p in object_data.MSG_STARTS),
++                    "missing direct message anchors")
+         parts.append(dict(segment=seg.name,va=va,size=seg.size,alignment=alignment(seg),
+                           fill_before=fills[i],highlow=sites[i],sha256=sha256_bytes(contents[i]),
+-                          data_anchors=entry.get("data",{}).get(seg.name,{}).get("sites",[])))
++                          data_anchors=anchors))
+     return dict(contributions=parts,fixups=len(mod.fixups),functions=len(vs),
+                 object_sha256=sha256_bytes(raw),**witnesses)
+ 
+@@ -523,6 +533,78 @@
+                 link_base=base,sha256=sha256_bytes(p.read_va(base,60)))
+ 
+ 
++def message_bindings(img, state, strict, objects, groups, db):
++    """Re-prove the confirmed names at message.c's new BSS and its outgoing boundary.
++
++    No D39 witness credit. Require the exact three single-PUBLIC contributions,
++    their complete reader sets, independent peers and both bounding placements.
++    """
++    units = ["mem","memblock","message","optdispl","opthelp","options"]
++    start = list(groups).index("mem")
++    require(list(groups)[start:start+len(units)]==units and
++            all(v in strict for n in units for v in groups[n]), "incomplete message neighbors")
++    def record(tu):
++        return state["tus"][tu].get("data",{}).get("_BSS",{})
++    left,right = record("src/main/mem.c"),record("src/main/options.c")
++    require((left.get("va"),left.get("size"),right.get("va"))==("0057ec48",72,"0057ed40")
++            and object_data.check_bss_layout(img,objects["src/main/options.c"][0],0x57ed40,right["size"])==16
++            and not any(s and s.name=="_BSS" and s.size for s in objects["src/main/memblock.c"][0].segments),
++            "changed message bounds")
++    # The producer and consumer are pinned separately. A byte load in help
++    # suffices to locate the word, only the dword store establishes its width.
++    require(img.read_va(0x425962,2)==b"\x89\x15" and img.read_va(0x425b1c,2)==b"\x8b\x15"
++            and img.read_va(0x425e9b,1)==b"\xa3" and img.read_va(0x425eaf,1)==b"\xa0",
++            "changed menu operations")
++    fields = object_data.bss_fields(objects,strict.rows,db)
++    used = [(p["va"],p["va"]+p["size"],p["member"]) for p in state["runtime-library"]["placements"]
++            if p["segment"]=="_BSS"]
++    consumers,peers = {},{}
++    cursor = int(left["va"],16)+left["size"]
++    for tu,name,base,size,a,counts in (
++            (object_data.MESSAGE,"_msg",0x57ec90,144,4,{0x425400:6,0x425474:48,0x42587c:4}),
++            ("src/main/optdispl.c","_display_row",0x57ed20,4,16,{0x425940:1,0x425b08:13}),
++            ("src/main/opthelp.c","_previous_mode",0x57ed30,4,16,{0x425e70:1,0x425eac:1})):
++        m,rec,refs = objects[tu][0],record(tu),fields[tu]
++        require(db.get(name)==base and db.status.get(name)=="confirmed" and db.kinds.get(name)=="data"
++                and symbols.scoped(tu,name) not in db and
++                [(u,x,mm.segments[i].name) for u,(mm,_) in objects.items()
++                 for n,i,x,l in mm.publics if n==name and not l]==[(tu,0,"_BSS")]
++                and [(n,x,l) for n,i,x,l in m.publics if m.segments[i].name=="_BSS"]==[(name,0,False)],
++                "unconfirmed message boundary symbol "+name)
++        sites = sorted(p for p in img.reloc_sites() if base<=img.u32_va(p)<base+size
++                       or (tu==object_data.MESSAGE and p==object_data.MSG_STORE))
++        require(rec==dict(va=f"{base:08x}",section=".bss",size=size,sites=[f"{p:08x}" for p in sites])
++                and sorted(f["site"] for f in refs)==sites and len(refs)==sum(counts.values())
++                and all(not f["external"] and f["symbol"]==name and f["start"]==0 for f in refs)
++                and object_data.bss_shape(img,m,rec,used)==a, "incomplete message boundary "+name)
++        object_data.bss_agreement(img,m,rec,refs,tu)
++        fill(img,cursor,base,a)
++        extent(img,base,base+size,bytes(size))
++        cursor = base+size
++        for v,count in counts.items():
++            other = [f for f in refs if f["reader"]!=v and f["offset"]>=0]
++            require(sum(f["reader"]==v for f in refs)==count
++                    and {img.u32_va(f["site"])-f["offset"] for f in other}=={base}
++                    and strict.rows[v][0]==tu and v in strict.pending, "missing independent peer "+name)
++            deps = [d for d in strict.rows[v][1]["dependencies"] if d["source"]=="object-bss"]
++            require(deps and all(d["name"]=="segment:_BSS" and d["va"]==base for d in deps),
++                    "unexpected message boundary dependency")
++            consumers[v] = name
++            peer = min(other,key=lambda f:(f["offset"]!=0,f["site"]))
++            peers[f"{v:08x}"] = dict(symbol=name,site=f"{peer['site']:08x}",offset=peer["offset"])
++    fill(img,cursor,int(right["va"],16),16)
++    # Restore only these seven previously confirmed bindings. Other obligations
++    # still block the normal pending-binding check, before D37 or D39 runs.
++    for v,name in consumers.items():
++        row = strict.rows[v][1]
++        row["dependencies"] = [dict(d,name=name,source="D32") if d["source"]=="object-bss" else d
++                               for d in row["dependencies"]]
++        if not any(d["source"]=="hypothesis" for d in row["dependencies"]):
++            strict.pending.remove(v)
++            row["closure"] = "closed"
++    return peers
++
++
+ def audit(state,funcs,strict,objects,catalog):
+     img = pe.load()
+     db = symbols.bindings(img,funcs,state,catalog=catalog)
+@@ -532,10 +614,15 @@
+             and paths.keys()<=groups.keys(), "incomplete replay or ambiguous TU")
+     padding = {(int(s["va"],16),int(s["end"],16)) for s in load_json(funcmap.SNAPSHOT)["spans"]
+                if s["kind"]=="padding" and "owner" not in s}
++    if object_data.MESSAGE in objects and object_data.MESSAGE in REVIEWED:
++        peers = message_bindings(img,state,strict,objects,groups,db)
+     passed,blocked,segments = {},{},{}
+     for tu in sorted(objects):
+         try:
+             passed[tu] = game_object(tu,state,objects,strict,funcs,groups,paths,padding,img,db)
++            if tu==object_data.MESSAGE and tu in REVIEWED:
++                part, = [p for p in passed[tu]["contributions"] if p["segment"]=="_BSS"]
++                part["binding_peers"] = peers
+         except Unresolved as exc:
+             blocked[tu] = str(exc)
+     try:
+--- a/tools/object_data.py
++++ b/tools/object_data.py
+@@ -28,8 +28,52 @@
+     0x431dbb: (0x431b00, "_text", 0x57f3a0, 4, 8, 0x4328cd),
+ }
+ 
++MESSAGE = "src/main/message.c"
++MSG_STORE = 0x425806
++MSG_STARTS = {0x4254dd,0x42557e,0x4255e0,0x42563d,0x42566b,0x425681,
++              0x42570a,0x425767,0x425829,0x425842,0x42585a}
++
++
++def message_store(img, tu, mod, d):
++    """One local Watcom INC/store. Establish msg from ordinary operands first."""
++    seg = mod.segments[d]
++    if (tu!=MESSAGE or img.name!="mdkd3d" or mod.dialect!="intel"
++            or seg.name!="_BSS" or seg.size!=144
++            or [(n,x,l) for n,i,x,l in mod.publics if i==d]!=[("_msg",0,False)]):
++        return False
++    owners = [i for n,i,x,_ in mod.publics if n=="HandleMessages_" and x==0x74]
++    if len(owners)!=1:
++        return False
++    si, = owners
++    text = mod.segments[si]
++    if (text.name!="_TEXT" or text.size!=1184
++            or text.data[0x3fb:0x406].hex()!="6b0d4c0000002440889c01"
++            or img.read_va(0x4257fb,11).hex()!="6b0ddcec57002440889c01"):
++        return False
++    # 36*nlines, INC EAX, MOV [ECX+EAX+msg-1],BL. No column bound implied.
++    relocs = Counter(v for v,t in img.relocs() if t==3)
++    for p in (*sorted(MSG_STARTS),MSG_STORE):
++        k = p-0x425400
++        fields = [f for f in mod.fixups if f.seg==si and f.off==k]
++        if len(fields)!=1:
++            return False
++        f, = fields
++        add = -1 if p==MSG_STORE else 0
++        if (f.self_rel or f.loc!=9 or f.target[0]!=6 or f.disp or mod.target_name(f)!="_msg"
++                or not f.frame or f.frame[0]!=1 or mod.groups[f.frame[1]][0]!="FLAT"
++                or not all(text.covered[k:k+4]) or int.from_bytes(text.data[k:k+4],"little",signed=True)!=add
++                or relocs[p]!=1 or img.u32_va(p)!=0x57ec90+add):
++            return False
++    return True
++
+ 
+ def indexed(c, f, d, offset, va, site):
++    if site==MSG_STORE:
++        if (va==0x425474 and c.placed.get("HandleMessages_")==va and offset==0xffffffff
++                and f.off==site-0x425400 and c.m.target_name(f)=="_msg"
++                and message_store(c.img,c.tu,c.m,d)):
++            return -1
++        return None
+     if site not in INDEXED or c.img.name!="mdkd3d":
+         return None
+     reader,name,base,stride,count,anchor = INDEXED[site]
+@@ -212,7 +256,7 @@
+             if b-a<4:
+                 errors[d] = f"duplicate incoming sites {a:08x}, {b:08x}"
+         for si,pos,off,n in fields:
+-            if off<0 and not any(i is None and p==INDEXED[pos][-1] and o==0
++            if off<0 and not any(i is None and p==(0x425829 if pos==MSG_STORE else INDEXED[pos][-1]) and o==0
+                                  for i,p,o,_ in fields):
+                 errors[d] = f"missing independent indexed base for {pos:08x}"
+         if excluded[d] and (any(si==d for si,_,_,_ in fields) or
+@@ -415,6 +459,9 @@
+             if site in INDEXED and off==2**32-INDEXED[site][3]:
+                 # D15 already checked the induction. This is a constraint only.
+                 off -= 2**32
++            if (site==MSG_STORE and tu==owner==MESSAGE and va==0x425474
++                    and row["name"]=="HandleMessages_" and name=="_msg" and off==0xffffffff):
++                off = -1
+             supported = (not f.self_rel and f.loc in (9,13) and f.off+4<=lo+row["size"]
+                          and f.frame and f.frame[0]==1 and m.groups[f.frame[1]][0]=="FLAT")
+             fields[owner].append(dict(reader=va,site=site,offset=off,external=tu!=owner,
+@@ -422,7 +469,7 @@
+     return fields
+ 
+ 
+-def bss_agreement(img, mod, record, fields):
++def bss_agreement(img, mod, record, fields, tu=None):
+     """Every field constrains the base, even a reader we will later withhold."""
+     base = int(record["va"],16)
+     sites = {int(p,16) for p in record["sites"]}
+@@ -434,7 +481,15 @@
+                 not f["external"] and p not in sites):
+             raise ValueError(f"unproven HIGHLOW at {p:08x}")
+         last = p
+-        if not (0<=x<record["size"] or
++        if p==MSG_STORE:
++            ids = [i for n,i,_,_ in mod.publics if n=="_msg"]
++            if (f["external"] or f["reader"]!=0x425474 or f["symbol"]!="_msg" or f["start"]!=0
++                    or x!=-1 or base!=0x57ec90 or record["size"]!=144 or len(ids)!=1
++                    or not message_store(img,tu,mod,ids[0])
++                    or {q["site"] for q in fields if not q["external"] and q["reader"]==0x425474
++                        and q["offset"]==q["start"]==0 and q["symbol"]=="_msg"}!=MSG_STARTS):
++                raise ValueError("unproven message store")
++        elif not (0<=x<record["size"] or
+                 (p in INDEXED and not f["external"] and x==-INDEXED[p][3])):
+             raise ValueError(f"out-of-range offset at {p:08x}")
+         if img.u32_va(p)!=base+x:
+@@ -587,7 +642,7 @@
+         try:
+             others = [r for r in used if r[2]!=tu+"/_BSS"]
+             bss_shape(img,m,rec,others)
+-            bss_agreement(img,m,rec,fields[tu])
++            bss_agreement(img,m,rec,fields[tu],tu)
+             part["span"] = sound_span(img,tu,rec,fields[tu],strict.rows,strict.runtime)
+         except ValueError as exc:
+             part["errors"].append(str(exc))
+--- a/tools/test_gate.py
++++ b/tools/test_gate.py
+@@ -937,7 +937,7 @@
+     def test_d51_uncalled_reviews(self):
+         review = load_json(funcmap.UNCALLED_REVIEWS)
+         names = {va for va,f in self.funcs.items() if f.get("held_evidence","").startswith("D51")}
+-        self.assertEqual(names,{0x4082f0,0x420040,0x4217a0,0x4232b0,0x46ec70,0x479160})
++        self.assertEqual(names,{0x4082f0,0x420040,0x4217a0,0x4232b0,0x424540,0x46ec70,0x479160})
+         self.assertEqual(names,{int(va,16) for va in review["entries"]})
+         self.assertTrue(all(not self.funcs[va]["eligible"] and not self.funcs[va]["callers"] for va in names))
+         clean = lambda: {k:{n:v for n,v in f.items() if n not in ("held_evidence","review_tu","review_public")}
+@@ -1512,6 +1512,98 @@
+         object_data.bss_agreement(cls.img,mod,records["_BSS"],fields)
+         return mod,records["_BSS"],fields,strict
+ 
++    def test_message_store(self):
++        tu = "src/main/message.c"
++        mod,_ = gate.compile_checked(gate.tu_path(tu),tu,self.state["tus"][tu]["profile"])
++        at = {"GenerateMessage_":0x425400,"HandleMessages_":0x425474,"FlushMessageQueue_":0x42587c}
++        si, = [i for n,i,x,l in mod.publics if n=="HandleMessages_"]
++        d, = [i for n,i,x,l in mod.publics if n=="_msg"]
++        def trial(m,owner=tu):
++            return compare.Comparison(m,self.img,self.ctx[1],{},at,owner)
++        c = trial(mod)
++        self.assertEqual(c.indexed,{(si,0x406):(d,-1)})
++        self.assertEqual(c.data_bases[d],0x57ec90)
++        self.assertTrue(c.data_proven(d))
++        bases = {si:0x425400,d:0x57ec90}
++        bases.update({i:0x494f14 for i,s in enumerate(mod.segments) if s and s.name=="CONST"})
++        objcert.relocate(mod,bases,self.ctx[2],self.img,tu)
++        self.assertFalse(trial(mod,"src/main/mem.c").data_proven(d))
++        for case in ("site","minus two","other PUBLIC","missing INC","only negative","missing zero","extent"):
++            m = copy.deepcopy(mod)
++            f, = [x for x in m.fixups if x.seg==si and x.off==0x406]
++            if case=="site":
++                f.off += 1
++            elif case=="minus two":
++                m.segments[si].data[f.off] = 0xfe
++            elif case=="other PUBLIC":
++                m.publics = [("_other" if n=="_msg" else n,i,x,l) for n,i,x,l in m.publics]
++                m.externs[f.target[1]] = "_other"
++            elif case=="missing INC":
++                m.segments[si].data[0x402] = 0x90
++            elif case=="only negative":
++                m.fixups = [x for x in m.fixups if x==f or x.target!=f.target]
++                self.assertNotIn(d,trial(m).data_bases)
++            elif case=="missing zero":
++                m.fixups = [x for x in m.fixups if x.off!=0x429]
++            else:
++                m.segments[d].size += 4
++            with self.subTest(case=case):
++                self.assertFalse(trial(m).data_proven(d))
++                self.assertFalse(object_data.message_store(self.img,tu,m,d))
++        rows = {r["va"]:(tu,r) for r in compare.Comparison(mod,*self.ctx,at,tu).reports()}
++        refs = object_data.bss_fields({tu:(mod,None)},rows,self.ctx[2])[tu]
++        rec = c.obligations[d]
++        object_data.bss_agreement(self.img,mod,rec,refs,tu)
++        signed, = [q for q in refs if q["site"]==0x425806]
++        self.assertEqual((signed["offset"],signed["anchor"]),(-1,False))
++        for change in (dict(external=True),dict(reader=0x425400),dict(symbol="_other"),dict(offset=-2)):
++            with self.assertRaises(ValueError):
++                object_data.bss_agreement(self.img,mod,rec,[dict(q,**change) if q is signed else q for q in refs],tu)
++        with self.assertRaises(ValueError):
++            object_data.bss_agreement(self.img,mod,rec,[signed],tu)
++        with self.assertRaises(ValueError):
++            object_data.bss_witness(refs)
++
++    def test_message_binding_peers(self):
++        state = copy.deepcopy(self.state)
++        strict,objects = gate.Claims(),{}
++        for n in ("mem","memblock","message","optdispl","opthelp","options"):
++            tu = f"src/main/{n}.c"
++            entry = state["tus"][tu]
++            at = {"MemError_":0x424540} if n=="mem" else {}
++            rows,_ = gate.rebuild(gate.tu_path(tu),tu,entry["profile"],self.ctx,at,objects=objects)
++            gate.protect(entry["functions"],gate.accepted(rows),rows)
++            entry["data"] = object_data.obligations(rows,gate.accepted(rows))
++            strict.rows.update({r["va"]:(tu,r) for r in rows if r["status"]=="STRICT"})
++        strict.update(strict.rows)
++        strict.pending = {v for v,(_,r) in strict.rows.items() if r["closure"]=="pending-binding"}
++        groups = objcert.membership(self.ctx[1],strict)
++        def proof():
++            return objcert.message_bindings(self.img,state,strict,objects,groups,self.ctx[2])
++        for name in ("_msg","_display_row","_previous_mode"):
++            with patch.dict(self.ctx[2].status,{name:"hypothesis"}),self.assertRaises(ValueError):
++                proof()
++        for n in ("optdispl","opthelp"):
++            tu = f"src/main/{n}.c"
++            m = objects[tu][0]
++            rec = state["tus"][tu]["data"]["_BSS"]
++            with patch.dict(rec,size=8),self.assertRaises(ValueError):
++                proof()
++            # Remove the initializer's only field. No consumer may witness itself.
++            with patch.object(m,"fixups",[f for f in m.fixups if f.off!=(0xc4 if n=="optdispl" else 0x2c)]), \
++                    self.assertRaises(ValueError):
++                proof()
++        strict.rows[0x425474][1]["dependencies"].append(dict(name="other",source="hypothesis"))
++        prior = set(strict.pending)
++        peers = proof()
++        self.assertEqual(len(peers),7)
++        self.assertEqual(prior-strict.pending,{0x425400,0x42587c,0x425940,0x425b08,0x425e70,0x425eac})
++        self.assertIn(0x425474,strict.pending)
++        for reader,item in peers.items():
++            v,p = int(reader,16),int(item["site"],16)
++            self.assertFalse(v<=p<v+strict.rows[v][1]["size"])
++            self.assertGreaterEqual(item["offset"],0)
++
+     def test_d39_layout(self):
+         rec = self.record
+         base = int(rec["va"],16)
+--- a/config/uncalled_reviews.json
++++ b/config/uncalled_reviews.json
+@@ -30,6 +30,13 @@
+    "public": "mto_file_",
+    "unit": "returns the FILE at 0057ec38 that load_overlay_init writes at 004232cf",
+    "siblings": "MDK95 41a840 and MDK3DFX 41b6a0 read their own copy written by the next initializer"
++  },
++  "00424540": {
++   "end": "00424550",
++   "tu": "src/main/mem.c",
++   "public": "MemError_",
++   "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
++   "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+   },
+   "0046ec70": {
+    "end": "0046ec98",

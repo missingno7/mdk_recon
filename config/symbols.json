@@ -24932,26 +24932,41 @@
   "fans": {
    "va": "00572ce4",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/traverse.c traversal_load_ field 0041b62b, addend 00000000",
-   "provenance": "promote / src/main/traverse.c",
+   "status": "confirmed",
+   "evidence": "traversal_load_ clears 0x900, links 31 records at stride 0x48 and writes this base to confirmed free_fan at 0041b662. FAN_GetNewFan_ pops the head at +0. PS1 MAIN.SYM unit 2 fans[32]. Standalone Watcom shared storage layout reproduces all 20 starts including this one. No PC TU claim. See research/bind2/REPORT.md.",
+   "provenance": "bind2 / D40 identity only, review proposal",
    "aliases": [],
    "previous": {
     "va": "00572ce4",
     "kind": "data",
-    "status": "label",
-    "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
-    "provenance": "original",
+    "status": "hypothesis",
+    "evidence": "src/main/traverse.c traversal_load_ field 0041b62b, addend 00000000",
+    "provenance": "promote / src/main/traverse.c",
     "aliases": [],
     "previous": {
      "va": "00572ce4",
      "kind": "data",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
-     "provenance": "research/crosswalk high",
-     "aliases": []
+     "status": "label",
+     "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+     "provenance": "original",
+     "aliases": [],
+     "previous": {
+      "va": "00572ce4",
+      "kind": "data",
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+      "provenance": "research/crosswalk high",
+      "aliases": []
+     },
+     "name_class": "original"
     },
-    "name_class": "original"
+    "name_class": "original",
+    "tu": "src/main/traverse.c",
+    "witness": {
+     "public": "traversal_load_",
+     "site": 4306475,
+     "target": 5713124
+    }
    },
    "name_class": "original",
    "tu": "src/main/traverse.c",
@@ -26572,14 +26587,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004d3a3c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/main.c",
-   "provenance": "promote / src/main/main.c",
-   "evidence": "src/main/main.c event_loop_ field 00401cc8, addend 00000000",
+   "provenance": "bind2 / D40 identity only, review proposal",
+   "evidence": "Seven event_loop_ HIGHLOW fields 00401cc8..00401d05. FNSTCW/FLDCW word accesses paired with dword load, store and OR 0xc00. Pinned D49a helpers distinguish this x87 scratch from fp_mode 004d1b54. Repeated in 3DFX and 95. No PC TU or non-alias claim. See research/bind2/REPORT.md.",
    "witness": {
     "public": "event_loop_",
     "site": 4201672,
     "target": 5061180
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004d3a3c",
+    "status": "hypothesis",
+    "tu": "src/main/main.c",
+    "provenance": "promote / src/main/main.c",
+    "evidence": "src/main/main.c event_loop_ field 00401cc8, addend 00000000",
+    "witness": {
+     "public": "event_loop_",
+     "site": 4201672,
+     "target": 5061180
+    }
    }
   },
   "fp_mode": {

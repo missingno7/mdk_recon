@@ -1,0 +1,99 @@
+collide_aliens 0x49001c 0x465fce
+fall_intro_view 0x490d34 0x4110e0
+fall_world_up 0x490d40 0x4123f8
+fans 0x572ce4 0x41b62b 0x41b637 0x41b642 0x41b654
+fp_control 0x4d3a3c 0x401cc8 0x401ccd 0x401ce9 0x401cef 0x401cf5 0x401cfb 0x401d05
+mortar_frames 0x491e4c 0x43e6d0
+movie_display_height 0x59a278 0x485c8f
+movie_display_width 0x59a69c 0x485c85
+movie_gradient_palette 0x59a280 0x487374
+00401cc6 fnstcw word ptr [0x4d3a3c]
+00401ccc mov eax, dword ptr [0x4d3a3c]
+00401cd1 mov edx, 0xf00
+00401cd6 and ah, 0xf0
+00401cd9 mov ecx, 1
+00401cde or ah, 0xf
+00401ce1 mov word ptr [0x4d1b54], dx
+00401ce8 mov dword ptr [0x4d3a3c], eax
+00401ced fldcw word ptr [0x4d3a3c]
+00401cf3 fnstcw word ptr [0x4d3a3c]
+00401cf9 or dword ptr [0x4d3a3c], 0xc00
+00401d03 fldcw word ptr [0x4d3a3c]
+0041b625 mov ebx, 0x900
+0041b62a mov eax, 0x572ce4
+0041b62f xor edx, edx
+0041b631 call 0x4793c0
+0041b636 mov edx, 0x572ce4
+0041b63b xor eax, eax
+0041b63d add edx, 0x48
+0041b640 mov dword ptr [eax + 0x572ce4], edx
+0041b646 add eax, 0x48
+0041b649 add edx, 0x48
+0041b64c cmp eax, 0x8b8
+0041b651 jne 0x41b640
+0041b653 mov eax, 0x572ce4
+0041b658 mov ecx, 0x520a84
+0041b65d mov ebx, 0x50
+0041b662 mov dword ptr [0x573f8c], eax
+00413a4f mov ecx, dword ptr [0x573f8c]
+00413a55 test ecx, ecx
+00413a57 je 0x413a7f
+00413a59 mov eax, ecx
+00413a5b mov ecx, dword ptr [ecx]
+00413a5d mov dword ptr [0x573f8c], ecx
+00413a63 test edx, edx
+00413a65 je 0x413a75
+00413a67 mov ecx, dword ptr [edx + 0x45e]
+00413a6d mov dword ptr [eax], ecx
+00413a6f mov dword ptr [edx + 0x45e], eax
+00472cac call 0x472ce4
+00472cb1 push 0x581e90
+00472cb6 mov esi, dword ptr [0x4922e8]
+00472cbc mov eax, dword ptr [0x4922f0]
+00472cc1 push esi
+00472cc2 mov ecx, dword ptr [eax]
+00472cc4 push eax
+00472cc5 call dword ptr [ecx + 0x18]
+00472e64 mov edx, 0x581e98
+00472e69 lea edi, [eax + 0x581e9c]
+00472e6f add edx, eax
+00472e71 movsd dword ptr es:[edi], dword ptr [esi]
+00472e72 movsd dword ptr es:[edi], dword ptr [esi]
+00472e73 movsd dword ptr es:[edi], dword ptr [esi]
+00472e74 movsd dword ptr es:[edi], dword ptr [esi]
+00472e75 add edx, 4
+00472e78 mov dword ptr [eax + 0x581e98], edx
+004123f3 test ebx, ebx
+004123f5 jne 0x4123fc
+004123f7 mov ebx, 0x490d40
+004123fc lea edi, [ebp - 0x34]
+004123ff mov esi, edx
+00412401 movsd dword ptr es:[edi], dword ptr [esi]
+00412402 movsd dword ptr es:[edi], dword ptr [esi]
+00412403 movsd dword ptr es:[edi], dword ptr [esi]
+00412404 lea eax, [ebp - 0x34]
+00412407 lea edi, [ebp - 0x40]
+0041240a mov esi, ebx
+0041240c lea edx, [ebp - 0x40]
+0041240f lea ebx, [ebp - 0x4c]
+00412412 movsd dword ptr es:[edi], dword ptr [esi]
+00412413 movsd dword ptr es:[edi], dword ptr [esi]
+00412414 movsd dword ptr es:[edi], dword ptr [esi]
+0x581e94 HIGHLOW targets 0 literal count in code 0
+0x581e95 HIGHLOW targets 0 literal count in code 0
+0x581e96 HIGHLOW targets 0 literal count in code 0
+0x581e97 HIGHLOW targets 0 literal count in code 0
+level_order 0x490030 (7, 6, 3, 4, 8, 5, 2, 1)
+mdk95 0x4999e8
+mdk3dfx 0x4909c8
+haze_blend 0x490d1c (0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 12, 18, 24, 48, 72, 96, 120, 144, 168, 192, 215, 230, 245, 255)
+mdk95 0x49a6dc
+mdk3dfx 0x49168c
+fall_intro_view 0x490d34 (0.0, 0.0, 0.0)
+fall_world_up 0x490d40 (0.0, 0.0, 1.0)
+mortar_frames 0x491e4c (28, 54, 64, 71, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127)
+mdk95 0x49b884
+mdk3dfx 0x4927d4
+mdkd3d x87 0x4d3a38 56 0x4d3a3c 7
+mdk95 x87 0x4a1e30 248 0x4a1e34 7
+mdk3dfx x87 0x4c4e88 56 0x4c4e8c 7

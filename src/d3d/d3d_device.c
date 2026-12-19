@@ -2,6 +2,7 @@
 #include <string.h>
 #include "mdk.h"
 #include "d3d_device.h"
+#include "win_types.h"
 
 /* Texture format constraints. */
 #define FORMAT_SQUARE_ONLY 0x10000

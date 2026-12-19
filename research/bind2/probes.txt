@@ -1,0 +1,42 @@
+device
+[('_DATA', 24, 4), ('_BSS', 84, 16)]
+[('_background', 0), ('_background_handle', 80)]
+prepared [('_DATA', '004922dc', 24), ('CONST', '00497fd8', 377), ('_BSS', '00581e40', 84)]
+devDWORD
+[('_DATA', 24, 4), ('_BSS', 88, 16)]
+[('_background', 0), ('_background_handle', 80), ('_data_00581e94', 84)]
+prepared [('_DATA', '004922dc', 24), ('CONST', '00497fd8', 377), ('_BSS', '00581e40', 88)]
+devshort
+[('_DATA', 24, 4), ('_BSS', 86, 16)]
+[('_background', 0), ('_background_handle', 80), ('_data_00581e94', 84)]
+prepared [('_DATA', '004922dc', 24), ('CONST', '00497fd8', 377), ('_BSS', '00581e40', 86)]
+devchar
+[('_DATA', 24, 4), ('_BSS', 85, 16)]
+[('_background', 0), ('_background_handle', 80), ('_data_00581e94', 84)]
+prepared [('_DATA', '004922dc', 24), ('CONST', '00497fd8', 377), ('_BSS', '00581e40', 85)]
+init
+[('_DATA', 24, 4), ('_BSS', 3064, 16)]
+[('_devices', 0), ('_main_batch', 2976), ('_suspended_batch', 3048), ('_is_software_device', 3052), ('_max_batch_vertices', 3056), ('_execute_buffer_bytes', 3060)]
+prepared [('_DATA', '004922f8', 24), ('_BSS', '00581e98', 3064), ('CONST', '00498154', 3290)]
+fonts
+[('_DATA', 8, 4), ('_BSS', 12, 16)]
+[('_fontbig', 0), ('_font8', 4), ('_fontsml', 8)]
+ValueError inconsistent data placement
+startup
+ValueError build\bind2\startup.c: ['numeric array blob', 'initialized byte array']
+fall
+ValueError build\bind2\fall.c: ['numeric array blob', 'initialized byte array']
+mortar
+ValueError build\bind2\mortar.c: ['numeric array blob']
+mode
+ValueError COFF: unsupported common or weak external
+gradient
+ValueError COFF: unsupported common or weak external
+fontorder
+[('_DATA', 8, 4), ('_BSS', 12, 16)]
+[('_fontsml', 0), ('_fontbig', 4), ('_font8', 8)]
+prepared [('CONST', '00493ff4', 104), ('_BSS', '00574420', 12), ('_DATA', '00490da4', 8)]
+screen
+[('_DATA', 0, 4), ('_BSS', 4, 16)]
+[('_screen', 0)]
+prepared [('_BSS', '00574430', 4)]
