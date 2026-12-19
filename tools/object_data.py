@@ -569,18 +569,54 @@ def bss_witness(fields, span=None, omit=None, evidence=None):
     raise ValueError("no second PUBDEF or full span")
 
 
+GAMEVARS = "src/main/gamevars.c"
+
+
+def shared_storage(img, db, objects, used):
+    """Check the storage-only D34 input separately from the D32 code partition.
+
+    The contribution replaces the old loading and streamer reservations.
+    No function, segment or object credit follows from this placement.
+    """
+    import gate
+    pin = load_json(ROOT/"research/idata1/inputs.json")["sources"][GAMEVARS]
+    mod, stamp = gate.compile_checked(ROOT/GAMEVARS, GAMEVARS, "base")
+    rec = dict(va="00501474", size=470943, section=".bss", sites=[])
+    if (pin["sha256"] != stamp["source_sha256"] or pin.get("storage_only") is not True
+            or pin["profile"] != "wcc386" or mod.fixups
+            or [s.name for s in mod.segments if s and s.size] != ["_BSS"]
+            or bss_shape(img, mod, rec, used) != 4):
+        raise ValueError("changed GAMEVARS contribution")
+    base = int(rec["va"], 16)
+    names = {n for n,_,_,_ in mod.publics}
+    if (len(names) != len(mod.publics) or len(names) != 20
+            or any(n in names for m,_ in objects.values() for n,_,_,local in m.publics if not local)):
+        raise ValueError("missing or duplicate GAMEVARS public")
+    for name,i,x,local in mod.publics:
+        if (local or mod.segments[i].name != "_BSS" or not 0 <= x < rec["size"]
+                or db.status.get(name) != "confirmed" or db.kinds.get(name) != "data"
+                or db[name] != base+x):
+            raise ValueError("unconfirmed GAMEVARS placement "+name)
+    reserve(used, GAMEVARS, {"_BSS":rec})
+    return (mod, stamp), rec
+
+
 def bss_order(objects, groups, strict, parts):
     """D34 order, cross-checked against the D32 partition. Never sort by proposed bases."""
     path = ROOT/"research/idata1/inputs.json"
-    if sha256_file(path)!="8ce05eb9be8d889be3ec00d833c22779ff65bda92334d6ef6d99d83b640728c0":
+    if sha256_file(path)!="89c3d4e9956eb84748343486fcaa7b01037735b22ddd37128f93e9029f815a3d":
         raise ValueError("review changed D34 order inputs")
     sources = load_json(path)["sources"]
     order = [t for t in sorted(sources,key=lambda t:sources[t]["first"]) if t in parts]
     paths = {Path(t).stem:t for t in objects}
+    if GAMEVARS in parts:
+        # findhit ends at 004148a8. Even fade's empty _BSS aligns to 16.
+        # Insert a storage step without changing the D32 code partition.
+        steps = list(groups.items())
+        steps.insert(list(groups).index("findhit")+1, ("gamevars", ()))
+        groups = dict(steps)
     if set(order)!=parts.keys() or order!=[paths[n] for n in groups if paths.get(n) in parts]:
         raise ValueError("D34 and TU partition disagree on BSS order")
-    # Frozen counterexamples from research/image1. Reserve both, grant neither.
-    quarantine = {"src/main/loading.c","src/main/streamer.c"}
     prior = cursor = None
     gap_open = False
     for name,vs in groups.items():
@@ -590,10 +626,6 @@ def bss_order(objects, groups, strict, parts):
         if tu not in parts:
             continue
         r = parts[tu]
-        if tu in quarantine:
-            r["errors"].append("known link-order inversion")
-            gap_open = True
-            continue
         if r["errors"]:
             # Even an unplaced SEGDEF needs room between its bounding records.
             if cursor is not None:
@@ -619,12 +651,16 @@ def bss_order(objects, groups, strict, parts):
 
 def d39(img, db, state, objects, strict, groups):
     """Derive every discharge from this replay, without reading saved D39 evidence."""
-    fields = bss_fields(objects,strict.rows,db)
     parts = {}
     used = [(p["va"],p["va"]+p["size"],p["member"]) for p in strict.runtime["placements"]
             if p["segment"]=="_BSS"]
     for tu,entry in state["tus"].items():
         reserve(used,tu,entry.get("data",{}))
+    # Reduced single-unit controls have no GAMEVARS interval.
+    if "findhit" in groups:
+        shared, record = shared_storage(img, db, objects, used)
+        objects = {**objects, GAMEVARS:shared}
+    fields = bss_fields(objects,strict.rows,db)
     for tu,(m,_) in objects.items():
         segments = [s for s in m.segments if s and s.name=="_BSS" and s.size]
         if not segments:
@@ -632,7 +668,7 @@ def d39(img, db, state, objects, strict, groups):
         if len(segments)!=1 or segments[0].align not in OMF_ALIGNMENT:
             raise ValueError(f"{tu}: ambiguous D39 contribution or alignment")
         seg, = segments
-        rec = state["tus"][tu].get("data",{}).get("_BSS")
+        rec = record if tu == GAMEVARS else state["tus"][tu].get("data",{}).get("_BSS")
         part = parts[tu] = dict(size=seg.size,alignment=OMF_ALIGNMENT[seg.align],
                                 fields=fields[tu],errors=[],users={},span=None)
         if not rec:
@@ -655,6 +691,11 @@ def d39(img, db, state, objects, strict, groups):
             except ValueError as exc:
                 r["errors"].append(str(exc))
 
+    if GAMEVARS in parts:
+        r = parts[GAMEVARS]
+        witnessed = {f["symbol"] for f in r["fields"] if f.get("anchor")}
+        if r["errors"] or len(witnessed) != 20:
+            raise ValueError(f"GAMEVARS: {len(witnessed)} witnessed starts, {r['errors']}")
     newly, records = [], {}
     for va in sorted(strict.pending):
         tu,row = strict.rows[va]

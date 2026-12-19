@@ -50609,17 +50609,26 @@
   "streamers": {
    "va": "00501574",
    "kind": "data",
-   "status": "label",
-   "evidence": "research/crosswalk/globals.csv#00501574 streamers high | MAIN.SYM streamers via research/crosswalk/ | 00439006..00439049 clears 0x18d00, links 64 x 0x634, PS 32 x 0x634 | shared users 1 (of 1 PS and 1 PC mapped) STREAMER_InitStreamers",
-   "provenance": "original",
+   "status": "confirmed",
+   "evidence": "STREAMER_InitStreamers_ clears 0x18d00 bytes at 0043900c, links 64 records at stride 0x634 and sets firstfreestreamer. The last link at 0043904b is base + 63 * 0x634. PS1 MAIN.SYM has streamers with the same stride. Both PC siblings preserve its offset between control and stream (research/data1/gamevars.csv). Original PC object ownership is inferred.",
+   "provenance": "MAIN.SYM and MDKD3D, layout / D40 identity only",
    "aliases": [],
    "previous": {
     "va": "00501574",
     "kind": "data",
-    "status": "original-candidate",
-    "evidence": "MAIN.SYM streamers via research/crosswalk/ | 00439006..00439049 clears 0x18d00, links 64 x 0x634, PS 32 x 0x634 | shared users 1 (of 1 PS and 1 PC mapped) STREAMER_InitStreamers",
-    "provenance": "research/crosswalk high",
-    "aliases": []
+    "status": "label",
+    "evidence": "research/crosswalk/globals.csv#00501574 streamers high | MAIN.SYM streamers via research/crosswalk/ | 00439006..00439049 clears 0x18d00, links 64 x 0x634, PS 32 x 0x634 | shared users 1 (of 1 PS and 1 PC mapped) STREAMER_InitStreamers",
+    "provenance": "original",
+    "aliases": [],
+    "previous": {
+     "va": "00501574",
+     "kind": "data",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM streamers via research/crosswalk/ | 00439006..00439049 clears 0x18d00, links 64 x 0x634, PS 32 x 0x634 | shared users 1 (of 1 PS and 1 PC mapped) STREAMER_InitStreamers",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "name_class": "original"
    },
    "name_class": "original"
   },

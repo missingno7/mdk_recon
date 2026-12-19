@@ -1316,3 +1316,25 @@ Also: fall_intro_view and fall_world_up (blocked behind haze_blend) defined in f
 conversion biases after tripnts (4900f0, 1.5*2^23 and 1.5*2^36 as floats; only MDK95 reads them); their historical
 owner is unresolved. Pending 72 -> 69; tools/baseline.py diff: 78 gains, 0 losses.
 
+## D64 (owner approved 2026-12-19) Shared storage unit GAMEVARS; seven inputs added to the frozen link order
+
+Integrated from research/layout (candidates/layout/manifest.json, dry_run.py).
+- **src/main/gamevars.c** defines the 20 shared storage objects at [00501474, 00574413) (memblock, control, streamers,
+  stream, fall, enemies, aliens, fans, menu_palette, light_luts, firstfreestreamer, camera, damp_loc, free_alien,
+  bullets, free_fan, loading, cddata, quit_game, player). **Proven:** every start, size and order (MDKD3D, MDK95 and
+  MDK3DFX reference every start; relative offsets agree), the 4-byte alignment, the single contribution. **Inferred:**
+  that these were one unit, its name (after PS1 GAMEVARS.CPP), its membership and its place in the original source.
+  It is a data-only input: D39 recompiles the pinned unit, reserves it against every other contribution and places it
+  after findhit (`storage_only`, ordering key only; no code address or function is assigned). The 120 code units and D32
+  membership are unchanged; the old loading and streamers reservations and their inversion exceptions are retired.
+- **D34 order:** the 114 frozen inputs keep their relative order; seven inputs are inserted at the positions the image
+  evidences (draw_effect, gamevars, loadbsp, processor, password_shift, setupob, strikean); swapping any of them with
+  its successor moves a start away from its original address. Only the input digest and first-module ranks change in
+  order.json; .idata stays exact.
+- Storage now owned by source: the three font pointers in gf_text.c, screen and materials alignment from the Windows
+  type (D47) in gfx_rle.c and loadmats.c, the stream light material grouped with the streamer data (inferred), clip600's
+  paragraph alignment declared before the flat model. play/st1.c and st2.c are gone; 42 duplicate definitions and 12
+  unused aliases left play/. The port compiles gamevars.c instead of its own copies.
+- Result: pending 69 -> 65, D39 285 discharges over 42 placements; whole-image differing bytes 592,033 -> 142,694
+  (research/layout/REPORT.md); tools/baseline.py diff: 89 gains, 0 losses.
+

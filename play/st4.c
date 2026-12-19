@@ -3,28 +3,11 @@
 #include "../src/movie/mve_internal.h"
 #include "../src/movie/mve_player.h"
 
-/* MAIN.CPP has a short here, but event_loop is the sole PC witness. */
-unsigned short fp_mode;
 /* FISTP scratch lies outside the fall_3d contribution. */
 float inasm_fistp_temp;
 /* The other x87 slot is outside main despite its use by event_loop. */
 unsigned fp_control;
 
-/* The stream texture is the only known PUBLIC between state_scale and timer. */
-matdef stream_light;
-
-/* Only DAMP_HandleSliding stores the X component. Its identity is provisional. */
-float slide_slope_x;
-/* The Y component has the same single-function evidence. */
-float slide_slope_y;
-/* The angle follows both slopes, with no independent owner witness. */
-float slide_heading;
-
-void __cdecl movie_setup_noop(void);
-void __cdecl movie_write_palette(const byte *, unsigned, unsigned);
-
-/* 499cc8..499f0c precedes the movie signature. Keep the initialized
- * sequence together until the library member boundaries are known. */
 /* Setup, player and context share the flags. */
 int movie_video_flags = 0;
 /* Player chooses the divisor read by the assembly presenter. */
@@ -64,37 +47,6 @@ short movie_dpcm_delta[256] = {
     -16, -15, -14, -13, -12, -11, -10, -9,
     -8, -7, -6, -5, -4, -3, -2, -1,
 };
-/* Player creates surfaces and context checks the same interface. */
-IDirectDraw *movie_direct_draw = 0;
-/* Setup and player both query the timer latch. */
-int movie_timer_started = 0;
-/* Only player uses this provisional frame latch. */
-int movie_drop_frame = 0;
-/* Only player consumes the previous drop decision. */
-int movie_previous_frame_dropped = 0;
-/* Setup supplies the interface used by player. */
-IDirectSound *movie_direct_sound = 0;
-/* Only player refers to the playback buffer. */
-IDirectSoundBuffer *movie_sound_buffer = 0;
-/* Player and context exchange the current surface. */
-IDirectDrawSurface *movie_surface = 0;
-/* Both members also exchange the reference surface. */
-IDirectDrawSurface *movie_previous_surface = 0;
-/* Setup supplies the cdecl no-op invoked by player until registration. */
-MovieShow movie_show_callback = (MovieShow)movie_setup_noop;
-/* Setup and player both change the mode latch. */
-int movie_mode_initialized = 1;
-/* The mode number is still a player-only hypothesis. */
-int movie_current_mode = 0;
-/* Setup can replace the assembly default used by player. */
-MoviePalette movie_palette_callback = movie_write_palette;
-/* Only player references the hold latch. */
-int movie_held = 0;
-/* Only player tests the preparation latch. */
-int movie_prepared = 0;
-/* Only player checks the decoder protection latch. */
-int movie_decoder_unprotected = 0;
-
 /* The movie library's uninitialized externals follow CRT storage.
  * The MSVC profile emits COMMONs, which give no defining section. */
 

@@ -1,0 +1,170 @@
+unit,name,linked,references,consumers,reason
+play/st3.c,_remap_bias,004939a4,1,src/asm/pixel_remap.asm,"490010. The two bias loads agree in value, but no C owner precedes sprite_draw."
+play/st3.c,_stereo_eye,004939a8,10,src/main/hud.c src/main/message.c src/main/tr_bull.c src/main/tr_damp.c src/main/traverse.c,"490018. Several renderers read this eye selector, none owns the full startup block."
+play/st3.c,_collide_aliens,004939ac,1,src/main/tr_damp.c,"49001c. Only push_damp reads this provisional flag, outside the startup unit."
+play/st3.c,_game_version,004939b0,1,src/main/optperf.c,"490020. The sole format argument proves the string, not ownership of the following zero word."
+play/st3.c,_cheat_mask,004939b4,7,src/main/main.c src/main/password.c src/main/traverse.c,"490028. Shared by main, password and traverse before the level table."
+play/st3.c,_code_pending,004939b8,11,src/main/main.c src/main/password.c src/main/traverse.c,49002c. The same three units use this latch without a separate placement witness.
+play/st3.c,_reverse_bsp_order,004939bc,1,src/main/drawbsp.c,"490c80. The drawbsp reader precedes drawobj, while this flag follows drawobj data."
+play/st3.c,_raster_bias,004939c0,1,src/asm/raster_float.asm,"490c90. Only the raster assembler reads this second copy, with no producer fixup."
+play/st3.c,_named_parts,004939c4,4,src/main/fall_3d.c,490ca4. One slot per non-null oba_names entry. No accepted byte table before oba_names.
+play/st3.c,_radar_ring,004939db,2,src/main/fall_3d.c,490d4c. Only the radar loop uses this ring beyond the view vectors.
+play/st3.c,_null_uv,00493a0b,18,src/main/drawbsp.c src/main/streamer.c src/main/traverse.c,"490d9c. Shared by drawbsp, streamer and traverse outside their anchored data."
+play/st3.c,_bsp_message,00493a13,2,src/main/traverse.c,490e2c. The BSP text spans the gap between the provisional radius and the camera keys.
+play/st3.c,_camera_keys,00493a34,21,src/main/traverse.c,490e4c. Only the sniper interpolation loop reads these keys beyond the text buffer.
+play/st3.c,_english_keys,00493aa4,1,src/main/optkey.c,4911d0. Only map_item selects this layout. No byte-array contribution is accepted in optkey.
+play/st3.c,_french_keys,00493b24,1,src/main/optkey.c,491250. Only map_item selects this layout. No byte-array contribution is accepted in optkey.
+play/st3.c,_german_keys,00493ba4,1,src/main/optkey.c,4912d0. Only map_item selects this layout. No byte-array contribution is accepted in optkey.
+play/st3.c,_save_name,00493c24,13,src/main/optsave.c,491394. optsave edits nine bytes but has no accepted initialized character array.
+play/st3.c,_strikeCylinder,00493c2d,2,src/main/tr_alien.c,491e88. The cylinder follows the unplaced thumper table beyond tr_alien data.
+play/st3.c,_extended_scan_codes,00493c39,2,src/share/winkeys.c,"4921fc. Both keyboard paths use this map after key_bits, outside the accepted byte tables."
+play/st3.c,_window_class,00493cb9,3,src/share/window.c,4922bc. Registration needs its own MDK string past the accepted window contribution.
+play/st3.c,_window_title,00493cbd,2,src/share/window.c,4922c0. Window creation uses a separate title beyond the class string.
+play/st3.c,_build_date,00493cc4,0,,4923e4. No code reader identifies the owner of the date pointer after finish.
+play/st3.c,_build_time,00493cc8,0,,"4923e8. The next HIGHLOW refers to the time, also without a code reader."
+play/st4.c,_movie_video_flags,00493ccc,13,src/movie/mve_context.c src/movie/mve_player.c src/movie/mve_setup.c,"Setup, player and context share the flags."
+play/st4.c,_movie_display_mode,00493cd0,9,src/asm/mve_decode.asm src/movie/mve_player.c,Player chooses the divisor read by the assembly presenter.
+play/st4.c,_movie_dpcm_delta,00493cd4,3,src/asm/mve_decode.asm,"The decoder imports this signed word table, with no C-side reference."
+play/st4.c,_movie_pixel_translation,00599974,4,src/asm/mve_decode.asm,Only assembly lookups index this table by an unsigned byte.
+play/st4.c,_movie_gradient_palette,00599b74,1,src/movie/mve_player.c,One callback argument in player identifies this second palette.
+play/st4.c,_movie_palette_data,00599e74,9,src/asm/mve_decode.asm src/movie/mve_player.c,Player and assembly update the same table of RGB triples.
+play/st4.c,_movie_audio_positions,0059a174,3,src/movie/mve_player.c,Both ends of the 60-entry ring are in player.
+play/st4.c,_movie_display_height,0059a264,1,src/movie/mve_setup.c,This second height has just one store in setup.
+play/st4.c,_movie_control,0059a268,3,src/movie/mve_player.c,"Registration and invocation are both in player, with no local section."
+play/st4.c,_movie_bank_size,0059a26c,5,src/asm/mve_decode.asm src/movie/mve_setup.c,Setup supplies the bank size read in assembly.
+play/st4.c,_movie_banks_per_window,0059a270,6,src/asm/mve_decode.asm src/movie/mve_setup.c,Setup computes this quotient for the presenter.
+play/st4.c,_movie_bank_window,0059a274,5,src/asm/mve_decode.asm src/movie/mve_setup.c,The setup argument and the decoder's window lack a shared owner record.
+play/st4.c,_movie_bank_callback,0059a278,15,src/asm/mve_decode.asm src/movie/mve_setup.c,The assembly bank calls use the pointer registered in setup.
+play/st4.c,_movie_display_width,0059a27c,1,src/movie/mve_setup.c,This second width has just one store in setup.
+play/st4.c,_fp_control,0059a280,7,src/main/main.c,The other x87 slot is outside main despite its use by event_loop.
+play/st4.c,_movie_bank_overlap,0059a284,15,src/asm/mve_decode.asm src/movie/mve_setup.c,Setup and the decoder share this overlap count.
+play/st4.c,_inasm_fistp_temp,0059a288,56,src/main/fall_3d.c,FISTP scratch lies outside the fall_3d contribution.
+play/st4.c,_movie_display_pitch,0059a28c,12,src/asm/mve_decode.asm src/movie/mve_setup.c,Setup scales the pitch read by the assembly presenter.
+play/st4.c,_movie_screen_segment,0059a290,9,src/asm/mve_decode.asm src/movie/mve_setup.c,Setup stores a dword and the presenter reads its low byte.
+play/st4.c,_movie_bank_aperture,0059a294,11,src/asm/mve_decode.asm src/movie/mve_setup.c,Setup computes the aperture used by the assembly bank code.
+play/st4.c,_movie_decoder_buffer,0059a298,2,src/movie/mve_context.c,Only context saves and restores the opaque allocation.
+play/st4.c,_movie_high_color,0059a29c,12,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,"Context, player and decoder all use this format flag."
+play/st4.c,_movie_bank_switch,0059a2a0,4,src/movie/mve_player.c src/movie/mve_setup.c,Setup registers the switch routine called by player.
+play/st4.c,_movie_audio_write_pos,0059a2a4,10,src/movie/mve_player.c,Only player tracks the output byte offset.
+play/st4.c,_movie_audio_caps,0059a2a8,14,src/movie/mve_player.c,"GetCaps fixes the record size, but only player uses it."
+play/st4.c,_movie_audio_16bit,0059a2bc,2,src/movie/mve_player.c,"Player selects sample width, with no independent section witness."
+play/st4.c,_movie_audio_packet_bytes,0059a2c0,3,src/movie/mve_player.c,Only player computes and consumes the audio lead.
+play/st4.c,_movie_audio_write_index,0059a2c4,6,src/movie/mve_player.c,Player alone advances the ring tail.
+play/st4.c,_movie_audio_stereo,0059a2c8,2,src/movie/mve_player.c,The format flag has only audio configuration and decode sites in player.
+play/st4.c,_movie_audio_compressed,0059a2cc,2,src/movie/mve_player.c,Only the audio path in player uses the compression flag.
+play/st4.c,_movie_audio_read_index,0059a2d0,9,src/movie/mve_player.c,Player alone advances the ring head.
+play/st4.c,_movie_screen_height,0059a2d4,3,src/movie/mve_player.c src/movie/mve_setup.c,Setup writes the height used for presentation by player.
+play/st4.c,_movie_screen_width,0059a2d8,3,src/movie/mve_player.c src/movie/mve_setup.c,Setup writes the width used for presentation by player.
+play/st4.c,_movie_previous_pixels,0059a2dc,12,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,The previous frame pointer is likewise exchanged with context.
+play/st4.c,_movie_pixels,0059a2e0,20,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,All three frame users reference the current pixel pointer.
+play/st4.c,_movie_width_bytes,0059a2e4,89,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,Player computes this stride for context and the decoder.
+play/st4.c,_movie_change_x_bytes,0059a2e8,16,src/asm/mve_decode.asm src/movie/mve_player.c,Player and decoder address the horizontal byte offset independently.
+play/st4.c,_movie_change_rows,0059a2ec,10,src/asm/mve_decode.asm src/movie/mve_player.c,Both presentation paths consume the decoder's row count.
+play/st4.c,_movie_track_mask,0059a2f0,3,src/movie/mve_player.c,Only player selects tracks.
+play/st4.c,_movie_last_block_offset,0059a2f4,8,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,Context preserves this decoder offset computed by player.
+play/st4.c,_movie_change_y,0059a2f8,17,src/asm/mve_decode.asm src/movie/mve_player.c,Player reads the decoder's vertical offset.
+play/st4.c,_movie_dst_x,0059a2fc,4,src/movie/mve_player.c,Player prepares and presents X without another member witness.
+play/st4.c,_movie_dst_y,0059a300,4,src/movie/mve_player.c,Player prepares and presents Y without another member witness.
+play/st4.c,_movie_block_skip_bytes,0059a304,17,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,"Player, context and decoder share the skip distance."
+play/st4.c,_movie_chunk_data,0059a308,3,src/movie/mve_player.c,The opcode loop uses a COMMON pointer with no section anchor.
+play/st4.c,_movie_chunk_offset,0059a30c,3,src/movie/mve_player.c,The opcode loop alone tracks this cursor.
+play/st4.c,_movie_block_rows_bytes,0059a310,10,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,"Player, context and decoder share the block row increment."
+play/st4.c,_movie_change_width_bytes,0059a314,17,src/asm/mve_decode.asm src/movie/mve_player.c,"Decoder publishes a width for player, without a section definition."
+play/st4.c,_movie_chunk,0059a318,6,src/movie/mve_context.c src/movie/mve_player.c,Player updates this header and context saves it separately.
+play/st4.c,_movie_height,0059a31c,9,src/movie/mve_context.c src/movie/mve_player.c,Height in pixels is shared by context and player.
+play/st4.c,_movie_stream,0059a320,4,src/movie/mve_context.c src/movie/mve_player.c,Context and player exchange this handle separately from the input buffer.
+play/st4.c,_movie_display_59a8c0,0059a324,2,src/asm/mve_decode.asm src/movie/mve_player.c,Player computes the row remainder used by the assembly presenter.
+play/st4.c,_movie_clock_deadline,0059a328,5,src/movie/mve_player.c src/movie/mve_setup.c,Player advances the deadline queried in setup.
+play/st4.c,_movie_frames_shown,0059a32c,3,src/movie/mve_player.c,Player alone counts displayed frames.
+play/st4.c,_movie_clock_period,0059a330,9,src/movie/mve_player.c,Player alone uses the timer period.
+play/st4.c,_movie_frames_dropped,0059a334,3,src/movie/mve_player.c,Player alone counts drops.
+play/st4.c,_movie_alloc,0059a338,5,src/movie/mve_context.c src/movie/mve_player.c src/movie/mve_setup.c,Setup registers the allocator. Both context and player call it.
+play/st4.c,_movie_read,0059a33c,4,src/movie/mve_context.c src/movie/mve_player.c src/movie/mve_setup.c,Setup sets the reader and context switches it.
+play/st4.c,_movie_input_buffer,0059a340,5,src/movie/mve_context.c src/movie/mve_player.c src/movie/mve_setup.c,All three library members use this descriptor.
+play/st4.c,_movie_free,0059a34c,4,src/movie/mve_context.c src/movie/mve_setup.c,Setup and context both release allocations.
+play/st4.c,_movie_blocks_high,0059a350,3,src/movie/mve_context.c src/movie/mve_player.c,The height in blocks has separate player and context references.
+play/st4.c,_movie_field_count,0059a351,22,src/asm/mve_decode.asm src/movie/mve_context.c src/movie/mve_player.c,Context saves the byte that controls assembly field stepping.
+play/st4.c,_movie_blocks_wide,0059a352,3,src/movie/mve_context.c src/movie/mve_player.c,Context and player exchange this byte separately from the height.
+play/views.c,_zoom,0057391c,6,src/main/3d_sound.c src/main/chunks.c src/main/muse5.c,Readers need _zoom for _camera + 48. No separate storage.
+play/views.c,_scale_clip_width,0057392c,1,src/share/blit_scale.c,Readers need _scale_clip_width for _camera + 64. No separate storage.
+play/views.c,_scale_clip_height,00573930,1,src/share/blit_scale.c,Readers need _scale_clip_height for _camera + 68. No separate storage.
+play/views.c,_damp_vpn,005739f0,3,src/main/tr_alien.c src/main/traverse.c,Readers need _damp_vpn for _damp_loc + 48. No separate storage.
+play/views.c,_damp_arena,00573a0c,16,src/main/endlev.c src/main/tr_bull.c src/main/traverse.c,Readers need _damp_arena for _damp_loc + 76. No separate storage.
+play/views.c,_damp_enemies,00573a2c,2,src/main/tr_damp.c,Readers need _damp_enemies for _damp_loc + 108. No separate storage.
+play/views.c,_damp_firing,00573a38,3,src/main/endlev.c src/main/traverse.c,Readers need _damp_firing for _damp_loc + 120. No separate storage.
+play/views.c,_damp_snipergo,00573a64,1,src/main/tr_damp.c,Readers need _damp_snipergo for _damp_loc + 164. No separate storage.
+play/views.c,_damp_arenashow,00573a68,7,src/main/endlev.c src/main/tr_bull.c src/main/traverse.c,Readers need _damp_arenashow for _damp_loc + 168. No separate storage.
+play/views.c,_damp_arenashowon,00573a6c,3,src/main/endlev.c src/main/traverse.c,Readers need _damp_arenashowon for _damp_loc + 172. No separate storage.
+play/views.c,_damp_anim,00573a70,1,src/main/tr_damp.c,Readers need _damp_anim for _damp_loc + 176. No separate storage.
+play/views.c,_damp_sshakex,00573abc,1,src/main/traverse.c,Readers need _damp_sshakex for _damp_loc + 252. No separate storage.
+play/views.c,_damp_sshakey,00573ac0,1,src/main/traverse.c,Readers need _damp_sshakey for _damp_loc + 256. No separate storage.
+play/views.c,_view_active,00573acc,2,src/main/tr_damp.c,Readers need _view_active for _damp_loc + 268. No separate storage.
+play/views.c,_exit_alarm_ticks,00573af0,1,src/main/tr_alien.c,Readers need _exit_alarm_ticks for _damp_loc + 304. No separate storage.
+play/views.c,_g_current_arena,00573af4,2,src/main/traverse.c,Readers need _g_current_arena for _damp_loc + 308. No separate storage.
+play/views.c,_damp_mat_loading,00573b00,7,src/main/endlev.c src/main/tr_bull.c src/main/traverse.c,Readers need _damp_mat_loading for _damp_loc + 320. No separate storage.
+play/views.c,_corridor_loading,00573b04,3,src/main/traverse.c,Readers need _corridor_loading for _damp_loc + 324. No separate storage.
+play/views.c,_damp_varflags,00573b5c,1,src/main/endlev.c,Readers need _damp_varflags for _damp_loc + 412. No separate storage.
+play/views.c,_level_over,00573b60,1,src/main/endlev.c,Readers need _level_over for _damp_loc + 416. No separate storage.
+play/views.c,_last_white_flash,00573b6c,2,src/main/traverse.c,Readers need _last_white_flash for _damp_loc + 428. No separate storage.
+play/views.c,_last_red_flash,00573b74,2,src/main/traverse.c,Readers need _last_red_flash for _damp_loc + 436. No separate storage.
+play/views.c,_ledge_state,00573b8c,1,src/main/password.c,Readers need _ledge_state for _damp_loc + 460. No separate storage.
+play/views.c,_g_arena_palette_count,00573b90,1,src/main/traverse.c,Readers need _g_arena_palette_count for _damp_loc + 464. No separate storage.
+play/views.c,_invulnerable_time,00573bd4,1,src/main/fall_3d.c,Readers need _invulnerable_time for _damp_loc + 532. No separate storage.
+play/views.c,_teethInFlight,00573c1c,1,src/main/traverse.c,Readers need _teethInFlight for _damp_loc + 604. No separate storage.
+play/views.c,_damp_controlalien,00573c30,2,src/main/traverse.c,Readers need _damp_controlalien for _damp_loc + 624. No separate storage.
+play/views.c,_draw_flags,00573c34,1,src/main/traverse.c,Readers need _draw_flags for _damp_loc + 628. No separate storage.
+play/views.c,_fire_ticks,00573c3c,3,src/main/options.c src/main/traverse.c,Readers need _fire_ticks for _damp_loc + 636. No separate storage.
+play/views.c,_on_target_ticks,00573c40,2,src/main/traverse.c,Readers need _on_target_ticks for _damp_loc + 640. No separate storage.
+play/views.c,_rounds_fired,00573c44,1,src/main/options.c,Readers need _rounds_fired for _damp_loc + 644. No separate storage.
+play/views.c,_headshots,00573c4c,1,src/main/options.c,Readers need _headshots for _damp_loc + 652. No separate storage.
+play/views.c,_cutscene,00573c60,1,src/main/muse5.c,Readers need _cutscene for _damp_loc + 672. No separate storage.
+play/views.c,_health_bar_seconds,00573c74,6,src/main/traverse.c,Readers need _health_bar_seconds for _damp_loc + 692. No separate storage.
+play/views.c,_health_bar_object,00573c78,3,src/main/traverse.c,Readers need _health_bar_object for _damp_loc + 696. No separate storage.
+play/views.c,_teleport_angle,00573c90,1,src/main/traverse.c,Readers need _teleport_angle for _damp_loc + 720. No separate storage.
+play/views.c,_skill,0057423e,7,src/main/fall_3d.c src/main/tr_pick.c src/main/traverse.c,Readers need _skill for _cddata + 650. No separate storage.
+play/views.c,_brightness,00574242,7,src/d3d/palette.c,Readers need _brightness for _cddata + 654. No separate storage.
+play/views.c,_forcepcorrect,00574246,2,src/main/tr_damp.c,Readers need _forcepcorrect for _cddata + 658. No separate storage.
+play/views.c,_game_state,00574262,20,src/main/fall_3d.c src/main/intro.c src/main/optload.c src/main/optperf.c src/main/tr_pick.c src/main/traverse.c,Readers need _game_state for _quit_game + 4. No separate storage.
+play/views.c,_menu_mode,00574263,3,src/main/optload.c src/main/optperf.c,Readers need _menu_mode for _quit_game + 5. No separate storage.
+play/views.c,_level_index,00574268,3,src/main/savegame.c src/main/traverse.c,Readers need _level_index for _quit_game + 10. No separate storage.
+play/views.c,_town_ticks,00574270,4,src/main/savegame.c src/main/traverse.c,Readers need _town_ticks for _quit_game + 18. No separate storage.
+play/views.c,_town_duration,00574274,4,src/main/savegame.c src/main/traverse.c,Readers need _town_duration for _quit_game + 22. No separate storage.
+play/views.c,_last_time_left,00574278,4,src/main/savegame.c src/main/traverse.c,Readers need _last_time_left for _quit_game + 26. No separate storage.
+play/views.c,_timer_mode,0057427c,4,src/main/optperf.c src/main/timer.c,Readers need _timer_mode for _quit_game + 30. No separate storage.
+play/views.c,_camera_noroll,00574284,3,src/main/drawbsp.c src/main/traverse.c,Readers need _camera_noroll for _quit_game + 38. No separate storage.
+play/views.c,_tri_is_floor,00574288,5,src/main/chunks.c src/main/drawbsp.c src/main/optperf.c src/share/drawobj.c,Readers need _tri_is_floor for _quit_game + 42. No separate storage.
+play/views.c,_scope_view,0057428c,8,src/main/muse5.c src/main/savegame.c src/main/traverse.c,Readers need _scope_view for _quit_game + 46. No separate storage.
+play/views.c,_illegal_demo,005742a0,1,src/main/keys.c,Readers need _illegal_demo for _quit_game + 66. No separate storage.
+play/views.c,_drawscreen,005742a4,11,src/main/drawbsp.c src/main/stream.c src/main/timer.c src/main/traverse.c,Readers need _drawscreen for _quit_game + 70. No separate storage.
+play/views.c,_frame_count,005742a8,2,src/main/savegame.c,Readers need _frame_count for _quit_game + 74. No separate storage.
+play/views.c,_cheat_mode,005742b8,2,src/main/tr_alcmd.c src/main/traverse.c,Readers need _cheat_mode for _quit_game + 90. No separate storage.
+play/views.c,_double_buffered,005742d8,8,src/main/ddraw.c src/main/traverse.c src/main/winvideo.c,Readers need _double_buffered for _quit_game + 122. No separate storage.
+play/views.c,_effects_detail,005742dc,3,src/main/tr_alien.c src/main/traverse.c,Readers need _effects_detail for _quit_game + 126. No separate storage.
+play/views.c,_blink_counter,005742e8,2,src/main/savegame.c,Readers need _blink_counter for _quit_game + 138. No separate storage.
+play/views.c,_hotkeys_enabled,005742ec,3,src/main/tr_damp.c,Readers need _hotkeys_enabled for _quit_game + 142. No separate storage.
+play/views.c,_travname,005742f4,8,src/main/traverse.c,Readers need _travname for _quit_game + 150. No separate storage.
+play/views.c,_debug_enabled,005742f8,1,src/main/tr_alcmd.c,Readers need _debug_enabled for _quit_game + 154. No separate storage.
+play/views.c,_sky_mode,00574304,7,src/main/savegame.c src/main/tr_damp.c src/main/traverse.c,Readers need _sky_mode for _quit_game + 166. No separate storage.
+play/views.c,_stereo_enabled,00574314,2,src/main/fall_3d.c src/main/stream.c,Readers need _stereo_enabled for _quit_game + 182. No separate storage.
+play/views.c,_stereo,00574318,13,src/main/fall_3d.c src/main/tr_bull.c src/main/tr_damp.c src/main/traverse.c,Readers need _stereo for _quit_game + 186. No separate storage.
+play/views.c,_super_chain_ticks,005743ef,3,src/main/traverse.c,Readers need _super_chain_ticks for _player + 203. No separate storage.
+play/views.c,_town_flags,0057440f,1,src/main/endlev.c,Readers need _town_flags for _player + 235. No separate storage.
+play/views.c,_scope_main,00574ae4,2,src/main/main.c src/main/strikean.c,Readers need _scope_main for _scope_main_bitmap + 0. No separate storage.
+play/views.c,_g_dti,00574aec,1,src/main/password.c,Readers need _g_dti for _level_dti + 0. No separate storage.
+play/views.c,_g_frame_ticks,00491b5c,1,src/main/tr_bull.c,Readers need _g_frame_ticks for _g_timing + 4. No separate storage.
+play/views.c,_g_frame_dt_ticks,00491b64,4,src/main/tr_alien.c,Readers need _g_frame_dt_ticks for _g_timing + 12. No separate storage.
+play/views.c,_g_frame_dt,00491b68,9,src/d3d/optd3d.c src/main/fan.c src/main/tr_alien.c,Readers need _g_frame_dt for _g_timing + 16. No separate storage.
+play/views.c,_palette_changed,00491f53,1,src/main/traverse.c,Readers need _palette_changed for _palette_effect + 3. No separate storage.
+play/views.c,_input_active,0057ea14,1,src/main/traverse.c,Readers need _input_active for _live_joystick + 4. No separate storage.
+play/views.c,_left_key,0057ea40,2,src/main/optutil.c,Readers need _left_key for _keys + 16. No separate storage.
+play/views.c,_right_key,0057ea44,2,src/main/optutil.c,Readers need _right_key for _keys + 20. No separate storage.
+play/views.c,_up_key,0057ea48,2,src/main/optutil.c,Readers need _up_key for _keys + 24. No separate storage.
+play/views.c,_down_key,0057ea4c,2,src/main/optutil.c,Readers need _down_key for _keys + 28. No separate storage.
+play/views.c,_escape_key,0057ea50,14,src/d3d/d3d_init.c src/d3d/optd3d.c src/main/cdcheck.c src/main/error.c src/main/optdispl.c src/main/optjoy.c src/main/optkey.c src/main/optmenu.c src/main/optmouse.c src/main/optperf.c src/main/optsound.c src/main/stats.c,Readers need _escape_key for _keys + 32. No separate storage.
+play/views.c,_accept_key,0057ea54,4,src/main/cdcheck.c src/main/error.c src/main/optutil.c,Readers need _accept_key for _keys + 36. No separate storage.
+play/views.c,_key_tab,0057eaac,1,src/main/control.c,Readers need _key_tab for _keys + 124. No separate storage.
+play/views.c,_script_trigger,0057eac0,2,src/main/tr_alcmd.c,Readers need _script_trigger for _keys + 144. No separate storage.
+play/views.c,_pointer_y,0057eb18,2,src/main/optperf.c,Readers need _pointer_y for _pointer_x + 4. No separate storage.
+play/views.c,_function_keys,0057eb78,6,src/main/options.c,Readers need _function_keys for _keyinput + 72. No separate storage.
+play/decoder_end.asm,_set_file_pointer_thunk,0047f8f8,1,src/movie/mve_player.c,The player needs the decoder end. The assembly gate disallows a trailing PUBLIC.
+play/nocd.c,play_disc_present_,0047f900,1,src/main/main.c,D58 play-only redirect. Omitted from historical control.

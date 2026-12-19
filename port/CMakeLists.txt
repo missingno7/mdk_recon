@@ -96,6 +96,7 @@ add_library(mdk-game STATIC
     ../src/main/fall_3d.c
     ../src/main/fan.c
     ../src/main/finish.c
+    ../src/main/gamevars.c
     ../src/main/gf_text.c
     ../src/main/gfx_fade.c
     ../src/main/gfx_rect.c

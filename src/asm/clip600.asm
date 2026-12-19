@@ -5,6 +5,9 @@
 ; FEh advances a row, FFh stops. Zero pixels leave the _screen unchanged.
 .386
 .387
+; Set the paragraph alignment before the flat model reopens _TEXT.
+_TEXT segment para public use32 'CODE'
+_TEXT ends
 .model flat
 extrn _screen:dword
 

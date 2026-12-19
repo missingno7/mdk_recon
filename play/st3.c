@@ -1,7 +1,6 @@
 /* Experimental initialized data. Addresses identify oracle evidence only.
- * Keep the two bias constants, the two MDK strings and the two DROP uses distinct. */
+ * Keep the two bias constants and the two MDK strings distinct. */
 #include "traverse.h"
-#include "3d_snd2.h"
 
 typedef struct { Point3D pos, rotation; float scale; } CameraKey;
 
@@ -13,12 +12,10 @@ int stereo_eye = 0;
 int collide_aliens = 1;
 /* 490020. The sole format argument proves the string, not ownership of the following zero word. */
 char game_version[] = "1.1";
-/* 490028. Shared by main, password and traverse before the unplaced level table. */
+/* 490028. Shared by main, password and traverse before the level table. */
 int cheat_mask = 0;
 /* 49002c. The same three units use this latch without a separate placement witness. */
 int code_pending = 0;
-/* 490030. start_level scans eight IDs, but the numeric table has no accepted contribution. */
-int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };
 /* 490c80. The drawbsp reader precedes drawobj, while this flag follows drawobj data. */
 int reverse_bsp_order = 1;
 /* 490c90. Only the raster assembler reads this second copy, with no producer fixup. */
@@ -29,32 +26,13 @@ byte named_parts[] = {
     10, 11, 12, 13, 14, 15, 16, 17,
     0x92, 0x93, 0x94, 0x95, 0x96, 23, 24
 };
-/* 490d1c. FALL3D_GenerateLUTs reads all 24 levels after oba_names, outside its proven extent. */
-byte haze_blend[24] = {
-    0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 12, 18,
-    24, 48, 72, 96, 120, 144, 168, 192, 215, 230, 245, 255
-};
-/* 490d34. The only intro reference is still a catalog hypothesis. */
-Point3D fall_intro_view = { 0, 0, 0 };
-/* 490d40. los2mat must retain its provisional external witness. */
-Point3D fall_world_up = { 0, 0, 1 };
-/* 490d4c. Only the radar loop uses this ring beyond the provisional view vectors. */
+/* 490d4c. Only the radar loop uses this ring beyond the view vectors. */
 TexUV radar_ring[6] = {
     { .5f, .866f }, { 1, 0 }, { .5f, -.866f },
     { -.5f, -.866f }, { -1, 0 }, { -.5f, .866f }
 };
 /* 490d9c. Shared by drawbsp, streamer and traverse outside their anchored data. */
 TexUV null_uv = { 0, 0 };
-/* 490db0. The password toggle and draft camera reader do not prove the start of traverse data. */
-int detail_toggle = 1;
-/* 490db4. The draft calc_camera stores cannot anchor the leading camera flags. */
-int camera_arena = 0;
-/* 490db8. Only the unaccepted calc_camera accesses the climb term. */
-float climb = 0;
-/* 490dbc. Including this draft-only pitch invalidates the traversal data proof. */
-float fall_pitch = 0;
-/* 490e20. The camera wall test requires its provisional external binding. */
-Point3D camera_radius = { .1f, .1f, .1f };
 /* 490e2c. The BSP text spans the gap between the provisional radius and the camera keys. */
 char bsp_message[32] = "";
 /* 490e4c. Only the sniper interpolation loop reads these keys beyond the text buffer. */
@@ -99,43 +77,8 @@ char german_keys[128] = {
 };
 /* 491394. optsave edits nine bytes but has no accepted initialized character array. */
 char save_name[9] = "";
-/* 491e4c. trun_thumper is the sole, provisional table witness. */
-int mortar_frames[15] = {
-    28, 54, 64, 71, 77, 82, 87, 92,
-    97, 102, 107, 112, 117, 122, 127
-};
 /* 491e88. The cylinder follows the unplaced thumper table beyond tr_alien data. */
 Point3D strikeCylinder = { 3, 3, 1.5f };
-/* 491ef0. No anchored start between tr_alcmd and the three provisional viewport sizes. */
-Bullet *current_mortar = 0;
-/* 491ef4. draw_bullet_views must retain this separate provisional size reference. */
-int bullet_overlay_left[2] = { 140, 70 };
-/* 491efc. draw_bullet_views must retain this separate provisional size reference. */
-int bullet_overlay_centre[2] = { 140, 70 };
-/* 491f04. draw_bullet_views must retain this separate provisional size reference. */
-int bullet_overlay_right[2] = { 140, 70 };
-/* 491f24. The two cylinder collision calls use one provisional mortar extent. */
-Point3D mortar_extents = { .5f, .5f, .5f };
-/* 492030. An unreferenced word after muzzle_frame separates the two animation ranges. */
-float jump_speeds[17] = {
-    25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20, 0
-};
-/* 492074. The PC second run stops at the cylinder pair outside the anchored animation range. */
-float jump_speeds_2[16] = {
-    25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20
-};
-/* 4920b4. First PS1 defaultcollcyl element. push_damp requires the PC external witness. */
-Point3D air_radius = { .4f, .4f, 2.5f };
-/* 4920c0. Second defaultcollcyl element. The ground witness is separately provisional. */
-Point3D ground_radius = { .6f, .6f, 2.5f };
-/* 4920cc. The sliding sound slot still has a provisional external witness. */
-ssam *slide_sample = 0;
-/* 4920d0. The braking sound slot still has a provisional external witness. */
-ssam *brake_sample = 0;
-/* 4920d4. Only the draft snowboard function reads and writes this signed counter. */
-int board_airtime = 0;
-/* 4920d8. The DROP literal precedes tr_damp CONST, beyond the placed range of tr_bull. */
-char *bomb_sound_name = "DROP";
 /* 4921fc. Both keyboard paths use this map after key_bits, outside the accepted byte tables. */
 unsigned char extended_scan_codes[128] = {
     127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,

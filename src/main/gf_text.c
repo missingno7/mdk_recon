@@ -1,6 +1,10 @@
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
+
+/* Watcom places the two early declarations after fontsml. */
+unsigned char *fontbig, *font8;
+
 #include "gf_text.h"
 #include "video.h"
 #include "mdkstate.h"
@@ -20,7 +24,7 @@ typedef struct {
 } Glyph;
 #pragma pack()
 
-extern unsigned char *fontsml, *fontbig, *font8;
+unsigned char *fontsml;
 extern int stereo_offset;
 
 int fonts_ready = 0;

@@ -1,56 +1,4 @@
-/* Shared game storage and initial values, mdk_recon play/st1.c through st4.c. */
-#include "stream_render.h"
-#include "stream.h"
-#include "fall_3d.h"
-#include "world.h"
-
-tun stream;
-
-FALL3D fall;
-
-badguy enemies[80];
-
-alien_data aliens[400];
-
-Fan fans[32];
-
-byte menu_palette[256 * 3];
-
-byte *light_luts;
-
-STREAMER *firstfreestreamer;
-
-Camera camera;
-
-Damp damp_loc;
-
-alien_data *free_alien;
-
-Bullet bullets[3];
-
-Fan *free_fan;
-
-#include <stddef.h>
-#include "mdkmem.h"
-#include "control_data.h"
-#include "config.h"
-#include "state.h"
-#include "player.h"
-#include "level_data.h"
-#include "glass.h"
-#include "tr_sounds.h"
-
-MEMBLOCK memblock;
-ControlData control;
-ConfigStruct cddata;
-StateStruct quit_game;
-Player player;
-
-unsigned char *fontsml;
-unsigned char *fontbig;
-unsigned char *font8;
-
-
+/* Native initial values still without shared definitions in src/. */
 #include "traverse.h"
 #include "3d_snd2.h"
 
@@ -111,15 +59,3 @@ char german_keys[128] = {
 };
 char save_name[9] = "";
 Point3D strikeCylinder = { 3, 3, 1.5f };
-float jump_speeds[17] = {
-    25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20, 0
-};
-float jump_speeds_2[16] = {
-    25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20
-};
-
-matdef stream_light;
-
-float slide_slope_x;
-float slide_slope_y;
-float slide_heading;

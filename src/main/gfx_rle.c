@@ -1,6 +1,7 @@
 /* Inferred path main/gfx_rle.c from the PC function group. */
 #include <string.h>
 #include "gfx_rle.h"
+#include "video.h"
 
 byte *screen;
 

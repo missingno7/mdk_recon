@@ -1007,10 +1007,20 @@ class Proof(unittest.TestCase):
     def test_d54_order(self):
         sources = load_json(idata.RESEARCH/"inputs.json")["sources"]
         ordered = sorted(sources,key=lambda t:sources[t]["first"])
-        for rank,tu,va in ((28,"src/share/float_raster_wrap.c","00415540"),
-                           (33,"src/main/gfx_span.c","00416d00")):
+        for rank,tu,va in ((17,"src/main/draw_effect.c","0040d6c0"),
+                           (27,"src/main/gamevars.c","004148a8"),
+                           (30,"src/share/float_raster_wrap.c","00415540"),
+                           (35,"src/main/gfx_span.c","00416d00"),
+                           (46,"src/share/loadbsp.c","00422900"),
+                           (71,"src/main/processor.c","0042db70"),
+                           (73,"src/main/password_shift.c","0042e060"),
+                           (78,"src/share/setupob.c","00430cf0"),
+                           (84,"src/main/strikean.c","004398f0")):
             self.assertEqual(ordered[rank],tu)
             self.assertEqual((sources[tu]["first"],sources[tu]["profile"]),(va,"wcc386"))
+        self.assertEqual(len(ordered),121)
+        self.assertTrue(sources[object_data.GAMEVARS]["storage_only"])
+        self.assertEqual(ordered[26:29],["src/share/findhit.c",object_data.GAMEVARS,"src/main/fade.c"])
 
     def test_inventory_replacement(self):
         base = promote.baseline()
@@ -1856,6 +1866,23 @@ class BSSProof(unittest.TestCase):
             object_data.protect_d39(saved,fresh,refresh=True)
         with self.assertRaisesRegex(ValueError,"missing D39 evidence"):
             object_data.protect_d39(fresh,saved)
+
+    def test_gamevars(self):
+        db = self.ctx[2]
+        used = []
+        (mod,_),rec = object_data.shared_storage(self.img,db,{},used)
+        self.assertEqual((rec["va"],rec["size"]),("00501474",470943))
+        self.assertEqual(used,[(0x501474,0x574413,object_data.GAMEVARS+"/_BSS")])
+        self.assertEqual(len(mod.publics),20)
+        # Reject either of the two former reservations, even in isolation.
+        for start,size in ((0x501574,101632),(0x573f90,36)):
+            with self.assertRaisesRegex(ValueError,"data overlap"):
+                object_data.shared_storage(self.img,db,{},[(start,start+size,"old")])
+        with patch.dict(db,{"_streamers":0x501578}):
+            with self.assertRaisesRegex(ValueError,"unconfirmed GAMEVARS"):
+                object_data.shared_storage(self.img,db,{},[])
+        with self.assertRaisesRegex(ValueError,"duplicate GAMEVARS"):
+            object_data.shared_storage(self.img,db,{"other":(mod,None)},[])
 
     def test_d39_order(self):
         a,b = "src/main/optsave.c","src/main/optsound.c"

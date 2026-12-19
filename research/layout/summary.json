@@ -1,0 +1,256 @@
+{
+ "ledger": "892bd7c11ea92ed0cc07d0042936af97d142ce121987db06ff68c241120d39a7",
+ "old": {
+  "strict": 1266,
+  "strict_bytes": 523379,
+  "pending": 69,
+  "coverage": {
+   "certificates": {
+    "OBJECT_STRICT": 21,
+    "SEGMENT_STRICT": 3,
+    "SECTION_STRICT": 1,
+    "SECTION_STRICT_file_bytes": 3584
+   },
+   "file_backed_sections": 4,
+   "import_thunks": {
+    "count": 109,
+    "auto_bytes": 654
+   },
+   "runtime-library": {
+    "members": 154,
+    "STRICT": {
+     "entries": 307,
+     "bytes": 37988
+    },
+    "RELOC_NORMALIZED": {
+     "entries": 3,
+     "bytes": 262
+    }
+   },
+   "D39": {
+    "placements": 41,
+    "discharged": 278,
+    "closed": 278,
+    "pending": 0
+   }
+  },
+  "image": {
+   "file_bytes": 671744,
+   "sha256": "ab8ce7373381200225f3c4e00d5fa6d1eb899242e6095d06aa6ecd64eda8301c",
+   "differing": 592033,
+   "regions": {
+    "AUTO": 512371,
+    ".idata": 0,
+    "DGROUP": 40713,
+    ".reloc": 38218,
+    "headers": 219,
+    "extra": 512
+   },
+   "highlow": 18940,
+   "reloc_directory": 39224,
+   "W1027": 37,
+   "W1008": 2
+  }
+ },
+ "new": {
+  "strict": 1266,
+  "strict_bytes": 523379,
+  "pending": 65,
+  "coverage": {
+   "certificates": {
+    "OBJECT_STRICT": 21,
+    "SEGMENT_STRICT": 3,
+    "SECTION_STRICT": 1,
+    "SECTION_STRICT_file_bytes": 3584
+   },
+   "file_backed_sections": 4,
+   "import_thunks": {
+    "count": 109,
+    "auto_bytes": 654
+   },
+   "runtime-library": {
+    "members": 154,
+    "STRICT": {
+     "entries": 307,
+     "bytes": 37988
+    },
+    "RELOC_NORMALIZED": {
+     "entries": 3,
+     "bytes": 262
+    }
+   },
+   "D39": {
+    "placements": 42,
+    "discharged": 285,
+    "closed": 285,
+    "pending": 0
+   }
+  },
+  "image": {
+   "file_bytes": 671232,
+   "sha256": "180e57654ef3f49522029f2f4c5e733b0e17c97597061c2770e111b47381bab9",
+   "differing": 142694,
+   "regions": {
+    "AUTO": 96874,
+    ".idata": 0,
+    "DGROUP": 40477,
+    ".reloc": 5124,
+    "headers": 219,
+    "extra": 0
+   },
+   "highlow": 18937,
+   "reloc_directory": 39196,
+   "W1027": 0,
+   "W1008": 2,
+   "audit": {
+    "modules": 345,
+    "publics": 2231,
+    "aliases": 81,
+    "overlay_storage": 86,
+    "matched_game_starts": 1117,
+    "bss": 67,
+    "bss_moved": [
+     [
+      "src/d3d/d3d_init.c",
+      "00581e98",
+      "00581e94"
+     ]
+    ],
+    "paired_bytes": {
+     "AUTO": 577004,
+     "DGROUP": 48124
+    },
+    "bindings": {
+     "mapped": 25599,
+     "play_disc_present_": 1,
+     "IAT": 281,
+     "__End_YI": 3,
+     "_set_file_pointer_thunk": 1
+    },
+    "residual": [
+     [
+      "00402945",
+      184,
+      232
+     ]
+    ],
+    "transfer": "0048e148",
+    "decoder_end": "0047f8f8"
+   },
+   "controls": {
+    "src/main/draw_effect.c": {
+     "rank": 17,
+     "following": "src/share/drawobj.c",
+     "correct": "0040d6c0",
+     "swapped": "0040e2f0",
+     "following_correct": "0040daf0",
+     "following_swapped": "0040d6c0"
+    },
+    "src/main/gamevars.c": {
+     "rank": 27,
+     "following": "src/main/fade.c",
+     "correct": "00501474",
+     "swapped": "00501480",
+     "following_correct": "004148b0",
+     "following_swapped": "004148b0"
+    },
+    "src/share/loadbsp.c": {
+     "rank": 46,
+     "following": "src/main/loading.c",
+     "correct": "00422900",
+     "swapped": "00422af0",
+     "following_correct": "00422a10",
+     "following_swapped": "00422900"
+    },
+    "src/main/processor.c": {
+     "rank": 71,
+     "following": "src/share/ray_test.c",
+     "correct": "0042db70",
+     "swapped": "0042dd70",
+     "following_correct": "0042de60",
+     "following_swapped": "0042db70"
+    },
+    "src/main/password_shift.c": {
+     "rank": 73,
+     "following": "src/share/readbin.c",
+     "correct": "0042e060",
+     "swapped": "0042e570",
+     "following_correct": "0042e100",
+     "following_swapped": "0042e060"
+    },
+    "src/share/setupob.c": {
+     "rank": 78,
+     "following": "src/main/soundset.c",
+     "correct": "00430cf0",
+     "swapped": "00431760",
+     "following_correct": "00431090",
+     "following_swapped": "00430cf0"
+    },
+    "src/main/strikean.c": {
+     "rank": 84,
+     "following": "src/main/strmatch.c",
+     "correct": "004398f0",
+     "swapped": "004399d0",
+     "following_correct": "0043a040",
+     "following_swapped": "004398f0"
+    },
+    "historical": {
+     "transfer": "0048e138",
+     "highlow": 18937,
+     "differing": 143305
+    }
+   }
+  }
+ },
+ "gained": [
+  "00422a10 loading_draw_ pending-binding -> closed",
+  "00422bbc loading_update_one_ pending-binding -> closed",
+  "00422bdc CopyProgress_ pending-binding -> closed",
+  "00439000 STREAMER_InitStreamers_ pending-binding -> closed",
+  "D39 discharge 0041576c new",
+  "D39 discharge 004157b0 new",
+  "D39 discharge 004159d4 new",
+  "D39 discharge 00415a20 new",
+  "D39 discharge 00415b8c new",
+  "D39 discharge 00415bd8 new",
+  "D39 discharge 00415d8c new"
+ ],
+ "lost": [],
+ "retained": {
+  "_streamers": [
+   "0043900c",
+   "00439018",
+   "00439026",
+   "0043903d",
+   "0043904b"
+  ],
+  "_loading": [
+   "00422a1d",
+   "00422a35",
+   "00422a3e",
+   "00422a53",
+   "00422a62",
+   "00422a6e",
+   "00422a7d",
+   "00422a9b",
+   "00422aa1",
+   "00422aab",
+   "00422ab0",
+   "00422ab6",
+   "00422ac0",
+   "00422ac6",
+   "00422acc",
+   "00422ad5",
+   "00422ae2",
+   "00422ae8",
+   "00422b4a",
+   "00422b53",
+   "00422b5f",
+   "00422bc1",
+   "00422bc8",
+   "00422bce",
+   "00422be0",
+   "00422be6"
+  ]
+ }
+}

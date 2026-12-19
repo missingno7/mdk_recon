@@ -1,8 +1,6 @@
 /* Inferred path main/loading.c from the TU map. No retail source path in this range. */
 #include "loading.h"
 
-LoadingStruct loading;
-
 static void loading_draw(void)
 {
     float files_completed, files_total;

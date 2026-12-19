@@ -14,7 +14,12 @@ extern void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c, TexUV *uv_a, TexU
 extern TexUV null_uv;
 extern matdef *wmibtex;
 
-STREAMER streamers[64];
+extern STREAMER streamers[64];
+
+/* Shared stream rendering storage. The material lies between state_scale
+ * and timer. Its use in stream.c is certain, its grouping here inferred. */
+matdef stream_light;
+
 float trail_width[] = {1, 1.25f, 1.2f, 1.1f, 1.05f, 1};
 TexUV edge_columns[] = {{.5f,32}, {15.5f,32}, {15.5f,47.5f}, {.5f,47.5f}};
 TexUV trail_middle[] = {{.5f,16}, {15.5f,16}, {15.5f,32}, {.5f,32}};

@@ -1,5 +1,6 @@
 /* Inferred path main/bni.c from the TU map. No retail source path in this range. */
 #include "archive.h"
+#include "win_types.h"
 #include "mdkmem.h"
 
 #define BNI_PREFIX_BYTES 4
