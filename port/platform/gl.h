@@ -6,7 +6,7 @@
 extern bool gl_enabled;
 SDL_Window *gl_open(const char *title, SDL_WindowFlags flags, int vsync);
 void gl_close(void);
-void gl_cpu_access(const Uint16 *pixels);
+void gl_cpu_access(Uint16 *pixels);
 void gl_repaint(void);
 void gl_compose(void);
 void gl_present(void);

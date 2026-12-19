@@ -67,11 +67,15 @@ transparent texels before generating mipmaps and discards filtered samples with 
 
 Enhanced mode keeps the SDL software scene running so pixel reads, box shading and save thumbnails
 still see the game's frame. The first GPU draw takes the current CPU image as its background.
-On the first subsequent pixel access the platform flushes SDL and snapshots the RGB565 surface.
+On the first subsequent pixel access the platform flushes SDL, moves every pixel to a neighbouring
+RGB565 value outside the current palette and snapshots that surface. Sprites and text write palette
+colours, so each of their writes differs from the snapshot even when it repeats the scene's colour.
 Before more geometry or presentation, it draws the queued triangles and composites the pixels
 that changed. Unchanged pixels have transparent black in this premultiplied overlay. Multiple
-locks can share one snapshot until the next draw. Known complete repaints discard the previous
-scene. Equal-value writes are indistinguishable from untouched pixels in a partial CPU update.
+locks can share one snapshot until the next draw. Unchanged pixels get their value back. Known
+complete repaints discard the previous scene. A non-palette write (box shading) that lands exactly on
+the marked value still reads as untouched. The view's edge pixels in the background copy the pixels
+just outside, so linear scaling draws no line around the 3D view.
 Set `MDK_RENDER_STATS=1` to time snapshot, comparison and CPU image submission per presented
 3D frame. This excludes the software rasterizer and GPU execution time.
 

@@ -7,8 +7,8 @@ GLFunctions gl;
 bool gl_enabled;
 static SDL_GLContext context;
 static GLuint background, overlay;
-static const Uint16 *frame;
-static Uint16 snapshot[640 * 480];
+static Uint16 *frame;
+static Uint16 snapshot[640 * 480], unmarked[640 * 480], staging[640 * 480];
 static Uint32 changes[640 * 480];
 static bool drawing, cpu_access, clear_depth;
 static int max_size, samples;
@@ -176,22 +176,77 @@ void gl_repaint(void)
     drawing = cpu_access = false;
 }
 
-void gl_cpu_access(const Uint16 *pixels)
+/* Sprites and text write palette colours. Before the CPU gets the frame,
+ * each pixel moves to a neighbouring value outside the palette, so every such
+ * write shows as a change, even of the colour already there; otherwise a
+ * sprite pixel matching the scene is a hole. Reads see a 1-step change. */
+static Uint16 mark[65536];
+
+static void update_marks(void)
+{
+    static unsigned short palette[256];
+    static bool ready;
+    static const Uint16 steps[] = {0x0001, 0x0020, 0x0800, 0x0021, 0x0801, 0x0820, 0x0821,
+                                   0x0002, 0x0040, 0x1000, 0x0003, 0x0060, 0x1800};
+    static Uint8 used[65536 / 8];
+    if (ready && !memcmp(palette, palette_remap, sizeof palette))
+        return;
+    memcpy(palette, palette_remap, sizeof palette);
+    ready = true;
+    SDL_zeroa(used);
+    for (int i = 0; i < 256; ++i)
+        used[palette[i] >> 3] |= 1 << (palette[i] & 7);
+    for (int value = 0; value < 65536; ++value) {
+        mark[value] = (Uint16)(value ^ 0x0821);
+        for (size_t i = 0; i < SDL_arraysize(steps); ++i) {
+            Uint16 m = (Uint16)(value ^ steps[i]);
+            if (!(used[m >> 3] & (1 << (m & 7)))) {
+                mark[value] = m;
+                break;
+            }
+        }
+    }
+}
+
+void gl_cpu_access(Uint16 *pixels)
 {
     frame = pixels;
     if (drawing && !cpu_access) {
         Uint64 start = profile ? SDL_GetTicksNS() : 0;
-        memcpy(snapshot, frame, sizeof snapshot);
+        update_marks();
+        memcpy(unmarked, frame, sizeof unmarked);
+        for (int i = 0; i < 640 * 480; ++i)
+            snapshot[i] = frame[i] = mark[frame[i]];
         cpu_access = true;
         if (profile)
             layer_ns += SDL_GetTicksNS() - start;
     }
 }
 
-static void draw_background(void)
+/* With a scene, its view covers the middle. The view's edge texels take the
+ * colours just outside it, so filtering shows no line of old view pixels. */
+static void draw_background(bool scene)
 {
+    const Uint16 *pixels = frame;
+    if (scene) {
+        int left = video_left, top = video_top, right = left + 599, bottom = top + 359;
+        memcpy(staging, frame, sizeof staging);
+        for (int x = left; x <= right; ++x) {
+            if (top > 0)
+                staging[top * 640 + x] = staging[(top - 1) * 640 + x];
+            if (bottom < 479)
+                staging[bottom * 640 + x] = staging[(bottom + 1) * 640 + x];
+        }
+        for (int y = top; y <= bottom; ++y) {
+            if (left > 0)
+                staging[y * 640 + left] = staging[y * 640 + left - 1];
+            if (right < 639)
+                staging[y * 640 + right] = staging[y * 640 + right + 1];
+        }
+        pixels = staging;
+    }
     gl.BindTexture(GL_TEXTURE_2D, background);
-    gl.TexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 640, 480, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, frame);
+    gl.TexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 640, 480, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, pixels);
     gl_draw_screen(background);
 }
 
@@ -204,6 +259,7 @@ static void draw_changes(void)
     bool changed = false;
     for (int row = 0; row < 640 * 480; row += 640) {
         if (!memcmp(frame + row, snapshot + row, 640 * sizeof *frame)) {
+            memcpy(frame + row, unmarked + row, 640 * sizeof *frame);
             memset(changes + row, 0, 640 * sizeof *changes);
             continue;
         }
@@ -211,6 +267,7 @@ static void draw_changes(void)
         for (int i = row; i < row + 640; ++i) {
             Uint32 p = frame[i];
             if (p == snapshot[i]) {
+                frame[i] = unmarked[i];
                 changes[i] = 0;
             } else {
                 Uint32 rgb = ((p & 0xf800) << 8) | ((p & 0x07e0) << 5) | ((p & 31) << 3);
@@ -244,7 +301,7 @@ void gl_prepare_draw(void)
         gl.Viewport(0, 0, target.w, target.h);
         gl.Disable(GL_SCISSOR_TEST);
         Uint64 start = profile ? SDL_GetTicksNS() : 0;
-        draw_background();
+        draw_background(true);
         if (profile)
             layer_ns += SDL_GetTicksNS() - start;
         int left = (video_left * target.w + 320) / 640;
@@ -291,7 +348,7 @@ void gl_compose(void)
         ++scenes;
     } else {
         gl.Viewport(r.x, r.y, r.w, r.h);
-        draw_background();
+        draw_background(false);
     }
 }
 
