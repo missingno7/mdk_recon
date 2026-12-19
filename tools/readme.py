@@ -25,7 +25,19 @@ def rows():
             for name, group in groups.items()}
     result.update(coverage)
     result["inline"] = inline(funcs, strict)
+    result["open"] = open_functions(funcs, strict)
     return result
+
+
+def open_functions(funcs, strict):
+    """Game functions outside STRICT, and whether each is in the separate STRICT_RESTORED class (D58)."""
+    patches = load_json(CONFIG / "oracle_patches.json")["patches"]
+    out = []
+    for va in sorted(v for v, f in funcs.items() if f["kind"] == "function" and v not in strict):
+        restored = va in strict.restored
+        sites = [p["site"] for p in patches if va <= int(p["site"], 16) < va + funcs[va]["size"]] if restored else []
+        out.append((va, funcs[va]["size"], restored, sites))
+    return out
 
 
 def bar(done, total):
@@ -84,6 +96,15 @@ def section(t):
         f"{game['RELOC_NORMALIZED'][0]} functions ({game['RELOC_NORMALIZED'][1]:,} B) match only with relocation "
         "fields masked and are not counted. The Watcom runtime library and import thunks are excluded.",
         "",
+    ]
+    for va, size, restored, sites in t["open"]:
+        if restored:
+            lines += [f"**Not STRICT:** the function at {va:08x} ({size:,} B, WinMain) is in the separate STRICT_RESTORED "
+                      f"class (D58). Its bytes equal the original except at {', '.join(sites)}, where the distributed GOG file "
+                      "carries a no-CD patch. It is not counted, so it alone keeps the totals below 100%.", ""]
+        else:
+            lines += [f"**Not STRICT:** the function at {va:08x} ({size:,} B).", ""]
+    lines += [
         f"**D45, D49, D50:** {t['inline'][0]} of the STRICT game functions ({t['inline'][1]:,} B) contain one of the original's eighteen "
         "inline assembly routines, declared in `src/include/inasm.h`, `inasm_pc.h` and `inasm_cpu.h`. The rest of each function is compiled C.",
         "",
