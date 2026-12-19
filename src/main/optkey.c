@@ -56,7 +56,7 @@ void optkey_action(void)
 {
     int key, *binding, row;
     if (capturing) {
-        if (escape_key) {
+        if (FIELD(escape_key)) {
             capturing = 0;
         } else if ((key = read_key()) != 0) {
             if (key_row == 0) binding = &BINDING(left);
@@ -106,7 +106,7 @@ void optkey_action(void)
                 if (row >= 0 && row < 19) key_row = row;
             }
         }
-        if (escape_key) {
+        if (FIELD(escape_key)) {
             GAME_STATE.menu_mode = 11;
             return;
         }

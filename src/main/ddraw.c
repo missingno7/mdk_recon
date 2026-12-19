@@ -130,7 +130,7 @@ int init_direct_draw(void)
     desc.size = sizeof desc;
     surface_out = &primary_surface;
     if (force_software) {
-        double_buffered = 0;
+        FIELD(double_buffered) = 0;
         desc.flags = DDSD_CAPS;
         desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE;
         status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, surface_out, NULL);
@@ -140,14 +140,14 @@ int init_direct_draw(void)
             return 0;
         }
     } else {
-        double_buffered = 1;
+        FIELD(double_buffered) = 1;
         desc.flags = DDSD_CAPS | DDSD_BACKBUFFERCOUNT;
         desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE |
                                  DDSCAPS_VIDEOMEMORY | DDSCAPS_COMPLEX | DDSCAPS_FLIP;
         desc.back_buffers = 1;
         status = direct_draw->lpVtbl->CreateSurface(direct_draw, &desc, surface_out, NULL);
         if (status) {
-            double_buffered = 0;
+            FIELD(double_buffered) = 0;
             desc.flags = DDSD_CAPS;
             desc.back_buffers = 0;
             desc.caps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_3DDEVICE | DDSCAPS_VIDEOMEMORY;
@@ -178,7 +178,7 @@ int init_direct_draw(void)
     }
 
     surface_out = &render_target;
-    if (double_buffered) {
+    if (FIELD(double_buffered)) {
         memset(&caps, 0, sizeof caps);
         caps.caps = DDSCAPS_BACKBUFFER | DDSCAPS_3DDEVICE;
         status = primary_surface->lpVtbl->GetAttachedSurface(primary_surface, &caps, &back_surface);
@@ -207,7 +207,7 @@ int init_direct_draw(void)
 
 void shutdown_dd(void)
 {
-    if (direct_draw && primary_surface && back_surface && double_buffered)
+    if (direct_draw && primary_surface && back_surface && FIELD(double_buffered))
         direct_draw->lpVtbl->FlipToGDISurface(direct_draw);
     if (back_surface)
         back_surface->lpVtbl->Release(back_surface);

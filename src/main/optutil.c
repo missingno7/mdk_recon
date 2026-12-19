@@ -41,7 +41,7 @@ int options_click(void)
 {
     if (!mouse.keys)
         mouse_ready = 1;
-    if (accept_key || (mouse_ready && mouse.keys)) {
+    if (FIELD(accept_key) || (mouse_ready && mouse.keys)) {
         mouse_ready = 0;
         options_play_fx();
         return 1;
@@ -54,11 +54,11 @@ int options_up(void)
     static unsigned repeat_up = 0;
     int pressed;
 
-    if (up_key && GAME_STATE.blink_counter > repeat_up)
+    if (FIELD(up_key) && GAME_STATE.blink_counter > repeat_up)
         pressed = 1;
     else
         pressed = 0;
-    if (up_key) {
+    if (FIELD(up_key)) {
         if (!repeat_up)
             repeat_up = GAME_STATE.blink_counter + 30;
         else if (GAME_STATE.blink_counter > repeat_up)
@@ -78,11 +78,11 @@ int options_down(void)
     static unsigned repeat_down = 0;
     int pressed;
 
-    if (down_key && GAME_STATE.blink_counter > repeat_down)
+    if (FIELD(down_key) && GAME_STATE.blink_counter > repeat_down)
         pressed = 1;
     else
         pressed = 0;
-    if (down_key) {
+    if (FIELD(down_key)) {
         if (!repeat_down)
             repeat_down = GAME_STATE.blink_counter + 30;
         else if (GAME_STATE.blink_counter > repeat_down)
@@ -102,11 +102,11 @@ int options_left(void)
     static unsigned repeat_left = 0;
     int pressed;
 
-    if (left_key && GAME_STATE.blink_counter > repeat_left)
+    if (FIELD(left_key) && GAME_STATE.blink_counter > repeat_left)
         pressed = 1;
     else
         pressed = 0;
-    if (left_key) {
+    if (FIELD(left_key)) {
         if (!repeat_left)
             repeat_left = GAME_STATE.blink_counter + 30;
         else if (GAME_STATE.blink_counter > repeat_left)
@@ -126,11 +126,11 @@ int options_right(void)
     static unsigned repeat_right = 0;
     int pressed;
 
-    if (right_key && GAME_STATE.blink_counter > repeat_right)
+    if (FIELD(right_key) && GAME_STATE.blink_counter > repeat_right)
         pressed = 1;
     else
         pressed = 0;
-    if (right_key) {
+    if (FIELD(right_key)) {
         if (!repeat_right)
             repeat_right = GAME_STATE.blink_counter + 30;
         else if (GAME_STATE.blink_counter > repeat_right)

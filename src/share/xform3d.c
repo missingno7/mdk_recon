@@ -40,7 +40,7 @@ static void project_right(Point3D2D *pt)
 
 void (*projection)(Point3D2D *) = project_divide;
 
-/* UNRESOLVED: unproved relocation targets */
+
 void xform_set_scr(int mode)
 {
     if (mode == 1)
@@ -239,7 +239,7 @@ void project_point(float *mat, Point3D *pnt, Point3D2D *out)
         projection(out);
 }
 
-/* UNRESOLVED: unproved relocation targets */
+
 void xform_pt3D2D(Point3D2D *pt)
 {
     if (pt->z == 0)

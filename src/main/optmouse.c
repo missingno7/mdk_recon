@@ -135,7 +135,7 @@ void optmouse_action(void)
     float value;
     char *map;
 
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         GAME_STATE.menu_mode = 11;
         return;
     }

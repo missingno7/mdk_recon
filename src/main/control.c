@@ -254,7 +254,7 @@ void input_read_axes(void)
             control.sniper_pitch_accel = wmmovectl * .6;
             control.sniper_pitch_max = wmmovectl * 6.0;
             control.move_accel = -movectl * TURBO_ACCEL;
-            if (damp_jumping) control.move_max = -movectl;
+            if (damp_loc.chuting) control.move_max = -movectl;
             else control.move_max = -movectl * TURBO_MAX;
         } else {
             control.sniper_pitch_accel = wmmovectl * .4;
@@ -269,7 +269,7 @@ void input_read_axes(void)
         control.bomber_y_max = wmmovectl * 10.0;
         if (wmmovectl < 0) control.slide_go_speed = -movectl * 15;
         else control.slide_go_speed = -movectl * 35;
-        if (GAME_STATE.detail_codes && key_tab)
+        if (GAME_STATE.detail_codes && FIELD(key_tab))
             control.move_max = control.move_accel = -movectl * (200.0 / 30.0);
     } else {
         control.sniper_pitch_accel = 0;
@@ -342,7 +342,7 @@ void input_read_axes(void)
         if (mmove) {
             float inv_ticks;
             LIMIT_MOUSE(mmove);
-            if (damp_jumping) control.move_max = -mmove * .5;
+            if (damp_loc.chuting) control.move_max = -mmove * .5;
             else control.move_max = -mmove * TURBO_MAX * .5;
             control.droid_move_max = -mmove * SIDE_MAX * .5 * .5;
             control.snow_move_speed = -mmove * .05 * .5;

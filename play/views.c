@@ -31,11 +31,11 @@ VIEW(scale_clip_height, camera.state.size[1], 0x44);
  * tr_damp.c, tr_alien.c, endlev.c, control.c and traverse.c use these
  * movement, animation, arena and loading fields. */
 VIEW(damp_vpn,          damp_loc.vpn,               0x030);
-VIEW(damp_arena,        damp_loc.player_arena,      0x04c);
+VIEW(damp_arena,        damp_loc.arena,      0x04c);
 VIEW(damp_enemies,      damp_loc.enemies,           0x06c);
 VIEW(enable_control,    damp_loc.enable_control,    0x074);
 VIEW(damp_firing,       damp_loc.firing,            0x078);
-VIEW(damp_jumping,      damp_loc.jumping,           0x084);
+VIEW(damp_jumping,      damp_loc.chuting,           0x084);
 VIEW(damp_snipergo,     damp_loc.snipergo,          0x0a4);
 VIEW(damp_arenashow,    damp_loc.arenashow,         0x0a8);
 VIEW(damp_arenashowon,  damp_loc.arenashowon,       0x0ac);
@@ -44,7 +44,7 @@ VIEW(damp_sshakex,      damp_loc.sshakex,           0x0fc);
 VIEW(damp_sshakey,      damp_loc.sshakey,           0x100);
 VIEW(view_active,       damp_loc.view_active,       0x10c);
 VIEW(exit_alarm_ticks,  damp_loc.exit_alarm_ticks,  0x130);
-VIEW(g_current_arena,   damp_loc.g_current_arena,   0x134);
+VIEW(g_current_arena,   damp_loc.current_arena,   0x134);
 VIEW(previous_anim,     damp_loc.active,            0x138);
 VIEW(damp_mat_loading,  damp_loc.mat_loading,       0x140);
 VIEW(corridor_loading,  damp_loc.corr_loading,      0x144);
@@ -54,25 +54,25 @@ VIEW(level_over,        damp_loc.level_ending,      0x1a0);
 
 /* Same DAMP packet. Flash and HUD in traverse.c and muse5.c, ledge in
  * password.c, immunity in fall_3d.c and scoring in options.c. */
-VIEW(last_white_flash,      damp_loc.last_white_flash,   0x1ac);
-VIEW(last_red_flash,        damp_loc.last_red_flash,     0x1b4);
-VIEW(ledge_state,           damp_loc.ledge_state,        0x1cc);
+VIEW(last_white_flash,      damp_loc.flashlutlast,   0x1ac);
+VIEW(last_red_flash,        damp_loc.hurtlutlast,     0x1b4);
+VIEW(ledge_state,           damp_loc.platlocked,        0x1cc);
 VIEW(g_arena_palette_count, damp_loc.palette_count,      0x1d0);
-VIEW(invulnerable_time,     damp_loc.immunity,           0x214);
+VIEW(invulnerable_time,     damp_loc.indestructible,           0x214);
 VIEW(teethInFlight,         damp_loc.teeth_in_flight,    0x25c);
-VIEW(damp_controlalien,     damp_loc.mount,              0x270);
+VIEW(damp_controlalien,     damp_loc.controlalien,              0x270);
 VIEW(draw_flags,            damp_loc.draw_flags,         0x274);
 VIEW(damp_fadedout,         damp_loc.fadedout,           0x278);
-VIEW(fire_ticks,            damp_loc.fire_ticks,         0x27c);
-VIEW(on_target_ticks,       damp_loc.on_target_ticks,    0x280);
-VIEW(rounds_fired,          damp_loc.rounds_fired,       0x284);
-VIEW(headshots,             damp_loc.headshots,          0x28c);
+VIEW(fire_ticks,            damp_loc.stats.num_cg_shots,         0x27c);
+VIEW(on_target_ticks,       damp_loc.stats.num_cg_hits,    0x280);
+VIEW(rounds_fired,          damp_loc.stats.num_sg_shots,       0x284);
+VIEW(headshots,             damp_loc.stats.numheadkills,          0x28c);
 VIEW(scope_scale_x,         damp_loc.scope_scale_x,      0x298);
 VIEW(scope_scale_y,         damp_loc.scope_scale_y,      0x29c);
-VIEW(cutscene,              damp_loc.cutscene,           0x2a0);
-VIEW(health_bar_seconds,    damp_loc.health_bar_seconds, 0x2b4);
-VIEW(health_bar_object,     damp_loc.health_bar_object,  0x2b8);
-VIEW(teleport_angle,        damp_loc.teleport_angle,     0x2d0);
+VIEW(cutscene,              damp_loc.muse_action,           0x2a0);
+VIEW(health_bar_seconds,    damp_loc.alienhealth_timer, 0x2b4);
+VIEW(health_bar_object,     damp_loc.alienhealth,  0x2b8);
+VIEW(teleport_angle,        damp_loc.teleport.vpn,     0x2d0);
 
 /* st2.c, cddata at 573fb4. tr_pick.c, palette.c and tr_damp.c. */
 VIEW(skill,         config.skill,         650);
@@ -113,10 +113,10 @@ VIEW(town_flags,        player.savedflags, 235);
 
 /* st2.c, arena_list at 574ae0. traverse.c loads the data used by
  * strikean.c and password.c. savegame.c checks the CMI size. */
-VIEW(scope_main,     arena_list.scope_main,      4);
-VIEW(g_base_palette, arena_list.g_base_palette,  8);
-VIEW(g_dti,          arena_list.g_dti,          12);
-VIEW(command_size,   arena_list.command_size,   16);
+VIEW(scope_main,     LEVEL_DATA.scope_main,      4);
+VIEW(g_base_palette, LEVEL_DATA.g_base_palette,  8);
+VIEW(g_dti,          LEVEL_DATA.g_dti,          12);
+VIEW(command_size,   LEVEL_DATA.command_size,   16);
 
 /* timer.c at 491e14. tr_bull.c, tr_alien.c and fan.c read the Timing
  * prefix of the initialized FrameTimer, before its remainder. */

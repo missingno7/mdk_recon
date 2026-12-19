@@ -173,11 +173,11 @@ void options_openflic_nodisplay(char *path)
         mouse_key_read();
         GAME_STATE.blink_counter += g_timing.g_frame_ticks;
         ++GAME_STATE.frame_count;
-        if (skip_key && can_skip) {
+        if (keys.skip_key && can_skip) {
             fclose(f);
             return;
         }
-        if (!skip_key) can_skip = 1;
+        if (!keys.skip_key) can_skip = 1;
     }
     fclose(f);
     clearVideo();
@@ -368,14 +368,14 @@ void options_action(void)
             MDK_SetupGame();
             MDK_SetupLevel(0);
             do {
-                fire_ticks = rand();
-            } while (fire_ticks < 1000);
-            damp_loc.on_target_ticks = rndint(fire_ticks);
-            rounds_fired = rndint(128);
-            damp_loc.hits = rndint(rounds_fired);
-            headshots = rndint(32);
-            damp_loc.enemies_created = rndint(256);
-            damp_loc.enemies_killed = rndint(damp_loc.enemies_created);
+                FIELD(fire_ticks) = rand();
+            } while (FIELD(fire_ticks) < 1000);
+            damp_loc.stats.num_cg_hits = rndint(FIELD(fire_ticks));
+            FIELD(rounds_fired) = rndint(128);
+            damp_loc.stats.num_sg_hits = rndint(FIELD(rounds_fired));
+            FIELD(headshots) = rndint(32);
+            damp_loc.stats.naliens = rndint(256);
+            damp_loc.stats.nkills = rndint(damp_loc.stats.naliens);
             options_finit();
             stats_init(0);
             return;
@@ -558,8 +558,8 @@ void options_runintro1(void)
         end_frame();
         break;
     }
-    if (!playing_intro || (can_skip && skip_key)) {
-        if (can_skip && skip_key) options_setquickkey();
+    if (!playing_intro || (can_skip && keys.skip_key)) {
+        if (can_skip && keys.skip_key) options_setquickkey();
         gfx_makefade(0, first_intro + 768, 0, 0, 0, palette);
         timer_frame();
         write_palette(0, 256, palette);
@@ -570,7 +570,7 @@ void options_runintro1(void)
         options_setup_display();
         GAME_STATE.intro_active = 0;
     }
-    if (!skip_key) can_skip = 1;
+    if (!keys.skip_key) can_skip = 1;
 }
 
 /* 00427210 */
@@ -662,8 +662,8 @@ void options_runintro2(void)
         end_frame();
         break;
     }
-    if (!playing_intro || (can_skip && skip_key)) {
-        if (can_skip && skip_key) options_setquickkey();
+    if (!playing_intro || (can_skip && keys.skip_key)) {
+        if (can_skip && keys.skip_key) options_setquickkey();
         gfx_makefade(0, second_intro + 768, 0, 0, 0, palette);
         timer_frame();
         write_palette(0, 256, palette);
@@ -675,7 +675,7 @@ void options_runintro2(void)
         options_setup_display();
         GAME_STATE.intro_active = 0;
     }
-    if (!skip_key) can_skip = 1;
+    if (!keys.skip_key) can_skip = 1;
 }
 
 /* 00427644 */
@@ -731,8 +731,8 @@ void intro_playmate(void)
         }
         break;
     }
-    if (!playing_intro || (can_skip && skip_key)) {
-        if (can_skip && skip_key) options_setquickkey();
+    if (!playing_intro || (can_skip && keys.skip_key)) {
+        if (can_skip && keys.skip_key) options_setquickkey();
         playing_intro = 0;
         if (movie_buffer) {
             FLIC_Close(&movie);
@@ -743,7 +743,7 @@ void intro_playmate(void)
         options_setup_display();
         GAME_STATE.intro_active = 0;
     }
-    if (!skip_key) can_skip = 1;
+    if (!keys.skip_key) can_skip = 1;
 }
 
 /* 00427898 */
@@ -760,12 +760,12 @@ void options_runintro(void)
 /* 004278d0 */
 void options_setquickkey(void)
 {
-    if (function_keys[0]) requested_level = 3;
-    if (function_keys[1]) requested_level = 4;
-    if (function_keys[2]) requested_level = 5;
-    if (function_keys[3]) requested_level = 6;
-    if (function_keys[4]) requested_level = 7;
-    if (function_keys[5]) requested_level = 8;
+    if (FIELD(function_keys)[0]) requested_level = 3;
+    if (FIELD(function_keys)[1]) requested_level = 4;
+    if (FIELD(function_keys)[2]) requested_level = 5;
+    if (FIELD(function_keys)[3]) requested_level = 6;
+    if (FIELD(function_keys)[4]) requested_level = 7;
+    if (FIELD(function_keys)[5]) requested_level = 8;
 }
 
 /* Preserve the source line number of the diagnostic below. */

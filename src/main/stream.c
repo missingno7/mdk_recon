@@ -618,7 +618,7 @@ update_aliens:
     SOUND_Process(VIEW.norm_mat[0]);
 
     if (FIELD(drawscreen)) {
-        if (stereo_enabled) {
+        if (FIELD(stereo_enabled)) {
             save_stereo_camera();
             set_eye(-1);
             STREAM_RenderFrame();

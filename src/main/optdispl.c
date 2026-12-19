@@ -115,7 +115,7 @@ void optdispl_action(void)
         if (row >= 0 && row < 3)
             display_row = row;
     }
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         optdispl_finit();
         return;
     }

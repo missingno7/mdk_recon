@@ -1,0 +1,40 @@
+slot,size,arm,span,value,other_predicate_reg,first_write,writes,reads
+-10,4,p5,zhi,(start->z < high bound) as dword 0/1,edi,+a12,+a12 +a38,+a19 +a3b
+-14,4,p7,xlo,(end->x < low bound) as dword 0/1,eax,+81a,+81a +869,+830
+-18,4,p3,xhi,(start->x < high bound) as dword 0/1,edi,+5db,+5db +601,+5e2 +604
+-1c,4,p5,zlo,(end->z < low bound) as dword 0/1,eax,+9d1,+9d1 +a29,+9ee
+-20,4,p2,zlo,(start->z < low bound) as dword 0/1,edi,+3c5,+3c5 +40b,+3cc
+-24,4,p0,ylo,(start->y < low bound) as dword 0/1,edi,+14f,+14f +195,+156
+-28,4,p0,zlo,(start->z < low bound) as dword 0/1,edi,+cc,+cc +114,+d3
+-2c,4,p1,zhi,(end->z < high bound) as dword 0/1,eax,+269,+269 +299,+280 +2a0
+-30,4,p7,xhi,(start->x < high bound) as dword 0/1,edi,+852,+852 +878,+859 +87b
+-34,4,p1,yhi,(start->y < high bound) as dword 0/1,edi,+2f4,+2f4 +316,+2fb +319
+-38,4,p2,xlo,(start->x < low bound) as dword 0/1,edi,+43c,+43c +480,+443
+-3c,4,p2,zhi,(start->z < high bound) as dword 0/1,edi,+3f0,+3f0 +412,+3f7 +415
+-40,4,p1,ylo,(start->y < low bound) as dword 0/1,edi,+2c9,+2c9 +30f,+2d0
+-44,4,p2,xhi,(start->x < high bound) as dword 0/1,edi,+465,+465 +487,+46c +48a
+-48,4,p3,zlo,(end->z < low bound) as dword 0/1,eax,+521,+521 +579,+53e
+-4c,4,p1,zlo,(start->z < low bound) as dword 0/1,edi,+24e,+24e +294,+255
+-50,4,p3,zhi,(end->z < high bound) as dword 0/1,eax,+552,+552 +584,+569 +58b
+-54,4,p6,yhi,(end->y < high bound) as dword 0/1,eax,+743,+743 +775,+75a +77c
+-58,4,else,ylo,(end->y < low bound) as dword 0/1,eax,+d02,+d02 +d54,+d19
+-5c,4,p6,xlo,(start->x < low bound) as dword 0/1,edi,+6b1,+6b1 +6f5,+6b8
+-60,4,p0,yhi,(end->y < high bound) as dword 0/1,eax,+16a,+16a +19a,+181 +1a1
+-64,4,p6,ylo,(end->y < low bound) as dword 0/1,eax,+718,+718 +76a,+72f
+-68,4,p5,xhi,(start->x < high bound) as dword 0/1,edi,+a8b,+a8b +aad,+a92 +ab0
+-6c,4,p6,xhi,(start->x < high bound) as dword 0/1,edi,+6da,+6da +6fc,+6e1 +6ff
+-70,4,p5,xlo,(start->x < low bound) as dword 0/1,edi,+a62,+a62 +aa6,+a69
+-74,4,p5,yhi,(start->y < high bound) as dword 0/1,edi,+b04,+b04 +b26,+b0b +b29
+-78,4,p5,ylo,(start->y < low bound) as dword 0/1,edi,+ad9,+ad9 +b1f,+ae0
+-7c,4,else,yhi,(start->y < high bound) as dword 0/1,edi,+d3d,+d3d +d63,+d44 +d66
+-80,4,p3,xlo,(end->x < low bound) as dword 0/1,eax,+5a3,+5a3 +5f2,+5b9
+-84,4,else,xhi,(start->x < high bound) as dword 0/1,edi,+cb5,+cb5 +ce0,+cbf +ce6
+-88,4,p0,zhi,(end->z < high bound) as dword 0/1,eax,+e3,+e3 +119,+fd +123
+-8c,4,else,xlo,(start->x < low bound) as dword 0/1,edi,+c86,+c86 +cd6,+c90
+-90,4,p7,yhi,(end->y < high bound) as dword 0/1,eax,+8c5,+8c5 +900,+8df +90a
+-94,4,else,zhi,(start->z < high bound) as dword 0/1,edi,+c2b,+c2b +c56,+c35 +c5c
+-98,4,p7,ylo,(end->y < low bound) as dword 0/1,eax,+894,+894 +8f2,+8ae
+-9c,4,else,zlo,(start->z < low bound) as dword 0/1,edi,+bfa,+bfa +c4c,+c04
+-a0,4,,,no instruction touches it (home of nz: the determinant stays on the x87 stack),,,,
+-a8,8,param 7,z gate,(double)min.z - 0.5 (compiler common expression),,+7c5,+7c5 +7c5,+7c5 +7e6
+-b0,8,param 6,z gate,(double)min.z - 0.5 (compiler common expression),,+64c,+64c +64c,+64c +66d

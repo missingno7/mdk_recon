@@ -1,4 +1,5 @@
 /* Save stream, packet serialization and demo playback. */
+#define LEVEL_DATA_AS_RECORD
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,7 +25,6 @@ unsigned relativeOffset(unsigned address, unsigned base)
         return (unsigned)-1;
     return address - base;
 }
-
 unsigned CREATE_PTR(unsigned offset, unsigned base)
 {
     if (offset != (unsigned)-1)
@@ -404,8 +404,8 @@ alien_data *findAlien(int);
 #define DECODE_PTR(type, p, base) ((type)CREATE_PTR((unsigned)(p), (unsigned)(base)))
 #define STORE_ID(p) ((p) = (alien_data *)((p) ? (p)->saveId : 0))
 #define LOAD_ID(p) ((p) = findAlien((int)(p)))
-#define STORE_ARENA(p) ((p) = ENCODE_PTR(arena_struct *, p, arena_list.g_arenas))
-#define LOAD_ARENA(p) ((p) = DECODE_PTR(arena_struct *, p, arena_list.g_arenas))
+#define STORE_ARENA(p) ((p) = ENCODE_PTR(arena_struct *, p, ARENAS))
+#define LOAD_ARENA(p) ((p) = DECODE_PTR(arena_struct *, p, ARENAS))
 #define STORE_SCRIPT(p) ((p) = ENCODE_PTR(void *, p, command_table))
 #define LOAD_SCRIPT(p) ((p) = DECODE_PTR(void *, p, command_table))
 
@@ -436,7 +436,7 @@ void storeAlien(alien_data *a)
     if (a->flags & 0x200000)
         STORE_ID(a->target);
     if (a->flags & 0x100000) {
-        a->context = ENCODE_PTR(void *, a->context, arena_list.g_arenas);
+        a->context = ENCODE_PTR(void *, a->context, ARENAS);
         STORE_SCRIPT(a->script);
         STORE_SCRIPT(a->command);
         STORE_SCRIPT(a->commands[0]);
@@ -463,20 +463,20 @@ void SAVE_WriteTravData(void)
 
     id = 1;
     for (i = 0; i < num_arenas; i++) {
-        arena = &arena_list.g_arenas[i];
+        arena = &ARENAS[i];
         a = &arena->control;
         a->saveId = id++;
         for (a = arena->alive_alien; a; a = a->next)
             a->saveId = id++;
     }
-    more.version = arena_list.command_size;
+    more.version = LEVEL_DATA.command_size;
     more.ticks = town_ticks;
     more.duration = town_duration;
     more.last_time_left = last_time_left;
     more.scope = scope_view;
-    more.loop = frame_count;
-    more.blink = blink_counter;
-    more.sky = sky_mode;
+    more.loop = FIELD(frame_count);
+    more.blink = FIELD(blink_counter);
+    more.sky = FIELD(sky_mode);
     more.target = alternate_target;
     more.event = eventState;
     more.position = eventPosition;
@@ -485,32 +485,32 @@ void SAVE_WriteTravData(void)
     SAVE_WritePacket(PK_PLAY, &player);
 
     copy = damp_loc;
-    STORE_ARENA(copy.player_arena);
-    STORE_ID(copy.attachment);
+    STORE_ARENA(copy.arena);
+    STORE_ID(copy.collis.alplat);
     STORE_ARENA(copy.arenashow);
-    STORE_ID(copy.focus);
+    STORE_ID(copy.lockalien);
     copy.song_a = NULL;
     copy.song_b = NULL;
     copy.previous_song_a = NULL;
     copy.previous_song_b = NULL;
-    STORE_ARENA(copy.g_current_arena);
+    STORE_ARENA(copy.current_arena);
     STORE_ARENA(copy.oldarena);
     STORE_ARENA(copy.oldarenashow);
     STORE_ARENA(copy.song_overlay);
-    STORE_ID(copy.platform_object);
+    STORE_ID(copy.alienplat);
     for (i = 0; i < 16; i++)
-        copy.overlay_sounds[i] = NULL;
+        copy.ovsounds[i] = NULL;
     STORE_ID(copy.decoy);
-    STORE_ID(copy.interesting_bomb);
-    STORE_ID(copy.touched_objects);
-    STORE_ID(copy.mount);
-    copy.debris = NULL;
-    STORE_ID(copy.health_bar_object);
-    STORE_ARENA(copy.teleport);
+    STORE_ID(copy.wmib);
+    STORE_ID(copy.aliencoll);
+    STORE_ID(copy.controlalien);
+    copy.debris_list = NULL;
+    STORE_ID(copy.alienhealth);
+    STORE_ARENA(copy.teleport.newarena);
     SAVE_WritePacket(PK_DAMP, &copy);
     SAVE_WritePacket(PK_CAME, &camera);
     for (i = 0; i < num_arenas; i++) {
-        arena = &arena_list.g_arenas[i];
+        arena = &ARENAS[i];
         saved = *arena;
         /* Reuse the two geometry counts for the lists following AREN. */
         n = 0;
@@ -599,7 +599,7 @@ void do_create_alien(alien_data *a)
     if (a->flags & 0x200000)
         LOAD_ID(a->target);
     if (a->flags & 0x100000) {
-        a->context = DECODE_PTR(void *, a->context, arena_list.g_arenas);
+        a->context = DECODE_PTR(void *, a->context, ARENAS);
         LOAD_SCRIPT(a->script);
         LOAD_SCRIPT(a->command);
         LOAD_SCRIPT(a->commands[0]);
@@ -631,7 +631,7 @@ int SAVE_ReadTravData(void)
         return 0;
     MDK_SetupLevel(level_index);
     traversal_init(2);
-    if (more.version != arena_list.command_size) {
+    if (more.version != LEVEL_DATA.command_size) {
         show_error("Mismatch Version on Save File");
         return 0;
     }
@@ -639,9 +639,9 @@ int SAVE_ReadTravData(void)
     town_duration = more.duration;
     last_time_left = more.duration;
     scope_view = more.scope;
-    frame_count = more.loop;
-    blink_counter = more.blink;
-    sky_mode = more.sky;
+    FIELD(frame_count) = more.loop;
+    FIELD(blink_counter) = more.blink;
+    FIELD(sky_mode) = more.sky;
     alternate_target = more.target;
     eventState = more.event;
     eventPosition = more.position;
@@ -660,7 +660,7 @@ int SAVE_ReadTravData(void)
     }
     damp_loc = copy;
     for (i = 0; i < num_arenas; i++) {
-        arena = &arena_list.g_arenas[i];
+        arena = &ARENAS[i];
         if (!SAVE_ReadPacket(PK_AREN, &saved))
             return 0;
         arena->flags = saved.flags;
@@ -678,7 +678,7 @@ int SAVE_ReadTravData(void)
         arena->normalzang = saved.normalzang;
         count = saved.nverts;
         for (j = 0; j < count; j++) {
-            if (!get_free_alien(&arena_list.g_arenas[i])) {
+            if (!get_free_alien(&ARENAS[i])) {
                 debug_error("Error creating aliens from save file");
                 return 0;
             }
@@ -692,7 +692,7 @@ int SAVE_ReadTravData(void)
         }
         count = saved.ntris;
         for (j = 0; j < count; j++) {
-            if (!FAN_GetNewFan(&arena_list.g_arenas[i])) {
+            if (!FAN_GetNewFan(&ARENAS[i])) {
                 debug_error("Error creating fans from save file");
                 return 0;
             }
@@ -710,33 +710,33 @@ int SAVE_ReadTravData(void)
             return 0;
 
     LOAD_ID(alternate_target);
-    LOAD_ARENA(damp_loc.player_arena);
-    LOAD_ID(damp_loc.attachment);
+    LOAD_ARENA(damp_loc.arena);
+    LOAD_ID(damp_loc.collis.alplat);
     LOAD_ARENA(damp_loc.arenashow);
-    LOAD_ID(damp_loc.focus);
+    LOAD_ID(damp_loc.lockalien);
     damp_loc.song_a = NULL;
     damp_loc.song_b = NULL;
     damp_loc.previous_song_a = NULL;
     damp_loc.previous_song_b = NULL;
-    LOAD_ARENA(damp_loc.g_current_arena);
+    LOAD_ARENA(damp_loc.current_arena);
     LOAD_ARENA(damp_loc.oldarena);
     LOAD_ARENA(damp_loc.oldarenashow);
     LOAD_ARENA(damp_loc.song_overlay);
-    LOAD_ID(damp_loc.platform_object);
+    LOAD_ID(damp_loc.alienplat);
     for (i = 0; i < 16; i++)
-        damp_loc.overlay_sounds[i] = NULL;
-    if (damp_loc.on_floor) damp_loc.on_floor = &floorFace;
+        damp_loc.ovsounds[i] = NULL;
+    if (damp_loc.standface) damp_loc.standface = &floorFace;
     if (damp_loc.standplane) damp_loc.standplane = &floorPlane;
     LOAD_ID(damp_loc.decoy);
-    LOAD_ID(damp_loc.interesting_bomb);
-    LOAD_ID(damp_loc.touched_objects);
-    LOAD_ID(damp_loc.mount);
-    damp_loc.debris = NULL;
-    LOAD_ID(damp_loc.health_bar_object);
-    LOAD_ARENA(damp_loc.teleport);
+    LOAD_ID(damp_loc.wmib);
+    LOAD_ID(damp_loc.aliencoll);
+    LOAD_ID(damp_loc.controlalien);
+    damp_loc.debris_list = NULL;
+    LOAD_ID(damp_loc.alienhealth);
+    LOAD_ARENA(damp_loc.teleport.newarena);
 
     for (k = 0; k < num_arenas; k++) {
-        arena = &arena_list.g_arenas[k];
+        arena = &ARENAS[k];
         do_create_alien(&arena->control);
         arena->control.model = enemies;
         for (a = arena->alive_alien; a; a = a->next)
@@ -756,14 +756,14 @@ int SAVE_ReadTravData(void)
             shot->part = &shot->owner->model->objlist[shot->partIndex];
         bullet_fix_enemy(shot);
     }
-    arena = damp_loc.g_current_arena;
-    damp_loc.g_current_arena = NULL;
+    arena = damp_loc.current_arena;
+    damp_loc.current_arena = NULL;
     damp_loc.song_overlay = NULL;
     damp_loc.song_loading = 0;
     damp_loc.corr_loading = 0;
     damp_loc.mat_loading = 0;
     force_load_arena(arena);
-    show_arena(damp_loc.player_arena);
+    show_arena(damp_loc.arena);
     if (damp_loc.arenashow)
         show_arena(damp_loc.arenashow);
     traversal_resume();
@@ -958,7 +958,7 @@ void captureThumbnail(Thumbnail *thumb)
     unlockFrame();
 }
 extern void report_error(char *);
-/* UNRESOLVED: unexplained game state comparison */ int SAVE_RecordGame(char *name, Thumbnail *thumb, int simple)
+int SAVE_RecordGame(char *name, Thumbnail *thumb, int simple)
 {
     char message[256];
     SaveHeader header;
@@ -1080,7 +1080,7 @@ alien_data *findAlien(int id)
     arena_struct *arena;
     alien_data *a;
     for (i = 0; i < num_arenas; i++) {
-        arena = &arena_list.g_arenas[i];
+        arena = &ARENAS[i];
         a = &arena->control;
         if (id == a->saveId)
             return a;

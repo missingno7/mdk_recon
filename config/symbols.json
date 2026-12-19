@@ -2102,8 +2102,8 @@
    "va": "0040a958",
    "status": "matched",
    "tu": "src/share/derivs.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040a958 CompAllDerivsOpen high | src/share/derivs.c CompAllDerivsOpen_ full extent 129",
+   "provenance": "promote / src/share/derivs.c",
+   "evidence": "src/share/derivs.c CompAllDerivsOpen_ full extent 129",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2122,8 +2122,8 @@
    "scope": "src/share/derivs.c",
    "status": "matched",
    "tu": "src/share/derivs.c",
-   "provenance": "original",
-   "evidence": "research/mac/pc_names.csv#0040a7cc CompDeriv high | src/share/derivs.c CompDeriv_ full extent 256",
+   "provenance": "promote / src/share/derivs.c",
+   "evidence": "src/share/derivs.c CompDeriv_ full extent 256",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -2142,8 +2142,8 @@
    "va": "0040a790",
    "status": "matched",
    "tu": "src/share/derivs.c",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040a790 CompElementDeriv medium | src/share/derivs.c CompElementDeriv_ full extent 60",
+   "provenance": "promote / src/share/derivs.c",
+   "evidence": "src/share/derivs.c CompElementDeriv_ full extent 60",
    "previous": {
     "aliases": [],
     "kind": "func",
@@ -17733,14 +17733,22 @@
    "aliases": [],
    "kind": "data",
    "va": "00574af0",
-   "status": "hypothesis",
-   "tu": "src/main/traverse.c",
+   "status": "label",
    "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_load_ field 0041b204, addend 00000000",
-   "witness": {
-    "public": "traversal_load_",
-    "site": 4305412,
-    "target": 5720816
+   "evidence": "No separate symbol: the accepted readers name LEVEL_DATA.command_size (arena_list + 16) (2026-12-19, research/final1). Address from the former witness: src/main/traverse.c traversal_load_ field 0041b204, addend 00000000",
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574af0",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_load_ field 0041b204, addend 00000000",
+    "witness": {
+     "public": "traversal_load_",
+     "site": 4305412,
+     "target": 5720816
+    }
    }
   },
   "command_table": {
@@ -19803,6 +19811,56 @@
    },
    "name_class": "original"
   },
+  "damp_chuting": {
+   "aliases": [
+    "damp_jumping"
+   ],
+   "kind": "data",
+   "va": "00573a44",
+   "status": "label",
+   "provenance": "label",
+   "evidence": "No separate symbol: the accepted readers name damp_loc.chuting (+0x84): PS1 damp_chuting; the separate name was ours (research/final1/damp/README.md) (2026-12-19, research/final1). Address from the former witness: research/crosswalk/globals.csv#00573a44 damp_chuting medium | src/main/control.c input_read_axes_ field 004086cc, addend 00000000",
+   "name_class": "label",
+   "name_candidate": {
+    "name": "damp_chuting",
+    "name_class": "original-candidate",
+    "evidence": "research/crosswalk/globals.csv#00573a44 damp_chuting medium"
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573a44",
+    "status": "hypothesis",
+    "tu": "src/main/control.c",
+    "provenance": "label",
+    "evidence": "research/crosswalk/globals.csv#00573a44 damp_chuting medium | src/main/control.c input_read_axes_ field 004086cc, addend 00000000",
+    "witness": {
+     "public": "input_read_axes_",
+     "site": 4228812,
+     "target": 5716548
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "00573a44",
+     "status": "hypothesis",
+     "tu": "src/main/control.c",
+     "provenance": "promote / src/main/control.c",
+     "evidence": "src/main/control.c input_read_axes_ field 004086cc, addend 00000000",
+     "witness": {
+      "public": "input_read_axes_",
+      "site": 4228812,
+      "target": 5716548
+     }
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_chuting",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573a44 damp_chuting medium"
+    }
+   }
+  },
   "damp_collis": {
    "va": "00573a18",
    "kind": "data",
@@ -20284,40 +20342,6 @@
     "target": 5716768
    },
    "name_class": "original"
-  },
-  "damp_jumping": {
-   "aliases": [],
-   "kind": "data",
-   "va": "00573a44",
-   "status": "hypothesis",
-   "tu": "src/main/control.c",
-   "provenance": "label",
-   "evidence": "research/crosswalk/globals.csv#00573a44 damp_chuting medium | src/main/control.c input_read_axes_ field 004086cc, addend 00000000",
-   "witness": {
-    "public": "input_read_axes_",
-    "site": 4228812,
-    "target": 5716548
-   },
-   "previous": {
-    "aliases": [],
-    "kind": "data",
-    "va": "00573a44",
-    "status": "hypothesis",
-    "tu": "src/main/control.c",
-    "provenance": "promote / src/main/control.c",
-    "evidence": "src/main/control.c input_read_axes_ field 004086cc, addend 00000000",
-    "witness": {
-     "public": "input_read_axes_",
-     "site": 4228812,
-     "target": 5716548
-    }
-   },
-   "name_class": "label",
-   "name_candidate": {
-    "name": "damp_chuting",
-    "name_class": "original-candidate",
-    "evidence": "research/crosswalk/globals.csv#00573a44 damp_chuting medium"
-   }
   },
   "damp_lastloc": {
    "va": "005739cc",
@@ -23754,14 +23778,22 @@
    "aliases": [],
    "kind": "data",
    "va": "00573a34",
-   "status": "hypothesis",
-   "tu": "src/main/traverse.c",
+   "status": "label",
    "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_setdefaults_ field 0041b04f, addend 00000000",
-   "witness": {
-    "public": "traversal_setdefaults_",
-    "site": 4304975,
-    "target": 5716532
+   "evidence": "No separate symbol: the accepted readers name damp_loc.enable_control (+0x74) (2026-12-19, research/final1). Address from the former witness: src/main/traverse.c traversal_setdefaults_ field 0041b04f, addend 00000000",
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573a34",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_setdefaults_ field 0041b04f, addend 00000000",
+    "witness": {
+     "public": "traversal_setdefaults_",
+     "site": 4304975,
+     "target": 5716532
+    }
    }
   },
   "enable_motion": {
@@ -35532,43 +35564,57 @@
   "movement_or_cursor": {
    "va": "00573b0c",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "research/crosswalk/globals.csv#00573b0c damp_inertia medium | src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5fe, addend 00000000",
+   "status": "label",
+   "evidence": "No separate symbol: the accepted readers name damp_loc.forward (+0x14c) (2026-12-19, research/final1). Address from the former witness: research/crosswalk/globals.csv#00573b0c damp_inertia medium | src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5fe, addend 00000000",
    "provenance": "label",
    "aliases": [],
-   "tu": "src/main/endlev.c",
-   "previous": {
-    "va": "00573b0c",
-    "kind": "data",
-    "status": "hypothesis",
-    "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5fe, addend 00000000",
-    "provenance": "promote / src/main/endlev.c",
-    "aliases": [],
-    "tu": "src/main/endlev.c",
-    "previous": {
-     "va": "00573b0c",
-     "kind": "data",
-     "status": "label",
-     "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:430); alternatives=v",
-     "provenance": "research/labels",
-     "aliases": []
-    },
-    "witness": {
-     "public": "ENDLEV_HandleDamp_",
-     "site": 4240894,
-     "target": 5716748
-    }
-   },
-   "witness": {
-    "public": "ENDLEV_HandleDamp_",
-    "site": 4240894,
-    "target": 5716748
-   },
    "name_class": "label",
    "name_candidate": {
     "name": "damp_inertia",
     "name_class": "original-candidate",
     "evidence": "research/crosswalk/globals.csv#00573b0c damp_inertia medium"
+   },
+   "previous": {
+    "va": "00573b0c",
+    "kind": "data",
+    "status": "hypothesis",
+    "evidence": "research/crosswalk/globals.csv#00573b0c damp_inertia medium | src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5fe, addend 00000000",
+    "provenance": "label",
+    "aliases": [],
+    "tu": "src/main/endlev.c",
+    "previous": {
+     "va": "00573b0c",
+     "kind": "data",
+     "status": "hypothesis",
+     "evidence": "src/main/endlev.c ENDLEV_HandleDamp_ field 0040b5fe, addend 00000000",
+     "provenance": "promote / src/main/endlev.c",
+     "aliases": [],
+     "tu": "src/main/endlev.c",
+     "previous": {
+      "va": "00573b0c",
+      "kind": "data",
+      "status": "label",
+      "evidence": "working label proposal; guessed from godot_notes (docs/gameplay.md:430); alternatives=v",
+      "provenance": "research/labels",
+      "aliases": []
+     },
+     "witness": {
+      "public": "ENDLEV_HandleDamp_",
+      "site": 4240894,
+      "target": 5716748
+     }
+    },
+    "witness": {
+     "public": "ENDLEV_HandleDamp_",
+     "site": 4240894,
+     "target": 5716748
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_inertia",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573b0c damp_inertia medium"
+    }
    }
   },
   "movie": {
@@ -39979,14 +40025,22 @@
    "aliases": [],
    "kind": "data",
    "va": "0057448c",
-   "status": "hypothesis",
-   "tu": "src/main/tr_alien.c",
+   "status": "label",
    "provenance": "promote / src/main/tr_alien.c",
-   "evidence": "src/main/tr_alien.c trun_ws_nuke_ field 0043f0bc, addend 00000000",
-   "witness": {
-    "public": "trun_ws_nuke_",
-    "site": 4452540,
-    "target": 5719180
+   "evidence": "No separate symbol: the accepted readers name traverse_sounds.explosion_sound (2026-12-19, research/final1). Address from the former witness: src/main/tr_alien.c trun_ws_nuke_ field 0043f0bc, addend 00000000",
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057448c",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alien.c",
+    "provenance": "promote / src/main/tr_alien.c",
+    "evidence": "src/main/tr_alien.c trun_ws_nuke_ field 0043f0bc, addend 00000000",
+    "witness": {
+     "public": "trun_ws_nuke_",
+     "site": 4452540,
+     "target": 5719180
+    }
    }
   },
   "null_uv": {
@@ -43364,14 +43418,14 @@
    "aliases": [],
    "kind": "data",
    "va": "00573af8",
-   "status": "hypothesis",
-   "tu": "src/main/traverse.c",
+   "status": "label",
    "provenance": "label",
-   "evidence": "research/crosswalk/globals.csv#00573af8 damp_sproff medium | src/main/traverse.c traversal_setdefaults_ field 0041b064, addend 00000000",
-   "witness": {
-    "public": "traversal_setdefaults_",
-    "site": 4304996,
-    "target": 5716728
+   "evidence": "No separate symbol: the accepted readers name damp_loc.active (+0x138) (2026-12-19, research/final1). Address from the former witness: research/crosswalk/globals.csv#00573af8 damp_sproff medium | src/main/traverse.c traversal_setdefaults_ field 0041b064, addend 00000000",
+   "name_class": "label",
+   "name_candidate": {
+    "name": "damp_sproff",
+    "name_class": "original-candidate",
+    "evidence": "research/crosswalk/globals.csv#00573af8 damp_sproff medium"
    },
    "previous": {
     "aliases": [],
@@ -43379,19 +43433,33 @@
     "va": "00573af8",
     "status": "hypothesis",
     "tu": "src/main/traverse.c",
-    "provenance": "promote / src/main/traverse.c",
-    "evidence": "src/main/traverse.c traversal_setdefaults_ field 0041b064, addend 00000000",
+    "provenance": "label",
+    "evidence": "research/crosswalk/globals.csv#00573af8 damp_sproff medium | src/main/traverse.c traversal_setdefaults_ field 0041b064, addend 00000000",
     "witness": {
      "public": "traversal_setdefaults_",
      "site": 4304996,
      "target": 5716728
+    },
+    "previous": {
+     "aliases": [],
+     "kind": "data",
+     "va": "00573af8",
+     "status": "hypothesis",
+     "tu": "src/main/traverse.c",
+     "provenance": "promote / src/main/traverse.c",
+     "evidence": "src/main/traverse.c traversal_setdefaults_ field 0041b064, addend 00000000",
+     "witness": {
+      "public": "traversal_setdefaults_",
+      "site": 4304996,
+      "target": 5716728
+     }
+    },
+    "name_class": "label",
+    "name_candidate": {
+     "name": "damp_sproff",
+     "name_class": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573af8 damp_sproff medium"
     }
-   },
-   "name_class": "label",
-   "name_candidate": {
-    "name": "damp_sproff",
-    "name_class": "original-candidate",
-    "evidence": "research/crosswalk/globals.csv#00573af8 damp_sproff medium"
    }
   },
   "previous_mode": {
@@ -46334,28 +46402,44 @@
    "aliases": [],
    "kind": "data",
    "va": "00573c58",
-   "status": "hypothesis",
-   "tu": "src/main/traverse.c",
+   "status": "label",
    "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041efe9, addend 00000000",
-   "witness": {
-    "public": "HandleAirstrikeTargetGFX_",
-    "site": 4321257,
-    "target": 5717080
+   "evidence": "No separate symbol: the accepted readers name damp_loc.scope_scale_x (+0x298) (2026-12-19, research/final1). Address from the former witness: src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041efe9, addend 00000000",
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573c58",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041efe9, addend 00000000",
+    "witness": {
+     "public": "HandleAirstrikeTargetGFX_",
+     "site": 4321257,
+     "target": 5717080
+    }
    }
   },
   "scope_scale_y": {
    "aliases": [],
    "kind": "data",
    "va": "00573c5c",
-   "status": "hypothesis",
-   "tu": "src/main/traverse.c",
+   "status": "label",
    "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041f011, addend 00000000",
-   "witness": {
-    "public": "HandleAirstrikeTargetGFX_",
-    "site": 4321297,
-    "target": 5717084
+   "evidence": "No separate symbol: the accepted readers name damp_loc.scope_scale_y (+0x29c) (2026-12-19, research/final1). Address from the former witness: src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041f011, addend 00000000",
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00573c5c",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c HandleAirstrikeTargetGFX_ field 0041f011, addend 00000000",
+    "witness": {
+     "public": "HandleAirstrikeTargetGFX_",
+     "site": 4321297,
+     "target": 5717084
+    }
    }
   },
   "scope_size": {

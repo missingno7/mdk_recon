@@ -30,7 +30,7 @@ void ENDLEV_Init(Point3D *cpos);
 /* DTI offset 0x14 selects a count followed by six-word marker records. */
 static void teleport_to_marker(int marker)
 {
-    int *p = (int *)((char *)g_dti + g_dti[5]);
+    int *p = (int *)((char *)FIELD(g_dti) + FIELD(g_dti)[5]);
     int count = *p++;
     int i, id;
     float y;
@@ -47,9 +47,9 @@ static void teleport_to_marker(int marker)
         if (id == marker) break;
     }
     if (i == count) return;
-    ledge_state = 0;
-    damp_loc.platform_object = 0;
-    force_teleport(&arena_list.g_arenas[arena], x, y, z, angle);
+    FIELD(ledge_state) = 0;
+    damp_loc.alienplat = 0;
+    force_teleport(&arena_list[arena], x, y, z, angle);
 }
 
 #define CODE(s) strmatch(code + 32 - strlen(s), s)
@@ -100,59 +100,59 @@ void check_passwords(void)
         cheat_mask ^= 4;
         clear_history();
     } else if (CODE("tjycwh")) {
-        if (!(damp_loc.used_codes & 1)) {
+        if (!(damp_loc.cheats_used & 1)) {
             GiveDampPowerup(7);
-            damp_loc.used_codes |= 1;
+            damp_loc.cheats_used |= 1;
         }
         clear_history();
     } else if (CODE("kisldtnnexeq")) {
-        if (!(damp_loc.used_codes & 2)) {
+        if (!(damp_loc.cheats_used & 2)) {
             GiveDampPickup(6);
-            damp_loc.used_codes |= 2;
+            damp_loc.cheats_used |= 2;
         }
         clear_history();
     } else if (CODE("ocyntptynkb")) {
-        if (!(damp_loc.used_codes & 4)) {
+        if (!(damp_loc.cheats_used & 4)) {
             GiveDampPickup(3);
-            damp_loc.used_codes |= 4;
+            damp_loc.cheats_used |= 4;
         }
         clear_history();
     } else if (CODE("qqgcrukfnqweq")) {
-        if (!(damp_loc.used_codes & 8)) {
+        if (!(damp_loc.cheats_used & 8)) {
             GiveDampPickup(1);
-            damp_loc.used_codes |= 8;
+            damp_loc.cheats_used |= 8;
         }
         clear_history();
     } else if (CODE("wsidqymcye")) {
-        if (!(damp_loc.used_codes & 16)) {
+        if (!(damp_loc.cheats_used & 16)) {
             GiveDampPowerupS("SW_LGREN");
-            damp_loc.used_codes |= 16;
+            damp_loc.cheats_used |= 16;
         }
         clear_history();
     } else if (CODE("kqbvtgoomfmyeuv")) {
-        if (!(damp_loc.used_codes & 32)) {
+        if (!(damp_loc.cheats_used & 32)) {
             GiveDampPowerupS("SW_SGREN");
             GiveDampPowerupS("SW_HGREN");
-            damp_loc.used_codes |= 32;
+            damp_loc.cheats_used |= 32;
         }
         clear_history();
     } else if (CODE("ocomhfmyeuv")) {
-        if (GAME_STATE.level_index == 2 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 2 && damp_loc.arena == arena_list) teleport_to_marker(5);
         clear_history();
     } else if (CODE("vgvhpsmatfrbg")) {
-        if (GAME_STATE.level_index == 3 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 3 && damp_loc.arena == arena_list) teleport_to_marker(5);
         clear_history();
     } else if (CODE("iucozglemtjzfcv")) {
-        if (GAME_STATE.level_index == 5 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 5 && damp_loc.arena == arena_list) teleport_to_marker(5);
         clear_history();
     } else if (CODE("jxqhouymmwevdv")) {
-        if (GAME_STATE.level_index == 1 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 1 && damp_loc.arena == arena_list) teleport_to_marker(5);
         clear_history();
     } else if (CODE("pjavrxakrysv")) {
-        if (GAME_STATE.level_index == 0 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 0 && damp_loc.arena == arena_list) teleport_to_marker(5);
         clear_history();
     } else if (CODE("bsaooqwelxw")) {
-        if (GAME_STATE.level_index == 4 && damp_loc.player_arena == arena_list.g_arenas) teleport_to_marker(5);
+        if (GAME_STATE.level_index == 4 && damp_loc.arena == arena_list) teleport_to_marker(5);
         clear_history();
     } else if (CODE("cosw")) {
         GAME_STATE.quit_game = 1;

@@ -112,7 +112,7 @@ void FALL3D_Init(void)
     for (i = 0; i < 399; i++)
         aliens[i].next = &aliens[i + 1];
     free_alien = aliens;
-    invulnerable_time = 0;
+    FIELD(invulnerable_time) = 0;
     if (GAME_STATE.level_index >= 4)
         fall.lastfreefall = 1;
     else
@@ -206,7 +206,7 @@ void FALL3D_Init(void)
         binfile_get_file(name, &fall.clouds[i]);
     }
     fall.cloudframe = 0;
-    game_state = 2;
+    FIELD(game_state) = 2;
     zap_framerate(&g_timing);
     light_luts = memblock_level(53 * 256);
     FALL3D_GenerateLUTs(fall.introlut);
@@ -219,7 +219,7 @@ void FALL3D_Init(void)
     VIEW.centre[1] = VIEW.size[1] / 2;
     xform_set_scr(0);
     FALL3D_StartWind();
-    switch (skill) {
+    switch (FIELD(skill)) {
     case 0:
         fall.radarspeed = 2000.0 / 17 + GAME_STATE.level_index * (2000.0 / 17) * 0.1;
         fall.missileaimoffset = 7.5 - GAME_STATE.level_index;
@@ -247,7 +247,7 @@ void FALL3D_Init(void)
     if (GAME_STATE.level_index == 0)
         GenerateMessage("FALL_T1", 1, 3.0f);
     DRAW_SetSortType(0);
-    if (stereo_enabled)
+    if (FIELD(stereo_enabled))
         set_stereo_distance(2);
 }
 void FALL3D_GenerateLUTs(byte *pal)
@@ -425,7 +425,7 @@ void FALL3D_FadeToWhite(float fadefrac, byte *lut, int incbackgrnd)
 
 void FALL3D_DrawIntroBackground(void)
 {
-    if (stereo) {
+    if (FIELD(stereo)) {
         if (stereo_offset < 0) {
             unsigned short *frame;
             int pitch, width, row;
@@ -475,7 +475,7 @@ void FALL3D_DrawIntroGlobe(float frac)
     blit.width = blit.height = (int)(frac * 256.0f + 64.0f);
     blit.draw = blit_skull_row;
     blit.image = fall.introgfx[1];
-    if (stereo)
+    if (FIELD(stereo))
         blit.x = (int)((frac * -0.1 + 0.8) * stereo_offset + 300.0);
     blit_scaled_to_frame(&blit);
 }
@@ -492,7 +492,7 @@ void FALL3D_DrawIntroCity(float frac)
     blit.draw = blit_skull_row;
     blit.image = fall.introgfx[0];
     blit.height = (int)(frac * 42.0f + 100.0f);
-    if (stereo)
+    if (FIELD(stereo))
         blit.x = (int)((frac * -0.1 + 0.6) * stereo_offset + 300.0);
     blit_scaled_to_frame(&blit);
 }
@@ -551,7 +551,7 @@ static void FALL3D_Intro(void)
     }
     FALL3D_CreateCamera(&fall_intro_view);
     for (eye = 0; eye < 2; ++eye) {
-        if (stereo) {
+        if (FIELD(stereo)) {
             if (!eye) {
                 save_stereo_camera();
                 set_eye(-1);
@@ -749,7 +749,7 @@ int FALL3D_Action(void)
     } else
         campos.z = FALL_POS(fall.kurt).z + 10.0;
     FALL3D_CreateCamera(&campos);
-    if (stereo) {
+    if (FIELD(stereo)) {
         save_stereo_camera();
         set_eye(-1);
         FALL3D_RenderFrame(skull);
@@ -981,11 +981,11 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
         fall.kurt->anim = fall.hit_anim;
         fall.kurt->flags &= ~8;
         if (player.health > 0) {
-            if (skill == 0)
+            if (FIELD(skill) == 0)
                 player.health -= 4;
             else {
                 player.health -= 4 + rndint(8);
-                if (skill == 2)
+                if (FIELD(skill) == 2)
                     player.health -= 4 + rndint(8);
             }
             fall.fade = 3;
@@ -2379,7 +2379,7 @@ void FALL3D_RenderLandscape(void)
     }
     cx = cx / sx + 300.0f;
     cy = cy / sy + 180.0f;
-    if (stereo) {
+    if (FIELD(stereo)) {
         shift = (int)((1.0 - fall.time * 0.015151515151515152 /* 1/66 */) * stereo_offset);
         cx += shift;
         land.u = inasm_fistp((x - (300 + shift) * sx) * 65536.0);

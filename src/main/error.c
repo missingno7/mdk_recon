@@ -34,7 +34,7 @@ void display_error(char *message)
     do {
         pumpEvents();
         mouse_key_read();
-    } while (!mouse.keys && !accept_key && !escape_key);
+    } while (!mouse.keys && !FIELD(accept_key) && !FIELD(escape_key));
     showing_error = 0;
 }
 
@@ -50,6 +50,6 @@ void report_error(char *message)
     do {
         pumpEvents();
         mouse_key_read();
-    } while (!mouse.keys && !accept_key && !escape_key);
+    } while (!mouse.keys && !FIELD(accept_key) && !FIELD(escape_key));
     showing_error = 0;
 }

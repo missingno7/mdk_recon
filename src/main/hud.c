@@ -64,14 +64,14 @@ void draw_hud(void)
     BLIT(TIMER);
     if (!GAME_STATE.stereo_enabled || !stereo_eye)
         flash = (flash + g_timing.g_frame_ticks) & 31;
-    if ((damp_loc.immunity <= 0 || (GAME_STATE.frame_count & 1)) &&
+    if ((damp_loc.indestructible <= 0 || (GAME_STATE.frame_count & 1)) &&
         (player.health > 20 || flash <= 15)) {
         pos[0] = TIMER_X + (hudhudims[TIMER][0] >> 1);
         pos[1] = TIMER_Y + ((hudhudims[TIMER][1] - hudhudims[DIGITS][1]) >> 1);
         draw_number(player.health, pos[0], pos[1]);
     }
 
-    if (damp_loc.sniper_mode && damp_loc.snipergo > 1 && GAME_STATE.game_state == 3) {
+    if (damp_loc.sniper && damp_loc.snipergo > 1 && GAME_STATE.game_state == 3) {
         static int lastrange = 0;
         float tmp, sniper_range;
         int range, r2;

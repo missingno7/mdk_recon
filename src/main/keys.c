@@ -216,7 +216,7 @@ void update_keys(void)
         if (!SAVE_ReadPacket(PK_KEYS, demo.data)) {
             SAVE_StopDemoPlayback();
             memset(key_bits, 0, sizeof(*key_bits));
-            illegal_demo = 1;
+            FIELD(illegal_demo) = 1;
             return;
         }
         key_bits->pressed[0] = demo.data[1];

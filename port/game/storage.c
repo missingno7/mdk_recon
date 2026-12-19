@@ -50,7 +50,7 @@ unsigned char *fontsml;
 unsigned char *fontbig;
 unsigned char *font8;
 
-struct LevelData arena_list;
+struct LevelData level_record;
 byte *scope_overlay;
 int hole_width;
 int hole_height;

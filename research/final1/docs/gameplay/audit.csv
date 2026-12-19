@@ -1,0 +1,78 @@
+file,line,function,kind,finding,proposal,evidence,risk
+src/main/tr_damp.c,91,draw_damp,comment,Flight begins in a rendering callback,Document animation-driven state changes,tr_damp.c:91 363 and 415 also trigger scope and pickup actions,none
+src/main/tr_damp.c,507,push_damp,name,flags holds a triangle pointer,Rename local to hit_face (ours),tr_damp.c:507 523 and 527 store sweep results,none
+src/main/tr_damp.c,525,push_damp,comment,Neighbour test differs from the initial sweep,Note visibility and mount gates and zero slide budget,tr_damp.c:525 523 uses four slides and 527 uses zero,none
+src/main/tr_damp.c,771,tmove_damp,comment,Control refresh follows movement,Document previous-frame axis use,tr_damp.c:771 Control dispatch precedes input_read_axes,none
+src/main/tr_damp.c,775-781,tmove_damp,magic,Death countdown mixes ticks and per-call acceleration,Name DEATH_TICKS (ours) and document the 210 threshold and 30 decrement,tr_damp.c:775-781 796 tests sentinel one,low
+src/main/tr_damp.c,804,tmove_damp,comment,Death captures LASTGAME before teardown,State that the save precedes traversal_finit,tr_damp.c:804 801-808 show capture save fade and cleanup,none
+src/main/tr_damp.c,1060,DAMP_SniperControls,bug,Shot delay counts draw_target calls,Keep and document stereo dependence,tr_damp.c:1060 traverse.c:2937-2938 and 3243-3260,none
+src/main/tr_damp.c,1229-1234,DAMP_StandardControls,comment,Small hysteresis values have a different role on a board,Cross-reference the counter and droid test,tr_damp.c:1229-1234 2162-2167 and 2248-2254,none
+src/main/tr_damp.c,1311-1315,DAMP_StandardControls,magic,Throw exceptions use raw inventory numbers,Use GATT DUMMY SEAL SBONE from a reviewed shared enum,tr_damp.c:1311-1315 tr_pick.c:39 declares the item order,high
+src/main/tr_damp.c,1510-1529,update_slide_speed,bug,Horizontal dead zones differ by tenfold,Keep and label x and y thresholds separately,tr_damp.c:1510-1529 1510 compares 0.1 and 1529 compares 0.01,none
+src/main/tr_damp.c,1996,DAMP_ApplyGravity,cast,Plane output relies on the STAND_PLANE view,Review typed plane storage with save layout unchanged,tr_damp.c:1996 traverse.h:300 declares void pointer,high
+src/main/tr_damp.c,2047-2081,hurt_damp,dup,Two damage functions share their bodies but have different signatures,Preserve both and document unused hit and impact parameters,tr_damp.c:2047-2081 2083-2117 repeats gates and arithmetic,none
+src/main/tr_damp.c,2057-2061,hurt_damp,comment,Difficulty scaling can turn zero damage into one on easy,Document the minimum after truncation,tr_damp.c:2057-2061 2093-2097 repeat the rule,none
+src/main/tr_damp.c,2071,hurt_damp,magic,65000 marks protected mount health,Name INDESTRUCTIBLE_HP (ours) shared with weapon tests,tr_damp.c:2071 2107 and tr_bull.c:466 and 754,low
+src/main/tr_damp.c,2228-2229,DAMP_ControlSnowBoard,comment,No-advance heading is unresolved in the original,Keep the source initialization and flag the uncertainty in documentation,tr_damp.c:2228-2229 2222 and comment before heading initializer,none
+src/main/tr_damp.c,2414,DAMP_ControlSnowBoard,bug,Named arena has a special jump cutoff,Retain and explain inclusive cutoff at y 2131,tr_damp.c:2414 CMEAT_1 comparison and strict less-than,none
+src/main/tr_damp.c,2549,DAMP_ControlBomber,magic,0x4000000 gates control of the bomber,Name MOUNT_NO_STEERING (ours) for this flag,tr_damp.c:2549 Control block precedes mouse update at 2559,low
+src/main/tr_damp.c,2609,DAMP_ControlBomber,cast,Address of ambient already holds a sound owner pointer,Check direct address against s3d typedef,tr_damp.c:2609 traverse.h:92 and 3d_sound.c:160,low
+src/main/tr_bull.c,205-214,create_bullet,comment,Airstrike bypasses all three projectile slots,Document the early stock and magazine updates,tr_bull.c:205-214 216 first scans for a normal slot,none
+src/main/tr_bull.c,216,create_bullet,magic,Literal three limits simultaneous camera projectiles,Name BULLET_SLOTS (ours) for both tests,tr_bull.c:216 217 and tr_alien.c:968,low
+src/main/tr_bull.c,259,create_bullet,bug,Part ranking measures distance from world origin,Keep and annotate distance origin,tr_bull.c:259 255-260 use the world box hit directly,none
+src/main/tr_bull.c,357-366,tmove_bullet,name,timer2 is the lifetime of the remaining camera view,Rename member to view_ticks (ours) across the bullet views,tr_bull.c:357-366 471 and 475 set it longer than timer,none
+src/main/tr_bull.c,509,BulletMoveHome,magic,233 hides the seven-tick delay,Name HOMING_START_REMAINING (ours) with a note on initial life,tr_bull.c:509 229 and 233 initialize 240,low
+src/main/tr_bull.c,511,BulletMoveHome,cast,Raw byte at actor offset six tests liveness,Use a->alive here and in the trace,tr_bull.c:511 894 repeats it and 381 already uses the member,low
+src/main/tr_bull.c,520,BulletMoveHome,ub,Signed part mask may reach bit 31,Test unsigned one and document index range,tr_bull.c:520 252 and 260 save object index,low
+src/main/tr_bull.c,644-648,BulletMoveGrenade,bug,Horizontal speed reduction only happens for the current arena fan,Preserve asymmetric branches,tr_bull.c:644-648 645 quarters speed and 647 updates z only,none
+src/main/tr_bull.c,665-666,bullet_grenade_explode,magic,Two calls split blast targets using masks 6 and 1,Name DAMAGE_ACTORS DAMAGE_WALLS DAMAGE_PLAYER (ours),tr_bull.c:665-666 768 and 791 select player and walls,low
+src/main/tr_bull.c,813-814,damage_area,ub,Group zero gives negative shift and high groups can exceed mask width,Document legal group range and retain PC operation,tr_bull.c:813-814 803 prepares sixteen bits and 848 repeats shift,none
+src/main/tr_bull.c,880,BULLET_TraceTarget,magic,Flag 0x10000 requests direction normalization,Name TRACE_NORMALIZE (ours) beside the actor and world mask bits,tr_bull.c:880 881-884 scale length and 888 and 903 test other bits,low
+src/main/tr_bull.c,897,BULLET_TraceTarget,comment,Mutable end hides nearest-hit ordering,Document that find_hit shortens the subsequent BSP segment,tr_bull.c:897 findhit.c:74-78 and 904-909,none
+src/main/tr_bull.c,916-929,bulletIndex,comment,Move callback codes differ from ammunition IDs,Document both directions and normal fallback,tr_bull.c:916-929 918-920 and 926-929 encode the same mapping,none
+src/main/tr_pick.c,38,PLAYING,magic,Local constant duplicates traversal mode,Use existing ModeTraversal if visible without new declarations,tr_pick.c:38 state.h:7 and 433 gate sound,low
+src/main/tr_pick.c,82-84,DAMP_HandlePickups,dup,Skill table selection repeated in direct awards,Consider one accessor preserving hard default,tr_pick.c:82-84 379-381 repeat selection,high
+src/main/tr_pick.c,109-123,DAMP_HandlePickups,bug,An unknown model terminates this frame's scan,Keep and annotate the unconditional return,tr_pick.c:109-123 123 also follows a failed immediate search,none
+src/main/tr_pick.c,113,DAMP_HandlePickups,magic,0x41000 starts the collected state,Name PICKUP_COLLECTED_FLAGS (ours) at each assignment,tr_pick.c:113 138 and 158 repeat it,low
+src/main/tr_pick.c,131,DAMP_HandlePickups,bug,DANT_2 overrides bomb quantity,Keep both arena-specific branches and document fixed award,tr_pick.c:131 178 also applies on first pickup,none
+src/main/tr_pick.c,264-287,draw_pickups,bug,Visibility reset precedes countdown every draw,Keep and explain why it does not expire outside scope,tr_pick.c:264-287 266 reloads PICKUP_TIME before 286,none
+src/main/tr_pick.c,278,draw_pickups,cast,Icon offset table is read from byte storage,Document 32-bit offsets relative to PICKUPS base,tr_pick.c:278 50 and 366 identify the resource,none
+src/main/tr_pick.c,452-456,GiveDampPowerup,bug,SW_H25 restores ten,Keep and note mismatch by name table,tr_pick.c:452-456 53 places it at POWERUP_HEALTH10 from 42,none
+src/main/muse5.c,131,muse5_bones_free_end,dup,Command 53 repeats the reset inline,Document standalone entry and retain both bodies,muse5.c:131 192 and 205 reset muse_action,none
+src/main/muse5.c,181,muse5_do_flic,dup,Command 81 repeats the finish handoff,Retain and link the two paths,muse5.c:181 196-199 repeat 183-184,none
+src/main/muse5.c,190-205,muse5_command,magic,Command numbers and resulting mode values differ,Name PLANE_COMMAND and PLANE_ACTION (ours) separately,muse5.c:190-205 190 dispatches 51 while 113 assigns 71,low
+src/main/muse5.c,272-273,muse_calc_camera,bug,Pitch and yaw have opposite weighting after smoothing,Keep and comment order of previous and new terms,muse5.c:272-273 268-269 initially use identical weights,none
+src/main/muse5.c,355,HIDDEN_FLAGS,name,Mask excludes thrown objects and pickups from simulation,Consider CINEMATIC_ITEM_MASK (ours) for this local macro,muse5.c:355 369 excludes except action 91,low
+src/main/muse5.c,375-376,muse_action,bug,Two bolt types move but fail the drawing whitelist,Keep and document the distinct lists,muse5.c:375-376 502-503 omit both names,none
+src/main/muse5.c,521,muse_draw_arena,ub,Right shift of negative one relies on target arithmetic shift,Retain and document ineffective high-bit masking and zero part hazard,muse5.c:521 traverse.c:499 uses same mask,none
+src/main/endlev.c,111,RANDOM_ANGLE,bug,16834 biases the random tumble angle,Keep and comment midpoint difference,endlev.c:111 125 applies it to all three angles with divisor 32768,none
+src/main/endlev.c,143-145,ENDLEV_Init,comment,Allocation fallback reduces only polygon capacity,Explain why record count remains fixed,endlev.c:143-145 129 starts at four per triangle and 152 follows the record block,none
+src/main/endlev.c,221,ENDLEV_Run,bug,Activation quota is per frame,Keep and specify zero to seven per call,endlev.c:221 222 loop uses free list and sorted records,none
+src/main/endlev.c,291,ENDPOLY_Check4Split,comment,angvel initially holds delay ticks,Comment the dual role before changing phase,endlev.c:291 341 counts down and 360-361 accelerate rotation,none
+src/main/endlev.c,381,ENDPOLY_RotateMe,bug,Angular increment is applied once per call,Keep and label frame dependence,endlev.c:381 361 scales acceleration with ticks,none
+src/main/endlev.c,494,ENDLEV_HandleDamp,bug,Orbit subtracts forward once per frame,Keep and distinguish from tick-scaled rise,endlev.c:494 467-471 scale acceleration and height,none
+src/main/stream.c,45,STREAM_init,magic,399 is one less than alien capacity,Use a shared last-slot constant (ours) in list construction,stream.c:45 46 accesses i+1 and traverse.c:2179 repeats it,low
+src/main/stream.c,199-201,STREAM_init,bug,Initial transform consumes cleared scale,Keep and note initialization order on all three actors,stream.c:199-201 218-220 and 237-239 repeat it after 268 clears actor,none
+src/main/stream.c,269-272,STREAM_GetAlien,magic,31 wraps the layer index,Use STREAM_LAYERS minus one for both operations,stream.c:269-272 481 loops to STREAM_LAYERS,low
+src/main/stream.c,277,STREAM_AddLayer,comment,Standalone binary address gives no layer semantics,Replace in place with ring construction purpose,stream.c:277 278 begins layer creation,none
+src/main/stream.c,567,STREAM_action,ub,Unit fade maps to 256 outside byte range,Keep conversion and comment endpoint risk,stream.c:567 570 assigns the red channel during death fade,none
+src/main/stream.c,591-592,STREAM_action,bug,Short frame stamp cannot equal full counter beyond 32767,Keep and document potential repeated processing after relink,stream.c:591-592 18 and 504 increment int and traverse.h:81 stores short,none
+src/main/stream.c,595,STREAM_action,comment,Professor branch has no assignment to stream.prof in this unit,Mention loaded model and dormant handler,stream.c:595 80 loads PROFSHIP and 924 defines handler,none
+src/main/stream.c,1529,STREAM_CreateBackground,magic,600 assumes fixed image width despite loop on desc.width,Document required surface width and byte pitch,stream.c:1529 1526-1529 advance 16-bit rows,none
+src/main/fall_3d.c,200,FALL3D_Init,magic,Pickup list steps twelve bytes per name,Name FALL_PICKUP_NAME_BYTES (ours) at scan and consumption,fall_3d.c:200 723 uses same stride,low
+src/main/fall_3d.c,350,FALL3D_LoseAlien,temp,next cleared immediately before assignment,Evaluate removing the memset after byte check,fall_3d.c:350 351 replaces the pointer,high
+src/main/fall_3d.c,503-507,FALL_YAW,macro,Byte-offset views overlap named motion and matrix members,Review direct vpn scale rmat frameno and iframeno references,fall_3d.c:503-507 traverse.h:38-61 names the ranges,high
+src/main/fall_3d.c,723,FALL3D_Action,comment,Pickup schedule consumes names from the end,Document reverse order in file description,fall_3d.c:723 722 predecrements and 727 randomizes next interval,none
+src/main/fall_3d.c,992-995,FALL3D_HandleMissile,bug,Exact zero misses death animation bit,Keep strict comparison and document independent health fade,fall_3d.c:992-995 982 clears bit 8 and 670 checks nonpositive health,none
+src/main/fall_3d.c,1116-1118,FALL3D_CreateMissile,bug,Random 360 range supplied to radian functions,Preserve and mark apparent unit mismatch,fall_3d.c:1116-1118 sin and cos use ang directly,none
+src/main/3d_sound.c,186,SOUND_Start3DDup,comment,minfadedist stored without controlling falloff,Document fixed 20 and 250 attenuation thresholds,3d_sound.c:186 515-520 use constants,none
+src/main/3d_sound.c,436-444,SOUND_Process,comment,Stopped and finished have distinct recycling effects,State that callback completion releases the slot,3d_sound.c:436-444 398 marks both flags and 438 releases,none
+src/main/3d_sound.c,496,SOUND_ProcessSound,magic,1100 sets Doppler reference speed,Name DOPPLER_SPEED (ours) after checking conic calculation,3d_sound.c:496 495-501 apply sphere pitch factor and 562-572 handle conic pitch,low
+src/main/3d_sound.c,593-596,SOUND_ProcessConicSound,bug,Zero listener depth reaches division by absolute depth,Keep and document the boundary,3d_sound.c:593-596 590 excludes positive z only,none
+src/main/3d_sound.c,635-649,SOUND_Load,comment,Reader chooses among fixed wave layouts,Document fmt length and fact placement assumption,3d_sound.c:635-649 636 uses tag immediately after extended format,none
+src/main/soundset.c,7,CHUNK_SIZE,bug,63336 differs from 65536 threshold,Preserve both constants and note the unusual split,soundset.c:7 293 and 308 and 335 use same macro,none
+src/main/soundset.c,136,sound_load_base2_levelx,magic,0x8000 marks embedded data,Name SOUND_NON_AUDIO (ours) for both readers,soundset.c:136 150 selects those entries,low
+src/main/soundset.c,269-276,sound_load_ovarena,ub,Second pointer formed before combined size check,Document trusted entry sizes and review native validation order,soundset.c:269-276 181 allocates STREAM_SIZE and 274 checks total,high
+src/main/soundset.c,294,sound_load_ovmore,comment,Progress counts requested bytes regardless of short read,Document full-read assumption for tracks and corridors,soundset.c:294 309 and 336 repeat unchecked fread,none
+src/main/soundset.c,345-352,corridor_overlay_load,bug,Interrupted song read resets file and buffer pointers without restoring remaining count,Keep and document the partial-read hazard,soundset.c:345-352 295-296 advance the cursor and decrease left1,none
+src/main/soundset.c,358-359,corridor_overlay_free,native,Expanded nodes have separate lifetime,Cross-reference arena cleanup in traversal,soundset.c:358-359 traverse.c:3313-3315 also frees nodes,none

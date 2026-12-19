@@ -80,8 +80,8 @@ void MDK_SetupLevel(int level)
         return;
 
     loading.active = 1;
-    loading_label = "LOAD_CPY";
-    loading_extra = 0;
+    loading.text = "LOAD_CPY";
+    loading.pict = 0;
     loading_update_one(0, total);
     done = 0;
     if (config.hduse != 1 && config.hduse != 6) {

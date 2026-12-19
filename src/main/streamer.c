@@ -136,7 +136,7 @@ void STREAMER_AddSection(STREAMER *me, char *partname, int index)
     ++me->nparts;
 }
 
-/* UNRESOLVED: register allocation differs */
+
 void STREAMER_Update(STREAMER *me)
 {
     int i;

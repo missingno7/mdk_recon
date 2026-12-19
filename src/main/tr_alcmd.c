@@ -26,7 +26,7 @@ static float script_identity[3][4] = {
     { 0, 0, 1, 0 }
 };
 
-/* UNRESOLVED: Local segment placement pending. */
+
 static void gosub_error(alien_data *a)
 {
     char message[60];
@@ -39,7 +39,7 @@ static void gosub_error(alien_data *a)
     }
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void give_order(alien_data *a, int cmd, CmdParms *p, int who, char *name, int num)
 {
     alien_data *sub, *next;
@@ -80,7 +80,7 @@ void give_order(alien_data *a, int cmd, CmdParms *p, int who, char *name, int nu
     }
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void give_order2(alien_data *a, int cmd, CmdParms *p, int *count, alien_data *sub)
 {
     float c, s;
@@ -126,7 +126,7 @@ void give_order2(alien_data *a, int cmd, CmdParms *p, int *count, alien_data *su
         (*count)++;
         break;
     case 43:
-        if (sub->arena == damp_loc.player_arena) {
+        if (sub->arena == damp_loc.arena) {
             sub->homein = p->pos;
             sub->commander = a;
             sub->action = cmd;
@@ -140,7 +140,7 @@ void give_order2(alien_data *a, int cmd, CmdParms *p, int *count, alien_data *su
     }
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 static float *get_var_ptr(alien_data *a, int type, int n)
 {
     if (type == 2) {
@@ -160,7 +160,7 @@ static float *get_var_ptr(alien_data *a, int type, int n)
     return &SCRIPT(a->buddy).vars[n];
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 static int *get_flag_ptr(alien_data *a, int type)
 {
     if (type == 2) return &SCRIPT(a).flags;
@@ -472,7 +472,7 @@ void alien_target_place(alien_data *a, float xmin, float xmax, float y);
 void angle_to_me_alien(alien_data *a, int opt, float hgt);
 int ALIEN_FindPartN(alien_data *me, char *name);
 
-/* UNRESOLVED: Script comparisons and local segment placement pending. */
+
 void tcmd_alien(alien_data *alien)
 {
     /* Declaration order affects Watcom stack homes throughout the switch. */
@@ -608,8 +608,8 @@ void tcmd_alien(alien_data *alien)
             break;
         case 244: ival = *xcmdptr++;
             READ_SCALAR(xdiff)
-            if (!ival) DAMP_SLIDE.immunity = xdiff;
-            else DAMP_SLIDE.immunity += xdiff;
+            if (!ival) damp_loc.indestructible = xdiff;
+            else damp_loc.indestructible += xdiff;
             break;
         case 19: alien->animpause = -256;
             break;
@@ -653,11 +653,11 @@ void tcmd_alien(alien_data *alien)
             }
             break;
         case 5: READ_SCALAR(fval)
-            if (damp_loc.sniper_mode && damp_loc.snipergo > 0 && VIEW.width < fval) VIEW.width = fval;
+            if (damp_loc.sniper && damp_loc.snipergo > 0 && VIEW.width < fval) VIEW.width = fval;
             break;
         case 43: READ_SCALAR(dpct)
             READ_SCALAR(wpct)
-            if (alien->arena == damp_loc.player_arena) {
+            if (alien->arena == damp_loc.arena) {
                 dist = DISTANCE(&dampyloc, &alien->pos);
                 ang = dir_to_obj(&alien->pos, &dampyloc);
                 sincosd(ang, &sinta, &costa);
@@ -744,7 +744,7 @@ void tcmd_alien(alien_data *alien)
                 }
                 READ_NAME(whoname)
                 sample = SOUND_Lookup(whoname);
-                if (debug_enabled && !sample) {
+                if (FIELD(debug_enabled) && !sample) {
                     char message[200];
                     sprintf(message, "%s #%d sfx not found: %s", (char *)alien->model, ID(alien), whoname);
                     debug_error(message);
@@ -848,13 +848,13 @@ void tcmd_alien(alien_data *alien)
             alien->pauseloc = xcmdptr;
             return;
         case 13: GET_STATE()
-            if (script_trigger && cheat_mode) {
+            if (FIELD(script_trigger) && FIELD(cheat_mode)) {
                 SET_STATE()
-                script_trigger = 0;
+                FIELD(script_trigger) = 0;
             } else ELSE_STATE()
             break;
         case 27: GET_STATE()
-            TEST_STATE(DAMP_SIGHT.alarm)
+            TEST_STATE(damp_loc.alerting)
             break;
         case 44: GET_STATE()
             TEST_STATE(!alien->action)
@@ -896,7 +896,7 @@ void tcmd_alien(alien_data *alien)
                 READ_NAME(whoname)
                 slot = *xcmdptr++;
                 kind = *xcmdptr++;
-                if (!effects_detail) break;
+                if (!GAME_STATE.effects_detail) break;
                 if (strmatch(whoname, "OFF") && slot == kind) {
                     if (!alien->wounds[slot]) break;
                     CHUNK_ReleaseChunk(alien->wounds[slot]);
@@ -916,7 +916,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 131: no = *xcmdptr++;
             if (no > 50) muse5_command(alien, no);
-            else damp_loc.teleport = (arena_struct *)-1;
+            else damp_loc.teleport.newarena = (arena_struct *)-1;
             break;
         case 130: special_130(alien); break;
         case 132: {
@@ -1117,7 +1117,7 @@ void tcmd_alien(alien_data *alien)
                 READ_SCALAR(script_identity[1][3])
                 READ_SCALAR(script_identity[2][3])
                 READ_SCALAR(size)
-                if (!effects_detail) {
+                if (!GAME_STATE.effects_detail) {
                     if (particles <= 1) break;
                     particles = 1;
                 }
@@ -1330,18 +1330,18 @@ void tcmd_alien(alien_data *alien)
             }
             break;
         case 165: GET_STATE()
-            TEST_STATE(!damp_loc.interesting_bomb)
+            TEST_STATE(!damp_loc.wmib)
             break;
         case 166: GET_STATE()
-            if (damp_loc.interesting_bomb) {
+            if (damp_loc.wmib) {
                 Point3D hit, to, from;
                 from.x = alien->pos.x;
                 from.y = alien->pos.y;
                 from.z = alien->pos.z + 5.0;
-                to.x = damp_loc.interesting_bomb->pos.x;
-                to.y = damp_loc.interesting_bomb->pos.y;
-                to.z = damp_loc.interesting_bomb->pos.z + 5.0;
-                if (intersect_bsp(&from, &to, damp_loc.player_arena->nodes, damp_loc.player_arena->tris, damp_loc.player_arena->verts, &hit) ||
+                to.x = damp_loc.wmib->pos.x;
+                to.y = damp_loc.wmib->pos.y;
+                to.z = damp_loc.wmib->pos.z + 5.0;
+                if (intersect_bsp(&from, &to, damp_loc.arena->nodes, damp_loc.arena->tris, damp_loc.arena->verts, &hit) ||
                     (!damp_loc.mat_loading && damp_loc.arenashow &&
                      intersect_bsp(&from, &to, damp_loc.arenashow->nodes, damp_loc.arenashow->tris, damp_loc.arenashow->verts, &hit)))
                     ival = 0;
@@ -1352,22 +1352,22 @@ void tcmd_alien(alien_data *alien)
         case 167: {
                 float radius;
                 READ_SCALAR(radius)
-                if (!damp_loc.interesting_bomb) break;
-                xval = alien->pos.x - damp_loc.interesting_bomb->pos.x;
-                yval = alien->pos.y - damp_loc.interesting_bomb->pos.y;
+                if (!damp_loc.wmib) break;
+                xval = alien->pos.x - damp_loc.wmib->pos.x;
+                yval = alien->pos.y - damp_loc.wmib->pos.y;
                 zval = xval*xval + yval*yval;
                 if (zval > 0.0) {
                     zval = 1 / sqrt(zval);
                     xval *= zval;
                     yval *= zval;
                 }
-                alien->homein.x = damp_loc.interesting_bomb->pos.x + xval*radius;
-                alien->homein.y = damp_loc.interesting_bomb->pos.y + yval*radius;
+                alien->homein.x = damp_loc.wmib->pos.x + xval*radius;
+                alien->homein.y = damp_loc.wmib->pos.y + yval*radius;
                 if (radius > 6.0) radius = 6;
                 radius *= (rand()-16384) * (1.0/16384);
                 alien->homein.x -= yval*radius;
                 alien->homein.y += xval*radius;
-                alien->homein.z = damp_loc.interesting_bomb->pos.z + 2.5 + alien->flooroff;
+                alien->homein.z = damp_loc.wmib->pos.z + 2.5 + alien->flooroff;
                 alien->action = 78;
                 alien->path = NULL;
                 move_home_fix(alien);
@@ -1483,8 +1483,8 @@ void tcmd_alien(alien_data *alien)
                 ival = 0;
                 box = alien->bbox;
                 scale_bbox(alien->touchscale, &box);
-                if (hit_bbox_bbox(&box, &damp_loc.bounds))
-                    if (hit_bbox_albox(&damp_loc.bounds, &box, alien)) ival = 1;
+                if (hit_bbox_bbox(&box, &damp_loc.bbox))
+                    if (hit_bbox_albox(&damp_loc.bbox, &box, alien)) ival = 1;
             }
             TEST_STATE(ival)
             break;
@@ -1494,9 +1494,9 @@ void tcmd_alien(alien_data *alien)
         case 240: no = *xcmdptr++;
             if (no == 1) {
                 no = 5;
-                if (DAMP_SLIDE.immunity > 0) break;
+                if (damp_loc.indestructible > 0) break;
             }
-            DAMP_AXES.hurt = no;
+            damp_loc.hurtmeter = no;
             break;
         case 110: destroy_alien_quiet(alien); return;
         case 184: READ_SCALAR(xdiff)
@@ -1514,7 +1514,7 @@ void tcmd_alien(alien_data *alien)
             else alien->flags &= ~0x100;
             if (ival == 2) alien->flags |= 0x800000;
             else alien->flags &= ~0x800000;
-            if (!(alien->flags & 0x100) && damp_loc.platform_object == alien) sniper_forceout();
+            if (!(alien->flags & 0x100) && damp_loc.alienplat == alien) sniper_forceout();
             break;
         case 45: BEGIN_COMPARE()
             dist = DISTANCE(&dampyloc, &alien->pos);
@@ -1537,7 +1537,7 @@ void tcmd_alien(alien_data *alien)
             APPLY_COMPARE(dist)
             break;
         case 225: GET_STATE()
-            ival = FLOOR_FACE ? 1 : 0;
+            ival = damp_loc.standface ? 1 : 0;
             TEST_STATE(ival)
             break;
         case 96: {
@@ -1809,17 +1809,17 @@ void tcmd_alien(alien_data *alien)
                 READ_SCALAR(yval)
                 READ_SCALAR(zval)
                 sincosd(alien->vpn, &sinta, &costa);
-                if (damp_loc.sniper_mode) sniper_forceout();
-                if (DAMP_ANIM.priority < 9 && DAMP_ANIM.anim != 800) {
+                if (damp_loc.sniper) sniper_forceout();
+                if (damp_loc.animpri < 9 && damp_loc.anim != 800) {
                     xval *= g_timing.g_frame_dt;
                     yval *= g_timing.g_frame_dt;
-                    DAMP_ANIM.anim = 901;
-                    DAMP_ANIM.priority = 9;
-                    DAMP_SLIDE.push_x += -xval*costa + -yval*sinta;
-                    DAMP_SLIDE.push_y += -yval*costa + -xval*sinta;
-                    DAMP_AIR.zvel += zval;
-                    if (DAMP_AIR.firing) {
-                        DAMP_AIR.firing = 0;
+                    damp_loc.anim = 901;
+                    damp_loc.animpri = 9;
+                    damp_loc.push_x += -xval*costa + -yval*sinta;
+                    damp_loc.push_y += -yval*costa + -xval*sinta;
+                    damp_loc.zvel += zval;
+                    if (damp_loc.firing) {
+                        damp_loc.firing = 0;
                         damp_chaingunsound(0);
                     }
                 }
@@ -1839,17 +1839,17 @@ void tcmd_alien(alien_data *alien)
                 }
                 yval = xval * dy;
                 xval *= dx;
-                if (damp_loc.sniper_mode) sniper_forceout();
-                if (DAMP_ANIM.priority < 9 && DAMP_ANIM.anim != 800) {
+                if (damp_loc.sniper) sniper_forceout();
+                if (damp_loc.animpri < 9 && damp_loc.anim != 800) {
                     xval *= g_timing.g_frame_dt;
                     yval *= g_timing.g_frame_dt;
-                    DAMP_ANIM.anim = 901;
-                    DAMP_ANIM.priority = 9;
-                    DAMP_SLIDE.push_x += xval;
-                    DAMP_SLIDE.push_y += yval;
-                    DAMP_AIR.zvel += zval;
-                    if (DAMP_AIR.firing) {
-                        DAMP_AIR.firing = 0;
+                    damp_loc.anim = 901;
+                    damp_loc.animpri = 9;
+                    damp_loc.push_x += xval;
+                    damp_loc.push_y += yval;
+                    damp_loc.zvel += zval;
+                    if (damp_loc.firing) {
+                        damp_loc.firing = 0;
                         damp_chaingunsound(0);
                     }
                 }
@@ -1883,9 +1883,9 @@ void tcmd_alien(alien_data *alien)
                 float factor;
                 READ_SCALAR(factor)
                 sincosd(damp_loc.vpn, &sinta, &costa);
-                motion.x = (DAMP_AXES.forward*costa + DAMP_AXES.side*sinta)*30.0f*factor;
-                motion.y = (-DAMP_AXES.side*costa + DAMP_AXES.forward*sinta)*30.0f*factor;
-                motion.z = DAMP_AIR.zvel*factor;
+                motion.x = (damp_loc.forward*costa + damp_loc.side*sinta)*30.0f*factor;
+                motion.y = (-damp_loc.side*costa + damp_loc.forward*sinta)*30.0f*factor;
+                motion.z = damp_loc.zvel*factor;
                 alien->vel.x += motion.x;
                 alien->vel.y += motion.y;
                 alien->vel.z += motion.z;
@@ -2080,14 +2080,14 @@ void tcmd_alien(alien_data *alien)
                     hp = (high - arena->vars[ival]) / (high - low) * maximum;
                 }
                 }
-                if (DAMP_AIR.firing) {
+                if (damp_loc.firing) {
                     if (hp > maximum) hp = maximum;
-                    damp_loc.health_bar_seconds = 1;
-                    damp_loc.health_bar_object = &arena->control;
+                    damp_loc.alienhealth_timer = 1;
+                    damp_loc.alienhealth = &arena->control;
                     arena->control.alive = 1;
                     arena->control.hitpts = hp;
                     arena->control.max_hp = maximum;
-                    if (arena->control.hitpts <= 0) damp_loc.health_bar_seconds = 0;
+                    if (arena->control.hitpts <= 0) damp_loc.alienhealth_timer = 0;
                 }
             }
             break;
@@ -2152,7 +2152,7 @@ void tcmd_alien(alien_data *alien)
                 if (en < 0) break;
                 sub = find_door_alien(arena, other, en, id);
                 if (sub) {
-                    if (sub->arena != damp_loc.player_arena && sub->arena != damp_loc.arenashow) {
+                    if (sub->arena != damp_loc.arena && sub->arena != damp_loc.arenashow) {
                         sub->newarena = sub->door.otherArena;
                         change_alien_arena(sub);
                     }
@@ -2432,8 +2432,8 @@ void tcmd_alien(alien_data *alien)
                 case 0: inverse = 1; break;
                 case 1: default: inverse = 0;
                 }
-                if (FLOOR_FACE) {
-                    curmaxid = FLOOR_FACE->extra.flags >> 24;
+                if (damp_loc.standface) {
+                    curmaxid = damp_loc.standface->extra.flags >> 24;
                     if (curmaxid > 0 && first <= curmaxid && last >= curmaxid) {
                         int group;
                         for (group = first; group <= last; group++) {
@@ -2443,41 +2443,41 @@ void tcmd_alien(alien_data *alien)
                                 mode = ival;
                             switch (mode) {
                             case 4:
-                                if (!((damp_loc.player_arena->bspvisoff1 & (1 << group)))) {
-                                    bsp_set_vis(group, mode, damp_loc.player_arena->ntris, damp_loc.player_arena->tris);
-                                    damp_loc.player_arena->bspvisoff1 |= (1 << group);
+                                if (!((damp_loc.arena->bspvisoff1 & (1 << group)))) {
+                                    bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
+                                    damp_loc.arena->bspvisoff1 |= (1 << group);
                                 }
                                 break;
                             case 5:
-                                if ((damp_loc.player_arena->bspvisoff1 & (1 << group))) {
-                                    bsp_set_vis(group, mode, damp_loc.player_arena->ntris, damp_loc.player_arena->tris);
-                                    damp_loc.player_arena->bspvisoff1 &= ~(1 << group);
+                                if ((damp_loc.arena->bspvisoff1 & (1 << group))) {
+                                    bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
+                                    damp_loc.arena->bspvisoff1 &= ~(1 << group);
                                 }
                                 break;
                             case 2:
-                                if (!((damp_loc.player_arena->bspvisoff2 & (1 << group)))) {
-                                    bsp_set_vis(group, mode, damp_loc.player_arena->ntris, damp_loc.player_arena->tris);
-                                    damp_loc.player_arena->bspvisoff2 |= (1 << group);
+                                if (!((damp_loc.arena->bspvisoff2 & (1 << group)))) {
+                                    bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
+                                    damp_loc.arena->bspvisoff2 |= (1 << group);
                                 }
                                 break;
                             case 3:
-                                if ((damp_loc.player_arena->bspvisoff2 & (1 << group))) {
-                                    bsp_set_vis(group, mode, damp_loc.player_arena->ntris, damp_loc.player_arena->tris);
-                                    damp_loc.player_arena->bspvisoff2 &= ~(1 << group);
+                                if ((damp_loc.arena->bspvisoff2 & (1 << group))) {
+                                    bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
+                                    damp_loc.arena->bspvisoff2 &= ~(1 << group);
                                 }
                                 break;
                             case 0:
-                                if (!(damp_loc.player_arena->bspvisoff2 & (1 << group)) || !(damp_loc.player_arena->bspvisoff1 & (1 << group))) {
-                                    bsp_set_vis(group, mode, damp_loc.player_arena->ntris, damp_loc.player_arena->tris);
-                                    damp_loc.player_arena->bspvisoff1 |= (1 << group);
-                                    damp_loc.player_arena->bspvisoff2 |= (1 << group);
+                                if (!(damp_loc.arena->bspvisoff2 & (1 << group)) || !(damp_loc.arena->bspvisoff1 & (1 << group))) {
+                                    bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
+                                    damp_loc.arena->bspvisoff1 |= (1 << group);
+                                    damp_loc.arena->bspvisoff2 |= (1 << group);
                                 }
                                 break;
                             case 1: default:
-                                if ((damp_loc.player_arena->bspvisoff2 & (1 << group)) | (damp_loc.player_arena->bspvisoff1 & (1 << group))) {
-                                    bsp_set_vis(group, mode, damp_loc.player_arena->ntris, damp_loc.player_arena->tris);
-                                    damp_loc.player_arena->bspvisoff1 &= ~(1 << group);
-                                    damp_loc.player_arena->bspvisoff2 &= ~(1 << group);
+                                if ((damp_loc.arena->bspvisoff2 & (1 << group)) | (damp_loc.arena->bspvisoff1 & (1 << group))) {
+                                    bsp_set_vis(group, mode, damp_loc.arena->ntris, damp_loc.arena->tris);
+                                    damp_loc.arena->bspvisoff1 &= ~(1 << group);
+                                    damp_loc.arena->bspvisoff2 &= ~(1 << group);
                                 }
                             }
                         }
@@ -2574,11 +2574,11 @@ void tcmd_alien(alien_data *alien)
                         TIMERS(alien)[SCRIPT(alien).depth] = 0;
                         return;
                     }
-                    damp_loc.teleport = dest;
-                    damp_loc.teleport_pos.x = x;
-                    damp_loc.teleport_pos.y = y;
-                    damp_loc.teleport_pos.z = z;
-                    damp_loc.teleport_angle = yaw;
+                    damp_loc.teleport.newarena = dest;
+                    damp_loc.teleport.x = x;
+                    damp_loc.teleport.y = y;
+                    damp_loc.teleport.z = z;
+                    damp_loc.teleport.vpn = yaw;
                 }
             }
             break;
@@ -2602,11 +2602,11 @@ void tcmd_alien(alien_data *alien)
                         TIMERS(alien)[SCRIPT(alien).depth] = 0;
                         return;
                     }
-                    damp_loc.teleport = dest;
-                    damp_loc.teleport_pos.x = damp_loc.pos.x + x;
-                    damp_loc.teleport_pos.y = damp_loc.pos.y + y;
-                    damp_loc.teleport_pos.z = damp_loc.pos.z + z;
-                    damp_loc.teleport_angle = damp_loc.vpn + yaw;
+                    damp_loc.teleport.newarena = dest;
+                    damp_loc.teleport.x = damp_loc.pos.x + x;
+                    damp_loc.teleport.y = damp_loc.pos.y + y;
+                    damp_loc.teleport.z = damp_loc.pos.z + z;
+                    damp_loc.teleport.vpn = damp_loc.vpn + yaw;
                 } else {
                     dest = get_arena(whoname);
                     if (!dest) {
@@ -2618,22 +2618,22 @@ void tcmd_alien(alien_data *alien)
                         TIMERS(alien)[SCRIPT(alien).depth] = 0;
                         return;
                     }
-                    damp_loc.teleport = dest;
-                    damp_loc.teleport_pos.x = damp_loc.pos.x;
-                    damp_loc.teleport_pos.y = damp_loc.pos.y;
-                    damp_loc.teleport_pos.z = damp_loc.pos.z;
-                    damp_loc.teleport_angle = damp_loc.vpn;
+                    damp_loc.teleport.newarena = dest;
+                    damp_loc.teleport.x = damp_loc.pos.x;
+                    damp_loc.teleport.y = damp_loc.pos.y;
+                    damp_loc.teleport.z = damp_loc.pos.z;
+                    damp_loc.teleport.vpn = damp_loc.vpn;
                 }
             }
             break;
         case 114: GET_STATE()
-            TEST_STATE(damp_loc.platform_object == alien)
+            TEST_STATE(damp_loc.alienplat == alien)
             break;
         case 176: GET_STATE()
             TEST_STATE(alien->flags & 0x40000)
             break;
         case 171: GET_STATE()
-            TEST_STATE(damp_loc.mount == alien)
+            TEST_STATE(damp_loc.controlalien == alien)
             break;
         case 115: {
                 float b, a;
@@ -2692,7 +2692,7 @@ void tcmd_alien(alien_data *alien)
             }
             break;
         case 123: GET_STATE()
-            TEST_STATE(alien->arena != damp_loc.player_arena)
+            TEST_STATE(alien->arena != damp_loc.arena)
             break;
         case 127: COMPARE_STATE(alien->hitpts)
             break;
@@ -2727,7 +2727,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 232: ival = *xcmdptr++;
             GET_STATE()
-            TEST_STATE(ival == effects_detail)
+            TEST_STATE(ival == GAME_STATE.effects_detail)
             break;
         case 228: no = *xcmdptr;
             if (!no) {
@@ -2828,24 +2828,24 @@ void tcmd_alien(alien_data *alien)
                 float speed, yaw;
                 READ_SCALAR(yaw)
                 READ_SCALAR(speed)
-                for (left = damp_loc.player_arena->nhot, hot = damp_loc.player_arena->hotlist; left > 0; left--, hot++) {
+                for (left = damp_loc.arena->nhot, hot = damp_loc.arena->hotlist; left > 0; left--, hot++) {
                     if (hot->type == 9) {
                         if (damp_loc.pos.x < hot->area.min.x || damp_loc.pos.x > hot->area.max.x ||
                             damp_loc.pos.y < hot->area.min.y || damp_loc.pos.y > hot->area.max.y ||
                             damp_loc.pos.z < hot->area.min.z || damp_loc.pos.z > hot->area.max.z) continue;
-                        DAMP_SLIDE.wind = 1;
-                        if (DAMP_SLIDE.active || STAND_PLANE) {
+                        damp_loc.wind_zone = 1;
+                        if (damp_loc.sliding || STAND_PLANE) {
                             sliding_init();
                             damp_loc.vpn = yaw;
                             sincosd(damp_loc.vpn, &sinta, &costa);
                             update_slide_speed(costa * speed, sinta * speed);
-                        } else DAMP_AIR.zvel -= g_timing.g_frame_dt * 128.0;
+                        } else damp_loc.zvel -= g_timing.g_frame_dt * 128.0;
                         break;
                     }
                 }
             } else {
-                DAMP_SLIDE.active = 0;
-                DAMP_ANIM.priority = 0;
+                damp_loc.sliding = 0;
+                damp_loc.animpri = 0;
             }
             break;
         case 222: COMPARE_STATE(opcount)
@@ -2871,12 +2871,12 @@ void tcmd_alien(alien_data *alien)
                 int amount, kind;
                 kind = *xcmdptr++;
                 READ_INT(amount)
-                if (kind == 1) damp_loc.headshots += amount;
+                if (kind == 1) damp_loc.stats.numheadkills += amount;
             }
             break;
         case 215: READ_VALUE(fval)
             no = (int)fval;
-            if (DAMP_FLASH.white < no) DAMP_FLASH.white = no;
+            if (damp_loc.flashlut < no) damp_loc.flashlut = no;
             break;
         case 213: BEGIN_COMPARE()
             if (!alien->buddy) dist = 0;
@@ -2896,7 +2896,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 211: alien->vel.x = alien->vel.y = alien->vel.z = 0; break;
         case 209: GET_STATE()
-            TEST_STATE(damp_loc.platform_object == alien && DAMP_AIR.firing && damp_loc.pos.z <= DAMP_SCREEN.platform_z)
+            TEST_STATE(damp_loc.alienplat == alien && damp_loc.firing && damp_loc.pos.z <= damp_loc.collis.alplatheight)
             break;
         case 208: READ_NAME(whoname)
             GET_STATE()
@@ -2931,7 +2931,7 @@ void tcmd_alien(alien_data *alien)
             else fval = 0;
             angle_to_me_alien(alien, no, fval);
             break;
-        case 202: sky_mode = *(signed char *)xcmdptr++;
+        case 202: GAME_STATE.backdraw = *(signed char *)xcmdptr++;
             break;
         case 247: ival = *xcmdptr++;
             READ_NAME(whoname)
@@ -2986,7 +2986,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 199: READ_VALUE(alien->pathleftoff)
             break;
-        case 196: READ_VALUE(damp_loc.player_arena->normalzang)
+        case 196: READ_VALUE(damp_loc.arena->normalzang)
             return;
         case 242: ival = *xcmdptr++;
             if (ival) {
@@ -3055,7 +3055,7 @@ int alien_cyl_bsp_coll(Point3D *start, Point3D *end, Point3D *cyl, Point3D *fina
 #define COLLIDES(p,q) alien_cyl_bsp_coll(&(p), &(q), &cyl, &hit, 0, arena->nodes, arena->tris, arena->verts, 0)
 #define CLEAR_DIFF(a) STUCK(a).diff.x = STUCK(a).diff.y = STUCK(a).diff.z = 0
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void move_home_fix(alien_data *a)
 {
     Point3D start, end, mid, hit, cyl;
@@ -3090,7 +3090,7 @@ void move_home_fix(alien_data *a)
     }
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void move_home_stuck_fix(alien_data *a)
 {
     Point3D start, end, mid, hit, cyl;
@@ -3181,7 +3181,7 @@ void thome_turn2(alien_data *a, Point3D *home, float *angle);
     if (a->pos.axis + PUSH(a).axis * SECONDS > WAY(a).axis + step * SECONDS) PUSH(a).axis -= step; \
     else if (a->pos.axis + PUSH(a).axis * SECONDS < WAY(a).axis - step * SECONDS) PUSH(a).axis += step
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void homeinxy(alien_data *a)
 {
     float s, c, angle, limit, step;
@@ -3221,7 +3221,7 @@ void homeinxy(alien_data *a)
     if (delta > 0 && step > delta) step = delta; \
     if (delta < 0 && step < delta) step = delta
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void homeinxyz(alien_data *a)
 {
     float s, c, height, dist, vertical, limit, step, angle;
@@ -3293,7 +3293,7 @@ int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Poin
 #define ELAPSED(a) ((a)->elapsed)
 #define LIMIT_MOVE(v,step) if (v > step) v = step; else if (v < -step) v = -step
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void toper_alien(alien_data *a)
 {
     float dx;
@@ -3345,10 +3345,10 @@ void toper_alien(alien_data *a)
         thome_weak(a, &point);
         break;
     case 15:
-        if (damp_loc.player_arena != a->arena) break;
+        if (damp_loc.arena != a->arena) break;
         if (!(damp_loc.gametimer & 31))
             SOUND_Start3DDup(NULL, traverse_sounds.alarm_sample, 0x1000e, &a->pos, NULL, NULL, 32767, 1, 50);
-        DAMP_SIGHT.alarm = 10;
+        damp_loc.alerting = 10;
         break;
     case 30:
         lost = !a->commander || !a->commander->alive;
@@ -3438,7 +3438,7 @@ void toper_alien(alien_data *a)
             destroy_alien1(a);
             break;
         }
-        box = damp_loc.bounds;
+        box = damp_loc.bbox;
         box.min.x += -1;
         box.max.x += 1;
         box.min.y += -1;
@@ -3505,7 +3505,7 @@ void toper_alien(alien_data *a)
 byte *ALIEN_BlowPartOffNoBlood(alien_data *me, byte *p, int explode)
 {
     int n, i;
-    if (effects_detail) return ALIEN_BlowPartOff(me, p, explode);
+    if (GAME_STATE.effects_detail) return ALIEN_BlowPartOff(me, p, explode);
     n = *p;
     p++;
     for (i = 0; i < n; i++) p += *p + 1;
@@ -3515,7 +3515,7 @@ byte *ALIEN_BlowPartOffNoBlood(alien_data *me, byte *p, int explode)
 void CHUNK_SetupTempDebris(chunk *me, alien_data *src, Object *obj, Point3D *off);
 Object *ALIEN_FindPart(alien_data *me, char *name);
 
-/* UNRESOLVED: Local segment placement pending. */
+
 static byte *ALIEN_BlowPartOff(alien_data *me, byte *p, int explode)
 {
     Object *obj, *debris;
@@ -3607,7 +3607,7 @@ static byte *ALIEN_BlowPartOff(alien_data *me, byte *p, int explode)
 
 void clear_commanders(alien_data *alien);
 
-/* UNRESOLVED: Local segment placement pending. */
+
 void run_state(int offset, arena_struct *arena, int type)
 {
     memset(&scratch_object, 0, sizeof(alien_data));
@@ -3630,7 +3630,7 @@ void run_state(int offset, arena_struct *arena, int type)
     clear_commanders(&scratch_object);
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 int find_named_enemy(char *name)
 {
     int i;
@@ -3670,7 +3670,7 @@ alien_data *find_door_alien(arena_struct *first, arena_struct *second, int type,
 
 badguy *make_blit_enemy_clone(char *txname, float dx, float dy, float dz);
 
-/* UNRESOLVED: Local segment placement pending. */
+
 alien_data *gen_blit_alien(arena_struct *arena, float x, float y, float z,
                            float dx, float dy, float dz, char *txname, byte *state)
 {
@@ -3742,11 +3742,11 @@ int Alien_CheckTouchDamage(alien_data *me, byte type, int damage, int flags)
     BoundBox box = me->bbox;
     scale_bbox(me->touchscale, &box);
     if (type & 1) {
-        if (hit_bbox_bbox(&box, &damp_loc.bounds)) {
+        if (hit_bbox_bbox(&box, &damp_loc.bbox)) {
             obj = me->model->objlist;
             for (i = 0; i < me->model->numobjs; i++, obj++) {
                 if (me->objhideflags & (1U << i)) continue;
-                if (hit_bbox_bbox(&damp_loc.bounds, &obj->tf_bbox)) {
+                if (hit_bbox_bbox(&damp_loc.bbox, &obj->tf_bbox)) {
                     hurt_damp(damage, &me->pos);
                     hit = 1;
                 }
@@ -3879,7 +3879,7 @@ float edge_intersection_parameter(float *a, float *b, float *c, float *d, int i,
     return t;
 }
 
-/* UNRESOLVED: Local segment placement pending. */
+
 int solve_quadratic(float a, float b, float c, float *answer1, float *answer2)
 {
     float d = b*b - 4*a*c;

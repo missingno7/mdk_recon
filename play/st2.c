@@ -41,7 +41,7 @@ unsigned char *fontbig;
 unsigned char *font8;
 
 /* SAVE reads the CMI size at +16. Defining this group in traverse.c changes draw_arena. */
-struct LevelData arena_list;
+struct LevelData arena_list_record;
 /* SNIPERS2 is loaded in traversal, with no established owner for this slot. */
 byte *scope_overlay;
 /* BHOLE width output. The bitmap outputs have no proven BSS placement. */

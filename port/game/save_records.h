@@ -104,14 +104,14 @@ static arena_struct *read_arena(SaveRecord *r, int offset)
         r->valid = 0;
         return NULL;
     }
-    return &arena_list.g_arenas[value / 1126];
+    return &arena_list[value / 1126];
 }
 
 static void write_arena(SaveRecord *r, int offset, const arena_struct *arena)
 {
     uint32_t value = UINT32_MAX;
     for (int i = 0; i < num_arenas; ++i)
-        if (arena == &arena_list.g_arenas[i]) {
+        if (arena == &arena_list[i]) {
             value = i * 1126u;
             break;
         }
@@ -122,7 +122,7 @@ static void *read_script(SaveRecord *r, int offset)
 {
     uint32_t value = mdk_u32le(r->bytes + offset);
     if (value == UINT32_MAX) return NULL;
-    if (value >= (unsigned)arena_list.command_size) {
+    if (value >= (unsigned)LEVEL_DATA.command_size) {
         r->valid = 0;
         return NULL;
     }
@@ -132,7 +132,7 @@ static void *read_script(SaveRecord *r, int offset)
 static void write_script(SaveRecord *r, int offset, const void *ptr)
 {
     uintptr_t delta = (uintptr_t)ptr - (uintptr_t)command_table;
-    put32(r->bytes + offset, delta < (unsigned)arena_list.command_size ? (uint32_t)delta : UINT32_MAX);
+    put32(r->bytes + offset, delta < (unsigned)LEVEL_DATA.command_size ? (uint32_t)delta : UINT32_MAX);
 }
 
 #define ARENA(off, field) do { \
@@ -234,7 +234,7 @@ static void record_alien(SaveRecord *r, alien_data *a)
         } else {
             int id = 0;
             for (int i = 0; i < num_arenas && !id; ++i)
-                for (alien_data *t = arena_list.g_arenas[i].alive_alien; t; t = t->next)
+                for (alien_data *t = arena_list[i].alive_alien; t; t = t->next)
                     if (&t->pos == a->cow.target) {
                         id = t->saveId;
                         break;
@@ -252,17 +252,17 @@ static void record_damp(SaveRecord *r, Damp *d)
 {
     if (r->reading) memset(d, 0, sizeof *d);
     WORDS(0, d, offsetof(Damp, pos), 19);
-    ARENA(76, d->player_arena);
-    WORDS(80, d, offsetof(Damp, cursor), 5);
-    ID(100, d->attachment);
-    WORDS(104, d, offsetof(Damp, view), 16);
+    ARENA(76, d->arena);
+    WORDS(80, d, offsetof(Damp, cursor_x), 5);
+    ID(100, d->collis.alplat);
+    WORDS(104, d, offsetof(Damp, collis.alplatobj), 16);
     ARENA(168, d->arenashow);
-    WORDS(172, d, offsetof(Damp, camera), 12);
-    ID(220, d->focus);
-    WORDS(224, d, offsetof(Damp, movement), 13);
+    WORDS(172, d, offsetof(Damp, arenashowon), 12);
+    ID(220, d->lockalien);
+    WORDS(224, d, offsetof(Damp, lock_scale), 13);
     WORDS(284, d, offsetof(Damp, song_volume), 1);
     WORDS(296, d, offsetof(Damp, previous_song_volume), 3);
-    ARENA(308, d->g_current_arena);
+    ARENA(308, d->current_arena);
     WORDS(312, d, offsetof(Damp, active), 11);
     ARENA(356, d->oldarena);
     ARENA(360, d->oldarenashow);
@@ -270,28 +270,28 @@ static void record_damp(SaveRecord *r, Damp *d)
     ARENA(368, d->song_overlay);
     BYTES(372, d, offsetof(Damp, music), 24);
     WORDS(396, d, offsetof(Damp, vars), 14);
-    ID(452, d->platform_object);
-    WORDS(456, d, offsetof(Damp, palettes), 3);
-    WORDS(532, d, offsetof(Damp, collision), 15);
+    ID(452, d->alienplat);
+    WORDS(456, d, offsetof(Damp, platform_mask), 3);
+    WORDS(532, d, offsetof(Damp, indestructible), 15);
     if (r->reading) {
-        if (mdk_u32le(r->bytes + 592)) d->on_floor = &floorFace;
+        if (mdk_u32le(r->bytes + 592)) d->standface = &floorFace;
         if (mdk_u32le(r->bytes + 596)) d->standplane = &floorPlane;
     } else {
-        put32(r->bytes + 592, d->on_floor != NULL);
+        put32(r->bytes + 592, d->standface != NULL);
         put32(r->bytes + 596, d->standplane != NULL);
     }
     WORDS(600, d, offsetof(Damp, activepowerup), 2);
     ID(608, d->decoy);
-    ID(612, d->interesting_bomb);
+    ID(612, d->wmib);
     WORDS(616, d, offsetof(Damp, count), 1);
-    ID(620, d->touched_objects);
-    ID(624, d->mount);
-    WORDS(628, d, offsetof(Damp, inventory), 14);
-    WORDS(688, d, offsetof(Damp, used_codes), 2);
-    ID(696, d->health_bar_object);
-    WORDS(700, d, offsetof(Damp, delay), 1);
-    ARENA(704, d->teleport);
-    WORDS(708, d, offsetof(Damp, teleport_pos), 4);
+    ID(620, d->aliencoll);
+    ID(624, d->controlalien);
+    WORDS(628, d, offsetof(Damp, draw_flags), 14);
+    WORDS(688, d, offsetof(Damp, cheats_used), 2);
+    ID(696, d->alienhealth);
+    WORDS(700, d, offsetof(Damp, death_timer), 1);
+    ARENA(704, d->teleport.newarena);
+    WORDS(708, d, offsetof(Damp, teleport.x), 4);
 }
 
 static inline void record_packet(SaveRecord *r, unsigned tag, void *data, int size)

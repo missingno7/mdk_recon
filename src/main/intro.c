@@ -242,7 +242,7 @@ void intro_init(void)
     unsigned char *p;
     int i;
 
-    game_state = 1;
+    FIELD(game_state) = 1;
     fire = MemAllocMsg(WIDTH * HEIGHT, "wibble", SOURCE, __LINE__);
     memset(fire, 0, WIDTH * HEIGHT);
     p = fire + FIRE_BASE;

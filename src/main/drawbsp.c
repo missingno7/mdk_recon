@@ -27,7 +27,7 @@ void draw_trilist(int front, int count, int start, BspNode *node)
         if (tri->extra.flags & 0x10)
             continue;
         colour = tri->matindx;
-        tri_is_floor = (tri->extra.flags & 1) ? camera_noroll != 0 : 0;
+        FIELD(tri_is_floor) = (tri->extra.flags & 1) ? FIELD(camera_noroll) != 0 : 0;
         p[0] = vertlist + tri->t1;
         p[1] = vertlist + tri->t2;
         p[2] = vertlist + tri->t3;
@@ -37,7 +37,7 @@ void draw_trilist(int front, int count, int start, BspNode *node)
             draw_line_3d(p[1], p[2], force_edge_color);
             draw_line_3d(p[2], p[0], force_edge_color);
         }
-        if ((tri->extra.flags & 0x800000) && drawscreen) {
+        if ((tri->extra.flags & 0x800000) && FIELD(drawscreen)) {
             edge = 1;
             if (colour < 0) {
                 if (colour > -256)

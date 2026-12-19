@@ -72,7 +72,7 @@ void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *sour
     int i, component;
     int level;
 
-    if (brightness == 0) {
+    if (FIELD(brightness) == 0) {
         for (i = 0; i < count; i++) {
             dest[i].peRed = *source++;
             dest[i].peGreen = *source++;
@@ -80,7 +80,7 @@ void convert_palette_rgb32(PALETTEENTRY *dest, int unused, int count, byte *sour
         }
     } else {
         int j;
-        level = brightness << 4;
+        level = FIELD(brightness) << 4;
         for (j = 0; j < count; j++) {
             component = *source++ + level;
             if (component > 255) component = 255;
@@ -100,14 +100,14 @@ void palette_565(unsigned short *dest, int unused, int count, byte *source)
 {
     int level, component, i;
 
-    if (brightness == 0) {
+    if (FIELD(brightness) == 0) {
         for (i = 0; i < count; i++, source += 3)
             *dest++ = ((source[1] & 0xfc) << 3) | ((source[0] & 0xf8) << 8)
                 | (source[2] >> 3);
     } else {
         int channel, j;
 
-        level = brightness << 4;
+        level = FIELD(brightness) << 4;
         for (j = 0; j < count; j++, dest++) {
             channel = *source++;
             component = channel + level;
@@ -129,7 +129,7 @@ void palette_555(unsigned short *dest, int unused, int count, byte *source)
 {
     int i;
 
-    if (brightness == 0) {
+    if (FIELD(brightness) == 0) {
         for (i = 0; i < count; i++, source += 3) {
             int rg = ((source[1] & 0xf8) << 2) | ((source[0] & 0xf8) << 7);
             *dest++ = (source[2] >> 3) | rg;
@@ -137,7 +137,7 @@ void palette_555(unsigned short *dest, int unused, int count, byte *source)
     } else {
         int j, channel, level;
 
-        level = brightness << 4;
+        level = FIELD(brightness) << 4;
         for (j = 0; j < count; j++, dest++) {
             channel = *source++;
             channel += level;
@@ -159,7 +159,7 @@ void palette_555(unsigned short *dest, int unused, int count, byte *source)
 void palette_444(unsigned short *dest, int unused, int count, byte *source)
 {
     int i, component;
-    int level = brightness;
+    int level = FIELD(brightness);
 
     if (level == 0) {
         for (i = 0; i < count; i++, source += 3)
@@ -186,7 +186,7 @@ void palette_444(unsigned short *dest, int unused, int count, byte *source)
 
 unsigned pack_rgb888(byte red, byte green, byte blue)
 {
-    int level = brightness;
+    int level = FIELD(brightness);
     int r, g, b, color;
 
     if (level == 0)
@@ -214,7 +214,7 @@ void write_palette(int start, int count, byte *source)
     unsigned short red, green, blue, channel;
     int i, adjusted;
 
-    if (brightness == 0) {
+    if (FIELD(brightness) == 0) {
         for (i = 0; i < count; i++) {
             *remap++ = pack_color(source[0], source[1], source[2]);
             red = *source++;
@@ -226,7 +226,7 @@ void write_palette(int start, int count, byte *source)
             entry++;
         }
     } else {
-        int level = brightness << 4;
+        int level = FIELD(brightness) << 4;
 
         for (i = 0; i < count; i++) {
             channel = entry->rgbRed = *source++;
@@ -267,14 +267,14 @@ void flush_palette(void)
     if (dirty.count == 0)
         return;
     entry = palette_rgb + dirty.start;
-    if (brightness == 0) {
+    if (FIELD(brightness) == 0) {
         for (i = 0; i < dirty.count; i++, entry++) {
             entries[i].peRed = entry->rgbRed;
             entries[i].peGreen = entry->rgbGreen;
             entries[i].peBlue = entry->rgbBlue;
         }
     } else {
-        level = brightness << 4;
+        level = FIELD(brightness) << 4;
         for (i = 0; i < dirty.count; i++, entry++) {
             component = entry->rgbRed + level;
             if (component > 255) component = 255;

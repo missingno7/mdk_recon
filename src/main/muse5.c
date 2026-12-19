@@ -83,19 +83,19 @@ void cinematic_init(void)
     }
 }
 
-/* Animation prefix shared with DampAnim in tr_damp.h. */
-typedef struct {
-    int arenaShowOn, anim, last, frame;
-} MuseAnimation;
-#define MUSE_ANIM (*(MuseAnimation *)damp_loc.camera)
-#define MUSE_ACTION (*(int *)(damp_loc.inventory + 0x2c))
+
+
+
+
+
+
 
 void muse5_plane(alien_data *alien)
 {
     airstrike_anim(1);
-    if (damp_fadedout) {
+    if (FIELD(damp_fadedout)) {
         strike_fade_in(8, menu_palette);
-        damp_fadedout = 0;
+        FIELD(damp_fadedout) = 0;
     }
     camera_alien = alien;
     damp_loc.pos = MOTION(alien).pos;
@@ -107,30 +107,30 @@ void muse5_plane(alien_data *alien)
     last_pos.z += 8;
     last_zang = 0;
     last_vpn = 90 - damp_loc.vpn;
-    MUSE_ANIM.last = 100;
-    MUSE_ANIM.anim = 100;
-    MUSE_ANIM.frame = 0;
-    MUSE_ACTION = 71;
+    damp_loc.animlast = 100;
+    damp_loc.anim = 100;
+    damp_loc.animframe = 0;
+    damp_loc.muse_action = 71;
 }
 
 
 void muse5_bones_free(void)
 {
     alien_data *alien;
-    for (alien = damp_loc.player_arena->alive_alien; alien; alien = alien->next)
+    for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next)
         if (ALIEN_KIND(alien).alive && strmatch("XBN", alien->model->ename))
             break;
     if (alien) {
         cinematic_init();
         camera_alien = alien;
-        damp_loc.cutscene = 52;
+        damp_loc.muse_action = 52;
         camera_state = 0;
     }
 }
 
 void muse5_bones_free_end(void)
 {
-    damp_loc.cutscene = 0;
+    damp_loc.muse_action = 0;
 }
 
 
@@ -138,13 +138,13 @@ void muse5_gunta_die(void)
 {
     alien_data *alien;
     float sinta, costa;
-    for (alien = damp_loc.player_arena->alive_alien; alien; alien = alien->next)
+    for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next)
         if (ALIEN_KIND(alien).alive && strmatch("XGUNTAM", alien->model->ename))
             break;
     if (alien) {
         cinematic_init();
         camera_alien = alien;
-        damp_loc.cutscene = 61;
+        damp_loc.muse_action = 61;
         camera_state = 11;
         last_camdist = 45;
         sincosd(MOTION(camera_alien).vpn, &sinta, &costa);
@@ -160,7 +160,7 @@ void muse5_gunta_die(void)
 void dant10_dant_die(void)
 {
     cinematic_init();
-    damp_loc.cutscene = 93;
+    damp_loc.muse_action = 93;
     camera_state = 12;
     last_pos.x = 1158;
     last_pos.y = 5006;
@@ -171,7 +171,7 @@ void dant10_dant_die(void)
 void gunt10_gunta_leave(void)
 {
     cinematic_init();
-    damp_loc.cutscene = 91;
+    damp_loc.muse_action = 91;
     camera_state = 12;
     last_pos.x = -121;
     last_pos.y = 3347;
@@ -180,7 +180,7 @@ void gunt10_gunta_leave(void)
 
 void muse5_do_flic(void)
 {
-    damp_loc.cutscene = 81;
+    damp_loc.muse_action = 81;
     finish_init(1);
 }
 
@@ -189,12 +189,12 @@ void muse5_command(alien_data *alien, int command)
 {
     if (command == 51) muse5_plane(alien);
     else if (command == 52) muse5_bones_free();
-    else if (command == 53) damp_loc.cutscene = 0;
+    else if (command == 53) damp_loc.muse_action = 0;
     else if (command == 54) return;
     else if (command == 55) camera_state = 2;
     else if (command == 61) muse5_gunta_die();
     else if (command == 81) {
-        damp_loc.cutscene = 81;
+        damp_loc.muse_action = 81;
         finish_init(1);
     } else if (command == 91) {
         camera_alien = alien;
@@ -202,7 +202,7 @@ void muse5_command(alien_data *alien, int command)
     } else if (command == 93) {
         camera_alien = alien;
         dant10_dant_die();
-    } else if (command == 92) damp_loc.cutscene = 0;
+    } else if (command == 92) damp_loc.muse_action = 0;
 }
 
 
@@ -304,12 +304,12 @@ void muse_calc_camera(void)
     VIEW.vup.y = costa * sinza;
     VIEW.vup.z = cosza;
 
-    if (scope_view) {
-        camera.scale[0] = 1.0 / (zoom * 0.5f);
-        camera.scale[1] = 1.0 / (zoom * 280 * (1.0f / 384) * 0.5);
+    if (FIELD(scope_view)) {
+        camera.scale[0] = 1.0 / (FIELD(zoom) * 0.5f);
+        camera.scale[1] = 1.0 / (FIELD(zoom) * 280 * (1.0f / 384) * 0.5);
     } else {
-        camera.scale[0] = 1.0 / (zoom * 0.5f);
-        camera.scale[1] = 1.0 / (zoom * 360 * (1.0f / 600) * 0.5);
+        camera.scale[0] = 1.0 / (FIELD(zoom) * 0.5f);
+        camera.scale[1] = 1.0 / (FIELD(zoom) * 360 * (1.0f / 600) * 0.5);
     }
     camera.scale[2] = -1;
     CROSS(u, VIEW.vup, VIEW.vpn);
@@ -361,16 +361,16 @@ void muse_action(void)
     int i, x, y;
 
     MDK_UpdateGameTimer();
-    if (damp_loc.cutscene == 81) return;
-    if (damp_loc.cutscene >= 61) {
-        for (alien = damp_loc.player_arena->alive_alien; alien; alien = next) {
+    if (damp_loc.muse_action == 81) return;
+    if (damp_loc.muse_action >= 61) {
+        for (alien = damp_loc.arena->alive_alien; alien; alien = next) {
             next = alien->next;
             if (!ALIEN_KIND(alien).alive) continue;
-            if (damp_loc.cutscene != 91 && (alien->flags & HIDDEN_FLAGS)) continue;
+            if (damp_loc.muse_action != 91 && (alien->flags & HIDDEN_FLAGS)) continue;
             muse_move_alien(alien);
         }
     } else {
-        for (alien = damp_loc.player_arena->alive_alien; alien; alien = next) {
+        for (alien = damp_loc.arena->alive_alien; alien; alien = next) {
             next = alien->next;
             if (ALIEN_KIND(alien).alive && (NAMED("XM5_FLAP") || NAMED("XBN") ||
                 NAMED("BOLT") || NAMED("BIGBOLT") || NAMED("SW_SBONE") || NAMED("SW_SEAL")))
@@ -381,8 +381,8 @@ void muse_action(void)
     muse_calc_camera();
     GAME_STATE.camera_noroll = VIEW.vup_ang + VIEW.vup_off == 0;
     xform_set_scr(0);
-    CHUNK_ProcessChunkList(damp_loc.player_arena);
-    FAN_HandleFans(damp_loc.player_arena);
+    CHUNK_ProcessChunkList(damp_loc.arena);
+    FAN_HandleFans(damp_loc.arena);
     for (i = 0; i < 2; i++) {
         if (GAME_STATE.stereo) {
             if (i == 0) {
@@ -394,16 +394,16 @@ void muse_action(void)
             }
         } else if (i == 1) break;
         if (GAME_STATE.drawscreen) sky_draw(0, &sky_viewport);
-        muse_draw_arena(damp_loc.player_arena);
+        muse_draw_arena(damp_loc.arena);
         draw_hud();
     }
 
     SOUND_Process(VIEW.norm_mat[0]);
     /* Compute the offset before the palette update, then sample shake again. */
-    if (damp_loc.shake != 0.0) {
-        if (damp_loc.shake > 1.0) {
-            x = 20 + (rand() - 16384) * damp_loc.shake * 0.0001f;
-            y = 60 + (rand() - 16384) * damp_loc.shake * 0.0001f;
+    if (damp_loc.shakesize != 0.0) {
+        if (damp_loc.shakesize > 1.0) {
+            x = 20 + (rand() - 16384) * damp_loc.shakesize * 0.0001f;
+            y = 60 + (rand() - 16384) * damp_loc.shakesize * 0.0001f;
             if (x < 1) x = 1;
             else if (x > 39) x = 39;
             if (y < 1) y = 1;
@@ -414,16 +414,16 @@ void muse_action(void)
         }
     }
     if (GAME_STATE.drawscreen) {
-        if (damp_loc.white_flash != damp_loc.last_white_flash || damp_loc.red_flash != damp_loc.last_red_flash) {
-            set_palette_effect(damp_loc.white_flash, damp_loc.red_flash);
-            damp_loc.last_white_flash = damp_loc.white_flash;
-            damp_loc.last_red_flash = damp_loc.red_flash;
-        } else palette_changed = 0;
+        if (damp_loc.flashlut != damp_loc.flashlutlast || damp_loc.hurtlut != damp_loc.hurtlutlast) {
+            set_palette_effect(damp_loc.flashlut, damp_loc.hurtlut);
+            damp_loc.flashlutlast = damp_loc.flashlut;
+            damp_loc.hurtlutlast = damp_loc.hurtlut;
+        } else palette_effect.rgbReserved = 0;
         flush_palette();
     }
-    if (damp_loc.shake == 0.0) end_frame();
+    if (damp_loc.shakesize == 0.0) end_frame();
     else {
-        if (damp_loc.sniper_mode && damp_loc.snipergo) {
+        if (damp_loc.sniper && damp_loc.snipergo) {
             damp_loc.sshakex = x - 20;
             damp_loc.sshakey = y - 60;
             end_frame();
@@ -432,23 +432,23 @@ void muse_action(void)
         } else {
             move_video_view(x, y, damp_loc.shake_lx[0], damp_loc.shake_ly[0]);
         }
-        damp_loc.shake -= g_timing.g_frame_dt_ticks * 0.25;
-        if (damp_loc.shake < 0.25) damp_loc.shake = 0.25;
+        damp_loc.shakesize -= g_timing.g_frame_dt_ticks * 0.25;
+        if (damp_loc.shakesize < 0.25) damp_loc.shakesize = 0.25;
         if (damp_loc.shake_lx[0] == damp_loc.shake_lx[1] && damp_loc.shake_ly[0] == damp_loc.shake_ly[1] &&
             damp_loc.shake_lx[0] == x && damp_loc.shake_ly[0] == y && damp_loc.shake_lx[0] == 20 && damp_loc.shake_ly[0] == 60 &&
-            damp_loc.shake < 3.0) damp_loc.shake = 0;
+            damp_loc.shakesize < 3.0) damp_loc.shakesize = 0;
         damp_loc.shake_lx[1] = damp_loc.shake_lx[0];
         damp_loc.shake_ly[1] = damp_loc.shake_ly[0];
         damp_loc.shake_lx[0] = x;
         damp_loc.shake_ly[0] = y;
     }
-    if (damp_loc.white_flash) {
-        damp_loc.white_flash -= g_timing.g_frame_ticks * 4;
-        if (damp_loc.white_flash < 0) damp_loc.white_flash = 0;
+    if (damp_loc.flashlut) {
+        damp_loc.flashlut -= g_timing.g_frame_ticks * 4;
+        if (damp_loc.flashlut < 0) damp_loc.flashlut = 0;
     }
-    if (damp_loc.red_flash && damp_loc.anim != 1002) {
-        damp_loc.red_flash -= g_timing.g_frame_ticks * 4;
-        if (damp_loc.red_flash < 0) damp_loc.red_flash = 0;
+    if (damp_loc.hurtlut && damp_loc.anim != 1002) {
+        damp_loc.hurtlut -= g_timing.g_frame_ticks * 4;
+        if (damp_loc.hurtlut < 0) damp_loc.hurtlut = 0;
     }
     damp_loc.gametimer++;
     timer_frame();
@@ -479,9 +479,9 @@ void muse_draw_arena(arena_struct *arena)
     materials.active_textures = arena->matlkup;
     memset(objects, 0, sizeof(objects));
     count = 0;
-    if (damp_loc.cutscene == 71 || damp_loc.cutscene == 81) {
+    if (damp_loc.muse_action == 71 || damp_loc.muse_action == 81) {
         objects[count].id = NULL;
-        objects[count].bbox = damp_loc.bounds;
+        objects[count].bbox = damp_loc.bbox;
         objects[count].flags = 1;
         objects[count].func = draw_damp;
         project_point(VIEW.orth_mat[0], &damp_loc.pos, &damp_loc.tloc);
@@ -496,7 +496,7 @@ void muse_draw_arena(arena_struct *arena)
     }
     for (alien = arena->alive_alien; alien; alien = alien->next) {
         if (!(*(AlienKind *)&alien->type).alive) continue;
-        if (damp_loc.cutscene >= 61) {
+        if (damp_loc.muse_action >= 61) {
             if (alien->flags & HIDDEN_FLAGS) continue;
         } else {
             if (!(strmatch("XM5_FLAP", alien->model->ename) || strmatch("XBN", alien->model->ename) ||
@@ -523,11 +523,11 @@ void muse_draw_arena(arena_struct *arena)
             objects[count].partflags = 0;
             objects[count].flags = 1;
         }
-        if (alien == damp_loc.mount && (damp_loc.draw_flags & 0x20000))
+        if (alien == damp_loc.controlalien && (damp_loc.draw_flags & 0x20000))
             objects[count].flags |= 8;
         objects[count].avgz = ((*(ScreenBounds *)alien->bounds).minz + (*(ScreenBounds *)alien->bounds).maxz) * 0.5f;
         /* When only some parts support the player, draw them separately. */
-        if (alien == damp_loc.platform_object) {
+        if (alien == damp_loc.alienplat) {
             if ((objects[count].partflags & damp_loc.platform_mask) && !(objects[count].flags & 8)) {
                 if ((objects[count].partflags & damp_loc.platform_mask) != objects[count].partflags &&
                     count < MAX_OBJECTS - 2) {

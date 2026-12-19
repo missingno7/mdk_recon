@@ -96,7 +96,7 @@ void find_hide(alien_data *a)
         start.z += 5.f;
         end = pt;
         end.z += 5.f;
-        room = damp_loc.player_arena;
+        room = damp_loc.arena;
         if (!TRACE(intersect_bsp, room, &start, &end, &hit)) {
             room = damp_loc.arenashow;
             if (damp_loc.mat_loading || !room || !TRACE(intersect_bsp, room, &start, &end, &hit))
@@ -399,7 +399,7 @@ void hurt_damp(int, Point3D *);
     (out).y = (p).y + (v)->y * (t); \
     (out).z = (p).z + (v)->z * (t); \
 } while (0)
-/* UNRESOLVED: stack-slots */
+
 void ALIEN_Strafe(alien_data *a, Point3D *dir)
 {
     int hitdamp = 0;
@@ -425,13 +425,13 @@ trace:
         create_ricochet(room, &hit, NULL, 1, 1);
         return;
     }
-    room = room == damp_loc.player_arena ? damp_loc.arenashow : damp_loc.player_arena;
+    room = room == damp_loc.arena ? damp_loc.arenashow : damp_loc.arena;
     if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &MOTION(a).pos, &target, &hit)) {
         create_ricochet(room, &hit, NULL, 1, 1);
         return;
     }
     if (hitdamp) {
-        create_ricochet(damp_loc.player_arena, &target, NULL, 1, 0);
+        create_ricochet(damp_loc.arena, &target, NULL, 1, 0);
         hurt_damp(1, &MOTION(a).pos);
     }
 }
@@ -847,7 +847,7 @@ void debug_error(const char *);
 
 void free_all_debris(void)
 {
-    badguy **link = &damp_loc.debris, *enemy;
+    badguy **link = &damp_loc.debris_list, *enemy;
     while (*link) {
         enemy = *link;
         *link = enemy->debris;
@@ -859,8 +859,8 @@ void clear_dead_aliens(arena_struct *arena)
 {
     alien_data *a, *next;
     badguy **link, *enemy;
-    if (arena == damp_loc.player_arena) {
-        link = &damp_loc.debris;
+    if (arena == damp_loc.arena) {
+        link = &damp_loc.debris_list;
         while (*link) {
             enemy = *link;
             if (--enemy->epad == 0) {
@@ -907,8 +907,8 @@ alien_data *get_free_alien(arena_struct *arena)
     arena_struct *room;
     badguy *enemy;
     if (!free_alien) {
-        for (i = 0, room = arena_list.g_arenas; i < num_arenas; ++i, ++room) {
-            if (room != damp_loc.player_arena && room != damp_loc.arenashow) {
+        for (i = 0, room = arena_list; i < num_arenas; ++i, ++room) {
+            if (room != damp_loc.arena && room != damp_loc.arenashow) {
                 for (a = room->alive_alien; a; a = a->next) {
                     en = ALIEN_KIND(a).atype;
                     if (en && en != 0xffff) {
@@ -988,7 +988,7 @@ Triangle *tpush_alien(alien_data *a, float dx, float dy, float dz, Point3D *coll
                             room->verts, threshold, plane, NULL);
         if ((a->flags & 0x80000) && !face) {
             end = hit;
-            other = room == damp_loc.player_arena ? damp_loc.arenashow : damp_loc.player_arena;
+            other = room == damp_loc.arena ? damp_loc.arenashow : damp_loc.arena;
             if (other && !damp_loc.mat_loading) {
                 face = cyl_bsp_coll(&start, &end, coll, &hit, 2, other->nodes, other->tris,
                                     other->verts, threshold, plane, NULL);
@@ -1069,7 +1069,7 @@ int damp_visible_loc(Point3D *pos, float maxdist)
     if (DISTANCE(&damp_loc.pos, pos) > maxdist) return 0;
     eye = damp_loc.pos;
     eye.z += 5.f;
-    room = damp_loc.player_arena;
+    room = damp_loc.arena;
     if (TRACE(intersect_bsp, room, &eye, pos, &hit)) return 0;
     room = damp_loc.arenashow;
     if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &eye, pos, &hit)) return 0;
@@ -1095,7 +1095,7 @@ int damp_visible(alien_data *a, float maxdist, float maxang)
     eye.z += 5.f;
     target = MOTION(a).pos;
     target.z += 10.f - MOTION(a).flooroff;
-    room = damp_loc.player_arena;
+    room = damp_loc.arena;
     if (TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
     room = damp_loc.arenashow;
     if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
@@ -1123,7 +1123,7 @@ int alien_visible(alien_data *a, float mindist, float maxdist, float maxang)
     eye.z += 5.f;
     target = MOTION(a).pos;
     target.z += 2.f;
-    room = damp_loc.player_arena;
+    room = damp_loc.arena;
     if (TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
     room = damp_loc.arenashow;
     if (room && !damp_loc.mat_loading && TRACE(intersect_bsp, room, &eye, &target, &hit)) return 0;
@@ -1178,7 +1178,7 @@ float TurnToAngle(float goal, float vpn, float speed)
     }
     return result;
 }
-/* UNRESOLVED: same-size */
+
 void find_jump_set(int type, alien_data *a)
 {
     arena_struct *room;
@@ -1306,7 +1306,7 @@ void alien_target_place(alien_data *a, float xmin, float xmax, float y)
     } while (b);
     MOTION(a).pos.x = x;
 }
-/* UNRESOLVED: shape */
+
 int alien_target_fire(alien_data *a, float y, float z)
 {
     alien_data *b;
@@ -1371,7 +1371,7 @@ void bounce_alien(alien_data *a)
 void angle_to_me_alien(alien_data *a, int opt, float hgt)
 {
     float xy, pitch, z;
-    if (damp_loc.sniper_mode) return;
+    if (damp_loc.sniper) return;
     VIEW.vpn_zang_changed = 1;
     xy = atand2pos(MOTION(a).pos.y - damp_loc.pos.y, MOTION(a).pos.x - damp_loc.pos.x);
     xy = damp_loc.vpn - xy;
@@ -1382,11 +1382,11 @@ void angle_to_me_alien(alien_data *a, int opt, float hgt)
     if (!opt) z = MOTION(a).pos.z * 0.3 + CONTACT(a).bbox.max.z * 0.7;
     else if (opt == 1) z = hgt * MOTION(a).scale + MOTION(a).pos.z;
     if (xy > 90.f || z < damp_loc.pos.z)
-        pitch = damp_loc.player_arena->normalzang;
+        pitch = damp_loc.arena->normalzang;
     else {
         pitch = -atand2pos(z - damp_loc.pos.z, DISTANCE2(&damp_loc.pos, &MOTION(a).pos));
         pitch = (120.f - xy) * (1.f / 120.f) * pitch;
-        if (pitch > damp_loc.player_arena->normalzang) pitch = damp_loc.player_arena->normalzang;
+        if (pitch > damp_loc.arena->normalzang) pitch = damp_loc.arena->normalzang;
         if (pitch < (float)-30.) pitch = (float)-30.;
     }
     VIEW.vpn_zang = VIEW.vpn_zang * 0.85 + pitch * 0.15;

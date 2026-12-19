@@ -1195,3 +1195,38 @@ review read the same mock and raised before the data proof ran. The test now hol
 that single mocked comparison; its assertion (the data proof fails) is unchanged. The review itself is covered by its
 own test (`test_restoration`: wrong destination, another changed byte, a missing field, an opcode inside a fixup).
 
+## D59 (supervisor, 2026-12-19) One definition of the player record; fields as members; the arena table is a pointer
+
+Source-only changes, published through the gate (every C unit re-stamped; `tools/baseline.py diff` against
+research/final1/baseline0.json: no loss). Evidence and scripts: research/final1/damp/, research/final1/fields/,
+research/final1/cleanup/.
+
+1. **Damp has one definition** (src/include/traverse.h). The ten byte ranges overlaid by anonymous structures, the nine
+   cast views of tr_damp.h (DAMP_AIR, DAMP_ANIM, ...), the three of pickup.h and the two of muse5.c are gone; 1,813
+   access paths renamed. Members carry the PS1 names of the separate damp_* globals where the crosswalk or the type
+   identifies them (names.csv gives the class of each of 132 members). `damp_jumping` at 00573a44 (+0x84) was ours:
+   the word is PS1 damp_chuting; damp_loc.jumping is +0x8c. Every Watcom object identical (members are not symbols).
+   Three sub-records are unnamed structures, and standplane stays `void *` with one cast macro: a new typedef, tag or
+   include in this header moved other units' BSS (Watcom orders uninitialised data by groups of 25 declarations).
+2. **Fields as members.** The separate spelling of a record field changes unrelated register and tail-merge ties in
+   Watcom's optimiser: each extern scalar a function names is one entry in the allocator's conflict list, a member
+   none (research/f1_stream). 18 names passed as members in the units that used them; five functions close a binding
+   that way (input_read_axes_, ENDLEV_HandleDamp_, trun_ws_nuke_, HandleAirstrikeTargetGFX_, traversal_setdefaults_).
+   Every remaining use through a field's own symbol is written FIELD(name): in this build `name`, in the port the
+   member from one unconditional table in port/include/fields.h. The 18 externs stay declared in
+   src/include/fields.h: removing a declaration moved 31 units' BSS.
+   optperf.c keeps FIELD() for its five names although they pass the gate as members: the members remove five
+   EXTDEFs, which moves DirectDrawEnumerateA's external index in the frozen D34 order (research/idata1/order.json,
+   56 -> 51; import order and all .idata bytes equal). Changing the frozen order needs the owner's review.
+3. **Hypotheses retired.** Eight `hypothesis` records lost their only reference to a member access and became labels
+   with their history (research/final1/cleanup/retire.py): command_size, damp_jumping (renamed damp_chuting, alias
+   kept), enable_control, movement_or_cursor, nukeBlast, previous_anim, scope_scale_x, scope_scale_y.
+4. **arena_list is a pointer** (`extern arena_struct *arena_list;`, PS1 type), the four words after it are reached
+   through `LEVEL_DATA`; savegame.c, whose findAlien_ is exact only with the structure symbol, defines
+   LEVEL_DATA_AS_RECORD and names the table ARENAS. With the pointer, check_connect_ is exact (one more conflict, the
+   residue of research/f1_conn); it is not claimed yet: completing traverse.c makes D39 require definitions for the
+   80 bytes 00574ae0..00574b30 that no unit defines (lane travbss).
+5. **D34 header pin refreshed** as at each header change before (research/idata1/inputs.json `headers`, its digest in
+   order.json and tools/object_data.py). `#include <level_data.h>` in world.h, like `<fields.h>`, so that the port's
+   own header wins.
+6. Stale `UNRESOLVED` markers removed from accepted functions (32).

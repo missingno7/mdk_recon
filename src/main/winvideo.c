@@ -106,7 +106,7 @@ void present_indexed_frame(const byte *bitmap)
     }
     render_target->lpVtbl->Unlock(render_target, 0);
 
-    if (double_buffered) {
+    if (FIELD(double_buffered)) {
         primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
         desc.size = sizeof(desc);
         if (back_surface->lpVtbl->Lock(back_surface, 0, &desc, DDLOCK_WAIT, 0))
@@ -130,7 +130,7 @@ void clearVideo(void)
     fx.size = sizeof(fx);
     fx.fill_color = 0;
     render_target->lpVtbl->Blt(render_target, 0, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
-    if (double_buffered) {
+    if (FIELD(double_buffered)) {
         primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
         fx.size = sizeof(fx);
         fx.fill_color = 0;

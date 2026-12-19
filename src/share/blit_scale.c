@@ -48,8 +48,8 @@ void blit_scaled_to_frame(const BLIT *blit)
         y = 0;
     }
 
-    right = scale_clip_width - x;
-    bottom = scale_clip_height - y;
+    right = FIELD(scale_clip_width) - x;
+    bottom = FIELD(scale_clip_height) - y;
     if (right <= 0 || bottom <= 0)
         return;
     if (run.size[0] > right)

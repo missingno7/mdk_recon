@@ -1,0 +1,602 @@
++000 push ebp
++001 mov ebp, esp
++003 push ecx
++004 push esi
++005 push edi
++006 sub esp, 0xa4
++00c mov ecx, edx
++00e mov esi, [eax + 0x38]
++011 mov edx, [eax + 0x3c]
++014 test esi, esi
++016 jle +27
++018 mov edi, type
++01a cmp edi, 6
++01d je +33
++01f dec esi
++020 add edx, 0x24
++023 test esi, esi
++025 jg +18
++027 xor edx, edx
++029 mov eax, edx
++02b lea esp, [ebp - 0xc]
++02e pop edi
++02f pop esi
++030 pop ecx
++031 pop ebp
++032 ret 
++033 mov eax, param
++036 test eax, eax
++038 jne +1af
++03e F: fld min.z; fadd [K]; fcomp E.z ; ja +a5
++04f F: fld E.z; fcomp max.z ; ja +a5
++05a F: fld E.y; fcomp min.y ; jb +134
++069 F: fld E.y; fcomp max.y ; ja +134
++078 F: fld E.x; fcomp min.x ; jae +1f
++082 F: fld S.x; fcomp min.x ; jb +1f
++08c imul eax, id, 0x466
++093 mov edx, [K]
++099 add edx, eax
++09b mov eax, edx
++09d lea esp, [ebp - 0xc]
++0a0 pop edi
++0a1 pop esi
++0a2 pop ecx
++0a3 pop ebp
++0a4 ret 
++0a5 F: fld min.z; fadd [K]; fcomp E.z ; jbe +10e
++0b6 mov edi, 1
++0bb F: fld min.z; fadd [K]; fcomp S.z ; jbe +112
++0cc mov [ebp - 0x28], 1
++0d3 xor edi, [ebp - 0x28]
++0d6 jne +5a
++0d8 F: fld E.z; fcomp max.z ; jae +119
++0e3 mov [ebp - 0x88], 1
++0ed F: fld S.z; fcomp max.z ; jae +121
++0f8 mov eax, 1
++0fd xor eax, [ebp - 0x88]
++103 jne +5a
++109 jmp +1f
++10e xor edi, edi
++110 jmp +bb
++112 xor eax, eax
++114 mov [ebp - 0x28], eax
++117 jmp +d3
++119 mov [ebp - 0x88], edi
++11f jmp +ed
++121 xor eax, eax
++123 xor eax, [ebp - 0x88]
++129 jne +5a
++12f jmp +1f
++134 F: fld E.y; fcomp min.y ; jae +18f
++13f mov edi, 1
++144 F: fld S.y; fcomp min.y ; jae +193
++14f mov [ebp - 0x24], 1
++156 xor edi, [ebp - 0x24]
++159 jne +78
++15f F: fld E.y; fcomp max.y ; jae +19a
++16a mov [ebp - 0x60], 1
++171 F: fld S.y; fcomp max.y ; jae +19f
++17c mov eax, 1
++181 xor eax, [ebp - 0x60]
++184 jne +78
++18a jmp +1f
++18f xor edi, edi
++191 jmp +144
++193 xor eax, eax
++195 mov [ebp - 0x24], eax
++198 jmp +156
++19a mov [ebp - 0x60], edi
++19d jmp +171
++19f xor eax, eax
++1a1 xor eax, [ebp - 0x60]
++1a4 jne +78
++1aa jmp +1f
++1af cmp eax, 1
++1b2 jne +327
++1b8 F: fld min.z; fadd [K]; fcomp E.z ; ja +227
++1c9 F: fld E.z; fcomp max.z ; ja +227
++1d4 F: fld E.y; fcomp min.y ; jb +2ae
++1e3 F: fld E.y; fcomp max.y ; ja +2ae
++1f2 F: fld E.x; fcomp min.x ; jbe +1f
++200 F: fld S.x; fcomp min.x ; ja +1f
++20e imul eax, id, 0x466
++215 mov edx, [K]
++21b add edx, eax
++21d mov eax, edx
++21f lea esp, [ebp - 0xc]
++222 pop edi
++223 pop esi
++224 pop ecx
++225 pop ebp
++226 ret 
++227 F: fld min.z; fadd [K]; fcomp E.z ; jbe +28e
++238 mov edi, 1
++23d F: fld min.z; fadd [K]; fcomp S.z ; jbe +292
++24e mov [ebp - 0x4c], 1
++255 xor edi, [ebp - 0x4c]
++258 jne +1d4
++25e F: fld E.z; fcomp max.z ; jae +299
++269 mov [ebp - 0x2c], 1
++270 F: fld S.z; fcomp max.z ; jae +29e
++27b mov eax, 1
++280 xor eax, [ebp - 0x2c]
++283 jne +1d4
++289 jmp +1f
++28e xor edi, edi
++290 jmp +23d
++292 xor eax, eax
++294 mov [ebp - 0x4c], eax
++297 jmp +255
++299 mov [ebp - 0x2c], edi
++29c jmp +270
++29e xor eax, eax
++2a0 xor eax, [ebp - 0x2c]
++2a3 jne +1d4
++2a9 jmp +1f
++2ae F: fld E.y; fcomp min.y ; jae +309
++2b9 mov edi, 1
++2be F: fld S.y; fcomp min.y ; jae +30d
++2c9 mov [ebp - 0x40], 1
++2d0 xor edi, [ebp - 0x40]
++2d3 jne +1f2
++2d9 F: fld E.y; fcomp max.y ; jae +2e9
++2e4 mov edi, 1
++2e9 F: fld S.y; fcomp max.y ; jae +314
++2f4 mov [ebp - 0x34], 1
++2fb xor edi, [ebp - 0x34]
++2fe jne +1f2
++304 jmp +1f
++309 xor edi, edi
++30b jmp +2be
++30d xor eax, eax
++30f mov [ebp - 0x40], eax
++312 jmp +2d0
++314 xor eax, eax
++316 mov [ebp - 0x34], eax
++319 xor edi, [ebp - 0x34]
++31c jne +1f2
++322 jmp +1f
++327 cmp eax, 2
++32a jne +498
++330 F: fld min.z; fadd [K]; fcomp E.z ; ja +39e
++341 F: fld E.z; fcomp max.z ; ja +39e
++34c F: fld E.x; fcomp min.x ; jb +423
++35a F: fld E.x; fcomp max.x ; ja +423
++368 F: fld E.y; fcomp min.y ; jae +1f
++377 F: fld S.y; fcomp min.y ; jb +1f
++386 imul edx, id, 0x466
++38d mov eax, [K]
++392 add edx, eax
++394 mov eax, edx
++396 lea esp, [ebp - 0xc]
++399 pop edi
++39a pop esi
++39b pop ecx
++39c pop ebp
++39d ret 
++39e F: fld min.z; fadd [K]; fcomp E.z ; jbe +405
++3af mov edi, 1
++3b4 F: fld min.z; fadd [K]; fcomp S.z ; jbe +409
++3c5 mov [ebp - 0x20], 1
++3cc xor edi, [ebp - 0x20]
++3cf jne +34c
++3d5 F: fld E.z; fcomp max.z ; jae +3e5
++3e0 mov edi, 1
++3e5 F: fld S.z; fcomp max.z ; jae +410
++3f0 mov [ebp - 0x3c], 1
++3f7 xor edi, [ebp - 0x3c]
++3fa jne +34c
++400 jmp +1f
++405 xor edi, edi
++407 jmp +3b4
++409 xor eax, eax
++40b mov [ebp - 0x20], eax
++40e jmp +3cc
++410 xor eax, eax
++412 mov [ebp - 0x3c], eax
++415 xor edi, [ebp - 0x3c]
++418 jne +34c
++41e jmp +1f
++423 F: fld E.x; fcomp min.x ; jae +47a
++42d mov edi, 1
++432 F: fld S.x; fcomp min.x ; jae +47e
++43c mov [ebp - 0x38], 1
++443 xor edi, [ebp - 0x38]
++446 jne +368
++44c F: fld E.x; fcomp max.x ; jae +45b
++456 mov edi, 1
++45b F: fld S.x; fcomp max.x ; jae +485
++465 mov [ebp - 0x44], 1
++46c xor edi, [ebp - 0x44]
++46f jne +368
++475 jmp +1f
++47a xor edi, edi
++47c jmp +432
++47e xor eax, eax
++480 mov [ebp - 0x38], eax
++483 jmp +443
++485 xor eax, eax
++487 mov [ebp - 0x44], eax
++48a xor edi, [ebp - 0x44]
++48d jne +368
++493 jmp +1f
++498 cmp eax, 3
++49b jne +612
++4a1 F: fld min.z; fadd [K]; fcomp E.z ; ja +510
++4b2 F: fld E.z; fcomp max.z ; ja +510
++4bd F: fld E.x; fcomp min.x ; jb +599
++4cb F: fld E.x; fcomp max.x ; ja +599
++4d9 F: fld E.y; fcomp min.y ; jbe +1f
++4e8 F: fld S.y; fcomp min.y ; ja +1f
++4f7 imul eax, id, 0x466
++4fe mov edx, [K]
++504 add edx, eax
++506 mov eax, edx
++508 lea esp, [ebp - 0xc]
++50b pop edi
++50c pop esi
++50d pop ecx
++50e pop ebp
++50f ret 
++510 F: fld min.z; fadd [K]; fcomp E.z ; jbe +577
++521 mov [ebp - 0x48], 1
++528 F: fld min.z; fadd [K]; fcomp S.z ; jbe +57e
++539 mov eax, 1
++53e xor eax, [ebp - 0x48]
++541 jne +4bd
++547 F: fld E.z; fcomp max.z ; jae +582
++552 mov [ebp - 0x50], 1
++559 F: fld S.z; fcomp max.z ; jae +589
++564 mov eax, 1
++569 xor eax, [ebp - 0x50]
++56c jne +4bd
++572 jmp +1f
++577 xor edi, edi
++579 mov [ebp - 0x48], edi
++57c jmp +528
++57e xor eax, eax
++580 jmp +53e
++582 xor eax, eax
++584 mov [ebp - 0x50], eax
++587 jmp +559
++589 xor eax, eax
++58b xor eax, [ebp - 0x50]
++58e jne +4bd
++594 jmp +1f
++599 F: fld E.x; fcomp min.x ; jae +5f0
++5a3 mov [ebp - 0x80], 1
++5aa F: fld S.x; fcomp min.x ; jae +5f7
++5b4 mov eax, 1
++5b9 xor eax, [ebp - 0x80]
++5bc jne +4d9
++5c2 F: fld E.x; fcomp max.x ; jae +5fb
++5cc mov edi, 1
++5d1 F: fld S.x; fcomp max.x ; jae +5ff
++5db mov [ebp - 0x18], 1
++5e2 xor edi, [ebp - 0x18]
++5e5 jne +4d9
++5eb jmp +1f
++5f0 xor eax, eax
++5f2 mov [ebp - 0x80], eax
++5f5 jmp +5aa
++5f7 xor eax, eax
++5f9 jmp +5b9
++5fb xor edi, edi
++5fd jmp +5d1
++5ff xor eax, eax
++601 mov [ebp - 0x18], eax
++604 xor edi, [ebp - 0x18]
++607 jne +4d9
++60d jmp +1f
++612 cmp eax, edi
++614 jne +78a
++61a F: fld E.x; fcomp min.x ; jb +698
++624 F: fld E.x; fcomp max.x ; ja +698
++62e F: fld E.y; fcomp min.y ; jb +70d
++63d F: fld E.y; fcomp max.y ; ja +70d
++64c F: fld min.z; fadd q[K]; fstp q[ebp - 0xb0]; fld E.z; fcomp q[ebp - 0xb0] ; jae +1f
++66d F: fld S.z; fcomp q[ebp - 0xb0] ; jb +1f
++67f imul eax, id, 0x466
++686 mov edx, [K]
++68c add edx, eax
++68e mov eax, edx
++690 lea esp, [ebp - 0xc]
++693 pop edi
++694 pop esi
++695 pop ecx
++696 pop ebp
++697 ret 
++698 F: fld E.x; fcomp min.x ; jae +6ef
++6a2 mov edi, 1
++6a7 F: fld S.x; fcomp min.x ; jae +6f3
++6b1 mov [ebp - 0x5c], 1
++6b8 xor edi, [ebp - 0x5c]
++6bb jne +62e
++6c1 F: fld E.x; fcomp max.x ; jae +6d0
++6cb mov edi, 1
++6d0 F: fld S.x; fcomp max.x ; jae +6fa
++6da mov [ebp - 0x6c], 1
++6e1 xor edi, [ebp - 0x6c]
++6e4 jne +62e
++6ea jmp +1f
++6ef xor edi, edi
++6f1 jmp +6a7
++6f3 xor eax, eax
++6f5 mov [ebp - 0x5c], eax
++6f8 jmp +6b8
++6fa xor eax, eax
++6fc mov [ebp - 0x6c], eax
++6ff xor edi, [ebp - 0x6c]
++702 jne +62e
++708 jmp +1f
++70d F: fld E.y; fcomp min.y ; jae +768
++718 mov [ebp - 0x64], 1
++71f F: fld S.y; fcomp min.y ; jae +76f
++72a mov eax, 1
++72f xor eax, [ebp - 0x64]
++732 jne +64c
++738 F: fld E.y; fcomp max.y ; jae +773
++743 mov [ebp - 0x54], 1
++74a F: fld S.y; fcomp max.y ; jae +77a
++755 mov eax, 1
++75a xor eax, [ebp - 0x54]
++75d jne +64c
++763 jmp +1f
++768 xor edi, edi
++76a mov [ebp - 0x64], edi
++76d jmp +71f
++76f xor eax, eax
++771 jmp +72f
++773 xor eax, eax
++775 mov [ebp - 0x54], eax
++778 jmp +74a
++77a xor eax, eax
++77c xor eax, [ebp - 0x54]
++77f jne +64c
++785 jmp +1f
++78a cmp eax, 7
++78d jne +91b
++793 F: fld E.x; fcomp min.x ; jb +810
++79d F: fld E.x; fcomp max.x ; ja +810
++7a7 F: fld E.y; fcomp min.y ; jb +889
++7b6 F: fld E.y; fcomp max.y ; ja +889
++7c5 F: fld min.z; fadd q[K]; fstp q[ebp - 0xa8]; fld E.z; fcomp q[ebp - 0xa8] ; jbe +1f
++7e6 F: fld S.z; fcomp q[ebp - 0xa8] ; ja +1f
++7f8 imul edx, id, 0x466
++7ff mov eax, [K]
++804 add edx, eax
++806 mov eax, edx
++808 lea esp, [ebp - 0xc]
++80b pop edi
++80c pop esi
++80d pop ecx
++80e pop ebp
++80f ret 
++810 F: fld E.x; fcomp min.x ; jae +867
++81a mov [ebp - 0x14], 1
++821 F: fld S.x; fcomp min.x ; jae +86e
++82b mov eax, 1
++830 xor eax, [ebp - 0x14]
++833 jne +7a7
++839 F: fld E.x; fcomp max.x ; jae +872
++843 mov edi, 1
++848 F: fld S.x; fcomp max.x ; jae +876
++852 mov [ebp - 0x30], 1
++859 xor edi, [ebp - 0x30]
++85c jne +7a7
++862 jmp +1f
++867 xor edi, edi
++869 mov [ebp - 0x14], edi
++86c jmp +821
++86e xor eax, eax
++870 jmp +830
++872 xor edi, edi
++874 jmp +848
++876 xor eax, eax
++878 mov [ebp - 0x30], eax
++87b xor edi, [ebp - 0x30]
++87e jne +7a7
++884 jmp +1f
++889 F: fld E.y; fcomp min.y ; jae +8f0
++894 mov [ebp - 0x98], 1
++89e F: fld S.y; fcomp min.y ; jae +8fa
++8a9 mov eax, 1
++8ae xor eax, [ebp - 0x98]
++8b4 jne +7c5
++8ba F: fld E.y; fcomp max.y ; jae +8fe
++8c5 mov [ebp - 0x90], 1
++8cf F: fld S.y; fcomp max.y ; jae +908
++8da mov eax, 1
++8df xor eax, [ebp - 0x90]
++8e5 jne +7c5
++8eb jmp +1f
++8f0 xor edi, edi
++8f2 mov [ebp - 0x98], edi
++8f8 jmp +89e
++8fa xor eax, eax
++8fc jmp +8ae
++8fe xor eax, eax
++900 mov [ebp - 0x90], eax
++906 jmp +8cf
++908 xor eax, eax
++90a xor eax, [ebp - 0x90]
++910 jne +7c5
++916 jmp +1f
++91b cmp eax, 5
++91e jne +b37
++924 F: fld min.z; fadd [K]; fcomp E.z ; ja +9c0
++939 F: fld E.z; fcomp max.z ; ja +9c0
++944 F: fld E.x; fcomp min.x ; jb +a49
++952 F: fld E.x; fcomp max.x ; ja +a49
++960 F: fld E.y; fcomp min.y ; jb +abe
++96f F: fld E.y; fcomp max.y ; ja +abe
++97e F: fld E.y; fsub min.y; fld max.x; fsub min.x; fmulp st(1); fld max.y; fsub min.y; fld E.x; fsub min.x; fmulp st(1); fsubrp st(1); fldz ; fcompp  ; jae +1f
++9a8 imul edx, id, 0x466
++9af mov eax, [K]
++9b4 add edx, eax
++9b6 mov eax, edx
++9b8 lea esp, [ebp - 0xc]
++9bb pop edi
++9bc pop esi
++9bd pop ecx
++9be pop ebp
++9bf ret 
++9c0 F: fld min.z; fadd [K]; fcomp E.z ; jbe +a27
++9d1 mov [ebp - 0x1c], 1
++9d8 F: fld min.z; fadd [K]; fcomp S.z ; jbe +a2e
++9e9 mov eax, 1
++9ee xor eax, [ebp - 0x1c]
++9f1 jne +944
++9f7 F: fld E.z; fcomp max.z ; jae +a32
++a02 mov edi, 1
++a07 F: fld S.z; fcomp max.z ; jae +a36
++a12 mov [ebp - 0x10], 1
++a19 xor edi, [ebp - 0x10]
++a1c jne +944
++a22 jmp +1f
++a27 xor edi, edi
++a29 mov [ebp - 0x1c], edi
++a2c jmp +9d8
++a2e xor eax, eax
++a30 jmp +9ee
++a32 xor edi, edi
++a34 jmp +a07
++a36 xor eax, eax
++a38 mov [ebp - 0x10], eax
++a3b xor edi, [ebp - 0x10]
++a3e jne +944
++a44 jmp +1f
++a49 F: fld E.x; fcomp min.x ; jae +aa0
++a53 mov edi, 1
++a58 F: fld S.x; fcomp min.x ; jae +aa4
++a62 mov [ebp - 0x70], 1
++a69 xor edi, [ebp - 0x70]
++a6c jne +960
++a72 F: fld E.x; fcomp max.x ; jae +a81
++a7c mov edi, 1
++a81 F: fld S.x; fcomp max.x ; jae +aab
++a8b mov [ebp - 0x68], 1
++a92 xor edi, [ebp - 0x68]
++a95 jne +960
++a9b jmp +1f
++aa0 xor edi, edi
++aa2 jmp +a58
++aa4 xor eax, eax
++aa6 mov [ebp - 0x70], eax
++aa9 jmp +a69
++aab xor eax, eax
++aad mov [ebp - 0x68], eax
++ab0 xor edi, [ebp - 0x68]
++ab3 jne +960
++ab9 jmp +1f
++abe F: fld E.y; fcomp min.y ; jae +b19
++ac9 mov edi, 1
++ace F: fld S.y; fcomp min.y ; jae +b1d
++ad9 mov [ebp - 0x78], 1
++ae0 xor edi, [ebp - 0x78]
++ae3 jne +97e
++ae9 F: fld E.y; fcomp max.y ; jae +af9
++af4 mov edi, 1
++af9 F: fld S.y; fcomp max.y ; jae +b24
++b04 mov [ebp - 0x74], 1
++b0b xor edi, [ebp - 0x74]
++b0e jne +97e
++b14 jmp +1f
++b19 xor edi, edi
++b1b jmp +ace
++b1d xor eax, eax
++b1f mov [ebp - 0x78], eax
++b22 jmp +ae0
++b24 xor eax, eax
++b26 mov [ebp - 0x74], eax
++b29 xor edi, [ebp - 0x74]
++b2c jne +97e
++b32 jmp +1f
++b37 F: fld min.z; fadd [K]; fcomp E.z ; ja +bd3
++b4c F: fld E.z; fcomp max.z ; ja +bd3
++b57 F: fld E.x; fcomp min.x ; jb +c6d
++b65 F: fld E.x; fcomp max.x ; ja +c6d
++b73 F: fld E.y; fcomp min.y ; jb +cf7
++b82 F: fld E.y; fcomp max.y ; ja +cf7
++b91 F: fld E.y; fsub min.y; fld max.x; fsub min.x; fmulp st(1); fld max.y; fsub min.y; fld E.x; fsub min.x; fmulp st(1); fsubrp st(1); fldz ; fcompp  ; jbe +1f
++bbb imul edx, id, 0x466
++bc2 mov eax, [K]
++bc7 add edx, eax
++bc9 mov eax, edx
++bcb lea esp, [ebp - 0xc]
++bce pop edi
++bcf pop esi
++bd0 pop ecx
++bd1 pop ebp
++bd2 ret 
++bd3 F: fld min.z; fadd [K]; fcomp E.z ; jbe +c46
++be4 mov edi, 1
++be9 F: fld min.z; fadd [K]; fcomp S.z ; jbe +c4a
++bfa mov [ebp - 0x9c], 1
++c04 xor edi, [ebp - 0x9c]
++c0a jne +b57
++c10 F: fld E.z; fcomp max.z ; jae +c20
++c1b mov edi, 1
++c20 F: fld S.z; fcomp max.z ; jae +c54
++c2b mov [ebp - 0x94], 1
++c35 xor edi, [ebp - 0x94]
++c3b jne +b57
++c41 jmp +1f
++c46 xor edi, edi
++c48 jmp +be9
++c4a xor eax, eax
++c4c mov [ebp - 0x9c], eax
++c52 jmp +c04
++c54 xor eax, eax
++c56 mov [ebp - 0x94], eax
++c5c xor edi, [ebp - 0x94]
++c62 jne +b57
++c68 jmp +1f
++c6d F: fld E.x; fcomp min.x ; jae +cd0
++c77 mov edi, 1
++c7c F: fld S.x; fcomp min.x ; jae +cd4
++c86 mov [ebp - 0x8c], 1
++c90 xor edi, [ebp - 0x8c]
++c96 jne +b73
++c9c F: fld E.x; fcomp max.x ; jae +cab
++ca6 mov edi, 1
++cab F: fld S.x; fcomp max.x ; jae +cde
++cb5 mov [ebp - 0x84], 1
++cbf xor edi, [ebp - 0x84]
++cc5 jne +b73
++ccb jmp +1f
++cd0 xor edi, edi
++cd2 jmp +c7c
++cd4 xor eax, eax
++cd6 mov [ebp - 0x8c], eax
++cdc jmp +c90
++cde xor eax, eax
++ce0 mov [ebp - 0x84], eax
++ce6 xor edi, [ebp - 0x84]
++cec jne +b73
++cf2 jmp +1f
++cf7 F: fld E.y; fcomp min.y ; jae +d52
++d02 mov [ebp - 0x58], 1
++d09 F: fld S.y; fcomp min.y ; jae +d59
++d14 mov eax, 1
++d19 xor eax, [ebp - 0x58]
++d1c jne +b91
++d22 F: fld E.y; fcomp max.y ; jae +d5d
++d2d mov edi, 1
++d32 F: fld S.y; fcomp max.y ; jae +d61
++d3d mov [ebp - 0x7c], 1
++d44 xor edi, [ebp - 0x7c]
++d47 jne +b91
++d4d jmp +1f
++d52 xor edi, edi
++d54 mov [ebp - 0x58], edi
++d57 jmp +d09
++d59 xor eax, eax
++d5b jmp +d19
++d5d xor edi, edi
++d5f jmp +d32
++d61 xor eax, eax
++d63 mov [ebp - 0x7c], eax
++d66 xor edi, [ebp - 0x7c]
++d69 jne +b91
++d6f jmp +1f

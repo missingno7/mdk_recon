@@ -77,7 +77,7 @@ int cd_dialog(void)
         frame_hook();
         if (options_up() || options_down())
             quit = !quit;
-        if (accept_key)
+        if (FIELD(accept_key))
             return !quit;
         if (escape_key || options_click())
             return 0;

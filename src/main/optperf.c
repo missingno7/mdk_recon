@@ -101,7 +101,7 @@ void optperf_init(void)
 {
     int x, y;
     unsigned char *p;
-    menu_mode = 6;
+    FIELD(menu_mode) = 6;
     options_stop_sound();
     test_done = 0;
     test_pixels = MemAllocMsg(65536, "wibble", "..\\mdksrc\\" __FILE__, __LINE__);
@@ -154,8 +154,8 @@ void optperf_init(void)
 void optperf_finit(void)
 {
     release_texture(&test_texture);
-    menu_mode = 11;
-    if (!game_state)
+    FIELD(menu_mode) = 11;
+    if (!FIELD(game_state))
         options_start_sound();
     mem_free(test_pixels, "..\\mdksrc\\" __FILE__, __LINE__);
 }
@@ -224,7 +224,7 @@ void optperf_draw(void)
     tri.uv[1].v = 1;
     tri.uv[2].u = 1;
     tri.uv[2].v = 254;
-    tri_is_floor = 0;
+    FIELD(tri_is_floor) = 0;
     for (y = 0; y < 8; ++y) {
         for (x = 0; x < 12; ++x) {
             tri.v[0].x = ax + x * (580.0f / 12) + (10 + 580.0f / 24);
@@ -267,7 +267,7 @@ void optperf_action(void)
     char raw[80], text[100], *format;
     float average;
     int saved, minutes;
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         optperf_finit();
         return;
     }
@@ -321,10 +321,10 @@ void optperf_action(void)
         draw_pointer(pointer_x, pointer_y);
         end_frame();
     }
-    saved = timer_mode;
-    timer_mode = 0;
+    saved = FIELD(timer_mode);
+    FIELD(timer_mode) = 0;
     timer_frame();
-    timer_mode = saved;
+    FIELD(timer_mode) = saved;
 }
 
 /* 0042b0d8 */

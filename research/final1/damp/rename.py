@@ -274,7 +274,15 @@ def main():
         ap.error("give --tree DIR or --apply")
     paths = [p for base in ("src", "port", "play") for p in sorted((ROOT/base).rglob("*"))
              if p.is_file() and p.suffix.lower() in (".c", ".h")]
-    files = {p.relative_to(ROOT).as_posix(): p.read_bytes().decode("latin-1") for p in paths}
+    def staged(p):
+        """A file already in the staging tree (an earlier layer put it there) is the input."""
+        rel = p.relative_to(ROOT).as_posix()
+        if a.tree:
+            q = Path(a.tree)/("inc/"+rel[len("src/include/"):] if rel.startswith("src/include/") else rel)
+            if q.is_file():
+                return q
+        return p
+    files = {p.relative_to(ROOT).as_posix(): staged(p).read_bytes().decode("latin-1") for p in paths}
     original = dict(files)
     done = MARK in files["src/include/traverse.h"]
     total, manual = 0, []
@@ -283,7 +291,7 @@ def main():
         total += n
         manual += [(name, *x) for x in m]
     headers(files)
-    changed = [n for n in files if files[n] != original[n]]
+    changed = [n for n in files if files[n] != original[n] or (a.tree and n.startswith("src/include/"))]
     for name in changed:
         if a.apply:
             out = ROOT/name

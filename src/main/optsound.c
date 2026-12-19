@@ -84,7 +84,7 @@ void optsound_action(void)
         if (row >= 0 && row < 3)
             sound_selection = row;
     }
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         optsound_finit();
         return;
     }

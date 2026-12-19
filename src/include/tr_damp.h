@@ -63,8 +63,8 @@ void pushdampcallback(Plane3D *plane, Triangle *tri, Point3D *hit, int flags);
 #define ANIM(x) ((Animation *)anim_##x)
 #define COUNT(x) (ANIM(x)->frames)
 #define FRAME(x, i) (anim_##x + ANIM(x)->offset[i])
-#define NEW_ANIM (DAMP_ANIM.last != DAMP_CAMERA.anim)
-#define RESET_FRAME() (previous = DAMP_ANIM.frame = 0)
+#define NEW_ANIM (damp_loc.animlast != damp_loc.anim)
+#define RESET_FRAME() (previous = damp_loc.animframe = 0)
 
 extern Point3D air_radius, ground_radius;
 
@@ -88,7 +88,7 @@ extern Point3D eventPosition;
 #include "savegame.h"
 extern Thumbnail save_preview;
 
-#define STOP_MOTION() (DAMP_AXES.forward = DAMP_AXES.side = DAMP_AXES.turn = DAMP_AXES.zoom_speed = 0)
+#define STOP_MOTION() (damp_loc.forward = damp_loc.side = damp_loc.turn = damp_loc.zoom_speed = 0)
 #define CONTROL_DROID 0x10000
 #define CONTROL_BOARD 0x20000
 #define CONTROL_BOMBER 0x40000
@@ -148,7 +148,7 @@ extern ssam *slide_sample, *brake_sample;
 extern float slide_slope_x, slide_slope_y, slide_heading;
 void DAMP_CheckHang(void);
 s3d *SOUND_SpotEffectOneFreq(ssam *samp, int restart, int freq);
-#define SLIDE_SPEED() sqrt(DAMP_SLIDE.vx * DAMP_SLIDE.vx + DAMP_SLIDE.vy * DAMP_SLIDE.vy)
+#define SLIDE_SPEED() sqrt(damp_loc.slide_velocity[0] * damp_loc.slide_velocity[0] + damp_loc.slide_velocity[1] * damp_loc.slide_velocity[1])
 
 BspNode *intersect_floor_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
 float line_intersect(Point3D *a, Point3D *b, Point3D *c, Point3D *d);
@@ -174,7 +174,7 @@ typedef struct {
 #pragma pack()
 #define PATH_STATE(a) (*(PathState *)(a)->pathState)
 #define PATH_PAUSE(a) (*(short *)((a)->transform + 102))
-#define BOARD_STEER PATH_STATE(damp_loc.mount).pathangle
+#define BOARD_STEER PATH_STATE(damp_loc.controlalien).pathangle
 #define BOARD_GROUND 0x8000
 #define BOARD_MIN (35.0 / 30)
 #define BOARD_MAX (80.0 / 30)
@@ -191,59 +191,8 @@ int BULLET_TraceTarget(Point3D *, Point3D *, float, Point3D *, alien_data **,
 alien_data *gen_alien(arena_struct *, float, float, float, int, int, byte *, int);
 s3d *SOUND_Start3DDup(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade);
 
-/* PC-only subviews into the opaque ranges of Damp in traverse.h.
- * The field names describe uses in this TU. All offsets are relative to damp_loc. */
-#pragma pack(1)
-typedef struct { int x, y, flags; float platform_z, foot_offset; } DampScreen;
-typedef struct {
-    int contact, enemies, gravity, collision, firing;
-    float zvel;
-    int hang, chute;
-    float falling;
-    int jumping, hold, landing, turn_lock, jump_lock;
-} DampAir;
-typedef struct {
-    int arenaShowOn, anim, last, frame;
-    float run_frame;
-    int priority, direction, forward, locked;
-} DampAnim;
-typedef struct {
-    float lock_scale;
-    int phase;
-    float shake;
-    byte state[24];
-    int idle, tracking, active, ready;
-    byte scope[24];
-    int alarm;
-} DampSight;
-typedef struct { float speed, forward, side, turn, zoom_speed, pitch, hurt; } DampAxes;
-typedef struct {
-    int flight, white, channel, red;
-    float fade, return_height, pivot_height;
-    int sprite_scale;
-} DampFlash;
-typedef struct { int index, ledge; } DampPlatform;
-typedef struct {
-    float immunity;
-    byte state[16];
-    int active, wind;
-    float vx, vy, limit;
-    Point3D normal;
-    float push_x, push_y;
-} DampSlide;
-typedef struct { int flags, fadedout; byte stats[40]; int bombs; float bomb_delay; } DampControl;
-#pragma pack()
-#define DAMP_SCREEN (*(DampScreen *)damp_loc.cursor)           /* 050 */
-#define DAMP_AIR (*(DampAir *)damp_loc.view)                  /* 068 */
-#define DAMP_ANIM (*(DampAnim *)damp_loc.camera)              /* 0ac */
-#define DAMP_SIGHT (*(DampSight *)damp_loc.movement)          /* 0e0 */
-#define DAMP_AXES (*(DampAxes *)damp_loc.angles)              /* 148 */
-#define DAMP_FLASH (*(DampFlash *)(damp_loc.state + 48))      /* 1a4 */
-#define DAMP_PLATFORM (*(DampPlatform *)damp_loc.palettes)     /* 1c8 */
-#define DAMP_SLIDE (*(DampSlide *)damp_loc.collision)          /* 214 */
-#define FLOOR_FACE (*(Triangle **)&damp_loc.on_floor)          /* 250 */
-#define STAND_PLANE (*(Plane3D **)&damp_loc.standplane)        /* 254 */
-#define BOARD_HEADING (*(float *)&damp_loc.count)              /* 268 */
-#define CONTROL_STATE (*(DampControl *)damp_loc.inventory)    /* 274 */
+/* The plane under the player. traverse.h cannot name Plane3D: any way of making the type visible there
+ * (an include, a moved typedef, a structure tag) adds a declaration to other units and moves their BSS. */
+#define STAND_PLANE (*(Plane3D **)&damp_loc.standplane)
 
 #endif

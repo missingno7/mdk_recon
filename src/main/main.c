@@ -134,8 +134,8 @@ void event_loop(void)
                 abortconfirm_init();
             else if (keys.brightness_key) {
                 cycle_brightness();
-                if (state.game_state == ModeTraversal && damp_loc.sniper_mode && damp_loc.snipergo > 1)
-                    present_indexed_frame(arena_list.scope_main);
+                if (state.game_state == ModeTraversal && damp_loc.sniper && damp_loc.snipergo > 1)
+                    present_indexed_frame(LEVEL_DATA.scope_main);
             } else if (keys.options_key)
                 optmenu_init();
         }
@@ -295,7 +295,7 @@ static void parse_option(char *option)
         state.cpu_type = 4;
 }
 
-/* UNRESOLVED: The inner loop chooses CL instead of BH for the next byte. */
+
 static void parse_command_line(char *cmd)
 {
     char save;

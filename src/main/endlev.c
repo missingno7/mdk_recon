@@ -109,23 +109,23 @@ void ENDLEV_DrawPoly(BspObject *);
 int ENDPOLY_Check4Split(EndPoly *), delayPoly(EndPoly *), ENDPOLY_Rise(EndPoly *);
 void ENDPOLY_GetAvgPnt(EndPoly *), ENDPOLY_RotateMe(EndPoly *), tumblePoly(EndPoly *, float *);
 #define RANDOM_ANGLE ((rand() - 16834) * (28.0 / 32768.0))
-#define USE_SECOND (damp_arenashow && !damp_mat_loading && damp_arenashowon)
+#define USE_SECOND (FIELD(damp_arenashow) && !FIELD(damp_mat_loading) && FIELD(damp_arenashowon))
 void ENDLEV_Init(Point3D *cpos)
 {
     int i, maxpolys;
     if (player.health <= 0)
         player.health = 1;
-    level_over = 1;
-    town_flags = damp_varflags;
+    FIELD(level_over) = 1;
+    FIELD(town_flags) = FIELD(damp_varflags);
     endlev.SortedPolyRecs.next = NULL;
     endlev.EndPolys.next = NULL;
     endlev.angvel_accel = 0.15;
     endlev.z_accel = 0.025;
     for (i = 0; i < 8; i++)
         make_xform_deg(RANDOM_ANGLE, RANDOM_ANGLE, RANDOM_ANGLE, 1, 0, 0, 0, tumbleMatrices[i]);
-    endlev.ntri = damp_arena->ntris;
+    endlev.ntri = FIELD(damp_arena)->ntris;
     if (USE_SECOND)
-        endlev.ntri += damp_arenashow->ntris;
+        endlev.ntri += FIELD(damp_arenashow)->ntris;
     maxpolys = 4 * endlev.ntri;
     endlev.maxendpolys = maxpolys;
     endlev.maxmovedht = 500;
@@ -133,8 +133,8 @@ void ENDLEV_Init(Point3D *cpos)
     endlev.cpos = *cpos;
     SOUND_SpotEffectDup(SOUND_Lookup(levelSound));
     SOUND_SpotEffectDup(SOUND_Lookup("TORNADO"));
-    if (damp_firing) {
-        damp_firing = 0;
+    if (FIELD(damp_firing)) {
+        FIELD(damp_firing) = 0;
         damp_chaingunsound(0);
     }
     traverse_free_all_aliens(0);
@@ -155,9 +155,9 @@ void ENDLEV_Init(Point3D *cpos)
         endlev.EndPolys.next = NULL;
         endlev.FreePoly[endlev.maxendpolys - 1].next = NULL;
         endlev.nFreePolys = endlev.maxendpolys;
-        ENDLEV_SortPolyIn(damp_arena);
+        ENDLEV_SortPolyIn(FIELD(damp_arena));
         if (USE_SECOND)
-            ENDLEV_SortPolyIn(damp_arenashow);
+            ENDLEV_SortPolyIn(FIELD(damp_arenashow));
     }
 }
 
@@ -213,8 +213,8 @@ void ENDLEV_Run(void)
         player.health = 1;
     if (!damp_loc.level_ending)
         return;
-    if (damp_loc.shake < 5.0)
-        damp_loc.shake += g_timing.g_frame_dt_ticks;
+    if (damp_loc.shakesize < 5.0)
+        damp_loc.shakesize += g_timing.g_frame_dt_ticks;
     if (!endlev.ReservedMem)
         return;
     if (endlev.nFreePolys && endlev.SortedPolyRecs.next) {
@@ -401,7 +401,7 @@ void tumblePoly(EndPoly *p, float *mat)
         transformPoint(mat, &d, &p->vertices[i]);
     }
 }
-/* UNRESOLVED: shared return and current arena binding */
+
 void ENDLEV_PlacePolys(BspNode *node)
 {
     EndPoly *p = &endlev.EndPolys;
@@ -440,7 +440,7 @@ void ENDLEV_DrawPoly(BspObject *me)
     EndPoly *p = (EndPoly *)me;
     Point3D2D projected[3];
     int i;
-    tri_is_floor = 0;
+    GAME_STATE.tri_is_floor = 0;
     for (i = 0; i < 3; i++)
         project_point(VIEW.orth_mat[0], &p->vertices[i], &projected[i]);
     draw_tri(projected, projected+1, projected+2,
@@ -463,8 +463,8 @@ void ENDLEV_HandleDamp(void)
         damp_loc.cursor_x = (7 * damp_loc.cursor_x + target.x) >> 3;
         damp_loc.cursor_y = (7 * damp_loc.cursor_y + target.y) >> 3;
     }
-    if (movement_or_cursor < 2.5)
-        movement_or_cursor += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
+    if (damp_loc.forward < 2.5)
+        damp_loc.forward += endlev.angvel_accel * g_timing.g_frame_dt_ticks;
     accel = endlev.z_accel * g_timing.g_frame_dt_ticks;
     damp_loc.turn += accel;
     rise = damp_loc.turn * g_timing.g_frame_dt_ticks;
@@ -472,26 +472,26 @@ void ENDLEV_HandleDamp(void)
     endlev.maxmovedht += rise;
     if (damp_loc.turn > 3.0) {
         damp_loc.turn += accel * 2;
-        if (damp_loc.pitch > (-60 - damp_loc.player_arena->normalzang) * 0.5) {
-            damp_loc.pitch -= g_timing.g_frame_dt * 22.5;
-            if (damp_loc.pitch <= (-60 - damp_loc.player_arena->normalzang) * 0.5) {
+        if (damp_loc.lookud > (-60 - damp_loc.arena->normalzang) * 0.5) {
+            damp_loc.lookud -= g_timing.g_frame_dt * 22.5;
+            if (damp_loc.lookud <= (-60 - damp_loc.arena->normalzang) * 0.5) {
                 endlev.fadetowhite = 0;
                 read_palette(endlev.startlut);
-                damp_loc.pitch = (-60 - damp_loc.player_arena->normalzang) * 0.5;
+                damp_loc.lookud = (-60 - damp_loc.arena->normalzang) * 0.5;
             }
         } else {
             endlev.fadetowhite += g_timing.g_frame_ticks * 8;
             flash = endlev.fadetowhite;
             if (flash > 255)
                 flash = 255;
-            if (flash > damp_loc.white_flash)
-                damp_loc.white_flash = flash;
+            if (flash > damp_loc.flashlut)
+                damp_loc.flashlut = flash;
             if (endlev.fadetowhite > 300)
                 endlev.finished = 1;
         }
     }
-    sincosd(movement_or_cursor, &s, &c);
-    damp_loc.vpn -= movement_or_cursor;
+    sincosd(damp_loc.forward, &s, &c);
+    damp_loc.vpn -= damp_loc.forward;
     VIEW.vpn_ang = 90 - damp_loc.vpn;
     x = damp_loc.pos.x - endlev.cpos.x;
     y = damp_loc.pos.y - endlev.cpos.y;

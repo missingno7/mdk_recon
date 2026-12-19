@@ -79,11 +79,11 @@ void DAMP_HandlePickups(void)
     Pickup *pkup;
     int i;
 
-    if (skill == 0) pickupnumbers = pickupnumberseasy;
-    else if (skill == 1) pickupnumbers = pickupnumbersnormal;
+    if (FIELD(skill) == 0) pickupnumbers = pickupnumberseasy;
+    else if (FIELD(skill) == 1) pickupnumbers = pickupnumbersnormal;
     else pickupnumbers = pickupnumbershard;
 
-    for (alien = damp_loc.player_arena->alive_alien; alien; alien = nalien) {
+    for (alien = damp_loc.arena->alive_alien; alien; alien = nalien) {
         nalien = alien->next;
         if (!ALIEN_KIND(alien).alive || !(alien->flags & 0x200000) || (alien->flags & 0x40010))
             continue;
@@ -96,7 +96,7 @@ void DAMP_HandlePickups(void)
         bbox.max.y += 1;
         bbox.min.z -= 5;
         bbox.max.z += 1;
-        if (!hit_vec_bbox_ugly(&DAMP_MOVE.lastloc, &damp_loc.pos, &bbox))
+        if (!hit_vec_bbox_ugly(&damp_loc.lastloc, &damp_loc.pos, &bbox))
             continue;
 
         type = 0;
@@ -126,9 +126,9 @@ void DAMP_HandlePickups(void)
         if (type == BOMB || type == GATT) {
             for (loc = 0; loc < player.npickups; loc++) {
                 if (player.pickups[loc].type == type) {
-                    if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+                    if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
                     if (type != GATT) {
-                        if (strmatch(damp_loc.player_arena->name, "DANT_2"))
+                        if (strmatch(damp_loc.arena->name, "DANT_2"))
                             player.pickups[loc].number++;
                         else
                             player.pickups[loc].number += pickupnumbers[BOMB - 1];
@@ -148,7 +148,7 @@ void DAMP_HandlePickups(void)
             }
         }
         if (player.npickups >= MAX_PICKUPS) continue;
-        if (game_state == PLAYING) {
+        if (FIELD(game_state) == PLAYING) {
             if (type == INTER) SOUND_SpotEffectOne(traverse_sounds.wmib_sound, 1);
             else SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         }
@@ -175,7 +175,7 @@ void DAMP_HandlePickups(void)
         pkup->yvel = (pkup->iypos - pkup->ypos) * 2;
         pkup->type = type;
         if (type == BOMB) {
-            if (strmatch(damp_loc.player_arena->name, "DANT_2"))
+            if (strmatch(damp_loc.arena->name, "DANT_2"))
                 pkup->number = 1;
             else pkup->number = pickupnumbers[BOMB - 1];
         } else pkup->number = 1;
@@ -260,7 +260,7 @@ void draw_pickups(void)
 {
     int ix, iy, i;
     if (!player.npickups) return;
-    if (DAMP_VIEW.sniper_mode && DAMP_VIEW.sniper_ready)
+    if (damp_loc.sniper && damp_loc.snipergo)
         player.pickupsvisible = 0;
     else {
         player.pickupsvisible = PICKUP_TIME;
@@ -303,7 +303,7 @@ void activate_pickup(void)
         }
     }
     if (en <= 0) return;
-    alien = get_free_alien(damp_loc.player_arena);
+    alien = get_free_alien(damp_loc.arena);
     if (!alien) {
         debug_error("Cannot create a thrown pickup");
         return;
@@ -315,18 +315,18 @@ void activate_pickup(void)
     MOTION(alien).pos.y = MOTION(alien).origin.y = damp_loc.pos.y;
     MOTION(alien).pos.z = MOTION(alien).origin.z = damp_loc.pos.z + 4.0;
     CONTACT(alien).lastpos = MOTION(alien).pos;
-    alien->arena = damp_loc.player_arena;
+    alien->arena = damp_loc.arena;
     setup_alien_defaults(alien);
     alien->pickup.ticks = 150;
     MOTION(alien).ainertia = 0;
     MOTION(alien).scale = 0.1f;
     alien->flags |= 0x818a6;
     alien->pickup.kind = me->type;
-    sincosd(DAMP_MOVE.vpn, &sinta, &costa);
-    MOTION(alien).vpn = DAMP_MOVE.vpn;
+    sincosd(damp_loc.vpn, &sinta, &costa);
+    MOTION(alien).vpn = damp_loc.vpn;
     MOTION(alien).vel.x = costa * 25.0;
     MOTION(alien).vel.y = sinta * 25.0;
-    if (DAMP_CAMERA.anim != 701) MOTION(alien).vel.z = 15;
+    if (damp_loc.anim != 701) MOTION(alien).vel.z = 15;
     else MOTION(alien).vel.z = 0;
     if (me->type == BOMB) {
         MOTION(alien).vel.x *= 3.0;
@@ -376,8 +376,8 @@ void GiveDampPickup(int pickuptype)
     Pickup *pkup;
     char *name;
     int i, *pickupnumbers;
-    if (skill == 0) pickupnumbers = pickupnumberseasy;
-    else if (skill == 1) pickupnumbers = pickupnumbersnormal;
+    if (FIELD(skill) == 0) pickupnumbers = pickupnumberseasy;
+    else if (FIELD(skill) == 1) pickupnumbers = pickupnumbersnormal;
     else pickupnumbers = pickupnumbershard;
 
     name = 0;
@@ -392,7 +392,7 @@ void GiveDampPickup(int pickuptype)
     if (pickuptype == BOMB || pickuptype == GATT) {
         for (i = 0; i < player.npickups; i++) {
             if (pickuptype == player.pickups[i].type) {
-                if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+                if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
                 if (pickuptype == BOMB)
                     player.pickups[i].number += pickupnumbers[BOMB - 1];
                 else player.bullets[0] += pickupnumbers[GATT - 1];
@@ -404,7 +404,7 @@ void GiveDampPickup(int pickuptype)
         }
     }
     if (player.npickups == MAX_PICKUPS) return;
-    if (game_state == PLAYING) {
+    if (FIELD(game_state) == PLAYING) {
         if (pickuptype == INTER) SOUND_SpotEffectOne(traverse_sounds.wmib_sound, 1);
         else SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
     }
@@ -430,52 +430,52 @@ void GiveDampPowerup(int poweruptype)
     int count;
     switch (poweruptype) {
     case POWERUP_BONES:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
         /* fall through */
     case POWERUP_HOME:
     case POWERUP_EXPL:
     case POWERUP_EXPLHOME:
     case POWERUP_GREN:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         count = powerupnumbers[poweruptype];
-        if (skill == 2 && count > 1) count /= 2;
+        if (FIELD(skill) == 2 && count > 1) count /= 2;
         player.bullets[poweruptype + 1] += count;
         SELECTED_AMMO = poweruptype + 1;
         break;
     case POWERUP_HEALTH01:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 1;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH10:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 10;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH50:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) {
             player.health += 50;
             if (player.health > 100) player.health = 100;
         }
         break;
     case POWERUP_HEALTH100:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 100) player.health = 100;
         break;
     case POWERUP_EWJCOW:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.pickup_sound, 1);
         CreateCowDrop();
         break;
     case POWERUP_NOTAPPEARINGINTHISGAME:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.bone_sound, 1);
         break;
     case POWERUP_HEALTH150:
-        if (game_state == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
+        if (FIELD(game_state) == PLAYING) SOUND_SpotEffectOne(traverse_sounds.health_sound, 1);
         if (player.health < 150) player.health = 150;
         break;
     }
@@ -509,12 +509,12 @@ static void CreateCowDrop(void)
 
     bestalien = 0;
     bestrating = 999999;
-    for (alien = damp_loc.player_arena->alive_alien; alien; alien = alien->next) {
+    for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next) {
         if (!ALIEN_KIND(alien).alive || (alien->flags & 0x30) || alien->hitpts >= 65000)
             continue;
         dist = DISTANCE(&MOTION(alien).pos, &damp_loc.pos);
         if (dist > 600) continue;
-        ang = DAMP_MOVE.vpn - atand2pos(MOTION(alien).pos.y - damp_loc.pos.y,
+        ang = damp_loc.vpn - atand2pos(MOTION(alien).pos.y - damp_loc.pos.y,
                                        MOTION(alien).pos.x - damp_loc.pos.x);
         if (ang >= 360)
             ang = ang - 360.0 * (int)(ang * (1.0f / 360));
@@ -533,7 +533,7 @@ static void CreateCowDrop(void)
         pos2.z += 100;
         if (intersect_bsp(&pos1, &pos2, alien->arena->nodes, alien->arena->tris,
                           alien->arena->verts, &hitpos)) continue;
-        for (subalien = damp_loc.player_arena->alive_alien; subalien; subalien = subalien->next) {
+        for (subalien = damp_loc.arena->alive_alien; subalien; subalien = subalien->next) {
             if (!ALIEN_KIND(subalien).alive) continue;
             if (!(subalien->flags & 0x40000000)) continue;
             if (subalien->cow.target == &MOTION(alien).pos) break;
@@ -549,7 +549,7 @@ static void CreateCowDrop(void)
     SOUND_SpotEffectOne(traverse_sounds.cow_sound, 1);
     en = find_named_enemy("SW_HCOW");
     if (en < 0) return;
-    alien = gen_alien(damp_loc.player_arena, pos1.x, pos1.y, pos1.z, 0, en, 0, 0);
+    alien = gen_alien(damp_loc.arena, pos1.x, pos1.y, pos1.z, 0, en, 0, 0);
     alien->flags = 0x40000806;
     alien->hitpts = 65000;
     MOTION(alien).vel.z = -MOTION(alien).ginertia;

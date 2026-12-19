@@ -1,0 +1,65 @@
+file,line,function,kind,finding,proposal,evidence,risk
+src/main/traverse.c,94,continue_material_load,comment,Prototype repeats its name and a binary address,Drop the address comment in place,traverse.c:94 Definition at 1355,none
+src/main/traverse.c,148-155,calc_camera,bug,Pitch easing and climb smoothing depend on frame count,Keep and annotate both per-frame filters,traverse.c:148-155 Compare tick scaling at 157 and 160,none
+src/main/traverse.c,234-239,calc_camera,bug,Normal matrix multiplies by lengths even though the name suggests normalization,Keep and document the unit basis assumption,traverse.c:234-239 Products with umag vmag nmag,none
+src/main/traverse.c,243,calc_camera,bug,Scope rectangle starts one pixel before projected origin,Keep and annotate both origins,traverse.c:243 Compare traverse.c:64 and xform3d.c:16-17,none
+src/main/traverse.c,278,camera_check_walls,comment,vpn parameter is unused,Document the retained signature,traverse.c:278 Call at 224 supplies n but body uses VIEW,none
+src/main/traverse.c,332,camera_check_walls,flow,Failed side probes bypass the later alien pass,Keep early exit and document both consequences,traverse.c:332 Alien filtering at 345-346,none
+src/main/traverse.c,345-346,camera_check_walls,magic,0x1000000 gates the alien camera test,Name CAMERA_BLOCKER (ours) locally while preserving the 0x810 exclusions,traverse.c:345-346 Used here with hitpts before the part tests,low
+src/main/traverse.c,395-397,BirdsEyeView,bug,Listener row two has the opposite convention in overhead view,Keep and note the sign at the matrix write,traverse.c:395-397 Compare 238 and SOUND_Process at 3121,none
+src/main/traverse.c,408-414,ACTIVE_TEXTURES,native,One symbol denotes either a pointer slot or the enclosing record,Explain why the native branch names the first member explicitly,traverse.c:408-414 materials.active_textures versus materials,none
+src/main/traverse.c,499,draw_arena,bug,Right shift of signed minus one preserves high part bits on this target,Keep signed shift and document the effect on platform splitting,traverse.c:499 Mask comparison at 509,none
+src/main/traverse.c,509,draw_arena,magic,192 bounds a list that may need another slot for a platform,Use DRAW_OBJECT_CAPACITY (ours) for the array and reserve test,traverse.c:509 Local list in draw_arena and split at 511,low
+src/main/traverse.c,621,run_timers,comment,Music ramps use frame counts,Mark volume steps as per call,traverse.c:621 626 and 638 change volumes without dt,none
+src/main/traverse.c,662,play_arena_song,comment,Two track changes share a fade state,Document current and previous volume ownership,traverse.c:662 traverse.h:269-272 and run_timers,none
+src/main/traverse.c,809,sound_unload_set,dup,Duplicate prototype in one unit,Retain one declaration after checking code generation,traverse.c:809 Same declaration at 1925,high
+src/main/traverse.c,870-873,finished_material_load,macro,Four table builds recur at arena activation,Consider a macro for these two identical sequences only,traverse.c:870-873 1538-1541 match but 2649 differs,high
+src/main/traverse.c,911,force_material_load,native,Native world records have a separate lifetime,Cross-reference the matching release in free_arena,traverse.c:911 3313 also releases expanded records,none
+src/main/traverse.c,1386,continue_material_load,bug,Excess samples prevent the corridor stage from starting,Keep and document the skipped finalization,traverse.c:1386 Only the else sets corridor_loading at 1391 and traverse.h:291 has 16 slots,none
+src/main/traverse.c,1399,continue_skicorr_load,name,zone is a character from the arena name,Rename local to zone_digit (ours),traverse.c:1399 Character tests at 1401-1410,none
+src/main/traverse.c,1552,activate_arena,magic,0x100000 selects transferable neighbours,Name TRANSFER_ON_ACTIVATION (ours) at this test,traverse.c:1552 newarena assignment at 1554,low
+src/main/traverse.c,1890,tfire_score,name,radius is a full diagonal clamped to at least ten,Rename local to target_size (ours),traverse.c:1890 DISTANCE between box corners at 1890 and limit at 1900,none
+src/main/traverse.c,2173,traversal_load,magic,3 combines separate arena properties,Name ARENA_OVERLAY and ARENA_MUSIC (ours) for bits 1 and 2,traverse.c:2173 Separate tests at 1522 and 1527,low
+src/main/traverse.c,2179-2185,traversal_load,magic,399 and 31 encode pool sizes minus one,Use named last indices (ours) tied to the alien and fan arrays,traverse.c:2179-2185 Next element linked at 2180 and 2185,low
+src/main/traverse.c,2649,traversal_init,bug,Third glass weight comes from green,Keep and comment the channel mismatch,traverse.c:2649 2145-2146 store alpha and green separately and 872 uses alpha,none
+src/main/traverse.c,2744,HOT_XY,comment,Hot boxes test only horizontal coordinates,Document vertical extent as ignored,traverse.c:2744 2756 and 2761 use this macro for show and load,none
+src/main/traverse.c,2784,fix_connect,magic,1000 separates file identifiers from arena indices,Name CONNECT_ID_BASE (ours) for comparisons and diagnostics,traverse.c:2784 2791 and 2796 repeat it before replacement at 2821,low
+src/main/traverse.c,2798,fix_connect,bug,Coordinate mismatch disables both spots but leaves found clear,Keep and note possible second diagnostic,traverse.c:2798 2828-2832 report unmatched,none
+src/main/traverse.c,2851,check_connect,magic,6 identifies portal records,Use HOT_CONNECT (ours) in pairing and crossing,traverse.c:2851 Same type test at 2784 and 2791,low
+src/main/traverse.c,2913,trav_damp_collide,ub,Signed shift can reach the sign bit for part 31,Evaluate an unsigned mask with part bounds documented,traverse.c:2913 findhit.c:65 uses the same bit numbering,low
+src/main/traverse.c,2937,draw_target,comment,Target hysteresis advances inside drawing,Document the update unit as calls to draw_target,traverse.c:2937 2938 increments and 2009 initializes to 999,none
+src/main/traverse.c,3031-3034,traversal_action,bug,Two active arenas can advance a surviving bullet twice,Keep and annotate the global bullet pass,traverse.c:3031-3034 tr_alien.c:968-972 loops over all slots per call,none
+src/main/traverse.c,3040,traversal_action,cast,Integer minus one is a special pointer value,Name END_LEVEL_REQUEST (ours) with the same conversion at both tests,traverse.c:3040 3187 consumes the sentinel,low
+src/main/traverse.c,3100,traversal_action,cast,standface is already Triangle pointer,Remove redundant cast here and at 3115,traverse.c:3100 traverse.h:299 declares Triangle *,low
+src/main/traverse.c,3252-3253,draw_visible_arenas,comment,Hidden neighbour is filtered later than chunk processing,Describe the draw gate separately from the simulation gate,traverse.c:3252-3253 3068-3073 run for both sides,none
+src/main/traverse.c,3917,destroy_alien_quiet,dup,Second identical prototype,Consolidate after verifying file layout,traverse.c:3917 2681 has the same declaration,high
+src/main/traverse.c,4159,draw_sniper_bullets,bug,Missing model returns with a batch open,Preserve and document missing end_batch,traverse.c:4159 4146 starts it and 4199 ends it,none
+src/include/traverse.h,174,Fan,type,Opaque state hides the conveyor overlay,Document FanState as the view before considering a shared typed union,traverse.h:174 fan.c:14-24 defines layout and size check,high
+src/include/traverse.h,257,Damp,comment,arenashow can be resident without being drawn,Describe it as the neighbour selected for loading or display,traverse.h:257 traverse.c:2766-2768 clear arenashowon,none
+src/main/interbsp.c,18,backface,temp,Unused file static,Review removal with data layout checks,interbsp.c:18 No read in either query,high
+src/main/interbsp.c,27,intersect_trilist,magic,0x20 excludes noncolliding faces,Name TRI_NO_COLLISION (ours) in both queries,interbsp.c:27 cyl_coll.c:217 repeats the test,low
+src/main/interbsp.c,76,intersect_bsp_node,bug,A start on the plane prevents a negative descent,Keep strict crossing and document the boundary case,interbsp.c:76 68 chooses positive and 91-95 are inside the product test,none
+src/main/fan.c,38,FAN_NOT_FOUND,ub,PC format lacks the string argument,Preserve PC call and explain the native argument,fan.c:38 36 supplies name and 247 expands the macro,none
+src/main/fan.c,102,FAN_Activate,comment,Fade six interprets strength as a time parameter,Document height divided by strength minus half and the singular input,fan.c:102 119 repeats the conversion in FAN_Create,none
+src/main/fan.c,161,FAN_CheckConveyors,bug,Return value stays zero when velocity changes,Keep and document the output through vel,fan.c:161 155-157 update components only,none
+src/main/fan.c,235-243,FAN_Deactivate,bug,Empty head is dereferenced and a nonmatching successor stalls the loop,Keep and document the head and successor assumptions,fan.c:235-243 Only a match relinks next and firstfan never advances,none
+src/main/col_lut.c,87,insert_colour,magic,Seven levels determine both stopping and subdivision,Use COLOUR_DEPTH (ours) in both expressions,col_lut.c:87 98 subtracts child depth from seven,low
+src/main/streamer.c,169,STREAMER_Update,magic,31 is a wrap mask,Name SECTION_MASK (ours) for write and read indices,streamer.c:169 173 and 200 repeat it for 32 rows at 181,low
+src/main/streamer.c,193,STREAMER_Draw2,comment,The apparent zero divisor is gated by age,Document that age at least six requires length at least seven under normal ring invariants,streamer.c:193 189-193 and 170-173,none
+src/main/streamer.c,228,STREAMER_Draw3,bug,Integer division collapses older sections,Keep and explain the truncation before float conversion,streamer.c:228 227 excludes newest two,none
+src/main/trig.c,11,atand2pos,comment,Zero vector has a defined heading here,Document zero heading and negative angle wrap,trig.c:11 12 returns zero and 15 adds 360,none
+src/main/state_scale.c,22-28,set_eye,name,shift changes units midway,Rename local to eye_shift (ours) and mark switch from world to normalized screen units,state_scale.c:22-28 23-25 translate vrp and 29 shears row zero,none
+src/share/cyl_coll.c,29,sweep_state_start,name,Boundary label hides a triangle callback,Consider cyl_bsp_coll_rout (PS1 symbol) with linkage checked,cyl_coll.c:29 28 records PS1 name and 51 assigns the routine,high
+src/share/cyl_coll.c,50,cyl_bsp_coll,comment,Missing geometry returns without writing finalpos,Document output precondition at entry,cyl_coll.c:50 Only apln cleared at 49 versus 85 and 89,none
+src/share/cyl_coll.c,154-162,cyl_bsp_coll_node,bug,Retry changes time but leaves first position,Preserve and flag the two different samples,cyl_coll.c:154-162 189 stores tpos instead of tpos2,none
+src/share/cyl_coll.c,178-181,cyl_bsp_coll_node,magic,0.75 bounds the signed shallow slope test,Name WALL_Z_LIMIT (ours) preserving both direction checks,cyl_coll.c:178-181 179 uses negative bound and 181 pushes horizontally,low
+src/share/cyl_coll.c,323-335,cyl_pt_in_tri,bug,Nested outside tests contradict their enclosing range,Keep and mark both unreachable comparisons,cyl_coll.c:323-335 324-325 and 332-333 require values outside the accepted interval,none
+src/share/findhit.c,26-27,find_hit2,comment,Parallel segment selects its start,Document fallback and contrast with BSP helper,findhit.c:26-27 interbsp.c:get_inter selects fraction one,none
+src/share/findhit.c,65,find_hit,ub,Signed part bit can overflow at 31,Test unsigned one in the hide mask,findhit.c:65 traverse.c:2913 forms the corresponding platform mask,low
+src/share/ray_test.c,29-34,point_in_triangle,ub,Indexing from a cast struct pointer assumes contiguous float members,Consider an explicit axis accessor and verify order,ray_test.c:29-34 u and v select two coordinates after the dominant axis test,high
+src/share/loadbsp.c,49-50,arena_parse_world,cast,PVS offsets temporarily occupy pointer fields,Document 32-bit disk slots and single in-place fixup,loadbsp.c:49-50 33-34 stride by host node size and 47 sets the offset base,none
+src/share/xform3d.c,10,project_divide,bug,180.4 differs from the half size minus 0.05 pattern,Retain and note the vertical scale exception,xform3d.c:10 Compare 9 and 16-17,none
+src/share/xform3d.c,115,make_xform_deg,comment,Translation also receives scale,Document this builder convention,xform3d.c:115 120 and 125 versus make_xform_deg_xyzs,none
+src/share/xform3d.c,234-239,project_point,bug,Near flag does not prevent division for nonzero depth,Keep and cross-reference clipflags in the public declaration,xform3d.c:234-239 235 sets bit 16 before projection,none
+src/share/derivs.c,22-24,CompDeriv,comment,Reciprocal requires distinct outer frame values,Document the key spacing requirement including wrapped endpoints,derivs.c:22-24 49 and 52 use the opposite endpoint as neighbour,none
+src/share/derivs.c,58,CompAllDerivsOpen,comment,At least two keys are required even before the loop,State minimum count for both entry points,derivs.c:58 49 and 58 index keys[1],none

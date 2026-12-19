@@ -223,123 +223,103 @@ typedef struct bullet_data {
     union { byte extra[24]; struct { float speed, angvel[2], zspeed; int frame, bflags; }; };
 } Bullet;
 
-/* The player. One object of 724 bytes in the original: the save game copies it whole. The fields that the PS1 symbols
- * list as separate damp_ variables keep those names here. The byte ranges are views that some files still use. */
+/* The player ("Damp"). One object of 724 bytes: traverse.c clears it with one memset and the save game copies it whole.
+ *
+ * Names. The PS1 port has these fields as separate globals damp_loc, damp_arena, damp_vpn, ...; a member here has
+ * that name without the prefix wherever the variable at this place is identified (research/final1/damp/names.csv
+ * gives the evidence per member). `damp_loc` itself is the PS1 name of the first member, the position; the PC
+ * symbol for the whole record is not known, so the catalog keeps that name for the record's address.
+ * collis, stats and teleport are the PS1 structures AlCol, dampy_stats and dampy_teleport. They are written out
+ * here without type names: a new typedef in this header moves the BSS of units that include it (Watcom orders
+ * a unit's uninitialised data by groups of 25 declarations).
+ * The pointer members that the save game stores as indices have an `_id` twin.
+ * Angles are degrees, speeds are world units per tick (1/30 s), times are ticks unless a comment says seconds. */
 typedef struct {
-    Point3D pos;
-    union {                                                         /* 00c */
-        byte motion[0x4c - 12];
-        struct { Point3D lastloc; Point3D2D tloc; float vpn; BoundBox bounds; };
-    };
-    arena_struct *player_arena;
-    union {                                                         /* 050 */
-        byte cursor[20];
-        struct {
-            int cursor_x, cursor_y;
-            union { int collis; byte collis_flags; };
-            float plat_z, foot_offset;
-        };
-    };
-    union { alien_data *attachment; int attachment_id; };
-    union {                                                         /* 068 */
-        byte view[0xa8 - 0x68];
-        struct {
-            int contact_mask, enemies, enable_motion, enable_control, firing;
-            float zvel;
-            int hang, jumping; /* +0x84 is DampAir.chute in tr_damp. */
-            float falling;
-            int unknown_8c[3], newturnhyst, unknown_9c, sniper_mode, snipergo;
-        };
-    };
-    arena_struct *arenashow;
-    union {                                                         /* 0ac */
-        byte camera[0xdc - 0xac];
-        struct {
-            int arenashowon, anim, animlast, animframe;
-            float run_frame;
-            int animpri, animdir, fwdbck, locked_object;
-            Point3D lock_offset;
-        };
-    };
-    union { alien_data *focus; int focus_id; };
-    union {                                                         /* 0e0 */
-        byte movement[0x114 - 0xe0];
-        struct {
-            float lock_scale;
-            int gametimer;
-            float shake;
-            int shake_lx[2], shake_ly[2];
-            float sshakex, sshakey;
-            int idle, tracking, view_active, target_ticks;
-        };
-    };
-    struct ssam *song_a, *song_b;
+    Point3D pos;                                                    /* 000 PS1 damp_loc */
+    Point3D lastloc;
+    Point3D2D tloc;
+    float vpn;                                                      /* 030 heading */
+    BoundBox bbox;
+    arena_struct *arena;                                            /* 04c the arena the player is in */
+    int cursor_x, cursor_y;
+    struct {                                                        /* 058 PS1 AlCol: the alien stood on */
+        union { int flags; byte flag_bits; };
+        float alplatheight, platlockheight;
+        union { alien_data *alplat; int alplat_id; };
+        int alplatobj;
+    } collis;
+    int enemies, gravity, enable_control, firing;
+    float zvel;
+    int hang, chuting;                                              /* 084 parachute open */
+    float falling;
+    int jumping, hold, landing, newturnhyst, jump_lock;
+    int sniper, snipergo;
+    arena_struct *arenashow;                                        /* 0a8 the neighbouring arena that is drawn */
+    int arenashowon, anim, animlast, animframe;
+    float run_frame;
+    int animpri, animdir, fwdbck, enemylock;
+    Point3D lock_offset;
+    union { alien_data *lockalien; int lockalien_id; };
+    float lock_scale;                                               /* 0e0 */
+    int gametimer;
+    float shakesize;
+    int shake_lx[2], shake_ly[2];
+    float sshakex, sshakey;
+    int idle, tracking, view_active, bullet_hyst;
+    struct ssam *song_a, *song_b;                                   /* 114 */
     int song_volume;
     struct ssam *previous_song_a, *previous_song_b;
-    int previous_song_volume, alarm_ticks, exit_alarm_ticks;
-    arena_struct *g_current_arena;
+    int previous_song_volume, alerting, exit_alarm_ticks;
+    arena_struct *current_arena;
     int active, sturbo, mat_loading, corr_loading;
-    union {                                                         /* 148 */
-        byte angles[0x164 - 0x148];
-        struct { int bullet_view; float forward, side, turn, zoom_speed, pitch, hurtmeter; };
-    };
+    union { int bullet_view; float speed; };                        /* 148 two files read this word with two types */
+    float forward, side, turn, zoom_speed;                          /* 14c PS1 damp_inertia[4] */
+    float lookud, hurtmeter;
     arena_struct *oldarena, *oldarenashow;
     int song_loading;
     arena_struct *song_overlay;
-    union {                                                         /* 174 */
-        byte state[0x1c4 - 0x174];
-        struct {
-            char music[12], ambient[12];
-            float vars[4];
-            unsigned long varflags;
-            int level_ending, flight, white_flash, last_white_flash, red_flash, last_red_flash;
-            float pivot_distance, pivot_height;
-            int sprite_scale;
-        };
-    };
-    union { alien_data *platform_object; int platform_object_id; };
-    union {                                                         /* 1c8 */
-        byte palettes[12];
-        struct { unsigned platform_mask; int ledge_state, palette_count; };
-    };
-    struct ssam *overlay_sounds[16];
-    union {                                                         /* 214 */
-        byte collision[0x250 - 0x214];
-        struct {
-            float immunity;
-            int airstrike;
-            Point3D strike_target;
-            int sliding, wind_zone;
-            float slide_velocity[2], slide_limit;
-            Point3D slide_normal;
-            float push_x, push_y;
-        };
-    };
-    void *on_floor, *standplane;
+    char music[12], ambient[12];                                    /* 174 */
+    float vars[4];
+    unsigned long varflags;
+    int level_ending, flight, flashlut, flashlutlast, hurtlut;
+    union { int hurtlutlast; float fade; };                         /* 1b4 two files read this word with two types */
+    float pivot_distance, pivot_height;
+    int sprite_scale;
+    union { alien_data *alienplat; int alienplat_id; };
+    unsigned platform_mask;                                         /* 1c8 */
+    int platlocked, palette_count;
+    struct ssam *ovsounds[16];
+    float indestructible;                                           /* 214 */
+    int airstrike;
+    Point3D airstriketarget;
+    int sliding, wind_zone;
+    float slide_velocity[2], slide_limit;
+    Point3D slide_normal;
+    float push_x, push_y;
+    Triangle *standface;                                            /* 250 the floor face under the player */
+    void *standplane;                                               /* 254 Plane3D *: see STAND_PLANE in tr_damp.h */
     int activepowerup, teeth_in_flight;
     union { alien_data *decoy; int decoy_id; };
-    union { alien_data *interesting_bomb; int interesting_bomb_id; };
-    int count;
-    union { alien_data *touched_objects; int touched_objects_id; };
-    union { alien_data *mount; int mount_id; };
-    union {                                                         /* 274 */
-        byte inventory[0x2ac - 0x274];
-        struct {
-            int draw_flags, fadedout, fire_ticks, on_target_ticks, rounds_fired, hits, headshots;
-            int enemies_created, enemies_killed;
-            float scope_scale_x, scope_scale_y;
-            int cutscene, bombs;
-            float bomb_delay;
-        };
-    };
-    badguy *debris;
-    int used_codes;
-    float health_bar_seconds;
-    union { alien_data *health_bar_object; int health_bar_object_id; };
-    int delay;
-    arena_struct *teleport;
-    Point3D teleport_pos;
-    float teleport_angle;
+    union { alien_data *wmib; int wmib_id; };                       /* 264 the World's Most Interesting Bomb */
+    union { float targetvpn; int count; };                          /* 268 */
+    union { alien_data *aliencoll; int aliencoll_id; };
+    union { alien_data *controlalien; int controlalien_id; };       /* 270 what the player rides or steers */
+    int draw_flags, fadedout;
+    struct {                                                        /* 27c PS1 dampy_stats: cg chain gun, sg sniper gun */
+        int num_cg_shots, num_cg_hits, num_sg_shots, num_sg_hits, numheadkills, naliens, nkills;
+    } stats;
+    float scope_scale_x, scope_scale_y;
+    int muse_action, brun_bombs;
+    float brun_bomb_timer;
+    badguy *debris_list;
+    int cheats_used;
+    float alienhealth_timer;
+    union { alien_data *alienhealth; int alienhealth_id; };
+    int death_timer;
+    struct {                                                        /* 2c0 PS1 dampy_teleport: newarena NULL = none pending */
+        arena_struct *newarena;
+        float x, y, z, vpn;
+    } teleport;
 } Damp;
 #pragma pack()
 

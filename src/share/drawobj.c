@@ -160,7 +160,7 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
     Point3D2D *c, *a;
     float depth;
 
-    tri_is_floor = 0;
+    FIELD(tri_is_floor) = 0;
     DRAW_PushVertexSpaceState();
     for (part = 0; part < count; ++part, ++objects) {
         if (hide_mask & (1UL << part))
@@ -206,7 +206,7 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
 }
 
 /* This routine names the member directly. Restore the short name below. */
-#undef tri_is_floor
+
 void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned long hide_mask)
 {
     Triangle *tri;
@@ -242,7 +242,7 @@ void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned lon
     }
 }
 
-#include "fields.h"
+
 
 void DRAW_CreateDummyPolyInList(BspObject *effect)
 {
@@ -324,7 +324,7 @@ void DRAW_SortAndDrawPolyList(void)
     Point3D2D *vertices;
     BspObject *effect;
 
-    tri_is_floor = 0;
+    FIELD(tri_is_floor) = 0;
     qsort(polysort_list, nsorts, sizeof *polysort_list, compare);
     textures = materials.active_textures;
     previous_textures = textures;

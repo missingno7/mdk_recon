@@ -30,7 +30,7 @@ void joy_label(int row, char *key)
     gf_text_smallleft(row == joy_row, (300 - width) >> 1, 16 + row*16, text);
 }
 
-/* UNRESOLVED: HIGHLOW mismatch */
+
 void joy_axis(int axis, char *label, char *mapping, float value)
 {
     char *text = gf_text_find(mapping);
@@ -136,7 +136,7 @@ void joy_menu(void)
     int row, i, j, buttons, ch;
     char *map, axis[12], label[12], action[12];
     sample_joystick(joy_sample.mask, joy_sample.axis, &joy_sample.buttons);
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         close_joystick(1);
         return;
     }

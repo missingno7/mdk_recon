@@ -105,17 +105,17 @@ void stats_init(int newgame)
     stats.endtimer = 2;
     stats.fadein = stats.fadeout = 0;
     stats.fadeinspeed = stats.fadeoutspeed = 2;
-    if (damp_loc.headshots > 4) {
-        if (damp_loc.headshots > 16) {
+    if (damp_loc.stats.numheadkills > 4) {
+        if (damp_loc.stats.numheadkills > 16) {
             stats.headsperline = 8;
             stats.maxheads = 16;
         } else {
-            stats.headsperline = (damp_loc.headshots+1)/2;
-            stats.maxheads = damp_loc.headshots;
+            stats.headsperline = (damp_loc.stats.numheadkills+1)/2;
+            stats.maxheads = damp_loc.stats.numheadkills;
         }
     } else {
-        stats.headsperline = damp_loc.headshots;
-        stats.maxheads = damp_loc.headshots;
+        stats.headsperline = damp_loc.stats.numheadkills;
+        stats.maxheads = damp_loc.stats.numheadkills;
     }
     stats.lastmode = 0;
     if (!newgame) stats.mode = INTERIOR;
@@ -160,7 +160,7 @@ int stats_runendtimer(void)
 int stats_action(void)
 {
     SOUND_Process(NULL);
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         stats.skipcurrent = 1;
     } else if (keyinput.fire || keyinput.jump) {
         stats.skipcurrent = 0;
@@ -495,32 +495,32 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
 
     switch (i) {
     case 0:
-        maxl = max = damp_loc.fire_ticks;
+        maxl = max = damp_loc.stats.num_cg_shots;
         rate = (int)(max * g_timing.g_frame_dt * 0.5);
         sprintf(mess, "%d", stats.stats[0]);
         break;
     case 1:
-        if (damp_loc.fire_ticks) max = damp_loc.on_target_ticks * 100 / damp_loc.fire_ticks;
+        if (damp_loc.stats.num_cg_shots) max = damp_loc.stats.num_cg_hits * 100 / damp_loc.stats.num_cg_shots;
         else max = 0;
         maxl = 100;
         rate = (int)(max * g_timing.g_frame_dt * 0.5);
         sprintf(mess, "%d%%", stats.stats[1]);
         break;
     case 2:
-        maxl = max = damp_loc.rounds_fired;
+        maxl = max = damp_loc.stats.num_sg_shots;
         rate = (int)(max * g_timing.g_frame_dt * 0.5);
         sprintf(mess, "%d", stats.stats[2]);
         break;
     case 3:
-        if (damp_loc.rounds_fired) max = damp_loc.hits * 100 / damp_loc.rounds_fired;
+        if (damp_loc.stats.num_sg_shots) max = damp_loc.stats.num_sg_hits * 100 / damp_loc.stats.num_sg_shots;
         else max = 0;
         maxl = 100;
         rate = (int)(max * g_timing.g_frame_dt * 0.5);
         sprintf(mess, "%d%%", stats.stats[3]);
         break;
     case 4:
-        max = damp_loc.enemies_killed;
-        maxl = damp_loc.enemies_created;
+        max = damp_loc.stats.nkills;
+        maxl = damp_loc.stats.naliens;
         rate = (int)(max * g_timing.g_frame_dt * 0.5);
         sprintf(mess, "%d/%d", stats.stats[4], maxl);
         break;
@@ -581,7 +581,7 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
     /* Skip fills the list in one pass. Otherwise reveal one head per beat. */
     if (stats.bardelay == 0.0 && i == stats.n) {
         while (stats.bardelay == 0.0 && i == stats.n) {
-            while (stats.stats[i] != damp_loc.headshots) {
+            while (stats.stats[i] != damp_loc.stats.numheadkills) {
                 if (stats.headsperline * 2 > stats.stats[i]) {
                     alien_data *newhead = free_alien;
                     free_alien = newhead->next;
@@ -610,7 +610,7 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
                     return;
                 }
             }
-            if (stats.stats[i] == damp_loc.headshots) {
+            if (stats.stats[i] == damp_loc.stats.numheadkills) {
                 stats.n++;
                 stats.posfrac[i] += g_timing.g_frame_dt * 2.0;
                 stats.startdelay = 0.5;
@@ -633,7 +633,7 @@ void stats_registeralien(alien_data *me)
         ename = me->model->ename;
         for (i = 0; i < 34; i++)
             if (strmatch(ename, enemy_types[i])) {
-                damp_loc.enemies_created++;
+                damp_loc.stats.naliens++;
                 return;
             }
     }
@@ -648,7 +648,7 @@ void stats_registeralienkill(alien_data *me)
         ename = me->model->ename;
         for (i = 0; i < 34; i++)
             if (strmatch(ename, enemy_types[i])) {
-                damp_loc.enemies_killed++;
+                damp_loc.stats.nkills++;
                 return;
             }
     }

@@ -66,7 +66,7 @@ void airstrike_anim(int opt)
     if (opt == 1) en = find_named_enemy("X_STRIKD");
     else en = find_named_enemy("X_STRIKB");
     if (en <= 0) return;
-    plane = gen_alien(damp_loc.player_arena,5000,5000,10000,1,en,NULL,0);
+    plane = gen_alien(damp_loc.arena,5000,5000,10000,1,en,NULL,0);
     if (!plane) return;
     if (player.air_strike && opt != 1) {
         HIDE_FLAGS(plane) = ~0UL;
@@ -148,7 +148,7 @@ void airstrike_anim(int opt)
     xform_set_scr(1);
     if (!opt) {
         write_palette(0,256,menu_palette);
-        present_indexed_frame(arena_list.scope_main);
+        present_indexed_frame(LEVEL_DATA.scope_main);
         damp_loc.snipergo = 2;
     }
     SOUND_Resume();

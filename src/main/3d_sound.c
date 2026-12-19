@@ -582,15 +582,15 @@ static void SOUND_ProcessConicSound(s3d *me)
 
             q.x -= (float)(q.x * reduction);
             q.y -= (float)(q.y * reduction);
-            xscale = 2.0 / zoom;
+            xscale = 2.0 / FIELD(zoom);
             q.x *= xscale;
-            yscale = 2.0 / (zoom * 280 * (1.0f / 384));
+            yscale = 2.0 / (FIELD(zoom) * 280 * (1.0f / 384));
             q.y *= yscale;
         }
         if (q.z > 0.0)
             me->currentvolume = 0;
         else {
-            gain = (400 / zoom) * 0.75 / fabs(q.z);
+            gain = (400 / FIELD(zoom)) * 0.75 / fabs(q.z);
             if (gain > 1.0)
                 gain = 1;
             gain *= 1.3 - sqrt(q.x*q.x + q.y*q.y) / fabs(q.z);

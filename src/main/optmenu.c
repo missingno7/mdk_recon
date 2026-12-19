@@ -139,7 +139,7 @@ void optmenu_action(void)
         if (row >= 0 && row < 10 && (!GAME_STATE.lock_controls || row < 2 || row > 4))
             menu_row = row;
     }
-    if (escape_key) {
+    if (FIELD(escape_key)) {
         optmenu_finit();
         return;
     }

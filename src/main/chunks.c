@@ -609,7 +609,7 @@ release:
             CHUNK_ReleaseChunk(me);
             me = next;
         } else if (me->newarena) {
-            if (me->newarena == damp_loc.player_arena || me->newarena == damp_loc.arenashow) {
+            if (me->newarena == damp_loc.arena || me->newarena == damp_loc.arenashow) {
                 next = me->next;
                 me->next->prev = me->prev;
                 me->prev->next = me->next;
@@ -994,7 +994,7 @@ void CHUNK_Draw(struct bsp_object *obj)
     Triangle *tri;
     Point3D *normal;
     int colour;
-    tri_is_floor = 0;
+    FIELD(tri_is_floor) = 0;
     verts = out = DRAW_GetVertexSpace(me->data.chunk.nverts);
     if (!verts) return;
     matmult(VIEW.orth_mat[0], me->mat, mat);
@@ -1040,7 +1040,7 @@ void CHUNK_DrawBlit(struct bsp_object *obj)
     pos.z = me->mat[11];
     project_point(VIEW.orth_mat[0], &pos, &center);
     if (center.z < 0.05) return;
-    scale = VIEW.size[0] * BLIT(me)->size / (center.z * zoom);
+    scale = VIEW.size[0] * BLIT(me)->size / (center.z * FIELD(zoom));
     w = (BLIT(me)->width * scale) >> 9;
     height = BLIT(me)->height;
     p[0].sx = center.sx - w;
@@ -1255,7 +1255,7 @@ static int CHUNK_RunStreamerStart(chunk *me)
         ntarg = 0;
         for (pass = 0; pass < 2; ++pass) {
             if (!pass) al = me->arena->alive_alien;
-            else if (me->arena != damp_loc.player_arena) al = damp_loc.player_arena->alive_alien;
+            else if (me->arena != damp_loc.arena) al = damp_loc.arena->alive_alien;
             else if (damp_loc.arenashow && !damp_loc.mat_loading) al = damp_loc.arenashow->alive_alien;
             else break;
             for (; al; al = al->next) {
@@ -1375,8 +1375,8 @@ static struct BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start,
     arena_struct *arena = me->arena;
     struct BspNode *hit;
     hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
-    if (!hit && me->arena != damp_loc.player_arena) {
-        arena = damp_loc.player_arena;
+    if (!hit && me->arena != damp_loc.arena) {
+        arena = damp_loc.arena;
         hit = intersect_bsp(start, end, arena->nodes, arena->tris, arena->verts, inter);
     }
     if (!hit && damp_loc.arenashow && !damp_loc.mat_loading && me->arena != damp_loc.arenashow) {

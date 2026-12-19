@@ -48,7 +48,7 @@ static void test_math(void)
 
 Triangle floorFace;
 Plane3D floorPlane;
-struct LevelData arena_list;
+struct LevelData level_record;
 int num_arenas;
 byte *command_table;
 
@@ -56,8 +56,8 @@ static void test_records(void)
 {
     static arena_struct arenas[2];
     static byte commands[256];
-    arena_list.g_arenas = arenas;
-    arena_list.command_size = sizeof commands;
+    arena_list = arenas;
+    LEVEL_DATA.command_size = sizeof commands;
     command_table = commands;
     num_arenas = 2;
     byte buffer[814] = {0};
@@ -101,15 +101,15 @@ static void test_records(void)
     CHECK(r.valid && b.cow.target_id == 123 && b.cow.delay == 0.5f);
     r.reading = 0;
     Damp d = {0}, e = {0};
-    d.focus = &commander;
-    d.teleport = arenas + 1;
-    d.g_current_arena = arenas;
-    d.on_floor = &floorFace;
+    d.lockalien = &commander;
+    d.teleport.newarena = arenas + 1;
+    d.current_arena = arenas;
+    d.standface = &floorFace;
     record_damp(&r, &d);
     r.reading = 1;
     record_damp(&r, &e);
-    CHECK(r.valid && e.g_current_arena == arenas && e.focus_id == 123);
-    CHECK(e.teleport == arenas + 1 && e.on_floor == &floorFace);
+    CHECK(r.valid && e.current_arena == arenas && e.lockalien_id == 123);
+    CHECK(e.teleport.newarena == arenas + 1 && e.standface == &floorFace);
     command_table = NULL;
     arenas[0].alive_alien = NULL;
 }

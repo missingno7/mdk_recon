@@ -254,7 +254,7 @@ void SndPan(void *handle, int pan)
         slot->buffer->vt->SetPan(slot->buffer, (pan * 10000) >> 15);
 }
 
-/* UNRESOLVED: byte mismatch at +c */
+
 static void create_sample_buffer(BufferSlot *slot, int options)
 {
     PcmFormat wave;
@@ -288,7 +288,7 @@ static void create_sample_buffer(BufferSlot *slot, int options)
     slot->buffer = buffer;
 }
 
-/* UNRESOLVED: stack offsets and duplicate registers */
+
 void *SndPlay(void *handle, int volume, int rate, int pan, int loop, s3d *sound)
 {
     BufferSlot *slot;

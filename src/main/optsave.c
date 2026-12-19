@@ -33,7 +33,7 @@ static void draw_save_item(int item, char *key)
 
 void optsave_init(int simple)
 {
-    if (!simple && (GAME_STATE.game_state != 3 || GAME_STATE.menu_mode || damp_loc.cutscene || damp_loc.level_ending))
+    if (!simple && (GAME_STATE.game_state != 3 || GAME_STATE.menu_mode || damp_loc.muse_action || damp_loc.level_ending))
         return;
 
     if (!simple) {
@@ -45,7 +45,7 @@ void optsave_init(int simple)
         strike = find_named_enemy("X_STRIKE");
         for (i = 0; i < 2; ++i) {
             if (i == 0)
-                arena = damp_loc.player_arena;
+                arena = damp_loc.arena;
             else {
                 if (!damp_loc.arenashow || damp_loc.mat_loading)
                     break;

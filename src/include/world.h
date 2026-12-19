@@ -3,7 +3,7 @@
 
 #include "traverse.h"
 
-#include "level_data.h"
+#include <level_data.h>
 extern Damp damp_loc;
 
 #endif
