@@ -384,7 +384,7 @@ void control_endlev(void)
 #define FALL_ACCEL (200.0 / 17.0)
 #define FALL_MAX (2000.0 / 17.0)
 
-void control_freefall(void)
+void control_freefall(struct alien_data *me)
 {
     if (keyinput.left) {
         control.fall_x_accel = -FALL_ACCEL;

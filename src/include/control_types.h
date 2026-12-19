@@ -5,12 +5,13 @@
 
 #include "mouse.h"
 #include "joystick.h"
-extern int damp_jumping;
-extern int key_tab;
+#include <fields.h>
+
 
 void frame_hook(void);
 void input_read_axes(void);
-void control_freefall(void);
+struct alien_data;
+void control_freefall(struct alien_data *);
 void control_stream(void);
 
 #endif

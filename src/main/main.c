@@ -21,7 +21,7 @@
 #include "window.h"
 /* WinMain and init_window take the same four stack arguments. */
 typedef char *LPSTR;
-
+#include "game.h"
 #include "endlev.h"
 
 int game_paused = 0, ignore_cpu = 0;
@@ -458,6 +458,7 @@ void QuitGame(int status)
     exit(status);
 }
 
+#ifndef MDK_NATIVE  /* The Watcom CRT calls this diagnostic hook. */
 int matherr(struct _exception *ex)
 {
     char msg[100];
@@ -469,6 +470,7 @@ int matherr(struct _exception *ex)
     return 1;
 }
 
+#endif
 int rndint(int limit)
 {
     return (rand() * limit) >> 15;

@@ -24,6 +24,9 @@ oracle. Proof is strict and per function first, then per object (TU), later per 
 - Use short scratch paths for Watcom (the 10.6 NT loader crashes on long paths).
 
 ## Layout
+- `port/` the native SDL3 build (D57): its own CMake project; it compiles the game units of `src/` and adds
+  platform code. It must build without Watcom, the original files or anything of the matching side. Edits to `src/`
+  made for the port keep every accepted function STRICT.
 - `config/` pins: asset hashes, oracles, toolchain, symbol database.
 - `tools/` the only project tools (Python 3, run from repo root).
 - `src/<dir>/<file>.c` one file per original TU, named after the embedded `..\mdksrc\<dir>\<file>.c` path.

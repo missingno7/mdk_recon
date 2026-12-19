@@ -9,7 +9,7 @@
 
 extern unsigned long renderer_options, device_caps;
 extern int max_texture_size;
-extern float g_frame_dt;
+#include <fields.h>
 
 void d3d_reset_batch(struct Batch *);
 void normalize_vector(Point3D *);

@@ -11,8 +11,8 @@
 
 #include "world.h"
 
-extern int ledge_state;
-extern int *g_dti;
+#include "fields.h"
+
 extern int cheat_mask, code_pending;
 extern int detail_toggle, eventState, view_reset;
 extern int option_a;

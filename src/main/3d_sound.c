@@ -39,7 +39,7 @@ static struct {
     ssam *activesamples, *inactivesamples, samples[SAMPLES];
 } sound_mode;
 #pragma pack()
-typedef char SoundModeSize[sizeof(sound_mode) == 0x1ed0 ? 1 : -1];
+typedef char SoundModeSize[(sizeof(void *) != 4 || (sizeof(sound_mode) == 0x1ed0)) ? 1 : -1];
 
 extern int SndInit(void);
 extern void SndExit(void);

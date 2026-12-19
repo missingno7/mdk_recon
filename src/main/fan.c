@@ -21,15 +21,22 @@ typedef struct {
 
 extern Fan *free_fan;
 
-typedef char FanSizeCheck[sizeof(FanState) == sizeof(((Fan *)0)->state) ? 1 : -1];
+typedef char FanSizeCheck[(sizeof(void *) != 4 || (sizeof(FanState) == sizeof(((Fan *)0)->state))) ? 1 : -1];
 #define STATE(f) (*(FanState *)(f)->state)
 extern void DrawAxisBox(Point3D *a, Point3D *b);
 extern chunk *CHUNK_GetNewChunk(chunk *parent, int priority);
 extern void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
 int FAN_CheckFan(Fan *, Point3D *, Point3D *, int);
-extern float g_frame_dt;
+#include "fields.h"
 
 enum { CONVEYOR = -1, FAN_HOTSPOT = 7 };
+
+/* Both not-found paths omit the string argument in the PC executable. */
+#ifdef MDK_NATIVE
+#define FAN_NOT_FOUND(buffer, name) sprintf(buffer, "Fan %s not found", name)
+#else
+#define FAN_NOT_FOUND(buffer, name) sprintf(buffer, "Fan %s not found")
+#endif
 
 Fan *FAN_Find(char *name, arena_struct *arena)
 {
@@ -211,7 +218,7 @@ int FAN_CheckFan(Fan *me, Point3D *pos, Point3D *vel, int checktype)
     } else if (motion.dist < 0)
         motion.speed = -64;
     if (vel->z < motion.speed) {
-        vel->z += (motion.speed + 64.0) * g_frame_dt;
+        vel->z += (motion.speed + 64.0) * FIELD(g_frame_dt);
         if (vel->z > motion.speed)
             vel->z = motion.speed;
     }
@@ -237,8 +244,7 @@ void FAN_Deactivate(char *name, arena_struct *arena)
         }
     }
     if (!me) {
-        /* Both not-found paths omit the string argument in the executable. */
-        sprintf(mess, "Fan %s not found");
+        FAN_NOT_FOUND(mess, name);
         debug_error(mess);
         return;
     }
@@ -259,7 +265,7 @@ void FAN_SetStrength(char *name, arena_struct *arena, float strength, float time
     Fan *me = FAN_Find(name, arena);
     char mess[256];
     if (!me) {
-        sprintf(mess, "Fan %s not found");
+        FAN_NOT_FOUND(mess, name);
         debug_error(mess);
         return;
     }

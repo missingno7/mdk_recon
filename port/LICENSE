@@ -1,0 +1,51 @@
+MDK Definitive - licensing
+==========================
+
+MDK Definitive is an unofficial fan port of MDK (Shiny Entertainment, 1997). It is not affiliated with or
+endorsed by the makers of the game or by whoever holds the rights in it today. It is made for preservation, for
+study, and so that the game can still be enjoyed on today's computers.
+
+Different parts of this repository are under different terms. Which file belongs to which part is recorded in
+docs/PROVENANCE.md. Where that record leaves a file in doubt, treat the file as belonging to part 1.
+
+
+1. The original game, and what is reconstructed from it
+-------------------------------------------------------
+
+MDK, its program, levels, pictures, sounds, music and movies are copyright (c) Shiny Entertainment or its
+successors in title. The game is a commercial work; neither its source code nor its content has been released
+under an open-source licence.
+
+Part of this repository reproduces the original game: it was reconstructed from the original program and
+written to behave as that program does. That part is the code that docs/PROVENANCE.md marks as part 1 (the game's
+logic, data formats and screens taken from mdk_recon) and the expected values of the original kept in the tests.
+
+NO licence, open-source or otherwise, is granted or implied on that part, by this file or by anything else in
+this repository. We do not claim ownership of the original work or of what derives from it, and all rights in it
+remain with their holders. It is published so that the port can be read, checked against the original and built
+for personal use.
+
+The game's files are not part of this repository and not included in any release. The program plays the copy of
+MDK you give it, and only reads it.
+
+
+2. Everything else
+------------------
+
+The rest (the platform layer, the program around the game, the build files, tools and documents that
+docs/PROVENANCE.md marks as part 2) is available under the MIT licence:
+
+Copyright (c) 2026 the MDK Definitive contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

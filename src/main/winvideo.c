@@ -5,7 +5,7 @@
 int video_left = 20, video_top = 60;
 int previous_video_left = 20, previous_video_top = 60;
 extern Surface *primary_surface, *back_surface, *render_target;
-extern int double_buffered;
+#include "fields.h"
 #include "state.h"
 #include "inasm_pc.h"
 /* Two screen positions, each an x, y pair. */

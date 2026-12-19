@@ -8,7 +8,7 @@
 #include "mdkfile.h"
 #include "savegame.h"
 #include "3d_snd2.h"
-
+#include "game.h"
 #include "state.h"
 
 

@@ -14,10 +14,10 @@ typedef struct {
     char description[DRIVER_NAME_LENGTH], name[DRIVER_NAME_LENGTH];
 } DrawDriver;
 #pragma pack()
-
 extern const DrawGUID IID_IDirectDraw2;
 extern HWND game_window;
-extern int force_software, force_hel, double_buffered;
+extern int force_software, force_hel;
+#include "fields.h"
 extern int video_left, video_top;
 extern void *text_font;
 extern char diagnostic_buffer[];

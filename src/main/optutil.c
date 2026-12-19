@@ -1,7 +1,6 @@
 /* Inferred path main/optutil.c from the TU map. No retail source path in this range. */
 #include "state.h"
 #include "gf_text.h"
-#include "3d_snd2.h"
 #include "mouse.h"
 
 void draw_anim(int, int, char *);
@@ -20,6 +19,7 @@ void draw_pointer(int x, int y)
     draw_anim(x, y, arrow + ((int *)arrow)[1]);
 }
 
+#include "3d_snd2.h"
 void options_init_fx(void)
 {
     SOUND_Load("SND_PUSH", (Wave *)gf_text_find("SND_PUSH"), 32767, 0);

@@ -5,7 +5,7 @@
 #include "video.h"
 #include "mdkmem.h"
 int front_row = 0, playing_intro = 0, archive_open = 0;
-
+#include "game.h"
 static float intro_time;
 #include "mdkfile.h"
 #include "savegame.h"
@@ -28,7 +28,7 @@ ssam *song = NULL;
 int slide_index = 0;
 unsigned char *slide_palette = NULL, *slide_image = NULL;
 float slide_time = 0;
-extern int function_keys[], skip_key;
+#include "fields.h"
 
 
 
@@ -230,7 +230,7 @@ void start_level(int level)
 /* Scalar views of KeyInfo.right1, debug_key1, skey1 and dkey1. */
 extern int check_speed, right_pressed_once;
 extern int debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select;
-extern int fire_ticks, rounds_fired, headshots;
+
 
 
 
@@ -491,7 +491,7 @@ void unrle_pic(unsigned char *src)
 }
 
 void gfx_setfade(float, byte *, byte, byte, byte);
-void gfx_makefade(float, unsigned char *, int, int, int, unsigned char *);
+void gfx_makefade(float, unsigned char *, unsigned char, unsigned char, unsigned char, unsigned char *);
 void gfx_makecrossfade(float, unsigned char *, unsigned char *, unsigned char *);
 void wait_palette(void);
 

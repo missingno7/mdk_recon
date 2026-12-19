@@ -13,20 +13,20 @@
 #include "chunks.h"
 #include "mdkstate.h"
 
-extern float g_frame_dt, g_frame_dt_ticks;
+#include "fields.h"
 extern badguy enemies[80];
 extern int view_reset;
 extern matdef *explosion_materials[];
-extern float damp_vpn;
 
-extern byte *command_table;
+
+#include "level.h"
 
 
 extern alien_data *alternate_target;
 extern Bullet bullets[3];
 
 #include "tr_sounds.h"
-extern int effects_detail, exit_alarm_ticks;
+
 
 extern alien_data aliens[400];
 
@@ -37,7 +37,7 @@ void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
 void CHUNK_SetupDebris(chunk *me, alien_data *src, Object *obj, matdef **matlkup);
 chunk *CHUNK_CreateSlime(float *srcmat, Point3D *dir, chunk *parent, float size);
 void free_enemy_clone(badguy *enemy);
-void hurt_damp(int, int);
+void hurt_damp(int, Point3D *);
 float DISTANCE(Point3D *a, Point3D *b);
 void destroy_alien0(alien_data *alien, Point3D *pos, float yaw);
 void clear_commanders(alien_data *alien);
@@ -136,7 +136,7 @@ void animate_alien(alien_data *alien)
     model = alien->model;
     if (model == enemies) {
         advance = model->matlkup[0]->opts >> 16;
-        alien->frameno += g_frame_dt_ticks;
+        alien->frameno += FIELD(g_frame_dt_ticks);
         if (!(alien->flags & 0x4000)) {
             if (advance <= alien->frameno) {
                 destroy_alien_quiet(alien);
@@ -160,12 +160,12 @@ void animate_alien(alien_data *alien)
 
     if (alien->soundno && *alien->soundno != 0
         && alien->frameno < (sound_frame = (float)alien->soundfr)
-        && anim->speed * alien->framespd * g_frame_dt + alien->frameno >= sound_frame) {
+        && anim->speed * alien->framespd * FIELD(g_frame_dt) + alien->frameno >= sound_frame) {
         ssam *sample = SOUND_Lookup(alien->soundno);
         SOUND_Start3DDup(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
         alien->soundno = 0;
     }
-    alien->frameno += anim->speed * alien->framespd * g_frame_dt;
+    alien->frameno += anim->speed * alien->framespd * FIELD(g_frame_dt);
     if (alien->animpause >= 0 && alien->iframeno < alien->animpause
         && (int)alien->frameno >= alien->animpause) {
         alien->frameno = alien->animpause;
@@ -799,23 +799,23 @@ void tpath_alien(alien_data *alien)
             targetspd = alien->pathSpeed.middle;
 
         if (alien->pathspd > targetspd) {
-            alien->pathspd -= (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            alien->pathspd -= (alien->pathSpeed.fast - alien->pathSpeed.slow) * FIELD(g_frame_dt) * 0.5;
             if (alien->pathspd < targetspd)
                 alien->pathspd = targetspd;
         } else {
-            alien->pathspd += (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_frame_dt * 0.5;
+            alien->pathspd += (alien->pathSpeed.fast - alien->pathSpeed.slow) * FIELD(g_frame_dt) * 0.5;
             if (alien->pathspd > targetspd)
                 alien->pathspd = targetspd;
         }
     }
 
-    inc = g_frame_dt_ticks * alien->pathspd;
+    inc = FIELD(g_frame_dt_ticks) * alien->pathspd;
     if (inc >= 0.0) {
         if (alien->pathpause >= 0 && alien->pathidx <= (float)alien->pathpause
             && alien->pathidx + inc >= (float)alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
-            alien->pathidx += g_frame_dt_ticks * alien->pathspd;
+            alien->pathidx += FIELD(g_frame_dt_ticks) * alien->pathspd;
 
         {
             int a = path->keys[path->nkeys - 1].time;
@@ -835,7 +835,7 @@ void tpath_alien(alien_data *alien)
             && alien->pathidx + inc <= (float)alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
-            alien->pathidx += g_frame_dt_ticks * alien->pathspd;
+            alien->pathidx += FIELD(g_frame_dt_ticks) * alien->pathspd;
 
         {
             int b = path->keys[path->nkeys - 1].time;
@@ -876,7 +876,7 @@ void tpath_alien(alien_data *alien)
     if (!(alien->flags & 0x10000)) {
         xdiff = alien->pos.x - xdiff;
         ydiff = alien->pos.y - ydiff;
-        if (fabs(xdiff) + fabs(ydiff) > (float)(g_frame_dt * 0.5)) {
+        if (fabs(xdiff) + fabs(ydiff) > (float)(FIELD(g_frame_dt) * 0.5)) {
             newvpn = atand2pos(ydiff, xdiff);
             if (alien->pathangle != 0) {
                 newvpn += alien->pathangle;
@@ -889,7 +889,7 @@ void tpath_alien(alien_data *alien)
         }
     }
     if (alien->flags & 0x08000000UL) {
-        dz = 1.0 / g_frame_dt;
+        dz = 1.0 / FIELD(g_frame_dt);
         alien->push.x += (alien->pos.x - lastpos.x) * dz;
         alien->push.y += (alien->pos.y - lastpos.y) * dz;
         alien->pos = lastpos;
@@ -1212,7 +1212,7 @@ void destroy_alien0(alien_data *alien, Point3D *pos, float yaw)
         alien->ambname = 0;
     }
     if (alien->action == 15)
-        exit_alarm_ticks = 10;
+        FIELD(exit_alarm_ticks) = 10;
     if (alien->diesound && *alien->diesound != 0)
         sample = SOUND_Lookup(alien->diesound);
     else
@@ -1803,7 +1803,7 @@ extern int mortar_frames[];
 
 
 
-extern ssam *nukeBlast;
+
 void DAMP_ShakeScreen(float amount);
 void stats_registeralienkill(alien_data *me);
 AlienAnim *anim_find_localban(char *name);
@@ -2243,7 +2243,7 @@ void resume_alien(alien_data *a)
 extern Point3D strikeCylinder;
 
 void airstrike_anim(int opt);
-int cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
+Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
                  Triangle *, Point3D *, float, Plane3D **,
                  void (*)(Plane3D *, Triangle *, Point3D *, int));
 

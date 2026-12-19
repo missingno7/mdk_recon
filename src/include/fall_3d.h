@@ -40,6 +40,6 @@ typedef struct fall3d {
 } FALL3D;
 #pragma pack()
 extern FALL3D fall;
-typedef char FallSize[sizeof(fall) == 480 ? 1 : -1];
+typedef char FallSize[(sizeof(void *) != 4 || (sizeof(fall) == 480)) ? 1 : -1];
 
 #endif

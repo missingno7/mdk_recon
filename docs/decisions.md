@@ -1137,3 +1137,25 @@ and each of our builds use separate folders. Only the known original binaries an
 system-wide settings, no installed drivers, no other wrappers. Desktop-control tools may drive the game window for
 screenshots, input and comparisons. Compatibility differences that also affect the original under the same environment
 are recorded as such, separately from reconstruction defects. None of this changes any verification rule.
+
+## D57 (owner approved 2026-12-19) The native port lives in port/ and shares src/
+
+The modern native build of the game (C17, CMake, SDL3, 64-bit) lives in `port/` and compiles the reconstructed
+game units of `src/` directly: one authoritative implementation of the game, the same files that Watcom compiles
+back to the original. It replaces the separate repository mdk_definitive, which is retired.
+
+- Changes to shared files under `src/` must keep the historical match: every accepted function stays STRICT and the
+  gate publishes them like any other source change. Portable edits that keep the bytes (types, declarations,
+  layout checks limited to 32-bit builds, casts through a small typedef header) and better reconstruction are welcome.
+- Platform and assembly code by nature lives in `port/`: the SDL3 backend under the original backend function
+  names, C versions of the assembly modules and inasm_ routines, storage definitions, file search, loaders and save
+  serialization where they cannot stay shared. The port puts `port/include` before `src/include`, so a few small
+  headers (such as fields.h, which maps separately declared field names to the members of their aggregates) have a
+  port version instead of conditional code. Conditionals in shared units are a last resort, counted in
+  port/docs/PROVENANCE.md.
+- The port needs nothing of the matching side: no Watcom, original executable, tools/, config/ or ledger. The
+  matching-only mechanisms (play/ views and overlays, steering, verification) stay out of it.
+- Measured before the decision (GCC 12, x64, C17): 101 of 116 units compile unchanged; with three edits that keep all
+  110 Watcom objects identical, all compile. Moving the separately declared field externs into one header kept the 24
+  changed objects identical, while rewriting them as member accesses changed about 20.
+

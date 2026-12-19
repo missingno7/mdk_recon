@@ -14,8 +14,8 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
-
-extern int scope_view;
+#include "glass.h"
+#include "fields.h"
 
 /* The DB labels at either end of the camera state correspond to
  * last_vpn and camera_alien in the console symbols. */
@@ -34,8 +34,8 @@ typedef struct bsp_object {
 } BspObject;
 #pragma pack()
 
-extern int cutscene;
-extern int damp_fadedout;
+
+
 extern void sniper_forceout(void), damp_chaingunsound(int), airstrike_anim(int);
 extern void finish_init(int show_flic);
 extern float DISTANCE2(Point3D *a, Point3D *b);
@@ -44,7 +44,7 @@ extern void tgrav_alien(alien_data *), tinertia_alien(alien_data *), animate_ali
 extern void MDK_UpdateGameTimer(void);
 extern void CHUNK_ProcessChunkList(arena_struct *), FAN_HandleFans(arena_struct *);
 extern void save_stereo_camera(void), restore_stereo_camera(void), set_eye(int), draw_hud(void);
-extern byte palette_changed;
+
 #include "palette.h"
 extern void move_video_view(long, long, long, long);
 
@@ -299,7 +299,7 @@ void muse_calc_camera(void)
     VIEW.vpn.y = -costa * cosza;
     VIEW.vpn.z = sinza;
     VIEW.vrp = pos;
-    if (cutscene != 93) last_pos = pos;
+    if (FIELD(cutscene) != 93) last_pos = pos;
     VIEW.vup.x = sinta * sinza;
     VIEW.vup.y = costa * sinza;
     VIEW.vup.z = cosza;

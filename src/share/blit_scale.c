@@ -5,7 +5,7 @@
 #include "blit.h"
 #include "camera.h"
 
-extern int scale_clip_width, scale_clip_height;
+#include "fields.h"
 
 void blit_scaled_to_frame(const BLIT *blit)
 {

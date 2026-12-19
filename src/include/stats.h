@@ -27,7 +27,7 @@ void setup_material_textures(int flags);
 void FlushMessageQueue(void);
 void load_mats_level_mem(char *, Allocate);
 void free_mats(void);
-void setup_one_ob(char *, int, badguy *);
+void setup_one_ob(byte *, int, badguy *);
 void alloc_enemy(badguy *enemy);
 void free_enemy(badguy *enemy);
 

@@ -137,7 +137,7 @@ void cyl_bsp_coll_node(BspNode *node)
                 if (startdot < cyldot) mindist = startdot;
                 else mindist = cyldot;
             }
-            inasm_MAT_dot(&dir, &node->pln, &PnRd);
+            inasm_MAT_dot(&dir, (Point3D *)&node->pln, &PnRd);
             if (PnRd == 0.0) goto far_side;
             t = -(startdot - mindist) / PnRd;
             if (t <= firstcolltime && t <= 1.0) {
@@ -166,7 +166,7 @@ found:
                 hitpln = &node->pln;
                 if (allow_slide) {
                     float dot;
-                    inasm_MAT_dot(&origdir, &node->pln, &dot);
+                    inasm_MAT_dot(&origdir, (Point3D *)&node->pln, &dot);
                     if (dot*dot > maxslidedot) {
                         slid = 0;
                         slidepos = tpos;

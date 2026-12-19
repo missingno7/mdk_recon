@@ -42,7 +42,7 @@ typedef struct endlev {
     int fadetowhite;
 } ENDLEV;
 #pragma pack()
-typedef char EndlevSize[sizeof(ENDLEV) == 1744 ? 1 : -1];
+typedef char EndlevSize[(sizeof(void *) != 4 || (sizeof(ENDLEV) == 1744)) ? 1 : -1];
 extern ENDLEV endlev;
 
 #endif

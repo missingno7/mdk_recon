@@ -10,10 +10,10 @@
 #define TIMER_wait_frame finish_frame
 
 
-#include "mdktime.h"
+#include "mdk.h"
 #include "mdkstate.h"
 
-extern int timer_mode, drawscreen;
+#include "fields.h"
 extern unsigned short palette_remap[];
 
 int SAVE_ReadPacket(unsigned, void *);
@@ -23,13 +23,7 @@ unsigned time_ms(void);
 void lockFrame(unsigned short **, int *);
 void unlockFrame(void);
 void gf_text(int, int, int, char *);
-/* The PC timer copies 24 bytes and keeps the fractional tick at +20. */
-#pragma pack(1)
-typedef struct {
-    Timing frame;
-    int remainder;
-} FrameTimer;
-#pragma pack()
+typedef Timing FrameTimer;
 void TIMER_do_framerate(FrameTimer *);
 void TIMER_fillout_framerate(FrameTimer *);
 
@@ -37,7 +31,7 @@ void TIMER_fillout_framerate(FrameTimer *);
 
 #define RATE 0x45544152UL
 #define SECONDS_PER_FRAME (1.0f / 30.0f)
-#define INITIAL_TIMING {{1, 1, 4, 1, SECONDS_PER_FRAME}, 0}
+#define INITIAL_TIMING {1, 1, 4, 1, SECONDS_PER_FRAME, 0}
 static FrameTimer playback = INITIAL_TIMING;
 FrameTimer g_timing = INITIAL_TIMING;
 static int skipped = 0;
@@ -48,11 +42,11 @@ static unsigned profile_cycles[32];
 
 void zap_framerate(FrameTimer *t)
 {
-    t->frame.scale = 1;
-    t->frame.g_frame_dt_ticks = 1;
-    t->frame.rate = 4;
-    t->frame.g_frame_ticks = 1;
-    t->frame.g_frame_dt = t->frame.g_frame_dt_ticks * SECONDS_PER_FRAME;
+    t->scale = 1;
+    t->g_frame_dt_ticks = 1;
+    t->rate = 4;
+    t->g_frame_ticks = 1;
+    t->g_frame_dt = t->g_frame_dt_ticks * SECONDS_PER_FRAME;
     t->remainder = 0;
 }
 
@@ -63,15 +57,15 @@ void TIMER_update_framerate(void)
     if (demo.playing) {
         TIMER_do_framerate(&playback);
         GAME_STATE.drawscreen = 1;
-        if (!SAVE_ReadPacket(RATE, &g_timing.frame.rate)) {
+        if (!SAVE_ReadPacket(RATE, &g_timing.rate)) {
             sprintf(message, "FATAL - cannot find framerate");
             debug_error(message);
             memcpy(&g_timing, &playback, sizeof(FrameTimer));
             return;
         }
         TIMER_fillout_framerate(&g_timing);
-        demo.demototalframes += g_timing.frame.rate;
-        demo.playbacktotalframes += playback.frame.rate;
+        demo.demototalframes += g_timing.rate;
+        demo.playbacktotalframes += playback.rate;
         if (demo.demototalframes > demo.playbacktotalframes) {
             skipped = 0;
         } else if (demo.demototalframes < demo.playbacktotalframes) {
@@ -89,7 +83,7 @@ void TIMER_update_framerate(void)
         GAME_STATE.drawscreen = 1;
         TIMER_do_framerate(&g_timing);
         if (demo.recording)
-            SAVE_WritePacket(RATE, &g_timing.frame.rate);
+            SAVE_WritePacket(RATE, &g_timing.rate);
     }
 }
 
@@ -105,7 +99,7 @@ void TIMER_do_framerate(FrameTimer *t)
     }
     if (now < last_ms)
         last_ms = now;
-    if (timer_mode && drawscreen) {
+    if (FIELD(timer_mode) && FIELD(drawscreen)) {
         while (now < next_ms) {
             unsigned sample = time_ms();
             if (next_ms - sample > 2000)
@@ -113,27 +107,27 @@ void TIMER_do_framerate(FrameTimer *t)
             now = sample;
         }
     }
-    t->frame.rate = (now - last_ms) * 120 / 1000;
+    t->rate = (now - last_ms) * 120 / 1000;
     TIMER_fillout_framerate(t);
-    last_ms += t->frame.rate * (1000.0 / 120.0);
+    last_ms += t->rate * (1000.0 / 120.0);
     next_ms = last_ms + 34;
 }
 
 void TIMER_fillout_framerate(FrameTimer *t)
 {
-    t->frame.scale = t->frame.rate * 0.25;
-    t->frame.g_frame_dt_ticks = t->frame.g_frame_dt_ticks * 0.75 + t->frame.scale * 0.25;
-    t->frame.g_frame_dt = t->frame.g_frame_dt_ticks * SECONDS_PER_FRAME;
-    t->remainder += t->frame.rate;
-    t->frame.g_frame_ticks = t->remainder >> 2;
+    t->scale = t->rate * 0.25;
+    t->g_frame_dt_ticks = t->g_frame_dt_ticks * 0.75 + t->scale * 0.25;
+    t->g_frame_dt = t->g_frame_dt_ticks * SECONDS_PER_FRAME;
+    t->remainder += t->rate;
+    t->g_frame_ticks = t->remainder >> 2;
     t->remainder &= 3;
-    if (t->frame.g_frame_ticks < 1) {
-        t->frame.g_frame_ticks = 1;
+    if (t->g_frame_ticks < 1) {
+        t->g_frame_ticks = 1;
         t->remainder = 0;
-    } else if (t->frame.g_frame_dt_ticks > 4.0 || t->frame.g_frame_ticks > 4) {
-        t->frame.g_frame_ticks = 4;
-        t->frame.g_frame_dt_ticks = 4;
-        t->frame.g_frame_dt = t->frame.g_frame_dt_ticks * SECONDS_PER_FRAME;
+    } else if (t->g_frame_dt_ticks > 4.0 || t->g_frame_ticks > 4) {
+        t->g_frame_ticks = 4;
+        t->g_frame_dt_ticks = 4;
+        t->g_frame_dt = t->g_frame_dt_ticks * SECONDS_PER_FRAME;
         t->remainder = 0;
     }
 }
@@ -182,9 +176,17 @@ unsigned *TIMER_GetTimer(char *name)
     return &profile_cycles[0];
 }
 
+#ifdef MDK_NATIVE  /* Advance the pointer separately from the other row accesses. */
+#define DRAW_COLUMN() do { \
+    unsigned short *column = pixels++; \
+    *column = column[pitch] = column[2 * pitch] = column[3 * pitch] = \
+        column[4 * pitch] = column[5 * pitch] = column[6 * pitch] = column[7 * pitch] = color; \
+} while (0)
+#else
 #define DRAW_COLUMN() \
     (*pixels++ = pixels[pitch] = pixels[2 * pitch] = pixels[3 * pitch] = \
      pixels[4 * pitch] = pixels[5 * pitch] = pixels[6 * pitch] = pixels[7 * pitch] = color)
+#endif
 
 void profile_display(int enabled, int x, int y)
 {

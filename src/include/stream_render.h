@@ -34,13 +34,13 @@ typedef struct tun {
 } tun;
 #pragma pack()
 
-typedef char StreamSize[sizeof(tun) == 0x6630 ? 1 : -1];
-typedef char StreamMatsOffset[offsetof(tun, mats) == 0x5808 ? 1 : -1];
-typedef char StreamAliensOffset[offsetof(tun, aliens) == 0x6208 ? 1 : -1];
-typedef char StreamKurtOffset[offsetof(tun, kurt) == 0x6604 ? 1 : -1];
-typedef char StreamAlienSize[sizeof(alien_data) == 0x32e ? 1 : -1];
-typedef char StreamAlienRmatOffset[offsetof(alien_data, rmat) == 0xac ? 1 : -1];
-typedef char StreamAlienSpeedOffset[offsetof(alien_data, speed) == 0x34 ? 1 : -1];
+typedef char StreamSize[(sizeof(void *) != 4 || (sizeof(tun) == 0x6630)) ? 1 : -1];
+typedef char StreamMatsOffset[(sizeof(void *) != 4 || (offsetof(tun, mats) == 0x5808)) ? 1 : -1];
+typedef char StreamAliensOffset[(sizeof(void *) != 4 || (offsetof(tun, aliens) == 0x6208)) ? 1 : -1];
+typedef char StreamKurtOffset[(sizeof(void *) != 4 || (offsetof(tun, kurt) == 0x6604)) ? 1 : -1];
+typedef char StreamAlienSize[(sizeof(void *) != 4 || (sizeof(alien_data) == 0x32e)) ? 1 : -1];
+typedef char StreamAlienRmatOffset[(sizeof(void *) != 4 || (offsetof(alien_data, rmat) == 0xac)) ? 1 : -1];
+typedef char StreamAlienSpeedOffset[(sizeof(void *) != 4 || (offsetof(alien_data, speed) == 0x34)) ? 1 : -1];
 
 typedef struct StreamSurface StreamSurface;
 typedef struct StreamDirectDraw StreamDirectDraw;
@@ -73,7 +73,7 @@ struct StreamDirectDraw {
     StreamDirectDrawVtable *vtbl;
 };
 
-typedef char SurfaceDescSize[sizeof(SurfaceDesc) == 108 ? 1 : -1];
+typedef char SurfaceDescSize[(sizeof(void *) != 4 || (sizeof(SurfaceDesc) == 108)) ? 1 : -1];
 extern StreamDirectDraw *direct_draw;
 extern StreamSurface *stream_background_surface, *render_target;
 extern byte texture_palette[256][3];
@@ -158,7 +158,7 @@ badguy *make_enemy_clone(badguy *enemy);
 #define LOAD_STREAM_MODEL(enemy, name) { \
     binfile_get_raw(name, &data); \
     strcpy((enemy).ename, name); \
-    setup_one_ob((char *)data, 1, &(enemy)); \
+    setup_one_ob(data, 1, &(enemy)); \
     alloc_enemy(&(enemy)); \
 }
 #define STORE_STREAM_CHANNEL(ch) \

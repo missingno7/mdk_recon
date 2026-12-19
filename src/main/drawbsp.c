@@ -5,7 +5,7 @@
 #include "drawbsp.h"
 #include "inasm.h"
 
-extern int camera_noroll, drawscreen;
+#include "fields.h"
 int force_edge_color = 0;
 static BspObject **dampobjlist = 0;
 static Point3D2D *vertlist;

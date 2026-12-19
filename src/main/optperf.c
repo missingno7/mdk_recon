@@ -12,15 +12,15 @@ static int test_done;
 #include "win_types.h"
 static matdef test_texture;
 extern DrawCaps dd_hardware_caps;
-extern signed char game_state, menu_mode;
-extern int timer_mode;
+#include "fields.h"
+
 static unsigned char *test_pixels;
 static float time_total, elapsed;
-extern int pointer_x, pointer_y;
+#ifndef MDK_MOUSE_H
+extern int pointer_x; /* mouse.h declares the whole mouse record under this name. */
+#endif
 static int total_frames, paused;
 void set_palette(unsigned char *, int);
-
-
 
 
 
@@ -372,8 +372,8 @@ void optperf_diagnostics(void)
     DirectDrawEnumerateA_thunk(primary_adapter, adapter);
     gf_text_smallleft(0, 256, 128, adapter[0]);
     gf_text_smallleft(0, 100, 146, gf_text_find("DG_VMEM"));
-    sprintf(text, "%d.%dMb", dd_hardware_caps.dwVidMemTotal >> 20,
-            ((dd_hardware_caps.dwVidMemTotal >> 10) & 1023)*10 >> 10);
+    sprintf(text, "%d.%dMb", (int)(dd_hardware_caps.dwVidMemTotal >> 20),
+            (int)(((dd_hardware_caps.dwVidMemTotal >> 10) & 1023)*10 >> 10));
     gf_text_smallleft(0, 256, 146, text);
     gf_text_smallleft(0, 100, 164, gf_text_find("DG_VDRIV"));
     gf_text_smallleft(0, 256, 164, gf_text_find("DG_VDX"));

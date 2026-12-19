@@ -17,7 +17,7 @@ typedef struct { unsigned char key, step; } SaveHeader;
 SaveHeader cipher;
 #pragma pack()
 enum { HEADER_SIZE = 8, FLUSH_SIZE = 128, BUFFER_SIZE = 512 };
-
+#include "game.h"
 unsigned relativeOffset(unsigned address, unsigned base)
 {
     if (address < base)
@@ -367,8 +367,8 @@ Packet packetTable[32] = {
     { PK_FAND, sizeof(Fan) }, { PK_BULL, sizeof(Bullet) }
 };
 extern int num_arenas;
-extern float town_ticks, town_duration, last_time_left;
-extern int scope_view, sky_mode, eventState;
+#include "fields.h"
+extern int eventState;
 
 extern Point3D eventPosition;
 extern alien_data *alternate_target;

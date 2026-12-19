@@ -9,10 +9,10 @@
 #define MAXCODE(bits) ((1 << (bits)) - 1)
 
 typedef int code_int;
-__inline void gif_write_bytes(int, void *);
-__inline void gif_write_word(int);
-__inline void gif_write_byte(int);
-__inline void gif_init_block(void);
+extern __inline void gif_write_bytes(int, void *);
+extern __inline void gif_write_word(int);
+extern __inline void gif_write_byte(int);
+extern __inline void gif_init_block(void);
 void gif_flush_block(void);
 void gif_buffer_byte(int);
 void gif_output(code_int);
@@ -39,27 +39,27 @@ static int n_bits, maxbits, maxcode, free_ent, clear_flg;
 static int cur_accum, cur_bits, out_count;
 
 /* No caller in the image: the boundary is reviewed (D51), the name is ours. */
-__inline void gif_write_bytes(int count, void *data)
+extern __inline void gif_write_bytes(int count, void *data)
 {
     fwrite(data, 1, count, file);
 }
 
 
-__inline void gif_write_word(int value)
+extern __inline void gif_write_word(int value)
 {
     unsigned short word = value;
     gif_write_bytes(2, &word);
 }
 
 
-__inline void gif_write_byte(int value)
+extern __inline void gif_write_byte(int value)
 {
     byte c = value;
     gif_write_bytes(1, &c);
 }
 
 
-__inline void gif_init_block(void)
+extern __inline void gif_init_block(void)
 {
     a_count = 0;
 }

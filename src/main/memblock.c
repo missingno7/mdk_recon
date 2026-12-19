@@ -116,16 +116,16 @@ void FreeCorridor(byte *p)
 void MemBlockStats(void)
 {
     char msg[100];
-    sprintf(msg, "Total memblock size %8d", memblock.memend - memblock.game);
+    sprintf(msg, "Total memblock size %8d", (int)(memblock.memend - memblock.game));
     debug_error(msg);
-    sprintf(msg, "Total game memory   %8d", memblock.gameend - memblock.game);
+    sprintf(msg, "Total game memory   %8d", (int)(memblock.gameend - memblock.game));
     debug_error(msg);
-    sprintf(msg, "Total level memory  %8d", memblock.levelend - memblock.level);
+    sprintf(msg, "Total level memory  %8d", (int)(memblock.levelend - memblock.level));
     debug_error(msg);
     sprintf(msg, "Total mto           %8d", memblock.sizemto);
     debug_error(msg);
     sprintf(msg, "Used corridor       %8d", memblock.cbsp1 + memblock.cbsp2);
     debug_error(msg);
-    sprintf(msg, "Avail corridor      %8d", memblock.sizecbsp - memblock.cbsp1 - memblock.cbsp2);
+    sprintf(msg, "Avail corridor      %8d", (int)(memblock.sizecbsp - memblock.cbsp1) - memblock.cbsp2);
     debug_error(msg);
 }

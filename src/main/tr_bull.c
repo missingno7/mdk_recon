@@ -4,7 +4,7 @@
 #include "plane.h"
 #include "inasm.h"
 
-extern int stereo;
+#include "fields.h"
 extern int stereo_eye;
 #include "animation.h"
 extern Animation *bullet_camera_anim;
@@ -50,14 +50,14 @@ typedef struct { int count; MortarPathSegment segment[1]; } MortarPath;
 #pragma pack()
 
 extern int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
-extern unsigned char BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind, int hittype, Point3D *hitpos, Point3D *pos, Point3D *lastpos);
+extern int BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind, int hittype, Point3D *hitpos, Point3D *pos, Point3D *lastpos);
 extern Triangle *intersect_bsp_gettri(void);
 extern BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
 extern void create_ricochet(arena_struct *arena, Point3D *pos, char *name, int count, int kind);
 extern void make_explosion(arena_struct *arena, Point3D *pos, float scale);
 void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *direct,int flags,int weapon);
 
-extern float DISTANCE(Point3D *,Point3D *), DISTANCESQ(Point3D *,Point3D *);
+extern float DISTANCE(Point3D *, Point3D *), DISTANCESQ(Point3D *, Point3D *);
 
 extern int hit_vec_bbox_ugly(Point3D *p1, Point3D *p2, BoundBox *box);
 extern void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *atriindx);
@@ -67,17 +67,6 @@ extern Point3D mortar_extents;
 extern Triangle *cyl_bsp_coll(Point3D *,Point3D *,Point3D *,Point3D *,int,BspNode *,Triangle *,Point3D *,float,Plane3D **,void (*)(Plane3D *,Triangle *,Point3D *,int));
 extern void stats_registeralienkill(alien_data *), destroy_alien1(alien_data *);
 extern int rounds_hit;
-#pragma pack(1)
-typedef struct {
-    Point3D pos;
-    unsigned char part_copy, weapon, part, effect;
-    int triangle;
-    float yaw, pitch;
-} BulletAlienHit;
-#pragma pack()
-#define HIT_BOX(a) (*(BoundBox *)((a)->collision+0x18))
-#define PART_HP(a,i) (*(short *)((char *)(a)+(i)*2+0x30e))
-#define BULLET_HIT(a) (*(BulletAlienHit *)((char *)(a)+0x210))
 
 extern float damp_hurtmeter;
 extern void hurt_damp(int,Point3D *), destroy_alien(alien_data *,Point3D *,float);
@@ -185,7 +174,7 @@ void do_bullet_camera(int index, int *sky, int *sky2, int x1,
             anim = bullet_camera_anim;
             draw_anim(cx, cy, (char *)anim + anim->offset[bullets[index].frame / 2]);
             if (!stereo || stereo_eye == 1) {
-                colour = g_frame_ticks;
+                colour = FIELD(g_frame_ticks);
                 if (colour > 2) colour = 2;
                 bullets[index].frame += colour;
                 if (bullets[index].frame >= bullet_camera_anim->frames * 2)
@@ -262,7 +251,7 @@ void create_bullet(void)
             for (j=0; j<model->numobjs; ++j) {
                 if (strstr(model->objlist[j].oname,"HEAD")) { b->lockpart=&model->objlist[j]; b->lockindex=j; break; }
                 if (damp_loc.focus->flags & 0x2000) {
-                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.focus->context,(int)damp_loc.focus->script)) continue;
+                    if (!partmatch(model->objlist[j].oname,(char *)damp_loc.focus->context,damp_loc.focus->part_count)) continue;
                     ray.x=b->pos.x-VIEW.norm_mat[2][0]*10000.0;
                     ray.y=b->pos.y-VIEW.norm_mat[2][1]*10000.0;
                     ray.z=b->pos.z-VIEW.norm_mat[2][2]*10000.0;
@@ -460,7 +449,7 @@ void tmove_bullet(bullet_data *b)
                 hit_alien->lost_part=hitpart+1;
                 hit_alien->hitType=b->type;
             }
-            BULLET_HIT(hit_alien).pos=b->pos;
+            hit_alien->contact=b->pos;
             hit_alien->hitCount=hittri;
             hit_alien->hitAngle=b->vpn;
             hit_alien->hitPitch=b->vpnz;
@@ -469,7 +458,7 @@ void tmove_bullet(bullet_data *b)
         }
         hit_alien->hitPart=-2;
         hit_alien->hitType=b->type;
-        BULLET_HIT(hit_alien).pos=b->pos;
+        hit_alien->contact=b->pos;
         hit_alien->lost_part=hitpart+1;
         hit_alien->hitCount=hittri;
         hit_alien->hitAngle=b->vpn;
@@ -482,7 +471,7 @@ void tmove_bullet(bullet_data *b)
             b->state=2; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
             reset_bullet_camera(b);
         } else {
-            create_ricochet(hit_alien->arena,&BULLET_HIT(hit_alien).pos,hit_alien->hitsound,3,hit_alien->hitFlags);
+            create_ricochet(hit_alien->arena,&hit_alien->contact,hit_alien->hitsound,3,hit_alien->hitFlags);
             b->state=3; b->timer=30; b->timer2=b->timer+15; b->frame=0; b->camdist=15;
             reset_bullet_camera(b);
             hit_alien->hitPart=hitpart+1;
@@ -529,7 +518,7 @@ void BulletMoveHome(bullet_data *b)
             Point3D target;
             float desired;
             if (b->lockpart && !(HIDE_FLAGS(a)&(1<<b->lockindex))) box=&b->lockpart->tf_bbox;
-            else { b->lockpart=0; box=&HIT_BOX(b->lockalien); }
+            else { b->lockpart=0; box=&b->lockalien->bbox; }
             target.x=(box->min.x+box->max.x)*0.5;
             target.y=(box->min.y+box->max.y)*0.5;
             target.z=(box->min.z+box->max.z)*0.5;
@@ -611,7 +600,7 @@ float BulletTurn(bullet_data *b, Point3D *target)
 
 void BulletMoveGrenadePath(bullet_data *b)
 {
-    MortarPath *path=(MortarPath *)b->lockindex;
+    MortarPath *path=b->mortar_path;
     float dx,dist,dy,last;
     int end=path->segment[path->count-1].length-1;
     b->speed+=g_timing.g_frame_dt_ticks;
@@ -632,7 +621,7 @@ void mortar_path(unsigned char *path)
     bullet_data *b=current_mortar;
     if (b && b->type==4 && !(b->bflags&1)) {
         b->moveme=BulletMoveGrenadePath; b->speed=0;
-        b->lockindex=(int)path; b->bflags|=1;
+        b->mortar_path=path; b->bflags|=1;
     }
 }
 
@@ -726,7 +715,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                     for (i=0; i<alien->model->numobjs; i++) {
                         if (alien->objhideflags&(1UL<<i)) continue;
                         if (!partmatch(alien->model->objlist[i].oname,
-                                       alien->context,(int)alien->script)) continue;
+                                       alien->context,alien->part_count)) continue;
                         hitpower=check_part_in_area(&alien->model->objlist[i].tf_bbox,
                                                     &alpos,origin,amount,radius,&dist);
                         if (hitpower<=0) continue;
@@ -765,7 +754,7 @@ void damage_area(Point3D *origin,int amount,float radius,int score,alien_data *d
                 if (alien->hitpts<65000) alien->hitpts-=maxhitpow;
                 alien->hitPart=wasshot;
                 alien->hitType=weapon;
-                BULLET_HIT(alien).pos=hitpos;
+                alien->contact=hitpos;
                 alien->hitPitch=0;
                 alien->hitAngle=avpn;
                 if (alien->hitpts<=0) {
@@ -904,7 +893,7 @@ int BULLET_TraceTarget(Point3D *start,Point3D *direction,float length,Point3D *h
             for (;a;a=a->next) {
                 if (!*((unsigned char *)a+6) || !a->hitpts || (a->flags&exclude) ||
                     (include && !(a->flags&include))) continue;
-                if (hit_vec_bbox_ugly(start,&end,&HIT_BOX(a))) {
+                if (hit_vec_bbox_ugly(start,&end,&a->bbox)) {
                     find_hit(start,&end,a,&part,&tri);
                     if (part>=0) found=a;
                 }

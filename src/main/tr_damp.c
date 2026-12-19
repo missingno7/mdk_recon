@@ -32,8 +32,8 @@ byte *anim_slide = NULL, *anim_slip = NULL, *anim_spwep = NULL;
 byte *anim_still = NULL, *anim_surf = NULL, *anim_surfj = NULL;
 byte *anim_takeof = NULL, *anim_trn45 = NULL;
 int muzzle_frame = 0;
-extern int hotkeys_enabled, sky_mode, stereo, forcepcorrect;
-
+#include "fields.h"
+#include "game.h"
 void sniper_forceout(void)
 {
     if (!DAMP_VIEW.sniper_mode)
@@ -1103,19 +1103,19 @@ void DAMP_HandleSniperLockManual(void)
         VIEW.width = 1;
 }
 extern int force_edge_color;
-extern int damp_anim, damp_snipergo, damp_enemies, view_active;
+
 
 void damp_debug_keys(void)
 {
-    if (GAME_STATE.view_codes && keys[47]) {
+    if (GAME_STATE.view_codes && keys.values[47]) {
         eventPosition.z -= DT;
         if (eventPosition.z < 20.0) eventPosition.z = 20;
     }
-    if (GAME_STATE.view_codes && keys[48]) {
+    if (GAME_STATE.view_codes && keys.values[48]) {
         eventPosition.z += DT;
         if (eventPosition.z > 200.0) eventPosition.z = 200;
     }
-    if (hotkeys_enabled && GAME_STATE.detail_codes && keys[14]) {
+    if (hotkeys_enabled && GAME_STATE.detail_codes && keys.values[14]) {
         DAMP_AIR.gravity = !DAMP_AIR.gravity;
         DAMP_AIR.collision = DAMP_AIR.gravity;
         if (!DAMP_AIR.gravity && !damp_snipergo) {
@@ -1131,60 +1131,60 @@ void damp_debug_keys(void)
             DAMP_AIR.jumping = 0;
         }
     }
-    if (GAME_STATE.cheat_mode && keys[24])
+    if (GAME_STATE.cheat_mode && keys.values[24])
         damp_enemies = !damp_enemies;
-    if (GAME_STATE.cheat_mode && keys[16]) {
+    if (GAME_STATE.cheat_mode && keys.values[16]) {
         if (++sky_mode > 1) sky_mode = -1;
     }
-    if (hotkeys_enabled && GAME_STATE.detail_codes && keys[19]) {
+    if (hotkeys_enabled && GAME_STATE.detail_codes && keys.values[19]) {
         damp_loc.pos.z += SECONDS * 66.66667;
         DAMP_AIR.zvel = 0;
-    } else if (hotkeys_enabled && GAME_STATE.detail_codes && keys[22]) {
+    } else if (hotkeys_enabled && GAME_STATE.detail_codes && keys.values[22]) {
         damp_loc.pos.z -= SECONDS * 66.66667;
         DAMP_AIR.zvel = 0;
     }
-    if (GAME_STATE.view_codes && keys[29]) {
+    if (GAME_STATE.view_codes && keys.values[29]) {
         float width = VIEW.width;
         VIEW.width = width * 1.05;
-    } else if (GAME_STATE.view_codes && keys[30]) {
+    } else if (GAME_STATE.view_codes && keys.values[30]) {
         float width = VIEW.width;
         VIEW.width = width * 0.95238095238095233;
     }
-    if (GAME_STATE.view_codes && keys[27]) {
+    if (GAME_STATE.view_codes && keys.values[27]) {
         damp_loc.player_arena->normalzang -= DT * 4.0 * .2;
         if (damp_loc.player_arena->normalzang < -30) damp_loc.player_arena->normalzang = -30;
         VIEW.vpn_zang = damp_loc.player_arena->normalzang;
-    } else if (GAME_STATE.view_codes && keys[28]) {
+    } else if (GAME_STATE.view_codes && keys.values[28]) {
         damp_loc.player_arena->normalzang += DT * 4.0 * .2;
         if (damp_loc.player_arena->normalzang > 30) damp_loc.player_arena->normalzang = 30;
         VIEW.vpn_zang = damp_loc.player_arena->normalzang;
     }
-    if (GAME_STATE.view_codes && keys[26]) {
+    if (GAME_STATE.view_codes && keys.values[26]) {
         VIEW.zoff -= DT * .1111111;
         if (VIEW.zoff < -25) VIEW.zoff = -25;
-    } else if (GAME_STATE.view_codes && keys[25]) {
+    } else if (GAME_STATE.view_codes && keys.values[25]) {
         VIEW.zoff += DT * .1111111;
         if (VIEW.zoff > 25) VIEW.zoff = 25;
     }
-    if (GAME_STATE.view_codes && keys[45])
+    if (GAME_STATE.view_codes && keys.values[45])
         damp_loc.active--;
-    else if (GAME_STATE.view_codes && keys[46])
+    else if (GAME_STATE.view_codes && keys.values[46])
         damp_loc.active++;
 
     {
         char text[100];
 
-        if (keys[41])
+        if (keys.values[41])
             forcepcorrect = !forcepcorrect;
-        if (GAME_STATE.cheat_mode && keys[38]) {
+        if (GAME_STATE.cheat_mode && keys.values[38]) {
             view_active = !view_active;
             view_reset = !view_reset;
         }
-        if (GAME_STATE.cheat_mode && keys[39])
+        if (GAME_STATE.cheat_mode && keys.values[39])
             GAME_STATE.quit_game = 1;
-        if (GAME_STATE.cheat_mode && keys[37])
+        if (GAME_STATE.cheat_mode && keys.values[37])
             force_edge_color = !force_edge_color;
-        if (GAME_STATE.cheat_mode && keys[32]) {
+        if (GAME_STATE.cheat_mode && keys.values[32]) {
             sprintf(text, "Stats arena %s", damp_loc.player_arena->name);
             debug_error(text);
             MemBlockStats();
@@ -2595,9 +2595,9 @@ void DAMP_ControlBomber(void)
                     ssam *sample;
 
                     bomb = gen_alien(damp_loc.player_arena, origin.x, origin.y, origin.z, 1, enemy, NULL, 0);
-                    bomb->param = 900;
+                    bomb->pickup.ticks = 900;
                     MOTION(bomb).scale = 1;
-                    bomb->command = (void *)129;
+                    bomb->pickup.kind = 129;
                     MOTION(bomb).ainertia = 0;
                     bomb->flags |= 0x818a6;
                     MOTION(bomb).vel = ray;

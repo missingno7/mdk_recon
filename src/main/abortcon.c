@@ -5,7 +5,7 @@
 #include "3d_snd2.h"
 #include "mouse.h"
 #include "state.h"
-
+#include "game.h"
 
 
 
@@ -97,8 +97,8 @@ static void abortconfirm_yes(void)
 
 extern void set_stereo_eye(int);
 
-extern int keys[];
-enum { KEY_BACK = 8, KEY_NO = 17, KEY_YES = 23 };
+#include "keys.h"
+
 
 void abortconfirm_action(void)
 {
@@ -120,11 +120,11 @@ void abortconfirm_action(void)
         if (selection == 0) { abortconfirm_yes(); return; }
         if (selection == 1) { abortconfirm_no(); return; }
     }
-    if (keys[KEY_YES]) {
+    if (keys.values[KEY_YES]) {
         abortconfirm_yes();
         return;
     }
-    if (keys[KEY_NO] || keys[KEY_BACK]) {
+    if (keys.values[KEY_NO] || keys.values[KEY_BACK]) {
         abortconfirm_no();
         return;
     }

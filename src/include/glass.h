@@ -26,6 +26,7 @@ typedef union {
     };
 } GlassColours;
 #pragma pack()
+extern RGBQUAD palette_effect;
 extern GlassColours glass_rgba_or_stream_alpha;
 
 #endif

@@ -13,9 +13,9 @@ static unsigned repeat_at;
 #include "state.h"
 #include "keys.h"
 #include "mouse.h"
-extern signed char game_state, menu_mode;
+#include "fields.h"
 
-
+#include "game.h"
 
 #pragma pack(1)
 struct PreviewSize { int width, height; };
@@ -53,9 +53,9 @@ void open_load(void)
     char pattern[256], filename[256];
     int i, len, result, level;
 
-    if (game_state)
+    if (FIELD(game_state))
         SOUND_Pause();
-    menu_mode = 1;
+    FIELD(menu_mode) = 1;
     SavePath("*.SAV", pattern);
     save_count = 0;
     if (!_dos_findfirst(pattern, 0, &info)) {

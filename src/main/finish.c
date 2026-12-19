@@ -9,7 +9,7 @@
 #include "menu.h"
 #include "video.h"
 #include "flic.h"
-
+#include "game.h"
 /* DirectDraw surface interface used by the 8-bit movie callback. */
 typedef struct Surface Surface;
 typedef struct {
@@ -34,7 +34,7 @@ extern void *direct_sound, *direct_draw;
 
 extern void gfx_fadeout(int steps);
 
-typedef void (__cdecl *PaletteProc)(byte *, unsigned, unsigned);
+typedef void (__cdecl *PaletteProc)(const byte *, unsigned, unsigned);
 typedef void (__cdecl *FrameProc)(Surface *, unsigned, unsigned, int,
                                  int, unsigned, unsigned, int, int);
 extern void __cdecl movie_memory(void *(__cdecl *)(unsigned), void (__cdecl *)(void *));
@@ -63,7 +63,7 @@ static int skip_flic, pause_time, flic_frame;
 
 #include "archive.h"
 
-void __cdecl set_movie_palette(byte *palette, unsigned start, unsigned count)
+void __cdecl set_movie_palette(const byte *palette, unsigned start, unsigned count)
 {
     byte rgb[768];
     int i;
@@ -77,7 +77,7 @@ void __cdecl set_movie_palette(byte *palette, unsigned start, unsigned count)
     write_palette(start, count, rgb);
 }
 
-
+#ifndef MDK_NATIVE  /* SDL presents movie surfaces in platform/movie.c. */
 void __cdecl show_movie_frame(Surface *source, unsigned frame_width, unsigned frame_height,
                               int sx, int sy, unsigned w, unsigned h, int x, int y)
 {
@@ -119,7 +119,7 @@ void __cdecl show_movie_frame(Surface *source, unsigned frame_width, unsigned fr
     source->lpVtbl->Unlock(source, src.lpSurface);
     primary_surface->lpVtbl->Unlock(primary_surface, dst.lpSurface);
 }
-
+#endif
 int __cdecl read_movie(FILE *file, void *buffer, unsigned size)
 {
     if (size == fread(buffer, 1, size, file))
@@ -428,8 +428,7 @@ void finish_end_flic(void)
     binfile_finit();
     memblock_reset_level();
 }
-
-/* UNRESOLVED: movie ABI bindings */
+#ifndef MDK_NATIVE  /* The original movie loop dispatches Win32 messages. */
 void play_end_movie(void)
 {
     MSG msg;
@@ -463,3 +462,4 @@ void play_end_movie(void)
     clearVideo();
     resetPalette();
 }
+#endif

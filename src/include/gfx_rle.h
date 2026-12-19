@@ -2,6 +2,7 @@
 #define MDK_GFX_RLE_H
 
 #include "mdk.h"
+extern unsigned short palette_remap[256];
 
 enum { SCREEN_WIDTH = 600, SCREEN_HEIGHT = 360 };
 

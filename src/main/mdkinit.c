@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
+#include "game.h"
 extern void DAMP_ShakeScreen(float amount);
 extern void GenerateMessage(char *messid, int messagetype, float time);
 
@@ -14,8 +14,8 @@ extern void GenerateMessage(char *messid, int messagetype, float time);
 #include "config.h"
 #include "mdkfile.h"
 
-extern int loading, loading_extra;
-extern char *loading_label;
+#include "fields.h"
+#include "loading.h"
 extern void loading_update_one(int current, int total);
 
 extern void CopyProgress(long, long);
@@ -79,7 +79,7 @@ void MDK_SetupLevel(int level)
     if (!total)
         return;
 
-    loading = 1;
+    loading.active = 1;
     loading_label = "LOAD_CPY";
     loading_extra = 0;
     loading_update_one(0, total);
@@ -130,5 +130,5 @@ void MDK_SetupLevel(int level)
         verify_copy_level("STREAM\\STREAM.MTI", CopyProgress);
         loading_update_one(++done, total);
     }
-    loading = 0;
+    loading.active = 0;
 }

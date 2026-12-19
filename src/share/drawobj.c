@@ -204,6 +204,9 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
     }
     DRAW_PopVertexSpaceState();
 }
+
+/* This routine names the member directly. Restore the short name below. */
+#undef tri_is_floor
 void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned long hide_mask)
 {
     Triangle *tri;
@@ -238,6 +241,8 @@ void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned lon
         DRAW_ReleaseVertexSpace(objects->tfvertbase, objects->nverts);
     }
 }
+
+#include "fields.h"
 
 void DRAW_CreateDummyPolyInList(BspObject *effect)
 {

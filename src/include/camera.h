@@ -4,6 +4,6 @@
 #include "player.h"
 
 #define VIEW camera.state
-typedef char CameraViewSize[sizeof(CameraView) == 200 ? 1 : -1];
+typedef char CameraViewSize[(sizeof(void *) != 4 || (sizeof(CameraView) == 200)) ? 1 : -1];
 
 #endif

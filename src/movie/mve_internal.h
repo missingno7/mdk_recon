@@ -1,7 +1,8 @@
 #ifndef MVE_INTERNAL_H
 #define MVE_INTERNAL_H
 
-#include "mdk.h"
+#include "game.h"
+typedef unsigned char byte;
 
 typedef void *(__cdecl *MovieAlloc)(unsigned);
 typedef void (__cdecl *MovieFree)(void *);

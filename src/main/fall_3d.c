@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "stats.h"
-extern float invulnerable_time;
+#include "fields.h"
 #include "video.h"
 #include "stream.h"
 void SOUND_SetVolume(s3d *snd, int vol);
@@ -18,8 +18,8 @@ void HUD_FreeBitmaps(void);
 void explosion_textures_finit(void);
 void sound_free_base1(void);
 void options_init_fx(void);
-extern int stereo_enabled, stereo, skill;
-extern signed char game_state;
+
+
 extern ColourTree bones_palette_tree;
 extern byte *light_luts;
 /* Five glass colours, 24 haze levels, then eight steps to white. */
@@ -29,7 +29,7 @@ extern byte *light_luts;
 extern byte haze_blend[24];
 extern int stereo_offset;
 #include "blit.h"
-
+#include "world.h"
 
 
 
@@ -161,7 +161,7 @@ void FALL3D_Init(void)
         strcpy(enemies[named_parts[i] & 127].ename, oba_names[i]);
         index = named_parts[i] & 127;
         flags = named_parts[i] >> 7;
-        setup_one_ob((char *)data, flags, &enemies[index]);
+        setup_one_ob(data, flags, &enemies[index]);
         alloc_enemy(&enemies[named_parts[i] & 127]);
     }
     FALL3D_SetupRadarModel();
@@ -347,7 +347,7 @@ static alien_data *FALL3D_LoseAlien(alien_data *me)
         free_enemy_clone(me->model);
     if (me->script)
         free_enemy_clone((badguy *)me->script);
-    memset(me, 0, sizeof(me->next));
+    memset(&me->next, 0, sizeof(me->next));
     me->next = free_alien;
     free_alien = me;
     return next;
@@ -953,10 +953,10 @@ void FALL3D_HandleAliens(void)
 
 void los2mat(float *, Point3D *, Point3D *);
 void STREAMER_Update(STREAMER *);
-int hit_vec_bbox_2(Point3D *, Point3D *, BoundBox *, Point3D *, int);
+int hit_vec_bbox_2(Point3D *, Point3D *, BoundBox *, Point3D *, Point3D *);
 #define FALL_PREVIOUS_POS(me) (*(Point3D *)(me)->collision)
 #define FALL_HITBOX(me) (*(BoundBox *)((me)->collision + 24))
-#define FALL_TRAIL_LENGTH(me) (*(int *)&(me)->cmdptr)
+#define FALL_TRAIL_LENGTH(me) ((me)->trail_length)
 
 alien_data *FALL3D_HandleMissile(alien_data *me)
 {
@@ -2164,9 +2164,9 @@ void FALL3D_SetupRadarModel(void)
 
 
 
-
-
-    fall_radar_model.objlist = MemAllocLevelMsg(2048, "Object", SOURCE, __LINE__);
+    /* The model occupies exactly 2048 bytes with the original 32-bit pointers. */
+    fall_radar_model.objlist = MemAllocLevelMsg(sizeof(Object) + 25 * sizeof(Point3D) +
+        46 * sizeof(Triangle), "Object", SOURCE, __LINE__);
     memset(fall_radar_model.objlist, 0, sizeof(Object));
     strcpy(fall_radar_model.objlist->oname, "RADAR");
     fall_radar_model.objlist->nverts = 25;
@@ -2399,11 +2399,11 @@ void FALL3D_RenderLandscape(void)
         fall.cloudframe = 0;
     land.cloud = fall.clouds[fall.cloudframe];
     land.step_x = land.du >> 16;
-    land.u <<= 16;
-    land.v <<= 16;
-    land.du <<= 16;
+    land.u = (int)((unsigned)land.u << 16);
+    land.v = (int)((unsigned)land.v << 16);
+    land.du = (int)((unsigned)land.du << 16);
     land.step_y = (land.dv >> 16) * 1024;
-    land.dv <<= 16;
+    land.dv = (int)((unsigned)land.dv << 16);
     scale_words(&land);
     unlockFrame();
 

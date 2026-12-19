@@ -4,8 +4,8 @@
 #include "config.h"
 #include "joystick.h"
 #include "mouse.h"
-#include "keys.h"
 #include "control_data.h"
+#include "keys.h"
 #include "mdktime.h"
 
 struct Joystick live_joystick;

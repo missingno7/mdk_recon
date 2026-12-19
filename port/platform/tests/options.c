@@ -1,0 +1,62 @@
+/* Core calls made by the original options page and its optional 3D demo. */
+#include "platform/render.h"
+#include "menu.h"
+#include "mdkmem.h"
+#include "xform3d.h"
+#include "mouse.h"
+#undef NDEBUG
+#include <assert.h>
+
+KeyInfo keys;
+MouseStruct mouse;
+Timing g_timing;
+byte menu_palette[768];
+static int frames;
+
+int options_up(void) { return 0; }
+int options_down(void) { return 0; }
+int options_left(void) { return 0; }
+int options_right(void) { return 0; }
+int options_click(void) { return 1; }
+void finish_frame(void) { ++frames; }
+void draw_pointer(int x, int y) { (void)x; (void)y; }
+char *gf_text_find(const char *id) { (void)id; return "Quit"; }
+void gf_text_bigcen(int a, int y, char *s) { (void)a; (void)y; (void)s; }
+void gf_text_smallcen(int a, int y, char *s) { gf_text_bigcen(a, y, s); }
+void gf_text_smallleft(int a, int x, int y, char *s) { (void)x; gf_text_bigcen(a, y, s); }
+
+void *MemAllocMsg(unsigned long n, char *s, char *p, unsigned short line)
+{
+    (void)n; (void)s; (void)p; (void)line;
+    assert(0);
+    return NULL;
+}
+void mem_free(void *p, char *s, unsigned short line) { (void)p; (void)s; (void)line; assert(0); }
+void matvec_normalise(Point3D *p) { (void)p; assert(0); }
+float sind(float a) { (void)a; assert(0); return 0; }
+void sincosd(float a, float *s, float *c) { (void)a; (void)s; (void)c; assert(0); }
+void project_point(float *m, Point3D *p, Point3D2D *v) { (void)m; (void)p; (void)v; assert(0); }
+void draw_line_3d(Point3D2D *a, Point3D2D *b, int c) { (void)a; (void)b; (void)c; assert(0); }
+void draw_effect(Point3D2D *a, Point3D2D *b, int c, int d) { (void)d; draw_line_3d(a,b,c); }
+void draw_tri(Point3D2D *a, Point3D2D *b, Point3D2D *c, TexUV *u, TexUV *v, TexUV *w, int m)
+{
+    (void)c; (void)u; (void)v; (void)w;
+    draw_line_3d(a,b,m);
+}
+void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c, int x, int y, int z)
+{
+    (void)c; (void)y; (void)z;
+    draw_line_3d(a,b,x);
+}
+
+void test_options(void)
+{
+    unsigned initial = renderer_options;
+    open_d3d();
+    assert(GAME_STATE.menu_mode == 14);
+    update_d3d_options();
+    assert(frames == 1 && config.modified && renderer_options == (initial ^ 1));
+    keys.escape_key = 1;
+    update_d3d_options();
+    assert(GAME_STATE.menu_mode == 11);
+}

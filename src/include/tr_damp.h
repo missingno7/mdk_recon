@@ -31,7 +31,7 @@ extern Animation *bomb_target, *scope_target_anim;
 
 void gfx_fadeins(int, byte *);
 void SOUND_SetSphereSpace(void);
-void BSP_RegisterHit(arena_struct *, Triangle *, int, int, int, Point3D *,
+int BSP_RegisterHit(arena_struct *, Triangle *, int, int, int, Point3D *,
                      Point3D *, Point3D *);
 void binfile_get_abb(char *, byte **);
 void sound_get_binfile_abb(char *, byte **);
@@ -110,7 +110,7 @@ void DAMP_LoseInertia(float *velocity, float friction);
 void ENDLEV_HandleDamp(void);
 void DAMP_HandlePickups(void);
 void FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *standface);
-int intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
+BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
 void captureThumbnail(Thumbnail *);
 int SAVE_RecordGame(char *, Thumbnail *, int);
 void gfx_fadeout(int steps);
@@ -133,7 +133,8 @@ float DISTANCE(Point3D *a, Point3D *b);
 #define FAST_DRAG (2.0*SLOW_DRAG)
 #define SCOPE_FACTOR 0.41666666666666663  /* reciprocal of the 2.4 default VIEW.width */
 
-extern int keys[], allow_flight;
+#include "keys.h"
+extern int allow_flight;
 extern int debug_display;
 void MemBlockStats(void);
 

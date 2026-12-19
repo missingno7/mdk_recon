@@ -8,7 +8,7 @@
 #include "savegame.h"
 #include "control_data.h"
 #include "keys.h"
-extern int illegal_demo;
+#include "fields.h"
 extern char diagnostic_buffer[];
 void stopDemo(void);
 void SAVE_StopDemoPlayback(void);
@@ -94,7 +94,7 @@ void wait_for_key_release(void)
         } else if (state == 2) {
             if (!(key_bits->down[0] & BIT(ESC))) {
                 sprintf(diagnostic_buffer, "KEYBITS %8.8X %8.8X %8.8X %8.8X",
-                        key_bits->down[0], key_bits->down[1], key_bits->down[2], key_bits->down[3]);
+                        (unsigned)key_bits->down[0], (unsigned)key_bits->down[1], (unsigned)key_bits->down[2], (unsigned)key_bits->down[3]);
                 debug_error(diagnostic_buffer);
                 break;
             }

@@ -145,12 +145,12 @@ typedef struct {
     int vertexCount, triangleCount, lineCount, locked;
 } ExecuteBatch;
 
-typedef char CheckSurfaceDesc[sizeof(SurfaceDesc) == 108 ? 1 : -1];
-typedef char CheckDeviceDesc[sizeof(DeviceDesc) == 172 ? 1 : -1];
-typedef char CheckMaterialDesc[sizeof(MaterialDesc) == 80 ? 1 : -1];
-typedef char CheckViewportDesc[sizeof(ViewportDesc) == 44 ? 1 : -1];
-typedef char CheckExecuteBufferDesc[sizeof(ExecuteBufferDesc) == 20 ? 1 : -1];
-typedef char CheckExecuteBatch[sizeof(ExecuteBatch) == 72 ? 1 : -1];
+typedef char CheckSurfaceDesc[(sizeof(void *) != 4 || (sizeof(SurfaceDesc) == 108)) ? 1 : -1];
+typedef char CheckDeviceDesc[(sizeof(void *) != 4 || (sizeof(DeviceDesc) == 172)) ? 1 : -1];
+typedef char CheckMaterialDesc[(sizeof(void *) != 4 || (sizeof(MaterialDesc) == 80)) ? 1 : -1];
+typedef char CheckViewportDesc[(sizeof(void *) != 4 || (sizeof(ViewportDesc) == 44)) ? 1 : -1];
+typedef char CheckExecuteBufferDesc[(sizeof(void *) != 4 || (sizeof(ExecuteBufferDesc) == 20)) ? 1 : -1];
+typedef char CheckExecuteBatch[(sizeof(void *) != 4 || (sizeof(ExecuteBatch) == 72)) ? 1 : -1];
 
 typedef struct {
     GUID *guid;
@@ -160,7 +160,7 @@ typedef struct {
 } EnumeratedDevice;
 #pragma pack()
 
-typedef char CheckEnumeratedDevice[sizeof(EnumeratedDevice) == 372 ? 1 : -1];
+typedef char CheckEnumeratedDevice[(sizeof(void *) != 4 || (sizeof(EnumeratedDevice) == 372)) ? 1 : -1];
 
 enum {
     ENUM_CONTINUE = 1,

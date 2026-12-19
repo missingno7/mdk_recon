@@ -22,8 +22,8 @@ typedef struct BspNode {
 #pragma pack()
 
 #include "endlev.h"
-extern float movement_or_cursor;
-
+#include "fields.h"
+#include "address.h"
 ENDLEV endlev = { 0 };
 
 
@@ -78,9 +78,9 @@ ENDLEV endlev = { 0 };
 
 
 float tumbleMatrices[8][12];
-extern arena_struct *damp_arena, *damp_arenashow, *draw_arena_current;
-extern int damp_arenashowon, damp_mat_loading;
-extern int town_flags, damp_firing;
+extern arena_struct *draw_arena_current;
+
+
 extern char *levelSound;
 
 
@@ -100,7 +100,7 @@ extern void draw_tri(Point3D2D *, Point3D2D *, Point3D2D *,
 
 
 
-extern unsigned long damp_varflags;
+
 extern Damp damp_loc;
 #include "control_data.h"
 void ENDLEV_SortPolyIn(arena_struct *);
@@ -329,8 +329,8 @@ int ENDPOLY_Check4Split(EndPoly *p)
         *first = d;
         *t1 = uv;
         /* Same member offsets in the new polygon. */
-        *(Point3D *)((unsigned)second + (unsigned)child - (unsigned)p) = d;
-        *(TexUV *)((unsigned)t2 + (unsigned)child - (unsigned)p) = uv;
+        *(Point3D *)((Address)second + (Address)child - (Address)p) = d;
+        *(TexUV *)((Address)t2 + (Address)child - (Address)p) = uv;
         ENDPOLY_GetAvgPnt(p);
         ENDPOLY_GetAvgPnt(child);
     }

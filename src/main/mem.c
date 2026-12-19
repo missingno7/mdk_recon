@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-
+#include "address.h"
 #include "mdkmem.h"
 
 #define BOUNDS 1
@@ -49,7 +49,7 @@ void MemCheckBounds(Packet *p)
     edge = (char *)(p + 1);
     data = edge + GUARD;
     if (memcmp(edge, guard, GUARD)) {
-        sprintf(msg, "Crpt strt pkt sz/ad %lu/%lX", p->size, (unsigned long)data);
+        sprintf(msg, "Crpt strt pkt sz/ad %lu/" ADDRESS_HEX, p->size, (Address)data);
         debug_error(msg);
         sprintf(msg, "  from %s line %d", p->file, p->line);
         debug_error(msg);
@@ -58,7 +58,7 @@ void MemCheckBounds(Packet *p)
     }
     edge += p->size + GUARD;
     if (memcmp(edge, guard, GUARD)) {
-        sprintf(msg, "Crpt end pkt sz/ad %lu/%lX", p->size, (unsigned long)data);
+        sprintf(msg, "Crpt end pkt sz/ad %lu/" ADDRESS_HEX, p->size, (Address)data);
         debug_error(msg);
         sprintf(msg, "  from %s line %d", p->file, p->line);
         debug_error(msg);
@@ -77,7 +77,7 @@ int MemVfy(Packet *p)
     if (p->magic != LIVE && p->magic != LEVEL) {
         if (options & BOUNDS)
             data += GUARD;
-        sprintf(msg, "MemVfy: Bad magic %lX", (unsigned long)data);
+        sprintf(msg, "MemVfy: Bad magic " ADDRESS_HEX, (Address)data);
         debug_error(msg);
         sprintf(msg, "  from %s line %d", p->file, p->line);
         debug_error(msg);
@@ -146,7 +146,7 @@ void MemTerm(void)
             data = (char *)(p + 1);
             if (options & BOUNDS)
                 data += GUARD;
-            fprintf(stderr, "Memory block size %lu at %lX\n", p->size, (unsigned long)data);
+            fprintf(stderr, "Memory block size %lu at " ADDRESS_HEX "\n", p->size, (Address)data);
             fprintf(stderr, "  from MemAlloc in %s at line %d\n", p->file, p->line);
         }
     }
@@ -176,7 +176,7 @@ void MemStats(void)
     }
     for (p = heap.root.next; p->magic != ROOT; p = p->next) {
         char *type = KIND(p->magic);
-        sprintf(msg, "%8d from %s line %d : %s", p->size, p->file, p->line, type);
+        sprintf(msg, "%8d from %s line %d : %s", (int)p->size, p->file, p->line, type);
         debug_error(msg);
     }
 }
@@ -357,7 +357,8 @@ typedef struct {
     unsigned long size;
     char *file;
     int line;
-    unsigned long address, magic;
+    Address address;
+    unsigned long magic;
 } MemRecord;
 #pragma pack()
 
@@ -388,7 +389,7 @@ void MemDump(char *filename)
         records[n].magic = p->magic;
         records[n].file = p->file;
         records[n].line = p->line;
-        records[n].address = (unsigned long)((char *)(p + 1) + GUARD);
+        records[n].address = (Address)((char *)(p + 1) + GUARD);
         n++;
     }
     qsort(records, n, sizeof(MemRecord), MemCompare);
@@ -397,8 +398,8 @@ void MemDump(char *filename)
         return;
     for (i = 0; i < n; i++) {
         char *type = KIND(records[i].magic);
-        fprintf(f, "%8.8X : %7d : %s:%d : %s\n", records[i].address,
-                records[i].size, records[i].file, records[i].line, type);
+        fprintf(f, ADDRESS_PADDED " : %7d : %s:%d : %s\n", records[i].address,
+                (int)records[i].size, records[i].file, records[i].line, type);
     }
     fclose(f);
     free(records);

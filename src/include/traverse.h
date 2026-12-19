@@ -70,7 +70,8 @@ struct alien_data {
             float pathangle, pathleftoff;
         };
     };
-    byte *cmdptr, *ordercmdptr, *death_command;
+    union { byte *cmdptr; int trail_length; };
+    byte *ordercmdptr, *death_command;
     struct AlienAnim *anim;
     union {
         byte commandState[32];
@@ -82,7 +83,7 @@ struct alien_data {
             Point3D homein, homein2;
         };
     };
-    alien_data *commander;
+    union { alien_data *commander; int commander_id; };
     float vpnz;
     char *soundno;
     union { int soundFrame; struct { short soundfr, id; }; };
@@ -97,7 +98,7 @@ struct alien_data {
             Point3D lastpos, moved;
             BoundBox bbox;
             Point3D refs[8];
-            byte contact[12];
+            Point3D contact;
             signed char lost_part, hitType, hitPart;
             byte hitFlags;
             int hitCount;
@@ -109,7 +110,7 @@ struct alien_data {
     byte vars[0x24c - 0x234];
     void *gosubsr[4], *gosubsl[4];
     byte timers[10], gluePart, glueRef;
-    alien_data *gluealien;
+    union { alien_data *gluealien; int gluealien_id; };
     union {
         byte limits[52];
         struct {
@@ -121,7 +122,7 @@ struct alien_data {
         };
     };
     void *standface, *standplane;
-    alien_data *buddy;
+    union { alien_data *buddy; int buddy_id; };
     arena_struct *newarena;
     union {
         byte lines[0x42];
@@ -134,9 +135,13 @@ struct alien_data {
         };
     };
     union {
-        struct { void *context, *script, *command; int param; alien_data *target;
+        struct { void *context;
+                 union { void *script; int part_count; };
+                 union { void *command; int command_value; };
+                 int param;
+                 union { alien_data *target; int target_flags; };
                  void *commands[4]; byte extra[8]; };
-        struct { byte reserved[12]; short part_hp[8], part_max[8]; };
+        struct { byte reserved[3 * sizeof(void *)]; short part_hp[8], part_max[8]; };
         struct { byte reserved[20]; float width, reserved_scale, height; char name[12]; } blit;
         struct { float threshold, slow, middle, fast; } pathSpeed;
         struct { float speed, length, accel, targetYaw; } pendulum;
@@ -144,8 +149,7 @@ struct alien_data {
             arena_struct *otherArena;
             struct AlienAnim *open, *close;
             float radius;
-            byte flags, visibility;
-            short delay;
+            union { struct { byte flags, visibility; short delay; }; void *flag_slot; };
             char *opened, *opening, *closed, *closing;
             unsigned long hideClosed, hideOpen;
         } door;
@@ -153,11 +157,13 @@ struct alien_data {
             int stage, tooth;
             unsigned kind;
             int ticks;
-            alien_data *chute;
+            union { alien_data *chute; int chute_id; };
+            byte tail[24];
         } pickup;
-        struct { Point3D *target; float delay; } cow;
+        struct { union { Point3D *target; int target_id; }; float delay; } cow;
         int wobbleRising;
-        float rotation[9];
+        struct { float rotation[9], rotation_radius; };
+        struct { float duration, elapsed; };
     };
 };
 
@@ -211,9 +217,9 @@ typedef struct bullet_data {
     float camwidth;
     int type;
     union { void (*moveme)(struct bullet_data *); unsigned kind; };
-    union { alien_data *lockalien, *owner; };
-    union { Object *lockpart, *part; };
-    union { int lockindex, partIndex; };
+    union { alien_data *lockalien, *owner; int owner_id; };
+    union { Object *lockpart, *part; int has_part; };
+    union { int lockindex, partIndex; void *mortar_path; };
     union { byte extra[24]; struct { float speed, angvel[2], zspeed; int frame, bflags; }; };
 } Bullet;
 
@@ -234,7 +240,7 @@ typedef struct {
             float plat_z, foot_offset;
         };
     };
-    alien_data *attachment;
+    union { alien_data *attachment; int attachment_id; };
     union {                                                         /* 068 */
         byte view[0xa8 - 0x68];
         struct {
@@ -255,7 +261,7 @@ typedef struct {
             Point3D lock_offset;
         };
     };
-    alien_data *focus;
+    union { alien_data *focus; int focus_id; };
     union {                                                         /* 0e0 */
         byte movement[0x114 - 0xe0];
         struct {
@@ -291,7 +297,7 @@ typedef struct {
             int sprite_scale;
         };
     };
-    alien_data *platform_object;
+    union { alien_data *platform_object; int platform_object_id; };
     union {                                                         /* 1c8 */
         byte palettes[12];
         struct { unsigned platform_mask; int ledge_state, palette_count; };
@@ -311,9 +317,11 @@ typedef struct {
     };
     void *on_floor, *standplane;
     int activepowerup, teeth_in_flight;
-    alien_data *decoy, *interesting_bomb;
+    union { alien_data *decoy; int decoy_id; };
+    union { alien_data *interesting_bomb; int interesting_bomb_id; };
     int count;
-    alien_data *touched_objects, *mount;
+    union { alien_data *touched_objects; int touched_objects_id; };
+    union { alien_data *mount; int mount_id; };
     union {                                                         /* 274 */
         byte inventory[0x2ac - 0x274];
         struct {
@@ -327,7 +335,7 @@ typedef struct {
     badguy *debris;
     int used_codes;
     float health_bar_seconds;
-    alien_data *health_bar_object;
+    union { alien_data *health_bar_object; int health_bar_object_id; };
     int delay;
     arena_struct *teleport;
     Point3D teleport_pos;

@@ -6,10 +6,10 @@ typedef Bullet bullet_data;
 typedef void (*bullet_move_fn)(bullet_data *);
 #include "xform3d.h"
 
-typedef char bullet_size_check[sizeof(bullet_data)==252 ? 1 : -1];
+typedef char bullet_size_check[(sizeof(void *) != 4 || sizeof(bullet_data) == 252) ? 1 : -1];
 extern bullet_data bullets[3];
-extern arena_struct *damp_arena, *damp_arenashow;
-extern int damp_mat_loading, g_frame_ticks;
+#include <fields.h>
+
 extern float atand2pos(float y, float x);
 extern void draw_arena(arena_struct *arena);
 extern void BulletMoveHome(bullet_data *), BulletMoveGrenade(bullet_data *);

@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "inasm.h"
-
+#include "video.h"
 /* Eight intervals of eight palette entries, followed by the black sentinel. */
 RampStop colour_ramp[] = {
     { 90, 206, 222, 0 }, { 33, 123, 140, 8 }, { 8, 49, 123, 8 },
@@ -19,10 +19,10 @@ int stream_frame = 0;
 Point3D stream_camera_up = { 0, 0, -1 };
 BLIT stream_planet_blit = { 0, 0, 0, 0, 64, 64, NULL, blit_skull_row, NULL };
 StreamSurface *stream_background_surface = NULL;
-extern signed char game_state;
-extern int skill;
-extern int stereo_enabled, drawscreen;
-typedef char StreamColourSize[sizeof(StreamColour) == 4 ? 1 : -1];
+#include "fields.h"
+
+
+typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4)) ? 1 : -1];
 
 /* 00433b50 */
 /* UNRESOLVED: shape */ void STREAM_init(void)
@@ -85,7 +85,7 @@ typedef char StreamColourSize[sizeof(StreamColour) == 4 ? 1 : -1];
         binfile_get_raw("SWH150", &data);
         strcpy(enemies[4].ename, "SWH150");
     }
-    setup_one_ob((char *)data, 1, &enemies[4]);
+    setup_one_ob(data, 1, &enemies[4]);
     alloc_enemy(&enemies[4]);
     if (stream.laststream)
         binfile_get_raw("GUNTANIM", (byte **)&stream.gunt_anim);
@@ -107,7 +107,7 @@ typedef char StreamColourSize[sizeof(StreamColour) == 4 ? 1 : -1];
     create_texture(&stream_light);
     game_state = 5;
 
-    switch (skill) {
+    switch (FIELD(skill)) {
     case 0:
         stream.maxdangles = GAME_STATE.level_index + 6.0;
         stream.maxradius = 17.0 - (GAME_STATE.level_index >> 1);
@@ -610,7 +610,7 @@ update_aliens:
     STREAM_CreateCamera(&eye, stream.kurt->flooroff + 2.0);
     SOUND_Process(VIEW.norm_mat[0]);
 
-    if (drawscreen) {
+    if (FIELD(drawscreen)) {
         if (stereo_enabled) {
             save_stereo_camera();
             set_eye(-1);
@@ -634,7 +634,7 @@ void STREAM_RenderFrame(void)
     STREAM_Draw();
     end_batch(&main_batch);
     end_scene();
-    HandleMessages(drawscreen);
+    HandleMessages(FIELD(drawscreen));
     draw_hud();
 }
 

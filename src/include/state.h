@@ -19,7 +19,7 @@ enum submodetype {
 #pragma pack(1)
 typedef struct {
     int quit_game;
-    enum modetype game_state;
+    unsigned char game_state;  /* enum modetype in the one-byte PC slot. */
     signed char menu_mode;  /* opthelp_init sign-extends the saved submode. */
     int help, level_index, alert_level;
     float town_ticks, town_duration, last_time_left;

@@ -88,7 +88,7 @@ void stats_init(int newgame)
     stats.intrgfx = stats.intrlut + LUT_SIZE + 4;
     binfile_get_raw("XGHEAD", &temp);
     strcpy(enemies[1].ename, "XGHEAD");
-    setup_one_ob((char *)temp, 0, &enemies[1]);
+    setup_one_ob(temp, 0, &enemies[1]);
     alloc_enemy(&enemies[1]);
     binfile_get_raw("PAL", &stats.statslut);
     memcpy(stats.lut + LUT_START, stats.statslut + LUT_START, LUT_SIZE - LUT_START);

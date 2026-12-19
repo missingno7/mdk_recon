@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "inasm.h"
-
+#include "xform3d.h"
 int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
 
 float dir_to_obj(Point3D *src, Point3D *obj)
@@ -293,7 +293,7 @@ void tgrav_alien(alien_data *a)
         if ((GAME_STATE.level_index != 1 || !(a->flags & 0x40)) &&
             FAN_Check(a->arena, &MOTION(a).pos, &MOTION(a).vel, 2) &&
             (a->flags & 0x45000) == 0x1000 &&
-            (int)a->command != 128 && (int)a->command != 4) {
+            a->pickup.kind != 128 && a->pickup.kind != 4) {
             MOTION(a).vel.x *= 0.1;
             MOTION(a).vel.y *= 0.1;
         }
@@ -1024,13 +1024,13 @@ void troll_alien(alien_data *a)
     inv = 1.f / dist;
     xang = asin_deg(dy * inv);
     yang = asin_deg(dx * inv);
-    radius = *(float *)a->extra;
+    radius = a->rotation_radius;
     if (radius <= 0) radius = 1;
     degrees = dist / (radius * 6.28318530717958) * 360.;
     xang = xang * (1.f / 90.f) * degrees;
     yang = yang * (1.f / 90.f) * degrees;
     make_rform_deg_xy(-xang, yang, rotation);
-    matrix = (float *)&a->context;
+    matrix = a->rotation;
     matmult3x3(rotation, matrix, result);
     memcpy(matrix, result, sizeof(result));
 }
@@ -1269,7 +1269,7 @@ void find_jump_turngo(alien_data *a, float rate)
     if (tmp < 0) tmp = 0;
     tmp = sqrt(tmp);
     t = (v0 + tmp) / g;
-    *(float *)&a->context = t;
+    a->duration = t;
     dx = DEST(a).x - MOTION(a).pos.x;
     dy = DEST(a).y - MOTION(a).pos.y;
     dist = sqrt(dx*dx + dy*dy);
@@ -1279,7 +1279,7 @@ void find_jump_turngo(alien_data *a, float rate)
     MOTION(a).vel.x = dx * inv_dist;
     MOTION(a).vel.y = vxy * dy * inv_dist;
     MOTION(a).vel.z = v0;
-    a->script = NULL;
+    a->elapsed = 0;
 }
 void alien_target_place(alien_data *a, float xmin, float xmax, float y)
 {

@@ -101,6 +101,13 @@ static int write_save(char *name)
     return SAVE_RecordGame(path, &save_preview, simple_save);
 }
 
+/* Deleting a character slides the rest of the same string left by one. */
+#ifdef MDK_NATIVE
+#define DELETE_CHAR(p) memmove((p), (p) + 1, strlen(p))
+#else
+#define DELETE_CHAR(p) strcpy((p), (p) + 1)
+#endif
+
 void optsave_action(void)
 {
     int i, key, ch, x, y, width;
@@ -143,11 +150,11 @@ void optsave_action(void)
         ch = key_character(key);
         /* Backspace, Delete, Home and End use the raw key code. */
         if (key == 14 && name_pos > 0) {
-            strcpy(save_name + name_pos - 1, save_name + name_pos);
+            DELETE_CHAR(save_name + name_pos - 1);
             --name_pos;
         }
         if (key == 111 && save_name[name_pos])
-            strcpy(save_name + name_pos, save_name + name_pos + 1);
+            DELETE_CHAR(save_name + name_pos);
         if (key == 102) name_pos = 0;
         if (key == 107) name_pos = strlen(save_name);
         if (isalpha(ch) || isdigit(ch) || (ch && strchr("_$", ch))) {

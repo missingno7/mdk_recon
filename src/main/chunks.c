@@ -1166,7 +1166,6 @@ static chunk *CHUNK_SpawnStreamer(chunk *him)
 {
     int life;
     STREAMER *stream;
-    Point3D (*vertices)[4];
     chunk *me = CHUNK_GetNewChunk((chunk *)&him->arena->chunk, 100);
 
     if (!me) return me;
@@ -1198,13 +1197,14 @@ static chunk *CHUNK_SpawnStreamer(chunk *him)
     stream = STR(me)->stream;
     STREAMER_AddSection(stream, 0, 2);
 
-    /* The PC copies this buffer onto itself. */
-    vertices = STR(me)->stream->vertices;
-    memcpy(vertices, vertices, sizeof(STR(me)->stream->vertices));
+#ifndef MDK_NATIVE  /* The PC copies this buffer onto itself. */
+    {
+        Point3D (*vertices)[4] = STR(me)->stream->vertices;
+        memcpy(vertices, vertices, sizeof(STR(me)->stream->vertices));
+    }
+#endif
     return me;
 }
-
-
 
 extern void stats_registeralienkill(alien_data *me);
 extern void destroy_alien(alien_data *alien, Point3D *pos, float yaw);

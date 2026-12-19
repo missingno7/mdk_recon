@@ -7,8 +7,8 @@
 #include "control_data.h"
 
 extern struct AlienAnim *holodamp_inflate_anim;
-extern int skill;
-extern signed char game_state;
+#include "fields.h"
+
 
 void binfile_get_abb(char *, byte **);
 void draw_anim(int, int, void *);
@@ -111,11 +111,11 @@ void DAMP_HandlePickups(void)
                 if (strmatch(enemy->ename, immediate_pickups[count])) {
                     GiveDampPowerup(count);
                     alien->flags |= 0x41000;
-                    alien->param = 30;
+                    alien->pickup.ticks = 30;
                     MOTION(alien).origin = MOTION(alien).pos;
-                    if (alien->target) {
-                        destroy_alien_quiet(alien->target);
-                        alien->target = 0;
+                    if (alien->pickup.chute) {
+                        destroy_alien_quiet(alien->pickup.chute);
+                        alien->pickup.chute = 0;
                     }
                     break;
                 }
@@ -136,10 +136,10 @@ void DAMP_HandlePickups(void)
                     GenerateMessage(enemy->ename, 1, 2.0f);
                     MOTION(alien).origin = MOTION(alien).pos;
                     alien->flags |= 0x41000;
-                    alien->param = 30;
-                    if (alien->target) {
-                        destroy_alien_quiet(alien->target);
-                        alien->target = 0;
+                    alien->pickup.ticks = 30;
+                    if (alien->pickup.chute) {
+                        destroy_alien_quiet(alien->pickup.chute);
+                        alien->pickup.chute = 0;
                     }
                     player.pickupsvisible = PICKUP_TIME;
                     if (type != GATT) player.activepickup = loc;
@@ -156,10 +156,10 @@ void DAMP_HandlePickups(void)
         player.pickupsvisible = PICKUP_TIME;
         MOTION(alien).origin = MOTION(alien).pos;
         alien->flags |= 0x41000;
-        alien->param = 30;
-        if (alien->target) {
-            destroy_alien_quiet(alien->target);
-            alien->target = 0;
+        alien->pickup.ticks = 30;
+        if (alien->pickup.chute) {
+            destroy_alien_quiet(alien->pickup.chute);
+            alien->pickup.chute = 0;
         }
         loc = player.npickups++;
         pkup = &player.pickups[loc];
@@ -317,11 +317,11 @@ void activate_pickup(void)
     CONTACT(alien).lastpos = MOTION(alien).pos;
     alien->arena = damp_loc.player_arena;
     setup_alien_defaults(alien);
-    alien->param = 150;
+    alien->pickup.ticks = 150;
     MOTION(alien).ainertia = 0;
     MOTION(alien).scale = 0.1f;
     alien->flags |= 0x818a6;
-    PICKUP_STATE(alien).pickupType = me->type;
+    alien->pickup.kind = me->type;
     sincosd(DAMP_MOVE.vpn, &sinta, &costa);
     MOTION(alien).vpn = DAMP_MOVE.vpn;
     MOTION(alien).vel.x = costa * 25.0;
@@ -337,8 +337,8 @@ void activate_pickup(void)
         TRANSFORM(alien).iframeno = -1;
         TRANSFORM(alien).frameno = 0;
         alien->anim = holodamp_inflate_anim;
-    } else if (me->type == SEAL) alien->param = 750;
-    else if (me->type == SBONE) alien->param = 750;
+    } else if (me->type == SEAL) alien->pickup.ticks = 750;
+    else if (me->type == SBONE) alien->pickup.ticks = 750;
     setup_alien_draw(alien);
     player.pickupsvisible = PICKUP_TIME;
     if (--me->number == 0) DAMP_LosePickup(player.activepickup);
@@ -536,7 +536,7 @@ static void CreateCowDrop(void)
         for (subalien = damp_loc.player_arena->alive_alien; subalien; subalien = subalien->next) {
             if (!ALIEN_KIND(subalien).alive) continue;
             if (!(subalien->flags & 0x40000000)) continue;
-            if (PICKUP_STATE(subalien).cowTarget == &MOTION(alien).pos) break;
+            if (subalien->cow.target == &MOTION(alien).pos) break;
         }
         if (subalien) continue;
         bestrating = rating;
@@ -553,7 +553,7 @@ static void CreateCowDrop(void)
     alien->flags = 0x40000806;
     alien->hitpts = 65000;
     MOTION(alien).vel.z = -MOTION(alien).ginertia;
-    if (!bestalien) PICKUP_STATE(alien).cowTarget = &damp_loc.pos;
-    else PICKUP_STATE(alien).cowTarget = &MOTION(bestalien).pos;
-    PICKUP_STATE(alien).cowTime = 0.5f;
+    if (!bestalien) alien->cow.target = &damp_loc.pos;
+    else alien->cow.target = &MOTION(bestalien).pos;
+    alien->cow.delay = 0.5f;
 }

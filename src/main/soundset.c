@@ -251,20 +251,16 @@ void sound_load_ovarena(char *first, char *second)
     char message[100];
     int offset;
 
-    if (!first)
-        first = "";
-    if (!second)
-        second = "";
+    if (!first) first = "";
+    if (!second) second = "";
     for (index1 = 0; index1 < stream_sound_count; index1++)
         if (match_name(first, stream_sound_table[index1].name, 12))
             break;
-    if (index1 == stream_sound_count)
-        index1 = -1;
+    if (index1 == stream_sound_count) index1 = -1;
     for (index2 = 0; index2 < stream_sound_count; index2++)
         if (match_name(second, stream_sound_table[index2].name, 12))
             break;
-    if (index2 == stream_sound_count)
-        index2 = -1;
+    if (index2 == stream_sound_count) index2 = -1;
     track1 = stream_buffer;
     if (index1 >= 0)
         left1 = stream_sound_table[index1].size;
@@ -359,6 +355,10 @@ void corridor_overlay_load(arena_struct *arena)
 
 void corridor_overlay_free(arena_struct *arena)
 {
+#ifdef MDK_NATIVE  /* The decoded BSP is separate from the corridor overlay. */
+    mem_free(arena->nodes, SOURCE, __LINE__);
+    arena->nodes = NULL;
+#endif
     FreeCorridor((byte *)arena->matnames - 4);
     arena->verts = NULL;
 }

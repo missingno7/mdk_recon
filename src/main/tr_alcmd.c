@@ -11,6 +11,7 @@
 #include "chunks.h"
 #include "stats.h"
 
+#include "level.h"
 #include "tr_alcmd.h"
 
 void move_home_fix(alien_data *a);
@@ -166,7 +167,7 @@ static int *get_flag_ptr(alien_data *a, int type)
     if (type == 1) return &a->arena->varflags;
     if (type == 0) return (int *)&damp_loc.varflags;
     if (type == 5) {
-        if (a->flags & 0x100000) return (int *)&a->target;
+        if (a->flags & 0x100000) return &a->target_flags;
         return &missing_flags;
     }
     if (!a->buddy) return &missing_flags;
@@ -205,7 +206,6 @@ void special_130(alien_data *);
 extern float dampyvpn;
 extern Point3D dampyloc;
 extern alien_data *alternate_target;
-extern byte *command_table;
 
 #define STOP_SCRIPT(a) { (a)->cmdptr = 0; SCRIPT(a).depth = 0; TIMERS(a)[SCRIPT(a).depth] = 0; return; }
 #define READ_VALUE(dest) \
@@ -213,7 +213,7 @@ extern byte *command_table;
     if (vtype == 3) READ_SCALAR(dest) \
     else { vnum = *xcmdptr++; vptr = get_var_ptr(alien, vtype, vnum); dest = *vptr; }
 
-extern int script_trigger;
+#include "fields.h"
 int opcompare(int type, float a, float b, float c);
 
 #define READ_OFFSET(dest) { \
@@ -313,7 +313,7 @@ void mortar_path(byte *);
 
 void tpath_play(alien_data *alien);
 
-extern int debug_enabled, cheat_mode, effects_detail, sky_mode;
+
 s3d *SOUND_Start3DOne(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Point3D *ownerpos, float *ownermat, int volume, float pitch, float distfade);
 #define READ_POINT(point) { \
     READ_SCALAR((point).x) \
@@ -408,7 +408,7 @@ void bounce_alien(alien_data *a);
 void DAMP_ShakeScreen(float amount);
 void hurt_kurt(int, float);
 void sniper_forceout(void);
-void bsp_setcolour(int, int, arena_struct *);
+void bsp_setcolour(int, short, arena_struct *);
 void bsp_shatter(int no, float secs, float area, arena_struct *arena, float speed);
 
 static byte *ALIEN_BlowPartOff(alien_data *, byte *, int);
@@ -442,7 +442,7 @@ void alien_object_center(alien_data *a, char *name, Point3D *cen);
 void alien_get_buddy(int option, char *name, alien_data *a);
 void scale_bbox(float scale, BoundBox *box);
 int hit_bbox_albox(BoundBox *box, BoundBox *hit, alien_data *a);
-void damage_area(Point3D *, int, float, int, int, int, int);
+void damage_area(Point3D *, int, float, int, alien_data *, int, int);
 int solve_quadratic(float, float, float, float *, float *);
 alien_data *gen_blit_alien(arena_struct *, float, float, float, float, float, float, char *, byte *);
 void GenerateBLUPos(alien_data *a, Point3D *blu, Point3D *pos);
@@ -519,7 +519,7 @@ void tcmd_alien(alien_data *alien)
         if (op == 255) break;
         opcount++;
         if (opcount > 1000) {
-            sprintf(diagnostic_buffer, "Alien %s looped %d commands, off %lx", (char *)enemy, opcount, xcmdptr-command_table);
+            sprintf(diagnostic_buffer, "Alien %s looped %d commands, off %lx", (char *)enemy, opcount, (unsigned long)(xcmdptr-command_table));
             debug_error(diagnostic_buffer);
             alien->cmdptr = 0;
             return;
@@ -590,9 +590,9 @@ void tcmd_alien(alien_data *alien)
                 int part, hp;
                 alien->flags |= 0x2000;
                 READ_NAME(alien->context)
-                alien->script = (void *)(int)*xcmdptr++;
+                alien->part_count = *xcmdptr++;
                 READ_INT(hp)
-                alien->command = *(void **)xcmdptr;
+                alien->command_value = *(int *)xcmdptr;
                 xcmdptr += 4;
                 for (part = 0; part < 8; part++)
                     alien->part_hp[part] = alien->part_max[part] = hp;
@@ -1463,7 +1463,7 @@ void tcmd_alien(alien_data *alien)
                 alien->vpnz = TurnToAngle(pitch, alien->vpnz, rate*g_timing.g_frame_dt);
             }
             break;
-        case 106: READ_SCALAR(*(float *)&alien->context)
+        case 106: READ_SCALAR(alien->duration)
             break;
         case 107: READ_NAME(alien->ambname)
             if (alien->ambient) {
@@ -1946,7 +1946,7 @@ void tcmd_alien(alien_data *alien)
             break;
         case 177: READ_VALUE(alien->hitrange)
             break;
-        case 169: READ_VALUE(*(float *)&alien->extra)
+        case 169: READ_VALUE(alien->rotation_radius)
             break;
         case 85: ival = *xcmdptr++;
             if (ival) {
@@ -2195,8 +2195,8 @@ void tcmd_alien(alien_data *alien)
         case 152: {
                 int mask;
                 READ_INT(mask)
-                alien->target = (alien_data *)((unsigned)alien->target & 15);
-                alien->target = (alien_data *)((unsigned)alien->target | (mask & ~15));
+                alien->target_flags &= 15;
+                alien->target_flags |= mask & ~15;
             }
             break;
         case 153: READ_SCALAR(*(float *)&alien->param)
@@ -3007,7 +3007,7 @@ void tcmd_alien(alien_data *alien)
         case 7: case 30: case 141:
         default: {
             char mess[100];
-            sprintf(mess, "%s %s Unknown command opcode %d %lx", (char *)arena, (char *)alien->model, op, xcmdptr-command_table);
+            sprintf(mess, "%s %s Unknown command opcode %d %lx", (char *)arena, (char *)alien->model, op, (unsigned long)(xcmdptr-command_table));
             debug_error(mess);
             STOP_SCRIPT(alien)
         }
@@ -3289,8 +3289,8 @@ void thome_weak(alien_data *a, Point3D *home);
 void make_xform_deg_xzs(float angx, float angz, float scale, float tx, float ty, float tz, float *mat);
 int hit_vec_bbox_2(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide);
 
-#define DURATION(a) (*(float *)&(a)->context)
-#define ELAPSED(a) (*(float *)&(a)->script)
+#define DURATION(a) ((a)->duration)
+#define ELAPSED(a) ((a)->elapsed)
 #define LIMIT_MOVE(v,step) if (v > step) v = step; else if (v < -step) v = -step
 
 /* UNRESOLVED: Local segment placement pending. */
@@ -3798,9 +3798,9 @@ void special_130(alien_data *a)
 
     if ((byte)a->lost_part <= 0) return;
     inverse = 1 / (a->scale * a->scale);
-    point.x = ((Point3D *)a->contact)->x - a->rmat[3];
-    point.y = ((Point3D *)a->contact)->y - a->rmat[7];
-    point.z = ((Point3D *)a->contact)->z - a->rmat[11];
+    point.x = a->contact.x - a->rmat[3];
+    point.y = a->contact.y - a->rmat[7];
+    point.z = a->contact.z - a->rmat[11];
     local.delta.x = (point.x*a->rmat[0] + point.y*a->rmat[4] + point.z*a->rmat[8]) * inverse;
     local.delta.y = (point.x*a->rmat[1] + point.y*a->rmat[5] + point.z*a->rmat[9]) * inverse;
     local.delta.z = (point.x*a->rmat[2] + point.y*a->rmat[6] + point.z*a->rmat[10]) * inverse;

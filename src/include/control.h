@@ -4,7 +4,7 @@
 #include "config.h"
 
 #include "state.h"
-extern int escape_key;
+#include <fields.h>
 int options_up(void);
 int options_down(void);
 int options_left(void);
