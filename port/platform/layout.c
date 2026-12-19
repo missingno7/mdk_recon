@@ -1,6 +1,4 @@
 #include "layout.h"
-#include "state.h"
-#include "fall_3d.h"
 
 static Placement fit(int w, int h, int width, int height)
 {
@@ -37,19 +35,13 @@ SDL_Rect placed_rect(Placement p, int x, int y, int w, int h)
                       edge(y + h, p.pixels.h, p.height) - bottom};
 }
 
-bool gameplay_view(bool scene, bool background)
+/* Page origin and pixel steps in SDL's top-left window coordinates.
+ * The drawable can be denser than the window and its bars may be odd. */
+SDL_FRect window_mapping(Placement p, int dw, int dh, int w, int h)
 {
-    if (!video.fill || GAME_STATE.menu_mode != SubModeNone)
-        return false;
-    switch (GAME_STATE.game_state) {
-    case ModeTraversal:
-    case ModeStream:
-        return scene;
-    case ModeFreefall:
-        /* The landscape and city precede begin_scene. The intro also
-         * submits a model, but the fall clock hasn't started yet. */
-        return fall.time > 0 && (scene || background);
-    default:
-        return false;
-    }
+    SDL_Rect r = p.pixels;
+    float sx = (float)w / dw, sy = (float)h / dh;
+    float dx = r.w * sx / p.width, dy = r.h * sy / p.height;
+    return (SDL_FRect){r.x * sx - (640 - p.width) / 2 * dx,
+                       (dh - r.y - r.h) * sy - (480 - p.height) / 2 * dy, dx, dy};
 }

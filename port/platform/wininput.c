@@ -40,8 +40,7 @@ void mouse_event(const SDL_Event *event)
     }
 }
 
-/* Menu input always follows the page, including over a retained view.
- * Convert drawable pixels back to SDL window coordinates for the mouse. */
+/* Use the same page origin for absolute motion and warps out of capture. */
 static SDL_FRect screen_scale(void)
 {
     int w, h;
@@ -49,12 +48,9 @@ static SDL_FRect screen_scale(void)
     if (gl_enabled && video.fill) {
         int dw, dh;
         SDL_GetWindowSizeInPixels(game_window, &dw, &dh);
-        SDL_Rect r = page_placement(dw, dh).pixels;
-        if (w && h && r.w && r.h) {
-            float sx = (float)w / dw, sy = (float)h / dh;
-            return (SDL_FRect){r.x * sx, (dh - r.y - r.h) * sy,
-                               r.w * sx / 640, r.h * sy / 480};
-        }
+        Placement view = view_placement(dw, dh);
+        if (w && h && view.pixels.w && view.pixels.h)
+            return window_mapping(view, dw, dh, w, h);
     }
     float scale = SDL_max(SDL_min(w / 640.0f, h / 480.0f), 0.001f);
     return (SDL_FRect){(w - 640 * scale) / 2, (h - 480 * scale) / 2, scale, scale};

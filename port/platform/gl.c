@@ -1,6 +1,7 @@
 #include "gl.h"
 #include "gl_api.h"
 #include "layout.h"
+#include "mdkstate.h"
 #include "native2d.h"
 #include <stdio.h>
 #include <string.h>
@@ -13,8 +14,7 @@ static Uint16 *frame;
 static Uint16 snapshot[640 * 480], unmarked[640 * 480], staging[640 * 480];
 static Uint32 changes[640 * 480];
 static bool drawing, cpu_access, frame_locked, clear_depth, scene_drawn;
-static bool cpu_background, have_target;
-static bool scene_started, in_view, have_view;
+static bool cpu_background, have_target, full_page;
 static SDL_Rect thumbnail;
 static int max_size, samples;
 static bool profile;
@@ -35,30 +35,19 @@ static SDL_Rect output_rect(SDL_Window *window)
 
 /* The shader receives page pixels, already offset by video_left/top.
  * Scale around the fixed page centre so shake survives the projection. */
-static void project(Placement p)
+static Placement project(int w, int h)
 {
-    SDL_Rect r = p.pixels;
-    gl_projection((640.0f / p.width) * r.w / target.w,
-                  (480.0f / p.height) * r.h / target.h,
-                  (2 * r.x + r.w - target.w) / (float)target.w,
-                  (2 * r.y + r.h - target.h) / (float)target.h);
-}
-
-static void select_placement(bool view)
-{
-    Placement p = view ? view_placement(target.w, target.h) : page_placement(target.w, target.h);
-    /* Compatibility targets already have the page aspect, including any
+    /* Compatibility viewports already fit the page, including any
      * rounding from render_scale. Use every pixel as before. */
-    if (!video.fill)
-        p.pixels = (SDL_Rect){0, 0, target.w, target.h};
-    project(p);
+    Placement p = video.fill ? view_placement(w, h) : (Placement){{0, 0, w, h}, 640, 480};
+    SDL_Rect r = p.pixels;
+    gl_projection((640.0f / p.width) * r.w / w,
+                  (480.0f / p.height) * r.h / h,
+                  (2 * r.x + r.w - w) / (float)w,
+                  (2 * r.y + r.h - h) / (float)h);
     SDL_Rect clip = placed_rect(p, video_left, video_top, 600, 360);
     gl.Scissor(clip.x, clip.y, clip.w, clip.h);
-    if (view || cpu_background || !have_target || !video.fill) {
-        have_view = view;
-        thumbnail = placed_rect(p, video_left + 44, video_top, 512, 360);
-    }
-    in_view = view;
+    return p;
 }
 
 static GLuint attachment(GLenum point, GLenum format, int w, int h, int msaa)
@@ -197,7 +186,7 @@ void gl_close(void)
         fprintf(stderr, "mdk: %llu scenes, %llu overlays, CPU layer %.3f ms/scene\n",
                 (unsigned long long)scenes, (unsigned long long)overlays, layer_ns / 1e6 / scenes);
     draw2d_reset();
-    have_target = have_view = cpu_background = scene_drawn = scene_started = false;
+    have_target = full_page = cpu_background = scene_drawn = false;
     retained = 0;
     if (context)
         SDL_GL_DestroyContext(context);
@@ -212,7 +201,7 @@ static void read_target(void);
  * resizes. Redraws must never accumulate labels or cursors. */
 static void retain_view(void)
 {
-    if (!have_target || !have_view || retained)
+    if (!have_target || retained)
         return;
     SDL_Rect r = view_placement(target.w, target.h).pixels;
     if (!r.w || !r.h)
@@ -239,14 +228,14 @@ static void draw_retained(int w, int h)
     gl_draw_screen(retained, CPU_IMAGE);
 }
 
-void gl_repaint(void)
+void gl_repaint(bool entire_page)
 {
     /* A full repaint replaces the picture, as the original's clear does. */
     release_view();
-    have_view = false;
+    full_page = entire_page;
     if (drawing)
         gl_flush();
-    drawing = cpu_access = scene_started = false;
+    drawing = cpu_access = false;
     cpu_background = true;
 }
 
@@ -307,10 +296,15 @@ void gl_frame_lock(bool locked)
 /* Linear filtering crosses the scissor by half a texel. Extend a CPU
  * landscape or sky outwards. On the old page the scene covers the middle,
  * so extend the surround inwards instead. Never edit the game's surface. */
-static void draw_background(bool scene, bool extend_view)
+static void draw_background(bool scene)
 {
+    /* The indexed scope surround may show in the margins. Its projection
+     * is identical to the view even on the first CPU-only presentation. */
+    bool clip = video.fill && !full_page;
+    if (clip)
+        gl.Enable(GL_SCISSOR_TEST);
     const Uint16 *pixels = frame;
-    if (extend_view) {
+    if (clip && video.linear) {
         int left = video_left, top = video_top, right = left + 599, bottom = top + 359;
         memcpy(staging, frame, sizeof staging);
         for (int y = top; y <= bottom; ++y) {
@@ -324,7 +318,7 @@ static void draw_background(bool scene, bool extend_view)
         if (bottom < 479)
             memcpy(staging + (bottom + 1) * 640, staging + bottom * 640, 640 * sizeof *staging);
         pixels = staging;
-    } else if (scene) {
+    } else if (scene && !video.fill) {
         int left = video_left, top = video_top, right = left + 599, bottom = top + 359;
         memcpy(staging, frame, sizeof staging);
         for (int x = left; x <= right; ++x) {
@@ -344,6 +338,8 @@ static void draw_background(bool scene, bool extend_view)
     gl.BindTexture(GL_TEXTURE_2D, background);
     gl.TexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 640, 480, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, pixels);
     gl_draw_screen(background, CPU_IMAGE);
+    if (clip)
+        gl.Disable(GL_SCISSOR_TEST);
 }
 
 /* Exact 565 comparisons, with transparent black for unchanged pixels.
@@ -386,35 +382,30 @@ static void draw_changes(void)
 
 void gl_begin_scene(void)
 {
-    scene_started = true;
     clear_depth = true;
 }
 
-static void start_target(bool view, bool scene)
+static void start_target(bool scene)
 {
-    /* Pause draws an incremental page without the menu's explicit clear. */
-    if (view)
-        release_view();
-    else if (!cpu_background)
+    /* Pause adds a blinking label to the previous picture. Menus repaint. */
+    if (video.fill && game_paused && !cpu_background)
         retain_view();
+    else
+        release_view();
     resize_target(output_rect(mdk_window()));
     gl.BindFramebuffer(GL_FRAMEBUFFER, target.scene);
     gl.Disable(GL_SCISSOR_TEST);
     Uint64 start = profile ? SDL_GetTicksNS() : 0;
     bool repaint = cpu_background || !have_target || retained;
-    if (video.fill && (view || repaint))
+    if (video.fill && (scene || repaint))
         gl.Clear(GL_COLOR_BUFFER_BIT);
     if (retained)
         draw_retained(target.w, target.h);
     gl.Viewport(0, 0, target.w, target.h);
-    select_placement(view);
-    if (!retained && repaint) {
-        /* Only the scope backing has artwork beyond the view scissor. */
-        bool clip = view && !GAME_STATE.scope_view;
-        if (clip)
-            gl.Enable(GL_SCISSOR_TEST);
-        draw_background(scene && !view, clip && video.linear);
-    }
+    Placement p = project(target.w, target.h);
+    thumbnail = placed_rect(p, video_left + 44, video_top, 512, 360);
+    if (!retained && repaint)
+        draw_background(scene);
     have_target = true;
     cpu_background = false;
     if (profile)
@@ -426,17 +417,13 @@ static void start_target(bool view, bool scene)
 void gl_prepare_draw(bool scene)
 {
     scene_drawn |= scene;
-    scene_started |= scene;
-    bool view = gameplay_view(scene_started, drawing ? in_view : cpu_background);
     if (!drawing)
-        start_target(view, scene);
+        start_target(scene);
     bool composite = cpu_access && !frame_locked;
-    if (composite || (scene && clear_depth) || view != in_view)
+    if (composite || (scene && clear_depth))
         gl_flush();
     if (composite)
         draw_changes();
-    if (view != in_view)
-        select_placement(view);
     if (!scene)
         return;
     if (clear_depth && video.depth) {
@@ -502,15 +489,11 @@ void gl_compose(void)
         gl.Disable(GL_SCISSOR_TEST);
         gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
         gl.Clear(GL_COLOR_BUFFER_BIT);
-        if (retained && GAME_STATE.menu_mode != SubModeNone) {
-            draw_retained(r.w, r.h);
+        if (!r.w || !r.h)
             return;
-        }
-        if (video.fill)
-            r = page_placement(r.w, r.h).pixels;
         gl.Viewport(r.x, r.y, r.w, r.h);
-        gl_projection(1, 1, 0, 0);
-        draw_background(false, false);
+        project(r.w, r.h);
+        draw_background(false);
     }
 }
 
@@ -525,7 +508,7 @@ void gl_present(void)
         layer_ns += frame_ns;
     }
     frame_overlays = frame_ns = 0;
-    drawing = cpu_access = scene_drawn = scene_started = false;
+    drawing = cpu_access = scene_drawn = false;
 }
 
 SDL_Surface *gl_capture(void)

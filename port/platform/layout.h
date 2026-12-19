@@ -13,6 +13,6 @@ typedef struct {
 Placement page_placement(int w, int h);
 Placement view_placement(int w, int h);
 SDL_Rect placed_rect(Placement p, int x, int y, int w, int h);
-bool gameplay_view(bool scene, bool background);
+SDL_FRect window_mapping(Placement p, int dw, int dh, int w, int h);
 
 #endif

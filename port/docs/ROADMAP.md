@@ -46,9 +46,9 @@ the port does not use that mode.
 
 ## Phase 2: layout independent of resolution
 
-Done so far: gameplay uses a view placement (the 600 by 360 view fitted at 5:3 to the window, full height
-on 16:9 and wider) and everything else a centred 4:3 page placement (`port/platform/layout.c`,
-`view=fill|original`). The sniper scope's outer rim extends past the window at fill scale.
+Done so far: MDK draws its whole presentation (menus, movies, briefings, loading, play) in the 600 by 360
+area at (20, 60), so `view=fill` fits that area at 5:3 to the window for every screen, full height on 16:9 and
+wider (`port/platform/layout.c`, `view=fill|original`). Only the sniper scope's decorative rim extends past it.
 
 
 - Every 2D command carries an anchor: inside the 3D view, a screen edge or corner (HUD), the centred 4:3 page

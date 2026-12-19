@@ -29,7 +29,7 @@ void end_frame(void)
 
 void present_indexed_frame(const byte *bitmap)
 {
-    gl_repaint();
+    gl_repaint(true);
     previous_video_left = video_left;
     previous_video_top = video_top;
     video_left = 20;
@@ -40,7 +40,7 @@ void present_indexed_frame(const byte *bitmap)
 
 void clearVideo(void)
 {
-    gl_repaint();
+    gl_repaint(false);
     memset(screen_pixels(), 0, 640 * 480 * sizeof(unsigned short));
     present_screen();
 }
@@ -57,20 +57,20 @@ static void fill_view(int color)
 
 void start_frame(void)
 {
-    gl_repaint();
+    gl_repaint(false);
     memset(screen_pixels(), 0, 640 * 480 * sizeof(unsigned short));
     fill_view(0);
 }
 
 void clear_frame_color(void)
 {
-    gl_repaint();
+    gl_repaint(false);
     fill_view(16);
 }
 
 void showBitmap(byte *src)
 {
-    gl_repaint();
+    gl_repaint(false);
     unsigned short *frame;
     int pitch;
     lockFrame(&frame, &pitch);

@@ -1,12 +1,11 @@
 #include "platform/render.h"
 #include "platform/layout.h"
-#include "fall_3d.h"
 #undef NDEBUG
 #include <assert.h>
 #include <string.h>
 
 Camera camera;
-FALL3D fall;
+int game_paused;
 GlassColours glass_rgba_or_stream_alpha;
 struct MaterialLists materials;
 
@@ -35,6 +34,13 @@ static void test_layout(void)
         SDL_Rect area = placed_rect(view, 20, 60, 600, 360);
         assert(SDL_RectsEqual(&page.pixels, &cases[i].page));
         assert(SDL_RectsEqual(&area, &cases[i].view));
+        int w = cases[i].w, h = cases[i].h;
+        SDL_FRect m = window_mapping(view, w, h, w, h);
+        /* Centre of the Options row, in view coordinates. */
+        float x = area.x + 110.5f * area.w / 600;
+        float y = h - area.y - area.h + 95.5f * area.h / 360;
+        assert((int)((x - m.x) / m.w) - 20 == 110);
+        assert((int)((y - m.y) / m.h) - 60 == 95);
     }
     Placement view = view_placement(2560, 1440);
     SDL_Rect shake = placed_rect(view, 24, 56, 600, 360);
@@ -44,26 +50,10 @@ static void test_layout(void)
     SDL_Rect original = placed_rect(page_placement(1920, 1440), 20, 60, 600, 360);
     assert(original.x == 60 && original.y == 180 && original.w == 1800 && original.h == 1080);
 
-    StateStruct saved = GAME_STATE;
-    GAME_STATE.game_state = ModeTraversal;
-    GAME_STATE.menu_mode = SubModeNone;
-    assert(!gameplay_view(false, true) && gameplay_view(true, false));
-    video.fill = false;
-    assert(!gameplay_view(true, true));
-    video.fill = true;
-    GAME_STATE.game_state = ModeStream;
-    assert(gameplay_view(true, true));
-    GAME_STATE.menu_mode = SubModeAbort;
-    assert(!gameplay_view(true, true));
-    GAME_STATE.menu_mode = SubModeNone;
-    GAME_STATE.game_state = ModeStats;
-    assert(!gameplay_view(true, true));
-    GAME_STATE.game_state = ModeFreefall;
-    assert(!gameplay_view(true, true));
-    fall.time = 1;
-    assert(gameplay_view(false, true) && !gameplay_view(false, false));
-    fall.time = 0;
-    GAME_STATE = saved;
+    SDL_FRect half = window_mapping(view, 2560, 1440, 1280, 720);
+    assert(half.x == 0 && half.y == -120 && half.w == 2 && half.h == 2);
+    SDL_FRect odd = window_mapping(view_placement(600, 361), 600, 361, 600, 361);
+    assert(odd.x == -20 && odd.y == -59);
 }
 
 void test_render(void)

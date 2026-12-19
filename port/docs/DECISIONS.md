@@ -181,19 +181,41 @@ A blended tint uses the demo banner LUT's generating colour and weight before pa
 quantization. The PC banner function itself is empty. The pickup highlight instead uses
 saturating addition, matching the channel order in the PC box loop.
 
-### Fitting the gameplay view
+### Fitting one view throughout the game
 
 The camera and the primitive clip cover 600 by 360 at rest, starting at (20, 60) on a
 640 by 480 page. The camera aspect is therefore 5:3. Fitting this rectangle preserves
 the field of view and the proportions of the art. Widening the frustum and changing
 visibility are separate work. `view=original` retains the previous projection and target.
 
-The first primitive alone cannot identify the layout. Freefall draws a city sprite over
-a 600 by 360 CPU landscape before it begins its 3D scene. The intro uses similar sprites
-and eventually a 3D model while `fall.time` is still zero. Traversal can present loading
-pages without a scene. Statistics and menu tests can submit triangles. These observations
-lead to a shared decision based on mode, menu state, scene history and the active fall
-clock. Ordered draws use one target so a change of placement preserves depth and order.
+The first fill implementation switched between page and view based on game mode, menu
+state, scene history and the freefall clock. This enlarged the picture partway through
+New Game. Measurements of the 640 by 480 output show why the same view works throughout.
+These are nonblack bounds in page pixels, with the right and bottom edges excluded.
+
+| Screen | Top left | End |
+|---|---|---|
+| Logo held at frame 60 | 20, 60 | 620, 420 |
+| Front menu at 360 | 20, 64 | 620, 420 |
+| Briefing at 378 | 20, 60 | 556, 420 |
+| Fading briefing at 399 | 27, 60 | 553, 420 |
+| Freefall intro at 510 | 20, 60 | 620, 420 |
+| Loading with level picture and first bar | 30, 85 | 611, 371 |
+| Loading with a second progress bar | 30, 293 | 611, 411 |
+
+The GOG data confirms the common drawing area. `MDK12`, `SHINY`, `PIE` and `MDKEND`
+are all 600 by 360 FLCs presented through `showBitmap` at (20, 60). The alternative
+publisher sequence uses `SHINY` and `PIE` when the archive has a `PLAYMATE` entry.
+All 3,128 decoded frames of `MDKBZK.MVE` supply 432 by 320 pixels at (104, 80).
+The movie keeps this inset. Enlarging it independently would change its scale.
+
+`INTRO1A` expands to 216,000 pixels in 600-pixel rows. `MDKOPT`, all eight `MDKS`
+GIFs, `L1_INTRM`, the five level maps, freefall's `SPACE` and the tunnel's `BG` all
+cover 600 by 360. The six 200 by 200 loading pictures start at (220, 85) on the page
+or (370, 163) in the load menu. A saved thumbnail starts at (438, 163) and measures
+64 by 45. Menus drawn from text and primitives use the same local coordinates.
+The fill projection therefore stays fixed even for blank frames, CPU-only pictures,
+palette fades and the transition from the intro globe to a live landscape.
 
 The page margins in ordinary play are black. Messages, the demo banner, health and item
 counters, bomber sights, debug text and the profiler are all view-relative. The landing
@@ -206,9 +228,8 @@ outer decoration where there is no margin. Keeping the full rim at that scale wo
 require a larger drawable. The 4:3 option preserves it all.
 
 The abort and options routines clear the page on entry and redraw from a clear every
-frame. In fill mode the backend retains the preceding gameplay view once and shows it
-at 40 percent brightness under the menu for readability. Pause draws incrementally
-and keeps full brightness. Keeping the copy independent of the target also prevents a
+frame. They have a black background. Pause alone draws its blinking label incrementally
+over a frozen copy at full brightness. Keeping the copy independent of the target prevents a
 resize during pause from exposing only the CPU sky. The CPU profiler writes its bar
 after issuing glyphs inside a frame lock. In fill mode its comparison waits for unlock
 so the first label cannot consume the snapshot early.

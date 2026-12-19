@@ -43,10 +43,11 @@ directory to isolate a test profile. Keep it outside the game data.
 
 The enhanced renderer uses OpenGL 3.3 core through SDL3. It renders 3D at the drawable resolution
 with perspective-correct textures and colours. Sprites, the HUD and text share that resolution.
-Movies and some backgrounds still use the 640 by 480 CPU frame. Enhanced gameplay fits the
-600 by 360 view to the window at 5:3. At 2560 by 1440 this gives a 2400 by 1440 picture with
-80 pixels on either side. Narrower windows have bars above and below. Menus and movies keep
-their centred 4:3 page. Pause shows the frozen view; the quit and options menus clear to black as in the original.
+By default, the enhanced renderer fits the same 600 by 360 area to the window at 5:3 throughout
+the game. Menus, transitions, movies and gameplay keep the same scale. At 2560 by 1440 this
+gives a 2400 by 1440 picture with 80 pixels on either side. Narrower windows have bars above
+and below. Smaller pictures such as the ending movie keep their position within the view.
+Pause shows the frozen view. The quit and options menus clear to black as in the original.
 The scope fills the same 5:3 view. Its decorative surround extends into any available margins.
 Use `--view original` for the complete 4:3 page, including the original letterbox and scope rim.
 If OpenGL cannot start, the port prints a diagnostic and selects the original SDL software renderer.
@@ -63,7 +64,7 @@ are equivalent. Invalid values produce a warning and restore that option's defau
 | Name | Default | Values and effect |
 |---|---|---|
 | `renderer` | `enhanced` | `enhanced` or `original` |
-| `view` | `fill` | Enhanced only. `fill` fits gameplay at 5:3. `original` keeps the entire 640 by 480 page at 4:3 |
+| `view` | `fill` | Enhanced only. `fill` fits the 600 by 360 area at 5:3 on every screen. `original` keeps the entire 640 by 480 page at 4:3 |
 | `window` | `1280x960` | Initial window width and height in SDL window coordinates, e.g. `1920x1080` |
 | `fullscreen` | `off` | `desktop` uses the current display mode, `off` opens a resizable window |
 | `vsync` | `on` | `off`, `on` or `adaptive` with ordinary sync as fallback |

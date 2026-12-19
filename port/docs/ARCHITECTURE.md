@@ -69,30 +69,27 @@ use (320, 240) as the logical centre. The target covers the drawable times `rend
 in fill mode. With `view=original` it covers just the fitted page and the projection stays
 at identity. The software renderer keeps its SDL logical presentation.
 
-The game supplies view-local positions. Both 3D and 2D submission add the current video
-offset to get page pixels. `gl.c` selects the placement before reserving vertices. The
-vertex shader scales and translates the page projection before multiplying by camera depth.
+In `view=fill` the same placement applies from the first logo to the ending movie.
+`project` in `gl.c` sets the transform once when drawing starts on the target. Every
+command inherits it, including menu text, sprites submitted before the first mesh and
+3D menu tests. CPU-only pictures and movies use the same function on the drawable.
+A fade can alternate between these paths without changing the layout. Neither game mode
+nor the visible pixels of an individual frame participate in the decision.
+
+Both 3D and 2D submission add the current video offset to get page pixels. The vertex
+shader scales and translates the page projection before multiplying by camera depth.
 For a page pixel (x, y), the view maps (x − 20, y − 60) from its top left. The difference
-between the current offset and (20, 60) therefore moves the picture and HUD together.
-`placed_rect` maps the same edges into GL coordinates for the scissor and save crop.
-New views clear to black. The menu mouse uses the inverse page mapping in SDL window units,
-including on high-density displays.
+between the current offset and (20, 60) moves the picture and HUD together. `placed_rect`
+maps the same edges into GL coordinates for the scissor and save crop. New views clear to
+black. `window_mapping` converts the fitted drawable rectangle to the origin and pixel
+steps of the page in SDL window units, accounting for the inverted Y axis and display
+density. Both absolute mouse motion and the warp on leaving capture use that mapping.
 
-`gameplay_view` uses the game mode and the current frame's scene history. Traversal and
-the tunnel use the view from scene start through the final overlay. During active freefall
-the CPU landscape starts the view before the city sprite and the first mesh. Freefall's
-intro clock is separate and its globe, city and model all stay on the page. A menu submode
-always selects the page, even for its 3D tests. Other page draws include loading, briefing,
-statistics and pause. A placement change flushes the preceding batch. A repaint or present
-resets scene history. No command needs a sprite ID or a caller address to choose a placement.
-
-Pause draws its page over the frozen frame without clearing. For it the backend keeps a GPU
-copy of the last resolved gameplay view and draws it in the view placement under each page.
-A full repaint (the abort and options menus clear the screen) releases the copy, so those
-menus show black as in the original. The copy survives resizing and is released on return to
-play. Presentation
-resolves MSAA at target size before the final blit. Captures read the drawable before swap
-and reverse its rows. CPU-only pictures and movies go straight to the page viewport.
+Pause adds a blinking label to a frozen frame. While paused, the backend keeps a GPU copy
+of the last resolved view so it can redraw the label even after a resize. A full repaint
+or return to play releases the copy. The abort and options menus clear to black.
+Presentation resolves MSAA at target size before the final blit. Captures read the
+drawable before swap and reverse its rows.
 
 ### Ordered 2D drawing
 
@@ -129,9 +126,10 @@ derivatives. Linear and nearest sampling are available through `ui_filter`.
 Only the original renderer creates an SDL software scene. Enhanced mode retains the RGB565
 surface for movie and bitmap presentation, freefall intro backgrounds and landscape, wrapped
 sky rows, tunnel blits, scope backing and clears. The first draw uploads the CPU background
-if it has been touched. Sky, landscape, tunnel and scope backing follow the gameplay projection.
-Linear filtering extends the last landscape or sky texel across the scissor. The scope
-backing can occupy the margins beyond it. A CPU access
+if it has been touched. Linear filtering extends the edge texels of a view-sized background
+across the scissor. `present_indexed_frame` supplies all 640 by 480 pixels of the scope
+backing, so its decoration can occupy the margins beyond the scissor from the first
+presentation. This changes only the background clip. A CPU access
 between draws still snapshots and marks the frame outside the palette. The next draw or
 presentation flushes queued commands and blends only changed pixels. In fill mode a frame
 lock keeps the snapshot open across the profiler's interleaved glyphs and bar writes. Converted calls never
