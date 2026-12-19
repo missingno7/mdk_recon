@@ -1,0 +1,9 @@
+[
+  {
+    "name": "MDK_Main", "rename": "WinMain", "expect": "original-candidate", "kind": "func", "status": "confirmed",
+    "va": "0040272c", "external": "_WinMain@16",
+    "abi_evidence": "The Watcom startup calls it at 0047c37f with four WINAPI arguments and it cleans 16 bytes (RET 16); main.c's OMF PUBLIC is _WinMain@16.",
+    "provenance": "PC entry point: the C runtime requires this name; MDK_Main is the Mac 1.0.1 name of the same routine (alias)",
+    "evidence": "Runtime startup call 0047c37f (D37), main.c data_map, research/mac/pc_names.csv#0040272c MDK_Main medium, research/held2/REPORT.md section 3. Placement for the separate D14 class only: the function is not STRICT against the distributed file."
+  }
+]

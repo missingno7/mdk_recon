@@ -63,7 +63,7 @@ def snapshot():
                          discharged=strict.d39.get("discharged"),
                          newly_closed=sorted(f"{v:08x}" if isinstance(v, int) else v
                                              for v in strict.d39.get("newly_closed", ()))),
-                coverage=coverage,
+                coverage=coverage, restored=sorted(f"{v:08x}" for v in strict.restored-strict),
                 hypotheses=sorted(n for n, r in catalog.items() if r["status"] == "hypothesis"))
 
 
@@ -118,15 +118,12 @@ def compare(old, new):
         lost.append(f"D39 discharge {k} lost")
     for k in sorted(set(new["d39"]["records"]) - set(old["d39"]["records"])):
         gained.append(f"D39 discharge {k} new")
-    for cls, values in old["runtime"].items():
-        if isinstance(values, list):
-            now = new["runtime"].get(cls, [])
-            if cls == "STRICT":
-                for k in sorted(set(values) - set(now)):
-                    lost.append(f"runtime STRICT {k} lost")
-            for k in sorted(set(now) - set(values)):
-                if cls == "STRICT":
-                    gained.append(f"runtime STRICT {k} new")
+    was, now = (set(s["runtime"].get("STRICT", [])) for s in (old, new))
+    lost += [f"runtime STRICT {k} lost" for k in sorted(was-now)]
+    gained += [f"runtime STRICT {k} new" for k in sorted(now-was)]
+    was, now = (set(s.get("restored", [])) for s in (old, new))
+    lost += [f"STRICT_RESTORED {k} lost" for k in sorted(was-now)]
+    gained += [f"STRICT_RESTORED (separate class, not STRICT) {k} new" for k in sorted(now-was)]
     for h in sorted(set(new["hypotheses"]) - set(old["hypotheses"])):
         lost.append(f"new hypothesis binding {h}")
     for h in sorted(set(old["hypotheses"]) - set(new["hypotheses"])):

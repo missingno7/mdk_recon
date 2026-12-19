@@ -790,7 +790,10 @@ class Proof(unittest.TestCase):
         db.status[TU+"::_pool"] = "hypothesis"
         self.assertFalse(compare.Comparison(mod,self.img,self.funcs,db,at,TU,claims=set()).data_proven(2))
         mod.publics.pop()
-        with patch.object(self.img,"section_bytes",return_value=self.img.section_bytes("DGROUP")*2):
+        # The doubled section is a fault of the data proof only. With the D14 record installed (D58) the patch review
+        # would read the same mock as code and refuse it first, so it is held out of this one comparison.
+        with patch.object(self.img,"section_bytes",return_value=self.img.section_bytes("DGROUP")*2), \
+                patch.object(compare.oracle_patches,"reviewed",return_value={}):
             self.assertFalse(trial().data_proven(2))
         self.assertTrue(all(r["status"]=="DIFF" for r in c.reports() if r.get("excluded_sites")))
         mod.segments[2].data[-1] ^= 1

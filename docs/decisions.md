@@ -1159,3 +1159,39 @@ back to the original. It replaces the separate repository mdk_definitive, which 
   110 Watcom objects identical, all compile. Moving the separately declared field externs into one header kept the 24
   changed objects identical, while rewriting them as member accesses changed about 20.
 
+## D58 (supervisor, 2026-12-19; for the owner's review) WinMain enters the separate STRICT_RESTORED class of D14
+
+D14 (2026-12-13) defined the class and left it disabled "until an independently reviewed `config/oracle_patches.json`
+record is installed". The record is now installed. Nothing else changes: no verifier code, no inventory row, no denominator.
+
+**What it says.** One byte of the distributed MDKD3D.EXE differs from compiler output: at 00402945 the file has `b8`
+(`mov eax, imm32`) where the source's `call verify_cd` compiles to `e8`. The four bytes that follow are the call's own
+rel32 to verify_cd (00479160), so the distributed file loads the old displacement as a constant and skips the CD check.
+MDK95 (00401cf1 -> 0047cf40) and MDK3DFX (004028bd -> 00474500) have the same single site, each followed by the same
+`85 c0 0f 85` test. `tools/oracle_patches.reviewed` re-derives this from the three images on every load and refuses
+any other site, opcode pair or evidence key; `restored` accepts a row only when it has exactly one problem (a byte
+mismatch), no missing or invalid field, the site is not inside a fixup, the adjacent field resolves to verify_cd and
+the candidate equals the original with only that byte replaced.
+
+**Reviews.** research/held2/REPORT.md section 3 (technical review, 2026-12-18), then a supervisor replay on today's
+tree (research/final1/winmain): the gate's dry run of main.c gives `_WinMain@16` DIFF with the single problem
+"byte mismatch at +219", no missing field and every other field resolved, since processor_type_, init_direct_input_
+and verify_cd_ were published. The catalog entry at 0040272c is renamed from the Mac name MDK_Main to `WinMain`
+(external `_WinMain@16`, confirmed; MDK_Main kept as alias): the Watcom startup calls that symbol at 0047c37f, so the
+PC source name is not in doubt.
+
+**Result.** `tools/verify.py` prints "STRICT_RESTORED (separate) 1 functions 856 bytes". The function is not STRICT,
+is not in the ledger and is not counted in any total: `gate.accepted` excludes the class and
+`test_gate.py` holds that. Against the baseline of the same day: no loss, one gain in the separate class
+(`tools/baseline.py diff`). The distributed-file patch therefore accounts for exactly one byte of the remaining
+whole-image gap; the other 855 bytes of WinMain are compiler output of the present source.
+
+**Limits.** This shows that the present main.c reproduces the function apart from the patch byte. It does not show
+what the unpatched retail file contained (no pristine copy is among the assets) and makes no behavioural claim.
+
+**Test change.** `test_diff_peer` replaces `section_bytes` of the image with doubled DGROUP bytes to make a data proof
+fail. With the record installed, every `Comparison` first reviews the patch record against the image's code, and that
+review read the same mock and raised before the data proof ran. The test now holds `oracle_patches.reviewed` out of
+that single mocked comparison; its assertion (the data proof fails) is unchanged. The review itself is covered by its
+own test (`test_restoration`: wrong destination, another changed byte, a missing field, an opcode inside a fixup).
+

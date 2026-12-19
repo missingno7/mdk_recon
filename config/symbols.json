@@ -6863,15 +6863,6 @@
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "KERNEL32.dll!LocalFileTimeToFileTime"
   },
-  "MDK_Main": {
-   "kind": "func",
-   "va": "0040272c",
-   "aliases": [],
-   "status": "original-candidate",
-   "provenance": "original-candidate",
-   "evidence": "research/mac/pc_names.csv#0040272c MDK_Main medium",
-   "name_class": "original-candidate"
-  },
   "MDK_SetupGame": {
    "va": "00424194",
    "kind": "func",
@@ -10337,6 +10328,28 @@
    "external": "__imp__WideCharToMultiByte",
    "abi_evidence": "IAT reference, stdcall suffix resolved by import name",
    "evidence": "KERNEL32.dll!WideCharToMultiByte"
+  },
+  "WinMain": {
+   "kind": "func",
+   "va": "0040272c",
+   "aliases": [
+    "MDK_Main"
+   ],
+   "status": "confirmed",
+   "provenance": "PC entry point: the C runtime requires this name; MDK_Main is the Mac 1.0.1 name of the same routine (alias)",
+   "evidence": "Runtime startup call 0047c37f (D37), main.c data_map, research/mac/pc_names.csv#0040272c MDK_Main medium, research/held2/REPORT.md section 3. Placement for the separate D14 class only: the function is not STRICT against the distributed file.",
+   "name_class": "original-candidate",
+   "previous": {
+    "kind": "func",
+    "va": "0040272c",
+    "aliases": [],
+    "status": "original-candidate",
+    "provenance": "original-candidate",
+    "evidence": "research/mac/pc_names.csv#0040272c MDK_Main medium",
+    "name_class": "original-candidate"
+   },
+   "external": "_WinMain@16",
+   "abi_evidence": "The Watcom startup calls it at 0047c37f with four WINAPI arguments and it cleans 16 bytes (RET 16); main.c's OMF PUBLIC is _WinMain@16."
   },
   "WriteConsoleA": {
    "va": "0048f418",
